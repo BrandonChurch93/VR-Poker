@@ -4093,6 +4093,49 @@
     ]
    }
   },
+  "A3.16": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A3.16",
+     "seconds": 1.75,
+     "loop": null,
+     "lufs": -18,
+     "peakDb": -1.7,
+     "index": 0,
+     "id": "A3.16",
+     "take": 1,
+     "source": "audio/voice/cuts/A3.16.wav"
+    }
+   ],
+   "timing": {
+    "passed": false,
+    "state": "not timed: the tool could not place the words",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.63
+    },
+    "firstWordAfterSound": 0.16,
+    "words": [
+     {
+      "w": "Forty",
+      "start": 0.19,
+      "end": 0.67
+     },
+     {
+      "w": "to",
+      "start": 0.99,
+      "end": 1.07
+     },
+     {
+      "w": "you.",
+      "start": 1.23,
+      "end": 1.55
+     }
+    ]
+   }
+  },
   "A4.03": {
    "kind": "line",
    "pieces": [
@@ -11760,6 +11803,16 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"guy.\" (score 0, at 1.128 to 1.188 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+   ]
+  },
+  {
+   "row": "A3.16",
+   "id": "A3.16",
+   "piece": "A3.16",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"you.\" (score 0, at 1.489 to 1.549 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+    "the first word starts late after the file's first sound (Decision B48): \"Forty\" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -33170,6 +33223,88 @@
       "timing": "public/audio/mp3/voice/A3.10.json"
      }
     }
+   },
+   {
+    "id": "A3.16",
+    "piece": "A3.16",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A3.16.wav",
+    "gainDb": 0,
+    "seconds": 1.75,
+    "timing": {
+     "passed": false,
+     "state": "not timed: the tool could not place the words",
+     "by": "the service's letter times as they came",
+     "why": "the tool is not sure of \"you.\" (score 0, at 1.489 to 1.549 s): its own score for the word is under 0.1",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.63
+     },
+     "firstWordAfterSound": 0.16,
+     "words": [
+      {
+       "w": "Forty",
+       "start": 0.19,
+       "end": 0.67
+      },
+      {
+       "w": "to",
+       "start": 0.99,
+       "end": 1.07
+      },
+      {
+       "w": "you.",
+       "start": 1.23,
+       "end": 1.55
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A3.16.ogg",
+      "bytes": 15859,
+      "sha256": "712a3137bd94e8d1",
+      "seconds": 1.75,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 84000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.750 s on disk against 1.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -1.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18,
+      "timing": "public/audio/opus/voice/A3.16.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A3.16.mp3",
+      "bytes": 14420,
+      "sha256": "da1f9f17f6d6b20d",
+      "seconds": 1.75,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 84000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.750 s on disk against 1.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/mp3/voice/A3.16.json"
+     }
+    },
+    "listenFirst": [
+     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"you.\" (score 0, at 1.489 to 1.549 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+     "the first word starts late after the file's first sound (Decision B48): \"Forty\" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A4.03",

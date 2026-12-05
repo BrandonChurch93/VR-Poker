@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 130 cut files heard; 119 pass (9 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 10 not failed and named to listen to first.
+Counts: 131 cut files heard; 120 pass (9 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 10 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -39,7 +39,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (119)
+## Passed (120)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -109,6 +109,7 @@ None.
 | `A1.10` | rest9 | One stack past the line, new guy. | One stack past the line, new guy. | not needed | passed |
 | `A3.02` | rest9 | Your move, new guy. | Your move, new guy. | not needed | passed |
 | `A3.10` | rest9 | Twenty to you. | 20 to you. | not needed | passed |
+| `A3.16` | rest9 | Forty to you. | 40 to you. | not needed | passed |
 | `A4.03` | rest9 | Kid, today! | KID, TODAY! | not needed | passed |
 | `A5.05` | rest9 | New guy, how many? | New guy, how many? | not needed | passed |
 | `A5.11` | rest9 | I'm good. | I'm good. | not needed | passed |
