@@ -7,6 +7,9 @@
 // tests/talk.wordtimes.test.ts pins: the rows of the list that carry a timing, how many passed, how many of those
 // keep word times, and which did not pass. tests/livesound.listread.test.ts pins: the tick seed 2's night ends on
 // when the lines last their files' lengths, and its sound rows. Every line that gets its own file moves both.
+// It pins a second night too, Node's old one with `--silent-lengths`, where no line takes its length from the list:
+// no sound file moves it, only the game's code does (on the join it moved at the faces' merge; the joiner's mail,
+// Dec 5, 2026, 8:53 AM MT). `--write` reads that night as well and writes its tick and rows where they moved.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -55,12 +58,13 @@ export const lengthsMoved = (listBefore, listNow, rows, c) => {
   return { moved, sum: moved.reduce((t, m) => t + m.by, 0) };
 };
 
-const night = (list) => {
-  // As tests/livesound.listread.test.ts does: the guard's night of seed 2, the take only.
+const night = (list, silent = false) => {
+  // As tests/livesound.listread.test.ts does: the guard's night of seed 2, the take only. `silent`: the night with
+  // --silent-lengths, kept under its own name.
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "marknumbers-"));
-  const r = spawnSync(process.execPath, [path.join(root, "src/sound/testing/nightguard.mjs"), "--seeds", "2", "--take-only", "--takes-dir", dir], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 });
+  const r = spawnSync(process.execPath, [path.join(root, "src/sound/testing/nightguard.mjs"), "--seeds", "2", "--take-only", "--takes-dir", dir, ...(silent ? ["--silent-lengths"] : [])], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 });
   if (r.status !== 0) return { fault: `the guard's night did not run: ${String(r.stderr).slice(-300)}` };
-  const a = JSON.parse(fs.readFileSync(path.join(dir, "night.first.s2.take.json"), "utf8"));
+  const a = JSON.parse(fs.readFileSync(path.join(dir, silent ? "night.first.s2.silent.take.json" : "night.first.s2.take.json"), "utf8"));
   fs.rmSync(dir, { recursive: true, force: true });
   return { endedAt: a.endedAt, rows: a.sound.length, linesTimedFromList: a.linesTimedFromList, first: r.stdout.split("\n")[0] };
 };
@@ -127,6 +131,13 @@ export const writePins = (wordText, listText, n) => {
   l = once(l, /seed 2: the list read ends in tick [\d,]+ with [\d,]+ sound rows;/, `seed 2: the list read ends in tick ${commas(n.tick)} with ${commas(n.soundRows)} sound rows;`, "the title");
   l = once(l, /expect\(first\(list\)\)\.toContain\("ends in tick \d+"\);/, `expect(first(list)).toContain("ends in tick ${n.tick}");`, "the first line's tick");
   l = once(l, /(\.toEqual\(\{ endedAt: )\d+(, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines\.length, rows: )\d+( \}\);)/, `$1${n.tick}$2${n.soundRows}$3`, "the take's tick and rows");
+  // The night with silent lengths: written only where it is handed in (`n.silent`: { tick, rows }).
+  if (n.silent) {
+    l = once(l, /with `--silent-lengths` \(tick [\d,]+\)/, `with \`--silent-lengths\` (tick ${commas(n.silent.tick)})`, "the head comment's tick with silent lengths");
+    l = once(l, /silent lengths in tick [\d,]+ with [\d,]+;/, `silent lengths in tick ${commas(n.silent.tick)} with ${commas(n.silent.rows)};`, "the title's night with silent lengths");
+    l = once(l, /expect\(first\(silent\)\)\.toContain\("ends in tick \d+"\);/, `expect(first(silent)).toContain("ends in tick ${n.silent.tick}");`, "the first line's tick with silent lengths");
+    l = once(l, /(\.toEqual\(\{ endedAt: )\d+(, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines\.length, rows: )\d+( \}\);)/, `$1${n.silent.tick}$2${n.silent.rows}$3`, "the take's tick and rows with silent lengths");
+  }
   return { wordText: w, listText: l };
 };
 
@@ -150,9 +161,21 @@ export const pinsLine = (a, b, lengths, cause) => {
   num("late among the passed", a.latePassed, b.latePassed);
   num("seed 2's last tick", a.tick, b.tick);
   num("seed 2's sound rows", a.soundRows, b.soundRows);
+  const listMoved = moved.length;
+  if (a.silent && b.silent) {
+    num("seed 2's last tick with silent lengths", a.silent.tick, b.silent.tick);
+    num("seed 2's sound rows with silent lengths", a.silent.rows, b.silent.rows);
+  }
+  const silentMoved = moved.length > listMoved;
   if (!moved.length) return "Pinned numbers (B565 (4)): none moved.";
   const l = lengths.moved;
-  return `Pinned numbers (B565 (4)), before -> after: ${moved.join("; ")}. Cause: ${cause ? `${cause}; ` : ""}${l.length} line${l.length === 1 ? "" : "s"} changed length (${l.map((m) => `${m.id} ${m.by >= 0 ? "+" : ""}${m.by.toFixed(3)} s${m.newFile ? ", its own file where there was none" : ""}`).slice(0, 12).join("; ")}${l.length > 12 ? `; and ${l.length - 12} more` : ""}), ${lengths.sum >= 0 ? "+" : ""}${lengths.sum.toFixed(3)} s in all.`;
+  return `Pinned numbers (B565 (4)), before -> after: ${moved.join("; ")}. Cause: ${cause ? `${cause}; ` : ""}${l.length} line${l.length === 1 ? "" : "s"} changed length (${l.map((m) => `${m.id} ${m.by >= 0 ? "+" : ""}${m.by.toFixed(3)} s${m.newFile ? ", its own file where there was none" : ""}`).slice(0, 12).join("; ")}${l.length > 12 ? `; and ${l.length - 12} more` : ""}), ${lengths.sum >= 0 ? "+" : ""}${lengths.sum.toFixed(3)} s in all.${silentMoved ? " The night with silent lengths takes no line's length from the list: no sound file moves it, only the game's code." : ""}`;
+};
+
+/** The tick and the sound rows a text of tests/livesound.listread.test.ts pins for seed 2 with silent lengths. Pure. */
+export const pinnedSilentNight = (listText) => {
+  const m = /\.toEqual\(\{ endedAt: (\d+), over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines\.length, rows: (\d+) \}\);/.exec(listText);
+  return m ? { endedAt: Number(m[1]), rows: Number(m[2]) } : null;
 };
 
 /** The tick and the sound rows a text of tests/livesound.listread.test.ts pins for seed 2, the list read. Pure. */
@@ -174,6 +197,13 @@ if (isMain) {
     if (nightNow.fault) { console.error(nightNow.fault); process.exit(3); }
     const a = pinsOf(listBefore, nightBefore);
     const b = pinsOf(listNow, nightNow);
+    // The night with silent lengths: pinned in the same test, moved by the game's code and never by the list.
+    const silentBefore = pinnedSilentNight(git("show", `${before}:${LIST_TEST}`).stdout);
+    if (!silentBefore) { console.error(`No pinned night with silent lengths in ${LIST_TEST} at ${before}.`); process.exit(2); }
+    const silentNow = night(listNow, true);
+    if (silentNow.fault) { console.error(silentNow.fault); process.exit(3); }
+    a.silent = { tick: silentBefore.endedAt, rows: silentBefore.rows };
+    b.silent = { tick: silentNow.endedAt, rows: silentNow.rows };
     // A row of first.json, or a row with no word kept from inside a scene of Job 3 (its record says `noWord.inScene`;
     // the stop-start check read it and did not name it: lib/noword.mjs, `sceneKeep`).
     const inSceneIds = b.passedWithNoWord.filter((id) => { const file = path.join(root, "audio/voice/cuts", `${id}.json`); return fs.existsSync(file) && JSON.parse(fs.readFileSync(file, "utf8")).noWord?.inScene === true; });
