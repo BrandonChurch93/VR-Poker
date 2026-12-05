@@ -166,7 +166,7 @@
     "note": "MEASURED Dec 4: one point of an upper front tooth lay level with the line where the lips meet (z -109.29 mm): a line to the front crossed the lips 0 times 0.1 mm lower and 2 times 0.1 mm higher, and the exporter counted it as 1 point through. A tooth point that lies level with such an edge is moved this far into its own row (upper up, lower down)."},
   "colours": {
     "note": "sRGB 0-255, read off the sheets by eye; turned to linear in the file",
-    "skin": [212, 160, 138], "hair": [37, 22, 28], "brow": [56, 52, 58], "teeth": [226, 216, 190], "tongue": [186, 104, 100], "gums": [168, 88, 88],
+    "skin": [212, 160, 138], "hair": [37, 22, 28], "brow": [63, 51, 56], "teeth": [226, 216, 190], "tongue": [186, 104, 100], "gums": [168, 88, 88],
     "mouth_interior": [52, 20, 20], "eye": [203, 190, 177], "iris": [50, 32, 29], "pupil": [32, 20, 17], "irisNote": "iris is the ring round the pupil, pupil the disc inside eyes.pupilHalfAngleDeg. Set by measure against F2's rest tile under the proof's light (lead's B557). F2's iris by radius about its true middle (the lid cuts its top): the mean of R, G, B lies level at 22 to 32 out to 0.7 of the half width and rises to 36 to 47 from 0.8 out: a dark disc with a paler rim, so pupilHalfAngleDeg went 9 to 15.5 (0.70 of the iris from the front). One colour [26, 17, 15] for both read 32.2 / 22.2 / 19.6 on the ring where F2 reads 47.9 / 31.2 / 28.4", "toothpick": [214, 170, 112]
   }
 }
