@@ -13,7 +13,7 @@ import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
 import { emptyHandsMore, type HandMore, type HandsMore } from "./state";
 import { touchedSpot } from "./watch";
-import { lyingCards, overThing, struckThing } from "./bare";
+import { landPad, lyingCards, overThing, struckThing } from "./bare";
 import { handsTuning as T } from "./tuning";
 
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
@@ -458,10 +458,16 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const fist = closed && isFist({ curl: inCurl });
       const cards = lyingCards(port, world);
       const on = struckThing(port, world, cards, lowestAt);
+      // A fist's rap that lands on a card lying flat (one of his, the house card, the ranking card) counts as on
+      // the felt: a rap with the knuckles has no other meaning. It still sends nothing if a card moves under it.
+      const onShape = on === null ? null : (cards.find((c) => c.id === on) ?? port.shape(world, on));
+      const onPaper = fist && onShape !== null && landPad(onShape, layout.feltY) === 0;
+      const waits = on === null || onPaper;
+      const watched = waits ? (onPaper && onShape && !cards.some((c) => c.id === onShape.id) ? [...cards, onShape] : cards) : [];
       const onRail = layout.feltRadius !== undefined && layout.railRise !== undefined && Math.hypot(lowestAt[0], lowestAt[2]) > layout.feltRadius;
       const surfaceY = layout.feltY + (onRail ? (layout.railRise ?? 0) : 0);
-      m.strike = { tick, fist, surfaceY: tidy(surfaceY), on, move: on === null ? "waits" : "on a thing", liftTick: -1, cards: on === null ? cards.map((c) => ({ id: c.id, x: c.p[0], z: c.p[2] })) : [] };
-      m.tapAt = on === null ? tick : -1;
+      m.strike = { tick, fist, surfaceY: tidy(surfaceY), on, move: waits ? "waits" : "on a thing", liftTick: -1, cards: watched.map((c) => ({ id: c.id, x: c.p[0], z: c.p[2] })) };
+      m.tapAt = waits ? tick : -1;
     }
     if (m.tapAt >= 0 && m.strike) {
       // The strike waits for the lift. The tracked hand's own height is read, not the clay hand's stopped one: a
@@ -477,7 +483,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const sunk = Math.min(0, height);
       const touches = !isFist({ curl: inCurl }) && cards.some((c) => realPoints.tips.some((tip) => tip[1] - HAND.tipRadius - layout.feltY - sunk <= T.tapTouchM && overThing(c, tip, 0)));
       const slid = m.strike.cards.some((was) => {
-        const c = cards.find((x) => x.id === was.id);
+        // one of his lying cards, or the flat card of the table a fist rapped on (still lying on the table)
+        const lying = cards.find((x) => x.id === was.id);
+        const other = lying ? undefined : port.shape(world, was.id);
+        const c = lying ?? (other && other.where === "table" ? other : undefined);
         return !c || Math.hypot(c.p[0] - was.x, c.p[2] - was.z) > T.tapSlidM;
       });
       if (st.holds !== null) end("took a thing");

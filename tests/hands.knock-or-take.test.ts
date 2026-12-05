@@ -61,7 +61,7 @@ const lowOf = (side: HandSide, hp: HandPose) => {
   return { low: Math.min(...[...pts.tips.slice(1), ...pts.knuckles].map((p) => p[1] - TIP - TABLE.feltY)), tips: pts.tips };
 };
 /** A strike as the test saw it, by its own measure of the table as it was when the hands were stepped. */
-interface Struck { tick: number; at: Vec3; landedOn: string | null; tipOnCard: string | null; liftTick: number }
+interface Struck { tick: number; at: Vec3; landedOn: string | null; /** what it landed on is a card lying flat (one of his, the house card, the ranking card) */ onPaper: boolean; tipOnCard: string | null; liftTick: number }
 
 const toInput = (hp: HandPose): HandInput => ({ tracked: true, wrist: { p: [hp.p[0], hp.p[1], hp.p[2]], q: [hp.q[0], hp.q[1], hp.q[2], hp.q[3]] }, pinch: hp.pinch, curl: [...hp.curl] as FiveFingers, joints: null });
 const mix = (a: FiveFingers, b: FiveFingers, t: number) => a.map((c, i) => lerp(c, b[i]!, t)) as FiveFingers;
@@ -109,7 +109,8 @@ const seat = (side: HandSide, give: (hp: HandPose) => HandInput = toInput) => {
       if (k.side !== side) continue;
       knocks++;
       struckAt.push(tick);
-      strikes.push({ tick, at: k.at, landedOn: things.find((sh) => isOver(sh, k.at, padOf(sh)))?.id ?? null, tipOnCard: tipOn(), liftTick: -1 });
+      const landed = things.find((sh) => isOver(sh, k.at, padOf(sh)));
+      strikes.push({ tick, at: k.at, landedOn: landed?.id ?? null, onPaper: landed !== undefined && padOf(landed) === 0, tipOnCard: tipOn(), liftTick: -1 });
     }
     for (const m of engine.world.hands.moves) if (m.do === "knock") movesAt.push(tick);
     const h = engine.world.hands[side].holds;
@@ -252,8 +253,8 @@ describe("a knock or a take", () => {
         const k = knockAt(c.side, c.spot, when);
         expect(k.held, `${c.id} ${c.side} ${when}: the fist took nothing`).toEqual([]);
         expect(k.knocks, `${c.id} ${c.side} ${when}: one knock`).toBe(1);
-        // the knock that is his move: one on the lift where the fist struck bare felt, none where it struck a card or the thing itself
-        if (k.strikes[0]!.landedOn === null) expectOneMoveOnTheLift(k, `${c.id} ${c.side} ${when}`);
+        // the knock that is his move: one on the lift where the fist struck bare felt or a card lying flat, none where it struck a thing that stands
+        if (k.strikes[0]!.landedOn === null || k.strikes[0]!.onPaper) expectOneMoveOnTheLift(k, `${c.id} ${c.side} ${when}`);
         else expect(k.movesAt, `${c.id} ${c.side} ${when}: the fist landed on ${k.strikes[0]!.landedOn}, no knock move`).toEqual([]);
       }
       for (const how of ["stopThenClose", "closeArriving", "closeAsItLands"] as const) {
@@ -315,7 +316,7 @@ const STAY_TICKS = 60;
  * A hand brought down on a spot at the knock's own speed (7 cm in 5 ticks: 0.84 m/s), open or as a fist made at rest
  * half a second before. `downTicks` is how long it lies where it struck before it comes up.
  */
-const tapAt = (side: HandSide, spot: Vec3, way: TapWay = "lift", hand: TapHand = "open", downTicks = way === "late lift" ? LATE_TICKS : 3) => {
+const tapAt = (side: HandSide, spot: Vec3, way: TapWay = "lift", hand: TapHand = "open", downTicks = way === "late lift" ? LATE_TICKS : 3, whileDown?: (world: ReturnType<typeof seat>["engine"]["world"]) => void) => {
   const s = seat(side);
   const rest = restPose(side, config);
   const fingers = hand === "open" ? OPEN : FIST;
@@ -332,7 +333,10 @@ const tapAt = (side: HandSide, spot: Vec3, way: TapWay = "lift", hand: TapHand =
   if (way === "closes at once") {
     for (let i = 1; i <= CLOSE_TICKS; i++) s.step({ ...hit, curl: mix(CURLS.rest, CURLS.fist, i / CLOSE_TICKS) });
     after = { pinch: 0, curl: CURLS.fist };
-  } else for (let i = 0; i < (way === "stay" ? STAY_TICKS : downTicks); i++) s.step({ ...hit, ...fingers });
+  } else for (let i = 0; i < (way === "stay" ? STAY_TICKS : downTicks); i++) {
+    if (i === 1) whileDown?.(s.engine.world);
+    s.step({ ...hit, ...fingers });
+  }
   if (way !== "stay") {
     s.carry({ ...hit, ...after }, { ...above, ...after }, () => after, true, 8);
     for (let i = 0; i < AFTER_TICKS; i++) s.step({ ...above, ...after });
@@ -494,7 +498,8 @@ describe("the knock that is the player's move", () => {
               }
               struck++;
               const st = t.strikes[0]!;
-              if (st.landedOn === null && st.tipOnCard === null) {
+              // a fist's rap on a card lying flat counts as on the felt (B390); an open hand's tap on one does not
+              if ((st.landedOn === null && st.tipOnCard === null) || (hand === "fist" && st.onPaper)) {
                 bare++;
                 expectOneMoveOnTheLift(t, label);
               } else expect(t.movesAt, `${label}: landed on ${st.landedOn ?? `the felt with a fingertip on ${st.tipOnCard}`}, no knock move`).toEqual([]);
@@ -636,6 +641,73 @@ describe("the knock that is the player's move", () => {
       });
     }
   }
+
+  // B390, point 3 (i): a fist's rap that lands on a card lying flat, his own or the house card, counts as on the felt,
+  // provided no card moved more than 2 mm between the strike and the lift. An open hand's tap there still sends none.
+  describe("a fist's rap on a card lying flat", () => {
+    const world0 = seat("right").engine.world;
+    const papers: Shape[] = [...lyingCards(world0), ...tablePort.all(world0).map(copyOf).filter((sh) => sh.id === "house_card")];
+    const sideFor = (sh: Shape): HandSide => (sh.p[0] < 0 ? "left" : "right");
+    const on = (sh: Shape): Vec3 => [sh.p[0], TABLE.feltY, sh.p[2]];
+    const shift = (id: string, dx: number) => (world: Parameters<typeof tablePort.all>[0]) => {
+      const t = (world as unknown as { things: { list: Array<{ id: string; p: Vec3 }> } }).things.list.find((x) => x.id === id);
+      expect(t, `${id} is on the table`).toBeDefined();
+      t!.p = [t!.p[0] + dx, t!.p[1], t!.p[2]];
+    };
+
+    it("the table has his five lying cards and the house card", () => {
+      expect(papers.map((sh) => sh.id).sort()).toEqual(["card.34", "card.38", "card.42", "card.46", "card.50", "house_card"]);
+    });
+
+    it("rapped on the middle of each of his five cards and of the house card and lifted: one knock move, on the lift", () => {
+      for (const sh of papers) {
+        const t = tapAt(sideFor(sh), on(sh), "lift", "fist");
+        expect(t.strikes[0]?.landedOn, `${sh.id}: the rap landed on it`).toBe(sh.id);
+        expect(t.strikes[0]?.onPaper, `${sh.id}: which lies flat`).toBe(true);
+        expect(t.held, `${sh.id}: took nothing`).toEqual([]);
+        expectOneMoveOnTheLift(t, `fist on ${sh.id}`);
+      }
+    });
+
+    it("an open hand tapped on the same cards and lifted sends none", () => {
+      for (const sh of papers) {
+        const t = tapAt(sideFor(sh), on(sh), "lift", "open");
+        expect(t.strikes.length, `${sh.id}: struck`).toBe(1);
+        expect(t.movesAt, `open on ${sh.id}: no knock move`).toEqual([]);
+      }
+    });
+
+    it("a fist that raps a card and stays down, or lifts late, sends none", () => {
+      for (const sh of papers) {
+        expect(tapAt(sideFor(sh), on(sh), "stay", "fist").movesAt, `${sh.id}: stays down`).toEqual([]);
+        expect(tapAt(sideFor(sh), on(sh), "late lift", "fist").movesAt, `${sh.id}: lifts late`).toEqual([]);
+      }
+    });
+
+    it("a card that moves more than 2 mm under the fist between the strike and the lift: none; 1 mm: one", () => {
+      for (const sh of papers) {
+        const moved = tapAt(sideFor(sh), on(sh), "lift", "fist", 3, shift(sh.id, 0.003));
+        expect(moved.strikes[0]?.landedOn, `${sh.id}: the rap landed on it`).toBe(sh.id);
+        expect(moved.movesAt, `${sh.id} moved 3 mm under the fist: no knock move`).toEqual([]);
+        expectOneMoveOnTheLift(tapAt(sideFor(sh), on(sh), "lift", "fist", 3, shift(sh.id, 0.001)), `${sh.id} moved 1 mm`);
+      }
+      // another of his cards moved while the fist is down on one: none either
+      const a = papers.find((sh) => sh.id === "card.34")!;
+      expect(tapAt(sideFor(a), on(a), "lift", "fist", 3, shift("card.38", 0.003)).movesAt, "card.38 moved 3 mm while the fist was on card.34").toEqual([]);
+    });
+
+    // (his glass: "on the glass, none" in the test beside the glass, below)
+    it("a fist's rap that lands on his roll still sends none", () => {
+      for (const id of ["roll.You.0"]) {
+        const sh = tablePort.all(world0).map(copyOf).find((x) => x.id === id)!;
+        const t = tapAt(sideFor(sh), on(sh), "lift", "fist");
+        expect(t.held, `${id}: took nothing`).toEqual([]);
+        expect(t.strikes[0]?.landedOn, `${id}: the rap landed on it`).toBe(id);
+        expect(t.strikes[0]?.onPaper, `${id}: which stands`).toBe(false);
+        expect(t.movesAt, `fist on ${id}: no knock move`).toEqual([]);
+      }
+    });
+  });
 
   it("an open hand tapped on the bare felt beside his glass sends one knock move, and so does a fist there; on the glass, none", () => {
     const t = tapAt("right", BESIDE_GLASS);
