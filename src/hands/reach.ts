@@ -2,14 +2,14 @@
 // the seat: a wrist asked farther out than that (the stacks and the cards on the felt lie up to 0.815 m from the
 // shoulder) had no arm to it. A player reaches that far by leaning.
 //
-// THE RULE, FOR ANY PLAYER: the hand is where its source says, always; it is never held back. Past REACH.comfortM
-// from the shoulder's place over the seat, the shoulder is drawn toward the hand, so that the wrist is never drawn
-// farther than REACH.stretchM from it (shoulderShift; src/hands/sleeve.ts, shoulderFor, is the one line that does it).
-// For a real player that is all: the hand is at the controller, and the shoulder goes to it.
+// THE RULE, FOR ANY PLAYER: the hand is where its source says, always; it is never held back. The shoulders are a
+// set offset from the head (as far from it as they are over the seat); a wrist farther from its shoulder than
+// REACH.stretchM draws the shoulder toward the hand, so that no wrist is drawn farther than that from it
+// (shoulderPull; src/hands/sleeve.ts, shoulderFor, is the one line that does it).
 //
-// THE MADE-UP PLAYER leans with it (src/hands/sources/scripted.ts): his head follows the shoulder of the hand that
-// reaches, so that shoulder is the set offset from his head that it is over the seat, and the lean is REACH.leanMostM
-// at the most.
+// THE MADE-UP PLAYER leans (src/hands/sources/scripted.ts): his head goes after the hand that is farther out
+// (leanFor), REACH.leanMostM at the most, so that at the end of a reach his shoulders are where the rule above wants
+// them with no pull; a hand he holds up goes with his body (rideShare), a hand on the table stays.
 //
 // BEHIND A FLAG. Off (as it is unless asked), nothing here does anything: the shoulders stand over the seat, the
 // made-up player's head is still, and the world's state is what it was. On: `?handsReach=1` in a page's address,
@@ -17,12 +17,12 @@
 // No three.js: plain numbers.
 import type { Vec3 } from "../core/world";
 
-const asked = (): boolean => {
+const asked = (name = "REACH", key = "handsReach"): boolean => {
   try {
     const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
-    if (env?.VRPOKER_HANDS_REACH === "1") return true;
+    if (env?.[`VRPOKER_HANDS_${name}`] === "1") return true;
     const search = (globalThis as { location?: { search?: string } }).location?.search;
-    return typeof search === "string" && new URLSearchParams(search).get("handsReach") === "1";
+    return typeof search === "string" && new URLSearchParams(search).get(key) === "1";
   } catch {
     return false;
   }
@@ -30,6 +30,8 @@ const asked = (): boolean => {
 
 export const REACH: {
   on: boolean;
+  /** A second switch under `on`, off unless asked (`?handsRide=1`, VRPOKER_HANDS_RIDE=1): a hand the made-up player holds up goes with his lean. It moves the wrists in the world's state, and with them the night (its lines start, drop and move). */
+  ride: boolean;
   /** Up to this far from the shoulder's place over the seat a wrist leaves the shoulder there, metres (no pose but a reach over the felt asks more: tests/hands.reach.test.ts). */
   comfortM: number;
   /** No wrist is drawn farther from its shoulder than this, metres: inside the two bones' 0.56, so the elbow keeps a bend. */
@@ -38,14 +40,17 @@ export const REACH: {
   leanMostM: number;
   /** The share of the way to its place that the made-up player's head goes each tick: the arm leads, the body follows. */
   headFollow: number;
-} = { on: asked(), comfortM: 0.5, stretchM: 0.54, leanMostM: 0.35, headFollow: 0.12 };
+  /** A hand of the made-up player rides with his lean from this far over the felt, and wholly from rideWholeM, metres. */
+  rideFromM: number;
+  rideWholeM: number;
+} = { on: asked(), ride: asked("RIDE", "handsRide"), comfortM: 0.5, stretchM: 0.54, leanMostM: 0.35, headFollow: 0.12, rideFromM: 0.1, rideWholeM: 0.2 };
 
 /**
- * How far and which way the shoulder is drawn from its place `seat` toward a wrist at `p`: nothing up to
- * REACH.comfortM; past it, along the line to the wrist, by what leaves the wrist stretchFor(d) from the shoulder. The
- * knee is smooth (no step in the shoulder's speed as the hand passes comfortM). Off the flag: nothing.
+ * How far and which way the made-up player leans for a wrist at `p`, his shoulder's place over the seat being `seat`:
+ * nothing up to REACH.comfortM; past it, along the line to the wrist, by what leaves the wrist stretchFor(d) from the
+ * shoulder. The knee is smooth (no step in the head's speed as the hand passes comfortM). Off the flag: nothing.
  */
-export const shoulderShift = (seat: Vec3, p: Vec3): Vec3 => {
+export const leanFor = (seat: Vec3, p: Vec3): Vec3 => {
   if (!REACH.on) return [0, 0, 0];
   const v: Vec3 = [p[0] - seat[0], p[1] - seat[1], p[2] - seat[2]];
   const d = Math.hypot(v[0], v[1], v[2]);
@@ -54,9 +59,30 @@ export const shoulderShift = (seat: Vec3, p: Vec3): Vec3 => {
   return [v[0] * by, v[1] * by, v[2] * by];
 };
 
-/** How far from its shoulder a wrist is drawn that is `d` from the shoulder's place over the seat: d itself up to comfortM, then levelling off under stretchM. */
+/** How far from the leaned shoulder a wrist stands that is `d` from the shoulder's place over the seat: d itself up to comfortM, then levelling off under stretchM. */
 export const stretchFor = (d: number): number => {
   if (!REACH.on || !(d > REACH.comfortM)) return d;
   const room = REACH.stretchM - REACH.comfortM;
   return REACH.comfortM + room * (1 - Math.exp(-(d - REACH.comfortM) / room));
+};
+
+/**
+ * THE ONE RULE OF THE DRAWING, for any player: how far and which way a shoulder at `at` (its place by the head) is
+ * drawn toward a wrist at `p` that is farther from it than REACH.stretchM: along the line to the wrist, by what
+ * leaves the wrist stretchM from it. The hand is never held back. Off the flag: nothing.
+ */
+export const shoulderPull = (at: Vec3, p: Vec3): Vec3 => {
+  if (!REACH.on) return [0, 0, 0];
+  const v: Vec3 = [p[0] - at[0], p[1] - at[1], p[2] - at[2]];
+  const d = Math.hypot(v[0], v[1], v[2]);
+  if (!(d > REACH.stretchM) || !Number.isFinite(d)) return [0, 0, 0];
+  const by = (d - REACH.stretchM) / d;
+  return [v[0] * by, v[1] * by, v[2] * by];
+};
+
+/** The share of the lean that a hand of the made-up player held `aboveFeltM` over the felt goes with it: none for a hand on or near the table, all of it for one held up (it is on the body that leans). */
+export const rideShare = (aboveFeltM: number): number => {
+  if (!REACH.on || !REACH.ride) return 0;
+  const u = Math.max(0, Math.min(1, (aboveFeltM - REACH.rideFromM) / (REACH.rideWholeM - REACH.rideFromM)));
+  return u * u * (3 - 2 * u);
 };

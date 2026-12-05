@@ -11,7 +11,7 @@ import { gripFor } from "../grips";
 import { add, clamp01, cross, dist, lerp, lerp3, norm, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
-import { REACH, shoulderShift } from "../reach";
+import { REACH, leanFor, rideShare } from "../reach";
 import { jointsOf, qFacing } from "../skeleton";
 import { shoulderOf } from "../sleeve";
 
@@ -320,20 +320,31 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     // the lean (../reach.ts, on its flag): the head follows the shoulder of the hand that is farther out, REACH.leanMostM
     // at the most. No draw from the stream.
     if (REACH.on) {
-      const shifts = (["left", "right"] as const).map((side) => shoulderShift(shoulderOf(side, c), s[side].p));
-      const far = (v: Vec3) => Math.hypot(v[0], v[1], v[2]);
-      let to = far(shifts[0]!) >= far(shifts[1]!) ? shifts[0]! : shifts[1]!;
+      const needs = (["left", "right"] as const).map((side) => leanFor(shoulderOf(side, c), s[side].p));
+      let to = far(needs[0]!) >= far(needs[1]!) ? needs[0]! : needs[1]!;
       if (far(to) > REACH.leanMostM) to = scale(to, REACH.leanMostM / far(to));
       s.lean = tidy3(lerp3(s.lean ?? [0, 0, 0], to, REACH.headFollow));
     }
     s.stream = stream.save();
   };
+  const far = (v: Vec3) => Math.hypot(v[0], v[1], v[2]);
   /** Where the head is: over the seat, and leaned after a reach (on the flag of ../reach.ts). */
   const headNow = (): Vec3 => (REACH.on && s.lean ? add(headAt, s.lean) : headAt);
+  /**
+   * Where a hand's wrist is given: a hand held up goes with the body that leans for the other hand's reach
+   * (../reach.ts, rideShare); a hand on the table, and the hand that reaches, stay where the script has them.
+   */
+  const wristNow = (side: HandSide): Vec3 => {
+    const h = s[side];
+    if (!REACH.on || !s.lean) return h.p;
+    const own = Math.max(0, 1 - far(leanFor(shoulderOf(side, c), h.p)) / 0.05);
+    const share = rideShare(h.p[1] - feltY) * own;
+    return share > 0 ? tidy3(add(h.p, scale(s.lean, share))) : h.p;
+  };
 
   const input = (side: HandSide): HandInput => {
     const h = s[side];
-    const wrist: Pose = { p: h.p, q: h.q };
+    const wrist: Pose = { p: wristNow(side), q: h.q };
     const out: HandInput = { tracked: true, wrist, pinch: h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl) };
     if (!options.fingersOnly) out.holds = h.holds;
     return out;

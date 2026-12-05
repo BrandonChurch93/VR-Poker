@@ -2,18 +2,20 @@
 //
 // src/hands/reach.ts, behind its flag REACH.on. The bars:
 //   - off the flag, the shoulder stands over the seat whatever the wrist (nothing is changed);
-//   - a real player: the hand is drawn where its source says, however far (never held back); the shoulder is drawn
-//     toward it, so the wrist is no farther from it than REACH.stretchM (inside the arm's 0.56 m) and the two bones
-//     have a place for the elbow;
+//   - a real player: the hand is drawn where its source says, however far (never held back); the shoulder stands its
+//     set offset from the head and is drawn toward a hand farther off than REACH.stretchM (inside the arm's 0.56 m),
+//     so the wrist is no farther from it than that and the two bones have a place for the elbow;
 //   - the made-up player, at every tick of `hand.whole` on seeds 1987, 2, 5 and 9 with the list read: no wrist past
 //     0.56 m from its shoulder; his head no farther from its place over the seat than REACH.leanMostM, and inside the
-//     seat's head box (SEAT_HEAD_BOX of the men's glass holds: side 0.3, up 0.15, down 0.15, forward 0.35, back 0.1).
+//     seat's head box (SEAT_HEAD_BOX of the men's glass holds: side 0.3, up 0.15, down 0.15, forward 0.35, back 0.1);
+//     and, on the second switch REACH.ride, no hand he holds up nearer his head than NEAR_HEAD_M (off that switch the
+//     distance is printed and not barred: the held fan stays in its place and the head comes to it).
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandSide, Pose, Vec3, World } from "../src/core/world";
-import { builtHandPose } from "../src/hands/built";
-import { dist, sub } from "../src/hands/math";
+import { builtHandPose, headLean } from "../src/hands/built";
+import { add, dist, sub } from "../src/hands/math";
 import { REACH } from "../src/hands/reach";
 import { SLEEVE, armAim, elbowFor, shoulderFor, shoulderOf } from "../src/hands/sleeve";
 import { readTheList } from "../src/sound/testing/listread";
@@ -25,9 +27,15 @@ const TICKS = 9300;
 const ARM_M = SLEEVE.upperArmM + SLEEVE.forearmM;
 /** The seat's head box about the eyes' place over the seat, metres. */
 const BOX = { side: 0.3, up: 0.15, down: 0.15, forward: 0.35, back: 0.1 };
+/** No hand the made-up player holds up (REACH.rideWholeM over the felt or more) comes nearer his head than this, metres: with no lean the nearest is 0.37 to 0.39 (the fan held up). A hand on the table may lie under his head as he leans. */
+const NEAR_HEAD_M = 0.35;
+/** Places a real head may stand off its place over the seat, metres. */
+const LEANS: Vec3[] = [[0, 0, 0], [0.1, -0.05, -0.2], [-0.2, 0.1, 0.05]];
 const was = REACH.on;
+const rode = REACH.ride;
 afterAll(() => {
   REACH.on = was;
+  REACH.ride = rode;
 });
 
 /** Wrists out to 1.5 m from the shoulder, ahead of and below it, the hand turned three ways. */
@@ -54,31 +62,34 @@ describe("the reach: the shoulder goes to the hand (rulings B802, 3 and B866, 3)
   it("a real player: the hand is drawn where its source says, however far, and the shoulder is drawn toward it", () => {
     REACH.on = true;
     let farthest = 0;
-    let mostShift = 0;
+    let mostPull = 0;
     let n = 0;
     for (const side of SIDES)
-      for (const wrist of farWrists(side)) {
-        n++;
-        // the hand: what is drawn is the world's own wrist, as given
-        const world = { hands: { [side]: { wrist, pinch: 0, curl: [0, 0, 0, 0, 0] } } } as unknown as World;
-        expect(builtHandPose(world, side).wrist).toBe(wrist);
-        const S = shoulderFor(side, wrist);
-        const d = dist(wrist.p, S);
-        const asked = dist(wrist.p, shoulderOf(side));
-        farthest = Math.max(farthest, d);
-        mostShift = Math.max(mostShift, dist(S, shoulderOf(side)));
-        expect(d, `${side} wrist asked ${asked.toFixed(2)} m out`).toBeLessThanOrEqual(REACH.stretchM + 1e-9);
-        // never nearer the hand than it need be: a wrist inside comfortM leaves the shoulder over the seat
-        if (asked <= REACH.comfortM) expect(S).toEqual(shoulderOf(side));
-        // the shoulder goes along the line to the hand
-        if (asked > REACH.comfortM) expect(Math.abs(dist(S, shoulderOf(side)) + d - asked)).toBeLessThan(1e-9);
-        // the two bones have a place for the elbow, the forearm its length, and the sleeve starts at the wrist
-        const e = elbowFor(side, wrist);
-        expect(e.swivel, `${side} wrist asked ${asked.toFixed(2)} m out: no elbow`).not.toBeNull();
-        expect(Math.abs(dist(e.elbow, wrist.p) - SLEEVE.forearmM)).toBeLessThan(1e-6);
-        expect(armAim(side, wrist).forearm.p.every((v) => Math.abs(v) < 0.2)).toBe(true);
-      }
-    console.log(`[lean] a real player: ${n} wrists out to 1.5 m from the seat's shoulder: the wrist as drawn ${farthest.toFixed(4)} m from its shoulder at the most (the arm ${ARM_M.toFixed(2)}), the shoulder drawn ${mostShift.toFixed(3)} m at the most`);
+      for (const lean of LEANS)
+        for (const bare of farWrists(side)) {
+          n++;
+          // the hand: what is drawn is the world's own wrist, as given
+          const world = { hands: { [side]: { wrist: bare, pinch: 0, curl: [0, 0, 0, 0, 0] } } } as unknown as World;
+          expect(builtHandPose(world, side).wrist).toBe(bare);
+          const wrist = { ...bare, lean };
+          const byHead = add(shoulderOf(side), lean);
+          const S = shoulderFor(side, wrist);
+          const d = dist(wrist.p, S);
+          const asked = dist(wrist.p, byHead);
+          farthest = Math.max(farthest, d);
+          mostPull = Math.max(mostPull, dist(S, byHead));
+          expect(d, `${side} wrist asked ${asked.toFixed(2)} m out`).toBeLessThanOrEqual(REACH.stretchM + 1e-9);
+          // a wrist the arm reaches leaves the shoulder its set offset from the head
+          if (asked <= REACH.stretchM) expect(dist(S, byHead)).toBeLessThan(1e-12);
+          // past that the shoulder goes along the line to the hand, and no farther than it must
+          else expect(Math.abs(dist(S, byHead) + REACH.stretchM - asked)).toBeLessThan(1e-9);
+          // the two bones have a place for the elbow, the forearm its length, and the sleeve starts at the wrist
+          const e = elbowFor(side, wrist);
+          if (asked > SLEEVE.upperArmM - SLEEVE.forearmM + 1e-6) expect(e.swivel, `${side} wrist asked ${asked.toFixed(2)} m out: no elbow`).not.toBeNull();
+          expect(Math.abs(dist(e.elbow, wrist.p) - SLEEVE.forearmM)).toBeLessThan(1e-6);
+          expect(armAim(side, wrist).forearm.p.every((v) => Math.abs(v) < 0.2)).toBe(true);
+        }
+    console.log(`[lean] a real player: ${n} wrists out to 1.5 m from the seat's shoulder, the head at ${LEANS.length} places: the wrist as drawn ${farthest.toFixed(4)} m from its shoulder at the most (the arm ${ARM_M.toFixed(2)}), the shoulder drawn ${mostPull.toFixed(3)} m toward the hand at the most`);
     expect(REACH.stretchM).toBeLessThan(ARM_M);
   });
 
@@ -87,10 +98,11 @@ describe("the reach: the shoulder goes to the hand (rulings B802, 3 and B866, 3)
     beforeAll(async () => {
       read = (await readTheList()).said;
     });
-    it(
-      "no wrist past 0.56 m from its shoulder at any tick; the head's lean 0.35 m at the most and inside the seat's head box",
+    for (const ride of [false, true]) it(
+      `no wrist past 0.56 m from its shoulder at any tick; the head's lean 0.35 m at the most and inside the seat's head box${ride ? "; with the ride, no hand held up nearer the head than " + NEAR_HEAD_M + " m" : ""}`,
       () => {
         REACH.on = true;
+        REACH.ride = ride;
         const eyes: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
         const lines: string[] = [];
         const bad: string[] = [];
@@ -104,6 +116,9 @@ describe("the reach: the shoulder goes to the hand (rulings B802, 3 and B866, 3)
           let leanAt = 0;
           let headStep = 0;
           let nearEyes = 9;
+          let nearAt = "";
+          let pull = 0;
+          let pulled = 0;
           let headWas: Vec3 | null = null;
           const out = { side: 0, up: 0, down: 0, forward: 0, back: 0 };
           for (let tick = 1; tick <= TICKS; tick++) {
@@ -120,9 +135,14 @@ describe("the reach: the shoulder goes to the hand (rulings B802, 3 and B866, 3)
             if (headWas) headStep = Math.max(headStep, dist(headWas, w.hands.head.p));
             headWas = [w.hands.head.p[0], w.hands.head.p[1], w.hands.head.p[2]];
             for (const side of SIDES) {
-              const wrist = w.hands[side].wrist;
+              const lean = headLean(w) ?? [0, 0, 0];
+              const wrist = { ...w.hands[side].wrist, lean };
               const dSeat = dist(wrist.p, shoulderOf(side));
-              const d = dist(wrist.p, shoulderFor(side, wrist));
+              const S = shoulderFor(side, wrist);
+              const d = dist(wrist.p, S);
+              const off = dist(S, add(shoulderOf(side), lean));
+              if (off > 1e-9) pulled++;
+              pull = Math.max(pull, off);
               if (dSeat > ARM_M) pastSeat[side]++;
               if (d > ARM_M) {
                 past[side]++;
@@ -130,17 +150,19 @@ describe("the reach: the shoulder goes to the hand (rulings B802, 3 and B866, 3)
               }
               farthestSeat = Math.max(farthestSeat, dSeat);
               farthest = Math.max(farthest, d);
-              nearEyes = Math.min(nearEyes, dist(wrist.p, w.hands.head.p));
+              const toHead = dist(wrist.p, w.hands.head.p);
+              if (wrist.p[1] - config.seat.tableHeightM >= REACH.rideWholeM && toHead < nearEyes) (nearEyes = toHead), (nearAt = `${side} tick ${tick}, the wrist at ${wrist.p.map((v) => v.toFixed(3)).join(" ")}, the head at ${w.hands.head.p.map((v) => v.toFixed(3)).join(" ")}, holding ${w.hands[side].holds ?? "nothing"}`);
             }
           }
           lines.push(
             `seed ${seed}: ticks with a wrist past ${ARM_M.toFixed(2)} m, left / right: from the shoulder over the seat ${pastSeat.left} / ${pastSeat.right} (farthest ${farthestSeat.toFixed(3)} m), from the shoulder as drawn ${past.left} / ${past.right} (farthest ${farthest.toFixed(4)} m); ` +
-              `the head's lean ${lean.toFixed(3)} m at the most (tick ${leanAt}; side ${out.side.toFixed(3)}, down ${out.down.toFixed(3)}, forward ${out.forward.toFixed(3)}), its largest move in a tick ${(headStep * 1000).toFixed(1)} mm; a wrist nearest the head ${nearEyes.toFixed(3)} m`,
+              `the head's lean ${lean.toFixed(3)} m at the most (tick ${leanAt}; side ${out.side.toFixed(3)}, down ${out.down.toFixed(3)}, forward ${out.forward.toFixed(3)}), its largest move in a tick ${(headStep * 1000).toFixed(1)} mm; a wrist held up nearest the head ${nearEyes.toFixed(3)} m (${nearAt}); the shoulder off its set place by the head on ${pulled} ticks, ${pull.toFixed(3)} m at the most`,
           );
+          if (ride) expect(nearEyes, `seed ${seed}: a wrist held up near the head (${nearAt})`).toBeGreaterThanOrEqual(NEAR_HEAD_M);
           expect(lean, `seed ${seed}: the head's lean`).toBeLessThanOrEqual(REACH.leanMostM + 1e-9);
           for (const k of ["side", "up", "down", "forward", "back"] as const) expect(out[k], `seed ${seed}: the head ${k} of its box`).toBeLessThanOrEqual(BOX[k] + 1e-9);
         }
-        console.log(`[lean] ${read}\n${lines.join("\n")}`);
+        console.log(`[lean] ${read}; the ride ${ride ? "on" : "off"}\n${lines.join("\n")}`);
         expect(bad).toEqual([]);
       },
       120_000,
