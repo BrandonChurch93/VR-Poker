@@ -178,6 +178,22 @@ describe("a pair of the same words said, added on the lead's word (B778 (4))", (
     expect(same.filter((s: { said: string; heard: string }) => s.said === "pair" || s.heard === "pear").length).toBe(1);
   });
 
+  it("a second take cut at its silence in a shipped first take's place is named so, and no longer as a first take that ships (B827 (9), B927 (1))", () => {
+    const cut = JSON.parse(readFileSync("audio/voice/cuts/A9.07.json", "utf8"));
+    expect(cut.take).toBe("A9.07.take1.remake");
+    expect(cut.firstTakeShips).toBeUndefined();
+    expect(cut.halves).toMatchObject({ kept: "second", lettersLieIn: "second", takeBefore: "A9.07.take1" });
+    expect(cut.secondTakeCut.rule).toContain("B927 (1)");
+    expect(cut.secondTakeCut.firstTake).toContain('heard "Huh."');
+    for (const h of Object.values(cut.halves.heard.second as Record<string, string>)) expect(hear("Pair.", h).pass).toBe(true);
+    const reasons = measuredReasons(cut, "Pair.", null) as string[];
+    expect(reasons.filter((r) => r.startsWith("its one second take, cut at its measured silence at no call")).length).toBe(1);
+    expect(reasons.some((r) => r.startsWith("its first take, shipped"))).toBe(false);
+    expect(reasons.join(" ")).toContain("UNKNOWN to the build which word is said");
+    // A first take that still ships keeps its own reason.
+    expect((measuredReasons({ id: "A8.03", of: REST9.of, made: "one line alone", firstTakeShips: { rule: FIRST_SHIPS9.rule, heard: "x" } }, "Three.", null) as string[]).some((r) => r.startsWith("its first take, shipped"))).toBe(true);
+  });
+
   it("'in to fold' heard as 'into fold' is the row's words on the lead's word (B801 (1)); 'in the fold' is not", () => {
     expect(same.some((s: { said: string; heard: string; added: string }) => s.said === "in to" && s.heard === "into" && s.added.includes("B801 (1)") && s.added.includes("E2.03"))).toBe(true);
     const row = "There's a bet. One stack to call, two to raise. Or toss your cards in to fold.";

@@ -1,6 +1,6 @@
 {
-  "rows": 172,
-  "withFile": 314,
+  "rows": 179,
+  "withFile": 321,
   "list": [
     {
       "id": "A1.01",
@@ -563,9 +563,8 @@
         "public/audio/mp3/voice/A9.07.mp3"
       ],
       "reasons": [
-        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Pair.\"; small.en heard \"Huh.\"; medium.en heard \"Huh.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
-        "a voice row held by its peak (Decision B50): the file that ships measures -21.5 LUFS with its loudest sample at -1.6 dB. To reach mix.voiceLufs (-19) it would be turned up 2.5 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.6 dB. It plays 1.9 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
-        "its first take, shipped because its one remake was not kept (kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026): not marked failed and not silent. A9.07: the row \"Pair.\"; small.en heard \"Huh.\"; medium.en heard \"Huh.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake) (STATED by a tool). UNKNOWN to the build which word is said"
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Pair.\"; small.en heard \"Pear\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+        "its one second take, cut at its measured silence at no call, in the place of the first take that had shipped (the lead's mails B827 (9) and B927 (1), Dec 5, 2026): the take holds the row's words twice (MEASURED) and the stretch kept is the one in which the service's letters lie. On the stretch kept: small.en heard \"Pear\"; medium.en heard \"PAIR\" (STATED by a tool, not a hearing). The first take, which shipped until then: A9.07: the row \"Pair.\"; small.en heard \"Huh.\"; medium.en heard \"Huh.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake) (STATED by a tool). UNKNOWN to the build which word is said"
       ]
     },
     {
@@ -1121,6 +1120,19 @@
       ]
     },
     {
+      "id": "B7.17",
+      "speaker": "Vince",
+      "spoken": "Raise. No reason.",
+      "files": [
+        "public/audio/opus/voice/B7.17.ogg",
+        "public/audio/mp3/voice/B7.17.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Raise. No reason.\"; small.en heard \"Race. No reason.\"; medium.en heard \"Race. No reason.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+        "its first take, shipped because its one remake was not kept (kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026): not marked failed and not silent. B7.17: the row \"Raise. No reason.\"; small.en heard \"Race. No reason.\"; medium.en heard \"Race. No reason.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake) (STATED by a tool). UNKNOWN to the build which word is said"
+      ]
+    },
+    {
       "id": "B11.05",
       "speaker": "Sal",
       "spoken": "You got somewhere to be, new guy?",
@@ -1287,6 +1299,18 @@
       ],
       "reasons": [
         "the first word starts late after the file's first sound (Decision B48): \"Why\" starts at 1.085 s, the file sounds from 0.02 s, 1.065 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "C10.r01",
+      "speaker": "Donnie",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/C10.r01.ogg",
+        "public/audio/mp3/voice/C10.r01.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 2.24 s long; 1 burst of 1.97 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
       ]
     },
     {
@@ -2032,6 +2056,66 @@
       "reasons": [
         "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 3.55 s long; 5 bursts of 1.29, 0.17, 0.90, 0.08, 0.04 s, gaps of 0.17, 0.15, 0.15, 0.19 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it",
         "near a line of the stop-start check, so heard first among the rows with no word (the lead's mail B622 (3)): its bursts shorter than 0.25 s make 12 in 100 of the voiced time against (d)'s 15 (MEASURED). It stays as the lines read it"
+      ]
+    },
+    {
+      "id": "F1.18",
+      "speaker": "Vince",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.18.ogg",
+        "public/audio/mp3/voice/F1.18.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.77 s long; 1 burst of 0.21 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
+      "id": "F1.19",
+      "speaker": "Vince",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.19.ogg",
+        "public/audio/mp3/voice/F1.19.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.72 s long; 1 burst of 0.41 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
+      "id": "F1.20",
+      "speaker": "Vince",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.20.ogg",
+        "public/audio/mp3/voice/F1.20.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.86 s long; 1 burst of 0.55 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
+      "id": "F1.23",
+      "speaker": "Vince",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.23.ogg",
+        "public/audio/mp3/voice/F1.23.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.61 s long; 1 burst of 0.30 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
+      "id": "F1.24",
+      "speaker": "Vince",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.24.ogg",
+        "public/audio/mp3/voice/F1.24.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.77 s long; 1 burst of 0.44 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
       ]
     },
     {

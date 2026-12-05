@@ -51679,6 +51679,62 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:00 AM MT",
    "file": "out/work/sound/rest-cuts/C10.r01.take1/C10.r01.wav"
+  },
+  "cc0136da0b2140a81de8f46ae9b3f519bf2c2ccf6971bf7bb4299523e5c096f9:small.en": {
+   "text": "Pear",
+   "words": [
+    {
+     "w": "Pear",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.481
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:01 AM MT",
+   "file": "out/work/halves/A9.07.take1.remake.first.wav"
+  },
+  "cc0136da0b2140a81de8f46ae9b3f519bf2c2ccf6971bf7bb4299523e5c096f9:medium.en": {
+   "text": "Pear.",
+   "words": [
+    {
+     "w": "Pear.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.476
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:01 AM MT",
+   "file": "out/work/halves/A9.07.take1.remake.first.wav"
+  },
+  "0b77655180b887bb54c75edef6864f7b7c0c7090388ea0fb4b7407b11869a298:small.en": {
+   "text": "Pear",
+   "words": [
+    {
+     "w": "Pear",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.252
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:01 AM MT",
+   "file": "out/work/halves/A9.07.take1.remake.second.wav"
+  },
+  "0b77655180b887bb54c75edef6864f7b7c0c7090388ea0fb4b7407b11869a298:medium.en": {
+   "text": "PAIR",
+   "words": [
+    {
+     "w": "PAIR",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.577
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:02 AM MT",
+   "file": "out/work/halves/A9.07.take1.remake.second.wav"
   }
  },
  "rows": {
@@ -70941,63 +70997,40 @@
   "A9.07": {
    "id": "A9.07",
    "piece": "rest9",
-   "take": "A9.07.take1",
+   "take": "A9.07.take1.remake",
    "kind": "line",
    "alone": true,
    "spoken": "Pair.",
    "cut": {
-    "file": "audio/voice/source/A9.07.take1.wav",
-    "start": 0.15,
-    "end": 0.63
+    "file": "audio/voice/source/A9.07.take1.remake.wav",
+    "start": 1.14,
+    "end": 1.93
    },
-   "sha256": "fce8eb0937a769bc",
+   "sha256": "0b77655180b887bb",
    "first": {
     "model": "small.en",
-    "heard": "Huh.",
-    "pass": false,
+    "heard": "Pear",
+    "pass": true,
     "want": [
-     "pair"
+     "pear"
     ],
     "got": [
-     "huh"
+     "pear"
     ],
-    "missing": [
-     "pair"
-    ],
+    "missing": [],
     "twice": [],
     "neighbour": [],
-    "other": [
-     "huh"
-    ],
+    "other": [],
     "syllablesLeftOut": []
    },
-   "second": {
-    "model": "medium.en",
-    "heard": "Huh.",
-    "pass": false,
-    "want": [
-     "pair"
-    ],
-    "got": [
-     "huh"
-    ],
-    "missing": [
-     "pair"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [
-     "huh"
-    ],
-    "syllablesLeftOut": []
-   },
-   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
-   "pass": false,
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
    "fault": false,
-   "remake": true,
+   "remake": false,
    "listenFirst": true,
-   "by": "both hearings",
-   "when": "Dec 5, 2026, 8:30 AM MT"
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:06 AM MT"
   },
   "E2.05": {
    "id": "E2.05",

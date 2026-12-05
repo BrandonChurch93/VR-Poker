@@ -43,6 +43,8 @@ export const measuredReasons = (cut, spoken, take) => {
   else if (cut.measuredAgain) out.push(`a second take that passes only by a pair of the same words said, ${cut.measuredAgain.says}: ${cut.measuredAgain.heard} (STATED by a tool, not a hearing). It took the place of the first take, which had shipped by kit/addenda/009, section 5. UNKNOWN to the build which words are said`);
   // kit/addenda/009, section 5, and the lead's mail B777 (1).
   if (cut.firstTakeShips) out.push(`its first take, shipped because its one remake was not kept (${cut.firstTakeShips.rule}): not marked failed and not silent. ${cut.firstTakeShips.heard || "Both hearings heard the same other word in a word's place on it"} (STATED by a tool). UNKNOWN to the build which word is said`);
+  // The lead's mails B827 (9) and B927 (1): "shipped named to listen to first, kept on Brandon's list".
+  if (cut.secondTakeCut) out.push(`its one second take, cut at its measured silence at no call, in the place of the first take that had shipped (${cut.secondTakeCut.rule}): the take holds the row's words twice (MEASURED) and the stretch kept is the one in which the service's letters lie. On the stretch kept: ${cut.secondTakeCut.heard} (STATED by a tool, not a hearing). The first take, which shipped until then: ${cut.secondTakeCut.firstTake} (STATED by a tool). UNKNOWN to the build which word is said`);
   const kept = cut.halves?.b544?.measures?.[cut.halves?.kept];
   if (kept?.release) out.push(`the stretch kept ends in a short sound counted as the word's own stop and release (MEASURED; ${B559.rule}, point 2): ${f3(kept.release.seconds)} s of sound after a quiet of ${f3(kept.release.quietBefore)} s. UNKNOWN to the build whether it is the release or a breath`);
   return out;
