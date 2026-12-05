@@ -22,7 +22,7 @@ import { createEngine } from "../../../../src/core/engine";
 import { stillInputs, type FiveFingers, type HandInput, type HandSide, type Inputs, type InputSource, type Pose, type Vec3, type World } from "../../../../src/core/world";
 import { gripFor } from "../../../../src/hands/grips";
 import { CURLS, closedFor, graspPose, knockPose, reachTurn, restPose, type HandPose } from "../../../../src/hands/poses";
-import { rot, toRoom } from "../../../../src/hands/math";
+import { qAxis, qMul, rot, toRoom } from "../../../../src/hands/math";
 import { movesSystem } from "../../../../src/hands/moves";
 import { HAND, handPoints, palmPointLocal, pinchPointLocal } from "../../../../src/hands/skeleton";
 import { handsSystem, moreOf } from "../../../../src/hands/system";
@@ -93,19 +93,41 @@ const reachOf = (from: Vec3, s: { p: Vec3; q: Pose["q"]; radius: number; halfHei
   const off = rot([-s.q[0], -s.q[1], -s.q[2], s.q[3]], d);
   return s.flat ? Math.max(Math.hypot(off[0], off[2]) - s.radius, Math.abs(off[1]) - s.halfHeight) : Math.hypot(d[0], d[1], d[2]) - Math.max(s.radius, s.halfHeight);
 };
+/** The rule's numbers where the rule has them (B376), else what the ruling starts from: so the tool also runs on the rule before. */
+const TOUCH_M = (T as { tapTouchM?: number }).tapTouchM ?? 0.004;
+const LIFT_SECONDS = (T as { tapLiftSeconds?: number }).tapLiftSeconds ?? 0.5;
+type Shape = NonNullable<ReturnType<typeof tablePort.shape>>;
+/** The tool's own measure of a point over a thing on the table (the rule's is in src/hands/system.ts): a card by its sides, anything else by its round. */
+/** What is allowed round a thing for a strike to have landed on it: the knuckle's own radius beside a thing that stands up, nothing beside a card that lies flat. */
+const padOf = (sh: Shape): number => (sh.flat && sh.p[1] - TABLE.feltY <= 0.002 ? 0 : TIP_RADIUS);
+/** A fist by the rule's own words: the last three fingers closed (their mean curl) and the index within 0.25 of them. */
+const isFisted = (hp: HandPose): boolean => {
+  const last = (hp.curl[2] + hp.curl[3] + hp.curl[4]) / 3;
+  return last >= T.grabFist && hp.curl[1] >= last - 0.25;
+};
+const isOver = (sh: Shape, at: Vec3, pad: number): boolean => {
+  if (sh.where !== "table") return false;
+  if (!sh.flat) return Math.hypot(at[0] - sh.p[0], at[2] - sh.p[2]) <= sh.radius + pad;
+  const off = rot([-sh.q[0], -sh.q[1], -sh.q[2], sh.q[3]], [at[0] - sh.p[0], at[1] - sh.p[1], at[2] - sh.p[2]]);
+  return sh.halfLength !== undefined ? Math.abs(off[0]) <= sh.radius + pad && Math.abs(off[2]) <= sh.halfLength + pad : Math.hypot(off[0], off[2]) <= sh.radius + pad;
+};
+const lyingCards = (world: World): Shape[] => tablePort.playerCards(world).filter((c) => c.onFelt && c.heldBy === null).flatMap((c) => { const sh = tablePort.shape(world, c.id); return sh ? [sh] : []; });
 const isShut = (hp: { pinch: number; curl: FiveFingers }) => hp.pinch >= T.grabPinch || (hp.curl[2] + hp.curl[3] + hp.curl[4]) / 3 >= T.grabFist;
 /**
  * A strike of the open hand as the tool sees it: how far the nearest takeable thing was from the palm, the grip
  * point or a fingertip of the hand as given (metres beyond its surface), which thing, and how many ticks later the
  * fingers were shut or the hand held a thing (-1: never in the run).
  */
-interface Strike { tick: number; nearM: number; near: string | null; struckM: number; tipsM: number; shutAfterTicks: number; heldAfterTicks: number; told: string | null }
+interface Strike { tick: number; nearM: number; near: string | null; struckM: number; tipsM: number; shutAfterTicks: number; heldAfterTicks: number; told: string | null; /** Ticks from the strike to the knock move the reader told (-1: none). */ moveAfterTicks: number; /** By the tool's own measure: the thing the struck point is over (null: bare felt or rail). */ landedOn: string | null; /** By the tool's own measure: a card of his a fingertip was on at the strike (null: none). */ tipOnCard: string | null }
 const strikeWatch = (world: World, side: HandSide) => {
   const strikes: Strike[] = [];
   let tick = 0;
   let gripWas: Vec3 | null = null;
   let heldWas: string | null = null;
   const took = { sidewaysMps: -1 };
+  const copyOf = (sh: Shape): Shape => ({ ...sh, p: [sh.p[0], sh.p[1], sh.p[2]], q: [sh.q[0], sh.q[1], sh.q[2], sh.q[3]] });
+  const layNow = () => ({ cards: lyingCards(world).map(copyOf), things: tablePort.all(world).map(copyOf) });
+  let layWas = layNow();
   return {
     strikes,
     /** How fast the given hand's grip point was going over the table, sideways, on the tick it took a thing (-1: took none). */
@@ -117,6 +139,8 @@ const strikeWatch = (world: World, side: HandSide) => {
       if (holds !== null && heldWas === null && took.sidewaysMps < 0 && gripWas) took.sidewaysMps = Math.round(Math.hypot(grip[0] - gripWas[0], grip[2] - gripWas[2]) * HZ * 1e3) / 1e3;
       gripWas = grip;
       heldWas = holds;
+      const lay = layWas;
+      layWas = layNow();
       for (const st of strikes) {
         if (st.shutAfterTicks < 0 && isShut(hp)) st.shutAfterTicks = tick - st.tick;
         if (st.heldAfterTicks < 0 && world.hands[side].holds !== null) st.heldAfterTicks = tick - st.tick;
@@ -124,6 +148,7 @@ const strikeWatch = (world: World, side: HandSide) => {
       const last = strikes[strikes.length - 1];
       const now = (moreOf(world)[side] as { strike?: { move: string } | null }).strike;
       if (last && now) last.told = now.move;
+      if (last && last.moveAfterTicks < 0 && movesOf(world) > 0) last.moveAfterTicks = tick - last.tick;
       if (!moreOf(world).knocks.some((k) => k.side === side)) return;
       const pts = handPoints(side, { p: hp.p, q: hp.q }, hp.pinch, hp.curl);
       const from: Vec3[] = [toRoom({ p: hp.p, q: hp.q }, palmPointLocal(side)), ...pts.tips];
@@ -141,21 +166,28 @@ const strikeWatch = (world: World, side: HandSide) => {
       const struckM = nearestFrom([moreOf(world).knocks.find((k) => k.side === side)!.at]);
       const tipsM = nearestFrom(pts.tips);
       const told = (moreOf(world)[side] as { strike?: { move: string } | null }).strike;
-      strikes.push({ tick, struckM, tipsM, nearM: Math.round(nearM * 1e4) / 1e4, near, shutAfterTicks: isShut(hp) ? 0 : -1, heldAfterTicks: world.hands[side].holds !== null ? 0 : -1, told: told ? told.move : "" });
+      const struck = moreOf(world).knocks.find((k) => k.side === side)!.at;
+      // the table as it lay before this tick's step (a struck thing may have been pushed by it)
+      const cards = lay.cards;
+      const landedOn = [...lay.cards, ...lay.things].find((sh) => isOver(sh, struck, padOf(sh)))?.id ?? null;
+      const sunk = Math.min(0, ...[...pts.tips.slice(1), ...pts.knuckles].map((p) => p[1] - TIP_RADIUS - TABLE.feltY));
+      const tipOnCard = isFisted(hp) ? null : cards.find((c) => pts.tips.some((tip) => tip[1] - TIP_RADIUS - TABLE.feltY - sunk <= TOUCH_M && isOver(c, tip, 0)))?.id ?? null;
+      strikes.push({ moveAfterTicks: movesOf(world) > 0 ? 0 : -1, landedOn, tipOnCard, tick, struckM, tipsM, nearM: Math.round(nearM * 1e4) / 1e4, near, shutAfterTicks: isShut(hp) ? 0 : -1, heldAfterTicks: world.hands[side].holds !== null ? 0 : -1, told: told ? told.move : "" });
     },
   };
 };
 
 /** An open hand over a spot of the felt, its lowest fingertip or knuckle `above` metres over it (negative: pressed into it). */
-const tapPose = (side: HandSide, at: Vec3, above: number): HandPose => {
-  const q = reachTurn(side, config, at, "down", 0.15);
+const tapPose = (side: HandSide, at: Vec3, above: number, roll = 0): HandPose => {
+  // `roll` turns the hand about its own fingers' way, so that its little-finger or its index side comes down first
+  const q = roll === 0 ? reachTurn(side, config, at, "down", 0.15) : qMul(reachTurn(side, config, at, "down", 0.15), qAxis([0, 0, 1], roll));
   const pts = handPoints(side, { p: [0, 0, 0], q }, 0, CURLS.rest);
   let low = pts.tips[1];
   for (const p of [...pts.tips.slice(1), ...pts.knuckles]) if (p[1] < low[1]) low = p;
   return { p: [at[0] - low[0], TABLE.feltY + above + TIP_RADIUS - low[1], at[2] - low[2]], q, pinch: 0, curl: CURLS.rest };
 };
 
-interface SpotResult { side: HandSide; x: number; z: number; way: Way; carryTicks: number; onFelt: boolean; knocks: number; knockMoves: number; tookSidewaysMps: number; took: string | null; tookKind: string | null; tookWhen: string | null; heldAtStrike: string | null; nearest: { id: string; kind: string; gapM: number } | null }
+interface SpotResult { side: HandSide; x: number; z: number; way: Way; carryTicks: number; onFelt: boolean; knocks: number; knockMoves: number; tookSidewaysMps: number; took: string | null; tookKind: string | null; tookWhen: string | null; heldAtStrike: string | null; /** What the first strike landed on by the tool's measure, and what the rule said of it. */ landedOn: string | null; told: string | null; nearest: { id: string; kind: string; gapM: number } | null }
 
 const runSpot = (side: HandSide, x: number, z: number, way: Way): SpotResult => {
   const other: HandSide = side === "left" ? "right" : "left";
@@ -230,7 +262,7 @@ const runSpot = (side: HandSide, x: number, z: number, way: Way): SpotResult => 
   for (let i = 1; i <= 8; i++) step({ ...hit, p: lerp3(hit.p, above.p, i / 8), curl: CURLS.knock }, "lift");
   for (let i = 0; i < AFTER_TICKS; i++) step({ ...above, curl: CURLS.knock }, "after");
   const kind = took !== null ? engine.world.things.list.find((t) => t.id === took)?.kind ?? tablePort.shape(engine.world, took)?.kind ?? null : null;
-  return { side, x, z, way, carryTicks: carry, onFelt: Math.hypot(x, z) <= TABLE.feltRadius, knocks, knockMoves, tookSidewaysMps: watch.took.sidewaysMps, took, tookKind: kind, tookWhen, heldAtStrike, nearest };
+  return { side, x, z, way, carryTicks: carry, onFelt: Math.hypot(x, z) <= TABLE.feltRadius, knocks, knockMoves, tookSidewaysMps: watch.took.sidewaysMps, took, tookKind: kind, tookWhen, heldAtStrike, landedOn: watch.strikes[0]?.landedOn ?? null, told: watch.strikes[0]?.told ?? null, nearest };
 };
 
 interface TakeResult { side: HandSide; x: number; z: number; way: TakeWay; thing: string | null; kind: string | null; grip: string | null; gapM: number | null; tookIt: boolean; tookOther: string | null; knocks: number; knockMoves: number; tookSidewaysMps: number; strikes: Strike[] }
@@ -353,31 +385,103 @@ const seat = (side: HandSide) => {
 };
 const OPEN = { pinch: 0, curl: CURLS.rest };
 
-interface TapResult { side: HandSide; x: number; z: number; onFelt: boolean; knocks: number; knockMoves: number; strikes: Strike[] }
-/** An open hand tapped on a spot: over it, down at the knock's own speed fingertips first, a moment there, up again. */
-const runTap = (side: HandSide, x: number, z: number): TapResult => {
+type TapWay = "lift" | "stay" | "lateLift";
+type TapHand = "open" | "fist";
+interface TapResult { side: HandSide; x: number; z: number; hand: TapHand; way: TapWay; onFelt: boolean; knocks: number; knockMoves: number; held: string[]; strikes: Strike[] }
+/** Down this long before a late lift: more than the rule's tapLiftSeconds. */
+const LATE_TICKS = Math.round(LIFT_SECONDS * HZ) + 6;
+const STAY_TICKS = 60;
+/**
+ * A hand brought down on a spot at the knock's own speed, open (fingertips first) or a fist made before the carry:
+ *   lift      a moment there (3 ticks), up again over 8 ticks
+ *   stay      stays down a second, to the end of the run
+ *   lateLift  stays down longer than the rule's tapLiftSeconds, then up
+ */
+const runTap = (side: HandSide, x: number, z: number, hand: TapHand = "open", way: TapWay = "lift"): TapResult => {
   const s = seat(side);
   const spot: Vec3 = [x, TABLE.feltY, z];
+  const fingers = hand === "open" ? OPEN : { pinch: 0, curl: CURLS.knock };
+  const above = hand === "open" ? tapPose(side, spot, HOVER) : knockPose(side, config, spot, HOVER);
+  const hit = hand === "open" ? tapPose(side, spot, INTO) : knockPose(side, config, spot, INTO);
+  for (let i = 0; i < 12; i++) s.step(s.rest);
+  if (hand === "fist") for (let i = 1; i <= CLOSE_TICKS; i++) s.step({ ...s.rest, curl: curlMix(CURLS.rest, CURLS.knock, i / CLOSE_TICKS) });
+  if (hand === "fist") for (let i = 0; i < KEPT_TICKS; i++) s.step({ ...s.rest, ...fingers });
+  s.go({ ...s.rest, ...fingers }, { ...above, ...fingers }, true, () => fingers);
+  s.go({ ...above, ...fingers }, { ...hit, ...fingers }, false, () => fingers, STRIKE_TICKS);
+  const down = way === "lift" ? 3 : way === "stay" ? STAY_TICKS : LATE_TICKS;
+  for (let i = 0; i < down; i++) s.step({ ...hit, ...fingers });
+  if (way !== "stay") {
+    s.go({ ...hit, ...fingers }, { ...above, ...fingers }, true, () => fingers, 8);
+    for (let i = 0; i < AFTER_TICKS; i++) s.step({ ...above, ...fingers });
+  }
+  return { side, x, z, hand, way, onFelt: Math.hypot(x, z) <= TABLE.feltRadius, ...s.count(), strikes: s.strikes };
+};
+
+interface SlideResult { side: HandSide; x: number; z: number; thing: string | null; took: string | null; knocks: number; knockMoves: number; strikes: Strike[] }
+/** An open hand strikes the felt at a spot, slides along the felt to the thing nearest it and closes on it 0.6 s after the strike. */
+const runSlideThenClose = (side: HandSide, x: number, z: number): SlideResult => {
+  const s = seat(side);
+  const spot: Vec3 = [x, TABLE.feltY, z];
+  let near: { id: string; gap: number } | null = null;
+  for (const t of tablePort.near(s.engine.world, spot, 0.3, side)) {
+    const gap = Math.hypot(t.p[0] - x, t.p[2] - z) - t.radius;
+    if (!near || gap < near.gap) near = { id: t.id, gap };
+  }
+  const shape = near ? tablePort.shape(s.engine.world, near.id) : null;
+  if (!shape) return { side, x, z, thing: null, took: null, knocks: 0, knockMoves: 0, strikes: [] };
   const above = tapPose(side, spot, HOVER);
   const hit = tapPose(side, spot, INTO);
+  const grasp = graspPose(side, config, shape);
+  const shut = closedFor(gripFor(side, shape));
+  // along the felt: the hand keeps the height it struck at until it is at the thing
+  const at: HandPose = { ...grasp, p: [grasp.p[0], Math.min(hit.p[1], grasp.p[1]), grasp.p[2]], ...OPEN };
   for (let i = 0; i < 12; i++) s.step(s.rest);
   s.go(s.rest, above, true, () => OPEN);
   s.go(above, hit, false, () => OPEN, STRIKE_TICKS);
-  for (let i = 0; i < 3; i++) s.step(hit);
-  s.go(hit, above, true, () => OPEN, 8);
-  for (let i = 0; i < AFTER_TICKS; i++) s.step(above);
-  return { side, x, z, onFelt: Math.hypot(x, z) <= TABLE.feltRadius, ...s.count(), strikes: s.strikes };
+  const slideTicks = Math.round(0.6 * HZ) - CLOSE_TICKS;
+  s.go(hit, at, true, () => OPEN, slideTicks);
+  for (let i = 1; i <= CLOSE_TICKS; i++) s.step({ ...at, pinch: lerp(0, shut.pinch, i / CLOSE_TICKS), curl: curlMix(CURLS.rest, shut.curl, i / CLOSE_TICKS) });
+  for (let i = 0; i < 6; i++) s.step({ ...at, ...shut });
+  const up: HandPose = { ...at, ...shut, p: [at.p[0], at.p[1] + HOVER, at.p[2]] };
+  s.go({ ...at, ...shut }, up, true, () => shut, 8);
+  for (let i = 0; i < AFTER_TICKS; i++) s.step(up);
+  return { side, x, z, thing: shape.id, took: s.engine.world.hands[side].holds, ...s.count(), strikes: s.strikes };
 };
 
-interface CardResult { side: HandSide; card: string; what: "touch" | "slide"; speed: "fast" | "slow"; knocks: number; knockMoves: number; held: string[]; strikes: Strike[] }
-/** An open hand's fingertips on one of his cards where it lies: a touch, or a slide past the line; then lifted and kept still. */
-const runCard = (side: HandSide, card: string, what: "touch" | "slide", speed: "fast" | "slow"): CardResult => {
+interface CardResult { side: HandSide; card: string; what: "touch" | "slide"; speed: "fast" | "slow"; /** Where the hand's lowest point lands: on the card, or on bare felt beside his cards with another fingertip on the card. */ lands: "on the card" | "beside"; knocks: number; knockMoves: number; held: string[]; strikes: Strike[] }
+/**
+ * For a card of his: a spot of bare felt where the open hand's lowest point lands while another of its fingertips is
+ * on that card (the hand comes down beside his cards and a finger reaches one). Searched on a 1 cm grid round the
+ * card, nearest first; null when the hand has no such place.
+ */
+const besideSpot = (world: World, side: HandSide, card: string): { at: Vec3; roll: number } | null => {
+  const cards = lyingCards(world);
+  const all = [...cards, ...tablePort.all(world)];
+  const c = cards.find((x) => x.id === card);
+  if (!c) return null;
+  const found: { at: Vec3; roll: number; d: number }[] = [];
+  for (const roll of [0, 0.2, -0.2, 0.35, -0.35]) for (let dx = -0.12; dx <= 0.1201; dx += 0.01) for (let dz = -0.12; dz <= 0.1201; dz += 0.01) {
+    const at: Vec3 = [c.p[0] + dx, TABLE.feltY, c.p[2] + dz];
+    if (Math.hypot(at[0], at[2]) > TABLE.feltRadius - 0.02) continue;
+    if (all.some((sh) => isOver(sh, at, TIP_RADIUS + 0.004))) continue;
+    const hp = tapPose(side, at, -0.005, roll);
+    const pts = handPoints(side, { p: hp.p, q: hp.q }, 0, CURLS.rest);
+    const sunk = Math.min(0, ...[...pts.tips.slice(1), ...pts.knuckles].map((p) => p[1] - TIP_RADIUS - TABLE.feltY));
+    // a fingertip well on the card (4 mm inside its sides) and well down (1 mm inside the rule's height)
+    if (pts.tips.some((tip) => tip[1] - TIP_RADIUS - TABLE.feltY - sunk <= TOUCH_M - 0.001 && isOver(c, tip, -0.004))) found.push({ at, roll, d: Math.hypot(dx, dz) });
+  }
+  found.sort((a, b) => Math.abs(a.roll) - Math.abs(b.roll) || a.d - b.d || a.at[0] - b.at[0] || a.at[2] - b.at[2]);
+  return found[0] ? { at: found[0].at, roll: found[0].roll } : null;
+};
+const runCard = (side: HandSide, card: string, what: "touch" | "slide", speed: "fast" | "slow", lands: "on the card" | "beside" = "on the card"): CardResult | null => {
   const s = seat(side);
   const at = tablePort.shape(s.engine.world, card)!.p;
-  const spot: Vec3 = [at[0], TABLE.feltY, at[2]];
-  const above = tapPose(side, spot, HOVER);
+  const beside = lands === "beside" ? besideSpot(s.engine.world, side, card) : null;
+  if (lands === "beside" && !beside) return null;
+  const spot: Vec3 = beside?.at ?? [at[0], TABLE.feltY, at[2]];
+  const above = tapPose(side, spot, HOVER, beside?.roll ?? 0);
   // a fingertip pressed on a card is read some millimetres into the felt by a tracked hand
-  const on = tapPose(side, spot, -0.005);
+  const on = tapPose(side, spot, -0.005, beside?.roll ?? 0);
   for (let i = 0; i < 12; i++) s.step(s.rest);
   s.go(s.rest, above, true, () => OPEN);
   if (speed === "fast") s.go(above, on, false, () => OPEN, STRIKE_TICKS);
@@ -396,7 +500,7 @@ const runCard = (side: HandSide, card: string, what: "touch" | "slide", speed: "
   const up: HandPose = { ...last, p: [last.p[0], last.p[1] + HOVER, last.p[2]] };
   s.go(last, up, true, () => OPEN, 8);
   for (let i = 0; i < AFTER_TICKS; i++) s.step(up);
-  return { side, card, what, speed, ...s.count(), strikes: s.strikes };
+  return { side, card, what, speed, lands, ...s.count(), strikes: s.strikes };
 };
 
 interface StackResult { side: HandSide; stack: string; way: TakeWay; took: string | null; knocks: number; knockMoves: number; strikes: Strike[] }
@@ -467,13 +571,16 @@ for (const way of WAYS) for (const side of ["left", "right"] as HandSide[]) for 
 const takes: TakeResult[] = [];
 for (const way of TAKE_WAYS) for (const side of ["left", "right"] as HandSide[]) for (const x of xs) for (const z of zs) takes.push(runTake(side, side === "left" ? -x : x, z, way));
 const taps: TapResult[] = [];
-for (const side of ["left", "right"] as HandSide[]) for (const x of xs) for (const z of zs) taps.push(runTap(side, side === "left" ? -x : x, z));
+for (const [hand, way] of [["open", "lift"], ["fist", "lift"], ["open", "stay"], ["fist", "stay"], ["open", "lateLift"], ["fist", "lateLift"]] as [TapHand, TapWay][])
+  for (const side of ["left", "right"] as HandSide[]) for (const x of xs) for (const z of zs) taps.push(runTap(side, side === "left" ? -x : x, z, hand, way));
+const slides: SlideResult[] = [];
+for (const side of ["left", "right"] as HandSide[]) for (const x of xs) for (const z of zs) slides.push(runSlideThenClose(side, side === "left" ? -x : x, z));
 const cardRuns: CardResult[] = [];
 const stackRuns: StackResult[] = [];
 {
   const look = seat("right").engine.world;
   const cardIds = tablePort.playerCards(look).filter((c) => c.onFelt && c.heldBy === null).map((c) => c.id);
-  for (const side of ["left", "right"] as HandSide[]) for (const card of cardIds) for (const what of ["touch", "slide"] as const) for (const speed of ["fast", "slow"] as const) cardRuns.push(runCard(side, card, what, speed));
+  for (const side of ["left", "right"] as HandSide[]) for (const card of cardIds) for (const what of ["touch", "slide"] as const) for (const speed of ["fast", "slow"] as const) for (const lands of ["on the card", "beside"] as const) { const r = runCard(side, card, what, speed, lands); if (r) cardRuns.push(r); }
   // the top stack of each of his piles short of the line
   const mine = tablePort.playerMoney(look).filter((m) => !m.pastLine);
   const tops = mine.filter((m) => !mine.some((o) => o.id !== m.id && Math.hypot(o.p[0] - m.p[0], o.p[2] - m.p[2]) < 0.03 && o.p[1] > m.p[1]));
@@ -482,10 +589,31 @@ const stackRuns: StackResult[] = [];
 const strikesOf = (list: { strikes: Strike[] }[]) => list.flatMap((q) => q.strikes);
 const spread = (v: number[]) => (v.length ? { n: v.length, min: Math.min(...v), max: Math.max(...v) } : { n: 0 });
 const moveSummary = {
-  fistKnocks: Object.fromEntries(WAYS.map((way) => { const r = rows.filter((q) => q.way === way); return [way, { spots: r.length, sentOneKnockMove: r.filter((q) => q.knockMoves === 1).length, sentNone: r.filter((q) => q.knockMoves === 0).length, sentMore: r.filter((q) => q.knockMoves > 1).length, struckAndSentNone: r.filter((q) => q.knocks > 0 && q.knockMoves === 0).length }]; })),
+  fistKnocks: Object.fromEntries(WAYS.map((way) => { const r = rows.filter((q) => q.way === way); return [way, { spots: r.length, sentOneKnockMove: r.filter((q) => q.knockMoves === 1).length, sentNone: r.filter((q) => q.knockMoves === 0).length, sentMore: r.filter((q) => q.knockMoves > 1).length, struckAndSentNone: r.filter((q) => q.knocks > 0 && q.knockMoves === 0).length, reasons: r.filter((q) => q.knocks > 0 && q.knockMoves === 0).reduce<Record<string, number>>((o, q) => { const k = `${q.landedOn ? `landed on ${q.landedOn}` : "bare"} | the rule: ${q.told}`; o[k] = (o[k] ?? 0) + 1; return o; }, {}) }]; })),
   takesOnPurpose: Object.fromEntries(TAKE_WAYS.map((way) => { const r = takes.filter((q) => q.way === way); return [way, { spots: r.length, sentAKnockMove: r.filter((q) => q.knockMoves > 0).length, struckTheFelt: r.filter((q) => q.knocks > 0).length }]; })),
-  openHandTaps: { spots: taps.length, onTheFelt: taps.filter((q) => q.onFelt).length, struck: taps.filter((q) => q.knocks > 0).length, sentOneKnockMove: taps.filter((q) => q.knockMoves === 1).length, sentNone: taps.filter((q) => q.knockMoves === 0).length, sentMore: taps.filter((q) => q.knockMoves > 1).length, struckAndSentNoneBesideWhat: taps.filter((q) => q.knocks > 0 && q.knockMoves === 0).reduce((o: Record<string, number>, q) => { const k = (q.strikes[0]?.near ?? "?").replace(/\.\d+$/, ""); o[k] = (o[k] ?? 0) + 1; return o; }, {}) },
-  cardsAtTheDraw: Object.fromEntries((["touch", "slide"] as const).flatMap((what) => (["fast", "slow"] as const).map((speed) => { const r = cardRuns.filter((q) => q.what === what && q.speed === speed); return [`${what}, ${speed}`, { runs: r.length, sentAKnockMove: r.filter((q) => q.knockMoves > 0).length, struckTheFelt: r.filter((q) => q.knocks > 0).length }]; }))),
+  // A hand brought down on each spot and (lift) lifted again, (stay) kept down, (lateLift) lifted too late. For each:
+  // how many struck, how many of those sent exactly one knock move, and for the rest what the tool's own measure says
+  // of the strike (it landed on a thing; a fingertip was on a card of his) beside what the rule said became of it.
+  taps: Object.fromEntries((["open", "fist"] as TapHand[]).flatMap((hand) => (["lift", "stay", "lateLift"] as TapWay[]).map((way) => {
+    const r = taps.filter((q) => q.hand === hand && q.way === way);
+    const struck = r.filter((q) => q.knocks > 0);
+    const one = struck.filter((q) => q.knockMoves === 1);
+    const none = struck.filter((q) => q.knockMoves === 0);
+    const delays = one.map((q) => q.strikes[q.strikes.length - 1]?.moveAfterTicks ?? -1).filter((d) => d >= 0).sort((a, b) => a - b);
+    const why = (q: TapResult) => { const st = q.strikes[q.strikes.length - 1]; return st ? (st.landedOn ? `landed on ${st.landedOn}` : st.tipOnCard ? `a fingertip on ${st.tipOnCard}` : "bare") + ` | the rule: ${st.told}` : "?"; };
+    const reasons: Record<string, number> = {};
+    for (const q of none) reasons[why(q)] = (reasons[why(q)] ?? 0) + 1;
+    return [`${hand}, ${way}`, {
+      spots: r.length, struck: struck.length, struckOnTheFelt: struck.filter((q) => q.onFelt).length,
+      sentOneKnockMove: one.length, sentOneOnTheFelt: one.filter((q) => q.onFelt).length, sentNone: none.length, sentMore: struck.filter((q) => q.knockMoves > 1).length,
+      heldAThing: r.filter((q) => q.held.length > 0).length,
+      strikeToMoveTicks: delays.length ? { n: delays.length, median: delays[Math.floor(delays.length / 2)], worst: delays[delays.length - 1], least: delays[0] } : { n: 0 },
+      struckAndSentNone: reasons,
+      spotsThatSentNone: way === "lift" ? none.map((q) => ({ side: q.side, x: q.x, z: q.z, why: why(q) })) : undefined,
+    }];
+  }))),
+  slideThenClose: { spots: slides.length, struck: slides.filter((q) => q.knocks > 0).length, sentAKnockMove: slides.filter((q) => q.knockMoves > 0).length, tookTheThing: slides.filter((q) => q.took !== null && q.took === q.thing).length, tookAnother: slides.filter((q) => q.took !== null && q.took !== q.thing).length, tookNothing: slides.filter((q) => q.took === null).length },
+  cardsAtTheDraw: Object.fromEntries((["on the card", "beside"] as const).flatMap((lands) => (["touch", "slide"] as const).flatMap((what) => (["fast", "slow"] as const).map((speed) => { const r = cardRuns.filter((q) => q.what === what && q.speed === speed && q.lands === lands); return [`${what}, ${speed}, the hand lands ${lands}`, { runs: r.length, sentAKnockMove: r.filter((q) => q.knockMoves > 0).length, struckTheFelt: r.filter((q) => q.knocks > 0).length }]; })))),
   stacksToBet: Object.fromEntries(TAKE_WAYS.map((way) => { const r = stackRuns.filter((q) => q.way === way); return [way, { runs: r.length, tookTheStack: r.filter((q) => q.took === q.stack).length, tookAnother: r.filter((q) => q.took !== null && q.took !== q.stack).length, sentAKnockMove: r.filter((q) => q.knockMoves > 0).length, struckTheFelt: r.filter((q) => q.knocks > 0).length }]; })),
   // for the two numbers of the rule: at an open hand's strike on the way to a thing, how far that thing was, and how soon the hand shut
   openStrikesOnTheWayToAThing: (() => {
@@ -497,7 +625,6 @@ const moveSummary = {
     takesOnPurposeThatTookTheThing: spread(takes.filter((q) => q.tookIt && q.tookSidewaysMps >= 0).map((q) => q.tookSidewaysMps)),
     knockingFistsThatTookAThing: rows.filter((q) => q.took !== null).map((q) => ({ side: q.side, x: q.x, z: q.z, way: q.way, took: q.took, when: q.tookWhen, sidewaysMps: q.tookSidewaysMps })),
   },
-  openTapStrikes: { nearestThingM: spread(strikesOf(taps).map((q) => q.nearM)) },
 };
 const takeSummary: Record<string, unknown> = {};
 for (const way of TAKE_WAYS) {
@@ -551,6 +678,7 @@ const out = {
   rows,
   takes,
   taps,
+  slides,
   cardRuns,
   stackRuns,
 };
