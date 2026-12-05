@@ -1,0 +1,534 @@
+{
+ "man": "vince",
+ "size": [
+  1280,
+  720
+ ],
+ "take": "hand.whole",
+ "rough": {
+  "label": "rough",
+  "samples": 1
+ },
+ "film": {
+  "label": "film",
+  "samples": 16
+ },
+ "feltReachM": 0.14,
+ "states": {
+  "rest": {
+   "frame": 1300,
+   "does": "idle",
+   "castsRough": [
+    "vince_body",
+    "vince_standin_head",
+    "vince.prop.cards"
+   ],
+   "castsFilm": [
+    "vince_belt",
+    "vince_body",
+    "vince_buckle",
+    "vince_buttons",
+    "vince_jacket",
+    "vince_shoes",
+    "vince_standin_head",
+    "vince_trousers",
+    "vince_turtleneck",
+    "vince.prop.cards",
+    "vince.prop.glassWall",
+    "vince.prop.whiskeyLiquid"
+   ],
+   "cameras": {
+    "seat": {
+     "sameCameraInBothTiers": false,
+     "fovDegrees": 70,
+     "depthOfTheManM": 0.923,
+     "bodyOutlineRoughAgainstFilm": {
+      "outlinePixels": [
+       1772,
+       1700
+      ],
+      "meanPx": 1.053,
+      "p99Px": 4.472,
+      "greatestPx": 10.0,
+      "greatestMm": 17.95,
+      "mmPerPx": 1.795,
+      "pixelsInOneOnly": 1901,
+      "pixelsInEither": 153393
+     },
+     "bodyOutlineRoughAfterAgainstBefore": {
+      "outlinePixels": [
+       1772,
+       1772
+      ],
+      "meanPx": 0.0,
+      "p99Px": 0.0,
+      "greatestPx": 0.0,
+      "greatestMm": 0.0,
+      "mmPerPx": 1.795,
+      "pixelsInOneOnly": 0,
+      "pixelsInEither": 151503
+     },
+     "feltBesideHand": {
+      "L": {
+       "pixels": 687,
+       "handAboveFeltM": 0.128,
+       "rough": 75.17,
+       "film": 75.72,
+       "roughNoCast": 106.96,
+       "filmNoCast": 107.81,
+       "before": 75.17,
+       "beforeNoCast": 106.96,
+       "roughAgainstFilm": 0.55,
+       "roughNoCastAgainstFilm": 31.24,
+       "shadowDepthRough": 31.79,
+       "shadowDepthFilm": 32.09,
+       "inFilmsShadow": {
+        "pixels": 588,
+        "rough": 69.5,
+        "film": 70.14,
+        "roughNoCast": 106.64,
+        "filmNoCast": 107.53,
+        "before": 69.5,
+        "beforeNoCast": 106.64,
+        "roughAgainstFilm": 0.64,
+        "roughNoCastAgainstFilm": 36.5
+       },
+       "afterAgainstBefore": 0.0
+      },
+      "R": {
+       "pixels": 0,
+       "handAboveFeltM": 0.01
+      }
+     },
+     "wholePictureMeanAbsRoughAgainstFilm": 5.64,
+     "wholePictureMeanAbsAfterAgainstBefore": 0.307,
+     "onTheBodyMeanAbsAfterAgainstBefore": 1.84
+    },
+    "x3": {
+     "sameCameraInBothTiers": false,
+     "fovDegrees": 26.276,
+     "depthOfTheManM": 1.254,
+     "bodyOutlineRoughAgainstFilm": {
+      "outlinePixels": [
+       2626,
+       2605
+      ],
+      "meanPx": 1.784,
+      "p99Px": 7.616,
+      "greatestPx": 22.627,
+      "greatestMm": 18.4,
+      "mmPerPx": 0.813,
+      "pixelsInOneOnly": 5205,
+      "pixelsInEither": 387169
+     },
+     "bodyOutlineRoughAfterAgainstBefore": {
+      "outlinePixels": [
+       2626,
+       2626
+      ],
+      "meanPx": 0.0,
+      "p99Px": 0.0,
+      "greatestPx": 0.0,
+      "greatestMm": 0.0,
+      "mmPerPx": 0.813,
+      "pixelsInOneOnly": 0,
+      "pixelsInEither": 382034
+     },
+     "feltBesideHand": {
+      "L": {
+       "pixels": 5074,
+       "handAboveFeltM": 0.128,
+       "rough": 74.2,
+       "film": 75.0,
+       "roughNoCast": 105.07,
+       "filmNoCast": 106.23,
+       "before": 74.21,
+       "beforeNoCast": 105.07,
+       "roughAgainstFilm": 0.8,
+       "roughNoCastAgainstFilm": 30.07,
+       "shadowDepthRough": 30.87,
+       "shadowDepthFilm": 31.23,
+       "inFilmsShadow": {
+        "pixels": 4174,
+        "rough": 67.24,
+        "film": 68.15,
+        "roughNoCast": 104.77,
+        "filmNoCast": 105.98,
+        "before": 67.25,
+        "beforeNoCast": 104.77,
+        "roughAgainstFilm": 0.91,
+        "roughNoCastAgainstFilm": 36.62
+       },
+       "afterAgainstBefore": 0.01
+      },
+      "R": {
+       "pixels": 0,
+       "handAboveFeltM": 0.01
+      }
+     },
+     "wholePictureMeanAbsRoughAgainstFilm": 5.61,
+     "wholePictureMeanAbsAfterAgainstBefore": 1.233,
+     "onTheBodyMeanAbsAfterAgainstBefore": 2.9
+    }
+   }
+  },
+  "cards": {
+   "frame": 1224,
+   "does": "look at his cards",
+   "castsRough": [
+    "vince_body",
+    "vince_standin_head",
+    "vince.prop.cards"
+   ],
+   "castsFilm": [
+    "vince_belt",
+    "vince_body",
+    "vince_buckle",
+    "vince_buttons",
+    "vince_jacket",
+    "vince_shoes",
+    "vince_standin_head",
+    "vince_trousers",
+    "vince_turtleneck",
+    "vince.prop.cards",
+    "vince.prop.glassWall",
+    "vince.prop.whiskeyLiquid"
+   ],
+   "cameras": {
+    "seat": {
+     "sameCameraInBothTiers": false,
+     "fovDegrees": 70,
+     "depthOfTheManM": 0.923,
+     "bodyOutlineRoughAgainstFilm": {
+      "outlinePixels": [
+       1772,
+       1702
+      ],
+      "meanPx": 1.109,
+      "p99Px": 5.0,
+      "greatestPx": 11.0,
+      "greatestMm": 19.75,
+      "mmPerPx": 1.795,
+      "pixelsInOneOnly": 2023,
+      "pixelsInEither": 154614
+     },
+     "bodyOutlineRoughAfterAgainstBefore": {
+      "outlinePixels": [
+       1772,
+       1772
+      ],
+      "meanPx": 0.0,
+      "p99Px": 0.0,
+      "greatestPx": 0.0,
+      "greatestMm": 0.0,
+      "mmPerPx": 1.795,
+      "pixelsInOneOnly": 0,
+      "pixelsInEither": 152599
+     },
+     "feltBesideHand": {
+      "L": {
+       "pixels": 627,
+       "handAboveFeltM": 0.133,
+       "rough": 72.68,
+       "film": 73.18,
+       "roughNoCast": 106.13,
+       "filmNoCast": 107.15,
+       "before": 72.7,
+       "beforeNoCast": 106.13,
+       "roughAgainstFilm": 0.5,
+       "roughNoCastAgainstFilm": 32.95,
+       "shadowDepthRough": 33.45,
+       "shadowDepthFilm": 33.97,
+       "inFilmsShadow": {
+        "pixels": 571,
+        "rough": 70.18,
+        "film": 70.74,
+        "roughNoCast": 106.92,
+        "filmNoCast": 107.95,
+        "before": 70.21,
+        "beforeNoCast": 106.92,
+        "roughAgainstFilm": 0.56,
+        "roughNoCastAgainstFilm": 36.18
+       },
+       "afterAgainstBefore": 0.02
+      },
+      "R": {
+       "pixels": 0,
+       "handAboveFeltM": 0.015
+      }
+     },
+     "wholePictureMeanAbsRoughAgainstFilm": 5.71,
+     "wholePictureMeanAbsAfterAgainstBefore": 0.325,
+     "onTheBodyMeanAbsAfterAgainstBefore": 1.93
+    },
+    "x3": {
+     "sameCameraInBothTiers": false,
+     "fovDegrees": 26.276,
+     "depthOfTheManM": 1.255,
+     "bodyOutlineRoughAgainstFilm": {
+      "outlinePixels": [
+       2641,
+       2613
+      ],
+      "meanPx": 1.833,
+      "p99Px": 7.81,
+      "greatestPx": 26.173,
+      "greatestMm": 21.29,
+      "mmPerPx": 0.813,
+      "pixelsInOneOnly": 5316,
+      "pixelsInEither": 390541
+     },
+     "bodyOutlineRoughAfterAgainstBefore": {
+      "outlinePixels": [
+       2641,
+       2641
+      ],
+      "meanPx": 0.0,
+      "p99Px": 0.0,
+      "greatestPx": 0.0,
+      "greatestMm": 0.0,
+      "mmPerPx": 0.813,
+      "pixelsInOneOnly": 0,
+      "pixelsInEither": 385306
+     },
+     "feltBesideHand": {
+      "L": {
+       "pixels": 4761,
+       "handAboveFeltM": 0.133,
+       "rough": 71.83,
+       "film": 72.72,
+       "roughNoCast": 104.23,
+       "filmNoCast": 105.76,
+       "before": 71.85,
+       "beforeNoCast": 104.23,
+       "roughAgainstFilm": 0.89,
+       "roughNoCastAgainstFilm": 31.51,
+       "shadowDepthRough": 32.4,
+       "shadowDepthFilm": 33.04,
+       "inFilmsShadow": {
+        "pixels": 4212,
+        "rough": 68.21,
+        "film": 69.13,
+        "roughNoCast": 104.83,
+        "filmNoCast": 106.39,
+        "before": 68.22,
+        "beforeNoCast": 104.83,
+        "roughAgainstFilm": 0.92,
+        "roughNoCastAgainstFilm": 35.7
+       },
+       "afterAgainstBefore": 0.02
+      },
+      "R": {
+       "pixels": 0,
+       "handAboveFeltM": 0.015
+      }
+     },
+     "wholePictureMeanAbsRoughAgainstFilm": 5.59,
+     "wholePictureMeanAbsAfterAgainstBefore": 1.243,
+     "onTheBodyMeanAbsAfterAgainstBefore": 2.9
+    }
+   }
+  },
+  "action": {
+   "frame": 784,
+   "does": "ante",
+   "castsRough": [
+    "vince_body",
+    "vince_standin_head",
+    "vince.prop.cards"
+   ],
+   "castsFilm": [
+    "vince_belt",
+    "vince_body",
+    "vince_buckle",
+    "vince_buttons",
+    "vince_jacket",
+    "vince_shoes",
+    "vince_standin_head",
+    "vince_trousers",
+    "vince_turtleneck",
+    "vince.prop.cards",
+    "vince.prop.glassWall",
+    "vince.prop.whiskeyLiquid"
+   ],
+   "cameras": {
+    "seat": {
+     "sameCameraInBothTiers": false,
+     "fovDegrees": 70,
+     "depthOfTheManM": 0.923,
+     "bodyOutlineRoughAgainstFilm": {
+      "outlinePixels": [
+       2129,
+       2051
+      ],
+      "meanPx": 0.959,
+      "p99Px": 4.472,
+      "greatestPx": 12.0,
+      "greatestMm": 21.54,
+      "mmPerPx": 1.795,
+      "pixelsInOneOnly": 2049,
+      "pixelsInEither": 157821
+     },
+     "bodyOutlineRoughAfterAgainstBefore": {
+      "outlinePixels": [
+       2129,
+       2129
+      ],
+      "meanPx": 0.0,
+      "p99Px": 0.0,
+      "greatestPx": 0.0,
+      "greatestMm": 0.0,
+      "mmPerPx": 1.795,
+      "pixelsInOneOnly": 0,
+      "pixelsInEither": 155791
+     },
+     "feltBesideHand": {
+      "L": {
+       "pixels": 283,
+       "handAboveFeltM": 0.13,
+       "rough": 105.84,
+       "film": 106.17,
+       "roughNoCast": 117.69,
+       "filmNoCast": 118.43,
+       "before": 105.13,
+       "beforeNoCast": 117.69,
+       "roughAgainstFilm": 0.33,
+       "roughNoCastAgainstFilm": 11.52,
+       "shadowDepthRough": 11.85,
+       "shadowDepthFilm": 12.26,
+       "inFilmsShadow": {
+        "pixels": 117,
+        "rough": 92.39,
+        "film": 93.14,
+        "roughNoCast": 121.05,
+        "filmNoCast": 121.73,
+        "before": 90.66,
+        "beforeNoCast": 121.05,
+        "roughAgainstFilm": 0.75,
+        "roughNoCastAgainstFilm": 27.91
+       },
+       "afterAgainstBefore": 0.71
+      },
+      "R": {
+       "pixels": 684,
+       "handAboveFeltM": 0.066,
+       "rough": 87.37,
+       "film": 87.84,
+       "roughNoCast": 116.6,
+       "filmNoCast": 117.27,
+       "before": 87.08,
+       "beforeNoCast": 116.6,
+       "roughAgainstFilm": 0.47,
+       "roughNoCastAgainstFilm": 28.76,
+       "shadowDepthRough": 29.23,
+       "shadowDepthFilm": 29.43,
+       "inFilmsShadow": {
+        "pixels": 477,
+        "rough": 78.09,
+        "film": 78.67,
+        "roughNoCast": 120.0,
+        "filmNoCast": 120.6,
+        "before": 77.67,
+        "beforeNoCast": 120.0,
+        "roughAgainstFilm": 0.58,
+        "roughNoCastAgainstFilm": 41.33
+       },
+       "afterAgainstBefore": 0.29
+      }
+     },
+     "wholePictureMeanAbsRoughAgainstFilm": 5.42,
+     "wholePictureMeanAbsAfterAgainstBefore": 0.359,
+     "onTheBodyMeanAbsAfterAgainstBefore": 1.7
+    },
+    "x3": {
+     "sameCameraInBothTiers": false,
+     "fovDegrees": 26.276,
+     "depthOfTheManM": 1.252,
+     "bodyOutlineRoughAgainstFilm": {
+      "outlinePixels": [
+       3040,
+       2984
+      ],
+      "meanPx": 1.483,
+      "p99Px": 7.616,
+      "greatestPx": 22.627,
+      "greatestMm": 18.36,
+      "mmPerPx": 0.811,
+      "pixelsInOneOnly": 4782,
+      "pixelsInEither": 418550
+     },
+     "bodyOutlineRoughAfterAgainstBefore": {
+      "outlinePixels": [
+       3040,
+       3040
+      ],
+      "meanPx": 0.0,
+      "p99Px": 0.0,
+      "greatestPx": 0.0,
+      "greatestMm": 0.0,
+      "mmPerPx": 0.811,
+      "pixelsInOneOnly": 0,
+      "pixelsInEither": 413891
+     },
+     "feltBesideHand": {
+      "L": {
+       "pixels": 1977,
+       "handAboveFeltM": 0.13,
+       "rough": 104.26,
+       "film": 104.57,
+       "roughNoCast": 116.08,
+       "filmNoCast": 117.32,
+       "before": 103.57,
+       "beforeNoCast": 116.08,
+       "roughAgainstFilm": 0.31,
+       "roughNoCastAgainstFilm": 11.51,
+       "shadowDepthRough": 11.82,
+       "shadowDepthFilm": 12.75,
+       "inFilmsShadow": {
+        "pixels": 844,
+        "rough": 91.08,
+        "film": 91.2,
+        "roughNoCast": 118.76,
+        "filmNoCast": 120.03,
+        "before": 89.48,
+        "beforeNoCast": 118.76,
+        "roughAgainstFilm": 0.12,
+        "roughNoCastAgainstFilm": 27.56
+       },
+       "afterAgainstBefore": 0.69
+      },
+      "R": {
+       "pixels": 2855,
+       "handAboveFeltM": 0.066,
+       "rough": 98.23,
+       "film": 99.01,
+       "roughNoCast": 117.15,
+       "filmNoCast": 118.39,
+       "before": 97.75,
+       "beforeNoCast": 117.15,
+       "roughAgainstFilm": 0.78,
+       "roughNoCastAgainstFilm": 18.14,
+       "shadowDepthRough": 18.92,
+       "shadowDepthFilm": 19.38,
+       "inFilmsShadow": {
+        "pixels": 1533,
+        "rough": 86.08,
+        "film": 86.86,
+        "roughNoCast": 121.19,
+        "filmNoCast": 122.39,
+        "before": 85.18,
+        "beforeNoCast": 121.19,
+        "roughAgainstFilm": 0.78,
+        "roughNoCastAgainstFilm": 34.33
+       },
+       "afterAgainstBefore": 0.48
+      }
+     },
+     "wholePictureMeanAbsRoughAgainstFilm": 5.4,
+     "wholePictureMeanAbsAfterAgainstBefore": 1.26,
+     "onTheBodyMeanAbsAfterAgainstBefore": 2.58
+    }
+   }
+  }
+ }
+}

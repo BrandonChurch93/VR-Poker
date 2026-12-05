@@ -6,6 +6,7 @@ import type { ShowcaseConfig, Tier } from "../../../core/config";
 import { headFile, headSetOf, loadHead } from "../../../faces/head";
 import { loadFaceIndex, loadPerformances } from "../../../faces/store";
 import { joinDonnie, type BuiltDonnie } from "./man";
+import { packRoughGlass } from "./props";
 import { wearWorld } from "./wear";
 
 export interface BuiltDonnieFiles {
@@ -45,11 +46,25 @@ export const loadBuiltDonnie = async (o: LoadDonnieOptions): Promise<BuiltDonnie
     stepped: o.stepped,
   });
   man.root.userData.set = headSetOf(o.tier);
+  // The rough tier's glass is one mesh with one material and no shadow (B373, B412): props.ts packs the five.
+  if (o.tier === "rough") packRoughGlass(man.props.glass);
   man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);
   man.root.traverse((x) => {
     const mesh = x as THREE.Mesh;
     if (!mesh.isMesh) return;
-    mesh.castShadow = true;
+    // A mesh casts unless its file says it casts none: `extras.castShadow: false` on its node, which the loader
+    // puts in `userData` (the rough tier's share of the shadow pass, the lead's rulings B373 and B412). The
+    // rough glass says so too (props.ts). The same mark as Vince's loader reads.
+    mesh.castShadow = mesh.userData.castShadow !== false;
+    // A mesh whose file carries a shadow set after its own triangles (`extras.shadowDraw`, in indices) draws its
+    // own in the main pass and the set in the lamp's shadow pass: one draw in each, as the player's rough hand.
+    const set = mesh.userData.shadowDraw as { start: number; count: number } | undefined;
+    if (set && mesh.geometry.index && set.start + set.count <= mesh.geometry.index.count) {
+      const geometry = mesh.geometry;
+      geometry.setDrawRange(0, set.start);
+      mesh.onBeforeShadow = () => geometry.setDrawRange(set.start, set.count);
+      mesh.onAfterShadow = () => geometry.setDrawRange(0, set.start);
+    }
     mesh.receiveShadow = true;
     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
   });

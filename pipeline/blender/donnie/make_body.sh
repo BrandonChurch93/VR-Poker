@@ -38,6 +38,13 @@ fi
 
 python3 "$HERE/check_body_winding.py" "$OUT/donnie-body.film.glb" "$OUT/donnie-body.rough.glb"
 
+# The rough tier's share of the frame (the lead's rulings B373, B412, B419): the parts Blender wrote are packed
+# into two meshes and a shadow set (pipeline/blender/rough_pack.mjs, by the plan beside body.json). The parts
+# file is kept beside it; public/assets/men/donnie-body.rough.glb is a copy of the packed one. The film file is
+# not read and not written by the pack.
+mv "$OUT/donnie-body.rough.glb" "$OUT/donnie-body.rough.parts.glb"
+node pipeline/blender/rough_pack.mjs "$HERE/rough_pack.json" "$OUT/donnie-body.rough.parts.glb" "$OUT/donnie-body.rough.glb" --record "$OUT/rough_pack.record.json"
+
 if [ "$MODE" = "all" ]; then
   run --pose=standing --level=film --stills --samples=20
   run --pose=seated --level=film --actions="$HERE/actions.json" --stills --action-sheet --samples=16

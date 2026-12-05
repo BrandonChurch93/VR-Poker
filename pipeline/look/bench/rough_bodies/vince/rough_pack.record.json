@@ -1,0 +1,180 @@
+{
+  "meshes": [
+    {
+      "name": "vince_jacket",
+      "castShadow": false,
+      "painted": false,
+      "material": "vince_leather_jacket",
+      "triangles": 3508,
+      "shadowTriangles": null,
+      "corners": 2870,
+      "shadowParts": [],
+      "parts": [
+        {
+          "name": "vince_jacket",
+          "from": 3508,
+          "asked": 3508,
+          "triangles": 3508,
+          "corners": 2870,
+          "error": 0
+        }
+      ]
+    },
+    {
+      "name": "vince_body",
+      "castShadow": true,
+      "painted": true,
+      "material": "vince_painted",
+      "triangles": 4920,
+      "shadowTriangles": 1500,
+      "corners": 4992,
+      "shadowParts": [
+        {
+          "name": "vince_body",
+          "from": 1592,
+          "asked": 900,
+          "triangles": 900,
+          "corners": 476,
+          "error": 0.00106
+        },
+        {
+          "name": "vince_jacket",
+          "from": 3508,
+          "asked": 600,
+          "triangles": 600,
+          "corners": 322,
+          "error": 0.01262
+        }
+      ],
+      "parts": [
+        {
+          "name": "vince_body",
+          "from": 1592,
+          "asked": 1592,
+          "triangles": 1592,
+          "corners": 1308,
+          "error": 0,
+          "colour": [
+            0.669,
+            0.352,
+            0.257
+          ]
+        },
+        {
+          "name": "vince_turtleneck",
+          "from": 1504,
+          "asked": 1504,
+          "triangles": 1504,
+          "corners": 1102,
+          "error": 0,
+          "colour": [
+            0.335,
+            0.262,
+            0.164
+          ]
+        },
+        {
+          "name": "vince_trousers",
+          "from": 752,
+          "asked": 752,
+          "triangles": 752,
+          "corners": 560,
+          "error": 0,
+          "colour": [
+            0.057999998331069946,
+            0.06199999898672104,
+            0.07000000029802322
+          ]
+        },
+        {
+          "name": "vince_belt",
+          "from": 160,
+          "asked": 160,
+          "triangles": 160,
+          "corners": 166,
+          "error": 0,
+          "colour": [
+            0.009999999776482582,
+            0.009999999776482582,
+            0.012000000104308128
+          ]
+        },
+        {
+          "name": "vince_buckle",
+          "from": 80,
+          "asked": 80,
+          "triangles": 80,
+          "corners": 140,
+          "error": 0,
+          "colour": [
+            0.5799999833106995,
+            0.6000000238418579,
+            0.6399999856948853
+          ]
+        },
+        {
+          "name": "vince_buttons",
+          "from": 192,
+          "asked": 192,
+          "triangles": 192,
+          "corners": 320,
+          "error": 0,
+          "colour": [
+            0.00800000037997961,
+            0.00800000037997961,
+            0.009999999776482582
+          ]
+        },
+        {
+          "name": "vince_shoes",
+          "from": 640,
+          "asked": 640,
+          "triangles": 640,
+          "corners": 598,
+          "error": 0,
+          "colour": [
+            0.009999999776482582,
+            0.009999999776482582,
+            0.012000000104308128
+          ]
+        }
+      ]
+    }
+  ],
+  "kept": [
+    {
+      "name": "vince_standin_head",
+      "triangles": 448
+    }
+  ],
+  "man": "Vince",
+  "plan": "pipeline/blender/vince/rough_pack.json",
+  "planSha256": "ffde7dfc4297b4b6115b477b1e515a56a078477beaa9718929f60f86554fa65d",
+  "from": {
+    "file": "out/work/vince/vince-body.rough.parts.glb",
+    "bytes": 1192796,
+    "sha256": "2cc644539fba02832367f44288c9b611a3c67750e5212e9ada0f28e5dda8f5b4",
+    "meshes": 9,
+    "materials": 9
+  },
+  "to": {
+    "file": "out/work/vince/vince-body.rough.glb",
+    "bytes": 1294452,
+    "sha256": "a4526a589c5c434ff5644672c93cd32d7e436857ef45797fe17ef6400eb6f49b",
+    "meshes": 3,
+    "materials": 3,
+    "nodes": 57,
+    "joints": 50,
+    "animations": 33
+  },
+  "body": {
+    "meshes": 2,
+    "mainDraws": 2,
+    "shadowDraws": 1,
+    "trianglesInMainPass": 8428,
+    "trianglesInShadowPass": 1500,
+    "trianglesBothPasses": 9928,
+    "limit": 10000,
+    "under": true
+  }
+}
