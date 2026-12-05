@@ -1238,8 +1238,8 @@
       "comeDownShortM": 0.07,
       "pushSeconds": 0.28,
       "searchTickMsMost": 4,
-      "searchWorkATick": 700,
-      "note": "A bought thing Sal sends over the felt (rulings B357 and B361): it is carried in a low arc from his edge, comes down comeDownShortM before its landing place and is pushed that last stretch in pushSeconds. The whole way takes shop.slideAcrossSeconds. The lead rules the come-down again if it lies beyond the reach of Sal's hand, so it is a number here and not in the code. searchTickMsMost (ruling B365): the search for the landing place is done in slices while Sal takes the price and reaches under, and no tick may spend more than this many milliseconds on it on the build machine; tests/table.bought.spread.test.ts measures it. searchWorkATick is how much of the search one tick does (rulings B365 and B371): a count of the search's own steps, each weighted by what it cost on the build machine (landing.ts, COST), never the clock, so two plays of one take do the same work on the same tick; 700 is the count that was measured to meet searchTickMsMost."
+      "placesTriedMost": 20,
+      "note": "A bought thing Sal sends over the felt (rulings B357 and B361): it is carried in a low arc from his edge, comes down comeDownShortM before its landing place and is pushed that last stretch in pushSeconds. The whole way takes shop.slideAcrossSeconds. The lead rules the come-down again if it lies beyond the reach of Sal's hand, so it is a number here and not in the code. placesTriedMost (rulings B371, 3 and 4): on the tick a serve begins to slide the table looks at the places of the order's list (src/scenes/table/serve-places.json), first to last, and takes the first that is clear; this is the most places it looks at on that tick, and the most a list holds. It is a count, never the clock, so two plays of one take do the same work on the same tick. Nothing is done on the ticks before. searchTickMsMost: what the count is chosen to meet, in milliseconds a tick on the build machine (Headset: UNKNOWN); tests/table.bought.spread.test.ts measures it."
     }
   },
   "tiers": {

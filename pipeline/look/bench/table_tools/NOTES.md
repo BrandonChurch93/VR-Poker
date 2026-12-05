@@ -318,3 +318,46 @@ things to three places; put to the lead.
 
 `config.table.serve.searchWorkATick` (700) replaces `LANDING.sliceWork` (ruling B371, 3): a slice ends by a
 count of the search's own steps, never by the clock.
+
+## Dec 4, 2026, 8:25 PM MT: `world.shop.made`; the lists of places (ruling B371, 4); one order is one group (B380, 3)
+
+`world.shop.made` is read by the table in commit `d9fa379e` (its message says "Heartbeat": my heartbeat tool
+pushed the working copy's tree by mistake; the diff is the `made` change alone). `bought.ts`, `makeMade`;
+`tests/table.made.test.ts`.
+
+The search in slices is gone (`landingSteps`, `servePlans`, `tableNumber`, `searchWorkATick`). What stands:
+- `src/scenes/table/serve-places.json`: for each order of the menu up to `config.table.serve.placesTriedMost`
+  (20) places, first choice first. Made by `src/scenes/table/serve-list.ts` with the search (`landingFor`):
+  `npx tsx pipeline/table/make_serve_places.ts` (`--check` to compare). After a change to the layout, a size
+  in `kinds.ts`, `SAL_REACH`, `LANDING`, `config.table.serve` or T's key: make the file again, or
+  `tests/table.serve.places.test.ts` fails.
+- A list's order depends on the order's outline, the table's fixed layout AND T's key as `setPictureT` sets
+  it (the places with the most room on that table first, then places of the bare felt). Not on any tick's world.
+- While the game plays: nothing on the ticks before the slide. On the slide's tick `orderChoice` takes the
+  first place of the list that is clear (`firstClear`, landing.ts): what the order sweeps from its come-down
+  to its rest is `LANDING.clearLeastM` or more from every loose thing's own outline, and the arc over what
+  lies between is `arcMostM` or less. None clear: by the floor. Nothing is kept between ticks, so a world cut
+  at any tick lands the same.
+- MEASURED (build machine; Headset: UNKNOWN): worst tick of a serve 1.09 ms (whiskey bottle) against 4 ms;
+  with a thing moved by hand on each of the last 76 ticks, lighter 0.90 ms and 2 places looked at; the most
+  places a tick can look at is the list's length (20 for lighter and dice).
+- MEASURED against the search it replaces (a scratch comparison, 60 runs of 5 random orders on T's table):
+  orders on the felt by position in the run, search 60 37 33 30 23, list 60 37 33 29 22; the first order the
+  same place 60 of 60; mean room where both land 20.1 mm (search) and 18.5 mm (list). So after several
+  buys the list sends a thing by the floor a little more often than the search did, and lands with less room.
+- MEASURED: a fourth three of darts, with a die on each of the three places before it, goes by the floor.
+
+One order is one group: `orderKind(item)` is the one outline the place is chosen for (the box around two
+dice or three darts, `SERVE.besideM` 8 mm apart); `memberStep` is each thing's step from its middle;
+`serveWayOf` gives `item`, `count`, `index`, one `side` and one palm point in the room for the whole order.
+MEASURED: least gap between two things of an order on every tick of the way and at rest, 8.00 mm.
+
+The stick (B380, 4). MEASURED on T's table, sticks 0.28 to 0.32 m: the arc by the stick's own outline is
+0.090 to 0.091 m at the place the search takes; by the round bound the old search measured with it is 3.5 to
+7.7 m, over `arcMostM` 0.45. The old search turned a long thing through the same 12 turns. So the cause is
+the arc's measure, not a new turn.
+
+Arcs over 0.15 m with the group, MEASURED over every place of every list that is clear on T's table and on
+a later night's table (222 clear places): two, both over Vince's roll of bills: lighter place 10 at
+[-0.24, 0.10] 0.317 m, flare place 5 at [-0.22, 0.10] 0.438 m (0.087 m without the roll). The first places
+on T's table: 0.085 to 0.094 m.
