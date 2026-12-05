@@ -56899,6 +56899,70 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 12:23 PM MT",
    "file": "out/work/sound/rest-cuts/C9.04.take1.remake/C9.04.wav"
+  },
+  "37b59a2170fc71f229e198752eca6fa3d542d263ee5615b9fac39a7dcfa352b6:small.en": {
+   "text": "I said I quit.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.917
+    },
+    {
+     "w": "said",
+     "start": 0.3,
+     "end": 0.54,
+     "p": 0.99
+    },
+    {
+     "w": "I",
+     "start": 0.54,
+     "end": 0.7,
+     "p": 0.941
+    },
+    {
+     "w": "quit.",
+     "start": 0.7,
+     "end": 1.02,
+     "p": 0.947
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:23 PM MT",
+   "file": "audio/voice/source/G4.09.take1.wav"
+  },
+  "8f7ca144f633b9409619b68a0a685c6157a76a342868e29d7322a584458141ae:small.en": {
+   "text": "I said I quit.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.937
+    },
+    {
+     "w": "said",
+     "start": 0.2,
+     "end": 0.44,
+     "p": 0.993
+    },
+    {
+     "w": "I",
+     "start": 0.44,
+     "end": 0.58,
+     "p": 0.948
+    },
+    {
+     "w": "quit.",
+     "start": 0.58,
+     "end": 0.9,
+     "p": 0.954
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:23 PM MT",
+   "file": "out/work/sound/rest-cuts/G4.09.take1/G4.09.wav"
   }
  },
  "rows": {
@@ -79632,6 +79696,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:21 PM MT"
+  },
+  "G4.09": {
+   "id": "G4.09",
+   "piece": "rest9",
+   "take": "G4.09.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I said I quit.",
+   "cut": {
+    "file": "audio/voice/source/G4.09.take1.wav",
+    "start": 0.1,
+    "end": 1.44
+   },
+   "sha256": "8f7ca144f633b940",
+   "first": {
+    "model": "small.en",
+    "heard": "I said I quit.",
+    "pass": true,
+    "want": [
+     "i",
+     "said",
+     "i",
+     "quit"
+    ],
+    "got": [
+     "i",
+     "said",
+     "i",
+     "quit"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:23 PM MT"
   }
  }
 }

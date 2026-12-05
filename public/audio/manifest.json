@@ -27410,6 +27410,54 @@
     ]
    }
   },
+  "G4.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G4.09",
+     "seconds": 1.34,
+     "loop": null,
+     "lufs": -21.2,
+     "peakDb": -5.2,
+     "index": 0,
+     "id": "G4.09",
+     "take": 1,
+     "source": "audio/voice/cuts/G4.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.22
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.06,
+      "end": 0.22
+     },
+     {
+      "w": "said",
+      "start": 0.3,
+      "end": 0.46
+     },
+     {
+      "w": "I",
+      "start": 0.54,
+      "end": 0.62
+     },
+     {
+      "w": "quit.",
+      "start": 0.7,
+      "end": 1.02
+     }
+    ]
+   }
+  },
   "G4.23": {
    "kind": "line",
    "pieces": [
@@ -96404,6 +96452,89 @@
       },
       "lufs": -19.7,
       "timing": "public/audio/mp3/voice/G3.10.json"
+     }
+    }
+   },
+   {
+    "id": "G4.09",
+    "piece": "G4.09",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/G4.09.wav",
+    "gainDb": 0,
+    "seconds": 1.34,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.22
+     },
+     "firstWordAfterSound": 0.03,
+     "words": [
+      {
+       "w": "I",
+       "start": 0.06,
+       "end": 0.22
+      },
+      {
+       "w": "said",
+       "start": 0.3,
+       "end": 0.46
+      },
+      {
+       "w": "I",
+       "start": 0.54,
+       "end": 0.62
+      },
+      {
+       "w": "quit.",
+       "start": 0.7,
+       "end": 1.02
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G4.09.ogg",
+      "bytes": 11281,
+      "sha256": "9491801db2244665",
+      "seconds": 1.34,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 64320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.340 s on disk against 1.340 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.2 dB against -5.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -21.2,
+      "timing": "public/audio/opus/voice/G4.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G4.09.mp3",
+      "bytes": 11156,
+      "sha256": "05ed80fd3c263be0",
+      "seconds": 1.34,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 64320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.340 s on disk against 1.340 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.9 dB against -5.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.3,
+      "timing": "public/audio/mp3/voice/G4.09.json"
      }
     }
    },

@@ -1,0 +1,138 @@
+{
+ "id": "G4.09",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "G4.09",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G4.09.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, quiet] I said I quit.",
+ "scene": {
+  "file": "audio/voice/source/G4.09.take1.wav",
+  "start": 0.1,
+  "end": 1.44
+ },
+ "seconds": 1.34,
+ "words": {
+  "start": 0.06,
+  "end": 1.42
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.033,
+   "end": 0.06
+  },
+  {
+   "c": "I",
+   "start": 0.06,
+   "end": 0.22
+  },
+  {
+   "c": " ",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": "s",
+   "start": 0.3,
+   "end": 0.34
+  },
+  {
+   "c": "a",
+   "start": 0.34,
+   "end": 0.38
+  },
+  {
+   "c": "i",
+   "start": 0.38,
+   "end": 0.42
+  },
+  {
+   "c": "d",
+   "start": 0.42,
+   "end": 0.46
+  },
+  {
+   "c": " ",
+   "start": 0.46,
+   "end": 0.54
+  },
+  {
+   "c": "I",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": " ",
+   "start": 0.62,
+   "end": 0.7
+  },
+  {
+   "c": "q",
+   "start": 0.7,
+   "end": 0.78
+  },
+  {
+   "c": "u",
+   "start": 0.78,
+   "end": 0.86
+  },
+  {
+   "c": "i",
+   "start": 0.86,
+   "end": 0.94
+  },
+  {
+   "c": "t",
+   "start": 0.94,
+   "end": 1.02
+  },
+  {
+   "c": ".",
+   "start": 1.02,
+   "end": 1.42
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.06,
+   "end": 0.22
+  },
+  {
+   "w": "said",
+   "start": 0.3,
+   "end": 0.46
+  },
+  {
+   "w": "I",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "w": "quit.",
+   "start": 0.7,
+   "end": 1.02
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "8f7ca144f633b940",
+  "sound": {
+   "from": 0.03,
+   "to": 1.22
+  },
+  "firstWordAfterSound": 0.03
+ }
+}
