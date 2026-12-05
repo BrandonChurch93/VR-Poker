@@ -12441,6 +12441,84 @@
     ]
    }
   },
+  "B8.03": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B8.03",
+     "seconds": 3.25,
+     "loop": null,
+     "lufs": -17.5,
+     "peakDb": -1.5,
+     "index": 0,
+     "id": "B8.03",
+     "take": 1,
+     "source": "audio/voice/cuts/B8.03.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.14
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "You",
+      "start": 0.04,
+      "end": 0.12
+     },
+     {
+      "w": "want",
+      "start": 0.201,
+      "end": 0.321
+     },
+     {
+      "w": "to",
+      "start": 0.361,
+      "end": 0.421
+     },
+     {
+      "w": "see",
+      "start": 0.502,
+      "end": 0.662
+     },
+     {
+      "w": "them,",
+      "start": 0.742,
+      "end": 0.883
+     },
+     {
+      "w": "you",
+      "start": 1.324,
+      "end": 1.424
+     },
+     {
+      "w": "pay",
+      "start": 1.565,
+      "end": 1.745
+     },
+     {
+      "w": "like",
+      "start": 1.826,
+      "end": 1.986
+     },
+     {
+      "w": "everybody",
+      "start": 2.106,
+      "end": 2.568
+     },
+     {
+      "w": "else.",
+      "start": 2.728,
+      "end": 2.889
+     }
+    ]
+   }
+  },
   "B8.06": {
    "kind": "line",
    "pieces": [
@@ -69226,6 +69304,133 @@
       },
       "lufs": -20.2,
       "timing": "public/audio/mp3/voice/B8.01.json"
+     }
+    }
+   },
+   {
+    "id": "B8.03",
+    "piece": "B8.03",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/B8.03.wav",
+    "gainDb": 0,
+    "seconds": 3.25,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.14
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "them,",
+       "by": 0.068,
+       "timing": 0.81,
+       "tool": 0.742
+      },
+      "end": {
+       "w": "else.",
+       "by": 0.121,
+       "timing": 3.01,
+       "tool": 2.889
+      }
+     },
+     "words": [
+      {
+       "w": "You",
+       "start": 0.04,
+       "end": 0.12
+      },
+      {
+       "w": "want",
+       "start": 0.201,
+       "end": 0.321
+      },
+      {
+       "w": "to",
+       "start": 0.361,
+       "end": 0.421
+      },
+      {
+       "w": "see",
+       "start": 0.502,
+       "end": 0.662
+      },
+      {
+       "w": "them,",
+       "start": 0.742,
+       "end": 0.883
+      },
+      {
+       "w": "you",
+       "start": 1.324,
+       "end": 1.424
+      },
+      {
+       "w": "pay",
+       "start": 1.565,
+       "end": 1.745
+      },
+      {
+       "w": "like",
+       "start": 1.826,
+       "end": 1.986
+      },
+      {
+       "w": "everybody",
+       "start": 2.106,
+       "end": 2.568
+      },
+      {
+       "w": "else.",
+       "start": 2.728,
+       "end": 2.889
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B8.03.ogg",
+      "bytes": 29943,
+      "sha256": "d70d3c6df0d0781f",
+      "seconds": 3.25,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 156000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.250 s on disk against 3.250 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.5,
+      "timing": "public/audio/opus/voice/B8.03.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B8.03.mp3",
+      "bytes": 26516,
+      "sha256": "433d4e7d32d7e0ff",
+      "seconds": 3.25,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 156000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.250 s on disk against 3.250 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.5,
+      "timing": "public/audio/mp3/voice/B8.03.json"
      }
     }
    },

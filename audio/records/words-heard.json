@@ -58309,6 +58309,266 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:40 PM MT",
    "file": "out/work/sound/rest-cuts/B12.22.take1/B12.22.wav"
+  },
+  "a8861d32224095d9ea14a56f7116d1c537b0c6f5e3becc2d07350b0d8e7b0097:small.en": {
+   "text": "You wanna see them, you pay like everybody else.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.812
+    },
+    {
+     "w": "wanna",
+     "start": 0.28,
+     "end": 0.46,
+     "p": 0.596
+    },
+    {
+     "w": "see",
+     "start": 0.46,
+     "end": 0.78,
+     "p": 0.992
+    },
+    {
+     "w": "them,",
+     "start": 0.78,
+     "end": 1.02,
+     "p": 0.979
+    },
+    {
+     "w": "you",
+     "start": 1.38,
+     "end": 1.56,
+     "p": 0.98
+    },
+    {
+     "w": "pay",
+     "start": 1.56,
+     "end": 1.82,
+     "p": 0.983
+    },
+    {
+     "w": "like",
+     "start": 1.82,
+     "end": 2.08,
+     "p": 0.995
+    },
+    {
+     "w": "everybody",
+     "start": 2.08,
+     "end": 2.54,
+     "p": 0.972
+    },
+    {
+     "w": "else.",
+     "start": 2.54,
+     "end": 3,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:41 PM MT",
+   "file": "audio/voice/source/B8.03.take1.wav"
+  },
+  "a8861d32224095d9ea14a56f7116d1c537b0c6f5e3becc2d07350b0d8e7b0097:medium.en": {
+   "text": "You want to see them, you pay like everybody else.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.887
+    },
+    {
+     "w": "want",
+     "start": 0.3,
+     "end": 0.46,
+     "p": 0.517
+    },
+    {
+     "w": "to",
+     "start": 0.46,
+     "end": 0.62,
+     "p": 0.997
+    },
+    {
+     "w": "see",
+     "start": 0.62,
+     "end": 0.8,
+     "p": 0.999
+    },
+    {
+     "w": "them,",
+     "start": 0.8,
+     "end": 1.06,
+     "p": 0.995
+    },
+    {
+     "w": "you",
+     "start": 1.48,
+     "end": 1.58,
+     "p": 0.976
+    },
+    {
+     "w": "pay",
+     "start": 1.58,
+     "end": 1.86,
+     "p": 0.985
+    },
+    {
+     "w": "like",
+     "start": 1.86,
+     "end": 2.12,
+     "p": 0.995
+    },
+    {
+     "w": "everybody",
+     "start": 2.12,
+     "end": 2.6,
+     "p": 0.967
+    },
+    {
+     "w": "else.",
+     "start": 2.6,
+     "end": 3,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:41 PM MT",
+   "file": "audio/voice/source/B8.03.take1.wav"
+  },
+  "a4635ed2d0f230356442a05973fb2c67655df977ca8ea9d8a4f8166bde510d8a:small.en": {
+   "text": "You wanna see them, you pay like everybody else.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.763
+    },
+    {
+     "w": "wanna",
+     "start": 0.18,
+     "end": 0.34,
+     "p": 0.695
+    },
+    {
+     "w": "see",
+     "start": 0.34,
+     "end": 0.66,
+     "p": 0.991
+    },
+    {
+     "w": "them,",
+     "start": 0.66,
+     "end": 0.92,
+     "p": 0.975
+    },
+    {
+     "w": "you",
+     "start": 1.24,
+     "end": 1.48,
+     "p": 0.981
+    },
+    {
+     "w": "pay",
+     "start": 1.48,
+     "end": 1.72,
+     "p": 0.982
+    },
+    {
+     "w": "like",
+     "start": 1.72,
+     "end": 1.98,
+     "p": 0.995
+    },
+    {
+     "w": "everybody",
+     "start": 1.98,
+     "end": 2.38,
+     "p": 0.975
+    },
+    {
+     "w": "else.",
+     "start": 2.38,
+     "end": 2.88,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:41 PM MT",
+   "file": "out/work/sound/rest-cuts/B8.03.take1/B8.03.wav"
+  },
+  "a4635ed2d0f230356442a05973fb2c67655df977ca8ea9d8a4f8166bde510d8a:medium.en": {
+   "text": "You want to see them, you pay like everybody else.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.875
+    },
+    {
+     "w": "want",
+     "start": 0.18,
+     "end": 0.34,
+     "p": 0.457
+    },
+    {
+     "w": "to",
+     "start": 0.34,
+     "end": 0.52,
+     "p": 0.997
+    },
+    {
+     "w": "see",
+     "start": 0.52,
+     "end": 0.68,
+     "p": 0.999
+    },
+    {
+     "w": "them,",
+     "start": 0.68,
+     "end": 0.96,
+     "p": 0.995
+    },
+    {
+     "w": "you",
+     "start": 1.34,
+     "end": 1.46,
+     "p": 0.973
+    },
+    {
+     "w": "pay",
+     "start": 1.46,
+     "end": 1.74,
+     "p": 0.982
+    },
+    {
+     "w": "like",
+     "start": 1.74,
+     "end": 2.02,
+     "p": 0.996
+    },
+    {
+     "w": "everybody",
+     "start": 2.02,
+     "end": 2.48,
+     "p": 0.961
+    },
+    {
+     "w": "else.",
+     "start": 2.48,
+     "end": 2.88,
+     "p": 0.998
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:41 PM MT",
+   "file": "out/work/sound/rest-cuts/B8.03.take1/B8.03.wav"
   }
  },
  "rows": {
@@ -81824,6 +82084,99 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:40 PM MT"
+  },
+  "B8.03": {
+   "id": "B8.03",
+   "piece": "rest9",
+   "take": "B8.03.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "You want to see them, you pay like everybody else.",
+   "cut": {
+    "file": "audio/voice/source/B8.03.take1.wav",
+    "start": 0.11,
+    "end": 3.36
+   },
+   "sha256": "a4635ed2d0f23035",
+   "first": {
+    "model": "small.en",
+    "heard": "You wanna see them, you pay like everybody else.",
+    "pass": false,
+    "want": [
+     "you",
+     "want",
+     "to",
+     "see",
+     "them",
+     "you",
+     "pay",
+     "like",
+     "everybody",
+     "else"
+    ],
+    "got": [
+     "you",
+     "wanna",
+     "see",
+     "them",
+     "you",
+     "pay",
+     "like",
+     "everybody",
+     "else"
+    ],
+    "missing": [
+     "want",
+     "to"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "wanna"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "You want to see them, you pay like everybody else.",
+    "pass": true,
+    "want": [
+     "you",
+     "want",
+     "to",
+     "see",
+     "them",
+     "you",
+     "pay",
+     "like",
+     "everybody",
+     "else"
+    ],
+    "got": [
+     "you",
+     "want",
+     "to",
+     "see",
+     "them",
+     "you",
+     "pay",
+     "like",
+     "everybody",
+     "else"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 12:41 PM MT"
   }
  }
 }

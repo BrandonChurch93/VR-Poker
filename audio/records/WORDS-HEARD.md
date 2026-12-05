@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 473 cut files heard; 448 pass (22 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 28 not failed and named to listen to first.
+Counts: 474 cut files heard; 449 pass (23 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 28 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -64,7 +64,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (448)
+## Passed (449)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -424,6 +424,7 @@ None.
 | `B7.03` | rest9 | Nice pair. | Nice pair. | not needed | passed |
 | `B7.11` | rest9 | New guy, you're showing the whole table your hand. | New guy, you're showing the whole table your hand. | not needed | passed |
 | `B8.01` | rest9 | Private. | Private. | not needed | passed |
+| `B8.03` | rest9 | You want to see them, you pay like everybody else. | You wanna see them, you pay like everybody else. | You want to see them, you pay like everybody else. | passed |
 | `B8.06` | rest9 | No peeking! That's my move. | No peeking! That's my move! | not needed | passed |
 | `B8.10` | rest9 | At my table we look at our own cards — mostly. | At my table, we look at our own cards, mostly. | not needed | passed |
 | `B9.01` | rest9 | Hey, hey! Hands out of the pot. | Hey, hey, hands out of the pot! | not needed | passed |
