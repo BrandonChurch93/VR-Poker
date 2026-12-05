@@ -2,6 +2,7 @@
 // reads the talk, the hands and the game and writes which captions show and where they hang, whether
 // the help is open, the name of the player's hand, and which screen the page is on.
 // init and step run with no browser; the drawing is in words3d.ts, loaded only by build.
+import { copy } from "../copy";
 import type { ManName } from "../game/events";
 import type { ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
@@ -182,12 +183,29 @@ interface WorldUiCache {
   linesKey: string;
   cardsSig: string;
   rankingOpenLinear: number;
+  refusalTurnKey: string;
+  refusalCount: number;
+  refusalText: string | null;
+  refusalUntilTick: number;
 }
 const uiCacheMap = new WeakMap<object, WorldUiCache>();
 const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
   let c = uiCacheMap.get(world);
   if (!c) {
-    c = { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "", rankingOpenLinear: 0 };
+    c = {
+      slideTargets: new Map(),
+      lastCheckTick: -999,
+      headP: [0, 0, 0],
+      headQ: [0, 0, 0, 1],
+      actionsKey: "",
+      linesKey: "",
+      cardsSig: "",
+      rankingOpenLinear: 0,
+      refusalTurnKey: "",
+      refusalCount: 0,
+      refusalText: null,
+      refusalUntilTick: -1,
+    };
     uiCacheMap.set(world, c);
   }
   return c;
@@ -197,8 +215,22 @@ const init = (world: World, ctx: Ctx): void => {
   // The capture switch (config captions.captureSwitch) may already have been set on the slice; it is kept.
   const on = world.ui ? world.ui.captionsOn : ctx.config.captions.on;
   world.ui = { captionsOn: on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
-  (world.ui as { rankingOpen?: number }).rankingOpen = 0;
-  uiCacheMap.set(world, { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "", rankingOpenLinear: 0 });
+  (world.ui as { rankingOpen?: number; refusalLine?: string | null }).rankingOpen = 0;
+  (world.ui as { rankingOpen?: number; refusalLine?: string | null }).refusalLine = null;
+  uiCacheMap.set(world, {
+    slideTargets: new Map(),
+    lastCheckTick: -999,
+    headP: [0, 0, 0],
+    headQ: [0, 0, 0, 1],
+    actionsKey: "",
+    linesKey: "",
+    cardsSig: "",
+    rankingOpenLinear: 0,
+    refusalTurnKey: "",
+    refusalCount: 0,
+    refusalText: null,
+    refusalUntilTick: -1,
+  });
   helpFoldMap.set(world, { foldedDown: false, foldSince: 0 });
 };
 
@@ -286,6 +318,37 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   cache.rankingOpenLinear = Math.max(0, Math.min(1, cache.rankingOpenLinear + (rkHeld ? rkRate : -rkRate)));
   const s = cache.rankingOpenLinear;
   (u as { rankingOpen?: number }).rankingOpen = s * s * (3 - 2 * s);
+
+  // B397 (d): Refusal line — shown for 3 s at the hand-name plate's place after two refused moves in one turn;
+  // never shown on the first refusal; per-turn count resets when the turn passes.
+  const turnKey = `${view?.handNumber ?? 0}|${view?.stage ?? ""}|${world.game.pending?.actor ?? ""}|${world.game.pending?.what ?? ""}`;
+  const turnPassed =
+    (cache.refusalTurnKey !== "" && turnKey !== cache.refusalTurnKey) ||
+    world.game.happenings.some(
+      (h) =>
+        h.kind === "hand_started" ||
+        h.kind === "hand_ended" ||
+        h.kind === "turn_started" ||
+        h.kind === "draw_turn_started" ||
+        ((h.kind === "move" || h.kind === "cards_swapped" || h.kind === "ante_paid") && h.seat === "You"),
+    );
+  cache.refusalTurnKey = turnKey;
+  if (turnPassed) {
+    cache.refusalCount = 0;
+    cache.refusalText = null;
+    cache.refusalUntilTick = -1;
+  }
+  const refusalTicks = Math.max(1, Math.round(3 * ctx.clock.tickHz));
+  for (const h of world.game.happenings) {
+    if (h.kind !== "move_refused") continue;
+    cache.refusalCount += 1;
+    if (cache.refusalCount >= 2) {
+      cache.refusalText = copy.world.refusal[h.reason] ?? copy.world.refusal.not_now;
+      cache.refusalUntilTick = tick + refusalTicks;
+    }
+  }
+  (u as { refusalLine?: string | null }).refusalLine =
+    cache.refusalText !== null && tick < cache.refusalUntilTick ? cache.refusalText : null;
 
   // Captions: every spoken line being said shows the part of its words that is due now.
   const before = u.captions;
