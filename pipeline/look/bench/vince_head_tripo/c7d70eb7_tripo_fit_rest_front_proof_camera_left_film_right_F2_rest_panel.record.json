@@ -1,0 +1,70 @@
+{
+ "made": "Dec 5, 2026, 20:31 UTC",
+ "agent": "vince_head_builder",
+ "commit": "c7d70eb7c8caf8ab77b09b14b37d658d0eb733b2",
+ "changes": "0",
+ "what": "left: the film tier of the fitted head at rest (the old head's points laid onto his file's surface, his colour and a normal picture drawn by nearest places, eyeballs that turn, the mouth's inside, the toothpick; no shape set), alone, from the front through the old head's proof camera. right: a copy of F2's top-left (rest) panel. Same metres a pixel; the panel's eye line (the middle of its four eye corners) on the row where the old head's fitted eye line stood",
+ "sourceFile": {
+  "name": "vince_head_tripo_e754451b.glb",
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "note": "Brandon's Tripo head, outside git (lead's B971)"
+ },
+ "filmSha256": "73ba2210fe05545ceca162f60f9beef6ddb053185287d7e21ef78da80e1fc381",
+ "roughSha256": "4f501e909c3a7f37206edf5f2f7172e26ca22964a98733a799bdf3503b5f90b9",
+ "tiers": {
+  "film": {
+   "file": "vince-head.film.glb",
+   "bytes": 9558552,
+   "sha256": "73ba2210fe05545ceca162f60f9beef6ddb053185287d7e21ef78da80e1fc381",
+   "points": 28571,
+   "triangles": 51949,
+   "draws": 8,
+   "shapes": 68
+  },
+  "rough": {
+   "file": "vince-head.rough.glb",
+   "bytes": 3384532,
+   "sha256": "4f501e909c3a7f37206edf5f2f7172e26ca22964a98733a799bdf3503b5f90b9",
+   "points": 7986,
+   "triangles": 13664,
+   "draws": 4,
+   "shapes": 68
+  }
+ },
+ "eyeballMiddlesMm": {
+  "left": [
+   47.81,
+   -1.33,
+   4.27
+  ],
+  "right": [
+   -52.84,
+   -2.72,
+   1.31
+  ]
+ },
+ "eyeballRadiusM": 0.028,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "jpegQuality": 90,
+ "sha256": "504cee084fc8c62522e793068ae48bda9ea655fa1a07cc4304c1449bbc6d96c1",
+ "engine": "Cycles, CPU",
+ "light": "Cycles, CPU; the old head's proof lamp and even sky (pipeline/heads/vince/vince.json proofs.lamp), one wide lamp from his upper left front; in the view from the side it burns at proofs.lampSide.wattsShare. The head alone, no body: nothing in the picture is mirrored.",
+ "metresPerPixel": 0.0006086956521739131,
+ "sheetEyeLineRow": 392.64285714285717,
+ "samples": 64,
+ "view": {
+  "centreM": [
+   0,
+   -0.045,
+   -0.045
+  ],
+  "heightM": 0.56,
+  "direction": [
+   0,
+   -1,
+   0
+  ],
+  "lampWattsShare": 1.0
+ }
+}

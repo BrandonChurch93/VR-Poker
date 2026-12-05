@@ -1,0 +1,463 @@
+{
+ "source": {
+  "file": "vince_head_tripo_e754451b.glb",
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6"
+ },
+ "kinds": {
+  "file": "vince.kinds.tri.npz",
+  "from": "the hair builder's commit a9092a3e on agent/head-donnie-hair, pipeline/look/bench/donnie_hair/tripo/vince.kinds.tri.npz: one kind a triangle in the file's own order; 1 skin, 2 hair, 3 brow, 5 eye, 6 lip, 7 cloth, 9 not told"
+ },
+ "neck": {
+  "how": "the neck's colour is taken from the file's own skin 5 to 10 mm above the cut, by the angle round the neck (middle colour of the 40 nearest places, evened over 3 points of the ring); the band under 5 mm over the cut is drawn toward it too",
+  "ringRgbLowestHighest": [
+   [
+    203,
+    119,
+    111
+   ],
+   [
+    212,
+    128,
+    117
+   ]
+  ],
+  "stillHeadNeckRgb": [
+   203,
+   120,
+   111
+  ]
+ },
+ "eyeballs": {
+  "radiusM": 0.028,
+  "oldRadiusM": 0.028,
+  "left": {
+   "openingMm": {
+    "x": [
+     29.1,
+     72.9
+    ],
+    "y": [
+     -8.2,
+     6.8
+    ]
+   },
+   "byRadius": {
+    "28": {
+     "middleMm": [
+      47.81,
+      -1.33,
+      4.27
+     ],
+     "lidSkinInsideTheBallMm": {
+      "most": 1.67,
+      "p99": 1.2,
+      "placesOver0.3": 416
+     },
+     "paintedEyeOffTheBallMm": {
+      "rms": 1.04,
+      "lowest": -2.09,
+      "highest": 3.13
+     }
+    },
+    "26": {
+     "middleMm": [
+      48.04,
+      -1.35,
+      6.51
+     ],
+     "lidSkinInsideTheBallMm": {
+      "most": 0.29,
+      "p99": 0.08,
+      "placesOver0.3": 0
+     },
+     "paintedEyeOffTheBallMm": {
+      "rms": 1.06,
+      "lowest": -2.28,
+      "highest": 3.0
+     }
+    },
+    "24": {
+     "middleMm": [
+      48.28,
+      -1.37,
+      8.77
+     ],
+     "lidSkinInsideTheBallMm": {
+      "most": 0.03,
+      "p99": -0.5,
+      "placesOver0.3": 0
+     },
+     "paintedEyeOffTheBallMm": {
+      "rms": 1.16,
+      "lowest": -2.48,
+      "highest": 2.87
+     }
+    }
+   },
+   "openingMiddleMm": [
+    51.0,
+    -0.73
+   ]
+  },
+  "right": {
+   "openingMm": {
+    "x": [
+     -80.2,
+     -37.6
+    ],
+    "y": [
+     -10.5,
+     5.2
+    ]
+   },
+   "byRadius": {
+    "28": {
+     "middleMm": [
+      -52.84,
+      -2.72,
+      1.31
+     ],
+     "lidSkinInsideTheBallMm": {
+      "most": 1.14,
+      "p99": 0.44,
+      "placesOver0.3": 196
+     },
+     "paintedEyeOffTheBallMm": {
+      "rms": 1.0,
+      "lowest": -2.18,
+      "highest": 1.86
+     }
+    },
+    "26": {
+     "middleMm": [
+      -54.01,
+      -2.72,
+      3.23
+     ],
+     "lidSkinInsideTheBallMm": {
+      "most": 0.46,
+      "p99": 0.06,
+      "placesOver0.3": 31
+     },
+     "paintedEyeOffTheBallMm": {
+      "rms": 1.01,
+      "lowest": -2.21,
+      "highest": 2.42
+     }
+    },
+    "24": {
+     "middleMm": [
+      -55.19,
+      -2.68,
+      5.14
+     ],
+     "lidSkinInsideTheBallMm": {
+      "most": 0.3,
+      "p99": -0.11,
+      "placesOver0.3": 1
+     },
+     "paintedEyeOffTheBallMm": {
+      "rms": 1.15,
+      "lowest": -2.36,
+      "highest": 3.25
+     }
+    }
+   },
+   "openingMiddleMm": [
+    -58.92,
+    -2.64
+   ]
+  },
+  "middlesMm": {
+   "left": [
+    47.81,
+    -1.33,
+    4.27
+   ],
+   "right": [
+    -52.84,
+    -2.72,
+    1.31
+   ]
+  }
+ },
+ "landmarks": {
+  "pairs": 430,
+  "kept": 367,
+  "leftOutBySieve": [
+   8,
+   9,
+   11,
+   32,
+   34,
+   59,
+   60,
+   64,
+   68,
+   71,
+   75,
+   77,
+   96,
+   97,
+   98,
+   99,
+   135,
+   137,
+   138,
+   139,
+   146,
+   147,
+   151,
+   166,
+   177,
+   187,
+   192,
+   212,
+   213,
+   214,
+   227,
+   235,
+   240,
+   278,
+   289,
+   290,
+   294,
+   301,
+   305,
+   307,
+   309,
+   326,
+   327,
+   328,
+   331,
+   343,
+   358,
+   364,
+   366,
+   367,
+   369,
+   371,
+   375,
+   376,
+   392,
+   401,
+   411,
+   416,
+   433,
+   439,
+   455,
+   460,
+   467
+  ]
+ },
+ "bend": {
+  "landmarkPairs": 367,
+  "eyeballFrontPlaces": 64,
+  "ringPlaces": 47,
+  "kernel": "linear",
+  "steps": [
+   {
+    "asked": 2000,
+    "found": 1917,
+    "offBeforeMm": {
+     "middle": 4.91,
+     "p95": 22.14
+    },
+    "smoothing": 30.0,
+    "reachMm": 30.0
+   },
+   {
+    "asked": 2000,
+    "found": 1951,
+    "offBeforeMm": {
+     "middle": 3.38,
+     "p95": 15.17
+    },
+    "smoothing": 10.0,
+    "reachMm": 30.0
+   },
+   {
+    "asked": 2000,
+    "found": 1951,
+    "offBeforeMm": {
+     "middle": 2.58,
+     "p95": 9.53
+    },
+    "smoothing": 5.0,
+    "reachMm": 25.0
+   },
+   {
+    "asked": 2000,
+    "found": 1950,
+    "offBeforeMm": {
+     "middle": 2.03,
+     "p95": 8.05
+    },
+    "smoothing": 3.0,
+    "reachMm": 20.0
+   },
+   {
+    "asked": 2000,
+    "found": 1945,
+    "offBeforeMm": {
+     "middle": 1.71,
+     "p95": 6.68
+    },
+    "smoothing": 2.0,
+    "reachMm": 15.0
+   },
+   {
+    "asked": 2000,
+    "found": 1935,
+    "offBeforeMm": {
+     "middle": 1.48,
+     "p95": 5.65
+    },
+    "smoothing": 1.5,
+    "reachMm": 12.0
+   },
+   {
+    "asked": 2000,
+    "found": 1929,
+    "offBeforeMm": {
+     "middle": 1.3,
+     "p95": 4.97
+    },
+    "smoothing": 1.0,
+    "reachMm": 10.0
+   }
+  ]
+ },
+ "tiers": {
+  "film": {
+   "written": {
+    "file": "vince-head.film.glb",
+    "bytes": 9558552,
+    "sha256": "73ba2210fe05545ceca162f60f9beef6ddb053185287d7e21ef78da80e1fc381",
+    "points": 28571,
+    "triangles": 51949,
+    "draws": 8,
+    "shapes": 68
+   },
+   "laid": {
+    "points": 25797,
+    "showingTriangles": 30551,
+    "showingTrianglesTurnedOver": {
+     "afterTheBend": 1,
+     "afterThePress": 209
+    },
+    "pressedOntoHisSurface": 16798,
+    "noPlaceFound": 139,
+    "pressStepMm": {
+     "middle": 1.45,
+     "p95": 5.11,
+     "most": 18.04
+    },
+    "skinPushedOutOfTheEyeballs": 952,
+    "mouthPointsPushedUnderHisSurface": 45,
+    "show": 16053,
+    "inTheEyeOpenings": 2268,
+    "behindTheLips": 673,
+    "skinUnderTheHair": 884,
+    "mouthParts": 5919,
+    "shapes": {
+     "names": 68,
+     "movesStilledOnHisHairOrCloth": 1619,
+     "largestStilledMoveMm": 35.23,
+     "movesStored": 455106,
+     "movesUnder0.1MmLeftOut": 90301
+    }
+   },
+   "drawn": {
+    "charts": 131,
+    "chartsMadeHere": 138,
+    "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": 136,
+    "seamCopies": 1878,
+    "headPoints": 27675,
+    "headTriangles": 50497,
+    "colourPicture": 2048,
+    "colourBytes": 320389,
+    "normalPicture": 1024,
+    "normalBytes": 694990,
+    "texelsDrawn": 2085695,
+    "texelsInTheEyeOpeningsOrBehindTheLips": 9151,
+    "texelsLeftFlat": 51299,
+    "turnFromTheLaidSurfaceToHisDegrees": {
+     "middle": 8.63,
+     "p95": 53.57
+    },
+    "farthestHisSurfaceFromATexelMm": 51.79
+   },
+   "toothpickM": [
+    0.02746,
+    -0.10968,
+    0.05222
+   ]
+  },
+  "rough": {
+   "written": {
+    "file": "vince-head.rough.glb",
+    "bytes": 3384532,
+    "sha256": "4f501e909c3a7f37206edf5f2f7172e26ca22964a98733a799bdf3503b5f90b9",
+    "points": 7986,
+    "triangles": 13664,
+    "draws": 4,
+    "shapes": 68
+   },
+   "laid": {
+    "points": 6677,
+    "showingTriangles": 7467,
+    "showingTrianglesTurnedOver": {
+     "afterTheBend": 0,
+     "afterThePress": 7
+    },
+    "pressedOntoHisSurface": 4322,
+    "noPlaceFound": 78,
+    "pressStepMm": {
+     "middle": 1.32,
+     "p95": 4.82,
+     "most": 10.09
+    },
+    "skinPushedOutOfTheEyeballs": 193,
+    "mouthPointsPushedUnderHisSurface": 4,
+    "show": 4081,
+    "inTheEyeOpenings": 491,
+    "behindTheLips": 106,
+    "skinUnderTheHair": 319,
+    "mouthParts": 1680,
+    "shapes": {
+     "names": 68,
+     "movesStilledOnHisHairOrCloth": 1076,
+     "largestStilledMoveMm": 5.0,
+     "movesStored": 112361,
+     "movesUnder0.1MmLeftOut": 20858
+    }
+   },
+   "drawn": {
+    "charts": 74,
+    "chartsMadeHere": 57,
+    "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": 107,
+    "seamCopies": 653,
+    "headPoints": 7330,
+    "headTriangles": 12692,
+    "colourPicture": 1024,
+    "colourBytes": 117865,
+    "normalPicture": 1024,
+    "normalBytes": 1087465,
+    "texelsDrawn": 526023,
+    "texelsInTheEyeOpeningsOrBehindTheLips": 5870,
+    "texelsLeftFlat": 13936,
+    "turnFromTheLaidSurfaceToHisDegrees": {
+     "middle": 10.16,
+     "p95": 55.91
+    },
+    "farthestHisSurfaceFromATexelMm": 51.6
+   },
+   "toothpickM": [
+    0.02735,
+    -0.10987,
+    0.05132
+   ]
+  }
+ }
+}
