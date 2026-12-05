@@ -2080,6 +2080,15 @@
   "tuckMm": 2.3,
   "lowerFadeMm": 11,
   "lowerProudMm": 0.3,
+  "seam": {
+   "note": "the shut eye's seam (see WHERE THE UPPER LID'S SURFACE IS TAKEN and THE LOWER LID'S INSIDE STAYS BEHIND ITS SKIN in build_head.py; seam_map.py is the measure). liningBehindMm: the lower lid's inside (within liningWithinMm of the ball at rest and facing it: its normal against the line from the ball's middle under liningFacesBallUnder) is brought out this much less than its skin. atTheEdgesHeight: the upper lid's surface the lower lid is brought out to is its outer skin (more than upperSkinFromMm off the ball at rest) at the height the lower lid's edge reaches, smoothed smoothPasses times along the eye; false: the furthest of the upper lid's lowest points, as before.",
+   "liningBehindMm": 1.0,
+   "liningWithinMm": 1.0,
+   "liningFacesBallUnder": -0.3,
+   "atTheEdgesHeight": false,
+   "upperSkinFromMm": 1.0,
+   "smoothPasses": 2
+  },
   "upperTravelTimes": 0.7,
   "upperFadeMm": 16,
   "corners": {

@@ -413,6 +413,17 @@ def edges_of(polys):
     return np.array(list(E.keys())), np.array(list(E.values()))
 
 
+def point_normals(P, polys):
+    """each point's normal: the sum of the normals of the triangles round it (each face as a fan), made one long"""
+    N = np.zeros_like(P)
+    for p in polys:
+        for k in range(1, len(p) - 1):
+            n = np.cross(P[p[k]] - P[p[0]], P[p[k + 1]] - P[p[0]])
+            for i in (p[0], p[k], p[k + 1]):
+                N[i] += n
+    return N / np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]
+
+
 def clay_smooth(P, polys, part, eyeC):
     """The template's hard planes are worked over as clay is: the skin is smoothed (in a way that keeps its size)
     everywhere but round the eyes, at the lips' meeting line, on the ears and at its open edges."""
@@ -1000,17 +1011,48 @@ def build_core(T):
         # and the lower lid out to the upper lid's surface at the seam
         Qs = P + d
         rs_ = np.full(len(xs), np.nan)
+        sm = ld.get("seam") or {}
+        # WHERE THE UPPER LID'S SURFACE IS TAKEN. It was the furthest from the ball of the upper lid's points in its
+        # lowest tuckMm + 1.5 mm: the lid's surface swells over that height, so the lower lid's edge ended in front
+        # of the skin it meets (0.5 mm in the median, 1.5 mm at most, on top of lowerProudMm): a lit ledge under the
+        # seam. With seam.atTheEdgesHeight it is the upper lid's outer skin (points more than upperSkinFromMm off
+        # the ball at rest; nearer ones are its rim and its inside) at the height the lower lid's edge comes to in
+        # that column.
+        zl_now = by_column(lo, Qs, False, R_EYE + 6.0) if sm.get("atTheEdgesHeight") else None
         for j, x in enumerate(xs):
             u = up[(np.abs(Qs[up, 0] - x) < 1.2) & (off(up) < R_EYE + 6.0)]
+            if len(u) and zl_now is not None:
+                us = u[off(u) - R_EYE >= sm["upperSkinFromMm"]]
+                if len(us) >= 2:
+                    o_ = us[np.argsort(Qs[us, 2])]
+                    rs_[j] = np.interp(zl_now[j], Qs[o_, 2], np.linalg.norm(Qs[o_] - c, axis=1))
+                    continue
             if len(u):
                 e_ = u[Qs[u, 2] < Qs[u, 2].min() + ld["tuckMm"] + 1.5]
                 rs_[j] = np.linalg.norm(Qs[e_] - c, axis=1).max()
         ok2 = ~np.isnan(rs_)
+        if zl_now is not None:
+            rs_ = np.interp(xs, xs[ok2], rs_[ok2]); ok2 = np.ones(len(xs), bool)
+            for _ in range(sm.get("smoothPasses", 0)):
+                rs_ = np.convolve(np.pad(rs_, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
         Ql = Qs[lo]
         rseam = np.interp(Ql[:, 0], xs[ok2], rs_[ok2]) + ld["lowerProudMm"]
         v = Ql - c
         r = np.linalg.norm(v, axis=1)
         rn = r + np.maximum(rseam - r, 0.0) * w
+        lin = np.zeros(len(lo), bool)
+        if sm.get("liningBehindMm"):
+            # THE LOWER LID'S INSIDE STAYS BEHIND ITS SKIN. The edge, the inside just under it and the skin just
+            # under it were all brought out to one distance from the ball's middle: the inside lay IN the skin's
+            # surface under the edge and was drawn in front of it wherever a triangle fell that way (film: about
+            # 1000 lines 0.1 mm apart on each eye met the inside first, a band 0.2 to 0.5 mm tall along the seam;
+            # rough: one brown fleck of 143 lines on his right eye). The inside is what lies within liningWithinMm
+            # of the ball at rest and faces it; it is brought out liningBehindMm less than the rule gives.
+            nrm_ = point_normals(P, polys)
+            v0_ = P[lo] + pad_fwd[lo, None] * np.array([0.0, 1.0, 0.0]) - c
+            faces_ball = (nrm_[lo] * v0_).sum(1) / np.maximum(np.linalg.norm(v0_, axis=1), 1e-9)
+            lin = (off(lo) - R_EYE < sm["liningWithinMm"]) & (faces_ball < sm["liningFacesBallUnder"])
+            rn[lin] = r[lin] + np.maximum(rn[lin] - r[lin] - sm["liningBehindMm"], 0.0)
         if kc:
             # ... but not beyond the corners, where no lid comes down: there the "upper lid's surface" read was the
             # skin over the inner corner, 4 to 5 mm off the ball, and the lower lid's points next the corner were
@@ -1029,7 +1071,7 @@ def build_core(T):
             xin_ = xs[ja] if sg_ > 0 else xs[jb]
             keep = 1 - smooth01((-sg_ * (P[reg, 0] - xin_) - ks["fromMm"]) / (ks["stillMm"] - ks["fromMm"]))
             d[reg] *= keep[:, None]
-        lid_rec[nm] = dict(upperLidTurnedByUpToMm=round(up_by, 2), lowerLidRisesUpToMm=round(lo_by, 2), lowerLidBroughtOutByUpToMm=round(float((rn - r).max()), 2),
+        lid_rec[nm] = dict(lowerLidInsidePointsKeptBehind=int(lin.sum()), upperLidTurnedByUpToMm=round(up_by, 2), lowerLidRisesUpToMm=round(lo_by, 2), lowerLidBroughtOutByUpToMm=round(float((rn - r).max()), 2),
                            upperEdgeStandsOffTheBallMm=round(float(np.nanmax(rs_) - R_EYE), 2))
         # lids in the other shapes that narrow the eye: a laugh's raised cheek carries the lower lid up the ball until
         # the eye is a crescent (more in the middle than at the corners); a squint brings both lids in; a lowered
