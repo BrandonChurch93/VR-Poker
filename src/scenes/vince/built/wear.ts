@@ -31,6 +31,12 @@ export const KEPT: readonly string[] = [
   // The rough tier's second mesh (pipeline/blender/rough_pack.mjs): skin, turtleneck, trousers, belt, buckle,
   // buttons and shoes as one draw, each part's colour painted on its corners (COLOR_0). Kept as the file has it.
   "vince_painted",
+  // His built head's own materials (public/assets/men/vince-head.*.glb, its builder's): kept as the file has them.
+  "clay_head",
+  "clay_hair",
+  "clay_eye",
+  "clay_iris",
+  "clay_toothpick",
   // Seat-side procedural props (src/scenes/vince/puppet/props.ts)
   "vince.prop.cards",
   "vince.prop.glassWall",

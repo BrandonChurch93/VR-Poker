@@ -56,6 +56,7 @@ import {
   unit,
 } from "../src/scenes/table";
 import { buildTable, disposeTable } from "../src/scenes/table/draw";
+import { aModelForEveryKind } from "./table.helpers";
 
 const TIERS: readonly Stage["tier"][] = ["film", "rough"];
 const GLASS_IDS = ["glass.Sal", "glass.Donnie", "glass.Vince", "glass.You"] as const;
@@ -772,6 +773,8 @@ describe("TableSystem dynamic hand-lifecycle audit (Pass 11)", () => {
       );
       liqSrc.name = "table.thing.liquid";
       propsScene.add(glassSrc, liqSrc);
+      // A whole file: a built part with no model is an error now, not a plain shape (B441, 3).
+      aModelForEveryKind(propsScene);
 
       vi.stubGlobal("window", {});
       vi.spyOn(GLTFLoader.prototype, "loadAsync").mockImplementation(async (url: string) => {

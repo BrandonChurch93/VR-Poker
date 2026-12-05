@@ -309,9 +309,9 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
       const { stage, ctx } = makeStageAndCtx(tier);
       const world = emptyWorld(config, 1987);
       setPictureT(world.things);
-      // Also spawn a loose bill and a dart so every single prop kind in KINDS is visible and audited.
+      // Also spawn a loose bill so every prop kind the table draws is visible and audited. (A dart stood here
+      // too until the darts became the shop's to draw: rulings B500 (1) and B522 (5), tests/table.shopdraws.test.ts.)
       makeThing(world.things, "bill", [0.02, 0.7405, 0.04], { id: "audit.bill" });
-      makeThing(world.things, "dart", [0.65, 0.75, 0.78], { id: "audit.dart" });
 
       await buildTable(stage, ctx);
       system.draw?.(world, FRAME);
@@ -367,6 +367,12 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
           } else {
             expect(obj.customDepthMaterial, `[${tier}] ${obj.name} has no shadow material of its own`).toBeUndefined();
           }
+          // Both sides of a thin caster are drawn into the lamp's shadow picture: three.js draws only the back faces
+          // of a one-sided thing there, and a clear thing's back faces under a lamp overhead are its far wall and
+          // its underside on the felt (MEASURED on 7fd62bb6: crescents beside the glasses, nothing under the
+          // ashtray). A thing that throws no thin shadow keeps three.js's own choice.
+          for (const one of [obj.material].flat())
+            expect(one.shadowSide, `[${tier}] ${obj.name} (${one.name}) the sides drawn into the lamp's shadow picture`).toBe(thin ? THREE.DoubleSide : null);
           expect(obj.receiveShadow, `[${tier}] transparent ${obj.name} must receive shadow`).toBe(true);
           expect(obj.renderOrder, `[${tier}] transparent ${obj.name} renderOrder`).toBe(2);
           auditedTransparentProps++;

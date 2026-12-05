@@ -42,7 +42,7 @@ import { drawnCountOf, withTable } from "./shop.things-helper";
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
 // game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
-// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+// things on the menu the shop draws a model for each thing of all eighteen (B421, point 3; it was eleven).
 const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 
 // ---------------------------------------------------------------------------
@@ -763,7 +763,8 @@ describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrit
     expect(engine.wallet.potDollars).toBe(100);
     expect(world.shop.bought).toHaveLength(18);
     expect(drawer.activePropsGroup.children).toHaveLength(drawnCountOf(world.shop.bought));
-    expect(drawnCountOf(world.shop.bought)).toBe(11);
+    // B421, point 3: a model for each thing of the eighteen orders (two dice, three darts), 21; it was 11 when the seven second copies were the table's to draw.
+    expect(drawnCountOf(world.shop.bought)).toBe(21);
 
     // 2. $0 bankroll boundary: every item is unbuyable, potDollars cannot be spent, never negative
     const shortBefore = engine.raisedEvents.filter((e) => e.event === "buy.short").length;

@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld, type Ctx, type FrameInfo, type Inputs, type Stage, type World } from "../src/core/world";
+import { BOUGHT } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
 import {
   createShopEngine,
@@ -501,9 +502,13 @@ describe("Shop Pass 15: 18-item purchase-to-felt-to-persist round-trip", () => {
       expect(thing, `the thing of ${item.id}`).toBeDefined();
       if (drawnCountOf([{ item: item.id }]) === 0) return;
 
-      // The newest model is this thing's: named for it, its foot on the felt where the thing stands, turned as the thing is.
-      const mounted = drawer.activePropsGroup.children[drawnSoFar - 1];
-      expect(mounted.name).toBe(`shop.prop.${item.id}`);
+      // The model of this order's first thing: named for it, its foot on the felt where the thing stands, turned as the thing is.
+      // B421, point 3: an order of dice is two models and of darts three (one for each thing the table makes), so
+      // the model is found by its thing and not as the last of the group; one die and one dart have names of their own.
+      const mounted = drawer.activePropsGroup.children.find((c) => c.userData.thing === thing!.id) as THREE.Object3D;
+      expect(mounted, `the model of ${item.id}`).toBeDefined();
+      expect(drawer.activePropsGroup.children.filter((c) => c.userData.boughtUid === world.shop.bought[idx].uid)).toHaveLength(BOUGHT[item.id].count);
+      expect(mounted.name).toBe(item.id === "dice" ? "shop.thing.die" : item.id === "darts" ? "shop.thing.dart" : `shop.prop.${item.id}`);
       expect(mounted.userData.thing).toBe(thing!.id);
       mounted.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(mounted);

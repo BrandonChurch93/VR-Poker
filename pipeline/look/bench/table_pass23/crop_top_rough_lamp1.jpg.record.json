@@ -1,0 +1,50 @@
+{
+  "made": "Dec 5, 2026, 1:00 AM MT",
+  "commit": "33319d92f30dc3ef033e049da0747fe00f5adae2",
+  "changes": 0,
+  "what": "table proof",
+  "file": "crop_top_rough_lamp1.jpg",
+  "sha256": "5061060183a6fda3153d9cb48192f6ca6a0a9fc44f163744828c0c7a4727a4a8",
+  "left": "the build, the lamp on, 3x",
+  "right": "approved picture T, drawn with the lamp on, 3x (a /tmp copy; sha256 0cd8ef9256326a63039f36f6944b3d8a69353be64e3d374fef5b65b41ea98881)",
+  "zoom": 3,
+  "resample": "bicubic",
+  "tier": "rough",
+  "view": "table.top",
+  "lamp": "the lamp on",
+  "boxes": [
+    {
+      "what": "the table from above",
+      "buildBoxAt2720": [
+        1040,
+        430,
+        640,
+        640
+      ],
+      "approvedBoxAt2720": [
+        426,
+        432,
+        730,
+        730
+      ],
+      "approvedBoxScaledToTheBuildBox": true
+    },
+    {
+      "what": "the player's glass, the bottle and the ashtray, from above",
+      "buildBoxAt2720": [
+        1190,
+        760,
+        420,
+        280
+      ],
+      "approvedBoxAt2720": [
+        597,
+        808,
+        479,
+        319
+      ],
+      "approvedBoxScaledToTheBuildBox": true
+    }
+  ],
+  "stillCommit": "33319d92"
+}

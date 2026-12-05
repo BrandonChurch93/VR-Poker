@@ -181,5 +181,15 @@ export const copy = {
       ],
       foot: "Ace is high. In A 2 3 4 5, it is low.",
     },
+    /** Short refusal lines shown for 3 s at the hand-name plate's place after two refused moves in one turn (B397 d). */
+    refusal: {
+      out_of_turn: "Not your turn yet",
+      too_few: "Add another stack to match",
+      knock_facing_a_bet: "There is a bet to answer",
+      too_many_cards: "Three cards at most",
+      not_now: "That move waits for later",
+      not_out_of_money: "You still have money left",
+      bad_cards: "Pick from your own hand",
+    },
   },
 } as const;

@@ -20,7 +20,7 @@ import { drawnCountOf, withTable } from "./shop.things-helper";
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
 // game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
-// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+// things on the menu the shop draws a model for each thing of all eighteen (B421, point 3; it was eleven).
 const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 const DRAWN_OF_18 = drawnCountOf(SHOWCASE_PROP_IDS.map((item) => ({ item })));
 import { applyHouseCardHit } from "../src/shop/system";
@@ -147,7 +147,8 @@ describe("Pass 23 — 360-degree VR frustum-culling bounding-sphere safety", () 
       drawer.draw(world, makeFrame(0), state, 200);
       stage.root.updateMatrixWorld(true);
 
-      expect(DRAWN_OF_18).toBe(11);
+      // B421, point 3: a model for each thing of all eighteen (two dice, three darts), 21; it was eleven.
+      expect(DRAWN_OF_18).toBe(21);
       expect(drawer.activePropsGroup.children.length).toBe(DRAWN_OF_18);
       const meshes = collectMeshes(drawer.group);
       // 1 house card + a mesh or more for each of the shop's models (each has >= 1 merged material mesh)

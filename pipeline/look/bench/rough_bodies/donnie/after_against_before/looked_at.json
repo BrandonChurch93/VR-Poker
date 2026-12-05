@@ -1,0 +1,97 @@
+{
+ "rest_x3_chest_pair.png": {
+  "box": [
+   470,
+   40,
+   930,
+   600
+  ],
+  "meanAbs": 4.9
+ },
+ "action_x3_chest_pair.png": {
+  "box": [
+   470,
+   40,
+   930,
+   600
+  ],
+  "meanAbs": 5.53
+ },
+ "rest_seat_chest_pair.png": {
+  "box": [
+   900,
+   260,
+   1280,
+   700
+  ],
+  "meanAbs": 3.9
+ },
+ "action_seat_chest_pair.png": {
+  "box": [
+   900,
+   260,
+   1280,
+   700
+  ],
+  "meanAbs": 4.14
+ },
+ "chain, rest at three times": {
+  "pixels": 3738,
+  "after": [
+   154.7,
+   96.2,
+   48.1
+  ],
+  "before": [
+   164.6,
+   108.4,
+   53.5
+  ],
+  "how": "the pixels of the packed picture that read chain-brown inside x 600-790, y 140-320"
+ },
+ "jeans, rest at the seat's size": {
+  "pixels": 8512,
+  "after": [
+   134.4,
+   127.9,
+   135.2
+  ],
+  "before": [
+   135.9,
+   128.6,
+   135.2
+  ],
+  "meanAbsPerPixel": 24.51,
+  "how": "the body's pixels of the unpacked picture that read grey inside x > 1000, y > 640"
+ },
+ "rest seat": {
+  "wholePictureMeanAbs": 1.21,
+  "onTheBodyMeanAbs": 5.16,
+  "bodyPixels": 157660
+ },
+ "rest x3": {
+  "wholePictureMeanAbs": 2.29,
+  "onTheBodyMeanAbs": 4.64,
+  "bodyPixels": 421584
+ },
+ "cards seat": {
+  "wholePictureMeanAbs": 1.24,
+  "onTheBodyMeanAbs": 5.35,
+  "bodyPixels": 153906
+ },
+ "cards x3": {
+  "wholePictureMeanAbs": 2.39,
+  "onTheBodyMeanAbs": 5.18,
+  "bodyPixels": 398655
+ },
+ "action seat": {
+  "wholePictureMeanAbs": 1.23,
+  "onTheBodyMeanAbs": 5.18,
+  "bodyPixels": 159744
+ },
+ "action x3": {
+  "wholePictureMeanAbs": 2.11,
+  "onTheBodyMeanAbs": 4.7,
+  "bodyPixels": 413455
+ }
+}

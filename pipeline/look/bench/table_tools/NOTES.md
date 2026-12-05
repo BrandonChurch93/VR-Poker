@@ -361,3 +361,18 @@ Arcs over 0.15 m with the group, MEASURED over every place of every list that is
 a later night's table (222 clear places): two, both over Vince's roll of bills: lighter place 10 at
 [-0.24, 0.10] 0.317 m, flare place 5 at [-0.22, 0.10] 0.438 m (0.087 m without the roll). The first places
 on T's table: 0.085 to 0.094 m.
+
+The arc's height (B411, 5). An arc lifted for what lies between rises no higher than the top of the tallest
+thing it passes over plus 50 mm (`LANDING.overTopMostM`; landing.ts, `arcOver` says Infinity, and the place is
+out for that thing). The way every carried thing has with nothing between (0.12 x its length + 0.02 m) is not
+a lift and is not weighed. A served thing's underside starts 0.100 m over the felt, so a lift is only ever
+allowed over a thing some 0.09 m tall or more; over cards, money and glasses none is.
+The ten played nights are `PLAYED_NIGHTS` (tests/table.helpers.ts): night.later, seeds 1 to 10, the made-up
+player's hands playing, each read at 600, 1,200, 1,800, 2,400, 3,000 and 3,600 ticks (60 tables; with
+autoplay off and no script the table is one and the same from tick 600 on every seed). MEASURED on them,
+every order of the menu alone on each table (1,080 orders):
+- before the rule: 6,540 clear places, 601 lifted, 288 with an arc over 0.15 m; 32 taken places lifted, 17 of
+  them over 0.15 m (all peanuts, 0.348 to 0.391 m, over a card on the felt); 94 orders by the floor (boombox
+  60, camera 17, extinguisher 17).
+- with the rule and the lists remade: 6,054 clear places, 0 lifted, 0 over 0.15 m; the highest taken arc
+  0.094 m; 116 orders by the floor (the 94, and peanuts 7, firecrackers 7, clippers 8).

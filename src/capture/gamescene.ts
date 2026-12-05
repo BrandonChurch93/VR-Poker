@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { INSTANCES_ROW, forInstances, normalRows } from "../core/instances";
 import { buildSystems, drawSystems } from "../core/engine";
 import { STAND_IN_COLOUR, STAND_IN_MARK, markStandIn, standInsSeen } from "../core/parts";
-import { HAND_SIDES, type Ctx, type FrameInfo, type Stage, type System, type World } from "../core/world";
+import type { Ctx, FrameInfo, Stage, System, World } from "../core/world";
 import { useFilesTimer } from "../scenes/sal/puppet/limit";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 
@@ -59,16 +59,8 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
   useFilesTimer((ms, fire) => void setTimeout(fire, ms));
   await buildSystems(systems, stage, ctx);
 
-  // STAND-IN for the drawn hands of src/hands, until its system is in the list: a ball at each tracked wrist.
-  const balls = HAND_SIDES.map((side) => {
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), new THREE.MeshBasicMaterial({ color: 0xd9a27e }));
-    ball.name = `stand-in hand ${side}`;
-    ball.visible = false;
-    root.add(ball);
-    stage.standIn("hands.scripted-hands", ball);
-    return { side, ball };
-  });
-  const handsAreStandIns = !systems.some((s) => s.slot === "hands" && s.draw);
+  // The player's hands are drawn by the hands' own system (src/hands, in every night's list of
+  // src/core/systems.ts): this scene draws nothing in their place (the lead's ruling B483, 3).
 
   const flagged = new THREE.MeshBasicMaterial({ color: STAND_IN_COLOUR });
   // The same colour for the shapes that draw many things at once (src/core/instances.ts): their places come by the row.
@@ -85,11 +77,6 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
     standIns: standInsSeen,
     draw(world, frame) {
       drawSystems(systems, world, frame);
-      for (const { side, ball } of balls) {
-        const hand = world.hands[side];
-        ball.visible = handsAreStandIns && hand.tracked;
-        if (ball.visible) ball.position.set(hand.wrist.p[0], hand.wrist.p[1], hand.wrist.p[2]);
-      }
     },
     aim(view, world, aspect) {
       camera.aspect = aspect;

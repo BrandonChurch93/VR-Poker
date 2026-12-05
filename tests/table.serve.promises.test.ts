@@ -189,7 +189,10 @@ describe("Sal's reach", () => {
         expect(w.down[0], item).toBeLessThan(0);
       }
     }
-    expect(landed).toBeGreaterThanOrEqual(10);
+    // Nine of the menu, exactly (it was "ten or more" and ten landed). The tenth was the flare, at [-0.22, 0.10]
+    // by an arc of 0.438 m over Vince's roll of bills, 54 mm tall: the lead's ruling B411 (5) puts that place
+    // out (no arc over what it clears plus 50 mm), and with it the flare goes by the floor on this table.
+    expect(landed).toBe(9);
   });
 
   // The reach is in the search, and the search makes the lists (src/scenes/table/serve-list.ts): so the

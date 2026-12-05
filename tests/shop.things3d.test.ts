@@ -1,6 +1,8 @@
 // The shop's models drawn where the things are (the lead's ruling B357, Dec 4, 2026): the table's system makes,
 // slides and takes away every bought thing in world.things; the shop draws its model at the thing's pose, held
-// or loose, places none itself, and draws nothing for the seven second copies of the table's own things.
+// or loose, and places none itself. Since the lead's ruling B421, point 3, it draws a model for every bought
+// thing, the seven second copies of the table's own things too, and the table's draw passes over a bought
+// thing by its own `data.bought` (tests/shop.onecopy.test.ts builds both and counts the copies).
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
@@ -62,16 +64,20 @@ const boxInThingFrame = (model: THREE.Object3D, t: Thing): THREE.Box3 => {
 };
 
 describe("the shop's models at the pose of their things", () => {
-  it("the shop draws a model for eleven of the eighteen things and none for the seven second copies", () => {
-    expect(SHOP_DRAWN_KINDS).toHaveLength(11);
-    expect(SHOP_DRAWN_ITEMS).toHaveLength(11);
-    expect(SHOP_ITEMS.map((i) => i.id).filter((id) => !SHOP_DRAWN_ITEMS.includes(id)).sort()).toEqual([...SECOND_COPIES].sort());
+  // B421, point 3: eighteen, not eleven. The promise that stays: every kind the shop draws is a kind of the
+  // table's list, and is the kind its order is served as.
+  it("the shop draws a model for each of the eighteen things, the seven second copies of the table's own things among them", () => {
+    expect(SHOP_DRAWN_KINDS).toHaveLength(18);
+    expect(SHOP_DRAWN_ITEMS).toHaveLength(18);
+    expect([...SHOP_DRAWN_ITEMS].sort()).toEqual(SHOP_ITEMS.map((i) => i.id).sort());
+    for (const item of SECOND_COPIES) expect(SHOP_DRAWN_ITEMS).toContain(item);
     for (const kind of SHOP_DRAWN_KINDS) expect(KINDS[kind], kind).toBeDefined();
-    // each of the eleven is the kind its order is served as
+    // each of the eighteen is the kind its order is served as
     for (const item of SHOP_DRAWN_ITEMS) expect(SHOP_MODEL_OF_KIND[BOUGHT[item].kind]).toBe(item);
   });
 
-  it("with all eighteen bought and made by the table, eleven models are drawn, each at its thing's place", () => {
+  // B421, point 3: a model for each thing the table makes, 21 for the eighteen orders (two dice, three darts).
+  it("with all eighteen bought and made by the table, a model is drawn for each of the 21 things, each at its thing's place", () => {
     const stage = makeStage();
     const drawer = buildShopScene(stage, ctx);
     const world = newWorld();
@@ -81,12 +87,16 @@ describe("the shop's models at the pose of their things", () => {
     expect(drawer.activePropsGroup.children).toHaveLength(0);
     tableStandIn(world);
     drawer.draw(world, frame(1), closed, 500);
-    expect(drawer.activePropsGroup.children).toHaveLength(11);
+    expect(drawer.activePropsGroup.children).toHaveLength(21);
+    expect(drawer.activePropsGroup.children.map((m) => m.userData.thing)).toEqual(world.things.list.filter((t) => t.data.bought).map((t) => t.id));
     for (const model of drawer.activePropsGroup.children) {
       const t = world.things.list.find((x) => x.id === model.userData.thing) as Thing;
       expect(t, model.name).toBeDefined();
-      expect(model.name).toBe(`shop.prop.${SHOP_MODEL_OF_KIND[t.kind]}`);
-      expect(SECOND_COPIES).not.toContain(model.userData.item);
+      // one die and one dart are things of their own; every other model is the model of the card's picture
+      expect(model.name).toBe(t.kind === "die" || t.kind === "dart" ? `shop.thing.${t.kind}` : `shop.prop.${SHOP_MODEL_OF_KIND[t.kind]}`);
+      expect(model.userData.item).toBe(SHOP_MODEL_OF_KIND[t.kind]);
+      expect(model.userData.boughtUid).toBe(t.data.bought);
+      expect(model.userData.thingId).toBe(t.id);
       const box = boxInThingFrame(model, t);
       const mid = box.getCenter(new THREE.Vector3());
       expect(Math.abs(mid.x), `${t.kind} middle across`).toBeLessThan(1e-6);
@@ -108,7 +118,8 @@ describe("the shop's models at the pose of their things", () => {
       makeThing(world.things, kind, place.p, { id: `bought.${i + 1}`, owner: "You", data: { bought: `bought.${i + 1}` } });
     });
     drawer.draw(world, frame(1), closed, 500);
-    expect(drawer.activePropsGroup.children).toHaveLength(11);
+    // B421, point 3: one thing of each of the eighteen kinds here, so eighteen models.
+    expect(drawer.activePropsGroup.children).toHaveLength(18);
     for (const model of drawer.activePropsGroup.children) {
       const t = world.things.list.find((x) => x.id === model.userData.thing) as Thing;
       const want = KINDS[t.kind].size;
@@ -236,7 +247,12 @@ describe("the shop's models at the pose of their things", () => {
     drawer.dispose();
   });
 
-  it("hides the table's plain shape of a kind it draws, leaves the shapes of the second copies alone, and shows them again when it is taken down", () => {
+  // B421, point 3: the shop no longer hides the table's whole shape of a kind (that hid the table's own things
+  // of the kind with it). The promise that a thing is not drawn twice is kept by the table's draw passing over a
+  // bought thing, and is measured with both drawers built in tests/shop.onecopy.test.ts. What is measured here:
+  // the shop leaves the table's shapes as they are, says on the stage's root that it draws the bought things
+  // while it is up, and takes the word back when it is taken down.
+  it("leaves the table's shapes alone, says on the stage's root that it draws the bought things, and takes that back when it is taken down", () => {
     const stage = makeStage();
     const shapes = ["every camera", "every flare", "every lighter", "every dart", "every glass"].map((name) => {
       const m = new THREE.Group();
@@ -244,14 +260,17 @@ describe("the shop's models at the pose of their things", () => {
       stage.root.add(m);
       return m;
     });
+    expect(stage.root.userData.shopDrawsBought).toBeUndefined();
     const drawer = buildShopScene(stage, ctx);
+    expect(stage.root.userData.shopDrawsBought).toBe(true);
     const world = newWorld();
     world.shop.bought = ["camera", "lighter", "darts", "glass"].map((item, i) => ({ uid: `bought.${i + 1}`, item, tick: i }));
     tableStandIn(world);
     drawer.draw(world, frame(1), closed, 500);
-    expect(shapes.map((s) => s.visible)).toEqual([false, true, true, true, true]);
-    expect(drawer.activePropsGroup.children.map((c) => c.name)).toEqual(["shop.prop.camera"]);
+    expect(shapes.map((s) => s.visible)).toEqual([true, true, true, true, true]);
+    expect(drawer.activePropsGroup.children.map((c) => c.name)).toEqual(["shop.prop.camera", "shop.prop.lighter", "shop.thing.dart", "shop.thing.dart", "shop.thing.dart", "shop.prop.glass"]);
     drawer.dispose();
+    expect(stage.root.userData.shopDrawsBought).toBeUndefined();
     expect(shapes.map((s) => s.visible)).toEqual([true, true, true, true, true]);
   });
 
@@ -341,8 +360,11 @@ describe("the shop's models at the pose of their things", () => {
     expect(pointOfThing(t, [0, 1, 0])[0]).toBeCloseTo(0.1 - KINDS.tonic.size[1] / 2, 9);
     // no more than a fixed number of models, however many things there are
     const many = newWorld();
-    for (let i = 0; i < MAX_DRAWN_THINGS + 20; i++) makeThing(many.things, "ball", [0, 1, 0]);
+    // B421, point 3: the shop draws a thing by its own `data.bought`; a ball that carries none is the table's.
+    for (let i = 0; i < MAX_DRAWN_THINGS + 20; i++) makeThing(many.things, "ball", [0, 1, 0], { data: { bought: `bought.${i + 1}` } });
     expect(drawnThings(many.things.list)).toHaveLength(MAX_DRAWN_THINGS);
+    makeThing(many.things, "ball", [0, 1, 0]);
+    expect(drawnThings(many.things.list.slice(-1))).toEqual([]);
     expect(drawnThings(null)).toEqual([]);
   });
 });

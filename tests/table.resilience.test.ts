@@ -46,6 +46,7 @@ import {
 } from "../src/scenes/table";
 import { CARD_UV_OFFSET_ATTR } from "../src/scenes/table/card-atlas";
 import { buildTable, disposeTable } from "../src/scenes/table/draw";
+import { LOADER_GLOBALS } from "./table.helpers";
 
 const TIERS: readonly Stage["tier"][] = ["film", "rough"];
 const FRAME: FrameInfo = { diagnostic: "none" } as FrameInfo;
@@ -132,6 +133,11 @@ const countNew = <T>(after: Set<T>, before: Set<T>): number => {
 const installShippedGlbLoader = (): (() => void) => {
   const hadWindow = "window" in globalThis;
   if (!hadWindow) (globalThis as Record<string, unknown>).window = {};
+  // What three's loader asks for to read the shipped files. Without these it threw ("self is not defined"),
+  // and until B441 (3) the table then fell back to plain shapes without a word: the runs named [GLB] here
+  // were runs of the plain shapes. The files are read now, and a file that does not load is an error.
+  const lent = Object.keys(LOADER_GLOBALS).filter((k) => !(k in globalThis));
+  for (const k of lent) (globalThis as Record<string, unknown>)[k] = LOADER_GLOBALS[k];
   const spy = vi.spyOn(GLTFLoader.prototype, "loadAsync").mockImplementation(async (url: string) => {
     const clean = url.replace(/^\/+/, "");
     const abs = resolve(process.cwd(), "public", clean);
@@ -142,6 +148,7 @@ const installShippedGlbLoader = (): (() => void) => {
   });
   return () => {
     spy.mockRestore();
+    for (const k of lent) delete (globalThis as Record<string, unknown>)[k];
     if (!hadWindow) delete (globalThis as Record<string, unknown>).window;
   };
 };
