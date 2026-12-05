@@ -248,10 +248,14 @@ export const lookBlinkStart = (world: Readonly<FaceWorld>, man: ManName, c: Show
   return at;
 };
 
-/** How shut his lids are at a tick from blinks alone, 0 to 1. */
-export const blinkAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, seat?: Seat): number => {
+/** How shut his lids are at a tick from blinks alone, 0 to 1. No blink starts inside a laugh's first 0.4 s (B551). */
+export const blinkAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, seat?: Seat, laughSince?: number | null): number => {
   const b = blinkTicks(c);
   const starts = blinkStarts(world.seed, man, tick, c);
+  const m = world.men[man] as { action?: string; actionSince?: number } | undefined;
+  const lStart = laughSince ?? (m?.action === "laugh" && typeof m.actionSince === "number" ? m.actionSince : null);
+  const laughNoBlinkUntil = lStart !== null ? lStart + Math.round(0.4 * c.clock.tickHz) : -Infinity;
+  const blocked = (start: number): boolean => lStart !== null && start >= lStart && start < laughNoBlinkUntil;
   let v = 0;
   // The blink that began last at or before this tick.
   let a = 0;
@@ -261,9 +265,12 @@ export const blinkAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, 
     if (starts[mid]! <= tick) a = mid + 1;
     else z = mid;
   }
-  if (a > 0) v = blinkShape(tick - starts[a - 1]!, b, c);
+  if (a > 0) {
+    const s = starts[a - 1]!;
+    if (!blocked(s)) v = blinkShape(tick - s, b, c);
+  }
   const extra = lookBlinkStart(world, man, c, seat);
-  if (extra !== null) v = Math.max(v, blinkShape(tick - extra, b, c));
+  if (extra !== null && !blocked(extra)) v = Math.max(v, blinkShape(tick - extra, b, c));
   return v;
 };
 

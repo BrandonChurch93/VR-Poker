@@ -86,7 +86,7 @@ def measure_one(d, frame, px):
     H, W = part.shape
     mm2 = 1 / (px * px)
     inside = np.isin(part, INSIDE)
-    cig = part == 10
+    cig = part == 200
     out = {"frame": frame}
     out["insideShowsPx"] = int(inside.sum())
     out["insideByPartPx"] = {NAMES[k]: int((part == k).sum()) for k in INSIDE if (part == k).any()}
