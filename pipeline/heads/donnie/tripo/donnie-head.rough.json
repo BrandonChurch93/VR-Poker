@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3481552,
- "sha256": "357804c348481cf69cb7bae0ce6483c16f855d45c9ecea24833f40540c62bbcf",
+ "bytes": 3350652,
+ "sha256": "3dfdb6f05cd76bfd51d441cac8f08a374341b667733dc8ef8a4340c1d76d45c3",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -14,7 +14,7 @@
    "onHisFace": 2272,
    "underHisHair": 599,
    "ringPoints": 44,
-   "pointsWithTheNewSeams": 5298
+   "pointsWithTheNewSeams": 4841
   },
   "marks": {
    "used": 65,
@@ -138,8 +138,9 @@
     30,
     14
    ],
+   "liningTexel": 0.992,
    "noseLiningBackMm": 25.0,
-   "noseLiningBehindMm": 0.8,
+   "noseLiningBehindMm": 2.5,
    "atlasPx": {
     "film": 2048,
     "rough": 1024
@@ -152,16 +153,28 @@
     "underHair": 0.08,
     "lining": 0.25,
     "hairRough": 0.5,
+    "hairMost": 0.4,
     "mainTall": {
      "film": 0.95,
-     "rough": 0.62
+     "rough": 0.6
     }
+   },
+   "fileFrame": {
+    "mmAUnit": 529.262,
+    "origin": [
+     -0.0012,
+     0.51888,
+     0.2155
+    ],
+    "rollDeg": -0.089,
+    "yawDeg": -0.041,
+    "irisFrontMm": 6.0
    }
   },
   "shapes": {
    "floorMm": 0.05,
    "pointsWhollyUnderHisHairWithNoMove": 214,
-   "movesKept": 91186
+   "movesKept": 91205
   },
   "lids": {
    "rimPoints": 135,
@@ -210,22 +223,42 @@
     }
    ]
   },
+  "linings": {
+   "triangles": 1339,
+   "points": 783,
+   "ofThemAlsoOnTheOuterSkin": 320,
+   "texel": [
+    0.992,
+    0.992
+   ],
+   "outerPointsWithTheSeams": 4058
+  },
   "noseLinings": {
    "liningPointsOfTheNose": 123,
-   "takenBackBehindTheSkin": 36,
-   "farthestThroughMm": 7.17,
-   "behindMm": 0.8
+   "takenBackBehindTheSkin": 45,
+   "farthestThroughMm": 11.35,
+   "behindMm": 2.5
   },
   "unwrapping": {
-   "pieces": 378,
-   "filledShare": 0.712,
+   "pieces": 143,
+   "filledShare": 0.675,
    "mainPiece": {
-    "wideOverTallBefore": 2.088,
-    "tallStretchedBy": 1.295,
-    "points": 3549,
-    "triangles": 6555
+    "wideOverTallBefore": 2.069,
+    "tallStretchedBy": 1.242,
+    "points": 3375,
+    "triangles": 6273
    },
-   "longPiecesMadeSmaller": 3,
+   "longPiecesMadeSmaller": 1,
+   "given": [
+    {
+     "mesh": 1,
+     "squareSide": 0.385224,
+     "squareCorner": [
+      0.001724,
+      0.583755
+     ]
+    }
+   ],
    "pictureShare": {
     "behindDeg": 105.0,
     "behind": 0.12,
@@ -234,21 +267,39 @@
     "underHair": 0.08,
     "lining": 0.25,
     "hairRough": 0.5,
+    "hairMost": 0.4,
     "mainTall": {
      "film": 0.95,
-     "rough": 0.62
+     "rough": 0.6
     }
    }
   },
-  "hair": {
-   "points": 1575,
-   "triangles": 2235,
-   "pointsBeforeTheSeams": 1190
+  "hairPiece": {
+   "file": "donnie_hair.rough.npz",
+   "sha256": "38900209349badc50aae57cac410c42c51506a51a26f2091e254bfab69c2164d",
+   "frame": {
+    "mmAUnit": 529.262,
+    "origin": [
+     -0.0012,
+     0.51888,
+     0.2155
+    ],
+    "rollDeg": -0.089,
+    "yawDeg": -0.041,
+    "irisFrontMm": 6.0
+   },
+   "toHisHairPointsMmMean": 0.625,
+   "most": 3.985
   },
-  "fileBytesBeforeThePictures": 2211480,
+  "hair": {
+   "points": 1531,
+   "triangles": 2861,
+   "pointsBeforeTheSeams": 1531
+  },
+  "fileBytesBeforeThePictures": 2085408,
   "file": {
-   "points": 7961,
-   "triangles": 12376,
+   "points": 7460,
+   "triangles": 13002,
    "draws": 4
   }
  },
@@ -266,7 +317,7 @@
      2048,
      2048
     ],
-    "bytes": 2036806,
+    "bytes": 2089439,
     "format": "PNG",
     "wasBytes": 73,
     "onTheCardMB": 22.37,
@@ -274,7 +325,7 @@
    },
    "fileBytes": {
     "was": null,
-    "is": 5157984
+    "is": 5069640
    },
    "normalScaleOfTheMaterial": {
     "rough": 1.0,
@@ -283,31 +334,31 @@
    "unwrapping": "TEXCOORD_0",
    "trianglesOfSkin": 8081,
    "trianglesLeftOutAsSweptAcrossTheSeam": 3,
-   "trianglesTheWrongWayRound": 336,
-   "texelsOfSkin": 2012577,
-   "texelsBaked": 1441083,
+   "trianglesTheWrongWayRound": 98,
+   "texelsOfSkin": 2152617,
+   "texelsBaked": 1549751,
    "texelsTwoSkinsOver3MmApartShare": {
-    "texels": 12684,
+    "texels": 7433,
     "baked": "for the outer skin"
    },
    "texelsLeftFlat": {
-    "noFilmSkinWithin6Mm": 571494,
+    "noFilmSkinWithin6Mm": 602866,
     "frameWithoutArea": 0,
-    "over84DegreesOffTheRoughNormal": 2314
+    "over84DegreesOffTheRoughNormal": 2133
    },
    "found": {
-    "rayOutward": 928869,
-    "rayInward": 406435,
-    "nearestPlace": 105779
+    "rayOutward": 999102,
+    "rayInward": 437751,
+    "nearestPlace": 112898
    },
    "turnFromRoughsOwnNormalDeg": {
-    "median": 5.61,
-    "p90": 34.03,
-    "p99": 65.27
+    "median": 5.55,
+    "p90": 33.57,
+    "p99": 64.26
    },
    "errorAfter8BitsDeg": {
     "median": 0.16,
-    "p99": 0.601
+    "p99": 0.6
    },
    "filmDetailPictureRead": true,
    "settings": {
@@ -340,107 +391,12 @@
      2048,
      2048
     ],
-    "bytesAsPng": 909758,
-    "texelsDrawn": 1441083,
+    "bytesAsPng": 894848,
+    "texelsDrawn": 1549751,
     "meanOfTheDrawn": [
-     0.7303,
+     0.7301,
      0.4715,
      0.4536
-    ]
-   }
-  },
-  "hair": {
-   "tool": "bake_normal.py",
-   "film": "source.glb",
-   "rough": "donnie-head.rough.glb",
-   "picture": {
-    "wasPx": [
-     2048,
-     2048
-    ],
-    "isPx": [
-     2048,
-     2048
-    ],
-    "bytes": 2687062,
-    "format": "PNG",
-    "wasBytes": 2036806,
-    "onTheCardMB": 22.37,
-    "onTheCardWasMB": 22.37
-   },
-   "fileBytes": {
-    "was": null,
-    "is": 6035500
-   },
-   "normalScaleOfTheMaterial": {
-    "rough": 1.0,
-    "film": 1.0
-   },
-   "unwrapping": "TEXCOORD_0",
-   "trianglesOfSkin": 2235,
-   "trianglesLeftOutAsSweptAcrossTheSeam": 14,
-   "trianglesTheWrongWayRound": 120,
-   "texelsOfSkin": 243858,
-   "texelsBaked": 241433,
-   "texelsTwoSkinsOver3MmApartShare": {
-    "texels": 2558,
-    "baked": "for the outer skin"
-   },
-   "texelsLeftFlat": {
-    "noFilmSkinWithin6Mm": 2425,
-    "frameWithoutArea": 0,
-    "over84DegreesOffTheRoughNormal": 60
-   },
-   "found": {
-    "rayOutward": 156822,
-    "rayInward": 82803,
-    "nearestPlace": 1808
-   },
-   "turnFromRoughsOwnNormalDeg": {
-    "median": 21.64,
-    "p90": 49.58,
-    "p99": 69.35
-   },
-   "errorAfter8BitsDeg": {
-    "median": 0.173,
-    "p99": 1.516
-   },
-   "filmDetailPictureRead": true,
-   "settings": {
-    "material": "donnie_clay_face",
-    "skinPart": 6,
-    "size": 2048,
-    "reachMm": 6.0,
-    "minAgree": 0.2,
-    "longestEdgeUv": 0.2,
-    "contestedMm": 3.0,
-    "sharedBakedForTheOuter": true,
-    "borderPx": 6,
-    "filmDetail": true,
-    "grow": true,
-    "filmMaterial": "donnie_clay_face",
-    "colour": true,
-    "filmKeep": "/tmp/tripo/w2/source.hair.npy",
-    "colourFill": [
-     0.28627450980392155,
-     0.14901960784313725,
-     0.16470588235294117
-    ],
-    "colourFillFirst": true,
-    "nearestAlong": 0.7,
-    "colourKeepOld": true
-   },
-   "colourPicture": {
-    "isPx": [
-     2048,
-     2048
-    ],
-    "bytesAsPng": 1137019,
-    "texelsDrawn": 241433,
-    "meanOfTheDrawn": [
-     0.2844,
-     0.148,
-     0.1659
     ]
    }
   }
@@ -448,7 +404,7 @@
  "pictures": {
   "tool": "pictures.py",
   "file": "rough.final.glb",
-  "bytes": 3481552,
+  "bytes": 3050696,
   "pictures": [
    {
     "material": "donnie_clay_face",
@@ -462,8 +418,8 @@
      1024
     ],
     "format": "png",
-    "wasBytes": 1137019,
-    "bytes": 437981
+    "wasBytes": 894848,
+    "bytes": 350968
    },
    {
     "material": "donnie_clay_face",
@@ -477,8 +433,46 @@
      1024
     ],
     "format": "png",
-    "wasBytes": 2687062,
-    "bytes": 832151
+    "wasBytes": 2089439,
+    "bytes": 614374
+   }
+  ]
+ },
+ "hairLaidIn": {
+  "tool": "hair_in.py",
+  "file": "rough.final.glb",
+  "bytes": 3350652,
+  "squareSide": 0.385224,
+  "squareCorner": [
+   0.001724,
+   0.583755
+  ],
+  "pictures": [
+   {
+    "picture": "colour",
+    "from_": "donnie_hair.rough.colour.jpg",
+    "sha256": "e589897538f63ad81570c5a9a9c6da5f3c64ed48efc0073d78c22c4fcb08e81d",
+    "hisPx": [
+     512,
+     512
+    ],
+    "squareHerePx": 394,
+    "texelsLaidIn": 119530,
+    "ofThemUnderHairTriangles": 114519,
+    "bytes": 426005
+   },
+   {
+    "picture": "normal",
+    "from_": "donnie_hair.rough.normal.png",
+    "sha256": "4f36372c59306fbd448a9ed2a1304f929844490693038088fbf1ece50234201c",
+    "hisPx": [
+     512,
+     512
+    ],
+    "squareHerePx": 394,
+    "texelsLaidIn": 119530,
+    "ofThemUnderHairTriangles": 114519,
+    "bytes": 839292
    }
   ]
  }

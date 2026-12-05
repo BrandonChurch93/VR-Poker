@@ -20,8 +20,8 @@ ap.add_argument('--report', default=''); ap.add_argument('--hair-triangles', typ
 a = ap.parse_args()
 S = dict(pxPerMm=2.0, eyeRow=440.0, midCol=420.0, marksFrom=33, sinkMm=5.0, sinkSlope=0.8, neckFreeUnderMm=-196.0,
          alphas=[30, 10, 4, 1.5, 0.6, 0.25, 0.1, 0.05], reachMm=[25, 20, 15, 12, 10, 8, 8, 8], hairDropUnderMm=-162.4,
-         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), noseLiningBoxMm=[42, 30, 14], noseLiningBackMm=25.0, noseLiningBehindMm=0.8, atlasPx=dict(film=2048, rough=1024),
-         pictureShare=dict(behindDeg=105.0, behind=0.12, lowUnderMm=-150.0, low=0.35, underHair=0.08, lining=0.25, hairRough=0.5, hairMost=0.4, mainTall=dict(film=0.95, rough=0.62)),
+         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), noseLiningBoxMm=[42, 30, 14], liningTexel=0.992, noseLiningBackMm=25.0, noseLiningBehindMm=2.5, atlasPx=dict(film=2048, rough=1024),
+         pictureShare=dict(behindDeg=105.0, behind=0.12, lowUnderMm=-150.0, low=0.35, underHair=0.08, lining=0.25, hairRough=0.5, hairMost=0.4, mainTall=dict(film=0.95, rough=0.6)),
          fileFrame=dict(mmAUnit=529.262, origin=[-0.0012, 0.51888, 0.2155], rollDeg=-0.089, yawDeg=-0.041, irisFrontMm=6.0))
 if a.settings: S.update(json.load(open(a.settings)))
 tier = a.tier
@@ -183,12 +183,18 @@ def rays(O, D, A, B, C):
 tip = X[ext][np.argmax(X[ext, 2] - 0.02 * np.abs(X[ext, 0]) * 50)]; Bx = S['noseLiningBoxMm']
 nose_l = np.nonzero(~ext & (np.abs(X[:, 0] - tip[0]) < Bx[0]) & (X[:, 1] > tip[1] - Bx[1]) & (X[:, 1] < tip[1] + Bx[2]))[0]
 te = Tw[ext[Tw].all(1)]; ce = X[te].mean(1); te = te[(np.abs(ce[:, 0] - tip[0]) < Bx[0] + 40) & (ce[:, 1] > tip[1] - Bx[1] - 40) & (ce[:, 1] < tip[1] + Bx[2] + 40)]
+isl = np.zeros(n, bool); isl[nose_l] = True; tl_ = Tw[isl[Tw].any(1)]
 lin_moved = np.zeros(n, bool); lin_most = 0.0
 for _ in range(3):
     for d_ in ((0, 0, 1), (0.7, 0, 0.7), (-0.7, 0, 0.7), (0.92, 0.1, 0.38), (-0.92, 0.1, 0.38), (0, 0.5, 0.86), (0.5, 0.4, 0.77), (-0.5, 0.4, 0.77), (0.35, -0.25, 0.9), (-0.35, -0.25, 0.9)):
         d_ = np.array(d_, float); d_ /= np.linalg.norm(d_); A_, B_, C_ = X[te[:, 0]], X[te[:, 1]], X[te[:, 2]]
         bare = np.isinf(rays(X[nose_l], d_, A_, B_, C_)); back = rays(X[nose_l], -d_, A_, B_, C_); mv = bare & (back < S['noseLiningBackMm'])
         X[nose_l[mv]] -= d_ * (back[mv] + S['noseLiningBehindMm'])[:, None]; lin_moved[nose_l[mv]] = True
+        if mv.any(): lin_most = max(lin_most, float(back[mv].max()))
+        # and the middles of the linings' triangles: a triangle whose middle stands bare takes its lining points back too
+        cm = X[tl_].mean(1); bare = np.isinf(rays(cm, d_, A_, B_, C_)); back = rays(cm, -d_, A_, B_, C_); mv = bare & (back < S['noseLiningBackMm'])
+        step = np.zeros(n); np.maximum.at(step, tl_[mv].ravel(), np.repeat(back[mv] + S['noseLiningBehindMm'], 3)); step[ext] = 0.0
+        X -= d_ * step[:, None]; lin_moved |= step > 0
         if mv.any(): lin_most = max(lin_most, float(back[mv].max()))
 info_nose = dict(liningPointsOfTheNose=int(len(nose_l)), takenBackBehindTheSkin=int(lin_moved.sum()), farthestThroughMm=round(lin_most, 2), behindMm=S['noseLiningBehindMm'])
 under_hair = has & (sinkt[j] > 0.5)
@@ -277,17 +283,24 @@ Cs = np.ones((n, 4)); Cs[~ext, :3] = np.clip(Cw[~ext, :3] / med, 0, 1)
 # under his hair and the linings of the sockets, nostrils and mouth a share of it
 imp = np.ones(n); ang_ = np.degrees(np.abs(np.arctan2(X[:, 0] - centre[0], X[:, 2] - centre[2]))); Wt = S['pictureShare']
 imp[ang_ > Wt['behindDeg']] = Wt['behind']; low_ = X[:, 1] < Wt['lowUnderMm']; imp[low_] = np.minimum(imp[low_], Wt['low']); imp[under_hair] = Wt['underHair']; imp[~ext] = Wt['lining']
+# the linings (every triangle with a point not seen from outside) are not unwrapped: all their corners read one texel of
+# the fill at the picture's far corner, so no seam doubles their points; they keep their own colour at each point
+lin_t = ~ext[Tw].all(1); T_out = Tw[~lin_t]; T_lin = Tw[lin_t]
 if hair_given and tier == 'rough':
-    (o_s, o_h), at = unwrap.unwrap([dict(X=X, T=Tw, imp=imp, main=True), dict(X=Vh, T=Fh, imp=np.full(len(Vh), Wt['hairRough']), uv=hair_given['uv'], most=Wt['hairMost'])], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
+    (o_s, o_h), at = unwrap.unwrap([dict(X=X, T=T_out, imp=imp, main=True), dict(X=Vh, T=Fh, imp=np.full(len(Vh), Wt['hairRough']), uv=hair_given['uv'], most=Wt['hairMost'])], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
 elif hair_given:
-    (o_s,), at = unwrap.unwrap([dict(X=X, T=Tw, imp=imp, main=True)], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
+    (o_s,), at = unwrap.unwrap([dict(X=X, T=T_out, imp=imp, main=True)], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
     o_h = (np.arange(len(Vh)), Fh, hair_given['uv'])
 elif tier == 'rough':
-    (o_s, o_h), at = unwrap.unwrap([dict(X=X, T=Tw, imp=imp, main=True), dict(X=Vh, T=Fh, imp=np.full(len(Vh), Wt['hairRough']))], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
+    (o_s, o_h), at = unwrap.unwrap([dict(X=X, T=T_out, imp=imp, main=True), dict(X=Vh, T=Fh, imp=np.full(len(Vh), Wt['hairRough']))], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
 else:
-    (o_s,), at = unwrap.unwrap([dict(X=X, T=Tw, imp=imp, main=True)], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
+    (o_s,), at = unwrap.unwrap([dict(X=X, T=T_out, imp=imp, main=True)], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
     (o_h,), at2 = unwrap.unwrap([dict(X=Vh, T=Fh, imp=np.ones(len(Vh)))], centre, 1024); info['hairPieces'] = at2['pieces']
 vm, Fs, uv = o_s; vm2, F2, uv2 = o_h
+lu = np.unique(T_lin); rl = np.full(n, -1); rl[lu] = len(vm) + np.arange(len(lu)); spot = S['liningTexel']
+assert not ((uv[:, 0] > spot - 0.02) & (uv[:, 1] > spot - 0.02)).any() and not ((uv2[:, 0] > spot - 0.02) & (uv2[:, 1] > spot - 0.02)).any() or tier == 'film' and not ((uv[:, 0] > spot - 0.02) & (uv[:, 1] > spot - 0.02)).any()
+info['linings'] = dict(triangles=int(len(T_lin)), points=int(len(lu)), ofThemAlsoOnTheOuterSkin=int(ext[lu].sum()), texel=[spot, spot], outerPointsWithTheSeams=int(len(vm)))
+vm = np.r_[vm, lu]; Fs = np.r_[Fs, rl[T_lin]]; uv = np.r_[uv, np.full((len(lu), 2), spot)]
 skin = dict(P=X[vm] / mm, N=N1[vm], UV=uv, C=Cs[vm], T=Fs, S=Sn[:, vm] / mm, names=names)
 info['noseLinings'] = info_nose; info['skin']['pointsWithTheNewSeams'] = int(len(vm)); info['unwrapping'] = dict(at, pictureShare=Wt)
 hair = dict(P=Vh[vm2] / mm, N=Nhh[vm2], UV=uv2, T=F2)

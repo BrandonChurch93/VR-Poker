@@ -2,7 +2,7 @@
 
     blender --background --python bake_tier.py -- --source source.glb --tier donnie-head.film.glb --size 2048
             --skin source.skin.npy --hair source.hair.npy [--hair-size 1024] [--reach-mm 6]
-            [--fill 199,128,122] [--hair-fill 75,40,44] [--neck-under-mm -196] [--report x.json]
+            [--fill 199,128,122] [--hair-fill 75,40,44] [--neck-under-mm -196] [--hair-pass 0] [--report x.json]
 
 --skin and --hair say yes or no for each of the source's triangles (his skin with brows, moustache and lips; his hair; his
 painted eyes are in neither, so no texel is drawn from them). The skin's texels are drawn from his skin and, where none of it
@@ -32,6 +32,8 @@ if "donnie_clay_hair" in names:
     passes = [("skin", "donnie_clay_face", None, size, skin), ("hair", "donnie_clay_hair", None, int(opt.get("hair-size", 1024)), hair)]
 else:
     passes = [("skin", "donnie_clay_face", 0, size, skin), ("hair", "donnie_clay_face", 6, size, dict(hair, colourKeepOld=True))]
+if opt.get("hair-pass", "1") == "0":                           # the hair brings its own pictures (the hair builder's piece): only the skin is drawn
+    passes = passes[:1]
 out = {}
 for name, material, part, sz, more in passes:
     S = dict(bake_normal.DEFAULT)
