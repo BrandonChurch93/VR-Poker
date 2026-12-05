@@ -1,0 +1,320 @@
+{
+ "size": [
+  3840,
+  2160
+ ],
+ "preset": "hand.before-draw",
+ "frame": 33,
+ "query": {
+  "preset": "hand.before-draw"
+ },
+ "eye": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "fov": 70,
+  "aspect": 1.7777777777777777
+ },
+ "leanBy": 0.4,
+ "views": {
+  "room.v1": {
+   "draws": 107,
+   "triangles": 197086,
+   "camera": "the page's view"
+  },
+  "room.v2": {
+   "draws": 82,
+   "triangles": 166732,
+   "camera": "the page's view"
+  },
+  "room.v3": {
+   "draws": 86,
+   "triangles": 169937,
+   "camera": "the page's view"
+  },
+  "lean.felt": {
+   "draws": 79,
+   "triangles": 152185,
+   "camera": {
+    "place": [
+     0,
+     0.9347794079809697,
+     0.6287516672532645
+    ],
+    "aim": [
+     0,
+     0.76,
+     0.45
+    ],
+    "fromEye": 0.6293647591023824,
+    "leanedBy": 0.37936475910238243,
+    "toAim": 0.25
+   }
+  },
+  "lean.ashtray": {
+   "draws": 81,
+   "triangles": 166507,
+   "camera": {
+    "place": [
+     -0.07034674462385367,
+     0.9913046576159008,
+     0.5660874521854411
+    ],
+    "aim": [
+     -0.15,
+     0.755,
+     0.188
+    ],
+    "fromEye": 0.8529179327461698,
+    "leanedBy": 0.4,
+    "toAim": 0.45291793274616976
+   }
+  },
+  "lean.die": {
+   "draws": 82,
+   "triangles": 167146,
+   "camera": {
+    "place": [
+     0.04985522830892786,
+     0.9951403345851328,
+     0.5600779888027645
+    ],
+    "aim": [
+     0.11,
+     0.748,
+     0.15
+    ],
+    "fromEye": 0.8825553806985711,
+    "leanedBy": 0.4,
+    "toAim": 0.48255538069857107
+   }
+  },
+  "lean.sidetable": {
+   "draws": 69,
+   "triangles": 147403,
+   "camera": {
+    "place": [
+     0.31744254451676646,
+     0.9566273825371457,
+     0.9
+    ],
+    "aim": [
+     0.6,
+     0.74,
+     0.9
+    ],
+    "fromEye": 0.7560423268574319,
+    "leanedBy": 0.4,
+    "toAim": 0.35604232685743187
+   }
+  },
+  "lean.chairL": {
+   "draws": 80,
+   "triangles": 166429,
+   "camera": {
+    "place": [
+     -0.26907663339069693,
+     0.9907181740294579,
+     0.6907181740294579
+    ],
+    "aim": [
+     -0.9,
+     0.5,
+     0.2
+    ],
+    "fromEye": 1.3379088160259651,
+    "leanedBy": 0.4,
+    "toAim": 0.9379088160259651
+   }
+  },
+  "lean.chairR": {
+   "draws": 74,
+   "triangles": 165292,
+   "camera": {
+    "place": [
+     0.26907663339069693,
+     0.9907181740294579,
+     0.6907181740294579
+    ],
+    "aim": [
+     0.9,
+     0.5,
+     0.2
+    ],
+    "fromEye": 1.3379088160259651,
+    "leanedBy": 0.4,
+    "toAim": 0.9379088160259651
+   }
+  },
+  "lean.down": {
+   "draws": 70,
+   "triangles": 147775,
+   "camera": {
+    "place": [
+     0,
+     0.8035088397269461,
+     0.8471345119635928
+    ],
+    "aim": [
+     0,
+     0.45,
+     0.8
+    ],
+    "fromEye": 0.7566372975210778,
+    "leanedBy": 0.4,
+    "toAim": 0.35663729752107776
+   }
+  }
+ },
+ "off": {
+  "room.v1.off.every_die": {
+   "shape": "every die",
+   "view": "room.v1",
+   "shapesOff": 1,
+   "draws": 106,
+   "triangles": 196966
+  },
+  "room.v2.off.every_die": {
+   "shape": "every die",
+   "view": "room.v2",
+   "shapesOff": 1,
+   "draws": 81,
+   "triangles": 166612
+  },
+  "room.v3.off.every_die": {
+   "shape": "every die",
+   "view": "room.v3",
+   "shapesOff": 1,
+   "draws": 85,
+   "triangles": 169817
+  },
+  "room.v1.off.every_matchbook": {
+   "shape": "every matchbook",
+   "view": "room.v1",
+   "shapesOff": 1,
+   "draws": 106,
+   "triangles": 197002
+  },
+  "room.v2.off.every_matchbook": {
+   "shape": "every matchbook",
+   "view": "room.v2",
+   "shapesOff": 1,
+   "draws": 81,
+   "triangles": 166648
+  },
+  "room.v3.off.every_matchbook": {
+   "shape": "every matchbook",
+   "view": "room.v3",
+   "shapesOff": 1,
+   "draws": 85,
+   "triangles": 169853
+  },
+  "room.v1.off.every_bottle_opener": {
+   "shape": "every bottle_opener",
+   "view": "room.v1",
+   "shapesOff": 1,
+   "draws": 106,
+   "triangles": 196794
+  },
+  "room.v2.off.every_bottle_opener": {
+   "shape": "every bottle_opener",
+   "view": "room.v2",
+   "shapesOff": 1,
+   "draws": 81,
+   "triangles": 166440
+  },
+  "room.v3.off.every_bottle_opener": {
+   "shape": "every bottle_opener",
+   "view": "room.v3",
+   "shapesOff": 1,
+   "draws": 85,
+   "triangles": 169645
+  },
+  "room.v1.off.every_lighter": {
+   "shape": "every lighter",
+   "view": "room.v1",
+   "shapesOff": 1,
+   "draws": 106,
+   "triangles": 196690
+  },
+  "room.v2.off.every_lighter": {
+   "shape": "every lighter",
+   "view": "room.v2",
+   "shapesOff": 1,
+   "draws": 81,
+   "triangles": 166336
+  },
+  "room.v3.off.every_lighter": {
+   "shape": "every lighter",
+   "view": "room.v3",
+   "shapesOff": 1,
+   "draws": 85,
+   "triangles": 169541
+  },
+  "room.v1.off.every_keys": {
+   "shape": "every keys",
+   "view": "room.v1",
+   "shapesOff": 1,
+   "draws": 106,
+   "triangles": 196418
+  },
+  "room.v2.off.every_keys": {
+   "shape": "every keys",
+   "view": "room.v2",
+   "shapesOff": 1,
+   "draws": 81,
+   "triangles": 166064
+  },
+  "room.v3.off.every_keys": {
+   "shape": "every keys",
+   "view": "room.v3",
+   "shapesOff": 1,
+   "draws": 85,
+   "triangles": 169269
+  },
+  "room.v1.off.every_cigar_cutter": {
+   "shape": "every cigar_cutter",
+   "view": "room.v1",
+   "shapesOff": 1,
+   "draws": 106,
+   "triangles": 196090
+  },
+  "room.v2.off.every_cigar_cutter": {
+   "shape": "every cigar_cutter",
+   "view": "room.v2",
+   "shapesOff": 1,
+   "draws": 81,
+   "triangles": 165736
+  },
+  "room.v3.off.every_cigar_cutter": {
+   "shape": "every cigar_cutter",
+   "view": "room.v3",
+   "shapesOff": 1,
+   "draws": 85,
+   "triangles": 168941
+  },
+  "room.v1.off.every_cap": {
+   "shape": "every cap",
+   "view": "room.v1",
+   "shapesOff": 1,
+   "draws": 106,
+   "triangles": 194566
+  },
+  "room.v2.off.every_cap": {
+   "shape": "every cap",
+   "view": "room.v2",
+   "shapesOff": 1,
+   "draws": 81,
+   "triangles": 164212
+  },
+  "room.v3.off.every_cap": {
+   "shape": "every cap",
+   "view": "room.v3",
+   "shapesOff": 1,
+   "draws": 85,
+   "triangles": 167417
+  }
+ }
+}

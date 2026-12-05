@@ -1,0 +1,1711 @@
+{
+  "tool": "pipeline/table/pack_rough.mjs",
+  "mode": "merge-table",
+  "arguments": {
+    "size": {},
+    "sheet": {
+      "prop.stack.mat": "sharp",
+      "prop.roll.mat": "sharp"
+    },
+    "keep": [
+      "prop.lighter.mat",
+      "prop.keys.mat"
+    ],
+    "packClear": false,
+    "scale": {
+      "table.table.mat": 0.5,
+      "table.side-crate.mat": 0.5,
+      "table.side-table.mat": 0.5,
+      "prop.dice.mat": 0.5
+    },
+    "quality": 90,
+    "gutter": 8,
+    "names": {
+      "cast": "table.cast",
+      "flat": "table.flat"
+    },
+    "packCards": false,
+    "lossless": false,
+    "specularPicture": true,
+    "ownMaterials": false,
+    "ownSamplers": false,
+    "align": 16
+  },
+  "files": [
+    {
+      "from": {
+        "file": "/tmp/in4/table.rough.glb",
+        "bytes": 1731920,
+        "sha256": "54430386f22a1c7bc48bc601e722b2c3a3f004bba8af24bec1422c80472ebc53",
+        "shapes": 8,
+        "runs": 8,
+        "materials": 7,
+        "pictures": 21,
+        "triangles": 9044
+      },
+      "to": {
+        "file": "/tmp/far/packfar/t.glb",
+        "bytes": 2755676,
+        "sha256": "f55db55ad6fada901d4590c338c6a1de6ea190e7d6916c0554cbf2e112535b18",
+        "shapes": 2,
+        "runs": 2,
+        "materials": 1,
+        "pictures": 4,
+        "triangles": 9044
+      }
+    },
+    {
+      "from": {
+        "file": "/tmp/in4/table_props.rough.glb",
+        "bytes": 2463300,
+        "sha256": "480b1736efdccd29136c97cba264529e9876697b9553c0ca30da648445404f59",
+        "shapes": 20,
+        "runs": 22,
+        "materials": 21,
+        "pictures": 63,
+        "triangles": 11126
+      },
+      "to": {
+        "file": "/tmp/far/packfar/p.glb",
+        "bytes": 2301532,
+        "sha256": "a9f38356efc6288d8f50d7076eb74dd297224ca6f7d26dd71088abac0c9232d3",
+        "shapes": 20,
+        "runs": 22,
+        "materials": 9,
+        "pictures": 28,
+        "triangles": 11126
+      }
+    }
+  ],
+  "sheets": [
+    {
+      "sheet": "table",
+      "file": "/tmp/far/packfar/t.glb",
+      "material": "table.sheet.table",
+      "size": [
+        1344,
+        1392
+      ],
+      "gutter": 8,
+      "pictures": [
+        {
+          "what": "colour",
+          "mimeType": "image/jpeg",
+          "bytes": 275320,
+          "sha256": "f54b6e840df8ec128a2b18b4219cc967321c7b7918b4ce9092ceb985ae7c3609"
+        },
+        {
+          "what": "normal",
+          "mimeType": "image/jpeg",
+          "bytes": 958279,
+          "sha256": "1fcdb48762da77ae170fe6fb930dd94a54e6fcb4c335f5cc10a3c14fb685fd40"
+        },
+        {
+          "what": "roughmetal",
+          "mimeType": "image/png",
+          "bytes": 1027715,
+          "sha256": "908fd34023fd129111c8b8e93d05f25dcdfcddd23280be391986bc0144e73d54"
+        },
+        {
+          "what": "specular",
+          "mimeType": "image/png",
+          "bytes": 293,
+          "sha256": "70373b339f1b52b87cdc0a50ee5f02eefae7080248c579a232900c21a135b7ce"
+        }
+      ],
+      "memoryBytes": 29962800,
+      "specularPicture": {
+        "size": [
+          84,
+          87
+        ],
+        "cell": 16,
+        "memoryBytes": 29232,
+        "reads": "nearest pixel, no smaller copies"
+      },
+      "memoryBytesBefore": 34865152,
+      "picturesBefore": 21,
+      "materialsBefore": 7,
+      "pixelsUsed": 1607168,
+      "pixelsWithGutters": 1790976,
+      "ior": 1.5,
+      "specularColourFactor": 1.100000023841858,
+      "clearcoatFactor": 0,
+      "specularResidual": [],
+      "places": [
+        {
+          "material": "table.table.mat",
+          "x": 1064,
+          "y": 840,
+          "width": 272,
+          "height": 372,
+          "ofPicturePixels": [
+            0,
+            280,
+            544,
+            1024
+          ],
+          "picture": [
+            512,
+            512
+          ],
+          "scale": 0.5,
+          "repeats": true,
+          "normalScale": 0.8500000238418579,
+          "normalScaleOverSheet": 0.85,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.8,
+          "ior": 1.5,
+          "specularFactor": 0.800000011920929,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00441,
+          "reflectanceWrittenOverToday": 1.0044
+        },
+        {
+          "material": "table.felt.mat",
+          "x": 20,
+          "y": 20,
+          "width": 1016,
+          "height": 1016,
+          "ofPicturePixels": [
+            4,
+            4,
+            1020,
+            1020
+          ],
+          "picture": [
+            1024,
+            1024
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.949999988079071,
+          "normalScaleOverSheet": 0.95,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.5,
+          "ior": 1.5,
+          "specularFactor": 0.5,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00441,
+          "reflectanceWrittenOverToday": 1.0044
+        },
+        {
+          "material": "table.rail.mat",
+          "x": 16,
+          "y": 1066,
+          "width": 1024,
+          "height": 257,
+          "ofPicturePixels": [
+            0,
+            170,
+            1024,
+            427
+          ],
+          "picture": [
+            1024,
+            256
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 1,
+          "normalScaleOverSheet": 1,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.9,
+          "ior": 1.5,
+          "specularFactor": 0.8999999761581421,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00441,
+          "reflectanceWrittenOverToday": 1.0044
+        },
+        {
+          "material": "table.rail.tape.mat",
+          "x": 1072,
+          "y": 21,
+          "width": 256,
+          "height": 246,
+          "ofPicturePixels": [
+            0,
+            5,
+            256,
+            251
+          ],
+          "picture": [
+            256,
+            256
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.8999999761581421,
+          "normalScaleOverSheet": 0.9,
+          "metalFactorBaked": 0.14000000059604645,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 1,
+          "ior": 1.5,
+          "specularFactor": 1,
+          "specularColourFactor": 1.100000023841858,
+          "reflectanceOverSheetIndex": 1.1,
+          "reflectanceWritten": 1.1,
+          "reflectanceWrittenOverToday": 1
+        },
+        {
+          "material": "table.side-crate.mat",
+          "x": 1064,
+          "y": 296,
+          "width": 256,
+          "height": 256,
+          "ofPicturePixels": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "picture": [
+            512,
+            512
+          ],
+          "scale": 0.5,
+          "repeats": false,
+          "normalScale": 0.949999988079071,
+          "normalScaleOverSheet": 0.95,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.5,
+          "ior": 1.5,
+          "specularFactor": 0.5,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00441,
+          "reflectanceWrittenOverToday": 1.0044
+        },
+        {
+          "material": "table.side-table.mat",
+          "x": 1064,
+          "y": 568,
+          "width": 256,
+          "height": 256,
+          "ofPicturePixels": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "picture": [
+            512,
+            512
+          ],
+          "scale": 0.5,
+          "repeats": false,
+          "normalScale": 0.8999999761581421,
+          "normalScaleOverSheet": 0.9,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.76,
+          "ior": 1.5,
+          "specularFactor": 0.7599999904632568,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00441,
+          "reflectanceWrittenOverToday": 1.0044
+        },
+        {
+          "material": "table.the-line.mat",
+          "x": 1077,
+          "y": 1248,
+          "width": 129,
+          "height": 128,
+          "ofPicturePixels": [
+            85,
+            0,
+            214,
+            128
+          ],
+          "picture": [
+            128,
+            128
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.800000011920929,
+          "normalScaleOverSheet": 0.8,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.4,
+          "ior": 1.5,
+          "specularFactor": 0.4000000059604645,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00441,
+          "reflectanceWrittenOverToday": 1.0044
+        }
+      ]
+    },
+    {
+      "sheet": "solid",
+      "file": "/tmp/far/packfar/p.glb",
+      "material": "table.sheet.solid",
+      "size": [
+        832,
+        1600
+      ],
+      "gutter": 8,
+      "pictures": [
+        {
+          "what": "colour",
+          "mimeType": "image/jpeg",
+          "bytes": 215964,
+          "sha256": "b930e669f4a6db09ba4b15566507be25ded08be44ef80719e5eb0d4a77e27ae7"
+        },
+        {
+          "what": "normal",
+          "mimeType": "image/jpeg",
+          "bytes": 172256,
+          "sha256": "1fb5029af575d9f22d6ea6ae1d21f0db265f8a8d24b3b1d5418580a7fca604ac"
+        },
+        {
+          "what": "roughmetal",
+          "mimeType": "image/png",
+          "bytes": 209930,
+          "sha256": "9cf58647b3f9d366ec00a50e0d75b7c2632ba54229c839c0da2ecae130c44f2c"
+        },
+        {
+          "what": "specular",
+          "mimeType": "image/png",
+          "bytes": 343,
+          "sha256": "2c27abb46d7114c76a1567ab67872d8ec4c8590c30418300bf89ec022fd26e7d"
+        }
+      ],
+      "memoryBytes": 21320000,
+      "specularPicture": {
+        "size": [
+          52,
+          100
+        ],
+        "cell": 16,
+        "memoryBytes": 20800,
+        "reads": "nearest pixel, no smaller copies"
+      },
+      "memoryBytesBefore": 17825792,
+      "picturesBefore": 36,
+      "materialsBefore": 12,
+      "pixelsUsed": 1072616,
+      "pixelsWithGutters": 1310464,
+      "ior": 1.4500000476837158,
+      "specularColourFactor": 1.7999999523162842,
+      "clearcoatFactor": 0.20000000298023224,
+      "specularResidual": [],
+      "places": [
+        {
+          "material": "prop.ashtray.ash.mat",
+          "x": 304,
+          "y": 1362,
+          "width": 256,
+          "height": 224,
+          "ofPicturePixels": [
+            0,
+            2,
+            256,
+            226
+          ],
+          "picture": [
+            256,
+            256
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 1,
+          "normalScaleOverSheet": 1,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.44,
+          "ior": 1.4500000476837158,
+          "specularFactor": 0.4399999976158142,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00501,
+          "reflectanceWrittenOverToday": 1.005
+        },
+        {
+          "material": "prop.bbottle.mat",
+          "x": 304,
+          "y": 549,
+          "width": 512,
+          "height": 502,
+          "ofPicturePixels": [
+            0,
+            5,
+            512,
+            507
+          ],
+          "picture": [
+            512,
+            512
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.44999998807907104,
+          "normalScaleOverSheet": 0.45,
+          "metalFactorBaked": 1,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 1,
+          "ior": 1.4500000476837158,
+          "specularFactor": 1,
+          "specularColourFactor": 1.399999976158142,
+          "reflectanceOverSheetIndex": 1.4,
+          "reflectanceWritten": 1.39648,
+          "reflectanceWrittenOverToday": 0.9975
+        },
+        {
+          "material": "prop.bcase.mat",
+          "x": 304,
+          "y": 20,
+          "width": 492,
+          "height": 492,
+          "ofPicturePixels": [
+            0,
+            20,
+            492,
+            512
+          ],
+          "picture": [
+            512,
+            512
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.75,
+          "normalScaleOverSheet": 0.75,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.5,
+          "ior": 1.4500000476837158,
+          "specularFactor": 0.5,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00501,
+          "reflectanceWrittenOverToday": 1.005
+        },
+        {
+          "material": "prop.caps.mat",
+          "x": 19,
+          "y": 1460,
+          "width": 248,
+          "height": 120,
+          "ofPicturePixels": [
+            3,
+            68,
+            251,
+            188
+          ],
+          "picture": [
+            256,
+            256
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.8500000238418579,
+          "normalScaleOverSheet": 0.85,
+          "metalFactorBaked": 1,
+          "roughFactorBaked": 1,
+          "clearcoat": 0.18000000715255737,
+          "specularAlpha": 1,
+          "ior": 1.4500000476837158,
+          "specularFactor": 1,
+          "specularColourFactor": 1.7599999904632568,
+          "reflectanceOverSheetIndex": 1.76,
+          "reflectanceWritten": 1.7522,
+          "reflectanceWrittenOverToday": 0.9956
+        },
+        {
+          "material": "prop.opener.mat",
+          "x": 588,
+          "y": 1337,
+          "width": 232,
+          "height": 206,
+          "ofPicturePixels": [
+            12,
+            25,
+            244,
+            231
+          ],
+          "picture": [
+            256,
+            256
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.6499999761581421,
+          "normalScaleOverSheet": 0.65,
+          "metalFactorBaked": 0.4399999976158142,
+          "roughFactorBaked": 1,
+          "clearcoat": 0.20000000298023224,
+          "specularAlpha": 1,
+          "ior": 1.4500000476837158,
+          "specularFactor": 1,
+          "specularColourFactor": 1.7999999523162842,
+          "reflectanceOverSheetIndex": 1.8,
+          "reflectanceWritten": 1.8,
+          "reflectanceWrittenOverToday": 1
+        },
+        {
+          "material": "prop.cbox.mat",
+          "x": 16,
+          "y": 309,
+          "width": 256,
+          "height": 247,
+          "ofPicturePixels": [
+            0,
+            117,
+            256,
+            364
+          ],
+          "picture": [
+            256,
+            256
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.8999999761581421,
+          "normalScaleOverSheet": 0.9,
+          "metalFactorBaked": 1,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.8,
+          "ior": 1.4500000476837158,
+          "specularFactor": 0.800000011920929,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00501,
+          "reflectanceWrittenOverToday": 1.005
+        },
+        {
+          "material": "prop.cutter.mat",
+          "x": 20,
+          "y": 592,
+          "width": 257,
+          "height": 256,
+          "ofPicturePixels": [
+            244,
+            0,
+            501,
+            256
+          ],
+          "picture": [
+            256,
+            256
+          ],
+          "scale": 1,
+          "repeats": true,
+          "normalScale": 0.6499999761581421,
+          "normalScaleOverSheet": 0.65,
+          "metalFactorBaked": 0.36000001430511475,
+          "roughFactorBaked": 1,
+          "clearcoat": 0.18000000715255737,
+          "specularAlpha": 1,
+          "ior": 1.4500000476837158,
+          "specularFactor": 1,
+          "specularColourFactor": 1.7599999904632568,
+          "reflectanceOverSheetIndex": 1.76,
+          "reflectanceWritten": 1.7522,
+          "reflectanceWrittenOverToday": 0.9956
+        },
+        {
+          "material": "prop.cigar.mat",
+          "x": 22,
+          "y": 18,
+          "width": 257,
+          "height": 252,
+          "ofPicturePixels": [
+            230,
+            2,
+            487,
+            254
+          ],
+          "picture": [
+            256,
+            256
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.800000011920929,
+          "normalScaleOverSheet": 0.8,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.56,
+          "ior": 1.4500000476837158,
+          "specularFactor": 0.5600000023841858,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00501,
+          "reflectanceWrittenOverToday": 1.005
+        },
+        {
+          "material": "prop.dice.mat",
+          "x": 584,
+          "y": 1080,
+          "width": 240,
+          "height": 234,
+          "ofPicturePixels": [
+            16,
+            22,
+            496,
+            490
+          ],
+          "picture": [
+            512,
+            512
+          ],
+          "scale": 0.5,
+          "repeats": false,
+          "normalScale": 1,
+          "normalScaleOverSheet": 1,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.84,
+          "ior": 1.4500000476837158,
+          "specularFactor": 0.8399999737739563,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00501,
+          "reflectanceWrittenOverToday": 1.005
+        },
+        {
+          "material": "prop.match.mat",
+          "x": 18,
+          "y": 882,
+          "width": 252,
+          "height": 252,
+          "ofPicturePixels": [
+            2,
+            2,
+            254,
+            254
+          ],
+          "picture": [
+            256,
+            256
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.800000011920929,
+          "normalScaleOverSheet": 0.8,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.5,
+          "ior": 1.4500000476837158,
+          "specularFactor": 0.5,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00501,
+          "reflectanceWrittenOverToday": 1.005
+        },
+        {
+          "material": "prop.peanut.mat",
+          "x": 22,
+          "y": 1170,
+          "width": 257,
+          "height": 252,
+          "ofPicturePixels": [
+            230,
+            2,
+            487,
+            254
+          ],
+          "picture": [
+            256,
+            256
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 1,
+          "normalScaleOverSheet": 1,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.5,
+          "ior": 1.4500000476837158,
+          "specularFactor": 0.5,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00501,
+          "reflectanceWrittenOverToday": 1.005
+        },
+        {
+          "material": "prop.pbowl.mat",
+          "x": 304,
+          "y": 1088,
+          "width": 256,
+          "height": 236,
+          "ofPicturePixels": [
+            0,
+            128,
+            256,
+            364
+          ],
+          "picture": [
+            256,
+            256
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.949999988079071,
+          "normalScaleOverSheet": 0.95,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.9,
+          "ior": 1.4500000476837158,
+          "specularFactor": 0.8999999761581421,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1,
+          "reflectanceWritten": 1.00501,
+          "reflectanceWrittenOverToday": 1.005
+        }
+      ]
+    },
+    {
+      "sheet": "sharp",
+      "file": "/tmp/far/packfar/p.glb",
+      "material": "table.sheet.sharp",
+      "size": [
+        544,
+        1056
+      ],
+      "gutter": 8,
+      "pictures": [
+        {
+          "what": "colour",
+          "mimeType": "image/jpeg",
+          "bytes": 163683,
+          "sha256": "04d80e7830e4f11ca3c86d3a4514db97b5152e17c6d884db96b94031b2858b8c"
+        },
+        {
+          "what": "normal",
+          "mimeType": "image/jpeg",
+          "bytes": 85082,
+          "sha256": "004f104a981aea4aa14f38f43c1c4723279c825e5fc162638692f5082c3a4864"
+        },
+        {
+          "what": "roughmetal",
+          "mimeType": "image/png",
+          "bytes": 121521,
+          "sha256": "35c7943f304f1f1ea9fcd0f950bbdb35bcf782960445adcf5ee8c19ff7b7eed0"
+        }
+      ],
+      "memoryBytes": 9191424,
+      "specularPicture": null,
+      "memoryBytesBefore": 6291456,
+      "picturesBefore": 6,
+      "materialsBefore": 2,
+      "pixelsUsed": 505856,
+      "pixelsWithGutters": 574464,
+      "ior": 1.4500000476837158,
+      "specularColourFactor": 1,
+      "clearcoatFactor": 0,
+      "specularResidual": [],
+      "places": [
+        {
+          "material": "prop.stack.mat",
+          "x": 16,
+          "y": 536,
+          "width": 512,
+          "height": 497,
+          "ofPicturePixels": [
+            0,
+            184,
+            512,
+            681
+          ],
+          "picture": [
+            512,
+            512
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.699999988079071,
+          "normalScaleOverSheet": 1,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.44,
+          "ior": 1.4500000476837158,
+          "specularFactor": 0.4399999976158142,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1
+        },
+        {
+          "material": "prop.roll.mat",
+          "x": 16,
+          "y": 23,
+          "width": 512,
+          "height": 491,
+          "ofPicturePixels": [
+            0,
+            199,
+            512,
+            690
+          ],
+          "picture": [
+            512,
+            512
+          ],
+          "scale": 1,
+          "repeats": false,
+          "normalScale": 0.699999988079071,
+          "normalScaleOverSheet": 1,
+          "metalFactorBaked": 0,
+          "roughFactorBaked": 1,
+          "clearcoat": 0,
+          "specularAlpha": 0.48,
+          "ior": 1.4500000476837158,
+          "specularFactor": 0.47999998927116394,
+          "specularColourFactor": 1,
+          "reflectanceOverSheetIndex": 1
+        }
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "file": "/tmp/far/packfar/t.glb",
+      "shape": "table.chairs",
+      "run": 0,
+      "materialBefore": "table.table.mat",
+      "materialAfter": "table.sheet.table",
+      "sheet": "table",
+      "kept": false,
+      "trianglesBefore": 624,
+      "trianglesAfter": 624,
+      "cornersBefore": 1248,
+      "cornersAfter": 1248,
+      "pixelsAMetreBefore": 2161.5,
+      "pixelsAMetreAfter": 1080.8,
+      "ratio": 0.5,
+      "uvBefore": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "uvAfter": [
+        0.79167,
+        0.62241,
+        0.98214,
+        0.87069
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/t.glb",
+      "shape": "table.felt",
+      "run": 0,
+      "materialBefore": "table.felt.mat",
+      "materialAfter": "table.sheet.table",
+      "sheet": "table",
+      "kept": false,
+      "trianglesBefore": 1216,
+      "trianglesAfter": 1216,
+      "cornersBefore": 641,
+      "cornersAfter": 641,
+      "pixelsAMetreBefore": 975.2,
+      "pixelsAMetreAfter": 975.2,
+      "ratio": 1,
+      "uvBefore": [
+        0.0048,
+        0.0048,
+        0.9952,
+        0.9952
+      ],
+      "uvAfter": [
+        0.01553,
+        0.015,
+        0.77018,
+        0.74362
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/t.glb",
+      "shape": "table.rail",
+      "run": 0,
+      "materialBefore": "table.rail.mat",
+      "materialAfter": "table.sheet.table",
+      "sheet": "table",
+      "kept": false,
+      "trianglesBefore": 1536,
+      "trianglesAfter": 1536,
+      "cornersBefore": 845,
+      "cornersAfter": 910,
+      "pixelsAMetreBefore": 718.2,
+      "pixelsAMetreAfter": 718.2,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "uvAfter": [
+        0.0119,
+        0.76628,
+        0.77381,
+        0.95019
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/t.glb",
+      "shape": "table.rail.tape",
+      "run": 0,
+      "materialBefore": "table.rail.tape.mat",
+      "materialAfter": "table.sheet.table",
+      "sheet": "table",
+      "kept": false,
+      "trianglesBefore": 360,
+      "trianglesAfter": 360,
+      "cornersBefore": 240,
+      "cornersAfter": 240,
+      "pixelsAMetreBefore": 1822.9,
+      "pixelsAMetreAfter": 1822.9,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0.02,
+        1,
+        0.98
+      ],
+      "uvAfter": [
+        0.79762,
+        0.01517,
+        0.9881,
+        0.19172
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/t.glb",
+      "shape": "table.side-crate",
+      "run": 0,
+      "materialBefore": "table.side-crate.mat",
+      "materialAfter": "table.sheet.table",
+      "sheet": "table",
+      "kept": false,
+      "trianglesBefore": 372,
+      "trianglesAfter": 372,
+      "cornersBefore": 744,
+      "cornersAfter": 744,
+      "pixelsAMetreBefore": 1547.3,
+      "pixelsAMetreAfter": 773.7,
+      "ratio": 0.5,
+      "uvBefore": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "uvAfter": [
+        0.79167,
+        0.21264,
+        0.98214,
+        0.39655
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/t.glb",
+      "shape": "table.side-table",
+      "run": 0,
+      "materialBefore": "table.side-table.mat",
+      "materialAfter": "table.sheet.table",
+      "sheet": "table",
+      "kept": false,
+      "trianglesBefore": 192,
+      "trianglesAfter": 192,
+      "cornersBefore": 384,
+      "cornersAfter": 384,
+      "pixelsAMetreBefore": 1766.1,
+      "pixelsAMetreAfter": 883.1,
+      "ratio": 0.5,
+      "uvBefore": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "uvAfter": [
+        0.79167,
+        0.40805,
+        0.98214,
+        0.59195
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/t.glb",
+      "shape": "table.table",
+      "run": 0,
+      "materialBefore": "table.table.mat",
+      "materialAfter": "table.sheet.table",
+      "sheet": "table",
+      "kept": false,
+      "trianglesBefore": 2440,
+      "trianglesAfter": 2440,
+      "cornersBefore": 2206,
+      "cornersAfter": 2488,
+      "pixelsAMetreBefore": 1494,
+      "pixelsAMetreAfter": 747,
+      "ratio": 0.5,
+      "uvBefore": [
+        0,
+        -0.8574,
+        6,
+        1
+      ],
+      "uvAfter": [
+        0.79167,
+        0.60353,
+        0.99405,
+        0.83164
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/t.glb",
+      "shape": "table.the-line",
+      "run": 0,
+      "materialBefore": "table.the-line.mat",
+      "materialAfter": "table.sheet.table",
+      "sheet": "table",
+      "kept": false,
+      "trianglesBefore": 2304,
+      "trianglesAfter": 2304,
+      "cornersBefore": 1920,
+      "cornersAfter": 2400,
+      "pixelsAMetreBefore": 20908.1,
+      "pixelsAMetreAfter": 20908.1,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "uvAfter": [
+        0.80159,
+        0.89655,
+        0.89683,
+        0.98851
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/t.glb",
+      "shape": "table.cast",
+      "merged": true,
+      "castShadow": true,
+      "from": [
+        "table.chairs",
+        "table.rail",
+        "table.side-crate",
+        "table.side-table",
+        "table.table"
+      ],
+      "trianglesBefore": 5164,
+      "trianglesAfter": 5164,
+      "cornersAfter": 5774
+    },
+    {
+      "file": "/tmp/far/packfar/t.glb",
+      "shape": "table.flat",
+      "merged": true,
+      "castShadow": false,
+      "from": [
+        "table.felt",
+        "table.rail.tape",
+        "table.the-line"
+      ],
+      "trianglesBefore": 3880,
+      "trianglesAfter": 3880,
+      "cornersAfter": 3281
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.ashtray",
+      "run": 0,
+      "materialBefore": "prop.ashtray.mat",
+      "materialAfter": "prop.ashtray.mat",
+      "sheet": null,
+      "kept": true,
+      "trianglesBefore": 504,
+      "trianglesAfter": 504,
+      "cornersBefore": 502,
+      "cornersAfter": 502,
+      "pixelsAMetreBefore": 1789,
+      "pixelsAMetreAfter": 1789,
+      "ratio": 1,
+      "uvAfter": null,
+      "uvInside": null
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.ashtray",
+      "run": 1,
+      "materialBefore": "prop.ashtray.ash.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 366,
+      "trianglesAfter": 366,
+      "cornersBefore": 293,
+      "cornersAfter": 293,
+      "pixelsAMetreBefore": 3297.9,
+      "pixelsAMetreAfter": 3297.9,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0.01,
+        1,
+        0.88
+      ],
+      "uvAfter": [
+        0.36538,
+        0.8516,
+        0.67308,
+        0.9908
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.banded-stack",
+      "run": 0,
+      "materialBefore": "prop.stack.mat",
+      "materialAfter": "table.sheet.sharp",
+      "sheet": "sharp",
+      "kept": false,
+      "trianglesBefore": 56,
+      "trianglesAfter": 56,
+      "cornersBefore": 95,
+      "cornersAfter": 95,
+      "pixelsAMetreBefore": 5482.2,
+      "pixelsAMetreAfter": 5482.2,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0.02,
+        1,
+        1
+      ],
+      "uvAfter": [
+        0.02941,
+        0.50788,
+        0.97059,
+        0.97818
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.beer-bottle",
+      "run": 0,
+      "materialBefore": "prop.bbottle.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 364,
+      "trianglesAfter": 364,
+      "cornersBefore": 225,
+      "cornersAfter": 225,
+      "pixelsAMetreBefore": 2634.8,
+      "pixelsAMetreAfter": 2634.8,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0.01,
+        1,
+        0.99
+      ],
+      "uvAfter": [
+        0.36538,
+        0.3432,
+        0.98077,
+        0.6568
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.beer-case",
+      "run": 0,
+      "materialBefore": "prop.bcase.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 132,
+      "trianglesAfter": 132,
+      "cornersBefore": 264,
+      "cornersAfter": 264,
+      "pixelsAMetreBefore": 3638.7,
+      "pixelsAMetreAfter": 3638.7,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0.04,
+        0.96,
+        1
+      ],
+      "uvAfter": [
+        0.36538,
+        0.0128,
+        0.95615,
+        0.32
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.beer-case",
+      "run": 1,
+      "materialBefore": "prop.bbottle.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 1260,
+      "trianglesAfter": 1260,
+      "cornersBefore": 792,
+      "cornersAfter": 792,
+      "pixelsAMetreBefore": 3025,
+      "pixelsAMetreAfter": 3025,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0.01,
+        1,
+        0.48
+      ],
+      "uvAfter": [
+        0.36538,
+        0.3432,
+        0.98077,
+        0.4936
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.bottle-caps",
+      "run": 0,
+      "materialBefore": "prop.caps.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 840,
+      "trianglesAfter": 840,
+      "cornersBefore": 464,
+      "cornersAfter": 464,
+      "pixelsAMetreBefore": 3659.1,
+      "pixelsAMetreAfter": 3659.1,
+      "ratio": 1,
+      "uvBefore": [
+        0.015,
+        0.2657,
+        0.978,
+        0.7343
+      ],
+      "uvAfter": [
+        0.02385,
+        0.91251,
+        0.32015,
+        0.98749
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.bottle-opener",
+      "run": 0,
+      "materialBefore": "prop.opener.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 292,
+      "trianglesAfter": 292,
+      "cornersBefore": 344,
+      "cornersAfter": 344,
+      "pixelsAMetreBefore": 12252.5,
+      "pixelsAMetreAfter": 12252.5,
+      "ratio": 1,
+      "uvBefore": [
+        0.05,
+        0.1,
+        0.95,
+        0.9
+      ],
+      "uvAfter": [
+        0.70769,
+        0.836,
+        0.98462,
+        0.964
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.car-keys",
+      "run": 0,
+      "materialBefore": "prop.keys.mat",
+      "materialAfter": "prop.keys.mat",
+      "sheet": null,
+      "kept": true,
+      "trianglesBefore": 668,
+      "trianglesAfter": 668,
+      "cornersBefore": 1280,
+      "cornersAfter": 1280,
+      "pixelsAMetreBefore": 28953.4,
+      "pixelsAMetreAfter": 28953.4,
+      "ratio": 1,
+      "uvAfter": null,
+      "uvInside": null
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.cards",
+      "run": 0,
+      "materialBefore": "prop.cards.mat",
+      "materialAfter": "prop.cards.mat",
+      "sheet": null,
+      "kept": true,
+      "trianglesBefore": 44,
+      "trianglesAfter": 44,
+      "cornersBefore": 72,
+      "cornersAfter": 72,
+      "pixelsAMetreBefore": 2890.9,
+      "pixelsAMetreAfter": 2890.9,
+      "ratio": 1,
+      "uvAfter": null,
+      "uvInside": null
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.cigar-box",
+      "run": 0,
+      "materialBefore": "prop.cbox.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 552,
+      "trianglesAfter": 552,
+      "cornersBefore": 660,
+      "cornersAfter": 660,
+      "pixelsAMetreBefore": 2181.4,
+      "pixelsAMetreAfter": 2181.4,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0.02,
+        1,
+        0.98
+      ],
+      "uvAfter": [
+        0.01923,
+        0.1936,
+        0.32692,
+        0.3472
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.cigar-cutter",
+      "run": 0,
+      "materialBefore": "prop.cutter.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 996,
+      "trianglesAfter": 996,
+      "cornersBefore": 2562,
+      "cornersAfter": 2562,
+      "pixelsAMetreBefore": 11394.9,
+      "pixelsAMetreAfter": 11394.9,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0,
+        1.4997,
+        1
+      ],
+      "uvAfter": [
+        0.0246,
+        0.37,
+        0.33229,
+        0.53
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.cigars",
+      "run": 0,
+      "materialBefore": "prop.cigar.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 100,
+      "trianglesAfter": 100,
+      "cornersBefore": 77,
+      "cornersAfter": 82,
+      "pixelsAMetreBefore": 2951,
+      "pixelsAMetreAfter": 2951,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0.01,
+        1,
+        0.99
+      ],
+      "uvAfter": [
+        0.02692,
+        0.0116,
+        0.33462,
+        0.1684
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.dice",
+      "run": 0,
+      "materialBefore": "prop.dice.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 60,
+      "trianglesAfter": 60,
+      "cornersBefore": 48,
+      "cornersAfter": 48,
+      "pixelsAMetreBefore": 11132.9,
+      "pixelsAMetreAfter": 5566.5,
+      "ratio": 0.5,
+      "uvBefore": [
+        0.0315,
+        0.043,
+        0.9685,
+        0.957
+      ],
+      "uvAfter": [
+        0.70201,
+        0.67501,
+        0.99029,
+        0.82125
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.lighter",
+      "run": 0,
+      "materialBefore": "prop.lighter.mat",
+      "materialAfter": "prop.lighter.mat",
+      "sheet": null,
+      "kept": true,
+      "trianglesBefore": 396,
+      "trianglesAfter": 396,
+      "cornersBefore": 704,
+      "cornersAfter": 704,
+      "pixelsAMetreBefore": 11238.9,
+      "pixelsAMetreAfter": 11238.9,
+      "ratio": 1,
+      "uvAfter": null,
+      "uvInside": null
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.liquid",
+      "run": 0,
+      "materialBefore": "prop.liquid.mat",
+      "materialAfter": "prop.liquid.mat",
+      "sheet": null,
+      "kept": true,
+      "trianglesBefore": 180,
+      "trianglesAfter": 180,
+      "cornersBefore": 133,
+      "cornersAfter": 133,
+      "pixelsAMetreBefore": 70.4,
+      "pixelsAMetreAfter": 70.4,
+      "ratio": 1,
+      "uvAfter": null,
+      "uvInside": null
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.matchbook",
+      "run": 0,
+      "materialBefore": "prop.match.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 84,
+      "trianglesAfter": 84,
+      "cornersBefore": 168,
+      "cornersAfter": 168,
+      "pixelsAMetreBefore": 6714.8,
+      "pixelsAMetreAfter": 6714.8,
+      "ratio": 1,
+      "uvBefore": [
+        0.01,
+        0.01,
+        0.99,
+        0.99
+      ],
+      "uvAfter": [
+        0.02231,
+        0.5516,
+        0.32385,
+        0.7084
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.peanut",
+      "run": 0,
+      "materialBefore": "prop.peanut.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 100,
+      "trianglesAfter": 100,
+      "cornersBefore": 77,
+      "cornersAfter": 82,
+      "pixelsAMetreBefore": 10775.1,
+      "pixelsAMetreAfter": 10775.1,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0.01,
+        1,
+        0.99
+      ],
+      "uvAfter": [
+        0.02692,
+        0.7316,
+        0.33462,
+        0.8884
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.peanut-bowl",
+      "run": 0,
+      "materialBefore": "prop.pbowl.mat",
+      "materialAfter": "table.sheet.solid",
+      "sheet": "solid",
+      "kept": false,
+      "trianglesBefore": 2688,
+      "trianglesAfter": 2688,
+      "cornersBefore": 2099,
+      "cornersAfter": 2099,
+      "pixelsAMetreBefore": 3340.8,
+      "pixelsAMetreAfter": 3340.8,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0.02,
+        1,
+        0.98
+      ],
+      "uvAfter": [
+        0.36538,
+        0.68,
+        0.67308,
+        0.8272
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.roll",
+      "run": 0,
+      "materialBefore": "prop.roll.mat",
+      "materialAfter": "table.sheet.sharp",
+      "sheet": "sharp",
+      "kept": false,
+      "trianglesBefore": 280,
+      "trianglesAfter": 280,
+      "cornersBefore": 180,
+      "cornersAfter": 180,
+      "pixelsAMetreBefore": 4248,
+      "pixelsAMetreAfter": 4248,
+      "ratio": 1,
+      "uvBefore": [
+        0,
+        0.034,
+        1,
+        1
+      ],
+      "uvAfter": [
+        0.02941,
+        0.02242,
+        0.97059,
+        0.48593
+      ],
+      "uvInside": true
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.whiskey-bottle",
+      "run": 0,
+      "materialBefore": "prop.wbottle.mat",
+      "materialAfter": "prop.wbottle.mat",
+      "sheet": null,
+      "kept": true,
+      "trianglesBefore": 768,
+      "trianglesAfter": 768,
+      "cornersBefore": 475,
+      "cornersAfter": 475,
+      "pixelsAMetreBefore": 1814.6,
+      "pixelsAMetreAfter": 1814.6,
+      "ratio": 1,
+      "uvAfter": null,
+      "uvInside": null
+    },
+    {
+      "file": "/tmp/far/packfar/p.glb",
+      "shape": "table.thing.whiskey-glass",
+      "run": 0,
+      "materialBefore": "prop.glass.mat",
+      "materialAfter": "prop.glass.mat",
+      "sheet": null,
+      "kept": true,
+      "trianglesBefore": 396,
+      "trianglesAfter": 396,
+      "cornersBefore": 356,
+      "cornersAfter": 356,
+      "pixelsAMetreBefore": 1743.1,
+      "pixelsAMetreAfter": 1743.1,
+      "ratio": 1,
+      "uvAfter": null,
+      "uvInside": null
+    }
+  ]
+}

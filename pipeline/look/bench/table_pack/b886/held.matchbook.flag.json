@@ -1,0 +1,60 @@
+{
+ "commit": "4a1e7ed38453c6e646c3eb52c521414aaef7b159+changes",
+ "trialAsked": false,
+ "asIs": true,
+ "size": [
+  3840,
+  2160
+ ],
+ "view": "room.v1",
+ "asked": "matchbook",
+ "at": [
+  0.12,
+  0.84,
+  0.3
+ ],
+ "ticksAFrame": 1.994459833795014,
+ "thing": "matchbook",
+ "from": [
+  0.667,
+  0.7424999999999999,
+  0.945
+ ],
+ "shape": "every matchbook",
+ "rowsOfTheShape": [
+  "matchbook"
+ ],
+ "atRestAsThePageStands": {
+  "frame": 0,
+  "draws": 103,
+  "triangles": 194478,
+  "shapeCasts": false,
+  "world": {
+   "p": [
+    0.667,
+    0.7424999999999999,
+    0.945
+   ],
+   "heldBy": null,
+   "where": "table",
+   "asleep": true
+  }
+ },
+ "heldAsThePageStands": {
+  "frame": 57,
+  "draws": 104,
+  "triangles": 194562,
+  "shapeCasts": true,
+  "world": {
+   "p": [
+    0.090379,
+    0.7972953,
+    0.2033601
+   ],
+   "heldBy": "right",
+   "where": "hand",
+   "asleep": false
+  }
+ },
+ "heldWithTheShapeSetNotToCast": null
+}

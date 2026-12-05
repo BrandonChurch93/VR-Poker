@@ -1,0 +1,107 @@
+{
+ "size": [
+  3840,
+  2160
+ ],
+ "preset": "hand.before-draw",
+ "frame": 33,
+ "draws": 1,
+ "query": {
+  "preset": "hand.before-draw"
+ },
+ "hide": [],
+ "eye": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "fov": 70,
+  "aspect": 1.7777777777777777
+ },
+ "leanBy": 0.4,
+ "views": {
+  "lean.sidetable": {
+   "draws": 69,
+   "triangles": 147403,
+   "camera": {
+    "place": [
+     0.31744254451676646,
+     0.9566273825371457,
+     0.9
+    ],
+    "aim": [
+     0.6,
+     0.74,
+     0.9
+    ],
+    "fromEye": 0.7560423268574319,
+    "leanedBy": 0.4,
+    "toAim": 0.35604232685743187
+   }
+  },
+  "lean.keys": {
+   "draws": 82,
+   "triangles": 165201,
+   "camera": {
+    "place": [
+     -0.16920217403162796,
+     1.0021636119014812,
+     0.5963037901996421
+    ],
+    "aim": [
+     -0.39,
+     0.744,
+     0.2
+    ],
+    "fromEye": 0.9219739692637747,
+    "leanedBy": 0.4,
+    "toAim": 0.5219739692637747
+   }
+  }
+ },
+ "off": {
+  "lean.sidetable.off.every_matchbook": {
+   "shape": "every matchbook",
+   "view": "lean.sidetable",
+   "shapesOff": 1,
+   "draws": 68,
+   "triangles": 147319
+  },
+  "lean.keys.off.every_matchbook": {
+   "shape": "every matchbook",
+   "view": "lean.keys",
+   "shapesOff": 1,
+   "draws": 81,
+   "triangles": 165117
+  },
+  "lean.sidetable.off.every_cigar_cutter": {
+   "shape": "every cigar_cutter",
+   "view": "lean.sidetable",
+   "shapesOff": 1,
+   "draws": 68,
+   "triangles": 146407
+  },
+  "lean.keys.off.every_cigar_cutter": {
+   "shape": "every cigar_cutter",
+   "view": "lean.keys",
+   "shapesOff": 1,
+   "draws": 81,
+   "triangles": 164205
+  },
+  "lean.sidetable.off.every_keys": {
+   "shape": "every keys",
+   "view": "lean.sidetable",
+   "shapesOff": 1,
+   "draws": 68,
+   "triangles": 146735
+  },
+  "lean.keys.off.every_keys": {
+   "shape": "every keys",
+   "view": "lean.keys",
+   "shapesOff": 1,
+   "draws": 81,
+   "triangles": 164533
+  }
+ }
+}

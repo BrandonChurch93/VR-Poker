@@ -1,0 +1,6 @@
+{"picture": "lean.chairL", "width": 3840, "height": 2160, "differ": 134358, "largestStep": 11, "over1": 63924, "over8": 114, "over32": 0, "box": [1751, 337, 2680, 2160]}
+{"picture": "lean.chairR", "width": 3840, "height": 2160, "differ": 120288, "largestStep": 12, "over1": 50840, "over8": 113, "over32": 0, "box": [1162, 335, 2088, 2160]}
+{"picture": "lean.down", "width": 3840, "height": 2160, "differ": 2128747, "largestStep": 9, "over1": 465794, "over8": 4, "over32": 0, "box": [0, 0, 3840, 2160]}
+{"picture": "room.v1", "width": 3840, "height": 2160, "differ": 78184, "largestStep": 12, "over1": 50797, "over8": 109, "over32": 0, "box": [0, 1790, 3840, 2160]}
+{"picture": "room.v2", "width": 3840, "height": 2160, "differ": 50401, "largestStep": 12, "over1": 23812, "over8": 46, "over32": 0, "box": [1461, 911, 1857, 1840]}
+{"picture": "room.v3", "width": 3840, "height": 2160, "differ": 66597, "largestStep": 10, "over1": 32295, "over8": 36, "over32": 0, "box": [2185, 699, 2774, 2160]}

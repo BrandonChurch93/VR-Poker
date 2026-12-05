@@ -1,0 +1,1 @@
+{"before": "v.s0/room.v1.png", "after": "v.packhalf/room.v1.png", "crop": "1600,1500,640,420", "width": 640, "height": 420, "pixels": 268800, "differ": 157776, "largestStep": 73, "meanStep": 2.139, "over1": 113941, "over2": 84850, "over4": 45320, "over8": 10674, "over16": 955, "over32": 55}

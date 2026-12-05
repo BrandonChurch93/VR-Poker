@@ -1,0 +1,77 @@
+{
+ "commit": "4a1e7ed38453c6e646c3eb52c521414aaef7b159+changes",
+ "trialAsked": false,
+ "asIs": false,
+ "size": [
+  3840,
+  2160
+ ],
+ "view": "room.v1",
+ "asked": "cap",
+ "at": [
+  0.12,
+  0.84,
+  0.3
+ ],
+ "ticksAFrame": 1.994459833795014,
+ "thing": "caps.0",
+ "from": [
+  -0.576,
+  0.453,
+  0.726
+ ],
+ "shape": "every cap",
+ "rowsOfTheShape": [
+  "caps.0",
+  "caps.1",
+  "caps.2"
+ ],
+ "atRestAsThePageStands": {
+  "frame": 0,
+  "draws": 105,
+  "triangles": 197082,
+  "shapeCasts": true,
+  "world": {
+   "p": [
+    -0.576,
+    0.453,
+    0.726
+   ],
+   "heldBy": null,
+   "where": "table",
+   "asleep": true
+  }
+ },
+ "heldAsThePageStands": {
+  "frame": 57,
+  "draws": 105,
+  "triangles": 197082,
+  "shapeCasts": true,
+  "world": {
+   "p": [
+    0.090379,
+    0.7972953,
+    0.2075601
+   ],
+   "heldBy": "right",
+   "where": "hand",
+   "asleep": false
+  }
+ },
+ "heldWithTheShapeSetNotToCast": {
+  "frame": 57,
+  "draws": 104,
+  "triangles": 194562,
+  "shapeCasts": false,
+  "world": {
+   "p": [
+    0.090379,
+    0.7972953,
+    0.2075601
+   ],
+   "heldBy": "right",
+   "where": "hand",
+   "asleep": false
+  }
+ }
+}

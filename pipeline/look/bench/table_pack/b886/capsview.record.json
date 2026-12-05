@@ -1,0 +1,65 @@
+{
+ "size": [
+  3840,
+  2160
+ ],
+ "preset": "hand.before-draw",
+ "frame": 33,
+ "draws": 1,
+ "query": {
+  "preset": "hand.before-draw"
+ },
+ "hide": [
+  "hands.built.left",
+  "hands.built.right"
+ ],
+ "eye": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "fov": 70,
+  "aspect": 1.7777777777777777
+ },
+ "leanBy": 0,
+ "views": {
+  "lean.crate": {
+   "draws": 73,
+   "triangles": 136071,
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     -0.57,
+     0.453,
+     0.82
+    ],
+    "fromEye": 0.9430318128249968,
+    "leanedBy": 0,
+    "toAim": 0.9430318128249968
+   },
+   "hidden": 59,
+   "stillHiddenAfterTheDrawing": 59
+  }
+ },
+ "off": {
+  "lean.crate.off.every_cap": {
+   "shape": "every cap",
+   "view": "lean.crate",
+   "shapesOff": 1,
+   "draws": 72,
+   "triangles": 133551
+  },
+  "lean.crate.off.every_bottle_opener": {
+   "shape": "every bottle_opener",
+   "view": "lean.crate",
+   "shapesOff": 1,
+   "draws": 72,
+   "triangles": 135779
+  }
+ }
+}

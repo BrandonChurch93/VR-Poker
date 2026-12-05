@@ -6,9 +6,12 @@
 // Method. The rough tier's page loads the take of the preset hand.before-draw. The take is then made a second time
 // with a script for the player's right hand, as oneshape_places.mjs --carry makes it: the hand is said to hold
 // the first thing of the kind asked that lies on the table (or the thing of the id given as `kind:id`), at the
-// thing; then, still holding, it is put at the point asked (--at, the room's metres) and stays there. The rows of
-// a script are not eased: the hand jumps. The frame drawn is the first one eight ticks after the hand is at the
-// point. First frame 0 of that take, where the thing still lies at rest, is drawn as the page stands
+// thing, and waits there (ticks 24 to 80: the clay hand follows the said hand at its own speed and takes a thing
+// only when it is at it; with a shorter wait no thing was taken, MEASURED Dec 5, 2026 on 4a1e7ed3); then, still
+// holding, it is put at the point asked (--at, the room's metres; tick 96) and stays there. The rows of a script
+// are not eased. The frame drawn is the first one sixteen ticks after the said hand is at the point; the run
+// stops with an error if the world does not say the thing is in a hand on that frame.
+// First frame 0 of that take, where the thing still lies at rest, is drawn as the page stands
 // (<out>.rest.png); then the held frame as the page stands (<out>.cast.png); then, unless --as-is 1, `castShadow`
 // is set false on the shape that draws the thing's kind (`every <kind>`, one shape for every thing of the kind)
 // and the held frame is drawn twice more, the second kept (<out>.flat.png). The record says where the world has
@@ -47,10 +50,13 @@ try {
     const perFrame = t.ticks / v.info().take.frames;
     const hand = (p, holds) => ({ tracked: true, wrist: { p, q: [0, 0, 0, 1] }, pinch: holds ? 1 : 0, curl: holds ? [1, 1, 1, 1, 1] : [0, 0, 0, 0, 0], holds });
     const [px, py, pz] = x.p;
-    const script = [{ tick: 24, right: hand([px + 0.003, py + 0.028, pz + 0.056], x.id) }, { tick: 28, right: hand([px, py + 0.08, pz], x.id) }, { tick: 40, right: hand(at, x.id) }, { tick: t.ticks - 1, right: hand(at, x.id) }];
+    // The clay hand follows the hand said at its own speed and takes a thing only when it is at it: the said hand
+    // waits at the thing (ticks 24 to 80) before it lifts, and is at the point from tick 96.
+    const near = [px + 0.003, py + 0.028, pz + 0.056], up = [px, py + 0.08, pz], near2 = [px, py + 0.03, pz + 0.09];
+    const script = [{ tick: 24, right: hand(near, x.id) }, { tick: 28, right: hand(up, x.id) }, { tick: 32, right: hand(near2, x.id) }, { tick: 48, right: hand(near, x.id) }, { tick: 64, right: hand(near2, x.id) }, { tick: 80, right: hand([px, py + 0.2, pz], x.id) }, { tick: 96, right: hand(at, x.id) }];
     t = await v.makeTake({ preset: "hand.before-draw", seed, script });
     await v.loadTake(t.text);
-    const frame = Math.min(v.info().take.frames - 1, Math.ceil(48 / perFrame));
+    const frame = Math.min(v.info().take.frames - 1, Math.ceil(112 / perFrame));
     let scene = window.vrPokerWorld.lights.group;
     while (scene.parent) scene = scene.parent;
     const table = scene.getObjectByName("the game").children.find((c) => c.name === "table");
@@ -61,6 +67,7 @@ try {
     const rest = count(0);
     count(frame);
     const cast = count(frame);
+    if (cast.world.heldBy === null) return { error: `the ${thing} is in no hand on frame ${frame}: nothing is said of a held one`, world: cast.world };
     const shape = shapeNow();
     if (!shape) return { error: `no shape "every ${kind}" under the table (the trial on? then the kind is rows of a one shape)`, shapes: table.children.filter((c) => c.isMesh).map((c) => c.name) };
     const rows = shape.userData.rows ? [...shape.userData.rows] : null;

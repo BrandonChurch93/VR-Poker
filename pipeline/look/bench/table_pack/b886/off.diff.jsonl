@@ -1,0 +1,21 @@
+{"picture": "room.v1.off.every_bottle_opener", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v1.off.every_cap", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v1.off.every_cigar_cutter", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v1.off.every_die", "width": 3840, "height": 2160, "differ": 279, "largestStep": 60, "over1": 255, "over8": 161, "over32": 40, "box": [2061, 1674, 2186, 1704]}
+{"picture": "room.v1.off.every_keys", "width": 3840, "height": 2160, "differ": 5, "largestStep": 24, "over1": 5, "over8": 1, "over32": 0, "box": [1205, 1726, 1209, 1728]}
+{"picture": "room.v1.off.every_lighter", "width": 3840, "height": 2160, "differ": 7131, "largestStep": 92, "over1": 6996, "over8": 6486, "over32": 5496, "box": [2789, 1709, 2928, 1895]}
+{"picture": "room.v1.off.every_matchbook", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v2.off.every_bottle_opener", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v2.off.every_cap", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v2.off.every_cigar_cutter", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v2.off.every_die", "width": 3840, "height": 2160, "differ": 667, "largestStep": 66, "over1": 610, "over8": 401, "over32": 106, "box": [254, 1741, 485, 1865]}
+{"picture": "room.v2.off.every_keys", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v2.off.every_lighter", "width": 3840, "height": 2160, "differ": 4883, "largestStep": 91, "over1": 4786, "over8": 4449, "over32": 3770, "box": [1220, 1386, 1326, 1522]}
+{"picture": "room.v2.off.every_matchbook", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v3.off.every_bottle_opener", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v3.off.every_cap", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v3.off.every_cigar_cutter", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v3.off.every_die", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v3.off.every_keys", "width": 3840, "height": 2160, "differ": 6, "largestStep": 36, "over1": 6, "over8": 4, "over32": 2, "box": [3033, 1356, 3037, 1358]}
+{"picture": "room.v3.off.every_lighter", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"picture": "room.v3.off.every_matchbook", "width": 3840, "height": 2160, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}

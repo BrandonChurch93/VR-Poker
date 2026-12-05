@@ -1,0 +1,22 @@
+rough 1280x720 hand.before-draw frame 33: whole frame 99 draws 197650 triangles (an empty frame 1 draws 2 triangles; the page's perSample says 97 / 197646)
+table: 40 draws (25 main, 15 shadow), 51744 triangles (32026 main); the frame without the table 59 draws
+  3 main  1 shadow   1740 tri  ashtray
+  1 main  1 shadow  10328 tri  Scene/tablecast
+  1 main  1 shadow   6720 tri  every stack
+  1 main  1 shadow   5376 tri  every peanut_bowl
+  1 main  1 shadow   5040 tri  every cap
+  2 main  0 shadow   3168 tri  every glass
+  1 main  1 shadow   2240 tri  every roll
+  1 main  1 shadow   1992 tri  every cigar_cutter
+  2 main  0 shadow   1800 tri  every liquid
+  2 main  0 shadow   1536 tri  every whiskey_bottle
+  0 main  2 shadow   1392 tri  beer_case
+  1 main  1 shadow   1336 tri  every keys
+  1 main  1 shadow   1104 tri  every cigar_box
+  1 main  1 shadow    792 tri  every lighter
+  1 main  1 shadow    584 tri  every bottle_opener
+  1 main  1 shadow    240 tri  every die
+  1 main  1 shadow    168 tri  every matchbook
+  2 main  0 shadow     20 tri  ranking_card
+  1 main  0 shadow   3880 tri  Scene/tableflat
+  1 main  0 shadow   2288 tri  every card

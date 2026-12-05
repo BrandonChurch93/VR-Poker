@@ -1,0 +1,256 @@
+{
+ "tier": "rough",
+ "width": 1280,
+ "height": 720,
+ "preset": "hand.before-draw",
+ "frame": 33,
+ "query": {
+  "preset": "hand.before-draw",
+  "tableOneCaster": "1",
+  "tableRestNoShadow": "cap,matchbook,bottle_opener,cigar_cutter,keys"
+ },
+ "whole": {
+  "draws": 95,
+  "triangles": 192526,
+  "samples": 1
+ },
+ "empty": {
+  "draws": 1,
+  "triangles": 2,
+  "samples": 1
+ },
+ "perSampleOfThePage": {
+  "calls": 93,
+  "triangles": 192522
+ },
+ "table": {
+  "draws": 36,
+  "main": 29,
+  "shadow": 7,
+  "triangles": 46620,
+  "trianglesMain": 31462
+ },
+ "wholeWithoutTheTable": {
+  "draws": 59,
+  "triangles": 145906,
+  "samples": 1
+ },
+ "lines": [
+  {
+   "line": "ashtray",
+   "shapes": 2,
+   "main": 3,
+   "shadow": 0,
+   "triangles": 1374,
+   "trianglesMain": 1374
+  },
+  {
+   "line": "every stack",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 1,
+   "triangles": 6720,
+   "trianglesMain": 3360
+  },
+  {
+   "line": "every peanut_bowl",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 1,
+   "triangles": 5376,
+   "trianglesMain": 2688
+  },
+  {
+   "line": "every glass",
+   "shapes": 1,
+   "main": 2,
+   "shadow": 0,
+   "triangles": 3168,
+   "trianglesMain": 3168
+  },
+  {
+   "line": "every roll",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 1,
+   "triangles": 2240,
+   "trianglesMain": 1120
+  },
+  {
+   "line": "every liquid",
+   "shapes": 1,
+   "main": 2,
+   "shadow": 0,
+   "triangles": 1800,
+   "trianglesMain": 1800
+  },
+  {
+   "line": "every whiskey_bottle",
+   "shapes": 1,
+   "main": 2,
+   "shadow": 0,
+   "triangles": 1536,
+   "trianglesMain": 1536
+  },
+  {
+   "line": "every cigar_box",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 1,
+   "triangles": 1104,
+   "trianglesMain": 552
+  },
+  {
+   "line": "every lighter",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 1,
+   "triangles": 792,
+   "trianglesMain": 396
+  },
+  {
+   "line": "every die",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 1,
+   "triangles": 240,
+   "trianglesMain": 120
+  },
+  {
+   "line": "ranking_card",
+   "shapes": 2,
+   "main": 2,
+   "shadow": 0,
+   "triangles": 20,
+   "trianglesMain": 20
+  },
+  {
+   "line": "table.caster",
+   "shapes": 1,
+   "main": 0,
+   "shadow": 1,
+   "triangles": 6922,
+   "trianglesMain": 0
+  },
+  {
+   "line": "every cap",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 0,
+   "triangles": 2520,
+   "trianglesMain": 2520
+  },
+  {
+   "line": "Scene/tabletable",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 0,
+   "triangles": 2440,
+   "trianglesMain": 2440
+  },
+  {
+   "line": "Scene/tablethe-line",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 0,
+   "triangles": 2304,
+   "trianglesMain": 2304
+  },
+  {
+   "line": "every card",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 0,
+   "triangles": 2288,
+   "trianglesMain": 2288
+  },
+  {
+   "line": "Scene/tablerail",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 0,
+   "triangles": 1536,
+   "trianglesMain": 1536
+  },
+  {
+   "line": "Scene/tablefelt",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 0,
+   "triangles": 1216,
+   "trianglesMain": 1216
+  },
+  {
+   "line": "every cigar_cutter",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 0,
+   "triangles": 996,
+   "trianglesMain": 996
+  },
+  {
+   "line": "every keys",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 0,
+   "triangles": 668,
+   "trianglesMain": 668
+  },
+  {
+   "line": "Scene/tablechairs",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 0,
+   "triangles": 624,
+   "trianglesMain": 624
+  },
+  {
+   "line": "Scene/tablerailtape",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 0,
+   "triangles": 360,
+   "trianglesMain": 360
+  },
+  {
+   "line": "every bottle_opener",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 0,
+   "triangles": 292,
+   "trianglesMain": 292
+  },
+  {
+   "line": "every matchbook",
+   "shapes": 1,
+   "main": 1,
+   "shadow": 0,
+   "triangles": 84,
+   "trianglesMain": 84
+  },
+  {
+   "line": "Scene/tableside-crate",
+   "shapes": 1,
+   "main": 0,
+   "shadow": 0,
+   "triangles": 0,
+   "trianglesMain": 0
+  },
+  {
+   "line": "Scene/tableside-table",
+   "shapes": 1,
+   "main": 0,
+   "shadow": 0,
+   "triangles": 0,
+   "trianglesMain": 0
+  },
+  {
+   "line": "beer_case",
+   "shapes": 2,
+   "main": 0,
+   "shadow": 0,
+   "triangles": 0,
+   "trianglesMain": 0
+  }
+ ]
+}
