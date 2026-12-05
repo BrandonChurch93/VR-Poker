@@ -1,3 +1,7 @@
+// WHAT THIS FILE HOLDS OF THE BALLS AND STICKS (the lead's ruling B473, item 3, Dec 4, 2026): where it builds the
+// skeleton's drawing of src/hands/draw.ts (buildHands, or handsSystem.build with no browser), it holds the joints'
+// reckoning and that builder's own safety, NOT what a player is drawn. In a browser the hands' system builds the two
+// clay hands only and never calls that builder (tests/hands.built.test.ts).
 // Player Hands Pass 21: NaN / Infinity / Corrupt-XR-Pose & Missing-Joint Resilience Audit.
 // Verifies across both `film` and `rough` tiers:
 // 1. `HandsSystem`, `movesSystem`, `trackedHands`, `controllerHands`, `mouseHands`, and `scriptedHands`

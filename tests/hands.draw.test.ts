@@ -1,3 +1,7 @@
+// WHAT THIS FILE HOLDS OF THE BALLS AND STICKS (the lead's ruling B473, item 3, Dec 4, 2026): where it builds the
+// skeleton's drawing of src/hands/draw.ts (buildHands, or handsSystem.build with no browser), it holds the joints'
+// reckoning and that builder's own safety, NOT what a player is drawn. In a browser the hands' system builds the two
+// clay hands only and never calls that builder (tests/hands.built.test.ts).
 // The balls-and-sticks drawing of the hands' skeleton, built with no browser: three.js makes shapes without one.
 // It was the hands' stand-in; the clay hands are built now and it is flagged as nothing (B441). What is checked:
 // each hand is one group that no part's stand-in mark is on, and its 25 balls are at the 25 joints of the hand

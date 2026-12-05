@@ -3,7 +3,7 @@
 // no ball or stick is built (B441: nothing ships with a stand-in). With no browser there is nothing to load.
 import fs from "node:fs";
 import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { config } from "../src/core/config";
@@ -13,9 +13,19 @@ import { builtHandFile, loadBuiltHands } from "../src/hands/built";
 import { handsSystem } from "../src/hands";
 import { tablePort } from "../src/hands/table-port";
 
+// The balls-and-sticks builder with a counter on it: the same builder, and how often it was called.
+vi.mock("../src/hands/draw", async (original) => {
+  const real = await original<typeof import("../src/hands/draw")>();
+  return { ...real, buildHands: vi.fn(real.buildHands) };
+});
+import { buildHands } from "../src/hands/draw";
+
 const g = globalThis as Record<string, unknown>;
+const loaderHad = GLTFLoader.prototype.loadAsync;
 const had = { window: g.window, self: g.self, createImageBitmap: g.createImageBitmap };
 afterEach(() => {
+  GLTFLoader.prototype.loadAsync = loaderHad;
+  vi.mocked(buildHands).mockClear();
   for (const [k, v] of Object.entries(had)) {
     if (v === undefined) delete g[k];
     else g[k] = v;
@@ -102,5 +112,38 @@ describe("the built clay hands in the game", () => {
     expect(() => b.draw?.(engine.world, { dt: 1 / 72, alpha: 0, time: 0 } as never)).not.toThrow();
     expect(meshesUnder(page.root)).toBe(0);
     b.dispose?.();
+  });
+
+  it("the balls-and-sticks builder is never called in a browser, whether the hand files load or not; with no browser it is called once (B473, 3)", async () => {
+    // no browser: called once (so the counter is on the builder the system calls)
+    const node = stageOf();
+    const a = handsSystem(tablePort);
+    await a.build!(node.stage, {} as never);
+    expect(vi.mocked(buildHands)).toHaveBeenCalledTimes(1);
+    a.dispose?.();
+    vi.mocked(buildHands).mockClear();
+    // a browser whose hand files load (read off the disk in the network's place): the two clay hands and nothing else
+    asInABrowser();
+    GLTFLoader.prototype.loadAsync = ((url: string) => fromDisk(url)) as typeof GLTFLoader.prototype.loadAsync;
+    for (const tier of ["rough", "film"] as const) {
+      const page = stageOf(tier);
+      const b = handsSystem(tablePort);
+      await b.build!(page.stage, {} as never);
+      expect(page.root.children.map((c) => c.name).sort()).toEqual(["hands.built.left", "hands.built.right"]);
+      expect(page.flagged).toEqual([]);
+      // built again (a tier switch): still never
+      await b.build!(page.stage, {} as never);
+      expect(page.root.children.map((c) => c.name).sort()).toEqual(["hands.built.left", "hands.built.right"]);
+      b.dispose?.();
+      expect(page.root.children).toEqual([]);
+    }
+    expect(vi.mocked(buildHands)).toHaveBeenCalledTimes(0);
+    // a browser whose hand files do not load: the build fails, and still never
+    GLTFLoader.prototype.loadAsync = (() => Promise.reject(new Error("404"))) as typeof GLTFLoader.prototype.loadAsync;
+    const lost = stageOf();
+    const c = handsSystem(tablePort);
+    await expect(Promise.resolve(c.build!(lost.stage, {} as never))).rejects.toThrow(/did not load/);
+    expect(vi.mocked(buildHands)).toHaveBeenCalledTimes(0);
+    c.dispose?.();
   });
 });

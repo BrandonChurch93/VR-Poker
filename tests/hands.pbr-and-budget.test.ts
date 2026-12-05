@@ -1,3 +1,7 @@
+// WHAT THIS FILE HOLDS OF THE BALLS AND STICKS (the lead's ruling B473, item 3, Dec 4, 2026): where it builds the
+// skeleton's drawing of src/hands/draw.ts (buildHands, or handsSystem.build with no browser), it holds the joints'
+// reckoning and that builder's own safety, NOT what a player is drawn. In a browser the hands' system builds the two
+// clay hands only and never calls that builder (tests/hands.built.test.ts).
 // Player Hands Pass 20 audit suite:
 // 1. PBR material bounds across all shipped GLBs (left/right, film/rough) and the runtime `buildHands`
 //    stand-in wrapper: lit PBR materials only (no MeshBasicMaterial), finite roughness in [0.04, 1.0],

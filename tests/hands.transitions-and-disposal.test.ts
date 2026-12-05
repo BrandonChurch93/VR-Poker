@@ -1,3 +1,7 @@
+// WHAT THIS FILE HOLDS OF THE BALLS AND STICKS (the lead's ruling B473, item 3, Dec 4, 2026): where it builds the
+// skeleton's drawing of src/hands/draw.ts (buildHands, or handsSystem.build with no browser), it holds the joints'
+// reckoning and that builder's own safety, NOT what a player is drawn. In a browser the hands' system builds the two
+// clay hands only and never calls that builder (tests/hands.built.test.ts).
 // Player Hands Pass 11 regression suite:
 // 1. Pose-to-pose transition continuity & mid-interpolation clearance across gameplay transitions.
 // 2. Left-wrist watch/cuff clearance across wrist flexion/extension and sculpted GLB geometry.

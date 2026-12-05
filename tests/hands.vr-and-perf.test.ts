@@ -1,3 +1,7 @@
+// WHAT THIS FILE HOLDS OF THE BALLS AND STICKS (the lead's ruling B473, item 3, Dec 4, 2026): where it builds the
+// skeleton's drawing of src/hands/draw.ts (buildHands, or handsSystem.build with no browser), it holds the joints'
+// reckoning and that builder's own safety, NOT what a player is drawn. In a browser the hands' system builds the two
+// clay hands only and never calls that builder (tests/hands.built.test.ts).
 // Player Hands Pass 22: 360-Degree VR Frustum-Culling Safety & 1,000-Tick Zero-GPU-Allocation Audit
 // 1. 360-degree VR frustum-culling safety: verifies every SkinnedMesh and every hand/watch mesh across
 //    both left and right hands on `film` and `rough` tiers (plus `buildHands` stand-in meshes and any
