@@ -33790,6 +33790,94 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:39 AM MT",
    "file": "out/work/sound/rest-cuts/E4.07.take1/E4.07.wav"
+  },
+  "4f0f0eb24b40594f25270f7544ba5f464d57a32e60e4acf70a2ab91035a3079f:small.en": {
+   "text": "Pal, no, Pal! Okay, Pal, yes!",
+   "words": [
+    {
+     "w": "Pal,",
+     "start": 0,
+     "end": 0.84,
+     "p": 0.139
+    },
+    {
+     "w": "no,",
+     "start": 1.22,
+     "end": 1.4,
+     "p": 0.958
+    },
+    {
+     "w": "Pal!",
+     "start": 1.86,
+     "end": 1.86,
+     "p": 0.833
+    },
+    {
+     "w": "Okay,",
+     "start": 2.44,
+     "end": 2.6,
+     "p": 0.684
+    },
+    {
+     "w": "Pal,",
+     "start": 3.06,
+     "end": 3.14,
+     "p": 0.89
+    },
+    {
+     "w": "yes!",
+     "start": 3.48,
+     "end": 3.6,
+     "p": 0.811
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:40 AM MT",
+   "file": "audio/voice/source/B5.07.take1.wav"
+  },
+  "f032c64265baf97d11606df7780435f76e1e8545b84172ba20f7045355098862:small.en": {
+   "text": "Pal, no, Pal! Okay, Pal, yes!",
+   "words": [
+    {
+     "w": "Pal,",
+     "start": 0,
+     "end": 0.8,
+     "p": 0.227
+    },
+    {
+     "w": "no,",
+     "start": 1.2,
+     "end": 1.38,
+     "p": 0.956
+    },
+    {
+     "w": "Pal!",
+     "start": 1.76,
+     "end": 1.82,
+     "p": 0.804
+    },
+    {
+     "w": "Okay,",
+     "start": 2.36,
+     "end": 2.58,
+     "p": 0.655
+    },
+    {
+     "w": "Pal,",
+     "start": 3.02,
+     "end": 3.12,
+     "p": 0.89
+    },
+    {
+     "w": "yes!",
+     "start": 3.42,
+     "end": 3.58,
+     "p": 0.812
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:40 AM MT",
+   "file": "out/work/sound/rest-cuts/B5.07.take1/B5.07.wav"
   }
  },
  "rows": {
@@ -45661,6 +45749,54 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:39 AM MT"
+  },
+  "B5.07": {
+   "id": "B5.07",
+   "piece": "rest9",
+   "take": "B5.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Pal, no, pal... okay, pal, yes!",
+   "cut": {
+    "file": "audio/voice/source/B5.07.take1.wav",
+    "start": 0.03,
+    "end": 4.08
+   },
+   "sha256": "f032c64265baf97d",
+   "first": {
+    "model": "small.en",
+    "heard": "Pal, no, Pal! Okay, Pal, yes!",
+    "pass": true,
+    "want": [
+     "pal",
+     "no",
+     "pal",
+     "okay",
+     "pal",
+     "yes"
+    ],
+    "got": [
+     "pal",
+     "no",
+     "pal",
+     "okay",
+     "pal",
+     "yes"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:40 AM MT"
   }
  }
 }
