@@ -1,0 +1,260 @@
+{
+ "id": "A9.28",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A9.28",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.28.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[admiring, taking his time] Flush — beautiful.",
+ "scene": {
+  "file": "audio/voice/source/A9.28.take1.wav",
+  "start": 0.08,
+  "end": 2.78
+ },
+ "seconds": 2.7,
+ "words": {
+  "start": 0.949,
+  "end": 2.8
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.242,
+   "end": 0.242
+  },
+  {
+   "c": "F",
+   "start": 0.242,
+   "end": 0.343
+  },
+  {
+   "c": "l",
+   "start": 0.343,
+   "end": 0.625
+  },
+  {
+   "c": "u",
+   "start": 0.625,
+   "end": 0.685
+  },
+  {
+   "c": "s",
+   "start": 0.685,
+   "end": 0.725
+  },
+  {
+   "c": "h",
+   "start": 0.725,
+   "end": 0.786
+  },
+  {
+   "c": " ",
+   "start": 0.786,
+   "end": 1.612
+  },
+  {
+   "c": "—",
+   "start": 0.786,
+   "end": 1.612
+  },
+  {
+   "c": " ",
+   "start": 0.786,
+   "end": 1.612
+  },
+  {
+   "c": "b",
+   "start": 1.612,
+   "end": 1.773
+  },
+  {
+   "c": "e",
+   "start": 1.773,
+   "end": 1.914
+  },
+  {
+   "c": "a",
+   "start": 1.914,
+   "end": 1.954
+  },
+  {
+   "c": "u",
+   "start": 1.954,
+   "end": 2.075
+  },
+  {
+   "c": "t",
+   "start": 2.075,
+   "end": 2.176
+  },
+  {
+   "c": "i",
+   "start": 2.176,
+   "end": 2.237
+  },
+  {
+   "c": "f",
+   "start": 2.237,
+   "end": 2.357
+  },
+  {
+   "c": "u",
+   "start": 2.357,
+   "end": 2.398
+  },
+  {
+   "c": "l",
+   "start": 2.398,
+   "end": 2.458
+  },
+  {
+   "c": ".",
+   "start": 2.458,
+   "end": 2.458
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Flush",
+   "start": 0.242,
+   "end": 0.786
+  },
+  {
+   "w": "beautiful.",
+   "start": 1.612,
+   "end": 2.458
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c35804a77b476c3e",
+  "sound": {
+   "from": 0.03,
+   "to": 2.58
+  },
+  "firstWordAfterSound": 0.212,
+  "movedBy": {
+   "start": {
+    "w": "Flush",
+    "by": 0.707,
+    "timing": 0.949,
+    "tool": 0.242
+   },
+   "end": {
+    "w": "Flush",
+    "by": 0.254,
+    "timing": 1.04,
+    "tool": 0.786
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.857,
+   "end": 0.949
+  },
+  {
+   "c": "F",
+   "start": 0.949,
+   "end": 0.967
+  },
+  {
+   "c": "l",
+   "start": 0.967,
+   "end": 0.985
+  },
+  {
+   "c": "u",
+   "start": 0.985,
+   "end": 1.003
+  },
+  {
+   "c": "s",
+   "start": 1.003,
+   "end": 1.022
+  },
+  {
+   "c": "h",
+   "start": 1.022,
+   "end": 1.04
+  },
+  {
+   "c": " ",
+   "start": 1.04,
+   "end": 1.52
+  },
+  {
+   "c": "—",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "c": " ",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "c": "b",
+   "start": 1.6,
+   "end": 1.707
+  },
+  {
+   "c": "e",
+   "start": 1.707,
+   "end": 1.813
+  },
+  {
+   "c": "a",
+   "start": 1.813,
+   "end": 1.92
+  },
+  {
+   "c": "u",
+   "start": 1.92,
+   "end": 2.027
+  },
+  {
+   "c": "t",
+   "start": 2.027,
+   "end": 2.133
+  },
+  {
+   "c": "i",
+   "start": 2.133,
+   "end": 2.24
+  },
+  {
+   "c": "f",
+   "start": 2.24,
+   "end": 2.347
+  },
+  {
+   "c": "u",
+   "start": 2.347,
+   "end": 2.453
+  },
+  {
+   "c": "l",
+   "start": 2.453,
+   "end": 2.56
+  },
+  {
+   "c": ".",
+   "start": 2.56,
+   "end": 2.8
+  }
+ ]
+}

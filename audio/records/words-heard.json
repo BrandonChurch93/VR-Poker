@@ -38028,6 +38028,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 6:53 AM MT",
    "file": "out/work/sound/rest-cuts/E8.02.take1/E8.02.wav"
+  },
+  "361e5e4dc8d136006318be9c1e53a3754deec36afbecd3e7ba9450731f496cfd:small.en": {
+   "text": "Flush. Beautiful.",
+   "words": [
+    {
+     "w": "Flush.",
+     "start": 0,
+     "end": 1.06,
+     "p": 0.764
+    },
+    {
+     "w": "Beautiful.",
+     "start": 1.84,
+     "end": 2.16,
+     "p": 0.953
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:54 AM MT",
+   "file": "audio/voice/source/A9.28.take1.wav"
+  },
+  "c35804a77b476c3e0e4312bee1388f13cc2c4d4c7230e475fffdf1b63106fa82:small.en": {
+   "text": "Flush, beautiful.",
+   "words": [
+    {
+     "w": "Flush,",
+     "start": 0,
+     "end": 0.96,
+     "p": 0.745
+    },
+    {
+     "w": "beautiful.",
+     "start": 1.74,
+     "end": 2.08,
+     "p": 0.91
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:54 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.28.take1/A9.28.wav"
   }
  },
  "rows": {
@@ -51983,6 +52023,46 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 6:53 AM MT"
+  },
+  "A9.28": {
+   "id": "A9.28",
+   "piece": "rest9",
+   "take": "A9.28.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Flush — beautiful.",
+   "cut": {
+    "file": "audio/voice/source/A9.28.take1.wav",
+    "start": 0.08,
+    "end": 2.78
+   },
+   "sha256": "c35804a77b476c3e",
+   "first": {
+    "model": "small.en",
+    "heard": "Flush, beautiful.",
+    "pass": true,
+    "want": [
+     "flush",
+     "beautiful"
+    ],
+    "got": [
+     "flush",
+     "beautiful"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 6:54 AM MT"
   }
  }
 }
