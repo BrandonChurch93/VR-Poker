@@ -182,5 +182,23 @@ The same code path as the camera (`mergeThingForRough`), nothing written for one
 
 Film tier, 1280x720, the take `shop.<thing>`, frame 560, the 3x picture aimed at the bought things; before at `39c554f89d78648ec13e1d44cf01ede9d46c16b2`, after at `e7d1ee2a787b5f21c645387bf11f1fe68bf3fbbb` (camera, darts) and `b20c754e68393af5e1d809ded13b99bbdf438706` (the other sixteen), all three clean, the two later ones the same `src/` as `6b25ed20` but for this file. Both pictures of a pair are aimed at one place, the one the rough picture's record at `39c554f8` names (`seat3x.mjs --aim-from`), for the sixteen; the camera's and the darts' were aimed by the tool's own reading on each commit.
 
-So far 13 of the 18 pairs are drawn and 13 of them differ in 0 pixels of 921,600; the others are being drawn.
+All 18 pairs differ in 0 pixels of 921,600 (largest step 0): camera, darts, lighter, glass, whiskey_bottle, peanuts, hairspray, extinguisher, tonic, beer, flare, firecrackers, bottle_rocket, clippers, boombox, dice, quarters, ball. The camera's picture drawn in the loop is also, to the pixel, the one drawn on a fresh page at `6b25ed20`. The boombox's pair shows no part of the boombox (it lands by the floor).
+
+### The glass's see-through wall not casting on rough (MEASURED; B680, 3b)
+
+`seat3x.mjs --see-through-no-shadow` at `0a525d891901848102d6b6a098a7e53aa69400a2` (same `src/` as `6b25ed20` but for this file), the take `shop.glass`, frame 560, against the pictures of `6b25ed20`. The tool sets the one see-through shape of the bought glass (40 triangles) not to cast after the model is built; the record of each picture shows it held (`castShadow false`).
+
+| | Pixels that differ, of 921,600 | Largest step | Over 16 steps | Where | Draws of the whole frame |
+| --- | --- | --- | --- | --- | --- |
+| The seat | 285 | 86 | 237 | 757, 541 to 811, 571 | 123 to 122 |
+| 3x | 1,796 | 87 | 1,530 | 592, 394 to 737, 458 | 93 to 92 |
+
+The pixels are the glass's shadow on the felt: with the wall not casting, what is left is the shadow of its foot and rim. (The draws here are the page's own count on the still, `stats.calls`; the joiner's count of the same frame is 121.)
+
+### The one pixel at (254, 677) (MEASURED; what decides it UNKNOWN)
+
+- It has one of two values in every seat picture read: (120, 95, 78) or (133, 111, 93). Its neighbours left and right are the same in all of them.
+- Both values are in the pictures of `39c554f8` (lighter 133; camera, darts, tonic 120) and both are in the pictures of `6b25ed20` (tonic 133; lighter, camera, darts 120). So it is not a change one way.
+- Two runs of the same `src/` give the same value: the lighter's seat picture at `0a525d89` against the one at `6b25ed20`, 0 pixels differ. So it is not a flicker between runs either.
+- UNKNOWN what decides it. A guess, not tested: a tie in the order two shapes are drawn in, decided by the numbers three gives its objects, which move when a thing is made of fewer shapes. It is not on a bought thing (they stand near 760, 430).
 

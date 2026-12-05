@@ -23,8 +23,17 @@ Every picture and count here was made from a clean commit; the `.record.json` be
 
 The tables are in `src/shop/ROUGH-THINGS.md`, sections "The camera, both ways", "The other seventeen", "Four and nine things in the room", "What two changes would save" and "The economy's line". Each row there is MEASURED from the files of this folder unless it says reckoned or STATED.
 
-## What is not here yet
+## Added after the first commit of this folder
 
-- The film pairs of the eighteen (3x, frame 560) at `39c554f8` and `e7d1ee2a`: being drawn; they go in `39c554f8/film/` and `e7d1ee2a/film/`.
-- The pixel count of the glass's see-through wall not casting on rough (B680, 3b): not measured.
-- Two pictures of one commit to read the one pixel at (254, 677): not taken.
+| Folder | Commit | What is in it |
+| --- | --- | --- |
+| `39c554f8/film/` | `39c554f89d78648ec13e1d44cf01ede9d46c16b2` | Film tier, 1280x720, frame 560, the 3x picture of each of the 18. |
+| `e7d1ee2a/film/` | `e7d1ee2a787b5f21c645387bf11f1fe68bf3fbbb` | The same for the camera and the darts. |
+| `b20c754e/film/` | `b20c754e68393af5e1d809ded13b99bbdf438706` | The same for the other sixteen, aimed at the place the rough record of `39c554f8` names (`--aim-from`), as their pictures in `39c554f8/film/` are. |
+| `b20c754e/aimed/` | the same | Rough 3x of the lighter and the boombox drawn with `--aim-from`: against `39c554f8/`, 0 pixels differ. |
+| `0a525d89/glass_wall/` | `0a525d891901848102d6b6a098a7e53aa69400a2` | The glass with its see-through wall set not to cast (`--see-through-no-shadow`): seat and 3x, rough. |
+| `0a525d89/twice/` | the same | The lighter's seat picture a second time on the same `src/` as `6b25ed20`. |
+
+- The tree of `39c554f8` does not hold today's `seat3x.mjs`. Its pictures were drawn by a copy of the tool at the ignored path `out/work/x/y/seat3x.mjs` in that tree (the same file to the byte as the tool of `e7d1ee2a` for the camera and the darts, and of `b20c754e` for the sixteen), so the tree stayed clean and the record names the commit with no changes.
+- `b20c754e` and `0a525d89` differ from `6b25ed20` in `src`, `tests` and `config` by the notes file `src/shop/ROUGH-THINGS.md` alone.
+- Film pairs: `pairdiff.py 39c554f8/film/<thing>_3x_film.png <e7d1ee2a or b20c754e>/film/<thing>_3x_film.png`: 0 pixels differ for all 18.
