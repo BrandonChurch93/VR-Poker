@@ -10,6 +10,8 @@ import { REST9, FIRST_SHIPS9, firstShips, restWalk, restSettings, secondWhySetti
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
+import { keptFileId } from "../pipeline/sound/lib/plan.mjs";
+// @ts-expect-error a plain module with no types
 import { hearing, readSameWords } from "../pipeline/sound/lib/words.mjs";
 // @ts-expect-error a plain module with no types
 import { measuredReasons } from "../pipeline/sound/listenfirst.mjs";
@@ -234,6 +236,33 @@ describe("the kit's remake right after a miss (the lead's mail B827 (2)), and a 
     expect(g.ok).toBe(true);
     expect(g.note).toContain("the kit's remake at once after the miss");
     expect(rest9Guard([row("B8.10", missed), ...old], u, [u, unit("B9.01")], 10, { second: "failed check" }).ok).toBe(false);
+  });
+
+  it("F1.26 alone has one third take, with other words, after its take and its remake; no fourth; no other row has one (B953 (2), B979 (3))", () => {
+    const missed = note("check not passed: a row with no word is not stop-start");
+    const u = { ...unit("F1.26"), first: 0 };
+    const two = [...old, row("F1.26", missed), row("F1.26", `remake of take 1 of 1: x; ${missed}`)];
+    expect(REST9.thirdOnTheLeadsWord.keys).toEqual(["F1.26"]);
+    expect(REST9.thirdOnTheLeadsWord.sentAs).toEqual({ "F1.26": "[dry] Hah!" });
+    const g = rest9Guard(two, u, [u], 5, { third: "the bracket worded so that one sound is asked" });
+    expect(g.ok).toBe(true);
+    expect(g.note).toMatch(/^third take of the row: the bracket worded so that one sound is asked; /);
+    expect(g.note).toContain("B953 (2)");
+    expect(g.note).toContain(REST9.reason);
+    expect(isRest9Row({ note: g.note })).toBe(true);
+    // Not before its remake; not a second time; not for another row; not together with a second take or a retry.
+    expect(rest9Guard([...old, row("F1.26", missed)], u, [u], 5, { third: "x" }).why).toContain("has not had its second take");
+    expect(rest9Guard([...two, row("F1.26", `third take of the row: x; ${missed}`)], u, [u], 5, { third: "x" }).why).toContain("has had its one third take: no fourth is bought");
+    const other = { ...unit("F1.25"), first: 0 };
+    const otherTwo = [...old, row("F1.25", missed), row("F1.25", `remake of take 1 of 1: x; ${missed}`)];
+    expect(rest9Guard(otherTwo, other, [other], 5, { third: "x" }).why).toContain("is not a row the lead gave a third take");
+    expect(rest9Guard(two, u, [u], 5, { third: "x", second: "y" }).ok).toBe(false);
+    // The ceiling holds for it as for every call.
+    expect(rest9Guard(two, u, [u], 5, { third: "x", ceiling: 3 }).ok).toBe(false);
+    // The take's file has its own name, and the ledger's row of a kept file is still found by that name.
+    expect(keptFileId("F1.26.take1.third.wav")).toBe("F1.26");
+    expect(keptFileId("F1.26.take1.third.json")).toBe("F1.26");
+    expect(keptFileId("F1.26.take1.remake.wav")).toBe("F1.26");
   });
 
   it("the why-line holds no verdict phrase and no semicolon, and says what the remake is", () => {

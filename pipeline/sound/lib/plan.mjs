@@ -373,4 +373,4 @@ export const keptTake = (stems, ledger) => {
  * and the takes of the laugh's calls of two rows: "peanut.note.wordless.wav" (kit/addenda/013) and
  * "peanut.note.laugh2.json" (the ninth owner's brief, Job 1), whose ledger row is "peanut.note".
  */
-export const keptFileId = (name) => name.replace(/(\.(take|piece)\d+(\.note)?(\.remake)?|(?<=\.note)\.(wordless|laugh\d+))?\.[a-z0-9]+$/i, "");
+export const keptFileId = (name) => name.replace(/(\.(take|piece)\d+(\.note)?(\.remake|\.third)?|(?<=\.note)\.(wordless|laugh\d+))?\.[a-z0-9]+$/i, "");

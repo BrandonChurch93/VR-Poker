@@ -731,7 +731,8 @@ const stemToCut = (key, ledger = readLedger(P.ledger)) => {
   const has = (x) => fs.existsSync(path.join(P.voiceSource, `${x}.json`));
   const first = `${key}.take1`;
   const remake = `${key}.take1.remake`;
-  return keptTake([first, remake].filter(has), ledger);
+  // The one third take of a row the lead names (REST9.thirdOnTheLeadsWord) stands after the two.
+  return keptTake([first, remake, REST9.thirdOnTheLeadsWord.stem(key)].filter(has), ledger);
 };
 
 /** Cuts a kept scene again with no call: for when the cutting or a check was at fault and not the take. */
@@ -1356,7 +1357,7 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
   const r = take.rest ?? {};
   const section = [
     "",
-    `## ${stem.endsWith(".remake") ? "Take 1, the second take" : "Take 1"} (bought ${row.time_mt}; measured ${mtNow()})`,
+    `## ${stem.endsWith(".third") ? "Take 1, the third take" : stem.endsWith(".remake") ? "Take 1, the second take" : "Take 1"} (bought ${row.time_mt}; measured ${mtNow()})`,
     "",
     `- Why this call: ${row.note.split(";")[0]}`,
     `- Its place in the order when it was bought: ${Number.isFinite(r.place) ? f(r.place, 4) : "not recorded"} plays in a night for each credit, by its most played row ${r.mostPlayed ?? "not recorded"} (\`pipeline/sound/rest/voice-plays-by-line.json\`, the mean of the three kinds of night)`,
@@ -1416,6 +1417,14 @@ const cmdScene = () => {
     // The rows with no word that the lead ordered first (B582 (1), B591) are read with the words they are sent as
     // (pipeline/sound/rest/first.json); the script's file is not touched.
     all = restNow_.lines;
+    // The lead's mails B953 (2) and B979 (3): one third take of F1.26, with other words in its bracket. With
+    // --third "<why>" the row is read with those words: on paper, at the call and at the measuring of that take.
+    if (flag("third") !== null) {
+      if (typeof flag("third") !== "string") fail('A third take needs its reason: --third "<what is asked otherwise>". Nothing was bought.', 7);
+      const words = REST9.thirdOnTheLeadsWord.sentAs[restAsk];
+      if (!words) fail(`${restAsk} is not a row the lead gave a third take (${REST9.thirdOnTheLeadsWord.keys.join(", ")}; ${REST9.thirdOnTheLeadsWord.rule}). Nothing was bought.`, 7);
+      all = all.map((l) => (l.id === restAsk ? { ...l, sentAs: words } : l));
+    }
     restUnit = restUnits_.find((u) => u.key === restAsk);
     if (!restUnit) fail(`No unit "${restAsk}" among the lines without a voice as they stand now (pipeline/sound/restplan.mjs). Nothing was bought.`, 7);
     key = restUnit.key;
@@ -1494,7 +1503,7 @@ const cmdScene = () => {
     const ledger = readLedger(P.ledger);
     const price = voicePrice(ledger);
     const planned = Math.ceil(characters * price);
-    const g = rest9Guard(ledger, restUnit, restUnits_, planned, { second: typeof flag("second") === "string" ? flag("second") : null, retry: typeof flag("retry") === "string" ? flag("retry") : null, paidRetries: E.paidRetries });
+    const g = rest9Guard(ledger, restUnit, restUnits_, planned, { second: typeof flag("second") === "string" ? flag("second") : null, third: typeof flag("third") === "string" ? flag("third") : null, retry: typeof flag("retry") === "string" ? flag("retry") : null, paidRetries: E.paidRetries });
     const may = mayBuy(ledger, planned, E.cap);
     console.log(`The lines without a voice, one unit on paper (${REST9.reason}). No call is made by this command.`);
     console.log(`  the unit ${key}: ${restUnit.how === "line" ? "one line alone" : `one scene of ${sceneRows.length} rows (the exchange ${restUnit.moment})`}; kept from it: ${restUnit.keep.join(" ")}${restUnit.keep.length < restUnit.ids.length ? `; sent so that the men answer each other, and not kept (each has its voice): ${restUnit.ids.filter((id) => !restUnit.keep.includes(id)).join(" ")}` : ""}`);
@@ -1508,7 +1517,7 @@ const cmdScene = () => {
     console.log(`  the cap: ${may.ok ? "not passed" : may.why}`);
     const planSettings = restSettings(key, typeof flag("second") === "string" ? flag("second") : null);
     console.log(`  settings: ${planSettings ? `${JSON.stringify(planSettings)} sent with this call and with no other (${REST9.secondNow.rule}); read back off the call's history item` : "none sent (the service's own)"}`);
-    console.log(`  kept if bought: audio/voice/source/${key}.take1${flag("second") ? ".remake" : ""}.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest ${key} --measure`);
+    console.log(`  kept if bought: audio/voice/source/${key}.take1${flag("third") ? ".third" : flag("second") ? ".remake" : ""}.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest ${key} --measure`);
     process.exit(g.ok && may.ok ? 0 : 7);
   }
   if (restUnit && flag("measure")) return restMeasure({ key, unit: restUnit, sceneRows, inputs });
@@ -1571,11 +1580,12 @@ const cmdScene = () => {
   const retry = flag("retry");
   let why = "take 1 of 1";
   const second = restUnit && typeof flag("second") === "string" ? flag("second") : null;
+  const third = restUnit && typeof flag("third") === "string" ? flag("third") : null;
   if (restUnit) {
     // The ninth owner's brief, Job 3: the job's own guard and its own ceiling stand in the place of the order's
     // (elevenlabs.order ends at "Review stop 2"; the brief opens the rest of the script by plays in a night).
     if (flag("second") === true || retry === true) fail('A second take and a retry need their reason: --second "<the check missed>", --retry "<what failed>". Nothing was bought.', 7);
-    const g = rest9Guard(rows, restUnit, restUnits_, Math.ceil(characters * voicePrice(rows)), { second, retry: retry || null, paidRetries: E.paidRetries });
+    const g = rest9Guard(rows, restUnit, restUnits_, Math.ceil(characters * voicePrice(rows)), { second, third, retry: retry || null, paidRetries: E.paidRetries });
     if (!g.ok) fail(`Not bought: ${g.why} Nothing was bought.`, 7);
     why = g.note;
   } else if (laughCall) {
@@ -1640,7 +1650,7 @@ const cmdScene = () => {
     }
     if (noteSum && !noteSum.ok) fail(`Not bought: ${noteSum.why}.`, 4);
     if (restUnit) {
-      const g = rest9Guard(rows, restUnit, restUnits_, planned, { second, retry: retry || null, paidRetries: E.paidRetries });
+      const g = rest9Guard(rows, restUnit, restUnits_, planned, { second, third, retry: retry || null, paidRetries: E.paidRetries });
       if (!g.ok) fail(`Not bought: ${g.why}`, 4);
       console.log(`  The lines without a voice: ${g.charged} credits charged so far + ${planned} planned = ${g.sum} of the ceiling of ${REST9.ceiling}.`);
     }
@@ -1733,7 +1743,7 @@ const cmdScene = () => {
       : `sent as \`model_id\` \`${E.voiceModel}\`; the answer names no model, in its headers or its fields, and ${hist.found ? "its history item names none" : hist.why}: the model is STATED by the request, and the account lists it (MEASURED)`;
 
     // Keep the scene and its timing data, close the row, then measure.
-    const stem = laughCall ? LAUGH9.stem(laughCall.n) : noteAsk ? `${key}.${NOTE_LAUGH.take}` : `${key}.take1${remake || second ? ".remake" : ""}`;
+    const stem = laughCall ? LAUGH9.stem(laughCall.n) : noteAsk ? `${key}.${NOTE_LAUGH.take}` : third ? REST9.thirdOnTheLeadsWord.stem(key) : `${key}.take1${remake || second ? ".remake" : ""}`;
     fs.mkdirSync(P.voiceSource, { recursive: true });
     const bytes = Buffer.from(answer.audio_base64, "base64");
     const ext = format.startsWith("pcm_") ? "pcm" : format.split("_")[0];
