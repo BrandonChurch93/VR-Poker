@@ -98,3 +98,7 @@ of a patch of 16 by 15 px of the plate's ground left of its word, read from that
 | off | TABLE'S FULL | 42, 24, 20 | 0, 0, 0 | 0, 0, 0 |
 
 The paper beside the plate, lamp on (the brightest pixel of the same files' x 2 to 13, y 1 to 6): 243, 207, 171 on `e43bdec6`, 241, 204, 164 on `eef6d38b`.
+
+Film tier, the time of a take (MEASURED on this machine, 4 cores, software drawing): two takes of 4,452 ticks side by side
+(`--tier film`, 2720 by 1530) had not ended after 9 min 10 s on the first try (stopped by me) and had run over 17 min on
+the second try at 1:31 PM MT, Dec 5, not ended. On rough the same two takes side by side end in 55 to 59 s.
