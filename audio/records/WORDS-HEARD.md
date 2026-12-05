@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 428 cut files heard; 404 pass (20 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
+Counts: 430 cut files heard; 406 pass (20 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -63,7 +63,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (404)
+## Passed (406)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -282,6 +282,8 @@ None.
 | `E4.04` | rest.E4.m01 | You know something, new guy? You're alright. | You know something, new guy? You're alright. | not needed | passed |
 | `E4.05` | rest.E4.m01 | He's alright. | He's alright. | not needed | passed |
 | `E4.06` | rest.E4.m01 | I told you he's alright! | I told you he's alright! | not needed | passed |
+| `E5.08` | rest.E5.m03 | Do the peanut thing again. I want to see Vince laugh. | Do the peanut thing again. I want to see Vince laugh. | not needed | passed |
+| `E5.09` | rest.E5.m03 | I didn't laugh. | I didn't laugh. | not needed | passed |
 | `E9.03` | rest.E9.m02 | Tell nobody about this place. Tell them it's a laundromat. | Tell nobody about this place. Tell them it's a laundromat. | not needed | passed |
 | `E9.04` | rest.E9.m02 | Later, pal! Call me! ...You don't have my number. I'll call you. | Later pal, call me. You don't have my number. I'll call you. | not needed | passed |
 | `E9.05` | rest.E9.m02 | Next week, pal. | next week, pal. | not needed | passed |

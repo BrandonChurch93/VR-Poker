@@ -25277,6 +25277,49 @@
     ]
    }
   },
+  "E5.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E5.09",
+     "seconds": 1.15,
+     "loop": null,
+     "lufs": -16.9,
+     "peakDb": -1.2,
+     "index": 0,
+     "id": "E5.09",
+     "take": 1,
+     "source": "audio/voice/cuts/E5.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.03
+    },
+    "firstWordAfterSound": 0.164,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.194,
+      "end": 0.21
+     },
+     {
+      "w": "didn't",
+      "start": 0.29,
+      "end": 0.53
+     },
+     {
+      "w": "laugh.",
+      "start": 0.61,
+      "end": 0.93
+     }
+    ]
+   }
+  },
   "E8.02": {
    "kind": "line",
    "pieces": [
@@ -26147,6 +26190,12 @@
    "take": 1,
    "heldForItsWords": true,
    "why": "the line `E2.05` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
+  },
+  {
+   "row": "E5.08",
+   "take": 1,
+   "heldForItsWords": true,
+   "why": "the line `E5.08` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
   }
  ],
  "listenFirst": [
@@ -29213,6 +29262,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"See\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "E5.09",
+   "id": "E5.09",
+   "piece": "rest.E5.m03",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.194 s, the file sounds from 0.03 s, 0.164 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -90571,6 +90629,87 @@
     ]
    },
    {
+    "id": "E5.09",
+    "piece": "rest.E5.m03",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/E5.09.wav",
+    "gainDb": 0,
+    "seconds": 1.15,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.03
+     },
+     "firstWordAfterSound": 0.164,
+     "words": [
+      {
+       "w": "I",
+       "start": 0.194,
+       "end": 0.21
+      },
+      {
+       "w": "didn't",
+       "start": 0.29,
+       "end": 0.53
+      },
+      {
+       "w": "laugh.",
+       "start": 0.61,
+       "end": 0.93
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E5.09.ogg",
+      "bytes": 11379,
+      "sha256": "edc39d6d8e5a7b85",
+      "seconds": 1.15,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 55200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.150 s on disk against 1.150 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -16.9,
+      "timing": "public/audio/opus/voice/E5.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E5.09.mp3",
+      "bytes": 9620,
+      "sha256": "89a5f2fc3adec3bb",
+      "seconds": 1.15,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 55200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.150 s on disk against 1.150 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.3,
+      "timing": "public/audio/mp3/voice/E5.09.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.194 s, the file sounds from 0.03 s, 0.164 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
     "id": "E8.02",
     "piece": "E8.02",
     "speaker": "Donnie",
@@ -92508,6 +92647,12 @@
     "take": 1,
     "heldForItsWords": true,
     "why": "the line `E2.05` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
+   },
+   {
+    "row": "E5.08",
+    "take": 1,
+    "heldForItsWords": true,
+    "why": "the line `E5.08` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
    }
   ]
  }

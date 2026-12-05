@@ -54463,6 +54463,198 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:25 AM MT",
    "file": "out/work/sound/rest-cuts/C4.03.take1/C4.03.wav"
+  },
+  "b468ab78d5ba3de950025097f0748f7ef29e515df70fe3fba5f32f4613c0516a:small.en": {
+   "text": "Do the peanut thing again. I want to see Vince laugh. I didn't laugh.",
+   "words": [
+    {
+     "w": "Do",
+     "start": 0.86,
+     "end": 1.38,
+     "p": 0.2
+    },
+    {
+     "w": "the",
+     "start": 1.38,
+     "end": 1.54,
+     "p": 0.992
+    },
+    {
+     "w": "peanut",
+     "start": 1.54,
+     "end": 1.84,
+     "p": 0.846
+    },
+    {
+     "w": "thing",
+     "start": 1.84,
+     "end": 2.1,
+     "p": 0.983
+    },
+    {
+     "w": "again.",
+     "start": 2.1,
+     "end": 2.38,
+     "p": 0.994
+    },
+    {
+     "w": "I",
+     "start": 2.82,
+     "end": 2.84,
+     "p": 0.991
+    },
+    {
+     "w": "want",
+     "start": 2.84,
+     "end": 2.98,
+     "p": 0.519
+    },
+    {
+     "w": "to",
+     "start": 2.98,
+     "end": 3.08,
+     "p": 0.998
+    },
+    {
+     "w": "see",
+     "start": 3.08,
+     "end": 3.24,
+     "p": 0.999
+    },
+    {
+     "w": "Vince",
+     "start": 3.24,
+     "end": 3.44,
+     "p": 0.979
+    },
+    {
+     "w": "laugh.",
+     "start": 3.44,
+     "end": 3.84,
+     "p": 0.983
+    },
+    {
+     "w": "I",
+     "start": 4.36,
+     "end": 4.38,
+     "p": 0.973
+    },
+    {
+     "w": "didn't",
+     "start": 4.38,
+     "end": 4.72,
+     "p": 0.997
+    },
+    {
+     "w": "laugh.",
+     "start": 4.72,
+     "end": 4.98,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:27 AM MT",
+   "file": "audio/voice/source/rest.E5.m03.take1.wav"
+  },
+  "a578433750e9b74e329d6b8d16e575538df23f78421717f94d99a70523bf5fa9:small.en": {
+   "text": "Do the peanut thing again. I want to see Vince laugh.",
+   "words": [
+    {
+     "w": "Do",
+     "start": 0.84,
+     "end": 1.36,
+     "p": 0.257
+    },
+    {
+     "w": "the",
+     "start": 1.36,
+     "end": 1.52,
+     "p": 0.992
+    },
+    {
+     "w": "peanut",
+     "start": 1.52,
+     "end": 1.82,
+     "p": 0.834
+    },
+    {
+     "w": "thing",
+     "start": 1.82,
+     "end": 2.08,
+     "p": 0.987
+    },
+    {
+     "w": "again.",
+     "start": 2.08,
+     "end": 2.36,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 2.82,
+     "end": 2.82,
+     "p": 0.991
+    },
+    {
+     "w": "want",
+     "start": 2.82,
+     "end": 2.96,
+     "p": 0.586
+    },
+    {
+     "w": "to",
+     "start": 2.96,
+     "end": 3.08,
+     "p": 0.998
+    },
+    {
+     "w": "see",
+     "start": 3.08,
+     "end": 3.22,
+     "p": 0.999
+    },
+    {
+     "w": "Vince",
+     "start": 3.22,
+     "end": 3.4,
+     "p": 0.983
+    },
+    {
+     "w": "laugh.",
+     "start": 3.4,
+     "end": 3.8,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E5.m03.take1/E5.08.wav"
+  },
+  "5b7bc5ce4ad95f09e8096d05286c7caf36c73c187cc5b52c98fa6871360723bc:small.en": {
+   "text": "I didn't laugh.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.917
+    },
+    {
+     "w": "didn't",
+     "start": 0.2,
+     "end": 0.52,
+     "p": 0.989
+    },
+    {
+     "w": "laugh.",
+     "start": 0.52,
+     "end": 0.8,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E5.m03.take1/E5.09.wav"
   }
  },
  "rows": {
@@ -75831,6 +76023,106 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:26 AM MT"
+  },
+  "E5.08": {
+   "id": "E5.08",
+   "piece": "rest.E5.m03",
+   "take": "rest.E5.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Do the peanut thing again. I want to see Vince laugh.",
+   "cut": {
+    "file": "audio/voice/source/rest.E5.m03.take1.wav",
+    "start": 0.02,
+    "end": 4.11
+   },
+   "sha256": "a578433750e9b74e",
+   "first": {
+    "model": "small.en",
+    "heard": "Do the peanut thing again. I want to see Vince laugh.",
+    "pass": true,
+    "want": [
+     "do",
+     "the",
+     "peanut",
+     "thing",
+     "again",
+     "i",
+     "want",
+     "to",
+     "see",
+     "vince",
+     "laugh"
+    ],
+    "got": [
+     "do",
+     "the",
+     "peanut",
+     "thing",
+     "again",
+     "i",
+     "want",
+     "to",
+     "see",
+     "vince",
+     "laugh"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:27 AM MT"
+  },
+  "E5.09": {
+   "id": "E5.09",
+   "piece": "rest.E5.m03",
+   "take": "rest.E5.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I didn't laugh.",
+   "cut": {
+    "file": "audio/voice/source/rest.E5.m03.take1.wav",
+    "start": 4.19,
+    "end": 5.34
+   },
+   "sha256": "5b7bc5ce4ad95f09",
+   "first": {
+    "model": "small.en",
+    "heard": "I didn't laugh.",
+    "pass": true,
+    "want": [
+     "i",
+     "didnt",
+     "laugh"
+    ],
+    "got": [
+     "i",
+     "didnt",
+     "laugh"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:27 AM MT"
   }
  }
 }
