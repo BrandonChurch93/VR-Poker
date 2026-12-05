@@ -50976,6 +50976,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 10:54 AM MT",
    "file": "out/work/sound/rest-cuts/F1.20.take1.remake/F1.20.wav"
+  },
+  "6cc689226ca3f2d0d770b62aeeacd952b5d05cdd86f72a99cfc75f41ecc28cdb:small.en": {
+   "text": "Heh. Heh.",
+   "words": [
+    {
+     "w": "Heh.",
+     "start": 0,
+     "end": 1.2,
+     "p": 0.518
+    },
+    {
+     "w": "Heh.",
+     "start": 1.2,
+     "end": 1.7,
+     "p": 0.711
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:55 AM MT",
+   "file": "audio/voice/source/F1.22.take1.wav"
+  },
+  "15e2b2205c4217eca81af22e1f0295b662460e0984a4910f27b29aa880dbfc29:small.en": {
+   "text": "Heh. Heh.",
+   "words": [
+    {
+     "w": "Heh.",
+     "start": 0.68,
+     "end": 1.24,
+     "p": 0.516
+    },
+    {
+     "w": "Heh.",
+     "start": 1.28,
+     "end": 1.56,
+     "p": 0.688
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:55 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.22.take1/F1.22.wav"
   }
  },
  "rows": {
