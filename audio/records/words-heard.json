@@ -29119,6 +29119,44 @@
    "listenFirst": true,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:29 AM MT"
+  },
+  "A6.12": {
+   "id": "A6.12",
+   "piece": "rest9",
+   "take": "A6.12.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Bet.",
+   "cut": {
+    "file": "audio/voice/source/A6.12.take1.wav",
+    "start": 0.87,
+    "end": 1.62
+   },
+   "sha256": "6053f7665e5c15f9",
+   "first": {
+    "model": "small.en",
+    "heard": "Bet.",
+    "pass": true,
+    "want": [
+     "bet"
+    ],
+    "got": [
+     "bet"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:06 AM MT"
   }
  }
 }

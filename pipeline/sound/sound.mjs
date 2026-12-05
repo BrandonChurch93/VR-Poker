@@ -52,6 +52,7 @@ import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, che
 import { timeCuts, alignerThere, ALIGN_SETUP, heldForItsWords, SECOND_WAY } from "./timing.mjs";
 import { joinBeforeOf, joinFlagsByRow } from "./lib/joins.mjs";
 import { writeGate } from "./gate.mjs";
+import { oneWordTwice, ONE_WORD_ONCE, B559, HALVES, restCutOf } from "./halves.mjs";
 import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, roadRow, laughEnd, laughWords, laughLevel, laughRuns, pulsesFields } from "./lib/laugh.mjs";
 import { hearing } from "./lib/words.mjs";
 import { REST9, isRest9Row, rest9Charged, rest9Guard } from "./lib/rest.mjs";
@@ -1161,6 +1162,13 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
   // one remake. In this job that is the line's one second take, after the whole first pass; until then the take is
   // a take that missed a check, and its cut is not kept.
   if (unit.how === "line") lines.push({ name: "a line voiced alone is not heard with the same other word by both hearings", pass: words.remake.length === 0, detail: `STATED by a tool (${STT_TOOL}; ${STT_MODELS.join(" then ")}), not a hearing: ${words.remake.length ? `both hearings hear the same other word in ${words.remake.join(", ")}: ${words.listen.filter((x) => words.remake.includes(x.id)).map((x) => x.why).join(" | ")}` : "no line of this take is heard so"}` });
+  // The lead's ruling B559 (3): a one-word take that holds its word more than once counts as missed, whatever the
+  // two hearings say. Measured on the take's own sound. `halves.mjs --line <row>` may then cut it with no call, if
+  // a stretch of it holds every measure (B544 (3)); if none does, the row waits for its one second take.
+  if (unit.how === "line" && !(sceneRows[0].sound_lead || sceneRows[0].sound_mid?.length)) {
+    const said = oneWordTwice(d.mono, d.rate, sceneRows[0].spoken ?? sceneRows[0].text ?? "");
+    if (said.applies) lines.push({ name: ONE_WORD_ONCE, pass: !said.twice, detail: said.twice ? `MEASURED: the take holds ${said.soundBefore} s and ${said.soundAfter} s of sound with a silence of ${said.silence} s between: its one word more than once, or another sound beside it. Missed, whatever the two hearings say (${B559.rule}, point 3)` : `MEASURED: ${said.silence ? `the longest silence between two sounds is ${said.silence} s, with ${said.soundBefore} s of sound before it and ${said.soundAfter} s after: less than ${B559.wordSoundSeconds} s on one side is no second saying of the word` : `no silence of ${HALVES.minBetweenSeconds} s or longer between two sounds`} (${B559.rule}, point 3)` });
+  }
   const passed = lines.every((l) => l.pass);
   rows = noteChecks(rows, index, lines);
   const row = rows[index];
@@ -2028,6 +2036,20 @@ const cmdShip = () => {
         for (const set of ctx.sets) fs.rmSync(path.join(root, old?.files?.[set.name]?.file ?? path.join("public/audio", set.name, "voice", `${id}.${set.ext}`)), { force: true });
         for (const set of ctx.sets) fs.rmSync(path.join(P.ship, set.name, "voice", `${id}.json`), { force: true });
         m.voice = m.voice.filter((v) => v.id !== id);
+        // The lead's ruling B559 (3): a line of the lines without a voice whose take had passed and counts as
+        // missed now keeps no cut under audio/voice/cuts/, as a take that missed at its measuring keeps none.
+        // The cut lies in the work folder of its take (not in git), where `halves.mjs` and the second take find it.
+        if (!sceneOk.get(scene)) {
+          const c = JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8"));
+          if (c.of === REST9.of && c.made === "one line alone" && !c.halves) {
+            const to = restCutOf(c.take, id);
+            fs.mkdirSync(path.dirname(to), { recursive: true });
+            if (!fs.existsSync(to)) fs.copyFileSync(path.join(P.voiceCuts, `${id}.json`), to);
+            if (!fs.existsSync(to.replace(/\.json$/, ".wav"))) fs.copyFileSync(path.join(P.voiceCuts, `${id}.wav`), to.replace(/\.json$/, ".wav"));
+            for (const f of [path.join(P.voiceCuts, `${id}.json`), path.join(P.voiceCuts, `${id}.wav`), path.join(P.voiceCuts, "levelled", `${id}.wav`)]) fs.rmSync(f, { force: true });
+            console.log(`${id}: its take counts as missed (the ledger's note); it left the list and its cut left audio/voice/cuts/ (kept in ${path.relative(root, path.dirname(to))}/).`);
+          }
+        }
         continue;
       }
       const e = shipVoice(id, ctx);

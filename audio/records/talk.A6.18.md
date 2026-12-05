@@ -38,3 +38,7 @@
   - A6.18: the row "Bet."; small.en heard "That. That."; medium.en heard "Bet. Bet." (the two hearings differ from the row and from each other: not a failed take, no remake unattended)
 - The timing that ships: checked against each file's own sound when the row is shipped (`kit/addenda/009`, section 4; `audio/records/TIMING.md`)
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Counted as missed, with no call (Dec 5, 2026, 3:06:29 AM MT)
+
+MEASURED: the take `A6.18.take1.wav` holds 0.580 s and 0.490 s of sound with a silence of 0.550 s between: its one word more than once. No stretch of it holds every measure of the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT. By the lead's ruling B559, Dec 5, 2026, 2:34 AM MT, point 3, such a take counts as missed, whatever the two hearings say: the row leaves the game's list and waits for its one second take. If that misses too, the row stays silent with its caption.

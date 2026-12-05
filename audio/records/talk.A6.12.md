@@ -37,3 +37,27 @@
 - Wrong words by a speech-to-text check (`kit/addenda/009`, section 5, M24; faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; small.en then medium.en; a tool's word, not a hearing): a fault by both hearings: A6.12; a line voiced alone that both hearings hear with the same other word: none; to listen to first: none
 - The timing that ships: checked against each file's own sound when the row is shipped (`kit/addenda/009`, section 4; `audio/records/TIMING.md`)
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Cut at the silence between its two halves (Dec 5, 2026, 3:06:14 AM MT)
+
+- Rule: `kit/addenda/009`, section 6 (M27). No call was made and no credits were spent: `node pipeline/sound/halves.mjs --line A6.12`
+- The row's words: "Bet.". Sent: "[plain, sure of himself] Bet."
+- Take `audio/voice/source/A6.12.take1.wav` (sha256 a7977ecb24511656): sounding runs 0.100 to 0.400, 0.460 to 0.570, 1.020 to 1.340, 1.400 to 1.470 s; the silence between the halves 0.570 to 1.020 s (0.450 s; silence is 40 dB under the take's own peak, in slices of 10 ms, MEASURED); the service's letters lie at 1.120 to 1.440 s, in the second stretch
+  - A6.12.take1, first stretch, 0.000 to 0.720 s: small.en heard "Bet."; medium.en heard "Bet." (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+  - A6.12.take1, second stretch, 0.870 to 1.620 s: small.en heard "Bet."; medium.en heard "Bet." (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+- Measured on each stretch (the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT; the pitch by autocorrelation, frames of 0.04 s every 0.005 s, the sound owner's numbers):
+  - A6.12.take1, first stretch: 1 sound in it, its last 0.110 s after a quiet of 0.060 s counted as the word's own stop and release (the lead's ruling B559, Dec 5, 2026, 2:34 AM MT, point 2) (PASS: one only); quiet kept 0.100 s before and 0.150 s after its sound (PASS: 0.04 s or more each side); both ends of the cut in a slice under the silence line (PASS); the loudest sample outside its sound 40.1 dB under the take's peak; the pitch over its last voiced 90 ms rises: 1.44 semitones, 124 to 135 Hz by the line through 18 frames (FAIL: falls, or holds within 1 semitone); level of its sound -21.2 dB against -26.5 to -16.6 dB over Sal's 77 other kept lines (PASS); both hearings hear the row's words once (PASS)
+  - A6.12.take1, second stretch: 1 sound in it, its last 0.070 s after a quiet of 0.060 s counted as the word's own stop and release (the lead's ruling B559, Dec 5, 2026, 2:34 AM MT, point 2) (PASS: one only); quiet kept 0.150 s before and 0.150 s after its sound (PASS: 0.04 s or more each side); both ends of the cut in a slice under the silence line (PASS); the loudest sample outside its sound 42.8 dB under the take's peak; the pitch over its last voiced 135 ms falls: -3.60 semitones, 186 to 151 Hz by the line through 27 frames (PASS: falls, or holds within 1 semitone); level of its sound -21.1 dB against -26.5 to -16.6 dB over Sal's 77 other kept lines (PASS); both hearings hear the row's words once (PASS)
+- Both stretches are kept in the work folder (not in git): `out/work/halves/A6.12.take1.first.wav`, `out/work/halves/A6.12.take1.second.wav`
+- Kept: the second stretch of `A6.12.take1`, 0.870 to 1.620 s (0.750 s), the one in which the service's letters lie: `audio/voice/cuts/A6.12.wav` (sha256 6053f7665e5c15f9)
+- The other stretch, kept for Brandon and not shipped: `audio/voice/cuts/other/A6.12.wav` (0.000 to 0.720 s). The whole takes stay in `audio/voice/source/`
+- Timing data of the file: timed again by the file's own sound at no cost (M23): the letters spread evenly over the measured sound; letters 0.150 to 0.600 s
+- Checks that need no ears, on the file written:
+  - PASS: no clipping: 0 samples at full scale
+  - PASS: not silent: the file's loudest sample is -2.2 dB
+  - PASS: the file holds its cut: 0.750 s on disk against 0.750 s cut
+  - PASS: the file holds the row's words once: no second silence between two sounds: 2 sounding runs, no silence of 0.2 s or longer between two
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: the file's first sound is at 0.150 s and its first letter at 0.150 s
+  - PASS: the timing data starts with the sound (kit/addenda/009, section 4, M23: 0.1 s): 0.000 s apart; timed again by the sound
+- The row ships named among those to listen to first (M27).
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)

@@ -231,4 +231,53 @@ describe("the loop of the lines without a voice, end to end, with no call (B524 
     expect(real.code).toBe(1);
     expect(real.out).toContain("SOUND_CREDENTIAL is not set");
   }, 60000);
+
+  // The lead's ruling B559 (3), Dec 5, 2026, 2:34 AM MT: a one-word take that holds its word more than once counts as
+  // missed, whatever the two hearings say. The made-up answer is the real take of A6.18 (Vince, "Bet."), bought on
+  // Dec 5, 2026: 0.58 s and 0.49 s of sound with 0.55 s of silence between. One hearing heard "That. That.", the
+  // other "Bet. Bet.": the hearings' rule alone passed it ("the two hearings differ from the row and from each
+  // other: not a failed take"), and it was in the game's list until the ruling.
+  it("a one-word take that holds its word twice is a miss at its measuring, though the hearings' rule alone passes it (B559 (3))", () => {
+    const id = "A6.18";
+    const before = repoState();
+    const dry = join(root, "out/work/sound", "dry-restloop-twice");
+    rmSync(dry, { recursive: true, force: true });
+    mkdirSync(join(dry, "audio"), { recursive: true });
+    mkdirSync(join(dry, "answers"), { recursive: true });
+    const ledgerFile = join(dry, "audio/LEDGER.csv");
+    writeLedger(ledgerFile, readLedger(OWN_LEDGER));
+    // The guard buys the order's next unit only. Rows of this test's own making stand for every unit that lies
+    // before A6.18 in the order as it reads today (each at its planned credits and characters, so the price read
+    // is not moved), so that A6.18 is the next.
+    const start = readLedger(ledgerFile) as Row[];
+    const ahead = (restWalk(restNow({ ledgerFile, unvoiced: [id] }).units as Unit[], REST9.ceiling, 0).buy as Unit[]);
+    const at = ahead.findIndex((u) => u.key === id);
+    expect(at).toBeGreaterThanOrEqual(0);
+    let total = runningTotal(start);
+    const made: Row[] = ahead.slice(0, at).map((u) => ({ time_mt: "Dec 5, 2026, 1:00:00 AM MT", row_id: u.key, kind: "voice", model: "eleven_v4", seconds_or_characters: String(u.characters), planned_credits: String(u.credits), credits_charged: String(u.credits), running_total: String((total += u.credits)), account_remaining: "", note: `${REST9.reason}: take 1 of 1; a row made up by tests/sound.restloop.test.ts; kept ${u.key}.take1.wav; checks passed` }));
+    writeLedger(ledgerFile, [...start, ...made]);
+    copyFileSync(join(root, "audio/FORMAT.json"), join(dry, "audio/FORMAT.json"));
+    const take = JSON.parse(readFileSync(join(root, `audio/voice/source/${id}.take1.json`), "utf8"));
+    const wav = readFileSync(join(root, `audio/voice/source/${id}.take1.wav`));
+    writeFileSync(join(dry, `answers/${id}.json`), JSON.stringify({ ...take.answer, audio_base64: wav.subarray(wav.indexOf(Buffer.from("data")) + 8).toString("base64") }));
+    writeFileSync(join(dry, "dry.json"), JSON.stringify({ unvoiced: [id], answers: { [id]: `answers/${id}.json` }, charge: {} }));
+    const r = node(["pipeline/sound/sound.mjs", "scene", "--rest", id, "--dry", join(dry, `answers/${id}.json`), "--dry-dir", dry, "--dry-unvoiced", id]);
+    const mine = jobRows(ledgerFile).slice(made.length);
+    expect(mine.map((x) => x.row_id)).toEqual([id]);
+    expect(mine[0].note).toContain("check not passed");
+    expect(mine[0].note).toContain("a one-word line is said once in its take");
+    expect(mine[0].note).not.toContain("checks passed");
+    // The record names the measure and its numbers, and says the hearings do not count for it.
+    const record = readFileSync(join(dry, `audio/records/talk.${id}.md`), "utf8");
+    expect(record).toContain("a one-word line is said once in its take");
+    expect(record).toMatch(/the take holds 0\.5\d* s and 0\.4\d* s of sound with a silence of 0\.5\d* s between/);
+    expect(record).toContain("whatever the two hearings say");
+    // A take that missed keeps no cut among the cuts that ship.
+    expect(existsSync(join(dry, `audio/voice/cuts/${id}.wav`))).toBe(false);
+    expect(r.out).not.toContain("checks passed");
+    // And the row may then have its one second take: the guard no longer refuses it for having missed no check.
+    const second = node(["pipeline/sound/sound.mjs", "scene", "--rest", id, "--dry", join(dry, `answers/${id}.json`), "--dry-dir", dry, "--dry-unvoiced", id, "--second", "a wish", "--plan"]);
+    expect(second.out).not.toContain("missed no check");
+    expect(repoState()).toBe(before);
+  }, 240000);
 });

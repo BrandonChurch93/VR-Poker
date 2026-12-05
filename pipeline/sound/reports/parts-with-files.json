@@ -1579,10 +1579,10 @@
    ]
   },
   {
-   "part": "sound.voice.A6.18",
+   "part": "sound.voice.A6.12",
    "files": [
-    "public/audio/opus/voice/A6.18.ogg",
-    "public/audio/mp3/voice/A6.18.mp3"
+    "public/audio/opus/voice/A6.12.ogg",
+    "public/audio/mp3/voice/A6.12.mp3"
    ]
   },
   {

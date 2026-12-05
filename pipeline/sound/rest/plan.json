@@ -1,12 +1,12 @@
 {
  "what": "The order of buying for the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3). Written by node pipeline/sound/restplan.mjs --write; no call.",
- "written": "Dec 5, 2026, 2:29:34 AM MT",
+ "written": "Dec 5, 2026, 3:07:00 AM MT",
  "price": 0.4396498455200824,
  "ceiling": 7500,
  "sources": {
   "script/lines.json": "1935a3cb925c14572c21df0994f75440b2f2d6427aa667ea5e8f092d348eea0f",
   "script/moments.json": "865b75d31fd559216474ca869330497f5b8790d8ab56e2efee9a3e1849d3e8ef",
-  "public/audio/manifest.json": "fa5168a55db4b16abb109eaa528f3a13aaacc6bef710949cbf694c7947f928ee",
+  "public/audio/manifest.json": "98b465d8c3f164e28d26e83f967ab717d275f91e62ac4ff9f63f61d23b9d7214",
   "pipeline/sound/rest/voice-plays-by-line.json": "5dcc34533889c0127990ec74e4bce0d720e3ec42ba7946a2832bcfa8f259b62c",
   "pipeline/sound/rest/shop-ids.json": "ebc4cb68a20a7b50c4d5402269d6253b5cb798b39088d031456782b83dea880f"
  },
@@ -17,27 +17,27 @@
    "sounds": 47,
    "cues": 8,
    "spoken": 14179,
-   "characters": 26393,
-   "credits": 11604
+   "characters": 26381,
+   "credits": 11599
   },
   "byMan": {
    "Sal": {
-    "rows": 215,
-    "lines": 195,
+    "rows": 214,
+    "lines": 194,
     "sounds": 17,
     "cues": 3,
-    "spoken": 7407,
-    "characters": 13059,
-    "credits": 5742
+    "spoken": 7403,
+    "characters": 13030,
+    "credits": 5729
    },
    "Vince": {
-    "rows": 132,
-    "lines": 116,
+    "rows": 133,
+    "lines": 117,
     "sounds": 14,
     "cues": 2,
-    "spoken": 1916,
-    "characters": 4737,
-    "credits": 2083
+    "spoken": 1920,
+    "characters": 4754,
+    "credits": 2091
    },
    "Donnie": {
     "rows": 148,
@@ -56,8 +56,8 @@
     "sounds": 0,
     "cues": 0,
     "spoken": 1786,
-    "characters": 3284,
-    "credits": 1444
+    "characters": 3272,
+    "credits": 1439
    },
    "B": {
     "rows": 63,
@@ -141,7 +141,7 @@
    "characters": 7252,
    "credits": 3189
   },
-  "asUnits": 11775,
+  "asUnits": 11770,
   "units": 333,
   "scenes": 64
  },
@@ -149,18 +149,18 @@
   "today": {
    "first": {
     "plays": 485.6474999999996,
-    "withVoice": 359.5775000000004,
-    "share": 0.7404084238053334
+    "withVoice": 361.2775000000004,
+    "share": 0.7439089051215144
    },
    "later": {
     "plays": 481.1850000000006,
-    "withVoice": 375.8600000000001,
-    "share": 0.7811132932240191
+    "withVoice": 377.60750000000013,
+    "share": 0.784744952565021
    },
    "doing": {
     "plays": 719.1824999999997,
-    "withVoice": 471.22999999999985,
-    "share": 0.6552300702533781
+    "withVoice": 473.12499999999983,
+    "share": 0.6578650064482938
    }
   },
   "afterFirst": {
@@ -183,18 +183,18 @@
   "afterCeiling": {
    "first": {
     "plays": 485.6474999999996,
-    "withVoice": 485.00749999999977,
-    "share": 0.9986821717397911
+    "withVoice": 485.01749999999976,
+    "share": 0.9987027628063568
    },
    "later": {
     "plays": 481.1850000000006,
-    "withVoice": 479.71750000000065,
-    "share": 0.9969502374346666
+    "withVoice": 479.72250000000065,
+    "share": 0.9969606284485177
    },
    "doing": {
     "plays": 719.1824999999997,
-    "withVoice": 692.3725000000001,
-    "share": 0.9627215623294509
+    "withVoice": 692.5450000000001,
+    "share": 0.962961417998909
    }
   },
   "everything": {
@@ -216,9 +216,9 @@
   }
  },
  "insideTheCeiling": {
-  "units": 190,
-  "rows": 325,
-  "credits": 7489
+  "units": 191,
+  "rows": 326,
+  "credits": 7499
  },
  "units": [
   {
@@ -318,21 +318,21 @@
   },
   {
    "n": 6,
-   "key": "A6.12",
+   "key": "A6.18",
    "how": "line",
    "moment": "A6.m02",
    "ids": [
-    "A6.12"
+    "A6.18"
    ],
    "keep": [
-    "A6.12"
+    "A6.18"
    ],
-   "characters": 29,
-   "credits": 13,
-   "plays": 2.3842,
-   "mostPlayed": "A6.12",
-   "place": 0.183397,
-   "perCredit": 0.183397,
+   "characters": 17,
+   "credits": 8,
+   "plays": 0.6033,
+   "mostPlayed": "A6.18",
+   "place": 0.075417,
+   "perCredit": 0.075417,
    "held": []
   },
   {

@@ -37,6 +37,41 @@ export const HALVES = { sliceSeconds: 0.01, silenceDbUnderPeak: 40, joinGapSecon
 /** The lead's conditions for a first take of Job 3 cut by this road (B544 (3), Dec 5, 2026, 1:55 AM MT). */
 export const B544 = { quietKeptSeconds: 0.04, rule: "the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT" };
 
+/**
+ * The lead's ruling B559, Dec 5, 2026, 2:34 AM MT.
+ * (2) Inside one stretch, a quiet of `stopGapSeconds` or less before a last sound of `releaseSeconds` or less, at
+ *     the end of a row whose word ends in p, t or k, is the word's own stop and its release, not a second sound.
+ * (3) A one-word take that holds its word more than once and has no stretch that holds every measure counts as
+ *     missed, whatever the two hearings say. `wordSoundSeconds` is the sound owner's number, not the lead's: a
+ *     take holds its word more than once when at least that much sound lies on each side of its longest silence
+ *     (a click of one slice after the word is no second saying of it).
+ */
+export const B559 = { stopGapSeconds: 0.12, releaseSeconds: 0.12, stops: "ptk", wordSoundSeconds: 0.1, rule: "the lead's ruling B559, Dec 5, 2026, 2:34 AM MT" };
+const isLetter = (c) => /[\p{L}\p{N}]/u.test(c);
+
+/** Does the row's last word end in p, t or k (its last letter, marks left out)? Pure. */
+export const endsInStop = (spoken, b = B559) => {
+  const letters = [...String(spoken ?? "").toLowerCase()].filter(isLetter);
+  return letters.length > 0 && b.stops.includes(letters[letters.length - 1]);
+};
+
+/**
+ * The sounds of one stretch as they count (B559 (2)). `inside`: the sounding runs of the stretch, in order. The
+ * last one is one with the run before it when the row's word ends in p, t or k, the quiet between them is
+ * `stopGapSeconds` or less and the last one is `releaseSeconds` or shorter. Nothing else is joined. Pure.
+ */
+export const countedSounds = (inside, spoken, b = B559) => {
+  if (inside.length < 2 || !endsInStop(spoken, b)) return { sounds: inside.length, release: null };
+  const last = inside[inside.length - 1];
+  const gap = last.from - inside[inside.length - 2].to;
+  const seconds = last.to - last.from;
+  if (gap <= b.stopGapSeconds + 1e-9 && seconds <= b.releaseSeconds + 1e-9) return { sounds: inside.length - 1, release: { quietBefore: r3(gap), seconds: r3(seconds) } };
+  return { sounds: inside.length, release: null };
+};
+
+/** The words of a row's spoken text that hold a letter or a digit. Pure. */
+export const wordsSpoken = (spoken) => String(spoken ?? "").split(/\s+/).filter((w) => [...w].some(isLetter));
+
 /** The level of the sounding slices of a file's samples, in dB under full scale (root mean square), and its loudest sample. Pure. */
 export const levelOfSound = (samples, rate, from = 0, to = samples.length / rate, n = HALVES) => {
   const step = Math.round(rate * n.sliceSeconds);
@@ -65,7 +100,7 @@ export const levelOfSound = (samples, rate, from = 0, to = samples.length / rate
  * One sound only in the stretch (nothing of the other stretch, no breath over the silence line); the quiet kept on
  * each side of that sound; both ends of the cut in a slice with no sound; how the pitch ends. Pure.
  */
-export const stretchMeasures = (samples, rate, runs, s, n = HALVES, b = B544) => {
+export const stretchMeasures = (samples, rate, runs, s, n = HALVES, b = B544, spoken = "") => {
   const inside = runs.filter((r) => r.to > s.start && r.from < s.end);
   const step = Math.round(rate * n.sliceSeconds);
   let top = 0;
@@ -87,9 +122,12 @@ export const stretchMeasures = (samples, rate, runs, s, n = HALVES, b = B544) =>
   const before = s.sound.from - s.start;
   const after = s.end - s.sound.to;
   const pitch = endOfPitch(voicedFrames(samples, rate, s.sound.from, s.sound.to));
+  const counted = countedSounds(inside, spoken);
   return {
-    sounds: inside.length,
-    oneSound: inside.length === 1,
+    sounds: counted.sounds,
+    runs: inside.length,
+    ...(counted.release ? { release: counted.release } : {}),
+    oneSound: counted.sounds === 1,
     quietBefore: r3(before),
     quietAfter: r3(after),
     quietKept: before >= b.quietKeptSeconds - 1e-9 && after >= b.quietKeptSeconds - 1e-9,
@@ -99,6 +137,23 @@ export const stretchMeasures = (samples, rate, runs, s, n = HALVES, b = B544) =>
     endsDownOrHeld: pitch.ends === "down" || pitch.ends === "held",
   };
 };
+
+/**
+ * B559 (3): does the take of a one-word line hold its word more than once? Measured, never heard: a silence of
+ * `minBetweenSeconds` or longer between two sounds, with `wordSoundSeconds` or more of sound on each side of it.
+ * Asked only of a row of one word; `applies` is false for any other. Pure.
+ */
+export const oneWordTwice = (samples, rate, spoken, n = HALVES, b = B559) => {
+  if (wordsSpoken(spoken).length !== 1) return { applies: false, twice: false };
+  const h = twoHalves(samples, rate, 0, samples.length / rate, n);
+  if (!h.silence) return { applies: true, twice: false, runs: h.runs.length };
+  const sum = (rs) => rs.reduce((t, r) => t + (r.to - r.from), 0);
+  const before = sum(h.runs.slice(0, h.silence.after));
+  const after = sum(h.runs.slice(h.silence.after));
+  return { applies: true, twice: before >= b.wordSoundSeconds - 1e-9 && after >= b.wordSoundSeconds - 1e-9, runs: h.runs.length, silence: r3(h.silence.to - h.silence.from), soundBefore: r3(before), soundAfter: r3(after) };
+};
+/** The name of the check of B559 (3) in a take's record and in the ledger. */
+export const ONE_WORD_ONCE = "a one-word line is said once in its take";
 
 /** The sounding runs of one channel of samples, and the longest silence between two of them. Pure. */
 export const twoHalves = (samples, rate, from = 0, to = samples.length / rate, n = HALVES) => {
@@ -250,11 +305,11 @@ if (isMain) {
       return { first: a, second: b, once: a.pass && b.pass, either: a.pass || b.pass };
     });
     writeData(data);
-    const measures = strict ? h.stretches.map((s) => stretchMeasures(samples, rate, h.runs, s)) : null;
+    const measures = strict ? h.stretches.map((s) => stretchMeasures(samples, rate, h.runs, s, HALVES, B544, spoken)) : null;
     const levels = strict ? h.stretches.map((s) => levelOfSound(samples, rate, s.start, s.end)) : null;
     const range = strict ? (manRange ??= rangeOfMan(row.speaker, id)) : null;
     const fits = (i) => heard[i].once && measures[i].oneSound && measures[i].quietKept && measures[i].cutInQuiet && measures[i].endsDownOrHeld && levels[i].rmsDb >= range.min - 1e-9 && levels[i].rmsDb <= range.max + 1e-9;
-    const entry = { stem, wav, rate, take, al, spokenAt, letters, h, lettered, files, heard, measures, levels, range };
+    const entry = { stem, wav, rate, samples, take, al, spokenAt, letters, h, lettered, files, heard, measures, levels, range };
     tried.push(entry);
     // The stretch with the letters if it is heard as the row's words once; else the other, if that one is.
     // Under B544 (3): the stretch with the letters if both hearings hear the row's words once in it and every
@@ -271,7 +326,7 @@ if (isMain) {
     const m = t.measures[i];
     const l = t.levels[i];
     const p = m.pitch;
-    return `${m.sounds} sound${m.sounds === 1 ? "" : "s"} in it (${m.oneSound ? "PASS" : "FAIL"}: one only); quiet kept ${f3(m.quietBefore)} s before and ${f3(m.quietAfter)} s after its sound (${m.quietKept ? "PASS" : "FAIL"}: ${B544.quietKeptSeconds} s or more each side); both ends of the cut in a slice under the silence line (${m.cutInQuiet ? "PASS" : "FAIL"}); the loudest sample outside its sound ${m.outsideDbUnderPeak === null ? "none" : `${m.outsideDbUnderPeak.toFixed(1)} dB under the take's peak`}; the pitch over its last voiced ${Math.round(p.frames * PITCH.hopSeconds * 1000)} ms ${p.ends === null ? `could not be measured (${p.why})` : `${p.ends === "down" ? "falls" : p.ends === "held" ? "holds" : "rises"}: ${p.semitones.toFixed(2)} semitones, ${p.hzFrom.toFixed(0)} to ${p.hzTo.toFixed(0)} Hz by the line through ${p.frames} frames`} (${m.endsDownOrHeld ? "PASS" : "FAIL"}: falls, or holds within ${PITCH.holdsWithinSemitones} semitone); level of its sound ${l.rmsDb.toFixed(1)} dB against ${t.range.min.toFixed(1)} to ${t.range.max.toFixed(1)} dB over ${t.range.man}'s ${t.range.lines} other kept lines (${l.rmsDb >= t.range.min && l.rmsDb <= t.range.max ? "PASS" : "FAIL"}); both hearings hear the row's words once (${t.heard[i].once ? "PASS" : "FAIL"})`;
+    return `${m.sounds} sound${m.sounds === 1 ? "" : "s"} in it${m.release ? `, its last ${f3(m.release.seconds)} s after a quiet of ${f3(m.release.quietBefore)} s counted as the word's own stop and release (${B559.rule}, point 2)` : ""} (${m.oneSound ? "PASS" : "FAIL"}: one only); quiet kept ${f3(m.quietBefore)} s before and ${f3(m.quietAfter)} s after its sound (${m.quietKept ? "PASS" : "FAIL"}: ${B544.quietKeptSeconds} s or more each side); both ends of the cut in a slice under the silence line (${m.cutInQuiet ? "PASS" : "FAIL"}); the loudest sample outside its sound ${m.outsideDbUnderPeak === null ? "none" : `${m.outsideDbUnderPeak.toFixed(1)} dB under the take's peak`}; the pitch over its last voiced ${Math.round(p.frames * PITCH.hopSeconds * 1000)} ms ${p.ends === null ? `could not be measured (${p.why})` : `${p.ends === "down" ? "falls" : p.ends === "held" ? "holds" : "rises"}: ${p.semitones.toFixed(2)} semitones, ${p.hzFrom.toFixed(0)} to ${p.hzTo.toFixed(0)} Hz by the line through ${p.frames} frames`} (${m.endsDownOrHeld ? "PASS" : "FAIL"}: falls, or holds within ${PITCH.holdsWithinSemitones} semitone); level of its sound ${l.rmsDb.toFixed(1)} dB against ${t.range.min.toFixed(1)} to ${t.range.max.toFixed(1)} dB over ${t.range.man}'s ${t.range.lines} other kept lines (${l.rmsDb >= t.range.min && l.rmsDb <= t.range.max ? "PASS" : "FAIL"}); both hearings hear the row's words once (${t.heard[i].once ? "PASS" : "FAIL"})`;
   };
   for (const t of tried) {
     if (!t.h) {
@@ -282,8 +337,25 @@ if (isMain) {
     if (t.measures) t.h.stretches.forEach((s, i) => console.log(`  ${i === 0 ? "first" : "second"} stretch, measured (${B544.rule}): ${measureLine(t, i)}`));
     t.h.stretches.forEach((s, i) => console.log(`  ${i === 0 ? "first" : "second"} stretch ${f3(s.start)} to ${f3(s.end)} (sound ${f3(s.sound.from)} to ${f3(s.sound.to)}): ${t.heard[i].first.model} heard "${t.heard[i].first.heard}" (${t.heard[i].first.pass ? "the row's words once" : "not the row's words once"}); ${t.heard[i].second.model} heard "${t.heard[i].second.heard}" (${t.heard[i].second.pass ? "the row's words once" : "not the row's words once"})`));
   }
+  if (!chosen && strict && !flag("look")) {
+    // B559 (3): a one-word take that holds its word more than once and has no stretch that holds every measure
+    // counts as missed, whatever the two hearings say. If the ledger says its checks passed, it says so no longer;
+    // `ship --piece <row>` then takes the row out of the list, and the row gets its one second take.
+    const rows = readLedger(P.ledger);
+    const mine = rows.map((r, i) => ({ r, i })).filter(({ r }) => r.row_id === id && r.kind === "voice" && isRest9Row(r) && /\bkept [^\s;]+\.wav/.test(r.note));
+    const last = mine[mine.length - 1];
+    const first = tried.find((t) => t.h && last && t.stem === /\bkept ([^\s;]+)\.wav/.exec(last.r.note)[1]);
+    const twice = first ? oneWordTwice(first.samples, first.rate, spoken) : null;
+    if (last && twice?.twice && checksSay(last.r.note) === "passed") {
+      rows[last.i].note = `${rows[last.i].note}; measured again with no call (${mtNow()}): check not passed: ${ONE_WORD_ONCE} (the take holds its word more than once, ${f3(twice.soundBefore)} s and ${f3(twice.soundAfter)} s of sound with a silence of ${f3(twice.silence)} s between, and no stretch of it holds every measure; ${B559.rule}, point 3)`;
+      writeLedger(P.ledger, rows);
+      const recordOf = path.join(P.records, `talk.${id}.md`);
+      if (fs.existsSync(recordOf)) fs.appendFileSync(recordOf, ["", `## Counted as missed, with no call (${mtNow()})`, "", `MEASURED: the take \`${first.stem}.wav\` holds ${f3(twice.soundBefore)} s and ${f3(twice.soundAfter)} s of sound with a silence of ${f3(twice.silence)} s between: its one word more than once. No stretch of it holds every measure of ${B544.rule}. By ${B559.rule}, point 3, such a take counts as missed, whatever the two hearings say: the row leaves the game's list and waits for its one second take. If that misses too, the row stays silent with its caption.`, ""].join("\n"));
+      console.log(`${id}: its take had passed its checks; by ${B559.rule}, point 3, it counts as missed now (the ledger's note says so). Run \`node pipeline/sound/sound.mjs ship --piece ${id}\`: the row leaves the list and its cut leaves audio/voice/cuts/.`);
+    }
+  }
   if (!chosen) {
-    console.log(strict ? `${id}: neither stretch of its take holds every measure of ${B544.rule}. Nothing was written; the line waits for its one second take, after the whole first pass.` : `${id}: neither stretch of any kept take is heard as the row's words once. Nothing was written; the row stays failed and with the manager (kit/addenda/009, M27).`);
+    console.log(strict ? `${id}: neither stretch of its take holds every measure of ${B544.rule}. No cut was written; the line waits for its one second take, after the whole first pass.` : `${id}: neither stretch of any kept take is heard as the row's words once. Nothing was written; the row stays failed and with the manager (kit/addenda/009, M27).`);
     process.exit(3);
   }
   const s = chosen.h.stretches[chosen.pick];

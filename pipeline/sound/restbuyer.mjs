@@ -57,6 +57,7 @@ const stop = (why, code = 0) => {
   process.exit(code);
 };
 const missedOf = (note) => (/check not passed: ([^;]*)/.exec(note.slice(Math.max(0, note.lastIndexOf("check not passed")))) ?? [])[1] ?? "a machine check";
+const PINNED_TESTS = ["tests/talk.wordtimes.test.ts", "tests/livesound.listread.test.ts"];
 const says = (note) => (note.lastIndexOf("check not passed") > note.lastIndexOf("checks passed") ? "not passed" : note.includes("checks passed") ? "passed" : "not measured");
 
 for (;;) {
@@ -110,6 +111,7 @@ for (;;) {
   const verdict = !keptTake ? `NO KEPT TAKE: ${row.note.slice(-200)}` : says(row.note) === "passed" ? "checks passed" : says(row.note) === "not passed" ? `CHECK NOT PASSED: ${missedOf(row.note)}` : `NOT MEASURED (exit ${measure.status}): ${(measure.stderr || measure.stdout || "").trim().split("\n").pop().slice(0, 200)}`;
   // 4. What passed is shipped into the two sets (no call), and the gate's table is written again.
   let shipNote = "";
+  let pins = "";
   if (keptTake && says(row.note) === "passed" && !dryDir) {
     const ship = sound("ship", "--piece", unit.key);
     log(`---- ${mt()} ship (exit ${ship.status})\n${ship.stdout || ""}${ship.stderr || ""}`);
@@ -121,10 +123,23 @@ for (;;) {
   if (!dryDir) {
     const gate = sound("gate");
     log(`---- gate (exit ${gate.status})`);
+    // 4b. The lead's ruling B565 (4), Dec 5, 2026, 2:53 AM MT: no tip is pushed with a test that reads failed. Two
+    // tests pin the list's numbers; where the list changed, the numbers are written again in this same commit, the
+    // two tests are run, and one line of the commit's message says why each number moved (before, after).
+    if (git("diff", "--quiet", "HEAD", "--", "public/audio/manifest.json").status !== 0) {
+      const w = sh("node", ["pipeline/sound/marknumbers.mjs", "--before", "HEAD", "--write", "--cause", `${unit.how === "line" ? `the line ${unit.key}` : `the scene ${unit.key} (${unit.keep.join(" ")})`} got ${unit.how === "line" ? "its file" : "its files"}`]);
+      log(`---- ${mt()} the pinned numbers (exit ${w.status})\n${w.stdout || ""}${w.stderr || ""}`);
+      pins = (w.stdout || "").split("\n").find((l) => l.startsWith("PINS: "))?.slice(6) ?? "";
+      if (w.status !== 0 || !pins) stop(`the pinned numbers could not be written (exit ${w.status}): ${(w.stderr || w.stdout || "").trim().split("\n").pop().slice(0, 300)}. Nothing is committed or pushed`, 22);
+      const t = sh("npx", ["vitest", "run", ...PINNED_TESTS]);
+      log(`---- ${mt()} the two tests that pin the list (exit ${t.status})\n${String(t.stdout || "").split("\n").filter((l) => /Test Files|Tests |Duration|FAIL|×/.test(l)).join("\n")}`);
+      if (t.status !== 0) stop(`the two tests that pin the list do not read 0 failed after their numbers were written (exit ${t.status}). Nothing is committed or pushed`, 23);
+      git("add", ...PINNED_TESTS);
+    }
     // 5. Commit, main merged, push: before the next call.
     git("add", "-A", "audio", "public/audio");
     if (git("status", "--short", "references/approved").stdout.trim()) stop("references/approved shows a change: nothing is committed", 13);
-    const msg = `Sound: the lines without a voice, ${unit.how === "line" ? `the line ${unit.key}` : `the scene ${unit.key} (${unit.keep.join(" ")})`}${second ? ", the one second take" : ""}: ${row.credits_charged} credits, the job ${job} of ${REST9.ceiling}, ledger ${total} of ${cap}\n\n${verdict}\n${row.note.slice(0, 700)}\n\n${TRAILER}`;
+    const msg = `Sound: the lines without a voice, ${unit.how === "line" ? `the line ${unit.key}` : `the scene ${unit.key} (${unit.keep.join(" ")})`}${second ? ", the one second take" : ""}: ${row.credits_charged} credits, the job ${job} of ${REST9.ceiling}, ledger ${total} of ${cap}\n\n${verdict}\n${row.note.slice(0, 700)}${pins ? `\n\n${pins}` : ""}\n\n${TRAILER}`;
     const c = git("commit", "-q", "-m", msg);
     if (c.status !== 0) stop(`the commit failed: ${(c.stderr || c.stdout).slice(0, 300)}`, 14);
     const fetched = git("fetch", "-q", "origin", "main");
