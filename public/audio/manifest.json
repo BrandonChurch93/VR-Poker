@@ -5685,6 +5685,69 @@
     ]
    }
   },
+  "A6.15": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.15",
+     "seconds": 2.57,
+     "loop": null,
+     "lufs": -17.9,
+     "peakDb": -3.1,
+     "index": 0,
+     "id": "A6.15",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.15.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.3
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "Ten",
+      "start": 0.06,
+      "end": 0.281
+     },
+     {
+      "w": "says",
+      "start": 0.442,
+      "end": 0.703
+     },
+     {
+      "w": "I",
+      "start": 0.843,
+      "end": 0.863
+     },
+     {
+      "w": "got",
+      "start": 1.004,
+      "end": 1.165
+     },
+     {
+      "w": "you",
+      "start": 1.245,
+      "end": 1.365
+     },
+     {
+      "w": "all",
+      "start": 1.646,
+      "end": 1.807
+     },
+     {
+      "w": "beat.",
+      "start": 1.907,
+      "end": 2.168
+     }
+    ]
+   }
+  },
   "A6.18": {
    "kind": "line",
    "pieces": [
@@ -46462,6 +46525,118 @@
      "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Bet.\"; small.en heard \"Bet.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
      "the first word starts late after the file's first sound (Decision B48): \"Bet.\" starts at 0.264 s, the file sounds from 0.15 s, 0.114 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "A6.15",
+    "piece": "A6.15",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.15.wav",
+    "gainDb": 0,
+    "seconds": 2.57,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.3
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "all",
+       "by": 0.116,
+       "timing": 1.53,
+       "tool": 1.646
+      },
+      "end": {
+       "w": "you",
+       "by": 0.085,
+       "timing": 1.45,
+       "tool": 1.365
+      }
+     },
+     "words": [
+      {
+       "w": "Ten",
+       "start": 0.06,
+       "end": 0.281
+      },
+      {
+       "w": "says",
+       "start": 0.442,
+       "end": 0.703
+      },
+      {
+       "w": "I",
+       "start": 0.843,
+       "end": 0.863
+      },
+      {
+       "w": "got",
+       "start": 1.004,
+       "end": 1.165
+      },
+      {
+       "w": "you",
+       "start": 1.245,
+       "end": 1.365
+      },
+      {
+       "w": "all",
+       "start": 1.646,
+       "end": 1.807
+      },
+      {
+       "w": "beat.",
+       "start": 1.907,
+       "end": 2.168
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.15.ogg",
+      "bytes": 23001,
+      "sha256": "68af54b443afa149",
+      "seconds": 2.57,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 123360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.570 s on disk against 2.570 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -3.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.9,
+      "timing": "public/audio/opus/voice/A6.15.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.15.mp3",
+      "bytes": 21140,
+      "sha256": "f1030f9cae0ad301",
+      "seconds": 2.57,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 123360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.570 s on disk against 2.570 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.8 dB against -3.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.2,
+      "timing": "public/audio/mp3/voice/A6.15.json"
+     }
+    }
    },
    {
     "id": "A6.18",

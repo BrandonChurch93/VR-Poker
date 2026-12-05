@@ -40962,6 +40962,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:16 AM MT",
    "file": "out/work/sound/rest-cuts/C4.04.take1/C4.04.wav"
+  },
+  "2bdbdc4948d84d258473fc573a6230d956d19c8410ffd80ea8ce02e66765a4ed:small.en": {
+   "text": "Ten says I got you all beat!",
+   "words": [
+    {
+     "w": "Ten",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.267
+    },
+    {
+     "w": "says",
+     "start": 0.36,
+     "end": 0.72,
+     "p": 0.914
+    },
+    {
+     "w": "I",
+     "start": 0.72,
+     "end": 1,
+     "p": 0.904
+    },
+    {
+     "w": "got",
+     "start": 1,
+     "end": 1.2,
+     "p": 0.976
+    },
+    {
+     "w": "you",
+     "start": 1.2,
+     "end": 1.46,
+     "p": 0.977
+    },
+    {
+     "w": "all",
+     "start": 1.46,
+     "end": 1.84,
+     "p": 0.942
+    },
+    {
+     "w": "beat!",
+     "start": 1.84,
+     "end": 2.2,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:17 AM MT",
+   "file": "audio/voice/source/A6.15.take1.wav"
+  },
+  "7c6b6a3148d0e23938efe7656e0eb744932ff1c641eb7bc0f750183115c117e2:small.en": {
+   "text": "Ten says I got you all beat!",
+   "words": [
+    {
+     "w": "Ten",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.219
+    },
+    {
+     "w": "says",
+     "start": 0.3,
+     "end": 0.66,
+     "p": 0.919
+    },
+    {
+     "w": "I",
+     "start": 0.66,
+     "end": 0.94,
+     "p": 0.915
+    },
+    {
+     "w": "got",
+     "start": 0.94,
+     "end": 1.12,
+     "p": 0.974
+    },
+    {
+     "w": "you",
+     "start": 1.12,
+     "end": 1.4,
+     "p": 0.981
+    },
+    {
+     "w": "all",
+     "start": 1.4,
+     "end": 1.78,
+     "p": 0.933
+    },
+    {
+     "w": "beat!",
+     "start": 1.78,
+     "end": 2.12,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:17 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.15.take1/A6.15.wav"
   }
  },
  "rows": {
@@ -56247,6 +56347,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:16 AM MT"
+  },
+  "A6.15": {
+   "id": "A6.15",
+   "piece": "rest9",
+   "take": "A6.15.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Ten says I got you all beat.",
+   "cut": {
+    "file": "audio/voice/source/A6.15.take1.wav",
+    "start": 0.07,
+    "end": 2.64
+   },
+   "sha256": "7c6b6a3148d0e239",
+   "first": {
+    "model": "small.en",
+    "heard": "Ten says I got you all beat!",
+    "pass": true,
+    "want": [
+     "ten",
+     "says",
+     "i",
+     "got",
+     "you",
+     "all",
+     "beat"
+    ],
+    "got": [
+     "ten",
+     "says",
+     "i",
+     "got",
+     "you",
+     "all",
+     "beat"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:17 AM MT"
   }
  }
 }
