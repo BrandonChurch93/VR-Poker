@@ -28,8 +28,10 @@ import {
   MERGED_BAKED_PROP_NAMES,
   ROOM_MERGE_DEFAULT,
   mergeBakedPropsGeometry,
+  mergeFanRailGeometry,
   mergeLampGlowGeometry,
   mergedBakedPropsMaterial,
+  mergedFanRailMaterial,
   mergedLampGlowMaterial,
   type MergedBakedPropName,
 } from "./merge";
@@ -301,7 +303,8 @@ export const buildRoomShapes = (
   options?: { mergeDraws?: boolean },
 ): RoomDrawing => {
   const roomMergeSearch = typeof location !== "undefined" ? new URLSearchParams(location.search).get("roomMerge") : null;
-  const mergeDraws = options?.mergeDraws ?? (ROOM_MERGE_DEFAULT || roomMergeSearch === "1");
+  const mergeDraws =
+    options?.mergeDraws ?? (roomMergeSearch === "1" ? true : roomMergeSearch === "0" ? false : ROOM_MERGE_DEFAULT);
   const hz = ctx.clock.tickHz;
   const plainColour = new THREE.Color(LIGHT.colour);
   const flagColour = new THREE.Color(STAND_IN_COLOUR);
@@ -503,12 +506,37 @@ export const buildRoomShapes = (
   // The ceiling fan (M167, room-005): procedural V1 rod+cup, rotor, and pull chain+tassel placed directly
   // at `fan.hub` (no FAN_RENDER_SHIFT / FAN_ROTOR_SCALE). All three are live-lit, drop `world.light.neon`,
   // and go strictly dark when the lamp is out.
-  const fanRodMat = fanRodMaterial(stage.tier);
-  const fanRodUniforms = (fanRodMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms;
-  const fanRod = new THREE.Mesh(buildFanRodGeometry(stage.tier), fanRodMat);
-  fanRod.name = "room.fan";
-  fanRod.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
-  parts["room.fan"].add(fanRod);
+  const beadsRow = places.find((p) => p.id === "beads") as Place;
+  const fanRodGeo = buildFanRodGeometry(stage.tier);
+  const beadsRailGeo = buildBeadsRailGeometry(stage.tier);
+  const fanRodMat = mergeDraws ? null : fanRodMaterial(stage.tier);
+  const fanRodUniforms = fanRodMat
+    ? (fanRodMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms
+    : null;
+  const fanRod = fanRodMat ? new THREE.Mesh(fanRodGeo, fanRodMat) : null;
+  if (fanRod) {
+    fanRod.name = "room.fan";
+    fanRod.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
+    parts["room.fan"].add(fanRod);
+  }
+  const mergedFanRailMat = mergeDraws ? mergedFanRailMaterial(stage.tier) : null;
+  const mergedFanRailUniforms = mergedFanRailMat
+    ? (mergedFanRailMat as unknown as { uniforms: { uLampLevel: { value: number } } }).uniforms
+    : null;
+  let mergedFanRailMesh: THREE.Mesh | null = null;
+  if (mergedFanRailMat) {
+    const mergedGeo = mergeFanRailGeometry(
+      fanRodGeo,
+      fan.hub,
+      beadsRailGeo,
+      [door.x, door.height, beadsRow.at[2]],
+    );
+    fanRodGeo.dispose();
+    beadsRailGeo.dispose();
+    mergedFanRailMesh = new THREE.Mesh(mergedGeo, mergedFanRailMat);
+    mergedFanRailMesh.name = "room.fan+room.beads.rail";
+    parts["room.fan"].add(mergedFanRailMesh);
+  }
 
   const fanRotorMat = fanRotorMaterial(stage.tier);
   const fanRotorUniforms = (fanRotorMat as unknown as { uniforms: { uFanLampLevel: { value: number }; uFanBlurArc: { value: number } } }).uniforms;
@@ -605,14 +633,17 @@ export const buildRoomShapes = (
   curtain.name = "room.beads.strands";
   curtain.frustumCulled = false;
   parts["room.beads"].add(curtain);
-  const beadsRow = places.find((p) => p.id === "beads") as Place;
   // Pass 5: Dark-walnut beaded curtain top header rail & antique-brass mounting brackets/eyelets.
-  const beadsRailMat = beadsRailMaterial(stage.tier);
-  const beadsRailUniforms = (beadsRailMat as unknown as { uniforms: { uRailLampLevel: { value: number } } }).uniforms;
-  const beadsRail = new THREE.Mesh(buildBeadsRailGeometry(stage.tier), beadsRailMat);
-  beadsRail.name = "room.beads.rail";
-  beadsRail.position.set(door.x, door.height, beadsRow.at[2]);
-  parts["room.beads"].add(beadsRail);
+  const beadsRailMat = mergeDraws ? null : beadsRailMaterial(stage.tier);
+  const beadsRailUniforms = beadsRailMat
+    ? (beadsRailMat as unknown as { uniforms: { uRailLampLevel: { value: number } } }).uniforms
+    : null;
+  const beadsRail = beadsRailMat ? new THREE.Mesh(beadsRailGeo, beadsRailMat) : null;
+  if (beadsRail) {
+    beadsRail.name = "room.beads.rail";
+    beadsRail.position.set(door.x, door.height, beadsRow.at[2]);
+    parts["room.beads"].add(beadsRail);
+  }
   // Not from the seed: the strands are the same strands every night. A fixed spread by the strand's number.
   const strands = Array.from({ length: beads.strands }, (_, i) => ({
     x: door.x - door.width / 2 + ((i + 0.5) / beads.strands) * door.width + (valueAt(0, 0x62656167, i) - 0.5) * 0.008,
@@ -751,19 +782,21 @@ export const buildRoomShapes = (
     bakedUniforms.neonLevel.value = neonLevel;
     bakedUniforms.flagged.value = flagged ? 1 : 0;
     flagMaterial(enamel, flagged);
-    flagMaterial(fanRodMat, flagged);
+    if (fanRodMat) flagMaterial(fanRodMat, flagged);
+    if (mergedFanRailMat) flagMaterial(mergedFanRailMat, flagged);
     flagMaterial(fanRotorMat, flagged);
     if (fanTasselMat) flagMaterial(fanTasselMat, flagged);
     flagMaterial(pullMat, flagged);
     if (phoneCradleMat) flagMaterial(phoneCradleMat, flagged);
-    flagMaterial(beadsRailMat, flagged);
+    if (beadsRailMat) flagMaterial(beadsRailMat, flagged);
     flagMaterial(beadsStrandMat, flagged);
     enamelUniforms.uLampLevel.value = lampLevel;
-    fanRodUniforms.uFanLampLevel.value = lampLevel;
+    if (fanRodUniforms) fanRodUniforms.uFanLampLevel.value = lampLevel;
+    if (mergedFanRailUniforms) mergedFanRailUniforms.uLampLevel.value = lampLevel;
     fanRotorUniforms.uFanLampLevel.value = lampLevel;
     if (fanTasselUniforms) fanTasselUniforms.uFanLampLevel.value = lampLevel;
     if (phoneCradleUniforms) phoneCradleUniforms.uCradleLampLevel.value = lampLevel;
-    beadsRailUniforms.uRailLampLevel.value = lampLevel;
+    if (beadsRailUniforms) beadsRailUniforms.uRailLampLevel.value = lampLevel;
     beadsStrandUniforms.lampLevel.value = lampLevel;
     beadsStrandUniforms.uNeonLevel.value = neonLevel;
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
@@ -792,19 +825,21 @@ export const buildRoomShapes = (
       lampGeoms.inside,
       lampGeoms.bulb,
       ...(mergedLampGlowMesh ? [mergedLampGlowMesh.geometry] : []),
-      fanRod.geometry,
+      ...(fanRod ? [fanRod.geometry] : []),
+      ...(mergedFanRailMesh ? [mergedFanRailMesh.geometry] : []),
       rotor.geometry,
       ...(fanTassel ? [fanTassel.geometry] : []),
       pull.geometry,
       ...(phoneCradle ? [phoneCradle.geometry] : []),
-      beadsRail.geometry,
+      ...(beadsRail ? [beadsRail.geometry] : []),
       beadsStrandGeo,
     ]);
     const materials = new Set<THREE.Material>([
       plain,
       bulbGlow.material,
       tubeGlow.material,
-      fanRodMat,
+      ...(fanRodMat ? [fanRodMat] : []),
+      ...(mergedFanRailMat ? [mergedFanRailMat] : []),
       fanRotorMat,
       ...(fanTasselMat ? [fanTasselMat] : []),
       enamel,
@@ -812,7 +847,7 @@ export const buildRoomShapes = (
       ...(mergedLampGlow ? [mergedLampGlow.material] : []),
       pullMat,
       ...(phoneCradleMat ? [phoneCradleMat] : []),
-      beadsRailMat,
+      ...(beadsRailMat ? [beadsRailMat] : []),
       beadsStrandMat,
       ...bakedOf.values(),
     ]);

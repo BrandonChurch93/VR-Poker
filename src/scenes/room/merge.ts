@@ -1,11 +1,14 @@
-// B901 (3b): Flag-gated room draw-call merge (OFF by default).
-// Merges two groups of room draws with zero visual change from the seat:
+// B901 (3b) + B1064: Flag-gated room draw-call merge.
+// Merges three groups of room draws with zero visual change from the seat:
 //   Group 1 (8 draws -> 1 draw, -7 draws, 11,334 tris on rough): static baked `worldMaterial("plain")`
 //     DoubleSide room props at room origin (room.radio, room.calendar, room.dartboard, room.neon-sign,
 //     room.door, room.crates, room.kegs, room.phone) into one mesh switched by vertex attribute `aRoomProp`.
 //   Group 2 (2 draws -> 1 draw, -1 draw, 1,672 tris on rough): self-lit MeshBasicMaterial lamp interior
 //     and bulb (room.lamp.inside + room.lamp.bulb) hanging on the same `swinging` parent, switched by `aLampPart`.
-// Total room draws when enabled: 20 -> 12 (-8 draws, -40%), same 39,154 triangles.
+//   Group 3 (2 draws -> 1 draw, -1 draw, 576 tris on rough): static live-lit `worldMaterial("plain")`
+//     DoubleSide ceiling-fan rod/cup (+ rough tassel) and doorway beads rail (room.fan + room.beads.rail)
+//     at room origin, preserving object-space `wAt` via `aObjPos` and switching by `aStaticPart`.
+// Total room draws when enabled: 20 -> 11 (-9 draws, -45%), same 39,154 triangles on rough.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { look } from "../../core/config";
@@ -752,4 +755,215 @@ uniform vec3 uFlagColour;`,
   };
   material.customProgramCacheKey = () => "world.room.lamp.mergedGlow.v1";
   return { material, uniforms };
+};
+
+const FAN_RAIL_LIGHTS_BEGIN = THREE.ShaderChunk.lights_fragment_begin
+  .replace("pointLight = pointLights[ i ];", "if ( vStaticPart > 1.5 ) {\n\t\tpointLight = pointLights[ i ];")
+  .replace(
+    "RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );\n\t}\n\t#pragma unroll_loop_end\n#endif\n#if ( NUM_SPOT_LIGHTS",
+    "RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );\n\t\t}\n\t}\n\t#pragma unroll_loop_end\n#endif\n#if ( NUM_SPOT_LIGHTS",
+  );
+
+/**
+ * Merges static `room.fan` (rod + cup + collar, plus rough tassel) at `fanOffset` with static
+ * `room.beads.rail` at `railOffset` into one room-origin BufferGeometry.
+ * Preserves each part's original object-space position in `aObjPos` so `worldMaterial` procedural
+ * grain/stain (`wAt`) matches the unmerged draws bit-for-bit.
+ * `aStaticPart`: -1 = fan rod, 0 = rough chain/stud, 1 = rough tassel, 2 = beads rail.
+ */
+export const mergeFanRailGeometry = (
+  fanRodGeo: THREE.BufferGeometry,
+  fanOffset: readonly [number, number, number],
+  beadsRailGeo: THREE.BufferGeometry,
+  railOffset: readonly [number, number, number],
+): THREE.BufferGeometry => {
+  const prep = (
+    src: THREE.BufferGeometry,
+    offset: readonly [number, number, number],
+    partSource: "tasselAttr" | number,
+  ): THREE.BufferGeometry => {
+    const g = src.index ? src.toNonIndexed() : src.clone();
+    if (!g.getAttribute("normal")) g.computeVertexNormals();
+    const posAttr = g.getAttribute("position") as THREE.BufferAttribute;
+    const count = posAttr.count;
+    if (!g.getAttribute("uv")) g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(count * 2), 2));
+    // Capture original object-space position before translating to room origin.
+    const objPos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      objPos[i * 3] = posAttr.getX(i);
+      objPos[i * 3 + 1] = posAttr.getY(i);
+      objPos[i * 3 + 2] = posAttr.getZ(i);
+    }
+    g.setAttribute("aObjPos", new THREE.Float32BufferAttribute(objPos, 3));
+    const partArr = new Float32Array(count);
+    if (partSource === "tasselAttr") {
+      const tasselAttr = g.getAttribute("aTasselPart") as THREE.BufferAttribute | undefined;
+      if (tasselAttr) {
+        for (let i = 0; i < count; i++) partArr[i] = tasselAttr.getX(i);
+      } else {
+        partArr.fill(-1);
+      }
+    } else {
+      partArr.fill(partSource);
+    }
+    g.setAttribute("aStaticPart", new THREE.Float32BufferAttribute(partArr, 1));
+    for (const key of Object.keys(g.attributes)) {
+      if (key !== "position" && key !== "normal" && key !== "uv" && key !== "aObjPos" && key !== "aStaticPart") {
+        g.deleteAttribute(key);
+      }
+    }
+    g.translate(offset[0], offset[1], offset[2]);
+    return g;
+  };
+  const a = prep(fanRodGeo, fanOffset, "tasselAttr");
+  const b = prep(beadsRailGeo, railOffset, 2);
+  const merged = mergeGeometries([a, b], false);
+  a.dispose();
+  b.dispose();
+  if (!merged) throw new Error("room merge: failed to merge fan rod + beads rail");
+  merged.computeBoundingBox();
+  merged.computeBoundingSphere();
+  return merged;
+};
+
+/**
+ * Single live-lit MeshPhysicalMaterial reproducing `fanRodMaterial` (aStaticPart <= 1) and
+ * `beadsRailMaterial` (aStaticPart == 2) bit-for-bit, keeping `world.light.neon` dropped on the
+ * fan rod and active on the beads rail.
+ */
+export const mergedFanRailMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
+  const material = worldMaterial("plain", tier, { space: "object", name: "room.stand-in.plain" });
+  material.side = THREE.DoubleSide;
+  material.color.set("#b08977");
+  material.metalness = 0.62;
+  const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
+  (u.wColourB.value as THREE.Color).set("#7a5c4e");
+  (u.wRough.value as THREE.Vector2).set(0.22, 0.34);
+  (u.wStain.value as THREE.Vector4).y = 0.04;
+
+  const railA = new THREE.Color("#8b5a6d");
+  const railB = new THREE.Color("#72485a");
+  const extra = {
+    uLampLevel: { value: 1.0 },
+    uRailColA: { value: new THREE.Vector3(railA.r, railA.g, railA.b) },
+    uRailColB: { value: new THREE.Vector3(railB.r, railB.g, railB.b) },
+  };
+  Object.assign(u, extra);
+
+  const baseCompile = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    baseCompile(shader, renderer);
+    Object.assign(shader.uniforms, extra);
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+attribute vec3 aObjPos;
+attribute float aStaticPart;
+varying float vStaticPart;`,
+      )
+      .replace(
+        "wAt = transformed;",
+        `wAt = aObjPos;
+  vStaticPart = aStaticPart;`,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+uniform float uLampLevel;
+uniform vec3 uRailColA;
+uniform vec3 uRailColB;
+varying float vStaticPart;`,
+      )
+      .replace(
+        "diffuseColor.rgb = mix(diffuseColor.rgb, wColourB, clamp(wTone, 0.0, 1.0));",
+        `vec3 mColourB = wColourB;
+    if (vStaticPart > 1.5) {
+      diffuseColor.rgb = uRailColA;
+      mColourB = uRailColB;
+    }
+    diffuseColor.rgb = mix(diffuseColor.rgb, mColourB, clamp(wTone, 0.0, 1.0));`,
+      )
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `  if (vStaticPart > -0.5 && vStaticPart < 1.5) {
+    float tId = floor(vStaticPart + 0.5);
+    if (tId < 0.5) {
+      diffuseColor.rgb = vec3(0.24, 0.16, 0.13);
+    } else {
+      diffuseColor.rgb = vec3(0.24, 0.115, 0.095);
+    }
+  }
+#include <roughnessmap_fragment>
+  if (vStaticPart > 1.5) {
+    roughnessFactor = 0.94;
+  } else if (vStaticPart > -0.5) {
+    roughnessFactor = floor(vStaticPart + 0.5) < 0.5 ? 0.34 : 0.50;
+  }`,
+      )
+      .replace(
+        "#include <metalnessmap_fragment>",
+        `#include <metalnessmap_fragment>
+  if (vStaticPart > 1.5) {
+    metalnessFactor = 0.0;
+  } else if (vStaticPart > -0.5) {
+    metalnessFactor = floor(vStaticPart + 0.5) < 0.5 ? 0.60 : 0.06;
+  }`,
+      )
+      .replace("#include <lights_fragment_begin>", FAN_RAIL_LIGHTS_BEGIN)
+      .replace(
+        "#include <lights_fragment_maps>",
+        `#include <lights_fragment_maps>
+  if (vStaticPart > 1.5) {
+    #if defined( RE_IndirectDiffuse )
+      iblIrradiance = vec3(0.0);
+    #endif
+    #if defined( RE_IndirectSpecular )
+      radiance = vec3(0.0);
+    #endif
+  }`,
+      )
+      .replace(
+        "#include <lights_fragment_end>\n#endif",
+        `#include <lights_fragment_end>
+#endif
+  if (flagged < 0.5) {
+    if (vStaticPart > 1.5) {
+      reflectedLight.directSpecular *= 0.0;
+      reflectedLight.directDiffuse *= mix(0.28, 1.0, uLampLevel);
+      reflectedLight.indirectDiffuse += vec3(0.22, 0.075, 0.135) * mix(0.35, 1.0, uLampLevel);
+    } else if (uLampLevel > 0.001) {
+      vec3 nV = normalize(normal);
+      if (!gl_FrontFacing) nV = -nV;
+      vec3 toEyeV = normalize(vViewPosition);
+      if (vStaticPart > -0.5) {
+        float tIdL = floor(vStaticPart + 0.5);
+        vec3 toLampV = normalize((viewMatrix * vec4(0.0, 1.58, 0.0, 1.0)).xyz + vViewPosition);
+        vec3 halfLamp = normalize(toLampV + toEyeV);
+        float wrap = 0.45 + 0.55 * max(dot(nV, toLampV), 0.0);
+        if (tIdL < 0.5) {
+          reflectedLight.indirectDiffuse += vec3(0.048, 0.032, 0.026) * wrap * uLampLevel;
+        } else {
+          float spec = pow(max(dot(nV, halfLamp), 0.0), 14.0) * 0.12;
+          reflectedLight.indirectDiffuse += vec3(0.088, 0.044, 0.036) * wrap * uLampLevel;
+          reflectedLight.directSpecular += vec3(0.45, 0.22, 0.18) * spec * uLampLevel;
+        }
+      } else {
+        vec3 toLampV = normalize((viewMatrix * vec4(0.0, 1.62, 0.0, 1.0)).xyz + vViewPosition);
+        vec3 toUpperV = normalize((viewMatrix * vec4(0.25, 2.30, -0.35, 1.0)).xyz + vViewPosition);
+        vec3 halfLamp = normalize(toLampV + toEyeV);
+        vec3 halfUpper = normalize(toUpperV + toEyeV);
+        float ndl = max(dot(nV, toLampV), 0.0);
+        float spec = pow(max(dot(nV, halfLamp), 0.0), 18.0) * 0.95 + pow(max(dot(nV, halfUpper), 0.0), 26.0) * 0.55;
+        float wrap = 0.38 + 0.62 * max(dot(nV, toLampV), 0.0);
+        reflectedLight.indirectDiffuse += vec3(0.11, 0.075, 0.062) * wrap * uLampLevel;
+        reflectedLight.directSpecular += vec3(1.15, 0.90, 0.76) * (spec + 0.16 * ndl) * uLampLevel;
+      }
+    }
+  }`,
+      );
+  };
+  material.customProgramCacheKey = () => (tier === "rough" ? "world.room.mergedFanRail.rough.v1" : "world.room.mergedFanRail.film.v1");
+  return material;
 };
