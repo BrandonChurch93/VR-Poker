@@ -15588,6 +15588,62 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:22 AM MT",
    "file": "out/work/sound/rest-cuts/A3.02.take1/A3.02.wav"
+  },
+  "a3dda296e49f8f61bbab642f43b95f510b6417a81faf1de38c10425585376840:small.en": {
+   "text": "Huh.",
+   "words": [
+    {
+     "w": "Huh.",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.377
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:22 AM MT",
+   "file": "audio/voice/source/A9.07.take1.wav"
+  },
+  "a3dda296e49f8f61bbab642f43b95f510b6417a81faf1de38c10425585376840:medium.en": {
+   "text": "Huh.",
+   "words": [
+    {
+     "w": "Huh.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.375
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:22 AM MT",
+   "file": "audio/voice/source/A9.07.take1.wav"
+  },
+  "fce8eb0937a769bcd3b9744727e8155a8f9a6c64c544116dbf6d48a16f8e870a:small.en": {
+   "text": "Huh.",
+   "words": [
+    {
+     "w": "Huh.",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.586
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:22 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.07.take1/A9.07.wav"
+  },
+  "fce8eb0937a769bcd3b9744727e8155a8f9a6c64c544116dbf6d48a16f8e870a:medium.en": {
+   "text": "Huh.",
+   "words": [
+    {
+     "w": "Huh.",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.341
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:22 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.07.take1/A9.07.wav"
   }
  },
  "rows": {
