@@ -39,6 +39,8 @@ import { startNight } from "../src/capture/worldtake";
 import { paceSeconds } from "../src/game/gaps";
 import type { ManState } from "../src/core/world";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
+import { forgetNoSteps, noSteps } from "../src/scenes/table/handsteps";
+import { drawnOnMove } from "../src/scenes/table/onmove";
 import * as sal from "../src/scenes/sal/built/played";
 import * as vince from "../src/scenes/vince/built/played";
 import * as donnie from "../src/scenes/donnie/built/played";
@@ -123,7 +125,10 @@ it("the pace against what is drawn", async () => {
   const moves: Move[] = [];
   let tickHz = 60;
   let stepHz = 15;
-  const nights: { seed: number; ticks: number; hands: number; over: boolean }[] = [];
+  // B585 (1): each loose thing is read where the table DRAWS it (drawnOnMove of src/scenes/table/onmove.ts), which is the
+  // world's place unless a seat's hand gave steps for the move. drawnOffWorld counts the thing-ticks drawn off the world's
+  // place; noSteps is the table's own count of moves with no giver or no answer, by seat and kind, for the night.
+  const nights: { seed: number; ticks: number; hands: number; over: boolean; drawnOffWorld: number; noSteps: Record<string, number> }[] = [];
   for (const seed of seeds) {
     const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
     const world = n.engine.world;
@@ -145,6 +150,8 @@ it("the pace against what is drawn", async () => {
     let stepNumber = -1;
     let afterDeal = false;
     let hands = 0;
+    let drawnOffWorld = 0;
+    forgetNoSteps();
     const LIMIT = Number(process.env.LIMIT ?? 400000);
     let t = 0;
     for (; t < LIMIT && !world.game.over; t++) {
@@ -185,7 +192,10 @@ it("the pace against what is drawn", async () => {
       // the loose things (B528): a move begins the tick a thing no hand of the player holds changes place by over 0.1 mm
       for (const th of world.things.list) {
         const b = was.get(th.id);
-        const p: [number, number, number] = [th.p[0], th.p[1], th.p[2]];
+        const drawn = th.heldBy === null ? drawnOnMove(world, th, world.tick) : null;
+        if (drawn) drawnOffWorld += 1;
+        const at = drawn ? drawn.p : th.p;
+        const p: [number, number, number] = [at[0], at[1], at[2]];
         if (b && th.heldBy === null) {
           const step = mm(b.p, p);
           const m = moving.get(th.id);
@@ -248,7 +258,7 @@ it("the pace against what is drawn", async () => {
         }
       }
     }
-    nights.push({ seed, ticks: t, hands, over: world.game.over });
+    nights.push({ seed, ticks: t, hands, over: world.game.over, drawnOffWorld, noSteps: Object.fromEntries([...noSteps.entries()].sort()) });
   }
   const k = tickHz / stepHz;
   for (const a of acts) {
