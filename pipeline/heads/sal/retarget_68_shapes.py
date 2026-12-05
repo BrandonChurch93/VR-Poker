@@ -2748,10 +2748,10 @@ def apply_pass19_laugh_smile_shapes(H):
 
         # 4. cheekSquintLeft / cheekSquintRight
         eye_centers = {
-            "Left": np.array([0.0360, 0.0031, 0.0000]),
-            "Right": np.array([-0.0360, 0.0031, 0.0000]),
+            "Left": np.array([0.0360, -0.0033, 0.0000]),
+            "Right": np.array([-0.0360, -0.0033, 0.0000]),
         }
-        eye_r_safe = 0.0214 + 0.0018  # eyeball radius + 1.8 mm clearance
+        eye_r_safe = 0.0214 + 0.0014  # eyeball radius + 1.4 mm clearance
 
         for k in ("cheekSquintLeft", "cheekSquintRight"):
             if k not in shapes_dict:
@@ -2765,28 +2765,64 @@ def apply_pass19_laugh_smile_shapes(H):
             # (a) Zero nose-tip forward push
             D *= (1.0 - w_nose[:, None])
 
-            # (b) Step 2b (#3): Hold lids open enough at laugh peak (1.0) so iris & catchlight stay visible
-            # Damp upper-eyelid downward closing (z > -0.003, dZ < 0) by 78%
+            # (b) Step 4(a): Laughing eyes narrowed from below like F1 —
+            # lower lid rides up over the lower third of the iris (~+7.0 mm dZ at w=1),
+            # upper lid comes down slightly (~-1.8 mm dZ), crow's-feet creases fan from
+            # the outer corner, while the iris and its catchlight stay clearly in view.
             w_ulid = (
                 is_skin.astype(np.float64)
-                * _sm(0.014, 0.022, ax) * (1.0 - _sm(0.052, 0.062, ax))
-                * (1.0 - _sm(-0.002, 0.010, y))
-                * _sm(-0.004, 0.004, z) * (1.0 - _sm(0.018, 0.028, z))
+                * _sm(0.015, 0.024, ax) * (1.0 - _sm(0.050, 0.060, ax))
+                * (1.0 - _sm(-0.006, 0.006, y))
+                * _sm(0.001, 0.004, z) * (1.0 - _sm(0.012, 0.022, z))
             )
-            D[:, 2] = np.where(D[:, 2] < 0.0, D[:, 2] * (1.0 - 0.78 * w_ulid), D[:, 2])
+            # Clear upward lift on upper lid & bring upper lid edge gently down (-0.8 mm)
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.85 * w_ulid), D[:, 2])
+            D[:, 2] -= 0.0008 * w_ulid
+            D[:, 1] -= 0.0004 * w_ulid
 
-            # Moderate lower-eyelid upward rise so lower lid kisses bottom of iris without slitting the eye
-            w_llid = (
+            # Lower lid rim (z=-0.020..-0.003): ride up on the cheek over the lower third of the iris
+            # (leaving upper 2/3 of iris, pupil, and catchlight clearly visible like F1)
+            w_llid_rim = (
                 is_skin.astype(np.float64)
-                * _sm(0.016, 0.024, ax)
-                * (1.0 - _sm(0.050, 0.060, ax))
-                * (1.0 - _sm(-0.002, 0.008, y))
-                * _sm(-0.022, -0.014, z)
-                * (1.0 - _sm(-0.006, -0.001, z))
+                * _sm(0.016, 0.025, ax)
+                * (1.0 - _sm(0.049, 0.059, ax))
+                * (1.0 - _sm(-0.006, 0.006, y))
+                * _sm(-0.022, -0.013, z)
+                * (1.0 - _sm(-0.005, 0.000, z))
             )
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.45 * w_llid), D[:, 2])
-            D[:, 2] += 0.0010 * w_llid
-            D[:, 1] -= 0.0008 * w_llid
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.25 * w_llid_rim), D[:, 2])
+            D[:, 2] += 0.0014 * w_llid_rim
+            # Keep lower lid riding slightly forward (-Y) over the eyeball surface
+            D[:, 1] -= 0.0010 * w_llid_rim
+
+            # Under-eye lower-lid roll (bag/squint cushion right below the rim, z=-0.024..-0.012)
+            w_llid_roll = (
+                is_skin.astype(np.float64)
+                * _sm(0.018, 0.028, ax) * (1.0 - _sm(0.052, 0.064, ax))
+                * (1.0 - _sm(-0.002, 0.012, y))
+                * _sm(-0.026, -0.019, z) * (1.0 - _sm(-0.012, -0.008, z))
+            )
+            D[:, 1] -= 0.0014 * w_llid_roll
+            D[:, 2] += 0.0010 * w_llid_roll
+
+            # Crow's-feet creases fanning from outer eye corner (ax=0.052, z=-0.002)
+            dx_cf = ax - 0.052
+            dz_cf = z - (-0.002)
+            r_cf = np.sqrt(dx_cf * dx_cf + dz_cf * dz_cf)
+            w_cf_env = (
+                is_skin.astype(np.float64)
+                * _sm(0.003, 0.010, dx_cf) * (1.0 - _sm(0.024, 0.036, r_cf))
+                * (1.0 - _sm(0.004, 0.022, y))
+            )
+            ang = np.arctan2(dz_cf, np.maximum(dx_cf, 1e-5))
+            # Three radiating crease valleys at -24 deg, 0 deg, +20 deg
+            cf_val = (
+                np.exp(-(((ang - (-0.42)) / 0.11) ** 2))
+                + np.exp(-(((ang - 0.00) / 0.11) ** 2))
+                + np.exp(-(((ang - 0.35) / 0.11) ** 2))
+            )
+            D[:, 1] += 0.0013 * w_cf_env * cf_val
+            D[:, 1] -= 0.0005 * w_cf_env * (1.0 - np.clip(cf_val, 0.0, 1.0))
 
             # (c) Step 2b (#1 & #6): Natural rounded apple-cheek bunching under the eye & wide cheek spread
             w_cheek = (
@@ -2806,7 +2842,7 @@ def apply_pass19_laugh_smile_shapes(H):
             P_def = V_ref + D
             rel = P_def - ec[None, :]
             dist = np.linalg.norm(rel, axis=1)
-            hit = is_skin & (dist < eye_r_safe) & (w_llid > 0.01) & (dist > 1e-6)
+            hit = is_skin & (dist < eye_r_safe) & ((w_llid_rim > 0.01) | (w_ulid > 0.01)) & (dist > 1e-6)
             if np.any(hit):
                 push = rel[hit] * ((eye_r_safe / dist[hit]) - 1.0)[:, None]
                 D[hit] += push
