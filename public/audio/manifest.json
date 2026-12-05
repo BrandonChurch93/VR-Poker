@@ -30918,6 +30918,89 @@
     ]
    }
   },
+  "G3.06": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G3.06",
+     "seconds": 4,
+     "loop": null,
+     "lufs": -19.1,
+     "peakDb": -3.2,
+     "index": 0,
+     "id": "G3.06",
+     "take": 1,
+     "source": "audio/voice/cuts/G3.06.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.88
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "Whoa!",
+      "start": 0.08,
+      "end": 0.322
+     },
+     {
+      "w": "Watch",
+      "start": 0.784,
+      "end": 0.965
+     },
+     {
+      "w": "the",
+      "start": 1.045,
+      "end": 1.126
+     },
+     {
+      "w": "face,",
+      "start": 1.246,
+      "end": 1.528
+     },
+     {
+      "w": "pal!",
+      "start": 1.648,
+      "end": 1.95
+     },
+     {
+      "w": "I",
+      "start": 2.372,
+      "end": 2.392
+     },
+     {
+      "w": "meet",
+      "start": 2.513,
+      "end": 2.693
+     },
+     {
+      "w": "people",
+      "start": 2.794,
+      "end": 3.055
+     },
+     {
+      "w": "with",
+      "start": 3.095,
+      "end": 3.216
+     },
+     {
+      "w": "this",
+      "start": 3.256,
+      "end": 3.397
+     },
+     {
+      "w": "face!",
+      "start": 3.457,
+      "end": 3.779
+     }
+    ]
+   }
+  },
   "G3.07": {
    "kind": "line",
    "pieces": [
@@ -109927,6 +110010,138 @@
       },
       "lufs": -21.2,
       "timing": "public/audio/mp3/voice/G3.05.json"
+     }
+    }
+   },
+   {
+    "id": "G3.06",
+    "piece": "G3.06",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/G3.06.wav",
+    "gainDb": 0,
+    "seconds": 4,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.88
+     },
+     "firstWordAfterSound": 0.05,
+     "movedBy": {
+      "start": {
+       "w": "face,",
+       "by": 0.134,
+       "timing": 1.38,
+       "tool": 1.246
+      },
+      "end": {
+       "w": "Whoa!",
+       "by": 0.098,
+       "timing": 0.42,
+       "tool": 0.322
+      }
+     },
+     "words": [
+      {
+       "w": "Whoa!",
+       "start": 0.08,
+       "end": 0.322
+      },
+      {
+       "w": "Watch",
+       "start": 0.784,
+       "end": 0.965
+      },
+      {
+       "w": "the",
+       "start": 1.045,
+       "end": 1.126
+      },
+      {
+       "w": "face,",
+       "start": 1.246,
+       "end": 1.528
+      },
+      {
+       "w": "pal!",
+       "start": 1.648,
+       "end": 1.95
+      },
+      {
+       "w": "I",
+       "start": 2.372,
+       "end": 2.392
+      },
+      {
+       "w": "meet",
+       "start": 2.513,
+       "end": 2.693
+      },
+      {
+       "w": "people",
+       "start": 2.794,
+       "end": 3.055
+      },
+      {
+       "w": "with",
+       "start": 3.095,
+       "end": 3.216
+      },
+      {
+       "w": "this",
+       "start": 3.256,
+       "end": 3.397
+      },
+      {
+       "w": "face!",
+       "start": 3.457,
+       "end": 3.779
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G3.06.ogg",
+      "bytes": 35353,
+      "sha256": "5e19a7327e0e26c6",
+      "seconds": 4,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.2 dB against -3.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/opus/voice/G3.06.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G3.06.mp3",
+      "bytes": 32468,
+      "sha256": "135d664bb6e04260",
+      "seconds": 4,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -19.2,
+      "timing": "public/audio/mp3/voice/G3.06.json"
      }
     }
    },

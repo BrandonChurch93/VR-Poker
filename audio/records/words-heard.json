@@ -70751,6 +70751,154 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:33 PM MT",
    "file": "out/work/sound/rest-cuts/B7.07.take1/B7.07.wav"
+  },
+  "ed1e397097075107a3a7e48cdaef15c6916ffb389000c6d609f602cadda9774f:small.en": {
+   "text": "Whoa! Watch the face, pal! I meet people with this face!",
+   "words": [
+    {
+     "w": "Whoa!",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.721
+    },
+    {
+     "w": "Watch",
+     "start": 0.76,
+     "end": 1,
+     "p": 0.826
+    },
+    {
+     "w": "the",
+     "start": 1,
+     "end": 1.22,
+     "p": 0.993
+    },
+    {
+     "w": "face,",
+     "start": 1.22,
+     "end": 1.56,
+     "p": 0.996
+    },
+    {
+     "w": "pal!",
+     "start": 1.84,
+     "end": 1.94,
+     "p": 0.8
+    },
+    {
+     "w": "I",
+     "start": 2.38,
+     "end": 2.48,
+     "p": 0.998
+    },
+    {
+     "w": "meet",
+     "start": 2.48,
+     "end": 2.7,
+     "p": 0.884
+    },
+    {
+     "w": "people",
+     "start": 2.7,
+     "end": 3.06,
+     "p": 0.998
+    },
+    {
+     "w": "with",
+     "start": 3.06,
+     "end": 3.26,
+     "p": 0.998
+    },
+    {
+     "w": "this",
+     "start": 3.26,
+     "end": 3.44,
+     "p": 0.98
+    },
+    {
+     "w": "face!",
+     "start": 3.44,
+     "end": 3.72,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:34 PM MT",
+   "file": "audio/voice/source/G3.06.take1.wav"
+  },
+  "101b837ecac55a57159af9f79d3d0cb30eaf5628cd434f3b2e4d73f6504a7a5d:small.en": {
+   "text": "Whoa! Watch the face, pal! I meet people with this face!",
+   "words": [
+    {
+     "w": "Whoa!",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.698
+    },
+    {
+     "w": "Watch",
+     "start": 0.7,
+     "end": 0.96,
+     "p": 0.879
+    },
+    {
+     "w": "the",
+     "start": 0.96,
+     "end": 1.18,
+     "p": 0.993
+    },
+    {
+     "w": "face,",
+     "start": 1.18,
+     "end": 1.5,
+     "p": 0.995
+    },
+    {
+     "w": "pal!",
+     "start": 1.78,
+     "end": 1.88,
+     "p": 0.837
+    },
+    {
+     "w": "I",
+     "start": 2.32,
+     "end": 2.42,
+     "p": 0.998
+    },
+    {
+     "w": "meet",
+     "start": 2.42,
+     "end": 2.64,
+     "p": 0.939
+    },
+    {
+     "w": "people",
+     "start": 2.64,
+     "end": 3.02,
+     "p": 0.998
+    },
+    {
+     "w": "with",
+     "start": 3.02,
+     "end": 3.2,
+     "p": 0.998
+    },
+    {
+     "w": "this",
+     "start": 3.2,
+     "end": 3.38,
+     "p": 0.986
+    },
+    {
+     "w": "face!",
+     "start": 3.38,
+     "end": 3.68,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:34 PM MT",
+   "file": "out/work/sound/rest-cuts/G3.06.take1/G3.06.wav"
   }
  },
  "rows": {
@@ -99536,6 +99684,64 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:33 PM MT"
+  },
+  "G3.06": {
+   "id": "G3.06",
+   "piece": "rest9",
+   "take": "G3.06.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Whoa! Watch the face, pal! I meet people with this face!",
+   "cut": {
+    "file": "audio/voice/source/G3.06.take1.wav",
+    "start": 0.06,
+    "end": 4.06
+   },
+   "sha256": "101b837ecac55a57",
+   "first": {
+    "model": "small.en",
+    "heard": "Whoa! Watch the face, pal! I meet people with this face!",
+    "pass": true,
+    "want": [
+     "whoa",
+     "watch",
+     "the",
+     "face",
+     "pal",
+     "i",
+     "meet",
+     "people",
+     "with",
+     "this",
+     "face"
+    ],
+    "got": [
+     "whoa",
+     "watch",
+     "the",
+     "face",
+     "pal",
+     "i",
+     "meet",
+     "people",
+     "with",
+     "this",
+     "face"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:34 PM MT"
   }
  }
 }
