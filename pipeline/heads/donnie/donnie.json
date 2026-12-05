@@ -1323,7 +1323,7 @@
  },
  "eye": {
   "pupilDeg": 11.8,
-  "irisDeg": 20.2,
+  "irisDeg": 21.2,
   "rimDeg": 2.3,
   "ringsDeg": {
    "film": [
@@ -1334,12 +1334,12 @@
     11.3,
     12.3,
     14.5,
-    17,
-    19.7,
+    17.5,
     20.7,
-    22.0,
+    21.7,
     23.0,
-    25.5,
+    24.0,
+    26.5,
     30,
     36,
     60,
@@ -1350,27 +1350,27 @@
     4.5,
     11.3,
     12.3,
-    19.7,
-    23.0,
-    25.5,
+    20.7,
+    24.0,
+    26.5,
     36,
     90,
     150
    ]
   },
   "radiusMm": 23.5,
-  "openingHeightTimes": 0.956,
+  "openingHeightTimes": 0.925,
   "fullWithinMm": 4,
   "fadeOverMm": 26,
   "note": "radiusMm: Donnie's eyeball (the template's, scaled, is eyeballRadiusMm; its cornea's place is kept). The opening's width follows radiusMm / eyeballRadiusMm; openingHeightTimes multiplies its height, openingUpMm carries it up the ball, cornersDown lowers its two corners, cornersBlunt carries the upper lid up beside each corner and cornersClose lays the lids on the ball there (see eyes in build_head.py). Angles are measured at the ball's middle from straight ahead: the pupil ends at pupilDeg, the iris at irisDeg, its dark rim rimDeg further. cornea.domeMm is the raised dome over the iris, cosine squared out to overDeg, as on Sal's head (agent/blender-look, HANDOVER.md, letter I2; 2 mm there); the lids are kept off it as off the ball, and lidLayers keeps a lid's inner rim and outer skin apart where it lies over the dome. roughness, coat, coatRoughness: Sal's numbers (0.05, coat 1.0, coat roughness 0.075), a wet eye with nothing painted on it; its highlight is the lamp's (B404). cornersOut turns what lies toward a corner about the ball's upright line, by that many millimetres on the ball (minus: toward the pupil). whiteShade: the white runs to this colour between fromDeg and toDeg from straight ahead. lidThick and forms: see eye_forms; paintLines: lines of colour on the skin along the same lines; lashLine: the dark edge of the upper lid, faded toward the corners.",
-  "openingUpMm": 0.5,
+  "openingUpMm": 0.25,
   "frontFadeMm": 14,
   "roughness": 0.05,
   "coat": 1.0,
   "coatRoughness": 0.075,
   "cornea": {
    "domeMm": 1.6,
-   "overDeg": 24.6
+   "overDeg": 25.6
   },
   "lidThick": {
    "outMm": 1.2,
@@ -1416,7 +1416,7 @@
       -0.8
      ]
     ],
-    "widthMm": 1.2,
+    "widthMm": 0.9,
     "outMm": -2.6,
     "fadeEndsMm": 5,
     "withinMm": 12
@@ -1520,21 +1520,31 @@
   ],
   "lashLine": {
    "colour": [
-    62,
-    40,
-    36
+    128,
+    80,
+    68
    ],
    "withinMm": 3.0,
-   "fullWithinMm": 1.9,
+   "fullWithinMm": 2.2,
    "aboveMm": -0.5,
    "overMm": 1.5,
-   "strength": 0.9,
-   "note": "the dark line of the upper lid's edge (F3): skin of the lid's rim that lies within withinMm of the ball and above aboveMm on the eye line takes this colour",
+   "strength": 1.0,
+   "note": "the edge of the upper lid (F3): skin of the lid's rim that lies within withinMm of the ball (in full within fullWithinMm) and above aboveMm on the eye line takes this colour; band is the brown of the rim's skin over that edge, laid first, by the same rule; both fade toward the corners from fadeFromMm over fadeOverMm",
    "fadeFromMm": 12.0,
-   "fadeOverMm": 7.0
+   "fadeOverMm": 7.0,
+   "band": {
+    "colour": [
+     150,
+     92,
+     76
+    ],
+    "fullWithinMm": 3.6,
+    "withinMm": 4.8,
+    "strength": 1.0
+   }
   },
   "whiteShade": {
-   "fromDeg": 24.6,
+   "fromDeg": 25.6,
    "toDeg": 58,
    "colour": [
     172,
@@ -1561,35 +1571,35 @@
     "line": [
      [
       -22,
-      -0.3
+      1.2
      ],
      [
       -15,
-      7.5
+      9.0
      ],
      [
       -7.5,
-      11.1
+      12.6
      ],
      [
       0,
-      11.6
+      13.1
      ],
      [
       7.5,
-      11.3
+      12.8
      ],
      [
       14,
-      8.8
+      10.3
      ],
      [
       20,
-      3.9
+      5.4
      ],
      [
       24.5,
-      -0.8
+      0.7
      ]
     ],
     "widthMm": 0.8,
@@ -1599,7 +1609,8 @@
      150,
      96,
      82
-    ]
+    ],
+    "note": "laid 1.5 mm over the fold's own line: the fold's dark in a picture is the wall over the groove, which faces down, and the lid's skin under it is as light as the rest of the lid (F3)"
    },
    {
     "what": "the crease under the bag",

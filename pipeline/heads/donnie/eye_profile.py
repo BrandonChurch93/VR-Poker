@@ -16,8 +16,8 @@ two levels it runs between (a row with a fraction: straight line between the two
   bagRow        the darkest row of the crease under the bag (looked for 12 to 34 rows under the lower lid)
 
 and from them opening = lowerLid - lidLine, lidBand = lidLine - bandTop, creaseToLid = lidLine - creaseRow,
-bag = bagRow - lowerLid. The iris's width is the run of pixels on its widest row darker than half way between the
-iris and the white. All in the pair's own pixels (2 a millimetre); nothing here says which half is nearer the other.
+bag = bagRow - lowerLid. The iris's width is the longest run, reached on three rows of the open eye, of pixels
+darker than half way between that row's white and its darkest (so a lighter outer ring counts as iris). All in the pair's own pixels (2 a millimetre); nothing here says which half is nearer the other.
 """
 import argparse
 import json
@@ -47,11 +47,19 @@ def read_eye(L3, x_guess):
     cx = int(round(cols.mean())) + x_guess - 40
     rows = dark.sum(axis=1)
     widest = int(np.argmax(np.convolve(rows, np.ones(3) / 3, mode="same"))) + 232
-    line = L[widest - 1:widest + 2, cx - 40:cx + 40].mean(axis=0)
-    lvl = 0.5 * (line[36:44].mean() + np.percentile(line, 90))
-    run = np.where(line < lvl)[0]
-    run = run[(run >= cross_left(line, 40, lvl)) & (run <= cross_right(line, 40, lvl))]
-    out = dict(irisMiddleColumn=cx, irisWidestRow=widest, irisWidthPx=int(len(run)), columns={})
+    # the iris's width: on each row of the open eye (7 rows under the lid's place to 4 over the lower lid's), the run
+    # of pixels through the middle column darker than half way between that row's white and its darkest; the width
+    # is the longest run that three rows reach, and the widest row is the middle one of the rows that reach it. (Read
+    # on one row picked by its count of dark pixels, an iris with a lighter outer ring came out narrow and low.)
+    runs = {}
+    for r in range(242, 263):
+        line = L[r, cx - 40:cx + 40]
+        lvl = 0.5 * (line.min() + np.percentile(line, 90))
+        runs[r] = cross_right(line, 40, lvl) - cross_left(line, 40, lvl) + 1
+    width = sorted(runs.values())[-3]
+    at = [r for r in runs if runs[r] >= width]
+    widest = at[len(at) // 2]
+    out = dict(irisMiddleColumn=cx, irisWidestRow=widest, irisWidthPx=int(width), columns={})
     for off in OFFSETS:
         p = L[:, cx + off - 2:cx + off + 3].mean(axis=1)
         c = {}

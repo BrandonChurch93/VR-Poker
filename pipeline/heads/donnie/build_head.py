@@ -949,9 +949,11 @@ def skin_colours(core):
     if ll:
         for c in core["eyeC"]:
             h = np.linalg.norm(P[sk] - c, axis=1) - R_EYE
-            w = (1 - smooth01((h - ll["fullWithinMm"]) / (ll["withinMm"] - ll["fullWithinMm"]))) * smooth01((P[sk, 2] - ll["aboveMm"]) / ll["overMm"]) * (P[sk, 1] < c[1]) * ll["strength"] * \
+            where = smooth01((P[sk, 2] - ll["aboveMm"]) / ll["overMm"]) * (P[sk, 1] < c[1]) * \
                 (1 - smooth01((np.abs(P[sk, 0] - c[0]) - ll.get("fadeFromMm", 99.0)) / ll.get("fadeOverMm", 1.0)))
-            C[sk] = C[sk] * (1 - w[:, None]) + np.array(srgb(ll["colour"]))[None] * w[:, None]
+            for zone in ([ll["band"]] if ll.get("band") else []) + [ll]:       # the band over the edge first, the edge on it
+                w = (1 - smooth01((h - zone["fullWithinMm"]) / (zone["withinMm"] - zone["fullWithinMm"]))) * where * zone["strength"]
+                C[sk] = C[sk] * (1 - w[:, None]) + np.array(srgb(zone["colour"]))[None] * w[:, None]
     for pl in D["eye"].get("paintLines", []):       # a line on the front view from each eye's middle, as eye.forms
         L = np.array(pl["line"], float)
         for c, sgn in zip(core["eyeC"], (1.0, -1.0) if core["eyeC"][0][0] > 0 else (-1.0, 1.0)):
