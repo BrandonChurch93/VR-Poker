@@ -62,11 +62,11 @@ describe("the lettering", () => {
     const card = captionCard({ rows: ["Ante up."], face: null, speaker: "Sal", capPx: 35 });
     expect([card.pixels.width, card.pixels.height]).toMatchInlineSnapshot(`
       [
-        378,
-        180,
+        420,
+        201,
       ]
     `);
-    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"d8f6a4a2adcaea6a105379c21591017e9f297250d08c9a4137cc2092b2e32328"`);
+    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"d2ac28113ef06a64ac21cf28d9340b9ba3e1e5a52f9051fc73d0ceda6c1e76ae"`);
   });
   it("reads no wall clock, no unseeded random number and no font in its source", () => {
     for (const file of ["src/ui/lettering/glyphs.ts", "src/ui/lettering/lettering.ts", "src/ui/cards.ts", "src/ui/portraits.ts", "src/ui/watch3d.ts", "src/ui/placer.ts", "src/ui/system.ts", "src/ui/words3d.ts"]) {
@@ -160,9 +160,8 @@ describe("the lettering", () => {
       expect(spot.x1).toBeLessThan(1);
       expect(spot.y1).toBeGreaterThan(spot.y0);
     }
-    // Side by side, "Set my seat again" on the left, with room between them.
-    expect(card.spots.leave.x0).toBeGreaterThan(card.spots.setSeat.x1);
-    expect(card.spots.leave.y0).toBe(card.spots.setSeat.y0);
+    // Stacked cleanly with a gap: "Leave the table" set apart below "Set my seat again" (B351 B4), each on one line.
+    expect(card.spots.leave.y0).toBeGreaterThan(card.spots.setSeat.y1);
     // A hold shows: the held item's picture differs from the card at rest.
     expect(sha(helpCard({ capPx: 30, hold: { item: "leave", share: 0.5 } }).pixels.data)).not.toBe(sha(card.pixels.data));
   });
