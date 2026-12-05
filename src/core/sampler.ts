@@ -30,9 +30,18 @@ export interface FrameOptions {
   lens?: { radiusM: number; focusM: number };
   /** Two numbers from 0 up to 1 that turn this frame's lens and shutter pattern, so a pattern never repeats frame to frame. */
   rotate?: [number, number, number];
+  /** Optional hardware MSAA sample count for single-pass rough-tier stills (B609). 0 or 1 disables MSAA. */
+  msaaSamples?: number;
   /** Called before each sample is drawn: put what blurs at its place in the shutter. */
   beforeSample?: (s: SampleInfo) => void;
 }
+
+/** Hardware MSAA sample count for the sample target (B609): 0 when configured <= 1, clamped to maxSamples otherwise. */
+export const roughMsaaSamples = (configured: number, maxSamples: number): number => {
+  const n = Math.floor(configured);
+  if (n <= 1) return 0;
+  return Math.max(0, Math.min(n, Math.max(0, Math.floor(maxSamples))));
+};
 
 const radicalInverse = (i: number, base: number) => {
   let f = 1;
@@ -99,6 +108,8 @@ void main() {
 
 export class Sampler {
   private sample: THREE.WebGLRenderTarget;
+  private msaaSample: THREE.WebGLRenderTarget | null = null;
+  private msaaCount = 0;
   private sum: THREE.WebGLRenderTarget;
   private quad: THREE.Mesh;
   private quadScene = new THREE.Scene();
@@ -154,11 +165,33 @@ export class Sampler {
     this.sum.setSize(width, height);
   }
 
+  private sampleTarget(requestedMsaa: number): THREE.WebGLRenderTarget {
+    const msaa = roughMsaaSamples(requestedMsaa, this.renderer.capabilities.maxSamples);
+    if (msaa <= 0) return this.sample;
+    if (!this.msaaSample || this.msaaCount !== msaa) {
+      this.msaaSample?.dispose();
+      this.msaaSample = new THREE.WebGLRenderTarget(Math.max(1, this.width), Math.max(1, this.height), {
+        minFilter: THREE.NearestFilter,
+        magFilter: THREE.NearestFilter,
+        generateMipmaps: false,
+        colorSpace: THREE.LinearSRGBColorSpace,
+        type: THREE.HalfFloatType,
+        depthBuffer: true,
+        samples: msaa,
+      });
+      this.msaaCount = msaa;
+    } else if (this.msaaSample.width !== this.width || this.msaaSample.height !== this.height) {
+      this.msaaSample.setSize(this.width, this.height);
+    }
+    return this.msaaSample;
+  }
+
   /** Draws one frame to the canvas. Leaves the camera as it found it. */
   render(o: FrameOptions) {
     const { renderer } = this;
     const { camera, scene } = o;
     const n = Math.max(1, Math.floor(o.samples));
+    const sampleTarget = this.sampleTarget(o.msaaSamples ?? 0);
     const [turnLensA, turnLensB, turnShutter] = o.rotate ?? [0, 0, 0];
     const keepAutoClear = renderer.autoClear;
     const keepTone = renderer.toneMapping;
@@ -204,11 +237,12 @@ export class Sampler {
 
       o.beforeSample?.({ index: i, count: n, shutter });
 
-      renderer.setRenderTarget(this.sample);
+      renderer.setRenderTarget(sampleTarget);
       renderer.autoClear = true;
       renderer.render(scene, camera);
 
       this.quad.material = this.sumMaterial;
+      this.sumMaterial.uniforms.tSample.value = sampleTarget.texture;
       this.sumMaterial.uniforms.weight.value = 1 / n;
       renderer.setRenderTarget(this.sum);
       renderer.autoClear = false;
@@ -236,6 +270,8 @@ export class Sampler {
 
   dispose() {
     this.sample.dispose();
+    this.msaaSample?.dispose();
+    this.msaaSample = null;
     this.sum.dispose();
     this.sumMaterial.dispose();
     this.gradeMaterial.dispose();

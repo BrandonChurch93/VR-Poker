@@ -269,7 +269,21 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     group.add(helpTab);
   }
   const handSheet = sheet("ui.handName", false);
-  // Built parts (B441): no stand-in flags on captions, watch-help, or handName.
+  // B555 (4)(a): Refusal plate is the exact same kind of plate as captions (ground, letters, brass rim, 6 mm body, room-lit).
+  const refusalSheet = sheet("ui.refusal", true, true, 0.42, false);
+  const refusalBody = roughBatch
+    ? null
+    : new THREE.Mesh(captionBodyGeom!, captionBodyMat!);
+  if (refusalBody) {
+    refusalBody.name = "ui.refusal.body";
+    refusalBody.visible = false;
+    refusalBody.frustumCulled = false;
+    refusalBody.castShadow = false;
+    refusalBody.receiveShadow = false;
+    refusalBody.renderOrder = 999;
+    group.add(refusalBody);
+  }
+  // Built parts (B441): no stand-in flags on captions, watch-help, refusal, or handName.
 
   const roughUnlit = roughBatch ? new RoughUnlitWordsBatch() : null;
   const roughLit = roughBatch ? new RoughLitWordsBatch() : null;
@@ -489,88 +503,77 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       });
     }
 
-    // The name of the hand (or the 3 s refusal line, B397 d): directly under the fan as the eyes see it,
-    // fixed to it, turned square and level to the eyes, and a little nearer than the cards so the fan never hides it.
-    // Never overlaps an active caption plate or the serve's landing zone (x in [-0.51, 0.51], z in [-0.101, 0.29]).
+    // B555 (4): Refusal plate uses the caption's own plate (ground, letters, brass rim, 6 mm body, room tint)
+    // and hangs at `u.refusalPlace` (focus depth, >= 24 px above bottom, clear of faces, hands, held cards, captions).
     handSheet.visible = false;
+    refusalSheet.visible = false;
+    if (refusalBody) refusalBody.visible = false;
     const refusalText = (u as { refusalLine?: string | null }).refusalLine ?? null;
-    const plateText = refusalText ?? u.handName;
-    const fan = plateText ? playerCardsBox(world) : null;
-    // When a refusal fires with no cards in hand yet (e.g. during ante), use the default player-fan seat spot.
-    const anchorBox =
-      fan ??
-      (refusalText
-        ? {
-            min: [-0.08, c.seat.tableHeightM + 0.14, 0.44] as Vec3,
-            max: [0.08, c.seat.tableHeightM + 0.22, 0.50] as Vec3,
-          }
-        : null);
-    if (plateText && anchorBox) {
-      const handKey = `hand|${plateText}`;
-      const { texture, card } = cardOf(handKey, () => handNameCard(plateText, capPx));
-      mid.set(
-        (anchorBox.min[0] + anchorBox.max[0]) / 2,
-        (anchorBox.min[1] + anchorBox.max[1]) / 2,
-        (anchorBox.min[2] + anchorBox.max[2]) / 2,
-      );
-      sight.set(mid.x - eye[0], mid.y - eye[1], mid.z - eye[2]);
-      const away = Math.max(sight.length(), 1e-6);
-      sight.divideScalar(away);
-      // Down as the eyes see it: the camera's own down, with the part along the line of sight taken out.
-      const camUp = turnByQ([0, 1, 0], world.hands.head.q);
-      down.set(-camUp[0], -camUp[1], -camUp[2]);
-      down.addScaledVector(sight, -down.dot(sight));
-      if (down.lengthSq() < 1e-8) down.set(0, 0, 1);
-      down.normalize();
-      // How far the fan's box reaches down the view and toward the eyes, from its middle.
-      const half = [
-        (anchorBox.max[0] - anchorBox.min[0]) / 2,
-        (anchorBox.max[1] - anchorBox.min[1]) / 2,
-        (anchorBox.max[2] - anchorBox.min[2]) / 2,
-      ];
-      const reachDown = Math.abs(down.x) * half[0] + Math.abs(down.y) * half[1] + Math.abs(down.z) * half[2];
-      const reachNear = Math.abs(sight.x) * half[0] + Math.abs(sight.y) * half[1] + Math.abs(sight.z) * half[2];
-      const near = Math.max(away - reachNear, away / 2);
-      // Brought nearer along the line of sight, a place keeps its spot in the view when its offset shrinks
-      // in step. The card's size is set for how far it then hangs from the eyes, which its own drop changes a little.
-      let capM = capMetresFor(card.widthCaps, card.heightCaps, near, c.captions.textHeightDegrees);
-      let heightM = card.heightCaps * capM;
-      let drop = ((reachDown + heightM / 2) * near) / away + heightM / 2;
-      for (let i = 0; i < 3; i++) {
+    const refusalPlace = (u as { refusalPlace?: { p: Vec3; q: readonly [number, number, number, number]; widthM: number; heightM: number } | null }).refusalPlace ?? null;
+    if (refusalText && refusalPlace) {
+      const refusalKey = `refusal|${refusalText}`;
+      const { texture, card } = cardOf(refusalKey, () => handNameCard(refusalText, capPx));
+      show(refusalSheet, texture, card);
+      refusalSheet.position.fromArray(refusalPlace.p);
+      refusalSheet.quaternion.fromArray(refusalPlace.q);
+      refusalSheet.scale.set(refusalPlace.widthM, refusalPlace.heightM, 1);
+      const normal = turnByQ([0, 0, 1], refusalPlace.q);
+      if (refusalBody) {
+        const backOff = CAPTION_THICKNESS_M * 0.5 + 0.0004;
+        refusalBody.position.set(
+          refusalPlace.p[0] - normal[0] * backOff,
+          refusalPlace.p[1] - normal[1] * backOff,
+          refusalPlace.p[2] - normal[2] * backOff,
+        );
+        refusalBody.quaternion.fromArray(refusalPlace.q);
+        refusalBody.scale.set(refusalPlace.widthM, refusalPlace.heightM, CAPTION_THICKNESS_M);
+        refusalBody.visible = true;
+      }
+      if (roughUnlit) {
+        refusalSheet.updateMatrix();
+        roughUnlit.addCaptionSides(refusalSheet.matrix, CAPTION_THICKNESS_M, refusalPlace.p, refusalPlace.q, lampOn);
+        const tint = captionRoomTint(refusalPlace.p, normal, lampOn);
+        roughUnlit.addQuad(3, refusalKey, card.pixels, refusalSheet.matrix, tint);
+      }
+    } else if (u.handName) {
+      const fan = playerCardsBox(world);
+      if (fan) {
+        const handKey = `hand|${u.handName}`;
+        const { texture, card } = cardOf(handKey, () => handNameCard(u.handName!, capPx));
+        mid.set((fan.min[0] + fan.max[0]) / 2, (fan.min[1] + fan.max[1]) / 2, (fan.min[2] + fan.max[2]) / 2);
+        sight.set(mid.x - eye[0], mid.y - eye[1], mid.z - eye[2]);
+        const away = Math.max(sight.length(), 1e-6);
+        sight.divideScalar(away);
+        const camUp = turnByQ([0, 1, 0], world.hands.head.q);
+        down.set(-camUp[0], -camUp[1], -camUp[2]);
+        down.addScaledVector(sight, -down.dot(sight));
+        if (down.lengthSq() < 1e-8) down.set(0, 0, 1);
+        down.normalize();
+        const half = [(fan.max[0] - fan.min[0]) / 2, (fan.max[1] - fan.min[1]) / 2, (fan.max[2] - fan.min[2]) / 2];
+        const reachDown = Math.abs(down.x) * half[0] + Math.abs(down.y) * half[1] + Math.abs(down.z) * half[2];
+        const reachNear = Math.abs(sight.x) * half[0] + Math.abs(sight.y) * half[1] + Math.abs(sight.z) * half[2];
+        const near = Math.max(away - reachNear, away / 2);
+        let capM = capMetresFor(card.widthCaps, card.heightCaps, near, c.captions.textHeightDegrees);
+        let heightM = card.heightCaps * capM;
+        let drop = ((reachDown + heightM / 2) * near) / away + heightM / 2;
+        for (let i = 0; i < 3; i++) {
+          capM = capMetresFor(card.widthCaps, card.heightCaps, Math.hypot(near, drop), c.captions.textHeightDegrees);
+          heightM = card.heightCaps * capM;
+          drop = ((reachDown + heightM / 2) * near) / away + heightM / 2;
+        }
         capM = capMetresFor(card.widthCaps, card.heightCaps, Math.hypot(near, drop), c.captions.textHeightDegrees);
         heightM = card.heightCaps * capM;
-        drop = ((reachDown + heightM / 2) * near) / away + heightM / 2;
-      }
-      capM = capMetresFor(card.widthCaps, card.heightCaps, Math.hypot(near, drop), c.captions.textHeightDegrees);
-      heightM = card.heightCaps * capM;
-      const widthM = card.widthCaps * capM;
-      mid.set(eye[0], eye[1], eye[2]).addScaledVector(sight, near).addScaledVector(down, drop);
-      if (refusalText) {
-        // Keep the refusal plate clear of the serve's landing zone (z <= 0.29) and every active caption plate.
-        const minZClear = 0.29 + heightM * 0.5 + 0.02;
-        if (mid.z < minZClear) mid.z = minZClear;
-        for (let stepTry = 0; stepTry < 6; stepTry++) {
-          const overlapsCap = u.captions.some((cap) => {
-            if (!cap.place) return false;
-            return (
-              Math.abs(mid.x - cap.place.p[0]) < (widthM + cap.place.widthM) * 0.5 + 0.015 &&
-              Math.abs(mid.y - cap.place.p[1]) < (heightM + cap.place.heightM) * 0.5 + 0.015 &&
-              Math.abs(mid.z - cap.place.p[2]) < 0.08
-            );
-          });
-          if (!overlapsCap) break;
-          mid.y -= heightM * 0.6;
-          mid.z = Math.max(mid.z, minZClear);
+        const widthM = card.widthCaps * capM;
+        mid.set(eye[0], eye[1], eye[2]).addScaledVector(sight, near).addScaledVector(down, drop);
+        const at: Vec3 = [mid.x, mid.y, mid.z];
+        show(handSheet, texture, card);
+        handSheet.position.copy(mid);
+        handSheet.quaternion.fromArray(turnedTo(eye, at, camUp));
+        handSheet.scale.set(widthM, heightM, 1);
+        if (roughUnlit) {
+          handSheet.updateMatrix();
+          roughUnlit.addQuad(3, handKey, card.pixels, handSheet.matrix);
         }
-      }
-      const at: Vec3 = [mid.x, mid.y, mid.z];
-      show(handSheet, texture, card);
-      handSheet.position.copy(mid);
-      handSheet.quaternion.fromArray(turnedTo(eye, at, camUp));
-      handSheet.scale.set(widthM, heightM, 1);
-      if (roughUnlit) {
-        handSheet.updateMatrix();
-        roughUnlit.addQuad(3, handKey, card.pixels, handSheet.matrix);
       }
     }
     if (roughUnlit) roughUnlit.end();

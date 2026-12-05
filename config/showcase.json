@@ -1278,8 +1278,8 @@
   },
   "tiers": {
     "rough": {
-      "samples": 1,
-      "what": "one sample, with the smaller set of assets: the same scene, materials and code as the film tier; the tier that runs live in a headset and in tests"
+      "samples": 4,
+      "what": "4x hardware MSAA (switch back: 1) in one pass, with the smaller set of assets: the same scene, materials and code as the film tier; the tier that runs live in a headset and in tests"
     },
     "preview": {
       "samples": 4,
