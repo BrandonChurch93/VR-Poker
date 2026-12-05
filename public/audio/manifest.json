@@ -4589,6 +4589,49 @@
     ]
    }
   },
+  "A5.21": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A5.21",
+     "seconds": 1.44,
+     "loop": null,
+     "lufs": -17.6,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "A5.21",
+     "take": 1,
+     "source": "audio/voice/cuts/A5.21.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.32
+    },
+    "firstWordAfterSound": 0.213,
+    "words": [
+     {
+      "w": "Dealer",
+      "start": 0.243,
+      "end": 0.568
+     },
+     {
+      "w": "takes",
+      "start": 0.629,
+      "end": 0.872
+     },
+     {
+      "w": "two.",
+      "start": 0.974,
+      "end": 1.176
+     }
+    ]
+   }
+  },
   "A5.22": {
    "kind": "line",
    "pieces": [
@@ -11525,6 +11568,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Gimme\" starts at 0.241 s, the file sounds from 0.03 s, 0.211 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A5.21",
+   "id": "A5.21",
+   "piece": "A5.21",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Dealer\" starts at 0.243 s, the file sounds from 0.03 s, 0.213 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -33947,6 +33999,101 @@
       "timing": "public/audio/mp3/voice/A5.20.json"
      }
     }
+   },
+   {
+    "id": "A5.21",
+    "piece": "A5.21",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A5.21.wav",
+    "gainDb": 0,
+    "seconds": 1.44,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.32
+     },
+     "firstWordAfterSound": 0.213,
+     "movedBy": {
+      "start": {
+       "w": "two.",
+       "by": 0.126,
+       "timing": 1.1,
+       "tool": 0.974
+      },
+      "end": {
+       "w": "two.",
+       "by": 0.084,
+       "timing": 1.26,
+       "tool": 1.176
+      }
+     },
+     "words": [
+      {
+       "w": "Dealer",
+       "start": 0.243,
+       "end": 0.568
+      },
+      {
+       "w": "takes",
+       "start": 0.629,
+       "end": 0.872
+      },
+      {
+       "w": "two.",
+       "start": 0.974,
+       "end": 1.176
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A5.21.ogg",
+      "bytes": 14403,
+      "sha256": "77f682dce5c01113",
+      "seconds": 1.44,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 69120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.440 s on disk against 1.440 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.6,
+      "timing": "public/audio/opus/voice/A5.21.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A5.21.mp3",
+      "bytes": 11924,
+      "sha256": "edd3c826861f7422",
+      "seconds": 1.44,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 69120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.440 s on disk against 1.440 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -17.9,
+      "timing": "public/audio/mp3/voice/A5.21.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Dealer\" starts at 0.243 s, the file sounds from 0.03 s, 0.213 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A5.22",
