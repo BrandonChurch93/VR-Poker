@@ -271,3 +271,17 @@ New, a meeting point of the table and the hands, mended by nobody yet. The lead 
 ### Not done, and waiting on a name
 
 - `src/hands/built.ts` (the join's own file) calls `poseClayHand(rig, side, wrist, pinch, curl)`. On `agent/blender-hands` `b78ccbd8` the function takes a sixth argument `around` (and a seventh, `forearm`); on the hands' `d8744bc0`, which this branch holds, it does not. By the lead's word (4:33 PM MT) `b78ccbd8` is merged and the call mended after the whole `npm test` on `693dee37` has given its line.
+
+## Third round, from 4:45 PM MT: the whole run on `693dee37`, then the hands' and the table's newer commits
+
+Every number here is MEASURED by the join on its own machine unless it says STATED. Times are MT, Dec 4, 2026.
+
+### Order of work (the lead's mail of 4:33 PM MT, item 1)
+
+- The film tier's per-unit count (`units.mjs --tier film`, 480x270, each drawing three times) was stopped after 26 minutes with nothing written: it stood in the way of the whole run. `units.mjs` now takes `--times 1` (each drawing once; the counts do not change) and the film count is drawn again after the whole run.
+- 5:05 PM MT: the whole `npm test` started on the tree of `693dee37` (the main work tree, clean, nothing else drawing on the machine). Its line is written below when it ends.
+- While it runs, in a second work tree (`/tmp/wt/main`) and not pushed until the run has given its line, so the two are not mixed in one measure:
+  - the merge of `agent/blender-hands` `b78ccbd8` (passes 25 and 26). MEASURED in that commit: `poseClayHand(rig, side, wrist, pinch, curl, around = 0, forearm?: Pose)` (`src/hands/clay-pose.ts` line 185). One conflict, `tests/table.hands.test.ts`: a comment over the same expectation on both sides; the two comments were made one, no line of code differs from either side.
+  - the mend of the join's own call in `src/hands/built.ts`: the built hands are now posed with `around` read from `world.hands.more[side].around`, as the hands' own drawing of the bones reads it (`src/hands/draw.ts` line 180 on `b78ccbd8`). The reading is one function, `builtHandPose`; `tests/join.hands.test.ts` (3 unit tests, no browser) reads it. `forearm` is not passed: on `b78ccbd8` nothing in `world.hands` or `world.hands.more` carries it (MEASURED, `rg forearm src/hands` finds it in `clay-pose.ts` only); the hands' commit message STATES that only its proof views give it.
+  - the merge of `agent/blender-table` `4bd04e4a`, which holds `a65c38fc` (pass 20: the rail's leather and the grey tape, both table files rebuilt; and the stand-in flags for the eleven bought things in `src/scenes/table/draw.ts`). No conflict. Its builder named both commits for the join at 4:38 PM MT and STATES the table's and the hands' files on its tree: 30 of 30 files, 256 tests, 98.75 s.
+  - `npx tsc --noEmit` after each of the three: exit 0.
