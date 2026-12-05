@@ -366,10 +366,34 @@ const drawnGlassOf = async (): Promise<DrawnGlass> => {
     points: at.count,
     bounds: `x ${mm(bb.min.x)} to ${mm(bb.max.x)}, y ${mm(bb.min.y)} to ${mm(bb.max.y)}, z ${mm(bb.min.z)} to ${mm(bb.max.z)} mm`,
     floor,
-    outer: all.map((r) => [r.y, r.most]),
-    inner: all.filter((r) => r.y > floor + 0.0005).map((r) => [r.y, r.least]),
+    outer: wallOf(all.map((r) => [r.y, r.most]), 1),
+    inner: wallOf(all.filter((r) => r.y > floor + 0.0005).map((r) => [r.y, r.least]), -1),
   };
 };
+/**
+ * A wall from the rings: a ring that holds points of the other wall only (the inner side's ring read for the outer
+ * wall, or the outer's for the inner) stands over half a mm to the other wall's side of the straight line between
+ * its neighbours and is left out (`side` 1: the outer wall, a ring nearer the middle line than that line; -1: the
+ * inner side, a ring farther). The end rings stay.
+ */
+function wallOf(rings: [number, number][], side: 1 | -1): [number, number][] {
+  const wall = rings.slice();
+  for (let again = true; again; ) {
+    again = false;
+    for (let i = 1; i + 1 < wall.length; i++) {
+      const [y0, r0] = wall[i - 1]!;
+      const [y, r] = wall[i]!;
+      const [y1, r1] = wall[i + 1]!;
+      const line = r0 + ((r1 - r0) * (y - y0)) / (y1 - y0);
+      if ((line - r) * side > 0.0005) {
+        wall.splice(i, 1);
+        again = true;
+        break;
+      }
+    }
+  }
+  return wall;
+}
 /** A wall's distance from the middle line at a height, straight between its rings, the end rings' beyond them. */
 const wallAt = (wall: [number, number][], y: number): number => {
   if (wall.length === 0) return 0;
