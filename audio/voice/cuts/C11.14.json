@@ -1,0 +1,465 @@
+{
+ "id": "C11.14",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "C11.14",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C11.14.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[cracking, annoyed] Okay, fine! It's a good hand! Happy?",
+ "scene": {
+  "file": "audio/voice/source/C11.14.take1.wav",
+  "start": 0.04,
+  "end": 3.89
+ },
+ "seconds": 3.85,
+ "words": {
+  "start": 0.52,
+  "end": 4.04
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.582,
+   "end": 0.582
+  },
+  {
+   "c": "O",
+   "start": 0.582,
+   "end": 0.722
+  },
+  {
+   "c": "k",
+   "start": 0.722,
+   "end": 0.862
+  },
+  {
+   "c": "a",
+   "start": 0.862,
+   "end": 0.922
+  },
+  {
+   "c": "y",
+   "start": 0.922,
+   "end": 0.942
+  },
+  {
+   "c": ",",
+   "start": 0.942,
+   "end": 0.942
+  },
+  {
+   "c": " ",
+   "start": 0.942,
+   "end": 1.183
+  },
+  {
+   "c": "f",
+   "start": 1.183,
+   "end": 1.464
+  },
+  {
+   "c": "i",
+   "start": 1.464,
+   "end": 1.524
+  },
+  {
+   "c": "n",
+   "start": 1.524,
+   "end": 1.564
+  },
+  {
+   "c": "e",
+   "start": 1.564,
+   "end": 1.584
+  },
+  {
+   "c": "!",
+   "start": 1.584,
+   "end": 1.584
+  },
+  {
+   "c": " ",
+   "start": 1.584,
+   "end": 1.925
+  },
+  {
+   "c": "I",
+   "start": 1.925,
+   "end": 1.945
+  },
+  {
+   "c": "t",
+   "start": 1.945,
+   "end": 1.985
+  },
+  {
+   "c": "'",
+   "start": 1.985,
+   "end": 2.005
+  },
+  {
+   "c": "s",
+   "start": 2.005,
+   "end": 2.045
+  },
+  {
+   "c": " ",
+   "start": 2.045,
+   "end": 2.085
+  },
+  {
+   "c": "a",
+   "start": 2.085,
+   "end": 2.126
+  },
+  {
+   "c": " ",
+   "start": 2.126,
+   "end": 2.206
+  },
+  {
+   "c": "g",
+   "start": 2.206,
+   "end": 2.266
+  },
+  {
+   "c": "o",
+   "start": 2.266,
+   "end": 2.346
+  },
+  {
+   "c": "o",
+   "start": 2.346,
+   "end": 2.386
+  },
+  {
+   "c": "d",
+   "start": 2.386,
+   "end": 2.406
+  },
+  {
+   "c": " ",
+   "start": 2.406,
+   "end": 2.507
+  },
+  {
+   "c": "h",
+   "start": 2.507,
+   "end": 2.747
+  },
+  {
+   "c": "a",
+   "start": 2.747,
+   "end": 2.787
+  },
+  {
+   "c": "n",
+   "start": 2.787,
+   "end": 2.867
+  },
+  {
+   "c": "d",
+   "start": 2.867,
+   "end": 2.888
+  },
+  {
+   "c": "!",
+   "start": 2.888,
+   "end": 2.888
+  },
+  {
+   "c": " ",
+   "start": 2.888,
+   "end": 3.228
+  },
+  {
+   "c": "H",
+   "start": 3.228,
+   "end": 3.329
+  },
+  {
+   "c": "a",
+   "start": 3.329,
+   "end": 3.349
+  },
+  {
+   "c": "p",
+   "start": 3.349,
+   "end": 3.449
+  },
+  {
+   "c": "p",
+   "start": 3.449,
+   "end": 3.549
+  },
+  {
+   "c": "y",
+   "start": 3.549,
+   "end": 3.69
+  },
+  {
+   "c": "?",
+   "start": 3.69,
+   "end": 3.69
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Okay,",
+   "start": 0.582,
+   "end": 0.942
+  },
+  {
+   "w": "fine!",
+   "start": 1.183,
+   "end": 1.584
+  },
+  {
+   "w": "It's",
+   "start": 1.925,
+   "end": 2.045
+  },
+  {
+   "w": "a",
+   "start": 2.085,
+   "end": 2.126
+  },
+  {
+   "w": "good",
+   "start": 2.206,
+   "end": 2.406
+  },
+  {
+   "w": "hand!",
+   "start": 2.507,
+   "end": 2.888
+  },
+  {
+   "w": "Happy?",
+   "start": 3.228,
+   "end": 3.69
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "4cecf5d56fdec76b",
+  "sound": {
+   "from": 0.03,
+   "to": 3.73
+  },
+  "firstWordAfterSound": 0.552,
+  "movedBy": {
+   "start": {
+    "w": "Happy?",
+    "by": 0.172,
+    "timing": 3.4,
+    "tool": 3.228
+   },
+   "end": {
+    "w": "fine!",
+    "by": 0.056,
+    "timing": 1.64,
+    "tool": 1.584
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.504,
+   "end": 0.52
+  },
+  {
+   "c": "O",
+   "start": 0.52,
+   "end": 0.62
+  },
+  {
+   "c": "k",
+   "start": 0.62,
+   "end": 0.72
+  },
+  {
+   "c": "a",
+   "start": 0.72,
+   "end": 0.82
+  },
+  {
+   "c": "y",
+   "start": 0.82,
+   "end": 0.92
+  },
+  {
+   "c": ",",
+   "start": 0.92,
+   "end": 1.08
+  },
+  {
+   "c": " ",
+   "start": 1.08,
+   "end": 1.16
+  },
+  {
+   "c": "f",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
+   "c": "i",
+   "start": 1.28,
+   "end": 1.4
+  },
+  {
+   "c": "n",
+   "start": 1.4,
+   "end": 1.52
+  },
+  {
+   "c": "e",
+   "start": 1.52,
+   "end": 1.64
+  },
+  {
+   "c": "!",
+   "start": 1.64,
+   "end": 1.8
+  },
+  {
+   "c": " ",
+   "start": 1.8,
+   "end": 1.88
+  },
+  {
+   "c": "I",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "c": "t",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "c": "'",
+   "start": 1.96,
+   "end": 1.98
+  },
+  {
+   "c": "s",
+   "start": 1.98,
+   "end": 2
+  },
+  {
+   "c": " ",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "c": "a",
+   "start": 2.04,
+   "end": 2.12
+  },
+  {
+   "c": " ",
+   "start": 2.12,
+   "end": 2.2
+  },
+  {
+   "c": "g",
+   "start": 2.2,
+   "end": 2.26
+  },
+  {
+   "c": "o",
+   "start": 2.26,
+   "end": 2.32
+  },
+  {
+   "c": "o",
+   "start": 2.32,
+   "end": 2.38
+  },
+  {
+   "c": "d",
+   "start": 2.38,
+   "end": 2.44
+  },
+  {
+   "c": " ",
+   "start": 2.44,
+   "end": 2.52
+  },
+  {
+   "c": "h",
+   "start": 2.52,
+   "end": 2.62
+  },
+  {
+   "c": "a",
+   "start": 2.62,
+   "end": 2.72
+  },
+  {
+   "c": "n",
+   "start": 2.72,
+   "end": 2.82
+  },
+  {
+   "c": "d",
+   "start": 2.82,
+   "end": 2.92
+  },
+  {
+   "c": "!",
+   "start": 2.92,
+   "end": 3.16
+  },
+  {
+   "c": " ",
+   "start": 3.16,
+   "end": 3.4
+  },
+  {
+   "c": "H",
+   "start": 3.4,
+   "end": 3.448
+  },
+  {
+   "c": "a",
+   "start": 3.448,
+   "end": 3.496
+  },
+  {
+   "c": "p",
+   "start": 3.496,
+   "end": 3.544
+  },
+  {
+   "c": "p",
+   "start": 3.544,
+   "end": 3.592
+  },
+  {
+   "c": "y",
+   "start": 3.592,
+   "end": 3.64
+  },
+  {
+   "c": "?",
+   "start": 3.64,
+   "end": 4.04
+  }
+ ]
+}

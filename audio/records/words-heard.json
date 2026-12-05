@@ -42706,6 +42706,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:29 AM MT",
    "file": "out/work/sound/rest-cuts/rest.C8.m01.take1/C8.03.wav"
+  },
+  "99725f4c1af272dfe5408de1025a8f192d0443702e39a5becf6fe4d2b5d462f6:small.en": {
+   "text": "Okay, fine! It's a good hand! Happy?",
+   "words": [
+    {
+     "w": "Okay,",
+     "start": 0,
+     "end": 0.92,
+     "p": 0.507
+    },
+    {
+     "w": "fine!",
+     "start": 1.18,
+     "end": 1.48,
+     "p": 0.974
+    },
+    {
+     "w": "It's",
+     "start": 1.94,
+     "end": 2.08,
+     "p": 0.991
+    },
+    {
+     "w": "a",
+     "start": 2.08,
+     "end": 2.22,
+     "p": 0.996
+    },
+    {
+     "w": "good",
+     "start": 2.22,
+     "end": 2.42,
+     "p": 0.994
+    },
+    {
+     "w": "hand!",
+     "start": 2.42,
+     "end": 2.9,
+     "p": 0.999
+    },
+    {
+     "w": "Happy?",
+     "start": 3.36,
+     "end": 3.52,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:30 AM MT",
+   "file": "audio/voice/source/C11.14.take1.wav"
+  },
+  "4cecf5d56fdec76b7e7f3c05dce4eb1f4cc9f4422935c4210e00e67a4149742b:small.en": {
+   "text": "Okay, fine! It's a good hand! Happy?",
+   "words": [
+    {
+     "w": "Okay,",
+     "start": 0,
+     "end": 0.88,
+     "p": 0.496
+    },
+    {
+     "w": "fine!",
+     "start": 1.12,
+     "end": 1.44,
+     "p": 0.977
+    },
+    {
+     "w": "It's",
+     "start": 1.9,
+     "end": 2.04,
+     "p": 0.99
+    },
+    {
+     "w": "a",
+     "start": 2.04,
+     "end": 2.16,
+     "p": 0.995
+    },
+    {
+     "w": "good",
+     "start": 2.16,
+     "end": 2.38,
+     "p": 0.994
+    },
+    {
+     "w": "hand!",
+     "start": 2.38,
+     "end": 2.86,
+     "p": 0.999
+    },
+    {
+     "w": "Happy?",
+     "start": 3.32,
+     "end": 3.48,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:30 AM MT",
+   "file": "out/work/sound/rest-cuts/C11.14.take1/C11.14.wav"
   }
  },
  "rows": {
@@ -58869,6 +58969,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:29 AM MT"
+  },
+  "C11.14": {
+   "id": "C11.14",
+   "piece": "rest9",
+   "take": "C11.14.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Okay, fine! It's a good hand! Happy?",
+   "cut": {
+    "file": "audio/voice/source/C11.14.take1.wav",
+    "start": 0.04,
+    "end": 3.89
+   },
+   "sha256": "4cecf5d56fdec76b",
+   "first": {
+    "model": "small.en",
+    "heard": "Okay, fine! It's a good hand! Happy?",
+    "pass": true,
+    "want": [
+     "okay",
+     "fine",
+     "its",
+     "a",
+     "good",
+     "hand",
+     "happy"
+    ],
+    "got": [
+     "okay",
+     "fine",
+     "its",
+     "a",
+     "good",
+     "hand",
+     "happy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:30 AM MT"
   }
  }
 }
