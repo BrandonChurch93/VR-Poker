@@ -1,0 +1,10 @@
+/tmp/b656/before_rough/whiskey_bottle_seat_rough.png  16.2 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+/tmp/b656/before_rough/whiskey_bottle_3x_rough.png  6.7 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+the bought things' middle at 0.2200, 0.8800, 0.1300; size 0.1176 x 0.2800 x 0.1176 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 140  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 64  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 64  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 4  castShadow true
+  meshes under shop.scene: 5, seen 5
+whiskey_bottle EXIT 0

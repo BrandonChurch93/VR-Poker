@@ -152,3 +152,29 @@ The same code path as the camera (`mergeThingForRough`), nothing written for one
 - The shop's line passes 10 at the sixth buy of this order: 1 + 2 + 2 + 2 + 1 + 1 + 2 = 11 (reckoned from the rows of the nine-things frame, not drawn at six).
 - Nine in view at once and all casting would be 1 + 8 x 2 + 5 = 22 (reckoned). The frame did not come to it because the felt had a clear place for three of the nine.
 - The table lands a bought thing on the felt only where its footprint finds a clear place (`src/scenes/table/landing.ts`, `firstClear`), else by the floor at ONE place, `LANDING.floorAt` (0.352, 0.86). MEASURED in the nine-things frame: six things stand at (0.352, 0, 0.86), inside one another. That file is the table's; nothing was changed.
+
+### What two changes would save (reckoned, not built; B680, 3)
+
+(a) One shadow-only shape for all bought things that stand still, rebuilt when a thing is bought or moved, so that the lamp's pass costs 1 draw for all of them.
+
+| | Shop's line now (MEASURED) | With (a) (reckoned) |
+| --- | --- | --- |
+| One thing (the camera) | 3 | 3 |
+| Four things (the frame above) | 8 | 4 |
+| Nine things (the frame above) | 14 | 5 |
+| Nine things all in the seat's view, one of them the glass (reckoned) | 22 | 13 |
+
+- The reckoning: the card 1, each thing in view 1 in the main pass (the glass 3), the lamp's pass 1 for all.
+- What stands against it, read in three r185 (`node_modules/three/src/renderers/webgl/WebGLShadowMap.js`, the walk of the lamp's pass): a shape is drawn into the lamp's pass only if it is visible and on the main camera's layers. A shape that only casts can therefore not be kept out of the main pass by its layers; with a material that writes no colour and no depth it is still 1 draw in the main pass. If no other way is found (UNKNOWN), (a) saves one less than the table says: 5, 6 and 14.
+- A thing that is held or sliding moves every frame and would have to cast by itself until it rests: +1 for each such thing.
+- The main pass cannot be joined the same way without more: each rough thing's material differs by its label picture, so one draw for all would need the labels on one sheet. Not reckoned further.
+
+(b) The glass's see-through wall not casting on the rough tier: 1 draw less in the lamp's pass for each glass (the glass 5 to 4 in view, 2 to 1 out of view). The pixel count of that change at the seat is not measured yet.
+
+### The economy's line (B656, B680 4)
+
+- MEASURED, held by `tests/shop.economy-stress.test.ts` (it passed in the three nights' run on `6b25ed20`): one buy of each of the 18 items, $390 spent, leaves 21 things standing in the room at once (two dice, three darts).
+- STATED from the code and the config, not held by a test: the night has no upper count below the shop's own. `shop.maxLooseOfAKind` is 9 and takes away only the oldest thing of a kind that the head does not see; nine of every kind is 171 things (16 kinds x 9, 9 darts, 18 dice). The shop draws at most 48 models at once (`MAX_DRAWN_THINGS` in `src/shop/things.ts`). Money does not bound it: the men top up without limit, so what a player can win in a night has no cap, and a night ends only on the lost-keys hand or on leaving.
+- STATED, reckoned from the prices: from the $200 a player starts with and no winnings, 32 things (9 buys of dice are 18 dice, 3 buys of darts are 9 darts, and 5 more).
+- So the counts of four and nine above are well inside one night: the 21 of the stress test is reached by spending $390.
+
