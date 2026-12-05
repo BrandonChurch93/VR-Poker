@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import type { Ctx, FrameInfo, Stage, World } from "../core/world";
 import { WATCH_SEAT, watchSeat } from "../hands/watch-seat";
-import { watchFaceCard } from "./cards";
+import { watchFaceCard, watchFaceLume } from "./cards";
 import { helpOnWrist } from "./help";
 
 /** Exact watch geometry in watch-local metres derived from WATCH_SEAT (shared by film and rough tiers). */
@@ -139,15 +139,16 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
   crown.castShadow = true;
   group.add(crown);
 
-  // 5. Recessed warm-aged analog dial face at WATCH_SEAT.dialAboveSeatMm (2.1 mm), zero emissive.
+  // 5. Recessed warm-aged analog dial face at WATCH_SEAT.dialAboveSeatMm (2.1 mm), zero emissive, matte (B934 5: no sheen over dial).
   const dialSize = stage.tier === "film" ? 384 : 256;
-  const dialMat = new THREE.MeshStandardMaterial({
+  const dialMat = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
     emissive: 0x000000,
     emissiveIntensity: 0,
-    roughness: 0.45,
-    metalness: 0.04,
-    envMapIntensity: 0.22,
+    roughness: 1.0,
+    metalness: 0.0,
+    envMapIntensity: 0.0,
+    specularIntensity: 0.0,
     transparent: true,
     alphaTest: 0.08,
   });
@@ -163,11 +164,14 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
 
   let lastSec = -1;
   let dialTex: THREE.DataTexture | null = null;
+  let lumeTex: THREE.DataTexture | null = null;
   const seatQ = new THREE.Quaternion();
+  /** B912 (2): 1980s watch lume emissive intensity in dark room (0 when lamp is on; L 55-80 on numerals/hands). */
+  const WATCH_LUME_FLOOR = 0.16;
 
   const updateDial = (tick: number) => {
     const sec = Math.floor(Math.max(0, tick) / Math.max(1, ctx.clock.tickHz));
-    if (sec === lastSec && dialTex) return;
+    if (sec === lastSec && dialTex && lumeTex) return;
     lastSec = sec;
     const pixels = watchFaceCard(dialSize, sec * ctx.clock.tickHz, ctx.clock.tickHz);
     const next = new THREE.DataTexture(pixels.data, pixels.width, pixels.height, THREE.RGBAFormat, THREE.UnsignedByteType);
@@ -180,6 +184,18 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     if (dialTex) dialTex.dispose();
     dialTex = next;
     dialMat.map = dialTex;
+
+    const lumePixels = watchFaceLume(dialSize, sec * ctx.clock.tickHz, ctx.clock.tickHz);
+    const nextLume = new THREE.DataTexture(lumePixels.data, lumePixels.width, lumePixels.height, THREE.RGBAFormat, THREE.UnsignedByteType);
+    nextLume.colorSpace = THREE.SRGBColorSpace;
+    nextLume.magFilter = THREE.LinearFilter;
+    nextLume.minFilter = THREE.LinearMipmapLinearFilter;
+    nextLume.generateMipmaps = true;
+    nextLume.anisotropy = 4;
+    nextLume.needsUpdate = true;
+    if (lumeTex) lumeTex.dispose();
+    lumeTex = nextLume;
+    dialMat.emissiveMap = lumeTex;
     dialMat.needsUpdate = true;
   };
 
@@ -188,6 +204,11 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     // never swaps between the GLB's blank watch and the 1980s wristwatch.
     group.visible = true;
     updateDial(frame.tick);
+    const lamp = world.room?.lamp;
+    const lampLevel = lamp ? (lamp.on ? Math.max(0, Math.min(1, lamp.level)) : 0) : 1;
+    const darkShare = 1 - lampLevel;
+    dialMat.emissive.setHex(darkShare > 0.001 ? 0xffffff : 0x000000);
+    dialMat.emissiveIntensity = WATCH_LUME_FLOOR * darkShare;
     const seat = watchSeat(world.hands.left.wrist, ctx.config);
     seatQ.fromArray(seat.q);
     group.quaternion.copy(seatQ).multiply(onWrist);

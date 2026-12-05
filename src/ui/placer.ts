@@ -46,6 +46,10 @@ export interface PlacerInput {
   distanceM?: number;
   /** Optional minimum clearance from the bottom edge of the view in degrees (B555 4b: >= 24 px above 720). */
   bottomMarginDegrees?: number;
+  /** Optional: skip the wide captions held-margin so near-hand refusal plates can sit beside a low hand (B912 6). */
+  ignoreHeldMargin?: boolean;
+  /** Optional: override obstacle standoff in degrees (e.g. 0.5 deg for refusal plate beside padded hand box, B912 6). */
+  headRoomDegrees?: number;
 }
 export interface Placement {
   /** The middle of the card, in room space, and its turn: it faces the player's eyes, upright. */
@@ -464,7 +468,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   let best: { cost: number; x: number; y: number } | null = null;
   // First with room for the heads to move and for the eyes to turn (the held place), then, if the view has
   // no such place, with less: without the heads' room, then without the eyes', then right up to the plain margin.
-  const heldDegrees = c.captions.heldDegrees;
+  const heldDegrees = input.ignoreHeldMargin ? 0 : c.captions.heldDegrees;
   const heldBounds =
     heldDegrees > 0
       ? viewRect({
@@ -476,11 +480,12 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   if (heldBounds.y0 < bounds.y0) heldBounds.y0 = bounds.y0;
   const basis = makeViewBasis(view);
   const tmpRect: Rect = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  const headRoom = input.headRoomDegrees ?? t.headRoomDegrees;
   for (const [room, edge] of [
-    [t.headRoomDegrees, heldBounds] as const,
-    [t.headRoomDegrees / 2, heldBounds] as const,
+    [headRoom, heldBounds] as const,
+    [headRoom / 2, heldBounds] as const,
     [0, heldBounds] as const,
-    [t.headRoomDegrees, bounds] as const,
+    [headRoom, bounds] as const,
     [0, bounds] as const,
   ]) {
     const tryAt = (x: number, y: number) => {

@@ -29,6 +29,7 @@ export interface FocusTarget {
 
 const COS_IN_15 = Math.cos((15 * Math.PI) / 180);
 const COS_OUT_20 = Math.cos((20 * Math.PI) / 180);
+const COS_CLOSE_30 = Math.cos((30 * Math.PI) / 180);
 const COS_FACE_60 = Math.cos((60 * Math.PI) / 180);
 const FOCUS_COC_PX = 1;
 const FOCUS_REF_HEIGHT_PX = 1530;
@@ -125,6 +126,17 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
           );
         }
       }
+      if (u.watchUp) {
+        const seat = watchSeat(wrist);
+        const dialY = WATCH_SEAT.dialAboveSeatMm / 1000;
+        const r = WATCH_SEAT.dialDiameterMm / 2000;
+        corners.push(
+          worldPt(seat.p, seat.q, [-r, dialY, -r]),
+          worldPt(seat.p, seat.q, [r, dialY, -r]),
+          worldPt(seat.p, seat.q, [-r, dialY, r]),
+          worldPt(seat.p, seat.q, [r, dialY, r]),
+        );
+      }
       consider(depthOf(worldPt(wrist.p, wrist.q, centerLocal)), 0.85, corners);
     } else {
       const seat = watchSeat(wrist);
@@ -155,7 +167,8 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
     if (dist < 1e-6) continue;
     const d = dx * fx + dy * fy + dz * fz;
     if (d < 0.15 || d > 0.7) continue;
-    if (d / dist < cosGazeLimit) continue;
+    const isCloseReadCard = (t.kind === "ranking_card" || t.kind === "house_card") && d <= 0.35;
+    if (d / dist < (isCloseReadCard ? COS_CLOSE_30 : cosGazeLimit)) continue;
     const rawNormal = turn([0, 1, 0], t.q);
     const nl = Math.hypot(rawNormal[0], rawNormal[1], rawNormal[2]);
     if (nl < 1e-6) continue;

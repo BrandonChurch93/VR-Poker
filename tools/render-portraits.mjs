@@ -164,6 +164,7 @@ const measureHeadSilhouette = () => {
   const bandY0 = Math.min(480, topY + 30);
   const bandY1 = Math.min(480, topY + 190);
   const widths = [];
+  const centers = [];
   for (let y = bandY0; y <= bandY1; y++) {
     let lx = 512;
     let rx = -1;
@@ -175,14 +176,17 @@ const measureHeadSilhouette = () => {
     }
     if (rx > lx) {
       widths.push(rx - lx + 1);
+      centers.push((lx + rx) * 0.5);
       if (lx < headMinX) headMinX = lx;
       if (rx > headMaxX) headMaxX = rx;
     }
   }
   widths.sort((a, b) => a - b);
+  centers.sort((a, b) => a - b);
   // 85th percentile across the head band captures full ear-to-ear width while ignoring single-row outliers.
   const headWidthPx = widths.length ? widths[Math.min(widths.length - 1, Math.floor(widths.length * 0.85))] : 0;
-  return { topY, headWidthPx, headFrac: headWidthPx / 512 };
+  const headCenterX = centers.length ? centers[Math.floor(centers.length * 0.5)] : 256;
+  return { topY, headWidthPx, headFrac: headWidthPx / 512, headCenterX };
 };
 
 window.renderMan = async (name) => {
@@ -231,35 +235,59 @@ window.renderMan = async (name) => {
   faceBox.getSize(fSize);
   faceBox.getCenter(fCenter);
 
-  // Frame so the head spans ~58-62% of the 512 px portrait (>= 55% bar) with crown/hair cleanly inside
-  // the circular ring (topY ~36-56 px) and clothed shoulders filling the lower quarter.
-  const targetHeadFrac = 0.59;
+  // B912 (7): frame all three men alike — head centred horizontally, crown-to-chin taking the same
+  // share of frame height (~84-85%, crown at y~44 px, chin at y~478 px) with clothed shoulders below.
+  // Sal's face mesh extends slightly further into the neck below his chin than Vince/Donnie, so trim
+  // his lower faceBox by 11% when computing crown-to-chin height.
+  const targetCrownToChinFrac = 0.80;
+  const crownY = headBox.max.y;
+  const chinTrim = name === "sal" ? fSize.y * 0.22 : 0;
+  const chinY = faceBox.min.y + chinTrim;
+  const crownToChinM = Math.max(0.05, crownY - chinY);
   const halfFovRad = (camera.fov * 0.5 * Math.PI) / 180;
-  let dist = (fSize.x * 0.5) / (Math.tan(halfFovRad) * targetHeadFrac) + fSize.z * 0.5;
-  let lookY = headBox.max.y - fSize.y * 0.52;
+  let dist = (crownToChinM * 0.5) / (Math.tan(halfFovRad) * targetCrownToChinFrac) + fSize.z * 0.5;
+  let lookX = fCenter.x;
+  let lookY = crownY - crownToChinM * 0.54;
+
+  const projectY = (worldY) => {
+    const v = new THREE.Vector3(fCenter.x, worldY, fCenter.z + fSize.z * 0.25);
+    v.project(camera);
+    return (1 - (v.y + 1) * 0.5) * 512;
+  };
 
   const renderAt = () => {
-    camera.position.set(fCenter.x, lookY + fSize.y * 0.02, fCenter.z + dist);
-    camera.lookAt(fCenter.x, lookY, fCenter.z);
+    camera.position.set(lookX, lookY + fSize.y * 0.015, fCenter.z + dist);
+    camera.lookAt(lookX, lookY, fCenter.z);
     camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(true);
     renderer.render(scene, camera);
   };
 
   renderAt();
+  const crownPx0 = projectY(crownY);
+  const chinPx0 = projectY(chinY);
+  const ctcFrac0 = (chinPx0 - crownPx0) / 512;
+  if (ctcFrac0 > 0.1) {
+    dist *= ctcFrac0 / targetCrownToChinFrac;
+    renderAt();
+  }
   let sil = measureHeadSilhouette();
-  // One-step pixel-measured framing calibration if outside [0.56, 0.64] or headroom outside [34, 68] px.
-  if (sil.headFrac > 0.05 && (sil.headFrac < 0.56 || sil.headFrac > 0.64)) {
-    dist *= sil.headFrac / targetHeadFrac;
+  if (sil.headFrac > 0.05 && sil.headFrac < 0.56) {
+    dist *= sil.headFrac / 0.57;
     renderAt();
     sil = measureHeadSilhouette();
   }
-  if (sil.topY < 34 || sil.topY > 68) {
+  for (let iter = 0; iter < 2; iter++) {
     const viewH = 2 * dist * Math.tan(halfFovRad);
-    const wantTopY = 46;
+    const wantTopY = 44;
     lookY += ((wantTopY - sil.topY) / 512) * viewH;
+    lookX += ((sil.headCenterX - 256) / 512) * viewH;
     renderAt();
     sil = measureHeadSilhouette();
   }
+  const finalCrownPx = sil.topY;
+  const finalChinPx = projectY(chinY);
+  console.log("[portrait] " + name + ": topY=" + finalCrownPx.toFixed(1) + " chinY=" + finalChinPx.toFixed(1) + " crownToChin=" + (((finalChinPx - finalCrownPx) / 512) * 100).toFixed(1) + "% headCenterX=" + sil.headCenterX.toFixed(1) + " headWidth=" + (sil.headFrac * 100).toFixed(1) + "%");
 
   const dataUrl = canvas.toDataURL("image/png");
 
