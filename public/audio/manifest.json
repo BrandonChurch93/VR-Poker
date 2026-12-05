@@ -4403,6 +4403,49 @@
     ]
    }
   },
+  "A3.13": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A3.13",
+     "seconds": 1.28,
+     "loop": null,
+     "lufs": -17.2,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "A3.13",
+     "take": 1,
+     "source": "audio/voice/cuts/A3.13.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.16
+    },
+    "firstWordAfterSound": 0.092,
+    "words": [
+     {
+      "w": "Thirty",
+      "start": 0.122,
+      "end": 0.467
+     },
+     {
+      "w": "to",
+      "start": 0.61,
+      "end": 0.731
+     },
+     {
+      "w": "you.",
+      "start": 0.813,
+      "end": 1.097
+     }
+    ]
+   }
+  },
   "A3.16": {
    "kind": "line",
    "pieces": [
@@ -54901,6 +54944,98 @@
       },
       "lufs": -19.7,
       "timing": "public/audio/mp3/voice/A3.10.json"
+     }
+    }
+   },
+   {
+    "id": "A3.13",
+    "piece": "A3.13",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A3.13.wav",
+    "gainDb": 0,
+    "seconds": 1.28,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.16
+     },
+     "firstWordAfterSound": 0.092,
+     "movedBy": {
+      "start": {
+       "w": "Thirty",
+       "by": 0.296,
+       "timing": 0.418,
+       "tool": 0.122
+      },
+      "end": {
+       "w": "to",
+       "by": 0.039,
+       "timing": 0.77,
+       "tool": 0.731
+      }
+     },
+     "words": [
+      {
+       "w": "Thirty",
+       "start": 0.122,
+       "end": 0.467
+      },
+      {
+       "w": "to",
+       "start": 0.61,
+       "end": 0.731
+      },
+      {
+       "w": "you.",
+       "start": 0.813,
+       "end": 1.097
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A3.13.ogg",
+      "bytes": 12579,
+      "sha256": "073fe4691acd3754",
+      "seconds": 1.28,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 61440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.280 s on disk against 1.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.2,
+      "timing": "public/audio/opus/voice/A3.13.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A3.13.mp3",
+      "bytes": 10772,
+      "sha256": "4f777bfeff0481b3",
+      "seconds": 1.28,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 61440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.280 s on disk against 1.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.6,
+      "timing": "public/audio/mp3/voice/A3.13.json"
      }
     }
    },
