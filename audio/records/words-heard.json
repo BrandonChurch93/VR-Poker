@@ -48292,6 +48292,110 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 8:16 AM MT",
    "file": "out/work/sound/rest-cuts/E2.03.take1.remake/E2.03.wav"
+  },
+  "64ddbf7c78f757842ea941f2fa9c9880f2cb3e6a212ba4daf6b46b8d71ecd92b:small.en": {
+   "text": "Race. Sorry kid.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.531
+    },
+    {
+     "w": "Sorry",
+     "start": 1.42,
+     "end": 1.42,
+     "p": 0.984
+    },
+    {
+     "w": "kid.",
+     "start": 1.42,
+     "end": 1.74,
+     "p": 0.633
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:16 AM MT",
+   "file": "audio/voice/source/A6.53.take1.remake.wav"
+  },
+  "64ddbf7c78f757842ea941f2fa9c9880f2cb3e6a212ba4daf6b46b8d71ecd92b:medium.en": {
+   "text": "Race. Sorry, kid.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.857
+    },
+    {
+     "w": "Sorry,",
+     "start": 1.2,
+     "end": 1.48,
+     "p": 0.992
+    },
+    {
+     "w": "kid.",
+     "start": 1.68,
+     "end": 1.78,
+     "p": 0.941
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:16 AM MT",
+   "file": "audio/voice/source/A6.53.take1.remake.wav"
+  },
+  "326660b6b149c76dd1708312f63eee94cc3e2c91b7909b7874444c6fa18a206b:small.en": {
+   "text": "Race. Sorry, kid.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.421
+    },
+    {
+     "w": "Sorry,",
+     "start": 1.32,
+     "end": 1.32,
+     "p": 0.98
+    },
+    {
+     "w": "kid.",
+     "start": 1.42,
+     "end": 1.64,
+     "p": 0.943
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:17 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.53.take1.remake/A6.53.wav"
+  },
+  "326660b6b149c76dd1708312f63eee94cc3e2c91b7909b7874444c6fa18a206b:medium.en": {
+   "text": "Race. Sorry, kid.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.855
+    },
+    {
+     "w": "Sorry,",
+     "start": 1.12,
+     "end": 1.38,
+     "p": 0.992
+    },
+    {
+     "w": "kid.",
+     "start": 1.58,
+     "end": 1.68,
+     "p": 0.952
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:17 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.53.take1.remake/A6.53.wav"
   }
  },
  "rows": {
