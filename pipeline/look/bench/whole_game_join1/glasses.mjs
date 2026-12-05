@@ -17,7 +17,10 @@ import { root } from "../../../../tools/lib/paths.mjs";
 
 const a = args();
 const tier = a.flag("tier", "rough");
-const format = tier === "film" ? { width: 2720, height: 1530, name: "2720x1530" } : { width: 1280, height: 720, name: "1280x720" };
+// The count needs no large frame: --width and --height make a small one (the tier's own format without them).
+const full = tier === "film" ? { width: 2720, height: 1530 } : { width: 1280, height: 720 };
+const format = { width: Number(a.flag("width", full.width)), height: Number(a.flag("height", full.height)) };
+format.name = `${format.width}x${format.height}`;
 const outDir = join(root, "out", "work", "whole_game_join1");
 mkdirSync(outDir, { recursive: true });
 const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
@@ -48,12 +51,16 @@ try {
       const api = window.vrPoker;
       let s = api.state();
       if (sips) {
-        // On to the next tick his sip begins, then to its middle.
+        // On to the next sip of his that is still his at its middle (a move of the game can cut a sip short).
         let was = s.men[sips].action === "sip" ? s.men[sips].actionSince : -1;
-        while (s.tick < last && !(s.men[sips].action === "sip" && s.men[sips].actionSince !== was)) { api.step(4); s = api.state(); }
-        if (s.men[sips].action !== "sip") return { tick: s.tick, missing: true };
-        const middle = Math.floor((s.men[sips].actionSince + s.men[sips].actionUntil) / 2);
-        api.step(Math.max(0, middle - s.tick));
+        for (;;) {
+          while (s.tick < last && !(s.men[sips].action === "sip" && s.men[sips].actionSince !== was)) { api.step(4); s = api.state(); }
+          if (s.men[sips].action !== "sip") return { tick: s.tick, missing: true };
+          was = s.men[sips].actionSince;
+          const middle = Math.floor((was + s.men[sips].actionUntil) / 2);
+          while (s.tick < middle && s.men[sips].action === "sip" && s.men[sips].actionSince === was) { api.step(Math.min(4, middle - s.tick)); s = api.state(); }
+          if (s.men[sips].action === "sip" && s.men[sips].actionSince === was) break;
+        }
       } else api.step(Math.max(0, tick - s.tick));
       api.still("room.v1");
       s = api.state();
