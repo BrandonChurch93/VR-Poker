@@ -2628,8 +2628,38 @@ def apply_pass19_laugh_smile_shapes(H):
             w_llip_out = w_llip_center * (1.0 - _sm(-0.022, -0.015, y)) * (1.0 - _sm(0.010, 0.020, x))
             D[:, 1] -= 0.0034 * w_llip_out
 
-            # (c) Smoothly taper jawOpen to 0 on the neck (z from -0.120 down to -0.172) to remove the V-notch
-            w_neck_fade = 1.0 - _sm(-0.172, -0.120, z)  # 0 above -0.120, 1 below -0.172
+            # (c) Step 4(d): Jowls spread wider and chin doubles when jaw opens in the laugh (F1).
+            # Below z=-0.105 (well away from the cigar corner), add a fleshy double-chin cushion
+            # with a soft sub-mental crease separating it from the chin pad, plus lateral jowl spread.
+            w_dchin_x = np.exp(-((np.abs(x) / 0.044) ** 2))
+            w_dchin_y = 1.0 - _sm(0.014, 0.046, y)
+            w_dchin_roll = (
+                is_skin.astype(np.float64)
+                * w_dchin_x
+                * w_dchin_y
+                * np.exp(-(((z - (-0.128)) / 0.013) ** 2))
+            )
+            w_dchin_crease = (
+                is_skin.astype(np.float64)
+                * np.exp(-((np.abs(x) / 0.036) ** 2))
+                * (1.0 - _sm(-0.002, 0.024, y))
+                * np.exp(-(((z - (-0.114)) / 0.0055) ** 2))
+            )
+            D[:, 1] -= 0.0075 * w_dchin_roll
+            D[:, 2] -= 0.0030 * w_dchin_roll
+            D[:, 1] += 0.0028 * w_dchin_crease
+
+            w_jaw_spread = (
+                is_skin.astype(np.float64)
+                * _sm(0.032, 0.056, np.abs(x)) * (1.0 - _sm(0.088, 0.110, np.abs(x)))
+                * _sm(-0.136, -0.108, z) * (1.0 - _sm(-0.076, -0.056, z))
+                * (1.0 - _sm(0.030, 0.070, y))
+            )
+            D[:, 0] += np.sign(x) * 0.0068 * w_jaw_spread
+            D[:, 1] -= 0.0022 * w_jaw_spread
+
+            # (d) Smoothly taper jawOpen to 0 on the lower neck (z from -0.145 down to -0.174)
+            w_neck_fade = 1.0 - _sm(-0.174, -0.145, z)  # 0 above -0.145, 1 below -0.174
             w_neck_fade = w_neck_fade * is_skin.astype(np.float64)
             D *= (1.0 - w_neck_fade[:, None])
 
@@ -2761,14 +2791,16 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 0] += sgn * 0.0056 * w_roll
             D[:, 2] += 0.0020 * w_roll
 
-            # (f) Step 2b (#6): Spread lower cheeks and jowls wide in the laugh
+            # (f) Step 4(d): Spread lower cheeks and jowls wide and fleshy in the laugh (F1)
             w_jowl = (
                 is_skin.astype(np.float64)
-                * _sm(0.038, 0.058, ax) * (1.0 - _sm(0.086, 0.106, ax))
-                * _sm(-0.112, -0.088, z) * (1.0 - _sm(-0.036, -0.018, z))
-                * (1.0 - _sm(0.018, 0.048, y))
+                * _sm(0.036, 0.056, ax) * (1.0 - _sm(0.088, 0.112, ax))
+                * _sm(-0.134, -0.106, z) * (1.0 - _sm(-0.044, -0.024, z))
+                * (1.0 - _sm(0.024, 0.064, y))
             )
-            D[:, 0] += sgn * 0.0068 * w_jowl
+            D[:, 0] += sgn * 0.0115 * w_jowl
+            D[:, 1] -= 0.0024 * w_jowl
+            D[:, 2] -= 0.0014 * w_jowl * (1.0 - _sm(-0.095, -0.072, z))
 
             shapes_dict[k] = D
             if log:
