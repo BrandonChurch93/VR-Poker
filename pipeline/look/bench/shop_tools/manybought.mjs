@@ -33,6 +33,15 @@ const NAME = a.flag("name", `bought${things.length}`);
 const GAP = Number(a.flag("gap", "330"));
 const REST = Number(a.flag("rest", "420"));
 const START = Number(a.flag("start", "300")); // the tick of the second thing's press; the first is the take's own gag
+// --aim-at x,y,z [--fov <upright degrees, 50>] [--from x,y,z]: a second picture, `<name>_aimed_<tier>.png`, on the same
+// frame by the free camera of capture at the seat's own eye place (or --from), aimed at that place: for things the
+// seat's view straight ahead does not see (those that come by the floor, beside the chair).
+const aimFlag = a.flag("aim-at", "");
+const AIM_AT = aimFlag ? aimFlag.split(",").map(Number) : null;
+const fromFlag = a.flag("from", "");
+const EYE = fromFlag ? fromFlag.split(",").map(Number) : [0, 1.2, 0.9];
+const AIM_FOV = Number(a.flag("fov", "50"));
+if ((AIM_AT && (AIM_AT.length !== 3 || AIM_AT.some((n) => !Number.isFinite(n)))) || EYE.length !== 3 || EYE.some((n) => !Number.isFinite(n))) { console.error("manybought.mjs: --aim-at and --from are x,y,z in metres"); process.exit(2); }
 const lastBuy = things.length > 1 ? START + (things.length - 2) * GAP : 140;
 const FRAME = lastBuy + REST;
 const format = tier === "film" ? { width: 2720, height: 1530 } : { width: 1280, height: 720 };
@@ -118,6 +127,16 @@ try {
   writeFileSync(png, pngOf(dataUrl));
   const record = { commit: fullCommit(), what: "several bought things in the room at once, from the seat", tier, format, seed: cfg.seed, preset, script, frame: FRAME, takeSha256, asked: things, refused, ...counted };
   writeRecord(png, record);
+  if (AIM_AT) {
+    const camera = { place: EYE, aim: AIM_AT, fov: AIM_FOV };
+    await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), camera);
+    const aimed = await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME });
+    await page.evaluate(() => window.vrPoker.setCamera(null));
+    const aimedPng = join(outDir, `${NAME}_aimed_${tier}.png`);
+    writeFileSync(aimedPng, pngOf(aimed));
+    writeRecord(aimedPng, { commit: fullCommit(), what: "several bought things in the room at once, by the free camera", tier, format, seed: cfg.seed, preset, script, frame: FRAME, takeSha256, asked: things, camera, things: counted.things.map((t) => ({ item: t.item, thing: t.thing, at: t.at })) });
+    console.log(`${aimedPng}`);
+  }
   const json = join(outDir, `${NAME}_${tier}.json`);
   writeFileSync(json, JSON.stringify(record, null, 1) + "\n");
   writeRecord(json, { commit: record.commit, what: record.what, tier, preset, frame: FRAME, takeSha256 });
