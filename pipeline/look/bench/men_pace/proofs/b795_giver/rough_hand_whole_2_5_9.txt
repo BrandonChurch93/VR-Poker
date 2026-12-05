@@ -1,0 +1,39 @@
+tier rough, preset hand.whole, 6840 ticks, seeds 2, 5, 9; the sound's list read before each night
+vince.action.call.1: pads thumb + index, turn -25 deg, each 7.8 mm off its pile's spot, lowest point 9.7 mm under the grip
+vince.action.call.2: pads thumb + index, turn -25 deg, each 7.8 mm off its pile's spot, lowest point 9.7 mm under the grip
+vince.action.call.3: pads thumb + index, turn -25 deg, each 7.8 mm off its pile's spot, lowest point 9.7 mm under the grip
+vince.action.push-a-bet.1: pads thumb + index, turn -25 deg, each 7.8 mm off its pile's spot, lowest point 9.7 mm under the grip
+vince.action.push-a-bet.2: pads thumb + index, turn -25 deg, each 7.8 mm off its pile's spot, lowest point 9.7 mm under the grip
+vince.action.push-a-bet.3: pads thumb + index, turn -25 deg, each 7.8 mm off its pile's spot, lowest point 9.7 mm under the grip ; pads thumb + index, turn -25 deg, each 7.8 mm off its pile's spot, lowest point 9.7 mm under the grip
+vince.action.raise.1: pads thumb + index, turn -25 deg, each 7.8 mm off its pile's spot, lowest point 9.7 mm under the grip ; pads thumb + index, turn -25 deg, each 7.8 mm off its pile's spot, lowest point 9.7 mm under the grip
+vince.action.raise.2: pads thumb + index, turn -25 deg, each 7.8 mm off its pile's spot, lowest point 9.7 mm under the grip
+vince.action.raise.3: pads thumb + index, turn -25 deg, each 7.8 mm off its pile's spot, lowest point 9.7 mm under the grip
+donnie.action.call.1: pads pinky + index, turn 8 deg, each 4.5 mm off its pile's spot, lowest point 7.1 mm under the grip
+donnie.action.call.2: pads pinky + index, turn 8 deg, each 4.5 mm off its pile's spot, lowest point 7.1 mm under the grip
+donnie.action.call.3: pads pinky + index, turn 8 deg, each 4.5 mm off its pile's spot, lowest point 7.1 mm under the grip
+donnie.action.push-a-bet.1: pads pinky + index, turn 8 deg, each 4.5 mm off its pile's spot, lowest point 7.1 mm under the grip
+donnie.action.push-a-bet.2: pads pinky + index, turn 8 deg, each 4.5 mm off its pile's spot, lowest point 7.1 mm under the grip
+donnie.action.push-a-bet.3: pads pinky + index, turn 8 deg, each 4.5 mm off its pile's spot, lowest point 7.1 mm under the grip
+donnie.action.raise.1: pads pinky + index, turn 8 deg, each 4.5 mm off its pile's spot, lowest point 7.1 mm under the grip
+donnie.action.raise.2: pads pinky + index, turn 8 deg, each 4.5 mm off its pile's spot, lowest point 7.1 mm under the grip
+donnie.action.raise.3: pads pinky + index, turn 8 deg, each 4.5 mm off its pile's spot, lowest point 7.1 mm under the grip
+seed 2: not over at tick 8705; stacks 3; no steps by the table's count []
+seed 5: not over at tick 8705; stacks 6; no steps by the table's count []
+seed 9: not over at tick 8705; stacks 4; no steps by the table's count []
+Vince: stacks on a push 5; with the hand's steps and seen at the touch 5; sent alone by the table 0; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 16.3 mm (over 30: 0), the giver's hold to it most 10.3 mm
+  from the touch to the let go: nearest pad most 16.3 mm (over 30: 0), the giver's hold most 10.3 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 57.7 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 46.9 mm; last step in the hand that was not nought most 57.7 mm; first alone longer than the step on the last tick in the hand 0 of 5, longer than the last step in the hand that was not nought 0 of 5
+  alone it goes 278.7 to 364.0 mm, median 364.0 mm, in at most 15 ticks
+  drawn at the touch: call.2@3 x2, push-a-bet.2@3 x1, push-a-bet.3@3 x2
+Donnie: stacks on a push 8; with the hand's steps and seen at the touch 8; sent alone by the table 0; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 7.8 mm (over 30: 0), the giver's hold to it most 6.3 mm
+  from the touch to the let go: nearest pad most 9.1 mm (over 30: 0), the giver's hold most 6.3 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 54.5 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 47.4 mm; last step in the hand that was not nought most 54.5 mm; first alone longer than the step on the last tick in the hand 0 of 8, longer than the last step in the hand that was not nought 0 of 8
+  alone it goes 287.1 to 361.8 mm, median 329.5 mm, in at most 15 ticks
+  drawn at the touch: call.2@4 x1, call.3@6 x1, push-a-bet.2@4 x3, push-a-bet.3@6 x3
+pierces (the elbow's or the wrist's joint under the felt's top inside the rail) while the hand has a stack: 0 of 331 drawings; at other times of a push clip: 0 of 340
+Vince: drawings with a pad's point under the felt while the hand has a stack 0 (deepest 0.0 mm); the wrist's longest step in a tick through push clips 59.6 mm (seed 9 tick 3408 vince.action.push-a-bet.2 step 3, a stack in the hand)
+Donnie: drawings with a pad's point under the felt while the hand has a stack 0 (deepest 0.0 mm); the wrist's longest step in a tick through push clips 94.6 mm (seed 9 tick 3376 donnie.action.push-a-bet.2 step 3)

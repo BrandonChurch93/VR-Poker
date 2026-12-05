@@ -1,0 +1,474 @@
+seed	man	kind	action	variant	id	nth	of	first	first_minus_since	from_x	from_y	from_z	steps	touch_minus_first	letgo_minus_touch	cut	drawn_at_touch	pad_at_touch_mm	hold_at_touch_mm	pad_most_in_hand_mm	hold_most_in_hand_mm	step_most_mm	step_most_at	last_step_in_hand_not_nought_mm	step_on_last_tick_in_hand_mm	first_step_alone_mm	alone_mm	alone_ticks	ticks_drawn_elsewhere_before_touch
+2	Donnie	ante	ante	2	stack.Donnie.14	0	1	3364	0	0.3394	0.7850	0.0072	hand	24	28		donnie.action.push-a-bet.3@6	6.0	5.0	7.9	5.0	50.7	rides@52	50.7	50.7	45.4	329.6	14	0
+2	Vince	ante	ante	2	stack.Vince.14	0	1	3394	-2	-0.3986	0.7850	0.0262	hand	14	24		vince.action.push-a-bet.3@3	8.1	4.9	8.1	4.9	52.1	rides@38	52.1	52.1	47.0	364.6	15	0
+2	Donnie	ante	ante	1	stack.Donnie.12	0	1	8568	0	0.3394	0.7790	0.0035	hand	16	24		donnie.action.push-a-bet.2@4	4.6	2.6	5.8	2.6	50.7	rides@40	50.7	50.7	45.0	326.6	14	0
+2	Vince	ante	ante	1	stack.Vince.12	0	1	8598	-2	-0.3986	0.7790	0.0225	hand	14	48		vince.action.push-a-bet.2@3	7.2	6.0	7.2	6.0	53.3	rides@62	53.3	53.3	47.1	365.2	15	0
+2	Vince	bet	push a bet	0	stack.Vince.13	0	1	10548	0	-0.3501	0.7790	0.0902	hand	12	28		vince.action.push-a-bet.1@3	15.5	10.2	15.5	10.2	55.5	rides@40	55.5	55.5	43.4	250.0	11	0
+2	Donnie	call	call	0	stack.Donnie.10	1	2	10904	0	0.3421	0.7730	0.0089	hand	20	24		donnie.action.call.1@5	12.5	6.3	12.5	6.3	50.7	rides@44	50.7	50.7	45.5	284.7	12	0
+2	Donnie	call	call	0	stack.Donnie.13	0	2	10904	0	0.3879	0.7790	0.0722	hand	20	24		donnie.action.call.1@5	6.7	6.1	8.1	6.1	54.6	rides@44	54.6	54.6	47.6	369.0	15	0
+2	Vince	call	call	1	stack.Vince.10	0	1	11609	-3	-0.3959	0.7730	0.0279	hand	15	48		vince.action.call.2@3	8.6	7.7	8.6	7.7	53.3	rides@63	53.3	53.3	48.2	373.8	15	0
+2	Donnie	bet	push a bet	0	stack.Donnie.8	1	2	12822	-2	0.3428	0.7670	0.0061	hand	22	28		donnie.action.push-a-bet.1@5	11.8	3.8	11.8	3.8	50.7	rides@50	50.7	50.7	46.4	267.1	11	0
+2	Donnie	bet	push a bet	0	stack.Donnie.11	0	2	12822	-2	0.3877	0.7730	0.0721	hand	22	28		donnie.action.push-a-bet.1@5	6.6	6.2	8.0	6.2	53.8	rides@50	53.8	53.8	47.4	391.7	16	0
+2	Vince	call	call	2	stack.Vince.8	1	2	13224	0	-0.3952	0.7670	0.0251	hand	16	32		vince.action.call.3@4	11.4	8.2	11.4	8.2	51.2	rides@48	51.2	51.2	44.4	300.4	13	0
+2	Vince	call	call	2	stack.Vince.11	0	2	13224	0	-0.3503	0.7730	0.0901	hand	16	32		vince.action.call.3@4	11.4	10.3	11.7	10.3	55.4	rides@48	55.4	55.4	47.5	321.3	13	0
+2	Donnie	raise	raise	0	stack.Donnie.4	3	4	13516	0	0.3432	0.7550	0.0048	hand	20	28		donnie.action.raise.1@5	16.8	7.9	16.8	7.9	50.7	rides@48	50.7	50.7	47.9	395.6	16	0
+2	Donnie	raise	raise	0	stack.Donnie.6	1	4	13516	0	0.3431	0.7610	0.0072	hand	20	28		donnie.action.raise.1@5	12.3	4.9	12.3	4.9	50.7	rides@48	50.7	50.7	47.1	318.1	13	0
+2	Donnie	raise	raise	0	stack.Donnie.7	2	4	13516	0	0.3872	0.7610	0.0692	hand	20	28		donnie.action.raise.1@5	13.0	12.8	13.9	12.8	53.8	rides@48	53.8	53.8	45.7	308.6	13	0
+2	Donnie	raise	raise	0	stack.Donnie.9	0	4	13516	0	0.3890	0.7670	0.0693	hand	20	28		donnie.action.raise.1@5	7.4	7.4	8.0	7.4	53.8	rides@48	53.8	53.8	46.6	431.8	18	0
+2	Vince	call	call	0	stack.Vince.4	3	4	13997	-3	-0.3948	0.7550	0.0238	hand	15	28		vince.action.call.1@3	19.0	11.5	19.0	11.5	50.8	rides@43	50.8	50.8	45.7	308.9	13	0
+2	Vince	call	call	0	stack.Vince.6	1	4	13997	-3	-0.3949	0.7610	0.0262	hand	15	28		vince.action.call.1@3	13.5	8.4	13.5	8.4	50.8	rides@43	50.8	50.8	46.4	453.1	19	0
+2	Vince	call	call	0	stack.Vince.7	2	4	13997	-3	-0.3508	0.7610	0.0872	hand	15	28		vince.action.call.1@3	21.2	14.5	21.2	14.5	55.5	rides@43	55.5	55.5	45.1	260.0	11	0
+2	Vince	call	call	0	stack.Vince.9	0	4	13997	-3	-0.3490	0.7670	0.0873	hand	15	28		vince.action.call.1@3	15.2	9.0	15.2	9.0	55.5	rides@43	55.5	55.5	44.9	191.4	8	0
+2	Donnie	ante	ante	0	stack.Donnie.5	0	1	15761	-3	0.3849	0.7550	0.0729	hand	23	28		donnie.action.push-a-bet.1@5	6.7	7.3	8.6	7.3	53.8	rides@51	53.8	53.8	47.4	344.0	14	0
+2	Vince	ante	ante	2	stack.Vince.5	0	1	15791	-1	-0.3531	0.7550	0.0909	hand	13	24		vince.action.push-a-bet.3@3	17.4	12.8	17.4	12.8	58.1	rides@37	58.1	58.1	47.6	274.2	11	0
+2	Donnie	bet	push a bet	1	stack.Donnie.2	0	1	16979	-1	0.3465	0.7490	0.0100	hand	17	24		donnie.action.push-a-bet.2@4	11.0	8.9	11.0	8.9	50.7	rides@41	50.7	50.7	47.6	369.3	15	0
+2	Donnie	call	call	2	stack.Donnie.3	0	1	17761	-3	0.3847	0.7490	0.0660	hand	27	24		donnie.action.call.3@6	7.2	11.0	9.1	11.0	54.6	rides@51	54.6	54.6	47.0	294.1	12	0
+2	Donnie	bet	push a bet	2	stack.Donnie.0	0	2	20309	-3	0.3404	0.7430	0.0094	hand	27	28		donnie.action.push-a-bet.3@6	7.3	6.8	9.2	6.8	50.7	rides@55	50.7	50.7	45.7	286.1	12	0
+2	Donnie	bet	push a bet	2	stack.Donnie.1	1	2	20309	-3	0.3888	0.7430	0.0729	hand	27	28		donnie.action.push-a-bet.3@6	6.9	5.7	8.5	5.7	53.8	rides@55	53.8	53.8	45.8	355.3	15	0
+2	Donnie	ante	ante	2	stack.You.8	0	1	22573	-3	0.3455	0.7790	0.0096	hand	27	28		donnie.action.push-a-bet.3@6	10.4	8.0	10.4	8.0	50.7	rides@55	50.7	50.7	46.2	335.7	14	0
+2	Vince	ante	ante	0	stack.Vince.2	0	1	22603	-1	-0.3915	0.7490	0.0290	hand	13	28		vince.action.push-a-bet.1@3	10.2	12.2	10.3	12.2	50.8	rides@41	50.8	50.8	46.0	357.1	15	0
+2	Donnie	call	call	0	stack.You.9	0	1	24988	0	0.3888	0.7790	0.0724	hand	20	24		donnie.action.call.1@5	6.9	5.9	8.2	5.9	54.6	rides@44	54.6	54.6	47.1	318.6	13	0
+2	Donnie	ante	ante	0	stack.You.6	0	1	28373	-3	0.3391	0.7730	0.0108	hand	23	28		donnie.action.push-a-bet.1@5	7.7	8.5	9.4	8.5	50.7	rides@51	50.7	50.7	44.9	326.2	14	0
+2	Vince	ante	ante	2	stack.Vince.3	0	1	28403	-1	-0.3533	0.7490	0.0840	hand	13	24		vince.action.push-a-bet.3@3	18.3	13.3	18.3	13.3	58.1	rides@37	58.1	58.1	47.6	274.5	11	0
+2	Donnie	bet	push a bet	0	stack.You.7	0	1	29464	0	0.3915	0.7730	0.0661	hand	20	28		donnie.action.push-a-bet.1@5	9.0	10.0	9.2	10.0	53.8	rides@48	53.8	53.8	46.7	385.3	16	0
+2	Vince	call	call	2	stack.Vince.0	0	1	29921	-3	-0.3976	0.7430	0.0284	hand	19	32		vince.action.call.3@4	6.0	6.3	7.1	6.3	51.2	rides@51	51.2	51.2	48.0	348.4	14	0
+2	Donnie	bet	push a bet	1	stack.You.4	1	2	31185	-3	0.3880	0.7670	0.0669	hand	19	24		donnie.action.push-a-bet.2@4	8.0	9.3	8.4	9.3	54.6	rides@43	54.6	54.6	45.7	400.0	17	0
+2	Donnie	bet	push a bet	1	stack.Vince.5	0	2	31185	-3	0.3395	0.7670	0.0060	hand	19	24		donnie.action.push-a-bet.2@4	5.4	4.0	7.2	4.0	50.7	rides@43	50.7	50.7	45.0	281.9	12	0
+2	Vince	raise	raise	2	stack.Vince.15	0	4	31515	-1	-0.4990	0.9400	0.0000	hand	37	28		vince.action.raise.3@9	9.2	5.4	10.3	5.4	55.5	rides@65	55.5	55.5	44.0	253.6	11	0
+2	Vince	raise	raise	2	stack.Vince.16	1	4	31515	-1	-0.4990	0.9400	0.0000	hand	37	28		vince.action.raise.3@9	9.2	5.4	10.3	5.4	55.5	rides@65	55.5	55.5	46.9	340.6	14	0
+2	Vince	raise	raise	2	stack.Vince.17	2	4	31515	-1	-0.4990	0.9400	0.0000	hand	37	28		vince.action.raise.3@9	9.2	5.4	10.3	5.4	55.5	rides@65	55.5	55.5	45.1	215.1	9	0
+2	Vince	raise	raise	2	stack.Vince.18	3	4	31515	-1	-0.4990	0.9400	0.0000	hand	37	28		vince.action.raise.3@9	9.2	5.4	10.3	5.4	55.5	rides@65	55.5	55.5	45.5	307.6	13	0
+2	Donnie	call	call	1	stack.Sal.8	0	2	31748	0	0.3457	0.7610	0.0087	hand	16	24		donnie.action.call.2@4	9.9	7.4	9.9	7.4	50.7	rides@40	50.7	50.7	45.8	309.8	13	0
+2	Donnie	call	call	1	stack.Sal.9	1	2	31748	0	0.3841	0.7610	0.0708	hand	16	24		donnie.action.call.2@4	6.9	8.5	8.4	8.5	54.6	rides@40	54.6	54.6	47.7	417.8	17	0
+2	Donnie	ante	ante	1	stack.Donnie.5	0	1	33290	-2	0.3426	0.7550	0.0037	hand	18	24		donnie.action.push-a-bet.2@4	6.1	2.0	6.9	2.0	50.7	rides@42	50.7	50.7	45.4	329.8	14	0
+2	Vince	ante	ante	0	stack.You.7	0	1	33320	0	-0.3964	0.8090	0.0251	hand	12	28		vince.action.push-a-bet.1@3	7.3	7.0	8.2	7.0	50.8	rides@40	50.8	50.8	46.7	362.6	15	0
+2	Donnie	raise	raise	1	stack.Donnie.2	1	2	35203	-1	0.3469	0.7490	0.0058	hand	21	24		donnie.action.raise.2@5	13.7	6.3	13.7	6.3	50.7	rides@45	50.7	50.7	47.9	371.7	15	0
+2	Donnie	raise	raise	1	stack.Sal.11	0	2	35203	-1	0.3917	0.7550	0.0724	hand	21	24		donnie.action.raise.2@5	8.3	6.2	8.9	6.2	54.6	rides@45	54.6	54.6	47.5	320.9	13	0
+2	Vince	call	call	0	stack.You.4	0	2	35805	-3	-0.3910	0.8030	0.0255	hand	15	28		vince.action.call.1@3	8.3	12.2	9.9	12.2	50.8	rides@43	50.8	50.8	45.9	356.2	15	0
+2	Vince	call	call	0	stack.You.9	1	2	35805	-3	-0.3520	0.8030	0.0873	hand	15	28		vince.action.call.1@3	17.0	11.6	17.0	11.6	55.5	rides@43	55.5	55.5	45.9	333.2	14	0
+2	Donnie	call	call	2	stack.Donnie.3	0	1	36221	-3	0.3901	0.7490	0.0720	hand	27	24		donnie.action.call.3@6	7.4	6.0	8.2	6.0	54.6	rides@51	54.6	54.6	45.8	355.5	15	0
+2	Vince	call	call	1	stack.You.10	0	1	36327	-1	-0.3913	0.7970	0.0239	hand	13	48		vince.action.call.2@3	7.7	12.2	9.8	12.2	53.3	rides@61	53.3	53.3	46.1	335.0	14	0
+2	Vince	bet	push a bet	1	stack.You.6	0	2	37282	-2	-0.3530	0.7970	0.0914	hand	14	48		vince.action.push-a-bet.2@3	17.4	12.8	17.4	12.8	57.1	rides@62	57.1	57.1	45.4	351.9	15	0
+2	Vince	bet	push a bet	1	stack.Vince.8	1	2	37282	-2	-0.3956	0.7910	0.0230	hand	14	48		vince.action.push-a-bet.2@3	13.0	8.2	13.0	8.2	53.3	rides@62	53.3	53.3	47.3	319.8	13	0
+2	Donnie	ante	ante	2	stack.Donnie.0	0	1	39081	-3	0.3420	0.7430	0.0045	hand	27	28		donnie.action.push-a-bet.3@6	6.2	2.2	7.5	2.2	50.7	rides@55	50.7	50.7	45.8	332.3	14	0
+2	Vince	ante	ante	2	stack.You.9	0	1	39111	-1	-0.3910	0.8450	0.0255	hand	13	24		vince.action.push-a-bet.3@3	8.3	12.2	10.1	12.2	52.1	rides@37	52.1	52.1	46.1	357.3	15	0
+2	Donnie	bet	push a bet	2	stack.Donnie.1	0	1	40401	-3	0.3892	0.7430	0.0673	hand	27	28		donnie.action.push-a-bet.3@6	7.9	8.9	8.4	8.9	53.8	rides@55	53.8	53.8	46.5	383.7	16	0
+2	Vince	call	call	0	stack.You.7	0	1	40805	-3	-0.3913	0.8390	0.0239	hand	15	28		vince.action.call.1@3	7.7	12.2	10.1	12.2	50.8	rides@43	50.8	50.8	46.0	403.1	17	0
+2	Donnie	call	call	0	stack.Donnie.15	0	1	41029	-3	0.4970	0.9400	0.0000	hand	23	24		donnie.action.call.1@5	7.2	5.6	8.9	5.6	54.6	rides@47	54.6	54.6	47.9	299.7	12	0
+2	Vince	call	call	2	stack.You.4	0	1	41139	-1	-0.3956	0.8330	0.0230	hand	17	32		vince.action.call.3@4	6.6	8.2	7.5	8.2	51.2	rides@49	51.2	51.2	47.4	320.7	13	0
+2	Vince	call	call	0	stack.You.8	0	2	42583	-1	-0.3503	0.8330	0.0919	hand	13	28		vince.action.call.1@3	15.7	10.7	15.7	10.7	55.5	rides@41	55.5	55.5	45.6	262.7	11	0
+2	Vince	call	call	0	stack.You.12	1	2	42583	-1	-0.3922	0.8270	0.0292	hand	13	28		vince.action.call.1@3	15.0	11.6	15.0	11.6	50.8	rides@41	50.8	50.8	46.8	432.8	18	0
+2	Donnie	ante	ante	1	stack.Donnie.18	0	1	43506	-2	0.3901	0.7490	0.0720	hand	18	24		donnie.action.push-a-bet.2@4	7.4	6.0	8.2	6.0	54.6	rides@42	54.6	54.6	48.0	348.8	14	0
+2	Vince	ante	ante	1	stack.You.6	0	1	43536	0	-0.3532	0.8270	0.0887	hand	12	48		vince.action.push-a-bet.2@3	17.6	12.6	17.6	12.6	57.1	rides@60	57.1	57.1	47.6	274.4	11	0
+2	Donnie	bet	push a bet	1	stack.Donnie.19	0	1	44609	-3	0.3426	0.7490	0.0037	hand	19	24		donnie.action.push-a-bet.2@4	6.1	2.0	6.9	2.0	50.7	rides@43	50.7	50.7	47.1	365.1	15	0
+2	Donnie	bet	push a bet	2	stack.Donnie.16	0	2	46226	-2	0.3892	0.7430	0.0673	hand	26	28		donnie.action.push-a-bet.3@6	7.9	8.9	8.4	8.9	53.8	rides@54	53.8	53.8	47.4	367.9	15	0
+2	Donnie	bet	push a bet	2	stack.Donnie.17	1	2	46226	-2	0.3469	0.7430	0.0058	hand	26	28		donnie.action.push-a-bet.3@6	9.3	6.3	9.3	6.3	50.7	rides@54	50.7	50.7	46.6	291.6	12	0
+2	Donnie	call	top up	0	stack.Donnie.20	0	2	46720	0	0.4970	0.9400	0.0000	none					-1000.0	-1000.0	0.0	0.0	45.2	world@14	-1000.0	-1000.0	-1000.0	0.0	0	0
+2	Donnie	call	top up	0	stack.Donnie.21	1	2	46720	0	0.4970	0.9400	0.0000	none					-1000.0	-1000.0	0.0	0.0	44.8	world@20	-1000.0	-1000.0	-1000.0	0.0	0	0
+2	Donnie	ante	ante	2	stack.You.9	0	1	48128	0	0.3451	0.8510	0.0081	hand	24	28		donnie.action.push-a-bet.3@6	9.5	6.6	9.5	6.6	50.7	rides@52	50.7	50.7	46.2	335.3	14	0
+2	Vince	ante	ante	2	stack.You.10	0	1	48158	-2	-0.3979	0.8210	0.0233	hand	14	24		vince.action.push-a-bet.3@3	7.2	6.1	7.2	6.1	52.1	rides@38	52.1	52.1	47.0	364.4	15	0
+2	Donnie	bet	push a bet	1	stack.Vince.11	0	1	49365	-3	0.3448	0.8450	0.0102	hand	19	24		donnie.action.push-a-bet.2@4	10.1	8.2	10.5	8.2	50.7	rides@43	50.7	50.7	47.4	367.6	15	0
+2	Vince	call	call	2	stack.You.13	0	1	49727	-1	-0.3509	0.8210	0.0871	hand	17	32		vince.action.call.3@4	12.3	10.6	12.4	10.6	55.4	rides@49	55.4	55.4	47.6	321.9	13	0
+2	Donnie	bet	push a bet	2	stack.You.6	0	2	50875	-1	0.3445	0.8390	0.0099	hand	25	28		donnie.action.push-a-bet.3@6	9.8	7.8	10.2	7.8	50.7	rides@53	50.7	50.7	47.5	345.2	14	0
+2	Donnie	bet	push a bet	2	stack.You.8	1	2	50875	-1	0.3868	0.8330	0.0678	hand	25	28		donnie.action.push-a-bet.3@6	13.5	8.9	13.5	8.9	53.8	rides@53	53.8	53.8	47.4	296.5	12	0
+2	Vince	call	call	0	stack.You.11	1	2	50958	-2	-0.3469	0.8150	0.0887	hand	14	28		vince.action.call.1@3	13.9	7.5	13.9	7.5	55.5	rides@42	55.5	55.5	45.3	328.8	14	0
+2	Vince	call	call	0	stack.Vince.2	0	2	50958	-2	-0.3928	0.8150	0.0237	hand	14	28		vince.action.call.1@3	7.3	10.7	9.4	10.7	50.8	rides@42	50.8	50.8	47.0	317.7	13	0
+2	Donnie	ante	ante	0	stack.Sal.14	0	1	52014	-2	0.3437	0.8270	0.0109	hand	22	28		donnie.action.push-a-bet.1@5	9.6	8.5	10.7	8.5	50.7	rides@50	50.7	50.7	45.6	330.8	14	0
+2	Vince	ante	ante	0	stack.You.8	0	1	52044	0	-0.3961	0.8450	0.0276	hand	12	28		vince.action.push-a-bet.1@3	8.5	7.4	8.5	7.4	50.8	rides@40	50.8	50.8	46.6	361.9	15	0
+2	Donnie	bet	push a bet	0	stack.Vince.12	0	1	53116	0	0.3886	0.8270	0.0735	hand	20	28		donnie.action.push-a-bet.1@5	6.8	5.7	8.6	5.7	53.8	rides@48	53.8	53.8	46.5	384.0	16	0
+2	Donnie	call	call	0	stack.Vince.10	0	1	53916	0	0.3852	0.8210	0.0681	hand	20	24		donnie.action.call.1@5	7.8	9.3	8.2	9.3	54.6	rides@44	54.6	54.6	47.0	294.4	12	0
+2	Donnie	bet	push a bet	1	stack.Sal.12	0	2	55152	0	0.3414	0.8150	0.0050	hand	16	24		donnie.action.push-a-bet.2@4	6.1	2.6	7.5	2.6	50.7	rides@40	50.7	50.7	45.6	285.6	12	0
+2	Donnie	bet	push a bet	1	stack.Sal.13	1	2	55152	0	0.3851	0.8150	0.0717	hand	16	24		donnie.action.push-a-bet.2@4	6.8	7.5	8.2	7.5	54.6	rides@40	54.6	54.6	45.2	350.5	15	0
+2	Donnie	call	call	1	stack.Donnie.20	0	2	55667	-1	0.3402	0.8090	0.0102	hand	17	24		donnie.action.call.2@4	7.6	7.6	9.3	7.6	50.7	rides@41	50.7	50.7	45.3	261.2	11	0
+2	Donnie	call	call	1	stack.Donnie.21	1	2	55667	-1	0.3862	0.8090	0.0674	hand	17	24		donnie.action.call.2@4	8.0	9.3	8.2	9.3	54.6	rides@41	54.6	54.6	48.2	374.2	15	0
+2	Donnie	ante	ante	2	stack.Donnie.18	0	1	57160	0	0.3414	0.8030	0.0051	hand	24	28		donnie.action.push-a-bet.3@6	6.1	2.7	7.7	2.7	50.7	rides@52	50.7	50.7	45.7	331.7	14	0
+2	Vince	ante	ante	1	stack.You.6	0	1	57190	-2	-0.3925	0.8390	0.0286	hand	14	48		vince.action.push-a-bet.2@3	9.7	11.1	9.7	11.1	53.3	rides@62	53.3	53.3	46.2	358.1	15	0
+2	Donnie	raise	raise	2	stack.Donnie.16	1	2	59479	-1	0.3464	0.7970	0.0109	hand	17	24		donnie.action.raise.3@4	15.5	9.6	15.5	9.6	50.7	rides@41	50.7	50.7	47.8	370.8	15	0
+2	Donnie	raise	raise	2	stack.Donnie.19	0	2	59479	-1	0.3899	0.8030	0.0685	hand	17	24		donnie.action.raise.3@4	7.7	8.0	8.1	8.0	54.6	rides@41	54.6	54.6	47.1	318.2	13	0
+2	Donnie	bet	push a bet	0	stack.Donnie.17	0	2	60446	-2	0.3848	0.7970	0.0703	hand	22	28		donnie.action.push-a-bet.1@5	7.2	8.3	8.1	8.3	53.8	rides@50	53.8	53.8	47.1	294.9	12	0
+2	Donnie	bet	push a bet	0	stack.Donnie.38	1	2	60446	-2	0.3416	0.7910	0.0061	hand	22	28		donnie.action.push-a-bet.1@5	11.4	3.5	11.4	3.5	50.7	rides@50	50.7	50.7	46.5	383.8	16	0
+2	Donnie	ante	ante	0	stack.You.8	0	1	61815	-1	0.3452	0.8330	0.0101	hand	21	28		donnie.action.push-a-bet.1@5	10.3	8.3	10.6	8.3	50.7	rides@49	50.7	50.7	45.8	332.3	14	0
+2	Vince	ante	ante	2	stack.You.9	0	1	61845	-3	-0.3506	0.8390	0.0898	hand	15	24		vince.action.push-a-bet.3@3	15.8	10.5	15.8	10.5	58.1	rides@39	58.1	58.1	47.2	271.8	11	0
+2	Donnie	bet	push a bet	1	stack.You.5	0	1	63824	0	0.3462	0.8270	0.0106	hand	16	24		donnie.action.push-a-bet.2@4	11.0	9.2	11.2	9.2	50.7	rides@40	50.7	50.7	47.6	369.0	15	0
+2	Vince	call	call	2	stack.Vince.11	0	1	65552	0	-0.3923	0.8330	0.0277	hand	16	32		vince.action.call.3@4	8.9	11.1	9.6	11.1	51.2	rides@48	51.2	51.2	47.3	343.2	14	0
+2	Donnie	bet	push a bet	2	stack.You.6	1	2	67039	-1	0.3873	0.8210	0.0731	hand	25	28		donnie.action.push-a-bet.3@6	6.5	6.1	8.5	6.1	53.8	rides@53	53.8	53.8	45.8	400.7	17	0
+2	Donnie	bet	push a bet	2	stack.Donnie.38	0	2	67039	-1	0.3390	0.8210	0.0106	hand	25	28		donnie.action.push-a-bet.3@6	7.5	8.3	9.3	8.3	50.7	rides@53	50.7	50.7	45.3	283.4	12	0
+2	Donnie	raise	raise	1	stack.You.2	1	4	67528	0	0.3895	0.8150	0.0736	hand	20	24		donnie.action.raise.2@5	7.2	5.6	8.8	5.6	54.6	rides@44	54.6	54.6	45.8	378.6	16	0
+2	Donnie	raise	raise	1	stack.Donnie.16	2	4	67528	0	0.3402	0.8090	0.0062	hand	20	24		donnie.action.raise.2@5	11.0	8.3	12.6	8.3	50.7	rides@44	50.7	50.7	48.2	373.6	15	0
+2	Donnie	raise	raise	1	stack.Donnie.18	0	4	67528	0	0.3452	0.8150	0.0081	hand	20	24		donnie.action.raise.2@5	9.5	6.6	9.5	6.6	50.7	rides@44	50.7	50.7	46.3	266.6	11	0
+2	Donnie	raise	raise	1	stack.Donnie.19	3	4	67528	0	0.3901	0.8090	0.0681	hand	20	24		donnie.action.raise.2@5	13.7	13.1	14.1	13.1	54.6	rides@44	54.6	54.6	46.5	268.0	11	0
+1987	Donnie	ante	ante	2	stack.Donnie.14	0	1	3364	0	0.3394	0.7850	0.0072	hand	24	28		donnie.action.push-a-bet.3@6	6.0	5.0	7.9	5.0	50.7	rides@52	50.7	50.7	45.4	329.6	14	0
+1987	Vince	ante	ante	1	stack.Vince.14	0	1	3394	-2	-0.3986	0.7850	0.0262	hand	14	48		vince.action.push-a-bet.2@3	8.1	4.9	8.1	4.9	53.3	rides@62	53.3	53.3	47.0	364.6	15	0
+1987	Vince	call	call	0	stack.Vince.12	0	1	5010	-2	-0.3986	0.7790	0.0225	hand	14	28		vince.action.call.1@3	7.2	6.0	7.2	6.0	50.8	rides@42	50.8	50.8	46.8	410.2	17	0
+1987	Donnie	call	call	1	stack.Donnie.12	0	1	5346	-2	0.3394	0.7790	0.0035	hand	18	24		donnie.action.call.2@4	4.6	2.6	5.8	2.6	50.7	rides@42	50.7	50.7	46.6	338.5	14	0
+1987	Donnie	bet	push a bet	1	stack.Donnie.10	1	2	6725	-3	0.3421	0.7730	0.0089	hand	19	24		donnie.action.push-a-bet.2@4	12.5	6.3	12.5	6.3	50.7	rides@43	50.7	50.7	46.5	384.3	16	0
+1987	Donnie	bet	push a bet	1	stack.Donnie.13	0	2	6725	-3	0.3879	0.7790	0.0722	hand	19	24		donnie.action.push-a-bet.2@4	6.7	6.1	8.1	6.1	54.6	rides@43	54.6	54.6	47.6	298.2	12	0
+1987	Donnie	ante	ante	0	stack.Donnie.11	0	1	8620	0	0.3877	0.7730	0.0721	hand	20	28		donnie.action.push-a-bet.1@5	6.6	6.2	8.0	6.2	53.8	rides@48	53.8	53.8	47.7	346.5	14	0
+1987	Vince	ante	ante	2	stack.Vince.13	0	1	8650	-2	-0.3501	0.7790	0.0902	hand	14	24		vince.action.push-a-bet.3@3	15.5	10.2	15.5	10.2	58.1	rides@38	58.1	58.1	47.1	271.4	11	0
+1987	Donnie	bet	push a bet	2	stack.Donnie.8	0	1	9648	0	0.3428	0.7670	0.0061	hand	24	28		donnie.action.push-a-bet.3@6	7.4	3.8	8.0	3.8	50.7	rides@52	50.7	50.7	47.4	367.4	15	0
+1987	Donnie	bet	push a bet	0	stack.Donnie.6	1	2	11089	-3	0.3431	0.7610	0.0072	hand	23	28		donnie.action.push-a-bet.1@5	12.3	4.9	12.3	4.9	50.7	rides@51	50.7	50.7	47.2	342.5	14	0
+1987	Donnie	bet	push a bet	0	stack.Donnie.9	0	2	11089	-3	0.3890	0.7670	0.0693	hand	23	28		donnie.action.push-a-bet.1@5	7.4	7.4	7.8	7.4	53.8	rides@51	53.8	53.8	45.6	376.4	16	0
+1987	Donnie	ante	ante	2	stack.You.14	0	1	12811	-1	0.3428	0.7910	0.0053	hand	25	28		donnie.action.push-a-bet.3@6	7.1	3.2	7.8	3.2	50.7	rides@53	50.7	50.7	45.9	333.1	14	0
+1987	Vince	ante	ante	0	stack.Vince.10	0	1	12841	-3	-0.3959	0.7730	0.0279	hand	15	28		vince.action.push-a-bet.1@3	8.6	7.7	8.6	7.7	50.8	rides@43	50.8	50.8	46.6	361.7	15	0
+1987	Vince	bet	push a bet	1	stack.Vince.11	0	1	15797	-3	-0.3503	0.7730	0.0901	hand	15	48		vince.action.push-a-bet.2@3	15.6	10.3	15.6	10.3	57.1	rides@63	57.1	57.1	43.4	250.2	11	0
+1987	Donnie	raise	raise	2	stack.You.12	0	3	16063	-1	0.3440	0.7850	0.0064	hand	17	24		donnie.action.raise.3@4	8.4	4.6	8.4	4.6	50.7	rides@41	50.7	50.7	47.4	344.3	14	0
+1987	Donnie	raise	raise	2	stack.You.13	1	3	16063	-1	0.3868	0.7850	0.0676	hand	17	24		donnie.action.raise.3@4	7.9	9.1	8.3	9.1	54.6	rides@41	54.6	54.6	47.3	296.4	12	0
+1987	Donnie	raise	raise	2	stack.Vince.13	2	3	16063	-1	0.3407	0.7790	0.0045	hand	17	24		donnie.action.raise.3@4	10.6	7.7	11.9	7.7	50.7	rides@41	50.7	50.7	46.6	384.7	16	0
+1987	Vince	call	call	1	stack.Vince.8	0	2	16589	-3	-0.3952	0.7670	0.0251	hand	15	48		vince.action.call.2@3	7.4	8.2	8.7	8.2	53.3	rides@63	53.3	53.3	47.1	436.2	18	0
+1987	Vince	call	call	1	stack.Vince.9	1	2	16589	-3	-0.3490	0.7670	0.0873	hand	15	48		vince.action.call.2@3	15.2	9.0	15.2	9.0	57.1	rides@63	57.1	57.1	46.6	222.1	9	0
+1987	Donnie	bet	push a bet	1	stack.Donnie.9	1	2	17598	-2	0.3455	0.7730	0.0046	hand	18	24		donnie.action.push-a-bet.2@4	12.5	4.6	12.5	4.6	50.7	rides@42	50.7	50.7	45.9	310.5	13	0
+1987	Donnie	bet	push a bet	1	stack.Vince.14	0	2	17598	-2	0.3845	0.7790	0.0717	hand	18	24		donnie.action.push-a-bet.2@4	6.9	7.9	8.4	7.9	54.6	rides@42	54.6	54.6	47.3	343.7	14	0
+1987	Vince	raise	raise	0	stack.Vince.4	2	4	18009	-3	-0.3948	0.7550	0.0238	hand	71	24		vince.action.raise.1@17	7.3	8.8	8.1	8.8	50.2	rides@95	50.2	50.2	46.7	455.5	19	0
+1987	Vince	raise	raise	0	stack.Vince.5	3	4	18009	-3	-0.3531	0.7550	0.0909	hand	71	24		vince.action.raise.1@17	12.5	12.8	12.7	12.8	55.8	rides@95	55.8	55.8	42.5	202.5	9	0
+1987	Vince	raise	raise	0	stack.Vince.6	0	4	18009	-3	-0.3949	0.7610	0.0262	hand	15	28		vince.action.raise.1@3	7.8	8.4	8.3	8.4	50.8	rides@43	50.8	50.8	45.9	356.0	15	0
+1987	Vince	raise	raise	0	stack.Vince.7	1	4	18009	-3	-0.3508	0.7610	0.0872	hand	15	28		vince.action.raise.1@3	16.2	10.5	16.2	10.5	55.5	rides@43	55.5	55.5	44.8	258.0	11	0
+1987	Donnie	raise	raise	1	stack.Donnie.6	1	4	18177	-3	0.3448	0.7670	0.0054	hand	23	24		donnie.action.raise.2@5	12.3	4.4	12.3	4.4	50.7	rides@47	50.7	50.7	46.9	316.8	13	0
+1987	Donnie	raise	raise	1	stack.Donnie.8	2	4	18177	-3	0.3900	0.7670	0.0665	hand	23	24		donnie.action.raise.2@5	13.9	13.9	14.4	13.9	54.6	rides@47	54.6	54.6	48.3	423.2	17	0
+1987	Donnie	raise	raise	1	stack.Donnie.11	3	4	18177	-3	0.3420	0.7610	0.0045	hand	23	24		donnie.action.raise.2@5	16.4	7.6	16.4	7.6	50.7	rides@47	50.7	50.7	46.0	242.3	10	0
+1987	Donnie	raise	raise	1	stack.Sal.14	0	4	18177	-3	0.3862	0.7730	0.0683	hand	23	24		donnie.action.raise.2@5	7.8	8.7	8.1	8.7	54.6	rides@47	54.6	54.6	48.1	349.3	14	0
+1987	Vince	call	call	2	stack.Vince.2	0	2	18757	-3	-0.3915	0.7490	0.0290	hand	19	32		vince.action.call.3@4	8.6	12.2	10.2	12.2	51.2	rides@51	51.2	51.2	48.5	449.2	18	0
+1987	Vince	call	call	2	stack.Vince.3	1	2	18757	-3	-0.3533	0.7490	0.0840	hand	19	32		vince.action.call.3@4	13.9	13.3	13.9	13.3	55.4	rides@51	55.4	55.4	45.7	263.4	11	0
+1987	Donnie	ante	ante	1	stack.Donnie.7	0	1	20027	-1	0.3872	0.7610	0.0692	hand	17	24		donnie.action.push-a-bet.2@4	7.4	7.8	7.8	7.8	54.6	rides@41	54.6	54.6	47.6	345.5	14	0
+1987	Vince	ante	ante	1	stack.You.9	0	1	20057	-3	-0.3990	0.8450	0.0296	hand	15	48		vince.action.push-a-bet.2@3	10.1	5.8	10.1	5.8	53.3	rides@63	53.3	53.3	47.0	364.3	15	0
+1987	Donnie	bet	push a bet	2	stack.Donnie.4	0	1	21630	-2	0.3432	0.7550	0.0048	hand	26	28		donnie.action.push-a-bet.3@6	7.1	3.0	7.7	3.0	50.7	rides@54	50.7	50.7	47.4	367.8	15	0
+1987	Vince	call	call	0	stack.You.7	0	1	22113	-3	-0.3928	0.8390	0.0271	hand	15	28		vince.action.call.1@3	8.8	10.6	9.1	10.6	50.8	rides@43	50.8	50.8	46.1	404.0	17	0
+1987	Vince	call	call	1	stack.You.8	0	1	22635	-1	-0.3479	0.8390	0.0861	hand	13	48		vince.action.call.2@3	14.8	8.4	14.8	8.4	57.1	rides@61	57.1	57.1	45.3	328.7	14	0
+1987	Vince	call	call	2	stack.You.5	0	2	23645	-3	-0.3978	0.8330	0.0252	hand	19	32		vince.action.call.3@4	5.1	5.6	7.3	5.6	51.2	rides@51	51.2	51.2	45.6	376.4	16	0
+1987	Vince	call	call	2	stack.You.6	1	2	23645	-3	-0.3478	0.8330	0.0914	hand	19	32		vince.action.call.3@4	10.3	8.8	11.1	8.8	55.4	rides@51	55.4	55.4	45.1	260.0	11	0
+1987	Donnie	ante	ante	2	stack.Donnie.5	0	1	24626	-2	0.3849	0.7550	0.0729	hand	26	28		donnie.action.push-a-bet.3@6	6.7	7.3	8.7	7.3	53.8	rides@54	53.8	53.8	47.5	345.0	14	0
+1987	Vince	ante	ante	0	stack.You.3	0	1	24656	0	-0.3970	0.8270	0.0248	hand	12	28		vince.action.push-a-bet.1@3	7.3	6.4	7.9	6.4	50.8	rides@40	50.8	50.8	46.8	363.3	15	0
+1987	Donnie	bet	push a bet	0	stack.Donnie.2	0	1	25689	-3	0.3465	0.7490	0.0100	hand	23	28		donnie.action.push-a-bet.1@5	11.0	8.9	11.0	8.9	50.7	rides@51	50.7	50.7	47.6	369.3	15	0
+1987	Vince	call	call	0	stack.You.4	0	1	26056	0	-0.3489	0.8270	0.0843	hand	12	28		vince.action.call.1@3	15.6	9.7	15.6	9.7	55.5	rides@40	55.5	55.5	43.6	251.0	11	0
+1987	Vince	bet	push a bet	0	stack.You.2	1	2	27779	-1	-0.3479	0.8210	0.0907	hand	13	28		vince.action.push-a-bet.1@3	14.3	8.5	14.3	8.5	55.5	rides@41	55.5	55.5	45.3	328.5	14	0
+1987	Vince	bet	push a bet	0	stack.You.14	0	2	27779	-1	-0.3943	0.8210	0.0292	hand	13	28		vince.action.push-a-bet.1@3	9.7	9.6	9.7	9.6	50.8	rides@41	50.8	50.8	46.3	359.2	15	0
+1987	Donnie	call	call	2	stack.Donnie.0	1	2	28101	-3	0.3404	0.7430	0.0094	hand	27	24		donnie.action.call.3@6	12.3	6.8	12.3	6.8	50.7	rides@51	50.7	50.7	45.6	285.6	12	0
+1987	Donnie	call	call	2	stack.Donnie.3	0	2	28101	-3	0.3847	0.7490	0.0660	hand	27	24		donnie.action.call.3@6	7.2	11.0	9.1	11.0	54.6	rides@51	54.6	54.6	48.1	397.0	16	0
+1987	Donnie	ante	ante	0	stack.Donnie.1	0	1	29940	0	0.3888	0.7430	0.0729	hand	20	28		donnie.action.push-a-bet.1@5	6.9	5.7	8.4	5.7	53.8	rides@48	53.8	53.8	47.9	347.8	14	0
+1987	Vince	ante	ante	1	stack.You.12	0	1	29970	-2	-0.3981	0.8150	0.0235	hand	14	48		vince.action.push-a-bet.2@3	7.3	5.8	7.3	5.8	53.3	rides@62	53.3	53.3	47.0	364.6	15	0
+1987	Donnie	bet	push a bet	2	stack.Donnie.15	0	1	31146	-2	0.4970	0.9400	0.0000	hand	26	28		donnie.action.push-a-bet.3@6	7.2	5.6	9.1	5.6	53.8	rides@54	53.8	53.8	46.7	385.4	16	0
+1987	Donnie	ante	ante	2	stack.You.9	0	1	32425	-3	0.3428	0.7670	0.0053	hand	27	28		donnie.action.push-a-bet.3@6	7.1	3.2	7.8	3.2	50.7	rides@55	50.7	50.7	45.9	333.1	14	0
+1987	Vince	ante	ante	2	stack.You.13	0	1	32455	-1	-0.3470	0.8150	0.0860	hand	13	24		vince.action.push-a-bet.3@3	14.4	7.8	14.4	7.8	58.1	rides@37	58.1	58.1	46.6	268.3	11	0
+1987	Vince	raise	raise	1	stack.You.10	0	2	34390	-2	-0.3978	0.8090	0.0241	hand	14	52		vince.action.raise.2@3	7.3	5.9	7.3	5.9	51.8	rides@66	51.8	51.8	46.7	409.3	17	0
+1987	Vince	raise	raise	1	stack.You.11	1	2	34390	-2	-0.3493	0.8090	0.0914	hand	14	52		vince.action.raise.2@3	15.1	9.8	15.1	9.8	54.7	rides@66	54.7	54.7	43.5	250.8	11	0
+1987	Donnie	raise	raise	2	stack.Donnie.1	2	3	34710	-2	0.3407	0.7550	0.0045	hand	18	24		donnie.action.raise.3@4	10.6	7.7	11.9	7.7	50.7	rides@42	50.7	50.7	45.3	351.1	15	0
+1987	Donnie	raise	raise	2	stack.You.8	1	3	34710	-2	0.3868	0.7610	0.0676	hand	18	24		donnie.action.raise.3@4	7.9	9.1	8.3	9.1	54.6	rides@42	54.6	54.6	46.0	310.8	13	0
+1987	Donnie	raise	raise	2	stack.You.12	0	3	34710	-2	0.3440	0.7610	0.0064	hand	18	24		donnie.action.raise.3@4	8.4	4.6	8.4	4.6	50.7	rides@42	50.7	50.7	46.9	387.6	16	0
+1987	Vince	call	call	1	stack.Vince.8	0	1	35078	-2	-0.3936	0.8030	0.0226	hand	14	48		vince.action.call.2@3	7.1	10.2	9.3	10.2	53.3	rides@62	53.3	53.3	47.0	317.9	13	0
+1987	Donnie	bet	push a bet	0	stack.Donnie.15	0	2	37289	-3	0.3845	0.7550	0.0717	hand	23	28		donnie.action.push-a-bet.1@5	6.9	7.9	8.4	7.9	53.8	rides@51	53.8	53.8	45.1	304.9	13	0
+1987	Donnie	bet	push a bet	0	stack.Donnie.18	1	2	37289	-3	0.3901	0.7490	0.0720	hand	23	28		donnie.action.push-a-bet.1@5	13.0	6.0	13.0	6.0	53.8	rides@51	53.8	53.8	48.5	424.4	17	0
+1987	Vince	raise	raise	2	stack.Vince.2	5	6	37781	-3	-0.3925	0.7850	0.0286	hand	39	28		vince.action.raise.3@9	23.5	17.5	23.5	17.5	50.8	rides@67	50.8	50.8	47.2	319.0	13	0
+1987	Vince	raise	raise	2	stack.Vince.4	3	6	37781	-3	-0.3961	0.7910	0.0276	hand	39	28		vince.action.raise.3@9	16.5	10.5	16.5	10.5	50.8	rides@67	50.8	50.8	46.3	312.7	13	0
+1987	Vince	raise	raise	2	stack.Vince.5	4	6	37781	-3	-0.3506	0.7910	0.0898	hand	39	28		vince.action.raise.3@9	22.6	19.6	23.1	19.6	55.5	rides@67	55.5	55.5	45.6	376.4	16	0
+1987	Vince	raise	raise	2	stack.Vince.6	1	6	37781	-3	-0.3944	0.7970	0.0243	hand	39	28		vince.action.raise.3@9	11.9	9.1	11.9	9.1	50.8	rides@67	50.8	50.8	47.6	392.7	16	0
+1987	Vince	raise	raise	2	stack.Vince.7	2	6	37781	-3	-0.3516	0.7970	0.0888	hand	39	28		vince.action.raise.3@9	17.5	15.1	17.8	15.1	55.5	rides@67	55.5	55.5	44.9	326.3	14	0
+1987	Vince	raise	raise	2	stack.Vince.9	0	6	37781	-3	-0.3461	0.8030	0.0840	hand	39	28		vince.action.raise.3@9	10.8	8.0	11.2	8.0	55.5	rides@67	55.5	55.5	45.8	195.4	8	0
+1987	Donnie	call	top up	0	stack.Donnie.20	0	4	38107	-1	0.4970	0.9400	0.0000	alone	9007199254702884	0	38108		-1000.0	-1000.0	0.0	0.0	48.6	goes@2	-1000.0	-1000.0	-1000.0	0.0	0	0
+1987	Donnie	call	top up	0	stack.Donnie.21	1	4	38107	-1	0.4970	0.9400	0.0000	alone	9007199254702884	0	38108		-1000.0	-1000.0	0.0	0.0	46.5	goes@2	-1000.0	-1000.0	-1000.0	0.0	0	0
+1987	Donnie	call	top up	0	stack.Donnie.22	2	4	38107	-1	0.4970	0.9400	0.0000	alone	9007199254702884	0	38108		-1000.0	-1000.0	0.0	0.0	48.7	goes@2	-1000.0	-1000.0	-1000.0	0.0	0	0
+1987	Donnie	call	top up	0	stack.Donnie.23	3	4	38107	-1	0.4970	0.9400	0.0000	alone	9007199254702884	0	38108		-1000.0	-1000.0	0.0	0.0	47.1	goes@2	-1000.0	-1000.0	-1000.0	0.0	0	0
+1987	Donnie	ante	ante	1	stack.Donnie.39	0	1	39881	-3	0.3437	0.7970	0.0102	hand	19	24		donnie.action.push-a-bet.2@4	9.4	7.9	10.3	7.9	50.7	rides@43	50.7	50.7	45.6	330.8	14	0
+1987	Vince	ante	ante	0	stack.Vince.3	0	1	39911	-1	-0.3492	0.7850	0.0904	hand	13	28		vince.action.push-a-bet.1@3	15.0	9.4	15.0	9.4	55.5	rides@41	55.5	55.5	46.9	270.4	11	0
+1987	Donnie	bet	push a bet	1	stack.Donnie.37	0	1	40905	-3	0.3399	0.7910	0.0045	hand	19	24		donnie.action.push-a-bet.2@4	5.0	2.7	6.6	2.7	50.7	rides@43	50.7	50.7	46.7	362.6	15	0
+1987	Donnie	bet	push a bet	2	stack.Donnie.35	1	2	42318	-2	0.3402	0.7850	0.0051	hand	26	28		donnie.action.push-a-bet.3@6	10.7	3.0	10.7	3.0	50.7	rides@54	50.7	50.7	46.9	340.4	14	0
+1987	Donnie	bet	push a bet	2	stack.Donnie.38	0	2	42318	-2	0.3910	0.7910	0.0680	hand	26	28		donnie.action.push-a-bet.3@6	8.2	8.5	8.4	8.5	53.8	rides@54	53.8	53.8	45.9	378.8	16	0
+1987	Donnie	ante	ante	2	stack.You.9	0	1	43556	0	0.3390	0.8090	0.0106	hand	24	28		donnie.action.push-a-bet.3@6	7.5	8.3	9.3	8.3	50.7	rides@52	50.7	50.7	45.3	329.2	14	0
+1987	Vince	ante	ante	1	stack.Vince.13	0	1	43586	-2	-0.3989	0.7790	0.0298	hand	14	48		vince.action.push-a-bet.2@3	10.2	6.0	10.2	6.0	53.3	rides@62	53.3	53.3	46.9	364.2	15	0
+1987	Donnie	bet	push a bet	1	stack.Vince.3	0	1	44719	-1	0.3452	0.8030	0.0081	hand	17	24		donnie.action.push-a-bet.2@4	9.5	6.6	9.5	6.6	50.7	rides@41	50.7	50.7	47.4	368.0	15	0
+1987	Vince	call	call	2	stack.Vince.14	0	1	45117	-3	-0.3465	0.7790	0.0841	hand	19	32		vince.action.call.3@4	11.0	8.2	11.3	8.2	55.4	rides@51	55.4	55.4	47.2	248.6	10	0
+1987	Donnie	call	call	1	stack.You.8	0	1	45375	-1	0.3901	0.8030	0.0681	hand	17	24		donnie.action.call.2@4	7.9	8.3	8.2	8.3	54.6	rides@41	54.6	54.6	46.0	402.7	17	0
+1987	Vince	call	call	0	stack.Vince.11	0	1	45815	-1	-0.3985	0.7730	0.0250	hand	13	28		vince.action.call.1@3	7.7	5.0	7.7	5.0	50.8	rides@41	50.8	50.8	45.7	377.1	16	0
+1987	Donnie	bet	push a bet	2	stack.Donnie.7	1	2	46836	0	0.3902	0.7970	0.0734	hand	24	28		donnie.action.push-a-bet.3@6	7.4	5.7	8.8	5.7	53.8	rides@52	53.8	53.8	46.2	289.5	12	0
+1987	Donnie	bet	push a bet	2	stack.Donnie.39	0	2	46836	0	0.3402	0.7970	0.0062	hand	24	28		donnie.action.push-a-bet.3@6	5.8	3.9	7.8	3.9	50.7	rides@52	50.7	50.7	46.7	362.5	15	0
+1987	Donnie	call	call	0	stack.Donnie.37	0	2	48137	-3	0.3410	0.7910	0.0058	hand	23	24		donnie.action.call.1@5	6.0	3.4	7.8	3.4	50.7	rides@47	50.7	50.7	48.2	373.7	15	0
+1987	Donnie	call	call	0	stack.Donnie.38	1	2	48137	-3	0.3891	0.7910	0.0663	hand	23	24		donnie.action.call.1@5	8.4	9.7	8.7	9.7	54.6	rides@47	54.6	54.6	46.3	267.0	11	0
+1987	Donnie	ante	ante	1	stack.You.8	0	1	50534	-2	0.3391	0.8570	0.0064	hand	18	24		donnie.action.push-a-bet.2@4	5.5	4.5	7.3	4.5	50.7	rides@42	50.7	50.7	44.9	326.3	14	0
+1987	Vince	ante	ante	0	stack.Vince.12	0	1	50564	0	-0.3500	0.7730	0.0849	hand	12	28		vince.action.push-a-bet.1@3	16.0	10.3	16.0	10.3	55.5	rides@40	55.5	55.5	47.1	271.2	11	0
+1987	Donnie	bet	push a bet	0	stack.You.9	0	1	51614	-2	0.3887	0.8570	0.0719	hand	22	28		donnie.action.push-a-bet.1@5	6.9	6.1	8.1	6.1	53.8	rides@50	53.8	53.8	46.5	383.7	16	0
+1987	Vince	call	call	1	stack.Sal.14	0	1	52144	0	-0.3923	0.7670	0.0277	hand	12	48		vince.action.call.2@3	9.2	11.1	9.5	11.1	53.3	rides@60	53.3	53.3	47.3	343.4	14	0
+1987	Donnie	bet	push a bet	2	stack.You.6	0	2	53756	0	0.3447	0.8510	0.0075	hand	24	28		donnie.action.push-a-bet.3@6	9.0	5.8	9.0	5.8	50.7	rides@52	50.7	50.7	46.2	289.2	12	0
+1987	Donnie	bet	push a bet	2	stack.You.7	1	2	53756	0	0.3888	0.8510	0.0727	hand	24	28		donnie.action.push-a-bet.3@6	6.9	5.8	8.4	5.8	53.8	rides@52	53.8	53.8	45.9	401.9	17	0
+1987	Donnie	call	call	1	stack.You.4	0	2	54686	-2	0.3458	0.8450	0.0101	hand	18	24		donnie.action.call.2@4	10.6	8.5	10.7	8.5	50.7	rides@42	50.7	50.7	46.3	266.6	11	0
+1987	Donnie	call	call	1	stack.You.5	1	2	54686	-2	0.3890	0.8450	0.0708	hand	18	24		donnie.action.call.2@4	7.3	6.6	7.9	6.6	54.6	rides@42	54.6	54.6	45.7	377.0	16	0
+1987	Donnie	ante	ante	2	stack.You.2	0	1	55888	0	0.3463	0.8390	0.0040	hand	24	28		donnie.action.push-a-bet.3@6	8.6	5.1	8.6	5.1	50.7	rides@52	50.7	50.7	46.4	336.6	14	0
+1987	Vince	ante	ante	1	stack.Vince.10	0	1	55918	-2	-0.3539	0.7670	0.0888	hand	14	48		vince.action.push-a-bet.2@3	18.1	13.3	18.1	13.3	57.1	rides@62	57.1	57.1	43.9	275.1	12	0
+1987	Donnie	bet	push a bet	0	stack.You.3	0	1	57013	-3	0.3853	0.8390	0.0711	hand	23	28		donnie.action.push-a-bet.1@5	6.9	7.7	8.0	7.7	53.8	rides@51	53.8	53.8	46.1	380.5	16	0
+1987	Vince	call	call	2	stack.Sal.12	0	2	57384	0	-0.3954	0.7610	0.0227	hand	16	32		vince.action.call.3@4	6.8	8.5	7.5	8.5	51.2	rides@48	51.2	51.2	46.5	360.5	15	0
+1987	Vince	call	call	2	stack.Sal.13	1	2	57384	0	-0.3463	0.7610	0.0904	hand	16	32		vince.action.call.3@4	9.9	7.4	10.7	7.4	55.4	rides@48	55.4	55.4	45.0	327.0	14	0
+1987	Donnie	call	call	2	stack.Vince.3	0	1	57587	-1	0.3451	0.8330	0.0081	hand	25	24		donnie.action.call.3@6	9.5	6.6	9.5	6.6	50.7	rides@49	50.7	50.7	45.4	352.3	15	0
+1987	Donnie	bet	push a bet	1	stack.Vince.13	1	2	58699	-1	0.3445	0.8270	0.0099	hand	17	24		donnie.action.push-a-bet.2@4	14.1	7.8	14.1	7.8	50.7	rides@41	50.7	50.7	46.7	268.8	11	0
+1987	Donnie	bet	push a bet	1	stack.You.18	0	2	58699	-1	0.3872	0.8330	0.0721	hand	17	24		donnie.action.push-a-bet.2@4	6.6	6.4	8.0	6.4	54.6	rides@41	54.6	54.6	47.4	391.2	16	0
+1987	Vince	raise	raise	0	stack.Donnie.6	3	6	59248	0	-0.3488	0.7490	0.0853	hand	68	24		vince.action.raise.1@17	11.8	9.2	11.8	9.2	55.8	rides@92	55.8	55.8	46.9	363.7	15	0
+1987	Vince	raise	raise	0	stack.Donnie.8	0	6	59248	0	-0.3911	0.7550	0.0248	hand	12	28		vince.action.raise.1@3	8.1	12.2	9.9	12.2	50.8	rides@40	50.8	50.8	47.1	435.8	18	0
+1987	Vince	raise	raise	0	stack.Donnie.9	1	6	59248	0	-0.3479	0.7550	0.0900	hand	12	28		vince.action.raise.1@3	14.3	8.4	14.3	8.4	55.5	rides@40	55.5	55.5	44.0	253.2	11	0
+1987	Vince	raise	raise	0	stack.Donnie.11	2	6	59248	0	-0.3960	0.7490	0.0235	hand	12	28		vince.action.raise.1@3	13.0	10.7	13.0	10.7	50.8	rides@40	50.8	50.8	45.7	331.6	14	0
+1987	Vince	raise	raise	0	stack.Vince.0	4	6	59248	0	-0.3976	0.7430	0.0284	hand	68	24		vince.action.raise.1@17	10.7	6.3	10.7	6.3	50.2	rides@92	50.2	50.2	46.7	292.3	12	0
+1987	Vince	raise	raise	0	stack.Vince.1	5	6	59248	0	-0.3492	0.7430	0.0909	hand	68	24		vince.action.raise.1@17	16.4	13.9	16.8	13.9	55.8	rides@92	55.8	55.8	47.4	320.7	13	0
+1987	Donnie	call	call	0	stack.Donnie.7	3	4	59584	0	0.3437	0.8150	0.0109	hand	20	24		donnie.action.call.1@5	19.0	11.2	19.0	11.2	50.7	rides@44	50.7	50.7	45.8	401.0	17	0
+1987	Donnie	call	call	0	stack.Vince.11	2	4	59584	0	0.3886	0.8210	0.0735	hand	20	24		donnie.action.call.1@5	12.7	11.6	14.2	11.6	54.6	rides@44	54.6	54.6	46.3	382.3	16	0
+1987	Donnie	call	call	0	stack.Vince.14	0	4	59584	0	0.3868	0.8270	0.0678	hand	20	24		donnie.action.call.1@5	7.8	8.9	8.1	8.9	54.6	rides@44	54.6	54.6	47.1	435.6	18	0
+1987	Donnie	call	call	0	stack.Sal.11	1	4	59584	0	0.3448	0.8210	0.0102	hand	20	24		donnie.action.call.1@5	14.4	8.2	14.4	8.2	50.7	rides@44	50.7	50.7	44.6	256.9	11	0
+1987	Donnie	ante	ante	0	stack.You.9	0	1	61554	-2	0.3414	0.9230	0.0077	hand	22	28		donnie.action.push-a-bet.1@5	7.1	5.1	8.6	5.1	50.7	rides@50	50.7	50.7	45.3	328.5	14	0
+1987	Vince	ante	ante	0	stack.Vince.15	0	1	61584	0	-0.4990	0.9400	0.0000	hand	12	28		vince.action.push-a-bet.1@3	12.7	5.4	12.7	5.4	55.5	rides@40	55.5	55.5	45.7	263.1	11	0
+1987	Vince	raise	raise	1	stack.Vince.18	0	2	63124	0	-0.3479	0.7490	0.0900	hand	12	52		vince.action.raise.2@3	14.3	8.4	14.3	8.4	54.7	rides@64	54.7	54.7	47.2	319.2	13	0
+1987	Vince	raise	raise	1	stack.Vince.19	1	2	63124	0	-0.3954	0.7490	0.0227	hand	12	52		vince.action.raise.2@3	7.0	8.5	8.3	8.5	51.8	rides@64	51.8	51.8	47.9	347.5	14	0
+1987	Donnie	call	call	1	stack.You.7	0	2	63346	-2	0.3444	0.9170	0.0065	hand	18	24		donnie.action.call.2@4	8.6	4.9	8.6	4.9	50.7	rides@42	50.7	50.7	46.8	386.7	16	0
+1987	Donnie	call	call	1	stack.You.8	1	2	63346	-2	0.3914	0.9170	0.0686	hand	18	24		donnie.action.call.2@4	8.2	8.1	8.5	8.1	54.6	rides@42	54.6	54.6	46.8	316.6	13	0
+1987	Vince	call	call	0	stack.Vince.16	0	2	65333	-3	-0.3488	0.7430	0.0853	hand	15	28		vince.action.call.1@3	15.3	9.2	15.3	9.2	55.5	rides@43	55.5	55.5	46.6	222.1	9	0
+1987	Vince	call	call	0	stack.Vince.17	1	2	65333	-3	-0.3911	0.7430	0.0248	hand	15	28		vince.action.call.1@3	8.1	12.2	9.9	12.2	50.8	rides@43	50.8	50.8	47.2	388.1	16	0
+1987	Donnie	call	call	2	stack.You.5	0	2	65563	-1	0.3399	0.9110	0.0090	hand	25	24		donnie.action.call.3@6	6.9	6.5	8.7	6.5	50.7	rides@49	50.7	50.7	45.3	260.8	11	0
+1987	Donnie	call	call	2	stack.You.6	1	2	65563	-1	0.3894	0.9110	0.0735	hand	25	24		donnie.action.call.3@6	7.1	5.6	8.6	5.6	54.6	rides@49	54.6	54.6	45.8	377.9	16	0
+1987	Donnie	ante	ante	1	stack.You.3	0	1	67059	-1	0.3404	0.9050	0.0093	hand	17	24		donnie.action.push-a-bet.2@4	7.3	6.8	9.1	6.8	50.7	rides@41	50.7	50.7	45.1	327.5	14	0
+1987	Vince	ante	top up	0	stack.Vince.20	0	1	67089	-3	-0.4990	0.9400	0.0000	alone	9007199254673902	0	67092		-1000.0	-1000.0	0.0	0.0	48.6	goes@4	-1000.0	-1000.0	-1000.0	0.0	0	0
+1987	Donnie	call	call	0	stack.You.4	0	1	69046	-2	0.3863	0.9050	0.0712	hand	22	24		donnie.action.call.1@5	6.7	7.1	7.9	7.1	54.6	rides@46	54.6	54.6	48.2	374.0	15	0
+1987	Donnie	ante	ante	2	stack.You.19	0	1	72286	-2	0.3425	0.8990	0.0071	hand	26	28		donnie.action.push-a-bet.3@6	7.6	4.6	8.4	4.6	50.7	rides@54	50.7	50.7	45.8	332.8	14	0
+1987	Vince	ante	ante	2	stack.Vince.39	0	1	72316	0	-0.3520	0.7970	0.0873	hand	12	24		vince.action.push-a-bet.3@3	17.0	11.6	17.0	11.6	58.1	rides@36	58.1	58.1	47.4	273.2	11	0
+1987	Vince	call	call	2	stack.Vince.37	0	1	73897	-3	-0.3530	0.7910	0.0914	hand	19	32		vince.action.call.3@4	12.5	12.8	12.8	12.8	55.4	rides@51	55.4	55.4	48.0	324.3	13	0
+1987	Donnie	call	call	1	stack.You.2	0	1	74136	0	0.3888	0.8990	0.0679	hand	16	24		donnie.action.call.2@4	7.7	8.5	8.1	8.5	54.6	rides@40	54.6	54.6	47.5	368.5	15	0
+1987	Vince	call	call	1	stack.Vince.35	1	2	77060	0	-0.3503	0.7850	0.0919	hand	12	48		vince.action.call.2@3	20.7	10.7	20.7	10.7	57.1	rides@60	57.1	57.1	47.7	274.9	11	0
+1987	Vince	call	call	1	stack.Vince.38	0	2	77060	0	-0.3964	0.7910	0.0251	hand	12	48		vince.action.call.2@3	7.3	7.0	8.2	7.0	53.3	rides@60	53.3	53.3	47.5	416.0	17	0
+1987	Donnie	ante	ante	1	stack.You.15	0	1	78740	0	0.3456	0.8930	0.0060	hand	16	24		donnie.action.push-a-bet.2@4	8.8	5.4	8.8	5.4	50.7	rides@40	50.7	50.7	45.8	332.8	14	0
+1987	Vince	ante	ante	0	stack.Vince.36	0	1	78770	-2	-0.3910	0.7850	0.0255	hand	14	28		vince.action.push-a-bet.1@3	8.3	12.2	9.9	12.2	50.8	rides@42	50.8	50.8	46.1	357.3	15	0
+1987	Donnie	bet	push a bet	2	stack.You.18	0	1	79838	-2	0.3868	0.8930	0.0739	hand	26	28		donnie.action.push-a-bet.3@6	6.6	6.2	8.9	6.2	53.8	rides@54	53.8	53.8	46.3	382.7	16	0
+1987	Vince	call	call	2	stack.Vince.33	0	1	80157	-3	-0.3532	0.7790	0.0887	hand	19	32		vince.action.call.3@4	12.8	12.6	13.2	12.6	55.4	rides@51	55.4	55.4	44.2	254.9	11	0
+1987	Donnie	bet	push a bet	0	stack.You.14	1	2	81508	0	0.3847	0.8870	0.0677	hand	20	28		donnie.action.push-a-bet.1@5	7.5	9.8	8.5	9.8	53.8	rides@48	53.8	53.8	48.1	397.3	16	0
+1987	Donnie	bet	push a bet	0	stack.Vince.3	0	2	81508	0	0.3413	0.8870	0.0059	hand	20	28		donnie.action.push-a-bet.1@5	6.3	3.4	7.9	3.4	50.7	rides@48	50.7	50.7	45.4	284.3	12	0
+1987	Vince	call	call	0	stack.Vince.31	1	2	83357	-3	-0.3509	0.7730	0.0871	hand	15	28		vince.action.call.1@3	21.3	10.6	21.3	10.6	55.5	rides@43	55.5	55.5	48.1	349.4	14	0
+1987	Vince	call	call	0	stack.Vince.34	0	2	83357	-3	-0.3913	0.7790	0.0239	hand	15	28		vince.action.call.1@3	7.7	12.2	10.1	12.2	50.8	rides@43	50.8	50.8	46.1	334.9	14	0
+1987	Donnie	ante	ante	2	stack.Vince.13	0	1	84665	-3	0.3391	0.8810	0.0088	hand	27	28		donnie.action.push-a-bet.3@6	6.6	6.6	8.5	6.6	50.7	rides@55	50.7	50.7	45.4	329.2	14	0
+1987	Vince	ante	ante	1	stack.Vince.32	0	1	84695	-1	-0.3956	0.7730	0.0230	hand	13	48		vince.action.push-a-bet.2@3	7.0	8.2	8.1	8.2	53.3	rides@61	53.3	53.3	46.7	362.2	15	0
+1987	Donnie	bet	push a bet	2	stack.Vince.14	0	1	85846	-2	0.3853	0.8810	0.0684	hand	26	28		donnie.action.push-a-bet.3@6	8.0	9.1	8.3	9.1	53.8	rides@54	53.8	53.8	46.0	380.2	16	0
+1987	Vince	raise	raise	2	stack.Vince.29	0	2	86176	0	-0.3469	0.7670	0.0887	hand	36	28		vince.action.raise.3@9	10.2	7.5	11.0	7.5	55.5	rides@64	55.5	55.5	47.2	248.6	10	0
+1987	Vince	raise	raise	2	stack.Vince.30	1	2	86176	0	-0.3922	0.7670	0.0292	hand	36	28		vince.action.raise.3@9	8.6	11.6	9.9	11.6	50.8	rides@64	50.8	50.8	46.0	357.0	15	0
+1987	Donnie	call	call	2	stack.Vince.10	0	1	86384	0	0.3428	0.8750	0.0067	hand	24	24		donnie.action.call.3@6	7.6	4.3	8.2	4.3	50.7	rides@48	50.7	50.7	45.6	285.6	12	0
+1987	Donnie	bet	push a bet	1	stack.Vince.0	1	2	87405	-3	0.3434	0.8690	0.0055	hand	19	24		donnie.action.push-a-bet.2@4	11.8	3.6	11.8	3.6	50.7	rides@43	50.7	50.7	46.0	288.1	12	0
+1987	Donnie	bet	push a bet	1	stack.Vince.11	0	2	87405	-3	0.3840	0.8750	0.0669	hand	19	24		donnie.action.push-a-bet.2@4	7.2	10.7	8.9	10.7	54.6	rides@43	54.6	54.6	48.0	396.5	16	0
+1987	Vince	raise	raise	0	stack.Vince.25	2	4	87473	-3	-0.3538	0.7550	0.0910	hand	71	24		vince.action.raise.1@17	12.9	13.5	13.1	13.5	55.8	rides@95	55.8	55.8	45.4	352.5	15	0
+1987	Vince	raise	raise	0	stack.Vince.26	3	4	87473	-3	-0.3928	0.7550	0.0237	hand	71	24		vince.action.raise.1@17	9.0	10.7	9.3	10.7	50.2	rides@95	50.2	50.2	46.9	316.9	13	0
+1987	Vince	raise	raise	0	stack.Vince.27	0	4	87473	-3	-0.3476	0.7610	0.0872	hand	15	28		vince.action.raise.1@3	14.5	8.0	14.5	8.0	55.5	rides@43	55.5	55.5	47.4	273.1	11	0
+1987	Vince	raise	raise	0	stack.Vince.28	1	4	87473	-3	-0.3979	0.7610	0.0233	hand	15	28		vince.action.raise.1@3	7.2	6.1	7.2	6.1	50.8	rides@43	50.8	50.8	47.0	341.5	14	0
+1987	Donnie	raise	raise	1	stack.Vince.1	0	4	87649	-3	0.3859	0.8690	0.0726	hand	23	24		donnie.action.raise.2@5	6.5	6.8	8.5	6.8	54.6	rides@47	54.6	54.6	47.4	343.8	14	0
+1987	Donnie	raise	raise	1	stack.Sal.2	1	4	87649	-3	0.3456	0.8630	0.0094	hand	23	24		donnie.action.raise.2@5	14.4	7.9	14.4	7.9	50.7	rides@47	50.7	50.7	46.3	313.0	13	0
+1987	Donnie	raise	raise	1	stack.Sal.3	2	4	87649	-3	0.3898	0.8630	0.0687	hand	23	24		donnie.action.raise.2@5	13.5	12.8	14.0	12.8	54.6	rides@47	54.6	54.6	48.3	423.4	17	0
+1987	Donnie	raise	raise	1	stack.Sal.18	3	4	87649	-3	0.3441	0.8570	0.0073	hand	23	24		donnie.action.raise.2@5	17.8	9.1	17.8	9.1	50.7	rides@47	50.7	50.7	46.1	265.4	11	0
+1987	Vince	call	call	1	stack.Vince.23	0	2	87741	-3	-0.3512	0.7490	0.0856	hand	15	48		vince.action.call.2@3	16.7	11.1	16.7	11.1	57.1	rides@63	57.1	57.1	44.7	257.5	11	0
+1987	Vince	call	call	1	stack.Vince.24	1	2	87741	-3	-0.3952	0.7490	0.0243	hand	15	48		vince.action.call.2@3	7.2	8.3	8.4	8.3	53.3	rides@63	53.3	53.3	45.6	330.7	14	0
+1987	Donnie	ante	ante	1	stack.You.8	0	1	89131	-1	0.3428	0.9170	0.0067	hand	17	24		donnie.action.push-a-bet.2@4	7.6	4.3	8.2	4.3	50.7	rides@41	50.7	50.7	45.4	329.9	14	0
+1987	Vince	ante	ante	2	stack.Vince.21	0	1	89161	-3	-0.3535	0.7430	0.0897	hand	15	24		vince.action.push-a-bet.3@3	17.7	13.0	17.7	13.0	58.1	rides@39	58.1	58.1	47.7	274.7	11	0
+1987	Donnie	bet	push a bet	0	stack.You.9	0	2	92046	-2	0.3840	0.9170	0.0669	hand	22	28		donnie.action.push-a-bet.1@5	7.2	10.7	8.9	10.7	53.8	rides@50	53.8	53.8	45.8	378.4	16	0
+1987	Donnie	bet	push a bet	0	stack.Vince.30	1	2	92046	-2	0.3434	0.9110	0.0055	hand	22	28		donnie.action.push-a-bet.1@5	11.8	3.6	11.8	3.6	50.7	rides@50	50.7	50.7	47.2	295.7	12	0
+1987	Vince	call	top up	0	stack.Vince.40	0	2	92538	-2	-0.4990	0.9400	0.0000	alone	9007199254648453	0	92540		-1000.0	-1000.0	0.0	0.0	47.4	goes@3	-1000.0	-1000.0	-1000.0	0.0	0	0
+1987	Vince	call	top up	0	stack.Vince.41	1	2	92538	-2	-0.4990	0.9400	0.0000	alone	9007199254648453	0	92540		-1000.0	-1000.0	0.0	0.0	47.5	goes@3	-1000.0	-1000.0	-1000.0	0.0	0	0
+1987	Donnie	ante	ante	0	stack.Vince.32	0	1	94145	-3	0.3859	0.9110	0.0726	hand	23	28		donnie.action.push-a-bet.1@5	6.5	6.8	8.3	6.8	53.8	rides@51	53.8	53.8	47.5	344.8	14	0
+1987	Vince	ante	ante	1	stack.Vince.59	0	1	94175	-1	-0.3952	0.7970	0.0257	hand	13	48		vince.action.push-a-bet.2@3	7.6	8.1	8.3	8.1	53.3	rides@61	53.3	53.3	46.6	361.4	15	0
+1987	Donnie	bet	push a bet	1	stack.Vince.28	0	1	95263	-1	0.3456	0.9050	0.0094	hand	17	24		donnie.action.push-a-bet.2@4	10.3	7.9	10.3	7.9	50.7	rides@41	50.7	50.7	47.5	368.4	15	0
+1987	Donnie	call	call	0	stack.Vince.29	0	1	96095	-1	0.3898	0.9050	0.0687	hand	21	24		donnie.action.call.1@5	7.7	7.8	8.1	7.8	54.6	rides@45	54.6	54.6	47.8	299.5	12	0
+1987	Donnie	bet	push a bet	2	stack.Vince.26	0	2	97275	-1	0.3441	0.8990	0.0073	hand	25	28		donnie.action.push-a-bet.3@6	8.8	5.4	8.8	5.4	50.7	rides@53	50.7	50.7	47.0	387.7	16	0
+1987	Donnie	bet	push a bet	2	stack.Vince.27	1	2	97275	-1	0.3842	0.8990	0.0676	hand	25	28		donnie.action.push-a-bet.3@6	7.4	10.2	8.8	10.2	53.8	rides@53	53.8	53.8	45.6	308.3	13	0
+1987	Donnie	ante	ante	1	stack.You.9	0	1	98360	0	0.3448	0.9350	0.0102	hand	16	24		donnie.action.push-a-bet.2@4	10.1	8.2	10.5	8.2	50.7	rides@40	50.7	50.7	45.7	331.9	14	0
+1987	Vince	ante	ante	2	stack.Vince.57	0	1	98390	-2	-0.3946	0.7910	0.0245	hand	14	24		vince.action.push-a-bet.3@3	7.4	8.8	8.5	8.8	52.1	rides@38	52.1	52.1	46.5	360.9	15	0
+1987	Vince	bet	push a bet	1	stack.Vince.58	0	1	99833	-3	-0.3521	0.7910	0.0906	hand	15	48		vince.action.push-a-bet.2@3	16.8	11.9	16.8	11.9	57.1	rides@63	57.1	57.1	43.7	252.1	11	0
+1987	Donnie	call	call	2	stack.Vince.59	0	1	100084	0	0.3437	0.9290	0.0109	hand	24	24		donnie.action.call.3@6	9.6	8.5	10.7	8.5	50.7	rides@48	50.7	50.7	47.2	366.1	15	0
+1987	Vince	bet	push a bet	2	stack.Vince.55	0	2	101331	-1	-0.3924	0.7850	0.0284	hand	13	24		vince.action.push-a-bet.3@3	9.6	11.1	9.8	11.1	52.1	rides@37	52.1	52.1	46.1	357.3	15	0
+1987	Vince	bet	push a bet	2	stack.Vince.56	1	2	101331	-1	-0.3482	0.7850	0.0867	hand	61	20		vince.action.push-a-bet.3@15	11.2	8.5	11.4	8.5	58.5	rides@81	58.5	58.5	45.3	329.0	14	0
+1987	Donnie	raise	raise	2	stack.You.7	0	4	101645	-3	0.3852	0.9230	0.0681	hand	19	24		donnie.action.raise.3@4	7.8	9.3	8.3	9.3	54.6	rides@43	54.6	54.6	45.3	351.5	15	0
+1987	Donnie	raise	raise	2	stack.Vince.27	3	4	101645	-3	0.3402	0.9110	0.0102	hand	19	24		donnie.action.raise.3@4	17.8	10.6	17.8	10.6	50.7	rides@43	50.7	50.7	47.6	393.5	16	0
+1987	Donnie	raise	raise	2	stack.Vince.29	1	4	101645	-3	0.3414	0.9170	0.0050	hand	19	24		donnie.action.raise.3@4	10.9	2.6	10.9	2.6	50.7	rides@43	50.7	50.7	46.9	363.6	15	0
+1987	Donnie	raise	raise	2	stack.Vince.32	2	4	101645	-3	0.3851	0.9170	0.0717	hand	19	24		donnie.action.raise.3@4	12.6	12.6	14.2	12.6	54.6	rides@43	54.6	54.6	45.5	284.6	12	0
+1987	Vince	call	call	0	stack.Vince.53	0	2	101737	-3	-0.3939	0.7790	0.0263	hand	15	28		vince.action.call.1@3	8.1	9.4	8.7	9.4	50.8	rides@43	50.8	50.8	47.3	390.5	16	0
+1987	Vince	call	call	0	stack.Vince.54	1	2	101737	-3	-0.3538	0.7790	0.0856	hand	15	28		vince.action.call.1@3	18.4	13.4	18.4	13.4	55.5	rides@43	55.5	55.5	44.8	325.6	14	0
+1987	Donnie	ante	ante	0	stack.Vince.28	0	1	103187	-1	0.3862	0.9110	0.0674	hand	21	28		donnie.action.push-a-bet.1@5	8.0	9.3	8.2	9.3	53.8	rides@49	53.8	53.8	47.4	344.1	14	0
+1987	Vince	ante	ante	0	stack.Vince.51	0	1	103217	-3	-0.3928	0.7730	0.0291	hand	15	28		vince.action.push-a-bet.1@3	10.0	11.0	10.0	11.0	50.8	rides@43	50.8	50.8	46.2	358.4	15	0
+1987	Donnie	bet	push a bet	0	stack.Sal.56	0	1	104562	-2	0.3414	0.9050	0.0051	hand	22	28		donnie.action.push-a-bet.1@5	6.1	2.7	7.6	2.7	50.7	rides@50	50.7	50.7	46.9	364.2	15	0
+1987	Donnie	bet	push a bet	1	stack.Vince.26	0	2	105903	-1	0.3899	0.9050	0.0685	hand	17	24		donnie.action.push-a-bet.2@4	7.7	8.0	8.1	8.0	54.6	rides@41	54.6	54.6	45.7	377.2	16	0
+1987	Donnie	bet	push a bet	1	stack.Sal.53	1	2	105903	-1	0.3464	0.8990	0.0109	hand	17	24		donnie.action.push-a-bet.2@4	15.5	9.6	15.5	9.6	50.7	rides@41	50.7	50.7	47.7	346.2	14	0
+1987	Donnie	ante	ante	1	stack.Sal.54	0	1	107226	-2	0.3848	0.8990	0.0703	hand	18	24		donnie.action.push-a-bet.2@4	7.2	8.3	8.1	8.3	54.6	rides@42	54.6	54.6	47.3	343.3	14	0
+1987	Vince	ante	ante	1	stack.Vince.52	0	1	107256	0	-0.3492	0.7730	0.0871	hand	12	48		vince.action.push-a-bet.2@3	15.3	9.2	15.3	9.2	57.1	rides@60	57.1	57.1	46.9	270.4	11	0
+1987	Donnie	bet	push a bet	0	stack.Vince.24	0	1	108605	-3	0.3452	0.8930	0.0101	hand	23	28		donnie.action.push-a-bet.1@5	10.3	8.3	10.6	8.3	50.7	rides@51	50.7	50.7	47.4	368.0	15	0
+1987	Donnie	call	call	0	stack.Vince.25	0	1	109349	-3	0.3888	0.8930	0.0691	hand	23	24		donnie.action.call.1@5	7.5	7.6	7.9	7.6	54.6	rides@47	54.6	54.6	47.7	298.6	12	0
+1987	Donnie	bet	push a bet	1	stack.Vince.14	0	2	110258	-2	0.3462	0.8870	0.0106	hand	18	24		donnie.action.push-a-bet.2@4	11.0	9.2	11.2	9.2	50.7	rides@42	50.7	50.7	47.0	388.4	16	0
+1987	Donnie	bet	push a bet	1	stack.Vince.23	1	2	110258	-2	0.3873	0.8870	0.0731	hand	18	24		donnie.action.push-a-bet.2@4	6.5	6.1	8.3	6.1	54.6	rides@42	54.6	54.6	46.5	314.3	13	0
+1987	Donnie	ante	ante	2	stack.You.9	0	1	111348	0	0.3445	0.9290	0.0099	hand	24	28		donnie.action.push-a-bet.3@6	9.8	7.8	10.2	7.8	50.7	rides@52	50.7	50.7	46.1	334.6	14	0
+1987	Vince	ante	ante	2	stack.Vince.49	0	1	111378	-2	-0.3918	0.7670	0.0296	hand	14	24		vince.action.push-a-bet.3@3	10.6	12.1	10.6	12.1	52.1	rides@38	52.1	52.1	46.0	357.3	15	0
+1987	Donnie	bet	push a bet	0	stack.You.7	0	2	114548	0	0.3448	0.9230	0.0102	hand	20	28		donnie.action.push-a-bet.1@5	10.1	8.2	10.5	8.2	50.7	rides@48	50.7	50.7	47.4	367.4	15	0
+1987	Donnie	bet	push a bet	0	stack.Vince.59	1	2	114548	0	0.3437	0.9170	0.0109	hand	20	28		donnie.action.push-a-bet.1@5	14.2	8.5	14.2	8.5	50.7	rides@48	50.7	50.7	47.3	295.9	12	0
+1987	Donnie	call	call	1	stack.You.6	1	2	115280	0	0.3852	0.9110	0.0681	hand	16	24		donnie.action.call.2@4	12.8	9.3	12.8	9.3	54.6	rides@40	54.6	54.6	45.3	283.6	12	0
+1987	Donnie	call	call	1	stack.You.8	0	2	115280	0	0.3886	0.9170	0.0735	hand	16	24		donnie.action.call.2@4	6.8	5.7	8.6	5.7	54.6	rides@40	54.6	54.6	47.5	392.6	16	0
+1987	Donnie	ante	ante	0	stack.Vince.56	0	1	116844	0	0.3414	0.9050	0.0050	hand	20	28		donnie.action.push-a-bet.1@5	6.1	2.6	7.5	2.6	50.7	rides@48	50.7	50.7	45.3	328.6	14	0
+1987	Vince	ante	ante	1	stack.Vince.50	0	1	116874	-2	-0.3507	0.7670	0.0911	hand	14	48		vince.action.push-a-bet.2@3	15.9	10.8	15.9	10.8	57.1	rides@62	57.1	57.1	47.2	271.9	11	0
+1987	Donnie	bet	push a bet	2	stack.Vince.58	0	1	118010	-2	0.3851	0.9050	0.0717	hand	26	28		donnie.action.push-a-bet.3@6	6.8	7.5	8.4	7.5	53.8	rides@54	53.8	53.8	46.1	380.6	16	0
+3	Donnie	ante	ante	0	stack.Donnie.14	0	1	3364	0	0.3394	0.7850	0.0072	hand	20	28		donnie.action.push-a-bet.1@5	6.0	5.0	7.8	5.0	50.7	rides@48	50.7	50.7	45.0	326.6	14	0
+3	Vince	ante	ante	0	stack.Vince.14	0	1	3394	-2	-0.3986	0.7850	0.0262	hand	14	28		vince.action.push-a-bet.1@3	8.1	4.9	8.1	4.9	50.8	rides@42	50.8	50.8	47.0	364.6	15	0
+3	Donnie	bet	push a bet	1	stack.Donnie.12	0	1	4683	-1	0.3394	0.7790	0.0035	hand	17	24		donnie.action.push-a-bet.2@4	4.6	2.6	5.8	2.6	50.7	rides@41	50.7	50.7	46.7	362.2	15	0
+3	Vince	call	call	2	stack.Vince.12	0	1	5215	-1	-0.3986	0.7790	0.0225	hand	17	32		vince.action.call.3@4	4.6	6.0	6.3	6.0	51.2	rides@49	51.2	51.2	46.8	410.2	17	0
+3	Donnie	bet	push a bet	0	stack.Donnie.10	1	2	6135	-1	0.3421	0.7730	0.0089	hand	21	28		donnie.action.push-a-bet.1@5	12.5	6.3	12.5	6.3	50.7	rides@49	50.7	50.7	45.5	284.7	12	0
+3	Donnie	bet	push a bet	0	stack.Donnie.13	0	2	6135	-1	0.3879	0.7790	0.0722	hand	21	28		donnie.action.push-a-bet.1@5	6.7	6.1	8.1	6.1	53.8	rides@49	53.8	53.8	47.6	369.0	15	0
+3	Vince	call	call	0	stack.Vince.10	1	2	6291	-1	-0.3959	0.7730	0.0279	hand	13	28		vince.action.call.1@3	13.9	7.7	13.9	7.7	50.8	rides@41	50.8	50.8	47.4	415.3	17	0
+3	Vince	call	call	0	stack.Vince.13	0	2	6291	-1	-0.3501	0.7790	0.0902	hand	13	28		vince.action.call.1@3	15.5	10.2	15.5	10.2	55.5	rides@41	55.5	55.5	43.8	230.3	10	0
+3	Donnie	ante	ante	1	stack.Vince.14	0	1	8002	-2	0.3428	0.8030	0.0053	hand	18	24		donnie.action.push-a-bet.2@4	7.1	3.2	7.8	3.2	50.7	rides@42	50.7	50.7	45.5	330.0	14	0
+3	Vince	ante	ante	1	stack.Vince.11	0	1	8032	0	-0.3503	0.7730	0.0901	hand	12	48		vince.action.push-a-bet.2@3	15.6	10.3	15.6	10.3	57.1	rides@60	57.1	57.1	47.1	271.5	11	0
+3	Donnie	bet	push a bet	2	stack.You.14	0	1	9151	-1	0.3842	0.8030	0.0730	hand	25	28		donnie.action.push-a-bet.3@6	6.9	7.8	9.0	7.8	53.8	rides@53	53.8	53.8	46.0	380.0	16	0
+3	Vince	call	call	1	stack.Vince.8	0	1	9561	-3	-0.3952	0.7670	0.0251	hand	15	48		vince.action.call.2@3	7.4	8.2	8.7	8.2	53.3	rides@63	53.3	53.3	46.4	406.6	17	0
+3	Donnie	bet	push a bet	1	stack.Vince.12	0	2	10723	-1	0.3440	0.7970	0.0064	hand	17	24		donnie.action.push-a-bet.2@4	8.4	4.6	8.4	4.6	50.7	rides@41	50.7	50.7	47.3	343.3	14	0
+3	Donnie	bet	push a bet	1	stack.Vince.13	1	2	10723	-1	0.3868	0.7970	0.0676	hand	17	24		donnie.action.push-a-bet.2@4	7.9	9.1	8.1	9.1	54.6	rides@41	54.6	54.6	47.3	296.4	12	0
+3	Vince	call	call	2	stack.Vince.6	1	2	10876	0	-0.3949	0.7610	0.0262	hand	16	32		vince.action.call.3@4	11.5	8.4	11.5	8.4	51.2	rides@48	51.2	51.2	47.3	414.4	17	0
+3	Vince	call	call	2	stack.Vince.9	0	2	10876	0	-0.3490	0.7670	0.0873	hand	16	32		vince.action.call.3@4	11.5	9.0	11.7	9.0	55.4	rides@48	55.4	55.4	43.5	229.1	10	0
+3	Donnie	ante	ante	2	stack.You.14	0	1	12148	0	0.3391	0.8270	0.0108	hand	24	28		donnie.action.push-a-bet.3@6	7.7	8.5	9.4	8.5	50.7	rides@52	50.7	50.7	45.4	329.3	14	0
+3	Vince	ante	ante	2	stack.Vince.7	0	1	12178	-2	-0.3508	0.7610	0.0872	hand	14	24		vince.action.push-a-bet.3@3	16.2	10.5	16.2	10.5	58.1	rides@38	58.1	58.1	47.2	272.0	11	0
+3	Donnie	bet	push a bet	2	stack.Vince.9	0	1	13251	-1	0.3395	0.8210	0.0060	hand	25	28		donnie.action.push-a-bet.3@6	5.4	4.0	7.4	4.0	50.7	rides@53	50.7	50.7	46.9	364.1	15	0
+3	Vince	call	call	0	stack.Vince.4	0	1	13581	-3	-0.3948	0.7550	0.0238	hand	15	28		vince.action.call.1@3	7.2	8.8	8.1	8.8	50.8	rides@43	50.8	50.8	47.7	346.6	14	0
+3	Donnie	bet	push a bet	0	stack.You.12	0	2	15073	-3	0.3880	0.8210	0.0669	hand	23	28		donnie.action.push-a-bet.1@5	8.0	9.3	8.4	9.3	53.8	rides@51	53.8	53.8	47.5	297.5	12	0
+3	Donnie	bet	push a bet	0	stack.Vince.6	1	2	15073	-3	0.3457	0.8150	0.0087	hand	23	28		donnie.action.push-a-bet.1@5	14.2	7.4	14.2	7.4	50.7	rides@51	50.7	50.7	47.0	387.9	16	0
+3	Vince	call	call	1	stack.Vince.2	1	2	15581	-3	-0.3915	0.7490	0.0290	hand	15	48		vince.action.call.2@3	15.0	12.2	15.0	12.2	53.3	rides@63	53.3	53.3	47.6	369.2	15	0
+3	Vince	call	call	1	stack.Vince.5	0	2	15581	-3	-0.3531	0.7550	0.0909	hand	15	48		vince.action.call.2@3	17.4	12.8	17.4	12.8	57.1	rides@63	57.1	57.1	46.2	335.1	14	0
+3	Donnie	ante	ante	0	stack.You.14	0	1	17312	0	0.3401	0.8570	0.0043	hand	20	28		donnie.action.push-a-bet.1@5	5.1	2.5	6.5	2.5	50.7	rides@48	50.7	50.7	45.1	327.3	14	0
+3	Vince	ante	ante	1	stack.Vince.3	0	1	17342	-2	-0.3533	0.7490	0.0840	hand	14	48		vince.action.push-a-bet.2@3	18.3	13.3	18.3	13.3	57.1	rides@62	57.1	57.1	47.6	274.5	11	0
+3	Donnie	bet	push a bet	1	stack.You.12	0	1	18531	-1	0.3452	0.8510	0.0047	hand	17	24		donnie.action.push-a-bet.2@4	8.3	4.4	8.3	4.4	50.7	rides@41	50.7	50.7	47.4	367.9	15	0
+3	Vince	raise	raise	0	stack.Vince.0	0	2	18850	-2	-0.3976	0.7430	0.0284	hand	14	28		vince.action.raise.1@3	9.0	6.3	9.0	6.3	50.8	rides@42	50.8	50.8	48.0	348.1	14	0
+3	Vince	raise	raise	0	stack.Vince.1	1	2	18850	-2	-0.3492	0.7430	0.0909	hand	70	24		vince.action.raise.1@17	10.8	9.6	11.1	9.6	55.8	rides@94	55.8	55.8	44.7	280.2	12	0
+3	Donnie	call	call	0	stack.You.13	0	1	19162	-2	0.3904	0.8510	0.0692	hand	22	24		donnie.action.call.1@5	7.8	7.5	8.0	7.5	54.6	rides@46	54.6	54.6	46.7	315.9	13	0
+3	Donnie	bet	push a bet	2	stack.You.10	1	2	20824	0	0.3842	0.8450	0.0730	hand	24	28		donnie.action.push-a-bet.3@6	6.9	7.8	9.0	7.8	53.8	rides@52	53.8	53.8	45.3	283.7	12	0
+3	Donnie	bet	push a bet	2	stack.Vince.9	0	2	20824	0	0.3428	0.8450	0.0053	hand	24	28		donnie.action.push-a-bet.3@6	7.1	3.2	7.8	3.2	50.7	rides@52	50.7	50.7	47.0	365.0	15	0
+3	Donnie	call	call	2	stack.Vince.6	0	2	21509	-3	0.3440	0.8390	0.0064	hand	27	24		donnie.action.call.3@6	8.4	4.6	8.4	4.6	50.7	rides@51	50.7	50.7	45.6	376.8	16	0
+3	Donnie	call	call	2	stack.Vince.7	1	2	21509	-3	0.3868	0.8390	0.0676	hand	27	24		donnie.action.call.3@6	7.9	9.1	8.1	9.1	54.6	rides@51	54.6	54.6	46.0	265.0	11	0
+3	Donnie	ante	ante	1	stack.Vince.4	0	1	23128	0	0.3407	0.8330	0.0045	hand	16	24		donnie.action.push-a-bet.2@4	5.5	2.4	6.9	2.4	50.7	rides@40	50.7	50.7	45.2	327.9	14	0
+3	Vince	ante	ante	0	stack.Vince.15	0	1	23158	-2	-0.4990	0.9400	0.0000	hand	14	28		vince.action.push-a-bet.1@3	12.7	5.4	12.7	5.4	55.5	rides@42	55.5	55.5	45.7	263.1	11	0
+3	Donnie	bet	push a bet	1	stack.Vince.5	0	1	24419	-1	0.3845	0.8330	0.0717	hand	17	24		donnie.action.push-a-bet.2@4	6.9	7.9	8.4	7.9	54.6	rides@41	54.6	54.6	46.0	379.8	16	0
+3	Vince	call	call	0	stack.Vince.18	0	1	24893	-3	-0.3479	0.7490	0.0900	hand	15	28		vince.action.call.1@3	14.3	8.4	14.3	8.4	55.5	rides@43	55.5	55.5	47.2	319.2	13	0
+3	Donnie	call	call	0	stack.Sal.9	0	1	25132	0	0.3455	0.8270	0.0046	hand	20	24		donnie.action.call.1@5	8.4	4.6	8.4	4.6	50.7	rides@44	50.7	50.7	46.1	288.5	12	0
+3	Vince	call	call	2	stack.Vince.19	0	1	25295	-1	-0.3954	0.7490	0.0227	hand	17	32		vince.action.call.3@4	6.8	8.5	7.5	8.5	51.2	rides@49	51.2	51.2	47.4	320.4	13	0
+3	Donnie	bet	push a bet	2	stack.Vince.2	0	2	26276	0	0.3862	0.8270	0.0683	hand	24	28		donnie.action.push-a-bet.3@6	7.8	8.7	8.1	8.7	53.8	rides@52	53.8	53.8	45.9	310.5	13	0
+3	Donnie	bet	push a bet	2	stack.Sal.6	1	2	26276	0	0.3448	0.8210	0.0054	hand	24	28		donnie.action.push-a-bet.3@6	12.3	4.4	12.3	4.4	50.7	rides@52	50.7	50.7	45.7	354.6	15	0
+3	Vince	call	call	0	stack.Vince.16	0	2	26388	0	-0.3488	0.7430	0.0853	hand	12	28		vince.action.call.1@3	15.3	9.2	15.3	9.2	55.5	rides@40	55.5	55.5	45.0	259.4	11	0
+3	Vince	call	call	0	stack.Vince.17	1	2	26388	0	-0.3911	0.7430	0.0248	hand	12	28		vince.action.call.1@3	8.1	12.2	9.9	12.2	50.8	rides@40	50.8	50.8	46.9	441.1	18	0
+3	Donnie	ante	ante	0	stack.You.9	0	1	28257	-3	0.3458	0.8690	0.0102	hand	23	28		donnie.action.push-a-bet.1@5	10.7	8.7	10.9	8.7	50.7	rides@51	50.7	50.7	45.9	332.9	14	0
+3	Vince	ante	top up	0	stack.Vince.20	0	1	28287	-1	-0.4990	0.9400	0.0000	alone	9007199254712704	0	28288		-1000.0	-1000.0	0.0	0.0	48.6	goes@2	-1000.0	-1000.0	-1000.0	0.0	0	0
+3	Donnie	bet	push a bet	0	stack.You.7	0	1	29845	-3	0.3401	0.8630	0.0043	hand	23	28		donnie.action.push-a-bet.1@5	5.1	2.5	6.5	2.5	50.7	rides@51	50.7	50.7	46.8	362.9	15	0
+3	Vince	call	call	2	stack.Vince.39	0	1	30420	0	-0.3520	0.7970	0.0873	hand	16	32		vince.action.call.3@4	12.7	11.6	12.9	11.6	55.4	rides@48	55.4	55.4	44.1	253.9	11	0
+3	Vince	call	call	0	stack.Vince.37	0	2	32105	-3	-0.3530	0.7910	0.0914	hand	15	28		vince.action.call.1@3	17.4	12.8	17.4	12.8	55.5	rides@43	55.5	55.5	44.3	233.2	10	0
+3	Vince	call	call	0	stack.Vince.38	1	2	32105	-3	-0.3964	0.7910	0.0251	hand	15	28		vince.action.call.1@3	7.3	7.0	8.2	7.0	50.8	rides@43	50.8	50.8	47.5	416.0	17	0
+3	Donnie	ante	ante	2	stack.You.8	0	1	33431	-1	0.3911	0.8630	0.0707	hand	25	28		donnie.action.push-a-bet.3@6	8.0	6.7	8.4	6.7	53.8	rides@53	53.8	53.8	45.2	350.6	15	0
+3	Vince	ante	ante	0	stack.Vince.35	0	1	33461	-3	-0.3503	0.7850	0.0919	hand	15	28		vince.action.push-a-bet.1@3	15.7	10.7	15.7	10.7	55.5	rides@43	55.5	55.5	47.1	271.5	11	0
+3	Donnie	call	call	1	stack.You.4	0	1	36690	-2	0.3452	0.8570	0.0047	hand	18	24		donnie.action.call.2@4	8.3	4.4	8.3	4.4	50.7	rides@42	50.7	50.7	47.5	297.4	12	0
+3	Donnie	bet	push a bet	1	stack.You.6	0	2	38587	-1	0.3904	0.8570	0.0692	hand	17	24		donnie.action.push-a-bet.2@4	7.8	7.5	8.0	7.5	54.6	rides@41	54.6	54.6	47.7	370.4	15	0
+3	Donnie	bet	push a bet	1	stack.Vince.5	1	2	38587	-1	0.3428	0.8510	0.0053	hand	17	24		donnie.action.push-a-bet.2@4	11.5	3.2	11.5	3.2	50.7	rides@41	50.7	50.7	45.6	285.8	12	0
+3	Donnie	ante	ante	1	stack.You.8	0	1	40324	0	0.3428	0.8810	0.0053	hand	16	24		donnie.action.push-a-bet.2@4	7.1	3.2	7.8	3.2	50.7	rides@40	50.7	50.7	45.5	330.0	14	0
+3	Vince	ante	ante	1	stack.Vince.36	0	1	40354	-2	-0.3910	0.7850	0.0255	hand	14	48		vince.action.push-a-bet.2@3	8.3	12.2	10.0	12.2	53.3	rides@62	53.3	53.3	46.1	357.3	15	0
+3	Donnie	bet	push a bet	2	stack.You.9	0	1	41885	-3	0.3842	0.8810	0.0730	hand	27	28		donnie.action.push-a-bet.3@6	6.9	7.8	9.0	7.8	53.8	rides@55	53.8	53.8	46.0	380.0	16	0
+3	Vince	call	call	2	stack.Vince.33	0	1	42285	-3	-0.3532	0.7790	0.0887	hand	19	32		vince.action.call.3@4	12.8	12.6	13.2	12.6	55.4	rides@51	55.4	55.4	44.2	254.9	11	0
+3	Donnie	bet	push a bet	0	stack.You.6	0	2	43366	-2	0.3440	0.8750	0.0064	hand	22	28		donnie.action.push-a-bet.1@5	8.4	4.6	8.4	4.6	50.7	rides@50	50.7	50.7	45.8	286.8	12	0
+3	Donnie	bet	push a bet	0	stack.You.7	1	2	43366	-2	0.3868	0.8750	0.0676	hand	22	28		donnie.action.push-a-bet.1@5	7.9	9.1	8.1	9.1	53.8	rides@50	53.8	53.8	48.4	399.3	16	0
+3	Vince	call	call	0	stack.Vince.29	3	4	44792	0	-0.3469	0.7670	0.0887	hand	12	28		vince.action.call.1@3	25.1	12.5	25.1	12.5	55.5	rides@40	55.5	55.5	44.6	212.6	9	0
+3	Vince	call	call	0	stack.Vince.31	1	4	44792	0	-0.3509	0.7730	0.0871	hand	12	28		vince.action.call.1@3	21.3	10.6	21.3	10.6	55.5	rides@40	55.5	55.5	46.7	316.0	13	0
+3	Vince	call	call	0	stack.Vince.32	2	4	44792	0	-0.3956	0.7730	0.0230	hand	12	28		vince.action.call.1@3	13.0	11.1	13.0	11.1	50.8	rides@40	50.8	50.8	47.9	419.5	17	0
+3	Vince	call	call	0	stack.Vince.34	0	4	44792	0	-0.3913	0.7790	0.0239	hand	12	28		vince.action.call.1@3	7.7	12.2	10.1	12.2	50.8	rides@40	50.8	50.8	46.7	315.4	13	0
+3	Donnie	call	call	2	stack.You.4	0	2	44965	-3	0.3407	0.8690	0.0045	hand	27	24		donnie.action.call.3@6	5.5	2.4	6.9	2.4	50.7	rides@51	50.7	50.7	47.3	414.4	17	0
+3	Donnie	call	call	2	stack.You.5	1	2	44965	-3	0.3845	0.8690	0.0717	hand	27	24		donnie.action.call.3@6	6.9	7.9	8.4	7.9	54.6	rides@51	54.6	54.6	45.3	351.3	15	0
+3	Donnie	ante	ante	0	stack.You.14	0	1	46819	-1	0.3455	0.8630	0.0046	hand	21	28		donnie.action.push-a-bet.1@5	8.4	4.6	8.4	4.6	50.7	rides@49	50.7	50.7	45.8	332.7	14	0
+3	Vince	ante	ante	2	stack.Vince.30	0	1	46849	-3	-0.3922	0.7670	0.0292	hand	15	24		vince.action.push-a-bet.3@3	10.2	11.6	10.2	11.6	52.1	rides@39	52.1	52.1	46.1	357.7	15	0
+3	Donnie	bet	push a bet	1	stack.You.16	0	1	47960	0	0.3862	0.8630	0.0683	hand	16	24		donnie.action.push-a-bet.2@4	7.8	8.7	8.0	8.7	54.6	rides@40	54.6	54.6	46.1	380.8	16	0
+3	Vince	call	call	1	stack.Vince.27	0	1	48478	-2	-0.3476	0.7610	0.0872	hand	14	48		vince.action.call.2@3	14.5	8.0	14.5	8.0	57.1	rides@62	57.1	57.1	47.1	318.6	13	0
+3	Donnie	call	call	0	stack.Vince.5	0	1	48745	-3	0.3448	0.8570	0.0054	hand	23	24		donnie.action.call.1@5	8.3	4.4	8.3	4.4	50.7	rides@47	50.7	50.7	46.0	287.7	12	0
+3	Vince	call	call	2	stack.Vince.28	0	1	48876	0	-0.3979	0.7610	0.0233	hand	16	32		vince.action.call.3@4	4.9	6.1	6.8	6.1	51.2	rides@48	51.2	51.2	47.7	322.7	13	0
+3	Donnie	bet	push a bet	2	stack.You.13	0	2	49681	-3	0.3900	0.8570	0.0665	hand	27	28		donnie.action.push-a-bet.3@6	8.4	9.5	8.8	9.5	53.8	rides@55	53.8	53.8	46.4	313.5	13	0
+3	Donnie	bet	push a bet	2	stack.Vince.35	1	2	49681	-3	0.3420	0.8510	0.0045	hand	27	28		donnie.action.push-a-bet.3@6	10.9	2.2	10.9	2.2	50.7	rides@55	50.7	50.7	45.4	352.1	15	0
+3	Vince	raise	raise	2	stack.Vince.23	2	4	49867	-1	-0.3512	0.7490	0.0856	hand	37	28		vince.action.raise.3@9	18.0	15.0	18.1	15.0	55.5	rides@65	55.5	55.5	47.1	224.5	9	0
+3	Vince	raise	raise	2	stack.Vince.24	3	4	49867	-1	-0.3952	0.7490	0.0243	hand	37	28		vince.action.raise.3@9	11.4	11.1	12.4	11.1	50.8	rides@65	50.8	50.8	47.4	391.7	16	0
+3	Vince	raise	raise	2	stack.Vince.25	0	4	49867	-1	-0.3538	0.7550	0.0910	hand	37	28		vince.action.raise.3@9	12.9	13.5	13.1	13.5	55.5	rides@65	55.5	55.5	46.1	265.7	11	0
+3	Vince	raise	raise	2	stack.Vince.26	1	4	49867	-1	-0.3928	0.7550	0.0237	hand	37	28		vince.action.raise.3@9	9.0	10.7	9.4	10.7	50.8	rides@65	50.8	50.8	46.9	434.0	18	0
+3	Donnie	call	call	1	stack.You.2	0	2	50051	-1	0.3842	0.8510	0.0730	hand	17	24		donnie.action.call.2@4	6.9	7.8	8.8	7.8	54.6	rides@41	54.6	54.6	46.0	402.6	17	0
+3	Donnie	call	call	1	stack.Vince.2	1	2	50051	-1	0.3440	0.8450	0.0064	hand	17	24		donnie.action.call.2@4	12.4	4.6	12.4	4.6	50.7	rides@41	50.7	50.7	44.0	253.4	11	0
+3	Donnie	ante	ante	1	stack.Vince.4	0	1	51415	-1	0.3868	0.8450	0.0676	hand	17	24		donnie.action.push-a-bet.2@4	7.9	9.1	8.1	9.1	54.6	rides@41	54.6	54.6	47.5	344.7	14	0
+3	Vince	ante	ante	1	stack.You.2	0	1	51445	-3	-0.3933	0.8150	0.0265	hand	15	48		vince.action.push-a-bet.2@3	8.4	10.0	9.1	10.0	53.3	rides@63	53.3	53.3	46.3	359.4	15	0
+3	Donnie	bet	push a bet	1	stack.Vince.18	0	1	52998	-2	0.3407	0.8390	0.0045	hand	18	24		donnie.action.push-a-bet.2@4	5.5	2.4	6.9	2.4	50.7	rides@42	50.7	50.7	46.8	363.2	15	0
+3	Vince	call	call	0	stack.You.14	0	1	54410	-2	-0.3922	0.8090	0.0291	hand	14	28		vince.action.call.1@3	10.1	11.5	10.1	11.5	50.8	rides@42	50.8	50.8	46.1	403.6	17	0
+3	Donnie	bet	push a bet	2	stack.Vince.16	1	2	56272	0	0.3455	0.8330	0.0046	hand	24	28		donnie.action.push-a-bet.3@6	12.5	4.6	12.5	4.6	50.7	rides@52	50.7	50.7	46.4	290.3	12	0
+3	Donnie	bet	push a bet	2	stack.Vince.19	0	2	56272	0	0.3845	0.8390	0.0717	hand	24	28		donnie.action.push-a-bet.3@6	6.9	7.9	8.5	7.9	53.8	rides@52	53.8	53.8	47.0	364.8	15	0
+3	Vince	call	call	2	stack.You.9	0	2	56470	-2	-0.3492	0.8090	0.0907	hand	18	32		vince.action.call.3@4	10.9	9.5	11.2	9.5	55.4	rides@50	55.4	55.4	43.6	229.7	10	0
+3	Vince	call	call	2	stack.Vince.5	1	2	56470	-2	-0.3917	0.8030	0.0230	hand	18	32		vince.action.call.3@4	13.5	11.9	13.5	11.9	51.2	rides@50	51.2	51.2	47.0	411.5	17	0
+3	Donnie	call	call	2	stack.Sal.9	1	2	56782	-2	0.3448	0.8270	0.0054	hand	26	24		donnie.action.call.3@6	12.3	4.4	12.3	4.4	50.7	rides@50	50.7	50.7	45.8	309.6	13	0
+3	Donnie	call	call	2	stack.Vince.17	0	2	56782	-2	0.3862	0.8330	0.0683	hand	26	24		donnie.action.call.3@6	7.8	8.7	8.0	8.7	54.6	rides@50	54.6	54.6	47.3	343.4	14	0
+3	Vince	call	call	0	stack.Vince.30	1	2	56949	-3	-0.3929	0.7970	0.0271	hand	15	28		vince.action.call.1@3	14.0	10.5	14.0	10.5	50.8	rides@43	50.8	50.8	47.2	437.4	18	0
+3	Vince	call	call	0	stack.You.16	0	2	56949	-3	-0.3490	0.8030	0.0888	hand	15	28		vince.action.call.1@3	14.9	9.0	14.9	9.0	55.5	rides@43	55.5	55.5	45.1	214.9	9	0
+3	Donnie	ante	ante	2	stack.Vince.15	0	1	58029	-3	0.3900	0.8270	0.0665	hand	27	28		donnie.action.push-a-bet.3@6	8.4	9.5	8.8	9.5	53.8	rides@55	53.8	53.8	48.1	348.8	14	0
+3	Vince	ante	ante	0	stack.You.13	0	1	58059	-1	-0.3527	0.7970	0.0891	hand	13	28		vince.action.push-a-bet.1@3	17.2	12.2	17.2	12.2	55.5	rides@41	55.5	55.5	47.5	273.9	11	0
+3	Donnie	bet	push a bet	0	stack.Sal.6	0	1	59345	-3	0.3420	0.8210	0.0045	hand	23	28		donnie.action.push-a-bet.1@5	6.2	2.2	7.4	2.2	50.7	rides@51	50.7	50.7	47.0	364.8	15	0
+3	Vince	call	call	1	stack.Vince.28	0	1	59869	-3	-0.3935	0.7910	0.0289	hand	15	48		vince.action.call.2@3	9.6	10.2	9.6	10.2	53.3	rides@63	53.3	53.3	47.4	344.1	14	0
+3	Donnie	call	call	0	stack.Sal.8	0	1	60153	-3	0.3900	0.8210	0.0665	hand	23	24		donnie.action.call.1@5	8.4	9.5	8.6	9.5	54.6	rides@47	54.6	54.6	45.9	402.3	17	0
+3	Vince	call	call	2	stack.Vince.35	0	1	60690	-2	-0.3508	0.7910	0.0901	hand	18	32		vince.action.call.3@4	11.6	10.7	11.9	10.7	55.4	rides@50	55.4	55.4	45.8	332.8	14	0
+3	Donnie	bet	push a bet	1	stack.Vince.8	1	2	61534	-2	0.3841	0.8150	0.0708	hand	18	24		donnie.action.push-a-bet.2@4	6.9	8.5	8.4	8.5	54.6	rides@42	54.6	54.6	47.0	387.9	16	0
+3	Donnie	bet	push a bet	1	stack.Sal.11	0	2	61534	-2	0.3420	0.8150	0.0045	hand	18	24		donnie.action.push-a-bet.2@4	6.2	2.2	7.4	2.2	50.7	rides@42	50.7	50.7	48.2	349.9	14	0
+3	Vince	call	call	1	stack.Vince.3	0	2	61614	-2	-0.3512	0.7850	0.0858	hand	14	48		vince.action.call.2@3	16.6	11.0	16.6	11.0	57.1	rides@62	57.1	57.1	48.2	349.6	14	0
+3	Vince	call	call	1	stack.Vince.26	1	2	61614	-2	-0.3932	0.7790	0.0292	hand	14	48		vince.action.call.2@3	14.8	10.6	14.8	10.6	53.3	rides@62	53.3	53.3	46.7	315.8	13	0
+3	Donnie	call	call	1	stack.Vince.13	0	2	61905	-3	0.3426	0.8090	0.0037	hand	19	24		donnie.action.call.2@4	6.1	2.0	6.9	2.0	50.7	rides@43	50.7	50.7	45.5	375.4	16	0
+3	Donnie	call	call	1	stack.Vince.14	1	2	61905	-3	0.3917	0.8090	0.0724	hand	19	24		donnie.action.call.2@4	8.3	6.2	8.7	6.2	54.6	rides@43	54.6	54.6	46.7	409.3	17	0
+3	Vince	call	call	2	stack.Vince.24	1	2	62039	-1	-0.3943	0.7730	0.0299	hand	17	32		vince.action.call.3@4	12.7	9.8	12.7	9.8	51.2	rides@49	51.2	51.2	46.1	288.8	12	0
+3	Vince	call	call	2	stack.Vince.27	0	2	62039	-1	-0.3494	0.7790	0.0915	hand	17	32		vince.action.call.3@4	10.9	9.9	11.2	9.9	55.4	rides@49	55.4	55.4	46.9	364.2	15	0
+3	Donnie	ante	ante	0	stack.Vince.11	0	1	63593	-3	0.3469	0.8030	0.0058	hand	23	28		donnie.action.push-a-bet.1@5	9.3	6.3	9.3	6.3	50.7	rides@51	50.7	50.7	46.0	334.0	14	0
+3	Vince	ante	ante	1	stack.You.8	0	1	63623	-1	-0.3989	0.8390	0.0278	hand	13	48		vince.action.push-a-bet.2@3	9.0	4.9	9.0	4.9	53.3	rides@61	53.3	53.3	47.0	364.6	15	0
+3	Donnie	bet	push a bet	0	stack.Vince.12	0	1	64751	-1	0.3901	0.8030	0.0720	hand	21	28		donnie.action.push-a-bet.1@5	7.4	6.0	8.3	6.0	53.8	rides@49	53.8	53.8	46.7	385.3	16	0
+3	Vince	call	call	0	stack.You.9	0	1	65099	-1	-0.3527	0.8390	0.0864	hand	13	28		vince.action.call.1@3	17.5	12.3	17.5	12.3	55.5	rides@41	55.5	55.5	44.2	254.6	11	0
+3	Donnie	bet	push a bet	1	stack.Sal.10	0	2	66514	-2	0.3420	0.7970	0.0045	hand	18	24		donnie.action.push-a-bet.2@4	6.2	2.2	7.4	2.2	50.7	rides@42	50.7	50.7	45.5	285.1	12	0
+3	Donnie	bet	push a bet	1	stack.Sal.13	1	2	66514	-2	0.3892	0.7970	0.0673	hand	18	24		donnie.action.push-a-bet.2@4	7.9	8.9	8.3	8.9	54.6	rides@42	54.6	54.6	45.9	401.7	17	0
+3	Donnie	call	call	0	stack.Vince.10	1	2	67278	-2	0.3845	0.7910	0.0717	hand	22	24		donnie.action.call.1@5	6.9	7.9	8.4	7.9	54.6	rides@46	54.6	54.6	47.3	343.7	14	0
+3	Donnie	call	call	0	stack.Sal.14	0	2	67278	-2	0.3407	0.7910	0.0045	hand	22	24		donnie.action.call.1@5	5.5	2.4	6.9	2.4	50.7	rides@46	50.7	50.7	47.5	392.5	16	0
+3	Donnie	ante	ante	1	stack.Donnie.14	0	1	68233	-3	0.3455	0.7850	0.0046	hand	19	24		donnie.action.push-a-bet.2@4	8.4	4.6	8.4	4.6	50.7	rides@43	50.7	50.7	45.8	332.7	14	0
+3	Vince	ante	ante	2	stack.You.5	0	1	68263	-1	-0.3952	0.8330	0.0257	hand	13	24		vince.action.push-a-bet.3@3	7.6	8.1	8.3	8.1	52.1	rides@37	52.1	52.1	46.6	361.4	15	0
+3	Vince	raise	raise	0	stack.You.7	0	2	69747	-1	-0.3540	0.8330	0.0849	hand	13	28		vince.action.raise.1@3	18.6	13.7	18.6	13.7	55.5	rides@41	55.5	55.5	48.0	324.8	13	0
+3	Vince	raise	raise	0	stack.You.16	1	2	69747	-1	-0.3946	0.8270	0.0245	hand	69	24		vince.action.raise.1@17	7.6	8.8	8.5	8.8	50.2	rides@93	50.2	50.2	47.7	346.2	14	0
+3	Donnie	call	call	1	stack.Donnie.12	1	2	70033	-3	0.3448	0.7790	0.0054	hand	19	24		donnie.action.call.2@4	12.3	4.4	12.3	4.4	50.7	rides@43	50.7	50.7	46.2	289.5	12	0
+3	Donnie	call	call	1	stack.Sal.12	0	2	70033	-3	0.3862	0.7850	0.0683	hand	19	24		donnie.action.call.2@4	7.8	8.7	8.0	8.7	54.6	rides@43	54.6	54.6	48.3	398.9	16	0
+3	Donnie	bet	push a bet	2	stack.Donnie.10	1	2	71662	-2	0.3420	0.7730	0.0045	hand	26	28		donnie.action.push-a-bet.3@6	10.9	2.2	10.9	2.2	50.7	rides@54	50.7	50.7	46.4	267.3	11	0
+3	Donnie	bet	push a bet	2	stack.Donnie.13	0	2	71662	-2	0.3900	0.7790	0.0665	hand	26	28		donnie.action.push-a-bet.3@6	8.4	9.5	8.8	9.5	53.8	rides@54	53.8	53.8	47.4	391.3	16	0
+3	Vince	raise	raise	1	stack.You.2	0	4	72039	-1	-0.3521	0.8270	0.0906	hand	13	52		vince.action.raise.2@3	16.8	11.9	16.8	11.9	54.7	rides@65	54.7	54.7	47.8	323.0	13	0
+3	Vince	raise	raise	1	stack.You.13	1	4	72039	-1	-0.3924	0.8210	0.0284	hand	13	52		vince.action.raise.2@3	14.6	11.1	14.6	11.1	51.8	rides@65	51.8	51.8	47.5	297.2	12	0
+3	Vince	raise	raise	1	stack.You.14	2	4	72039	-1	-0.3482	0.8210	0.0867	hand	13	52		vince.action.raise.2@3	20.2	13.1	20.2	13.1	54.7	rides@65	54.7	54.7	45.6	353.9	15	0
+3	Vince	raise	raise	1	stack.Vince.5	3	4	72039	-1	-0.3939	0.8150	0.0263	hand	13	52		vince.action.raise.2@3	19.4	11.9	19.4	11.9	51.8	rides@65	51.8	51.8	45.8	355.0	15	0
+3	Donnie	call	call	2	stack.Donnie.8	1	2	72287	-1	0.3428	0.7670	0.0061	hand	25	24		donnie.action.call.3@6	11.8	3.8	11.8	3.8	50.7	rides@49	50.7	50.7	47.8	394.9	16	0
+3	Donnie	call	call	2	stack.Donnie.11	0	2	72287	-1	0.3877	0.7730	0.0721	hand	25	24		donnie.action.call.3@6	6.6	6.2	8.0	6.2	54.6	rides@49	54.6	54.6	45.5	307.3	13	0
+3	Donnie	ante	ante	0	stack.Donnie.9	0	1	73837	-3	0.3890	0.7670	0.0693	hand	23	28		donnie.action.push-a-bet.1@5	7.4	7.4	7.8	7.4	53.8	rides@51	53.8	53.8	47.8	347.2	14	0
+3	Vince	ante	ante	0	stack.You.9	0	1	73867	-1	-0.3955	0.9230	0.0261	hand	13	28		vince.action.push-a-bet.1@3	7.7	7.9	8.1	7.9	50.8	rides@41	50.8	50.8	46.6	361.5	15	0
+3	Donnie	raise	raise	1	stack.Donnie.6	0	2	75866	-2	0.3431	0.7610	0.0072	hand	22	24		donnie.action.raise.2@5	8.0	4.9	8.5	4.9	50.7	rides@46	50.7	50.7	47.4	297.0	12	0
+3	Donnie	raise	raise	1	stack.Donnie.7	1	2	75866	-2	0.3872	0.7610	0.0692	hand	22	24		donnie.action.raise.2@5	7.4	7.8	7.9	7.8	54.6	rides@46	54.6	54.6	48.3	375.0	15	0
+3	Vince	raise	raise	2	stack.You.5	2	3	76429	-3	-0.3967	0.9050	0.0249	hand	39	28		vince.action.raise.3@9	16.2	10.0	16.2	10.0	50.8	rides@67	50.8	50.8	45.5	375.4	16	0
+3	Vince	raise	raise	2	stack.You.7	0	3	76429	-3	-0.3924	0.9170	0.0250	hand	39	28		vince.action.raise.3@9	9.6	10.9	9.8	10.9	50.8	rides@67	50.8	50.8	46.9	317.1	13	0
+3	Vince	raise	raise	2	stack.You.16	1	3	76429	-3	-0.3952	0.9110	0.0257	hand	39	28		vince.action.raise.3@9	11.4	8.1	11.4	8.1	50.8	rides@67	50.8	50.8	47.4	414.9	17	0
+3	Donnie	call	call	0	stack.Donnie.4	0	1	76639	-1	0.3432	0.7550	0.0048	hand	21	24		donnie.action.call.1@5	7.1	3.0	7.7	3.0	50.7	rides@45	50.7	50.7	47.8	394.5	16	0
+3	Donnie	bet	push a bet	0	stack.Donnie.2	1	2	78067	-1	0.3465	0.7490	0.0100	hand	21	28		donnie.action.push-a-bet.1@5	15.2	8.9	15.2	8.9	50.7	rides@49	50.7	50.7	46.3	405.6	17	0
+3	Donnie	bet	push a bet	0	stack.Donnie.5	0	2	78067	-1	0.3849	0.7550	0.0729	hand	21	28		donnie.action.push-a-bet.1@5	6.7	7.3	8.6	7.3	53.8	rides@49	53.8	53.8	45.2	305.3	13	0
+3	Vince	call	call	1	stack.You.12	1	2	79474	-2	-0.3924	0.8930	0.0284	hand	14	48		vince.action.call.2@3	14.6	11.1	14.6	11.1	53.3	rides@62	53.3	53.3	46.4	452.5	19	0
+3	Vince	call	call	1	stack.You.14	0	2	79474	-2	-0.3946	0.8990	0.0245	hand	14	48		vince.action.call.2@3	7.4	8.8	8.6	8.8	53.3	rides@62	53.3	53.3	45.5	330.2	14	0
+3	Donnie	ante	ante	1	stack.Donnie.3	0	1	80733	-3	0.3847	0.7490	0.0660	hand	19	24		donnie.action.push-a-bet.2@4	7.2	11.0	9.1	11.0	54.6	rides@43	54.6	54.6	47.2	342.4	14	0
+3	Vince	ante	ante	1	stack.You.8	0	1	80763	-1	-0.3512	0.8930	0.0919	hand	13	48		vince.action.push-a-bet.2@3	16.2	11.5	16.2	11.5	57.1	rides@61	57.1	57.1	47.3	272.4	11	0
+3	Donnie	bet	push a bet	1	stack.Donnie.0	0	1	81957	-3	0.3404	0.7430	0.0094	hand	19	24		donnie.action.push-a-bet.2@4	7.3	6.8	9.1	6.8	50.7	rides@43	50.7	50.7	46.8	363.0	15	0
+3	Vince	raise	raise	0	stack.You.3	1	2	82479	-1	-0.3989	0.8810	0.0278	hand	69	24		vince.action.raise.1@17	4.9	4.9	6.4	4.9	50.2	rides@93	50.2	50.2	46.9	364.0	15	0
+3	Vince	raise	raise	0	stack.You.6	0	2	82479	-1	-0.3533	0.8870	0.0857	hand	13	28		vince.action.raise.1@3	18.0	13.0	18.0	13.0	55.5	rides@41	55.5	55.5	44.4	255.7	11	0
+3	Donnie	call	call	1	stack.Donnie.1	0	1	82690	-2	0.3888	0.7430	0.0729	hand	18	24		donnie.action.call.2@4	6.9	5.7	8.4	5.7	54.6	rides@42	54.6	54.6	47.7	298.8	12	0
+3	Donnie	bet	push a bet	2	stack.Donnie.15	0	2	83815	-1	0.4970	0.9400	0.0000	hand	25	28		donnie.action.push-a-bet.3@6	7.2	5.6	9.1	5.6	53.8	rides@53	53.8	53.8	46.6	315.2	13	0
+3	Donnie	bet	push a bet	2	stack.Donnie.16	1	2	83815	-1	0.4970	0.9400	0.0000	hand	25	28		donnie.action.push-a-bet.3@6	7.2	5.6	9.1	5.6	53.8	rides@53	53.8	53.8	45.8	355.7	15	0
+3	Vince	raise	raise	1	stack.You.2	1	4	84341	-3	-0.3540	0.8750	0.0849	hand	15	52		vince.action.raise.2@3	23.2	13.7	23.2	13.7	54.7	rides@67	54.7	54.7	47.1	318.7	13	0
+3	Vince	raise	raise	1	stack.You.4	0	4	84341	-3	-0.3527	0.8810	0.0864	hand	15	52		vince.action.raise.2@3	17.5	12.3	17.5	12.3	54.7	rides@67	54.7	54.7	43.0	226.1	10	0
+3	Vince	raise	raise	1	stack.Vince.30	2	4	84341	-3	-0.3918	0.8690	0.0296	hand	15	52		vince.action.raise.2@3	20.6	14.2	20.6	14.2	51.8	rides@67	51.8	51.8	47.3	414.0	17	0
+3	Vince	raise	raise	1	stack.You.15	3	4	84341	-3	-0.3521	0.8690	0.0906	hand	15	52		vince.action.raise.2@3	26.9	15.6	26.9	15.6	54.7	rides@67	54.7	54.7	45.8	218.1	9	0
+3	Donnie	raise	top up	0	stack.Donnie.20	0	4	84548	0	0.4970	0.9400	0.0000	none					-1000.0	-1000.0	0.0	0.0	44.9	world@14	-1000.0	-1000.0	-1000.0	0.0	0	0
+3	Donnie	raise	top up	0	stack.Donnie.21	1	4	84548	0	0.4970	0.9400	0.0000	none					-1000.0	-1000.0	0.0	0.0	46.2	world@19	-1000.0	-1000.0	-1000.0	0.0	0	0
+3	Donnie	raise	top up	0	stack.Donnie.22	2	4	84548	0	0.4970	0.9400	0.0000	none					-1000.0	-1000.0	0.0	0.0	43.6	world@23	-1000.0	-1000.0	-1000.0	0.0	0	0
+3	Donnie	raise	top up	0	stack.Donnie.23	3	4	84548	0	0.4970	0.9400	0.0000	none					-1000.0	-1000.0	0.0	0.0	44.0	world@23	-1000.0	-1000.0	-1000.0	0.0	0	0
+3	Vince	call	call	2	stack.You.13	1	2	85219	-1	-0.3482	0.8630	0.0867	hand	17	32		vince.action.call.3@4	11.2	8.5	11.4	8.5	55.4	rides@49	55.4	55.4	46.0	219.1	9	0
+3	Vince	call	call	2	stack.Vince.9	0	2	85219	-1	-0.3928	0.8630	0.0291	hand	17	32		vince.action.call.3@4	8.7	11.0	9.8	11.0	51.2	rides@49	51.2	51.2	47.3	461.6	19	0
+3	Donnie	ante	ante	2	stack.You.9	0	1	86677	-3	0.3425	0.8810	0.0071	hand	27	28		donnie.action.push-a-bet.3@6	7.6	4.6	8.4	4.6	50.7	rides@55	50.7	50.7	45.8	332.8	14	0
+3	Vince	ante	ante	0	stack.You.11	0	1	86707	-1	-0.3538	0.8570	0.0856	hand	13	28		vince.action.push-a-bet.1@3	18.4	13.4	18.4	13.4	55.5	rides@41	55.5	55.5	43.9	275.0	12	0
+3	Donnie	ante	ante	1	stack.You.6	0	1	90656	0	0.3456	0.8750	0.0060	hand	16	24		donnie.action.push-a-bet.2@4	8.8	5.4	8.8	5.4	50.7	rides@40	50.7	50.7	45.8	332.8	14	0
+3	Vince	ante	ante	1	stack.You.0	0	1	90686	-2	-0.3492	0.8510	0.0871	hand	14	48		vince.action.push-a-bet.2@3	15.3	9.2	15.3	9.2	57.1	rides@62	57.1	57.1	46.9	270.4	11	0
+3	Donnie	bet	push a bet	0	stack.You.8	0	1	92587	-1	0.3868	0.8750	0.0739	hand	21	28		donnie.action.push-a-bet.1@5	6.6	6.2	8.7	6.2	53.8	rides@49	53.8	53.8	46.3	382.3	16	0
+3	Donnie	bet	push a bet	1	stack.You.3	0	2	94157	-3	0.3413	0.8690	0.0059	hand	19	24		donnie.action.push-a-bet.2@4	6.3	3.4	7.9	3.4	50.7	rides@43	50.7	50.7	46.9	340.3	14	0
+3	Donnie	bet	push a bet	1	stack.You.4	1	2	94157	-3	0.3847	0.8690	0.0677	hand	19	24		donnie.action.push-a-bet.2@4	7.5	9.8	8.5	9.8	54.6	rides@43	54.6	54.6	46.9	293.8	12	0
+3	Donnie	call	match the keys	0	stack.You.5	3	5	97471	-1	0.3437	0.8930	0.0109	hand	21	28		donnie.action.push-a-bet.1@5	19.0	11.2	19.0	11.2	50.7	rides@49	50.7	50.7	47.6	321.6	13	0
+3	Donnie	call	match the keys	0	stack.You.6	4	5	97471	-1	0.3852	0.8930	0.0681	hand	21	28		donnie.action.push-a-bet.1@5	18.3	19.1	19.9	19.1	53.8	rides@49	53.8	53.8	46.1	380.6	16	0
+3	Donnie	call	match the keys	0	stack.You.7	1	5	97471	-1	0.3448	0.8990	0.0102	hand	21	28		donnie.action.push-a-bet.1@5	14.4	8.2	14.4	8.2	50.7	rides@49	50.7	50.7	47.9	347.4	14	0
+3	Donnie	call	match the keys	0	stack.You.8	2	5	97471	-1	0.3886	0.8990	0.0735	hand	21	28		donnie.action.push-a-bet.1@5	12.7	11.6	14.2	11.6	53.8	rides@49	53.8	53.8	48.1	349.4	14	0
+3	Donnie	call	match the keys	0	stack.You.9	0	5	97471	-1	0.3445	0.9050	0.0099	hand	21	28		donnie.action.push-a-bet.1@5	9.8	7.8	10.3	7.8	50.7	rides@49	50.7	50.7	45.7	331.6	14	0
+3	Vince	call	match the keys	0	stack.Donnie.8	3	5	97588	0	-0.3928	0.8390	0.0271	hand	12	28		vince.action.push-a-bet.1@3	19.7	12.9	19.7	12.9	50.8	rides@40	50.8	50.8	47.9	419.8	17	0
+3	Vince	call	match the keys	0	stack.You.10	0	5	97588	0	-0.3939	0.8510	0.0263	hand	12	28		vince.action.push-a-bet.1@3	8.1	9.4	8.7	9.4	50.8	rides@40	50.8	50.8	46.3	405.2	17	0
+3	Vince	call	match the keys	0	stack.Vince.5	2	5	97588	0	-0.3507	0.8450	0.0911	hand	12	28		vince.action.push-a-bet.1@3	20.9	14.8	20.9	14.8	55.5	rides@40	55.5	55.5	45.0	281.4	12	0
+3	Vince	call	match the keys	0	stack.Vince.17	1	5	97588	0	-0.3990	0.8450	0.0296	hand	12	28		vince.action.push-a-bet.1@3	14.9	5.8	14.9	5.8	50.8	rides@40	50.8	50.8	48.1	349.2	14	0
+3	Vince	call	match the keys	0	stack.Vince.19	4	5	97588	0	-0.3485	0.8390	0.0916	hand	12	28		vince.action.push-a-bet.1@3	25.3	19.0	25.3	19.0	55.5	rides@40	55.5	55.5	43.9	231.9	10	0
