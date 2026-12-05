@@ -17,7 +17,9 @@ import numpy as np
 from PIL import Image
 
 # centre x, centre y, half width, half height, as fractions of the frame
-ELLIPSE = {"sal": (0.47, 0.45, 0.136, 0.221), "vince": (0.505, 0.35, 0.115, 0.255), "donnie": (0.495, 0.32, 0.102, 0.204)}
+# Set for the three built heads as the join draws them since merge 28d62745 (each holds the whole head, hair and ears).
+# Until then Vince and Donnie were stand-in balls: (0.47, 0.45, 0.136, 0.221), (0.505, 0.35, 0.115, 0.255), (0.495, 0.32, 0.102, 0.204).
+ELLIPSE = {"sal": (0.47, 0.45, 0.15, 0.27), "vince": (0.475, 0.34, 0.165, 0.345), "donnie": (0.52, 0.40, 0.20, 0.35)}
 # the hands: x0, y0, x1, y1 as fractions of the frame
 HANDS_BOX = (0.10, 0.30, 0.90, 1.00)
 
@@ -82,6 +84,7 @@ for name in ("sal", "vince", "donnie", "hands"):
         "leastRatio": round(float(ratio[region].min()), 4),
         "largestRatio": round(float(ratio[region].max()), 4),
         "samePoints": int(((a == b) & region).sum()),
+        "wholeFrame": {"points": int(ratio.size), "darkerThan0.95": int(darker_all.sum()), "brighterThan1.05": int(brighter_all.sum()), "darkerWithNoDarkerNeighbour": int(lonely(darker_all).sum()), "samePoints": int((a == b).sum())},
         "before": {"file": os.path.basename(fb), "sha256": sha(fb)},
         "after": {"file": os.path.basename(fa), "sha256": sha(fa)},
     }

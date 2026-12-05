@@ -236,7 +236,12 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
           performance: options.lines?.get(s.lineId) ?? null,
           lastPerformance: options.lines?.get(s.lastLineId) ?? null,
           seat: { eyes: [_v.x, _v.y, _v.z], forward, up, eyeHalfM },
-          body: { puff: told.puff, smile: told.smile, brow: told.brow },
+          body: {
+            puff: told.puff,
+            smile: told.smile,
+            brow: told.brow,
+            laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined,
+          },
           stepped: man.stepped,
           head: head?.numbers,
         });

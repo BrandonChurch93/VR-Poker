@@ -1157,3 +1157,37 @@ The lead's B540 (1:55 AM MT): the sixth whole test is taken as measured; neither
 **The portraits** (`5094c878`; B498 3, B556 4): `node tools/render-portraits.mjs --sal-commit efec0f75 --vince-commit 233d9335 --donnie-commit b60e7983`, 10.7 s. `public/assets/ui/portraits.json` holds the sha256 of each film head under `public/assets/men/`: Sal `b994b0240bfc…`, Vince `fabb442c8a7e…`, Donnie `11897f753b7c…` (MEASURED). `tests/join.portraits.test.ts`: 4 of 4; shown failing once before the redraw (2 of 4 failed; all three men named). The tool as it stands draws the head alone; the words' builder is ordered to change it and give it a `--check` mode (B555 2, B556 5).
 
 **Not taken.** The faces' `1bb006ec` (agent/faces-laugh): named at 2:17 AM MT with a run on a side merge with `30ba1208`, not the join's tip, and without times; asked for its run on the join's tip (B446; B552 2: 5 of 5 on the playthrough or it is not taken). The words' `4f0fcf64` (B550, the lead). The depth head: newest named `45bab12f` on `agent/blender-look` (film 9,413,672 bytes, sha256 `ae0cf01f…`), held by B508.
+
+## Dec 5, 2:34 AM to 2:52 AM MT: the bias round on the three built faces; the bias on the join
+
+**Rulings in this stretch (the lead).** B548: the FOR NOW keys stay until the hands' playthrough itself shows all five moves by mouse hands (`stake_keys`); when that commit is on the join the joiner takes the keys out in a commit of their own, runs the whole test on it and says in one line each what a desktop player without a headset uses for the five moves. B552 (2): the order is the men's heads, the faces' `1bb006ec` (5 of 5 on `hands.playthrough` on the join or not taken), the seventh whole test; the words' `4f0fcf64` is not taken (B550); the light's `agent/eyes-point` when its owner names it. B556: the bias goes on the join after this round if it is quiet (each face under 50 darker points, no speck or band at 3x); the square patch by the ashtray does not hold it back; the seventh whole test runs alone on the machine. B560: `tests/join.portraits.test.ts` is the portraits' only check; the portraits are drawn again at every join that takes a head or a body.
+
+**The probe** (`325bfaec`, `kit/notes/pace-against-drawn.probe.ts`; B528 5, 6): beside each action it now writes every move of a loose thing that no hand of the player holds: the ticks it took, its largest step in one tick in mm, and its distance in mm from the acting man's hold when it leaves. A trial of 6,000 ticks on seed 2 (MEASURED, not the three-seed run): 148 moves, 55 with a step over 60 mm, all of them cards, 33 done in one tick, largest `card.17` 373.3 mm from the table to the man in one tick; the antes' stacks took 30 ticks each, largest step 29 to 35 mm, and were 430 to 600 mm from the hold when they left; no stack stepped over 60 mm.
+
+**The bias, round 2** (B556 2). Before = `5094c878` (the three built heads on, `shadowBias` -0.002), after = `fe8a106d` (the same tree plus the one number, -0.0002). 3x on each face, take `hand.before-draw` frame 33, `bias.mjs --tier film|rough --tag before|after --no-hands`. All twelve records name their full commit with no `+changes`. `biascount.py` at `1df0ba61`: the ellipses hold the whole built head, and the whole frame is counted beside. Darker = luma ratio under 0.95, brighter = over 1.05. All MEASURED.
+
+| Face, tier | Points in the ellipse | Darker | Brighter | Whole frame: points | Darker | Brighter | Points that differ at all |
+|---|---|---|---|---|---|---|---|
+| Sal, film | 529,520 | 1 | 1 | 4,161,600 | 2 | 1 | 42 |
+| Vince, film | 743,527 | 0 | 0 | 4,161,600 | 0 | 0 | 0 |
+| Donnie, film | 915,182 | 0 | 0 | 4,161,600 | 0 | 0 | 0 |
+| Sal, rough | 117,274 | 0 | 0 | 921,600 | 0 | 0 | 0 |
+| Vince, rough | 164,686 | 0 | 0 | 921,600 | 0 | 0 | 0 |
+| Donnie, rough | 202,658 | 0 | 1 | 921,600 | 0 | 1 | 1 |
+
+- Sal's three film points: x 1568 y 809 (the lip's corner by the cigar) luma 55.9 to 53.0; x 1575 y 862, 28.9 to 31.0; x 1932 y 1529 (the frame's bottom row, the lapel), 54.2 to 51.3. Donnie's one rough point: x 587 y 435 (by the mouth), 70.3 to 117.1.
+- By eye at 3x, the six pairs: no speck and no band seen on any of the three faces, before or after.
+- In the same stills, the same before and after: a magenta edge on Donnie's hair (the left rim and behind the ear; film and rough) and on Vince's hair at the crown (seen in the film pair; not seen by me in the rough pair). Not measured; whose it is (the head's material or the room's rim light) is UNKNOWN.
+- The bias is on the join as merge `4ec00d17` (one number in `config/look.json`). On it: `npx tsc --noEmit` exit 0; B446's three files alone on the machine, 3 files, 14 of 14, exit 0, 106.6 s (`hands.playthrough` 5 of 5 in 49.4 s, `table.dealjoin` 5 of 5 in 87.6 s, `shop.economy-stress` 4 of 4 in 105.0 s). Proofs `a9365f6d`: `bias_{before,after}_{sal,vince,donnie}_3x_{film,rough}.png`, `bias_pair_*`, `bias_counts_{film,rough}.json`.
+
+**The probe on `4ec00d17`, seeds 2, 5, 9** (`f059374f`; 162.2 s, exit 0; B528 5, 6). All MEASURED. Per action nothing differs from the baseline on `81f72552` (71 rows; 2,989 actions; 281 cuts; 1,457 actions under 0.95 reached; 671 with no clip drawn; largest joint turn 113.69 degrees). The moves of loose things no hand of the player holds, before the men's and the table's change:
+
+| Kind | Moves | In one tick | With a step over 60 mm | Largest step, mm | Hold measured on | Within 30 mm of the hold when it leaves | Least, mm | Median, mm |
+|---|---|---|---|---|---|---|---|---|
+| Card | 15,758 | 10,073 | 5,660 | 374.1 | 14,593 | 0 | 38.6 | 714.6 |
+| Stack | 2,150 | 105 | 583 | 234.0 | 2,090 | 4 | 18.6 | 428 |
+| Keys | 48 | 37 | 0 | 20.6 | 45 | 0 | 288 | 427.9 |
+| Roll | 9 | 0 | 0 | 36.0 | 9 | 0 | 100.1 | 396.3 |
+
+- The 583 stacks with a step over 60 mm are all moves of 30 to 32 ticks: 350 in `pull in the pot`, 147 in `gather the cards`, 71 while the man idles, 15 others. Largest: `stack.You.13`, seed 9, tick 111,140.
+- B528 (6), the UNKNOWN named: a stack that moves in one tick (105: Sal's 44, Vince's 39, the player's 19, Donnie's 3) moves 6.0 or 12.0 mm and no further, table to table; no stack crosses the table in one tick. My reading, not traced in the table's source: a stack settling when its neighbour is taken. The keys' 37 one-tick moves are 6.0 mm each.

@@ -20,7 +20,7 @@
       "candelaPerBaked": 3.98,
       "reachM": 7,
       "sourceRadiusM": 0.03,
-      "shadowBias": -0.002,
+      "shadowBias": -0.0002,
       "shadowRadius": 1.5,
       "bounce": {
         "sky": "#ffe6c2",
@@ -68,6 +68,13 @@
           "note": "Anchored overhead per-seat rig (Call 242, M151 pt 3): lights stay anchored to the rest bulb position and room-space seat target so lamp swing never flips which side a man is lit from. Each seat's intensity scales by clamp(1 + perMetre * dot(bulbDeltaXZ, seatDirXZ), min, max), giving a man more light as the lamp nears him and less as it leaves."
         },
         "note": "The men's light rig (Trial L6c carried forward in M151 pt 2, moved into game code in Call 242): two non-shadow SpotLights per seat (steep overhead crown `top` + back-set chest/chin `fill`), three per-seat strength multipliers (`seats`: sal, vince, donnie, all 1.00 until Vince and Donnie heads are judged). Scales by lamp level and goes out cleanly at lamp_out."
+      },
+      "eyesPoint": {
+        "cornea": 0.28,
+        "roughness": 0.084,
+        "strength": 8.5,
+        "salBias": [0.08, 0],
+        "note": "Catchlight mirror term on built eyeballs (`eyeball_L`, `eyeball_R`; B532/B539, adapted from M70 for Join 37's men rig). Runs only on built eyeball materials via `onBeforeCompile` in `src/world/lights.ts`, driven by the real bulb position (`uEyeBulbPos`) and lamp-scaled bulb colour (`uEyeBulbColor`, zero when lamp is off). `salBias` ([viewer-right, up] radians in eyeball space, ~0.09 iris widths, within B539's 0.15 iw allowance for Sal) nudges Sal's catchlight toward F1's upper-right side. Zero extra lights, zero extra draws."
       },
       "shadowNormalBias": 0.012,
       "shadowFocus": 0.7,

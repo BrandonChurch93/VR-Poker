@@ -7,16 +7,158 @@ import * as THREE from "three";
 import { look } from "../core/config";
 import type { FrameInfo } from "../core/world";
 import {
+  eyesPointConfig,
   liveLampCone,
   liveStrengths,
   menRigConfig,
   menSwingGain,
   SEAT_DIRECTIONS,
   SEAT_NAMES,
+  type EyesPointConfig,
   type GroupLevels,
   type MenSpotSpec,
   type SeatName,
 } from "./look";
+
+/** Built eyeball node names (`src/faces/names.ts`: `eyeball_L`, `eyeball_R`) that carry the B532 catchlight. */
+export const EYE_NODE_NAMES: ReadonlySet<string> = new Set(["eyeball_L", "eyeball_R"]);
+/** Material define opting out of the built-eye cornea catchlight (stand-in `eyeMaterial` keeps its own specular). */
+export const EYE_OWN_POINT = "W_EYE_OWN_POINT";
+/** Shared uniforms updated in-place by `lights.set()` with zero per-frame allocations. */
+export interface EyePointUniforms {
+  uEyeBulbPos: { value: THREE.Vector3 };
+  uEyeBulbColor: { value: THREE.Vector3 };
+}
+
+const EYE_PARS_ANCHOR = "#include <lights_pars_begin>";
+const EYE_END_ANCHOR = "#include <lights_fragment_end>";
+
+/**
+ * Pure GLSL injector for the built-eye cornea catchlight (B532, adapted from M70 for Join 37's men rig).
+ * Adds ONLY the specular + clearcoat reflection of the real overhead bulb (`uEyeBulbPos`, `uEyeBulbColor`)
+ * evaluated on a virtual cornea dome (`cornea` of ball radius) centered on the eyeball node's local `+Z`
+ * (`normalMatrix * vec3(0,0,1)`). Runs solely on tagged `eyeball_L` / `eyeball_R` materials; outputs zero
+ * when `uEyeBulbColor` is black (lamp off).
+ */
+export const injectEyePointShader = (
+  fragmentShader: string,
+  cfg: EyesPointConfig,
+  bias: readonly [number, number] = [0, 0],
+): string => {
+  if (!fragmentShader.includes(EYE_PARS_ANCHOR) || !fragmentShader.includes(EYE_END_ANCHOR)) {
+    throw new Error("three.js physical fragment shader anchors missing for B532 eyesPoint");
+  }
+  const keep = 1 - cfg.cornea;
+  const keep2 = keep * keep;
+  const rough = cfg.roughness;
+  const bx = bias[0];
+  const by = bias[1];
+  const pars = [
+    EYE_PARS_ANCHOR,
+    "uniform vec3 uEyeBulbPos;",
+    "uniform vec3 uEyeBulbColor;",
+    "uniform mat3 normalMatrix;",
+    "uniform mat4 modelViewMatrix;",
+  ].join("\n");
+  const mirror = [
+    EYE_END_ANCHOR,
+    "#ifdef STANDARD",
+    "{",
+    "  reflectedLight.directSpecular = vec3( 0.0 );",
+    "  #ifdef USE_CLEARCOAT",
+    "  clearcoatSpecularDirect = vec3( 0.0 );",
+    "  #endif",
+    "  float wEyeLum = max( uEyeBulbColor.r, max( uEyeBulbColor.g, uEyeBulbColor.b ) );",
+    "  if ( wEyeLum > 0.0 ) {",
+    "    vec3 wBulbView = ( viewMatrix * vec4( uEyeBulbPos, 1.0 ) ).xyz;",
+    "    vec3 wLightDir = normalize( wBulbView - geometryPosition );",
+    `    vec3 wForward = normalize( normalMatrix * vec3( ${bx.toFixed(6)}, ${by.toFixed(6)}, 1.0 ) );`,
+    "    vec3 wHalf = normalize( wLightDir + geometryViewDir );",
+    "    float wLean = dot( wHalf, wForward );",
+    "    if ( wLean > 0.0 ) {",
+    `      vec3 wAt = ( sqrt( ${keep2.toFixed(6)} * ( wLean * wLean - 1.0 ) + 1.0 ) - ${keep.toFixed(6)} * wLean ) * wHalf + ${keep.toFixed(6)} * wForward;`,
+    "      vec3 wBall = normalize( geometryPosition - modelViewMatrix[ 3 ].xyz );",
+    "      vec3 wCornea = wBall - wAt + wHalf;",
+    "      wCornea /= max( length( wCornea ), 0.0001 );",
+    "      PhysicalMaterial wWet = material;",
+    `      wWet.roughness = ${rough.toFixed(6)};`,
+    "      #ifdef USE_CLEARCOAT",
+    `      wWet.clearcoatRoughness = ${rough.toFixed(6)};`,
+    "      #endif",
+    "      IncidentLight wEyeLight;",
+    "      wEyeLight.direction = wLightDir;",
+    "      wEyeLight.color = uEyeBulbColor;",
+    "      wEyeLight.visible = true;",
+    "      vec3 wGiven = reflectedLight.directDiffuse;",
+    "      RE_Direct( wEyeLight, geometryPosition, wCornea, geometryViewDir, wCornea, wWet, reflectedLight );",
+    "      reflectedLight.directDiffuse = wGiven;",
+    "    }",
+    "  }",
+    "}",
+    "#endif",
+  ].join("\n");
+  return fragmentShader.replace(EYE_PARS_ANCHOR, pars).replace(EYE_END_ANCHOR, mirror);
+};
+
+/**
+ * Tags all built `eyeball_L` / `eyeball_R` mesh materials under `root` once with the B532 catchlight hook.
+ * Returns the number of newly tagged materials. Skips non-PBR materials and materials declaring `W_EYE_OWN_POINT`.
+ */
+export const tagBuiltEyes = (
+  root: THREE.Object3D,
+  uniforms: EyePointUniforms,
+  cfg: EyesPointConfig | null,
+  seen: WeakSet<THREE.Material>,
+): number => {
+  if (!cfg) return 0;
+  let added = 0;
+  const isUnderSal = (obj: THREE.Object3D): boolean => {
+    let cur: THREE.Object3D | null = obj;
+    while (cur) {
+      if (cur.name === "sal.built") return true;
+      cur = cur.parent;
+    }
+    return false;
+  };
+  const tagOne = (mat: THREE.Material, bias: readonly [number, number]): void => {
+    if (seen.has(mat)) return;
+    seen.add(mat);
+    if (!(mat as THREE.MeshStandardMaterial).isMeshStandardMaterial) return;
+    if (mat.defines && EYE_OWN_POINT in mat.defines) return;
+    const prevCompile = mat.onBeforeCompile;
+    const prevKey = mat.customProgramCacheKey;
+    const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}`;
+    mat.onBeforeCompile = (shader, renderer) => {
+      if (prevCompile) prevCompile.call(mat, shader, renderer);
+      shader.uniforms.uEyeBulbPos = uniforms.uEyeBulbPos;
+      shader.uniforms.uEyeBulbColor = uniforms.uEyeBulbColor;
+      shader.fragmentShader = injectEyePointShader(shader.fragmentShader, cfg, bias);
+    };
+    mat.customProgramCacheKey = () => `${prevKey ? prevKey.call(mat) : ""}${keySuffix}`;
+    mat.needsUpdate = true;
+    added++;
+  };
+  const tagMesh = (mesh: THREE.Mesh, bias: readonly [number, number]): void => {
+    if (!mesh.isMesh || !mesh.material) return;
+    if (Array.isArray(mesh.material)) {
+      for (const m of mesh.material) tagOne(m, bias);
+    } else {
+      tagOne(mesh.material, bias);
+    }
+  };
+  root.traverse((obj) => {
+    if (!EYE_NODE_NAMES.has(obj.name)) return;
+    const bias: readonly [number, number] = isUnderSal(obj) ? cfg.salBias : [0, 0];
+    if ((obj as THREE.Mesh).isMesh) {
+      tagMesh(obj as THREE.Mesh, bias);
+    } else {
+      obj.traverse((child) => {
+        if ((child as THREE.Mesh).isMesh) tagMesh(child as THREE.Mesh, bias);
+      });
+    }
+  });
+  return added;
+};
 
 export interface LightsNow extends GroupLevels {
   /** The bulb and the point it hangs from, in room space, now. */
@@ -35,11 +177,21 @@ export interface WorldLights {
   /** Per-seat non-shadow men's light rig (steep overhead crown `top` + back-set chest/chin `fill`). */
   men: Record<SeatName, SeatLights>;
   neon: THREE.PointLight;
+  /** Shared catchlight uniforms updated by `set()` (B532; zero extra lights or draws). */
+  eyePoint: EyePointUniforms;
   set(now: LightsNow, frame: FrameInfo): void;
 }
 
 export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, number, number]): WorldLights => {
   const g = look.lightGroups;
+  const lampColour = new THREE.Color(g.lamp.colour);
+  const eyePoint: EyePointUniforms = {
+    uEyeBulbPos: { value: new THREE.Vector3() },
+    uEyeBulbColor: { value: new THREE.Vector3() },
+  };
+  const eyeSeen = new WeakSet<THREE.Material>();
+  let eyeTaggedCount = 0;
+  let eyeScanCalls = 0;
   const group = new THREE.Group();
   group.name = "world.lights";
   const cone = liveLampCone(g.lamp);
@@ -150,6 +302,18 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     neon.intensity = live.neon;
     fill.intensity = live.fill;
     bounce.intensity = live.bounce;
+    const eyeCfg = eyesPointConfig();
+    eyePoint.uEyeBulbPos.value.set(now.bulb[0], now.bulb[1], now.bulb[2]);
+    if (eyeCfg && now.lamp > 0) {
+      const s = now.lamp * eyeCfg.strength;
+      eyePoint.uEyeBulbColor.value.set(lampColour.r * s, lampColour.g * s, lampColour.b * s);
+      if (eyeTaggedCount < 6 && (eyeScanCalls < 4 || eyeScanCalls % 30 === 0)) {
+        eyeTaggedCount += tagBuiltEyes(parent, eyePoint, eyeCfg, eyeSeen);
+      }
+      eyeScanCalls++;
+    } else {
+      eyePoint.uEyeBulbColor.value.set(0, 0, 0);
+    }
   };
-  return { group, lamp, wide, men, neon, set };
+  return { group, lamp, wide, men, neon, eyePoint, set };
 };
