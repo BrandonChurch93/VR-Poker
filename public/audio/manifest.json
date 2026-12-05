@@ -13151,6 +13151,33 @@
     ]
    }
   },
+  "F1.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/F1.04",
+     "seconds": 3.55,
+     "loop": null,
+     "lufs": -18.9,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "F1.04",
+     "take": 1,
+     "source": "audio/voice/cuts/F1.04.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.03,
+     "to": 3.43
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
   "F1.33": {
    "kind": "line",
    "pieces": [
@@ -54119,6 +54146,68 @@
     "listenFirst": [
      "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Here.\"; small.en heard \"Here.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first"
     ]
+   },
+   {
+    "id": "F1.04",
+    "piece": "F1.04",
+    "speaker": "Sal",
+    "kind": "sound",
+    "source": "audio/voice/cuts/F1.04.wav",
+    "gainDb": 0,
+    "seconds": 3.55,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.43
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/F1.04.ogg",
+      "bytes": 29562,
+      "sha256": "7e9470da836d01bc",
+      "seconds": 3.55,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 170400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.550 s on disk against 3.550 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.9,
+      "timing": "public/audio/opus/voice/F1.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/F1.04.mp3",
+      "bytes": 28820,
+      "sha256": "c56ab58000ad2fdf",
+      "seconds": 3.55,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 170400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.550 s on disk against 3.550 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -19.3,
+      "timing": "public/audio/mp3/voice/F1.04.json"
+     }
+    }
    },
    {
     "id": "F1.33",

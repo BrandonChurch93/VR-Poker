@@ -30068,6 +30068,346 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 4:02 AM MT",
    "file": "out/work/sound/rest-cuts/F1.03.take1/F1.03.wav"
+  },
+  "b0af02c115033afab0605ecdb82b80545af45ddda006e08b51256e3742fb48ba:small.en": {
+   "text": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA",
+   "words": [
+    {
+     "w": "HA",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.131
+    },
+    {
+     "w": "HA",
+     "start": 0.58,
+     "end": 0.8,
+     "p": 0.151
+    },
+    {
+     "w": "HA",
+     "start": 0.8,
+     "end": 1.88,
+     "p": 0.977
+    },
+    {
+     "w": "HA",
+     "start": 1.88,
+     "end": 2.34,
+     "p": 0.94
+    },
+    {
+     "w": "HA",
+     "start": 2.34,
+     "end": 2.84,
+     "p": 0.933
+    },
+    {
+     "w": "HA",
+     "start": 2.84,
+     "end": 2.92,
+     "p": 0.916
+    },
+    {
+     "w": "HA",
+     "start": 2.92,
+     "end": 3.06,
+     "p": 0.9
+    },
+    {
+     "w": "HA",
+     "start": 3.06,
+     "end": 3.14,
+     "p": 0.887
+    },
+    {
+     "w": "HA",
+     "start": 3.14,
+     "end": 3.4,
+     "p": 0.89
+    },
+    {
+     "w": "HA",
+     "start": 3.4,
+     "end": 3.58,
+     "p": 0.895
+    },
+    {
+     "w": "HA",
+     "start": 3.58,
+     "end": 3.6,
+     "p": 0.908
+    },
+    {
+     "w": "HA",
+     "start": 3.6,
+     "end": 3.66,
+     "p": 0.918
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.927
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.929
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.938
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.939
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.948
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.953
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.956
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.952
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.957
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.958
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.962
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.966
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.966
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.968
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.967
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.971
+    },
+    {
+     "w": "HA",
+     "start": 3.66,
+     "end": 3.66,
+     "p": 0.97
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:03 AM MT",
+   "file": "audio/voice/source/F1.04.take1.wav"
+  },
+  "d1d592fbc5e10f47c1f6c27f85f267859511ed47543640cb6d784dc9ec9a3f28:small.en": {
+   "text": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA",
+   "words": [
+    {
+     "w": "HA",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.176
+    },
+    {
+     "w": "HA",
+     "start": 0.52,
+     "end": 0.78,
+     "p": 0.141
+    },
+    {
+     "w": "HA",
+     "start": 0.78,
+     "end": 1.64,
+     "p": 0.978
+    },
+    {
+     "w": "HA",
+     "start": 1.64,
+     "end": 2.3,
+     "p": 0.951
+    },
+    {
+     "w": "HA",
+     "start": 2.3,
+     "end": 2.6,
+     "p": 0.935
+    },
+    {
+     "w": "HA",
+     "start": 2.6,
+     "end": 2.9,
+     "p": 0.927
+    },
+    {
+     "w": "HA",
+     "start": 2.9,
+     "end": 2.96,
+     "p": 0.911
+    },
+    {
+     "w": "HA",
+     "start": 2.96,
+     "end": 2.96,
+     "p": 0.905
+    },
+    {
+     "w": "HA",
+     "start": 2.96,
+     "end": 3.36,
+     "p": 0.897
+    },
+    {
+     "w": "HA",
+     "start": 3.36,
+     "end": 3.36,
+     "p": 0.893
+    },
+    {
+     "w": "HA",
+     "start": 3.36,
+     "end": 3.44,
+     "p": 0.901
+    },
+    {
+     "w": "HA",
+     "start": 3.44,
+     "end": 3.44,
+     "p": 0.919
+    },
+    {
+     "w": "HA",
+     "start": 3.44,
+     "end": 3.44,
+     "p": 0.914
+    },
+    {
+     "w": "HA",
+     "start": 3.44,
+     "end": 3.44,
+     "p": 0.928
+    },
+    {
+     "w": "HA",
+     "start": 3.44,
+     "end": 3.44,
+     "p": 0.942
+    },
+    {
+     "w": "HA",
+     "start": 3.44,
+     "end": 3.44,
+     "p": 0.938
+    },
+    {
+     "w": "HA",
+     "start": 3.44,
+     "end": 3.44,
+     "p": 0.933
+    },
+    {
+     "w": "HA",
+     "start": 3.44,
+     "end": 3.44,
+     "p": 0.944
+    },
+    {
+     "w": "HA",
+     "start": 3.44,
+     "end": 3.44,
+     "p": 0.951
+    },
+    {
+     "w": "HA",
+     "start": 3.44,
+     "end": 3.5,
+     "p": 0.948
+    },
+    {
+     "w": "HA",
+     "start": 3.5,
+     "end": 3.5,
+     "p": 0.952
+    },
+    {
+     "w": "HA",
+     "start": 3.5,
+     "end": 3.5,
+     "p": 0.948
+    },
+    {
+     "w": "HA",
+     "start": 3.5,
+     "end": 3.5,
+     "p": 0.956
+    },
+    {
+     "w": "HA",
+     "start": 3.5,
+     "end": 3.52,
+     "p": 0.956
+    },
+    {
+     "w": "HA",
+     "start": 3.52,
+     "end": 3.52,
+     "p": 0.963
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:03 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.04.take1/F1.04.wav"
   }
  },
  "rows": {
@@ -39410,6 +39750,66 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 4:01 AM MT"
+  },
+  "F1.04": {
+   "id": "F1.04",
+   "piece": "rest9",
+   "take": "F1.04.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.04.take1.wav",
+    "start": 0.01,
+    "end": 3.56
+   },
+   "sha256": "d1d592fbc5e10f47",
+   "first": {
+    "model": "small.en",
+    "heard": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:03 AM MT"
   }
  }
 }
