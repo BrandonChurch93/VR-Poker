@@ -1,0 +1,56 @@
+{
+ "pair": "pipeline/look/bench/donnie_head_pass5/wip/laughing_mouth_at_3x__c8a37f0d.png",
+ "rule": "The open mouth read off the 3x mouth pair (sheet half left, render half right): the opening's height, how much of\nthe lower teeth one sees, and how light and how even the inside is.\nRule: a tooth pixel is light and pale (least of R, G, B over `--light`, and R - G under `--pale`), as in teeth_count.py.\nIn every column within `--half-span-mm` of the middle, between `--from-mm` and `--to-mm` under the eye line, the runs\nof tooth pixels at least `--least-mm` tall are found. A column counts when it has an upper run and a lower run with at\nleast `--apart-mm` of no tooth between them.\n - openingMm: the median over those columns of the distance from the upper run's top to the lower run's bottom (the\n   upper lip's edge lies on the upper teeth and the lower lip's on the lower teeth, in both pictures).\n - lowerTeethSeenMm: the median height of the lower run; upperTeethSeenMm the upper's.\n - insideOverCheek: the mean grey of the pixels between the two runs, over the mean grey of the skin beside the mouth\n   (two blocks `--cheek-mm` from the middle, `--cheek-rows-mm` under the eye line).\n - insideDarkShare: the share of those inside pixels darker than `--dark` of the inside's own median (dark wedges\n   in an inside that is otherwise even).\n - lowerRowColumnsMm: how far along the lower row is seen at all (first to last column with a lower run of any height\n   over 1 mm, within 45 mm of the middle).\nEvery length is also given in px on a pack pair (2 px a mm) and as a share of the distance between the irises (92.16 mm).",
+ "sheet": {
+  "columns": 120,
+  "opening": {
+   "mm": 34.5,
+   "pxOnThePack": 69.0,
+   "ofTheEyesDistance": 0.374
+  },
+  "lowerTeethSeen": {
+   "mm": 4.0,
+   "pxOnThePack": 8.0,
+   "ofTheEyesDistance": 0.043
+  },
+  "upperTeethSeen": {
+   "mm": 10.3,
+   "pxOnThePack": 20.7,
+   "ofTheEyesDistance": 0.112
+  },
+  "insideGrey": 75.9,
+  "cheekGrey": 154.4,
+  "insideOverCheek": 0.492,
+  "insideDarkShare": 0.314,
+  "lowerRowColumnsMm": [
+   -26.0,
+   16.3
+  ]
+ },
+ "render": {
+  "columns": 114,
+  "opening": {
+   "mm": 34.5,
+   "pxOnThePack": 69.0,
+   "ofTheEyesDistance": 0.374
+  },
+  "lowerTeethSeen": {
+   "mm": 3.8,
+   "pxOnThePack": 7.7,
+   "ofTheEyesDistance": 0.042
+  },
+  "upperTeethSeen": {
+   "mm": 8.8,
+   "pxOnThePack": 17.7,
+   "ofTheEyesDistance": 0.096
+  },
+  "insideGrey": 59.2,
+  "cheekGrey": 156.0,
+  "insideOverCheek": 0.379,
+  "insideDarkShare": 0.368,
+  "lowerRowColumnsMm": [
+   -26.8,
+   40.7
+  ]
+ }
+}
