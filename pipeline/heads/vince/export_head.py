@@ -499,7 +499,8 @@ def main():
     views = {"front": ((0, -0.045, -0.045), 0.56, (0, -1, 0)), "side": ((0, 0.06, -0.045), 0.56, (1, 0, 0)), "threequarter": ((0, 0.02, -0.045), 0.56, (0.62, -0.78, 0.06))}
     shots = [("front", "front", {}), ("side", "side", {}), ("threequarter", "threequarter", {}), ("jawOpen", "front", {"jawOpen": 1.0}),
              ("blink", "front", {"eyeBlinkLeft": 1.0, "eyeBlinkRight": 1.0}), ("jawOpen_tq", "threequarter", {"jawOpen": 1.0}), ("blink_side", "side", {"eyeBlinkLeft": 1.0, "eyeBlinkRight": 1.0})]
-    for nm, mix in json.load(open(os.path.join(HERE, "presets.json")))["faces"].items():
+    PRE = json.load(open(os.path.join(HERE, "presets.json")))
+    for nm, mix in list(PRE["faces"].items()) + list(PRE.get("more", {}).items()):
         shots.append(("preset_" + nm, "front", mix))
     only = [a for a in ARGS[5:]]
     rec = {"metresPerPixel": 0.56 / S[1], "eyeRow": {}, "views": {}}

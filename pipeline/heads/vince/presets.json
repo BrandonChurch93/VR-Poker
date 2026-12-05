@@ -9,5 +9,11 @@
               "eyeSquintLeft": 0.35, "eyeSquintRight": 0.35, "noseSneerLeft": 0.6, "noseSneerRight": 0.6, "eyeLookDownLeft": 0.15, "eyeLookDownRight": 0.15},
     "sideEye": {"eyeLookInLeft": 0.9, "eyeLookOutRight": 0.9, "browOuterUpLeft": 0.85, "browInnerUp": 0.25, "browDownRight": 0.5, "eyeSquintRight": 0.5, "eyeBlinkRight": 0.25, "eyeSquintLeft": 0.2,
                 "mouthDimpleLeft": 0.4, "mouthPressLeft": 0.4, "mouthSmileLeft": 0.2, "mouthFrownRight": 0.35, "mouthShrugLower": 0.25}
-  }
+  },
+  "more": {
+    "smile": {"mouthSmileLeft": 0.7, "mouthSmileRight": 0.7, "cheekSquintLeft": 0.7, "cheekSquintRight": 0.7, "eyeSquintLeft": 0.35, "eyeSquintRight": 0.35, "mouthDimpleLeft": 0.2, "mouthDimpleRight": 0.2,
+              "browOuterUpLeft": 0.2, "browOuterUpRight": 0.2, "vince_toothpickBite": 0.5}
+  },
+  "morePanels": {"smile": "open laugh"},
+  "morePanelNotes": {"smile": "F2 has no closed-mouth smile; its open laugh is the nearest panel and stands beside it: the cheeks, lids and the folds at the mouth are to be read against it, not the open jaw"}
 }
