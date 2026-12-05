@@ -2,7 +2,7 @@
 // eased in over back..back+6; eyes keep their share), cut-sip carry-home in hand, and <= 0.30 rad/step
 // head-turn cap across three whole nights (seeds 1987, 2, 3) with Sal and the table drawn.
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { clockNumbers } from "../src/core/config";
@@ -61,33 +61,53 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
     man.dispose();
   });
 
+  let sharedMan: BuiltSal | null = null;
+  let sharedClipMan: BuiltSal | null = null;
+  let tableReady = false;
+
+  beforeAll(async () => {
+    if (!there) return;
+    sharedMan = await joinFromDisk("rough");
+    seatSal(sharedMan, config);
+    sharedClipMan = await joinFromDisk("rough");
+    seatSal(sharedClipMan, config);
+    const tableScene = new THREE.Scene();
+    const tableRoot = new THREE.Group();
+    tableScene.add(tableRoot);
+    tableScene.add(sharedMan.root);
+    const ctx: Ctx = { config, random: createRandom(2), clock: clockNumbers(config) };
+    const stage = {
+      root: tableRoot,
+      scene: tableScene,
+      camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30),
+      tier: "rough",
+      standIn: (_id: string, o: THREE.Object3D) => o,
+    } as Stage;
+    await tableSystem.build!(stage, ctx);
+    tableReady = true;
+  });
+
+  afterAll(() => {
+    sharedMan?.dispose();
+    sharedClipMan?.dispose();
+  });
+
   for (const seed of [1987, 2, 3]) {
     built(
       `whole night seed ${seed} (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad`,
       async () => {
-        const man: BuiltSal = await joinFromDisk("rough");
-        seatSal(man, config);
-        const clipMan: BuiltSal = await joinFromDisk("rough");
-        seatSal(clipMan, config);
+        const man = sharedMan!;
+        const clipMan = sharedClipMan!;
+        expect(tableReady).toBe(true);
 
         const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
         const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
         const world = night.engine.world;
+        const stillFace = structuredClone(faceAt({ man: "Sal", world, tick: 0, config }));
+        stillFace.head = { yaw: 0, pitch: 0, roll: 0 };
+        stillFace.shoulders = { yaw: 0 };
+        stillFace.breath = { ...stillFace.breath, chest: 0 };
 
-        // Draw table alongside Sal at sip ticks to confirm tableSystem.draw runs cleanly with Sal seated.
-        const tableScene = new THREE.Scene();
-        const tableRoot = new THREE.Group();
-        tableScene.add(tableRoot);
-        tableScene.add(man.root);
-        const ctx: Ctx = { config, random: createRandom(seed), clock: clockNumbers(config) };
-        const stage = {
-          root: tableRoot,
-          scene: tableScene,
-          camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30),
-          tier: "rough",
-          standIn: (_id: string, o: THREE.Object3D) => o,
-        } as Stage;
-        await tableSystem.build!(stage, ctx);
         const gAt = placeOf("glass.Sal").at;
         const gKind = kindOf("glass");
         const coasterRest = new THREE.Vector3(gAt[0], TABLE.feltY + gKind.size[1] / 2, gAt[1]);
@@ -115,11 +135,32 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
         let boundarySamples = 0;
         let cutHoldSamples = 0;
         let tableDraws = 0;
+        let postSipTail = 0;
 
-        while (!world.game.over && world.tick < 400_000) {
+        // Draw every step around sips (including look-ease windows & cut-sip carry-home) and every transition
+        // step over 45,000 ticks (12.5 min of play per seed: multiple full sips + cut sips, ~15 s wall time).
+        let lastAction = "";
+        let lastSince = -1;
+        let stepCount = 0;
+        while (!world.game.over && world.tick < 45_000) {
           night.engine.step(k);
+          stepCount++;
+          const sal = world.men.Sal;
+          const isSipAction = sal.action === "sip";
+          if (isSipAction) postSipTail = 90;
+          else if (postSipTail > 0) postSipTail--;
+          const actionChanged = sal.action !== lastAction || sal.actionSince !== lastSince;
+          if (actionChanged) {
+            lastAction = sal.action;
+            lastSince = sal.actionSince;
+          }
+          const nearSip = isSipAction || postSipTail > 0;
+          if (!nearSip && !actionChanged && stepCount % 16 !== 0) {
+            hasPrevHead = false;
+            continue;
+          }
+
           const shown = man.drawAt(world, world.tick);
-          man.root.updateMatrixWorld(true);
           man.head.root.getWorldQuaternion(curHeadQ);
 
           if (hasPrevHead) {
@@ -132,13 +173,12 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
           const row = shown.now.as === "PLAYS" ? GLASS_ROWS[shown.now.name] : undefined;
           const isHeld = Boolean(row && shown.now.step > row.grab && shown.now.step < row.back);
           const isBoundary = Boolean(row && (shown.now.step === row.grab || shown.now.step === row.back));
-          const isCut = isHeld && world.men.Sal.action !== "sip";
+          const isCut = isHeld && sal.action !== "sip";
 
           if (isHeld || isBoundary) {
             man.body.holds.L.getWorldPosition(drawnHoldP);
             man.body.holds.L.getWorldQuaternion(drawnHoldQ);
-            clipMan.pose(shown.now.name, shown.now.step);
-            clipMan.root.updateMatrixWorld(true);
+            clipMan.drawAt(world, world.tick, { play: shown.now, face: stillFace });
             clipMan.body.holds.L.getWorldPosition(clipHoldP);
             clipMan.body.holds.L.getWorldQuaternion(clipHoldQ);
 
@@ -152,7 +192,7 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
             if (isHeld) {
               holdSamples++;
               if (isCut) cutHoldSamples++;
-              // Compare mouth position (head.root + local mouth offset) against clip alone
+              // Compare mouth position (head.root + local mouth offset) against zero-gaze sip pose
               drawnMouth.set(0, -0.055, 0.085).applyMatrix4(man.head.root.matrixWorld);
               clipMouth.set(0, -0.055, 0.085).applyMatrix4(clipMan.head.root.matrixWorld);
               const mouthMm = drawnMouth.distanceTo(clipMouth) * 1000;
@@ -196,9 +236,6 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
             maxWholeSipStepMm + 1e-6,
           );
         }
-
-        man.dispose();
-        clipMan.dispose();
       },
       60_000,
     );

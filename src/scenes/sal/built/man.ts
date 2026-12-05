@@ -23,6 +23,7 @@ import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, type CigarStepsRow, type Now } from "./played";
 import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
+import { makeSipRig } from "./sip";
 import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
@@ -434,6 +435,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     headFit.apply(name, step);
     liftBlendClearance();
   };
+  const sipRig = makeSipRig(root, body, head, clips, pose);
 
   const beforeNowAt = (b: { action: string; variant: number; since: number; line: string | null; lineSince: number }, atTick: number): Now => {
     if (b.action === "idle" || !Number.isFinite(atTick) || !Number.isFinite(b.since)) return { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
@@ -783,6 +785,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (blendBase && blendChain.length > 0) {
       poseRaw(blendBase.name, blendBase.step);
       headFit.apply(blendBase.name, blendBase.step);
+      root.updateMatrixWorld(true);
+      sipRig.apply(safeWorld, blendBase);
       for (let bi = blendChain.length - 1; bi >= 0; bi--) {
         const seg = blendChain[bi]!;
         for (let i = 0; i < bones.length; i++) {
@@ -793,6 +797,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
         poseRaw(seg.pose.name, seg.pose.step);
         headFit.apply(seg.pose.name, seg.pose.step);
+        root.updateMatrixWorld(true);
+        sipRig.apply(safeWorld, seg.pose);
         const w = seg.weight;
         for (let i = 0; i < bones.length; i++) {
           const o = bones[i]!;
@@ -964,6 +970,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       order.push("serve");
     }
     root.updateMatrixWorld(true);
+    if (!servePlan && !(blendBase && blendChain.length > 0) && sipRig.apply(safeWorld, now)) {
+      order.push("sip");
+    }
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     if (cigarGlide && own && own.heldBy === null) {
       _m1.copy(body.holds[cigarGlide.hand].matrixWorld).multiply(cigarGlide.mat);

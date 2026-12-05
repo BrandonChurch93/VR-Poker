@@ -5135,8 +5135,8 @@
           4,
           11,
           18,
-          21,
-          35,
+          24,
+          36,
           45,
           52,
           58
@@ -5623,8 +5623,8 @@
         "name": "sal.action.sip.3",
         "id": "sal.action.sip",
         "what": "cigar out, a quick one: the glass up and he throws it back, his trunk going back with it",
-        "steps": 46,
-        "seconds": 3.0667,
+        "steps": 58,
+        "seconds": 3.8667,
         "layersWorstM": 0,
         "layerPointsThrough": 0,
         "tableWorstM": 0.0051,
@@ -5849,10 +5849,10 @@
           4,
           12,
           17,
-          23,
-          32,
-          38,
-          45
+          28,
+          44,
+          50,
+          57
         ],
         "heldNames": [
           "home",
@@ -5893,13 +5893,13 @@
             "pose": "glass_up"
           },
           "back": {
-            "step": 33,
-            "seconds": 2.2,
+            "step": 45,
+            "seconds": 3,
             "pose": "glass_grab"
           },
           "leaves": {
-            "step": 38,
-            "seconds": 2.5333,
+            "step": 50,
+            "seconds": 3.3333,
             "pose": "table"
           }
         },

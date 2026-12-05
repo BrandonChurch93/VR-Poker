@@ -22,8 +22,8 @@
     "sal.action.sip.3": {
       "hand": "R",
       "out": 13,
-      "back": 33,
-      "steps": 46
+      "back": 45,
+      "steps": 58
     }
   }
 }
