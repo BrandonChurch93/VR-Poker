@@ -45462,6 +45462,1998 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 7:56 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.67.wav"
+  },
+  "0b8074820ef4e10c0d0faf3d9ad367477047d50354e558858fe2b0ae1786dfea:small.en": {
+   "text": "I went out with a lady wrestler for a while. The Velvet Hammer. Hahaha, you're making that up. I'm not! She could lift me over her head! She did it at dinner once. Why? I asked her to. It was our anniversary. Two weeks. Hahaha, so what happened? I broke up with her. Told her it wasn't working. How'd she take it? Real well. Real mature. I woke up in the parking lot. Hahaha, she threw you out? Through a window ground floor. It was ground floor. She cared. I'd like to meet her I'd like to hire",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.72
+    },
+    {
+     "w": "went",
+     "start": 0.2,
+     "end": 0.34,
+     "p": 0.992
+    },
+    {
+     "w": "out",
+     "start": 0.34,
+     "end": 0.5,
+     "p": 0.99
+    },
+    {
+     "w": "with",
+     "start": 0.5,
+     "end": 0.62,
+     "p": 0.993
+    },
+    {
+     "w": "a",
+     "start": 0.62,
+     "end": 0.74,
+     "p": 0.967
+    },
+    {
+     "w": "lady",
+     "start": 0.74,
+     "end": 0.98,
+     "p": 0.967
+    },
+    {
+     "w": "wrestler",
+     "start": 0.98,
+     "end": 1.24,
+     "p": 0.967
+    },
+    {
+     "w": "for",
+     "start": 1.24,
+     "end": 1.56,
+     "p": 0.987
+    },
+    {
+     "w": "a",
+     "start": 1.56,
+     "end": 1.72,
+     "p": 0.934
+    },
+    {
+     "w": "while.",
+     "start": 1.72,
+     "end": 1.96,
+     "p": 0.997
+    },
+    {
+     "w": "The",
+     "start": 3.26,
+     "end": 3.34,
+     "p": 0.977
+    },
+    {
+     "w": "Velvet",
+     "start": 3.34,
+     "end": 3.82,
+     "p": 0.514
+    },
+    {
+     "w": "Hammer.",
+     "start": 3.82,
+     "end": 4.32,
+     "p": 0.982
+    },
+    {
+     "w": "Hahaha,",
+     "start": 5.04,
+     "end": 5.54,
+     "p": 0.534
+    },
+    {
+     "w": "you're",
+     "start": 5.88,
+     "end": 6.32,
+     "p": 0.941
+    },
+    {
+     "w": "making",
+     "start": 6.32,
+     "end": 6.52,
+     "p": 0.888
+    },
+    {
+     "w": "that",
+     "start": 6.52,
+     "end": 6.9,
+     "p": 0.997
+    },
+    {
+     "w": "up.",
+     "start": 6.9,
+     "end": 7.18,
+     "p": 0.998
+    },
+    {
+     "w": "I'm",
+     "start": 7.44,
+     "end": 7.7,
+     "p": 0.967
+    },
+    {
+     "w": "not!",
+     "start": 7.7,
+     "end": 8.02,
+     "p": 0.948
+    },
+    {
+     "w": "She",
+     "start": 8.42,
+     "end": 8.58,
+     "p": 0.993
+    },
+    {
+     "w": "could",
+     "start": 8.58,
+     "end": 8.76,
+     "p": 0.967
+    },
+    {
+     "w": "lift",
+     "start": 8.76,
+     "end": 8.92,
+     "p": 0.995
+    },
+    {
+     "w": "me",
+     "start": 8.92,
+     "end": 9.14,
+     "p": 0.995
+    },
+    {
+     "w": "over",
+     "start": 9.14,
+     "end": 9.34,
+     "p": 0.995
+    },
+    {
+     "w": "her",
+     "start": 9.34,
+     "end": 9.56,
+     "p": 0.997
+    },
+    {
+     "w": "head!",
+     "start": 9.56,
+     "end": 9.86,
+     "p": 0.999
+    },
+    {
+     "w": "She",
+     "start": 10.26,
+     "end": 10.4,
+     "p": 0.993
+    },
+    {
+     "w": "did",
+     "start": 10.4,
+     "end": 10.56,
+     "p": 0.998
+    },
+    {
+     "w": "it",
+     "start": 10.56,
+     "end": 10.68,
+     "p": 0.995
+    },
+    {
+     "w": "at",
+     "start": 10.68,
+     "end": 10.82,
+     "p": 0.993
+    },
+    {
+     "w": "dinner",
+     "start": 10.82,
+     "end": 11,
+     "p": 0.998
+    },
+    {
+     "w": "once.",
+     "start": 11,
+     "end": 11.34,
+     "p": 0.994
+    },
+    {
+     "w": "Why?",
+     "start": 11.78,
+     "end": 12.16,
+     "p": 0.979
+    },
+    {
+     "w": "I",
+     "start": 12.6,
+     "end": 12.92,
+     "p": 0.994
+    },
+    {
+     "w": "asked",
+     "start": 12.92,
+     "end": 13.16,
+     "p": 0.998
+    },
+    {
+     "w": "her",
+     "start": 13.16,
+     "end": 13.34,
+     "p": 0.998
+    },
+    {
+     "w": "to.",
+     "start": 13.34,
+     "end": 13.54,
+     "p": 0.977
+    },
+    {
+     "w": "It",
+     "start": 13.96,
+     "end": 14.08,
+     "p": 0.994
+    },
+    {
+     "w": "was",
+     "start": 14.08,
+     "end": 14.18,
+     "p": 0.999
+    },
+    {
+     "w": "our",
+     "start": 14.18,
+     "end": 14.36,
+     "p": 0.95
+    },
+    {
+     "w": "anniversary.",
+     "start": 14.36,
+     "end": 14.74,
+     "p": 0.994
+    },
+    {
+     "w": "Two",
+     "start": 15.36,
+     "end": 15.54,
+     "p": 0.956
+    },
+    {
+     "w": "weeks.",
+     "start": 15.54,
+     "end": 15.82,
+     "p": 0.997
+    },
+    {
+     "w": "Hahaha,",
+     "start": 16.54,
+     "end": 17.04,
+     "p": 0.741
+    },
+    {
+     "w": "so",
+     "start": 17.54,
+     "end": 18.04,
+     "p": 0.961
+    },
+    {
+     "w": "what",
+     "start": 18.04,
+     "end": 18.28,
+     "p": 0.978
+    },
+    {
+     "w": "happened?",
+     "start": 18.28,
+     "end": 18.66,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 19.04,
+     "end": 19.28,
+     "p": 0.996
+    },
+    {
+     "w": "broke",
+     "start": 19.28,
+     "end": 19.48,
+     "p": 0.998
+    },
+    {
+     "w": "up",
+     "start": 19.48,
+     "end": 19.68,
+     "p": 0.998
+    },
+    {
+     "w": "with",
+     "start": 19.68,
+     "end": 19.82,
+     "p": 0.998
+    },
+    {
+     "w": "her.",
+     "start": 19.82,
+     "end": 19.96,
+     "p": 0.999
+    },
+    {
+     "w": "Told",
+     "start": 20.34,
+     "end": 20.46,
+     "p": 0.996
+    },
+    {
+     "w": "her",
+     "start": 20.46,
+     "end": 20.6,
+     "p": 0.999
+    },
+    {
+     "w": "it",
+     "start": 20.6,
+     "end": 20.72,
+     "p": 0.99
+    },
+    {
+     "w": "wasn't",
+     "start": 20.72,
+     "end": 20.98,
+     "p": 0.998
+    },
+    {
+     "w": "working.",
+     "start": 20.98,
+     "end": 21.34,
+     "p": 0.999
+    },
+    {
+     "w": "How'd",
+     "start": 21.8,
+     "end": 22,
+     "p": 0.779
+    },
+    {
+     "w": "she",
+     "start": 22,
+     "end": 22.16,
+     "p": 0.999
+    },
+    {
+     "w": "take",
+     "start": 22.16,
+     "end": 22.46,
+     "p": 0.999
+    },
+    {
+     "w": "it?",
+     "start": 22.46,
+     "end": 22.66,
+     "p": 0.999
+    },
+    {
+     "w": "Real",
+     "start": 22.88,
+     "end": 23.16,
+     "p": 0.994
+    },
+    {
+     "w": "well.",
+     "start": 23.16,
+     "end": 23.44,
+     "p": 0.993
+    },
+    {
+     "w": "Real",
+     "start": 23.84,
+     "end": 24.04,
+     "p": 0.987
+    },
+    {
+     "w": "mature.",
+     "start": 24.04,
+     "end": 24.38,
+     "p": 0.989
+    },
+    {
+     "w": "I",
+     "start": 25.02,
+     "end": 25.24,
+     "p": 0.996
+    },
+    {
+     "w": "woke",
+     "start": 25.24,
+     "end": 25.38,
+     "p": 0.999
+    },
+    {
+     "w": "up",
+     "start": 25.38,
+     "end": 25.54,
+     "p": 0.993
+    },
+    {
+     "w": "in",
+     "start": 25.54,
+     "end": 25.66,
+     "p": 0.996
+    },
+    {
+     "w": "the",
+     "start": 25.66,
+     "end": 25.76,
+     "p": 0.997
+    },
+    {
+     "w": "parking",
+     "start": 25.76,
+     "end": 25.98,
+     "p": 0.999
+    },
+    {
+     "w": "lot.",
+     "start": 25.98,
+     "end": 26.3,
+     "p": 0.999
+    },
+    {
+     "w": "Hahaha,",
+     "start": 26.96,
+     "end": 27.24,
+     "p": 0.873
+    },
+    {
+     "w": "she",
+     "start": 27.46,
+     "end": 27.88,
+     "p": 0.976
+    },
+    {
+     "w": "threw",
+     "start": 27.88,
+     "end": 28.18,
+     "p": 0.969
+    },
+    {
+     "w": "you",
+     "start": 28.18,
+     "end": 28.44,
+     "p": 0.998
+    },
+    {
+     "w": "out?",
+     "start": 28.44,
+     "end": 28.76,
+     "p": 0.998
+    },
+    {
+     "w": "Through",
+     "start": 28.76,
+     "end": 29.26,
+     "p": 0.366
+    },
+    {
+     "w": "a",
+     "start": 29.26,
+     "end": 29.5,
+     "p": 0.987
+    },
+    {
+     "w": "window",
+     "start": 29.5,
+     "end": 29.92,
+     "p": 0.986
+    },
+    {
+     "w": "ground",
+     "start": 29.92,
+     "end": 30.42,
+     "p": 0.876
+    },
+    {
+     "w": "floor.",
+     "start": 30.42,
+     "end": 30.88,
+     "p": 0.988
+    },
+    {
+     "w": "It",
+     "start": 30.88,
+     "end": 31.28,
+     "p": 0.994
+    },
+    {
+     "w": "was",
+     "start": 31.28,
+     "end": 31.42,
+     "p": 1
+    },
+    {
+     "w": "ground",
+     "start": 31.42,
+     "end": 31.8,
+     "p": 0.997
+    },
+    {
+     "w": "floor.",
+     "start": 31.8,
+     "end": 32.3,
+     "p": 0.997
+    },
+    {
+     "w": "She",
+     "start": 32.3,
+     "end": 32.84,
+     "p": 0.991
+    },
+    {
+     "w": "cared.",
+     "start": 32.84,
+     "end": 33.26,
+     "p": 0.985
+    },
+    {
+     "w": "I'd",
+     "start": 33.46,
+     "end": 33.76,
+     "p": 0.984
+    },
+    {
+     "w": "like",
+     "start": 33.76,
+     "end": 33.94,
+     "p": 0.997
+    },
+    {
+     "w": "to",
+     "start": 33.94,
+     "end": 34.12,
+     "p": 0.888
+    },
+    {
+     "w": "meet",
+     "start": 34.12,
+     "end": 34.4,
+     "p": 0.993
+    },
+    {
+     "w": "her",
+     "start": 34.4,
+     "end": 34.96,
+     "p": 0.995
+    },
+    {
+     "w": "I'd",
+     "start": 35.78,
+     "end": 36.58,
+     "p": 0.885
+    },
+    {
+     "w": "like",
+     "start": 36.58,
+     "end": 36.7,
+     "p": 0.993
+    },
+    {
+     "w": "to",
+     "start": 36.7,
+     "end": 36.92,
+     "p": 0.98
+    },
+    {
+     "w": "hire",
+     "start": 36.92,
+     "end": 37.32,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "audio/voice/source/rest.D2.m02.take1.wav"
+  },
+  "0b8074820ef4e10c0d0faf3d9ad367477047d50354e558858fe2b0ae1786dfea:medium.en": {
+   "text": "I went out with a lady wrestler for a while. Professional. The Velvet Hammer. Hahahaha! You're making that up! I'm not! She could lift me over her head! She did it at dinner once. Why? I asked her to. It was our anniversary. Two weeks. Hahahaha! So what happened? I broke up with her. Told her it wasn't working. How'd she take it? Real well. Real mature. I woke up in the parking lot. Hahahaha! She threw you out? Through a window! Ground floor! It was ground floor. She cared. I'd like to meet her. Ha ha ha! I'd like to hire her!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.938
+    },
+    {
+     "w": "went",
+     "start": 0.22,
+     "end": 0.34,
+     "p": 0.996
+    },
+    {
+     "w": "out",
+     "start": 0.34,
+     "end": 0.52,
+     "p": 0.995
+    },
+    {
+     "w": "with",
+     "start": 0.52,
+     "end": 0.62,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 0.62,
+     "end": 0.82,
+     "p": 0.981
+    },
+    {
+     "w": "lady",
+     "start": 0.82,
+     "end": 1.02,
+     "p": 0.99
+    },
+    {
+     "w": "wrestler",
+     "start": 1.02,
+     "end": 1.3,
+     "p": 0.916
+    },
+    {
+     "w": "for",
+     "start": 1.3,
+     "end": 1.58,
+     "p": 0.996
+    },
+    {
+     "w": "a",
+     "start": 1.58,
+     "end": 1.76,
+     "p": 0.952
+    },
+    {
+     "w": "while.",
+     "start": 1.76,
+     "end": 2,
+     "p": 0.999
+    },
+    {
+     "w": "Professional.",
+     "start": 2.36,
+     "end": 2.84,
+     "p": 0.969
+    },
+    {
+     "w": "The",
+     "start": 3.26,
+     "end": 3.38,
+     "p": 0.963
+    },
+    {
+     "w": "Velvet",
+     "start": 3.38,
+     "end": 3.84,
+     "p": 0.792
+    },
+    {
+     "w": "Hammer.",
+     "start": 3.84,
+     "end": 4.4,
+     "p": 0.99
+    },
+    {
+     "w": "Hahahaha!",
+     "start": 5.28,
+     "end": 5.76,
+     "p": 0.453
+    },
+    {
+     "w": "You're",
+     "start": 5.9,
+     "end": 6.38,
+     "p": 0.99
+    },
+    {
+     "w": "making",
+     "start": 6.38,
+     "end": 6.62,
+     "p": 0.869
+    },
+    {
+     "w": "that",
+     "start": 6.62,
+     "end": 6.92,
+     "p": 0.998
+    },
+    {
+     "w": "up!",
+     "start": 6.92,
+     "end": 7.22,
+     "p": 0.999
+    },
+    {
+     "w": "I'm",
+     "start": 7.44,
+     "end": 7.78,
+     "p": 0.991
+    },
+    {
+     "w": "not!",
+     "start": 7.78,
+     "end": 8.04,
+     "p": 0.988
+    },
+    {
+     "w": "She",
+     "start": 8.36,
+     "end": 8.6,
+     "p": 0.995
+    },
+    {
+     "w": "could",
+     "start": 8.6,
+     "end": 8.76,
+     "p": 0.988
+    },
+    {
+     "w": "lift",
+     "start": 8.76,
+     "end": 8.96,
+     "p": 0.985
+    },
+    {
+     "w": "me",
+     "start": 8.96,
+     "end": 9.16,
+     "p": 0.999
+    },
+    {
+     "w": "over",
+     "start": 9.16,
+     "end": 9.36,
+     "p": 0.996
+    },
+    {
+     "w": "her",
+     "start": 9.36,
+     "end": 9.58,
+     "p": 0.996
+    },
+    {
+     "w": "head!",
+     "start": 9.58,
+     "end": 9.9,
+     "p": 0.999
+    },
+    {
+     "w": "She",
+     "start": 10.22,
+     "end": 10.44,
+     "p": 0.99
+    },
+    {
+     "w": "did",
+     "start": 10.44,
+     "end": 10.58,
+     "p": 0.998
+    },
+    {
+     "w": "it",
+     "start": 10.58,
+     "end": 10.7,
+     "p": 0.997
+    },
+    {
+     "w": "at",
+     "start": 10.7,
+     "end": 10.86,
+     "p": 0.994
+    },
+    {
+     "w": "dinner",
+     "start": 10.86,
+     "end": 11.04,
+     "p": 0.998
+    },
+    {
+     "w": "once.",
+     "start": 11.04,
+     "end": 11.42,
+     "p": 0.981
+    },
+    {
+     "w": "Why?",
+     "start": 11.78,
+     "end": 12.24,
+     "p": 0.979
+    },
+    {
+     "w": "I",
+     "start": 12.64,
+     "end": 12.96,
+     "p": 0.997
+    },
+    {
+     "w": "asked",
+     "start": 12.96,
+     "end": 13.2,
+     "p": 0.999
+    },
+    {
+     "w": "her",
+     "start": 13.2,
+     "end": 13.34,
+     "p": 0.998
+    },
+    {
+     "w": "to.",
+     "start": 13.34,
+     "end": 13.56,
+     "p": 0.987
+    },
+    {
+     "w": "It",
+     "start": 13.92,
+     "end": 14.1,
+     "p": 0.996
+    },
+    {
+     "w": "was",
+     "start": 14.1,
+     "end": 14.2,
+     "p": 0.999
+    },
+    {
+     "w": "our",
+     "start": 14.2,
+     "end": 14.4,
+     "p": 0.996
+    },
+    {
+     "w": "anniversary.",
+     "start": 14.4,
+     "end": 14.88,
+     "p": 0.999
+    },
+    {
+     "w": "Two",
+     "start": 15.42,
+     "end": 15.58,
+     "p": 0.896
+    },
+    {
+     "w": "weeks.",
+     "start": 15.58,
+     "end": 15.9,
+     "p": 0.998
+    },
+    {
+     "w": "Hahahaha!",
+     "start": 16.96,
+     "end": 17.44,
+     "p": 0.702
+    },
+    {
+     "w": "So",
+     "start": 17.7,
+     "end": 18.06,
+     "p": 0.992
+    },
+    {
+     "w": "what",
+     "start": 18.06,
+     "end": 18.32,
+     "p": 0.807
+    },
+    {
+     "w": "happened?",
+     "start": 18.32,
+     "end": 18.7,
+     "p": 0.997
+    },
+    {
+     "w": "I",
+     "start": 19.06,
+     "end": 19.3,
+     "p": 0.998
+    },
+    {
+     "w": "broke",
+     "start": 19.3,
+     "end": 19.48,
+     "p": 0.999
+    },
+    {
+     "w": "up",
+     "start": 19.48,
+     "end": 19.72,
+     "p": 0.998
+    },
+    {
+     "w": "with",
+     "start": 19.72,
+     "end": 19.84,
+     "p": 0.999
+    },
+    {
+     "w": "her.",
+     "start": 19.84,
+     "end": 19.98,
+     "p": 0.999
+    },
+    {
+     "w": "Told",
+     "start": 20.36,
+     "end": 20.5,
+     "p": 0.995
+    },
+    {
+     "w": "her",
+     "start": 20.5,
+     "end": 20.62,
+     "p": 0.999
+    },
+    {
+     "w": "it",
+     "start": 20.62,
+     "end": 20.74,
+     "p": 0.992
+    },
+    {
+     "w": "wasn't",
+     "start": 20.74,
+     "end": 20.98,
+     "p": 0.999
+    },
+    {
+     "w": "working.",
+     "start": 20.98,
+     "end": 21.32,
+     "p": 0.999
+    },
+    {
+     "w": "How'd",
+     "start": 21.74,
+     "end": 22.04,
+     "p": 0.886
+    },
+    {
+     "w": "she",
+     "start": 22.04,
+     "end": 22.18,
+     "p": 0.999
+    },
+    {
+     "w": "take",
+     "start": 22.18,
+     "end": 22.5,
+     "p": 0.998
+    },
+    {
+     "w": "it?",
+     "start": 22.5,
+     "end": 22.72,
+     "p": 0.999
+    },
+    {
+     "w": "Real",
+     "start": 22.92,
+     "end": 23.18,
+     "p": 0.992
+    },
+    {
+     "w": "well.",
+     "start": 23.18,
+     "end": 23.48,
+     "p": 0.998
+    },
+    {
+     "w": "Real",
+     "start": 23.86,
+     "end": 24.04,
+     "p": 0.998
+    },
+    {
+     "w": "mature.",
+     "start": 24.04,
+     "end": 24.4,
+     "p": 0.996
+    },
+    {
+     "w": "I",
+     "start": 25.04,
+     "end": 25.28,
+     "p": 0.996
+    },
+    {
+     "w": "woke",
+     "start": 25.28,
+     "end": 25.4,
+     "p": 0.999
+    },
+    {
+     "w": "up",
+     "start": 25.4,
+     "end": 25.58,
+     "p": 0.997
+    },
+    {
+     "w": "in",
+     "start": 25.58,
+     "end": 25.7,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 25.7,
+     "end": 25.82,
+     "p": 0.997
+    },
+    {
+     "w": "parking",
+     "start": 25.82,
+     "end": 26.06,
+     "p": 0.999
+    },
+    {
+     "w": "lot.",
+     "start": 26.06,
+     "end": 26.36,
+     "p": 0.999
+    },
+    {
+     "w": "Hahahaha!",
+     "start": 27.02,
+     "end": 27.5,
+     "p": 0.864
+    },
+    {
+     "w": "She",
+     "start": 27.6,
+     "end": 27.9,
+     "p": 0.993
+    },
+    {
+     "w": "threw",
+     "start": 27.9,
+     "end": 28.22,
+     "p": 0.99
+    },
+    {
+     "w": "you",
+     "start": 28.22,
+     "end": 28.48,
+     "p": 0.999
+    },
+    {
+     "w": "out?",
+     "start": 28.48,
+     "end": 28.88,
+     "p": 0.999
+    },
+    {
+     "w": "Through",
+     "start": 28.88,
+     "end": 29.28,
+     "p": 0.799
+    },
+    {
+     "w": "a",
+     "start": 29.28,
+     "end": 29.52,
+     "p": 0.996
+    },
+    {
+     "w": "window!",
+     "start": 29.52,
+     "end": 29.88,
+     "p": 0.983
+    },
+    {
+     "w": "Ground",
+     "start": 30.26,
+     "end": 30.42,
+     "p": 0.963
+    },
+    {
+     "w": "floor!",
+     "start": 30.42,
+     "end": 30.86,
+     "p": 0.983
+    },
+    {
+     "w": "It",
+     "start": 31.22,
+     "end": 31.3,
+     "p": 0.981
+    },
+    {
+     "w": "was",
+     "start": 31.3,
+     "end": 31.46,
+     "p": 0.999
+    },
+    {
+     "w": "ground",
+     "start": 31.46,
+     "end": 31.82,
+     "p": 0.977
+    },
+    {
+     "w": "floor.",
+     "start": 31.82,
+     "end": 32.26,
+     "p": 0.997
+    },
+    {
+     "w": "She",
+     "start": 32.64,
+     "end": 32.84,
+     "p": 0.986
+    },
+    {
+     "w": "cared.",
+     "start": 32.84,
+     "end": 33.24,
+     "p": 0.997
+    },
+    {
+     "w": "I'd",
+     "start": 33.58,
+     "end": 33.8,
+     "p": 0.984
+    },
+    {
+     "w": "like",
+     "start": 33.8,
+     "end": 33.96,
+     "p": 0.998
+    },
+    {
+     "w": "to",
+     "start": 33.96,
+     "end": 34.2,
+     "p": 0.999
+    },
+    {
+     "w": "meet",
+     "start": 34.2,
+     "end": 34.4,
+     "p": 0.997
+    },
+    {
+     "w": "her.",
+     "start": 34.4,
+     "end": 34.74,
+     "p": 0.998
+    },
+    {
+     "w": "Ha",
+     "start": 35.38,
+     "end": 35.4,
+     "p": 0.196
+    },
+    {
+     "w": "ha",
+     "start": 35.4,
+     "end": 35.46,
+     "p": 0.447
+    },
+    {
+     "w": "ha!",
+     "start": 35.46,
+     "end": 36.02,
+     "p": 0.479
+    },
+    {
+     "w": "I'd",
+     "start": 36.32,
+     "end": 36.58,
+     "p": 0.985
+    },
+    {
+     "w": "like",
+     "start": 36.58,
+     "end": 36.74,
+     "p": 0.999
+    },
+    {
+     "w": "to",
+     "start": 36.74,
+     "end": 36.96,
+     "p": 0.998
+    },
+    {
+     "w": "hire",
+     "start": 36.96,
+     "end": 37.3,
+     "p": 0.988
+    },
+    {
+     "w": "her!",
+     "start": 37.3,
+     "end": 37.58,
+     "p": 0.989
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "audio/voice/source/rest.D2.m02.take1.wav"
+  },
+  "9b61f58aeaa1816822046da7e9672419c1aca2b209f613e7a8d1efb8e87c9a98:small.en": {
+   "text": "I went out with a lady wrestler for a while, professional, the Velvet Hammer.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.911
+    },
+    {
+     "w": "went",
+     "start": 0.18,
+     "end": 0.32,
+     "p": 0.996
+    },
+    {
+     "w": "out",
+     "start": 0.32,
+     "end": 0.48,
+     "p": 0.991
+    },
+    {
+     "w": "with",
+     "start": 0.48,
+     "end": 0.58,
+     "p": 0.994
+    },
+    {
+     "w": "a",
+     "start": 0.58,
+     "end": 0.72,
+     "p": 0.961
+    },
+    {
+     "w": "lady",
+     "start": 0.72,
+     "end": 0.92,
+     "p": 0.961
+    },
+    {
+     "w": "wrestler",
+     "start": 0.92,
+     "end": 1.26,
+     "p": 0.974
+    },
+    {
+     "w": "for",
+     "start": 1.26,
+     "end": 1.54,
+     "p": 0.989
+    },
+    {
+     "w": "a",
+     "start": 1.54,
+     "end": 1.68,
+     "p": 0.931
+    },
+    {
+     "w": "while,",
+     "start": 1.68,
+     "end": 1.94,
+     "p": 0.997
+    },
+    {
+     "w": "professional,",
+     "start": 2.56,
+     "end": 2.72,
+     "p": 0.855
+    },
+    {
+     "w": "the",
+     "start": 3.22,
+     "end": 3.32,
+     "p": 0.835
+    },
+    {
+     "w": "Velvet",
+     "start": 3.32,
+     "end": 3.76,
+     "p": 0.597
+    },
+    {
+     "w": "Hammer.",
+     "start": 3.76,
+     "end": 4.28,
+     "p": 0.987
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.29.wav"
+  },
+  "821ed20c4a9b31ca9550627c1e8484a4bad9456565f0285d4bf4fd28f7e78aa4:small.en": {
+   "text": "Hahaha, you're making that up.",
+   "words": [
+    {
+     "w": "Hahaha,",
+     "start": 0,
+     "end": 0.88,
+     "p": 0.483
+    },
+    {
+     "w": "you're",
+     "start": 1.26,
+     "end": 1.62,
+     "p": 0.947
+    },
+    {
+     "w": "making",
+     "start": 1.62,
+     "end": 1.8,
+     "p": 0.843
+    },
+    {
+     "w": "that",
+     "start": 1.8,
+     "end": 2.16,
+     "p": 0.996
+    },
+    {
+     "w": "up.",
+     "start": 2.16,
+     "end": 2.42,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.30.wav"
+  },
+  "0aea82660c68be5cfa779daffa9400a448982da29350f4f51f836c61d9424e6d:small.en": {
+   "text": "I'm not! She could lift me over her head! She did it at dinner once.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.931
+    },
+    {
+     "w": "not!",
+     "start": 0.28,
+     "end": 0.64,
+     "p": 0.964
+    },
+    {
+     "w": "She",
+     "start": 0.98,
+     "end": 1.2,
+     "p": 0.987
+    },
+    {
+     "w": "could",
+     "start": 1.2,
+     "end": 1.36,
+     "p": 0.974
+    },
+    {
+     "w": "lift",
+     "start": 1.36,
+     "end": 1.54,
+     "p": 0.995
+    },
+    {
+     "w": "me",
+     "start": 1.54,
+     "end": 1.74,
+     "p": 0.992
+    },
+    {
+     "w": "over",
+     "start": 1.74,
+     "end": 1.94,
+     "p": 0.996
+    },
+    {
+     "w": "her",
+     "start": 1.94,
+     "end": 2.14,
+     "p": 0.996
+    },
+    {
+     "w": "head!",
+     "start": 2.14,
+     "end": 2.46,
+     "p": 0.999
+    },
+    {
+     "w": "She",
+     "start": 2.88,
+     "end": 3.02,
+     "p": 0.992
+    },
+    {
+     "w": "did",
+     "start": 3.02,
+     "end": 3.18,
+     "p": 0.998
+    },
+    {
+     "w": "it",
+     "start": 3.18,
+     "end": 3.28,
+     "p": 0.995
+    },
+    {
+     "w": "at",
+     "start": 3.28,
+     "end": 3.44,
+     "p": 0.993
+    },
+    {
+     "w": "dinner",
+     "start": 3.44,
+     "end": 3.6,
+     "p": 0.997
+    },
+    {
+     "w": "once.",
+     "start": 3.6,
+     "end": 3.94,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.31.wav"
+  },
+  "638a03e0e7b0767d74aaa0e88595d0a5ed3bcafc44df6cc1c3b331f9381290eb:small.en": {
+   "text": "Why?",
+   "words": [
+    {
+     "w": "Why?",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.817
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.32.wav"
+  },
+  "8e676cd2daa2f34258c45aabe6b0cb0bfe86eb20f45d5ae3cce49a0557641db5:small.en": {
+   "text": "I asked her to. It was our anniversary. Two weeks.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.931
+    },
+    {
+     "w": "asked",
+     "start": 0.22,
+     "end": 0.46,
+     "p": 0.988
+    },
+    {
+     "w": "her",
+     "start": 0.46,
+     "end": 0.62,
+     "p": 0.99
+    },
+    {
+     "w": "to.",
+     "start": 0.62,
+     "end": 0.84,
+     "p": 0.938
+    },
+    {
+     "w": "It",
+     "start": 1.3,
+     "end": 1.38,
+     "p": 0.988
+    },
+    {
+     "w": "was",
+     "start": 1.38,
+     "end": 1.48,
+     "p": 0.999
+    },
+    {
+     "w": "our",
+     "start": 1.48,
+     "end": 1.64,
+     "p": 0.954
+    },
+    {
+     "w": "anniversary.",
+     "start": 1.64,
+     "end": 2.1,
+     "p": 0.996
+    },
+    {
+     "w": "Two",
+     "start": 2.74,
+     "end": 2.84,
+     "p": 0.93
+    },
+    {
+     "w": "weeks.",
+     "start": 2.84,
+     "end": 3.06,
+     "p": 0.971
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.33.wav"
+  },
+  "bad492dc0ebd908459020affd33a092fdc6d093147b035b7fc115a244752f2d9:small.en": {
+   "text": "So what happened?",
+   "words": [
+    {
+     "w": "So",
+     "start": 0,
+     "end": 0.92,
+     "p": 0.698
+    },
+    {
+     "w": "what",
+     "start": 0.92,
+     "end": 1.18,
+     "p": 0.842
+    },
+    {
+     "w": "happened?",
+     "start": 1.18,
+     "end": 1.48,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.34.wav"
+  },
+  "6b5d1f4d0af3e32fcdbc412b4b0d6332dd87ae20d650ef628d6086f3166e60a4:small.en": {
+   "text": "I broke up with her. Told her it wasn't working.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.944
+    },
+    {
+     "w": "broke",
+     "start": 0.2,
+     "end": 0.36,
+     "p": 0.994
+    },
+    {
+     "w": "up",
+     "start": 0.36,
+     "end": 0.58,
+     "p": 0.998
+    },
+    {
+     "w": "with",
+     "start": 0.58,
+     "end": 0.72,
+     "p": 0.997
+    },
+    {
+     "w": "her.",
+     "start": 0.72,
+     "end": 0.92,
+     "p": 0.999
+    },
+    {
+     "w": "Told",
+     "start": 1.22,
+     "end": 1.38,
+     "p": 0.989
+    },
+    {
+     "w": "her",
+     "start": 1.38,
+     "end": 1.52,
+     "p": 0.997
+    },
+    {
+     "w": "it",
+     "start": 1.52,
+     "end": 1.62,
+     "p": 0.988
+    },
+    {
+     "w": "wasn't",
+     "start": 1.62,
+     "end": 1.88,
+     "p": 0.995
+    },
+    {
+     "w": "working.",
+     "start": 1.88,
+     "end": 2.18,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.35.wav"
+  },
+  "93747910708acc9c87f882f0b2b43022b03f3e42babeaa142d6dfbe2703fca74:small.en": {
+   "text": "And she'd take it.",
+   "words": [
+    {
+     "w": "And",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.274
+    },
+    {
+     "w": "she'd",
+     "start": 0.26,
+     "end": 0.54,
+     "p": 0.919
+    },
+    {
+     "w": "take",
+     "start": 0.54,
+     "end": 0.76,
+     "p": 0.983
+    },
+    {
+     "w": "it.",
+     "start": 0.76,
+     "end": 0.96,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.36.wav"
+  },
+  "de79a4199ca89a76bc71646d53bdceb9c03b1f60f12296c3881bcca16aa284f8:small.en": {
+   "text": "Real well. Real mature. I woke up in the parking lot.",
+   "words": [
+    {
+     "w": "Real",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.87
+    },
+    {
+     "w": "well.",
+     "start": 0.22,
+     "end": 0.52,
+     "p": 0.948
+    },
+    {
+     "w": "Real",
+     "start": 0.98,
+     "end": 1.08,
+     "p": 0.975
+    },
+    {
+     "w": "mature.",
+     "start": 1.08,
+     "end": 1.46,
+     "p": 0.975
+    },
+    {
+     "w": "I",
+     "start": 2.14,
+     "end": 2.3,
+     "p": 0.99
+    },
+    {
+     "w": "woke",
+     "start": 2.3,
+     "end": 2.42,
+     "p": 0.999
+    },
+    {
+     "w": "up",
+     "start": 2.42,
+     "end": 2.6,
+     "p": 0.992
+    },
+    {
+     "w": "in",
+     "start": 2.6,
+     "end": 2.72,
+     "p": 0.995
+    },
+    {
+     "w": "the",
+     "start": 2.72,
+     "end": 2.8,
+     "p": 0.995
+    },
+    {
+     "w": "parking",
+     "start": 2.8,
+     "end": 3.04,
+     "p": 0.999
+    },
+    {
+     "w": "lot.",
+     "start": 3.04,
+     "end": 3.36,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.37.wav"
+  },
+  "0a4729da896784cad2fde59b071137704acdd6224d1574fea6714141e6aeef45:small.en": {
+   "text": "She threw you out?",
+   "words": [
+    {
+     "w": "She",
+     "start": 0.68,
+     "end": 1.28,
+     "p": 0.294
+    },
+    {
+     "w": "threw",
+     "start": 1.28,
+     "end": 1.64,
+     "p": 0.964
+    },
+    {
+     "w": "you",
+     "start": 1.64,
+     "end": 1.88,
+     "p": 0.995
+    },
+    {
+     "w": "out?",
+     "start": 1.88,
+     "end": 2.18,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.38.wav"
+  },
+  "b4be023621072bde67ac97b1568037a26f11f38d2807514a78ad2be4cc082a61:small.en": {
+   "text": "Through a window, ground floor, it was ground floor. She cared.",
+   "words": [
+    {
+     "w": "Through",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.325
+    },
+    {
+     "w": "a",
+     "start": 0.24,
+     "end": 0.5,
+     "p": 0.984
+    },
+    {
+     "w": "window,",
+     "start": 0.5,
+     "end": 0.88,
+     "p": 0.998
+    },
+    {
+     "w": "ground",
+     "start": 1.38,
+     "end": 1.4,
+     "p": 0.988
+    },
+    {
+     "w": "floor,",
+     "start": 1.4,
+     "end": 1.84,
+     "p": 0.99
+    },
+    {
+     "w": "it",
+     "start": 2.12,
+     "end": 2.26,
+     "p": 0.955
+    },
+    {
+     "w": "was",
+     "start": 2.26,
+     "end": 2.4,
+     "p": 0.999
+    },
+    {
+     "w": "ground",
+     "start": 2.4,
+     "end": 2.78,
+     "p": 0.997
+    },
+    {
+     "w": "floor.",
+     "start": 2.78,
+     "end": 3.28,
+     "p": 0.999
+    },
+    {
+     "w": "She",
+     "start": 3.6,
+     "end": 3.8,
+     "p": 0.989
+    },
+    {
+     "w": "cared.",
+     "start": 3.8,
+     "end": 4.12,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.39.wav"
+  },
+  "745fdb2387eff56e6accbd8c2bc8d210a4da3dc494f443287967044ab081b31f:small.en": {
+   "text": "I'd like to meet her.",
+   "words": [
+    {
+     "w": "I'd",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.955
+    },
+    {
+     "w": "like",
+     "start": 0.3,
+     "end": 0.44,
+     "p": 0.997
+    },
+    {
+     "w": "to",
+     "start": 0.44,
+     "end": 0.62,
+     "p": 0.986
+    },
+    {
+     "w": "meet",
+     "start": 0.62,
+     "end": 0.9,
+     "p": 0.998
+    },
+    {
+     "w": "her.",
+     "start": 0.9,
+     "end": 1.14,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.40.wav"
+  },
+  "a521ef2853c4aa48280fe58dc4d943758c9ad33e7b28f98c06b47d3dfe813070:small.en": {
+   "text": "Hahaha, I'd like to hire her!",
+   "words": [
+    {
+     "w": "Hahaha,",
+     "start": 0,
+     "end": 0.8,
+     "p": 0.523
+    },
+    {
+     "w": "I'd",
+     "start": 1.32,
+     "end": 1.6,
+     "p": 0.982
+    },
+    {
+     "w": "like",
+     "start": 1.6,
+     "end": 1.74,
+     "p": 0.998
+    },
+    {
+     "w": "to",
+     "start": 1.74,
+     "end": 1.98,
+     "p": 0.984
+    },
+    {
+     "w": "hire",
+     "start": 1.98,
+     "end": 2.32,
+     "p": 0.891
+    },
+    {
+     "w": "her!",
+     "start": 2.32,
+     "end": 2.64,
+     "p": 0.747
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.41.wav"
+  },
+  "3b0eb1e9a93121b3924dc71892462caf0878d845ec4454f7d289e4acebaf15eb:small.en": {
+   "text": "weeks.",
+   "words": [
+    {
+     "w": "weeks.",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.015
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.r02.wav"
+  },
+  "93747910708acc9c87f882f0b2b43022b03f3e42babeaa142d6dfbe2703fca74:medium.en": {
+   "text": "Don't you think it?",
+   "words": [
+    {
+     "w": "Don't",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.746
+    },
+    {
+     "w": "you",
+     "start": 0.36,
+     "end": 0.48,
+     "p": 0.967
+    },
+    {
+     "w": "think",
+     "start": 0.48,
+     "end": 0.76,
+     "p": 0.463
+    },
+    {
+     "w": "it?",
+     "start": 0.76,
+     "end": 0.98,
+     "p": 0.674
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 7:59 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.36.wav"
+  },
+  "3b0eb1e9a93121b3924dc71892462caf0878d845ec4454f7d289e4acebaf15eb:medium.en": {
+   "text": "Thanks for watching!",
+   "words": [
+    {
+     "w": "Thanks",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.169
+    },
+    {
+     "w": "for",
+     "start": 0.18,
+     "end": 0.86,
+     "p": 0.187
+    },
+    {
+     "w": "watching!",
+     "start": 0.86,
+     "end": 1.18,
+     "p": 0.858
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 7:59 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.r02.wav"
   }
  },
  "rows": {
@@ -62918,6 +64910,707 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.29": {
+   "id": "D2.29",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I went out with a lady wrestler for a while — professional. The Velvet Hammer.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 0.02,
+    "end": 4.62
+   },
+   "sha256": "9b61f58aeaa18168",
+   "first": {
+    "model": "small.en",
+    "heard": "I went out with a lady wrestler for a while, professional, the Velvet Hammer.",
+    "pass": true,
+    "want": [
+     "i",
+     "went",
+     "out",
+     "with",
+     "a",
+     "lady",
+     "wrestler",
+     "for",
+     "a",
+     "while",
+     "professional",
+     "the",
+     "velvet",
+     "hammer"
+    ],
+    "got": [
+     "i",
+     "went",
+     "out",
+     "with",
+     "a",
+     "lady",
+     "wrestler",
+     "for",
+     "a",
+     "while",
+     "professional",
+     "the",
+     "velvet",
+     "hammer"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "D2.30": {
+   "id": "D2.30",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "You're making that up.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 4.72,
+    "end": 7.335
+   },
+   "sha256": "821ed20c4a9b31ca",
+   "first": {
+    "model": "small.en",
+    "heard": "Hahaha, you're making that up.",
+    "pass": true,
+    "want": [
+     "youre",
+     "making",
+     "that",
+     "up"
+    ],
+    "got": [
+     "youre",
+     "making",
+     "that",
+     "up"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hahaha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "D2.31": {
+   "id": "D2.31",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I'm not! She could lift me over her head. She did it at dinner once.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 7.39,
+    "end": 11.625
+   },
+   "sha256": "0aea82660c68be5c",
+   "first": {
+    "model": "small.en",
+    "heard": "I'm not! She could lift me over her head! She did it at dinner once.",
+    "pass": true,
+    "want": [
+     "im",
+     "not",
+     "she",
+     "could",
+     "lift",
+     "me",
+     "over",
+     "her",
+     "head",
+     "she",
+     "did",
+     "it",
+     "at",
+     "dinner",
+     "once"
+    ],
+    "got": [
+     "im",
+     "not",
+     "she",
+     "could",
+     "lift",
+     "me",
+     "over",
+     "her",
+     "head",
+     "she",
+     "did",
+     "it",
+     "at",
+     "dinner",
+     "once"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "D2.32": {
+   "id": "D2.32",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Why?",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 11.71,
+    "end": 12.56
+   },
+   "sha256": "638a03e0e7b0767d",
+   "first": {
+    "model": "small.en",
+    "heard": "Why?",
+    "pass": true,
+    "want": [
+     "why"
+    ],
+    "got": [
+     "why"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "D2.33": {
+   "id": "D2.33",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I asked her to. It was our anniversary — two weeks.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 12.7,
+    "end": 15.795
+   },
+   "sha256": "8e676cd2daa2f342",
+   "first": {
+    "model": "small.en",
+    "heard": "I asked her to. It was our anniversary. Two weeks.",
+    "pass": true,
+    "want": [
+     "i",
+     "asked",
+     "her",
+     "to",
+     "it",
+     "was",
+     "our",
+     "anniversary",
+     "two",
+     "weeks"
+    ],
+    "got": [
+     "i",
+     "asked",
+     "her",
+     "to",
+     "it",
+     "was",
+     "our",
+     "anniversary",
+     "two",
+     "weeks"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "D2.34": {
+   "id": "D2.34",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "So what happened?",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 17.1,
+    "end": 18.94
+   },
+   "sha256": "bad492dc0ebd9084",
+   "first": {
+    "model": "small.en",
+    "heard": "So what happened?",
+    "pass": true,
+    "want": [
+     "so",
+     "what",
+     "happened"
+    ],
+    "got": [
+     "so",
+     "what",
+     "happened"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "D2.35": {
+   "id": "D2.35",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I broke up with her. Told her it wasn't working.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 19.1,
+    "end": 21.57
+   },
+   "sha256": "6b5d1f4d0af3e32f",
+   "first": {
+    "model": "small.en",
+    "heard": "I broke up with her. Told her it wasn't working.",
+    "pass": true,
+    "want": [
+     "i",
+     "broke",
+     "up",
+     "with",
+     "her",
+     "told",
+     "her",
+     "it",
+     "wasnt",
+     "working"
+    ],
+    "got": [
+     "i",
+     "broke",
+     "up",
+     "with",
+     "her",
+     "told",
+     "her",
+     "it",
+     "wasnt",
+     "working"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "D2.36": {
+   "id": "D2.36",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "How'd she take it?",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 21.7,
+    "end": 22.84
+   },
+   "sha256": "93747910708acc9c",
+   "first": {
+    "model": "small.en",
+    "heard": "And she'd take it.",
+    "pass": false,
+    "want": [
+     "howd",
+     "she",
+     "take",
+     "it"
+    ],
+    "got": [
+     "and",
+     "shed",
+     "take",
+     "it"
+    ],
+    "missing": [
+     "howd",
+     "she"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "and",
+     "shed"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Don't you think it?",
+    "pass": false,
+    "want": [
+     "howd",
+     "she",
+     "take",
+     "it"
+    ],
+    "got": [
+     "dont",
+     "you",
+     "think",
+     "it"
+    ],
+    "missing": [
+     "howd",
+     "she",
+     "take"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "dont",
+     "you",
+     "think"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "D2.37": {
+   "id": "D2.37",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Real well, real mature. ...I woke up in the parking lot.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 22.94,
+    "end": 26.44
+   },
+   "sha256": "de79a4199ca89a76",
+   "first": {
+    "model": "small.en",
+    "heard": "Real well. Real mature. I woke up in the parking lot.",
+    "pass": true,
+    "want": [
+     "real",
+     "well",
+     "real",
+     "mature",
+     "i",
+     "woke",
+     "up",
+     "in",
+     "the",
+     "parking",
+     "lot"
+    ],
+    "got": [
+     "real",
+     "well",
+     "real",
+     "mature",
+     "i",
+     "woke",
+     "up",
+     "in",
+     "the",
+     "parking",
+     "lot"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "D2.38": {
+   "id": "D2.38",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "She threw you out?",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 26.54,
+    "end": 28.99
+   },
+   "sha256": "0a4729da896784ca",
+   "first": {
+    "model": "small.en",
+    "heard": "She threw you out?",
+    "pass": true,
+    "want": [
+     "she",
+     "threw",
+     "you",
+     "out"
+    ],
+    "got": [
+     "she",
+     "threw",
+     "you",
+     "out"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "D2.39": {
+   "id": "D2.39",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Through a window — ground floor! It was ground floor. She cared.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 29.02,
+    "end": 33.4
+   },
+   "sha256": "b4be023621072bde",
+   "first": {
+    "model": "small.en",
+    "heard": "Through a window, ground floor, it was ground floor. She cared.",
+    "pass": true,
+    "want": [
+     "through",
+     "a",
+     "window",
+     "ground",
+     "floor",
+     "it",
+     "was",
+     "ground",
+     "floor",
+     "she",
+     "cared"
+    ],
+    "got": [
+     "through",
+     "a",
+     "window",
+     "ground",
+     "floor",
+     "it",
+     "was",
+     "ground",
+     "floor",
+     "she",
+     "cared"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "D2.40": {
+   "id": "D2.40",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I'd like to meet her.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 33.5,
+    "end": 34.86
+   },
+   "sha256": "745fdb2387eff56e",
+   "first": {
+    "model": "small.en",
+    "heard": "I'd like to meet her.",
+    "pass": true,
+    "want": [
+     "id",
+     "like",
+     "to",
+     "meet",
+     "her"
+    ],
+    "got": [
+     "id",
+     "like",
+     "to",
+     "meet",
+     "her"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "D2.41": {
+   "id": "D2.41",
+   "piece": "rest.D2.m02",
+   "take": "rest.D2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I'd like to hire her.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m02.take1.wav",
+    "start": 34.96,
+    "end": 37.71
+   },
+   "sha256": "a521ef2853c4aa48",
+   "first": {
+    "model": "small.en",
+    "heard": "Hahaha, I'd like to hire her!",
+    "pass": true,
+    "want": [
+     "id",
+     "like",
+     "to",
+     "hire",
+     "her"
+    ],
+    "got": [
+     "id",
+     "like",
+     "to",
+     "hire",
+     "her"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hahaha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:59 AM MT"
   }
  }
 }

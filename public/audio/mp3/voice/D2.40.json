@@ -1,0 +1,194 @@
+{
+ "id": "D2.40",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D2.m02",
+ "take": "rest.D2.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, and he means it] I'd like to meet her.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m02.take1.wav",
+  "start": 33.5,
+  "end": 34.86
+ },
+ "seconds": 1.36,
+ "words": {
+  "start": -0.134,
+  "end": 1.346
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "I",
+   "start": 0.101,
+   "end": 0.183
+  },
+  {
+   "c": "'",
+   "start": 0.183,
+   "end": 0.223
+  },
+  {
+   "c": "d",
+   "start": 0.223,
+   "end": 0.264
+  },
+  {
+   "c": " ",
+   "start": 0.264,
+   "end": 0.304
+  },
+  {
+   "c": "l",
+   "start": 0.304,
+   "end": 0.365
+  },
+  {
+   "c": "i",
+   "start": 0.365,
+   "end": 0.406
+  },
+  {
+   "c": "k",
+   "start": 0.406,
+   "end": 0.426
+  },
+  {
+   "c": "e",
+   "start": 0.426,
+   "end": 0.467
+  },
+  {
+   "c": " ",
+   "start": 0.467,
+   "end": 0.548
+  },
+  {
+   "c": "t",
+   "start": 0.548,
+   "end": 0.589
+  },
+  {
+   "c": "o",
+   "start": 0.589,
+   "end": 0.609
+  },
+  {
+   "c": " ",
+   "start": 0.609,
+   "end": 0.71
+  },
+  {
+   "c": "m",
+   "start": 0.71,
+   "end": 0.771
+  },
+  {
+   "c": "e",
+   "start": 0.771,
+   "end": 0.873
+  },
+  {
+   "c": "e",
+   "start": 0.873,
+   "end": 0.893
+  },
+  {
+   "c": "t",
+   "start": 0.893,
+   "end": 0.913
+  },
+  {
+   "c": " ",
+   "start": 0.913,
+   "end": 0.995
+  },
+  {
+   "c": "h",
+   "start": 0.995,
+   "end": 1.056
+  },
+  {
+   "c": "e",
+   "start": 1.056,
+   "end": 1.076
+  },
+  {
+   "c": "r",
+   "start": 1.076,
+   "end": 1.177
+  },
+  {
+   "c": ".",
+   "start": 1.177,
+   "end": 1.177
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'd",
+   "start": 0.101,
+   "end": 0.264
+  },
+  {
+   "w": "like",
+   "start": 0.304,
+   "end": 0.467
+  },
+  {
+   "w": "to",
+   "start": 0.548,
+   "end": 0.609
+  },
+  {
+   "w": "meet",
+   "start": 0.71,
+   "end": 0.913
+  },
+  {
+   "w": "her.",
+   "start": 0.995,
+   "end": 1.177
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "745fdb2387eff56e",
+  "sound": {
+   "from": 0.03,
+   "to": 1.24
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "her.",
+    "by": 0.249,
+    "timing": 0.746,
+    "tool": 0.995
+   },
+   "end": {
+    "w": "meet",
+    "by": 0.247,
+    "timing": 0.666,
+    "tool": 0.913
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "I'd"
+  ]
+ }
+}

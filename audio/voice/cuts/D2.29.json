@@ -1,0 +1,921 @@
+{
+ "id": "D2.29",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D2.m02",
+ "take": "rest.D2.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[offhand brag, savors the name] I went out with a lady wrestler for a while — professional. The Velvet Hammer.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m02.take1.wav",
+  "start": 0.02,
+  "end": 4.62
+ },
+ "seconds": 4.6,
+ "words": {
+  "start": 0.14,
+  "end": 4.753
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.121
+  },
+  {
+   "c": "I",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.201
+  },
+  {
+   "c": "w",
+   "start": 0.201,
+   "end": 0.261
+  },
+  {
+   "c": "e",
+   "start": 0.261,
+   "end": 0.281
+  },
+  {
+   "c": "n",
+   "start": 0.281,
+   "end": 0.321
+  },
+  {
+   "c": "t",
+   "start": 0.321,
+   "end": 0.341
+  },
+  {
+   "c": " ",
+   "start": 0.341,
+   "end": 0.382
+  },
+  {
+   "c": "o",
+   "start": 0.382,
+   "end": 0.402
+  },
+  {
+   "c": "u",
+   "start": 0.402,
+   "end": 0.442
+  },
+  {
+   "c": "t",
+   "start": 0.442,
+   "end": 0.462
+  },
+  {
+   "c": " ",
+   "start": 0.462,
+   "end": 0.502
+  },
+  {
+   "c": "w",
+   "start": 0.502,
+   "end": 0.522
+  },
+  {
+   "c": "i",
+   "start": 0.522,
+   "end": 0.542
+  },
+  {
+   "c": "t",
+   "start": 0.542,
+   "end": 0.583
+  },
+  {
+   "c": "h",
+   "start": 0.583,
+   "end": 0.603
+  },
+  {
+   "c": " ",
+   "start": 0.603,
+   "end": 0.663
+  },
+  {
+   "c": "a",
+   "start": 0.663,
+   "end": 0.703
+  },
+  {
+   "c": " ",
+   "start": 0.703,
+   "end": 0.763
+  },
+  {
+   "c": "l",
+   "start": 0.763,
+   "end": 0.844
+  },
+  {
+   "c": "a",
+   "start": 0.844,
+   "end": 0.904
+  },
+  {
+   "c": "d",
+   "start": 0.904,
+   "end": 0.964
+  },
+  {
+   "c": "y",
+   "start": 0.964,
+   "end": 0.984
+  },
+  {
+   "c": " ",
+   "start": 0.984,
+   "end": 1.045
+  },
+  {
+   "c": "w",
+   "start": 1.045,
+   "end": 1.065
+  },
+  {
+   "c": "r",
+   "start": 1.065,
+   "end": 1.125
+  },
+  {
+   "c": "e",
+   "start": 1.125,
+   "end": 1.145
+  },
+  {
+   "c": "s",
+   "start": 1.145,
+   "end": 1.205
+  },
+  {
+   "c": "t",
+   "start": 1.205,
+   "end": 1.266
+  },
+  {
+   "c": "l",
+   "start": 1.266,
+   "end": 1.326
+  },
+  {
+   "c": "e",
+   "start": 1.326,
+   "end": 1.346
+  },
+  {
+   "c": "r",
+   "start": 1.346,
+   "end": 1.386
+  },
+  {
+   "c": " ",
+   "start": 1.386,
+   "end": 1.426
+  },
+  {
+   "c": "f",
+   "start": 1.426,
+   "end": 1.486
+  },
+  {
+   "c": "o",
+   "start": 1.486,
+   "end": 1.507
+  },
+  {
+   "c": "r",
+   "start": 1.507,
+   "end": 1.547
+  },
+  {
+   "c": " ",
+   "start": 1.547,
+   "end": 1.607
+  },
+  {
+   "c": "a",
+   "start": 1.607,
+   "end": 1.627
+  },
+  {
+   "c": " ",
+   "start": 1.627,
+   "end": 1.687
+  },
+  {
+   "c": "w",
+   "start": 1.687,
+   "end": 1.707
+  },
+  {
+   "c": "h",
+   "start": 1.707,
+   "end": 1.848
+  },
+  {
+   "c": "i",
+   "start": 1.848,
+   "end": 1.888
+  },
+  {
+   "c": "l",
+   "start": 1.888,
+   "end": 1.928
+  },
+  {
+   "c": "e",
+   "start": 1.928,
+   "end": 1.948
+  },
+  {
+   "c": " ",
+   "start": 1.948,
+   "end": 2.29
+  },
+  {
+   "c": "—",
+   "start": 1.948,
+   "end": 2.29
+  },
+  {
+   "c": " ",
+   "start": 1.948,
+   "end": 2.29
+  },
+  {
+   "c": "p",
+   "start": 2.29,
+   "end": 2.33
+  },
+  {
+   "c": "r",
+   "start": 2.33,
+   "end": 2.39
+  },
+  {
+   "c": "o",
+   "start": 2.39,
+   "end": 2.471
+  },
+  {
+   "c": "f",
+   "start": 2.471,
+   "end": 2.551
+  },
+  {
+   "c": "e",
+   "start": 2.551,
+   "end": 2.571
+  },
+  {
+   "c": "s",
+   "start": 2.571,
+   "end": 2.652
+  },
+  {
+   "c": "s",
+   "start": 2.652,
+   "end": 2.692
+  },
+  {
+   "c": "i",
+   "start": 2.692,
+   "end": 2.732
+  },
+  {
+   "c": "o",
+   "start": 2.732,
+   "end": 2.752
+  },
+  {
+   "c": "n",
+   "start": 2.752,
+   "end": 2.812
+  },
+  {
+   "c": "a",
+   "start": 2.812,
+   "end": 2.832
+  },
+  {
+   "c": "l",
+   "start": 2.832,
+   "end": 2.872
+  },
+  {
+   "c": ".",
+   "start": 2.872,
+   "end": 2.872
+  },
+  {
+   "c": " ",
+   "start": 2.872,
+   "end": 3.234
+  },
+  {
+   "c": "T",
+   "start": 3.234,
+   "end": 3.254
+  },
+  {
+   "c": "h",
+   "start": 3.254,
+   "end": 3.294
+  },
+  {
+   "c": "e",
+   "start": 3.294,
+   "end": 3.314
+  },
+  {
+   "c": " ",
+   "start": 3.314,
+   "end": 3.475
+  },
+  {
+   "c": "V",
+   "start": 3.475,
+   "end": 3.576
+  },
+  {
+   "c": "e",
+   "start": 3.576,
+   "end": 3.616
+  },
+  {
+   "c": "l",
+   "start": 3.616,
+   "end": 3.716
+  },
+  {
+   "c": "v",
+   "start": 3.716,
+   "end": 3.817
+  },
+  {
+   "c": "e",
+   "start": 3.817,
+   "end": 3.857
+  },
+  {
+   "c": "t",
+   "start": 3.857,
+   "end": 3.897
+  },
+  {
+   "c": " ",
+   "start": 3.897,
+   "end": 4.038
+  },
+  {
+   "c": "H",
+   "start": 4.038,
+   "end": 4.198
+  },
+  {
+   "c": "a",
+   "start": 4.198,
+   "end": 4.218
+  },
+  {
+   "c": "m",
+   "start": 4.218,
+   "end": 4.279
+  },
+  {
+   "c": "m",
+   "start": 4.279,
+   "end": 4.359
+  },
+  {
+   "c": "e",
+   "start": 4.359,
+   "end": 4.379
+  },
+  {
+   "c": "r",
+   "start": 4.379,
+   "end": 4.479
+  },
+  {
+   "c": ".",
+   "start": 4.479,
+   "end": 4.479
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "w": "went",
+   "start": 0.201,
+   "end": 0.341
+  },
+  {
+   "w": "out",
+   "start": 0.382,
+   "end": 0.462
+  },
+  {
+   "w": "with",
+   "start": 0.502,
+   "end": 0.603
+  },
+  {
+   "w": "a",
+   "start": 0.663,
+   "end": 0.703
+  },
+  {
+   "w": "lady",
+   "start": 0.763,
+   "end": 0.984
+  },
+  {
+   "w": "wrestler",
+   "start": 1.045,
+   "end": 1.386
+  },
+  {
+   "w": "for",
+   "start": 1.426,
+   "end": 1.547
+  },
+  {
+   "w": "a",
+   "start": 1.607,
+   "end": 1.627
+  },
+  {
+   "w": "while",
+   "start": 1.687,
+   "end": 1.948
+  },
+  {
+   "w": "professional.",
+   "start": 2.29,
+   "end": 2.872
+  },
+  {
+   "w": "The",
+   "start": 3.234,
+   "end": 3.314
+  },
+  {
+   "w": "Velvet",
+   "start": 3.475,
+   "end": 3.897
+  },
+  {
+   "w": "Hammer.",
+   "start": 4.038,
+   "end": 4.479
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "9b61f58aeaa18168",
+  "sound": {
+   "from": 0.03,
+   "to": 4.48
+  },
+  "firstWordAfterSound": 0.091,
+  "movedBy": {
+   "start": {
+    "w": "professional.",
+    "by": 0.517,
+    "timing": 2.807,
+    "tool": 2.29
+   },
+   "end": {
+    "w": "professional.",
+    "by": 0.228,
+    "timing": 3.1,
+    "tool": 2.872
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Hammer."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.135,
+   "end": 0.14
+  },
+  {
+   "c": "I",
+   "start": 0.14,
+   "end": 0.18
+  },
+  {
+   "c": " ",
+   "start": 0.18,
+   "end": 0.22
+  },
+  {
+   "c": "w",
+   "start": 0.22,
+   "end": 0.24
+  },
+  {
+   "c": "e",
+   "start": 0.24,
+   "end": 0.26
+  },
+  {
+   "c": "n",
+   "start": 0.26,
+   "end": 0.28
+  },
+  {
+   "c": "t",
+   "start": 0.28,
+   "end": 0.3
+  },
+  {
+   "c": " ",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": "o",
+   "start": 0.38,
+   "end": 0.407
+  },
+  {
+   "c": "u",
+   "start": 0.407,
+   "end": 0.433
+  },
+  {
+   "c": "t",
+   "start": 0.433,
+   "end": 0.46
+  },
+  {
+   "c": " ",
+   "start": 0.46,
+   "end": 0.5
+  },
+  {
+   "c": "w",
+   "start": 0.5,
+   "end": 0.51
+  },
+  {
+   "c": "i",
+   "start": 0.51,
+   "end": 0.52
+  },
+  {
+   "c": "t",
+   "start": 0.52,
+   "end": 0.53
+  },
+  {
+   "c": "h",
+   "start": 0.53,
+   "end": 0.54
+  },
+  {
+   "c": " ",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": "a",
+   "start": 0.62,
+   "end": 0.7
+  },
+  {
+   "c": " ",
+   "start": 0.7,
+   "end": 0.74
+  },
+  {
+   "c": "l",
+   "start": 0.74,
+   "end": 0.78
+  },
+  {
+   "c": "a",
+   "start": 0.78,
+   "end": 0.86
+  },
+  {
+   "c": "d",
+   "start": 0.86,
+   "end": 0.94
+  },
+  {
+   "c": "y",
+   "start": 0.94,
+   "end": 1.02
+  },
+  {
+   "c": " ",
+   "start": 1.02,
+   "end": 1.1
+  },
+  {
+   "c": "w",
+   "start": 1.1,
+   "end": 1.18
+  },
+  {
+   "c": "r",
+   "start": 1.18,
+   "end": 1.2
+  },
+  {
+   "c": "e",
+   "start": 1.2,
+   "end": 1.22
+  },
+  {
+   "c": "s",
+   "start": 1.22,
+   "end": 1.24
+  },
+  {
+   "c": "t",
+   "start": 1.24,
+   "end": 1.26
+  },
+  {
+   "c": "l",
+   "start": 1.26,
+   "end": 1.313
+  },
+  {
+   "c": "e",
+   "start": 1.313,
+   "end": 1.367
+  },
+  {
+   "c": "r",
+   "start": 1.367,
+   "end": 1.42
+  },
+  {
+   "c": " ",
+   "start": 1.42,
+   "end": 1.46
+  },
+  {
+   "c": "f",
+   "start": 1.46,
+   "end": 1.473
+  },
+  {
+   "c": "o",
+   "start": 1.473,
+   "end": 1.487
+  },
+  {
+   "c": "r",
+   "start": 1.487,
+   "end": 1.5
+  },
+  {
+   "c": " ",
+   "start": 1.5,
+   "end": 1.66
+  },
+  {
+   "c": "a",
+   "start": 1.66,
+   "end": 1.767
+  },
+  {
+   "c": " ",
+   "start": 1.767,
+   "end": 1.873
+  },
+  {
+   "c": "w",
+   "start": 1.873,
+   "end": 1.895
+  },
+  {
+   "c": "h",
+   "start": 1.895,
+   "end": 1.916
+  },
+  {
+   "c": "i",
+   "start": 1.916,
+   "end": 1.937
+  },
+  {
+   "c": "l",
+   "start": 1.937,
+   "end": 1.959
+  },
+  {
+   "c": "e",
+   "start": 1.959,
+   "end": 1.98
+  },
+  {
+   "c": " ",
+   "start": 1.98,
+   "end": 2.22
+  },
+  {
+   "c": "—",
+   "start": 2.22,
+   "end": 2.513
+  },
+  {
+   "c": " ",
+   "start": 2.513,
+   "end": 2.807
+  },
+  {
+   "c": "p",
+   "start": 2.807,
+   "end": 2.831
+  },
+  {
+   "c": "r",
+   "start": 2.831,
+   "end": 2.856
+  },
+  {
+   "c": "o",
+   "start": 2.856,
+   "end": 2.88
+  },
+  {
+   "c": "f",
+   "start": 2.88,
+   "end": 2.904
+  },
+  {
+   "c": "e",
+   "start": 2.904,
+   "end": 2.929
+  },
+  {
+   "c": "s",
+   "start": 2.929,
+   "end": 2.953
+  },
+  {
+   "c": "s",
+   "start": 2.953,
+   "end": 2.978
+  },
+  {
+   "c": "i",
+   "start": 2.978,
+   "end": 3.002
+  },
+  {
+   "c": "o",
+   "start": 3.002,
+   "end": 3.027
+  },
+  {
+   "c": "n",
+   "start": 3.027,
+   "end": 3.051
+  },
+  {
+   "c": "a",
+   "start": 3.051,
+   "end": 3.076
+  },
+  {
+   "c": "l",
+   "start": 3.076,
+   "end": 3.1
+  },
+  {
+   "c": ".",
+   "start": 3.1,
+   "end": 3.18
+  },
+  {
+   "c": " ",
+   "start": 3.18,
+   "end": 3.3
+  },
+  {
+   "c": "T",
+   "start": 3.3,
+   "end": 3.34
+  },
+  {
+   "c": "h",
+   "start": 3.34,
+   "end": 3.38
+  },
+  {
+   "c": "e",
+   "start": 3.38,
+   "end": 3.42
+  },
+  {
+   "c": " ",
+   "start": 3.42,
+   "end": 3.54
+  },
+  {
+   "c": "V",
+   "start": 3.54,
+   "end": 3.58
+  },
+  {
+   "c": "e",
+   "start": 3.58,
+   "end": 3.62
+  },
+  {
+   "c": "l",
+   "start": 3.62,
+   "end": 3.66
+  },
+  {
+   "c": "v",
+   "start": 3.66,
+   "end": 3.713
+  },
+  {
+   "c": "e",
+   "start": 3.713,
+   "end": 3.767
+  },
+  {
+   "c": "t",
+   "start": 3.767,
+   "end": 3.82
+  },
+  {
+   "c": " ",
+   "start": 3.82,
+   "end": 4.06
+  },
+  {
+   "c": "H",
+   "start": 4.06,
+   "end": 4.113
+  },
+  {
+   "c": "a",
+   "start": 4.113,
+   "end": 4.167
+  },
+  {
+   "c": "m",
+   "start": 4.167,
+   "end": 4.22
+  },
+  {
+   "c": "m",
+   "start": 4.22,
+   "end": 4.38
+  },
+  {
+   "c": "e",
+   "start": 4.38,
+   "end": 4.54
+  },
+  {
+   "c": "r",
+   "start": 4.54,
+   "end": 4.7
+  },
+  {
+   "c": ".",
+   "start": 4.7,
+   "end": 4.753
+  }
+ ]
+}
