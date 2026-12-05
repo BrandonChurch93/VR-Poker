@@ -11972,6 +11972,79 @@
     ]
    }
   },
+  "C2.12": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C2.12",
+     "seconds": 3.22,
+     "loop": null,
+     "lufs": -18.6,
+     "peakDb": -3,
+     "index": 0,
+     "id": "C2.12",
+     "take": 1,
+     "source": "audio/voice/cuts/C2.12.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.01,
+     "to": 3.1
+    },
+    "firstWordAfterSound": 0.07,
+    "words": [
+     {
+      "w": "Thanks,",
+      "start": 0.08,
+      "end": 0.4
+     },
+     {
+      "w": "pal!",
+      "start": 0.56,
+      "end": 0.88
+     },
+     {
+      "w": "See,",
+      "start": 1.28,
+      "end": 1.44
+     },
+     {
+      "w": "this",
+      "start": 1.76,
+      "end": 2
+     },
+     {
+      "w": "is",
+      "start": 2.08,
+      "end": 2.16
+     },
+     {
+      "w": "why",
+      "start": 2.24,
+      "end": 2.32
+     },
+     {
+      "w": "I",
+      "start": 2.48,
+      "end": 2.56
+     },
+     {
+      "w": "brought",
+      "start": 2.64,
+      "end": 2.8
+     },
+     {
+      "w": "him.",
+      "start": 2.88,
+      "end": 3.04
+     }
+    ]
+   }
+  },
   "C3.07": {
    "kind": "line",
    "pieces": [
@@ -60115,6 +60188,114 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Obliged.\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "C2.12",
+    "piece": "C2.12",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/C2.12.wav",
+    "gainDb": 0,
+    "seconds": 3.22,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.01,
+      "to": 3.1
+     },
+     "firstWordAfterSound": 0.07,
+     "words": [
+      {
+       "w": "Thanks,",
+       "start": 0.08,
+       "end": 0.4
+      },
+      {
+       "w": "pal!",
+       "start": 0.56,
+       "end": 0.88
+      },
+      {
+       "w": "See,",
+       "start": 1.28,
+       "end": 1.44
+      },
+      {
+       "w": "this",
+       "start": 1.76,
+       "end": 2
+      },
+      {
+       "w": "is",
+       "start": 2.08,
+       "end": 2.16
+      },
+      {
+       "w": "why",
+       "start": 2.24,
+       "end": 2.32
+      },
+      {
+       "w": "I",
+       "start": 2.48,
+       "end": 2.56
+      },
+      {
+       "w": "brought",
+       "start": 2.64,
+       "end": 2.8
+      },
+      {
+       "w": "him.",
+       "start": 2.88,
+       "end": 3.04
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C2.12.ogg",
+      "bytes": 28469,
+      "sha256": "08ff78381df5e92c",
+      "seconds": 3.22,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 154560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.220 s on disk against 3.220 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/opus/voice/C2.12.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C2.12.mp3",
+      "bytes": 26324,
+      "sha256": "0b78b5ad61332ac0",
+      "seconds": 3.22,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 154560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.220 s on disk against 3.220 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/mp3/voice/C2.12.json"
+     }
+    }
    },
    {
     "id": "C3.07",

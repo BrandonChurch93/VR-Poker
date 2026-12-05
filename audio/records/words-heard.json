@@ -43244,6 +43244,130 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:33 AM MT",
    "file": "out/work/sound/rest-cuts/C7.09.take1/C7.09.wav"
+  },
+  "d87ca22eacb977c3200351c01bf441503e0987ecfe46a30b25319daca79dde88:small.en": {
+   "text": "Thanks, pal. See? This is why I brought him.",
+   "words": [
+    {
+     "w": "Thanks,",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.921
+    },
+    {
+     "w": "pal.",
+     "start": 0.82,
+     "end": 0.82,
+     "p": 0.787
+    },
+    {
+     "w": "See?",
+     "start": 1.18,
+     "end": 1.44,
+     "p": 0.993
+    },
+    {
+     "w": "This",
+     "start": 1.84,
+     "end": 1.94,
+     "p": 0.934
+    },
+    {
+     "w": "is",
+     "start": 1.94,
+     "end": 2.14,
+     "p": 0.996
+    },
+    {
+     "w": "why",
+     "start": 2.14,
+     "end": 2.38,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 2.38,
+     "end": 2.54,
+     "p": 0.993
+    },
+    {
+     "w": "brought",
+     "start": 2.54,
+     "end": 2.78,
+     "p": 0.991
+    },
+    {
+     "w": "him.",
+     "start": 2.78,
+     "end": 3,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:34 AM MT",
+   "file": "audio/voice/source/C2.12.take1.wav"
+  },
+  "f619d45479888b7eb7379e71bafd272713eb4424d9651f7da7df0b45e4f545df:small.en": {
+   "text": "Thanks, pal. See, this is why I brought him.",
+   "words": [
+    {
+     "w": "Thanks,",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.922
+    },
+    {
+     "w": "pal.",
+     "start": 0.82,
+     "end": 0.82,
+     "p": 0.79
+    },
+    {
+     "w": "See,",
+     "start": 1.18,
+     "end": 1.44,
+     "p": 0.994
+    },
+    {
+     "w": "this",
+     "start": 1.82,
+     "end": 1.92,
+     "p": 0.901
+    },
+    {
+     "w": "is",
+     "start": 1.92,
+     "end": 2.14,
+     "p": 0.996
+    },
+    {
+     "w": "why",
+     "start": 2.14,
+     "end": 2.38,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 2.38,
+     "end": 2.54,
+     "p": 0.993
+    },
+    {
+     "w": "brought",
+     "start": 2.54,
+     "end": 2.78,
+     "p": 0.991
+    },
+    {
+     "w": "him.",
+     "start": 2.78,
+     "end": 3,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:34 AM MT",
+   "file": "out/work/sound/rest-cuts/C2.12.take1/C2.12.wav"
   }
  },
  "rows": {
@@ -59733,6 +59857,60 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:33 AM MT"
+  },
+  "C2.12": {
+   "id": "C2.12",
+   "piece": "rest9",
+   "take": "C2.12.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Thanks, pal! See, this is why I brought him.",
+   "cut": {
+    "file": "audio/voice/source/C2.12.take1.wav",
+    "start": 0,
+    "end": 3.22
+   },
+   "sha256": "f619d45479888b7e",
+   "first": {
+    "model": "small.en",
+    "heard": "Thanks, pal. See, this is why I brought him.",
+    "pass": true,
+    "want": [
+     "thanks",
+     "pal",
+     "see",
+     "this",
+     "is",
+     "why",
+     "i",
+     "brought",
+     "him"
+    ],
+    "got": [
+     "thanks",
+     "pal",
+     "see",
+     "this",
+     "is",
+     "why",
+     "i",
+     "brought",
+     "him"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:34 AM MT"
   }
  }
 }
