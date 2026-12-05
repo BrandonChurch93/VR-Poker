@@ -53151,6 +53151,118 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:17 AM MT",
    "file": "out/work/sound/rest-cuts/B8.10.take1/B8.10.wav"
+  },
+  "ce23da7da05c054321b745409e2e62c059787556276e0145c082bad86e5c6259:small.en": {
+   "text": "Nobody move. Nobody breathe. Look at these cards.",
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.94
+    },
+    {
+     "w": "move.",
+     "start": 0.48,
+     "end": 0.9,
+     "p": 0.986
+    },
+    {
+     "w": "Nobody",
+     "start": 1.76,
+     "end": 1.76,
+     "p": 0.998
+    },
+    {
+     "w": "breathe.",
+     "start": 1.76,
+     "end": 2.22,
+     "p": 0.928
+    },
+    {
+     "w": "Look",
+     "start": 2.98,
+     "end": 3.14,
+     "p": 0.99
+    },
+    {
+     "w": "at",
+     "start": 3.14,
+     "end": 3.3,
+     "p": 0.997
+    },
+    {
+     "w": "these",
+     "start": 3.3,
+     "end": 3.5,
+     "p": 0.99
+    },
+    {
+     "w": "cards.",
+     "start": 3.5,
+     "end": 3.9,
+     "p": 0.701
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:18 AM MT",
+   "file": "audio/voice/source/A9.36.take1.wav"
+  },
+  "fd8e21af4699b50b2169fcc6bd9cae95decaa7f2eca1d23fbf333fb15f6f2a47:small.en": {
+   "text": "Nobody move. Nobody breathe. Look at these cards.",
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.934
+    },
+    {
+     "w": "move.",
+     "start": 0.48,
+     "end": 0.9,
+     "p": 0.984
+    },
+    {
+     "w": "Nobody",
+     "start": 1.76,
+     "end": 1.76,
+     "p": 0.998
+    },
+    {
+     "w": "breathe.",
+     "start": 1.76,
+     "end": 2.22,
+     "p": 0.936
+    },
+    {
+     "w": "Look",
+     "start": 2.98,
+     "end": 3.14,
+     "p": 0.992
+    },
+    {
+     "w": "at",
+     "start": 3.14,
+     "end": 3.3,
+     "p": 0.997
+    },
+    {
+     "w": "these",
+     "start": 3.3,
+     "end": 3.5,
+     "p": 0.99
+    },
+    {
+     "w": "cards.",
+     "start": 3.5,
+     "end": 3.9,
+     "p": 0.649
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:18 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.36.take1/A9.36.wav"
   }
  },
  "rows": {
@@ -73872,6 +73984,58 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:17 AM MT"
+  },
+  "A9.36": {
+   "id": "A9.36",
+   "piece": "rest9",
+   "take": "A9.36.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Nobody move, nobody breathe. Look at these cards.",
+   "cut": {
+    "file": "audio/voice/source/A9.36.take1.wav",
+    "start": 0,
+    "end": 4.27
+   },
+   "sha256": "fd8e21af4699b50b",
+   "first": {
+    "model": "small.en",
+    "heard": "Nobody move. Nobody breathe. Look at these cards.",
+    "pass": true,
+    "want": [
+     "nobody",
+     "move",
+     "nobody",
+     "breathe",
+     "look",
+     "at",
+     "these",
+     "cards"
+    ],
+    "got": [
+     "nobody",
+     "move",
+     "nobody",
+     "breathe",
+     "look",
+     "at",
+     "these",
+     "cards"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:18 AM MT"
   }
  }
 }
