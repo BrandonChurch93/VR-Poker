@@ -580,7 +580,11 @@ describe("Pass 15: full-engine multi-hand card/pot conservation, clearance & det
             if (under < TABLE.feltY - 1e-6) {
               recordViolation(`tick ${tick}: ${t.id} (${t.kind}) sank below felt (${under} < ${TABLE.feltY})`);
             }
-            if (g.name === "felt") {
+            // The rail stands `TABLE.railRise` over the felt: a thing clips it only where its underside is lower
+            // than the rail's top. (A man's card on its way between his hand and his row is the world's `table`
+            // thing from the tick it is laid, and on that tick it can still be at the hand's end of the way,
+            // 0.26 m over the felt: cards.ts, `stepFanWays`, the tick his body steps.)
+            if (g.name === "felt" && under < TABLE.feltY + TABLE.railRise) {
               const r = maxFootprintRadius(t);
               if (r > TABLE.feltRadius + 1e-6) {
                 recordViolation(

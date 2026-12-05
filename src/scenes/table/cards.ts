@@ -766,16 +766,28 @@ const salSliceBefore = (s: SalCardActionState): SalCardActionState | null => {
  * One tick of the ways of the men's cards between row and hand. `data.fanUp` is how many ticks of the way from
  * its place in the row (0) to its place in the hand (FAN_WAY_TICKS) a card has gone; it is written where the
  * card is taken up (`takeRowUp`: 0) or laid down (`layFanOnItsWay`: FAN_WAY_TICKS), goes one a tick toward the end
- * its spot names, and is taken off there: a card with none is at the end its spot names. Kept in the world, so
+ * its spot names (a man's: none on a tick his body steps and a third more on the others, see below), and is
+ * taken off there: a card with none is at the end its spot names. Kept in the world, so
  * the drawer keeps nothing: a fan laid down in the middle of its way up goes down from where it had got to.
  * The world's own place of the card (`t.p`) goes the same way: on the straight line between where it lies in
  * the row and where the world has it in the fan (at the seat's fixed hold, `holdPoseOf`), so no reader of the
  * world sees it go the whole way in one tick either. Its turn, `where` and the rest are its spot's from the
  * first tick, as before.
  */
-export const stepFanWays = (things: ThingsSlice): void => {
+export const stepFanWays = (things: ThingsSlice, bodySteps?: (seat: SeatName) => boolean | null, ticksPerStep = DEFAULT_TICKS_PER_STEP): void => {
   const seats = new Set<SeatName>();
   const landed: Thing[] = [];
+  // How much of the way a card of the seat goes on this tick, in ticks of the way: 1 for a seat with no built
+  // body; for a man none on the tick his body steps and `ticksPerStep / (ticksPerStep - 1)` on the others.
+  const shares = new Map<SeatName, number>();
+  const shareOf = (seat: SeatName): number => {
+    let share = shares.get(seat);
+    if (share === undefined) {
+      const stepsNow = ticksPerStep > 1 ? (bodySteps?.(seat) ?? null) : null;
+      shares.set(seat, (share = stepsNow === null ? 1 : stepsNow ? 0 : ticksPerStep / (ticksPerStep - 1)));
+    }
+    return share;
+  };
   for (const t of things.list) {
     if (!t || t.kind !== "card" || typeof t.data?.fanUp !== "number") continue;
     const spot = spotOf(t);
@@ -793,7 +805,21 @@ export const stepFanWays = (things: ThingsSlice): void => {
       continue;
     }
     const on = (spot === "fan" || spot === "row") && free;
-    const next = !on ? -1 : spot === "fan" ? t.data.fanUp + 1 : t.data.fanUp - 1;
+    // THE WAY TAKES NO STEP OF ITS OWN ON THE TICK HIS BODY STEPS (`bodySteps`). The hand end of the way is
+    // drawn at his hold, and his hold goes a whole puppet step on one tick in four: a card that is `s` of
+    // the way up takes `s` of that step with it. MEASURED Dec 5, 2026, the list-read night of seed 2 with
+    // Sal's b5a45067: five cards of his at 8 of 12 of a way of 396 mm (33 mm a tick) went 59.6 to 60.4 mm on
+    // the tick his hold stepped 38.1 mm ("look at his cards.2", tick 10380), ten such steps in the night. So
+    // on that tick the card goes with the hand alone, and on the three ticks between two steps of his it
+    // goes four ticks' worth of the way: the way is still FAN_WAY_TICKS ticks long while he keeps to one
+    // action (a tick more or less where he begins another on the way).
+    const share = on ? shareOf(t.data.seat as SeatName) : 1;
+    if (on && share === 0) {
+      seats.add(t.data.seat as SeatName);
+      continue;
+    }
+    const gone = Math.round((spot === "fan" ? t.data.fanUp + share : t.data.fanUp - share) * 1e6) / 1e6;
+    const next = !on ? -1 : gone;
     if (!on || next >= FAN_WAY_TICKS || next <= 0) {
       dropWay(t);
       if (on) landed.push(t);
