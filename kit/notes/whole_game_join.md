@@ -548,3 +548,9 @@ The table's triangles went from 57,550 to 57,708 (158 more): the ranking card's 
 ### Heartbeat, 8:47 PM MT
 
 The whole `npm test` on `cf6bd1b1` has run 16 minutes of about 47; no line of its log reads FAIL so far. Nothing else is drawing on this machine. Stage 4 (rough and film stills, the per-unit counts on both tiers, the smoke alone) starts when it ends.
+
+### Heartbeat, 9:05 PM MT
+
+The whole `npm test` on `cf6bd1b1` has run 33 minutes. One line of its log reads failed so far (MEASURED): `tests/hands.gestures.test.ts`, "detects glance angle and distance thresholds accurately for watch.up". That file is the hands unit's (not on the words unit's tree at `1b8f9ae1`); the words' merge changes `watchPose` in `src/hands/poses.ts`, the hands unit's file, which this test reads. To be looked into when the run ends; nothing is changed until then.
+
+The shop's builder mailed at 8:52 PM MT that `7511cb53a53ba9d6ba34844601a983fc3bf4c8f3` on `agent/shop-unit` is whole-test clean on its machine (STATED: 226 files passed, 3 skipped, 2,368 tests passed, 38 skipped, 0 failed, 1,963 s). The round's whole test was already running on `f4a8ab12`: `7511cb53` opens the next round.
