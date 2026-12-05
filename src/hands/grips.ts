@@ -69,7 +69,9 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
     const centre = pinchPointLocal(side);
     const body = gripBody(shape);
     // A flat thing is held by its near edge, reaching out past the fingertips. A round one sits between the two tips.
-    const held: Vec3 = shape.flat ? add(centre, [0, 0, -body.radius * 0.6]) : centre;
+    // Ranking card is gripped in its dedicated bottom margin (B397a) so no hand name or pip is covered.
+    const edgeShare = shape.kind === "ranking_card" ? 0.88 : 0.6;
+    const held: Vec3 = shape.flat ? add(centre, [0, 0, -body.radius * edgeShare]) : centre;
     const thumb = closeOnto((c) => thumbChain(side, c)[3], 0, PINCH.thumb, held, body);
     const index = closeOnto((c) => fingerChain(side, 1, c)[3], 0, PINCH.index, held, body);
     // the other three fingers tuck back out of the way, and stop on the thing if they meet it

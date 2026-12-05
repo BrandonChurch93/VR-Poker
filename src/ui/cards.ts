@@ -35,10 +35,10 @@ export interface WordCard {
 
 /** Warm aged-brass rim for caption portraits so the round face picture separates cleanly from the plate. */
 const PORTRAIT_RIM: Colour = [164, 142, 110];
-/** Clean vintage crimson for red card suits (hearts & diamonds) and move keywords on aged cardstock (high contrast >= 4.5:1 under room light). */
-const SUIT_RED: Colour = [174, 24, 20];
-/** Deep charcoal-black for black card suits (spades & clubs) on aged cardstock (>= 7:1 under room light). */
-const SUIT_BLACK: Colour = [18, 12, 9];
+/** Clean vintage deep crimson for red card suits (hearts & diamonds) and move keywords on aged cardstock (>= 4.5:1 from seat under room light; B397a). */
+const SUIT_RED: Colour = [118, 12, 10];
+/** Deep charcoal-black for black card suits (spades & clubs) on aged cardstock (>= 7:1 from seat under room light; B397a). */
+const SUIT_BLACK: Colour = [12, 8, 6];
 /** Understated printed sepia for rules & box outlines on worn cardstock. */
 const CARD_RULE: Colour = [82, 62, 44];
 
@@ -501,8 +501,10 @@ const measurePokerExample = (_example: string, capPx: number): number => pokerGr
 export const rankingCard = (capPx: number, standIn = false): WordCard => {
   const r = copy.world.ranking;
   const edge = Math.round(capPx * 0.72);
+  // Dedicated blank bottom grip margin so the player's thumb/index pinch covers no hand name and no pip (B397a).
+  const gripMargin = Math.round(capPx * 2.1);
   const pitch = Math.round(capPx * 1.56);
-  const titleCap = Math.round(capPx * 1.15);
+  const titleCap = Math.round(capPx * 1.32);
   const titleH = Math.round(titleCap * 1.38);
   const colGap = Math.round(capPx * 0.95);
   const nameCol = Math.ceil(Math.max(...r.rows.map(([name]) => measureText(name, capPx))));
@@ -531,7 +533,7 @@ export const rankingCard = (capPx: number, standIn = false): WordCard => {
   const ruleBotY = y;
   y += Math.round(gapY * 0.55);
   const footY = y;
-  const height = footY + pitch + edge;
+  const height = footY + pitch + edge + gripMargin;
 
   const pixels = makePixels(width, height);
   drawBacking(pixels, "card", capPx, standIn);

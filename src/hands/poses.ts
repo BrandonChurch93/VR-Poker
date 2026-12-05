@@ -59,8 +59,18 @@ export const carryPose = (side: HandSide, c: ShowcaseConfig, shape: ThingShape, 
   const q = reachTurn(side, c, at, palm);
   return { p: wristFor(q, grip.thingInHand.p, at), q, ...closedFor(grip) };
 };
-/** The fan held up to look: fingers up, the palm (and the faces) to the player's eyes. */
-export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Vec3): HandPose => {
+/** The fan (or ranking card) held up to look: fingers up, the palm (and the faces) to the player's eyes. */
+export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Vec3, kind?: string): HandPose => {
+  if (kind === "ranking_card") {
+    // B397 (a): Held lower under the overhead lamp cone and tilted 47 deg upward so the card face
+    // catches the overhead lamp directly (~10 deg off square to the eye, 0 self-light).
+    const p: Vec3 = [sideX(side) * 0.06, c.seat.tableHeightM + 0.1, 0.39];
+    const tilt = (47 * Math.PI) / 180;
+    const toEyeHoriz = norm([eyes[0] - p[0], 0, eyes[2] - p[2]]);
+    const palm: Vec3 = norm([toEyeHoriz[0] * Math.cos(tilt), Math.sin(tilt), toEyeHoriz[2] * Math.cos(tilt)]);
+    const fingers: Vec3 = norm([-toEyeHoriz[0] * Math.sin(tilt), Math.cos(tilt), -toEyeHoriz[2] * Math.sin(tilt)]);
+    return { p, q: qFacing(fingers, palm), ...closedFor(grip) };
+  }
   const p: Vec3 = [sideX(side) * 0.1, c.seat.tableHeightM + 0.17, 0.44];
   return { p, q: qFacing([0, 1, 0], norm([eyes[0] - p[0], 0.25 * (eyes[1] - p[1]), eyes[2] - p[2]])), ...closedFor(grip) };
 };

@@ -23,8 +23,8 @@ export const ui = {
   backing: {
     /** The one soft backing: opaque warm-dark matte card stock (B401 1a, Faults 1 & 20). Colours are sRGB 0 to 255. */
     soft: { ground: [30, 23, 18], ink: [248, 239, 218], dim: [208, 192, 162], opacity: 1, feather: 0.12, corner: 0.18, mottle: 0.02 },
-    /** The same lettering on worn card stock, for a thing that lies on the table. */
-    card: { ground: [248, 242, 228], ink: [10, 7, 5], dim: [28, 20, 14], opacity: 1, feather: 0.04, corner: 0.22, mottle: 0.04 },
+    /** The same lettering on worn card stock, for a thing that lies on the table (no brighter than house card 0xe8dfc4; <=1% >=250; B401 Fault 13). */
+    card: { ground: [182, 170, 146], ink: [10, 7, 5], dim: [24, 16, 11], opacity: 1, feather: 0.04, corner: 0.22, mottle: 0.04 },
     /** The flat warning colour a stand-in part carries (kit/04-LOOK.md, section 9, standins). */
     standIn: [255, 0, 200],
     pad: 0.6,
