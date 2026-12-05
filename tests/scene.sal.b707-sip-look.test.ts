@@ -92,6 +92,15 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
     sharedClipMan?.dispose();
   });
 
+  // B999 (2): Each seed runs the first 45,000 ticks (12.5 min of play, leaving out later hands from
+  // tick 45,000 to nightOver so each seed finishes in ~15–18 s inside the 60,000 ms limit). These
+  // per-seed sample floors guarantee the cap cannot thin held-sip or cut-sip coverage unseen.
+  const SEED_FLOORS: Readonly<Record<number, { minHold: number; minCut: number }>> = {
+    1987: { minHold: 201, minCut: 26 },
+    2: { minHold: 62, minCut: 7 },
+    3: { minHold: 27, minCut: 13 },
+  };
+
   for (const seed of [1987, 2, 3]) {
     built(
       `whole night seed ${seed} (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad`,
@@ -227,6 +236,9 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
           `MEASURED seed=${seed}: maxHeadRad=${maxHeadRad.toFixed(4)} maxHoldMm=${maxHoldMm.toFixed(3)} maxHoldDeg=${maxHoldDeg.toFixed(3)} maxMouthMm=${maxMouthMm.toFixed(3)} maxCutStepMm=${maxCutStepMm.toFixed(2)} maxWholeSipStepMm=${maxWholeSipStepMm.toFixed(2)} (hold=${holdSamples} boundary=${boundarySamples} cut=${cutHoldSamples})`,
         );
 
+        const floor = SEED_FLOORS[seed]!;
+        expect(holdSamples, `seed ${seed} held-sip samples >= ${floor.minHold}`).toBeGreaterThanOrEqual(floor.minHold);
+        expect(cutHoldSamples, `seed ${seed} cut-sip samples >= ${floor.minCut}`).toBeGreaterThanOrEqual(floor.minCut);
         expect(maxHeadRad, `seed ${seed} max head turn per step (rad)`).toBeLessThanOrEqual(0.3);
         expect(maxHoldMm, `seed ${seed} max pick-up/set-down hold pos error (mm)`).toBeLessThanOrEqual(5);
         expect(maxHoldDeg, `seed ${seed} max pick-up/set-down hold angle error (deg)`).toBeLessThanOrEqual(1);

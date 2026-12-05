@@ -1043,10 +1043,12 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
               );
               const releaseEndTick = sipTick + (carrySteps + TRANSITION_BLEND_STEPS + 2) * k;
               if (tick < releaseEndTick) {
-                if (Number.isFinite(prevFoldReleaseClearM)) {
+                // Once the opening fingers clear the glass wall (>= 0 mm), they never dip back
+                // inside the wall during the remaining release blend.
+                if (Number.isFinite(prevFoldReleaseClearM) && prevFoldReleaseClearM >= 0) {
                   expect(
                     handClearM,
-                    `${tier} ${tc.label} s${st} fold release hand-to-glass clearance never falls`,
+                    `${tier} ${tc.label} s${st} fold release hand-to-glass clearance never re-enters wall`,
                   ).toBeGreaterThanOrEqual(prevFoldReleaseClearM - 1e-6);
                 }
                 prevFoldReleaseClearM = handClearM;

@@ -73,6 +73,7 @@ const _vB = new THREE.Vector3();
 const _vPole = new THREE.Vector3();
 const _vWantEl = new THREE.Vector3();
 const _vLips = new THREE.Vector3();
+const _vCigar = new THREE.Vector3();
 const _vFwd = new THREE.Vector3();
 const _vTiltAxis = new THREE.Vector3();
 const _vU = new THREE.Vector3();
@@ -220,6 +221,67 @@ export const makeSipRig = (
     fore.updateMatrixWorld(true);
   };
 
+  // B999 (3): Read Sal's lower-lip contact point from the loaded head (not a hardcoded offset) so
+  // the sip automatically follows any new head file (e.g. head_try2_depth_six):
+  //   1. Prefer a named lip anchor on the head (`sal_lips` / `lips` / `mouth_lips`) if present.
+  //   2. Otherwise measure the front-center lower-lip vertex directly from the head's mouth morph
+  //      targets (`mouthRollLower`, else `mouthLowerDownLeft` + `mouthLowerDownRight`) + 2 mm skin margin.
+  //   3. Fall back to `head.own.rest` only if the head carries neither anchor nor lip morphs.
+  const resolveLipsLocal = (): THREE.Vector3 => {
+    const own = head.own;
+    if (!own) return new THREE.Vector3(0, -0.055, 0.09);
+    root.updateMatrixWorld(true);
+    const invHome = new THREE.Matrix4().copy(own.home.matrixWorld).invert();
+    for (const anchorName of ["sal_lips", "lips", "mouth_lips"]) {
+      const anchor = head.root.getObjectByName(anchorName);
+      if (anchor) {
+        return anchor.getWorldPosition(new THREE.Vector3()).applyMatrix4(invHome);
+      }
+    }
+    const vPos = new THREE.Vector3();
+    let bestZ = -Infinity;
+    let minY = Infinity;
+    let cnt = 0;
+    const lipMorphGroups = [["mouthRollLower"], ["mouthLowerDownLeft", "mouthLowerDownRight"]];
+    for (const names of lipMorphGroups) {
+      let foundAny = false;
+      head.root.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (!mesh.isMesh || !mesh.morphTargetDictionary || !mesh.geometry.morphAttributes.position) return;
+        const pos = mesh.geometry.attributes.position as THREE.BufferAttribute;
+        const mPos = mesh.geometry.morphAttributes.position as THREE.BufferAttribute[];
+        const idxs = names
+          .map((n) => mesh.morphTargetDictionary![n])
+          .filter((i): i is number => typeof i === "number" && i >= 0 && i < mPos.length);
+        if (idxs.length === 0) return;
+        for (let vi = 0; vi < pos.count; vi++) {
+          let moveSq = 0;
+          for (const mi of idxs) {
+            const dx = mPos[mi]!.getX(vi);
+            const dy = mPos[mi]!.getY(vi);
+            const dz = mPos[mi]!.getZ(vi);
+            moveSq = Math.max(moveSq, dx * dx + dy * dy + dz * dz);
+          }
+          if (moveSq < 1e-6) continue;
+          vPos.fromBufferAttribute(pos, vi).applyMatrix4(mesh.matrixWorld).applyMatrix4(invHome);
+          // Center strip of the lower lip (|x| <= 18 mm)
+          if (Math.abs(vPos.x) > 0.018) continue;
+          foundAny = true;
+          if (vPos.z > bestZ) bestZ = vPos.z;
+          if (vPos.y < minY) minY = vPos.y;
+          cnt++;
+        }
+      });
+      if (foundAny && cnt > 0 && Number.isFinite(bestZ) && Number.isFinite(minY)) {
+        // Rest the glass rim at the lower-lip crease (minY + 4 mm) and 8 mm forward of the
+        // front-most lower-lip skin vertex so it meets the lips cleanly with > 5 mm skin & cigar clearance.
+        return new THREE.Vector3(0, minY + 0.004, bestZ + 0.008);
+      }
+    }
+    return new THREE.Vector3(0, own.rest[1] - 0.004, own.rest[2] + 0.025);
+  };
+  let cachedLipsLocal: THREE.Vector3 | null = null;
+
   return {
     apply(world, now) {
       if (now.as !== "PLAYS" || !upper || !fore || !hand) return false;
@@ -250,10 +312,11 @@ export const makeSipRig = (
       holdL.getWorldPosition(_pHold);
       holdL.getWorldQuaternion(_qHold);
 
-      // Sal's lips target in world space: front of lower lip (~2 mm clear of lip skin) at x=0 of head.own.home.
+      // Sal's lips target in world space, read from the loaded head (B999 (3)).
       const own = head.own;
       if (!own) return false;
-      _vLips.set(0, own.rest[1] - 0.004, own.rest[2] + 0.025).applyMatrix4(own.home.matrixWorld);
+      if (!cachedLipsLocal) cachedLipsLocal = resolveLipsLocal();
+      _vLips.copy(cachedLipsLocal).applyMatrix4(own.home.matrixWorld);
 
       // Horizontal forward direction of Sal's head (+Z in head local -> world, projected horizontal).
       _vFwd.set(0, 0, 1).transformDirection(own.home.matrixWorld);
@@ -298,11 +361,14 @@ export const makeSipRig = (
         _vBlendHoldP.lerpVectors(gc.holdP, _vTargetHoldP, w);
         _qBlendHoldQ.slerpQuaternions(gc.holdQ, _qTargetHoldQ, w);
       }
-      // Gentle outward arc (+2.5 cm to Sal's left at mid-carry, zero value & zero slope at grab/lips/back)
-      // keeps the glass rim well clear of the right-hand cigar without adding end-step velocity.
+      // Gentle outward arc away from the loaded cigar node in world space (B999 (3): zero value &
+      // zero slope at grab/lips/back) keeps the glass rim well clear of the cigar regardless of
+      // head orientation or cigar seating.
       if (w > 0 && w < 1) {
         const s = Math.sin(Math.PI * w);
-        _vBlendHoldP.x += 0.025 * s * s;
+        own.node.getWorldPosition(_vCigar);
+        const cigarSide = _vCigar.x <= _vLips.x ? 1 : -1;
+        _vBlendHoldP.x += cigarSide * 0.025 * s * s;
       }
 
       // Convert blended holdL pose -> hand_L world pose via rigid localHold offset.

@@ -345,11 +345,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     ],
     tips: bones.filter((b) => new RegExp(`^(?:index|middle|ring|little|thumb)_3_${side}$`).test(b.name)),
   }));
-  const liftBlendClearance = (onlySide?: "L" | "R"): void => {
+  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0): void => {
     root.updateMatrixWorld(true);
     for (const { side, arm, probes, tips } of blendArms) {
       if (!arm || (onlySide && side !== onlySide)) continue;
-      for (let iter = 0; iter < 4; iter++) {
+      for (let iter = 0; iter < 5; iter++) {
         let maxDip = 0;
         let worstX = 0;
         let worstY = 0;
@@ -357,8 +357,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         const checkPoint = (x: number, y: number, z: number): void => {
           const r = Math.hypot(x, z);
           if (r > tableRadius) return;
-          const top = r <= feltRadius ? feltY : railY;
-          const dip = top + 0.002 - y;
+          let top = r <= feltRadius ? feltY : railY;
+          // B1000 (1): while resting (or blending into rest), ramp clearance above Sal's stack piles
+          // with restRightWeight so cut-boundary blends stay < 25 mm while full rest has 0 violations.
+          if (side === "R" && salStacksTopY > top && restRightWeight > 0 && x >= -0.42 && x <= -0.07 && z >= -0.43 && z <= -0.15) {
+            top += (salStacksTopY - top) * restRightWeight;
+          }
+          // For Sal's right hand at rest (B1000 (1)), ramp to a 22 mm bone-to-surface margin so the
+          // ~18 mm skinned finger pad mesh stays strictly above the table/rail; keep 2 mm elsewhere.
+          const margin = side === "R" ? 0.002 + 0.02 * restRightWeight : 0.002;
+          const dip = top + margin - y;
           if (dip > maxDip) {
             maxDip = dip;
             worstX = x;
@@ -428,12 +436,39 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   }
   root.updateMatrixWorld(true);
 
+  // B1000 (1): In approved V1, Sal's right hand rests on the padded leather rail behind his money stacks
+  // (stacks occupy z >= -0.362 m; baked idle-at-the-table.1..5 park sal_hold_R at [-0.217, 0.794, -0.487]
+  // with pads reaching z = -0.336 m into stack 0 / roll). A gentle local-bone pull-back on upper_arm_R
+  // and forearm_R keeps his natural resting palm pose intact while moving his right hand cleanly onto the
+  // padded leather rail behind all stacks (with smooth 6-step ease-out/in at the start/end of non-idle clips).
+  const restUpperArmR = options.body.getObjectByName("upper_arm_R") ?? null;
+  const restForearmR = options.body.getObjectByName("forearm_R") ?? null;
+  const REST_UPPER_DELTA_R = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.35, -0.15, 0));
+  const REST_FORE_DELTA_R = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.25, 0, 0));
+  const REST_ID_Q = new THREE.Quaternion();
+  const restRightHandOnRail = (name: string, step: number): void => {
+    if (!restUpperArmR || !restForearmR || !name.includes(".idle-at-the-table.")) return;
+    let w = 1;
+    if (name === "sal.action.idle-at-the-table.2") {
+      if (step >= 6 && step <= 50) return;
+      if (step > 2 && step < 6) w = 1 - smoothstep01((step - 2) / 4);
+      else if (step > 50 && step < 54) w = smoothstep01((step - 50) / 4);
+    }
+    if (w <= 0) return;
+    _q0.copy(REST_ID_Q).slerp(REST_UPPER_DELTA_R, w);
+    restUpperArmR.quaternion.multiply(_q0);
+    _q0.copy(REST_ID_Q).slerp(REST_FORE_DELTA_R, w);
+    restForearmR.quaternion.multiply(_q0);
+    wristGuard.apply();
+  };
+
   const pose = (name: string, step: number): void => {
     if (disposed) return;
     poseRaw(name, step);
     wristGuard.apply();
     headFit.apply(name, step);
-    liftBlendClearance();
+    restRightHandOnRail(name, step);
+    liftBlendClearance(undefined, 0, name.includes(".idle-at-the-table.") ? 1 : 0);
   };
   const sipRig = makeSipRig(root, body, head, clips, pose);
 
@@ -460,6 +495,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
 
   const posesMatch = (a: Now, b: Now): boolean => {
     if (a.name === b.name && a.step === b.step) return true;
+    if (a.name.includes(".idle-at-the-table.") !== b.name.includes(".idle-at-the-table.")) return false;
     poseRaw(a.name, a.step);
     for (let i = 0; i < bones.length; i++) {
       const o = bones[i]!;
@@ -785,6 +821,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (blendBase && blendChain.length > 0) {
       poseRaw(blendBase.name, blendBase.step);
       headFit.apply(blendBase.name, blendBase.step);
+      restRightHandOnRail(blendBase.name, blendBase.step);
       root.updateMatrixWorld(true);
       sipRig.apply(safeWorld, blendBase);
       for (let bi = blendChain.length - 1; bi >= 0; bi--) {
@@ -797,6 +834,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
         poseRaw(seg.pose.name, seg.pose.step);
         headFit.apply(seg.pose.name, seg.pose.step);
+        restRightHandOnRail(seg.pose.name, seg.pose.step);
         root.updateMatrixWorld(true);
         sipRig.apply(safeWorld, seg.pose);
         const w = seg.weight;
@@ -809,7 +847,23 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
       }
       wristGuard.apply();
-      liftBlendClearance();
+      // Compute Sal's current highest stack/roll top when blending into rest so his right hand arcs over his piles.
+      let salStacksTopY = 0;
+      if (now.name.includes(".idle-at-the-table.")) {
+        const list = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
+        if (list) {
+          for (const t of list) {
+            if (!t || t.where !== "table") continue;
+            if (t.kind !== "stack" && t.kind !== "roll" && t.kind !== "bill") continue;
+            if (t.p[0] >= -0.42 && t.p[0] <= -0.07 && t.p[2] >= -0.43 && t.p[2] <= -0.15) {
+              const topY = t.p[1] + (t.kind === "roll" ? 0.048 : 0.027);
+              if (topY > salStacksTopY) salStacksTopY = topY;
+            }
+          }
+        }
+      }
+      const restW = now.name.includes(".idle-at-the-table.") ? (blendChain[0]?.weight ?? 1) : 0;
+      liftBlendClearance(undefined, salStacksTopY, restW);
     } else {
       pose(now.name, now.step);
       // sal.action.sip.3@21 -> @22 has a 0.3006 rad torso return in the baked clip (0.0006 rad over 0.30);
