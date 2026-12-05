@@ -473,11 +473,15 @@ def lay(Hd, name):
     Js = J.copy(); Js[outer] = Jw[winv[outer]].reshape(-1, 3, 3)
     tg = []; zeroed = 0; most_zeroed = 0.0; left_out = 0; stored = 0
     eo = np.unique(np.sort(np.r_[tri_[:, [0, 1]], tri_[:, [1, 2]], tri_[:, [2, 0]]], axis=1), axis=0); torn = {}; most_move = [0.0, 0.0]
-    # the lower lids at the laugh (lead's B1069 (3)): eyeSquint and cheekSquint each turn the lower lid up round its
-    # eyeball's middle, on the ball's own curve, by the field of eyeSquint's own rise (1 where it rises most), so the lid
-    # rises with the cheek. MEASURED on the film tier without this: at the laugh's largest jawOpen the lids' gap at the
-    # ball's middle is 8.45 mm of 17.65 at rest.
-    lid_rise = {}
+    # the lids at the laugh (lead's B1069 (3), the bar by B1097 (1): F2's own, at the laugh's peak the gap at the ball's
+    # middle 0.33 to 0.45 of the iris's width with 0.55 to 0.70 of the closing from the lower lid). eyeSquint and
+    # cheekSquint each turn the lower lid up round its eyeball's middle, on the ball's own curve, by the field of
+    # eyeSquint's own rise (1 where it rises most; evened lidRise.evenings times over the net so no point lags its
+    # neighbours), so the lid rises with the cheek; and they leave the upper lid where it is (held: whole where the
+    # blink carries a point down by upperLidHeldOverM or more), the upper lid's drop at the laugh being the player's
+    # eyeBlink and eyeLookDown. MEASURED on the film tier without any of this: at the laugh's largest jawOpen the gap
+    # is 8.45 mm (0.39 of the iris's 21.73 mm) with 0.40 of the closing from the lower lid.
+    lid_rise = {}; lid_held = {}
     for side, c in (("Left", balls_new[0]), ("Right", balls_new[1])):
         ix, d_ = Hd["tg"][Hd["names"].index("eyeSquint" + side)]
         dy = np.zeros(len(P)); dy[ix] = np.einsum("nij,nj->ni", Js[ix], d_)[:, 1]
@@ -489,14 +493,20 @@ def lay(Hd, name):
         win = ramp((el - K["lidRise"]["underDeg"][1]) / (K["lidRise"]["underDeg"][0] - K["lidRise"]["underDeg"][1])) * ramp((K["lidRise"]["reachM"][1] - r_) / (K["lidRise"]["reachM"][1] - K["lidRise"]["reachM"][0]))
         low = (part == 0) & (v[:, 2] > 0) & (v[:, 1] < 0) & (dy > 0)
         w = np.where(low, dy * win, 0.0); w /= w.max()
+        ww = np.bincount(winv, weights=w, minlength=nW) / cntw
+        for _ in range(K["lidRise"]["evenings"]):
+            ww = 0.5 * ww + 0.5 * (Aw @ ww) / degw
+        w = ww[winv] / ww.max()
+        ix, d_ = Hd["tg"][Hd["names"].index("eyeBlink" + side)]
+        held = np.zeros(len(P)); held[ix] = ramp(-np.einsum("nij,nj->ni", Js[ix], d_)[:, 1] / K["lidRise"]["upperLidHeldOverM"])
         for nm_ in ("eyeSquint", "cheekSquint"):
             ang = K["lidRise"][nm_ + "M"] / R_new * w; ca, sa = np.cos(ang), np.sin(ang)
             e = np.zeros((len(P), 3)); e[:, 1] = v[:, 1] * ca + v[:, 2] * sa - v[:, 1]; e[:, 2] = -v[:, 1] * sa + v[:, 2] * ca - v[:, 2]
-            lid_rise[nm_ + side] = e
+            lid_rise[nm_ + side] = e; lid_held[nm_ + side] = held
     for (ix, d_), nm_ in zip(Hd["tg"], Hd["names"]):
         nd = np.einsum("nij,nj->ni", Js[ix], d_)
         if nm_ in lid_rise:
-            full = lid_rise[nm_].copy(); full[ix] += nd; old = np.zeros((len(P), 3)); old[ix] = d_
+            full = lid_rise[nm_].copy(); full[ix] += nd * (1 - lid_held[nm_][ix])[:, None]; old = np.zeros((len(P), 3)); old[ix] = d_
             ix = np.where(np.linalg.norm(full, axis=1) > 0)[0]; nd = full[ix]; d_ = old[ix]
         # torn: an edge of the head whose two ends part by over shapeTornOverM in this shape and by over twice what
         # the old head's parted by plus shapeTornOverOldM

@@ -12,7 +12,8 @@ The numbers. The lids' gap at the ball's middle: rays from the front (along -z o
 x, every 0.05 mm of height; the gap is the longest run of rays that meet the eyeball (radius fit.eyeballRadiusM about its
 node's place) before any skin (_PART 0) of the head; its top and bottom are heights from the ball's middle. Read on the
 film file at rest and with the tick's shapes summed as the page sums them (a ball's own turn does not enter this reading). The lower lid's
-share: the rise of the gap's bottom over the gap's closing. Skin inside the ball: skin points nearer the ball's middle
+share: the rise of the gap's bottom over the gap's closing. The iris's width: the x extent of the left eyeball's iris
+draw (film tier; the rough tier's ball is one draw). Skin inside the ball: skin points nearer the ball's middle
 than its radius.
 """
 import datetime, hashlib, json, os, re, struct, subprocess, sys
@@ -68,8 +69,9 @@ def head(path):
         return arr
     node = [n for n in j["nodes"] if n.get("name") == "head"][0]; m = j["meshes"][node["mesh"]]; names = m["extras"]["targetNames"]; p = m["primitives"][0]
     balls = {n["name"][-1]: np.array(n["translation"]) for n in j["nodes"] if n.get("name", "").startswith("eyeball_")}
+    iris = [float(np.ptp(acc(q["attributes"]["POSITION"])[:, 0])) for n in j["nodes"] if n.get("name") == "eyeball_L" for q in j["meshes"][n["mesh"]]["primitives"] if "iris" in j["materials"][q["material"]]["name"]]
     return {"P": acc(p["attributes"]["POSITION"]).astype(np.float64), "tri": acc(p["indices"]).reshape(-1, 3).astype(np.int64), "part": acc(p["attributes"]["_PART"]).reshape(-1),
-            "tg": {nm: acc(t["POSITION"]).astype(np.float64) for nm, t in zip(names, p["targets"])}, "balls": balls}
+            "tg": {nm: acc(t["POSITION"]).astype(np.float64) for nm, t in zip(names, p["targets"])}, "balls": balls, "irisM": iris[0] if iris else None}
 
 
 def opening(P, tri, part, c):
@@ -102,6 +104,7 @@ def lids(path):
         g0 = o0[0] - o0[1]; g1 = (o1[0] - o1[1]) if o1 else 0.0
         inside = R - np.linalg.norm(Pf[H["part"] == 0] - c, axis=1)
         out["left" if s == "L" else "right"] = {"gapAtRestMm": round(g0 * 1e3, 2), "gapAtTheTickMm": round(g1 * 1e3, 2), "gapAtTheTickOverGapAtRest": round(g1 / g0, 3),
+                                              "irisWidthMm": round(H["irisM"] * 1e3, 2) if H["irisM"] else None, "gapAtRestOverTheIrisWidth": round(g0 / H["irisM"], 3) if H["irisM"] else None, "gapAtTheTickOverTheIrisWidth": round(g1 / H["irisM"], 3) if H["irisM"] else None,
                                               "topAndBottomAtRestMm": [round(o0[0] * 1e3, 2), round(o0[1] * 1e3, 2)], "topAndBottomAtTheTickMm": [round(o1[0] * 1e3, 2), round(o1[1] * 1e3, 2)] if o1 else None,
                                               "lowerLidsShareOfTheClosing": round((o1[1] - o0[1]) / (g0 - g1), 3) if o1 else None,
                                               "skinPointsInsideTheBallAtTheTick": int((inside > 0).sum()), "deepestMm": round(float(max(inside.max(), 0)) * 1e3, 2)}

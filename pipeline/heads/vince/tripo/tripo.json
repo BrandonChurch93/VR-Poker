@@ -272,9 +272,11 @@
   "eyeFrontWithinM": 0.006,
   "lidClearM": 0.0004,
   "lidRise": {
-   "note": "eyeSquint and cheekSquint turn the lower lid up round its eyeball's middle by this much where eyeSquint's own rise is largest (lead's B1069 (3): at the laugh the lids' gap at the ball's middle no more than a quarter of the gap at rest, a third of the closing or more from the lower lid)",
-   "eyeSquintM": 0.0052,
-   "cheekSquintM": 0.0065,
+   "note": "eyeSquint and cheekSquint turn the lower lid up round its eyeball's middle by this much where eyeSquint's own rise is largest (lead's B1069 (3) with the bar of B1097 (1): at the laugh's peak the gap at the ball's middle 0.33 to 0.45 of the iris's width, 0.55 to 0.70 of the closing from the lower lid); the field is evened 'evenings' times over the net; in both shapes the upper lid is held where it is, whole where the blink carries a point down by upperLidHeldOverM or more",
+   "eyeSquintM": 0.0019,
+   "cheekSquintM": 0.0024,
+   "evenings": 8,
+   "upperLidHeldOverM": 0.004,
    "underDeg": [
     -30,
     -55
