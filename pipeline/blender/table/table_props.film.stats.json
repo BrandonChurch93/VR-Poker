@@ -1,11 +1,11 @@
 {
   "file": "/home/user/workspace/VR-Poker/public/models/table/table_props.film.glb",
-  "sizeBytes": 5804976,
-  "sizeMb": 5.536,
+  "sizeBytes": 5803416,
+  "sizeMb": 5.535,
   "propMeshCount": 20,
-  "uniqueTriangles": 18028,
+  "uniqueTriangles": 18000,
   "liveInstancedDrawsF33": 19,
-  "liveInstancedTrisF33": 34864,
+  "liveInstancedTrisF33": 34836,
   "parts": [
     {
       "name": "table.thing.cards",
@@ -227,11 +227,11 @@
       "name": "table.thing.ashtray",
       "kind": "ashtray",
       "partId": "table.thing.ashtray",
-      "triangles": 1424,
-      "vertices": 722,
+      "triangles": 1396,
+      "vertices": 721,
       "drawCalls": 2,
       "liveCountF33": 1,
-      "liveInstancedTris": 1424,
+      "liveInstancedTris": 1396,
       "boundsYUp": {
         "min": [
           -0.069,

@@ -768,7 +768,11 @@ def build_ashtray(detail: str, mat_glass: bpy.types.Material, mat_ash: bpy.types
     ]
     def ash_mound_fn(rad: float, y: float, ang: float) -> float:
         return rad * (1.0 + 0.05 * math.sin(ang * 3.0 + 0.6) + 0.03 * math.cos(ang * 5.0 - 0.4))
-    add_lathe(bm, uv_layer, ash_prof, ash_seg, cap_bottom=True, cap_top=True, cap_v_bot=0.10, cap_v_top=0.52, radial_fn=ash_mound_fn)
+    # No cap under the mound: it lies on the glass floor and is seen from no side. With the cap, the lowest
+    # ring's points were shared with it and their smooth normals turned down, so the mound's skirt drew near
+    # black (MEASURED Dec 5, 2026, film, lamp on: levels 24 to 58 at the near edge against 85 to 130 round it;
+    # the same with nothing of the ashtray casting; gone with the mound hidden). The joiner's B556 (3).
+    add_lathe(bm, uv_layer, ash_prof, ash_seg, cap_bottom=False, cap_top=True, cap_v_top=0.52, radial_fn=ash_mound_fn)
 
     # 3 realistic cylindrical cigarette butts resting in the ash mound (tan cork filters, white paper, dark charred tips)
     butt_seg = 10 if detail == "rough" else 14
