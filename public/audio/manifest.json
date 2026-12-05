@@ -7991,6 +7991,54 @@
     ]
    }
   },
+  "A11.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A11.07",
+     "seconds": 1.69,
+     "loop": null,
+     "lufs": -20.7,
+     "peakDb": -3.9,
+     "index": 0,
+     "id": "A11.07",
+     "take": 1,
+     "source": "audio/voice/cuts/A11.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.57
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.08,
+      "end": 0.16
+     },
+     {
+      "w": "was",
+      "start": 0.24,
+      "end": 0.48
+     },
+     {
+      "w": "testing",
+      "start": 0.56,
+      "end": 1.12
+     },
+     {
+      "w": "you.",
+      "start": 1.2,
+      "end": 1.44
+     }
+    ]
+   }
+  },
   "A11.11": {
    "kind": "line",
    "pieces": [
@@ -44773,6 +44821,89 @@
       },
       "lufs": -22.3,
       "timing": "public/audio/mp3/voice/A10.41.json"
+     }
+    }
+   },
+   {
+    "id": "A11.07",
+    "piece": "A11.07",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A11.07.wav",
+    "gainDb": 0,
+    "seconds": 1.69,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.57
+     },
+     "firstWordAfterSound": 0.05,
+     "words": [
+      {
+       "w": "I",
+       "start": 0.08,
+       "end": 0.16
+      },
+      {
+       "w": "was",
+       "start": 0.24,
+       "end": 0.48
+      },
+      {
+       "w": "testing",
+       "start": 0.56,
+       "end": 1.12
+      },
+      {
+       "w": "you.",
+       "start": 1.2,
+       "end": 1.44
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A11.07.ogg",
+      "bytes": 15137,
+      "sha256": "ca4e901fc792e56f",
+      "seconds": 1.69,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 81120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.690 s on disk against 1.690 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.7,
+      "timing": "public/audio/opus/voice/A11.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A11.07.mp3",
+      "bytes": 14036,
+      "sha256": "3f5f37d576e5dcbe",
+      "seconds": 1.69,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 81120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.690 s on disk against 1.690 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.2 dB against -3.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.4,
+      "timing": "public/audio/mp3/voice/A11.07.json"
      }
     }
    },
