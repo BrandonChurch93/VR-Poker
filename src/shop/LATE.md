@@ -226,7 +226,22 @@ all 98 is `pipeline/look/bench/shop_pass37/late.md`. Beside `f4a8ab12` (`shop_pa
 - 3 start 90 ticks (1.50 s) later, 2.00 s to 3.50 s: `hands.drink.sal`, `hands.drink.vince`,
   `hands.peanut.vince`. In each, G1.01 (Sal's line on the card, level 2) is being said until tick 470; before, the
   answer started on tick 470; now Sal's call A1.01 (level 1) starts on tick 470 and is said to tick 542, and the
-  answer starts at tick 560. Why the call is now in front on that tick: UNKNOWN to this builder, not traced.
+  answer starts at tick 560. The cause, traced tick by tick on both commits (MEASURED, B421, point 2):
+
+  | event | line | tick of the event | tick the talk sets the moment off | first sound, `f4a8ab12` | first sound, `7511cb53` |
+  |---|---|---|---|---|---|
+  | `hands.drink.sal` | H1.10 (H1.m10) | 350 | 350 before, 351 after | 470 | 560 |
+  | `hands.drink.vince` | H1.11 (H1.m11) | 350 | 350 before, 351 after | 470 | 560 |
+  | `hands.peanut.vince` | C6.07 (C6.m03) | 350 | 350 before, 351 after | 470 | 560 |
+
+  Each of the three first lines lands "long pause": it is due 2.0 s (120 ticks) after the tick the talk sets its
+  moment off (`src/talk/engine.ts`, `p.raised + item.gap`). Set off on tick 350 it was due on tick 470, the very
+  tick G1.01 ends, and started there. Set off on tick 351 it is due on tick 471; on tick 470 the floor is free
+  and Sal is saying nothing, so the game lets Sal start the hand (`hand_started`, `ante_called`), his call A1.01
+  (level 1) takes the floor from tick 470 to 542, and the answer, of another cause, starts
+  `talk.betweenCausesSeconds` (1.5 s, 90 ticks) after the call's start: tick 560. Before, the hand started at
+  tick 902, after the answer and the words on the glass. It is the one tick, not the giver's place among the
+  systems of its slot: `5c8bb3ab` had the same tick.
 - No answer's first line changed, and no answer starts earlier.
 
 ## A first line that lands "cuts in", outside the shop's moments (B369, point 5): MEASURED, nothing changed
