@@ -25,10 +25,19 @@ const LONG = 600_000;
 // on all three seeds (ea2edb93d2ecbb64 / d1abd424e7e25f96 / e90043609c05ff53); the chain of world.talk alone is
 // not (9b388a2f093dd50a / 34d9fd8844c18993 / 797b796a9e5fb894 after). So the game did not move and the talk
 // did, with the join's own changes of src/talk (the faces' bd7f06a7 in it), none of them this branch's.
+// RE-READ on the merge of agent/rough-bodies 339afd62 with the join's pushed tip ad6669fb (Dec 5, 2026, 12:15 PM
+// MT; the lead's B965 (2)): the chains were 3908ea50de4f0f16 / 55e2397091923303 / 7d9f3c93f6967826 (seeds 2 /
+// 1987 / 3) and are the three below; the last ticks are the same. MEASURED apart on both trees: the chain of
+// world.game alone is the same (the three above); of world.talk the keys `coming` and `memory` chain the same,
+// `started`, `speaking` and `said` do not. The mover is the faces' cb7d7f69 (src/talk/system.ts): in a
+// silent-length Node night the wordless-row gate reads public/audio/manifest.json, so shipped laugh-cue rows
+// are kept where they were skipped (the faces' owner's word, 12:32 PM MT: on seed 2 three rows more, 1,866 to
+// 1,869, at ticks 4,066 F1.31 Donnie, 9,244 D1.r03 Sal, 55,576 D2.r04 Vince; nothing else). These three read so
+// only on a tree that holds cb7d7f69: on agent/rough-bodies alone, which does not, this test reads the old three.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
-  2: { chain: "3908ea50de4f0f16", lastTick: 67059 },
-  1987: { chain: "55e2397091923303", lastTick: 113921 },
-  3: { chain: "7d9f3c93f6967826", lastTick: 96524 },
+  2: { chain: "ef3ac5353cd495b4", lastTick: 67059 },
+  1987: { chain: "717e881280732330", lastTick: 113921 },
+  3: { chain: "f94a8bc23542f4bf", lastTick: 96524 },
 };
 const ON = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
 // The key false is named too, so that the nights of "today" stay today's when the join turns the key in the config.
