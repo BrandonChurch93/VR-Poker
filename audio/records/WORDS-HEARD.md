@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 125 cut files heard; 115 pass (9 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 9 not failed and named to listen to first.
+Counts: 126 cut files heard; 115 pass (9 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 10 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -17,7 +17,7 @@ None.
 
 None.
 
-## Not failed, to listen to first, with what was heard (9)
+## Not failed, to listen to first, with what was heard (10)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ None.
 | `A13.01` | rest.A13.m02 | Who dealt this? | WHO DELT THIS?! | WHO DELT THIS?! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A4.07` | rest.A4.m03 | Sal, it's you. | So, it's you. | So, it's you. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A1.01` | rest9 | Ante up. | Add the up! | Addy up! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
+| `A6.18` | rest9 | Bet. | That. That. | Bet. Bet. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `D2.02` | weather | Oh, here we go. | Ah, here we go. | Ah, here we go. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D2.04` | weather | A signal for what? | The signal for what? | The signal for what? | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D2.10` | weather | Allergies! | Oooooooh, heh, allergies! | Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww | the two hearings differ from the row and from each other: not a failed take, no remake unattended |

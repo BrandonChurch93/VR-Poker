@@ -5021,6 +5021,39 @@
     ]
    }
   },
+  "A6.18": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.18",
+     "seconds": 1.77,
+     "loop": null,
+     "lufs": -20.5,
+     "peakDb": -1.1,
+     "index": 0,
+     "id": "A6.18",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/A6.18.wav"
+    }
+   ],
+   "timing": {
+    "passed": false,
+    "state": "not timed: the tool could not place the words",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.65
+    },
+    "firstWordAfterSound": 1.12,
+    "words": [
+     {
+      "w": "Bet.",
+      "start": 1.15,
+      "end": 1.55
+     }
+    ]
+   }
+  },
   "A6.22": {
    "kind": "line",
    "pieces": [
@@ -10219,6 +10252,18 @@
    "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
    "why": [
     "a voice row held by its peak (Decision B50): the file that ships measures -21.2 LUFS with its loudest sample at -1 dB. To reach mix.voiceLufs (-19) it would be turned up 2.2 dB; mix.truePeakMaxDb (-1) lets it be turned up 0 dB. It plays 2.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A6.18",
+   "id": "A6.18",
+   "piece": "A6.18",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Bet.\"; small.en heard \"That. That.\"; medium.en heard \"Bet. Bet.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+    "a voice row held by its peak (Decision B50): the file that ships measures -20.5 LUFS with its loudest sample at -1.1 dB. To reach mix.voiceLufs (-19) it would be turned up 1.5 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.1 dB. It plays 1.4 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool's \"Bet.\" (0.121 to 1.247 s) holds a measured silence of 0.55 s, longer than the tolerance: one word is not said across a silence. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+    "the first word starts late after the file's first sound (Decision B48): \"Bet.\" starts at 1.15 s, the file sounds from 0.03 s, 1.12 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -34842,6 +34887,80 @@
       "timing": "public/audio/mp3/voice/A6.11.json"
      }
     }
+   },
+   {
+    "id": "A6.18",
+    "piece": "A6.18",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/A6.18.wav",
+    "gainDb": -0.4,
+    "seconds": 1.77,
+    "timing": {
+     "passed": false,
+     "state": "not timed: the tool could not place the words",
+     "by": "the service's letter times as they came",
+     "why": "the tool's \"Bet.\" (0.121 to 1.247 s) holds a measured silence of 0.55 s, longer than the tolerance: one word is not said across a silence",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.65
+     },
+     "firstWordAfterSound": 1.12,
+     "words": [
+      {
+       "w": "Bet.",
+       "start": 1.15,
+       "end": 1.55
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.18.ogg",
+      "bytes": 14127,
+      "sha256": "46e8f80f882d4dfe",
+      "seconds": 1.77,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 84960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.770 s on disk against 1.770 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -20.5,
+      "timing": "public/audio/opus/voice/A6.18.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.18.mp3",
+      "bytes": 14612,
+      "sha256": "579ed0f360333e3b",
+      "seconds": 1.77,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 84960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.770 s on disk against 1.770 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.9,
+      "timing": "public/audio/mp3/voice/A6.18.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Bet.\"; small.en heard \"That. That.\"; medium.en heard \"Bet. Bet.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+     "a voice row held by its peak (Decision B50): the file that ships measures -20.5 LUFS with its loudest sample at -1.1 dB. To reach mix.voiceLufs (-19) it would be turned up 1.5 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.1 dB. It plays 1.4 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool's \"Bet.\" (0.121 to 1.247 s) holds a measured silence of 0.55 s, longer than the tolerance: one word is not said across a silence. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+     "the first word starts late after the file's first sound (Decision B48): \"Bet.\" starts at 1.15 s, the file sounds from 0.03 s, 1.12 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A6.22",

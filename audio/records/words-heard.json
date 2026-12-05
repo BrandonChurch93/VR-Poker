@@ -18294,6 +18294,86 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 1:40 AM MT",
    "file": "out/work/sound/rest-cuts/A6.05.take1/A6.05.wav"
+  },
+  "30e22ab0b664e6f83fdc958480ef4dd6fae7de4158045218e1670e69f28b1285:small.en": {
+   "text": "That. That.",
+   "words": [
+    {
+     "w": "That.",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.325
+    },
+    {
+     "w": "That.",
+     "start": 1.24,
+     "end": 1.58,
+     "p": 0.927
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:41 AM MT",
+   "file": "audio/voice/source/A6.18.take1.wav"
+  },
+  "30e22ab0b664e6f83fdc958480ef4dd6fae7de4158045218e1670e69f28b1285:medium.en": {
+   "text": "Bet. Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.514
+    },
+    {
+     "w": "Bet.",
+     "start": 1.28,
+     "end": 1.6,
+     "p": 0.94
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:41 AM MT",
+   "file": "audio/voice/source/A6.18.take1.wav"
+  },
+  "845ab9d77b1048d58210f9b1c5486b4fd2656652d2a9d8d9888b845b12f74c34:small.en": {
+   "text": "That. That.",
+   "words": [
+    {
+     "w": "That.",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.39
+    },
+    {
+     "w": "That.",
+     "start": 1.1,
+     "end": 1.44,
+     "p": 0.934
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:42 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.18.take1/A6.18.wav"
+  },
+  "845ab9d77b1048d58210f9b1c5486b4fd2656652d2a9d8d9888b845b12f74c34:medium.en": {
+   "text": "Bet. Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.507
+    },
+    {
+     "w": "Bet.",
+     "start": 1.18,
+     "end": 1.48,
+     "p": 0.966
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:42 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.18.take1/A6.18.wav"
   }
  },
  "rows": {
@@ -24403,6 +24483,68 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:38 AM MT"
+  },
+  "A6.18": {
+   "id": "A6.18",
+   "piece": "rest9",
+   "take": "A6.18.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Bet.",
+   "cut": {
+    "file": "audio/voice/source/A6.18.take1.wav",
+    "start": 0.13,
+    "end": 1.9
+   },
+   "sha256": "845ab9d77b1048d5",
+   "first": {
+    "model": "small.en",
+    "heard": "That. That.",
+    "pass": false,
+    "want": [
+     "bet"
+    ],
+    "got": [
+     "that",
+     "that"
+    ],
+    "missing": [
+     "bet"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "that",
+     "that"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Bet. Bet.",
+    "pass": false,
+    "want": [
+     "bet"
+    ],
+    "got": [
+     "bet",
+     "bet"
+    ],
+    "missing": [],
+    "twice": [
+     "bet"
+    ],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 1:42 AM MT"
   }
  }
 }
