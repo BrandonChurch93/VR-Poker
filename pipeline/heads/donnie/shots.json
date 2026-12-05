@@ -334,6 +334,34 @@
     "noseSneerRight": 0.12
    },
    "note": "the page's laugh for Donnie at its peak: hold plus pulse of LAUGH_MIX_BY_MAN.Donnie in src/faces/live.ts as it stands at bd7f06a7 on agent/faces-laugh (read there on Dec 5, 2026, 13:20 UTC; not yet on main; the faces' owner's mail of 5:36 AM MT had eyeSquint 0.645 and no eyeBlink). Not a preset of this head: the page's own recipe, copied here so a proof can be taken at it."
+  },
+  "proposed_page_laugh": {
+   "turnDeg": 0,
+   "frameMm": [
+    300,
+    340
+   ],
+   "centreMm": [
+    0,
+    -45
+   ],
+   "shapes": {
+    "jawOpen": 0.34,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthSmileLeft": 0.72,
+    "mouthSmileRight": 0.72,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.14,
+    "mouthUpperUpRight": 0.14,
+    "browInnerUp": 0.12,
+    "browOuterUpLeft": 0.16,
+    "browOuterUpRight": 0.16,
+    "noseSneerLeft": 0.12,
+    "noseSneerRight": 0.12
+   },
+   "note": "the weights proposed to the faces' owner for the page's laugh on this head (B721 (4)): the page's list of bd7f06a7 with eyeBlink 0, eyeSquint 0 and cheekSquint 0.75, the rest as the page has it. Not a preset of this head and not the page's list: a proof of the proposal."
   }
  },
  "mirrorLamp": {

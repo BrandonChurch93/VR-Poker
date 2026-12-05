@@ -1007,10 +1007,10 @@ def build_core(T):
             xo = xs[jb] if sg_ > 0 else xs[ja]
             over = kc["outerOverCloseMm"] * np.clip(sg_ * (xs - xo) / kc["overFromMm"] + 1.0, 0.0, 1.0)
 
-        def turn(idx, target, edge_rest, fade, sign, d=d, ends=ends):
+        def turn(idx, target, edge_rest, fade, sign, d=d, ends=ends, edge_of=None):
             """the lid's points turned about the eye's centre so its edge ends on `target`; less the further from its edge"""
             Q = P + d
-            edge_now = by_column(idx, Q, sign > 0, R_EYE + 6.0)
+            edge_now = edge_of(Q) if edge_of else by_column(idx, Q, sign > 0, R_EYE + 6.0)
             dz = col(np.nan_to_num(target - edge_now) * ends, P[idx, 0])
             w = 1 - smooth01(sign * (P[idx, 2] - col(edge_rest, P[idx, 0])) / fade)
             Qi = Q[idx]
@@ -1107,10 +1107,43 @@ def build_core(T):
 
         played_up = sum(v_ * D["lidForms"]["shapes"].get(b_, {}).get("upperDownShare", 0.0) for b_, v_ in zc_.get("playedAt", {}).items()) or 1.0
 
+        # THE LOWER LID'S EDGE BESIDE THE OUTER CORNER. A column's edge is its highest lower-lid point. In the last
+        # 4 mm before the outer corner the edge turns up steeply (-8.2 mm at 61 mm to -4.3 at 65) under the corner's
+        # own top (-3.1 at 64.4), so those columns read the corner's top as the edge: no rise was asked there, the
+        # edge's own points were moved as skin lying 1 to 4 mm under an edge, and in the open laugh they rose 2.7,
+        # 1.7, 0.9, 0.4 mm beside a neighbour that rose 4.3: a pocket of white with a step at the outer corner.
+        # For the shapes of lidForms the edge there is read point by point: in each column from outerEdgeFromMm
+        # inside the outer corner outward, the highest point that lies on the ball, within outerEdgeColumnHalfMm of
+        # the column and at least outerEdgeUnderTheLineMm under the line between the corners.
+        oe = D["lidForms"].get("outerEdge") if kc else None
+        pick_ = {}
+        if oe:
+            xo_ = xs[jb] if sg_ > 0 else xs[ja]
+            xi_ = xs[ja] if sg_ > 0 else xs[jb]                 # and the same at the inner corner (innerFromMmInside), where the edge at 29 mm rose 0.2 mm beside 3.2 at 31
+            onb_ = lo[np.linalg.norm(P[lo] - c, axis=1) - R_EYE < oe["onTheBallWithinMm"]]
+            for j in range(len(xs)):
+                if sg_ * (xs[j] - xo_) > -oe["fromMmInside"] or -sg_ * (xs[j] - xi_) > -oe.get("innerFromMmInside", -1e9):
+                    u = onb_[(np.abs(P[onb_, 0] - xs[j]) < oe["columnHalfMm"]) & (P[onb_, 2] < chord[j] - oe["underTheLineMm"])]
+                    if len(u):
+                        pick_[j] = int(u[np.argmax(P[u, 2])])
+        zl_c = zl_rest.copy()
+        for j, i in pick_.items():
+            zl_c[j] = P[i, 2]
+        lo_c = lo[P[lo, 2] <= col(zl_c, P[lo, 0]) + oe["topIsLeftOverMm"]] if oe else lo      # the corner's own top is not the lower lid's
+
+        def edge_c(Q):
+            e = by_column(lo, Q, False, R_EYE + 6.0)
+            for j, i in pick_.items():
+                e[j] = Q[i, 2]
+            return e
+        if oe:
+            lid_rec[nm + " lower edge beside the outer corner"] = dict(columns=len(pick_), edgeAtRestMm=[[round(float(xs[j]), 1), round(float(zl_c[j]), 2), round(float(zl_rest[j]), 2)] for j in sorted(pick_)],
+                                                                         note="[x, the edge read point by point, the edge read as the column's highest point]")
+
         def lower_rise(lf):
             r_ = lf.get("lowerUpShare", 0.0) * (opening.max() if lf.get("even") else opening)
             if lf.get("notPastTheCornersLine") and kc and played_ > 0:
-                r_ = np.minimum(r_, lf["lowerUpShare"] * np.maximum(chord - zl_rest, 0.0) / played_)
+                r_ = np.minimum(r_, lf["lowerUpShare"] * np.maximum(chord - zl_c, 0.0) / played_)
             return r_
         # THE SKIN UNDER THE LID IS PRESSED EVENLY. The template's cheekSquint lifts the cheek 14 to 15 mm at 25 to 30 mm
         # under the eye and the lid's edge 7; the lid's edge is then set where lowerUpShare puts it (0.7 to 3 mm up)
@@ -1123,7 +1156,7 @@ def build_core(T):
         # the lid edge's own rise and the rise the template gives the skin at that depth in its column: rows keep
         # their order and their spacing shrinks evenly. Over the next evenFadeMm the rule gives way to the
         # template's move; within 3 mm of the edge the lid's own turn round the ball stands; nothing beyond the corners.
-        dep_ = col(zl_rest, P[skin_i, 0]) - P[skin_i, 2]
+        dep_ = col(zl_c, P[skin_i, 0]) - P[skin_i, 2]
         under_lid[side] = np.where(P[skin_i, 0] * sg_ > 0, dep_, 1e3)
 
         def even_under(dd, rise_edge, lf):
@@ -1133,7 +1166,7 @@ def build_core(T):
             # further out, and the bag's outer end stood as a sharp fold with a point under it
             Do = lf.get("pastTheOuterCornerMm", 0.0)
             wide = skin_i[(P[skin_i, 0] > x0 - 3.0 - (Do + 2.0 if sg_ < 0 else 0.0)) & (P[skin_i, 0] < x1 + 3.0 + (Do + 2.0 if sg_ > 0 else 0.0)) & (dep_ > 0) & (dep_ < Da + Db) & (P[skin_i, 1] < c[1])]
-            dw = col(zl_rest, P[wide, 0]) - P[wide, 2]
+            dw = col(zl_c, P[wide, 0]) - P[wide, 2]
             ra = np.full(len(xs), np.nan)
             for j, x in enumerate(xs):
                 u = wide[(np.abs(P[wide, 0] - x) < 3.0) & (np.abs(dw - Da) < 4.0)]
@@ -1176,13 +1209,13 @@ def build_core(T):
         # edge's 0.7 and stood over its own edge, seen from the front as a strip that faces away (film, open laugh:
         # 249 / 237 lines of sight 0.1 mm apart, the same triangles at every share tried). Each point of the inside
         # is turned about the eye's middle by the angle its column's edge has turned, at its own distance.
-        rim_ = lo[np.linalg.norm(P[lo] - c, axis=1) - R_EYE < ld.get("seam", {}).get("liningWithinMm", 1.0)]
+        rim_ = lo_c[np.linalg.norm(P[lo_c] - c, axis=1) - R_EYE < ld.get("seam", {}).get("liningWithinMm", 1.0)]
 
         def inside_with_edge(dd):
             Q = P + dd
             rho_e = np.sqrt(np.maximum((R_EYE + ld["insideGoesWithItsEdge"]["edgeOffBallMm"]) ** 2 - (xs - c[0]) ** 2, 1.0))
-            e1 = by_column(lo, Q, False, R_EYE + 6.0)
-            ang = np.arcsin(np.clip((e1 - c[2]) / rho_e, -1, 1)) - np.arcsin(np.clip((zl_rest - c[2]) / rho_e, -1, 1))
+            e1 = edge_c(Q)
+            ang = np.arcsin(np.clip((e1 - c[2]) / rho_e, -1, 1)) - np.arcsin(np.clip((zl_c - c[2]) / rho_e, -1, 1))
             ang = np.where(np.isnan(ang), 0.0, ang)
             for _ in range(2):
                 ang = np.convolve(np.pad(ang, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
@@ -1202,7 +1235,7 @@ def build_core(T):
                 # even: the same rise in every column (the share of the opening at its tallest), so the lid's line keeps its form
                 rise = lower_rise(lf)
                 # (never under where it lies at rest: beside the corners, where the lids lie together, the 0.5 mm kept under the upper lid had drawn it down and opened a slit)
-                tgt_ = np.maximum(np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest) if kc else np.minimum(zl_rest + rise, zu_rest - 0.5)
+                tgt_ = np.maximum(np.minimum(zl_c + rise, zu_rest - 0.5), zl_c) if kc else np.minimum(zl_rest + rise, zu_rest - 0.5)
                 # The rise was scaled down over the last 4 mm before each corner. The opening's outer end is steep (the
                 # edge at rest lies 7.5 mm under the eye line 2 mm inside the corner and 3.1 at it), so the edge there
                 # rose 1.7 mm beside neighbours that rose 4.1 and 0.3 and stood as a dip with a step on either side
@@ -1210,9 +1243,16 @@ def build_core(T):
                 # is already held to the line between the corners that line takes it to nothing at each corner, and
                 # the scaling is kept to the last cornerTaperMm.
                 e_ = np.clip(np.minimum(xs - x0, x1 - xs) / lf["cornerTaperMm"], 0.0, 1.0) if lf.get("cornerTaperMm") and lf.get("notPastTheCornersLine") and kc else ends
-                got["lowerLidRisesUpToMm"] = round(turn(lo, tgt_, zl_rest, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd, ends=e_)[0], 2)
+                got["lowerLidRisesUpToMm"] = round(turn(lo_c, tgt_, zl_c, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd, ends=e_, edge_of=edge_c if oe else None)[0], 2)
+                if oe and len(lo_c) < len(lo):
+                    # the corner's own top, left out of the turn, rises no further than the line between the corners
+                    # allows it (it kept the template's rise, 1.3 mm in the open laugh, and stood over the upper lid's end)
+                    top_ = np.setdiff1d(lo, lo_c)
+                    cap_ = lf["lowerUpShare"] * np.maximum(col(chord, P[top_, 0]) - P[top_, 2], 0.0) / max(played_, 1e-6) if lf.get("notPastTheCornersLine") and played_ > 0 else np.full(len(top_), np.inf)
+                    dd[top_, 2] = np.minimum(dd[top_, 2], cap_)
+                    got["cornersTopHeldPoints"] = int(len(top_))
                 if lf.get("evenUnderTheLidToMm"):
-                    got["skinUnderTheLidPressedEvenly"] = even_under(dd, tgt_ - zl_rest, lf)
+                    got["skinUnderTheLidPressedEvenly"] = even_under(dd, tgt_ - zl_c, lf)
                 if ld.get("insideGoesWithItsEdge"):
                     got["insideTurnedWithTheEdge"] = inside_with_edge(dd)
             if "upperDownShare" in lf:                                    # 0 holds the upper lid's edge where it is at rest
