@@ -51495,6 +51495,190 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:00 AM MT",
    "file": "out/work/sound/rest-cuts/D2.r02.take1/D2.r02.wav"
+  },
+  "ac4f5c9af7dbe4019709d36e8acf604adc754920b1b4db43f7fac1e1f7fcfc34:small.en": {
+   "text": "Ha ha ha ha ha ha ha!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0.28,
+     "end": 0.52,
+     "p": 0.032
+    },
+    {
+     "w": "ha",
+     "start": 0.52,
+     "end": 0.6,
+     "p": 0.757
+    },
+    {
+     "w": "ha",
+     "start": 0.6,
+     "end": 1.58,
+     "p": 0.914
+    },
+    {
+     "w": "ha",
+     "start": 1.58,
+     "end": 1.82,
+     "p": 0.904
+    },
+    {
+     "w": "ha",
+     "start": 1.82,
+     "end": 1.98,
+     "p": 0.817
+    },
+    {
+     "w": "ha",
+     "start": 1.98,
+     "end": 2.04,
+     "p": 0.672
+    },
+    {
+     "w": "ha!",
+     "start": 2.04,
+     "end": 2.1,
+     "p": 0.562
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:00 AM MT",
+   "file": "audio/voice/source/C10.r01.take1.wav"
+  },
+  "fcbde3318bd5bfb9767b6cfd4375ebaeff282775161e1d19a556f1cebe612112:small.en": {
+   "text": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA",
+   "words": [
+    {
+     "w": "HA",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.063
+    },
+    {
+     "w": "HA",
+     "start": 0.52,
+     "end": 1.22,
+     "p": 0.159
+    },
+    {
+     "w": "HA",
+     "start": 1.22,
+     "end": 1.6,
+     "p": 0.969
+    },
+    {
+     "w": "HA",
+     "start": 1.6,
+     "end": 1.82,
+     "p": 0.946
+    },
+    {
+     "w": "HA",
+     "start": 1.82,
+     "end": 1.94,
+     "p": 0.922
+    },
+    {
+     "w": "HA",
+     "start": 1.94,
+     "end": 2.02,
+     "p": 0.899
+    },
+    {
+     "w": "HA",
+     "start": 2.02,
+     "end": 2.16,
+     "p": 0.853
+    },
+    {
+     "w": "HA",
+     "start": 2.16,
+     "end": 2.16,
+     "p": 0.858
+    },
+    {
+     "w": "HA",
+     "start": 2.16,
+     "end": 2.16,
+     "p": 0.875
+    },
+    {
+     "w": "HA",
+     "start": 2.16,
+     "end": 2.18,
+     "p": 0.899
+    },
+    {
+     "w": "HA",
+     "start": 2.18,
+     "end": 2.18,
+     "p": 0.925
+    },
+    {
+     "w": "HA",
+     "start": 2.18,
+     "end": 2.18,
+     "p": 0.942
+    },
+    {
+     "w": "HA",
+     "start": 2.18,
+     "end": 2.2,
+     "p": 0.952
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.2,
+     "p": 0.96
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.2,
+     "p": 0.963
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.2,
+     "p": 0.966
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.2,
+     "p": 0.972
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.2,
+     "p": 0.972
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.2,
+     "p": 0.971
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.22,
+     "p": 0.972
+    },
+    {
+     "w": "HA",
+     "start": 2.22,
+     "end": 2.22,
+     "p": 0.972
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:00 AM MT",
+   "file": "out/work/sound/rest-cuts/C10.r01.take1/C10.r01.wav"
   }
  },
  "rows": {
@@ -71476,6 +71660,62 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 10:56 AM MT"
+  },
+  "C10.r01": {
+   "id": "C10.r01",
+   "piece": "rest9",
+   "take": "C10.r01.take1",
+   "kind": "cue",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/C10.r01.take1.wav",
+    "start": 0,
+    "end": 2.24
+   },
+   "sha256": "fcbde3318bd5bfb9",
+   "first": {
+    "model": "small.en",
+    "heard": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:00 AM MT"
   }
  }
 }

@@ -14252,6 +14252,33 @@
     ]
    }
   },
+  "C10.r01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C10.r01",
+     "seconds": 2.24,
+     "loop": null,
+     "lufs": -17.9,
+     "peakDb": -1.3,
+     "index": 0,
+     "id": "C10.r01",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/C10.r01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.01,
+     "to": 2.12
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
   "C11.01": {
    "kind": "line",
    "pieces": [
@@ -68385,6 +68412,82 @@
       },
       "lufs": -18.4,
       "timing": "public/audio/mp3/voice/C10.13.json"
+     }
+    }
+   },
+   {
+    "id": "C10.r01",
+    "piece": "C10.r01",
+    "speaker": "Donnie",
+    "kind": "cue",
+    "source": "audio/voice/cuts/levelled/C10.r01.wav",
+    "gainDb": -1.7,
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.2,
+      "mp3": -1.3
+     },
+     "turnedDownDb": 1.2,
+     "after": {
+      "opus": -1.3,
+      "mp3": -2.8
+     },
+     "steps": 2,
+     "held": true
+    },
+    "seconds": 2.24,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.01,
+      "to": 2.12
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C10.r01.ogg",
+      "bytes": 20203,
+      "sha256": "156a71f97c9d9a2e",
+      "seconds": 2.24,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 107520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.240 s on disk against 2.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.9,
+      "timing": "public/audio/opus/voice/C10.r01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C10.r01.mp3",
+      "bytes": 18452,
+      "sha256": "26d53b3ccbb9f220",
+      "seconds": 2.24,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 107520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.240 s on disk against 2.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/mp3/voice/C10.r01.json"
      }
     }
    },
