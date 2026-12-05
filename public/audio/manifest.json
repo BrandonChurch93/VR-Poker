@@ -7502,6 +7502,59 @@
     ]
    }
   },
+  "A8.03": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A8.03",
+     "seconds": 1.19,
+     "loop": null,
+     "lufs": -18,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "A8.03",
+     "take": 1,
+     "source": "audio/voice/cuts/A8.03.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.07
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "Pair",
+      "start": 0.04,
+      "end": 0.202
+     },
+     {
+      "w": "for",
+      "start": 0.303,
+      "end": 0.383
+     },
+     {
+      "w": "the",
+      "start": 0.444,
+      "end": 0.504
+     },
+     {
+      "w": "new",
+      "start": 0.565,
+      "end": 0.666
+     },
+     {
+      "w": "guy.",
+      "start": 0.766,
+      "end": 0.948
+     }
+    ]
+   }
+  },
   "A8.05": {
    "kind": "line",
    "pieces": [
@@ -23566,6 +23619,15 @@
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Bet.\"; small.en heard \"Bet.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
+   ]
+  },
+  {
+   "row": "A8.03",
+   "id": "A8.03",
+   "piece": "A8.03",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Pair for the new guy.\"; small.en heard \"Prepare for the new guy!\"; medium.en heard \"Prepare for the new guy.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake"
    ]
   },
   {
@@ -53611,6 +53673,111 @@
       "timing": "public/audio/mp3/voice/A8.01.json"
      }
     }
+   },
+   {
+    "id": "A8.03",
+    "piece": "A8.03",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A8.03.wav",
+    "gainDb": 0,
+    "seconds": 1.19,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.07
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "new",
+       "by": 0.055,
+       "timing": 0.51,
+       "tool": 0.565
+      },
+      "end": {
+       "w": "guy.",
+       "by": 0.122,
+       "timing": 1.07,
+       "tool": 0.948
+      }
+     },
+     "words": [
+      {
+       "w": "Pair",
+       "start": 0.04,
+       "end": 0.202
+      },
+      {
+       "w": "for",
+       "start": 0.303,
+       "end": 0.383
+      },
+      {
+       "w": "the",
+       "start": 0.444,
+       "end": 0.504
+      },
+      {
+       "w": "new",
+       "start": 0.565,
+       "end": 0.666
+      },
+      {
+       "w": "guy.",
+       "start": 0.766,
+       "end": 0.948
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A8.03.ogg",
+      "bytes": 10596,
+      "sha256": "31d4ac3f113b2998",
+      "seconds": 1.19,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 57120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.190 s on disk against 1.190 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18,
+      "timing": "public/audio/opus/voice/A8.03.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A8.03.mp3",
+      "bytes": 10004,
+      "sha256": "32649673f39d7d94",
+      "seconds": 1.19,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 57120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.190 s on disk against 1.190 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/mp3/voice/A8.03.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Pair for the new guy.\"; small.en heard \"Prepare for the new guy!\"; medium.en heard \"Prepare for the new guy.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake"
+    ]
    },
    {
     "id": "A8.05",

@@ -1,0 +1,309 @@
+{
+ "id": "A8.03",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A8.03",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A8.03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] Pair for the new guy.",
+ "scene": {
+  "file": "audio/voice/source/A8.03.take1.wav",
+  "start": 0.13,
+  "end": 1.32
+ },
+ "seconds": 1.19,
+ "words": {
+  "start": 0.03,
+  "end": 1.31
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "P",
+   "start": 0.04,
+   "end": 0.121
+  },
+  {
+   "c": "a",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": "i",
+   "start": 0.141,
+   "end": 0.182
+  },
+  {
+   "c": "r",
+   "start": 0.182,
+   "end": 0.202
+  },
+  {
+   "c": " ",
+   "start": 0.202,
+   "end": 0.303
+  },
+  {
+   "c": "f",
+   "start": 0.303,
+   "end": 0.323
+  },
+  {
+   "c": "o",
+   "start": 0.323,
+   "end": 0.343
+  },
+  {
+   "c": "r",
+   "start": 0.343,
+   "end": 0.383
+  },
+  {
+   "c": " ",
+   "start": 0.383,
+   "end": 0.444
+  },
+  {
+   "c": "t",
+   "start": 0.444,
+   "end": 0.464
+  },
+  {
+   "c": "h",
+   "start": 0.464,
+   "end": 0.484
+  },
+  {
+   "c": "e",
+   "start": 0.484,
+   "end": 0.504
+  },
+  {
+   "c": " ",
+   "start": 0.504,
+   "end": 0.565
+  },
+  {
+   "c": "n",
+   "start": 0.565,
+   "end": 0.625
+  },
+  {
+   "c": "e",
+   "start": 0.625,
+   "end": 0.645
+  },
+  {
+   "c": "w",
+   "start": 0.645,
+   "end": 0.666
+  },
+  {
+   "c": " ",
+   "start": 0.666,
+   "end": 0.766
+  },
+  {
+   "c": "g",
+   "start": 0.766,
+   "end": 0.887
+  },
+  {
+   "c": "u",
+   "start": 0.887,
+   "end": 0.928
+  },
+  {
+   "c": "y",
+   "start": 0.928,
+   "end": 0.948
+  },
+  {
+   "c": ".",
+   "start": 0.948,
+   "end": 0.948
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "firstTakeShips": {
+  "rule": "kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026",
+  "heard": "A8.03: the row \"Pair for the new guy.\"; small.en heard \"Prepare for the new guy!\"; medium.en heard \"Prepare for the new guy.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake)"
+ },
+ "wordTimes": [
+  {
+   "w": "Pair",
+   "start": 0.04,
+   "end": 0.202
+  },
+  {
+   "w": "for",
+   "start": 0.303,
+   "end": 0.383
+  },
+  {
+   "w": "the",
+   "start": 0.444,
+   "end": 0.504
+  },
+  {
+   "w": "new",
+   "start": 0.565,
+   "end": 0.666
+  },
+  {
+   "w": "guy.",
+   "start": 0.766,
+   "end": 0.948
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6e089812fd9edb57",
+  "sound": {
+   "from": 0.03,
+   "to": 1.07
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "new",
+    "by": 0.055,
+    "timing": 0.51,
+    "tool": 0.565
+   },
+   "end": {
+    "w": "guy.",
+    "by": 0.122,
+    "timing": 1.07,
+    "tool": 0.948
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.022,
+   "end": 0.03
+  },
+  {
+   "c": "P",
+   "start": 0.03,
+   "end": 0.07
+  },
+  {
+   "c": "a",
+   "start": 0.07,
+   "end": 0.11
+  },
+  {
+   "c": "i",
+   "start": 0.11,
+   "end": 0.15
+  },
+  {
+   "c": "r",
+   "start": 0.15,
+   "end": 0.19
+  },
+  {
+   "c": " ",
+   "start": 0.19,
+   "end": 0.27
+  },
+  {
+   "c": "f",
+   "start": 0.27,
+   "end": 0.297
+  },
+  {
+   "c": "o",
+   "start": 0.297,
+   "end": 0.323
+  },
+  {
+   "c": "r",
+   "start": 0.323,
+   "end": 0.35
+  },
+  {
+   "c": " ",
+   "start": 0.35,
+   "end": 0.39
+  },
+  {
+   "c": "t",
+   "start": 0.39,
+   "end": 0.403
+  },
+  {
+   "c": "h",
+   "start": 0.403,
+   "end": 0.417
+  },
+  {
+   "c": "e",
+   "start": 0.417,
+   "end": 0.43
+  },
+  {
+   "c": " ",
+   "start": 0.43,
+   "end": 0.51
+  },
+  {
+   "c": "n",
+   "start": 0.51,
+   "end": 0.563
+  },
+  {
+   "c": "e",
+   "start": 0.563,
+   "end": 0.617
+  },
+  {
+   "c": "w",
+   "start": 0.617,
+   "end": 0.67
+  },
+  {
+   "c": " ",
+   "start": 0.67,
+   "end": 0.75
+  },
+  {
+   "c": "g",
+   "start": 0.75,
+   "end": 0.91
+  },
+  {
+   "c": "u",
+   "start": 0.91,
+   "end": 0.99
+  },
+  {
+   "c": "y",
+   "start": 0.99,
+   "end": 1.07
+  },
+  {
+   "c": ".",
+   "start": 1.07,
+   "end": 1.31
+  }
+ ]
+}

@@ -7,15 +7,17 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 363 cut files heard; 344 pass (17 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
+Counts: 364 cut files heard; 344 pass (17 of them by the second hearing only); 0 a fault by both hearings; 1 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
 None.
 
-## A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7) (0)
+## A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7) (1)
 
-None.
+| Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
+| --- | --- | --- | --- | --- | --- |
+| `A8.03` | rest9 | Pair for the new guy. | Prepare for the new guy! | Prepare for the new guy. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
 ## Not failed, to listen to first, with what was heard (25)
 

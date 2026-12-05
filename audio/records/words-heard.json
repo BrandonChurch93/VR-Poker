@@ -47554,6 +47554,158 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 8:09 AM MT",
    "file": "out/work/sound/rest-cuts/A3.01.take1.remake/A3.01.wav"
+  },
+  "92d8ae142687c29f1c909f8b0f9270af6dcc1cd5cd209ab2b0837504f083a95e:small.en": {
+   "text": "Prepare for the new guy.",
+   "words": [
+    {
+     "w": "Prepare",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.115
+    },
+    {
+     "w": "for",
+     "start": 0.4,
+     "end": 0.58,
+     "p": 0.994
+    },
+    {
+     "w": "the",
+     "start": 0.58,
+     "end": 0.7,
+     "p": 0.986
+    },
+    {
+     "w": "new",
+     "start": 0.7,
+     "end": 0.88,
+     "p": 0.984
+    },
+    {
+     "w": "guy.",
+     "start": 0.88,
+     "end": 1.14,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:10 AM MT",
+   "file": "audio/voice/source/A8.03.take1.remake.wav"
+  },
+  "92d8ae142687c29f1c909f8b0f9270af6dcc1cd5cd209ab2b0837504f083a95e:medium.en": {
+   "text": "Prepare for the new guy.",
+   "words": [
+    {
+     "w": "Prepare",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.721
+    },
+    {
+     "w": "for",
+     "start": 0.4,
+     "end": 0.62,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 0.62,
+     "end": 0.74,
+     "p": 0.995
+    },
+    {
+     "w": "new",
+     "start": 0.74,
+     "end": 0.9,
+     "p": 0.971
+    },
+    {
+     "w": "guy.",
+     "start": 0.9,
+     "end": 1.16,
+     "p": 0.997
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:10 AM MT",
+   "file": "audio/voice/source/A8.03.take1.remake.wav"
+  },
+  "2cf46b78aa4a171b7c30fad08acbb7d0c7d1ce7254842441aafc0de0e6bdcd5c:small.en": {
+   "text": "Prepare for the new guy.",
+   "words": [
+    {
+     "w": "Prepare",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.195
+    },
+    {
+     "w": "for",
+     "start": 0.22,
+     "end": 0.4,
+     "p": 0.993
+    },
+    {
+     "w": "the",
+     "start": 0.4,
+     "end": 0.52,
+     "p": 0.986
+    },
+    {
+     "w": "new",
+     "start": 0.52,
+     "end": 0.7,
+     "p": 0.985
+    },
+    {
+     "w": "guy.",
+     "start": 0.7,
+     "end": 0.96,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:10 AM MT",
+   "file": "out/work/sound/rest-cuts/A8.03.take1.remake/A8.03.wav"
+  },
+  "2cf46b78aa4a171b7c30fad08acbb7d0c7d1ce7254842441aafc0de0e6bdcd5c:medium.en": {
+   "text": "Prepare for the new guy.",
+   "words": [
+    {
+     "w": "Prepare",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.571
+    },
+    {
+     "w": "for",
+     "start": 0.22,
+     "end": 0.44,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 0.44,
+     "end": 0.56,
+     "p": 0.993
+    },
+    {
+     "w": "new",
+     "start": 0.56,
+     "end": 0.72,
+     "p": 0.973
+    },
+    {
+     "w": "guy.",
+     "start": 0.72,
+     "end": 0.98,
+     "p": 0.997
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:10 AM MT",
+   "file": "out/work/sound/rest-cuts/A8.03.take1.remake/A8.03.wav"
   }
  },
  "rows": {
@@ -65761,6 +65913,83 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 8:09 AM MT"
+  },
+  "A8.03": {
+   "id": "A8.03",
+   "piece": "rest9",
+   "take": "A8.03.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Pair for the new guy.",
+   "cut": {
+    "file": "audio/voice/source/A8.03.take1.wav",
+    "start": 0.13,
+    "end": 1.32
+   },
+   "sha256": "6e089812fd9edb57",
+   "first": {
+    "model": "small.en",
+    "heard": "Prepare for the new guy!",
+    "pass": false,
+    "want": [
+     "pair",
+     "for",
+     "the",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "prepare",
+     "for",
+     "the",
+     "new",
+     "guy"
+    ],
+    "missing": [
+     "pair"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "prepare"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Prepare for the new guy.",
+    "pass": false,
+    "want": [
+     "pair",
+     "for",
+     "the",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "prepare",
+     "for",
+     "the",
+     "new",
+     "guy"
+    ],
+    "missing": [
+     "pair"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "prepare"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+   "pass": false,
+   "fault": false,
+   "remake": true,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 8:10 AM MT"
   }
  }
 }
