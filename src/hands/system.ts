@@ -565,7 +565,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const tip = handPoints("right", world.hands.right.wrist, world.hands.right.pinch, world.hands.right.curl).tips[1];
     let touching: string | null = null;
     if (w.up && left.tracked && world.hands.right.tracked) {
-      touching = touchedSpot(ctx.config, toLocal(left.wrist, tip), world.ui.helpOpen);
+      touching = touchedSpot(ctx.config, toLocal(left.wrist, tip), world.ui.helpOpen, left.wrist);
     }
     w.helpOpen = world.ui.helpOpen;
     if (touching !== w.touching) {

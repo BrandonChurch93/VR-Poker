@@ -9,6 +9,7 @@ import type { ThingShape } from "./port";
 import { HAND, handPoints, qFacing } from "./skeleton";
 import { shoulderOf } from "./sleeve";
 import { watchSpots, type WatchItem } from "./watch";
+import { watchButton } from "./watch-seat";
 import { handsTuning as T } from "./tuning";
 
 export interface HandPose {
@@ -168,8 +169,12 @@ export const watchPose = (_c: ShowcaseConfig, eyes: Vec3): HandPose => {
 };
 /** The right hand pointing, its index tip `off` metres above a spot of the watch (in the left wrist's frame). `ready`: drawn back to the player's side first. */
 export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, off: number, ready = false): HandPose => {
-  const spot = watchSpots(c)[item].at;
-  const target = add(leftWrist.p, rot(leftWrist.q, [spot[0], spot[1] + 0.01 + off, spot[2]]));
+  const spot = watchSpots(c, leftWrist)[item].at;
+  // off the spot along the way out of what is pressed: the watch's own face (it rides the sleeve's bone, which bends
+  // against the hand), the back of the wrist for the help's two items
+  const out: Vec3 = item === "watch" ? watchButton(leftWrist, c).out : [0, 1, 0];
+  const lift = 0.01 + off;
+  const target = add(leftWrist.p, rot(leftWrist.q, [spot[0] + out[0] * lift, spot[1] + out[1] * lift, spot[2] + out[2] * lift]));
   const back = rot(leftWrist.q, [0, 1, 0]);
   const along = rot(leftWrist.q, [0, 0, -1]);
   // The finger comes onto the back of the wrist from the side of the eyes; the curled fingers hang on the

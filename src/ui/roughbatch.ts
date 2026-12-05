@@ -5,7 +5,7 @@
 // Pure deterministic Uint8ClampedArray blitting (no DOM, no clock, no Math.random).
 import * as THREE from "three";
 import { watchFaceCard } from "./cards";
-import { makeStitchedLeatherPixels } from "./watch3d";
+import { WATCH_GEOM } from "./watch3d";
 
 export interface RgbaPixels {
   width: number;
@@ -506,28 +506,31 @@ export class RoughLitWordsBatch {
 
   constructor() {
     const whiteUv = this.atlas.fillSolid(WHITE_SLOT.x, WHITE_SLOT.y, WHITE_SLOT.w, WHITE_SLOT.h, 255, 255, 255, 255);
-    const leatherUv = this.atlas.blit(makeStitchedLeatherPixels(), LEATHER_SLOT.x, LEATHER_SLOT.y, LEATHER_SLOT.maxW, LEATHER_SLOT.maxH);
     const dialUv = this.atlas.blit(watchFaceCard(192, 0, 60), DIAL_SLOT.x, DIAL_SLOT.y, DIAL_SLOT.maxW, DIAL_SLOT.maxH);
     this.lastDialSecond = 0;
 
-    // Watch hardware + dial in watch-local coordinates, matching src/ui/watch3d.ts (+Z facing dial).
+    // Watch hardware + dial in watch-local coordinates, matching src/ui/watch3d.ts (B569/B594: no strap, flush on WATCH_SEAT).
+    const { caseRadiusM, dialRadiusM, dialZM, topZM, strapWidthM, acrossLugsM } = WATCH_GEOM;
+    const bezelTubeM = 0.00075;
+    const caseHeightM = Math.max(0.0018, dialZM - 0.0001);
+    const lugW = 0.003;
+    const lugL = 0.0066;
+    const lugCenterX = strapWidthM / 2 + lugW / 2;
+    const lugCenterY = acrossLugsM / 2 - lugL / 2;
     const watchParts: BakedPart[] = [
-      bakePart(new THREE.BoxGeometry(0.022, 0.028, 0.0046), trs([0, 0.026, -0.0046], [0.42, 0, 0]), 0xffffff, leatherUv, false),
-      bakePart(new THREE.BoxGeometry(0.022, 0.028, 0.0046), trs([0, -0.026, -0.0046], [-0.42, 0, 0]), 0xffffff, leatherUv, false),
-      bakePart(new THREE.BoxGeometry(0.024, 0.0055, 0.0062), trs([0, -0.03, -0.0058], [-0.42, 0, 0]), 0x6b472b, whiteUv, true),
-      bakePart(new THREE.CylinderGeometry(0.0215, 0.0222, 0.0085, 18), trs([0, 0, 0], [Math.PI / 2, 0, 0]), 0xb6aea0, whiteUv, true),
-      bakePart(new THREE.TorusGeometry(0.0196, 0.0023, 6, 18), trs([0, 0, 0.0048]), 0xbfa16a, whiteUv, true),
-      bakePart(new THREE.BoxGeometry(0.0042, 0.0032, 0.005), trs([0.0218, -0.0046, 0.0005]), 0xb6aea0, whiteUv, true),
-      bakePart(new THREE.BoxGeometry(0.0042, 0.0032, 0.005), trs([0.0218, 0.0046, 0.0005]), 0xb6aea0, whiteUv, true),
-      bakePart(new THREE.CylinderGeometry(0.0034, 0.0034, 0.0052, 10), trs([0.0242, 0, 0.0008], [0, 0, Math.PI / 2]), 0xbfa16a, whiteUv, true),
-      bakePart(new THREE.CircleGeometry(0.0184, 18), trs([0, 0, 0.0056]), 0xffffff, dialUv, false),
+      bakePart(new THREE.CylinderGeometry(caseRadiusM - 0.0004, caseRadiusM, caseHeightM, 18), trs([0, 0, caseHeightM / 2], [Math.PI / 2, 0, 0]), 0xb6aea0, whiteUv, true),
+      bakePart(new THREE.TorusGeometry(caseRadiusM - bezelTubeM, bezelTubeM, 6, 18), trs([0, 0, topZM - bezelTubeM]), 0xbfa16a, whiteUv, true),
+      bakePart(new THREE.BoxGeometry(0.0024, 0.0022, 0.002), trs([caseRadiusM + 0.0006, -0.0032, 0.0011]), 0xb6aea0, whiteUv, true),
+      bakePart(new THREE.BoxGeometry(0.0024, 0.0022, 0.002), trs([caseRadiusM + 0.0006, 0.0032, 0.0011]), 0xb6aea0, whiteUv, true),
+      bakePart(new THREE.CylinderGeometry(0.0012, 0.0012, 0.003, 10), trs([caseRadiusM + 0.0019, 0, 0.0013], [0, 0, Math.PI / 2]), 0xbfa16a, whiteUv, true),
+      bakePart(new THREE.CircleGeometry(dialRadiusM, 18), trs([0, 0, dialZM]), 0xffffff, dialUv, false),
     ];
     for (const sx of [-1, 1]) {
       for (const sy of [-1, 1]) {
         watchParts.push(
           bakePart(
-            new THREE.BoxGeometry(0.0046, 0.011, 0.0062),
-            trs([sx * 0.0128, sy * 0.0192, -0.0014], [sy * 0.2, 0, 0]),
+            new THREE.BoxGeometry(lugW, lugL, 0.002),
+            trs([sx * lugCenterX, sy * lugCenterY, 0.0011]),
             0xb6aea0,
             whiteUv,
             true,

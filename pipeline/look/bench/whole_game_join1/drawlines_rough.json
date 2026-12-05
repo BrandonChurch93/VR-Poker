@@ -1,57 +1,9 @@
 {
  "whole": {
-  "triangles": 367826,
-  "draws": 187
+  "triangles": 204468,
+  "draws": 116
  },
  "lines": [
-  {
-   "owner": "Donnie",
-   "line": "Donnie: body (Scene/donnie_skeleton, skinned)",
-   "file": "src/scenes/donnie/built/man.ts",
-   "part": "body",
-   "shapes": 12,
-   "materials": 12,
-   "draws": 24,
-   "triangles": 22496,
-   "inMainPass": 12,
-   "inShadowPass": 12,
-   "trianglesInItsShapes": 11248,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
-   "owner": "Vince",
-   "line": "Vince: body (Scene/Armature, skinned)",
-   "file": "src/scenes/vince/built/man.ts",
-   "part": "body",
-   "shapes": 8,
-   "materials": 8,
-   "draws": 16,
-   "triangles": 16856,
-   "inMainPass": 8,
-   "inShadowPass": 8,
-   "trianglesInItsShapes": 8428,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
-   "owner": "shop",
-   "line": "shop: shop.scene/shop.house-card.lit",
-   "file": "src/shop/draw3d.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 6,
-   "draws": 12,
-   "triangles": 24,
-   "inMainPass": 6,
-   "inShadowPass": 6,
-   "trianglesInItsShapes": 12,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
   {
    "owner": "Sal",
    "line": "Sal: head, eyes and cigar (under sal_head_mount)",
@@ -70,18 +22,34 @@
   },
   {
    "owner": "Donnie",
-   "line": "Donnie: glass (donnie_prop_glass)",
-   "file": "src/scenes/donnie/built/props.ts",
-   "part": "glass",
-   "shapes": 5,
-   "materials": 5,
-   "draws": 10,
-   "triangles": 368,
-   "inMainPass": 5,
-   "inShadowPass": 5,
-   "trianglesInItsShapes": 184,
+   "line": "Donnie: head, eyes and cigar (under donnie_head_mount)",
+   "file": "src/scenes/donnie/built/man.ts",
+   "part": "head",
+   "shapes": 4,
+   "materials": 4,
+   "draws": 4,
+   "triangles": 13867,
+   "inMainPass": 4,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 13867,
    "castsShadow": true,
-   "seeThrough": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "Vince",
+   "line": "Vince: head, eyes and cigar (under vince_head_mount)",
+   "file": "src/scenes/vince/built/man.ts",
+   "part": "head",
+   "shapes": 4,
+   "materials": 4,
+   "draws": 4,
+   "triangles": 13864,
+   "inMainPass": 4,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 13864,
+   "castsShadow": true,
+   "seeThrough": false,
    "bendsLight": false
   },
   {
@@ -102,18 +70,34 @@
   },
   {
    "owner": "Vince",
-   "line": "Vince: glass (vince.prop.tableGlassAnchor)",
-   "file": "src/scenes/vince/puppet/props.ts",
-   "part": "glass",
+   "line": "Vince: body (Scene/Armature, skinned)",
+   "file": "src/scenes/vince/built/man.ts",
+   "part": "body",
    "shapes": 2,
    "materials": 2,
-   "draws": 4,
-   "triangles": 304,
+   "draws": 3,
+   "triangles": 9928,
    "inMainPass": 2,
-   "inShadowPass": 2,
-   "trianglesInItsShapes": 152,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 9928,
    "castsShadow": true,
-   "seeThrough": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "Donnie",
+   "line": "Donnie: body (Scene/donnie_skeleton, skinned)",
+   "file": "src/scenes/donnie/built/man.ts",
+   "part": "body",
+   "shapes": 2,
+   "materials": 2,
+   "draws": 3,
+   "triangles": 9880,
+   "inMainPass": 2,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 9880,
+   "castsShadow": true,
+   "seeThrough": false,
    "bendsLight": false
   },
   {
@@ -140,42 +124,42 @@
    "shapes": 2,
    "materials": 2,
    "draws": 3,
-   "triangles": 184,
+   "triangles": 32,
    "inMainPass": 2,
    "inShadowPass": 1,
-   "trianglesInItsShapes": 172,
+   "trianglesInItsShapes": 20,
    "castsShadow": true,
    "seeThrough": false,
    "bendsLight": false
   },
   {
    "owner": "hands",
-   "line": "hands: right_hand_clay",
+   "line": "hands: left_hand",
    "file": "src/hands/built.ts",
    "part": null,
    "shapes": 1,
    "materials": 1,
    "draws": 2,
-   "triangles": 91268,
+   "triangles": 15152,
    "inMainPass": 1,
    "inShadowPass": 1,
-   "trianglesInItsShapes": 45634,
+   "trianglesInItsShapes": 15152,
    "castsShadow": true,
    "seeThrough": false,
    "bendsLight": false
   },
   {
    "owner": "hands",
-   "line": "hands: left_hand_clay",
+   "line": "hands: right_hand",
    "file": "src/hands/built.ts",
    "part": null,
    "shapes": 1,
    "materials": 1,
    "draws": 2,
-   "triangles": 91192,
+   "triangles": 14676,
    "inMainPass": 1,
    "inShadowPass": 1,
-   "trianglesInItsShapes": 45596,
+   "trianglesInItsShapes": 14676,
    "castsShadow": true,
    "seeThrough": false,
    "bendsLight": false
@@ -277,38 +261,6 @@
    "bendsLight": false
   },
   {
-   "owner": "hands",
-   "line": "hands: left_denim_cuff",
-   "file": "src/hands/built.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 2,
-   "triangles": 3188,
-   "inMainPass": 1,
-   "inShadowPass": 1,
-   "trianglesInItsShapes": 1594,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
-   "owner": "hands",
-   "line": "hands: right_denim_cuff",
-   "file": "src/hands/built.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 2,
-   "triangles": 3188,
-   "inMainPass": 1,
-   "inShadowPass": 1,
-   "trianglesInItsShapes": 1594,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
    "owner": "table",
    "line": "table: every glass",
    "file": "src/scenes/table/draw.ts",
@@ -405,38 +357,6 @@
    "bendsLight": false
   },
   {
-   "owner": "hands",
-   "line": "hands: left_hand_nails",
-   "file": "src/hands/built.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 2,
-   "triangles": 1640,
-   "inMainPass": 1,
-   "inShadowPass": 1,
-   "trianglesInItsShapes": 820,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
-   "owner": "hands",
-   "line": "hands: right_hand_nails",
-   "file": "src/hands/built.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 2,
-   "triangles": 1640,
-   "inMainPass": 1,
-   "inShadowPass": 1,
-   "trianglesInItsShapes": 820,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
    "owner": "table",
    "line": "table: every whiskey_bottle",
    "file": "src/scenes/table/draw.ts",
@@ -517,22 +437,6 @@
    "bendsLight": false
   },
   {
-   "owner": "Vince",
-   "line": "Vince: stand-in head (vince_standin_head)",
-   "file": "src/scenes/vince/built/man.ts",
-   "part": "head",
-   "shapes": 1,
-   "materials": 1,
-   "draws": 2,
-   "triangles": 896,
-   "inMainPass": 1,
-   "inShadowPass": 1,
-   "trianglesInItsShapes": 448,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
    "owner": "table",
    "line": "table: every lighter",
    "file": "src/scenes/table/draw.ts",
@@ -560,54 +464,6 @@
    "inMainPass": 1,
    "inShadowPass": 1,
    "trianglesInItsShapes": 360,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
-   "owner": "hands",
-   "line": "hands: left_cuff_button",
-   "file": "src/hands/built.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 2,
-   "triangles": 664,
-   "inMainPass": 1,
-   "inShadowPass": 1,
-   "trianglesInItsShapes": 332,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
-   "owner": "hands",
-   "line": "hands: right_cuff_button",
-   "file": "src/hands/built.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 2,
-   "triangles": 664,
-   "inMainPass": 1,
-   "inShadowPass": 1,
-   "trianglesInItsShapes": 332,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
-   "owner": "hands",
-   "line": "hands: left_watch_case",
-   "file": "src/hands/built.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 2,
-   "triangles": 648,
-   "inMainPass": 1,
-   "inShadowPass": 1,
-   "trianglesInItsShapes": 324,
    "castsShadow": true,
    "seeThrough": false,
    "bendsLight": false
@@ -658,22 +514,6 @@
    "trianglesInItsShapes": 96,
    "castsShadow": false,
    "seeThrough": true,
-   "bendsLight": false
-  },
-  {
-   "owner": "hands",
-   "line": "hands: left_watch_strap",
-   "file": "src/hands/built.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 2,
-   "triangles": 320,
-   "inMainPass": 1,
-   "inShadowPass": 1,
-   "trianglesInItsShapes": 160,
-   "castsShadow": true,
-   "seeThrough": false,
    "bendsLight": false
   },
   {
@@ -741,22 +581,6 @@
    "bendsLight": false
   },
   {
-   "owner": "hands",
-   "line": "hands: left_watch_dial",
-   "file": "src/hands/built.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 2,
-   "triangles": 36,
-   "inMainPass": 1,
-   "inShadowPass": 1,
-   "trianglesInItsShapes": 18,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
    "owner": "room",
    "line": "room: room.walls",
    "file": "src/scenes/room/build.ts",
@@ -784,22 +608,6 @@
    "inMainPass": 1,
    "inShadowPass": 0,
    "trianglesInItsShapes": 6250,
-   "castsShadow": false,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
-   "owner": "room",
-   "line": "room: room.lamp/room.lamp",
-   "file": "src/scenes/room/build.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 1,
-   "triangles": 4446,
-   "inMainPass": 1,
-   "inShadowPass": 0,
-   "trianglesInItsShapes": 4446,
    "castsShadow": false,
    "seeThrough": false,
    "bendsLight": false
@@ -838,16 +646,16 @@
   },
   {
    "owner": "room",
-   "line": "room: room.lamp/room.lamp.bulb",
+   "line": "room: room.lamp/room.lamp",
    "file": "src/scenes/room/build.ts",
    "part": null,
    "shapes": 1,
    "materials": 1,
    "draws": 1,
-   "triangles": 3360,
+   "triangles": 3278,
    "inMainPass": 1,
    "inShadowPass": 0,
-   "trianglesInItsShapes": 3360,
+   "trianglesInItsShapes": 3278,
    "castsShadow": false,
    "seeThrough": false,
    "bendsLight": false
@@ -902,32 +710,48 @@
   },
   {
    "owner": "room",
-   "line": "room: room.lamp/room.lamp.inside",
-   "file": "src/scenes/room/build.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 1,
-   "triangles": 2400,
-   "inMainPass": 1,
-   "inShadowPass": 0,
-   "trianglesInItsShapes": 2400,
-   "castsShadow": false,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
-   "owner": "room",
    "line": "room: room.phone",
    "file": "src/scenes/room/build.ts",
    "part": null,
    "shapes": 1,
    "materials": 1,
    "draws": 1,
-   "triangles": 1666,
+   "triangles": 1810,
    "inMainPass": 1,
    "inShadowPass": 0,
-   "trianglesInItsShapes": 1666,
+   "trianglesInItsShapes": 1810,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.lamp/room.lamp.bulb",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 840,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 840,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.lamp/room.lamp.inside",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 832,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 832,
    "castsShadow": false,
    "seeThrough": false,
    "bendsLight": false
@@ -966,6 +790,22 @@
   },
   {
    "owner": "room",
+   "line": "room: room.fan",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 544,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 544,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
    "line": "room: room.dartboard",
    "file": "src/scenes/room/build.ts",
    "part": null,
@@ -976,22 +816,6 @@
    "inMainPass": 1,
    "inShadowPass": 0,
    "trianglesInItsShapes": 528,
-   "castsShadow": false,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
-   "owner": "room",
-   "line": "room: room.fan",
-   "file": "src/scenes/room/build.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 1,
-   "triangles": 392,
-   "inMainPass": 1,
-   "inShadowPass": 0,
-   "trianglesInItsShapes": 392,
    "castsShadow": false,
    "seeThrough": false,
    "bendsLight": false
@@ -1029,22 +853,6 @@
    "bendsLight": false
   },
   {
-   "owner": "Donnie",
-   "line": "Donnie: stand-in head (donnie_standin_head)",
-   "file": "src/scenes/donnie/built/man.ts",
-   "part": "head",
-   "shapes": 1,
-   "materials": 1,
-   "draws": 1,
-   "triangles": 288,
-   "inMainPass": 1,
-   "inShadowPass": 0,
-   "trianglesInItsShapes": 288,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
    "owner": "room",
    "line": "room: room.neon-sign",
    "file": "src/scenes/room/build.ts",
@@ -1077,10 +885,26 @@
    "bendsLight": false
   },
   {
-   "owner": "room",
-   "line": "room: room.fan/room.fan.tassel",
-   "file": "src/scenes/room/build.ts",
-   "part": null,
+   "owner": "Donnie",
+   "line": "Donnie: glass (donnie_prop_glass)",
+   "file": "src/scenes/donnie/built/props.ts",
+   "part": "glass",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 181,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 181,
+   "castsShadow": false,
+   "seeThrough": true,
+   "bendsLight": false
+  },
+  {
+   "owner": "Vince",
+   "line": "Vince: glass (vince.prop.tableGlassAnchor)",
+   "file": "src/scenes/vince/puppet/props.ts",
+   "part": "glass",
    "shapes": 1,
    "materials": 1,
    "draws": 1,
@@ -1089,23 +913,7 @@
    "inShadowPass": 0,
    "trianglesInItsShapes": 152,
    "castsShadow": false,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
-   "owner": "room",
-   "line": "room: room.phone/room.phone.cradle",
-   "file": "src/scenes/room/build.ts",
-   "part": null,
-   "shapes": 1,
-   "materials": 1,
-   "draws": 1,
-   "triangles": 144,
-   "inMainPass": 1,
-   "inShadowPass": 0,
-   "trianglesInItsShapes": 144,
-   "castsShadow": false,
-   "seeThrough": false,
+   "seeThrough": true,
    "bendsLight": false
   },
   {
@@ -1155,17 +963,49 @@
    "castsShadow": false,
    "seeThrough": false,
    "bendsLight": false
+  },
+  {
+   "owner": "hands",
+   "line": "hands: left_watch_dial",
+   "file": "src/hands/built.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 18,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 18,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "shop",
+   "line": "shop: shop.scene/shop.house-card.lit",
+   "file": "src/shop/draw3d.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 12,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 12,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
   }
  ],
  "sumOfLines": {
-  "draws": 187,
-  "triangles": 367826
+  "draws": 116,
+  "triangles": 204468
  },
  "withoutShapesThatBendLight": {
-  "triangles": 367826,
-  "draws": 187
+  "triangles": 204468,
+  "draws": 116
  },
- "shapes": 107,
+ "shapes": 82,
  "ui": {
   "captionsUp": 0,
   "captions": [],
@@ -1179,31 +1019,13 @@
   {
    "owner": "table",
    "draws": 53,
-   "triangles": 57708,
+   "triangles": 57556,
    "inShadowPass": 24
   },
   {
-   "owner": "Donnie",
-   "draws": 37,
-   "triangles": 23312,
-   "inShadowPass": 18
-  },
-  {
-   "owner": "Vince",
-   "draws": 24,
-   "triangles": 18176,
-   "inShadowPass": 12
-  },
-  {
-   "owner": "hands",
-   "draws": 22,
-   "triangles": 194448,
-   "inShadowPass": 11
-  },
-  {
    "owner": "room",
-   "draws": 22,
-   "triangles": 44410,
+   "draws": 20,
+   "triangles": 39154,
    "inShadowPass": 0
   },
   {
@@ -1213,15 +1035,33 @@
    "inShadowPass": 2
   },
   {
-   "owner": "shop",
-   "draws": 12,
-   "triangles": 24,
-   "inShadowPass": 6
+   "owner": "Donnie",
+   "draws": 10,
+   "triangles": 24088,
+   "inShadowPass": 2
+  },
+  {
+   "owner": "Vince",
+   "draws": 10,
+   "triangles": 24064,
+   "inShadowPass": 2
+  },
+  {
+   "owner": "hands",
+   "draws": 5,
+   "triangles": 29846,
+   "inShadowPass": 2
   },
   {
    "owner": "smoke",
    "draws": 4,
    "triangles": 1024,
+   "inShadowPass": 0
+  },
+  {
+   "owner": "shop",
+   "draws": 1,
+   "triangles": 12,
    "inShadowPass": 0
   }
  ],
@@ -1235,18 +1075,15 @@
    {
     "name": "room",
     "inner": false,
-    "draws": 22,
-    "inMainPass": 22,
+    "draws": 20,
+    "inMainPass": 20,
     "inShadowPass": 0,
-    "triangles": 44410,
+    "triangles": 39154,
     "share": {
      "draws": 20,
      "triangles": 40000
     },
-    "over": [
-     "2 draws",
-     "4410 triangles"
-    ]
+    "over": []
    },
    {
     "name": "table",
@@ -1254,7 +1091,7 @@
     "draws": 53,
     "inMainPass": 29,
     "inShadowPass": 24,
-    "triangles": 57708,
+    "triangles": 57556,
     "share": {
      "draws": 20,
      "triangles": 45000,
@@ -1262,7 +1099,7 @@
     },
     "over": [
      "33 draws",
-     "12708 triangles"
+     "12556 triangles"
     ]
    },
    {
@@ -1365,25 +1202,23 @@
    {
     "name": "Vince",
     "inner": false,
-    "draws": 24,
-    "inMainPass": 12,
-    "inShadowPass": 12,
-    "triangles": 18176,
+    "draws": 10,
+    "inMainPass": 8,
+    "inShadowPass": 2,
+    "triangles": 24064,
     "share": {
      "draws": 12,
      "triangles": 25000
     },
-    "over": [
-     "12 draws"
-    ]
+    "over": []
    },
    {
     "name": "Vince: head group",
     "inner": true,
-    "draws": 2,
-    "inMainPass": 1,
-    "inShadowPass": 1,
-    "triangles": 896,
+    "draws": 4,
+    "inMainPass": 4,
+    "inShadowPass": 0,
+    "triangles": 13864,
     "share": {
      "draws": 4,
      "triangles": 14000,
@@ -1394,20 +1229,16 @@
    {
     "name": "Vince: body",
     "inner": true,
-    "draws": 16,
-    "inMainPass": 8,
-    "inShadowPass": 8,
-    "triangles": 16856,
+    "draws": 3,
+    "inMainPass": 2,
+    "inShadowPass": 1,
+    "triangles": 9928,
     "share": {
      "mainDraws": 2,
      "shadowDraws": 1,
      "triangles": 10000
     },
-    "over": [
-     "6 draws in the main pass",
-     "7 draws in the shadow pass",
-     "6856 triangles"
-    ]
+    "over": []
    },
    {
     "name": "Vince: held cards",
@@ -1425,26 +1256,23 @@
    {
     "name": "Vince: glass",
     "inner": true,
-    "draws": 4,
-    "inMainPass": 2,
-    "inShadowPass": 2,
-    "triangles": 304,
+    "draws": 1,
+    "inMainPass": 1,
+    "inShadowPass": 0,
+    "triangles": 152,
     "share": {
      "mainDraws": 1,
      "shadowDraws": 0
     },
-    "over": [
-     "1 draw in the main pass",
-     "2 draws in the shadow pass"
-    ]
+    "over": []
    },
    {
     "name": "Vince: held cards and glass together",
     "inner": true,
-    "draws": 6,
-    "inMainPass": 3,
-    "inShadowPass": 3,
-    "triangles": 424,
+    "draws": 3,
+    "inMainPass": 2,
+    "inShadowPass": 1,
+    "triangles": 272,
     "share": {
      "triangles": 1000
     },
@@ -1465,25 +1293,23 @@
    {
     "name": "Donnie",
     "inner": false,
-    "draws": 37,
-    "inMainPass": 19,
-    "inShadowPass": 18,
-    "triangles": 23312,
+    "draws": 10,
+    "inMainPass": 8,
+    "inShadowPass": 2,
+    "triangles": 24088,
     "share": {
      "draws": 12,
      "triangles": 25000
     },
-    "over": [
-     "25 draws"
-    ]
+    "over": []
    },
    {
     "name": "Donnie: head group",
     "inner": true,
-    "draws": 1,
-    "inMainPass": 1,
+    "draws": 4,
+    "inMainPass": 4,
     "inShadowPass": 0,
-    "triangles": 288,
+    "triangles": 13867,
     "share": {
      "draws": 4,
      "triangles": 14000,
@@ -1494,20 +1320,16 @@
    {
     "name": "Donnie: body",
     "inner": true,
-    "draws": 24,
-    "inMainPass": 12,
-    "inShadowPass": 12,
-    "triangles": 22496,
+    "draws": 3,
+    "inMainPass": 2,
+    "inShadowPass": 1,
+    "triangles": 9880,
     "share": {
      "mainDraws": 2,
      "shadowDraws": 1,
      "triangles": 10000
     },
-    "over": [
-     "10 draws in the main pass",
-     "11 draws in the shadow pass",
-     "12496 triangles"
-    ]
+    "over": []
    },
    {
     "name": "Donnie: held cards",
@@ -1525,26 +1347,23 @@
    {
     "name": "Donnie: glass",
     "inner": true,
-    "draws": 10,
-    "inMainPass": 5,
-    "inShadowPass": 5,
-    "triangles": 368,
+    "draws": 1,
+    "inMainPass": 1,
+    "inShadowPass": 0,
+    "triangles": 181,
     "share": {
      "mainDraws": 1,
      "shadowDraws": 0
     },
-    "over": [
-     "4 draws in the main pass",
-     "5 draws in the shadow pass"
-    ]
+    "over": []
    },
    {
     "name": "Donnie: held cards and glass together",
     "inner": true,
-    "draws": 12,
-    "inMainPass": 6,
-    "inShadowPass": 6,
-    "triangles": 528,
+    "draws": 3,
+    "inMainPass": 2,
+    "inShadowPass": 1,
+    "triangles": 341,
     "share": {
      "triangles": 1000
     },
@@ -1565,35 +1384,30 @@
    {
     "name": "hands",
     "inner": false,
-    "draws": 22,
-    "inMainPass": 11,
-    "inShadowPass": 11,
-    "triangles": 194448,
+    "draws": 5,
+    "inMainPass": 3,
+    "inShadowPass": 2,
+    "triangles": 29846,
     "share": {
      "draws": 6,
      "triangles": 30000,
      "note": "the player's hands with cuffs"
     },
-    "over": [
-     "16 draws",
-     "164448 triangles"
-    ]
+    "over": []
    },
    {
     "name": "shop",
     "inner": false,
-    "draws": 12,
-    "inMainPass": 6,
-    "inShadowPass": 6,
-    "triangles": 24,
+    "draws": 1,
+    "inMainPass": 1,
+    "inShadowPass": 0,
+    "triangles": 12,
     "share": {
      "draws": 10,
      "triangles": 8000,
      "note": "the shop, the house card and the bought things it draws"
     },
-    "over": [
-     "2 draws"
-    ]
+    "over": []
    },
    {
     "name": "smoke",
@@ -1636,42 +1450,24 @@
    {
     "name": "the whole frame",
     "inner": false,
-    "draws": 187,
+    "draws": 116,
     "inMainPass": null,
     "inShadowPass": null,
-    "triangles": 367826,
+    "triangles": 204468,
     "share": {
      "draws": 100,
      "triangles": 200000
     },
     "over": [
-     "87 draws",
-     "167826 triangles"
+     "16 draws",
+     "4468 triangles"
     ]
    }
   ],
-  "shouldCastNoShadow": [
-   {
-    "line": "shop: shop.scene/shop.house-card.lit",
-    "inShadowPass": 6
-   },
-   {
-    "line": "Donnie: glass (donnie_prop_glass)",
-    "inShadowPass": 5
-   },
-   {
-    "line": "Vince: glass (vince.prop.tableGlassAnchor)",
-    "inShadowPass": 2
-   }
-  ],
+  "shouldCastNoShadow": [],
   "over": [
-   "room",
    "table",
    "Sal",
-   "Vince",
-   "Donnie",
-   "hands",
-   "shop",
    "the whole frame"
   ]
  }

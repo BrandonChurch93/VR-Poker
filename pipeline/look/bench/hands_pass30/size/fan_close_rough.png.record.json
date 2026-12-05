@@ -1,0 +1,274 @@
+{
+  "made": "Dec 5, 2026, 4:05 AM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "2d22b91d4e2990eb87bd203ad0f574196b6a5adf",
+  "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+  "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the hands' fixed test view fan_close",
+  "marks": null,
+  "tier": "rough",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "handsDir": "/home/user/workspace/VR-Poker/public/models/hands",
+  "smallShadows": false,
+  "sleeve": "as the shot says",
+  "view": "fan_close",
+  "page": "seat",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      -0.24152543787464886,
+      1.0064562143434261,
+      0.4784104189368908
+    ],
+    "fov": 23.333333333333332
+  },
+  "mmPerPx": null,
+  "note": "3x, aimed at the middle card",
+  "hands": [
+    {
+      "side": "left",
+      "wrist": {
+        "p": [
+          -0.31078882271666375,
+          0.9619039374248239,
+          0.5806176907810308
+        ],
+        "q": [
+          0.3974703527639853,
+          0.08434525643601773,
+          -0.8005204067754643,
+          -0.44053456167077354
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.24,
+        0.258,
+        0.325,
+        0.75,
+        0.8
+      ],
+      "around": 0,
+      "grip": "fan",
+      "gripName": "card fan",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "card",
+          "deepestMm": 0,
+          "pointsOver1mm": 0,
+          "pointsWithin20mm": 854
+        },
+        {
+          "thing": "card",
+          "deepestMm": 0,
+          "pointsOver1mm": 0,
+          "pointsWithin20mm": 936
+        },
+        {
+          "thing": "card",
+          "deepestMm": 0.12,
+          "pointsOver1mm": 0,
+          "pointsWithin20mm": 927
+        },
+        {
+          "thing": "card",
+          "deepestMm": 0,
+          "pointsOver1mm": 0,
+          "pointsWithin20mm": 919
+        },
+        {
+          "thing": "card",
+          "deepestMm": 0.13,
+          "pointsOver1mm": 0,
+          "pointsWithin20mm": 946
+        }
+      ],
+      "joints": {
+        "wrist": [
+          -0.31079,
+          0.9619,
+          0.58062
+        ],
+        "thumb-tip": [
+          -0.24785,
+          1.0009,
+          0.50655
+        ],
+        "index-finger-tip": [
+          -0.21292,
+          0.97964,
+          0.49297
+        ],
+        "middle-finger-tip": [
+          -0.19514,
+          0.96735,
+          0.51121
+        ],
+        "ring-finger-tip": [
+          -0.22285,
+          0.96662,
+          0.56283
+        ],
+        "pinky-finger-tip": [
+          -0.23049,
+          0.94029,
+          0.56763
+        ],
+        "middle-finger-phalanx-proximal": [
+          -0.26228,
+          0.95336,
+          0.52733
+        ]
+      }
+    }
+  ],
+  "things": [
+    {
+      "kind": "card",
+      "shape": "box",
+      "size": [
+        0.0635,
+        0.0003,
+        0.089
+      ],
+      "pose": {
+        "p": [
+          -0.27105413474848916,
+          1.0093843409421837,
+          0.48140844431105945
+        ],
+        "q": [
+          0.28928980468290477,
+          0.13516400704565928,
+          -0.05210993450632621,
+          0.9462170231144831
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "shape": "box",
+      "size": [
+        0.0635,
+        0.0003,
+        0.089
+      ],
+      "pose": {
+        "p": [
+          -0.2563358475151247,
+          1.0087370012527384,
+          0.4786580754172603
+        ],
+        "q": [
+          0.2826422458184162,
+          0.040024572484919564,
+          -0.08073042734528783,
+          0.9549837656090122
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "shape": "box",
+      "size": [
+        0.0635,
+        0.0003,
+        0.089
+      ],
+      "pose": {
+        "p": [
+          -0.24152543787464886,
+          1.0064562143434261,
+          0.4784104189368908
+        ],
+        "q": [
+          0.27317061123940756,
+          -0.05551477443986255,
+          -0.10854428657848687,
+          0.9542086065557923
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "shape": "box",
+      "size": [
+        0.0635,
+        0.0003,
+        0.089
+      ],
+      "pose": {
+        "p": [
+          -0.22720912062179793,
+          1.0026526945177434,
+          0.48068810654687943
+        ],
+        "q": [
+          0.2609695382094786,
+          -0.15049943710715868,
+          -0.1352736055695567,
+          0.9438992908109274
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "shape": "box",
+      "size": [
+        0.0635,
+        0.0003,
+        0.089
+      ],
+      "pose": {
+        "p": [
+          -0.2139534126470126,
+          0.9974978626352998,
+          0.48541309242445624
+        ],
+        "q": [
+          0.24616093529907027,
+          -0.2439803610034181,
+          -0.16065131392218998,
+          0.9241588243978427
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "calls": 107,
+    "triangles": 156938,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 93,
+    "textures": 136,
+    "programs": 78,
+    "perSample": {
+      "calls": 105,
+      "triangles": 156934
+    }
+  },
+  "seconds": 11.8
+}

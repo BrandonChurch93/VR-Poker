@@ -405,13 +405,15 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
       const world = makeWorldWithAll18Bought();
       drawer.draw(world, makeFrame(), openGridState, 200);
 
-      // House card materials: zero self-lit emissive on all 6 faces
-      const cardMats = drawer.cardMesh.material as THREE.MeshStandardMaterial[];
-      expect(cardMats).toHaveLength(6);
+      // House card material: zero self-lit emissive. One material for all six sides since the lead's ruling
+      // B373 (one draw); it was six, with the picture on the third.
+      expect(Array.isArray(drawer.cardMesh.material)).toBe(false);
+      const cardMats = [drawer.cardMesh.material as THREE.MeshStandardMaterial];
+      expect(cardMats).toHaveLength(1);
       for (let i = 0; i < cardMats.length; i++) {
         assertZeroEmissive(cardMats[i], `${tier}:house_card:face[${i}]`);
       }
-      const faceTex = cardMats[2].map!;
+      const faceTex = cardMats[0].map!;
       expect(faceTex).toBeInstanceOf(THREE.CanvasTexture);
       drawer.cardMesh.updateMatrixWorld(true);
       const cardWorldBox = new THREE.Box3().setFromObject(drawer.cardMesh);

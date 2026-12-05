@@ -1,0 +1,26 @@
+tests/hands.watch-button.test.ts with the button put back at the old place [0, 0.022, 0.035] of the wrist's frame
+(src/hands/watch-seat.ts watchButton changed on purpose; never a proof; the file was put back after). Made Dec 5, 2026, 3:21 AM MT on 395922035664b5c5455c7cc81a9ec996842054e4+changes.
+
+     × at every wrist pose it is within 3 mm of the middle of the face at the seat 1198ms
+     × it follows the seat: the same place on the sleeve's bone, whatever the bend 1ms
+     × the tuning holds no number of its own: it is the seat's with the sleeve straight 4ms
+     ✓ the watch raised, eyes at 1.10 m: its pad lies on the watch's top, 0 to 1 mm off, square over the button 1ms
+     ✓ the watch raised, eyes at 1.10 m: no ball of the pressing hand is inside a ball of the left hand (0.0 mm) 3ms
+     ✓ the watch raised, eyes at 1.10 m: the game hears it as the watch's button, with the help open or shut 1ms
+     × the watch raised, eyes at 1.10 m: a fingertip on the old place, 22.5 mm up the arm under the cuff, presses nothing 1ms
+     ✓ the watch raised, eyes at 1.20 m: its pad lies on the watch's top, 0 to 1 mm off, square over the button 0ms
+     ✓ the watch raised, eyes at 1.20 m: no ball of the pressing hand is inside a ball of the left hand (0.0 mm) 6ms
+     ✓ the watch raised, eyes at 1.20 m: the game hears it as the watch's button, with the help open or shut 0ms
+     × the watch raised, eyes at 1.20 m: a fingertip on the old place, 22.5 mm up the arm under the cuff, presses nothing 0ms
+     ✓ the watch raised, eyes at 1.32 m: its pad lies on the watch's top, 0 to 1 mm off, square over the button 0ms
+     ✓ the watch raised, eyes at 1.32 m: no ball of the pressing hand is inside a ball of the left hand (0.0 mm) 3ms
+     ✓ the watch raised, eyes at 1.32 m: the game hears it as the watch's button, with the help open or shut 0ms
+     × the watch raised, eyes at 1.32 m: a fingertip on the old place, 22.5 mm up the arm under the cuff, presses nothing 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: the watch raised, eyes at 1.10 m: the button from the face's middle, mm: expected 24.452117200480387 to be less than or equal to 3
+AssertionError: the watch raised, eyes at 1.10 m: off the seat's middle line, mm: expected 24.37987889442037 to be less than 0.01
+AssertionError: expected [ +0, 0.022, 0.035 ] to deeply equal [ +0, 0.0235, 0.0125 ]
+AssertionError: expected 10.000000000000062 to be greater than 22
+AssertionError: expected 10.000000000000128 to be greater than 22
+ Test Files  1 failed (1)
+      Tests  6 failed | 9 passed (15)

@@ -28,7 +28,6 @@ import {
   buildShopScene as buildShopSceneAlone,
   CARD_HEIGHT_M,
   CARD_WIDTH_M,
-  HOUSE_CARD_FACE_MATERIAL_INDEX,
   navigateHouseCard,
 } from "../src/shop/draw3d";
 import { MAX_DRAWN_THINGS } from "../src/shop/things";
@@ -304,8 +303,9 @@ const startGpuAuditTracker = (): GpuAuditTracker => {
 };
 
 const getCardCanvasTexture = (cardMesh: THREE.Mesh): THREE.CanvasTexture => {
-  const mats = cardMesh.material as THREE.MeshStandardMaterial[];
-  const faceMat = mats[HOUSE_CARD_FACE_MATERIAL_INDEX];
+  // One material for the whole card since the lead's ruling B373 (one draw).
+  expect(Array.isArray(cardMesh.material)).toBe(false);
+  const faceMat = cardMesh.material as THREE.MeshStandardMaterial;
   expect(faceMat).toBeDefined();
   expect(faceMat.map).toBeInstanceOf(THREE.CanvasTexture);
   return faceMat.map as THREE.CanvasTexture;

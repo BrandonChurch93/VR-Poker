@@ -2044,6 +2044,23 @@ export const buildPhoneGeometry = (tier: Tier, source: THREE.BufferGeometry): TH
   geos.push(preparePhonePart(cordGeo, frontUv));
   cordGeo.dispose();
 
+  if (tier === "rough") {
+    // B599 rough-tier draw budget: fold stationary wall-phone cradle hooks + grommet into `room.phone` (-1 draw, 0 visual loss).
+    for (const g of geos) {
+      const c = g.getAttribute("position").count;
+      g.setAttribute("aPhoneCradle", new THREE.BufferAttribute(new Float32Array(c), 1));
+    }
+    const cradleRaw = buildPhoneCradleGeometry(tier, frontUv);
+    cradleRaw.translate(cx, cy, cz);
+    const cradlePart = preparePhonePart(cradleRaw, frontUv);
+    cradleRaw.dispose();
+    const cc = cradlePart.getAttribute("position").count;
+    const cradleFlag = new Float32Array(cc);
+    cradleFlag.fill(1);
+    cradlePart.setAttribute("aPhoneCradle", new THREE.BufferAttribute(cradleFlag, 1));
+    geos.push(cradlePart);
+  }
+
   const merged = mergeGeometries(geos, false);
   for (const g of geos) g.dispose();
   if (!merged) throw new Error("room: failed to merge phone geometry");
@@ -2091,19 +2108,28 @@ export const phoneMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysical
   material.onBeforeCompile = (shader, renderer) => {
     baseCompile(shader, renderer);
     Object.assign(shader.uniforms, extra);
+    if (tier === "rough") {
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", `#include <common>\nattribute float aPhoneCradle;\nvarying float vPhoneCradle;`)
+        .replace("#include <begin_vertex>", `#include <begin_vertex>\nvPhoneCradle = aPhoneCradle;`);
+    }
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
         `#include <common>
 uniform vec3 uPhonePos;
-uniform vec3 uPhoneSize;`,
+uniform vec3 uPhoneSize;${tier === "rough" ? "\nvarying float vPhoneCradle;" : ""}`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
         `  float phoneSpecMask = 0.0;
   float phoneMetalMask = 0.0;
   float phoneCordMask = 0.0;
-  {
+  float phoneCradleMask = ${tier === "rough" ? "step(0.5, vPhoneCradle)" : "0.0"};
+  if (phoneCradleMask > 0.5) {
+    // Brushed dark-steel cradle hooks & cord grommet (matches phoneCradleMaterial #5e6064).
+    diffuseColor.rgb = vec3(0.112, 0.116, 0.126);
+  } else {
     vec3 lp = wRoom - uPhonePos;
     float hw = uPhoneSize.x * 0.5;
     float hh = uPhoneSize.y * 0.5;
@@ -2183,17 +2209,31 @@ uniform vec3 uPhoneSize;`,
   }
 #include <roughnessmap_fragment>
   roughnessFactor = mix(mix(0.52, 0.34, phoneSpecMask), 0.28, phoneMetalMask);
-  roughnessFactor = mix(roughnessFactor, 0.44, phoneCordMask);`,
+  roughnessFactor = mix(roughnessFactor, 0.44, phoneCordMask);
+  roughnessFactor = mix(roughnessFactor, 0.42, phoneCradleMask);`,
       )
       .replace(
         "#include <metalnessmap_fragment>",
         `#include <metalnessmap_fragment>
-  metalnessFactor = mix(metalnessFactor, 0.80, phoneMetalMask);`,
+  metalnessFactor = mix(metalnessFactor, 0.80, phoneMetalMask);
+  metalnessFactor = mix(metalnessFactor, 0.52, phoneCradleMask);`,
       )
       .replace(
         "#include <lights_fragment_end>\n#endif",
         `#include <lights_fragment_end>
 #endif
+  // Brushed-steel cradle specular glint strictly scaled by lampLevel (zero at ?lamp=0).
+  if (flagged < 0.5 && lampLevel > 0.001 && phoneCradleMask > 0.5) {
+    vec3 nV = normalize(normal);
+    if (!gl_FrontFacing) nV = -nV;
+    vec3 toEyeV = normalize(vViewPosition);
+    vec3 toLampV = normalize((viewMatrix * vec4(0.0, 1.56, 0.0, 1.0)).xyz + vViewPosition);
+    vec3 halfV = normalize(toLampV + toEyeV);
+    float ndh = max(dot(nV, halfV), 0.0);
+    float ndv = max(dot(nV, toEyeV), 0.0);
+    float chromeSpec = pow(ndh, 32.0) * 0.28 + pow(ndh, 8.0) * 0.07 + pow(1.0 - ndv, 3.0) * 0.06;
+    reflectedLight.directSpecular += lampLevel * vec3(0.88, 0.84, 0.78) * chromeSpec;
+  }
   // Matte dark housing, bakelite handset, metallic bezel & coiled cord specular strictly scaled by lampLevel (zero at ?lamp=0).
   if (flagged < 0.5 && lampLevel > 0.001 && phoneSpecMask > 0.05) {
     vec3 nW = normalize(wNormal);
@@ -2210,7 +2250,7 @@ uniform vec3 uPhoneSize;`,
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.phone.baked.v3";
+  material.customProgramCacheKey = () => (tier === "rough" ? "world.room.phone.baked.rough.v4" : "world.room.phone.baked.v3");
   return material;
 };
 

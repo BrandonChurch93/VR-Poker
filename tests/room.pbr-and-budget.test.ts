@@ -437,9 +437,15 @@ describe("Room Pass 17: PBR material bounds, texture colorSpace, shadow-caster &
     expect(stats.film.drawCalls).toBeLessThan(config.budgets.rough.drawCalls);
     expect(stats.film.triangles).toBeLessThan(500_000);
 
-    expect([...stats.rough.perMesh.keys()].sort()).toEqual([...stats.film.perMesh.keys()].sort());
+    // On rough, room.fan.tassel is folded into room.fan and room.phone.cradle is folded into room.phone (-2 draws).
+    const mergedOnRough = new Set(["room.fan.tassel", "room.phone.cradle"]);
+    const expectedRoughKeys = [...stats.film.perMesh.keys()].filter((k) => !mergedOnRough.has(k)).sort();
+    expect([...stats.rough.perMesh.keys()].sort()).toEqual(expectedRoughKeys);
     for (const [name, roughTris] of stats.rough.perMesh) {
-      const filmTris = stats.film.perMesh.get(name)!;
+      const filmTris =
+        stats.film.perMesh.get(name)! +
+        (name === "room.fan" ? stats.film.perMesh.get("room.fan.tassel") ?? 0 : 0) +
+        (name === "room.phone" ? stats.film.perMesh.get("room.phone.cradle") ?? 0 : 0);
       expect(roughTris, `per-mesh rough <= film triangles for ${name}`).toBeLessThanOrEqual(filmTris);
     }
   });

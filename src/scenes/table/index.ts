@@ -25,6 +25,7 @@ import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
 import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
+import { stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
 export * from "./kinds";
@@ -39,6 +40,9 @@ export * from "./bought";
 
 type Clock = Ctx["clock"];
 
+/** Whose hand makes a move of the game's (B528): the man himself; a move for the player's seat is the dealer's hand. */
+const byOf = (seat: SeatName, kind: HandMoveKind): Pick<MoveBy, "seat" | "kind"> => ({ seat: seat === "You" ? (config.game.dealer as ManName) : seat, kind });
+
 /** The seat's cards as the table has them against the cards the game says he holds: give up what he no longer holds, deal what is new. */
 const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => {
   const view = world.game.view;
@@ -52,10 +56,14 @@ const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => 
   for (const t of mine) {
     if (wanted.has(t.id)) continue;
     free.push(Number(t.data.slot));
-    discard(things, t, tick, clock, n++ * 6);
+    discard(things, t, tick, clock, n * 6, seat === "You" ? undefined : { seat, kind: "discard", nth: n, of: 0 });
+    n++;
   }
+  const gone = n;
+  for (const t of mine) if (!wanted.has(t.id) && t.data.mvKind === "discard") t.data.mvOf = gone;
   const have = new Set(mine.map((t) => t.id));
   const used = new Set(mine.filter((t) => wanted.has(t.id)).map((t) => Number(t.data.slot)));
+  const fresh = held.filter((c) => !have.has(cardId(indexOf(c)))).length;
   for (const card of held) {
     if (have.has(cardId(indexOf(card)))) continue;
     let slot = free.shift();
@@ -63,7 +71,8 @@ const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => 
     used.add(slot);
     const t = things.list.find((x) => x.id === cardId(indexOf(card)));
     if (t && spotOf(t) !== "deck") { t.data.spot = "deck"; t.data.seat = ""; }
-    dealCard(things, card, seat, slot, tick, clock, (n++ + 2) * 6, undefined, true);
+    dealCard(things, card, seat, slot, tick, clock, (n + 2) * 6, undefined, true, { seat: config.game.dealer as ManName, kind: "deal", nth: n - gone, of: fresh });
+    n++;
   }
 };
 
@@ -77,32 +86,37 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       if (e.kind === "move" && e.move === "fold") {
         let n = 0;
         if (cardsAt(things, "fan", e.seat).length > 0 && e.seat !== "You") layFanDown(things, e.seat, false);
-        for (const t of handOf(things, e.seat)) if (t.heldBy === null) discard(things, t, tick, clock, n++ * 4);
+        const folded = handOf(things, e.seat).filter((t) => t.heldBy === null);
+        for (const t of folded) {
+          discard(things, t, tick, clock, n * 4, e.seat === "You" ? undefined : { seat: e.seat, kind: "fold", nth: n, of: folded.length });
+          n++;
+        }
         break;
       }
       if (e.stacks <= 0) break;
       // The player's own stacks already lie past the line where he pushed them; a man's are pushed for him.
       const there = e.seat === "You" ? takeWhereItLies(things, "You", e.stacks) : 0;
-      if (there < e.stacks) pushToPot(things, e.seat, e.stacks - there, tick, clock);
-      if (e.kind === "move" && e.stacksSlidBack > 0) potTo(things, e.seat, e.stacksSlidBack, tick, clock);
+      const how: HandMoveKind = e.kind === "ante_paid" ? "ante" : e.move === "raise" ? "raise" : e.move === "call" ? "call" : "bet";
+      if (there < e.stacks) pushToPot(things, e.seat, e.stacks - there, tick, clock, e.seat === "You" ? undefined : { seat: e.seat, kind: how });
+      if (e.kind === "move" && e.stacksSlidBack > 0) potTo(things, e.seat, e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
       break;
     }
     case "keys_matched":
-      pushToPot(things, e.man, e.stacks, tick, clock);
+      pushToPot(things, e.man, e.stacks, tick, clock, { seat: e.man, kind: "call" });
       break;
     case "stacks_returned":
-      potTo(things, e.seat, e.stacks, tick, clock);
+      potTo(things, e.seat, e.stacks, tick, clock, byOf(e.seat, "take_back"));
       break;
     case "roll_broken":
       breakRoll(things, "You", tick, clock);
       break;
     case "man_tops_up":
-      bringStacks(things, e.man, e.man, Math.round(e.dollars / config.game.stackValue), tick, clock);
+      bringStacks(things, e.man, e.man, Math.round(e.dollars / config.game.stackValue), tick, clock, { seat: e.man, kind: "top_up" });
       break;
     case "deal_started":
     case "hand_ended":
       things.waitingDeal = null;
-      if (cardsOf(things).some((t) => spotOf(t) !== "deck")) gatherCards(things, tick, clock);
+      if (cardsOf(things).some((t) => spotOf(t) !== "deck")) gatherCards(things, tick, clock, config.game.dealer as ManName);
       break;
     case "deal_done": {
       if (!view) break;
@@ -133,7 +147,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "pot_pushed": {
       // Sal pushes the pot: each winner's even share; what cannot be shared stays in the middle.
       const share = Math.floor(potOf(things).reduce((sum, t) => sum + stacksWorth(t), 0) / Math.max(1, e.to.length));
-      for (const seat of e.to) potTo(things, seat, share, tick, clock);
+      for (const seat of e.to) potTo(things, seat, share, tick, clock, byOf(seat, "pot"));
       break;
     }
     case "keys_staked": {
@@ -185,9 +199,9 @@ const dealWaiting = (world: World, tick: number, clock: Clock) => {
   const puppet = sal.from.length > 0;
   const k = clock.tickHz / clock.puppetStepHz;
   if (puppet && sal.action === "deal" && sal.actionSince >= w.since) {
-    dealHands(things, w.hands, w.order, tick, clock, DEAL_GAP_SECONDS, dealLeavesOf(sal, dealer, w.order, w.hands, tick, world.seed));
+    dealHands(things, w.hands, w.order, tick, clock, DEAL_GAP_SECONDS, dealLeavesOf(sal, dealer, w.order, w.hands, tick, world.seed), dealer);
   } else if (!puppet || tick - w.since >= DEAL_WAITS_AT_MOST_STEPS * k) {
-    dealHands(things, w.hands, w.order, tick, clock);
+    dealHands(things, w.hands, w.order, tick, clock, DEAL_GAP_SECONDS, undefined, dealer);
   } else return;
   things.waitingDeal = null;
 };
@@ -244,6 +258,8 @@ export const system: System = {
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
     stepBought(world, safeTick, clock);
+    // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
+    stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {

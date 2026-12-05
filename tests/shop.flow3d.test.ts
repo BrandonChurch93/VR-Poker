@@ -334,7 +334,7 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
 
     // 7. Dispose -> cleans up card, texture, and active props cleanly
     const cardGeoDispose = vi.spyOn(drawer.cardMesh.geometry, "dispose");
-    const faceMat = (drawer.cardMesh.material as THREE.MeshStandardMaterial[])[2];
+    const faceMat = drawer.cardMesh.material as THREE.MeshStandardMaterial;
     const texDispose = vi.spyOn(faceMat.map!, "dispose");
 
     drawer.dispose();

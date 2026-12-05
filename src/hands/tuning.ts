@@ -1,5 +1,7 @@
 // The hands' own numbers that the config does not hold: one marked place (as src/game/gaps.ts is for
 // the game). Each says where it comes from. The lead may move any of them into config/showcase.json.
+import { WATCH_SEAT } from "./watch-seat";
+
 export const handsTuning = {
   /** A pinch closes on a thing at this much and lets go below the second (the gap keeps a tremble from dropping it). */
   grabPinch: 0.7,
@@ -39,8 +41,13 @@ export const handsTuning = {
   /** The watch shows when the back of the left wrist faces the eyes this squarely (cosine) and within this distance. */
   watchFacing: 0.85,
   watchWithinM: 0.6,
-  /** The watch's own button, in the left wrist's frame, and how near a fingertip must be. (The help's two items: src/hands/watch.ts, from src/ui/help.ts.) */
-  watchButton: [0, 0.022, 0.035] as [number, number, number],
+  /**
+   * The watch's own button with the sleeve straight, in the left wrist's frame, and how near a fingertip must be. It
+   * is the middle of the watch's top at its one named place (watch-seat.ts, WATCH_SEAT), no number of its own; what a
+   * fingertip presses on a frame is watchButton(wrist) of watch-seat.ts, which follows the seat as the wrist bends.
+   * (The help's two items: src/hands/watch.ts, from src/ui/help.ts.)
+   */
+  watchButton: [WATCH_SEAT.atM[0], WATCH_SEAT.atM[1] + WATCH_SEAT.topAboveSeatMm / 1000, WATCH_SEAT.atM[2]] as [number, number, number],
   watchTouchM: 0.022,
   /** A free hand this near a card of the held fan is still choosing cards: the draw is not counted yet. */
   fanReachM: 0.2,
