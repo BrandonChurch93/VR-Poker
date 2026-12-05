@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 486 cut files heard; 460 pass (24 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 29 not failed and named to listen to first.
+Counts: 489 cut files heard; 462 pass (24 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 30 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -22,7 +22,7 @@ None.
 | `B7.17` | rest9 | Raise. No reason. | Race. No reason. | Race. No reason. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `E2.05` | rest9 | After the draw it's two stacks a bet. That's when it hurts. | After the draw, it's two stacks of bet, that's when it hurts. | After the draw, it's two stacks of bet. Heh, that's when it hurts. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
-## Not failed, to listen to first, with what was heard (29)
+## Not failed, to listen to first, with what was heard (30)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -33,6 +33,7 @@ None.
 | `A13.01` | rest.A13.m02 | Who dealt this? | WHO DELT THIS?! | WHO DELT THIS?! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A4.07` | rest.A4.m03 | Sal, it's you. | So, it's you. | So, it's you. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `B3.05` | rest.B3.m02 | Ohh, that one stung. I felt it from here. | Oh, that one stung! I felt it from here! | Oh, that one stung! I felt it from here! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
+| `C10.05` | rest.C10.m02 | For the kid's debt. | for the kids dead. | for the kids dead. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D1.157` | rest.D1.m14 | Jag älskar dig. | Yogelskade | Jörg Elsgårdet | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `D2.36` | rest.D2.m02 | How'd she take it? | And she'd take it. | Don't you think it? | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `D2.64` | rest.D2.m03 | I won it in spirit! | I WANT IT IN SPIRIT! | I WANT IT IN SPIRIT! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
@@ -65,7 +66,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (460)
+## Passed (462)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -158,6 +159,8 @@ None.
 | `B3.07` | rest.B3.m02 | Should have folded. | Tsk, tsk, should've folded. | Should have folded. | passed |
 | `B6.08` | rest.B6.m03 | I've had shorter marriages. | I've had shorter marriages. | not needed | passed |
 | `B6.r01` | rest.B6.m03 | (no words: a cue or a wordless sound) | Hahahaha | not needed | passed |
+| `C10.06` | rest.C10.m02 | So now I only owe fifty? | So now I only owe 50? | not needed | passed |
+| `C10.06a` | rest.C10.m02 | Sixty. That was interest. | 60. That was interest. | not needed | passed |
 | `C10.10` | rest.C10.m04 | Kid, go get the cards. | Kid, go get the cards. | not needed | passed |
 | `C10.11` | rest.C10.m04 | Why me? | Oh, why me? | Ugh, why me? | passed |
 | `C10.12` | rest.C10.m04 | You're closest to the floor. | You're closest to the floor. | not needed | passed |

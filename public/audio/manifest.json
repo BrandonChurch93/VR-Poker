@@ -16183,6 +16183,160 @@
     ]
    }
   },
+  "C10.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C10.05",
+     "seconds": 1.3,
+     "loop": null,
+     "lufs": -20.4,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "C10.05",
+     "take": 1,
+     "source": "audio/voice/cuts/C10.05.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.18
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "For",
+      "start": 0.06,
+      "end": 0.14
+     },
+     {
+      "w": "the",
+      "start": 0.22,
+      "end": 0.3
+     },
+     {
+      "w": "kid's",
+      "start": 0.38,
+      "end": 0.7
+     },
+     {
+      "w": "debt.",
+      "start": 0.78,
+      "end": 1.02
+     }
+    ]
+   }
+  },
+  "C10.06": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C10.06",
+     "seconds": 1.765,
+     "loop": null,
+     "lufs": -17.8,
+     "peakDb": -3.2,
+     "index": 0,
+     "id": "C10.06",
+     "take": 1,
+     "source": "audio/voice/cuts/C10.06.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.66
+    },
+    "firstWordAfterSound": 0.13,
+    "words": [
+     {
+      "w": "So",
+      "start": 0.16,
+      "end": 0.261
+     },
+     {
+      "w": "now",
+      "start": 0.361,
+      "end": 0.481
+     },
+     {
+      "w": "I",
+      "start": 0.622,
+      "end": 0.642
+     },
+     {
+      "w": "only",
+      "start": 0.742,
+      "end": 0.903
+     },
+     {
+      "w": "owe",
+      "start": 0.983,
+      "end": 1.083
+     },
+     {
+      "w": "fifty?",
+      "start": 1.163,
+      "end": 1.464
+     }
+    ]
+   }
+  },
+  "C10.06a": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C10.06a",
+     "seconds": 2.15,
+     "loop": null,
+     "lufs": -19.6,
+     "peakDb": -3.5,
+     "index": 0,
+     "id": "C10.06a",
+     "take": 1,
+     "source": "audio/voice/cuts/C10.06a.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.03
+    },
+    "firstWordAfterSound": 0.171,
+    "words": [
+     {
+      "w": "Sixty.",
+      "start": 0.201,
+      "end": 0.623
+     },
+     {
+      "w": "That",
+      "start": 1.145,
+      "end": 1.266
+     },
+     {
+      "w": "was",
+      "start": 1.326,
+      "end": 1.427
+     },
+     {
+      "w": "interest.",
+      "start": 1.527,
+      "end": 1.889
+     }
+    ]
+   }
+  },
   "C10.07": {
    "kind": "line",
    "pieces": [
@@ -30102,6 +30256,15 @@
    ]
   },
   {
+   "row": "C10.05",
+   "id": "C10.05",
+   "piece": "rest.C10.m02",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"For the kid's debt.\"; small.en heard \"for the kids dead.\"; medium.en heard \"for the kids dead.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended"
+   ]
+  },
+  {
    "row": "D1.157",
    "id": "D1.157",
    "piece": "rest.D1.m14",
@@ -31936,6 +32099,24 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Finally,\" starts at 0.21 s, the file sounds from 0.03 s, 0.18 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C10.06",
+   "id": "C10.06",
+   "piece": "rest.C10.m02",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"So\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C10.06a",
+   "id": "C10.06a",
+   "piece": "rest.C10.m02",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Sixty.\" starts at 0.201 s, the file sounds from 0.03 s, 0.171 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -76797,6 +76978,302 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Finally,\" starts at 0.21 s, the file sounds from 0.03 s, 0.18 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "C10.05",
+    "piece": "rest.C10.m02",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/C10.05.wav",
+    "gainDb": 0,
+    "seconds": 1.3,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.18
+     },
+     "firstWordAfterSound": 0.03,
+     "words": [
+      {
+       "w": "For",
+       "start": 0.06,
+       "end": 0.14
+      },
+      {
+       "w": "the",
+       "start": 0.22,
+       "end": 0.3
+      },
+      {
+       "w": "kid's",
+       "start": 0.38,
+       "end": 0.7
+      },
+      {
+       "w": "debt.",
+       "start": 0.78,
+       "end": 1.02
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C10.05.ogg",
+      "bytes": 12720,
+      "sha256": "c486bb48c8adc0a9",
+      "seconds": 1.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 62400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.300 s on disk against 1.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.4,
+      "timing": "public/audio/opus/voice/C10.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C10.05.mp3",
+      "bytes": 10964,
+      "sha256": "01aea66c55173375",
+      "seconds": 1.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 62400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.300 s on disk against 1.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -20.6,
+      "timing": "public/audio/mp3/voice/C10.05.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"For the kid's debt.\"; small.en heard \"for the kids dead.\"; medium.en heard \"for the kids dead.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended"
+    ]
+   },
+   {
+    "id": "C10.06",
+    "piece": "rest.C10.m02",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/C10.06.wav",
+    "gainDb": 0,
+    "seconds": 1.765,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.66
+     },
+     "firstWordAfterSound": 0.13,
+     "movedBy": {
+      "start": {
+       "w": "So",
+       "by": 0.36,
+       "timing": -0.2,
+       "tool": 0.16
+      },
+      "end": {
+       "w": "owe",
+       "by": 0.323,
+       "timing": 0.76,
+       "tool": 1.083
+      }
+     },
+     "words": [
+      {
+       "w": "So",
+       "start": 0.16,
+       "end": 0.261
+      },
+      {
+       "w": "now",
+       "start": 0.361,
+       "end": 0.481
+      },
+      {
+       "w": "I",
+       "start": 0.622,
+       "end": 0.642
+      },
+      {
+       "w": "only",
+       "start": 0.742,
+       "end": 0.903
+      },
+      {
+       "w": "owe",
+       "start": 0.983,
+       "end": 1.083
+      },
+      {
+       "w": "fifty?",
+       "start": 1.163,
+       "end": 1.464
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C10.06.ogg",
+      "bytes": 16802,
+      "sha256": "5af231b7fcf19bef",
+      "seconds": 1.765,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 84720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.765 s on disk against 1.765 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.2 dB against -3.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.8,
+      "timing": "public/audio/opus/voice/C10.06.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C10.06.mp3",
+      "bytes": 14612,
+      "sha256": "d552254e7dd66c96",
+      "seconds": 1.765,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 84720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.765 s on disk against 1.765 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -3.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/mp3/voice/C10.06.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"So\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "C10.06a",
+    "piece": "rest.C10.m02",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/C10.06a.wav",
+    "gainDb": 0,
+    "seconds": 2.15,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.03
+     },
+     "firstWordAfterSound": 0.171,
+     "movedBy": {
+      "start": {
+       "w": "interest.",
+       "by": 0.697,
+       "timing": 0.83,
+       "tool": 1.527
+      },
+      "end": {
+       "w": "was",
+       "by": 0.677,
+       "timing": 0.75,
+       "tool": 1.427
+      }
+     },
+     "words": [
+      {
+       "w": "Sixty.",
+       "start": 0.201,
+       "end": 0.623
+      },
+      {
+       "w": "That",
+       "start": 1.145,
+       "end": 1.266
+      },
+      {
+       "w": "was",
+       "start": 1.326,
+       "end": 1.427
+      },
+      {
+       "w": "interest.",
+       "start": 1.527,
+       "end": 1.889
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C10.06a.ogg",
+      "bytes": 19032,
+      "sha256": "5a4b727834b7b28d",
+      "seconds": 2.15,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 103200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.150 s on disk against 2.150 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -19.6,
+      "timing": "public/audio/opus/voice/C10.06a.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C10.06a.mp3",
+      "bytes": 17684,
+      "sha256": "9e68d9e6a2975b82",
+      "seconds": 2.15,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 103200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.150 s on disk against 2.150 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.3 dB against -3.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.8,
+      "timing": "public/audio/mp3/voice/C10.06a.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Sixty.\" starts at 0.201 s, the file sounds from 0.03 s, 0.171 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

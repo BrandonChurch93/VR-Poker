@@ -59733,6 +59733,238 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:53 PM MT",
    "file": "out/work/sound/rest-cuts/C10.01.take1/C10.01.wav"
+  },
+  "70052f9c91c3708233a67bd7da75cab0b2d600df17c9b93216461618ccfd1a10:small.en": {
+   "text": "For the kid's debt. So now I only owe 50? Sixty. That was interest.",
+   "words": [
+    {
+     "w": "For",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.562
+    },
+    {
+     "w": "the",
+     "start": 0.3,
+     "end": 0.44,
+     "p": 0.992
+    },
+    {
+     "w": "kid's",
+     "start": 0.44,
+     "end": 0.82,
+     "p": 0.737
+    },
+    {
+     "w": "debt.",
+     "start": 0.82,
+     "end": 1.14,
+     "p": 0.441
+    },
+    {
+     "w": "So",
+     "start": 1.6,
+     "end": 1.84,
+     "p": 0.915
+    },
+    {
+     "w": "now",
+     "start": 1.84,
+     "end": 2.06,
+     "p": 0.924
+    },
+    {
+     "w": "I",
+     "start": 2.06,
+     "end": 2.26,
+     "p": 0.956
+    },
+    {
+     "w": "only",
+     "start": 2.26,
+     "end": 2.44,
+     "p": 0.984
+    },
+    {
+     "w": "owe",
+     "start": 2.44,
+     "end": 2.64,
+     "p": 0.996
+    },
+    {
+     "w": "50?",
+     "start": 2.64,
+     "end": 2.92,
+     "p": 0.76
+    },
+    {
+     "w": "Sixty.",
+     "start": 3.54,
+     "end": 3.98,
+     "p": 0.619
+    },
+    {
+     "w": "That",
+     "start": 4.6,
+     "end": 4.68,
+     "p": 0.994
+    },
+    {
+     "w": "was",
+     "start": 4.68,
+     "end": 4.82,
+     "p": 0.998
+    },
+    {
+     "w": "interest.",
+     "start": 4.82,
+     "end": 5.2,
+     "p": 0.977
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:54 PM MT",
+   "file": "audio/voice/source/rest.C10.m02.take1.wav"
+  },
+  "eb1c8e94fd8154efcc201a4328e5e09642aa7af641daa3f3e5640394a9c75dfd:small.en": {
+   "text": "for the kids dead.",
+   "words": [
+    {
+     "w": "for",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.607
+    },
+    {
+     "w": "the",
+     "start": 0.2,
+     "end": 0.34,
+     "p": 0.974
+    },
+    {
+     "w": "kids",
+     "start": 0.34,
+     "end": 0.58,
+     "p": 0.658
+    },
+    {
+     "w": "dead.",
+     "start": 0.58,
+     "end": 0.96,
+     "p": 0.872
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:55 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.C10.m02.take1/C10.05.wav"
+  },
+  "5927d167d92cd4f6acbf279ce8b1a897cc6a815e1163351d639dd142e9bc8ac8:small.en": {
+   "text": "So now I only owe 50?",
+   "words": [
+    {
+     "w": "So",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.843
+    },
+    {
+     "w": "now",
+     "start": 0.3,
+     "end": 0.5,
+     "p": 0.911
+    },
+    {
+     "w": "I",
+     "start": 0.5,
+     "end": 0.7,
+     "p": 0.956
+    },
+    {
+     "w": "only",
+     "start": 0.7,
+     "end": 0.9,
+     "p": 0.992
+    },
+    {
+     "w": "owe",
+     "start": 0.9,
+     "end": 1.06,
+     "p": 0.974
+    },
+    {
+     "w": "50?",
+     "start": 1.06,
+     "end": 1.32,
+     "p": 0.714
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:55 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.C10.m02.take1/C10.06.wav"
+  },
+  "a5c9b30f321563f627525b9895fd83f0639776df0ea56021da68a7058553d235:small.en": {
+   "text": "60. That was interest.",
+   "words": [
+    {
+     "w": "60.",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.747
+    },
+    {
+     "w": "That",
+     "start": 1.2,
+     "end": 1.28,
+     "p": 0.974
+    },
+    {
+     "w": "was",
+     "start": 1.28,
+     "end": 1.42,
+     "p": 0.997
+    },
+    {
+     "w": "interest.",
+     "start": 1.42,
+     "end": 1.78,
+     "p": 0.966
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:55 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.C10.m02.take1/C10.06a.wav"
+  },
+  "eb1c8e94fd8154efcc201a4328e5e09642aa7af641daa3f3e5640394a9c75dfd:medium.en": {
+   "text": "for the kids dead.",
+   "words": [
+    {
+     "w": "for",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.61
+    },
+    {
+     "w": "the",
+     "start": 0.22,
+     "end": 0.36,
+     "p": 0.992
+    },
+    {
+     "w": "kids",
+     "start": 0.36,
+     "end": 0.64,
+     "p": 0.823
+    },
+    {
+     "w": "dead.",
+     "start": 0.64,
+     "end": 0.96,
+     "p": 0.721
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:55 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.C10.m02.take1/C10.05.wav"
   }
  },
  "rows": {
@@ -83967,6 +84199,171 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:53 PM MT"
+  },
+  "C10.05": {
+   "id": "C10.05",
+   "piece": "rest.C10.m02",
+   "take": "rest.C10.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "For the kid's debt.",
+   "cut": {
+    "file": "audio/voice/source/rest.C10.m02.take1.wav",
+    "start": 0.1,
+    "end": 1.4
+   },
+   "sha256": "eb1c8e94fd8154ef",
+   "first": {
+    "model": "small.en",
+    "heard": "for the kids dead.",
+    "pass": false,
+    "want": [
+     "for",
+     "the",
+     "kids",
+     "debt"
+    ],
+    "got": [
+     "for",
+     "the",
+     "kids",
+     "dead"
+    ],
+    "missing": [
+     "debt"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "dead"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "for the kids dead.",
+    "pass": false,
+    "want": [
+     "for",
+     "the",
+     "kids",
+     "debt"
+    ],
+    "got": [
+     "for",
+     "the",
+     "kids",
+     "dead"
+    ],
+    "missing": [
+     "debt"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "dead"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 12:55 PM MT"
+  },
+  "C10.06": {
+   "id": "C10.06",
+   "piece": "rest.C10.m02",
+   "take": "rest.C10.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "So now I only owe fifty?",
+   "cut": {
+    "file": "audio/voice/source/rest.C10.m02.take1.wav",
+    "start": 1.56,
+    "end": 3.325
+   },
+   "sha256": "5927d167d92cd4f6",
+   "first": {
+    "model": "small.en",
+    "heard": "So now I only owe 50?",
+    "pass": true,
+    "want": [
+     "so",
+     "now",
+     "i",
+     "only",
+     "owe",
+     "fifty"
+    ],
+    "got": [
+     "so",
+     "now",
+     "i",
+     "only",
+     "owe",
+     "fifty"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:55 PM MT"
+  },
+  "C10.06a": {
+   "id": "C10.06a",
+   "piece": "rest.C10.m02",
+   "take": "rest.C10.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Sixty. That was interest.",
+   "cut": {
+    "file": "audio/voice/source/rest.C10.m02.take1.wav",
+    "start": 3.41,
+    "end": 5.56
+   },
+   "sha256": "a5c9b30f321563f6",
+   "first": {
+    "model": "small.en",
+    "heard": "60. That was interest.",
+    "pass": true,
+    "want": [
+     "sixty",
+     "that",
+     "was",
+     "interest"
+    ],
+    "got": [
+     "sixty",
+     "that",
+     "was",
+     "interest"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:55 PM MT"
   }
  }
 }

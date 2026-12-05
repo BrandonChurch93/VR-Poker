@@ -1,0 +1,341 @@
+{
+ "id": "C10.06a",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.C10.m02",
+ "take": "rest.C10.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a correction] Sixty. That was interest.",
+ "scene": {
+  "file": "audio/voice/source/rest.C10.m02.take1.wav",
+  "start": 3.41,
+  "end": 5.56
+ },
+ "seconds": 2.15,
+ "words": {
+  "start": -0.45,
+  "end": 1.71
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.201
+  },
+  {
+   "c": "S",
+   "start": 0.201,
+   "end": 0.301
+  },
+  {
+   "c": "i",
+   "start": 0.301,
+   "end": 0.362
+  },
+  {
+   "c": "x",
+   "start": 0.362,
+   "end": 0.502
+  },
+  {
+   "c": "t",
+   "start": 0.502,
+   "end": 0.603
+  },
+  {
+   "c": "y",
+   "start": 0.603,
+   "end": 0.623
+  },
+  {
+   "c": ".",
+   "start": 0.623,
+   "end": 0.623
+  },
+  {
+   "c": " ",
+   "start": 0.623,
+   "end": 1.145
+  },
+  {
+   "c": "T",
+   "start": 1.145,
+   "end": 1.165
+  },
+  {
+   "c": "h",
+   "start": 1.165,
+   "end": 1.226
+  },
+  {
+   "c": "a",
+   "start": 1.226,
+   "end": 1.246
+  },
+  {
+   "c": "t",
+   "start": 1.246,
+   "end": 1.266
+  },
+  {
+   "c": " ",
+   "start": 1.266,
+   "end": 1.326
+  },
+  {
+   "c": "w",
+   "start": 1.326,
+   "end": 1.386
+  },
+  {
+   "c": "a",
+   "start": 1.386,
+   "end": 1.407
+  },
+  {
+   "c": "s",
+   "start": 1.407,
+   "end": 1.427
+  },
+  {
+   "c": " ",
+   "start": 1.427,
+   "end": 1.527
+  },
+  {
+   "c": "i",
+   "start": 1.527,
+   "end": 1.547
+  },
+  {
+   "c": "n",
+   "start": 1.547,
+   "end": 1.628
+  },
+  {
+   "c": "t",
+   "start": 1.628,
+   "end": 1.668
+  },
+  {
+   "c": "e",
+   "start": 1.668,
+   "end": 1.708
+  },
+  {
+   "c": "r",
+   "start": 1.708,
+   "end": 1.768
+  },
+  {
+   "c": "e",
+   "start": 1.768,
+   "end": 1.808
+  },
+  {
+   "c": "s",
+   "start": 1.808,
+   "end": 1.869
+  },
+  {
+   "c": "t",
+   "start": 1.869,
+   "end": 1.889
+  },
+  {
+   "c": ".",
+   "start": 1.889,
+   "end": 1.889
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Sixty.",
+   "start": 0.201,
+   "end": 0.623
+  },
+  {
+   "w": "That",
+   "start": 1.145,
+   "end": 1.266
+  },
+  {
+   "w": "was",
+   "start": 1.326,
+   "end": 1.427
+  },
+  {
+   "w": "interest.",
+   "start": 1.527,
+   "end": 1.889
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a5c9b30f321563f6",
+  "sound": {
+   "from": 0.03,
+   "to": 2.03
+  },
+  "firstWordAfterSound": 0.171,
+  "movedBy": {
+   "start": {
+    "w": "interest.",
+    "by": 0.697,
+    "timing": 0.83,
+    "tool": 1.527
+   },
+   "end": {
+    "w": "was",
+    "by": 0.677,
+    "timing": 0.75,
+    "tool": 1.427
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Sixty."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.46,
+   "end": -0.45
+  },
+  {
+   "c": "S",
+   "start": -0.45,
+   "end": -0.343
+  },
+  {
+   "c": "i",
+   "start": -0.343,
+   "end": -0.237
+  },
+  {
+   "c": "x",
+   "start": -0.237,
+   "end": -0.13
+  },
+  {
+   "c": "t",
+   "start": -0.13,
+   "end": -0.05
+  },
+  {
+   "c": "y",
+   "start": -0.05,
+   "end": 0.03
+  },
+  {
+   "c": ".",
+   "start": 0.03,
+   "end": 0.27
+  },
+  {
+   "c": " ",
+   "start": 0.27,
+   "end": 0.51
+  },
+  {
+   "c": "T",
+   "start": 0.51,
+   "end": 0.53
+  },
+  {
+   "c": "h",
+   "start": 0.53,
+   "end": 0.55
+  },
+  {
+   "c": "a",
+   "start": 0.55,
+   "end": 0.57
+  },
+  {
+   "c": "t",
+   "start": 0.57,
+   "end": 0.59
+  },
+  {
+   "c": " ",
+   "start": 0.59,
+   "end": 0.67
+  },
+  {
+   "c": "w",
+   "start": 0.67,
+   "end": 0.697
+  },
+  {
+   "c": "a",
+   "start": 0.697,
+   "end": 0.723
+  },
+  {
+   "c": "s",
+   "start": 0.723,
+   "end": 0.75
+  },
+  {
+   "c": " ",
+   "start": 0.75,
+   "end": 0.83
+  },
+  {
+   "c": "i",
+   "start": 0.83,
+   "end": 0.89
+  },
+  {
+   "c": "n",
+   "start": 0.89,
+   "end": 0.95
+  },
+  {
+   "c": "t",
+   "start": 0.95,
+   "end": 1.01
+  },
+  {
+   "c": "e",
+   "start": 1.01,
+   "end": 1.07
+  },
+  {
+   "c": "r",
+   "start": 1.07,
+   "end": 1.13
+  },
+  {
+   "c": "e",
+   "start": 1.13,
+   "end": 1.19
+  },
+  {
+   "c": "s",
+   "start": 1.19,
+   "end": 1.25
+  },
+  {
+   "c": "t",
+   "start": 1.25,
+   "end": 1.31
+  },
+  {
+   "c": ".",
+   "start": 1.31,
+   "end": 1.71
+  }
+ ]
+}
