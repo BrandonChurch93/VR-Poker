@@ -1,0 +1,54 @@
+{
+ "hair_film": {
+  "points": 5098,
+  "edges": 15095,
+  "triangles": 9998,
+  "edgesOnTheCut": 196,
+  "edgesOfMoreThanTwo": 0,
+  "pieces": 1,
+  "eulerNumber": 1,
+  "foldedOverByTheReducer": {
+   "foldedOver": 22,
+   "mendedByTurningAnEdge": 17,
+   "takenOutAndFilled": 5,
+   "trianglesOfTheFilling": 3,
+   "trianglesFillingSmallHoles": 0,
+   "trianglesTakenAtEdgesOfMoreThanTwo": 0,
+   "trianglesHangingByAPointDropped": 0,
+   "groupsHangingByAPoint": 0,
+   "foldedOverAfter": 3
+  },
+  "scrapPointsDropped": 0,
+  "edgesOnTheCutBeforeAndAfterEvening": [
+   3441,
+   221
+  ],
+  "leastEdgeOnTheCut": 0.006
+ },
+ "hair_rough": {
+  "points": 844,
+  "edges": 2439,
+  "triangles": 1596,
+  "edgesOnTheCut": 90,
+  "edgesOfMoreThanTwo": 0,
+  "pieces": 1,
+  "eulerNumber": 1,
+  "foldedOverByTheReducer": {
+   "foldedOver": 11,
+   "mendedByTurningAnEdge": 8,
+   "takenOutAndFilled": 3,
+   "trianglesOfTheFilling": 0,
+   "trianglesFillingSmallHoles": 0,
+   "trianglesTakenAtEdgesOfMoreThanTwo": 0,
+   "trianglesHangingByAPointDropped": 0,
+   "groupsHangingByAPoint": 0,
+   "foldedOverAfter": 0
+  },
+  "scrapPointsDropped": 0,
+  "edgesOnTheCutBeforeAndAfterEvening": [
+   3441,
+   100
+  ],
+  "leastEdgeOnTheCut": 0.014
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "file": "sal.hair.views.jpg",
+ "rows": [
+  "front",
+  "side",
+  "back"
+ ],
+ "columns": [
+  "the sheet (copy): F1 rest / P1 profile / P1 back",
+  "his file's hair, cut out",
+  "film tier",
+  "rough tier"
+ ],
+ "pxPerMm": 1.5,
+ "frameMm": [
+  340.0,
+  400.0
+ ],
+ "eyeLine": "the middle row of every picture",
+ "sheetPanels": {
+  "front": {
+   "sheet": "F1.png",
+   "mmPerPx": 0.4632,
+   "midX": 597.45,
+   "eyeY": 346.4,
+   "clip": [
+    0,
+    0,
+    1196,
+    892
+   ]
+  },
+  "side": {
+   "sheet": "P1.png",
+   "mmPerPx": 0.9328,
+   "midX": 1378,
+   "eyeY": 287,
+   "clip": [
+    1000,
+    0,
+    1560,
+    900
+   ]
+  },
+  "back": {
+   "sheet": "P1.png",
+   "mmPerPx": 0.9328,
+   "midX": 1942.5,
+   "eyeY": 287,
+   "clip": [
+    1650,
+    0,
+    2330,
+    900
+   ]
+  }
+ },
+ "views": {
+  "mmToAUnit": 535.0,
+  "eye": [
+   0.0,
+   0.492,
+   0.249
+  ],
+  "pxPerMm": 1.5,
+  "frameMm": [
+   340.0,
+   400.0
+  ],
+  "sideCentreMm": 130.0,
+  "sideFaces": "right",
+  "views": {
+   "front": {
+    "lookAlong": [
+     0,
+     0,
+     -1
+    ],
+    "picturesRight": [
+     1,
+     0,
+     0
+    ],
+    "centre": [
+     0.0,
+     0.492,
+     0
+    ]
+   },
+   "back": {
+    "lookAlong": [
+     0,
+     0,
+     1
+    ],
+    "picturesRight": [
+     -1,
+     0,
+     0
+    ],
+    "centre": [
+     0.0,
+     0.492,
+     0
+    ]
+   },
+   "side": {
+    "lookAlong": [
+     1,
+     0,
+     0
+    ],
+    "picturesRight": [
+     0,
+     0,
+     1
+    ],
+    "centre": [
+     0,
+     0.492,
+     0.006009345794392523
+    ]
+   }
+  }
+ }
+}

@@ -227,3 +227,32 @@ The dark scraps along the collar line. STATED from the picture: in the column of
 STATED from the pictures, further: the rough tier shows a field of small dots on the crown in its side and back views (the film tier does not); cause not yet named. In `donnie.hair.pictures.jpg` the light streaks outside the chart are fewer than at 1:03; light patches stay at two places on the film's edge, and one small light speck stands inside the rough tier's chart.
 
 UNKNOWN: how either tier draws in the game; whether the one-sided material shows a gap from below the fringe. Both are his head builder's to draw (B1002 (3)).
+
+## Sal's hair as a piece of its own, run 1:30 to 1:32 PM MT
+
+`sh tripo_hair_all.sh /tmp/tripo sal /tmp/tripo/out/hair 10000 1600 -1e9 -1e9 535`. No plane and no under-turn cut. The tiers' sizes are the hair builder's own first guess (his hair is a band round the back of a bald head, 0.144 square units against Donnie's 0.860): film 10,000 triangles, rough 1,600, before the rim.
+
+MEASURED (`sal.hair.prep.json`, `sal.hair.reduce.json`, `sal.hair.film.json`, `sal.hair.rough.json`, `sal.hair.check.json`):
+
+| | film | rough |
+|---|---|---|
+| points in the file (after unwrapping and rim) | 5,294 | 934 |
+| triangles (of them the rim) | 10,390 (392) | 1,776 (180) |
+| charts; seam edges; loops of the cut | 1; 0; 1 (196 points) | 1; 0; 1 (90 points) |
+| share of the square the chart fills (drawn against summed); the chart's box | 16.9% (0.1692 against 0.1689); u 0 to 0.275, v 0 to 1 | 17.5% (0.1754 against 0.1751); u 0 to 0.281, v 0 to 1 |
+| stretch by area at the 5th, 50th, 95th hundredth | 0.88, 0.98, 1.17 | 0.85, 0.99, 1.21 |
+| points to his nearest point: mean, 99th hundredth, most (mm at 535 to a unit) | 0.12, 0.28, 0.83 | 0.24, 0.68, 1.01 |
+| folded over by the reducer, before and after the mend | 22, 3 | 11, 0 |
+| GLB bytes (points and triangles alone) | 585,608 with TANGENT and the two 1024 pictures (316,454) | 41,728 (40,544) |
+| texels more than 30 degrees off the middle of their eight neighbours: mean of 16 rays against one ray | 0.11% against 0.33% | 1.73% against 4.55% |
+| sha256 | b68a89e2f498eed01def00267a051557ce835e79cb7fc424896fabd2a4d3c3ce | 6b53c21663a529bfd3512bc559f52766cf88e2872da87d98788b7bb12ee0ba58 |
+
+Prep: 930,558 triangles of kind 2; light line 114.8 (hair's luminance 79.0 at the middle, 93.4 at the 99th hundredth); 4 triangles pulled off the edge in 2 rounds; the piece 930,554 triangles, one loop of 3,567 points.
+
+The band unwraps with no seam as one tall strip, so the chart stands in the left 28% of the square and the rest of the picture is fill. Texels to a square unit of hair are still more than Donnie's (about 1.2 million against 0.95 million at 1024). A head builder who joins it into his atlas takes the chart's box alone.
+
+Material `sal_clay_hair`, roughness 0.6637 (the mean of his file's roughness picture over the hair), metal 0, one-sided.
+
+`sal.hair.views.jpg`: rows front, side, back; columns the sheet (copies of F1 and P1), his file's hair cut out, film, rough. The sheet's profile faces right, so the side view is drawn from his right (`--sideFaces right`). The sheet's panel numbers are in `sal.hair.panels.json`, MEASURED by the hair's builder from the eye marks, the profile's eye column by eye. STATED from the picture: the three hair columns show the same outline and the same strands in all three views; his file's hair is rose-brown where the sheet's is grey-brown; in the front view of the rough tier a thin dark line runs across the opening from one side tuft to the other, and fainter bits of the same in the film tier (the turned-in rim of the band's upper edge seen from in front with no head inside).
+
+UNKNOWN: how either tier draws in the game; how it sits on his reduced head.

@@ -1,0 +1,40 @@
+{
+ "label": "F1 rest / P1 profile / P1 back",
+ "how": "MEASURED by the hair's builder on copies in /tmp/ref, not by Sal's head builder: the two dark eye marks of the sheet's rest face (F1: columns 503.2 and 691.7, rows 347.7 and 345.1; P1's front figure: columns 469.2 and 562.8, row 287) set against the distance between the middles of the two eye whites in his file (0.1632 units = 87.3 mm at 535 mm a unit, STATED by his head builder). The profile's eye front (column 1378, by eye from the copy; the profile faces right) and the back view's middle (the middle of the hair's columns, 1827 to 2058) are read from the copy of P1.",
+ "front": {
+  "sheet": "F1.png",
+  "mmPerPx": 0.4632,
+  "midX": 597.45,
+  "eyeY": 346.4,
+  "clip": [
+   0,
+   0,
+   1196,
+   892
+  ]
+ },
+ "side": {
+  "sheet": "P1.png",
+  "mmPerPx": 0.9328,
+  "midX": 1378,
+  "eyeY": 287,
+  "clip": [
+   1000,
+   0,
+   1560,
+   900
+  ]
+ },
+ "back": {
+  "sheet": "P1.png",
+  "mmPerPx": 0.9328,
+  "midX": 1942.5,
+  "eyeY": 287,
+  "clip": [
+   1650,
+   0,
+   2330,
+   900
+  ]
+ }
+}
