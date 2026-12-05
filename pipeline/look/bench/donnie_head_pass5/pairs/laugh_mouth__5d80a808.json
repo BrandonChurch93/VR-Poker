@@ -1,0 +1,134 @@
+{
+ "sheet": {
+  "wide": {
+   "px": 204,
+   "ofPupils": 1.107,
+   "cornerColumns": [
+    198,
+    401
+   ],
+   "cornerRows": [
+    420.5,
+    427.5
+   ],
+   "widestRow": 435
+  },
+  "tall": {
+   "px": 65.6,
+   "ofPupils": 0.356,
+   "upperEdgeRowAtMiddle": 425.9,
+   "lowerEdgeRowAtMiddle": 490.4
+  },
+  "cornersOverMiddlePx": 1.9,
+  "upperTeeth": {
+   "px": 19.0,
+   "ofPupils": 0.103
+  },
+  "lowerTeeth": {
+   "pixels": 454,
+   "columns": [
+    250,
+    330
+   ],
+   "rowsAtColumnsFromTheMiddle": {
+    "-40": [
+     476,
+     481
+    ],
+    "-20": [
+     482,
+     490
+    ],
+    "0": [
+     485,
+     492
+    ],
+    "20": [
+     485,
+     488
+    ],
+    "40": null
+   }
+  },
+  "inside": {
+   "colour": [
+    64,
+    21,
+    20
+   ],
+   "pixels": 5420
+  },
+  "greyAtTheSides": 0,
+  "openingPixels": 7559
+ },
+ "render": {
+  "wide": {
+   "px": 202,
+   "ofPupils": 1.096,
+   "cornerColumns": [
+    199,
+    400
+   ],
+   "cornerRows": [
+    423.5,
+    423.5
+   ],
+   "widestRow": 437
+  },
+  "tall": {
+   "px": 65.9,
+   "ofPupils": 0.358,
+   "upperEdgeRowAtMiddle": 426.0,
+   "lowerEdgeRowAtMiddle": 490.9
+  },
+  "cornersOverMiddlePx": 2.5,
+  "upperTeeth": {
+   "px": 13.0,
+   "ofPupils": 0.071
+  },
+  "lowerTeeth": {
+   "pixels": 877,
+   "columns": [
+    260,
+    398
+   ],
+   "rowsAtColumnsFromTheMiddle": {
+    "-40": [
+     481,
+     483
+    ],
+    "-20": [
+     483,
+     490
+    ],
+    "0": [
+     485,
+     491
+    ],
+    "20": [
+     483,
+     525
+    ],
+    "40": [
+     481,
+     513
+    ]
+   }
+  },
+  "inside": {
+   "colour": [
+    52,
+    17,
+    16
+   ],
+   "pixels": 4793
+  },
+  "greyAtTheSides": 65,
+  "openingPixels": 6463
+ },
+ "renderOverSheet": {
+  "wide": 0.99,
+  "tall": 1.005,
+  "upperTeeth": 0.684
+ }
+}
