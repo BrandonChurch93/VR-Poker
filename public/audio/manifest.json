@@ -6335,6 +6335,84 @@
     ]
    }
   },
+  "A6.63": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.63",
+     "seconds": 4.33,
+     "loop": null,
+     "lufs": -21.3,
+     "peakDb": -3.5,
+     "index": 0,
+     "id": "A6.63",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.63.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 4.21
+    },
+    "firstWordAfterSound": 0.02,
+    "words": [
+     {
+      "w": "Raise",
+      "start": 0.05,
+      "end": 0.29
+     },
+     {
+      "w": "it",
+      "start": 0.37,
+      "end": 0.41
+     },
+     {
+      "w": "again,",
+      "start": 0.45,
+      "end": 0.77
+     },
+     {
+      "w": "I'm",
+      "start": 1.09,
+      "end": 1.17
+     },
+     {
+      "w": "not",
+      "start": 1.29,
+      "end": 1.41
+     },
+     {
+      "w": "scared.",
+      "start": 1.49,
+      "end": 1.81
+     },
+     {
+      "w": "I'm",
+      "start": 3.17,
+      "end": 3.25
+     },
+     {
+      "w": "a",
+      "start": 3.33,
+      "end": 3.37
+     },
+     {
+      "w": "little",
+      "start": 3.41,
+      "end": 3.65
+     },
+     {
+      "w": "scared.",
+      "start": 3.73,
+      "end": 4.05
+     }
+    ]
+   }
+  },
   "A6.64": {
    "kind": "line",
    "pieces": [
@@ -43545,6 +43623,119 @@
       },
       "lufs": -20.5,
       "timing": "public/audio/mp3/voice/A6.58.json"
+     }
+    }
+   },
+   {
+    "id": "A6.63",
+    "piece": "A6.63",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.63.wav",
+    "gainDb": 0,
+    "seconds": 4.33,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 4.21
+     },
+     "firstWordAfterSound": 0.02,
+     "words": [
+      {
+       "w": "Raise",
+       "start": 0.05,
+       "end": 0.29
+      },
+      {
+       "w": "it",
+       "start": 0.37,
+       "end": 0.41
+      },
+      {
+       "w": "again,",
+       "start": 0.45,
+       "end": 0.77
+      },
+      {
+       "w": "I'm",
+       "start": 1.09,
+       "end": 1.17
+      },
+      {
+       "w": "not",
+       "start": 1.29,
+       "end": 1.41
+      },
+      {
+       "w": "scared.",
+       "start": 1.49,
+       "end": 1.81
+      },
+      {
+       "w": "I'm",
+       "start": 3.17,
+       "end": 3.25
+      },
+      {
+       "w": "a",
+       "start": 3.33,
+       "end": 3.37
+      },
+      {
+       "w": "little",
+       "start": 3.41,
+       "end": 3.65
+      },
+      {
+       "w": "scared.",
+       "start": 3.73,
+       "end": 4.05
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.63.ogg",
+      "bytes": 36672,
+      "sha256": "2677d4bdfa4c220e",
+      "seconds": 4.33,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 207840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.330 s on disk against 4.330 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -21.3,
+      "timing": "public/audio/opus/voice/A6.63.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.63.mp3",
+      "bytes": 35156,
+      "sha256": "c4114c6382f431b1",
+      "seconds": 4.33,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 207840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.330 s on disk against 4.330 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -3.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.3,
+      "timing": "public/audio/mp3/voice/A6.63.json"
      }
     }
    },

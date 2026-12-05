@@ -33968,6 +33968,142 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:42 AM MT",
    "file": "out/work/sound/rest-cuts/A9.26.take1/A9.26.wav"
+  },
+  "8f1d7b8c36eef309c937448c33ec545af0f1f839ff34be300956bb1332f29d53:small.en": {
+   "text": "Raise it again! I'm not scared. I'm a little scared.",
+   "words": [
+    {
+     "w": "Raise",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.864
+    },
+    {
+     "w": "it",
+     "start": 0.3,
+     "end": 0.46,
+     "p": 0.993
+    },
+    {
+     "w": "again!",
+     "start": 0.46,
+     "end": 0.74,
+     "p": 0.994
+    },
+    {
+     "w": "I'm",
+     "start": 1.06,
+     "end": 1.22,
+     "p": 0.991
+    },
+    {
+     "w": "not",
+     "start": 1.22,
+     "end": 1.38,
+     "p": 0.999
+    },
+    {
+     "w": "scared.",
+     "start": 1.38,
+     "end": 1.78,
+     "p": 0.997
+    },
+    {
+     "w": "I'm",
+     "start": 2.74,
+     "end": 3.34,
+     "p": 0.881
+    },
+    {
+     "w": "a",
+     "start": 3.34,
+     "end": 3.42,
+     "p": 0.919
+    },
+    {
+     "w": "little",
+     "start": 3.42,
+     "end": 3.56,
+     "p": 0.994
+    },
+    {
+     "w": "scared.",
+     "start": 3.56,
+     "end": 3.96,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:42 AM MT",
+   "file": "audio/voice/source/A6.63.take1.wav"
+  },
+  "c882011d45e69b0d02b5569147b2b16810a762c8cdf6db4000f64450ef4cde0b:small.en": {
+   "text": "Raise it again! I'm not scared. I'm a little scared.",
+   "words": [
+    {
+     "w": "Raise",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.863
+    },
+    {
+     "w": "it",
+     "start": 0.28,
+     "end": 0.44,
+     "p": 0.991
+    },
+    {
+     "w": "again!",
+     "start": 0.44,
+     "end": 0.7,
+     "p": 0.994
+    },
+    {
+     "w": "I'm",
+     "start": 1.04,
+     "end": 1.2,
+     "p": 0.991
+    },
+    {
+     "w": "not",
+     "start": 1.2,
+     "end": 1.34,
+     "p": 0.999
+    },
+    {
+     "w": "scared.",
+     "start": 1.34,
+     "end": 1.74,
+     "p": 0.997
+    },
+    {
+     "w": "I'm",
+     "start": 2.74,
+     "end": 3.3,
+     "p": 0.884
+    },
+    {
+     "w": "a",
+     "start": 3.3,
+     "end": 3.4,
+     "p": 0.913
+    },
+    {
+     "w": "little",
+     "start": 3.4,
+     "end": 3.54,
+     "p": 0.994
+    },
+    {
+     "w": "scared.",
+     "start": 3.54,
+     "end": 3.92,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:42 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.63.take1/A6.63.wav"
   }
  },
  "rows": {
@@ -45910,6 +46046,62 @@
     ],
     "got": [
      "straight"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:42 AM MT"
+  },
+  "A6.63": {
+   "id": "A6.63",
+   "piece": "rest9",
+   "take": "A6.63.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Raise it again, I'm not scared. I'm a little scared.",
+   "cut": {
+    "file": "audio/voice/source/A6.63.take1.wav",
+    "start": 0.03,
+    "end": 4.36
+   },
+   "sha256": "c882011d45e69b0d",
+   "first": {
+    "model": "small.en",
+    "heard": "Raise it again! I'm not scared. I'm a little scared.",
+    "pass": true,
+    "want": [
+     "raise",
+     "it",
+     "again",
+     "im",
+     "not",
+     "scared",
+     "im",
+     "a",
+     "little",
+     "scared"
+    ],
+    "got": [
+     "raise",
+     "it",
+     "again",
+     "im",
+     "not",
+     "scared",
+     "im",
+     "a",
+     "little",
+     "scared"
     ],
     "missing": [],
     "twice": [],
