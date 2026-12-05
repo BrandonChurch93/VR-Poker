@@ -1121,6 +1121,12 @@ def lay_piece(skin, spec, nu, nv):
         cx, cz = np.convolve(ext(cx), g, mode="valid"), np.convolve(ext(cz), g, mode="valid")
     tx, tz = np.gradient(cx), np.gradient(cz)
     tl = np.hypot(tx, tz); nx, nz = -tz / tl, tx / tl
+    # the outline's ends: over the last `tipRoundMm` (the hanging end) and the first `partRoundMm` (at the parting)
+    # the strip narrows as a half round does, so the end is a rounded tip and not a square cut
+    for key, d_end in (("tipRoundMm", seg[-1] - us), ("partRoundMm", us)):
+        if spec.get(key):
+            q = np.clip(d_end / spec[key], 0.0, 1.0)
+            hh = hh * np.maximum(np.sqrt(1 - (1 - q) ** 2), spec.get("tipLeastShare", 0.1))
     verts, binds = [], []
     vs = np.linspace(-1, 1, nv)
     end = spec.get("endRound", 0.12)
@@ -1137,6 +1143,9 @@ def lay_piece(skin, spec, nu, nv):
             if "across" in spec and spec["across"]["periodMm"] >= 3 * seg[-1] / nu:        # strands that run across the strip (a combed mustache, brow hairs)
                 ac = spec["across"]
                 groove *= 1 + ac["deep"] * math.cos(2 * math.pi * (us[i] + ac.get("slantMm", 0.0) * v) / ac["periodMm"])
+            if spec.get("lowerThin"):
+                # hairs are rooted at the upper edge and lie down toward the lower one: the piece is thinner there
+                edge *= 1 - spec["lowerThin"] * 0.5 * (1 - v * (1.0 if nz[i] >= 0 else -1.0))
             t = spec["thick"] * edge * groove
             if j in (0, nv - 1) or i in (0, nu - 1):
                 t = -spec.get("tuck", 0.8)
@@ -1150,7 +1159,19 @@ def lay_piece(skin, spec, nu, nv):
     verts = np.array(verts)
     # where each point sits in the strand picture: the hairs run across the strip, slanted
     hr = spec.get("hairs", {"tileMm": 30.0, "slantMm": 0.0})
-    uv = np.array([((us[i] + hr["slantMm"] * vs[j]) / hr["tileMm"], vs[j] * hh[i] / 70.0) for i in range(nu) for j in range(nv)])
+    if "leanDeg" in hr:
+        # the hairs' direction is given on the front view: degrees from straight down, the lower end leaning away from
+        # the middle of the face, by millimetres along the line. A point of the strip belongs to the hair that crosses
+        # the middle line where a straight line through the point in that direction does.
+        la = np.array(hr["leanDeg"], float)
+        ang = np.radians(np.interp(us, la[:, 0], la[:, 1]))
+        side = 1.0 if cx.mean() > 0 else -1.0
+        dx, dz = side * np.sin(ang), -np.cos(ang)
+        along_t = (dx * tx + dz * tz) / tl; along_n = dx * nx + dz * nz
+        ratio = np.clip(along_t / np.where(np.abs(along_n) < 1e-6, 1e-6, along_n), -hr.get("mostSlant", 3.0), hr.get("mostSlant", 3.0))
+        uv = np.array([((us[i] - vs[j] * hh[i] * ratio[i]) / hr["tileMm"], vs[j] * hh[i] / 70.0) for i in range(nu) for j in range(nv)])
+    else:
+        uv = np.array([((us[i] + hr["slantMm"] * vs[j]) / hr["tileMm"], vs[j] * hh[i] / 70.0) for i in range(nu) for j in range(nv)])
     return verts, outward(verts, faces, np.array([0, -1.0, 0])), binds, uv
 
 
@@ -1294,6 +1315,52 @@ def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
         if np.abs(o).max() > 0:
             out[name] = o
     return out
+
+
+def out_of_skin(skin, V, faces, sh, core, ks):
+    """A piece of clay on the skin may not have the skin come out through it in any shape. For every shape that
+    moves the skin under the piece, each point of the piece that stood off the skin at rest is looked up against the
+    skin as that shape leaves it; where it would lie under the skin, or nearer than `clearMm` (or than it stood at
+    rest, if that is less), it is carried out along the skin's normal by what is missing. So that no single point
+    is pushed out of its row, each point also takes `spread` of the mean push of the points beside it, `spreadRounds`
+    times. Returns what was done, by shape."""
+    clear, tol = ks["clearMm"], ks.get("stoodOffOverMm", 0.25)
+    stood = np.array([float((p - skin.nearest(p)[0]) @ skin.nearest(p)[1]) for p in V])
+    want = np.where(stood > tol, np.minimum(stood, clear), -1e9)
+    nb = [[] for _ in range(len(V))]
+    for a, b in edges_of(faces)[0]:
+        nb[int(a)].append(int(b)); nb[int(b)].append(int(a))
+    cnt = np.array([max(len(n_), 1) for n_ in nb]); ii = np.repeat(np.arange(len(V)), [len(n_) for n_ in nb]); jj = np.array([j for n_ in nb for j in n_])
+    lo, hi = V.min(0) - 25.0, V.max(0) + 25.0
+    near = ((skin.P >= lo) & (skin.P <= hi)).all(1)
+    tris = [tuple(int(i) for i in t) for t in skin.tris]
+    done = {}
+    for name, d in core["shapes"].items():
+        if np.abs(d[near]).max() < 0.05:
+            continue
+        bvh = BVHTree.FromPolygons([Vector(p) for p in skin.P + d], tris)
+        o = sh.get(name, np.zeros_like(V)).copy()
+        first = None; total = np.zeros(len(V))
+        for _ in range(ks["rounds"]):
+            need = np.zeros(len(V)); N = np.zeros_like(V)
+            for i, p in enumerate(V + o):
+                hit, n, fi, dist = bvh.find_nearest(Vector(p))
+                N[i] = n
+                off = float((Vector(p) - hit).dot(n))
+                if off < want[i]:
+                    need[i] = want[i] - off
+            if first is None:
+                first = (int((need > 0).sum()), float(need.max()))
+            if need.max() < 1e-3:
+                break
+            for _ in range(ks.get("spreadRounds", 2)):
+                avg = np.zeros(len(V)); np.add.at(avg, ii, need[jj]); avg /= cnt
+                need = np.maximum(need, ks.get("spread", 0.7) * avg)
+            o = o + N * need[:, None]; total += need
+        if first and first[0]:
+            sh[name] = o
+            done[name] = dict(pointsUnderOrTooNear=first[0], deepestMm=round(first[1] - clear, 2), mostCarriedOutMm=round(float(total.max()), 2))
+    return done
 
 
 # ------------------------------------------------------------------------ hair
@@ -2232,6 +2299,8 @@ def build(tier, out_dir, core, record):
             sh = stiff_ride(skin, V, binds, core, spec, nu, nv)
         else:
             sh = piece_shapes(binds, core, ride=ride_line(skin, spec, V) if "rideLine" in spec else None)
+        if "keepOutOfSkin" in spec:
+            record.setdefault("piecesCarriedOutOfTheSkin", {}).setdefault(tier, {})[nm] = out_of_skin(skin, V, F, sh, core, spec["keepOutOfSkin"])
         pieces[nm] = dict(V=V, F=F, shapes=sh, binds=binds)
         made[nm] = make_object(nm, V, F, np.tile(hair_colour("brow" if nm.startswith("brow") else nm), (len(V), 1)), mats["hair"], sh, root)
         lay_uv(made[nm], puv)
