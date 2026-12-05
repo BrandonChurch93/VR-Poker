@@ -1,0 +1,270 @@
+{
+ "layout": "left half: the sheet's tile (Target). right half: the render. Each half 600 x 680 pixels, 12 grey pixels between.",
+ "pictures": [
+  {
+   "file": "rest_front__mustache_after_2ac1791d.png",
+   "target": "F3.png, tile F3_rest (pixels [345, 152, 850, 724] of the sheet)",
+   "view": "preset_neutral",
+   "preset": "neutral",
+   "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.04,
+    "nearestOtherTileDiffers": 16.13,
+    "same": true
+   }
+  },
+  {
+   "file": "rest_side__mustache_after_2ac1791d.png",
+   "target": "P3.png, tile P3_profile (pixels [1018, 50, 1451, 541] of the sheet)",
+   "view": "side",
+   "preset": null,
+   "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.22,
+    "nearestOtherTileDiffers": 41.93,
+    "same": true
+   }
+  },
+  {
+   "file": "laugh__mustache_after_2ac1791d.png",
+   "target": "F3.png, tile F3_laugh (pixels [1547, 147, 2049, 716] of the sheet)",
+   "view": "preset_open_laugh",
+   "preset": "open laugh",
+   "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.05,
+    "nearestOtherTileDiffers": 16.06,
+    "same": true
+   }
+  },
+  {
+   "file": "scowl__mustache_after_2ac1791d.png",
+   "target": "F3.png, tile F3_scowl (pixels [340, 1041, 860, 1631] of the sheet)",
+   "view": "preset_scowl",
+   "preset": "scowl",
+   "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.6,
+    "nearestOtherTileDiffers": 16.64,
+    "same": true
+   }
+  },
+  {
+   "file": "side_eye__mustache_after_2ac1791d.png",
+   "target": "F3.png, tile F3_side_eye (pixels [1540, 1048, 2054, 1631] of the sheet)",
+   "view": "preset_side_eye",
+   "preset": "sceptical side-eye",
+   "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.77,
+    "nearestOtherTileDiffers": 23.64,
+    "same": true
+   }
+  },
+  {
+   "file": "three_quarter__mustache_after_2ac1791d.png",
+   "target": null,
+   "view": "threequarter",
+   "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   }
+  }
+ ],
+ "otherPictures": [
+  {
+   "file": "row_laugh_smile_scowl__F3_laugh__laugh__smile__F3_scowl__scowl__2ac1791d.png",
+   "what": "one row of five pieces, each 600 x 680, 12 grey pixels between, eyes on one line, no word in the picture. From the left: F3's laugh tile; the render of the preset 'open laugh'; the render of a smile; F3's scowl tile; the render of the preset 'scowl'. F3 holds no smile, so the smile has no tile beside it. The smile is not a preset of the head: it is the view smile_front of shots.json, the shapes {\"mouthSmileLeft\": 0.7, \"mouthSmileRight\": 0.7, \"cheekSquintLeft\": 0.4, \"cheekSquintRight\": 0.4}. The tiles are the left halves of laugh__mustache_after_2ac1791d.png and scowl__mustache_after_2ac1791d.png of this pack.",
+   "views": [
+    "preset_open_laugh",
+    "smile_front",
+    "preset_scowl"
+   ],
+   "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+   "changes": 0,
+   "madeBy": "compose_row.py"
+  },
+  {
+   "file": "mustache_rest_at_2x__2ac1791d.png",
+   "what": "rest_front__mustache_after_2ac1791d.png, the box 170,355,430,470 of each half at twice the size: F3's tile left, the render right",
+   "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+   "changes": 0,
+   "madeBy": "pair_at_2x.py"
+  },
+  {
+   "file": "mustache_laugh_at_2x__2ac1791d.png",
+   "what": "laugh__mustache_after_2ac1791d.png, the box 150,330,450,520 of each half at twice the size: F3's tile left, the render right",
+   "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+   "changes": 0,
+   "madeBy": "pair_at_2x.py"
+  },
+  {
+   "file": "rest_front__sheet_before_97906821_after_2ac1791d.png",
+   "what": "three halves: F3's rest tile | the render of 97906821bb2a81099021f87c65448d6c21eab02c | the render of this commit; same view, same light",
+   "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+   "changes": 0
+  },
+  {
+   "file": "rest_side__sheet_before_97906821_after_2ac1791d.png",
+   "what": "three halves: P3's tile | the render of 97906821bb2a81099021f87c65448d6c21eab02c | the render of this commit; same view, same light",
+   "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+   "changes": 0
+  }
+ ],
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "whatTheProofLightDoes": "One wide round lamp at the viewer's left and an even sky light the clay; their numbers are those of the light commit aba87f47. A mirror-like surface (the wet eye's coat) does not see that lamp, the sky, the ground or the head itself: what it mirrors is one small round lamp (0.6 m across at 2.6 m, 7 W, 15 degrees to the viewer's left and 24 up), which gives the eye its gleam and adds no light to the clay's colour. Nothing is added to the head's file; the eye's material is the file's own (roughness 0.05, coat 1.0, coat roughness 0.075)."
+}
