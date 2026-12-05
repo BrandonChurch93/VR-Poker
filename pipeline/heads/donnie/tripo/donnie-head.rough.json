@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3108020,
- "sha256": "d36fe684e3a0805c8b2afec3416ed86a28af61802ae846ebe3fe826e5414a8a8",
+ "bytes": 3107984,
+ "sha256": "387b161d50c9db7fd6d8ce6ee36ebcf387dd198d187712a49646ec18244b341f",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -127,6 +127,16 @@
     -80
    ],
    "lidClearMm": 0.35,
+   "lidEndWithinMm": [
+    22.0,
+    34.0
+   ],
+   "lidEndFromMm": [
+    0.5,
+    2.0
+   ],
+   "liningOnBallMm": 1.5,
+   "liningFacesInUnder": -0.2,
    "rimInMm": 1.5,
    "rimMarkApartMm": 6.0,
    "darkDiscUnder": 200,
@@ -175,7 +185,7 @@
   "shapes": {
    "floorMm": 0.05,
    "pointsWhollyUnderHisHairWithNoMove": 214,
-   "movesKept": 91205
+   "movesKept": 91204
   },
   "lids": {
    "rimPoints": 135,
@@ -222,7 +232,36 @@
      "pointsPushedOut": 57,
      "mostMm": 2.515
     }
-   ]
+   ],
+   "theBlinksEnd": [
+    {
+     "shape": "eyeBlinkLeft",
+     "eye": "eyeball_L",
+     "ballCarriedMm": [
+      -0.12,
+      0.14,
+      -13.09
+     ],
+     "pointsWithAShare": 261,
+     "pointsWhollyAtTheOldEnd": 154,
+     "pointsPushedOffTheBallAtTheEnd": 16,
+     "mostMm": 4.027
+    },
+    {
+     "shape": "eyeBlinkRight",
+     "eye": "eyeball_R",
+     "ballCarriedMm": [
+      -0.12,
+      0.42,
+      -12.82
+     ],
+     "pointsWithAShare": 256,
+     "pointsWhollyAtTheOldEnd": 168,
+     "pointsPushedOffTheBallAtTheEnd": 19,
+     "mostMm": 3.602
+    }
+   ],
+   "liningByItsBall": 0
   },
   "linings": {
    "trianglesWithAPointNotSeenAtRest": 1339,
@@ -330,7 +369,7 @@
    ],
    "headKeeps": 57
   },
-  "fileBytesBeforeThePictures": 1828336,
+  "fileBytesBeforeThePictures": 1828296,
   "file": {
    "points": 7442,
    "triangles": 12694,
@@ -359,7 +398,7 @@
    },
    "fileBytes": {
     "was": null,
-    "is": 4809112
+    "is": 4809076
    },
    "normalScaleOfTheMaterial": {
     "rough": 1.0,
@@ -488,12 +527,12 @@
    }
   ],
   "file": "donnie-head.rough.sb.glb",
-  "bytes": 4560364
+  "bytes": 4560328
  },
  "pictures": {
   "tool": "pictures.py",
   "file": "rough.final.glb",
-  "bytes": 2794968,
+  "bytes": 2794928,
   "pictures": [
    {
     "material": "donnie_clay_face",
@@ -579,12 +618,12 @@
    }
   ],
   "file": "rough.final.glb",
-  "bytes": 2787560
+  "bytes": 2787520
  },
  "hairLaidIn": {
   "tool": "hair_in.py",
   "file": "rough.final.glb",
-  "bytes": 3096232,
+  "bytes": 3096196,
   "squareSide": 0.385224,
   "squareCorner": [
    0.001724,
@@ -622,7 +661,7 @@
  "hairNormalPastedIn": {
   "tool": "paste_in.py",
   "file": "rough.final.glb",
-  "bytes": 3108020,
+  "bytes": 3107984,
   "material": "donnie_clay_face",
   "picture": "normal",
   "px": [

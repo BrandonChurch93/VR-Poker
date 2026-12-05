@@ -20,7 +20,7 @@ ap.add_argument('--report', default=''); ap.add_argument('--hair-triangles', typ
 a = ap.parse_args()
 S = dict(pxPerMm=2.0, eyeRow=440.0, midCol=420.0, marksFrom=33, sinkMm=5.0, sinkSlope=0.8, neckFreeUnderMm=-196.0,
          alphas=[30, 10, 4, 1.5, 0.6, 0.25, 0.1, 0.05], reachMm=[25, 20, 15, 12, 10, 8, 8, 8], hairDropUnderMm=-162.4,
-         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, rimInMm=1.5, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), noseLiningBoxMm=[42, 30, 14], liningTexel=0.992, noseLiningBackMm=25.0, noseLiningBehindMm=2.5, atlasPx=dict(film=2048, rough=1024),
+         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, lidEndWithinMm=[float(v) for v in os.environ.get('LID_WITHIN', '22,34').split(',')], lidEndFromMm=[float(v) for v in os.environ.get('LID_FROM', '0.5,2.0').split(',')], liningOnBallMm=1.5, liningFacesInUnder=-0.2, rimInMm=1.5, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), noseLiningBoxMm=[42, 30, 14], liningTexel=0.992, noseLiningBackMm=25.0, noseLiningBehindMm=2.5, atlasPx=dict(film=2048, rough=1024),
          pictureShare=dict(behindDeg=105.0, behind=0.12, lowUnderMm=-150.0, low=0.35, underHair=0.08, lining=0.25, hairRough=0.5, hairMost=0.4, mainTall=dict(film=0.95, rough=0.6)),
          fileFrame=dict(mmAUnit=529.262, origin=[-0.0012, 0.51888, 0.2155], rollDeg=-0.089, yawDeg=-0.041, irisFrontMm=6.0))
 if a.settings: S.update(json.load(open(a.settings)))
@@ -66,6 +66,13 @@ for d in dirs:
     def pix(Q): return np.floor(Q @ u_ / px).astype(np.int64) + 400, np.floor(Q @ v_ / px).astype(np.int64) + 400
     iu, iv = pix(occ); zb = np.full((800, 800), -1e9); np.maximum.at(zb, (iu, iv), occ @ d)
     iu, iv = pix(X0); seen |= ((X0 @ d) >= zb[iu, iv] - 2.5) & ((N0 @ d) > 0.25)
+# a point that lies on an old eyeball and faces into it is the socket's lining, however near the ball's face a ray finds it
+lining_by_ball = 0
+if os.environ.get('LINING_BY_BALL', '0') == '1':
+    for nm in ('eyeball_L', 'eyeball_R'):
+        Pb = old[nm]['P'] * mm + np.array(node_of[nm].get('translation', [0, 0, 0])) * mm; cb = (Pb.max(0) + Pb.min(0)) / 2; rb = float(np.median(np.linalg.norm(Pb - cb, axis=1)))
+        vb = X0 - cb; db = np.linalg.norm(vb, axis=1); lb = seen & (db < rb + S['liningOnBallMm']) & ((N0 * vb).sum(1) / np.maximum(db, 1e-9) < S['liningFacesInUnder'])
+        lining_by_ball += int(lb.sum()); seen &= ~lb
 ext = seen.copy()
 
 # ---- his surface
@@ -213,6 +220,21 @@ Af = Mm @ np.linalg.inv(Cm)
 for _ in range(2):                                              # a little smoothing over the net
     Af = 0.5 * Af + 0.5 * (A @ Af.reshape(n, 9)).reshape(n, 3, 3) / deg[:, None, None]
 Sn = np.einsum('nij,knj->kni', Af, Sw)
+# the blink: the lining squashed behind each lid spoils the turn and stretch read off the net there, and the points the old lid kept folded under the
+# brow have no place of their own on his surface, so a blink carried as a move leaves the ball seen and the lid crumpled. Round each eye the blink
+# therefore ENDS where the old head's closed lid lay over its ball, carried to where the ball is now; the share goes by how far the old move took a
+# point (none under lidEndFromMm[0], all from lidEndFromMm[1]) and falls to nothing between lidEndWithinMm[0] and [1] from the ball's middle.
+ends = []
+for bn, nm in (('eyeBlinkLeft', 'eyeball_L'), ('eyeBlinkRight', 'eyeball_R')):
+    if bn not in names: continue
+    k_ = names.index(bn); c_ = eye_c[nm]['c']; dc = c_ - np.asarray(eye_c[nm]['was'], float)
+    wl = np.clip((S['lidEndWithinMm'][1] - np.linalg.norm(X[:, :2] - c_[:2], axis=1)) / (S['lidEndWithinMm'][1] - S['lidEndWithinMm'][0]), 0, 1); wl = wl * wl * (3 - 2 * wl)
+    ms = np.clip((np.linalg.norm(Sw[k_], axis=1) - S['lidEndFromMm'][0]) / (S['lidEndFromMm'][1] - S['lidEndFromMm'][0]), 0, 1); ms = ms * ms * (3 - 2 * ms)
+    wm = (wl * ms)[:, None]; Sn[k_] = (1 - wm) * Sn[k_] + wm * (X0 + Sw[k_] + dc - X)
+    r_to = np.minimum(np.linalg.norm(X - c_, axis=1), eye_c[nm]['r'] + S['lidClearMm'])       # and no seen skin nearer the ball at the end than the clearance, or than it lies at rest
+    v_ = X + Sn[k_] - c_; dd = np.linalg.norm(v_, axis=1); m_ = (dd < r_to - 1e-6) & ext & (np.abs(Sn[k_]).max(1) > 0)
+    if m_.any(): Sn[k_][m_] = c_ + v_[m_] / np.maximum(dd[m_], 1e-9)[:, None] * r_to[m_][:, None] - X[m_]
+    ends.append(dict(shape=bn, eye=nm, ballCarriedMm=[round(float(v), 2) for v in dc], pointsWithAShare=int((wm > 0).sum()), pointsWhollyAtTheOldEnd=int((wm >= 1).sum()), pointsPushedOffTheBallAtTheEnd=int(m_.sum()), mostMm=round(float((r_to - dd)[m_].max()) if m_.any() else 0.0, 3)))
 # the file's bytes: each shape's move shortened by a floor (no step where it ends), and none at all for skin wholly under his hair
 fl = S['shapeFloorMm'][tier]; mg = np.linalg.norm(Sn, axis=2, keepdims=True); Sn = Sn * np.maximum(0.0, mg - fl) / np.maximum(mg, 1e-9)
 deep = under_hair.copy(); e_ = np.r_[Tw[:, [0, 1]], Tw[:, [1, 2]], Tw[:, [2, 0]]]
@@ -233,7 +255,7 @@ info = dict(tool='fit.py', tier=tier, skin=dict(points=int(len(P0)), welded=int(
             onHisFace=int(on_face.sum()), underHisHair=int(under_hair.sum()), ringPoints=int(len(ring))),
             marks=dict(used=int(good.sum()), movedMmMiddle=round(float(np.median(np.linalg.norm(Mn - Mo, axis=1))), 2), movedMmMost=round(float(np.linalg.norm(Mn - Mo, axis=1).max()), 2)),
             rounds=hist, mouthParts=dict(size=round(float(k_m), 4), turnDeg=round(float(np.degrees(np.arccos(np.clip((np.trace(R_m) - 1) / 2, -1, 1)))), 2), moveMm=[round(float(v), 2) for v in (k_m * R_m @ mouth_c + t_m - mouth_c)]),
-            settings=S, shapes=info_shapes, lids=dict(rimPoints=int(len(rim_i)), hisRimPoints=int(len(his_rim)), hisEyeTrianglesShareEveryRimPointWithHisSkin=True if len(his_rim) else False, pushedOffTheBalls=push))
+            settings=S, shapes=info_shapes, lids=dict(rimPoints=int(len(rim_i)), hisRimPoints=int(len(his_rim)), hisEyeTrianglesShareEveryRimPointWithHisSkin=True if len(his_rim) else False, pushedOffTheBalls=push, theBlinksEnd=ends, liningByItsBall=lining_by_ball))
 np.savez(a.out + '.fit.npz', X0=X0, X=X, Tw=Tw, ext=ext, under_hair=under_hair, on_face=on_face, Mo=Mo, Mn=Mn)
 
 # ---- his hair as a still piece of its own

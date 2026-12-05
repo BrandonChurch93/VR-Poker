@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.film.glb",
- "bytes": 9994112,
- "sha256": "209c28a9a138e6215782457419b71461da8a8fa6361ad05a53607028573385d2",
+ "bytes": 9994108,
+ "sha256": "cfcac93e6eb487d289b3a1b129f27082411747ac272370889c8041c1e524865c",
  "fit": {
   "tool": "fit.py",
   "tier": "film",
@@ -127,6 +127,16 @@
     -80
    ],
    "lidClearMm": 0.35,
+   "lidEndWithinMm": [
+    22.0,
+    34.0
+   ],
+   "lidEndFromMm": [
+    0.5,
+    2.0
+   ],
+   "liningOnBallMm": 1.5,
+   "liningFacesInUnder": -0.2,
    "rimInMm": 1.5,
    "rimMarkApartMm": 6.0,
    "darkDiscUnder": 200,
@@ -222,7 +232,36 @@
      "pointsPushedOut": 71,
      "mostMm": 2.469
     }
-   ]
+   ],
+   "theBlinksEnd": [
+    {
+     "shape": "eyeBlinkLeft",
+     "eye": "eyeball_L",
+     "ballCarriedMm": [
+      -0.12,
+      0.14,
+      -12.7
+     ],
+     "pointsWithAShare": 700,
+     "pointsWhollyAtTheOldEnd": 418,
+     "pointsPushedOffTheBallAtTheEnd": 15,
+     "mostMm": 5.27
+    },
+    {
+     "shape": "eyeBlinkRight",
+     "eye": "eyeball_R",
+     "ballCarriedMm": [
+      -0.12,
+      0.42,
+      -12.43
+     ],
+     "pointsWithAShare": 703,
+     "pointsWhollyAtTheOldEnd": 434,
+     "pointsPushedOffTheBallAtTheEnd": 9,
+     "mostMm": 4.596
+    }
+   ],
+   "liningByItsBall": 0
   },
   "linings": {
    "trianglesWithAPointNotSeenAtRest": 8295,
@@ -301,7 +340,7 @@
    "triangles": 20576,
    "pointsBeforeTheSeams": 10542
   },
-  "fileBytesBeforeThePictures": 8261900,
+  "fileBytesBeforeThePictures": 8261896,
   "file": {
    "points": 29877,
    "triangles": 52724,
@@ -330,7 +369,7 @@
    },
    "fileBytes": {
     "was": null,
-    "is": 12744832
+    "is": 12744828
    },
    "normalScaleOfTheMaterial": {
     "rough": 1.0,
@@ -459,12 +498,12 @@
    }
   ],
   "file": "donnie-head.film.sb.glb",
-  "bytes": 12074192
+  "bytes": 12074188
  },
  "pictures": {
   "tool": "pictures.py",
   "file": "film.final.glb",
-  "bytes": 9994112,
+  "bytes": 9994108,
   "pictures": [
    {
     "material": "donnie_clay_face",
