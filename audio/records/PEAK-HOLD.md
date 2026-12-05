@@ -1,11 +1,11 @@
 # Shipped files held to the peak (Decision B59)
 
-Written by `node pipeline/sound/sound.mjs ship`, Dec 5, 2026, 12:44:47 PM MT. No call, no credits. Every number is MEASURED on the files under `public/audio/`, decoded again: the loudest sample of any channel, in dB. Nothing here says how a file sounds.
+Written by `node pipeline/sound/sound.mjs ship`, Dec 5, 2026, 12:45:53 PM MT. No call, no credits. Every number is MEASURED on the files under `public/audio/`, decoded again: the loudest sample of any channel, in dB. Nothing here says how a file sounds.
 
 - The rule (the lead, Dec 2, 2026, 5:11 AM MT): a shipped sound or line is held to `mix.truePeakMaxDb` (-1 dB) on the file that ships. Where a set's file reads back over it, the lossless cut is turned down by the overshoot and 0.1 dB and both sets are encoded again; that is done again, up to three times, while a file is still over. The list's `peakDb` and `lufs` are read on the new files.
 - Never edited (the manager's call M30): `glass.tip.1`, `glass.tip.2`.
 - The music is checked on its own shipped files by its true peak (`audio/records/MUSIC.md`). A loop is not held by this rule yet: none reads back over the limit.
-- Held: 43 files a set. Left over the limit: `glass.tip.1` (opus -0.9 dB), `ext.blast` (opus -0.5 dB).
+- Held: 44 files a set. Left over the limit: `glass.tip.1` (opus -0.9 dB), `ext.blast` (opus -0.5 dB).
 
 | File | Before (dB) | Turned down (dB) | Steps | After (dB) | The cut's whole gain now (dB) |
 |---|---|---|---|---|---|
@@ -35,6 +35,7 @@ Written by `node pipeline/sound/sound.mjs ship`, Dec 5, 2026, 12:44:47 PM MT. No
 | `A9.30` | opus -0.9, mp3 -1.6 | 0.5 | 2 | opus -1, mp3 -2 | -0.5 |
 | `A13.08b` | opus -0.8, mp3 -1.2 | 0.3 | 1 | opus -1.3, mp3 -1.2 | -0.7 |
 | `B2.03` | opus -0.9, mp3 -1.7 | 0.2 | 1 | opus -1.1, mp3 -1.5 | -0.2 |
+| `B2.15` | opus -0.8, mp3 -1.5 | 0.3 | 1 | opus -1.2, mp3 -1.6 | -0.3 |
 | `B7.17` | opus -0.8, mp3 -1.6 | 0.3 | 1 | opus -1.2, mp3 -1.6 | -0.3 |
 | `B12.07` | opus -0.8, mp3 -0.8 | 0.3 | 1 | opus -1.1, mp3 -1.8 | -0.5 |
 | `C6.23` | opus -0.8, mp3 -1.4 | 0.3 | 1 | opus -1.1, mp3 -2.1 | -0.3 |
