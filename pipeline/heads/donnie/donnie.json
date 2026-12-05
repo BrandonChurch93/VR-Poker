@@ -562,7 +562,7 @@
    "mirror": true,
    "line": [
     [
-     0.9,
+     0.5,
      -72.3
     ],
     [
@@ -626,7 +626,7 @@
     "liftMm": 2.0
    },
    "hairs": {
-    "tileMm": 6.5,
+    "tileMm": 48.0,
     "slantMm": 0.0,
     "leanDeg": [
      [
@@ -659,7 +659,8 @@
      ]
     ],
     "mostSlant": 3.0,
-    "note": "one repeat of the strand picture spans tileMm along the line, so its five locks are ribs 1.3 mm wide; leanDeg is [mm along the line, degrees from straight down in the front view, lower end away from the middle]"
+    "note": "one repeat of the strand picture spans tileMm along the line, so its five locks are ribs 1.3 mm wide; leanDeg is [mm along the line, degrees from straight down in the front view, lower end away from the middle]",
+    "reliefStrength": 3.0
    },
    "follow": {
     "patches": 3,

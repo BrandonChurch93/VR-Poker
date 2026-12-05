@@ -1363,6 +1363,52 @@ def out_of_skin(skin, V, faces, sh, core, ks):
     return done
 
 
+def ride_report(skin, V, binds, sh, core, spec, nu, nv):
+    """What the mustache is judged by, read off the piece as built. (a) slide: on the rows from the root row to the
+    upper edge, over the lip, how far a point parts from the skin under it, the worst over all shapes, and the part
+    of that which lies along the skin (the rest is the piece standing further off or nearer). (c) height: from the
+    upper edge to the lower edge of each column over the lip, in the open laugh as a share of at rest."""
+    f = spec["follow"]; hs = f["hairs"]
+    tri = np.array([b[0] for b in binds]); w = np.array([b[1] for b in binds])
+    under = (skin.P[tri] * w[:, :, None]).sum(1)
+    per = nu * nv; upv = np.linspace(-1, 1, nv)
+    rows = np.zeros(len(V), bool); cols_on = []
+    for h in range(len(V) // per):
+        ups = upv * (1.0 if h == 0 else -1.0)
+        jr = min((j for j in range(nv) if ups[j] >= hs["rootUp"]), key=lambda j: ups[j])
+        base = h * per
+        on = [c for c in range(nu) if abs(under[base + c * nv + jr, 0]) <= f["steerHalfSpanMm"] - hs.get("cornerInsetMm", 0.0)
+              and under[base + c * nv + jr, 2] > D["mouthLineMm"] + f["steerAboveMouthMm"]]
+        for c in on:
+            rows[base + c * nv + np.where(ups >= hs["rootUp"])[0]] = True
+            top, low = (nv - 1, 0) if h == 0 else (0, nv - 1)
+            cols_on.append((base + c * nv + top, base + c * nv + low))
+    worst = (None, 0.0, 0.0); over = {}
+    for name, d in core["shapes"].items():
+        o = sh.get(name)
+        if o is None:
+            continue
+        g = (d[tri] * w[:, :, None]).sum(1)
+        Q = skin.P + d
+        a_, b_, c_ = Q[tri[:, 0]], Q[tri[:, 1]], Q[tri[:, 2]]
+        nrm = np.cross(b_ - a_, c_ - a_); nrm /= np.linalg.norm(nrm, axis=1)[:, None] + 1e-12     # the skin's normal under each point, in this shape
+        dif = (o - g)[rows]
+        full = np.linalg.norm(dif, axis=1)
+        along = np.linalg.norm(dif - (dif * nrm[rows]).sum(1)[:, None] * nrm[rows], axis=1)
+        if along.max() > 1.0:
+            over[name] = round(float(along.max()), 2)
+        if along.max() > worst[1]:
+            worst = (name, float(along.max()), float(full.max()))
+    out = dict(rootRowsToUpperEdge=dict(points=int(rows.sum()), worstSlideAlongTheSkinMm=round(worst[1], 2), shape=worst[0], thatShapesWorstPartingInAllMm=round(worst[2], 2), shapesOver1Mm=over))
+    mix = D["presets"]["open laugh"]
+    o = sum(wt * sh[n] for n, wt in mix.items() if wt and n in sh)
+    a = np.array([c[0] for c in cols_on]); b = np.array([c[1] for c in cols_on])
+    rest_h = np.linalg.norm(V[a] - V[b], axis=1); laugh_h = np.linalg.norm(V[a] + o[a] - V[b] - o[b], axis=1)
+    ratio = laugh_h / rest_h
+    out["heightInTheOpenLaughOverAtRest"] = dict(columnsOverTheLip=len(a), least=round(float(ratio.min()), 3), most=round(float(ratio.max()), 3), mean=round(float(ratio.mean()), 3))
+    return out
+
+
 # ------------------------------------------------------------------------ hair
 class HairFlow:
     """where a point of the hair sits in the flow of the strands. A strand is where the hair meets a flat sheet
@@ -2252,6 +2298,9 @@ def build(tier, out_dir, core, record):
         record.setdefault("lipsPicture", {})[tier] = lips_rec
     mats = dict(face=material("donnie_clay_face", 0.86, relief=marks.image, strength=D["faceRelief"]["strength"], tint=lips_tint), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"], tint=strand_tint), mouth=material("donnie_clay_mouth", 0.6),
                 teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", D["eye"]["roughness"], coat=D["eye"]["coat"], coat_rough=D["eye"]["coatRoughness"], ior=D["eye"].get("ior"), spec=D["eye"].get("specularLevel")))
+    for nm, spec in D["pieces"].items():       # a piece whose strands stand deeper than the hair's: the same two pictures, its own depth
+        if "reliefStrength" in spec.get("hairs", {}):
+            mats[nm] = material(f"donnie_clay_{nm}", 0.72, relief=strands, strength=spec["hairs"]["reliefStrength"], tint=strand_tint)
     root = bpy.data.objects.new("donnie_head", None)
     bpy.context.scene.collection.objects.link(root)
     root.location = tuple(np.array(D["mountOffsetMm"]) / 1000.0)
@@ -2301,8 +2350,10 @@ def build(tier, out_dir, core, record):
             sh = piece_shapes(binds, core, ride=ride_line(skin, spec, V) if "rideLine" in spec else None)
         if "keepOutOfSkin" in spec:
             record.setdefault("piecesCarriedOutOfTheSkin", {}).setdefault(tier, {})[nm] = out_of_skin(skin, V, F, sh, core, spec["keepOutOfSkin"])
+        if "follow" in spec:
+            record.setdefault("mustacheRide", {})[tier] = ride_report(skin, V, binds, sh, core, spec, nu, nv)
         pieces[nm] = dict(V=V, F=F, shapes=sh, binds=binds)
-        made[nm] = make_object(nm, V, F, np.tile(hair_colour("brow" if nm.startswith("brow") else nm), (len(V), 1)), mats["hair"], sh, root)
+        made[nm] = make_object(nm, V, F, np.tile(hair_colour("brow" if nm.startswith("brow") else nm), (len(V), 1)), mats.get(nm, mats["hair"]), sh, root)
         lay_uv(made[nm], puv)
     hv, hf, huv = build_hair(tp["hairGrid"][0], tp["hairGrid"][1], skin, tp["hairSkinMm"], tp["hairPointsMost"])
     made["hair"] = make_object("hair", hv, hf, np.tile(hair_colour("hair"), (len(hv), 1)), mats["hair"], None, root)
