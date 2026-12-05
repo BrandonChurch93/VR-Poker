@@ -10,6 +10,10 @@
 // --aim-from <folder> (with --only 3x) reads that place for each thing from the record of a picture already
 // taken, <folder>/<name>_3x_rough.png.record.json (or _film), and draws the one picture alone: without it the
 // tool draws a still first to read where the things are, which on the film tier is minutes a thing.
+// --see-through-no-shadow draws a still first (so the bought things' models are built), then sets every
+// see-through shape under shop.active.props not to cast a shadow, and takes the pictures so: a measure of what
+// the glass's wall not casting would change (the lead's B680, 3b), nothing the game does. The record of each
+// picture says so (`seeThroughSetNotToCast`) and lists each shape's castShadow as the page then holds it.
 // With --aim things the second picture is aimed at the middle of the bought things the shop draws (the seen shapes
 // under shop.active.props) on that frame, e.g. --preset shop.camera --frame 560 --aim things --name camera.
 // The frame is the one the join's draw count stands on (pipeline/look/bench/whole_game_join1/drawlines.mjs):
@@ -49,6 +53,7 @@ HAND = RUNS[0].preset;
 const AIM_AT_FLAG = a.flag("aim-at", "");
 const AIM_AT = AIM_AT_FLAG ? AIM_AT_FLAG.split(",").map(Number) : null;
 if (AIM_AT && (AIM_AT.length !== 3 || AIM_AT.some((n) => !Number.isFinite(n)))) { console.error("seat3x.mjs: --aim-at is <x>,<y>,<z> in metres"); process.exit(2); }
+const UNCAST = a.has("see-through-no-shadow");
 const AIM_FROM = a.flag("aim-from", "");
 if (AIM_FROM && (ONLY !== "3x" || AIM_AT)) { console.error("seat3x.mjs: --aim-from goes with --only 3x and without --aim-at"); process.exit(2); }
 const aimFrom = (name) => {
@@ -124,6 +129,7 @@ try {
     }
     return { meshes, card: card ? { at, size } : null, things };
   }, CARD);
+  let uncastNow = null;
   const save = async (name, extra, draw) => {
     const started = now();
     const dataUrl = await draw();
@@ -132,7 +138,7 @@ try {
     const shop = await shopOf();
     const out = join(outDir, `${NAME}_${name}_${tier}.png`);
     writeFileSync(out, pngOf(dataUrl));
-    writeRecord(out, { commit: fullCommit(), what: `the shop from the seat: ${name}`, tier, samples: info.samples, format, seed: cfg.seed, preset: HAND, frame: FRAME, takeSha256, ...extra, drawSeconds, stats, shop });
+    writeRecord(out, { commit: fullCommit(), what: `the shop from the seat: ${name}`, tier, samples: info.samples, format, seed: cfg.seed, preset: HAND, frame: FRAME, takeSha256, ...extra, ...(uncastNow === null ? {} : { seeThroughSetNotToCast: uncastNow }), drawSeconds, stats, shop });
     console.log(`${out}  ${drawSeconds.toFixed(1)} s  commit ${fullCommit()}`);
     return shop;
   };
@@ -146,6 +152,24 @@ try {
   }, { preset: HAND, seed: cfg.seed });
   // The page's shop as it is on the frame: read after a still has been drawn (the seat's own, kept or not).
   let shop;
+  let uncast = null;
+  if (UNCAST) {
+    await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME });
+    uncast = await page.evaluate(() => {
+      let scene = window.vrPokerWorld.lights.group;
+      while (scene.parent) scene = scene.parent;
+      const things = scene.getObjectByName("shop.active.props");
+      let n = 0;
+      if (things) things.traverse((x) => {
+        if (!x.isMesh || !x.castShadow) return;
+        const ms = Array.isArray(x.material) ? x.material : [x.material];
+        if (ms.some((m) => m && m.transparent)) { x.castShadow = false; n++; }
+      });
+      return n;
+    });
+    console.log(`${NAME}: see-through shapes of bought things set not to cast: ${uncast}`);
+  }
+  uncastNow = uncast;
   const given = AIM_FROM ? aimFrom(NAME) : null;
   if (AIM_FROM && !given) { console.error(`seat3x.mjs: no record with a camera.aim for ${NAME} in ${AIM_FROM}`); code = 1; continue; }
   if (given) {
