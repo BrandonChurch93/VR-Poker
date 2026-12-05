@@ -61,6 +61,9 @@ describe("the bought things as kinds of loose thing", () => {
       expect(KINDS[name].tips, name).toBe(true);
       expect(KINDS[name].size[1], name).toBeGreaterThan(Math.max(KINDS[name].size[0], KINDS[name].size[2]));
     }
+    // The bottle rocket is 0.28 m long and lands on the felt (the lead's ruling B361, point 3, Dec 4, 2026).
+    expect(KINDS.bottle_rocket.shape).toBe("box");
+    expect(KINDS.bottle_rocket.size).toEqual([0.28, 0.04, 0.04]);
     // The second copies' parts are the table's own (or the dart's, which the table already holds).
     for (const kind of Object.values(SECOND_COPIES)) expect(PARTS.has(KINDS[kind].part), kind).toBe(true);
   });

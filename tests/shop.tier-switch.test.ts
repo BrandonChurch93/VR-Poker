@@ -10,13 +10,22 @@ import {
   type ShopItemId,
 } from "../src/shop";
 import {
-  ACTIVE_PROP_SLOTS,
-  buildShopScene,
+  buildShopScene as buildShopSceneAlone,
   getHouseCardLayout,
   houseCardUvToWorldPoint,
 } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
 import { buildLights, liveStrengths, SEAT_NAMES } from "../src/world";
+import { drawnCountOf, modelNameOf, SHOP_DRAWN_ITEMS, tableStandIn, withTable, picturesOf, PICTURES_WITH_ALL_BOUGHT } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
+// things on the menu the shop draws a model for each thing of all eighteen (B421, point 3; it was eleven).
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
+const DRAWN_ITEMS = SHOP_ITEMS.filter((item) => SHOP_DRAWN_ITEMS.includes(item.id));
+// B421, point 3: a model for each thing of each of the eighteen (two dice, three darts), 21; the counts below
+// were of eleven models, one for each item the shop drew, and the models were kept under the item's id.
+const DRAWN_MODELS = drawnCountOf(DRAWN_ITEMS.map((item) => ({ item: item.id })));
 
 const TIER_CYCLE: readonly Stage["tier"][] = ["film", "rough", "film", "rough"] as const;
 
@@ -237,21 +246,10 @@ const makeWorldWithAll18Props = (opts?: {
   });
   SHOP_ITEMS.forEach((item, idx) => {
     w.shop.bought.push({ uid: `bought.${idx + 1}`, item: item.id, tick: 10 + idx });
-    const slot = ACTIVE_PROP_SLOTS[idx];
-    w.things.list.push({
-      id: `prop.${item.id}`,
-      kind: item.id,
-      p: [slot.x, TABLE.feltY, slot.z],
-      q: [0, 0, 0, 1],
-      v: [0, 0, 0],
-      w: [0, 0, 0],
-      asleep: true,
-      heldBy: null,
-      where: "table",
-      owner: "You",
-      data: {},
-    });
   });
+  // The bought things themselves, made as the table's system makes them (this list was hand-made rows of kind
+  // = the menu's name at the shop's old fixed places until the kinds had rows of their own).
+  tableStandIn(w);
   return w;
 };
 
@@ -401,21 +399,30 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
         // Draw with all 18 props active and House Card open on felt, then held in hand
         const worldOpen = makeWorldWithAll18Props({ heldBy: null });
         drawer.draw(worldOpen, frame, openState, 250);
-        expect(drawer.activePropsGroup.children.length).toBe(18);
+        expect(drawer.activePropsGroup.children.length).toBe(DRAWN_MODELS);
         expect(standIn.visible).toBe(false);
 
         const worldHeld = makeWorldWithAll18Props({ heldBy: cycle % 2 === 0 ? "left" : "right" });
         drawer.draw(worldHeld, frame, detailState, 250);
-        expect(drawer.activePropsGroup.children.length).toBe(18);
+        expect(drawer.activePropsGroup.children.length).toBe(DRAWN_MODELS);
 
         // Snapshot 100% of live GPU resources owned by this cycle's shop scene
         const snap = collectResources(drawer.group);
         expect(snap.geometries.size).toBeGreaterThanOrEqual(19);
         expect(snap.materials.size).toBeGreaterThanOrEqual(20);
-        // 1 House Card CanvasTexture + 5 prop procedural CanvasTextures (tonic, extinguisher, whiskey_bottle, beer, dice)
-        // + the 2 pictures of the flare's pieces (src/shop/flare3d.ts: its soft spot and its smoke), which are in
-        // the scene from the build on so that striking a flare makes nothing new.
-        expect(snap.textures.size).toBe(8);
+        // By name (the lead's ruling B359, point 2: no count moves without its names): the house card's face, the
+        // labels of the two models the shop draws that wear one (tonic, extinguisher), and the 2 pictures of the
+        // flare's pieces (src/shop/flare3d.ts: its soft spot and its smoke), which are in the scene from the build
+        // on so that striking a flare makes nothing new. The count was 8 while the shop also drew the whiskey
+        // bottle, the beer and the dice, each with a label: those three are the table's models now (the lead's
+        // ruling of Dec 4, 4:27 PM MT, point 7), so their three pictures are no longer the shop's. 8 - 3 = 5.
+        // B421, point 3 (9:05 PM MT): every bought thing is the shop's to draw again, so the whiskey bottle's and
+        // the beer's labels are back and the dice's picture too, once for each of the two dice (each die is a
+        // model of its own now, at its own thing's place): thing.beer, thing.dice, thing.dice,
+        // thing.whiskey_bottle. 5 + 4 = 9, the names in tests/shop.things-helper.ts.
+        expect(picturesOf(drawer.group)).toEqual(PICTURES_WITH_ALL_BOUGHT);
+        expect(snap.textures.size).toBe(PICTURES_WITH_ALL_BOUGHT.length);
+        expect(PICTURES_WITH_ALL_BOUGHT.length).toBe(9);
         expect([...snap.textures].map((t) => t.name).filter((n) => n.startsWith("shop.flare.")).sort()).toEqual(["shop.flare.smoke", "shop.flare.spot"]);
 
         // Teardown this cycle
@@ -512,12 +519,14 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
         const shopGroup = stage.root.getObjectByName("shop.scene")!;
         expect(shopGroup).toBeDefined();
 
+        tableStandIn(world);
         sys.draw!(world, makeFrame(tier, cycle));
         const activeProps = shopGroup.getObjectByName("shop.active.props") as THREE.Group;
-        expect(activeProps.children.length).toBe(18);
+        expect(activeProps.children.length).toBe(DRAWN_MODELS);
 
         prevSnap = collectResources(shopGroup);
-        expect(prevSnap.textures.size).toBe(8);
+        expect(picturesOf(shopGroup)).toEqual(PICTURES_WITH_ALL_BOUGHT);
+        expect(prevSnap.textures.size).toBe(PICTURES_WITH_ALL_BOUGHT.length);
       }
 
       // Overlapping concurrent tier-switch builds (film superseded by rough) leak 0 resources
@@ -539,7 +548,8 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
 
       sys.draw!(world, makeFrame("rough", 99));
       const finalSnap = collectResources(overlapStageB.root);
-      expect(finalSnap.textures.size).toBe(8);
+      expect(picturesOf(overlapStageB.root)).toEqual(PICTURES_WITH_ALL_BOUGHT);
+      expect(finalSnap.textures.size).toBe(PICTURES_WITH_ALL_BOUGHT.length);
 
       // Teardown + double-dispose + post-dispose draw()
       sys.dispose();
@@ -607,7 +617,7 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
         cardOpenFelt: TransformSnapshot;
         cardHeldLeft: TransformSnapshot;
         cardHeldRight: TransformSnapshot;
-        props: Map<ShopItemId, TransformSnapshot>;
+        props: Map<string, TransformSnapshot>;
         raycastHits: { press: string; worldPoint: [number, number, number] }[];
         soundPlacements: Map<string, { source: string | null; at: readonly [number, number, number] }>;
         emittedSoundCoords: readonly { id: string; source: string | null; at?: readonly [number, number, number] }[];
@@ -631,14 +641,15 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
         drawer.draw(worldFelt, frame, openGridState, 250);
         const cardOpenFelt = snapshotObjectTransform(drawer.cardMesh);
 
-        const props = new Map<ShopItemId, TransformSnapshot>();
-        expect(drawer.activePropsGroup.children.length).toBe(18);
-        for (let i = 0; i < SHOP_ITEMS.length; i++) {
-          const id = SHOP_ITEMS[i].id;
-          const propObj = drawer.activePropsGroup.children[i];
-          expect(propObj.name).toBe(`shop.prop.${id}`);
-          props.set(id, snapshotObjectTransform(propObj));
+        const props = new Map<string, TransformSnapshot>();
+        expect(DRAWN_MODELS).toBe(21);
+        expect(drawer.activePropsGroup.children.length).toBe(DRAWN_MODELS);
+        for (const propObj of drawer.activePropsGroup.children) {
+          expect(propObj.name).toBe(modelNameOf(propObj.userData.item as string));
+          expect(props.has(propObj.userData.thing as string)).toBe(false);
+          props.set(propObj.userData.thing as string, snapshotObjectTransform(propObj));
         }
+        expect(props.size).toBe(DRAWN_MODELS);
 
         // 3. House Card 3D raycast UV hit parity on Grid + Detail layouts
         const raycastHits: { press: string; worldPoint: [number, number, number] }[] = [];
@@ -718,11 +729,12 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
           expectTransformParity(current.cardHeldLeft, baseline.cardHeldLeft, `cycle${cycle}(${tier}).cardHeldLeft`);
           expectTransformParity(current.cardHeldRight, baseline.cardHeldRight, `cycle${cycle}(${tier}).cardHeldRight`);
 
-          for (const item of SHOP_ITEMS) {
+          expect([...current.props.keys()]).toEqual([...baseline.props.keys()]);
+          for (const thingId of baseline.props.keys()) {
             expectTransformParity(
-              current.props.get(item.id)!,
-              baseline.props.get(item.id)!,
-              `cycle${cycle}(${tier}).prop.${item.id}`,
+              current.props.get(thingId)!,
+              baseline.props.get(thingId)!,
+              `cycle${cycle}(${tier}).prop.${thingId}`,
             );
           }
 

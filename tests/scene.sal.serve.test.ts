@@ -504,9 +504,12 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
         if (active && active.visible) {
           for (const child of active.children) {
             if (!child.visible) continue;
-            if (child.userData?.boughtUid === uid || child.userData?.item) {
+            if (child.userData?.thing === uid || child.userData?.thingId === uid) {
               shop += 1;
-              shopPos = child.position.clone();
+              const mid = child.userData?.middle as [number, number, number] | undefined;
+              shopPos = mid
+                ? child.position.clone().add(new THREE.Vector3(mid[0], mid[1], mid[2]).applyQuaternion(child.quaternion))
+                : child.position.clone();
             }
           }
         }
@@ -612,13 +615,7 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
             expect(counts.table, `${tier}/${item} tick=${tick} table copies`).toBe(0);
             expect(counts.shop, `${tier}/${item} tick=${tick} shop copies`).toBe(1);
             expect(counts.shop + counts.table, `${tier}/${item} tick=${tick} total copies`).toBe(1);
-            const halfH = kindOf(primary.kind).size[1] / 2;
-            const bottom = qTurn(primary.q, [0, -halfH, 0]);
-            const expectedPos = new THREE.Vector3(
-              primary.p[0] + bottom[0],
-              primary.p[1] + bottom[1],
-              primary.p[2] + bottom[2],
-            );
+            const expectedPos = new THREE.Vector3(primary.p[0], primary.p[1], primary.p[2]);
             const err = counts.shopPos ? counts.shopPos.distanceTo(expectedPos) : 999;
             worstPoseErrM = Math.max(worstPoseErrM, err);
             expect(err, `${tier}/${item} tick=${tick} pose match`).toBeLessThanOrEqual(0.0005);

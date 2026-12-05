@@ -136,6 +136,23 @@ const directed: Record<string, () => Bench[]> = {
     b.run(30);
     return [b];
   },
+  // During a story the teller is out of the player's view for game.stareSeconds. Until the lead's ruling B369
+  // (Dec 4, 2026) this came up by chance in one of the twenty-four paper nights (seed 19, once). Those nights
+  // hold events of the shop, whose answers now go ahead, so they are other nights and it no longer comes up in
+  // them. Set off here on purpose, in nights with no event of the shop: once for Donnie's line and once for Sal's.
+  "D3.m05": () =>
+    [1, 3].map((seed) => {
+      const b = createBench({ seed });
+      const teller = () => b.said.map((s) => (s.what === "line" ? MOMENT.get(s.moment)?.teller : undefined)).find((t) => t === "Sal" || t === "Donnie");
+      for (let hand = 1; hand <= 24 && !teller(); hand++) {
+        b.dealHand(hand);
+        b.tell("turn.start", { who: "You", toCall: 0 });
+        for (let i = 0; i < 20 && !teller(); i++) b.run(0.5);
+        if (!teller()) b.endHand({ winners: ["Vince"] });
+      }
+      b.tell("teller.out_of_view", { man: teller() });
+      return b;
+    }),
   "every event of shop_events.json, one at a time": () =>
     SHOP_EVENTS.map((e) => {
       const b = createBench();

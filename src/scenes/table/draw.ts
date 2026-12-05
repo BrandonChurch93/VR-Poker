@@ -917,12 +917,15 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         }
       }
     }
-    const hasShopDrawer = stage.root.getObjectByName("shop.scene") !== undefined;
+    // One copy of a bought thing (the lead's rulings B408 and B421, point 3): while the shop's scene is up it
+    // draws its own model of every thing that carries `data.bought`, and says so on the stage's root. Such a
+    // thing is passed over here by its own `data.bought`, not by its kind: the table's own lighter, glasses,
+    // bottle and dice carry none and are drawn. The same words as boughtUidOf in src/shop/things.ts.
+    const shopDrawsBought = stage.root.userData.shopDrawsBought === true;
     const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t?.kind === kindName ? 1 : 0), 0));
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
-      // B408 #2: when the shop's drawer is among the systems, it draws every bought thing once using its own model.
-      if (hasShopDrawer && typeof t.data?.bought === "string" && t.data.bought.length > 0) continue;
+      if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0) continue;
       const override = salPropPoses.get(t.id);
       const pos = sanitizeDrawPos(override ? override.p : t.p);
       const quat = sanitizeDrawQuat(override ? override.q : t.q);

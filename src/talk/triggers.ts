@@ -73,6 +73,13 @@ export interface Fire {
   pool?: "first" | "story" | "exchange";
   /** Goes ahead of other waiting moments of its level. */
   ahead?: boolean;
+  /**
+   * An exchange on a buy (the lead's ruling B369): once it has started, its lines not yet said are dropped for the
+   * night when a line of an answer that goes ahead, set off after it, starts in front of them, by the rule
+   * kit/11-TALK.md, section 4, has for an exchange that is cut. A remark overtaken by what the player did is not
+   * said afterwards.
+   */
+  givesWay?: boolean;
   /** Done once the moment has been put in the queue. */
   then?(c: Ctx): void;
 }
@@ -434,7 +441,37 @@ const shopRows = (): TriggerRow[] => {
   });
 };
 
-export const ROWS: readonly TriggerRow[] = [...TABLE, ...shopRows()];
+// ---- an answer to a use goes ahead, and the words on a buy give way (the lead's ruling B369, Dec 4, 2026) ----
+/** The player used a thing or did a thing with his hands: an event `use.*` or `hands.*` of script/shop_events.json. */
+export const answersAUse = (kind: string): boolean => kind.startsWith("use.") || kind.startsWith("hands.");
+/** The player bought a thing, or took up the card: an event `buy.*` of script/shop_events.json. */
+export const isABuy = (kind: string): boolean => kind.startsWith("buy.");
+/**
+ * The answer to a use goes ahead of the other waiting moments of its level, so it starts as the line being said
+ * ends and not after every older remark. The words on a buy give way to it. Both go by the happening that set
+ * the row off, so a row that a happening of the table also sets off (a lean toward a man's cards) is played for
+ * that happening exactly as before. No line that is being said is stopped by this, and a line of level 1 still
+ * goes first: that is the engine's order, and it is not changed.
+ */
+const inTheShopsOrder = (r: TriggerRow): TriggerRow => {
+  const uses = r.on.filter(answersAUse).length;
+  const buys = r.on.filter(isABuy).length;
+  if (!uses && !buys) return r;
+  const said = uses
+    ? `. Set off by ${uses === r.on.length ? "this" : "a thing used or done with the hands"}, it goes ahead of the other waiting moments of its level`
+    : (MOMENT.get(r.moment)?.entries.length ?? 0) > 1
+      ? ". What is not yet said of it when an answer to a use starts ahead of it is dropped for the night"
+      : "";
+  const when: TriggerRow["when"] = (c) => {
+    const fired = r.when ? r.when(c) : true;
+    if (!fired) return fired;
+    const how: Fire | null = answersAUse(c.h.kind) ? { ahead: true } : isABuy(c.h.kind) ? { givesWay: true } : null;
+    return how ? { ...(fired === true ? {} : fired), ...how } : fired;
+  };
+  return { ...r, words: `${r.words}${said}`, when };
+};
+
+export const ROWS: readonly TriggerRow[] = [...TABLE, ...shopRows()].map(inTheShopsOrder);
 
 export const ROWS_BY_KIND: ReadonlyMap<string, TriggerRow[]> = (() => {
   const map = new Map<string, TriggerRow[]>();

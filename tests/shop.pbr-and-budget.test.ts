@@ -4,11 +4,38 @@ import { config } from "../src/core/config";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "../src/core/world";
 import { TABLE } from "../src/scenes/table/layout";
 import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
-import { buildShopScene } from "../src/shop/draw3d";
+import { buildShopScene as buildShopSceneAlone } from "../src/shop/draw3d";
 import { createShopEngine } from "../src/shop/engine";
 import type { HouseCardState } from "../src/shop/menu";
 import { buildShopPropMesh, disposeObject3D } from "../src/shop/props3d";
 import { buildLights, SEAT_NAMES } from "../src/world";
+import { BOUGHT } from "../src/scenes/table/kinds";
+import { drawnCountOf, modelNameOf, withTable } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
+// things on the menu the shop draws a model for each thing of every one (B421, point 3; it was eleven of them).
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
+const DRAWN_COUNT = drawnCountOf(SHOP_ITEMS.map((item) => ({ item: item.id })));
+
+/**
+ * The models of the catalog in the menu's order, for an audit of every one: for each of the eighteen items the
+ * models the scene draws for it, one for each thing of the order (two dice, three darts, one for every other).
+ * B421, point 3: before it the scene drew eleven of the eighteen and the other seven were built alone here;
+ * now all are the scene's, 21 models, and what was measured of an item is measured of all its models together.
+ * `loose` is kept for the callers and is empty.
+ */
+const modelsOfAll18 = (drawer: { activePropsGroup: THREE.Group }): { models: THREE.Object3D[][]; loose: THREE.Object3D[] } => {
+  expect(DRAWN_COUNT).toBe(21);
+  expect(drawer.activePropsGroup.children).toHaveLength(DRAWN_COUNT);
+  const models = SHOP_ITEMS.map((item) => {
+    const drawn = drawer.activePropsGroup.children.filter((c) => c.userData.item === item.id);
+    expect(drawn, `the scene's models of ${item.id}`).toHaveLength(BOUGHT[item.id].count);
+    for (const one of drawn) expect(one.name).toBe(modelNameOf(item.id));
+    return drawn;
+  });
+  return { models, loose: [] };
+};
 
 const LINEAR_DATA_MAP_SLOTS = [
   "normalMap",
@@ -282,10 +309,11 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
           assertPbrMaterialBounds(m, `${tier}:house_card:mat[${idx}]`);
         });
 
-        // Audit all 18 mounted bespoke props
-        expect(drawer.activePropsGroup.children).toHaveLength(18);
+        // Audit all 18 bespoke props, every model the scene draws for each (B421, point 3)
+        const all18 = modelsOfAll18(drawer);
+        expect(all18.models).toHaveLength(18);
         let auditedMaterials = cardMats.length;
-        for (const prop of drawer.activePropsGroup.children) {
+        for (const prop of all18.models.flat()) {
           prop.traverse((child) => {
             const mesh = child as THREE.Mesh;
             if (!mesh.isMesh) return;
@@ -299,6 +327,7 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         // 6 card face slots + >= 40 distinct prop mesh material slots across the 18 props
         expect(auditedMaterials).toBeGreaterThanOrEqual(46);
 
+        for (const m of all18.loose) disposeObject3D(m);
         drawer.dispose();
       }
     });
@@ -348,10 +377,10 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
 
         // All 18 props: verify sRGB on every CanvasTexture label/atlas & NoColorSpace on any linear map
         const foundTexturedProps = new Set<ShopItemId>();
+        const all18 = modelsOfAll18(drawer);
         for (let i = 0; i < SHOP_ITEMS.length; i++) {
           const itemId = SHOP_ITEMS[i].id;
-          const prop = drawer.activePropsGroup.children[i];
-          prop.traverse((child) => {
+          for (const prop of all18.models[i]) prop.traverse((child) => {
             const mesh = child as THREE.Mesh;
             if (!mesh.isMesh) return;
             const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
@@ -366,6 +395,7 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         }
         expect(foundTexturedProps).toEqual(expectedTexturedProps);
 
+        for (const m of all18.loose) disposeObject3D(m);
         drawer.dispose();
       }
     });
@@ -528,20 +558,29 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         let totalTriangles = 0;
         let totalVertices = 0;
 
+        const all18 = modelsOfAll18(drawer);
         for (let i = 0; i < SHOP_ITEMS.length; i++) {
           const itemId = SHOP_ITEMS[i].id;
-          const prop = drawer.activePropsGroup.children[i];
-          expect(prop.name).toBe(`shop.prop.${itemId}`);
+          // The models of the item together (B421, point 3: two dice, three darts): the same bounds an item had.
+          const props = all18.models[i];
+          for (const prop of props) {
+            expect(prop.name).toBe(modelNameOf(itemId));
+            prop.traverse((child) => {
+              const mesh = child as THREE.Mesh;
+              if (!mesh.isMesh) return;
+              expect(mesh.castShadow, `${tier}:${itemId} castShadow`).toBe(true);
+              expect(mesh.receiveShadow, `${tier}:${itemId} receiveShadow`).toBe(true);
+              expect(mesh.frustumCulled, `${tier}:${itemId} frustumCulled`).toBe(true);
+            });
+          }
 
-          prop.traverse((child) => {
-            const mesh = child as THREE.Mesh;
-            if (!mesh.isMesh) return;
-            expect(mesh.castShadow, `${tier}:${itemId} castShadow`).toBe(true);
-            expect(mesh.receiveShadow, `${tier}:${itemId} receiveShadow`).toBe(true);
-            expect(mesh.frustumCulled, `${tier}:${itemId} frustumCulled`).toBe(true);
-          });
-
-          const budget = measureObjectBudget(prop);
+          const each = props.map((prop) => measureObjectBudget(prop));
+          const budget: GeometryBudget = {
+            meshCount: each.reduce((n, b) => n + b.meshCount, 0),
+            drawCalls: each.reduce((n, b) => n + b.drawCalls, 0),
+            triangles: each.reduce((n, b) => n + b.triangles, 0),
+            vertices: each.reduce((n, b) => n + b.vertices, 0),
+          };
           expect(budget.meshCount, `${tier}:${itemId} meshCount`).toBeGreaterThanOrEqual(1);
           expect(budget.meshCount, `${tier}:${itemId} meshCount`).toBeLessThanOrEqual(8);
           expect(budget.drawCalls, `${tier}:${itemId} drawCalls`).toBeGreaterThanOrEqual(1);
@@ -575,6 +614,7 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
           cardAnisotropy,
         });
 
+        for (const m of all18.loose) disposeObject3D(m);
         drawer.dispose();
       }
     });

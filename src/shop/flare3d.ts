@@ -7,7 +7,7 @@
 //   (tests/shop.pbr-and-budget, tests/shop.tier-switch: the shop's scene holds no light), and the room's walls,
 //   floor and table are lit by the baked groups (src/world/materials.ts), which take nothing from a live light.
 //   The flare's red on the room, the men, the hands and the loose things is the world light's to give: one live
-//   light at flareTipInRoom(world.shop.flare.slot, feltY), colour FLARE_LOOK.colour, reach FLARE_LOOK.lightReachM,
+//   light at flareTipOf(world) (the burning end of the thing world.shop.flare.thing), colour FLARE_LOOK.colour, reach FLARE_LOOK.lightReachM,
 //   strength FLARE_LOOK.lightStrength times flareLight(world.shop.flare, tick), which is 0 before the strike and
 //   after config shop.flareBurnSeconds. `last().light` is that level, for whoever draws it.
 // - What is drawn here is a wide glare around the burning end that reddens the picture near the flare. It is
@@ -17,7 +17,7 @@ import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
 import type { FrameInfo, World } from "../core/world";
 import { FLARE_TIP, flareLight, flarePuffs, flareSeconds, flareSmoke, hash01, HAZE, PLUME } from "./flare";
-import { ACTIVE_PROP_SLOTS } from "./props3d";
+import { inTheRoom, workingEnd } from "./things";
 
 /** The look of it. Starting numbers, none judged. */
 export const FLARE_LOOK = {
@@ -92,12 +92,18 @@ export interface FlareFx {
   dispose(): void;
 }
 
-/** The burning end in the room, for the flare bought as the `slot`-th thing of the night. */
-export const flareTipInRoom = (slot: number, feltY: number): [number, number, number] => {
-  const s = ACTIVE_PROP_SLOTS[Math.min(Math.max(0, Math.floor(Number.isFinite(slot) ? slot : 0)), ACTIVE_PROP_SLOTS.length - 1)];
-  const c = Math.cos(s.yaw);
-  const n = Math.sin(s.yaw);
-  return [s.x + FLARE_TIP[0] * c + FLARE_TIP[2] * n, feltY + FLARE_TIP[1], s.z - FLARE_TIP[0] * n + FLARE_TIP[2] * c];
+/**
+ * The burning end in the room: the striking end (+x) of the flare's own thing in world.things, wherever it lies or is held
+ * (the lead's ruling B357: every effect starts from the thing's pose). Null when there is no flare row, or its
+ * thing is not in the room (not made yet, or put away).
+ */
+export const flareTipOf = (world: Readonly<World>): [number, number, number] | null => {
+  const id = world.shop?.flare?.thing;
+  if (typeof id !== "string" || !id || !Array.isArray(world.things?.list)) return null;
+  const t = world.things.list.find((x) => x && x.id === id) ?? null;
+  if (!inTheRoom(t)) return null;
+  const end = workingEnd(t);
+  return end ? [end.at[0], end.at[1], end.at[2]] : null;
 };
 
 export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: ShowcaseConfig = config): FlareFx => {
@@ -153,8 +159,11 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
         drawn = { light: 0, smoke: 0, puffs: 0, sparks: 0, tip: null };
         return;
       }
-      const tip = flareTipInRoom(flare.slot, feltY);
-      const level = flareLight(flare, now, cfg);
+      // With its thing not in the room there is no burning end: nothing burns, glows or rises; the smoke that
+      // already hangs is drawn about the middle of the table until it clears.
+      const end = flareTipOf(world);
+      const tip: [number, number, number] = end ?? [0, feltY, 0];
+      const level = end ? flareLight(flare, now, cfg) : 0;
       const smoke = flareSmoke(flare, now, cfg);
       // How bright the room's own lamp is: the grey of the smoke is the lamp's light on it.
       const lampLevel = Math.min(1, Math.max(0, Number(world.room?.lamp?.level ?? 1)));
@@ -185,7 +194,7 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
       });
 
       // The plume.
-      const list = flarePuffs(flare, now, tip[1], cfg);
+      const list = end ? flarePuffs(flare, now, tip[1], cfg) : [];
       puffs.forEach((p, i) => {
         const puff = list[i];
         if (!puff) {
@@ -225,7 +234,7 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
         );
       });
       group.updateMatrixWorld(true);
-      drawn = { light: level, smoke, puffs: puffs.filter((p) => p.visible).length, sparks: sparkCount, tip };
+      drawn = { light: level, smoke, puffs: puffs.filter((p) => p.visible).length, sparks: sparkCount, tip: end };
     },
     last: () => drawn,
     dispose(): void {

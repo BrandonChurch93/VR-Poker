@@ -11,13 +11,14 @@ import { TABLE } from "../src/scenes/table/layout";
 import { createShopEngine } from "../src/shop/engine";
 import { FLARE_SMOKE_CLEAR_SECONDS, FLARE_SMOKE_FILL_SECONDS, flareLight, flarePuffs, flareSeconds, flareSmoke, PLUME } from "../src/shop/flare";
 import * as THREE from "three";
-import { buildFlareFx, flareTipInRoom } from "../src/shop/flare3d";
-import { ACTIVE_PROP_SLOTS } from "../src/shop/props3d";
+import { KINDS } from "../src/scenes/table/kinds";
+import { makeThing } from "../src/scenes/table/things";
+import { buildFlareFx, flareTipOf } from "../src/shop/flare3d";
 
 const HZ = config.clock.tickHz;
 const BURN = Math.round(config.shop.flareBurnSeconds * HZ);
 const CLEAR = Math.round(FLARE_SMOKE_CLEAR_SECONDS * HZ);
-const flare: ShopFlare = { since: 1000, until: 1000 + BURN, slot: 0 };
+const flare: ShopFlare = { since: 1000, until: 1000 + BURN, thing: "bought.1" };
 
 describe("the flare", () => {
   it("gives no light, no smoke and no plume with no flare or before it is struck", () => {
@@ -67,7 +68,7 @@ describe("the flare", () => {
     }
     expect(flareSmoke(flare, flare.until + CLEAR)).toBe(0);
     // put out after two seconds, only two seconds' smoke was made
-    const short: ShopFlare = { since: 1000, until: 1000 + 2 * HZ, slot: 0 };
+    const short: ShopFlare = { since: 1000, until: 1000 + 2 * HZ, thing: "bought.1" };
     expect(flareSmoke(short, short.until)).toBeLessThan(0.2);
     expect(flareSmoke(short, short.until + 1)).toBeLessThanOrEqual(flareSmoke(short, short.until));
   });
@@ -102,15 +103,39 @@ describe("the flare", () => {
     expect(flarePuffs(flare, flare.since + 10 * HZ, tipY)).toEqual(mid);
   });
 
-  it("the burning end is at the flare's end where the flare lies, for each of the eighteen places", () => {
-    for (let slot = 0; slot < ACTIVE_PROP_SLOTS.length; slot++) {
-      const tip = flareTipInRoom(slot, TABLE.feltY);
-      const s = ACTIVE_PROP_SLOTS[slot];
-      expect(Math.hypot(tip[0] - s.x, tip[2] - s.z)).toBeCloseTo(0.056, 9);
-      expect(tip[1]).toBeCloseTo(TABLE.feltY + 0.0112, 9);
+  it("the burning end is at the flare's own end wherever its thing lies or is carried, and nowhere when the thing is not in the room", () => {
+    const w = emptyWorld(config, 1);
+    const half = KINDS.flare.size[0] / 2;
+    const t = makeThing(w.things, "flare", [0.1, TABLE.feltY + KINDS.flare.size[1] / 2, 0.2], { id: "bought.1", owner: "You", data: { bought: "bought.1" } });
+    // no flare struck: no burning end
+    expect(flareTipOf(w)).toBeNull();
+    w.shop.flare = { ...flare };
+    // lying as the table laid it: the striking end, toward +x of the thing, at the height of its middle
+    let tip = flareTipOf(w) as [number, number, number];
+    expect(tip[0]).toBeCloseTo(0.1 + 1.034 * half, 9);
+    expect(tip[1]).toBeCloseTo(t.p[1], 9);
+    expect(tip[2]).toBeCloseTo(0.2, 9);
+    // turned a quarter about the upright axis and carried: the end goes with it, the same distance from the middle
+    for (const [p, q] of [
+      [[0.3, 1.1, -0.2], [0, Math.SQRT1_2, 0, Math.SQRT1_2]],
+      [[-0.2, 0.9, 0.4], [0.5, 0.5, 0.5, 0.5]],
+      [[0, 1.4, 0], [0, 0, Math.SQRT1_2, Math.SQRT1_2]],
+    ] as const) {
+      t.p = [p[0], p[1], p[2]];
+      t.q = [q[0], q[1], q[2], q[3]];
+      tip = flareTipOf(w) as [number, number, number];
+      expect(Math.hypot(tip[0] - p[0], tip[1] - p[1], tip[2] - p[2])).toBeCloseTo(1.034 * half, 9);
     }
-    expect(flareTipInRoom(99, TABLE.feltY)).toEqual(flareTipInRoom(ACTIVE_PROP_SLOTS.length - 1, TABLE.feltY));
-    expect(flareTipInRoom(Number.NaN, TABLE.feltY)).toEqual(flareTipInRoom(0, TABLE.feltY));
+    // held upright (a quarter turn about z): the burning end is below or above the middle, not beside it
+    expect(Math.abs(tip[1] - 1.4)).toBeCloseTo(1.034 * half, 9);
+    // put away, or another thing named, or none: no burning end
+    t.where = "away";
+    expect(flareTipOf(w)).toBeNull();
+    t.where = "table";
+    w.shop.flare = { ...flare, thing: "bought.7" };
+    expect(flareTipOf(w)).toBeNull();
+    w.shop.flare = { ...flare, thing: null };
+    expect(flareTipOf(w)).toBeNull();
   });
 
   it("in a night the world is told of the flare from the tick it is struck, for shop.flareBurnSeconds and the clear time after, and of nothing before or after", () => {
@@ -143,8 +168,8 @@ describe("the flare", () => {
     expect(first).not.toBeNull();
     const f = first as unknown as ShopFlare;
     expect(f.until - f.since).toBe(BURN);
-    expect(f.slot).toBe(0);
-    expect(w.shop.bought[f.slot].item).toBe("flare");
+    // the flare that burns is named by the id its order gave it, the id of its thing in world.things
+    expect(f.thing).toBe(w.shop.bought.find((b) => b.item === "flare")?.uid);
     // a sound's row carries the tick it was made in; the world shows the flare from the state that tick leaves
     expect(f.since - struckAt).toBeGreaterThanOrEqual(0);
     expect(f.since - struckAt).toBeLessThanOrEqual(1);
@@ -173,7 +198,7 @@ describe("the flare", () => {
     shop.advanceTicks(3 * HZ);
     shop.useItem({ item: "extinguisher", kind: "squeeze", men: [] });
     shop.syncWorld(w);
-    expect(w.shop.flare).toEqual({ since, until: since + 8 * HZ, slot: w.shop.flare!.slot });
+    expect(w.shop.flare).toEqual({ since, until: since + 8 * HZ, thing: "bought.1" });
     expect(flareLight(w.shop.flare, since + 8 * HZ)).toBe(0);
     shop.advanceTicks(CLEAR - 1);
     shop.syncWorld(w);
@@ -188,6 +213,33 @@ describe("the flare", () => {
     shop.syncWorld(w);
     expect(w.shop.flare).toBeNull();
   });
+  it("a burning flare that the table puts away goes out at that tick, and its smoke clears as after any flare", () => {
+    const shop = createShopEngine();
+    const w = emptyWorld(config, 1);
+    shop.buyDirect("flare");
+    shop.advanceTicks(10 * HZ);
+    shop.syncWorld(w);
+    const uid = w.shop.bought[0].uid;
+    const t = makeThing(w.things, "flare", [0.1, TABLE.feltY + 0.019, 0.2], { id: uid, owner: "You", data: { bought: uid } });
+    shop.useItem({ item: "flare", kind: "strike" });
+    shop.syncWorld(w);
+    expect(w.shop.flare?.thing).toBe(uid);
+    const since = w.shop.flare!.since;
+    shop.readWorld(w);
+    shop.advanceTicks(2 * HZ);
+    shop.syncWorld(w);
+    expect(w.shop.flare!.until - since).toBe(BURN);
+    // thrown out of the room's reach: the table puts it away
+    t.where = "away";
+    shop.readWorld(w);
+    shop.syncWorld(w);
+    expect(w.shop.flare!.until).toBe(since + 2 * HZ);
+    expect(flareLight(w.shop.flare, since + 2 * HZ)).toBe(0);
+    shop.advanceTicks(CLEAR);
+    shop.syncWorld(w);
+    expect(w.shop.flare).toBeNull();
+  });
+
   it("the pieces drawn hold no light of the shop's own, show only while there is a flare, and are all let go of with the build", () => {
     const parent = new THREE.Group();
     const fx = buildFlareFx(parent, TABLE.feltY, config);
@@ -203,12 +255,27 @@ describe("the flare", () => {
     expect(shown()).toBe(0);
     expect(fx.last()).toEqual({ light: 0, smoke: 0, puffs: 0, sparks: 0, tip: null });
     const burnTicks = Math.round(config.shop.flareBurnSeconds * config.clock.tickHz);
-    world.shop.flare = { since: 100, until: 100 + burnTicks, slot: 0 } as ShopFlare;
+    world.shop.flare = { since: 100, until: 100 + burnTicks, thing: "bought.1" } as ShopFlare;
     world.tick = 100 + Math.round(burnTicks / 2);
+    // With the flare's thing not in the room nothing burns and no light is asked for: only the smoke that hangs is drawn.
+    fx.draw(world, undefined);
+    expect(fx.last().light).toBe(0);
+    expect(fx.last().tip).toBeNull();
+    expect(fx.last().puffs).toBe(0);
+    expect(fx.last().sparks).toBe(0);
+    expect(fx.group.children.filter((o) => o.visible).every((o) => o.name.startsWith("shop.flare.haze."))).toBe(true);
+    const thing = makeThing(world.things, "flare", [0.1, TABLE.feltY + KINDS.flare.size[1] / 2, 0.2], { id: "bought.1", owner: "You", data: { bought: "bought.1" } });
     fx.draw(world, undefined);
     expect(shown()).toBeGreaterThan(3);
     expect(fx.last().light).toBeGreaterThan(0.5);
-    expect(fx.last().tip).toEqual(flareTipInRoom(0, TABLE.feltY));
+    expect(fx.last().tip).toEqual(flareTipOf(world));
+    // carried, the glow goes with the flare's end
+    thing.p = [0.3, 1.2, 0.1];
+    fx.draw(world, undefined);
+    expect(fx.last().tip).toEqual(flareTipOf(world));
+    expect((fx.last().tip as number[])[1]).toBeCloseTo(1.2, 6);
+    const glow = fx.group.getObjectByName("shop.flare.glow") as THREE.Object3D;
+    expect(glow.position.x).toBeCloseTo((fx.last().tip as number[])[0], 9);
     // Striking makes nothing new and no light: the red on the room is the world light's to give.
     expect(fx.group.children.length).toBe(children);
     expect(lights()).toEqual([]);
