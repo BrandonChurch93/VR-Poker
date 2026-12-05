@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // node pipeline/look/bench/hands_tools/still_long.mjs [--view eyes] [--tier rough] [--format WxH] [--preset p] [--seed n]
-//        [--frame i] [--ticks n] [--take-out file] [--out file.png]
+//        [--frame i] [--ticks n] [--take-out file] [--reach 1] [--out file.png]
 // tools/still.mjs with a take of --ticks ticks (a preset's own take is its seconds long: hand.whole 6,840 ticks, and a
-// frame past its end is drawn as its last), and --take-out to keep the take's text for a probe.
+// frame past its end is drawn as its last), and --take-out to keep the take's text for a probe. --reach 1 opens the
+// page with ?handsReach=1 (src/hands/reach.ts: the shoulder goes to the hand and the made-up player leans).
 import { writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { args, formatOf, openPage, pngOf, now, seconds, writeRecord } from "../../../../tools/lib/page.mjs";
@@ -20,10 +21,11 @@ const seed = Number(a.flag("seed", cfg.seed));
 const diagnostic = a.flag("diagnostic", "none");
 const ticks = Number(a.flag("ticks", "0"));
 const takeOut = a.flag("take-out");
+const reach = a.flag("reach", "0") === "1";
 const out = a.flag("out") ? resolve(a.flag("out")) : join(workDir("stills"), `still.${preset}.s${seed}.f${String(frame).padStart(4, "0")}.${view}.${tier}.${format.width}x${format.height}${diagnostic === "none" ? "" : "." + diagnostic}.png`);
 
 const opened = now();
-const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed, query: { preset } });
+const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed, query: reach ? { preset, handsReach: 1 } : { preset } });
 let code = 0;
 try {
   const loadSeconds = seconds(opened);
@@ -40,7 +42,7 @@ try {
   const drawSeconds = seconds(started);
   const stats = await page.evaluate(() => window.vrPoker.stats());
   writeFileSync(out, pngOf(dataUrl));
-  writeRecord(out, { what: "still", view, frame, preset, seed, tier, samples: info.samples, format, diagnostic, takeSha256: made.sha256, takeTicks: made.ticks, loadSeconds, drawSeconds, stats, renderer: info.renderer, standIns: info.standIns });
+  writeRecord(out, { what: "still", handsReach: reach, view, frame, preset, seed, tier, samples: info.samples, format, diagnostic, takeSha256: made.sha256, takeTicks: made.ticks, loadSeconds, drawSeconds, stats, renderer: info.renderer, standIns: info.standIns });
   console.log(`Still: ${relative(root, out)}`);
   console.log(`View ${view}, frame ${frame} of take ${preset} (seed ${seed}, take ${made.sha256.slice(0, 12)}), tier ${tier} (${info.samples} samples), ${format.width}x${format.height}.`);
   console.log(`Loaded in ${loadSeconds.toFixed(1)} s, drawn in ${drawSeconds.toFixed(2)} s. ${costWords(stats)}`);

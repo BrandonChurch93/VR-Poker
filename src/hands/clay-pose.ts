@@ -7,7 +7,7 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
-import { CUFF, SLEEVE as ARM, SLEEVE_THIN_GLSL, armAimDrawn } from "./sleeve";
+import { CUFF, SLEEVE as ARM, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAimDrawn, type ArmPose } from "./sleeve";
 import { cuffRide } from "./watch-seat";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
@@ -228,7 +228,7 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   return rig;
 }
 
-type Program = { vertexShader: string; fragmentShader: string };
+type Program = { vertexShader: string; fragmentShader: string; uniforms?: Record<string, { value: unknown }> };
 type Compiled = { onBeforeCompile: (shader: Program, renderer: unknown) => void; customProgramCacheKey: () => string; userData: Record<string, unknown>; needsUpdate: boolean };
 const MAIN = "void main() {";
 const CLIP = "#include <clipping_planes_fragment>";
@@ -257,6 +257,8 @@ function thinSleeveEnd(root: THREE.Object3D): void {
         if (!shader.vertexShader.includes(MAIN) || !shader.fragmentShader.includes(MAIN) || !shader.fragmentShader.includes(CLIP)) {
           throw new Error(`hands: the sleeve's end cannot be thinned: the program of ${mesh.name || "a hand's mesh"} has no place for the rule. The arm's cut end is not drawn whole in its place.`);
         }
+        // the sample's place in the shutter: one number for every material that carries the rule (sleeve.ts, SLEEVE_SHUTTER)
+        (shader.uniforms ??= {})[SLEEVE_THIN_GLSL.shutterUniform] = SLEEVE_SHUTTER;
         shader.vertexShader = shader.vertexShader.replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}`);
         shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${SLEEVE_THIN_GLSL.fragmentHead}\n${MAIN}`).replace(CLIP, `${CLIP}\n\t${SLEEVE_THIN_GLSL.fragmentBody}`);
       };
@@ -634,7 +636,9 @@ export function poseClayHand(
     const whole = !!forearm && Array.isArray(forearm.p) && Array.isArray(forearm.q) && forearm.p.length === 3 && forearm.q.length === 4 && forearm.p.every(Number.isFinite) && forearm.q.every(Number.isFinite);
     // a forearm given is the whole sleeve's line, straight to its end, as a study asks for it; left out, the sleeve is
     // aimed at the solved elbow and the upper-arm piece is turned there toward the shoulder (ruling B732, 3)
-    const arm = whole ? null : armAimDrawn(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, before);
+    // (the head's lean, when the wrist carries one: ./reach.ts, on its flag)
+    const lean = (wrist as ArmPose | undefined)?.lean;
+    const arm = whole ? null : armAimDrawn(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]], lean }, before);
     if (arm) forearm = arm.forearm;
     const put = (part: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 } | undefined, pose: Pose | undefined) => {
       if (!part) return;

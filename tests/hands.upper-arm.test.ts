@@ -26,7 +26,7 @@ import { createRandom } from "../src/core/random";
 import type { HandSide, Pose, Quat, Vec3 } from "../src/core/world";
 import { cross, dist, dot, norm, rot, sub } from "../src/hands/math";
 import { captureClayHandRest } from "../src/hands/clay-pose";
-import { SLEEVE, SLEEVE_THIN_GLSL, armAim, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveEnd, sleeveThin, sleeveThinDrawn, sleeveThinLevel } from "../src/hands/sleeve";
+import { SLEEVE, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAim, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveEnd, sleeveSampleShare, sleeveThin, sleeveThinDrawn, sleeveThinLevel } from "../src/hands/sleeve";
 import { readTheList } from "../src/sound/testing/listread";
 
 const SEEDS = [1987, 2, 5, 9];
@@ -61,6 +61,9 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
   /** The cap's points that the built hands draw, by tier: counted from the files as the page makes them ready. */
   const capDrawn: Record<string, number> = {};
   const capSaid: string[] = [];
+  /** The meshes that draw the sleeve's far end, by tier, and those of them whose programs do not read the sample's place in the shutter. */
+  const farMeshes: Record<string, number> = {};
+  const noShutter: Record<string, number> = {};
   const g = globalThis as Record<string, unknown>;
   const had = { window: g.window, self: g.self, createImageBitmap: g.createImageBitmap };
   beforeAll(async () => {
@@ -72,6 +75,8 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
     g.createImageBitmap = async () => ({ width: 1, height: 1, close() {} });
     for (const tier of ["rough", "film"]) {
       capDrawn[tier] = 0;
+      farMeshes[tier] = 0;
+      noShutter[tier] = 0;
       for (const side of SIDES) {
         const buf = fs.readFileSync(path.resolve(process.cwd(), `public/models/hands/${side}-hand.${tier}.glb`));
         const root = (await new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer, "")).scene;
@@ -84,7 +89,7 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
           const material = mesh.material as THREE.Material;
           // the rule is in this mesh's programs when the material carries it and puts it into three.js's own
           const lib = THREE.ShaderLib[material.type === "MeshPhysicalMaterial" ? "physical" : "standard"]!;
-          const program = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader };
+          const program: { vertexShader: string; fragmentShader: string; uniforms?: Record<string, unknown> } = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader };
           let ruled = material.userData.sleeveThin === SLEEVE_THIN_GLSL.key;
           if (ruled) {
             (material.onBeforeCompile as unknown as (s: typeof program, r: unknown) => void)(program, null);
@@ -103,6 +108,11 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
             if (left) drawn++;
           }
           if (far) { meshes++; thinned += far; }
+          if (far) {
+            farMeshes[tier]!++;
+            const reads = ruled && program.fragmentShader.includes(`uniform float ${SLEEVE_THIN_GLSL.shutterUniform};`) && program.fragmentShader.includes(`fract( sleeveThinLevel( gl_FragCoord.xy ) + ${SLEEVE_THIN_GLSL.shutterUniform} )`);
+            if (!reads || program.uniforms?.[SLEEVE_THIN_GLSL.shutterUniform] !== SLEEVE_SHUTTER) noShutter[tier]!++;
+          }
         });
         capDrawn[tier]! += drawn;
         capSaid.push(`${tier} ${side}: ${meshes} mesh with ${thinned} points in the last ${SLEEVE.thinM} m, ${cap} of them the cap's, ${drawn} of those drawn at any picture point`);
@@ -143,6 +153,58 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
     console.log(`[upper-arm] the files as made ready: ${capSaid.join("; ")}`);
     expect(capDrawn).toEqual({ rough: 0, film: 0 });
   });
+  it("the thinned cloth is drawn by the samples' coverage: over a frame's 16 samples every picture point draws it on the same count of them, over 4 within one of 4 x (1 - thin), and with one sample the pattern stands as it was (B866)", () => {
+    // the sampler's own shutter (src/core/sampler.ts): one sample in each equal slice of the open time, turned per frame
+    const radicalInverse = (i: number, base: number): number => {
+      let f = 1, r = 0;
+      while (i > 0) { f /= base; r += f * (i % base); i = Math.floor(i / base); }
+      return r;
+    };
+    const frac = (v: number): number => v - Math.floor(v);
+    const shutters = (n: number, turn: number): number[] => Array.from({ length: n }, (_, i) => (n === 1 ? 0 : (i + frac(radicalInverse(i + 1, 11) + turn)) / n));
+    const worst: Record<number, number> = { 4: 0, 16: 0 }, widest: Record<number, number> = { 4: 0, 16: 0 };
+    let checked = 0;
+    for (const n of [4, 16]) {
+      for (const turn of [0, 0.37, 0.5, 0.93, 0.999999]) {
+        const shares = shutters(n, turn).map((s) => sleeveSampleShare(s, n));
+        // the samples' shares: the multiples of 1 / samples, each once
+        expect(shares.slice().sort((a, b) => a - b)).toEqual(Array.from({ length: n }, (_, i) => i / n));
+        for (let k = 0; k <= 64; k++) {
+          const thin = k / 64;
+          let least = n, most = 0;
+          for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
+            let drawn = 0;
+            for (const share of shares) if (sleeveThinDrawn(thin, 1000 + x + 0.5, 764 + y + 0.5, share)) drawn++;
+            least = Math.min(least, drawn);
+            most = Math.max(most, drawn);
+            worst[n] = Math.max(worst[n]!, Math.abs(drawn - n * (1 - thin)));
+            checked++;
+          }
+          widest[n] = Math.max(widest[n]!, most - least);
+          if (thin === 0) expect(least, `${n} samples, whole cloth`).toBe(n);
+          if (thin === 1) expect(most, `${n} samples, the cap`).toBe(0);
+        }
+      }
+    }
+    console.log(`[upper-arm] by the samples' coverage: ${checked} picture points checked; the farthest a point's count of drawing samples is from samples x (1 - thin): ${worst[16]!.toFixed(3)} of 16, ${worst[4]!.toFixed(3)} of 4; the widest spread between two of the 16 points of the pattern: ${widest[16]} of 16, ${widest[4]} of 4`);
+    // no dot on the film tier: no picture point is drawn on a sample more than another
+    expect(widest[16]).toBe(0);
+    expect(worst[16]).toBeLessThan(1);
+    expect(widest[4]).toBeLessThanOrEqual(1);
+    expect(worst[4]).toBeLessThan(1);
+    // one sample: its share is 0 and the rule is the fixed pattern, point for point
+    expect(sleeveSampleShare(0, 1)).toBe(0);
+    expect(sleeveSampleShare(0.7, 1)).toBe(0);
+    for (let k = 0; k <= 64; k++) for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
+      expect(sleeveThinDrawn(k / 64, x + 0.5, y + 0.5, sleeveSampleShare(0, 1))).toBe(!(k / 64 > sleeveThinLevel(x + 0.5, y + 0.5)));
+    }
+    // every program that draws the far end reads the one number the built hands set
+    console.log(`[upper-arm] meshes that draw the sleeve's far end: ${JSON.stringify(farMeshes)}; of them not reading the sample's place in the shutter: ${JSON.stringify(noShutter)}`);
+    expect(farMeshes.rough).toBeGreaterThan(0);
+    expect(farMeshes.film).toBeGreaterThan(0);
+    expect(noShutter).toEqual({ rough: 0, film: 0 });
+  });
+
   it("inside the arm's reach the cloth's elbow is the solved one and the piece ends on the line to the shoulder, 0.04 m short of it; past the reach the sleeve runs straight", () => {
     const random = createRandom(7).stream("upper-arm");
     let inside = 0, past = 0, mostTurn = 0, onCircle = 0;

@@ -5,14 +5,17 @@
 // it hid; those balls are no longer built in a browser (B441): where a file does not load the build FAILS, by name,
 // and nothing is drawn in the hands' place. With no browser (a test) there is nothing to load and null comes back.
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose, type Stage, type World } from "../core/world";
+import { config, type ShowcaseConfig } from "../core/config";
+import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose, type Stage, type Vec3, type World } from "../core/world";
 import { captureClayHandRest, disposeClayHandRig, poseClayHand, showClayWatch, type ClayHandRig } from "./clay-pose";
 import { clamp01 } from "./math";
+import { REACH } from "./reach";
+import { SLEEVE_SHUTTER, sleeveSampleShare, type ArmPose } from "./sleeve";
 import { pageWatchDrawn } from "./watch-seat";
 
 export interface BuiltHands {
   /** Poses both hands from the world; the frame, if given, names the wrists of the ticks before (the sleeve's ease). */
-  draw(world: Readonly<World>, frame?: Pick<FrameInfo, "wristsBefore">): void;
+  draw(world: Readonly<World>, frame?: Partial<Pick<FrameInfo, "wristsBefore" | "shutter" | "tier">>): void;
   dispose(): void;
 }
 
@@ -24,6 +27,16 @@ export const builtHandFile = (base: string, side: HandSide, tier: Stage["tier"])
  * thing). `around` is passed on as the hands' own drawing of the bones does (draw.ts), so the clay thumb closes where
  * the grip was worked out (the lead, 4:22 PM MT, Dec 4, 2026). No browser needed: tests/join.hands.test.ts reads it.
  */
+/**
+ * How far the player's head stands from its place over the seat, for the shoulders that go with it (./reach.ts); null
+ * off that flag, and where the world gives no head.
+ */
+export const headLean = (world: Readonly<World>, c: ShowcaseConfig = config): Vec3 | null => {
+  const p = world.hands?.head?.p;
+  if (!REACH.on || !p || p.length !== 3 || !p.every(Number.isFinite)) return null;
+  return [p[0], p[1] - c.seat.eyeHeightM, p[2] - (c.seat.tableDiameterM / 2 + 0.3)];
+};
+
 export const builtHandPose = (world: Readonly<World>, side: HandSide): { wrist: Pose; pinch: number; curl: FiveFingers; around: number } => {
   const hand = world.hands[side];
   const curl: FiveFingers = [clamp01(hand?.curl?.[0] ?? 0), clamp01(hand?.curl?.[1] ?? 0), clamp01(hand?.curl?.[2] ?? 0), clamp01(hand?.curl?.[3] ?? 0), clamp01(hand?.curl?.[4] ?? 0)];
@@ -60,11 +73,17 @@ export const loadBuiltHands = async (
   return {
     draw(world, frame) {
       if (disposed) return;
+      const lean = headLean(world);
+      // the sleeve's end thins by the samples' coverage: each sample of the frame's tier moves the pattern on by its
+      // own share (sleeve.ts, sleeveSampleShare; ruling B866). 0 with one sample, and where no frame is named.
+      SLEEVE_SHUTTER.value = sleeveSampleShare(frame?.shutter ?? 0, (frame?.tier && config.tiers[frame.tier]?.samples) || 1);
       for (const side of HAND_SIDES) {
         const g = builtHandPose(world, side);
         // no forearm is given: the poser aims the sleeve at the elbow (./sleeve.ts), on the mean line of this tick
         // and the ticks before it that the frame names (SLEEVE.easeTicks)
-        poseClayHand(rigs[side], side, g.wrist, g.pinch, g.curl, g.around, undefined, frame?.wristsBefore?.map((at) => at[side]));
+        // on the reach's flag (./reach.ts) the wrist carries the head's lean, and the shoulders go with the head
+        const wrist: ArmPose = lean && g.wrist ? { ...g.wrist, lean } : g.wrist;
+        poseClayHand(rigs[side], side, wrist, g.pinch, g.curl, g.around, undefined, frame?.wristsBefore?.map((at): ArmPose => (lean ? { ...at[side], lean } : at[side])));
       }
       // one watch only (ruling B561, 3): the hand's own case and face are not drawn while the page draws its watch
       showClayWatch(rigs.left, !pageWatchDrawn(world));
