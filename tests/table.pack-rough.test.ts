@@ -1,7 +1,7 @@
 // THE ROUGH TABLE'S PICTURES ON SHARED SHEETS (the lead's ruling B658, Dec 5, 2026). pipeline/table/pack_rough.mjs
 // reads the two exported rough files and writes packed copies to the paths it is given. This file runs the tool on
 // the two committed rough files into a temp folder and checks: every shape keeps its name and its triangles, every
-// packed UV lies inside 0 to 1, each sheet is one material with three pictures of one size, the cards keep their
+// packed UV lies inside 0 to 1, each sheet is one material with three pictures of one size (and a small fourth that keeps each thing's own reflectance), the cards keep their
 // own material and pictures byte for byte, a second run gives the same bytes, and --merge-table gives the two
 // named shapes with the triangles of the shapes they are made of. No film file is opened: the tool refuses one.
 import { execFileSync, spawnSync } from "node:child_process";
@@ -84,8 +84,18 @@ const expectSheet = (g: Glb, name: string, blend: boolean) => {
   expect(new Set(images).size, `${name}: three pictures`).toBe(3);
   for (const i of images) expect(sizeOf(imageBytes(g, i)), `${name}: ${g.gltf.images[i].name}`).toEqual(m.extras.size);
   expect(m.alphaMode ?? "OPAQUE").toBe(blend ? "BLEND" : "OPAQUE");
-  // The rough-metal picture also carries the specular strength (alpha) and the clearcoat (red): no fourth picture.
+  // The rough-metal picture also carries the specular strength (alpha) and the clearcoat (red).
   expect(m.extensions.KHR_materials_specular.specularTexture.index).toBe(textures[2]);
+  // B681: each thing's own reflectance is kept in a fourth, small picture (where the sheet's things differ in it):
+  // read at its nearest pixel, and no more than a 16th of the sheet's pixels.
+  const own = m.extensions.KHR_materials_specular.specularColorTexture;
+  if (own) {
+    const texture = g.gltf.textures[own.index];
+    expect(images, `${name}: the specular picture is a fourth picture`).not.toContain(texture.source);
+    expect([g.gltf.samplers[texture.sampler].magFilter, g.gltf.samplers[texture.sampler].minFilter], `${name}: the specular picture is read at its nearest pixel`).toEqual([9728, 9728]);
+    const [w, h] = sizeOf(imageBytes(g, texture.source));
+    expect(w * h * 16, `${name}: the specular picture is small`).toBeLessThanOrEqual(m.extras.size[0] * m.extras.size[1] * 1.1);
+  }
   if (m.extensions.KHR_materials_clearcoat) expect(m.extensions.KHR_materials_clearcoat.clearcoatTexture.index).toBe(textures[2]);
   const sampler = g.gltf.samplers[g.gltf.textures[textures[0]].sampler];
   expect([sampler.wrapS, sampler.wrapT], `${name}: the sheet does not repeat`).toEqual([33071, 33071]);
@@ -113,7 +123,9 @@ describe("pipeline/table/pack_rough.mjs", () => {
     expect(shapesOf(table).map(({ node, mesh, triangles }) => ({ node, mesh, triangles }))).toEqual(shapesOf(tableIn).map(({ node, mesh, triangles }) => ({ node, mesh, triangles })));
     expect(trianglesOf(table)).toBe(trianglesOf(tableIn));
     expect((table.gltf.materials as Json[]).map((m) => m.name)).toEqual(["table.sheet.table"]);
-    expect(table.gltf.images.length).toBe(3);
+    // Three pictures of the sheet's size and the small one that keeps each thing's own reflectance (B681).
+    expect(table.gltf.images.length).toBe(4);
+    expect((table.gltf.materials as Json[])[0].extensions.KHR_materials_specular.specularColorTexture, "the table's things differ in reflectance: the small picture is there").toBeDefined();
     const sheet = expectSheet(table, "table.sheet.table", false);
     expectUvsInside(table, [sheet]);
     // The input repeats its pictures (UVs outside 0 to 1), so the check above is of something the tool did.
@@ -125,7 +137,8 @@ describe("pipeline/table/pack_rough.mjs", () => {
     const { props } = pack("first", "--keep-shapes");
     expect(shapesOf(props).map(({ node, mesh, extras, triangles }) => ({ node, mesh, extras, triangles }))).toEqual(shapesOf(propsIn).map(({ node, mesh, extras, triangles }) => ({ node, mesh, extras, triangles })));
     expect((props.gltf.materials as Json[]).map((m) => m.name)).toEqual(["table.sheet.solid", "table.sheet.clear", KEPT_MATERIAL]);
-    expect(props.gltf.images.length).toBe(9);
+    // Two sheets of three pictures and a small specular picture each, and the cards' three (B681).
+    expect(props.gltf.images.length).toBe(11);
     const solid = expectSheet(props, "table.sheet.solid", false), clear = expectSheet(props, "table.sheet.clear", true);
     expectUvsInside(props, [solid, clear]);
     // Each run is on the sheet its old material belongs to: see-through (BLEND) on the clear sheet, the cards on their own, the rest solid.

@@ -138,7 +138,7 @@ for s in merged["shapes"]:
     if s.get("merged"):
         w(f"| `{s['shape']}` | {'yes' if s['castShadow'] else 'no'} | {', '.join('`' + n + '`' for n in s['from'])} | {s['trianglesBefore']:,} | {s['trianglesAfter']:,} | {s['cornersAfter']:,} |")
 w("")
-w("`src/scenes/table/draw.ts` as it stands looks up the table's eight shapes by name and `tests/table.pbr-and-budget.test.ts` holds the rough file's names to the film file's, so the merged file is not drawn by the page here (STATED from reading both; `draw.ts` was not run on it and not changed). It is shown on a bare page of this folder (`bare.mjs`): three's own loader, one white directional light of intensity 3, nothing else. MEASURED:")
+w("CORRECTED (B681): the first writing of this said `draw.ts` looks up the table's eight shapes by name. It does not: it adds the file's scene whole and walks every mesh, so it should draw the merged file as it stands (`table.flat` would cast a shadow on rough until it is named flat or `userData.castShadow` is read). `tests/table.pbr-and-budget.test.ts` does hold the rough file's names to the film file's. The merged file was NOT drawn by the page here (STATED from reading both; `draw.ts` was not run on it and not changed). It is shown on a bare page of this folder (`bare.mjs`): three's own loader, one white directional light of intensity 3, nothing else. MEASURED:")
 w("")
 bt, bp = json.loads(rd("bare/table.json")), json.loads(rd("bare/props.json"))
 w("| file | label | draws | triangles | shapes | pictures | picture |")

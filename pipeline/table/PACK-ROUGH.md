@@ -28,8 +28,26 @@ an output path that is one of the inputs is refused, so the export can always be
 | `--gutter <pixels>` | the border of continued picture round each place; 4 when not given |
 | `--names cast=<name>,flat=<name>` | the two merged shapes' names |
 | `--pack-cards` | puts the cards on the solid sheet too (the card shader of `draw.ts` cannot read that; off) |
+| `--sheet <name>=<material>,<material>...` | puts the named materials on a sheet of their own, `table.sheet.<name>` (one more material). For the page as it stands: `--sheet sharp=prop.stack.mat,prop.roll.mat`, because `draw.ts` sets anisotropy 8 on a stack's and a roll's colour picture and a shared picture would carry that to every thing on the sheet |
+| `--align <A>` | each place is put where its pixels sat in their own picture, give or take a whole A (a power of two), and its box is a whole A; the sheet's smaller copies then hold the very pixels the picture's own smaller copies held, down to the copy where one pixel is A x A. Costs memory (see below); off when not given |
+| `--no-specular-picture` | leaves the small specular picture out: one index and one specular colour a sheet, the alpha of the rough-metal picture then stands for both (the tool as it was at `7c8824a5`) |
+| `--lossless` | writes the colour and the normal pictures as PNG, not JPEG |
+| `--own-materials`, `--own-samplers` | for measuring only: each old material stays a material of its own on the shared sheets (and, with the second, reads them through textures of its own) |
 | `--pictures <folder>` | also writes each sheet's three pictures as files |
 | `--record <file.json>` | also writes the numbers: each sheet's size, places and memory, each shape's triangles, corners, pixels a metre and UV box |
+
+## What a sheet's one material keeps of each thing (B681)
+
+- Reflectance. A sheet's things differ in index of refraction and specular colour factor; one material has one of
+  each. Each thing's own reflectance at normal incidence is written in a fourth, small picture
+  (`table.sheet.<sheet>.specular`, `KHR_materials_specular.specularColorTexture`): one pixel for 8 x 8 of the sheet
+  (16 x 16 with `--gutter 8` or more), grey, read at its nearest pixel with no smaller copies, as a part of the
+  sheet's greatest (the material's `specularColorFactor`). The thing's own `specularFactor` is the alpha of the
+  rough-metal picture. A sheet whose things all reflect alike has no such picture.
+- Normal scale. Each thing's sideways numbers are written times (its scale / the sheet's greatest), the normal is
+  NOT brought back to length 1, and the material's `normalTexture.scale` is the sheet's greatest: the page then
+  works the sum it works today at every smaller copy.
+- Clearcoat: its strength in the red of the rough-metal picture. Metal and rough factors: in the picture.
 
 ## What it writes
 

@@ -4,7 +4,14 @@
 //   node pipeline/table/pack_rough.mjs (--keep-shapes | --merge-table) <table.rough.glb> <table_props.rough.glb>
 //        <table out.glb> <props out.glb> [--size <sheet>=<W>x<H>]... [--scale <material>=<factor>]...
 //        [--quality <1-100>] [--gutter <pixels>] [--names cast=<name>,flat=<name>] [--pack-cards]
-//        [--pictures <folder>] [--record <file.json>]
+//        [--sheet <name>=<material>,...]... [--align <power of two>] [--lossless] [--no-specular-picture]
+//        [--own-materials] [--own-samplers] [--pictures <folder>] [--record <file.json>]
+//
+// B681 (Dec 5, 2026) added: the small specular picture that keeps each thing's own reflectance (THE SPECULAR
+// PICTURE below; --no-specular-picture leaves it out), each thing's own normal scale kept without bringing the
+// normal back to length 1 (sheetNormalScale below), --align (ALIGNED PLACES below), --sheet (a named sheet more,
+// for things the page samples differently), --lossless (PNG for colour and normal), and --own-materials and
+// --own-samplers, which are for measuring one cause at a time and not for a file that goes to the page.
 //
 // It is a step to run again after every export (pipeline/blender/table/make_table.sh, make_props.sh): it reads
 // the two exported rough files and writes two packed files to the paths given. It never writes over what it
@@ -89,21 +96,27 @@ const TOOL = "pipeline/table/pack_rough.mjs";
 // ---------------------------------------------------------------- arguments
 const argv = process.argv.slice(2);
 const usage = () => {
-  console.error(`usage: node ${TOOL} (--keep-shapes | --merge-table) <table.rough.glb> <table_props.rough.glb> <table out.glb> <props out.glb>\n       [--size <sheet>=<W>x<H>]... [--scale <material>=<factor>]... [--quality <1-100>] [--gutter <pixels>]\n       [--names cast=<name>,flat=<name>] [--pack-cards] [--pictures <folder>] [--record <file.json>]\n       sheets: ${SHEETS.join(", ")}`);
+  console.error(`usage: node ${TOOL} (--keep-shapes | --merge-table) <table.rough.glb> <table_props.rough.glb> <table out.glb> <props out.glb>\n       [--size <sheet>=<W>x<H>]... [--scale <material>=<factor>]... [--quality <1-100>] [--gutter <pixels>]\n       [--names cast=<name>,flat=<name>] [--pack-cards] [--sheet <name>=<material>,...]... [--align <power of two>]\n       [--lossless] [--no-specular-picture] [--own-materials] [--own-samplers] [--pictures <folder>] [--record <file.json>]\n       sheets: ${SHEETS.join(", ")}`);
   process.exit(2);
 };
-const opt = { mode: null, size: {}, scale: {}, quality: 90, gutter: 4, names: { cast: "table.cast", flat: "table.flat" }, packCards: false, pictures: null, record: null };
+const opt = { sheet: {}, mode: null, size: {}, scale: {}, quality: 90, gutter: 4, names: { cast: "table.cast", flat: "table.flat" }, packCards: false, pictures: null, record: null, lossless: false, own: false, ownSamplers: false, specularPicture: true, align: 1 };
 const paths = [];
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   const next = () => (i + 1 < argv.length ? argv[++i] : usage());
   if (a === "--keep-shapes" || a === "--merge-table") { if (opt.mode) usage(); opt.mode = a.slice(2); }
   else if (a === "--size") { const m = /^(\w+)=(\d+)x(\d+)$/.exec(next()); if (!m || !SHEETS.includes(m[1])) usage(); opt.size[m[1]] = [Number(m[2]), Number(m[3])]; }
+  else if (a === "--sheet") { const m = /^([\w-]+)=(.+)$/.exec(next()); if (!m) usage(); if (!SHEETS.includes(m[1])) { SHEETS.push(m[1]); WIDTH[m[1]] = 2048; } for (const name of m[2].split(",")) opt.sheet[name] = m[1]; }
   else if (a === "--scale") { const m = /^(.+)=([0-9.]+)$/.exec(next()); if (!m || !(Number(m[2]) > 0)) usage(); opt.scale[m[1]] = Number(m[2]); }
   else if (a === "--quality") { opt.quality = Number(next()); if (!(opt.quality >= 1 && opt.quality <= 100)) usage(); }
   else if (a === "--gutter") { opt.gutter = Number(next()); if (!Number.isInteger(opt.gutter) || opt.gutter < 0) usage(); }
   else if (a === "--names") { for (const part of next().split(",")) { const m = /^(cast|flat)=(.+)$/.exec(part); if (!m) usage(); opt.names[m[1]] = m[2]; } }
   else if (a === "--pack-cards") opt.packCards = true;
+  else if (a === "--lossless") opt.lossless = true;
+  else if (a === "--own-materials") opt.own = true;
+  else if (a === "--own-samplers") opt.ownSamplers = true;
+  else if (a === "--align") { opt.align = Number(next()); if (!Number.isInteger(opt.align) || opt.align < 1 || (opt.align & (opt.align - 1)) !== 0 || opt.align > 256) usage(); }
+  else if (a === "--no-specular-picture") opt.specularPicture = false;
   else if (a === "--pictures") opt.pictures = next();
   else if (a === "--record") opt.record = next();
   else if (a.startsWith("--")) usage();
@@ -420,7 +433,7 @@ const placeLowest = (rects, W) => {
 };
 
 // ---------------------------------------------------------------- one file
-const record = { tool: TOOL, mode: opt.mode, arguments: { size: opt.size, scale: opt.scale, quality: opt.quality, gutter: opt.gutter, names: opt.names, packCards: opt.packCards }, files: [], sheets: [], shapes: [] };
+const record = { tool: TOOL, mode: opt.mode, arguments: { size: opt.size, sheet: opt.sheet, scale: opt.scale, quality: opt.quality, gutter: opt.gutter, names: opt.names, packCards: opt.packCards, lossless: opt.lossless, specularPicture: opt.specularPicture, ownMaterials: opt.own, ownSamplers: opt.ownSamplers, align: opt.align }, files: [], sheets: [], shapes: [] };
 const pictureFiles = [];
 
 const pack = (inPath, outPath, sheetOf, merge) => {
@@ -461,7 +474,7 @@ const pack = (inPath, outPath, sheetOf, merge) => {
     const mine = runs.filter((r) => !r.kept && r.primitive.material === materialIndex);
     if (!mine.length) return;
     const numbers = numbersOf(m);
-    const sheet = sheetOf(m, numbers);
+    const sheet = opt.sheet[m.name] ?? sheetOf(m, numbers);
     const pictures = { colour: pictureOf(file, m.pbrMetallicRoughness.baseColorTexture.index), normal: pictureOf(file, m.normalTexture.index), roughMetal: pictureOf(file, m.pbrMetallicRoughness.metallicRoughnessTexture.index) };
     const w = Math.max(pictures.colour.w, pictures.normal.w, pictures.roughMetal.w);
     const h = Math.max(pictures.colour.h, pictures.normal.h, pictures.roughMetal.h);
@@ -512,11 +525,27 @@ const pack = (inPath, outPath, sheetOf, merge) => {
   const samplers = [{ magFilter: 9729, minFilter: 9987, wrapS: 33071, wrapT: 33071 }];
   const materials = [];
   const sheetMaterial = new Map(); // sheet name -> new material index
+  const ownMaterial = new Map(); // --own-materials: old material's name -> new material index
+  const nearestSampler = () => { const text = JSON.stringify({ magFilter: 9728, minFilter: 9728, wrapS: 33071, wrapT: 33071 }); let at = samplers.findIndex((x) => JSON.stringify(x) === text); if (at < 0) { samplers.push(JSON.parse(text)); at = samplers.length - 1; } return at; };
   const sheetNames = SHEETS.filter((s) => [...places.values()].some((p) => p.sheet === s));
   for (const sheetName of sheetNames) {
     const members = [...places.values()].filter((p) => p.sheet === sheetName);
     const G = opt.gutter;
-    const rects = members.map((p) => ({ name: p.name, w: p.rw + 2 * G, h: p.rh + 2 * G }));
+    // ALIGNED PLACES (--align A). The page reads a picture at smaller copies of itself (each pixel the mean of 2 x 2 of
+    // the copy before); a thing a few pixels high on the screen is read four or five copies down. A place whose
+    // pixels sit on the sheet where they sat in their own picture, give or take a whole A, has in the sheet's copies
+    // the very pixels its own picture's copies had, down to the copy where one pixel is A x A. So each place is put
+    // at such a spot: its box on the sheet is a whole A wide and high and starts on a whole A, and what the box has
+    // beyond the place is more gutter (the picture continued), never empty.
+    const A = opt.align, STEP = Math.max(16, A);
+    const mod = (a, n) => ((a % n) + n) % n;
+    for (const p of members) {
+      const one = p.rw === p.px1 - p.px0 && p.rh === p.py1 - p.py0;
+      p.gl = G + (one ? mod(p.px0 - G, A) : 0); p.gt = G + (one ? mod(p.py0 - G, A) : 0);
+      p.boxW = Math.ceil((p.gl + p.rw + G) / A) * A; p.boxH = Math.ceil((p.gt + p.rh + G) / A) * A;
+      p.gr = p.boxW - p.rw - p.gl; p.gb = p.boxH - p.rh - p.gt;
+    }
+    const rects = members.map((p) => ({ name: p.name, w: p.boxW, h: p.boxH }));
     const used = rects.reduce((sum, r) => sum + r.w * r.h, 0);
     let W, H, placed;
     if (opt.size[sheetName]) {
@@ -527,21 +556,25 @@ const pack = (inPath, outPath, sheetOf, merge) => {
     } else {
       // No --size: the width (a whole 16 pixels, to the sheet's widest) whose least height (a whole 16) gives the
       // fewest pixels. Every width is tried with the sorted orders; the three best are then tried with every order.
-      const least = Math.ceil(Math.max(...rects.map((r) => r.w)) / 16) * 16;
+      const least = Math.ceil(Math.max(...rects.map((r) => r.w)) / STEP) * STEP;
       if (least > WIDTH[sheetName]) throw new Error(`the ${sheetName} sheet: a place is wider than the sheet's widest, ${WIDTH[sheetName]}; give a --size or a --scale`);
       const tries = [];
-      for (let w = least; w <= WIDTH[sheetName]; w += 16) { const got = placeSorted(rects, w); if (got) tries.push({ w, area: w * Math.ceil(got.height / 16) * 16 }); }
+      for (let w = least; w <= WIDTH[sheetName]; w += STEP) { const got = placeSorted(rects, w); if (got) tries.push({ w, area: w * Math.ceil(got.height / STEP) * STEP }); }
       tries.sort((x, y) => x.area - y.area || x.w - y.w);
       let best = null;
       for (const t of tries.slice(0, 3)) {
         const got = placeLowest(rects, t.w);
-        const area = t.w * Math.ceil(got.height / 16) * 16;
+        const area = t.w * Math.ceil(got.height / STEP) * STEP;
         if (!best || area < best.area) best = { area, w: t.w, got };
       }
-      W = best.w; placed = best.got; H = Math.ceil(placed.height / 16) * 16;
+      W = best.w; placed = best.got; H = Math.ceil(placed.height / STEP) * STEP;
     }
     const at = placed.at;
-    for (const p of members) { p.x = at.get(p.name).x + G; p.y = at.get(p.name).y + G; p.W = W; p.H = H; }
+    for (const p of members) {
+      const box = at.get(p.name);
+      if (box.x % A || box.y % A || W % A || H % A) throw new Error(`the ${sheetName} sheet: ${p.name} does not lie on a whole ${A} (${box.x}, ${box.y} on ${W}x${H}); give a --size in whole ${A}s`);
+      p.x = box.x + p.gl; p.y = box.y + p.gt; p.W = W; p.H = H;
+    }
 
     // What one material cannot say twice: the sheet's index of refraction, specular colour factor and clearcoat.
     const groups = new Map();
@@ -549,6 +582,11 @@ const pack = (inPath, outPath, sheetOf, merge) => {
     const [mostKey] = [...groups.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0];
     const [sheetIor, sheetSpecularColour] = mostKey.split("|").map(Number);
     const sheetCoat = Math.max(...members.map((p) => p.numbers.clearcoat));
+    // One material has one normal scale. The page multiplies a normal's two sideways numbers by it and only then brings
+    // the normal to length 1, and the smaller copies of a picture are plain means of its pixels. So a thing's own scale
+    // is carried by writing its sideways numbers times (its scale / the sheet's greatest) and NOT bringing the normal
+    // back to length 1 here: the page then works the same sum it works today, at every smaller copy too.
+    const sheetNormalScale = Math.max(...members.map((p) => p.numbers.normalScale));
     const coatRoughness = new Set(members.filter((p) => p.numbers.clearcoat > 0).map((p) => p.numbers.clearcoatRoughness));
     if (coatRoughness.size > 1) throw new Error(`the ${sheetName} sheet: its materials' clearcoats differ in roughness; one material cannot hold both`);
     const blends = new Set(members.map((p) => p.numbers.alphaMode));
@@ -570,16 +608,16 @@ const pack = (inPath, outPath, sheetOf, merge) => {
      * picture's own pixels, else each pixel the mean of `sub` x `sub` samples, each read between its four neighbours.
      */
     const drawn = (pic, p, sub) => {
-      const w = p.rw + 2 * G, h = p.rh + 2 * G;
+      const w = p.rw + p.gl + p.gr, h = p.rh + p.gt + p.gb;
       const fx = pic.w / p.w, fy = pic.h / p.h;
       const stepX = (p.px1 - p.px0) / p.rw, stepY = (p.py1 - p.py0) / p.rh;
       const wrap = (i, n) => ((i % n) + n) % n;
       if (fx === 1 && fy === 1 && stepX === 1 && stepY === 1) {
         const out = new Uint8Array(w * h * 4);
         const column = new Int32Array(w);
-        for (let x = 0; x < w; x++) column[x] = wrap(p.px0 + x - G, pic.w) * 4;
+        for (let x = 0; x < w; x++) column[x] = wrap(p.px0 + x - p.gl, pic.w) * 4;
         for (let y = 0; y < h; y++) {
-          const row = wrap(p.py0 + y - G, pic.h) * pic.w * 4;
+          const row = wrap(p.py0 + y - p.gt, pic.h) * pic.w * 4;
           for (let x = 0, o = y * w * 4; x < w; x++, o += 4) {
             const i = row + column[x];
             out[o] = pic.data[i]; out[o + 1] = pic.data[i + 1]; out[o + 2] = pic.data[i + 2]; out[o + 3] = pic.data[i + 3];
@@ -590,13 +628,13 @@ const pack = (inPath, outPath, sheetOf, merge) => {
       const out = new Float32Array(w * h * 4);
       const xa = new Int32Array(w * sub), xb = new Int32Array(w * sub), tx = new Float64Array(w * sub);
       for (let x = 0; x < w; x++) for (let i = 0; i < sub; i++) {
-        const sx = (p.px0 + (x - G + (i + 0.5) / sub) * stepX) * fx - 0.5;
+        const sx = (p.px0 + (x - p.gl + (i + 0.5) / sub) * stepX) * fx - 0.5;
         const x0 = Math.floor(sx);
         xa[x * sub + i] = wrap(x0, pic.w) * 4; xb[x * sub + i] = wrap(x0 + 1, pic.w) * 4; tx[x * sub + i] = sx - x0;
       }
       const n = sub * sub;
       for (let y = 0; y < h; y++) for (let j = 0; j < sub; j++) {
-        const sy = (p.py0 + (y - G + (j + 0.5) / sub) * stepY) * fy - 0.5;
+        const sy = (p.py0 + (y - p.gt + (j + 0.5) / sub) * stepY) * fy - 0.5;
         const y0 = Math.floor(sy), ty = sy - y0;
         const ra = wrap(y0, pic.h) * pic.w * 4, rb = wrap(y0 + 1, pic.h) * pic.w * 4;
         for (let x = 0, o = y * w * 4; x < w; x++, o += 4) for (let i = 0; i < sub; i++) {
@@ -614,19 +652,25 @@ const pack = (inPath, outPath, sheetOf, merge) => {
       const n = p.numbers;
       const sub = Math.max(1, Math.ceil((p.px1 - p.px0) / p.rw - 1e-9), Math.ceil((p.py1 - p.py0) / p.rh - 1e-9));
       // The alpha a pixel of this material gets in the rough-metal picture: its reflectance at normal incidence over the sheet's.
-      const wanted = (n.specular * n.specularColour * f0(n.ior)) / (sheetSpecularColour * f0(sheetIor));
+      // With the specular picture (the default) the alpha is the material's own strength and the small picture holds
+      // its own reflectance at normal incidence; without it (--no-specular-picture) one number has to do for both.
+      const wanted = opt.specularPicture ? n.specular : (n.specular * n.specularColour * f0(n.ior)) / (sheetSpecularColour * f0(sheetIor));
       const alpha = Math.min(1, wanted);
-      const exact = Math.abs(n.ior - sheetIor) < 1e-6 && Math.abs(n.specularColour - sheetSpecularColour) < 1e-6;
+      const exact = opt.specularPicture || (Math.abs(n.ior - sheetIor) < 1e-6 && Math.abs(n.specularColour - sheetSpecularColour) < 1e-6);
+      p.reflectance = (n.specularColour * f0(n.ior)) / f0(sheetIor);
       if (!exact) residual.push({ material: p.name, ior: n.ior, specularFactor: n.specular, specularColourFactor: n.specularColour, alphaWritten: +alpha.toFixed(4), reflectanceAtNormalIncidenceOverToday: +(alpha / wanted).toFixed(4), strengthAtGrazingOverToday: +(alpha / n.specular).toFixed(4) });
       p.specularAlpha = alpha;
       const coat = byte((sheetCoat > 0 ? n.clearcoat / sheetCoat : 0) * 255), alphaByte = byte(alpha * 255);
       const plainColour = n.colourFactor.slice(0, 3).every((x) => x === 1);
       const c = drawn(p.pictures.colour, p, sub), v = drawn(p.pictures.normal, p, sub), r = drawn(p.pictures.roughMetal, p, sub);
       const hasAlpha = p.pictures.colour.alpha;
-      // A normal copied one to one with no scale to bake keeps today's bytes; any other is scaled and brought back to length 1.
-      const normalAsIs = v instanceof Uint8Array && n.normalScale === 1;
-      const w = p.rw + 2 * G, h = p.rh + 2 * G;
-      const start = (y) => ((p.y - G + y) * W + (p.x - G)) * 4;
+      // A normal copied one to one at the sheet's own scale keeps today's bytes; any other has its sideways numbers
+      // scaled and is left at the length it has (see sheetNormalScale).
+      const normalOver = n.normalScale / sheetNormalScale;
+      p.normalOver = normalOver;
+      const normalAsIs = v instanceof Uint8Array && normalOver === 1;
+      const w = p.rw + p.gl + p.gr, h = p.rh + p.gt + p.gb;
+      const start = (y) => ((p.y - p.gt + y) * W + (p.x - p.gl)) * 4;
       // Colour: the factor baked in linear light; see-through only on the see-through sheet.
       const alphaFactor = n.colourFactor[3];
       if (c instanceof Uint8Array && plainColour) for (let y = 0; y < h; y++) colour.set(c.subarray(y * w * 4, (y + 1) * w * 4), start(y));
@@ -639,9 +683,7 @@ const pack = (inPath, outPath, sheetOf, merge) => {
       // Normal.
       if (normalAsIs) for (let y = 0; y < h; y++) normal.set(v.subarray(y * w * 4, (y + 1) * w * 4), start(y));
       else for (let y = 0; y < h; y++) for (let x = 0, i = y * w * 4, o = start(y); x < w; x++, i += 4, o += 4) {
-        const nx = ((v[i] / 255) * 2 - 1) * n.normalScale, ny = ((v[i + 1] / 255) * 2 - 1) * n.normalScale, nz = (v[i + 2] / 255) * 2 - 1;
-        const len = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
-        normal[o] = byte(((nx / len) * 0.5 + 0.5) * 255); normal[o + 1] = byte(((ny / len) * 0.5 + 0.5) * 255); normal[o + 2] = byte(((nz / len) * 0.5 + 0.5) * 255);
+        normal[o] = byte((v[i] - 127.5) * normalOver + 127.5); normal[o + 1] = byte((v[i + 1] - 127.5) * normalOver + 127.5); normal[o + 2] = byte(v[i + 2]);
       }
       for (let y = 0; y < h; y++) for (let x = 0, o = start(y) + 3; x < w; x++, o += 4) normal[o] = 255;
       // Rough-metal: clearcoat in red, rough in green, metal in blue, specular strength in alpha.
@@ -655,19 +697,49 @@ const pack = (inPath, outPath, sheetOf, merge) => {
 
     const jpeg = (data) => Buffer.from(jpegjs.encode({ data, width: W, height: H }, opt.quality).data);
     const png = (data) => PNG.sync.write({ data: Buffer.from(data.buffer, data.byteOffset, data.length), width: W, height: H }, { colorType: 6, inputColorType: 6, inputHasAlpha: true, deflateLevel: 9, filterType: 4 });
+    const loss = !opt.lossless;
     const made = [
-      { what: "colour", bytes: blend ? png(colour) : jpeg(colour), mimeType: blend ? "image/png" : "image/jpeg" },
-      { what: "normal", bytes: jpeg(normal), mimeType: "image/jpeg" },
+      { what: "colour", bytes: blend || !loss ? png(colour) : jpeg(colour), mimeType: blend || !loss ? "image/png" : "image/jpeg" },
+      { what: "normal", bytes: loss ? jpeg(normal) : png(normal), mimeType: loss ? "image/jpeg" : "image/png" },
       { what: "roughmetal", bytes: png(roughMetal), mimeType: "image/png" },
     ];
+    // THE SPECULAR PICTURE. One material has one index of refraction and one specular colour factor, and the sheet's
+    // things differ in both. What they change is one number a thing: its reflectance at normal incidence. The small
+    // picture holds that number for each place, over the sheet's greatest (the sheet's specular colour factor), as
+    // KHR_materials_specular's specularColorTexture (grey, sRGB as that extension reads it). It is the same number
+    // over a whole place, so it is small: one pixel for CELL x CELL of the sheet, read at its nearest pixel with no
+    // smaller copies. CELL is no wider than the two gutters between two places, so no pixel of it lies on two.
+    let CELL = 1;
+    while (CELL * 2 <= Math.max(1, 2 * G) && CELL < 16 && W % (CELL * 2) === 0 && H % (CELL * 2) === 0) CELL *= 2;
+    const sheetReflectance = Math.max(...members.map((p) => p.reflectance));
+    const needsSpecularPicture = opt.specularPicture && !opt.own && members.some((p) => Math.abs(p.reflectance - sheetReflectance) > 1e-6);
+    let specularSize = null;
+    if (needsSpecularPicture) {
+      const sw = W / CELL, sh = H / CELL;
+      const small = new Uint8Array(sw * sh * 4).fill(255);
+      const owner = new Int16Array(sw * sh).fill(-1);
+      members.forEach((p, k) => {
+        const value = byte(toSrgb(p.reflectance / sheetReflectance) * 255);
+        p.reflectanceWritten = toLinear(value / 255) * sheetReflectance;
+        for (let y = Math.floor(p.y / CELL); y <= Math.floor((p.y + p.rh - 1) / CELL); y++) for (let x = Math.floor(p.x / CELL); x <= Math.floor((p.x + p.rw - 1) / CELL); x++) {
+          const i = y * sw + x;
+          if (owner[i] >= 0 && owner[i] !== k) throw new Error(`the ${sheetName} sheet: a pixel of the specular picture lies on two places (${members[owner[i]].name}, ${p.name}); give a wider --gutter`);
+          owner[i] = k; small[i * 4] = value; small[i * 4 + 1] = value; small[i * 4 + 2] = value;
+        }
+      });
+      const bytes = PNG.sync.write({ data: Buffer.from(small.buffer), width: sw, height: sh }, { colorType: 6, inputColorType: 6, inputHasAlpha: true, deflateLevel: 9, filterType: 4 });
+      made.push({ what: "specular", bytes, mimeType: "image/png", sampler: nearestSampler(), size: [sw, sh] });
+      specularSize = [sw, sh];
+    }
     const textureAt = {};
     for (const m of made) {
       images.push({ name: `table.sheet.${sheetName}.${m.what}`, mimeType: m.mimeType, bufferView: putBytes(m.bytes) });
-      textures.push({ sampler: 0, source: images.length - 1 });
+      textures.push({ sampler: m.sampler ?? 0, source: images.length - 1 });
       textureAt[m.what] = textures.length - 1;
       pictureFiles.push({ name: `${sheetName}.${m.what}.${m.mimeType === "image/png" ? "png" : "jpg"}`, bytes: m.bytes });
     }
-    const extensions = { KHR_materials_specular: { specularColorFactor: [sheetSpecularColour, sheetSpecularColour, sheetSpecularColour], specularTexture: { index: textureAt.roughmetal } } };
+    const sheetColourFactor = opt.specularPicture && !opt.own ? sheetReflectance : sheetSpecularColour;
+    const extensions = { KHR_materials_specular: { specularColorFactor: [sheetColourFactor, sheetColourFactor, sheetColourFactor], specularTexture: { index: textureAt.roughmetal }, ...(needsSpecularPicture ? { specularColorTexture: { index: textureAt.specular } } : {}) } };
     if (Math.abs(sheetIor - 1.5) > 1e-9) extensions.KHR_materials_ior = { ior: sheetIor };
     if (sheetCoat > 0) extensions.KHR_materials_clearcoat = { clearcoatFactor: sheetCoat, clearcoatTexture: { index: textureAt.roughmetal }, ...([...coatRoughness][0] ? { clearcoatRoughnessFactor: [...coatRoughness][0] } : {}) };
     const regions = {};
@@ -676,23 +748,38 @@ const pack = (inPath, outPath, sheetOf, merge) => {
       name: `table.sheet.${sheetName}`,
       ...(blend ? { alphaMode: "BLEND" } : {}),
       ...(members.some((p) => p.numbers.doubleSided) ? { doubleSided: true } : {}),
-      normalTexture: { index: textureAt.normal },
+      normalTexture: { index: textureAt.normal, ...(sheetNormalScale !== 1 ? { scale: sheetNormalScale } : {}) },
       pbrMetallicRoughness: { baseColorTexture: { index: textureAt.colour }, metallicRoughnessTexture: { index: textureAt.roughmetal } },
       extensions,
       extras: { packedBy: TOOL, sheet: sheetName, size: [W, H], gutter: G, regions },
     });
     sheetMaterial.set(sheetName, materials.length - 1);
+    // --own-materials (a measuring aid, not for the page): each old material stays a material of its own, with its
+    // own index, specular and clearcoat numbers, reading the sheet's three pictures.
+    if (opt.own) for (const p of members) {
+      const n = p.numbers, ext = {};
+      if (n.specular !== 1 || n.specularColour !== 1) ext.KHR_materials_specular = { ...(n.specular !== 1 ? { specularFactor: n.specular } : {}), ...(n.specularColour !== 1 ? { specularColorFactor: [n.specularColour, n.specularColour, n.specularColour] } : {}) };
+      if (Math.abs(n.ior - 1.5) > 1e-9) ext.KHR_materials_ior = { ior: n.ior };
+      if (n.clearcoat > 0) ext.KHR_materials_clearcoat = { clearcoatFactor: n.clearcoat, ...(n.clearcoatRoughness ? { clearcoatRoughnessFactor: n.clearcoatRoughness } : {}) };
+      // --own-samplers (with --own-materials): each such material also reads the sheet through textures of its own, so
+      // that what the page sets on one thing's picture (its anisotropy) does not reach another's.
+      const mine = { ...textureAt };
+      if (opt.ownSamplers) { samplers.push({ ...samplers[0] }); for (const what of ["colour", "normal", "roughmetal"]) { textures.push({ sampler: samplers.length - 1, source: textures[textureAt[what]].source }); mine[what] = textures.length - 1; } }
+      materials.push({ name: p.name, ...(blend ? { alphaMode: "BLEND" } : {}), ...(n.doubleSided ? { doubleSided: true } : {}), normalTexture: { index: mine.normal, ...(sheetNormalScale !== 1 ? { scale: sheetNormalScale } : {}) }, pbrMetallicRoughness: { baseColorTexture: { index: mine.colour }, metallicRoughnessTexture: { index: mine.roughmetal } }, ...(Object.keys(ext).length ? { extensions: ext } : {}), extras: { packedBy: TOOL, sheet: sheetName, ownMaterial: true } });
+      ownMaterial.set(p.name, materials.length - 1);
+    }
     const before = new Set();
     for (const p of members) for (const pic of Object.values(p.pictures)) before.add(pic);
     record.sheets.push({
       sheet: sheetName, file: outPath, material: `table.sheet.${sheetName}`, size: [W, H], gutter: G,
       pictures: made.map((m) => ({ what: m.what, mimeType: m.mimeType, bytes: m.bytes.length, sha256: sha(m.bytes) })),
-      memoryBytes: Math.round(3 * W * H * 4 * (4 / 3)),
+      memoryBytes: Math.round(3 * W * H * 4 * (4 / 3)) + (specularSize ? specularSize[0] * specularSize[1] * 4 : 0),
+      specularPicture: specularSize ? { size: specularSize, cell: CELL, memoryBytes: specularSize[0] * specularSize[1] * 4, reads: "nearest pixel, no smaller copies" } : null,
       memoryBytesBefore: Math.round([...before].reduce((s, pic) => s + pic.w * pic.h * 4 * (4 / 3), 0)),
       picturesBefore: before.size, materialsBefore: members.length,
       pixelsUsed: members.reduce((s, p) => s + p.rw * p.rh, 0), pixelsWithGutters: rects.reduce((s, r) => s + r.w * r.h, 0),
-      ior: sheetIor, specularColourFactor: sheetSpecularColour, clearcoatFactor: sheetCoat, specularResidual: residual,
-      places: members.map((p) => ({ material: p.name, x: p.x, y: p.y, width: p.rw, height: p.rh, ofPicturePixels: [p.px0, p.py0, p.px1, p.py1], picture: [p.w, p.h], scale: p.scale, repeats: p.repeats, normalScaleBaked: p.numbers.normalScale, metalFactorBaked: p.numbers.metal, roughFactorBaked: p.numbers.rough, clearcoat: p.numbers.clearcoat, specularAlpha: +p.specularAlpha.toFixed(4) })),
+      ior: sheetIor, specularColourFactor: sheetColourFactor, clearcoatFactor: sheetCoat, specularResidual: residual,
+      places: members.map((p) => ({ material: p.name, x: p.x, y: p.y, width: p.rw, height: p.rh, ofPicturePixels: [p.px0, p.py0, p.px1, p.py1], picture: [p.w, p.h], scale: p.scale, repeats: p.repeats, normalScale: p.numbers.normalScale, normalScaleOverSheet: +p.normalOver.toFixed(6), metalFactorBaked: p.numbers.metal, roughFactorBaked: p.numbers.rough, clearcoat: p.numbers.clearcoat, specularAlpha: +p.specularAlpha.toFixed(4), ior: p.numbers.ior, specularFactor: p.numbers.specular, specularColourFactor: p.numbers.specularColour, reflectanceOverSheetIndex: +p.reflectance.toFixed(5), ...(p.reflectanceWritten !== undefined ? { reflectanceWritten: +p.reflectanceWritten.toFixed(5), reflectanceWrittenOverToday: +(p.reflectanceWritten / p.reflectance).toFixed(4) } : {}) })),
     });
   }
 
@@ -759,7 +846,7 @@ const pack = (inPath, outPath, sheetOf, merge) => {
     const beforeDensity = Math.sqrt((before.inUv * colourPic.w * colourPic.h) / before.world);
     const afterDensity = Math.sqrt((after.inUv * p.W * p.H) / after.world);
     record.shapes.push({ file: outPath, shape: r.mesh.name, run: r.primitiveIndex, materialBefore: p.name, materialAfter: `table.sheet.${p.sheet}`, sheet: p.sheet, kept: false, trianglesBefore: r.oldIndex.length / 3, trianglesAfter: r.index.length / 3, cornersBefore: r.oldCount, cornersAfter: n, pixelsAMetreBefore: +beforeDensity.toFixed(1), pixelsAMetreAfter: +afterDensity.toFixed(1), ratio: +(afterDensity / beforeDensity).toFixed(4), uvBefore: [[...r.oldUv].reduce((a, x, i) => (i % 2 ? a : Math.min(a, x)), Infinity), [...r.oldUv].reduce((a, x, i) => (i % 2 ? Math.min(a, x) : a), Infinity), [...r.oldUv].reduce((a, x, i) => (i % 2 ? a : Math.max(a, x)), -Infinity), [...r.oldUv].reduce((a, x, i) => (i % 2 ? Math.max(a, x) : a), -Infinity)].map((x) => +x.toFixed(4)), uvAfter: [lo[0], lo[1], hi[0], hi[1]].map((x) => +x.toFixed(5)), uvInside: lo[0] >= 0 && lo[1] >= 0 && hi[0] <= 1 && hi[1] <= 1 });
-    return { ...r, material: sheetMaterial.get(p.sheet), newUv: uv, doubled, grown, n };
+    return { ...r, material: opt.own ? ownMaterial.get(p.name) : sheetMaterial.get(p.sheet), newUv: uv, doubled, grown, n };
   });
 
   const meshes = [];
@@ -853,7 +940,7 @@ if (opt.pictures) {
 }
 const mb = (n) => (n / 1048576).toFixed(2);
 for (const s of record.sheets) {
-  console.log(`sheet ${s.sheet}: ${s.size[0]}x${s.size[1]}, ${s.materialsBefore} materials and ${s.picturesBefore} pictures into 1 and 3; pictures' memory ${mb(s.memoryBytesBefore)} MB -> ${mb(s.memoryBytes)} MB; ${((100 * s.pixelsWithGutters) / (s.size[0] * s.size[1])).toFixed(0)}% of the sheet used; in the file ${s.pictures.map((p) => `${p.what} ${p.bytes}`).join(", ")} bytes`);
+  console.log(`sheet ${s.sheet}: ${s.size[0]}x${s.size[1]}, ${s.materialsBefore} materials and ${s.picturesBefore} pictures into 1 and ${s.pictures.length}; pictures' memory ${mb(s.memoryBytesBefore)} MB -> ${mb(s.memoryBytes)} MB; ${((100 * s.pixelsWithGutters) / (s.size[0] * s.size[1])).toFixed(0)}% of the sheet used; in the file ${s.pictures.map((p) => `${p.what} ${p.bytes}`).join(", ")} bytes`);
   for (const r of s.specularResidual) console.log(`    specular of ${r.material}: reflectance at normal incidence ${r.reflectanceAtNormalIncidenceOverToday} of today's, strength at grazing ${r.strengthAtGrazingOverToday} of today's`);
 }
 const low = record.shapes.filter((s) => s.ratio !== undefined && s.ratio < 0.8);
