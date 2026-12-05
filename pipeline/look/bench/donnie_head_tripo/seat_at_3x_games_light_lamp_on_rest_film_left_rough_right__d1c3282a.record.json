@@ -1,0 +1,39 @@
+{
+ "file": "seat_at_3x_games_light_lamp_on_rest_film_left_rough_right__d1c3282a.png",
+ "layout": "film left, rough right, 16 grey pixels between; each the whole frame, 960 px a side",
+ "commit": "d1c3282a1452a3e162ff63947f7dd7f7c8582aab",
+ "changes": 0,
+ "headFilesSha256": {
+  "film: pipeline/heads/donnie/tripo/donnie-head.film.glb": "5bb99a78322e50d4cfe3570f32be62468f107df57436e458293e8d24593ad667",
+  "rough: pipeline/heads/donnie/tripo/donnie-head.rough.glb": "357804c348481cf69cb7bae0ce6483c16f855d45c9ecea24833f40540c62bbcf"
+ },
+ "shapes": {},
+ "whatWasDrawn": "the page of the join's code (agent/whole-game at 4a1e7ed3) with this commit's two head files copied into its public/assets/men/ in the place of donnie-head.film.glb and donnie-head.rough.glb, byte for byte. One line of that worktree is not the join's: in src/capture/api.ts it hands the scene to the measuring script. The game's own finished picture (still 33) of Donnie on his body in the room.",
+ "tool": "pipeline/heads/donnie/seat_page_measure.mjs",
+ "preset": "hand.before-draw",
+ "lamp": 1,
+ "still": 33,
+ "cameraM": {
+  "place": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aim": [
+   0.827,
+   1.26,
+   0.0
+  ],
+  "fovDeg": 17,
+  "px": [
+   960,
+   960
+  ]
+ },
+ "light": "the game's own, lamp on (config/look.json as the join's code has it); not the proof light of this folder's front and side pictures; the page lights the film and the rough tier each in its own way",
+ "sourceFile": {
+  "name": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "inGit": false
+ }
+}
