@@ -862,8 +862,8 @@
       "shoulderMaxDegrees": 20,
       "eyeUse": 0.9,
       "dartDegrees": {
-        "yaw": 4,
-        "pitch": 2.5
+        "yaw": 1.2,
+        "pitch": 1.0
       },
       "glanceHoldSeconds": [
         3.5,
@@ -972,6 +972,36 @@
         "browDownLeft": 0.7,
         "browDownRight": 0.7
       },
+      "laughEaseSeconds": 0.25,
+      "laughHoldMix": {
+        "mouthSmileLeft": 0.85,
+        "mouthSmileRight": 0.85,
+        "cheekSquintLeft": 0.5,
+        "cheekSquintRight": 0.5,
+        "eyeSquintLeft": 0.4,
+        "eyeSquintRight": 0.4,
+        "browOuterUpLeft": 0.2,
+        "browOuterUpRight": 0.2,
+        "browInnerUp": 0.15,
+        "noseSneerLeft": 0.15,
+        "noseSneerRight": 0.15
+      },
+      "laughPulseMix": {
+        "jawOpen": 0.55,
+        "mouthLowerDownLeft": 0.35,
+        "mouthLowerDownRight": 0.35,
+        "mouthUpperUpLeft": 0.2,
+        "mouthUpperUpRight": 0.2,
+        "eyeSquintLeft": 0.3,
+        "eyeSquintRight": 0.3,
+        "cheekSquintLeft": 0.25,
+        "cheekSquintRight": 0.25
+      },
+      "laughByMan": {
+        "Sal": { "hold": 1.0, "pulse": 1.0 },
+        "Vince": { "hold": 0.75, "pulse": 1.0 },
+        "Donnie": { "hold": 0.9, "pulse": 0.95 }
+      },
       "note": "Starting numbers for what runs on top of a baked line and while a man is silent. Seeded, never random at run time. The keys from blinkCloseShare to browDownMix came from LIVE in src/faces/live.ts on Dec 2, 2026 (kit/REQUESTS.md, row 4; Decision B76), value for value: STATED starting numbers of the face player's builder, none of them measured against a picture and none judged by a reviewer. Each one's unit and reason is under notes.",
       "notes": {
         "blinkCloseShare": "Unit: share of a blink. The lids close faster than they open; the rest of the blink opens.",
@@ -1010,7 +1040,11 @@
         "puffMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
         "smileMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
         "browUpMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
-        "browDownMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face."
+        "browDownMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
+        "laughEaseSeconds": "Unit: seconds (>= 0.2). Ease in and ease out of a body laugh on the face.",
+        "laughHoldMix": "Unit: shape values at laugh envelope 1. Smile, raised cheeks, crescent lids and brows held across a body laugh.",
+        "laughPulseMix": "Unit: shape values at laugh pulse 1. Jaw/lip opening and extra eye/cheek squeeze pulsing with the laugh.",
+        "laughByMan": "Unit: per-man multipliers { hold, pulse } on laughHoldMix and laughPulseMix."
       }
     },
     "budgets": {
