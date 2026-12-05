@@ -109,9 +109,17 @@ the take (`wristsBeforeAt` of `src/capture/worldtake.ts`), and in live play the 
 (`keepWrists`, called from the engine's `after`). Nothing of it is in the world's state, and a still at T is the same
 arm whether T was reached by the whole night, from the take alone, or stepped from T - 8
 (`tests/hands.ease.test.ts`). The left sleeve is drawn on its own tick's line (8.0 degrees at the most), so the
-watch's seat on it is where the words' watch reckons it. Standing: while the right hand turns over, the drawn sleeve
-trails the solved one by as much as 60.3 degrees for a few ticks, and the wrist's whole bend is 83.3 degrees at the
-most there, against 70.7 on the solved line (both measured with the list read).
+watch's seat on it is where the words' watch reckons it. While the right hand turns over, the drawn sleeve trails the
+solved one for a few ticks (by as much as 60.3 degrees on the mean line alone, where the wrist's whole bend was 83.3
+degrees against 70.7 on the solved line).
+
+The wrist's bend as drawn (ruling B904 (1); Dec 5, 2026). The drawn sleeve's line stands no more than 75 degrees off
+the hand's own (`SLEEVE.wristBendMostDeg`). Where the mean line would pass that, it is brought toward the tick's solved
+line along the arc between them by the least amount that holds it (`sleeveBrought` says how far), and on such a tick
+alone the sleeve's turn may pass 15 degrees. Measured over the four nights: 0, 3, 3 and 3 such ticks (seeds 1987, 2,
+5, 9; the test's bar is 20 a night), the turn past 15 on one of them (17.0 degrees, seed 9 tick 7167); the wrist's
+bend 74.999 degrees at the most; the drawn sleeve off the solved one by 55.1 degrees at the most
+(`tests/hands.arm.test.ts`).
 
 The button (ruling B575 (3)): what a fingertip presses is `watchButton(wrist)` of `src/hands/watch-seat.ts`, the
 middle of the watch's top (3.0 mm off the seat, 0.9 mm over the face's middle), in the left wrist's frame for that

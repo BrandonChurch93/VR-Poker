@@ -62,6 +62,12 @@ export const SLEEVE = {
    */
   easeTicks: 8,
   easedSides: ["right"] as readonly HandSide[],
+  /**
+   * The most the wrist bends as drawn, degrees: the drawn sleeve's line off the hand's own (ruling B904, 1). The
+   * solved line reaches 70.7 over four nights; the eased line alone reached 83.3. Held on every tick by bringing the
+   * eased line toward the solved one (sleeveAimDrawn).
+   */
+  wristBendMostDeg: 75,
   /** The elbow is never nearer the height of the eyes than this (the ruling's 0.20 m and 5 mm), nor nearer the middle of the table than elbowOwnSideM, metres (ruling B650, 2). */
   elbowBelowEyesM: 0.205,
   elbowOwnSideM: 0.02,
@@ -279,9 +285,22 @@ const sleeveLine = (side: HandSide, wrist: Pose, c: ShowcaseConfig): Vec3 | null
  * With none before, or for a side that is not eased, it is sleeveAim itself. A pure reckoning of what it is given.
  */
 export const sleeveAimDrawn = (side: HandSide, wrist: Pose, before: readonly Pose[] | undefined, c: ShowcaseConfig = config): Pose => {
-  if (!before || before.length === 0 || !SLEEVE.easedSides.includes(side)) return sleeveAim(side, wrist, c);
+  const drawn = drawnLine(side, wrist, before, c);
+  return drawn ? aimAlong(wrist, drawn.line) : sleeveAim(side, wrist, c);
+};
+
+/**
+ * How far the eased sleeve's line was brought back toward this tick's solved line to hold the wrist's bend
+ * (SLEEVE.wristBendMostDeg): 0 not at all (and for a side that is not eased), 1 all the way.
+ */
+export const sleeveBrought = (side: HandSide, wrist: Pose, before: readonly Pose[] | undefined, c: ShowcaseConfig = config): number =>
+  drawnLine(side, wrist, before, c)?.brought ?? 0;
+
+/** The eased sleeve's line in the room, and how far it was brought toward the solved one; null where the sleeve is drawn as solved. */
+const drawnLine = (side: HandSide, wrist: Pose, before: readonly Pose[] | undefined, c: ShowcaseConfig): { line: Vec3; brought: number } | null => {
+  if (!before || before.length === 0 || !SLEEVE.easedSides.includes(side)) return null;
   const now = sleeveLine(side, wrist, c);
-  if (!now) return sleeveAim(side, wrist, c);
+  if (!now) return null;
   const mean: Vec3 = [now[0], now[1], now[2]];
   for (const was of before.slice(0, SLEEVE.easeTicks - 1)) {
     const line = sleeveLine(side, was, c);
@@ -290,17 +309,37 @@ export const sleeveAimDrawn = (side: HandSide, wrist: Pose, before: readonly Pos
     mean[1] += line[1];
     mean[2] += line[2];
   }
-  if (len(mean) < 1e-6) return sleeveAim(side, wrist, c);
+  if (len(mean) < 1e-6) return null;
   // the mean line stands at this tick's wrist, which may have risen since: the place a forearm up it is kept as far
   // below the eyes as the solved elbow is (SLEEVE.elbowBelowEyesM), by tipping the line down on its own heading
   const line = norm(mean);
   const most = (c.seat.eyeHeightM - SLEEVE.elbowBelowEyesM - wrist.p[1]) / SLEEVE.forearmM;
   const flat = Math.hypot(line[0], line[2]);
-  if (line[1] > most && most > -1 && flat > 1e-9) {
-    const along = Math.sqrt(1 - most * most) / flat;
-    return aimAlong(wrist, [line[0] * along, most, line[2] * along]);
+  const along = Math.sqrt(Math.max(0, 1 - most * most)) / Math.max(flat, 1e-9);
+  const eased: Vec3 = line[1] > most && most > -1 && flat > 1e-9 ? [line[0] * along, most, line[2] * along] : line;
+  // the wrist's bend as drawn (ruling B904, 1): a line that trails the solved one can stand further off the hand's own
+  // than a wrist bends. Where it would, the drawn line is brought toward this tick's solved line along the arc between
+  // them by the least amount that holds SLEEVE.wristBendMostDeg; the sleeve's turn that tick may then pass its bar.
+  const hand = rot(wrist.q, [0, 0, 1]);
+  const bendOf = (v: Vec3): number => Math.acos(Math.max(-1, Math.min(1, dot(hand, v))));
+  // (held a thousandth of a degree inside the bar: the wrist's turn as the world holds it is one long to seven places only)
+  const bar = ((SLEEVE.wristBendMostDeg - 0.001) * Math.PI) / 180;
+  if (!(bendOf(eased) > bar)) return { line: eased, brought: 0 };
+  const arc = Math.acos(Math.max(-1, Math.min(1, dot(eased, now))));
+  if (bendOf(now) > bar || arc < 1e-6 || Math.PI - arc < 1e-6) return { line: now, brought: 1 };
+  const between = (t: number): Vec3 => {
+    const a = Math.sin((1 - t) * arc);
+    const b = Math.sin(t * arc);
+    return norm([a * eased[0] + b * now[0], a * eased[1] + b * now[1], a * eased[2] + b * now[2]]);
+  };
+  let over = 0;
+  let held = 1;
+  for (let i = 0; i < 40; i++) {
+    const t = (over + held) / 2;
+    if (bendOf(between(t)) > bar) over = t;
+    else held = t;
   }
-  return aimAlong(wrist, line);
+  return { line: between(held), brought: held };
 };
 
 /** The forearm in the hand's own frame that points the sleeve from the wrist along `toElbow`, a line in the room. */
