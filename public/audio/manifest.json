@@ -15496,6 +15496,54 @@
     ]
    }
   },
+  "E9.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E9.01",
+     "seconds": 2.27,
+     "loop": null,
+     "lufs": -17.6,
+     "peakDb": -2.6,
+     "index": 0,
+     "id": "E9.01",
+     "take": 1,
+     "source": "audio/voice/cuts/E9.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.15
+    },
+    "firstWordAfterSound": 0.151,
+    "words": [
+     {
+      "w": "Leaving?",
+      "start": 0.181,
+      "end": 0.683
+     },
+     {
+      "w": "With",
+      "start": 1.085,
+      "end": 1.245
+     },
+     {
+      "w": "my",
+      "start": 1.366,
+      "end": 1.527
+     },
+     {
+      "w": "money?",
+      "start": 1.728,
+      "end": 2.149
+     }
+    ]
+   }
+  },
   "F1.03": {
    "kind": "line",
    "pieces": [
@@ -18138,6 +18186,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "E9.01",
+   "id": "E9.01",
+   "piece": "E9.01",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Leaving?\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -61319,6 +61376,106 @@
     },
     "listenFirst": [
      "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Here.\"; small.en heard \"Here.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first"
+    ]
+   },
+   {
+    "id": "E9.01",
+    "piece": "E9.01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/E9.01.wav",
+    "gainDb": 0,
+    "seconds": 2.27,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.15
+     },
+     "firstWordAfterSound": 0.151,
+     "movedBy": {
+      "start": {
+       "w": "money?",
+       "by": 0.142,
+       "timing": 1.87,
+       "tool": 1.728
+      },
+      "end": {
+       "w": "my",
+       "by": 0.143,
+       "timing": 1.67,
+       "tool": 1.527
+      }
+     },
+     "words": [
+      {
+       "w": "Leaving?",
+       "start": 0.181,
+       "end": 0.683
+      },
+      {
+       "w": "With",
+       "start": 1.085,
+       "end": 1.245
+      },
+      {
+       "w": "my",
+       "start": 1.366,
+       "end": 1.527
+      },
+      {
+       "w": "money?",
+       "start": 1.728,
+       "end": 2.149
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E9.01.ogg",
+      "bytes": 19371,
+      "sha256": "90d16a34588c3708",
+      "seconds": 2.27,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 108960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.270 s on disk against 2.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.6,
+      "timing": "public/audio/opus/voice/E9.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E9.01.mp3",
+      "bytes": 18644,
+      "sha256": "7a44ceaf198928ae",
+      "seconds": 2.27,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 108960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.270 s on disk against 2.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.7 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.7 dB)"
+       ]
+      },
+      "lufs": -18,
+      "timing": "public/audio/mp3/voice/E9.01.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Leaving?\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

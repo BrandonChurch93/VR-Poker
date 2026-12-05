@@ -34104,6 +34104,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:42 AM MT",
    "file": "out/work/sound/rest-cuts/A6.63.take1/A6.63.wav"
+  },
+  "1d2015b1a51a46e103e536b19a984af2cca02872ea6721df17454751902c07f5:small.en": {
+   "text": "leaving with my money?",
+   "words": [
+    {
+     "w": "leaving",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.265
+    },
+    {
+     "w": "with",
+     "start": 0.6,
+     "end": 1.22,
+     "p": 0.69
+    },
+    {
+     "w": "my",
+     "start": 1.22,
+     "end": 1.58,
+     "p": 0.987
+    },
+    {
+     "w": "money?",
+     "start": 1.58,
+     "end": 1.92,
+     "p": 0.972
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:43 AM MT",
+   "file": "audio/voice/source/E9.01.take1.wav"
+  },
+  "5f89427916f1a993dbaa72f479cd5850cd1e42b327f45a34c66c491b399afc6b:small.en": {
+   "text": "leaving with my money?",
+   "words": [
+    {
+     "w": "leaving",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.264
+    },
+    {
+     "w": "with",
+     "start": 0.6,
+     "end": 1.22,
+     "p": 0.771
+    },
+    {
+     "w": "my",
+     "start": 1.22,
+     "end": 1.56,
+     "p": 0.986
+    },
+    {
+     "w": "money?",
+     "start": 1.56,
+     "end": 1.92,
+     "p": 0.976
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:43 AM MT",
+   "file": "out/work/sound/rest-cuts/E9.01.take1/E9.01.wav"
   }
  },
  "rows": {
@@ -46117,6 +46181,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:42 AM MT"
+  },
+  "E9.01": {
+   "id": "E9.01",
+   "piece": "rest9",
+   "take": "E9.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Leaving? With my money?",
+   "cut": {
+    "file": "audio/voice/source/E9.01.take1.wav",
+    "start": 0.01,
+    "end": 2.28
+   },
+   "sha256": "5f89427916f1a993",
+   "first": {
+    "model": "small.en",
+    "heard": "leaving with my money?",
+    "pass": true,
+    "want": [
+     "leaving",
+     "with",
+     "my",
+     "money"
+    ],
+    "got": [
+     "leaving",
+     "with",
+     "my",
+     "money"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:43 AM MT"
   }
  }
 }
