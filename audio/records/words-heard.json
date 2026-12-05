@@ -43368,6 +43368,114 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:34 AM MT",
    "file": "out/work/sound/rest-cuts/C2.12.take1/C2.12.wav"
+  },
+  "32839284130659ba3add53e1995cd6710ae8d8abf13ac9fa2c5b96c78bcdc22b:small.en": {
+   "text": "Iraze. That's right, me!",
+   "words": [
+    {
+     "w": "Iraze.",
+     "start": 0,
+     "end": 0.82,
+     "p": 0.393
+    },
+    {
+     "w": "That's",
+     "start": 1.08,
+     "end": 1.48,
+     "p": 0.973
+    },
+    {
+     "w": "right,",
+     "start": 1.48,
+     "end": 1.8,
+     "p": 0.997
+    },
+    {
+     "w": "me!",
+     "start": 2.18,
+     "end": 2.34,
+     "p": 0.871
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:38 AM MT",
+   "file": "audio/voice/source/A6.56.take1.wav"
+  },
+  "32839284130659ba3add53e1995cd6710ae8d8abf13ac9fa2c5b96c78bcdc22b:medium.en": {
+   "text": "I raise! That's right, me!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.359
+    },
+    {
+     "w": "raise!",
+     "start": 0.26,
+     "end": 0.7,
+     "p": 0.937
+    },
+    {
+     "w": "That's",
+     "start": 1.08,
+     "end": 1.56,
+     "p": 0.981
+    },
+    {
+     "w": "right,",
+     "start": 1.56,
+     "end": 1.84,
+     "p": 0.998
+    },
+    {
+     "w": "me!",
+     "start": 2.18,
+     "end": 2.36,
+     "p": 0.965
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 7:39 AM MT",
+   "file": "audio/voice/source/A6.56.take1.wav"
+  },
+  "2b2aaf89a98a05f0581a974be6486d264189bd00482371a17721aa74c00ac1dc:small.en": {
+   "text": "I raise. That's right, me!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.328
+    },
+    {
+     "w": "raise.",
+     "start": 0.22,
+     "end": 0.68,
+     "p": 0.342
+    },
+    {
+     "w": "That's",
+     "start": 1.1,
+     "end": 1.44,
+     "p": 0.961
+    },
+    {
+     "w": "right,",
+     "start": 1.44,
+     "end": 1.74,
+     "p": 0.996
+    },
+    {
+     "w": "me!",
+     "start": 2.14,
+     "end": 2.3,
+     "p": 0.842
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:39 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.56.take1/A6.56.wav"
   }
  },
  "rows": {
@@ -59911,6 +60019,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:34 AM MT"
+  },
+  "A6.56": {
+   "id": "A6.56",
+   "piece": "rest9",
+   "take": "A6.56.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I raise. That's right, me!",
+   "cut": {
+    "file": "audio/voice/source/A6.56.take1.wav",
+    "start": 0.03,
+    "end": 2.72
+   },
+   "sha256": "2b2aaf89a98a05f0",
+   "first": {
+    "model": "small.en",
+    "heard": "I raise. That's right, me!",
+    "pass": true,
+    "want": [
+     "i",
+     "raise",
+     "thats",
+     "right",
+     "me"
+    ],
+    "got": [
+     "i",
+     "raise",
+     "thats",
+     "right",
+     "me"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:39 AM MT"
   }
  }
 }
