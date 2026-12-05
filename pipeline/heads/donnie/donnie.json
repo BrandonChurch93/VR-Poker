@@ -887,43 +887,43 @@
    ],
    [
     -60,
-    117,
+    124,
     165,
     255
    ],
    [
     -68,
-    119,
+    127,
     150,
     254
    ],
    [
     -80,
-    119.5,
+    126,
     125,
     254
    ],
    [
     -98,
-    118.5,
+    126,
     116,
     259.6
    ],
    [
     -110,
-    117.5,
+    125.5,
     115,
     265
    ],
    [
     -122,
-    119,
+    126,
     110,
     269
    ],
    [
     -134,
-    124,
+    128,
     106,
     271
    ],
@@ -935,13 +935,13 @@
    ],
    [
     -156,
-    118,
+    122,
     112,
     262
    ],
    [
     -160,
-    100,
+    104,
     128,
     250
    ]
@@ -1389,7 +1389,7 @@
    "rootZ": -128,
    "lengthMm": 40,
    "flareBackMm": 12,
-   "flareSideMm": 22,
+   "flareSideMm": 10,
    "swayMm": 5,
    "widthMm": 26,
    "thickMm": 11,
@@ -2296,8 +2296,8 @@
     24
    ],
    "push": [
-    4.5,
-    -4,
+    6.5,
+    -12,
     -5
    ],
    "both": true
@@ -3027,5 +3027,69 @@
     "upperDownShare": 0.14
    }
   }
+ },
+ "underJaw": {
+  "note": "clay under the jaw: the second chin and the under side of the jowls, running down into the neck. At each height [mm from the eye line, reach toward the front, half width, how blunt its front is (2 = an ellipse, more is blunter)] is an outline round `axis` (the neck's own, [to the side, to the back]) to which skin lying inside it is brought out; nothing above fromMm, all of it from fullMm down; nothing under lowNoneMm (the open edge of the neck keeps its ring); nothing further round the neck than behindNoneDeg from the front. Then the points brought out are spread evenly (relaxRounds, relaxEase). F3: 160 mm under the eye line the lit skin is 74 to 77.5 mm wide each side; P3: the line under the chin runs from 35 mm in front of the eyes' centres at 147 mm under to 8 mm behind them at 193 mm under",
+  "axis": [
+   0,
+   92
+  ],
+  "levels": [
+   [
+    -140,
+    131,
+    86,
+    2.0
+   ],
+   [
+    -150,
+    130,
+    83,
+    2.0
+   ],
+   [
+    -160,
+    127.5,
+    80,
+    2.3
+   ],
+   [
+    -170,
+    123,
+    76,
+    2.6
+   ],
+   [
+    -180,
+    114,
+    71,
+    2.8
+   ],
+   [
+    -190,
+    101,
+    66.5,
+    2.6
+   ],
+   [
+    -200,
+    83,
+    63,
+    2.2
+   ],
+   [
+    -208,
+    64,
+    62,
+    2.0
+   ]
+  ],
+  "fromMm": -143,
+  "fullMm": -155,
+  "lowNoneMm": -208,
+  "lowFullMm": -198,
+  "behindNoneDeg": 115,
+  "relaxRounds": 40,
+  "relaxEase": 0.5
  }
 }

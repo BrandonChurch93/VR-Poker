@@ -549,6 +549,49 @@ class LipsOffTeeth:
         return make(0.0)
 
 
+def under_jaw(P, polys, part, skin_i, uj):
+    """clay put on under the jaw: the second chin and the jowls' under side, down into the neck (F3: the skin under
+    the chin is lit and as wide as the jaw down to the collar; P3: it runs from the chin down and back to the collar).
+    Seen from above at each height the skin is brought out to an outline round the neck's own axis: `levels` give
+    its reach toward the front, its half width and how blunt its front is (2 an ellipse, more is blunter). Skin already
+    outside the outline stays. The points brought out are then spread evenly over the new surface."""
+    lv = np.array(sorted(uj["levels"]), float)
+    ax = np.array(uj["axis"], float)
+    c_none = math.cos(math.radians(uj["behindNoneDeg"]))
+
+    def target(Q):
+        z = Q[:, 2]
+        a = np.interp(z, lv[:, 0], lv[:, 1]); b = np.interp(z, lv[:, 0], lv[:, 2]); n = np.interp(z, lv[:, 0], lv[:, 3])
+        v = Q[:, :2] - ax
+        r = np.maximum(np.linalg.norm(v, axis=1), 1e-6)
+        c = -v[:, 1] / r; s_ = np.abs(v[:, 0]) / r                      # c: 1 toward his front, 0 to the side
+        rt = np.where(c > 0, (np.abs(np.maximum(c, 0) / a) ** n + (s_ / b) ** n) ** (-1 / n), b)
+        w = smooth01((uj["fromMm"] - z) / (uj["fromMm"] - uj["fullMm"])) * smooth01((z - uj["lowNoneMm"]) / (uj["lowFullMm"] - uj["lowNoneMm"]))
+        w = w * smooth01((c - c_none) / (0 - c_none))
+        return v, r, w * rt
+
+    def out(Q):
+        v, r, t = target(Q[skin_i])
+        m = r < t
+        Q[skin_i[m], :2] = ax + v[m] / r[m, None] * t[m, None]
+        return Q
+    P0 = P.copy()
+    P = out(P.copy())
+    moved = np.linalg.norm(P - P0, axis=1)
+    fill = np.where(moved > 0.5)[0]
+    E, _c = edges_of(polys)
+    E = E[(part[E[:, 0]] == "skin") & (part[E[:, 1]] == "skin")]
+    deg = np.maximum(np.bincount(E.ravel(), minlength=len(P)).astype(float), 1.0)
+    for _ in range(uj["relaxRounds"]):
+        L_ = np.zeros_like(P)
+        np.add.at(L_, E[:, 0], P[E[:, 1]]); np.add.at(L_, E[:, 1], P[E[:, 0]])
+        P[fill] += uj["relaxEase"] * (L_[fill] / deg[fill, None] - P[fill])
+        P = out(P)
+    d = np.linalg.norm(P - P0, axis=1)[fill]
+    rec = dict(pointsBroughtOut=int(len(fill)), meanMm=round(float(d.mean()), 1) if len(fill) else 0.0, mostMm=round(float(d.max()), 1) if len(fill) else 0.0)
+    return P, rec
+
+
 def build_core(T):
     """skin, mouth and teeth carried onto Donnie; the 67 shapes; lids kept off the eyeballs."""
     warp, fitted = make_warp(T)
@@ -605,6 +648,8 @@ def build_core(T):
     r = np.linalg.norm(v, axis=1)
     kk = np.where(r > nk["radiusMm"], nk["radiusMm"] / np.maximum(r, 1e-6), 1.0)
     P[skin_i, :2] = ax + v * (1 + t * (kk - 1))[:, None]
+    if D.get("underJaw"):
+        P, fitted["underJaw"] = under_jaw(P, polys, part_k, skin_i, D["underJaw"])
     P = clay_smooth(P, polys, part_k, eyeC)
     P = off_eyes(P, skin_i)
     # how well the two views were met (MEASURED on the built skin)
