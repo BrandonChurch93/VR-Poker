@@ -50852,6 +50852,34 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 10:50 AM MT",
    "file": "out/work/sound/rest-cuts/B7.17.take1.remake/B7.17.wav"
+  },
+  "a4ea4128153d7c5b96ce9b416b2dd4ca1704231d57273c8737da7fddad3e42aa:small.en": {
+   "text": "Hm.",
+   "words": [
+    {
+     "w": "Hm.",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.421
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:51 AM MT",
+   "file": "audio/voice/source/F1.18.take1.wav"
+  },
+  "c10a3ee0670ce842bc7b71e14d07102078f7062501d41a67b590fc6b70700f95:small.en": {
+   "text": "Hm.",
+   "words": [
+    {
+     "w": "Hm.",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.445
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:51 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.18.take1/F1.18.wav"
   }
  },
  "rows": {
@@ -70640,6 +70668,42 @@
    "listenFirst": true,
    "by": "both hearings",
    "when": "Dec 5, 2026, 10:50 AM MT"
+  },
+  "F1.18": {
+   "id": "F1.18",
+   "piece": "rest9",
+   "take": "F1.18.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.18.take1.wav",
+    "start": 0.03,
+    "end": 0.8
+   },
+   "sha256": "c10a3ee0670ce842",
+   "first": {
+    "model": "small.en",
+    "heard": "Hm.",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hm"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 10:51 AM MT"
   }
  }
 }
