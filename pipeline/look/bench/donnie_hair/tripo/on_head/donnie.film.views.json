@@ -1,0 +1,122 @@
+{
+ "head": "d_donnie-head.film.glb",
+ "piece": "donnie_hair.film.fit.npz",
+ "root": [
+  0.0,
+  0.0,
+  0.07199999690055847
+ ],
+ "hisShell": {
+  "node": "hair",
+  "notDrawn": true,
+  "triangles": 21258
+ },
+ "views": {
+  "under": {
+   "kind": "ORTHO",
+   "camera": [
+    0.0,
+    4.19098,
+    -2.9607
+   ],
+   "looksAlong": [
+    0.0,
+    -0.81915,
+    0.57358
+   ],
+   "right": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "pxPerMm": 1.5
+  },
+  "side": {
+   "kind": "ORTHO",
+   "camera": [
+    5.0,
+    0.04602,
+    0.0
+   ],
+   "looksAlong": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "right": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "pxPerMm": 1.5
+  },
+  "front": {
+   "kind": "ORTHO",
+   "camera": [
+    -0.0,
+    -5.0,
+    0.0
+   ],
+   "looksAlong": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "pxPerMm": 1.5
+  },
+  "seatL": {
+   "kind": "PERSP",
+   "camera": [
+    -0.7842,
+    -0.93457,
+    -0.01
+   ],
+   "looksAlong": [
+    0.64277,
+    0.76602,
+    -0.0082
+   ],
+   "right": [
+    0.76604,
+    -0.64279,
+    -0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "headTurnedToHisLeftDeg": 40.0
+  },
+  "seatR": {
+   "kind": "PERSP",
+   "camera": [
+    0.7842,
+    -0.93457,
+    -0.01
+   ],
+   "looksAlong": [
+    -0.64277,
+    0.76602,
+    -0.0082
+   ],
+   "right": [
+    0.76604,
+    0.64279,
+    0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "headTurnedToHisLeftDeg": -40.0
+  }
+ },
+ "eyeInTheScene": [
+  -4.279625083839986e-06,
+  7.41645633794974e-11,
+  0.08398065601154615
+ ],
+ "backsLowestY": -0.16281727253875716
+}

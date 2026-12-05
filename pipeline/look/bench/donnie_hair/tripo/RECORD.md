@@ -569,3 +569,44 @@ What the crops show, read by eye and not measured: on Sal's left upper edge a th
 (4) The back's lower edge from behind and below on a head: no still has come yet (Donnie's builder: after his rebuild). UNKNOWN.
 
 `tripo_hair_views.py` has two new options, `--only side` (that view alone) and `--skip his` (that column not drawn); the stills it drew before are not changed by them.
+
+## B1111 (4): the compact pieces laid by my fit on the builders' own head files, drawn by me (3:24 to 3:36 PM MT)
+
+The hair builder's reading, not the builders' proof. Head files read from the branches by `gh api` raw: Donnie's at 3a9782c5 (`pipeline/heads/donnie/tripo/donnie-head.{film,rough}.glb`, sha256 2e557e6b... film as his json says), Vince's at 8a3f09d3 (`pipeline/heads/vince/tripo/built/vince-head.{film,rough}.glb`, 73ba2210... film, 4f501e90... rough as his json says). Nothing of theirs is in this branch; the copies are in `/tmp/tripo/hair/b1111/`.
+
+How (`on_head/prep.py`, `on_head/weld.py`, `tripo_hair_fit.py`, `tripo_hair_on_head.py`, `on_head/hair_numbers.py`, `on_head/sheet.py`; the four in `on_head/` are kept as they ran, with their `/tmp` paths):
+- The frame from my file to each head, `hair.on_head.frames.json`. Donnie: least squares of his film hair mesh on my piece of 1:45 PM, point for point: 0.529262 m a unit, left over 0.000015 mm at most (MEASURED), so the hair in his head file at 3a9782c5 IS my piece of 1:45 PM (old winding, whole rim), film and rough (rough checked: 0.000014 mm at most). Vince: his own rule in `fit_head.py put_piece` (origin 0, 0.6083, 0.2166 - 0.029/0.477; 0.477 m a unit).
+- The scalp for the fit: the head's mesh without the builder's own shell (Donnie film: his `head` mesh, the hair being a node of its own; Donnie rough and Vince: the triangles with no point of `_PART` 6), points at one place made one. MEASURED: on Donnie's film scalp left unwelded the same fit turns 70 triangles and moves a point 41.74 mm; welded it gives the numbers of 2:21 PM and 3:19 PM to the last figure.
+- Vince's head has no skin under his own shell: without the shell the skin ends in open edges at the hairline (497 film, 361 rough open edges in all), and the middle distance from my piece to any skin is 36 to 41 mm. My fit as it stood took the far inside of his face for a scalp over the piece and moved points up to 156 mm (1,050 film triangles turned). Two options were added to `tripo_hair_fit.py` for a head like that, both off unless asked: `--openScalp 1` (a point whose nearest place on the scalp is on an open edge has no scalp under it) and `--underReach <mm>` (skin farther than that is another part of the head). Vince's fits here: `--openScalp 1 --underReach 15`. Donnie's: as at 2:21 PM.
+- Drawn by `tripo_hair_on_head.py`: Blender's glTF importer brings in the head file with its own materials and shapes at rest; the builder's shell is made unseen (Donnie film: the node not drawn; the others: its triangles found by their middles, 2,861, 11,130 and 2,571, each found, and given a see-through material); my fitted piece with its colour picture and no normal picture; the proof lamp of my views tool, not the game's. Five views of 510 x 600 px: from behind and below (orthographic, looking forward and 35 degrees up at the back's lower edge), his left side, the front, and from the seat (1.22 m from the head's root, 400 mm of height at that distance, the camera 0.01 m under the eye line for Donnie and 0.085 m for Vince as their seat cameras stand to their aims) with the head turned 40 degrees to his left and to his right about the upright line through its root's origin (STATED: my choice of line; the lamp turns with the camera). A second picture a view tells which side of which triangle is the nearest hair.
+
+Sheets: `donnie.hair.on_head.jpg`, `vince.hair.on_head.jpg`; the back's lower edge at 2x: `donnie.hair.on_head.under.jpg`, `vince.hair.on_head.under.jpg`. Numbers: `hair.on_head.numbers.json`, `hair.on_head.pixels.json`. All MEASURED:
+
+| | Donnie film | Donnie rough | Vince film | Vince rough |
+|---|---|---|---|---|
+| edge points laid on the scalp | 247 of 508 | 72 of 199 | 180 of 181 | 86 of 90 |
+| points under the scalp, before / after the fit | 95 / 0 | 25 / 0 | 141 / 2 | 51 / 0 |
+| points short of the 1.5 mm gap after | 0 | 0 | 5 | 0 |
+| triangles turned over by the fit | 7 | 0 | 54 | 21 |
+| body triangles whose winding opposes their normals after | 7 (12.43 mm2) | 0 | 10 (45.86 mm2) | 10 (72.37 mm2) |
+| points moved by the fit, mm (5th, middle, 95th in 100, most) | 0.13, 0.49, 2.25, 7.29 | 0.18, 0.61, 2.37, 7.52 | 0.79, 2.18, 4.11, 16.43 | 0.69, 2.49, 4.66, 15.34 |
+| my piece before the fit to the builder's shell, mm | 0, 0, 0, 0 | 0, 0, 0, 0 | 0.05, 0.61, 2.48, 6.48 | 0.11, 1.22, 4.33, 8.03 |
+| my fitted body points to the builder's shell, mm | 0.02, 0.23, 1.40, 7.12 | 0.03, 0.32, 1.58, 5.93 | 0.10, 1.19, 3.93, 13.49 | 0.08, 1.51, 5.07, 12.67 |
+| the builder's shell's points to my fitted body, mm | 0.02, 0.25, 1.78, 5.32 | 0.03, 0.38, 2.24, 7.20 | 0.14, 1.35, 6.69, 22.91 | 0.13, 1.70, 8.39, 25.14 |
+| of them over 10 mm from my body | 0 | 0 | 82 | 51 |
+
+Pixels where the nearest hair is the body seen from inside (the rim seen from inside in brackets), of 306,000 a view:
+
+| view | Donnie film | Donnie rough | Vince film | Vince rough |
+|---|---|---|---|---|
+| from behind and below | 1,114 (0) | 1,039 (0) | 177 (0) | 540 (0) |
+| his left side | 47 (1) | 78 (0) | 169 (6) | 428 (12) |
+| front | 3,471 (0) | 3,106 (0) | 808 (0) | 1,882 (11) |
+| seat, head 40 degrees to his left | 924 (1) | 861 (0) | 692 (0) | 1,689 (2) |
+| seat, head 40 degrees to his right | 1,000 (1) | 989 (0) | 686 (0) | 2,824 (2) |
+
+What the stills show, read by eye and not measured:
+- Donnie, from behind and below, both tiers: the back's lower edge is the body's own edge against the neck, with no rim there (0 rim pixels); the neck under it lies in the hair's shadow; I see no line apart from the edge itself. At both ends of that edge, where the side locks hang, the inside of the body is seen and is drawn dark. From the front and from the seat the inside of the body shows at the tips of the long side locks, both sides, and nowhere else that I see.
+- Vince, from behind and below, both tiers: the neck's skin stops short of my piece's lower edge in dark three-cornered gaps (the skin's own open edge, where his shell joined it); through one of them on film an eyeball is seen from inside. From the front, the side and the seat: dark gaps at the hairline by the temple and before the ear where neither his skin nor my piece covers, larger on rough; the inside of the body shows along the front hairline.
+
+UNKNOWN still: how the page draws the inside of the body (one side or two); the look in the game's light and with the normal pictures; whether the 24 px of room on rough at rest seen by Donnie's builder are this edge (his stills have not come).

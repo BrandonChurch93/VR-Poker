@@ -1,0 +1,130 @@
+{
+ "donnie.film": {
+  "under": {
+   "bodyOutside": 117619,
+   "bodyInside": 1114,
+   "rimOutside": 0,
+   "rimInside": 0
+  },
+  "side": {
+   "bodyOutside": 117873,
+   "bodyInside": 47,
+   "rimOutside": 0,
+   "rimInside": 1
+  },
+  "front": {
+   "bodyOutside": 59819,
+   "bodyInside": 3471,
+   "rimOutside": 10,
+   "rimInside": 0
+  },
+  "seatL": {
+   "bodyOutside": 69006,
+   "bodyInside": 924,
+   "rimOutside": 0,
+   "rimInside": 1
+  },
+  "seatR": {
+   "bodyOutside": 68774,
+   "bodyInside": 1000,
+   "rimOutside": 0,
+   "rimInside": 1
+  }
+ },
+ "donnie.rough": {
+  "under": {
+   "bodyOutside": 116643,
+   "bodyInside": 1039,
+   "rimOutside": 0,
+   "rimInside": 0
+  },
+  "side": {
+   "bodyOutside": 116831,
+   "bodyInside": 78,
+   "rimOutside": 17,
+   "rimInside": 0
+  },
+  "front": {
+   "bodyOutside": 58608,
+   "bodyInside": 3106,
+   "rimOutside": 51,
+   "rimInside": 0
+  },
+  "seatL": {
+   "bodyOutside": 67494,
+   "bodyInside": 861,
+   "rimOutside": 10,
+   "rimInside": 0
+  },
+  "seatR": {
+   "bodyOutside": 67441,
+   "bodyInside": 989,
+   "rimOutside": 5,
+   "rimInside": 0
+  }
+ },
+ "vince.film": {
+  "under": {
+   "bodyOutside": 109556,
+   "bodyInside": 177,
+   "rimOutside": 3,
+   "rimInside": 0
+  },
+  "side": {
+   "bodyOutside": 96488,
+   "bodyInside": 169,
+   "rimOutside": 66,
+   "rimInside": 6
+  },
+  "front": {
+   "bodyOutside": 38161,
+   "bodyInside": 808,
+   "rimOutside": 78,
+   "rimInside": 0
+  },
+  "seatL": {
+   "bodyOutside": 44703,
+   "bodyInside": 692,
+   "rimOutside": 7,
+   "rimInside": 0
+  },
+  "seatR": {
+   "bodyOutside": 44274,
+   "bodyInside": 686,
+   "rimOutside": 68,
+   "rimInside": 0
+  }
+ },
+ "vince.rough": {
+  "under": {
+   "bodyOutside": 109208,
+   "bodyInside": 540,
+   "rimOutside": 0,
+   "rimInside": 0
+  },
+  "side": {
+   "bodyOutside": 95893,
+   "bodyInside": 428,
+   "rimOutside": 153,
+   "rimInside": 12
+  },
+  "front": {
+   "bodyOutside": 35930,
+   "bodyInside": 1882,
+   "rimOutside": 149,
+   "rimInside": 11
+  },
+  "seatL": {
+   "bodyOutside": 44918,
+   "bodyInside": 1689,
+   "rimOutside": 0,
+   "rimInside": 2
+  },
+  "seatR": {
+   "bodyOutside": 42969,
+   "bodyInside": 2824,
+   "rimOutside": 61,
+   "rimInside": 2
+  }
+ }
+}

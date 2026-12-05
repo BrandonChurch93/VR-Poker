@@ -48,7 +48,15 @@ class Surface:
         m = np.bincount(self.F.ravel(), minlength=len(self.V)).max(); self.inc = np.full((len(self.V), m), -1, np.int64); fill = np.zeros(len(self.V), int)
         for f, t in enumerate(self.F):
             for v in t: self.inc[v, fill[v]] = f; fill[v] += 1
-        self.tv = cKDTree(self.V); self.tc = cKDTree(self.V[self.F].mean(1))
+        self.tv = cKDTree(self.V); self.tc = cKDTree(self.V[self.F].mean(1)); self.open = None; self.under_reach = None
+
+    def mark_open(self, step=0.5, tol=0.05):
+        """--openScalp 1: a scalp that is not closed under the hair (a builder's head with no skin under his own shell). A point whose nearest place on the
+        scalp lies on an open edge has no scalp under it: it is told as outside, at its true distance, so it is not counted under the scalp and not pushed."""
+        e = np.sort(np.concatenate([self.F[:, [0, 1]], self.F[:, [1, 2]], self.F[:, [2, 0]]]), 1); ue, c = np.unique(e, axis=0, return_counts=True); b = ue[c == 1]; pts = []
+        for i, j in b:
+            n = max(2, int(np.ceil(np.linalg.norm(self.V[j] - self.V[i]) / step)) + 1); w = np.linspace(0, 1, n)[:, None]; pts.append(self.V[i] * (1 - w) + self.V[j] * w)
+        self.open = cKDTree(np.concatenate(pts)) if len(b) else None; self.open_tol = tol; return int(len(b))
 
     def nearest(self, P, k=8):
         P = P.astype(np.float64); out_c = np.zeros_like(P); out_n = np.zeros_like(P); out_d = np.zeros(len(P))
@@ -65,7 +73,10 @@ class Surface:
                 best = np.where(take[..., None], bc, best); bd = np.where(take, dd, bd)
             bd = np.where(ok, bd, np.inf); m = bd.argmin(1); r = np.arange(len(p)); tb = t[r, m]; bb = best[r, m]
             cl = (self.V[tb] * bb[..., None]).sum(1); nr = unit((self.N[tb] * bb[..., None]).sum(1)); d = np.sqrt(bd[r, m])
-            out_c[s:s + 4000] = cl; out_n[s:s + 4000] = nr; out_d[s:s + 4000] = d * np.where(((p - cl) * nr).sum(1) >= 0, 1.0, -1.0)
+            sg = np.where(((p - cl) * nr).sum(1) >= 0, 1.0, -1.0)
+            if self.open is not None: sg = np.where(self.open.query(cl)[0] < self.open_tol, 1.0, sg)
+            if self.under_reach is not None: sg = np.where(d > self.under_reach, 1.0, sg)   # --underReach mm: no hair lies that deep under a scalp; the nearest skin is another part of the head
+            out_c[s:s + 4000] = cl; out_n[s:s + 4000] = nr; out_d[s:s + 4000] = d * sg
         return out_c, out_n, out_d
 
 
@@ -114,10 +125,12 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--piece", required=True); ap.add_argument("--scalp", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--scale", type=float, default=1.0); ap.add_argument("--origin", default="0,0,0"); ap.add_argument("--mm", type=float, required=True, help="mm to a unit of the scalp's frame")
     ap.add_argument("--gap", type=float, default=1.5); ap.add_argument("--ramp", type=float, default=6.0); ap.add_argument("--reach", type=float, default=30.0); ap.add_argument("--pull", type=float, default=12.0)
-    ap.add_argument("--freeBelow", type=float, default=-1e9); ap.add_argument("--mendGap", type=float, default=0.0); ap.add_argument("--mend", type=int, default=0); ap.add_argument("--glb", default=""); ap.add_argument("--scalpOutward", type=int, default=-1)
+    ap.add_argument("--openScalp", type=int, default=0); ap.add_argument("--underReach", type=float, default=0.0); ap.add_argument("--freeBelow", type=float, default=-1e9); ap.add_argument("--mendGap", type=float, default=0.0); ap.add_argument("--mend", type=int, default=0); ap.add_argument("--glb", default=""); ap.add_argument("--scalpOutward", type=int, default=-1)
     a = ap.parse_args(); z = np.load(a.piece); co = z["co"].astype(np.float64); T = z["tri"].astype(np.int64); nf = int(z["trianglesBeforeTheRim"]); TH = T[:nf]; TR = T[nf:]
     org = np.array([float(x) for x in a.origin.split(",")]); k = a.scale * a.mm; P0 = (co - org) * k            # the piece in the scalp's frame, in mm
     S = np.load(a.scalp); surf = Surface(S["co"].astype(np.float64) * a.mm, S["tri"], None if a.scalpOutward < 0 else bool(a.scalpOutward))
+    open_edges = surf.mark_open() if a.openScalp else None
+    surf.under_reach = a.underReach if a.underReach > 0 else None
     hair = np.zeros(len(co), bool); hair[TH.ravel()] = True; rimonly = np.zeros(len(co), bool); rimonly[TR.ravel()] = True; rimonly &= ~hair
     E = graph(len(co), TH); cnt = {}
     for t in TH:
@@ -184,7 +197,7 @@ def main():
         return dict(scalpPointsUnderThePiece=int(m.sum()), ofThemOutsideThePiece=int((m & (ds > 0)).sum()), ofThemOutsideByOver1mm=int((m & (ds > 1)).sum()), mostOutside_mm=round(float(ds[m].max()), 2) if m.any() else 0.0)
 
     said = dict(piece=os.path.basename(a.piece), scalp=dict(file=os.path.basename(a.scalp), points=int(len(surf.V)), triangles=int(len(surf.F)), normalsTurnedToFaceOut=surf.turned),
-                move="q = (co - [%s]) x %s, x %s mm" % (a.origin, a.scale, a.mm), gap_mm=a.gap, ramp_mm=a.ramp, reach_mm=a.reach, pull_mm=a.pull, freeBelow=None if a.freeBelow < -1e8 else a.freeBelow,
+                move="q = (co - [%s]) x %s, x %s mm" % (a.origin, a.scale, a.mm), openScalp=None if open_edges is None else dict(openEdgesOfTheScalp=open_edges, rule="a point whose nearest place on the scalp is on an open edge is told as outside"), underReach_mm=a.underReach if a.underReach > 0 else None, gap_mm=a.gap, ramp_mm=a.ramp, reach_mm=a.reach, pull_mm=a.pull, freeBelow=None if a.freeBelow < -1e8 else a.freeBelow,
                 points=int(len(co)), pointsOfTheHair=int(hair.sum()), pointsOnTheEdge=int(edge.sum()), edgePointsLaidOnTheScalp=int(pulled.sum()), edgePointsLeftFree=int(free.sum()),
                 before=dict(edgeToTheScalp_mm_5_50_95=pc(d0[edge]), laidEdgeToTheScalp_mm_5_50_95=pc(d0[pulled]) if pulled.any() else None, restToTheScalp_mm_5_50_95=pc(d0[hh]), pointsUnderTheScalp=int((d0[hair] < 0).sum()), pointsNearerThanTheGap=int((d0[hh] < a.gap).sum()), **scalp_out(P0)),
                 after=dict(edgeToTheScalp_mm_5_50_95=pc(d1[edge]), laidEdgeToTheScalp_mm_most=round(float(np.abs(d1[pulled]).max()), 3) if pulled.any() else None, restToTheScalp_mm_5_50_95=pc(d1[hh]), pointsUnderTheScalp=int((d1[hair] < -0.01).sum()), pointsShortOfTheirGapByOver_0_05mm=int(((need - d1)[hair] > 0.05).sum()), **scalp_out(P)),

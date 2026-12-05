@@ -1,0 +1,122 @@
+{
+ "head": "v_vince-head.film.glb",
+ "piece": "vince_hair.film.fit.npz",
+ "root": [
+  0.0,
+  0.0,
+  0.10773000121116638
+ ],
+ "hisShell": {
+  "trianglesOfHisShell": 11130,
+  "facesOfTheHeadMadeUnseen": 11130,
+  "facesOfTheHead": 50497
+ },
+ "views": {
+  "under": {
+   "kind": "ORTHO",
+   "camera": [
+    0.0,
+    4.13968,
+    -2.91936
+   ],
+   "looksAlong": [
+    0.0,
+    -0.81915,
+    0.57358
+   ],
+   "right": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "pxPerMm": 1.5
+  },
+  "side": {
+   "kind": "ORTHO",
+   "camera": [
+    5.0,
+    -0.00673,
+    0.0
+   ],
+   "looksAlong": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "right": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "pxPerMm": 1.5
+  },
+  "front": {
+   "kind": "ORTHO",
+   "camera": [
+    0.0,
+    -5.0,
+    0.0
+   ],
+   "looksAlong": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "pxPerMm": 1.5
+  },
+  "seatL": {
+   "kind": "PERSP",
+   "camera": [
+    -0.7842,
+    -0.93457,
+    -0.085
+   ],
+   "looksAlong": [
+    0.64188,
+    0.76496,
+    0.0532
+   ],
+   "right": [
+    0.76604,
+    -0.64279,
+    -0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "headTurnedToHisLeftDeg": 40.0
+  },
+  "seatR": {
+   "kind": "PERSP",
+   "camera": [
+    0.7842,
+    -0.93457,
+    -0.085
+   ],
+   "looksAlong": [
+    -0.64188,
+    0.76496,
+    0.0532
+   ],
+   "right": [
+    0.76604,
+    0.64279,
+    0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "headTurnedToHisLeftDeg": -40.0
+  }
+ },
+ "eyeInTheScene": [
+  0.0,
+  0.0,
+  0.13673000121116638
+ ],
+ "backsLowestY": -0.12147696149740214
+}
