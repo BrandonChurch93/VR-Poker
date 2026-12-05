@@ -5459,6 +5459,59 @@
     ]
    }
   },
+  "A6.58": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.58",
+     "seconds": 2.27,
+     "loop": null,
+     "lufs": -20.3,
+     "peakDb": -1.6,
+     "index": 0,
+     "id": "A6.58",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.58.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 2.17
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "Again,",
+      "start": 0.03,
+      "end": 0.51
+     },
+     {
+      "w": "and",
+      "start": 0.91,
+      "end": 1.15
+     },
+     {
+      "w": "that's",
+      "start": 1.23,
+      "end": 1.55
+     },
+     {
+      "w": "the",
+      "start": 1.63,
+      "end": 1.71
+     },
+     {
+      "w": "cap.",
+      "start": 1.79,
+      "end": 2.11
+     }
+    ]
+   }
+  },
   "A6.64": {
    "kind": "line",
    "pieces": [
@@ -35617,6 +35670,94 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Raise!\" starts at 0.29 s, the file sounds from 0.03 s, 0.26 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "A6.58",
+    "piece": "A6.58",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.58.wav",
+    "gainDb": 0,
+    "seconds": 2.27,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.17
+     },
+     "firstWordAfterSound": 0,
+     "words": [
+      {
+       "w": "Again,",
+       "start": 0.03,
+       "end": 0.51
+      },
+      {
+       "w": "and",
+       "start": 0.91,
+       "end": 1.15
+      },
+      {
+       "w": "that's",
+       "start": 1.23,
+       "end": 1.55
+      },
+      {
+       "w": "the",
+       "start": 1.63,
+       "end": 1.71
+      },
+      {
+       "w": "cap.",
+       "start": 1.79,
+       "end": 2.11
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.58.ogg",
+      "bytes": 20836,
+      "sha256": "2cb157e3b500fd58",
+      "seconds": 2.27,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 108960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.270 s on disk against 2.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -20.3,
+      "timing": "public/audio/opus/voice/A6.58.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.58.mp3",
+      "bytes": 18644,
+      "sha256": "dc31f93f6c31ec55",
+      "seconds": 2.27,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 108960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.270 s on disk against 2.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.5,
+      "timing": "public/audio/mp3/voice/A6.58.json"
+     }
+    }
    },
    {
     "id": "A6.64",

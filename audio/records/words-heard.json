@@ -17986,6 +17986,82 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:35 AM MT",
    "file": "out/work/sound/rest-cuts/A8.05.take1/A8.05.wav"
+  },
+  "41563a000fb58137c69244ca11547a385d7e81d44a505bbb65913db36bf8d38e:small.en": {
+   "text": "Again, and that's the cap.",
+   "words": [
+    {
+     "w": "Again,",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.746
+    },
+    {
+     "w": "and",
+     "start": 0.96,
+     "end": 1.14,
+     "p": 0.97
+    },
+    {
+     "w": "that's",
+     "start": 1.14,
+     "end": 1.64,
+     "p": 0.947
+    },
+    {
+     "w": "the",
+     "start": 1.64,
+     "end": 1.78,
+     "p": 0.985
+    },
+    {
+     "w": "cap.",
+     "start": 1.78,
+     "end": 2.08,
+     "p": 0.807
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:36 AM MT",
+   "file": "audio/voice/source/A6.58.take1.wav"
+  },
+  "eb6ac5bf5187d0c3faa0fc9a47163e48d0f967d81c1f13b9010b11c310f2d90b:small.en": {
+   "text": "Again, and that's the cap!",
+   "words": [
+    {
+     "w": "Again,",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.712
+    },
+    {
+     "w": "and",
+     "start": 0.9,
+     "end": 1.1,
+     "p": 0.965
+    },
+    {
+     "w": "that's",
+     "start": 1.1,
+     "end": 1.6,
+     "p": 0.928
+    },
+    {
+     "w": "the",
+     "start": 1.6,
+     "end": 1.72,
+     "p": 0.981
+    },
+    {
+     "w": "cap!",
+     "start": 1.72,
+     "end": 2.04,
+     "p": 0.803
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:36 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.58.take1/A6.58.wav"
   }
  },
  "rows": {
@@ -24007,6 +24083,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:35 AM MT"
+  },
+  "A6.58": {
+   "id": "A6.58",
+   "piece": "rest9",
+   "take": "A6.58.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Again, and that's the cap.",
+   "cut": {
+    "file": "audio/voice/source/A6.58.take1.wav",
+    "start": 0.05,
+    "end": 2.32
+   },
+   "sha256": "eb6ac5bf5187d0c3",
+   "first": {
+    "model": "small.en",
+    "heard": "Again, and that's the cap!",
+    "pass": true,
+    "want": [
+     "again",
+     "and",
+     "thats",
+     "the",
+     "cap"
+    ],
+    "got": [
+     "again",
+     "and",
+     "thats",
+     "the",
+     "cap"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:36 AM MT"
   }
  }
 }
