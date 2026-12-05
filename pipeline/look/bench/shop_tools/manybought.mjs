@@ -45,7 +45,8 @@ const START = Number(a.flag("start", "300")); // the tick of the second thing's 
 // in the seat's view. The count is then taken a third way too: by a camera that looks at the ceiling (no thing in view).
 // --one-still off|on: the page is opened with `?shopOneStill=<word>`, the one shape in the frame for the resting plain
 // bought things (src/shop/roughthing.ts, B930 point 7). Without it the page reads the setting of that file. The one
-// shape is counted with the bought things (it is theirs), and written as `oneStillShape`.
+// shape is counted with the bought things (it is theirs), and written as `oneStillShape`. A thing whose joined shape
+// stands in it has no seen shape of its own: `thingsSeen` and `things` are the things drawn by a shape of their own.
 const ONE_STILL = a.flag("one-still", "");
 if (ONE_STILL && !["off", "on"].includes(ONE_STILL)) { console.error("manybought.mjs: --one-still is off or on"); process.exit(2); }
 const ONE_SHADOW = a.flag("one-shadow", "");
@@ -117,6 +118,15 @@ try {
   }, { preset, seed: cfg.seed, script, ticks: FRAME + 60, FRAME, stand: ONE_OF_EACH ? { BOUGHT, SIZE, FELT_Y } : null });
   const takeSha256 = made.sha256;
   const dataUrl = await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME });
+  // The picture by the free camera is drawn here, before the counting: the counting switches shapes' layers and
+  // shadows off and on, and no picture of this tool is drawn after it.
+  const camera = AIM_AT ? { place: EYE, aim: AIM_AT, fov: AIM_FOV } : null;
+  let aimed = null;
+  if (camera) {
+    await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), camera);
+    aimed = await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME });
+    await page.evaluate(() => window.vrPoker.setCamera(null));
+  }
   const counted = await page.evaluate(({ FRAME }) => {
     const v = window.vrPoker;
     let scene = window.vrPokerWorld.lights.group;
@@ -156,7 +166,8 @@ try {
     const thingsAlone = count((s) => s.underThings);
     // Each bought thing alone, the same two ways, and where it is (a thing the seat's view does not see is drawn in
     // the lamp's shadow pass and not in the main pass).
-    const ids = [...new Set(mine.filter((s) => s.underThings).map((s) => s.thing))];
+    // (a shape with no thing of its own, as the one still shape, is no thing: it is counted with the bought things above, not alone)
+    const ids = [...new Set(mine.filter((s) => s.underThings && s.thing).map((s) => s.thing))];
     const each = {};
     for (const id of ids) {
       const its = mine.filter((s) => s.thing === id);
@@ -178,7 +189,7 @@ try {
     const still = mine.find((s) => s.name === "shop.things.still");
     const oneStillShape = still ? { things: still.o.userData.things, corners: still.o.geometry.attributes.position?.count ?? 0, triangles: still.o.userData.triangles, made: still.o.userData.made, casts: still.casts, visible: still.o.visible } : null;
     const castingByThemselves = mine.filter((s) => s.underThings && s.casts).length;
-    const models = [...new Set(mine.filter((s) => s.underThings).map((s) => s.thing))];
+    const models = [...new Set(mine.filter((s) => s.underThings && s.thing).map((s) => s.thing))];
     return {
       wholeFrame: whole,
       shopWithNoThingInView: shopUp,
@@ -199,10 +210,6 @@ try {
   const record = { commit: fullCommit(), what: "several bought things in the room at once, from the seat", tier, format, seed: cfg.seed, preset, script, frame: FRAME, tick: made.tick, takeSha256, asked: things, refused, oneShadowAsked: ONE_SHADOW || "(the flag of src/shop/roughthing.ts)", oneStillAsked: ONE_STILL || "(the flag of src/shop/roughthing.ts)", lamp: made.lamp, stoodByTheTool: made.stood, ...counted };
   writeRecord(png, record);
   if (AIM_AT) {
-    const camera = { place: EYE, aim: AIM_AT, fov: AIM_FOV };
-    await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), camera);
-    const aimed = await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME });
-    await page.evaluate(() => window.vrPoker.setCamera(null));
     const aimedPng = join(outDir, `${NAME}_aimed_${tier}.png`);
     writeFileSync(aimedPng, pngOf(aimed));
     writeRecord(aimedPng, { commit: fullCommit(), what: "several bought things in the room at once, by the free camera", tier, format, seed: cfg.seed, preset, script, frame: FRAME, takeSha256, asked: things, camera, things: counted.things.map((t) => ({ item: t.item, thing: t.thing, at: t.at })) });
@@ -212,7 +219,7 @@ try {
   writeFileSync(json, JSON.stringify(record, null, 1) + "\n");
   writeRecord(json, { commit: record.commit, what: record.what, tier, preset, frame: FRAME, takeSha256 });
   console.log(`${png}  commit ${record.commit}`);
-  console.log(`asked ${things.length} buys (${things.join(", ")}); frame ${FRAME}; things of the shop seen: ${counted.thingsSeen} (${counted.things.map((t) => t.item).join(", ")})`);
+  console.log(`asked ${things.length} buys (${things.join(", ")}); frame ${FRAME}; things of the shop drawn by a shape of their own: ${counted.thingsSeen} (${counted.things.map((t) => t.item).join(", ")})`);
   console.log(`whole frame ${counted.wholeFrame.draws} draws, ${counted.wholeFrame.triangles} triangles; lamp ${JSON.stringify(made.lamp)}; stood by the tool ${made.stood.length}; one shadow shape ${JSON.stringify(counted.oneShadowShape)}; one still shape ${JSON.stringify(counted.oneStillShape)}; shapes of bought things casting by themselves ${counted.shapesOfBoughtThingsCastingByThemselves}; the shop with no thing in view ${counted.shopWithNoThingInView.draws} draws`);
   console.log(`the shop alone ${counted.shop.draws} draws (${counted.shop.inShadowPass} of them in the lamp's shadow pass; ${counted.shop.withoutShadow} without), ${counted.shop.triangles} triangles; its bought things alone ${counted.boughtThingsAlone.draws} draws`);
   for (const t of counted.things) console.log(`  ${t.item} (${t.thing}): shapes ${t.shapes}, casting ${t.casting}, see-through ${t.seeThrough}, triangles ${t.triangles}; alone ${t.draws} draws (main pass ${t.mainPass}, shadow pass ${t.inShadowPass}); at ${t.at.join(", ")}`);

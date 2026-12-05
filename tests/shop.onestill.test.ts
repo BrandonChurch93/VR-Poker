@@ -57,11 +57,23 @@ const drawnIn = (drawer: ShopSceneDrawer): THREE.Mesh[] =>
 /** A joined shape of one thing that the one shape can hold: mergeThingForRough's, with no picture. */
 const plain = (m: THREE.Mesh): boolean => (m.material as THREE.MeshStandardMaterial).name === "shop.thing.rough" && (m.material as THREE.MeshStandardMaterial).map === null;
 
-/** A page with canvases to paint on (their painting does nothing), so the labels' pictures are made as on the page. */
+/**
+ * A page with canvases to paint on, so the labels' pictures are made as on the page. The painting does nothing and
+ * the picture reads back one flat light colour, which is all the joining asks of a label's picture (a flat texel
+ * to read for the thing's other parts, `flatTexelOf`): so, as on the page, a thing with a label is ONE joined shape
+ * that carries its picture.
+ */
 const withPaintedLabels = <T,>(run: () => T): T => {
   const before = Object.getOwnPropertyDescriptor(globalThis, "document");
   const pen = new Proxy({} as Record<string, unknown>, {
-    get: (held, key) => (key === "measureText" ? (text: string) => ({ width: text.length * 14 }) : key in held ? held[key as string] : () => undefined),
+    get: (held, key) =>
+      key === "measureText"
+        ? (text: string) => ({ width: text.length * 14 })
+        : key === "getImageData"
+          ? (_x: number, _y: number, w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4).fill(255).map((v, i) => (i % 4 === 3 ? 255 : 200)), width: w, height: h })
+          : key in held
+            ? held[key as string]
+            : () => undefined,
     set: (held, key, value) => {
       held[key as string] = value;
       return true;
@@ -214,7 +226,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     without.drawer.dispose();
   });
 
-  it("with the labels' pictures painted, as on the page: each picture's shape is drawn by itself with its picture, with the one shape as without, and the plain joined shape of its thing is in the one shape; counted, by name", () => {
+  it("with the labels' pictures there, as on the page: a thing with a label is one joined shape with its picture, drawn by itself with the one shape as without; the 14 plain joined shapes are the one shape; 22 shapes to 9, by name", () => {
     withPaintedLabels(() => {
       const off = built("off");
       const on = built("on");
@@ -223,8 +235,9 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
       const nameOf = (m: THREE.Mesh): string => `${m.parent?.name ?? ""}/${m.name}`;
       const picturesOff = drawnIn(off.drawer).filter(pictured);
       const picturesOn = drawnIn(on.drawer).filter(pictured);
-      // the pictures are there: with none painted this test would say nothing
-      expect(picturesOff.length).toBeGreaterThan(0);
+      // the four labels are joined shapes with their pictures (with none this test would say nothing), and the two dice have theirs
+      const labelled = picturesOff.filter((m) => (m.material as THREE.MeshStandardMaterial).name === "shop.thing.rough").map(nameOf).sort();
+      expect(labelled).toEqual(["shop.prop.beer/shop.prop.beer.rough", "shop.prop.extinguisher/shop.prop.extinguisher.rough", "shop.prop.tonic/shop.prop.tonic.rough", "shop.prop.whiskey_bottle/shop.prop.whiskey_bottle.rough"]);
       expect(picturesOn.map(nameOf).sort()).toEqual(picturesOff.map(nameOf).sort());
       // no shape with a picture is the one shape's, and the one shape has none
       for (const x of picturesOn) expect(stillPartOf(x, makeRoughTable()), nameOf(x)).toBe(null);
@@ -237,10 +250,23 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
       expect(inIt).toHaveLength(plainOff.length);
       expect(shape.userData.things).toBe(plainOff.length);
       expect(drawsOn).toBe(drawsOff - plainOff.length + 1);
+      // The page's own numbers (pipeline/look/bench/shop_tools/manybought.mjs --one-of-each on d0af8b5e, with it
+      // and with --one-still off): 22 shapes of bought things without it, 9 with it; 14 things, 5,998 corners
+      // and 4,932 triangles in the one shape.
+      expect(drawsOff).toBe(22);
+      expect(drawsOn).toBe(9);
+      expect(inIt.slice().sort()).toEqual(
+        ["shop.prop.lighter", "shop.prop.glass", "shop.prop.peanuts", "shop.thing.dart", "shop.thing.dart", "shop.thing.dart", "shop.prop.quarters", "shop.prop.camera", "shop.prop.boombox", "shop.prop.hairspray", "shop.prop.flare", "shop.prop.firecrackers", "shop.prop.bottle_rocket", "shop.prop.clippers"].sort(),
+      );
+      expect(shape.geometry.attributes.position.count).toBe(5998);
+      expect(shape.userData.triangles).toBe(4932);
       const left = drawnIn(on.drawer).map(nameOf);
+      expect(left.slice().sort()).toEqual(
+        ["shop.prop.whiskey_bottle/shop.prop.whiskey_bottle.rough", "shop.prop.beer/shop.prop.beer.rough", "shop.prop.tonic/shop.prop.tonic.rough", "shop.prop.extinguisher/shop.prop.extinguisher.rough", "shop.prop.glass/", "shop.thing.die/", "shop.thing.die/", "shop.prop.ball/"].sort(),
+      );
       console.log(
-        `MEASURED one still shape, labels painted, 21 resting things: shapes drawn in the frame for the bought things ${drawsOff} without it, ${drawsOn} with it (${plainOff.length} joined shapes as 1); ` +
-          `shapes with a picture ${picturesOff.length}; still drawn by themselves: ${left.join(", ")}; things not in it: ${notIn.join(", ")}`,
+        `MEASURED one still shape, labels' pictures there, 21 resting things: shapes drawn in the frame for the bought things ${drawsOff} without it, ${drawsOn} with it (${plainOff.length} joined shapes as 1; ${shape.geometry.attributes.position.count} corners, ${shape.userData.triangles} triangles); ` +
+          `still drawn by themselves: ${left.join(", ")}; things not in it: ${notIn.join(", ")}`,
       );
       off.drawer.dispose();
       on.drawer.dispose();
@@ -311,6 +337,133 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     expect(part.visible).toBe(false);
     expect(box().max.x).toBeGreaterThan(before.max.x + 2);
     expect(shape.userData.made).toBe(3);
+    drawer.dispose();
+  });
+
+  it("a thing woken while it stands in the one shape: on the first draw of the world in which it is picked up, knocked, moved, sent on a path or put away its own shape is back and its corners are out of the one shape; no draw shows a thing twice or not at all, read from the corners themselves", () => {
+    const { stage, drawer, world } = built("on");
+    const shape = shapeOf(stage) as THREE.Mesh;
+    const inv = new THREE.Matrix4();
+    const m4 = new THREE.Matrix4();
+    const v = new THREE.Vector3();
+    /** How many times the one shape holds this joined shape's corners at the place the thing's model stands NOW. */
+    const timesInOne = (part: THREE.Mesh): number => {
+      stage.scene.updateMatrixWorld(true);
+      inv.copy((shape.parent as THREE.Object3D).matrixWorld).invert();
+      m4.multiplyMatrices(inv, part.matrixWorld);
+      const own = part.geometry.attributes.position;
+      const all = shape.geometry.attributes.position as THREE.BufferAttribute | undefined;
+      if (!shape.visible || !all) return 0;
+      const first = v.fromBufferAttribute(own, 0).applyMatrix4(m4).clone();
+      let times = 0;
+      for (let i = 0; i + own.count <= all.count; i++) {
+        if (Math.abs(all.getX(i) - first.x) > 1e-5 || Math.abs(all.getY(i) - first.y) > 1e-5 || Math.abs(all.getZ(i) - first.z) > 1e-5) continue;
+        let same = true;
+        for (let k = 1; k < own.count && same; k++) {
+          v.fromBufferAttribute(own, k).applyMatrix4(m4);
+          same = Math.abs(all.getX(i + k) - v.x) <= 1e-5 && Math.abs(all.getY(i + k) - v.y) <= 1e-5 && Math.abs(all.getZ(i + k) - v.z) <= 1e-5;
+        }
+        if (same) times += 1;
+      }
+      return times;
+    };
+    const seen = (o: THREE.Object3D): boolean => {
+      for (let x: THREE.Object3D | null = o; x && x !== stage.scene; x = x.parent) if (!x.visible) return false;
+      return true;
+    };
+    /** Every bought thing in the room is shown once: by its own joined shape, or by its corners in the one shape where it stands now. Returns how each named thing is shown. */
+    const shownOnce = (what: string): Map<string, "own" | "one"> => {
+      const how = new Map<string, "own" | "one">();
+      let cornersOfThoseInOne = 0;
+      for (const t of world.things.list) {
+        if (!t.data.bought || t.where === "away") continue;
+        const m = model(drawer, t.id);
+        expect(m, `${what}: ${t.id} has its model`).toBeDefined();
+        const part = m.userData.stillPart as THREE.Mesh | null;
+        if (!part) {
+          // a thing that is never in the one shape: its own shapes, every draw
+          for (const x of meshesOf(m)) expect(seen(x), `${what}: ${t.id} ${x.name}`).toBe(true);
+          continue;
+        }
+        const own = seen(part) ? 1 : 0;
+        const one = timesInOne(part);
+        expect(own + one, `${what}: ${t.id} (${m.name}) is shown ${own} time by its own shape and ${one} by the one shape`).toBe(1);
+        how.set(t.id, own === 1 ? "own" : "one");
+        if (one === 1) cornersOfThoseInOne += part.geometry.attributes.position.count;
+      }
+      // and the one shape holds no other corner: none left where a thing was, none of a thing put away
+      const held = shape.visible && shape.geometry.attributes.position ? shape.geometry.attributes.position.count : 0;
+      expect(held, `${what}: corners in the one shape against the corners of the things shown by it`).toBe(cornersOfThoseInOne);
+      return how;
+    };
+    let tick = 500;
+    let n = 1;
+    const draw = (): void => drawer.draw(world, frame(++n), closed, ++tick);
+    const things = world.things.list.filter((t) => t.data.bought && model(drawer, t.id).userData.inStillShape === true);
+    expect(things.length).toBeGreaterThanOrEqual(6);
+    expect([...shownOnce("at rest").values()].every((h) => h === "one")).toBe(true);
+    const [picked, knocked, nudged, slid, moved, sold] = things;
+
+    // picked up: in the hand on this tick, and carried for four more
+    picked.heldBy = "right";
+    picked.where = "hand";
+    picked.asleep = false;
+    picked.p = [picked.p[0] + 0.05, picked.p[1] + 0.2, picked.p[2] + 0.1];
+    draw();
+    expect(shownOnce("picked up, the first draw").get(picked.id)).toBe("own");
+    for (let i = 0; i < 4; i++) {
+      picked.p = [picked.p[0], picked.p[1] + 0.01, picked.p[2]];
+      draw();
+      expect(shownOnce(`carried, draw ${i + 2}`).get(picked.id)).toBe("own");
+    }
+    // put down somewhere else: by itself on the draw it lands (it is not where it was), in the one shape on the next
+    picked.heldBy = null;
+    picked.where = "table";
+    picked.asleep = true;
+    picked.p = [picked.p[0] + 0.1, things[1].p[1], picked.p[2]];
+    draw();
+    expect(shownOnce("put down, the draw it lands").get(picked.id)).toBe("own");
+    draw();
+    expect(shownOnce("put down, the next draw").get(picked.id)).toBe("one");
+
+    // knocked: awake and moving on this tick
+    knocked.asleep = false;
+    knocked.p = [knocked.p[0] + 0.004, knocked.p[1], knocked.p[2]];
+    draw();
+    expect(shownOnce("knocked, the first draw").get(knocked.id)).toBe("own");
+    // woken with no move at all (the table says awake, the place is the same)
+    nudged.asleep = false;
+    draw();
+    expect(shownOnce("woken in place, the first draw").get(nudged.id)).toBe("own");
+    // sent on a path (Sal's hand takes it), the place still the same on this tick
+    slid.data.path = "slide";
+    draw();
+    expect(shownOnce("on a path, the first draw").get(slid.id)).toBe("own");
+    // moved with the table still saying asleep (a place written from outside)
+    moved.p = [moved.p[0], moved.p[1], moved.p[2] + 0.03];
+    draw();
+    expect(shownOnce("moved while asleep, the first draw").get(moved.id)).toBe("own");
+    draw();
+    expect(shownOnce("moved while asleep, the next draw").get(moved.id)).toBe("one");
+    // put away (sold, taken off): no model, and its corners are gone from the one shape on the same draw
+    const soldPart = model(drawer, sold.id).userData.stillPart as THREE.Mesh;
+    const soldTriangles = trianglesOf(soldPart);
+    const trianglesWas = shape.userData.triangles as number;
+    sold.where = "away";
+    draw();
+    shownOnce("put away, the first draw");
+    expect(model(drawer, sold.id)).toBeUndefined();
+    expect(shape.userData.triangles).toBe(trianglesWas - soldTriangles);
+    // the three still awake or on a path are by themselves for as long as they are; the rest are in the one shape
+    for (let i = 0; i < 3; i++) {
+      draw();
+      const how = shownOnce(`after, draw ${i + 1}`);
+      expect(how.get(knocked.id)).toBe("own");
+      expect(how.get(nudged.id)).toBe("own");
+      expect(how.get(slid.id)).toBe("own");
+      expect(how.get(picked.id)).toBe("one");
+      expect(how.get(moved.id)).toBe("one");
+    }
     drawer.dispose();
   });
 
