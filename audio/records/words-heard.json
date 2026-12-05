@@ -37602,6 +37602,332 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 6:51 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D3.m04.take1/D3.14a.wav"
+  },
+  "bd675b92432c103a5184f2e43d7a1f02b39d49e2c307745eed7f3b89f6018171:small.en": {
+   "text": "After the draw, it's two stacks of bet. That's when it hurts.",
+   "words": [
+    {
+     "w": "After",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.922
+    },
+    {
+     "w": "the",
+     "start": 0.36,
+     "end": 0.56,
+     "p": 0.995
+    },
+    {
+     "w": "draw,",
+     "start": 0.56,
+     "end": 0.92,
+     "p": 0.982
+    },
+    {
+     "w": "it's",
+     "start": 1.18,
+     "end": 1.44,
+     "p": 0.979
+    },
+    {
+     "w": "two",
+     "start": 1.44,
+     "end": 1.76,
+     "p": 0.862
+    },
+    {
+     "w": "stacks",
+     "start": 1.76,
+     "end": 2.24,
+     "p": 0.996
+    },
+    {
+     "w": "of",
+     "start": 2.24,
+     "end": 2.5,
+     "p": 0.937
+    },
+    {
+     "w": "bet.",
+     "start": 2.5,
+     "end": 2.8,
+     "p": 0.642
+    },
+    {
+     "w": "That's",
+     "start": 3.8,
+     "end": 4.22,
+     "p": 0.901
+    },
+    {
+     "w": "when",
+     "start": 4.22,
+     "end": 4.42,
+     "p": 0.995
+    },
+    {
+     "w": "it",
+     "start": 4.42,
+     "end": 4.6,
+     "p": 0.998
+    },
+    {
+     "w": "hurts.",
+     "start": 4.6,
+     "end": 4.88,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:52 AM MT",
+   "file": "audio/voice/source/E2.05.take1.wav"
+  },
+  "bd675b92432c103a5184f2e43d7a1f02b39d49e2c307745eed7f3b89f6018171:medium.en": {
+   "text": "After the draw, it's two stacks of bat. That's when it hurts.",
+   "words": [
+    {
+     "w": "After",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.958
+    },
+    {
+     "w": "the",
+     "start": 0.38,
+     "end": 0.6,
+     "p": 0.995
+    },
+    {
+     "w": "draw,",
+     "start": 0.6,
+     "end": 0.96,
+     "p": 0.99
+    },
+    {
+     "w": "it's",
+     "start": 1.24,
+     "end": 1.56,
+     "p": 0.979
+    },
+    {
+     "w": "two",
+     "start": 1.56,
+     "end": 1.78,
+     "p": 0.907
+    },
+    {
+     "w": "stacks",
+     "start": 1.78,
+     "end": 2.3,
+     "p": 0.996
+    },
+    {
+     "w": "of",
+     "start": 2.3,
+     "end": 2.64,
+     "p": 0.956
+    },
+    {
+     "w": "bat.",
+     "start": 2.64,
+     "end": 2.88,
+     "p": 0.292
+    },
+    {
+     "w": "That's",
+     "start": 3.7,
+     "end": 4.28,
+     "p": 0.842
+    },
+    {
+     "w": "when",
+     "start": 4.28,
+     "end": 4.44,
+     "p": 0.997
+    },
+    {
+     "w": "it",
+     "start": 4.44,
+     "end": 4.66,
+     "p": 0.998
+    },
+    {
+     "w": "hurts.",
+     "start": 4.66,
+     "end": 4.94,
+     "p": 0.99
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 6:52 AM MT",
+   "file": "audio/voice/source/E2.05.take1.wav"
+  },
+  "b7c58d6edd16cebf1be2b8a5306ffe967953ed58d0f25ab36ce2f24ff101df93:small.en": {
+   "text": "After the draw, it's two stacks of bet, that's when it hurts.",
+   "words": [
+    {
+     "w": "After",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.932
+    },
+    {
+     "w": "the",
+     "start": 0.34,
+     "end": 0.54,
+     "p": 0.994
+    },
+    {
+     "w": "draw,",
+     "start": 0.54,
+     "end": 0.9,
+     "p": 0.982
+    },
+    {
+     "w": "it's",
+     "start": 1.16,
+     "end": 1.42,
+     "p": 0.978
+    },
+    {
+     "w": "two",
+     "start": 1.42,
+     "end": 1.72,
+     "p": 0.867
+    },
+    {
+     "w": "stacks",
+     "start": 1.72,
+     "end": 2.2,
+     "p": 0.996
+    },
+    {
+     "w": "of",
+     "start": 2.2,
+     "end": 2.46,
+     "p": 0.934
+    },
+    {
+     "w": "bet,",
+     "start": 2.46,
+     "end": 2.76,
+     "p": 0.573
+    },
+    {
+     "w": "that's",
+     "start": 3.9,
+     "end": 4.2,
+     "p": 0.8
+    },
+    {
+     "w": "when",
+     "start": 4.2,
+     "end": 4.38,
+     "p": 0.997
+    },
+    {
+     "w": "it",
+     "start": 4.38,
+     "end": 4.58,
+     "p": 0.998
+    },
+    {
+     "w": "hurts.",
+     "start": 4.58,
+     "end": 4.86,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:52 AM MT",
+   "file": "out/work/sound/rest-cuts/E2.05.take1/E2.05.wav"
+  },
+  "b7c58d6edd16cebf1be2b8a5306ffe967953ed58d0f25ab36ce2f24ff101df93:medium.en": {
+   "text": "After the draw, it's two stacks of bet. Heh, that's when it hurts.",
+   "words": [
+    {
+     "w": "After",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.953
+    },
+    {
+     "w": "the",
+     "start": 0.36,
+     "end": 0.56,
+     "p": 0.995
+    },
+    {
+     "w": "draw,",
+     "start": 0.56,
+     "end": 0.94,
+     "p": 0.989
+    },
+    {
+     "w": "it's",
+     "start": 1.2,
+     "end": 1.54,
+     "p": 0.98
+    },
+    {
+     "w": "two",
+     "start": 1.54,
+     "end": 1.74,
+     "p": 0.908
+    },
+    {
+     "w": "stacks",
+     "start": 1.74,
+     "end": 2.26,
+     "p": 0.996
+    },
+    {
+     "w": "of",
+     "start": 2.26,
+     "end": 2.5,
+     "p": 0.957
+    },
+    {
+     "w": "bet.",
+     "start": 2.5,
+     "end": 2.86,
+     "p": 0.513
+    },
+    {
+     "w": "Heh,",
+     "start": 3.22,
+     "end": 3.6,
+     "p": 0.559
+    },
+    {
+     "w": "that's",
+     "start": 3.82,
+     "end": 4.28,
+     "p": 0.927
+    },
+    {
+     "w": "when",
+     "start": 4.28,
+     "end": 4.42,
+     "p": 0.997
+    },
+    {
+     "w": "it",
+     "start": 4.42,
+     "end": 4.62,
+     "p": 0.998
+    },
+    {
+     "w": "hurts.",
+     "start": 4.62,
+     "end": 4.88,
+     "p": 0.993
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 6:52 AM MT",
+   "file": "out/work/sound/rest-cuts/E2.05.take1/E2.05.wav"
   }
  },
  "rows": {
