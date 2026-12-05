@@ -19,19 +19,24 @@ const mtNow = () => `${new Date().toLocaleString("en-US", { timeZone: "America/B
 export const PLAYS = "pipeline/sound/rest/voice-plays-by-line.json";
 export const SHOP = "pipeline/sound/rest/shop-ids.json";
 
-/** Everything the plan is made from, read from disk. */
-export const restNow = () => {
+/**
+ * Everything the plan is made from, read from disk.
+ *   ledgerFile: another ledger than the repo's (a dry run's own, where no call is made).
+ *   unvoiced: ids read as having no voice though their files are there (a dry run plays a bought unit again).
+ */
+export const restNow = ({ ledgerFile = null, unvoiced = [] } = {}) => {
   const config = read("config/showcase.json");
   const lines = read("script/lines.json");
   const moments = read("script/moments.json").moments;
   const table = read(PLAYS);
   const list = read(SHOP);
   const manifest = read("public/audio/manifest.json");
-  const ledger = readLedger(path.join(root, "audio/LEDGER.csv"));
+  const ledger = readLedger(ledgerFile ?? path.join(root, "audio/LEDGER.csv"));
+  const not = new Set(unvoiced);
   // A row has its voice when the manifest holds its id and every piece is on disk in both sets (the joiner's rule).
   const voiced = new Set(lines.filter((l) => {
     const item = manifest.items?.[l.id];
-    return Boolean(item) && (item.pieces ?? []).length > 0 && item.pieces.every((p) => Object.values(manifest.sets).every((s) => fs.existsSync(path.join(root, "public/audio", s.dir, `${p.file}.${s.ext}`))));
+    return !not.has(l.id) && Boolean(item) && (item.pieces ?? []).length > 0 && item.pieces.every((p) => Object.values(manifest.sets).every((s) => fs.existsSync(path.join(root, "public/audio", s.dir, `${p.file}.${s.ext}`))));
   }).map((l) => l.id));
   const shop = new Set([...list.linesOfPartsGAndH, ...list.cues, ...list.linesOutsideGAndH]);
   const price = measuredPrice(ledger, "voice") ?? config.elevenlabs.statedPrices.voiceCreditsPerCharacter;

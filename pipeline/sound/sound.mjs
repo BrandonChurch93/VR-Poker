@@ -1239,7 +1239,9 @@ const cmdScene = () => {
   let piece;
   if (restAsk) {
     if (restAsk === true || key || flag("line") || flag("note") || flag("recut") || flag("remake")) fail("--rest <unit> stands alone: the unit's key, and one of --plan, --measure, --second \"<the check missed>\" or --retry \"<what failed>\". Nothing was bought.", 7);
-    restUnits_ = restNow().units;
+    // Beside --dry only (no call is made there): the dry folder's own ledger, and the ids a test reads as having no
+    // voice, so that a unit already bought is played again from its kept answer.
+    restUnits_ = restNow(dry ? { ledgerFile: P.ledger, unvoiced: typeof flag("dry-unvoiced") === "string" ? flag("dry-unvoiced").split(",").filter(Boolean) : [] } : {}).units;
     restUnit = restUnits_.find((u) => u.key === restAsk);
     if (!restUnit) fail(`No unit "${restAsk}" among the lines without a voice as they stand now (pipeline/sound/restplan.mjs). Nothing was bought.`, 7);
     key = restUnit.key;
@@ -1481,7 +1483,8 @@ const cmdScene = () => {
     if (dry) {
       fs.copyFileSync(dryFile, answerFile);
       dryLeft -= planned;
-      res = { status: 200, headers: { "character-cost": String(planned) }, curlExit: 0, curlError: "" };
+      // `--dry-charge <n>`: the charge a made-up answer names, where a test plays a charge that is not the plan's.
+      res = { status: 200, headers: { "character-cost": String(typeof flag("dry-charge") === "string" ? Number(flag("dry-charge")) : planned) }, curlExit: 0, curlError: "" };
     } else res = post(`/v1/text-to-dialogue/with-timestamps?output_format=${format}`, body, answerFile);
     const headerCost = res.headers["character-cost"] !== undefined ? Number(res.headers["character-cost"]) : null;
     let answer = null;
