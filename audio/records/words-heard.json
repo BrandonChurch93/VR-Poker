@@ -19662,6 +19662,94 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:02 AM MT",
    "file": "out/work/sound/rest-cuts/A5.31.take1/A5.31.wav"
+  },
+  "9cd4a0e9ba46c57e0c7987019bec671b39ec3ad95bbb067acf5fde21dedfa046:small.en": {
+   "text": "You're due, pal. You're so due.",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.929
+    },
+    {
+     "w": "due,",
+     "start": 0.32,
+     "end": 0.56,
+     "p": 0.853
+    },
+    {
+     "w": "pal.",
+     "start": 0.9,
+     "end": 0.9,
+     "p": 0.773
+    },
+    {
+     "w": "You're",
+     "start": 1.46,
+     "end": 1.62,
+     "p": 0.995
+    },
+    {
+     "w": "so",
+     "start": 1.62,
+     "end": 2,
+     "p": 0.924
+    },
+    {
+     "w": "due.",
+     "start": 2,
+     "end": 2.44,
+     "p": 0.986
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:03 AM MT",
+   "file": "audio/voice/source/B3.09.take1.wav"
+  },
+  "6f1a866d61b2aa8d1c01c82498eeb8c4b245209e612714bb58a0866c3752da04:small.en": {
+   "text": "You're due, pal. You're so due.",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.927
+    },
+    {
+     "w": "due,",
+     "start": 0.32,
+     "end": 0.54,
+     "p": 0.837
+    },
+    {
+     "w": "pal.",
+     "start": 0.88,
+     "end": 0.88,
+     "p": 0.813
+    },
+    {
+     "w": "You're",
+     "start": 1.4,
+     "end": 1.6,
+     "p": 0.995
+    },
+    {
+     "w": "so",
+     "start": 1.6,
+     "end": 1.98,
+     "p": 0.933
+    },
+    {
+     "w": "due.",
+     "start": 1.98,
+     "end": 2.42,
+     "p": 0.988
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:03 AM MT",
+   "file": "out/work/sound/rest-cuts/B3.09.take1/B3.09.wav"
   }
  },
  "rows": {
@@ -26499,6 +26587,54 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:02 AM MT"
+  },
+  "B3.09": {
+   "id": "B3.09",
+   "piece": "rest9",
+   "take": "B3.09.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "You're due, pal. You're so due.",
+   "cut": {
+    "file": "audio/voice/source/B3.09.take1.wav",
+    "start": 0.02,
+    "end": 2.75
+   },
+   "sha256": "6f1a866d61b2aa8d",
+   "first": {
+    "model": "small.en",
+    "heard": "You're due, pal. You're so due.",
+    "pass": true,
+    "want": [
+     "youre",
+     "due",
+     "pal",
+     "youre",
+     "so",
+     "due"
+    ],
+    "got": [
+     "youre",
+     "due",
+     "pal",
+     "youre",
+     "so",
+     "due"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:03 AM MT"
   }
  }
 }

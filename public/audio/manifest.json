@@ -7555,6 +7555,64 @@
     ]
    }
   },
+  "B3.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B3.09",
+     "seconds": 2.73,
+     "loop": null,
+     "lufs": -21.1,
+     "peakDb": -6,
+     "index": 0,
+     "id": "B3.09",
+     "take": 1,
+     "source": "audio/voice/cuts/B3.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.61
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "You're",
+      "start": 0.06,
+      "end": 0.261
+     },
+     {
+      "w": "due,",
+      "start": 0.341,
+      "end": 0.562
+     },
+     {
+      "w": "pal.",
+      "start": 0.662,
+      "end": 0.923
+     },
+     {
+      "w": "You're",
+      "start": 1.365,
+      "end": 1.566
+     },
+     {
+      "w": "so",
+      "start": 1.787,
+      "end": 1.987
+     },
+     {
+      "w": "due.",
+      "start": 2.168,
+      "end": 2.509
+     }
+    ]
+   }
+  },
   "B6.01": {
    "kind": "line",
    "pieces": [
@@ -40780,6 +40838,113 @@
       },
       "lufs": -19,
       "timing": "public/audio/mp3/voice/B1.13.json"
+     }
+    }
+   },
+   {
+    "id": "B3.09",
+    "piece": "B3.09",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/B3.09.wav",
+    "gainDb": 0,
+    "seconds": 2.73,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.61
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "You're",
+       "by": 0.074,
+       "timing": 0.134,
+       "tool": 0.06
+      },
+      "end": {
+       "w": "You're",
+       "by": 0.174,
+       "timing": 1.74,
+       "tool": 1.566
+      }
+     },
+     "words": [
+      {
+       "w": "You're",
+       "start": 0.06,
+       "end": 0.261
+      },
+      {
+       "w": "due,",
+       "start": 0.341,
+       "end": 0.562
+      },
+      {
+       "w": "pal.",
+       "start": 0.662,
+       "end": 0.923
+      },
+      {
+       "w": "You're",
+       "start": 1.365,
+       "end": 1.566
+      },
+      {
+       "w": "so",
+       "start": 1.787,
+       "end": 1.987
+      },
+      {
+       "w": "due.",
+       "start": 2.168,
+       "end": 2.509
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B3.09.ogg",
+      "bytes": 23281,
+      "sha256": "395956d8d0c653ca",
+      "seconds": 2.73,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 131040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.730 s on disk against 2.730 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.0 dB against -5.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -21.1,
+      "timing": "public/audio/opus/voice/B3.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B3.09.mp3",
+      "bytes": 22292,
+      "sha256": "4b6bac96582131f4",
+      "seconds": 2.73,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 131040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.730 s on disk against 2.730 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -5.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.7,
+      "timing": "public/audio/mp3/voice/B3.09.json"
      }
     }
    },
