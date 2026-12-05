@@ -513,8 +513,17 @@ for nm, spec in FA["shapes"].items():
                 w = np.exp(-(dist / (op["w"] / 1000)) ** 2)
                 d[soft_i] -= N0[soft_i] * (w * op["depth"] / 1000)[:, None]
                 continue
-            c = front_point(sx * op["c"][0] / 1000, op["c"][1] / 1000)
-            w = near_w(c, op["r"] / 1000)
+            if "pts" in op:                                 # round a line instead of round a point
+                pts = [front_point(sx * p[0] / 1000, p[1] / 1000) for p in op["pts"]]
+                dist = np.full(len(soft_i), 9.0)
+                for a, b in zip(pts[:-1], pts[1:]):
+                    ab = b - a
+                    t = np.clip(((V0[soft_i] - a) @ ab) / (ab @ ab), 0, 1)
+                    dist = np.minimum(dist, np.linalg.norm(V0[soft_i] - (a + t[:, None] * ab), axis=1))
+                w = 1.0 - smooth(0.0, op["r"] / 1000, dist)
+            else:
+                c = front_point(sx * op["c"][0] / 1000, op["c"][1] / 1000)
+                w = near_w(c, op["r"] / 1000)
             if kind == "amplify":
                 d[soft_i] *= (1.0 + op["by"] * w)[:, None]
             elif kind == "push":
