@@ -425,7 +425,7 @@ def with_modifier(H, parts, kind, protect_mask=None, **kw):
         pm_sel = protect_mask[sel]
         for idx_local in np.where(pm_sel > 0.01)[0]:
             vg.add([int(idx_local)], float(pm_sel[idx_local]), "REPLACE")
-        kw = dict(kw, vertex_group="protect", invert_vertex_group=True, vertex_group_factor=3.5)
+        kw = dict(kw, vertex_group="protect", invert_vertex_group=True, vertex_group_factor=3.0)
     mod = ob.modifiers.new("m", kind)
     for k, v in kw.items():
         setattr(mod, k, v)
@@ -538,29 +538,68 @@ def reduce_gums_for_film_budget(H, keep_names, gums_target=2000):
 def reduce(H, budget, keep_names):
     """fewer points: each part is decimated on its own, then every shape is carried
     over by where each new point sits on the old surface."""
+    # B601 (2): Keep 3D brows verbatim (0 decimation) so rough-tier brows have 0 holes,
+    # 0 loose slivers, and 0.00 mm outline error against the film tier.
+    H_orig_part = H["part"]
+    br = H.get("brows_vrange")
+    if br is not None and br[1] > br[0]:
+        part_work = H_orig_part.copy()
+        part_work[br[0]:br[1]] = "_brows_keep"
+        H = dict(H, part=part_work)
     counts = {p: int((H["part"] == p).sum()) for p in sorted(set(H["part"]))}
     want = {p: min(counts[p], LOOK["roughParts"].get(p, counts[p])) for p in counts if p != "skin"}
-    want["skin"] = budget - sum(want.values())
+    want["skin"] = max(500, budget - sum(want.values()))
     Vn, Pn, Un, partn, coln = [], [], [], [], []
     Sn = {k: [] for k in keep_names}
     off = 0
     groups = [[p for p in SOFT if p in counts]] + [[p] for p in counts if p not in SOFT]   # skin and socket are one piece
     for grp in groups:
         have, aim = sum(counts[p] for p in grp), sum(want[p] for p in grp)
+        if grp == ["_brows_keep"]:
+            # Copy 3D brows verbatim without DECIMATE
+            sel = np.where(H["part"] == "_brows_keep")[0]
+            remap = -np.ones(len(H["part"]), dtype=np.int64)
+            remap[sel] = np.arange(len(sel))
+            V = H["verts"][sel].copy()
+            polys, uvs = [], []
+            for pi, q in enumerate(H["polys"]):
+                if remap[q[0]] >= 0:
+                    polys.append(tuple(int(remap[i]) for i in q))
+                    if H["uvs"] is not None:
+                        uvs.append(H["uvs"][pi])
+            for k in keep_names:
+                dd = H["shapes"][k][sel].copy()
+                dd[np.linalg.norm(dd, axis=1) < LOOK["deltaFloorM"]] = 0.0
+                Sn[k].append(dd)
+            coln.append(H["colour"][sel].copy())
+            Vn.append(V)
+            Pn += [tuple(int(i) + off for i in q) for q in polys]
+            Un += uvs if H["uvs"] else []
+            partn += ["skin"] * len(V)
+            off += len(V)
+            continue
         pmask = None
         if "skin" in grp:
             V_all = H["verts"]
             pmask = np.zeros(len(V_all), dtype=np.float64)
-            # B583 (5): Protect eyelid closure seams (smooth lid-seam edge in rough-tier blink)
-            # and lip/nostril roll while keeping a 0.32 floor on cheeks/nose so no coarse cheek creases form.
-            pmask[:] = 0.32
+            # B601 (2): Smooth-ramp protection on eyelid closure seams, nostrils/nose wings, mid-cheeks, and lips
+            # (eliminating binary-step temple creases, collapsed nostril triangles, and giant flat cheek triangles).
+            pmask[:] = 0.30
             for side in ("L", "R"):
                 if "eyes" in H and side in H["eyes"]:
                     ec = H["eyes"][side]["c"]
-                    d_eye = ((V_all[:, 0] - ec[0]) / 0.022) ** 2 + ((V_all[:, 2] - ec[2]) / 0.014) ** 2
-                    pmask = np.maximum(pmask, 1.00 * ((d_eye < 1.25) & (V_all[:, 1] < ec[1] + 0.010)))
-            in_lip = (np.abs(V_all[:, 0]) < 0.042) & (V_all[:, 2] > -0.096) & (V_all[:, 2] < -0.044) & (V_all[:, 1] < 0.010)
-            pmask = np.maximum(pmask, 0.92 * in_lip.astype(np.float64))
+                    d_eye = ((V_all[:, 0] - ec[0]) / 0.023) ** 2 + ((V_all[:, 2] - ec[2]) / 0.015) ** 2
+                    w_eye = np.clip((1.75 - d_eye) / 0.70, 0.0, 1.0) * np.clip((ec[1] + 0.020 - V_all[:, 1]) / 0.020, 0.0, 1.0)
+                    pmask = np.maximum(pmask, 1.00 * w_eye)
+            # Smooth ramp across nose wings, nostrils, adjacent cheeks, and lips
+            ax_a = np.abs(V_all[:, 0])
+            w_mid = (
+                np.clip((0.068 - ax_a) / 0.024, 0.0, 1.0)
+                * np.clip((V_all[:, 2] - (-0.104)) / 0.016, 0.0, 1.0)
+                * np.clip((-0.012 - V_all[:, 2]) / 0.018, 0.0, 1.0)
+                * np.clip((0.030 - V_all[:, 1]) / 0.025, 0.0, 1.0)
+            )
+            pmask = np.maximum(pmask, 0.92 * w_mid)
         ev, done, order, sel = with_modifier(H, grp, "DECIMATE", protect_mask=pmask, ratio=min(1.0, aim / have))
         V, polys, uvs, mi = ev(full=True)
         done()
@@ -1065,6 +1104,7 @@ def make(levels):
             b_p0 = len(H["polys"])
             add_points(H, bv, bp, "skin", bdeltas)
             H["colour"] = np.vstack([H["colour"], np.ones((len(bv), 3), dtype=np.float64)])
+            H["brows_vrange"] = (brows_v0, brows_v0 + len(bv))
             b_p1 = len(H["polys"])
         if TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
             # M190 Point 5: topologically stitched manifold neck extruded directly from ICT's open
