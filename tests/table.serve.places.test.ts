@@ -1,0 +1,108 @@
+// The lists of places a bought thing may land on (ruling B371, 4): src/scenes/table/serve-places.json, made
+// ahead of time by src/scenes/table/serve-list.ts with the search, read while the game plays by
+// `servePlacesOf` and `firstClear`. Held here:
+//   the file is what its maker makes now (one test an order of the menu);
+//   on T's table the first place of every list is the place the whole search finds;
+//   every place of every list, measured here without the maker: inside the reach line, within Sal's reach,
+//   its room on the felt with nothing loose on it as the file says and LANDING.clearLeastM or more, and not
+//   under a resting hand (promise 2 of tests/table.serve.promises.test.ts, for every place there is).
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld } from "../src/core/world";
+import {
+  BOUGHT, LANDING, SAL_REACH, comeDownOf, gapBetween, insideReach, landingFor, orderChoice, orderKind, roomAt, serveCarry, servePalm, servePlacesOf, serveSide, serveStart, setPictureT, shapeAt, type Flat,
+} from "../src/scenes/table";
+import { makeServePlaces, serveFileText } from "../src/scenes/table/serve-list";
+import file from "../src/scenes/table/serve-places.json";
+
+const ITEMS = Object.keys(BOUGHT);
+const listed = file.places as Record<string, number[][]>;
+const pictureT = () => {
+  const world = emptyWorld(config, config.seed);
+  setPictureT(world.things);
+  return world.things.list;
+};
+const handBoxes = (): Flat[][] => {
+  const h = LANDING.handBox;
+  return [1, -1].map((s) => [[s * h.x0, h.z0], [s * h.x1, h.z0], [s * h.x1, h.z1], [s * h.x0, h.z1]] as Flat[]);
+};
+
+describe("the file of places (src/scenes/table/serve-places.json)", () => {
+  it("has a list for every order of the menu and for nothing else, none longer than config.table.serve.placesTriedMost", () => {
+    expect(Object.keys(listed)).toEqual(ITEMS);
+    for (const item of ITEMS) {
+      expect(listed[item].length, item).toBeLessThanOrEqual(config.table.serve.placesTriedMost);
+      expect(servePlacesOf(item).length, item).toBe(listed[item].length);
+      for (const row of listed[item]) expect(row.length, item).toBe(4);
+    }
+    // Only what goes by the floor has no place: the boombox (ruling B380, 6).
+    expect(ITEMS.filter((item) => listed[item].length === 0)).toEqual(["boombox"]);
+  });
+
+  it.each(ITEMS)("%s: the list in the file is the list its maker makes now", { timeout: 60_000 }, (item) => {
+    expect(listed[item]).toEqual(makeServePlaces(item));
+  });
+
+  it("the file is written as the maker writes it", () => {
+    // The rows are compared above; here the text around them, so that `--check` and this test say the same.
+    const text = serveFileText({ about: file.about, places: listed as never });
+    expect(JSON.parse(text)).toEqual(file);
+  });
+});
+
+describe("the places of the lists, measured one by one", () => {
+  const onT = pictureT();
+
+  it.each(ITEMS)("%s: on T's table the first place is the place the whole search finds", (item) => {
+    const kind = orderKind(item)!;
+    const whole = landingFor(onT, kind, serveCarry(kind));
+    const places = servePlacesOf(item);
+    if (whole.on !== "felt") {
+      expect(places.length).toBe(0);
+      expect(orderChoice(onT, item)!.landing.on).toBe("floor");
+      return;
+    }
+    expect([places[0].at[0], places[0].at[1]]).toEqual([Number(whole.at[0].toFixed(4)), Number(whole.at[1].toFixed(4))]);
+    expect(places[0].yaw).toBeCloseTo(whole.yaw, 9);
+    const choice = orderChoice(onT, item)!;
+    expect(choice.tried).toBe(1);
+    expect(choice.landing.at).toEqual(places[0].at);
+    // The room the choice reads on T's table is the search's own, or the file's number for the bare felt
+    // where that is the less: at most a hundredth of a millimetre under the search's.
+    expect(choice.landing.room).toBeLessThanOrEqual(whole.room + 1e-12);
+    expect(choice.landing.room).toBeGreaterThan(whole.room - 1e-5 - 1e-12);
+    expect(choice.landing.arc).toBeCloseTo(whole.arc, 6);
+  });
+
+  it.each(ITEMS)("%s: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand", (item) => {
+    const kind = orderKind(item)!;
+    const places = servePlacesOf(item);
+    const seen = new Set<string>();
+    places.forEach((place, n) => {
+      const name = `${item}, place ${n + 1} at ${place.at}`;
+      // No place is twice in a list.
+      const key = `${place.at[0]} ${place.at[1]} ${place.yaw}`;
+      expect(seen.has(key), name).toBe(false);
+      seen.add(key);
+      const side = serveSide(place.at[0]);
+      const from = serveStart(kind, side);
+      const down = comeDownOf(from, place.at);
+      const rest = shapeAt(kind, place.at[0], place.at[1], place.yaw);
+      for (const p of rest) expect(insideReach(p), name).toBe(true);
+      // Sal's hand on that side: his palm on it as it comes down, his fingertips on it at rest (ruling B380, 2).
+      const palm = servePalm(kind, side, down, place.yaw);
+      expect(palm.far, `${name}: palm`).toBeLessThanOrEqual(SAL_REACH.palmM);
+      expect(palm.middle, `${name}: middle`).toBeLessThanOrEqual(SAL_REACH.fingertipM);
+      // Its room with nothing loose on the felt: the file's number (rounded down to a hundredth of a millimetre).
+      const room = roomAt([], kind, place.at, place.yaw, from);
+      expect(room, name).toBeGreaterThanOrEqual(LANDING.clearLeastM);
+      expect(place.room, name).toBeLessThanOrEqual(room + 1e-12);
+      expect(place.room, name).toBeGreaterThan(room - 1e-5 - 1e-12);
+      // Not under a hand at rest, at its place or where it comes down.
+      for (const hand of handBoxes()) {
+        expect(gapBetween(rest, hand), name).toBeGreaterThanOrEqual(LANDING.clearLeastM - 1e-9);
+        expect(gapBetween(shapeAt(kind, down[0], down[1], place.yaw), hand), name).toBeGreaterThanOrEqual(LANDING.clearLeastM - 1e-9);
+      }
+    });
+  });
+});

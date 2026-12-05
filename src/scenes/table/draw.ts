@@ -82,6 +82,7 @@ const cloneGroupZeroAlloc = (src: THREE.Group): THREE.Group => {
     out.quaternion.copy(node.quaternion);
     out.scale.copy(node.scale);
     out.castShadow = node.castShadow;
+    if (node.customDepthMaterial) out.customDepthMaterial = node.customDepthMaterial;
     out.receiveShadow = node.receiveShadow;
     out.renderOrder = node.renderOrder;
     out.frustumCulled = node.frustumCulled;
@@ -171,7 +172,9 @@ const FLAG: Record<string, (stage: Stage, o: THREE.Object3D) => void> = {
   "table.thing.matchbook": (s, o) => s.standIn("table.thing.matchbook", o),
   "table.thing.bottle-opener": (s, o) => s.standIn("table.thing.bottle-opener", o),
   "table.thing.bottle-caps": (s, o) => s.standIn("table.thing.bottle-caps", o),
-  "table.words.ranking-card": (s, o) => s.standIn("table.words.ranking-card", o),
+  // The ranking card is built (the words' part; the lead's B441 and B464, 3): its box is lit paper on every
+  // path and carries no flag.
+  "table.words.ranking-card": () => {},
   "shop.house-card": (s, o) => s.standIn("shop.house-card", o),
   "shop.item.darts": (s, o) => s.standIn("shop.item.darts", o),
   // The bought things that are not a second copy of a thing of the table (the lead's ruling, Dec 4, 2026,
@@ -263,6 +266,35 @@ const PROP_GLB_NAME: Readonly<Record<string, string>> = {
 };
 
 const CLEAR_GLASS_KINDS = new Set(["glass", "whiskey_bottle", "ashtray"]);
+
+/**
+ * TUNING (the lead's B442, 4, Dec 4, 2026): how much of the lamp's light a clear thing stops on its way to the
+ * felt, on the film tier. A glass, the bottle and the ashtray's glass throw a thin shadow, not a solid one: this
+ * share of the points of the lamp's shadow picture is written, in a fixed pattern of 4 by 4 points, and the
+ * lamp's own softening spreads it. One number for a kind; no number is a look judged yet. The rough tier draws
+ * none of it: each would be one more draw in the lamp's shadow pass, and the table's share there is spent.
+ */
+export const THIN_SHADOW_COVER: Readonly<Record<string, number>> = { glass: 0.375, whiskey_bottle: 0.5, ashtray: 0.375 };
+
+/** The share for a kind on a tier: none on the rough tier, none for a kind that is not clear glass. */
+export const thinShadowCover = (kindName: string, tier: Stage["tier"]): number | undefined => (tier === "film" ? THIN_SHADOW_COVER[kindName] : undefined);
+
+/** The depth material of a thin shadow: three.js's own, less the points the pattern leaves out. */
+export const thinShadowMaterial = (cover: number): THREE.MeshDepthMaterial => {
+  const m = new THREE.MeshDepthMaterial();
+  m.name = `thin shadow ${cover}`;
+  m.userData.cover = cover;
+  m.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace("void main() {", "float thinBayer2( vec2 a ) { a = floor( a ); return fract( a.x / 2.0 + a.y * a.y * 0.75 ); }\nvoid main() {")
+      .replace(
+        "#include <clipping_planes_fragment>",
+        `#include <clipping_planes_fragment>\n\tif ( thinBayer2( 0.5 * gl_FragCoord.xy ) * 0.25 + thinBayer2( gl_FragCoord.xy ) >= ${cover.toFixed(4)} ) discard;`,
+      );
+  };
+  m.customProgramCacheKey = () => `table.thin-shadow.${cover.toFixed(4)}`;
+  return m;
+};
 
 interface LoadedGlbProp {
   geometry?: THREE.BufferGeometry;
@@ -392,6 +424,13 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
               ? configured.some((m) => m.transparent)
               : configured.transparent;
             c.castShadow = !isTransparent;
+            // The ashtray's glass throws a thin shadow on the film tier (B442, 4); what lies in it casts as before.
+            const cover = isTransparent ? thinShadowCover(kindName, tier) : undefined;
+            if (cover !== undefined) {
+              c.castShadow = true;
+              c.customDepthMaterial = thinShadowMaterial(cover);
+              trackKeptMat(c.customDepthMaterial);
+            }
             c.receiveShadow = true;
             if (isTransparent) c.renderOrder = 2;
           }
@@ -598,9 +637,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const loaded = glb?.props.get(kindName);
       if (loaded?.material) {
         m = loaded.material;
-      } else if (glb) {
+      } else if (glb || kindName === "ranking_card") {
         // Lit matte material (zero emissive) for table-owned cards/props without a GLB mesh (e.g. house_card, ranking_card)
-        // so they darken naturally under ?lamp=0 alongside felt, bills, and whiskey.
+        // so they darken naturally under ?lamp=0 alongside felt, bills, and whiskey. The ranking card's box is this
+        // lit paper with or without the table's files: it is a built part and draws no plain shape anywhere.
         m = new THREE.MeshStandardMaterial({
           color: KINDS[kindName].colour,
           roughness: 0.88,
@@ -678,7 +718,11 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           m.mesh.receiveShadow = true;
         } else if (CLEAR_GLASS_KINDS.has(kindName)) {
           m.mesh.renderOrder = 2;
-          m.mesh.castShadow = false;
+          // A glass and the bottle throw a thin shadow on the felt on the film tier (B442, 4): one more draw each
+          // in the lamp's shadow pass there. On the rough tier they cast none.
+          const cover = thinShadowCover(kindName, stage.tier);
+          m.mesh.castShadow = cover !== undefined;
+          if (cover !== undefined) m.mesh.customDepthMaterial = trackMaterial(thinShadowMaterial(cover));
           m.mesh.receiveShadow = true;
         } else {
           m.mesh.castShadow = true;
@@ -789,7 +833,6 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     face.castShadow = false;
     face.receiveShadow = true;
     face.userData.readAt = { widthM: rankingTex.widthM, heightM: rankingTex.heightM, shrink: rankingShrink };
-    stage.standIn("table.words.ranking-card", face);
     return face;
   };
 

@@ -45,7 +45,8 @@ describe("the table drawn as stand-ins", () => {
         expect(mesh.visible).toBe(true);
         expect(mesh.position.toArray()).toEqual(t.p);
         expect(mesh.quaternion.toArray()).toEqual(t.q);
-        expect(mesh.userData[STAND_IN_MARK]).toBe(KINDS[t.kind].part);
+        // The ranking card is a built part (the lead's B441 and B464, 3): it carries no stand-in flag.
+        expect(mesh.userData[STAND_IN_MARK]).toBe(t.kind === "ranking_card" ? undefined : KINDS[t.kind].part);
         continue;
       }
       // One of the many of its kind, drawn together (src/core/instances.ts): it has one row of that shape,
@@ -69,12 +70,17 @@ describe("the table drawn as stand-ins", () => {
     expect(alone + together).toBe(world.things.list.length);
     // No shape draws more rows than there are things of its kind.
     for (const m of meshes) if ((m as THREE.InstancedMesh).isInstancedMesh && m.name !== "every liquid") expect((m as THREE.InstancedMesh).count, m.name).toBe(world.things.list.filter((t) => `every ${t.kind}` === m.name).length);
-    // Every drawn shape but T's reach guide is flagged; all stand-ins are unlit except the ranking card face (lit by room, zero self-light per B351 A3 / B356).
+    // Every drawn shape but T's reach guide and the ranking card is flagged, and every flagged shape is plain and
+    // unlit. The ranking card is built (B441; B464, 3): its box and its face carry no flag and are lit paper with
+    // zero self-light (B351 A3 / B356), so no plain shape is drawn for it anywhere.
+    let builtShapes = 0;
     for (const m of meshes) {
       const guide = m.parent?.name.startsWith("reach line") ?? false;
-      expect(typeof m.userData[STAND_IN_MARK] === "string" || guide, m.name).toBe(true);
+      const ranking = m.name === "ranking_card" || m.name === "ranking_card face";
+      expect(typeof m.userData[STAND_IN_MARK] === "string", m.name).toBe(!guide && !ranking);
       for (const material of [m.material].flat()) {
-        if (m.name === "ranking_card face") {
+        if (ranking) {
+          builtShapes++;
           expect((material as THREE.MeshStandardMaterial).isMeshStandardMaterial).toBe(true);
           expect((material as THREE.MeshStandardMaterial).emissiveIntensity).toBe(0);
         } else {
@@ -82,6 +88,7 @@ describe("the table drawn as stand-ins", () => {
         }
       }
     }
+    expect(builtShapes).toBe(2);
     for (const id of ["table.table", "table.felt", "table.rail", "table.the-line", "table.chairs", "table.side-table", "table.side-crate", "table.thing.liquid", "table.thing.cards"]) expect(standInsSeen()).toContain(id);
   });
 
@@ -163,7 +170,8 @@ describe("the table drawn as stand-ins", () => {
     const face = meshesOf(root).find((m) => m.name === "ranking_card face")!;
     expect(face).toBeTruthy();
     expect(face.parent!.name).toBe("ranking_card");
-    expect(face.userData[STAND_IN_MARK]).toBe("table.words.ranking-card");
+    expect(face.userData[STAND_IN_MARK]).toBeUndefined();
+    expect(face.parent!.userData[STAND_IN_MARK]).toBeUndefined();
     const material = face.material as THREE.MeshStandardMaterial;
     expect(material.isMeshStandardMaterial).toBe(true);
     expect(material.emissiveIntensity).toBe(0);

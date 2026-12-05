@@ -1,0 +1,47 @@
+{
+  "made": "Dec 4, 2026, 5:39 PM MT",
+  "commit": "852228e6a3bb4c42d21c4115b4c42beb4f7b58cc",
+  "changes": 0,
+  "what": "table proof",
+  "file": "crop_cards_film.jpg",
+  "sha256": "776302d74db863796a6230b044339540b86ad755c6de6a395570244bb467c30f",
+  "left": "the build, 3x",
+  "right": "approved picture V1, 3x (a /tmp copy; sha256 417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26)",
+  "zoom": 3,
+  "resample": "bicubic",
+  "tier": "film",
+  "view": "room.v1",
+  "boxes": [
+    {
+      "what": "the player's cards",
+      "buildBoxAt2720": [
+        1020,
+        1340,
+        640,
+        190
+      ],
+      "approvedBoxAt2720": [
+        860,
+        1340,
+        640,
+        190
+      ]
+    },
+    {
+      "what": "the deck",
+      "buildBoxAt2720": [
+        935,
+        948,
+        320,
+        190
+      ],
+      "approvedBoxAt2720": [
+        820,
+        1160,
+        320,
+        190
+      ]
+    }
+  ],
+  "stillCommit": "852228e6"
+}

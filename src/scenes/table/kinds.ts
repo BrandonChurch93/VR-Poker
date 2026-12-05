@@ -48,7 +48,7 @@ export const KINDS: Record<string, Kind> = {
   lighter: k("table.thing.lighter", "box", [0.0684, 0.0694, 0.013], 0.06, "lighter", 0xe2b53e, { bounce: 0.2 }),
   die: k("table.thing.dice", "box", [0.016, 0.016, 0.016], 0.005, "dice", 0xf7f4ea, { drag: 0.35, bounce: 0.45 }),
   keys: k("table.thing.car-keys", "disc", [0.09, 0.008, 0.09], 0.06, "car keys", 0xc9c6c0, { drag: 0.55, bounce: 0.15 }),
-  ranking_card: k("table.words.ranking-card", "box", [0.12, 0.0008, 0.1259], 0.005, "ranking card", 0xb6aa92, { flat: true, drag: 0.5, bounce: 0, air: 1.2 }),
+  ranking_card: k("table.words.ranking-card", "box", [0.105, 0.0008, 0.1454], 0.005, "ranking card", 0xb6aa92, { flat: true, drag: 0.5, bounce: 0, air: 1.2 }),
   house_card: k("shop.house-card", "box", [0.19, 0.001, 0.125], 0.03, "house card", 0xe8dfc4, { flat: true, drag: 0.5, bounce: 0, air: 0.8 }),
   cigar_box: k("table.thing.cigars", "box", [0.218, 0.05, 0.142], 0.4, "fist", 0x8a5a36, { bounce: 0.05 }),
   cigar: k("table.thing.cigars", "box", [0.018, 0.018, 0.13], 0.012, "cigar", 0x7a4a24, { bounce: 0.1 }),
