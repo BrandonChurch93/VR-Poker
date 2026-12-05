@@ -12846,6 +12846,69 @@
     ]
    }
   },
+  "B7.16": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B7.16",
+     "seconds": 2.28,
+     "loop": null,
+     "lufs": -17.4,
+     "peakDb": -2.9,
+     "index": 0,
+     "id": "B7.16",
+     "take": 1,
+     "source": "audio/voice/cuts/B7.16.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.16
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.101,
+      "end": 0.121
+     },
+     {
+      "w": "saw",
+      "start": 0.242,
+      "end": 0.424
+     },
+     {
+      "w": "what",
+      "start": 0.504,
+      "end": 0.625
+     },
+     {
+      "w": "I",
+      "start": 0.686,
+      "end": 0.706
+     },
+     {
+      "w": "saw.",
+      "start": 0.827,
+      "end": 1.09
+     },
+     {
+      "w": "I'm",
+      "start": 1.755,
+      "end": 1.816
+     },
+     {
+      "w": "out.",
+      "start": 1.977,
+      "end": 2.078
+     }
+    ]
+   }
+  },
   "B7.17": {
    "kind": "line",
    "pieces": [
@@ -72033,6 +72096,118 @@
       },
       "lufs": -18.5,
       "timing": "public/audio/mp3/voice/B7.11.json"
+     }
+    }
+   },
+   {
+    "id": "B7.16",
+    "piece": "B7.16",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/B7.16.wav",
+    "gainDb": 0,
+    "seconds": 2.28,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.16
+     },
+     "firstWordAfterSound": 0.071,
+     "movedBy": {
+      "start": {
+       "w": "I",
+       "by": 0.091,
+       "timing": 0.01,
+       "tool": 0.101
+      },
+      "end": {
+       "w": "I",
+       "by": 0.104,
+       "timing": 0.81,
+       "tool": 0.706
+      }
+     },
+     "words": [
+      {
+       "w": "I",
+       "start": 0.101,
+       "end": 0.121
+      },
+      {
+       "w": "saw",
+       "start": 0.242,
+       "end": 0.424
+      },
+      {
+       "w": "what",
+       "start": 0.504,
+       "end": 0.625
+      },
+      {
+       "w": "I",
+       "start": 0.686,
+       "end": 0.706
+      },
+      {
+       "w": "saw.",
+       "start": 0.827,
+       "end": 1.09
+      },
+      {
+       "w": "I'm",
+       "start": 1.755,
+       "end": 1.816
+      },
+      {
+       "w": "out.",
+       "start": 1.977,
+       "end": 2.078
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B7.16.ogg",
+      "bytes": 20095,
+      "sha256": "0226cb22fcfb171b",
+      "seconds": 2.28,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 109440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.280 s on disk against 2.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.4,
+      "timing": "public/audio/opus/voice/B7.16.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B7.16.mp3",
+      "bytes": 18644,
+      "sha256": "dd885264893800b6",
+      "seconds": 2.28,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 109440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.280 s on disk against 2.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.2 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.7,
+      "timing": "public/audio/mp3/voice/B7.16.json"
      }
     }
    },

@@ -1,0 +1,365 @@
+{
+ "id": "B7.16",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "B7.16",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B7.16.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, no apology] I saw what I saw. I'm out.",
+ "scene": {
+  "file": "audio/voice/source/B7.16.take1.wav",
+  "start": 0.07,
+  "end": 2.35
+ },
+ "seconds": 2.28,
+ "words": {
+  "start": 0.01,
+  "end": 2.41
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "I",
+   "start": 0.101,
+   "end": 0.121
+  },
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.242
+  },
+  {
+   "c": "s",
+   "start": 0.242,
+   "end": 0.363
+  },
+  {
+   "c": "a",
+   "start": 0.363,
+   "end": 0.404
+  },
+  {
+   "c": "w",
+   "start": 0.404,
+   "end": 0.424
+  },
+  {
+   "c": " ",
+   "start": 0.424,
+   "end": 0.504
+  },
+  {
+   "c": "w",
+   "start": 0.504,
+   "end": 0.525
+  },
+  {
+   "c": "h",
+   "start": 0.525,
+   "end": 0.565
+  },
+  {
+   "c": "a",
+   "start": 0.565,
+   "end": 0.585
+  },
+  {
+   "c": "t",
+   "start": 0.585,
+   "end": 0.625
+  },
+  {
+   "c": " ",
+   "start": 0.625,
+   "end": 0.686
+  },
+  {
+   "c": "I",
+   "start": 0.686,
+   "end": 0.706
+  },
+  {
+   "c": " ",
+   "start": 0.706,
+   "end": 0.827
+  },
+  {
+   "c": "s",
+   "start": 0.827,
+   "end": 1.029
+  },
+  {
+   "c": "a",
+   "start": 1.029,
+   "end": 1.069
+  },
+  {
+   "c": "w",
+   "start": 1.069,
+   "end": 1.09
+  },
+  {
+   "c": ".",
+   "start": 1.09,
+   "end": 1.09
+  },
+  {
+   "c": " ",
+   "start": 1.09,
+   "end": 1.755
+  },
+  {
+   "c": "I",
+   "start": 1.755,
+   "end": 1.776
+  },
+  {
+   "c": "'",
+   "start": 1.776,
+   "end": 1.796
+  },
+  {
+   "c": "m",
+   "start": 1.796,
+   "end": 1.816
+  },
+  {
+   "c": " ",
+   "start": 1.816,
+   "end": 1.977
+  },
+  {
+   "c": "o",
+   "start": 1.977,
+   "end": 1.998
+  },
+  {
+   "c": "u",
+   "start": 1.998,
+   "end": 2.058
+  },
+  {
+   "c": "t",
+   "start": 2.058,
+   "end": 2.078
+  },
+  {
+   "c": ".",
+   "start": 2.078,
+   "end": 2.078
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.101,
+   "end": 0.121
+  },
+  {
+   "w": "saw",
+   "start": 0.242,
+   "end": 0.424
+  },
+  {
+   "w": "what",
+   "start": 0.504,
+   "end": 0.625
+  },
+  {
+   "w": "I",
+   "start": 0.686,
+   "end": 0.706
+  },
+  {
+   "w": "saw.",
+   "start": 0.827,
+   "end": 1.09
+  },
+  {
+   "w": "I'm",
+   "start": 1.755,
+   "end": 1.816
+  },
+  {
+   "w": "out.",
+   "start": 1.977,
+   "end": 2.078
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "991cd03aa2256c3c",
+  "sound": {
+   "from": 0.03,
+   "to": 2.16
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "I",
+    "by": 0.091,
+    "timing": 0.01,
+    "tool": 0.101
+   },
+   "end": {
+    "w": "I",
+    "by": 0.104,
+    "timing": 0.81,
+    "tool": 0.706
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.003,
+   "end": 0.01
+  },
+  {
+   "c": "I",
+   "start": 0.01,
+   "end": 0.17
+  },
+  {
+   "c": " ",
+   "start": 0.17,
+   "end": 0.25
+  },
+  {
+   "c": "s",
+   "start": 0.25,
+   "end": 0.33
+  },
+  {
+   "c": "a",
+   "start": 0.33,
+   "end": 0.37
+  },
+  {
+   "c": "w",
+   "start": 0.37,
+   "end": 0.41
+  },
+  {
+   "c": " ",
+   "start": 0.41,
+   "end": 0.49
+  },
+  {
+   "c": "w",
+   "start": 0.49,
+   "end": 0.51
+  },
+  {
+   "c": "h",
+   "start": 0.51,
+   "end": 0.53
+  },
+  {
+   "c": "a",
+   "start": 0.53,
+   "end": 0.55
+  },
+  {
+   "c": "t",
+   "start": 0.55,
+   "end": 0.57
+  },
+  {
+   "c": " ",
+   "start": 0.57,
+   "end": 0.65
+  },
+  {
+   "c": "I",
+   "start": 0.65,
+   "end": 0.81
+  },
+  {
+   "c": " ",
+   "start": 0.81,
+   "end": 0.85
+  },
+  {
+   "c": "s",
+   "start": 0.85,
+   "end": 0.89
+  },
+  {
+   "c": "a",
+   "start": 0.89,
+   "end": 1.01
+  },
+  {
+   "c": "w",
+   "start": 1.01,
+   "end": 1.13
+  },
+  {
+   "c": ".",
+   "start": 1.13,
+   "end": 1.41
+  },
+  {
+   "c": " ",
+   "start": 1.41,
+   "end": 1.69
+  },
+  {
+   "c": "I",
+   "start": 1.69,
+   "end": 1.77
+  },
+  {
+   "c": "'",
+   "start": 1.77,
+   "end": 1.81
+  },
+  {
+   "c": "m",
+   "start": 1.81,
+   "end": 1.85
+  },
+  {
+   "c": " ",
+   "start": 1.85,
+   "end": 1.97
+  },
+  {
+   "c": "o",
+   "start": 1.97,
+   "end": 2.01
+  },
+  {
+   "c": "u",
+   "start": 2.01,
+   "end": 2.05
+  },
+  {
+   "c": "t",
+   "start": 2.05,
+   "end": 2.09
+  },
+  {
+   "c": ".",
+   "start": 2.09,
+   "end": 2.41
+  }
+ ]
+}
