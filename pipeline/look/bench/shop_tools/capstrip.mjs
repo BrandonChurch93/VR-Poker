@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // VRPOKER_AGENT=<name> node pipeline/look/bench/shop_tools/capstrip.mjs --out <folder outside the repo> [--tier rough]
-//     [--things a,b,c,...] [--ninth <thing>] [--gap 330] [--look 240] [--away 400] [--back 300] [--yaw 170] [--pitch -35] [--jpeg]
+//     [--things a,b,c,...] [--ninth <thing>] [--gap 330] [--look 240] [--away 400] [--back 300] [--yaw 170] [--pitch -35] [--jpeg] [--card]
 // THE CAP ON BOUGHT THINGS, AS PICTURES FROM THE SEAT (the lead's B813; src/shop/cap.ts).
 // One take: the things of --things are bought one after another until eight stand in the room, the head looking at
 // the table as it does with no hands on (the take's own still head). Then --ninth is bought; it waits under the
@@ -15,6 +15,10 @@
 //   <name>_2p, <name>_3p  the same two frames by the free camera at the seat's eye place, aimed at the place the
 //             thing stood on (what the player does not see on those frames)
 //   <name>_1p, <name>_4p  frames 1 and 4 by that same camera
+//   <name>_1c, <name>_4c  with --card (the lead's B877, 3): frames 1 and 4 by the free camera at the seat's eye
+//             place, aimed at the middle of the house card, at 3x (the field of view of 70 degrees narrowed three
+//             times): the card while the ninth order waits, and the card after it is served. The take's own rows
+//             of the shop on those ticks (the orders not yet served, the card's dollars, what is bought) are written
 //   <name>.json  the ticks, the order named, the head's turn on each frame and how far the thing was from straight
 //             ahead, the things standing before and after
 // A drawn frame is 2 ticks. Nothing is said of how a picture looks.
@@ -89,7 +93,8 @@ try {
       last = now;
     }
     const most = Math.max(...take.slices.things.map(([, part]) => standing(part.list).length));
-    return { sha256: t.sha256, ticksPerFrame: info.tickHz / info.captureFps, went, before, most, end: last, rowsOfThings: take.slices.things.length };
+    const shopRows = (take.slices.shop ?? []).map(([at, part]) => ({ tick: at, orders: part?.orders ?? null, cardDollars: part?.card?.dollars ?? null, bought: (part?.bought ?? []).map((b) => `${b.uid}:${b.item ?? b.itemId ?? ""}`), serve: part?.serve ? { uid: part.serve.uid ?? null, phase: part.serve.phase ?? null } : null }));
+    return { sha256: t.sha256, ticksPerFrame: info.tickHz / info.captureFps, went, before, most, end: last, rowsOfThings: take.slices.things.length, shopRows };
   }, { preset, seed: cfg.seed, script, ticks: lastTick + 4 });
   if (!made.went) { console.error(`capstrip.mjs: no bought thing went in ${lastTick} ticks (most standing ${made.most})`); process.exit(1); }
   const per = made.ticksPerFrame;
@@ -129,7 +134,36 @@ try {
     await save(String(n), frames[n], null);
     await save(`${n}p`, frames[n], at);
   }
+  let card = null;
+  if (a.has("card")) {
+    await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: frames[1] });
+    const cardAt = await page.evaluate((cardName) => {
+      let scene = window.vrPokerWorld.lights.group;
+      while (scene.parent) scene = scene.parent;
+      const shop = scene.getObjectByName("shop.scene");
+      const c = shop ? shop.getObjectByName(cardName) : null;
+      if (!c) return null;
+      c.updateWorldMatrix(true, false);
+      c.geometry.computeBoundingBox();
+      const b = c.geometry.boundingBox;
+      const e = c.matrixWorld.elements;
+      const cx = (b.min.x + b.max.x) / 2, cy = (b.min.y + b.max.y) / 2, cz = (b.min.z + b.max.z) / 2;
+      let seen = true;
+      for (let o = c; o; o = o.parent) if (!o.visible) seen = false;
+      return { at: [e[0] * cx + e[4] * cy + e[8] * cz + e[12], e[1] * cx + e[5] * cy + e[9] * cz + e[13], e[2] * cx + e[6] * cy + e[10] * cz + e[14]], size: [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z], seen };
+    }, "shop.house-card.lit");
+    if (!cardAt) { console.error("capstrip.mjs: no shop.house-card.lit under shop.scene on frame 1"); process.exit(1); }
+    const fov3 = (2 * Math.atan(Math.tan((70 * Math.PI) / 360) / 3) * 180) / Math.PI;
+    // the take's last row of the shop at or before a tick
+    const shopOn = (tick) => { let row = null; for (const r of made.shopRows) if (r.tick <= tick) row = r; return row; };
+    card = { middle: cardAt.at, size: cardAt.size, seenOnFrame1: cardAt.seen, times: 3, fovDegrees: fov3, pictures: [] };
+    for (const n of [1, 4]) {
+      await save(`${n}c`, frames[n], { place: EYE, aim: cardAt.at, fov: fov3 });
+      card.pictures.push({ file: `${NAME}_${n}c.${ext}`, frame: frames[n], tick: frames[n] * per, shop: shopOn(frames[n] * per) });
+    }
+  }
   const out = {
+    card,
     commit: fullCommit(), what: "the cap on bought things, from the seat", tier, preset, seed: cfg.seed, takeSha256: made.sha256,
     bought: [...things, NINTH], ninthBoughtAtTick: buyNinth, headTurnsAtTick: turnAt, headTurnsBackAtTick: backAt, headYawDegrees: YAW, headPitchDegrees: PITCH, lastTick,
     firstTickAThingIsAway: goneTick, went: made.went.things, standingBefore: made.before, standingAfter: made.went.after, standingAtTheEnd: made.end, mostStandingOnAnyTick: made.most, ticksPerFrame: per, pictures,
@@ -139,6 +173,7 @@ try {
   writeRecord(json, { commit: out.commit, what: out.what, tier, preset, takeSha256: made.sha256 });
   console.log(`ninth bought at tick ${buyNinth}; head turns at ${turnAt}, back at ${backAt}; first tick a thing is away ${goneTick}: ${made.went.things.map((t) => `${t.item} (${t.thing})`).join(", ")}; standing before ${made.before.length}, after ${made.went.after.length}, at the end ${made.end.length}; most on any tick ${made.most}`);
   for (const p of pictures) console.log(`${p.file}: frame ${p.frame}, tick ${p.tick}, head ${p.headYawDegrees} degrees, the place ${p.thingFromStraightAheadDegrees} degrees from straight ahead, ${p.view}`);
+  if (card) for (const p of card.pictures) console.log(`${p.file}: tick ${p.tick}, the take's shop row ${JSON.stringify(p.shop)}`);
   console.log(`commit ${out.commit}`);
 } catch (e) {
   console.error(String(e && e.stack ? e.stack : e).split("\n").slice(0, 6).join("\n"));
