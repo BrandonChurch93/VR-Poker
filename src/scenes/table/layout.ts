@@ -350,9 +350,9 @@ export const PLACES: Place[] = [
     parts: [{ kind: "house_card", at: [0.055, 0.29], yaw: 0 }],
   },
   {
-    key: null, id: "ranking_card", name: "The ranking card", colour: null, at: [0.21, 0.19], on: "felt", seat: "You", madeBy: "table", inT: false,
-    read: "not in T. Placed on the player's side clear of glasses, house card, and every item in T's key, inside reach and feltRadius: 0.12 by 0.1127 m",
-    parts: [{ kind: "ranking_card", at: [0.21, 0.19], yaw: 0 }],
+    key: null, id: "ranking_card", name: "The ranking card", colour: null, at: [0, 0.17], on: "felt", seat: "You", madeBy: "table", inT: false,
+    read: "not in T. Box and place found by search (the lead's B457, Dec 4, 2026): the largest box of the two shapes tried (0.12 by 0.1259 m and 0.065 by 0.09 m, each in steps of 5 mm of width down to 0.065 m) that has a place on the player's side 3 mm clear of every thing of T, off the pot's disc, with none of it hidden by the rail from the seat, and with every serve's landing as it was. 0.105 by 0.1454 m, turned a quarter so its long side lies across him: between the pot's disc and the house card, right of the ashtray, left of the dice. One size at rest and in the hand",
+    parts: [{ kind: "ranking_card", at: [0, 0.17], yaw: deg(90) }],
   },
 ];
 

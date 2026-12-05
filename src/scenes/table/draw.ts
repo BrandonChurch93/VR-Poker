@@ -172,7 +172,9 @@ const FLAG: Record<string, (stage: Stage, o: THREE.Object3D) => void> = {
   "table.thing.matchbook": (s, o) => s.standIn("table.thing.matchbook", o),
   "table.thing.bottle-opener": (s, o) => s.standIn("table.thing.bottle-opener", o),
   "table.thing.bottle-caps": (s, o) => s.standIn("table.thing.bottle-caps", o),
-  "table.words.ranking-card": (s, o) => s.standIn("table.words.ranking-card", o),
+  // The ranking card is built (the words' part; the lead's B441 and B464, 3): its box is lit paper on every
+  // path and carries no flag.
+  "table.words.ranking-card": () => {},
   "shop.house-card": (s, o) => s.standIn("shop.house-card", o),
   "shop.item.darts": (s, o) => s.standIn("shop.item.darts", o),
   // The bought things that are not a second copy of a thing of the table (the lead's ruling, Dec 4, 2026,
@@ -635,9 +637,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const loaded = glb?.props.get(kindName);
       if (loaded?.material) {
         m = loaded.material;
-      } else if (glb) {
+      } else if (glb || kindName === "ranking_card") {
         // Lit matte material (zero emissive) for table-owned cards/props without a GLB mesh (e.g. house_card, ranking_card)
-        // so they darken naturally under ?lamp=0 alongside felt, bills, and whiskey.
+        // so they darken naturally under ?lamp=0 alongside felt, bills, and whiskey. The ranking card's box is this
+        // lit paper with or without the table's files: it is a built part and draws no plain shape anywhere.
         m = new THREE.MeshStandardMaterial({
           color: KINDS[kindName].colour,
           roughness: 0.88,
@@ -830,7 +833,6 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     face.castShadow = false;
     face.receiveShadow = true;
     face.userData.readAt = { widthM: rankingTex.widthM, heightM: rankingTex.heightM, shrink: rankingShrink };
-    stage.standIn("table.words.ranking-card", face);
     return face;
   };
 
