@@ -1,0 +1,88 @@
+{
+ "id": "A10.23",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A10.23",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A10.23.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[disgusted, short] Bah.",
+ "scene": {
+  "file": "audio/voice/source/A10.23.take1.remake.wav",
+  "start": 0.08,
+  "end": 0.87
+ },
+ "seconds": 0.79,
+ "words": {
+  "start": 0.08,
+  "end": 0.96
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.162,
+   "end": 0.162
+  },
+  {
+   "c": "B",
+   "start": 0.162,
+   "end": 0.344
+  },
+  {
+   "c": "a",
+   "start": 0.344,
+   "end": 0.425
+  },
+  {
+   "c": "h",
+   "start": 0.425,
+   "end": 0.446
+  },
+  {
+   "c": ".",
+   "start": 0.446,
+   "end": 0.446
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Bah.",
+   "start": 0.162,
+   "end": 0.446
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "b1d49927d176ce93",
+  "sound": {
+   "from": 0.03,
+   "to": 0.67
+  },
+  "firstWordAfterSound": 0.132,
+  "movedBy": {
+   "start": {
+    "w": "Bah.",
+    "by": 0.082,
+    "timing": 0.08,
+    "tool": 0.162
+   },
+   "end": {
+    "w": "Bah.",
+    "by": 0.114,
+    "timing": 0.56,
+    "tool": 0.446
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

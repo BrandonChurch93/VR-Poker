@@ -57767,6 +57767,62 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 12:32 PM MT",
    "file": "out/work/sound/rest-cuts/A10.23.take1/A10.23.wav"
+  },
+  "01be393b8f64df37064091814460561d1e3ad0a7887b45fdfeb792849b8d6758:small.en": {
+   "text": "BWAH!",
+   "words": [
+    {
+     "w": "BWAH!",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.55
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:32 PM MT",
+   "file": "audio/voice/source/A10.23.take1.remake.wav"
+  },
+  "01be393b8f64df37064091814460561d1e3ad0a7887b45fdfeb792849b8d6758:medium.en": {
+   "text": "Bleh!",
+   "words": [
+    {
+     "w": "Bleh!",
+     "start": 0,
+     "end": 0.68,
+     "p": 0.458
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:32 PM MT",
+   "file": "audio/voice/source/A10.23.take1.remake.wav"
+  },
+  "b1d49927d176ce936828aa9f92ed602e35837fa45278dbd2ec06c1eaa1fd9938:small.en": {
+   "text": "BWAH!",
+   "words": [
+    {
+     "w": "BWAH!",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.446
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:32 PM MT",
+   "file": "out/work/sound/rest-cuts/A10.23.take1.remake/A10.23.wav"
+  },
+  "b1d49927d176ce936828aa9f92ed602e35837fa45278dbd2ec06c1eaa1fd9938:medium.en": {
+   "text": "Bleh!",
+   "words": [
+    {
+     "w": "Bleh!",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.496
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:33 PM MT",
+   "file": "out/work/sound/rest-cuts/A10.23.take1.remake/A10.23.wav"
   }
  },
  "rows": {
@@ -80936,6 +80992,67 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:31 PM MT"
+  },
+  "A10.23": {
+   "id": "A10.23",
+   "piece": "rest9",
+   "take": "A10.23.take1.remake",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Bah.",
+   "cut": {
+    "file": "audio/voice/source/A10.23.take1.remake.wav",
+    "start": 0.08,
+    "end": 0.87
+   },
+   "sha256": "b1d49927d176ce93",
+   "first": {
+    "model": "small.en",
+    "heard": "BWAH!",
+    "pass": false,
+    "want": [
+     "bah"
+    ],
+    "got": [
+     "bwah"
+    ],
+    "missing": [
+     "bah"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "bwah"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Bleh!",
+    "pass": false,
+    "want": [
+     "bah"
+    ],
+    "got": [
+     "bleh"
+    ],
+    "missing": [
+     "bah"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "bleh"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 12:33 PM MT"
   }
  }
 }

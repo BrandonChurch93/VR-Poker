@@ -9605,6 +9605,39 @@
     ]
    }
   },
+  "A10.23": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A10.23",
+     "seconds": 0.79,
+     "loop": null,
+     "lufs": -21.2,
+     "peakDb": -2.2,
+     "index": 0,
+     "id": "A10.23",
+     "take": 1,
+     "source": "audio/voice/cuts/A10.23.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.67
+    },
+    "firstWordAfterSound": 0.132,
+    "words": [
+     {
+      "w": "Bah.",
+      "start": 0.162,
+      "end": 0.446
+     }
+    ]
+   }
+  },
   "A10.27": {
    "kind": "line",
    "pieces": [
@@ -28953,6 +28986,16 @@
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Now is good.\"; small.en heard \"That was good.\"; medium.en heard \"That was good.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
     "the first word starts late after the file's first sound (Decision B48): \"Now\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A10.23",
+   "id": "A10.23",
+   "piece": "A10.23",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Bah.\"; small.en heard \"BWAH!\"; medium.en heard \"Bleh!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+    "the first word starts late after the file's first sound (Decision B48): \"Bah.\" starts at 0.162 s, the file sounds from 0.03 s, 0.132 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -63361,6 +63404,92 @@
     "listenFirst": [
      "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Now is good.\"; small.en heard \"That was good.\"; medium.en heard \"That was good.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
      "the first word starts late after the file's first sound (Decision B48): \"Now\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A10.23",
+    "piece": "A10.23",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A10.23.wav",
+    "gainDb": 0,
+    "seconds": 0.79,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.67
+     },
+     "firstWordAfterSound": 0.132,
+     "movedBy": {
+      "start": {
+       "w": "Bah.",
+       "by": 0.082,
+       "timing": 0.08,
+       "tool": 0.162
+      },
+      "end": {
+       "w": "Bah.",
+       "by": 0.114,
+       "timing": 0.56,
+       "tool": 0.446
+      }
+     },
+     "words": [
+      {
+       "w": "Bah.",
+       "start": 0.162,
+       "end": 0.446
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A10.23.ogg",
+      "bytes": 6689,
+      "sha256": "1d43736b6862a8eb",
+      "seconds": 0.79,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 37920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.790 s on disk against 0.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -21.2,
+      "timing": "public/audio/opus/voice/A10.23.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A10.23.mp3",
+      "bytes": 6740,
+      "sha256": "1c22e01cbd157527",
+      "seconds": 0.79,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 37920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.790 s on disk against 0.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -21.6,
+      "timing": "public/audio/mp3/voice/A10.23.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Bah.\"; small.en heard \"BWAH!\"; medium.en heard \"Bleh!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+     "the first word starts late after the file's first sound (Decision B48): \"Bah.\" starts at 0.162 s, the file sounds from 0.03 s, 0.132 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
