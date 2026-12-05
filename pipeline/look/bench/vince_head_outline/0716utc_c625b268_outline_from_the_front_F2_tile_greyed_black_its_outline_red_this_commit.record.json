@@ -1,0 +1,214 @@
+{
+ "renderedFrom": {
+  "commit": "c625b2689c269b4fbdf1fe046577181bfee76b6f",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 32 samples, film tier"
+ },
+ "filmBytes": 9131720,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image, so the wet iris mirrors the small lamp only; a setting of the proof's light, nothing in the eye",
+ "outlineRuleOnThisPicture": {
+  "points": 1340,
+  "shareWithin2Percent": 1.0,
+  "meanMm": 1.35,
+  "p95Mm": 3.47,
+  "tolMm": 7.52,
+  "sectors": [
+   {
+    "fromDeg": 0,
+    "points": 125,
+    "meanSignedMm": 0.9,
+    "p95Mm": 3.1,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 30,
+    "points": 137,
+    "meanSignedMm": 1.0,
+    "p95Mm": 3.1,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 60,
+    "points": 148,
+    "meanSignedMm": 0.5,
+    "p95Mm": 3.1,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 90,
+    "points": 149,
+    "meanSignedMm": -2.3,
+    "p95Mm": 4.9,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 120,
+    "points": 139,
+    "meanSignedMm": -0.1,
+    "p95Mm": 3.1,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 150,
+    "points": 122,
+    "meanSignedMm": 0.3,
+    "p95Mm": 1.8,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 180,
+    "points": 112,
+    "meanSignedMm": -1.1,
+    "p95Mm": 2.4,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 210,
+    "points": 127,
+    "meanSignedMm": -0.3,
+    "p95Mm": 4.3,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 240,
+    "points": 22,
+    "meanSignedMm": -1.6,
+    "p95Mm": 5.2,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 270,
+    "points": 23,
+    "meanSignedMm": -2.4,
+    "p95Mm": 6.4,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 300,
+    "points": 127,
+    "meanSignedMm": -0.1,
+    "p95Mm": 3.1,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 330,
+    "points": 109,
+    "meanSignedMm": -0.1,
+    "p95Mm": 1.9,
+    "share": 1.0
+   }
+  ],
+  "rowsTileRightLeftRenderRightLeftMm": {
+   "100": [
+    41.0,
+    30.0,
+    32.4,
+    31.8
+   ],
+   "130": [
+    72.2,
+    66.1,
+    73.4,
+    73.4
+   ],
+   "160": [
+    96.7,
+    94.3,
+    93.6,
+    89.4
+   ],
+   "190": [
+    107.7,
+    105.9,
+    108.9,
+    107.7
+   ],
+   "220": [
+    115.7,
+    114.5,
+    116.9,
+    114.5
+   ],
+   "250": [
+    121.8,
+    118.1,
+    121.2,
+    120.0
+   ],
+   "280": [
+    122.4,
+    121.2,
+    123.6,
+    123.0
+   ],
+   "310": [
+    124.9,
+    123.0,
+    124.2,
+    123.6
+   ],
+   "340": [
+    124.2,
+    121.8,
+    123.6,
+    123.6
+   ],
+   "370": [
+    126.7,
+    129.1,
+    128.5,
+    127.3
+   ],
+   "400": [
+    135.9,
+    134.0,
+    134.0,
+    132.8
+   ],
+   "430": [
+    135.3,
+    133.4,
+    133.4,
+    132.8
+   ],
+   "460": [
+    133.4,
+    131.6,
+    132.2,
+    131.6
+   ],
+   "490": [
+    126.7,
+    124.2,
+    126.7,
+    125.5
+   ],
+   "520": [
+    114.5,
+    112.6,
+    114.5,
+    113.2
+   ],
+   "550": [
+    93.0,
+    92.4,
+    94.3,
+    93.6
+   ],
+   "580": [
+    89.4,
+    88.1,
+    88.7,
+    87.5
+   ],
+   "610": [
+    80.2,
+    79.6,
+    79.6,
+    78.3
+   ]
+  }
+ },
+ "what": "outline_picture.py: the sheet's outline points (black) and the proof picture's silhouette edge (red) over a greyed copy of F2's tile",
+ "picture": "0716utc_c625b268_outline_from_the_front_F2_tile_greyed_black_its_outline_red_this_commit.png"
+}

@@ -1,0 +1,117 @@
+{
+ "picture": "0606utc_13fbdd72_head_of_7aed5d20_scowl_front_above_side_render_left_marked_copy_right_x3.png",
+ "what": "top row the front, bottom row the side (camera on his left); left the render untouched, right a COPY of it with the counted points ringed",
+ "rings": {
+  "red": "deeper than 0.2 mm",
+  "yellow": "0.2 mm or less",
+  "blue": "counted by the one-ray rule of the rendered commit only; today's three-ray rule does not count it"
+ },
+ "renderedFrom": {
+  "commit": "7aed5d20436e8b4b83a324666ca92e4bc0a1d9c4",
+  "changes": 0,
+  "how": "a separate checkout of that commit; its own finish_head.py and export_head.py (render), 32 samples, its own proof light (rule 41bbe44c, lamp 5a4af028)"
+ },
+ "countedAndMarkedBy": {
+  "commit": "13fbdd7275bf3efd4b533bfd4c6a934c66fbf306",
+  "changes": 0,
+  "tools": [
+   "pipeline/heads/vince/through_points.py",
+   "pipeline/heads/vince/through_picture.py"
+  ]
+ },
+ "tier": "film",
+ "face": "scowl",
+ "weights": {
+  "browDownLeft": 1.0,
+  "browDownRight": 1.0,
+  "mouthFrownLeft": 1.0,
+  "mouthFrownRight": 1.0,
+  "mouthShrugLower": 0.8,
+  "mouthShrugUpper": 0.3,
+  "mouthPressLeft": 0.3,
+  "mouthPressRight": 0.3,
+  "eyeSquintLeft": 0.1,
+  "eyeSquintRight": 0.1,
+  "noseSneerLeft": 0.6,
+  "noseSneerRight": 0.6,
+  "eyeWideLeft": 0.35,
+  "eyeWideRight": 0.35
+ },
+ "metresPerPixel": 0.0002,
+ "timesThePackScale": {
+  "front": 3.06,
+  "side": 2.44
+ },
+ "views": {
+  "scowl_front": {
+   "view": "front",
+   "centreM": [
+    0.0,
+    -0.045,
+    -0.122
+   ],
+   "heightM": 0.108,
+   "direction": [
+    0,
+    -1,
+    0
+   ],
+   "size": [
+    780,
+    540
+   ],
+   "samples": 32
+  },
+  "scowl_side": {
+   "view": "side",
+   "centreM": [
+    0.0,
+    -0.035,
+    -0.122
+   ],
+   "heightM": 0.108,
+   "direction": [
+    1,
+    0,
+    0
+   ],
+   "size": [
+    780,
+    540
+   ],
+   "samples": 32
+  }
+ },
+ "light": "the accepted proof light for front pairs (rule 41bbe44c, lamp 5a4af028); the side view uses the same setting, not a P2 setting, since it stands beside no P2 picture",
+ "countedByTheRenderedCommitsOwnRule": {
+  "points": 62,
+  "deeperThan0.2mm": 48,
+  "deepestMm": 1.94,
+  "medianMm": 1.07,
+  "byPart": {
+   "teeth_lower": 62
+  },
+  "nearestWallIsTheMouthLining": 62,
+  "skinStraightInFrontMm": {
+   "least": 29.0,
+   "most": 50.9,
+   "noSkinInFront": 0
+  }
+ },
+ "ofThoseCountedByTodaysThreeRayRule": {
+  "points": 62,
+  "deeperThan0.2mm": 48,
+  "deepestMm": 1.94,
+  "medianMm": 1.07,
+  "byPart": {
+   "teeth_lower": 62
+  },
+  "nearestWallIsTheMouthLining": 62,
+  "skinStraightInFrontMm": {
+   "least": 29.0,
+   "most": 50.9,
+   "noSkinInFront": 0
+  }
+ },
+ "sha256": "43863ed9f97ae3c0aa2d654b69132b971d75e0671f8f5c2b4f3a35ca7551a1dc"
+}

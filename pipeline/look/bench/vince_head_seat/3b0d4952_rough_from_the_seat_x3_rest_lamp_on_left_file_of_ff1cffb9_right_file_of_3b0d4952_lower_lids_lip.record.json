@@ -1,0 +1,66 @@
+{
+ "renderedFrom": {
+  "commit": "8800f7beb1ee13058f25c2d618054ef1c0c84c6d",
+  "changes": 0,
+  "how": "left half: public/assets/men/vince-head.rough.glb of ff1cffb926980cc31bfd33a6dfa727ca7362d7ee; right half: the same file of this commit (8800f7be, whose head files are those of 3b0d49528fa462b356f4154ffe98d8bfb78305b3); each byte for byte, laid into; a sparse worktree of origin/agent/whole-game e6807c57feffa051b40fb7546dc18f705ad44f8d (never pushed), drawn by the game's own page; one added line in src/capture/api.ts hands the scene to the builder's measuring script (holes.mjs, kept outside the branch), which sets the camera, the face and the head's and neck's bones and reads the frame; preset hand.before-draw, frame 33, lamp 1"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2424284,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half"
+ },
+ "face": {
+  "shapes": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  }
+ },
+ "measured": {
+  "pixelsThatDifferByMoreThan12Of765": 1149,
+  "theirBox": [
+   508,
+   300,
+   662,
+   359
+  ],
+  "meanLinearBrightnessInThem": {
+   "before": 0.389,
+   "after": 0.195
+  },
+  "p95": {
+   "before": 0.681,
+   "after": 0.41
+  },
+  "most": {
+   "before": 0.723,
+   "after": 0.637
+  },
+  "cheekBelowBox480_420_600_520": {
+   "before": 0.058,
+   "after": 0.058
+  }
+ },
+ "picture": "3b0d4952_rough_from_the_seat_x3_rest_lamp_on_left_file_of_ff1cffb9_right_file_of_3b0d4952_lower_lids_lip.png",
+ "sha256": "744957c4e2037943a2e578722e48fbabf230a76e4376e4a5b79ae2e797a9aae6"
+}

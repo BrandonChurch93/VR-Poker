@@ -1,0 +1,137 @@
+{
+ "renderedFrom": {
+  "commit": "92acba5093b30f477661cf4bb926ce6e3b0377ae",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 32 samples"
+ },
+ "filmBytes": 9155428,
+ "roughBytes": 2409244,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image, so the wet iris mirrors the small lamp only; a setting of the proof's light, nothing in the eye",
+ "light": "the built panels: the side setting of the proof lamp (vince.json proofs.lampSide, the lamp at 0.55 of its watts; B415), for pairs against P2 only",
+ "tier": "film",
+ "outlineRuleOnThisPicture": {
+  "points": 2005,
+  "shareWithin2Percent": 0.991,
+  "meanMm": 2.47,
+  "p95Mm": 6.33,
+  "tolMm": 7.52,
+  "sectors": [
+   {
+    "fromDeg": 0,
+    "points": 158,
+    "meanSignedMm": 1.4,
+    "p95Mm": 2.5,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 30,
+    "points": 137,
+    "meanSignedMm": 3.6,
+    "p95Mm": 4.9,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 60,
+    "points": 160,
+    "meanSignedMm": 5.3,
+    "p95Mm": 6.0,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 90,
+    "points": 185,
+    "meanSignedMm": 5.9,
+    "p95Mm": 6.8,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 120,
+    "points": 191,
+    "meanSignedMm": 2.4,
+    "p95Mm": 6.6,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 150,
+    "points": 151,
+    "meanSignedMm": 0.9,
+    "p95Mm": 2.8,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 180,
+    "points": 209,
+    "meanSignedMm": 0.5,
+    "p95Mm": 1.5,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 210,
+    "points": 281,
+    "meanSignedMm": 1.3,
+    "p95Mm": 6.2,
+    "share": 0.982
+   },
+   {
+    "fromDeg": 240,
+    "points": 176,
+    "meanSignedMm": -1.7,
+    "p95Mm": 8.2,
+    "share": 0.926
+   },
+   {
+    "fromDeg": 270,
+    "points": 42,
+    "meanSignedMm": -0.9,
+    "p95Mm": 6.9,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 300,
+    "points": 166,
+    "meanSignedMm": -0.6,
+    "p95Mm": 2.4,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 330,
+    "points": 149,
+    "meanSignedMm": -1.0,
+    "p95Mm": 1.5,
+    "share": 1.0
+   }
+  ]
+ },
+ "frame": {
+  "view": "side",
+  "centreM": [
+   0.0,
+   0.056333,
+   -0.004
+  ],
+  "heightM": 0.436211,
+  "direction": [
+   1,
+   0,
+   0
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 439.78379270582354,
+  "samples": 32,
+  "lampWattsShare": 0.55
+ },
+ "picture": "1010utc_92acba50_rest_from_the_side_P2_left_this_commit_right.png"
+}

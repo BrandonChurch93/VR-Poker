@@ -1,0 +1,39 @@
+{
+ "renderedFrom": {
+  "commit": "ff1cffb926980cc31bfd33a6dfa727ca7362d7ee",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte, laid into a sparse worktree of origin/agent/whole-game e6807c57feffa051b40fb7546dc18f705ad44f8d (never pushed) and drawn by the game's own page; one added line in src/capture/api.ts that hands the scene to the measuring script; preset hand.before-draw, frame 33, lamp 1"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2424284,
+ "tier": "rough",
+ "kind": "a quick still with a heartbeat, not a proof",
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.8073,
+   1.308,
+   0.0004
+  ],
+  "fovDeg": 26.7,
+  "drawnPixels": "960 x 960 each, shown at half size"
+ },
+ "faces": {
+  "left": "rest (the presets file's rest shapes)",
+  "middle": "presets.json laugh, head bone 14 degrees and neck bone 8 degrees back (the builder's choice of a thrown-back head; STATED config/showcase.json headMaxDegrees.up 20, neckShare 0.4)",
+  "right": "smile 1, upper lip up 1, lower lip down 1, cheek squint 1, jaw open 0.4"
+ },
+ "seenStillDiffering": [
+  "at the laugh with the head back the neck's lower end crosses the collar's top edge in jags (the collar is the body's; its builder is told)",
+  "the brow reads as a dark flat slab with a hard lower edge",
+  "a light strip lies under the eye at rest (the lower lid's lip, B731 (2), not yet mended in this commit)"
+ ],
+ "picture": "ff1cffb9_rough_in_the_games_scene_from_the_seat_lamp_on_left_rest_middle_laughs_peak_head_back_22_degrees_right_widest_smile.png"
+}

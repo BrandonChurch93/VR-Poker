@@ -1,0 +1,32 @@
+{
+ "made": "Dec 5, 2026, 04:44 UTC",
+ "agent": "vince_head_builder",
+ "commit": "277484867f025d609ff67bb597f70d6284ed1139",
+ "changes": "0",
+ "samples": 12,
+ "engine": "Cycles, CPU",
+ "what": "left: P2's profile (blind pack B's left half), right: the rest preset rendered from this commit in the same frame; both cut to the nose and shown at twice the size. No text is burnt into the picture",
+ "light": "the proof's one wide lamp and even sky (proofs.lamp), the rule of measure_light.py against F2's rest tile, accepted in B395. For the wet eyeballs alone that lamp is split in two (export_head.py studio): one that lights them and is not mirrored, a small one that is only mirrored; the sky is not mirrored in them either. Still open against F2's rest tile (B395 point 2, MEASURED at 7aed5d20): forehead right over left 1.180 against the tile's 1.042, which is the lamp on the forehead's roundness and not colour; cheeks 1.04 and 1.03, right jaw 0.96 of the tile's",
+ "lamp": {
+  "atM": [
+   0.6,
+   -2.0,
+   1.08
+  ],
+  "watts": 79.5,
+  "sizeM": 2.2,
+  "skyStrength": 0.45,
+  "mirrorSizeM": 0.35,
+  "mirrorAtM": [
+   0.68,
+   -2.0,
+   0.49
+  ],
+  "mirrorGain": 4.0
+ },
+ "profileMeasured": [
+  "P2 root row 402 col 371 | sticks out 90 px = 0.539 PD | within 2 px of the front: rows 557 to 593 = 37 px = 0.222 PD, centre row 575.0 | under side row 613",
+  "render root row 403 col 369 | sticks out 89 px = 0.533 PD | within 2 px of the front: rows 561 to 594 = 34 px = 0.204 PD, centre row 577.5 | under side row 614"
+ ],
+ "sha256": "24baf86012b4ec8c1f05e644701094a82acf8fdd95499839d163125a01faff83"
+}

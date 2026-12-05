@@ -1,0 +1,43 @@
+{
+ "renderedFrom": {
+  "commit": "4b28dbd637f5bac659c403cfcac70fa0978edf6f",
+  "changes": 0,
+  "how": "export_head.py render, Cycles on CPU, 32 samples"
+ },
+ "filmBytes": 9135152,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image, so the wet iris mirrors the small lamp only; a setting of the proof's light, nothing in the eye",
+ "light": "the front setting of the proof lamp (rule 41bbe44c, lamp 5a4af028)",
+ "panels": "left the film head, right the rough head as the rough file is built (VINCE_STILL_OF=rough); Cycles stills, not the page",
+ "frame": {
+  "view": "threequarter",
+  "centreM": [
+   0.0,
+   0.02,
+   -0.045
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0.62,
+   -0.78,
+   0.06
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 374.4748789169633,
+  "samples": 32,
+  "lampWattsShare": 1.0
+ },
+ "picture": "0759utc_4b28dbd6_rest_three_quarter_film_head_left_rough_head_right.png"
+}

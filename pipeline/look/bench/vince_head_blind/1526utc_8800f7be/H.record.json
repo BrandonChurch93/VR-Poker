@@ -1,0 +1,38 @@
+{
+ "renderedFrom": {
+  "commit": "8800f7beb1ee13058f25c2d618054ef1c0c84c6d",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte, laid into a sparse worktree of origin/agent/whole-game e6807c57feffa051b40fb7546dc18f705ad44f8d (never pushed) and drawn by the game's own page; one added line in src/capture/api.ts hands the scene to the builder's measuring script, which sets the camera and the face and reads the frame; preset hand.before-draw, frame 33, lamp 1"
+ },
+ "roughSha256": "d04233403a2dee8de311ed4cff054a0ce791e89baf8d2a85c3153949ba59401c",
+ "roughBytes": 2424284,
+ "filmBytes": 9521172,
+ "tier": "rough",
+ "what": "the rough head on Vince's body in the game's scene from the seat, three times the seat's own size (B665): how the rough brow reads there",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960"
+ },
+ "face": "rest (presets.json rest shapes)",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "headMirrored": "false is a setting of the Blender proof stills only (A, B, C, G); this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only (A, B, C, G); this picture is the game's page, which has no such setting",
+ "measuredInThisFrame": {
+  "headPixels": 579764,
+  "backFirst": 3,
+  "nothingOfTheHeadBehind": 0,
+  "backFirstWhenATieGoesToTheFront": 0
+ },
+ "picture": "H.png",
+ "sha256": "603fca181168ec7104964f6078d8e365f7a7f05eba1cfa9ad0e92c3c480a523e"
+}

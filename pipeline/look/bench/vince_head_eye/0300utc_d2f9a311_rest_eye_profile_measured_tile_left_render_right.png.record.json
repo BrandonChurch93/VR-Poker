@@ -1,0 +1,73 @@
+{
+ "made": "Dec 5, 2026, 03:00 UTC",
+ "agent": "vince_head_builder",
+ "commit": "d2f9a3110c8fe12ecd3e9e3b1aa5dcb874e0d974",
+ "changes": "0",
+ "what": "columns 250 to 650, rows 280 to 620 of each half of the picture named in source, twice the size, with what pipeline/heads/vince/profile_measure.py found painted on: left P2's tile, right the rest preset of the head as built at aebbd4a1efc411bcb943ecabaac94769024fdf44, rendered for that pack under the lamp as it was before 5a4af028. Yellow: the outline. Green: the nose root's column. Blue: the white of the eye. Pink: the iris",
+ "source": "pipeline/look/bench/vince_head_blind/0157utc_da36d993/B.png",
+ "tile": {
+  "picture": "pipeline/look/bench/vince_head_blind/0157utc_da36d993/B.png",
+  "box": [
+   "0",
+   "0",
+   "1200",
+   "896"
+  ],
+  "unitPx": 167.0,
+  "rootColumn": 369,
+  "rootRow": 402,
+  "browRow": 352,
+  "tipRow": 572,
+  "noseOutFromRootPx": 89,
+  "px": {
+   "eyeFrontBehindRoot": 54,
+   "openingLong": 57,
+   "openingHigh": 29,
+   "irisBand": 15
+  },
+  "whiteMeanSrgb": [
+   167.6,
+   146.6,
+   136.8
+  ],
+  "share": {
+   "eyeFrontBehindRoot": 0.3234,
+   "openingLong": 0.3413,
+   "openingHigh": 0.1737,
+   "irisBand": 0.0898
+  }
+ },
+ "render": {
+  "picture": "pipeline/look/bench/vince_head_blind/0157utc_da36d993/B.png",
+  "box": [
+   "1200",
+   "0",
+   "2400",
+   "896"
+  ],
+  "unitPx": 167.0,
+  "rootColumn": 370,
+  "rootRow": 404,
+  "browRow": 342,
+  "tipRow": 594,
+  "noseOutFromRootPx": 109,
+  "px": {
+   "eyeFrontBehindRoot": 24,
+   "openingLong": 45,
+   "openingHigh": 31,
+   "irisBand": 3
+  },
+  "whiteMeanSrgb": [
+   228.5,
+   213.6,
+   198.6
+  ],
+  "share": {
+   "eyeFrontBehindRoot": 0.1437,
+   "openingLong": 0.2695,
+   "openingHigh": 0.1856,
+   "irisBand": 0.018
+  }
+ },
+ "sha256": "87be82c00439431b170fbcdd18604498f6da0410f8dd87d4bd466852c9fcb443"
+}

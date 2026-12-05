@@ -1,0 +1,176 @@
+{
+ "renderedFrom": {
+  "commit": "c35d3f9de7b02746ef3b32e25b9e966163cea483",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 16 samples; a working render made just before the commit from a tree whose tracked files are byte for byte the commit's (0 changes against it)"
+ },
+ "filmBytes": 9249740,
+ "roughBytes": 2400352,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image; a setting of the proof's light, nothing in the eye",
+ "tier": "film",
+ "kind": "a quick still with a heartbeat, not a proof",
+ "light": "the built panels: the side setting of the proof lamp (vince.json proofs.lampSide, the lamp at 0.55 of its watts; B415), for pairs against P2 only",
+ "boxInTheSideFrame": [
+  330,
+  270,
+  640,
+  440
+ ],
+ "browsByBrowMeasure": {
+  "L": {
+   "sheet": {
+    "cols": [
+     380,
+     493
+    ],
+    "longMm": 55.5,
+    "peakAtMm": -22.3,
+    "endsAtMm": [
+     -50.8,
+     4.7
+    ],
+    "peakHighMm": 60.3,
+    "lowestMm": 28.6,
+    "pixels": 3026,
+    "meanSrgb": [
+     66.0,
+     58.5,
+     60.9
+    ],
+    "thickestMm": 16.6,
+    "thickMeanMm": 12.9
+   },
+   "this": {
+    "cols": [
+     374,
+     499
+    ],
+    "longMm": 61.3,
+    "peakAtMm": -16.9,
+    "endsAtMm": [
+     -53.7,
+     7.6
+    ],
+    "peakHighMm": 63.7,
+    "lowestMm": 35.9,
+    "pixels": 3370,
+    "meanSrgb": [
+     69.0,
+     66.2,
+     68.6
+    ],
+    "thickestMm": 19.5,
+    "thickMeanMm": 13.0
+   },
+   "stationsAtColumns": [
+    391.3,
+    413.9,
+    436.5,
+    459.1,
+    481.7
+   ],
+   "stationsMm": [
+    -45.3,
+    -34.3,
+    -23.3,
+    -12.3,
+    -1.3
+   ],
+   "upperEdge_sheet_this_mm": [
+    [
+     47.6,
+     49.1
+    ],
+    [
+     55.9,
+     55.9
+    ],
+    [
+     60.3,
+     61.7
+    ],
+    [
+     54.4,
+     60.3
+    ],
+    [
+     39.8,
+     47.1
+    ]
+   ],
+   "lowerEdge_sheet_this_mm": [
+    [
+     33.0,
+     36.4
+    ],
+    [
+     41.8,
+     39.8
+    ],
+    [
+     44.7,
+     46.6
+    ],
+    [
+     39.3,
+     42.7
+    ],
+    [
+     31.5,
+     38.4
+    ]
+   ],
+   "upperEdge_thisLessSheet_mm": [
+    1.5,
+    0.0,
+    1.4,
+    5.9,
+    7.3
+   ],
+   "lowerEdge_thisLessSheet_mm": [
+    3.4,
+    -2.0,
+    1.9,
+    3.4,
+    6.9
+   ],
+   "peak_thisLessSheet_mm": [
+    5.4,
+    3.4
+   ],
+   "long_thisLessSheet_mm": 5.8
+  }
+ },
+ "frame": {
+  "view": "side",
+  "centreM": [
+   0.0,
+   0.056333,
+   -0.004
+  ],
+  "heightM": 0.436211,
+  "direction": [
+   1,
+   0,
+   0
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 439.78379270582354,
+  "samples": 16,
+  "lampWattsShare": 0.55
+ },
+ "picture": "1139utc_c35d3f9d_brow_from_the_side_P2_left_head_right_x3.png"
+}

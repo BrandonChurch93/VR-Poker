@@ -1,0 +1,28 @@
+{
+ "what": "quick still for a heartbeat: the rough head on Vince's body in the game's scene, lamp on, from the seat's eye [0,1.2,0.9] aimed at the middle of the head's box, 0.6 mm a pixel; left the rest face, right the laugh preset with the bones head and neck turned back 14 and 8 degrees (an angle chosen by the head's builder, not read from the game)",
+ "headCommit": "ca34c4464fb798ce493e7ee349657280267ce68c",
+ "changes": 0,
+ "headFiles": {
+  "rough": {
+   "bytes": 2398744,
+   "sha256": "eb535d311ba0532165eab58e3003391b72a0ef0e82e9bf764766cd155d7b2b10"
+  },
+  "film": {
+   "bytes": 9493860
+  }
+ },
+ "scene": {
+  "branch": "origin/agent/whole-game",
+  "commit": "e6807c57feffa051b40fb7546dc18f705ad44f8d",
+  "changedForMeasuring": "one line added to src/capture/api.ts in a worktree under /tmp that hands the scene and renderer to the measuring script; never pushed",
+  "preset": "hand.before-draw",
+  "frame": 33,
+  "view": "room.v1",
+  "lamp": 1,
+  "tier": "rough"
+ },
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "light": "the game's own, lamp 1",
+ "sha256": "ef287ab225e77ad903475a0426414e4091e5742b444171ed1a0c1fd3cc36959e"
+}
