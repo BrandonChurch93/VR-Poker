@@ -206,6 +206,11 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const trialQuery = typeof location === "undefined" ? null : new URLSearchParams(location.search);
   const MEN_GRADE_OFF = trialQuery?.get("mengrade") === "0";
   const SAL_RIM_OFF = trialQuery?.get("salrim") === "0";
+  const SAL_HAND_OFF = trialQuery?.get("salhand") === "0";
+  const salHandSeen = new WeakSet<THREE.Material>();
+  let salHandTaggedCount = 0;
+  let salHandScanCalls = 0;
+  const uSalHandTint = { value: 0 };
   const HEAD_FELT_SPECS: Record<string, { strength: number; feltLo: number; feltHi: number; shadowHi: number; shadowLo: number; downCap: number; pitchFade: number }> = {
     "clay_head.004": { strength: 0.57, feltLo: -0.28, feltHi: 0.52, shadowHi: 0.34, shadowLo: 0.02, downCap: 0.22, pitchFade: 0.78 },
     clay_head: { strength: 0.28, feltLo: -0.24, feltHi: 0.52, shadowHi: 0.30, shadowLo: 0.02, downCap: 0.42, pitchFade: 0.85 },
@@ -506,6 +511,36 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
     } else {
       uSalRimColor.value.set(0, 0, 0);
     }
+    if (!SAL_HAND_OFF && salHandTaggedCount < 2 && (salHandScanCalls < 4 || salHandScanCalls % 30 === 0)) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh) return;
+        const m = o as THREE.Mesh;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || salHandSeen.has(mat) || mat.name !== "sal_clay_skin") continue;
+          salHandSeen.add(mat);
+          salHandTaggedCount++;
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|salHandV1`;
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.uniforms.uSalHandTint = uSalHandTint;
+            shader.fragmentShader = shader.fragmentShader
+              .replace("#include <common>", "#include <common>\nuniform float uSalHandTint;")
+              .replace(
+                "#include <lights_fragment_end>",
+                "#include <lights_fragment_end>\n{\n  if (uSalHandTint > 0.0001) {\n    vec3 shScale = mix(vec3(1.0), vec3(0.890, 1.020, 1.360), uSalHandTint);\n    reflectedLight.directDiffuse *= shScale;\n    reflectedLight.indirectDiffuse *= shScale;\n  }\n}",
+              );
+          };
+          mat.needsUpdate = true;
+        }
+      });
+    }
+    salHandScanCalls++;
+    uSalHandTint.value = !SAL_HAND_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
   };
   return { group, lamp, wide, men, neon, eyePoint, set };
 };
