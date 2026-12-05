@@ -32,13 +32,23 @@ export const laugh9Charged = (ledger) => ledger.filter(isLaugh9Row).reduce((t, r
 
 /** The first words of a call's ledger note. They carry the words sent, so the ledger alone says what was sent. */
 export const laughWhy = (call) =>
-  `on Brandon's word, call ${call.n} of ${LAUGH9.maxCalls} for Vince's laugh, road ${call.road}: ${LAUGH9.reason}, ${LAUGH9.row} sent as "${call.v4}"${call.cutAway ? `, its words "${call.cutAway}" to be cut away and never shipped` : ""}`;
+  `on Brandon's word, call ${call.n} of ${LAUGH9.maxCalls} for Vince's laugh, road ${call.road}: ${LAUGH9.reason}, ${LAUGH9.row} sent as "${call.v4}"${call.cutAway ? `, its words "${call.cutAway}" to be cut away and never shipped` : ""}${call.spelled && !call.cutAway ? `, the laugh written out in letters as "${call.spelled}", which is the row's sound and no word of the row` : ""}`;
 
 /** The row as it is sent for a call: the script's row with the call's words. The script's file is not touched. */
 export const roadRow = (row, call) => {
   const tag = (/^\s*(\[[^\]]*\])/.exec(call.v4) ?? [])[1] ?? null;
-  return { ...row, v4: call.v4, spoken: call.cutAway ?? "", tag, sound_lead: row.sound_lead || "laughs" };
+  // A laugh written out in letters ("Hahaha") is the row's sound, not a word of the row: `sentAsSound` tells the
+  // scene's cutter so (pipeline/sound/lib/scene.mjs, sendsNoWord), and the row is laid and cut as a wordless row is.
+  return { ...row, v4: call.v4, spoken: call.cutAway ?? "", tag, sound_lead: row.sound_lead || "laughs", ...(call.spelled && !call.cutAway ? { sentAsSound: true } : {}) };
 };
+
+/**
+ * Is a heard token a laugh written out? "ha", "haha", "hahahaha", "ahaha", "heh", "hehe", "hoho", "bahaha", "mwahaha".
+ * The config's list (elevenlabs.checks.sameWords.wordless.syllables) names the short ones; a tool that hears a long
+ * laugh writes it in one piece, with or without a vowel or a b in front, and that is laughing too. Set down before
+ * call 2 of this job was made, not after a take was seen.
+ */
+export const isLaughToken = (w) => /^(?:ha|hah|heh|hee|ho|hoh)$|^(?:a|ah|b|ba|bw|bwa|mw|mwa)?(?:h[aeo]+h?){2,}$|^(?:a|ba|bwa|mwa)(?:ha)+h?$/i.test(String(w).replace(/[^\p{L}]/gu, ""));
 
 const squash = (s) => String(s).toLowerCase().replace(/\s+/g, " ").trim();
 
@@ -51,6 +61,10 @@ export const laugh9Guard = (ledger, call, planned) => {
   const charged = laugh9Charged(ledger);
   const no = (why) => ({ ok: false, why, charged, sum: charged + (planned ?? 0), made: mine.length });
   if (!call || !Number.isInteger(call.n) || call.n < 1 || typeof call.v4 !== "string" || !call.v4.trim() || !call.why || !["a", "b", "c"].includes(call.road)) return no("the call has no number, no road (a, b or c), no words or no line of reason in pipeline/sound/laugh-roads.json.");
+  if (call.cutAway && !call.v4.trim().endsWith(call.cutAway)) return no(`the words to cut away ("${call.cutAway}") are not the end of the words sent.`);
+  if (call.spelled && !call.v4.includes(call.spelled)) return no(`the laugh written out ("${call.spelled}") is not in the words sent.`);
+  if (call.spelled && !call.cutAway && !String(call.spelled).split(/\s+/).every(isLaughToken)) return no(`the laugh written out ("${call.spelled}") holds a word that is no laugh.`);
+  if (!call.cutAway && !call.spelled && /[\p{L}\p{N}]/u.test(call.v4.replace(/\[[^\]]*\]/g, ""))) return no("the words sent hold letters outside the brackets that are named neither as words to cut away nor as a laugh written out.");
   if (mine.length >= LAUGH9.maxCalls) return no(`Vince's laugh has had its ${LAUGH9.maxCalls} calls. No fifth call is made; the lead is told.`);
   if (call.n !== mine.length + 1) return no(`call ${call.n} is not the next: ${mine.length} of ${LAUGH9.maxCalls} calls are in the ledger, so the next is call ${mine.length + 1}.`);
   const said = (r) => (/check not passed/.test(r.note) || /checks passed/.test(r.note) ? (r.note.lastIndexOf("check not passed") > r.note.lastIndexOf("checks passed") ? "not passed" : "passed") : null);
@@ -124,7 +138,7 @@ export const laughWords = (hearings, { direction = "", before = "", cutAway = ""
   const each = hearings.map((h) => {
     const r = hearing({ spoken: "", heard: h.text ?? "", wordless: true, before, after: cutAway, direction, same, syllables });
     const beside = hearing({ spoken: "", heard: [before, cutAway, String(direction).replace(/[\[\]]/g, " ")].join(" "), same }).got;
-    const words = r.got; // what is left once laugh and breath syllables are taken out
+    const words = r.got.filter((w) => !isLaughToken(w)); // what is left once laugh and breath syllables are taken out
     const named = words.filter((w) => beside.includes(w));
     return { model: h.model, heard: h.text ?? "", syllables: r.syllablesLeftOut, words, named, other: words.filter((w) => !beside.includes(w)) };
   });

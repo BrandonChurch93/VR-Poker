@@ -966,7 +966,7 @@ const laughMeasure = ({ key, sceneRows, inputs, call }) => {
 
   // The candidate ends: at the earliest estimate, then (tried only if a word is still heard) 0.1 s earlier, five times.
   const cands = [];
-  if (firstWord === null) cands.push({ k: 0, end: work.seconds, fade: 0, inSilence: true, whole: true, how: call.cutAway ? "the whole work cut: no word of the words to cut away has a time by the service or by either hearing" : "the whole work cut: the row was sent with no word" });
+  if (firstWord === null) cands.push({ k: 0, end: work.seconds, fade: 0, inSilence: true, whole: true, how: call.cutAway ? "the whole work cut: no word of the words to cut away has a time by the service or by either hearing" : call.spelled ? "the whole work cut: the laugh was sent written out in letters and no word follows it" : "the whole work cut: the row was sent with no word" });
   else
     for (let k = 0; k <= 5; k++) {
       const e = laughEnd(work.mono, work.rate, firstWord - 0.1 * k);
@@ -1033,6 +1033,7 @@ const laughMeasure = ({ key, sceneRows, inputs, call }) => {
       words: null,
       characters: [],
       ...(call.cutAway ? { wordsCutAway: { words: call.cutAway, firstWordAt: firstWord, estimates, cutEnds: r3(chosen.end), how: chosen.how, note: "The row was sent with these words after the laugh so that the laugh runs into speech. They are cut away and never ship: this file ends at the last sound before the first of them. Times are seconds from the start of this file." } } : {}),
+      ...(call.spelled && !call.cutAway ? { laughWrittenOut: { letters: call.spelled, note: "The laugh was sent written out in letters. It is the row's sound, not a word of the row: no letter of it is timed here and none is a caption part." } } : {}),
       onBrandonsWord: `${LAUGH9.reason}: call ${call.n} of ${LAUGH9.maxCalls}, road ${call.road}; made in one call with ${LAUGH9.before}, whose cut was not kept`,
       note: "Times are in seconds from the start of this file. This cut is a laugh with no word in it: it has no spoken character.",
     };
@@ -1167,6 +1168,7 @@ const cmdScene = () => {
     console.log(`  POST /v1/text-to-dialogue/with-timestamps, model ${E.voiceModel}, ${sceneRows.length} rows in the scene's order:`);
     sceneRows.forEach((r, i) => console.log(`    ${r.id} (${r.speaker}, ${inputs[i].text.length} characters): "${inputs[i].text}"`));
     if (laughCall.cutAway) console.log(`  the words of ${LAUGH9.row} that are cut away and never ship: "${laughCall.cutAway}"`);
+    if (laughCall.spelled && !laughCall.cutAway) console.log(`  the laugh written out in letters, the row's sound and no word of the row: "${laughCall.spelled}"`);
     console.log(`  characters sent: ${characters}; price ${f(price, 4)} credits a character (the ledger's measured price of a voice call); planned ${planned} credits (rounded up)`);
     console.log(`  this job so far: ${g.made} of ${LAUGH9.maxCalls} calls in the ledger, ${g.charged} credits charged; with this call ${g.charged + planned} of the ceiling of ${LAUGH9.ceiling}`);
     console.log(`  the ledger's total: ${runningTotal(ledger)} of ${E.cap}; with this call ${runningTotal(ledger) + planned}`);

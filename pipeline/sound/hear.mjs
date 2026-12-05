@@ -28,7 +28,7 @@ const listFile = path.join(root, "audio/records/WORDS-HEARD.md");
 /** A cut whose text was sent with no word in it: a cue, or a line sent as a bracket and the filler (by the cut's own record of the text sent). */
 // A cut whose words were cut away (`wordsCutAway` in its record: Vince's laugh, C6.21, sent with words after the
 // laugh that never ship; the ninth owner's brief, Job 1) holds no word either.
-export const sentNoWord = (c) => Boolean(c.wordsCutAway) || sendsNoWord({ kind: c.kind }, c.kind === "line" ? c.text_sent ?? "x" : "");
+export const sentNoWord = (c) => Boolean(c.wordsCutAway) || Boolean(c.laughWrittenOut) || sendsNoWord({ kind: c.kind }, c.kind === "line" ? c.text_sent ?? "x" : "");
 export const sameWords = () => readSameWords(JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8")));
 const python = () => process.env.SOUND_STT_PYTHON || path.join(root, "out/work/stt/venv/bin/python");
 const shaOf = (file) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");

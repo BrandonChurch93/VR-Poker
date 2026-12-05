@@ -1,5 +1,5 @@
 {
- "note": "Vince's laugh, row C6.21, on Brandon's word (kit/notes/brief-sound-ninth-owner.md, Job 1): \"everything sounds great except for Vince's laugh. It literally sounds like this heh (pause) heh (pause) heh (pause) it doesn't actually sound like laughing\". Each call of this job is written here, with its road, its words and its one line of reason, and committed BEFORE the call is made. Read by `node pipeline/sound/sound.mjs scene --piece peanut --note --laugh <n>` (add --plan for the call on paper, --measure after the call). Roads: a, one unbroken laugh with a stronger direction, no dots and no count; b, a laugh that runs into a few words of Vince's, which are cut away and never ship; c, the service's own laughing tags. Ceiling: four calls and 300 credits, whichever comes first. The same words are never sent twice. Nobody in the build can hear: a reason here is a reading of measurements, never a hearing.",
+ "note": "Vince's laugh, row C6.21, on Brandon's word (kit/notes/brief-sound-ninth-owner.md, Job 1): \"everything sounds great except for Vince's laugh. It literally sounds like this heh (pause) heh (pause) heh (pause) it doesn't actually sound like laughing\". Each call of this job is written here, with its road, its words and its one line of reason, and committed BEFORE the call is made. Read by `node pipeline/sound/sound.mjs scene --piece peanut --note --laugh <n>` (add --plan for the call on paper, --measure after the call). A call's `cutAway` is the words after the laugh that are cut away and never ship; its `spelled` is a laugh written out in letters, which is the row's sound and no word of the row. Roads: a, one unbroken laugh with a stronger direction, no dots and no count; b, a laugh that runs into a few words of Vince's, which are cut away and never ship; c, the service's own laughing tags. Ceiling: four calls and 300 credits, whichever comes first. The same words are never sent twice. Nobody in the build can hear: a reason here is a reading of measurements, never a hearing.",
  "sentBefore": [
   "[one short laugh, it escapes him] [chuckles] Heh.",
   "[laughing, caught off guard, quick] [laughs] Heh.",
@@ -12,6 +12,13 @@
    "v4": "[laughing hard, caught off guard, can barely say it] [laughs] Get out of here!",
    "cutAway": "Get out of here!",
    "why": "Road b first, because it is the only shape with evidence in this build: the three laughs Brandon passed were each sent as a direction, a laugh tag and then words, and none of them is parted by a silence of 0.3 s (MEASURED on the shipped cuts, each slice by its mean level: D2.10 one unbroken run of 1.76 s before its word at 2.13 s; D1.14 a run of 0.83 s, a dip of 0.26 s, then sound to the end, its words from 1.83 s; D2.78 one run of 1.76 s with its words from 0.36 s), while all four sendings of C6.21, with the word \"Heh.\" or with no word, came back as short sounds parted by silences; the direction is modelled on D2.10's, the one with the longest laugh before its word."
+  },
+  {
+   "n": 2,
+   "road": "a",
+   "v4": "[bursts out laughing, loud, fast and breathless, cannot stop] Hahahahahahahaha!",
+   "spelled": "Hahahahahahahaha!",
+   "why": "Road a second, the turn written as one unbroken laugh: call 1 (MEASURED) shows that with this voice the service's [laughs] tag comes back as three separate sounds, 0.35, 0.12 and 0.17 s long with silences of 0.22 and 0.32 s between them, whether words follow or not, so the tag alone does not set the pace; letters do, since a voice reads a string of letters at the pace of speech, and eight \"ha\" in one piece with no space, no dot and no count leave no place for a pause, with a direction that asks for fast and breathless where call 1's asked only for hard."
   }
  ]
 }

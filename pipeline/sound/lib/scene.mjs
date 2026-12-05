@@ -22,7 +22,7 @@ export const textSent = (row) => (row.kind === "line" ? row.v4 : `[${row.text}]$
  * filler (kit/addenda/013, section 3.5, M65: Vince's laugh, C6.21, is sent as "[a real laugh, ...] ..."). Such a
  * row has no spoken character, no letter time and no word to find in a scene.
  */
-export const sendsNoWord = (row, text = textSent(row)) => row.kind !== "line" || !/[\p{L}\p{N}]/u.test(String(text ?? "").replace(/\[[^\]]*\]/g, ""));
+export const sendsNoWord = (row, text = textSent(row)) => row.kind !== "line" || row.sentAsSound === true || !/[\p{L}\p{N}]/u.test(String(text ?? "").replace(/\[[^\]]*\]/g, ""));
 
 /** One input a row, in the rows' order, each in its speaker's voice. */
 export const sceneInputs = (rows, voices) =>

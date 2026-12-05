@@ -8,7 +8,7 @@ import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { LAUGH9, SENT_BEFORE, isLaugh9Row, laugh9Charged, laugh9Guard, laughWhy, roadRow, laughEnd, laughWords, laughLevel } from "../pipeline/sound/lib/laugh.mjs";
+import { LAUGH9, SENT_BEFORE, isLaugh9Row, laugh9Charged, laugh9Guard, laughWhy, roadRow, laughEnd, laughWords, laughLevel, isLaughToken } from "../pipeline/sound/lib/laugh.mjs";
 // @ts-expect-error a plain module with no types
 import { NOTE, isNoteRow, noteCharged } from "../pipeline/sound/lib/note.mjs";
 // @ts-expect-error a plain module with no types
@@ -24,8 +24,8 @@ const roads = JSON.parse(readFileSync(join(root, "pipeline/sound/laugh-roads.jso
 const script = JSON.parse(readFileSync(join(root, "script", "lines.json"), "utf8")) as { id: string; speaker: string; kind: string; v4: string; spoken: string; text: string; tag: string | null }[];
 const rate = 48000;
 type L = Record<string, string>;
-type Call = { n: number; road: string; v4: string; cutAway?: string; why: string };
-const call = (n: number, v4: string, cutAway = "Get out!", road = "b"): Call => ({ n, road, v4, cutAway, why: "a reason" });
+type Call = { n: number; road: string; v4: string; cutAway?: string; spelled?: string; why: string };
+const call = (n: number, v4: string, road = "b"): Call => ({ n, road, v4, cutAway: v4.replace(/\[[^\]]*\]/g, "").trim(), why: "a reason" });
 const bought = (rows: L[], c: Call, planned: number, charged: number, tail: string): L[] => {
   const p = planRow(rows, { time_mt: "Dec 5, 2026, 12:00:00 AM MT", row_id: LAUGH9.id, kind: "voice", model: "eleven_v4", seconds_or_characters: "164", planned_credits: String(planned), note: `${laughWhy(c)}; one scene of 2 rows (C6.20 C6.21); format pcm_48000` });
   return closeRow(p.rows, p.index, { charged, accountRemaining: 1, note: tail });
@@ -84,6 +84,13 @@ describe("the guard of Vince's laugh: four calls and 300 credits, whichever come
     expect(laugh9Guard(failed, call(1, "[x] [laughs] Again."), 73).ok).toBe(false);
     expect(laugh9Guard(failed, call(2, "[x] [laughs] Again."), 73).ok).toBe(true);
   });
+  it("letters outside the brackets are named, as words to cut away or as a laugh written out, or the call is refused", () => {
+    expect(laugh9Guard([], { n: 1, road: "a", v4: "[x] Hahahaha!", why: "r" }, 73).why).toContain("named neither");
+    expect(laugh9Guard([], { n: 1, road: "a", v4: "[x] Hahahaha!", spelled: "Hahahaha!", why: "r" }, 73).ok).toBe(true);
+    expect(laugh9Guard([], { n: 1, road: "a", v4: "[x] Hahahaha, stop!", spelled: "Hahahaha, stop!", why: "r" }, 73).why).toContain("no laugh");
+    expect(laugh9Guard([], { n: 1, road: "b", v4: "[x] [laughs] Get out!", cutAway: "Get in!", why: "r" }, 73).why).toContain("not the end");
+    expect(laugh9Guard([], { n: 1, road: "c", v4: "[starts laughing] [laughs harder]", why: "r" }, 73).ok).toBe(true);
+  });
   it("a call with no road, no words or no reason is refused", () => {
     expect(laugh9Guard([], { n: 1, road: "d", v4: "[x] One.", why: "r" }, 73).ok).toBe(false);
     expect(laugh9Guard([], { n: 1, road: "a", v4: " ", why: "r" }, 73).ok).toBe(false);
@@ -102,6 +109,7 @@ describe("the calls written down before they are made (pipeline/sound/laugh-road
       expect(c.why.length).toBeGreaterThan(20);
       expect(SENT_BEFORE).not.toContain(c.v4);
       if (c.road === "b") expect(c.v4.endsWith(c.cutAway!)).toBe(true);
+      if (c.spelled) expect(c.v4.endsWith(c.spelled)).toBe(true);
     });
     expect(new Set(calls.map((c) => c.v4.toLowerCase())).size).toBe(calls.length);
   });
@@ -119,6 +127,21 @@ describe("the calls written down before they are made (pipeline/sound/laugh-road
     expect(kinds.startsWith("d")).toBe(true); // the first bracket is the direction
     expect(kinds).toContain("s"); // the laugh tag is a wordless sound
     expect(kinds.endsWith("w".repeat(c.cutAway!.split(" ").pop()!.length))).toBe(true);
+  });
+  it("a laugh written out in letters is the row's sound: the row is laid and cut as a row with no word", () => {
+    const row = script.find((l) => l.id === "C6.21")!;
+    const c: Call = { n: 2, road: "a", v4: "[bursts out laughing] Hahahaha!", spelled: "Hahahaha!", why: "r" };
+    const sent = roadRow(row, c);
+    expect(sent.spoken).toBe("");
+    expect(sendsNoWord(sent)).toBe(true);
+    expect(new Set(characterKinds(sent, c.v4) as string[])).toEqual(new Set(["s", " "]));
+    expect(sendsNoWord(row)).toBe(true); // the script's own row, sent as a bracket and dots, as before
+    expect(sendsNoWord({ ...row, v4: "[x] Hahahaha!" })).toBe(false); // letters that are not named a sound are words, as before
+    expect(laughWhy(c)).toContain('the laugh written out in letters as "Hahahaha!"');
+  });
+  it("a laugh a tool writes in one piece is laughing; a word is a word", () => {
+    for (const w of ["ha", "Haha!", "hahahahahaha", "Ahahaha", "bahaha", "mwahaha", "heh", "hehehe", "hoho", "hah", "aha"]) expect(isLaughToken(w), w).toBe(true);
+    for (const w of ["oh", "get", "out", "here", "that", "peanut", "hat", "had", "he", "a", "ah", "hello", "have"]) expect(isLaughToken(w), w).toBe(false);
   });
   it("the plan on paper needs no key, makes no call and writes nothing", () => {
     const before = readFileSync(join(root, "audio/LEDGER.csv"), "utf8");
@@ -173,6 +196,7 @@ describe("mark 4: what speech-to-text hears in the laugh's cut", () => {
     expect(hear("Ha ha ha ha!", "Hahaha.").pass).toBe(true);
     expect(hear("", "").pass).toBe(true);
     expect(hear("Heh heh.", "").pass).toBe(true);
+    expect(hear("Ahahahaha!", "Bahahaha.").pass).toBe(true);
   });
   it("a word of the words cut away, of C6.20 or of the direction, heard by one hearing, misses it", () => {
     expect(hear("Ha ha ha. Get", "Ha ha ha.").pass).toBe(false);

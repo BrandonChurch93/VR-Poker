@@ -9516,6 +9516,322 @@
    "model": "small.en",
    "when": "Dec 2, 2026, 3:22 PM MT",
    "file": "out/work/sound/note-cuts/peanut.note.wordless/C6.21.wav"
+  },
+  "6de13a2fa037229701b157151ec00d916eece8d4c81a7d8bc475f4858fdf970d:small.en": {
+   "text": "That is now a $3 whiskey with a free peanut. Ha ha ha! Get out of here!",
+   "words": [
+    {
+     "w": "That",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.879
+    },
+    {
+     "w": "is",
+     "start": 0.34,
+     "end": 0.6,
+     "p": 0.979
+    },
+    {
+     "w": "now",
+     "start": 0.6,
+     "end": 0.94,
+     "p": 0.995
+    },
+    {
+     "w": "a",
+     "start": 0.94,
+     "end": 1.14,
+     "p": 0.98
+    },
+    {
+     "w": "$3",
+     "start": 1.14,
+     "end": 1.8,
+     "p": 0.735
+    },
+    {
+     "w": "whiskey",
+     "start": 1.8,
+     "end": 2.44,
+     "p": 0.448
+    },
+    {
+     "w": "with",
+     "start": 2.44,
+     "end": 3.06,
+     "p": 0.87
+    },
+    {
+     "w": "a",
+     "start": 3.06,
+     "end": 3.22,
+     "p": 0.997
+    },
+    {
+     "w": "free",
+     "start": 3.22,
+     "end": 3.5,
+     "p": 0.977
+    },
+    {
+     "w": "peanut.",
+     "start": 3.5,
+     "end": 4,
+     "p": 0.885
+    },
+    {
+     "w": "Ha",
+     "start": 4.86,
+     "end": 4.96,
+     "p": 0.171
+    },
+    {
+     "w": "ha",
+     "start": 4.96,
+     "end": 5.34,
+     "p": 0.686
+    },
+    {
+     "w": "ha!",
+     "start": 5.34,
+     "end": 5.6,
+     "p": 0.534
+    },
+    {
+     "w": "Get",
+     "start": 5.92,
+     "end": 6.16,
+     "p": 0.926
+    },
+    {
+     "w": "out",
+     "start": 6.16,
+     "end": 7.16,
+     "p": 0.57
+    },
+    {
+     "w": "of",
+     "start": 7.16,
+     "end": 7.36,
+     "p": 0.547
+    },
+    {
+     "w": "here!",
+     "start": 7.36,
+     "end": 7.68,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 4, 2026, 11:51 PM MT",
+   "file": "audio/voice/source/peanut.note.laugh1.wav"
+  },
+  "6c52a816faab4b9b8f0cd417ab3b6fa9860495faa52a0eb725c81e5ef5bba45b:small.en": {
+   "text": "That is now a $3 whiskey with a free peanut.",
+   "words": [
+    {
+     "w": "That",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.903
+    },
+    {
+     "w": "is",
+     "start": 0.28,
+     "end": 0.54,
+     "p": 0.996
+    },
+    {
+     "w": "now",
+     "start": 0.54,
+     "end": 0.86,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 0.86,
+     "end": 1.08,
+     "p": 0.989
+    },
+    {
+     "w": "$3",
+     "start": 1.08,
+     "end": 1.74,
+     "p": 0.87
+    },
+    {
+     "w": "whiskey",
+     "start": 1.74,
+     "end": 2.38,
+     "p": 0.669
+    },
+    {
+     "w": "with",
+     "start": 2.38,
+     "end": 3,
+     "p": 0.966
+    },
+    {
+     "w": "a",
+     "start": 3,
+     "end": 3.14,
+     "p": 0.998
+    },
+    {
+     "w": "free",
+     "start": 3.14,
+     "end": 3.42,
+     "p": 0.993
+    },
+    {
+     "w": "peanut.",
+     "start": 3.42,
+     "end": 3.84,
+     "p": 0.884
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 4, 2026, 11:51 PM MT",
+   "file": "out/work/sound/note-cuts/peanut.note.laugh1/C6.20.wav"
+  },
+  "f95372ac69d3927295849b61fce6fd96f0819743e31a260544d06729d89e3b92:small.en": {
+   "text": "Hahaha! Get outta here!",
+   "words": [
+    {
+     "w": "Hahaha!",
+     "start": 0,
+     "end": 1.2,
+     "p": 0.489
+    },
+    {
+     "w": "Get",
+     "start": 1.58,
+     "end": 1.8,
+     "p": 0.872
+    },
+    {
+     "w": "outta",
+     "start": 1.8,
+     "end": 2.98,
+     "p": 0.566
+    },
+    {
+     "w": "here!",
+     "start": 2.98,
+     "end": 3.3,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 4, 2026, 11:51 PM MT",
+   "file": "out/work/sound/note-cuts/peanut.note.laugh1/C6.21.wav"
+  },
+  "f95372ac69d3927295849b61fce6fd96f0819743e31a260544d06729d89e3b92:medium.en": {
+   "text": "Ha ha! Get out of here!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.165
+    },
+    {
+     "w": "ha!",
+     "start": 0.6,
+     "end": 1,
+     "p": 0.574
+    },
+    {
+     "w": "Get",
+     "start": 1.58,
+     "end": 1.82,
+     "p": 0.757
+    },
+    {
+     "w": "out",
+     "start": 1.82,
+     "end": 2.82,
+     "p": 0.711
+    },
+    {
+     "w": "of",
+     "start": 2.82,
+     "end": 3.02,
+     "p": 0.587
+    },
+    {
+     "w": "here!",
+     "start": 3.02,
+     "end": 3.3,
+     "p": 0.996
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 4, 2026, 11:51 PM MT",
+   "file": "out/work/sound/note-cuts/peanut.note.laugh1/C6.21.wav"
+  },
+  "14137727a1e1e5e500153ec3531bb927d197ba6c4458cf2796ccce8812adf912:small.en": {
+   "text": "Hahaha!",
+   "words": [
+    {
+     "w": "Hahaha!",
+     "start": 0,
+     "end": 1.12,
+     "p": 0.453
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 4, 2026, 11:51 PM MT",
+   "file": "out/work/sound/note-cuts/peanut.note.laugh1/C6.21.laugh.0.wav"
+  },
+  "69427a1981031412f881a4fec5fbedc0bc46c0e846b5cc499ba84f5b0c8bdc96:small.en": {
+   "text": "HAHA",
+   "words": [
+    {
+     "w": "HAHA",
+     "start": 0,
+     "end": 0.82,
+     "p": 0.199
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 4, 2026, 11:51 PM MT",
+   "file": "out/work/sound/note-cuts/peanut.note.laugh1/C6.21.laugh.2.wav"
+  },
+  "14137727a1e1e5e500153ec3531bb927d197ba6c4458cf2796ccce8812adf912:medium.en": {
+   "text": "Hahaha!",
+   "words": [
+    {
+     "w": "Hahaha!",
+     "start": 0,
+     "end": 1.18,
+     "p": 0.445
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 4, 2026, 11:52 PM MT",
+   "file": "out/work/sound/note-cuts/peanut.note.laugh1/C6.21.laugh.0.wav"
+  },
+  "69427a1981031412f881a4fec5fbedc0bc46c0e846b5cc499ba84f5b0c8bdc96:medium.en": {
+   "text": "Ha ha!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.06
+    },
+    {
+     "w": "ha!",
+     "start": 0.6,
+     "end": 0.84,
+     "p": 0.333
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 4, 2026, 11:52 PM MT",
+   "file": "out/work/sound/note-cuts/peanut.note.laugh1/C6.21.laugh.2.wav"
   }
  },
  "rows": {
