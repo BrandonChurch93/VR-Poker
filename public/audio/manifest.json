@@ -16692,6 +16692,69 @@
     ]
    }
   },
+  "D4.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D4.05",
+     "seconds": 2.38,
+     "loop": null,
+     "lufs": -20.2,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "D4.05",
+     "take": 1,
+     "source": "audio/voice/cuts/D4.05.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 2.26
+    },
+    "firstWordAfterSound": 0.09,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.12,
+      "end": 0.28
+     },
+     {
+      "w": "heard",
+      "start": 0.36,
+      "end": 0.6
+     },
+     {
+      "w": "he",
+      "start": 0.68,
+      "end": 0.76
+     },
+     {
+      "w": "doesn't",
+      "start": 0.84,
+      "end": 1
+     },
+     {
+      "w": "even",
+      "start": 1.08,
+      "end": 1.32
+     },
+     {
+      "w": "like",
+      "start": 1.4,
+      "end": 1.56
+     },
+     {
+      "w": "Florida.",
+      "start": 1.64,
+      "end": 2.12
+     }
+    ]
+   }
+  },
   "D5.01": {
    "kind": "line",
    "pieces": [
@@ -66539,6 +66602,104 @@
       },
       "lufs": -19.5,
       "timing": "public/audio/mp3/voice/D3.30.json"
+     }
+    }
+   },
+   {
+    "id": "D4.05",
+    "piece": "D4.05",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D4.05.wav",
+    "gainDb": 0,
+    "seconds": 2.38,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.26
+     },
+     "firstWordAfterSound": 0.09,
+     "words": [
+      {
+       "w": "I",
+       "start": 0.12,
+       "end": 0.28
+      },
+      {
+       "w": "heard",
+       "start": 0.36,
+       "end": 0.6
+      },
+      {
+       "w": "he",
+       "start": 0.68,
+       "end": 0.76
+      },
+      {
+       "w": "doesn't",
+       "start": 0.84,
+       "end": 1
+      },
+      {
+       "w": "even",
+       "start": 1.08,
+       "end": 1.32
+      },
+      {
+       "w": "like",
+       "start": 1.4,
+       "end": 1.56
+      },
+      {
+       "w": "Florida.",
+       "start": 1.64,
+       "end": 2.12
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D4.05.ogg",
+      "bytes": 22989,
+      "sha256": "d92461864d45e96b",
+      "seconds": 2.38,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 114240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.380 s on disk against 2.380 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.2,
+      "timing": "public/audio/opus/voice/D4.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D4.05.mp3",
+      "bytes": 19604,
+      "sha256": "3dd726d6517398bd",
+      "seconds": 2.38,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 114240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.380 s on disk against 2.380 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.5,
+      "timing": "public/audio/mp3/voice/D4.05.json"
      }
     }
    },

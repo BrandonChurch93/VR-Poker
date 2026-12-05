@@ -1,0 +1,268 @@
+{
+ "id": "D4.05",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "D4.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D4.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[puzzled, innocent] I heard he doesn't even like Florida.",
+ "scene": {
+  "file": "audio/voice/source/D4.05.take1.wav",
+  "start": 0.12,
+  "end": 2.5
+ },
+ "seconds": 2.38,
+ "words": {
+  "start": 0.12,
+  "end": 2.44
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.102,
+   "end": 0.12
+  },
+  {
+   "c": "I",
+   "start": 0.12,
+   "end": 0.28
+  },
+  {
+   "c": " ",
+   "start": 0.28,
+   "end": 0.36
+  },
+  {
+   "c": "h",
+   "start": 0.36,
+   "end": 0.408
+  },
+  {
+   "c": "e",
+   "start": 0.408,
+   "end": 0.456
+  },
+  {
+   "c": "a",
+   "start": 0.456,
+   "end": 0.504
+  },
+  {
+   "c": "r",
+   "start": 0.504,
+   "end": 0.552
+  },
+  {
+   "c": "d",
+   "start": 0.552,
+   "end": 0.6
+  },
+  {
+   "c": " ",
+   "start": 0.6,
+   "end": 0.68
+  },
+  {
+   "c": "h",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "c": "e",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "c": " ",
+   "start": 0.76,
+   "end": 0.84
+  },
+  {
+   "c": "d",
+   "start": 0.84,
+   "end": 0.856
+  },
+  {
+   "c": "o",
+   "start": 0.856,
+   "end": 0.872
+  },
+  {
+   "c": "e",
+   "start": 0.872,
+   "end": 0.888
+  },
+  {
+   "c": "s",
+   "start": 0.888,
+   "end": 0.904
+  },
+  {
+   "c": "n",
+   "start": 0.904,
+   "end": 0.92
+  },
+  {
+   "c": "'",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "c": "t",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "c": " ",
+   "start": 1,
+   "end": 1.08
+  },
+  {
+   "c": "e",
+   "start": 1.08,
+   "end": 1.14
+  },
+  {
+   "c": "v",
+   "start": 1.14,
+   "end": 1.2
+  },
+  {
+   "c": "e",
+   "start": 1.2,
+   "end": 1.26
+  },
+  {
+   "c": "n",
+   "start": 1.26,
+   "end": 1.32
+  },
+  {
+   "c": " ",
+   "start": 1.32,
+   "end": 1.4
+  },
+  {
+   "c": "l",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "c": "i",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "c": "k",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "c": "e",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "c": " ",
+   "start": 1.56,
+   "end": 1.64
+  },
+  {
+   "c": "F",
+   "start": 1.64,
+   "end": 1.709
+  },
+  {
+   "c": "l",
+   "start": 1.709,
+   "end": 1.777
+  },
+  {
+   "c": "o",
+   "start": 1.777,
+   "end": 1.846
+  },
+  {
+   "c": "r",
+   "start": 1.846,
+   "end": 1.914
+  },
+  {
+   "c": "i",
+   "start": 1.914,
+   "end": 1.983
+  },
+  {
+   "c": "d",
+   "start": 1.983,
+   "end": 2.051
+  },
+  {
+   "c": "a",
+   "start": 2.051,
+   "end": 2.12
+  },
+  {
+   "c": ".",
+   "start": 2.12,
+   "end": 2.44
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.12,
+   "end": 0.28
+  },
+  {
+   "w": "heard",
+   "start": 0.36,
+   "end": 0.6
+  },
+  {
+   "w": "he",
+   "start": 0.68,
+   "end": 0.76
+  },
+  {
+   "w": "doesn't",
+   "start": 0.84,
+   "end": 1
+  },
+  {
+   "w": "even",
+   "start": 1.08,
+   "end": 1.32
+  },
+  {
+   "w": "like",
+   "start": 1.4,
+   "end": 1.56
+  },
+  {
+   "w": "Florida.",
+   "start": 1.64,
+   "end": 2.12
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a9dfa6bfa7605ed8",
+  "sound": {
+   "from": 0.03,
+   "to": 2.26
+  },
+  "firstWordAfterSound": 0.09
+ }
+}

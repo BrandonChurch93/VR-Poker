@@ -38722,6 +38722,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 6:59 AM MT",
    "file": "out/work/sound/rest-cuts/A11.05.take1/A11.05.wav"
+  },
+  "6e60f8b5670678c7421281c5a1c16a08b49300c25167d81e9fd49c7659afa90c:small.en": {
+   "text": "I heard he doesn't even like Florida.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.91
+    },
+    {
+     "w": "heard",
+     "start": 0.4,
+     "end": 0.66,
+     "p": 0.98
+    },
+    {
+     "w": "he",
+     "start": 0.66,
+     "end": 0.9,
+     "p": 0.993
+    },
+    {
+     "w": "doesn't",
+     "start": 0.9,
+     "end": 1.18,
+     "p": 0.995
+    },
+    {
+     "w": "even",
+     "start": 1.18,
+     "end": 1.32,
+     "p": 0.992
+    },
+    {
+     "w": "like",
+     "start": 1.32,
+     "end": 1.66,
+     "p": 0.945
+    },
+    {
+     "w": "Florida.",
+     "start": 1.66,
+     "end": 2.12,
+     "p": 0.985
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:00 AM MT",
+   "file": "audio/voice/source/D4.05.take1.wav"
+  },
+  "a9dfa6bfa7605ed8c15945a265b82e08b942157a35707631600187e5595db5f3:small.en": {
+   "text": "I heard he doesn't even like Florida.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.883
+    },
+    {
+     "w": "heard",
+     "start": 0.28,
+     "end": 0.54,
+     "p": 0.978
+    },
+    {
+     "w": "he",
+     "start": 0.54,
+     "end": 0.78,
+     "p": 0.992
+    },
+    {
+     "w": "doesn't",
+     "start": 0.78,
+     "end": 1.06,
+     "p": 0.995
+    },
+    {
+     "w": "even",
+     "start": 1.06,
+     "end": 1.2,
+     "p": 0.991
+    },
+    {
+     "w": "like",
+     "start": 1.2,
+     "end": 1.54,
+     "p": 0.934
+    },
+    {
+     "w": "Florida.",
+     "start": 1.54,
+     "end": 1.98,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:00 AM MT",
+   "file": "out/work/sound/rest-cuts/D4.05.take1/D4.05.wav"
   }
  },
  "rows": {
@@ -53129,6 +53229,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 6:59 AM MT"
+  },
+  "D4.05": {
+   "id": "D4.05",
+   "piece": "rest9",
+   "take": "D4.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I heard he doesn't even like Florida.",
+   "cut": {
+    "file": "audio/voice/source/D4.05.take1.wav",
+    "start": 0.12,
+    "end": 2.5
+   },
+   "sha256": "a9dfa6bfa7605ed8",
+   "first": {
+    "model": "small.en",
+    "heard": "I heard he doesn't even like Florida.",
+    "pass": true,
+    "want": [
+     "i",
+     "heard",
+     "he",
+     "doesnt",
+     "even",
+     "like",
+     "florida"
+    ],
+    "got": [
+     "i",
+     "heard",
+     "he",
+     "doesnt",
+     "even",
+     "like",
+     "florida"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:00 AM MT"
   }
  }
 }
