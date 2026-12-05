@@ -64335,6 +64335,94 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:10 PM MT",
    "file": "out/work/sound/rest-cuts/G1.02.take1/G1.02.wav"
+  },
+  "47d7b79d0a78f272148d5067e7964902aeb664a6a32ff3fcc181682f3daeab8a:small.en": {
+   "text": "I'm bald! What's it gonna hold?",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.905
+    },
+    {
+     "w": "bald!",
+     "start": 0.34,
+     "end": 0.72,
+     "p": 0.981
+    },
+    {
+     "w": "What's",
+     "start": 1.22,
+     "end": 1.48,
+     "p": 0.985
+    },
+    {
+     "w": "it",
+     "start": 1.48,
+     "end": 1.58,
+     "p": 0.991
+    },
+    {
+     "w": "gonna",
+     "start": 1.58,
+     "end": 1.74,
+     "p": 0.886
+    },
+    {
+     "w": "hold?",
+     "start": 1.74,
+     "end": 2.16,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:11 PM MT",
+   "file": "audio/voice/source/G4.04.take1.wav"
+  },
+  "cd575121e69b7e1d47e325d01118b19423c31a2bae8fd030522746726c6e9cf7:small.en": {
+   "text": "I'm bald! What's it gonna hold?",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.909
+    },
+    {
+     "w": "bald!",
+     "start": 0.34,
+     "end": 0.72,
+     "p": 0.986
+    },
+    {
+     "w": "What's",
+     "start": 1.22,
+     "end": 1.46,
+     "p": 0.982
+    },
+    {
+     "w": "it",
+     "start": 1.46,
+     "end": 1.56,
+     "p": 0.987
+    },
+    {
+     "w": "gonna",
+     "start": 1.56,
+     "end": 1.72,
+     "p": 0.865
+    },
+    {
+     "w": "hold?",
+     "start": 1.72,
+     "end": 2.14,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:11 PM MT",
+   "file": "out/work/sound/rest-cuts/G4.04.take1/G4.04.wav"
   }
  },
  "rows": {
@@ -90705,6 +90793,54 @@
    "listenFirst": false,
    "by": "the second hearing",
    "when": "Dec 5, 2026, 2:10 PM MT"
+  },
+  "G4.04": {
+   "id": "G4.04",
+   "piece": "rest9",
+   "take": "G4.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I'm bald! What's it gonna hold?",
+   "cut": {
+    "file": "audio/voice/source/G4.04.take1.wav",
+    "start": 0.01,
+    "end": 2.51
+   },
+   "sha256": "cd575121e69b7e1d",
+   "first": {
+    "model": "small.en",
+    "heard": "I'm bald! What's it gonna hold?",
+    "pass": true,
+    "want": [
+     "im",
+     "bald",
+     "whats",
+     "it",
+     "gonna",
+     "hold"
+    ],
+    "got": [
+     "im",
+     "bald",
+     "whats",
+     "it",
+     "gonna",
+     "hold"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:11 PM MT"
   }
  }
 }
