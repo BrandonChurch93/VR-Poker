@@ -1,0 +1,198 @@
+// THE CAP ON BOUGHT THINGS OVER THE TEN PLAYED NIGHTS (the lead's B877, 2; src/shop/cap.ts).
+//
+//   npx tsx pipeline/look/bench/shop_tools/capnights.ts --out <folder outside the repo> [--to 3600 | --to end]
+//       [--menu nine | all] [--every 300] [--first 30] [--head still | sweep] [--allow-changes]
+//
+// The nights: the ten played nights (tests/table.helpers.ts, PLAYED_NIGHTS: the engine's night.later, seeds 1 to
+// 10, the made-up player's hands playing; the lead's B500 and B507, 2). The list of lines is read first
+// (readTheList, the lead's B813), so the nights are not the silent-lengths nights; "list read" or not is written.
+//
+// The buys, as in tests/table.shopdraws.test.ts: by the page's own press, `shop.buy:<item>`, one every --every
+// ticks from tick --first of the preset's start, the menu's things in an order that turns by one with each seed.
+// --menu nine: the nine of that test, once each. --menu all: the eighteen of the menu, round and round to the
+// last tick. The money is the night's own: the game takes each spend or refuses it.
+//
+// The head: --head still is the night's own (no script of the head; where it looks is written). --head sweep adds
+// a head at the seat's eye place that looks at the table for 600 ticks and then turns to the player's left and
+// back (170 degrees, 8 degrees a tick, 60 ticks away), over and over: a made-up player who looks round every 10 s.
+//
+// Counted for each order: the ticks it was `waiting` (0 for one that never waited), whether it was served, and
+// whether it lay by the floor. An order still waiting on the last tick is listed apart with its wait so far.
+// Nothing is drawn; no browser is opened. Written: capnights.json and capnights.md into --out.
+import { execFileSync } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { startNight } from "../../../../src/capture/worldtake";
+import { config } from "../../../../src/core/config";
+import { stillInputs } from "../../../../src/core/world";
+import { SHOP_CAP, SHOP_CAP_VIEW_DEGREES } from "../../../../src/shop/cap";
+import { SHOP_ITEMS } from "../../../../src/shop/catalog";
+import { readTheList } from "../../../../src/sound/testing/listread";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
+const argv = process.argv.slice(2);
+const flag = (name: string, or: string): string => {
+  const i = argv.indexOf(`--${name}`);
+  return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : or;
+};
+const out = flag("out", "");
+if (!out) throw new Error("--out <folder outside the repo> is needed.");
+const outDir = resolve(out);
+if (!relative(root, outDir).startsWith("..")) throw new Error(`--out must be outside the repo: ${outDir}`);
+const git = (...a: string[]) => execFileSync("git", a, { cwd: root, encoding: "utf8" }).trim();
+const changes = git("status", "--porcelain").split("\n").filter((l) => l.trim().length > 0);
+if (changes.length > 0 && !argv.includes("--allow-changes")) {
+  console.error(`The tree has ${changes.length} changed or untracked file(s); a count is made from a clean commit. First: ${changes[0]}`);
+  process.exit(2);
+}
+const commit = git("rev-parse", "HEAD") + (changes.length > 0 ? `+${changes.length} changes` : "");
+mkdirSync(outDir, { recursive: true });
+
+const NIGHTS = { preset: "night.later", seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], autoplay: true } as const;
+const NINE = ["darts", "ball", "boombox", "hairspray", "flare", "bottle_rocket", "extinguisher", "clippers", "tonic"];
+const menu = flag("menu", "nine");
+const items: string[] = menu === "all" ? SHOP_ITEMS.map((i) => i.id) : NINE;
+const every = Number(flag("every", "300"));
+const first = Number(flag("first", "30"));
+const toFlag = flag("to", "3600");
+const TO = toFlag === "end" ? 400_000 : Number(toFlag);
+const headKind = flag("head", "still");
+const hz = config.clock.tickHz;
+const secs = (ticks: number): number => +(ticks / hz).toFixed(2);
+
+const EYE = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+const headQ = (yawDeg: number, pitchDeg: number): [number, number, number, number] => {
+  const y = (yawDeg * Math.PI) / 360;
+  const p = (pitchDeg * Math.PI) / 360;
+  return [Math.cos(y) * Math.sin(p), Math.sin(y) * Math.cos(p), -Math.sin(y) * Math.sin(p), Math.cos(y) * Math.cos(p)];
+};
+/** The angle, in degrees, between straight ahead of the head and a point (as tests/shop.cap.test.ts reckons it). */
+const degreesOff = (head: { p: readonly number[]; q: readonly number[] }, at: readonly number[]): number => {
+  const [x, y, z, w] = head.q;
+  const ahead = [-(2 * (x * z + w * y)), -(2 * (y * z - w * x)), -(1 - 2 * (x * x + y * y))];
+  const d = [at[0] - head.p[0], at[1] - head.p[1], at[2] - head.p[2]];
+  const cos = (ahead[0] * d[0] + ahead[1] * d[1] + ahead[2] * d[2]) / (Math.hypot(...ahead) * Math.hypot(...d));
+  return (Math.acos(Math.max(-1, Math.min(1, cos))) * 180) / Math.PI;
+};
+/** The made-up look round: 600 ticks at the table, 22 ticks turning, 60 away, 22 back. */
+const SWEEP = { rest: 600, yaw: 170, step: 8, away: 60 } as const;
+const sweepYaw = (tick: number): number => {
+  const turn = Math.ceil(SWEEP.yaw / SWEEP.step);
+  const t = tick % (SWEEP.rest + 2 * turn + SWEEP.away);
+  if (t < SWEEP.rest) return 0;
+  if (t < SWEEP.rest + turn) return Math.min(SWEEP.yaw, (t - SWEEP.rest + 1) * SWEEP.step);
+  if (t < SWEEP.rest + turn + SWEEP.away) return SWEEP.yaw;
+  return Math.max(0, SWEEP.yaw - (t - SWEEP.rest - turn - SWEEP.away + 1) * SWEEP.step);
+};
+
+interface OrderRow { uid: string; item: string; pressedTick: number; waitTicks: number; servedTick: number | null; byFloor: boolean; stillWaiting: boolean; dropped: boolean; lastPhase: string; lastTick: number }
+interface NightRow { seed: number; ticks: number; over: boolean; presses: number; orders: OrderRow[]; mostStanding: number; mostByFloor: number; headYawMoved: number; refusedSpends: number; named: number; namedThings: number; nearestNamedDegrees: number | null }
+
+const read = await readTheList();
+const nights: NightRow[] = [];
+for (const seed of NIGHTS.seeds) {
+  const night = startNight({ preset: NIGHTS.preset, seed, autoplay: NIGHTS.autoplay });
+  const world = night.engine.world;
+  const shop = night.set.shop.engine();
+  let presses = 0;
+  night.setSource({
+    name: "scripted",
+    at: (tick) => {
+      const inputs = stillInputs(tick, config);
+      const now = tick - night.startTick;
+      if (headKind === "sweep") {
+        const yaw = sweepYaw(now);
+        inputs.head = { p: EYE, q: headQ(yaw, -35 * (1 - yaw / SWEEP.yaw)) } as typeof inputs.head;
+      }
+      const n = (now - first) / every;
+      if (now >= first && Number.isInteger(n) && (menu === "all" || n < items.length)) {
+        inputs.presses.push(`shop.buy:${items[(n + seed) % items.length]}`);
+        presses += 1;
+      }
+      return inputs;
+    },
+  });
+  const orders = new Map<string, OrderRow>();
+  let mostStanding = 0; let mostByFloor = 0; let refusedSpends = 0; let named = 0; let namedThings = 0; let nearestNamed: number | null = null;
+  const yaw0 = [...world.hands.head.q];
+  let headYawMoved = 0;
+  let tick = 0;
+  while (tick < TO && !world.game.over) {
+    night.engine.step(1);
+    tick = world.tick - night.startTick;
+    for (const o of shop.buying.queue) {
+      let row = orders.get(o.uid);
+      if (!row) { row = { uid: o.uid, item: o.itemId, pressedTick: tick, waitTicks: 0, servedTick: null, byFloor: false, stillWaiting: false, dropped: false, lastPhase: o.phase, lastTick: tick }; orders.set(o.uid, row); }
+      if (o.phase === "waiting") row.waitTicks += 1;
+      row.lastPhase = o.phase; row.lastTick = tick;
+    }
+    for (const b of world.shop.bought) { const row = orders.get(b.uid); if (row && row.servedTick === null) row.servedTick = tick; }
+    for (const h of world.game.happenings) if (h.kind === "move_refused" && h.tried === "spend") refusedSpends += 1;
+    const standing = world.things.list.filter((t) => t && t.where !== "away" && typeof t.data?.bought === "string");
+    for (const t of standing) if (t.data.on === "floor" || t.where === "floor") { const row = orders.get(t.data.bought as string); if (row) row.byFloor = true; }
+    mostStanding = Math.max(mostStanding, standing.length);
+    // an order named to go on this tick (world.shop.gone): how far each of its things is from straight ahead of the head
+    for (const uid of world.shop.gone) {
+      named += 1;
+      for (const t of standing) if (t.data.bought === uid) {
+        namedThings += 1;
+        const off = degreesOff(world.hands.head, t.p);
+        nearestNamed = nearestNamed === null ? off : Math.min(nearestNamed, off);
+      }
+    }
+    mostByFloor = Math.max(mostByFloor, new Set(standing.filter((t) => t.where === "floor").map((t) => t.data.bought)).size);
+    const q = world.hands.head.q;
+    headYawMoved = Math.max(headYawMoved, (2 * Math.acos(Math.min(1, Math.abs(q[0] * yaw0[0] + q[1] * yaw0[1] + q[2] * yaw0[2] + q[3] * yaw0[3]))) * 180) / Math.PI);
+  }
+  const inQueue = new Map(shop.buying.queue.map((o) => [o.uid, o.phase]));
+  for (const row of orders.values()) {
+    row.stillWaiting = inQueue.get(row.uid) === "waiting";
+    row.dropped = row.servedTick === null && !inQueue.has(row.uid);
+  }
+  nights.push({ seed, ticks: tick, over: world.game.over, presses, orders: [...orders.values()], mostStanding, mostByFloor, headYawMoved: +headYawMoved.toFixed(1), refusedSpends, named, namedThings, nearestNamedDegrees: nearestNamed === null ? null : +(nearestNamed as number).toFixed(1) });
+}
+
+const pct = (sorted: number[], p: number): number => (sorted.length === 0 ? 0 : sorted[Math.min(sorted.length - 1, Math.ceil(p * sorted.length) - 1)]);
+const all = nights.flatMap((n) => n.orders);
+const served = all.filter((o) => o.servedTick !== null);
+const waits = served.map((o) => o.waitTicks).sort((a, b) => a - b);
+const waitsOfWaited = served.filter((o) => o.waitTicks > 0).map((o) => o.waitTicks).sort((a, b) => a - b);
+const still = all.filter((o) => o.stillWaiting);
+const summary = {
+  commit, linesTimed: read.said, cap: SHOP_CAP, nights: NIGHTS, menu, items, every, first, to: toFlag, head: headKind,
+  orders: all.length, served: served.length, dropped: all.filter((o) => o.dropped).length, stillWaitingAtTheEnd: still.length,
+  droppedLastSeen: nights.flatMap((n) => n.orders.filter((o) => o.dropped).map((o) => `seed ${n.seed} ${o.item} ${o.lastPhase} on tick ${o.lastTick} of ${n.ticks}`)).join("; "),
+  waitedAndNeverServed: nights.flatMap((n) => n.orders.filter((o) => o.servedTick === null && o.waitTicks > 0).map((o) => `seed ${n.seed} ${o.item}: pressed on tick ${o.pressedTick}, waiting ${secs(o.waitTicks)} s, last seen ${o.lastPhase} on tick ${o.lastTick} of ${n.ticks}${n.over ? " (the night over)" : ""}`)),
+  queuedBehindAndNeverServed: nights.map((n) => n.orders.filter((o) => o.servedTick === null && o.waitTicks === 0).length),
+  servedThatWaited: waitsOfWaited.length,
+  waitSecondsPerServedOrder: { median: secs(pct(waits, 0.5)), nineInTen: secs(pct(waits, 0.9)), longest: secs(waits[waits.length - 1] ?? 0) },
+  waitSecondsOfThoseThatWaited: { median: secs(pct(waitsOfWaited, 0.5)), nineInTen: secs(pct(waitsOfWaited, 0.9)), longest: secs(waitsOfWaited[waitsOfWaited.length - 1] ?? 0) },
+  stillWaitingSecondsSoFar: still.map((o) => secs(o.waitTicks)).sort((a, b) => a - b),
+  ordersByFloorANight: nights.map((n) => n.orders.filter((o) => o.byFloor).length),
+  mostStanding: Math.max(...nights.map((n) => n.mostStanding)), mostByFloor: Math.max(...nights.map((n) => n.mostByFloor)),
+  ordersNamedToGo: nights.reduce((a, n) => a + n.named, 0), viewDegrees: SHOP_CAP_VIEW_DEGREES,
+  nearestNamedDegrees: nights.reduce((a: number | null, n) => (n.nearestNamedDegrees === null ? a : a === null ? n.nearestNamedDegrees : Math.min(a, n.nearestNamedDegrees)), null),
+};
+writeFileSync(join(outDir, "capnights.json"), JSON.stringify({ summary, nights }, null, 1) + "\n");
+const md = [
+  `# The cap over the ten played nights, at ${commit}`,
+  "",
+  `Lines: ${read.said}. Nights: ${NIGHTS.preset}, seeds ${NIGHTS.seeds.join(", ")}, the made-up player's hands playing; each to ${toFlag === "end" ? "its end" : `tick ${TO}`}.`,
+  `Buys: \`shop.buy:<item>\`, one every ${every} ticks from tick ${first}, ${menu === "all" ? "the eighteen of the menu, round and round" : "the nine of tests/table.shopdraws.test.ts, once each"}, turned by one with each seed. Head: ${headKind === "sweep" ? `made up: ${SWEEP.rest} ticks at the table, then ${SWEEP.yaw} degrees to the player's left at ${SWEEP.step} degrees a tick, ${SWEEP.away} ticks away, and back` : "the night's own"}.`,
+  "",
+  `Orders ${summary.orders}: served ${summary.served}, in the queue and then gone with no serve ${summary.dropped} (last seen: ${summary.droppedLastSeen || "none"}), still waiting on the last tick ${summary.stillWaitingAtTheEnd}. Served orders that waited at all: ${summary.servedThatWaited}.`,
+  `The wait of a served order, seconds: median ${summary.waitSecondsPerServedOrder.median}, 9 in 10 ${summary.waitSecondsPerServedOrder.nineInTen}, longest ${summary.waitSecondsPerServedOrder.longest}.`,
+  `Of the served orders that waited, seconds: median ${summary.waitSecondsOfThoseThatWaited.median}, 9 in 10 ${summary.waitSecondsOfThoseThatWaited.nineInTen}, longest ${summary.waitSecondsOfThoseThatWaited.longest}.`,
+  `Orders that waited and were never served: ${summary.waitedAndNeverServed.join("; ") || "none"}. Orders never served that did not wait themselves (in the queue behind, first in first out), a night: ${summary.queuedBehindAndNeverServed.join(", ")}.`,
+  `Still waiting on the last tick, seconds so far: ${summary.stillWaitingSecondsSoFar.join(", ") || "none"}.`,
+  `Most bought things standing at once ${summary.mostStanding}; most orders by the floor at once ${summary.mostByFloor}.`,
+  `Orders named to go for room: ${summary.ordersNamedToGo}; the nearest of their things to straight ahead of the head on the tick it was named: ${summary.nearestNamedDegrees ?? "none"} degrees (a thing within ${SHOP_CAP_VIEW_DEGREES} degrees is not named).`,
+  "",
+  "| seed | ticks played | night over | presses | orders | served | dropped | still waiting | by the floor | waited (s, each served order that waited) | most standing | most by the floor | the head turned at most (degrees) | spends refused | orders named to go | their things | the nearest of them to straight ahead (degrees) |",
+  "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+  ...nights.map((n) => `| ${n.seed} | ${n.ticks} | ${n.over ? "yes" : "no"} | ${n.presses} | ${n.orders.length} | ${n.orders.filter((o) => o.servedTick !== null).length} | ${n.orders.filter((o) => o.dropped).length} | ${n.orders.filter((o) => o.stillWaiting).map((o) => `${o.item} ${secs(o.waitTicks)} s`).join(", ") || "0"} | ${n.orders.filter((o) => o.byFloor).length} | ${n.orders.filter((o) => o.servedTick !== null && o.waitTicks > 0).map((o) => `${o.item} ${secs(o.waitTicks)}`).join(", ") || "none"} | ${n.mostStanding} | ${n.mostByFloor} | ${n.headYawMoved} | ${n.refusedSpends} | ${n.named} | ${n.namedThings} | ${n.nearestNamedDegrees ?? "none"} |`),
+  "",
+];
+writeFileSync(join(outDir, "capnights.md"), md.join("\n"));
+console.log(md.join("\n"));
