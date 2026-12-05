@@ -20,7 +20,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
  * Whether a bought thing is drawn in the lamp's shadow pass on the rough tier. THE ONE PLACE: every shape of every
  * bought thing the shop draws on the rough tier takes its `castShadow` from this. The film tier does not read it.
  */
-export const ROUGH_THINGS_CAST_SHADOW = false;
+export const ROUGH_THINGS_CAST_SHADOW = true;
 
 /** How many pairs of roughness and metalness the shop's small picture holds. */
 export const ROUGH_TABLE_WIDTH = 256;
