@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // The lamp's shadow bias judged on the men's faces and the player's hands (the lead's B522 1, B507 3).
-//   node pipeline/look/bench/whole_game_join1/bias.mjs --tier film|rough --tag before|after [--seat]
+//   node pipeline/look/bench/whole_game_join1/bias.mjs --tier film|rough --tag before|after [--seat] [--no-hands]
 // Run once on the commit before the bias and once on the commit with it, each from a clean tree. Draws, on
 // take hand.before-draw, frame 33 (every man at rest), from the seat's own eye place (room.v1):
 //   bias_<tag>_<man>_3x_<tier>.png   each man at 3 times the seat view's size, aimed 0.08 m under his head mount
-//   bias_<tag>_hands_<tier>.png      the player's own hands from the seat's eye, aimed at them
+//   bias_<tag>_hands_<tier>.png      the player's own hands from the seat's eye, aimed at them (left out with --no-hands)
 //   bias_<tag>_seat_<tier>.png       the seat view whole, with --seat
 // No text is drawn in any picture. The record of each names the commit, the lamp's shadowBias as
 // config/look.json has it on that commit, and what hangs on each head mount (a built head or a stand-in).
@@ -76,9 +76,11 @@ try {
     await save(`${man}_3x`, { view: "free camera", camera, times: TIMES, headMount: head });
     await page.evaluate(() => window.vrPoker.setCamera(null));
   }
-  await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), HANDS_CAM);
-  await save("hands", { view: "free camera", camera: HANDS_CAM });
-  await page.evaluate(() => window.vrPoker.setCamera(null));
+  if (!a.has("no-hands")) {
+    await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), HANDS_CAM);
+    await save("hands", { view: "free camera", camera: HANDS_CAM });
+    await page.evaluate(() => window.vrPoker.setCamera(null));
+  }
   for (const l of consoleLines.filter((l) => /^(warning|error|pageerror)/.test(l)).slice(-8)) console.log("  page " + l);
 } catch (e) {
   code = 1;

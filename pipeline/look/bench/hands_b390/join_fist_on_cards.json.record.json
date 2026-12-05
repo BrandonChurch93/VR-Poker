@@ -1,0 +1,7 @@
+{
+  "tool": "npx tsx pipeline/look/bench/hands_tools/knock_grid.ts --out join_fist_on_cards.json",
+  "commit": "a1c50a64a975126b6a6bd6a829d50350fa88bf09",
+  "changes": 0,
+  "commitIs": "a scratch merge, not pushed: origin/agent/whole-game f936b8f01613687477bc8311e2ba7f300d41acde with agent/blender-hands 11724e88eb679517022517ed3e2c42b3bf8bfb56 (B390 point 3 i); no conflict",
+  "seed": 14
+}

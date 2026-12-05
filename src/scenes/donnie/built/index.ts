@@ -1,7 +1,8 @@
 // THE BUILT DONNIE FOR THE GAME, behind one drawer function:
 //   export const system = makeManSystem(DONNIE, { drawer: builtDonnie() });
-// Loads Donnie's shipped body GLB (with skeleton, seated/table actions, and Phase 4 clean clay stand-in head).
-// Falls back cleanly to the procedural stand-in drawer if files are absent or fail to load.
+// Loads Donnie's shipped body GLB (skeleton, seated/table actions) and his built head (the face shapes).
+// When a file is absent or fails to load, the error is printed (console.error) and the procedural stand-in is
+// drawn whole: his built body is never drawn with a plain ball for a head (the lead's ruling B480).
 import type { Ctx, FrameInfo, Stage, World } from "../../../core/world";
 import { shippedHeadUrl } from "../../../faces/names";
 import type { Character } from "../../sal/puppet/character";
@@ -42,7 +43,7 @@ export const setDonnieStepped = (on: boolean): void => {
   stepped = on;
 };
 
-/** Shipped Donnie asset addresses on a site (Phase 4: body GLB with stand-in head; Phase 5 adds head). */
+/** Shipped Donnie asset addresses on a site: his body and his head. */
 export const shippedDonnieFiles = (site: string): BuiltDonnieFiles => ({
   body: `${site}assets/men/donnie-body`,
   ...(HEAD_FILES_ON_MAIN ? { head: shippedHeadUrl(site, "Donnie") } : {}),
@@ -73,7 +74,10 @@ export const builtDonnie =
         stepped,
       });
     } catch (e) {
-      return asBefore(`Donnie's built body file was not found or did not join: ${e instanceof Error ? e.message : String(e)}`);
+      // Said aloud, not only kept in the state: a built file that was asked for and is not there (B480).
+      const why = `a built file of Donnie's was not found or did not join: ${e instanceof Error ? e.message : String(e)}`;
+      console.error(why);
+      return asBefore(why);
     }
     const { seatDonnie } = await import("./man");
     seatDonnie(man, ctx.config);

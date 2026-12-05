@@ -1,0 +1,4 @@
+       × a card that moves more than 2 mm under the fist between the strike and the lift: none; 1 mm: one 829ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: card.50 moved 3 mm under the fist: no knock move: expected [ 68 ] to deeply equal []
+      Tests  1 failed | 43 skipped (44)

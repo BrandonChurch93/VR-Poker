@@ -21,6 +21,7 @@ const BROWSER_TESTS = [
   "tests/engine.headset.test.ts",
   "tests/engine.headsetgrade.test.ts",
   "tests/join.glass.test.ts",
+  "tests/join.heads.test.ts",
   "tests/livesound.browser.test.ts",
   "tests/page.contextlost.test.ts",
   "tests/page.seatpress.test.ts",

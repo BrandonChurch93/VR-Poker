@@ -55,6 +55,13 @@ export const LANDING = {
   handBox: { x0: 0.07, x1: 0.21, z0: 0.3, z1: 0.62 },
   /** The most the middle of the arc is lifted; a place that needs more is not taken. */
   arcMostM: 0.45,
+  /**
+   * How far over the top of the tallest thing it passes over a carried thing's underside may rise when the
+   * arc has to be lifted for what lies between (ruling B411, 5: an arc rises no higher than the top of what
+   * it clears plus 50 mm; a place that can only be reached by a higher arc is out for that thing). The arc
+   * every way of its length has with nothing to pass over is not lifted, and is not weighed by this.
+   */
+  overTopMostM: 0.05,
   /** Things of one size whose middles lie within this of the first of them are one pile. */
   pileM: 0.012,
   /** The finer grid of the field that says, before anything is measured, which places are too tight. */
@@ -591,13 +598,18 @@ const overStretch = (a: Poly, b: Poly, ux: number, uz: number, clear: number): [
  * still beside as it comes down (within `LANDING.clearM` of it at `down`, as a place with less room allows)
  * is cleared for the stretch it is truly over it. A thing on a computed way counts where it will stop, as
  * in `blockersOf`.
+ *
+ * Infinity when the lift that clears them would carry its underside more than `LANDING.overTopMostM` over
+ * the top of the tallest of them (ruling B411, 5): no arc is allowed, and the place is out for this thing.
  */
 export const arcOver = (list: readonly Thing[], kind: Kind, from: Vec3, down: Flat, except: ReadonlySet<string> = new Set(), yaw?: number): number => {
   const half = kind.size[1] / 2;
   const sweep = sweepOf(kind);
   const far = Math.hypot(down[0] - from[0], down[1] - from[2]);
   const endY = TABLE.feltY + half;
-  let arc = plainArc(far);
+  const plain = plainArc(far);
+  let arc = plain;
+  let topMost = -Infinity;
   if (far < 1e-9) return arc;
   const ux = (down[0] - from[0]) / far;
   const uz = (down[1] - from[2]) / far;
@@ -623,9 +635,21 @@ export const arcOver = (list: readonly Thing[], kind: Kind, from: Vec3, down: Fl
       const straight = from[1] + (endY - from[1]) * s;
       const need = (top + LANDING.clearM + half - straight) / (4 * s * (1 - s));
       if (need > arc) arc = need;
+      if (top > topMost) topMost = top;
     }
   }
+  // Lifted for what lies between: the underside rises no higher than the tallest of them plus `overTopMostM`.
+  if (arc > plain + 1e-12 && riseOf(from[1] - half - TABLE.feltY, arc) > topMost - TABLE.feltY + LANDING.overTopMostM + 1e-12) return Infinity;
   return arc;
+};
+/**
+ * The most a carried thing's underside is over the felt on its way (cards.ts, `pathAt`): it leaves `start`
+ * over the felt, comes down onto it, and the middle of its way is lifted by `arc`.
+ */
+export const riseOf = (start: number, arc: number): number => {
+  if (arc <= 0 || 4 * arc <= start) return Math.max(0, start);
+  const s = (1 - start / (4 * arc)) / 2;
+  return start * (1 - s) + 4 * arc * s * (1 - s);
 };
 
 /**

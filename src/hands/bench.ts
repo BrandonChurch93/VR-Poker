@@ -7,7 +7,7 @@ import type { HandSide, InputSource, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { gameSystem, type GameSetup } from "../game/system";
 import { fakeTable, type FakeTable } from "./fake-table";
-import { depthInHeld, genericGripFor, gripFor, isWrapped } from "./grips";
+import { depthInHeld, genericGripFor, gripFor, heldAs, isWrapped } from "./grips";
 import { dist } from "./math";
 import { movesSystem } from "./moves";
 import { HAND, handPoints, shownCurls, thumbChain } from "./skeleton";
@@ -57,7 +57,7 @@ export const thumbFromSeat = (world: Readonly<World>, side: HandSide, table: Fak
   if (!shape) return null;
   const grip = m.wrapped === true || !isWrapped(shape) ? gripFor(side, shape) : genericGripFor(side, shape);
   const tip = thumbChain(side, hand.curl[0], m.around ?? 0)[3];
-  return Math.max(0, dist(tip, grip.thumbSeat) - HAND.tipRadius);
+  return Math.max(0, dist(tip, heldAs(grip, hand.wrist.q).thumbSeat) - HAND.tipRadius);
 };
 const balls = (world: Readonly<World>, side: HandSide): { c: Vec3; r: number }[] => {
   const hand = world.hands[side];

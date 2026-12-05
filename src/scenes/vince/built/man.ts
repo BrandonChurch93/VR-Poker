@@ -1,13 +1,17 @@
-// THE BUILT VINCE BODY, POSED FOR ONE TICK (Phase 4: body, skeleton, seated/table actions, and clay stand-in head
-// on `vince_head_mount`; finished head & face shapes wait for Brandon's answer at stop 1 per kit/08-BUILD-ORDER.md).
+// THE BUILT VINCE, POSED FOR ONE TICK: his body (skeleton, seated/table actions) and, when it is given, his built
+// head hung on `vince_head_mount` with the faces' reader driving its shapes, its eyes and the turn of `neck` and
+// `head` (the lead's ruling B480). Joined without a head (a test of the body alone), the body's stand-in ovoid stays.
 // three.js and no drawing: both browser and Node tests run it.
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
 import type { World } from "../../../core/world";
-import { bodyOf, type Body } from "../../../faces/body";
+import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
+import { faceAt } from "../../../faces/face";
+import { applyFace, type Head } from "../../../faces/head";
+import type { Face, Performance } from "../../../faces/types";
 import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
-import { frameOf } from "../../sal/puppet/pose";
+import { frameOf, poseOf } from "../../sal/puppet/pose";
 import { performanceAt, type Now } from "./played";
 
 export const BREATH_M = VINCE.idle.breathM;
@@ -34,15 +38,25 @@ export interface JoinOptions {
   animations: readonly THREE.AnimationClip[];
   /** The tier drawn. Given as "rough", his glass is made without three.js `transmission` (puppet/props.ts). */
   tier?: Tier;
+  /** His built head (src/faces/head.ts). Left out (a test of the body alone), the stand-in ovoid stays on the mount. */
+  head?: Head;
+  /** The baked faces of his lines, by line id. Left out: every line plays with a resting mouth. */
+  lines?: { get(id: string | null | undefined): Performance | null };
+  /** False: the face moves smoothly. Left out or true: in steps of faces.stepHz. */
+  stepped?: boolean;
 }
 
 export interface DrawOptions {
   /** For a bench or test: play this performance at this step, whatever world.men.Vince says. */
   play?: { name: string; step: number };
+  /** For a bench or test: this face, whatever the reader would give. */
+  face?: Face;
 }
 
 export interface Shown {
   now: Now;
+  /** The face that was put on his head this tick; null when no head is mounted. */
+  face: Face | null;
   /** What was done, in the order it was done: the tests read it. */
   order: string[];
 }
@@ -52,8 +66,12 @@ export interface BuiltVince {
   root: THREE.Group;
   /** The faces/body contract handles: neck, head, vince_head_mount, vince_hold_L, vince_hold_R. */
   body: Body;
-  /** Clean clay stand-in head mesh mounted until stop 1 (can be hidden when finished head mounts on `body.mount`). */
+  /** His built head, or null when he was joined without one. */
+  head: Head | null;
+  /** The body file's stand-in ovoid. With a built head it is taken off the mount (its `parent` is null). */
   standinHead: THREE.Object3D;
+  /** True: the face in steps of faces.stepHz. The body's pose is on the puppet step either way. */
+  stepped: boolean;
   /** Seat-side table props (card fan in left hand, whiskey glass on table / in right hand during sip). */
   props: VinceSeatProps;
   /** Every performance name of the body's file. */
@@ -70,9 +88,19 @@ export interface BuiltVince {
 
 const _man = new THREE.Quaternion();
 const _parent = new THREE.Quaternion();
+const _now = new THREE.Quaternion();
+const _want = new THREE.Quaternion();
+const _back = new THREE.Quaternion();
+const _about = new THREE.Quaternion();
 const _v = new THREE.Vector3();
 const _a = new THREE.Vector3();
+const _b = new THREE.Vector3();
 const UP = new THREE.Vector3(0, 1, 0);
+const _keepNeck = new THREE.Quaternion();
+const _keepHead = new THREE.Quaternion();
+const _keepChest = new THREE.Quaternion();
+const _turn = new THREE.Quaternion();
+const _euler = new THREE.Euler();
 
 const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
   const clips = new Map<string, Clip>();
@@ -122,6 +150,17 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   const standinHead = options.body.getObjectByName(STANDIN_HEAD_NAME);
   if (!standinHead) throw new Error(`built Vince: the body's file holds no stand-in head named ${STANDIN_HEAD_NAME}`);
   const props = attachVinceProps(root, body, c, options.tier);
+  const head = options.head ?? null;
+  if (head) {
+    // The built head takes the stand-in's place on the mount: the ovoid leaves the scene (B480), it is not hidden.
+    standinHead.removeFromParent();
+    mountHead(body, head);
+  }
+  // How the bone `head` stands in the man's own axes at rest: the reader is told his head's turn against it.
+  const headRest = new THREE.Quaternion();
+  root.updateMatrixWorld(true);
+  root.getWorldQuaternion(_man);
+  body.head.getWorldQuaternion(headRest).premultiply(_man.invert());
 
   const bones: THREE.Object3D[] = [];
   options.body.traverse((o) => void ((o as THREE.Bone).isBone && bones.push(o)));
@@ -147,6 +186,17 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     }
   };
 
+  const yawOnTop = (bone: THREE.Object3D, yaw: number): void => {
+    root.getWorldQuaternion(_man);
+    _back.copy(_man).invert();
+    _about.setFromAxisAngle(UP, yaw);
+    bone.getWorldQuaternion(_now);
+    _want.copy(_man).multiply(_about).multiply(_back).multiply(_now);
+    if (bone.parent) bone.parent.getWorldQuaternion(_parent);
+    else _parent.identity();
+    bone.quaternion.copy(_parent.invert()).multiply(_want);
+  };
+
   const riseOnTop = (bone: THREE.Object3D, m: number): void => {
     root.getWorldQuaternion(_man);
     _v.copy(UP).applyQuaternion(_man);
@@ -169,20 +219,92 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     root.updateMatrixWorld(true);
     order.push("action");
 
-    // 2. Deterministic stepped chest breath on top (pure function of tick & Vince's idle period).
+    // 2. With his built head: the faces' reader gives the face of this tick (his line's shapes, the blink, where
+    // the eyes go: the player's seat at rest), the head takes it, and `neck` and `head` are turned on top of the
+    // action's pose. Without a head nothing of this runs and the body is posed as before.
+    let face: Face | null = null;
+    if (head) {
+      face = o.face ?? null;
+      if (!face) {
+        if (head.eyes.left && head.eyes.right) {
+          _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
+        } else {
+          body.mount.getWorldPosition(_v);
+        }
+        // The seat's frame is the mount's own, as the action left it: the head's file hangs on the mount with no
+        // turn, so its +z is where the face points before any look (the mount stands 2.08 degrees off the bone
+        // `head` in his body's file; with the bone's frame the eyes came to rest that much off their aim).
+        body.mount.getWorldQuaternion(_want);
+        const forward = _a.set(0, 0, 1).applyQuaternion(_want).toArray();
+        const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
+        const told = poseOf(s, tick, world.seed, VINCE, c);
+        let eyeHalfM: number | undefined;
+        const read = (): Face =>
+          faceAt({
+            man: "Vince",
+            world,
+            tick,
+            config: c,
+            performance: options.lines?.get(s.lineId) ?? null,
+            lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+            seat: { eyes: [_v.x, _v.y, _v.z], forward, up, eyeHalfM },
+            body: { puff: told.puff, smile: told.smile, brow: told.brow },
+            stepped: man.stepped,
+            head: head.numbers,
+          });
+        face = read();
+        if (head.eyes.left && head.eyes.right) {
+          // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
+          // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
+          // they stood before it the eyeballs came to rest 3 to 5 degrees off the point (MEASURED). The bones
+          // are put back before the second reading is applied, so every turn is still made once.
+          _keepNeck.copy(body.neck.quaternion);
+          _keepHead.copy(body.head.quaternion);
+          _keepChest.copy(chest.quaternion);
+          applyBody(body, face);
+          yawOnTop(chest, face.shoulders.yaw);
+          root.updateMatrixWorld(true);
+          _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
+          eyeHalfM = _a.distanceTo(_b) / 2;
+          // The frame of the second reading: the one from which the reader's own turn of the head and the shoulders
+          // lands on the mount as the bones really left it. (The bones turn about the man's upright; the mount
+          // leans some degrees with the action's pose, and read from the leaning frame the eyes came out low.)
+          _turn.setFromEuler(_euler.set(face.head.pitch, face.head.yaw + face.shoulders.yaw, 0, "YXZ")).invert();
+          body.mount.getWorldQuaternion(_want).multiply(_turn);
+          _a.set(0, 0, 1).applyQuaternion(_want).toArray(forward);
+          _b.set(0, 1, 0).applyQuaternion(_want).toArray(up);
+          body.neck.quaternion.copy(_keepNeck);
+          body.head.quaternion.copy(_keepHead);
+          chest.quaternion.copy(_keepChest);
+          root.updateMatrixWorld(true);
+          face = read();
+        }
+      }
+      order.push("faceAt");
+      applyFace(head, face);
+      order.push("applyFace");
+      applyBody(body, face);
+      order.push("applyBody");
+      // The shoulders' share of a big look, on the bone that carries both arms and the neck: the reader took it
+      // off the head's and the eyes' turns, so without it the eyes stop that much short of their aim.
+      yawOnTop(chest, face.shoulders.yaw);
+      order.push("shoulders");
+    }
+
+    // 3. Deterministic stepped chest breath on top (pure function of tick & Vince's idle period).
     const stepTick = Math.floor(tick / k) * k;
     const tSec = stepTick / clock.tickHz;
     const breathPhase = Math.sin((2 * Math.PI * tSec) / VINCE.idle.breathSeconds);
     riseOnTop(chest, BREATH_M * breathPhase);
     order.push("breath");
 
-    // 3. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
+    // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
     const holdingCards = world.game?.view ? world.game.view.stillIn.includes("Vince") : true;
     props.update(now.name, now.step, holdingCards);
     order.push("props");
 
     root.updateMatrixWorld(true);
-    return { now, order };
+    return { now, face, order };
   };
 
   const dispose = (): void => {
@@ -201,7 +323,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     for (const m of mats) m.dispose();
   };
 
-  return { root, body, standinHead, props, names, clips, bones, drawAt, pose, dispose };
+  const man: BuiltVince = { root, body, head, standinHead, stepped: options.stepped !== false, props, names, clips, bones, drawAt, pose, dispose };
+  return man;
 };
 
 /** Places Vince on his seat in the room: hips over (0, 0), floor at y = 0, facing +z in local GLB space. */
