@@ -4,7 +4,11 @@
     "mouthSmile": {
       "pair": true,
       "why": "MEASURED Dec 5 on the laugh beside F2 (same metres a pixel, a 10 mm grid over both): my mouth corners at x -49 / +49, z -100 mm; the sheet's at about -57 / +53, z -92 to -95. The template's smile moves the corner (11.9, 15.0, 17.1) mm; it is made larger round the corner.",
-      "ops": [{"do": "amplify", "c": [43, -112], "r": 32, "by": 0.45}]
+      "ops": [{"do": "amplify", "c": [43, -112], "r": 32, "by": 0.45},
+              {"do": "groove", "w": 5.0, "depth": 4.0, "pts": [[30.7, -49.2], [36, -57], [40, -75], [47.7, -90], [50, -109.6], [55, -123.4]],
+               "why": "the fold from the nose wing round the mouth corner. The sheet's laugh has it at (36,-42) (44,-50) (52,-62) (60,-78) (66,-92) (68,-108) mm; these are the rest places of the skin that the laugh carries there"},
+              {"do": "swell", "c": [57, -58], "r": 30, "h": 6.0,
+               "why": "the cheek outside that fold stands up as a ball in the sheet's laugh (its middle at about (62,-45)); mine was flat there"}]
     },
     "mouthLowerDown": {
       "pair": true,
