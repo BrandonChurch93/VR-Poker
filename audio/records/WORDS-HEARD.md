@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 207 cut files heard; 193 pass (13 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
+Counts: 208 cut files heard; 194 pass (13 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -50,7 +50,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (193)
+## Passed (194)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -206,6 +206,7 @@ None.
 | `A9.22` | rest9 | Trips. | Trips. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A9.24` | rest9 | Trips! I got trips, look, trips! | Trips! I got trips! Look! Trips! | not needed | passed |
 | `A9.30` | rest9 | Flush! They all match! | Flush they all match | not needed | passed |
+| `A9.32` | rest9 | Full house. Sorry. | Full House, sorry. | not needed | passed |
 | `A10.08` | rest9 | Yes! | Yes! | not needed | passed |
 | `A10.13` | rest9 | Look at that pile. That's a boat payment. | Look at that pile! That's a boat payment! | not needed | passed |
 | `A10.20` | rest9 | I'm rich — temporarily. | I'm rich, temporarily. | not needed | passed |

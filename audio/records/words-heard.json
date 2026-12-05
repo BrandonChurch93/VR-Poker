@@ -31464,6 +31464,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 4:15 AM MT",
    "file": "out/work/sound/rest-cuts/A9.01.take1/A9.01.wav"
+  },
+  "715d7b7cb35391d2dcf91a6fe92142585ae89c61c7cab68cf92789e3caf5ee8a:small.en": {
+   "text": "Full House. Sorry.",
+   "words": [
+    {
+     "w": "Full",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.876
+    },
+    {
+     "w": "House.",
+     "start": 0.34,
+     "end": 0.74,
+     "p": 0.712
+    },
+    {
+     "w": "Sorry.",
+     "start": 1.22,
+     "end": 1.58,
+     "p": 0.979
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:16 AM MT",
+   "file": "audio/voice/source/A9.32.take1.wav"
+  },
+  "309604ddd6396237e407c509ece05c89543da8eaad62fb3b073fd0b99a888cff:small.en": {
+   "text": "Full House, sorry.",
+   "words": [
+    {
+     "w": "Full",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.897
+    },
+    {
+     "w": "House,",
+     "start": 0.28,
+     "end": 0.68,
+     "p": 0.681
+    },
+    {
+     "w": "sorry.",
+     "start": 1.14,
+     "end": 1.5,
+     "p": 0.892
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:16 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.32.take1/A9.32.wav"
   }
  },
  "rows": {
@@ -41523,6 +41575,48 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 4:15 AM MT"
+  },
+  "A9.32": {
+   "id": "A9.32",
+   "piece": "rest9",
+   "take": "A9.32.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Full house. Sorry.",
+   "cut": {
+    "file": "audio/voice/source/A9.32.take1.wav",
+    "start": 0.07,
+    "end": 1.95
+   },
+   "sha256": "309604ddd6396237",
+   "first": {
+    "model": "small.en",
+    "heard": "Full House, sorry.",
+    "pass": true,
+    "want": [
+     "full",
+     "house",
+     "sorry"
+    ],
+    "got": [
+     "full",
+     "house",
+     "sorry"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:16 AM MT"
   }
  }
 }

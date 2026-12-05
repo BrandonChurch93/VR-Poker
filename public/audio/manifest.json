@@ -7753,6 +7753,49 @@
     ]
    }
   },
+  "A9.32": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A9.32",
+     "seconds": 1.88,
+     "loop": null,
+     "lufs": -17.6,
+     "peakDb": -2.8,
+     "index": 0,
+     "id": "A9.32",
+     "take": 1,
+     "source": "audio/voice/cuts/A9.32.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.76
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+     {
+      "w": "Full",
+      "start": 0.101,
+      "end": 0.323
+     },
+     {
+      "w": "house.",
+      "start": 0.364,
+      "end": 0.647
+     },
+     {
+      "w": "Sorry.",
+      "start": 1.314,
+      "end": 1.678
+     }
+    ]
+   }
+  },
   "A10.08": {
    "kind": "line",
    "pieces": [
@@ -44603,6 +44646,98 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Flush!\" starts at 0.202 s, the file sounds from 0.03 s, 0.172 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "A9.32",
+    "piece": "A9.32",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A9.32.wav",
+    "gainDb": 0,
+    "seconds": 1.88,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.76
+     },
+     "firstWordAfterSound": 0.071,
+     "movedBy": {
+      "start": {
+       "w": "Full",
+       "by": 0.133,
+       "timing": 0.234,
+       "tool": 0.101
+      },
+      "end": {
+       "w": "house.",
+       "by": 0.163,
+       "timing": 0.81,
+       "tool": 0.647
+      }
+     },
+     "words": [
+      {
+       "w": "Full",
+       "start": 0.101,
+       "end": 0.323
+      },
+      {
+       "w": "house.",
+       "start": 0.364,
+       "end": 0.647
+      },
+      {
+       "w": "Sorry.",
+       "start": 1.314,
+       "end": 1.678
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A9.32.ogg",
+      "bytes": 15665,
+      "sha256": "945103208c66657d",
+      "seconds": 1.88,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 90240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.880 s on disk against 1.880 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.6,
+      "timing": "public/audio/opus/voice/A9.32.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A9.32.mp3",
+      "bytes": 15572,
+      "sha256": "7688968d184d5c00",
+      "seconds": 1.88,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 90240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.880 s on disk against 1.880 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.8,
+      "timing": "public/audio/mp3/voice/A9.32.json"
+     }
+    }
    },
    {
     "id": "A10.08",
