@@ -16668,6 +16668,46 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 1:28 AM MT",
    "file": "out/work/sound/rest-cuts/A6.12.take1/A6.12.wav"
+  },
+  "01465d5766841ed43374c462d427f09df989685f557a97a78b00082ed03fe703:small.en": {
+   "text": "KID, TODAY!",
+   "words": [
+    {
+     "w": "KID,",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.771
+    },
+    {
+     "w": "TODAY!",
+     "start": 0.74,
+     "end": 0.94,
+     "p": 0.793
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:28 AM MT",
+   "file": "audio/voice/source/A4.03.take1.wav"
+  },
+  "efbf8bf1ce9e5e89808e3f8e514846cd53f71ea3de30cb20d2b806fe91626e30:small.en": {
+   "text": "KID, TODAY!",
+   "words": [
+    {
+     "w": "KID,",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.758
+    },
+    {
+     "w": "TODAY!",
+     "start": 0.72,
+     "end": 0.92,
+     "p": 0.806
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:28 AM MT",
+   "file": "out/work/sound/rest-cuts/A4.03.take1/A4.03.wav"
   }
  },
  "rows": {
@@ -21725,6 +21765,46 @@
     ],
     "got": [
      "raise"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:28 AM MT"
+  },
+  "A4.03": {
+   "id": "A4.03",
+   "piece": "rest9",
+   "take": "A4.03.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Kid, today!",
+   "cut": {
+    "file": "audio/voice/source/A4.03.take1.wav",
+    "start": 0.02,
+    "end": 1.51
+   },
+   "sha256": "efbf8bf1ce9e5e89",
+   "first": {
+    "model": "small.en",
+    "heard": "KID, TODAY!",
+    "pass": true,
+    "want": [
+     "kid",
+     "today"
+    ],
+    "got": [
+     "kid",
+     "today"
     ],
     "missing": [],
     "twice": [],
