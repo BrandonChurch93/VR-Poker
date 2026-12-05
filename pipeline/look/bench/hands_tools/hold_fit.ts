@@ -8,7 +8,11 @@
 // turned `turn` degrees toward the thumb about the palm's own way, tilted `tilt` degrees (the cards' tops off the
 // palm) about the line across the cards, and rolled `roll` degrees about the cards' own up.
 // Prints, for each group of the hand's bones, which side of the cards it is on and by how much (see `measure`).
-// It measures; it changes nothing.
+// With --solve 1 (and --p --turn --roll [--tilt] --thumb c for a fan of five): the table of src/hands/grips.ts is
+// reckoned, for a fan of one to five cards. The top card stays where the five's top card is under the thumb's pad
+// (the cards behind it fan out from there), and each finger is curled until its skin is 0.25 mm in the back of the
+// cards, taken as the mean of the two tiers; a finger that never comes to a card takes --rest's curl.
+// It measures and prints; it changes no file.
 import fs from "node:fs";
 import path from "node:path";
 import * as THREE from "three";
@@ -81,9 +85,10 @@ const v = new THREE.Vector3(), l = new THREE.Vector3(), m = new THREE.Matrix4(),
  * For each group of bones, over its points that lie inside a card's outline: `front` is how far its deepest point is
  * behind that card's face (metres; positive: in or through the card from the front, negative: that far off in front),
  * `back` the same from the card's back, and `cut` the smaller of the two (positive: the card goes through the group).
- * The worst card is given. A group with no point over any card: -Infinity.
+ * The worst card is given. A group with no point over any card: -Infinity. `top` is `front` on the top card alone
+ * (the last one, which lies in front of the others), and `overTop` how many of the group's points lie over it.
  */
-export interface Measure { front: Record<Group, number>; back: Record<Group, number>; cut: Record<Group, number>; over: Record<Group, number> }
+export interface Measure { front: Record<Group, number>; back: Record<Group, number>; cut: Record<Group, number>; over: Record<Group, number>; top: Record<Group, number>; overTop: Record<Group, number> }
 export const measure = (clay: Clay, curl: FiveFingers, pinch: number, around: number, cards: Pose[]): Measure => {
   poseClayHand(clay.rig, clay.side, { p: [0, 0, 0], q: [0, 0, 0, 1] }, pinch, curl, around);
   clay.rig.root.updateMatrixWorld(true);
@@ -92,8 +97,9 @@ export const measure = (clay: Clay, curl: FiveFingers, pinch: number, around: nu
   const pts = new Float32Array(n * 3);
   for (let k = 0; k < n; k++) { clay.mesh.getVertexPosition(clay.index[k]!, v).applyMatrix4(clay.mesh.matrixWorld); pts[k * 3] = v.x; pts[k * 3 + 1] = v.y; pts[k * 3 + 2] = v.z; }
   const blank = () => Object.fromEntries(GROUPS.map((g) => [g, -Infinity])) as Record<Group, number>;
-  const front = blank(), back = blank(), cut = blank();
+  const front = blank(), back = blank(), cut = blank(), top = blank();
   const over = Object.fromEntries(GROUPS.map((g) => [g, 0])) as Record<Group, number>;
+  const overTop = Object.fromEntries(GROUPS.map((g) => [g, 0])) as Record<Group, number>;
   const half = CARD[1] / 2;
   for (const c of cards) {
     m.compose(new THREE.Vector3(...c.p), q4.set(...c.q), new THREE.Vector3(1, 1, 1)).invert();
@@ -104,6 +110,7 @@ export const measure = (clay: Clay, curl: FiveFingers, pinch: number, around: nu
       if (Math.abs(l.x) > CARD[0] / 2 || Math.abs(l.z) > CARD[2] / 2) continue;
       const g = clay.group[k]!;
       over[g]++;
+      if (c === cards[cards.length - 1]) overTop[g]++;
       if (l.y < lo[g]) lo[g] = l.y;
       if (l.y > hi[g]) hi[g] = l.y;
     }
@@ -113,18 +120,66 @@ export const measure = (clay: Clay, curl: FiveFingers, pinch: number, around: nu
       front[g] = Math.max(front[g], f);
       back[g] = Math.max(back[g], b);
       cut[g] = Math.max(cut[g], Math.min(f, b));
+      if (c === cards[cards.length - 1]) top[g] = f;
     }
   }
-  return { front, back, cut, over };
+  return { front, back, cut, over, top, overTop };
+};
+
+/** The plate of a fan of `n` whose top card lies where the top card of a fan of five held at `plate5` lies. */
+export const plateForCount = (plate5: Pose, n: number): Pose => {
+  const up5 = FAN.pivotM - FAN_PLATE_BELOW_MIDDLES_M;
+  const hold5q = qMul(plate5.q, qAxis([1, 0, 0], -Math.PI / 2));
+  const d5 = rot(plate5.q, [0, 0, up5]);
+  const pivot: Vec3 = [plate5.p[0] + d5[0], plate5.p[1] + d5[1], plate5.p[2] + d5[2]];
+  const faces = rot(hold5q, [0, 0, 1]);
+  const holdq = qMul(qAxis(faces, -(2 - (n - 1) / 2) * FAN.step), hold5q);
+  const lift = (5 - n) * FAN.layerM;
+  const q = qMul(holdq, qAxis([1, 0, 0], Math.PI / 2));
+  const d = rot(q, [0, 0, up5]);
+  return { p: [pivot[0] + faces[0] * lift - d[0], pivot[1] + faces[1] * lift - d[1], pivot[2] + faces[2] * lift - d[2]], q };
+};
+
+const FINGERS = ["index", "middle", "ring", "little"] as const;
+/** The four fingers' curls at which each one's skin is `aim` in the back of the cards (the mean of the clays given). */
+export const fitFingers = (clays: Clay[], thumb: number, around: number, cards: Pose[], rest: number[], aim = 0.00025): FiveFingers => {
+  const lo = [0, 0, 0, 0], hi = [0.95, 0.95, 0.95, 0.95];
+  for (let i = 0; i < 13; i++) {
+    const mid = lo.map((x, k) => (x + hi[k]!) / 2);
+    const rs = clays.map((c) => measure(c, [thumb, mid[0]!, mid[1]!, mid[2]!, mid[3]!], 0, around, cards));
+    FINGERS.forEach((g, k) => {
+      const b = rs.some((r) => r.back[g] === -Infinity) ? -Infinity : rs.reduce((a, r) => a + r.back[g], 0) / rs.length;
+      if (b > aim) hi[k] = mid[k]!; else lo[k] = mid[k]!;
+    });
+  }
+  const c = lo.map((x, k) => (x > 0.94 ? rest[k]! : x));
+  return [thumb, c[0]!, c[1]!, c[2]!, c[3]!];
+};
+
+const solve = async (side: HandSide, plate5: Pose, thumb: number, around: number, rest: number[]) => {
+  const clays = [await loadClay(side, "rough"), await loadClay(side, "film")];
+  const mm = (x: number) => (Number.isFinite(x) ? (x * 1000).toFixed(2) : "-");
+  for (let n = 5; n >= 1; n--) {
+    const plate = plateForCount(plate5, n);
+    const cards = cardsAt(plate, n);
+    const curl = fitFingers(clays, thumb, around, cards, rest);
+    const [r, f] = clays.map((c) => measure(c, curl, 0, around, cards));
+    console.log(`  // ${side}, ${n}: rough / film, mm in: pad ${mm(r!.front["thumb pad"])} / ${mm(f!.front["thumb pad"])}; ${FINGERS.map((g) => `${g} ${mm(r!.back[g])} / ${mm(f!.back[g])}`).join("; ")}; cut: thumb root ${mm(r!.cut["thumb root"])} / ${mm(f!.cut["thumb root"])}, palm ${mm(r!.cut.palm)} / ${mm(f!.cut.palm)}, pad ${mm(r!.cut["thumb pad"])} / ${mm(f!.cut["thumb pad"])}, fingers ${FINGERS.map((g) => `${mm(r!.cut[g])} / ${mm(f!.cut[g])}`).join(", ")}`);
+    console.log(`  { p: [${plate.p.map((x) => x.toFixed(5)).join(", ")}], q: [${plate.q.map((x) => x.toFixed(6)).join(", ")}], curl: [${curl.map((x) => x.toFixed(3)).join(", ")}] },`);
+  }
 };
 
 const main = async () => {
   const flag = (name: string, d: string) => { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1]! : d; };
   const side = flag("side", "left") as HandSide, tier = flag("tier", "rough") as "rough" | "film", n = Number(flag("cards", "5"));
+  const nums = (s: string) => s.split(",").map(Number);
+  if (flag("solve", "0") === "1") {
+    await solve(side, plateOf(side, nums(flag("p", "")) as Vec3, Number(flag("turn", "0")), Number(flag("tilt", "0")), Number(flag("roll", "0"))), Number(flag("thumb", "0.3")), Number(flag("around", "0")), nums(flag("rest", "0.6,0.7,0.75,0.8")));
+    return;
+  }
   const clay = await loadClay(side, tier);
   const fan: ThingShape = { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand" } as ThingShape;
   const grip = gripFor(side, fan);
-  const nums = (s: string) => s.split(",").map(Number);
   const plate = flag("p", "") ? plateOf(side, nums(flag("p", "")) as Vec3, Number(flag("turn", "0")), Number(flag("tilt", "0")), Number(flag("roll", "0"))) : grip.thingInHand;
   const curl = (flag("curl", "") ? nums(flag("curl", "")) : grip.curl) as FiveFingers;
   const around = Number(flag("around", String(grip.around ?? 0))), pinch = Number(flag("pinch", String(grip.pinch)));
