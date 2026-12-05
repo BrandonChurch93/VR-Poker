@@ -1,0 +1,398 @@
+{
+ "made": "Dec 5, 2026, 12:34 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "4d3d18e6cab6eba4c936639015a1160098b3689a",
+ "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+ "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "sizes of the built hands, cuffs and watch in the bind pose, mm",
+ "tier": "film",
+ "measures": {
+  "left": {
+   "frames": {
+    "arm": {
+     "mmPerPx": 0.25150094683750157,
+     "fromTheWristJointMm": [
+      -152.05915129856257,
+      260
+     ]
+    },
+    "hand": {
+     "mmPerPx": 0.12943063433750157,
+     "fromTheWristJointMm": [
+      -152.05915129856257,
+      60
+     ]
+    }
+   },
+   "mmPerPxWatch": 0.045776369006489404,
+   "axes": "the wrist bone's frame: x across the hand (the thumb is at x +), y out of the back of the hand, -z toward the fingers; 0 0 0 is the wrist joint (the crease)",
+   "clayBoxMm": [
+    [
+     -49.6,
+     81
+    ],
+    [
+     -34.8,
+     16.1
+    ],
+    [
+     -152.1,
+     57.2
+    ]
+   ],
+   "cuffBoxMm": [
+    [
+     -63.7,
+     64.2
+    ],
+    [
+     -50.3,
+     46.7
+    ],
+    [
+     -1.7,
+     520
+    ]
+   ],
+   "wristAtTheJoint": {
+    "widthMm": 72.4,
+    "thicknessMm": 32.9,
+    "points": 1455
+   },
+   "wrist10mmUpTheArm": {
+    "widthMm": 66,
+    "thicknessMm": 31.2,
+    "points": 1639
+   },
+   "wrist20mmUpTheArm": {
+    "widthMm": 66.5,
+    "thicknessMm": 32.7,
+    "points": 1366
+   },
+   "palmAcrossTheKnuckles": {
+    "widthMm": 128.2,
+    "thicknessMm": 49.2,
+    "points": 4006
+   },
+   "middleTipBoneMm": [
+    9,
+    0,
+    -145
+   ],
+   "handLengthWristJointToFarthestClayMm": 152.1,
+   "handLengthWristJointToMiddleTipBoneMm": 145.3,
+   "clayBehindTheWristJointMm": 57.2,
+   "cuff": {
+    "fromTheJointMm": [
+     -1.7,
+     520
+    ],
+    "lengthAlongTheArmMm": 521.7,
+    "widthMm": 127.9,
+    "thicknessMm": 97.1,
+    "atItsHandEnd": {
+     "widthMm": 87.5,
+     "thicknessMm": 41.8,
+     "points": 128
+    },
+    "atItsArmEnd": {
+     "widthMm": 109.1,
+     "thicknessMm": 92.3,
+     "points": 105
+    }
+   },
+   "fingers": {
+    "thumb": {
+     "tipBoneMm": [
+      73.7,
+      -26.3,
+      -76
+     ]
+    },
+    "index-finger": {
+     "tipBoneMm": [
+      34,
+      0,
+      -134
+     ]
+    },
+    "middle-finger": {
+     "tipBoneMm": [
+      9,
+      0,
+      -145
+     ]
+    },
+    "ring-finger": {
+     "tipBoneMm": [
+      -16,
+      0,
+      -133.5
+     ]
+    },
+    "pinky-finger": {
+     "tipBoneMm": [
+      -38.5,
+      0,
+      -112.5
+     ]
+    }
+   },
+   "tipToTipMm": {
+    "indexToMiddle": 27.3,
+    "middleToRing": 27.5,
+    "ringToPinky": 30.8,
+    "thumbToIndex": 75
+   },
+   "triangles": {
+    "left_cuff_button": 612,
+    "left_denim_cuff": 7446,
+    "left_hand_clay": 133910,
+    "left_hand_nails": 1960,
+    "left_watch_case": 492,
+    "left_watch_dial": 32,
+    "left_watch_strap": 288
+   },
+   "watch": {
+    "caseBoxMm": [
+     [
+      -20.8,
+      20.8
+     ],
+     [
+      -26.5,
+      23.5
+     ],
+     [
+      -6.7,
+      28.3
+     ]
+    ],
+    "dialBoxMm": [
+     [
+      -13.6,
+      13.6
+     ],
+     [
+      22.4,
+      22.8
+     ],
+     [
+      -1.1,
+      26.1
+     ]
+    ],
+    "strapBoxMm": [
+     [
+      -37.5,
+      37.5
+     ],
+     [
+      -24.5,
+      20.5
+     ],
+     [
+      3.7,
+      21.3
+     ]
+    ],
+    "caseMiddleMm": [
+     0,
+     -1.5,
+     10.8
+    ],
+    "dialMiddleMm": [
+     0,
+     22.6,
+     12.5
+    ],
+    "thinAxisOfTheDial": "y",
+    "caseAcrossTheArmMm": 41.6,
+    "caseAlongTheArmMm": 35,
+    "caseOutOfTheArmMm": 50,
+    "dialAcrossMm": 27.2,
+    "dialAlongMm": 27.2,
+    "strapWidthAlongTheArmMm": 17.5,
+    "strapAcrossTheArmMm": 75,
+    "strapOutOfTheArmMm": 45,
+    "caseOnTheBackOfTheWrist": {
+     "acrossMm": 41.6,
+     "alongTheArmMm": 35,
+     "thicknessMm": 8.6,
+     "fromTheWristAxisMm": [
+      14.9,
+      23.5
+     ],
+     "upTheArmFromTheJointMm": [
+      -6.7,
+      28.3
+     ],
+     "points": 252
+    },
+    "caseUnderTheWrist": {
+     "acrossMm": 11,
+     "alongTheArmMm": 18.5,
+     "thicknessMm": 2,
+     "points": 8
+    },
+    "caseMiddleUpTheArmFromTheJointMm": 10.8,
+    "caseNearEdgeUpTheArmFromTheJointMm": -6.7,
+    "caseFarEdgeUpTheArmFromTheJointMm": 28.3,
+    "dialFaceOutOfTheBackFromTheJointMm": 22.8
+   }
+  },
+  "right": {
+   "frames": {
+    "arm": {
+     "mmPerPx": 0.25150282039669897,
+     "fromTheWristJointMm": [
+      -152.06222093795157,
+      260
+     ]
+    },
+    "hand": {
+     "mmPerPx": 0.12943250789669894,
+     "fromTheWristJointMm": [
+      -152.06222093795157,
+      60
+     ]
+    }
+   },
+   "mmPerPxWatch": null,
+   "axes": "the wrist bone's frame: x across the hand (the thumb is at x -), y out of the back of the hand, -z toward the fingers; 0 0 0 is the wrist joint (the crease)",
+   "clayBoxMm": [
+    [
+     -80.9,
+     49.6
+    ],
+    [
+     -34.7,
+     16.1
+    ],
+    [
+     -152.1,
+     57.2
+    ]
+   ],
+   "cuffBoxMm": [
+    [
+     -63,
+     63.1
+    ],
+    [
+     -51.3,
+     46.7
+    ],
+    [
+     -1.7,
+     520
+    ]
+   ],
+   "wristAtTheJoint": {
+    "widthMm": 72.4,
+    "thicknessMm": 32.9,
+    "points": 1470
+   },
+   "wrist10mmUpTheArm": {
+    "widthMm": 66,
+    "thicknessMm": 31.2,
+    "points": 1618
+   },
+   "wrist20mmUpTheArm": {
+    "widthMm": 66.5,
+    "thicknessMm": 32.7,
+    "points": 1355
+   },
+   "palmAcrossTheKnuckles": {
+    "widthMm": 128.1,
+    "thicknessMm": 49.1,
+    "points": 4187
+   },
+   "middleTipBoneMm": [
+    -9,
+    0,
+    -145
+   ],
+   "handLengthWristJointToFarthestClayMm": 152.1,
+   "handLengthWristJointToMiddleTipBoneMm": 145.3,
+   "clayBehindTheWristJointMm": 57.2,
+   "cuff": {
+    "fromTheJointMm": [
+     -1.7,
+     520
+    ],
+    "lengthAlongTheArmMm": 521.7,
+    "widthMm": 126,
+    "thicknessMm": 98,
+    "atItsHandEnd": {
+     "widthMm": 87.5,
+     "thicknessMm": 60.9,
+     "points": 221
+    },
+    "atItsArmEnd": {
+     "widthMm": 111.7,
+     "thicknessMm": 90.5,
+     "points": 94
+    }
+   },
+   "fingers": {
+    "thumb": {
+     "tipBoneMm": [
+      -73.7,
+      -26.3,
+      -76
+     ]
+    },
+    "index-finger": {
+     "tipBoneMm": [
+      -34,
+      0,
+      -134
+     ]
+    },
+    "middle-finger": {
+     "tipBoneMm": [
+      -9,
+      0,
+      -145
+     ]
+    },
+    "ring-finger": {
+     "tipBoneMm": [
+      16,
+      0,
+      -133.5
+     ]
+    },
+    "pinky-finger": {
+     "tipBoneMm": [
+      38.5,
+      0,
+      -112.5
+     ]
+    }
+   },
+   "tipToTipMm": {
+    "indexToMiddle": 27.3,
+    "middleToRing": 27.5,
+    "ringToPinky": 30.8,
+    "thumbToIndex": 75
+   },
+   "triangles": {
+    "right_cuff_button": 612,
+    "right_denim_cuff": 7446,
+    "right_hand_clay": 133544,
+    "right_hand_nails": 1960
+   }
+  }
+ }
+}
