@@ -307,7 +307,8 @@ for (const seed of seeds) {
       // the same move in the node's own axes and its file's metres
       toNode.copy(seatW).invert();
       const here = q.copy(cigar.near).applyMatrix4(seatW).add(d).applyMatrix4(toNode).sub(cigar.near);
-      for (let k = 0; k < 3; k++) {
+      // only while it is in his mouth: in a hand the node stands in another frame
+      for (let k = 0; shown.cigar === "head" && k < 3; k++) {
         const v = here.getComponent(k) * 1000;
         moveOwn[k]![0] = Math.min(moveOwn[k]![0], v);
         moveOwn[k]![1] = Math.max(moveOwn[k]![1], v);
@@ -475,7 +476,7 @@ if (cigar) {
   );
 }
 if (ALONG_MM !== 0) console.log(`  A TRIAL OF A SEAT (--along ${ALONG_MM}): every reading below is of the cigar moved ${Math.abs(ALONG_MM)} mm along its own long line ${ALONG_MM > 0 ? "toward its tip, out of his mouth" : "toward its mouth end, deeper in"}; nothing in the game is moved`);
-if (MOVED) console.log(`  A TRIAL OF A SEAT (--move ${MOVE_MM.join(",")}): every reading below is of the cigar moved ${MOVE_MM[0]} mm out of his mouth along the lips' forward, ${MOVE_MM[1]} mm to his right and ${MOVE_MM[2]} mm up, in the room's mm, found from the lips at every tick; in the cigar's node's own axes and its file's mm that move is x ${moveOwn[0]![0].toFixed(1)} to ${moveOwn[0]![1].toFixed(1)}, y ${moveOwn[1]![0].toFixed(1)} to ${moveOwn[1]![1].toFixed(1)}, z ${moveOwn[2]![0].toFixed(1)} to ${moveOwn[2]![1].toFixed(1)} over the ticks; nothing in the game is moved`);
+if (MOVED) console.log(`  A TRIAL OF A SEAT (--move ${MOVE_MM.join(",")}): every reading below is of the cigar moved ${MOVE_MM[0]} mm out of his mouth along the lips' forward, ${MOVE_MM[1]} mm to his right and ${MOVE_MM[2]} mm up, in the room's mm, found from the lips at every tick; in the cigar's node's own axes and its file's mm that move is, over the ticks it is in his mouth, x ${moveOwn[0]![0].toFixed(1)} to ${moveOwn[0]![1].toFixed(1)}, y ${moveOwn[1]![0].toFixed(1)} to ${moveOwn[1]![1].toFixed(1)}, z ${moveOwn[2]![0].toFixed(1)} to ${moveOwn[2]![1].toFixed(1)}; nothing in the game is moved`);
 console.log(`  the lips: ${lipPoints} points, found by ${lipsBy === "roll" ? "the roll shapes (mouthRollUpper, mouthRollLower), as for Vince and Donnie" : "the shapes mouthUpperUpLeft/Right and mouthLowerDownLeft/Right (this head carries no roll shapes, or --lips updown)"}`);
 print(`IN HIS MOUTH (not within ${AFTER_BACK} ticks of coming back from a hand)`, inMouth);
 {
