@@ -65,7 +65,7 @@ export const ui = {
   },
   help: {
     /** The watch card is read at the wrist: sized so capitals measure >= 12 px at 1280x720 in the reading pose while staying <= 2.5x watch width (B912 1). */
-    readingDistanceM: 0.295,
+    readingDistanceM: 0.296,
   },
   ranking: {
     /** The ranking card is read in the hand at about 30 cm from the eyes. */

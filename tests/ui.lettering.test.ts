@@ -67,7 +67,7 @@ describe("the lettering", () => {
         201,
       ]
     `);
-    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"9d2a253ad09cb2bbf44d63af8486673c90fc8d511d64f267e0c0b7f92abf8faa"`);
+    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"1ec0cd82c1d5002b5feed7d6e23fed4bbb5dda7cc4260f3d6137aa26a7aa6339"`);
   });
   it("reads no wall clock, no unseeded random number and no font in its source", () => {
     for (const file of ["src/ui/lettering/glyphs.ts", "src/ui/lettering/lettering.ts", "src/ui/cards.ts", "src/ui/portraits.ts", "src/ui/watch3d.ts", "src/ui/placer.ts", "src/ui/system.ts", "src/ui/words3d.ts"]) {
