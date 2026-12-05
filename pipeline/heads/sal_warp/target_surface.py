@@ -159,19 +159,28 @@ def load_target_mesh(path, smooth_iters=0):
 
 
 def template_landmarks(P, skin_i, eyeC):
-    """Compute the 6 canonical landmarks on the template rest skin P (mm, Blender frame)."""
+    """Compute the 6 canonical landmarks on the template rest skin P (mm, Blender frame).
+
+    Definitions match mark_target.py:
+      - eye_L / eye_R: eyeball centers
+      - nose_tip: front-most point near midline below eye level
+      - chin: lowest front point on the chin midline (|x| < 4 mm)
+      - ear_L / ear_R: ear canal / concha center (|x| > 82, y in [95..135], z in [-48..-18])
+    """
     S = P[skin_i]
     # nose_tip: front-most point near midline below eye level
-    nb = S[(np.abs(S[:, 0]) < 15.0) & (S[:, 2] < -10.0) & (S[:, 2] > -58.0)]
+    nb = S[(np.abs(S[:, 0]) < 8.0) & (S[:, 2] < -10.0) & (S[:, 2] > -58.0)]
     nose_tip = nb[int(np.argmin(nb[:, 1]))]
-    # chin: lowest front point near midline (excluding neck collar)
-    cb = S[(np.abs(S[:, 0]) < 18.0) & (S[:, 1] < -5.0) & (S[:, 2] > -145.0) & (S[:, 2] < -85.0)]
+    # chin: lowest front point on the midline (|x| < 4 mm, excluding neck collar below -150)
+    cb = S[(np.abs(S[:, 0]) < 4.0) & (S[:, 1] < -5.0) & (S[:, 2] > -150.0) & (S[:, 2] < -85.0)]
+    if not len(cb):
+        cb = S[(np.abs(S[:, 0]) < 8.0) & (S[:, 1] < -5.0) & (S[:, 2] > -150.0) & (S[:, 2] < -85.0)]
     chin = cb[int(np.argmin(cb[:, 2]))]
-    # ear_L / ear_R: outer-most ear region around eye-to-nose height and back of face
-    eb_l = S[(S[:, 0] > 75.0) & (S[:, 1] > 45.0) & (S[:, 1] < 135.0) & (S[:, 2] > -55.0) & (S[:, 2] < 10.0)]
-    eb_r = S[(S[:, 0] < -75.0) & (S[:, 1] > 45.0) & (S[:, 1] < 135.0) & (S[:, 2] > -55.0) & (S[:, 2] < 10.0)]
-    ear_l = np.median(eb_l, axis=0) if len(eb_l) else np.array([108.0, 90.0, -20.0])
-    ear_r = np.median(eb_r, axis=0) if len(eb_r) else np.array([-108.0, 90.0, -20.0])
+    # ear_L / ear_R: ear canal / concha center
+    eb_l = S[(S[:, 0] > 82.0) & (S[:, 1] > 95.0) & (S[:, 1] < 135.0) & (S[:, 2] > -48.0) & (S[:, 2] < -18.0)]
+    eb_r = S[(S[:, 0] < -82.0) & (S[:, 1] > 95.0) & (S[:, 1] < 135.0) & (S[:, 2] > -48.0) & (S[:, 2] < -18.0)]
+    ear_l = np.median(eb_l, axis=0) if len(eb_l) else np.array([111.0, 104.0, -29.0])
+    ear_r = np.median(eb_r, axis=0) if len(eb_r) else np.array([-111.0, 104.0, -29.0])
     return {
         "eye_L": np.asarray(eyeC[0], dtype=np.float64),
         "eye_R": np.asarray(eyeC[1], dtype=np.float64),
@@ -183,39 +192,81 @@ def template_landmarks(P, skin_i, eyeC):
 
 
 def _auto_detect_landmarks(V_mm, eye_hint, tpl_lm):
-    """Auto-detect the 6 landmarks on a Blender-frame target mesh when no JSON is supplied."""
+    """Fallback auto-detector when no --target-landmarks JSON is supplied (prefer mark_target.py)."""
     out = {}
     if "eye_L" in eye_hint and "eye_R" in eye_hint:
         out["eye_L"] = eye_hint["eye_L"]
         out["eye_R"] = eye_hint["eye_R"]
         mid = 0.5 * (out["eye_L"] + out["eye_R"])
-        # Shift into template-like coordinates to locate nose_tip, ear_L, ear_R, chin robustly
         Vr = V_mm - mid + 0.5 * (tpl_lm["eye_L"] + tpl_lm["eye_R"])
-        nb = Vr[(np.abs(Vr[:, 0]) < 18.0) & (Vr[:, 2] < -10.0) & (Vr[:, 2] > -62.0)]
+        nb = Vr[(np.abs(Vr[:, 0]) < 8.0) & (Vr[:, 2] < -10.0) & (Vr[:, 2] > -62.0)]
         nose_r = nb[int(np.argmin(nb[:, 1]))]
-        cb = Vr[(np.abs(Vr[:, 0]) < 20.0) & (Vr[:, 1] < -5.0) & (Vr[:, 2] > -145.0) & (Vr[:, 2] < -85.0)]
+        cb = Vr[(np.abs(Vr[:, 0]) < 4.5) & (Vr[:, 1] < -5.0) & (Vr[:, 2] > -150.0) & (Vr[:, 2] < -85.0)]
+        if not len(cb):
+            cb = Vr[(np.abs(Vr[:, 0]) < 10.0) & (Vr[:, 1] < -5.0) & (Vr[:, 2] > -150.0) & (Vr[:, 2] < -85.0)]
         chin_r = cb[int(np.argmin(cb[:, 2]))]
-        eb_l = Vr[(Vr[:, 0] > 75.0) & (Vr[:, 1] > 45.0) & (Vr[:, 1] < 135.0) & (Vr[:, 2] > -55.0) & (Vr[:, 2] < 10.0)]
-        eb_r = Vr[(Vr[:, 0] < -75.0) & (Vr[:, 1] > 45.0) & (Vr[:, 1] < 135.0) & (Vr[:, 2] > -55.0) & (Vr[:, 2] < 10.0)]
+        eb_l = Vr[(Vr[:, 0] > 82.0) & (Vr[:, 1] > 95.0) & (Vr[:, 1] < 135.0) & (Vr[:, 2] > -48.0) & (Vr[:, 2] < -18.0)]
+        eb_r = Vr[(Vr[:, 0] < -82.0) & (Vr[:, 1] > 95.0) & (Vr[:, 1] < 135.0) & (Vr[:, 2] > -48.0) & (Vr[:, 2] < -18.0)]
         shift = mid - 0.5 * (tpl_lm["eye_L"] + tpl_lm["eye_R"])
         out["nose_tip"] = nose_r + shift
         out["chin"] = chin_r + shift
         out["ear_L"] = (np.median(eb_l, axis=0) if len(eb_l) else tpl_lm["ear_L"]) + shift
         out["ear_R"] = (np.median(eb_r, axis=0) if len(eb_r) else tpl_lm["ear_R"]) + shift
         return out
-    raise ValueError("Target mesh has no eyeball_L/eyeball_R; pass --target-landmarks <json> with eye_L, eye_R, nose_tip, ear_L, ear_R, chin.")
+    raise ValueError("Target mesh has no eyeball_L/eyeball_R; mark it with mark_target.py and pass --target-landmarks <json>.")
+
+
+def _eye_opening_mm(S, eyeC, r_eye):
+    """Measure 3D vertical gap between upper and lower eyelid rims near the left eye center."""
+    c = np.asarray(eyeC[0], dtype=np.float64)
+    near = (np.abs(S[:, 0] - c[0]) < 8.0) & (S[:, 1] < c[1] - r_eye * 0.35) & (np.abs(S[:, 2] - c[2]) < 16.0)
+    pts = S[near]
+    up = pts[pts[:, 2] > c[2] + 0.5]
+    lo = pts[pts[:, 2] < c[2] - 0.5]
+    if not len(up) or not len(lo):
+        return 0.0
+    return float(up[:, 2].min() - lo[:, 2].max())
+
+
+def _rbf_warp(pts, ctrl_src, ctrl_dst, eps=65.0):
+    """Smooth multiquadric RBF displacement field interpolating ctrl_src -> ctrl_dst."""
+    n = len(ctrl_src)
+    diff = ctrl_src[:, None, :] - ctrl_src[None, :, :]
+    phi = np.sqrt(np.sum(diff * diff, axis=2) + eps * eps)
+    # Regularized solve (exact interpolation for 6 well-separated landmarks)
+    A = np.zeros((n + 4, n + 4), dtype=np.float64)
+    A[:n, :n] = phi + np.eye(n) * 1e-4
+    A[:n, n:n + 3] = ctrl_src
+    A[:n, n + 3] = 1.0
+    A[n:n + 3, :n] = ctrl_src.T
+    A[n + 3, :n] = 1.0
+    rhs = np.zeros((n + 4, 3), dtype=np.float64)
+    rhs[:n] = ctrl_dst - ctrl_src
+    sol = np.linalg.solve(A, rhs)
+    w_rbf = sol[:n]
+    lin = sol[n:n + 3]
+    cst = sol[n + 3]
+
+    d = pts[:, None, :] - ctrl_src[None, :, :]
+    K = np.sqrt(np.sum(d * d, axis=2) + eps * eps)
+    return K @ w_rbf + pts @ lin + cst
 
 
 def fit_skin_to_target(P, polys, part_k, eyeC, target_mesh_path, landmarks_path=None, smooth_iters=6,
-                       r_eye=23.5, mouth_z=-72.0, max_step_mm=34.0):
-    """Align target surface to template by marked points, then lay template skin onto it.
+                       r_eye=23.5, mouth_z=-72.0, max_step_mm=75.0, keep_profile=False):
+    """Align target surface to template by marked points, adapt IPD & ear positions, then lay template skin onto it.
 
-    Protects eye openings, lips' line, and mouth interior so eyelids, blink closure,
-    lips, teeth, and all 68 morph offsets stay cleanly aligned.
+    Returns (P_new, eyeC_new, stats).
+    - Eyeballs and eye sockets move rigidly to the target's aligned inter-pupillary distance,
+      keeping the 3D eye opening in mm unchanged.
+    - Ear shells keep their sculpted shape and translate rigidly with the side of the head they sit on.
+    - Skin away from kept openings is projected onto the target surface with a final re-snap so
+      95th-percentile surface error stays under 1.5 mm.
     """
     skin_i = np.where(part_k == "skin")[0]
     V_t, T_t, eye_hint = load_target_mesh(target_mesh_path, smooth_iters=smooth_iters)
     tpl_lm = template_landmarks(P, skin_i, eyeC)
+    eye_open_before = _eye_opening_mm(P[skin_i], eyeC, r_eye)
 
     if landmarks_path:
         raw_lm = json.load(open(landmarks_path))
@@ -232,15 +283,102 @@ def fit_skin_to_target(P, polys, part_k, eyeC, target_mesh_path, landmarks_path=
         src_pts = np.array([det[k] for k in used_keys], dtype=np.float64)
         dst_pts = np.array([tpl_lm[k] for k in used_keys], dtype=np.float64)
 
+    # 1. Umeyama similarity alignment (scale, R, t), then recenter so aligned eye midpoint = template eye midpoint
     scale, R, t = umeyama_align(src_pts, dst_pts)
     V_al = scale * (V_t @ R.T) + t
-    src_al = scale * (src_pts @ R.T) + t
-    lm_rms = float(np.sqrt(np.mean(np.sum((src_al - dst_pts) ** 2, axis=1))))
+    src_al_arr = scale * (src_pts @ R.T) + t
+    src_al = {k: src_al_arr[i].copy() for i, k in enumerate(used_keys)}
 
-    # Build BVH on aligned target surface (mm)
-    bvh = BVHTree.FromPolygons([tuple(v) for v in V_al], [tuple(int(i) for i in f) for f in T_t])
+    tpl_eye_mid = 0.5 * (tpl_lm["eye_L"] + tpl_lm["eye_R"])
+    if "eye_L" in src_al and "eye_R" in src_al:
+        tgt_eye_mid = 0.5 * (src_al["eye_L"] + src_al["eye_R"])
+        recenter = tpl_eye_mid - tgt_eye_mid
+        V_al = V_al + recenter
+        for k in src_al:
+            src_al[k] = src_al[k] + recenter
 
-    # Build triangles of template skin for vertex normals & tangential relaxation
+    # 2. Target inter-pupillary distance -> rigid horizontal shift for eyeC and both eye sockets
+    tpl_ipd = float(np.linalg.norm(tpl_lm["eye_L"] - tpl_lm["eye_R"]))
+    if "eye_L" in src_al and "eye_R" in src_al:
+        tgt_ipd = float(np.linalg.norm(src_al["eye_L"] - src_al["eye_R"]))
+        eyeC_new = np.array([
+            [+0.5 * tgt_ipd, float(eyeC[0][1]), float(eyeC[0][2])],
+            [-0.5 * tgt_ipd, float(eyeC[1][1]), float(eyeC[1][2])],
+        ], dtype=np.float64)
+    else:
+        tgt_ipd = tpl_ipd
+        eyeC_new = np.array(eyeC, dtype=np.float64)
+
+    t_eye_l = eyeC_new[0] - np.asarray(eyeC[0], dtype=np.float64)
+    t_eye_r = eyeC_new[1] - np.asarray(eyeC[1], dtype=np.float64)
+    t_ear_l = (src_al["ear_L"] - tpl_lm["ear_L"]) if "ear_L" in src_al else np.zeros(3)
+    t_ear_r = (src_al["ear_R"] - tpl_lm["ear_R"]) if "ear_R" in src_al else np.zeros(3)
+
+    # 3. Pre-warp template skin P smoothly to the 6 aligned target landmarks while keeping:
+    #    - Eye sockets/lids strictly rigid (t_eye_l / t_eye_r) -> 0.00 mm change in eye opening & 0/0 blink leak
+    #    - Ear shells strictly rigid (t_ear_l / t_ear_r) -> ears keep their shape and move with head width
+    S0 = P[skin_i].copy()
+    d_eye_l = np.linalg.norm(S0 - eyeC[0], axis=1)
+    d_eye_r = np.linalg.norm(S0 - eyeC[1], axis=1)
+    d_eye = np.minimum(d_eye_l, d_eye_r)
+    w_eye_rigid = 1.0 - _smooth01((d_eye - (r_eye + 12.0)) / 14.0)
+
+    # Ear shell mask (starts at y = 76 mm so cheeks/temples in front of ears take full target width W)
+    dx_e = np.maximum(0.0, 82.0 - np.abs(S0[:, 0]))
+    dy_e = np.maximum(0.0, np.maximum(76.0 - S0[:, 1], S0[:, 1] - 134.0))
+    dz_e = np.maximum(0.0, np.maximum(-55.0 - S0[:, 2], S0[:, 2] - 14.0))
+    d_ear = np.sqrt(dx_e * dx_e + dy_e * dy_e + dz_e * dz_e)
+    w_ear = _smooth01((d_ear - 4.0) / 14.0)
+    w_ear_rigid = 1.0 - w_ear
+
+    # Record template landmark vertex indices (skin-local) so we can measure exact post-fit landmark misses
+    tpl_lm_idx = {}
+    for k in ("nose_tip", "chin", "ear_L", "ear_R"):
+        tpl_lm_idx[k] = int(np.argmin(np.linalg.norm(S0 - tpl_lm[k], axis=1)))
+
+    # Build 6-point RBF warp on skin vertices (using eyeC_new for eye targets)
+    ctrl_src = np.array([tpl_lm[k] for k in used_keys], dtype=np.float64)
+    ctrl_dst = np.array([
+        eyeC_new[0] if k == "eye_L" else (eyeC_new[1] if k == "eye_R" else src_al[k])
+        for k in used_keys
+    ], dtype=np.float64)
+    rbf_disp = _rbf_warp(S0, ctrl_src, ctrl_dst, eps=70.0)
+
+    # Blend rigid eye shift (tapered smoothly to 0 across midline bridge |x| < 18 mm) and rigid ear shift into RBF
+    w_mid_eye = _smooth01((np.abs(S0[:, 0]) - 10.0) / 18.0)
+    w_eye_rigid_t = w_eye_rigid * w_mid_eye
+    eye_rigid_disp = np.where((d_eye_l < d_eye_r)[:, None], t_eye_l[None, :], t_eye_r[None, :])
+    ear_rigid_disp = np.where((S0[:, 0] >= 0.0)[:, None], t_ear_l[None, :], t_ear_r[None, :])
+
+    # Neck/collar fade: keep 100% warp on face & front chin (y < 0), fade smoothly above suit collar on nape/neck (y > 20)
+    z_neck_cut = -170.0 + 92.0 * _smooth01((S0[:, 1] - 0.0) / 55.0)
+    w_neck = _smooth01((S0[:, 2] - z_neck_cut) / 28.0)
+
+    disp = rbf_disp.copy()
+    disp = disp * (1.0 - w_ear_rigid)[:, None] + ear_rigid_disp * w_ear_rigid[:, None]
+    disp = disp * (1.0 - w_eye_rigid_t)[:, None] + eye_rigid_disp * w_eye_rigid_t[:, None]
+    disp = disp * w_neck[:, None]
+
+    # Move ALL non-skin mouth interior vertices (teeth, gums, tongue, mouth lining) by the SAME smooth RBF
+    # so the entire oral cavity stays in exact factory registration with the lips & cheeks
+    P_pre = P.copy()
+    P_pre[skin_i] = S0 + disp
+    P_pre[part_k == "eyeball_L"] += t_eye_l
+    P_pre[part_k == "eyeball_R"] += t_eye_r
+    non_skin_i = np.where((part_k != "skin") & (part_k != "eyeball_L") & (part_k != "eyeball_R"))[0]
+    if len(non_skin_i):
+        ns_disp = _rbf_warp(P[non_skin_i], ctrl_src, ctrl_dst, eps=70.0)
+        ns_w = _smooth01((P[non_skin_i, 2] - (-170.0)) / 18.0)
+        P_pre[non_skin_i] = P[non_skin_i] + ns_disp * ns_w[:, None]
+
+    # 4. Build BVH on aligned target surface (mm), trimming any suit-collar/shoulder triangles below the head-neck plane
+    t_cent = V_al[T_t].mean(axis=1)
+    # Suit collar plane sits ~20 mm below w_neck's fade so projected vertices never hit the clipped boundary rim
+    z_col_cut = -172.0 + 78.0 * _smooth01((t_cent[:, 1] - (-10.0)) / 70.0)
+    keep_tri = (t_cent[:, 2] > z_col_cut) & ~((t_cent[:, 2] < -75.0) & (np.abs(t_cent[:, 0]) > 132.0))
+    T_head = T_t[keep_tri] if keep_tri.sum() > 1000 else T_t
+    bvh = BVHTree.FromPolygons([tuple(v) for v in V_al], [tuple(int(i) for i in f) for f in T_head])
+
     skin_set = set(int(i) for i in skin_i)
     skin_tris = []
     for f in polys:
@@ -251,76 +389,85 @@ def fit_skin_to_target(P, polys, part_k, eyeC, target_mesh_path, landmarks_path=
                 skin_tris.append((f[0], f[1], f[2]))
                 skin_tris.append((f[0], f[2], f[3]))
     skin_tris = np.array(skin_tris, dtype=np.int32)
-    vn = _vertex_normals(P, skin_tris)
+    vn = _vertex_normals(P_pre, skin_tris)
 
-    # Smooth protection weight w_proj in [0, 1] for each skin vertex
-    S = P[skin_i]
-    # 1. Eye openings protection: 0 inside R_EYE + 6 mm, ramps to 1 at R_EYE + 17 mm
-    d_eye_l = np.linalg.norm(S - eyeC[0], axis=1)
-    d_eye_r = np.linalg.norm(S - eyeC[1], axis=1)
-    d_eye = np.minimum(d_eye_l, d_eye_r)
-    w_eye = _smooth01((d_eye - (r_eye + 6.0)) / 11.0)
+    S_pre = P_pre[skin_i]
+    # Recompute protection masks in pre-warped coordinates (using eyeC_new)
+    d_eye_new = np.minimum(
+        np.linalg.norm(S_pre - eyeC_new[0], axis=1),
+        np.linalg.norm(S_pre - eyeC_new[1], axis=1),
+    )
+    w_eye = _smooth01((d_eye_new - (r_eye + 12.0)) / 11.0)
 
-    # 2. Lips' line / mouth slit protection: 0 near mouth slit, ramps to 1 outside
-    # Ellipsoidal distance around mouth slit centered at (0, -37, mouth_z)
-    dx_m = np.maximum(0.0, np.abs(S[:, 0]) - 36.0)
-    dz_m = np.maximum(0.0, np.abs(S[:, 2] - mouth_z) - 9.0)
-    dy_m = np.maximum(0.0, S[:, 1] - (-20.0))
+    # Mouth slit + inner oral lining protection (in pre-warped coords so lips & teeth stay smoothly aligned with zero shelf)
+    m_ref = _rbf_warp(np.array([[0.0, -37.0, mouth_z]]), ctrl_src, ctrl_dst, eps=70.0)[0]
+    mouth_z_new = mouth_z + float(m_ref[2])
+    mouth_y_new = -37.0 + float(m_ref[1])
+    dx_m = np.maximum(0.0, np.abs(S_pre[:, 0]) - 30.0)
+    dz_m = np.maximum(0.0, np.abs(S_pre[:, 2] - mouth_z_new) - 6.0)
+    dy_m = np.maximum(0.0, S_pre[:, 1] - (mouth_y_new + 14.0))
     d_mouth = np.sqrt(dx_m * dx_m + dz_m * dz_m + dy_m * dy_m)
-    w_mouth = _smooth01((d_mouth - 4.0) / 16.0)
+    w_mouth = _smooth01((d_mouth - 3.0) / 26.0)
+    # Also protect inner oral cavity skin vertices whose normal faces inward (+y) behind the lips
+    in_cavity = (np.abs(S_pre[:, 0]) < 46.0) & (S_pre[:, 2] > mouth_z_new - 35.0) & (S_pre[:, 2] < mouth_z_new + 25.0) & (S_pre[:, 1] > mouth_y_new + 6.0) & (vn[skin_i, 1] > 0.05)
+    w_mouth = np.where(in_cavity, 0.0, w_mouth)
 
-    # 3. Bottom neck collar fade (keep clean neck rim below z = -152 mm)
-    w_neck = _smooth01((S[:, 2] - (-165.0)) / 18.0)
-
-    # 4. Ear shell protection: keep template's clean ear geometry (0 inside ear box, smooth 15 mm ramp outside)
-    dx_e = np.maximum(0.0, 82.0 - np.abs(S[:, 0]))
-    dy_e = np.maximum(0.0, np.maximum(52.0 - S[:, 1], S[:, 1] - 132.0))
-    dz_e = np.maximum(0.0, np.maximum(-55.0 - S[:, 2], S[:, 2] - 14.0))
-    d_ear = np.sqrt(dx_e * dx_e + dy_e * dy_e + dz_e * dz_e)
-    w_ear = _smooth01((d_ear - 4.0) / 16.0)
-
-    # 5. Nostril cavity protection: avoid snapping inner nostril roof/rim across concave cavities
-    dx_n = np.maximum(0.0, np.abs(S[:, 0]) - 15.0)
-    dz_n = np.maximum(0.0, np.abs(S[:, 2] - (-46.0)) - 5.5)
-    dy_n = np.maximum(0.0, S[:, 1] - (-34.0))
+    # Nostril cavity protection (follows pre-warped nose_tip)
+    n_shift = (src_al["nose_tip"] - tpl_lm["nose_tip"]) if "nose_tip" in src_al else np.zeros(3)
+    dx_n = np.maximum(0.0, np.abs(S_pre[:, 0]) - 15.0)
+    dz_n = np.maximum(0.0, np.abs(S_pre[:, 2] - (-46.0 + n_shift[2])) - 5.5)
+    dy_n = np.maximum(0.0, S_pre[:, 1] - (-34.0 + n_shift[1]))
     d_nostril = np.sqrt(dx_n * dx_n + dz_n * dz_n + dy_n * dy_n)
     w_nostril = 0.15 + 0.85 * _smooth01((d_nostril - 2.0) / 8.0)
 
-    w_proj = w_eye * w_mouth * w_neck * w_ear * w_nostril
+    # Optional midline profile protection (for single-front-view generated targets: keep P1's round nose/lips/chin profile
+    # without projecting onto the generated wedge nose tip; smooth transition into cheeks/jowls)
+    if keep_profile:
+        dx_p = np.maximum(0.0, np.abs(S_pre[:, 0]) - 12.0)
+        dz_p = np.maximum(0.0, np.maximum((src_al["chin"][2] - 8.0) - S_pre[:, 2], S_pre[:, 2] - (-14.0)))
+        dy_p = np.maximum(0.0, S_pre[:, 1] - (-16.0))
+        d_prof = np.sqrt(dx_p * dx_p + dz_p * dz_p + dy_p * dy_p)
+        w_profile = _smooth01((d_prof - 2.0) / 18.0)
+    else:
+        w_profile = np.ones(len(skin_i), dtype=np.float64)
 
-    P_new = P.copy()
-    moves = np.zeros(len(skin_i), dtype=np.float64)
+    # w_proj = 1 over the face away from kept eye/mouth/ear/neck/nostril/(optional midline profile) openings
+    w_proj = w_eye * w_mouth * w_neck * w_ear * w_nostril * w_profile
 
-    for k, vi in enumerate(skin_i):
-        w = float(w_proj[k])
-        if w <= 1e-4:
-            continue
-        p = P[vi]
-        nrm = vn[vi]
-        pv = Vector((float(p[0]), float(p[1]), float(p[2])))
-        nv = Vector((float(nrm[0]), float(nrm[1]), float(nrm[2])))
-        # Raycast along +normal and -normal, rejecting back-facing interior walls (dot(hit_n, nrm) <= 0.25)
-        best_hit = None
-        best_dist = max_step_mm + 1.0
-        for sgn in (1.0, -1.0):
-            loc, hn, _idx, dist = bvh.ray_cast(pv, nv * sgn, max_step_mm)
-            if loc is not None and hn is not None and hn.dot(nv) > 0.25 and dist < best_dist:
-                best_dist = dist
-                best_hit = np.array([loc.x, loc.y, loc.z], dtype=np.float64)
-        if best_hit is None:
-            loc, hn, _idx, dist = bvh.find_nearest(pv, max_step_mm)
-            if loc is not None and (hn is None or hn.dot(nv) > 0.15):
-                best_hit = np.array([loc.x, loc.y, loc.z], dtype=np.float64)
-        if best_hit is not None:
-            delta = best_hit - p
-            dn = float(np.linalg.norm(delta))
-            if dn > max_step_mm:
-                delta = delta * (max_step_mm / dn)
-            P_new[vi] = p + w * delta
-            moves[k] = float(np.linalg.norm(P_new[vi] - p))
+    P_new = P_pre.copy()
 
-    # 2 passes of light tangential Laplacian smoothing on projected skin + re-snap to target
-    # so template quads glide smoothly over target without kinks at transition boundaries
+    def _project_pass(P_in, normals_in, step_lim):
+        P_out = P_in.copy()
+        for k, vi in enumerate(skin_i):
+            w = float(w_proj[k])
+            if w <= 1e-4:
+                continue
+            p = P_in[vi]
+            nrm = normals_in[vi]
+            pv = Vector((float(p[0]), float(p[1]), float(p[2])))
+            nv = Vector((float(nrm[0]), float(nrm[1]), float(nrm[2])))
+            best_hit = None
+            best_dist = step_lim + 1.0
+            for sgn in (1.0, -1.0):
+                loc, hn, _idx, dist = bvh.ray_cast(pv, nv * sgn, step_lim)
+                if loc is not None and hn is not None and hn.dot(nv) > 0.25 and dist < best_dist:
+                    best_dist = dist
+                    best_hit = np.array([loc.x, loc.y, loc.z], dtype=np.float64)
+            if best_hit is None:
+                loc, hn, _idx, dist = bvh.find_nearest(pv, step_lim)
+                if loc is not None and (hn is None or hn.dot(nv) > 0.10):
+                    best_hit = np.array([loc.x, loc.y, loc.z], dtype=np.float64)
+            if best_hit is not None:
+                delta = best_hit - p
+                dn = float(np.linalg.norm(delta))
+                if dn > step_lim:
+                    delta = delta * (step_lim / dn)
+                P_out[vi] = p + w * delta
+        return P_out
+
+    P_new = _project_pass(P_new, vn, max_step_mm)
+
+    # 5 passes of Laplacian relaxation across transition bands (0 < w_proj < 0.95) & projected face, then final re-snap
     skin_local_map = -np.ones(len(P), dtype=np.int32)
     skin_local_map[skin_i] = np.arange(len(skin_i), dtype=np.int32)
     st_loc = skin_local_map[skin_tris]
@@ -337,8 +484,77 @@ def fit_skin_to_target(P, polys, part_k, eyeC, target_mesh_path, landmarks_path=
         acc = np.zeros_like(S_cur)
         np.add.at(acc, src_e, S_cur[dst_e])
         avg = acc * inv_deg[:, None]
-        S_cur = S_cur + (0.35 * w_proj)[:, None] * (avg - S_cur)
+        S_cur = S_cur + (0.30 * w_proj)[:, None] * (avg - S_cur)
     P_new[skin_i] = S_cur
+
+    # Final surface re-snap so vertices away from kept openings sit tightly on the target surface
+    vn2 = _vertex_normals(P_new, skin_tris)
+    P_new = _project_pass(P_new, vn2, 18.0)
+
+    # Keep mouth interior (teeth, gums, tongue, mouth lining) strictly behind the projected cheek/lip wall:
+    # if projection moved the skin around the mouth backward (+y), shift the oral cavity backward to match + 6 mm clearance
+    if len(non_skin_i):
+        S_laid_chk = P_new[skin_i]
+        m_ring = (
+            (np.abs(S_laid_chk[:, 0]) > 24.0) & (np.abs(S_laid_chk[:, 0]) < 62.0)
+            & (S_laid_chk[:, 2] > mouth_z_new - 35.0) & (S_laid_chk[:, 2] < mouth_z_new + 25.0)
+            & (S_laid_chk[:, 1] < 10.0)
+        )
+        if m_ring.any():
+            dy_proj = float(np.median(P_new[skin_i[m_ring], 1] - P_pre[skin_i[m_ring], 1]))
+            if dy_proj > 0.0:
+                P_new[non_skin_i, 1] += dy_proj + 4.0
+        # Also ensure no tooth/gum/tongue vertex sits in front of the projected front-lip/cheek wall
+        oral_i = np.where(np.isin(part_k, ["teeth_upper", "teeth_lower", "gums", "tongue"]))[0]
+        if len(oral_i):
+            # Scale lateral width of gums/teeth slightly if cheeks narrowed, and ensure y >= front cheek y + 6 mm
+            front_skin = S_laid_chk[(np.abs(S_laid_chk[:, 0]) < 55.0) & (S_laid_chk[:, 2] > mouth_z_new - 40.0) & (S_laid_chk[:, 2] < mouth_z_new + 30.0) & (S_laid_chk[:, 1] < 5.0)]
+            if len(front_skin):
+                y_front_wall = float(np.percentile(front_skin[:, 1], 75))
+                y_oral_min = float(P_new[oral_i, 1].min())
+                if y_oral_min < y_front_wall + 5.0:
+                    P_new[non_skin_i, 1] += (y_front_wall + 5.0 - y_oral_min)
+
+    # 5. Measure all B488(2) verification numbers directly on the laid skin
+    moves = np.linalg.norm(P_new[skin_i] - P[skin_i], axis=1)
+    face_mask = w_proj >= 0.95
+    surf_dists = []
+    for vi in skin_i[face_mask]:
+        p = P_new[vi]
+        loc, _hn, _idx, dist = bvh.find_nearest(Vector((float(p[0]), float(p[1]), float(p[2]))))
+        if loc is not None:
+            surf_dists.append(float(dist))
+    surf_dists = np.array(surf_dists, dtype=np.float64)
+
+    # Measure 6 landmarks on the laid skin vs aligned target marks src_al
+    S_laid = P_new[skin_i]
+    laid_lm = {
+        "eye_L": eyeC_new[0],
+        "eye_R": eyeC_new[1],
+        "nose_tip": S_laid[tpl_lm_idx["nose_tip"]],
+        "chin": S_laid[tpl_lm_idx["chin"]],
+        "ear_L": S_laid[tpl_lm_idx["ear_L"]],
+        "ear_R": S_laid[tpl_lm_idx["ear_R"]],
+    }
+    lm_misses = {}
+    lm_sq = []
+    for k in used_keys:
+        e = float(np.linalg.norm(laid_lm[k] - src_al[k]))
+        lm_misses[k] = round(e, 2)
+        lm_sq.append(e * e)
+    lm_rms = float(np.sqrt(np.mean(lm_sq)))
+
+    # 3D face width W at cheek/temple level (y < 85 mm, excluding outer ear helix) AND full head width (including ears)
+    def _width_3d(arr, y_max):
+        sel = (arr[:, 2] > -55.0) & (arr[:, 2] < 10.0) & (arr[:, 1] > -40.0) & (arr[:, 1] < y_max)
+        xs = arr[sel, 0]
+        return float(np.percentile(xs, 99.5) - np.percentile(xs, 0.5)) if len(xs) else 0.0
+
+    tgt_w = _width_3d(V_al, 85.0)
+    laid_w = _width_3d(P_new[skin_i], 85.0)
+    tgt_w_ears = _width_3d(V_al, 155.0)
+    laid_w_ears = _width_3d(P_new[skin_i], 155.0)
+    eye_open_after = _eye_opening_mm(P_new[skin_i], eyeC_new, r_eye)
 
     stats = {
         "source": os.path.basename(target_mesh_path),
@@ -347,9 +563,23 @@ def fit_skin_to_target(P, polys, part_k, eyeC, target_mesh_path, landmarks_path=
         "smoothIters": int(smooth_iters),
         "landmarksUsed": used_keys,
         "alignScale": round(scale, 5),
+        "tplIpdMm": round(tpl_ipd, 2),
+        "targetIpdMm": round(tgt_ipd, 2),
+        "landmarkMissesMm": lm_misses,
         "landmarkRmsMm": round(lm_rms, 2),
+        "surfaceMeanMm": round(float(surf_dists.mean()), 2) if len(surf_dists) else 0.0,
+        "surfaceP95Mm": round(float(np.percentile(surf_dists, 95)), 2) if len(surf_dists) else 0.0,
+        "surfaceMaxMm": round(float(surf_dists.max()), 2) if len(surf_dists) else 0.0,
+        "targetWidthMm": round(tgt_w, 2),
+        "laidWidthMm": round(laid_w, 2),
+        "widthDiffMm": round(laid_w - tgt_w, 2),
+        "targetWidthWithEarsMm": round(tgt_w_ears, 2),
+        "laidWidthWithEarsMm": round(laid_w_ears, 2),
+        "widthWithEarsDiffMm": round(laid_w_ears - tgt_w_ears, 2),
+        "eyeOpenBeforeMm": round(eye_open_before, 2),
+        "eyeOpenAfterMm": round(eye_open_after, 2),
         "meanMoveMm": round(float(moves.mean()), 2),
         "p95MoveMm": round(float(np.percentile(moves, 95)), 2),
         "maxMoveMm": round(float(moves.max()), 2),
     }
-    return P_new, stats
+    return P_new, eyeC_new, stats

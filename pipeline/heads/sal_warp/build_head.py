@@ -519,7 +519,7 @@ class LipsOffTeeth:
         return make(0.0)
 
 
-def build_core(T, target_mesh=None, target_landmarks=None, target_smooth=8):
+def build_core(T, target_mesh=None, target_landmarks=None, target_smooth=8, target_keep_profile=False):
     """skin, mouth and teeth carried onto Sal; optional target surface fit; 68 shapes; lids kept off eyeballs."""
     warp, fitted = make_warp(T)
     V = T["verts"]
@@ -578,11 +578,13 @@ def build_core(T, target_mesh=None, target_landmarks=None, target_smooth=8):
     P = clay_smooth(P, polys, part_k, eyeC)
     P = off_eyes(P, skin_i)
     if target_mesh:
-        P, ts_stats = fit_skin_to_target(
+        P, eyeC_new, ts_stats = fit_skin_to_target(
             P, polys, part_k, eyeC, target_mesh,
             landmarks_path=target_landmarks, smooth_iters=target_smooth,
             r_eye=R_EYE, mouth_z=D["mouthLineMm"],
+            keep_profile=target_keep_profile,
         )
+        eyeC[:] = eyeC_new
         P = off_eyes(P, skin_i)
         fitted["targetSurface"] = ts_stats
     # how well the two views were met (MEASURED on the built skin)
@@ -775,7 +777,8 @@ def build_core(T, target_mesh=None, target_landmarks=None, target_smooth=8):
             Qi[:, 1] = c[1] - np.sqrt(np.maximum(rho ** 2 - zn ** 2, 0.0))
             d[idx] = Qi - P[idx]
             return float(np.abs(dz * w).max()), w
-        up_by, _ = turn(up, z_meet - ld["tuckMm"], zu_rest, ld["upperFadeMm"], 1)
+        tuck_mm = ld["tuckMm"] + (1.6 if target_mesh else 0.0)
+        up_by, _ = turn(up, z_meet - tuck_mm, zu_rest, ld["upperFadeMm"], 1)
         Q = off_eyes(P + d, up, rest=P)
         d[up] = Q[up] - P[up]
         lo_by, w = turn(lo, z_meet, zl_rest, ld["lowerFadeMm"], -1)
@@ -2245,9 +2248,13 @@ def main():
     target_mesh = _arg("--target-mesh", None)
     target_landmarks = _arg("--target-landmarks", None)
     target_smooth = int(_arg("--target-smooth", "8"))
+    target_keep_profile = "--target-keep-profile" in argv
     os.makedirs(out_dir, exist_ok=True)
     T = load_template()
-    core = build_core(T, target_mesh=target_mesh, target_landmarks=target_landmarks, target_smooth=target_smooth)
+    core = build_core(
+        T, target_mesh=target_mesh, target_landmarks=target_landmarks,
+        target_smooth=target_smooth, target_keep_profile=target_keep_profile,
+    )
     record = dict(fitted=core["fitted"], names=len(core["names"]))
     for tier in ("film", "rough"):
         skin, pieces = build(tier, out_dir, core, record)
