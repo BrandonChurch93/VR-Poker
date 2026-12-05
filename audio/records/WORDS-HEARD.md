@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 443 cut files heard; 419 pass (21 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
+Counts: 444 cut files heard; 420 pass (21 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -63,7 +63,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (419)
+## Passed (420)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -404,6 +404,7 @@ None.
 | `B1.13` | rest9 | New guy's out. | New guys out. | not needed | passed |
 | `B1.15` | rest9 | Folded. Smart or scared, can't tell yet. | Folded smart or scared can't tell yet | not needed | passed |
 | `B2.04` | rest9 | Nice one, pal. | Nice one, pal. | not needed | passed |
+| `B2.r01` | rest9 | (no words: a cue or a wordless sound) | Hahaha | not needed | passed |
 | `B3.01` | rest9 | Tough break, pal. | Tough break, pal. | not needed | passed |
 | `B3.09` | rest9 | You're due, pal. You're so due. | You're due, pal. You're so due. | not needed | passed |
 | `B5.07` | rest9 | Pal, no, pal... okay, pal, yes! | Pal, no, Pal! Okay, Pal, yes! | not needed | passed |

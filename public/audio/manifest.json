@@ -11478,6 +11478,33 @@
     ]
    }
   },
+  "B2.r01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B2.r01",
+     "seconds": 1.37,
+     "loop": null,
+     "lufs": -24.9,
+     "peakDb": -5.8,
+     "index": 0,
+     "id": "B2.r01",
+     "take": 1,
+     "source": "audio/voice/cuts/B2.r01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.01,
+     "to": 1.25
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
   "B3.01": {
    "kind": "line",
    "pieces": [
@@ -27059,6 +27086,15 @@
    "why": [
     "a voice row held by its peak (Decision B50): the file that ships measures -21.4 LUFS with its loudest sample at -1.2 dB. To reach mix.voiceLufs (-19) it would be turned up 2.4 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.2 dB. It plays 2.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
     "the first word starts late after the file's first sound (Decision B48): \"Don't\" starts at 0.845 s, the file sounds from 0.03 s, 0.815 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "B2.r01",
+   "id": "B2.r01",
+   "piece": "B2.r01",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -24.9 LUFS with its loudest sample at -5.8 dB. To reach mix.voiceLufs (-19) it would be turned up 5.9 dB; mix.truePeakMaxDb (-1) lets it be turned up 4.8 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
    ]
   },
   {
@@ -65550,6 +65586,71 @@
       "timing": "public/audio/mp3/voice/B2.14.json"
      }
     }
+   },
+   {
+    "id": "B2.r01",
+    "piece": "B2.r01",
+    "speaker": "Sal",
+    "kind": "cue",
+    "source": "audio/voice/cuts/B2.r01.wav",
+    "gainDb": 0,
+    "seconds": 1.37,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.01,
+      "to": 1.25
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B2.r01.ogg",
+      "bytes": 11255,
+      "sha256": "e3043c3a867e1d1a",
+      "seconds": 1.37,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 65760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.370 s on disk against 1.370 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -6.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -24.9,
+      "timing": "public/audio/opus/voice/B2.r01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B2.r01.mp3",
+      "bytes": 11540,
+      "sha256": "8ecf93ad876d54b9",
+      "seconds": 1.37,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 65760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.370 s on disk against 1.370 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.6 dB against -6.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -25.4,
+      "timing": "public/audio/mp3/voice/B2.r01.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -24.9 LUFS with its loudest sample at -5.8 dB. To reach mix.voiceLufs (-19) it would be turned up 5.9 dB; mix.truePeakMaxDb (-1) lets it be turned up 4.8 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
    },
    {
     "id": "B3.01",

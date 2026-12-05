@@ -55571,6 +55571,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:38 AM MT",
    "file": "audio/voice/cuts/F1.29.wav"
+  },
+  "8f7f0ba8f8883d143cc6e3639d22a7117c2e3b0d55e9142394c0424200cd1b52:small.en": {
+   "text": "Hahaha",
+   "words": [
+    {
+     "w": "Hahaha",
+     "start": 0,
+     "end": 0.92,
+     "p": 0.447
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:59 AM MT",
+   "file": "audio/voice/source/B2.r01.take1.remake.wav"
+  },
+  "998689f6518f38ec7cef9fe39c42277a12acfd4255a543d0384d09af16c3db89:small.en": {
+   "text": "Hahaha",
+   "words": [
+    {
+     "w": "Hahaha",
+     "start": 0,
+     "end": 0.92,
+     "p": 0.444
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:00 PM MT",
+   "file": "out/work/sound/rest-cuts/B2.r01.take1.remake/B2.r01.wav"
   }
  },
  "rows": {
@@ -77652,6 +77680,42 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:38 AM MT"
+  },
+  "B2.r01": {
+   "id": "B2.r01",
+   "piece": "rest9",
+   "take": "B2.r01.take1.remake",
+   "kind": "cue",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/B2.r01.take1.remake.wav",
+    "start": 0,
+    "end": 1.37
+   },
+   "sha256": "998689f6518f38ec",
+   "first": {
+    "model": "small.en",
+    "heard": "Hahaha",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hahaha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:00 PM MT"
   }
  }
 }
