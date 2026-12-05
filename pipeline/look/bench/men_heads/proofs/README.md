@@ -96,3 +96,35 @@ sets `castShadow` on the head meshes and three leaves them out because they are 
 Sal's `head` alone is handed to the pass in the same frame, because that mesh is never culled; it stands as far
 outside the box (64.7 deg) and whether any of it lands in the shadow map is UNKNOWN (not measured).
 Nothing is changed.
+
+## B527 (2): the band between Donnie's jaw and his collar's rim, both tiers
+
+`band_donnie_rough/`, `band_donnie_film/`: for each of three cameras (front, left, right; frame 2638, seed and
+take in `band.json`) the game's picture at 3x (`*_x3.png`), three masks (`*_head.png`, `*_inner.png`,
+`*_outside.png`) and `band_numbers.json`. Each folder's `band.json.record.json` names commit `653e02ef` at its
+start and when written. The head file is not changed.
+
+    node pipeline/look/bench/men_heads/band.mjs --man donnie --tier rough   # then --tier film
+    python3 pipeline/look/bench/men_heads/band.py out/work/men_heads/band_donnie_rough out/work/men_heads/band_donnie_film
+
+The bar reads "from each side at 3x on both tiers: between jaw and collar rim no band darker than the collar's
+outside and wider than 5 mm". What is counted against it: the body's faces that look toward the neck's axis and
+are seen (the collar's inner faces), where they are darker in the game's picture than the middle of the collar's
+outside; their greatest run down one column (MEASURED, mm; about 0.82 mm a pixel):
+
+| camera | rough: inner px, darker px, darker run | film: inner px, darker px, darker run |
+|---|---|---|
+| left | 52, 3, 1.6 mm | 153, 2, 1.6 mm |
+| right | 54, 0, 0.0 mm | 144, 7, 4.9 mm |
+| front | 225, 137, 11.5 mm | 279, 174, 12.3 mm |
+
+- From each side the darker run is 0.0 to 4.9 mm on both tiers; the film's right is 0.1 mm under the 5.
+- From the front it is 11.5 mm (rough) and 12.3 mm (film). The bar names the sides; the front is given because it was measured.
+- The dark band that is seen under the jaw from the left and the right is the collar's OUTSIDE, not its inner
+  faces: outside as seen from the left 11,208 px (rough) and 13,933 px (film), greatest run 61.0 and 76.7 mm, its
+  darkest tenth at light 2.4 and 2.1 of 255, mean sRGB (69, 50, 46) and (88, 68, 60); from the right mean
+  (135, 91, 91) and (128, 85, 82).
+- Between the head and the collar's outside, pixels of neither (`underTheJaw`): left 273 px rough (run 31.3 mm,
+  middle light 0.0) and 59 px film (20.6 mm, 92.4); right 2,300 px rough (33.0 mm, 54 of them inner faces) and
+  2,898 px film (33.0 mm, 108 inner). What those pixels are of is UNKNOWN beyond "not the head and not the collar's outside".
+- Nothing here says how it looks.

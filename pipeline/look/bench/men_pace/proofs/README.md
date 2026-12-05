@@ -200,3 +200,16 @@ themselves between two neighbouring steps: Vince 52.5 deg, Donnie 42.6 deg (unch
 4. The streams of business and looks shift against before (fewer are begun), so the nights' pictures differ tick by
    tick from those of (1); the game's own ticks are the same.
 5. Donnie's `take stacks back` (2): still not drawn.
+
+## B520 (3): one whole hand from the seat, rough tier (clip)
+
+- `b520_hand_whole_rough.mp4`: 114 s, 3,420 frames at 30 a second, 640x360, view room.v1, preset hand.whole,
+  seed 1987, tier rough, with the sound mix. 9,025,901 bytes, sha256 `f5a04b0bf777b7aa7c0683bf0aee941c775d49ab73b97140849026ce9c9dae4b` (MEASURED).
+  It is a second encoding (libx264 at 560 kb/s, sound 64 kb/s) of the tool's own file, which is 28,732,493 bytes
+  and so over the 10,000,000 a committed file may be; no frame was added, dropped or drawn again (3,420 in both, MEASURED).
+- `b520_hand_whole_rough.source.record.json`: the tool's record of its own file. It names the site built at
+  commit `72d7d99b` when the clip began (2:35 AM MT, Dec 5, 2026) and kept until it was done (3:56 AM MT); every
+  frame was drawn from that built copy. The tree's `src` at `653e02ef` is the same as at `72d7d99b` (MEASURED: no
+  file under src, tests or config differs).
+- Rebuild: `node tools/clip.mjs --preset hand.whole --seed 1987 --view room.v1 --tier rough --name b520_hand_whole_rough --detached`
+- UNKNOWN: how it looks to Brandon. Nothing here says.
