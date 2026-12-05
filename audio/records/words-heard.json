@@ -14712,6 +14712,34 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 1:13 AM MT",
    "file": "out/work/sound/rest-cuts/A6.23.take1/A6.23.wav"
+  },
+  "70570f833cf73cf47af91695ff3d4b1e14271c762b5ee3324262086ae19010a7:small.en": {
+   "text": "Call.",
+   "words": [
+    {
+     "w": "Call.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.79
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:16 AM MT",
+   "file": "audio/voice/source/A6.29.take1.wav"
+  },
+  "fd876a59dfc2cdbd93df05f6697795776831ff9eae67ff75e2f7ec9dbfce21dd:small.en": {
+   "text": "Call.",
+   "words": [
+    {
+     "w": "Call.",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.648
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:16 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.29.take1/A6.29.wav"
   }
  },
  "rows": {
@@ -18701,6 +18729,44 @@
    "listenFirst": false,
    "by": "the second hearing",
    "when": "Dec 5, 2026, 1:13 AM MT"
+  },
+  "A6.29": {
+   "id": "A6.29",
+   "piece": "rest9",
+   "take": "A6.29.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Call.",
+   "cut": {
+    "file": "audio/voice/source/A6.29.take1.wav",
+    "start": 0.18,
+    "end": 0.82
+   },
+   "sha256": "fd876a59dfc2cdbd",
+   "first": {
+    "model": "small.en",
+    "heard": "Call.",
+    "pass": true,
+    "want": [
+     "call"
+    ],
+    "got": [
+     "call"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:16 AM MT"
   }
  }
 }
