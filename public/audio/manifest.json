@@ -30190,6 +30190,147 @@
     ]
    }
   },
+  "G2.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G2.04",
+     "seconds": 3.275,
+     "loop": null,
+     "lufs": -16.4,
+     "peakDb": -2,
+     "index": 0,
+     "id": "G2.04",
+     "take": 1,
+     "source": "audio/voice/cuts/G2.04.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.16
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "You're",
+      "start": 0.06,
+      "end": 0.261
+     },
+     {
+      "w": "charging",
+      "start": 0.382,
+      "end": 0.804
+     },
+     {
+      "w": "him",
+      "start": 0.864,
+      "end": 0.964
+     },
+     {
+      "w": "for",
+      "start": 1.025,
+      "end": 1.125
+     },
+     {
+      "w": "the",
+      "start": 1.185,
+      "end": 1.266
+     },
+     {
+      "w": "beer?",
+      "start": 1.386,
+      "end": 1.688
+     },
+     {
+      "w": "Uncle",
+      "start": 2.23,
+      "end": 2.471
+     },
+     {
+      "w": "Sal!",
+      "start": 2.592,
+      "end": 3.154
+     }
+    ]
+   }
+  },
+  "G2.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G2.05",
+     "seconds": 3.12,
+     "loop": null,
+     "lufs": -18.2,
+     "peakDb": -2.8,
+     "index": 0,
+     "id": "G2.05",
+     "take": 1,
+     "source": "audio/voice/cuts/G2.05.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3
+    },
+    "firstWordAfterSound": 0.051,
+    "words": [
+     {
+      "w": "I'm",
+      "start": 0.081,
+      "end": 0.161
+     },
+     {
+      "w": "charging",
+      "start": 0.282,
+      "end": 0.725
+     },
+     {
+      "w": "him",
+      "start": 0.785,
+      "end": 0.866
+     },
+     {
+      "w": "for",
+      "start": 0.926,
+      "end": 1.047
+     },
+     {
+      "w": "the",
+      "start": 1.107,
+      "end": 1.188
+     },
+     {
+      "w": "rent.",
+      "start": 1.329,
+      "end": 1.61
+     },
+     {
+      "w": "The",
+      "start": 2.053,
+      "end": 2.134
+     },
+     {
+      "w": "beer's",
+      "start": 2.214,
+      "end": 2.516
+     },
+     {
+      "w": "free.",
+      "start": 2.617,
+      "end": 2.999
+     }
+    ]
+   }
+  },
   "G2.07": {
    "kind": "line",
    "pieces": [
@@ -107696,6 +107837,245 @@
     "listenFirst": [
      "a voice row held by its peak (Decision B50): the file that ships measures -21.4 LUFS with its loudest sample at -1.8 dB. To reach mix.voiceLufs (-19) it would be turned up 2.4 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.8 dB. It plays 1.6 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
     ]
+   },
+   {
+    "id": "G2.04",
+    "piece": "rest.G2.m04",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/G2.04.wav",
+    "gainDb": 0,
+    "seconds": 3.275,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.16
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "beer?",
+       "by": 0.174,
+       "timing": 1.56,
+       "tool": 1.386
+      },
+      "end": {
+       "w": "Sal!",
+       "by": 0.206,
+       "timing": 3.36,
+       "tool": 3.154
+      }
+     },
+     "words": [
+      {
+       "w": "You're",
+       "start": 0.06,
+       "end": 0.261
+      },
+      {
+       "w": "charging",
+       "start": 0.382,
+       "end": 0.804
+      },
+      {
+       "w": "him",
+       "start": 0.864,
+       "end": 0.964
+      },
+      {
+       "w": "for",
+       "start": 1.025,
+       "end": 1.125
+      },
+      {
+       "w": "the",
+       "start": 1.185,
+       "end": 1.266
+      },
+      {
+       "w": "beer?",
+       "start": 1.386,
+       "end": 1.688
+      },
+      {
+       "w": "Uncle",
+       "start": 2.23,
+       "end": 2.471
+      },
+      {
+       "w": "Sal!",
+       "start": 2.592,
+       "end": 3.154
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G2.04.ogg",
+      "bytes": 28748,
+      "sha256": "4c9ed54b1ed6e6fd",
+      "seconds": 3.275,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 157200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.275 s on disk against 3.275 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -16.4,
+      "timing": "public/audio/opus/voice/G2.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G2.04.mp3",
+      "bytes": 26708,
+      "sha256": "8d780f3ebabce8a9",
+      "seconds": 3.275,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 157200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.275 s on disk against 3.275 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -16.7,
+      "timing": "public/audio/mp3/voice/G2.04.json"
+     }
+    }
+   },
+   {
+    "id": "G2.05",
+    "piece": "rest.G2.m04",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G2.05.wav",
+    "gainDb": 0,
+    "seconds": 3.12,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3
+     },
+     "firstWordAfterSound": 0.051,
+     "movedBy": {
+      "start": {
+       "w": "charging",
+       "by": 0.198,
+       "timing": 0.48,
+       "tool": 0.282
+      },
+      "end": {
+       "w": "the",
+       "by": 0.092,
+       "timing": 1.28,
+       "tool": 1.188
+      }
+     },
+     "words": [
+      {
+       "w": "I'm",
+       "start": 0.081,
+       "end": 0.161
+      },
+      {
+       "w": "charging",
+       "start": 0.282,
+       "end": 0.725
+      },
+      {
+       "w": "him",
+       "start": 0.785,
+       "end": 0.866
+      },
+      {
+       "w": "for",
+       "start": 0.926,
+       "end": 1.047
+      },
+      {
+       "w": "the",
+       "start": 1.107,
+       "end": 1.188
+      },
+      {
+       "w": "rent.",
+       "start": 1.329,
+       "end": 1.61
+      },
+      {
+       "w": "The",
+       "start": 2.053,
+       "end": 2.134
+      },
+      {
+       "w": "beer's",
+       "start": 2.214,
+       "end": 2.516
+      },
+      {
+       "w": "free.",
+       "start": 2.617,
+       "end": 2.999
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G2.05.ogg",
+      "bytes": 28950,
+      "sha256": "80c643e009e0e1ee",
+      "seconds": 3.12,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 149760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.120 s on disk against 3.120 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.2,
+      "timing": "public/audio/opus/voice/G2.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G2.05.mp3",
+      "bytes": 25364,
+      "sha256": "958b0805e2c533a0",
+      "seconds": 3.12,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 149760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.120 s on disk against 3.120 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/mp3/voice/G2.05.json"
+     }
+    }
    },
    {
     "id": "G2.07",

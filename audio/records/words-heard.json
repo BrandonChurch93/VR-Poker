@@ -68535,6 +68535,412 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:43 PM MT",
    "file": "out/work/sound/rest-cuts/G3.01.take1/G3.01.wav"
+  },
+  "9124b6ff372e60200b850ad08884e51fb1710d02bc582bf717a40d51273595cf:small.en": {
+   "text": "You're charging him for the beer? I'll go sell! I'm charging him for the rent. The beer's free.",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.928
+    },
+    {
+     "w": "charging",
+     "start": 0.44,
+     "end": 0.72,
+     "p": 0.992
+    },
+    {
+     "w": "him",
+     "start": 0.72,
+     "end": 0.96,
+     "p": 0.997
+    },
+    {
+     "w": "for",
+     "start": 0.96,
+     "end": 1.14,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 1.14,
+     "end": 1.26,
+     "p": 0.996
+    },
+    {
+     "w": "beer?",
+     "start": 1.26,
+     "end": 1.66,
+     "p": 0.991
+    },
+    {
+     "w": "I'll",
+     "start": 2.1,
+     "end": 2.28,
+     "p": 0.95
+    },
+    {
+     "w": "go",
+     "start": 2.28,
+     "end": 2.44,
+     "p": 0.999
+    },
+    {
+     "w": "sell!",
+     "start": 2.44,
+     "end": 2.86,
+     "p": 0.944
+    },
+    {
+     "w": "I'm",
+     "start": 3.38,
+     "end": 3.6,
+     "p": 0.983
+    },
+    {
+     "w": "charging",
+     "start": 3.6,
+     "end": 3.92,
+     "p": 0.999
+    },
+    {
+     "w": "him",
+     "start": 3.92,
+     "end": 4.22,
+     "p": 0.998
+    },
+    {
+     "w": "for",
+     "start": 4.22,
+     "end": 4.42,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 4.42,
+     "end": 4.54,
+     "p": 0.996
+    },
+    {
+     "w": "rent.",
+     "start": 4.54,
+     "end": 4.9,
+     "p": 0.989
+    },
+    {
+     "w": "The",
+     "start": 5.42,
+     "end": 5.52,
+     "p": 0.993
+    },
+    {
+     "w": "beer's",
+     "start": 5.52,
+     "end": 5.9,
+     "p": 0.887
+    },
+    {
+     "w": "free.",
+     "start": 5.9,
+     "end": 6.2,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:44 PM MT",
+   "file": "audio/voice/source/rest.G2.m04.take1.wav"
+  },
+  "9124b6ff372e60200b850ad08884e51fb1710d02bc582bf717a40d51273595cf:medium.en": {
+   "text": "You're charging him for the beer? Uncle Sal! I'm charging him for the rent. The beer's free.",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.959
+    },
+    {
+     "w": "charging",
+     "start": 0.46,
+     "end": 0.76,
+     "p": 0.994
+    },
+    {
+     "w": "him",
+     "start": 0.76,
+     "end": 0.96,
+     "p": 0.998
+    },
+    {
+     "w": "for",
+     "start": 0.96,
+     "end": 1.16,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 1.16,
+     "end": 1.34,
+     "p": 0.995
+    },
+    {
+     "w": "beer?",
+     "start": 1.34,
+     "end": 1.7,
+     "p": 0.987
+    },
+    {
+     "w": "Uncle",
+     "start": 2.16,
+     "end": 2.42,
+     "p": 0.977
+    },
+    {
+     "w": "Sal!",
+     "start": 2.42,
+     "end": 2.98,
+     "p": 0.996
+    },
+    {
+     "w": "I'm",
+     "start": 3.36,
+     "end": 3.7,
+     "p": 0.993
+    },
+    {
+     "w": "charging",
+     "start": 3.7,
+     "end": 4.04,
+     "p": 0.998
+    },
+    {
+     "w": "him",
+     "start": 4.04,
+     "end": 4.22,
+     "p": 0.996
+    },
+    {
+     "w": "for",
+     "start": 4.22,
+     "end": 4.44,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 4.44,
+     "end": 4.62,
+     "p": 0.998
+    },
+    {
+     "w": "rent.",
+     "start": 4.62,
+     "end": 4.96,
+     "p": 0.985
+    },
+    {
+     "w": "The",
+     "start": 5.42,
+     "end": 5.54,
+     "p": 0.997
+    },
+    {
+     "w": "beer's",
+     "start": 5.54,
+     "end": 5.98,
+     "p": 0.935
+    },
+    {
+     "w": "free.",
+     "start": 5.98,
+     "end": 6.2,
+     "p": 0.997
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:44 PM MT",
+   "file": "audio/voice/source/rest.G2.m04.take1.wav"
+  },
+  "cf13c848962eb4b977633b48bcbc561ce1d42d7139827fc55cd201bfaf73ca57:small.en": {
+   "text": "You're charging him for the beer? I'll go sell!",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.906
+    },
+    {
+     "w": "charging",
+     "start": 0.44,
+     "end": 0.7,
+     "p": 0.988
+    },
+    {
+     "w": "him",
+     "start": 0.7,
+     "end": 0.96,
+     "p": 0.997
+    },
+    {
+     "w": "for",
+     "start": 0.96,
+     "end": 1.14,
+     "p": 0.996
+    },
+    {
+     "w": "the",
+     "start": 1.14,
+     "end": 1.26,
+     "p": 0.995
+    },
+    {
+     "w": "beer?",
+     "start": 1.26,
+     "end": 1.7,
+     "p": 0.979
+    },
+    {
+     "w": "I'll",
+     "start": 2.12,
+     "end": 2.28,
+     "p": 0.964
+    },
+    {
+     "w": "go",
+     "start": 2.28,
+     "end": 2.44,
+     "p": 0.999
+    },
+    {
+     "w": "sell!",
+     "start": 2.44,
+     "end": 2.8,
+     "p": 0.716
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:44 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G2.m04.take1/G2.04.wav"
+  },
+  "0aa223c36c5828119bd82530e62048e29ae7e0bae2bcd47aaa93c41215a01f03:small.en": {
+   "text": "I'm charging him for the rent. The beer's free.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.951
+    },
+    {
+     "w": "charging",
+     "start": 0.3,
+     "end": 0.58,
+     "p": 0.992
+    },
+    {
+     "w": "him",
+     "start": 0.58,
+     "end": 0.84,
+     "p": 0.955
+    },
+    {
+     "w": "for",
+     "start": 0.84,
+     "end": 1.06,
+     "p": 0.996
+    },
+    {
+     "w": "the",
+     "start": 1.06,
+     "end": 1.2,
+     "p": 0.997
+    },
+    {
+     "w": "rent.",
+     "start": 1.2,
+     "end": 1.58,
+     "p": 0.955
+    },
+    {
+     "w": "The",
+     "start": 2.06,
+     "end": 2.16,
+     "p": 0.988
+    },
+    {
+     "w": "beer's",
+     "start": 2.16,
+     "end": 2.56,
+     "p": 0.809
+    },
+    {
+     "w": "free.",
+     "start": 2.56,
+     "end": 2.84,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:44 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G2.m04.take1/G2.05.wav"
+  },
+  "cf13c848962eb4b977633b48bcbc561ce1d42d7139827fc55cd201bfaf73ca57:medium.en": {
+   "text": "You're charging him for the beer? Uncle Sal?!",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.952
+    },
+    {
+     "w": "charging",
+     "start": 0.46,
+     "end": 0.76,
+     "p": 0.992
+    },
+    {
+     "w": "him",
+     "start": 0.76,
+     "end": 0.96,
+     "p": 0.998
+    },
+    {
+     "w": "for",
+     "start": 0.96,
+     "end": 1.16,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 1.16,
+     "end": 1.32,
+     "p": 0.995
+    },
+    {
+     "w": "beer?",
+     "start": 1.32,
+     "end": 1.72,
+     "p": 0.986
+    },
+    {
+     "w": "Uncle",
+     "start": 2.16,
+     "end": 2.42,
+     "p": 0.956
+    },
+    {
+     "w": "Sal?!",
+     "start": 2.42,
+     "end": 3.24,
+     "p": 0.668
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:44 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G2.m04.take1/G2.04.wav"
   }
  },
  "rows": {
@@ -96536,6 +96942,149 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:43 PM MT"
+  },
+  "G2.04": {
+   "id": "G2.04",
+   "piece": "rest.G2.m04",
+   "take": "rest.G2.m04.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "You're charging him for the beer? Uncle Sal!",
+   "cut": {
+    "file": "audio/voice/source/rest.G2.m04.take1.wav",
+    "start": 0,
+    "end": 3.275
+   },
+   "sha256": "cf13c848962eb4b9",
+   "first": {
+    "model": "small.en",
+    "heard": "You're charging him for the beer? I'll go sell!",
+    "pass": false,
+    "want": [
+     "youre",
+     "charging",
+     "him",
+     "for",
+     "the",
+     "beer",
+     "uncle",
+     "sal"
+    ],
+    "got": [
+     "youre",
+     "charging",
+     "him",
+     "for",
+     "the",
+     "beer",
+     "ill",
+     "go",
+     "sell"
+    ],
+    "missing": [
+     "uncle",
+     "sal"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "ill",
+     "go",
+     "sell"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "You're charging him for the beer? Uncle Sal?!",
+    "pass": true,
+    "want": [
+     "youre",
+     "charging",
+     "him",
+     "for",
+     "the",
+     "beer",
+     "uncle",
+     "sal"
+    ],
+    "got": [
+     "youre",
+     "charging",
+     "him",
+     "for",
+     "the",
+     "beer",
+     "uncle",
+     "sal"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 2:44 PM MT"
+  },
+  "G2.05": {
+   "id": "G2.05",
+   "piece": "rest.G2.m04",
+   "take": "rest.G2.m04.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I'm charging him for the rent. The beer's free.",
+   "cut": {
+    "file": "audio/voice/source/rest.G2.m04.take1.wav",
+    "start": 3.36,
+    "end": 6.48
+   },
+   "sha256": "0aa223c36c582811",
+   "first": {
+    "model": "small.en",
+    "heard": "I'm charging him for the rent. The beer's free.",
+    "pass": true,
+    "want": [
+     "im",
+     "charging",
+     "him",
+     "for",
+     "the",
+     "rent",
+     "the",
+     "beers",
+     "free"
+    ],
+    "got": [
+     "im",
+     "charging",
+     "him",
+     "for",
+     "the",
+     "rent",
+     "the",
+     "beers",
+     "free"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:44 PM MT"
   }
  }
 }

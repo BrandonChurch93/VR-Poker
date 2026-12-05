@@ -1,0 +1,583 @@
+{
+ "id": "G2.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.G2.m04",
+ "take": "rest.G2.m04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[patient, reasonable] I'm charging him for the rent. The beer's free.",
+ "scene": {
+  "file": "audio/voice/source/rest.G2.m04.take1.wav",
+  "start": 3.36,
+  "end": 6.48
+ },
+ "seconds": 3.12,
+ "words": {
+  "start": 0.08,
+  "end": 3.28
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "I",
+   "start": 0.081,
+   "end": 0.121
+  },
+  {
+   "c": "'",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": "m",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.282
+  },
+  {
+   "c": "c",
+   "start": 0.282,
+   "end": 0.302
+  },
+  {
+   "c": "h",
+   "start": 0.302,
+   "end": 0.463
+  },
+  {
+   "c": "a",
+   "start": 0.463,
+   "end": 0.483
+  },
+  {
+   "c": "r",
+   "start": 0.483,
+   "end": 0.564
+  },
+  {
+   "c": "g",
+   "start": 0.564,
+   "end": 0.644
+  },
+  {
+   "c": "i",
+   "start": 0.644,
+   "end": 0.664
+  },
+  {
+   "c": "n",
+   "start": 0.664,
+   "end": 0.705
+  },
+  {
+   "c": "g",
+   "start": 0.705,
+   "end": 0.725
+  },
+  {
+   "c": " ",
+   "start": 0.725,
+   "end": 0.785
+  },
+  {
+   "c": "h",
+   "start": 0.785,
+   "end": 0.825
+  },
+  {
+   "c": "i",
+   "start": 0.825,
+   "end": 0.845
+  },
+  {
+   "c": "m",
+   "start": 0.845,
+   "end": 0.866
+  },
+  {
+   "c": " ",
+   "start": 0.866,
+   "end": 0.926
+  },
+  {
+   "c": "f",
+   "start": 0.926,
+   "end": 0.986
+  },
+  {
+   "c": "o",
+   "start": 0.986,
+   "end": 1.027
+  },
+  {
+   "c": "r",
+   "start": 1.027,
+   "end": 1.047
+  },
+  {
+   "c": " ",
+   "start": 1.047,
+   "end": 1.107
+  },
+  {
+   "c": "t",
+   "start": 1.107,
+   "end": 1.127
+  },
+  {
+   "c": "h",
+   "start": 1.127,
+   "end": 1.167
+  },
+  {
+   "c": "e",
+   "start": 1.167,
+   "end": 1.188
+  },
+  {
+   "c": " ",
+   "start": 1.188,
+   "end": 1.329
+  },
+  {
+   "c": "r",
+   "start": 1.329,
+   "end": 1.449
+  },
+  {
+   "c": "e",
+   "start": 1.449,
+   "end": 1.49
+  },
+  {
+   "c": "n",
+   "start": 1.49,
+   "end": 1.59
+  },
+  {
+   "c": "t",
+   "start": 1.59,
+   "end": 1.61
+  },
+  {
+   "c": ".",
+   "start": 1.61,
+   "end": 1.61
+  },
+  {
+   "c": " ",
+   "start": 1.61,
+   "end": 2.053
+  },
+  {
+   "c": "T",
+   "start": 2.053,
+   "end": 2.073
+  },
+  {
+   "c": "h",
+   "start": 2.073,
+   "end": 2.114
+  },
+  {
+   "c": "e",
+   "start": 2.114,
+   "end": 2.134
+  },
+  {
+   "c": " ",
+   "start": 2.134,
+   "end": 2.214
+  },
+  {
+   "c": "b",
+   "start": 2.214,
+   "end": 2.275
+  },
+  {
+   "c": "e",
+   "start": 2.275,
+   "end": 2.355
+  },
+  {
+   "c": "e",
+   "start": 2.355,
+   "end": 2.375
+  },
+  {
+   "c": "r",
+   "start": 2.375,
+   "end": 2.456
+  },
+  {
+   "c": "'",
+   "start": 2.456,
+   "end": 2.476
+  },
+  {
+   "c": "s",
+   "start": 2.476,
+   "end": 2.516
+  },
+  {
+   "c": " ",
+   "start": 2.516,
+   "end": 2.617
+  },
+  {
+   "c": "f",
+   "start": 2.617,
+   "end": 2.697
+  },
+  {
+   "c": "r",
+   "start": 2.697,
+   "end": 2.798
+  },
+  {
+   "c": "e",
+   "start": 2.798,
+   "end": 2.939
+  },
+  {
+   "c": "e",
+   "start": 2.939,
+   "end": 2.999
+  },
+  {
+   "c": ".",
+   "start": 2.999,
+   "end": 2.999
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'm",
+   "start": 0.081,
+   "end": 0.161
+  },
+  {
+   "w": "charging",
+   "start": 0.282,
+   "end": 0.725
+  },
+  {
+   "w": "him",
+   "start": 0.785,
+   "end": 0.866
+  },
+  {
+   "w": "for",
+   "start": 0.926,
+   "end": 1.047
+  },
+  {
+   "w": "the",
+   "start": 1.107,
+   "end": 1.188
+  },
+  {
+   "w": "rent.",
+   "start": 1.329,
+   "end": 1.61
+  },
+  {
+   "w": "The",
+   "start": 2.053,
+   "end": 2.134
+  },
+  {
+   "w": "beer's",
+   "start": 2.214,
+   "end": 2.516
+  },
+  {
+   "w": "free.",
+   "start": 2.617,
+   "end": 2.999
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0aa223c36c582811",
+  "sound": {
+   "from": 0.03,
+   "to": 3
+  },
+  "firstWordAfterSound": 0.051,
+  "movedBy": {
+   "start": {
+    "w": "charging",
+    "by": 0.198,
+    "timing": 0.48,
+    "tool": 0.282
+   },
+   "end": {
+    "w": "the",
+    "by": 0.092,
+    "timing": 1.28,
+    "tool": 1.188
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.07,
+   "end": 0.08
+  },
+  {
+   "c": "I",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "c": "'",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "c": "m",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "c": " ",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "c": "c",
+   "start": 0.48,
+   "end": 0.51
+  },
+  {
+   "c": "h",
+   "start": 0.51,
+   "end": 0.54
+  },
+  {
+   "c": "a",
+   "start": 0.54,
+   "end": 0.57
+  },
+  {
+   "c": "r",
+   "start": 0.57,
+   "end": 0.6
+  },
+  {
+   "c": "g",
+   "start": 0.6,
+   "end": 0.63
+  },
+  {
+   "c": "i",
+   "start": 0.63,
+   "end": 0.66
+  },
+  {
+   "c": "n",
+   "start": 0.66,
+   "end": 0.69
+  },
+  {
+   "c": "g",
+   "start": 0.69,
+   "end": 0.72
+  },
+  {
+   "c": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "c": "h",
+   "start": 0.8,
+   "end": 0.827
+  },
+  {
+   "c": "i",
+   "start": 0.827,
+   "end": 0.853
+  },
+  {
+   "c": "m",
+   "start": 0.853,
+   "end": 0.88
+  },
+  {
+   "c": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": "f",
+   "start": 0.96,
+   "end": 0.987
+  },
+  {
+   "c": "o",
+   "start": 0.987,
+   "end": 1.013
+  },
+  {
+   "c": "r",
+   "start": 1.013,
+   "end": 1.04
+  },
+  {
+   "c": " ",
+   "start": 1.04,
+   "end": 1.16
+  },
+  {
+   "c": "t",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "c": "h",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "c": "e",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "c": " ",
+   "start": 1.28,
+   "end": 1.48
+  },
+  {
+   "c": "r",
+   "start": 1.48,
+   "end": 1.53
+  },
+  {
+   "c": "e",
+   "start": 1.53,
+   "end": 1.58
+  },
+  {
+   "c": "n",
+   "start": 1.58,
+   "end": 1.63
+  },
+  {
+   "c": "t",
+   "start": 1.63,
+   "end": 1.68
+  },
+  {
+   "c": ".",
+   "start": 1.68,
+   "end": 2
+  },
+  {
+   "c": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "c": "T",
+   "start": 2.08,
+   "end": 2.107
+  },
+  {
+   "c": "h",
+   "start": 2.107,
+   "end": 2.133
+  },
+  {
+   "c": "e",
+   "start": 2.133,
+   "end": 2.16
+  },
+  {
+   "c": " ",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "c": "b",
+   "start": 2.28,
+   "end": 2.31
+  },
+  {
+   "c": "e",
+   "start": 2.31,
+   "end": 2.34
+  },
+  {
+   "c": "e",
+   "start": 2.34,
+   "end": 2.37
+  },
+  {
+   "c": "r",
+   "start": 2.37,
+   "end": 2.4
+  },
+  {
+   "c": "'",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "c": "s",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "c": " ",
+   "start": 2.56,
+   "end": 2.76
+  },
+  {
+   "c": "f",
+   "start": 2.76,
+   "end": 2.81
+  },
+  {
+   "c": "r",
+   "start": 2.81,
+   "end": 2.86
+  },
+  {
+   "c": "e",
+   "start": 2.86,
+   "end": 2.91
+  },
+  {
+   "c": "e",
+   "start": 2.91,
+   "end": 2.96
+  },
+  {
+   "c": ".",
+   "start": 2.96,
+   "end": 3.28
+  }
+ ]
+}
