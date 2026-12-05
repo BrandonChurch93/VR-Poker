@@ -9626,6 +9626,44 @@
     ]
    }
   },
+  "C11.06": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C11.06",
+     "seconds": 0.84,
+     "loop": null,
+     "lufs": -20.5,
+     "peakDb": -3,
+     "index": 0,
+     "id": "C11.06",
+     "take": 1,
+     "source": "audio/voice/cuts/C11.06.wav"
+    }
+   ],
+   "timing": {
+    "passed": false,
+    "state": "not timed: the tool could not place the words",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 0.72
+    },
+    "firstWordAfterSound": 0.13,
+    "words": [
+     {
+      "w": "Help",
+      "start": 0.16,
+      "end": 0.4
+     },
+     {
+      "w": "you?",
+      "start": 0.48,
+      "end": 0.64
+     }
+    ]
+   }
+  },
   "C14.01": {
    "kind": "line",
    "pieces": [
@@ -15605,6 +15643,16 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"No\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C11.06",
+   "id": "C11.06",
+   "piece": "C11.06",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"you?\" (score 0.091, at 0.471 to 0.697 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+    "the first word starts late after the file's first sound (Decision B48): \"Help\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -47907,6 +47955,83 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"No\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "C11.06",
+    "piece": "C11.06",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/C11.06.wav",
+    "gainDb": 0,
+    "seconds": 0.84,
+    "timing": {
+     "passed": false,
+     "state": "not timed: the tool could not place the words",
+     "by": "the service's letter times as they came",
+     "why": "the tool is not sure of \"you?\" (score 0.091, at 0.471 to 0.697 s): its own score for the word is under 0.1",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.72
+     },
+     "firstWordAfterSound": 0.13,
+     "words": [
+      {
+       "w": "Help",
+       "start": 0.16,
+       "end": 0.4
+      },
+      {
+       "w": "you?",
+       "start": 0.48,
+       "end": 0.64
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C11.06.ogg",
+      "bytes": 7697,
+      "sha256": "792475cb7a4ebc66",
+      "seconds": 0.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.840 s on disk against 0.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -3.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.5,
+      "timing": "public/audio/opus/voice/C11.06.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C11.06.mp3",
+      "bytes": 7124,
+      "sha256": "4703681576e49b19",
+      "seconds": 0.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.840 s on disk against 0.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.9,
+      "timing": "public/audio/mp3/voice/C11.06.json"
+     }
+    },
+    "listenFirst": [
+     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"you?\" (score 0.091, at 0.471 to 0.697 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+     "the first word starts late after the file's first sound (Decision B48): \"Help\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

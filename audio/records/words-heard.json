@@ -30956,6 +30956,46 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 4:10 AM MT",
    "file": "out/work/sound/rest-cuts/A9.29.take1/A9.29.wav"
+  },
+  "8520039a29480e5ae677503522256fce110379ede25d8369c02987e4a1d87adf:small.en": {
+   "text": "Help you?",
+   "words": [
+    {
+     "w": "Help",
+     "start": 0,
+     "end": 0.68,
+     "p": 0.605
+    },
+    {
+     "w": "you?",
+     "start": 0.68,
+     "end": 0.92,
+     "p": 0.96
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:10 AM MT",
+   "file": "audio/voice/source/C11.06.take1.wav"
+  },
+  "e574049189e8fbd84a3fb85f0f98d8465cd25c7b8018a6b492eb33992cc89a49:small.en": {
+   "text": "Help you?",
+   "words": [
+    {
+     "w": "Help",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.538
+    },
+    {
+     "w": "you?",
+     "start": 0.36,
+     "end": 0.6,
+     "p": 0.945
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:10 AM MT",
+   "file": "out/work/sound/rest-cuts/C11.06.take1/C11.06.wav"
   }
  },
  "rows": {
@@ -40697,6 +40737,46 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 4:09 AM MT"
+  },
+  "C11.06": {
+   "id": "C11.06",
+   "piece": "rest9",
+   "take": "C11.06.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Help you?",
+   "cut": {
+    "file": "audio/voice/source/C11.06.take1.wav",
+    "start": 0.32,
+    "end": 1.16
+   },
+   "sha256": "e574049189e8fbd8",
+   "first": {
+    "model": "small.en",
+    "heard": "Help you?",
+    "pass": true,
+    "want": [
+     "help",
+     "you"
+    ],
+    "got": [
+     "help",
+     "you"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:10 AM MT"
   }
  }
 }
