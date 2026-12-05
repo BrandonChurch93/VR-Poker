@@ -834,3 +834,82 @@ Files: `kit/notes/voice-plays-by-line.md`, `kit/notes/voice-plays-by-line.json` 
 - B471 (the lead, 11:01 PM MT): two glasses at each man's place. Mine to settle after the whole test: count the glasses at each place at rest and in the sip on both tiers, a still of Donnie's sip, say which unit's glass stays, a test in the join broken once, and what `join.glass` tests today.
 - STATED by the hands' builder (11:02 PM MT): 27 rows listed, 11 built and 16 not; flags commit `30b4b048`, with `edcecb80` on top; three conflicts on a merge, the hands' side each time; the browser project is not measured on the join. Not taken: no whole test on its merge with the join's tip is reported (B446).
 - STATED by Sal's builder (11:05 PM MT): flags commit `a6c1f9df` on `agent/sal-serve-scratch`, 398 rows named built. Not taken: named without the three whole-night files and their times on a merge with the join's tip (B446); the branch carries the serve, which the lead has not taken; 3 of its own tests in `tests/scene.sal.played.test.ts` are STATED failing.
+
+## Dec 4, 11:20 PM to Dec 5, 12:35 AM MT: the words, the rough bodies, the glasses, the depth head held
+
+Every number below is MEASURED by the joiner on the commit named, unless it says STATED.
+
+### The join's commits in this stretch (all on `agent/whole-game`, pushed)
+
+| Commit | What |
+|---|---|
+| `bb45dcf5` | tools `men.mjs` and `glasses.mjs` in the bench folder, the pace probe's json |
+| `85a1308a` | Merge the words `df78f21c`: no conflicts; `tsc` 0 alone and merged |
+| `d842a90d` | Merge the rough bodies `db189781`: no conflicts; `tsc` 0; 9 files (`scene.donnie.*`, `scene.vince.*`, `join.*`) 32 passed, 5 skipped, 184 s |
+| `157a4083` | proofs: four film stills of the men, drawn from `bb45dcf5` (Sal's head then: the file of `efec0f75`; Vince and Donnie plain balls). Not sent to Brandon (B502 4); drawn again when B480's heads and the depth head are on |
+| `d9b37b72` | `glasses.mjs` revised (a live night needs `setAutoplay(true)`; it goes on to a sip that is not cut) |
+| `c131c526` | Merge the words `15eaf229`: no conflicts; 18 files (15 `tests/ui.*`, `engine.captions`, `copy.seated`, `talk-parts`) 110 of 110, 67.7 s |
+| `ecf493cf` | the pace probe run again on `d842a90d`: each action that draws no performance carries its reason |
+| `d953734a` | proofs from `d9b37b72`: the glasses' counts on both tiers, Donnie's sip from the seat (rough) |
+| `00f28704` | `faces.budgets.film.headPoints` 30000 to 45000 (B508 3). `tsc` 0; 8 files (`config`, `faces.config`, `scene.sal.pbr-and-budget`, `sim`, `tools.gate`, `tools.words`, `tools.media`, `pipeline-faces`) 113 passed, 2 skipped, 35 s |
+| `0d24b095` | `faces.budgets.rough.shapes` reworded (B512). No test reads the old wording (searched: `tests/`, `src/`, `tools/`, `pipeline/`) |
+
+PLAYED.md was not written again: none of these merges moved a line in `src/sound/system.ts`, `src/scenes/room/room.ts` or `src/shop/`.
+
+Files a merged commit changed outside its own folders (B459 4): the words' `df78f21c`: `src/hands/poses.ts` (the watch pose, its `56589689`; told to the hands' builder), `tools/render-portraits.mjs`, `public/assets/ui/portrait-{vince,donnie}.png`, `public/assets/ui/portraits.json`. The rough bodies' `db189781`: `pipeline/blender/rough_pack.mjs` and 31 proofs under `pipeline/look/bench/rough_bodies/`.
+
+### Not taken, and why
+
+- The hands (`agent/blender-hands`, tip `a7523f39`, with `56a8e7ea` inside): its builder asks that its own merge onto the join's tip be taken, not `56a8e7ea` alone; the lead agreed (B502 2). Waits for that merge commit's name with `tsc` and tests.
+- The table's `4ccd654a` (with `7dae2eca`): named with `tsc` 0 and 477 of 477 `tests/table.*` on its own branch, not on the merge with the join's tip with the three whole-night files (B446). Told to its builder and the lead, 12:27 and 12:34 AM.
+- The shop's `5297bc02`, `10d0e034`, tip `4de8a7eb`: never named with B446's numbers; and by B500 the `draw.ts` hunk of `10d0e034` waits until the table's builder takes it as a commit of its own.
+- Sal's `a6c1f9df`, `2b853c41`, the serve `a960d637`; the table's proofs `e6b8c948`; the rough bodies' proofs `123a9986`; never `5c8bb3ab` alone.
+- The depth head for Sal (`b95be212`, then `38852bc8`, `b97a87d7` on `agent/blender-look`): held, below.
+
+### Of the fifth round's five failures, on the join after these merges (file by file)
+
+`copy.seated`, `engine.captions`, `ui.ranking.held`, `tools.media` pass. `hands.playthrough` test 1 (line 513, `houseCardMovedPoker`) still fails: the hands' own.
+
+### The glasses (B471), ruled in B510
+
+Night `night.first`, seed 2, played live, code `d9b37b72`; the counts are the same on both tiers. Files: `glasses_rough.json`, `glasses_film.json`, `glass_donnie_sip_v1_rough.png`, `glass_donnie_sip_v2_rough.png` in the bench folder.
+
+| Man | At rest (tick 1100) | In his sip | What moves |
+|---|---|---|---|
+| Sal | 1 | 1 (tick 23456) | the table's glass, in his hand |
+| Vince | 2, 72 mm apart | 2 (tick 1266) | neither: his sip draws no performance (home pose held) |
+| Donnie | 2, 2 mm apart | 2 (tick 6042) | his scene's own glass goes to his mouth; the table's stays on the felt |
+
+The table draws the four places' glasses as one instanced mesh (396 triangles each on rough, 704 on film; shadow on film only) and their drink as a second. Vince's own: rough 1 mesh of 152 triangles; film 2 meshes (wall 80 triangles with transmission 0.78, drink 72). Donnie's own: rough 1 mesh of 181 triangles; film 5 meshes of 184 triangles.
+Ruling B510: one glass at each place, the table's; the men's scenes hand the table their hold over the sip and stop drawing their own; the table's builder reads the two holds in `draw.ts`. The join's test that counts the glasses lands with that change, not before.
+
+### The depth head for Sal: tried, held (B506, B508)
+
+Tried on `c131c526` in a scratch tree, not committed: the two files of `b95be212` over `public/assets/men/sal-head.{film,rough}.glb` (sha256 equal to the builder's), `npm run sal:places` run. 38 files (`scene.sal.*`, `faces*`, `look.*`, `men.rest`, `engine.meninfo`, `ui.faceview`, `join.*`): 154 passed, 10 failed, 27 skipped of 191, 206 s. The 7 files that hold the 10, with the join's own head: 27 of 27.
+
+| Cause | Failing | Whose (B508) |
+|---|---|---|
+| 1. The rough file's parts and material names (4 primitives, `clay_cigar_rough.003`, `clay_eye_rough.003`; no ember material) | `scene.sal.engine-integration`, `scene.sal.smoke-stress`, `scene.sal.pbr-and-budget` (2), `scene.sal.vr-and-resilience`, `scene.sal.loading` | the head's builder; mended by its word in `b97a87d7` (not yet run here) |
+| 2. The film head's points, 42,672 against 30,000 | `scene.sal.pbr-and-budget` line 674 | the lead raised the budget to 45,000 (`00f28704`) |
+| 3. The cigar's new place (node about 18 mm forward; the tip in `places.json` 40.8 mm from the old) | `scene.sal.actions-props` (ash tap 37.6 mm off the ashtray's middle on both tiers, limit 25; cards least 79.9 mm from the cigar in `look-at-his-cards.1` steps 9 to 35 and 92.2 mm in `.3` steps 29 to 38, limit 100; head skin clearance 68.3 film and 68.6 rough in `.1`, 81.4 and 82.1 in `.3`, limit 90); `scene.sal.sip-glass` (glass against the skin, limit 15 mm clear: film `sip.1` steps 15 to 29 least -5.3 mm, `sip.2` steps 28 to 50 least 0.1, `sip.3` steps 13 and 14 least -5.3; rough -5.1, 2.8, -5.1) | Sal's scene's builder: the mend reads the tip and the skin from the head file so the same code passes with both heads; no limit moved |
+
+Method for cause 3's full list: the two test files copied with every `expect` made `expect.soft` (so no test stops at its first number), the film-only `look-at-his-cards` test run a second time on rough; the copies were not committed.
+
+The hand and the cigar (a private probe: the nearest point of the right hand's skin to the cigar taken as a rod on its long axis, 153 mm long, 21.3 mm radius at the man's 1.55 scale; negative = inside the rod), at the step the cigar leaves the mouth:
+
+| | Join's head, film / rough | Depth head, film / rough |
+|---|---|---|
+| `idle-at-the-table.2` step 6, palm | -15.7 / -11.9 mm | -20.2 / -18.9 mm |
+| middle finger | 17.3 / 28.2 mm | -13.8 / 1.2 mm |
+| index | 49.9 / 56.4 mm | 18.3 / 27.3 mm |
+| thumb | 67.8 / 71.3 mm | 44.6 / 48.3 mm |
+| hold node to the cigar's axis | 41.5 mm | 19.0 / 19.2 mm |
+| `sip.1` to `.3` step 10, palm | -19.1 / -12.4 mm | -16.1 / -14.4 mm |
+| middle finger | 28.9 / 39.6 mm | 5.3 / 14.3 mm |
+| hold node to the axis | 49.1 mm | 30.6 / 30.7 mm |
+
+In the puff (`idle-at-the-table.1`, `.4`, `.5`, `sal.act.E8.06.1`) the cigar stays in his mouth and the right hand's skin comes no nearer than 360 mm (join's head) and 351 mm (depth head).
+
+Film frame, seat V1, `hand.before-draw` frame 33, one sample, read from the page: with the join's head 1,993,406 triangles in 311 draws; with the depth head 2,081,035 triangles in 311 draws. The head group: 9 draws with either; 42,209 triangles and 29,310 points with the join's head, 71,440 triangles and 44,325 points with the depth head (skin alone 42,672). `config/showcase.json` holds no frame limit for the film tier ("no live budget; drawn frame by frame").
+
+`tests/join.portraits.test.ts` (B498 3) is written and kept beside the head, uncommitted: 4 of 4 with the depth head `b95be212`, broken once (the older head put back: "a portrait's sha256 is that of the film head file under public/assets/men/" fails). On today's join it would fail for Sal, since `15eaf229` brought the depth head's portrait (B508 5).
