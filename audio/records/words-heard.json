@@ -14936,6 +14936,70 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 1:18 AM MT",
    "file": "out/work/sound/rest-cuts/A5.09.take1/A5.09.wav"
+  },
+  "c918eb48ecf6a2a864d1b4ef77ed0ce6f8fe8d12d50e1da5527186e19ecfe90c:small.en": {
+   "text": "New guy, how many?",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.699
+    },
+    {
+     "w": "guy,",
+     "start": 0.36,
+     "end": 0.64,
+     "p": 0.681
+    },
+    {
+     "w": "how",
+     "start": 0.96,
+     "end": 1.04,
+     "p": 0.969
+    },
+    {
+     "w": "many?",
+     "start": 1.04,
+     "end": 1.26,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:18 AM MT",
+   "file": "audio/voice/source/A5.05.take1.wav"
+  },
+  "f4896292624b8b185bcc7a568ee67bf6e0264709f61753f68266bbae108578c6:small.en": {
+   "text": "New guy, how many?",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.72
+    },
+    {
+     "w": "guy,",
+     "start": 0.32,
+     "end": 0.62,
+     "p": 0.694
+    },
+    {
+     "w": "how",
+     "start": 0.88,
+     "end": 1,
+     "p": 0.974
+    },
+    {
+     "w": "many?",
+     "start": 1,
+     "end": 1.22,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:18 AM MT",
+   "file": "out/work/sound/rest-cuts/A5.05.take1/A5.05.wav"
   }
  },
  "rows": {
@@ -19119,6 +19183,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:17 AM MT"
+  },
+  "A5.05": {
+   "id": "A5.05",
+   "piece": "rest9",
+   "take": "A5.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "New guy, how many?",
+   "cut": {
+    "file": "audio/voice/source/A5.05.take1.wav",
+    "start": 0.04,
+    "end": 1.52
+   },
+   "sha256": "f4896292624b8b18",
+   "first": {
+    "model": "small.en",
+    "heard": "New guy, how many?",
+    "pass": true,
+    "want": [
+     "new",
+     "guy",
+     "how",
+     "many"
+    ],
+    "got": [
+     "new",
+     "guy",
+     "how",
+     "many"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:18 AM MT"
   }
  }
 }
