@@ -844,6 +844,7 @@ def build_core(T):
     fn /= np.maximum(np.linalg.norm(fn, axis=1), 1e-9)[:, None]
     faces_front = smooth01((-fn[skin_i, 1] - 0.05) / 0.3)
     fold_rec = {}
+    under_lid = {}                                  # each side: how far under the lower lid's edge every skin point lies at rest (set with the lids)
     def lay_fold(fo):
         for side, sgn in (("Left", 1.0), ("Right", -1.0)):
             nm = fo["shape"] + side
@@ -864,6 +865,15 @@ def build_core(T):
             ends = smooth01(along / fo["fadeEndsMm"]) * smooth01((run - along) / fo["fadeEndsMm"])
             groove = fo["deepMm"] * np.exp(-0.5 * (best / fo["widthMm"]) ** 2)
             cheek = fo["cheekMm"] * np.exp(-0.5 * ((sd - fo["cheekAtMm"]) / fo["cheekWideMm"]) ** 2)
+            if fo.get("clearOfTheLidMm") and side in under_lid:
+                # THE FOLD LEAVES THE LID'S EDGE ALONE. The swell over the crease reaches up to the lower lid's edge
+                # (0.4 of its height there), and it takes only skin that faces the front: of two points 0.3 mm apart
+                # on the lid's edge the one that faces forward was let down 0.75 mm by the sag and the one that faces
+                # the ball was not, so the lid's inside stood over its edge (film, open laugh: 298 / 254 lines of
+                # sight met the inside first). No fold within clearOfTheLidMm[0] under the lid's edge at rest, all
+                # of it from clearOfTheLidMm[1].
+                a_, b_ = fo["clearOfTheLidMm"]
+                ends = ends * smooth01((under_lid[side] - a_) / (b_ - a_))
             push = faces_front * ends * (groove - cheek)
             shapes[nm][skin_i, 1] += push
             if fo.get("sagMm"):
@@ -1100,6 +1110,64 @@ def build_core(T):
             if lf.get("notPastTheCornersLine") and kc and played_ > 0:
                 r_ = np.minimum(r_, lf["lowerUpShare"] * np.maximum(chord - zl_rest, 0.0) / played_)
             return r_
+        # THE SKIN UNDER THE LID IS PRESSED EVENLY. The template's cheekSquint lifts the cheek 14 to 15 mm at 25 to 30 mm
+        # under the eye and the lid's edge 7; the lid's edge is then set where lowerUpShare puts it (0.7 to 3 mm up)
+        # by a turn that dies away over lowerFadeMm, but only on the points within 1.6 eye radii of the ball's
+        # middle, which end about 12 mm under the lid: a step of 1 to 1.7 mm stood at that boundary, the rows just
+        # inside it lay piled on one another (three rows within 1.2 mm, 5 mm of bare triangles over them) and where
+        # the lid was held lower still the rows crossed and triangles turned over (rough: 55 / 59 lines of sight
+        # met skin facing away at a 2.0 mm rise, 91 / 88 at 0.7 mm). With evenUnderTheLidToMm each point of the
+        # skin under the lid, down to that depth under the lid's edge at rest, rises by a straight share between
+        # the lid edge's own rise and the rise the template gives the skin at that depth in its column: rows keep
+        # their order and their spacing shrinks evenly. Over the next evenFadeMm the rule gives way to the
+        # template's move; within 3 mm of the edge the lid's own turn round the ball stands; nothing beyond the corners.
+        dep_ = col(zl_rest, P[skin_i, 0]) - P[skin_i, 2]
+        under_lid[side] = np.where(P[skin_i, 0] * sg_ > 0, dep_, 1e3)
+
+        def even_under(dd, rise_edge, lf):
+            Da, Db = lf["evenUnderTheLidToMm"], lf.get("evenFadeMm", 10.0)
+            wide = skin_i[(P[skin_i, 0] > x0 - 3.0) & (P[skin_i, 0] < x1 + 3.0) & (dep_ > 0) & (dep_ < Da + Db) & (P[skin_i, 1] < c[1])]
+            dw = col(zl_rest, P[wide, 0]) - P[wide, 2]
+            ra = np.full(len(xs), np.nan)
+            for j, x in enumerate(xs):
+                u = wide[(np.abs(P[wide, 0] - x) < 3.0) & (np.abs(dw - Da) < 4.0)]
+                if len(u):
+                    ra[j] = np.median(dd[u, 2])
+            okc = ~np.isnan(ra)
+            ra = np.interp(xs, xs[okc], ra[okc])
+            for _ in range(3):
+                ra = np.convolve(np.pad(ra, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
+            re_, ra_ = col(rise_edge, P[wide, 0]), col(ra, P[wide, 0])
+            z_lin = P[wide, 2] + re_ + (ra_ - re_) * np.clip(dw / Da, 0.0, 1.0)
+            k = smooth01(dw / 3.0) * (1 - smooth01((dw - Da) / Db)) * col(ends, P[wide, 0])
+            mv = k * (z_lin - (P[wide, 2] + dd[wide, 2]))
+            dd[wide, 2] += mv
+            return dict(points=int((np.abs(mv) > 0.05).sum()), mostUpMm=round(float(mv.max()), 2), mostDownMm=round(float(-mv.min()), 2),
+                        templateRiseAtThatDepthMm=[round(float(ra.min()), 1), round(float(ra.max()), 1)])
+        # THE LOWER LID'S INSIDE GOES WITH ITS EDGE. The inside (the strip that faces the ball, 2 to 4 mm tall under the
+        # edge) was moved as skin lying that far under the edge: by the template's cheek, less a turn that dies away
+        # with depth. Where the edge is held low while the cheek rises, the inside rose 1.5 to 2.2 mm against the
+        # edge's 0.7 and stood over its own edge, seen from the front as a strip that faces away (film, open laugh:
+        # 249 / 237 lines of sight 0.1 mm apart, the same triangles at every share tried). Each point of the inside
+        # is turned about the eye's middle by the angle its column's edge has turned, at its own distance.
+        rim_ = lo[np.linalg.norm(P[lo] - c, axis=1) - R_EYE < ld.get("seam", {}).get("liningWithinMm", 1.0)]
+
+        def inside_with_edge(dd):
+            Q = P + dd
+            rho_e = np.sqrt(np.maximum((R_EYE + ld["insideGoesWithItsEdge"]["edgeOffBallMm"]) ** 2 - (xs - c[0]) ** 2, 1.0))
+            e1 = by_column(lo, Q, False, R_EYE + 6.0)
+            ang = np.arcsin(np.clip((e1 - c[2]) / rho_e, -1, 1)) - np.arcsin(np.clip((zl_rest - c[2]) / rho_e, -1, 1))
+            ang = np.where(np.isnan(ang), 0.0, ang)
+            for _ in range(2):
+                ang = np.convolve(np.pad(ang, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
+            a_ = col(ang * ends, P[rim_, 0])
+            y0, z0 = P[rim_, 1] - c[1], P[rim_, 2] - c[2]
+            was = Q[rim_].copy()
+            Q[rim_, 1] = c[1] + y0 * np.cos(a_) + z0 * np.sin(a_)
+            Q[rim_, 2] = c[2] + z0 * np.cos(a_) - y0 * np.sin(a_)
+            dd[rim_] = Q[rim_] - P[rim_]
+            return dict(points=int(len(rim_)), mostMovedMm=round(float(np.linalg.norm(Q[rim_] - was, axis=1).max()), 2),
+                        edgeTurnsUpToDegrees=round(float(np.degrees(np.abs(ang).max())), 1))
         for base, lf in D["lidForms"]["shapes"].items():
             dd = shapes[base + side]
             got = {}
@@ -1108,7 +1176,12 @@ def build_core(T):
                 # even: the same rise in every column (the share of the opening at its tallest), so the lid's line keeps its form
                 rise = lower_rise(lf)
                 # (never under where it lies at rest: beside the corners, where the lids lie together, the 0.5 mm kept under the upper lid had drawn it down and opened a slit)
-                got["lowerLidRisesUpToMm"] = round(turn(lo, np.maximum(np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest) if kc else np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd)[0], 2)
+                tgt_ = np.maximum(np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest) if kc else np.minimum(zl_rest + rise, zu_rest - 0.5)
+                got["lowerLidRisesUpToMm"] = round(turn(lo, tgt_, zl_rest, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd)[0], 2)
+                if lf.get("evenUnderTheLidToMm"):
+                    got["skinUnderTheLidPressedEvenly"] = even_under(dd, tgt_ - zl_rest, lf)
+                if ld.get("insideGoesWithItsEdge"):
+                    got["insideTurnedWithTheEdge"] = inside_with_edge(dd)
             if "upperDownShare" in lf:                                    # 0 holds the upper lid's edge where it is at rest
                 # upperOuterMore: the drop is that much more at the outer corner and that much less at the inner one
                 # than the share gives (F3's laughing eye: the upper lid's line is highest over the inner third and

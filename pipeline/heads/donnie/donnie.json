@@ -2080,6 +2080,9 @@
   "meetShareUp": 0.38,
   "colHalfMm": 2.0,
   "tuckMm": 2.3,
+  "insideGoesWithItsEdge": {
+   "edgeOffBallMm": 0.4
+  },
   "lowerFadeMm": 11,
   "lowerProudMm": 0.3,
   "seam": {
@@ -3103,7 +3106,8 @@
     "sagMm": 3.2,
     "fadeEndsMm": 9,
     "swellSide": "up",
-    "afterLids": true
+    "afterLids": true,
+    "clearOfTheLidMm": [1.0, 5.0]
    }
   ],
   "spread": {
@@ -3167,20 +3171,24 @@
   "note": "lids in shapes other than the blink, as shares of the eye's opening at rest (middle of the eye; nothing at the corners): lowerUpShare turns the lower lid's edge up the ball by that share, upperDownShare the upper lid's down; the turn fades out over lowerFadeMm / upperFadeMm from the lid's edge; even: the rise is the same in every column, the share taken of the opening at its tallest",
   "shapes": {
    "cheekSquint": {
-    "lowerUpShare": 0.22,
+    "lowerUpShare": 0.16,
     "even": true,
     "notPastTheCornersLine": true,
     "lowerFadeMm": 18,
-    "upperDownShare": 0.12,
+    "evenUnderTheLidToMm": 26,
+    "evenFadeMm": 10,
+    "upperDownShare": 0.11,
     "upperEven": true,
     "upperArchExponent": 2.2,
     "upperOuterMore": 0.3
    },
    "mouthSmile": {
-    "lowerUpShare": 0.06,
+    "lowerUpShare": 0.03,
     "even": true,
     "notPastTheCornersLine": true,
     "lowerFadeMm": 18,
+    "evenUnderTheLidToMm": 26,
+    "evenFadeMm": 10,
     "upperDownShare": 0.025,
     "upperEven": true,
     "upperArchExponent": 2.2,
