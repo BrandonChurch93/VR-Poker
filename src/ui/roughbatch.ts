@@ -302,7 +302,10 @@ export class RoughUnlitWordsBatch {
   ): void {
     const z0 = -0.0004;
     const z1 = -thicknessM - 0.0004;
-    const baseEdge: readonly [number, number, number] = [0.23, 0.16, 0.11];
+    // B690 (2)(d): true linear-space match to film captionBodyMat (0x3b281c -> [0.044, 0.022, 0.011])
+    // so rough lamp-out never draws pale dotted lines around refusal or speaking plates.
+    const lampScale = lampOn ? 1.0 : 0.42;
+    const baseEdge: readonly [number, number, number] = [0.044 * lampScale, 0.022 * lampScale, 0.011 * lampScale];
     const [qx, qy, qz, qw] = worldQuat;
     const rot = (vx: number, vy: number, vz: number): [number, number, number] => {
       const tx = 2 * (qy * vz - qz * vy);
@@ -519,7 +522,7 @@ export class RoughLitWordsBatch {
     const lugCenterY = acrossLugsM / 2 - lugL / 2;
     const watchParts: BakedPart[] = [
       bakePart(new THREE.CylinderGeometry(caseRadiusM - 0.0004, caseRadiusM, caseHeightM, 18), trs([0, 0, caseHeightM / 2], [Math.PI / 2, 0, 0]), 0xb6aea0, whiteUv, true),
-      bakePart(new THREE.TorusGeometry(caseRadiusM - bezelTubeM, bezelTubeM, 6, 18), trs([0, 0, topZM - bezelTubeM]), 0xbfa16a, whiteUv, true),
+      bakePart(new THREE.TorusGeometry(caseRadiusM - bezelTubeM, bezelTubeM, 6, 18), trs([0, 0, topZM - bezelTubeM]), 0xd4b26a, whiteUv, true),
       bakePart(new THREE.BoxGeometry(0.0024, 0.0022, 0.002), trs([caseRadiusM + 0.0006, -0.0032, 0.0011]), 0xb6aea0, whiteUv, true),
       bakePart(new THREE.BoxGeometry(0.0024, 0.0022, 0.002), trs([caseRadiusM + 0.0006, 0.0032, 0.0011]), 0xb6aea0, whiteUv, true),
       bakePart(new THREE.CylinderGeometry(0.0012, 0.0012, 0.003, 10), trs([caseRadiusM + 0.0019, 0, 0.0013], [0, 0, Math.PI / 2]), 0xbfa16a, whiteUv, true),
@@ -540,9 +543,9 @@ export class RoughLitWordsBatch {
     }
     this.watchPart = mergeParts(watchParts);
     this.helpFrontPart = bakePart(new THREE.PlaneGeometry(1, 1), trs([0, 0, 0]), 0xffffff, whiteUv, false);
-    this.helpBackPart = bakePart(new THREE.BoxGeometry(1, 1, 0.0009), trs([0, 0, -0.0006]), 0xe2d7c3, whiteUv, true);
-    // Fault 17 (B401 4c): cardstock fold tab joining the help card's bottom crease under the watch strap.
-    this.helpTabPart = bakePart(new THREE.BoxGeometry(0.026, 0.022, 0.0014), trs([0, 0, 0]), 0xe2d7c3, whiteUv, true);
+    this.helpBackPart = bakePart(new THREE.BoxGeometry(1, 1, 0.001), trs([0, 0, -0.0014]), 0xf2eada, whiteUv, true);
+    // Fault 17 (B401 4c) + B690 (2)(a)/(b): neat cardstock fold tab clear of the watch dial and bezel.
+    this.helpTabPart = bakePart(new THREE.BoxGeometry(0.022, 0.008, 0.0012), trs([0, 0, 0]), 0xf2eada, whiteUv, true);
 
     const maxVerts = this.watchPart.vertexCount + this.helpFrontPart.vertexCount + this.helpBackPart.vertexCount + this.helpTabPart.vertexCount;
     const maxIndices = this.watchPart.indices.length + this.helpFrontPart.indices.length + this.helpBackPart.indices.length + this.helpTabPart.indices.length;
@@ -587,7 +590,9 @@ export class RoughLitWordsBatch {
     mesh.visible = false;
     mesh.frustumCulled = false;
     mesh.castShadow = false;
-    mesh.receiveShadow = true;
+    // B690 (2)(b): disable shadow-map sampling on the thin cardstock batch to eliminate dotted acne
+    // along the help card's lower edge and fold stub on rough tier.
+    mesh.receiveShadow = false;
     mesh.userData.roughBatch = true;
     this.mesh = mesh;
   }
