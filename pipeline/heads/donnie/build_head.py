@@ -763,9 +763,18 @@ def teeth_arch(P, part_k, aw, polys):
                 if np.abs(Q[k_, 0]).min() <= aw["uprightNotWithinMmOfTheMiddle"]:              # the two middle teeth meet on the middle line
                     s[k_] = s[k_] - (s[k_].min() - aw["middleTeethApartMm"] * 0.5 / aw["alongShare"])
         s = aw["alongShare"] * np.maximum(s, 0.0)
-        si = aw.get("standsIn")
-        if si:                                      # beside the front teeth the row stands that much further in (the smile's lip lies on it there)
-            n = n - si["mm"] * smooth01((s - si["fromAlongMm"]) / (si["fullAlongMm"] - si["fromAlongMm"]))
+        s_tooth = s.copy()                          # each tooth's own middle along the row (the gum's points keep their own place)
+        if pieces:
+            for pc in pieces:
+                k_ = np.array([where[int(i)] for i in pc])
+                if s[k_].max() - s[k_].min() > 20.0:
+                    continue                        # not one tooth
+                s_tooth[k_] = 0.5 * (s[k_].min() + s[k_].max())
+                middles.append(round(float(s_tooth[k_[0]]), 1))
+        for si in aw.get("standsIn", []):           # beside the front teeth the row stands that much further in (the smile's lip lies on it there);
+            s_ = s_tooth if si.get("wholeTeeth") else s                                                        # behind the canines again, each tooth whole,
+            row = ((part_k[idx] == "teeth_upper") | ((part_k[idx] == "gums") & (Q[:, 2] > aw["crownZMm"][0]))) if si.get("upperRowOnly") else 1.0    # (the lower back teeth stood in came through the tongue)
+            n = n - row * si["mm"] * smooth01((s_ - si["fromAlongMm"]) / (si["fullAlongMm"] - si["fromAlongMm"]))    # out of the front view
         bx, by = np.interp(s, s_new, line[:, 0]), np.interp(s, s_new, line[:, 1])
         nx, ny = np.interp(s, s_new, nor[:, 0]), np.interp(s, s_new, nor[:, 1])
         out = Q.copy()
@@ -774,7 +783,7 @@ def teeth_arch(P, part_k, aw, polys):
         return out
 
     T0 = P[teeth].copy()
-    leans, widened = [], []
+    leans, widened, middles = [], [], []
     newT = moved(teeth, pieces_of(teeth, polys) if aw.get("upright") else None)
     nearest = np.full(len(gums), 1e9)
     for a_ in range(0, len(teeth), 400):
@@ -786,7 +795,7 @@ def teeth_arch(P, part_k, aw, polys):
     cr2 = P[crown]
     return dict(upperCrownsOuterFaceBeforeMm=[[round(float(a), 1), round(float(b), 1)] for a, b in zip(ox[::6], oy[::6])],
                 rowLengthBeforeMm=round(float(s_old[-1]), 1), teethPointsMoved=int(len(teeth)), mostATeethPointMovedMm=round(float(np.linalg.norm(newT - T0, axis=1).max()), 1),
-                gumPointsMoved=int((wg > 0.02).sum()), teethSetUpright=len(leans), mostACrownWasWidenedAtItsNeck=max(widened, default=1.0), mostAToothLeanedAlongTheRowDeg=max([abs(v) for v in leans], default=0.0),
+                gumPointsMoved=int((wg > 0.02).sum()), teethSetUpright=len(leans), mostACrownWasWidenedAtItsNeck=max(widened, default=1.0), mostAToothLeanedAlongTheRowDeg=max([abs(v) for v in leans], default=0.0), teethMiddlesAlongTheRowMm=sorted(middles),
                 upperCrownsWithin38MmOfTheMiddleFrontOfYMm=round(float(cr2[np.abs(cr2[:, 0]) < 38, 1].max()), 1))
 
 

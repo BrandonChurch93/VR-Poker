@@ -3009,13 +3009,14 @@
    {
     "shape": "mouthSmile",
     "what": "the laugh's one fold: from the wing of the nose out and down past the corner of the mouth, the cheek standing over it (F3 laugh)",
-    "line": [[28, -47.5], [34, -50], [43, -54], [50.5, -56.5], [56.5, -58.5], [63, -64], [66, -73.5], [66.5, -83.5], [62.5, -94.5], [53, -102]],
+    "line": [[34.5, -40], [35, -45], [37.5, -49.5], [43.5, -53.5], [50.5, -56.5], [56.5, -58.5], [63, -64], [66, -73.5], [66.5, -83.5], [62.5, -94.5], [53, -102]],
     "lineWas": "[[27,-46],[40,-56],[53,-68],[61,-82],[63,-97],[58,-112]]: in the open laugh that line ran nearly straight down from the wing (fold_dip.py on the face pair, picture's left: 33.5, 38, 39.5, 41 mm from the middle on the rows 46, 50, 54, 58 mm under the eye line) where F3's runs out toward the moustache's end (36.5, 45.5, 53.5, 58 mm on the same rows); the line now is those four points of F3 and the way round the corner, carried back from the open laugh to the smile at 1 through the build's own shapes",
-    "deepMm": 7.0,
+    "deepMm": 8.0,
     "widthMm": 2.2,
     "cheekMm": 8.0,
-    "cheekAtMm": 9,
-    "cheekWideMm": 5.5,
+    "cheekAtMm": 6,
+    "cheekWideMm": 4.5,
+    "cheekWas": "8.0 mm at 9 over 5.5 with deepMm 7.0: the darkest line of the fold (the cheek's wall) lay 8 to 15 mm further from the middle than F3's on the four rows of fold_dip.py",
     "fadeEndsMm": 10,
     "was": "deepMm 4.0, widthMm 3.0, cheekMm 6.5 at 10 over 9: the cheek's swell was still 3.5 mm at the line itself, so the groove was 0.7 mm deep at its deepest point (build record) and the fold was a step and not a groove"
    },
@@ -3136,7 +3137,7 @@
       -7.5
      ]
     ],
-    "deepMm": 2.6,
+    "deepMm": 3.4, "deepWas": "2.6: eye_profile.py on the face pair read the crease under the lower lid 38 to 60 of 255 under the skin beside it at the three columns to the nose's side of the iris on the lit side, where F3 has 72 to 78",
     "wasDeepMm": "1.2: the bag's swell was 0.95 mm at the line, so the crease was 0.39 mm deep at its deepest point (build record)",
     "widthMm": 1.5,
     "cheekMm": 2.8,
@@ -3144,6 +3145,21 @@
     "cheekWideMm": 3.4,
     "sagMm": 0.0,
     "fadeEndsMm": 6,
+    "swellSide": "up",
+    "lineAtRest": true,
+    "afterLids": true,
+    "clearOfTheLidMm": [1.0, 5.0]
+   },
+   {
+    "shape": "cheekSquint",
+    "what": "the crease under the bag again on its half toward the temple (B817 3: the cheek bunches into the lower lid; eye_profile.py read the crease 44 and 53 of 255 under the skin beside it at 12 and 8 mm outward of the iris's middle on the lit side, with the whole crease 3.4 mm deep, where F3 has 72 and 78; at the iris's middle and toward the nose it read 68 to 72 where F3 has 71 to 74)",
+    "line": [[44, -19.6], [47, -20.1], [50, -20.5], [53, -20.5], [56, -19.8], [59, -18.4], [62, -16.2], [65, -13.2], [68, -10]],
+    "deepMm": 2.5,
+    "widthMm": 1.8,
+    "cheekMm": 0.0,
+    "cheekAtMm": 5.0,
+    "cheekWideMm": 3.4,
+    "fadeEndsMm": 8,
     "swellSide": "up",
     "lineAtRest": true,
     "afterLids": true,
@@ -3423,11 +3439,15 @@
   "crownZMm": [-93.0, -82.0],
   "bins": 48,
   "evenRounds": 6,
-  "alongShare": 0.78,
+  "alongShare": 0.92, "alongShareWas": "0.78: teeth_count.py read the two middle teeth 11.0 and 12.3 mm wide on the 3x mouth pair where F3 has 13.3 and 14.8, and 9 teeth where F3 shows 6 to 8",
   "upright": true,
   "uprightNotWithinMmOfTheMiddle": 1.0,
   "middleTeethApartMm": 0.1,
-  "standsIn": {"fromAlongMm": 9.0, "fullAlongMm": 17.0, "mm": 1.3, "note": "MEASURED at 9784e870 without it: lipsOffTeeth held mouthSmileLeft to 0.85 of its travel (the narrower teeth bring the thick corner teeth forward along the face, into the smile's lip)"},
+  "standsIn": [
+   {"fromAlongMm": 10.5, "fullAlongMm": 20.0, "mm": 2.0, "note": "MEASURED at 9784e870 without it: lipsOffTeeth held mouthSmileLeft to 0.85 of its travel"},
+   {"fromAlongMm": 32.0, "fullAlongMm": 36.0, "mm": 8.5, "wholeTeeth": true, "upperRowOnly": true, "note": "B817 (2): the teeth behind the canines stand in behind them, so the front view shows no tooth edge-on (teeth_count.py read 2 slivers under 3 mm and a row 73 mm wide where F3's is 59)"},
+   {"fromAlongMm": 38.0, "fullAlongMm": 44.0, "mm": 6.0, "wholeTeeth": true, "upperRowOnly": true, "note": "the teeth behind the first of them, further in again: at 7 mm they still stood 33 to 38 mm from the middle in the front view, beside the canines"}
+  ],
   "evenWidth": {"crownMm": 12.0, "bandMm": 3.0, "most": 1.8},
   "gumWholeWithinMm": 1.5,
   "gumNoneBeyondMm": 9.0

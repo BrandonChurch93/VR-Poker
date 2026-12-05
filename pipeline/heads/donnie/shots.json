@@ -314,19 +314,15 @@
     -45
    ],
    "shapes": {
-    "jawOpen": 0.62,
-    "cheekSquintLeft": 0.72,
-    "cheekSquintRight": 0.72,
-    "mouthSmileLeft": 0.8,
-    "mouthSmileRight": 0.8,
-    "mouthLowerDownLeft": 0.36,
-    "mouthLowerDownRight": 0.36,
-    "mouthUpperUpLeft": 0.16,
-    "mouthUpperUpRight": 0.16,
-    "noseSneerLeft": 0.12,
-    "noseSneerRight": 0.12
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0
    },
-   "note": "the page's laugh for Donnie at its peak: hold plus pulse of LAUGH_MIX_BY_MAN.Donnie in src/faces/live.ts as it stands at feb5f3fd on agent/faces-laugh (read there on Dec 5, 2026, 15:27 UTC; not yet on main): hold mouthSmile 0.80, cheekSquint 0.48, noseSneer 0.12; pulse jawOpen 0.62, mouthLowerDown 0.36, mouthUpperUp 0.16, cheekSquint 0.24; eyeBlink, eyeSquint and both brow shapes 0. Not a preset of this head: the page's own recipe, copied here so a proof can be taken at it."
+   "note": "the page's laugh for Donnie at its peak: hold plus pulse of LAUGH_MIX_BY_MAN.Donnie in src/faces/live.ts as it stands at 1fb310a0 on agent/faces-laugh (read there on Dec 5, 2026, 16:10 UTC; not yet on main): hold mouthSmile 0.75, cheekSquint 0.50, mouthLowerDown 0.40; pulse jawOpen 0.50, mouthSmile 0.25, cheekSquint 0.25, mouthLowerDown 0.60; every other shape 0. The six weights at the peak: jawOpen 0.50, mouthSmileLeft and Right 1.00, cheekSquintLeft and Right 0.75, mouthLowerDownLeft and Right 1.00: the same as the preset `open laugh`"
   },
   "proposed_page_laugh": {
    "turnDeg": 0,
@@ -367,19 +363,15 @@
     -40
    ],
    "shapes": {
-    "jawOpen": 0.62,
-    "cheekSquintLeft": 0.72,
-    "cheekSquintRight": 0.72,
-    "mouthSmileLeft": 0.8,
-    "mouthSmileRight": 0.8,
-    "mouthLowerDownLeft": 0.36,
-    "mouthLowerDownRight": 0.36,
-    "mouthUpperUpLeft": 0.16,
-    "mouthUpperUpRight": 0.16,
-    "noseSneerLeft": 0.12,
-    "noseSneerRight": 0.12
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0
    },
-   "note": "the page's laugh for Donnie at its peak: hold plus pulse of LAUGH_MIX_BY_MAN.Donnie in src/faces/live.ts as it stands at feb5f3fd on agent/faces-laugh (read there on Dec 5, 2026, 15:27 UTC; not yet on main): hold mouthSmile 0.80, cheekSquint 0.48, noseSneer 0.12; pulse jawOpen 0.62, mouthLowerDown 0.36, mouthUpperUp 0.16, cheekSquint 0.24; eyeBlink, eyeSquint and both brow shapes 0. Not a preset of this head: the page's own recipe, copied here so a proof can be taken at it."
+   "note": "the page's laugh for Donnie at its peak: hold plus pulse of LAUGH_MIX_BY_MAN.Donnie in src/faces/live.ts as it stands at 1fb310a0 on agent/faces-laugh (read there on Dec 5, 2026, 16:10 UTC; not yet on main): hold mouthSmile 0.75, cheekSquint 0.50, mouthLowerDown 0.40; pulse jawOpen 0.50, mouthSmile 0.25, cheekSquint 0.25, mouthLowerDown 0.60; every other shape 0. The six weights at the peak: jawOpen 0.50, mouthSmileLeft and Right 1.00, cheekSquintLeft and Right 0.75, mouthLowerDownLeft and Right 1.00: the same as the preset `open laugh`"
   }
  },
  "mirrorLamp": {
