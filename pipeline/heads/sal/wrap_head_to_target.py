@@ -106,12 +106,14 @@ def _canonicalize_axes(V):
     # already converts glTF Y-up to Blender Z-up; only rotate if Y or X is clearly taller.
     axis_note = "native +Z up"
     R = np.eye(3, dtype=np.float64)
-    if spans[1] > 1.35 * max(spans[0], spans[2]):
+    # Only rotate a clearly lying-down full body (longest axis > 2.2x the other two);
+    # a broad-shouldered bust naturally has X-span > 1.35x Z-height while already +Z up!
+    if spans[1] > 2.2 * max(spans[0], spans[2]):
         # Y-up -> Z-up (rotate +90 deg around X)
         R = np.array([[1.0, 0.0, 0.0], [0.0, 0.0, -1.0], [0.0, 1.0, 0.0]], dtype=np.float64)
         V = V @ R.T
         axis_note = "rotated +Y up -> +Z up"
-    elif spans[0] > 1.35 * max(spans[1], spans[2]):
+    elif spans[0] > 2.2 * max(spans[1], spans[2]):
         # X-up -> Z-up (rotate -90 deg around Y)
         R = np.array([[0.0, 0.0, -1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 0.0]], dtype=np.float64)
         V = V @ R.T
@@ -182,7 +184,9 @@ def _detect_head_bounds(V):
     mid_w = max((wx for f, z, wx, wy in slices if 0.50 <= f <= 0.85), default=wx_all)
     low_w = max((wx for f, z, wx, wy in slices if f <= 0.45), default=wx_all)
 
-    is_full_body = (H > 2.2 * max(top_w, 1e-6)) and (mid_w > 1.25 * top_w)
+    # A true full-body mesh is much taller than its overall width/depth (H > 2.2 * max(wx_all, wy_all)),
+    # NOT just taller than the narrow top-10% cap of a bald skull!
+    is_full_body = (H > 2.2 * max(wx_all, wy_all, 1e-6)) and (mid_w > 1.25 * top_w)
     if is_full_body:
         # Neck constriction sits just below the head in a standing full-body figure (f in 0.78..0.92)
         cand = [(f, z, wx, wy) for f, z, wx, wy in slices if 0.76 <= f <= 0.92]
