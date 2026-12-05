@@ -12216,6 +12216,74 @@
     ]
    }
   },
+  "B5.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B5.02",
+     "seconds": 3.57,
+     "loop": null,
+     "lufs": -19.8,
+     "peakDb": -2.2,
+     "index": 0,
+     "id": "B5.02",
+     "take": 1,
+     "source": "audio/voice/cuts/B5.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.45
+    },
+    "firstWordAfterSound": 0.13,
+    "words": [
+     {
+      "w": "Easy,",
+      "start": 0.16,
+      "end": 0.441
+     },
+     {
+      "w": "twenty's",
+      "start": 0.903,
+      "end": 1.304
+     },
+     {
+      "w": "the",
+      "start": 1.364,
+      "end": 1.444
+     },
+     {
+      "w": "bet.",
+      "start": 1.504,
+      "end": 1.705
+     },
+     {
+      "w": "Nobody",
+      "start": 2.286,
+      "end": 2.627
+     },
+     {
+      "w": "needs",
+      "start": 2.688,
+      "end": 2.888
+     },
+     {
+      "w": "a",
+      "start": 2.948,
+      "end": 2.968
+     },
+     {
+      "w": "hero.",
+      "start": 3.049,
+      "end": 3.45
+     }
+    ]
+   }
+  },
   "B5.04": {
    "kind": "line",
    "pieces": [
@@ -31185,6 +31253,16 @@
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Who dealt this?\"; small.en heard \"WHO DELT THIS?!\"; medium.en heard \"WHO DELT THIS?!\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended"
+   ]
+  },
+  {
+   "row": "B5.02",
+   "id": "B5.02",
+   "piece": "B5.02",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Easy, twenty's the bet. Nobody needs a hero.\"; small.en heard \"Easy. 20's the bet. Nobody needs a hero.\"; medium.en heard \"Easy. 20's the bet. Nobody needs a hero.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+    "the first word starts late after the file's first sound (Decision B48): \"Easy,\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -70697,6 +70775,127 @@
       "timing": "public/audio/mp3/voice/B4.07.json"
      }
     }
+   },
+   {
+    "id": "B5.02",
+    "piece": "B5.02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B5.02.wav",
+    "gainDb": 0,
+    "seconds": 3.57,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.45
+     },
+     "firstWordAfterSound": 0.13,
+     "movedBy": {
+      "start": {
+       "w": "hero.",
+       "by": 0.141,
+       "timing": 3.19,
+       "tool": 3.049
+      },
+      "end": {
+       "w": "Easy,",
+       "by": 0.069,
+       "timing": 0.51,
+       "tool": 0.441
+      }
+     },
+     "words": [
+      {
+       "w": "Easy,",
+       "start": 0.16,
+       "end": 0.441
+      },
+      {
+       "w": "twenty's",
+       "start": 0.903,
+       "end": 1.304
+      },
+      {
+       "w": "the",
+       "start": 1.364,
+       "end": 1.444
+      },
+      {
+       "w": "bet.",
+       "start": 1.504,
+       "end": 1.705
+      },
+      {
+       "w": "Nobody",
+       "start": 2.286,
+       "end": 2.627
+      },
+      {
+       "w": "needs",
+       "start": 2.688,
+       "end": 2.888
+      },
+      {
+       "w": "a",
+       "start": 2.948,
+       "end": 2.968
+      },
+      {
+       "w": "hero.",
+       "start": 3.049,
+       "end": 3.45
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B5.02.ogg",
+      "bytes": 32467,
+      "sha256": "9f5a4a717fac7f81",
+      "seconds": 3.57,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 171360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.570 s on disk against 3.570 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -19.8,
+      "timing": "public/audio/opus/voice/B5.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B5.02.mp3",
+      "bytes": 29012,
+      "sha256": "e9cd08d5a7af54fd",
+      "seconds": 3.57,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 171360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.570 s on disk against 3.570 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.2,
+      "timing": "public/audio/mp3/voice/B5.02.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Easy, twenty's the bet. Nobody needs a hero.\"; small.en heard \"Easy. 20's the bet. Nobody needs a hero.\"; medium.en heard \"Easy. 20's the bet. Nobody needs a hero.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+     "the first word starts late after the file's first sound (Decision B48): \"Easy,\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "B5.04",
