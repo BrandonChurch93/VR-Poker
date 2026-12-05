@@ -9714,6 +9714,79 @@
     ]
    }
   },
+  "A10.35": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A10.35",
+     "seconds": 3.58,
+     "loop": null,
+     "lufs": -17.8,
+     "peakDb": -3.3,
+     "index": 0,
+     "id": "A10.35",
+     "take": 1,
+     "source": "audio/voice/cuts/A10.35.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.46
+    },
+    "firstWordAfterSound": 0.131,
+    "words": [
+     {
+      "w": "That",
+      "start": 0.161,
+      "end": 0.261
+     },
+     {
+      "w": "was",
+      "start": 0.342,
+      "end": 0.442
+     },
+     {
+      "w": "my",
+      "start": 0.583,
+      "end": 0.704
+     },
+     {
+      "w": "money.",
+      "start": 0.865,
+      "end": 1.146
+     },
+     {
+      "w": "That",
+      "start": 1.911,
+      "end": 2.031
+     },
+     {
+      "w": "was",
+      "start": 2.092,
+      "end": 2.192
+     },
+     {
+      "w": "all",
+      "start": 2.494,
+      "end": 2.635
+     },
+     {
+      "w": "my",
+      "start": 2.715,
+      "end": 2.836
+     },
+     {
+      "w": "money.",
+      "start": 2.997,
+      "end": 3.419
+     }
+    ]
+   }
+  },
   "A10.37": {
    "kind": "line",
    "pieces": [
@@ -29879,6 +29952,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Hm.\" starts at 0.162 s, the file sounds from 0.03 s, 0.132 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A10.35",
+   "id": "A10.35",
+   "piece": "A10.35",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"That\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -62970,6 +63052,131 @@
       "timing": "public/audio/mp3/voice/A10.34.json"
      }
     }
+   },
+   {
+    "id": "A10.35",
+    "piece": "A10.35",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A10.35.wav",
+    "gainDb": 0,
+    "seconds": 3.58,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.46
+     },
+     "firstWordAfterSound": 0.131,
+     "movedBy": {
+      "start": {
+       "w": "money.",
+       "by": 0.165,
+       "timing": 1.03,
+       "tool": 0.865
+      },
+      "end": {
+       "w": "was",
+       "by": 0.158,
+       "timing": 2.35,
+       "tool": 2.192
+      }
+     },
+     "words": [
+      {
+       "w": "That",
+       "start": 0.161,
+       "end": 0.261
+      },
+      {
+       "w": "was",
+       "start": 0.342,
+       "end": 0.442
+      },
+      {
+       "w": "my",
+       "start": 0.583,
+       "end": 0.704
+      },
+      {
+       "w": "money.",
+       "start": 0.865,
+       "end": 1.146
+      },
+      {
+       "w": "That",
+       "start": 1.911,
+       "end": 2.031
+      },
+      {
+       "w": "was",
+       "start": 2.092,
+       "end": 2.192
+      },
+      {
+       "w": "all",
+       "start": 2.494,
+       "end": 2.635
+      },
+      {
+       "w": "my",
+       "start": 2.715,
+       "end": 2.836
+      },
+      {
+       "w": "money.",
+       "start": 2.997,
+       "end": 3.419
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A10.35.ogg",
+      "bytes": 30607,
+      "sha256": "b9827a7a203c983e",
+      "seconds": 3.58,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 171840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.580 s on disk against 3.580 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.8,
+      "timing": "public/audio/opus/voice/A10.35.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A10.35.mp3",
+      "bytes": 29204,
+      "sha256": "c29a3e7cad1f666a",
+      "seconds": 3.58,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 171840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.580 s on disk against 3.580 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/mp3/voice/A10.35.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"That\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A10.37",

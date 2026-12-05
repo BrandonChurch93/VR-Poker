@@ -56583,6 +56583,130 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:20 PM MT",
    "file": "out/work/sound/rest-cuts/rest.B12.m04.take1/B12.17.wav"
+  },
+  "560ed9e29bc257807ce1e9252ec692cea7c90d5e04abaa90d08e6ec8a40efc8b:small.en": {
+   "text": "That was my money. That was all my money!",
+   "words": [
+    {
+     "w": "That",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.834
+    },
+    {
+     "w": "was",
+     "start": 0.32,
+     "end": 0.5,
+     "p": 0.996
+    },
+    {
+     "w": "my",
+     "start": 0.5,
+     "end": 0.76,
+     "p": 0.973
+    },
+    {
+     "w": "money.",
+     "start": 0.76,
+     "end": 1.2,
+     "p": 0.992
+    },
+    {
+     "w": "That",
+     "start": 1.96,
+     "end": 2.1,
+     "p": 0.954
+    },
+    {
+     "w": "was",
+     "start": 2.1,
+     "end": 2.26,
+     "p": 0.998
+    },
+    {
+     "w": "all",
+     "start": 2.26,
+     "end": 2.64,
+     "p": 0.929
+    },
+    {
+     "w": "my",
+     "start": 2.64,
+     "end": 2.9,
+     "p": 0.996
+    },
+    {
+     "w": "money!",
+     "start": 2.9,
+     "end": 3.3,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:21 PM MT",
+   "file": "audio/voice/source/A10.35.take1.wav"
+  },
+  "c91ae4454ae08cfff613cf4277700930e8af754102bd01b467b43a8b3bf2f352:small.en": {
+   "text": "That was my money. That was all my money!",
+   "words": [
+    {
+     "w": "That",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.817
+    },
+    {
+     "w": "was",
+     "start": 0.26,
+     "end": 0.44,
+     "p": 0.997
+    },
+    {
+     "w": "my",
+     "start": 0.44,
+     "end": 0.72,
+     "p": 0.979
+    },
+    {
+     "w": "money.",
+     "start": 0.72,
+     "end": 1.16,
+     "p": 0.993
+    },
+    {
+     "w": "That",
+     "start": 1.9,
+     "end": 2.04,
+     "p": 0.959
+    },
+    {
+     "w": "was",
+     "start": 2.04,
+     "end": 2.2,
+     "p": 0.998
+    },
+    {
+     "w": "all",
+     "start": 2.2,
+     "end": 2.58,
+     "p": 0.944
+    },
+    {
+     "w": "my",
+     "start": 2.58,
+     "end": 2.84,
+     "p": 0.996
+    },
+    {
+     "w": "money!",
+     "start": 2.84,
+     "end": 3.24,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:21 PM MT",
+   "file": "out/work/sound/rest-cuts/A10.35.take1/A10.35.wav"
   }
  },
  "rows": {
@@ -79262,6 +79386,60 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:20 PM MT"
+  },
+  "A10.35": {
+   "id": "A10.35",
+   "piece": "rest9",
+   "take": "A10.35.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "That was my money. That was all my money.",
+   "cut": {
+    "file": "audio/voice/source/A10.35.take1.wav",
+    "start": 0.05,
+    "end": 3.63
+   },
+   "sha256": "c91ae4454ae08cff",
+   "first": {
+    "model": "small.en",
+    "heard": "That was my money. That was all my money!",
+    "pass": true,
+    "want": [
+     "that",
+     "was",
+     "my",
+     "money",
+     "that",
+     "was",
+     "all",
+     "my",
+     "money"
+    ],
+    "got": [
+     "that",
+     "was",
+     "my",
+     "money",
+     "that",
+     "was",
+     "all",
+     "my",
+     "money"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:21 PM MT"
   }
  }
 }
