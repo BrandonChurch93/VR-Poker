@@ -1,0 +1,240 @@
+// B741 (4): in a laugh the eyes squeeze (lid opening within 20 in 100 of each man's sheet laughing face,
+// with lower-lid rise and cheek lift), and Sal's mouth opens cleanly (not a shut clench), tested on the three
+// laugh clips (Sal F1.03, Vince C6.21, Donnie F1.33) against the shipped built film heads.
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld } from "../src/core/world";
+import type { ManName } from "../src/game/events";
+import { faceAt } from "../src/faces/face";
+import { readPerformance } from "../src/faces/performance";
+import type { LaughSound } from "../src/faces/laugh-sound";
+import type { Performance } from "../src/faces/types";
+
+interface GlbMesh {
+  pos: Float32Array;
+  targets: Record<string, Float32Array>;
+  eyeCenterL: [number, number, number];
+}
+
+const loadHeadGlb = (man: ManName): GlbMesh => {
+  const path = resolve(`public/assets/men/${man.toLowerCase()}-head.film.glb`);
+  const buf = readFileSync(path);
+  const jlen = buf.readUInt32LE(12);
+  const j = JSON.parse(buf.subarray(20, 20 + jlen).toString("utf8"));
+  const blen = buf.readUInt32LE(20 + jlen);
+  const blob = buf.subarray(20 + jlen + 8, 20 + jlen + 8 + blen);
+
+  const readAcc = (idx: number): Float32Array => {
+    const acc = j.accessors[idx];
+    const cnt: number = acc.count;
+    const c = ({ SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 } as Record<string, number>)[acc.type]!;
+    const out = new Float32Array(cnt * c);
+    if (acc.bufferView !== undefined) {
+      const bv = j.bufferViews[acc.bufferView];
+      const off = (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+      const view = new Float32Array(blob.buffer, blob.byteOffset + off, cnt * c);
+      out.set(view);
+    }
+    if (acc.sparse) {
+      const sp = acc.sparse;
+      const scnt: number = sp.count;
+      const ibv = j.bufferViews[sp.indices.bufferView];
+      const ioff = (ibv.byteOffset ?? 0) + (sp.indices.byteOffset ?? 0);
+      const idt: number = sp.indices.componentType;
+      const vbv = j.bufferViews[sp.values.bufferView];
+      const voff = (vbv.byteOffset ?? 0) + (sp.values.byteOffset ?? 0);
+      const vals = new Float32Array(blob.buffer, blob.byteOffset + voff, scnt * c);
+      for (let i = 0; i < scnt; i++) {
+        const vi =
+          idt === 5121
+            ? blob.readUInt8(ioff + i)
+            : idt === 5123
+              ? blob.readUInt16LE(ioff + i * 2)
+              : blob.readUInt32LE(ioff + i * 4);
+        for (let k = 0; k < c; k++) out[vi * c + k] = vals[i * c + k]!;
+      }
+    }
+    return out;
+  };
+
+  const headMesh = j.meshes.find((m: { name: string }) => m.name === "head");
+  const prim = headMesh.primitives[0];
+  const pos = readAcc(prim.attributes.POSITION);
+  const names: string[] = headMesh.extras?.targetNames ?? [];
+  const targets: Record<string, Float32Array> = {};
+  for (let i = 0; i < (prim.targets?.length ?? 0); i++) {
+    const t = prim.targets[i];
+    if (i < names.length && t.POSITION !== undefined) targets[names[i]!] = readAcc(t.POSITION);
+  }
+  const ebNode = (j.nodes as Array<{ name?: string; translation?: [number, number, number] }>).find(
+    (n) => n.name === "eyeball_L",
+  );
+  return { pos, targets, eyeCenterL: ebNode?.translation ?? [0.04, 0, 0] };
+};
+
+// Sheet targets measured from copies of approved R4 sheets (/tmp/b673_sheets/VR Poker - R4 F{1,2,3} - 2400x1792.png):
+// laugh_opening / rest_opening ratio at iris center.
+const CLIPS: ReadonlyArray<{
+  man: ManName;
+  lineId: string;
+  sheetRatio: number;
+  minLowerLidMm: number;
+  minCheekLiftMm: number;
+  minJawOpen?: number;
+}> = [
+  { man: "Sal", lineId: "F1.03", sheetRatio: 0.68, minLowerLidMm: 3.0, minCheekLiftMm: 10.0, minJawOpen: 0.40 },
+  { man: "Vince", lineId: "C6.21", sheetRatio: 0.6, minLowerLidMm: 3.2, minCheekLiftMm: 7.5 },
+  { man: "Donnie", lineId: "F1.33", sheetRatio: 0.63, minLowerLidMm: 3.2, minCheekLiftMm: 7.5 },
+];
+
+const PEAK_SOUND: LaughSound = {
+  seconds: 3.0,
+  bursts: [[0.15, 2.4]],
+  level30: Array(90).fill(-10),
+};
+
+const loadPerf = (id: string): Performance | null => {
+  try {
+    return readPerformance(JSON.parse(readFileSync(resolve(`public/faces/${id}.json`), "utf8")));
+  } catch {
+    return null;
+  }
+};
+
+const measureDeformed = (head: GlbMesh, shapes: Record<string, number>) => {
+  const { pos, targets, eyeCenterL: ec } = head;
+  const n = pos.length / 3;
+  const bl = targets.eyeBlinkLeft!;
+  const sq = targets.eyeSquintLeft!;
+  const csq = targets.cheekSquintLeft!;
+
+  let minBlY = 0;
+  let maxSqY = 0;
+  let maxCsqY = 0;
+  for (let i = 0; i < n; i++) {
+    const x = pos[i * 3]!;
+    const z = pos[i * 3 + 2]!;
+    const nearX = Math.abs(x - ec[0]) < 0.008;
+    const front = z > ec[2] - 0.015;
+    if (nearX && front) {
+      if (bl[i * 3 + 1]! < minBlY) minBlY = bl[i * 3 + 1]!;
+      if (sq[i * 3 + 1]! > maxSqY) maxSqY = sq[i * 3 + 1]!;
+    }
+    if (front && x > 0.01 && csq[i * 3 + 1]! > maxCsqY) maxCsqY = csq[i * 3 + 1]!;
+  }
+
+  const upIdx: number[] = [];
+  const loIdx: number[] = [];
+  const chIdx: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const x = pos[i * 3]!;
+    const y = pos[i * 3 + 1]!;
+    const z = pos[i * 3 + 2]!;
+    const nearX = Math.abs(x - ec[0]) < 0.008;
+    const front = z > ec[2] - 0.015;
+    if (nearX && front && bl[i * 3 + 1]! < minBlY * 0.65) upIdx.push(i);
+    if (nearX && front && y < ec[1] && sq[i * 3 + 1]! > maxSqY * 0.55) loIdx.push(i);
+    if (front && x > 0.01 && csq[i * 3 + 1]! > maxCsqY * 0.6) chIdx.push(i);
+  }
+
+  const yAt = (i: number, w: Record<string, number>) => {
+    let y = pos[i * 3 + 1]!;
+    for (const [k, v] of Object.entries(w)) {
+      const t = targets[k];
+      if (t && v) y += t[i * 3 + 1]! * v;
+    }
+    return y;
+  };
+
+  const u0 = Math.min(...upIdx.map((i) => pos[i * 3 + 1]!));
+  const l0 = Math.max(...loIdx.map((i) => pos[i * 3 + 1]!));
+  const ch0 = chIdx.reduce((a, i) => a + pos[i * 3 + 1]!, 0) / chIdx.length;
+  const gap0 = (u0 - l0) * 1000;
+
+  const u = Math.min(...upIdx.map((i) => yAt(i, shapes)));
+  const l = Math.max(...loIdx.map((i) => yAt(i, shapes)));
+  const ch = chIdx.reduce((a, i) => a + yAt(i, shapes), 0) / chIdx.length;
+  const gap = (u - l) * 1000;
+
+  return {
+    gap0Mm: gap0,
+    gapMm: gap,
+    ratio: gap / gap0,
+    upperDropMm: (u0 - u) * 1000,
+    lowerRiseMm: (l - l0) * 1000,
+    cheekLiftMm: (ch - ch0) * 1000,
+  };
+};
+
+describe("B741 (4): laugh eye squeeze and Sal open mouth on the three clips", () => {
+  for (const clip of CLIPS) {
+    it(`${clip.man} (${clip.lineId}): peak lid opening within 20 in 100 of sheet (${clip.sheetRatio}), lower lid + cheek lift`, () => {
+      const world = emptyWorld(config, 1987);
+      const startTick = 120;
+      const endTick = startTick + 180;
+      world.talk.speaking.push({
+        lineId: clip.lineId,
+        speaker: clip.man,
+        what: "cue",
+        startTick,
+        endTick,
+        cutTick: null,
+        momentId: null,
+      });
+      world.men[clip.man].lineId = clip.lineId;
+      world.men[clip.man].lineSince = startTick;
+      world.men[clip.man].lineUntil = endTick;
+      world.men[clip.man].action = "laugh";
+      world.men[clip.man].actionSince = startTick;
+      world.men[clip.man].actionUntil = endTick;
+
+      const perf = loadPerf(clip.lineId);
+      const face = faceAt({
+        man: clip.man,
+        world,
+        tick: startTick + 40, // 0.67 s into laugh burst = peak, blink-free for all 3 men
+        config,
+        performance: perf,
+        laughSound: PEAK_SOUND,
+        body: { laugh: { since: startTick, until: endTick, open: 1 } },
+      });
+
+      const head = loadHeadGlb(clip.man);
+      const m = measureDeformed(head, face.shapes);
+      const lo = clip.sheetRatio * 0.8;
+      const hi = clip.sheetRatio * 1.2;
+
+      expect(m.ratio, `${clip.man} lid ratio ${m.ratio.toFixed(3)} outside [${lo.toFixed(3)}, ${hi.toFixed(3)}]`).toBeGreaterThanOrEqual(lo);
+      expect(m.ratio, `${clip.man} lid ratio ${m.ratio.toFixed(3)} outside [${lo.toFixed(3)}, ${hi.toFixed(3)}]`).toBeLessThanOrEqual(hi);
+      expect(m.lowerRiseMm, `${clip.man} lower-lid rise ${m.lowerRiseMm.toFixed(2)}mm < ${clip.minLowerLidMm}mm`).toBeGreaterThanOrEqual(clip.minLowerLidMm);
+      expect(m.cheekLiftMm, `${clip.man} cheek lift ${m.cheekLiftMm.toFixed(2)}mm < ${clip.minCheekLiftMm}mm`).toBeGreaterThanOrEqual(clip.minCheekLiftMm);
+      if (clip.minJawOpen !== undefined) {
+        expect(face.shapes.jawOpen ?? 0, `${clip.man} jawOpen too small (shut clench)`).toBeGreaterThanOrEqual(clip.minJawOpen);
+      }
+      if (clip.man === "Sal") {
+        // B797 (2): Sal peak laugh mouth gap 0.21-0.27 IOD on both film and rough tiers with cigar clenched
+        // (measured 0.248 IOD film, 0.247 IOD rough at jawOpen=0.45, mouthLowerDown=0.16 vs F1 0.258).
+        expect(face.shapes.jawOpen ?? 0, "Sal jawOpen must stay inside B797 (2) narrow gap band").toBeLessThanOrEqual(0.50);
+        expect(face.shapes.mouthLowerDownLeft ?? 0, "Sal lower lip must stay up at the cigar").toBeLessThanOrEqual(0.20);
+      }
+      if (clip.man === "Donnie") {
+        // B819 (2): Donnie peak laugh = Preset A (jawOpen 0.5, mouthSmile 1.0, cheekSquint 0.75, mouthLowerDown 1.0,
+        // and nothing else from the laugh mix), with upper lid drop near rest and brows not above rest.
+        expect(face.shapes.jawOpen ?? 0, "Donnie jawOpen must match Preset A (0.5)").toBeCloseTo(0.5, 2);
+        expect(face.shapes.mouthSmileLeft ?? 0, "Donnie mouthSmile must match Preset A (1.0)").toBeCloseTo(1.0, 2);
+        expect(face.shapes.cheekSquintLeft ?? 0, "Donnie cheekSquint must match Preset A (0.75)").toBeCloseTo(0.75, 2);
+        expect(face.shapes.mouthLowerDownLeft ?? 0, "Donnie mouthLowerDown must match Preset A (1.0)").toBeCloseTo(1.0, 2);
+        expect(face.shapes.mouthUpperUpLeft ?? 0, "Donnie mouthUpperUp must be 0 in Preset A").toBe(0);
+        expect(face.shapes.noseSneerLeft ?? 0, "Donnie noseSneer must be 0 in Preset A").toBe(0);
+        expect(face.shapes.eyeBlinkLeft ?? 0, "Donnie upper lid must not drop (keep 15-23% iris cover)").toBeLessThanOrEqual(0.05);
+        expect(m.upperDropMm, "Donnie upper lid drop stays near rest (narrowing from lower lid + cheek)").toBeLessThanOrEqual(1.2);
+        expect(m.lowerRiseMm, "Donnie narrowing comes from lower lid + cheek, not upper lid").toBeGreaterThan(m.upperDropMm * 3);
+        expect(face.shapes.browOuterUpLeft ?? 0, "Donnie outer brows not above rest").toBeLessThanOrEqual(0);
+        expect(face.shapes.browOuterUpRight ?? 0, "Donnie outer brows not above rest").toBeLessThanOrEqual(0);
+        expect(face.shapes.browInnerUp ?? 0, "Donnie inner brows not above rest").toBeLessThanOrEqual(0);
+      }
+    });
+  }
+});
