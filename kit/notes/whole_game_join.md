@@ -1471,3 +1471,9 @@ Browser files in the eighth against the seventh, MEASURED: `engine.headset` 921.
 - **The unit project**: started 11:04:16 AM MT on `3deb543a`, stopped at 4 files (2 with a failed test: `scene.men.heads` 2, `engine` 1) to take the men's commit; started again 11:14:28 AM MT on `f3434ec6`, the probe beside it.
 - **Not taken**: the hands' `d8774e92` (B811: B732 (4)'s hold stands; it writes in `src/core/` and `src/capture/`; its builder STATES B812's reach condition not met). The lead is asked for the number.
 - **The batch is closed at 11:15 AM MT.**
+
+## Dec 5, 11:16 AM to 11:32 AM MT: the faces' `cb7d7f69` on the batch; the unit project on `8330f588`
+
+- **Merged**: the faces' `cb7d7f69` (`8330f588`; B922 (1) the talk's wordless-row gate reads the manifest in Node, B920 (2) the store's sidecars), no conflict, tsc exit 0 MEASURED. The unit project on `f3434ec6` was stopped for it after `scene.men.heads` read 12 of 12 (MEASURED) and started over on `8330f588` at 11:16:13 AM MT, the probe beside it.
+- **The unit project at 11:31 AM MT**, MEASURED: 7 files done, 2 with a failed test: `tests/talk.siren.test.ts` 2 of 13 and `tests/men.rowswhole.test.ts` 1 of 3. Their lines are printed at the run's end; which merge moves each is not read yet.
+- **The lead's B938**: the hands' `d8774e92` (B935 lifts B732 (4)'s hold; its four edits in `src/core/` and `src/capture/` by one line a file, sent 11:29 AM MT), the shop's `8c8e7ce8`, `002573bf`, `4575f2b9`, the table's `92c5e65f`: all on the batch after the tenth. The frame's 106 of 100 and the card's 262.95 of 256 are the packer's and the shop's work; neither holds the tenth.
