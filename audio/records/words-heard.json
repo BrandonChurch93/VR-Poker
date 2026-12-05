@@ -56803,6 +56803,102 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 12:23 PM MT",
    "file": "out/work/sound/rest-cuts/C9.04.take1/C9.04.wav"
+  },
+  "5e0d059f5d06160734286f836efd372141e46c907a25a5af1fbe33bdfe47677a:small.en": {
+   "text": "I quit. I quit.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.954
+    },
+    {
+     "w": "quit.",
+     "start": 0.32,
+     "end": 0.62,
+     "p": 0.983
+    },
+    {
+     "w": "I",
+     "start": 1.54,
+     "end": 1.66,
+     "p": 0.987
+    },
+    {
+     "w": "quit.",
+     "start": 1.66,
+     "end": 1.96,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:23 PM MT",
+   "file": "audio/voice/source/C9.04.take1.remake.wav"
+  },
+  "f362f59ef15e67450ca5537fca575897112e2e8debc881f1bba3878f264f1383:small.en": {
+   "text": "I quit. I quit.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.956
+    },
+    {
+     "w": "quit.",
+     "start": 0.22,
+     "end": 0.52,
+     "p": 0.98
+    },
+    {
+     "w": "I",
+     "start": 1.4,
+     "end": 1.54,
+     "p": 0.986
+    },
+    {
+     "w": "quit.",
+     "start": 1.54,
+     "end": 1.84,
+     "p": 0.987
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:23 PM MT",
+   "file": "out/work/sound/rest-cuts/C9.04.take1.remake/C9.04.wav"
+  },
+  "f362f59ef15e67450ca5537fca575897112e2e8debc881f1bba3878f264f1383:medium.en": {
+   "text": "I quit. I quit.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.957
+    },
+    {
+     "w": "quit.",
+     "start": 0.2,
+     "end": 0.58,
+     "p": 0.981
+    },
+    {
+     "w": "I",
+     "start": 1.48,
+     "end": 1.54,
+     "p": 0.992
+    },
+    {
+     "w": "quit.",
+     "start": 1.54,
+     "end": 1.86,
+     "p": 0.998
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:23 PM MT",
+   "file": "out/work/sound/rest-cuts/C9.04.take1.remake/C9.04.wav"
   }
  },
  "rows": {
