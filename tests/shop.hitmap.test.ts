@@ -20,7 +20,7 @@ import {
 } from "../src/shop/catalog";
 import {
   buildShopScene,
-  HOUSE_CARD_FACE_MATERIAL_INDEX,
+  isHouseCardPrintedFace,
   houseCardUvToWorldPoint,
   raycastHouseCard,
   renderHouseCardCanvas,
@@ -498,7 +498,7 @@ describe("Shop Pass 11: 3D house-card UV raycast hit-map parity", () => {
       const backTarget = houseCardUvToWorldPoint(drawer.cardMesh, 0.7, 0.4);
       const backRay = new THREE.Raycaster(backOrigin, backTarget.clone().sub(backOrigin).normalize());
       const backHits = backRay.intersectObject(drawer.cardMesh, false);
-      expect(backHits[0]?.face?.materialIndex).not.toBe(HOUSE_CARD_FACE_MATERIAL_INDEX);
+      expect(isHouseCardPrintedFace(backHits[0]?.face)).toBe(false);
       expect(drawer.hitTestRay(backRay, detailState).kind).toBe("none");
 
       // Ray missing the card completely returns hitMesh: false, kind: "none"

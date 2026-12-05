@@ -1,79 +1,22 @@
-// Physical 1980s brushed-steel & aged-brass wristwatch on the back of the left wrist
-// (table.words.watch; kit/02-SUBJECT.md, kit/04-LOOK.md).
-// Round-cushion brushed-steel case with four sculpted strap lugs, stepped bezel rim,
-// right-side winding crown with guards, worn matte brown leather strap, and a recessed
-// warm-aged analog dial driven deterministically from the game clock.
+// Physical 1980s brushed-steel & aged-brass wristwatch case, dial, hands and crown
+// on the back of the left wrist (table.words.watch; B569 / B594: one watch, one strap).
+// The hands' file owns the strap and the named seat (WATCH_SEAT, watchSeat in src/hands/watch-seat.ts);
+// this module draws NO strap and seats the case back flush at watchSeat(world.hands.left.wrist).
 import * as THREE from "three";
-import { valueAt } from "../core/random";
 import type { Ctx, FrameInfo, Stage, World } from "../core/world";
+import { WATCH_SEAT, watchSeat } from "../hands/watch-seat";
 import { watchFaceCard } from "./cards";
 import { helpOnWrist } from "./help";
 
-/** Left-wrist local placement seated directly on the wrist cuff edge beneath the folded help card's paper crease. */
-export const WATCH_LOCAL_POS = new THREE.Vector3(-0.002, 0.025, -0.008);
-
-/** Raw RGBA pixels (top row first) for the stitched leather strap, shared by film and rough-tier atlas. */
-export const makeStitchedLeatherPixels = (): { width: number; height: number; data: Uint8ClampedArray } => {
-  const w = 128;
-  const h = 128;
-  const data = new Uint8ClampedArray(w * h * 4);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const u = x / (w - 1);
-      // Curved edge bevel shading (darker toward the left/right edges of the strap)
-      const edgeDist = Math.min(u, 1 - u);
-      const bevel = 0.52 + 0.48 * Math.min(1, edgeDist / 0.16);
-      const grain = 0.88 + 0.24 * valueAt(211, Math.floor(x / 3), Math.floor(y / 3));
-      const fine = 0.94 + 0.12 * valueAt(307, x, y);
-      let r = 98 * bevel * grain * fine;
-      let g = 62 * bevel * grain * fine;
-      let b = 38 * bevel * grain * fine;
-
-      // Saddle-stitch tracks along u = 0.14 and u = 0.86
-      const dStitch = Math.min(Math.abs(u - 0.14), Math.abs(u - 0.86));
-      const dashPhase = y % 14;
-      if (dStitch < 0.024 && dashPhase >= 2 && dashPhase <= 10) {
-        // Warm waxed-linen thread stitch with dark needle-hole ends
-        const hole = dashPhase === 2 || dashPhase === 10;
-        if (hole) {
-          r *= 0.4;
-          g *= 0.4;
-          b *= 0.4;
-        } else {
-          r = 216;
-          g = 194;
-          b = 152;
-        }
-      } else if (dStitch < 0.036) {
-        // Subtle recessed stitch groove
-        r *= 0.78;
-        g *= 0.78;
-        b *= 0.78;
-      }
-
-      const i = (y * w + x) * 4;
-      data[i] = Math.max(0, Math.min(255, Math.round(r)));
-      data[i + 1] = Math.max(0, Math.min(255, Math.round(g)));
-      data[i + 2] = Math.max(0, Math.min(255, Math.round(b)));
-      data[i + 3] = 255;
-    }
-  }
-  return { width: w, height: h, data };
-};
-
-/** Procedural shaded pebble-leather texture with cream saddle stitching along both edges (deterministic, no DOM). */
-const makeStitchedLeatherTexture = (): THREE.DataTexture => {
-  const { width: w, height: h, data } = makeStitchedLeatherPixels();
-  const tex = new THREE.DataTexture(data, w, h, THREE.RGBAFormat, THREE.UnsignedByteType);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.magFilter = THREE.LinearFilter;
-  tex.minFilter = THREE.LinearMipmapLinearFilter;
-  tex.generateMipmaps = true;
-  tex.needsUpdate = true;
-  return tex;
-};
+/** Exact watch geometry in watch-local metres derived from WATCH_SEAT (shared by film and rough tiers). */
+export const WATCH_GEOM = {
+  caseRadiusM: WATCH_SEAT.caseDiameterMm / 2000,
+  dialRadiusM: WATCH_SEAT.dialDiameterMm / 2000,
+  dialZM: WATCH_SEAT.dialAboveSeatMm / 1000,
+  topZM: WATCH_SEAT.topAboveSeatMm / 1000,
+  strapWidthM: WATCH_SEAT.strapWidthMm / 1000,
+  acrossLugsM: WATCH_SEAT.acrossLugsMm / 1000,
+} as const;
 
 export interface Watch3D {
   group: THREE.Group;
@@ -86,8 +29,8 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
   group.visible = false;
   stage.root.add(group);
 
-  // Align watch local space to the reading orientation on the left wrist:
-  // +x = right (along forearm toward fingers, wrist -z), +y = up (across wrist, wrist -x), +z = out of wrist (+y).
+  // Align watch local space to the sleeve's seat frame:
+  // +x = right (along forearm toward fingers, seat -z), +y = up (across wrist, seat -x), +z = out of arm (+y).
   const axes = helpOnWrist(ctx.config);
   const onWrist = new THREE.Quaternion().setFromRotationMatrix(
     new THREE.Matrix4().makeBasis(
@@ -97,10 +40,7 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     ),
   );
 
-  // Room-lit brushed-steel, aged-brass, and stitched brown leather materials (zero emissive: lit only by the room).
-  // Low envMapIntensity + brushed satin roughness prevent the pink neon bead curtain from reading as a 1 px red rim
-  // or the most saturated patch on the case (B401 (5), Faults 23 & 24).
-  const leatherTex = makeStitchedLeatherTexture();
+  // Room-lit brushed-steel and aged-brass materials (zero emissive: lit only by the room).
   const steelMat = new THREE.MeshStandardMaterial({
     color: 0xb6aea2,
     emissive: 0x000000,
@@ -115,21 +55,6 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     metalness: 0.74,
     envMapIntensity: 0.26,
   });
-  const strapMat = new THREE.MeshStandardMaterial({
-    map: leatherTex,
-    color: 0xffffff,
-    emissive: 0x000000,
-    roughness: 0.82,
-    metalness: 0.04,
-    envMapIntensity: 0.3,
-  });
-  const keeperMat = new THREE.MeshStandardMaterial({
-    color: 0x5c3e27,
-    emissive: 0x000000,
-    roughness: 0.86,
-    metalness: 0.04,
-    envMapIntensity: 0.3,
-  });
   const crystalRimMat = new THREE.MeshStandardMaterial({
     color: 0xd8d2c6,
     emissive: 0x000000,
@@ -140,52 +65,35 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     opacity: 0.34,
   });
 
-  // 1. Curved stitched leather strap wrapping around the wrist (+y / -y), with leather keeper loop.
-  const strapParts: THREE.Mesh[] = [];
-  const strapTop = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.028, 0.0046), strapMat);
-  strapTop.position.set(0, 0.026, -0.0046);
-  strapTop.rotation.x = 0.42;
-  strapTop.castShadow = true;
-  strapTop.receiveShadow = true;
-  group.add(strapTop);
-  strapParts.push(strapTop);
+  const { caseRadiusM, dialRadiusM, dialZM, topZM, strapWidthM, acrossLugsM } = WATCH_GEOM;
+  const bezelTubeM = 0.00075;
+  const caseHeightM = Math.max(0.0018, dialZM - 0.0001);
 
-  const strapBot = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.028, 0.0046), strapMat);
-  strapBot.position.set(0, -0.026, -0.0046);
-  strapBot.rotation.x = -0.42;
-  strapBot.castShadow = true;
-  strapBot.receiveShadow = true;
-  group.add(strapBot);
-  strapParts.push(strapBot);
-
-  const keeper = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.0055, 0.0062), keeperMat);
-  keeper.position.set(0, -0.03, -0.0058);
-  keeper.rotation.x = -0.42;
-  keeper.castShadow = true;
-  keeper.receiveShadow = true;
-  group.add(keeper);
-  strapParts.push(keeper);
-
-  // 2. Four beveled, tapered brushed-metal strap lugs joining the round case to the strap (B401 (5), Fault 24).
+  // 1. Four beveled brushed-metal strap lugs whose inner span meets WATCH_SEAT.strapWidthMm (17.5 mm).
+  const lugHalfW = 0.0013;
+  const lugBevel = 0.0002;
+  const lugHalfL = 0.0031;
   const lugShape = new THREE.Shape();
-  lugShape.moveTo(-0.0021, -0.0048);
-  lugShape.lineTo(0.0021, -0.0048);
-  lugShape.lineTo(0.0015, 0.0048);
-  lugShape.lineTo(-0.0015, 0.0048);
+  lugShape.moveTo(-lugHalfW, -lugHalfL);
+  lugShape.lineTo(lugHalfW, -lugHalfL);
+  lugShape.lineTo(lugHalfW * 0.85, lugHalfL);
+  lugShape.lineTo(-lugHalfW * 0.85, lugHalfL);
   lugShape.closePath();
   const lugGeo = new THREE.ExtrudeGeometry(lugShape, {
-    depth: 0.0046,
+    depth: 0.0016,
     bevelEnabled: true,
-    bevelThickness: 0.0007,
-    bevelSize: 0.0005,
+    bevelThickness: lugBevel,
+    bevelSize: lugBevel,
     bevelSegments: 2,
   });
   lugGeo.center();
+  const lugCenterX = strapWidthM / 2 + lugHalfW + lugBevel;
+  const lugCenterY = acrossLugsM / 2 - (lugHalfL + lugBevel);
   for (const sx of [-1, 1]) {
     for (const sy of [-1, 1]) {
       const lug = new THREE.Mesh(lugGeo, steelMat);
-      lug.position.set(sx * 0.0128, sy * 0.0192, -0.0014);
-      lug.rotation.x = sy * 0.2;
+      lug.name = "ui.watch.lug";
+      lug.position.set(sx * lugCenterX, sy * lugCenterY, 0.0011);
       if (sy < 0) lug.rotation.z = Math.PI;
       lug.castShadow = true;
       lug.receiveShadow = true;
@@ -193,40 +101,45 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     }
   }
 
-  // 3. Round brushed-steel watch case barrel.
-  const caseBody = new THREE.Mesh(new THREE.CylinderGeometry(0.0215, 0.0222, 0.0085, 36), steelMat);
+  // 2. Round brushed-steel watch case barrel seated flush at z = 0 (strap outer face).
+  const caseBody = new THREE.Mesh(new THREE.CylinderGeometry(caseRadiusM - 0.0004, caseRadiusM, caseHeightM, 36), steelMat);
+  caseBody.name = "ui.watch.case";
   caseBody.rotation.x = Math.PI / 2;
-  caseBody.position.set(0, 0, 0);
+  caseBody.position.set(0, 0, caseHeightM / 2);
   caseBody.castShadow = true;
   caseBody.receiveShadow = true;
   group.add(caseBody);
 
-  // 4. Stepped aged-brass bezel ring framing the recessed dial + subtle crystal rim.
-  const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.0196, 0.0023, 12, 36), bezelMat);
-  bezel.position.set(0, 0, 0.0048);
+  // 3. Stepped aged-brass bezel ring framing the dial, top flush with WATCH_SEAT.topAboveSeatMm (3.0 mm).
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(caseRadiusM - bezelTubeM, bezelTubeM, 12, 36), bezelMat);
+  bezel.name = "ui.watch.bezel";
+  bezel.position.set(0, 0, topZM - bezelTubeM);
   bezel.castShadow = true;
   bezel.receiveShadow = true;
   group.add(bezel);
 
-  const crystalRim = new THREE.Mesh(new THREE.TorusGeometry(0.0176, 0.0007, 8, 36), crystalRimMat);
-  crystalRim.position.set(0, 0, 0.0064);
+  const crystalRim = new THREE.Mesh(new THREE.TorusGeometry(dialRadiusM + 0.0002, 0.00028, 8, 36), crystalRimMat);
+  crystalRim.name = "ui.watch.crystal";
+  crystalRim.position.set(0, 0, Math.min(topZM - 0.0003, dialZM + 0.0004));
   group.add(crystalRim);
 
-  // 5. Right-side knurled winding crown + subtle crown guards (+x, facing right fingertip).
-  const guardGeo = new THREE.BoxGeometry(0.0042, 0.0032, 0.005);
+  // 4. Right-side winding crown + crown guards (+x, toward fingertips).
+  const guardGeo = new THREE.BoxGeometry(0.0024, 0.0022, 0.002);
   for (const sy of [-1, 1]) {
     const guard = new THREE.Mesh(guardGeo, steelMat);
-    guard.position.set(0.0218, sy * 0.0046, 0.0005);
+    guard.name = "ui.watch.guard";
+    guard.position.set(caseRadiusM + 0.0006, sy * 0.0032, 0.0011);
     guard.castShadow = true;
     group.add(guard);
   }
-  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.0034, 0.0034, 0.0052, 16), bezelMat);
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, 0.0012, 0.003, 16), bezelMat);
+  crown.name = "ui.watch.crown";
   crown.rotation.z = Math.PI / 2;
-  crown.position.set(0.0242, 0, 0.0008);
+  crown.position.set(caseRadiusM + 0.0019, 0, 0.0013);
   crown.castShadow = true;
   group.add(crown);
 
-  // 6. Recessed warm-aged analog dial face (100% lit by the room, zero emissive).
+  // 5. Recessed warm-aged analog dial face at WATCH_SEAT.dialAboveSeatMm (2.1 mm), zero emissive.
   const dialSize = stage.tier === "film" ? 256 : 192;
   const dialMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
@@ -238,20 +151,19 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     transparent: true,
     alphaTest: 0.08,
   });
-  const dialGeo = new THREE.CircleGeometry(0.0184, 36);
+  const dialGeo = new THREE.CircleGeometry(dialRadiusM, 36);
   const dialUv = dialGeo.getAttribute("uv");
   for (let i = 0; i < dialUv.count; i++) dialUv.setY(i, 1 - dialUv.getY(i));
   dialUv.needsUpdate = true;
   const dialMesh = new THREE.Mesh(dialGeo, dialMat);
   dialMesh.name = "ui.watch.dial";
-  dialMesh.position.set(0, 0, 0.0056);
+  dialMesh.position.set(0, 0, dialZM);
   dialMesh.receiveShadow = true;
   group.add(dialMesh);
 
   let lastSec = -1;
   let dialTex: THREE.DataTexture | null = null;
-  const wristQ = new THREE.Quaternion();
-  const offset = new THREE.Vector3();
+  const seatQ = new THREE.Quaternion();
 
   const updateDial = (tick: number) => {
     const sec = Math.floor(Math.max(0, tick) / Math.max(1, ctx.clock.tickHz));
@@ -276,11 +188,10 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     group.visible = show;
     if (!show) return;
     updateDial(frame.tick);
-    const wrist = world.hands.left.wrist;
-    wristQ.fromArray(wrist.q);
-    group.quaternion.copy(wristQ).multiply(onWrist);
-    offset.copy(WATCH_LOCAL_POS).applyQuaternion(wristQ);
-    group.position.fromArray(wrist.p).add(offset);
+    const seat = watchSeat(world.hands.left.wrist, ctx.config);
+    seatQ.fromArray(seat.q);
+    group.quaternion.copy(seatQ).multiply(onWrist);
+    group.position.fromArray(seat.p);
   };
 
   return { group, draw };

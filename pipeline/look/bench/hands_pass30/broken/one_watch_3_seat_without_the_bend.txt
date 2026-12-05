@@ -1,0 +1,28 @@
+BROKEN ON PURPOSE 3: watchSeat() given in the wrist's own frame, the sleeve's bend left out (as the page's watch is placed today).
+     ✓ rough: the strap's outer face, the face's middle and size, the strap's width and middle line 48ms
+     ✓ film: the strap's outer face, the face's middle and size, the strap's width and middle line 46ms
+     × rough, at rest: every point of the face stands where the seat says, within 0.2 mm 34ms
+     × rough, the watch raised: every point of the face stands where the seat says, within 0.2 mm 20ms
+     × rough, turned over and lifted: every point of the face stands where the seat says, within 0.2 mm 20ms
+     × film, at rest: every point of the face stands where the seat says, within 0.2 mm 43ms
+     × film, the watch raised: every point of the face stands where the seat says, within 0.2 mm 27ms
+     × film, turned over and lifted: every point of the face stands where the seat says, within 0.2 mm 35ms
+     ✓ the page's watch is drawn while the watch is up or the help is open 1ms
+     ✓ rough: built.ts leaves the case and the face out with the watch up or the help open, keeps the strap, and brings them back 45ms
+     ✓ film: built.ts leaves the case and the face out with the watch up or the help open, keeps the strap, and brings them back 246ms
+     ✓ a hand with no watch is left as it is 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/hands.one-watch.test.ts > watchSeat() is where the posed file's own face stands in the room > rough, at rest: every point of the face stands where the seat says, within 0.2 mm
+AssertionError: furthest point of the face from where the seat puts it, mm: expected 8.626633338589512 to be less than 0.2
+ FAIL   unit  tests/hands.one-watch.test.ts > watchSeat() is where the posed file's own face stands in the room > rough, the watch raised: every point of the face stands where the seat says, within 0.2 mm
+AssertionError: furthest point of the face from where the seat puts it, mm: expected 10.781341057309964 to be less than 0.2
+ FAIL   unit  tests/hands.one-watch.test.ts > watchSeat() is where the posed file's own face stands in the room > rough, turned over and lifted: every point of the face stands where the seat says, within 0.2 mm
+AssertionError: furthest point of the face from where the seat puts it, mm: expected 24.847041483905414 to be less than 0.2
+ FAIL   unit  tests/hands.one-watch.test.ts > watchSeat() is where the posed file's own face stands in the room > film, at rest: every point of the face stands where the seat says, within 0.2 mm
+AssertionError: furthest point of the face from where the seat puts it, mm: expected 8.624090337662892 to be less than 0.2
+ FAIL   unit  tests/hands.one-watch.test.ts > watchSeat() is where the posed file's own face stands in the room > film, the watch raised: every point of the face stands where the seat says, within 0.2 mm
+AssertionError: furthest point of the face from where the seat puts it, mm: expected 10.773026081808814 to be less than 0.2
+ FAIL   unit  tests/hands.one-watch.test.ts > watchSeat() is where the posed file's own face stands in the room > film, turned over and lifted: every point of the face stands where the seat says, within 0.2 mm
+AssertionError: furthest point of the face from where the seat puts it, mm: expected 24.835629338836824 to be less than 0.2
+ Test Files  1 failed (1)
+      Tests  6 failed | 6 passed (12)

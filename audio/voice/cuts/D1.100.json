@@ -1,0 +1,141 @@
+{
+ "id": "D1.100",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D1.m10",
+ "take": "rest.D1.m10.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[proud, like a chef] They're seasoned.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m10.take1.wav",
+  "start": 2.06,
+  "end": 3.38
+ },
+ "seconds": 1.32,
+ "words": {
+  "start": 0.1,
+  "end": 1.3
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.02,
+   "end": 0.1
+  },
+  {
+   "c": "T",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "c": "h",
+   "start": 0.12,
+   "end": 0.14
+  },
+  {
+   "c": "e",
+   "start": 0.14,
+   "end": 0.16
+  },
+  {
+   "c": "y",
+   "start": 0.16,
+   "end": 0.18
+  },
+  {
+   "c": "'",
+   "start": 0.18,
+   "end": 0.26
+  },
+  {
+   "c": "r",
+   "start": 0.26,
+   "end": 0.34
+  },
+  {
+   "c": "e",
+   "start": 0.34,
+   "end": 0.42
+  },
+  {
+   "c": " ",
+   "start": 0.42,
+   "end": 0.5
+  },
+  {
+   "c": "s",
+   "start": 0.5,
+   "end": 0.58
+  },
+  {
+   "c": "e",
+   "start": 0.58,
+   "end": 0.66
+  },
+  {
+   "c": "a",
+   "start": 0.66,
+   "end": 0.74
+  },
+  {
+   "c": "s",
+   "start": 0.74,
+   "end": 0.82
+  },
+  {
+   "c": "o",
+   "start": 0.82,
+   "end": 0.9
+  },
+  {
+   "c": "n",
+   "start": 0.9,
+   "end": 0.98
+  },
+  {
+   "c": "e",
+   "start": 0.98,
+   "end": 1.06
+  },
+  {
+   "c": "d",
+   "start": 1.06,
+   "end": 1.14
+  },
+  {
+   "c": ".",
+   "start": 1.14,
+   "end": 1.3
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "They're",
+   "start": 0.1,
+   "end": 0.42
+  },
+  {
+   "w": "seasoned.",
+   "start": 0.5,
+   "end": 1.14
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f63ba1991cf8ab54",
+  "sound": {
+   "from": 0.03,
+   "to": 1.2
+  },
+  "firstWordAfterSound": 0.07
+ }
+}

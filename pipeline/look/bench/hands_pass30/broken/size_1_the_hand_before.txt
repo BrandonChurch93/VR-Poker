@@ -1,0 +1,27 @@
+[size] left rough: thumb tip to end joint 24.12 mm (end bone 17.0), 0.271 of the card's long side, 0.738 of H5's
+[size] left film: thumb tip to end joint 24.15 mm (end bone 17.0), 0.271 of the card's long side, 0.739 of H5's
+[size] right rough: thumb tip to end joint 23.99 mm (end bone 17.0), 0.270 of the card's long side, 0.734 of H5's
+[size] right film: thumb tip to end joint 24.03 mm (end bone 17.0), 0.270 of the card's long side, 0.736 of H5's
+[size] left rough: thumb 23.33 mm across (22.97 thick), 0.367 of the card's short side, 1.189 of H5's
+[size] left film: thumb 23.77 mm across (22.83 thick), 0.374 of the card's short side, 1.212 of H5's
+[size] right rough: thumb 22.85 mm across (22.19 thick), 0.360 of the card's short side, 1.164 of H5's
+[size] right film: thumb 23.51 mm across (22.56 thick), 0.370 of the card's short side, 1.198 of H5's
+[size] left rough: knuckle row 91.9 mm, 1.447 of the card's short side (H5's row is behind its cards: no bar)
+[size] left film: knuckle row 92.1 mm, 1.450 of the card's short side (H5's row is behind its cards: no bar)
+[size] right rough: knuckle row 91.8 mm, 1.446 of the card's short side (H5's row is behind its cards: no bar)
+[size] right film: knuckle row 92.1 mm, 1.450 of the card's short side (H5's row is behind its cards: no bar)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/hands.size.test.ts > the hand's size over the card it holds, against H5 (B541, 3) > the thumb, from its tip to its end joint, over the card's long side is within 10 in 100 of H5's 0.367, both hands, both tiers
+AssertionError: expected [ …(4) ] to deeply equal []
++   "left rough: 0.271 of the card's long side is 0.738 of H5's 0.367",
++   "left film: 0.271 of the card's long side is 0.739 of H5's 0.367",
++   "right rough: 0.270 of the card's long side is 0.734 of H5's 0.367",
++   "right film: 0.270 of the card's long side is 0.736 of H5's 0.367",
+ FAIL   unit  tests/hands.size.test.ts > the hand's size over the card it holds, against H5 (B541, 3) > the thumb's breadth over the card's short side is within 10 in 100 of H5's 0.309, both hands, both tiers
+AssertionError: expected [ …(4) ] to deeply equal []
++   "left rough: 0.367 of the card's short side is 1.189 of H5's 0.309",
++   "left film: 0.374 of the card's short side is 1.212 of H5's 0.309",
++   "right rough: 0.360 of the card's short side is 1.164 of H5's 0.309",
++   "right film: 0.370 of the card's short side is 1.198 of H5's 0.309",
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)

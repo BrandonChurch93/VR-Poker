@@ -30,10 +30,11 @@ export const faceAt = (input: FaceInput): Face => {
   const line = lineAt(input, c);
   const look = lookAtTick(world, man, tick, c, input.seat, numbers);
   const { adds, headYaw } = addsAt(world, man, tick, c, input.body, line);
-  // A blink always goes through: stepped, the step shows the most shut the lids are inside it.
+  // A blink always goes through (except none starts in a laugh's first 0.4 s): stepped, the step shows the most shut the lids are inside it.
+  const laughSince = input.body?.laugh?.since ?? null;
   let blink = 0;
-  if (stepped) for (let t = tick; t < tick + per; t++) blink = Math.max(blink, blinkAt(world, man, t, c, input.seat));
-  else blink = blinkAt(world, man, tick, c, input.seat);
+  if (stepped) for (let t = tick; t < tick + per; t++) blink = Math.max(blink, blinkAt(world, man, t, c, input.seat, laughSince));
+  else blink = blinkAt(world, man, tick, c, input.seat, laughSince);
 
   const lineLook = line.file !== null && line.ease < 1 && line.frame >= 0 && lookMarkedAt(line.file, Math.round(line.frame));
   const eyeLook: Record<string, number> = {};

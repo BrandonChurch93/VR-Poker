@@ -1,0 +1,21 @@
+{
+ "file": "public/models/hands/right-hand.rough.glb",
+ "cardMm": {
+  "short": 63.5,
+  "long": 89.0,
+  "longOverShort": 1.4015748031496063
+ },
+ "thumb": {
+  "endBoneMm": 25.499996077241722,
+  "tipToEndJointMm": 31.30768922204525,
+  "tipToEndJointOverLong": 0.3517717890117444,
+  "breadthMm": 19.734018904651755,
+  "thicknessMm": 19.716637482732004,
+  "breadthOverShort": 0.31077195125435836
+ },
+ "knuckles": {
+  "jointsIndexToLittleMm": 72.50000188826361,
+  "rowMm": 91.80362895131111,
+  "rowOverShort": 1.4457264401781278
+ }
+}

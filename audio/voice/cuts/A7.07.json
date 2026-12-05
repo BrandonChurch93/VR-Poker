@@ -1,0 +1,451 @@
+{
+ "id": "A7.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A7.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a call, then disgusted] Pot goes to the kid. Unbelievable.",
+ "scene": {
+  "file": "audio/voice/source/A7.07.take1.wav",
+  "start": 0.17,
+  "end": 3.21
+ },
+ "seconds": 3.04,
+ "words": {
+  "start": -0.01,
+  "end": 3.19
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "P",
+   "start": 0.06,
+   "end": 0.201
+  },
+  {
+   "c": "o",
+   "start": 0.201,
+   "end": 0.302
+  },
+  {
+   "c": "t",
+   "start": 0.302,
+   "end": 0.322
+  },
+  {
+   "c": " ",
+   "start": 0.322,
+   "end": 0.423
+  },
+  {
+   "c": "g",
+   "start": 0.423,
+   "end": 0.503
+  },
+  {
+   "c": "o",
+   "start": 0.503,
+   "end": 0.544
+  },
+  {
+   "c": "e",
+   "start": 0.544,
+   "end": 0.584
+  },
+  {
+   "c": "s",
+   "start": 0.584,
+   "end": 0.624
+  },
+  {
+   "c": " ",
+   "start": 0.624,
+   "end": 0.664
+  },
+  {
+   "c": "t",
+   "start": 0.664,
+   "end": 0.725
+  },
+  {
+   "c": "o",
+   "start": 0.725,
+   "end": 0.745
+  },
+  {
+   "c": " ",
+   "start": 0.745,
+   "end": 0.825
+  },
+  {
+   "c": "t",
+   "start": 0.825,
+   "end": 0.846
+  },
+  {
+   "c": "h",
+   "start": 0.846,
+   "end": 0.866
+  },
+  {
+   "c": "e",
+   "start": 0.866,
+   "end": 0.906
+  },
+  {
+   "c": " ",
+   "start": 0.906,
+   "end": 1.007
+  },
+  {
+   "c": "k",
+   "start": 1.007,
+   "end": 1.188
+  },
+  {
+   "c": "i",
+   "start": 1.188,
+   "end": 1.268
+  },
+  {
+   "c": "d",
+   "start": 1.268,
+   "end": 1.288
+  },
+  {
+   "c": ".",
+   "start": 1.288,
+   "end": 1.288
+  },
+  {
+   "c": " ",
+   "start": 1.288,
+   "end": 1.933
+  },
+  {
+   "c": "U",
+   "start": 1.933,
+   "end": 1.953
+  },
+  {
+   "c": "n",
+   "start": 1.953,
+   "end": 2.094
+  },
+  {
+   "c": "b",
+   "start": 2.094,
+   "end": 2.174
+  },
+  {
+   "c": "e",
+   "start": 2.174,
+   "end": 2.335
+  },
+  {
+   "c": "l",
+   "start": 2.335,
+   "end": 2.476
+  },
+  {
+   "c": "i",
+   "start": 2.476,
+   "end": 2.496
+  },
+  {
+   "c": "e",
+   "start": 2.496,
+   "end": 2.577
+  },
+  {
+   "c": "v",
+   "start": 2.577,
+   "end": 2.678
+  },
+  {
+   "c": "a",
+   "start": 2.678,
+   "end": 2.718
+  },
+  {
+   "c": "b",
+   "start": 2.718,
+   "end": 2.798
+  },
+  {
+   "c": "l",
+   "start": 2.798,
+   "end": 2.859
+  },
+  {
+   "c": "e",
+   "start": 2.859,
+   "end": 2.92
+  },
+  {
+   "c": ".",
+   "start": 2.92,
+   "end": 2.92
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pot",
+   "start": 0.06,
+   "end": 0.322
+  },
+  {
+   "w": "goes",
+   "start": 0.423,
+   "end": 0.624
+  },
+  {
+   "w": "to",
+   "start": 0.664,
+   "end": 0.745
+  },
+  {
+   "w": "the",
+   "start": 0.825,
+   "end": 0.906
+  },
+  {
+   "w": "kid.",
+   "start": 1.007,
+   "end": 1.288
+  },
+  {
+   "w": "Unbelievable.",
+   "start": 1.933,
+   "end": 2.92
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f4392c546bd73f16",
+  "sound": {
+   "from": 0.03,
+   "to": 2.92
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "Unbelievable.",
+    "by": 0.103,
+    "timing": 1.83,
+    "tool": 1.933
+   },
+   "end": {
+    "w": "kid.",
+    "by": 0.062,
+    "timing": 1.35,
+    "tool": 1.288
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Pot"
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "Unbelievable.",
+    "edge": "end",
+    "from": 2.939,
+    "to": 2.92
+   }
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.017,
+   "end": -0.01
+  },
+  {
+   "c": "P",
+   "start": -0.01,
+   "end": 0.097
+  },
+  {
+   "c": "o",
+   "start": 0.097,
+   "end": 0.203
+  },
+  {
+   "c": "t",
+   "start": 0.203,
+   "end": 0.31
+  },
+  {
+   "c": " ",
+   "start": 0.31,
+   "end": 0.39
+  },
+  {
+   "c": "g",
+   "start": 0.39,
+   "end": 0.43
+  },
+  {
+   "c": "o",
+   "start": 0.43,
+   "end": 0.47
+  },
+  {
+   "c": "e",
+   "start": 0.47,
+   "end": 0.55
+  },
+  {
+   "c": "s",
+   "start": 0.55,
+   "end": 0.63
+  },
+  {
+   "c": " ",
+   "start": 0.63,
+   "end": 0.67
+  },
+  {
+   "c": "t",
+   "start": 0.67,
+   "end": 0.69
+  },
+  {
+   "c": "o",
+   "start": 0.69,
+   "end": 0.71
+  },
+  {
+   "c": " ",
+   "start": 0.71,
+   "end": 0.79
+  },
+  {
+   "c": "t",
+   "start": 0.79,
+   "end": 0.83
+  },
+  {
+   "c": "h",
+   "start": 0.83,
+   "end": 0.87
+  },
+  {
+   "c": "e",
+   "start": 0.87,
+   "end": 0.91
+  },
+  {
+   "c": " ",
+   "start": 0.91,
+   "end": 1.03
+  },
+  {
+   "c": "k",
+   "start": 1.03,
+   "end": 1.137
+  },
+  {
+   "c": "i",
+   "start": 1.137,
+   "end": 1.243
+  },
+  {
+   "c": "d",
+   "start": 1.243,
+   "end": 1.35
+  },
+  {
+   "c": ".",
+   "start": 1.35,
+   "end": 1.59
+  },
+  {
+   "c": " ",
+   "start": 1.59,
+   "end": 1.83
+  },
+  {
+   "c": "U",
+   "start": 1.83,
+   "end": 1.95
+  },
+  {
+   "c": "n",
+   "start": 1.95,
+   "end": 2.07
+  },
+  {
+   "c": "b",
+   "start": 2.07,
+   "end": 2.15
+  },
+  {
+   "c": "e",
+   "start": 2.15,
+   "end": 2.23
+  },
+  {
+   "c": "l",
+   "start": 2.23,
+   "end": 2.31
+  },
+  {
+   "c": "i",
+   "start": 2.31,
+   "end": 2.39
+  },
+  {
+   "c": "e",
+   "start": 2.39,
+   "end": 2.47
+  },
+  {
+   "c": "v",
+   "start": 2.47,
+   "end": 2.55
+  },
+  {
+   "c": "a",
+   "start": 2.55,
+   "end": 2.63
+  },
+  {
+   "c": "b",
+   "start": 2.63,
+   "end": 2.71
+  },
+  {
+   "c": "l",
+   "start": 2.71,
+   "end": 2.79
+  },
+  {
+   "c": "e",
+   "start": 2.79,
+   "end": 2.87
+  },
+  {
+   "c": ".",
+   "start": 2.87,
+   "end": 3.19
+  }
+ ]
+}

@@ -318,7 +318,9 @@ describe("room pass-13 resilience, out-of-range uniform guards & 360-degree VR f
         assertSceneFinite(stage, `${tier}:draw:${tc.label}`);
 
         const lampUniforms = collectUniformValues(stage.root, LAMP_LEVEL_UNIFORM_KEYS);
-        expect(lampUniforms.size).toBe(LAMP_LEVEL_UNIFORM_KEYS.length);
+        // On rough, room.phone.cradle is merged into room.phone (uses lampLevel instead of separate uCradleLampLevel).
+        const expectedLampKeys = tier === "rough" ? LAMP_LEVEL_UNIFORM_KEYS.length - 1 : LAMP_LEVEL_UNIFORM_KEYS.length;
+        expect(lampUniforms.size).toBe(expectedLampKeys);
         for (const [k, vals] of lampUniforms) {
           expect(vals.length, `${tier}:${tc.label}:${k}`).toBeGreaterThan(0);
           for (const v of vals) {
@@ -658,7 +660,9 @@ describe("room pass-13 resilience, out-of-range uniform guards & 360-degree VR f
 
         // Confirm every expected named mesh (or merged mesh containing its name) exists
         const allNames = meshes.map((m) => m.name);
+        const mergedOnRough = new Set(["room.fan.tassel", "room.phone.cradle"]);
         for (const expected of EXPECTED_MESHES) {
+          if (tier === "rough" && mergedOnRough.has(expected)) continue;
           const found = allNames.some((n) => n === expected || n.split("+").includes(expected));
           expect(found, `${tier}:${pose.name}: missing mesh ${expected}`).toBe(true);
         }

@@ -573,8 +573,9 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
     kind: "react",
     seconds: fixed(1.5),
     variants: 3,
-    keys: (v, _a, ch) => {
+    keys: (v, a, ch) => {
       const g = ch.gesture;
+      if (a[0] === "pleased") return [{ at: 0.25, lean: -0.08 * g, nod: 0.08, smile: 0.7 }, { at: 0.85, lean: -0.05 * g, smile: 0.55 }];
       if (v === 1) return [{ at: 0.3, lean: -0.2 * g, R: R("chest", 0, -0.04), L: R("chest", -0.03, 0.04), nod: -0.05 }, { at: 0.85, lean: -0.16 * g }];
       if (v === 2) return [{ at: 0.3, lean: -0.18 * g, side: 0.1 * g, R: R("restR", 0.02, 0.18, -0.22), tilt: 0.08 }, { at: 0.85, side: 0.06 * g }];
       return [{ at: 0.3, lean: -0.22 * g, R: R("restR", 0, 0, -0.1), nod: -0.1 }, { at: 0.85, lean: -0.18 * g }];
