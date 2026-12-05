@@ -19,7 +19,15 @@
 // way back may still be drawn then) and for each performance that has it in a hand: the ranges, the counts
 // over the two marks below, and the worst rows with seed, tick, performance, step and the world's action. And for
 // each spell in a hand: how far the mouth end moves in the tick it is taken and in the tick it is back.
-// No bar is held here (no ruling names one for the cigar); the two marks only count.
+//       c. how deep a lip's point stands inside the cigar's OWN SURFACE (the lead's B1044 (3): the round bar above
+//          is wider than the cigar where its own points lie nearer the line). The surface is laid once, from every
+//          triangle of the cigar, as its farthest way from the long line in each cell of 1 mm along the line and
+//          2 degrees round it; a point is inside where it is nearer the line than that; its depth is its least way
+//          to that surface or to an end's plane.
+// THE BARS (the lead's B1044 (3), told to the head's builder as B1039), for the ticks in his mouth outside the 60
+// after a return: the mouth end 10 to 30 mm behind the lips at every tick; no lip's point over 2 mm inside the
+// cigar's own surface; 0 ticks with the mouth end in front of the lips. The tool prints which are not met; it
+// changes nothing and always ends with 0.
 import * as THREE from "three";
 import { startNight } from "../../capture/worldtake";
 import { clockNumbers, config } from "../../core/config";
@@ -56,6 +64,12 @@ if (lipsFlag && lipsFlag !== "roll" && lipsFlag !== "updown") throw new Error(`-
 const SHORT_MM = 5;
 /** A lip's point counts as through the cigar when it is more than this inside the cigar's bar (mm). It counts; it is no bar here. */
 const INSIDE_MM = 2;
+/** The lead's B1044 (3): in the mouth the mouth end stands this far behind the lips (mm), at every tick. */
+const BEHIND_MM: readonly [number, number] = [10, 30];
+/** The cells of the cigar's own surface: along its long line (m) and round it (degrees). */
+const OWN_ALONG_M = 0.001;
+const OWN_ROUND_DEG = 2;
+const OWN_ROUND = 360 / OWN_ROUND_DEG;
 
 interface SalMan {
   head: Head;
@@ -77,11 +91,20 @@ interface Stat {
   /** A lip's point more than INSIDE_MM inside the cigar's bar. */
   lipIn: number;
   lipInWorst: Row | null;
+  /** A lip's point more than INSIDE_MM inside the cigar's own surface. */
+  ownIn: number;
+  ownInWorst: Row | null;
+  /** The mouth end in front of the lips (through under 0). */
+  front: number;
+  frontWorst: Row | null;
+  /** The mouth end not BEHIND_MM behind the lips: nearer than the least, farther than the most. */
+  under: number;
+  over: number;
   fromMouthLeast: number;
   fromMouthMost: number;
   off: { r: number[]; u: number[]; f: number[] };
 }
-const newStat = (): Stat => ({ ticks: 0, outside: 0, throughLeast: Infinity, throughMost: -Infinity, short: 0, shortWorst: null, throughWorst: null, lipIn: 0, lipInWorst: null, fromMouthLeast: Infinity, fromMouthMost: -Infinity, off: { r: [Infinity, -Infinity], u: [Infinity, -Infinity], f: [Infinity, -Infinity] } });
+const newStat = (): Stat => ({ ticks: 0, outside: 0, throughLeast: Infinity, throughMost: -Infinity, short: 0, shortWorst: null, throughWorst: null, lipIn: 0, lipInWorst: null, ownIn: 0, ownInWorst: null, front: 0, frontWorst: null, under: 0, over: 0, fromMouthLeast: Infinity, fromMouthMost: -Infinity, off: { r: [Infinity, -Infinity], u: [Infinity, -Infinity], f: [Infinity, -Infinity] } });
 interface Spell { name: string; hand: string; seed: number; first: number; ticks: number; takeMm: number; backMm: number | null; fastestMm: number; cutShort: boolean }
 
 const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
@@ -99,15 +122,36 @@ if (!own) throw new Error("Sal's head has no own thing: no cigar to measure");
 
 // THE CIGAR'S LONG LINE, ENDS AND RADIUS, in its own node's axes; read once, at rest in his mouth.
 root.updateMatrixWorld(true);
-const cigarOf = (): { near: THREE.Vector3; tip: THREE.Vector3; radius: number; widest: number; points: number } => {
+interface OwnSurface {
+  /** Unit vectors of the cigar's node: along the long line from the mouth end, and two across it. */
+  axis: THREE.Vector3;
+  e1: THREE.Vector3;
+  e2: THREE.Vector3;
+  /** The length from the mouth end's plane to the tip's (the node's own metres). */
+  long: number;
+  cells: number;
+  /** The farthest way of the surface from the line in each cell [along * OWN_ROUND + round] (0: no surface there). */
+  far: Float32Array;
+  /** Cells that hold surface, the triangles laid, and the least and the most of `far` over the cells that hold surface. */
+  filled: number;
+  triangles: number;
+  least: number;
+  most: number;
+}
+const cigarOf = (): { near: THREE.Vector3; tip: THREE.Vector3; radius: number; widest: number; points: number; own: OwnSurface; size: THREE.Vector3; span: THREE.Vector3 } => {
   own.node.updateWorldMatrix(true, true);
   const back = new THREE.Matrix4().copy(own.node.matrixWorld).invert();
   const pts: THREE.Vector3[] = [];
+  const tris: [THREE.Vector3, THREE.Vector3, THREE.Vector3][] = [];
   own.node.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
     const at = mesh.geometry.attributes.position!;
+    const first = pts.length;
     for (let i = 0; i < at.count; i++) pts.push(new THREE.Vector3().fromBufferAttribute(at, i).applyMatrix4(mesh.matrixWorld).applyMatrix4(back));
+    const index = mesh.geometry.index;
+    const count = index ? index.count : at.count;
+    for (let t = 0; t + 2 < count; t += 3) tris.push([pts[first + (index ? index.getX(t) : t)]!, pts[first + (index ? index.getX(t + 1) : t + 1)]!, pts[first + (index ? index.getX(t + 2) : t + 2)]!]);
   });
   if (pts.length < 8) throw new Error("the cigar has under 8 points");
   const mid = pts.reduce((s, v) => s.add(v), new THREE.Vector3()).multiplyScalar(1 / pts.length);
@@ -139,7 +183,44 @@ const cigarOf = (): { near: THREE.Vector3; tip: THREE.Vector3; radius: number; w
   } else man.head.root.getWorldPosition(middle);
   const far = (v: THREE.Vector3): number => v.clone().applyMatrix4(own.node.matrixWorld).distanceTo(middle);
   const [near, tip] = far(a) <= far(b) ? [a, b] : [b, a];
-  return { near, tip, radius: ways[Math.floor(ways.length / 2)]!, widest: ways[ways.length - 1]!, points: pts.length };
+  // THE CIGAR'S OWN SURFACE round its long line, from every triangle (sampled 0.25 mm apart).
+  const line = tip.clone().sub(near).normalize();
+  const e1 = new THREE.Vector3(1, 0, 0).addScaledVector(line, -line.x);
+  if (e1.length() < 0.3) e1.set(0, 1, 0).addScaledVector(line, -line.y);
+  e1.normalize();
+  const e2 = new THREE.Vector3().crossVectors(line, e1).normalize();
+  const long = near.distanceTo(tip);
+  const cells = Math.max(1, Math.ceil(long / OWN_ALONG_M));
+  const farOf = new Float32Array(cells * OWN_ROUND);
+  const v = new THREE.Vector3();
+  for (const [p0, p1, p2] of tris) {
+    const n = Math.max(1, Math.ceil(Math.max(p0.distanceTo(p1), p1.distanceTo(p2), p2.distanceTo(p0)) / 0.00025));
+    for (let i = 0; i <= n; i++) {
+      for (let j = 0; j <= n - i; j++) {
+        v.copy(p0).multiplyScalar((n - i - j) / n).addScaledVector(p1, i / n).addScaledVector(p2, j / n).sub(near);
+        const t = v.dot(line);
+        const x = v.dot(e1);
+        const y = v.dot(e2);
+        const cell = Math.min(cells - 1, Math.max(0, Math.floor(t / OWN_ALONG_M)));
+        const round = Math.min(OWN_ROUND - 1, Math.floor(((Math.atan2(y, x) + Math.PI) / (2 * Math.PI)) * OWN_ROUND));
+        const way = Math.hypot(x, y);
+        if (way > farOf[cell * OWN_ROUND + round]!) farOf[cell * OWN_ROUND + round] = way;
+      }
+    }
+  }
+  let filled = 0;
+  let least = Infinity;
+  let most = 0;
+  for (const w of farOf) {
+    if (w <= 0) continue;
+    filled += 1;
+    least = Math.min(least, w);
+    most = Math.max(most, w);
+  }
+  const size = new THREE.Vector3();
+  own.node.matrixWorld.decompose(new THREE.Vector3(), new THREE.Quaternion(), size);
+  const box = new THREE.Box3().setFromPoints(pts);
+  return { near, tip, radius: ways[Math.floor(ways.length / 2)]!, widest: ways[ways.length - 1]!, points: pts.length, own: { axis: line, e1, e2, long, cells, far: farOf, filled, triangles: tris.length, least, most }, size, span: box.getSize(new THREE.Vector3()) };
 };
 
 const inMouth = newStat();
@@ -154,6 +235,9 @@ const nearW = new THREE.Vector3();
 const tipW = new THREE.Vector3();
 const prevNear = new THREE.Vector3();
 const d = new THREE.Vector3();
+const q = new THREE.Vector3();
+const toNode = new THREE.Matrix4();
+const cand: { first: number; t: number; x: number; y: number; way: number }[] = [];
 let cigar: ReturnType<typeof cigarOf> | null = null;
 let readLips: ReturnType<typeof lipsReaderOf> | null = null;
 let lipsBy: "roll" | "updown" = "roll";
@@ -205,6 +289,48 @@ for (const seed of seeds) {
       if (way >= radius) continue;
       deepest = Math.max(deepest, Math.min(radius - way, t, long - t));
     }
+    // a lip's point inside the cigar's OWN SURFACE: how deep, by its least way to that surface or to an end's plane
+    const os = cigar.own;
+    toNode.copy(own.node.matrixWorld).invert();
+    cand.length = 0;
+    for (const p of lips.points) {
+      q.copy(p).applyMatrix4(toNode).sub(cigar.near);
+      const t = q.dot(os.axis);
+      if (t <= 0 || t >= os.long) continue;
+      const x = q.dot(os.e1);
+      const y = q.dot(os.e2);
+      const way = Math.hypot(x, y);
+      const cell = Math.min(os.cells - 1, Math.floor(t / OWN_ALONG_M));
+      const round = Math.min(OWN_ROUND - 1, Math.floor(((Math.atan2(y, x) + Math.PI) / (2 * Math.PI)) * OWN_ROUND));
+      const far = os.far[cell * OWN_ROUND + round]!;
+      if (way >= far) continue;
+      cand.push({ first: Math.min(far - way, t, os.long - t), t, x, y, way });
+    }
+    cand.sort((a, b) => b.first - a.first);
+    let ownDeep = 0;
+    for (const c of cand) {
+      if (c.first <= ownDeep) break;
+      // the least way to the surface's cells that can be nearer than `first`
+      let least = c.first;
+      const c0 = Math.max(0, Math.floor((c.t - c.first) / OWN_ALONG_M));
+      const c1 = Math.min(os.cells - 1, Math.floor((c.t + c.first) / OWN_ALONG_M));
+      const at = Math.atan2(c.y, c.x) + Math.PI;
+      const half = c.way <= c.first ? OWN_ROUND / 2 : Math.min(OWN_ROUND / 2, Math.ceil((Math.asin(Math.min(1, c.first / c.way)) / (2 * Math.PI)) * OWN_ROUND) + 1);
+      const r0 = Math.floor((at / (2 * Math.PI)) * OWN_ROUND);
+      for (let cell = c0; cell <= c1; cell++) {
+        const dt = (cell + 0.5) * OWN_ALONG_M - c.t;
+        for (let k = -half; k <= half; k++) {
+          const round = (((r0 + k) % OWN_ROUND) + OWN_ROUND) % OWN_ROUND;
+          const far = os.far[cell * OWN_ROUND + round]!;
+          if (far <= 0) continue;
+          const ang = ((round + 0.5) / OWN_ROUND) * 2 * Math.PI - Math.PI;
+          const dd = Math.hypot(dt, far * Math.cos(ang) - c.x, far * Math.sin(ang) - c.y);
+          if (dd < least) least = dd;
+        }
+      }
+      if (least > ownDeep) ownDeep = least;
+    }
+    ownDeep *= long / os.long;
     let s: Stat;
     if (shown.cigar === "head" && was !== null && was !== "head") backAt = world.tick;
     if (shown.cigar === "head") s = world.tick - backAt < AFTER_BACK ? inMouthAfter : inMouth;
@@ -215,8 +341,16 @@ for (const seed of seeds) {
       doing.set(`the action "${action}", ${shown.now.name}`, (doing.get(`the action "${action}", ${shown.now.name}`) ?? 0) + 1);
     }
     s.ticks += 1;
+    if (ownDeep * 1000 > INSIDE_MM) s.ownIn += 1;
+    if (ownDeep > 0 && (!s.ownInWorst || ownDeep * 1000 > s.ownInWorst.mm)) s.ownInWorst = row(ownDeep * 1000);
     if (through === null) s.outside += 1;
     else {
+      if (through < 0) {
+        s.front += 1;
+        if (!s.frontWorst || through < s.frontWorst.mm) s.frontWorst = row(through);
+      }
+      if (through < BEHIND_MM[0]) s.under += 1;
+      if (through > BEHIND_MM[1]) s.over += 1;
       s.throughLeast = Math.min(s.throughLeast, through);
       s.throughMost = Math.max(s.throughMost, through);
       if (through < -SHORT_MM) {
@@ -264,7 +398,13 @@ const print = (title: string, s: Stat): void => {
       `; the farthest behind: ${s.throughWorst ? `${s.throughWorst.mm.toFixed(1)} mm (${rowOf(s.throughWorst)})` : "none"}`,
   );
   console.log(
-    `      a lip's point more than ${INSIDE_MM} mm inside the cigar's bar at ${s.lipIn} ticks; the deepest ${s.lipInWorst ? `${s.lipInWorst.mm.toFixed(1)} mm (${rowOf(s.lipInWorst)})` : "0.0 mm"}`,
+    `      a lip's point more than ${INSIDE_MM} mm inside the cigar's OWN SURFACE at ${s.ownIn} of ${s.ticks} ticks; the deepest ${s.ownInWorst ? `${s.ownInWorst.mm.toFixed(1)} mm (${rowOf(s.ownInWorst)})` : "0.0 mm"}`,
+  );
+  console.log(
+    `      (the round bar of before, wider than the cigar: a lip's point more than ${INSIDE_MM} mm inside it at ${s.lipIn} ticks; the deepest ${s.lipInWorst ? `${s.lipInWorst.mm.toFixed(1)} mm (${rowOf(s.lipInWorst)})` : "0.0 mm"})`,
+  );
+  console.log(
+    `      the mouth end in front of the lips (through under 0) at ${s.front} ticks${s.frontWorst ? ` (the farthest ${(-s.frontWorst.mm).toFixed(1)} mm in front: ${rowOf(s.frontWorst)})` : ""}; under ${BEHIND_MM[0]} mm behind them at ${s.under} ticks (those in front among them), over ${BEHIND_MM[1]} mm behind them at ${s.over} ticks; within ${BEHIND_MM[0]} to ${BEHIND_MM[1]} mm at ${s.ticks - s.outside - s.under - s.over} of ${s.ticks}`,
   );
   console.log(
     `      the mouth end from the point between the lips at their front: ${s.fromMouthLeast.toFixed(1)} to ${s.fromMouthMost.toFixed(1)} mm; to his right ${s.off.r[0]!.toFixed(1)} to ${s.off.r[1]!.toFixed(1)}, up ${s.off.u[0]!.toFixed(1)} to ${s.off.u[1]!.toFixed(1)}, forward ${s.off.f[0]!.toFixed(1)} to ${s.off.f[1]!.toFixed(1)} mm`,
@@ -272,6 +412,16 @@ const print = (title: string, s: Stat): void => {
 };
 console.log(`SAL'S CIGAR AGAINST HIS LIPS (${tier}, seeds ${seeds.join(", ")}): ${ticksAll} ticks in ${((performance.now() - t0) / 1000).toFixed(0)} s`);
 console.log(`  the cigar: ${cigar ? cigar.points : 0} points; ${lengthMm.toFixed(1)} mm from its mouth end to its tip, its radius ${radiusMm.toFixed(1)} mm (the middle one of its points' ways from its long line; the widest ${cigar ? ((cigar.widest / cigar.radius) * radiusMm).toFixed(1) : "?"} mm)`);
+if (cigar) {
+  const k = lengthMm / (cigar.own.long * 1000);
+  const o = cigar.own;
+  console.log(
+    `  the cigar's node stands in the room ${cigar.size.x.toFixed(4)} x ${cigar.size.y.toFixed(4)} x ${cigar.size.z.toFixed(4)} times its file's size; in its own file's metres it is ${(o.long * 1000).toFixed(1)} mm long and its points span ${(cigar.span.x * 1000).toFixed(1)} x ${(cigar.span.y * 1000).toFixed(1)} x ${(cigar.span.z * 1000).toFixed(1)} mm along the node's x, y, z (every mm printed here but these is the room's)`,
+  );
+  console.log(
+    `  the cigar's own surface: ${o.triangles} triangles laid on ${o.cells} cells of ${(OWN_ALONG_M * 1000).toFixed(0)} mm along the line by ${OWN_ROUND} of ${OWN_ROUND_DEG} degrees round it, ${o.filled} of ${o.cells * OWN_ROUND} hold surface; its way from the long line ${(o.least * 1000 * k).toFixed(1)} to ${(o.most * 1000 * k).toFixed(1)} mm in the room (the round bar of before: ${radiusMm.toFixed(1)} mm everywhere)`,
+  );
+}
 console.log(`  the lips: ${lipPoints} points, found by ${lipsBy === "roll" ? "the roll shapes (mouthRollUpper, mouthRollLower), as for Vince and Donnie" : "the shapes mouthUpperUpLeft/Right and mouthLowerDownLeft/Right (this head carries no roll shapes, or --lips updown)"}`);
 print(`IN HIS MOUTH (not within ${AFTER_BACK} ticks of coming back from a hand)`, inMouth);
 print(`IN HIS MOUTH BY HIS DRAW'S WORD, the ${AFTER_BACK} ticks from the tick it is back from a hand`, inMouthAfter);
@@ -289,4 +439,12 @@ for (const [name, list] of [...byName.entries()].sort((a, b) => b[1].length - a[
   const worst = [...list].sort((a, b) => Math.max(b.takeMm, b.backMm ?? 0) - Math.max(a.takeMm, a.backMm ?? 0)).slice(0, listMost);
   for (const x of worst) console.log(`      seed ${x.seed}, taken at tick ${x.first} into his ${x.hand} hand, ${x.ticks} ticks: taken with a move of ${x.takeMm.toFixed(1)} mm, back with ${x.backMm === null ? "none" : x.backMm.toFixed(1)} mm${x.cutShort ? "; cut into another performance" : ""}`);
 }
+const notMet: string[] = [];
+if (inMouth.ticks > 0) {
+  if (inMouth.under + inMouth.over + inMouth.outside > 0) notMet.push(`the mouth end is not ${BEHIND_MM[0]} to ${BEHIND_MM[1]} mm behind the lips at ${inMouth.under + inMouth.over + inMouth.outside} of ${inMouth.ticks} ticks in his mouth (under ${BEHIND_MM[0]}: ${inMouth.under}; over ${BEHIND_MM[1]}: ${inMouth.over}; outside the lips' width and height: ${inMouth.outside})`);
+  if (inMouth.ownIn > 0) notMet.push(`a lip's point stands more than ${INSIDE_MM} mm inside the cigar's own surface at ${inMouth.ownIn} of ${inMouth.ticks} ticks in his mouth`);
+  if (inMouth.front > 0) notMet.push(`the mouth end is in front of the lips at ${inMouth.front} ticks in his mouth outside the ${AFTER_BACK} after a return`);
+}
+console.log(notMet.length === 0 ? `men:cigarnight: the three bars of B1044 (3) are met in the ${inMouth.ticks} ticks in his mouth outside the ${AFTER_BACK} after a return` : `men:cigarnight: ${notMet.length} of the three bars of B1044 (3) not met`);
+for (const x of notMet) console.log(`  ${x}`);
 process.exit(0);
