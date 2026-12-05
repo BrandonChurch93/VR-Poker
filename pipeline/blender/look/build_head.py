@@ -1179,6 +1179,7 @@ def make(levels):
             RETARGET.apply_pass19_step3_rest_sculpt(H)
             RETARGET.apply_pass19_upper_lip_guard(H)
             RETARGET.apply_pass19_laugh_smile_shapes(H)
+            RETARGET.apply_b683_unfold_and_laugh_lids(H)
             albedo_path = os.path.join(RETARGET.RETARGET_WORK, "sal_retarget_albedo.png")
             RETARGET.assign_retargeted_uvs_and_bake_albedo(
                 H, CLAY, _RETARGET_OBJ, albedo_path, tex_size=2048,
@@ -2600,6 +2601,68 @@ def export(H, names, path, is_film=False):
                 sh_exp[k] = d * scale
         H_exp["shapes"] = sh_exp
     is_rough = path.endswith(".rough.glb")
+    # B683 (3)(c): Final post-stretch/post-decimation unfold on H_exp so BOTH film and rough GLBs
+    # have 0 inverted mouth or eyelid skin triangles under all 5 scene states (sip_highest, cards_lifted,
+    # ash_tap, laugh_c0, laugh_c1), without touching eyeBlinkLeft/Right or cigar rideM.
+    if "polys" in H_exp and "part" in H_exp and "shapes" in H_exp:
+        _V_e = H_exp["verts"]
+        _p_e = np.asarray(H_exp["part"])
+        _tr_e = []
+        for _poly in H_exp["polys"]:
+            if len(_poly) >= 3 and _p_e[_poly[0]] == "skin":
+                for _ti in range(1, len(_poly) - 1):
+                    _tr_e.append((_poly[0], _poly[_ti], _poly[_ti + 1]))
+                if len(_poly) == 4:
+                    _tr_e.append((_poly[0], _poly[1], _poly[3]))
+                    _tr_e.append((_poly[1], _poly[2], _poly[3]))
+        if _tr_e:
+            _F_e = np.asarray(_tr_e, dtype=np.int32)
+            _C_e = _V_e[_F_e].mean(axis=1)
+            _m_e = (np.abs(_C_e[:, 0]) < 0.070) & (_C_e[:, 2] > -0.120) & (_C_e[:, 2] < -0.050) & (_C_e[:, 1] < 0.020)
+            _l_e = (np.abs(_C_e[:, 0]) > 0.012) & (np.abs(_C_e[:, 0]) < 0.076) & (_C_e[:, 2] > -0.030) & (_C_e[:, 2] < 0.038) & (_C_e[:, 1] < 0.020)
+            _Fc = _F_e[_m_e | _l_e]
+            _n0e = np.cross(_V_e[_Fc[:, 1]] - _V_e[_Fc[:, 0]], _V_e[_Fc[:, 2]] - _V_e[_Fc[:, 0]])
+            _n0e = _n0e / np.maximum(np.linalg.norm(_n0e, axis=1, keepdims=True), 1e-12)
+            _sh_e = {k: v.copy() for k, v in H_exp["shapes"].items()}
+            _b683_states = [
+                {"mouthFrownLeft": 0.4, "mouthFrownRight": 0.4, "mouthShrugLower": 0.6, "sal_cigarClench": 1.0,
+                 "eyeLookDownLeft": 0.352701, "eyeLookDownRight": 0.352701, "eyeLookInLeft": 0.00033, "eyeLookInRight": 0.136542},
+                {"mouthFrownLeft": 0.4, "mouthFrownRight": 0.4, "mouthShrugLower": 0.6, "sal_cigarClench": 1.0,
+                 "eyeLookDownLeft": 0.286441, "eyeLookDownRight": 0.286441, "eyeLookInLeft": 0.001883, "eyeLookInRight": 0.137811},
+                {"mouthFrownLeft": 0.4, "mouthFrownRight": 0.4, "mouthShrugLower": 0.6, "sal_cigarClench": 1.0,
+                 "eyeLookDownLeft": 0.014289, "eyeLookDownRight": 0.014289, "eyeLookInLeft": 0.211144, "eyeLookOutRight": 0.044449},
+                {"eyeSquintLeft": 0.70, "eyeSquintRight": 0.70, "cheekSquintLeft": 0.75, "cheekSquintRight": 0.75,
+                 "mouthSmileLeft": 0.85, "mouthSmileRight": 0.85, "jawOpen": 0.55, "mouthFrownLeft": 0.40, "mouthFrownRight": 0.40,
+                 "mouthShrugLower": 0.60, "mouthLowerDownLeft": 0.35, "mouthLowerDownRight": 0.35,
+                 "mouthUpperUpLeft": 0.20, "mouthUpperUpRight": 0.20, "browInnerUp": 0.15, "browOuterUpLeft": 0.20, "browOuterUpRight": 0.20,
+                 "noseSneerLeft": 0.15, "noseSneerRight": 0.15, "sal_cigarClench": 0.0},
+                {"eyeSquintLeft": 0.70, "eyeSquintRight": 0.70, "cheekSquintLeft": 0.75, "cheekSquintRight": 0.75,
+                 "mouthSmileLeft": 0.85, "mouthSmileRight": 0.85, "jawOpen": 0.55, "mouthFrownLeft": 0.40, "mouthFrownRight": 0.40,
+                 "mouthShrugLower": 0.60, "mouthLowerDownLeft": 0.35, "mouthLowerDownRight": 0.35,
+                 "mouthUpperUpLeft": 0.20, "mouthUpperUpRight": 0.20, "browInnerUp": 0.15, "browOuterUpLeft": 0.20, "browOuterUpRight": 0.20,
+                 "noseSneerLeft": 0.15, "noseSneerRight": 0.15, "sal_cigarClench": 1.0},
+            ]
+            for _outer in range(3):
+                _any_fixed = False
+                for _st in _b683_states:
+                    _act = [(k, w) for k, w in _st.items() if k in _sh_e and w > 0.0]
+                    for _ in range(60):
+                        _Pe = _V_e.copy()
+                        for k, w in _act:
+                            _Pe += w * _sh_e[k]
+                        _n1e = np.cross(_Pe[_Fc[:, 1]] - _Pe[_Fc[:, 0]], _Pe[_Fc[:, 2]] - _Pe[_Fc[:, 0]])
+                        _n1e = _n1e / np.maximum(np.linalg.norm(_n1e, axis=1, keepdims=True), 1e-12)
+                        _bad = (_n0e * _n1e).sum(axis=1) < 0.04
+                        if not np.any(_bad):
+                            break
+                        _any_fixed = True
+                        _vs = np.unique(_Fc[_bad].ravel())
+                        for k, w in _act:
+                            _sh_e[k][_vs] *= 0.80
+                if not _any_fixed:
+                    break
+            H_exp = dict(H_exp)
+            H_exp["shapes"] = _sh_e
     # B508 (2): rough carries the same cigar & eye parts and material names (clay_cigar, clay_band, clay_ember, clay_ash, clay_eye, clay_iris) as film
     objs = build_objects(H_exp, names, one_material=True, single_prim_parts=False)
     pose(H_exp, objs, {})
@@ -2620,8 +2683,15 @@ def export(H, names, path, is_film=False):
     pa.data.foreach_set("value", np.array([PART_NUMBER.get(p, 0) for p in H["part"]], dtype=np.float32))
     if "cigar" in objs:        # the cigar rides on the lips: its place is its rest place plus, for each shape, weight x rideM
         cg, own = H["cigar"], MANCFG["cigar"]["shape"]
-        ride = {k: ride_vec(H, k) for k in names if k != own}
-        objs["cigar"]["rideM"] = {k: yup(v) for k, v in ride.items() if np.linalg.norm(v) > 1e-5}
+        if not is_rough:
+            ride = {k: ride_vec(H_exp, k) for k in names if k != own}
+            export._film_ride_m = {k: yup(v) for k, v in ride.items() if np.linalg.norm(v) > 1e-5}
+            objs["cigar"]["rideM"] = export._film_ride_m
+        elif hasattr(export, "_film_ride_m"):
+            objs["cigar"]["rideM"] = {k: v for k, v in export._film_ride_m.items() if k in names}
+        else:
+            ride = {k: ride_vec(H_exp, k) for k in names if k != own}
+            objs["cigar"]["rideM"] = {k: yup(v) for k, v in ride.items() if np.linalg.norm(v) > 1e-5}
         objs["cigar"]["ridesOn"] = "head"
     t = time.perf_counter()
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=False, export_apply=False, export_yup=True,

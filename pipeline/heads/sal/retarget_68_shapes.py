@@ -4484,8 +4484,11 @@ def apply_pass19_step3_rest_sculpt(H):
         "cheekSquintLeft": +1, "cheekSquintRight": -1,
         "browDownLeft": +1, "browDownRight": -1,
     }
+    # B683 (3)(c): Keep blendshape deltas translation-invariant across local rest-pose clay sculpts
+    # (instead of passing V + d through the steep nonlinear lip/chin/nose _warp, which inverted 550+ mouth
+    # triangles into jagged spikes under scene states and leaked rest edits into unrelated shapes).
     for k in list(H["shapes"].keys()):
-        d_k = _warp(V + H["shapes"][k]) - (V_new - jaw_delta if jaw_delta is not None else V_new)
+        d_k = H["shapes"][k].copy()
         if _lid_lift_d is not None and k in _lid_close_shapes:
             _sgn = _lid_close_shapes[k]
             _side_m = (V_new[:, 0] >= 0.0) if _sgn > 0 else (V_new[:, 0] <= 0.0)
@@ -4522,7 +4525,7 @@ def apply_pass19_step3_rest_sculpt(H):
         H["rest0"] = V0_new
         if "shapes0" in H:
             for k in list(H["shapes0"].keys()):
-                d0_k = _warp(V0 + H["shapes0"][k]) - (V0_new - jaw_delta if (jaw_delta is not None and len(V0_new) == len(jaw_delta)) else V0_new)
+                d0_k = H["shapes0"][k].copy()
                 if _lid_lift_d is not None and len(V0_new) == len(_lid_lift_d) and k in _lid_close_shapes:
                     _sgn = _lid_close_shapes[k]
                     _side_m0 = (V0_new[:, 0] >= 0.0) if _sgn > 0 else (V0_new[:, 0] <= 0.0)
@@ -4531,6 +4534,120 @@ def apply_pass19_step3_rest_sculpt(H):
     if "speech_sets" in H:
         for sn, ss in H["speech_sets"].items():
             for k in list(ss.keys()):
-                ss[k] = _warp(V + ss[k]) - (V_new - jaw_delta if jaw_delta is not None else V_new)
+                ss[k] = ss[k].copy()
+
+
+def apply_b683_unfold_and_laugh_lids(H):
+    """B683 (3)(c)+(d): Final post-pass (after apply_pass19_laugh_smile_shapes) that:
+    1. Tames vertical lid closure in eyeSquint & cheekSquint so the laugh peak keeps ~0.58 iris open
+       (Sheet F1 = 0.58 iris) while eyeBlink stays untouched (0/288).
+    2. Unfolds any inverted mouth or eyelid skin triangles (dot(n, n0) <= 0) across all non-blink
+       shapes and combined scene states (sip_highest, cards_lifted, ash_tap, laugh_c0, laugh_c1).
+    """
+    if "polys" not in H or "part" not in H or "verts" not in H:
+        return
+    def _sm(a, b, x):
+        t = np.clip((x - a) / (b - a), 0.0, 1.0)
+        return t * t * (3.0 - 2.0 * t)
+
+    V_new = H["verts"]
+    part_arr = np.asarray(H["part"])
+    skin_m = (part_arr == "skin")
+    adj_c = _build_adj(len(V_new), H["polys"])
+
+    # 1. Tame vertical lid closure in eyeSquint & cheekSquint (laugh peak -> ~0.58 iris = ~8.5 mm)
+    ex_sq = float(abs(H["eyes"]["L"]["c"][0])) if ("eyes" in H and "L" in H["eyes"]) else 0.0430
+    ey_sq = float(H["eyes"]["L"]["c"][1]) if ("eyes" in H and "L" in H["eyes"]) else -0.025
+    ez_sq = float(H["eyes"]["L"]["c"][2]) if ("eyes" in H and "L" in H["eyes"]) else 0.0
+    w_lid_sq = (
+        skin_m.astype(np.float64)
+        * np.exp(-0.5 * ((np.abs(V_new[:, 0]) - ex_sq) / 0.021) ** 2)
+        * np.exp(-0.5 * ((V_new[:, 2] - (ez_sq - 0.002)) / 0.018) ** 2)
+        * (1.0 - _sm(ey_sq - 0.002, ey_sq + 0.016, V_new[:, 1]))
+    )
+    for k in ("eyeSquintLeft", "eyeSquintRight", "cheekSquintLeft", "cheekSquintRight"):
+        if k not in H["shapes"]:
+            continue
+        sgn = +1.0 if k.endswith("Left") else -1.0
+        side = (V_new[:, 0] >= 0.0) if sgn > 0 else (V_new[:, 0] <= 0.0)
+        damp_z = 0.78 if k.startswith("eyeSquint") else 0.88
+        d_k = H["shapes"][k].copy()
+        d_k[side, 2] *= (1.0 - damp_z * w_lid_sq[side])
+        H["shapes"][k] = d_k
+
+    # 2. Unfold any inverted mouth or eyelid skin triangles across individual shapes & scene states
+    tris = []
+    for p in H["polys"]:
+        if len(p) >= 3 and part_arr[p[0]] == "skin":
+            for ti in range(1, len(p) - 1):
+                tris.append((p[0], p[ti], p[ti + 1]))
+    F_skin = np.asarray(tris, dtype=np.int32)
+    C_skin = V_new[F_skin].mean(axis=1)
+    # Blender space: X=left/right, Y=-forward, Z=up
+    mouth_tri = (np.abs(C_skin[:, 0]) < 0.068) & (C_skin[:, 2] > -0.118) & (C_skin[:, 2] < -0.050) & (C_skin[:, 1] < 0.020)
+    lid_tri = (np.abs(C_skin[:, 0]) > 0.013) & (np.abs(C_skin[:, 0]) < 0.075) & (C_skin[:, 2] > -0.028) & (C_skin[:, 2] < 0.035) & (C_skin[:, 1] < 0.020)
+    F_chk = F_skin[mouth_tri | lid_tri]
+    n0_raw = np.cross(V_new[F_chk[:, 1]] - V_new[F_chk[:, 0]], V_new[F_chk[:, 2]] - V_new[F_chk[:, 0]])
+    n0_chk = n0_raw / np.maximum(np.linalg.norm(n0_raw, axis=1, keepdims=True), 1e-12)
+    lid_vert = np.zeros(len(V_new), dtype=bool)
+    lid_vert[F_skin[lid_tri].ravel()] = True
+
+    def _flipped_verts(P_def, dot_thresh=0.14):
+        n1_raw = np.cross(P_def[F_chk[:, 1]] - P_def[F_chk[:, 0]], P_def[F_chk[:, 2]] - P_def[F_chk[:, 0]])
+        n1 = n1_raw / np.maximum(np.linalg.norm(n1_raw, axis=1, keepdims=True), 1e-12)
+        bad = (n0_chk * n1).sum(axis=1) < dot_thresh
+        if not np.any(bad):
+            return np.empty(0, dtype=np.int32), 0
+        return np.unique(F_chk[bad].ravel()), int(bad.sum())
+
+    # Phase A: individual shapes (excluding eyeBlinkLeft/Right so blink stays 0/288,
+    # and jawOpen which is unfolded in combined laugh states so jawOpen=1 keeps full cigar ride)
+    for k in list(H["shapes"].keys()):
+        if k in ("eyeBlinkLeft", "eyeBlinkRight", "jawOpen"):
+            continue
+        dk = H["shapes"][k].copy()
+        for _ in range(60):
+            vs, cnt = _flipped_verts(V_new + dk, dot_thresh=0.02)
+            if cnt == 0:
+                break
+            dk[vs] *= 0.80
+        H["shapes"][k] = dk
+
+    # Phase B: combined scene states (sip_highest, cards_lifted, ash_tap, laugh_c0, laugh_c1)
+    scene_states = [
+        ("sip_highest", {"mouthFrownLeft": 0.4, "mouthFrownRight": 0.4, "mouthShrugLower": 0.6, "sal_cigarClench": 1.0,
+         "eyeLookDownLeft": 0.352701, "eyeLookDownRight": 0.352701, "eyeLookInLeft": 0.00033, "eyeLookInRight": 0.136542}),
+        ("cards_lifted", {"mouthFrownLeft": 0.4, "mouthFrownRight": 0.4, "mouthShrugLower": 0.6, "sal_cigarClench": 1.0,
+         "eyeLookDownLeft": 0.286441, "eyeLookDownRight": 0.286441, "eyeLookInLeft": 0.001883, "eyeLookInRight": 0.137811}),
+        ("ash_tap", {"mouthFrownLeft": 0.4, "mouthFrownRight": 0.4, "mouthShrugLower": 0.6, "sal_cigarClench": 1.0,
+         "eyeLookDownLeft": 0.014289, "eyeLookDownRight": 0.014289, "eyeLookInLeft": 0.211144, "eyeLookOutRight": 0.044449}),
+        ("laugh_c0", {"eyeSquintLeft": 0.70, "eyeSquintRight": 0.70, "cheekSquintLeft": 0.75, "cheekSquintRight": 0.75,
+         "mouthSmileLeft": 0.85, "mouthSmileRight": 0.85, "jawOpen": 0.55, "mouthFrownLeft": 0.40, "mouthFrownRight": 0.40,
+         "mouthShrugLower": 0.60, "mouthLowerDownLeft": 0.35, "mouthLowerDownRight": 0.35,
+         "mouthUpperUpLeft": 0.20, "mouthUpperUpRight": 0.20, "browInnerUp": 0.15, "browOuterUpLeft": 0.20, "browOuterUpRight": 0.20,
+         "noseSneerLeft": 0.15, "noseSneerRight": 0.15, "sal_cigarClench": 0.0}),
+        ("laugh_c1", {"eyeSquintLeft": 0.70, "eyeSquintRight": 0.70, "cheekSquintLeft": 0.75, "cheekSquintRight": 0.75,
+         "mouthSmileLeft": 0.85, "mouthSmileRight": 0.85, "jawOpen": 0.55, "mouthFrownLeft": 0.40, "mouthFrownRight": 0.40,
+         "mouthShrugLower": 0.60, "mouthLowerDownLeft": 0.35, "mouthLowerDownRight": 0.35,
+         "mouthUpperUpLeft": 0.20, "mouthUpperUpRight": 0.20, "browInnerUp": 0.15, "browOuterUpLeft": 0.20, "browOuterUpRight": 0.20,
+         "noseSneerLeft": 0.15, "noseSneerRight": 0.15, "sal_cigarClench": 1.0}),
+    ]
+    for sname, st in scene_states:
+        active = [(k, w) for k, w in st.items() if k in H["shapes"] and w > 0.0]
+        for _ in range(60):
+            P_st = V_new.copy()
+            for k, w in active:
+                P_st += w * H["shapes"][k]
+            vs, cnt = _flipped_verts(P_st, dot_thresh=0.02)
+            if cnt == 0:
+                break
+            for k, w in active:
+                H["shapes"][k][vs] *= 0.80
+        P_chk = V_new.copy()
+        for k, w in active:
+            P_chk += w * H["shapes"][k]
+        _, rem = _flipped_verts(P_chk, dot_thresh=0.0)
+        print(f"[b683_unfold] {sname:14s}: remaining flipped tris (dot<0) = {rem}")
+
 
 
