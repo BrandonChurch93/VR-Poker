@@ -69,6 +69,17 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 const ticksFor = (a: Vec3, b: Vec3) => Math.max(8, Math.ceil(dist(a, b) * SECONDS_PER_METRE * HZ));
 
 /** One hand at the table of picture T, the other at rest; the hand is given tick by tick. */
+/** What the game is taken to wait for in the next seats made (null: no game, as in most of this file). The hands read it; they never judge a move. */
+let GAME: { actor: "You" | "Sal"; toCallStacks: number } | null = null;
+const withGame = <R>(game: typeof GAME, run: () => R): R => {
+  GAME = game;
+  try {
+    return run();
+  } finally {
+    GAME = null;
+  }
+};
+
 const seat = (side: HandSide, give: (hp: HandPose) => HandInput = toInput) => {
   const other: HandSide = side === "left" ? "right" : "left";
   const still = toInput(restPose(other, config));
@@ -77,11 +88,19 @@ const seat = (side: HandSide, give: (hp: HandPose) => HandInput = toInput) => {
   const source: InputSource = { name: "scripted", at: (tick: number): Inputs => ({ ...base, tick, head: HEAD, hands: side === "left" ? { left: mine, right: still } : { left: still, right: mine }, presses: [] }) };
   const engine = createEngine({ seed: 14, config, systems: [handsSystem(tablePort), movesSystem(tablePort), tableSystem], source });
   setPictureTOnce(engine.world);
+  if (GAME) {
+    // only what the hands read of the game: whose turn it is and what it costs him (no game system runs here)
+    engine.world.game.pending = { actor: GAME.actor, what: "turn" };
+    engine.world.game.view = { turn: GAME.actor, toCallStacks: GAME.toCallStacks } as unknown as typeof engine.world.game.view;
+  }
   let knocks = 0;
   let tick = 0;
   /** The ticks (counted from the first step) on which the hand struck the felt, and on which the reader told a knock move. */
   const struckAt: number[] = [];
   const movesAt: number[] = [];
+  /** The ticks on which world.hands.cardsTapped named this hand, and the ticks on which it named the other. */
+  const tappedAt: number[] = [];
+  const otherTappedAt: number[] = [];
   const strikes: Struck[] = [];
   const held = new Set<string>();
   const step = (hp: HandPose) => {
@@ -113,6 +132,8 @@ const seat = (side: HandSide, give: (hp: HandPose) => HandInput = toInput) => {
       strikes.push({ tick, at: k.at, landedOn: landed?.id ?? null, onPaper: landed !== undefined && padOf(landed) === 0, tipOnCard: tipOn(), liftTick: -1 });
     }
     for (const m of engine.world.hands.moves) if (m.do === "knock") movesAt.push(tick);
+    if (engine.world.hands.cardsTapped === side) tappedAt.push(tick);
+    else if (engine.world.hands.cardsTapped !== null) otherTappedAt.push(tick);
     const h = engine.world.hands[side].holds;
     if (h !== null) held.add(h);
   };
@@ -124,7 +145,7 @@ const seat = (side: HandSide, give: (hp: HandPose) => HandInput = toInput) => {
     }
     return n;
   };
-  return { engine, step, carry, knocks: () => knocks, struckAt, movesAt, strikes, held: () => [...held], holds: () => engine.world.hands[side].holds };
+  return { engine, step, carry, knocks: () => knocks, struckAt, movesAt, tappedAt, otherTappedAt, strikes, held: () => [...held], holds: () => engine.world.hands[side].holds };
 };
 
 const OPEN = { pinch: 0, curl: CURLS.rest };
@@ -341,7 +362,7 @@ const tapAt = (side: HandSide, spot: Vec3, way: TapWay = "lift", hand: TapHand =
     s.carry({ ...hit, ...after }, { ...above, ...after }, () => after, true, 8);
     for (let i = 0; i < AFTER_TICKS; i++) s.step({ ...above, ...after });
   }
-  return { knocks: s.knocks(), struckAt: s.struckAt, movesAt: s.movesAt, strikes: s.strikes, held: s.held() };
+  return { knocks: s.knocks(), struckAt: s.struckAt, movesAt: s.movesAt, tappedAt: s.tappedAt, otherTappedAt: s.otherTappedAt, strikes: s.strikes, held: s.held() };
 };
 
 /**
@@ -772,5 +793,161 @@ describe("the knock that is the player's move", () => {
     // the table leaves room beside the cards for such a touch, and there the strike itself was on bare felt
     expect(beside, "touches and slides with the hand landing beside the card").toBeGreaterThanOrEqual(16);
     expect(onBareFelt, "of those, strikes that landed on bare felt").toBeGreaterThanOrEqual(8);
+  });
+});
+
+// The lead's ruling B399, point 3: an open hand's tap on his own lying cards sends no move. When a check would be
+// legal the hands say so for one tick in world.hands.cardsTapped, so the words in the world can tell him to knock
+// on the felt.
+describe("an open hand's tap on his own lying cards", () => {
+  const CHECK = { actor: "You", toCallStacks: 0 } as const;
+  const sideSpots = (side: HandSide): Vec3[] => GRID_X.flatMap((x) => GRID_Z.map((z): Vec3 => [side === "left" ? -x : x, TABLE.feltY, z]));
+  /** The grid's spots at which an open hand's tap lands on one of his lying cards (found with no game: the table is the same). */
+  const onHisCards = (side: HandSide): Vec3[] => {
+    const lying = lyingCards(seat(side).engine.world);
+    const cards = new Set(lying.map((c) => c.id));
+    // only the spots within 10 cm of a card's middle are tried: no tap farther off can land on one
+    const near = sideSpots(side).filter((spot) => lying.some((c) => Math.hypot(c.p[0] - spot[0], c.p[2] - spot[2]) <= 0.1));
+    return near.filter((spot) => {
+      const st = tapAt(side, spot).strikes[0];
+      return st !== undefined && st.landedOn !== null && cards.has(st.landedOn);
+    });
+  };
+  const SPOTS: Record<HandSide, Vec3[]> = { left: [], right: [] };
+
+  for (const side of ["left", "right"] as const) {
+    it(`while a check would be legal, names the hand for one tick, on the lift, and sends no move: every spot of the ${side} box that lands on a card of his`, () => {
+      SPOTS[side] = onHisCards(side);
+      expect(SPOTS[side].length, `${side}: spots of the grid on his cards`).toBe(25);
+      for (const spot of SPOTS[side]) {
+        const label = `${side} ${spot[0]}, ${spot[2]}`;
+        const r = withGame(CHECK, () => tapAt(side, spot));
+        expect(r.strikes.length, `${label}: one strike`).toBe(1);
+        expect(r.movesAt, `${label}: no knock move`).toEqual([]);
+        expect(r.tappedAt, `${label}: named for one tick, the tick it came up again`).toEqual([r.strikes[0]!.liftTick]);
+        expect(r.otherTappedAt, `${label}: the other hand is never named`).toEqual([]);
+      }
+    });
+  }
+
+  it("raises nothing while no check is legal: a bet to answer, another man's turn, no turn at all", () => {
+    let runs = 0;
+    for (const side of ["left", "right"] as const) {
+      expect(SPOTS[side].length).toBe(25);
+      for (const game of [{ actor: "You", toCallStacks: 1 }, { actor: "Sal", toCallStacks: 0 }, null] as const) {
+        for (const spot of SPOTS[side]) {
+          const r = withGame(game, () => tapAt(side, spot));
+          runs++;
+          expect(r.strikes.length).toBe(1);
+          expect([r.movesAt, r.tappedAt, r.otherTappedAt], `${side} ${spot[0]}, ${spot[2]}, ${JSON.stringify(game)}: no move and nothing raised`).toEqual([[], [], []]);
+        }
+      }
+    }
+    expect(runs).toBe(150);
+  });
+
+  it("a touch (the hand set down on a card for 6 ticks and lifted) is the same movement: named once while a check is legal, never while it is not; a slide past the line is never named", () => {
+    const look = seat("right").engine.world;
+    const cards = lyingCards(look).map((c) => c.id);
+    expect(cards.length).toBe(5);
+    const run = (side: HandSide, card: string, what: "touch" | "slide") => {
+      const s = seat(side);
+      const at = tablePort.shape(s.engine.world, card)!.p;
+      const spot: Vec3 = [at[0], TABLE.feltY, at[2]];
+      const rest = restPose(side, config);
+      const above = tapPose(side, spot, HOVER);
+      const on = tapPose(side, spot, -0.005);
+      for (let i = 0; i < 12; i++) s.step(rest);
+      s.carry({ ...rest }, above, () => OPEN);
+      s.carry(above, on, () => OPEN, false, STRIKE_TICKS);
+      for (let i = 0; i < 6; i++) s.step(on);
+      let last = on;
+      if (what === "slide") {
+        const k = (LINE.radius - 0.06) / Math.hypot(spot[0], spot[2]);
+        const there: HandPose = { ...on, p: [on.p[0] + spot[0] * (k - 1), on.p[1], on.p[2] + spot[2] * (k - 1)] };
+        s.carry(on, there, () => OPEN);
+        for (let i = 0; i < 6; i++) s.step(there);
+        last = there;
+      }
+      s.carry(last, { ...last, p: [last.p[0], last.p[1] + HOVER, last.p[2]] }, () => OPEN, true, 8);
+      for (let i = 0; i < AFTER_TICKS; i++) s.step({ ...last, p: [last.p[0], last.p[1] + HOVER, last.p[2]] });
+      return s;
+    };
+    let touches = 0;
+    for (const side of ["left", "right"] as const) {
+      for (const card of cards) {
+        const legal = withGame(CHECK, () => run(side, card, "touch"));
+        expect(legal.struckAt.length, `${side} ${card}: the touch struck`).toBe(1);
+        expect(legal.movesAt, `${side} ${card}: a touch sends no move`).toEqual([]);
+        expect(legal.tappedAt.length, `${side} ${card}: a touch while a check is legal is named once`).toBe(1);
+        touches++;
+        for (const game of [{ actor: "You", toCallStacks: 2 }, { actor: "Sal", toCallStacks: 0 }, null] as const) {
+          const not = withGame(game, () => run(side, card, "touch"));
+          expect([not.movesAt, not.tappedAt], `${side} ${card}, ${JSON.stringify(game)}: a touch while no check is legal raises nothing`).toEqual([[], []]);
+        }
+        const slid = withGame(CHECK, () => run(side, card, "slide"));
+        expect([slid.movesAt, slid.tappedAt], `${side} ${card}: a slide past the line is no tap`).toEqual([[], []]);
+      }
+    }
+    expect(touches).toBe(10);
+  });
+
+  it("a hand that stays down on his cards, comes up late or closes there is not named; a fist's rap there still sends its one move and is not named", () => {
+    for (const side of ["left", "right"] as const) {
+      expect(SPOTS[side].length).toBe(25);
+      for (const spot of SPOTS[side].filter((_, i) => i % 6 === 0)) {
+        const label = `${side} ${spot[0]}, ${spot[2]}`;
+        for (const way of ["stay", "late lift", "closes at once"] as const) {
+          const r = withGame(CHECK, () => tapAt(side, spot, way));
+          expect([r.movesAt, r.tappedAt], `${label}, ${way}: no move and not named`).toEqual([[], []]);
+        }
+        const fist = withGame(CHECK, () => tapAt(side, spot, "lift", "fist"));
+        expect(fist.movesAt.length, `${label}: a fist's rap sends one move`).toBe(1);
+        expect(fist.tappedAt, `${label}: a fist's rap is not named`).toEqual([]);
+      }
+    }
+  });
+
+  it("a tap that lands on bare felt beside his cards with a fingertip on one sends no move, and is named once while a check is legal and never while it is not", () => {
+    const look = seat("right").engine.world;
+    const cards = lyingCards(look).map((c) => c.id);
+    let beside = 0;
+    for (const side of ["left", "right"] as const) {
+      for (const card of cards) {
+        const by = besideCard(seat(side).engine.world, side, card);
+        if (!by) continue;
+        const run = () => {
+          const s = seat(side);
+          const rest = restPose(side, config);
+          const above = tapPose(side, by.at, HOVER, by.roll);
+          const on = tapPose(side, by.at, -0.005, by.roll);
+          for (let i = 0; i < 12; i++) s.step(rest);
+          s.carry({ ...rest }, above, () => OPEN);
+          s.carry(above, on, () => OPEN, false, STRIKE_TICKS);
+          for (let i = 0; i < 3; i++) s.step(on);
+          s.carry(on, above, () => OPEN, true, 8);
+          for (let i = 0; i < AFTER_TICKS; i++) s.step(above);
+          return s;
+        };
+        const legal = withGame(CHECK, run);
+        const st = legal.strikes[0];
+        if (!st || st.landedOn !== null || st.tipOnCard === null) continue;
+        beside++;
+        const label = `${side}, beside ${card}`;
+        expect(legal.movesAt, `${label}: no knock move`).toEqual([]);
+        expect(legal.tappedAt.length, `${label}: named once`).toBe(1);
+        const not = withGame({ actor: "You", toCallStacks: 1 }, run);
+        expect([not.movesAt, not.tappedAt], `${label}, a bet to answer: nothing`).toEqual([[], []]);
+      }
+    }
+    expect(beside, "taps that struck bare felt with a fingertip on a card of his").toBeGreaterThanOrEqual(4);
+  });
+
+  it("a tap on bare felt with no fingertip on a card sends its move and is not named", () => {
+    for (const side of ["left", "right"] as const) {
+      const r = withGame(CHECK, () => tapAt(side, BARE_FELT[side]));
+      expect(r.movesAt.length, `${side}: one knock move`).toBe(1);
+      expect(r.tappedAt, `${side}: not named`).toEqual([]);
+    }
   });
 });

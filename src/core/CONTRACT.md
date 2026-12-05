@@ -14,7 +14,7 @@ One rule over all of it: **the state changes only at a tick, from the seed and t
 | --- | --- | --- |
 | `world.game` | `src/game` | `view` (the `TableView` of `src/game/events.ts`: night, hand, stage, whose turn, every seat's money, the pot, the player's cards), `pending` (what the game waits for, from whom), `happenings` (this tick's `GameEvent`s), `waitingSince` |
 | `world.things` | `src/scenes/table` | `list` of every loose thing: `id`, `kind`, `p`, `q`, `v`, `w`, `asleep`, `heldBy`, `where` (`table`, `floor`, `hand`, `man`, `air`, `away`), `owner`, `data` |
-| `world.hands` | `src/hands` | `left`, `right` (wrist, pinch, curl, `holds`, `grip`, `gripBlend`), `head`, `reading` (moves inside the commit wait), `moves` (moves that commit this tick), `presses` |
+| `world.hands` | `src/hands` | `left`, `right` (wrist, pinch, curl, `holds`, `grip`, `gripBlend`), `head`, `reading` (moves inside the commit wait), `moves` (moves that commit this tick), `presses`, `cardsTapped` (for one tick: the side of an open hand that tapped his own lying cards while a check would be legal; no move goes with it) |
 | `world.men` | `src/scenes/sal`, `vince`, `donnie` (each writes only `world.men.<its man>`) | `action`, `variant`, `actionSince`, `busyUntil`, `lookAt`, `lineId`, `lineSince`, `temper`, `tells`, `tellSince`, `tellUntil` (section M); at a cut `cut`, `cutOf`, `before`, `befores`, `carried` (section K) |
 | `world.room` | `src/scenes/room` | `lamp`, `fan`, `beads`, `neon`, `radio`, `marks` |
 | `world.talk` | `src/talk` | `started` (lines begun this tick), `speaking`, `said`, `memory` |
@@ -76,6 +76,8 @@ When: a move commits when the hand has let go and **nothing about it has changed
 | `{ do: "stake_keys" }` | The car keys lie past the line, let go, for the commit time |
 | `{ do: "leave" }` | The press `watch.leave` |
 | `{ do: "show_cards_to", men }` | The faces of his held cards are turned to these men for longer than `game.cardsSeenSeconds`; given once each time it starts |
+
+An open hand's tap on his own lying cards sends no move (the lead's ruling B399, point 3). When such a hand comes up again as a knock's does (`tapLiftM` above the felt within `tapLiftSeconds`, nothing taken, no close after the strike, no card of his moved more than `tapSlidM`) and a check would be legal (`world.game.pending` is the player's `turn` and `world.game.view.toCallStacks` is 0, as the game left them the tick before), `world.hands.cardsTapped` is that hand's side (`"left"` or `"right"`) for that one tick; on every other tick it is `null`. The same holds for a tap on bare felt that sent no move because a fingertip lay on a card of his. A fist is never named: its rap on a card is a knock. The hands' step sets the field to `null` at its start and then fills it, so every later system sees it the same tick. It is for the words in the world, which tell him to knock on the felt; the game never reads it.
 
 After a refusal or a `stacks_returned` happening the table system slides the things back; the reader then forgets them. The game never moves for the player: with nothing in `world.hands.moves` it waits, and the nudges come due by themselves.
 

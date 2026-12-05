@@ -239,6 +239,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       m.wasClosed = true;
       if (m.tapAt >= 0 && m.strike) m.strike = { ...m.strike, move: "hand lost", cards: [] };
       m.tapAt = -1;
+      m.cardsTap = null;
       if (st.holds !== null) releaseHold(st, m, tick);
       const layout = port.layout(world);
       const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
@@ -288,7 +289,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       options.onSkip?.(side, tick);
       return true;
     }
-    const was = { holds: st.holds, wrist: st.wrist, pinch: st.pinch, curl: st.curl, real: m.real, lag: m.lag, blocked: m.blocked, height: m.heightBefore, closed: m.wasClosed, knockAt: m.knockAt, tapAt: m.tapAt };
+    const was = { holds: st.holds, wrist: st.wrist, pinch: st.pinch, curl: st.curl, real: m.real, lag: m.lag, blocked: m.blocked, height: m.heightBefore, closed: m.wasClosed, knockAt: m.knockAt, tapAt: m.tapAt, cardsTap: m.cardsTap };
     const hz = Number.isFinite(ctx.clock.tickHz) && ctx.clock.tickHz > 0 ? ctx.clock.tickHz : 60;
     const layout = port.layout(world);
     const nextReal: Pose = { p: [input.wrist.p[0], input.wrist.p[1], input.wrist.p[2]], q: qSafe(input.wrist.q) };
@@ -468,6 +469,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const surfaceY = layout.feltY + (onRail ? (layout.railRise ?? 0) : 0);
       m.strike = { tick, fist, surfaceY: tidy(surfaceY), on, move: waits ? "waits" : "on a thing", liftTick: -1, cards: watched.map((c) => ({ id: c.id, x: c.p[0], z: c.p[2] })) };
       m.tapAt = waits ? tick : -1;
+      // An open hand that lands on one of his own lying cards sends no move (B399, point 3). If it comes up again
+      // as a tap does, world.hands.cardsTapped says so for one tick, so the words can tell him to knock on the felt.
+      m.cardsTap = !fist && on !== null && cards.some((c) => c.id === on) ? { tick, surfaceY: tidy(surfaceY), cards: cards.map((c) => ({ id: c.id, x: c.p[0], z: c.p[2] })) } : null;
     }
     if (m.tapAt >= 0 && m.strike) {
       // The strike waits for the lift. The tracked hand's own height is read, not the clay hand's stopped one: a
@@ -491,12 +495,32 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       });
       if (st.holds !== null) end("took a thing");
       else if (tick > m.tapAt && closed && !was.closed) end("closed after");
-      else if (touches) end("touched a card");
+      else if (touches) {
+        // a tap on bare felt with a fingertip on one of his cards: no move, and the same one-tick word if it lifts as a tap
+        if (!m.strike.fist) m.cardsTap = { tick: m.tapAt, surfaceY: m.strike.surfaceY, cards: m.strike.cards };
+        end("touched a card");
+      }
       else if (slid) end("slid a card");
       else if (tick - m.tapAt > ticksOf(T.tapLiftSeconds, ctx)) end("stayed down");
       else if (tick > m.tapAt && lowest - HAND.tipRadius - m.strike.surfaceY >= T.tapLiftM) {
         moreOf(world).knockMoves.push({ side, struckAt: m.tapAt });
         end("sent", tick);
+      }
+    }
+    if (m.cardsTap) {
+      // The same reading as a knock's lift, with his cards under the hand: nothing taken, no close after the strike,
+      // no card moved, up again in time. It tells; it never sends a move.
+      const t = m.cardsTap;
+      const cards = lyingCards(port, world);
+      const slid = t.cards.some((was) => {
+        const c = cards.find((x) => x.id === was.id);
+        return !c || Math.hypot(c.p[0] - was.x, c.p[2] - was.z) > T.tapSlidM;
+      });
+      if (st.holds !== null || (tick > t.tick && closed && !was.closed) || slid || tick - t.tick > ticksOf(T.tapLiftSeconds, ctx)) m.cardsTap = null;
+      else if (tick > t.tick && lowest - HAND.tipRadius - t.surfaceY >= T.tapLiftM) {
+        const g = world.game;
+        if (g.pending?.actor === "You" && g.pending.what === "turn" && g.view?.turn === "You" && g.view.toCallStacks === 0) world.hands.cardsTapped = side;
+        m.cardsTap = null;
       }
     }
     m.heightBefore = tidy(height);
@@ -516,7 +540,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       was.height === m.heightBefore &&
       was.knockAt === m.knockAt &&
       was.tapAt < 0 &&
-      m.tapAt < 0;
+      m.tapAt < 0 &&
+      !was.cardsTap &&
+      !m.cardsTap;
     m.seen = { pinch: inPinch, curl: [...inCurl] as FiveFingers, holds: input.holds, solids: solidsNow, settled };
     return false;
   };
@@ -577,6 +603,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const more = moreOf(world);
       more.knocks = [];
       more.knockMoves = [];
+      world.hands.cardsTapped = null;
       world.hands.presses = Array.isArray(inputs.presses) ? inputs.presses.filter((name) => !name.startsWith("move:")) : [];
       const fallbackHead: Pose = finiteBounded3(world.hands.head?.p)
         ? { p: world.hands.head.p, q: qSafe(world.hands.head.q) }
