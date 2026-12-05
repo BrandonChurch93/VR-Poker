@@ -180,10 +180,9 @@ describe("the ui system", () => {
       expect(above - spot.halfUpM).toBeGreaterThan(0);
       expect(above + spot.halfUpM).toBeLessThan(on.heightM);
     }
-    // "Set my seat again" is on the left as the card is read, "Leave the table" on the right.
-    const side = (at: number[]) => (at[0] - on.foot[0]) * on.right[0] + (at[1] - on.foot[1]) * on.right[1] + (at[2] - on.foot[2]) * on.right[2];
-    expect(side(setSeat.at)).toBeLessThan(0);
-    expect(side(leave.at)).toBeGreaterThan(0);
+    // "Set my seat again" is separated above "Leave the table" so each single-line label sits clear of the other.
+    const above = (at: number[]) => (at[0] - on.foot[0]) * on.up[0] + (at[1] - on.foot[1]) * on.up[1] + (at[2] - on.foot[2]) * on.up[2];
+    expect(above(setSeat.at)).toBeGreaterThan(above(leave.at));
   });
 
   it("shows each part of a spoken line in its turn, in the script's own words, hung clear of the faces and the cards", () => {
@@ -216,8 +215,8 @@ describe("the ui system", () => {
       const inputs = stillInputs(tick, config);
       const faces = (["Sal", "Vince", "Donnie"] as const).map((man) => faceBox(world, man, config));
       expect(stillGood({ view: seatView(inputs.head.p, inputs.head.q), speaker: faces[0], faces, cards: playerCardsBox(world), ...captionSize(rows) }, caption.place!)).toBe(true);
-      // And it stays where it hangs while its words and the view do not change.
-      expect(caption.place!.sinceTick).toBe(part.startTick);
+      // One line, one plate (D3): it keeps its place and width across all parts of the line so the face picture never hops.
+      expect(caption.place!.sinceTick).toBe(parts[0].startTick);
     }
     // Put end to end, the parts are the line as the script has it.
     expect(shown.join(" ").replace(/\n/g, " ")).toBe(longLine.spoken);

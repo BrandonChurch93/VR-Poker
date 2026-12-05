@@ -734,32 +734,59 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
    * picture, unstretched, as large as the card's box lets it be, its top away from whoever it lies before.
    * The box is the size of a card that fits the spot on the felt (layout.ts), which is smaller than the
    * size the picture is read at (`widthM` by `heightM`): `RANKING_FACE.readAt` says how much smaller.
-   * Pre-built once during buildTable so draw() performs zero GPU allocations.
+   * It fills the entire card outline (no extra margin bands or jutting corners), is lit by the room (zero
+   * self-light), and has a subtle 3D dog-ear bend at the lower-right corner (the words unit, 1b8f9ae1).
+   * Pre-built once during buildTable so draw() performs zero GPU allocations (the table unit).
    */
   const rankingTex = rankingCardTexture(stage.tier, ctx.config);
   ownedTextures.add(rankingTex.texture);
   const rankingBox = kindOf("ranking_card").size;
   const rankingShrink = Math.min(rankingBox[0] / rankingTex.widthM, rankingBox[2] / rankingTex.heightM);
   const rankingFaceMaterial = trackMaterial(
-    glb
-      ? new THREE.MeshStandardMaterial({
-          map: rankingTex.texture,
-          roughness: 0.88,
-          metalness: 0.0,
-          emissive: 0x000000,
-          emissiveIntensity: 0,
-        })
-      : new THREE.MeshBasicMaterial({ map: rankingTex.texture }),
+    new THREE.MeshStandardMaterial({
+      map: rankingTex.texture,
+      color: 0xffffff,
+      emissive: 0x000000,
+      emissiveIntensity: 0,
+      roughness: 0.86,
+      metalness: 0.0,
+      side: THREE.DoubleSide,
+    }),
   );
   const rankingFaceGeometry = trackGeometry(
-    new THREE.PlaneGeometry(rankingTex.widthM * rankingShrink, rankingTex.heightM * rankingShrink),
+    (() => {
+      const pw = rankingTex.widthM * rankingShrink;
+      const ph = rankingTex.heightM * rankingShrink;
+      const geo = new THREE.PlaneGeometry(pw, ph, 8, 10);
+      // Subtle physical dog-ear lift on the lower-right corner (+x, -y in PlaneGeometry before -PI/2 X rotation).
+      const pos = geo.getAttribute("position");
+      const hw = pw / 2;
+      const hh = ph / 2;
+      for (let i = 0; i < pos.count; i++) {
+        const vx = pos.getX(i);
+        const vy = pos.getY(i);
+        const fromRight = hw - vx;
+        const fromBottom = hh + vy;
+        const d = fromRight + fromBottom;
+        if (d < 0.022) {
+          const lift = ((0.022 - d) / 0.022) ** 2 * 0.0045;
+          pos.setZ(i, lift);
+        }
+      }
+      pos.needsUpdate = true;
+      geo.computeVertexNormals();
+      return geo;
+    })(),
   );
   const rankingFace = (): THREE.Mesh => {
     const face = new THREE.Mesh(rankingFaceGeometry, rankingFaceMaterial);
-    if (glb) face.receiveShadow = true;
     face.name = "ranking_card face";
     face.rotation.x = -Math.PI / 2;
-    face.position.y = Math.max(rankingBox[1], 0.001) / 2 + 0.0004;
+    face.position.y = Math.max(rankingBox[1], 0.0008) / 2 + 0.0002;
+    // The join: the words unit set castShadow here; the table's test (tests/table.pbr-and-budget.test.ts) holds
+    // that the face casts none, since the card's box under it casts the shadow. The table's rule is kept.
+    face.castShadow = false;
+    face.receiveShadow = true;
     face.userData.readAt = { widthM: rankingTex.widthM, heightM: rankingTex.heightM, shrink: rankingShrink };
     stage.standIn("table.words.ranking-card", face);
     return face;

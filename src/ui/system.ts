@@ -99,17 +99,42 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     const faces = MEN.map((man) => faceBox(drawn, man, c));
     const cards = playerCardsBox(world);
     // Two men may speak at once: a caption that already hangs keeps its place first, then each new
-    // one is hung clear of the faces, the cards and every caption hung before it.
+    // one is hung clear of the faces, the men's held cards, the player's cards and every caption hung before it.
+    const heldCardBoxes: Box[] = [];
+    for (const thing of world.things.list) {
+      if (thing.kind !== "card" || thing.owner === "You" || thing.where !== "hand") continue;
+      const pad = 0.06;
+      heldCardBoxes.push({
+        min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
+        max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+      });
+    }
     const due: { caption: Caption; input: PlacerInput }[] = [];
     for (const line of world.talk.speaking) {
       if (line.what !== "line" || (line.cutTick !== null && tick >= line.cutTick)) continue;
       const row = LINE.get(line.lineId);
       if (!row) continue;
-      const part = captionParts(line.lineId, line.startTick, line.endTick, c).find((p) => tick >= p.startTick && tick < p.endTick);
+      const allParts = captionParts(line.lineId, line.startTick, line.endTick, c);
+      const part = allParts.find((p) => tick >= p.startTick && tick < p.endTick);
       if (!part) continue;
       const text = part.rows.map(([from, to]) => row.spoken.slice(from, to)).join("\n");
-      const input: PlacerInput = { view: eyes, speaker: faces[MEN.indexOf(line.speaker)], faces, cards, ...captionSize(text.split("\n"), c) };
-      const old = before.find((b) => b.lineId === line.lineId && b.fromTick === part.startTick);
+      // One line, one plate (D3): size the plate to the widest part of the line so width and face-disc position stay fixed across parts.
+      let maxW = 0;
+      let maxH = 0;
+      for (const p of allParts) {
+        const s = captionSize(p.rows.map(([from, to]) => row.spoken.slice(from, to)), c);
+        if (s.widthCaps > maxW) maxW = s.widthCaps;
+        if (s.heightCaps > maxH) maxH = s.heightCaps;
+      }
+      const input: PlacerInput = {
+        view: eyes,
+        speaker: faces[MEN.indexOf(line.speaker)],
+        faces: [...faces, ...heldCardBoxes],
+        cards,
+        widthCaps: maxW,
+        heightCaps: maxH,
+      };
+      const old = before.find((b) => b.lineId === line.lineId);
       due.push({ caption: { lineId: line.lineId, speaker: line.speaker, text, fromTick: part.startTick, toTick: part.endTick, place: old?.place ?? null }, input });
     }
     // A caption stays where it hangs in the room. It is hung again only when it would leave the view
@@ -146,6 +171,7 @@ let words: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = nul
 const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const { buildWords } = await import("./words3d");
   words = buildWords(stage, ctx);
+  await words.ready;
 };
 const draw = (world: Readonly<World>, frame: FrameInfo): void => {
   if (words) words.draw(world, frame);

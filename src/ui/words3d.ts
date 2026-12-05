@@ -6,14 +6,27 @@ import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
 import { standIn } from "../core/parts";
 import type { Ctx, FrameInfo, Stage, Vec3, World } from "../core/world";
-import { capPxFor, captionCard, handNameCard, helpCard, rankingCard, type WordCard } from "./cards";
+import { capPxFor, captionCard, captionSize, handNameCard, helpCard, rankingCard, type WordCard } from "./cards";
 import type { Pixels } from "./lettering/lettering";
 import { handsTuning } from "../hands/tuning";
 import { helpOnWrist } from "./help";
 import { capMetresFor, turnedTo } from "./placer";
 import { captionRows, playerCardsBox } from "./system";
 import { ui } from "./tuning";
-import { buildWatch3D } from "./watch3d";
+import { RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
+import { buildWatch3D, WATCH_LOCAL_POS } from "./watch3d";
+
+const turnByQ = (v: Vec3, q: readonly [number, number, number, number]): Vec3 => {
+  const [qx, qy, qz, qw] = q;
+  const tx = 2 * (qy * v[2] - qz * v[1]);
+  const ty = 2 * (qz * v[0] - qx * v[2]);
+  const tz = 2 * (qx * v[1] - qy * v[0]);
+  return [
+    v[0] + qw * tx + (qy * tz - qz * ty),
+    v[1] + qw * ty + (qz * tx - qx * tz),
+    v[2] + qw * tz + (qx * ty - qy * tx),
+  ];
+};
 
 const KEEP = 24;
 
@@ -48,67 +61,153 @@ export const rankingCardTexture = (tier: Stage["tier"], c: ShowcaseConfig = conf
 export const buildWords = (stage: Stage, ctx: Ctx) => {
   const c = ctx.config;
   const capPx = capPxFor(stage.tier, c);
+  const roughBatch = stage.tier === "rough";
   const group = new THREE.Group();
   group.name = "ui.words";
   stage.root.add(group);
 
-  // One flat square, its picture's top row at the top.
+  // One flat square, its picture's top row at the top (used by film/preview sheets).
   const square = new THREE.PlaneGeometry(1, 1);
   const uv = square.getAttribute("uv");
   for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
   uv.needsUpdate = true;
 
-  const kept = new Map<string, { texture: THREE.DataTexture; card: WordCard }>();
+  const kept = new Map<string, { texture: THREE.DataTexture | null; card: WordCard }>();
   const cardOf = (key: string, make: () => WordCard) => {
     let have = kept.get(key);
     if (!have) {
       const card = make();
-      have = { texture: textureOf(card), card };
+      have = { texture: roughBatch ? null : textureOf(card), card };
       kept.set(key, have);
       if (kept.size > KEEP) {
         const oldest = kept.keys().next().value as string;
-        kept.get(oldest)?.texture.dispose();
+        kept.get(oldest)?.texture?.dispose();
         kept.delete(oldest);
       }
     }
     return have;
   };
 
-  const sheet = (name: string, overAll: boolean) => {
-    const material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.DoubleSide });
+  const sheet = (name: string, overAll: boolean, roomLit = false): THREE.Object3D => {
+    if (roughBatch) {
+      // Logical pose proxy on rough tier (0 draw calls; pixels are drawn by the two batched meshes).
+      const proxy = new THREE.Object3D();
+      proxy.name = name;
+      proxy.visible = false;
+      group.add(proxy);
+      return proxy;
+    }
+    const material = roomLit
+      ? new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          emissive: 0x000000,
+          emissiveIntensity: 0,
+          roughness: 0.88,
+          metalness: 0.0,
+          transparent: true,
+          depthWrite: true,
+          depthTest: !overAll,
+          side: THREE.DoubleSide,
+        })
+      : new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.DoubleSide });
     const mesh = new THREE.Mesh(square, material);
     mesh.name = name;
     mesh.visible = false;
     mesh.frustumCulled = false;
+    if (roomLit) {
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+    }
     mesh.renderOrder = overAll ? 1000 : 900;
     group.add(mesh);
     return mesh;
   };
-  const show = (mesh: THREE.Mesh, texture: THREE.Texture) => {
-    const m = mesh.material as THREE.MeshBasicMaterial;
-    if (m.map !== texture) {
-      m.map = texture;
-      m.needsUpdate = true;
+  const show = (obj: THREE.Object3D, texture: THREE.Texture | null, card: WordCard) => {
+    if (!roughBatch) {
+      const m = (obj as THREE.Mesh).material as THREE.MeshBasicMaterial | THREE.MeshStandardMaterial;
+      if (m.map !== texture) {
+        m.map = texture;
+        m.needsUpdate = true;
+      }
+    } else {
+      obj.userData.sheetSize = { width: card.pixels.width, height: card.pixels.height };
     }
-    mesh.visible = true;
+    obj.visible = true;
   };
 
   // A caption is never hidden by a glass or a sleeve; the cards on the wrist and under the fan are things of the room.
   const captionSheets = Object.keys(c.elevenlabs.voices).map((man) => sheet(`ui.caption.${man}`, true));
-  const helpSheet = sheet("ui.help", false);
+  const helpSheet = sheet("ui.help", false, true);
+  // Thin cream cardstock backing behind the folded-out help card, 100% lit by the room (no self-light).
+  const helpBack = roughBatch
+    ? null
+    : new THREE.Mesh(
+        new THREE.BoxGeometry(1, 1, 0.0012),
+        new THREE.MeshStandardMaterial({ color: 0xdfd3b8, emissive: 0x000000, roughness: 0.9, metalness: 0.0 }),
+      );
+  if (helpBack) {
+    helpBack.name = "ui.help.back";
+    helpBack.visible = false;
+    helpBack.frustumCulled = false;
+    helpBack.castShadow = true;
+    helpBack.receiveShadow = true;
+    group.add(helpBack);
+  }
   const handSheet = sheet("ui.handName", false);
   for (const s of captionSheets) stage.standIn("table.words.captions", s);
   stage.standIn("table.words.watch-help", helpSheet);
   stage.standIn("table.words.watch-help", handSheet);
 
+  const roughUnlit = roughBatch ? new RoughUnlitWordsBatch() : null;
+  const roughLit = roughBatch ? new RoughLitWordsBatch() : null;
+  if (roughUnlit && roughLit) {
+    group.add(roughUnlit.mesh, roughLit.mesh);
+  }
+
   /** The speakers' round face pictures, once the heads are built; until then a caption wears a flagged disc. */
   const faces = new Map<string, Pixels>();
-  // The round picture on a caption is a stand-in (a round of the stand-in colour with the speaker's first
-  // letter) until a man's face picture is handed in by setFace: flagged from the build on, not only on the
-  // first tick one is drawn, so the list of stand-ins of a page names it whenever captions can be drawn.
+  const evictSpeaker = (man: string) => {
+    for (const [k, v] of kept.entries()) {
+      if (k.startsWith(`caption|${man}|`)) {
+        v.texture?.dispose();
+        kept.delete(k);
+      }
+    }
+  };
+  const setFace = (man: string, picture: Pixels) => {
+    faces.set(man, picture);
+    evictSpeaker(man);
+  };
+  // Load built-head portrait renders when running in a browser (Sal's head is built on main; Vince and Donnie stay stand-ins until joined).
+  const portraitLoads: Promise<void>[] = [];
+  if (typeof window !== "undefined" && typeof Image !== "undefined" && typeof document !== "undefined") {
+    const loadPortrait = (man: string, url: string) =>
+      new Promise<void>((resolve) => {
+        const done = () => resolve();
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const cvs = document.createElement("canvas");
+          cvs.width = img.naturalWidth || img.width;
+          cvs.height = img.naturalHeight || img.height;
+          const g = cvs.getContext("2d");
+          if (g && cvs.width > 0 && cvs.height > 0) {
+            g.drawImage(img, 0, 0);
+            const im = g.getImageData(0, 0, cvs.width, cvs.height);
+            setFace(man, { width: cvs.width, height: cvs.height, data: im.data });
+          }
+          done();
+        };
+        img.onerror = done;
+        img.src = url;
+      });
+    portraitLoads.push(loadPortrait("Sal", "/assets/ui/portrait-sal.png"));
+  }
+  const ready = Promise.all(portraitLoads).then(() => undefined);
+  // Vince and Donnie remain stand-ins in the register until their built heads are joined.
   if (c.captions.facePicture) standIn("table.words.caption-face-pictures");
 
-  const watch3d = buildWatch3D(stage, ctx);
+  const watch3d = roughBatch ? null : buildWatch3D(stage, ctx);
 
   const wristTurn = new THREE.Quaternion();
   // On the wrist the card's words run along the forearm toward the fingers and its face looks out of the back of the wrist.
@@ -118,13 +217,18 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   const mid = new THREE.Vector3();
   const sight = new THREE.Vector3();
   const down = new THREE.Vector3();
+  const watchPos = new THREE.Vector3();
+  const watchQuat = new THREE.Quaternion();
+  const watchScale = new THREE.Vector3(1, 1, 1);
+  const watchMatrix = new THREE.Matrix4();
 
   const draw = (world: Readonly<World>, frame: FrameInfo): void => {
     const u = world.ui;
     const eye = world.hands.head.p;
 
     // The 1980s wristwatch on the back of the left wrist (visible when the wrist is raised or help is open).
-    watch3d.draw(world, frame);
+    if (watch3d) watch3d.draw(world, frame);
+    if (roughUnlit) roughUnlit.begin();
 
     // Captions, where the ui system hung them. Switched off by the address in a capture (captions.captureSwitch).
     captionSheets.forEach((s) => (s.visible = false));
@@ -134,11 +238,21 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         if (!s || !caption.place) return;
         const face = faces.get(caption.speaker) ?? null;
         if (!face) standIn("table.words.caption-face-pictures");
-        const { texture } = cardOf(`caption|${caption.speaker}|${caption.text}`, () => captionCard({ rows: captionRows(caption), face, speaker: caption.speaker, capPx }, c));
-        show(s, texture);
+        const rows = captionRows(caption);
+        const minWidthCaps = caption.place.heightM > 0 ? (caption.place.widthM / caption.place.heightM) * captionSize(rows, c).heightCaps : 0;
+        const faceTag = face ? "f" : "s";
+        const capKey = `caption|${caption.speaker}|${faceTag}|${caption.text}|${Math.round(minWidthCaps * 10)}`;
+        const { texture, card } = cardOf(capKey, () =>
+          captionCard({ rows, face, speaker: caption.speaker, capPx, minWidthCaps }, c),
+        );
+        show(s, texture, card);
         s.position.fromArray(caption.place.p);
         s.quaternion.fromArray(caption.place.q);
         s.scale.set(caption.place.widthM, caption.place.heightM, 1);
+        if (roughUnlit) {
+          s.updateMatrix();
+          roughUnlit.addQuad(i, capKey, card.pixels, s.matrix);
+        }
       });
     }
 
@@ -147,36 +261,77 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     const since = Math.min(1, Math.max(0, (frame.tick - u.helpSince) / foldTicks));
     const open = u.helpOpen ? since : 1 - since;
     helpSheet.visible = false;
+    if (helpBack) helpBack.visible = false;
+    let roughHelpKey: string | null = null;
+    let roughHelpPixels: WordCard["pixels"] | null = null;
     if (open > 0 && (u.helpOpen || u.helpSince > 0)) {
       const holdTicks = Math.max(1, Math.round(handsTuning.watchHoldSeconds * ctx.clock.tickHz));
       // The fill of a held item is drawn in a few steps, so a hold makes a handful of pictures and no more.
       const share = u.hold ? Math.min(1, Math.round(((frame.tick - u.hold.fromTick) / holdTicks) * 8) / 8) : 0;
-      const { texture } = cardOf(`help|${u.hold ? u.hold.item : ""}|${share}`, () => helpCard({ capPx, hold: u.hold ? { item: u.hold.item, share } : null }));
+      const helpKey = `help|${u.hold ? u.hold.item : ""}|${share}`;
+      const { texture, card } = cardOf(helpKey, () => helpCard({ capPx, hold: u.hold ? { item: u.hold.item, share } : null }));
       const on = helpOnWrist(c);
       const wrist = world.hands.left.wrist;
       wristTurn.fromArray(wrist.q);
-      show(helpSheet, texture);
+      show(helpSheet, texture, card);
       helpSheet.quaternion.copy(wristTurn).multiply(onWrist);
-      // It unfolds from its lower edge, which stays at the watch.
+      // It unfolds from its lower edge, which stays at the watch's brass folding hinge.
       offset.set(on.foot[0], on.foot[1], on.foot[2]).applyQuaternion(wristTurn);
       helpSheet.position.fromArray(wrist.p).add(offset);
       offset.set(0, (on.heightM * open) / 2, 0).applyQuaternion(helpSheet.quaternion);
       helpSheet.position.add(offset);
       helpSheet.scale.set(on.widthM, on.heightM * open, 1);
+
+      if (helpBack) {
+        helpBack.visible = true;
+        helpBack.quaternion.copy(helpSheet.quaternion);
+        offset.set(0, 0, -0.0009).applyQuaternion(helpSheet.quaternion);
+        helpBack.position.copy(helpSheet.position).add(offset);
+        helpBack.scale.set(on.widthM, on.heightM * open, 1);
+      } else {
+        helpSheet.updateMatrix();
+        roughHelpKey = helpKey;
+        roughHelpPixels = card.pixels;
+      }
     }
 
-    // The name of the hand: directly under the fan as the eyes see it, fixed to it, turned to the eyes,
+    if (roughLit) {
+      const watchVisible = u.watchUp || u.helpOpen;
+      if (watchVisible) {
+        const wrist = world.hands.left.wrist;
+        wristTurn.fromArray(wrist.q);
+        watchQuat.copy(wristTurn).multiply(onWrist);
+        offset.copy(WATCH_LOCAL_POS).applyQuaternion(wristTurn);
+        watchPos.fromArray(wrist.p).add(offset);
+        watchMatrix.compose(watchPos, watchQuat, watchScale);
+      }
+      const dialSecond = Math.floor(Math.max(0, frame.tick) / Math.max(1, ctx.clock.tickHz));
+      roughLit.update({
+        watchVisible,
+        watchMatrixWorld: watchMatrix,
+        dialSecond,
+        helpVisible: helpSheet.visible,
+        helpMatrixWorld: helpSheet.matrix,
+        helpKey: roughHelpKey,
+        helpPixels: roughHelpPixels,
+      });
+    }
+
+    // The name of the hand: directly under the fan as the eyes see it, fixed to it, turned square and level to the eyes,
     // and a little nearer than the cards so the fan never hides it.
     handSheet.visible = false;
     const fan = u.handName ? playerCardsBox(world) : null;
     if (u.handName && fan) {
-      const { texture, card } = cardOf(`hand|${u.handName}`, () => handNameCard(u.handName as string, capPx));
+      const handKey = `hand|${u.handName}`;
+      const { texture, card } = cardOf(handKey, () => handNameCard(u.handName as string, capPx));
       mid.set((fan.min[0] + fan.max[0]) / 2, (fan.min[1] + fan.max[1]) / 2, (fan.min[2] + fan.max[2]) / 2);
       sight.set(mid.x - eye[0], mid.y - eye[1], mid.z - eye[2]);
       const away = Math.max(sight.length(), 1e-6);
       sight.divideScalar(away);
-      // Down as the eyes see it: the room's down, with the part along the line of sight taken out.
-      down.set(0, -1, 0).addScaledVector(sight, sight.y);
+      // Down as the eyes see it: the camera's own down, with the part along the line of sight taken out.
+      const camUp = turnByQ([0, 1, 0], world.hands.head.q);
+      down.set(-camUp[0], -camUp[1], -camUp[2]);
+      down.addScaledVector(sight, -down.dot(sight));
       if (down.lengthSq() < 1e-8) down.set(0, 0, 1);
       down.normalize();
       // How far the fan's box reaches down the view and toward the eyes, from its middle.
@@ -198,17 +353,23 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       heightM = card.heightCaps * capM;
       mid.set(eye[0], eye[1], eye[2]).addScaledVector(sight, near).addScaledVector(down, drop);
       const at: Vec3 = [mid.x, mid.y, mid.z];
-      show(handSheet, texture);
+      show(handSheet, texture, card);
       handSheet.position.copy(mid);
-      handSheet.quaternion.fromArray(turnedTo(eye, at));
+      handSheet.quaternion.fromArray(turnedTo(eye, at, camUp));
       handSheet.scale.set(card.widthCaps * capM, heightM, 1);
+      if (roughUnlit) {
+        handSheet.updateMatrix();
+        roughUnlit.addQuad(3, handKey, card.pixels, handSheet.matrix);
+      }
     }
+    if (roughUnlit) roughUnlit.end();
   };
 
   return {
     draw,
     group,
+    ready,
     /** Gives a man's round face picture, drawn from his built head. */
-    setFace: (man: string, picture: Pixels) => void faces.set(man, picture),
+    setFace,
   };
 };
