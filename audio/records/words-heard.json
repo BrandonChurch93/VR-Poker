@@ -18174,6 +18174,66 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:38 AM MT",
    "file": "out/work/sound/rest-cuts/A5.21.take1/A5.21.wav"
+  },
+  "460f567e998198767e364003f539f3a7f0cd2cc499fecb64f5f24fe6b356f00a:small.en": {
+   "text": "Trips, trips.",
+   "words": [
+    {
+     "w": "Trips,",
+     "start": 0,
+     "end": 0.9,
+     "p": 0.806
+    },
+    {
+     "w": "trips.",
+     "start": 1.52,
+     "end": 1.64,
+     "p": 0.668
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:39 AM MT",
+   "file": "audio/voice/source/A9.22.take1.wav"
+  },
+  "e439ee2aa73d77be44093e66ec7f5032f8f9ada409ecbdf55911d2613888a3a4:small.en": {
+   "text": "Trips. Trips.",
+   "words": [
+    {
+     "w": "Trips.",
+     "start": 0,
+     "end": 0.68,
+     "p": 0.845
+    },
+    {
+     "w": "Trips.",
+     "start": 1.4,
+     "end": 1.7,
+     "p": 0.974
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:39 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.22.take1/A9.22.wav"
+  },
+  "e439ee2aa73d77be44093e66ec7f5032f8f9ada409ecbdf55911d2613888a3a4:medium.en": {
+   "text": "Trips, trips.",
+   "words": [
+    {
+     "w": "Trips,",
+     "start": 0,
+     "end": 0.78,
+     "p": 0.843
+    },
+    {
+     "w": "trips.",
+     "start": 1.34,
+     "end": 1.6,
+     "p": 0.74
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:39 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.22.take1/A9.22.wav"
   }
  },
  "rows": {
