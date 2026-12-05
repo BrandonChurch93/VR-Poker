@@ -34860,6 +34860,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:47 AM MT",
    "file": "out/work/sound/rest-cuts/B2.04.take1/B2.04.wav"
+  },
+  "6b8baae91ec794e5cd2f577b6373816a021a421ee8402659f38a39c0fa3314e5:small.en": {
+   "text": "Going somewhere?",
+   "words": [
+    {
+     "w": "Going",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.718
+    },
+    {
+     "w": "somewhere?",
+     "start": 0.5,
+     "end": 0.96,
+     "p": 0.974
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:48 AM MT",
+   "file": "audio/voice/source/C12.01.take1.wav"
+  },
+  "c618de15ff0e571f46a24f27e24405b6211ccf9c64f5789b7ae9b5a9b3669011:small.en": {
+   "text": "Going somewhere?",
+   "words": [
+    {
+     "w": "Going",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.606
+    },
+    {
+     "w": "somewhere?",
+     "start": 0.38,
+     "end": 0.72,
+     "p": 0.973
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:48 AM MT",
+   "file": "out/work/sound/rest-cuts/C12.01.take1/C12.01.wav"
   }
  },
  "rows": {
@@ -47339,6 +47379,46 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:47 AM MT"
+  },
+  "C12.01": {
+   "id": "C12.01",
+   "piece": "rest9",
+   "take": "C12.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Going somewhere?",
+   "cut": {
+    "file": "audio/voice/source/C12.01.take1.wav",
+    "start": 0.11,
+    "end": 1.34
+   },
+   "sha256": "c618de15ff0e571f",
+   "first": {
+    "model": "small.en",
+    "heard": "Going somewhere?",
+    "pass": true,
+    "want": [
+     "going",
+     "somewhere"
+    ],
+    "got": [
+     "going",
+     "somewhere"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:48 AM MT"
   }
  }
 }

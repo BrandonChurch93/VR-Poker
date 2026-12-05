@@ -11133,6 +11133,44 @@
     ]
    }
   },
+  "C12.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C12.01",
+     "seconds": 1.23,
+     "loop": null,
+     "lufs": -17.5,
+     "peakDb": -3.5,
+     "index": 0,
+     "id": "C12.01",
+     "take": 1,
+     "source": "audio/voice/cuts/C12.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.11
+    },
+    "firstWordAfterSound": 0.1,
+    "words": [
+     {
+      "w": "Going",
+      "start": 0.13,
+      "end": 0.37
+     },
+     {
+      "w": "somewhere?",
+      "start": 0.53,
+      "end": 1.01
+     }
+    ]
+   }
+  },
   "C14.01": {
    "kind": "line",
    "pieces": [
@@ -53660,6 +53698,79 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Still\" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "C12.01",
+    "piece": "C12.01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C12.01.wav",
+    "gainDb": 0,
+    "seconds": 1.23,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.11
+     },
+     "firstWordAfterSound": 0.1,
+     "words": [
+      {
+       "w": "Going",
+       "start": 0.13,
+       "end": 0.37
+      },
+      {
+       "w": "somewhere?",
+       "start": 0.53,
+       "end": 1.01
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C12.01.ogg",
+      "bytes": 10897,
+      "sha256": "dd8008c78219a6c1",
+      "seconds": 1.23,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 59040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.230 s on disk against 1.230 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.5,
+      "timing": "public/audio/opus/voice/C12.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C12.01.mp3",
+      "bytes": 10388,
+      "sha256": "a3af985d467cab5f",
+      "seconds": 1.23,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 59040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.230 s on disk against 1.230 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.8 dB against -3.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.7,
+      "timing": "public/audio/mp3/voice/C12.01.json"
+     }
+    }
    },
    {
     "id": "C14.01",
