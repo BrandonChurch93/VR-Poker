@@ -602,6 +602,36 @@ def under_jaw(P, polys, part, skin_i, uj):
     return P, rec
 
 
+def neck_ring(P, polys, part, skin_i, ring):
+    """the neck's open edge, cut level. The template's lowest row is a saw (its points stand at heights 13 mm apart)
+    and in front it is tucked in under the row above, so the row shows from the front as small dark points. Each
+    point of the edge keeps its place round the neck's axis and goes to one height and one distance from the axis;
+    the rows between the edge and `fromMm` are then spread evenly between the two."""
+    E, cnt = edges_of(polys)
+    sk = (part[E[:, 0]] == "skin") & (part[E[:, 1]] == "skin")
+    edge = np.unique(E[sk & (cnt == 1)].ravel())
+    edge = edge[P[edge, 2] < ring["edgeBelowMm"]]
+    ax = np.array(ring["axis"], float)
+    before = dict(points=int(len(edge)), lowestMm=round(float(P[edge, 2].min()), 1), highestMm=round(float(P[edge, 2].max()), 1),
+                  nearestToAxisMm=round(float(np.linalg.norm(P[edge, :2] - ax, axis=1).min()), 1), furthestFromAxisMm=round(float(np.linalg.norm(P[edge, :2] - ax, axis=1).max()), 1))
+    v = P[edge, :2] - ax
+    P = P.copy()
+    P[edge, :2] = ax + v / np.maximum(np.linalg.norm(v, axis=1), 1e-6)[:, None] * ring["radiusMm"]
+    P[edge, 2] = ring["levelMm"]
+    E = E[sk]
+    free = np.zeros(len(P), bool); free[skin_i] = P[skin_i, 2] < ring["fromMm"]; free[edge] = False
+    fill = np.where(free)[0]
+    deg = np.maximum(np.bincount(E.ravel(), minlength=len(P)).astype(float), 1.0)
+    for _ in range(ring["relaxRounds"]):
+        L_ = np.zeros_like(P)
+        np.add.at(L_, E[:, 0], P[E[:, 1]]); np.add.at(L_, E[:, 1], P[E[:, 0]])
+        P[fill] += 0.5 * (L_[fill] / deg[fill, None] - P[fill])
+        P[fill, 2] = np.maximum(P[fill, 2], ring["levelMm"] + 1.0)
+    NECK_RING.update(edge=edge)
+    return P, dict(before=before, levelMm=ring["levelMm"], radiusMm=ring["radiusMm"], axisMm=ring["axis"], rowsSpread=int(len(fill)))
+
+
+NECK_RING = {}                 # the points of the neck's open edge, which no shape moves
 UNDER_JAW_SPREAD = {}          # the points under_jaw() spread over its outline, for spreading their moves in the shapes the same way
 
 
@@ -663,6 +693,8 @@ def build_core(T):
     P[skin_i, :2] = ax + v * (1 + t * (kk - 1))[:, None]
     if D.get("underJaw"):
         P, fitted["underJaw"] = under_jaw(P, polys, part_k, skin_i, D["underJaw"])
+    if D.get("underJaw", {}).get("ring"):
+        P, fitted["neckRing"] = neck_ring(P, polys, part_k, skin_i, D["underJaw"]["ring"])
     P = clay_smooth(P, polys, part_k, eyeC)
     P = off_eyes(P, skin_i)
     # how well the two views were met (MEASURED on the built skin)
@@ -1079,6 +1111,25 @@ def build_core(T):
             spread[n] = round(float(np.linalg.norm(d - d0, axis=1).max()), 2)
             shapes[n] = d.astype(d0.dtype)
         fitted["underJawMovesSpread"] = dict(rounds=sr, points=int(len(fill)), shapes=len(spread), mostChangedMm=max(spread.items(), key=lambda e: e[1]) if spread else None)
+    # the neck's open edge stands still: every shape's move dies away over the rows above it, so the edge is one level
+    # ring in every face and the body's collar meets the same ring whatever the jaw does
+    rg = D.get("underJaw", {}).get("ring")
+    if rg:
+        still = smooth01((P[:, 2] - rg["stillAtMm"]) / (rg["movesFullFromMm"] - rg["stillAtMm"]))
+        still[part_k != "skin"] = 1.0
+        still[NECK_RING["edge"]] = 0.0
+        low = np.where(still < 1.0)[0]
+        took = {}
+        for n in names:
+            d0 = shapes[n]
+            m = float(np.linalg.norm(d0[low], axis=1).max()) if len(low) else 0.0
+            if m < 0.02:
+                continue
+            d = d0.copy(); d[low] = d0[low] * still[low, None]
+            took[n] = round(float(np.linalg.norm(d - d0, axis=1).max()), 2)
+            shapes[n] = d
+        fitted["neckRing"]["movesStilled"] = dict(points=int(len(low)), shapes=len(took), mostTakenMm=max(took.items(), key=lambda e: e[1]) if took else None,
+                                                   edgeMostMoveMm=round(max(float(np.linalg.norm(shapes[n][NECK_RING["edge"]], axis=1).max()) for n in names), 3))
     fitted["lipsCarriedOffTeeth"] = lips.report
     # the body's neck (not this file's) stands up inside the head as a column whose front is nb["neckFrontAtYMm"]
     # behind the eye line's origin at the height of the mouth; anything of the mouth behind that would show the
