@@ -59083,6 +59083,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:46 PM MT",
    "file": "out/work/sound/rest-cuts/A8.12.take1/A8.12.wav"
+  },
+  "96c254e8fb8730ce336f410fa6b23bc6c158043981c0c51feb0b70a8b7562dea:small.en": {
+   "text": "Hahaha, don't you dare!",
+   "words": [
+    {
+     "w": "Hahaha,",
+     "start": 0,
+     "end": 0.92,
+     "p": 0.558
+    },
+    {
+     "w": "don't",
+     "start": 1.34,
+     "end": 1.88,
+     "p": 0.906
+    },
+    {
+     "w": "you",
+     "start": 1.88,
+     "end": 2.1,
+     "p": 0.993
+    },
+    {
+     "w": "dare!",
+     "start": 2.1,
+     "end": 2.5,
+     "p": 0.974
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:47 PM MT",
+   "file": "audio/voice/source/E5.04.take1.wav"
+  },
+  "3dbefae5431a87b010bcfd7ff0abdba4da24844e3092d5a84809868d2ea93d79:small.en": {
+   "text": "Hahaha, don't you dare!",
+   "words": [
+    {
+     "w": "Hahaha,",
+     "start": 0,
+     "end": 0.96,
+     "p": 0.557
+    },
+    {
+     "w": "don't",
+     "start": 1.34,
+     "end": 1.88,
+     "p": 0.911
+    },
+    {
+     "w": "you",
+     "start": 1.88,
+     "end": 2.1,
+     "p": 0.993
+    },
+    {
+     "w": "dare!",
+     "start": 2.1,
+     "end": 2.5,
+     "p": 0.972
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:47 PM MT",
+   "file": "out/work/sound/rest-cuts/E5.04.take1/E5.04.wav"
   }
  },
  "rows": {
@@ -82964,6 +83028,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:46 PM MT"
+  },
+  "E5.04": {
+   "id": "E5.04",
+   "piece": "rest9",
+   "take": "E5.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Don't you dare.",
+   "cut": {
+    "file": "audio/voice/source/E5.04.take1.wav",
+    "start": 0,
+    "end": 3.04
+   },
+   "sha256": "3dbefae5431a87b0",
+   "first": {
+    "model": "small.en",
+    "heard": "Hahaha, don't you dare!",
+    "pass": true,
+    "want": [
+     "dont",
+     "you",
+     "dare"
+    ],
+    "got": [
+     "dont",
+     "you",
+     "dare"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hahaha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:47 PM MT"
   }
  }
 }
