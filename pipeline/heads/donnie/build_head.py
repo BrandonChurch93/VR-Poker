@@ -514,7 +514,7 @@ def build_core(T):
     fn /= np.maximum(np.linalg.norm(fn, axis=1), 1e-9)[:, None]
     faces_front = smooth01((-fn[skin_i, 1] - 0.05) / 0.3)
     fold_rec = {}
-    for fo in D["shapeForms"].get("folds", []):
+    def lay_fold(fo):
         for side, sgn in (("Left", 1.0), ("Right", -1.0)):
             nm = fo["shape"] + side
             Q = (P[skin_i] + shapes[nm][skin_i])[:, [0, 2]]
@@ -527,7 +527,9 @@ def build_core(T):
                 d_ = np.linalg.norm(Q - near, axis=1)
                 take = d_ < best
                 best[take] = d_[take]; along[take] = run + t_[take] * L_
-                sd[take] = d_[take] * np.sign((Q[take, 0] - near[take, 0]) * sgn)
+                # the swell lies to one side of the line: outward from the middle of the face, or above the line
+                # (`swellSide` "up": a crease that runs across, like the one under the lower lid's bag)
+                sd[take] = d_[take] * (np.sign(Q[take, 1] - near[take, 1]) if fo.get("swellSide") == "up" else np.sign((Q[take, 0] - near[take, 0]) * sgn))
                 run += L_
             ends = smooth01(along / fo["fadeEndsMm"]) * smooth01((run - along) / fo["fadeEndsMm"])
             groove = fo["deepMm"] * np.exp(-0.5 * (best / fo["widthMm"]) ** 2)
@@ -535,8 +537,11 @@ def build_core(T):
             push = faces_front * ends * (groove - cheek)
             shapes[nm][skin_i, 1] += push
             form_rec.setdefault(nm, []).append(fo["what"])
-            fold_rec[nm] = dict(skinPointsWithinOneWidthOfTheLine=int(((best < fo["widthMm"]) & (faces_front * ends > 0.5)).sum()),
-                                deepestAtAPointMm=round(float(push.max()), 2), cheekFurthestForwardAtAPointMm=round(float(-push.min()), 2))
+            fold_rec.setdefault(nm, []).append(dict(what=fo["what"], skinPointsWithinOneWidthOfTheLine=int(((best < fo["widthMm"]) & (faces_front * ends > 0.5)).sum()),
+                                deepestAtAPointMm=round(float(push.max()), 2), cheekFurthestForwardAtAPointMm=round(float(-push.min()), 2)))
+    for fo in D["shapeForms"].get("folds", []):
+        if not fo.get("afterLids"):
+            lay_fold(fo)
     for nm in form_rec:
         mv = skin_i[np.linalg.norm(shapes[nm][skin_i], axis=1) > 0]
         Q = off_eyes(P + shapes[nm], mv, rest=P)
@@ -635,6 +640,15 @@ def build_core(T):
             dd[both] = Q[both] - P[both]
             lid_rec[base + side] = got
     fitted["lidsSeam"] = lid_rec
+    # a fold that lies where the lids leave the skin (the pouch under a laughing eye) is drawn after the lids have moved
+    for fo in D["shapeForms"].get("folds", []):
+        if fo.get("afterLids"):
+            lay_fold(fo)
+            for side in ("Left", "Right"):
+                nm = fo["shape"] + side
+                mv = skin_i[np.linalg.norm(shapes[nm][skin_i], axis=1) > 0]
+                Q = off_eyes(P + shapes[nm], mv, rest=P)
+                shapes[nm][mv] = Q[mv] - P[mv]
     # at rest his upper lids lie on the iris (F3): a share of the blink is the rest; a blink at 1 still shuts
     a = ld["restBlink"]
     if a:

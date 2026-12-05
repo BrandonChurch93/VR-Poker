@@ -109,13 +109,11 @@
   "formsLaidOnShapes": {
    "cheekSquintLeft": [
     "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
-    "the bag of the lower lid: a roll of skin under the lid's edge stands forward (F3 laugh)",
-    "the crease under that roll, between it and the cheek"
+    "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)"
    ],
    "cheekSquintRight": [
     "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
-    "the bag of the lower lid: a roll of skin under the lid's edge stands forward (F3 laugh)",
-    "the crease under that roll, between it and the cheek"
+    "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)"
    ],
    "browDownLeft": [
     "the scowl's brow: its inner end goes down and a little in (the template takes the outer end down and in instead; F3 scowl)",
@@ -137,26 +135,66 @@
    ]
   },
   "foldsLaidOnShapes": {
-   "mouthSmileLeft": {
-    "skinPointsWithinOneWidthOfTheLine": 59,
-    "deepestAtAPointMm": 0.7,
-    "cheekFurthestForwardAtAPointMm": 6.49
-   },
-   "mouthSmileRight": {
-    "skinPointsWithinOneWidthOfTheLine": 57,
-    "deepestAtAPointMm": 0.7,
-    "cheekFurthestForwardAtAPointMm": 6.49
-   },
-   "browDownLeft": {
-    "skinPointsWithinOneWidthOfTheLine": 5,
-    "deepestAtAPointMm": 2.67,
-    "cheekFurthestForwardAtAPointMm": -0.0
-   },
-   "browDownRight": {
-    "skinPointsWithinOneWidthOfTheLine": 5,
-    "deepestAtAPointMm": 2.67,
-    "cheekFurthestForwardAtAPointMm": -0.0
-   }
+   "mouthSmileLeft": [
+    {
+     "what": "the laugh's one fold: from the wing of the nose out and down past the corner of the mouth, the cheek standing over it (F3 laugh)",
+     "skinPointsWithinOneWidthOfTheLine": 59,
+     "deepestAtAPointMm": 0.7,
+     "cheekFurthestForwardAtAPointMm": 6.49
+    }
+   ],
+   "mouthSmileRight": [
+    {
+     "what": "the laugh's one fold: from the wing of the nose out and down past the corner of the mouth, the cheek standing over it (F3 laugh)",
+     "skinPointsWithinOneWidthOfTheLine": 57,
+     "deepestAtAPointMm": 0.7,
+     "cheekFurthestForwardAtAPointMm": 6.49
+    }
+   ],
+   "browDownLeft": [
+    {
+     "what": "the scowl's furrow: an upright groove between the brows on each side of the middle, the skin over the brow's inner end bunched beside it (F3 scowl)",
+     "skinPointsWithinOneWidthOfTheLine": 16,
+     "deepestAtAPointMm": 3.49,
+     "cheekFurthestForwardAtAPointMm": 3.55
+    },
+    {
+     "what": "the scowl's crease across the root of the nose",
+     "skinPointsWithinOneWidthOfTheLine": 5,
+     "deepestAtAPointMm": 2.67,
+     "cheekFurthestForwardAtAPointMm": -0.0
+    }
+   ],
+   "browDownRight": [
+    {
+     "what": "the scowl's furrow: an upright groove between the brows on each side of the middle, the skin over the brow's inner end bunched beside it (F3 scowl)",
+     "skinPointsWithinOneWidthOfTheLine": 16,
+     "deepestAtAPointMm": 3.49,
+     "cheekFurthestForwardAtAPointMm": 3.55
+    },
+    {
+     "what": "the scowl's crease across the root of the nose",
+     "skinPointsWithinOneWidthOfTheLine": 5,
+     "deepestAtAPointMm": 2.67,
+     "cheekFurthestForwardAtAPointMm": -0.0
+    }
+   ],
+   "cheekSquintLeft": [
+    {
+     "what": "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)",
+     "skinPointsWithinOneWidthOfTheLine": 69,
+     "deepestAtAPointMm": 2.24,
+     "cheekFurthestForwardAtAPointMm": 3.49
+    }
+   ],
+   "cheekSquintRight": [
+    {
+     "what": "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)",
+     "skinPointsWithinOneWidthOfTheLine": 67,
+     "deepestAtAPointMm": 2.24,
+     "cheekFurthestForwardAtAPointMm": 3.49
+    }
+   ]
   },
   "lidsSeam": {
    "eyeBlinkLeft": {
@@ -166,8 +204,8 @@
     "upperEdgeStandsOffTheBallMm": 6.94
    },
    "cheekSquintLeft": {
-    "lowerLidRisesUpToMm": 4.15,
-    "upperLidComesDownUpToMm": 3.04
+    "lowerLidRisesUpToMm": 3.87,
+    "upperLidComesDownUpToMm": 2.38
    },
    "eyeSquintLeft": {
     "lowerLidRisesUpToMm": 1.89,
@@ -183,8 +221,8 @@
     "upperEdgeStandsOffTheBallMm": 6.95
    },
    "cheekSquintRight": {
-    "lowerLidRisesUpToMm": 4.16,
-    "upperLidComesDownUpToMm": 3.03
+    "lowerLidRisesUpToMm": 3.89,
+    "upperLidComesDownUpToMm": 2.39
    },
    "eyeSquintRight": {
     "lowerLidRisesUpToMm": 1.99,
@@ -396,10 +434,10 @@
   },
   "eyeSquintRight": {
    "worstStretch": 3.916,
-   "worstSqueeze": 0.028,
-   "stretch99": 1.208,
-   "squeeze01": 0.693,
-   "stretchedShare": 0.006,
+   "worstSqueeze": 0.009,
+   "stretch99": 1.207,
+   "squeeze01": 0.692,
+   "stretchedShare": 0.0059,
    "squeezedShare": 0.0206
   },
   "eyeWideRight": {
@@ -675,20 +713,20 @@
    "squeezedShare": 0.0737
   },
   "cheekSquintLeft": {
-   "worstStretch": 6.016,
-   "worstSqueeze": 0.027,
-   "stretch99": 1.381,
-   "squeeze01": 0.559,
-   "stretchedShare": 0.0196,
-   "squeezedShare": 0.039
+   "worstStretch": 17.64,
+   "worstSqueeze": 0.043,
+   "stretch99": 1.467,
+   "squeeze01": 0.55,
+   "stretchedShare": 0.0247,
+   "squeezedShare": 0.0444
   },
   "cheekSquintRight": {
-   "worstStretch": 6.018,
-   "worstSqueeze": 0.037,
-   "stretch99": 1.378,
-   "squeeze01": 0.564,
-   "stretchedShare": 0.0196,
-   "squeezedShare": 0.0392
+   "worstStretch": 17.715,
+   "worstSqueeze": 0.041,
+   "stretch99": 1.483,
+   "squeeze01": 0.558,
+   "stretchedShare": 0.0249,
+   "squeezedShare": 0.0446
   },
   "noseSneerLeft": {
    "worstStretch": 16.248,

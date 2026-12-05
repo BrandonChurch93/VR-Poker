@@ -2207,46 +2207,6 @@
     ]
    },
    {
-    "shape": "cheekSquint",
-    "sides": true,
-    "what": "the bag of the lower lid: a roll of skin under the lid's edge stands forward (F3 laugh)",
-    "at": [
-     46,
-     -17,
-     -10.5
-    ],
-    "radius": [
-     15,
-     20,
-     3.8
-    ],
-    "push": [
-     0,
-     -3.6,
-     1.0
-    ]
-   },
-   {
-    "shape": "cheekSquint",
-    "sides": true,
-    "what": "the crease under that roll, between it and the cheek",
-    "at": [
-     47,
-     -17,
-     -18.5
-    ],
-    "radius": [
-     17,
-     20,
-     2.4
-    ],
-    "push": [
-     0,
-     2.6,
-     0
-    ]
-   },
-   {
     "shape": "browDown",
     "sides": true,
     "what": "the scowl's brow: its inner end goes down and a little in (the template takes the outer end down and in instead; F3 scowl)",
@@ -2379,6 +2339,44 @@
     "cheekAtMm": 5,
     "cheekWideMm": 4,
     "fadeEndsMm": 4
+   },
+   {
+    "shape": "cheekSquint",
+    "what": "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)",
+    "line": [
+     [
+      26,
+      -4
+     ],
+     [
+      33,
+      -10
+     ],
+     [
+      42,
+      -14.5
+     ],
+     [
+      52,
+      -15
+     ],
+     [
+      62,
+      -11.5
+     ],
+     [
+      69,
+      -5
+     ]
+    ],
+    "deepMm": 3.0,
+    "widthMm": 2.4,
+    "cheekMm": 3.6,
+    "cheekAtMm": 6,
+    "cheekWideMm": 3.6,
+    "fadeEndsMm": 5,
+    "swellSide": "up",
+    "afterLids": true
    }
   ],
   "spread": {
@@ -2413,9 +2411,9 @@
   "note": "lids in shapes other than the blink, as shares of the eye's opening at rest (middle of the eye; nothing at the corners): lowerUpShare turns the lower lid's edge up the ball by that share, upperDownShare the upper lid's down; the turn fades out over lowerFadeMm / upperFadeMm from the lid's edge",
   "shapes": {
    "cheekSquint": {
-    "lowerUpShare": 0.4,
+    "lowerUpShare": 0.55,
     "lowerFadeMm": 18,
-    "upperDownShare": 0.2
+    "upperDownShare": 0.0
    },
    "eyeSquint": {
     "lowerUpShare": 0.2,
