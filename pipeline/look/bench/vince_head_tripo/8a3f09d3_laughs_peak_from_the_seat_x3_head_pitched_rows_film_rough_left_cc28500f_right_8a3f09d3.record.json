@@ -1,0 +1,336 @@
+{
+ "made": "Dec 5, 2026, 22:10 UTC",
+ "agent": "vince_head_builder",
+ "commit": "8a3f09d3b6e3b3da7bbfa7133885c8609a4ef912",
+ "changes": "0",
+ "what": "the fitted head standing on Vince's body in the game's own scene, drawn by the game's page from the seat (camera at 0, 1.2, 0.9 looking at -0.83, 1.285, 0.0, field of view 16.67 degrees: 3x), wearing the shapes of the pick 'laughPeak' of the faces' player, the head bone pitched by the tick's pitch. rows: the film tier, the rough tier. left: the build of the commit cc28500f92d889371887516d79a98a2e002e3b7e. right: the build of this commit. The files stood in for public/assets/men/vince-head.*.glb in the scratch worktree only.",
+ "sourceFile": {
+  "name": "vince_head_tripo_e754451b.glb",
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "note": "Brandon's Tripo head, outside git (lead's B971)"
+ },
+ "builds": {
+  "before": {
+   "commit": "cc28500f92d889371887516d79a98a2e002e3b7e",
+   "tiers": {
+    "film": {
+     "file": "vince-head.film.glb",
+     "bytes": 9587724,
+     "sha256": "06b98c65083c00275bbcb301de303fbb4ecf82173947556ff1cae2aae5abe3a2",
+     "points": 28571,
+     "triangles": 51949,
+     "draws": 8,
+     "shapes": 68
+    },
+    "rough": {
+     "file": "vince-head.rough.glb",
+     "bytes": 3393832,
+     "sha256": "24dfc7cfecc333a1c55d5bd4093b67be6093cc4b6c5f39e919ef8779762eb437",
+     "points": 7986,
+     "triangles": 13664,
+     "draws": 4,
+     "shapes": 68
+    }
+   },
+   "shapes": {
+    "film": {
+     "names": 68,
+     "tornEdges": {},
+     "tornEdgesOfAllShapes": 0,
+     "jawOpenLargestMoveMmOldAndNew": [
+      68.52,
+      63.63
+     ],
+     "movesOfTheHairsShellStilled": 0,
+     "largestStilledMoveMm": 0.0,
+     "movesStored": 456085,
+     "movesUnder0.1MmLeftOut": 90941
+    },
+    "rough": {
+     "names": 68,
+     "tornEdges": {},
+     "tornEdgesOfAllShapes": 0,
+     "jawOpenLargestMoveMmOldAndNew": [
+      68.49,
+      63.11
+     ],
+     "movesOfTheHairsShellStilled": 0,
+     "largestStilledMoveMm": 0.0,
+     "movesStored": 112922,
+     "movesUnder0.1MmLeftOut": 21373
+    }
+   },
+   "showingTrianglesTurnedOver": {
+    "film": {
+     "afterTheBend": 1,
+     "afterThePress": 209
+    },
+    "rough": {
+     "afterTheBend": 0,
+     "afterThePress": 7
+    }
+   },
+   "filmSha256": "06b98c65083c00275bbcb301de303fbb4ecf82173947556ff1cae2aae5abe3a2",
+   "roughSha256": "24dfc7cfecc333a1c55d5bd4093b67be6093cc4b6c5f39e919ef8779762eb437"
+  },
+  "now": {
+   "commit": "8a3f09d3b6e3b3da7bbfa7133885c8609a4ef912",
+   "tiers": {
+    "film": {
+     "file": "vince-head.film.glb",
+     "bytes": 9587928,
+     "sha256": "f416cb603bf667ce231554c4c361a95ce6b9b450ad344f891d7ca14151a515ee",
+     "points": 28571,
+     "triangles": 51949,
+     "draws": 8,
+     "shapes": 68
+    },
+    "rough": {
+     "file": "vince-head.rough.glb",
+     "bytes": 3393840,
+     "sha256": "e807bfe598194d91f2fcf89605d583bf4a1de8deb4d280a949c1c5d57a2639d3",
+     "points": 7986,
+     "triangles": 13664,
+     "draws": 4,
+     "shapes": 68
+    }
+   },
+   "shapes": {
+    "film": {
+     "names": 68,
+     "tornEdges": {},
+     "tornEdgesOfAllShapes": 0,
+     "jawOpenLargestMoveMmOldAndNew": [
+      68.52,
+      63.63
+     ],
+     "movesOfTheHairsShellStilled": 0,
+     "largestStilledMoveMm": 0.0,
+     "movesStored": 456100,
+     "movesUnder0.1MmLeftOut": 90926
+    },
+    "rough": {
+     "names": 68,
+     "tornEdges": {
+      "cheekSquintLeft": [
+       4,
+       4.7
+      ],
+      "cheekSquintRight": [
+       9,
+       7.5
+      ]
+     },
+     "tornEdgesOfAllShapes": 13,
+     "jawOpenLargestMoveMmOldAndNew": [
+      68.49,
+      63.11
+     ],
+     "movesOfTheHairsShellStilled": 0,
+     "largestStilledMoveMm": 0.0,
+     "movesStored": 112923,
+     "movesUnder0.1MmLeftOut": 21372
+    }
+   },
+   "showingTrianglesTurnedOver": {
+    "film": {
+     "afterTheBend": 1,
+     "afterThePress": 209
+    },
+    "rough": {
+     "afterTheBend": 0,
+     "afterThePress": 7
+    }
+   },
+   "filmSha256": "f416cb603bf667ce231554c4c361a95ce6b9b450ad344f891d7ca14151a515ee",
+   "roughSha256": "e807bfe598194d91f2fcf89605d583bf4a1de8deb4d280a949c1c5d57a2639d3"
+  }
+ },
+ "filesNote": "the fitted head with its own hair shell, each build made by fit_head.py at its commit from his file; not committed",
+ "lidsOnTheFilmFile": {
+  "before": {
+   "left": {
+    "gapAtRestMm": 17.65,
+    "gapAtTheTickMm": 8.45,
+    "gapAtTheTickOverGapAtRest": 0.479,
+    "topAndBottomAtRestMm": [
+     8.2,
+     -9.45
+    ],
+    "topAndBottomAtTheTickMm": [
+     2.65,
+     -5.8
+    ],
+    "lowerLidsShareOfTheClosing": 0.397,
+    "skinPointsInsideTheBallAtTheTick": 2,
+    "deepestMm": 0.13
+   },
+   "right": {
+    "gapAtRestMm": 17.5,
+    "gapAtTheTickMm": 8.45,
+    "gapAtTheTickOverGapAtRest": 0.483,
+    "topAndBottomAtRestMm": [
+     7.95,
+     -9.55
+    ],
+    "topAndBottomAtTheTickMm": [
+     2.35,
+     -6.1
+    ],
+    "lowerLidsShareOfTheClosing": 0.381,
+    "skinPointsInsideTheBallAtTheTick": 1,
+    "deepestMm": 0.05
+   },
+   "shapesNotInTheFile": []
+  },
+  "now": {
+   "left": {
+    "gapAtRestMm": 17.65,
+    "gapAtTheTickMm": 3.65,
+    "gapAtTheTickOverGapAtRest": 0.207,
+    "topAndBottomAtRestMm": [
+     8.2,
+     -9.45
+    ],
+    "topAndBottomAtTheTickMm": [
+     2.65,
+     -1.0
+    ],
+    "lowerLidsShareOfTheClosing": 0.604,
+    "skinPointsInsideTheBallAtTheTick": 2,
+    "deepestMm": 0.13
+   },
+   "right": {
+    "gapAtRestMm": 17.5,
+    "gapAtTheTickMm": 3.8,
+    "gapAtTheTickOverGapAtRest": 0.217,
+    "topAndBottomAtRestMm": [
+     7.95,
+     -9.55
+    ],
+    "topAndBottomAtTheTickMm": [
+     2.35,
+     -1.45
+    ],
+    "lowerLidsShareOfTheClosing": 0.591,
+    "skinPointsInsideTheBallAtTheTick": 1,
+    "deepestMm": 0.05
+   },
+   "shapesNotInTheFile": []
+  }
+ },
+ "lidsNote": "The lids' gap at the ball's middle: rays from the front (along -z of the head) through the eyeball's middle\nx, every 0.05 mm of height; the gap is the longest run of rays that meet the eyeball (radius fit.eyeballRadiusM about its\nnode's place) before any skin (_PART 0) of the head; its top and bottom are heights from the ball's middle. Read on the\nfilm file at rest and with the tick's shapes summed as the page sums them (the eyeballs not turned). The lower lid's\nshare: the rise of the gap's bottom over the gap's closing. Skin inside the ball: skin points nearer the ball's middle\nthan its radius.",
+ "eyes": {
+  "note": "where the irises point at the tick with the eyes' own turn: the tick's eyeLook weights times the degrees an eyeball turns at 1 (STATED by the weights and the table named; the eyeballs are NOT turned in these pictures)",
+  "eyeLookWeights": {
+   "eyeLookDownLeft": 0.0917,
+   "eyeLookInLeft": 0.0883,
+   "eyeLookDownRight": 0.0917,
+   "eyeLookInRight": 0.0364
+  },
+  "degreesAtOne": {
+   "in": 30.0,
+   "out": 32.0,
+   "up": 22.0,
+   "down": 26.0
+  },
+  "degreesAtOneFrom": "src/faces/live.ts eyeTurnDegrees",
+  "degrees": {
+   "eyeLookDownLeft": 2.38,
+   "eyeLookInLeft": 2.65,
+   "eyeLookDownRight": 2.38,
+   "eyeLookInRight": 1.09
+  }
+ },
+ "face": {
+  "row": "C6.21",
+  "rowSeconds": 2.55,
+  "seed": 1987,
+  "pick": "laughPeak",
+  "rule": "from the faces' player (faceAt) of the game's worktree: Vince says the row (a laugh with its sound's bursts and levels) with his body's action laugh, stepped faces; nothing posed by hand. laughPeak: the first tick with the largest jawOpen. smile: the tick of the laugh with the most smile less jawOpen. blink: the first tick after the row at which the player's blink is 1",
+  "tick": 684,
+  "secondsAfterTheRowBegan": 1.4,
+  "shapes": {
+   "eyeBlinkLeft": 0.21,
+   "eyeLookDownLeft": 0.0917,
+   "eyeLookInLeft": 0.0883,
+   "eyeSquintLeft": 0.4,
+   "eyeBlinkRight": 0.21,
+   "eyeLookDownRight": 0.0917,
+   "eyeLookInRight": 0.0364,
+   "eyeSquintRight": 0.4,
+   "jawOpen": 0.36,
+   "mouthSmileLeft": 0.68,
+   "mouthSmileRight": 0.68,
+   "mouthLowerDownLeft": 0.2,
+   "mouthLowerDownRight": 0.2,
+   "mouthUpperUpLeft": 0.16,
+   "mouthUpperUpRight": 0.16,
+   "browInnerUp": 0.11,
+   "browOuterUpLeft": 0.15,
+   "browOuterUpRight": 0.15,
+   "cheekSquintLeft": 0.46,
+   "cheekSquintRight": 0.46,
+   "noseSneerLeft": 0.11,
+   "noseSneerRight": 0.11
+  },
+  "headPitchDegOfThatTick": 5.82,
+  "headYawDegOfThatTickNotApplied": 1.3,
+  "playersBlink": 0,
+  "facesPlayer": "src/faces faceAt of the scratch worktree at e6807c57feffa051b40fb7546dc18f705ad44f8d"
+ },
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "jpegQuality": 90,
+ "sha256": "424b40c4fde79a80c1688d58c87274f8c6808d2baf84386420c3b38bf9b547c2",
+ "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
+ "light": "the game's own light at the scratch worktree's commit; skin, eye white and hair colour from the seat are the light's",
+ "game": {
+  "scratchWorktreeCommit": "e6807c57feffa051b40fb7546dc18f705ad44f8d",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, untracked there) and the head's two files replaced by each build's in turn; the shapes are set on the head as given and the head bone is pitched by the tick's pitch; the tick's turn of the head, the body's action of the tick and the eyeballs' own turn are NOT applied",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67
+ },
+ "headBoneBackDeg": -5.82,
+ "notApplied": "the tick's turn of the head (yaw), the body's action of the tick, the eyeballs' own turn",
+ "numbers": {
+  "before": {
+   "film": {
+    "headPixels": 561418,
+    "backFirstPixels": 4218,
+    "ofThoseTheRoomShowsThrough": 5
+   },
+   "rough": {
+    "headPixels": 559848,
+    "backFirstPixels": 3144,
+    "ofThoseTheRoomShowsThrough": 0
+   }
+  },
+  "now": {
+   "film": {
+    "headPixels": 561549,
+    "backFirstPixels": 4207,
+    "ofThoseTheRoomShowsThrough": 5
+   },
+   "rough": {
+    "headPixels": 559972,
+    "backFirstPixels": 3143,
+    "ofThoseTheRoomShowsThrough": 0
+   }
+  }
+ }
+}
