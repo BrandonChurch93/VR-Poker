@@ -1,0 +1,399 @@
+{
+ "made": "Dec 5, 2026, 1:50 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "e21dc1cd38e5835176ed046398b0a41ade392ecd",
+ "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+ "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the spread of the four fingers (angles, gaps by station) and the sizes of the bind pose, mm",
+ "tier": "film",
+ "measures": {
+  "left": {
+   "frames": {
+    "arm": {
+     "mmPerPx": 0.25150094683750157,
+     "fromTheWristJointMm": [
+      -152.05915129856257,
+      260
+     ]
+    },
+    "hand": {
+     "mmPerPx": 0.12943063433750157,
+     "fromTheWristJointMm": [
+      -152.05915129856257,
+      60
+     ]
+    }
+   },
+   "mmPerPxWatch": null,
+   "axes": "the wrist bone's frame: x across the hand (the thumb is at x +), y out of the back of the hand, -z toward the fingers; 0 0 0 is the wrist joint (the crease)",
+   "clayBoxMm": [
+    [
+     -49.6,
+     81
+    ],
+    [
+     -34.8,
+     16.1
+    ],
+    [
+     -152.1,
+     57.2
+    ]
+   ],
+   "cuffBoxMm": [
+    [
+     -63.7,
+     64.2
+    ],
+    [
+     -50.3,
+     46.7
+    ],
+    [
+     -1.7,
+     520
+    ]
+   ],
+   "wristAtTheJoint": {
+    "widthMm": 72.4,
+    "thicknessMm": 32.9,
+    "points": 1455
+   },
+   "wrist10mmUpTheArm": {
+    "widthMm": 66,
+    "thicknessMm": 31.2,
+    "points": 1639
+   },
+   "wrist20mmUpTheArm": {
+    "widthMm": 66.5,
+    "thicknessMm": 32.7,
+    "points": 1366
+   },
+   "palmAcrossTheKnuckles": {
+    "widthMm": 128.2,
+    "thicknessMm": 49.2,
+    "points": 4006
+   },
+   "middleTipBoneMm": [
+    21.7,
+    0,
+    -143.9
+   ],
+   "handLengthWristJointToFarthestClayMm": 152.1,
+   "handLengthWristJointToMiddleTipBoneMm": 145.5,
+   "clayBehindTheWristJointMm": 57.2,
+   "cuff": {
+    "fromTheJointMm": [
+     -1.7,
+     520
+    ],
+    "lengthAlongTheArmMm": 521.7,
+    "widthMm": 127.9,
+    "thicknessMm": 97.1,
+    "atItsHandEnd": {
+     "widthMm": 87.5,
+     "thicknessMm": 41.8,
+     "points": 128
+    },
+    "atItsArmEnd": {
+     "widthMm": 109.1,
+     "thicknessMm": 92.3,
+     "points": 105
+    }
+   },
+   "fingers": {
+    "thumb": {
+     "tipBoneMm": [
+      73.7,
+      -26.3,
+      -76
+     ]
+    },
+    "index-finger": {
+     "tipBoneMm": [
+      65,
+      0,
+      -125.7
+     ]
+    },
+    "middle-finger": {
+     "tipBoneMm": [
+      21.7,
+      0,
+      -143.9
+     ]
+    },
+    "ring-finger": {
+     "tipBoneMm": [
+      -26.7,
+      0,
+      -132.6
+     ]
+    },
+    "pinky-finger": {
+     "tipBoneMm": [
+      -58.8,
+      0,
+      -107.1
+     ]
+    }
+   },
+   "tipToTipMm": {
+    "indexToMiddle": 47,
+    "middleToRing": 49.7,
+    "ringToPinky": 41,
+    "thumbToIndex": 56.9
+   },
+   "triangles": {
+    "left_cuff_button": 612,
+    "left_denim_cuff": 7446,
+    "left_hand_clay": 133910,
+    "left_hand_nails": 1960,
+    "left_watch_case": 492,
+    "left_watch_dial": 32,
+    "left_watch_strap": 288
+   },
+   "spread": {
+    "wantMm": 8,
+    "capDeg": 20,
+    "pairs": [
+     "index to middle",
+     "middle to ring",
+     "ring to pinky"
+    ],
+    "betweenNeighboursDeg": [
+     20,
+     20,
+     20
+    ],
+    "eachFingerTowardTheThumbDeg": {
+     "index-finger": 30,
+     "middle-finger": 10,
+     "ring-finger": -10,
+     "pinky-finger": -30
+    },
+    "webEndMmFromTheKnuckleJoint": [
+     16,
+     18,
+     16
+    ],
+    "leastGapFromTheWebEndBindMm": [
+     2.9,
+     2.1,
+     3.6
+    ],
+    "leastGapFromTheWebEndSpreadMm": [
+     6,
+     7.1,
+     6.4
+    ],
+    "gapByStationBindMm": [
+     {
+      "16": 3,
+      "18": 2.9,
+      "20": 2.9,
+      "22": 2.9,
+      "24": 2.9,
+      "26": 3,
+      "28": 3,
+      "30": 3,
+      "32": 3,
+      "34": 3.1,
+      "36": 3.2,
+      "38": 3.4,
+      "40": 3.5,
+      "42": 3.6,
+      "44": 3.9,
+      "46": 4.1,
+      "48": 4.2,
+      "50": 4.5,
+      "52": 5,
+      "54": 5.5,
+      "56": 5.8,
+      "58": 6,
+      "60": 6.5,
+      "62": 6.9,
+      "64": 8.1,
+      "66": 9.8,
+      "68": 12.9
+     },
+     {
+      "18": 2.1,
+      "20": 3.6,
+      "22": 3.6,
+      "24": 3.6,
+      "26": 3.6,
+      "28": 3.6,
+      "30": 3.6,
+      "32": 3.5,
+      "34": 3.6,
+      "36": 3.6,
+      "38": 3.6,
+      "40": 3.7,
+      "42": 3.8,
+      "44": 4.1,
+      "46": 4.2,
+      "48": 4.5,
+      "50": 4.6,
+      "52": 5,
+      "54": 5.3,
+      "56": 5.4,
+      "58": 5.9,
+      "60": 6.2,
+      "62": 6.7,
+      "64": 7.2,
+      "66": 8.1,
+      "68": 9.3,
+      "70": 10.8,
+      "72": 12,
+      "74": 14.1,
+      "76": 15.8,
+      "78": 18.6,
+      "80": 23.8
+     },
+     {
+      "16": 3.6,
+      "18": 3.6,
+      "20": 3.7,
+      "22": 3.7,
+      "24": 3.8,
+      "26": 3.8,
+      "28": 4,
+      "30": 4.2,
+      "32": 4.4,
+      "34": 4.8,
+      "36": 5.2,
+      "38": 5.6,
+      "40": 6,
+      "42": 6.5,
+      "44": 7.2,
+      "46": 8.1,
+      "48": 9.1,
+      "50": 10.2,
+      "52": 12.2,
+      "54": 13.7,
+      "56": 15.2,
+      "58": 16.6,
+      "60": 18.3,
+      "62": 20.1,
+      "64": 22.4,
+      "66": 25,
+      "68": 28.7
+     }
+    ],
+    "gapByStationSpreadMm": [
+     {
+      "14": 5,
+      "16": 6,
+      "18": 8.5,
+      "20": 9.5,
+      "22": 10.4,
+      "24": 11.4,
+      "26": 12.1,
+      "28": 12.8,
+      "30": 13.5,
+      "32": 14.2,
+      "34": 14.9,
+      "36": 15.9,
+      "38": 16.8,
+      "40": 17.6,
+      "42": 18.4,
+      "44": 19.2,
+      "46": 20.1,
+      "48": 21.1,
+      "50": 22,
+      "52": 23.2,
+      "54": 24.3,
+      "56": 25.3,
+      "58": 26.1,
+      "60": 27.4,
+      "62": 28.4,
+      "64": 30,
+      "66": 32.4,
+      "68": 35.8
+     },
+     {
+      "16": 5.4,
+      "18": 7.1,
+      "20": 8,
+      "22": 9.8,
+      "24": 11.5,
+      "26": 12.9,
+      "28": 13.5,
+      "30": 14.2,
+      "32": 14.8,
+      "34": 15.8,
+      "36": 16.4,
+      "38": 17.1,
+      "40": 17.8,
+      "42": 18.5,
+      "44": 19.2,
+      "46": 20.1,
+      "48": 20.9,
+      "50": 21.7,
+      "52": 22.9,
+      "54": 23.9,
+      "56": 24.7,
+      "58": 25.7,
+      "60": 26.5,
+      "62": 27.4,
+      "64": 28.2,
+      "66": 29.3,
+      "68": 30.5,
+      "70": 31.9,
+      "72": 33,
+      "74": 34.8,
+      "76": 36.5,
+      "78": 39.2,
+      "80": 44.6
+     },
+     {
+      "16": 15.2,
+      "18": 6.4,
+      "20": 6.5,
+      "22": 7.6,
+      "24": 8.7,
+      "26": 9.9,
+      "28": 10.7,
+      "30": 11.4,
+      "32": 12,
+      "34": 13.1,
+      "36": 13.8,
+      "38": 14.7,
+      "40": 15.5,
+      "42": 16.4,
+      "44": 17.4,
+      "46": 18.3,
+      "48": 19.3,
+      "50": 20.3,
+      "52": 21.8,
+      "54": 23,
+      "56": 24.1,
+      "58": 25.1,
+      "60": 26.4,
+      "62": 27.9,
+      "64": 30,
+      "66": 32.7,
+      "68": 36.7
+     }
+    ],
+    "pointsOfEachFinger": [
+     2737,
+     3295,
+     2597,
+     1674
+    ],
+    "note": "a station is 2 mm long, along the pair's first finger from its knuckle's joint; the gap is from each second point of that finger's skin to the nearest second point of its neighbour's"
+   }
+  }
+ }
+}
