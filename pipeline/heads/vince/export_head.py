@@ -25,7 +25,7 @@ SOFT = ("skin", "mouth_interior")
 FILM = {"teeth_upper": 1250, "teeth_lower": 1250, "gums": 900, "tongue": 420}     # the film head's hidden parts are thinned; skin, hair and brows keep every point
 HAIR_ROUGH = 0.46
 BROW_ROUGH = 0.5        # the brow is the hair's clay, worked as smooth: its strands catch the light as F2's do
-ROUGH = {"budget": 6600, "parts": {"hair": 1200, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 240, "tongue": 120, "mouth_interior": 220}}
+ROUGH = {"budget": 6600, "browRimSinkMm": 0.8, "parts": {"hair": 1200, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 240, "tongue": 120, "mouth_interior": 220}}
 # The rough file is drawn in 4 draws and under 14,000 triangles (lead's B383 (5), B496 (4)): the skin with the hair, the
 # teeth and the tongue as ONE primitive under the skin's material, each eyeball one primitive, the pick one. So on the
 # rough head the hair has the skin's roughness and no comb-line picture: its points lie on the flat margin of the skin's
@@ -64,6 +64,7 @@ T0 = time.time()
 
 
 CAPPED = {}
+BROW_RIM = {}
 
 
 def lap(s):
@@ -414,6 +415,31 @@ def reduce(H, keep_names, plan=None):
         bpy.data.objects.remove(ob)
         lap(f"reduced {p}: {counts[p]} -> {len(V)}")
         old = H["verts"][sel]
+        if grp == ["brow"]:
+            # The brow's roll is open only along its foot, which lies under the skin all round (film: 0 of each brow's 114
+            # rim points over the skin). Thinning it lifted rim points off the skin: MEASURED on the rough file of ac3fbe9e,
+            # one at each brow's nose end 3.2 and 3.3 mm over the skin, so from his side the roll's inside was the first
+            # thing hit over the nose's root and the room showed through it (12 to 20 pixels of 0.375 mm in the game's
+            # scene from the seat and two corners of the head's box, lead's B758 (2)). Each rim point of the thinned
+            # roll goes back onto the nearest rim point of the roll it was thinned from.
+            def rim_of(ps):
+                seen = {}
+                for q in ps:
+                    for u, w in zip(q, q[1:] + q[:1]):
+                        seen[(min(u, w), max(u, w))] = seen.get((min(u, w), max(u, w)), 0) + 1
+                return np.array(sorted({i for e, c in seen.items() if c == 1 for i in e}), dtype=np.int64)
+            r_old, r_new = rim_of(pp), rim_of(polys)
+            near = np.linalg.norm(V[r_new][:, None, :] - old[r_old][None], axis=2).argmin(1)
+            moved = np.linalg.norm(V[r_new] - old[r_old][near], axis=1)
+            V[r_new] = old[r_old][near]
+            # the thinned skin does not lie where the film's does (MEASURED after the step above: 2 rim points of his right
+            # brow still 0.0 to 0.37 mm over the rough skin), so the rim goes sinkMm further in, level, toward the head's
+            # upright middle line
+            sk = H["verts"][part == "skin"]
+            away = V[r_new] - np.array([0.0, float(np.median(sk[:, 1])), 0.0]); away[:, 2] = 0.0
+            V[r_new] -= ROUGH["browRimSinkMm"] * 1e-3 * away / np.maximum(np.linalg.norm(away, axis=1), 1e-9)[:, None]
+            BROW_RIM.update({"rimPoints": int(len(r_new)), "movedMostMm": round(float(moved.max()) * 1e3, 2), "movedOver1Mm": int((moved > 1e-3).sum()), "sunkFurtherMm": ROUGH["browRimSinkMm"]})
+            lap("the thinned brows' rim back on the roll's own rim: " + json.dumps(BROW_RIM))
         tris = np.array([(q[0], q[i], q[i + 1]) for q in pp for i in range(1, len(q) - 1)])
         tree = BVHTree.FromPolygons([tuple(v) for v in old], [tuple(int(i) for i in t) for t in tris])
         n_new = np.zeros_like(V)
@@ -821,6 +847,7 @@ def main():
         rec["roughHairOnTheSkinsMargin"] = dict(margin())
         rec["draws"] = {"film": glb_draws(film), "rough": glb_draws(rough)}
         rec["neckCap"] = {"film": CAPPED.get(False), "rough": CAPPED.get(True)}
+        rec["roughBrowRim"] = dict(BROW_RIM)
         d = rec["draws"]["rough"]
         if d["draws"] > 4 or d["triangles"] >= 14000 or d["casting"] != ["head"] or rec["draws"]["film"]["casting"] != ["head"]:
             raise SystemExit("the rough head is over its share (4 draws, under 14,000 triangles, the head alone casting): " + json.dumps(rec["draws"]))
