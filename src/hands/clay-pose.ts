@@ -6,7 +6,7 @@
 import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
-import { qSafe, rot } from "./math";
+import { qSafe } from "./math";
 import { CUFF, SLEEVE as ARM, armAim } from "./sleeve";
 import { cuffRide } from "./watch-seat";
 
@@ -29,9 +29,10 @@ export interface ClayHandRig {
   upperArm?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
   /**
    * The cuff's band with its button, which rides back up the forearm when the watch is turned to the eyes
-   * (watch-seat.ts, cuffRide): made with the forearm, and kept out of `bones` like it.
+   * (watch-seat.ts, cuffRide): made with the forearm, and kept out of `bones` like it. It hangs on the forearm's
+   * bone at no offset and no turn; `up` is one metre up the arm in that bone's own frame.
    */
-  cuff?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
+  cuff?: { bone: THREE.Bone; up: THREE.Vector3 };
   /**
    * The hand's own watch case and face (the left hand's; absent on a hand with none): the meshes that are only that,
    * and the one-mesh hands whose case is the last triangles of what the main pass draws (showClayWatch).
@@ -302,6 +303,9 @@ const smoothStep = (k: number): number => {
   const c = Math.max(0, Math.min(1, k));
   return c * c * (3 - 2 * c);
 };
+/** One metre up the arm (the hand's +z), in the forearm bone's own frame at rest: the way the band rides. */
+const upTheArm = (forearm: THREE.Bone): THREE.Vector3 =>
+  forearm.position.clone().set(0, 0, 1).applyQuaternion(forearm.quaternion.clone().invert()).divide(forearm.scale);
 /** Is this vertex the cuff's cloth or its button (not the watch, which stays on the arm)? */
 const cuffVertex = (mesh: THREE.Mesh, part: THREE.BufferAttribute | undefined, i: number): "cloth" | "button" | null => {
   if (part) {
@@ -377,8 +381,12 @@ function splitForearm(rig: ClayHandRig): void {
       rig.elbow = again(hadElbow);
       rig.upperArm = again(hadUpper);
     }
-    const hadCuff = wrist.parent.children.find((o) => (o as THREE.Bone).isBone && o.name === CUFF_BAND) as THREE.Bone | undefined;
-    if (hadCuff) rig.cuff = again(hadCuff);
+    const hadCuff = had.children.find((o) => (o as THREE.Bone).isBone && o.name === CUFF_BAND) as THREE.Bone | undefined;
+    if (hadCuff) {
+      hadCuff.position.set(0, 0, 0);
+      hadCuff.quaternion.set(0, 0, 0, 1);
+      rig.cuff = { bone: hadCuff, up: upTheArm(had) };
+    }
     return;
   }
   const meshes: THREE.SkinnedMesh[] = [];
@@ -407,7 +415,11 @@ function splitForearm(rig: ClayHandRig): void {
   };
   const elbow = like(ELBOW);
   const upperArm = like(UPPER_ARM);
-  const cuff = like(CUFF_BAND);
+  // the cuff's band hangs on the forearm's bone, at no offset and no turn until it rides
+  const cuff = new (wrist.constructor as new () => THREE.Bone)();
+  cuff.name = CUFF_BAND;
+  forearm.add(cuff);
+  cuff.updateMatrixWorld(true);
   const lip = cuffLip(meshes);
   const made = new Map<THREE.Skeleton, THREE.Skeleton>();
   for (const mesh of meshes) {
@@ -538,7 +550,7 @@ function splitForearm(rig: ClayHandRig): void {
   rig.forearm = { bone: forearm, restQ: forearm.quaternion.clone(), restP: forearm.position.clone() };
   rig.elbow = { bone: elbow, restQ: elbow.quaternion.clone(), restP: elbow.position.clone() };
   rig.upperArm = { bone: upperArm, restQ: upperArm.quaternion.clone(), restP: upperArm.position.clone() };
-  rig.cuff = { bone: cuff, restQ: cuff.quaternion.clone(), restP: cuff.position.clone() };
+  rig.cuff = { bone: cuff, up: upTheArm(forearm) };
 }
 
 /**
@@ -590,11 +602,11 @@ export function poseClayHand(
     put(sleeve, forearm);
     put(rig.elbow, arm ? arm.elbow : forearm);
     put(rig.upperArm, arm ? arm.upper : forearm);
-    // the cuff's band stands on the forearm, ridden back up it by how far the watch is turned to the eyes
-    const up = side === "left" ? cuffRide({ p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, undefined, forearm) : 0;
-    const fq = forearm?.q ? qSafe(forearm.q) : ([0, 0, 0, 1] as const);
-    const along = rot([fq[0], fq[1], fq[2], fq[3]], [0, 0, up]);
-    put(rig.cuff, { p: [safeCoord(forearm?.p?.[0]) + along[0], safeCoord(forearm?.p?.[1]) + along[1], safeCoord(forearm?.p?.[2]) + along[2]], q: [fq[0], fq[1], fq[2], fq[3]] });
+    // the cuff's band hangs on the forearm's bone, ridden back up it by how far the watch is turned to the eyes
+    if (rig.cuff) {
+      const up = side === "left" ? cuffRide({ p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, undefined, forearm) : 0;
+      rig.cuff.bone.position.copy(rig.cuff.up).multiplyScalar(up);
+    }
   }
   root.updateMatrixWorld(true);
 

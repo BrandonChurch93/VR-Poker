@@ -107,6 +107,12 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
         // the cuff's band has a bone of its own, which stands on the forearm and rides up it (tests/hands.cuff.test.ts)
         const band = skeleton.bones.indexOf(rig.cuff!.bone);
         expect(band).toBeGreaterThan(to);
+        // it hangs on the forearm's bone, and at rest stands at no offset from it and with no turn
+        expect(rig.cuff!.bone.parent).toBe(forearm);
+        expect(rig.cuff!.bone.position.length()).toBe(0);
+        expect(Math.abs(rig.cuff!.bone.quaternion.w)).toBe(1);
+        expect(rig.cuff!.bone.scale.toArray()).toEqual([1, 1, 1]);
+        expect(skeleton.boneInverses[band]!.equals(skeleton.boneInverses[to]!)).toBe(true);
         const sleeveParts = new Set<string>();
         for (const m of meshes) {
           const index = m.geometry.getAttribute("skinIndex"), weight = m.geometry.getAttribute("skinWeight"), place = m.geometry.getAttribute("position");
