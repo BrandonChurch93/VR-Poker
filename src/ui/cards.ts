@@ -143,7 +143,9 @@ export const captionCard = (
     }
     drawRound(pixels, edgeX + faceSize / 2, height / 2, faceSize / 2, portrait, PORTRAIT_RIM);
   }
-  const textX = edgeX + faceSize + gap;
+  const roomLeft = edgeX + faceSize + gap;
+  const roomW = Math.max(wordsWidth, width - edgeX - roomLeft);
+  const textX = roomLeft + Math.round((roomW - wordsWidth) / 2);
   const textTop = Math.round((height - wordsHeight) / 2);
   for (let i = 0; i < shown.length; i++) {
     const by = baselineOf(textTop, i, capPx);
