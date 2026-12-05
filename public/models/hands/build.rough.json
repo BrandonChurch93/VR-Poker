@@ -5,21 +5,21 @@
     {
       "side": "left",
       "level": "rough",
-      "file": "public/models/hands/left-hand.rough.glb",
-      "bytes": 1941204,
-      "kb": 1895.7,
-      "totalTris": 15048,
+      "file": "../../../../tmp/sl/build/left-hand.rough.glb",
+      "bytes": 1945124,
+      "kb": 1899.5,
+      "totalTris": 15160,
       "meshCount": 3,
       "boneCount": 25,
       "skinningWarnings": 0,
       "perMesh": {
         "left_hand": {
-          "verts": 5268,
-          "tris": 10434
+          "verts": 5296,
+          "tris": 10490
         },
         "left_hand_shadow": {
-          "verts": 2315,
-          "tris": 4596
+          "verts": 2343,
+          "tris": 4652
         },
         "left_watch_dial": {
           "verts": 19,
@@ -29,45 +29,45 @@
       "parts": {
         "clay": 7204,
         "nails": 820,
-        "cuff": 1594,
+        "cuff": 1650,
         "button": 332,
         "strap": 160,
         "case": 324,
         "shadow clay": 3002,
-        "shadow cuff": 1594
+        "shadow cuff": 1650
       },
-      "seconds": 7.36,
+      "seconds": 7.78,
       "blender": "5.3.0"
     },
     {
       "side": "right",
       "level": "rough",
-      "file": "public/models/hands/right-hand.rough.glb",
-      "bytes": 1899696,
-      "kb": 1855.2,
-      "totalTris": 14554,
+      "file": "../../../../tmp/sl/build/right-hand.rough.glb",
+      "bytes": 1903616,
+      "kb": 1859.0,
+      "totalTris": 14666,
       "meshCount": 2,
       "boneCount": 25,
       "skinningWarnings": 0,
       "perMesh": {
         "right_hand": {
-          "verts": 5011,
-          "tris": 9956
+          "verts": 5039,
+          "tris": 10012
         },
         "right_hand_shadow": {
-          "verts": 2316,
-          "tris": 4598
+          "verts": 2344,
+          "tris": 4654
         }
       },
       "parts": {
         "clay": 7210,
         "nails": 820,
-        "cuff": 1594,
+        "cuff": 1650,
         "button": 332,
         "shadow clay": 3004,
-        "shadow cuff": 1594
+        "shadow cuff": 1650
       },
-      "seconds": 7.79,
+      "seconds": 7.17,
       "blender": "5.3.0"
     }
   ]

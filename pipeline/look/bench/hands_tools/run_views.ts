@@ -25,7 +25,9 @@ import { args, openPage, pngOf, now, seconds, record } from "../../../../tools/l
 import { root, config } from "../../../../tools/lib/paths.mjs";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../../../../src/core/world";
 import { HAND, fingerChain, qFacing, thumbChain } from "../../../../src/hands/skeleton";
-import { CURLS, knockPose, restPose } from "../../../../src/hands/poses";
+import { CURLS, carryPose, knockPose, restPose, watchPose } from "../../../../src/hands/poses";
+import { elbowFor } from "../../../../src/hands/sleeve";
+import { gameViews } from "../../../../src/capture/views";
 import { gripFor, gripNameFor } from "../../../../src/hands/grips";
 import type { ThingShape } from "../../../../src/hands/port";
 import { add, cross, norm, qAxis, qConj, qMul, rot, scale, sub } from "../../../../src/hands/math";
@@ -40,6 +42,7 @@ const tier = a.flag("tier", "film") as "film" | "rough";
 const outDir = resolve(a.flag("out", `out/work/hands_views`));
 const only = String(a.flag("only", "")).split(",").filter((s: string) => s.length > 0);
 const trial = a.flag("trial", "0") === "1";
+const sleeveAsked = String(a.flag("sleeve", ""));
 const preset = a.flag("preset", "hand.before-draw");
 const seed = Number(a.flag("seed", cfg.seed));
 const frame = Number(a.flag("frame", "0"));
@@ -334,9 +337,38 @@ const packStudio = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
   return { hands: [{ side: "right", wrist: { p: w[0]!, q: palmToViewer }, pinch: 0, curl: [0, 0, 0, 0, 0], grip: "open hand" }, cap.hand], things: cap.things };
 };
 
+// ---------------------------------------------------------------- the sleeve's end (B417 2a, B440 3)
+/**
+ * The player's own view on the page (src/capture/views.ts, room.v1; src/capture/gamescene.ts draws "eyes" along it):
+ * it looks 10.1 degrees below the level. SEAT_CAM above, the bench's own, looks 21.8 degrees below it from the same
+ * place, so a SEAT_CAM frame shows 11.7 degrees more of what lies under the player's view than the page does.
+ */
+const GAME_CAM: Cam = { place: gameViews["room.v1"]!.from, aim: gameViews["room.v1"]!.aim, fov: cfg.formats.seatFovDegrees };
+const asDrawn = (side: HandSide, h: { p: Vec3; q: Quat; pinch: number; curl: FiveFingers }, grip: string): DrawnHand => ({ side, wrist: { p: h.p, q: h.q }, pinch: h.pinch, curl: h.curl, grip });
+const restOf = (side: HandSide): DrawnHand => asDrawn(side, restPose(side, cfg), "at rest (restPose)");
+/** The farthest spot the knock key strikes (pipeline/look/bench/hands_pass27/far_knock.json), the right fist down on it; the left at rest. */
+const farKnock = (): { hands: DrawnHand[]; things: DrawnThing[] } => ({
+  hands: [restOf("left"), asDrawn("right", knockPose("right", cfg, [-0.0945076, TABLE.feltY, 0.1674762], 0), "fist on the felt at the farthest knock (knockPose)")],
+  things: [],
+});
+/** The left wrist raised to read the watch (watchPose), the right at rest. */
+const watchUp = (): { hands: DrawnHand[]; things: DrawnThing[]; wrist: Vec3; elbow: Vec3 } => {
+  const w = watchPose(cfg, SEAT_CAM.place);
+  return { hands: [asDrawn("left", w, "the watch raised to read (watchPose)"), restOf("right")], things: [], wrist: w.p, elbow: elbowFor("left", { p: w.p, q: w.q }).elbow };
+};
+/** The right arm stretched out, its hand carrying a chip over the pot; where a player who looks down at his own forearm looks. */
+const armOut = (): { hands: DrawnHand[]; things: DrawnThing[]; forearm: Vec3 } => {
+  const chip: ThingShape = { id: "chip", kind: "chip", p: [0, TABLE.feltY, 0.3], q: [0, 0, 0, 1], radius: 0.0195, halfHeight: 0.0017, flat: true, where: "table" };
+  const h = carryPose("right", cfg, chip, [0, TABLE.feltY + 0.06, 0.08]);
+  const e = elbowFor("right", { p: h.p, q: h.q }).elbow;
+  const along = norm(sub(e, h.p));
+  return { hands: [restOf("left"), asDrawn("right", h, "the arm stretched out over the pot (carryPose)")], things: [], forearm: add(h.p, scale(along, 0.3)) };
+};
+
 // ---------------------------------------------------------------- the list
 const h3 = h3Hands(), h4 = h4Hands(), seat = seatHands(), fanShot = fanUp(), nearG = nearGlass(), nearR = nearRaised(), nearO = nearOpen();
 const packR = packRest(), packP = packPlay(), packS = packStudio();
+const farK = farKnock(), watchU = watchUp(), armO = armOut();
 const zoom = (name: string, of: { hands: DrawnHand[]; things: DrawnThing[] }, px: number, py: number): Shot => ({ name, page: "studio", cam: studioCam(at(px, py), 3), ...of, mmPerPx: (MM * 1000) / 3, note: `3x, centred on pixel ${px},${py} of the approved sheet` });
 const SHOTS: Shot[] = [
   { name: "h3", page: "studio", cam: studioCam(), ...h3, mmPerPx: MM * 1000 },
@@ -359,6 +391,14 @@ const SHOTS: Shot[] = [
   { name: "near_raised", page: "seat", cam: SEAT_CAM, hands: nearR.hands, things: nearR.things, note: `both forearms level, ${NEAR_M} m from the eye` },
   { name: "close_sleeve_left", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.leftSleeve, fov: SEAT_CAM.fov / 3 }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the left sleeve" },
   { name: "close_sleeve_right", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.rightSleeve, fov: SEAT_CAM.fov / 3 }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the right sleeve" },
+  { name: "end_rest", page: "seat", cam: GAME_CAM, hands: packR.hands, things: [], note: "both hands where the game rests them; the player's own view" },
+  { name: "end_knock", page: "seat", cam: GAME_CAM, ...farK, note: "the right fist down at the farthest knock; the player's own view" },
+  { name: "end_pot", page: "seat", cam: GAME_CAM, hands: armO.hands, things: [], note: "the right hand carrying a chip over the pot; the player's own view" },
+  { name: "end_watch", page: "seat", cam: GAME_CAM, hands: watchU.hands, things: [], note: "the left wrist raised to read the watch; the player's own view" },
+  { name: "end_watch_x3", page: "seat", cam: { place: GAME_CAM.place, aim: watchU.wrist, fov: GAME_CAM.fov / 3 }, hands: watchU.hands, things: [], note: "3x, aimed at the left wrist" },
+  { name: "end_low_knock", page: "seat", cam: SEAT_CAM, ...farK, note: "the right fist down at the farthest knock; the bench's lower view" },
+  { name: "end_low_pot", page: "seat", cam: SEAT_CAM, hands: armO.hands, things: [], note: "the right hand carrying a chip over the pot; the bench's lower view" },
+  { name: "end_arm_out", page: "seat", cam: { place: SEAT_CAM.place, aim: armO.forearm, fov: 100 }, hands: armO.hands, things: [], note: "the right arm stretched out over the pot; from the eye's place, looking down at the forearm 0.3 m up from the wrist, 100 degrees high" },
   { name: "pack_rest", page: "seat", cam: packCam(packR.hands), hands: packR.hands, things: packR.things, marks: packMarks(packR.hands), note: `both hands where the game rests them; from the seat, ${PACK_ZOOM}x` },
   { name: "pack_play", page: "seat", cam: packCam(packP.hands), hands: packP.hands, things: packP.things, marks: packMarks(packP.hands), note: `the two cards held up; a fist down on the felt; from the seat, ${PACK_ZOOM}x` },
   { name: "pack_studio", page: "studio", cam: studioCam(), ...packS, mmPerPx: MM * 1000, note: "the open hand; a pinch with a bottle cap in it" },
@@ -557,7 +597,7 @@ const HELPER = `
 
 // ---------------------------------------------------------------- the run
 const started = now();
-const summary: Record<string, unknown> = { commit: commitNamed, tier, preset, seed, frame, handsDir, smallShadows, studio: { mmPerPx: MM * 1000, z: STUDIO_Z, y: STUDIO_Y, camBack: CAM_BACK }, seatCam: SEAT_CAM, shots: {} };
+const summary: Record<string, unknown> = { commit: commitNamed, tier, preset, seed, frame, handsDir, smallShadows, sleeve: sleeveAsked || "as the shot says", studio: { mmPerPx: MM * 1000, z: STUDIO_Z, y: STUDIO_Y, camBack: CAM_BACK }, seatCam: SEAT_CAM, shots: {} };
 const clayPose = buildSync({ entryPoints: [resolve(root, "src/hands/clay-pose.ts")], bundle: true, format: "iife", globalName: "vrPokerClayPose", write: false }).outputFiles[0]!.text;
 
 const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
@@ -615,7 +655,7 @@ const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
         ? Object.fromEntries(Object.entries(shot.marks).map(([k, p]) => { const d = sub(p, shot.cam.place); const z = dot(d, fwd); return [k, [Math.round(size.width / 2 + (dot(d, right) / z) * focal), Math.round(size.height / 2 - (dot(d, upward) / z) * focal)]]; }))
         : null;
       const rec = {
-        ...record({ what: `the hands' fixed test view ${shot.name}`, marks, tier, preset, seed, frame, handsDir, smallShadows, view: shot.name, page: which, camera: shot.cam, mmPerPx: shot.mmPerPx ?? null, note: shot.note ?? null, hands: shot.hands.map((h, i) => ({ ...h, ...res.hands[i] })), things: shot.things.map((t) => ({ kind: t.kind, shape: t.shape, size: t.size, pose: t.pose })), stats: res.stats, seconds: Number(seconds(t0).toFixed(1)) }),
+        ...record({ what: `the hands' fixed test view ${shot.name}`, marks, tier, preset, seed, frame, handsDir, smallShadows, sleeve: sleeveAsked || "as the shot says", view: shot.name, page: which, camera: shot.cam, mmPerPx: shot.mmPerPx ?? null, note: shot.note ?? null, hands: shot.hands.map((h, i) => ({ ...h, ...res.hands[i] })), things: shot.things.map((t) => ({ kind: t.kind, shape: t.shape, size: t.size, pose: t.pose })), stats: res.stats, seconds: Number(seconds(t0).toFixed(1)) }),
         commit: commitNamed,
       };
       writeFileSync(file + ".record.json", JSON.stringify(rec, null, 2) + "\n");
@@ -630,6 +670,15 @@ const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
   }
 };
 
+// THE SLEEVE'S LINE. A hand whose shot gives no forearm is posed as the game poses it: the library aims its sleeve at
+// the elbow by the seat (src/hands/sleeve.ts). A hand set out alone for the lens (the studio page, and the frames
+// held near the eye, whose forearms were laid level by hand) has no seat to come from: its sleeve runs straight on.
+// --sleeve straight|aimed asks for one or the other in every shot (a before and after pair).
+const SLEEVE_STRAIGHT: Pose = { p: [0, 0, 0], q: [0, 0, 0, 1] };
+for (const s of SHOTS) {
+  const straight = sleeveAsked === "straight" || (sleeveAsked !== "aimed" && (s.page === "studio" || s.name.startsWith("near_") || s.name.startsWith("close_")));
+  if (straight) s.hands = s.hands.map((h) => (h.forearm ? h : { ...h, forearm: SLEEVE_STRAIGHT }));
+}
 await runPage("studio", SHOTS.filter((s) => s.page === "studio"));
 await runPage("seat", SHOTS.filter((s) => s.page === "seat"));
 summary.madeSeconds = Number(seconds(started).toFixed(1));

@@ -7,6 +7,7 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
+import { sleeveAim } from "./sleeve";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
 
@@ -311,8 +312,9 @@ export function poseClayHand(
   /** 0 to 1: the thumb carried over into its hold round a thing across the palm (skeleton.ts, HAND.thumbAround). */
   around = 0,
   /**
-   * Where the forearm (the sleeve) is, in the hand's own frame: the bend of the wrist. Left out, the sleeve runs
-   * straight on from the hand.
+   * Where the forearm (the sleeve) is, in the hand's own frame: the bend of the wrist. Left out, the sleeve is aimed
+   * at the player's elbow by his seat (sleeve.ts, sleeveAim), so that its end stays out of his view; SLEEVE_STRAIGHT
+   * runs it straight on from the hand.
    */
   forearm?: Pose,
 ): Record<string, number> {
@@ -331,6 +333,9 @@ export function poseClayHand(
   const sleeve = rig.forearm;
   if (sleeve) {
     // the forearm's rest is the wrist's: the hand's frame turned onto the bone's own axes
+    // a forearm that is not all numbers counts as left out
+    const whole = !!forearm && Array.isArray(forearm.p) && Array.isArray(forearm.q) && forearm.p.length === 3 && forearm.q.length === 4 && forearm.p.every(Number.isFinite) && forearm.q.every(Number.isFinite);
+    if (!whole) forearm = sleeveAim(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] });
     const fq = forearm?.q ? qSafe(forearm.q) : ([0, 0, 0, 1] as const);
     sleeve.bone.quaternion.set(fq[0], fq[1], fq[2], fq[3]).multiply(sleeve.restQ);
     sleeve.bone.position.set(safeCoord(forearm?.p?.[0]), safeCoord(forearm?.p?.[1]), safeCoord(forearm?.p?.[2])).add(sleeve.restP);

@@ -1576,6 +1576,10 @@ def build_fingernails(side, joints, level):
 # ---------------------------------------------------------------------------
 # How far round from the sleeve's long seam (as a share of the whole turn) its one unclosed fold is faded out.
 SEAM_CLOSE_U = 0.08
+# How far up the arm from the wrist the sleeve goes, metres (src/hands/sleeve.ts keeps the same number and
+# tests/hands.sleeve-end.test.ts reads it off the built files), and the size its folds keep past its first part.
+SLEEVE_FAR_END_M = 0.52
+SLEEVE_FAR_FOLD = 1.0
 
 
 def _smooth01(x):
@@ -1643,6 +1647,23 @@ def build_denim_cuff(side, level):
         v_uv = 0.206 + u * 0.794
         profile.append((dy, rx, rz, v_uv, "sleeve"))
 
+    # 6. The sleeve goes on up the arm to SLEEVE_FAR_END_M from the wrist, so that its end stays outside the player's
+    # view when he reaches across the table (ruling B417, 2a). The part up to `sleeve_end` is as it was, ring for ring.
+    # The cloth's picture is run back down the same strip and up again (v never leaves 0.206 to 1), so neither tier
+    # needs a second picture and no seam shows where the turn is. The folds go on at `SLEEVE_FAR_FOLD` of their size
+    # in the film tier; the rough tier has one ring at the far end and no fold there (its triangles are ruled).
+    far_span = SLEEVE_FAR_END_M - abs(sleeve_end)
+    rings_far = 16 if level == "film" else 1
+    far_fold_of = {}
+    for k in range(1, rings_far + 1):
+        u = k / float(rings_far)
+        dy = -cuff_len - 0.0075 - sleeve_span - u * far_span
+        along = far_span * u / sleeve_span          # in lengths of the first part of the sleeve
+        turn = along % 2.0
+        v_uv = 1.0 - 0.794 * (turn if turn <= 1.0 else 2.0 - turn)
+        far_fold_of[len(profile)] = (1.0 + along, SLEEVE_FAR_FOLD if level == "film" else 0.0)
+        profile.append((dy, 0.0560, 0.0420, v_uv, "sleeve"))
+
     # Place u=0.50 placket & brass tack button on thumb-side front (angled 32 deg toward palm)
     # so the brass cuff button sits clearly in view on Open Palm (H3 Pose 1) AND Rest (H5)!
     th_placket = -math.radians(32.0) if t > 0 else (math.pi + math.radians(32.0))
@@ -1697,6 +1718,9 @@ def build_denim_cuff(side, level):
                         fold += (step * step * (3.0 - 2.0 * step)) * 0.0028
             elif region == "sleeve":
                 sl_t = max(0.0, (v_uv - 0.20) / 0.80)
+                far = far_fold_of.get(idx_r)
+                if far is not None:
+                    sl_t = far[0]
                 # Pronounced H3 cloth gathers tucked into the cuff seam + strong diagonal denim sleeve wrinkles!
                 gather = math.exp(-sl_t / 0.22) * (math.sin(th * 5.0 + 0.5) * 0.0026 + math.cos(th * 8.0 - 0.3) * 0.0015)
                 diag1 = math.sin(th * 2.0 + sl_t * 14.0 + 0.4) * 0.0046 * (0.35 + 0.65 * sl_t)
@@ -1707,7 +1731,15 @@ def build_denim_cuff(side, level):
                 # in a row of lens-shaped slits up to 5.9 mm wide and the sleeve's dark inside showed through them.
                 # The fold is brought to nothing on both sides of the seam, over SEAM_CLOSE_U of the way round.
                 cross_f *= _smooth01(u_frac / SEAM_CLOSE_U) * _smooth01((1.0 - u_frac) / SEAM_CLOSE_U)
-                fold += gather + diag1 + diag2 + cross_f
+                if far is not None:
+                    # past the first part the folds keep their run and stand at one size (the sums above grow with sl_t)
+                    diag1 = math.sin(th * 2.0 + sl_t * 14.0 + 0.4) * 0.0046
+                    diag2 = math.sin(th * 3.0 - sl_t * 19.0 + 1.6) * 0.0032
+                    cross_f = math.cos(sl_t * 26.0 + th * 1.5) * 0.0026 * 0.35
+                    cross_f *= _smooth01(u_frac / SEAM_CLOSE_U) * _smooth01((1.0 - u_frac) / SEAM_CLOSE_U)
+                    fold += (diag1 + diag2 + cross_f) * far[1]
+                else:
+                    fold += gather + diag1 + diag2 + cross_f
 
             x = cx * (rad_x + fold)
             z = cz * (rad_z + fold) - 0.002

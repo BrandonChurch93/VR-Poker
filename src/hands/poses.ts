@@ -7,6 +7,7 @@ import { gripFor, type Grip } from "./grips";
 import { add, cross, norm, rot, sub } from "./math";
 import type { ThingShape } from "./port";
 import { HAND, handPoints, qFacing } from "./skeleton";
+import { shoulderOf } from "./sleeve";
 import { watchSpots, type WatchItem } from "./watch";
 import { handsTuning as T } from "./tuning";
 
@@ -26,7 +27,7 @@ export const CURLS = {
   loose: [0.5, 0.7, 0.7, 0.7, 0.7] as FiveFingers,
 };
 const sideX = (side: HandSide) => (side === "left" ? -1 : 1);
-const shoulder = (side: HandSide, c: ShowcaseConfig): Vec3 => [sideX(side) * 0.2, c.seat.tableHeightM + 0.3, c.seat.tableDiameterM / 2 + 0.3];
+const shoulder = (side: HandSide, c: ShowcaseConfig): Vec3 => shoulderOf(side, c);
 
 /** Palm down (or up), fingers from the shoulder toward a point on the table, tipped up by `pitch` radians. */
 export const reachTurn = (side: HandSide, c: ShowcaseConfig, target: Vec3, palm: "down" | "up" = "down", pitch = 0.15): Quat => {

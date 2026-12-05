@@ -8,6 +8,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { FiveFingers, HandSide, Pose } from "../src/core/world";
 import { HAND_PART, captureClayHandRest, disposeClayHandRig, poseClayHand, type ClayHandRig } from "../src/hands/clay-pose";
+import { SLEEVE_STRAIGHT, sleeveAim } from "../src/hands/sleeve";
 
 const OPEN: FiveFingers = [0, 0, 0, 0, 0];
 const WRIST: Pose = { p: [0.1, 0.9, -0.3], q: [0, 0, 0, 1] };
@@ -145,12 +146,38 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
         expect(sleeveParts.size).toBeGreaterThanOrEqual(2);
       });
 
-      it(`${side} hand, ${tier} tier: left alone the forearm changes nothing; turned, it carries the cuff and not the fingers`, async () => {
+      it(`${side} hand, ${tier} tier: run straight on the forearm changes nothing; left alone it is aimed at the elbow and the hand stays; turned, it carries the cuff and not the fingers`, async () => {
         const rig = await load(side, tier);
         const meshes = skinned(rig);
-        const errsStraight = poseClayHand(rig, side, WRIST, 0, OPEN);
+        // the sleeve run straight on from the hand: the forearm's bone is where the file has it, to the last bit
+        const errsStraight = poseClayHand(rig, side, WRIST, 0, OPEN, 0, SLEEVE_STRAIGHT);
+        expect(rig.forearm).toBeDefined();
+        expect(rig.forearm!.bone.quaternion.equals(rig.forearm!.restQ)).toBe(true);
+        expect(rig.forearm!.bone.position.equals(rig.forearm!.restP)).toBe(true);
         const straight = meshes.map((m) => sample(m, 37).map((i) => drawnAt(m, i)));
-        // the same pose, with the forearm named where it already is: nothing moves
+        // left alone (the page gives no forearm) the sleeve is aimed at the elbow (sleeve.ts): the same as that aim
+        // given by name, and the palm and the fingers are where they were with the sleeve straight
+        const errsAimed = poseClayHand(rig, side, WRIST, 0, OPEN, 0, sleeveAim(side, WRIST));
+        const aimed = meshes.map((m) => sample(m, 37).map((i) => drawnAt(m, i)));
+        const errsAlone = poseClayHand(rig, side, WRIST, 0, OPEN);
+        expect(errsAimed).toEqual(errsStraight);
+        expect(errsAlone).toEqual(errsStraight);
+        let handStayed = 0, sleeveWent = 0;
+        meshes.forEach((m, k) => {
+          const place = m.geometry.getAttribute("position");
+          sample(m, 37).forEach((i, n) => {
+            const now = drawnAt(m, i);
+            expect(now.distanceTo(aimed[k]![n]!)).toBeLessThan(1e-6);
+            if (sleevePart(m, i) === null && place.getZ(i) <= -0.004) {
+              expect(now.distanceTo(straight[k]![n]!)).toBeLessThan(1e-6);
+              handStayed++;
+            } else if (sleevePart(m, i) !== null && now.distanceTo(straight[k]![n]!) > 1e-4) sleeveWent++;
+          });
+        });
+        expect(handStayed).toBeGreaterThan(0);
+        // at this wrist the elbow is not straight behind the hand: the aim does turn the sleeve
+        expect(sleeveWent).toBeGreaterThan(0);
+        // the same pose again, with the forearm named straight: nothing moves from the straight one
         const errsSame = poseClayHand(rig, side, WRIST, 0, OPEN, 0, { p: [0, 0, 0], q: [0, 0, 0, 1] });
         expect(errsSame).toEqual(errsStraight);
         meshes.forEach((m, k) => sample(m, 37).forEach((i, n) => expect(drawnAt(m, i).distanceTo(straight[k]![n]!)).toBeLessThan(1e-6)));
@@ -186,7 +213,7 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
           expect(moved + stayed).toBeGreaterThan(0);
         });
         // and back: the sleeve runs straight on again
-        poseClayHand(rig, side, WRIST, 0, OPEN);
+        poseClayHand(rig, side, WRIST, 0, OPEN, 0, SLEEVE_STRAIGHT);
         meshes.forEach((m, k) => sample(m, 37).forEach((i, n) => expect(drawnAt(m, i).distanceTo(straight[k]![n]!)).toBeLessThan(1e-6)));
       });
     }

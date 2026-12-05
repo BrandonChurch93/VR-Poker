@@ -20,5 +20,6 @@ export { handsBench, clearances, skinDepth, thumbFromSeat, underFelt, type Bench
 export { handsTuning } from "./tuning";
 export { HAND, JOINT, handPoints, jointsOf } from "./skeleton";
 export { captureClayHandRest, isRoughHand, poseClayHand, disposeClayHandRig, CLAY_FINGERS, type ClayHandRig } from "./clay-pose";
+export { SLEEVE, SLEEVE_STRAIGHT, elbowFor, elbowOf, shoulderOf, sidewaysBend, sleeveAim, sleeveEnd } from "./sleeve";
 export * from "./table-port";
 export * from "./watch";
