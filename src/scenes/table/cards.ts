@@ -651,9 +651,49 @@ const qBetween = (a: Quat, b: Quat, s: number): Quat => {
 };
 
 /**
+ * From the turn `a` to the turn `b` with the card's FACE going the straight way: the face's normal (the
+ * card's own y) goes along the great arc from where `a` has it to where `b` has it, and the card turns about
+ * its own normal for what is left, both in step with `s`. So at every `s` the face's normal lies between
+ * its two ends, and a place that sees the face at neither end sees it at none between (the lead's B1008,
+ * Dec 5, 2026). `qBetween` turns about one axis for the whole of it, and where the turn about the normal is
+ * large that axis leans, and the normal swings out to the side on the way. MEASURED on the night of seed 2
+ * (the ends of every way, read from the drawn cards): Sal's normal swings 108.7 degrees between row and hand
+ * and the whole turn is 159.0 to 178.8 (his card lies with its long side to him and stands on end in his
+ * hand: near a half turn about the normal besides); Vince's 26.9 of a whole 27.3 to 48.3; Donnie's 100.3 of
+ * a whole 100.3 to 104.7. So Sal's alone went under 90 degrees on the way: by the holds' builder on the
+ * join's ad6669fb, three nights, 541 ticks to the place [-0.30, 1.05, 0.55] of the seat's box, the least
+ * 80.1; by tests/table.fansteps.test.ts on the code before this, 156 steps, the least 82.5.
+ */
+export const qFaceBetween = (a: Quat, b: Quat, s: number): Quat => {
+  const na = qTurn(a, [0, 1, 0]);
+  const nb = qTurn(b, [0, 1, 0]);
+  const axis = cross(na, nb);
+  const sin = Math.hypot(axis[0], axis[1], axis[2]);
+  const cos = na[0] * nb[0] + na[1] * nb[1] + na[2] * nb[2];
+  // The same normal at both ends (a turn about it alone), or the opposite one (no one straight way): one axis.
+  if (sin < 1e-6) return qBetween(a, b, s);
+  const swing = Math.atan2(sin, cos);
+  const about: Vec3 = [axis[0] / sin, axis[1] / sin, axis[2] / sin];
+  // `b` is `a` swung the whole way and then turned about `nb`: by how much.
+  const swung = qMul(qAxis(about, swing), a);
+  const rest = qMul(b, [-swung[0], -swung[1], -swung[2], swung[3]]);
+  // Which way round about the normal: a half turn is as short one way as the other, and Sal's is near one
+  // (MEASURED over the night of seed 2, the turn left about the normal between his row and his hand at the
+  // ends of 265 ways up: over 150 degrees in 159, under -150 in 53, to 178.0 on the one side of the half
+  // turn and -170.5 on the other; Vince's and Donnie's -41 to 41). So it is not the shorter way, which would
+  // go the other way round from one tick to the next as his hand moves: it is the way that is more than -90
+  // and at the most 270 degrees.
+  let twist = 2 * Math.atan2(rest[0] * nb[0] + rest[1] * nb[1] + rest[2] * nb[2], rest[3]);
+  while (twist > 1.5 * Math.PI) twist -= 2 * Math.PI;
+  while (twist <= -0.5 * Math.PI) twist += 2 * Math.PI;
+  return qUnit(qMul(qAxis(about, swing * s), qMul(qAxis(na, twist * s), a)));
+};
+
+/**
  * A fan card on its way: `share` of the straight line from its place in the row to its place in the hand (0 the
  * row, 1 the hand). `holdL` is the man's left hold now; the card keeps the row's turn while its middle is
- * farther than FAN_TURN_NEAR_M from it, and turns to the hand's over the rest (the shorter way round).
+ * farther than FAN_TURN_NEAR_M from it, and turns to the hand's over the rest, its face the straight way
+ * (`qFaceBetween`).
  */
 export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readonly<Vec3>): Pose => {
   const s = Math.min(1, Math.max(0, share));
@@ -663,7 +703,7 @@ export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readon
   const near = Math.hypot(p[0] - holdL[0], p[1] - holdL[1], p[2] - holdL[2]);
   const end = Math.hypot(inHand.p[0] - holdL[0], inHand.p[1] - holdL[1], inHand.p[2] - holdL[2]);
   const turn = near >= FAN_TURN_NEAR_M ? 0 : end >= FAN_TURN_NEAR_M ? s : Math.min(1, (FAN_TURN_NEAR_M - near) / (FAN_TURN_NEAR_M - end));
-  return { p, q: turn <= 0 ? row.q : qBetween(row.q, inHand.q, turn) };
+  return { p, q: turn <= 0 ? row.q : qFaceBetween(row.q, inHand.q, turn) };
 };
 
 const WAY_KEYS = ["fanUp", "fanOf", "fanDx", "fanDy", "fanDz", "fanI", "fanN", "fanSeat", "fanAt"] as const;
@@ -718,7 +758,7 @@ export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>,
   const near = Math.hypot(p[0] - holdL[0], p[1] - holdL[1], p[2] - holdL[2]);
   const end = Math.hypot(inHand.p[0] - holdL[0], inHand.p[1] - holdL[1], inHand.p[2] - holdL[2]);
   const turn = near >= FAN_TURN_NEAR_M ? 0 : end >= FAN_TURN_NEAR_M ? s : Math.min(1, (FAN_TURN_NEAR_M - near) / (FAN_TURN_NEAR_M - end));
-  return { p, q: turn <= 0 ? base.q : qBetween(base.q, inHand.q, turn) };
+  return { p, q: turn <= 0 ? base.q : qFaceBetween(base.q, inHand.q, turn) };
 };
 /**
  * A card with a way left has just been put on a path: the way is stretched so that it gives up RIDE_STEP_M a
