@@ -54655,6 +54655,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:27 AM MT",
    "file": "out/work/sound/rest-cuts/rest.E5.m03.take1/E5.09.wav"
+  },
+  "51219815fbe783a9a38889b07367120cad58ab5155e445e2f04290521254d153:small.en": {
+   "text": "Straight, five in a row, like ducks.",
+   "words": [
+    {
+     "w": "Straight,",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.84
+    },
+    {
+     "w": "five",
+     "start": 1.08,
+     "end": 1.4,
+     "p": 0.811
+    },
+    {
+     "w": "in",
+     "start": 1.4,
+     "end": 1.58,
+     "p": 0.967
+    },
+    {
+     "w": "a",
+     "start": 1.58,
+     "end": 1.66,
+     "p": 0.998
+    },
+    {
+     "w": "row,",
+     "start": 1.66,
+     "end": 2,
+     "p": 1
+    },
+    {
+     "w": "like",
+     "start": 2.22,
+     "end": 2.48,
+     "p": 0.997
+    },
+    {
+     "w": "ducks.",
+     "start": 2.48,
+     "end": 2.92,
+     "p": 0.961
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:28 AM MT",
+   "file": "audio/voice/source/A9.25.take1.wav"
+  },
+  "c07044dc3b69bfbb5bdb9974f8f14ba92bf09ba643aac17c248e9d5409f098bc:small.en": {
+   "text": "Straight five in a row like ducks",
+   "words": [
+    {
+     "w": "Straight",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.836
+    },
+    {
+     "w": "five",
+     "start": 0.6,
+     "end": 1.38,
+     "p": 0.101
+    },
+    {
+     "w": "in",
+     "start": 1.38,
+     "end": 1.54,
+     "p": 0.946
+    },
+    {
+     "w": "a",
+     "start": 1.54,
+     "end": 1.64,
+     "p": 0.999
+    },
+    {
+     "w": "row",
+     "start": 1.64,
+     "end": 1.98,
+     "p": 0.999
+    },
+    {
+     "w": "like",
+     "start": 1.98,
+     "end": 2.44,
+     "p": 0.863
+    },
+    {
+     "w": "ducks",
+     "start": 2.44,
+     "end": 2.9,
+     "p": 0.941
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:28 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.25.take1/A9.25.wav"
   }
  },
  "rows": {
@@ -76123,6 +76223,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:27 AM MT"
+  },
+  "A9.25": {
+   "id": "A9.25",
+   "piece": "rest9",
+   "take": "A9.25.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Straight — five in a row, like ducks.",
+   "cut": {
+    "file": "audio/voice/source/A9.25.take1.wav",
+    "start": 0.02,
+    "end": 3.36
+   },
+   "sha256": "c07044dc3b69bfbb",
+   "first": {
+    "model": "small.en",
+    "heard": "Straight five in a row like ducks",
+    "pass": true,
+    "want": [
+     "straight",
+     "five",
+     "in",
+     "a",
+     "row",
+     "like",
+     "ducks"
+    ],
+    "got": [
+     "straight",
+     "five",
+     "in",
+     "a",
+     "row",
+     "like",
+     "ducks"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:28 AM MT"
   }
  }
 }

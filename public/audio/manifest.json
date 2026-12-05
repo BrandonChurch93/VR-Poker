@@ -8492,6 +8492,69 @@
     ]
    }
   },
+  "A9.25": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A9.25",
+     "seconds": 3.34,
+     "loop": null,
+     "lufs": -18.6,
+     "peakDb": -1.2,
+     "index": 0,
+     "id": "A9.25",
+     "take": 1,
+     "source": "audio/voice/cuts/A9.25.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.23
+    },
+    "firstWordAfterSound": 0.191,
+    "words": [
+     {
+      "w": "Straight",
+      "start": 0.221,
+      "end": 0.684
+     },
+     {
+      "w": "five",
+      "start": 1.147,
+      "end": 1.429
+     },
+     {
+      "w": "in",
+      "start": 1.489,
+      "end": 1.529
+     },
+     {
+      "w": "a",
+      "start": 1.61,
+      "end": 1.63
+     },
+     {
+      "w": "row,",
+      "start": 1.69,
+      "end": 1.911
+     },
+     {
+      "w": "like",
+      "start": 2.294,
+      "end": 2.495
+     },
+     {
+      "w": "ducks.",
+      "start": 2.676,
+      "end": 3.038
+     }
+    ]
+   }
+  },
   "A9.26": {
    "kind": "line",
    "pieces": [
@@ -28279,6 +28342,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Trips!\" starts at 0.53 s, the file sounds from 0.03 s, 0.5 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A9.25",
+   "id": "A9.25",
+   "piece": "A9.25",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Straight\" starts at 0.221 s, the file sounds from 0.03 s, 0.191 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -59011,6 +59083,121 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Trips!\" starts at 0.53 s, the file sounds from 0.03 s, 0.5 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A9.25",
+    "piece": "A9.25",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A9.25.wav",
+    "gainDb": 0,
+    "seconds": 3.34,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.23
+     },
+     "firstWordAfterSound": 0.191,
+     "movedBy": {
+      "start": {
+       "w": "five",
+       "by": 0.033,
+       "timing": 1.18,
+       "tool": 1.147
+      },
+      "end": {
+       "w": "ducks.",
+       "by": 0.142,
+       "timing": 3.18,
+       "tool": 3.038
+      }
+     },
+     "words": [
+      {
+       "w": "Straight",
+       "start": 0.221,
+       "end": 0.684
+      },
+      {
+       "w": "five",
+       "start": 1.147,
+       "end": 1.429
+      },
+      {
+       "w": "in",
+       "start": 1.489,
+       "end": 1.529
+      },
+      {
+       "w": "a",
+       "start": 1.61,
+       "end": 1.63
+      },
+      {
+       "w": "row,",
+       "start": 1.69,
+       "end": 1.911
+      },
+      {
+       "w": "like",
+       "start": 2.294,
+       "end": 2.495
+      },
+      {
+       "w": "ducks.",
+       "start": 2.676,
+       "end": 3.038
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A9.25.ogg",
+      "bytes": 28587,
+      "sha256": "5aae32a6af5f8cfa",
+      "seconds": 3.34,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 160320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.340 s on disk against 3.340 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/opus/voice/A9.25.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A9.25.mp3",
+      "bytes": 27284,
+      "sha256": "6b0ce4bc7503c82c",
+      "seconds": 3.34,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 160320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.340 s on disk against 3.340 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -18.9,
+      "timing": "public/audio/mp3/voice/A9.25.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Straight\" starts at 0.221 s, the file sounds from 0.03 s, 0.191 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
