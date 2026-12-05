@@ -1735,6 +1735,15 @@ keep = np.where(usedp)[0]; remap = -np.ones(len(allV), dtype=np.int64); remap[ke
 allV, allpart, allcol, alluv = allV[keep], allpart[keep], allcol[keep], alluv[keep]
 allpolys = [tuple(int(remap[i]) for i in p) for p in allpolys]
 allshapes = {k: d[keep] for k, d in allshapes.items()}
+# the floor once more, on the whole file: the moves made after the floor above (the lids' follow, the seams pressed shut, the
+# rest's share taken out of a shape) had escaped it, and each was stored as a move. MEASURED Dec 5 on the film file of d66f88f4:
+# 24,130 of 582,414 stored moves lay under 0.02 mm, about 16 bytes each.
+_under = 0
+for _k, _d in allshapes.items():
+    _small = (np.linalg.norm(_d, axis=1) < LOOK["deltaFloorM"]) & (np.abs(_d).max(1) > 0)
+    _d[_small] = 0.0; _under += int(_small.sum())
+REC["shapes"]["movesUnderTheFloorStoredAsNone"] = _under
+REC["shapes"]["floorM"] = LOOK["deltaFloorM"]
 
 # ------------------------------------------------------------------ the toothpick: its own node, riding the lower lip
 TP = SC["toothpick"]
