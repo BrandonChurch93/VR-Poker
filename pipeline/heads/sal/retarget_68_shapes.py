@@ -2725,19 +2725,23 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 0] += sgn * 0.0068 * w_llip_lat
             D[:, 1] -= 0.0022 * w_llip_lat
 
-            # (d) Step 2b (#4): Eliminate dark corner-of-mouth blotch (keep mouth_interior tucked behind skin)
+            # (d) Step 4(g): Eliminate small dark triangle at the viewer's left (anatomical Right, sgn<0)
+            # inner corner of the mouth: tuck mouth_interior further back/inward and cushion the outer
+            # vermilion corner where upper and lower lips meet so no dark inner-pocket triangle shows.
             is_mint = np.array([str(p) == "mouth_interior" for p in part_arr], dtype=bool)
-            w_mint_cor = is_mint.astype(np.float64) * _sm(0.018, 0.028, ax)
-            D[:, 1] += 0.0040 * w_mint_cor
-            D[:, 0] -= sgn * 0.0030 * w_mint_cor
+            w_mint_cor = is_mint.astype(np.float64) * _sm(0.014, 0.024, ax)
+            D[:, 1] += 0.0075 * w_mint_cor
+            D[:, 0] -= sgn * 0.0055 * w_mint_cor
             w_cor_clean = (
                 is_skin.astype(np.float64)
-                * _sm(0.020, 0.028, ax) * (1.0 - _sm(0.036, 0.046, ax))
-                * _sm(-0.076, -0.068, z) * (1.0 - _sm(-0.058, -0.050, z))
-                * (1.0 - _sm(-0.018, -0.008, y))
+                * _sm(0.020, 0.028, ax) * (1.0 - _sm(0.040, 0.052, ax))
+                * _sm(-0.076, -0.068, z) * (1.0 - _sm(-0.056, -0.046, z))
+                * (1.0 - _sm(-0.014, 0.004, y))
             )
-            D[:, 1] -= 0.0026 * w_cor_clean
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.30 * w_cor_clean), D[:, 2])
+            # Extra cushion on anatomical Right (viewer's left, sgn < 0) where the dark corner triangle sits
+            right_tri_boost = 1.65 if sgn < 0.0 else 1.0
+            D[:, 1] -= 0.0036 * right_tri_boost * w_cor_clean
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.35 * w_cor_clean), D[:, 2])
 
             # (e) Step 4(b) & 4(c): Remove horizontal mid-cheek forward cliff in mouthSmile,
             # pull mouth corner well back into the cheek under the fold (P1) & wider toward
