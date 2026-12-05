@@ -223,8 +223,8 @@ export const createStage = (o: StageOptions) => {
     const named: ViewNumbers | null = free ? { from: free.place, aim: free.aim, up: [0, 1, 0], fovDegrees: free.fieldOfView } : viewName && g.views[viewName] ? g.views[viewName] : null;
     g.aim(named, world, width / height);
     const samples = config.tiers[tier].samples;
-    const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions, wristsBefore: game.wristsBefore };
-    g.draw(world, info);
+    const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
+    g.draw(world, { ...info, wristsBefore: game.wristsBefore });
     let unpaint = g.paint(diagnostic);
     const turn = Math.max(0, Math.floor(world.tick / ticksPerFrame(clock)));
     sampler.setSize(width, height);
@@ -240,7 +240,7 @@ export const createStage = (o: StageOptions) => {
         samples > 1
           ? ({ shutter }) => {
               unpaint();
-              g.draw(world, { ...info, shutter });
+              g.draw(world, { ...info, shutter, wristsBefore: game.wristsBefore });
               unpaint = g.paint(diagnostic);
             }
           : undefined,
