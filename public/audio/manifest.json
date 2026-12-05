@@ -7489,6 +7489,59 @@
     ]
    }
   },
+  "B1.03": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B1.03",
+     "seconds": 1.79,
+     "loop": null,
+     "lufs": -19,
+     "peakDb": -3.7,
+     "index": 0,
+     "id": "B1.03",
+     "take": 1,
+     "source": "audio/voice/cuts/B1.03.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.67
+    },
+    "firstWordAfterSound": 0.111,
+    "words": [
+     {
+      "w": "Check",
+      "start": 0.141,
+      "end": 0.402
+     },
+     {
+      "w": "from",
+      "start": 0.523,
+      "end": 0.664
+     },
+     {
+      "w": "the",
+      "start": 0.744,
+      "end": 0.804
+     },
+     {
+      "w": "quiet",
+      "start": 0.905,
+      "end": 1.287
+     },
+     {
+      "w": "one.",
+      "start": 1.488,
+      "end": 1.669
+     }
+    ]
+   }
+  },
   "B1.07": {
    "kind": "line",
    "pieces": [
@@ -13039,6 +13092,15 @@
    "why": [
     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"you.\" (score 0.001, at 1.048 to 1.108 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
     "the first word starts late after the file's first sound (Decision B48): \"Still\" starts at 0.241 s, the file sounds from 0.01 s, 0.231 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "B1.03",
+   "id": "B1.03",
+   "piece": "B1.03",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Check\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -41094,6 +41156,111 @@
       "timing": "public/audio/mp3/voice/B1.01.json"
      }
     }
+   },
+   {
+    "id": "B1.03",
+    "piece": "B1.03",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B1.03.wav",
+    "gainDb": 0,
+    "seconds": 1.79,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.67
+     },
+     "firstWordAfterSound": 0.111,
+     "movedBy": {
+      "start": {
+       "w": "one.",
+       "by": 0.108,
+       "timing": 1.38,
+       "tool": 1.488
+      },
+      "end": {
+       "w": "the",
+       "by": 0.064,
+       "timing": 0.74,
+       "tool": 0.804
+      }
+     },
+     "words": [
+      {
+       "w": "Check",
+       "start": 0.141,
+       "end": 0.402
+      },
+      {
+       "w": "from",
+       "start": 0.523,
+       "end": 0.664
+      },
+      {
+       "w": "the",
+       "start": 0.744,
+       "end": 0.804
+      },
+      {
+       "w": "quiet",
+       "start": 0.905,
+       "end": 1.287
+      },
+      {
+       "w": "one.",
+       "start": 1.488,
+       "end": 1.669
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B1.03.ogg",
+      "bytes": 16652,
+      "sha256": "7ef583fc0188c2cc",
+      "seconds": 1.79,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 85920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.790 s on disk against 1.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.7 dB against -3.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19,
+      "timing": "public/audio/opus/voice/B1.03.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B1.03.mp3",
+      "bytes": 14804,
+      "sha256": "fbc7568456345efc",
+      "seconds": 1.79,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 85920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.790 s on disk against 1.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.7 dB against -3.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.3,
+      "timing": "public/audio/mp3/voice/B1.03.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Check\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "B1.07",

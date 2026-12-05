@@ -20246,6 +20246,82 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:08 AM MT",
    "file": "out/work/sound/rest-cuts/A2.07.take1/A2.07.wav"
+  },
+  "1116d8106e1757097c140c7e623dcb6ff5084082dd2c5352b4968e7133a9f067:small.en": {
+   "text": "Check from the quiet one",
+   "words": [
+    {
+     "w": "Check",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.91
+    },
+    {
+     "w": "from",
+     "start": 0.52,
+     "end": 0.8,
+     "p": 0.987
+    },
+    {
+     "w": "the",
+     "start": 0.8,
+     "end": 0.98,
+     "p": 0.89
+    },
+    {
+     "w": "quiet",
+     "start": 0.98,
+     "end": 1.36,
+     "p": 0.928
+    },
+    {
+     "w": "one",
+     "start": 1.36,
+     "end": 1.74,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:09 AM MT",
+   "file": "audio/voice/source/B1.03.take1.wav"
+  },
+  "98a1be5dac4b6dd1cabe2abeb5aaa9029cf47ec7a94f0a4baed7bb8bd9a5799a:small.en": {
+   "text": "Check from the quiet one!",
+   "words": [
+    {
+     "w": "Check",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.874
+    },
+    {
+     "w": "from",
+     "start": 0.36,
+     "end": 0.66,
+     "p": 0.986
+    },
+    {
+     "w": "the",
+     "start": 0.66,
+     "end": 0.84,
+     "p": 0.743
+    },
+    {
+     "w": "quiet",
+     "start": 0.84,
+     "end": 1.2,
+     "p": 0.82
+    },
+    {
+     "w": "one!",
+     "start": 1.2,
+     "end": 1.58,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:09 AM MT",
+   "file": "out/work/sound/rest-cuts/B1.03.take1/B1.03.wav"
   }
  },
  "rows": {
@@ -27500,6 +27576,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:08 AM MT"
+  },
+  "B1.03": {
+   "id": "B1.03",
+   "piece": "rest9",
+   "take": "B1.03.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Check from the quiet one.",
+   "cut": {
+    "file": "audio/voice/source/B1.03.take1.wav",
+    "start": 0.14,
+    "end": 1.93
+   },
+   "sha256": "98a1be5dac4b6dd1",
+   "first": {
+    "model": "small.en",
+    "heard": "Check from the quiet one!",
+    "pass": true,
+    "want": [
+     "check",
+     "from",
+     "the",
+     "quiet",
+     "one"
+    ],
+    "got": [
+     "check",
+     "from",
+     "the",
+     "quiet",
+     "one"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:09 AM MT"
   }
  }
 }
