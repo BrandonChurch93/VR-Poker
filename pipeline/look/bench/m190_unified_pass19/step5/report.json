@@ -1,0 +1,32 @@
+{
+  "source": "public/models/sal/sal-head.film.glb",
+  "target": "/tmp/sal_head_hunyuan_standin.glb",
+  "out": "/tmp/step5_wrapped/sal_hunyuan_wrapped.glb",
+  "out_bytes": 9208304,
+  "point_count": 27680,
+  "uv_layers": 1,
+  "shape_count": 68,
+  "shape_names_sample": [
+    "eyeBlinkLeft",
+    "eyeLookDownLeft",
+    "eyeLookInLeft",
+    "eyeLookOutLeft",
+    "eyeLookUpLeft",
+    "...",
+    "viseme_O",
+    "viseme_U",
+    "sal_cigarClench"
+  ],
+  "target_has_bust": true,
+  "target_uniform_scale": 0.23155,
+  "proportion_scale_xyz": [
+    0.9772,
+    0.9993,
+    0.9653
+  ],
+  "surface_dist_mean_mm": 0.76,
+  "surface_dist_p95_mm": 2.97,
+  "target_had_color": false,
+  "baked_color_path": null,
+  "fallback_color_used": "source"
+}
