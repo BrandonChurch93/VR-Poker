@@ -20,6 +20,7 @@ import {
   servePalm, servePoseAt, serveSide, serveStart, serveWayOf, system, type Flat, type Landing,
 } from "../src/scenes/table";
 import { startNight } from "../src/capture/worldtake";
+import salPlaces from "../src/scenes/sal/built/places.json";
 
 const clock = clockNumbers();
 const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * clock.tickHz));
@@ -129,8 +130,17 @@ describe.each(TABLES)("the landing places on %s", (_name, make) => {
 
 describe("Sal's reach", () => {
   it("is the reach Sal's scene measured on his seated skeleton (ruling B368)", () => {
-    // src/scenes/sal/built/places.json, `reach`, at fd0c73de on agent/scene-sal-body. The file is not on
-    // this branch yet; when it is, this test reads it in place of these numbers.
+    // src/scenes/sal/built/places.json, `reach` (ruling B380, 2). Sal's scene writes the key; where the file
+    // has it, the table's numbers are compared with the file itself. Where the file has no `reach` yet (this
+    // branch until Sal's branch is merged), only the numbers below hold them, and the test says so.
+    const reach = (salPlaces as { reach?: { leanDeg: number; shoulder: { L: number[]; R: number[] }; palmM: number; fingertipM: number } }).reach;
+    if (reach) {
+      expect(SAL_REACH.leanDegrees).toBe(reach.leanDeg);
+      expect([...SAL_REACH.shoulder.left]).toEqual(reach.shoulder.L);
+      expect([...SAL_REACH.shoulder.right]).toEqual(reach.shoulder.R);
+      expect(SAL_REACH.palmM).toBe(reach.palmM);
+      expect(SAL_REACH.fingertipM).toBe(reach.fingertipM);
+    } else console.log("STATED: src/scenes/sal/built/places.json has no `reach` on this commit; SAL_REACH is compared with the numbers written in this test only.");
     expect(SAL_REACH.leanDegrees).toBe(25);
     expect(SAL_REACH.shoulder.left).toEqual([0.3313, 0.9484, -0.6092]);
     expect(SAL_REACH.shoulder.right).toEqual([-0.3347, 0.9478, -0.6079]);

@@ -7,7 +7,9 @@
 //                     serve's `uid` (a buy of several: `<uid>.2`, `<uid>.3`; kinds.ts, BOUGHT), owned by the
 //                     player, and started on a way that ends on the tick the phase ends: `since` + the ticks
 //                     of shop.slideAcrossSeconds. From then it is a plain loose thing the hands can take.
-//   world.shop.gone   the orders the shop's rule sends away this tick: every thing of each is set `away`.
+//   world.shop.gone   what the shop sends away this tick, each an order's `uid` or a `made` row's `id`:
+//                     every thing of each is set `away`.
+//   world.shop.made   what a use of a bought thing made this tick: the things are made (`makeMade`).
 //
 // Where it lands is landing.ts: on the felt if its footprint has a clear place there, else by the floor.
 //   On the felt: it leaves Sal over the rail beside his left hand (`serveStart`), is carried over what lies
@@ -25,10 +27,10 @@
 import type { Quat, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import { config } from "../../core/config";
-import { BOUGHT, hasKind, kindOf, type Kind } from "./kinds";
+import { BOUGHT, hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
 import { SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
-import { halfOf, makeThing, wake } from "./things";
+import { halfOf, makeThing, radiusOf, wake } from "./things";
 import { START_FILL } from "./setup";
 import { footprintOf, foundSteps, insideGrew, insideHolds, landingAgain, landingQ, tableState, type Carry, type Found, type Landing, type TableState } from "./landing";
 
@@ -145,10 +147,80 @@ export const comesOutAt = (kind: Kind, place: Flat): Flat => {
   return [from[0] + dx * s, from[1] + dz * s];
 };
 
+interface MadeRow { id: string; kind: string; count: number; from: string }
 interface ShopFeed {
   serve: { uid: string; item: string; phase: string; since: number } | null;
   gone: readonly string[];
+  made?: readonly MadeRow[];
 }
+
+/**
+ * WHAT A USE MAKES (rulings B367, 4 and B380, 7; the names settled with the shop's builder): the shop names
+ * for one tick, in `world.shop.made`, what a use of a bought thing made: the loose quarters out of a cracked
+ * roll, a print out of the camera, one cracker off the string. The table makes the things here, on the tick
+ * after: `count` things of `kind`, with the ids `<id>`, `<id>.2` ... (`madeIds`), owned by the player, each
+ * marked `data.made` (the row's id) and `data.from` (the thing they come out of).
+ *
+ * Where, when what they come out of is used up on the same tick (the row's `from` is in `world.shop.gone`: a
+ * roll cracked): where it was. A lone thing is made at its middle; several are laid in a row along its
+ * longest side, inside its length, each one its own thickness higher than the one before, so no two are made
+ * in one another.
+ * Where, when it stays (a print out of the camera, one cracker off the string): beside it, off the end of its
+ * longest side that is nearer the player, `MADE.besideM` clear of it, at its height, so nothing is made
+ * inside a thing that is still there and nothing is pushed out of it.
+ * Either way they are let go there with no speed, wherever `from` is (on the felt or in a hand): from then
+ * they are plain loose things, and the things' own rules let them fall and come to rest.
+ * A row that names no kind of the table's, no thing in the world, or an id already made, makes nothing.
+ */
+export const MADE = {
+  /** The most things one row makes (the shop's own rule is 9: shop.maxLooseOfAKind). */
+  countMost: 9,
+  /** How far clear of the thing it came out of a thing is made, when that thing stays, in metres. */
+  besideM: 0.005,
+} as const;
+export const madeIds = (id: string, count: number): string[] => boughtIds(id, count);
+
+const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] => {
+  if (!row || typeof row.id !== "string" || row.id === "" || typeof row.kind !== "string" || !hasKind(row.kind) || typeof row.from !== "string") return [];
+  const count = Math.min(MADE.countMost, Math.floor(Number(row.count)));
+  if (!(count >= 1)) return [];
+  const from = things.list.find((t) => t && t.id === row.from);
+  if (!from || !hasKind(from.kind) || !from.p.every(Number.isFinite)) return [];
+  const ids = madeIds(row.id, count);
+  if (things.list.some((t) => t && (ids.includes(t.id) || t.data?.made === row.id))) return [];
+  const kind = kindOf(row.kind);
+  const size = kindOf(from.kind).size;
+  // The longest side of what they come out of, in the room.
+  const axis = size[0] >= size[1] && size[0] >= size[2] ? 0 : size[2] >= size[1] ? 2 : 1;
+  const unit: Vec3 = [0, 0, 0];
+  unit[axis] = 1;
+  const q = qUnit(from.q);
+  const along = qTurn(q, unit);
+  // Each keeps the turn of what it comes out of about the upright axis, and stands as its kind stands.
+  const ahead = qTurn(q, [1, 0, 0]);
+  const yaw = Math.atan2(-ahead[2], ahead[0]);
+  // Off its end: level, toward the player (who sits at +z); an axis that stands upright gives no end, so straight toward the player.
+  let off: Vec3 = [along[0], 0, along[2]];
+  const flatLength = Math.hypot(off[0], off[2]);
+  off = flatLength > 0.3 ? [off[0] / flatLength, 0, off[2] / flatLength] : [0, 0, 1];
+  if (off[2] < 0) off = [-off[0], 0, -off[2]];
+  const out: Thing[] = [];
+  for (let n = 0; n < count; n++) {
+    const step = count === 1 ? 0 : ((n + 0.5) / count - 0.5) * size[axis];
+    const at: Vec3 = [from.p[0] + along[0] * step, from.p[1] + along[1] * step + n * kind.size[1], from.p[2] + along[2] * step];
+    const t = makeThing(things, row.kind, at, { id: ids[n], q: landingQ(Number.isFinite(yaw) ? yaw : 0), owner: "You", where: "air", data: { made: row.id, from: row.from } });
+    if (!usedUp) {
+      // Clear of it by their outlines seen from above, and by the rounds the things push apart by.
+      const ownHalf = Math.max(kind.size[0], kind.size[2]) / 2;
+      const far = Math.max(size[axis] / 2 + ownHalf, kind.flat ? 0 : radiusOf(from) + radiusOf(t)) + MADE.besideM;
+      const row2 = (n - (count - 1) / 2) * (Math.min(kind.size[0], kind.size[2]) + MADE.besideM);
+      t.p = [from.p[0] + off[0] * far + off[2] * row2, from.p[1], from.p[2] + off[2] * far - off[0] * row2];
+    }
+    wake(t);
+    out.push(t);
+  }
+  return out;
+};
 
 const slideTicksOf = (clock: ClockNumbers): number => Math.max(1, Math.round(config.shop.slideAcrossSeconds * clock.tickHz));
 
@@ -358,11 +430,20 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
   const things = world.things;
   const feed: ShopFeed = world.shop;
   if (!feed) return;
-  for (const uid of Array.isArray(feed.gone) ? feed.gone : []) {
+  // What a use made, and whether what it came out of is used up on this same tick.
+  const made = Array.isArray(feed.made) ? feed.made : [];
+  const gone: readonly string[] = Array.isArray(feed.gone) ? feed.gone : [];
+  for (const row of made) makeMade(things, row, Boolean(row) && gone.includes(row.from));
+  for (const uid of gone) {
     for (const t of things.list) {
-      if (!t || t.data?.bought !== uid || t.where === "away") continue;
+      // `gone` names an order (every thing of it goes) or a row of `made` (every thing it made goes).
+      if (!t || (t.data?.bought !== uid && t.data?.made !== uid) || t.where === "away") continue;
       // A thing in a hand is never taken out of it: the shop's rule sends away only what is out of view.
-      if (t.heldBy !== null) continue;
+      // But what a use was made out of on this tick is used up, in a hand or not (a roll of quarters cracked).
+      if (t.heldBy !== null) {
+        if (!made.some((row) => row && row.from === t.id)) continue;
+        t.heldBy = null;
+      }
       t.where = "away";
       t.v = [0, 0, 0];
       t.w = [0, 0, 0];
