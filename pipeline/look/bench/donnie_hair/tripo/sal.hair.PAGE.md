@@ -1,6 +1,6 @@
 # Sal's hair piece: the page for his head builder
 
-Written 1:45 PM MT by the hair's builder. Every number below is MEASURED from the files named, unless it is marked STATED. The files themselves never go into git; they are in `/tmp/tripo/out/hair/`.
+Written 2:12 PM MT by the hair's builder. Every number below is MEASURED from the files named, unless it is marked STATED. The files themselves never go into git; they are in `/tmp/tripo/out/hair/`.
 
 Made by: `sh tripo_hair_all.sh /tmp/tripo sal /tmp/tripo/out/hair 10000 1600 -1e9 -1e9 535`
 
@@ -30,7 +30,7 @@ Made by: `sh tripo_hair_all.sh /tmp/tripo sal /tmp/tripo/out/hair 10000 1600 -1e
 
 ## Scale and origin
 
-The piece is in his file's own frame and units, untouched. STATED by his head builder: 535 mm to a unit; origin not stated to the hair's builder (UNKNOWN here); what he stated instead: eye line Y 0.492, X 0.0, front of the eye Z +0.249. STATED by him: the piece is joined into his `head` mesh and atlas (no draw more), and the sizes fit his room (no re-cut for size).
+The piece is in his file's own frame and units, untouched. STATED by his head builder: 498.95 (his correction of about 1:57 PM MT, after his iris-alignment step; he stated 535 at 1:06 PM MT and 520.36 at about 1:52 PM MT) mm to a unit; origin X -0.0018, Y up 0.4738, Z front 0.1993 in the file's frame (his correction of about 1:57 PM MT; eye line Y 0.492, X 0.0, front of the eye Z +0.249 stated at 1:06 PM MT). STATED by him: the piece would be joined into his `head` mesh and atlas (no draw more), and the sizes fit his room. STATED by the lead (B1042 (3)): his head's builder tried this set at about 2:02 PM MT and did NOT keep it: turned 42 degrees either way the crown splits into an island with 15 to 25 px of skin through it from the seat at 3x, patches of 20 to 40 px above and behind the ear, a jagged open edge at the nape; cause stated by him, the rigid shell against his fitted scalp (-5.40 mm at the 5th hundredth to +5.98 at the 95th). Sal's own hair stays; no more work on this piece unless the lead asks.
 
 ## Material
 

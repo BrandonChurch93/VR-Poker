@@ -308,3 +308,15 @@ Texels to a mm (5th / middle / 95th hundredth over the triangles): Donnie rough 
 STATED from the three `views.jpg`: each still holds the three hair columns with the same outline in every view. Vince: the dark speck is not seen in the rough front view. Donnie: the upright dark line is not seen; the thin wavy dark line at the lower back edge, seen from in front with no head inside, is in both tiers (B1021 (1): judged on the head, not cut here). Sal: the thin line across the opening in the rough front view is as before.
 
 UNKNOWN: how any tier draws in the game or on its reduced head; whether the sideburns' tips pass B1017 (4)'s count (it is read on the head builder's still from the seat, not here); what the head builder's dots count reads on these pictures.
+
+## B1042: Sal's piece not kept; a tool to lay a piece on a head builder's own scalp (2:06 to 2:12 PM MT)
+
+STATED by the lead (B1042 (3)): Sal's head builder tried the 1:46 PM set at about 2:02 PM MT and did not keep it. Turned 42 degrees either way the crown splits into an island with 15 to 25 px of skin through it from the seat at 3x; patches of 20 to 40 px above and behind the ear from the side; a jagged open edge at the nape. Cause stated by him: the rigid shell against his fitted scalp, -5.40 mm at the 5th hundredth to +5.98 at the 95th. Sal's own hair stays. `sal.hair.PAGE.md` now carries this and his head's origin as he stated it.
+
+The cause is in the piece's make and holds for all three men: the piece is the outside of the hair as it stands in the Tripo file, with no scalp under it, in the file's frame. One scale and one origin put it on another head rigidly.
+
+`tripo_hair_fit.py` (new): moves the points of a piece so that it follows a scalp given as `co` and `tri`. The edge points within `--pull` mm of the scalp (the hairline) are laid on it; that move is carried into the piece as a harmonic field; wherever the scalp then comes nearer than `--gap` mm the points are pushed out along the scalp's normal, the push spread over `--reach` mm; the rim's second ring moves with its edge points; normals and tangents turn with the surface. Points, triangles, unwrapping and order do not change, so the pictures stand. It writes `<stem>.fit.npz`, `<stem>.fit.glb` and `<stem>.fit.json` with the distances before and after.
+
+MEASURED so far: the tool's mechanics only, on a made-up scalp (an ellipsoid fitted to Vince's hair with a ripple, which is not a head): the laid edge ends 0.0 mm from it, no point of the piece under it, none short of its gap; the GLB written holds the same POSITION, NORMAL and TANGENT as the npz. That says the tool runs and does what its steps say; it says nothing of a real head.
+
+UNKNOWN: what it does on Vince's or Donnie's scalp. Both head builders were asked at 2:08 PM MT for their scalp (skin with no hair, `co` and `tri`), its frame and the gap they want; nothing has come yet. Corrected here: the rim's second ring stands 0.003 units under the edge, which is 1.4 mm on Vince and 1.6 mm on Donnie, not the 3 mm written in those two messages.
