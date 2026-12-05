@@ -1,0 +1,14 @@
+list read: THE LIST READ (297 items, from public/audio/manifest.json on disk): 162 of 657 lines last their voice files' lengths, as
+seed 1987: brought ticks 0, turn past 15 on 0, largest turn 0.0 (tick 0); bend most 46.896 (tick 10208); off solved most 36.6 (tick 6995)
+seed 2: brought ticks 3, turn past 15 on 0, largest turn 14.7 (tick 8317); bend most 74.999 (tick 8319); off solved most 55.1 (tick 8319)
+    tick 8317 (step 6452): brought 0.345, bend 74.999, turn 14.7, off solved 19.1
+    tick 8318 (step 6453): brought 0.211, bend 74.999, turn 9.3, off solved 39.1
+    tick 8319 (step 6454): brought 0.078, bend 74.999, turn 5.7, off solved 55.1
+seed 5: brought ticks 3, turn past 15 on 0, largest turn 12.0 (tick 10722); bend most 74.999 (tick 10724); off solved most 54.8 (tick 10724)
+    tick 10722 (step 8857): brought 0.263, bend 74.999, turn 12.0, off solved 20.9
+    tick 10723 (step 8858): brought 0.195, bend 74.999, turn 10.5, off solved 38.6
+    tick 10724 (step 8859): brought 0.067, bend 74.999, turn 5.9, off solved 54.8
+seed 9: brought ticks 3, turn past 15 on 1, largest turn 17.0 (tick 9294); bend most 74.999 (tick 9296); off solved most 55.1 (tick 9296)
+    tick 9294 (step 7429): brought 0.413, bend 74.999, turn 17.0, off solved 17.4
+    tick 9295 (step 7430): brought 0.223, bend 74.999, turn 8.3, off solved 39.2
+    tick 9296 (step 7431): brought 0.086, bend 74.999, turn 5.4, off solved 55.1
