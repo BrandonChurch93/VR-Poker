@@ -16500,6 +16500,86 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:27 AM MT",
    "file": "out/work/sound/rest-cuts/A7.06.take1/A7.06.wav"
+  },
+  "540680117671e7131d5adb9760539b8343ae094a097af7a61f7c194829c09c93:small.en": {
+   "text": "God's coming!",
+   "words": [
+    {
+     "w": "God's",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.914
+    },
+    {
+     "w": "coming!",
+     "start": 0.46,
+     "end": 0.78,
+     "p": 0.906
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:27 AM MT",
+   "file": "audio/voice/source/A2.03.take1.wav"
+  },
+  "540680117671e7131d5adb9760539b8343ae094a097af7a61f7c194829c09c93:medium.en": {
+   "text": "Card's coming!",
+   "words": [
+    {
+     "w": "Card's",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.574
+    },
+    {
+     "w": "coming!",
+     "start": 0.52,
+     "end": 0.76,
+     "p": 0.984
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:27 AM MT",
+   "file": "audio/voice/source/A2.03.take1.wav"
+  },
+  "d5ffedc008a5928c693f6cd89510254868406878e0b08c0c7f80593daf3564aa:small.en": {
+   "text": "God's coming!",
+   "words": [
+    {
+     "w": "God's",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.931
+    },
+    {
+     "w": "coming!",
+     "start": 0.38,
+     "end": 0.68,
+     "p": 0.803
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:27 AM MT",
+   "file": "out/work/sound/rest-cuts/A2.03.take1/A2.03.wav"
+  },
+  "d5ffedc008a5928c693f6cd89510254868406878e0b08c0c7f80593daf3564aa:medium.en": {
+   "text": "God's coming!",
+   "words": [
+    {
+     "w": "God's",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.66
+    },
+    {
+     "w": "coming!",
+     "start": 0.42,
+     "end": 0.7,
+     "p": 0.959
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:27 AM MT",
+   "file": "out/work/sound/rest-cuts/A2.03.take1/A2.03.wav"
   }
  },
  "rows": {
