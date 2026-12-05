@@ -187,6 +187,8 @@ describe("the table drawn as plain shapes, with no browser", () => {
     const material = face.material as THREE.MeshStandardMaterial;
     expect(material.isMeshStandardMaterial).toBe(true);
     expect(material.emissiveIntensity).toBe(0);
+    // Its words are never read mirrored from under the lifted corner (the lead's B881).
+    expect(material.side, "the ranking card's face is drawn on its upper side only").toBe(THREE.FrontSide);
     expect((material.map as THREE.DataTexture).image.width).toBeGreaterThan(100);
     const { widthM, heightM, shrink } = face.userData.readAt as { widthM: number; heightM: number; shrink: number };
     const plane = (face.geometry as THREE.PlaneGeometry).parameters;

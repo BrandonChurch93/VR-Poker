@@ -7,9 +7,10 @@
 // is read against the place it was drawn at on the tick before.
 // What is held:
 //   - the table's own steps: where the man's left hold itself went 60 mm or less in the tick, no card of his
-//     steps 80 mm or more, and the steps over 60 mm of the whole night are TABLE_OVER_MOST or fewer: a holding
-//     line of 1 where 0 is asked (B832, 3), for the one step MEASURED: Sal's fan closing from five cards to two
-//     on the tick he lays it down for his own draw, 60.2 mm at tick 46164, card.51, Sal's builder's to mend;
+//     steps 80 mm or more, and the steps over 60 mm of the whole night are TABLE_OVER_MOST, 0 (B832, 3). The one
+//     step there was (Sal's fan closing from five cards to two on the tick he lays it down for his own draw,
+//     60.2 mm at tick 46164, card.51) is gone: a card on its way down is drawn as the card of the fan it was
+//     when it was laid (`fanI` of `fanN`, cards.ts layFanOnItsWay), so the fan does not close up on that tick;
 //   - a card that stands (its face more than 26 degrees off lying) is in the hand: its middle within 0.15 m of
 //     the man's left hold, as tests/join.oneglass.test.ts holds for the cards of a fan (here for a card on its
 //     way down in the row too);
@@ -22,8 +23,9 @@
 // was one step of the whole way from the row to the hand, up to about 0.49 m for Sal.
 // THE WORLD'S OWN PLACE of the same cards (`t.p`, at the seat's fixed hold, which a reader of the world such as
 // kit/notes/pace-against-drawn.probe.ts reads) goes the same way: no step of it over 60 mm on the same night.
-// Not in this count, and not mended here: a card laid down and sent on a path on the same tick (a discard, a
-// fold, a gather from the hand); it is on a path, and this test reads the cards no path moves.
+// Not in this count: a card laid down and sent on a path on the same tick (a discard, a fold, a gather from
+// the hand); it is on a path, and this test reads the cards no path moves. Those are counted as drawn, with
+// every other thing, in tests/table.loosesteps.test.ts.
 // THE DRAWER KEEPS NOTHING (B818, 3): how far a card is on its way is in the world (`data.fanUp` of the card,
 // moved by the table's step), so the cards are drawn at the same places at a tick whether every tick before it
 // was drawn or none was. Held by the second test at ticks where a card is in the middle of its way.
@@ -61,12 +63,11 @@ const STEP_MOST_M = 0.06;
 /** No step of the table's own is this long, metres (the lead's bar for the largest step of all is 0.1: B785, 4). */
 const TABLE_LARGEST_UNDER_M = 0.08;
 /**
- * A HOLDING LINE, NOT THE BAR (the lead's B832 (3), Dec 5, 2026): what is asked is 0 steps over 60 mm. One step
- * is let through until its owner's mend: Sal, 60.2 mm, tick 46164, card.51, "dealer draws", his fan closing
- * from five cards to two on the tick it starts down. Its owner is Sal's builder (his B798 (3)); this goes to 0
- * in the commit after his mend.
+ * What is asked (the lead's B832 (3), Dec 5, 2026): 0 steps over 60 mm. It stood at 1 as a holding line for
+ * Sal's 60.2 mm at tick 46164 (card.51, "dealer draws") until the cards on their way down kept their place in
+ * the fan they were laid from; MEASURED after that: 0, the largest 57.6 mm.
  */
-const TABLE_OVER_MOST = 1;
+const TABLE_OVER_MOST = 0;
 /** A card that stands has its middle this near the man's left hold, at the most (tests/join.oneglass.test.ts). */
 const IN_HAND_M = 0.15;
 
@@ -120,7 +121,7 @@ const sceneOf = async () => {
 };
 
 describe("a card of a man goes between his row and his hand over ticks (B528, B785 4)", () => {
-  it(`rough, the whole night of seed ${SEED}: by the table no card of a man steps ${TABLE_LARGEST_UNDER_M * 1000} mm or more in a tick, its steps over ${STEP_MOST_M * 1000} mm are ${TABLE_OVER_MOST} or fewer, a standing card is in the hand, and no face is shown`, async () => {
+  it(`rough, the whole night of seed ${SEED}: by the table no card of a man steps ${TABLE_LARGEST_UNDER_M * 1000} mm or more in a tick, its steps over ${STEP_MOST_M * 1000} mm are ${TABLE_OVER_MOST}, a standing card is in the hand, and no face is shown`, async () => {
     expect(FAN_WAY_TICKS).toBeGreaterThanOrEqual(6);
     const read = await readTheList();
     const scene = await sceneOf();
