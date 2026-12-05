@@ -17114,6 +17114,34 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 1:30 AM MT",
    "file": "out/work/sound/rest-cuts/rest.A13.m02.take1/A13.01.wav"
+  },
+  "4d3c209ecf0f460541c0e327dbea9bc297f98fddb183b744a08a748bcd4738bf:small.en": {
+   "text": "Mine",
+   "words": [
+    {
+     "w": "Mine",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.738
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:30 AM MT",
+   "file": "audio/voice/source/A7.12.take1.wav"
+  },
+  "e6967a6ff73cfc9b6f499c049afea95b3250c17d384f90afc3c56713ecb207a1:small.en": {
+   "text": "Mine.",
+   "words": [
+    {
+     "w": "Mine.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.716
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:30 AM MT",
+   "file": "out/work/sound/rest-cuts/A7.12.take1/A7.12.wav"
   }
  },
  "rows": {
@@ -22462,6 +22490,44 @@
      "always",
      "been",
      "you"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:30 AM MT"
+  },
+  "A7.12": {
+   "id": "A7.12",
+   "piece": "rest9",
+   "take": "A7.12.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Mine.",
+   "cut": {
+    "file": "audio/voice/source/A7.12.take1.wav",
+    "start": 0.16,
+    "end": 0.91
+   },
+   "sha256": "e6967a6ff73cfc9b",
+   "first": {
+    "model": "small.en",
+    "heard": "Mine.",
+    "pass": true,
+    "want": [
+     "mine"
+    ],
+    "got": [
+     "mine"
     ],
     "missing": [],
     "twice": [],

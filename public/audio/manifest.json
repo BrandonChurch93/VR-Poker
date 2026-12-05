@@ -5558,6 +5558,39 @@
     ]
    }
   },
+  "A7.12": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A7.12",
+     "seconds": 0.75,
+     "loop": null,
+     "lufs": -21.9,
+     "peakDb": -3.8,
+     "index": 0,
+     "id": "A7.12",
+     "take": 1,
+     "source": "audio/voice/cuts/A7.12.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.63
+    },
+    "firstWordAfterSound": 0.092,
+    "words": [
+     {
+      "w": "Mine.",
+      "start": 0.122,
+      "end": 0.466
+     }
+    ]
+   }
+  },
   "A9.09": {
    "kind": "line",
    "pieces": [
@@ -35179,6 +35212,88 @@
      "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Vince, again.\"; small.en heard \"Ah, Vince, again.\"; medium.en heard \"Ah, Vince again.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
      "the first word starts late after the file's first sound (Decision B48): \"Vince,\" starts at 0.843 s, the file sounds from 0.03 s, 0.813 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "A7.12",
+    "piece": "A7.12",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A7.12.wav",
+    "gainDb": 0,
+    "seconds": 0.75,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.63
+     },
+     "firstWordAfterSound": 0.092,
+     "movedBy": {
+      "start": {
+       "w": "Mine.",
+       "by": 0.278,
+       "timing": 0.4,
+       "tool": 0.122
+      },
+      "end": {
+       "w": "Mine.",
+       "by": 0.094,
+       "timing": 0.56,
+       "tool": 0.466
+      }
+     },
+     "words": [
+      {
+       "w": "Mine.",
+       "start": 0.122,
+       "end": 0.466
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A7.12.ogg",
+      "bytes": 6893,
+      "sha256": "106483c86f250fba",
+      "seconds": 0.75,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.750 s on disk against 0.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.8 dB against -4.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -21.9,
+      "timing": "public/audio/opus/voice/A7.12.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A7.12.mp3",
+      "bytes": 6548,
+      "sha256": "3066bc7cd8fbed93",
+      "seconds": 0.75,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 36000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.750 s on disk against 0.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.3 dB against -4.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -22.3,
+      "timing": "public/audio/mp3/voice/A7.12.json"
+     }
+    }
    },
    {
     "id": "A9.09",
