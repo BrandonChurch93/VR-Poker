@@ -1,0 +1,128 @@
+{
+ "made": "Dec 5, 2026, 19:43 UTC",
+ "agent": "vince_head_builder",
+ "commit": "685c5e09eedeb6693d9981c16335b535853a574f",
+ "changes": "0",
+ "what": "left: the film tier of the still head, alone, his left profile through the old head's proof camera. right: a copy of P2's profile. Same metres a pixel; P2's eye line and its eyeball's middle column where the old head's pairs laid them",
+ "sourceFile": {
+  "name": "vince_head_tripo_e754451b.glb",
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "note": "Brandon's Tripo head, outside git (lead's B971)"
+ },
+ "filmSha256": "c4fd41a45234d8371661bb9dd803d7f9198eae1559925ad39adbbc79d589d0e5",
+ "roughSha256": "2afa6ae6a9816bdc70a66787f273401717f90e27881220cb3388ab8c1949c0a0",
+ "tiers": {
+  "film": {
+   "file": "vince-tripo-still.film.glb",
+   "bytes": 1456652,
+   "points": 25748,
+   "triangles": 46056,
+   "charts": 126,
+   "middleEdgeMm": 4.32,
+   "neckStripsEvened": 3,
+   "pointsBeforeSeams": 22998,
+   "neckPoints": 124,
+   "neckTriangles": 124,
+   "picture": 2048,
+   "pictureBytes": 352435,
+   "neckRgb": [
+    203,
+    120,
+    111
+   ],
+   "boxM": [
+    [
+     -0.137,
+     -0.244,
+     -0.2436
+    ],
+    [
+     0.1369,
+     0.1868,
+     0.0951
+    ]
+   ],
+   "cutEdgeM": {
+    "lowestY": -0.1873,
+    "highestY": -0.128,
+    "x": [
+     -0.0611,
+     0.0617
+    ],
+    "z": [
+     -0.1544,
+     -0.0254
+    ]
+   },
+   "sha256": "c4fd41a45234d8371661bb9dd803d7f9198eae1559925ad39adbbc79d589d0e5"
+  },
+  "rough": {
+   "file": "vince-tripo-still.rough.glb",
+   "bytes": 391796,
+   "points": 6651,
+   "triangles": 11614,
+   "charts": 39,
+   "middleEdgeMm": 8.63,
+   "neckStripsEvened": 0,
+   "pointsBeforeSeams": 5793,
+   "neckPoints": 60,
+   "neckTriangles": 60,
+   "picture": 1024,
+   "pictureBytes": 105341,
+   "neckRgb": [
+    204,
+    120,
+    111
+   ],
+   "boxM": [
+    [
+     -0.1369,
+     -0.244,
+     -0.2433
+    ],
+    [
+     0.1369,
+     0.1874,
+     0.0947
+    ]
+   ],
+   "cutEdgeM": {
+    "lowestY": -0.1873,
+    "highestY": -0.128,
+    "x": [
+     -0.0611,
+     0.0617
+    ],
+    "z": [
+     -0.1542,
+     -0.0267
+    ]
+   },
+   "sha256": "2afa6ae6a9816bdc70a66787f273401717f90e27881220cb3388ab8c1949c0a0"
+  }
+ },
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "jpegQuality": 90,
+ "sha256": "f40dd3eb8308abfb72e8984d43154b177ddb2f8bf23d55e0359d5f629c052930",
+ "engine": "Cycles, CPU",
+ "light": "Cycles, CPU; the old head's proof lamp and even sky (pipeline/heads/vince/vince.json proofs.lamp), one wide lamp from his upper left front; in the view from the side it burns at proofs.lampSide.wattsShare. The head alone, no body, no eyeballs: nothing in the picture is mirrored.",
+ "metresPerPixel": 0.0006086956521739131,
+ "sheetEyeLineRow": 392.64285714285717,
+ "sheetZeroCol": 348.565,
+ "samples": 64,
+ "view": {
+  "centreM": [
+   0,
+   0.06,
+   -0.045
+  ],
+  "heightM": 0.56,
+  "direction": [
+   1,
+   0,
+   0
+  ],
+  "lampWattsShare": 0.5499999808065547
+ }
+}
