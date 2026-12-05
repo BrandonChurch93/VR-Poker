@@ -6,6 +6,10 @@
 Everything here is read from the finished .glb files themselves (the film one for the shape tests), except the
 stretch of the skin and of the mustache, which build_head.py measures on the same points before export.
 
+`--tier rough` runs the shape tests on the rough file instead (B546 (7)). Its parts are joined into two meshes, so
+they are first taken apart again by the point attribute `_PART` (split_parts); stretch is then measured here, on the
+file's own triangles, since the build's record holds the film tier's.
+
 What counts as passing through:
   tooth / tongue  a point of the teeth, gums or tongue lying deeper than `tolMm` inside the head's tissue
                   (behind the surface of the skin or the mouth's lining, on the side its faces look away from)
@@ -83,8 +87,64 @@ def load(path):
             v = list(p.vertices)
             for k in range(1, len(v) - 1):
                 tris.append((v[0], v[k], v[k + 1]))
-        out[o.name] = dict(P=P * 1000.0, shapes=sh, tris=np.array(tris), centre=t * 1000.0, col=col)
+        out[o.name] = dict(P=P * 1000.0, shapes=sh, tris=np.array(tris), centre=t * 1000.0, col=col, co=np.array([v.co[:] for v in me.vertices]))
     return out          # millimetres, in the head's own frame as Blender reads it: x his left, -y forward, z up
+
+
+def split_parts(G, path):
+    """The rough file joins its parts into two meshes (`head`, `mouth`); the point attribute `_PART` says which part
+    each point is, by the numbers in the node's `extras.partNumbers`. This takes them apart again, by that attribute as
+    it stands in the file, so that the measures made on the film file's separate parts are made here on the same parts:
+    `head` = skin and the mouth's lining, `mustache`, `teeth_upper`, `teeth_lower`, `gums` (gums and tongue). Hair and
+    brows are left out, as they are separate there. Returns what was found."""
+    raw = open(path, "rb").read()
+    n = struct.unpack("<I", raw[12:16])[0]
+    j = json.loads(raw[20:20 + n]); bin_ = raw[20 + n + 8:]
+
+    def acc(i, width):
+        a = j["accessors"][i]; v = j["bufferViews"][a["bufferView"]]
+        off = v.get("byteOffset", 0) + a.get("byteOffset", 0); stride = v.get("byteStride", 4 * width)
+        rows = np.frombuffer(bin_, np.uint8, stride * (a["count"] - 1) + 4 * width, off)
+        if stride == 4 * width:
+            return rows.view("<f4").reshape(a["count"], width).astype(float)
+        return np.array([rows[k * stride:k * stride + 4 * width].view("<f4") for k in range(a["count"])], float)
+    found = {}
+    parts = {}
+    for nd in j["nodes"]:
+        if nd.get("name") not in ("head", "mouth") or "mesh" not in nd:
+            continue
+        pr = j["meshes"][nd["mesh"]]["primitives"]
+        assert len(pr) == 1 and "_PART" in pr[0]["attributes"], nd["name"] + ": one primitive with _PART is expected"
+        part = np.rint(acc(pr[0]["attributes"]["_PART"], 1)[:, 0]).astype(int)
+        pos = acc(pr[0]["attributes"]["POSITION"], 3)
+        src = G[nd["name"]]
+        # the points must be in Blender in the order they have in the file, or the attribute would name the wrong ones
+        assert len(part) == len(src["P"]), f"{nd['name']}: {len(part)} points in the file, {len(src['P'])} read"
+        gap = float(np.abs(src["co"] - np.stack([pos[:, 0], -pos[:, 2], pos[:, 1]], 1)).max())
+        assert gap < 1e-5, f"{nd['name']}: points not in the file's order ({gap} m apart)"
+        parts[nd["name"]] = (part, nd["extras"]["partNumbers"])
+        found[nd["name"]] = dict(points=len(part), partNumbers=nd["extras"]["partNumbers"], pointsByPart={k: int((part == v).sum()) for k, v in nd["extras"]["partNumbers"].items()})
+
+    def sub(src, part, numbers):
+        sel = np.isin(part, numbers); idx = np.where(sel)[0]
+        re = -np.ones(len(sel), int); re[idx] = np.arange(len(idx))
+        t = src["tris"]; keep = sel[t].all(1)
+        return dict(P=src["P"][idx], shapes={n_: d[idx] for n_, d in src["shapes"].items()}, tris=re[t[keep]], centre=src["centre"],
+                    col=None if src["col"] is None else src["col"][idx], part=part[idx]), int((sel[t].any(1) & ~keep).sum())
+    straddle = {}
+    part, num = parts["head"]
+    whole = G["head"]
+    G["mustache"], straddle["mustache"] = sub(whole, part, [num["mustache"]])
+    G["head"], straddle["head"] = sub(whole, part, [num["skin"], num["mouth_interior"]])
+    G["head"]["lining"] = G["head"]["part"] == num["mouth_interior"]
+    part, num = parts["mouth"]
+    whole = G.pop("mouth")
+    G["teeth_upper"], straddle["teeth_upper"] = sub(whole, part, [num["teeth_upper"]])
+    G["teeth_lower"], straddle["teeth_lower"] = sub(whole, part, [num["teeth_lower"]])
+    G["gums"], straddle["gums"] = sub(whole, part, [num["gums"], num["tongue"]])
+    found["trianglesWithPointsOfTwoParts"] = straddle
+    found["pointsTakenApart"] = {k: len(G[k]["P"]) for k in ("head", "mustache", "teeth_upper", "teeth_lower", "gums")}
+    return found
 
 
 def bvh_of(P, tris):
@@ -98,6 +158,13 @@ def depth_inside(bvh, Q):
         hit, n, fi, dist = bvh.find_nearest(Vector(q))
         out[i] = -float((Vector(q) - hit).dot(n)); face[i] = fi
     return out, face
+
+
+def along_skin(Q, tris, faces, dif):
+    """the part of each point's parting `dif` that lies in the plane of the skin's triangle `faces[i]`, as `Q` has it."""
+    a, b, c = Q[tris[faces, 0]], Q[tris[faces, 1]], Q[tris[faces, 2]]
+    n = np.cross(b - a, c - a); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
+    return np.linalg.norm(dif - (dif * n).sum(1)[:, None] * n, axis=1)
 
 
 def stretch_of(P, tris, shapes, over, under):
@@ -153,7 +220,11 @@ def main():
                      shapesByPart={k: len(v) for k, v in names.items() if v})
         M["files"][tier] = facts
 
-    G = load(f"{base}.film.glb")
+    tier = arg("--tier", "film")
+    G = load(f"{base}.{tier}.glb")
+    M["measuredOn"] = dict(tier=tier, file=os.path.relpath(f"{base}.{tier}.glb", ROOT))
+    if "mustache" not in G:
+        M["measuredOn"]["partsTakenApartByPART"] = split_parts(G, f"{base}.{tier}.glb")
     head = G["head"]
     HP, HT = head["P"], head["tris"]
     eyes = {k: G[k]["centre"] for k in ("eyeball_L", "eyeball_R")}
@@ -166,6 +237,8 @@ def main():
     lin = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
     hc = head["col"]
     is_lining_v = (np.abs(hc - lin(dark)).max(1) < 0.02) | (np.abs(hc - dark).max(1) < 0.02)
+    if "lining" in head:            # the rough file says which points are the lining
+        is_lining_v = head["lining"]
     lining_f = is_lining_v[HT].all(1)
     M["liningShareOfHeadFaces"] = round(float(lining_f.mean()), 3)
     M["atRest"] = dict(
@@ -208,7 +281,11 @@ def main():
     per = {}
     through = []
     through_lining = []
-    worst_slide = (None, 0.0); worst_hang = (None, 0.0)
+    worst_slide = (None, 0.0); worst_hang = (None, 0.0); worst_along = (None, 0.0)
+    # shapes never played alone (donnie.json pieces.mustache.follow.builtWith): the piece is built for them as they are
+    # played, so alone they say nothing of its ride; they are judged under playedTogether below, and what they do alone
+    # is set down apart
+    not_alone = sorted(D["pieces"]["mustache"].get("follow", {}).get("builtWith", {}))
     for name in want:
         d = head["shapes"].get(name)
         if d is None:
@@ -241,13 +318,19 @@ def main():
         s_on = float(sl[on_lip].max()) if on_lip.any() else 0.0
         s_off = float(sl[~on_lip].max()) if (~on_lip).any() else 0.0
         row["mustacheSlideOnLipMm"] = round(s_on, 2)
+        # the part of that which lies along the skin (the rest is the piece standing further off the skin or nearer it)
+        al = along_skin(Q, HT, ufi, dm - ds)
+        a_on = float(al[on_lip].max()) if on_lip.any() else 0.0
+        row["mustacheSlideAlongTheSkinOnLipMm"] = round(a_on, 2)
+        if a_on > worst_along[1]:
+            worst_along = (name, a_on)
         # does the skin come out through the mustache (a point of it that stood off the skin now lies under it), and
         # does its tucked edge over the lip lift clear of the skin
         mdep = depth_inside(bvh, mu["P"] + dm)[0]
         und = mu_out & (mdep > TOL)
         if und.any():
             row["mustachePointsUnderSkin"] = dict(points=int(und.sum()), deepestMm=round(float(mdep[und].max()), 2))
-            if mdep[und].max() > worst_under[2]:
+            if mdep[und].max() > worst_under[2] and name not in not_alone:
                 worst_under = (name, int(und.sum()), float(mdep[und].max()))
         lift = mu_edge & on_lip
         if lift.any():
@@ -260,9 +343,17 @@ def main():
         if s_off > worst_hang[1]:
             worst_hang = (name, s_off)
         per[name] = row
-    M["mustache"].update(worstSlideOnTheLipMm=round(worst_slide[1], 2), worstSlideShape=worst_slide[0],
+    alone = [(r["mustacheSlideOnLipMm"], r["mustacheSlideAlongTheSkinOnLipMm"], n) for n, r in per.items() if n not in not_alone]
+    M["mustache"].update(shapesNeverPlayedAlone=not_alone,
+                         ofTheShapesPlayedAlone=dict(worstSlideOnTheLipMm=max(alone)[0], worstSlideShape=max(alone)[2],
+                                                     worstSlideAlongTheSkinOnTheLipMm=max(a[1:] for a in alone)[0], worstSlideAlongTheSkinShape=max(a[1:] for a in alone)[1],
+                                                     shapesOver1MmAlongTheSkin={n: a for s_, a, n in alone if a > 1.0}),
+                         worstSlideAlongTheSkinOnTheLipMm=round(worst_along[1], 2), worstSlideAlongTheSkinShape=worst_along[0],
+                         slideNote="worstSlideOnTheLipMm is how far a point of the piece over the lip parts from the skin straight behind it, in any direction; AlongTheSkin is the part of that lying in the skin's own plane there, as the shape leaves it",
+                         worstSlideOnTheLipMm=round(worst_slide[1], 2), worstSlideShape=worst_slide[0],
                          skinComesThrough=dict(worstShape=worst_under[0], points=worst_under[1], deepestMm=round(worst_under[2], 2),
-                                               shapes=sorted(n for n, r in per.items() if "mustachePointsUnderSkin" in r)),
+                                               shapes=sorted(n for n, r in per.items() if "mustachePointsUnderSkin" in r and n not in not_alone),
+                                               ofTheShapesNeverPlayedAloneWhenPlayedAlone={n: per[n].get("mustachePointsUnderSkin", dict(points=0, deepestMm=0.0)) for n in not_alone if n in per}),
                          edgeOverTheLipLiftsClearMm=round(worst_lift[1], 2), edgeLiftShape=worst_lift[0],
                          hangingEndsWorstPartingFromSkinBeneathMm=round(worst_hang[1], 2), hangingEndsWorstShape=worst_hang[0],
                          hangingNote="the ends hang past the corners of the mouth; they are stuck to the upper lip and cheek, not to the skin under them, which drops with the jaw")
@@ -281,6 +372,7 @@ def main():
         lift = mu_edge & on_lip
         st_ = D["stretch"]
         row = dict(mustacheSlideOnLipMm=round(float(sl[on_lip].max()), 2), mustacheSlideOnLipMeanMm=round(float(sl[on_lip].mean()), 2),
+                   mustacheSlideAlongTheSkinOnLipMm=round(float(along_skin(HP + d, HT, ufi, dm - ds)[on_lip].max()), 2),
                    mustacheEndsPartingMm=round(float(sl[~on_lip].max()), 2),
                    mustachePointsUnderSkin=int(und.sum()), mustacheEdgeLiftMm=round(max(float((-mdep[lift]).max()), 0.0), 2),
                    skinStretch=stretch_of(HP, HT, {"+": d}, st_["stretchedOver"], st_["squeezedUnder"])["+"],
@@ -379,6 +471,10 @@ def main():
     M["presets"] = pres
     rec = json.load(open(rec_path))
     st = rec["stretch"]
+    if tier != "film":              # the build's record holds the film tier's; here the file's own triangles are measured
+        skin_t = HT[~lining_f]
+        st = stretch_of(HP, skin_t, {n_: head["shapes"][n_] for n_ in want if n_ in head["shapes"]}, D["stretch"]["stretchedOver"], D["stretch"]["squeezedUnder"])
+        rec = dict(rec, mustacheStretch=stretch_of(mu["P"], mu["tris"], {n_: mu["shapes"][n_] for n_ in want if n_ in mu["shapes"]}, D["stretch"]["stretchedOver"], D["stretch"]["squeezedUnder"]))
     M["stretch"] = dict(note="per shape at value 1, on the skin's triangles: the largest and smallest stretch of any triangle (1 = unchanged), the 99th and 1st hundredths, and the share of triangles stretched past %.2f or squeezed under %.2f" % (D["stretch"]["stretchedOver"], D["stretch"]["squeezedUnder"]),
                         perShape=st, worst=max(((n, v["worstStretch"]) for n, v in st.items()), key=lambda e: e[1]),
                         worst99=max(((n, v["stretch99"]) for n, v in st.items()), key=lambda e: e[1]))
