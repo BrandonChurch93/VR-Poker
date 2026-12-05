@@ -1,0 +1,135 @@
+{
+ "commit": "80ca0bb3d2c2b61ae4f1506867f3497e6eb47bed",
+ "changes": 0,
+ "what": "B492 (3)(d), B493 (6): the neck's lower edge cut level and held still. The rough tier's thinning and merging is the next commit.",
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "MEASURED": {
+  "whatTheDarkPointsWere": "the lowest row of the head's skin: 74 points at 209.2 to 222.6 mm under the eye line, every other one high and low, tucked in under the row above in the front half (42.8 to 55 mm from the neck's axis; the row above 62 to 72), and carried down by jawOpen by up to 11.38 mm",
+  "edgeBefore_bd2456d7": {
+   "film": {
+    "points": 74,
+    "underEyeLineMm": [
+     209.2,
+     222.6
+    ],
+    "fromAxisMm": [
+     42.8,
+     62.0
+    ],
+    "mostMoveInAnyShapeMm": 11.38
+   }
+  },
+  "edgeNow": {
+   "film": {
+    "points": 75,
+    "underEyeLineMm": [
+     220.0,
+     220.0
+    ],
+    "fromAxisMm": [
+     62.0,
+     62.0
+    ],
+    "mostMoveInAnyShapeMm": 0.003
+   },
+   "rough": {
+    "points": 47,
+    "underEyeLineMm": [
+     219.99,
+     220.03
+    ],
+    "fromAxisMm": [
+     61.85,
+     62.16
+    ],
+    "mostMoveInAnyShapeMm": 0.033
+   },
+   "axisMm": [
+    0,
+    92
+   ],
+   "rule": "the file's head mesh, points welded by place, edges used by one triangle, lower than 190 under the eye line"
+  },
+  "files": {
+   "film": {
+    "bytes": 9209968,
+    "points": 29628
+   },
+   "rough": {
+    "bytes": 2911552,
+    "points": 7940
+   }
+  },
+  "roughTierNotYetCut": {
+   "triangles": 14884,
+   "draws": 11
+  },
+  "jawOpenStretch": {
+   "before": {
+    "stretch99": 2.887,
+    "squeezedShare": 0.0901
+   },
+   "now": {
+    "stretch99": 2.887,
+    "squeezedShare": 0.0927
+   }
+  },
+  "stations": "the ten half-widths at 80 to 160 under the eye line read the same as at bd2456d7 (stations__80ca0bb3.json)",
+  "inTheFrontPack": "the pack's frame ends 215 mm under the eye line; the edge at 220 is under it, so the front halves show no edge; before, the saw's high points (209 to 215) stood in the frame",
+  "toneStepAtTheChinsLowerEdge_B531_2a": {
+   "rule": "rest front render, luminance down a column 7 px wide at five places across the chin; the row of the steepest darkening over 2 mm between 120 and 180 under the eye line; three renders that differ only in the wide lamp's turn",
+   "mmUnderEyeLineOfTheEdge_atXmm_-40_-20_0_20_40": {
+    "lamp -34 (the proofs')": [
+     135.0,
+     140.0,
+     140.5,
+     136.5,
+     135.0
+    ],
+    "lamp -64": [
+     136.5,
+     140.0,
+     140.5,
+     136.5,
+     134.5
+    ],
+    "lamp -4": [
+     135.0,
+     140.0,
+     141.0,
+     137.5,
+     136.0
+    ]
+   },
+   "answer": "the edge stays on the skin within 1.5 mm with the lamp turned 30 degrees either way: it is the skin, not the light",
+   "andNotItsColour": "no paint lobe lies lower than 90 under the eye line; the points there carry the plain skin colour",
+   "whereOnTheSkin": "at the middle line the surface leans 15 degrees forward at 127 under, is upright at 137, and leans 11 to 17 degrees back from 139 to 149: a turn of 18 degrees within 4 mm, with six rows of points bunched between 138 and 144",
+   "cause": "STATED from the code, not yet tried: underJaw's outline takes full hold at fullMm 140 under; the chin above it keeps the template's own curve, and the two meet at an angle there"
+  }
+ },
+ "notYetAsTheSheet": [
+  "the tone step across the chin's lower edge at 135 to 141 under the eye line stands as before (measured above; the chin's form is a later step)",
+  "the hair's lower edge is sawn (step 7)",
+  "everything in the laugh and the rest that differed at bd2456d7 still differs: this commit changes the skin lower than 192 under the eye line only"
+ ]
+}

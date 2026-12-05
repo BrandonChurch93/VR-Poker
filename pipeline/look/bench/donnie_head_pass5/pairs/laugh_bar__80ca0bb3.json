@@ -1,0 +1,325 @@
+{
+ "sheet": {
+  "eye": {
+   "openingAtIrisMiddlePx": {
+    "rest": [
+     30.89,
+     30.41
+    ],
+    "laugh": [
+     22.43,
+     20.67
+    ]
+   },
+   "laughOverRest": 0.703,
+   "laughByColumnPx": {
+    "pictureLeft": {
+     "-24": 12.76,
+     "-16": 20.84,
+     "-8": 22.52,
+     "0": 22.43,
+     "8": 21.15,
+     "16": 18.68,
+     "24": 46.1
+    },
+    "pictureRight": {
+     "-24": 14.83,
+     "-16": 17.41,
+     "-8": 19.84,
+     "0": 20.67,
+     "8": 20.25,
+     "16": 18.68,
+     "24": 17.17
+    }
+   },
+   "restByColumnPx": {
+    "pictureLeft": {
+     "-24": 25.38,
+     "-16": 21.31,
+     "-8": 28.67,
+     "0": 30.89,
+     "8": 29.89,
+     "16": 27.69,
+     "24": 35.78
+    },
+    "pictureRight": {
+     "-24": 22.38,
+     "-16": 20.7,
+     "-8": 19.78,
+     "0": 30.41,
+     "8": 29.24,
+     "16": 27.05,
+     "24": 26.29
+    }
+   },
+   "sumOverSevenColumnsLaughOverRest": 0.781
+  },
+  "mouth": {
+   "widePx": 204,
+   "tallPx": 65.6,
+   "wideOverTall": 3.11,
+   "cornersMmFromMiddle": [
+    51.0,
+    50.5
+   ],
+   "upperTeethPx": 19.0,
+   "overFace": {
+    "row": 424,
+    "faceEdgesPx": [
+     95,
+     506
+    ],
+    "faceWidePx": 411,
+    "mouthOverFace": 0.496
+   }
+  },
+  "lowerTeeth": {
+   "pixels": 454,
+   "columns": [
+    250,
+    330
+   ],
+   "seenOnTheMiddleColumn": true,
+   "rowsAtColumnsFromTheMiddle": {
+    "-40": [
+     476,
+     481
+    ],
+    "-20": [
+     482,
+     490
+    ],
+    "0": [
+     485,
+     492
+    ],
+    "20": [
+     485,
+     488
+    ],
+    "40": null
+   }
+  },
+  "mustacheInTheLaugh": {
+   "topUnderEyeLineMm": 58.0,
+   "lowerEdgeAtMiddleUnderEyeLineMm": 75.5,
+   "noseBaseUnderEyeLineMm": 54.5,
+   "topLessNoseBaseMm": 3.5,
+   "heightAtMiddleMm": 18.0,
+   "ends": {
+    "pictureLeft": {
+     "outerEndMmFromMiddle": 62.5,
+     "lowestMm": 97.0,
+     "endLessMiddleLowerEdgeMm": 21.5
+    },
+    "pictureRight": {
+     "outerEndMmFromMiddle": 67.5,
+     "lowestMm": 97.0,
+     "endLessMiddleLowerEdgeMm": 21.5
+    }
+   },
+   "bowEndLessMiddleLowerEdgeMm": 21.5
+  },
+  "mustacheAtRest": {
+   "topUnderEyeLineMm": 64.5,
+   "lowerEdgeAtMiddleUnderEyeLineMm": 80.5,
+   "noseBaseUnderEyeLineMm": 53.5,
+   "topLessNoseBaseMm": 11.0,
+   "heightAtMiddleMm": 16.5,
+   "ends": {
+    "pictureLeft": {
+     "outerEndMmFromMiddle": 54.5,
+     "lowestMm": 102.0,
+     "endLessMiddleLowerEdgeMm": 21.5
+    },
+    "pictureRight": {
+     "outerEndMmFromMiddle": 57.5,
+     "lowestMm": 102.5,
+     "endLessMiddleLowerEdgeMm": 22.0
+    }
+   },
+   "bowEndLessMiddleLowerEdgeMm": 21.5
+  }
+ },
+ "render": {
+  "eye": {
+   "openingAtIrisMiddlePx": {
+    "rest": [
+     31.03,
+     31.12
+    ],
+    "laugh": [
+     21.87,
+     21.92
+    ]
+   },
+   "laughOverRest": 0.705,
+   "laughByColumnPx": {
+    "pictureLeft": {
+     "-24": 29.05,
+     "-16": 20.92,
+     "-8": 22.41,
+     "0": 21.87,
+     "8": 21.17,
+     "16": 19.51,
+     "24": 31.54
+    },
+    "pictureRight": {
+     "-24": 18.48,
+     "-16": 20.06,
+     "-8": 14.69,
+     "0": 21.92,
+     "8": 21.97,
+     "16": 20.76,
+     "24": 28.82
+    }
+   },
+   "restByColumnPx": {
+    "pictureLeft": {
+     "-24": 29.42,
+     "-16": 24.93,
+     "-8": 23.67,
+     "0": 31.03,
+     "8": 30.43,
+     "16": 24.86,
+     "24": 26.25
+    },
+    "pictureRight": {
+     "-24": 27.61,
+     "-16": 30.53,
+     "-8": 23.32,
+     "0": 31.12,
+     "8": 31.11,
+     "16": 24.4,
+     "24": 29.08
+    }
+   },
+   "sumOverSevenColumnsLaughOverRest": 0.808
+  },
+  "mouth": {
+   "widePx": 202,
+   "tallPx": 65.9,
+   "wideOverTall": 3.07,
+   "cornersMmFromMiddle": [
+    50.5,
+    50.0
+   ],
+   "upperTeethPx": 13.0,
+   "overFace": {
+    "row": 424,
+    "faceEdgesPx": [
+     91,
+     508
+    ],
+    "faceWidePx": 417,
+    "mouthOverFace": 0.484
+   }
+  },
+  "lowerTeeth": {
+   "pixels": 870,
+   "columns": [
+    260,
+    399
+   ],
+   "seenOnTheMiddleColumn": true,
+   "rowsAtColumnsFromTheMiddle": {
+    "-40": [
+     481,
+     483
+    ],
+    "-20": [
+     483,
+     490
+    ],
+    "0": [
+     485,
+     491
+    ],
+    "20": [
+     483,
+     517
+    ],
+    "40": [
+     481,
+     513
+    ]
+   }
+  },
+  "mustacheInTheLaugh": {
+   "topUnderEyeLineMm": 58.5,
+   "lowerEdgeAtMiddleUnderEyeLineMm": 73.5,
+   "noseBaseUnderEyeLineMm": 56.5,
+   "topLessNoseBaseMm": 2.0,
+   "heightAtMiddleMm": 15.5,
+   "ends": {
+    "pictureLeft": {
+     "outerEndMmFromMiddle": 65.5,
+     "lowestMm": 96.5,
+     "endLessMiddleLowerEdgeMm": 23.0
+    },
+    "pictureRight": {
+     "outerEndMmFromMiddle": 66.0,
+     "lowestMm": 96.0,
+     "endLessMiddleLowerEdgeMm": 22.5
+    }
+   },
+   "bowEndLessMiddleLowerEdgeMm": 23.0
+  },
+  "mustacheAtRest": {
+   "topUnderEyeLineMm": 64.5,
+   "lowerEdgeAtMiddleUnderEyeLineMm": 80.5,
+   "noseBaseUnderEyeLineMm": 53.0,
+   "topLessNoseBaseMm": 11.5,
+   "heightAtMiddleMm": 16.5,
+   "ends": {
+    "pictureLeft": {
+     "outerEndMmFromMiddle": 55.5,
+     "lowestMm": 101.5,
+     "endLessMiddleLowerEdgeMm": 21.0
+    },
+    "pictureRight": {
+     "outerEndMmFromMiddle": 55.5,
+     "lowestMm": 102.0,
+     "endLessMiddleLowerEdgeMm": 21.5
+    }
+   },
+   "bowEndLessMiddleLowerEdgeMm": 21.0
+  }
+ },
+ "theBar": {
+  "1 eye opening, laugh over rest": {
+   "sheet": 0.703,
+   "render": 0.705
+  },
+  "1b eye seen over seven columns, laugh over rest": {
+   "sheet": 0.781,
+   "render": 0.808
+  },
+  "2 mouth opening, width over height": {
+   "sheet": 3.11,
+   "render": 3.07
+  },
+  "3 lower teeth, pixels and whether on the middle column": {
+   "sheet": [
+    454,
+    true
+   ],
+   "render": [
+    870,
+    true
+   ]
+  },
+  "4 mustache top less nose base, mm": {
+   "sheet": 3.5,
+   "render": 2.0
+  },
+  "5 bow: end less middle lower edge, mm (picture's left)": {
+   "sheet": 21.5,
+   "render": 23.0
+  },
+  "6 mouth's width over the face's width on the corners' row": {
+   "sheet": 0.496,
+   "render": 0.484
+  }
+ }
+}
