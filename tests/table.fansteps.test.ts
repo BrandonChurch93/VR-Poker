@@ -1,0 +1,273 @@
+// A CARD GOES BETWEEN A MAN'S ROW AND HIS HAND OVER TICKS, NOT IN ONE (the lead's rulings B528, B753 (2) and
+// B785 (4), Dec 5, 2026). One whole night (`night.first`, seed 2, the made-up player playing the player's
+// moves; the sound's list read first as the page reads it, `readTheList`: the page's night, B818 4) is stepped
+// tick by tick on the rough tier, the headset's; at every tick the three built men and the
+// table are drawn, and for every card of a man that no path moves (in his fan, or in his row, where a fan is
+// laid down and taken up from) the place the table draws it at (its row of the one instanced mesh `every card`)
+// is read against the place it was drawn at on the tick before.
+// What is held:
+//   - the table's own steps: where the man's left hold itself went 60 mm or less in the tick, no card of his
+//     steps 80 mm or more, and the steps over 60 mm of the whole night are TABLE_OVER_MOST or fewer: a holding
+//     line of 1 where 0 is asked (B832, 3), for the one step MEASURED: Sal's fan closing from five cards to two
+//     on the tick he lays it down for his own draw, 60.2 mm at tick 46164, card.51, Sal's builder's to mend;
+//   - a card that stands (its face more than 26 degrees off lying) is in the hand: its middle within 0.15 m of
+//     the man's left hold, as tests/join.oneglass.test.ts holds for the cards of a fan (here for a card on its
+//     way down in the row too);
+//   - a card not turned face up never shows its face to the seat on its way (B723: FACE_AWAY_DEGREES of
+//     src/scenes/men/holds.ts, to every tested place of the seat's box).
+// A step with the hold itself over 60 mm is the man's own (his hand goes that far in the tick with the cards in
+// it): counted and printed, not held here (MEASURED 5: Donnie's left hold going 95 mm or more on the first tick
+// of an idle, with his five cards in it).
+// Before the way (MEASURED by this test's count on the cards of the fan alone): every laying down and taking up
+// was one step of the whole way from the row to the hand, up to about 0.49 m for Sal.
+// THE DRAWER KEEPS NOTHING (B818, 3): how far a card is on its way is in the world (`data.fanUp` of the card,
+// moved by the table's step), so the cards are drawn at the same places at a tick whether every tick before it
+// was drawn or none was. Held by the second test at ticks where a card is in the middle of its way.
+// No browser and nothing rendered: the scene's own objects are read, as tests/join.oneglass.test.ts reads them.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { FACE_AWAY_DEGREES, faceToSeat } from "../src/scenes/men/holds";
+import { readTheList } from "../src/sound/testing/listread";
+import { FAN_WAY_TICKS } from "../src/scenes/table/cards";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+const SEED = 2;
+/** B528: no thing goes further than this in a tick, metres. */
+const STEP_MOST_M = 0.06;
+/** No step of the table's own is this long, metres (the lead's bar for the largest step of all is 0.1: B785, 4). */
+const TABLE_LARGEST_UNDER_M = 0.08;
+/**
+ * A HOLDING LINE, NOT THE BAR (the lead's B832 (3), Dec 5, 2026): what is asked is 0 steps over 60 mm. One step
+ * is let through until its owner's mend: Sal, 60.2 mm, tick 46164, card.51, "dealer draws", his fan closing
+ * from five cards to two on the tick it starts down. Its owner is Sal's builder (his B798 (3)); this goes to 0
+ * in the commit after his mend.
+ */
+const TABLE_OVER_MOST = 1;
+/** A card that stands has its middle this near the man's left hold, at the most (tests/join.oneglass.test.ts). */
+const IN_HAND_M = 0.15;
+
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  const cards = every! as THREE.InstancedMesh;
+  return {
+    cards,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+describe("a card of a man goes between his row and his hand over ticks (B528, B785 4)", () => {
+  it(`rough, the whole night of seed ${SEED}: by the table no card of a man steps ${TABLE_LARGEST_UNDER_M * 1000} mm or more in a tick, its steps over ${STEP_MOST_M * 1000} mm are ${TABLE_OVER_MOST} or fewer, a standing card is in the hand, and no face is shown`, async () => {
+    expect(FAN_WAY_TICKS).toBeGreaterThanOrEqual(6);
+    const read = await readTheList();
+    const scene = await sceneOf();
+    const cards = scene.cards;
+    try {
+      const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const m = new THREE.Matrix4();
+      const holds: Record<Man, THREE.Object3D> = { Sal: builtSalState().man!.body.holds.L, Vince: builtVinceState().man!.body.holds.L as THREE.Object3D, Donnie: builtDonnieState().man!.body.holds.L as THREE.Object3D };
+      const holdAt = (): Record<Man, THREE.Vector3> => ({ Sal: holds.Sal.getWorldPosition(new THREE.Vector3()), Vince: holds.Vince.getWorldPosition(new THREE.Vector3()), Donnie: holds.Donnie.getWorldPosition(new THREE.Vector3()) });
+      let before = new Map<string, [number, number, number]>();
+      let holdWas: Record<Man, THREE.Vector3> | null = null;
+      const tables: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      const hands: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      const byAction = new Map<string, number>();
+      const handTicks = new Set<string>();
+      let largest = 0;
+      let largestAt = "";
+      let tableLargest = 0;
+      let tableLargestAt = "";
+      let ticks = 0;
+      let steps = 0;
+      let onWay = 0;
+      let far = 0;
+      let farAt = "";
+      let faceLeast = 180;
+      let faceAt = "";
+      for (let i = 0; i < 400000 && !world.game.over; i++) {
+        n.engine.step(1);
+        scene.draw(world, SEED);
+        ticks += 1;
+        const holdNow = holdAt();
+        // His cards that no path moves: in his fan, and in his row (where a fan is laid and taken up from).
+        const his = new Map<string, { man: Man; hid: boolean; way: boolean }>();
+        for (const t of world.things.list) {
+          if (t.kind !== "card" || (t.data.spot !== "fan" && t.data.spot !== "row") || t.data.path || t.where === "away" || !(MEN as readonly string[]).includes(String(t.data.seat))) continue;
+          his.set(t.id, { man: t.data.seat as Man, hid: t.data.faceUp !== true, way: typeof t.data.fanUp === "number" });
+        }
+        const now = new Map<string, [number, number, number]>();
+        if (his.size > 0) {
+          cards.updateWorldMatrix(true, false);
+          const rows = cards.userData.rows as string[];
+          for (let r = 0; r < cards.count; r++) {
+            const card = his.get(rows[r] ?? "");
+            if (!card) continue;
+            const man = card.man;
+            cards.getMatrixAt(r, m);
+            m.premultiply(cards.matrixWorld);
+            const e = m.elements;
+            const size = Math.hypot(e[4]!, e[5]!, e[6]!);
+            if (size <= 0) continue;
+            const at: [number, number, number] = [e[12]!, e[13]!, e[14]!];
+            now.set(rows[r]!, at);
+            if (card.way) onWay += 1;
+            // A card's own y is its face: a card that lies has it up or down.
+            if (Math.abs(e[5]! / size) <= 0.9 && Math.hypot(at[0] - holdNow[man].x, at[1] - holdNow[man].y, at[2] - holdNow[man].z) > IN_HAND_M) {
+              far += 1;
+              farAt ||= `tick ${world.tick}, ${rows[r]}, ${man} doing "${world.men[man].action}"`;
+            }
+            if (card.hid) {
+              const toSeat = faceToSeat(at, [e[4]! / size, e[5]! / size, e[6]! / size]);
+              if (toSeat.degrees < faceLeast) {
+                faceLeast = toSeat.degrees;
+                faceAt = `tick ${world.tick}, ${rows[r]}, ${man} doing "${world.men[man].action}"`;
+              }
+            }
+            const was = before.get(rows[r]!);
+            if (!was || !holdWas) continue;
+            const d = Math.hypot(at[0] - was[0], at[1] - was[1], at[2] - was[2]);
+            const at1 = `tick ${world.tick}, ${rows[r]}, ${man} doing "${world.men[man].action}"`;
+            const handsOwn = holdNow[man].distanceTo(holdWas[man]) > STEP_MOST_M;
+            steps += 1;
+            if (d > STEP_MOST_M) {
+              (handsOwn ? hands : tables)[man] += 1;
+              if (handsOwn) handTicks.add(`${man} ${world.tick}`);
+              const key = `${man}: ${world.men[man].action}${handsOwn ? " (his hold's own step)" : ""}`;
+              byAction.set(key, (byAction.get(key) ?? 0) + 1);
+            }
+            if (d > largest) {
+              largest = d;
+              largestAt = at1;
+            }
+            if (!handsOwn && d > tableLargest) {
+              tableLargest = d;
+              tableLargestAt = at1;
+            }
+          }
+        }
+        before = now;
+        holdWas = holdNow;
+      }
+      expect(world.game.over, "the night was played to its end").toBe(true);
+      const table = tables.Sal + tables.Vince + tables.Donnie;
+      const hand = hands.Sal + hands.Vince + hands.Donnie;
+      console.log(
+        `MEASURED rough, seed ${SEED}, ${read.timed} (${read.said}), ${ticks} ticks, ${steps} steps of the men's cards in fan and row, ${onWay} of them drawn on a way: over ${STEP_MOST_M * 1000} mm by the table ${table} (Sal ${tables.Sal}, Vince ${tables.Vince}, Donnie ${tables.Donnie}), the largest ${(tableLargest * 1000).toFixed(1)} mm at ${tableLargestAt}; with the hold's own step over ${STEP_MOST_M * 1000} mm ${hand} (Sal ${hands.Sal}, Vince ${hands.Vince}, Donnie ${hands.Donnie})${handTicks.size > 0 ? `, at ${[...handTicks].join(", ")}` : ""}; the largest of all ${(largest * 1000).toFixed(1)} mm at ${largestAt}; by action: ${[...byAction.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join("; ") || "none"}; standing cards over ${IN_HAND_M} m from the hold ${far}; the least face angle of a card not face up ${faceLeast.toFixed(1)} degrees at ${faceAt}`,
+      );
+      expect(onWay, "cards were drawn on a way in this night").toBeGreaterThan(1000);
+      expect(tableLargest, `the table's largest step, at ${tableLargestAt}`).toBeLessThan(TABLE_LARGEST_UNDER_M);
+      expect(table, "the table's steps over 60 mm").toBeLessThanOrEqual(TABLE_OVER_MOST);
+      expect(far, `standing cards out of the hand, the first at ${farAt}`).toBe(0);
+      expect(faceLeast, `the least face angle, at ${faceAt}`).toBeGreaterThanOrEqual(FACE_AWAY_DEGREES);
+    } finally {
+      scene.dispose();
+    }
+  }, 600000);
+
+  it("the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none", async () => {
+    await readTheList();
+    const scene = await sceneOf();
+    try {
+      const rowsAt = (world: World): Map<string, number[]> => {
+        scene.draw(world, SEED);
+        const out = new Map<string, number[]>();
+        const rows = scene.cards.userData.rows as string[];
+        const m = new THREE.Matrix4();
+        for (let r = 0; r < scene.cards.count; r++) {
+          scene.cards.getMatrixAt(r, m);
+          out.set(rows[r]!, [...m.elements]);
+        }
+        return out;
+      };
+      const onWayOf = (world: World, man: Man): number => world.things.list.filter((t) => t.kind === "card" && t.data.seat === man && typeof t.data.fanUp === "number" && t.data.fanUp >= 3 && t.data.fanUp <= 9).length;
+      // The night drawn at every tick: the first tick at which each man has a card in the middle of its way.
+      const drawn = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const found = new Map<Man, { tick: number; rows: Map<string, number[]> }>();
+      for (let i = 0; i < 30000 && found.size < MEN.length && !drawn.engine.world.game.over; i++) {
+        drawn.engine.step(1);
+        const rows = rowsAt(drawn.engine.world);
+        for (const man of MEN) if (!found.has(man) && onWayOf(drawn.engine.world, man) > 0) found.set(man, { tick: drawn.engine.world.tick, rows });
+      }
+      expect([...found.keys()].sort(), "each man had a card in the middle of a way").toEqual([...MEN].sort());
+      // The same night stepped with nothing drawn, and drawn at those ticks alone.
+      const stepped = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const ticksOf = [...found.entries()].sort((a, b) => a[1].tick - b[1].tick);
+      for (const [man, at] of ticksOf) {
+        while (stepped.engine.world.tick < at.tick) stepped.engine.step(1);
+        const rows = rowsAt(stepped.engine.world);
+        expect(onWayOf(stepped.engine.world, man), `${man} at tick ${at.tick}: a card in the middle of its way`).toBeGreaterThan(0);
+        expect(rows.size, `tick ${at.tick}: as many cards drawn`).toBe(at.rows.size);
+        let most = 0;
+        for (const [id, m] of rows) {
+          const was = at.rows.get(id);
+          expect(was, `tick ${at.tick}: ${id} drawn in both`).toBeDefined();
+          for (let k = 0; k < 16; k++) most = Math.max(most, Math.abs(m[k]! - was![k]!));
+        }
+        console.log(`MEASURED rough, seed ${SEED}, tick ${at.tick} (${man} has a card in the middle of a way): the ${rows.size} cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number ${most}`);
+        expect(most, `tick ${at.tick}: the same places`).toBe(0);
+      }
+    } finally {
+      scene.dispose();
+    }
+  }, 300000);
+});

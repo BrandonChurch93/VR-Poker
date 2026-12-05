@@ -8,7 +8,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
-import { fanCardPose, rowCardPose, salFanHoldAt, salLaysCardsDown, spotOf } from "./cards";
+import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rowCardPose, salFanHoldAt, salFanUp, spotOf } from "./cards";
 import { drawnOnMove } from "./onmove";
 import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
@@ -1384,23 +1384,49 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       if (!shown) shownOf.set(man, (shown = man.drawAt(world as never, frame.tick).now));
       return shown;
     };
-    const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, down: (now: () => HeldNow) => boolean, fanAt: (holdL: Pose) => Pose): void => {
+    // A card goes between the two places over FAN_WAY_TICKS ticks (rulings B528 and B785, 4), not in one step.
+    // How far it is from the row (0) to the hand (1) is the lesser of two: the card's own `fanUpOf` (cards.ts:
+    // kept in the world by the table's step from the tick the game takes it up or lays it down) and `byPlay`,
+    // what the man plays at this tick (he lays the fan down for a step of his own). `fanWayPose` is its place there.
+    const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, byPlay: (now: () => HeldNow) => number, fanAt: (holdL: Pose) => Pose): void => {
       if (!man || !world.men?.[name] || !frame || !Number.isFinite(frame.tick)) return;
-      const fan = list.filter((t) => t && t.kind === "card" && t.data?.seat === name && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+      const inFan = (t: Thing): boolean => spotOf(t) === "fan";
+      // His fan, and the cards of his row that are still on their way down from his hand.
+      const fan = list
+        .filter((t) => t && t.kind === "card" && t.data?.seat === name && (inFan(t) || (spotOf(t) === "row" && !t.data.path && t.where !== "away" && t.heldBy === null && fanUpOf(t) > 0)))
+        .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
       if (fan.length === 0) return;
       const now = (): HeldNow => nowOf(man);
-      if (down(now)) {
-        fan.forEach((t) => salPropPoses.set(t.id, rowCardPose(name, Number(t.data.slot), false)));
+      const played = fan.some(inFan) ? byPlay(now) : 1;
+      const shares = fan.map((t) => (inFan(t) ? Math.min(played, fanUpOf(t)) : fanUpOf(t)));
+      // In the row: a card of the fan at its slot's place face down, a card of the row as it lies.
+      const lying = (t: Thing): Pose => (inFan(t) ? rowCardPose(name, Number(t.data.slot), false) : { p: t.p, q: t.q });
+      if (shares.every((s) => s <= 0)) {
+        fan.forEach((t) => salPropPoses.set(t.id, lying(t)));
         return;
       }
       now();
-      const hold = fanAt(readHoldLPose(man.body.holds.L as THREE.Object3D));
-      fan.forEach((t, i) => salPropPoses.set(t.id, fanCardPose(hold, i, fan.length)));
+      const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
+      const hold = fanAt(holdL);
+      fan.forEach((t, i) => {
+        const inHand = fanCardPose(hold, i, fan.length);
+        salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), inHand, shares[i]!, holdL.p));
+      });
     };
-    carryFan("Sal", builtSal as HeldBody | null, () => salLaysCardsDown(world.men.Sal, frame.tick), (holdL) => salFanHoldAt(holdL.p));
+    carryFan("Sal", builtSal as HeldBody | null, () => salFanUp(world.men.Sal, frame.tick), (holdL) => salFanHoldAt(holdL.p));
     for (const name of ["Vince", "Donnie"] as const) {
       const held = heldBy(name);
-      if (held) carryFan(name, held.man as unknown as HeldBody, (now) => held.fanDown(now()), held.fanHold);
+      // `fanFlipTicks` (src/scenes/men/holds.ts) is the ticks since he last laid his fan down or took it up in what he plays.
+      if (held)
+        carryFan(
+          name,
+          held.man as unknown as HeldBody,
+          (now) => {
+            const gone = fanWayShare(held.fanFlipTicks(world.men[name], frame.tick));
+            return held.fanDown(now()) ? 1 - gone : gone;
+          },
+          held.fanHold,
+        );
     }
     // The men's glasses (B510: one glass at each place, the table's). One reading for the three men: while a man
     // plays a sip between its steps `grab` and `back`, his glass is carried from its rest by the turn and the move,

@@ -442,6 +442,17 @@ export const pickUpRow = (things: ThingsSlice, seat: SeatName, hold: Pose = hold
   return poseFan(things, seat, hold, heldBy);
 };
 
+/**
+ * The game's step takes a man's row up into his hand: `pickUpRow`, and each card taken starts its way from
+ * where it lies (`stepFanWays`). `pickUpRow` alone is a setting: the cards are in the hand at once.
+ */
+export const takeRowUp = (things: ThingsSlice, seat: SeatName): Thing[] => {
+  const taken = cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) === "row" && !t.data.path);
+  const fan = pickUpRow(things, seat, holdPoseOf(seat));
+  if (seat !== "You") for (const t of taken) if (typeof t.data.fanUp !== "number") t.data.fanUp = 0;
+  return fan;
+};
+
 /** One card is pinched out of the fan: it is loose in the other hand, and the fan closes up round the gap. */
 export const pinchOut = (things: ThingsSlice, id: string): Thing | undefined => {
   const t = thingById(things, id);
@@ -573,6 +584,118 @@ export const salCardPoseFor = (
   count: number,
 ): Pose => (salLaysCardsDown(sal, tick) ? rowCardPose("Sal", slot, false) : fanCardPose(salFanHoldAt(holdL), index, count));
 
+// ---- the way between a man's row and his hand (the lead's rulings B528, B753 (2) and B785 (4), Dec 5, 2026) ----
+/**
+ * A card of a man's fan goes between its place in his row and its place in his hand over this many ticks,
+ * counted from the tick it is laid down or taken up: Sal's way, up to about 0.49 m (MEASURED on the night of
+ * seed 2: 61 mm a tick over 8 ticks), is 41 mm a tick, under B528's 60 mm. Before, the card was drawn at the
+ * other end on the very tick: one step of the whole way.
+ */
+export const FAN_WAY_TICKS = 12;
+/**
+ * On its way a card stays turned as it lies in the row until its middle is this near the man's left hold,
+ * metres, and is turned to stand in the fan over the rest of the way: a card that stands is in his hand
+ * (tests/join.oneglass.test.ts holds a standing card's middle within 0.15 m of his left hold).
+ */
+export const FAN_TURN_NEAR_M = 0.13;
+
+/** How much of the way is gone, 0 to 1, `ticks` ticks after the fan was laid down or taken up (0 on that tick). */
+export const fanWayShare = (ticks: number): number => Math.min(1, (Math.max(0, ticks) + 1) / FAN_WAY_TICKS);
+
+const qBetween = (a: Quat, b: Quat, s: number): Quat => {
+  let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+  const sign = d < 0 ? -1 : 1;
+  d = Math.min(1, Math.abs(d));
+  const angle = Math.acos(d);
+  const sin = Math.sin(angle);
+  const wa = sin < 1e-6 ? 1 - s : Math.sin((1 - s) * angle) / sin;
+  const wb = (sin < 1e-6 ? s : Math.sin(s * angle) / sin) * sign;
+  return qUnit([a[0] * wa + b[0] * wb, a[1] * wa + b[1] * wb, a[2] * wa + b[2] * wb, a[3] * wa + b[3] * wb]);
+};
+
+/**
+ * A fan card on its way: `share` of the straight line from its place in the row to its place in the hand (0 the
+ * row, 1 the hand). `holdL` is the man's left hold now; the card keeps the row's turn while its middle is
+ * farther than FAN_TURN_NEAR_M from it, and turns to the hand's over the rest (the shorter way round).
+ */
+export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readonly<Vec3>): Pose => {
+  const s = Math.min(1, Math.max(0, share));
+  if (s >= 1) return inHand;
+  if (s <= 0) return row;
+  const p: Vec3 = [row.p[0] + (inHand.p[0] - row.p[0]) * s, row.p[1] + (inHand.p[1] - row.p[1]) * s, row.p[2] + (inHand.p[2] - row.p[2]) * s];
+  const near = Math.hypot(p[0] - holdL[0], p[1] - holdL[1], p[2] - holdL[2]);
+  const end = Math.hypot(inHand.p[0] - holdL[0], inHand.p[1] - holdL[1], inHand.p[2] - holdL[2]);
+  const turn = near >= FAN_TURN_NEAR_M ? 0 : end >= FAN_TURN_NEAR_M ? s : Math.min(1, (FAN_TURN_NEAR_M - near) / (FAN_TURN_NEAR_M - end));
+  return { p, q: turn <= 0 ? row.q : qBetween(row.q, inHand.q, turn) };
+};
+
+/** Sal's slice as it stood through the start before the one it names, or null with none before (as `sliceBefore` of src/scenes/men/holds.ts). */
+const salSliceBefore = (s: SalCardActionState): SalCardActionState | null => {
+  const before = s.befores && s.befores.length > 0 ? s.befores[0] : s.before;
+  if (!before) return null;
+  const rest = (s.befores ?? []).slice(1);
+  return { action: before.action, variant: before.variant, actionSince: before.since, actionUntil: s.actionSince, before: rest[0] ?? null, befores: rest };
+};
+
+/**
+ * One tick of the ways of the men's cards between row and hand. `data.fanUp` is how many ticks of the way from
+ * its place in the row (0) to its place in the hand (FAN_WAY_TICKS) a card has gone; it is written where the
+ * card is taken up (`takeRowUp`: 0) or laid down (`layFanOnItsWay`: FAN_WAY_TICKS), goes one a tick toward the end
+ * its spot names, and is taken off there: a card with none is at the end its spot names. Kept in the world, so
+ * the drawer keeps nothing: a fan laid down in the middle of its way up goes down from where it had got to.
+ */
+export const stepFanWays = (things: ThingsSlice): void => {
+  for (const t of things.list) {
+    if (!t || t.kind !== "card" || typeof t.data?.fanUp !== "number") continue;
+    const spot = spotOf(t);
+    const on = (spot === "fan" || spot === "row") && !t.data.path && t.where !== "away" && t.heldBy === null && Number.isFinite(t.data.fanUp);
+    const next = !on ? -1 : spot === "fan" ? t.data.fanUp + 1 : t.data.fanUp - 1;
+    if (!on || next >= FAN_WAY_TICKS || next <= 0) delete t.data.fanUp;
+    else t.data.fanUp = next;
+  }
+};
+
+/** How far a man's card is from its place in his row (0) to its place in his hand (1) by `data.fanUp`. */
+export const fanUpOf = (t: Thing): number => {
+  const up = t.data?.fanUp;
+  if (typeof up === "number" && Number.isFinite(up)) return Math.min(1, Math.max(0, up / FAN_WAY_TICKS));
+  return spotOf(t) === "fan" ? 1 : 0;
+};
+
+/** `salFanUp` looks this many ticks back: a fan laid down and taken up again inside one way is drawn from where it had got to, not from an end. */
+const SAL_FAN_LOOK_TICKS = FAN_WAY_TICKS * 3;
+
+/**
+ * How far Sal's fan is from his row to his hand at a tick by what he plays: 0 in the row, 1 in the hand. Each
+ * tick it goes 1 / FAN_WAY_TICKS toward where `salLaysCardsDown` has it, the tick it changes included. From his
+ * state and the tick alone: his starts before this one are read back through `before` and `befores`, which
+ * keep 9 puppet steps; what is older is not known here, and the drawer takes the lesser of this and the card's
+ * own `fanUpOf`. It is what is drawn on the tick he starts to lay his fan down, before the table's step has
+ * laid it (`syncSalFan`), and in a world that is drawn and not stepped.
+ */
+export const salFanUp = (sal: SalCardActionState | null | undefined, tick: number, ticksPerStep = DEFAULT_TICKS_PER_STEP): number => {
+  if (!sal) return 1;
+  const downs: boolean[] = [salLaysCardsDown(sal, tick, ticksPerStep)];
+  let slice: SalCardActionState = sal;
+  for (let ago = 1; ago <= SAL_FAN_LOOK_TICKS; ago += 1) {
+    const t = tick - ago;
+    let known = true;
+    while (t < slice.actionSince) {
+      const before = salSliceBefore(slice);
+      if (!before) {
+        known = false;
+        break;
+      }
+      slice = before;
+    }
+    // Before the oldest start that is kept, the fan is taken to have stood as it stood at that start.
+    downs.push(known ? salLaysCardsDown(slice, t, ticksPerStep) : downs[downs.length - 1]!);
+  }
+  let up = downs[downs.length - 1] ? 0 : 1;
+  for (let ago = downs.length - 2; ago >= 0; ago -= 1) up = downs[ago] ? Math.max(0, up - 1 / FAN_WAY_TICKS) : Math.min(1, up + 1 / FAN_WAY_TICKS);
+  return up;
+};
+
 /** The fan is laid down as a row again at the seat's own places, face down or face up, by rule. */
 export const layFanDown = (things: ThingsSlice, seat: SeatName, faceUp: boolean) => {
   const cards = cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
@@ -582,6 +705,16 @@ export const layFanDown = (things: ThingsSlice, seat: SeatName, faceUp: boolean)
     layAt(things, t, at[0], at[1], qLying(ROWS[seat].yaw, faceUp));
     t.data.faceUp = faceUp;
   }
+  return cards;
+};
+
+/**
+ * The game's step lays a man's fan down: `layFanDown`, and each card laid starts its way down from the hand
+ * (`stepFanWays`). `layFanDown` alone is a setting: the cards lie in the row at once.
+ */
+export const layFanOnItsWay = (things: ThingsSlice, seat: SeatName, faceUp: boolean): Thing[] => {
+  const cards = layFanDown(things, seat, faceUp);
+  if (seat !== "You") for (const t of cards) if (typeof t.data.fanUp !== "number") t.data.fanUp = FAN_WAY_TICKS;
   return cards;
 };
 
