@@ -10933,6 +10933,54 @@
     ]
    }
   },
+  "C7.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C7.02",
+     "seconds": 1.69,
+     "loop": null,
+     "lufs": -18.8,
+     "peakDb": -1.6,
+     "index": 0,
+     "id": "C7.02",
+     "take": 1,
+     "source": "audio/voice/cuts/C7.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.57
+    },
+    "firstWordAfterSound": 0.16,
+    "words": [
+     {
+      "w": "Wrong",
+      "start": 0.19,
+      "end": 0.51
+     },
+     {
+      "w": "game,",
+      "start": 0.59,
+      "end": 0.91
+     },
+     {
+      "w": "new",
+      "start": 1.07,
+      "end": 1.15
+     },
+     {
+      "w": "guy.",
+      "start": 1.23,
+      "end": 1.55
+     }
+    ]
+   }
+  },
   "C11.01": {
    "kind": "line",
    "pieces": [
@@ -18304,6 +18352,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"No\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C7.02",
+   "id": "C7.02",
+   "piece": "C7.02",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Wrong\" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -53145,6 +53202,92 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"No\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "C7.02",
+    "piece": "C7.02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C7.02.wav",
+    "gainDb": 0,
+    "seconds": 1.69,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.57
+     },
+     "firstWordAfterSound": 0.16,
+     "words": [
+      {
+       "w": "Wrong",
+       "start": 0.19,
+       "end": 0.51
+      },
+      {
+       "w": "game,",
+       "start": 0.59,
+       "end": 0.91
+      },
+      {
+       "w": "new",
+       "start": 1.07,
+       "end": 1.15
+      },
+      {
+       "w": "guy.",
+       "start": 1.23,
+       "end": 1.55
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C7.02.ogg",
+      "bytes": 16277,
+      "sha256": "264b83fb7a878694",
+      "seconds": 1.69,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 81120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.690 s on disk against 1.690 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.8,
+      "timing": "public/audio/opus/voice/C7.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C7.02.mp3",
+      "bytes": 14036,
+      "sha256": "c6de915c8b176797",
+      "seconds": 1.69,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 81120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.690 s on disk against 1.690 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.3,
+      "timing": "public/audio/mp3/voice/C7.02.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Wrong\" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 249 cut files heard; 236 pass (15 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
+Counts: 250 cut files heard; 237 pass (15 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -50,7 +50,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (236)
+## Passed (237)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -263,6 +263,7 @@ None.
 | `B7.01` | rest9 | I can see your cards. | I can see your cards. | not needed | passed |
 | `B10.01` | rest9 | Not your turn, new guy. | Not your turn, new guy. | not needed | passed |
 | `C2.10` | rest9 | Obliged. | obliged. | not needed | passed |
+| `C7.02` | rest9 | Wrong game, new guy. | Wrong game new guy | not needed | passed |
 | `C11.01` | rest9 | What? | What? | not needed | passed |
 | `C11.06` | rest9 | Help you? | Help you? | not needed | passed |
 | `C11.08` | rest9 | Still looking. | Still looking. | not needed | passed |

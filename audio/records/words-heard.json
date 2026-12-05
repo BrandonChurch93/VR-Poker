@@ -34744,6 +34744,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:45 AM MT",
    "file": "out/work/sound/rest-cuts/A10.06.take1/A10.06.wav"
+  },
+  "fce853b6fffa7151eeac6b0c0a08ead51aa84044ae5debef7cb15a85ca72de08:small.en": {
+   "text": "Wrong game new guy",
+   "words": [
+    {
+     "w": "Wrong",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.841
+    },
+    {
+     "w": "game",
+     "start": 0.54,
+     "end": 0.94,
+     "p": 0.899
+    },
+    {
+     "w": "new",
+     "start": 0.94,
+     "end": 1.22,
+     "p": 0.426
+    },
+    {
+     "w": "guy",
+     "start": 1.22,
+     "end": 1.52,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:46 AM MT",
+   "file": "audio/voice/source/C7.02.take1.wav"
+  },
+  "763b01241861aa473bd43a1a5fd77c9bce2e19e00e5913d79609992b8a7d8f9d:small.en": {
+   "text": "Wrong game new guy",
+   "words": [
+    {
+     "w": "Wrong",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.731
+    },
+    {
+     "w": "game",
+     "start": 0.5,
+     "end": 0.9,
+     "p": 0.875
+    },
+    {
+     "w": "new",
+     "start": 0.9,
+     "end": 1.16,
+     "p": 0.225
+    },
+    {
+     "w": "guy",
+     "start": 1.16,
+     "end": 1.48,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:46 AM MT",
+   "file": "out/work/sound/rest-cuts/C7.02.take1/C7.02.wav"
   }
  },
  "rows": {
@@ -47137,6 +47201,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:45 AM MT"
+  },
+  "C7.02": {
+   "id": "C7.02",
+   "piece": "rest9",
+   "take": "C7.02.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Wrong game, new guy.",
+   "cut": {
+    "file": "audio/voice/source/C7.02.take1.wav",
+    "start": 0.05,
+    "end": 1.74
+   },
+   "sha256": "763b01241861aa47",
+   "first": {
+    "model": "small.en",
+    "heard": "Wrong game new guy",
+    "pass": true,
+    "want": [
+     "wrong",
+     "game",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "wrong",
+     "game",
+     "new",
+     "guy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:46 AM MT"
   }
  }
 }
