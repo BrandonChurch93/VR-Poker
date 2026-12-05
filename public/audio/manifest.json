@@ -26303,6 +26303,49 @@
     ]
    }
   },
+  "D5.05a": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D5.05a",
+     "seconds": 1.52,
+     "loop": null,
+     "lufs": -23.4,
+     "peakDb": -6.2,
+     "index": 0,
+     "id": "D5.05a",
+     "take": 1,
+     "source": "audio/voice/cuts/D5.05a.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.4
+    },
+    "firstWordAfterSound": 0.132,
+    "words": [
+     {
+      "w": "Don't",
+      "start": 0.162,
+      "end": 0.426
+     },
+     {
+      "w": "ruin",
+      "start": 0.608,
+      "end": 0.932
+     },
+     {
+      "w": "it.",
+      "start": 1.094,
+      "end": 1.216
+     }
+    ]
+   }
+  },
   "D5.08": {
    "kind": "line",
    "pieces": [
@@ -34529,6 +34572,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"He\" starts at 0.201 s, the file sounds from 0.03 s, 0.171 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D5.05a",
+   "id": "D5.05a",
+   "piece": "D5.05a",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Don't\" starts at 0.162 s, the file sounds from 0.03 s, 0.132 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -98017,6 +98069,101 @@
       "timing": "public/audio/mp3/voice/D5.05.json"
      }
     }
+   },
+   {
+    "id": "D5.05a",
+    "piece": "D5.05a",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D5.05a.wav",
+    "gainDb": 0,
+    "seconds": 1.52,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.4
+     },
+     "firstWordAfterSound": 0.132,
+     "movedBy": {
+      "start": {
+       "w": "Don't",
+       "by": 0.11,
+       "timing": 0.272,
+       "tool": 0.162
+      },
+      "end": {
+       "w": "it.",
+       "by": 0.034,
+       "timing": 1.25,
+       "tool": 1.216
+      }
+     },
+     "words": [
+      {
+       "w": "Don't",
+       "start": 0.162,
+       "end": 0.426
+      },
+      {
+       "w": "ruin",
+       "start": 0.608,
+       "end": 0.932
+      },
+      {
+       "w": "it.",
+       "start": 1.094,
+       "end": 1.216
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D5.05a.ogg",
+      "bytes": 13398,
+      "sha256": "613d079d3a107060",
+      "seconds": 1.52,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 72960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.520 s on disk against 1.520 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.2 dB against -6.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -23.4,
+      "timing": "public/audio/opus/voice/D5.05a.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D5.05a.mp3",
+      "bytes": 12692,
+      "sha256": "d73e1a9e6904a4a8",
+      "seconds": 1.52,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 72960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.520 s on disk against 1.520 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.8 dB against -6.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -23.7,
+      "timing": "public/audio/mp3/voice/D5.05a.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Don't\" starts at 0.162 s, the file sounds from 0.03 s, 0.132 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D5.08",

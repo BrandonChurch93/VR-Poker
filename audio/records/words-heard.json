@@ -63739,6 +63739,58 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:06 PM MT",
    "file": "out/work/sound/rest-cuts/rest.E3.m01.take1/E3.04.wav"
+  },
+  "b712200bb4b6e73532830ddddb0bad4b701da76441edc9b25e5d9219db29e12c:small.en": {
+   "text": "Don't ruin it.",
+   "words": [
+    {
+     "w": "Don't",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.861
+    },
+    {
+     "w": "ruin",
+     "start": 0.64,
+     "end": 0.84,
+     "p": 0.974
+    },
+    {
+     "w": "it.",
+     "start": 0.84,
+     "end": 1.18,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:07 PM MT",
+   "file": "audio/voice/source/D5.05a.take1.wav"
+  },
+  "581e82c5eb1208c58993a83f45c77d249f0e04a0d34c12490454ba1724ec4ab1:small.en": {
+   "text": "Don't ruin it.",
+   "words": [
+    {
+     "w": "Don't",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.864
+    },
+    {
+     "w": "ruin",
+     "start": 0.64,
+     "end": 0.8,
+     "p": 0.968
+    },
+    {
+     "w": "it.",
+     "start": 0.8,
+     "end": 1.16,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:07 PM MT",
+   "file": "out/work/sound/rest-cuts/D5.05a.take1/D5.05a.wav"
   }
  },
  "rows": {
@@ -89826,6 +89878,48 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:06 PM MT"
+  },
+  "D5.05a": {
+   "id": "D5.05a",
+   "piece": "rest9",
+   "take": "D5.05a.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Don't ruin it.",
+   "cut": {
+    "file": "audio/voice/source/D5.05a.take1.wav",
+    "start": 0.03,
+    "end": 1.55
+   },
+   "sha256": "581e82c5eb1208c5",
+   "first": {
+    "model": "small.en",
+    "heard": "Don't ruin it.",
+    "pass": true,
+    "want": [
+     "dont",
+     "ruin",
+     "it"
+    ],
+    "got": [
+     "dont",
+     "ruin",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:07 PM MT"
   }
  }
 }

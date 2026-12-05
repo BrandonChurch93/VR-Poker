@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 521 cut files heard; 491 pass (27 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
+Counts: 522 cut files heard; 492 pass (27 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -70,7 +70,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (491)
+## Passed (492)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -506,6 +506,7 @@ None.
 | `D4.03` | rest9 | He didn't get a vote. | He didn't get a vote. | not needed | passed |
 | `D4.05` | rest9 | I heard he doesn't even like Florida. | I heard he doesn't even like Florida. | not needed | passed |
 | `D5.05` | rest9 | This is nice. This is a nice night. | This is nice. This is a nice night. | not needed | passed |
+| `D5.05a` | rest9 | Don't ruin it. | Don't ruin it. | not needed | passed |
 | `D5.08` | rest9 | Kid, you're humming. | Ahem, kid, you're humming. | not needed | passed |
 | `D5.08a` | rest9 | Sorry. | Sorry. | not needed | passed |
 | `E2.01` | rest9 | See the line on the felt? Push one stack past it. That's your ante. | See the line on the felt push one stack past it. That's your auntie | See the line on the felt? Push one stack past it. That's your ante. | passed |
