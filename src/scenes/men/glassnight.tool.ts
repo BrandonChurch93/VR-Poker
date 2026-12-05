@@ -370,11 +370,13 @@ try {
                 rl.copy(rv).applyMatrix4(b.inv);
                 let depth: number;
                 if (b.round) {
-                  // A roll lies along the longest side of its bounds; round about it.
+                  // A roll is a round bar about the one side of its bounds that is unlike the other two
+                  // (the table's plain shape stands on its end: 66 mm across, 54 mm tall).
                   const size = rc.subVectors(b.max, b.min);
-                  const long = size.x >= size.y && size.x >= size.z ? 0 : size.y >= size.z ? 1 : 2;
+                  const near2 = (p: number, q: number): boolean => Math.abs(p - q) < 1e-6;
+                  const long = near2(size.x, size.z) ? 1 : near2(size.y, size.z) ? 0 : 2;
                   const mid = [(b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, (b.min.z + b.max.z) / 2];
-                  const d = [rl.x - mid[0], rl.y - mid[1], rl.z - mid[2]];
+                  const d = [rl.x - mid[0]!, rl.y - mid[1]!, rl.z - mid[2]!];
                   const half = size.getComponent(long) / 2;
                   const radius = Math.max(...[0, 1, 2].filter((k) => k !== long).map((k) => size.getComponent(k))) / 2;
                   const r = Math.hypot(...[0, 1, 2].filter((k) => k !== long).map((k) => d[k]!));
