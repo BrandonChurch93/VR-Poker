@@ -2650,10 +2650,10 @@ def assign_retargeted_uvs_and_bake_albedo(
             * np.exp(-0.5 * ((sz - (-0.034)) / 0.018) ** 2)
             * _smooth(0.005, -0.020, sy)
         )
-        # B747 (3)(d): Warm terracotta clay skin balance matching F1 (Skin saturation ~0.443, Skin blue mean ~103.7)
-        sc[:, 0] *= (1.015 + 0.085 * w_forehead + 0.005 * w_lower_lift + 0.055 * w_left_cheek - 0.055 * w_r_redpatch)
-        sc[:, 1] *= (1.018 + 0.140 * w_forehead + 0.040 * w_lower_lift + 0.065 * w_left_cheek + 0.020 * w_r_redpatch)
-        sc[:, 2] *= (0.960 + 0.120 * w_forehead + 0.035 * w_lower_lift + 0.050 * w_left_cheek + 0.020 * w_r_redpatch)
+        # B858 (2)(c): keep pre-5970e141 skin color balance (no warmer skin shift).
+        sc[:, 0] *= (1.038 + 0.105 * w_forehead + 0.005 * w_lower_lift + 0.055 * w_left_cheek - 0.055 * w_r_redpatch)
+        sc[:, 1] *= (1.064 + 0.190 * w_forehead + 0.055 * w_lower_lift + 0.065 * w_left_cheek + 0.020 * w_r_redpatch)
+        sc[:, 2] *= (1.094 + 0.200 * w_forehead + 0.065 * w_lower_lift + 0.070 * w_left_cheek + 0.025 * w_r_redpatch)
 
         # B537 (c) NOSE ALBEDO:
         # Clean target-mesh baked nostril-seam & under-tip dark bar off the front nose ball AND

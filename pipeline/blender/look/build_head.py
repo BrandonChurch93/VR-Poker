@@ -1872,10 +1872,7 @@ def build_objects(H, names, one_material=False, extra=None, single_prim_parts=Fa
         iris_img = bpy.data.images.load(_iris_path, check_existing=True)
         iris_img.colorspace_settings.name = "sRGB"
         iris_img.pack()
-        _iris_emit_path = RETARGET.save_sal_alt_iris_emit_texture(size=256)
-        iris_emit_img = bpy.data.images.load(_iris_emit_path, check_existing=True)
-        iris_emit_img.colorspace_settings.name = "sRGB"
-        iris_emit_img.pack()
+        # B858 (2)(b): no painted catchlight in the eye (light's owner drives the catchlight).
         _eye_rough, _eye_coat, _eye_coat_rough = 0.05, 1.0, 0.025
     else:
         iris_img = TRY2.make_f1_iris_texture(256) if MAN == "Sal" else None

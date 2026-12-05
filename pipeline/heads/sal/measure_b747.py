@@ -298,7 +298,8 @@ def measure_nose_mouth_chin_rest(arr: np.ndarray, L_pt, R_pt, ipd: float):
     mouth_y = float(my0 + int(np.argmin(m_prof)))
 
     ny0 = int(round(ey + 0.32 * ipd))
-    ny1 = max(ny0 + 5, int(round(mouth_y - 0.14 * ipd)))
+    # B858 (1): stop above the philtrum / upper-lip shadow (0.28 IPD above mouth_y; Sheet F1 nose base is 0.335 IPD)
+    ny1 = max(ny0 + 5, int(round(mouth_y - 0.28 * ipd)))
     n_prof = L[ny0:ny1, cx - 12 : cx + 13].mean(axis=1)
     nose_base_y = float(ny0 + int(np.argmin(n_prof)))
 
