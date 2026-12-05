@@ -1871,10 +1871,10 @@
    "jawOpen": 0.62,
    "mouthSmileLeft": 0.9,
    "mouthSmileRight": 0.9,
-   "cheekSquintLeft": 0.75,
-   "cheekSquintRight": 0.75,
-   "eyeSquintLeft": 0.4,
-   "eyeSquintRight": 0.4,
+   "cheekSquintLeft": 1.0,
+   "cheekSquintRight": 1.0,
+   "eyeSquintLeft": 0.0,
+   "eyeSquintRight": 0.0,
    "browInnerUp": 0.5,
    "browOuterUpLeft": 0.5,
    "browOuterUpRight": 0.5,
@@ -1883,7 +1883,9 @@
    "mouthLowerDownLeft": 0.3,
    "mouthLowerDownRight": 0.3,
    "mouthStretchLeft": 0.2,
-   "mouthStretchRight": 0.2
+   "mouthStretchRight": 0.2,
+   "eyeWideLeft": 0.3,
+   "eyeWideRight": 0.3
   },
   "scowl": {
    "browDownLeft": 1.0,
@@ -2172,5 +2174,44 @@
   "neckFrontAtYMm": 22,
   "fromYMm": 0.0,
   "reachMm": 19.0
+ },
+ "shapeForms": {
+  "note": "forms of our own laid on a shape, in millimetres at the shape's value 1: a lobe of skin about `at` (his left side; `sides` does shapeLeft there and shapeRight mirrored) of size `radius` is pushed by `push`. `under` [height, fade] keeps the push to skin below that height.",
+  "lobes": [
+   {
+    "shape": "cheekSquint",
+    "sides": true,
+    "what": "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
+    "at": [
+     54,
+     -22,
+     -42
+    ],
+    "radius": [
+     26,
+     26,
+     22
+    ],
+    "push": [
+     2.0,
+     -4.5,
+     8.0
+    ]
+   }
+  ]
+ },
+ "lidForms": {
+  "note": "lids in shapes other than the blink, as shares of the eye's opening at rest (middle of the eye; nothing at the corners): lowerUpShare turns the lower lid's edge up the ball by that share, upperDownShare the upper lid's down; the turn fades out over lowerFadeMm / upperFadeMm from the lid's edge",
+  "shapes": {
+   "cheekSquint": {
+    "lowerUpShare": 0.62,
+    "lowerFadeMm": 18,
+    "upperDownShare": 0.0
+   },
+   "eyeSquint": {
+    "lowerUpShare": 0.2,
+    "upperDownShare": 0.15
+   }
+  }
  }
 }

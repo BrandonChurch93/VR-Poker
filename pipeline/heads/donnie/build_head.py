@@ -450,6 +450,24 @@ def build_core(T):
             Q = off_eyes(Q, sk, rest=P)
             out[mv] = Q[mv] - P[mv]
         shapes[name] = out
+    # forms of our own laid on a shape (the template's travel alone is a mild, young face): each is a soft lobe of
+    # skin pushed by so much when the shape is at 1. A shape named without its side is done on both, mirrored.
+    form_rec = {}
+    for fm in D["shapeForms"]["lobes"]:
+        for side, sgn in (("Left", 1.0), ("Right", -1.0)) if fm.get("sides") else (("", 1.0),):
+            for mirror in ((1.0, -1.0) if (fm.get("both") and not fm.get("sides")) else (1.0,)):
+                k = sgn * mirror
+                c = np.array(fm["at"], float) * np.array([k, 1, 1])
+                w = np.exp(-0.5 * (((P[skin_i] - c) / np.array(fm["radius"], float)) ** 2).sum(1))
+                if "under" in fm:                                                   # only skin under this height (a lobe that must not lift a lid's edge)
+                    w = w * smooth01((fm["under"][0] - P[skin_i, 2]) / fm["under"][1])
+                shapes[fm["shape"] + side][skin_i] += w[:, None] * (np.array(fm["push"], float) * np.array([k, 1, 1]))[None]
+                form_rec.setdefault(fm["shape"] + side, []).append(fm["what"])
+    for nm in form_rec:
+        mv = skin_i[np.linalg.norm(shapes[nm][skin_i], axis=1) > 0]
+        Q = off_eyes(P + shapes[nm], mv, rest=P)
+        shapes[nm][mv] = Q[mv] - P[mv]
+    fitted["formsLaidOnShapes"] = form_rec
     # The lids meet part of the way up the opening: the upper lid comes down less far than the template's and the
     # lower lid comes up to it. A shape travels in a straight line, so a lid that sweeps a long way round the ball
     # has to end standing far off it or cut through it half way; the shorter sweep keeps both small. The upper
@@ -489,7 +507,7 @@ def build_core(T):
         z_meet = zl_rest + ld["meetShareUp"] * opening
         ends = np.clip(np.minimum(xs - x0, x1 - xs) / 4.0, 0.0, 1.0)        # nothing is asked of the skin beyond the corners
 
-        def turn(idx, target, edge_rest, fade, sign):
+        def turn(idx, target, edge_rest, fade, sign, d=d):
             """the lid's points turned about the eye's centre so its edge ends on `target`; less the further from its edge"""
             Q = P + d
             edge_now = by_column(idx, Q, sign > 0, R_EYE + 6.0)
@@ -526,6 +544,21 @@ def build_core(T):
         d[lo] = Q[lo] - P[lo]
         lid_rec[nm] = dict(upperLidTurnedByUpToMm=round(up_by, 2), lowerLidRisesUpToMm=round(lo_by, 2), lowerLidBroughtOutByUpToMm=round(float((rn - r).max()), 2),
                            upperEdgeStandsOffTheBallMm=round(float(np.nanmax(rs_) - R_EYE), 2))
+        # lids in the other shapes that narrow the eye: a laugh's raised cheek carries the lower lid up the ball until
+        # the eye is a crescent (more in the middle than at the corners); a squint brings both lids in; a lowered
+        # brow presses the upper lid down. Each is a share of the opening at rest.
+        side = nm[len("eyeBlink"):]
+        for base, lf in D["lidForms"]["shapes"].items():
+            dd = shapes[base + side]
+            got = {}
+            if lf.get("lowerUpShare"):
+                got["lowerLidRisesUpToMm"] = round(turn(lo, zl_rest + lf["lowerUpShare"] * opening, zl_rest, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd)[0], 2)
+            if "upperDownShare" in lf:                                    # 0 holds the upper lid's edge where it is at rest
+                got["upperLidComesDownUpToMm"] = round(turn(up, zu_rest - lf["upperDownShare"] * opening, zu_rest, lf.get("upperFadeMm", ld["upperFadeMm"]), 1, dd)[0], 2)
+            both = np.concatenate([up, lo])
+            Q = off_eyes(P + dd, both, rest=P)
+            dd[both] = Q[both] - P[both]
+            lid_rec[base + side] = got
     fitted["lidsSeam"] = lid_rec
     # at rest his upper lids lie on the iris (F3): a share of the blink is the rest; a blink at 1 still shuts
     a = ld["restBlink"]
