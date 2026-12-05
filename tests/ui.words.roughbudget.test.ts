@@ -95,7 +95,12 @@ const measureDraws = (root: THREE.Object3D) => {
     if (!vis) return;
     const mesh = obj as THREE.Mesh;
     meshes.push(mesh);
-    mainDraws++;
+    // Count WebGL draw passes the same way Three.js / drawlines.mjs does (B431 item 3):
+    // a transparent DoubleSide material without forceSinglePass issues 2 draw calls (back + front).
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const mat of mats) {
+      mainDraws += mat.transparent && mat.side === THREE.DoubleSide && !mat.forceSinglePass ? 2 : 1;
+    }
     if (mesh.castShadow) shadowDraws++;
     const geom = mesh.geometry;
     const idx = geom.getIndex();
