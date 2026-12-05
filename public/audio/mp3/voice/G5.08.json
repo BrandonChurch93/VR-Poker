@@ -1,0 +1,313 @@
+{
+ "id": "G5.08",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G5.08",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G5.08.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[baffled, loud] There's nothing there! What are you mowing?",
+ "scene": {
+  "file": "audio/voice/source/G5.08.take1.wav",
+  "start": 0.04,
+  "end": 2.8
+ },
+ "seconds": 2.76,
+ "words": {
+  "start": 0.04,
+  "end": 2.84
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "T",
+   "start": 0.081,
+   "end": 0.101
+  },
+  {
+   "c": "h",
+   "start": 0.101,
+   "end": 0.141
+  },
+  {
+   "c": "e",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": "r",
+   "start": 0.161,
+   "end": 0.201
+  },
+  {
+   "c": "e",
+   "start": 0.201,
+   "end": 0.242
+  },
+  {
+   "c": "'",
+   "start": 0.242,
+   "end": 0.282
+  },
+  {
+   "c": "s",
+   "start": 0.282,
+   "end": 0.302
+  },
+  {
+   "c": " ",
+   "start": 0.302,
+   "end": 0.383
+  },
+  {
+   "c": "n",
+   "start": 0.383,
+   "end": 0.463
+  },
+  {
+   "c": "o",
+   "start": 0.463,
+   "end": 0.544
+  },
+  {
+   "c": "t",
+   "start": 0.544,
+   "end": 0.584
+  },
+  {
+   "c": "h",
+   "start": 0.584,
+   "end": 0.625
+  },
+  {
+   "c": "i",
+   "start": 0.625,
+   "end": 0.645
+  },
+  {
+   "c": "n",
+   "start": 0.645,
+   "end": 0.705
+  },
+  {
+   "c": "g",
+   "start": 0.705,
+   "end": 0.725
+  },
+  {
+   "c": " ",
+   "start": 0.725,
+   "end": 0.806
+  },
+  {
+   "c": "t",
+   "start": 0.806,
+   "end": 0.846
+  },
+  {
+   "c": "h",
+   "start": 0.846,
+   "end": 0.987
+  },
+  {
+   "c": "e",
+   "start": 0.987,
+   "end": 1.048
+  },
+  {
+   "c": "r",
+   "start": 1.048,
+   "end": 1.088
+  },
+  {
+   "c": "e",
+   "start": 1.088,
+   "end": 1.128
+  },
+  {
+   "c": "!",
+   "start": 1.128,
+   "end": 1.128
+  },
+  {
+   "c": " ",
+   "start": 1.128,
+   "end": 1.692
+  },
+  {
+   "c": "W",
+   "start": 1.692,
+   "end": 1.712
+  },
+  {
+   "c": "h",
+   "start": 1.712,
+   "end": 1.773
+  },
+  {
+   "c": "a",
+   "start": 1.773,
+   "end": 1.793
+  },
+  {
+   "c": "t",
+   "start": 1.793,
+   "end": 1.813
+  },
+  {
+   "c": " ",
+   "start": 1.813,
+   "end": 1.853
+  },
+  {
+   "c": "a",
+   "start": 1.853,
+   "end": 1.874
+  },
+  {
+   "c": "r",
+   "start": 1.874,
+   "end": 1.894
+  },
+  {
+   "c": "e",
+   "start": 1.894,
+   "end": 1.914
+  },
+  {
+   "c": " ",
+   "start": 1.914,
+   "end": 1.934
+  },
+  {
+   "c": "y",
+   "start": 1.934,
+   "end": 1.974
+  },
+  {
+   "c": "o",
+   "start": 1.974,
+   "end": 1.994
+  },
+  {
+   "c": "u",
+   "start": 1.994,
+   "end": 2.035
+  },
+  {
+   "c": " ",
+   "start": 2.035,
+   "end": 2.115
+  },
+  {
+   "c": "m",
+   "start": 2.115,
+   "end": 2.276
+  },
+  {
+   "c": "o",
+   "start": 2.276,
+   "end": 2.317
+  },
+  {
+   "c": "w",
+   "start": 2.317,
+   "end": 2.438
+  },
+  {
+   "c": "i",
+   "start": 2.438,
+   "end": 2.458
+  },
+  {
+   "c": "n",
+   "start": 2.458,
+   "end": 2.498
+  },
+  {
+   "c": "g",
+   "start": 2.498,
+   "end": 2.619
+  },
+  {
+   "c": "?",
+   "start": 2.619,
+   "end": 2.619
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "There's",
+   "start": 0.081,
+   "end": 0.302
+  },
+  {
+   "w": "nothing",
+   "start": 0.383,
+   "end": 0.725
+  },
+  {
+   "w": "there!",
+   "start": 0.806,
+   "end": 1.128
+  },
+  {
+   "w": "What",
+   "start": 1.692,
+   "end": 1.813
+  },
+  {
+   "w": "are",
+   "start": 1.853,
+   "end": 1.914
+  },
+  {
+   "w": "you",
+   "start": 1.934,
+   "end": 2.035
+  },
+  {
+   "w": "mowing?",
+   "start": 2.115,
+   "end": 2.619
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6e0603c7c35fbd54",
+  "sound": {
+   "from": 0.03,
+   "to": 2.64
+  },
+  "firstWordAfterSound": 0.051,
+  "movedBy": {
+   "start": {
+    "w": "nothing",
+    "by": 0.177,
+    "timing": 0.56,
+    "tool": 0.383
+   },
+   "end": {
+    "w": "there!",
+    "by": 0.112,
+    "timing": 1.24,
+    "tool": 1.128
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

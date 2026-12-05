@@ -66191,6 +66191,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:28 PM MT",
    "file": "out/work/sound/rest-cuts/rest.G3.m16.take1/G3.18.wav"
+  },
+  "1c64b842c8d2dba62c0dcc72a4cf7c8efe216e2a48ceaa1de33296311f0340ed:small.en": {
+   "text": "There's nothing there! What are you mowing?",
+   "words": [
+    {
+     "w": "There's",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.917
+    },
+    {
+     "w": "nothing",
+     "start": 0.42,
+     "end": 0.6,
+     "p": 0.962
+    },
+    {
+     "w": "there!",
+     "start": 0.6,
+     "end": 1.2,
+     "p": 0.992
+    },
+    {
+     "w": "What",
+     "start": 1.52,
+     "end": 1.86,
+     "p": 0.964
+    },
+    {
+     "w": "are",
+     "start": 1.86,
+     "end": 1.96,
+     "p": 0.944
+    },
+    {
+     "w": "you",
+     "start": 1.96,
+     "end": 2.06,
+     "p": 0.998
+    },
+    {
+     "w": "mowing?",
+     "start": 2.06,
+     "end": 2.42,
+     "p": 0.981
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:29 PM MT",
+   "file": "audio/voice/source/G5.08.take1.wav"
+  },
+  "6e0603c7c35fbd545e1adc26ae4b86ac25918d8a273762183aebcc94380e725a:small.en": {
+   "text": "There's nothing there! What are you mowing?",
+   "words": [
+    {
+     "w": "There's",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.907
+    },
+    {
+     "w": "nothing",
+     "start": 0.38,
+     "end": 0.58,
+     "p": 0.96
+    },
+    {
+     "w": "there!",
+     "start": 0.58,
+     "end": 1.18,
+     "p": 0.992
+    },
+    {
+     "w": "What",
+     "start": 1.46,
+     "end": 1.82,
+     "p": 0.966
+    },
+    {
+     "w": "are",
+     "start": 1.82,
+     "end": 1.92,
+     "p": 0.943
+    },
+    {
+     "w": "you",
+     "start": 1.92,
+     "end": 2.02,
+     "p": 0.998
+    },
+    {
+     "w": "mowing?",
+     "start": 2.02,
+     "end": 2.38,
+     "p": 0.982
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:29 PM MT",
+   "file": "out/work/sound/rest-cuts/G5.08.take1/G5.08.wav"
   }
  },
  "rows": {
@@ -93354,6 +93454,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:28 PM MT"
+  },
+  "G5.08": {
+   "id": "G5.08",
+   "piece": "rest9",
+   "take": "G5.08.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "There's nothing there! What are you mowing?",
+   "cut": {
+    "file": "audio/voice/source/G5.08.take1.wav",
+    "start": 0.04,
+    "end": 2.8
+   },
+   "sha256": "6e0603c7c35fbd54",
+   "first": {
+    "model": "small.en",
+    "heard": "There's nothing there! What are you mowing?",
+    "pass": true,
+    "want": [
+     "theres",
+     "nothing",
+     "there",
+     "what",
+     "are",
+     "you",
+     "mowing"
+    ],
+    "got": [
+     "theres",
+     "nothing",
+     "there",
+     "what",
+     "are",
+     "you",
+     "mowing"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:29 PM MT"
   }
  }
 }

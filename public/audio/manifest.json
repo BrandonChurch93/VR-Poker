@@ -31802,6 +31802,69 @@
     ]
    }
   },
+  "G5.08": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G5.08",
+     "seconds": 2.76,
+     "loop": null,
+     "lufs": -17,
+     "peakDb": -2.4,
+     "index": 0,
+     "id": "G5.08",
+     "take": 1,
+     "source": "audio/voice/cuts/G5.08.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.64
+    },
+    "firstWordAfterSound": 0.051,
+    "words": [
+     {
+      "w": "There's",
+      "start": 0.081,
+      "end": 0.302
+     },
+     {
+      "w": "nothing",
+      "start": 0.383,
+      "end": 0.725
+     },
+     {
+      "w": "there!",
+      "start": 0.806,
+      "end": 1.128
+     },
+     {
+      "w": "What",
+      "start": 1.692,
+      "end": 1.813
+     },
+     {
+      "w": "are",
+      "start": 1.853,
+      "end": 1.914
+     },
+     {
+      "w": "you",
+      "start": 1.934,
+      "end": 2.035
+     },
+     {
+      "w": "mowing?",
+      "start": 2.115,
+      "end": 2.619
+     }
+    ]
+   }
+  },
   "G5.12": {
    "kind": "line",
    "pieces": [
@@ -109682,6 +109745,118 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Even\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "G5.08",
+    "piece": "G5.08",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G5.08.wav",
+    "gainDb": 0,
+    "seconds": 2.76,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.64
+     },
+     "firstWordAfterSound": 0.051,
+     "movedBy": {
+      "start": {
+       "w": "nothing",
+       "by": 0.177,
+       "timing": 0.56,
+       "tool": 0.383
+      },
+      "end": {
+       "w": "there!",
+       "by": 0.112,
+       "timing": 1.24,
+       "tool": 1.128
+      }
+     },
+     "words": [
+      {
+       "w": "There's",
+       "start": 0.081,
+       "end": 0.302
+      },
+      {
+       "w": "nothing",
+       "start": 0.383,
+       "end": 0.725
+      },
+      {
+       "w": "there!",
+       "start": 0.806,
+       "end": 1.128
+      },
+      {
+       "w": "What",
+       "start": 1.692,
+       "end": 1.813
+      },
+      {
+       "w": "are",
+       "start": 1.853,
+       "end": 1.914
+      },
+      {
+       "w": "you",
+       "start": 1.934,
+       "end": 2.035
+      },
+      {
+       "w": "mowing?",
+       "start": 2.115,
+       "end": 2.619
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G5.08.ogg",
+      "bytes": 24001,
+      "sha256": "6a506bc893437696",
+      "seconds": 2.76,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 132480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.760 s on disk against 2.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17,
+      "timing": "public/audio/opus/voice/G5.08.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G5.08.mp3",
+      "bytes": 22484,
+      "sha256": "7fe9cda0fd07e2f9",
+      "seconds": 2.76,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 132480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.760 s on disk against 2.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.4,
+      "timing": "public/audio/mp3/voice/G5.08.json"
+     }
+    }
    },
    {
     "id": "G5.12",
