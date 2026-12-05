@@ -11449,6 +11449,155 @@
     ]
    }
   },
+  "D1.105": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D1.105",
+     "seconds": 2.3,
+     "loop": null,
+     "lufs": -18.4,
+     "peakDb": -1.6,
+     "index": 0,
+     "id": "D1.105",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.105.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
+    "sound": {
+     "from": 0.03,
+     "to": 2.18
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.03,
+      "end": 0.2
+     },
+     {
+      "w": "owned",
+      "start": 0.2,
+      "end": 0.38
+     },
+     {
+      "w": "a",
+      "start": 0.38,
+      "end": 0.58
+     },
+     {
+      "w": "piece",
+      "start": 0.58,
+      "end": 0.72
+     },
+     {
+      "w": "of",
+      "start": 0.72,
+      "end": 0.9
+     },
+     {
+      "w": "a",
+      "start": 0.9,
+      "end": 1.06
+     },
+     {
+      "w": "racehorse",
+      "start": 1.06,
+      "end": 1.56
+     },
+     {
+      "w": "once.",
+      "start": 1.56,
+      "end": 1.92
+     }
+    ]
+   }
+  },
+  "D1.106": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D1.106",
+     "seconds": 1.11,
+     "loop": null,
+     "lufs": -18.6,
+     "peakDb": -3,
+     "index": 0,
+     "id": "D1.106",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.106.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.99
+    },
+    "firstWordAfterSound": 0.131,
+    "words": [
+     {
+      "w": "Which",
+      "start": 0.161,
+      "end": 0.343
+     },
+     {
+      "w": "piece?",
+      "start": 0.464,
+      "end": 0.787
+     }
+    ]
+   }
+  },
+  "D1.107": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D1.107",
+     "seconds": 1.35,
+     "loop": null,
+     "lufs": -20,
+     "peakDb": -2.4,
+     "index": 0,
+     "id": "D1.107",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.107.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.23
+    },
+    "firstWordAfterSound": 0.127,
+    "words": [
+     {
+      "w": "The",
+      "start": 0.157,
+      "end": 0.17
+     },
+     {
+      "w": "slow",
+      "start": 0.25,
+      "end": 0.57
+     },
+     {
+      "w": "piece.",
+      "start": 0.65,
+      "end": 1.13
+     }
+    ]
+   }
+  },
   "D1.124": {
    "kind": "line",
    "pieces": [
@@ -16490,6 +16639,33 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"What\" starts at 0.163 s, the file sounds from 0.03 s, 0.133 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.105",
+   "id": "D1.105",
+   "piece": "rest.D1.m11",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"a\" (score 0.023, at 0.504 to 0.525 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+   ]
+  },
+  {
+   "row": "D1.106",
+   "id": "D1.106",
+   "piece": "rest.D1.m11",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Which\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.107",
+   "id": "D1.107",
+   "piece": "rest.D1.m11",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"The\" starts at 0.157 s, the file sounds from 0.03 s, 0.127 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -52247,6 +52423,301 @@
       "timing": "public/audio/mp3/voice/D1.100.json"
      }
     }
+   },
+   {
+    "id": "D1.105",
+    "piece": "rest.D1.m11",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D1.105.wav",
+    "gainDb": 0,
+    "seconds": 2.3,
+    "timing": {
+     "passed": true,
+     "state": "placed by a second way: the word times of a hearing",
+     "by": "the word times of a speech-to-text hearing of the file (small.en)",
+     "why": "the tool is not sure of \"a\" (score 0.023, at 0.504 to 0.525 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.18
+     },
+     "firstWordAfterSound": 0,
+     "secondWay": {
+      "model": "small.en",
+      "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT"
+     },
+     "movedBy": {
+      "start": {
+       "w": "once.",
+       "by": 0.14,
+       "timing": 1.7,
+       "tool": 1.56
+      },
+      "end": {
+       "w": "once.",
+       "by": 0.58,
+       "timing": 2.5,
+       "tool": 1.92
+      }
+     },
+     "words": [
+      {
+       "w": "I",
+       "start": 0.03,
+       "end": 0.2
+      },
+      {
+       "w": "owned",
+       "start": 0.2,
+       "end": 0.38
+      },
+      {
+       "w": "a",
+       "start": 0.38,
+       "end": 0.58
+      },
+      {
+       "w": "piece",
+       "start": 0.58,
+       "end": 0.72
+      },
+      {
+       "w": "of",
+       "start": 0.72,
+       "end": 0.9
+      },
+      {
+       "w": "a",
+       "start": 0.9,
+       "end": 1.06
+      },
+      {
+       "w": "racehorse",
+       "start": 1.06,
+       "end": 1.56
+      },
+      {
+       "w": "once.",
+       "start": 1.56,
+       "end": 1.92
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D1.105.ogg",
+      "bytes": 20655,
+      "sha256": "06bac775d4f1bbb4",
+      "seconds": 2.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 110400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.300 s on disk against 2.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/opus/voice/D1.105.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D1.105.mp3",
+      "bytes": 18836,
+      "sha256": "8c32da2c34b833c2",
+      "seconds": 2.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 110400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.300 s on disk against 2.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -18.7,
+      "timing": "public/audio/mp3/voice/D1.105.json"
+     }
+    },
+    "listenFirst": [
+     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"a\" (score 0.023, at 0.504 to 0.525 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+    ]
+   },
+   {
+    "id": "D1.106",
+    "piece": "rest.D1.m11",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D1.106.wav",
+    "gainDb": 0,
+    "seconds": 1.11,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.99
+     },
+     "firstWordAfterSound": 0.131,
+     "movedBy": {
+      "start": {
+       "w": "Which",
+       "by": 0.174,
+       "timing": 0.335,
+       "tool": 0.161
+      },
+      "end": {
+       "w": "piece?",
+       "by": 0.523,
+       "timing": 1.31,
+       "tool": 0.787
+      }
+     },
+     "words": [
+      {
+       "w": "Which",
+       "start": 0.161,
+       "end": 0.343
+      },
+      {
+       "w": "piece?",
+       "start": 0.464,
+       "end": 0.787
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D1.106.ogg",
+      "bytes": 10542,
+      "sha256": "429ac97b2ad37c52",
+      "seconds": 1.11,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 53280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.110 s on disk against 1.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/opus/voice/D1.106.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D1.106.mp3",
+      "bytes": 9428,
+      "sha256": "dd5f1d5a90344871",
+      "seconds": 1.11,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 53280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.110 s on disk against 1.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/mp3/voice/D1.106.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Which\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "D1.107",
+    "piece": "rest.D1.m11",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D1.107.wav",
+    "gainDb": 0,
+    "seconds": 1.35,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.23
+     },
+     "firstWordAfterSound": 0.127,
+     "words": [
+      {
+       "w": "The",
+       "start": 0.157,
+       "end": 0.17
+      },
+      {
+       "w": "slow",
+       "start": 0.25,
+       "end": 0.57
+      },
+      {
+       "w": "piece.",
+       "start": 0.65,
+       "end": 1.13
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D1.107.ogg",
+      "bytes": 11536,
+      "sha256": "3600e4edf0c02f51",
+      "seconds": 1.35,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 64800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.350 s on disk against 1.350 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20,
+      "timing": "public/audio/opus/voice/D1.107.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D1.107.mp3",
+      "bytes": 11348,
+      "sha256": "30c7bcbbd20382f0",
+      "seconds": 1.35,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 64800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.350 s on disk against 1.350 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.9,
+      "timing": "public/audio/mp3/voice/D1.107.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"The\" starts at 0.157 s, the file sounds from 0.03 s, 0.127 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D1.124",

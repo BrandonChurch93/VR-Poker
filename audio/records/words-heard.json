@@ -31904,6 +31904,194 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:22 AM MT",
    "file": "out/work/sound/rest-cuts/C11.01.take1/C11.01.wav"
+  },
+  "1e509b197d548c8bf38ea70f9d9cfcf19319261994c903cac6fa7bc950c4a4c3:small.en": {
+   "text": "I owned a piece of a racehorse once. Which piece? The slow piece.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.941
+    },
+    {
+     "w": "owned",
+     "start": 0.26,
+     "end": 0.44,
+     "p": 0.964
+    },
+    {
+     "w": "a",
+     "start": 0.44,
+     "end": 0.62,
+     "p": 0.992
+    },
+    {
+     "w": "piece",
+     "start": 0.62,
+     "end": 0.78,
+     "p": 0.985
+    },
+    {
+     "w": "of",
+     "start": 0.78,
+     "end": 0.96,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 0.96,
+     "end": 1.12,
+     "p": 0.991
+    },
+    {
+     "w": "racehorse",
+     "start": 1.12,
+     "end": 1.62,
+     "p": 0.911
+    },
+    {
+     "w": "once.",
+     "start": 1.62,
+     "end": 2.1,
+     "p": 0.978
+    },
+    {
+     "w": "Which",
+     "start": 2.7,
+     "end": 2.88,
+     "p": 0.92
+    },
+    {
+     "w": "piece?",
+     "start": 2.88,
+     "end": 3.2,
+     "p": 0.989
+    },
+    {
+     "w": "The",
+     "start": 3.86,
+     "end": 4.02,
+     "p": 0.989
+    },
+    {
+     "w": "slow",
+     "start": 4.02,
+     "end": 4.38,
+     "p": 0.856
+    },
+    {
+     "w": "piece.",
+     "start": 4.38,
+     "end": 4.78,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:22 AM MT",
+   "file": "audio/voice/source/rest.D1.m11.take1.wav"
+  },
+  "1dc582a852909e05ae8fd5afa182f5c4dce187c7e7dff5c90aca618cf949c34d:small.en": {
+   "text": "I owned a piece of a racehorse once.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.957
+    },
+    {
+     "w": "owned",
+     "start": 0.2,
+     "end": 0.38,
+     "p": 0.963
+    },
+    {
+     "w": "a",
+     "start": 0.38,
+     "end": 0.58,
+     "p": 0.995
+    },
+    {
+     "w": "piece",
+     "start": 0.58,
+     "end": 0.72,
+     "p": 0.994
+    },
+    {
+     "w": "of",
+     "start": 0.72,
+     "end": 0.9,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 0.9,
+     "end": 1.06,
+     "p": 0.991
+    },
+    {
+     "w": "racehorse",
+     "start": 1.06,
+     "end": 1.56,
+     "p": 0.899
+    },
+    {
+     "w": "once.",
+     "start": 1.56,
+     "end": 1.92,
+     "p": 0.982
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:22 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m11.take1/D1.105.wav"
+  },
+  "fb6deb744d76b5558ec7c8e8f8cbf1e895bcb416d84783eac998b30c294daa24:small.en": {
+   "text": "Which piece?",
+   "words": [
+    {
+     "w": "Which",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.776
+    },
+    {
+     "w": "piece?",
+     "start": 0.34,
+     "end": 0.66,
+     "p": 0.733
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:22 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m11.take1/D1.106.wav"
+  },
+  "00a251b7be4a9db6b2c4ee9662e0ffb3cf72a7783ea4b0c5c6dd1a30d64fc818:small.en": {
+   "text": "The slow piece.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.543
+    },
+    {
+     "w": "slow",
+     "start": 0.18,
+     "end": 0.54,
+     "p": 0.402
+    },
+    {
+     "w": "piece.",
+     "start": 0.54,
+     "end": 0.96,
+     "p": 0.962
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:22 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m11.take1/D1.107.wav"
   }
  },
  "rows": {
@@ -42615,6 +42803,140 @@
     ],
     "got": [
      "what"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:22 AM MT"
+  },
+  "D1.105": {
+   "id": "D1.105",
+   "piece": "rest.D1.m11",
+   "take": "rest.D1.m11.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I owned a piece of a racehorse once.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m11.take1.wav",
+    "start": 0.06,
+    "end": 2.36
+   },
+   "sha256": "1dc582a852909e05",
+   "first": {
+    "model": "small.en",
+    "heard": "I owned a piece of a racehorse once.",
+    "pass": true,
+    "want": [
+     "i",
+     "owned",
+     "a",
+     "piece",
+     "of",
+     "a",
+     "racehorse",
+     "once"
+    ],
+    "got": [
+     "i",
+     "owned",
+     "a",
+     "piece",
+     "of",
+     "a",
+     "racehorse",
+     "once"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:22 AM MT"
+  },
+  "D1.106": {
+   "id": "D1.106",
+   "piece": "rest.D1.m11",
+   "take": "rest.D1.m11.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Which piece?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m11.take1.wav",
+    "start": 2.53,
+    "end": 3.64
+   },
+   "sha256": "fb6deb744d76b555",
+   "first": {
+    "model": "small.en",
+    "heard": "Which piece?",
+    "pass": true,
+    "want": [
+     "which",
+     "piece"
+    ],
+    "got": [
+     "which",
+     "piece"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:22 AM MT"
+  },
+  "D1.107": {
+   "id": "D1.107",
+   "piece": "rest.D1.m11",
+   "take": "rest.D1.m11.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "The slow piece.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m11.take1.wav",
+    "start": 3.83,
+    "end": 5.18
+   },
+   "sha256": "00a251b7be4a9db6",
+   "first": {
+    "model": "small.en",
+    "heard": "The slow piece.",
+    "pass": true,
+    "want": [
+     "the",
+     "slow",
+     "piece"
+    ],
+    "got": [
+     "the",
+     "slow",
+     "piece"
     ],
     "missing": [],
     "twice": [],
