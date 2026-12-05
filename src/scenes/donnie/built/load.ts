@@ -51,8 +51,9 @@ export const loadBuiltDonnie = async (o: LoadDonnieOptions): Promise<BuiltDonnie
     stepped: o.stepped,
   });
   man.root.userData.set = headSetOf(o.tier);
-  // The rough tier's glass is one mesh with one material and no shadow (B373, B412): props.ts packs the five.
-  if (o.tier === "rough") packRoughGlass(man.props.glass);
+  // His own glass is not built in the game (B510: the table's is the one). Were it asked for on a bench, the
+  // rough tier's is one mesh with one material and no shadow (B373, B412): props.ts packs the five.
+  if (o.tier === "rough" && man.props.glass) packRoughGlass(man.props.glass);
   man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);
   man.root.traverse((x) => {
     const mesh = x as THREE.Mesh;

@@ -1,0 +1,142 @@
+// THE TABLE CARRIES EACH MAN'S FAN OF CARDS (the lead's rulings B505 and B651 (4), Dec 5, 2026): `carryFan` of
+// src/scenes/table/draw.ts, one reading for the three men. The table's instances are the game's cards, so they
+// are what a man holds. Here Vince and Donnie (Sal's is held by tests/scene.sal.transitions.test.ts and
+// tests/table.draw.test.ts): the cards of his that the game has in the spot "fan" are drawn fanned at his left
+// hold (`fanHoldOf` of src/scenes/men/holds.ts, `fanCardPose`), as many as the game says (five; three after a
+// draw), at every step of a performance with the cards in his hand; at the steps where his own scene's rule
+// has them out of his hand (`fanDownAt`) they lie face down in his row; and the man has no fan of his own in the
+// scene. Both tiers. No browser: the body files are joined from this machine's disk.
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, type Ctx, type FrameInfo, type Pose, type Stage, type Vec3 } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { fanDownAt, fanHoldOf, heldBy } from "../src/scenes/men/holds";
+import { HELD_MEN, joinHeld, type FileSet, type HeldManName } from "../src/scenes/men/holds.tool";
+import { system as tableSystem } from "../src/scenes/table";
+import { fanCardPose, rowCardPose } from "../src/scenes/table/cards";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { VINCE } from "../src/scenes/vince/character";
+
+const SETS: readonly FileSet[] = ["rough", "film"];
+const dist3 = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+
+describe("the table carries each man's fan of the game's cards in his left hand", () => {
+  for (const tier of SETS) {
+    it(`${tier}: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own`, async () => {
+      const world = emptyWorld(config, 2);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+      tableSystem.init!(world, ctx);
+      const root = new THREE.Group();
+      const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier, standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+      const noStandIn = (): never => {
+        throw new Error("a stand-in was asked for");
+      };
+      const vince = await builtVince({ site: "/", standIn: noStandIn, load: async () => (await joinHeld("Vince", tier)) as never })(VINCE, stage, ctx);
+      const donnie = await builtDonnie({ site: "/", standIn: noStandIn, load: async () => (await joinHeld("Donnie", tier)) as never })(DONNIE, stage, ctx);
+      try {
+        expect([builtVinceState().drawn, builtDonnieState().drawn]).toEqual(["built", "built"]);
+        await tableSystem.build!(stage, ctx);
+        const frame = (tick: number): FrameInfo => ({ tick, shutter: 0, next: null, frame: 0, seed: 2, tier, diagnostic: "none", captions: false });
+        /** Where the table draws a card: its middle, and the way its face looks (the card's own y). */
+        const drawn = (id: string): { p: Vec3; face: Vec3 } => {
+          let found: THREE.InstancedMesh | null = null;
+          root.traverse((o) => {
+            if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") found = o as THREE.InstancedMesh;
+          });
+          expect(found, "every card").not.toBeNull();
+          const rows = found!.userData.rows as string[];
+          expect(rows.filter((r) => r === id).length, `${id}: drawn once`).toBe(1);
+          const place = (found!.userData.place as (row: number) => number[])(rows.indexOf(id));
+          return { p: [place[12]!, place[13]!, place[14]!], face: [place[4]!, place[5]!, place[6]!] };
+        };
+        const holdPose = (o: THREE.Object3D): Pose => {
+          root.updateMatrixWorld(true);
+          const p = o.getWorldPosition(new THREE.Vector3());
+          const q = o.getWorldQuaternion(new THREE.Quaternion());
+          return { p: [p.x, p.y, p.z], q: [q.x, q.y, q.z, q.w] };
+        };
+        const k = 4;
+        const tick = 4000;
+        const deck = world.things.list.filter((t) => t.kind === "card");
+        let next = 0;
+        for (const who of HELD_MEN as readonly HeldManName[]) {
+          const held = heldBy(who)!;
+          expect(held, `${who} is built`).not.toBeNull();
+          // No fan of his own in the scene (B505).
+          const own: string[] = [];
+          held.man.root.traverse((o) => {
+            if ((o as THREE.Mesh).isMesh && /card/i.test(`${o.name} ${o.parent?.name ?? ""}`)) own.push(o.name);
+          });
+          expect(own, `${who}: meshes of a fan of his own`).toEqual([]);
+          // Five cards of the game in his fan.
+          const hand = deck.slice(next, next + 5);
+          next += 5;
+          hand.forEach((t, i) => {
+            t.data.seat = who;
+            t.data.spot = "fan";
+            t.data.slot = i;
+          });
+          const play = (action: string, variant: number, step: number, steps: number): { name: string; step: number; as: string } => {
+            const man = world.men[who];
+            man.action = action as never;
+            man.variant = variant;
+            man.actionSince = tick - step * k;
+            man.actionUntil = man.actionSince + steps * k;
+            (who === "Vince" ? vince : donnie).draw(world, frame(tick));
+            tableSystem.draw!(world, frame(tick));
+            return held.man.drawAt(world as never, tick).now;
+          };
+          let up = 0;
+          let down = 0;
+          let far = 0;
+          const downAt: string[] = [];
+          const check = (label: string, cards: typeof hand, now: { name: string; step: number; as: string }): void => {
+            if (fanDownAt(who, now, held.man.clips)) {
+              down += 1;
+              if (!downAt.includes(now.name)) downAt.push(now.name);
+              for (const t of cards) {
+                const want = rowCardPose(who, Number(t.data.slot), false);
+                const got = drawn(t.id);
+                expect(dist3(got.p, want.p) * 1000, `${label}: ${t.id} lies in his row, mm`).toBeLessThan(0.01);
+                expect(Math.abs(got.face[1]), `${label}: ${t.id} lies flat`).toBeGreaterThan(0.99);
+              }
+              return;
+            }
+            up += 1;
+            const holdL = holdPose(held.man.body.holds.L as THREE.Object3D);
+            const hold = fanHoldOf(who, holdL);
+            cards.forEach((t, i) => {
+              const want = fanCardPose(hold, i, cards.length);
+              const got = drawn(t.id);
+              expect(dist3(got.p, want.p) * 1000, `${label}: ${t.id} is card ${i} of ${cards.length} of the fan at his left hold, mm`).toBeLessThan(0.01);
+              far = Math.max(far, dist3(got.p, holdL.p));
+            });
+          };
+          // Every action the game can give him, each of its variants, at every fourth step and the last.
+          const actions = ["idle", "look at his cards", "sip", "fold", "show his cards", "pull in the pot", "laugh", "lean back", "ask for cards", "swap cards", "call", "raise", "check"];
+          for (const action of actions) {
+            for (let variant = 0; variant < 3; variant++) {
+              const steps = held.man.clips.get(play(action, variant, 0, 400).name)?.steps ?? 44;
+              for (let s = 0; s < steps; s += s + 4 < steps ? 4 : Math.max(1, steps - 1 - s)) check(`${tier} ${who} ${action}.${variant}@${s}`, hand, play(action, variant, s, steps));
+            }
+          }
+          // After a draw the game has three cards in his fan: three are fanned, the two he gave lie where the game has them.
+          const gave = hand.slice(3);
+          for (const t of gave) t.data.spot = "discards";
+          check(`${tier} ${who} idle with three`, hand.slice(0, 3), play("idle", 0, 3, 44));
+          for (const t of gave) expect(dist3(drawn(t.id).p, t.p), `${who}: a card he gave is drawn where the game has it`).toBeLessThan(1e-6);
+          expect(up, `${who}: steps with the fan in his hand`).toBeGreaterThan(50);
+          expect(far, `${who}: a card's middle from his left hold, m`).toBeLessThan(0.15);
+          console.log(`MEASURED ${tier} ${who}: the table's fan drawn at his left hold at ${up} steps read, laid in his row at ${down} (${downAt.join(", ") || "none"}); the farthest card's middle from his left hold ${(far * 1000).toFixed(1)} mm; no mesh of a fan of his own`);
+        }
+      } finally {
+        vince.dispose?.();
+        donnie.dispose?.();
+      }
+    }, 120000);
+  }
+});

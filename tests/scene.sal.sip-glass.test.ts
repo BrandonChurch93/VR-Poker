@@ -213,6 +213,20 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
         return [place[12]!, place[13]!, place[14]!];
       };
 
+      const readCarriedLiquid = (rowId: string): [number, number, number] => {
+        const mesh = tableRoot.getObjectByName("carried liquid") as THREE.Mesh | undefined;
+        expect(mesh, "carried liquid").toBeTruthy();
+        expect(mesh!.visible, "carried liquid shown").toBe(true);
+        const idx = (mesh!.userData.rows as string[]).indexOf(rowId);
+        expect(idx, `carried liquid row ${rowId}`).toBeGreaterThanOrEqual(0);
+        let every: THREE.InstancedMesh | null = null;
+        tableRoot.traverse((o) => {
+          if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every liquid") every = o as THREE.InstancedMesh;
+        });
+        expect((every!.userData.rows as string[]).slice(0, every!.count), "no second whiskey for the carried glass").not.toContain(rowId);
+        return (mesh!.userData.levels as { middle: [number, number, number] }[])[idx]!.middle;
+      };
+
       const salGlass = world.things.list.find((t) => t.id === "glass.Sal")!;
       const restP: [number, number, number] = [salGlass.p[0], salGlass.p[1], salGlass.p[2]];
       const frame = (tick: number): FrameInfo => ({
@@ -249,7 +263,10 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
         world.men.Sal.actionUntil = world.men.Sal.actionSince + totalSteps * k;
         tableSystem.draw!(world, frame(tick));
         const glassP = readDrawnPos("every glass", "glass.Sal");
-        const liquidP = readDrawnPos("every liquid", "glass.Sal liquid");
+        // The whiskey of a carried glass is the table's mesh `carried liquid` since the lead's ruling B651, point 3
+        // (its top stays level in the room; src/scenes/table/level.ts), not a row of `every liquid`: its middle
+        // is read there, and the row of `every liquid` is gone while the glass is carried.
+        const liquidP = readCarriedLiquid("glass.Sal liquid");
         // Pass 24 body + Pass 19 head (mouth 4 cm lower): sip lifts the glass +0.243..0.255 m.
         expect(glassP[1] - restP[1], `sip.${variant + 1}@${step} glass lifted`).toBeGreaterThan(0.22);
         expect(dist3(glassP, liquidP), `sip.${variant + 1}@${step} liquid inside glass`).toBeLessThan(0.03);

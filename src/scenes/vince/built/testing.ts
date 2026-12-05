@@ -35,10 +35,11 @@ const parseGlb = (file: string): Promise<{ scene: THREE.Group; animations: THREE
     );
   });
 
-export const joinFromDisk = async (set: FileSet): Promise<BuiltVince> => {
+/** `ownGlass`, `ownFan`: his own glass, his own fan is built, as on a bench with no table (never in the game: B510, B505). */
+export const joinFromDisk = async (set: FileSet, options: { ownGlass?: boolean; ownFan?: boolean } = {}): Promise<BuiltVince> => {
   const paths = builtPaths(set);
   const body = await parseGlb(paths.body);
-  return joinVince({ config, body: body.scene, animations: body.animations });
+  return joinVince({ config, body: body.scene, animations: body.animations, ownGlass: options.ownGlass, ownFan: options.ownFan });
 };
 
 /** Every bone's local position & quaternion in bone order: for deterministic STEP playback equality checks. */

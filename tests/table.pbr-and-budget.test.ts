@@ -63,6 +63,13 @@ const CLEAR_GLASS_INSTANCED = new Set(["every glass", "every whiskey_bottle"]);
 /** The clear things that throw a thin shadow on the film tier (B442, 4): the glasses, the bottle, the ashtray's glass. */
 const THIN_SHADOW_MESHES = new Set(["every glass", "every whiskey_bottle", "tablethingashtray_1"]);
 
+/**
+ * What lies flat on the table's top, by the name of its shape (the lead's B584 a and B657 1, Dec 5, 2026): on the
+ * rough tier none of these is drawn into the lamp's shadow picture; on the film tier each casts. Every other
+ * solid shape casts on both tiers.
+ */
+const FLAT_NO_SHADOW_ON_ROUGH = new Set(["tablefelt", "tablethe-line", "tablerailtape", "every card", "ranking_card"]);
+
 const parseGlbFromDisk = async (relPath: string): Promise<{ scene: THREE.Group }> => {
   const abs = resolve(process.cwd(), relPath);
   const buf = readFileSync(abs);
@@ -328,6 +335,7 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
       let auditedOpaqueShadowCasters = 0;
       let auditedTransparentProps = 0;
       const thinShadowCasters: string[] = [];
+      const flatWithoutShadow: string[] = [];
 
       tableRoot!.traverse((obj) => {
         if (!(obj instanceof THREE.Mesh) || !isEffectivelyVisible(obj)) return;
@@ -381,15 +389,19 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
           expect(obj.castShadow, `[${tier}] ranking_card face castShadow`).toBe(false);
           expect(obj.receiveShadow, `[${tier}] ranking_card face receiveShadow`).toBe(true);
         } else {
-          expect(obj.castShadow, `[${tier}] opaque ${obj.name} must cast shadow`).toBe(true);
+          const casts = !(tier === "rough" && FLAT_NO_SHADOW_ON_ROUGH.has(obj.name));
+          expect(obj.castShadow, `[${tier}] opaque ${obj.name} ${casts ? "must cast shadow" : "lies flat on the table's top: no shadow of its own on the rough tier"}`).toBe(casts);
           expect(obj.receiveShadow, `[${tier}] opaque ${obj.name} must receive shadow`).toBe(true);
-          auditedOpaqueShadowCasters++;
+          if (casts) auditedOpaqueShadowCasters++;
+          else flatWithoutShadow.push(obj.name);
         }
       });
 
       // Sanity floor: table (8 meshes) + instanced props + alone props (ashtray, beer_case, ranking_card + face)
       expect(auditedVisibleMeshes, `[${tier}] visible meshes audited`).toBeGreaterThanOrEqual(28);
-      expect(auditedOpaqueShadowCasters, `[${tier}] opaque shadow casters audited`).toBeGreaterThanOrEqual(23);
+      // The rough tier's five flat shapes are named one by one; with them the floor is the same 23 on both tiers.
+      expect(flatWithoutShadow.sort(), `[${tier}] the solid shapes that cast no shadow`).toEqual(tier === "rough" ? [...FLAT_NO_SHADOW_ON_ROUGH].sort() : []);
+      expect(auditedOpaqueShadowCasters + flatWithoutShadow.length, `[${tier}] opaque shadow casters audited`).toBeGreaterThanOrEqual(23);
       expect(auditedTransparentProps, `[${tier}] transparent glass/liquid meshes audited`).toBeGreaterThanOrEqual(4);
       expect(thinShadowCasters.sort(), `[${tier}] the clear things that throw a thin shadow`).toEqual(tier === "film" ? [...THIN_SHADOW_MESHES].sort() : []);
 

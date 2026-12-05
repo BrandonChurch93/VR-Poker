@@ -1,4 +1,8 @@
-// DONNIE'S SEAT-SIDE TABLE PROPS (card fan in left hand, whiskey rocks glass on table / in right hand).
+// DONNIE'S SEAT-SIDE TABLE PROPS: the card fan in his left hand.
+// NO GLASS IN THE GAME (the lead's rulings B510 and B621, Dec 5, 2026): one glass is drawn at each place and it
+// is the table's (`glass.Donnie`, src/scenes/table/draw.ts), carried in his right hold through a sip by the
+// steps of ./glass.json (src/scenes/men/holds.ts). His own whiskey rocks glass (wall, whiskey, two ice cubes,
+// base puck) is built on no tier unless `ownGlass` is asked for: a bench that draws no table.
 // Pure Three.js with no browser-only drawing so both the live room and Node tests run and measure it directly.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -19,14 +23,18 @@ export interface DonniePropClearances {
   cardsMinY: number;
   cardsClearOfRailM: number;
   cardsClearOfHeadM: number | null;
-  glassMinY: number;
-  glassClearOfRailM: number;
+  /** Null with no own glass (the game, B510). */
+  glassMinY: number | null;
+  glassClearOfRailM: number | null;
   glassClearOfHeadM: number | null;
 }
 
 export interface DonnieProps {
-  cards: THREE.Group;
-  glass: THREE.Group;
+  /** His own fan. Null in the game (B505: the table's cards are his hand): only with `ownFan`. */
+  cards: THREE.Group | null;
+  /** His own glass. Null in the game (B510): only with `ownGlass`. */
+  glass: THREE.Group | null;
+  /** Where the fan is, and whether the hand has the glass (the table's, in the game) or it stands on the table. */
   state: DonniePropState;
   apply(now: Now, clips: ReadonlyMap<string, Clip>): DonniePropState;
   measure(standInHead: THREE.Object3D | null): DonniePropClearances;
@@ -405,14 +413,20 @@ const minWorldY = (obj: THREE.Object3D): number => {
   return Number.isFinite(box.min.y) ? box.min.y : 0;
 };
 
-/** Attaches Donnie's card fan and whiskey rocks glass to his seated root & hand holds. */
+/**
+ * Attaches Donnie's seat-side props, each only where it is asked for (a bench with no table; never in the game,
+ * where the table's cards and the table's glass are his: B505, B510): with `ownFan` his card fan on his seated
+ * root and left hold; with `ownGlass` his own whiskey rocks glass.
+ */
 export const attachDonnieProps = (
   root: THREE.Group,
   holdL: THREE.Object3D | null,
   holdR: THREE.Object3D | null,
+  ownGlass = false,
+  ownFan = false,
 ): DonnieProps => {
-  const cards = buildCardFan();
-  const glass = buildWhiskeyGlass();
+  const cards = ownFan ? buildCardFan() : null;
+  const glass = ownGlass ? buildWhiskeyGlass() : null;
 
   const glassTableLocal = roomToDonnieLocal(DONNIE_GLASS_TABLE_ROOM);
   const cardsTableLocal = roomToDonnieLocal(DONNIE_CARDS_TABLE_ROOM);
@@ -420,6 +434,7 @@ export const attachDonnieProps = (
   const state: DonniePropState = { cards: "hand", glass: "table" };
 
   const placeCards = (where: PropPlacement): void => {
+    if (!cards) return;
     if (where === "hand" && holdL) {
       if (cards.parent !== holdL) holdL.add(cards);
       // Cradled upright in Donnie's curled left hand, fanned facing Donnie with patterned backs toward the table
@@ -439,6 +454,7 @@ export const attachDonnieProps = (
   const _offsetWorld = new THREE.Vector3();
 
   const placeGlass = (where: PropPlacement): void => {
+    if (!glass) return;
     if (where === "hand" && holdR) {
       if (glass.parent !== holdR) holdR.add(glass);
       root.updateMatrixWorld(true);
@@ -471,18 +487,19 @@ export const attachDonnieProps = (
   };
 
   const measure = (standInHead: THREE.Object3D | null): DonniePropClearances => {
-    const cardsMinY = minWorldY(cards);
-    const glassMinY = minWorldY(glass);
-    const cardsClearOfHeadM = standInHead ? minDistanceBetweenObjects(cards, standInHead) : null;
-    const glassClearOfHeadM = standInHead ? minDistanceBetweenObjects(glass, standInHead) : null;
+    // With no fan of his own (the game) its numbers are the felt's height and no clearance.
+    const cardsMinY = cards ? minWorldY(cards) : TABLE.feltY;
+    const glassMinY = glass ? minWorldY(glass) : null;
+    const cardsClearOfHeadM = cards && standInHead ? minDistanceBetweenObjects(cards, standInHead) : null;
+    const glassClearOfHeadM = glass && standInHead ? minDistanceBetweenObjects(glass, standInHead) : null;
     return {
       cardsPlacement: state.cards,
       glassPlacement: state.glass,
       cardsMinY: Number(cardsMinY.toFixed(4)),
       cardsClearOfRailM: Number((cardsMinY - TABLE_RAIL_TOP_Y).toFixed(4)),
       cardsClearOfHeadM: cardsClearOfHeadM === null ? null : Number(cardsClearOfHeadM.toFixed(4)),
-      glassMinY: Number(glassMinY.toFixed(4)),
-      glassClearOfRailM: Number((glassMinY - TABLE_RAIL_TOP_Y).toFixed(4)),
+      glassMinY: glassMinY === null ? null : Number(glassMinY.toFixed(4)),
+      glassClearOfRailM: glassMinY === null ? null : Number((glassMinY - TABLE_RAIL_TOP_Y).toFixed(4)),
       glassClearOfHeadM: glassClearOfHeadM === null ? null : Number(glassClearOfHeadM.toFixed(4)),
     };
   };
@@ -491,6 +508,7 @@ export const attachDonnieProps = (
     const geos = new Set<THREE.BufferGeometry>();
     const mats = new Set<THREE.Material>();
     for (const grp of [cards, glass]) {
+      if (!grp) continue;
       grp.traverse((o) => {
         const m = o as THREE.Mesh;
         if (!m.isMesh) return;
