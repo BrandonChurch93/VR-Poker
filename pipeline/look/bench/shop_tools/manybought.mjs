@@ -16,7 +16,7 @@
 // the first, "inShadowPass" the first minus the second. Writes `<name>_seat_<tier>.png` (no text drawn in it) and
 // `<name>_<tier>.json`, each with a .record.json naming the full commit ("+changes" if the tree is not clean).
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { args, openPage, pngOf, writeRecord } from "../../../../tools/lib/page.mjs";
 import { root, config } from "../../../../tools/lib/paths.mjs";
@@ -36,6 +36,17 @@ const START = Number(a.flag("start", "300")); // the tick of the second thing's 
 // --aim-at x,y,z [--fov <upright degrees, 50>] [--from x,y,z]: a second picture, `<name>_aimed_<tier>.png`, on the same
 // frame by the free camera of capture at the seat's own eye place (or --from), aimed at that place: for things the
 // seat's view straight ahead does not see (those that come by the floor, beside the chair).
+// --one-shadow shape|layer|range: the page is opened with `?shopOneShadow=<word>`, the trial of one shadow-only shape
+// for the resting bought things (src/shop/roughthing.ts, B719). Without it the page reads the flag of that file.
+// --lamp-out: the lamp's chain is pulled once at tick 30 (the room's own press); the lamp's state on the frame is written.
+// --one-of-each: after the take is made, the tool STANDS one buy of each of the eighteen that the take has not served
+// (two dice, three darts: 21 things with the take's own) on the felt, at places of the tool's own, by writing them
+// into the take's rows of things. They are not placed by the table: for the draws' count of 21 things, all of them
+// in the seat's view. The count is then taken a third way too: by a camera that looks at the ceiling (no thing in view).
+const ONE_SHADOW = a.flag("one-shadow", "");
+if (ONE_SHADOW && !["off", "shape", "layer", "range"].includes(ONE_SHADOW)) { console.error("manybought.mjs: --one-shadow is off, shape, layer or range"); process.exit(2); }
+const LAMP_OUT = a.has("lamp-out");
+const ONE_OF_EACH = a.has("one-of-each");
 const aimFlag = a.flag("aim-at", "");
 const AIM_AT = aimFlag ? aimFlag.split(",").map(Number) : null;
 const fromFlag = a.flag("from", "");
@@ -48,16 +59,58 @@ const format = tier === "film" ? { width: 2720, height: 1530 } : { width: 1280, 
 const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
 const fullCommit = () => git("rev-parse", "HEAD") + (git("status", "--porcelain").length > 0 ? "+changes" : "");
 const preset = `shop.${things[0]}`;
-const script = things.slice(1).map((t, i) => ({ tick: START + i * GAP, presses: [`shop.buy:${t}`] }));
+const script = [...(LAMP_OUT ? [{ tick: 30, presses: ["lamp.chain"] }] : []), ...things.slice(1).map((t, i) => ({ tick: START + i * GAP, presses: [`shop.buy:${t}`] }))];
+// What the table makes for a buy and how big it is, read from the table's own list (src/scenes/table/kinds.ts).
+const kindsText = readFileSync(join(root, "src/scenes/table/kinds.ts"), "utf8");
+const BOUGHT = Object.fromEntries([...kindsText.matchAll(/^  (\w+): \{ kind: "(\w+)", count: (\d+) \},$/gm)].map((m) => [m[1], { kind: m[2], count: Number(m[3]) }]));
+const SIZE = Object.fromEntries([...kindsText.matchAll(/^  (\w+): k\("[^"]*", "[^"]*", \[([^\]]+)\]/gm)].map((m) => [m[1], m[2].split(",").map(Number)]));
+const FELT_Y = cfg.seat.tableHeightM;
+if (ONE_OF_EACH && (Object.keys(BOUGHT).length !== 18 || Object.values(BOUGHT).some((b) => !SIZE[b.kind]))) { console.error("manybought.mjs: could not read the eighteen and their sizes from src/scenes/table/kinds.ts"); process.exit(2); }
 
-const { page, close } = await openPage({ width: format.width, height: format.height, tier, seed: cfg.seed, query: { preset } });
+const { page, close } = await openPage({ width: format.width, height: format.height, tier, seed: cfg.seed, query: ONE_SHADOW ? { preset, shopOneShadow: ONE_SHADOW } : { preset } });
 let code = 0;
 try {
-  const takeSha256 = await page.evaluate(async ({ preset, seed, script, ticks }) => {
-    const t = await window.vrPoker.makeTake({ preset, seed, script, ticks });
-    await window.vrPoker.loadTake(t.text);
-    return t.sha256;
-  }, { preset, seed: cfg.seed, script, ticks: FRAME + 60 });
+  const made = await page.evaluate(async ({ preset, seed, script, ticks, FRAME, stand }) => {
+    const v = window.vrPoker;
+    const t = await v.makeTake({ preset, seed, script, ticks });
+    const take = JSON.parse(t.text);
+    const info = v.info();
+    const tick = Math.round(FRAME * (info.tickHz / info.captureFps));
+    const latest = (rows) => {
+      let last = rows[0][1];
+      for (const [at, part] of rows) {
+        if (at > tick) break;
+        last = part;
+      }
+      return last;
+    };
+    const lamp = latest(take.slices.room).lamp;
+    const stood = [];
+    if (stand) {
+      // The things the take has not served, stood on the felt by the tool: every row of things of the take gets them.
+      const have = new Set(latest(take.slices.things).list.filter((x) => x.where !== "away" && x.data && x.data.bought).map((x) => x.kind));
+      const taken = latest(take.slices.things).list.filter((x) => x.where !== "away" && x.data && x.data.bought).map((x) => [x.p[0], x.p[2]]);
+      const places = [];
+      for (const z of [-0.3, -0.16, -0.02, 0.12]) for (const x of [-0.42, -0.28, -0.14, 0, 0.14, 0.28, 0.42]) if (!taken.some((p) => Math.hypot(p[0] - x, p[1] - z) < 0.2)) places.push([x, z]);
+      let n = 0;
+      let uid = 900;
+      for (const [item, b] of Object.entries(stand.BOUGHT)) {
+        if (have.has(b.kind)) continue;
+        uid += 1;
+        for (let k = 0; k < b.count; k++) {
+          const at = places[n++ % places.length];
+          const size = stand.SIZE[b.kind];
+          stood.push({ item, row: { id: b.count > 1 ? `bought.${uid}.${k + 1}` : `bought.${uid}`, kind: b.kind, p: [at[0], stand.FELT_Y + size[1] / 2, at[1]], q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], asleep: true, heldBy: null, where: "table", owner: "You", data: { bought: `bought.${uid}` } } });
+        }
+      }
+      for (const row of take.slices.things) row[1].list.push(...stood.map((s) => JSON.parse(JSON.stringify(s.row))));
+      await v.loadTake(JSON.stringify(take));
+    } else {
+      await v.loadTake(t.text);
+    }
+    return { sha256: t.sha256, lamp: lamp ? { on: lamp.on, level: lamp.level, pulls: lamp.pulls } : null, tick, stood: stood.map((s) => ({ item: s.item, thing: s.row.id, kind: s.row.kind, p: s.row.p })) };
+  }, { preset, seed: cfg.seed, script, ticks: FRAME + 60, FRAME, stand: ONE_OF_EACH ? { BOUGHT, SIZE, FELT_Y } : null });
+  const takeSha256 = made.sha256;
   const dataUrl = await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME });
   const counted = await page.evaluate(({ FRAME }) => {
     const v = window.vrPoker;
@@ -109,11 +162,21 @@ try {
       const e = its[0].o.matrixWorld.elements;
       each[id] = { draws: both.draws, mainPass: main.draws, inShadowPass: both.draws - main.draws, at: [e[12], e[13], e[14]].map((n) => Math.round(n * 1000) / 1000) };
     }
+    // The shop alone by a camera that looks at the ceiling from the seat: no bought thing in view, the lamp's pass as it is.
+    v.setCamera([0, 1.2, 0.9], [0, 3, 0.9], 50);
+    const shopUp = count((s) => s.shop);
+    v.setCamera(null);
     for (const s of shapes) s.o.layers.mask = s.mask;
     v.still("room.v1", FRAME);
+    const one = mine.find((s) => s.name === "shop.things.shadow");
+    const oneShadowShape = one ? { things: one.o.userData.things, triangles: one.o.userData.triangles, made: one.o.userData.made, layersMask: one.mask, visible: one.o.visible } : null;
+    const castingByThemselves = mine.filter((s) => s.underThings && s.casts).length;
     const models = [...new Set(mine.filter((s) => s.underThings).map((s) => s.thing))];
     return {
       wholeFrame: whole,
+      shopWithNoThingInView: shopUp,
+      oneShadowShape,
+      shapesOfBoughtThingsCastingByThemselves: castingByThemselves,
       shop: { draws: shopAlone.draws, triangles: shopAlone.triangles, inShadowPass: shopAlone.draws - shopNoShadow.draws, withoutShadow: shopNoShadow.draws },
       boughtThingsAlone: thingsAlone,
       shapesOfTheShop: mine.length,
@@ -125,7 +188,7 @@ try {
   const refused = await page.evaluate(() => (window.vrPokerWorld?.shop?.refusedPresses ? window.vrPokerWorld.shop.refusedPresses() : null)).catch(() => null);
   const png = join(outDir, `${NAME}_seat_${tier}.png`);
   writeFileSync(png, pngOf(dataUrl));
-  const record = { commit: fullCommit(), what: "several bought things in the room at once, from the seat", tier, format, seed: cfg.seed, preset, script, frame: FRAME, takeSha256, asked: things, refused, ...counted };
+  const record = { commit: fullCommit(), what: "several bought things in the room at once, from the seat", tier, format, seed: cfg.seed, preset, script, frame: FRAME, tick: made.tick, takeSha256, asked: things, refused, oneShadowAsked: ONE_SHADOW || "(the flag of src/shop/roughthing.ts)", lamp: made.lamp, stoodByTheTool: made.stood, ...counted };
   writeRecord(png, record);
   if (AIM_AT) {
     const camera = { place: EYE, aim: AIM_AT, fov: AIM_FOV };
@@ -142,7 +205,7 @@ try {
   writeRecord(json, { commit: record.commit, what: record.what, tier, preset, frame: FRAME, takeSha256 });
   console.log(`${png}  commit ${record.commit}`);
   console.log(`asked ${things.length} buys (${things.join(", ")}); frame ${FRAME}; things of the shop seen: ${counted.thingsSeen} (${counted.things.map((t) => t.item).join(", ")})`);
-  console.log(`whole frame ${counted.wholeFrame.draws} draws, ${counted.wholeFrame.triangles} triangles`);
+  console.log(`whole frame ${counted.wholeFrame.draws} draws, ${counted.wholeFrame.triangles} triangles; lamp ${JSON.stringify(made.lamp)}; stood by the tool ${made.stood.length}; one shadow shape ${JSON.stringify(counted.oneShadowShape)}; shapes of bought things casting by themselves ${counted.shapesOfBoughtThingsCastingByThemselves}; the shop with no thing in view ${counted.shopWithNoThingInView.draws} draws`);
   console.log(`the shop alone ${counted.shop.draws} draws (${counted.shop.inShadowPass} of them in the lamp's shadow pass; ${counted.shop.withoutShadow} without), ${counted.shop.triangles} triangles; its bought things alone ${counted.boughtThingsAlone.draws} draws`);
   for (const t of counted.things) console.log(`  ${t.item} (${t.thing}): shapes ${t.shapes}, casting ${t.casting}, see-through ${t.seeThrough}, triangles ${t.triangles}; alone ${t.draws} draws (main pass ${t.mainPass}, shadow pass ${t.inShadowPass}); at ${t.at.join(", ")}`);
 } catch (e) {

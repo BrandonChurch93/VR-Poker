@@ -54,6 +54,9 @@ const AIM_AT_FLAG = a.flag("aim-at", "");
 const AIM_AT = AIM_AT_FLAG ? AIM_AT_FLAG.split(",").map(Number) : null;
 if (AIM_AT && (AIM_AT.length !== 3 || AIM_AT.some((n) => !Number.isFinite(n)))) { console.error("seat3x.mjs: --aim-at is <x>,<y>,<z> in metres"); process.exit(2); }
 const UNCAST = a.has("see-through-no-shadow");
+// --one-shadow shape|layer|range: the page is opened with `?shopOneShadow=<word>` (the trial of src/shop/roughthing.ts, B719).
+const ONE_SHADOW = a.flag("one-shadow", "");
+if (ONE_SHADOW && !["off", "shape", "layer", "range"].includes(ONE_SHADOW)) { console.error("seat3x.mjs: --one-shadow is off, shape, layer or range"); process.exit(2); }
 const AIM_FROM = a.flag("aim-from", "");
 if (AIM_FROM && (ONLY !== "3x" || AIM_AT)) { console.error("seat3x.mjs: --aim-from goes with --only 3x and without --aim-at"); process.exit(2); }
 const aimFrom = (name) => {
@@ -73,7 +76,7 @@ const TIMES = 3;
 const fov3 = (2 * Math.atan(Math.tan((FOV * Math.PI) / 360) / TIMES) * 180) / Math.PI;
 const CARD = "shop.house-card.lit";
 
-const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed: cfg.seed, query: { preset: HAND } });
+const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed: cfg.seed, query: ONE_SHADOW ? { preset: HAND, shopOneShadow: ONE_SHADOW } : { preset: HAND } });
 let code = 0;
 try {
   const info = await page.evaluate(() => window.vrPoker.info());
@@ -138,7 +141,7 @@ try {
     const shop = await shopOf();
     const out = join(outDir, `${NAME}_${name}_${tier}.png`);
     writeFileSync(out, pngOf(dataUrl));
-    writeRecord(out, { commit: fullCommit(), what: `the shop from the seat: ${name}`, tier, samples: info.samples, format, seed: cfg.seed, preset: HAND, frame: FRAME, takeSha256, ...extra, ...(uncastNow === null ? {} : { seeThroughSetNotToCast: uncastNow }), drawSeconds, stats, shop });
+    writeRecord(out, { commit: fullCommit(), what: `the shop from the seat: ${name}`, tier, samples: info.samples, format, seed: cfg.seed, preset: HAND, frame: FRAME, takeSha256, ...(ONE_SHADOW ? { oneShadowAsked: ONE_SHADOW } : {}), ...extra, ...(uncastNow === null ? {} : { seeThroughSetNotToCast: uncastNow }), drawSeconds, stats, shop });
     console.log(`${out}  ${drawSeconds.toFixed(1)} s  commit ${fullCommit()}`);
     return shop;
   };
