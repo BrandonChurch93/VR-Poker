@@ -52,4 +52,4 @@ if b.get("triangles"):
     print(f"film body: {r['trianglesTotal']} triangles against the budget of {b['triangles']}: {'within' if b['within'] else 'OVER'}")
     sys.exit(0 if b["within"] else 3)
 P
-[ -z "${OVERBYTES:-}" ] || { echo "a trial file is over 10,000,000 bytes"; exit 4; }
+[ -z "${OVERBYTES:-}" ] || { echo "a trial file is over 10,000,000 bytes. Settings that make its images smaller (each is recorded in the file's record): GEN_Q_MAPS=80 (JPEG quality of the normal and roughness pages, 90 by default), GEN_Q_COLOUR (88), GEN_MAP_PX=1024 (largest side of a normal or roughness page), GEN_MAPS=normal (which maps are written)"; exit 4; }

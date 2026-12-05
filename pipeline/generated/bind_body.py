@@ -34,6 +34,10 @@ SET = dict(EASE=60, LO=0.9, HI=99.0,       # ease(): rounds, and the least and m
            CUFF=0.003, WINDOW=1, DEPTH=0.004,
            BALL=1)                         # shoulders(): 1 = the shoulder caps are brought to the hand-built radii round the arm's top joint   # sleeve end kept this far outside our shirt cuff; WINDOW=0 leaves the generated chest as it is over our shirt and tie; else it is pressed DEPTH under them
 SET = {k: type(v)(os.environ.get("GEN_" + k, v)) for k, v in SET.items()}
+# images of a delivered file (the stand-in has none of its own): the JPEG quality of the base colour page and of the
+# other maps' pages, and the largest side of another map's page (0: the page size asked for). For a file that runs
+# over 10,000,000 bytes: GEN_Q_MAPS=80, or GEN_MAP_PX=1024, or fewer maps with GEN_MAPS.
+IMG = dict(Q_COLOUR=int(os.environ.get("GEN_Q_COLOUR", 88)), Q_MAPS=int(os.environ.get("GEN_Q_MAPS", 90)), MAP_PX=int(os.environ.get("GEN_MAP_PX", 0)))
 
 def unit(v): return v / np.linalg.norm(v)
 
@@ -412,7 +416,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
         for kind in ("normal", "metallicRoughness", "occlusion"):
             if kind not in maps or kind not in want: continue
             side = tex        # a map smaller than the page is not blown up: the page is halved while it still holds the map whole
-            while side // 2 >= max(maps[kind].size) and side // 2 >= 128 and (STRIP * (side // 2)) % tex == 0: side //= 2
+            while (side // 2 >= max(maps[kind].size) or (IMG["MAP_PX"] and side > IMG["MAP_PX"])) and side // 2 >= 128 and (STRIP * (side // 2)) % tex == 0: side //= 2
             st = STRIP * side // tex        # the same share of the page as the base colour's strip, so the one UV fits every page
             pg = np.zeros((side, side, 3), np.uint8); pg[:side - st] = np.array(maps[kind].convert("RGB").resize((side, side - st), Image.LANCZOS))
             pg[side - st:] = (128, 128, 255) if kind == "normal" else pg[side - st - 1][None]; extra[kind] = pg
@@ -506,7 +510,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     if ours_keep is not None:
         for i, a0, n0 in F0_span:
             if not ours_keep[a0:a0 + n0].all(): g.keep_faces(i, ours_keep[a0:a0 + n0])
-    buf = io.BytesIO(); Image.fromarray(atlas).save(buf, "JPEG", quality=88, optimize=False, subsampling=0); jpg = buf.getvalue()
+    buf = io.BytesIO(); Image.fromarray(atlas).save(buf, "JPEG", quality=IMG["Q_COLOUR"], optimize=False, subsampling=0); jpg = buf.getvalue()
     mat = f"{man}_gen_projected" if own is None else f"{man}_gen_own"
     t = g.add_image(jpg, "image/jpeg", mat); more = {}; pages = {}
     if own is not None:
@@ -514,7 +518,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
         for kind, pg in extra.items():
             src = own_rec[kind]["imageIndex"]
             if src not in by_src:
-                b2 = io.BytesIO(); Image.fromarray(pg).save(b2, "JPEG", quality=90, optimize=False, subsampling=0); by_src[src] = (g.add_image(b2.getvalue(), "image/jpeg", f"{mat}_{kind}"), len(b2.getvalue()))
+                b2 = io.BytesIO(); Image.fromarray(pg).save(b2, "JPEG", quality=IMG["Q_MAPS"], optimize=False, subsampling=0); by_src[src] = (g.add_image(b2.getvalue(), "image/jpeg", f"{mat}_{kind}"), len(b2.getvalue()))
             more[kind] = by_src[src][0]; pages[kind] = dict(px=[int(pg.shape[1]), int(pg.shape[0])], bytes=by_src[src][1], sharedPage=f"image {src} of the file")
     g.j["materials"].append({"name": mat, "doubleSided": True, "pbrMetallicRoughness": {"baseColorTexture": {"index": t}, "metallicFactor": 0.0, "roughnessFactor": 0.85}})
     if more:
@@ -537,7 +541,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     R = {k: np.array(x) for k, x in fit["rest"].items()}; Jf = {k: np.array(x) for k, x in fit["joints"].items()}
     rec = dict(file=os.path.basename(out_path), sha256=sha, bytes=os.path.getsize(out_path), triangles=tris, trianglesTotal=int(sum(tris.values())),
                points=int(len(Pn)), texture=(dict(px=[tex, tex], bytes=len(jpg), kind="projected, not generated", frontBox=fbox, backBox=bbox, frontFaces=int(front.sum()), backFaces=int((~front).sum()), fileOwn=own_rec) if own is None else
-                        dict(px=[tex, tex], bytes=len(jpg), kind="the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG", images=1 + len({p_["sharedPage"] for p_ in pages.values()}), otherMaps=pages, fileOwn=own_rec,
+                        dict(px=[tex, tex], bytes=len(jpg), kind="the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG", images=1 + len({p_["sharedPage"] for p_ in pages.values()}), otherMaps=pages, imageSettings=IMG, fileOwn=own_rec,
                              notCarried=[k for k in own_rec if k in ("normal", "metallicRoughness", "occlusion", "emissive") and k not in pages])),
                skeletonDigest=dig1[0], performancesDigest=dig1[1], performances=dig1[2], sameAsBase=True, base=dict(file=base_path, sha256=hashlib.sha256(open(base_path, "rb").read()).hexdigest()),
                caps=cap_rec, kept=MEN[man]["keep"] + ([f"{man}_{c}" for c in MEN[man].get("ours", [])] if mode != "pass1" else []), removed=[f"{man}_{c}" for c in MEN[man]["cloth"]] + ([f"{man}_{c}" for c in MEN[man].get("ours", [])] if mode == "pass1" else []),

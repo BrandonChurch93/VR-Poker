@@ -57,7 +57,10 @@ One command runs all of it: `bash pipeline/generated/test_carry.sh`. Its numbers
    an image two maps share stays one image; a map smaller than the page is not blown up). Film pages 2048 x 2048,
    rough pages 1024 x 1024, JPEG. The build prints each file's images, their sizes and bytes, and the file's bytes
    against 10,000,000 (`repo.hostedFileMaxMb` 10); over that it exits 4. `GEN_COLOUR=projected` forces the old
-   projected colour. MEASURED on the test file only: film 3 images, rough 3 images, both files under 10,000,000
+   projected colour. For a file that runs over: `GEN_Q_MAPS` (JPEG quality of the normal and roughness pages, 90),
+   `GEN_Q_COLOUR` (88), `GEN_MAP_PX` (largest side of a normal or roughness page), `GEN_MAPS` (which maps are
+   written); the record's `texture.imageSettings` names what was used. MEASURED on the test file with
+   `GEN_Q_MAPS=80 GEN_MAP_PX=1024`: film 6,622,188 bytes against 7,146,080 at the defaults. MEASURED on the test file only: film 3 images, rough 3 images, both files under 10,000,000
    bytes; colour off along the surface at the film body's points median 0.73 mm, 0.9 % of points over 10 mm (3.3 %
    of the points on seams). UNKNOWN: the bytes of a real delivered image (the made-up normal and roughness images are
    smooth and pack small; a photographic normal map packs larger), whether a delivered file has one material and one
