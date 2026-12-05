@@ -24,6 +24,10 @@ followed line can leave the lid for the iris's rim (it does at rest, on one side
 eye enlarged 4 times with the two lines in green: a lower-line number counts only where the green lies on the lid
 across the span. The upper line and every number at the iris's middle column do not depend on this.
 
+`byTheIrisCircle` is THE RULE both builders report by (see iris_circle below): each line at the iris's middle column
+from the centre of a circle fitted to the iris's side edges, as a share of that circle's diameter; the opening in the
+same unit is the bar.
+
 `laughOverRest`: lowerLidRiseMm and upperLidDropMm at the iris's middle (the pairs are 2 pixels a millimetre), and
 the laugh's width, opening and opening at the span's ends over the rest's. Left and right are the picture's.
 """
@@ -109,7 +113,36 @@ def read_eye(L3, xg):
                             rightEnd=round(m5(lines["lower"], cx + SPAN) - m5(lines["upper"], cx + SPAN), 2))
     for name in lines:
         out[name]["archOverWidth"] = round(out[name]["archPx"] / out["widthPx"], 3)
+    out["byTheIrisCircle"] = iris_circle(L3, cx, m5(lines["upper"], cx), m5(lines["lower"], cx))
     return out, lines
+
+
+def iris_circle(half, cx, up, lo):
+    """THE ONE RULE FOR THE LIDS (agreed with the faces' owner, B699 2). A circle is fitted to the iris's two side
+    edges on every row between the lid lines where both edges are seen (the dark run through the iris's middle
+    column, ended where the brightness passes half way to the white beside it). Each lid line at the iris's middle
+    column is then given from the circle's CENTRE as a share of the circle's DIAMETER (minus: above the centre), and
+    the bar is the opening, lower less upper, in the same unit. The widest row moves when a lid covers the iris; the
+    circle's centre does not. Read to about +/- 0.05 of an iris."""
+    g = half.mean(axis=2) if half.ndim == 3 else half
+    pts = []
+    for r in range(int(np.ceil(up)) + 2, int(np.floor(lo)) - 1):
+        row = g[r, cx - 30:cx + 31]
+        thr = (row[26:35].mean() + np.percentile(row, 90)) / 2
+        i = j = 30
+        while i > 0 and row[i] < thr:
+            i -= 1
+        while j < 60 and row[j] < thr:
+            j += 1
+        if i > 0 and j < 60:
+            pts += [(cx - 30 + i + 0.5, r), (cx - 30 + j - 0.5, r)]
+    if len(pts) < 6:
+        return dict(found=False, rowsUsed=len(pts) // 2)
+    pts = np.array(pts, float)
+    sol = np.linalg.lstsq(np.c_[2 * pts[:, 0], 2 * pts[:, 1], np.ones(len(pts))], (pts ** 2).sum(1), rcond=None)[0]
+    dia = 2 * float(np.sqrt(sol[2] + sol[0] ** 2 + sol[1] ** 2))
+    return dict(found=True, rowsUsed=len(pts) // 2, centreColumn=round(float(sol[0]), 1), centreRow=round(float(sol[1]), 1), diameterPx=round(dia, 1),
+                upperShare=round((up - sol[1]) / dia, 3), lowerShare=round((lo - sol[1]) / dia, 3), openingShare=round((lo - up) / dia, 3))
 
 
 def read(path, half_width):
@@ -161,6 +194,7 @@ def main():
     for face, r in (("rest", rest), ("laugh", laugh)):
         for name in ("sheet", "render"):
             for e, d in r[name].items():
+                print(face, name, e, "BY THE IRIS'S CIRCLE", json.dumps(d["byTheIrisCircle"]))
                 print(face, name, e, "width", d["widthPx"], "opening", d["openingPx"], "upper", d["upper"]["atIrisPx"], d["upper"]["archPx"], "lower", d["lower"]["atIrisPx"], d["lower"]["archPx"])
     print("LAUGH OVER REST", json.dumps(over))
 

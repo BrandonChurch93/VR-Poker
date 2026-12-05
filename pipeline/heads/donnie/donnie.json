@@ -3096,65 +3096,82 @@
    },
    {
     "shape": "cheekSquint",
-    "what": "the laugh's pouch under the eye: a bag between the lower lid's edge and a crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a row of points every 4 to 10 mm at rest and the cheek's rise presses 22 mm of it into 12: the crease is laid on the row that ends 12 mm under the lid's edge in the laugh (the line is given where cheekSquint at 1 puts the skin), cut deep and narrow so that only that row goes back, and the three rows over it stand forward as the bag (cheekMm at cheekAtMm over the line)",
+    "what": "the laugh's pouch under the eye: a bag between the lower lid's edge and a crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a row of points every 4 to 10 mm at rest and the cheek's rise presses 22 mm of it into 12: the line is the rest face's own crease under the bag (lineAtRest: read off the rest shape column by column), which the lids' rule now keeps 11 to 12 mm under the lid's edge in the laugh (lidForms creaseAtMm); the crease is cut a little deeper and the bag over it stands forward (cheekMm at cheekAtMm over the line, in rest millimetres)",
     "line": [
      [
-      24,
-      -3.5
+      26,
+      -9
      ],
      [
-      27,
-      -7.5
+      29,
+      -12.5
      ],
      [
-      30,
-      -11.5
+      32,
+      -15.5
      ],
      [
-      34,
-      -14.8
+      35,
+      -17
      ],
      [
-      40,
-      -16.4
+      38,
+      -18.2
      ],
      [
-      46,
-      -16.8
+      41,
+      -19
      ],
      [
-      52,
-      -16.7
+      44,
+      -19.6
      ],
      [
-      58,
+      47,
+      -20.1
+     ],
+     [
+      50,
+      -20.5
+     ],
+     [
+      53,
+      -20.5
+     ],
+     [
+      56,
+      -19.8
+     ],
+     [
+      59,
+      -18.4
+     ],
+     [
+      62,
       -16.2
      ],
      [
-      63,
-      -14.6
+      65,
+      -13.2
      ],
      [
-      67,
-      -12.0
+      68,
+      -10
      ],
      [
-      70,
-      -9.2
-     ],
-     [
-      73,
-      -7.0
+      71,
+      -7.5
      ]
     ],
-    "deepMm": 4.2,
-    "widthMm": 1.6,
-    "cheekMm": 4.5,
-    "cheekAtMm": 4.5,
-    "cheekWideMm": 2.3,
+    "deepMm": 1.2,
+    "widthMm": 1.5,
+    "cheekMm": 2.8,
+    "cheekAtMm": 5.0,
+    "cheekWideMm": 3.4,
     "sagMm": 0.0,
     "fadeEndsMm": 6,
     "swellSide": "up",
+    "lineAtRest": true,
     "afterLids": true,
     "clearOfTheLidMm": [1.0, 5.0]
    },
@@ -3258,25 +3275,31 @@
   "note": "lids in shapes other than the blink, as shares of the eye's opening at rest (middle of the eye; nothing at the corners): lowerUpShare turns the lower lid's edge up the ball by that share, upperDownShare the upper lid's down; the turn fades out over lowerFadeMm / upperFadeMm from the lid's edge; even: the rise is the same in every column, the share taken of the opening at its tallest",
   "shapes": {
    "cheekSquint": {
-    "lowerUpShare": 0.16,
+    "lowerUpShare": 0.36,
     "even": true,
     "notPastTheCornersLine": true,
     "lowerFadeMm": 18,
     "evenUnderTheLidToMm": 26,
+    "creaseAtMm": 11.5,
+    "creaseRisesShare": 0.75,
+    "pastTheOuterCornerMm": 12,
     "evenFadeMm": 10,
-    "upperDownShare": 0.11,
+    "upperDownShare": 0.027,
     "upperEven": true,
     "upperArchExponent": 2.2,
     "upperOuterMore": 0.3
    },
    "mouthSmile": {
-    "lowerUpShare": 0.03,
+    "lowerUpShare": 0.07,
     "even": true,
     "notPastTheCornersLine": true,
     "lowerFadeMm": 18,
     "evenUnderTheLidToMm": 26,
+    "creaseAtMm": 11.5,
+    "creaseRisesShare": 0.75,
+    "pastTheOuterCornerMm": 12,
     "evenFadeMm": 10,
-    "upperDownShare": 0.025,
+    "upperDownShare": 0.006,
     "upperEven": true,
     "upperArchExponent": 2.2,
     "upperOuterMore": 0.3

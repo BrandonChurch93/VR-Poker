@@ -848,7 +848,8 @@ def build_core(T):
     def lay_fold(fo):
         for side, sgn in (("Left", 1.0), ("Right", -1.0)):
             nm = fo["shape"] + side
-            Q = (P[skin_i] + shapes[nm][skin_i])[:, [0, 2]]
+            # the line is given where the shape at 1 puts the skin, or (`lineAtRest`) where the skin lies at rest
+            Q = (P[skin_i] + (0.0 if fo.get("lineAtRest") else 1.0) * shapes[nm][skin_i])[:, [0, 2]]
             line = np.array(fo["line"], float) * np.array([sgn, 1.0])
             best = np.full(len(Q), 1e9); sd = np.zeros(len(Q)); along = np.zeros(len(Q)); run = 0.0
             for a_, b_ in zip(line[:-1], line[1:]):
@@ -1127,7 +1128,11 @@ def build_core(T):
 
         def even_under(dd, rise_edge, lf):
             Da, Db = lf["evenUnderTheLidToMm"], lf.get("evenFadeMm", 10.0)
-            wide = skin_i[(P[skin_i, 0] > x0 - 3.0) & (P[skin_i, 0] < x1 + 3.0) & (dep_ > 0) & (dep_ < Da + Db) & (P[skin_i, 1] < c[1])]
+            # past the eye's OUTER corner the rule dies away over pastTheOuterCornerMm instead of ending 3 mm outside it:
+            # ended there, the skin 10 mm under the corner was held on one side and rose 8 mm with the cheek 4 mm
+            # further out, and the bag's outer end stood as a sharp fold with a point under it
+            Do = lf.get("pastTheOuterCornerMm", 0.0)
+            wide = skin_i[(P[skin_i, 0] > x0 - 3.0 - (Do + 2.0 if sg_ < 0 else 0.0)) & (P[skin_i, 0] < x1 + 3.0 + (Do + 2.0 if sg_ > 0 else 0.0)) & (dep_ > 0) & (dep_ < Da + Db) & (P[skin_i, 1] < c[1])]
             dw = col(zl_rest, P[wide, 0]) - P[wide, 2]
             ra = np.full(len(xs), np.nan)
             for j, x in enumerate(xs):
@@ -1140,7 +1145,21 @@ def build_core(T):
                 ra = np.convolve(np.pad(ra, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
             re_, ra_ = col(rise_edge, P[wide, 0]), col(ra, P[wide, 0])
             z_lin = P[wide, 2] + re_ + (ra_ - re_) * np.clip(dw / Da, 0.0, 1.0)
-            k = smooth01(dw / 3.0) * (1 - smooth01((dw - Da) / Db)) * col(ends, P[wide, 0])
+            if lf.get("creaseAtMm"):
+                # THE BAG UNDER THE EYE KEEPS ITS DEPTH. The rest face has a crease 11 to 12 mm under the lower lid's edge
+                # (the bag's lower end; F3's rest tile has it 11.3 mm under the edge, its laugh tile 12.0). Pressed
+                # evenly from the lid's edge down, that crease rode up to 7 mm under the edge in the open laugh and
+                # the bag read small and flat. Now the crease rises by creaseRisesShare of the lid edge's own rise,
+                # the bag between edge and crease is pressed (or let out) evenly, and the cheek's rise is taken up
+                # between the crease and evenUnderTheLidToMm: the cheek comes up to the bag, the bag does not shrink.
+                Dc = lf["creaseAtMm"]; rc_ = re_ * lf.get("creaseRisesShare", 1.0)
+                z_lin = P[wide, 2] + np.where(dw <= Dc, re_ + (rc_ - re_) * np.clip(dw / Dc, 0.0, 1.0),
+                                              rc_ + (ra_ - rc_) * np.clip((dw - Dc) / (Da - Dc), 0.0, 1.0))
+            kx = col(ends, P[wide, 0])
+            if Do:
+                pw = (P[wide, 0] - (x1 if sg_ > 0 else x0)) * sg_
+                kx = np.where(pw > -4.0, 1.0 - smooth01((pw - 2.0) / Do), kx)
+            k = smooth01(dw / 3.0) * (1 - smooth01((dw - Da) / Db)) * kx
             mv = k * (z_lin - (P[wide, 2] + dd[wide, 2]))
             dd[wide, 2] += mv
             return dict(points=int((np.abs(mv) > 0.05).sum()), mostUpMm=round(float(mv.max()), 2), mostDownMm=round(float(-mv.min()), 2),
