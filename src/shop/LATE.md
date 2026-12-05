@@ -296,16 +296,17 @@ the answer.
 |---|---|---|---|
 | answered | 98 of 98 | 98 of 98 | 98 of 98 |
 | within 2 s | 58 | 61 | 65 |
-| within 5 s | 92 | 92 | 92 |
-| over 10 s | 2 | 2 | 2 |
-| median | 2.02 s | 2.00 s | 2.00 s |
-| longest | 15.20 s | 15.20 s | 15.20 s |
-| `buy.*` within 2 s (of 20) | 2 | 2 | 2 |
-| `use.*` within 2 s (of 40) | - | 31 | 31 |
-| `hands.*` within 2 s (of 32) | - | 25 | 28 |
-| `temper.*` within 2 s (of 6) | - | 3 | 4 |
+| within 5 s | 91 | 92 | 92 |
+| over 10 s | 4 | 2 | 2 |
+| median | 2.00 s | 2.00 s | 2.00 s |
+| longest | 17.02 s | 15.20 s | 15.20 s |
+| `buy.*` within 2 s (of 20) | 1 | 2 | 2 |
+| `use.*` within 2 s (of 40) | 29 | 31 | 31 |
+| `hands.*` within 2 s (of 32) | 25 | 25 | 28 |
+| `temper.*` within 2 s (of 6) | 3 | 3 | 4 |
 
-(A dash: not read again from that pass's file for this table.)
+The first column is read from `pipeline/look/bench/shop_pass37/late.json`, the other two from
+`pipeline/look/bench/shop_pass38/`.
 
 The four that came inside 2 s with the mend, by name: `hands.drink.sal` (H1.m10), `hands.drink.vince` (H1.m11)
 and `hands.peanut.vince` (C6.m03), each 3.50 s before and 2.00 s now; `temper.vince.2` (H2.m03), 2.02 s before
