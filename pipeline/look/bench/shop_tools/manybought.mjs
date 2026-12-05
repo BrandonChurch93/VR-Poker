@@ -2,11 +2,14 @@
 // SEVERAL BOUGHT THINGS IN THE ROOM AT ONCE: what the shop draws then (the lead's B656, point 5). A bench tool; no
 // part of `npm test`.
 //   VRPOKER_AGENT=<name> node pipeline/look/bench/shop_tools/manybought.mjs --tier rough|film --things camera,darts,lighter,glass
-//     --out <folder outside the repo> [--name <first word of the file names>] [--gap <ticks between buys, 330>] [--rest <ticks after the last buy, 420>]
+//     --out <folder outside the repo> [--name <first word of the file names>] [--start <tick of the second buy, 300>] [--gap <ticks between buys, 330>] [--rest <ticks after the last buy, 420>]
 // No take of the page has more than one or two bought things, so this one makes its own: the take of the first
 // thing named (`shop.<thing>`, the gag that buys it), and for each further thing a row of the take's script that
 // presses `shop.buy:<thing>`, `--gap` ticks apart (a buy is served one at a time: config shop.reachUnderSeconds +
-// shop.slideAcrossSeconds). The frame drawn is `--rest` ticks after the last buy, from the seat (view room.v1).
+// shop.slideAcrossSeconds, and Sal starts a serve only in a gap of the talk and never while he deals, so a buy can
+// wait far longer than that). The take is made as long as it needs (the take's `ticks`), and the frame drawn is
+// `--rest` ticks after the last buy, from the seat (view room.v1). The things that have come by then are named in
+// the output: fewer than asked means the rest were still waiting on that frame.
 // Counted the joiner's way (pipeline/look/bench/whole_game_join1/drawlines.mjs): the renderer's own count for one
 // sample (vrPoker.stats().perSample) of the whole frame; then of the shop's shapes ALONE, by layers (layers.mask
 // = 0 on every other shape, never by hiding), twice: as they stand, and with castShadow off on them. "draws" is
@@ -29,23 +32,23 @@ mkdirSync(outDir, { recursive: true });
 const NAME = a.flag("name", `bought${things.length}`);
 const GAP = Number(a.flag("gap", "330"));
 const REST = Number(a.flag("rest", "420"));
-const FIRST = 560 - REST; // the first thing's own take has it served and at rest by frame 560
-const lastBuy = things.length > 1 ? FIRST + (things.length - 1) * GAP : FIRST;
+const START = Number(a.flag("start", "300")); // the tick of the second thing's press; the first is the take's own gag
+const lastBuy = things.length > 1 ? START + (things.length - 2) * GAP : 140;
 const FRAME = lastBuy + REST;
 const format = tier === "film" ? { width: 2720, height: 1530 } : { width: 1280, height: 720 };
 const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
 const fullCommit = () => git("rev-parse", "HEAD") + (git("status", "--porcelain").length > 0 ? "+changes" : "");
 const preset = `shop.${things[0]}`;
-const script = things.slice(1).map((t, i) => ({ tick: FIRST + (i + 1) * GAP, presses: [`shop.buy:${t}`] }));
+const script = things.slice(1).map((t, i) => ({ tick: START + i * GAP, presses: [`shop.buy:${t}`] }));
 
 const { page, close } = await openPage({ width: format.width, height: format.height, tier, seed: cfg.seed, query: { preset } });
 let code = 0;
 try {
-  const takeSha256 = await page.evaluate(async ({ preset, seed, script }) => {
-    const t = await window.vrPoker.makeTake({ preset, seed, script });
+  const takeSha256 = await page.evaluate(async ({ preset, seed, script, ticks }) => {
+    const t = await window.vrPoker.makeTake({ preset, seed, script, ticks });
     await window.vrPoker.loadTake(t.text);
     return t.sha256;
-  }, { preset, seed: cfg.seed, script });
+  }, { preset, seed: cfg.seed, script, ticks: FRAME + 60 });
   const dataUrl = await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME });
   const counted = await page.evaluate(({ FRAME }) => {
     const v = window.vrPoker;
@@ -84,6 +87,19 @@ try {
     const shopNoShadow = count((s) => s.shop);
     for (const s of mine) s.o.castShadow = s.casts;
     const thingsAlone = count((s) => s.underThings);
+    // Each bought thing alone, the same two ways, and where it is (a thing the seat's view does not see is drawn in
+    // the lamp's shadow pass and not in the main pass).
+    const ids = [...new Set(mine.filter((s) => s.underThings).map((s) => s.thing))];
+    const each = {};
+    for (const id of ids) {
+      const its = mine.filter((s) => s.thing === id);
+      const both = count((s) => s.thing === id && s.underThings);
+      for (const s of its) s.o.castShadow = false;
+      const main = count((s) => s.thing === id && s.underThings);
+      for (const s of its) s.o.castShadow = s.casts;
+      const e = its[0].o.matrixWorld.elements;
+      each[id] = { draws: both.draws, mainPass: main.draws, inShadowPass: both.draws - main.draws, at: [e[12], e[13], e[14]].map((n) => Math.round(n * 1000) / 1000) };
+    }
     for (const s of shapes) s.o.layers.mask = s.mask;
     v.still("room.v1", FRAME);
     const models = [...new Set(mine.filter((s) => s.underThings).map((s) => s.thing))];
@@ -94,7 +110,7 @@ try {
       shapesOfTheShop: mine.length,
       shapesOfBoughtThings: mine.filter((s) => s.underThings).length,
       thingsSeen: models.length,
-      things: models.map((id) => ({ thing: id, item: mine.find((s) => s.thing === id)?.item ?? "", shapes: mine.filter((s) => s.thing === id).length, casting: mine.filter((s) => s.thing === id && s.casts).length, seeThrough: mine.filter((s) => s.thing === id && s.seeThrough).length, triangles: mine.filter((s) => s.thing === id).reduce((n, s) => n + s.tris, 0) })),
+      things: models.map((id) => ({ thing: id, item: mine.find((s) => s.thing === id)?.item ?? "", shapes: mine.filter((s) => s.thing === id).length, casting: mine.filter((s) => s.thing === id && s.casts).length, seeThrough: mine.filter((s) => s.thing === id && s.seeThrough).length, triangles: mine.filter((s) => s.thing === id).reduce((n, s) => n + s.tris, 0), ...each[id] })),
     };
   }, { FRAME });
   const refused = await page.evaluate(() => (window.vrPokerWorld?.shop?.refusedPresses ? window.vrPokerWorld.shop.refusedPresses() : null)).catch(() => null);
@@ -109,7 +125,7 @@ try {
   console.log(`asked ${things.length} buys (${things.join(", ")}); frame ${FRAME}; things of the shop seen: ${counted.thingsSeen} (${counted.things.map((t) => t.item).join(", ")})`);
   console.log(`whole frame ${counted.wholeFrame.draws} draws, ${counted.wholeFrame.triangles} triangles`);
   console.log(`the shop alone ${counted.shop.draws} draws (${counted.shop.inShadowPass} of them in the lamp's shadow pass; ${counted.shop.withoutShadow} without), ${counted.shop.triangles} triangles; its bought things alone ${counted.boughtThingsAlone.draws} draws`);
-  for (const t of counted.things) console.log(`  ${t.item} (${t.thing}): shapes ${t.shapes}, casting ${t.casting}, see-through ${t.seeThrough}, triangles ${t.triangles}`);
+  for (const t of counted.things) console.log(`  ${t.item} (${t.thing}): shapes ${t.shapes}, casting ${t.casting}, see-through ${t.seeThrough}, triangles ${t.triangles}; alone ${t.draws} draws (main pass ${t.mainPass}, shadow pass ${t.inShadowPass}); at ${t.at.join(", ")}`);
 } catch (e) {
   console.error(e);
   code = 1;
