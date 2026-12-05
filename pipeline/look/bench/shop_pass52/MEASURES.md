@@ -294,3 +294,54 @@ no name, and the picture from above is drawn after the tool's own counting has s
 - Draws on the page: 21 things: the whole frame 130 without it, 117 with it; the shop alone 24 and 11; shapes of
   bought things 22 and 9; 14 things in the one shape (5,998 corners, 4,932 triangles). Nine ordered (six had come):
   the whole frame 109 and 107; 224 triangles more sent with it.
+
+## The one still shape: the pixels and the page's draws, as proofs (B1173, 2a and 2b)
+
+Pictures: `26f54d59/still/` (before: the commit before the one shape, the tool run as an ignored copy at
+`out/work/x/y/manybought.mjs` of a clean tree, B1007) and `53919cfa/still/` (after: the code of `456b3291`, the
+tests and the mended bench tools; a clean tree). 1280x720, the rough tier, PNG because pixels are counted.
+`each21`: one buy of each of the eighteen, 21 things at rest in the seat's view, 20 of them stood on the felt by
+the tool (`--things camera --one-of-each`). `nine`: nine things ordered 60 ticks apart, drawn 3,600 ticks after
+the last (`--gap 60 --rest 3600 --aim-at 0.2,0,0.85 --from 0.2,2.4,1.3 --fov 60`); six had come; `_seat` is the
+seat's view, `_aimed` the same frame from above. `_off` is the after commit with `--one-still off`. `*_where.png`:
+the part of the before, the same part of the after, and white where the two differ (`wherediff.py`); each
+`.record.json` beside it lists every pixel. `53919cfa/still/pairs.json` is `pairdiff.py`'s count of all six pairs.
+
+| Picture | Before against after, the one shape on | Before against after with `--one-still off` |
+| --- | --- | --- |
+| 21 things, from the seat | 10 of 921,600 pixels; nine by 1 of 255 in one channel, one by 7; box (672, 376) to (858, 544) | 1 pixel, (254, 677), by 16 |
+| nine ordered, from the seat | 1 pixel, (771, 544), by 1 | 1 pixel, (254, 677), by 16 |
+| nine ordered, from above | 4 pixels in row 81 (x 623, 624, 656, 659), steps 39, 42, 8, 8 | 0 |
+
+- The bar of 0 pixels from the seat is NOT met with the one shape on: 10 and 1.
+- Where, read on the pictures: from the seat, seven on the boombox, one at (843, 495) where a see-through bottle
+  stands before the boombox (reasoned, not read: the bottle's own shape is not changed, so it is the boombox
+  behind it), one on the camera's striped front (the same pixel in both of the seat's pictures; the camera is the
+  take's own thing in both), and one at (672, 468) on the boombox's left side; from above, on the lower outline of
+  the camera. The boombox and the camera are both in the one shape.
+- The pixel at (254, 677) is the one `src/shop/ROUGH-THINGS.md` writes of ("The one pixel at (254, 677)"): it
+  differs between two drawings of the same code and is not the one shape's.
+- The first drawing (the section above) read 6 pixels from above, two on the felt's ring of beads. The picture
+  from above was then drawn after the tool's counting; drawn before it (the tool mended in `53919cfa`), 4, none
+  on the ring.
+- Cause: likeliest the last bit of 32-bit numbers (a corner moved to its place when the shape is made, then by the
+  card, where before it was moved once); not proven. A way to 0 that is NOT built: the one shape keeps each
+  thing's own corners and reads each thing's own matrix from a table written every frame for every eye, in a
+  shader of the shop's own. It costs a shader of the shop's on the rough tier and a write per frame.
+
+The page's draws (`*_rough.json`, the renderer's own count for one sample, the joiner's way):
+
+| | Without the one shape (`26f54d59`, and `53919cfa` with `--one-still off`: the same) | With it |
+| --- | --- | --- |
+| 21 things: the whole frame | 130 draws, 211,760 triangles | 117 draws, 211,760 triangles |
+| 21 things: the shop alone | 24 (1 in the lamp's shadow pass) | 11 (1 in the lamp's shadow pass) |
+| 21 things: shapes of bought things | 22 | 9 |
+| 21 things: in the one shape | none | 14 things, 5,998 corners, 4,932 triangles, made once |
+| nine ordered: the whole frame | 109 draws, 200,442 triangles | 107 draws, 200,666 triangles |
+| nine ordered: the shop alone | 4 | 2 |
+| nine ordered: in the one shape | none | 4 things, 1,651 corners, 1,244 triangles, made once |
+
+- With nine ordered, 224 triangles more are sent with it: the quarters by the floor, outside the seat's view, were
+  culled alone before and are now sent with the three on the felt.
+- `tests/shop.onestill.test.ts` holds the 21 things' numbers (22 to 9, 14 things, 5,998 corners, 4,932 triangles)
+  and the names.
