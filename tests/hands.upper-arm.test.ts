@@ -10,7 +10,7 @@
 //   - at every tick of the made-up player's night `hand.whole` on seeds 1987, 2, 5 and 9, both arms: no point of the
 //     piece's end cap inside the seat's frame (room.v1) at 4:3, 16:9 or 21:9.
 // Counted and printed, not held: the same as the made-up player's head turns.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
@@ -18,6 +18,7 @@ import { createRandom } from "../src/core/random";
 import type { HandSide, Pose, Quat, Vec3 } from "../src/core/world";
 import { cross, dist, dot, norm, rot, sub } from "../src/hands/math";
 import { SLEEVE, armAim, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveEnd } from "../src/hands/sleeve";
+import { readTheList } from "../src/sound/testing/listread";
 
 const SEEDS = [1987, 2, 5, 9];
 const TICKS = 9300;
@@ -46,6 +47,13 @@ const shows = (head: Pose, p: Vec3, aspect: number): number => {
 };
 
 describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)", () => {
+  /** The nights here are the page's: the sound's list is read before each is made (src/sound/testing/listread.ts). */
+  let timed = "";
+  beforeAll(async () => {
+    const read = await readTheList();
+    timed = read.timed;
+    console.log(`[upper-arm] ${read.said}`);
+  });
   it("inside the arm's reach the cloth's elbow is the solved one and the piece ends on the line to the shoulder, 0.04 m short of it; past the reach the sleeve runs straight", () => {
     const random = createRandom(7).stream("upper-arm");
     let inside = 0, past = 0, mostTurn = 0, onCircle = 0;
@@ -125,7 +133,7 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
         }
       }
     }
-    console.log(`[upper-arm] over ${SEEDS.length} nights of ${TICKS} ticks, both arms (${bent} arm-ticks bent at a solved elbow, ${straight} past the reach or coming to it): the nearest the piece's end cap comes to the seat's frame ${worst.toFixed(3)} of its half (${worstAt}); 0 is the edge, above 0 shows; arm-ticks by shape inside ${count}`);
+    console.log(`[upper-arm] over ${SEEDS.length} nights of ${TICKS} ticks (${timed}), both arms (${bent} arm-ticks bent at a solved elbow, ${straight} past the reach or coming to it): the nearest the piece's end cap comes to the seat's frame ${worst.toFixed(3)} of its half (${worstAt}); 0 is the edge, above 0 shows; arm-ticks by shape inside ${count}`);
     console.log(`[upper-arm] NOT HELD, as the head turns: arm-ticks with the end cap inside the frame or within 2 % of its edge, of ${bent + straight}: ${ASPECTS.map(([name], k) => `${name} ${turnedIn[k]}`).join(", ")}; the farthest in ${turnedWorst.toFixed(3)} of the frame's half (${turnedAt})`);
     expect(seen, "upper-arm end caps that show in the seat's frame, or come within 2 % of its edge").toEqual([]);
   });

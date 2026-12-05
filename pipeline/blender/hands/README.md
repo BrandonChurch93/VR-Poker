@@ -82,8 +82,14 @@ Because the place moves in the wrist's own frame as the wrist bends (7.7 mm side
 watch placed by a fixed number in the wrist's frame stands off the strap; `watchSeat()` gives the pose in the room with
 the bend in it. `tests/hands.one-watch.test.ts` holds `WATCH_SEAT` to the built files of both tiers.
 
-Standing fault (B561 (4)): the cuff's lip dips 21.5 mm at the watch (`WATCH_LIP_BACK_M`) so that the watch shows
-with the wrist turned to the face; the cuff does not yet ride back up the arm. Until the sleeve's commit that dip stands.
+The cuff over the watch (rulings B561 (4) and B732 (4); Dec 5, 2026). The built files still have the lip dipping
+back up the arm at the watch (`WATCH_LIP_BACK_M`; measured on the files 22.1 mm rough, 22.2 mm film). It is mended
+as a hand is made ready, not in the files: `src/hands/clay-pose.ts` draws the cloth forward there to one level round
+the arm (`CUFF` of `src/hands/sleeve.ts`; the lip then differs 3.3 mm rough and 3.5 mm film round the arm), and gives
+the band with its button a bone of its own, which rides 36 mm back up the forearm when the watch's face is turned to
+the seat's eyes and brought near them (`cuffRide` of `src/hands/watch-seat.ts`), and at no other time. It is read off
+the wrist's pose alone. `tests/hands.cuff.test.ts` holds it on both tiers. Standing fault: a rebuild of the files
+with a level lip would let the mend at making-ready go; the right hand's cuff has no dip and no ride.
 
 The button (ruling B575 (3)): what a fingertip presses is `watchButton(wrist)` of `src/hands/watch-seat.ts`, the
 middle of the watch's top (3.0 mm off the seat, 0.9 mm over the face's middle), in the left wrist's frame for that
@@ -94,8 +100,9 @@ holds no number of its own. `tests/hands.watch-button.test.ts`. Until Dec 5, 202
 Standing fault: the watch's two stand-in balls against the table (`HAND.watchColliders`, `src/hands/skeleton.ts`) are
 still numbers in the wrist's frame. The first stands at the old place, 22.5 mm up the arm. The second stands over the
 case with the sleeve straight and does not follow the seat as the wrist bends, so with the watch raised the pressing
-fingertip's ball reads 0.86 to 1.28 mm inside it while its pad is 0.5 mm off the watch's real top. They follow the
-seat in the sleeve's commit (B561 (4): the collider follows).
+fingertip's ball reads 0.86 to 1.28 mm inside it while its pad is 0.5 mm off the watch's real top. They were to
+follow the seat in the sleeve's commit (B561 (4): the collider follows); the cuff's commit of Dec 5, 2026 does not
+move them, since a ball moved against the table can move a pose: that is a commit of its own, with its line ticks.
 
 ## Bench & Comparison Sheet
 

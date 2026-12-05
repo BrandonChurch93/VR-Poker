@@ -104,6 +104,9 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
         expect(skeleton.bones.filter((b) => b === forearm).length).toBe(1);
         expect(skeleton.bones.length).toBe(skeleton.boneInverses.length);
         const at = skeleton.bones.indexOf(wrist), to = skeleton.bones.indexOf(forearm);
+        // the cuff's band has a bone of its own, which stands on the forearm and rides up it (tests/hands.cuff.test.ts)
+        const band = skeleton.bones.indexOf(rig.cuff!.bone);
+        expect(band).toBeGreaterThan(to);
         const sleeveParts = new Set<string>();
         for (const m of meshes) {
           const index = m.geometry.getAttribute("skinIndex"), weight = m.geometry.getAttribute("skinWeight"), place = m.geometry.getAttribute("position");
@@ -124,7 +127,7 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
                 if (sleeve !== null) onWrist += w;
                 else if (place.getZ(i) >= 0.03) wristInArm += w;
               }
-              if (b === to) {
+              if (b === to || b === band) {
                 if (sleeve !== null) onForearm += w;
                 else if (place.getZ(i) <= -0.004) forearmInHand += w;
               }

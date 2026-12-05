@@ -48,6 +48,28 @@ export const SLEEVE = {
   elbowOwnSideM: 0.02,
 } as const;
 
+/**
+ * THE CUFF (rulings B561 and B732, 4). The built file's lip dips back up the arm over the watch (20 mm at the back
+ * of the arm), so the watch showed at rest. As a hand is made ready (clay-pose.ts) the cloth is drawn forward there
+ * to one level round the arm, and the band with its button is given a bone of its own, which rides back up the
+ * forearm when the watch is turned to the eyes (watch-seat.ts, cuffRide) and at no other time.
+ */
+export const CUFF = {
+  /** Where the lip stands at the back of the arm once drawn forward, metres up the arm from the wrist. */
+  lipRestM: -0.003,
+  /** The built lip at the sides of the arm, which stays: a lip farther up the arm than this is drawn forward. */
+  lipSideM: 0,
+  /** The band that rides whole, from the wrist up the arm, and the cloth behind it that gathers as it rides, metres. */
+  bandM: 0.045,
+  blendM: 0.07,
+  /** How far the band rides back with the watch turned full to the eyes, metres. */
+  rideM: 0.036,
+  /** The watch's face to the eyes (the cosine between its way out and the line to them): no ride below, full ride above. */
+  facing: [0.84, 0.94],
+  /** The watch's distance from the eyes, metres: no ride beyond the first, full ride inside the second. */
+  nearM: [0.5, 0.41],
+} as const;
+
 /** Where the player's elbow is taken to be, in the room. */
 export const elbowOf = (side: HandSide, c: ShowcaseConfig = config): Vec3 => [
   (side === "left" ? -1 : 1) * SLEEVE.elbowOutM,
