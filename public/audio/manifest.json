@@ -27410,6 +27410,92 @@
     ]
    }
   },
+  "G4.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G4.01",
+     "seconds": 2.5,
+     "loop": null,
+     "lufs": -21.9,
+     "peakDb": -3.6,
+     "index": 0,
+     "id": "G4.01",
+     "take": 1,
+     "source": "audio/voice/cuts/G4.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 2.4
+    },
+    "firstWordAfterSound": 0.121,
+    "words": [
+     {
+      "w": "Is",
+      "start": 0.141,
+      "end": 0.202
+     },
+     {
+      "w": "that",
+      "start": 0.343,
+      "end": 0.585
+     },
+     {
+      "w": "my",
+      "start": 0.847,
+      "end": 1.069
+     },
+     {
+      "w": "hairspray?",
+      "start": 1.452,
+      "end": 2.339
+     }
+    ]
+   }
+  },
+  "G4.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G4.02",
+     "seconds": 1.12,
+     "loop": null,
+     "lufs": -15.9,
+     "peakDb": -2.6,
+     "index": 0,
+     "id": "G4.02",
+     "take": 1,
+     "source": "audio/voice/cuts/G4.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1
+    },
+    "firstWordAfterSound": 0.11,
+    "words": [
+     {
+      "w": "Not",
+      "start": 0.14,
+      "end": 0.3
+     },
+     {
+      "w": "anymore.",
+      "start": 0.38,
+      "end": 0.94
+     }
+    ]
+   }
+  },
   "G4.09": {
    "kind": "line",
    "pieces": [
@@ -30957,6 +31043,24 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Leaving?\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G4.01",
+   "id": "G4.01",
+   "piece": "rest.G4.m01",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Is\" starts at 0.141 s, the file sounds from 0.02 s, 0.121 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G4.02",
+   "id": "G4.02",
+   "piece": "rest.G4.m01",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Not\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -96454,6 +96558,182 @@
       "timing": "public/audio/mp3/voice/G3.10.json"
      }
     }
+   },
+   {
+    "id": "G4.01",
+    "piece": "rest.G4.m01",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/G4.01.wav",
+    "gainDb": 0,
+    "seconds": 2.5,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 2.4
+     },
+     "firstWordAfterSound": 0.121,
+     "movedBy": {
+      "start": {
+       "w": "Is",
+       "by": 0.091,
+       "timing": 0.05,
+       "tool": 0.141
+      },
+      "end": {
+       "w": "hairspray?",
+       "by": 0.271,
+       "timing": 2.61,
+       "tool": 2.339
+      }
+     },
+     "words": [
+      {
+       "w": "Is",
+       "start": 0.141,
+       "end": 0.202
+      },
+      {
+       "w": "that",
+       "start": 0.343,
+       "end": 0.585
+      },
+      {
+       "w": "my",
+       "start": 0.847,
+       "end": 1.069
+      },
+      {
+       "w": "hairspray?",
+       "start": 1.452,
+       "end": 2.339
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G4.01.ogg",
+      "bytes": 21410,
+      "sha256": "aa8d924c9ea2971b",
+      "seconds": 2.5,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 120000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.500 s on disk against 2.500 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -21.9,
+      "timing": "public/audio/opus/voice/G4.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G4.01.mp3",
+      "bytes": 20564,
+      "sha256": "2175f2094dff6567",
+      "seconds": 2.5,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 120000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.500 s on disk against 2.500 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.9,
+      "timing": "public/audio/mp3/voice/G4.01.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Is\" starts at 0.141 s, the file sounds from 0.02 s, 0.121 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "G4.02",
+    "piece": "rest.G4.m01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G4.02.wav",
+    "gainDb": 0,
+    "seconds": 1.12,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1
+     },
+     "firstWordAfterSound": 0.11,
+     "words": [
+      {
+       "w": "Not",
+       "start": 0.14,
+       "end": 0.3
+      },
+      {
+       "w": "anymore.",
+       "start": 0.38,
+       "end": 0.94
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G4.02.ogg",
+      "bytes": 10870,
+      "sha256": "c13b0702c752ff5a",
+      "seconds": 1.12,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 53760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.120 s on disk against 1.120 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -15.9,
+      "timing": "public/audio/opus/voice/G4.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G4.02.mp3",
+      "bytes": 9428,
+      "sha256": "957e4f2622d10ef5",
+      "seconds": 1.12,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 53760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.120 s on disk against 1.120 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -16.2,
+      "timing": "public/audio/mp3/voice/G4.02.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Not\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "G4.09",

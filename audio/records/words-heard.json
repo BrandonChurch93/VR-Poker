@@ -56963,6 +56963,102 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:23 PM MT",
    "file": "out/work/sound/rest-cuts/G4.09.take1/G4.09.wav"
+  },
+  "fa66974399236b6e4ed758e8835cacec2c9529329bcfa5debc1ddfae3070c9e2:small.en": {
+   "text": "Is that my hairspray? Not anymore!",
+   "words": [
+    {
+     "w": "Is",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.823
+    },
+    {
+     "w": "that",
+     "start": 0.44,
+     "end": 0.74,
+     "p": 0.995
+    },
+    {
+     "w": "my",
+     "start": 0.74,
+     "end": 1.32,
+     "p": 0.973
+    },
+    {
+     "w": "hairspray?",
+     "start": 1.32,
+     "end": 2.5,
+     "p": 0.839
+    },
+    {
+     "w": "Not",
+     "start": 2.88,
+     "end": 3.12,
+     "p": 0.969
+    },
+    {
+     "w": "anymore!",
+     "start": 3.12,
+     "end": 3.5,
+     "p": 0.95
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:24 PM MT",
+   "file": "audio/voice/source/rest.G4.m01.take1.wav"
+  },
+  "81cb8d102f1623fbc95e1394bac22851ee84a0e3915b15cc6fe193054672f3c6:small.en": {
+   "text": "Is that my hairspray?",
+   "words": [
+    {
+     "w": "Is",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.825
+    },
+    {
+     "w": "that",
+     "start": 0.24,
+     "end": 0.56,
+     "p": 0.993
+    },
+    {
+     "w": "my",
+     "start": 0.56,
+     "end": 1.12,
+     "p": 0.971
+    },
+    {
+     "w": "hairspray?",
+     "start": 1.12,
+     "end": 2.24,
+     "p": 0.828
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:24 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m01.take1/G4.01.wav"
+  },
+  "09ded6fb664cda4fa29fe8d27f1825030e4a434f07c9e7665b147e690b86e363:small.en": {
+   "text": "Not anymore.",
+   "words": [
+    {
+     "w": "Not",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.784
+    },
+    {
+     "w": "anymore.",
+     "start": 0.3,
+     "end": 0.74,
+     "p": 0.94
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:24 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m01.take1/G4.02.wav"
   }
  },
  "rows": {
@@ -79740,6 +79836,90 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:23 PM MT"
+  },
+  "G4.01": {
+   "id": "G4.01",
+   "piece": "rest.G4.m01",
+   "take": "rest.G4.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Is that my hairspray?",
+   "cut": {
+    "file": "audio/voice/source/rest.G4.m01.take1.wav",
+    "start": 0.19,
+    "end": 2.69
+   },
+   "sha256": "81cb8d102f1623fb",
+   "first": {
+    "model": "small.en",
+    "heard": "Is that my hairspray?",
+    "pass": true,
+    "want": [
+     "is",
+     "that",
+     "my",
+     "hairspray"
+    ],
+    "got": [
+     "is",
+     "that",
+     "my",
+     "hairspray"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:24 PM MT"
+  },
+  "G4.02": {
+   "id": "G4.02",
+   "piece": "rest.G4.m01",
+   "take": "rest.G4.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Not anymore.",
+   "cut": {
+    "file": "audio/voice/source/rest.G4.m01.take1.wav",
+    "start": 2.82,
+    "end": 3.94
+   },
+   "sha256": "09ded6fb664cda4f",
+   "first": {
+    "model": "small.en",
+    "heard": "Not anymore.",
+    "pass": true,
+    "want": [
+     "not",
+     "anymore"
+    ],
+    "got": [
+     "not",
+     "anymore"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:24 PM MT"
   }
  }
 }
