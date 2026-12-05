@@ -2690,7 +2690,27 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 1] -= 0.0026 * w_cor_clean
             D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.30 * w_cor_clean), D[:, 2])
 
-            # (e) Step 2b (#1): Pull mouth corner further back in cheek (+Y) & sculpt natural nasolabial fold
+            # (e) Step 4(b): Remove horizontal mid-cheek forward cliff in mouthSmile &
+            # sculpt one continuous diagonal nasolabial fold from the wing of the nose down
+            # past the mouth corner, with the cheek mass smoothly outside the fold (F1/P1).
+            w_ms_cliff = (
+                is_skin.astype(np.float64)
+                * _sm(0.024, 0.038, ax) * (1.0 - _sm(0.078, 0.098, ax))
+                * _sm(-0.062, -0.048, z) * (1.0 - _sm(-0.026, -0.014, z))
+                * (1.0 - _sm(0.008, 0.030, y))
+            )
+            # Damp excessive raw forward (-dY) shelf on mid-cheek by 82%
+            D[:, 1] = np.where(D[:, 1] < 0.0, D[:, 1] * (1.0 - 0.82 * w_ms_cliff), D[:, 1])
+            # Also damp backward (+dY) hollowing on the outer lower cheek (ax > 46 mm) so the
+            # cheek mass flows smoothly round down into the jowl with no level under-cheek crease
+            w_outer_hollow = (
+                is_skin.astype(np.float64)
+                * _sm(0.044, 0.058, ax) * (1.0 - _sm(0.088, 0.106, ax))
+                * _sm(-0.096, -0.078, z) * (1.0 - _sm(-0.052, -0.038, z))
+                * (1.0 - _sm(0.012, 0.036, y))
+            )
+            D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.65 * w_outer_hollow), D[:, 1])
+
             w_cor_back = (
                 is_skin.astype(np.float64)
                 * _sm(0.036, 0.048, ax) * (1.0 - _sm(0.060, 0.078, ax))
@@ -2700,16 +2720,24 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 1] += 0.0048 * w_cor_back
             D[:, 0] += sgn * 0.0036 * w_cor_back
 
-            # Nasolabial arc from nostril wing (ax=22 mm, z=-36 mm) around mouth corner to jowl
-            x_fold = 0.022 + 0.50 * np.clip(-z - 0.036, 0.0, 0.060)
-            w_fold_z = _sm(-0.098, -0.080, z) * (1.0 - _sm(-0.038, -0.026, z))
-            w_fold_y = 1.0 - _sm(-0.002, 0.022, y)
-            w_crease = is_skin.astype(np.float64) * np.exp(-(((ax - x_fold) / 0.0075) ** 2)) * w_fold_z * w_fold_y
-            w_roll = is_skin.astype(np.float64) * np.exp(-(((ax - (x_fold + 0.018)) / 0.0170) ** 2)) * w_fold_z * w_fold_y
-            D[:, 1] += 0.0020 * w_crease
-            D[:, 1] -= 0.0020 * w_roll
-            D[:, 2] += 0.0022 * w_roll
-            D[:, 0] += sgn * 0.0030 * w_roll
+            # One deep diagonal nasolabial fold from nostril wing (ax=21 mm, z=-35 mm)
+            # sweeping smoothly down past the mouth corner (ax=48 mm, z=-72 mm) to jowl
+            t_nl = np.clip((-z - 0.035) / 0.060, 0.0, 1.0)
+            x_fold = 0.021 + 0.038 * (t_nl ** 0.85)
+            w_fold_z = _sm(-0.098, -0.080, z) * (1.0 - _sm(-0.037, -0.026, z))
+            w_fold_y = 1.0 - _sm(0.002, 0.026, y)
+            w_crease = is_skin.astype(np.float64) * np.exp(-(((ax - x_fold) / 0.0065) ** 2)) * w_fold_z * w_fold_y
+            # Smooth round cheek roll immediately outside the diagonal crease (no horizontal shelf)
+            w_roll = (
+                is_skin.astype(np.float64)
+                * np.exp(-(((ax - (x_fold + 0.024)) / 0.025) ** 2))
+                * np.exp(-(((z - (-0.052)) / 0.034) ** 2))
+                * (1.0 - _sm(0.006, 0.032, y))
+            )
+            D[:, 1] += 0.0052 * w_crease
+            D[:, 1] -= 0.0030 * w_roll
+            D[:, 0] += sgn * 0.0056 * w_roll
+            D[:, 2] += 0.0020 * w_roll
 
             # (f) Step 2b (#6): Spread lower cheeks and jowls wide in the laugh
             w_jowl = (
@@ -2824,18 +2852,30 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 1] += 0.0013 * w_cf_env * cf_val
             D[:, 1] -= 0.0005 * w_cf_env * (1.0 - np.clip(cf_val, 0.0, 1.0))
 
-            # (c) Step 2b (#1 & #6): Natural rounded apple-cheek bunching under the eye & wide cheek spread
+            # (c) Step 4(b): Replace horizontal cheek shelf with one round radial cheek mass
+            # that rises (+Z), pushes out sideways (+X), and bulges smoothly forward (-Y)
+            # without any level crease underneath (matching F1).
+            w_cs_cliff = (
+                is_skin.astype(np.float64)
+                * _sm(0.020, 0.036, ax) * (1.0 - _sm(0.080, 0.102, ax))
+                * _sm(-0.064, -0.048, z) * (1.0 - _sm(-0.018, -0.008, z))
+                * (1.0 - _sm(0.006, 0.030, y))
+            )
+            # Damp excessive raw -14 mm forward cliff on upper cheek by 64%
+            D[:, 1] = np.where(D[:, 1] < 0.0, D[:, 1] * (1.0 - 0.64 * w_cs_cliff), D[:, 1])
+
+            # One broad round Gaussian cheek dome centered at (ax=58 mm, z=-45 mm), wide vertical spread
+            r2_cheek = (((ax - 0.058) / 0.030) ** 2) + (((z - (-0.045)) / 0.030) ** 2)
             w_cheek = (
                 is_skin.astype(np.float64)
-                * _sm(0.024, 0.042, ax)
-                * (1.0 - _sm(0.072, 0.094, ax))
-                * (1.0 - _sm(0.004, 0.028, y))
-                * _sm(-0.062, -0.040, z)
-                * (1.0 - _sm(-0.018, -0.008, z))
+                * np.exp(-0.5 * r2_cheek)
+                * _sm(0.022, 0.036, ax)
+                * (1.0 - _sm(-0.014, -0.004, z))
+                * (1.0 - _sm(0.010, 0.036, y))
             )
-            D[:, 2] += 0.0028 * w_cheek
-            D[:, 1] -= 0.0020 * w_cheek
-            D[:, 0] += sgn * 0.0042 * w_cheek
+            D[:, 2] += 0.0038 * w_cheek
+            D[:, 1] -= 0.0034 * w_cheek
+            D[:, 0] += sgn * 0.0072 * w_cheek
 
             # (d) Eyeball clearance guard: ensure deformed skin stays >= eye_r_safe from eyeball center
             ec = eye_centers[side]
