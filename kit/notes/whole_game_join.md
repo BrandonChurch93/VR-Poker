@@ -597,3 +597,10 @@ Named by builders after this tree was made, not taken: the words' `3b49f911` and
 - `table.rail`: "its state is stand-in" and "flagged as a stand-in in `src/scenes/table/draw.ts:516`" (that call is in the branch of `buildTable` taken when no built model is loaded, the `else` of line 481).
 - So each of the three fails on two counts: the register's row was never moved from `stand-in` (no files named, no new hash), and a flag call with its id is still in the source.
 - The same command on Join 36 (`03a7c26caa09192059cf342b2e5f3a7f58200775`, run in the scratch worktree): exit 1, 0 of 1,836 pass, all 1,836 `stand-in`; 202 stand-in calls under `src/`; the same three rows fail with the same two reasons (`build.ts:207` and `shapes.ts:413`; `parts.ts:63`; `draw.ts:159`).
+
+### The fifth round's targeted run on `f75ff834` (B435, 3), as it stands at 9:55 PM MT
+
+- Command: `npx vitest run tests/ui. tests/hands. tests/table. tests/room.shaders tests/shop. tests/join. tests/talk` (both projects at once, 4 cores). MEASURED so far, the run not ended:
+- Failed, each a whole-night simulation that ran past its own limit while every other file of the list ran beside it: `tests/table.dealjoin.test.ts` "no man's look at his cards ends after the round opens ... (B161)" 713.4 s (limit 300 s; 90.5 s in the fourth round's whole test); "simulates 21+ live hands across 3 nights ..." 300.4 s (38.2 s before); "achieves bit-exact determinism across two independent 3-night, 21+ hand runs ..." 649.2 s (77.2 s before); "drives createEngine/makeSystems through 3 consecutive hands via mouseHands ..." 65.3 s.
+- Cause UNKNOWN until each is timed alone on `f75ff834` and on `cf6bd1b1`: the load of this one run, or a night's tick made slower by a merge of this round. No limit is changed. The whole test is not started on this tree until this is known.
+- B441 (the parts register, one writer): read. The room's 17 rows and the code's 6 are being listed from the join's tree; nothing is written to `parts/PARTS.json` before the lead has the list.
