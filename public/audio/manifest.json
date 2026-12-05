@@ -9666,6 +9666,69 @@
     ]
    }
   },
+  "A10.37": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A10.37",
+     "seconds": 3.58,
+     "loop": null,
+     "lufs": -25,
+     "peakDb": -2.9,
+     "index": 0,
+     "id": "A10.37",
+     "take": 1,
+     "source": "audio/voice/cuts/A10.37.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 3.46
+    },
+    "firstWordAfterSound": 1.4,
+    "words": [
+     {
+      "w": "Nobody",
+      "start": 1.43,
+      "end": 1.83
+     },
+     {
+      "w": "talk",
+      "start": 1.91,
+      "end": 2.15
+     },
+     {
+      "w": "to",
+      "start": 2.23,
+      "end": 2.31
+     },
+     {
+      "w": "me",
+      "start": 2.39,
+      "end": 2.47
+     },
+     {
+      "w": "for",
+      "start": 2.59,
+      "end": 2.71
+     },
+     {
+      "w": "one",
+      "start": 2.79,
+      "end": 2.95
+     },
+     {
+      "w": "hand.",
+      "start": 3.03,
+      "end": 3.43
+     }
+    ]
+   }
+  },
   "A10.38": {
    "kind": "line",
    "pieces": [
@@ -26643,6 +26706,16 @@
    "why": [
     "a voice row held by its peak (Decision B50): the file that ships measures -24.9 LUFS with its loudest sample at -5.8 dB. To reach mix.voiceLufs (-19) it would be turned up 5.9 dB; mix.truePeakMaxDb (-1) lets it be turned up 4.8 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
     "the first word starts late after the file's first sound (Decision B48): \"Nobody\" starts at 0.16 s, the file sounds from 0.02 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A10.37",
+   "id": "A10.37",
+   "piece": "A10.37",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -25 LUFS with its loudest sample at -2.9 dB. To reach mix.voiceLufs (-19) it would be turned up 6 dB; mix.truePeakMaxDb (-1) lets it be turned up 1.9 dB. It plays 4.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+    "the first word starts late after the file's first sound (Decision B48): \"Nobody\" starts at 1.43 s, the file sounds from 0.03 s, 1.4 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -61683,6 +61756,108 @@
       "timing": "public/audio/mp3/voice/A10.34.json"
      }
     }
+   },
+   {
+    "id": "A10.37",
+    "piece": "A10.37",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A10.37.wav",
+    "gainDb": 0,
+    "seconds": 3.58,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.46
+     },
+     "firstWordAfterSound": 1.4,
+     "words": [
+      {
+       "w": "Nobody",
+       "start": 1.43,
+       "end": 1.83
+      },
+      {
+       "w": "talk",
+       "start": 1.91,
+       "end": 2.15
+      },
+      {
+       "w": "to",
+       "start": 2.23,
+       "end": 2.31
+      },
+      {
+       "w": "me",
+       "start": 2.39,
+       "end": 2.47
+      },
+      {
+       "w": "for",
+       "start": 2.59,
+       "end": 2.71
+      },
+      {
+       "w": "one",
+       "start": 2.79,
+       "end": 2.95
+      },
+      {
+       "w": "hand.",
+       "start": 3.03,
+       "end": 3.43
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A10.37.ogg",
+      "bytes": 33508,
+      "sha256": "d9b20d1a18c44903",
+      "seconds": 3.58,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 171840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.580 s on disk against 3.580 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -3.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -25,
+      "timing": "public/audio/opus/voice/A10.37.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A10.37.mp3",
+      "bytes": 29204,
+      "sha256": "37a1681c6e927832",
+      "seconds": 3.58,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 171840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.580 s on disk against 3.580 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -25.3,
+      "timing": "public/audio/mp3/voice/A10.37.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -25 LUFS with its loudest sample at -2.9 dB. To reach mix.voiceLufs (-19) it would be turned up 6 dB; mix.truePeakMaxDb (-1) lets it be turned up 1.9 dB. It plays 4.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+     "the first word starts late after the file's first sound (Decision B48): \"Nobody\" starts at 1.43 s, the file sounds from 0.03 s, 1.4 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A10.38",

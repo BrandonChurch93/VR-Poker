@@ -55203,6 +55203,118 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:30 AM MT",
    "file": "out/work/sound/rest-cuts/B5.09.take1/B5.09.wav"
+  },
+  "6baa52f67843e770c5b32d96613c2769fe187e432ddda0a1bb8b0d76391f11f6:small.en": {
+   "text": "Hmm, nobody talk to me for one hand.",
+   "words": [
+    {
+     "w": "Hmm,",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.096
+    },
+    {
+     "w": "nobody",
+     "start": 1.7,
+     "end": 1.7,
+     "p": 0.983
+    },
+    {
+     "w": "talk",
+     "start": 1.7,
+     "end": 2.1,
+     "p": 0.475
+    },
+    {
+     "w": "to",
+     "start": 2.1,
+     "end": 2.32,
+     "p": 0.994
+    },
+    {
+     "w": "me",
+     "start": 2.32,
+     "end": 2.44,
+     "p": 0.999
+    },
+    {
+     "w": "for",
+     "start": 2.44,
+     "end": 2.68,
+     "p": 0.991
+    },
+    {
+     "w": "one",
+     "start": 2.68,
+     "end": 2.94,
+     "p": 0.994
+    },
+    {
+     "w": "hand.",
+     "start": 2.94,
+     "end": 3.32,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:31 AM MT",
+   "file": "audio/voice/source/A10.37.take1.wav"
+  },
+  "2e222aad72ffc2e1e3d68d3914ef96d7406be4361f56ede4bc24e8caecb52a16:small.en": {
+   "text": "Hmm, nobody talk to me for one hand.",
+   "words": [
+    {
+     "w": "Hmm,",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.106
+    },
+    {
+     "w": "nobody",
+     "start": 1.68,
+     "end": 1.68,
+     "p": 0.985
+    },
+    {
+     "w": "talk",
+     "start": 1.68,
+     "end": 2.1,
+     "p": 0.495
+    },
+    {
+     "w": "to",
+     "start": 2.1,
+     "end": 2.32,
+     "p": 0.995
+    },
+    {
+     "w": "me",
+     "start": 2.32,
+     "end": 2.44,
+     "p": 0.999
+    },
+    {
+     "w": "for",
+     "start": 2.44,
+     "end": 2.66,
+     "p": 0.991
+    },
+    {
+     "w": "one",
+     "start": 2.66,
+     "end": 2.94,
+     "p": 0.992
+    },
+    {
+     "w": "hand.",
+     "start": 2.94,
+     "end": 3.32,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:31 AM MT",
+   "file": "out/work/sound/rest-cuts/A10.37.take1/A10.37.wav"
   }
  },
  "rows": {
@@ -76988,6 +77100,58 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:30 AM MT"
+  },
+  "A10.37": {
+   "id": "A10.37",
+   "piece": "rest9",
+   "take": "A10.37.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Nobody talk to me for one hand.",
+   "cut": {
+    "file": "audio/voice/source/A10.37.take1.wav",
+    "start": 0.01,
+    "end": 3.59
+   },
+   "sha256": "2e222aad72ffc2e1",
+   "first": {
+    "model": "small.en",
+    "heard": "Hmm, nobody talk to me for one hand.",
+    "pass": true,
+    "want": [
+     "nobody",
+     "talk",
+     "to",
+     "me",
+     "for",
+     "one",
+     "hand"
+    ],
+    "got": [
+     "nobody",
+     "talk",
+     "to",
+     "me",
+     "for",
+     "one",
+     "hand"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hmm"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:31 AM MT"
   }
  }
 }
