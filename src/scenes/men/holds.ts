@@ -73,8 +73,15 @@ interface OwnFan {
  * (MEASURED by `npm run men:glassnight`, rough, seeds 2, 5, 9: 89,408 of 89,408 ticks, at the most 17.7 degrees
  * off edge-on; at 3x the colour of the pips of three cards could be told on both tiers), and the table's cards
  * are the game's, with their faces. Turned over, the backs look there, as Donnie's and Sal's do.
+ *
+ * The tilt (the lead's B772, Dec 5, 2026): his own fan's is [-0.14, 0.16, 0.04]. With it the face of the
+ * turned fan stood 88.6 degrees from the line to one corner of the seat's box, [0.30, 1.05, 0.55], in "call"
+ * (MEASURED, rough, seeds 2, 5, 9), under the 90 the box's every place is held to; tilted 0.04 rad (2.3
+ * degrees) more about the hold's x, the least over seed 2 is 90.7 degrees to that same corner (MEASURED by a
+ * walk of that night over every change of one, two or three of the angles in steps of 0.01 rad: no change of
+ * less than 0.037 rad reaches 90.5, and this is the smallest of one angle alone).
  */
-const VINCE_FAN: OwnFan = { at: [0, 0.05, 0.02], euler: [-0.14, 0.16, 0.04], cardAt: [0, 0.036, 0], cardEuler: [0.08, 0, 0], backsOnPlusZ: false, turnedOver: true };
+const VINCE_FAN: OwnFan = { at: [0, 0.05, 0.02], euler: [-0.1, 0.16, 0.04], cardAt: [0, 0.036, 0], cardEuler: [0.08, 0, 0], backsOnPlusZ: false, turnedOver: true };
 /** Donnie's own fan (src/scenes/donnie/built/props.ts): backs on +z; the middle card 0.44 of its 88 mm above the pivot. */
 const DONNIE_FAN: OwnFan = { at: [0.014, 0.026, 0.01], euler: [0.16, 0.42, -0.2], cardAt: [0, 0.088 * 0.44, -0.0028], cardEuler: [0, 0, 0], backsOnPlusZ: true, turnedOver: false };
 
@@ -212,6 +219,13 @@ export const SEAT_HEAD_PLACES: readonly Vec3[] = seatHeadPlaces();
 
 /** A man's card not turned face up by the game must not have its face's normal within this many degrees of the line to any tested place (B723). */
 export const FACE_AWAY_DEGREES = 60;
+
+/**
+ * And no such card's face is turned to a tested place at all: the angle is never under this (the lead's B772,
+ * Dec 5, 2026: to the eye place itself, and from any corner of the box). Under 90 degrees the face's side of
+ * the card is the side that place sees, however thin.
+ */
+export const FACE_BACK_DEGREES = 90;
 
 /** What `mayCarryGlass` reads of a man's state (`world.men.<man>`): the action he is doing, its first tick, and the starts before it, newest first. */
 export interface CarryState {

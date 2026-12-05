@@ -21,27 +21,27 @@
           "step": 0
         },
         "padsMm": {
-          "thumb": 66.7,
-          "index": 103.7,
+          "thumb": 67.6,
+          "index": 103.9,
           "middle": 83.5,
-          "ring": 88.4,
-          "little": 104.1
+          "ring": 88,
+          "little": 103.4
         },
-        "nearestPadLeastMm": 57.4,
-        "nearestPadMostMm": 98.2,
-        "handDeepestMm": 3,
+        "nearestPadLeastMm": 58.2,
+        "nearestPadMostMm": 99.1,
+        "handDeepestMm": 3.2,
         "heldStepsInBar": 0,
         "deepest": {
-          "name": "vince.action.look-at-another-man.1",
-          "step": 12,
-          "nearestPadMm": 66.7,
-          "handDeepestMm": 3
+          "name": "vince.action.show-his-cards.1",
+          "step": 1,
+          "nearestPadMm": 78.9,
+          "handDeepestMm": 3.2
         },
         "farthest": {
-          "name": "vince.action.pull-in-the-pot.1",
-          "step": 18,
-          "nearestPadMm": 98.2,
-          "handDeepestMm": 3.4
+          "name": "vince.action.fold.1",
+          "step": 4,
+          "nearestPadMm": 99.1,
+          "handDeepestMm": 4.2
         }
       },
       "film": {
@@ -53,27 +53,27 @@
           "step": 0
         },
         "padsMm": {
-          "thumb": 63.6,
-          "index": 102.5,
-          "middle": 82.8,
-          "ring": 88.7,
-          "little": 104.2
+          "thumb": 64.5,
+          "index": 102.8,
+          "middle": 82.7,
+          "ring": 88.3,
+          "little": 103.5
         },
-        "nearestPadLeastMm": 55.7,
-        "nearestPadMostMm": 91.6,
-        "handDeepestMm": 3,
+        "nearestPadLeastMm": 56.6,
+        "nearestPadMostMm": 92.4,
+        "handDeepestMm": 3.2,
         "heldStepsInBar": 0,
         "deepest": {
-          "name": "vince.action.look-at-another-man.1",
-          "step": 12,
-          "nearestPadMm": 63.6,
-          "handDeepestMm": 3
+          "name": "vince.action.show-his-cards.1",
+          "step": 1,
+          "nearestPadMm": 74.3,
+          "handDeepestMm": 3.2
         },
         "farthest": {
           "name": "vince.action.fold.1",
           "step": 4,
-          "nearestPadMm": 91.6,
-          "handDeepestMm": 3.9
+          "nearestPadMm": 92.4,
+          "handDeepestMm": 4.2
         }
       }
     },
