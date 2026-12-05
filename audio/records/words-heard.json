@@ -57171,6 +57171,130 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:25 PM MT",
    "file": "out/work/sound/rest-cuts/D5.05.take1/D5.05.wav"
+  },
+  "a5007580a1d840110fb4c0e59e138834b3e596384d1538e71a798ec0c884b021:small.en": {
+   "text": "New guy, you're showing the whole table your hand.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.662
+    },
+    {
+     "w": "guy,",
+     "start": 0.26,
+     "end": 0.6,
+     "p": 0.909
+    },
+    {
+     "w": "you're",
+     "start": 0.96,
+     "end": 1.2,
+     "p": 0.847
+    },
+    {
+     "w": "showing",
+     "start": 1.2,
+     "end": 1.36,
+     "p": 0.946
+    },
+    {
+     "w": "the",
+     "start": 1.36,
+     "end": 1.6,
+     "p": 0.996
+    },
+    {
+     "w": "whole",
+     "start": 1.6,
+     "end": 1.82,
+     "p": 0.998
+    },
+    {
+     "w": "table",
+     "start": 1.82,
+     "end": 2.24,
+     "p": 0.998
+    },
+    {
+     "w": "your",
+     "start": 2.24,
+     "end": 2.5,
+     "p": 0.973
+    },
+    {
+     "w": "hand.",
+     "start": 2.5,
+     "end": 2.86,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:26 PM MT",
+   "file": "audio/voice/source/B7.11.take1.wav"
+  },
+  "85a83eae712dd795d7351f20e2399cd513f54cd5c204fb6bac37c2158ce81143:small.en": {
+   "text": "New guy, you're showing the whole table your hand.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.705
+    },
+    {
+     "w": "guy,",
+     "start": 0.22,
+     "end": 0.54,
+     "p": 0.904
+    },
+    {
+     "w": "you're",
+     "start": 0.86,
+     "end": 1.16,
+     "p": 0.844
+    },
+    {
+     "w": "showing",
+     "start": 1.16,
+     "end": 1.32,
+     "p": 0.952
+    },
+    {
+     "w": "the",
+     "start": 1.32,
+     "end": 1.54,
+     "p": 0.996
+    },
+    {
+     "w": "whole",
+     "start": 1.54,
+     "end": 1.8,
+     "p": 0.998
+    },
+    {
+     "w": "table",
+     "start": 1.8,
+     "end": 2.18,
+     "p": 0.998
+    },
+    {
+     "w": "your",
+     "start": 2.18,
+     "end": 2.44,
+     "p": 0.973
+    },
+    {
+     "w": "hand.",
+     "start": 2.44,
+     "end": 2.82,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:27 PM MT",
+   "file": "out/work/sound/rest-cuts/B7.11.take1/B7.11.wav"
   }
  },
  "rows": {
@@ -80084,6 +80208,60 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:25 PM MT"
+  },
+  "B7.11": {
+   "id": "B7.11",
+   "piece": "rest9",
+   "take": "B7.11.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "New guy, you're showing the whole table your hand.",
+   "cut": {
+    "file": "audio/voice/source/B7.11.take1.wav",
+    "start": 0.05,
+    "end": 3.12
+   },
+   "sha256": "85a83eae712dd795",
+   "first": {
+    "model": "small.en",
+    "heard": "New guy, you're showing the whole table your hand.",
+    "pass": true,
+    "want": [
+     "new",
+     "guy",
+     "youre",
+     "showing",
+     "the",
+     "whole",
+     "table",
+     "your",
+     "hand"
+    ],
+    "got": [
+     "new",
+     "guy",
+     "youre",
+     "showing",
+     "the",
+     "whole",
+     "table",
+     "your",
+     "hand"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:27 PM MT"
   }
  }
 }
