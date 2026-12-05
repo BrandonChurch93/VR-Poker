@@ -53703,6 +53703,118 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 11:20 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D1.m02.take1/D1.05.wav"
+  },
+  "9bbdd697189d5ed7b3780723431a4d873446dd9907e20a723db3efd6d9cdc17a:small.en": {
+   "text": "That's the good stuff. Well, that's the stuff.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.917
+    },
+    {
+     "w": "the",
+     "start": 0.44,
+     "end": 0.58,
+     "p": 0.995
+    },
+    {
+     "w": "good",
+     "start": 0.58,
+     "end": 0.88,
+     "p": 0.967
+    },
+    {
+     "w": "stuff.",
+     "start": 0.88,
+     "end": 1.32,
+     "p": 1
+    },
+    {
+     "w": "Well,",
+     "start": 1.88,
+     "end": 2.04,
+     "p": 0.703
+    },
+    {
+     "w": "that's",
+     "start": 2.44,
+     "end": 2.78,
+     "p": 0.992
+    },
+    {
+     "w": "the",
+     "start": 2.78,
+     "end": 2.9,
+     "p": 0.996
+    },
+    {
+     "w": "stuff.",
+     "start": 2.9,
+     "end": 3.26,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:21 AM MT",
+   "file": "audio/voice/source/C1.01.take1.wav"
+  },
+  "e410046797f3c8b09a0a2ebc38f38057e8a1595199a6b09c4a83ddc0f23c84fb:small.en": {
+   "text": "That's the good stuff. Well, that's the stuff.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.915
+    },
+    {
+     "w": "the",
+     "start": 0.44,
+     "end": 0.58,
+     "p": 0.994
+    },
+    {
+     "w": "good",
+     "start": 0.58,
+     "end": 0.88,
+     "p": 0.964
+    },
+    {
+     "w": "stuff.",
+     "start": 0.88,
+     "end": 1.32,
+     "p": 0.999
+    },
+    {
+     "w": "Well,",
+     "start": 1.88,
+     "end": 2.04,
+     "p": 0.622
+    },
+    {
+     "w": "that's",
+     "start": 2.44,
+     "end": 2.78,
+     "p": 0.991
+    },
+    {
+     "w": "the",
+     "start": 2.78,
+     "end": 2.9,
+     "p": 0.997
+    },
+    {
+     "w": "stuff.",
+     "start": 2.9,
+     "end": 3.26,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:21 AM MT",
+   "file": "out/work/sound/rest-cuts/C1.01.take1/C1.01.wav"
   }
  },
  "rows": {
@@ -74689,6 +74801,58 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:20 AM MT"
+  },
+  "C1.01": {
+   "id": "C1.01",
+   "piece": "rest9",
+   "take": "C1.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "That's the good stuff. Well, that's the stuff.",
+   "cut": {
+    "file": "audio/voice/source/C1.01.take1.wav",
+    "start": 0,
+    "end": 3.61
+   },
+   "sha256": "e410046797f3c8b0",
+   "first": {
+    "model": "small.en",
+    "heard": "That's the good stuff. Well, that's the stuff.",
+    "pass": true,
+    "want": [
+     "thats",
+     "the",
+     "good",
+     "stuff",
+     "well",
+     "thats",
+     "the",
+     "stuff"
+    ],
+    "got": [
+     "thats",
+     "the",
+     "good",
+     "stuff",
+     "well",
+     "thats",
+     "the",
+     "stuff"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:21 AM MT"
   }
  }
 }

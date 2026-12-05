@@ -12777,6 +12777,74 @@
     ]
    }
   },
+  "C1.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C1.01",
+     "seconds": 3.61,
+     "loop": null,
+     "lufs": -19.1,
+     "peakDb": -1.8,
+     "index": 0,
+     "id": "C1.01",
+     "take": 1,
+     "source": "audio/voice/cuts/C1.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 3.49
+    },
+    "firstWordAfterSound": 0.02,
+    "words": [
+     {
+      "w": "That's",
+      "start": 0.04,
+      "end": 0.361
+     },
+     {
+      "w": "the",
+      "start": 0.461,
+      "end": 0.562
+     },
+     {
+      "w": "good",
+      "start": 0.702,
+      "end": 0.902
+     },
+     {
+      "w": "stuff.",
+      "start": 1.023,
+      "end": 1.324
+     },
+     {
+      "w": "Well,",
+      "start": 1.845,
+      "end": 2.086
+     },
+     {
+      "w": "that's",
+      "start": 2.447,
+      "end": 2.728
+     },
+     {
+      "w": "the",
+      "start": 2.808,
+      "end": 2.908
+     },
+     {
+      "w": "stuff.",
+      "start": 2.968,
+      "end": 3.309
+     }
+    ]
+   }
+  },
   "C2.03": {
    "kind": "line",
    "pieces": [
@@ -66694,6 +66762,123 @@
       },
       "lufs": -19.5,
       "timing": "public/audio/mp3/voice/B13.06.json"
+     }
+    }
+   },
+   {
+    "id": "C1.01",
+    "piece": "C1.01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C1.01.wav",
+    "gainDb": 0,
+    "seconds": 3.61,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 3.49
+     },
+     "firstWordAfterSound": 0.02,
+     "movedBy": {
+      "start": {
+       "w": "That's",
+       "by": 0.256,
+       "timing": 0.296,
+       "tool": 0.04
+      },
+      "end": {
+       "w": "stuff.",
+       "by": 0.131,
+       "timing": 3.44,
+       "tool": 3.309
+      }
+     },
+     "words": [
+      {
+       "w": "That's",
+       "start": 0.04,
+       "end": 0.361
+      },
+      {
+       "w": "the",
+       "start": 0.461,
+       "end": 0.562
+      },
+      {
+       "w": "good",
+       "start": 0.702,
+       "end": 0.902
+      },
+      {
+       "w": "stuff.",
+       "start": 1.023,
+       "end": 1.324
+      },
+      {
+       "w": "Well,",
+       "start": 1.845,
+       "end": 2.086
+      },
+      {
+       "w": "that's",
+       "start": 2.447,
+       "end": 2.728
+      },
+      {
+       "w": "the",
+       "start": 2.808,
+       "end": 2.908
+      },
+      {
+       "w": "stuff.",
+       "start": 2.968,
+       "end": 3.309
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C1.01.ogg",
+      "bytes": 32036,
+      "sha256": "2d510cce58719741",
+      "seconds": 3.61,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 173280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.610 s on disk against 3.610 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -1.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/opus/voice/C1.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C1.01.mp3",
+      "bytes": 29396,
+      "sha256": "820d7167fbc115e1",
+      "seconds": 3.61,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 173280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.610 s on disk against 3.610 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -1.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -19.3,
+      "timing": "public/audio/mp3/voice/C1.01.json"
      }
     }
    },
