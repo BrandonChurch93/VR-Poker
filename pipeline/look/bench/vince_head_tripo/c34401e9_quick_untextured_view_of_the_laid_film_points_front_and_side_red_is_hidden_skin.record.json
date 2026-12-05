@@ -1,0 +1,14 @@
+{
+ "commit": "c34401e9f5c17d54714e16b48e976a7cdf6a626b",
+ "changes": 0,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "light": "none: a quick view by numpy, each triangle shaded by its own facing, drawn as dots (the gaps between dots are the view's, not holes)",
+ "what": "the old film head's points after fit_head.py's laying step, before any unwrapping; red: skin the tool takes as hidden (in the eye openings, behind the lips, under the hair)",
+ "notAProof": true,
+ "picture": {
+  "file": "c34401e9_quick_untextured_view_of_the_laid_film_points_front_and_side_red_is_hidden_skin.jpg",
+  "sha256": "ddabe993adbe495554e243412fbb8964a29d91a9aae4f234f19b1152d36860fe",
+  "jpegQuality": 90
+ }
+}
