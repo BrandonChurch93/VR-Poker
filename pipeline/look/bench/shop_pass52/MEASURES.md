@@ -111,3 +111,20 @@ lists). An order of three darts pressed there finds no place on the felt with on
 floor, which is full; the take-off names nothing when the missing room is the floor's (B930, point i), so none of the
 three take-offs it needs begins and the guard drops it. At a night of eight things with one order by the floor (five
 single things and two dice on the felt, the quarters by the floor) the same order is served after three take-offs.
+
+The take-off's rule (i), restated (the lead's ruling B1029, 3; in the code's comment in src/shop/takeoff.ts). Before: no
+thing was named when the missing room was the floor's, and none when with that one thing gone the order would wait for the
+floor instead. Now: the cap is asked with the things the table says yes for gone, the oldest first, one more each time. A
+thing is named when some number of them makes the cap stop waiting; that number is what the order needs. Nothing is named
+when even with every one of them gone it still waits, for the floor's room or for the count. Things are named one at a
+time, the oldest first, the next on the tick after the one before is done; the cap is asked anew on every tick. On the
+tick a thing is named, the last of the things still needed must be away before the guard's limit (since + (needed - 1)
+x 229 + 196 ticks).
+
+MEASURED in tests/shop.takeoff.test.ts on that rule, at the night of eight single things (five on the felt, three orders
+by the floor), the table's part a stand-in that says yes for every thing:
+- Three darts behind two dice: bought.1 and bought.2 go for the dice, bought.5, 6 and 7 for the darts; both served.
+- A camera as the ninth order: with one, two, three or four things off the felt it would still come by the floor. All
+  five things on the felt are taken off for it (named 601, 830, 1,059, 1,288 and 1,517 ticks after its press, the fifth
+  done at 1,745); it is then served on the felt. Four things stand: the three by the floor and the camera.
+- A boombox as the ninth order: it stands by the floor whatever leaves the felt; nothing is named, dropped at 1,800.

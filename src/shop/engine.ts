@@ -167,7 +167,7 @@ export class ShopEngine {
    * go first, or that it waits. With no room read yet nothing stands, so nothing goes and nothing waits.
    */
   private readonly capOf: ServeCap = (itemId, headHoldsNothing = false) => this.capOn(this.roomThings, itemId, headHoldsNothing);
-  /** The cap's answer on a list: the room's, or the room's less a thing (the take-off asks what its thing gone would leave). */
+  /** The cap's answer on a list: the room's, or the room's less some things (the take-off asks what its things gone would leave). */
   private capOn(list: readonly Thing[] | null, itemId: ShopItemId, headHoldsNothing = false): ReturnType<ServeCap> {
     if (!list) return { go: [], waits: false };
     return capCallWhy(standingOrders(list, this.roomHead, !headHoldsNothing), BOUGHT[itemId]?.count ?? 1, (gone) => {
@@ -180,14 +180,18 @@ export class ShopEngine {
         sum += t.p[0] * 3 + t.p[1] * 5 + t.p[2] * 7;
       }
       const key = `${itemId}|${gone.join(",")}|${count}|${sum}`;
-      if (this.capAsked?.key === key) return this.capAsked.byFloor;
+      const known = this.capAsked.get(key);
+      if (known !== undefined) return known;
       const left = gone.length === 0 ? list : list.filter((t) => !t || !t.data || !gone.includes(t.data.bought as string));
       const byFloor = orderChoice(left, itemId)?.landing.on === "floor";
-      this.capAsked = { key, byFloor };
+      // The take-off asks on the room's list and on the list less one, two, three... things in the same tick
+      // (B1029, 3): each answer is kept, so a tick with nothing moved searches the floor for none of them.
+      if (this.capAsked.size >= 32) this.capAsked.clear();
+      this.capAsked.set(key, byFloor);
       return byFloor;
     });
   }
-  private capAsked: { key: string; byFloor: boolean } | null = null;
+  private readonly capAsked = new Map<string, boolean>();
 
   constructor(options: ShopEngineOptions = {}) {
     this.config = options.config ?? config;
@@ -817,7 +821,7 @@ export class ShopEngine {
       tick: this.tick,
       first: next ? { orderId: next.orderId, orderedAtTick: next.orderedAtTick, behindTicks: next.behindTicks, waiting: next.phase === "waiting", waitingSinceTick: next.phaseSinceTick } : null,
       cap: asks && next ? this.capOf(next.itemId) : { waits: false },
-      capWithout: (thing) => (next && this.roomThings ? this.capOn(this.roomThings.filter((t) => t !== thing), next.itemId) : { waits: false }),
+      capWithout: (gone) => (next && this.roomThings ? this.capOn(this.roomThings.filter((t) => !gone.includes(t)), next.itemId) : { waits: false }),
       serveRuns: q.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding"),
       gateOpen: !gate.level1TalkActive && !gate.salDealing && !gate.nightOver,
       limitTicks: secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, this.config),

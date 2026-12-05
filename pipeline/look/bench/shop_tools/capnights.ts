@@ -46,6 +46,7 @@ import { config } from "../../../../src/core/config";
 import { stillInputs } from "../../../../src/core/world";
 import { SHOP_CAP, SHOP_CAP_VIEW_DEGREES, SHOP_WAIT_LIMIT_SECONDS } from "../../../../src/shop/cap";
 import { SHOP_ITEMS } from "../../../../src/shop/catalog";
+import { plateFromWorld } from "../../../../src/shop/plate";
 import { TAKE_OFF } from "../../../../src/shop/takeoff";
 import { readTheList } from "../../../../src/sound/testing/listread";
 
@@ -110,7 +111,30 @@ const sweepYaw = (tick: number): number => {
 };
 
 interface OrderRow { orderId: string; left: null | { tick: number; from: string; playerDollars: number; priceDollars: number; nightOver: boolean; events: string[] }; uid: string; item: string; pressedTick: number; waitTicks: number; servedTick: number | null; byFloor: boolean; stillWaiting: boolean; dropped: boolean; lastPhase: string; lastTick: number; heldTicks: number; firstTicks: number; paidWaitTicks: number; reachTick: number | null; byGuard: boolean }
-interface NightRow { seed: number; ticks: number; over: boolean; presses: number; orders: OrderRow[]; mostStanding: number; mostByFloor: number; headYawMoved: number; refusedSpends: number; named: number; namedThings: number; nearestNamedDegrees: number | null; leftInPicture: string[]; leftInCapView: string[]; cameWithNoServe: string[]; takeOff: { named: number; done: number; takenByPlayer: number; gaveUp: number; orderLeft: number; each: string[] } }
+interface NightRow { seed: number; ticks: number; over: boolean; presses: number; orders: OrderRow[]; mostStanding: number; mostByFloor: number; headYawMoved: number; refusedSpends: number; named: number; namedThings: number; nearestNamedDegrees: number | null; leftInPicture: string[]; leftInCapView: string[]; cameWithNoServe: string[]; takeOff: { named: number; done: number; takenByPlayer: number; gaveUp: number; orderLeft: number; each: string[] }; line: LineRow }
+/** What a line costs the player on one night (the lead's B1029, 2 and 3). */
+interface LineRow {
+  /** The most orders in the queue at once. */
+  mostInLine: number;
+  /** The longest time from a press to that order's end (served, dropped, or the night's last tick), and whose. */
+  longestPressToEndTicks: number; longestPressToEndOf: string;
+  /** Orders over 5,400 ticks from their press to their end. */
+  over5400: string[];
+  /** Presses that made no order while an order stood in the queue. */
+  struckWithALine: number;
+  /** Of them: the player's dollars on that tick were at or over the price (the line's unpaid orders held the rest). */
+  struckWithALineDollarsCovered: number;
+  /** Presses that made no order with the queue empty. */
+  struckWithNoLine: number;
+  /** The most dollars of unpaid orders in the queue on one tick, and the tick. */
+  heldDollarsMost: number; heldDollarsMostTick: number;
+  /** Ticks with an order in the queue; of them, ticks on which an order's thing shows neither ORDERED nor TABLE'S FULL. */
+  lineTicks: number; noPlateTicks: number; noPlateFirst: string[];
+  /** Things taken off the table by hand for an order that was then not served (B1029, 3), each with its cause. */
+  takenOffForUnserved: string[];
+  /** The most things taken off for one order, and whose; and how many orders had 1, 2, 3... things taken off for them. */
+  mostTakenOffForOneOrder: number; mostTakenOffFor: string; ordersByThingsTakenOff: Record<string, number>;
+}
 
 const read = await readTheList();
 const nights: NightRow[] = [];
@@ -123,6 +147,12 @@ for (const seed of NIGHTS.seeds) {
   const leftInPicture: string[] = []; const leftInCapView: string[] = []; const cameWithNoServe: string[] = [];
   const seenThings = new Set<string>();
   let presses = 0;
+  let pending: { item: string; at: number; line: number; dollars: number } | null = null;
+  const line: LineRow = { mostInLine: 0, longestPressToEndTicks: 0, longestPressToEndOf: "none", over5400: [], struckWithALine: 0, struckWithALineDollarsCovered: 0, struckWithNoLine: 0, heldDollarsMost: 0, heldDollarsMostTick: 0, lineTicks: 0, noPlateTicks: 0, noPlateFirst: [], takenOffForUnserved: [], mostTakenOffForOneOrder: 0, mostTakenOffFor: "none", ordersByThingsTakenOff: {} };
+  const struck = (p: { item: string; at: number; line: number; dollars: number }): void => {
+    const price = SHOP_ITEMS.find((i) => i.id === p.item)?.price ?? 0;
+    if (p.line > 0) { line.struckWithALine += 1; if (p.dollars >= price) line.struckWithALineDollarsCovered += 1; } else line.struckWithNoLine += 1;
+  };
   night.setSource({
     name: "scripted",
     at: (tick) => {
@@ -134,8 +164,11 @@ for (const seed of NIGHTS.seeds) {
       }
       const n = (now - first) / every;
       if (now >= first && Number.isInteger(n) && (menu === "all" || n < items.length)) {
-        inputs.presses.push(`shop.buy:${items[(n + seed) % items.length]}`);
+        const item = items[(n + seed) % items.length];
+        inputs.presses.push(`shop.buy:${item}`);
         presses += 1;
+        if (pending) struck(pending);
+        pending = { item, at: now, line: shop.buying.queue.length, dollars: world.game.view?.seats.You.dollars ?? -1 };
       }
       return inputs;
     },
@@ -150,8 +183,18 @@ for (const seed of NIGHTS.seeds) {
     night.engine.step(1);
     tick = world.tick - night.startTick;
     mostInQueue = Math.max(mostInQueue, shop.buying.queue.length);
+    // what the line costs (B1029, 2): its length, the dollars its unpaid orders hold, the plate of each of its things
+    line.mostInLine = Math.max(line.mostInLine, shop.buying.queue.length);
+    const heldNow = shop.buying.queue.reduce((a, o) => a + (o.paid ? 0 : o.paidDollars), 0);
+    if (heldNow > line.heldDollarsMost) { line.heldDollarsMost = heldNow; line.heldDollarsMostTick = tick; }
+    if (shop.buying.queue.length > 0) {
+      line.lineTicks += 1;
+      const bare = shop.buying.queue.filter((o) => plateFromWorld(world.shop, o.itemId).word === "BUY");
+      if (bare.length > 0) { line.noPlateTicks += 1; if (line.noPlateFirst.length < 5) line.noPlateFirst.push(`seed ${seed} tick ${tick}: ${bare.map((o) => `${o.itemId} (${o.phase})`).join(", ")}`); }
+    }
     for (const [at, o] of shop.buying.queue.entries()) {
       let row = orders.get(o.orderId);
+      if (!row && pending && pending.item === o.itemId) pending = null;
       if (!row) { row = { orderId: o.orderId, left: null, uid: o.uid, item: o.itemId, pressedTick: tick, waitTicks: 0, servedTick: null, byFloor: false, stillWaiting: false, dropped: false, lastPhase: o.phase, lastTick: tick, heldTicks: 0, firstTicks: 0, paidWaitTicks: 0, reachTick: null, byGuard: false }; orders.set(o.orderId, row); }
       if (o.phase === "waiting") row.waitTicks += 1;
       // the guard (B907, 2a): the ticks an order is `queued` or `waiting`, the ticks it waits paid for, the tick its reach begins
@@ -202,13 +245,34 @@ for (const seed of NIGHTS.seeds) {
     const q = world.hands.head.q;
     headYawMoved = Math.max(headYawMoved, (2 * Math.acos(Math.min(1, Math.abs(q[0] * yaw0[0] + q[1] * yaw0[1] + q[2] * yaw0[2] + q[3] * yaw0[3]))) * 180) / Math.PI);
   }
+  if (pending !== null && tick >= (pending as { at: number }).at + 2) struck(pending);
   const byGuard = new Set(shop.fullOrders.map((f) => f.orderId));
   for (const row of orders.values()) row.byGuard = byGuard.has(row.orderId);
   const inQueue = new Map(shop.buying.queue.map((o) => [o.orderId, o.phase]));
   for (const row of orders.values()) row.stillWaiting = inQueue.get(row.orderId) === "waiting";
   const log = shop.takeOffLog;
+  for (const row of orders.values()) {
+    const end = row.left?.tick ?? tick;
+    const took = end - row.pressedTick;
+    const how = row.servedTick !== null ? "served" : row.left === null ? "still in the queue on the last tick" : row.byGuard ? "dropped by the guard" : "dropped";
+    if (took > line.longestPressToEndTicks) { line.longestPressToEndTicks = took; line.longestPressToEndOf = `seed ${seed} ${row.item}: in the queue from tick ${row.pressedTick}, ${how} on tick ${end}`; }
+    if (took > 5_400) line.over5400.push(`seed ${seed} ${row.item}: in the queue from tick ${row.pressedTick}, ${how} on tick ${end}, ${took} ticks`);
+  }
+  const doneFor = new Map<string, number>();
+  for (const l of log) if (l.did === "done" && l.orderId !== null) doneFor.set(l.orderId, (doneFor.get(l.orderId) ?? 0) + 1);
+  for (const [orderId, n] of doneFor) {
+    line.ordersByThingsTakenOff[String(n)] = (line.ordersByThingsTakenOff[String(n)] ?? 0) + 1;
+    const row = orders.get(orderId);
+    if (n > line.mostTakenOffForOneOrder) { line.mostTakenOffForOneOrder = n; line.mostTakenOffFor = `seed ${seed} ${row?.item ?? orderId}, in the queue from tick ${row?.pressedTick ?? "?"}`; }
+  }
+  for (const l of log) {
+    if (l.did !== "done") continue;
+    const row = l.orderId === null ? undefined : orders.get(l.orderId);
+    if (row && row.servedTick !== null) continue;
+    line.takenOffForUnserved.push(`seed ${seed} ${l.thing} taken off by tick ${l.tick} for ${row ? `${row.item} (in the queue from tick ${row.pressedTick})` : `order ${l.orderId}`}: ${!row ? "no such order seen" : row.left === null ? `still in the queue ("${row.lastPhase}") on the night's last tick ${tick}` : row.byGuard ? `dropped by the guard on tick ${row.left.tick}` : `gone from "${row.left.from}" on tick ${row.left.tick}${row.left.nightOver ? ", the night over" : ""}`}`);
+  }
   const takeOff = { named: log.filter((l) => l.did === "named").length, done: log.filter((l) => l.did === "done").length, takenByPlayer: log.filter((l) => l.did === "taken_by_player").length, gaveUp: log.filter((l) => l.did === "gave_up").length, orderLeft: log.filter((l) => l.did === "order_left").length, each: log.map((l) => `seed ${seed} ${l.did} ${l.thing} on tick ${l.tick - night.startTick} for ${l.orderId}`) };
-  nights.push({ leftInPicture, leftInCapView, cameWithNoServe, takeOff, seed, ticks: tick, over: world.game.over, presses, orders: [...orders.values()], mostStanding, mostByFloor, headYawMoved: +headYawMoved.toFixed(1), refusedSpends, named, namedThings, nearestNamedDegrees: nearestNamed === null ? null : +(nearestNamed as number).toFixed(1) });
+  nights.push({ line, leftInPicture, leftInCapView, cameWithNoServe, takeOff, seed, ticks: tick, over: world.game.over, presses, orders: [...orders.values()], mostStanding, mostByFloor, headYawMoved: +headYawMoved.toFixed(1), refusedSpends, named, namedThings, nearestNamedDegrees: nearestNamed === null ? null : +(nearestNamed as number).toFixed(1) });
 }
 
 const pct = (sorted: number[], p: number): number => (sorted.length === 0 ? 0 : sorted[Math.min(sorted.length - 1, Math.ceil(p * sorted.length) - 1)]);
@@ -229,6 +293,22 @@ const summary = {
   takeOffs: {
     named: nights.reduce((a, n) => a + n.takeOff.named, 0), done: nights.reduce((a, n) => a + n.takeOff.done, 0), takenByPlayer: nights.reduce((a, n) => a + n.takeOff.takenByPlayer, 0),
     gaveUp: nights.reduce((a, n) => a + n.takeOff.gaveUp, 0), orderLeft: nights.reduce((a, n) => a + n.takeOff.orderLeft, 0), aNight: nights.map((n) => n.takeOff.named),
+  },
+  line: {
+    mostInLineANight: nights.map((n) => n.line.mostInLine),
+    longestPressToEndTicksANight: nights.map((n) => n.line.longestPressToEndTicks),
+    longestPressToEnd: nights.reduce((a, n) => (n.line.longestPressToEndTicks > a.ticks ? { ticks: n.line.longestPressToEndTicks, of: n.line.longestPressToEndOf } : a), { ticks: 0, of: "none" }),
+    over5400: nights.flatMap((n) => n.line.over5400),
+    struckWithALineANight: nights.map((n) => n.line.struckWithALine),
+    struckWithALineDollarsCoveredANight: nights.map((n) => n.line.struckWithALineDollarsCovered),
+    struckWithNoLineANight: nights.map((n) => n.line.struckWithNoLine),
+    heldDollarsMostANight: nights.map((n) => n.line.heldDollarsMost),
+    lineTicks: nights.reduce((a, n) => a + n.line.lineTicks, 0),
+    noPlateTicks: nights.reduce((a, n) => a + n.line.noPlateTicks, 0),
+    noPlateFirst: nights.flatMap((n) => n.line.noPlateFirst).slice(0, 10),
+    takenOffForUnserved: nights.flatMap((n) => n.line.takenOffForUnserved),
+    mostTakenOffForOneOrder: nights.reduce((a, n) => (n.line.mostTakenOffForOneOrder > a.things ? { things: n.line.mostTakenOffForOneOrder, of: n.line.mostTakenOffFor } : a), { things: 0, of: "none" }),
+    ordersByThingsTakenOff: nights.reduce((a: Record<string, number>, n) => { for (const [k, v] of Object.entries(n.line.ordersByThingsTakenOff)) a[k] = (a[k] ?? 0) + v; return a; }, {}),
   },
   orders: all.length, served: served.length, dropped: all.filter((o) => o.dropped).length, stillWaitingAtTheEnd: still.length,
   droppedLastSeen: nights.flatMap((n) => n.orders.filter((o) => o.dropped).map((o) => `seed ${n.seed} ${o.item} ${o.lastPhase} on tick ${o.lastTick} of ${n.ticks}, waited ${secs(o.waitTicks)} s, the player's dollars ${o.left?.playerDollars} against the price ${o.left?.priceDollars}${o.left?.nightOver ? ", the night over" : ""}`)).join("; "),
@@ -265,6 +345,10 @@ const md = [
   `Things that left with no hand on them (every thing of an order named to go): ${summary.noHand.thingsNamedToGo}. Of them within ${IN_PICTURE_DEGREES} degrees of straight ahead of the head on that tick (the headset's picture to its corners): ${summary.noHand.leftInThePicture.length} (${summary.noHand.leftInThePicture.join("; ") || "none"}); within the cap's ${SHOP_CAP_VIEW_DEGREES} degrees: ${summary.noHand.leftInTheCapsView.length} (${summary.noHand.leftInTheCapsView.join("; ") || "none"}). Bought things that came into the room of an order not served and not being served: ${summary.noHand.cameWithNoServe.length} (${summary.noHand.cameWithNoServe.join("; ") || "none"}).`,
   `The take-off: ${takeOffKind === "standin" ? "a STAND-IN for the table in this tool alone (mayTakeOff yes for every thing; the named thing away 196 ticks after its naming)" : "the engine as built, with no mayTakeOff: nothing can be named"}. Things named ${summary.takeOffs.named} (a night: ${summary.takeOffs.aNight.join(", ")}), taken off ${summary.takeOffs.done}, taken by the player before the touch ${summary.takeOffs.takenByPlayer}, given up ${summary.takeOffs.gaveUp}, ended because the order left ${summary.takeOffs.orderLeft}.`,
   `Orders named to go for room: ${summary.ordersNamedToGo}; the nearest of their things to straight ahead of the head on the tick it was named: ${summary.nearestNamedDegrees ?? "none"} degrees (a thing within ${SHOP_CAP_VIEW_DEGREES} degrees is not named, but for an order paid for and past the guard's limit).`,
+  `The line (B1029, 2), a night in the seeds' order. Most orders in the queue at once: ${summary.line.mostInLineANight.join(", ")}. Longest from a press to that order's end, ticks: ${summary.line.longestPressToEndTicksANight.join(", ")} (the longest: ${summary.line.longestPressToEnd.of}). Orders over 5,400 ticks from press to end: ${summary.line.over5400.join("; ") || "none"}.`,
+  `Presses that made no order while an order stood in the queue: ${summary.line.struckWithALineANight.join(", ")}; of them with the player's dollars at or over the price on that tick: ${summary.line.struckWithALineDollarsCoveredANight.join(", ")}. Presses that made no order with the queue empty: ${summary.line.struckWithNoLineANight.join(", ")}. Most dollars of unpaid orders in the queue on one tick: ${summary.line.heldDollarsMostANight.join(", ")}.`,
+  `The plate: ticks with an order in the queue ${summary.line.lineTicks}; of them ticks on which the thing of an order in the queue shows neither ORDERED nor TABLE'S FULL (plateFromWorld of src/shop/plate.ts, read after the tick): ${summary.line.noPlateTicks}${summary.line.noPlateFirst.length ? ` (the first: ${summary.line.noPlateFirst.join("; ")})` : ""}.`,
+  `Things taken off by hand for an order that was then not served (B1029, 3): ${summary.line.takenOffForUnserved.length}${summary.line.takenOffForUnserved.length ? `: ${summary.line.takenOffForUnserved.join("; ")}` : ""}. Orders by the things taken off for them: ${Object.entries(summary.line.ordersByThingsTakenOff).sort().map(([k, v]) => `${v} with ${k}`).join(", ") || "none"}; the most for one order ${summary.line.mostTakenOffForOneOrder.things} (${summary.line.mostTakenOffForOneOrder.of}).`,
   "",
   "| seed | ticks played | night over | presses | orders | served | dropped | still waiting | by the floor | waited (s, each served order that waited) | most standing | most by the floor | the head turned at most (degrees) | spends refused | orders named to go | their things | the nearest of them to straight ahead (degrees) |",
   "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",

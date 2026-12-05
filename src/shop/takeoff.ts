@@ -8,13 +8,24 @@
 //
 // WHEN A THING IS NAMED: on the first tick on which
 //   the first order in the queue has waited TAKE_OFF.waitTicks for room,
-//   nothing may go by the cap, and the missing room is not the floor's,
+//   nothing may go by the cap, and the room CAN BE MADE by take-offs (below),
 //   no serve and no take-off runs,
 //   the serve's gate is open (no level-1 line spoken, Sal not dealing, the night not over),
-//   and the thing can be away before the guard's limit on that order (since + awayTicks comes before it).
+//   and every thing the order still needs gone can be away before the guard's limit on that order.
 // WHICH THING: the oldest bought thing on the table for which the table's `mayTakeOff(list, thing)` is true (the
-// table's own function says no for a thing with a card or a stack on it). None passes: nothing is named. Nor is
-// it named if, with it gone, the order would wait for the floor's room instead: a thing does not leave for nothing.
+// table's own function says no for a thing with a card or a stack on it). None passes: nothing is named.
+//
+// THE ROOM CAN BE MADE (B930's point i, as restated by the lead's ruling B1029, 3). An order of several things may
+// need several things off the felt, and with only one of them gone the cap may still answer "waits, floor": three
+// darts find no place on the felt beside four things and would come by the floor, which is full. So the cap is
+// not asked with one thing gone but with the things that may be taken off gone, the oldest first, one more each
+// time: the order NEEDS the fewest of them with which the cap no longer waits. A thing is named when there is such
+// a number. Nothing is named when, even with every thing gone for which the table says yes, the cap still waits
+// (for the floor's room, or because too few things may be taken off): a thing does not leave for nothing.
+// Things are named one at a time, the oldest first, the next no sooner than the tick after the one before is
+// done; the cap is asked anew on every tick, so no more are named than the order needs (the order begins on the
+// first tick the cap no longer waits). On the tick a thing is named, the last of the things still needed must be
+// away before the guard's limit: since + (needed - 1) x (restTicks + 1) + awayTicks comes before it.
 //
 // FROM THE NAMING (`since`), in ticks (Sal's numbers, B930):
 //   + touchTicks  Sal's hand is on the thing. Before this tick the player's hands may take the thing: on the tick
@@ -77,8 +88,12 @@ export interface TakeOffAsk<T extends TakeOffThing = TakeOffThing> {
   readonly first: { readonly orderId: string; readonly orderedAtTick: number; /** The ticks the order stood behind an earlier one: off the guard's clock (B993, 3). */ readonly behindTicks?: number; readonly waiting: boolean; readonly waitingSinceTick: number } | null;
   /** The cap's answer for that order on this tick: it waits, and whether the missing room is the floor's. */
   readonly cap: { readonly waits: boolean; readonly floor?: boolean };
-  /** The cap's answer for that order with one thing gone from the list: asked of the thing chosen, before it is named. */
-  readonly capWithout?: (thing: T) => { readonly waits: boolean; readonly floor?: boolean };
+  /**
+   * The cap's answer for that order with these things gone from the list (B1029, 3): asked with the oldest one,
+   * two, three... things that may be taken off, before the first of them is named. When it is not given, one
+   * thing gone is taken to make the room unless the missing room is the floor's.
+   */
+  readonly capWithout?: (gone: readonly T[]) => { readonly waits: boolean; readonly floor?: boolean };
   /** A serve is under way (the price being taken, the reach, the slide). */
   readonly serveRuns: boolean;
   /** The serve's gate: no level-1 line spoken, Sal not dealing, the night not over. */
@@ -102,13 +117,35 @@ const held = (t: TakeOffThing): boolean => (t.heldBy !== null && t.heldBy !== un
 const standsOnTable = (t: TakeOffThing | null | undefined): t is TakeOffThing =>
   Boolean(t && typeof t === "object" && t.where === "table" && !held(t) && t.data && typeof t.data === "object" && typeof t.data.bought === "string" && t.data.bought.length > 0 && t.data.path !== true);
 
+const oldestFirst = <T extends TakeOffThing>(list: readonly T[] | null | undefined): T[] => {
+  if (!Array.isArray(list)) return [];
+  const rows = (list as readonly T[]).filter((t) => standsOnTable(t));
+  rows.sort((a, b) => orderNumber(a.data?.bought) - orderNumber(b.data?.bought) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  return rows;
+};
+
 /** The thing to name: the oldest bought thing on the table the table says yes for, or null. Reads only. */
 export const takeOffChoice = <T extends TakeOffThing>(list: readonly T[] | null | undefined, mayTakeOff: MayTakeOff<T> | null): T | null => {
   if (!Array.isArray(list) || !mayTakeOff) return null;
-  const rows = (list as readonly T[]).filter((t) => standsOnTable(t));
-  rows.sort((a, b) => orderNumber(a.data?.bought) - orderNumber(b.data?.bought) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  for (const t of rows) if (mayTakeOff(list as readonly T[], t) === true) return t;
+  for (const t of oldestFirst(list)) if (mayTakeOff(list as readonly T[], t) === true) return t;
   return null;
+};
+
+/** Every bought thing on the table the table says yes for, the oldest first. Reads only. */
+export const takeOffChoices = <T extends TakeOffThing>(list: readonly T[] | null | undefined, mayTakeOff: MayTakeOff<T> | null): T[] => {
+  if (!Array.isArray(list) || !mayTakeOff) return [];
+  return oldestFirst(list).filter((t) => mayTakeOff(list as readonly T[], t) === true);
+};
+
+/**
+ * How many things the first order needs off the table (B1029, 3): the fewest of `things` (the oldest first) with
+ * which the cap no longer waits, or 0 when even with all of them gone it still waits.
+ */
+export const takeOffsNeeded = <T extends TakeOffThing>(things: readonly T[], cap: TakeOffAsk<T>["cap"], capWithout: TakeOffAsk<T>["capWithout"]): number => {
+  if (things.length === 0 || !cap.waits) return 0;
+  if (!capWithout) return cap.floor === true ? 0 : 1;
+  for (let n = 1; n <= things.length; n++) if (capWithout(things.slice(0, n)).waits !== true) return n;
+  return 0;
 };
 
 /** What a tick's step did, for the tests and the counts. */
@@ -156,15 +193,18 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
   }
   const first = ask.first;
   if (!first || !first.waiting || tick - first.waitingSinceTick < TAKE_OFF.waitTicks) return "none";
-  if (!ask.cap.waits || ask.cap.floor === true) return "none";
+  if (!ask.cap.waits) return "none";
   if (ask.serveRuns || !ask.gateOpen) return "none";
   if (tick < state.notBefore || state.gaveUpFor === first.orderId) return "none";
-  // The thing must be away before the guard's limit on this order, or the order would be dropped with the thing gone.
-  if (tick + TAKE_OFF.awayTicks >= first.orderedAtTick + (first.behindTicks ?? 0) + ask.limitTicks) return "none";
-  const thing = takeOffChoice(ask.list, ask.mayTakeOff);
-  if (!thing) return "none";
-  // With the thing gone the order must not wait for the floor's room instead: a thing does not leave for nothing.
-  if (ask.capWithout && ask.capWithout(thing).floor === true) return "none";
+  // The room must be one take-offs can make (B1029, 3): with the oldest `needed` things gone the cap no longer
+  // waits. If even every thing the table says yes for does not make it, nothing leaves the felt.
+  const things = takeOffChoices(ask.list, ask.mayTakeOff);
+  const needed = takeOffsNeeded(things, ask.cap, ask.capWithout);
+  if (needed === 0) return "none";
+  // The last of them must be away before the guard's limit on this order, or the order would be dropped with
+  // things gone: each one before the last takes restTicks and the next is named on the tick after.
+  if (tick + (needed - 1) * (TAKE_OFF.restTicks + 1) + TAKE_OFF.awayTicks >= first.orderedAtTick + (first.behindTicks ?? 0) + ask.limitTicks) return "none";
+  const thing = things[0];
   state.field = { thing: thing.id, since: tick };
   state.forOrder = first.orderId;
   return "named";
