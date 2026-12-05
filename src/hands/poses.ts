@@ -3,7 +3,7 @@
 // the men, the knock, the watch. All of it is a stand-in for the authored poses of the real rig.
 import type { ShowcaseConfig } from "../core/config";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
-import { gripFor, type Grip } from "./grips";
+import { CARD_LOOSE, gripFor, type Grip } from "./grips";
 import { add, cross, dot, len, norm, qAxis, qConj, qMul, rot, scale, sub } from "./math";
 import type { ThingShape } from "./port";
 import { HAND, handPoints, qFacing } from "./skeleton";
@@ -151,8 +151,6 @@ export const PULL = {
   awayDeg: 30,
   /** The palm: turned this far about the fingers from square to the card's face (the little finger's side toward the player), degrees. */
   rollDeg: 45,
-  /** The last three fingers as the hand comes in: loose, not yet closed (a hand that comes in closed takes nothing). */
-  looseCurl: 0.3,
   /** The card is drawn out this far up its own length and this far back to the hand's own side, metres. */
   outM: 0.08,
   asideM: 0.035,
@@ -184,8 +182,9 @@ export const pullPose = (side: HandSide, card: ThingShape): { pose: HandPose; cl
   const indexTip = handPoints(side, { p: [0, 0, 0], q: [0, 0, 0, 1] }, grip.pinch, grip.curl).tips[1];
   const corners = [1, -1].map((k) => add(card.p, add(scale(top, long), scale(wide, k * half)))[1]);
   return {
-    pose: { p: sub(add(at, scale(face, HAND.tipRadius + card.halfHeight)), rot(q, indexTip)), q, pinch: 0, curl: [CURLS.open[0], grip.curl[1], PULL.looseCurl, PULL.looseCurl, PULL.looseCurl] },
-    // the reader of tracked hands knows a pinch by the thumb's and the index's tips coming together
+    pose: { p: sub(add(at, scale(face, HAND.tipRadius + card.halfHeight)), rot(q, indexTip)), q, pinch: 0, curl: [CURLS.open[0], grip.curl[1], CARD_LOOSE[side].coming, CARD_LOOSE[side].coming, CARD_LOOSE[side].coming] },
+    // the reader of tracked hands knows a pinch by the thumb's and the index's tips coming together; the last three
+    // fingers go to the card's own grip and no further, clear of the fan's other cards (grips.ts, CARD_LOOSE)
     closed: { pinch: 1, curl: [CURLS.pinchRest[0], CURLS.pinchRest[1], grip.curl[2], grip.curl[3], grip.curl[4]] },
     away: add(scale(top, PULL.outM), scale(inPlane, -PULL.asideM)),
     at,

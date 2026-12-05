@@ -13,12 +13,15 @@
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { HandSide, Vec3 } from "../src/core/world";
+import { createRandom } from "../src/core/random";
+import type { FiveFingers, HandSide, Quat, Vec3 } from "../src/core/world";
+import { handsBench } from "../src/hands/bench";
 import { gripFor } from "../src/hands/grips";
-import { add, dot, qMul, rot, sub } from "../src/hands/math";
+import { add, dot, qConj, qMul, rot, sub } from "../src/hands/math";
 import { HAND, handPoints } from "../src/hands/skeleton";
 import * as poses from "../src/hands/poses";
 import type { ThingShape } from "../src/hands/port";
+import { scriptedHands } from "../src/hands/sources/scripted";
 import { kindOf } from "../src/scenes/table";
 
 const SEEDS = [1987, 2, 5, 9];
@@ -29,24 +32,44 @@ const [CARD_W, , CARD_L] = kindOf("card").size;
 const other = (s: HandSide): HandSide => (s === "left" ? "right" : "left");
 
 /** The highest point of a card's top edge (its own -z end), metres. */
-const topEdgeY = (p: Vec3, q: [number, number, number, number]): number =>
+const topEdgeY = (p: Vec3, q: Quat): number =>
   Math.max(...[1, -1].map((k) => add(p, add(rot(q, [0, 0, -CARD_L / 2]), rot(q, [(k * CARD_W) / 2, 0, 0])))[1]));
 
 interface Pinch { seed: number; side: HandSide; card: string; from: number; to: number; wristTopY: number; overTopM: number; ownSideM: number }
 
 /** Every pinch of a night: the free hand takes a card while the other hand holds the fan. */
-const pinchesOf = (seed: number): Pinch[] => {
+interface Row {
+  wrist: Record<HandSide, Vec3>;
+  holds: Record<HandSide, string | null>;
+  cards: Map<string, { p: Vec3; q: Quat }>;
+  /** The hands as the engine has them, fingers and all, and the cards that are in a hand. */
+  hands: Record<HandSide, { p: Vec3; q: Quat; pinch: number; curl: FiveFingers }>;
+  inHand: { id: string; p: Vec3; q: Quat; heldBy: HandSide | null }[];
+}
+const nights = new Map<number, Row[]>();
+/** Every tick of one night, stepped once and kept for every test of this file. */
+const rowsOf = (seed: number): Row[] => {
+  const kept = nights.get(seed);
+  if (kept) return kept;
   const night = startNight({ preset: "hand.whole", seed });
   const w = night.engine.world;
-  const rows: { wrist: Record<HandSide, Vec3>; holds: Record<HandSide, string | null>; cards: Map<string, { p: Vec3; q: [number, number, number, number] }> }[] = [];
+  const rows: Row[] = [];
+  const hand = (s: HandSide) => ({ p: [...w.hands[s].wrist.p] as Vec3, q: [...w.hands[s].wrist.q] as Quat, pinch: w.hands[s].pinch, curl: [...w.hands[s].curl] as FiveFingers });
   for (let t = 0; t < TICKS; t++) {
     night.engine.step(1);
     rows.push({
       wrist: { left: [...w.hands.left.wrist.p] as Vec3, right: [...w.hands.right.wrist.p] as Vec3 },
       holds: { left: w.hands.left.holds, right: w.hands.right.holds },
-      cards: new Map(w.things.list.filter((k) => k.kind === "card").map((k) => [k.id, { p: [...k.p] as Vec3, q: [...k.q] as [number, number, number, number] }])),
+      cards: new Map(w.things.list.filter((k) => k.kind === "card").map((k) => [k.id, { p: [...k.p] as Vec3, q: [...k.q] as Quat }])),
+      hands: { left: hand("left"), right: hand("right") },
+      inHand: w.things.list.filter((k) => k.kind === "card" && k.where === "hand").map((k) => ({ id: k.id, p: [...k.p] as Vec3, q: [...k.q] as Quat, heldBy: k.heldBy })),
     });
   }
+  nights.set(seed, rows);
+  return rows;
+};
+const pinchesOf = (seed: number): Pinch[] => {
+  const rows = rowsOf(seed);
   const out: Pinch[] = [];
   for (let t = 1; t < rows.length; t++) {
     for (const side of ["left", "right"] as HandSide[]) {
@@ -158,5 +181,106 @@ describe("the pinch's pose (pullPose)", () => {
       const pts = handPoints(k.puller, { p: r.pose.p, q: r.pose.q }, r.pose.pinch, r.pose.curl);
       for (const p of Object.values(pts).flat(2) as number[]) expect(Number.isFinite(p)).toBe(true);
     }
+  });
+});
+
+// ---- the three loose fingers and the other cards of the fan (ruling B696, 5) ----
+//
+// The pinch is the thumb's and the forefinger's; the middle, ring and little fingers take no part in it. Before
+// this they closed to the single card's grip (0.9) as the card left the fan, and the ring fingertip's ball stood up
+// to 5.8 mm inside a neighbouring card. The rule: the ball of each of those three fingertips stays 0 mm or more from
+// every card of the fan, for each card of a fan of five and for a fan in either hand, as the hand comes in, as it
+// closes, as the engine blends the fingers into the card's grip, and as the card is drawn out; and at every tick of
+// the made-up player's night from the reach in until the hand lets the card go. It is held by the curl of those
+// fingers, not by where the cards are.
+const LOOSE = [2, 3, 4];
+const FINGER = ["thumb", "index", "middle", "ring", "little"];
+/** From a point to a card's own rectangle, metres (0 inside it). */
+const toCard = (k: { p: Vec3; q: Quat; halfHeight?: number }, p: Vec3): number => {
+  const l = rot(qConj(k.q), sub(p, k.p));
+  return Math.hypot(Math.max(0, Math.abs(l[0]) - CARD_W / 2), Math.max(0, Math.abs(l[1]) - (k.halfHeight ?? 0)), Math.max(0, Math.abs(l[2]) - CARD_L / 2));
+};
+const mix = (a: FiveFingers, b: FiveFingers, k: number): FiveFingers => a.map((x, i) => x + (b[i] - x) * k) as FiveFingers;
+
+describe("the three loose fingers at the pinch stay out of the fan's other cards (ruling B696, 5)", () => {
+  const STEPS = [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1];
+  /** The held fan as the table makes it: taken from the felt by `holder` and held up to look at. */
+  const fanIn = (holder: HandSide): ThingShape[] => {
+    const bench = handsBench({ seed: 5 });
+    bench.table.dealRow(bench.world);
+    bench.engine.setSource(scriptedHands(config, bench.table.port, createRandom(5), [{ do: "take", hand: holder, thing: "fan.You" }, { do: "look", hand: holder }], {}));
+    let w = bench.world;
+    for (let t = 0; t < 400; t++) w = bench.tick();
+    expect(w.hands[holder].holds, `the fan is in the ${holder} hand`).toBe("fan.You");
+    return bench.table.port.playerCards(w).map((c) => bench.table.port.shape(w, c.id)!) as ThingShape[];
+  };
+  it("for each card of a fan of five and a fan in either hand: coming in, closing, blending into the card's grip and drawing out, each loose fingertip's ball is 0 mm or more from every card", () => {
+    const faults: string[] = [];
+    const lines: string[] = [];
+    for (const holder of ["right", "left"] as HandSide[]) {
+      const puller = other(holder);
+      const cards = fanIn(holder);
+      expect(cards.length).toBe(5);
+      let worst = Infinity, what = "";
+      cards.forEach((card, ci) => {
+        const r = poses.pullPose(puller, card);
+        const grip = gripFor(puller, card);
+        const gripCurl: FiveFingers = [r.closed.curl[0], r.closed.curl[1], grip.curl[2], grip.curl[3], grip.curl[4]];
+        // [the name of the stretch, the pinch, the curls, how far out along `away`, whether the pulled card is still in the fan]
+        const stretches: [string, number, FiveFingers, number, boolean][] = [
+          ...STEPS.map((s): [string, number, FiveFingers, number, boolean] => ["coming in", r.pose.pinch, r.pose.curl, 1 - s, true]),
+          ...STEPS.map((u): [string, number, FiveFingers, number, boolean] => ["closing", u, mix(r.pose.curl, r.closed.curl, u), 0, true]),
+          ...STEPS.flatMap((s) => STEPS.map((k): [string, number, FiveFingers, number, boolean] => ["drawing out", r.closed.pinch, mix(r.closed.curl, gripCurl, k), s, s === 0])),
+        ];
+        for (const [name, pinch, curl, s, ownToo] of stretches) {
+          const pts = handPoints(puller, { p: add(r.pose.p, [r.away[0] * s, r.away[1] * s, r.away[2] * s]), q: r.pose.q }, pinch, curl);
+          cards.forEach((k, kj) => {
+            if (kj === ci && !ownToo) return;
+            for (const f of LOOSE) {
+              const d = toCard(k, pts.tips[f]) - HAND.tipRadius;
+              const at = `fan in the ${holder} hand, the ${puller} pulls card ${ci}, ${name} (${(s * 100).toFixed(0)} in 100 out): the ${FINGER[f]} fingertip ${(d * 1000).toFixed(1)} mm from ${kj === ci ? "its own card" : `card ${kj}`}`;
+              if (d < worst) { worst = d; what = at; }
+              if (d < 0 && faults.length < 12) faults.push(at);
+            }
+          });
+        }
+      });
+      lines.push(`[pull] the three loose fingertips' nearest to a card: ${what}`);
+    }
+    for (const l of lines) console.log(l);
+    expect(faults, "a loose fingertip inside a card").toEqual([]);
+  });
+  it("in the night: from the reach in until the hand lets the card go, each loose fingertip's ball is 0 mm or more from every card left in the fan", { timeout: 120_000 }, () => {
+    const faults: string[] = [];
+    let worst = Infinity, what = "", n = 0;
+    for (const seed of SEEDS) {
+      const rows = rowsOf(seed);
+      for (let t = 1; t < rows.length; t++) {
+        for (const side of ["left", "right"] as HandSide[]) {
+          const id = rows[t].holds[side];
+          if (!id || !id.startsWith("card.") || rows[t - 1].holds[side] === id || !(rows[t].holds[other(side)] ?? "").startsWith("fan.")) continue;
+          n++;
+          let to = t;
+          while (to + 1 < rows.length && rows[to + 1].holds[side] === id) to++;
+          let near = Infinity, nearAt = "";
+          for (let k = Math.max(0, t - 90); k <= to; k++) {
+            const h = rows[k].hands[side];
+            const pts = handPoints(side, { p: h.p, q: h.q }, h.pinch, h.curl);
+            for (const c of rows[k].inHand) {
+              if (c.heldBy !== other(side)) continue;
+              for (const f of LOOSE) {
+                const d = toCard(c, pts.tips[f]) - HAND.tipRadius;
+                if (d < near) { near = d; nearAt = `seed ${seed}, the ${side} hand pulls ${id} at tick ${t}: the ${FINGER[f]} fingertip ${(d * 1000).toFixed(1)} mm from ${c.id} at tick ${k} (curls ${h.curl.map((x) => x.toFixed(2)).join(" ")})`; }
+              }
+            }
+          }
+          if (near < worst) { worst = near; what = nearAt; }
+          if (near < 0) faults.push(nearAt);
+        }
+      }
+    }
+    console.log(`[pull] in the night, ${n} pinches on seeds ${SEEDS.join(", ")}: the three loose fingertips' nearest to a card left in the fan: ${what}`);
+    expect(n).toBeGreaterThan(0);
+    expect(faults, "a loose fingertip inside a card of the fan").toEqual([]);
   });
 });
