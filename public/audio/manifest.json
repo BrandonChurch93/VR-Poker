@@ -11786,6 +11786,49 @@
     ]
    }
   },
+  "B7.17": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B7.17",
+     "seconds": 1.66,
+     "loop": null,
+     "lufs": -20.2,
+     "peakDb": -1.2,
+     "index": 0,
+     "id": "B7.17",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/B7.17.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.54
+    },
+    "firstWordAfterSound": 0.051,
+    "words": [
+     {
+      "w": "Raise.",
+      "start": 0.081,
+      "end": 0.364
+     },
+     {
+      "w": "No",
+      "start": 0.951,
+      "end": 1.053
+     },
+     {
+      "w": "reason.",
+      "start": 1.154,
+      "end": 1.437
+     }
+    ]
+   }
+  },
   "B8.01": {
    "kind": "line",
    "pieces": [
@@ -25070,6 +25113,15 @@
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Brave.\"; small.en heard \"BOOF!\"; medium.en heard \"Ralph.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+   ]
+  },
+  {
+   "row": "B7.17",
+   "id": "B7.17",
+   "piece": "B7.17",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Raise. No reason.\"; small.en heard \"Race. No reason.\"; medium.en heard \"Race. No reason.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake"
    ]
   },
   {
@@ -63493,6 +63545,115 @@
       "timing": "public/audio/mp3/voice/B7.01.json"
      }
     }
+   },
+   {
+    "id": "B7.17",
+    "piece": "B7.17",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/B7.17.wav",
+    "gainDb": -0.3,
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.8,
+      "mp3": -1.6
+     },
+     "turnedDownDb": 0.3,
+     "after": {
+      "opus": -1.2,
+      "mp3": -1.6
+     },
+     "steps": 1,
+     "held": true
+    },
+    "seconds": 1.66,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.54
+     },
+     "firstWordAfterSound": 0.051,
+     "movedBy": {
+      "start": {
+       "w": "Raise.",
+       "by": 0.061,
+       "timing": 0.02,
+       "tool": 0.081
+      },
+      "end": {
+       "w": "Raise.",
+       "by": 0.136,
+       "timing": 0.5,
+       "tool": 0.364
+      }
+     },
+     "words": [
+      {
+       "w": "Raise.",
+       "start": 0.081,
+       "end": 0.364
+      },
+      {
+       "w": "No",
+       "start": 0.951,
+       "end": 1.053
+      },
+      {
+       "w": "reason.",
+       "start": 1.154,
+       "end": 1.437
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B7.17.ogg",
+      "bytes": 14620,
+      "sha256": "d9c0967b27a8ed84",
+      "seconds": 1.66,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 79680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.660 s on disk against 1.660 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.2,
+      "timing": "public/audio/opus/voice/B7.17.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B7.17.mp3",
+      "bytes": 13844,
+      "sha256": "54f20589107d533f",
+      "seconds": 1.66,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 79680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.660 s on disk against 1.660 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.4,
+      "timing": "public/audio/mp3/voice/B7.17.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Raise. No reason.\"; small.en heard \"Race. No reason.\"; medium.en heard \"Race. No reason.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake"
+    ]
    },
    {
     "id": "B8.01",

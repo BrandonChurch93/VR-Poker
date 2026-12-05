@@ -50748,6 +50748,110 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 10:18 AM MT",
    "file": "out/work/sound/note-cuts/peanut.note.laugh4/C6.21.wav"
+  },
+  "33677dc828e31b5239fd218224746b76170a5ea6c9980439b9dbacac4ac80f9e:small.en": {
+   "text": "Race, no reason.",
+   "words": [
+    {
+     "w": "Race,",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.882
+    },
+    {
+     "w": "no",
+     "start": 1.02,
+     "end": 1.26,
+     "p": 0.986
+    },
+    {
+     "w": "reason.",
+     "start": 1.26,
+     "end": 1.54,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:50 AM MT",
+   "file": "audio/voice/source/B7.17.take1.remake.wav"
+  },
+  "33677dc828e31b5239fd218224746b76170a5ea6c9980439b9dbacac4ac80f9e:medium.en": {
+   "text": "Race. No reason.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.941
+    },
+    {
+     "w": "No",
+     "start": 1.16,
+     "end": 1.3,
+     "p": 0.988
+    },
+    {
+     "w": "reason.",
+     "start": 1.3,
+     "end": 1.56,
+     "p": 0.987
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 10:50 AM MT",
+   "file": "audio/voice/source/B7.17.take1.remake.wav"
+  },
+  "91e4a231977b272e006e39f0c7350f25bec563a66c1e9a4a75548afee2221136:small.en": {
+   "text": "Race. No reason.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.834
+    },
+    {
+     "w": "No",
+     "start": 0.92,
+     "end": 1.1,
+     "p": 0.976
+    },
+    {
+     "w": "reason.",
+     "start": 1.1,
+     "end": 1.34,
+     "p": 0.967
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:50 AM MT",
+   "file": "out/work/sound/rest-cuts/B7.17.take1.remake/B7.17.wav"
+  },
+  "91e4a231977b272e006e39f0c7350f25bec563a66c1e9a4a75548afee2221136:medium.en": {
+   "text": "Race. No reason.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.919
+    },
+    {
+     "w": "No",
+     "start": 1,
+     "end": 1.14,
+     "p": 0.986
+    },
+    {
+     "w": "reason.",
+     "start": 1.14,
+     "end": 1.4,
+     "p": 0.99
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 10:50 AM MT",
+   "file": "out/work/sound/rest-cuts/B7.17.take1.remake/B7.17.wav"
   }
  },
  "rows": {
@@ -70467,6 +70571,75 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 9:47 AM MT"
+  },
+  "B7.17": {
+   "id": "B7.17",
+   "piece": "rest9",
+   "take": "B7.17.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Raise. No reason.",
+   "cut": {
+    "file": "audio/voice/source/B7.17.take1.wav",
+    "start": 0.14,
+    "end": 1.8
+   },
+   "sha256": "0c2841f8558b8492",
+   "first": {
+    "model": "small.en",
+    "heard": "Race. No reason.",
+    "pass": false,
+    "want": [
+     "raise",
+     "no",
+     "reason"
+    ],
+    "got": [
+     "race",
+     "no",
+     "reason"
+    ],
+    "missing": [
+     "raise"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "race"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Race. No reason.",
+    "pass": false,
+    "want": [
+     "raise",
+     "no",
+     "reason"
+    ],
+    "got": [
+     "race",
+     "no",
+     "reason"
+    ],
+    "missing": [
+     "raise"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "race"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+   "pass": false,
+   "fault": false,
+   "remake": true,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 10:50 AM MT"
   }
  }
 }
