@@ -1,0 +1,33 @@
+{
+  "made": "Dec 5, 2026, 9:41 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "f6bdc5aea203e002508cc32ca489295e52044078",
+  "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the cap on bought things, from the seat",
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "preset": "shop.lighter",
+  "takeSha256": "c1383383f7ab08b0f796d488dbeda5bc37efa27a467bb6935b4843fa5e03ff63",
+  "script": "454 rows: buys glass, whiskey_bottle, peanuts, hairspray, beer, ball, quarters every 330 ticks from 300, camera at 2610, the head -35 degrees down, turned -170 degrees and level from tick 3029 to 3451",
+  "file": "r_2.jpg",
+  "frame": 1522,
+  "tick": 3044,
+  "headYawDegrees": -128,
+  "thingFromStraightAheadDegrees": 104.6,
+  "view": "the player's eyes",
+  "camera": null
+}
