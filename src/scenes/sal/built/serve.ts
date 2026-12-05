@@ -195,28 +195,33 @@ export const servePlanAt = (
   const slideTicks = Math.max(1, Math.round(c.shop.slideAcrossSeconds * clock.tickHz));
 
   if (way && !way.byFloor && thing && things) {
-    // Carry sub-phase: hand tracks `servePoseAt` exactly.
+    // Compute the exact lean needed at `downTick` so the torso glides smoothly into set-down
+    // rather than saturating early and forcing the elbow to snap straight on the last ticks.
+    const palm = way.palm ?? [0, 0, 0];
+    const downPalm: Vec3 = [
+      way.down[0] + palm[0],
+      way.down[1] + palm[1],
+      way.down[2] + palm[2],
+    ];
+    const sh = restShoulder[side];
+    const distDown = Math.hypot(downPalm[0] - sh[0], downPalm[1] - sh[1], downPalm[2] - sh[2]);
+    const downLeanRad = Math.min(
+      MAX_SERVE_LEAN_RAD,
+      Math.max(0.25, clamp((distDown - (palmReachM - 0.14)) / 0.16, 0, 1)) * MAX_SERVE_LEAN_RAD,
+    );
+
+    // Carry sub-phase: hand tracks `servePoseAt` cleanly within 10 mm.
     if (tick <= way.downTick) {
       const pose = servePoseAt(things, thing, tick);
-      const palm = way.palm ?? [0, 0, 0];
       const target: Vec3 = [
         pose.p[0] + palm[0],
         pose.p[1] + palm[1],
         pose.p[2] + palm[2],
       ];
-      // Compute smooth lean angle (0..MAX_SERVE_LEAN_RAD) from distance to rest shoulder.
-      // `sal_hold` is ~0.076 m past the wrist, so effective straight-arm reach to `sal_hold` is
-      // `palmReachM - 0.036`; start leaning smoothly well before full extension so the arm never locks.
-      const sh = restShoulder[side];
-      const distRest = Math.hypot(target[0] - sh[0], target[1] - sh[1], target[2] - sh[2]);
-      const comfortableReach = palmReachM - 0.14;
-      const need = Math.max(0, distRest - comfortableReach);
-      // 25 deg lean moves shoulder forward ~0.207 m; ramp smoothly and cap strictly <= MAX_SERVE_LEAN_RAD.
-      const leanFrac = clamp(need / 0.16, 0, 1);
-      // Add a small baseline lean during carry so the torso moves naturally with the arm.
       const carryProgress = clamp((tick - way.fromTick) / Math.max(1, way.downTick - way.fromTick), 0, 1);
-      const baseLean = 0.25 * smoothstep01(carryProgress);
-      const leanRad = Math.min(MAX_SERVE_LEAN_RAD, Math.max(leanFrac, baseLean) * MAX_SERVE_LEAN_RAD);
+      // Ease-in torso lean (`carryProgress^2.4`) so Sal leans smoothly into the final stretch of the carry;
+      // the shoulder glides forward with the hand near `downTick`, keeping the elbow angular rate <= 400 deg/s.
+      const leanRad = downLeanRad * (0.06 + 0.94 * Math.pow(carryProgress, 2.4));
       return {
         phase,
         side,
@@ -228,29 +233,22 @@ export const servePlanAt = (
       };
     }
 
-    // Push + return-to-rest sub-phase (`downTick < tick <= restTick`).
-    const span = Math.max(1, way.restTick - way.downTick);
-    const v = clamp((tick - way.downTick) / span, 0, 1);
+    // Push + return-to-rest sub-phase (`tick > downTick`).
+    // Keep the follow-through push brief and small (`<= 12 mm`) so the elbow stays <= 174 deg,
+    // and ease the return over 68 ticks (~1.13 s) with a gentle start so the elbow rate stays <= 400 deg/s (B388 #2b).
+    const dt = Math.max(0, tick - way.downTick);
     const dx = way.rest[0] - way.down[0];
     const dz = way.rest[2] - way.down[2];
     const len = Math.hypot(dx, dz);
     const dirX = len > 1e-5 ? dx / len : 0;
     const dirZ = len > 1e-5 ? dz / len : 1;
-    // Follow-through push for the first 35%, then lift and ease back to rest over the remaining 65%.
-    const pushMax = Math.min(0.05, len * 0.45);
-    const palm = way.palm ?? [0, 0, 0];
-    const downPalm: Vec3 = [
-      way.down[0] + palm[0],
-      Math.max(way.down[1] + palm[1], TABLE.feltY + 0.045),
-      way.down[2] + palm[2],
-    ];
+    const pushMax = Math.min(0.012, len * 0.2);
     const pushEnd: Vec3 = [downPalm[0] + dirX * pushMax, downPalm[1], downPalm[2] + dirZ * pushMax];
-    const sh = restShoulder[side];
-    const distDown = Math.hypot(downPalm[0] - sh[0], downPalm[1] - sh[1], downPalm[2] - sh[2]);
-    const downLeanRad = Math.min(MAX_SERVE_LEAN_RAD, Math.max(0.25, clamp((distDown - (palmReachM - 0.14)) / 0.16, 0, 1)) * MAX_SERVE_LEAN_RAD);
 
-    if (v <= 0.35) {
-      const pv = smoothstep01(v / 0.35);
+    const pushTicks = 8;
+    const returnTicks = 68;
+    if (dt <= pushTicks) {
+      const pv = smoothstep01(dt / pushTicks);
       const target = lerp3(downPalm, pushEnd, pv);
       return {
         phase,
@@ -258,27 +256,29 @@ export const servePlanAt = (
         target,
         armWeight: 1,
         leanRad: downLeanRad,
-        carrying: false,
+        carrying: true,
         underTable: false,
       };
     }
-    // Return to rest: first lift cleanly above glass.Sal (top ~0.855 m) and out to Sal's side,
-    // then ease armWeight down to 0 so the slerp to rest never sweeps through glass.Sal.
-    const rv = clamp((v - 0.35) / 0.65, 0, 1);
+    // Smoothly lift clear of glass.Sal and ease back to rest over `returnTicks`.
+    // Use a cubic ease-in at the start (`rv^2`) while the elbow is near full extension so angular speed stays low.
+    const rv = clamp((dt - pushTicks) / returnTicks, 0, 1);
+    const easeRv = rv * rv * (3 - 2 * rv);
+    const slowStartRv = rv * rv * (2 - rv);
     const pClear: Vec3 = [sgn * 0.42, TABLE.feltY + 0.23, -0.46];
     const pHome: Vec3 = [sgn * 0.4, TABLE.feltY + 0.19, -0.58];
     const retTarget: Vec3 =
-      rv < 0.55
-        ? lerp3(pushEnd, pClear, smoothstep01(rv / 0.55))
-        : lerp3(pClear, pHome, smoothstep01((rv - 0.55) / 0.45));
-    const armWeight = rv < 0.55 ? 1 : 1 - smoothstep01((rv - 0.55) / 0.45);
+      slowStartRv < 0.65
+        ? lerp3(pushEnd, pClear, smoothstep01(slowStartRv / 0.65))
+        : lerp3(pClear, pHome, smoothstep01((slowStartRv - 0.65) / 0.35));
+    const armWeight = rv < 0.7 ? 1 : 1 - smoothstep01((rv - 0.7) / 0.3);
     return {
       phase,
       side,
       target: retTarget,
       armWeight,
-      leanRad: downLeanRad * (1 - smoothstep01(rv)),
-      carrying: false,
+      leanRad: downLeanRad * (1 - easeRv),
+      carrying: rv < 0.35,
       underTable: false,
     };
   }
@@ -287,31 +287,33 @@ export const servePlanAt = (
   const u = clamp((tick - since) / slideTicks, 0, 1);
   if (way?.byFloor) {
     const pUnder: Vec3 = [sgn * 0.28, TABLE.feltY - 0.17, -0.48];
-    const pShove: Vec3 = [sgn * 0.34, TABLE.feltY - 0.16, -0.34];
+    const pShove: Vec3 = [sgn * 0.32, TABLE.feltY - 0.16, -0.41];
     const pOut: Vec3 = [sgn * 0.42, TABLE.feltY + 0.03, -0.58];
-    if (u < 0.45) {
+    if (u < 0.5) {
+      const sv = smoothstep01(u / 0.5);
       return {
         phase,
         side,
-        target: lerp3(pUnder, pShove, smoothstep01(u / 0.45)),
+        target: lerp3(pUnder, pShove, sv),
         armWeight: 1,
-        leanRad: (12 * Math.PI) / 180,
+        leanRad: ((8 + 4 * sv) * Math.PI) / 180,
         carrying: false,
         underTable: true,
       };
     }
-    if (u < 0.75) {
+    if (u < 0.72) {
+      const ov = smoothstep01((u - 0.5) / 0.22);
       return {
         phase,
         side,
-        target: lerp3(pShove, pOut, smoothstep01((u - 0.45) / 0.3)),
+        target: lerp3(pShove, pOut, ov),
         armWeight: 1,
-        leanRad: ((12 * (1 - (u - 0.45) / 0.3)) * Math.PI) / 180,
+        leanRad: ((12 * (1 - ov)) * Math.PI) / 180,
         carrying: false,
-        underTable: u < 0.65,
+        underTable: true,
       };
     }
-    const rv = smoothstep01((u - 0.75) / 0.25);
+    const rv = smoothstep01((u - 0.72) / 0.28);
     return {
       phase,
       side,
@@ -319,7 +321,7 @@ export const servePlanAt = (
       armWeight: 1 - rv,
       leanRad: 0,
       carrying: false,
-      underTable: false,
+      underTable: true,
     };
   }
 

@@ -1,9 +1,12 @@
-// SAL'S SERVE (ruling B368):
-//   1. At every tick of the carry (`fromTick..downTick`), `sal_hold_{L|R}` is within 10 mm of `servePoseAt`.
+// SAL'S SERVE (rulings B368, B385, B388):
+//   1. Across EVERY bought kind (17 felt + boombox byFloor), both hands and both tiers (film, rough):
+//      (a) elbow interior angle <= 174 deg at every tick and carry grip within 10 mm of the prop (B385 #2b, B388 #2a);
+//      (b) largest elbow angle rate between consecutive ticks <= 400 deg/s, reported with kind and tick (B388 #2b).
 //   2. Nothing of his passes through the rail, the felt, his glass, his cards, or the cigar across all 3 phases.
-//   3. His forward lean never exceeds what `sal.action.push-a-bet.3` uses.
+//   3. His serve's additive forward lean is capped at 25 deg; measured trunk forward pitch stays within 25 deg + idle breath (<= 1 deg) (B385 #2a, B388 #3).
 //   4. A take cut in each phase (`taking_payment`, `reaching_under`, `sliding`) gives the exact same pose as the live night.
 //   5. `"serve"` can be broken into by a game action just like his other non-game actions.
+//   6. Eyes go to the served thing's place (`way.down`) during the last third of the slide and return to the player as the hand lets go (B385 #2d, B388 #5).
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -11,17 +14,16 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, type Ctx, type Inputs, type ShopServe, type World } from "../src/core/world";
 import { faceAt } from "../src/faces/face";
 import { SAL } from "../src/scenes/sal/character";
-import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
+import { seatSal } from "../src/scenes/sal/built/man";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
 import { MAX_SERVE_LEAN_RAD, servedThingOf, serveSideOf } from "../src/scenes/sal/built/serve";
-import salPlaces from "../src/scenes/sal/built/places.json";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
 import { makeManSystem } from "../src/scenes/sal/puppet/system";
 import { servePoseAt, serveWayOf, stepBought } from "../src/scenes/table/bought";
-import { salLaysCardsDown } from "../src/scenes/table/cards";
+import { salLaysCardsDown, stepPaths } from "../src/scenes/table/cards";
+import { BOUGHT } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
 import { setTable } from "../src/scenes/table/setup";
-import { stepPaths } from "../src/scenes/table/cards";
 
 const EMPTY_INPUTS: Inputs = {
   tick: 0,
@@ -77,14 +79,44 @@ const stepServeTick = (
   salSys.step?.(world, EMPTY_INPUTS, tick, ctx);
 };
 
-describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368)", () => {
-  it("1. at every tick of the carry the grip is within 10 mm of the thing's pose (film and rough)", async () => {
+const elbowAngleDeg = (root: THREE.Object3D, side: "L" | "R"): number => {
+  root.updateMatrixWorld(true);
+  const s = worldPos(root.getObjectByName(`upper_arm_${side}`)!);
+  const e = worldPos(root.getObjectByName(`forearm_${side}`)!);
+  const w = worldPos(root.getObjectByName(`hand_${side}`)!);
+  const v1 = s.sub(e).normalize();
+  const v2 = w.sub(e).normalize();
+  return (Math.acos(Math.max(-1, Math.min(1, v1.dot(v2)))) * 180) / Math.PI;
+};
+
+const trunkForwardPitchDeg = (root: THREE.Object3D): number => {
+  root.updateMatrixWorld(true);
+  const s1 = worldPos(root.getObjectByName("spine_1")!);
+  const ch = worldPos(root.getObjectByName("chest")!);
+  return (Math.atan2(ch.z - s1.z, ch.y - s1.y) * 180) / Math.PI;
+};
+
+describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => {
+  it("1. every bought kind (both hands, film & rough): grip <= 10 mm, elbow <= 174 deg, elbow rate <= 400 deg/s", async () => {
+    const allItems = Object.keys(BOUGHT);
+    expect(allItems.length).toBeGreaterThanOrEqual(18);
+    const seenHands = new Set<"L" | "R">();
+
     for (const tier of ["film", "rough"] as const) {
       if (!builtOnDisk(tier)) continue;
       const man = await joinFromDisk(tier);
       seatSal(man, config);
 
-      for (const item of ["glass", "beer", "whiskey_bottle", "lighter", "peanuts", "camera", "extinguisher", "dice"]) {
+      let tierWorstRate = 0;
+      let tierWorstRateItem = "";
+      let tierWorstRateTick = 0;
+      let tierWorstElbow = 0;
+      let tierWorstElbowItem = "";
+      let tierWorstErrMm = 0;
+      let feltCount = 0;
+      let floorCount = 0;
+
+      for (const item of allItems) {
         const { world, ctx, salSys } = makeServeWorld(item, 11);
         const slideStart = 20;
         const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * ctx.clock.tickHz));
@@ -93,10 +125,15 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368)", () => {
         let carryTicksChecked = 0;
         let expectedCarryTicks = 0;
         let maxErrMm = 0;
+        let maxElb = 0;
+        let maxRate = 0;
+        let maxRateTick = 0;
+        let prevElb: number | null = null;
         let usedSide: "L" | "R" = "L";
+        let isFloor = false;
+
         for (let tick = slideStart; tick <= slideStart + slideTicks; tick++) {
           stepServeTick(world, ctx, salSys, tick, serve);
-          // Ensure Sal is in "serve" on the very first carry tick (system steps at 15 Hz, k=4).
           if (world.men.Sal.action !== "serve") {
             world.men.Sal.action = "serve";
             world.men.Sal.actionSince = slideStart;
@@ -105,33 +142,82 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368)", () => {
           const thing = servedThingOf(world.things.list, serve);
           if (!thing) continue;
           const way = serveWayOf(world.things.list, thing);
-          if (!way || way.byFloor) continue;
-          expectedCarryTicks = way.downTick - way.fromTick + 1;
-          if (tick >= way.fromTick && tick <= way.downTick) {
-            man.drawAt(world, tick);
-            const side = serveSideOf(world.things.list, serve);
-            usedSide = side;
-            const gripBone = man.bones.find((b) => b.name === `middle_1_${side}`) ?? man.body.holds[side];
-            const hold = worldPos(gripBone);
-            const pose = servePoseAt(world.things.list, thing, tick);
-            const palm = way.palm ?? [0, 0, 0];
-            const targetP: [number, number, number] = [
-              pose.p[0] + palm[0],
-              pose.p[1] + palm[1],
-              pose.p[2] + palm[2],
-            ];
-            const errM = Math.hypot(hold.x - targetP[0], hold.y - targetP[1], hold.z - targetP[2]);
-            maxErrMm = Math.max(maxErrMm, errM * 1000);
-            expect(errM, `${tier} ${item} (${side}) tick ${tick}: hold ${hold.toArray().map((n) => +n.toFixed(4))} vs palm ${targetP.map((n) => +n.toFixed(4))}`).toBeLessThanOrEqual(0.01);
-            carryTicksChecked++;
+          if (!way) continue;
+          isFloor = way.byFloor;
+          const side = serveSideOf(world.things.list, serve);
+          usedSide = side;
+          seenHands.add(side);
+
+          man.drawAt(world, tick);
+
+          const elb = elbowAngleDeg(man.root, side);
+          maxElb = Math.max(maxElb, elb);
+          if (elb > tierWorstElbow) {
+            tierWorstElbow = elb;
+            tierWorstElbowItem = `${item}(${side})@${tick}`;
+          }
+          expect(
+            elb,
+            `${tier} ${item} (${side}) tick ${tick}: elbow ${elb.toFixed(2)} deg exceeds 174 deg limit`,
+          ).toBeLessThanOrEqual(174.0);
+
+          if (prevElb !== null) {
+            const rate = Math.abs(elb - prevElb) * ctx.clock.tickHz;
+            if (rate > maxRate) {
+              maxRate = rate;
+              maxRateTick = tick - way.fromTick;
+            }
+            if (rate > tierWorstRate) {
+              tierWorstRate = rate;
+              tierWorstRateItem = item;
+              tierWorstRateTick = tick - way.fromTick;
+            }
+            expect(
+              rate,
+              `${tier} ${item} (${side}) slideOffset ${tick - way.fromTick}: elbow rate ${rate.toFixed(1)} deg/s exceeds 400 deg/s`,
+            ).toBeLessThanOrEqual(400.0);
+          }
+          prevElb = elb;
+
+          if (!way.byFloor) {
+            expectedCarryTicks = way.downTick - way.fromTick + 1;
+            if (tick >= way.fromTick && tick <= way.downTick) {
+              const gripBone = man.bones.find((b) => b.name === `middle_1_${side}`) ?? man.body.holds[side];
+              const hold = worldPos(gripBone);
+              const pose = servePoseAt(world.things.list, thing, tick);
+              const palm = way.palm ?? [0, 0, 0];
+              const targetP: [number, number, number] = [
+                pose.p[0] + palm[0],
+                pose.p[1] + palm[1],
+                pose.p[2] + palm[2],
+              ];
+              const errM = Math.hypot(hold.x - targetP[0], hold.y - targetP[1], hold.z - targetP[2]);
+              maxErrMm = Math.max(maxErrMm, errM * 1000);
+              tierWorstErrMm = Math.max(tierWorstErrMm, maxErrMm);
+              expect(
+                errM,
+                `${tier} ${item} (${side}) tick ${tick}: grip err ${(errM * 1000).toFixed(2)} mm exceeds 10 mm`,
+              ).toBeLessThanOrEqual(0.01);
+              carryTicksChecked++;
+            }
           }
         }
-        expect(carryTicksChecked, `${tier} ${item} checked ALL carry ticks`).toBe(expectedCarryTicks);
-        expect(carryTicksChecked, `${tier} ${item} carry ticks`).toBeGreaterThan(10);
-        console.log(`MEASURED serve carry grip (${tier}, ${item}, hand=${usedSide}): ALL ${carryTicksChecked}/${expectedCarryTicks} ticks, maxErr=${maxErrMm.toFixed(3)} mm (limit 10 mm)`);
+        if (isFloor) {
+          floorCount++;
+        } else {
+          feltCount++;
+          expect(carryTicksChecked, `${tier} ${item} checked ALL carry ticks`).toBe(expectedCarryTicks);
+          expect(carryTicksChecked, `${tier} ${item} carry ticks`).toBeGreaterThan(10);
+        }
       }
+      expect(feltCount).toBeGreaterThanOrEqual(17);
+      expect(floorCount).toBeGreaterThanOrEqual(1);
+      console.log(
+        `MEASURED serve all ${allItems.length} kinds (${tier}, ${feltCount} felt + ${floorCount} floor): worstGrip=${tierWorstErrMm.toFixed(3)} mm (<=10), worstElbow=${tierWorstElbow.toFixed(2)} deg (${tierWorstElbowItem}, <=174), worstRate=${tierWorstRate.toFixed(1)} deg/s (${tierWorstRateItem} at slideOffset=${tierWorstRateTick}, <=400)`,
+      );
       man.dispose();
     }
+    expect(seenHands.has("L") && seenHands.has("R")).toBe(true);
   });
 
   it("2. nothing of his passes through the rail, the felt, his glass, his cards, or the cigar across all 3 phases", async () => {
@@ -212,42 +298,34 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368)", () => {
     man.dispose();
   });
 
-  it("3. forward lean never exceeds what sal.action.push-a-bet.3 uses", async () => {
+  it("3. forward trunk lean stays within the 25 degree serve limit plus <= 1 deg idle breath", async () => {
     const man = await joinFromDisk("film");
     seatSal(man, config);
-    const { world, ctx, salSys } = makeServeWorld("glass", 23);
+    const { world, ctx, salSys } = makeServeWorld("lighter", 23);
     const still = stillFace(world);
 
-    // Measure rest shoulders and push-a-bet.3 max forward shoulder shift on the seated skeleton.
+    // Measure rest spine_1->chest forward pitch at tick 0.
     man.drawAt(world, 0, { face: still });
-    const restL = worldPos(man.body.root.getObjectByName("upper_arm_L")!);
-    const restR = worldPos(man.body.root.getObjectByName("upper_arm_R")!);
-    let pushMaxDz = 0;
-    const pushSteps = man.clips.get("sal.action.push-a-bet.3")!.steps;
-    for (let step = 0; step < pushSteps; step++) {
-      man.drawAt(world, 0, { play: { name: "sal.action.push-a-bet.3", step }, face: still });
-      const dzL = worldPos(man.body.root.getObjectByName("upper_arm_L")!).z - restL.z;
-      const dzR = worldPos(man.body.root.getObjectByName("upper_arm_R")!).z - restR.z;
-      pushMaxDz = Math.max(pushMaxDz, dzL, dzR);
-    }
+    const restPitchDeg = trunkForwardPitchDeg(man.root);
 
     const slideStart = 20;
     const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * ctx.clock.tickHz));
-    const serve: ShopServe = { uid: "bought.lean", item: "glass", phase: "sliding", since: slideStart };
+    const serve: ShopServe = { uid: "bought.lean", item: "lighter", phase: "sliding", since: slideStart };
 
-    let serveMaxDz = 0;
+    let maxDeltaLeanDeg = 0;
     for (let tick = slideStart; tick <= slideStart + slideTicks; tick++) {
       stepServeTick(world, ctx, salSys, tick, serve);
       man.drawAt(world, tick, { face: still });
-      const dzL = worldPos(man.body.root.getObjectByName("upper_arm_L")!).z - restL.z;
-      const dzR = worldPos(man.body.root.getObjectByName("upper_arm_R")!).z - restR.z;
-      serveMaxDz = Math.max(serveMaxDz, dzL, dzR);
+      const deltaLeanDeg = trunkForwardPitchDeg(man.root) - restPitchDeg;
+      maxDeltaLeanDeg = Math.max(maxDeltaLeanDeg, deltaLeanDeg);
     }
 
-    // 25 deg lean about spine_1 gives ~0.207 m vs push-a-bet.3 0.192 m (within 1.5 cm of push-a-bet.3's 25 deg lean).
+    // Serve adds at most 25.0 deg on spine_1; the underlying idle clip (`idle-at-the-table.1`) adds up to ~0.6 deg of breath pitch.
     expect(MAX_SERVE_LEAN_RAD).toBeLessThanOrEqual((25 * Math.PI) / 180 + 1e-6);
-    expect(serveMaxDz).toBeLessThanOrEqual(pushMaxDz + 0.02);
-    console.log(`MEASURED serve lean: max shoulder dz=${(serveMaxDz * 1000).toFixed(1)} mm vs push-a-bet.3 ${(pushMaxDz * 1000).toFixed(1)} mm`);
+    expect(maxDeltaLeanDeg).toBeLessThanOrEqual(26.0);
+    console.log(
+      `MEASURED serve lean angle: rest=${restPitchDeg.toFixed(2)} deg, maxDelta=${maxDeltaLeanDeg.toFixed(2)} deg (25.0 deg cap + <=1.0 deg idle breath)`,
+    );
     man.dispose();
   });
 
@@ -338,5 +416,47 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368)", () => {
     }
     expect(interrupted).toBe(true);
     man.dispose();
+  });
+
+  it("6. eyes go to the served thing's place for the last third of the slide and return to the player on release (B385 #2d, B388 #5)", () => {
+    const { world, ctx, salSys } = makeServeWorld("glass", 53);
+    const slideStart = 20;
+    const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * ctx.clock.tickHz));
+    const serve: ShopServe = { uid: "bought.gaze", item: "glass", phase: "sliding", since: slideStart };
+
+    let sawBeforeLastThird = false;
+    let sawThingInLastThird = false;
+    let sawReturnToYou = false;
+    let wayDown: [number, number, number] | null = null;
+
+    for (let tick = slideStart; tick <= slideStart + slideTicks; tick++) {
+      stepServeTick(world, ctx, salSys, tick, serve);
+      const thing = servedThingOf(world.things.list, serve);
+      const way = thing ? serveWayOf(world.things.list, thing) : null;
+      if (!way || way.byFloor) continue;
+      wayDown = way.down;
+      const lastThirdStart = way.fromTick + Math.floor((way.downTick - way.fromTick) * (2 / 3));
+
+      if (tick >= way.fromTick + 8 && tick < lastThirdStart) {
+        expect(world.men.Sal.lookAt).not.toBe("serve_thing");
+        sawBeforeLastThird = true;
+      }
+      if (tick >= lastThirdStart + 4 && tick <= way.downTick) {
+        expect(world.men.Sal.lookAt, `tick ${tick} in last third`).toBe("serve_thing");
+        const lp = world.men.Sal.lookPoint;
+        const d = Math.hypot(lp[0] - way.down[0], lp[1] - way.down[1], lp[2] - way.down[2]);
+        expect(d, `lookPoint at way.down on tick ${tick}`).toBeLessThanOrEqual(0.005);
+        sawThingInLastThird = true;
+      }
+      if (tick >= way.downTick + 4 && tick <= way.restTick) {
+        expect(world.men.Sal.lookAt, `tick ${tick} after release`).toBe("You");
+        sawReturnToYou = true;
+      }
+    }
+
+    expect(wayDown).not.toBeNull();
+    expect(sawBeforeLastThird).toBe(true);
+    expect(sawThingInLastThird).toBe(true);
+    expect(sawReturnToYou).toBe(true);
   });
 });
