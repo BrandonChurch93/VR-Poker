@@ -24,6 +24,7 @@ import {
   formatShopDollars,
   houseCardUvToWorldPoint,
   raycastHouseCard,
+  OWNED_LOOK,
   PLATE_LOOK,
   renderHouseCardCanvas,
 } from "../src/shop/draw3d";
@@ -487,7 +488,7 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
               (r) =>
                 r.kind === "roundRect" &&
                 !r.isLocalTransformed &&
-                (r.fillStyle === "#5f110f" || r.fillStyle === "#1b4b2c") &&
+                (r.fillStyle === "#5f110f" || r.fillStyle === OWNED_LOOK.fill) &&
                 r.x >= rect.x - 0.5 &&
                 r.x + r.w <= rect.x + rect.w + 0.5 &&
                 r.y >= rect.y - 0.5 &&
@@ -603,7 +604,7 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
           // OWNED badge (when present) never overlaps any price text and stays inside right column
           if (c.owned > 0) {
             const ownedBadge = cap.rects.find(
-              (r) => r.kind === "roundRect" && !r.isLocalTransformed && r.fillStyle === "#1b4b2c",
+              (r) => r.kind === "roundRect" && !r.isLocalTransformed && r.fillStyle === OWNED_LOOK.fill,
             );
             expect(ownedBadge, `${res.label} ${item.id} missing OWNED badge`).toBeDefined();
             expect(ownedBadge!.x).toBeGreaterThanOrEqual(colLeft);
@@ -858,6 +859,111 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
       }
     }
     expect(drawn).toBe(2 * 18 * 5 * 3);
+  });
+
+  it("the OWNED badge is of the plates' family (B980, 2a): the ORDERED plate's ground and border, the ink #d0c0a2, its own box and its own type kept, the same hovered, in focus or neither, on the 18 pages and the 18 tiles and both canvas sizes", () => {
+    expect(OWNED_LOOK).toEqual({ fill: "#1e1712", border: "#9c7b43", ink: "#d0c0a2", borderPxAt1024: 2 });
+    expect(OWNED_LOOK.fill).toBe(PLATE_LOOK.orderedFill);
+    expect(OWNED_LOOK.border).toBe(PLATE_LOOK.border);
+    expect(OWNED_LOOK.borderPxAt1024).toBe(PLATE_LOOK.borderPxAt1024);
+    // the ink on its ground, by the same sum as the audit's (WCAG): the words must be read
+    const lum = (hex: string): number => {
+      const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    expect((lum(OWNED_LOOK.ink) + 0.05) / (lum(OWNED_LOOK.fill) + 0.05)).toBeGreaterThanOrEqual(7.0);
+
+    // one drawing, with what the ink and the border were on each word and each stroke
+    const draw = (res: { w: number; h: number }, state: HouseCardState, dollars: number, owned: Partial<Record<string, number>>) => {
+      const cap = makeAuditCanvas(res.w, res.h);
+      const inks = new Map<string, string[]>();
+      const strokes: { style: string; width: number }[] = [];
+      const ctx2d = cap.canvas.getContext("2d") as unknown as { stroke: () => void; fillText: (t: string, x: number, y: number, m?: number) => void; strokeStyle: string; fillStyle: string; lineWidth: number };
+      const stroke = ctx2d.stroke.bind(ctx2d);
+      ctx2d.stroke = () => { strokes.push({ style: ctx2d.strokeStyle, width: ctx2d.lineWidth }); stroke(); };
+      const fillText = ctx2d.fillText.bind(ctx2d);
+      ctx2d.fillText = (t, x, y, m) => { inks.set(t, [...(inks.get(t) ?? []), ctx2d.fillStyle]); fillText(t, x, y, m); };
+      renderHouseCardCanvas(cap.canvas, state, dollars, config, { ownedCounts: owned });
+      return { cap, inks, strokes };
+    };
+
+    let pages = 0;
+    let tiles = 0;
+    for (const res of RESOLUTIONS) {
+      const borderPx = res.w === 1024 ? 2 : 1;
+      // THE THING'S PAGE: the badge right of the price
+      for (const item of SHOP_ITEMS) {
+        for (const owned of [1, 2]) {
+          const label = owned > 1 ? `OWNED x${owned}` : "OWNED";
+          const seen = new Set<string>();
+          for (const c of [
+            { dollars: 99_999, focus: "buy" as const },
+            { dollars: 99_999, focus: "back" as const },
+            { dollars: 99_999, focus: null },
+            { dollars: 0, focus: "buy" as const },
+          ]) {
+            const state: HouseCardState = { ...createHouseCardState(config), open: true, category: item.category, view: "detail", selectedItemId: item.id, detailFocus: c.focus };
+            const { cap, inks, strokes } = draw(res, state, c.dollars, { [item.id]: owned });
+            const where = `${res.label} ${item.id} ${label} $${c.dollars} focus ${c.focus}`;
+            const buyRect = uvBoxToCanvasRect(getHouseCardLayout(state, config).buy!.uv, res.w, res.h);
+            const badges = cap.rects.filter((r) => r.kind === "roundRect" && !r.isLocalTransformed && r.fillStyle === OWNED_LOOK.fill);
+            expect(badges, where).toHaveLength(1);
+            const badge = badges[0];
+            // its own box kept: 0.064 of the card's height, at most 0.42 of the plate's width, right edge on the plate's
+            expect(badge.h, where).toBeCloseTo(res.h * 0.064, 6);
+            expect(badge.w, where).toBeLessThanOrEqual(buyRect.w * 0.42 + 1e-6);
+            expect(badge.x + badge.w, where).toBeCloseTo(buyRect.x + buyRect.w, 6);
+            // its own type kept, in the ink, inside the box
+            const words = cap.texts.filter((t) => t.text === label && !t.isLocalTransformed);
+            expect(words, where).toHaveLength(1);
+            expect(words[0].fontPx, where).toBe(Math.round(res.w * 0.020));
+            expect(words[0].left, where).toBeGreaterThanOrEqual(badge.x);
+            expect(words[0].right, where).toBeLessThanOrEqual(badge.x + badge.w);
+            expect(words[0].top, where).toBeGreaterThanOrEqual(badge.y);
+            expect(words[0].bottom, where).toBeLessThanOrEqual(badge.y + badge.h + 0.5);
+            expect(inks.get(label), where).toEqual([OWNED_LOOK.ink]);
+            // the border: the plates' brass, 2 px on 1024 and 1 px on 512, once (no plate is drawn here)
+            expect(strokes.filter((k) => k.style === OWNED_LOOK.border), where).toEqual([{ style: OWNED_LOOK.border, width: borderPx }]);
+            // the old green is nowhere
+            expect(cap.rects.some((r) => r.fillStyle === "#1b4b2c"), where).toBe(false);
+            seen.add(JSON.stringify([badge.x, badge.y, badge.w, badge.h, inks.get(label), words[0].fontPx]));
+            pages += 1;
+          }
+          // no hover: one look for every focus and both purses
+          expect(seen.size, `${res.label} ${item.id} ${label}`).toBe(1);
+        }
+      }
+      // THE GRID'S TILES: every tile owned, each hovered in turn and none
+      for (const category of config.shop.categories) {
+        const base: HouseCardState = { ...createHouseCardState(config), open: true, category: category as HouseCardState["category"], view: "grid" };
+        const layout = getHouseCardLayout(base, config);
+        const owned: Partial<Record<string, number>> = {};
+        layout.tiles.forEach((t, i) => { owned[t.id] = i % 2 === 0 ? 1 : 2; });
+        const looks = new Set<string>();
+        for (const hovered of [null, ...layout.tiles.map((t) => t.id)]) {
+          const state: HouseCardState = { ...base, hoveredItemId: hovered as HouseCardState["hoveredItemId"] };
+          const { cap, inks, strokes } = draw(res, state, 99_999, owned);
+          const where = `${res.label} ${category} hovered ${hovered}`;
+          const badges = cap.rects.filter((r) => r.kind === "roundRect" && !r.isLocalTransformed && r.fillStyle === OWNED_LOOK.fill);
+          expect(badges, where).toHaveLength(layout.tiles.length);
+          for (const tile of layout.tiles) {
+            const rect = uvBoxToCanvasRect(tile.uv, res.w, res.h);
+            const mine = badges.filter((b) => b.x >= rect.x && b.x + b.w <= rect.x + rect.w && b.y >= rect.y && b.y + b.h <= rect.y + rect.h);
+            expect(mine, `${where} ${tile.id}`).toHaveLength(1);
+            expect(mine[0].h, `${where} ${tile.id}`).toBe(Math.round(res.h * 0.046));
+            if (hovered === null) tiles += 1;
+          }
+          for (const label of ["OWNED", "OWNED x2"]) for (const ink of inks.get(label) ?? []) expect(ink, `${where} ${label}`).toBe(OWNED_LOOK.ink);
+          expect((inks.get("OWNED") ?? []).length + (inks.get("OWNED x2") ?? []).length, where).toBe(layout.tiles.length);
+          expect(strokes.filter((k) => k.style === OWNED_LOOK.border), where).toEqual(layout.tiles.map(() => ({ style: OWNED_LOOK.border, width: borderPx })));
+          expect(cap.rects.some((r) => r.fillStyle === "#1b4b2c"), where).toBe(false);
+          looks.add(JSON.stringify(badges.map((b) => [b.x, b.y, b.w, b.h])));
+        }
+        expect(looks.size, `${res.label} ${category}`).toBe(1);
+      }
+    }
+    expect(pages).toBe(2 * 18 * 2 * 4);
+    expect(tiles).toBe(2 * 18);
   });
 
   it("the drawer reads the plate from the world alone: ORDERED while world.shop.orders or world.shop.serve holds the thing, TABLE'S FULL while world.shop.full holds it, BUY otherwise; one redraw for each change and none between", () => {
