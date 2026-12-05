@@ -1161,6 +1161,7 @@ nV0 = len(V)
 allV = np.vstack([V] + ADD_V)
 allpart = np.array(list(part) + ADD_PART, dtype=object)
 allcol = np.vstack([colour] + ADD_COL)
+allcol[allpart != "hair"] *= SC["maps"]["colour"].get("headroom", 1.0)    # the skin's colour picture holds its colour over this (maps.py)
 alluv = np.vstack([maps.uv_skin(UV_XZ, UV_BEHIND, SC["maps"]["box"])] + ADD_UV)
 allpolys = polys + ADD_P
 allshapes = {}

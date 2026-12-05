@@ -442,6 +442,28 @@ def through_table(H, names):
     return rows
 
 
+def through_faces(H):
+    """the same count for every face of presets.json as a whole mix (the shapes are counted one at a time above)."""
+    V = H["verts"]
+    polys, hard = soft_and_hard(H)
+    rest = odd_points(V, polys, hard)
+    pre = json.load(open(os.path.join(HERE, "presets.json")))
+    rows = []
+    for nm, mix in list(pre["faces"].items()) + list(pre.get("more", {}).items()):
+        d = np.zeros_like(V)
+        for k, w in mix.items():
+            d = d + w * H["shapes"][k]
+        now = odd_points(V + d, polys, hard)
+        row = dict(face=nm, points=0, deepest_mm=0.0)
+        for n, (f, dep) in now.items():
+            new = f & ~rest[n][0]
+            row[n] = int(new.sum())
+            row["points"] += row[n]
+            row["deepest_mm"] = max(row["deepest_mm"], round(float(dep[new].max()) * 1000, 2) if new.any() else 0.0)
+        rows.append(row)
+    return rows
+
+
 # ---------------------------------------------------------------- pictures
 GROUND = json.load(open(os.path.join(HERE, "vince.json")))["proofs"]["groundRgb"]
 LAMP = json.load(open(os.path.join(HERE, "vince.json")))["proofs"]["lamp"]
@@ -553,12 +575,14 @@ def main():
         lap("film written: " + json.dumps(rec["film"]))
         rec["tuckedFilm"] = tucked
         rec["throughFilm"] = through_table(H, NAMES)
+        rec["throughFacesFilm"] = through_faces(H)
         lap("through table")
         for o in list(bpy.data.objects):
             bpy.data.objects.remove(o)
         R = reduce(H, NAMES)
         rec["tuckedRough"] = tuck(R, NAMES)
         rec["throughRough"] = through_table(R, NAMES)
+        rec["throughFacesRough"] = through_faces(R)
         lap("rough: drawn out and counted")
         # the toothpick rides the same lip place on the rough head
         rec["rough"] = export(R, NAMES, rough, 5)

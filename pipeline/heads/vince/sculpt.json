@@ -91,8 +91,13 @@
     "strokes": {"count": 110, "seed": 5, "lengthMm": [5, 13], "wideMm": 0.6, "deepMm": 0.12},
     "lips": {"note": "the lips' outline from his right corner to the middle [x, z] mm on a face whose lips meet at lineZMm (moved to where the built lips meet); mirrored", "lineZMm": -109.2,
              "upper": [[-47, -110.5], [-30, -106], [-9, -103.5], [0, -104.5]], "lower": [[-47, -110.5], [-32, -116.5], [-14, -120], [0, -120.5]], "softMm": 2.5, "edgeHighMm": 0.4, "tint": [0.97, 0.88, 0.87]},
-    "colour": {"bed": [0.08, 0.14, 0.15], "spots": [
+    "colour": {"bed": [0.08, 0.14, 0.15],
+      "headroom": 1.15, "headroomNote": "a tint over 1 makes the clay paler than its own colour: the picture holds the colour over this and the points under it are that much brighter (in light), so a tint of 1 is the same clay as without it",
+      "spotsNote": "each: centre [x, z] mm (mirrored), reach mm, tint (red, green, blue; times the colour at the centre). cheekOuter and jaw are set by measure_light.py against F2's rest tile (B395 step 0b): the cheeks stood 1.08 to 1.09 of the tile's and his left jaw 0.92",
+      "spots": [
       {"name": "cheek", "c": [62, -62], "r": 30, "tint": [1.0, 0.93, 0.91]},
+      {"name": "cheekOuter", "c": [80, -55], "r": 22, "tint": [0.955, 0.93, 0.93]},
+      {"name": "jaw", "c": [49, -152], "r": 25, "tint": [1.055, 1.065, 1.065]},
       {"name": "nose", "c": [0, -64], "r": 20, "tint": [1.0, 0.92, 0.90]},
       {"name": "socket", "c": [55, -4], "r": 36, "tint": [0.98, 0.86, 0.84]}]},
     "hair": {"size": 256, "seed": 3, "tileStrands": 4, "linesATile": 11, "tileWideMm": 34.0, "wideMm": 0.55, "deepMm": 0.45, "strength": 1.0, "strength_note": "tileWideMm = tileStrands x the hair's strandPitchM"}

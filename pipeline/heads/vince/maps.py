@@ -128,6 +128,13 @@ def write(out, SC, lip_z):
             col *= 1 - k[..., None] * (1 - np.array(sp["tint"]))[None, None]
             if sp["c"][0] == 0:
                 break
+    # headroom: a tint may make the clay paler than its own colour. The picture holds the colour over C["headroom"] (in
+    # light, not in the picture's own steps) and finish_head.py makes the points under it that much brighter, so a
+    # tint of 1 is the same clay as before.
+    hr = C.get("headroom", 1.0)
+    if hr != 1.0:
+        lin = np.where(col <= 0.04045, col / 12.92, ((col + 0.055) / 1.055) ** 2.4) / hr
+        col = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * lin ** (1 / 2.4) - 0.055)
     Image.fromarray(np.clip(col * 255 + 0.5, 0, 255).astype(np.uint8)).save(f"{out}/skin_colour.png")
     # the hair: fine comb lines, the same all along a strand; the picture tiles across tileStrands strands
     Hm = M["hair"]
