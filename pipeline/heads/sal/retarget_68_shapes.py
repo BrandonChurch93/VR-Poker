@@ -1897,21 +1897,56 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
             if cnt == 1:
                 bnd_adj[u].add(w)
                 bnd_adj[w].add(u)
-        # 14 passes of boundary-loop smoothing turn grid-cut sawtooth rims & hanging teeth into smooth rounded clay contours
-        for _ in range(14):
+        # B518 (3): Eliminate staircase notches & stepped cutouts along both brow bottom edges
+        # (target <= 0.5 mm max step along the bottom contour while preserving the natural arch).
+        for _ in range(36):
             nxt = bv_out.copy()
             for bi in range(nb):
                 nb_b = bnd_adj[bi]
                 if len(nb_b) >= 2:
                     avg = bv_out[list(nb_b)].mean(axis=0)
-                    nxt[bi] = 0.42 * bv_out[bi] + 0.58 * avg
+                    nxt[bi] = 0.35 * bv_out[bi] + 0.65 * avg
             bv_out = nxt
-        # 4 gentle interior Laplacian passes smooth lumpy corduroy ribs across the brow body while keeping clean arch
-        for _ in range(4):
+        # Smooth the bottom boundary Z profile per brow onto a continuous degree-2 arch curve
+        # and blend interior vertices smoothly so no sawtooth step > 0.5 mm remains.
+        for _sgn in (+1.0, -1.0):
+            _side_idx = [bi for bi in range(nb) if bv_out[bi, 0] * _sgn > 0.005]
+            if len(_side_idx) < 8:
+                continue
+            _side_bnd = [bi for bi in _side_idx if len(bnd_adj[bi]) >= 2]
+            if len(_side_bnd) < 6:
+                continue
+            _xs_b = np.abs(bv_out[_side_bnd, 0])
+            _zs_b = bv_out[_side_bnd, 2]
+            _z_mid = float(np.median(_zs_b))
+            _bot_bnd = [bi for bi in _side_bnd if bv_out[bi, 2] <= _z_mid]
+            if len(_bot_bnd) >= 5:
+                _bx_bot = np.abs(bv_out[_bot_bnd, 0])
+                _bz_bot = bv_out[_bot_bnd, 2]
+                # Fit smooth quadratic arch z_bot(ax) weighted toward the clean upper-median envelope
+                # (excludes deep downward hanging notches)
+                _coef = np.polyfit(_bx_bot, _bz_bot, 2)
+                _z_fit = np.polyval(_coef, _bx_bot)
+                # Re-fit excluding outlier notches > 1.5 mm from initial fit
+                _inliers = np.abs(_bz_bot - _z_fit) < 0.0020
+                if int(_inliers.sum()) >= 4:
+                    _coef = np.polyfit(_bx_bot[_inliers], _bz_bot[_inliers], 2)
+                for bi in _bot_bnd:
+                    _ax = abs(float(bv_out[bi, 0]))
+                    _z_tgt = float(np.polyval(_coef, _ax))
+                    bv_out[bi, 2] = _z_tgt
+                # Also clamp any interior vertex that dipped below the smooth bottom arch
+                for bi in _side_idx:
+                    _ax = abs(float(bv_out[bi, 0]))
+                    _z_tgt = float(np.polyval(_coef, _ax))
+                    if bv_out[bi, 2] < _z_tgt:
+                        bv_out[bi, 2] = _z_tgt
+        # 6 gentle interior Laplacian passes smooth lumpy corduroy ribs across the brow body while keeping clean arch
+        for _ in range(6):
             nxt = bv_out.copy()
             for bi in range(nb):
                 if not bnd_adj[bi] and b_adj[bi]:
-                    nxt[bi] = 0.62 * bv_out[bi] + 0.38 * bv_out[list(b_adj[bi])].mean(axis=0)
+                    nxt[bi] = 0.55 * bv_out[bi] + 0.45 * bv_out[list(b_adj[bi])].mean(axis=0)
             bv_out = nxt
 
     # Minimal upward lift (+0.4 mm) to preserve Pass 15's lower, heavier overhanging brows
@@ -1972,8 +2007,18 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
         tri_idx[bi] = (i0, i1, i2)
         bary[bi] = (bu, bv, bw)
 
-    # Smooth the normal clearance field across brow mesh edges so there is zero per-vertex wrinkling
+    # Smooth the normal field & clearance across brow edges so steep sub-brow hood folds
+    # never pull adjacent brow vertices in diverging Z directions (B518 (3)).
     if brows_tris is not None:
+        for _ in range(10):
+            nxt_n = normals.copy()
+            for bi in range(nb):
+                if b_adj[bi]:
+                    v_avg = 0.5 * normals[bi] + 0.5 * normals[list(b_adj[bi])].mean(axis=0)
+                    ln = float(np.linalg.norm(v_avg))
+                    if ln > 1e-8:
+                        nxt_n[bi] = v_avg / ln
+            normals = nxt_n
         for _ in range(8):
             nxt_s = shifts.copy()
             for bi in range(nb):
@@ -1985,28 +2030,36 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
     s_arr = np.zeros(nb, dtype=np.float64)
     for bi in range(nb):
         if bnd_adj[bi]:
-            s_arr[bi] = max(shifts[bi] - 0.0002, 0.0018 - hull_hs[bi])
+            s_arr[bi] = max(shifts[bi] - 0.0002, 0.0020 - hull_hs[bi])
         else:
-            s_arr[bi] = max(shifts[bi], 0.0030 - hull_hs[bi])
+            s_arr[bi] = max(shifts[bi], 0.0032 - hull_hs[bi])
     if brows_tris is not None:
-        for _ in range(2):
+        for _ in range(3):
             nxt_s = s_arr.copy()
             for bi in range(nb):
                 if b_adj[bi]:
                     nxt_s[bi] = max(s_arr[bi], 0.5 * s_arr[bi] + 0.5 * float(s_arr[list(b_adj[bi])].mean()))
             s_arr = nxt_s
     for bi in range(nb):
-        bv_out[bi] = bv_out[bi] + normals[bi] * s_arr[bi]
+        # Push strictly in XY (zero Z component) so seating onto the skin never adds vertical steps to the bottom edge
+        n_clean = normals[bi].copy()
+        n_clean[2] = 0.0
+        ln = float(np.linalg.norm(n_clean))
+        if ln > 1e-8:
+            n_clean /= ln
+        else:
+            n_clean = np.array([0.0, -1.0, 0.0], dtype=np.float64)
+        bv_out[bi] = bv_out[bi] + n_clean * s_arr[bi]
 
     # Front-ray clearance guarantee: cast a ray from in front of each brow vertex along +Y
     # onto the retargeted head skin so ZERO forehead/brow-ridge skin can ever poke through.
     y_push = np.zeros(nb, dtype=np.float64)
     for bi in range(nb):
         p = bv_out[bi]
-        orig = Vector((float(p[0]), float(p[1]) - 0.030, float(p[2])))
-        rloc, _rnrm, _rfi, _rdist = bvh.ray_cast(orig, Vector((0.0, 1.0, 0.0)), 0.060)
+        orig = Vector((float(p[0]), float(p[1]) - 0.050, float(p[2])))
+        rloc, _rnrm, _rfi, _rdist = bvh.ray_cast(orig, Vector((0.0, 1.0, 0.0)), 0.100)
         if rloc is not None:
-            min_clear = 0.0014 if bnd_adj[bi] else 0.0024
+            min_clear = 0.0024 if bnd_adj[bi] else 0.0030
             need = (float(p[1]) - (float(rloc.y) - min_clear))
             if need > 0.0:
                 y_push[bi] = need
@@ -2015,7 +2068,7 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
             nxt_y = y_push.copy()
             for bi in range(nb):
                 if b_adj[bi]:
-                    nxt_y[bi] = 0.45 * y_push[bi] + 0.55 * float(y_push[list(b_adj[bi])].mean())
+                    nxt_y[bi] = max(y_push[bi], 0.45 * y_push[bi] + 0.55 * float(y_push[list(b_adj[bi])].mean()))
             y_push = nxt_y
     bv_out[:, 1] -= y_push
 
@@ -2031,10 +2084,10 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
         y_push2 = np.zeros(nb, dtype=np.float64)
         for bi in range(nb):
             p = bv_out[bi]
-            orig = Vector((float(p[0]), float(p[1]) - 0.030, float(p[2])))
-            rloc, _rnrm, _rfi, _rdist = bvh.ray_cast(orig, Vector((0.0, 1.0, 0.0)), 0.060)
+            orig = Vector((float(p[0]), float(p[1]) - 0.050, float(p[2])))
+            rloc, _rnrm, _rfi, _rdist = bvh.ray_cast(orig, Vector((0.0, 1.0, 0.0)), 0.100)
             if rloc is not None:
-                min_clear = 0.0022 if bnd_adj[bi] else 0.0030
+                min_clear = 0.0024 if bnd_adj[bi] else 0.0032
                 need = (float(p[1]) - (float(rloc.y) - min_clear))
                 if need > 0.0:
                     y_push2[bi] = need
@@ -2043,7 +2096,7 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
                 nxt_y2 = y_push2.copy()
                 for bi in range(nb):
                     if b_adj[bi]:
-                        nxt_y2[bi] = 0.45 * y_push2[bi] + 0.55 * float(y_push2[list(b_adj[bi])].mean())
+                        nxt_y2[bi] = max(y_push2[bi], 0.45 * y_push2[bi] + 0.55 * float(y_push2[list(b_adj[bi])].mean()))
                 y_push2 = nxt_y2
             bv_out[:, 1] -= (y_push2 + 0.0006)
 
@@ -3813,39 +3866,9 @@ def apply_pass19_step3_rest_sculpt(H):
         #    and raise lower lid rim UP (+1.4 mm +Z) so aperture matches F1's heavy-lidded look.
         # 2. Arched palpebral lid crease + hooded upper-lid fold.
         # 3. Plump forward lower-lid bag (-3.6 mm -Y) + crisp incised under-bag crease (+3.2 mm +Y).
+        # B518 (2): Restore upper & lower rest lid margin to pre-c8c8c95d height (lid_cover ~0.391 +/- 0.03),
+        # keeping the lower-lid bag & crease, dark sub-brow fold, and F1 near-black-brown iris intact.
         _ex1 = _ex0 + _dx_ipd
-        _qx = np.abs(Q[:, 0])
-        _qy = Q[:, 1]
-        _qz = Q[:, 2]
-        _dx_e = _qx - _ex1
-        _w_eye_front = 1.0 - _sm(0.004, 0.020, _qy)
-
-        _w_ulid = (
-            _w_eye_front
-            * np.exp(-0.5 * ((_dx_e / 0.0165) ** 2))
-            * np.exp(-0.5 * (((_qz - (_ez0 + 0.0065)) / 0.0055) ** 2))
-            * _sm(_ez0 + 0.0005, _ez0 + 0.0035, _qz)
-        )
-        _w_llid = (
-            _w_eye_front
-            * np.exp(-0.5 * ((_dx_e / 0.0160) ** 2))
-            * np.exp(-0.5 * (((_qz - (_ez0 - 0.0075)) / 0.0045) ** 2))
-            * (1.0 - _sm(_ez0 - 0.0035, _ez0 - 0.0005, _qz))
-        )
-        Q[:, 2] -= 0.0013 * _w_ulid
-        Q[:, 2] += 0.0006 * _w_llid
-        # Keep moved lid vertices cleanly outside eyeball surface (r_eye + 0.9 mm)
-        _rv = np.column_stack([np.abs(Q[:, 0]) - _ex1, Q[:, 1] - _ey0, Q[:, 2] - _ez0])
-        _rn = np.linalg.norm(_rv, axis=1)
-        _lid_moved = (_w_ulid + _w_llid) > 0.02
-        _min_r = _er0 + 0.0009
-        _push = _lid_moved & (_rn < _min_r) & (_rn > 1e-6)
-        if np.any(_push):
-            _sc = (_min_r / _rn[_push])
-            Q[_push, 0] = np.sign(Q[_push, 0]) * (_ex1 + _rv[_push, 0] * _sc)
-            Q[_push, 1] = _ey0 + _rv[_push, 1] * _sc
-            Q[_push, 2] = _ez0 + _rv[_push, 2] * _sc
-
         _qx = np.abs(Q[:, 0])
         _qy = Q[:, 1]
         _qz = Q[:, 2]
