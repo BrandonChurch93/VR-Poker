@@ -52059,6 +52059,786 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:13 AM MT",
    "file": "out/work/sound/rest-cuts/B9.01.take1/B9.01.wav"
+  },
+  "fc903822c120090dfdc52131e658f588fe2c61fced1f6514b775795eec9ea79a:small.en": {
+   "text": "I dated a Swedish girl once. She taught me to say I love you in Swedish. So say it! I forget. It was a long time ago, but I meant it. Jörg Delskade. How do you know that? Consulting.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.903
+    },
+    {
+     "w": "dated",
+     "start": 0.24,
+     "end": 0.5,
+     "p": 0.993
+    },
+    {
+     "w": "a",
+     "start": 0.5,
+     "end": 0.7,
+     "p": 0.997
+    },
+    {
+     "w": "Swedish",
+     "start": 0.7,
+     "end": 0.96,
+     "p": 0.898
+    },
+    {
+     "w": "girl",
+     "start": 0.96,
+     "end": 1.32,
+     "p": 0.994
+    },
+    {
+     "w": "once.",
+     "start": 1.32,
+     "end": 1.68,
+     "p": 0.988
+    },
+    {
+     "w": "She",
+     "start": 2.12,
+     "end": 2.24,
+     "p": 0.987
+    },
+    {
+     "w": "taught",
+     "start": 2.24,
+     "end": 2.4,
+     "p": 0.977
+    },
+    {
+     "w": "me",
+     "start": 2.4,
+     "end": 2.58,
+     "p": 0.998
+    },
+    {
+     "w": "to",
+     "start": 2.58,
+     "end": 2.7,
+     "p": 0.994
+    },
+    {
+     "w": "say",
+     "start": 2.7,
+     "end": 2.86,
+     "p": 0.998
+    },
+    {
+     "w": "I",
+     "start": 2.86,
+     "end": 3.12,
+     "p": 0.282
+    },
+    {
+     "w": "love",
+     "start": 3.12,
+     "end": 3.36,
+     "p": 0.957
+    },
+    {
+     "w": "you",
+     "start": 3.36,
+     "end": 3.62,
+     "p": 0.998
+    },
+    {
+     "w": "in",
+     "start": 3.62,
+     "end": 3.8,
+     "p": 0.969
+    },
+    {
+     "w": "Swedish.",
+     "start": 3.8,
+     "end": 4.12,
+     "p": 0.98
+    },
+    {
+     "w": "So",
+     "start": 4.72,
+     "end": 4.86,
+     "p": 0.932
+    },
+    {
+     "w": "say",
+     "start": 4.86,
+     "end": 5.22,
+     "p": 0.904
+    },
+    {
+     "w": "it!",
+     "start": 5.22,
+     "end": 5.44,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 5.76,
+     "end": 6.14,
+     "p": 0.985
+    },
+    {
+     "w": "forget.",
+     "start": 6.14,
+     "end": 6.58,
+     "p": 0.978
+    },
+    {
+     "w": "It",
+     "start": 7.14,
+     "end": 7.4,
+     "p": 0.982
+    },
+    {
+     "w": "was",
+     "start": 7.4,
+     "end": 7.5,
+     "p": 0.999
+    },
+    {
+     "w": "a",
+     "start": 7.5,
+     "end": 7.64,
+     "p": 0.993
+    },
+    {
+     "w": "long",
+     "start": 7.64,
+     "end": 7.8,
+     "p": 0.999
+    },
+    {
+     "w": "time",
+     "start": 7.8,
+     "end": 8.08,
+     "p": 0.999
+    },
+    {
+     "w": "ago,",
+     "start": 8.08,
+     "end": 8.36,
+     "p": 0.999
+    },
+    {
+     "w": "but",
+     "start": 8.58,
+     "end": 8.86,
+     "p": 0.994
+    },
+    {
+     "w": "I",
+     "start": 8.86,
+     "end": 9,
+     "p": 0.99
+    },
+    {
+     "w": "meant",
+     "start": 9,
+     "end": 9.2,
+     "p": 0.997
+    },
+    {
+     "w": "it.",
+     "start": 9.2,
+     "end": 9.56,
+     "p": 0.998
+    },
+    {
+     "w": "Jörg",
+     "start": 10,
+     "end": 10.38,
+     "p": 0.571
+    },
+    {
+     "w": "Delskade.",
+     "start": 10.38,
+     "end": 11.22,
+     "p": 0.528
+    },
+    {
+     "w": "How",
+     "start": 11.7,
+     "end": 11.96,
+     "p": 0.986
+    },
+    {
+     "w": "do",
+     "start": 11.96,
+     "end": 12.08,
+     "p": 0.988
+    },
+    {
+     "w": "you",
+     "start": 12.08,
+     "end": 12.2,
+     "p": 0.998
+    },
+    {
+     "w": "know",
+     "start": 12.2,
+     "end": 12.48,
+     "p": 0.998
+    },
+    {
+     "w": "that?",
+     "start": 12.48,
+     "end": 12.8,
+     "p": 0.999
+    },
+    {
+     "w": "Consulting.",
+     "start": 13.8,
+     "end": 14.1,
+     "p": 0.382
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "audio/voice/source/rest.D1.m14.take1.wav"
+  },
+  "fc903822c120090dfdc52131e658f588fe2c61fced1f6514b775795eec9ea79a:medium.en": {
+   "text": "I dated a Swedish girl once. She taught me to say I love you in Swedish. So say it! I forget. It was a long time ago, but I meant it. Jorg Delskade. How do you know that? Consulting.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.967
+    },
+    {
+     "w": "dated",
+     "start": 0.24,
+     "end": 0.5,
+     "p": 0.996
+    },
+    {
+     "w": "a",
+     "start": 0.5,
+     "end": 0.74,
+     "p": 0.997
+    },
+    {
+     "w": "Swedish",
+     "start": 0.74,
+     "end": 1.02,
+     "p": 0.971
+    },
+    {
+     "w": "girl",
+     "start": 1.02,
+     "end": 1.34,
+     "p": 0.995
+    },
+    {
+     "w": "once.",
+     "start": 1.34,
+     "end": 1.72,
+     "p": 0.993
+    },
+    {
+     "w": "She",
+     "start": 2.16,
+     "end": 2.26,
+     "p": 0.993
+    },
+    {
+     "w": "taught",
+     "start": 2.26,
+     "end": 2.44,
+     "p": 0.995
+    },
+    {
+     "w": "me",
+     "start": 2.44,
+     "end": 2.58,
+     "p": 0.997
+    },
+    {
+     "w": "to",
+     "start": 2.58,
+     "end": 2.7,
+     "p": 0.996
+    },
+    {
+     "w": "say",
+     "start": 2.7,
+     "end": 2.88,
+     "p": 0.997
+    },
+    {
+     "w": "I",
+     "start": 2.88,
+     "end": 3.16,
+     "p": 0.066
+    },
+    {
+     "w": "love",
+     "start": 3.16,
+     "end": 3.38,
+     "p": 0.962
+    },
+    {
+     "w": "you",
+     "start": 3.38,
+     "end": 3.64,
+     "p": 0.998
+    },
+    {
+     "w": "in",
+     "start": 3.64,
+     "end": 3.82,
+     "p": 0.99
+    },
+    {
+     "w": "Swedish.",
+     "start": 3.82,
+     "end": 4.34,
+     "p": 0.996
+    },
+    {
+     "w": "So",
+     "start": 4.74,
+     "end": 4.86,
+     "p": 0.903
+    },
+    {
+     "w": "say",
+     "start": 4.86,
+     "end": 5.22,
+     "p": 0.926
+    },
+    {
+     "w": "it!",
+     "start": 5.22,
+     "end": 5.5,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 5.8,
+     "end": 6.14,
+     "p": 0.968
+    },
+    {
+     "w": "forget.",
+     "start": 6.14,
+     "end": 6.62,
+     "p": 0.976
+    },
+    {
+     "w": "It",
+     "start": 7.18,
+     "end": 7.42,
+     "p": 0.987
+    },
+    {
+     "w": "was",
+     "start": 7.42,
+     "end": 7.54,
+     "p": 0.999
+    },
+    {
+     "w": "a",
+     "start": 7.54,
+     "end": 7.68,
+     "p": 0.994
+    },
+    {
+     "w": "long",
+     "start": 7.68,
+     "end": 7.8,
+     "p": 0.999
+    },
+    {
+     "w": "time",
+     "start": 7.8,
+     "end": 8.12,
+     "p": 0.999
+    },
+    {
+     "w": "ago,",
+     "start": 8.12,
+     "end": 8.42,
+     "p": 0.999
+    },
+    {
+     "w": "but",
+     "start": 8.76,
+     "end": 8.88,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 8.88,
+     "end": 9,
+     "p": 0.989
+    },
+    {
+     "w": "meant",
+     "start": 9,
+     "end": 9.2,
+     "p": 0.996
+    },
+    {
+     "w": "it.",
+     "start": 9.2,
+     "end": 9.58,
+     "p": 0.999
+    },
+    {
+     "w": "Jorg",
+     "start": 9.94,
+     "end": 10.3,
+     "p": 0.379
+    },
+    {
+     "w": "Delskade.",
+     "start": 10.3,
+     "end": 11.24,
+     "p": 0.379
+    },
+    {
+     "w": "How",
+     "start": 11.74,
+     "end": 11.98,
+     "p": 0.98
+    },
+    {
+     "w": "do",
+     "start": 11.98,
+     "end": 12.1,
+     "p": 0.994
+    },
+    {
+     "w": "you",
+     "start": 12.1,
+     "end": 12.24,
+     "p": 0.998
+    },
+    {
+     "w": "know",
+     "start": 12.24,
+     "end": 12.48,
+     "p": 0.997
+    },
+    {
+     "w": "that?",
+     "start": 12.48,
+     "end": 12.88,
+     "p": 0.999
+    },
+    {
+     "w": "Consulting.",
+     "start": 13.76,
+     "end": 14.18,
+     "p": 0.908
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "audio/voice/source/rest.D1.m14.take1.wav"
+  },
+  "3108219840d6ff512dc9da99bbd2cd5b6016c78f224b5403071f43b6f7874a83:small.en": {
+   "text": "I dated a Swedish girl once. She taught me to say, I love you in Swedish.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.856
+    },
+    {
+     "w": "dated",
+     "start": 0.18,
+     "end": 0.44,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 0.44,
+     "end": 0.64,
+     "p": 0.997
+    },
+    {
+     "w": "Swedish",
+     "start": 0.64,
+     "end": 0.92,
+     "p": 0.92
+    },
+    {
+     "w": "girl",
+     "start": 0.92,
+     "end": 1.26,
+     "p": 0.994
+    },
+    {
+     "w": "once.",
+     "start": 1.26,
+     "end": 1.62,
+     "p": 0.99
+    },
+    {
+     "w": "She",
+     "start": 2.1,
+     "end": 2.18,
+     "p": 0.99
+    },
+    {
+     "w": "taught",
+     "start": 2.18,
+     "end": 2.36,
+     "p": 0.986
+    },
+    {
+     "w": "me",
+     "start": 2.36,
+     "end": 2.52,
+     "p": 0.998
+    },
+    {
+     "w": "to",
+     "start": 2.52,
+     "end": 2.64,
+     "p": 0.995
+    },
+    {
+     "w": "say,",
+     "start": 2.64,
+     "end": 2.82,
+     "p": 0.997
+    },
+    {
+     "w": "I",
+     "start": 2.9,
+     "end": 3.06,
+     "p": 0.181
+    },
+    {
+     "w": "love",
+     "start": 3.06,
+     "end": 3.3,
+     "p": 0.99
+    },
+    {
+     "w": "you",
+     "start": 3.3,
+     "end": 3.56,
+     "p": 0.999
+    },
+    {
+     "w": "in",
+     "start": 3.56,
+     "end": 3.72,
+     "p": 0.917
+    },
+    {
+     "w": "Swedish.",
+     "start": 3.72,
+     "end": 4.06,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.154.wav"
+  },
+  "c0698be9b162784feb8e8f054d5af62395fb688784c02798329d3cb0a42f9d73:small.en": {
+   "text": "So say it!",
+   "words": [
+    {
+     "w": "So",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.845
+    },
+    {
+     "w": "say",
+     "start": 0.28,
+     "end": 0.62,
+     "p": 0.757
+    },
+    {
+     "w": "it!",
+     "start": 0.62,
+     "end": 0.86,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.155.wav"
+  },
+  "1ba5d348742a1eebaedddbb6463d72ef6c3951fdc981c117846606ed1f9db8aa:small.en": {
+   "text": "I forget. It was a long time ago, but I meant it.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.917
+    },
+    {
+     "w": "forget.",
+     "start": 0.4,
+     "end": 0.86,
+     "p": 0.976
+    },
+    {
+     "w": "It",
+     "start": 1.42,
+     "end": 1.66,
+     "p": 0.985
+    },
+    {
+     "w": "was",
+     "start": 1.66,
+     "end": 1.76,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 1.76,
+     "end": 1.9,
+     "p": 0.992
+    },
+    {
+     "w": "long",
+     "start": 1.9,
+     "end": 2.06,
+     "p": 0.998
+    },
+    {
+     "w": "time",
+     "start": 2.06,
+     "end": 2.34,
+     "p": 0.999
+    },
+    {
+     "w": "ago,",
+     "start": 2.34,
+     "end": 2.64,
+     "p": 0.998
+    },
+    {
+     "w": "but",
+     "start": 2.94,
+     "end": 3.12,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 3.12,
+     "end": 3.26,
+     "p": 0.989
+    },
+    {
+     "w": "meant",
+     "start": 3.26,
+     "end": 3.46,
+     "p": 0.998
+    },
+    {
+     "w": "it.",
+     "start": 3.46,
+     "end": 3.72,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.156.wav"
+  },
+  "0ba1c82b3cfd26fd19c5da54073e3baffa90b7e6df3cfecb346c3ce04ed48d22:small.en": {
+   "text": "Yogelskade",
+   "words": [
+    {
+     "w": "Yogelskade",
+     "start": 0,
+     "end": 1.44,
+     "p": 0.438
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.157.wav"
+  },
+  "3d1acd18434f110bf04cfcbd0441d27cd1b76f9fa145c963e7d591a66874e301:small.en": {
+   "text": "How do you know that?",
+   "words": [
+    {
+     "w": "How",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.839
+    },
+    {
+     "w": "do",
+     "start": 0.2,
+     "end": 0.32,
+     "p": 0.991
+    },
+    {
+     "w": "you",
+     "start": 0.32,
+     "end": 0.44,
+     "p": 0.995
+    },
+    {
+     "w": "know",
+     "start": 0.44,
+     "end": 0.68,
+     "p": 0.991
+    },
+    {
+     "w": "that?",
+     "start": 0.68,
+     "end": 1.02,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.158.wav"
+  },
+  "2d59111a663d474d75b04d533488c85f8d99e92a27f62e40b668a269383643f6:small.en": {
+   "text": "Consulting.",
+   "words": [
+    {
+     "w": "Consulting.",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.273
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.159.wav"
+  },
+  "0ba1c82b3cfd26fd19c5da54073e3baffa90b7e6df3cfecb346c3ce04ed48d22:medium.en": {
+   "text": "Jörg Elsgårdet",
+   "words": [
+    {
+     "w": "Jörg",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.532
+    },
+    {
+     "w": "Elsgårdet",
+     "start": 0.64,
+     "end": 1.64,
+     "p": 0.366
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:15 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.157.wav"
   }
  },
  "rows": {
@@ -72263,6 +73043,335 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:13 AM MT"
+  },
+  "D1.154": {
+   "id": "D1.154",
+   "piece": "rest.D1.m14",
+   "take": "rest.D1.m14.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I dated a Swedish girl once. She taught me to say \"I love you\" in Swedish.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m14.take1.wav",
+    "start": 0.05,
+    "end": 4.525
+   },
+   "sha256": "3108219840d6ff51",
+   "first": {
+    "model": "small.en",
+    "heard": "I dated a Swedish girl once. She taught me to say, I love you in Swedish.",
+    "pass": true,
+    "want": [
+     "i",
+     "dated",
+     "a",
+     "swedish",
+     "girl",
+     "once",
+     "she",
+     "taught",
+     "me",
+     "to",
+     "say",
+     "i",
+     "love",
+     "you",
+     "in",
+     "swedish"
+    ],
+    "got": [
+     "i",
+     "dated",
+     "a",
+     "swedish",
+     "girl",
+     "once",
+     "she",
+     "taught",
+     "me",
+     "to",
+     "say",
+     "i",
+     "love",
+     "you",
+     "in",
+     "swedish"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:15 AM MT"
+  },
+  "D1.155": {
+   "id": "D1.155",
+   "piece": "rest.D1.m14",
+   "take": "rest.D1.m14.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "So say it.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m14.take1.wav",
+    "start": 4.58,
+    "end": 5.61
+   },
+   "sha256": "c0698be9b162784f",
+   "first": {
+    "model": "small.en",
+    "heard": "So say it!",
+    "pass": true,
+    "want": [
+     "so",
+     "say",
+     "it"
+    ],
+    "got": [
+     "so",
+     "say",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:15 AM MT"
+  },
+  "D1.156": {
+   "id": "D1.156",
+   "piece": "rest.D1.m14",
+   "take": "rest.D1.m14.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I forget. It was a long time ago, but I meant it.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m14.take1.wav",
+    "start": 5.74,
+    "end": 9.6
+   },
+   "sha256": "1ba5d348742a1eeb",
+   "first": {
+    "model": "small.en",
+    "heard": "I forget. It was a long time ago, but I meant it.",
+    "pass": true,
+    "want": [
+     "i",
+     "forget",
+     "it",
+     "was",
+     "a",
+     "long",
+     "time",
+     "ago",
+     "but",
+     "i",
+     "meant",
+     "it"
+    ],
+    "got": [
+     "i",
+     "forget",
+     "it",
+     "was",
+     "a",
+     "long",
+     "time",
+     "ago",
+     "but",
+     "i",
+     "meant",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:15 AM MT"
+  },
+  "D1.157": {
+   "id": "D1.157",
+   "piece": "rest.D1.m14",
+   "take": "rest.D1.m14.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Jag älskar dig.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m14.take1.wav",
+    "start": 9.76,
+    "end": 11.52
+   },
+   "sha256": "0ba1c82b3cfd26fd",
+   "first": {
+    "model": "small.en",
+    "heard": "Yogelskade",
+    "pass": false,
+    "want": [
+     "jag",
+     "lskar",
+     "dig"
+    ],
+    "got": [
+     "yogelskade"
+    ],
+    "missing": [
+     "jag",
+     "lskar",
+     "dig"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "yogelskade"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Jörg Elsgårdet",
+    "pass": false,
+    "want": [
+     "jag",
+     "lskar",
+     "dig"
+    ],
+    "got": [
+     "j",
+     "rg",
+     "elsg",
+     "rdet"
+    ],
+    "missing": [
+     "jag",
+     "lskar",
+     "dig"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "j",
+     "rg",
+     "elsg",
+     "rdet"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 11:15 AM MT"
+  },
+  "D1.158": {
+   "id": "D1.158",
+   "piece": "rest.D1.m14",
+   "take": "rest.D1.m14.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "How do you know that?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m14.take1.wav",
+    "start": 11.77,
+    "end": 13.63
+   },
+   "sha256": "3d1acd18434f110b",
+   "first": {
+    "model": "small.en",
+    "heard": "How do you know that?",
+    "pass": true,
+    "want": [
+     "how",
+     "do",
+     "you",
+     "know",
+     "that"
+    ],
+    "got": [
+     "how",
+     "do",
+     "you",
+     "know",
+     "that"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:15 AM MT"
+  },
+  "D1.159": {
+   "id": "D1.159",
+   "piece": "rest.D1.m14",
+   "take": "rest.D1.m14.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Consulting.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m14.take1.wav",
+    "start": 13.73,
+    "end": 14.68
+   },
+   "sha256": "2d59111a663d474d",
+   "first": {
+    "model": "small.en",
+    "heard": "Consulting.",
+    "pass": true,
+    "want": [
+     "consulting"
+    ],
+    "got": [
+     "consulting"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:15 AM MT"
   }
  }
 }

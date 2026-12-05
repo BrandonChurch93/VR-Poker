@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 405 cut files heard; 382 pass (19 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 26 not failed and named to listen to first.
+Counts: 411 cut files heard; 387 pass (19 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -22,7 +22,7 @@ None.
 | `B7.17` | rest9 | Raise. No reason. | Race. No reason. | Race. No reason. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `E2.05` | rest9 | After the draw it's two stacks a bet. That's when it hurts. | After the draw, it's two stacks of bet, that's when it hurts. | After the draw, it's two stacks of bet. Heh, that's when it hurts. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
-## Not failed, to listen to first, with what was heard (26)
+## Not failed, to listen to first, with what was heard (27)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -33,6 +33,7 @@ None.
 | `A13.01` | rest.A13.m02 | Who dealt this? | WHO DELT THIS?! | WHO DELT THIS?! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A4.07` | rest.A4.m03 | Sal, it's you. | So, it's you. | So, it's you. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `B3.05` | rest.B3.m02 | Ohh, that one stung. I felt it from here. | Oh, that one stung! I felt it from here! | Oh, that one stung! I felt it from here! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
+| `D1.157` | rest.D1.m14 | Jag älskar dig. | Yogelskade | Jörg Elsgårdet | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `D2.36` | rest.D2.m02 | How'd she take it? | And she'd take it. | Don't you think it? | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `D2.64` | rest.D2.m03 | I won it in spirit! | I WANT IT IN SPIRIT! | I WANT IT IN SPIRIT! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D2.67` | rest.D2.m03 | Deal the cards! | DEAL THE CODDS! | Steal the cards! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
@@ -62,7 +63,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (382)
+## Passed (387)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -197,6 +198,11 @@ None.
 | `D1.127` | rest.D1.m12 | She testified. | She testified. | not needed | passed |
 | `D1.149` | rest.D1.m13 | I'm a great dancer, ask anybody. | I'm a great dancer. Ask anybody. | not needed | passed |
 | `D1.150` | rest.D1.m13 | I asked. | I asked. | not needed | passed |
+| `D1.154` | rest.D1.m14 | I dated a Swedish girl once. She taught me to say "I love you" in Swedish. | I dated a Swedish girl once. She taught me to say, I love you in Swedish. | not needed | passed |
+| `D1.155` | rest.D1.m14 | So say it. | So say it! | not needed | passed |
+| `D1.156` | rest.D1.m14 | I forget. It was a long time ago, but I meant it. | I forget. It was a long time ago, but I meant it. | not needed | passed |
+| `D1.158` | rest.D1.m14 | How do you know that? | How do you know that? | not needed | passed |
+| `D1.159` | rest.D1.m14 | Consulting. | Consulting. | not needed | passed |
 | `D2.29` | rest.D2.m02 | I went out with a lady wrestler for a while — professional. The Velvet Hammer. | I went out with a lady wrestler for a while, professional, the Velvet Hammer. | not needed | passed |
 | `D2.30` | rest.D2.m02 | You're making that up. | Hahaha, you're making that up. | not needed | passed |
 | `D2.31` | rest.D2.m02 | I'm not! She could lift me over her head. She did it at dinner once. | I'm not! She could lift me over her head! She did it at dinner once. | not needed | passed |
