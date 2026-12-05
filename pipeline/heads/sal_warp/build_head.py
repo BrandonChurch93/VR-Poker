@@ -30,6 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "../../.."))
 sys.path.insert(0, HERE)
 import templates  # noqa: E402
+from target_surface import fit_skin_to_target  # noqa: E402
 
 CFG = json.load(open(os.path.join(ROOT, "config/showcase.json")))
 TPL = json.load(open(os.path.join(HERE, "template.json")))
@@ -518,8 +519,8 @@ class LipsOffTeeth:
         return make(0.0)
 
 
-def build_core(T):
-    """skin, mouth and teeth carried onto Donnie; the 67 shapes; lids kept off the eyeballs."""
+def build_core(T, target_mesh=None, target_landmarks=None, target_smooth=8):
+    """skin, mouth and teeth carried onto Sal; optional target surface fit; 68 shapes; lids kept off eyeballs."""
     warp, fitted = make_warp(T)
     V = T["verts"]
     part = T["part"].copy()
@@ -576,6 +577,14 @@ def build_core(T):
     P[skin_i, :2] = ax + v * (1 + t * (kk - 1))[:, None]
     P = clay_smooth(P, polys, part_k, eyeC)
     P = off_eyes(P, skin_i)
+    if target_mesh:
+        P, ts_stats = fit_skin_to_target(
+            P, polys, part_k, eyeC, target_mesh,
+            landmarks_path=target_landmarks, smooth_iters=target_smooth,
+            r_eye=R_EYE, mouth_z=D["mouthLineMm"],
+        )
+        P = off_eyes(P, skin_i)
+        fitted["targetSurface"] = ts_stats
     # how well the two views were met (MEASURED on the built skin)
     fit = {}
     mid = skin_i[np.abs(P[skin_i, 0]) < 0.6]
@@ -2230,10 +2239,15 @@ def build(tier, out_dir, core, record):
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    out_dir = argv[argv.index("--out") + 1] if "--out" in argv else os.path.join(ROOT, "out/work/sal_warp")
+    def _arg(flag, default=None):
+        return argv[argv.index(flag) + 1] if flag in argv else default
+    out_dir = _arg("--out", os.path.join(ROOT, "out/work/sal_warp"))
+    target_mesh = _arg("--target-mesh", None)
+    target_landmarks = _arg("--target-landmarks", None)
+    target_smooth = int(_arg("--target-smooth", "8"))
     os.makedirs(out_dir, exist_ok=True)
     T = load_template()
-    core = build_core(T)
+    core = build_core(T, target_mesh=target_mesh, target_landmarks=target_landmarks, target_smooth=target_smooth)
     record = dict(fitted=core["fitted"], names=len(core["names"]))
     for tier in ("film", "rough"):
         skin, pieces = build(tier, out_dir, core, record)
