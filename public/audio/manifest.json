@@ -5743,6 +5743,49 @@
     ]
    }
   },
+  "A9.17": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A9.17",
+     "seconds": 1.52,
+     "loop": null,
+     "lufs": -20.2,
+     "peakDb": -2.6,
+     "index": 0,
+     "id": "A9.17",
+     "take": 1,
+     "source": "audio/voice/cuts/A9.17.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.36
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "Two",
+      "start": 0.08,
+      "end": 0.24
+     },
+     {
+      "w": "pair,",
+      "start": 0.4,
+      "end": 0.72
+     },
+     {
+      "w": "baby.",
+      "start": 0.88,
+      "end": 1.28
+     }
+    ]
+   }
+  },
   "A10.18": {
    "kind": "line",
    "pieces": [
@@ -35661,6 +35704,84 @@
       },
       "lufs": -20.7,
       "timing": "public/audio/mp3/voice/A9.16.json"
+     }
+    }
+   },
+   {
+    "id": "A9.17",
+    "piece": "A9.17",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/A9.17.wav",
+    "gainDb": 0,
+    "seconds": 1.52,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.36
+     },
+     "firstWordAfterSound": 0.05,
+     "words": [
+      {
+       "w": "Two",
+       "start": 0.08,
+       "end": 0.24
+      },
+      {
+       "w": "pair,",
+       "start": 0.4,
+       "end": 0.72
+      },
+      {
+       "w": "baby.",
+       "start": 0.88,
+       "end": 1.28
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A9.17.ogg",
+      "bytes": 16058,
+      "sha256": "2f84903a5edf4271",
+      "seconds": 1.52,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 72960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.520 s on disk against 1.520 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.2,
+      "timing": "public/audio/opus/voice/A9.17.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A9.17.mp3",
+      "bytes": 12692,
+      "sha256": "5d388d0d99d4f44b",
+      "seconds": 1.52,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 72960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.520 s on disk against 1.520 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -2.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.4,
+      "timing": "public/audio/mp3/voice/A9.17.json"
      }
     }
    },
