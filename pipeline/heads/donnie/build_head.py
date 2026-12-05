@@ -875,6 +875,14 @@ def build_core(T):
     ld = D["lids"]
     lid_rec = {}
     lid_jobs = []
+    # SPEECH KEEPS THE SMILE'S MOUTH AND NOT ITS LIDS. Three visemes are mixes with a fifth to a third of the smile
+    # (speech_from_units.json). Once the smile lifts the lower lid and closes the eye's ends (lidForms below) those
+    # visemes did too: viseme_I drew the upper lid's outer end down 1.4 mm with every "ee" (0.5 before). A copy of
+    # each side's smile as it stands here, before the lids' work, goes through every later step beside the shape
+    # itself, is what the speech mixes take, and is then dropped: it is no shape of the file.
+    SPEECH_ONLY = "~speech"
+    for side in ("Left", "Right"):
+        shapes["mouthSmile" + side + SPEECH_ONLY] = shapes["mouthSmile" + side].copy()
     for c, nm in ((eyeC[0], "eyeBlinkLeft"), (eyeC[1], "eyeBlinkRight")):
         d = shapes[nm]
         reg = skin_i[(np.linalg.norm(P[skin_i] - c, axis=1) < 1.6 * R_EYE) & (P[skin_i, 1] < c[1])]
@@ -1231,8 +1239,11 @@ def build_core(T):
     for name, mix in SPEECH["mixes"].items():
         o = np.zeros_like(P)
         for k, w in mix.items():
-            o += w * (own[k] if k in own and k != "tongueOut" else shapes[k])
+            o += w * (own[k] if k in own and k != "tongueOut" else shapes.get(k + SPEECH_ONLY, shapes[k]))
         shapes[name] = lips.settle(name, lambda sh, o=o: o * sh)
+    for nm in [n for n in shapes if n.endswith(SPEECH_ONLY)]:
+        del shapes[nm]
+        lips.report.pop(nm, None)
     # The four faces are mixes of shapes, and a mix can lay a lid on the eye where no one shape does. Each face is
     # taken as a whole, its lids are put back off the eyeballs, and what that took goes into the shape named as its
     # carrier, on each side. (Lips against teeth in a mix are dealt with in the mix itself: see presets in donnie.json.)

@@ -146,5 +146,42 @@ for (const tier of ["film", "rough"]) {
       expect(counts.left.shut).toBe(0);
       expect(counts.right.shut).toBe(0);
     });
+
+    it("says which mesh casts on the glTF mesh as on its node, and names no material the film file does not", () => {
+      // The game's count reads `meshes[].extras.castShadow` (tests/scene.men.heads.test.ts) and three's loader reads the
+      // node's too: the word stood on the node alone, and the file read as 4 casting where the loader made 1 cast (B624).
+      const json = (f) => {
+        const b = readFileSync(f);
+        return JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString("utf8"));
+      };
+      const j = json(file);
+      let said = 0;
+      for (const node of j.nodes) {
+        if (node.mesh === undefined) continue;
+        const onNode = node.extras?.castShadow;
+        const onMesh = j.meshes[node.mesh].extras?.castShadow;
+        expect(onMesh, `${node.name}: the mesh's word against the node's`).toBe(onNode);
+        if (onNode !== undefined) said++;
+      }
+      if (tier === "rough") {
+        expect(said).toBe(ROUGH_CAPS.draws);
+        const film = new Set(json("public/assets/men/donnie-head.film.glb").materials.map((m) => m.name));
+        for (const m of j.materials) expect(film.has(m.name), `material ${m.name} is a name of the film file`).toBe(true);
+      }
+    });
   });
 }
+
+describe("Donnie's laughing eyes, as donnie.json sets them", () => {
+  it("mixes the lids' ends with the blink by shares that add up to 1 at the values the open laugh plays", () => {
+    const d = JSON.parse(readFileSync("pipeline/heads/donnie/donnie.json", "utf8"));
+    const ends = d.lidForms.endsClose;
+    let sum = 0;
+    for (const [shape, share] of Object.entries(ends.shapes)) sum += share * ends.playedAt[shape];
+    expect(sum).toBeCloseTo(1, 2);
+    const laugh = d.presets["open laugh"];
+    for (const [shape, value] of Object.entries(ends.playedAt)) {
+      expect(laugh[shape + "Left"] ?? laugh[shape], `${shape} in the open laugh`).toBeCloseTo(value, 3);
+    }
+  });
+});

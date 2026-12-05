@@ -1028,7 +1028,7 @@
  },
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 9215100,
+  "bytes": 9210528,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -1532,11 +1532,11 @@
   },
   "viseme_SS": {
    "worstStretch": 7.78,
-   "worstSqueeze": 0.048,
-   "stretch99": 1.54,
-   "squeeze01": 0.72,
-   "stretchedShare": 0.0512,
-   "squeezedShare": 0.0385
+   "worstSqueeze": 0.499,
+   "stretch99": 1.526,
+   "squeeze01": 0.721,
+   "stretchedShare": 0.0505,
+   "squeezedShare": 0.0374
   },
   "viseme_nn": {
    "worstStretch": 6.999,
@@ -1564,19 +1564,19 @@
   },
   "viseme_E": {
    "worstStretch": 17.095,
-   "worstSqueeze": 0.047,
-   "stretch99": 1.806,
-   "squeeze01": 0.693,
-   "stretchedShare": 0.0695,
-   "squeezedShare": 0.0432
+   "worstSqueeze": 0.528,
+   "stretch99": 1.802,
+   "squeeze01": 0.694,
+   "stretchedShare": 0.0685,
+   "squeezedShare": 0.0422
   },
   "viseme_I": {
    "worstStretch": 10.491,
-   "worstSqueeze": 0.274,
-   "stretch99": 1.657,
-   "squeeze01": 0.67,
-   "stretchedShare": 0.0831,
-   "squeezedShare": 0.0481
+   "worstSqueeze": 0.456,
+   "stretch99": 1.637,
+   "squeeze01": 0.676,
+   "stretchedShare": 0.0812,
+   "squeezedShare": 0.0447
   },
   "viseme_O": {
    "worstStretch": 18.397,
@@ -2205,7 +2205,7 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2664212,
+  "bytes": 2662652,
   "blenderPoints": {
    "head": 4507,
    "teeth_upper": 249,
