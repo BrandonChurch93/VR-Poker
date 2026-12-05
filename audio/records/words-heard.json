@@ -14876,6 +14876,66 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:17 AM MT",
    "file": "out/work/sound/rest-cuts/A5.15.take1/A5.15.wav"
+  },
+  "ff743eb3ae0add79e21ed7aba4dee6bd1faa50d7dd1dccec99ce30408140b498:small.en": {
+   "text": "3 3",
+   "words": [
+    {
+     "w": "3",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.575
+    },
+    {
+     "w": "3",
+     "start": 0.54,
+     "end": 1.54,
+     "p": 0.427
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:18 AM MT",
+   "file": "audio/voice/source/A5.09.take1.wav"
+  },
+  "3879867ee9598a023c51fa1f895f5ae3cedf6d4adabe7035fccf560c67659644:small.en": {
+   "text": "Three. Three.",
+   "words": [
+    {
+     "w": "Three.",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.25
+    },
+    {
+     "w": "Three.",
+     "start": 1.14,
+     "end": 1.44,
+     "p": 0.97
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:18 AM MT",
+   "file": "out/work/sound/rest-cuts/A5.09.take1/A5.09.wav"
+  },
+  "3879867ee9598a023c51fa1f895f5ae3cedf6d4adabe7035fccf560c67659644:medium.en": {
+   "text": "three three",
+   "words": [
+    {
+     "w": "three",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.674
+    },
+    {
+     "w": "three",
+     "start": 0.52,
+     "end": 1.42,
+     "p": 0.681
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:18 AM MT",
+   "file": "out/work/sound/rest-cuts/A5.09.take1/A5.09.wav"
   }
  },
  "rows": {
