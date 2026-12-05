@@ -7,6 +7,7 @@
 // 4. WebXR reader (jointsFromXR / headFromXR), source head, finger NaN immunity, and watch-hold cancellation on loss.
 // 5. Two-run bit-exact determinism when replaying a mixed source-switching + tracking-loss stream twice.
 import { describe, expect, it } from "vitest";
+import { setPictureTOnce } from "./hands.helpers";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { createRandom } from "../src/core/random";
@@ -24,7 +25,6 @@ import { handsSystem, moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { FAN_ID, system as tableSystem } from "../src/scenes/table";
 import { TABLE } from "../src/scenes/table/layout";
-import { setPictureT } from "../src/scenes/table/setup";
 
 const HEAD_POSE: Pose = { p: [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3], q: [0, 0, 0, 1] };
 
@@ -105,7 +105,7 @@ describe("WebXR tracking-loss mid-grab release", () => {
       );
 
       const engine = createEngine({ seed: 13, config, systems: [handsSystem(tablePort), tableSystem], source });
-      setPictureT(engine.world.things);
+      setPictureTOnce(engine.world);
 
       // Locate target prop shape on the real table
       const targetId =
@@ -242,7 +242,7 @@ describe("mid-game input-source switching (tracked <-> controller <-> desktop)",
     };
 
     const engine = createEngine({ seed: 13, config, systems: [handsSystem(tablePort), tableSystem], source: xrHybridSource });
-    setPictureT(engine.world.things);
+    setPictureTOnce(engine.world);
 
     const chipId = topChipStackId(engine.world);
     const chipShape = tablePort.shape(engine.world, chipId)!;
@@ -487,7 +487,7 @@ describe("two-run bit-exact determinism across source switching and tracking los
       let lastXr = first;
 
       const engine = createEngine({ seed: 13, config, systems: [handsSystem(tablePort), tableSystem] });
-      setPictureT(engine.world.things);
+      setPictureTOnce(engine.world);
 
       const chipId = tablePort.playerMoney(engine.world)[0]!.id;
       const chipShape = tablePort.shape(engine.world, chipId)!;

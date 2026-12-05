@@ -16,6 +16,13 @@ export interface HandMore {
   thingFrom: Pose | null;
   /** This hold began on the felt with a flat thing: two stages. */
   twoStage: boolean;
+  /**
+   * 0 to 1: how far the thumb has gone over into its hold round a thing that lies across the palm (skeleton.ts,
+   * HAND.thumbAround). Not 0 only while a whole-hand core grip holds its thing; whoever draws the hand passes it on.
+   */
+  around?: number;
+  /** This hold is a whole-hand core grip (grips.ts, wrapGrip): the thing was taken with its own axis across the palm. */
+  wrapped?: boolean;
   /** The tick the fingers last closed (a pinch or a fist began), -1 before any. */
   closedAt: number;
   /** 0 empty or settled into the grip; 1 the first stage of a flat thing (fingertips slide it up off the felt); 2 closing into the grip. */

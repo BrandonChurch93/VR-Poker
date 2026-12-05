@@ -177,7 +177,8 @@ export const buildHands = (stage: Stage): HandsDrawer => {
         clamp01(hand?.curl?.[3] ?? 0),
         clamp01(hand?.curl?.[4] ?? 0),
       ];
-      const j = jointsOf(side, safeWrist, safePinch, safeCurl);
+      const around = world.hands.more?.[side]?.around;
+      const j = jointsOf(side, safeWrist, safePinch, safeCurl, typeof around === "number" && Number.isFinite(around) ? around : 0);
       d.joints.forEach((m, i) => m.position.set(j[i * 7], j[i * 7 + 1], j[i * 7 + 2]));
       d.bones.forEach((m, i) => {
         const [from, to] = BONES[i];

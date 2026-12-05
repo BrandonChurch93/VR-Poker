@@ -34,6 +34,20 @@ export const reachTurn = (side: HandSide, c: ShowcaseConfig, target: Vec3, palm:
   const h = norm([target[0] - s[0], 0, target[2] - s[2]]);
   return qFacing([h[0] * Math.cos(pitch), Math.sin(pitch), h[2] * Math.cos(pitch)], [0, palm === "down" ? -1 : 1, 0]);
 };
+/**
+ * The palm to a thing's side and the thumb up (grip.reach "side"): fingers level, from the shoulder toward a point on
+ * the table, so a thing that stands lies across the palm and keeps standing in the hand.
+ */
+export const sideTurn = (side: HandSide, c: ShowcaseConfig, target: Vec3): Quat => {
+  const s = shoulder(side, c);
+  const h = norm([target[0] - s[0], 0, target[2] - s[2]]);
+  // the palm faces across the body: up x fingers for the right hand, fingers x up for the left
+  const palm: Vec3 = side === "right" ? [h[2], 0, -h[0]] : [-h[2], 0, h[0]];
+  return qFacing(h, palm);
+};
+/** The turn a grip reaches and carries with. */
+const turnFor = (grip: Grip, side: HandSide, c: ShowcaseConfig, target: Vec3, palm: "down" | "up" = "down"): Quat =>
+  grip.reach === "side" ? sideTurn(side, c, target) : reachTurn(side, c, target, palm);
 /** The wrist place that puts a point of the hand's frame on a point of the room. */
 export const wristFor = (q: Quat, local: Vec3, room: Vec3): Vec3 => sub(room, rot(q, local));
 
@@ -50,13 +64,13 @@ export const closedFor = (grip: Grip): { pinch: number; curl: FiveFingers } => (
 /** The wrist that takes a thing where it is. */
 export const graspPose = (side: HandSide, c: ShowcaseConfig, shape: ThingShape, q?: Quat): HandPose => {
   const grip = gripFor(side, shape);
-  const turn = q ?? reachTurn(side, c, shape.p);
+  const turn = q ?? turnFor(grip, side, c, shape.p);
   return { p: wristFor(turn, grip.thingInHand.p, shape.p), q: turn, pinch: 0, curl: CURLS.open };
 };
 /** The wrist that has a held thing's centre at `at`, the palm down or up. */
 export const carryPose = (side: HandSide, c: ShowcaseConfig, shape: ThingShape, at: Vec3, palm: "down" | "up" = "down"): HandPose => {
   const grip = gripFor(side, shape);
-  const q = reachTurn(side, c, at, palm);
+  const q = turnFor(grip, side, c, at, palm);
   return { p: wristFor(q, grip.thingInHand.p, at), q, ...closedFor(grip) };
 };
 /** The fan held up to look: fingers up, the palm (and the faces) to the player's eyes. */

@@ -35,6 +35,15 @@ export const HAND = {
   thumbWrap: { cmcX: 0.64, cmcY: 0.12, mcpX: -0.18, mcpY: 0.44, ipX: -0.10, ipY: 0.48 },
   /** Smooth C1 thumb clearance arc (rad) active only for curl in (0.48, 0.60) — identically 0 for open/rest/grips/pinch (<= 0.48) and fist (>= 0.60) — preventing mid-transition thumb/index snap. */
   thumbTransitionArc: { cmcX: -0.22, cmcY: 0.34, mcpY: 0.18 },
+  /**
+   * The thumb round a thing that lies across the palm (the whole-hand core grips, src/hands/grips.ts). Its base stands
+   * out of the palm on the wrist's side of the thing (`cmcX`, turned `cmcY` toward the fingers) and stays there: the
+   * clay's web between thumb and forefinger rides on that bone, and a wider swing drags it through the hand (MEASURED,
+   * pass 25: at 1.9 rad the web was 12 mm inside a held glass). The middle bone goes from laid back (`mcpOpen`) to
+   * `mcpClosed` and the end bone hooks under the thing (`ipX` at full curl) as the thumb's curl goes 0 to 1.
+   * Used only where a caller gives `around` > 0.
+   */
+  thumbAround: { cmcX: 1.1, cmcY: 0.9, mcpOpen: 0.3, mcpClosed: -0.2, ipX: -1.5 },
   tipRadius: 0.0095,
   knuckleRadius: 0.0115,
   wristRadius: 0.026,
@@ -58,8 +67,27 @@ const smoothstep01 = (x: number): number => {
 export const fingerAdductAngle = (finger: number, curl: number): number =>
   smoothstep01((curl - 0.35) / 0.55) * HAND.fistAdduct[finger - 1];
 
-/** Thumb CMC, MCP and IP wrist-space rotation angles (rad) for `curl` in [0, 1]. */
-export const thumbJointAngles = (curl: number) => {
+/**
+ * Thumb CMC, MCP and IP wrist-space rotation angles (rad) for `curl` in [0, 1].
+ * `around` (0 to 1, left out: 0) carries the thumb over into the hold round a thing across the palm (HAND.thumbAround).
+ */
+export const thumbJointAngles = (curl: number, around = 0) => {
+  const free = thumbFreeAngles(curl);
+  const a = clamp01(around);
+  if (a === 0) return free;
+  const c = clamp01(curl);
+  const A = HAND.thumbAround;
+  const mix = (x: number, y: number) => x + (y - x) * a;
+  return {
+    cmcX: mix(free.cmcX, A.cmcX),
+    cmcY: mix(free.cmcY, A.cmcY),
+    mcpX: mix(free.mcpX, A.mcpOpen + (A.mcpClosed - A.mcpOpen) * c),
+    mcpY: mix(free.mcpY, 0),
+    ipX: mix(free.ipX, A.ipX * c),
+    ipY: mix(free.ipY, 0),
+  };
+};
+const thumbFreeAngles = (curl: number) => {
   const c = clamp01(curl);
   const opp = Math.min(c / 0.45, 1);
   const wrap = smoothstep01((c - 0.45) / 0.15);
@@ -111,10 +139,10 @@ const thumbFrame = (side: HandSide) => {
   return { d0, d1, base: [t * HAND.thumbBase[0], HAND.thumbBase[1], HAND.thumbBase[2]] as Vec3 };
 };
 /** The four points of the thumb in the hand's frame: base, two joints, tip. */
-export const thumbChain = (side: HandSide, curl: number): Vec3[] => {
+export const thumbChain = (side: HandSide, curl: number, around = 0): Vec3[] => {
   const t = THUMB_SIDE(side);
   const { d0, base } = thumbFrame(side);
-  const a = thumbJointAngles(curl);
+  const a = thumbJointAngles(curl, around);
   const q1 = qMul(qAxis([-1, 0, 0], a.cmcX), qAxis([0, t, 0], a.cmcY));
   const q2 = qMul(qMul(qAxis([-1, 0, 0], a.mcpX), qAxis([0, t, 0], a.mcpY)), q1);
   const q3 = qMul(qMul(qAxis([-1, 0, 0], a.ipX), qAxis([0, t, 0], a.ipY)), q2);
@@ -190,9 +218,9 @@ export interface HandPoints {
 export const pinchPointLocal = (side: HandSide): Vec3 => scale(add(thumbChain(side, PINCH.thumb)[3], fingerChain(side, 1, PINCH.index)[3]), 0.5);
 export const palmPointLocal = (side: HandSide): Vec3 => [THUMB_SIDE(side) * -0.003, -0.028, -0.056];
 
-export const handPoints = (side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers): HandPoints => {
+export const handPoints = (side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers, around = 0): HandPoints => {
   const c = shownCurls(pinch, curl);
-  const tips = [toRoom(wrist, thumbChain(side, c[0])[3])];
+  const tips = [toRoom(wrist, thumbChain(side, c[0], around)[3])];
   const knuckles: Vec3[] = [];
   for (let f = 1; f <= 4; f++) {
     const chain = fingerChain(side, f, c[f]);
@@ -246,7 +274,7 @@ const boneTurn = (forward: Vec3, palmward: Vec3): Quat => {
 };
 
 /** The 25 joints, 7 numbers each (place, then rotation), in room space: what a headset's hand gives. */
-export const jointsOf = (side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers): number[] => {
+export const jointsOf = (side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers, around = 0): number[] => {
   const c = shownCurls(pinch, curl);
   const out: number[] = [];
   const palm = rot(wrist.q, [0, -1, 0]);
@@ -256,7 +284,7 @@ export const jointsOf = (side: HandSide, wrist: Pose, pinch: number, curl: FiveF
     out.push(p[0], p[1], p[2], q[0], q[1], q[2], q[3]);
   };
   put([0, 0, 0], null);
-  const th = thumbChain(side, c[0]);
+  const th = thumbChain(side, c[0], around);
   put(th[0], th[1]);
   put(th[1], th[2]);
   put(th[2], th[3]);

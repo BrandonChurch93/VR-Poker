@@ -14,6 +14,11 @@ export interface ClayHandRig {
   root: THREE.Object3D;
   bones: Record<string, THREE.Bone>;
   restQ: Record<string, THREE.Quaternion>;
+  /**
+   * The bone the sleeve follows (the cuff, its button, the watch): the bend of the wrist. Not one of the hand's 25
+   * joints, so it is kept out of `bones`. Absent on a root with no wrist bone or no skinned mesh.
+   */
+  forearm?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
 }
 
 interface ClayScratch {
@@ -58,7 +63,7 @@ export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
   root.updateMatrixWorld(true);
   root.traverse((o) => {
     const bone = o as THREE.Bone;
-    if (bone.isBone) {
+    if (bone.isBone && bone.name !== FOREARM) {
       bones[bone.name] = bone;
       restQ[bone.name] = bone.quaternion.clone();
     }
@@ -79,7 +84,98 @@ export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
       mesh.frustumCulled = false;
     }
   });
-  return { root, bones, restQ };
+  const rig: ClayHandRig = { root, bones, restQ };
+  splitForearm(rig);
+  return rig;
+}
+
+/** The name of the bone the sleeve follows. */
+const FOREARM = "forearm";
+
+/** Where along the hand's z (wrist 0, fingers at minus, the arm at plus) the clay passes from the hand to the forearm, metres. */
+const FOREARM_BLEND = { from: -0.004, to: 0.03 } as const;
+/** The meshes that are the sleeve's and go with the forearm whole: they are stiff, or they are cloth round the arm. */
+const SLEEVE = /cuff|button|watch/i;
+
+/**
+ * Gives the rig a `forearm` bone at the wrist, so the sleeve can stand at an angle to the hand (the bend of the wrist).
+ * The cuff, its button and the watch follow the forearm alone, whole. The clay follows the hand, and passes over to the forearm along
+ * FOREARM_BLEND, inside the cuff. At rest the forearm is where the wrist is, so nothing moves until it is turned.
+ * A root with no wrist bone or no skinned mesh is left as it is.
+ */
+function splitForearm(rig: ClayHandRig): void {
+  const wrist = rig.bones["wrist"];
+  if (!wrist || !wrist.parent) return;
+  const had = wrist.parent.children.find((o) => (o as THREE.Bone).isBone && o.name === FOREARM) as THREE.Bone | undefined;
+  if (had) {
+    // this root's rest was taken before: the bone and the weights are already made
+    had.position.copy(wrist.position);
+    had.quaternion.copy(wrist.quaternion);
+    rig.forearm = { bone: had, restQ: had.quaternion.clone(), restP: had.position.clone() };
+    return;
+  }
+  const meshes: THREE.SkinnedMesh[] = [];
+  rig.root.traverse((o) => {
+    const m = o as THREE.SkinnedMesh;
+    if (m.isSkinnedMesh && m.skeleton && m.skeleton.bones.includes(wrist)) meshes.push(m);
+  });
+  if (meshes.length === 0) return;
+  const forearm = new (wrist.constructor as new () => THREE.Bone)();
+  forearm.name = FOREARM;
+  forearm.position.copy(wrist.position);
+  forearm.quaternion.copy(wrist.quaternion);
+  forearm.scale.copy(wrist.scale);
+  wrist.parent.add(forearm);
+  forearm.updateMatrixWorld(true);
+  const made = new Map<THREE.Skeleton, THREE.Skeleton>();
+  for (const mesh of meshes) {
+    const old = mesh.skeleton;
+    const at = old.bones.indexOf(wrist);
+    const to = old.bones.length;
+    let next = made.get(old);
+    if (!next) {
+      const Skeleton = old.constructor as new (bones: THREE.Bone[], inverses: THREE.Matrix4[]) => THREE.Skeleton;
+      next = new Skeleton([...old.bones, forearm], [...old.boneInverses.map((m) => m.clone()), old.boneInverses[at]!.clone()]);
+      made.set(old, next);
+    }
+    const geo = mesh.geometry;
+    const index = geo.getAttribute("skinIndex") as THREE.BufferAttribute | undefined;
+    const weight = geo.getAttribute("skinWeight") as THREE.BufferAttribute | undefined;
+    const place = geo.getAttribute("position") as THREE.BufferAttribute | undefined;
+    if (index && weight && place && geo.userData.clayForearm === undefined) {
+      const sleeve = SLEEVE.test(mesh.name) || SLEEVE.test(geo.name);
+      for (let i = 0; i < index.count; i++) {
+        let share = 1;
+        if (!sleeve) {
+          const k = (place.getZ(i) - FOREARM_BLEND.from) / (FOREARM_BLEND.to - FOREARM_BLEND.from);
+          const c = Math.max(0, Math.min(1, k));
+          share = c * c * (3 - 2 * c);
+        }
+        if (share <= 0) continue;
+        for (let c = 0; c < 4; c++) {
+          if (index.getComponent(i, c) !== at) continue;
+          const w = weight.getComponent(i, c);
+          if (w <= 0) continue;
+          if (share >= 1) {
+            index.setComponent(i, c, to);
+            continue;
+          }
+          let free = -1;
+          for (let f = 0; f < 4; f++) if (f !== c && weight.getComponent(i, f) <= 1e-5) free = f;
+          if (free < 0) continue;
+          weight.setComponent(i, c, w * (1 - share));
+          index.setComponent(i, free, to);
+          weight.setComponent(i, free, w * share);
+        }
+      }
+      index.needsUpdate = true;
+      weight.needsUpdate = true;
+      geo.userData.clayForearm = to;
+    }
+    mesh.bind(next, mesh.bindMatrix);
+  }
+  for (const old of made.keys()) old.dispose();
+  rig.forearm = { bone: forearm, restQ: forearm.quaternion.clone(), restP: forearm.position.clone() };
 }
 
 /**
@@ -92,6 +188,13 @@ export function poseClayHand(
   wrist: Pose,
   pinch: number,
   curl: FiveFingers,
+  /** 0 to 1: the thumb carried over into its hold round a thing across the palm (skeleton.ts, HAND.thumbAround). */
+  around = 0,
+  /**
+   * Where the forearm (the sleeve) is, in the hand's own frame: the bend of the wrist. Left out, the sleeve runs
+   * straight on from the hand.
+   */
+  forearm?: Pose,
 ): Record<string, number> {
   if (disposedClayRigs.has(rig)) return {};
   const { root, bones, restQ } = rig;
@@ -105,6 +208,13 @@ export function poseClayHand(
   const safeQ = wrist?.q ? qSafe(wrist.q) : ([0, 0, 0, 1] as const);
   root.position.set(safeCoord(wrist?.p?.[0]), safeCoord(wrist?.p?.[1]), safeCoord(wrist?.p?.[2]));
   root.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
+  const sleeve = rig.forearm;
+  if (sleeve) {
+    // the forearm's rest is the wrist's: the hand's frame turned onto the bone's own axes
+    const fq = forearm?.q ? qSafe(forearm.q) : ([0, 0, 0, 1] as const);
+    sleeve.bone.quaternion.set(fq[0], fq[1], fq[2], fq[3]).multiply(sleeve.restQ);
+    sleeve.bone.position.set(safeCoord(forearm?.p?.[0]), safeCoord(forearm?.p?.[1]), safeCoord(forearm?.p?.[2])).add(sleeve.restP);
+  }
   root.updateMatrixWorld(true);
 
   const scratch = getScratch(rig);
@@ -136,7 +246,7 @@ export function poseClayHand(
   }
 
   const tc = c[0];
-  const ta = thumbJointAngles(tc);
+  const ta = thumbJointAngles(tc, around);
   rotateBoneWristAxis("thumb-metacarpal", [0, t, 0], ta.cmcY);
   rotateBoneWristAxis("thumb-metacarpal", [-1, 0, 0], ta.cmcX);
   rotateBoneWristAxis("thumb-phalanx-proximal", [0, t, 0], ta.mcpY);
@@ -156,7 +266,7 @@ export function poseClayHand(
     const err = Math.hypot(scratch.wp.x - expectedLocal[0], scratch.wp.y - expectedLocal[1], scratch.wp.z - expectedLocal[2]) * 1000;
     tipErrorsMm[boneName] = Number(err.toFixed(2));
   };
-  checkTip("thumb-tip", thumbChain(side, tc)[3]);
+  checkTip("thumb-tip", thumbChain(side, tc, around)[3]);
   for (let fi = 0; fi < 4; fi++) {
     checkTip(`${CLAY_FINGERS[fi]}-tip`, fingerChain(side, fi + 1, c[fi + 1])[3]);
   }
@@ -211,4 +321,5 @@ export function disposeClayHandRig(rig: ClayHandRig): void {
   rigScratch.delete(rig);
   for (const key of Object.keys(rig.bones)) delete rig.bones[key];
   for (const key of Object.keys(rig.restQ)) delete rig.restQ[key];
+  delete rig.forearm;
 }
