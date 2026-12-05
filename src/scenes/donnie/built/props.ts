@@ -1,6 +1,7 @@
 // DONNIE'S SEAT-SIDE TABLE PROPS (card fan in left hand, whiskey rocks glass on table / in right hand).
 // Pure Three.js with no browser-only drawing so both the live room and Node tests run and measure it directly.
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { SEATS, TABLE } from "../../table/layout";
 import type { Clip } from "./man";
 import type { Now } from "./played";
@@ -76,7 +77,39 @@ export const donniePropsStateAt = (now: Now, clips: ReadonlyMap<string, Clip>): 
   return { cards, glass };
 };
 
-/** Vintage 5-card poker fan matching V1/V2 (ivory border + deep crimson diamond backs). */
+/** The fan's three colours and how rough each is, left to right in the atlas: the ivory card, its back, the back's inset. */
+const CARD_SWATCHES = [
+  { colour: 0xeae2d2, roughness: 0.72 },
+  { colour: 0x6b2232, roughness: 0.68 },
+  { colour: 0xc9b49a, roughness: 0.72 },
+] as const;
+/** The atlas is four texels wide (a power of two); the fourth repeats the third and no corner reads it. */
+const CARD_ATLAS_WIDTH = 4;
+
+/** One texel a swatch, read at its middle and never blended with its neighbour. */
+const swatchTexture = (name: string, texel: (i: number) => [number, number, number], colour: boolean): THREE.DataTexture => {
+  const data = new Uint8Array(CARD_ATLAS_WIDTH * 4);
+  for (let i = 0; i < CARD_ATLAS_WIDTH; i++) data.set([...texel(Math.min(i, CARD_SWATCHES.length - 1)), 255], i * 4);
+  const t = new THREE.DataTexture(data, CARD_ATLAS_WIDTH, 1, THREE.RGBAFormat);
+  t.name = name;
+  t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  t.magFilter = THREE.NearestFilter;
+  t.minFilter = THREE.NearestFilter;
+  t.generateMipmaps = false;
+  t.needsUpdate = true;
+  return t;
+};
+
+/**
+ * Vintage 5-card poker fan matching V1/V2 (ivory border + deep crimson diamond backs).
+ *
+ * The fan is ONE mesh with ONE material (the lead's ruling B373, Dec 4, 2026, made in the whole-game join): each
+ * card's ivory box, its back and the back's inset are merged where they stood, and an atlas of three texels
+ * gives each the colour and the roughness its own material gave it before. It was fifteen meshes: 15 draws,
+ * and 15 more in the lamp's shadow pass (MEASURED on the join 6656f9c2, rough, room.v1); it is now 1 and 1.
+ * Same shapes, same places, same colours: 80 triangles. Inside the mesh the box comes first, then the back,
+ * then the inset, so where two lie at the same depth the later one is the one seen, as it was meant.
+ */
 const buildCardFan = (): THREE.Group => {
   const group = new THREE.Group();
   group.name = "donnie_prop_cards";
@@ -85,57 +118,56 @@ const buildCardFan = (): THREE.Group => {
   const cardH = 0.088;
   const cardT = 0.0008;
 
-  const borderMat = new THREE.MeshStandardMaterial({
-    name: "donnie.prop.card_ivory",
-    color: new THREE.Color(0xeae2d2),
-    roughness: 0.72,
+  const atlas = swatchTexture("donnie.prop.cards.atlas", (i) => {
+    const c = CARD_SWATCHES[i].colour;
+    return [(c >> 16) & 255, (c >> 8) & 255, c & 255];
+  }, true);
+  // Roughness is read from the green channel and multiplied by the material's own roughness (1 here).
+  const roughAtlas = swatchTexture("donnie.prop.cards.roughness", (i) => {
+    const r = Math.round(CARD_SWATCHES[i].roughness * 255);
+    return [r, r, r];
+  }, false);
+  const mat = new THREE.MeshStandardMaterial({
+    name: "donnie.prop.cards",
+    map: atlas,
+    roughnessMap: roughAtlas,
+    roughness: 1,
     metalness: 0.0,
   });
-  const backMat = new THREE.MeshStandardMaterial({
-    name: "donnie.prop.card_back",
-    color: new THREE.Color(0x6b2232),
-    roughness: 0.68,
-    metalness: 0.0,
-  });
-  const pipMat = new THREE.MeshStandardMaterial({
-    name: "donnie.prop.card_pattern",
-    color: new THREE.Color(0xc9b49a),
-    roughness: 0.72,
-    metalness: 0.0,
-  });
-
-  const bodyGeo = new THREE.BoxGeometry(cardW, cardH, cardT);
-  const backGeo = new THREE.PlaneGeometry(cardW * 0.84, cardH * 0.86);
-  const insetGeo = new THREE.PlaneGeometry(cardW * 0.56, cardH * 0.60);
+  /** A copy of a shape whose every corner reads one swatch, put where the shape stood under the fan. */
+  const part = (shape: THREE.BufferGeometry, swatch: number, at: THREE.Matrix4): THREE.BufferGeometry => {
+    const uv = shape.getAttribute("uv");
+    for (let corner = 0; corner < uv.count; corner++) uv.setXY(corner, (swatch + 0.5) / CARD_ATLAS_WIDTH, 0.5);
+    shape.clearGroups();
+    shape.applyMatrix4(at);
+    return shape;
+  };
 
   const count = 5;
+  const boxes: THREE.BufferGeometry[] = [];
+  const backs: THREE.BufferGeometry[] = [];
+  const insets: THREE.BufferGeometry[] = [];
   for (let i = 0; i < count; i++) {
     const u = i / (count - 1) - 0.5; // -0.5 .. +0.5
-    const card = new THREE.Group();
-    card.name = `donnie_card_${i + 1}`;
-
-    const mesh = new THREE.Mesh(bodyGeo, borderMat);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    card.add(mesh);
-
+    // Pivot fan cleanly around bottom-center grip point: the pivot's place and turn, then the card lifted above it.
+    const pivot = new THREE.Matrix4().compose(
+      new THREE.Vector3(u * 0.012, 0, -i * 0.0014),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -u * 0.52)),
+      new THREE.Vector3(1, 1, 1),
+    );
+    const card = pivot.clone().multiply(new THREE.Matrix4().makeTranslation(0, cardH * 0.44, 0));
+    boxes.push(part(new THREE.BoxGeometry(cardW, cardH, cardT), 0, card));
     // Patterned back (+Z side faces outward toward the table/player when held in left hand)
-    const back = new THREE.Mesh(backGeo, backMat);
-    back.position.z = cardT * 0.52;
-    card.add(back);
-
-    const inset = new THREE.Mesh(insetGeo, pipMat);
-    inset.position.z = cardT * 0.56;
-    card.add(inset);
-
-    // Pivot fan cleanly around bottom-center grip point
-    const pivot = new THREE.Group();
-    pivot.position.set(u * 0.012, 0, -i * 0.0014);
-    pivot.rotation.z = -u * 0.52;
-    card.position.set(0, cardH * 0.44, 0);
-    pivot.add(card);
-    group.add(pivot);
+    backs.push(part(new THREE.PlaneGeometry(cardW * 0.84, cardH * 0.86), 1, card.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, cardT * 0.52))));
+    insets.push(part(new THREE.PlaneGeometry(cardW * 0.56, cardH * 0.60), 2, card.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, cardT * 0.56))));
   }
+  const shapes = [...boxes, ...backs, ...insets];
+  const cards = new THREE.Mesh(mergeGeometries(shapes, false), mat);
+  for (const shape of shapes) shape.dispose();
+  cards.name = "donnie_cards";
+  cards.castShadow = true;
+  cards.receiveShadow = true;
+  group.add(cards);
 
   return group;
 };
@@ -362,7 +394,13 @@ export const attachDonnieProps = (
       grp.parent?.remove(grp);
     }
     for (const g of geos) g.dispose();
-    for (const m of mats) m.dispose();
+    for (const m of mats) {
+      // The fan's two atlases are this file's own; nothing else holds them.
+      const std = m as THREE.MeshStandardMaterial;
+      std.map?.dispose();
+      std.roughnessMap?.dispose();
+      m.dispose();
+    }
   };
 
   return { cards, glass, state, apply, measure, dispose };

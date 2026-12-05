@@ -1,4 +1,4 @@
-// The whole-game join: the men's held cards as ONE mesh with ONE material each (the lead's ruling
+// The whole-game join: Vince's and Donnie's held cards as ONE mesh with ONE material each (the lead's ruling
 // B373, Dec 4, 2026; src/scenes/vince/puppet/props.ts, src/scenes/donnie/built/props.ts). Each fan was a mesh
 // or three a card with a material a side; the join merged them and put the colours into an atlas of texels.
 // What is held here: the merged fan has the same corners at the same places, each with the colour and the
@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { config } from "../src/core/config";
 import type { Body } from "../src/faces/body";
+import { attachDonnieProps } from "../src/scenes/donnie/built/props";
 import { attachVinceProps } from "../src/scenes/vince/puppet/props";
 
 type Corner = { at: THREE.Vector3; colour: number; roughness: number };
@@ -120,6 +121,51 @@ describe("the men's held cards are one mesh with one material each (whole-game j
     // The fan's own place in the hand is as it was.
     expect(props.cardFan.position.toArray()).toEqual([0.0, 0.05, 0.02]);
     expect([props.cardFan.rotation.x, props.cardFan.rotation.y, props.cardFan.rotation.z]).toEqual([-0.14, 0.16, 0.04]);
+    props.dispose();
+  });
+
+  it("Donnie's fan: each card's box, back and inset where they stood, coloured as before; 80 triangles", () => {
+    const root = new THREE.Group();
+    const holdL = new THREE.Group();
+    const props = attachDonnieProps(root, holdL, new THREE.Group());
+    expect(props.cards.name).toBe("donnie_prop_cards");
+    expect(props.cards.parent).toBe(holdL);
+    const mesh = oneMeshOf(props.cards);
+    expect(triangles(mesh)).toBe(80);
+
+    // The fan as Donnie's builder had it: a card is a box, a back and an inset under a pivot.
+    const before = new THREE.Group();
+    const [w, h, t] = [0.062, 0.088, 0.0008];
+    const plain = (color: number, roughness: number) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0 });
+    const [ivory, backMat, pattern] = [plain(0xeae2d2, 0.72), plain(0x6b2232, 0.68), plain(0xc9b49a, 0.72)];
+    for (let i = 0; i < 5; i++) {
+      const u = i / 4 - 0.5;
+      const card = new THREE.Group();
+      card.add(new THREE.Mesh(new THREE.BoxGeometry(w, h, t), ivory));
+      const back = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.84, h * 0.86), backMat);
+      back.position.z = t * 0.52;
+      card.add(back);
+      const inset = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.56, h * 0.60), pattern);
+      inset.position.z = t * 0.56;
+      card.add(inset);
+      const pivot = new THREE.Group();
+      pivot.position.set(u * 0.012, 0, -i * 0.0014);
+      pivot.rotation.z = -u * 0.52;
+      card.position.set(0, h * 0.44, 0);
+      pivot.add(card);
+      before.add(pivot);
+    }
+    sameFan(cornersOfAtlas(mesh), cornersOfPlain(before));
+
+    // Inside the mesh the boxes come first, then the backs, then the insets: at one depth the later is seen.
+    const index = mesh.geometry.index!;
+    const uv = mesh.geometry.getAttribute("uv");
+    const swatches: number[] = [];
+    for (let i = 0; i < index.count; i += 3) swatches.push(Math.floor(uv.getX(index.getX(i)) * 4));
+    expect(swatches).toEqual([...swatches].sort((x, y) => x - y));
+    expect(swatches.filter((s) => s === 0).length).toBe(60);
+    expect(swatches.filter((s) => s === 1).length).toBe(10);
+    expect(swatches.filter((s) => s === 2).length).toBe(10);
     props.dispose();
   });
 });
