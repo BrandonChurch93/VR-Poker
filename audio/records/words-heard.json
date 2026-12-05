@@ -51119,6 +51119,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 10:56 AM MT",
    "file": "out/work/sound/rest-cuts/F1.24.take1/F1.24.wav"
+  },
+  "784f76abfd850af4abd29651d586ca3e2de8186095b20faf5cd0481e8aebfaf8:small.en": {
+   "text": "ahem ahem",
+   "words": [
+    {
+     "w": "ahem",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.565
+    },
+    {
+     "w": "ahem",
+     "start": 0.58,
+     "end": 1.16,
+     "p": 0.707
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:57 AM MT",
+   "file": "audio/voice/source/F1.25.take1.wav"
+  },
+  "8011e69f302bdd6f94a33e15c02bb90c5390b57ee0a44ef8b8c5c099014be3c1:small.en": {
+   "text": "ahem ahem",
+   "words": [
+    {
+     "w": "ahem",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.566
+    },
+    {
+     "w": "ahem",
+     "start": 0.57,
+     "end": 1.14,
+     "p": 0.717
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:57 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.25.take1/F1.25.wav"
   }
  },
  "rows": {
