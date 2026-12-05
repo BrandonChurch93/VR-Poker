@@ -1,0 +1,39 @@
+{
+  "made": "Dec 5, 2026, 11:01 AM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "feb143b165af9ad7a6f7861172ea6811f997fbe6",
+  "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+  "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+  "what": "two stills from the seat side by side, each cut to the box of 1360x765 and shown at 3x",
+  "left": {
+    "file": "reach_a_film.png",
+    "commit": "b3f601b7be1d25c668c0a76e747c6f2f0e5d7984"
+  },
+  "right": {
+    "file": "reach_b_film.png",
+    "commit": "feb143b165af9ad7a6f7861172ea6811f997fbe6"
+  },
+  "preset": "hand.whole",
+  "seed": 1987,
+  "frame": 2014,
+  "tier": "film",
+  "view": "eyes",
+  "format": {
+    "width": 1360,
+    "height": 765,
+    "name": "1360x765"
+  },
+  "takeSha256": "76f7019ab312d07fc704be5adf58837f379beae99f3844378846314c635ad8f4",
+  "box": [
+    1060,
+    465,
+    1360,
+    765
+  ],
+  "scale": 3,
+  "pixelsDifferingOver24": {
+    "whole": 23364,
+    "inTheBox": 23364,
+    "outsideTheBox": 0
+  }
+}

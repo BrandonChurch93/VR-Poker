@@ -1,0 +1,18 @@
+wrists past 0.5 m from their shoulders, by action
+left back from a reach (pull): 105 of 105 ticks past 0.5 m, farthest 0.736 m (seed 2 tick 4531)
+left back from a reach (rest): 235 of 235 ticks past 0.5 m, farthest 0.776 m (seed 5 tick 6906)
+left pull: 0 of 889 ticks past 0.5 m
+left reach (knock): 127 of 238 ticks past 0.5 m, farthest 0.529 m (seed 1987 tick 2999)
+left reach (put): 1719 of 1906 ticks past 0.5 m, farthest 0.815 m (seed 5 tick 6889)
+left reach (take): 1351 of 1634 ticks past 0.5 m, farthest 0.748 m (seed 5 tick 6787)
+left rest: 0 of 32193 ticks past 0.5 m
+right back from a reach (rest): 18 of 18 ticks past 0.5 m, farthest 0.773 m (seed 1987 tick 5313)
+right look: 0 of 12625 ticks past 0.5 m
+right pull: 0 of 5158 ticks past 0.5 m
+right reach (drop): 0 of 12 ticks past 0.5 m
+right reach (put): 43 of 273 ticks past 0.5 m, farthest 0.813 m (seed 1987 tick 5288)
+right reach (take): 0 of 671 ticks past 0.5 m
+right rest: 0 of 17997 ticks past 0.5 m
+right show: 0 of 446 ticks past 0.5 m
+     ✓ at every tick of hand.whole on seeds 1987, 2, 5 and 9: wrists past 0.50 m by the line that moved the hand, none outside the reaches  33233ms
+[pull] the three loose fingertips' nearest to a card: fan in the right hand, the left pulls card 2, coming in (50 in 100 out): the middle fingertip 11.4 mm from card 1

@@ -82,8 +82,44 @@ Because the place moves in the wrist's own frame as the wrist bends (7.7 mm side
 watch placed by a fixed number in the wrist's frame stands off the strap; `watchSeat()` gives the pose in the room with
 the bend in it. `tests/hands.one-watch.test.ts` holds `WATCH_SEAT` to the built files of both tiers.
 
-Standing fault (B561 (4)): the cuff's lip dips 21.5 mm at the watch (`WATCH_LIP_BACK_M`) so that the watch shows
-with the wrist turned to the face; the cuff does not yet ride back up the arm. Until the sleeve's commit that dip stands.
+The cuff over the watch (rulings B561 (4) and B732 (4); Dec 5, 2026). The built files still have the lip dipping
+back up the arm at the watch (`WATCH_LIP_BACK_M`; measured on the files 22.1 mm rough, 22.2 mm film). It is mended
+as a hand is made ready, not in the files: `src/hands/clay-pose.ts` draws the cloth forward there to one level round
+the arm (`CUFF` of `src/hands/sleeve.ts`; the lip then differs 3.3 mm rough and 3.5 mm film round the arm), and gives
+the band with its button a bone of its own, which rides 36 mm back up the forearm when the watch's face is turned to
+the seat's eyes and brought near them (`cuffRide` of `src/hands/watch-seat.ts`), and at no other time. It is read off
+the wrist's pose alone. `tests/hands.cuff.test.ts` holds it on both tiers. Standing fault: a rebuild of the files
+with a level lip would let the mend at making-ready go; the right hand's cuff has no dip and no ride.
+
+The arm's end (ruling B823; Dec 5, 2026). The built sleeve ends in a flat cap 0.52 m from the wrist, and a head that
+turns brings it into its own picture. The files keep the cap. As a hand is made ready every material that draws
+cloth within 0.10 m of the cap is given a rule in its own programs (`thinSleeveEnd` of `src/hands/clay-pose.ts`,
+`SLEEVE.thinM` and `SLEEVE_THIN_GLSL` of `src/hands/sleeve.ts`): by a fixed pattern of 4 by 4 picture points the
+cloth is left undrawn more and more toward the end, and wholly at the cap. No blending, no draw, no shape and no
+file added. `tests/hands.upper-arm.test.ts` holds it on both tiers. Standing faults: the lamp's shadow pass is not
+thinned, so the arm's shadow keeps its end; the cloth is drawn on both sides, so where the near wall is thinned the
+inside of the far wall shows through it.
+
+The sleeve's ease (ruling B866 (1); Dec 5, 2026). The solved elbow swings as far as 31.0 degrees in one tick when a
+hand turns over (the right sleeve, a look after a show). The right sleeve is drawn on the mean of the solved lines of
+its tick and the seven before it (`SLEEVE.easeTicks`, `sleeveAimDrawn` and `armAimDrawn` of `src/hands/sleeve.ts`):
+13.7 degrees a tick at the most over the four nights, 0 arm-ticks over 15 (`tests/hands.arm.test.ts`). The seven
+earlier ticks' wrists come in the frame (`FrameInfo.wristsBefore` of `src/core/world.ts`): a capture reads them from
+the take (`wristsBeforeAt` of `src/capture/worldtake.ts`), and in live play the night keeps them as it steps
+(`keepWrists`, called from the engine's `after`). Nothing of it is in the world's state, and a still at T is the same
+arm whether T was reached by the whole night, from the take alone, or stepped from T - 8
+(`tests/hands.ease.test.ts`). The left sleeve is drawn on its own tick's line (8.0 degrees at the most), so the
+watch's seat on it is where the words' watch reckons it. While the right hand turns over, the drawn sleeve trails the
+solved one for a few ticks (by as much as 60.3 degrees on the mean line alone, where the wrist's whole bend was 83.3
+degrees against 70.7 on the solved line).
+
+The wrist's bend as drawn (ruling B904 (1); Dec 5, 2026). The drawn sleeve's line stands no more than 75 degrees off
+the hand's own (`SLEEVE.wristBendMostDeg`). Where the mean line would pass that, it is brought toward the tick's solved
+line along the arc between them by the least amount that holds it (`sleeveBrought` says how far), and on such a tick
+alone the sleeve's turn may pass 15 degrees. Measured over the four nights: 0, 3, 3 and 3 such ticks (seeds 1987, 2,
+5, 9; the test's bar is 20 a night), the turn past 15 on one of them (17.0 degrees, seed 9 tick 7167); the wrist's
+bend 74.999 degrees at the most; the drawn sleeve off the solved one by 55.1 degrees at the most
+(`tests/hands.arm.test.ts`).
 
 The button (ruling B575 (3)): what a fingertip presses is `watchButton(wrist)` of `src/hands/watch-seat.ts`, the
 middle of the watch's top (3.0 mm off the seat, 0.9 mm over the face's middle), in the left wrist's frame for that
@@ -94,8 +130,9 @@ holds no number of its own. `tests/hands.watch-button.test.ts`. Until Dec 5, 202
 Standing fault: the watch's two stand-in balls against the table (`HAND.watchColliders`, `src/hands/skeleton.ts`) are
 still numbers in the wrist's frame. The first stands at the old place, 22.5 mm up the arm. The second stands over the
 case with the sleeve straight and does not follow the seat as the wrist bends, so with the watch raised the pressing
-fingertip's ball reads 0.86 to 1.28 mm inside it while its pad is 0.5 mm off the watch's real top. They follow the
-seat in the sleeve's commit (B561 (4): the collider follows).
+fingertip's ball reads 0.86 to 1.28 mm inside it while its pad is 0.5 mm off the watch's real top. They were to
+follow the seat in the sleeve's commit (B561 (4): the collider follows); the cuff's commit of Dec 5, 2026 does not
+move them, since a ball moved against the table can move a pose: that is a commit of its own, with its line ticks.
 
 ## Bench & Comparison Sheet
 

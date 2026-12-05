@@ -7,7 +7,8 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
-import { sleeveAim } from "./sleeve";
+import { CUFF, SLEEVE as ARM, SLEEVE_THIN_GLSL, armAimDrawn } from "./sleeve";
+import { cuffRide } from "./watch-seat";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
 
@@ -20,6 +21,18 @@ export interface ClayHandRig {
    * joints, so it is kept out of `bones`. Absent on a root with no wrist bone or no skinned mesh.
    */
   forearm?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
+  /**
+   * The sleeve's ring at the elbow and its upper-arm piece (sleeve.ts, armAim): made with the forearm, and kept out
+   * of `bones` like it.
+   */
+  elbow?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
+  upperArm?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
+  /**
+   * The cuff's band with its button, which rides back up the forearm when the watch is turned to the eyes
+   * (watch-seat.ts, cuffRide): made with the forearm, and kept out of `bones` like it. It hangs on the forearm's
+   * bone at no offset and no turn; `up` is one metre up the arm in that bone's own frame.
+   */
+  cuff?: { bone: THREE.Bone; up: THREE.Vector3 };
   /**
    * The hand's own watch case and face (the left hand's; absent on a hand with none): the meshes that are only that,
    * and the one-mesh hands whose case is the last triangles of what the main pass draws (showClayWatch).
@@ -186,7 +199,7 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   root.updateMatrixWorld(true);
   root.traverse((o) => {
     const bone = o as THREE.Bone;
-    if (bone.isBone && bone.name !== FOREARM) {
+    if (bone.isBone && bone.name !== FOREARM && bone.name !== ELBOW && bone.name !== UPPER_ARM && bone.name !== CUFF_BAND) {
       bones[bone.name] = bone;
       restQ[bone.name] = bone.quaternion.clone();
     }
@@ -209,9 +222,50 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   });
   const rig: ClayHandRig = { root, bones, restQ };
   splitForearm(rig);
+  thinSleeveEnd(root);
   const watch = gatherWatch(root);
   if (watch) rig.watch = watch;
   return rig;
+}
+
+type Program = { vertexShader: string; fragmentShader: string };
+type Compiled = { onBeforeCompile: (shader: Program, renderer: unknown) => void; customProgramCacheKey: () => string; userData: Record<string, unknown>; needsUpdate: boolean };
+const MAIN = "void main() {";
+const CLIP = "#include <clipping_planes_fragment>";
+
+/**
+ * The sleeve's end thins out to nothing (ruling B823; sleeve.ts, SLEEVE.thinM). Every material that draws a vertex
+ * within thinM of the end cap is given the rule in its own programs: the lamp's shadow pass has its own material
+ * and is not thinned. No shape, no file and no draw is added. A program without the two places the rule goes into
+ * is an error thrown by name, not a sleeve drawn whole.
+ */
+function thinSleeveEnd(root: THREE.Object3D): void {
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    const place = mesh.isMesh ? (mesh.geometry?.getAttribute?.("position") as THREE.BufferAttribute | undefined) : undefined;
+    if (!place) return;
+    let far = false;
+    for (let i = 0; i < place.count && !far; i++) far = place.getZ(i) > ARM.endM - ARM.thinM;
+    if (!far) return;
+    for (const one of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      const m = one as unknown as Compiled | undefined;
+      if (!m || m.userData?.sleeveThin === SLEEVE_THIN_GLSL.key) continue;
+      const before = m.onBeforeCompile;
+      const key = m.customProgramCacheKey;
+      m.onBeforeCompile = (shader, renderer) => {
+        before?.call(m, shader, renderer);
+        if (!shader.vertexShader.includes(MAIN) || !shader.fragmentShader.includes(MAIN) || !shader.fragmentShader.includes(CLIP)) {
+          throw new Error(`hands: the sleeve's end cannot be thinned: the program of ${mesh.name || "a hand's mesh"} has no place for the rule. The arm's cut end is not drawn whole in its place.`);
+        }
+        shader.vertexShader = shader.vertexShader.replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}`);
+        shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${SLEEVE_THIN_GLSL.fragmentHead}\n${MAIN}`).replace(CLIP, `${CLIP}\n\t${SLEEVE_THIN_GLSL.fragmentBody}`);
+      };
+      m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|${SLEEVE_THIN_GLSL.key}`;
+      m.userData = m.userData ?? {};
+      m.userData.sleeveThin = SLEEVE_THIN_GLSL.key;
+      m.needsUpdate = true;
+    }
+  });
 }
 
 /** The hand's own watch case and face among its meshes. The strap is not one of them: it stays (ruling B561, 3). */
@@ -282,6 +336,62 @@ export function showClayWatch(rig: ClayHandRig, shown: boolean): void {
 
 /** The name of the bone the sleeve follows. */
 const FOREARM = "forearm";
+/** The names of the bones the sleeve's elbow and its upper-arm piece follow (ruling B732, 3). */
+const ELBOW = "elbow";
+const UPPER_ARM = "upper-arm";
+const CUFF_BAND = "cuff-band";
+const smoothStep = (k: number): number => {
+  const c = Math.max(0, Math.min(1, k));
+  return c * c * (3 - 2 * c);
+};
+/** One metre up the arm (the hand's +z), in the forearm bone's own frame at rest: the way the band rides. */
+const upTheArm = (forearm: THREE.Bone): THREE.Vector3 =>
+  forearm.position.clone().set(0, 0, 1).applyQuaternion(forearm.quaternion.clone().invert()).divide(forearm.scale);
+/** Is this vertex the cuff's cloth or its button (not the watch, which stays on the arm)? */
+const cuffVertex = (mesh: THREE.Mesh, part: THREE.BufferAttribute | undefined, i: number): "cloth" | "button" | null => {
+  if (part) {
+    const which = Math.round(part.getX(i));
+    return which === HAND_PART.cuff ? "cloth" : which === HAND_PART.button ? "button" : null;
+  }
+  const name = `${mesh.name} ${mesh.geometry.name}`;
+  if (/watch/i.test(name)) return null;
+  return /button/i.test(name) ? "button" : /cuff/i.test(name) ? "cloth" : null;
+};
+/**
+ * The cuff's lip as the file has it: how far up the arm from the wrist the cloth begins, by the angle round the arm
+ * (0 at the back of the arm, where the built lip dips back up the arm over the watch), metres.
+ */
+function cuffLip(meshes: THREE.Mesh[]): { at: (x: number, y: number) => number; back: number } | null {
+  const N = 24;
+  const least = new Array<number>(N).fill(Infinity);
+  for (const mesh of meshes) {
+    const place = mesh.geometry.getAttribute("position") as THREE.BufferAttribute | undefined;
+    if (!place) continue;
+    const part = mesh.geometry.getAttribute("_part") as THREE.BufferAttribute | undefined;
+    for (let i = 0; i < place.count; i++) {
+      if (cuffVertex(mesh, part, i) !== "cloth") continue;
+      const k = Math.round((Math.atan2(place.getX(i), place.getY(i)) / (2 * Math.PI)) * N + N) % N;
+      least[k] = Math.min(least[k]!, place.getZ(i));
+    }
+  }
+  // a coarse cuff has no vertex at some places round the arm: such a place takes its neighbours' lip, by the angle
+  const known = least.map((z, k) => (Number.isFinite(z) ? k : -1)).filter((k) => k >= 0);
+  if (known.length < 6) return null;
+  for (let k = 0; k < N; k++) {
+    if (Number.isFinite(least[k]!)) continue;
+    let before = 1, after = 1;
+    while (!known.includes((k - before + N) % N)) before++;
+    while (!known.includes((k + after) % N)) after++;
+    least[k] = (least[(k - before + N) % N]! * after + least[(k + after) % N]! * before) / (before + after);
+  }
+  const at = (x: number, y: number): number => {
+    const f = ((Math.atan2(x, y) / (2 * Math.PI)) * N + N) % N;
+    const a = Math.floor(f) % N;
+    const k = f - Math.floor(f);
+    return least[a]! * (1 - k) + least[(a + 1) % N]! * k;
+  };
+  return { at, back: Math.max(least[N - 1]!, least[0]!, least[1]!) };
+}
 
 /** Where along the hand's z (wrist 0, fingers at minus, the arm at plus) the clay passes from the hand to the forearm, metres. */
 const FOREARM_BLEND = { from: -0.004, to: 0.03 } as const;
@@ -299,10 +409,25 @@ function splitForearm(rig: ClayHandRig): void {
   if (!wrist || !wrist.parent) return;
   const had = wrist.parent.children.find((o) => (o as THREE.Bone).isBone && o.name === FOREARM) as THREE.Bone | undefined;
   if (had) {
-    // this root's rest was taken before: the bone and the weights are already made
-    had.position.copy(wrist.position);
-    had.quaternion.copy(wrist.quaternion);
-    rig.forearm = { bone: had, restQ: had.quaternion.clone(), restP: had.position.clone() };
+    // this root's rest was taken before: the bones and the weights are already made
+    const again = (bone: THREE.Bone) => {
+      bone.position.copy(wrist.position);
+      bone.quaternion.copy(wrist.quaternion);
+      return { bone, restQ: bone.quaternion.clone(), restP: bone.position.clone() };
+    };
+    rig.forearm = again(had);
+    const hadElbow = wrist.parent.children.find((o) => (o as THREE.Bone).isBone && o.name === ELBOW) as THREE.Bone | undefined;
+    const hadUpper = wrist.parent.children.find((o) => (o as THREE.Bone).isBone && o.name === UPPER_ARM) as THREE.Bone | undefined;
+    if (hadElbow && hadUpper) {
+      rig.elbow = again(hadElbow);
+      rig.upperArm = again(hadUpper);
+    }
+    const hadCuff = had.children.find((o) => (o as THREE.Bone).isBone && o.name === CUFF_BAND) as THREE.Bone | undefined;
+    if (hadCuff) {
+      hadCuff.position.set(0, 0, 0);
+      hadCuff.quaternion.set(0, 0, 0, 1);
+      rig.cuff = { bone: hadCuff, up: upTheArm(had) };
+    }
     return;
   }
   const meshes: THREE.SkinnedMesh[] = [];
@@ -318,6 +443,25 @@ function splitForearm(rig: ClayHandRig): void {
   forearm.scale.copy(wrist.scale);
   wrist.parent.add(forearm);
   forearm.updateMatrixWorld(true);
+  // the elbow's ring and the upper-arm piece: at rest where the wrist is too, so the sleeve is straight until they are turned
+  const like = (name: string): THREE.Bone => {
+    const bone = new (wrist.constructor as new () => THREE.Bone)();
+    bone.name = name;
+    bone.position.copy(wrist.position);
+    bone.quaternion.copy(wrist.quaternion);
+    bone.scale.copy(wrist.scale);
+    wrist.parent!.add(bone);
+    bone.updateMatrixWorld(true);
+    return bone;
+  };
+  const elbow = like(ELBOW);
+  const upperArm = like(UPPER_ARM);
+  // the cuff's band hangs on the forearm's bone, at no offset and no turn until it rides
+  const cuff = new (wrist.constructor as new () => THREE.Bone)();
+  cuff.name = CUFF_BAND;
+  forearm.add(cuff);
+  cuff.updateMatrixWorld(true);
+  const lip = cuffLip(meshes);
   const made = new Map<THREE.Skeleton, THREE.Skeleton>();
   for (const mesh of meshes) {
     const old = mesh.skeleton;
@@ -326,7 +470,10 @@ function splitForearm(rig: ClayHandRig): void {
     let next = made.get(old);
     if (!next) {
       const Skeleton = old.constructor as new (bones: THREE.Bone[], inverses: THREE.Matrix4[]) => THREE.Skeleton;
-      next = new Skeleton([...old.bones, forearm], [...old.boneInverses.map((m) => m.clone()), old.boneInverses[at]!.clone()]);
+      next = new Skeleton(
+        [...old.bones, forearm, elbow, upperArm, cuff],
+        [...old.boneInverses.map((m) => m.clone()), old.boneInverses[at]!.clone(), old.boneInverses[at]!.clone(), old.boneInverses[at]!.clone(), old.boneInverses[at]!.clone()],
+      );
       made.set(old, next);
     }
     const geo = mesh.geometry;
@@ -363,6 +510,77 @@ function splitForearm(rig: ClayHandRig): void {
           weight.setComponent(i, free, w * share);
         }
       }
+      // past the elbow the forearm's share goes over to the elbow's ring and from it to the upper-arm piece
+      const smooth = (k: number): number => {
+        const c = Math.max(0, Math.min(1, k));
+        return c * c * (3 - 2 * c);
+      };
+      for (let i = 0; i < index.count; i++) {
+        const z = place.getZ(i);
+        if (z <= ARM.forearmM - ARM.elbowBlendM) continue;
+        // below the elbow: forearm to ring; above it: ring to upper arm
+        const below = z < ARM.forearmM;
+        const first = below ? to : to + 1;
+        const second = below ? to + 1 : to + 2;
+        const share = below ? smooth((z - (ARM.forearmM - ARM.elbowBlendM)) / ARM.elbowBlendM) : smooth((z - ARM.forearmM) / ARM.elbowBlendM);
+        for (let c = 0; c < 4; c++) {
+          if (index.getComponent(i, c) !== to) continue;
+          const w = weight.getComponent(i, c);
+          if (w <= 0) continue;
+          if (share >= 1) {
+            index.setComponent(i, c, second);
+            continue;
+          }
+          index.setComponent(i, c, first);
+          if (share <= 0) continue;
+          let free = -1;
+          for (let f = 0; f < 4; f++) if (f !== c && weight.getComponent(i, f) <= 1e-5) free = f;
+          if (free < 0) continue;
+          weight.setComponent(i, c, w * (1 - share));
+          index.setComponent(i, free, second);
+          weight.setComponent(i, free, w * share);
+        }
+      }
+      // the cuff (rulings B561 and B732, 4). The built lip dips back up the arm over the watch: the cloth is drawn
+      // forward there to one level round the arm, so the watch lies under it at rest; and the band with its button
+      // goes over to the cuff's own bone, which rides back up the arm when the watch is turned to the eyes
+      if (lip) {
+        const fill = lip.back - CUFF.lipRestM;
+        const dip = Math.max(1e-6, lip.back - CUFF.lipSideM);
+        for (let i = 0; i < index.count; i++) {
+          const what = cuffVertex(mesh, part, i);
+          if (!what) continue;
+          let z = place.getZ(i);
+          if (what === "cloth") {
+            const here = lip.at(place.getX(i), place.getY(i));
+            const share = Math.max(0, Math.min(1, (here - CUFF.lipSideM) / dip)) * (1 - smoothStep((z - here) / CUFF.blendM));
+            if (share > 0) {
+              z -= share * fill;
+              place.setZ(i, z);
+            }
+          }
+          const rides = what === "button" ? 1 : 1 - smoothStep((z - CUFF.bandM) / CUFF.blendM);
+          if (rides <= 0) continue;
+          for (let c = 0; c < 4; c++) {
+            if (index.getComponent(i, c) !== to) continue;
+            const w = weight.getComponent(i, c);
+            if (w <= 0) continue;
+            if (rides >= 1) {
+              index.setComponent(i, c, to + 3);
+              continue;
+            }
+            let free = -1;
+            for (let f = 0; f < 4; f++) if (f !== c && weight.getComponent(i, f) <= 1e-5) free = f;
+            if (free < 0) continue;
+            weight.setComponent(i, c, w * (1 - rides));
+            index.setComponent(i, free, to + 3);
+            weight.setComponent(i, free, w * rides);
+          }
+        }
+        place.needsUpdate = true;
+        geo.computeBoundingBox();
+        geo.computeBoundingSphere();
+      }
       index.needsUpdate = true;
       weight.needsUpdate = true;
       geo.userData.clayForearm = to;
@@ -371,6 +589,9 @@ function splitForearm(rig: ClayHandRig): void {
   }
   for (const old of made.keys()) old.dispose();
   rig.forearm = { bone: forearm, restQ: forearm.quaternion.clone(), restP: forearm.position.clone() };
+  rig.elbow = { bone: elbow, restQ: elbow.quaternion.clone(), restP: elbow.position.clone() };
+  rig.upperArm = { bone: upperArm, restQ: upperArm.quaternion.clone(), restP: upperArm.position.clone() };
+  rig.cuff = { bone: cuff, up: upTheArm(forearm) };
 }
 
 /**
@@ -391,6 +612,8 @@ export function poseClayHand(
    * runs it straight on from the hand.
    */
   forearm?: Pose,
+  /** This hand's wrist on the ticks before this one, the nearest first (FrameInfo.wristsBefore): the sleeve is drawn on the mean line of these ticks (sleeve.ts, SLEEVE.easeTicks). Left out: on this tick's line alone. */
+  before?: readonly Pose[],
 ): Record<string, number> {
   if (disposedClayRigs.has(rig)) return {};
   const { root, bones, restQ } = rig;
@@ -409,10 +632,24 @@ export function poseClayHand(
     // the forearm's rest is the wrist's: the hand's frame turned onto the bone's own axes
     // a forearm that is not all numbers counts as left out
     const whole = !!forearm && Array.isArray(forearm.p) && Array.isArray(forearm.q) && forearm.p.length === 3 && forearm.q.length === 4 && forearm.p.every(Number.isFinite) && forearm.q.every(Number.isFinite);
-    if (!whole) forearm = sleeveAim(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] });
-    const fq = forearm?.q ? qSafe(forearm.q) : ([0, 0, 0, 1] as const);
-    sleeve.bone.quaternion.set(fq[0], fq[1], fq[2], fq[3]).multiply(sleeve.restQ);
-    sleeve.bone.position.set(safeCoord(forearm?.p?.[0]), safeCoord(forearm?.p?.[1]), safeCoord(forearm?.p?.[2])).add(sleeve.restP);
+    // a forearm given is the whole sleeve's line, straight to its end, as a study asks for it; left out, the sleeve is
+    // aimed at the solved elbow and the upper-arm piece is turned there toward the shoulder (ruling B732, 3)
+    const arm = whole ? null : armAimDrawn(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, before);
+    if (arm) forearm = arm.forearm;
+    const put = (part: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 } | undefined, pose: Pose | undefined) => {
+      if (!part) return;
+      const q = pose?.q ? qSafe(pose.q) : ([0, 0, 0, 1] as const);
+      part.bone.quaternion.set(q[0], q[1], q[2], q[3]).multiply(part.restQ);
+      part.bone.position.set(safeCoord(pose?.p?.[0]), safeCoord(pose?.p?.[1]), safeCoord(pose?.p?.[2])).add(part.restP);
+    };
+    put(sleeve, forearm);
+    put(rig.elbow, arm ? arm.elbow : forearm);
+    put(rig.upperArm, arm ? arm.upper : forearm);
+    // the cuff's band hangs on the forearm's bone, ridden back up it by how far the watch is turned to the eyes
+    if (rig.cuff) {
+      const up = side === "left" ? cuffRide({ p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, undefined, forearm) : 0;
+      rig.cuff.bone.position.copy(rig.cuff.up).multiplyScalar(up);
+    }
   }
   root.updateMatrixWorld(true);
 
@@ -521,4 +758,7 @@ export function disposeClayHandRig(rig: ClayHandRig): void {
   for (const key of Object.keys(rig.bones)) delete rig.bones[key];
   for (const key of Object.keys(rig.restQ)) delete rig.restQ[key];
   delete rig.forearm;
+  delete rig.elbow;
+  delete rig.upperArm;
+  delete rig.cuff;
 }

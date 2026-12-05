@@ -773,7 +773,51 @@ export interface FrameInfo {
   /** "none", "standins", or another view of kit/04-LOOK.md, section 9. */
   diagnostic: string;
   captions: boolean;
+  /**
+   * The two wrists as they stood on the ticks before this one, the nearest first (tick - 1, tick - 2, ...), at most
+   * WRISTS_BEFORE of them: read from the take in a capture, kept by the page as the night steps in live play; fewer
+   * at a night's start, and left out where nobody keeps them. For drawing alone (the hands' sleeve is drawn on the
+   * mean line of these ticks, ruling B866, 1): no step() reads it, so the world's state is the same with or without.
+   */
+  wristsBefore?: readonly WristsAt[];
 }
+
+/** How many earlier ticks' wrists a drawn frame is told (FrameInfo.wristsBefore): with its own tick, eight. */
+export const WRISTS_BEFORE = 7;
+/** The two wrists as they stood at one tick. */
+export interface WristsAt {
+  left: Pose;
+  right: Pose;
+}
+
+/**
+ * Keeps the two wrists of the last WRISTS_BEFORE ticks as a night steps (the page in live play; nothing of it is in
+ * the world). `note` is called with the world as it stands after each tick, and once at the start; `before` gives the
+ * rows of the ticks just before the world's own, the nearest first, and stops at the first tick that was not noted
+ * (a jump), so a frame at T is told the same whether the night was stepped all the way or only from T - 8.
+ */
+export const keepWrists = (keep: number = WRISTS_BEFORE): { note(world: Readonly<World>): void; before(world: Readonly<World>): WristsAt[] } => {
+  const rows: { tick: number; at: WristsAt }[] = [];
+  const copy = (p: Pose): Pose => ({ p: [p.p[0], p.p[1], p.p[2]], q: [p.q[0], p.q[1], p.q[2], p.q[3]] });
+  return {
+    note(world) {
+      while (rows.length && rows[rows.length - 1]!.tick >= world.tick) rows.pop();
+      rows.push({ tick: world.tick, at: { left: copy(world.hands.left.wrist), right: copy(world.hands.right.wrist) } });
+      while (rows.length > keep + 1) rows.shift();
+    },
+    before(world) {
+      const out: WristsAt[] = [];
+      for (let i = rows.length - 1, want = world.tick - 1; i >= 0 && out.length < keep; i--) {
+        const row = rows[i]!;
+        if (row.tick > want) continue;
+        if (row.tick < want) break;
+        out.push(row.at);
+        want--;
+      }
+      return out;
+    },
+  };
+};
 
 /** What build() is given. Three.js types are only named here, so this file loads in a test with no browser. */
 export interface Stage {

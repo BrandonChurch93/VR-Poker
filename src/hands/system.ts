@@ -632,7 +632,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         return;
       }
       if (built) {
-        drawer = Object.assign((world: Readonly<World>, _frame: FrameInfo) => built.draw(world), { dispose: () => built.dispose() });
+        drawer = Object.assign((world: Readonly<World>, frame: FrameInfo) => built.draw(world, frame), { dispose: () => built.dispose() });
         return;
       }
       // (worded so that a merge with the join's older build() here stops and asks, rather than joining the two)

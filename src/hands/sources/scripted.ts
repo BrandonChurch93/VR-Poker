@@ -8,7 +8,7 @@ import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
 import { gripFor } from "../grips";
-import { add, clamp01, cross, dist, lerp, lerp3, norm, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
+import { add, clamp01, cross, dist, lerp, lerp3, norm, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { jointsOf, qFacing } from "../skeleton";
@@ -70,6 +70,8 @@ export interface ScriptedHands extends InputSource {
   idle(): boolean;
   /** What the script believes a hand holds (the hands system may have let it go: the thing was taken away). */
   holding(side: HandSide): string | null;
+  /** The line in play and the hand its phase moves, or null between lines (for tests that count by action). */
+  doing(): { do: ScriptStep["do"]; hand: HandSide } | null;
   /** Lines that could not be played (the thing was not there), for the report of a run. */
   skipped: string[];
   save(): unknown;
@@ -121,14 +123,24 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         if (!shape) return skip(step);
         // to the card's top edge from the hand's own side and from below the eyes, the forefinger on its face and
         // the thumb behind it (poses.ts, pullPose: ruling B650, 3)
-        const pull = pullPose(step.hand, shape);
         const hand = step.hand;
+        // the fan comes in along his line of sight while his eyes go to the card, and the pulling hand comes to it
+        // there: no wrist is asked farther than 0.50 m from its shoulder but in a reach over the felt (ruling B732, 2).
+        // The card is where the fan's hand will have carried it; the move takes the eyes' own ticks and nothing from
+        // the stream, so the lines the night speaks after a draw keep their ticks (ruling B643, 3)
+        const other: HandSide = hand === "left" ? "right" : "left";
+        const fan = heldShape(world, other);
+        const near = fan && fan.kind === "fan" ? lookPose(other, c, gripFor(other, fan), headAt, undefined, true) : null;
+        const turned = near ? qMul(near.q, qConj(s[other].q)) : null;
+        const there: ThingShape = near && turned ? { ...shape, p: add(near.p, rot(turned, sub(shape.p, s[other].p))), q: tidyQ(qMul(turned, shape.q)) } : shape;
+        const pull = pullPose(step.hand, there);
         const over: HandPose = { ...pull.pose, p: add(pull.pose.p, pull.away) };
         const out: HandPose = { ...over, ...pull.closed };
         // the same draws from the stream, in the same order, as any other take: the lines the night speaks after a
         // pull keep their ticks (ruling B643, 3)
         const give = stream.range(0.004, 0.008);
-        const look = eyesFirst(hand, shape.p);
+        const eyes = eyesFirst(hand, there.p);
+        const look: Phase = near ? { ...eyes, hand: other, to: near, lift: 0, bow: [0, 0, 0], ease: "both" } : eyes;
         const toOver = reach(hand, s[hand].p, over);
         const toCard = reach(hand, over.p, pull.pose, { lift: 0.002, bow: [0, 0, 0] });
         const hold = pause(hand, stream.range(c.hands.motion.holdBeforeGrabSeconds[0], c.hands.motion.holdBeforeGrabSeconds[1]));
@@ -334,6 +346,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     },
     idle: () => s.phases.length === 0 && s.step >= steps.length,
     holding: (side) => s[side].holds,
+    doing: () => (s.phases.length > 0 && s.step > 0 && s.step <= steps.length ? { do: steps[s.step - 1].do, hand: s.phases[0].hand } : null),
     save: () => JSON.parse(JSON.stringify({ s, steps })),
     load(state) {
       const loaded = JSON.parse(JSON.stringify(state)) as { s: State; steps: ScriptStep[] };
