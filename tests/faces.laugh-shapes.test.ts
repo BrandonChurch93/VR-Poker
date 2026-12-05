@@ -336,11 +336,11 @@ describe("B686 (3): per-man laugh weights against built film heads", () => {
     expect(m.mouthH).toBeLessThanOrEqual(0.21);
   });
 
-  it("Donnie hits F3 upper lid drop (+0.17 ± 0.05 iris) on the join's head", () => {
+  it("Donnie narrows from lower lid and cheek, not upper lid drop (B771)", () => {
     const shapes = peakLaughShapes("Donnie");
     const m = measureHead(resolve("public/assets/men/donnie-head.film.glb"), shapes);
-    expect(m.upperDropIris).toBeGreaterThanOrEqual(0.12);
-    expect(m.upperDropIris).toBeLessThanOrEqual(0.22);
+    expect(m.upperDropIris).toBeLessThanOrEqual(0.08);
+    expect(m.mouthH).toBeGreaterThanOrEqual(0.16);
   });
 
   it("Sal hits F1 eye opening (0.58 ± 0.08 iris) and iris covered (42 ± 8%) on the join's head", () => {

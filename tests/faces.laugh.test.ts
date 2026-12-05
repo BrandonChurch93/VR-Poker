@@ -99,15 +99,16 @@ describe("body laugh on the face (B534 / B538)", () => {
       expect(rest.shapes.jawOpen).toBeCloseTo(end.shapes.jawOpen!, 5);
       expect(p2.shapes.jawOpen).toBeGreaterThan(rest.shapes.jawOpen! + 0.05);
 
-      // Eyes engage (upper lid drop + lower lid squint) and cheeks lift during the laugh, and return to rest at until
-      expect(p2.shapes.eyeBlinkLeft! + p2.shapes.eyeSquintLeft!).toBeGreaterThan(
-        rest.shapes.eyeBlinkLeft! + rest.shapes.eyeSquintLeft! + 0.2,
-      );
-      expect(p2.shapes.eyeBlinkRight! + p2.shapes.eyeSquintRight!).toBeGreaterThan(
-        rest.shapes.eyeBlinkRight! + rest.shapes.eyeSquintRight! + 0.2,
-      );
+      // Eyes engage (lid squint and/or lower-lid cheek squeeze; B771 uses cheekSquint on Donnie so upper lid stays at rest) and return to rest at until
+      const eyeSqueezeL = (s: typeof p2.shapes) =>
+        (s.eyeBlinkLeft ?? 0) + (s.eyeSquintLeft ?? 0) + (s.cheekSquintLeft ?? 0);
+      const eyeSqueezeR = (s: typeof p2.shapes) =>
+        (s.eyeBlinkRight ?? 0) + (s.eyeSquintRight ?? 0) + (s.cheekSquintRight ?? 0);
+      expect(eyeSqueezeL(p2.shapes)).toBeGreaterThan(eyeSqueezeL(rest.shapes) + 0.2);
+      expect(eyeSqueezeR(p2.shapes)).toBeGreaterThan(eyeSqueezeR(rest.shapes) + 0.2);
       expect(p2.shapes.cheekSquintLeft).toBeGreaterThan(rest.shapes.cheekSquintLeft! + 0.15);
       expect(end.shapes.eyeSquintLeft).toBeCloseTo(rest.shapes.eyeSquintLeft!, 5);
+      expect(end.shapes.cheekSquintLeft).toBeCloseTo(rest.shapes.cheekSquintLeft!, 5);
 
       // Every shape stays within [0, maxShapeValue]
       for (const f of [rest, p1, d1, p2, d2, p3, end]) {
