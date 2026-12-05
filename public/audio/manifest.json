@@ -13454,6 +13454,74 @@
     ]
    }
   },
+  "B12.19": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B12.19",
+     "seconds": 2.74,
+     "loop": null,
+     "lufs": -17.5,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "B12.19",
+     "take": 1,
+     "source": "audio/voice/cuts/B12.19.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
+    "sound": {
+     "from": 0.03,
+     "to": 2.62
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "No",
+      "start": 0.03,
+      "end": 0.22
+     },
+     {
+      "w": "keys?",
+      "start": 0.22,
+      "end": 0.58
+     },
+     {
+      "w": "Then",
+      "start": 1.18,
+      "end": 1.32
+     },
+     {
+      "w": "it's",
+      "start": 1.32,
+      "end": 1.54
+     },
+     {
+      "w": "good",
+      "start": 1.54,
+      "end": 1.7
+     },
+     {
+      "w": "night,",
+      "start": 1.7,
+      "end": 1.96
+     },
+     {
+      "w": "new",
+      "start": 2.1,
+      "end": 2.18
+     },
+     {
+      "w": "guy.",
+      "start": 2.18,
+      "end": 2.42
+     }
+    ]
+   }
+  },
   "B13.05": {
    "kind": "line",
    "pieces": [
@@ -30744,6 +30812,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "B12.19",
+   "id": "B12.19",
+   "piece": "B12.19",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"guy.\" (score 0.001, at 2.539 to 2.599 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
    ]
   },
   {
@@ -70695,6 +70772,130 @@
       "timing": "public/audio/mp3/voice/B12.17.json"
      }
     }
+   },
+   {
+    "id": "B12.19",
+    "piece": "B12.19",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B12.19.wav",
+    "gainDb": 0,
+    "seconds": 2.74,
+    "timing": {
+     "passed": true,
+     "state": "placed by a second way: the word times of a hearing",
+     "by": "the word times of a speech-to-text hearing of the file (small.en)",
+     "why": "the tool is not sure of \"guy.\" (score 0.001, at 2.539 to 2.599 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.62
+     },
+     "firstWordAfterSound": 0,
+     "secondWay": {
+      "model": "small.en",
+      "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT"
+     },
+     "movedBy": {
+      "start": {
+       "w": "new",
+       "by": 0.08,
+       "timing": 2.02,
+       "tool": 2.1
+      },
+      "end": {
+       "w": "keys?",
+       "by": 0.16,
+       "timing": 0.74,
+       "tool": 0.58
+      }
+     },
+     "words": [
+      {
+       "w": "No",
+       "start": 0.03,
+       "end": 0.22
+      },
+      {
+       "w": "keys?",
+       "start": 0.22,
+       "end": 0.58
+      },
+      {
+       "w": "Then",
+       "start": 1.18,
+       "end": 1.32
+      },
+      {
+       "w": "it's",
+       "start": 1.32,
+       "end": 1.54
+      },
+      {
+       "w": "good",
+       "start": 1.54,
+       "end": 1.7
+      },
+      {
+       "w": "night,",
+       "start": 1.7,
+       "end": 1.96
+      },
+      {
+       "w": "new",
+       "start": 2.1,
+       "end": 2.18
+      },
+      {
+       "w": "guy.",
+       "start": 2.18,
+       "end": 2.42
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B12.19.ogg",
+      "bytes": 24740,
+      "sha256": "9e43064929395f5c",
+      "seconds": 2.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 131520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.740 s on disk against 2.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.5,
+      "timing": "public/audio/opus/voice/B12.19.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B12.19.mp3",
+      "bytes": 22484,
+      "sha256": "f0ee35db5febfb2d",
+      "seconds": 2.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 131520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.740 s on disk against 2.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -17.8,
+      "timing": "public/audio/mp3/voice/B12.19.json"
+     }
+    },
+    "listenFirst": [
+     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"guy.\" (score 0.001, at 2.539 to 2.599 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+    ]
    },
    {
     "id": "B13.05",
