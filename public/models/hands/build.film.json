@@ -22,7 +22,7 @@
           "tris": 1960
         },
         "left_denim_cuff": {
-          "verts": 2907,
+          "verts": 2856,
           "tris": 5654
         },
         "left_cuff_button": {
@@ -42,7 +42,7 @@
           "tris": 32
         }
       },
-      "seconds": 9.87,
+      "seconds": 4.14,
       "blender": "5.3.0"
     },
     {
@@ -65,7 +65,7 @@
           "tris": 1960
         },
         "right_denim_cuff": {
-          "verts": 2907,
+          "verts": 2856,
           "tris": 5654
         },
         "right_cuff_button": {
@@ -73,7 +73,7 @@
           "tris": 612
         }
       },
-      "seconds": 6.32,
+      "seconds": 2.53,
       "blender": "5.3.0"
     }
   ]

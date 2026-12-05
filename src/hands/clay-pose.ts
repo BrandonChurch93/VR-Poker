@@ -56,8 +56,14 @@ const getScratch = (rig: ClayHandRig): ClayScratch => {
  * precomputes finite geometry bounds, enables shadow casting/receiving on every mesh,
  * and disables frustum culling on every hand/watch mesh (skinned or bone-attached) so
  * bone-deformed hands, cuffs, and the left wrist watch never falsely pop out in VR.
+ *
+ * `smallShadows: false` (the rough tier's caller says so): the nails, the cuff's button and the watch's three parts
+ * cast no shadow; the clay and the cuff still do. Each of those small parts then costs one draw a frame, not two
+ * (it is left out of the lamp's shadow map). Every mesh still receives shadow.
  */
-export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
+export const SMALL_PARTS = /nail|button|watch/i;
+export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?: boolean } = {}): ClayHandRig {
+  const smallShadows = opts.smallShadows ?? true;
   const bones: Record<string, THREE.Bone> = {};
   const restQ: Record<string, THREE.Quaternion> = {};
   root.updateMatrixWorld(true);
@@ -69,7 +75,7 @@ export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
     }
     const mesh = o as THREE.Mesh;
     if (mesh.isMesh) {
-      mesh.castShadow = true;
+      mesh.castShadow = smallShadows || !SMALL_PARTS.test(mesh.name);
       mesh.receiveShadow = true;
       const geo = mesh.geometry;
       if (geo) {

@@ -22,7 +22,7 @@
           "tris": 820
         },
         "left_denim_cuff": {
-          "verts": 841,
+          "verts": 812,
           "tris": 1594
         },
         "left_cuff_button": {
@@ -42,14 +42,14 @@
           "tris": 18
         }
       },
-      "seconds": 9.67,
+      "seconds": 2.26,
       "blender": "5.3.0"
     },
     {
       "side": "right",
       "level": "rough",
       "file": "public/models/hands/right-hand.rough.glb",
-      "bytes": 2832548,
+      "bytes": 2832544,
       "kb": 2766.2,
       "totalTris": 48380,
       "meshCount": 4,
@@ -65,7 +65,7 @@
           "tris": 820
         },
         "right_denim_cuff": {
-          "verts": 841,
+          "verts": 812,
           "tris": 1594
         },
         "right_cuff_button": {
@@ -73,7 +73,7 @@
           "tris": 332
         }
       },
-      "seconds": 6.13,
+      "seconds": 2.1,
       "blender": "5.3.0"
     }
   ]

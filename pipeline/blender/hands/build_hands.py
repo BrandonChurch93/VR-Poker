@@ -56,7 +56,8 @@ for a in argv:
 
 LEVEL = OPT.get("level", "film")  # "film" | "rough"
 SIDE_OPT = OPT.get("side", "both")  # "left" | "right" | "both"
-# The share of the film clay's triangles the rough clay keeps. A trial of another count: --roughRatio=0.09
+# The share of the film clay's triangles the rough clay keeps (--roughRatio=...). 0.38 is 45,634 triangles a hand.
+# The trial in pipeline/look/bench/hands_pass27/counts/ reads lower counts at the player's own eye distance.
 ROUGH_CLAY_RATIO = float(OPT.get("roughRatio", 0.38))
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -1269,6 +1270,15 @@ def build_fingernails(side, joints, level):
 # ---------------------------------------------------------------------------
 # Build Sculpted Denim Cuff, Overlapping Placket, Frayed Edge & Brass Button
 # ---------------------------------------------------------------------------
+# How far round from the sleeve's long seam (as a share of the whole turn) its one unclosed fold is faded out.
+SEAM_CLOSE_U = 0.08
+
+
+def _smooth01(x):
+    x = max(0.0, min(1.0, x))
+    return x * x * (3.0 - 2.0 * x)
+
+
 def build_denim_cuff(side, level):
     """
     Both cuffs extend right up to the base of the palm (y_start = +0.004 m) to hide
@@ -1388,11 +1398,25 @@ def build_denim_cuff(side, level):
                 diag1 = math.sin(th * 2.0 + sl_t * 14.0 + 0.4) * 0.0046 * (0.35 + 0.65 * sl_t)
                 diag2 = math.sin(th * 3.0 - sl_t * 19.0 + 1.6) * 0.0032 * (0.30 + 0.70 * sl_t)
                 cross_f = math.cos(sl_t * 26.0 + th * 1.5) * 0.0026 * (0.35 + 0.65 * math.sin(sl_t * math.pi))
+                # th * 1.5 does not come round to itself after a whole turn: at the sleeve's long seam (u = 0 and
+                # u = 1, the same place) this fold stood at +c on one side and -c on the other, so the seam gaped
+                # in a row of lens-shaped slits up to 5.9 mm wide and the sleeve's dark inside showed through them.
+                # The fold is brought to nothing on both sides of the seam, over SEAM_CLOSE_U of the way round.
+                cross_f *= _smooth01(u_frac / SEAM_CLOSE_U) * _smooth01((1.0 - u_frac) / SEAM_CLOSE_U)
                 fold += gather + diag1 + diag2 + cross_f
 
             x = cx * (rad_x + fold)
             z = cz * (rad_z + fold) - 0.002
-            rv.append((bm.verts.new(Vector((x, y_local, z))), u_frac, v_uv))
+            if s == segs_u:
+                # The last point of a ring is its first point again (the texture's seam): one vertex, not two that
+                # happen to lie together, so the cloth is one closed skin there and its normals run smoothly across.
+                first = rv[0][0]
+                gap = (Vector((x, y_local, z)) - first.co).length
+                if gap > 1e-6:
+                    raise RuntimeError(f"cuff seam open by {gap * 1000:.3f} mm at ring {idx_r} ({region})")
+                rv.append((first, u_frac, v_uv))
+            else:
+                rv.append((bm.verts.new(Vector((x, y_local, z))), u_frac, v_uv))
         ring_verts.append(rv)
 
     for i in range(len(ring_verts) - 1):

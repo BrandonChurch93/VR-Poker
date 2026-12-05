@@ -47,6 +47,11 @@ const frame = Number(a.flag("frame", "0"));
 const handsDir = resolve(root, a.flag("handsDir", "public/models/hands"));
 // --mask 1: beside each frame, the same frame with the hands drawn as one flat colour (to read their outline from).
 const wantMask = a.flag("mask", "0") === "1";
+// Whether the nails, the button and the watch cast shadows: on the film tier yes, on the rough tier no (--smallShadows 1|0 says otherwise).
+// --poke "<js>": a trial only. The words are run in the page once the hands are loaded, with hb (this tool's helper) in reach.
+const poke = String(a.flag("poke", ""));
+if (poke.length > 0 && !trial) { console.error("[views] --poke is for a trial (--trial 1), never for a proof"); process.exit(2); }
+const smallShadows = a.flag("smallShadows", tier === "rough" ? "0" : "1") === "1";
 mkdirSync(outDir, { recursive: true });
 
 const gitOut = (...g: string[]) => execFileSync("git", g, { cwd: root, encoding: "utf8" }).trim();
@@ -315,6 +320,7 @@ const SHOTS: Shot[] = [
 const HELPER = `
 (() => {
   const w = window;
+  const SMALL_SHADOWS = ${smallShadows};
   const bench = w.vrPokerWorld.bench;
   const grp = bench.group;
   let top = grp; while (top.parent) top = top.parent;
@@ -337,7 +343,7 @@ const HELPER = `
     home.add(added);
     added.name = 'hands.built.' + side + '.' + hb.rigs[side].length;
     added.visible = false;
-    const rig = w.vrPokerClayPose.captureClayHandRest(added);
+    const rig = w.vrPokerClayPose.captureClayHandRest(added, { smallShadows: SMALL_SHADOWS });
     hb.rigs[side].push(rig);
     added.traverse((o) => {
       if (!o.isMesh) return;
@@ -490,7 +496,7 @@ const HELPER = `
 
 // ---------------------------------------------------------------- the run
 const started = now();
-const summary: Record<string, unknown> = { commit: commitNamed, tier, preset, seed, frame, handsDir, studio: { mmPerPx: MM * 1000, z: STUDIO_Z, y: STUDIO_Y, camBack: CAM_BACK }, seatCam: SEAT_CAM, shots: {} };
+const summary: Record<string, unknown> = { commit: commitNamed, tier, preset, seed, frame, handsDir, smallShadows, studio: { mmPerPx: MM * 1000, z: STUDIO_Z, y: STUDIO_Y, camBack: CAM_BACK }, seatCam: SEAT_CAM, shots: {} };
 const clayPose = buildSync({ entryPoints: [resolve(root, "src/hands/clay-pose.ts")], bundle: true, format: "iife", globalName: "vrPokerClayPose", write: false }).outputFiles[0]!.text;
 
 const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
@@ -522,6 +528,7 @@ const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
     }
     await page.evaluate(() => { (window as any).vrPokerHB.b64 = null; (window as any).vrPokerHB.hideStandIns(); });
     (summary as any)[`${which}Loaded`] = loaded;
+    if (poke.length > 0) await page.evaluate((js: string) => { new Function("hb", js)((window as any).vrPokerHB); }, poke);
     for (const shot of shots) {
       const t0 = now();
       const res = await page.evaluate(async ({ shot, frame, wantMask }: { shot: Shot; frame: number; wantMask: boolean }) => {
@@ -540,7 +547,7 @@ const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
       writeFileSync(file, pngOf(res.dataUrl));
       if (res.maskUrl) writeFileSync(resolve(outDir, `${shot.name}_${tier}.mask.png`), pngOf(res.maskUrl));
       const rec = {
-        ...record({ what: `the hands' fixed test view ${shot.name}`, tier, preset, seed, frame, handsDir, view: shot.name, page: which, camera: shot.cam, mmPerPx: shot.mmPerPx ?? null, note: shot.note ?? null, hands: shot.hands.map((h, i) => ({ ...h, ...res.hands[i] })), things: shot.things.map((t) => ({ kind: t.kind, shape: t.shape, size: t.size, pose: t.pose })), stats: res.stats, seconds: Number(seconds(t0).toFixed(1)) }),
+        ...record({ what: `the hands' fixed test view ${shot.name}`, tier, preset, seed, frame, handsDir, smallShadows, view: shot.name, page: which, camera: shot.cam, mmPerPx: shot.mmPerPx ?? null, note: shot.note ?? null, hands: shot.hands.map((h, i) => ({ ...h, ...res.hands[i] })), things: shot.things.map((t) => ({ kind: t.kind, shape: t.shape, size: t.size, pose: t.pose })), stats: res.stats, seconds: Number(seconds(t0).toFixed(1)) }),
         commit: commitNamed,
       };
       writeFileSync(file + ".record.json", JSON.stringify(rec, null, 2) + "\n");
