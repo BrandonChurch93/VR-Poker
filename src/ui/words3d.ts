@@ -160,12 +160,14 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       return proxy;
     }
     const material = roomLit
-      ? new THREE.MeshStandardMaterial({
+      ? new THREE.MeshPhysicalMaterial({
           color: 0xffffff,
           emissive: emissiveFloor > 0 ? 0xffffff : 0x000000,
           emissiveIntensity: emissiveFloor,
-          roughness: 0.88,
+          roughness: 1.0,
           metalness: 0.0,
+          envMapIntensity: 0.0,
+          specularIntensity: 0.0,
           transparent: true,
           depthWrite: !overAll,
           depthTest: !overAll,
@@ -236,11 +238,12 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   // while helpBack keeps castShadow = true so the card still casts its shadow onto the wrist, sleeve, and table.
   const helpSheet = sheet("ui.help", false, true, 0, false);
   if (!roughBatch) {
-    const hm = (helpSheet as THREE.Mesh).material as THREE.MeshStandardMaterial;
+    const hm = (helpSheet as THREE.Mesh).material as THREE.MeshPhysicalMaterial;
     hm.transparent = false;
     hm.alphaTest = 0.5;
-    hm.roughness = 0.85;
-    hm.envMapIntensity = 0.25;
+    hm.roughness = 1.0;
+    hm.envMapIntensity = 0.0;
+    hm.specularIntensity = 0.0;
   }
   const helpBack = roughBatch
     ? null
@@ -528,7 +531,8 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     const rkThing = world.things.list.find((t) => t.kind === "ranking_card");
     const rkFace = stage.root.getObjectByName("ranking_card face");
     if (rkFace instanceof THREE.Mesh && rkFace.material instanceof THREE.MeshStandardMaterial) {
-      const rkDark = rkThing?.heldBy ? effectiveDark : 0;
+      const rkHeld = Boolean(rkThing?.heldBy);
+      const rkDark = rkHeld ? effectiveDark : 0;
       const rm = rkFace.material;
       if (rm.emissiveMap !== rm.map) {
         rm.emissiveMap = rm.map;
@@ -536,6 +540,18 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       }
       rm.emissive.setHex(rkDark > 0.001 ? CARD_DARK_TINT : 0x000000);
       rm.emissiveIntensity = CARD_DARK_FLOOR * rkDark;
+      // B912 (3) / B934 (5): zero specular/envMap sheen over held ranking card on film; untouched when lying on table.
+      if (rkHeld) {
+        if (rm.userData.baseEnvMapIntensity === undefined) {
+          rm.userData.baseEnvMapIntensity = rm.envMapIntensity;
+          rm.userData.baseRoughness = rm.roughness;
+        }
+        rm.envMapIntensity = 0.0;
+        rm.roughness = 1.0;
+      } else if (rm.userData.baseEnvMapIntensity !== undefined) {
+        rm.envMapIntensity = rm.userData.baseEnvMapIntensity;
+        rm.roughness = rm.userData.baseRoughness;
+      }
     }
 
     // B555 (4): Refusal plate uses the caption's own plate (ground, letters, brass rim, 6 mm body, room tint)

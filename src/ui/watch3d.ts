@@ -139,15 +139,16 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
   crown.castShadow = true;
   group.add(crown);
 
-  // 5. Recessed warm-aged analog dial face at WATCH_SEAT.dialAboveSeatMm (2.1 mm), zero emissive.
+  // 5. Recessed warm-aged analog dial face at WATCH_SEAT.dialAboveSeatMm (2.1 mm), zero emissive, matte (B934 5: no sheen over dial).
   const dialSize = stage.tier === "film" ? 384 : 256;
-  const dialMat = new THREE.MeshStandardMaterial({
+  const dialMat = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
     emissive: 0x000000,
     emissiveIntensity: 0,
-    roughness: 0.45,
-    metalness: 0.04,
-    envMapIntensity: 0.22,
+    roughness: 1.0,
+    metalness: 0.0,
+    envMapIntensity: 0.0,
+    specularIntensity: 0.0,
     transparent: true,
     alphaTest: 0.08,
   });
@@ -203,7 +204,8 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     // never swaps between the GLB's blank watch and the 1980s wristwatch.
     group.visible = true;
     updateDial(frame.tick);
-    const lampLevel = world.room.lamp.on ? Math.max(0, Math.min(1, world.room.lamp.level)) : 0;
+    const lamp = world.room?.lamp;
+    const lampLevel = lamp ? (lamp.on ? Math.max(0, Math.min(1, lamp.level)) : 0) : 1;
     const darkShare = 1 - lampLevel;
     dialMat.emissive.setHex(darkShare > 0.001 ? 0xffffff : 0x000000);
     dialMat.emissiveIntensity = WATCH_LUME_FLOOR * darkShare;
