@@ -4174,6 +4174,39 @@
     ]
    }
   },
+  "A6.08": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.08",
+     "seconds": 0.67,
+     "loop": null,
+     "lufs": -20.4,
+     "peakDb": -3.6,
+     "index": 0,
+     "id": "A6.08",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.08.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.67
+    },
+    "firstWordAfterSound": 0.031,
+    "words": [
+     {
+      "w": "Check.",
+      "start": 0.061,
+      "end": 0.264
+     }
+    ]
+   }
+  },
   "A6.11": {
    "kind": "line",
    "pieces": [
@@ -30935,6 +30968,88 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Bets\" starts at 0.242 s, the file sounds from 0.03 s, 0.212 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "A6.08",
+    "piece": "A6.08",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.08.wav",
+    "gainDb": 0,
+    "seconds": 0.67,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.67
+     },
+     "firstWordAfterSound": 0.031,
+     "movedBy": {
+      "start": {
+       "w": "Check.",
+       "by": 0.243,
+       "timing": 0.304,
+       "tool": 0.061
+      },
+      "end": {
+       "w": "Check.",
+       "by": 0.086,
+       "timing": 0.35,
+       "tool": 0.264
+      }
+     },
+     "words": [
+      {
+       "w": "Check.",
+       "start": 0.061,
+       "end": 0.264
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.08.ogg",
+      "bytes": 6103,
+      "sha256": "385d7eaa99e41c87",
+      "seconds": 0.67,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 32160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.670 s on disk against 0.670 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.4,
+      "timing": "public/audio/opus/voice/A6.08.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.08.mp3",
+      "bytes": 5780,
+      "sha256": "dbc615a822d76e7f",
+      "seconds": 0.67,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 32160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.670 s on disk against 0.670 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.1 dB against -3.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -20.6,
+      "timing": "public/audio/mp3/voice/A6.08.json"
+     }
+    }
    },
    {
     "id": "A6.11",

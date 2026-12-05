@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 79 cut files heard; 72 pass (7 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 6 not failed and named to listen to first.
+Counts: 80 cut files heard; 73 pass (7 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 6 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -35,7 +35,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (72)
+## Passed (73)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -98,6 +98,7 @@ None.
 | `D2.83` | pride | Did he finish the race? | Did he finish the race? | not needed | passed |
 | `D2.84` | pride | Eventually. Everybody had gone home. | Eventually, everybody had gone home. | not needed | passed |
 | `D2.r04` | pride | (no words: a cue or a wordless sound) | Whew. | not needed | passed |
+| `A6.08` | rest9 | Check. | Check! | not needed | passed |
 | `A6.23` | rest9 | Bet! | That! | Bet! | passed |
 | `A6.29` | rest9 | Call. | Call. | not needed | passed |
 | `A6.39` | rest9 | Call. | Call. | not needed | passed |
