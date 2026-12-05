@@ -19550,6 +19550,118 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:01 AM MT",
    "file": "out/work/sound/rest-cuts/A7.19.take1/A7.19.wav"
+  },
+  "78f0b61c08c5576f21dbdcad4325c90169b4aacd1578d2529588aa7da1290d75:small.en": {
+   "text": "New guy stands pat. Somebody likes his cards.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.673
+    },
+    {
+     "w": "guy",
+     "start": 0.4,
+     "end": 0.66,
+     "p": 0.881
+    },
+    {
+     "w": "stands",
+     "start": 0.66,
+     "end": 1.12,
+     "p": 0.88
+    },
+    {
+     "w": "pat.",
+     "start": 1.12,
+     "end": 1.5,
+     "p": 0.679
+    },
+    {
+     "w": "Somebody",
+     "start": 2.14,
+     "end": 2.36,
+     "p": 0.908
+    },
+    {
+     "w": "likes",
+     "start": 2.36,
+     "end": 2.66,
+     "p": 0.983
+    },
+    {
+     "w": "his",
+     "start": 2.66,
+     "end": 2.92,
+     "p": 0.998
+    },
+    {
+     "w": "cards.",
+     "start": 2.92,
+     "end": 3.36,
+     "p": 0.982
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:02 AM MT",
+   "file": "audio/voice/source/A5.31.take1.wav"
+  },
+  "d8e667820cd3ee280667c780c77501200713429e7e48a2bb0d5e1f3854b95745:small.en": {
+   "text": "New guy stands pat. Somebody likes his cards.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.705
+    },
+    {
+     "w": "guy",
+     "start": 0.22,
+     "end": 0.48,
+     "p": 0.865
+    },
+    {
+     "w": "stands",
+     "start": 0.48,
+     "end": 0.94,
+     "p": 0.889
+    },
+    {
+     "w": "pat.",
+     "start": 0.94,
+     "end": 1.32,
+     "p": 0.739
+    },
+    {
+     "w": "Somebody",
+     "start": 1.94,
+     "end": 2.18,
+     "p": 0.916
+    },
+    {
+     "w": "likes",
+     "start": 2.18,
+     "end": 2.48,
+     "p": 0.985
+    },
+    {
+     "w": "his",
+     "start": 2.48,
+     "end": 2.74,
+     "p": 0.998
+    },
+    {
+     "w": "cards.",
+     "start": 2.74,
+     "end": 3.18,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:02 AM MT",
+   "file": "out/work/sound/rest-cuts/A5.31.take1/A5.31.wav"
   }
  },
  "rows": {
@@ -26335,6 +26447,58 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:01 AM MT"
+  },
+  "A5.31": {
+   "id": "A5.31",
+   "piece": "rest9",
+   "take": "A5.31.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "New guy stands pat. Somebody likes his cards.",
+   "cut": {
+    "file": "audio/voice/source/A5.31.take1.wav",
+    "start": 0.18,
+    "end": 3.68
+   },
+   "sha256": "d8e667820cd3ee28",
+   "first": {
+    "model": "small.en",
+    "heard": "New guy stands pat. Somebody likes his cards.",
+    "pass": true,
+    "want": [
+     "new",
+     "guy",
+     "stands",
+     "pat",
+     "somebody",
+     "likes",
+     "his",
+     "cards"
+    ],
+    "got": [
+     "new",
+     "guy",
+     "stands",
+     "pat",
+     "somebody",
+     "likes",
+     "his",
+     "cards"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:02 AM MT"
   }
  }
 }
