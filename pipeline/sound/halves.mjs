@@ -7,6 +7,8 @@
 //
 //   node pipeline/sound/halves.mjs --line A5.07          cuts, hears, writes the cut, the record and the ledger note
 //   node pipeline/sound/halves.mjs --line A5.07 --look   measures and hears only; writes nothing but what was heard
+//   a line of the lines without a voice (Job 3 of the ninth owner's brief) whose first take missed a check has its
+//   cut in a work folder only; the same command reads it there, and `ship --piece <row>` follows
 //
 // No call is made and no credits are spent. Nobody in the build can hear: what a stretch "is heard as" is the
 // word of a speech-to-text tool (STATED), never a hearing by a person.
@@ -17,6 +19,8 @@ import { createHash } from "node:crypto";
 import { hearFiles, readData, writeData, sameWords, MODELS, TOOL } from "./hear.mjs";
 import { hearing } from "./lib/words.mjs";
 import { readLedger, writeLedger } from "./lib/ledger.mjs";
+import { isRest9Row } from "./lib/rest.mjs";
+import { checksSay } from "./lib/plan.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const P = { source: path.join(root, "audio/voice/source"), cuts: path.join(root, "audio/voice/cuts"), records: path.join(root, "audio/records"), ledger: path.join(root, "audio/LEDGER.csv"), work: path.join(root, "out/work/halves") };
@@ -55,6 +59,9 @@ export const twoHalves = (samples, rate, from = 0, to = samples.length / rate, n
   return { runs, silence, stretches: [first, second] };
 };
 
+/** Where `scene --rest <row> --measure` leaves the cut of a take that missed a check (a work folder, not in git). */
+export const restCutOf = (stem, id) => path.join(root, "out/work/sound/rest-cuts", stem, `${id}.json`);
+
 /** Which stretch holds the letters (by the middle of their span), 0 or 1. Pure. */
 export const lettersIn = (stretches, letters) => ((letters.start + letters.end) / 2 < stretches[0].end ? 0 : 1);
 
@@ -89,8 +96,20 @@ if (isMain) {
   const id = flag("line");
   if (!id || id === true) fail("Needs --line <row id>.");
   const cutFile = path.join(P.cuts, `${id}.json`);
-  if (!fs.existsSync(cutFile)) fail(`${id} has no cut on record.`);
-  const cut = JSON.parse(fs.readFileSync(cutFile, "utf8"));
+  // A line of the lines without a voice (the ninth owner's brief, Job 3) whose take missed a check has no cut under
+  // audio/voice/cuts/: its cut lies in the work folder of `scene --rest <row> --measure`. The same road holds for it
+  // (kit/addenda/009, section 6: "the same road holds for a like take of another line"); no call is made.
+  let cutFrom = cutFile;
+  if (!fs.existsSync(cutFile)) {
+    const mine = readLedger(P.ledger).filter((r) => r.row_id === id && r.kind === "voice" && isRest9Row(r) && /\bkept [^\s;]+\.wav/.test(r.note));
+    const last = mine[mine.length - 1];
+    if (!last) fail(`${id} has no cut on record.`);
+    if (checksSay(last.note) === "passed") fail(`${id}: its last take passed its checks and has no cut on record: ship it first. Nothing was done.`);
+    const stem = /\bkept ([^\s;]+)\.wav/.exec(last.note)[1];
+    cutFrom = restCutOf(stem, id);
+    if (!fs.existsSync(cutFrom)) fail(`${id}: the cut of its take ${stem} is not in the work folder (${rel(cutFrom)}); the work folder is made on the machine that measured the take and is not in git. Nothing was done.`);
+  }
+  const cut = JSON.parse(fs.readFileSync(cutFrom, "utf8"));
   if (cut.made !== "one line alone") fail(`${id} is not a line voiced alone: M27 is for a line voiced alone.`);
   const row = JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8")).find((l) => l.id === id);
   if (!row) fail(`${id} is not in script/lines.json.`);
