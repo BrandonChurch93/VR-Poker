@@ -28,7 +28,7 @@ SOFT = ("skin", "mouth_interior")
 FILM = {"teeth_upper": 1250, "teeth_lower": 1250, "gums": 900, "tongue": 420}     # the film head's hidden parts are thinned; skin, hair and brows keep every point
 HAIR_ROUGH = 0.46
 BROW_ROUGH = 0.5        # the brow is the hair's clay, worked as smooth: its strands catch the light as F2's do
-ROUGH = {"budget": 6600, "browRimSinkMm": 0.8, "normalsFromFilm": False, "normalsKeepOwnUnder": 0.0, "parts": {"hair": 1200, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 240, "tongue": 120, "mouth_interior": 220}}
+ROUGH = {"budget": 6600, "browRimSinkMm": 0.8, "normalsFromFilm": False, "normalsKeepOwnUnder": 0.0, "teethNormals": {"parts": ["teeth_upper", "teeth_lower"], "share": 0.65, "archCentreFromBackMm": 15.0}, "parts": {"hair": 1200, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 240, "tongue": 120, "mouth_interior": 220}}
 # The rough file is drawn in 4 draws and under 14,000 triangles (lead's B383 (5), B496 (4)): the skin with the hair, the
 # teeth and the tongue as ONE primitive under the skin's material, each eyeball one primitive, the pick one. So on the
 # rough head the hair has the skin's roughness and no comb-line picture: its points lie on the flat margin of the skin's
@@ -506,6 +506,7 @@ def export(H, names, path, ball_rings, one_draw=False):
 
 # ---------------------------------------------------------------- fewer points
 CARRIED = {}
+TEETH_N = {}
 
 
 def reduce(H, keep_names, plan=None):
@@ -633,6 +634,37 @@ def reduce(H, keep_names, plan=None):
             CARRIED[p] = {"points": int(len(V)), "taken": int((~own).sum()), "ownKept": int(own.sum()), "turnedMedianDeg": round(float(np.median(ang)), 1),
                           "turned90thDeg": round(float(np.percentile(ang, 90)), 1), "turnedMostDeg": round(float(ang.max()), 1)}
             lap("normals from the film's surface, " + p + ": " + json.dumps(CARRIED[p]))
+            Nn.append(nn)
+        elif plan is None and p in ROUGH["teethNormals"]["parts"]:
+            # The rough teeth (lead's B924 (1)(a), "grey, crooked, faceted lumps"). A thinned tooth is a lump of about 27
+            # points; its own normals turn by the lump's corners from one point to the next, so each of its few large
+            # triangles is shaded as a slope from light to dark and its under side as a dark patch. Each point's normal is
+            # turned by `share` toward the way straight out of the row at its own tooth (level, from a middle
+            # archCentreFromBackMm in front of the row's back end; a tooth behind that middle looks straight sideways).
+            # No point moves and no triangle changes: the teeth's outline and the grooves between them stay as built.
+            TN = ROUGH["teethNormals"]
+            par = list(range(len(V)))
+
+            def find(a):
+                while par[a] != a:
+                    par[a] = par[par[a]]; a = par[a]
+                return a
+            for q in polys:
+                for i in q[1:]:
+                    par[find(i)] = find(q[0])
+            root = np.array([find(i) for i in range(len(V))])
+            mid = np.array([0.0, float(V[:, 1].max()) - TN["archCentreFromBackMm"] * 1e-3])
+            out = np.zeros_like(V)
+            for r in set(root.tolist()):
+                t = root == r
+                c = V[t][:, :2].mean(0) - mid
+                c[1] = min(c[1], 0.0)
+                out[t, :2] = c / max(float(np.linalg.norm(c)), 1e-9)
+            nn = TN["share"] * out + (1 - TN["share"]) * n_new
+            nn /= np.maximum(np.linalg.norm(nn, axis=1), 1e-9)[:, None]
+            ang = np.degrees(np.arccos(np.clip((nn * n_new).sum(1), -1, 1)))
+            TEETH_N[p] = {"points": int(len(V)), "teeth": int(len(set(root.tolist()))), "share": TN["share"], "turnedMedianDeg": round(float(np.median(ang)), 1), "turnedMostDeg": round(float(ang.max()), 1)}
+            lap("the rough teeth's normals toward the row's outside, " + p + ": " + json.dumps(TEETH_N[p]))
             Nn.append(nn)
         else:
             Nn.append(np.full((len(V), 3), np.nan))
@@ -1098,6 +1130,7 @@ def main():
         rec["neckCap"] = {"film": CAPPED.get(False), "rough": CAPPED.get(True)}
         rec["roughBrowRim"] = dict(BROW_RIM)
         rec["roughNormalsFromFilm"] = dict(CARRIED) if CARRIED else "off (ROUGH.normalsFromFilm false)"
+        rec["roughTeethNormals"] = dict(TEETH_N)
         d = rec["draws"]["rough"]
         if d["draws"] > 4 or d["triangles"] >= 14000 or d["casting"] != ["head"] or rec["draws"]["film"]["casting"] != ["head"]:
             raise SystemExit("the rough head is over its share (4 draws, under 14,000 triangles, the head alone casting): " + json.dumps(rec["draws"]))
