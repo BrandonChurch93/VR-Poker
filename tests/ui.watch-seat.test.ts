@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
+import { lensForEyes } from "../src/capture/focus";
 import { watchPose } from "../src/hands/poses";
 import { WATCH_SEAT, watchSeat } from "../src/hands/watch-seat";
 import { helpOnWrist } from "../src/ui/help";
@@ -149,5 +150,40 @@ describe("B569 + B594 (2): words' watch has no strap, seats on hands' WATCH_SEAT
     expect(minZ * 1000, "rough watch min z >= -0.3 mm").toBeGreaterThanOrEqual(-0.3);
     expect(maxZ * 1000, "rough watch max z <= topAboveSeatMm + 0.3 mm").toBeLessThanOrEqual(WATCH_SEAT.topAboveSeatMm + 0.3);
     batch.dispose();
+  });
+
+  it("B690 (2)(a): draws one watch at every pose, keeps film bezel gold, clears dial of help stub, and constricts reading aperture", () => {
+    const stage = makeStage("film");
+    const ctx = makeCtx();
+    const watch = buildWatch3D(stage as never, ctx as never);
+    const eye: [number, number, number] = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+    const wp = watchPose(config, eye);
+
+    // Watch stays visible even when watchUp and helpOpen are both false (no swap to GLB watch).
+    watch.draw({ hands: { left: { wrist: { p: wp.p, q: wp.q } } }, ui: { watchUp: false, helpOpen: false } } as never, {
+      tick: 60,
+      time: 1,
+      dt: 1 / 60,
+    } as never);
+    expect(watch.group.visible, "watch stays drawn at rest").toBe(true);
+
+    // Film bezel stays unmistakably gold (low metalness so diffuse gold reads under room light).
+    const bezel = watch.group.getObjectByName("ui.watch.bezel") as THREE.Mesh;
+    const bezelMat = bezel.material as THREE.MeshStandardMaterial;
+    expect(bezelMat.metalness, "film bezel metalness <= 0.45").toBeLessThanOrEqual(0.45);
+    expect(bezelMat.color.r, "bezel gold R > G > B").toBeGreaterThan(bezelMat.color.g);
+    expect(bezelMat.color.g, "bezel gold G > B").toBeGreaterThan(bezelMat.color.b);
+
+    // Help card stub sits strictly clear of the dial (dial radius 13.6 mm; stub bottom edge <= -14.5 mm in wrist x).
+    const on = helpOnWrist(config);
+    const tabCenterX = on.foot[0] + 0.0015;
+    const tabHalfH = 0.008 / 2;
+    const tabClosestToDialCenterM = Math.abs(tabCenterX + tabHalfH);
+    expect(tabClosestToDialCenterM * 1000, "help stub clear of watch dial radius").toBeGreaterThan(WATCH_SEAT.dialDiameterMm / 2);
+
+    // Film reading focus narrows aperture to keep watch numerals and help card sharp.
+    const lens = lensForEyes({ ui: { focus: { blend: 1, nearM: 0.34 } } } as never, { radiusM: 0.014, focusM: 1.25 });
+    expect(lens.focusM).toBeCloseTo(0.34, 3);
+    expect(lens.radiusM).toBeLessThanOrEqual(0.003);
   });
 });

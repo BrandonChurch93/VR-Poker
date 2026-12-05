@@ -134,5 +134,10 @@ export const lensForEyes = (world: Readonly<World>, base: LensConfig): LensConfi
   const f = (world.ui as { focus?: FocusRamp } | undefined)?.focus;
   if (!f || f.blend <= 0 || !Number.isFinite(f.nearM)) return base;
   const t = Math.max(0, Math.min(1, f.blend));
-  return { radiusM: base.radiusM, focusM: base.focusM + (f.nearM - base.focusM) * t };
+  // B690 (2)(a)/(c): Near-reflex pupil constriction while reading keeps both the tilted help card
+  // and the watch dial sharp across their full depth on film tier without smearing numerals or text.
+  return {
+    radiusM: base.radiusM * (1 - 0.85 * t),
+    focusM: base.focusM + (f.nearM - base.focusM) * t,
+  };
 };
