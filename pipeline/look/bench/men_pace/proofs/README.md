@@ -87,3 +87,116 @@ They land about 0.5 s later, before the hand is at its farthest (0.60 to 0.80 s)
 ticks 14900 to 14996, six steps 19 ticks apart, from the seat's eye, rough tier. Before (1) every one of these
 steps was the home pose. Seen: step 1 he sits upright; in steps 2 to 6 the trunk is forward and the head goes down
 and up; the right hold moves between 765 and 831 mm in height. The asked 1.6 s shows 24 of the clip's 28 steps.
+
+# B520 (2): an action lasts as long as its clip; a change goes over; business begins only if it can end
+
+Derived numbers. None is approved. No score is given here.
+
+- Code commit of (2): `72d7d99b0212d44b1491e567459707cbaac60d35` on `agent/rough-bodies`.
+- `turns_after2.json`: made in the repo at that commit; it names it at its start and at its end with 0 changes (MEASURED).
+- `pace_after2.json`: the joiner's probe in a scratch copy whose `src`, `config` and `parts` compare equal to that
+  commit's (`diff -rq`, no line; MEASURED); the file names the commit it was told.
+- The same three nights, seeds 2, 5 and 9: 67,059 / 93,156 / 138,154 ticks, the same as before (1) and after (1) (MEASURED).
+
+## Rebuild
+
+    npx tsx src/scenes/men/clipsteps.tool.ts --check
+    SEEDS=2,5,9 OUT=out/work/men_pace/turns_after2.json npx tsx pipeline/look/bench/men_pace/probe.ts
+    python3 pipeline/look/bench/men_pace/turns_sum.py out/work/men_pace/turns_after2.json
+    python3 pipeline/look/bench/men_pace/pace_sum.py pipeline/look/bench/men_pace/proofs/pace_after2.json
+
+## What is read and from where (STATED, from the code)
+
+- A clip's steps: `src/scenes/{vince,donnie}/built/seconds.json`, written by `src/scenes/men/clipsteps.tool.ts` from the
+  clip files' own key tables (steps = last key x 15 + 1; Vince 33 clips, Donnie 47). `tests/men.clips.test.ts` reads the
+  files again and fails if a number in the table is not the file's.
+- The puppet asks the scene `clipSteps(action, variant)` and the action lasts steps x 4 ticks. What the game waits
+  (`busyUntil`) is left on the engine's seconds; no number of `gaps.ts` is changed.
+- Going over: `src/scenes/men/mix.ts`, 4 steps (0.267 s), from the pose shown at the change, never from the home pose.
+- "Known": `src/scenes/men/known.ts` lists the game steps read as his own next action already known (his turn in the
+  chain of antes, moves, draws and shows; the round's and the draw's opening; the pot's naming; the hand's end).
+  Business is begun only if its longest variant ends before it.
+
+## Each action, three nights (MEASURED)
+
+asked seconds; the clip's seconds as the joiner's probe counts them (last key); share of the clip reached; cuts.
+Before = after (1).
+
+| Vince | n before -> after | asked before -> after | clip | share before -> after | cuts before -> after |
+|---|---|---|---|---|---|
+| ante | 53 -> 53 | 0.87 -> 1.73 | 1.67 | 0.50 -> 1.00 | 0 -> 0 |
+| call | 66 -> 66 | 0.87 -> 1.60 | 1.53 | 0.54 -> 1.00 | 0 -> 0 |
+| raise | 9 -> 9 | 0.93 -> 1.87 | 1.80 | 0.50 -> 1.00 | 0 -> 0 |
+| push a bet | 5 -> 5 | 0.87 -> 1.73 | 1.67 | 0.50 -> 1.00 | 0 -> 0 |
+| ask for cards | 40 -> 40 | 0.87 -> 1.60 | 1.53 | 0.54 -> 1.00 | 0 -> 0 |
+| fold | 20 -> 20 | 0.80 -> 1.13 | 1.07 | 0.71 -> 1.00 | 0 -> 0 |
+| knock | 19 -> 19 | 0.67 -> 1.40 | 1.33 | 0.48 -> 1.00 | 0 -> 0 |
+| show his cards | 34 -> 34 | 1.20 -> 1.33 | 1.27 | 0.90 -> 1.00 | 0 -> 0 |
+| look at his cards | 54 -> 54 | 1.33 -> 1.33 | 1.27 | 1.00 -> 1.00 | 0 -> 0 |
+| pull in the pot | 12 -> 12 | 1.80 -> 1.73 | 1.67 | 1.00 -> 1.00 | 0 -> 0 |
+| laugh | 12 -> 12 | 1.60 -> 1.87 | 1.80 | 0.86 -> 1.00 | 0 -> 0 |
+| lean back | 51 -> 46 | 1.47 -> 1.60 | 1.53 | 0.92 -> 1.00 | 1 -> 3 |
+| lean in | 5 -> 5 | 1.00 -> 1.33 | 1.27 | 0.75 -> 1.00 | 0 -> 0 |
+| nod | 3 -> 3 | 0.80 -> 0.93 | 0.87 | 0.86 -> 1.00 | 0 -> 0 |
+| sip | 61 -> 26 | 2.20 -> 2.20 | 2.13 | 1.00 -> 1.00 | 7 -> 4 |
+| shoot his cuffs | 88 -> 78 | 1.60 -> 0.60 | 0.53 | 1.00 -> 1.00 | 2 -> 0 |
+| smooth his jacket | 54 -> 54 | 1.60 -> 0.60 | 0.53 | 1.00 -> 1.00 | 5 -> 0 |
+| match the keys | 1 -> 1 | 0.40 -> 1.47 | 1.40 | 0.27 -> 1.00 | 0 -> 0 |
+| top up | 1 -> 1 | 0.40 -> 1.73, had 0.40 | 1.67 | 0.23 -> 0.23 | 0 -> 1 (the same 0.40 s, now counted as a cut) |
+
+Donnie after (2): every drawn action's asked seconds are its clip's (ante, ask for cards, push a bet, raise,
+pull in the pot, lean in 1.53; call, fold, fix his hair 1.40; knock 1.33; show, look at his cards, laugh 1.67;
+lean back 1.93; drum the rail, eat a peanut 1.13; play with his chain 1.27; sip 2.40), share 1.00 in each
+(before: 0.50 to 0.96 in fourteen of them). Sip 93 with 22 cuts -> 62 with 10 cuts. Top up 2 of 2 cut at 0.40 s (share 0.29), by his
+own call and push a bet. Take stacks back, 2: not drawn (no part is named for it).
+
+What still cuts, after (2) (MEASURED; cuts are now a going-over, not a jump to the home pose):
+- by a game action of his own: top up only (Vince 1, by match the keys; Donnie 2). The top up is begun by the game
+  0.40 s before his next action; it is not business and the gate does not hold it back.
+- by a reaction (lean back, laugh; not known beforehand): Donnie sip 5, drum the rail 2, eat a peanut 1, fix his
+  hair 1, play with his chain 3, lean back 2; Vince lean back 3.
+- by his own spoken line (the puppet's `cutByHisOwnLine`, a mouth that is busy): Donnie sip 5, eat a peanut 3; Vince sip 4.
+
+## The largest turn of any joint between two steps at a change of action (MEASURED)
+
+| | changes | greatest before -> after (2) | where, after | over 30 deg before -> after | over 60 deg |
+|---|---|---|---|---|---|
+| Vince begins | 558 -> 511 | 17.1 -> 3.4 | idle -> knock, index_2_R | 0 -> 0 | 0 -> 0 |
+| Vince ends | 556 -> 510 | 66.0 -> 11.5 | sip -> idle (sip.1 step 15 -> home), upper_arm_R | 213 -> 0 | 64 -> 0 |
+| Vince cut | 30 -> 27 | 58.9 -> 10.5 | top up -> match the keys, forearm_R | 15 -> 0 | 0 -> 0 |
+| Donnie begins | 1,020 -> 838 | 0.1 -> 0.1 | | 0 -> 0 | 0 -> 0 |
+| Donnie ends | 1,017 -> 836 | 65.6 -> 13.1 | sip -> idle (sip.2 step 14 -> home), upper_arm_R | 332 -> 0 | 249 -> 0 |
+| Donnie cut | 90 -> 107 | 65.6 -> 13.1 | sip -> lean back (sip.1 step 22), upper_arm_R | 32 -> 0 | 16 -> 0 |
+
+During the steps of a going-over (a new row, "over"; the clip that is coming in keeps its own speed): Vince 4,215
+steps, greatest 39.1 deg (show his cards, show-his-cards.1 step 1 -> 2, hand_L), 68 over 30; Donnie 7,061 steps,
+greatest 37.7 deg (fold.3 step 3 -> 4, forearm_L), 198 over 30; none over 60. For scale, inside the clips
+themselves between two neighbouring steps: Vince 52.5 deg, Donnie 42.6 deg (unchanged).
+
+## The test, broken on purpose three times (MEASURED, `tests/men.clips.test.ts`)
+
+- going-over switched off: "Vince at tick 904: idle -> nod with no going-over";
+- Vince's scene without `clipSteps`: "expected 48 to be 56";
+- Donnie's scene without the gate: "business cut by a known action: expected 3 to be 0".
+
+## Waits against the acting hand's arrival, for the lead to rule (MEASURED; no number of `gaps.ts` is changed)
+
+- `manAnte` 0.5 s (0.52 s measured, Vince after the player and Sal after Vince, 53 each): Vince's hand is at its
+  farthest reach 0.60 s after his ante begins, Donnie's 0.80 s (his own wait is 1.22 s or more). The next seat's
+  ante falls due 0.08 s before Vince's hand has arrived, and 1.21 s before his clip (1.73 s) has ended.
+- `manMove` least 1.07 s (Donnie), 1.42 s (Vince): longer than the arrival (0.60 to 0.80 s), shorter than the clips
+  (call 1.40 / 1.60 s, raise 1.53 / 1.87 s): the next seat's move can fall due while his hand is on its way back.
+- `manDraw` least 2.07 s, `manShows` 2.02 s: longer than the clips (1.33 to 1.67 s).
+
+## What differs, worst first (MEASURED unless said)
+
+1. Vince's `shoot his cuffs` (78) and `smooth his jacket` (54) now last 0.60 s and draw `idle-at-the-table.1`, which
+   holds the home pose only (the file's beats: `home` for 9 steps); `.2` is shoot_cuffs and `.3` is smooth_jacket
+   (18 steps each). The two were not meant to share `.1`; that is (3).
+2. Sips fall from 93 to 62 (Donnie) and from 61 to 26 (Vince): the gate lets fewer begin. Nine are still cut by
+   his own line and five by a reaction.
+3. A sip that is cut: the glass is back on the felt in one step while the arm goes over in 0.27 s (the glass is the
+   table's or the hold's; with the holds of B505/B510).
+4. The streams of business and looks shift against before (fewer are begun), so the nights' pictures differ tick by
+   tick from those of (1); the game's own ticks are the same.
+5. Donnie's `take stacks back` (2): still not drawn.

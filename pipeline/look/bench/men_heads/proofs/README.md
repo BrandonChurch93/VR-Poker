@@ -76,3 +76,23 @@ the neck and was not identified. 0.81 to 0.83 mm a pixel at the neck.
 3. Seat frame: Donnie's own fan is in his left hand AND the table's fan floats by his shoulder (two fans; B505's work).
 4. Vince: his head sits on the knitted collar; no room shows between them from the seat or either side.
 5. Donnie's rough head over its share (above).
+
+## B527 (3): no head in the lamp's shadow pass (MEASURED, `shadowbox_rough.json`, made at `fbd24c8d`, 0 changes)
+
+    node pipeline/look/bench/men_heads/shadowbox.mjs --tier rough
+
+Frame 33 of `hand.before-draw` from the seat, rough tier. The lamp stands at (0, 1.61, 0) and looks down; its live
+cone is 38 deg, its shadow camera's half angle 36.1 deg (45.9 deg at the corners), far 7 m.
+
+| man | head shapes | cast shadow set | inside the shadow camera's box | handed to the shadow pass | body shapes handed to it |
+|---|---|---|---|---|---|
+| Sal | 9 | 9 | 1 | 1 (`head`; its `frustumCulled` is false) | 10 of 10 |
+| Vince | 4 | 1 (`head`; eyeballs and toothpick are not set to cast, by his file) | 0 | 0 | 2 of 4 |
+| Donnie | 11 | 11 | 0 | 0 | 2 of 4 |
+
+Every head shape stands 57.6 to 69.8 deg off the lamp's axis (the middle of its bounding ball; Sal's `head` 64.7,
+Vince's 69.4, Donnie's 65.6), outside the 36.1 deg half angle. So it is the light's box, not the mount: the mount
+sets `castShadow` on the head meshes and three leaves them out because they are outside the shadow camera.
+Sal's `head` alone is handed to the pass in the same frame, because that mesh is never culled; it stands as far
+outside the box (64.7 deg) and whether any of it lands in the shadow map is UNKNOWN (not measured).
+Nothing is changed.
