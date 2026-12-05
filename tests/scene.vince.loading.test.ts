@@ -23,13 +23,14 @@ const standInDrawer: Drawer = { draw: () => {} };
 afterEach(() => void vi.unstubAllGlobals());
 
 describe("loading the built Vince", () => {
-  it("shipped.ts agrees with disk (B91) and points at vince-body.{film,rough}.glb", () => {
+  it("shipped.ts agrees with disk (B91, B480) and points at vince-body.{film,rough}.glb and vince-head.{film,rough}.glb", () => {
     const there = BUILT_FILES.filter((f) => existsSync(f));
     if (BUILT_FILES_ON_MAIN) expect(there).toEqual([...BUILT_FILES]);
     else expect(there).toEqual([]);
-    expect(shippedFiles("/")).toEqual({ body: "/assets/men/vince-body" });
+    expect(shippedFiles("/")).toEqual({ body: "/assets/men/vince-body", head: "/assets/men/vince-head" });
     for (const tier of ["film", "rough"] as const) {
       expect(BUILT_FILES).toContain(`public${shippedFiles("/").body}.${tier}.glb`);
+      expect(BUILT_FILES).toContain(`public${shippedFiles("/").head}.${tier}.glb`);
     }
   });
 
