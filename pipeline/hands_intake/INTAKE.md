@@ -1,0 +1,78 @@
+# The hands' intake
+
+Rulings B1012 (6) and B1033 (3). One unrigged GLB of a hand goes in; the film and rough files of both hands come
+out, bound to the built hand's own 25 bones. No Blender: Python with numpy and scipy, and meshoptimizer from
+`node_modules` to take triangles down. No bone of the built skeleton is moved for a file.
+
+```
+python3 pipeline/hands_intake/intake.py --in <file.glb> --out-dir <folder> [--side left] [--mirror-ok 1] [--report r.json]
+npx tsx pipeline/hands_intake/prove.mts --was public/models/hands/left-hand.film.glb --now <folder>/left-hand.film.glb [--json p.json]
+python3 pipeline/hands_intake/stand_in.py --pose bind|spread [--fat-mm 0.5 --tris 60000] --out <file.glb>
+bash pipeline/hands_intake/prove_stand_in.sh <folder>        # the stand-in's proof, from a clean commit
+```
+
+The tool writes into `--out-dir` only. Putting a file into `public/models/hands/` is a step of its own, after its
+numbers are read.
+
+## What the tool does
+
+1. Reads every triangle of every mesh with its node's place. Loose shells under 0.5 in 100 of the whole area are
+   dropped and counted. Normals are made where the file has none. A packed file (Draco, meshopt) is refused.
+2. Scale, axes, place: the 24 turns of the axes, plain and mirrored, are tried against the built hand's clay in
+   its bind pose; the best is settled by a two-way trimmed fit. A mirrored fit that is the better one means the
+   file is the other hand: refused unless `--mirror-ok 1`.
+3. The fingers' turn: one angle for each of the four fingers about its knuckle's joint, about the way out of the
+   back of the hand. The built hand's fingers are turned onto the file's; the palm, thumb and stub carry the fit
+   while the fingers are sought, then the whole is settled again. This is the pose of the spread stills
+   (`pipeline/look/bench/hands_pass30/spread/`).
+4. Bind: each point takes the weights of the built hand's eight nearest points that face the same way, the built
+   hand standing in the pose of 3. The four largest weights are kept. (Tried and taken out: giving a point whose
+   bones stand apart from its neighbours' their mean. On the fatter stand-in it left more points standing off, 84
+   against 69 in the wrapped grip.)
+5. Back to the bind pose: each point is carried back by the inverse of its own blended matrix. The built skeleton,
+   posed as in 3, then draws the file's shape exactly; at rest it draws it with the fingers as the bones lie.
+6. Writes the film file (the built file with its clay mesh replaced; the file's own colour, normal and roughness
+   pictures and UVs go with it; the mesh's and the material's names stay) and the rough file (the one-mesh hand's
+   clay and the shadow hand's clay replaced, each taken down to the built one's triangles; the points and normals
+   are the fine surface's own; the file's pictures are laid into the clay's place on the rough sheet). Then the
+   same for the other side, mirrored in x with the winding turned.
+7. Measures against the bars of B1033 (3e) and prints PASS or MISS with each number. `prove.mts` poses the old and
+   the new file by the page's own loader and poser (the bones as they lie, the fan of five, a glass wrapped, a chip
+   pinched) and prints how far the new skin is from the old and how far each grip's gap moved.
+
+## What the tool needs of the files
+
+The hand
+- One GLB, unpacked, one hand, nothing else in it (no arm past the stub, no ground, no second hand).
+- Fingers straight, in the palm's plane, SPREAD: the gap between neighbours 8 mm or more past the web, as in the
+  spread stills. The thumb as in the stills. The tool finds the spread itself (one angle a finger).
+- Cut at the wrist across the arm, anywhere from the wrist's crease to 57 mm up the arm (the built stub's end).
+  The cuff covers it: the cut may be open or capped. The stub must be thinner than the cuff's inside (29 to 33 mm
+  radius at its narrowest).
+- UVs within 0..1 and one material (the largest is taken if there are more).
+- Any scale, any axes, any place. A left hand for `--side left`.
+
+The sleeve
+- A closed solid is expected (four side views cannot show an opening). The tool cuts both ends open by planes and
+  makes the cuff's turned-in lip itself. NOT BUILT YET: the hand comes first.
+
+The watch
+- Its own object; the dial's needs are the words' builder's. NOT BUILT YET.
+
+## What can go wrong
+
+- Fingers too close. Under about twice the fit's own error between two skins, a point takes the other finger's
+  bones and tears off in a grip. The gap bar (2 mm) and the spread pose are for this.
+- Creases. The same, where the thumb's root folds on the palm. On the fatter stand-in (0.5 mm out along the
+  normals, 60,000 triangles, spread) 69 of 33,244 points stand over 1.5 mm off the built skin in the wrapped grip,
+  the farthest 8.6 mm, in the palm and the thumb's root; none at the bind pose. Not mended.
+- A right hand, or a mirrored picture. A flat hand fits nearly as well mirrored; the two numbers are printed and the
+  worse-by-little case is said.
+- Joints off the middle of a finger. A longer, shorter or thicker finger bends beside its joint. The tool prints
+  each joint's distance from its finger's middle line; it does not move the bone.
+- A fused web, a hollow palm, a nail as a loose shell, a second skin inside: counted as shells or seen in the fit's
+  far end, not mended.
+- Pictures with the light painted in. The rough sheet takes them as they are.
+- Nails. The built nails are a mesh of their own and stay as they are: on a hand with its own nails they sit on
+  top of them. Dropping them is a flag still to be written.
+- Size. A film hand over 133,910 triangles is taken down; a film file over 10 MB is said, not mended yet.

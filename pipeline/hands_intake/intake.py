@@ -351,6 +351,135 @@ def write_hand(template_path, mesh_name, out_path, P, N, UV, F, J, W, src_g, src
     return size
 
 
+# ---------------------------------------------------------------- the rough file
+def transform_of(info):
+    t = (info or {}).get("extensions", {}).get("KHR_texture_transform", {})
+    if t.get("rotation", 0) != 0:
+        raise SystemExit("intake: a turned texture transform is not taken")
+    return np.array(t.get("scale", [1.0, 1.0]), dtype=np.float64), np.array(t.get("offset", [0.0, 0.0]), dtype=np.float64)
+
+
+def picture(src_g, info):
+    from PIL import Image
+    if not info or "index" not in info:
+        return None
+    tex = src_g.json["textures"][info["index"]]
+    return Image.open(io.BytesIO(src_g.view(src_g.json["images"][tex["source"]]["bufferView"]))).convert("RGB")
+
+
+def resample(img, info, lo, hi, size, pad=3):
+    """The file's picture as the sheet's pixels see it through the clay's place on the sheet (lo..hi in UV)."""
+    from PIL import Image
+    w, h = size
+    x0, x1 = int(np.floor(lo[0] * w)) - pad, int(np.ceil(hi[0] * w)) + pad
+    y0, y1 = int(np.floor(lo[1] * h)) - pad, int(np.ceil(hi[1] * h)) + pad
+    x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, w), min(y1, h)
+    sc, off = transform_of(info)
+    u = np.clip((((np.arange(x0, x1) + 0.5) / w) - lo[0]) / (hi[0] - lo[0]), 0, 1) * sc[0] + off[0]
+    v = np.clip((((np.arange(y0, y1) + 0.5) / h) - lo[1]) / (hi[1] - lo[1]), 0, 1) * sc[1] + off[1]
+    pw, ph = max(1, int(round((hi[0] - lo[0]) * w / sc[0]))), max(1, int(round((hi[1] - lo[1]) * h / sc[1])))
+    small = np.asarray(img.resize((pw, ph), Image.LANCZOS), dtype=np.float64)
+    xi = np.minimum((np.mod(u, 1.0) * pw).astype(int), pw - 1)
+    yi = np.minimum((np.mod(v, 1.0) * ph).astype(int), ph - 1)
+    return (x0, y0, x1, y1), small[yi[:, None], xi[None, :]]
+
+
+def paint_sheet(j, blobs, src_g, src_mat, lo, hi):
+    """The clay's place on the rough sheet takes the file's colour, normal and roughness; the rest of the sheet stays."""
+    from PIL import Image
+    mat = next(m for m in j["materials"] if m["name"] == "hand_rough")
+    src = src_g.json["materials"][src_mat] if src_mat is not None and src_mat >= 0 else {}
+    pbr = src.get("pbrMetallicRoughness", {})
+    rep = {}
+
+    def sheet(info):
+        im = j["images"][j["textures"][info["index"]]["source"]]
+        return im, Image.open(io.BytesIO(blobs[im["_blob"]])).convert("RGB")
+
+    def put(im, pil, box, px):
+        arr = np.asarray(pil, dtype=np.float64).copy()
+        arr[box[1]:box[3], box[0]:box[2]] = px
+        buf = io.BytesIO()
+        Image.fromarray(np.clip(np.round(arr), 0, 255).astype(np.uint8)).save(buf, format="PNG", optimize=True)
+        blobs[im["_blob"]] = buf.getvalue()
+        im["mimeType"] = "image/png"
+        return len(buf.getvalue())
+    lin = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    enc = lambda c: np.where(c <= 0.0031308, c * 12.92, 1.055 * np.maximum(c, 0) ** (1 / 2.4) - 0.055)
+    # colour
+    im, pil = sheet(mat["pbrMetallicRoughness"]["baseColorTexture"])
+    factor = np.array(pbr.get("baseColorFactor", [1, 1, 1, 1])[:3], dtype=np.float64)
+    pic = picture(src_g, pbr.get("baseColorTexture"))
+    box, px = resample(pic if pic else Image.new("RGB", (4, 4), (255, 255, 255)), pbr.get("baseColorTexture"), lo, hi, pil.size)
+    px = enc(lin(px / 255.0) * factor) * 255.0
+    rep["colour"] = {"bytes": put(im, pil, box, px), "fromThePicture": pic is not None, "meanRgb": [round(float(x), 1) for x in px.reshape(-1, 3).mean(axis=0)], "boxPx": list(box)}
+    # normal
+    im, pil = sheet(mat["normalTexture"])
+    pic = picture(src_g, src.get("normalTexture"))
+    box, px = resample(pic if pic else Image.new("RGB", (4, 4), (128, 128, 255)), src.get("normalTexture"), lo, hi, pil.size)
+    n = px / 127.5 - 1.0
+    n[..., :2] *= float(src.get("normalTexture", {}).get("scale", 1.0))
+    n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-9)
+    rep["normal"] = {"bytes": put(im, pil, box, (n + 1.0) * 127.5), "fromThePicture": pic is not None}
+    # roughness (g) and metal (b); the sheet's red stays as it is
+    im, pil = sheet(mat["pbrMetallicRoughness"]["metallicRoughnessTexture"])
+    pic = picture(src_g, pbr.get("metallicRoughnessTexture"))
+    box, px = resample(pic if pic else Image.new("RGB", (4, 4), (255, 255, 255)), pbr.get("metallicRoughnessTexture"), lo, hi, pil.size)
+    px[..., 0] = np.asarray(pil, dtype=np.float64)[box[1]:box[3], box[0]:box[2], 0]
+    px[..., 1] *= float(pbr.get("roughnessFactor", 1.0))
+    px[..., 2] *= float(pbr.get("metallicFactor", 1.0))
+    rep["roughness"] = {"bytes": put(im, pil, box, px), "fromThePicture": pic is not None, "meanRoughness": round(float(px[..., 1].mean() / 255.0), 3)}
+    return rep
+
+
+def write_rough(template_path, side, out_path, P, N, UV, F, J, W, src_g, src_mat):
+    """The built rough file with the clay of its one-mesh hand and of its shadow hand replaced, each taken down to the
+    triangles the built one has; the points and their normals are the fine surface's own (the simplifier keeps points)."""
+    g, j, arrays, blobs = template(template_path)
+    rep = {"uvOutside01": int(((UV < 0) | (UV > 1)).any(axis=1).sum())}
+    lo = hi = None
+    for mesh_name in (f"{side}_hand_mesh", f"{side}_hand_shadow_mesh"):
+        old = mesh_of(g, mesh_name)
+        fpart = old["PART"][old["F"]].max(axis=1)
+        budget = int((fpart == 0).sum())
+        Fs = simplify(P, UV, F, budget) if len(F) > budget else F
+        Fs, Ps, Ns, UVs, Js, Ws = compact(Fs, P, N, UV, J, W)
+        clay_uv = old["UV"][old["PART"] == 0]
+        lo, hi = clay_uv.min(axis=0), clay_uv.max(axis=0)
+        others = old["UV"][old["PART"] != 0]
+        if int(((others > lo) & (others < hi)).all(axis=1).sum()) > 0:
+            raise SystemExit("intake: another part's UVs lie in the clay's place on the rough sheet")
+        keep = old["PART"] != 0
+        re = np.cumsum(keep) - 1 + len(Ps)
+        Fo = re[old["F"][fpart != 0]]
+        oj, ow = top4(dense(old["J"], old["W"], 25))
+        allP = np.vstack([Ps, old["P"][keep]]); allN = np.vstack([Ns, old["N"][keep]])
+        allUV = np.vstack([lo + np.clip(UVs, 0, 1) * (hi - lo), old["UV"][keep]])
+        allJ = np.vstack([Js, oj[keep]]); allW = np.vstack([Ws, ow[keep]])
+        part = np.r_[np.zeros(len(Ps)), old["PART"][keep]].astype(np.float32)
+        allF = np.vstack([Fs, Fo])
+        mesh = next(m for m in j["meshes"] if m["name"] == mesh_name)
+        prim = {"attributes": {
+            "_PART": add_accessor(j, arrays, part, "SCALAR", 34962),
+            "POSITION": add_accessor(j, arrays, allP.astype(np.float32), "VEC3", 34962, True),
+            "NORMAL": add_accessor(j, arrays, allN.astype(np.float32), "VEC3", 34962),
+            "TEXCOORD_0": add_accessor(j, arrays, allUV.astype(np.float32), "VEC2", 34962),
+            "JOINTS_0": add_accessor(j, arrays, allJ.astype(np.uint8), "VEC4", 34962),
+            "WEIGHTS_0": add_accessor(j, arrays, allW.astype(np.float32), "VEC4", 34962)},
+            "indices": add_accessor(j, arrays, allF.astype(np.uint32 if len(allP) > 65535 else np.uint16).reshape(-1), "SCALAR", 34963), "material": mesh["primitives"][0]["material"]}
+        mesh["primitives"] = [prim]
+        rep[mesh_name] = {"clayTriangles": int(len(Fs)), "builtClayTriangles": budget, "triangles": int(len(allF)), "points": int(len(allP))}
+    rep["sheet"] = paint_sheet(j, blobs, src_g, src_mat, lo, hi)
+    rep["sheet"]["clayPlaceUv"] = [lo.round(4).tolist(), hi.round(4).tolist()]
+    prune(j)
+    for a in j["accessors"]:
+        if a.get("_minmax"):
+            a.pop("min", None); a.pop("max", None)
+    rep["bytes"] = write_glb(out_path, j, arrays, blobs)
+    rep["meshes"] = len(j["meshes"])
+    return rep
+
+
 def simplify(P, UV, F, target_tris):
     """meshoptimizer's simplifier (node_modules), the UVs held as attributes. Returns the kept triangles."""
     with tempfile.TemporaryDirectory() as d:
@@ -454,13 +583,32 @@ def main():
     deg = [0.0, 0.0, 0.0, 0.0]
     posed_ref, posed_refn = ref["P"], ref["N"]
     world = rig.bind
+    # the palm, the thumb and the stub: the built hand's points that no finger's turn moves
+    still_cols = [k for k, n in enumerate(rig.names) if n == "wrist" or n.endswith("-metacarpal") or n.startswith("thumb")]
+    still = np.nonzero(wd[:, still_cols].sum(axis=1) >= 0.99)[0]
+    is_still = np.zeros(len(wd), dtype=bool)
+    is_still[still] = True
+
+    def settle(tr, palm_only):
+        fit = Fit(src_pts, posed_ref)
+        if palm_only:
+            d, i = fit.ref_tree.query(tr[0] * src_pts @ tr[1].T + tr[2])
+            ai = np.nonzero(is_still[i] & (d < 0.005))[0]
+            bi = still
+        else:
+            ai, bi = np.arange(len(src_pts)), np.arange(len(posed_ref))
+        ai = ai[rng.choice(len(ai), min(12000, len(ai)), replace=False)]
+        bi = bi[rng.choice(len(bi), min(12000, len(bi)), replace=False)]
+        return fit.run(tr, ai, bi, 300, tol=1e-9)
     for round_ in range(3 if a.turns == "1" else 0):
+        tr, err = settle(tr, True)
         X = tr[0] * src_pts @ tr[1].T + tr[2]
         deg = fit_turns(rig, ref["P"], (ref["J"], ref["W"]), X, rng, thumb_sign)
         world = rig.spread(deg, thumb_sign)
         posed_ref, posed_refn = apply(blend(ref["J"], ref["W"], rig.skin(world)), ref["P"], ref["N"])
-        tr, err = Fit(src_pts, posed_ref).run(tr, rng.choice(len(src_pts), min(12000, len(src_pts)), replace=False), rng.choice(len(posed_ref), 12000, replace=False), 300)
-        say(f"fingers' turn, round {round_ + 1}: toward the thumb {deg} degrees; trimmed two-way mean {mm(err)} mm")
+        say(f"fingers' turn, round {round_ + 1}: toward the thumb {deg} degrees; the palm's trimmed two-way mean {mm(err)} mm")
+    tr, err = settle(tr, False)
+    say(f"the whole settled on the turned fingers: trimmed two-way mean {mm(err)} mm")
     X = tr[0] * src_pts @ tr[1].T + tr[2]
     XN = src_nrm @ tr[1].T
     rep["scale"] = float(tr[0]); rep["turn"] = np.round(tr[1], 6).tolist(); rep["placeM"] = np.round(tr[2], 6).tolist(); rep["mirrored"] = bool(mirrored)
@@ -497,6 +645,14 @@ def main():
         out[side] = {"file": path, "bytes": size, "meshes": len(g2.json["meshes"]), "pictures": len(g2.json.get("images", []))}
         say(f"wrote {path}: {size} bytes, {len(g2.json['meshes'])} meshes")
     rep["out"] = out
+    rep["rough"] = {}
+    for side, sx in ((a.side, 1.0), (other, -1.0)):
+        path = os.path.join(a.out_dir, f"{side}-hand.rough.glb")
+        mirror = np.array([sx, 1.0, 1.0])
+        rep["rough"][side] = write_rough(f"{a.models}/{side}-hand.rough.glb", side, path, P0 * mirror, N0 * mirror, UV, F if sx > 0 else F[:, ::-1], J4, W4, src_g, src_mat)
+        rep["rough"][side]["file"] = path
+        rep["rough"][side]["builtBytes"] = os.path.getsize(f"{a.models}/{side}-hand.rough.glb")
+        say(f"wrote {path}: {rep['rough'][side]['bytes']} bytes (built: {rep['rough'][side]['builtBytes']}), clay {rep['rough'][side][side + '_hand_mesh']['clayTriangles']} triangles, shadow clay {rep['rough'][side][side + '_hand_shadow_mesh']['clayTriangles']}")
 
     bars = []
     def bar(name, ok, value):
@@ -513,6 +669,11 @@ def main():
         was = len(Glb(f"{a.models}/{side}-hand.film.glb").json["meshes"])
         bar(f"no more draws than today's ({side} film: {was} meshes)", out[side]["meshes"] <= was, out[side]["meshes"])
         bar(f"the {side} film file {a.film_bytes} bytes or under", out[side]["bytes"] <= a.film_bytes, out[side]["bytes"])
+    for side in rep["rough"]:
+        r = rep["rough"][side]
+        was = len(Glb(f"{a.models}/{side}-hand.rough.glb").json["meshes"])
+        bar(f"no more draws than today's ({side} rough: {was} meshes)", r["meshes"] <= was, r["meshes"])
+        bar(f"the {side} rough hand's clay no more triangles than the built one's ({r[side + '_hand_mesh']['builtClayTriangles']})", r[side + "_hand_mesh"]["clayTriangles"] <= r[side + "_hand_mesh"]["builtClayTriangles"], r[side + "_hand_mesh"]["clayTriangles"])
     rep["bars"] = bars
     rep["notMeasuredHere"] = "the three grips' gaps within 2 mm of today's: prove.mts, by the page's own poser"
     if a.report:
