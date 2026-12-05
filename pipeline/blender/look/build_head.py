@@ -559,7 +559,7 @@ def reduce(H, budget, keep_names):
                     ec = H["eyes"][side]["c"]
                     d_eye = ((V_all[:, 0] - ec[0]) / 0.023) ** 2 + ((V_all[:, 2] - ec[2]) / 0.015) ** 2
                     pmask = np.maximum(pmask, 0.90 * ((d_eye < 1.25) & (V_all[:, 1] < ec[1] + 0.010)))
-            in_lip = (np.abs(V_all[:, 0]) < 0.042) & (V_all[:, 2] > -0.088) & (V_all[:, 2] < -0.048) & (V_all[:, 1] < 0.010)
+            in_lip = (np.abs(V_all[:, 0]) < 0.042) & (V_all[:, 2] > -0.096) & (V_all[:, 2] < -0.048) & (V_all[:, 1] < 0.010)
             pmask = np.maximum(pmask, 0.95 * in_lip.astype(np.float64))
         ev, done, order, sel = with_modifier(H, grp, "DECIMATE", protect_mask=pmask, ratio=min(1.0, aim / have))
         V, polys, uvs, mi = ev(full=True)

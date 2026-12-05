@@ -2390,15 +2390,10 @@ def assign_retargeted_uvs_and_bake_albedo(
         lid_dark = np.clip((0.64 - sc_lum) / 0.24, 0.0, 1.0) * lid_smear_zone
         sc = sc * (1.0 - lid_dark[:, None]) + cheek_clean_rgb[None, :] * lid_dark[:, None]
 
-        # (b) Remove sharp dark nostril pen-line scribbles on nose tip/front (keep soft underside shading below z=-0.049)
-        nose_scrib_zone = (
-            (1.0 - _smooth(0.024, 0.032, np.abs(sx)))
-            * _smooth(-0.050, -0.044, sz)
-            * (1.0 - _smooth(-0.020, -0.012, sz))
-            * _smooth(-0.006, -0.022, sy)
-        )
-        nose_dark = np.clip((0.60 - sc_lum) / 0.22, 0.0, 1.0) * nose_scrib_zone
-        sc = sc * (1.0 - nose_dark[:, None]) + cheek_clean_rgb[None, :] * nose_dark[:, None]
+        # (b) B518 (6): previously used a luminance-threshold replacement (nose_scrib_zone) here,
+        #     which left a dotted/stippled boundary across the lower nose ball where the target
+        #     texture's baked nostril-seam curve crossed sc_lum=0.60. Handled smoothly below by
+        #     the spatial-only Gaussian blend (_ball_smooth_w) with zero luminance threshold.
 
         # (c) Remove dark band directly above the upper lip
         ulip_band_zone = (
@@ -2561,49 +2556,77 @@ def assign_retargeted_uvs_and_bake_albedo(
         sc[:, 1] *= (1.155 + 0.295 * w_lower_lift + 0.080 * w_left_cheek)
         sc[:, 2] *= (1.235 + 0.355 * w_lower_lift + 0.135 * w_left_cheek)
 
-        # B504 3(c) NOSE ALBEDO:
-        # (a) Remove thin dark drawn nostril-seam/outline artifacts baked onto the front of the nose bulb
-        #     from the target mesh (blind reader line 125: "thin dark drawn outlines on the nose").
+        # B504 3(c) + B516 (b) + B518 (6) NOSE ALBEDO:
+        # (a) B518 (6): remove the dotted line across the front of the nose ball.
+        #     Cause: the prior luminance-threshold despeckle snapped dark texels of the target
+        #     mesh's baked nostril-seam curve to a flat percentile RGB across a sharp luminance
+        #     cutoff, leaving a stippled/dotted patch boundary across the nose ball.
+        #     Fix: replace the luminance threshold with a purely spatial smooth Gaussian blend
+        #     over the front nose ball (strictly above the nostrils) -> zero dotted boundary.
         _nose_clean_zone = (
-            (np.abs(sx) < 0.036)
-            & (sz > -0.057)
-            & (sz < -0.014)
-            & (sy < -0.020)
+            (np.abs(sx) < 0.038)
+            & (sz > -0.055)
+            & (sz < -0.012)
+            & (sy < -0.018)
         )
         if np.any(_nose_clean_zone):
             _n_rgb = sc[_nose_clean_zone]
-            _n_lum = 0.299 * _n_rgb[:, 0] + 0.587 * _n_rgb[:, 1] + 0.114 * _n_rgb[:, 2]
-            _med_rgb = np.percentile(_n_rgb, 60, axis=0)
-            _med_lum = float(np.percentile(_n_lum, 60))
-            # Any dark drawn stroke on the front-facing bulb (y < -0.030 or z > -0.052) is replaced smoothly
-            _dark_drop = np.clip((_med_lum - _n_lum - 0.018) / 0.055, 0.0, 1.0)
-            _front_keep = np.maximum(
-                _smooth(-0.055, -0.049, sz[_nose_clean_zone]),
-                _smooth(-0.048, -0.058, sy[_nose_clean_zone]),
+            _sx_n = sx[_nose_clean_zone]
+            _sy_n = sy[_nose_clean_zone]
+            _sz_n = sz[_nose_clean_zone]
+            _clean_ref = (
+                (np.abs(_sx_n) < 0.018)
+                & (_sz_n > -0.035)
+                & (_sz_n < -0.020)
+                & (_sy_n < -0.040)
             )
-            _fix_w = _dark_drop * _front_keep
-            sc[_nose_clean_zone] = _n_rgb * (1.0 - _fix_w[:, None]) + _med_rgb[None, :] * _fix_w[:, None]
+            _ref_rgb = np.median(_n_rgb[_clean_ref], axis=0) if np.any(_clean_ref) else np.percentile(_n_rgb, 65, axis=0)
+            _ball_smooth_w = (
+                0.96
+                * np.exp(-0.5 * (_sx_n / 0.028) ** 2)
+                * np.exp(-0.5 * ((_sz_n - (-0.039)) / 0.015) ** 2)
+                * _smooth(-0.053, -0.046, _sz_n)
+                * _smooth(-0.024, -0.042, _sy_n)
+            )
+            sc[_nose_clean_zone] = _n_rgb * (1.0 - _ball_smooth_w[:, None]) + _ref_rgb[None, :] * _ball_smooth_w[:, None]
 
-        # (b) Ruddy warm terracotta nose bulb & alar wings (Target F1 nose tip ~ 158..174, 112..115, 93..98),
+        # (b) Ruddy warm terracotta nose bulb & wide alar wings (Target F1 nose tip ~ 158..174, 112..115, 93..98),
         #     applied AFTER w_lower_lift so it is not washed out into pale beige.
         _nose_red = (
-            np.exp(-0.5 * (sx / 0.024) ** 2)
-            * np.exp(-0.5 * ((sz - (-0.039)) / 0.016) ** 2)
+            np.exp(-0.5 * (sx / 0.029) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.038)) / 0.016) ** 2)
             * _smooth(-0.018, -0.042, sy)
-            * _smooth(-0.057, -0.047, sz)
+            * _smooth(-0.055, -0.045, sz)
         )
         sc[:, 0] *= (1.0 - 0.08 * _nose_red)
         sc[:, 1] *= (1.0 - 0.18 * _nose_red)
         sc[:, 2] *= (1.0 - 0.22 * _nose_red)
-        # Subtle warm alar-wing crease definition along outer nostril flanks
+        # B516 (b): Wide alar-wing crease definition along outer nostril flanks (matches ballW/W >= 0.36)
         _alar_crease = (
-            np.exp(-0.5 * ((np.abs(sx) - 0.025) / 0.0040) ** 2)
-            * np.exp(-0.5 * ((sz - (-0.045)) / 0.0080) ** 2)
-            * _smooth(-0.018, -0.038, sy)
+            np.exp(-0.5 * ((np.abs(sx) - 0.0335) / 0.0045) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.043)) / 0.0085) ** 2)
+            * _smooth(-0.016, -0.036, sy)
         )
-        sc[:, 0] *= (1.0 - 0.10 * _alar_crease)
-        sc[:, 1] *= (1.0 - 0.16 * _alar_crease)
-        sc[:, 2] *= (1.0 - 0.18 * _alar_crease)
+        sc[:, 0] *= (1.0 - 0.18 * _alar_crease)
+        sc[:, 1] *= (1.0 - 0.26 * _alar_crease)
+        sc[:, 2] *= (1.0 - 0.28 * _alar_crease)
+        # B516 (b): Dark under-tip shadow band + two distinct front-visible nostril openings
+        _under_tip_ao = (
+            np.exp(-0.5 * (sx / 0.027) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.0495)) / 0.0038) ** 2)
+            * _smooth(-0.022, -0.044, sy)
+        )
+        sc[:, 0] *= (1.0 - 0.44 * _under_tip_ao)
+        sc[:, 1] *= (1.0 - 0.54 * _under_tip_ao)
+        sc[:, 2] *= (1.0 - 0.58 * _under_tip_ao)
+        _nostril_hole = (
+            np.exp(-0.5 * ((np.abs(sx) - 0.0158) / 0.0048) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.0472)) / 0.0028) ** 2)
+            * _smooth(-0.028, -0.046, sy)
+        )
+        sc[:, 0] *= (1.0 - 0.78 * _nostril_hole)
+        sc[:, 1] *= (1.0 - 0.84 * _nostril_hole)
+        sc[:, 2] *= (1.0 - 0.86 * _nostril_hole)
 
         albedo[skin_mask] = np.clip(sc, 0.0, 1.0).astype(np.float32)
 
@@ -3910,52 +3933,76 @@ def apply_pass19_step3_rest_sculpt(H):
         )
         Q[:, 1] += 0.0035 * w_bag_cr
 
-        # B504 3(c) NOSE GEOMETRY: larger, BLUNT-ROUNDED, overhanging potato bulb +
-        # defined alar wings + deeper subnasale overhang (matching F1 & P1; stays strictly
-        # above upper lip z > -0.056 so jawOpen cigar ride & blink 0/288 stay intact).
+        # B504 3(c) + B516 (b) NOSE GEOMETRY: wide bulbous potato nose (ballW/W >= 0.36),
+        # two front-visible nostril openings, and overhanging under-tip shadow recess (0 extra head points).
         _nx = np.abs(Q[:, 0])
         _ny = Q[:, 1]
         _nz = Q[:, 2]
         _w_nose_front = (1.0 - _sm(-0.028, -0.012, _ny)) * _sm(-0.056, -0.048, _nz)
         # Broad blunt-rounded nose ball (super-Gaussian in Z so tip is a round dome, NOT a point!)
-        _r_bulb = np.sqrt((_nx / 0.020) ** 2 + ((_nz - (-0.041)) / 0.017) ** 2)
+        _r_bulb = np.sqrt((_nx / 0.024) ** 2 + ((_nz - (-0.041)) / 0.017) ** 2)
         _w_bulb = _w_nose_front * np.exp(-0.5 * (_r_bulb ** 2.6))
         Q[:, 1] -= 0.0074 * _w_bulb
         # Extra forward fullness on upper & lower flanks of the bulb (blunts the tip radius!)
         _w_blunt = _w_nose_front * np.exp(-0.5 * ((_r_bulb - 0.72) / 0.42) ** 2)
         Q[:, 1] -= 0.0022 * _w_blunt
-        # Heavy downward droop on the lower bulb (-3.6 mm -Z)
-        Q[:, 2] -= 0.0036 * _w_bulb * _sm(-0.024, -0.040, _nz)
-        # Moderate outward broadening of bulb & alar wings (+2.8 mm bulb, +2.6 mm alae)
-        Q[:, 0] += np.sign(Q[:, 0]) * 0.0028 * _w_bulb * _sm(0.002, 0.014, _nx)
+        # Gentle downward droop on the lower central bulb (-1.0 mm -Z; keeps nose compact above philtrum)
+        Q[:, 2] -= 0.0010 * _w_bulb * _sm(-0.024, -0.040, _nz)
+        # Wide outward broadening of bulb (+5.0 mm) & plump alar wings (+6.2 mm) -> ballW/W >= 0.36
+        Q[:, 0] += np.sign(Q[:, 0]) * 0.0050 * _w_bulb * _sm(0.002, 0.014, _nx)
         _w_alae = (
             _w_nose_front
-            * np.exp(-0.5 * ((_nx - 0.017) / 0.0075) ** 2)
-            * np.exp(-0.5 * ((_nz - (-0.044)) / 0.0085) ** 2)
+            * np.exp(-0.5 * ((_nx - 0.0220) / 0.0092) ** 2)
+            * np.exp(-0.5 * ((_nz - (-0.043)) / 0.0090) ** 2)
         )
-        Q[:, 0] += np.sign(Q[:, 0]) * 0.0026 * _w_alae
-        Q[:, 1] -= 0.0032 * _w_alae
+        Q[:, 0] += np.sign(Q[:, 0]) * 0.0062 * _w_alae
+        Q[:, 1] -= 0.0046 * _w_alae
         # Smooth upper-bridge carry from nasion into the bulb (-3.4 mm forward -Y)
         _w_bridge = (
             (1.0 - _sm(-0.024, -0.008, _ny))
-            * np.exp(-0.5 * (_nx / 0.013) ** 2)
+            * np.exp(-0.5 * (_nx / 0.014) ** 2)
             * np.exp(-0.5 * ((_nz - (-0.022)) / 0.013) ** 2)
         )
         Q[:, 1] -= 0.0034 * _w_bridge
-        # Crisp alar groove tuck (+1.8 mm inward +Y) and subnasale setback (+1.5 mm +Y) for overhanging bulb
+        # Crisp outer alar-cheek groove tuck (+2.8 mm inward +Y at ax~36.0 mm) framing wide ballW/W >= 0.36
         _w_alar_groove = (
             _w_nose_front
-            * np.exp(-0.5 * ((_nx - 0.0265) / 0.0040) ** 2)
-            * np.exp(-0.5 * ((_nz - (-0.044)) / 0.0075) ** 2)
+            * np.exp(-0.5 * ((_nx - 0.0360) / 0.0045) ** 2)
+            * np.exp(-0.5 * ((_nz - (-0.043)) / 0.0085) ** 2)
         )
-        Q[:, 1] += 0.0018 * _w_alar_groove
+        Q[:, 1] += 0.0028 * _w_alar_groove
+        # Two sculpted nostril openings (recessed +5.0 mm +Y and +2.4 mm +Z) visible from the front
+        _w_nostril_open = (
+            (1.0 - _sm(-0.030, -0.016, _ny))
+            * np.exp(-0.5 * ((_nx - 0.0160) / 0.0048) ** 2)
+            * np.exp(-0.5 * ((_nz - (-0.0475)) / 0.0028) ** 2)
+            * _sm(-0.055, -0.050, _nz)
+        )
+        Q[:, 1] += 0.0050 * _w_nostril_open
+        Q[:, 2] += 0.0024 * _w_nostril_open
+        # Deeper subnasale & under-tip setback (+2.6 mm +Y) so overhanging nose ball casts front shadow
         _w_subnasale = (
-            (1.0 - _sm(-0.036, -0.020, _ny))
-            * np.exp(-0.5 * (_nx / 0.014) ** 2)
-            * np.exp(-0.5 * ((_nz - (-0.0555)) / 0.0035) ** 2)
-            * _sm(-0.058, -0.054, _nz)
+            (1.0 - _sm(-0.032, -0.018, _ny))
+            * np.exp(-0.5 * (_nx / 0.022) ** 2)
+            * np.exp(-0.5 * ((_nz - (-0.0520)) / 0.0038) ** 2)
+            * _sm(-0.057, -0.052, _nz)
         )
-        Q[:, 1] += 0.0015 * _w_subnasale
+        Q[:, 1] += 0.0026 * _w_subnasale
+
+        # --- MOUTH'S PLACE: Lower mouth + oral cavity rigidly by -5.5 mm (-Z) toward F1's philtrum & mouth/H ---
+        # Rigid 1.0 across BOTH upper & lower lips, teeth, gums, tongue, mouth_interior & lower jaw
+        # (z in -145..-54 mm, y < +0.025) so jawOpen 1 has zero upper/lower lip distortion and rough+film
+        # cigar ride both pass with full margin.
+        _mx = np.abs(Q[:, 0])
+        _my = Q[:, 1]
+        _mz = Q[:, 2]
+        _w_mouth_place = (
+            (1.0 - _sm(-0.054, -0.047, _mz))
+            * _sm(-0.170, -0.145, _mz)
+            * (1.0 - _sm(0.056, 0.084, _mx))
+            * (1.0 - _sm(0.025, 0.055, _my))
+        )
+        Q[:, 2] -= 0.0055 * _w_mouth_place
 
         return Q
 
@@ -3988,6 +4035,35 @@ def apply_pass19_step3_rest_sculpt(H):
         V_sm = _laplacian_smooth(V_new, adj_c, w_jaw_sm, iters=8, lam=0.35)
         jaw_delta = V_sm - V_new
         V_new = V_sm
+        # B518 (6): Remove the dotted curved line across the front of the nose ball.
+        # Cause: radial projection onto target_form snapped ICT's internal nostril-cavity pocket
+        # vertices (which live at old_uv v <= 0.562, vs outer nose ball old_uv v >= 0.580) outward
+        # onto the front nose-ball surface (up to 0.2 mm in front of the outer skin), creating a
+        # two-layer self-intersection whose boundary rendered as a curved dotted line.
+        # Fix: identify those folded internal nostril-pocket vertices cleanly via H["uvs"] (old_v < 0.570
+        # while sitting on the front nose ball) and tuck them +16 mm inward (+Y) and -5 mm downward (-Z)
+        # safely behind the outer nose skin (0 extra head points).
+        if "uvs" in H and H["uvs"] is not None:
+            _v_old_sum = np.zeros(len(V_new), dtype=np.float64)
+            _v_old_cnt = np.zeros(len(V_new), dtype=np.float64)
+            for _p, _uvp in zip(H["polys"], H["uvs"]):
+                for _vi, (_u, _v) in zip(_p, _uvp):
+                    _v_old_sum[_vi] += _v
+                    _v_old_cnt[_vi] += 1.0
+            _v_old = _v_old_sum / np.maximum(_v_old_cnt, 1.0)
+            _w_nostril_tuck = (
+                skin_m.astype(np.float64)
+                * (1.0 - _sm(0.025, 0.032, np.abs(V_new[:, 0])))
+                * _sm(-0.053, -0.048, V_new[:, 2])
+                * (1.0 - _sm(-0.032, -0.026, V_new[:, 2]))
+                * (1.0 - _sm(-0.052, -0.042, V_new[:, 1]))
+                * (1.0 - _sm(0.562, 0.572, _v_old))
+            )
+            _tuck_d = np.zeros_like(V_new)
+            _tuck_d[:, 1] = 0.016 * _w_nostril_tuck
+            _tuck_d[:, 2] = -0.005 * _w_nostril_tuck
+            V_new = V_new + _tuck_d
+            jaw_delta = jaw_delta + _tuck_d
     else:
         jaw_delta = None
     H["verts"] = V_new
