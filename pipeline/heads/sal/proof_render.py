@@ -25,13 +25,13 @@ def parse_args():
     ap.add_argument("--views", default="rest_front,rest_side,laugh_front,laugh_side")
     ap.add_argument("--samples", type=int, default=48)
     ap.add_argument("--flat", action="store_true")
-    ap.add_argument("--watts", type=float, default=54.0)
-    ap.add_argument("--fill-watts", type=float, default=26.0)
-    ap.add_argument("--sky", type=float, default=0.56)
-    ap.add_argument("--sky-floor", type=float, default=0.24)
+    ap.add_argument("--watts", type=float, default=58.0)
+    ap.add_argument("--fill-watts", type=float, default=16.0)
+    ap.add_argument("--sky", type=float, default=0.58)
+    ap.add_argument("--sky-floor", type=float, default=0.01)
     ap.add_argument("--turn", type=float, default=42.0)
     ap.add_argument("--rise", type=float, default=18.0)
-    ap.add_argument("--fill-rise", type=float, default=-6.0)
+    ap.add_argument("--fill-rise", type=float, default=12.0)
     ap.add_argument("--ground", type=float, default=0.70)
     return ap.parse_args(argv)
 
@@ -122,10 +122,17 @@ def main():
     bg_cam = nt.nodes.new("ShaderNodeBackground")
     bg_cam.inputs["Color"].default_value = (args.ground, args.ground, args.ground, 1.0)
     bg_cam.inputs["Strength"].default_value = 1.0
+    bg_gloss = nt.nodes.new("ShaderNodeBackground")
+    bg_gloss.inputs["Color"].default_value = (0.04, 0.04, 0.04, 1.0)
+    bg_gloss.inputs["Strength"].default_value = 0.05 if not args.flat else 1.05
+    mix_gloss = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp.outputs["Is Glossy Ray"], mix_gloss.inputs["Fac"])
+    nt.links.new(bg_sky.outputs["Background"], mix_gloss.inputs[1])
+    nt.links.new(bg_gloss.outputs["Background"], mix_gloss.inputs[2])
     mix = nt.nodes.new("ShaderNodeMixShader")
     out = nt.nodes.new("ShaderNodeOutputWorld")
     nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs["Fac"])
-    nt.links.new(bg_sky.outputs["Background"], mix.inputs[1])
+    nt.links.new(mix_gloss.outputs["Shader"], mix.inputs[1])
     nt.links.new(bg_cam.outputs["Background"], mix.inputs[2])
     nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
 
@@ -138,21 +145,33 @@ def main():
 
     key_obj = None
     fill_obj = None
+    catch_obj = None
     if not args.flat:
         key_data = bpy.data.lights.new("Key", type="AREA")
         key_data.shape = "DISK"
         key_data.size = 3.8
         key_data.energy = args.watts
         key_obj = bpy.data.objects.new("Key", key_data)
+        key_obj.visible_glossy = False
         scene.collection.objects.link(key_obj)
 
-        # Low front-below fill card so chin pad, under-chin, side jaw, and upper teeth in laugh
-        # receive even studio bounce like F1 (without flattening key directionality).
+        # Small crisp catchlight at key position so glossy eye coat mirrors one small lamp like F1
+        catch_data = bpy.data.lights.new("Catchlight", type="AREA")
+        catch_data.shape = "DISK"
+        catch_data.size = 0.28
+        catch_data.energy = 18.0
+        catch_obj = bpy.data.objects.new("Catchlight", catch_data)
+        catch_obj.visible_diffuse = False
+        catch_obj.visible_glossy = True
+        scene.collection.objects.link(catch_obj)
+
+        # Level front bounce fill card (diffuse only, invisible to eye coat)
         fill_data = bpy.data.lights.new("LowFill", type="AREA")
         fill_data.shape = "DISK"
         fill_data.size = 3.2
         fill_data.energy = args.fill_watts
         fill_obj = bpy.data.objects.new("LowFill", fill_data)
+        fill_obj.visible_glossy = False
         scene.collection.objects.link(fill_obj)
 
     def place_lights(target, base_yaw_deg=0.0):
@@ -167,9 +186,12 @@ def main():
             dist * math.sin(r_rad),
         ))
         key_obj.location = key_pos
-        key_obj.rotation_euler = (target - key_pos).to_track_quat("-Z", "Y").to_euler()
+        key_rot = (target - key_pos).to_track_quat("-Z", "Y").to_euler()
+        key_obj.rotation_euler = key_rot
+        catch_obj.location = key_pos
+        catch_obj.rotation_euler = key_rot
 
-        # Low front bounce fill
+        # Level front bounce fill
         f_rad = math.radians(10.0 + base_yaw_deg)
         fr_rad = math.radians(args.fill_rise)
         fill_pos = target + Vector((
@@ -192,18 +214,18 @@ def main():
     front_target = Vector((0.0, eye_mid.y, eye_mid.z - 0.015))
     front_cam = Vector((0.0, eye_mid.y - 0.80, eye_mid.z - 0.015))
     # Side view: camera on viewer-left (-X) looking at +X (head facing right, matching P1).
-    # Rotate lights by -75 deg so the key illuminates the visible (-X) front-cheek and jaw like P1.
+    # Rotate lights by -62 deg so the key illuminates the visible (-X) front-cheek and jaw like P1.
     side_target = Vector((0.0, eye_mid.y + 0.056, eye_mid.z - 0.015))
     side_cam = Vector((-0.88, eye_mid.y + 0.056, eye_mid.z - 0.015))
 
     if "rest_front" in views:
         render_view("rest_front", front_cam, front_target, {}, base_yaw_deg=0.0)
     if "rest_side" in views:
-        render_view("rest_side", side_cam, side_target, {}, base_yaw_deg=-75.0)
+        render_view("rest_side", side_cam, side_target, {}, base_yaw_deg=-62.0)
     if "laugh_front" in views:
         render_view("laugh_front", front_cam, front_target, laugh_preset, base_yaw_deg=0.0)
     if "laugh_side" in views:
-        render_view("laugh_side", side_cam, side_target, laugh_preset, base_yaw_deg=-75.0)
+        render_view("laugh_side", side_cam, side_target, laugh_preset, base_yaw_deg=-62.0)
 
 
 if __name__ == "__main__":
