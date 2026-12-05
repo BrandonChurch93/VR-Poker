@@ -820,3 +820,10 @@ Files: `kit/notes/voice-plays-by-line.md`, `kit/notes/voice-plays-by-line.json` 
 - B448 (4b), the readers of `src/core/standins/layout.ts` (MEASURED by a search of `src/`, `tests/`, `tools/`, `pipeline/` on `a028a3d9` for its three names `feltSpot`, `mouthOf`, `tableCentre` and for its path): NONE. No file imports it. `parts/PARTS.json` does not name it. Its last commit is `e0f27f8c`. So by the ruling it goes; the removal is one commit on the join with tsc, made when the whole test has ended.
 - Written, not yet run: `kit/notes/pace-against-drawn.probe.ts` (B448 3: the game's waits against what the men's bodies draw, played in the engine tick by tick) and `pipeline/look/bench/whole_game_join1/smoke3.mjs` (B449 3: the smoke three ways and the row with V1's copy).
 - The words' builder sent its list of the five `table.words.*` rows (10:40 PM MT). No row written: its commits `ca17f922` and `56589689` are not on the join.
+
+## Fifth round, while the whole test runs (10:51 PM MT, Dec 4)
+
+- The whole `npm test` on `ff092edc9bdcc4d357acd6160d60d6d82f6761b4` started 10:33 PM MT. MEASURED at 10:51 PM MT: 190 files reported, 4 with a failed test: `tests/hands.playthrough.test.ts` (1 of 5), `tests/tools.media.test.ts` (1 of 32), `tests/copy.seated.test.ts` (1 of 3), `tests/engine.captions.test.ts` (1 of 1). The causes are UNKNOWN until the log's end is read.
+- STATED by the table's builder (10:49 PM MT): the ranking card's new box and place sit on its local merge of `ff092edc`, not pushed; `tests/ui.ranking.held.test.ts` third test fails on `ff092edc` alone. Not taken: no commit is named yet.
+- MEASURED by search on `a028a3d9`: nothing in `src/`, `tests/`, `tools/` or `pipeline/` reads `src/core/standins/layout.ts`. It goes in the join's next code commit (B448 4b).
+- MEASURED by reading: `focusM` and `radiusM` live in `config/look.json` lines 171-172, are read at `src/core/sampler.ts:175-176`, and are handed over as `lens: look.lens` at `src/capture/api.ts:237` and `:311`. Nothing moves them (B462 4, first line).
