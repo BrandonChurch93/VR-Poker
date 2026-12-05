@@ -1,10 +1,9 @@
-// THE BUILT CLAY HANDS IN THE GAME (the whole-game join, Dec 4, 2026; kit/notes/whole_game_join.md).
-// The hands unit ships its two sculpted hands as files (public/models/hands/{left,right}-hand.{film,rough}.glb)
-// and its one poser (./clay-pose.ts), but the game's own drawer (./draw.ts) still drew the stand-in balls and
-// sticks: nothing in the page loaded the files. This is the least that draws them: load the two files of the
-// tier, pose them with the unit's own poser from world.hands on every draw, and hide the stand-in groups.
-// Where a file is missing or does not load, nothing changes and the stand-ins draw exactly as before.
-// In a browser only (as src/scenes/table/draw.ts does it): a test with no browser keeps the stand-ins.
+// THE BUILT CLAY HANDS IN THE GAME. The hands unit ships its two sculpted hands as files
+// (public/models/hands/{left,right}-hand.{film,rough}.glb) and its one poser (./clay-pose.ts). This loads the two
+// files of the tier and poses them with the unit's own poser from world.hands on every draw. It was first written
+// on the whole-game join (Dec 4, 2026; kit/notes/whole_game_join.md) beside the stand-in balls of ./draw.ts, which
+// it hid; those balls are no longer built in a browser (B441): where a file does not load the build FAILS, by name,
+// and nothing is drawn in the hands' place. With no browser (a test) there is nothing to load and null comes back.
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { HAND_SIDES, type FiveFingers, type HandSide, type Pose, type Stage, type World } from "../core/world";
 import { captureClayHandRest, disposeClayHandRig, poseClayHand, type ClayHandRig } from "./clay-pose";
@@ -14,9 +13,6 @@ export interface BuiltHands {
   draw(world: Readonly<World>): void;
   dispose(): void;
 }
-
-/** The names of the stand-in groups of ./draw.ts, hidden while the built hands draw. */
-const STAND_IN_GROUPS: readonly string[] = HAND_SIDES.map((side) => `hands.${side}-hand`);
 
 export const builtHandFile = (base: string, side: HandSide, tier: Stage["tier"]): string => `${base}models/hands/${side}-hand.${tier === "film" ? "film" : "rough"}.glb`;
 
@@ -33,36 +29,44 @@ export const builtHandPose = (world: Readonly<World>, side: HandSide): { wrist: 
   return { wrist: hand?.wrist, pinch: clamp01(hand?.pinch ?? 0), curl, around: typeof around === "number" && Number.isFinite(around) ? clamp01(around) : 0 };
 };
 
-/** Loads both built hands under the stage's root, or gives null (no browser, or a file that did not load). */
-export const loadBuiltHands = async (stage: Stage): Promise<BuiltHands | null> => {
+/**
+ * Loads both built hands under the stage's root. With no browser (a test) there is nothing to load: null. In a
+ * browser a file that does not load is an error thrown by name: no stand-in is drawn in the hands' place.
+ * `load` is the loader's own call, named so that a test can stand in for the network.
+ */
+export const loadBuiltHands = async (
+  stage: Stage,
+  load: (url: string) => Promise<{ scene: ClayHandRig["root"] }> = (url) => new GLTFLoader().loadAsync(url),
+): Promise<BuiltHands | null> => {
   if (typeof window === "undefined") return null;
   const base = ((import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/").replace(/\/?$/, "/");
-  const loader = new GLTFLoader();
-  let rigs: Record<HandSide, ClayHandRig>;
-  try {
-    const [left, right] = await Promise.all(HAND_SIDES.map((side) => loader.loadAsync(builtHandFile(base, side, stage.tier))));
-    left.scene.name = "hands.built.left";
-    right.scene.name = "hands.built.right";
-    rigs = { left: captureClayHandRest(left.scene), right: captureClayHandRest(right.scene) };
-  } catch {
-    return null;
-  }
+  const scenes = await Promise.all(
+    HAND_SIDES.map(async (side) => {
+      const url = builtHandFile(base, side, stage.tier);
+      try {
+        const file = await load(url);
+        file.scene.name = `hands.built.${side}`;
+        return file.scene;
+      } catch (cause) {
+        throw new Error(`hands: the built ${side} hand did not load (${url}): ${cause instanceof Error ? cause.message : String(cause)}. No stand-in is drawn for it.`);
+      }
+    }),
+  );
+  const rigs = Object.fromEntries(HAND_SIDES.map((side, i) => [side, captureClayHandRest(scenes[i]!)])) as Record<HandSide, ClayHandRig>;
   stage.root.add(rigs.left.root, rigs.right.root);
-  const hidden = stage.root.children.filter((c) => STAND_IN_GROUPS.includes(c.name));
-  for (const group of hidden) group.visible = false;
   let disposed = false;
   return {
     draw(world) {
       if (disposed) return;
       for (const side of HAND_SIDES) {
         const g = builtHandPose(world, side);
+        // no forearm is given: the poser aims the sleeve at the elbow (./sleeve.ts)
         poseClayHand(rigs[side], side, g.wrist, g.pinch, g.curl, g.around);
       }
     },
     dispose() {
       if (disposed) return;
       disposed = true;
-      for (const group of hidden) group.visible = true;
       disposeClayHandRig(rigs.left);
       disposeClayHandRig(rigs.right);
     },

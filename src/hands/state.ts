@@ -43,6 +43,34 @@ export interface HandMore {
   heightBefore: number;
   /** The tick of this hand's last knock, -1 before any. */
   knockAt: number;
+  /**
+   * The tick of a strike on bare felt or rail whose knock move waits for the hand to come up again (-1: none waits).
+   * The move goes out on the tick the tracked hand is `tuning.tapLiftM` above the surface it struck, if that is
+   * within `tuning.tapLiftSeconds` and the hand has done nothing else in between (system.ts).
+   */
+  tapAt: number;
+  /**
+   * The hand's last strike on the felt, for measures and tests: its tick, whether the hand was a fist, the height of
+   * the surface it struck (felt or rail), the thing it landed on (null: bare), what became of the move, and the tick
+   * of the lift when it was sent. `cards` is where his lying cards were at the strike, kept only while the move waits.
+   */
+  strike: {
+    tick: number;
+    fist: boolean;
+    surfaceY: number;
+    on: string | null;
+    move: "waits" | "sent" | "on a thing" | "took a thing" | "closed after" | "touched a card" | "slid a card" | "stayed down" | "hand lost";
+    liftTick: number;
+    cards: { id: string; x: number; z: number }[];
+  } | null;
+  /**
+   * An open hand's tap on the player's own lying cards that waits for the hand to come up again (null: none waits):
+   * the tick of the strike, the height of the surface, and where his lying cards were then. When the tracked hand is
+   * `tuning.tapLiftM` above that surface within `tuning.tapLiftSeconds`, having closed on nothing, taken nothing and
+   * moved no card more than `tuning.tapSlidM`, `world.hands.cardsTapped` names this hand for one tick if a check
+   * would be legal. It never sends a move (system.ts).
+   */
+  cardsTap: { tick: number; surfaceY: number; cards: { id: string; x: number; z: number }[] } | null;
   /** What the last whole step of this hand was given (the wrist is `real`): and whether that step left the hand exactly as it found it (`settled`). A tick that gives a settled, empty hand the same again changes nothing and is skipped. */
   seen?: { pinch: number; curl: FiveFingers; holds?: string | null; solids: number; settled: boolean };
 }
@@ -93,8 +121,13 @@ export interface HandsMore {
   right: HandMore;
   watch: WatchMore;
   reader: ReaderMore;
-  /** Knocks that landed THIS tick, for the reader and for the sound. Emptied each tick. */
+  /** Strikes on the felt that landed THIS tick, for the table's event and the sound. Emptied each tick. */
   knocks: { side: HandSide; at: Vec3; speed: number }[];
+  /**
+   * The knocks that are the player's move (src/core/CONTRACT.md, the move reader), told THIS tick: the tick the hand
+   * came up again from a strike on bare felt or rail. `struckAt` is the tick of the strike. Emptied each tick.
+   */
+  knockMoves: { side: HandSide; struckAt: number }[];
 }
 
 const hand = (wrist: Pose): HandMore => ({
@@ -116,6 +149,9 @@ const hand = (wrist: Pose): HandMore => ({
   wasClosed: false,
   heightBefore: 1,
   knockAt: -1,
+  tapAt: -1,
+  cardsTap: null,
+  strike: null,
 });
 export const emptyReader = (): ReaderMore => ({
   toldStacks: 0,
@@ -142,4 +178,5 @@ export const emptyHandsMore = (left: Pose, right: Pose): HandsMore => ({
   watch: { up: false, touching: null, touchingSince: 0, given: false, helpAt: -1 },
   reader: emptyReader(),
   knocks: [],
+  knockMoves: [],
 });

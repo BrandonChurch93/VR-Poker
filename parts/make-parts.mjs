@@ -84,6 +84,9 @@ const derive = () => {
   // Code with no unit.
   for (const p of ["rules of the game", "how Sal plays", "how Vince plays", "how Donnie plays", "talk engine", "engine and frame interface"]) add(`code.${slug(p)}`, "code", "code", `Code: ${p}`, K3);
 
+  // The made-up player of a night played by name (src/core/standins/moves.ts): a row of its own (the lead's ruling B483, 3).
+  add("code.made-up-player", "code", "code", "Code: the made-up player of a night played by name", "the lead's ruling B483 (3), Dec 5, 2026");
+
   // Sound: every sound, every music piece, every voice file, the mix.
   for (const s of sounds.sounds) add(`sound.${s.id}`, "sound", "sound", `Sound ${s.id}: ${s.when}`, "sound/sounds.json");
   for (const p of sounds.music.pieces) add(`sound.${p.id}`, "sound", "music", `Music: ${p.title}`, "sound/sounds.json, music");

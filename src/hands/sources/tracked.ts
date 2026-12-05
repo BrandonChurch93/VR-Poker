@@ -2,7 +2,6 @@
 // The wrist is joint 0; the pinch is read from the gap between thumb tip and index tip; each curl
 // from how far the last bone of the finger has turned from the first. `holds` is left out: the
 // hands system decides what is held from the fingers.
-import { standIn } from "../../core/parts";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, World } from "../../core/world";
 import { clamp01, dist, qSafe } from "../math";
 import { FINGER_BEND_TOTAL, HAND, JOINT, boneAngle, jointPlace, jointTurn } from "../skeleton";
@@ -54,7 +53,6 @@ export interface TrackedFrame {
 }
 /** Tracked hands as a source of Inputs. `read` gives the newest poses the device has for this tick. */
 export const trackedHands = (read: (tick: number, world: Readonly<World>) => TrackedFrame, first: Inputs): InputSource => {
-  standIn("hands.tracked-hands");
   let last = first;
   return {
     name: "tracked",

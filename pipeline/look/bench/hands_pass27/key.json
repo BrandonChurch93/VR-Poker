@@ -1,0 +1,224 @@
+{
+ "seam": {
+  "near_raised_1.png": {
+   "what": "before the seam was closed in the mesh: the hand files of the commit before ef67385a",
+   "view": "near_raised",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.film.glb": "e144878bebb1222493a2757f958ea0cd069dab67bd6dc90dbcb0f68bb575da1e",
+    "left-hand.rough.glb": "cf1e3b4beaf58fc97a4e170ec29b4381b4574488d2d800660ffbea3125e3977d",
+    "right-hand.film.glb": "45d9253d82e1b1e962d6bd6bb35f5d7c292ab91de4ce77c4a854dd60b8c47578",
+    "right-hand.rough.glb": "a9dd11b3d3c42a0bddc1cacb4e9522d3c1ef39415b386ae2feb0837154f5b884"
+   }
+  },
+  "near_raised_2.png": {
+   "what": "after: the hand files of the commit that rendered it (the one-mesh rough hand, seam closed)",
+   "view": "near_raised",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.film.glb": "a36d7643cca9f02944c948abb8d38007b84c920efdf4c3dff524fee5c7a51f72",
+    "left-hand.rough.glb": "4351027af5dbdf6ec6fccfaf4559de0fe029a910effce27155268626a6e09c3b",
+    "right-hand.film.glb": "09344e6a30afe64b5a99138ab1294f6b03c8d8e934482ac3edc4125bdcb197dd",
+    "right-hand.rough.glb": "22213c3fc694545c626cb7b58bd8ab5d1aaa77e0c32fb099170332151b0f5fb1"
+   }
+  },
+  "close_sleeve_left_1.png": {
+   "what": "before the seam was closed in the mesh: the hand files of the commit before ef67385a",
+   "view": "close_sleeve_left",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.film.glb": "e144878bebb1222493a2757f958ea0cd069dab67bd6dc90dbcb0f68bb575da1e",
+    "left-hand.rough.glb": "cf1e3b4beaf58fc97a4e170ec29b4381b4574488d2d800660ffbea3125e3977d",
+    "right-hand.film.glb": "45d9253d82e1b1e962d6bd6bb35f5d7c292ab91de4ce77c4a854dd60b8c47578",
+    "right-hand.rough.glb": "a9dd11b3d3c42a0bddc1cacb4e9522d3c1ef39415b386ae2feb0837154f5b884"
+   }
+  },
+  "close_sleeve_left_2.png": {
+   "what": "after: the hand files of the commit that rendered it (the one-mesh rough hand, seam closed)",
+   "view": "close_sleeve_left",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.film.glb": "a36d7643cca9f02944c948abb8d38007b84c920efdf4c3dff524fee5c7a51f72",
+    "left-hand.rough.glb": "4351027af5dbdf6ec6fccfaf4559de0fe029a910effce27155268626a6e09c3b",
+    "right-hand.film.glb": "09344e6a30afe64b5a99138ab1294f6b03c8d8e934482ac3edc4125bdcb197dd",
+    "right-hand.rough.glb": "22213c3fc694545c626cb7b58bd8ab5d1aaa77e0c32fb099170332151b0f5fb1"
+   }
+  },
+  "close_sleeve_right_1.png": {
+   "what": "before the seam was closed in the mesh: the hand files of the commit before ef67385a",
+   "view": "close_sleeve_right",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.film.glb": "e144878bebb1222493a2757f958ea0cd069dab67bd6dc90dbcb0f68bb575da1e",
+    "left-hand.rough.glb": "cf1e3b4beaf58fc97a4e170ec29b4381b4574488d2d800660ffbea3125e3977d",
+    "right-hand.film.glb": "45d9253d82e1b1e962d6bd6bb35f5d7c292ab91de4ce77c4a854dd60b8c47578",
+    "right-hand.rough.glb": "a9dd11b3d3c42a0bddc1cacb4e9522d3c1ef39415b386ae2feb0837154f5b884"
+   }
+  },
+  "close_sleeve_right_2.png": {
+   "what": "after: the hand files of the commit that rendered it (the one-mesh rough hand, seam closed)",
+   "view": "close_sleeve_right",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.film.glb": "a36d7643cca9f02944c948abb8d38007b84c920efdf4c3dff524fee5c7a51f72",
+    "left-hand.rough.glb": "4351027af5dbdf6ec6fccfaf4559de0fe029a910effce27155268626a6e09c3b",
+    "right-hand.film.glb": "09344e6a30afe64b5a99138ab1294f6b03c8d8e934482ac3edc4125bdcb197dd",
+    "right-hand.rough.glb": "22213c3fc694545c626cb7b58bd8ab5d1aaa77e0c32fb099170332151b0f5fb1"
+   }
+  }
+ },
+ "shadows": {
+  "seat_1.png": {
+   "what": "every part casts a shadow (nails, buttons, the three watch parts too); the parts-apart hand files of the commit before ef67385a",
+   "view": "seat",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": true,
+   "handFiles": {
+    "left-hand.film.glb": "e144878bebb1222493a2757f958ea0cd069dab67bd6dc90dbcb0f68bb575da1e",
+    "left-hand.rough.glb": "cf1e3b4beaf58fc97a4e170ec29b4381b4574488d2d800660ffbea3125e3977d",
+    "right-hand.film.glb": "45d9253d82e1b1e962d6bd6bb35f5d7c292ab91de4ce77c4a854dd60b8c47578",
+    "right-hand.rough.glb": "a9dd11b3d3c42a0bddc1cacb4e9522d3c1ef39415b386ae2feb0837154f5b884"
+   }
+  },
+  "seat_2.png": {
+   "what": "the same files, the nails, buttons and three watch parts cast none",
+   "view": "seat",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.film.glb": "e144878bebb1222493a2757f958ea0cd069dab67bd6dc90dbcb0f68bb575da1e",
+    "left-hand.rough.glb": "cf1e3b4beaf58fc97a4e170ec29b4381b4574488d2d800660ffbea3125e3977d",
+    "right-hand.film.glb": "45d9253d82e1b1e962d6bd6bb35f5d7c292ab91de4ce77c4a854dd60b8c47578",
+    "right-hand.rough.glb": "a9dd11b3d3c42a0bddc1cacb4e9522d3c1ef39415b386ae2feb0837154f5b884"
+   }
+  },
+  "seat_3.png": {
+   "what": "the one-mesh rough hand with its coarser shadow hand; the watch face casts none",
+   "view": "seat",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.film.glb": "a36d7643cca9f02944c948abb8d38007b84c920efdf4c3dff524fee5c7a51f72",
+    "left-hand.rough.glb": "4351027af5dbdf6ec6fccfaf4559de0fe029a910effce27155268626a6e09c3b",
+    "right-hand.film.glb": "09344e6a30afe64b5a99138ab1294f6b03c8d8e934482ac3edc4125bdcb197dd",
+    "right-hand.rough.glb": "22213c3fc694545c626cb7b58bd8ab5d1aaa77e0c32fb099170332151b0f5fb1"
+   }
+  },
+  "seat_x3_right_1.png": {
+   "what": "every part casts a shadow (nails, buttons, the three watch parts too); the parts-apart hand files of the commit before ef67385a",
+   "view": "seat_x3_right",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": true,
+   "handFiles": {
+    "left-hand.film.glb": "e144878bebb1222493a2757f958ea0cd069dab67bd6dc90dbcb0f68bb575da1e",
+    "left-hand.rough.glb": "cf1e3b4beaf58fc97a4e170ec29b4381b4574488d2d800660ffbea3125e3977d",
+    "right-hand.film.glb": "45d9253d82e1b1e962d6bd6bb35f5d7c292ab91de4ce77c4a854dd60b8c47578",
+    "right-hand.rough.glb": "a9dd11b3d3c42a0bddc1cacb4e9522d3c1ef39415b386ae2feb0837154f5b884"
+   }
+  },
+  "seat_x3_right_2.png": {
+   "what": "the same files, the nails, buttons and three watch parts cast none",
+   "view": "seat_x3_right",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.film.glb": "e144878bebb1222493a2757f958ea0cd069dab67bd6dc90dbcb0f68bb575da1e",
+    "left-hand.rough.glb": "cf1e3b4beaf58fc97a4e170ec29b4381b4574488d2d800660ffbea3125e3977d",
+    "right-hand.film.glb": "45d9253d82e1b1e962d6bd6bb35f5d7c292ab91de4ce77c4a854dd60b8c47578",
+    "right-hand.rough.glb": "a9dd11b3d3c42a0bddc1cacb4e9522d3c1ef39415b386ae2feb0837154f5b884"
+   }
+  },
+  "seat_x3_right_3.png": {
+   "what": "the one-mesh rough hand with its coarser shadow hand; the watch face casts none",
+   "view": "seat_x3_right",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.film.glb": "a36d7643cca9f02944c948abb8d38007b84c920efdf4c3dff524fee5c7a51f72",
+    "left-hand.rough.glb": "4351027af5dbdf6ec6fccfaf4559de0fe029a910effce27155268626a6e09c3b",
+    "right-hand.film.glb": "09344e6a30afe64b5a99138ab1294f6b03c8d8e934482ac3edc4125bdcb197dd",
+    "right-hand.rough.glb": "22213c3fc694545c626cb7b58bd8ab5d1aaa77e0c32fb099170332151b0f5fb1"
+   }
+  }
+ },
+ "sheen": {
+  "close_sleeve_left_1.png": {
+   "what": "the clay at 0.06 with its parts apart, each with its own material: the denim keeps its sheen",
+   "view": "close_sleeve_left",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.rough.glb": "85eb418ca2ae39e452a4d396944d8c09db45a07bc6998f1871213bafb2652b3b",
+    "right-hand.rough.glb": "742b7160c00134a8f70805f88e3fc7917d22ab14e066fa924bce03d238aa1ba0"
+   },
+   "itsPair": {
+    "file": "seam/close_sleeve_left_2.png",
+    "what": "the one-mesh rough hand: one material, the denim has no sheen"
+   }
+  },
+  "close_sleeve_right_1.png": {
+   "what": "the clay at 0.06 with its parts apart, each with its own material: the denim keeps its sheen",
+   "view": "close_sleeve_right",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.rough.glb": "85eb418ca2ae39e452a4d396944d8c09db45a07bc6998f1871213bafb2652b3b",
+    "right-hand.rough.glb": "742b7160c00134a8f70805f88e3fc7917d22ab14e066fa924bce03d238aa1ba0"
+   },
+   "itsPair": {
+    "file": "seam/close_sleeve_right_2.png",
+    "what": "the one-mesh rough hand: one material, the denim has no sheen"
+   }
+  },
+  "near_raised_1.png": {
+   "what": "the clay at 0.06 with its parts apart, each with its own material: the denim keeps its sheen",
+   "view": "near_raised",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.rough.glb": "85eb418ca2ae39e452a4d396944d8c09db45a07bc6998f1871213bafb2652b3b",
+    "right-hand.rough.glb": "742b7160c00134a8f70805f88e3fc7917d22ab14e066fa924bce03d238aa1ba0"
+   },
+   "itsPair": {
+    "file": "seam/near_raised_2.png",
+    "what": "the one-mesh rough hand: one material, the denim has no sheen"
+   }
+  },
+  "seat_1.png": {
+   "what": "the clay at 0.06 with its parts apart, each with its own material: the denim keeps its sheen",
+   "view": "seat",
+   "tier": "rough",
+   "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+   "smallShadows": false,
+   "handFiles": {
+    "left-hand.rough.glb": "85eb418ca2ae39e452a4d396944d8c09db45a07bc6998f1871213bafb2652b3b",
+    "right-hand.rough.glb": "742b7160c00134a8f70805f88e3fc7917d22ab14e066fa924bce03d238aa1ba0"
+   },
+   "itsPair": {
+    "file": "shadows/seat_3.png",
+    "what": "the one-mesh rough hand: one material, the denim has no sheen"
+   }
+  }
+ }
+}

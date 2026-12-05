@@ -58,7 +58,8 @@ describe("Pass 16: Felt knock (check) recognition & false-positive audit", () =>
 
       const source = trackedHands(
         (tick) => {
-          // Tap 1 at tick 5; rapid bounce at tick 10 (< knockAgainTicks=18 -> debounced); Tap 2 at tick 30 (>= knockAgainTicks -> triggers)
+          // Tap 1 at tick 5; rapid bounce at tick 10 (< knockAgainTicks=18 -> debounced); Tap 2 at tick 30 (>= knockAgainTicks -> triggers).
+          // Each tap is down for one tick and up again on the next.
           const down = tick === 5 || tick === 10 || tick === 30;
           return { head: headPose, left: leftJ, right: down ? strikeJ : aboveJ };
         },
@@ -71,7 +72,8 @@ describe("Pass 16: Felt knock (check) recognition & false-positive audit", () =>
         const w = bench.tick();
         if (w.hands.moves.some((m) => m.do === "knock")) knockTicks.push(t);
       }
-      expect(knockTicks).toEqual([5, 30]);
+      // the move comes on the lift (ruling B376): the hand is back up on the tick after each strike
+      expect(knockTicks).toEqual([6, 31]);
     }
 
     // 2. controllerHand: single + spaced double tap via grip pose
@@ -100,7 +102,8 @@ describe("Pass 16: Felt knock (check) recognition & false-positive audit", () =>
         const w = bench.tick();
         if (w.hands.moves.some((m) => m.do === "knock")) knockTicks.push(t);
       }
-      expect(knockTicks).toEqual([6, 6 + knockAgainTicks + 4]);
+      // struck on ticks 6 and 6 + knockAgainTicks + 4; each move on the lift, the tick after (ruling B376)
+      expect(knockTicks).toEqual([7, 7 + knockAgainTicks + 4]);
     }
 
     // 3. scriptedHands: double knock sequence
@@ -544,41 +547,63 @@ describe("Pass 16: Chip stack bet/toss & hover false-positive audit", () => {
 
 describe("Pass 16: Wrist watch ergonomics (watch.up, watch.help, watch.seat, watch.leave)", () => {
   it("detects glance angle and distance thresholds accurately for watch.up", () => {
+    // What reads as "up" is the back of the left hand turned to the eyes within T.watchFacing (the cosine of the
+    // angle between the back's own line and the line from the wrist to the eyes) and no farther than
+    // T.watchWithinM. The turns below are measured from SQUARE to the eyes at the pose's own place, not from the
+    // pose and not about an axis of the room (rulings B432, 5 and B437, 4): a reading pose may itself lean a few
+    // degrees to the lamp, and an axis of the room may be the line of sight, about which a turn is only a roll.
     const bench = handsBench({ seed: 1630 });
     const raised = watchPose(config, headAt);
     const rightJ = restJoints("right");
-    // Tilt left wrist 45 deg away from eyes (cos(45 deg) = 0.707 < watchFacing = 0.85).
-    // The turn is about the room's x axis, an axis across the line of sight: with the raised pose square to the
-    // eyes, a turn about the room's z axis is a roll about that line and never turns the face away.
-    const tiltedQ = qMul(qAxis([1, 0, 0], Math.PI / 4), raised.q);
+    const line = norm(sub(headAt, raised.p)); // from the watch to the eyes
+    const back = rot(raised.q, [0, 1, 0]);
+    const fingers = rot(raised.q, [0, 0, -1]);
+    const facingOf = (q: typeof raised.q) => dot(rot(q, [0, 1, 0]), line);
+    // the pose itself reads up, by this much
+    const poseFacing = facingOf(raised.q);
+    const poseLeanDegrees = (Math.acos(Math.min(1, poseFacing)) * 180) / Math.PI;
+    expect(poseFacing, `the reading pose's facing (it leans ${poseLeanDegrees.toFixed(1)} degrees from square)`).toBeGreaterThanOrEqual(T.watchFacing + 0.1);
+    // square to the eyes at that place: the pose with its lean taken out (the shortest turn of the back onto the line)
+    const leanAxis: Vec3 = [back[1] * line[2] - back[2] * line[1], back[2] * line[0] - back[0] * line[2], back[0] * line[1] - back[1] * line[0]];
+    const leanSize = Math.hypot(leanAxis[0], leanAxis[1], leanAxis[2]);
+    const squareQ = leanSize > 1e-9 ? qMul(qAxis(leanAxis, Math.asin(Math.min(1, leanSize))), raised.q) : raised.q;
+    expect(facingOf(squareQ), "square to the eyes").toBeGreaterThan(0.999999);
+    // two axes across the line: the fingers' own, laid square to the line, and the one square to both
+    const f0 = sub(fingers, scale(line, dot(fingers, line)));
+    const acrossA = norm(f0);
+    const acrossB: Vec3 = norm([line[1] * acrossA[2] - line[2] * acrossA[1], line[2] * acrossA[0] - line[0] * acrossA[2], line[0] * acrossA[1] - line[1] * acrossA[0]]);
+    // 45 degrees from square about each, both ways: every one turns the face away to cos 45 = 0.707, under 0.85
+    const away = [acrossA, acrossB].flatMap((axis) => [1, -1].map((way) => qMul(qAxis(axis, (way * Math.PI) / 4), squareQ)));
+    for (const q of away) {
+      expect(facingOf(q), "45 degrees from square").toBeCloseTo(Math.SQRT1_2, 6);
+      expect(facingOf(q)).toBeLessThan(T.watchFacing - 0.14);
+    }
+    // 45 degrees about the line itself is a roll: the face is as much to the eyes as before
+    const rolled = [1, -1].map((way) => qMul(qAxis(line, (way * Math.PI) / 4), raised.q));
+    for (const q of rolled) expect(facingOf(q), "rolled about the line of sight").toBeCloseTo(poseFacing, 6);
     // Push left wrist > watchWithinM (0.6 m) away from eyes while still facing eyes
     const toWrist = norm(sub(raised.p, headAt));
     const tooFarP = add(headAt, scale(toWrist, T.watchWithinM + 0.08));
 
-    const source = trackedHands(
-      (tick) => {
-        if (tick < 10) return { head: headPose, left: restJoints("left"), right: rightJ }; // resting -> false
-        if (tick < 20) return { head: headPose, left: jointsOf("left", { p: raised.p, q: raised.q }, 0, CURLS.loose), right: rightJ }; // glance -> true
-        if (tick < 30) return { head: headPose, left: jointsOf("left", { p: raised.p, q: tiltedQ }, 0, CURLS.loose), right: rightJ }; // angled away -> false
-        if (tick < 40) return { head: headPose, left: jointsOf("left", { p: tooFarP, q: raised.q }, 0, CURLS.loose), right: rightJ }; // too far -> false
-        return { head: headPose, left: null, right: rightJ }; // untracked -> false
-      },
-      stillInputs(0, config),
-    );
+    const leftAt = (p: Vec3, q: typeof raised.q) => jointsOf("left", { p, q }, 0, CURLS.loose);
+    // ten ticks each: what the left hand does, and whether the watch reads as up
+    const phases: { name: string; left: number[] | null; up: boolean }[] = [
+      { name: "at rest", left: restJoints("left"), up: false },
+      { name: "raised to the reading pose", left: leftAt(raised.p, raised.q), up: true },
+      ...away.map((q, i) => ({ name: `turned 45 degrees from square, axis ${i < 2 ? "along the fingers" : "across them"}, ${i % 2 === 0 ? "one way" : "the other"}`, left: leftAt(raised.p, q), up: false })),
+      ...rolled.map((q, i) => ({ name: `rolled 45 degrees about the line to the eyes, ${i === 0 ? "one way" : "the other"}`, left: leftAt(raised.p, q), up: true })),
+      { name: "square to the eyes", left: leftAt(raised.p, squareQ), up: true },
+      { name: "too far from the eyes", left: leftAt(tooFarP, raised.q), up: false },
+      { name: "not tracked", left: null, up: false },
+    ];
+    const source = trackedHands((tick) => ({ head: headPose, left: phases[Math.min(phases.length - 1, Math.floor(tick / 10))]!.left, right: rightJ }), stillInputs(0, config));
     bench.engine.setSource(source);
 
-    const upAt = (t: number) => {
-      const w = bench.tick();
-      return moreOf(w).watch.up;
-    };
     const samples: boolean[] = [];
-    for (let t = 0; t < 50; t++) samples.push(upAt(t));
-
-    expect(samples.slice(0, 10).every((v) => v === false)).toBe(true);
-    expect(samples.slice(10, 20).every((v) => v === true)).toBe(true);
-    expect(samples.slice(20, 30).every((v) => v === false)).toBe(true);
-    expect(samples.slice(30, 40).every((v) => v === false)).toBe(true);
-    expect(samples.slice(40, 50).every((v) => v === false)).toBe(true);
+    for (let t = 0; t < phases.length * 10; t++) samples.push(moreOf(bench.tick()).watch.up);
+    phases.forEach((phase, i) => {
+      expect(samples.slice(i * 10, i * 10 + 10), `watch.up through the ten ticks of: ${phase.name}`).toEqual(Array(10).fill(phase.up));
+    });
   });
 
   it("enforces exact hold-duration thresholds for watch.seat and watch.leave, fires watch.help on tap, and resets cleanly on mid-hold cancel", () => {

@@ -1,10 +1,10 @@
 {
  "note": "The parts register. Made by parts/make-parts.mjs from the planner's data; a row's state, files and history are edited by hand (src/core/CONTRACT.md, section F). Nothing is ever removed.",
- "made": "Dec 2, 2026, 12:56 AM MT",
+ "made": "Dec 5, 2026, 1:47 AM MT",
  "counts": {
-  "rows": 1836,
+  "rows": 1837,
   "byState": {
-   "stand-in": 1804,
+   "stand-in": 1805,
    "built": 32
   },
   "byUnit": {
@@ -15,7 +15,7 @@
    "table": 30,
    "hands": 27,
    "shop": 38,
-   "code": 6,
+   "code": 7,
    "sound": 783
   },
   "byGroup": {
@@ -28,7 +28,7 @@
    "words": 5,
    "grip": 19,
    "behaviour": 19,
-   "code": 6,
+   "code": 7,
    "sound": 132,
    "music": 5,
    "voice": 645,
@@ -1871,6 +1871,7 @@
   {"id":"sound.voice.H2.06","unit":"sound","group":"voice","what":"Voice file of Donnie's line H2.06","from":"script/lines.json","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
   {"id":"sound.voice.H2.07","unit":"sound","group":"voice","what":"Voice file of Donnie's line H2.07","from":"script/lines.json","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
   {"id":"sound.voice.H2.08","unit":"sound","group":"voice","what":"Voice file of Donnie's line H2.08","from":"script/lines.json","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
-  {"id":"sound.mix","unit":"sound","group":"mix","what":"The mix: live placing and the offline mix of a take","from":"kit/03-METHOD.md, the parts table","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]}
+  {"id":"sound.mix","unit":"sound","group":"mix","what":"The mix: live placing and the offline mix of a take","from":"kit/03-METHOD.md, the parts table","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
+  {"id":"code.made-up-player","unit":"code","group":"code","what":"Code: the made-up player of a night played by name","from":"the lead's ruling B483 (3), Dec 5, 2026","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 5, 2026, 1:47 AM MT","by":"whole_game_joiner"}]}
  ]
 }

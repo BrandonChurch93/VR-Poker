@@ -1,8 +1,9 @@
-// THE PLAYER'S HANDS DRAWN AS STAND-INS (Phase 2: a blockout). Each hand is 25 plain balls at its joints,
-// a stick for each bone and a slab for the palm, flagged as the stand-in of its part so the `standins`
-// view paints it and the parts check finds it. Only where the hand is and how its fingers are bent is
-// real here; the clay hand of Phase 3 takes this place. Three.js is imported here and nowhere else in
-// this folder: the hands' state and rules load in a test with no browser.
+// THE HANDS' SKELETON DRAWN AS BALLS AND STICKS, FOR TESTS. Each hand is 25 plain balls at its joints, a stick for
+// each bone and a slab for the palm. It was the stand-in of the two hands (Phase 2: a blockout) until the clay hands
+// took their place in the game (./built.ts). It is no longer built in a browser and no longer flagged as a stand-in
+// (B441): the hands' system builds it only where there is no browser, where nothing is ever drawn, so that a test
+// can read where the joints and bones are off a scene. Three.js is imported here and in ./built.ts and ./clay-pose.ts:
+// the hands' state and rules load in a test with no browser.
 //
 // Everything is set from the world alone on each draw: nothing of the state lives here.
 import * as THREE from "three";
@@ -142,8 +143,6 @@ export const buildHands = (stage: Stage): HandsDrawer => {
   const left = makeHand("left");
   const right = makeHand("right");
   stage.root.add(left.group, right.group);
-  stage.standIn("hands.left-hand", left.group);
-  stage.standIn("hands.right-hand", right.group);
   const drawn = { left, right };
   const lastGood: Record<HandSide, { p: Vec3; q: Pose["q"] }> = {
     left: { p: [0, 0, 0], q: [0, 0, 0, 1] },

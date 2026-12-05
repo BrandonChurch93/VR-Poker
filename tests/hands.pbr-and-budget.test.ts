@@ -1,3 +1,7 @@
+// WHAT THIS FILE HOLDS OF THE BALLS AND STICKS (the lead's ruling B473, item 3, Dec 4, 2026): where it builds the
+// skeleton's drawing of src/hands/draw.ts (buildHands, or handsSystem.build with no browser), it holds the joints'
+// reckoning and that builder's own safety, NOT what a player is drawn. In a browser the hands' system builds the two
+// clay hands only and never calls that builder (tests/hands.built.test.ts).
 // Player Hands Pass 20 audit suite:
 // 1. PBR material bounds across all shipped GLBs (left/right, film/rough) and the runtime `buildHands`
 //    stand-in wrapper: lit PBR materials only (no MeshBasicMaterial), finite roughness in [0.04, 1.0],
@@ -17,7 +21,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { config } from "../src/core/config";
 import type { FrameInfo, HandSide, Stage } from "../src/core/world";
-import { captureClayHandRest, disposeClayHandRig, type ClayHandRig } from "../src/hands/clay-pose";
+import { SMALL_PARTS, captureClayHandRest, disposeClayHandRig, type ClayHandRig } from "../src/hands/clay-pose";
 import { buildHands } from "../src/hands/draw";
 import { handsSystem } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
@@ -101,6 +105,15 @@ const EXPECTED_RIGHT_MESHES = [
   "right_hand_clay",
   "right_hand_nails",
 ] as const;
+
+// The rough tier's hand is one mesh with one material (the clay, the cuff, the nails, the button, the watch's strap
+// and case) and the watch's face; the film tier keeps every part a mesh of its own.
+const EXPECTED_LEFT_ROUGH_MESHES = ["left_hand", "left_watch_dial"] as const;
+const EXPECTED_RIGHT_ROUGH_MESHES = ["right_hand"] as const;
+const expectedMeshesOf = (side: HandSide, tier: Tier): readonly string[] =>
+  tier === "rough" ? (side === "left" ? EXPECTED_LEFT_ROUGH_MESHES : EXPECTED_RIGHT_ROUGH_MESHES) : side === "left" ? EXPECTED_LEFT_MESHES : EXPECTED_RIGHT_MESHES;
+/** The ruled share of the rough tier's two hands with their cuffs, the main pass and the lamp's shadow pass counted (B373, B390). */
+const ROUGH_HANDS_SHARE = { draws: 6, triangles: 30_000 } as const;
 
 let prevSelf: unknown;
 let prevCreateImageBitmap: unknown;
@@ -257,7 +270,7 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
             checked++;
           }
         });
-        expect(checked).toBe(side === "left" ? 7 : 4);
+        expect(checked).toBe(expectedMeshesOf(side, tier).length);
       }
     }
 
@@ -316,11 +329,26 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
           }
         });
 
-        // Left has 5 albedo maps (clay, denim, nail, watch_dial, leather) and 7 linear map bindings
-        // (clay normal/rough/metal, denim normal/rough/metal, leather normal).
-        // Right has 3 albedo maps (clay, denim, nail) and 6 linear map bindings.
-        expect(srgbCount, `${side}.${tier} sRGB texture bindings`).toBe(side === "left" ? 5 : 3);
-        expect(linearCount, `${side}.${tier} linear texture bindings`).toBe(side === "left" ? 7 : 6);
+        if (tier === "film") {
+          // Left has 5 albedo maps (clay, denim, nail, watch_dial, leather) and 7 linear map bindings
+          // (clay normal/rough/metal, denim normal/rough/metal, leather normal).
+          // Right has 3 albedo maps (clay, denim, nail) and 6 linear map bindings.
+          expect(srgbCount, `${side}.${tier} sRGB texture bindings`).toBe(side === "left" ? 5 : 3);
+          expect(linearCount, `${side}.${tier} linear texture bindings`).toBe(side === "left" ? 7 : 6);
+        } else {
+          // The one material's sheet: its colour and the colour of its shine (sRGB), and its normal map, roughness,
+          // metal and the strength of its shine (plain numbers). The left hand has the watch's face besides.
+          expect(texturesByMesh[`${side}_hand`]).toEqual([
+            `map:${THREE.SRGBColorSpace}`,
+            `specularColorMap:${THREE.SRGBColorSpace}`,
+            `normalMap:${THREE.NoColorSpace}`,
+            `roughnessMap:${THREE.NoColorSpace}`,
+            `metalnessMap:${THREE.NoColorSpace}`,
+            `specularIntensityMap:${THREE.NoColorSpace}`,
+          ]);
+          expect(srgbCount, `${side}.${tier} sRGB texture bindings`).toBe(side === "left" ? 3 : 2);
+          expect(linearCount, `${side}.${tier} linear texture bindings`).toBe(4);
+        }
 
         // Verify watch dial specifically uses SRGBColorSpace on left hand
         if (side === "left") {
@@ -328,7 +356,9 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
         }
 
         // Verify all embedded GLB images are valid PNGs
-        expect(json.images?.length ?? 0).toBe(side === "left" ? 10 : 7);
+        // (film: 3 clay, 3 denim, the nail, and on the left 2 leather and the watch's face; rough: the sheet's
+        // colour, normal map, roughness with metal and its two small pictures of shine, and on the left the watch's face)
+        expect(json.images?.length ?? 0).toBe(tier === "film" ? (side === "left" ? 10 : 7) : side === "left" ? 6 : 5);
         for (const img of json.images ?? []) {
           expect(img.mimeType, `${side}.${tier} image ${img.name}`).toBe("image/png");
         }
@@ -399,12 +429,13 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
     for (const side of ["left", "right"] as const) {
       const film = await loadHandGlb(side, "film");
       const rough = await loadHandGlb(side, "rough");
-      const expectedMeshes = side === "left" ? EXPECTED_LEFT_MESHES : EXPECTED_RIGHT_MESHES;
+      const expectedMeshes = expectedMeshesOf(side, "film");
+      const expectedRough = expectedMeshesOf(side, "rough");
 
-      // Exact mesh set parity across tiers
+      // The exact meshes of each tier: the film tier's parts apart, the rough tier's hand one mesh
       expect(Object.keys(film.perMesh).sort()).toEqual([...expectedMeshes].sort());
-      expect(Object.keys(rough.perMesh).sort()).toEqual([...expectedMeshes].sort());
-      expect(rough.meshCount).toBe(film.meshCount);
+      expect(Object.keys(rough.perMesh).sort()).toEqual([...expectedRough].sort());
+      expect(rough.meshCount).toBeLessThan(film.meshCount);
       expect(rough.skinnedMeshCount).toBe(rough.meshCount);
       expect(film.skinnedMeshCount).toBe(film.meshCount);
 
@@ -417,15 +448,15 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
       expect(rough.totalVerts, `${side} rough verts <= film verts`).toBeLessThanOrEqual(film.totalVerts);
       expect(rough.bytes, `${side} rough bytes <= film bytes`).toBeLessThanOrEqual(film.bytes);
 
-      // Per-mesh rough <= film (tris & verts)
-      for (const meshName of expectedMeshes) {
-        expect(rough.perMesh[meshName].tris, `${meshName} rough tris <= film`).toBeLessThanOrEqual(
-          film.perMesh[meshName].tris,
-        );
-        expect(rough.perMesh[meshName].verts, `${meshName} rough verts <= film`).toBeLessThanOrEqual(
-          film.perMesh[meshName].verts,
-        );
-        expect(rough.perMesh[meshName].tris, `${meshName} rough tris > 0`).toBeGreaterThan(0);
+      // Every mesh has triangles. The rough hand's one mesh (its main pass's range and its shadow pass's range
+      // together) is under the film tier's clay alone; the watch's face is no more than the film tier's.
+      for (const meshName of expectedMeshes) expect(film.perMesh[meshName].tris, `${meshName} film tris > 0`).toBeGreaterThan(0);
+      for (const meshName of expectedRough) expect(rough.perMesh[meshName].tris, `${meshName} rough tris > 0`).toBeGreaterThan(0);
+      expect(rough.perMesh[`${side}_hand`].tris, `${side}_hand rough tris <= film clay`).toBeLessThanOrEqual(film.perMesh[`${side}_hand_clay`].tris);
+      expect(rough.perMesh[`${side}_hand`].verts, `${side}_hand rough verts <= film clay`).toBeLessThanOrEqual(film.perMesh[`${side}_hand_clay`].verts);
+      if (side === "left") {
+        expect(rough.perMesh["left_watch_dial"].tris).toBeLessThanOrEqual(film.perMesh["left_watch_dial"].tris);
+        expect(rough.perMesh["left_watch_dial"].verts).toBeLessThanOrEqual(film.perMesh["left_watch_dial"].verts);
       }
 
       // Manifest agreement & zero skinning warnings
@@ -436,7 +467,8 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
       expect(filmEntry.bytes).toBe(film.bytes);
       expect(filmEntry.skinningWarnings).toBe(0);
       expect(roughEntry.totalTris).toBe(rough.totalTris);
-      expect(roughEntry.meshCount).toBe(rough.meshCount);
+      // the rough file carries one mesh more than is drawn as a mesh: the shadow pass's hand, put into the hand's geometry
+      expect(roughEntry.meshCount).toBe(rough.meshCount + 1);
       expect(roughEntry.bytes).toBe(rough.bytes);
       expect(roughEntry.skinningWarnings).toBe(0);
 
@@ -452,9 +484,14 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
     expect(combinedRoughTris).toBeLessThanOrEqual(config.budgets.rough.triangles);
     expect(combinedRoughTris).toBeLessThan(100_000);
     expect(combinedRoughMeshes).toBeLessThanOrEqual(config.budgets.rough.drawCalls);
+    // The ruled share. The triangles here are every range of every mesh (the main pass's and the shadow pass's), and
+    // the watch's face once more if it casts; the draws are each mesh in the main pass and again in the shadow pass.
+    const face = (await loadHandGlb("left", "rough")).perMesh["left_watch_dial"].tris;
+    expect(combinedRoughTris + face).toBeLessThanOrEqual(ROUGH_HANDS_SHARE.triangles);
+    expect(combinedRoughMeshes * 2).toBeLessThanOrEqual(ROUGH_HANDS_SHARE.draws);
   });
 
-  it("sets SkinnedMesh frustumCulled = false, finite bounds, and castShadow/receiveShadow = true across GLBs and buildHands", async () => {
+  it("sets SkinnedMesh frustumCulled = false, finite bounds, receiveShadow = true and castShadow by the tier across GLBs and buildHands", async () => {
     for (const tier of ["film", "rough"] as const) {
       for (const side of ["left", "right"] as const) {
         const { rig } = await loadHandGlb(side, tier);
@@ -463,7 +500,8 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
           const mesh = o as THREE.Mesh;
           if (!mesh.isMesh) return;
           meshCount++;
-          expect(mesh.castShadow, `${side}.${tier}.${mesh.name} castShadow`).toBe(true);
+          // the tier decides the small parts' shadows (B416, 2): film on; rough off, where the one small part left a mesh is the watch's face
+          expect(mesh.castShadow, `${side}.${tier}.${mesh.name} castShadow`).toBe(tier === "film" || !SMALL_PARTS.test(mesh.name));
           expect(mesh.receiveShadow, `${side}.${tier}.${mesh.name} receiveShadow`).toBe(true);
           if ((o as THREE.SkinnedMesh).isSkinnedMesh) {
             expect(o.frustumCulled, `${side}.${tier}.${mesh.name} SkinnedMesh frustumCulled`).toBe(false);
@@ -475,7 +513,7 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
           );
           expect(mesh.geometry.boundingSphere!.radius, `${side}.${tier}.${mesh.name} positive radius`).toBeGreaterThan(0);
         });
-        expect(meshCount).toBe(side === "left" ? 7 : 4);
+        expect(meshCount).toBe(expectedMeshesOf(side, tier).length);
       }
     }
 
