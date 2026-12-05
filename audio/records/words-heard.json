@@ -22984,6 +22984,130 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:35 AM MT",
    "file": "out/work/sound/rest-cuts/rest.E4.m01.take1/E4.06.wav"
+  },
+  "a854bf32ce535fa1c3c58744e34f7823392b983371156c1421f7a14f71d284e2:small.en": {
+   "text": "Bet from the new guy! Look at him go!",
+   "words": [
+    {
+     "w": "Bet",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.467
+    },
+    {
+     "w": "from",
+     "start": 0.34,
+     "end": 0.6,
+     "p": 0.986
+    },
+    {
+     "w": "the",
+     "start": 0.6,
+     "end": 0.76,
+     "p": 0.992
+    },
+    {
+     "w": "new",
+     "start": 0.76,
+     "end": 0.98,
+     "p": 0.986
+    },
+    {
+     "w": "guy!",
+     "start": 0.98,
+     "end": 1.34,
+     "p": 0.997
+    },
+    {
+     "w": "Look",
+     "start": 1.7,
+     "end": 1.82,
+     "p": 0.99
+    },
+    {
+     "w": "at",
+     "start": 1.82,
+     "end": 1.96,
+     "p": 0.996
+    },
+    {
+     "w": "him",
+     "start": 1.96,
+     "end": 2.08,
+     "p": 0.868
+    },
+    {
+     "w": "go!",
+     "start": 2.08,
+     "end": 2.52,
+     "p": 0.976
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:36 AM MT",
+   "file": "audio/voice/source/B1.06.take1.wav"
+  },
+  "7c40d98d77de585c0e1988b91c93fc7809bbdf5b791efa19502254c95aedfc3c:small.en": {
+   "text": "Bet from the new guy! Look at him go!",
+   "words": [
+    {
+     "w": "Bet",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.363
+    },
+    {
+     "w": "from",
+     "start": 0.3,
+     "end": 0.58,
+     "p": 0.988
+    },
+    {
+     "w": "the",
+     "start": 0.58,
+     "end": 0.72,
+     "p": 0.993
+    },
+    {
+     "w": "new",
+     "start": 0.72,
+     "end": 0.94,
+     "p": 0.986
+    },
+    {
+     "w": "guy!",
+     "start": 0.94,
+     "end": 1.3,
+     "p": 0.996
+    },
+    {
+     "w": "Look",
+     "start": 1.66,
+     "end": 1.8,
+     "p": 0.985
+    },
+    {
+     "w": "at",
+     "start": 1.8,
+     "end": 1.94,
+     "p": 0.995
+    },
+    {
+     "w": "him",
+     "start": 1.94,
+     "end": 2.04,
+     "p": 0.866
+    },
+    {
+     "w": "go!",
+     "start": 2.04,
+     "end": 2.44,
+     "p": 0.969
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:36 AM MT",
+   "file": "out/work/sound/rest-cuts/B1.06.take1/B1.06.wav"
   }
  },
  "rows": {
@@ -31761,6 +31885,60 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:35 AM MT"
+  },
+  "B1.06": {
+   "id": "B1.06",
+   "piece": "rest9",
+   "take": "B1.06.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Bet from the new guy. Look at him go.",
+   "cut": {
+    "file": "audio/voice/source/B1.06.take1.wav",
+    "start": 0.03,
+    "end": 2.85
+   },
+   "sha256": "7c40d98d77de585c",
+   "first": {
+    "model": "small.en",
+    "heard": "Bet from the new guy! Look at him go!",
+    "pass": true,
+    "want": [
+     "bet",
+     "from",
+     "the",
+     "new",
+     "guy",
+     "look",
+     "at",
+     "him",
+     "go"
+    ],
+    "got": [
+     "bet",
+     "from",
+     "the",
+     "new",
+     "guy",
+     "look",
+     "at",
+     "him",
+     "go"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:36 AM MT"
   }
  }
 }
