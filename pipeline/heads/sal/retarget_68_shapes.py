@@ -2948,12 +2948,16 @@ def apply_pass19_laugh_smile_shapes(H):
                 mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
                 print(f"[pass19_step2] {k} max delta edit: {mx:.2f} mm")
 
-        # 4. cheekSquintLeft / cheekSquintRight
+        # 4. cheekSquintLeft / cheekSquintRight (Pass 20 (b) 5: laughing crescent eyes + real eyeball radius)
+        eye_info = H.get("eyes", {})
         eye_centers = {
-            "Left": np.array([0.0360, -0.0033, 0.0000]),
-            "Right": np.array([-0.0360, -0.0033, 0.0000]),
+            "Left": np.asarray(eye_info.get("L", eye_info.get("Left", {})).get("c", [0.0360, -0.003283, 0.0]), dtype=np.float64),
+            "Right": np.asarray(eye_info.get("R", eye_info.get("Right", {})).get("c", [-0.0360, -0.003283, 0.0]), dtype=np.float64),
         }
-        eye_r_safe = 0.0214 + 0.0014  # eyeball radius + 1.4 mm clearance
+        eye_radii = {
+            "Left": float(eye_info.get("L", eye_info.get("Left", {})).get("r", 0.01631)),
+            "Right": float(eye_info.get("R", eye_info.get("Right", {})).get("r", 0.01631)),
+        }
 
         for k in ("cheekSquintLeft", "cheekSquintRight"):
             if k not in shapes_dict:
@@ -2973,45 +2977,52 @@ def apply_pass19_laugh_smile_shapes(H):
             )
             D *= (1.0 - np.maximum(w_nose, w_nose_bridge)[:, None])
 
-            # (b) Step 4(a): Laughing eyes narrowed from below like F1 —
-            # lower lid rides up over the lower third of the iris (~+7.0 mm dZ at w=1),
-            # upper lid comes down slightly (~-1.8 mm dZ), crow's-feet creases fan from
-            # the outer corner, while the iris and its catchlight stay clearly in view.
+            # (b) Pass 20 (b) 5: Laughing eyes squeezed into warm crescents under heavy lids (F1):
+            # - Upper lid lowers gently in the middle and slightly more at inner/outer corners (curved hood)
+            # - Lower lid rises in an upward-bowed crescent peaking under the pupil (ax=36 mm),
+            #   covering the lower sclera and closing off white either side of the iris
+            # - Plump under-eye bag with crescent fold below it, and crow's feet fanning at outer corner
             w_ulid = (
                 is_skin.astype(np.float64)
-                * _sm(0.015, 0.024, ax) * (1.0 - _sm(0.050, 0.060, ax))
-                * (1.0 - _sm(-0.006, 0.006, y))
-                * _sm(0.001, 0.004, z) * (1.0 - _sm(0.012, 0.022, z))
+                * _sm(0.015, 0.022, ax) * (1.0 - _sm(0.051, 0.060, ax))
+                * (1.0 - _sm(-0.004, 0.008, y))
+                * _sm(0.000, 0.003, z) * (1.0 - _sm(0.013, 0.022, z))
             )
-            # Clear upward lift on upper lid & bring upper lid edge gently down (-0.8 mm)
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.85 * w_ulid), D[:, 2])
-            D[:, 2] -= 0.0008 * w_ulid
-            D[:, 1] -= 0.0004 * w_ulid
+            # Curved upper hood: gentle drop at center (-0.9 mm), slightly more at corners (-2.1 mm)
+            # so dark iris and catchlight stay clearly visible in a warm crescent (F1) with no white bar
+            u_corner = np.clip((np.abs(ax - 0.036) - 0.004) / 0.012, 0.0, 1.0)
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.90 * w_ulid), D[:, 2])
+            D[:, 2] -= (0.0009 + 0.0012 * u_corner) * w_ulid
 
-            # Lower lid rim (z=-0.020..-0.003): ride up on the cheek over the lower third of the iris
-            # (leaving upper 2/3 of iris, pupil, and catchlight clearly visible like F1)
+            # Lower lid rim (z=-0.018..+0.0005): upward-bowed crescent peaking under pupil (ax=36 mm)
             w_llid_rim = (
                 is_skin.astype(np.float64)
-                * _sm(0.016, 0.025, ax)
-                * (1.0 - _sm(0.049, 0.059, ax))
-                * (1.0 - _sm(-0.006, 0.006, y))
-                * _sm(-0.022, -0.013, z)
-                * (1.0 - _sm(-0.005, 0.000, z))
+                * _sm(0.016, 0.023, ax) * (1.0 - _sm(0.050, 0.059, ax))
+                * (1.0 - _sm(-0.004, 0.008, y))
+                * _sm(-0.018, -0.011, z) * (1.0 - _sm(-0.002, 0.002, z))
             )
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.25 * w_llid_rim), D[:, 2])
-            D[:, 2] += 0.0014 * w_llid_rim
-            # Keep lower lid riding slightly forward (-Y) over the eyeball surface
-            D[:, 1] -= 0.0010 * w_llid_rim
+            crescent_arch = np.exp(-(((ax - 0.036) / 0.013) ** 2))
+            # Damp raw flat-block lift and replace with clean curved crescent lift (leaves upper 2/3 iris open)
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.72 * w_llid_rim), D[:, 2])
+            D[:, 2] += (0.0016 + 0.0028 * crescent_arch) * w_llid_rim
 
-            # Under-eye lower-lid roll (bag/squint cushion right below the rim, z=-0.024..-0.012)
+            # Under-eye soft bag / squint cushion right below the lower lid rim (z=-0.025..-0.010)
             w_llid_roll = (
                 is_skin.astype(np.float64)
-                * _sm(0.018, 0.028, ax) * (1.0 - _sm(0.052, 0.064, ax))
+                * _sm(0.018, 0.027, ax) * (1.0 - _sm(0.052, 0.064, ax))
                 * (1.0 - _sm(-0.002, 0.012, y))
-                * _sm(-0.026, -0.019, z) * (1.0 - _sm(-0.012, -0.008, z))
+                * _sm(-0.025, -0.018, z) * (1.0 - _sm(-0.011, -0.007, z))
             )
-            D[:, 1] -= 0.0014 * w_llid_roll
-            D[:, 2] += 0.0010 * w_llid_roll
+            D[:, 1] -= 0.0020 * w_llid_roll * (0.5 + 0.5 * crescent_arch)
+            D[:, 2] += 0.0016 * w_llid_roll * (0.5 + 0.5 * crescent_arch)
+            # Soft crescent fold beneath the under-eye bag (z~-0.021)
+            w_bag_fold = (
+                is_skin.astype(np.float64)
+                * _sm(0.020, 0.028, ax) * (1.0 - _sm(0.050, 0.060, ax))
+                * (1.0 - _sm(-0.002, 0.012, y))
+                * np.exp(-(((z - (-0.0215)) / 0.0028) ** 2))
+            )
+            D[:, 1] += 0.0010 * w_bag_fold
 
             # Crow's-feet creases fanning from outer eye corner (ax=0.052, z=-0.002)
             dx_cf = ax - 0.052
@@ -3029,8 +3040,8 @@ def apply_pass19_laugh_smile_shapes(H):
                 + np.exp(-(((ang - 0.00) / 0.11) ** 2))
                 + np.exp(-(((ang - 0.35) / 0.11) ** 2))
             )
-            D[:, 1] += 0.0013 * w_cf_env * cf_val
-            D[:, 1] -= 0.0005 * w_cf_env * (1.0 - np.clip(cf_val, 0.0, 1.0))
+            D[:, 1] += 0.0017 * w_cf_env * cf_val
+            D[:, 1] -= 0.0006 * w_cf_env * (1.0 - np.clip(cf_val, 0.0, 1.0))
 
             # (c) Pass 20 (b) 2 (the cheeks): Remove horizontal cheek shelf and lateral flare;
             # sculpt one separate round apple cheek lifting strictly under its own eye (ax=45 mm, z=-34 mm)
@@ -3072,14 +3083,15 @@ def apply_pass19_laugh_smile_shapes(H):
             over_x = np.maximum(0.0, (ax + sgn * D[:, 0]) - (ax + 0.0005))
             D[:, 0] -= sgn * np.where(m_lat_cap, over_x, 0.0)
 
-            # (d) Eyeball clearance guard: ensure deformed skin stays >= eye_r_safe from eyeball center
+            # (d) Eyeball clearance guard: use real eyeball radius + 0.16 mm (Pass 20 (b) 5)
             ec = eye_centers[side]
+            er_safe = eye_radii[side] + 0.00016
             P_def = V_ref + D
             rel = P_def - ec[None, :]
             dist = np.linalg.norm(rel, axis=1)
-            hit = is_skin & (dist < eye_r_safe) & ((w_llid_rim > 0.01) | (w_ulid > 0.01)) & (dist > 1e-6)
+            hit = is_skin & (dist < er_safe) & ((w_llid_rim > 0.01) | (w_ulid > 0.01)) & (dist > 1e-6)
             if np.any(hit):
-                push = rel[hit] * ((eye_r_safe / dist[hit]) - 1.0)[:, None]
+                push = rel[hit] * ((er_safe / dist[hit]) - 1.0)[:, None]
                 D[hit] += push
 
             shapes_dict[k] = D
@@ -3155,12 +3167,146 @@ def apply_pass19_laugh_smile_shapes(H):
                 mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
                 print(f"[pass20_b4] browInnerUp max delta edit: {mx:.2f} mm")
 
-    _apply_to(H["verts"], H["shapes"], H["part"], faces_arr=H.get("faces"), log=True)
+        # 6. Pass 20 (b) 5 (B396 pt 3): Hold eyelid edges on the eyeball surface (< 0.3 mm gap)
+        # at rest and across every step of every shape. Because ICT-FaceKit's eye socket is closed
+        # (tucking behind the eyeball), detect the exact lid-rim turn-in edge where vertex normal
+        # flips from outward (dot(N, v-C) >= 0) to inward toward the eyeball (dot(N, v-C) < 0),
+        # project rim + tucked inner wall onto R + 0.16 mm, and diffuse smoothly across collar rings 1..4.
+        polys_arr = faces_arr
+        if polys_arr is not None and len(polys_arr) > 0:
+            # Compute smooth vertex normals on V_ref from skin polygons + skin adjacency
+            v_norm = np.zeros_like(V_ref)
+            skin_adj = {}
+            skin_polys = []
+            for poly in polys_arr:
+                if not all(is_skin[v] for v in poly):
+                    continue
+                skin_polys.append(poly)
+                np_len = len(poly)
+                p0 = V_ref[poly[0]]
+                for ii in range(1, np_len - 1):
+                    fn = np.cross(V_ref[poly[ii]] - p0, V_ref[poly[ii + 1]] - p0)
+                    v_norm[poly[0]] += fn
+                    v_norm[poly[ii]] += fn
+                    v_norm[poly[ii + 1]] += fn
+                for ii in range(np_len):
+                    a, b = int(poly[ii]), int(poly[(ii + 1) % np_len])
+                    skin_adj.setdefault(a, set()).add(b)
+                    skin_adj.setdefault(b, set()).add(a)
+            vn_len = np.maximum(np.linalg.norm(v_norm, axis=1), 1e-12)
+            v_norm /= vn_len[:, None]
+
+            eye_rings = {}
+            for side in ("Left", "Right"):
+                ec = eye_centers[side]
+                er = eye_radii[side]
+                rel = V_ref - ec[None, :]
+                d_eye = np.linalg.norm(rel, axis=1)
+                u_eye = rel / np.maximum(d_eye, 1e-8)[:, None]
+                ndotu = (v_norm * u_eye).sum(axis=1)
+                in_zone = is_skin & (d_eye < er + 0.0068) & (V_ref[:, 1] < ec[1] - 0.0005)
+                inward = in_zone & (ndotu < 0.0)
+                outward = in_zone & (ndotu >= 0.0)
+                rim_set = set()
+                for poly in skin_polys:
+                    if any(inward[v] for v in poly) and any(outward[v] for v in poly):
+                        for v in poly:
+                            if in_zone[v]:
+                                rim_set.add(int(v))
+                if not rim_set:
+                    continue
+                rim_idx = np.array(sorted(rim_set), dtype=np.int64)
+                # Core ring 0 = lid rim + tucked inner-socket wall (all stay seated on R + 0.16 mm)
+                core_set = rim_set | set(int(v) for v in np.where(inward)[0])
+                ring0 = np.array(sorted(core_set), dtype=np.int64)
+                visited = set(core_set)
+                rings = [ring0]
+                for _ in range(4):
+                    nxt = set()
+                    for v in rings[-1]:
+                        for nb in skin_adj.get(int(v), ()):
+                            if nb not in visited:
+                                nxt.add(nb)
+                    if not nxt:
+                        break
+                    visited.update(nxt)
+                    rings.append(np.array(sorted(nxt), dtype=np.int64))
+                eye_rings[side] = (ec, er, rim_idx, rings)
+
+            collar_w = (1.0, 0.68, 0.38, 0.15, 0.04)
+
+            def _propagate_radial_corr(P_base, ec, r_target, rings):
+                """Project ring 0 (lid rim + inner socket) onto sphere r_target and diffuse into rings 1..4."""
+                corr = np.zeros_like(P_base)
+                r0 = rings[0]
+                rel0 = P_base[r0] - ec[None, :]
+                d0 = np.maximum(np.linalg.norm(rel0, axis=1), 1e-8)
+                u0 = rel0 / d0[:, None]
+                corr[r0] = (ec[None, :] + u0 * r_target) - P_base[r0]
+                prev_corr = {int(v): corr[v] for v in r0}
+                for ri in range(1, min(len(rings), len(collar_w))):
+                    w_ri = collar_w[ri]
+                    cur_corr = {}
+                    for v in rings[ri]:
+                        vi = int(v)
+                        nbs = [prev_corr[nb] for nb in skin_adj.get(vi, ()) if nb in prev_corr]
+                        if nbs:
+                            c_avg = np.mean(nbs, axis=0) * (w_ri / collar_w[ri - 1])
+                            corr[vi] = c_avg
+                            cur_corr[vi] = c_avg
+                    prev_corr = cur_corr
+                # Non-penetration floor on rings 1..4
+                P_new = P_base + corr
+                r_floor = r_target + 0.00002
+                for ri in range(1, len(rings)):
+                    rk = rings[ri]
+                    relk = P_new[rk] - ec[None, :]
+                    dk = np.linalg.norm(relk, axis=1)
+                    pen = (dk < r_floor) & (dk > 1e-8)
+                    if np.any(pen):
+                        corr[rk[pen]] += relk[pen] * ((r_floor / dk[pen]) - 1.0)[:, None]
+                return corr
+
+            # (6a) Seat rest eyelid rim cleanly onto R + 0.22 mm (leaves sagitta room at 50% while staying < 0.30 mm)
+            for side, (ec, er, rim_idx, rings) in eye_rings.items():
+                r_target = er + 0.00022
+                c_rest = _propagate_radial_corr(V_ref, ec, r_target, rings)
+                V_ref += c_rest
+
+            # (6b) Keep non-eyelid shapes off the lid rim so combined poses (laugh, smile) never drift off the sphere
+            lid_shapes_left = {
+                "cheekSquintLeft", "eyeSquintLeft", "eyeBlinkLeft", "eyeWideLeft",
+                "eyeLookUpLeft", "eyeLookDownLeft", "eyeLookInLeft", "eyeLookOutLeft",
+            }
+            lid_shapes_right = {
+                "cheekSquintRight", "eyeSquintRight", "eyeBlinkRight", "eyeWideRight",
+                "eyeLookUpRight", "eyeLookDownRight", "eyeLookInRight", "eyeLookOutRight",
+            }
+            for k, D_raw in list(shapes_dict.items()):
+                D = D_raw.copy()
+                for side, (ec, er, rim_idx, rings) in eye_rings.items():
+                    allowed = lid_shapes_left if side == "Left" else lid_shapes_right
+                    if k not in allowed:
+                        for ri, damp in ((0, 1.0), (1, 0.72), (2, 0.35)):
+                            if ri < len(rings):
+                                D[rings[ri]] *= (1.0 - damp)
+                    # Project deformed lid rim onto R + 0.22 mm for EVERY shape
+                    r_target = er + 0.00022
+                    c_shape = _propagate_radial_corr(V_ref + D, ec, r_target, rings)
+                    D += c_shape
+                shapes_dict[k] = D
+
+            if log and eye_rings:
+                for side, (ec, er, rim_idx, rings) in eye_rings.items():
+                    g0 = (np.linalg.norm(V_ref[rim_idx] - ec[None, :], axis=1) - er) * 1000.0
+                    print(f"[pass20_b5] {side} lid rim ({len(rim_idx)} rim / {len(rings[0])} core) rest gap: [{g0.min():+.3f}, {g0.max():+.3f}] mm")
+
+    _apply_to(H["verts"], H["shapes"], H["part"], faces_arr=H.get("polys", H.get("faces")), log=True)
     if "rest0" in H and "shapes0" in H:
         p0 = H.get("part0", H["part"])
         if len(p0) != len(H["rest0"]):
             p0 = ["skin"] * len(H["rest0"])
-        f0 = H.get("faces0", H.get("faces")) if len(H["rest0"]) == len(H["verts"]) else None
+        f0 = H.get("polys0", H.get("polys", H.get("faces"))) if len(H["rest0"]) == len(H["verts"]) else None
         _apply_to(H["rest0"], H["shapes0"], p0, faces_arr=f0, log=False)
 
 
