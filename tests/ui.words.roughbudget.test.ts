@@ -122,7 +122,28 @@ describe("ui.words rough-tier draw and shadow budget (B373, B384)", () => {
     expect(world.ui.captions.length).toBe(3);
     expect(world.ui.handName).toBe("Full house");
     expect(world.ui.watchUp).toBe(true);
-    expect(world.ui.helpOpen).toBe(true);
+    // B738 (2)(a, c, d): Before helpOpen, rough help mesh has no texture allocated (0 MB at rest),
+    // unlit atlas is 1024x1024, lit watch atlas is 256x256, and mainDraws <= 2.
+    world.ui.helpOpen = false;
+    world.ui.helpSince = 0;
+    words.draw(world, frame);
+    const restStats = measureDraws(stage.root);
+    expect(restStats.mainDraws).toBeLessThanOrEqual(2);
+    expect(restStats.shadowDraws).toBe(0);
+    const unlitMesh = stage.root.getObjectByName("ui.words.rough.unlit") as THREE.Mesh;
+    const litMesh = stage.root.getObjectByName("ui.words.rough.lit") as THREE.Mesh;
+    const helpMesh = stage.root.getObjectByName("ui.words.rough.help") as THREE.Mesh;
+    const unlitImg = (unlitMesh.material as THREE.MeshBasicMaterial).map?.image as { width: number; height: number };
+    const litImg = (litMesh.material as THREE.MeshStandardMaterial).map?.image as { width: number; height: number };
+    expect(unlitImg.width).toBe(1024);
+    expect(unlitImg.height).toBe(1024);
+    expect(litImg.width).toBe(256);
+    expect(litImg.height).toBe(256);
+    expect((helpMesh.material as THREE.MeshStandardMaterial).map).toBeNull();
+
+    // Opening help allocates the help texture lazily once and keeps it for the night.
+    world.ui.helpOpen = true;
+    world.ui.helpSince = 1;
     // Ranking card texture is handed to the table (does not add a mesh to stage.root).
     const ranking = rankingCardTexture("rough", config);
     expect(ranking.texture.image.width).toBeGreaterThan(0);
@@ -130,18 +151,30 @@ describe("ui.words rough-tier draw and shadow budget (B373, B384)", () => {
     words.draw(world, frame);
     const stats = measureDraws(stage.root);
 
-    expect(stats.mainDraws).toBeLessThanOrEqual(2);
-    expect(stats.mainDraws).toBe(2);
+    expect(stats.mainDraws).toBeLessThanOrEqual(3);
+    expect(stats.mainDraws).toBe(3);
     expect(stats.shadowDraws).toBe(0);
     expect(stats.triangles).toBeGreaterThan(100);
 
     const names = stats.meshes.map((m) => m.name).sort();
-    expect(names).toEqual(["ui.words.rough.lit", "ui.words.rough.unlit"]);
+    expect(names).toEqual(["ui.words.rough.help", "ui.words.rough.lit", "ui.words.rough.unlit"]);
     const lit = stats.meshes.find((m) => m.name === "ui.words.rough.lit")!;
     expect((lit.material as THREE.MeshStandardMaterial).emissiveIntensity).toBe(0);
+    const helpTexFirst = (helpMesh.material as THREE.MeshStandardMaterial).map;
+    expect(helpTexFirst).not.toBeNull();
     for (const m of stats.meshes) expect(m.castShadow).toBe(false);
 
-    // When nothing is shown, 0 draws and 0 shadows.
+    // Closing and reopening help keeps the exact same texture instance (never disposed and remade mid-night).
+    world.ui.helpOpen = false;
+    world.ui.helpSince = 0;
+    words.draw(world, { ...frame, tick: 0 });
+    expect((helpMesh.material as THREE.MeshStandardMaterial).map).toBe(helpTexFirst);
+    world.ui.helpOpen = true;
+    world.ui.helpSince = 1;
+    words.draw(world, frame);
+    expect((helpMesh.material as THREE.MeshStandardMaterial).map).toBe(helpTexFirst);
+
+    // When captions/help/handName are off, only the always-drawn wristwatch remains (B690 2a), 0 shadows.
     world.ui.captionsOn = false;
     world.ui.handName = null;
     world.ui.watchUp = false;
@@ -149,7 +182,7 @@ describe("ui.words rough-tier draw and shadow budget (B373, B384)", () => {
     world.ui.helpSince = 0;
     words.draw(world, { ...frame, tick: 0 });
     const emptyStats = measureDraws(stage.root);
-    expect(emptyStats.mainDraws).toBe(0);
+    expect(emptyStats.meshes.map((m) => m.name)).toEqual(["ui.words.rough.lit"]);
     expect(emptyStats.shadowDraws).toBe(0);
   });
 
