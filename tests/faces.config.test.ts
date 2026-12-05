@@ -138,9 +138,9 @@ const broad = (c: ShowcaseConfig, seeds: number[], ticks: number, modes: boolean
 
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 
-// Re-pinned for B871 (3) after B718 (d) per-man smile/scowl mixes, B856 Sal/Vince laugh eye/brow weights, and B856 (6) wordlessStart.
-// Previous pin (B718 a): { faces: 32400, bytes: 62468769, sha256: "13d1a0f1e9acb09e82c7e97fc167c72ee6b8e5b885e92dc42bf20c1071db2d6b" }.
-const BEFORE = { faces: 32400, bytes: 62933051, sha256: "abd6155b0bff0b60df9cf226b87464ad512721622f4c72d99f62fc10f4161f81" };
+// Re-pinned for B973 (3) after 7e37ecf7 raised SMILE_MIX_BY_MAN.Vince.eyeSquintLeft/Right from 0.18 to 0.20 (+0.006 on Vince Scene A ticks 0..1799 only).
+// Previous pin (B871 3): { faces: 32400, bytes: 62933051, sha256: "abd6155b0bff0b60df9cf226b87464ad512721622f4c72d99f62fc10f4161f81" }.
+const BEFORE = { faces: 32400, bytes: 62933041, sha256: "ec2f29ff2402e6e44e2b3014d9ec8a5120a2c636aac3071fb90f3722e2502af2" };
 
 describe("the live layer's numbers come from config.faces.live", () => {
   it("the same seed and input give the same faces as before the move, tick for tick, byte for byte", () => {

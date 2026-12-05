@@ -175,11 +175,12 @@ describe("B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence 
       expect(pose.smile).toBeGreaterThan(0.5);
     }
 
-    // 2) Sal and Donnie (with 2+ shipped rows) alternate across 6 consecutive reactive laugh cues.
+    // 2) Sal and Donnie (with 2+ shipped rows) alternate across 4 consecutive reactive laugh cues (matching the 4/night cap).
     const checkNoRepeat = (man: ManName, customSeconds?: (id: string) => number | undefined) => {
       const { engine } = makeWorld({ lineSeconds: customSeconds });
+      const shippedSet = new Set(laughRowsFor(engine.world, man).shipped);
       const picked: string[] = [];
-      for (let round = 0; round < 12 && picked.length < 6; round++) {
+      for (let round = 0; round < 12 && picked.length < 4; round++) {
         advanceToCalm(engine);
         const w = engine.world;
         w.talk.speaking = [];
@@ -190,11 +191,11 @@ describe("B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence 
         w.men[man].inbox.push({ action: "laugh" });
         for (let i = 0; i < 20; i++) {
           engine.step(1);
-          for (const l of w.talk.started) if (l.speaker === man) picked.push(l.lineId);
+          for (const l of w.talk.started) if (l.speaker === man && shippedSet.has(l.lineId)) picked.push(l.lineId);
         }
         for (let i = 0; i < 320; i++) engine.step(1);
       }
-      expect(picked.length).toBe(6);
+      expect(picked.length).toBe(4);
       for (let i = 1; i < picked.length; i++) {
         expect(picked[i], `${man} repeated ${picked[i]} at index ${i}`).not.toBe(picked[i - 1]);
       }
