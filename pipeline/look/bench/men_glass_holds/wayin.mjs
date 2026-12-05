@@ -20,9 +20,10 @@
 //   node pipeline/look/bench/men_glass_holds/wayin.mjs --seed 2 --at 29400,55268 --man Sal --hold L
 //        --eye 0,1.2,0.9 --eye2 0.45,0.95,-0.15 --aim x,y,z --tag handglass
 // With --at the pictures are drawn at those ticks (rising) and not along a run; with --eye2 each tick is drawn
-// twice, from --eye and from --eye2 (a second camera, the same aim and size), side by side in one row (the
-// lead's B1135 (2): a hand against a glass from the seat and from the side). With --aim hold the aim of each
-// tick is that tick's own hold (60 mm over it), said under each picture; else the one --aim.
+// again from each camera named there (the same aim and size), side by side in one row (the lead's B1135 (2): a
+// hand against a glass from the seat and from the side). --eye2 names one or more eyes, `;` between them; an eye
+// written +x,y,z is the aim plus that. With --aim hold the aim of each tick is that tick's own hold, --lift
+// metres over it (0.06 unless said), said under each picture; else the one --aim.
 // The words under a picture are the page's own at that tick (seed, tick, the world's action), the lead's B1142 (3).
 // NOTHING IS WRITTEN ON A PICTURE: every word stands in the bands between and under them.
 // Written to out/work/men_glass_holds/: wayin_<man>_<hold>_<tag>_<tier>_s<seed>_t<from>.png (+ .record.json).
@@ -55,7 +56,9 @@ const EYE = three(a.flag("eye", "0,1.2,0.9"), "eye");
 const aimFlag = a.flag("aim", "");
 const AIM = aimFlag === "" ? null : aimFlag === "hold" ? "hold" : three(aimFlag, "aim");
 const eye2Flag = a.flag("eye2", "");
-const EYE2 = eye2Flag === "" ? null : three(eye2Flag, "eye2");
+const EYE2 = eye2Flag === "" ? null : eye2Flag.split(";").map((e) => ({ plus: e.trim().startsWith("+"), at: three(e.trim().replace(/^\+/, ""), "eye2") }));
+const LIFT = Number(a.flag("lift", "0.06"));
+if (!Number.isFinite(LIFT)) throw new Error("--lift is metres, as 0.06");
 const PRESET = "night.first";
 const FOV = 70;
 const TIMES = 3;
@@ -78,7 +81,7 @@ try {
     window.vrPoker.setAutoplay(true);
     return window.vrPoker.info();
   }, { seed: SEED, preset: PRESET });
-  const made = await page.evaluate(async ({ FROM, TICKS, EVERY, EYE, EYE2, AT, AIM, fov, HOLD, man, cell, words }) => {
+  const made = await page.evaluate(async ({ FROM, TICKS, EVERY, EYE, EYE2, LIFT, AT, AIM, fov, HOLD, man, cell, words }) => {
     const api = window.vrPoker;
     const holdAt = () => {
       api.still("room.v1");
@@ -108,14 +111,15 @@ try {
     if (AT) stepsOf.push(...AT);
     else for (let t = FROM; t < FROM + TICKS; t += EVERY) stepsOf.push(t);
     if (!aim) return { needAim: true, first, before };
-    const eyes = EYE2 ? [EYE, EYE2] : [EYE];
+    const eyes = EYE2 ? [{ plus: false, at: EYE }, ...EYE2] : [{ plus: false, at: EYE }];
     for (const t of stepsOf) {
       s = api.state();
       if (s.tick < t) { api.step(t - s.tick); s = api.state(); }
       const at = holdAt();
       const m = s.men[man];
-      const aimNow = aim === "hold" ? [at[0], at[1] + 0.06, at[2]] : aim;
-      for (const eye of eyes) {
+      const aimNow = aim === "hold" ? [at[0], at[1] + LIFT, at[2]] : aim;
+      for (const e of eyes) {
+        const eye = e.plus ? e.at.map((v, i) => Number((v + aimNow[i]).toFixed(4))) : e.at;
         api.setCamera(eye, aimNow, fov);
         const png = api.still("room.v1");
         frames.push({ tick: s.tick, action: m.action, variant: m.variant, since: m.actionSince, hold: at, eye, aim: aimNow, png });
@@ -123,9 +127,9 @@ try {
     }
     api.setCamera(null);
     // The sheet: rows of three (of two with a second camera: a tick a row), a band of words under each picture and one under them all.
-    const cols = EYE2 ? 2 : 3;
+    const cols = EYE2 ? eyes.length : 3;
     const rows = Math.ceil(frames.length / cols);
-    const band = 34;
+    const band = EYE2 || aim === "hold" ? 64 : 34;
     const foot = 30 * (words.length + 3) + 16;
     const sheet = document.createElement("canvas");
     sheet.width = cols * cell.width;
@@ -142,15 +146,19 @@ try {
       const x = (i % cols) * cell.width;
       const y = Math.floor(i / cols) * (cell.height + band);
       g.drawImage(await load(f.png), x, y, cell.width, cell.height);
-      g.fillText(`tick ${f.tick}: "${f.action}" since ${f.since}; his hold at [${f.hold.map((v) => v.toFixed(3)).join(", ")}]${EYE2 || aim === "hold" ? `; eye [${f.eye.join(", ")}], aim [${f.aim.map((v) => v.toFixed(3)).join(", ")}]` : ""}`, x + 8, y + cell.height + band / 2);
+      const said = `tick ${f.tick}: "${f.action}" since ${f.since}; his hold at [${f.hold.map((v) => v.toFixed(3)).join(", ")}]`;
+      if (EYE2 || aim === "hold") {
+        g.fillText(said, x + 8, y + cell.height + 17);
+        g.fillText(`eye [${f.eye.map((v) => v.toFixed(3)).join(", ")}], aim [${f.aim.map((v) => v.toFixed(3)).join(", ")}]`, x + 8, y + cell.height + 46);
+      } else g.fillText(said, x + 8, y + cell.height + band / 2);
     }
-    const lines = [...words, `The action before ${AT ? "the first tick's" : "the run's"}: ${before}.`, `Camera line: eye [${EYE.join(", ")}]${EYE2 ? ` (left) and eye [${EYE2.join(", ")}] (right)` : ""}, aim ${aim === "hold" ? "60 mm over his hold at each tick (under each picture)" : `[${aim.map((v) => v.toFixed(3)).join(", ")}]`}, ${fov.toFixed(2)} degrees up and down (3 times the seat view's size).`, "Nothing is written on a picture."];
+    const lines = [...words, `The action before ${AT ? "the first tick's" : "the run's"}: ${before}.`, `Camera line: eye [${EYE.join(", ")}]${EYE2 ? ` (the left picture of a row), then ${EYE2.map((e) => `${e.plus ? "the aim plus" : "eye"} [${e.at.join(", ")}]`).join(", then ")}` : ""}, aim ${aim === "hold" ? `${Math.round(LIFT * 1000)} mm over his hold at each tick (under each picture)` : `[${aim.map((v) => v.toFixed(3)).join(", ")}]`}, ${fov.toFixed(2)} degrees up and down (3 times the seat view's size).`, "Nothing is written on a picture."];
     let y = rows * (cell.height + band) + 8 + 15;
     for (const line of lines) { g.fillText(line, 8, y); y += 30; }
     const png = sheet.toDataURL("image/png");
     return { png, before, aim, frames: frames.map(({ png: _p, ...rest }) => rest), width: sheet.width, height: sheet.height };
   }, {
-    FROM, TICKS, EVERY, EYE, EYE2, AT, AIM, fov: fov3, HOLD, man, cell,
+    FROM, TICKS, EVERY, EYE, EYE2, LIFT, AT, AIM, fov: fov3, HOLD, man, cell,
     words: [`${man}'s ${SIDE === "R" ? "right" : "left"} hand, ${tag}: tree ${commit}; night.first seed ${SEED}, the page's night (the list read), ${tier}; ${AT ? `ticks ${AT.join(", ")}` : `ticks ${FROM} to ${FROM + TICKS - 1}, every ${EVERY === 2 ? "second" : `${EVERY}th`} one`}.`],
   });
   if (made.fault) throw new Error(made.fault);
