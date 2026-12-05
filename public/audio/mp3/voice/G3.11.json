@@ -1,0 +1,293 @@
+{
+ "id": "G3.11",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G3.11",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G3.11.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, honest] Quarters, for the jukebox I don't have.",
+ "scene": {
+  "file": "audio/voice/source/G3.11.take1.wav",
+  "start": 0.06,
+  "end": 2.81
+ },
+ "seconds": 2.75,
+ "words": {
+  "start": 0.16,
+  "end": 2.9
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "Q",
+   "start": 0.06,
+   "end": 0.1
+  },
+  {
+   "c": "u",
+   "start": 0.1,
+   "end": 0.221
+  },
+  {
+   "c": "a",
+   "start": 0.221,
+   "end": 0.261
+  },
+  {
+   "c": "r",
+   "start": 0.261,
+   "end": 0.341
+  },
+  {
+   "c": "t",
+   "start": 0.341,
+   "end": 0.422
+  },
+  {
+   "c": "e",
+   "start": 0.422,
+   "end": 0.442
+  },
+  {
+   "c": "r",
+   "start": 0.442,
+   "end": 0.502
+  },
+  {
+   "c": "s",
+   "start": 0.502,
+   "end": 0.522
+  },
+  {
+   "c": ",",
+   "start": 0.522,
+   "end": 0.522
+  },
+  {
+   "c": " ",
+   "start": 0.522,
+   "end": 1.044
+  },
+  {
+   "c": "f",
+   "start": 1.044,
+   "end": 1.104
+  },
+  {
+   "c": "o",
+   "start": 1.104,
+   "end": 1.124
+  },
+  {
+   "c": "r",
+   "start": 1.124,
+   "end": 1.144
+  },
+  {
+   "c": " ",
+   "start": 1.144,
+   "end": 1.204
+  },
+  {
+   "c": "t",
+   "start": 1.204,
+   "end": 1.224
+  },
+  {
+   "c": "h",
+   "start": 1.224,
+   "end": 1.245
+  },
+  {
+   "c": "e",
+   "start": 1.245,
+   "end": 1.265
+  },
+  {
+   "c": " ",
+   "start": 1.265,
+   "end": 1.325
+  },
+  {
+   "c": "j",
+   "start": 1.325,
+   "end": 1.445
+  },
+  {
+   "c": "u",
+   "start": 1.445,
+   "end": 1.505
+  },
+  {
+   "c": "k",
+   "start": 1.505,
+   "end": 1.546
+  },
+  {
+   "c": "e",
+   "start": 1.546,
+   "end": 1.626
+  },
+  {
+   "c": "b",
+   "start": 1.626,
+   "end": 1.726
+  },
+  {
+   "c": "o",
+   "start": 1.726,
+   "end": 1.786
+  },
+  {
+   "c": "x",
+   "start": 1.786,
+   "end": 1.807
+  },
+  {
+   "c": " ",
+   "start": 1.807,
+   "end": 1.967
+  },
+  {
+   "c": "I",
+   "start": 1.967,
+   "end": 1.987
+  },
+  {
+   "c": " ",
+   "start": 1.987,
+   "end": 2.047
+  },
+  {
+   "c": "d",
+   "start": 2.047,
+   "end": 2.088
+  },
+  {
+   "c": "o",
+   "start": 2.088,
+   "end": 2.128
+  },
+  {
+   "c": "n",
+   "start": 2.128,
+   "end": 2.168
+  },
+  {
+   "c": "'",
+   "start": 2.168,
+   "end": 2.188
+  },
+  {
+   "c": "t",
+   "start": 2.188,
+   "end": 2.208
+  },
+  {
+   "c": " ",
+   "start": 2.208,
+   "end": 2.248
+  },
+  {
+   "c": "h",
+   "start": 2.248,
+   "end": 2.389
+  },
+  {
+   "c": "a",
+   "start": 2.389,
+   "end": 2.429
+  },
+  {
+   "c": "v",
+   "start": 2.429,
+   "end": 2.469
+  },
+  {
+   "c": "e",
+   "start": 2.469,
+   "end": 2.569
+  },
+  {
+   "c": ".",
+   "start": 2.569,
+   "end": 2.569
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Quarters,",
+   "start": 0.06,
+   "end": 0.522
+  },
+  {
+   "w": "for",
+   "start": 1.044,
+   "end": 1.144
+  },
+  {
+   "w": "the",
+   "start": 1.204,
+   "end": 1.265
+  },
+  {
+   "w": "jukebox",
+   "start": 1.325,
+   "end": 1.807
+  },
+  {
+   "w": "I",
+   "start": 1.967,
+   "end": 1.987
+  },
+  {
+   "w": "don't",
+   "start": 2.047,
+   "end": 2.208
+  },
+  {
+   "w": "have.",
+   "start": 2.248,
+   "end": 2.569
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6d0157fb1381d8b8",
+  "sound": {
+   "from": 0.03,
+   "to": 2.63
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "Quarters,",
+    "by": 0.1,
+    "timing": 0.16,
+    "tool": 0.06
+   },
+   "end": {
+    "w": "Quarters,",
+    "by": 0.138,
+    "timing": 0.66,
+    "tool": 0.522
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

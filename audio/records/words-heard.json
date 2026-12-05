@@ -62379,6 +62379,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:58 PM MT",
    "file": "out/work/sound/rest-cuts/G4.22.take1/G4.22.wav"
+  },
+  "5a0282b67023d6cdd804b025bbf5030b6b5640a356f3d69c14cbd7525d553e82:small.en": {
+   "text": "Quarters for the jukebox. I don't have",
+   "words": [
+    {
+     "w": "Quarters",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.835
+    },
+    {
+     "w": "for",
+     "start": 0.62,
+     "end": 1.2,
+     "p": 0.247
+    },
+    {
+     "w": "the",
+     "start": 1.2,
+     "end": 1.34,
+     "p": 0.997
+    },
+    {
+     "w": "jukebox.",
+     "start": 1.34,
+     "end": 1.9,
+     "p": 0.95
+    },
+    {
+     "w": "I",
+     "start": 1.92,
+     "end": 2.08,
+     "p": 0.998
+    },
+    {
+     "w": "don't",
+     "start": 2.08,
+     "end": 2.3,
+     "p": 0.999
+    },
+    {
+     "w": "have",
+     "start": 2.3,
+     "end": 2.56,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:59 PM MT",
+   "file": "audio/voice/source/G3.11.take1.wav"
+  },
+  "6d0157fb1381d8b839be6fdd5c520f0706fc7a7e5881eb116631fd451b23a61a:small.en": {
+   "text": "Quarters for the jukebox. I don't have",
+   "words": [
+    {
+     "w": "Quarters",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.704
+    },
+    {
+     "w": "for",
+     "start": 0.58,
+     "end": 1.14,
+     "p": 0.673
+    },
+    {
+     "w": "the",
+     "start": 1.14,
+     "end": 1.28,
+     "p": 0.998
+    },
+    {
+     "w": "jukebox.",
+     "start": 1.28,
+     "end": 1.84,
+     "p": 0.961
+    },
+    {
+     "w": "I",
+     "start": 1.86,
+     "end": 2.02,
+     "p": 0.999
+    },
+    {
+     "w": "don't",
+     "start": 2.02,
+     "end": 2.24,
+     "p": 1
+    },
+    {
+     "w": "have",
+     "start": 2.24,
+     "end": 2.48,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:59 PM MT",
+   "file": "out/work/sound/rest-cuts/G3.11.take1/G3.11.wav"
   }
  },
  "rows": {
@@ -87956,6 +88056,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:58 PM MT"
+  },
+  "G3.11": {
+   "id": "G3.11",
+   "piece": "rest9",
+   "take": "G3.11.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Quarters, for the jukebox I don't have.",
+   "cut": {
+    "file": "audio/voice/source/G3.11.take1.wav",
+    "start": 0.06,
+    "end": 2.81
+   },
+   "sha256": "6d0157fb1381d8b8",
+   "first": {
+    "model": "small.en",
+    "heard": "Quarters for the jukebox. I don't have",
+    "pass": true,
+    "want": [
+     "quarters",
+     "for",
+     "the",
+     "jukebox",
+     "i",
+     "dont",
+     "have"
+    ],
+    "got": [
+     "quarters",
+     "for",
+     "the",
+     "jukebox",
+     "i",
+     "dont",
+     "have"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:59 PM MT"
   }
  }
 }

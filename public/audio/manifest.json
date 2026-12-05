@@ -29550,6 +29550,69 @@
     ]
    }
   },
+  "G3.11": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G3.11",
+     "seconds": 2.75,
+     "loop": null,
+     "lufs": -20.3,
+     "peakDb": -1.8,
+     "index": 0,
+     "id": "G3.11",
+     "take": 1,
+     "source": "audio/voice/cuts/G3.11.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.63
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "Quarters,",
+      "start": 0.06,
+      "end": 0.522
+     },
+     {
+      "w": "for",
+      "start": 1.044,
+      "end": 1.144
+     },
+     {
+      "w": "the",
+      "start": 1.204,
+      "end": 1.265
+     },
+     {
+      "w": "jukebox",
+      "start": 1.325,
+      "end": 1.807
+     },
+     {
+      "w": "I",
+      "start": 1.967,
+      "end": 1.987
+     },
+     {
+      "w": "don't",
+      "start": 2.047,
+      "end": 2.208
+     },
+     {
+      "w": "have.",
+      "start": 2.248,
+      "end": 2.569
+     }
+    ]
+   }
+  },
   "G3.15": {
    "kind": "line",
    "pieces": [
@@ -103649,6 +103712,118 @@
       },
       "lufs": -19.7,
       "timing": "public/audio/mp3/voice/G3.10.json"
+     }
+    }
+   },
+   {
+    "id": "G3.11",
+    "piece": "G3.11",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G3.11.wav",
+    "gainDb": 0,
+    "seconds": 2.75,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.63
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "Quarters,",
+       "by": 0.1,
+       "timing": 0.16,
+       "tool": 0.06
+      },
+      "end": {
+       "w": "Quarters,",
+       "by": 0.138,
+       "timing": 0.66,
+       "tool": 0.522
+      }
+     },
+     "words": [
+      {
+       "w": "Quarters,",
+       "start": 0.06,
+       "end": 0.522
+      },
+      {
+       "w": "for",
+       "start": 1.044,
+       "end": 1.144
+      },
+      {
+       "w": "the",
+       "start": 1.204,
+       "end": 1.265
+      },
+      {
+       "w": "jukebox",
+       "start": 1.325,
+       "end": 1.807
+      },
+      {
+       "w": "I",
+       "start": 1.967,
+       "end": 1.987
+      },
+      {
+       "w": "don't",
+       "start": 2.047,
+       "end": 2.208
+      },
+      {
+       "w": "have.",
+       "start": 2.248,
+       "end": 2.569
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G3.11.ogg",
+      "bytes": 25239,
+      "sha256": "5f229ad5ee000490",
+      "seconds": 2.75,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 132000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.750 s on disk against 2.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.3,
+      "timing": "public/audio/opus/voice/G3.11.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G3.11.mp3",
+      "bytes": 22484,
+      "sha256": "55445445b7dee3bd",
+      "seconds": 2.75,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 132000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.750 s on disk against 2.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -20.6,
+      "timing": "public/audio/mp3/voice/G3.11.json"
      }
     }
    },
