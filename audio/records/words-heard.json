@@ -49358,6 +49358,86 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 8:29 AM MT",
    "file": "out/work/sound/rest-cuts/rest.C10.m04.take1.remake/C10.11.wav"
+  },
+  "4c27efc61b6c9baa03732c426a61760dc3e826412f470a303f792a617d1490af:small.en": {
+   "text": "Pear, Pear.",
+   "words": [
+    {
+     "w": "Pear,",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.443
+    },
+    {
+     "w": "Pear.",
+     "start": 1.16,
+     "end": 1.54,
+     "p": 0.762
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:30 AM MT",
+   "file": "audio/voice/source/A9.07.take1.remake.wav"
+  },
+  "4c27efc61b6c9baa03732c426a61760dc3e826412f470a303f792a617d1490af:medium.en": {
+   "text": "Pear. Pear.",
+   "words": [
+    {
+     "w": "Pear.",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.754
+    },
+    {
+     "w": "Pear.",
+     "start": 1.3,
+     "end": 1.58,
+     "p": 0.969
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:30 AM MT",
+   "file": "audio/voice/source/A9.07.take1.remake.wav"
+  },
+  "f2dea90d8daa69b2298b0ad0b4e9dc4c27eb996f1fb524ce94806523fa6e01b8:small.en": {
+   "text": "Pair. Pair.",
+   "words": [
+    {
+     "w": "Pair.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.294
+    },
+    {
+     "w": "Pair.",
+     "start": 1.08,
+     "end": 1.4,
+     "p": 0.94
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:30 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.07.take1.remake/A9.07.wav"
+  },
+  "f2dea90d8daa69b2298b0ad0b4e9dc4c27eb996f1fb524ce94806523fa6e01b8:medium.en": {
+   "text": "Pear. Pear.",
+   "words": [
+    {
+     "w": "Pear.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.744
+    },
+    {
+     "w": "Pear.",
+     "start": 1.16,
+     "end": 1.42,
+     "p": 0.978
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:30 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.07.take1.remake/A9.07.wav"
   }
  },
  "rows": {
@@ -68673,6 +68753,67 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 8:29 AM MT"
+  },
+  "A9.07": {
+   "id": "A9.07",
+   "piece": "rest9",
+   "take": "A9.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Pair.",
+   "cut": {
+    "file": "audio/voice/source/A9.07.take1.wav",
+    "start": 0.15,
+    "end": 0.63
+   },
+   "sha256": "fce8eb0937a769bc",
+   "first": {
+    "model": "small.en",
+    "heard": "Huh.",
+    "pass": false,
+    "want": [
+     "pair"
+    ],
+    "got": [
+     "huh"
+    ],
+    "missing": [
+     "pair"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "huh"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Huh.",
+    "pass": false,
+    "want": [
+     "pair"
+    ],
+    "got": [
+     "huh"
+    ],
+    "missing": [
+     "pair"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "huh"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+   "pass": false,
+   "fault": false,
+   "remake": true,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 8:30 AM MT"
   }
  }
 }
