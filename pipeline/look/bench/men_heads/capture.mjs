@@ -6,8 +6,8 @@
 // hand.whole with the config's seed is loaded and one frame of it is drawn (1300: both men idle). Pictures:
 //   seat_frame                 the seat's own view, room.v1
 //   <man>_front_x3(+_man)      the seat's eye turned to the man's neck ring, field of view narrowed three times
-//   <man>_left_x3, _right_x3   the eye carried a quarter turn round his neck ring to his left and to his right, at
-//     (+_man)                  the neck's height, at SIDE_M from it, with the field of view that gives the neck
+//   <man>_left_x3, _right_x3   the eye put at the man's own left and at his own right (he faces the table's middle), at
+//     (+_man)                  AIM_UP_M above the neck's height, at SIDE_M from it, with the field of view that gives the neck
 //                              the same millimetres per pixel as the front picture
 // `_man` is the man alone, lit white by his own materials (every other shape left out by its layer), from which
 // gaps.py reads whether the background shows between the neck and the collar. Beside each picture the camera is
@@ -34,7 +34,7 @@ const [width, height] = a.flag("size", "1280x720").split("x").map(Number);
 const TAKE = "hand.whole";
 /** The middle of each head's neck ring, in its mount's own space (metres), as its builder gave it (STATED). */
 const NECK = { vince: [0, -0.2379, -0.0136], donnie: [0, -0.2173, -0.0336] };
-const SIDE_M = 0.7;
+const SIDE_M = 0.45;
 /** The x3 pictures aim this far above the neck ring, so that the collar and the whole head are both in. */
 const AIM_UP_M = 0.1;
 const outDir = join(root, "out", "work", "men_heads", label);
@@ -104,19 +104,21 @@ try {
       }
       const slice = world.men[Man];
       facts.men[Man] = { does: slice.action, lookAt: slice.lookAt ?? null, lookPoint: slice.lookPoint ?? null, neck, eyes, underMount, standInLeft: !!built.getObjectByName(`${man}_standin_head`) || !!built.getObjectByName("standin_head") };
-      // The man's own left, from where he sits: a quarter turn of the line from his neck to the seat's eye.
+      // The man's own left and right: he faces the middle of the table (x 0, z 0), so his left is up x forward.
       const dx = eye[0] - neck[0];
       const dz = eye[2] - neck[2];
-      const far = Math.hypot(dx, dz);
-      const ux = dx / far;
-      const uz = dz / far;
+      const far = Math.hypot(neck[0], neck[2]);
+      const fx = -neck[0] / far;
+      const fz = -neck[2] / far;
+      const lx = fz;
+      const lz = -fx;
       const range = Math.hypot(dx, eye[1] - neck[1], dz);
       // The same millimetres per pixel at the neck as the front picture: tan(fov/2) scales with the range.
       const sideFov = (2 * Math.atan((Math.tan((fov3 * Math.PI) / 360) * range) / SIDE_M) * 180) / Math.PI;
       const cams = {
         front: { eye, fov: fov3 },
-        left: { eye: [neck[0] + uz * SIDE_M, neck[1], neck[2] - ux * SIDE_M], fov: sideFov },
-        right: { eye: [neck[0] - uz * SIDE_M, neck[1], neck[2] + ux * SIDE_M], fov: sideFov },
+        left: { eye: [neck[0] + lx * SIDE_M, neck[1] + AIM_UP_M, neck[2] + lz * SIDE_M], fov: sideFov },
+        right: { eye: [neck[0] - lx * SIDE_M, neck[1] + AIM_UP_M, neck[2] - lz * SIDE_M], fov: sideFov },
       };
       const white = new Map();
       const lit = (o) => {

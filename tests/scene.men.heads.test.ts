@@ -231,6 +231,40 @@ describe("a missing head file is said aloud: no built body with a plain ball", (
     ).rejects.toThrow(/his head file http:\/\/site\.test\/assets\/men\/donnie-head\.rough\.glb was not found or did not load/);
   });
 
+  // B513 (1): a head's file says which of its meshes cast no shadow (`extras.castShadow: false` on the glTF mesh,
+  // which three's loader puts in `userData`); the loaders read it (built/load.ts). Counted here against the file
+  // itself, with the real loaders, for each head and tier: how many meshes the head draws and how many cast.
+  it("a head's meshes cast unless the head's file says they cast none (real loaders, each head and tier)", async () => {
+    browserThings();
+    vi.stubGlobal("fetch", fetchFromDisk(/^$/));
+    const said: Record<string, { draws: number; cast: number; carriesTheWord: boolean }> = {};
+    for (const man of MEN) {
+      for (const tier of ["film", "rough"] as const) {
+        const low = man.toLowerCase();
+        const file = readFileSync(`public/assets/men/${low}-head.${tier}.glb`);
+        const json = JSON.parse(file.subarray(20, 20 + file.readUInt32LE(12)).toString("utf8")) as {
+          meshes: { name: string; primitives: unknown[]; extras?: { castShadow?: boolean } }[];
+        };
+        const draws = json.meshes.reduce((n, m) => n + m.primitives.length, 0);
+        const cast = json.meshes.reduce((n, m) => n + (m.extras?.castShadow === false ? 0 : m.primitives.length), 0);
+        const files = { body: `http://site.test/assets/men/${low}-body`, head: `http://site.test/assets/men/${low}-head` };
+        const built = man === "Vince" ? await loadBuiltVince({ files, tier, config }) : await loadBuiltDonnie({ files, tier, config });
+        const meshes: THREE.Mesh[] = [];
+        built.body.mount.traverse((o) => {
+          if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh);
+        });
+        expect(meshes.length, `${man} ${tier}: draws`).toBe(draws);
+        expect(meshes.filter((m) => m.castShadow).length, `${man} ${tier}: cast`).toBe(cast);
+        for (const m of meshes) expect(m.castShadow, `${man} ${tier} ${m.name}`).toBe(m.userData.castShadow !== false);
+        said[`${man} ${tier}`] = { draws, cast, carriesTheWord: cast < draws };
+        built.dispose();
+      }
+    }
+    // Vince's files carry the word from 233d9335 (his builder's count: film 7 draws, 2 cast; rough 4 draws, 1 casts).
+    expect(said["Vince film"]).toEqual({ draws: 7, cast: 2, carriesTheWord: true });
+    expect(said["Vince rough"]).toEqual({ draws: 4, cast: 1, carriesTheWord: true });
+  });
+
   it("the drawers print the error and draw the stand-in whole, with the real loaders", async () => {
     browserThings();
     vi.stubGlobal("fetch", fetchFromDisk(/-head\./));
