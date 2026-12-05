@@ -69,7 +69,7 @@ const keyOf = (what: string, actor: string, afterDeal: boolean): string => {
 };
 
 interface Wait { seed: number; key: string; what: string; actor: string; from: number; to: number; raised: string[] }
-interface Act { seed: number; man: Man; action: string; variant: number; kind: string; args: string; since: number; until: number; cutAt: number | null; performance: string | null; clipSteps: number | null; storedSeconds: number | null; stepsReached: number | null }
+interface Act { seed: number; man: Man; action: string; variant: number; kind: string; args: string; since: number; until: number; cutAt: number | null; performance: string | null; why: string; clipSteps: number | null; storedSeconds: number | null; stepsReached: number | null }
 
 it("the pace against what is drawn", () => {
   const seeds = (process.env.SEEDS ?? "2").split(",").map(Number);
@@ -123,7 +123,7 @@ it("the pace against what is drawn", () => {
         if (!open[man] && s.action !== "idle" && Number.isFinite(s.actionSince)) {
           const now = UNIT[man].performanceAt(s, s.actionSince, k, names[man]);
           const clip = now.as === "PLAYS" ? (clips[man].get(now.name) ?? null) : null;
-          const a: Act = { seed, man, action: s.action, variant: s.variant, kind: ACTIONS[s.action]?.kind ?? "?", args: s.args.join(","), since: s.actionSince, until: s.actionUntil, cutAt: null, performance: now.as === "PLAYS" ? now.name : null, clipSteps: clip?.steps ?? null, storedSeconds: clip?.storedSeconds ?? null, stepsReached: null };
+          const a: Act = { seed, man, action: s.action, variant: s.variant, kind: ACTIONS[s.action]?.kind ?? "?", args: s.args.join(","), since: s.actionSince, until: s.actionUntil, cutAt: null, performance: now.as === "PLAYS" ? now.name : null, why: now.as === "PLAYS" ? "" : UNIT[man].playedFor(s.action, s.variant, names[man]).why, clipSteps: clip?.steps ?? null, storedSeconds: clip?.storedSeconds ?? null, stepsReached: null };
           open[man] = a;
           acts.push(a);
         }
