@@ -1237,7 +1237,8 @@
     "serve": {
       "comeDownShortM": 0.07,
       "pushSeconds": 0.28,
-      "note": "A bought thing Sal sends over the felt (rulings B357 and B361): it is carried in a low arc from his edge, comes down comeDownShortM before its landing place and is pushed that last stretch in pushSeconds. The whole way takes shop.slideAcrossSeconds. The lead rules the come-down again if it lies beyond the reach of Sal's hand, so it is a number here and not in the code."
+      "searchTickMsMost": 4,
+      "note": "A bought thing Sal sends over the felt (rulings B357 and B361): it is carried in a low arc from his edge, comes down comeDownShortM before its landing place and is pushed that last stretch in pushSeconds. The whole way takes shop.slideAcrossSeconds. The lead rules the come-down again if it lies beyond the reach of Sal's hand, so it is a number here and not in the code. searchTickMsMost (ruling B365): the search for the landing place is done in slices while Sal takes the price and reaches under, and no tick may spend more than this many milliseconds on it on the build machine; tests/table.bought.spread.test.ts measures it."
     }
   },
   "tiers": {

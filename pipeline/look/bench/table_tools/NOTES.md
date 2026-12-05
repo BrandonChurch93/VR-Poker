@@ -231,3 +231,46 @@ bottle rocket (0.30 m; a 0.28 m stick fits) go by the floor. Least rooms: camera
 grid), clippers 4.2 mm, extinguisher 11.6 mm, flare 12 mm, peanuts 12.6 mm. One search takes 2.0 to 11.5 ms on
 this machine with two renders running (5 to 53 ms on a 1 cm grid, which is why the grid is 2 cm); on the
 headset UNKNOWN.
+
+## Dec 4, 2026, 6:30 PM MT: the landing search spread over the ticks before the slide (ruling B365)
+
+Outside the table's folders in this commit: `config/showcase.json` gets `table.serve.searchTickMsMost` (4) beside
+`comeDownShortM` and `pushSeconds` (the `table.serve` block came with the reader, accepted in B365).
+
+- `landing.ts`: the search is written as steps (`landingSteps`, `foundSteps`): it counts its own work in rough
+  microseconds of the build machine (`COST`, fitted to MEASURED times of each part) and stops each time
+  `LANDING.sliceWork` (700) is done. `landingFor` runs the same steps to their end at once.
+- `bought.ts`, `stepBought`: from the first tick a serve is seen (`taking_payment` or `reaching_under`) one slice
+  a tick; on the first `sliding` tick the things are made at the places found. The search is kept beside the
+  world in `servePlans` (a WeakMap by the things' slice): it is work done early and nothing else. A serve cut
+  short drops it and nothing lands. A world that meets the slide with no search done (a take taken up at that
+  tick) does the whole search on that tick and makes the same things at the same places (tested).
+- When the table moves under a search. `tableState(list)` gives a number for the room on the felt (every
+  thing on or over the table that is in no hand and not wholly inside the pot's disc or a card place) and
+  the things that lie wholly inside those fixed places. The number changed, or a thing gone from a fixed
+  place or moved in it: the search begins again. A thing come to lie inside a fixed place (a bet into the
+  pot, a card dealt to its place) takes no room the place had not taken and can only raise an arc, so the
+  search goes on and on the slide's tick the arcs of the places found are measured again (`landingAgain`,
+  two measurements a thing) and the choice between the two grids made again: the landing is the one the
+  whole search gives on that tick's table (tested against it, in a played night and with a bet put in by hand).
+- A square thing (the die) is tried in the turns under a quarter turn only: a quarter turn on is the same
+  outline. Same places; the two dice take 30 ms of search in place of 52.
+- NOT covered, said plainly: a thing that leaves or comes to the felt outside the fixed places in the last
+  ticks before the slide (a stack leaving a man's pile for the pot is one: the pile is not a fixed place)
+  begins the search again, and if fewer ticks are left than the search has slices, the rest is done on the
+  slide's tick. Slices needed on T's table: 6 (boombox) to 76 (three darts), of the 149 ticks of the reach.
+- `tests/table.audio-and-events.test.ts` allows a WeakMap in the table's folder only by name; `servePlans`
+  was added to its names with this commit and is put to the lead (the two before it: `seen`, and
+  `grabHoldCache` by the lead's ruling).
+
+MEASURED on this machine, nothing else running, the table's whole step tick by tick, least of 5 plays of each
+tick (`out/work/worst.ts`, not in the repo; the test measures the same):
+- before (`c9a362d4`): worst tick 61.11 ms (dice), darts 47.76, clippers 40.00, flare 26.14, bottle rocket
+  24.84, camera 18.44, lighter 16.79, tonic 16.05, firecrackers 13.93, the others 3.95 to 8; all on the tick
+  the slide starts. Median tick 0.020 ms.
+- after: worst tick 2.12 ms (bottle rocket), flare 1.90, darts 1.67, clippers 1.58, dice 1.41, lighter 1.41,
+  the others 0.91 to 1.12. Median tick while a serve is on 0.113 ms (the table's number is taken every tick).
+- places on T's table: the same as at `c9a362d4` for all 18 things (place, turn, room, arc).
+- a played night (`night.later`, flare, darts, dice bought at ticks 30 to 32): each serve had its place before
+  the slide; the dice's search began twice (Vince's stack left his pile for the pot while Sal reached under).
+On the headset: UNKNOWN.

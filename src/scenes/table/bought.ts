@@ -30,7 +30,7 @@ import { SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
 import { halfOf, makeThing, wake } from "./things";
 import { START_FILL } from "./setup";
-import { footprintOf, landingFor, landingQ, type Landing } from "./landing";
+import { footprintOf, foundSteps, insideGrew, insideHolds, landingAgain, landingQ, tableState, type Found, type Landing, type TableState } from "./landing";
 
 export const SERVE = {
   /**
@@ -88,8 +88,104 @@ interface ShopFeed {
 
 const slideTicksOf = (clock: ClockNumbers): number => Math.max(1, Math.round(config.shop.slideAcrossSeconds * clock.tickHz));
 
-/** Makes the things of one order and starts each on its way. Returns them. */
-export const serveOrder = (things: ThingsSlice, uid: string, item: string, since: number, tick: number, clock: ClockNumbers): Thing[] => {
+/** A thing of an order standing where it will land, before it is made: later things of the order stay clear of it and are lifted over it. */
+const toCome = (kindName: string, kind: Kind, n: number, landing: Landing): Thing => {
+  const onFelt = landing.on === "felt";
+  return {
+    id: `${kindName}.to-come.${n + 1}`, kind: kindName, p: [landing.at[0], (onFelt ? TABLE.feltY : 0) + kind.size[1] / 2, landing.at[1]], q: landingQ(landing.yaw),
+    v: [0, 0, 0], w: [0, 0, 0], asleep: true, heldBy: null, owner: "You", where: onFelt ? "table" : "floor", data: {},
+  };
+};
+
+/**
+ * What the search finds for each thing of one order, first to last, as the table lies: each after the first
+ * stays clear of the places given to those before it, which count as if they already stood there. In steps
+ * (landing.ts, the search in slices): one slice between stops.
+ */
+export function* orderFoundSteps(list: readonly Thing[], kindName: string, count: number): Generator<void, Found[], void> {
+  const kind = kindOf(kindName);
+  const from = serveStart(kind);
+  const meter = { spent: 0 };
+  const out: Found[] = [];
+  const given: Flat[][] = [];
+  const standing: Thing[] = [];
+  for (let n = 0; n < Math.max(1, Math.floor(count)); n++) {
+    const found: Found = yield* foundSteps(standing.length > 0 ? [...list, ...standing] : list, kind, from, given, undefined, meter);
+    out.push(found);
+    const there = toCome(kindName, kind, n, found.landing);
+    given.push(footprintOf({ ...there, where: "table" }));
+    if (found.landing.on === "felt") standing.push(there);
+  }
+  return out;
+}
+
+/** The landings alone (`orderFoundSteps`). */
+export function* orderLandingSteps(list: readonly Thing[], kindName: string, count: number): Generator<void, Landing[], void> {
+  return (yield* orderFoundSteps(list, kindName, count)).map((f) => f.landing);
+}
+
+/**
+ * The landings of a search done earlier, for the table as it lies now (landing.ts, `landingAgain`): good
+ * when things have only come to lie inside the fixed places since. Null when the whole search is owed: a
+ * place found is no longer allowed, or a thing with others after it in the order would land elsewhere now.
+ */
+const landingsAgain = (list: readonly Thing[], kindName: string, founds: readonly Found[]): Landing[] | null => {
+  const kind = kindOf(kindName);
+  const from = serveStart(kind);
+  const out: Landing[] = [];
+  const standing: Thing[] = [];
+  for (let n = 0; n < founds.length; n++) {
+    const was = founds[n].landing;
+    const now = landingAgain(standing.length > 0 ? [...list, ...standing] : list, kind, from, founds[n]);
+    if (!now) return null;
+    // The things after it were searched for around the place it had then.
+    if (n < founds.length - 1 && (now.on !== was.on || now.at[0] !== was.at[0] || now.at[1] !== was.at[1] || now.yaw !== was.yaw)) return null;
+    out.push(now);
+    if (now.on === "felt") standing.push(toCome(kindName, kind, n, now));
+  }
+  return out;
+};
+
+/** The landings of one order of the menu, as the table lies: the whole search at once. For tests, benches and the shop's own tests. */
+export const orderLandings = (list: readonly Thing[], item: string): Landing[] => {
+  const row = BOUGHT[item];
+  if (!row) return [];
+  const steps = orderLandingSteps(list, row.kind, row.count);
+  for (;;) {
+    const r = steps.next();
+    if (r.done) return r.value;
+  }
+};
+
+/**
+ * The search of the serve under way, kept beside the world and not in it: it is only work done early. The
+ * world of any tick gives the same landings with or without it (`tableState` says whether the table is
+ * still the table the search was begun on), so a take cut anywhere in a serve plays on the same.
+ */
+interface Plan {
+  uid: string;
+  item: string;
+  /** landing.ts, `tableState`, of the table the search was begun on. */
+  table: number;
+  inside: TableState["inside"];
+  /** True once a thing has come to lie inside a fixed place since (a bet, a card dealt): the arcs are owed again. */
+  grew: boolean;
+  steps: Generator<void, Found[], void>;
+  founds: Found[] | null;
+  /** How many slices have been run, and how many searches this serve has begun. */
+  slices: number;
+  begun: number;
+}
+const servePlans = new WeakMap<ThingsSlice, Plan>();
+
+/** For the tests and the bench: the search of the serve under way, or null. */
+export const servePlanOf = (things: ThingsSlice): { uid: string; ready: boolean; slices: number; begun: number } | null => {
+  const plan = servePlans.get(things);
+  return plan ? { uid: plan.uid, ready: plan.founds !== null, slices: plan.slices, begun: plan.begun } : null;
+};
+
+/** Makes the things of one order and starts each on its way. Returns them. `landings` are the places already found for them, if any. */
+export const serveOrder = (things: ThingsSlice, uid: string, item: string, since: number, tick: number, clock: ClockNumbers, landings?: readonly Landing[]): Thing[] => {
   const row = BOUGHT[item];
   if (!row) return [];
   const kind = kindOf(row.kind);
@@ -97,9 +193,12 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
   const total = end - tick;
   const from = serveStart(kind);
   const made: Thing[] = [];
-  const given: Flat[][] = [];
-  for (const id of boughtIds(uid, row.count)) {
-    const landing: Landing = landingFor(things.list, kind, from, given);
+  const ids = boughtIds(uid, row.count);
+  let found = landings;
+  if (!found || found.length !== ids.length) found = orderLandings(things.list, item);
+  for (let n = 0; n < ids.length; n++) {
+    const id = ids[n];
+    const landing: Landing = found[n];
     const q = landingQ(landing.yaw);
     const data: Thing["data"] = { bought: uid, item };
     if (row.kind in SERVE.fill) data.fill = SERVE.fill[row.kind];
@@ -113,7 +212,6 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
       t.data.landX = landing.down[0];
       t.data.landZ = landing.down[1];
       t.data.arc = landing.arc;
-      given.push(footprintOf({ ...t, p: [landing.at[0], TABLE.feltY + kind.size[1] / 2, landing.at[1]], where: "table" }));
       made.push(t);
     } else {
       // By the floor: unseen under the table, then out from under its edge and on to its place.
@@ -127,7 +225,6 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
       startPath(t, landing.at, q, tick, clock, { slideOnly: true, delayTicks: total - seenTicks, waitsWith: "away" });
       t.data.pathSlide = seenTicks;
       t.data.pathFly = 0;
-      given.push(footprintOf({ ...t, p: [landing.at[0], halfOf(t), landing.at[1]], where: "table" }));
       made.push(t);
     }
   }
@@ -194,7 +291,37 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
     }
   }
   const serve = feed.serve;
-  if (!serve || serve.phase !== "sliding" || typeof serve.uid !== "string") return;
-  if (things.list.some((t) => t && (t.id === serve.uid || t.data?.bought === serve.uid))) return;
-  serveOrder(things, serve.uid, serve.item, serve.since, tick, clock);
+  const row = serve && typeof serve.uid === "string" ? BOUGHT[serve.item] : undefined;
+  // No serve, or a serve cut short: the search is dropped and nothing lands.
+  if (!serve || !row || things.list.some((t) => t && (t.id === serve.uid || t.data?.bought === serve.uid))) {
+    servePlans.delete(things);
+    return;
+  }
+  // The search is spread over the ticks before the slide, one slice a tick (ruling B365). It is begun again
+  // if the table is no longer the table it was begun on.
+  const state = tableState(things.list);
+  let plan = servePlans.get(things);
+  let good = plan !== undefined && plan.uid === serve.uid && plan.item === serve.item && plan.table === state.number;
+  // Every thing that lay inside a fixed place then lies there still, the same and no lower.
+  if (good && !insideHolds(plan!.inside, state.inside)) good = false;
+  if (!plan || !good) {
+    plan = { uid: serve.uid, item: serve.item, table: state.number, inside: state.inside, grew: false, steps: orderFoundSteps(things.list, row.kind, row.count), founds: null, slices: 0, begun: (plan && plan.uid === serve.uid ? plan.begun : 0) + 1 };
+    servePlans.set(things, plan);
+  } else if (!plan.grew && insideGrew(plan.inside, state.inside)) plan.grew = true;
+  if (serve.phase !== "sliding") {
+    if (plan.founds) return;
+    const r = plan.steps.next();
+    plan.slices++;
+    if (r.done) plan.founds = r.value;
+    return;
+  }
+  // The slide starts. A search not yet ended (the table was moved in the last ticks, or the world was set
+  // to this tick from a take) is run to its end here, so the thing is made on this tick all the same.
+  if (!plan.founds) for (let r = plan.steps.next(); ; r = plan.steps.next()) { plan.slices++; if (r.done) { plan.founds = r.value; break; } }
+  servePlans.delete(things);
+  // What has come to lie inside the pot or a card place since the search was begun (a bet, a card dealt)
+  // changes no place's room and can only raise an arc: the arcs of the places found are measured again on
+  // the table of this tick. If that would send a thing elsewhere, the whole search is done here.
+  const landings = plan.grew ? landingsAgain(things.list, row.kind, plan.founds) : plan.founds.map((f) => f.landing);
+  serveOrder(things, serve.uid, serve.item, serve.since, tick, clock, landings ?? undefined);
 };
