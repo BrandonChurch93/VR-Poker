@@ -190,7 +190,7 @@
   "landmarks": {
    "old": "landmarks.old.json",
    "his": "landmarks.his.json",
-   "from": "landmarks.py at 5978d3eb on the old film head's and the still head's front stills",
+   "from": "landmarks.py (with the nearest of nine pixels) on the old film head's and the still head's front stills",
    "leftOut": [
     10,
     338,
@@ -229,7 +229,11 @@
     67,
     109
    ],
-   "leftOutWhy": "the face's outline: found at the silhouette, where a pixel's place on the surface is not sure in depth"
+   "leftOutWhy": "the face's outline: found at the silhouette, where a pixel's place on the surface is not sure in depth",
+   "sieveRounds": 3,
+   "sieveSmoothing": 10.0,
+   "sieveAtLeastM": 0.0025,
+   "sieveTimesMiddle": 3.0
   },
   "oldEyeballRadiusM": 0.028,
   "eyeballRadiusM": 0.028,
@@ -258,18 +262,17 @@
   "kernel": "linear",
   "facingAgrees": 0.2,
   "smoothing": {
-   "landmarks": 0.003,
+   "landmarks": 1.0,
    "eyeballs": 0.0003,
    "ring": 0.0001,
    "nearest": [
     30.0,
     10.0,
+    5.0,
     3.0,
-    1.0,
-    0.3,
-    0.1,
-    0.03,
-    0.01
+    2.0,
+    1.5,
+    1.0
    ]
   },
   "nearestReachM": [
@@ -279,14 +282,12 @@
    0.02,
    0.015,
    0.012,
-   0.01,
-   0.008
+   0.01
   ],
   "ringStaysUnderYM": -0.238,
   "ringBlendM": 0.012,
   "ringEvery": 2,
   "pressReachM": 0.012,
-  "planeReachM": 0.003,
   "carriedByNearest": 6,
   "carriedFadeM": 0.05,
   "mouthUnderM": 0.0012,
@@ -305,9 +306,11 @@
     "padding": 4,
     "patch": 24,
     "jpegQuality": 90,
-    "unwrapSmoothings": 30,
-    "smallChart": 40,
-    "smallChartRounds": 6
+    "unwrapSmoothings": 40,
+    "smallChart": 80,
+    "smallChartRounds": 6,
+    "normalFormat": "JPEG",
+    "normalJpegQuality": 95
    },
    "rough": {
     "picture": 1024,
@@ -315,11 +318,21 @@
     "padding": 3,
     "patch": 16,
     "jpegQuality": 88,
-    "unwrapSmoothings": 30,
-    "smallChart": 40,
-    "smallChartRounds": 6
+    "unwrapSmoothings": 80,
+    "smallChart": 80,
+    "smallChartRounds": 6,
+    "normalFormat": "PNG"
    }
   },
-  "eyeFitKeepPercent": 90
+  "eyeFitKeepPercent": 90,
+  "pressRounds": 4,
+  "pressSlant": 0.5,
+  "pressAgainReachM": [
+   0.003,
+   0.0015,
+   0.0008
+  ],
+  "pressEvenings": 6,
+  "leastMoveStoredM": 0.0001
  }
 }

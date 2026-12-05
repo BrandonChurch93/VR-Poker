@@ -37,7 +37,7 @@ def read_glb(path):
     return out
 
 
-def seen_places(prims, size, n=10):
+def seen_places(prims, size, n=26):
     """the nearest place of the surface seen through each pixel: every triangle laid as a grid of places, the nearest kept."""
     S = size; c, h, d = PRF["views"]["front"]
     f = PRF["lensMm"] / PRF["sensorMm"] * S[1]; dist = h * PRF["lensMm"] / PRF["sensorMm"]
@@ -70,14 +70,15 @@ L = np.array([[p.x * img.size[0], p.y * img.size[1]] for p in r.face_landmarks[0
 depth, place = seen_places(read_glb(GLB), img.size)
 out = []; hit = []
 for x, y in L:
-    c0, r0 = int(round(x)), int(round(y)); bestd, bp = np.inf, None
+    # Of the pixel and its eight neighbours, the place nearest the camera. MEASURED at 5978d3eb: with the nearest pixel
+    # alone, 100 of 430 pairs of places lay up to 313 mm apart in depth, because a pixel no grid place of the front
+    # surface fell into kept a place of the back of the head.
+    c0, r0 = int(np.floor(x)), int(np.floor(y)); bestd, bp = np.inf, None
     for dr in (-1, 0, 1):
         for dc in (-1, 0, 1):
             rr, cc = r0 + dr, c0 + dc
-            if 0 <= rr < img.size[1] and 0 <= cc < img.size[0] and np.isfinite(depth[rr, cc]):
-                e = (cc - x) ** 2 + (rr - y) ** 2
-                if e < bestd:
-                    bestd, bp = e, place[rr, cc]
+            if 0 <= rr < img.size[1] and 0 <= cc < img.size[0] and depth[rr, cc] < bestd:
+                bestd, bp = depth[rr, cc], place[rr, cc]
     hit.append(bp is not None); out.append([round(float(v), 5) for v in bp] if bp is not None else None)
 json.dump({"model": {"file": "face_landmarker.task", "sha256": hashlib.sha256(open(MODEL, "rb").read()).hexdigest()},
            "head": {"file": os.path.basename(GLB), "sha256": hashlib.sha256(open(GLB, "rb").read()).hexdigest()},

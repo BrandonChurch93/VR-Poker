@@ -24,6 +24,12 @@ import xatlas
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = json.load(open(os.path.join(HERE, "tripo.json")))
 K = T["fit"]
+if os.environ.get("FIT_TRY"):                                           # a trial's numbers, never a proof's
+    for k__, v__ in json.loads(os.environ["FIT_TRY"]).items():
+        if isinstance(v__, dict):
+            K[k__].update(v__)
+        else:
+            K[k__] = v__
 SRC, OLD_FILM, OLD_ROUGH, STILL, OUT = sys.argv[1:6]
 CACHE = sys.argv[6] if len(sys.argv) > 6 else None
 os.makedirs(OUT, exist_ok=True)
@@ -241,6 +247,7 @@ low_band = np.where(above < K["neckColourFromM"][0])[0]
 _, nr = cKDTree(top_r).query(H_[low_band])
 w_ = np.clip(above[low_band] / K["neckColourFromM"][0], 0, 1)[:, None] ** 2
 C_all = Ch.copy(); C_all[low_band] = Ch[low_band] * w_ + col_ring[nr] * (1 - w_)
+SKIN_RGB = np.median(col_ring, axis=0)
 REC["neck"] = {"how": "the neck's colour is taken from the file's own skin %g to %g mm above the cut, by the angle round the neck (middle colour of the %d nearest places, evened over %g points of the ring); the band under %g mm over the cut is drawn toward it too"
                % (K["neckColourFromM"][0] * 1e3, K["neckColourFromM"][1] * 1e3, K["neckColourNearest"], K["neckColourEvenPoints"], K["neckColourFromM"][0] * 1e3),
                "ringRgbLowestHighest": [[round(float(x)) for x in col_ring.min(0)], [round(float(x)) for x in col_ring.max(0)]], "stillHeadNeckRgb": [203, 120, 111]}
@@ -282,6 +289,15 @@ balls_old = [np.array(film["node"]["eyeball_L"]["translation"]), np.array(film["
 LO = json.load(open(os.path.join(HERE, K["landmarks"]["old"]))); LH = json.load(open(os.path.join(HERE, K["landmarks"]["his"])))
 pairs = [(i, a, b) for i, (a, b) in enumerate(zip(LO["placesM"], LH["placesM"])) if i < 468 and a is not None and b is not None and i not in set(K["landmarks"]["leftOut"])]
 lm_src = np.array([a for _, a, _ in pairs]); lm_dst = np.array([b for _, _, b in pairs])
+# The pairs are sieved: a pair that a very even bend through the others misses by much is a place the finder put on two
+# different things (the nose's edge on one head, the cheek behind it on the other) and is left out.
+lm_keep = np.ones(len(lm_src), dtype=bool)
+for _ in range(K["landmarks"]["sieveRounds"]):
+    f_ = RBFInterpolator(lm_src[lm_keep] * 10.0, (lm_dst - lm_src)[lm_keep] * 10.0, kernel=K["kernel"], smoothing=K["landmarks"]["sieveSmoothing"], degree=1)
+    r_ = np.linalg.norm(f_(lm_src * 10.0) / 10.0 - (lm_dst - lm_src), axis=1)
+    lm_keep = r_ < max(K["landmarks"]["sieveAtLeastM"], K["landmarks"]["sieveTimesMiddle"] * np.median(r_[lm_keep]))
+REC["landmarks"] = {"pairs": int(len(lm_src)), "kept": int(lm_keep.sum()), "leftOutBySieve": [int(pairs[i][0]) for i in np.where(~lm_keep)[0]]}
+lm_src, lm_dst = lm_src[lm_keep], lm_dst[lm_keep]
 lips_old = np.mean([LO["placesM"][13], LO["placesM"][14]], axis=0)
 for Hd in (film, rough):
     Hd["st"], Hd["lid"] = shows(Hd, balls_old, lips_old)
@@ -346,39 +362,74 @@ def lay(Hd, name):
     """one tier's points onto his surface."""
     P, N, part, st, lid = Hd["P"], unit(Hd["N"]), Hd["part"], Hd["st"], Hd["lid"]
     X = P + D(P)
+    Hd["X"] = X.copy()
     J = jacobian(P)
     Nw = unit(np.einsum("nij,nj->ni", np.linalg.inv(J).transpose(0, 2, 1), N))
-    res = np.zeros_like(X); got = np.zeros(len(P), dtype=bool)
     out_kind = np.ones(len(P), dtype=np.int8)
-    # the points that show: pressed onto his surface; lids only onto what is not his painted eye
-    for sel, tr, ti in (((st == 0) & ~lid, tree_A, None), ((st == 0) & lid, tree_ne, not_eye), (st == 3, tree_A, None)):
-        ii = np.where(sel)[0]
-        d, nb = tr.query(X[ii], k=6, workers=-1)
-        q0 = nb if ti is None else ti[nb]
-        fits = ((A_N[q0] * Nw[ii][:, None, :]).sum(2) > K["facingAgrees"]) & (d < K["pressReachM"])
-        firstfit = np.argmax(fits, axis=1); has = fits.any(1) | (d[:, 0] < K["pressReachM"])   # no place facing the same way: the nearest place
-        q = q0[np.arange(len(ii)), firstfit]
-        pl = X[ii] - ((X[ii] - A_P[q]) * A_N[q]).sum(1)[:, None] * A_N[q]
-        side = np.linalg.norm(pl - A_P[q], axis=1) > K["planeReachM"]              # far along the plane: the place itself
-        pl[side] = A_P[q[side]]
-        res[ii[has]] = pl[has] - X[ii[has]]; got[ii[has]] = True; out_kind[ii[has]] = A_K[q[has]]
-        if sel is not None and (st[ii] == 3).all() and len(ii):
-            # skin under the hair: under his surface by a little, more the deeper it lies under the hair
-            shown = np.where(st == 0)[0]
-            dd, _ = cKDTree(P[shown][part[shown] == 0]).query(P[ii])
-            dip = K["underHairDipM"] * np.clip(dd / K["underHairDipOverM"], 0, 1)
-            res[ii[has]] -= (A_N[q] * dip[:, None])[has]
+    groups = [(np.where((st == 0) & ~lid)[0], tree_A, None), (np.where((st == 0) & lid)[0], tree_ne, not_eye), (np.where(st == 3)[0], tree_A, None)]
+
+    def press(Z0, rounds, reach):
+        """along each point's own bent facing to his surface: the step toward his nearest place, its part along the facing
+        only, taken again from where it lands; so the points keep their places beside each other. Lids only onto what is
+        not his painted eye."""
+        Z = Z0.copy(); got = np.zeros(len(P), dtype=bool)
+        for ii, tr, ti in groups:
+            if not len(ii):
+                continue
+            for it in range(rounds):
+                d, nb = tr.query(Z[ii], k=6, workers=-1)
+                q0 = nb if ti is None else ti[nb]
+                fits = ((A_N[q0] * Nw[ii][:, None, :]).sum(2) > K["facingAgrees"]) & (d < K["pressReachM"])
+                firstfit = np.argmax(fits, axis=1); ok_ = fits.any(1) | (d[:, 0] < K["pressReachM"])
+                q = q0[np.arange(len(ii)), firstfit]
+                cs = (Nw[ii] * A_N[q]).sum(1)
+                along = ((A_P[q] - Z[ii]) * A_N[q]).sum(1) / np.maximum(np.abs(cs), K["pressSlant"]) * np.where(cs < 0, -1.0, 1.0)
+                along = np.clip(along, -reach, reach)
+                Z[ii[ok_]] += (Nw[ii] * along[:, None])[ok_]
+                got[ii[ok_]] = True; out_kind[ii[ok_]] = A_K[q[ok_]]
+        return Z, got
+
+    def carried(res, got):
+        """the rest (in the eye openings, behind the lips, the mouth's parts, any point with no place found): the mean of the nearest pressed points' steps."""
+        src = np.where(got & (st == 0))[0]; rest = np.where(~got | (st == 1) | (st == 2) | (st == 4))[0]
+        d, nb = cKDTree(P[src]).query(P[rest], k=K["carriedByNearest"])
+        wt = 1.0 / np.maximum(d, 1e-6) ** 2; wt /= wt.sum(1, keepdims=True)
+        res = res.copy(); res[rest] = (res[src][nb] * wt[:, :, None]).sum(1) * np.exp(-d[:, :1] / K["carriedFadeM"])
+        return res
+    # the skin's and hair's own net, one knot a place, to even the press's steps over
+    outer = np.isin(part, (0, 6))
+    _, winv = np.unique(np.round(P, 6), axis=0, return_inverse=True); winv = winv.reshape(-1); nW = int(winv.max()) + 1
+    to_ = Hd["tri"][outer[Hd["tri"][:, 0]]]; ew = np.unique(np.sort(winv[np.r_[to_[:, [0, 1]], to_[:, [1, 2]], to_[:, [2, 0]]]], axis=1), axis=0); ew = ew[ew[:, 0] != ew[:, 1]]
+    Aw = coo_matrix((np.ones(len(ew) * 2), (np.r_[ew[:, 0], ew[:, 1]], np.r_[ew[:, 1], ew[:, 0]])), shape=(nW, nW)).tocsr(); degw = np.maximum(np.asarray(Aw.sum(1)).ravel(), 1)
+    cntw = np.maximum(np.bincount(winv, minlength=nW), 1)
+
+    def evened(res, n):
+        rw = np.stack([np.bincount(winv, weights=res[:, c], minlength=nW) for c in range(3)], 1) / cntw[:, None]
+        for _ in range(n):
+            rw = 0.5 * rw + 0.5 * (Aw @ rw) / degw[:, None]
+        out = res.copy(); out[outer] = rw[winv[outer]]
+        return out
+    Z, got = press(X, K["pressRounds"], K["pressReachM"])
+    res = carried(Z - X, got)
+    # The press's steps are evened over the net and the press taken again with a shorter reach. MEASURED on the film tier
+    # without this: 1,287 of 30,551 showing triangles turned over by the press (ears, hair, the brows' inner ends).
+    for reach in K["pressAgainReachM"]:
+        res = evened(res, K["pressEvenings"])
+        Z, g2 = press(X + res, 1, reach)
+        res = carried(Z - X, got | g2)
+    res_before_dip = res.copy()
+    ii = groups[2][0]
+    if len(ii):
+        # skin under the hair: under his surface by a little, more the deeper it lies under the hair
+        shown = np.where(st == 0)[0]
+        dd, _ = cKDTree(P[shown][part[shown] == 0]).query(P[ii])
+        res[ii] -= Nw[ii] * (K["underHairDipM"] * np.clip(dd / K["underHairDipOverM"], 0, 1))[:, None]
     # the hair's shell stands a hair over his surface
     hair = (part == 6) & got
     res[hair] += Nw[hair] * K["hairLiftM"]
     # the ring at the neck's foot stays where the body's collar was built round it
     w = np.clip((P[:, 1] - K["ringStaysUnderYM"]) / K["ringBlendM"], 0, 1)
     res *= w[:, None]; X = P + (X - P) * w[:, None]
-    # the rest (in the eye openings, behind the lips, the mouth's parts, any point with no place found): the mean of the nearest pressed points' steps
-    src = np.where(got & (st == 0))[0]; rest = np.where(~got | (st == 1) | (st == 2) | (st == 4))[0]
-    d, nb = cKDTree(P[src]).query(P[rest], k=K["carriedByNearest"])
-    wt = 1.0 / np.maximum(d, 1e-6) ** 2; wt /= wt.sum(1, keepdims=True)
-    res[rest] = (res[src][nb] * wt[:, :, None]).sum(1) * np.exp(-d[:, :1] / K["carriedFadeM"])
     Y = X + res
     # nothing of the skin inside an eyeball
     pushed = 0
@@ -392,20 +443,25 @@ def lay(Hd, name):
     m = (d < 0.02) & (sd > -need)
     Y[inn[m]] -= A_N[nb[m]] * (sd[m] + need[m])[:, None]
     off = np.linalg.norm(res, axis=1)
-    rec = {"points": int(len(P)), "pressedOntoHisSurface": int((got & ((st == 0) | (st == 3))).sum()), "noPlaceFound": int((~got & ((st == 0) | (st == 3))).sum()),
+    tri_ = Hd["tri"]; tsh = tri_[(st[tri_] == 0).all(1)]
+    f0 = np.cross(P[tsh[:, 1]] - P[tsh[:, 0]], P[tsh[:, 2]] - P[tsh[:, 0]])
+    turned = {k_: int(((np.cross(Q_[tsh[:, 1]] - Q_[tsh[:, 0]], Q_[tsh[:, 2]] - Q_[tsh[:, 0]]) * f0).sum(1) < 0).sum()) for k_, Q_ in (("afterTheBend", Hd["X"]), ("afterThePress", Y))}
+    rec = {"points": int(len(P)), "showingTriangles": int(len(tsh)), "showingTrianglesTurnedOver": turned, "pressedOntoHisSurface": int((got & ((st == 0) | (st == 3))).sum()), "noPlaceFound": int((~got & ((st == 0) | (st == 3))).sum()),
            "pressStepMm": {"middle": round(float(np.median(off[got]) * 1e3), 2), "p95": round(float(np.percentile(off[got], 95) * 1e3), 2), "most": round(float(off[got].max() * 1e3), 2)},
            "skinPushedOutOfTheEyeballs": pushed, "mouthPointsPushedUnderHisSurface": int(m.sum()),
            "show": int((st == 0).sum()), "inTheEyeOpenings": int((st == 1).sum()), "behindTheLips": int((st == 2).sum()), "skinUnderTheHair": int((st == 3).sum()), "mouthParts": int((st == 4).sum())}
     # the shapes: each move through the bend's local frame; his hair and cloth stay still
     still_pts = (part == 6) | (((out_kind == 2) | (out_kind == 7)) & (st == 0))
-    tg = []; zeroed = 0; most_zeroed = 0.0
+    tg = []; zeroed = 0; most_zeroed = 0.0; left_out = 0; stored = 0
     for ix, d_ in Hd["tg"]:
         nd = np.einsum("nij,nj->ni", J[ix], d_)
         z = still_pts[ix]
         if z.any():
             zeroed += int(z.sum()); most_zeroed = max(most_zeroed, float(np.linalg.norm(nd[z], axis=1).max()))
-        tg.append((ix[~z], nd[~z]))
-    rec["shapes"] = {"names": len(tg), "movesStilledOnHisHairOrCloth": zeroed, "largestStilledMoveMm": round(most_zeroed * 1e3, 2)}
+        small = np.linalg.norm(nd, axis=1) < K["leastMoveStoredM"]
+        left_out += int((small & ~z).sum()); stored += int((~small & ~z).sum())
+        tg.append((ix[~z & ~small], nd[~z & ~small]))
+    rec["shapes"] = {"names": len(tg), "movesStilledOnHisHairOrCloth": zeroed, "largestStilledMoveMm": round(most_zeroed * 1e3, 2), "movesStored": stored, "movesUnder%gMmLeftOut" % (K["leastMoveStoredM"] * 1e3): left_out}
     lap(f"{name} laid: " + json.dumps(rec))
     return Y, J, out_kind, tg, rec
 
@@ -414,7 +470,9 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     spec = K["tiers"][name]
     part, st, tri = Hd["part"], Hd["st"], Hd["tri"]
     outer_t = np.isin(part[tri[:, 0]], (0, 6))
-    Fo = tri[outer_t]; Fm = tri[~outer_t]
+    # skin wholly out of sight (all three corners in an eye opening, behind the lips or under the hair) takes no room in the pictures
+    allhid = np.isin(st[tri], (1, 2, 3)).all(1) & outer_t
+    Fo = tri[outer_t & ~allhid]; Fm = tri[~outer_t | allhid]
     used = np.unique(Fo); re = -np.ones(len(Y), dtype=np.int64); re[used] = np.arange(len(used))
     V = Y[used]; Fc = re[Fo]
     # The unwrapping. MEASURED: xatlas's own charts cut the old film head's skin and hair (19,858 places) into 745 to
@@ -565,7 +623,11 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         npic = npic.reshape(S2, k_, S2, k_, 3).mean(axis=(1, 3))
     npic = unit(npic) * 0.5 + 0.5
     cb = io.BytesIO(); Image.fromarray(np.clip(pic + 0.5, 0, 255).astype(np.uint8)).save(cb, format="JPEG", quality=spec["jpegQuality"])
-    nb_ = io.BytesIO(); Image.fromarray(np.clip(npic * 255 + 0.5, 0, 255).astype(np.uint8)).save(nb_, format="PNG", optimize=True)
+    nb_ = io.BytesIO()
+    if spec["normalFormat"] == "JPEG":
+        Image.fromarray(np.clip(npic * 255 + 0.5, 0, 255).astype(np.uint8)).save(nb_, format="JPEG", quality=spec["normalJpegQuality"], subsampling=0)
+    else:
+        Image.fromarray(np.clip(npic * 255 + 0.5, 0, 255).astype(np.uint8)).save(nb_, format="PNG", optimize=True)
     # the shapes with the seams' copies
     where = {}
     for k_, o in enumerate(extra_of):
@@ -583,7 +645,12 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     kk = out_kind[src_of]
     partn[showing & (kk == 2)] = 6; partn[showing & (kk == 3)] = 7
     col = Hd["col"][src_of].copy()
-    col[np.isin(part[src_of], (0, 6))] = np.iinfo(col.dtype).max if col.dtype.kind == "u" else 1.0
+    full = np.iinfo(col.dtype).max if col.dtype.kind == "u" else 1.0
+    col[np.isin(part[src_of], (0, 6))] = full
+    # a hidden point with no place in the pictures: his skin's middle colour over the white patch
+    nopic = np.isin(part[src_of], (0, 6)) & ~np.isin(np.arange(len(src_of)), slot)
+    lin = np.where(SKIN_RGB / 255 <= 0.04045, SKIN_RGB / 255 / 12.92, ((SKIN_RGB / 255 + 0.055) / 1.055) ** 2.4)
+    col[nopic, :3] = (lin * full).astype(col.dtype) if col.dtype.kind == "u" else lin
     rec = {"charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()),
            "texelsDrawn": int(done.sum()), "texelsInTheEyeOpeningsOrBehindTheLips": int(hidden.sum()), "texelsLeftFlat": int((~good).sum() + over.sum()),
            "turnFromTheLaidSurfaceToHisDegrees": {"middle": round(float(np.median(turn[good])), 2), "p95": round(float(np.percentile(turn[good], 95)), 2)},
@@ -656,7 +723,7 @@ def write(Hd, G, name, toothpick_t, ride):
                          "sparse": {"count": int(len(ix)), "indices": {"bufferView": view(ix.astype("<u2" if len(pos32) < 65536 else "<u4").tobytes()), "componentType": 5123 if len(pos32) < 65536 else 5125}, "values": {"bufferView": view(d32.tobytes())}}})
         targets.append({"POSITION": len(accs) - 1})
     hm = {k_: v for k_, v in Hd["mesh"].items() if k_ != "primitives"}
-    hm["primitives"] = [{"attributes": att, "indices": ind_a, "material": len(new_mats) - 1, "targets": targets}]
+    hm["primitives"] = [{"attributes": att, "indices": ind_a, "material": 0, "targets": targets}]
     hm["weights"] = [0.0] * len(targets)
     meshes.append(hm)
     hn = dict(Hd["node"]["head"]); hn["mesh"] = len(meshes) - 1; hn["children"] = [0, 1, 2]
@@ -665,7 +732,7 @@ def write(Hd, G, name, toothpick_t, ride):
     nodes.append(root)
     g = {"asset": {"version": "2.0", "generator": "pipeline/heads/vince/tripo/fit_head.py"}, "scene": 0, "scenes": [{"nodes": [4]}], "nodes": nodes, "meshes": meshes, "materials": new_mats,
          "textures": [{"source": 0, "sampler": 0}, {"source": 1, "sampler": 0}], "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
-         "images": [{"name": "his_colour", "bufferView": view(G["colour"]), "mimeType": "image/jpeg"}, {"name": "his_normal", "bufferView": view(G["normal"]), "mimeType": "image/png"}],
+         "images": [{"name": "his_colour", "bufferView": view(G["colour"]), "mimeType": "image/jpeg"}, {"name": "his_normal", "bufferView": view(G["normal"]), "mimeType": "image/jpeg" if G["normal"][:2] == b"\xff\xd8" else "image/png"}],
          "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": sum(len(x) for x in blobs)}]}
     for k_ in ("extensionsUsed", "extensionsRequired"):
         if k_ in j:
@@ -684,9 +751,13 @@ def write(Hd, G, name, toothpick_t, ride):
 
 REC["tiers"] = {}
 for name, Hd in (("film", film), ("rough", rough)):
+    if os.environ.get("ONLY_TIER", name) != name:                       # a trial, never a proof
+        continue
     Y, J, out_kind, tg, rec = lay(Hd, name)
     if CACHE:
-        np.savez(os.path.join(CACHE, f"laid_{name}.npz"), Y=Y, tri=Hd["tri"], part=Hd["part"], st=Hd["st"], P=Hd["P"])
+        np.savez(os.path.join(CACHE, f"laid_{name}.npz"), X=Hd["X"], Y=Y, tri=Hd["tri"], part=Hd["part"], st=Hd["st"], P=Hd["P"])
+    if os.environ.get("ONLY_LAY"):
+        continue
     G, rec2 = unwrap_and_draw(Hd, Y, out_kind, tg, name)
     # the toothpick: carried with the lips' corner it is bitten at; its rides through the bend's frame there
     t_old = np.array(Hd["node"]["toothpick"]["translation"])
