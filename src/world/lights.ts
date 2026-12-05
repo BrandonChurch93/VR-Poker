@@ -260,8 +260,50 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const uTripoVinceRgb = { value: new THREE.Vector3(1, 1, 1) };
   const uTripoSalRgb = { value: new THREE.Vector3(1, 1, 1) };
   const TRIPO_ONE = new THREE.Vector3(1, 1, 1);
-  const HEAD_WRAP_BY_MAT: Record<string, number> = {
-    donnie_clay_face: 0.05,
+  type ManKey = "donnie" | "vince" | "sal";
+  const manKeyFromObject = (o: THREE.Object3D): ManKey | null => {
+    let cur: THREE.Object3D | null = o;
+    while (cur) {
+      if (cur.name === "sal.built" || cur.name.startsWith("world.bench.sal-head")) return "sal";
+      if (cur.name === "vince.built") return "vince";
+      if (cur.name === "donnie.built") return "donnie";
+      cur = cur.parent;
+    }
+    return null;
+  };
+  const HEAD_SKIN_MATS = new Set(["clay_head", "clay_head.002", "clay_head.004", "donnie_clay_face", "vince_clay_face", "sal_clay_face"]);
+  const HEAD_HAIR_MATS = new Set(["sal_clay_hair", "vince_clay_hair", "donnie_clay_hair", "_PART 6"]);
+  const parseNumParam = (key: string): number | null => {
+    const raw = trialQuery?.get(key);
+    if (!raw) return null;
+    const n = Number(raw);
+    return Number.isFinite(n) ? n : null;
+  };
+  // B1025 (2) Hair roughness trial (OFF by default; starts from files' own: Vince 0.4183, Sal 0.6637, Donnie 0.6380 @ 25edc1cb).
+  const HAIR_ROUGH_PRESET = trialQuery?.get("hairrough") === "tripo";
+  const HAIR_D_OVERRIDE = parseNumParam("dhairr");
+  const HAIR_V_OVERRIDE = parseNumParam("vhairr");
+  const HAIR_S_OVERRIDE = parseNumParam("shairr");
+  const HAIR_ROUGH_TIERS = {
+    rough: { donnie: 0.32, vince: 0.25, sal: 0.35 },
+    film: { donnie: 0.32, vince: 0.25, sal: 0.35 },
+  } as const;
+  const HAIR_ROUGH_ACTIVE = Boolean(HAIR_ROUGH_PRESET || HAIR_D_OVERRIDE !== null || HAIR_V_OVERRIDE !== null || HAIR_S_OVERRIDE !== null);
+  const hairRoughSeen = new WeakSet<THREE.Material>();
+  let hairRoughTaggedCount = 0;
+  let hairRoughScanCalls = 0;
+  const NEON_MASK_ON = trialQuery?.get("neonmask") === "1";
+  const neonMaskSeen = new WeakSet<THREE.Material>();
+  let neonMaskTaggedCount = 0;
+  let neonMaskScanCalls = 0;
+  const uNeonHeadMask = { value: 0 };
+  const uNeonWorldPos = { value: new THREE.Vector3(neonAt[0], neonAt[1], neonAt[2]) };
+  const NEON_MASK_LIGHTS_BEGIN = THREE.ShaderChunk.lights_fragment_begin.replace(
+    "getPointLightInfo( pointLight, geometryPosition, directLight );",
+    "getPointLightInfo( pointLight, geometryPosition, directLight );\n\t\t{\n\t\t\tvec3 nmDir = normalize( uNeonWorldPos - vNeonHeadCenter );\n\t\t\tfloat nmProj = dot( vNeonWorldPos - vNeonHeadCenter, nmDir );\n\t\t\tfloat nmMask = smoothstep( -0.010, 0.020, nmProj );\n\t\t\tdirectLight.color *= mix( 1.0, nmMask, uNeonHeadMask );\n\t\t}",
+  );
+  const HEAD_WRAP_BY_MAN: Partial<Record<ManKey, number>> = {
+    donnie: 0.05,
   };
   const uHeadWrapScale = { value: 0 };
   const uDonnieHairGain = { value: 0 };
@@ -272,10 +314,10 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   let salHandTaggedCount = 0;
   let salHandScanCalls = 0;
   const uSalHandTint = { value: 0 };
-  const HEAD_FELT_SPECS: Record<string, { strength: number; feltLo: number; feltHi: number; shadowHi: number; shadowLo: number; downCap: number; pitchFade: number }> = {
-    "clay_head.004": { strength: 0.57, feltLo: -0.28, feltHi: 0.52, shadowHi: 0.34, shadowLo: 0.02, downCap: 0.22, pitchFade: 0.78 },
-    clay_head: { strength: 0.28, feltLo: -0.24, feltHi: 0.52, shadowHi: 0.30, shadowLo: 0.02, downCap: 0.42, pitchFade: 0.85 },
-    donnie_clay_face: { strength: 0.22, feltLo: 0.20, feltHi: 0.64, shadowHi: 0.16, shadowLo: 0.015, downCap: 0.55, pitchFade: 0.85 },
+  const HEAD_FELT_SPECS: Record<ManKey, { strength: number; feltLo: number; feltHi: number; shadowHi: number; shadowLo: number; downCap: number; pitchFade: number }> = {
+    sal: { strength: 0.57, feltLo: -0.28, feltHi: 0.52, shadowHi: 0.34, shadowLo: 0.02, downCap: 0.22, pitchFade: 0.78 },
+    vince: { strength: 0.28, feltLo: -0.24, feltHi: 0.52, shadowHi: 0.30, shadowLo: 0.02, downCap: 0.42, pitchFade: 0.85 },
+    donnie: { strength: 0.22, feltLo: 0.20, feltHi: 0.64, shadowHi: 0.16, shadowLo: 0.015, downCap: 0.55, pitchFade: 0.85 },
   };
   const group = new THREE.Group();
   group.name = "world.lights";
@@ -507,24 +549,26 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
       while (rootObj.parent) rootObj = rootObj.parent;
       rootObj.traverse((o) => {
         if (!(o as THREE.Mesh).isMesh || o.name !== "head") return;
+        const manKey = manKeyFromObject(o);
+        if (!manKey) return;
         const m = o as THREE.Mesh;
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         for (const mat of mats) {
-          const spec = mat ? HEAD_FELT_SPECS[mat.name] : undefined;
-          if (!mat || headFeltSeen.has(mat) || !spec) continue;
+          if (!mat || headFeltSeen.has(mat) || !HEAD_SKIN_MATS.has(mat.name)) continue;
+          const spec = HEAD_FELT_SPECS[manKey];
           headFeltSeen.add(mat);
           headFeltTaggedCount++;
           const gradeScale =
-            !MEN_GRADE_OFF && mat.name === "clay_head"
+            !MEN_GRADE_OFF && manKey === "vince"
               ? "vec3(0.965, 1.008, 1.205)"
               : null;
-          const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
-          const wrapBase = !DONNIE_WRAP_OFF ? (HEAD_WRAP_BY_MAT[mat.name] ?? 0) : 0;
-          const donnieHairMaskOn = !DONNIE_HAIR_OFF && mat.name === "donnie_clay_face";
+          const salRimOn = !SAL_RIM_OFF && manKey === "sal";
+          const wrapBase = !DONNIE_WRAP_OFF ? (HEAD_WRAP_BY_MAN[manKey] ?? 0) : 0;
+          const donnieHairMaskOn = !DONNIE_HAIR_OFF && manKey === "donnie";
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|headFeltV2:${mat.name}${gradeScale ? "|mg1" : ""}${salRimOn ? "|sr2" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}`;
+            `${prevKey ? prevKey() : ""}|headFeltV3:${manKey}:${mat.name}${gradeScale ? "|mg1" : ""}${salRimOn ? "|sr2" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
@@ -690,29 +734,20 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
     if (TRIPO_GRADE_ACTIVE && tripoGradeTaggedCount < 6 && (tripoGradeScanCalls < 4 || tripoGradeScanCalls % 30 === 0)) {
       let rootObj: THREE.Object3D = parent;
       while (rootObj.parent) rootObj = rootObj.parent;
-      const wp = new THREE.Vector3();
       rootObj.traverse((o) => {
         if (!(o as THREE.Mesh).isMesh) return;
+        const manKey = manKeyFromObject(o);
+        if (!manKey) return;
         const m = o as THREE.Mesh;
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         for (const mat of mats) {
-          if (!mat || tripoGradeSeen.has(mat)) continue;
-          let manKey: "donnie" | "vince" | "sal" | null = null;
-          if (mat.name === "donnie_clay_face") {
-            manKey = "donnie";
-          } else if (mat.name === "clay_head.004") {
-            manKey = "sal";
-          } else if (mat.name === "clay_head") {
-            m.getWorldPosition(wp);
-            manKey = wp.x < -0.25 ? "vince" : wp.x > 0.25 ? "donnie" : "sal";
-          }
-          if (!manKey) continue;
+          if (!mat || tripoGradeSeen.has(mat) || !HEAD_SKIN_MATS.has(mat.name)) continue;
           const uRgb = manKey === "donnie" ? uTripoDonnieRgb : manKey === "vince" ? uTripoVinceRgb : uTripoSalRgb;
           tripoGradeSeen.add(mat);
           tripoGradeTaggedCount++;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
-          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|tripoGradeV2:${mat.name}:${manKey}`;
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|tripoGradeV3:${manKey}:${mat.name}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uTripoGradeLamp = uTripoGradeLamp;
@@ -734,6 +769,72 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
     uTripoVinceRgb.value.copy(TRIPO_V_OVERRIDE ?? (TRIPO_PRESET ? tripoTierSet.vince : TRIPO_ONE));
     uTripoSalRgb.value.copy(TRIPO_S_OVERRIDE ?? (TRIPO_PRESET ? tripoTierSet.sal : TRIPO_ONE));
     uTripoGradeLamp.value = TRIPO_GRADE_ACTIVE && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
+    if (HAIR_ROUGH_ACTIVE && hairRoughTaggedCount < 6 && (hairRoughScanCalls < 4 || hairRoughScanCalls % 30 === 0)) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      const tierRough = frame.tier === "rough" ? HAIR_ROUGH_TIERS.rough : HAIR_ROUGH_TIERS.film;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh) return;
+        const manKey = manKeyFromObject(o);
+        if (!manKey) return;
+        const m = o as THREE.Mesh;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || hairRoughSeen.has(mat) || !HEAD_HAIR_MATS.has(mat.name)) continue;
+          const std = mat as THREE.MeshStandardMaterial;
+          if (typeof std.roughness !== "number") continue;
+          const target =
+            manKey === "donnie"
+              ? (HAIR_D_OVERRIDE ?? (HAIR_ROUGH_PRESET ? tierRough.donnie : null))
+              : manKey === "vince"
+                ? (HAIR_V_OVERRIDE ?? (HAIR_ROUGH_PRESET ? tierRough.vince : null))
+                : (HAIR_S_OVERRIDE ?? (HAIR_ROUGH_PRESET ? tierRough.sal : null));
+          if (target === null) continue;
+          hairRoughSeen.add(mat);
+          hairRoughTaggedCount++;
+          std.roughness = Math.max(0.04, Math.min(1.0, target));
+          std.needsUpdate = true;
+        }
+      });
+    }
+    hairRoughScanCalls++;
+    if (NEON_MASK_ON && neonMaskTaggedCount < 6 && (neonMaskScanCalls < 4 || neonMaskScanCalls % 30 === 0)) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh) return;
+        const manKey = manKeyFromObject(o);
+        if (!manKey) return;
+        const m = o as THREE.Mesh;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || neonMaskSeen.has(mat) || !HEAD_SKIN_MATS.has(mat.name)) continue;
+          neonMaskSeen.add(mat);
+          neonMaskTaggedCount++;
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|neonMaskV2:${manKey}:${mat.name}`;
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.uniforms.uNeonHeadMask = uNeonHeadMask;
+            shader.uniforms.uNeonWorldPos = uNeonWorldPos;
+            shader.vertexShader = shader.vertexShader
+              .replace("#include <common>", "#include <common>\nvarying vec3 vNeonWorldPos;\nvarying vec3 vNeonHeadCenter;")
+              .replace(
+                "#include <worldpos_vertex>",
+                "#include <worldpos_vertex>\n{\n  vec4 nmWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    nmWp = instanceMatrix * nmWp;\n  #endif\n  vNeonWorldPos = (modelMatrix * nmWp).xyz;\n  vNeonHeadCenter = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;\n}",
+              );
+            shader.fragmentShader = shader.fragmentShader
+              .replace("#include <common>", "#include <common>\nuniform float uNeonHeadMask;\nuniform vec3 uNeonWorldPos;\nvarying vec3 vNeonWorldPos;\nvarying vec3 vNeonHeadCenter;")
+              .replace("#include <lights_fragment_begin>", NEON_MASK_LIGHTS_BEGIN);
+          };
+          mat.needsUpdate = true;
+        }
+      });
+    }
+    neonMaskScanCalls++;
+    uNeonWorldPos.value.copy(neon.position);
+    uNeonHeadMask.value = NEON_MASK_ON && now.neon > 0 ? 1 : 0;
   };
   return { group, lamp, wide, men, neon, eyePoint, set };
 };
