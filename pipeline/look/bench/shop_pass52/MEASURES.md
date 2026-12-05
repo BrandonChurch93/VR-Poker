@@ -60,3 +60,41 @@ A night with a take-off is not the same night after it: all-end seed 1 ends on t
 ## The OWNED badge (B980, 2a), from 74ef2676
 
 Stills: `74ef2676/owned/o_c418.jpg` and `o_c1830.jpg`, one take on rough (seed 1987, preset shop.lighter, the ninth order a second bottle of whiskey), the house card at 3x from the seat, 418 and 1,830 ticks after the ninth's press. Read from the JPEG of `o_c418.jpg` (a box's size in pixels, not a colour): the badge's dark box is 22 px wide and 10 px tall in the 1,280 x 720 still at 3x; its word is about 4 px tall and its letters are not apart in the picture. On the card's 512 px canvas of rough the badge's type is 10 px (20 px on the 1,024 px canvas of film).
+
+## The OWNED badge in pairs, and the card's face as a trial (B993, 6; B980, 2b): rough tier
+
+All MEASURED from stills drawn from clean commits by `pipeline/look/bench/shop_tools/capstrip.mjs --things lighter,glass,whiskey_bottle,peanuts,hairspray,beer,ball,whiskey_bottle --ninth whiskey_bottle --plates 418,1830 --times 1,3 --ground [--lamp off]`
+(the free camera at the seat's eye aimed at the card's middle; the page is the bottle's, owned twice). Each pair is the middle half of the
+width of two stills side by side, pixel for pixel, JPEG at quality 90, nothing drawn on it; its record names both commits and both
+stills' sha256. "Lamp off" is not a pulled chain: the tool sets lamp.on false and lamp.level 0 in every row of the take's room.
+The film tier's stills are not here yet (a take of this length on film ran over 9 minutes on this machine and was stopped; it runs again).
+
+Commits: `9e1383b3` the badge as it was before 74ef2676 (74ef2676 undone whole, for the left halves alone); `e43bdec6` the badge as built
+(74ef2676 back whole; its tree is the tree of `6f88bb6f`); `eef6d38b` the trial of the card's face (roughness 1.0, metalness 0.0,
+envMapIntensity 0.0 against 0.72, 0.0, not set).
+
+**The badge** (`e43bdec6/owned/`: `p_rough_<on|off>_x<1|3>.jpg`, left `9e1383b3`, right `e43bdec6`; `<commit>_rough_<on|off>_badge.png` is the
+badge's part of the 3x still, 43 by 30 px, and its record's numbers are read from that file):
+
+| lamp | commit | pixels darker than 0.8 of the paper | their box, px | their mean RGB | the darkest RGB |
+|---|---|---|---|---|---|
+| on | 9e1383b3 | 272 | 35 x 10 | 105.3, 121.6, 72.4 | 90, 113, 64 |
+| on | e43bdec6 | 324 | 35 x 11 | 119.2, 88.1, 61.8 | 87, 64, 46 |
+| off | 9e1383b3 | 364 | 37 x 11 | 5.1, 3.9, 1.0 | 0, 1, 0 |
+| off | e43bdec6 | 423 | 37 x 12 | 8.1, 3.6, 1.1 | 0, 0, 0 |
+
+The mean takes in the border and the letters' edges with the ground. At 1x on rough the whole card is about 110 px wide in the 1280 px frame.
+With the lamp off the paper itself is dark, so the rule "darker than 0.8 of the paper" counts other pixels than with it on.
+
+**The card's face** (`eef6d38b/material/`: `m_rough_<on|off>_c<418|1830>.jpg`, left `e43bdec6`, right `eef6d38b`; c418 is the plate saying ORDERED,
+c1830 TABLE'S FULL; `<commit>_rough_<on|off>_c<n>_plate.png` is the plate's part of the 3x still, 192 by 50 px, and the ground's RGB is the mean
+of a patch of 16 by 15 px of the plate's ground left of its word, read from that file):
+
+| lamp | plate | drawn | e43bdec6: mean (least to most) | eef6d38b: mean (least to most) |
+|---|---|---|---|---|
+| on | ORDERED | 30, 23, 18 | 87.9, 64.4, 47.0 (87, 64, 47 to 89, 65, 47) | 42.0, 25.9, 15.0 (42, 25, 15 to 42, 26, 15) |
+| on | TABLE'S FULL | 42, 24, 20 | 98.4, 65.2, 48.0 (98, 65, 48 to 99, 66, 48) | 56.3, 26.8, 17.0 (56, 26, 17 to 57, 27, 17) |
+| off | ORDERED | 30, 23, 18 | 0, 0, 0 | 0, 0, 0 |
+| off | TABLE'S FULL | 42, 24, 20 | 0, 0, 0 | 0, 0, 0 |
+
+The paper beside the plate, lamp on (the brightest pixel of the same files' x 2 to 13, y 1 to 6): 243, 207, 171 on `e43bdec6`, 241, 204, 164 on `eef6d38b`.

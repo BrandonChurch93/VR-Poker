@@ -1,0 +1,96 @@
+{
+ "made": "Dec 5, 2026, 1:01 PM MT",
+ "agent": "shop_builder_thirtyone",
+ "commit": "9e1383b34660582828fdd59ef91696fd7b0ff7aa",
+ "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "tier": "rough",
+ "format": {
+  "width": 1280,
+  "height": 720
+ },
+ "seed": 1987,
+ "preset": "shop.lighter",
+ "takeSha256": "bb357ea65bc493bbf3274d078c0f0f372643825991c10d13de136f4aee4b7410",
+ "script": "9 rows: buys glass, whiskey_bottle, peanuts, hairspray, beer, ball, whiskey_bottle every 330 ticks from 300, whiskey_bottle at 2610, the head -35 degrees down and still",
+ "tick": 3028,
+ "ticksAfterTheNinthsPress": 418,
+ "times": 3,
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "aim": [
+   0,
+   0.766,
+   0.24
+  ],
+  "fov": 26.27556255681157
+ },
+ "lamp": "off: lamp.on false and lamp.level 0 set by this tool in 4453 rows of the take's room after the take was made (no chain pulled; takeSha256 is the take's before that)",
+ "shop": {
+  "tick": 2611,
+  "orders": [
+   {
+    "uid": "bought.9",
+    "item": "whiskey_bottle",
+    "tick": 2610
+   }
+  ],
+  "full": [],
+  "cardDollars": 70,
+  "bought": [
+   "bought.1:lighter",
+   "bought.2:glass",
+   "bought.3:whiskey_bottle",
+   "bought.4:peanuts",
+   "bought.5:hairspray",
+   "bought.6:beer",
+   "bought.7:ball",
+   "bought.8:whiskey_bottle"
+  ],
+  "serve": null
+ },
+ "what": "the OWNED badge's part of the drawn frame of the house card at 3x from the seat, pixel for pixel; the numbers are read from this file's pixels",
+ "of": "rough_off_c418.png",
+ "ofSha256": "7fd0880c90ec31942b24f9ea59118be37248421e9827b4803d894cb32aaf654c",
+ "badge": {
+  "partOfFrame": {
+   "x": 740,
+   "y": 325,
+   "w": 43,
+   "h": 29
+  },
+  "medianLuminance": 23.6,
+  "rule": "a pixel is counted dark when its luminance (0.2126 R + 0.7152 G + 0.0722 B) is under 0.8 of this file's median (the card's paper)",
+  "darkPixels": 364,
+  "darkBox": {
+   "x": 3,
+   "y": 6,
+   "w": 37,
+   "h": 11
+  },
+  "darkRgbMean": [
+   5.1,
+   3.9,
+   1.0
+  ],
+  "darkestRgb": [
+   0,
+   1,
+   0
+  ]
+ },
+ "made_by": "/tmp/b907/compose.py with PIL, outside the repo"
+}
