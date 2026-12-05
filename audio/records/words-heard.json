@@ -43476,6 +43476,130 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:39 AM MT",
    "file": "out/work/sound/rest-cuts/A6.56.take1/A6.56.wav"
+  },
+  "6f4646b0b8cf1de6f8294ca006a2228dd09f866568237e201be52a1422c25121:small.en": {
+   "text": "Look at it! Look at it! Somebody frame this!",
+   "words": [
+    {
+     "w": "Look",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.76
+    },
+    {
+     "w": "at",
+     "start": 0.4,
+     "end": 0.68,
+     "p": 0.999
+    },
+    {
+     "w": "it!",
+     "start": 0.68,
+     "end": 0.84,
+     "p": 0.998
+    },
+    {
+     "w": "Look",
+     "start": 1.1,
+     "end": 1.18,
+     "p": 0.655
+    },
+    {
+     "w": "at",
+     "start": 1.18,
+     "end": 1.52,
+     "p": 0.998
+    },
+    {
+     "w": "it!",
+     "start": 1.52,
+     "end": 1.7,
+     "p": 0.998
+    },
+    {
+     "w": "Somebody",
+     "start": 2.18,
+     "end": 2.4,
+     "p": 0.968
+    },
+    {
+     "w": "frame",
+     "start": 2.4,
+     "end": 2.86,
+     "p": 0.962
+    },
+    {
+     "w": "this!",
+     "start": 2.86,
+     "end": 3.22,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:39 AM MT",
+   "file": "audio/voice/source/A9.34.take1.wav"
+  },
+  "fae731970e06a0268116cf9dee0058e5af924f4760fe287eccac7bc3176f438e:small.en": {
+   "text": "Look at it! Look at it! Somebody frame this!",
+   "words": [
+    {
+     "w": "Look",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.761
+    },
+    {
+     "w": "at",
+     "start": 0.36,
+     "end": 0.64,
+     "p": 0.999
+    },
+    {
+     "w": "it!",
+     "start": 0.64,
+     "end": 0.8,
+     "p": 0.997
+    },
+    {
+     "w": "Look",
+     "start": 1.06,
+     "end": 1.14,
+     "p": 0.623
+    },
+    {
+     "w": "at",
+     "start": 1.14,
+     "end": 1.48,
+     "p": 0.998
+    },
+    {
+     "w": "it!",
+     "start": 1.48,
+     "end": 1.66,
+     "p": 0.998
+    },
+    {
+     "w": "Somebody",
+     "start": 2.08,
+     "end": 2.36,
+     "p": 0.967
+    },
+    {
+     "w": "frame",
+     "start": 2.36,
+     "end": 2.82,
+     "p": 0.96
+    },
+    {
+     "w": "this!",
+     "start": 2.82,
+     "end": 3.2,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:39 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.34.take1/A9.34.wav"
   }
  },
  "rows": {
@@ -60050,6 +60174,60 @@
      "thats",
      "right",
      "me"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:39 AM MT"
+  },
+  "A9.34": {
+   "id": "A9.34",
+   "piece": "rest9",
+   "take": "A9.34.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Look at it, look at it! Somebody frame this.",
+   "cut": {
+    "file": "audio/voice/source/A9.34.take1.wav",
+    "start": 0.04,
+    "end": 3.52
+   },
+   "sha256": "fae731970e06a026",
+   "first": {
+    "model": "small.en",
+    "heard": "Look at it! Look at it! Somebody frame this!",
+    "pass": true,
+    "want": [
+     "look",
+     "at",
+     "it",
+     "look",
+     "at",
+     "it",
+     "somebody",
+     "frame",
+     "this"
+    ],
+    "got": [
+     "look",
+     "at",
+     "it",
+     "look",
+     "at",
+     "it",
+     "somebody",
+     "frame",
+     "this"
     ],
     "missing": [],
     "twice": [],

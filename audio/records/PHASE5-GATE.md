@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 5, 2026, 7:39 AM MT)
+# The Phase 5 gate, measured (Dec 5, 2026, 7:40 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -9,7 +9,7 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 | Sounds, every group but `shop` | 88 | 88 | 87 | 1 | 0 |
 | Review talking, rows of the 8 pieces | 76 | 76 | 76 | 0 | 0 |
 
-- Shipped files a set: 303 sound files, 331 voice files, 5 music files.
+- Shipped files a set: 303 sound files, 332 voice files, 5 music files.
 - Short: `beer.cap` ships 1 of 2 (one, takes 2, keep 1).
 - Named not shipped by the manifest: `hand` take 1: the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins
 - Named not shipped by the manifest: `beer.cap` take 2: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
@@ -22,8 +22,8 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 ## 2. Rows that wait, with their planned cost
 
 - The buy menu's sounds (group `shop`): 0 rows of 44, 0 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 0.0 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
-- At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 17207 + 0 = 17207 of 25000.
-- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 17207 + 0 = 17207 of 25000.
+- At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 17236 + 0 = 17236 of 25000.
+- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 17236 + 0 = 17236 of 25000.
 - Each row with its calls and its cost at the measured price:
 
 | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
@@ -38,7 +38,7 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 
 ## 3. The checks of kit/12, section 6, recorded for each kept file
 
-Kept takes that ship: 298 source files of 130 rows; shipped files read: 1268 (two sets).
+Kept takes that ship: 298 source files of 130 rows; shipped files read: 1270 (two sets).
 
 | Check | Recorded | Not recorded or not passed |
 | --- | --- | --- |
@@ -46,12 +46,12 @@ Kept takes that ship: 298 source files of 130 rows; shipped files read: 1268 (tw
 | The row has its record `audio/records/<id>.md` | 130 of 130 | none |
 | The record holds a line for length, no clipping, not silent and the row's own kind (one, perf or loop) | 130 of 130 | none |
 | The manifest says the shipped piece's machine checks are passed | 303 of 303 | none |
-| The file that ships is read back from disk (decodes, length, sounds where its source does) | 1268 of 1268 | none |
+| The file that ships is read back from disk (decodes, length, sounds where its source does) | 1270 of 1270 | none |
 | Loops: the join passes on the take | 13 of 13 | none |
 | Loops: the join is proven on the file that ships, in both sets | 13 of 13 | none |
 | Blind description by a tool on the record (`sounds-heard.json`) | 207 of 298 | fan.tick.take1.remake.wav, cigar.ash.piece1.note.wav, cigar.ash.piece2.note.remake.wav, cigar.ash.piece3.note.wav, peanut.ashtray.piece1.note.remake.wav, watch.button.piece1.note.wav, watch.button.piece1.note.remake.wav, menu.pick.piece1.wav, menu.pick.piece2.wav, menu.tap.piece1.wav, menu.tap.piece2.wav, menu.tap.piece3.wav, menu.tap.piece4.wav, shop.under.take1.wav, shop.under.take2.wav, shop.slide.piece1.wav, shop.slide.piece2.wav, shop.slide.piece3.wav, darts.board.piece1.wav, darts.board.piece2.wav, darts.board.piece3.wav, darts.board.piece4.wav, darts.wall.piece1.wav, darts.wall.piece2.wav, darts.wall.piece3.wav, darts.bounce.piece1.wav, darts.bounce.piece2.wav, ball.floor.piece1.wav, ball.floor.piece2.wav, ball.floor.piece3.wav, ball.floor.piece4.wav, ball.table.piece1.wav, ball.table.piece2.wav, ball.table.piece3.wav, ball.wall.piece1.wav, ball.wall.piece2.wav, ball.wall.piece3.wav, ball.head.piece1.wav, ball.head.piece2.wav, coins.break.take1.wav, coins.scatter.take1.wav, coins.scatter.take2.wav, coins.single.piece1.wav, coins.single.piece2.wav, coins.single.piece3.wav, camera.shot.take1.remake.wav, camera.shot.take2.wav, camera.charge.take1.wav, camera.print.piece1.wav, camera.print.piece2.wav, tape.buttons.piece1.wav, tape.buttons.piece2.wav, tape.buttons.piece3.wav, tape.buttons.piece4.wav, tape.hiss.take1.wav, spray.burst.piece1.wav, spray.burst.piece2.wav, spray.burst.piece3.wav, spray.stream.take1.wav, spray.shake.piece1.wav, spray.shake.piece2.wav, fire.ball.take1.wav, fire.ball.take2.wav, flare.strike.take1.wav, flare.burn.take1.wav, crackers.fuse.take1.wav, crackers.string.take1.wav, crackers.string.take2.wav, crackers.single.piece1.wav, crackers.single.piece2.wav, crackers.single.piece3.wav, rocket.skitter.take1.wav, ext.pin.piece1.wav, ext.pin.piece2.wav, ext.start.take1.wav, ext.blast.take1.wav, ext.end.take1.wav, ext.down.piece1.wav, ext.down.piece2.wav, clip.on.take1.wav, clip.buzz.take1.wav, clip.cut.take1.wav, clip.off.take1.wav, tonic.open.piece1.wav, tonic.open.piece2.wav, tonic.splash.take1.wav, tonic.splash.take2.wav, tonic.grow.take1.wav, tonic.grow.take2.wav, drop.can_floor.piece1.wav, drop.can_floor.piece2.wav |
-| Voice: the speech-to-text check on the record (`words-heard.json`) | 331 of 331 | none |
-| Voice: the timing check on the record | 331 of 331 recorded; 323 passed | not passed, shipped as they came (Decision B48): A3.16, A5.07, A9.11, A9.20, A13.06, B6.04, C11.06, D1.13 |
+| Voice: the speech-to-text check on the record (`words-heard.json`) | 332 of 332 | none |
+| Voice: the timing check on the record | 332 of 332 recorded; 324 passed | not passed, shipped as they came (Decision B48): A3.16, A5.07, A9.11, A9.20, A13.06, B6.04, C11.06, D1.13 |
 
 - Takes that ship though their own ledger note names a check not passed, each passed by a road at no cost that the note or the row's record names: 15.
   - `bed.neon.take1.remake.wav`: failed check, not silent; format pcm_48000; account before 99992; charged by the API's header; the account dropped 0; kept bed.neon.take1.remake.wav; checks passed
@@ -73,9 +73,9 @@ Kept takes that ship: 298 source files of 130 rows; shipped files read: 1268 (tw
 
 ## 4. The ledger
 
-- Rows (calls): 584. Credits charged, summed row by row: 17207. The last row's running total: 17207. They agree. Cap: 25000; at or under it.
-- Rows that name a kept file: 582. Kept takes that ship and have no ledger row: 0.
-- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 3205 of the 17207 spent, in 70 ledger rows.
+- Rows (calls): 585. Credits charged, summed row by row: 17236. The last row's running total: 17236. They agree. Cap: 25000; at or under it.
+- Rows that name a kept file: 583. Kept takes that ship and have no ledger row: 0.
+- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 3205 of the 17236 spent, in 70 ledger rows.
 
 ## 5. The music lines
 
@@ -83,7 +83,7 @@ Kept takes that ship: 298 source files of 130 rows; shipped files read: 1268 (tw
 
 ## 6. The list of things to listen to first, as the manifest has it
 
-262 entries. By their order:
+263 entries. By their order:
 
 - 3: a take the manager's written answer puts at the head of the list (kit/addenda/009, section 6, M28 and M30; Decision B43): `glass.tip.1`, `glass.tip.2`, `liquid.thrown.1`
 - 1: a first take that ships in place of a remake bought on a description alone (kit/addenda/009, section 7, M26): `beer.cap.1`
@@ -93,6 +93,6 @@ Kept takes that ship: 298 source files of 130 rows; shipped files read: 1268 (tw
 - 19: a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24): `A1.01`, `A1.02`, `A4.07`, `A5.07`, `A5.08`, `A5.09`, `A6.05`, `A6.12`, `A6.18`, `A9.22`, `A10.22a`, `A13.01`, `B5.04`, `D2.02`, `D2.04`, `D2.10`, `D3.07`, `E1.06`, `E4.08`
 - 1: a bed listed for its level: the list's number for it changed by the manager's call M42; no file changed: `bed.room_tone`
 - 68: the blind descriptions only miss the thing in sounds_like (one line a row): `bed.fan_motor`, `neon.flicker.1`, `bed.street`, `bed.radio_static`, `cards.riffle.2`, `cards.deal.1`, `cards.toss.2`, `cards.flip.1`, `cards.pickup.1`, `cards.slide.1`, `cards.floor`, `money.push.1`, `money.drop.1`, `money.rake.1`, `money.roll.1`, `money.handle.1`, `money.jacket.2`, `table.knock.1`, `keys.drop.1`, `keys.handle.1`, `table.slap.1`, `card.ranking.1`, `glass.down_felt.1`, `glass.down_wood.1`, `glass.clink.1`, `pour.short.2`, `pour.glug.1`, `pour.end.1`, `pour.overflow`, `bottle.down.2`, `beer.crate.1`, `beer.down.1`, `glass.bounce.1`, `liquid.thrown.2`, `lighter.open.2`, `lighter.strike.2`, `lighter.miss.1`, `lighter.flame`, `cigar.draw.2`, `cigar.cut.1`, `peanut.crack.1`, `peanut.bowl.1`, `peanut.crunch.1`, `peanut.head.1`, `peanut.leather.1`, `peanut.plop.1`, `peanut.ashtray.2`, `peanut.land.1`, `dice.roll.2`, `dice.shake.1`, `lamp.chain.1`, `lamp.swing`, `chair.creak.1`, `chair.scrape.1`, `cloth.leather.1`, `cloth.wool.1`, `cloth.satin.1`, `beads.click.1`, `felt.brush.1`, `drop.felt.1`, `drop.metal_floor.1`, `drop.plastic_floor.1`, `drop.wall.1`, `hit.slap.1`, `hit.pat.1`, `hit.head_pat.1`, `hit.body.1`, `hair.ruffle.1`
-- 119: a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48): `A1.10`, `A2.07`, `A3.02`, `A3.16`, `A4.09`, `A5.05`, `A5.13`, `A5.15`, `A5.16`, `A5.21`, `A5.26`, `A5.33`, `A6.04`, `A6.07`, `A6.22`, `A6.23`, `A6.33`, `A6.38`, `A6.45`, `A6.54`, `A6.56`, `A6.64`, `A6.70`, `A6.76`, `A6.79`, `A6.82`, `A7.05`, `A7.11`, `A7.14`, `A7.19`, `A8.10`, `A9.01`, `A9.05`, `A9.11`, `A9.20`, `A9.24`, `A9.26`, `A9.28`, `A9.30`, `A9.31`, `A10.08`, `A10.13`, `A10.20`, `A10.22`, `A10.27`, `A10.38`, `A10.39`, `A11.11`, `A12.09`, `A13.04`, `A13.06`, `A13.08a`, `B1.03`, `B1.06`, `B1.09`, `B1.10`, `B1.11`, `B2.03`, `B2.04`, `B2.13`, `B3.07`, `B5.07`, `B6.01`, `B6.08`, `B11.05`, `B12.06`, `B12.09`, `B12.10`, `B13.05`, `C2.10`, `C3.09`, `C6.24`, `C7.02`, `C7.05`, `C11.01`, `C11.05`, `C11.06`, `C11.08`, `C11.14`, `C14.02`, `C14.03`, `C14.04`, `D1.01`, `D1.02`, `D1.03`, `D1.04`, `D1.11`, `D1.13`, `D1.14`, `D1.42`, `D1.46`, `D1.105`, `D1.106`, `D1.107`, `D1.124`, `D1.125`, `D1.150`, `D2.08`, `D2.12`, `D2.71`, `D2.73`, `D2.76`, `D2.78`, `D2.80`, `D2.82`, `D2.83`, `D2.110`, `D3.08`, `D3.27`, `D4.02`, `D5.08`, `D5.08a`, `E1.08`, `E1.10`, `E1.12`, `E2.02`, `E4.06`, `E4.09`, `E9.01`
+- 120: a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48): `A1.10`, `A2.07`, `A3.02`, `A3.16`, `A4.09`, `A5.05`, `A5.13`, `A5.15`, `A5.16`, `A5.21`, `A5.26`, `A5.33`, `A6.04`, `A6.07`, `A6.22`, `A6.23`, `A6.33`, `A6.38`, `A6.45`, `A6.54`, `A6.56`, `A6.64`, `A6.70`, `A6.76`, `A6.79`, `A6.82`, `A7.05`, `A7.11`, `A7.14`, `A7.19`, `A8.10`, `A9.01`, `A9.05`, `A9.11`, `A9.20`, `A9.24`, `A9.26`, `A9.28`, `A9.30`, `A9.31`, `A9.34`, `A10.08`, `A10.13`, `A10.20`, `A10.22`, `A10.27`, `A10.38`, `A10.39`, `A11.11`, `A12.09`, `A13.04`, `A13.06`, `A13.08a`, `B1.03`, `B1.06`, `B1.09`, `B1.10`, `B1.11`, `B2.03`, `B2.04`, `B2.13`, `B3.07`, `B5.07`, `B6.01`, `B6.08`, `B11.05`, `B12.06`, `B12.09`, `B12.10`, `B13.05`, `C2.10`, `C3.09`, `C6.24`, `C7.02`, `C7.05`, `C11.01`, `C11.05`, `C11.06`, `C11.08`, `C11.14`, `C14.02`, `C14.03`, `C14.04`, `D1.01`, `D1.02`, `D1.03`, `D1.04`, `D1.11`, `D1.13`, `D1.14`, `D1.42`, `D1.46`, `D1.105`, `D1.106`, `D1.107`, `D1.124`, `D1.125`, `D1.150`, `D2.08`, `D2.12`, `D2.71`, `D2.73`, `D2.76`, `D2.78`, `D2.80`, `D2.82`, `D2.83`, `D2.110`, `D3.08`, `D3.27`, `D4.02`, `D5.08`, `D5.08a`, `E1.08`, `E1.10`, `E1.12`, `E2.02`, `E4.06`, `E4.09`, `E9.01`
 - 2: a voice row passed, a breath syllable heard where it asks for a wordless sound (Decision B39): `A6.66`, `A7.09`
 
