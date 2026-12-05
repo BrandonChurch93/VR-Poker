@@ -1,0 +1,211 @@
+{
+ "F3": {
+  "darkDiscsApartPx": 182.8,
+  "cheekbones": {
+   "leftPx": 89,
+   "rightPx": 511,
+   "widthShare": 2.2895
+  },
+  "mouth": {
+   "leftPx": 99,
+   "rightPx": 503,
+   "widthShare": 2.1918
+  },
+  "jawCorners": {
+   "leftPx": 118,
+   "rightPx": 482,
+   "widthShare": 1.9748
+  },
+  "stations": {
+   "0": {
+    "pictureLeftMm": 104.0,
+    "pictureRightMm": 103.5,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   },
+   "20": {
+    "pictureLeftMm": 105.5,
+    "pictureRightMm": 105.5,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   },
+   "40": {
+    "pictureLeftMm": 127.5,
+    "pictureRightMm": 112.0,
+    "endsAt": [
+     "hair or ground",
+     "crease before the ear"
+    ]
+   },
+   "60": {
+    "pictureLeftMm": 120.0,
+    "pictureRightMm": 121.5,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   },
+   "80": {
+    "pictureLeftMm": 102.5,
+    "pictureRightMm": 103.0,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   },
+   "100": {
+    "pictureLeftMm": 99.0,
+    "pictureRightMm": 99.5,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   },
+   "120": {
+    "pictureLeftMm": 93.5,
+    "pictureRightMm": 93.0,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   },
+   "140": {
+    "pictureLeftMm": 84.0,
+    "pictureRightMm": 85.5,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   },
+   "160": {
+    "pictureLeftMm": 77.5,
+    "pictureRightMm": 74.0,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   }
+  },
+  "chin": {
+   "rowPx": 559,
+   "belowEyeLineShare": 1.6764,
+   "brightnessFallOf255": 14.7
+  },
+  "fringe": {
+   "rowPx": 112,
+   "aboveEyeLineShare": 0.7487
+  }
+ },
+ "render": {
+  "darkDiscsApartPx": 185.0,
+  "cheekbones": {
+   "leftPx": 48,
+   "rightPx": 550,
+   "widthShare": 2.7235
+  },
+  "mouth": {
+   "leftPx": 97,
+   "rightPx": 502,
+   "widthShare": 2.1973
+  },
+  "jawCorners": {
+   "leftPx": 117,
+   "rightPx": 483,
+   "widthShare": 1.9857
+  },
+  "stations": {
+   "0": {
+    "pictureLeftMm": 81.5,
+    "pictureRightMm": 80.5,
+    "endsAt": [
+     "crease before the ear",
+     "crease before the ear"
+    ]
+   },
+   "20": {
+    "pictureLeftMm": 127.5,
+    "pictureRightMm": 127.0,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   },
+   "40": {
+    "pictureLeftMm": 105.0,
+    "pictureRightMm": 103.5,
+    "endsAt": [
+     "crease before the ear",
+     "crease before the ear"
+    ]
+   },
+   "60": {
+    "pictureLeftMm": 102.5,
+    "pictureRightMm": 107.5,
+    "endsAt": [
+     "crease before the ear",
+     "hair or ground"
+    ]
+   },
+   "80": {
+    "pictureLeftMm": 103.5,
+    "pictureRightMm": 102.5,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   },
+   "100": {
+    "pictureLeftMm": 100.5,
+    "pictureRightMm": 100.0,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   },
+   "120": {
+    "pictureLeftMm": 94.5,
+    "pictureRightMm": 93.5,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   },
+   "140": {
+    "pictureLeftMm": 85.0,
+    "pictureRightMm": 84.0,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   },
+   "160": {
+    "pictureLeftMm": 77.0,
+    "pictureRightMm": 76.0,
+    "endsAt": [
+     "hair or ground",
+     "hair or ground"
+    ]
+   }
+  },
+  "chin": {
+   "rowPx": 531,
+   "belowEyeLineShare": 1.5245,
+   "brightnessFallOf255": 14.1
+  },
+  "fringe": {
+   "rowPx": 112,
+   "aboveEyeLineShare": 0.7487
+  }
+ },
+ "renderOverF3": {
+  "cheekbones": 1.1896,
+  "mouth": 1.0025,
+  "jawCorners": 1.0055,
+  "chin": 0.9094,
+  "fringe": 1.0
+ }
+}

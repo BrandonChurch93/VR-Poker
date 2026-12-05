@@ -1,0 +1,351 @@
+{
+ "commit": "bd2456d755269f189df9acdb06b91c13130ac864",
+ "changes": 0,
+ "what": "B515 (2): the fold under the chin. The crease pressed into the marks picture is out; underJaw's reach toward the front is one curve; the moves of the spread points are spread in every shape.",
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "MEASURED": {
+  "stations": {
+   "rule": "measure_face.py --stations on the rest pair: half-width in mm [picture's left, picture's right] at each height under the eye line",
+   "F3": {
+    "80": [
+     102.5,
+     103.0
+    ],
+    "100": [
+     99.0,
+     99.5
+    ],
+    "120": [
+     93.5,
+     93.0
+    ],
+    "140": [
+     84.0,
+     85.5
+    ],
+    "160": [
+     77.5,
+     74.0
+    ]
+   },
+   "built": {
+    "80": [
+     103.5,
+     102.5
+    ],
+    "100": [
+     100.5,
+     100.0
+    ],
+    "120": [
+     94.5,
+     93.5
+    ],
+    "140": [
+     85.0,
+     84.0
+    ],
+    "160": [
+     77.0,
+     76.0
+    ]
+   },
+   "builtBefore_5d80a808": "the same ten numbers (the half-widths are not changed)",
+   "widestGapMm": 2.0
+  },
+  "underChinAtTheMiddleLine": {
+   "rule": "the file's skin points within 1.2 mm of the middle: [mm under the eye line, mm in front of the eyes' centres]",
+   "built": [
+    [
+     130,
+     43.0
+    ],
+    [
+     135,
+     43.7
+    ],
+    [
+     138,
+     43.8
+    ],
+    [
+     142,
+     43.3
+    ],
+    [
+     146,
+     42.2
+    ],
+    [
+     150,
+     41.1
+    ],
+    [
+     155,
+     39.0
+    ],
+    [
+     158,
+     37.5
+    ],
+    [
+     161,
+     35.4
+    ],
+    [
+     165,
+     32.8
+    ],
+    [
+     169,
+     29.5
+    ],
+    [
+     173,
+     25.3
+    ],
+    [
+     179,
+     19.7
+    ]
+   ],
+   "builtBefore_5d80a808_every3mm": "44 at 135, 43 at 141, 42 at 147, 41 at 150, 37 at 153, 37 at 156, 36 at 159, 35 at 162, 32 at 165, 27 at 168 (a step of 4 mm between 150 and 153 and a corner at 162)"
+  },
+  "jawOpenMovesOfNeighboursUnderTheChin": {
+   "before": "at the middle, points 141 to 146 mm under the eye line went 21.8, 22.5, 30.5, 25.8, 24.4 mm back in the laugh's mix",
+   "after": "fitted.underJawMovesSpread: 564 points, 49 shapes, jawOpen changed most, by up to 8.11 mm"
+  },
+  "bareNeckFromTheSeat": {
+   "rule": "seat_neck_3x picture, 6 px a mm: rows of the body's own neck (lighter, about 212,170,148) between the under-chin's lower outline and the shirt's neck line, on five columns",
+   "rows": {
+    "900": [
+     961,
+     1045
+    ],
+    "1000": [
+     955,
+     1039
+    ],
+    "1050": [
+     949,
+     1033
+    ],
+    "1100": [
+     949,
+     1022
+    ],
+    "1150": [
+     937,
+     1009
+    ]
+   },
+   "mm": [
+    14.0,
+    14.0,
+    14.0,
+    12.2,
+    12.0
+   ]
+  },
+  "laughBar": {
+   "1 eye opening, laugh over rest": {
+    "sheet": 0.703,
+    "built": 0.705,
+    "builtBefore_5d80a808": 0.705
+   },
+   "1b eye seen over seven columns, laugh over rest": {
+    "sheet": 0.781,
+    "built": 0.808,
+    "builtBefore_5d80a808": 0.808
+   },
+   "2 mouth opening, width over height": {
+    "sheet": 3.11,
+    "built": 3.03,
+    "builtBefore_5d80a808": 3.07
+   },
+   "3 lower teeth, pixels and whether on the middle column": {
+    "sheet": [
+     454,
+     true
+    ],
+    "built": [
+     870,
+     true
+    ],
+    "builtBefore_5d80a808": [
+     877,
+     true
+    ]
+   },
+   "4 mustache top less nose base, mm": {
+    "sheet": 3.5,
+    "built": 2.0,
+    "builtBefore_5d80a808": 2.0
+   },
+   "5 bow: end less middle lower edge, mm (picture's left)": {
+    "sheet": 21.5,
+    "built": 23.0,
+    "builtBefore_5d80a808": 23.0
+   },
+   "6 mouth's width over the face's width on the corners' row": {
+    "sheet": 0.496,
+    "built": 0.478,
+    "builtBefore_5d80a808": 0.484
+   }
+  },
+  "files": {
+   "film": {
+    "bytes": 9232484,
+    "points": 29628,
+    "shapeNames": 67,
+    "extra": []
+   },
+   "rough": {
+    "bytes": 2929060,
+    "points": 7952,
+    "shapeNames": 67,
+    "extra": []
+   }
+  },
+  "passingThrough": 0,
+  "mustache": {
+   "worstSlideOnTheLipMm": 9.26,
+   "worstSlideShape": "mouthSmileRight",
+   "skinComesThrough": {
+    "worstShape": null,
+    "points": 0,
+    "deepestMm": 0.0,
+    "shapes": []
+   },
+   "worstStretch": [
+    "mouthClose",
+    4.757
+   ],
+   "worstSqueeze": [
+    "mouthFrownRight",
+    0.099
+   ]
+  },
+  "jawOpenStretch": {
+   "worstStretch": 47.69,
+   "worstSqueeze": 0.324,
+   "stretch99": 2.887,
+   "squeeze01": 0.564,
+   "stretchedShare": 0.1498,
+   "squeezedShare": 0.0901
+  },
+  "jawOpenAndMouthCloseTogether": {
+   "mustacheSlideOnLipMm": 8.33,
+   "mustacheSlideOnLipMeanMm": 3.72,
+   "mustacheEndsPartingMm": 22.59,
+   "mustachePointsUnderSkin": 14,
+   "mustacheEdgeLiftMm": 5.27,
+   "skinStretch": {
+    "worstStretch": 15.094,
+    "worstSqueeze": 0.045,
+    "stretch99": 3.594,
+    "squeeze01": 0.309,
+    "stretchedShare": 0.2105,
+    "squeezedShare": 0.1328
+   },
+   "mustacheStretch": {
+    "worstStretch": 6.343,
+    "worstSqueeze": 0.298,
+    "stretch99": 1.993,
+    "squeeze01": 0.623,
+    "stretchedShare": 0.254,
+    "squeezedShare": 0.0615
+   },
+   "eachAlone": {
+    "jawOpen": {
+     "mustacheSlideOnLipMm": 3.33,
+     "skinStretch": {
+      "worstStretch": 47.689,
+      "worstSqueeze": 0.118,
+      "stretch99": 3.159,
+      "squeeze01": 0.445,
+      "stretchedShare": 0.2067,
+      "squeezedShare": 0.1151
+     },
+     "mustacheStretch": {
+      "worstStretch": 2.247,
+      "worstSqueeze": 0.321,
+      "stretch99": 1.831,
+      "squeeze01": 0.626,
+      "stretchedShare": 0.1925,
+      "squeezedShare": 0.0188
+     }
+    },
+    "mouthClose": {
+     "mustacheSlideOnLipMm": 8.47,
+     "skinStretch": {
+      "worstStretch": 35.342,
+      "worstSqueeze": 0.043,
+      "stretch99": 4.06,
+      "squeeze01": 0.327,
+      "stretchedShare": 0.1239,
+      "squeezedShare": 0.0799
+     },
+     "mustacheStretch": {
+      "worstStretch": 4.757,
+      "worstSqueeze": 0.338,
+      "stretch99": 1.72,
+      "squeeze01": 0.656,
+      "stretchedShare": 0.1567,
+      "squeezedShare": 0.0769
+     }
+    }
+   },
+   "toothGumOrTongueInSkin": {
+    "teeth_upper": {
+     "points": 0,
+     "deepestMm": 0.0
+    },
+    "teeth_lower": {
+     "points": 0,
+     "deepestMm": 0.0
+    },
+    "gums": {
+     "points": 0,
+     "deepestMm": 0.0
+    }
+   }
+  },
+  "profileAgainstP3ByHeightMm": {
+   "-120": 2.4,
+   "-130": 0.9,
+   "-140": -2.4,
+   "-150": -4.4,
+   "-158": -6.1,
+   "-163": -13.0
+  },
+  "tests": "npx vitest run --project unit pipeline/heads/donnie: 12 passed of 12"
+ },
+ "notYetAsTheSheet": [
+  "rest, front: no crease; a step of tone runs across at the chin's lower edge (about 133 mm under the eye line), light above and darker under with a hard edge, where F3's chin turns under softly and carries a small dimple (no dimple built)",
+  "laugh: one curved line still shows under the chin where the dropped chin meets the skin under it; F3's laughing chin is round with a dimple and soft shade at the jowls; the lower lip still comes to a point",
+  "side: the under-chin is one curve from the chin back; against P3 the profile fit under the chin reads -2.4 mm at 140 under, -4.4 at 150, -6.1 at 158 (built behind P3; -2.0, -3.3, -5.4 before); the dip between lip and chin is deeper than P3's",
+  "from the seat: 12 to 14 mm of the body's own neck shows between the under-chin and the shirt's neck line, lighter than the head's skin beside it; the collar stands off the neck at his left",
+  "the neck's lower edge is still sawn (its level cut is the next commit)"
+ ]
+}
