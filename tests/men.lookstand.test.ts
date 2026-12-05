@@ -119,8 +119,17 @@ const nightOf = (seed: number): Read => {
  * before it, 4e82cd12; 15 / 31 / 38 on its merge, 07021917: MEASURED). Its reason, STATED by the faces' owner: Sal's
  * pendingLaugh is queued after a pot push (src/scenes/sal/puppet/system.ts), which moves the men's night. The
  * standing chains are unmoved: tests/men.rowswhole.test.ts 3 of 3 on d4af5470 (MEASURED).
+ * COUNTED BY HAND BY THE JOINER (the lead's B835 (5)) on the join's batch for the eleventh whole test at df15152f,
+ * MEASURED Dec 5, 2026, 2:15 PM MT: 17 / 30 / 35 on seeds 2 / 3 / 1987 where 15 / 31 / 38 stood (seed 2 up 2, seed
+ * 3 down 1, seed 1987 down 3); wrong=0 and big===bigOld on all three. The count moved three times inside the
+ * batch, each MEASURED on the join's own merges: 22 / 27 / 38 on 656f5a01 (Sal's f4ddd9d4 merged, with the table's
+ * 6a54a970, the hands' d8774e92, the shop's 753ab209 and the light's aeb730f9 under it: which of the five, not
+ * isolated); 19 / 27 / 39 on a6053796 (Sal's b5a45067 and the faces' f10af3e2 merged), the same on 5a91b0cf (the
+ * sound's b7330004) and on 7e7cf896 (the men's 3d4e0993); 17 / 30 / 35 on 129f4152 (Sal's aec69cdb merged; 19 / 27
+ * / 39 still on 02a42cb2, the merge before it) and on df15152f. No mover has said why; the count moves with any change that moves
+ * the men's night.
  */
-const PINNED: Record<number, number> = { 2: 15, 3: 31, 1987: 38 };
+const PINNED: Record<number, number> = { 2: 17, 3: 30, 1987: 35 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {
