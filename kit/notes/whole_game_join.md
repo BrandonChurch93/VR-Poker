@@ -688,3 +688,129 @@ Named by builders after this tree was made, not taken: the words' `3b49f911` and
 - MEASURED (luma of the 8-bit picture): left mean 9.46, top 143, 167,971 pixels over luma 2 (18.2% of the frame), 108,345 over luma 30, in the box x 161 to 1105, y 0 to 555, their mean 51.8; 1,028 triangles in 6 draws. Right: mean 1.93, top 77, 101,989 pixels over luma 2 (11.1%), 16,664 over luma 30, box x 283 to 974, y 0 to 467, their mean 17.2; 964 triangles in 6 draws.
 - What differs between the two trees for the smoke: `config/look.json` 24 lines in, 14 out (`fromY` 1.38 to 1.35, `acrossM` 1.3 to 1.35, sheet `density` 0.03 to 0.058, `wisp` 0.6 to 0.52, a thread's start, a new key `driftM`, `highM` 0.55 to 0.62, the width pair 0.006/0.05 to 0.008/0.085, `swayM` 0.035 to 0.055, `wavesPerM` 5.5 to 9.0, thread `density` 0.5 to 0.36, `segments` 40 to 48) and `src/world/smoke.ts` (139 lines). The new code reads `driftM`, so the old numbers cannot be put under the new code as they are. Neither picture is called nearer the approved one by me.
 - `tests/table.dealjoin.test.ts` alone on `f75ff834`, nothing heavy beside it but the probes: the B161 test 647.8 s, "Test timed out in 300000ms"; 1 failed, 4 passed; 675.7 s in all.
+
+
+## Dec 4, 10:06 to 10:45 PM MT: B448 (2) and (6), the words' placer joined, the fifth round's whole test begun
+
+Every number here is MEASURED by me unless marked STATED.
+
+### The join's tip
+
+- `ff092edc9bdcc4d357acd6160d60d6d82f6761b4`: merge of the words' `fc9ce64b` (the placer's mend, B447; with `3b49f911` and `6c47a435` before it) onto `da1307a7`, on the lead's ruling B455. The builder named it with tsc 0 on its own merge and its run of the three whole-night files (STATED by `page_perf_join50`, 10:28 PM MT), as B446 (3) asks.
+- `tsc --noEmit`: exit 0 on `fc9ce64b` alone, exit 0 on the merge.
+- Conflicts, two files. `src/ui/placer.ts`: the words' side, with the join's `cardOff` kept in `clearOfProjected` and the join's step `[headRoomDegrees / 2, heldBounds]` kept in the list (the builder's own note). `src/scenes/table/draw.ts`: the table's face built once in `buildTable` is kept, and the words' rough tier of 2 by 2 segments is written into its one `PlaneGeometry` line.
+- Files of `fc9ce64b` outside the words' folders (B459 4): `src/scenes/table/draw.ts` (the table's). One line sent to `table_builder_twenty`, 10:38 PM MT.
+- `a028a3d9a927a51557ad9930be201f5aec7d756d`: the same code, with four rows of the parts register written (below).
+
+### The probe on `ff092edc` (20,000 ticks, `night.first`, seed 2, capture, autoplay; us a tick)
+
+| | `950a12a1` | `f75ff834` | `ff092edc` |
+|---|---|---|---|
+| whole tick | 339.2 | 2,636.4 | 342.2 |
+| `ui` | 110.5 | 2,380.2 | 92.8 |
+| `ui`, one line speaking (11,696 ticks) | 187.9 | 4,068.3 | 158.0 |
+
+A render job (the film per-unit count) was running on the machine during the probe on `ff092edc`.
+
+### The three whole-night files on `ff092edc`, run together, no limit touched
+
+| file | passed | file's time | the long tests |
+|---|---|---|---|
+| `tests/table.dealjoin.test.ts` | 5 of 5 | 93.6 s | B161 test 83.3 s (limit 300 s) |
+| `tests/shop.economy-stress.test.ts` | 4 of 4 | 105.8 s | 37.7 s (limit 60 s), 67.6 s (limit 90 s) |
+| `tests/hands.playthrough.test.ts` | 4 of 5 | 53.0 s | line 513, `houseCardMovedPoker`: expected true to be false |
+
+### `houseCardMovedPoker` (B455 2)
+
+- Not the fourth round's one failure: that was `tests/hands.gestures.test.ts` (the watch test); `tests/hands.playthrough.test.ts` passed 5 of 5 on `cf6bd1b1` in that whole test (100.2 s).
+- The one test alone: passes on `cf6bd1b1` (15.3 s); fails on `38e5d628` (16.4 s), the merge of the shop's `7511cb53`. So it fails since the shop's merge.
+- Read in the code: the shop raises `buy.card` through the game as the player's thing, which puts an entry with `do: "thing"` on `world.hands.moves` when the house card is taken up; the test's line 301 counts any new entry there.
+- My targeted run on `f75ff834` showed 1 of 5 failed in this file and my 9:58 PM MT report did not name it: my miss. The lead (B459 2): ruled already in B450 (3); the mend is the hands' own, on their commit.
+
+### The whole test of the fifth round
+
+Started 10:33 PM MT on `ff092edc`, alone on the machine (the film per-unit count was stopped for it and is owed again on this tip). Log `/tmp/npmtest5.log`. Its numbers go in the next entry.
+
+### B448 (2): four code rows written `built`
+
+The road (B448 1): rows edited by hand (state, files, one history entry with `by`), then `node parts/make-parts.mjs` with no flag; `node parts/make-parts.mjs --check` exit 0. No `--rehash`. No stand-in hash touched. Commit `a028a3d9`.
+
+Rows: `code.how-sal-plays`, `code.how-vince-plays`, `code.how-donnie-plays` (file `src/game/men.ts`; numbers in config `game.men`) and `code.talk-engine` (22 files of `src/talk/`). `by`: "whole_game_joiner on the lead's ruling B448".
+
+`npm run parts -- --unit code` on the join (`a028a3d9`), its output:
+
+```
+PASS  the register: parts/PARTS.json, 1836 rows, every row in the shape of src/core/CONTRACT.md, section F
+FAIL  code: 4 of 6 parts pass; 2 in state stand-in
+      code.rules-of-the-game: its state is stand-in
+      code.engine-and-frame-interface: its state is stand-in
+PASS  flags in src: 213 stand-in calls, every id in the register
+NOT MEASURED  code, no flagged pixel in the standins view: give the unit's stills drawn with --diagnostic standins as --standins
+Parts, code: FAIL, 4 of 6 parts pass. Record: out/work/parts/parts.code.json
+```
+
+Counts now: 1,836 rows; 1,832 stand-in, 4 built.
+
+#### The tests that hold them, and each broken on purpose
+
+Tests run on `f75ff834` (`src/game/`, `src/talk/` and these test files are the same on `ff092edc`): `tests/game.rules.test.ts` 75 of 75; `tests/game.hands.test.ts` 25 of 25; `tests/game.night.test.ts` 23 of 23; `tests/game.sim.test.ts` 5 of 5; `tests/talk-moments.test.ts` 21; `tests/talk-parts.test.ts` 27; `tests/talk-rules.test.ts` 23; `tests/talk-table.test.ts` 10; `tests/talk.ahead.test.ts` 14; `tests/talk.wordtimes.test.ts` 5 (100 of 100).
+
+`tests/talk-system.test.ts` on `f75ff834`: 2 of 22 failed on their time (182 s and 224 s), file 606 s, with four other jobs on the machine; that was the words' `ui` step, not the talk. It passed 22 of 22 (63.9 s) and `tests/talk.siren.test.ts` 13 of 13 (306.9 s) in the fourth round's whole test on `cf6bd1b1`. Both run again in the fifth round's whole test.
+
+Each trial: one line changed in a scratch tree at `f75ff834`, the tests run, the line put back. Nothing committed.
+
+| trial | file | the change | tests run | failed |
+|---|---|---|---|---|
+| Sal's draw | `src/game/men.ts` | bluffing, he takes three in place of one | `game.rules` | 2 of 75 |
+| Vince's draw | `src/game/men.ts` | Vince draws as Donnie | `game.rules` | 1 |
+| Donnie's draw 1 | `src/game/men.ts` | no chase of any straight | `game.rules` | 1 |
+| Donnie's draw 2 | `src/game/men.ts` | no chase of three of a suit | `game.rules` | 1 |
+| the bluff | `src/game/men.ts` | the chance halved (all three men) | `game.rules` | 5 |
+| the loose call | `src/game/men.ts` | turned round | `game.rules` | 11 |
+| what Vince sees | `src/game/men.ts` | left unread | `game.rules` | 2 |
+| a condition | `src/talk/conditions.ts` | `phase=late` turned round | the six talk files | 4 of 100 |
+| the lockout | `src/talk/engine.ts` | taken out of the choice of a line | the six | 7 |
+| a talking man moves | `src/talk/engine.ts` | `mayMove` lets him | the six | 3 |
+| the silent length | `src/talk/captions.ts` | halved | the six | 5 |
+| a trigger | `src/talk/triggers.ts` | first night's condition turned round | the six | 4 |
+| the memory | `src/talk/facts.ts` | version 2 asked for | the six | 2 |
+| the sip window | `src/talk/tuning.ts` | 60 s made 6 s | the six | 1 |
+| stale, the number | `src/talk/tuning.ts` | `staleSeconds` 4 made 400 | the six | 0 |
+| stale, the drop | `src/talk/engine.ts` | a waiting moment of level 3 or 4 never dropped | the six | 0 |
+| under the line | `src/talk/tuning.ts` | `underLineAt` 0.5 made 0.95 | the six | 0 |
+| `isLineId` | `src/talk/ids.ts` | true for any string | the six | 0 |
+
+The six: `talk-moments`, `talk-rules`, `talk-parts`, `talk.ahead`, `talk.wordtimes`, `talk-table`. Not run in the trials: `talk-system` and `talk.siren` (minutes each; held back for the whole test). `tests/talk-system.test.ts:45` tests `isLineId` by name. No test file of the tree names the stale drop (a search for "stale" in `tests/talk*` finds nothing). So two behaviours of the talk engine have no test that fails when they are broken, by these trials: the stale drop (kit/11, section 4, rule 1) and where in the line a sound under it starts. UNKNOWN until those two trials are run against `talk-system` and `talk.siren`.
+
+### B455 (3): the rows' breaking after `138147c0`
+
+Counted over the 598 spoken lines of `script/lines.json`, by the code on `ff092edc` and by `src/talk/captions.ts` as it was before `138147c0`, both with no word times (config `captions.maxLines` 2, `charactersPerLine` 38):
+
+| | before `138147c0` | on `ff092edc` |
+|---|---|---|
+| rows in all | 794 | 977 |
+| lines shown in 1 part | 584 | 525 |
+| lines shown in 2 parts | 14 | 73 |
+| lines in 3 or more parts | 0 | 0 |
+| parts with more rows than `maxLines` | 0 | 0 |
+| rows wider than 14.5 capital heights | 220 | 0 |
+| the widest row | 21.10 (`C6.03`) | 14.48 (`G3.14`, 27 characters) |
+
+- 59 lines are shown in more parts than before, none in fewer; 185 lines break at other places than before, 413 at the same.
+- The longest line: `E2.04` (Sal), 92 characters: 2 parts of 2 rows each.
+- No line breaks into more rows than a plate holds: a longer line is shown in more plates, each for its share of the line's time.
+- What the talk's own tests hold, by trials in the scratch tree: a part with more rows than `maxLines` fails `tests/talk-parts.test.ts` (1 test); the parts' times out of step fail the same test (1 test); the row's width in characters is held there too. The rendered width (14.5) is held by NO talk test (the trial with the width taken out of `rowFits`: the six talk files 100 of 100 passed); it is held by the words' `tests/ui.lettering.test.ts` (1 failed in that trial).
+- So `src/talk/captions.ts` now reads `src/ui/lettering/lettering.ts` (`measureText`): the talk engine's row has a file that depends on a file of the words' unit, and its one new rule is held by a test of the words' unit.
+
+### B448 (6): how often each line is spoken
+
+Files: `kit/notes/voice-plays-by-line.md`, `kit/notes/voice-plays-by-line.json` (one row for each of the 657 rows of `script/lines.json`), made by `kit/notes/voice-plays-by-line.mjs` on the clean tree `147f60d2` in 477.9 s. No paid call. No code of the game changed.
+
+- Three runs of 400 nights each. `first`: the game's night on paper (`runNight`, real poker, the seeded made-up player) with the talk joined as its hook, seeds 1 to 400. `later`: the night after, seeds 10001 to 10400, night number 2, the talk's memory as the first night left it. `doing`: the talk's own scripted table (`playPaperNight`, no real poker), seeds 1 to 400, 20 hands, the player doing things in the room and at the buy menu 4 times a minute by the generator's choice.
+- The game's night on paper does speak the talk's lines once the hook is given. Its made-up player only plays cards: no buy, no thing in the room, no look, no siren. `doing` is the only run with those; how often they come there is the generator's choice, not a visitor's.
+- Lines and wordless sounds spoken a night: first 485.6 (16.0 hands, 23.9 minutes); later 481.2; doing 719.2 (20 hands, 34.8 minutes).
+- Share of a night's spoken lines with a voice today: first 19.9% (Sal 24.2%, Vince 18.3%, Donnie 9.6%); later 21.4% (25.8%, 19.6%, 10.5%); doing 18.9% (22.5%, 18.9%, 9.2%).
+- Rows with a voice today: 72 of 645 (Sal 30 of 289, Vince 19 of 170, Donnie 23 of 186); and 4 cue rows have a file (`D1.r01`, `D1.r03`, `D2.r01`, `D2.r04`).
+- The 60 rows without a voice that play most in `first`: 964 characters spoken, 2,349 with their tone tags; with them voiced the share in that run would be 75.6% (counted on the same plays). In `later`: 938 and 2,314; 79.7%. In `doing`: 861 and 2,205; 66.0%.
+- All 573 rows without a voice: 15,528 characters spoken, 27,986 with tone tags.
+- 59 rows played in no run: the 46 wordless sounds of block F1 (the script reaches them through its 12 cue rows, which are counted on their own rows; cues a night: first 2.4, later 2.7, doing 5.7) and 13 lines: `C1.03`, `D1.164`, `D1.165`, `D1.166`, `G5.15`, `H2.01` to `H2.08`. No run here has a siren, and none plays a trailer; whether that is why for each of the 13 is not looked into (UNKNOWN).
