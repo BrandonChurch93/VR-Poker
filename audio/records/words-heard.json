@@ -15482,6 +15482,48 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:21 AM MT",
    "file": "out/work/sound/rest-cuts/A5.28.take1/A5.28.wav"
+  },
+  "10e641fd1b71904220e681a66ee4b1c41150bea50ec7756a4fe70fe68ab07da8:small.en": {
+   "text": "Raze",
+   "words": [
+    {
+     "w": "Raze",
+     "start": 0,
+     "end": 0.9,
+     "p": 0.482
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:21 AM MT",
+   "file": "audio/voice/source/A6.45.take1.wav"
+  },
+  "10e641fd1b71904220e681a66ee4b1c41150bea50ec7756a4fe70fe68ab07da8:medium.en": {
+   "text": "Raze",
+   "words": [
+    {
+     "w": "Raze",
+     "start": 0,
+     "end": 0.96,
+     "p": 0.459
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:22 AM MT",
+   "file": "audio/voice/source/A6.45.take1.wav"
+  },
+  "1857d0ae094c5049fc0d07c48e616eef959c610fb8a5aa15d9647d1774712cf4:small.en": {
+   "text": "RAISE",
+   "words": [
+    {
+     "w": "RAISE",
+     "start": 0,
+     "end": 0.74,
+     "p": 0.526
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:22 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.45.take1/A6.45.wav"
   }
  },
  "rows": {
@@ -20072,6 +20114,44 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:21 AM MT"
+  },
+  "A6.45": {
+   "id": "A6.45",
+   "piece": "rest9",
+   "take": "A6.45.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Raise.",
+   "cut": {
+    "file": "audio/voice/source/A6.45.take1.wav",
+    "start": 0.24,
+    "end": 1.26
+   },
+   "sha256": "1857d0ae094c5049",
+   "first": {
+    "model": "small.en",
+    "heard": "RAISE",
+    "pass": true,
+    "want": [
+     "raise"
+    ],
+    "got": [
+     "raise"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:22 AM MT"
   }
  }
 }
