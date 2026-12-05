@@ -25,10 +25,10 @@ import { args, openPage, pngOf, now, seconds, record } from "../../../../tools/l
 import { root, config } from "../../../../tools/lib/paths.mjs";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../../../../src/core/world";
 import { HAND, fingerChain, qFacing, thumbChain } from "../../../../src/hands/skeleton";
-import { CURLS } from "../../../../src/hands/poses";
+import { CURLS, knockPose, restPose } from "../../../../src/hands/poses";
 import { gripFor, gripNameFor } from "../../../../src/hands/grips";
 import type { ThingShape } from "../../../../src/hands/port";
-import { add, norm, qAxis, qConj, qMul, rot, scale, sub } from "../../../../src/hands/math";
+import { add, cross, norm, qAxis, qConj, qMul, rot, scale, sub } from "../../../../src/hands/math";
 import { FAN, fanCardPose } from "../../../../src/scenes/table/cards";
 import { KINDS } from "../../../../src/scenes/table/kinds";
 import { TABLE } from "../../../../src/scenes/table/layout";
@@ -72,7 +72,7 @@ const holdOf = (thing: Pose, up: number): Pose => ({ p: add(thing.p, rot(thing.q
 interface DrawnThing { shape: "box" | "disc"; size: Vec3; colour: number; pose: Pose; kind: string }
 interface DrawnHand { side: HandSide; wrist: Pose; pinch: number; curl: FiveFingers; around?: number; forearm?: Pose; grip?: string; gripName?: string }
 interface Cam { place: Vec3; aim: Vec3; fov: number }
-interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHand[]; things: DrawnThing[]; mmPerPx?: number; note?: string }
+interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHand[]; things: DrawnThing[]; mmPerPx?: number; note?: string; marks?: Record<string, Vec3> }
 
 /** The shape the hands' port would hand to gripFor for a thing of a kind (src/hands/table-port.ts, shapeOf). */
 const shapeOfKind = (kind: string): ThingShape => {
@@ -103,7 +103,7 @@ const BEND = Number(a.flag("bend", "1")), BEND_ASIDE = Number(a.flag("bendAside"
  */
 const ROUND = Number(a.flag("round", "25"));
 /** A hand that holds a thing of a kind by the game's own grip, and the thing where that grip has it. */
-const holding = (side: HandSide, wristIn: Pose, kind: string): { hand: DrawnHand; things: DrawnThing[] } => {
+const holding = (side: HandSide, wristIn: Pose, kind: string, cards = 5): { hand: DrawnHand; things: DrawnThing[] } => {
   const shape = shapeOfKind(kind);
   const grip = gripFor(side, shape);
   // A whole-hand grip has its thing across the palm. Shown palm to the viewer, the hand is bent at the wrist in the
@@ -125,7 +125,7 @@ const holding = (side: HandSide, wristIn: Pose, kind: string): { hand: DrawnHand
   const card = KINDS.card!;
   if (kind === "fan") {
     const hold = holdOf(held, FAN.pivotM - FAN_PLATE_BELOW_MIDDLES_M);
-    return { hand, things: Array.from({ length: 5 }, (_, i) => ({ shape: "box" as const, size: card.size, colour: card.colour, pose: fanCardPose(hold, i, 5), kind: "card" })) };
+    return { hand, things: Array.from({ length: cards }, (_, i) => ({ shape: "box" as const, size: card.size, colour: card.colour, pose: fanCardPose(hold, i, cards), kind: "card" })) };
   }
   if (kind === "card") {
     const hold = holdOf(held, FAN.pivotM);
@@ -290,8 +290,53 @@ const nearOpen = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
   return { hands: [{ side: "right", wrist: { p: nearPoint(0.02, -0.075), q: qFacing(up, scale(seatLook, -1)) }, pinch: 0, curl: CURLS.open, grip: "open, palm to the eye" }], things: [] };
 };
 
+// ---------------------------------------------------------------- the game's own hands, to lay beside the approved pictures
+/** The middle of a hand's knuckle row, on the back of the hand. */
+const knucklesOf = (h: DrawnHand): Vec3 => add(h.wrist.p, rot(h.wrist.q, [0, 0.01, HAND.knuckleZ]));
+/**
+ * H5's hands are drawn about one and a half times as large as the seat's camera draws a hand at the table (MEASURED
+ * on H5 against the seat frame: the cuff's width and the hand's width). A pack frame looks from the seat's own place
+ * through a lens that much longer, at the middle between the two hands, so a tile of it is at H5's size.
+ */
+const PACK_ZOOM = 1.5;
+const packCam = (hands: DrawnHand[]): Cam => {
+  const k = hands.map(knucklesOf);
+  const mid = scale(k.reduce((s, p) => add(s, p), [0, 0, 0] as Vec3), 1 / k.length);
+  return { place: SEAT_CAM.place, aim: mid, fov: SEAT_CAM.fov / PACK_ZOOM };
+};
+const packMarks = (hands: DrawnHand[]): Record<string, Vec3> => Object.fromEntries(hands.map((h) => [h.side, knucklesOf(h)]));
+/** Both hands where the game rests them on the player's side (src/hands/poses.ts, restPose). */
+const packRest = (): { hands: DrawnHand[]; things: DrawnThing[] } => ({
+  hands: (["left", "right"] as HandSide[]).map((side) => {
+    const r = restPose(side, cfg);
+    return { side, wrist: { p: r.p, q: r.q }, pinch: r.pinch, curl: r.curl, grip: "at rest (restPose)" };
+  }),
+  things: [],
+});
+/** The left hand holds the player's two cards where H5's left hand holds its fan; the right is a fist with its knuckles down on the felt (knockPose). */
+const packPlay = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
+  const eye = SEAT_CAM.place;
+  const lp: Vec3 = [-0.2, TABLE.feltY + 0.16, 0.5];
+  const lq = qFacing(norm([0.3, 0.92, -0.2]), norm([eye[0] - lp[0], 0.35 * (eye[1] - lp[1]), eye[2] - lp[2]]));
+  const two = holding("left", { p: lp, q: lq }, "fan", 2);
+  two.hand.grip = "the two cards (the card fan's grip)";
+  const k = knockPose("right", cfg, [0.1, 0, 0.4], 0);
+  return { hands: [two.hand, { side: "right", wrist: { p: k.p, q: k.q }, pinch: k.pinch, curl: k.curl, grip: "fist on the felt (knockPose)" }], things: two.things };
+};
+/**
+ * The open hand where H3 has it, and where H3's pinch stands the game's own pinch with a small disc in it. The table
+ * has no chip (src/scenes/table/kinds.ts): the disc is its bottle cap, the smallest round flat thing a pinch takes.
+ */
+const packStudio = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
+  const w = H3_WRISTS.map(([x, y]) => at(x, y));
+  const cap = holding("right", { p: w[1]!, q: thumbToViewer }, "cap");
+  cap.hand.grip = "pinch holding a bottle cap";
+  return { hands: [{ side: "right", wrist: { p: w[0]!, q: palmToViewer }, pinch: 0, curl: [0, 0, 0, 0, 0], grip: "open hand" }, cap.hand], things: cap.things };
+};
+
 // ---------------------------------------------------------------- the list
 const h3 = h3Hands(), h4 = h4Hands(), seat = seatHands(), fanShot = fanUp(), nearG = nearGlass(), nearR = nearRaised(), nearO = nearOpen();
+const packR = packRest(), packP = packPlay(), packS = packStudio();
 const zoom = (name: string, of: { hands: DrawnHand[]; things: DrawnThing[] }, px: number, py: number): Shot => ({ name, page: "studio", cam: studioCam(at(px, py), 3), ...of, mmPerPx: (MM * 1000) / 3, note: `3x, centred on pixel ${px},${py} of the approved sheet` });
 const SHOTS: Shot[] = [
   { name: "h3", page: "studio", cam: studioCam(), ...h3, mmPerPx: MM * 1000 },
@@ -314,6 +359,9 @@ const SHOTS: Shot[] = [
   { name: "near_raised", page: "seat", cam: SEAT_CAM, hands: nearR.hands, things: nearR.things, note: `both forearms level, ${NEAR_M} m from the eye` },
   { name: "close_sleeve_left", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.leftSleeve, fov: SEAT_CAM.fov / 3 }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the left sleeve" },
   { name: "close_sleeve_right", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.rightSleeve, fov: SEAT_CAM.fov / 3 }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the right sleeve" },
+  { name: "pack_rest", page: "seat", cam: packCam(packR.hands), hands: packR.hands, things: packR.things, marks: packMarks(packR.hands), note: `both hands where the game rests them; from the seat, ${PACK_ZOOM}x` },
+  { name: "pack_play", page: "seat", cam: packCam(packP.hands), hands: packP.hands, things: packP.things, marks: packMarks(packP.hands), note: `the two cards held up; a fist down on the felt; from the seat, ${PACK_ZOOM}x` },
+  { name: "pack_studio", page: "studio", cam: studioCam(), ...packS, mmPerPx: MM * 1000, note: "the open hand; a pinch with a bottle cap in it" },
 ].filter((s) => only.length === 0 || only.some((o) => s.name === o || s.name.startsWith(o + "_") || (o === "grips" && s.name.startsWith("grips"))));
 
 // ---------------------------------------------------------------- the page's own helper (plain JS, no second three.js)
@@ -350,6 +398,8 @@ const HELPER = `
       if (!hb.ctor.Geometry && o.geometry && o.geometry.type === 'BufferGeometry') { hb.ctor.Geometry = o.geometry.constructor; hb.ctor.Attribute = o.geometry.getAttribute('position').constructor; }
       const m = Array.isArray(o.material) ? o.material[0] : o.material;
       if (!hb.ctor.Material && m && m.type === 'MeshStandardMaterial') hb.ctor.Material = m.constructor;
+      // the one-mesh hand's material is a physical one (it carries its parts' shine): the standard one is the class it is made from
+      if (!hb.ctor.Material && m && m.type === 'MeshPhysicalMaterial') hb.ctor.Material = Object.getPrototypeOf(m.constructor);
     });
     return { ...info, bones: Object.keys(rig.bones).length };
   };
@@ -557,8 +607,15 @@ const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
       const file = resolve(outDir, `${shot.name}_${tier}.png`);
       writeFileSync(file, pngOf(res.dataUrl));
       if (res.maskUrl) writeFileSync(resolve(outDir, `${shot.name}_${tier}.mask.png`), pngOf(res.maskUrl));
+      // where a shot's marked points fall on its frame, pixels (a plain pinhole: the camera has no roll)
+      const fwd = norm(sub(shot.cam.aim, shot.cam.place)), right = norm(cross(fwd, UP)), upward = cross(right, fwd);
+      const focal = size.height / 2 / Math.tan((shot.cam.fov * Math.PI) / 360);
+      const dot = (u: Vec3, v: Vec3) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+      const marks = shot.marks
+        ? Object.fromEntries(Object.entries(shot.marks).map(([k, p]) => { const d = sub(p, shot.cam.place); const z = dot(d, fwd); return [k, [Math.round(size.width / 2 + (dot(d, right) / z) * focal), Math.round(size.height / 2 - (dot(d, upward) / z) * focal)]]; }))
+        : null;
       const rec = {
-        ...record({ what: `the hands' fixed test view ${shot.name}`, tier, preset, seed, frame, handsDir, smallShadows, view: shot.name, page: which, camera: shot.cam, mmPerPx: shot.mmPerPx ?? null, note: shot.note ?? null, hands: shot.hands.map((h, i) => ({ ...h, ...res.hands[i] })), things: shot.things.map((t) => ({ kind: t.kind, shape: t.shape, size: t.size, pose: t.pose })), stats: res.stats, seconds: Number(seconds(t0).toFixed(1)) }),
+        ...record({ what: `the hands' fixed test view ${shot.name}`, marks, tier, preset, seed, frame, handsDir, smallShadows, view: shot.name, page: which, camera: shot.cam, mmPerPx: shot.mmPerPx ?? null, note: shot.note ?? null, hands: shot.hands.map((h, i) => ({ ...h, ...res.hands[i] })), things: shot.things.map((t) => ({ kind: t.kind, shape: t.shape, size: t.size, pose: t.pose })), stats: res.stats, seconds: Number(seconds(t0).toFixed(1)) }),
         commit: commitNamed,
       };
       writeFileSync(file + ".record.json", JSON.stringify(rec, null, 2) + "\n");
