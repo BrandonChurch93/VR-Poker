@@ -265,6 +265,9 @@ REC["neck"] = {"how": "the neck's colour is taken from the file's own skin %g to
 A_P = np.vstack([H_, neck_P]); A_N = np.vstack([Nh, neck_N]); A_C = np.vstack([C_all, neck_C]); A_K = np.r_[Kh, np.ones(len(neck_P), dtype=np.int8)]
 tree_A = cKDTree(A_P)
 not_eye = np.where(A_K != 5)[0]; tree_ne = cKDTree(A_P[not_eye])
+# his skin's places that are not his painted lashes' dark: no darker than eyeOpeningSeen.notDarkerThanShareOfSkin of the neck ring's middle colour
+fair_skin = np.where((A_K == 1) & (A_C @ np.array([0.2126, 0.7152, 0.0722]) > K["eyeOpeningSeen"]["notDarkerThanShareOfSkin"] * float(SKIN_RGB @ np.array([0.2126, 0.7152, 0.0722]))))[0]; tree_fair = cKDTree(A_P[fair_skin])
+lap("his skin's places not darker than %g of his skin's middle colour: %d of %d" % (K["eyeOpeningSeen"]["notDarkerThanShareOfSkin"], len(fair_skin), int((A_K == 1).sum())))
 hair_places = np.where(A_K == 2)[0]; tree_hair = cKDTree(A_P[hair_places])
 lap(f"the neck: {len(neck_P)} places under the cut; " + REC["neck"]["how"])
 
@@ -652,6 +655,43 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     # seat: on film a strip at the temple, on rough a patch over the ear's top, drew the parked texel, white and
     # stretched along the triangles' edges); with room it takes his hair's colour there
     allhid &= ~(st[tri] == 3).any(1)
+    # and skin marked as in an eye opening keeps its room where the front sees it all the same (MEASURED on film at
+    # rest: 278 such triangles lay in front of the eyeball at the two inner corners and by the outer ones, 0.52 cm2
+    # of the parked texel; on rough none): a triangle that is the first thing met along the front's line of sight,
+    # or along one turned to either side, in front of the ball; and the triangles within seenRings of those
+    SE = K["eyeOpeningSeen"]; cand_t = np.where(allhid & (st[tri] == 1).any(1))[0]; seen_t = np.zeros(len(tri), dtype=bool)
+    if len(cand_t):
+        box = np.zeros(len(Y), dtype=bool)
+        for c in balls_new:
+            box |= np.linalg.norm(Y - c, axis=1) < R_new * SE["withinRadii"]
+        loc = np.where(outer_t & box[tri].any(1))[0]; is_c = np.zeros(len(tri), dtype=bool); is_c[cand_t] = True
+        for yaw in SE["yawsDeg"][name]:
+            ca, sa = np.cos(np.radians(yaw)), np.sin(np.radians(yaw)); Rm = np.array([[ca, 0, -sa], [0, 1, 0], [sa, 0, ca]])
+            Q = Y @ Rm.T; cb = [Rm @ c for c in balls_new]; mpp = SE["metresAPixel"]
+            x0, y0 = Q[box, 0].min(), Q[box, 1].min(); W_, H_ = int((Q[box, 0].max() - x0) / mpp) + 2, int((Q[box, 1].max() - y0) / mpp) + 2
+            zb = np.full((H_, W_), -np.inf); who = np.full((H_, W_), -1, dtype=np.int64)
+            for ti in loc:
+                q = Q[tri[ti]]
+                if np.cross(q[1] - q[0], q[2] - q[0])[2] <= 0:
+                    continue
+                px, py = (q[:, 0] - x0) / mpp, (q[:, 1] - y0) / mpp
+                i0, i1, j0, j1 = max(int(px.min()), 0), min(int(px.max()) + 1, W_ - 1), max(int(py.min()), 0), min(int(py.max()) + 1, H_ - 1)
+                d = (py[1] - py[2]) * (px[0] - px[2]) + (px[2] - px[1]) * (py[0] - py[2])
+                if i1 < i0 or j1 < j0 or abs(d) < 1e-12:
+                    continue
+                gx, gy = np.meshgrid(np.arange(i0, i1 + 1) + 0.5, np.arange(j0, j1 + 1) + 0.5)
+                w0 = ((py[1] - py[2]) * (gx - px[2]) + (px[2] - px[1]) * (gy - py[2])) / d; w1 = ((py[2] - py[0]) * (gx - px[2]) + (px[0] - px[2]) * (gy - py[2])) / d; w2 = 1 - w0 - w1
+                z = w0 * q[0, 2] + w1 * q[1, 2] + w2 * q[2, 2]; sub = zb[j0:j1 + 1, i0:i1 + 1]; upd = (w0 >= 0) & (w1 >= 0) & (w2 >= 0) & (z > sub)
+                sub[upd] = z[upd]; who[j0:j1 + 1, i0:i1 + 1][upd] = ti
+            gx, gy = np.meshgrid(x0 + (np.arange(W_) + 0.5) * mpp, y0 + (np.arange(H_) + 0.5) * mpp); bz = np.full((H_, W_), -np.inf)
+            for c in cb:
+                r2 = R_new ** 2 - (gx - c[0]) ** 2 - (gy - c[1]) ** 2; bz = np.maximum(bz, np.where(r2 > 0, c[2] + np.sqrt(np.maximum(r2, 0)), -np.inf))
+            hit = who[(who >= 0) & (zb > bz)]; seen_t[np.unique(hit[is_c[hit]])] = True
+        first = int(seen_t.sum())
+        for _ in range(SE["seenRings"][name]):
+            pt = np.zeros(len(Y), dtype=bool); pt[tri[seen_t]] = True; seen_t |= is_c & pt[tri].any(1)
+        lap("%s: skin in the eye openings that shows: %d triangles first met from the front or %s degrees to a side, %d with their %d rings, of %d with no room; these keep room in the pictures" % (name, first, SE["yawsDeg"][name], int(seen_t.sum()), SE["seenRings"][name], len(cand_t)))
+        allhid &= ~seen_t
     Fo = tri[outer_t & ~allhid]; Fm = tri[~outer_t | allhid]
     used = np.unique(Fo); re = -np.ones(len(Y), dtype=np.int64); re[used] = np.arange(len(used))
     V = Y[used]; Fc = re[Fo]
@@ -714,7 +754,11 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         a3 = 0.5 * np.linalg.norm(np.cross(Vs[Fw[piece_t][:, 1]] - Vs[Fw[piece_t][:, 0]], Vs[Fw[piece_t][:, 2]] - Vs[Fw[piece_t][:, 0]]), axis=1).sum()
         q = pu[used[Fc[piece_t]]]; a2 = 0.5 * np.abs((q[:, 1, 0] - q[:, 0, 0]) * (q[:, 2, 1] - q[:, 0, 1]) - (q[:, 2, 0] - q[:, 0, 0]) * (q[:, 1, 1] - q[:, 0, 1])).sum()
         uv_in[pm] = uvp * np.sqrt(a3 / a2)
-    atlas = xatlas.Atlas(); atlas.add_mesh(Vs[px_].astype(np.float32), Fx.astype(np.uint32), uvs=uv_in.astype(np.float32))
+    # xatlas leaves out a triangle whose area is under 1.2e-7 of its unit squared and hands its corners the picture's
+    # corner (MEASURED at 89f6474f, in metres: 1,185 triangles of film and 68 of rough, 332 and 3 of them at the eyes,
+    # drew the texel at 0, 0, his hair's dark). So the charts go to it in millimetres; the packing does not depend
+    # on the unit.
+    atlas = xatlas.Atlas(); atlas.add_mesh((Vs[px_] * 1e3).astype(np.float32), Fx.astype(np.uint32), uvs=(uv_in * 1e3).astype(np.float32))
     co = xatlas.ChartOptions(); co.use_input_mesh_uvs = True
     po = xatlas.PackOptions(); po.padding = spec["padding"]; po.resolution = spec["picture"]; po.bilinear = True; po.rotate_charts = False
     atlas.generate(co, po)
@@ -779,6 +823,12 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     eye_t = (A_K[near] == 5).any(1) | hidden
     d2, n2 = tree_ne.query(place[eye_t], k=3, workers=-1)
     near[eye_t] = not_eye[n2]; dist[eye_t] = d2
+    # skin in an eye opening that keeps room takes his skin's places that are not his painted lashes' dark (MEASURED:
+    # from all his skin's places it took that dark, a near black patch of 3 by 4 mm at each inner corner)
+    open_t = (st[src_of[tv]] == 1).any(1)
+    if open_t.any():
+        d4, n4 = tree_fair.query(place[open_t], k=3, workers=-1)
+        near[open_t] = fair_skin[n4]; dist[open_t] = d4
     if pu is not None:                                                  # the piece's texels take his hair's places only
         ptx = ~np.isnan(pu[src_of[tv[:, 0]], 0])
         d3, n3 = tree_hair.query(place[ptx], k=3, workers=-1)

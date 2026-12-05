@@ -172,7 +172,27 @@
      0,
      0
     ]
+   ],
+   "sideRight": [
+    [
+     0,
+     0.06,
+     -0.045
+    ],
+    0.56,
+    [
+     -1,
+     0,
+     0
+    ]
    ]
+  },
+  "ears": {
+   "note": "boxes picked by eye in the stills (920 px) and in the seat's picture at 3x (960 px), for pair_eyes.py's pictures of each ear and of the lids; seatTimes: how many times across each pixel of the seat's picture is drawn",
+   "studioBoxPx": {"side": [480, 330, 660, 550], "sideRight": [260, 330, 440, 550]},
+   "seatEarBoxPx": [70, 250, 310, 610],
+   "seatLidsBoxPx": [470, 260, 770, 440],
+   "seatTimes": 2
   },
   "size": [
    920,
@@ -291,6 +311,14 @@
    "sliverAfterRounds": 3,
    "notUnderYM": -0.110,
    "note": "lead's B1083 B: no showing triangle above the neck line (the old head's y over notUnderYM) turned over against the old head's. MEASURED before: film 209 after the press (66 of them under the neck line, 1 turned by the bend itself), rough 7 (2 under the neck line)."
+  },
+  "eyeOpeningSeen": {
+   "note": "skin marked as in an eye opening that shows all the same keeps room in the pictures: first met along the front's line of sight or one turned by yawsDeg, in front of the ball, on a grid of metresAPixel over the points within withinRadii of a ball's middle; and the like triangles within seenRings of those. Rough looks from the front alone and takes no ring: with the two side looks it has 8,049 points, over its 8,000. Their texels take his skin's places no darker than notDarkerThanShareOfSkin of his skin's middle colour (his painted lashes' dark lies there)",
+   "yawsDeg": {"film": [0, -35, 35], "rough": [0]},
+   "metresAPixel": 0.0001,
+   "withinRadii": 1.6,
+   "notDarkerThanShareOfSkin": 0.6,
+   "seenRings": {"film": 1, "rough": 0}
   },
   "lidRise": {
    "note": "eyeSquint and cheekSquint turn the lower lid up round its eyeball's middle by this much where eyeSquint's own rise is largest (lead's B1069 (3) with the bar of B1097 (1): at the laugh's peak the gap at the ball's middle 0.33 to 0.45 of the iris's width, 0.55 to 0.70 of the closing from the lower lid); the field is evened 'evenings' times over the net; in both shapes the upper lid is held where it is, whole where the blink carries a point down by upperLidHeldOverM or more",

@@ -65,7 +65,7 @@ cam = bpy.data.cameras.new("cam"); cam.sensor_fit, cam.sensor_height, cam.lens =
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
 rec = {"metresPerPixel": T["views"]["front"][1] / T["size"][1], "samples": SAMPLES, "shapesWorn": WORN, "eyeballsTurned": EYES, "eyeTurnDegrees": eye_turn.limits(), "shapesAskedAndNotInTheFile": sorted(set(SHAPES) - set(WORN)), "views": {}}
 for view, (c, h, d) in T["views"].items():
-    L.energy = LAMP["watts"] * (PR.get("lampSide", {}).get("wattsShare", 1.0) if view == "side" else 1.0)
+    L.energy = LAMP["watts"] * (PR.get("lampSide", {}).get("wattsShare", 1.0) if view.startswith("side") else 1.0)
     sc.render.resolution_x, sc.render.resolution_y = T["size"]; sc.render.resolution_percentage = 100
     dv = Vector(d).normalized()
     co.location = Vector(c) + dv * (h * cam.lens / cam.sensor_height)

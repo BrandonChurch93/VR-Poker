@@ -6,6 +6,9 @@ Writes, as JPEG at quality 90, nothing written on any picture (the title is the 
   <commit 8>_<pick>_proof_camera_film_front_left_<earlier 8>_middle_<commit 8>_right_F2_<panel>_panel.jpg
   <commit 8>_<pick>_proof_camera_film_front_the_eyes_x2_rows_<earlier 8>_<commit 8>_F2_<panel>_panel.jpg
   <commit 8>_<pick>_from_the_seat_x3_head_pitched_rows_film_rough_left_<earlier 8>_right_<commit 8>.jpg
+  <commit 8>_<pick>_proof_camera_film_each_ear_x3_rows_his_left_his_right_left_<earlier 8>_right_<commit 8>.jpg
+  <commit 8>_<pick>_from_the_seat_x3_head_pitched_the_ear_the_seat_sees_rows_film_rough_left_<earlier 8>_right_<commit 8>.jpg
+  <commit 8>_<pick>_from_the_seat_x3_head_pitched_the_lids_rows_film_rough_left_<earlier 8>_right_<commit 8>.jpg
 The sheet is read from a COPY, never from references/approved. Each picture gets a .record.json naming the commit.
 
 The numbers. The lids' gap at the ball's middle: rays from the front (along -z of the head) through the eyeball's middle
@@ -195,5 +198,20 @@ if not ONLY_STILLS:
     col_of([row_of([Image.open(os.path.join(DIRS[k], f"game_{PICK}", t, f"{t}.{PICK}.seat3x.lit.png")).convert("RGB") for k in ("before", "now")]) for t in ("film", "rough")]).save(os.path.join(OUT, n), quality=90)
     record(n, f"the fitted head standing on Vince's body in the game's own scene, drawn by the game's page from the seat (camera at 0, 1.2, 0.9 looking at -0.83, 1.285, 0.0, field of view 16.67 degrees: 3x), wearing the shapes of the pick '{PICK}' {OF}, the head bone pitched by the tick's pitch. rows: the film tier, the rough tier. left: the build of the commit {BEFORE}. right: the build of this commit. The files stood in for public/assets/men/vince-head.*.glb in the scratch worktree only.",
            SEAT | {"numbers": num})
+# each ear and the lids at three times the size, the earlier build beside this one (lead's B1163 (2))
+EARS = PRF["ears"]; x3 = lambda im, b: (lambda c_: c_.resize((c_.size[0] * 3, c_.size[1] * 3), Image.LANCZOS))(im.crop(tuple(b)))
+sides = {v: [os.path.join(d, f"stills_{PICK}", f"film_{v}.png") for d in (DIRS["before"], WORK)] for v in EARS["studioBoxPx"]}
+if all(os.path.exists(f) for fs in sides.values() for f in fs):
+    n = f"{P8}_{NM}_proof_camera_film_each_ear_x3_rows_his_left_his_right_left_{B8}_right_{P8}.jpg"
+    col_of([row_of([x3(Image.open(f).convert("RGB"), EARS["studioBoxPx"][v]) for f in fs]) for v, fs in sides.items()]).save(os.path.join(OUT, n), quality=90)
+    record(n, f"the film tier of the fitted head wearing the shapes of the pick '{PICK}' {OF}, alone, from each side through the old head's proof camera (the head not pitched), each ear's box of the still at three times the size. rows: his left ear (the camera on his left), his right ear (the camera on his right, the lamp on his other side). left: the build of the commit {BEFORE}. right: the build of this commit.",
+           STILL | {"boxesPx": EARS["studioBoxPx"]})
+if not ONLY_STILLS:
+    lit = lambda k, t: Image.open(os.path.join(DIRS[k], f"game_{PICK}", t, f"{t}.{PICK}.seat3x.lit.png")).convert("RGB")
+    for what_, key, words in (("the_ear_the_seat_sees", "seatEarBoxPx", "the box about the one ear the seat sees (the other ear is behind the head from the seat)"), ("the_lids", "seatLidsBoxPx", "the box about the eye the seat sees")):
+        n = f"{P8}_{NM}_from_the_seat_x3_head_pitched_{what_}_rows_film_rough_left_{B8}_right_{P8}.jpg"
+        col_of([row_of([(lambda c_: c_.resize((c_.size[0] * EARS["seatTimes"], c_.size[1] * EARS["seatTimes"]), Image.LANCZOS))(lit(k, t).crop(tuple(EARS[key]))) for k in ("before", "now")]) for t in ("film", "rough")]).save(os.path.join(OUT, n), quality=90)
+        record(n, f"the fitted head standing on Vince's body in the game's own scene, drawn by the game's page from the seat (camera at 0, 1.2, 0.9 looking at -0.83, 1.285, 0.0, field of view 16.67 degrees: 3x), wearing the shapes of the pick '{PICK}' {OF}, the head bone pitched by the tick's pitch: {words}, each of the picture's pixels drawn {EARS['seatTimes']} across so the 3x picture's own pixels can be read. rows: the film tier, the rough tier. left: the build of the commit {BEFORE}. right: the build of this commit.",
+               SEAT | {"boxPx": EARS[key], "pixelsDrawnAcross": EARS["seatTimes"]})
 print(json.dumps({"pick": PICK, "lids": LIDS, "seat": num, "eyes": EYES}))
 print("pictures written:", sorted(x for x in os.listdir(OUT) if x.startswith(P8)))
