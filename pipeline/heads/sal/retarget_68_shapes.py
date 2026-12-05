@@ -2476,6 +2476,18 @@ def assign_retargeted_uvs_and_bake_albedo(
         sc[:, 0] *= (1.0 - 0.78 * ao_k)
         sc[:, 1] *= (1.0 - 1.04 * ao_k)
         sc[:, 2] *= (1.0 - 1.12 * ao_k)
+
+        # B443 (3) Step (2b) SKIN BASE TONE:
+        # Lift global skin base tone from dark terracotta-orange into F1's lighter creamy-peach clay
+        # under the frozen 5b538ea6 lamp, and remove the baked lower-face darkening/reddening so
+        # forehead, both cheeks, and chin pad land within 8% of F1 on every RGB channel.
+        w_lower_lift = _smooth(-0.005, -0.080, sz) * _smooth(0.055, -0.010, sy)
+        # Subtle extra lift on viewer's left cheek (sx < 0) where target texture had baked shadow
+        w_left_cheek = _smooth(0.010, -0.055, sx) * _smooth(0.015, -0.045, sz) * _smooth(0.030, -0.015, sy)
+        sc[:, 0] *= (1.045 + 0.100 * w_lower_lift + 0.065 * w_left_cheek)
+        sc[:, 1] *= (1.155 + 0.295 * w_lower_lift + 0.080 * w_left_cheek)
+        sc[:, 2] *= (1.235 + 0.355 * w_lower_lift + 0.135 * w_left_cheek)
+
         albedo[skin_mask] = np.clip(sc, 0.0, 1.0).astype(np.float32)
 
         # Smooth lower back/side neck below the ear with a smooth Y ramp (no hard vertical cutoff at y=0.015)
@@ -2503,9 +2515,9 @@ def assign_retargeted_uvs_and_bake_albedo(
         ear_m_dir = pid_map == 1
         if ear_m_dir.any():
             ec = albedo[ear_m_dir].astype(np.float64)
-            ec[:, 0] += 0.022
-            ec[:, 1] -= 0.008
-            ec[:, 2] -= 0.010
+            ec[:, 0] = ec[:, 0] * 1.045 + 0.014
+            ec[:, 1] = ec[:, 1] * 1.155 - 0.004
+            ec[:, 2] = ec[:, 2] * 1.235 - 0.006
             albedo[ear_m_dir] = np.clip(ec, 0.0, 1.0).astype(np.float32)
     else:
         ear_mask = pid_map == 1
