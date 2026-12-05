@@ -17363,6 +17363,104 @@
     ]
    }
   },
+  "E4.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E4.09",
+     "seconds": 5.86,
+     "loop": null,
+     "lufs": -22.2,
+     "peakDb": -4.1,
+     "index": 0,
+     "id": "E4.09",
+     "take": 1,
+     "source": "audio/voice/cuts/E4.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 5.79
+    },
+    "firstWordAfterSound": 0.131,
+    "words": [
+     {
+      "w": "See",
+      "start": 0.161,
+      "end": 0.321
+     },
+     {
+      "w": "that,",
+      "start": 0.401,
+      "end": 0.562
+     },
+     {
+      "w": "pal?",
+      "start": 0.662,
+      "end": 0.863
+     },
+     {
+      "w": "Vince",
+      "start": 1.605,
+      "end": 1.846
+     },
+     {
+      "w": "gave",
+      "start": 1.927,
+      "end": 2.107
+     },
+     {
+      "w": "you",
+      "start": 2.147,
+      "end": 2.228
+     },
+     {
+      "w": "the",
+      "start": 2.288,
+      "end": 2.368
+     },
+     {
+      "w": "peanuts.",
+      "start": 2.448,
+      "end": 2.95
+     },
+     {
+      "w": "He",
+      "start": 3.572,
+      "end": 3.652
+     },
+     {
+      "w": "never",
+      "start": 3.813,
+      "end": 4.094
+     },
+     {
+      "w": "gives",
+      "start": 4.174,
+      "end": 4.355
+     },
+     {
+      "w": "anybody",
+      "start": 4.616,
+      "end": 4.997
+     },
+     {
+      "w": "the",
+      "start": 5.077,
+      "end": 5.138
+     },
+     {
+      "w": "peanuts.",
+      "start": 5.198,
+      "end": 5.619
+     }
+    ]
+   }
+  },
   "E9.01": {
    "kind": "line",
    "pieces": [
@@ -20210,6 +20308,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "E4.09",
+   "id": "E4.09",
+   "piece": "E4.09",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"See\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -66904,6 +67011,156 @@
     },
     "listenFirst": [
      "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Here.\"; small.en heard \"Here.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first"
+    ]
+   },
+   {
+    "id": "E4.09",
+    "piece": "E4.09",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/E4.09.wav",
+    "gainDb": 0,
+    "seconds": 5.86,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 5.79
+     },
+     "firstWordAfterSound": 0.131,
+     "movedBy": {
+      "start": {
+       "w": "Vince",
+       "by": 0.065,
+       "timing": 1.54,
+       "tool": 1.605
+      },
+      "end": {
+       "w": "pal?",
+       "by": 0.117,
+       "timing": 0.98,
+       "tool": 0.863
+      }
+     },
+     "words": [
+      {
+       "w": "See",
+       "start": 0.161,
+       "end": 0.321
+      },
+      {
+       "w": "that,",
+       "start": 0.401,
+       "end": 0.562
+      },
+      {
+       "w": "pal?",
+       "start": 0.662,
+       "end": 0.863
+      },
+      {
+       "w": "Vince",
+       "start": 1.605,
+       "end": 1.846
+      },
+      {
+       "w": "gave",
+       "start": 1.927,
+       "end": 2.107
+      },
+      {
+       "w": "you",
+       "start": 2.147,
+       "end": 2.228
+      },
+      {
+       "w": "the",
+       "start": 2.288,
+       "end": 2.368
+      },
+      {
+       "w": "peanuts.",
+       "start": 2.448,
+       "end": 2.95
+      },
+      {
+       "w": "He",
+       "start": 3.572,
+       "end": 3.652
+      },
+      {
+       "w": "never",
+       "start": 3.813,
+       "end": 4.094
+      },
+      {
+       "w": "gives",
+       "start": 4.174,
+       "end": 4.355
+      },
+      {
+       "w": "anybody",
+       "start": 4.616,
+       "end": 4.997
+      },
+      {
+       "w": "the",
+       "start": 5.077,
+       "end": 5.138
+      },
+      {
+       "w": "peanuts.",
+       "start": 5.198,
+       "end": 5.619
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E4.09.ogg",
+      "bytes": 47132,
+      "sha256": "43b146f38cef07d9",
+      "seconds": 5.86,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 281280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 5.860 s on disk against 5.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.1 dB against -4.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -22.2,
+      "timing": "public/audio/opus/voice/E4.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E4.09.mp3",
+      "bytes": 47444,
+      "sha256": "20186abd7ca4dcd6",
+      "seconds": 5.86,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 281280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 5.860 s on disk against 5.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.2 dB against -4.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -22.1,
+      "timing": "public/audio/mp3/voice/E4.09.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"See\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

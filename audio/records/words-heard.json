@@ -36952,6 +36952,190 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:57 AM MT",
    "file": "out/work/sound/rest-cuts/B8.01.take1/B8.01.wav"
+  },
+  "07cde3e31b36ba6b5439a7962624fb61db262a1e251c0c2a33d1894b3e28ad8b:small.en": {
+   "text": "See that, pal? Vince gave you the peanuts. He never gives anybody the peanuts.",
+   "words": [
+    {
+     "w": "See",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.688
+    },
+    {
+     "w": "that,",
+     "start": 0.38,
+     "end": 0.66,
+     "p": 0.994
+    },
+    {
+     "w": "pal?",
+     "start": 0.98,
+     "end": 0.98,
+     "p": 0.83
+    },
+    {
+     "w": "Vince",
+     "start": 1.86,
+     "end": 1.86,
+     "p": 0.971
+    },
+    {
+     "w": "gave",
+     "start": 1.86,
+     "end": 2.12,
+     "p": 0.99
+    },
+    {
+     "w": "you",
+     "start": 2.12,
+     "end": 2.3,
+     "p": 0.996
+    },
+    {
+     "w": "the",
+     "start": 2.3,
+     "end": 2.44,
+     "p": 0.993
+    },
+    {
+     "w": "peanuts.",
+     "start": 2.44,
+     "end": 2.86,
+     "p": 0.959
+    },
+    {
+     "w": "He",
+     "start": 3.56,
+     "end": 3.72,
+     "p": 0.995
+    },
+    {
+     "w": "never",
+     "start": 3.72,
+     "end": 4.04,
+     "p": 0.991
+    },
+    {
+     "w": "gives",
+     "start": 4.04,
+     "end": 4.38,
+     "p": 0.985
+    },
+    {
+     "w": "anybody",
+     "start": 4.38,
+     "end": 4.96,
+     "p": 0.944
+    },
+    {
+     "w": "the",
+     "start": 4.96,
+     "end": 5.2,
+     "p": 0.992
+    },
+    {
+     "w": "peanuts.",
+     "start": 5.2,
+     "end": 5.54,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:58 AM MT",
+   "file": "audio/voice/source/E4.09.take1.wav"
+  },
+  "02210eca4b5f5e87d5b13fb25ac45cc873b205fbc21d09dfc336d7d8ad4b366e:small.en": {
+   "text": "See that, pal? Vince gave you the peanuts. He never gives anybody the peanuts.",
+   "words": [
+    {
+     "w": "See",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.644
+    },
+    {
+     "w": "that,",
+     "start": 0.32,
+     "end": 0.6,
+     "p": 0.996
+    },
+    {
+     "w": "pal?",
+     "start": 0.92,
+     "end": 0.92,
+     "p": 0.81
+    },
+    {
+     "w": "Vince",
+     "start": 1.8,
+     "end": 1.8,
+     "p": 0.971
+    },
+    {
+     "w": "gave",
+     "start": 1.8,
+     "end": 2.06,
+     "p": 0.988
+    },
+    {
+     "w": "you",
+     "start": 2.06,
+     "end": 2.24,
+     "p": 0.996
+    },
+    {
+     "w": "the",
+     "start": 2.24,
+     "end": 2.38,
+     "p": 0.994
+    },
+    {
+     "w": "peanuts.",
+     "start": 2.38,
+     "end": 2.8,
+     "p": 0.952
+    },
+    {
+     "w": "He",
+     "start": 3.48,
+     "end": 3.66,
+     "p": 0.995
+    },
+    {
+     "w": "never",
+     "start": 3.66,
+     "end": 3.98,
+     "p": 0.992
+    },
+    {
+     "w": "gives",
+     "start": 3.98,
+     "end": 4.32,
+     "p": 0.985
+    },
+    {
+     "w": "anybody",
+     "start": 4.32,
+     "end": 4.9,
+     "p": 0.959
+    },
+    {
+     "w": "the",
+     "start": 4.9,
+     "end": 5.14,
+     "p": 0.992
+    },
+    {
+     "w": "peanuts.",
+     "start": 5.14,
+     "end": 5.48,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:58 AM MT",
+   "file": "out/work/sound/rest-cuts/E4.09.take1/E4.09.wav"
   }
  },
  "rows": {
@@ -50703,6 +50887,70 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:57 AM MT"
+  },
+  "E4.09": {
+   "id": "E4.09",
+   "piece": "rest9",
+   "take": "E4.09.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "See that, pal? Vince gave you the peanuts. He never gives anybody the peanuts.",
+   "cut": {
+    "file": "audio/voice/source/E4.09.take1.wav",
+    "start": 0.06,
+    "end": 5.92
+   },
+   "sha256": "02210eca4b5f5e87",
+   "first": {
+    "model": "small.en",
+    "heard": "See that, pal? Vince gave you the peanuts. He never gives anybody the peanuts.",
+    "pass": true,
+    "want": [
+     "see",
+     "that",
+     "pal",
+     "vince",
+     "gave",
+     "you",
+     "the",
+     "peanuts",
+     "he",
+     "never",
+     "gives",
+     "anybody",
+     "the",
+     "peanuts"
+    ],
+    "got": [
+     "see",
+     "that",
+     "pal",
+     "vince",
+     "gave",
+     "you",
+     "the",
+     "peanuts",
+     "he",
+     "never",
+     "gives",
+     "anybody",
+     "the",
+     "peanuts"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:58 AM MT"
   }
  }
 }
