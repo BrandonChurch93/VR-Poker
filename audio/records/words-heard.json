@@ -63495,6 +63495,250 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:05 PM MT",
    "file": "out/work/sound/rest-cuts/C5.04.take1/C5.04.wav"
+  },
+  "ae17736f053865619db6a036fcc72c46baee30595d543fff570e00a49e58b204:small.en": {
+   "text": "Heh, new guy. Not so new anymore. Pal! Saved your seat! You came back. Huh.",
+   "words": [
+    {
+     "w": "Heh,",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.575
+    },
+    {
+     "w": "new",
+     "start": 0.74,
+     "end": 1,
+     "p": 0.967
+    },
+    {
+     "w": "guy.",
+     "start": 1,
+     "end": 1.34,
+     "p": 0.997
+    },
+    {
+     "w": "Not",
+     "start": 1.88,
+     "end": 2.02,
+     "p": 0.985
+    },
+    {
+     "w": "so",
+     "start": 2.02,
+     "end": 2.28,
+     "p": 0.995
+    },
+    {
+     "w": "new",
+     "start": 2.28,
+     "end": 2.52,
+     "p": 0.996
+    },
+    {
+     "w": "anymore.",
+     "start": 2.52,
+     "end": 2.92,
+     "p": 0.923
+    },
+    {
+     "w": "Pal!",
+     "start": 3.72,
+     "end": 3.82,
+     "p": 0.255
+    },
+    {
+     "w": "Saved",
+     "start": 4.34,
+     "end": 4.62,
+     "p": 0.976
+    },
+    {
+     "w": "your",
+     "start": 4.62,
+     "end": 4.74,
+     "p": 0.991
+    },
+    {
+     "w": "seat!",
+     "start": 4.74,
+     "end": 5.1,
+     "p": 0.998
+    },
+    {
+     "w": "You",
+     "start": 5.6,
+     "end": 5.8,
+     "p": 0.985
+    },
+    {
+     "w": "came",
+     "start": 5.8,
+     "end": 6.06,
+     "p": 0.998
+    },
+    {
+     "w": "back.",
+     "start": 6.06,
+     "end": 6.46,
+     "p": 0.998
+    },
+    {
+     "w": "Huh.",
+     "start": 7.28,
+     "end": 7.5,
+     "p": 0.641
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:06 PM MT",
+   "file": "audio/voice/source/rest.E3.m01.take1.wav"
+  },
+  "42329f21eda1ee52afd560652bad03f1abbfa523b0d2407cfebb7c00069a568f:small.en": {
+   "text": "Heh, new guy, not so new anymore!",
+   "words": [
+    {
+     "w": "Heh,",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.561
+    },
+    {
+     "w": "new",
+     "start": 0.72,
+     "end": 0.98,
+     "p": 0.959
+    },
+    {
+     "w": "guy,",
+     "start": 0.98,
+     "end": 1.34,
+     "p": 0.997
+    },
+    {
+     "w": "not",
+     "start": 1.76,
+     "end": 2.02,
+     "p": 0.982
+    },
+    {
+     "w": "so",
+     "start": 2.02,
+     "end": 2.26,
+     "p": 0.99
+    },
+    {
+     "w": "new",
+     "start": 2.26,
+     "end": 2.5,
+     "p": 0.996
+    },
+    {
+     "w": "anymore!",
+     "start": 2.5,
+     "end": 2.82,
+     "p": 0.941
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:06 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.E3.m01.take1/E3.02.wav"
+  },
+  "ad9ae992a44419575fd1a37b8986d938829ad7fdbec06b9bb60ef176edd835fb:small.en": {
+   "text": "POW! Saved your seat!",
+   "words": [
+    {
+     "w": "POW!",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.328
+    },
+    {
+     "w": "Saved",
+     "start": 0.92,
+     "end": 1.18,
+     "p": 0.826
+    },
+    {
+     "w": "your",
+     "start": 1.18,
+     "end": 1.28,
+     "p": 0.963
+    },
+    {
+     "w": "seat!",
+     "start": 1.28,
+     "end": 1.62,
+     "p": 0.988
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:06 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.E3.m01.take1/E3.04.wav"
+  },
+  "debd7e883fadc34fc4ef1f6bc8f307f791c71d2c4303e28e067dbda8f37c1139:small.en": {
+   "text": "You came back, huh?",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.838
+    },
+    {
+     "w": "came",
+     "start": 0.2,
+     "end": 0.48,
+     "p": 0.993
+    },
+    {
+     "w": "back,",
+     "start": 0.48,
+     "end": 0.98,
+     "p": 0.976
+    },
+    {
+     "w": "huh?",
+     "start": 1.46,
+     "end": 1.9,
+     "p": 0.905
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:06 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.E3.m01.take1/E3.07.wav"
+  },
+  "ad9ae992a44419575fd1a37b8986d938829ad7fdbec06b9bb60ef176edd835fb:medium.en": {
+   "text": "Pal! Saved your seat!",
+   "words": [
+    {
+     "w": "Pal!",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.379
+    },
+    {
+     "w": "Saved",
+     "start": 0.9,
+     "end": 1.2,
+     "p": 0.959
+    },
+    {
+     "w": "your",
+     "start": 1.2,
+     "end": 1.3,
+     "p": 0.986
+    },
+    {
+     "w": "seat!",
+     "start": 1.3,
+     "end": 1.66,
+     "p": 0.998
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:06 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.E3.m01.take1/E3.04.wav"
   }
  },
  "rows": {
@@ -89419,6 +89663,169 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:05 PM MT"
+  },
+  "E3.02": {
+   "id": "E3.02",
+   "piece": "rest.E3.m01",
+   "take": "rest.E3.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "New guy — not so new anymore.",
+   "cut": {
+    "file": "audio/voice/source/rest.E3.m01.take1.wav",
+    "start": 0.01,
+    "end": 3.3
+   },
+   "sha256": "42329f21eda1ee52",
+   "first": {
+    "model": "small.en",
+    "heard": "Heh, new guy, not so new anymore!",
+    "pass": true,
+    "want": [
+     "new",
+     "guy",
+     "not",
+     "so",
+     "new",
+     "anymore"
+    ],
+    "got": [
+     "new",
+     "guy",
+     "not",
+     "so",
+     "new",
+     "anymore"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "heh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:06 PM MT"
+  },
+  "E3.04": {
+   "id": "E3.04",
+   "piece": "rest.E3.m01",
+   "take": "rest.E3.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Pal! Saved your seat.",
+   "cut": {
+    "file": "audio/voice/source/rest.E3.m01.take1.wav",
+    "start": 3.44,
+    "end": 5.4
+   },
+   "sha256": "ad9ae992a4441957",
+   "first": {
+    "model": "small.en",
+    "heard": "POW! Saved your seat!",
+    "pass": false,
+    "want": [
+     "pal",
+     "saved",
+     "your",
+     "seat"
+    ],
+    "got": [
+     "pow",
+     "saved",
+     "your",
+     "seat"
+    ],
+    "missing": [
+     "pal"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "pow"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Pal! Saved your seat!",
+    "pass": true,
+    "want": [
+     "pal",
+     "saved",
+     "your",
+     "seat"
+    ],
+    "got": [
+     "pal",
+     "saved",
+     "your",
+     "seat"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 2:06 PM MT"
+  },
+  "E3.07": {
+   "id": "E3.07",
+   "piece": "rest.E3.m01",
+   "take": "rest.E3.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "You came back. Huh.",
+   "cut": {
+    "file": "audio/voice/source/rest.E3.m01.take1.wav",
+    "start": 5.6,
+    "end": 7.71
+   },
+   "sha256": "debd7e883fadc34f",
+   "first": {
+    "model": "small.en",
+    "heard": "You came back, huh?",
+    "pass": true,
+    "want": [
+     "you",
+     "came",
+     "back",
+     "huh"
+    ],
+    "got": [
+     "you",
+     "came",
+     "back",
+     "huh"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:06 PM MT"
   }
  }
 }

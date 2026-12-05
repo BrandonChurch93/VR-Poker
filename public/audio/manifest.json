@@ -27968,6 +27968,160 @@
     ]
    }
   },
+  "E3.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E3.02",
+     "seconds": 3.29,
+     "loop": null,
+     "lufs": -17.3,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "E3.02",
+     "take": 1,
+     "source": "audio/voice/cuts/E3.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 3.17
+    },
+    "firstWordAfterSound": 0.84,
+    "words": [
+     {
+      "w": "New",
+      "start": 0.87,
+      "end": 1.03
+     },
+     {
+      "w": "guy",
+      "start": 1.11,
+      "end": 1.35
+     },
+     {
+      "w": "not",
+      "start": 1.83,
+      "end": 2.07
+     },
+     {
+      "w": "so",
+      "start": 2.19,
+      "end": 2.31
+     },
+     {
+      "w": "new",
+      "start": 2.39,
+      "end": 2.47
+     },
+     {
+      "w": "anymore.",
+      "start": 2.55,
+      "end": 3.11
+     }
+    ]
+   }
+  },
+  "E3.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E3.04",
+     "seconds": 1.96,
+     "loop": null,
+     "lufs": -17.6,
+     "peakDb": -2.9,
+     "index": 0,
+     "id": "E3.04",
+     "take": 1,
+     "source": "audio/voice/cuts/E3.04.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.84
+    },
+    "firstWordAfterSound": 0.031,
+    "words": [
+     {
+      "w": "Pal!",
+      "start": 0.061,
+      "end": 0.384
+     },
+     {
+      "w": "Saved",
+      "start": 0.849,
+      "end": 1.152
+     },
+     {
+      "w": "your",
+      "start": 1.192,
+      "end": 1.334
+     },
+     {
+      "w": "seat.",
+      "start": 1.414,
+      "end": 1.697
+     }
+    ]
+   }
+  },
+  "E3.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E3.07",
+     "seconds": 2.11,
+     "loop": null,
+     "lufs": -21,
+     "peakDb": -2.6,
+     "index": 0,
+     "id": "E3.07",
+     "take": 1,
+     "source": "audio/voice/cuts/E3.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.99
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "You",
+      "start": 0.08,
+      "end": 0.181
+     },
+     {
+      "w": "came",
+      "start": 0.281,
+      "end": 0.502
+     },
+     {
+      "w": "back.",
+      "start": 0.603,
+      "end": 0.944
+     },
+     {
+      "w": "Huh.",
+      "start": 1.728,
+      "end": 1.949
+     }
+    ]
+   }
+  },
   "E4.04": {
    "kind": "line",
    "pieces": [
@@ -34429,6 +34583,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"On\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "E3.02",
+   "id": "E3.02",
+   "piece": "rest.E3.m01",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"New\" starts at 0.87 s, the file sounds from 0.03 s, 0.84 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -100762,6 +100925,296 @@
       },
       "lufs": -18.9,
       "timing": "public/audio/mp3/voice/E2.04.json"
+     }
+    }
+   },
+   {
+    "id": "E3.02",
+    "piece": "rest.E3.m01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/E3.02.wav",
+    "gainDb": 0,
+    "seconds": 3.29,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.17
+     },
+     "firstWordAfterSound": 0.84,
+     "words": [
+      {
+       "w": "New",
+       "start": 0.87,
+       "end": 1.03
+      },
+      {
+       "w": "guy",
+       "start": 1.11,
+       "end": 1.35
+      },
+      {
+       "w": "not",
+       "start": 1.83,
+       "end": 2.07
+      },
+      {
+       "w": "so",
+       "start": 2.19,
+       "end": 2.31
+      },
+      {
+       "w": "new",
+       "start": 2.39,
+       "end": 2.47
+      },
+      {
+       "w": "anymore.",
+       "start": 2.55,
+       "end": 3.11
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E3.02.ogg",
+      "bytes": 29119,
+      "sha256": "163b17716dc9dd60",
+      "seconds": 3.29,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 157920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.290 s on disk against 3.290 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -17.3,
+      "timing": "public/audio/opus/voice/E3.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E3.02.mp3",
+      "bytes": 26900,
+      "sha256": "f5101ee72f88e662",
+      "seconds": 3.29,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 157920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.290 s on disk against 3.290 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.7,
+      "timing": "public/audio/mp3/voice/E3.02.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"New\" starts at 0.87 s, the file sounds from 0.03 s, 0.84 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "E3.04",
+    "piece": "rest.E3.m01",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/E3.04.wav",
+    "gainDb": 0,
+    "seconds": 1.96,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.84
+     },
+     "firstWordAfterSound": 0.031,
+     "movedBy": {
+      "start": {
+       "w": "your",
+       "by": 0.312,
+       "timing": 0.88,
+       "tool": 1.192
+      },
+      "end": {
+       "w": "Saved",
+       "by": 0.352,
+       "timing": 0.8,
+       "tool": 1.152
+      }
+     },
+     "words": [
+      {
+       "w": "Pal!",
+       "start": 0.061,
+       "end": 0.384
+      },
+      {
+       "w": "Saved",
+       "start": 0.849,
+       "end": 1.152
+      },
+      {
+       "w": "your",
+       "start": 1.192,
+       "end": 1.334
+      },
+      {
+       "w": "seat.",
+       "start": 1.414,
+       "end": 1.697
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E3.04.ogg",
+      "bytes": 18460,
+      "sha256": "d8c90f662fc66c6a",
+      "seconds": 1.96,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 94080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.960 s on disk against 1.960 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      },
+      "lufs": -17.6,
+      "timing": "public/audio/opus/voice/E3.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E3.04.mp3",
+      "bytes": 16148,
+      "sha256": "4b525e269640031f",
+      "seconds": 1.96,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 94080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.960 s on disk against 1.960 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.6,
+      "timing": "public/audio/mp3/voice/E3.04.json"
+     }
+    }
+   },
+   {
+    "id": "E3.07",
+    "piece": "rest.E3.m01",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/E3.07.wav",
+    "gainDb": 0,
+    "seconds": 2.11,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 3 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.99
+     },
+     "firstWordAfterSound": 0.05,
+     "movedBy": {
+      "start": {
+       "w": "Huh.",
+       "by": 0.688,
+       "timing": 1.04,
+       "tool": 1.728
+      },
+      "end": {
+       "w": "Huh.",
+       "by": 0.669,
+       "timing": 1.28,
+       "tool": 1.949
+      }
+     },
+     "words": [
+      {
+       "w": "You",
+       "start": 0.08,
+       "end": 0.181
+      },
+      {
+       "w": "came",
+       "start": 0.281,
+       "end": 0.502
+      },
+      {
+       "w": "back.",
+       "start": 0.603,
+       "end": 0.944
+      },
+      {
+       "w": "Huh.",
+       "start": 1.728,
+       "end": 1.949
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E3.07.ogg",
+      "bytes": 18127,
+      "sha256": "2cb4d39c3661675f",
+      "seconds": 2.11,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 101280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.110 s on disk against 2.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -21,
+      "timing": "public/audio/opus/voice/E3.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E3.07.mp3",
+      "bytes": 17300,
+      "sha256": "1629d3d9317efeb3",
+      "seconds": 2.11,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 101280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.110 s on disk against 2.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.4,
+      "timing": "public/audio/mp3/voice/E3.07.json"
      }
     }
    },

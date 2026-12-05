@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 518 cut files heard; 488 pass (26 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
+Counts: 521 cut files heard; 491 pass (27 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -70,7 +70,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (488)
+## Passed (491)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -295,6 +295,9 @@ None.
 | `E1.21` | rest.E1.m02 | We don't talk about the last guy. | We don't talk about the last guy. | not needed | passed |
 | `E1.22` | rest.E1.m02 | You forget what beats what, there's a card by your elbow. Or check your watch. | You forget what beats what, there's a card by your elbow. Or check your watch. | not needed | passed |
 | `E1.23` | rest.E1.m02 | Alright, ante up! | Alright, ante up! | not needed | passed |
+| `E3.02` | rest.E3.m01 | New guy — not so new anymore. | Heh, new guy, not so new anymore! | not needed | passed |
+| `E3.04` | rest.E3.m01 | Pal! Saved your seat. | POW! Saved your seat! | Pal! Saved your seat! | passed |
+| `E3.07` | rest.E3.m01 | You came back. Huh. | You came back, huh? | not needed | passed |
 | `E4.04` | rest.E4.m01 | You know something, new guy? You're alright. | You know something, new guy? You're alright. | not needed | passed |
 | `E4.05` | rest.E4.m01 | He's alright. | He's alright. | not needed | passed |
 | `E4.06` | rest.E4.m01 | I told you he's alright! | I told you he's alright! | not needed | passed |

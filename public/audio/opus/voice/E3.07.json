@@ -1,0 +1,181 @@
+{
+ "id": "E3.07",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.E3.m01",
+ "take": "rest.E3.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, mildly surprised] You came back. Huh.",
+ "scene": {
+  "file": "audio/voice/source/rest.E3.m01.take1.wav",
+  "start": 5.6,
+  "end": 7.71
+ },
+ "seconds": 2.11,
+ "words": {
+  "start": -0.56,
+  "end": 1.52
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "Y",
+   "start": 0.08,
+   "end": 0.141
+  },
+  {
+   "c": "o",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": "u",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": " ",
+   "start": 0.181,
+   "end": 0.281
+  },
+  {
+   "c": "c",
+   "start": 0.281,
+   "end": 0.382
+  },
+  {
+   "c": "a",
+   "start": 0.382,
+   "end": 0.442
+  },
+  {
+   "c": "m",
+   "start": 0.442,
+   "end": 0.482
+  },
+  {
+   "c": "e",
+   "start": 0.482,
+   "end": 0.502
+  },
+  {
+   "c": " ",
+   "start": 0.502,
+   "end": 0.603
+  },
+  {
+   "c": "b",
+   "start": 0.603,
+   "end": 0.804
+  },
+  {
+   "c": "a",
+   "start": 0.804,
+   "end": 0.844
+  },
+  {
+   "c": "c",
+   "start": 0.844,
+   "end": 0.904
+  },
+  {
+   "c": "k",
+   "start": 0.904,
+   "end": 0.944
+  },
+  {
+   "c": ".",
+   "start": 0.944,
+   "end": 0.944
+  },
+  {
+   "c": " ",
+   "start": 0.944,
+   "end": 1.728
+  },
+  {
+   "c": "H",
+   "start": 1.728,
+   "end": 1.829
+  },
+  {
+   "c": "u",
+   "start": 1.829,
+   "end": 1.929
+  },
+  {
+   "c": "h",
+   "start": 1.929,
+   "end": 1.949
+  },
+  {
+   "c": ".",
+   "start": 1.949,
+   "end": 1.949
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You",
+   "start": 0.08,
+   "end": 0.181
+  },
+  {
+   "w": "came",
+   "start": 0.281,
+   "end": 0.502
+  },
+  {
+   "w": "back.",
+   "start": 0.603,
+   "end": 0.944
+  },
+  {
+   "w": "Huh.",
+   "start": 1.728,
+   "end": 1.949
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 3 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "debd7e883fadc34f",
+  "sound": {
+   "from": 0.03,
+   "to": 1.99
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "Huh.",
+    "by": 0.688,
+    "timing": 1.04,
+    "tool": 1.728
+   },
+   "end": {
+    "w": "Huh.",
+    "by": 0.669,
+    "timing": 1.28,
+    "tool": 1.949
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "You",
+   "came",
+   "back."
+  ]
+ }
+}
