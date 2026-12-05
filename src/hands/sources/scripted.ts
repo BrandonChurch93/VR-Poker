@@ -9,7 +9,7 @@ import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat,
 import { bareSpotNear } from "../bare";
 import { gripFor } from "../grips";
 import { add, clamp01, cross, dist, lerp, lerp3, norm, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
-import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
+import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { jointsOf, qFacing } from "../skeleton";
 
@@ -119,13 +119,36 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const card = port.playerCards(world).find((k) => k.place === step.card);
         const shape = card ? port.shape(world, card.id) : null;
         if (!shape) return skip(step);
-        // from above the fan: fingers down, the palm to the card's face, on the card's far edge
-        const face = rot(shape.q, [0, 1, 0]);
-        const edge = add(shape.p, rot(shape.q, [0, 0, -(shape.radius + 0.018)]));
-        const q = qFacing(norm(sub(shape.p, edge)), face);
-        const grip = gripFor(step.hand, shape);
-        // down onto it from over the fan, never through the hand that holds it
-        return take(step.hand, shape, { p: wristFor(q, grip.thingInHand.p, edge), q, pinch: 0, curl: CURLS.open }, scale(norm(sub(edge, shape.p)), 0.13));
+        // to the card's top edge from the hand's own side and from below the eyes, the forefinger on its face and
+        // the thumb behind it (poses.ts, pullPose: ruling B650, 3)
+        const pull = pullPose(step.hand, shape);
+        const hand = step.hand;
+        const over: HandPose = { ...pull.pose, p: add(pull.pose.p, pull.away) };
+        const out: HandPose = { ...over, ...pull.closed };
+        // the same draws from the stream, in the same order, as any other take: the lines the night speaks after a
+        // pull keep their ticks (ruling B643, 3)
+        const give = stream.range(0.004, 0.008);
+        const look = eyesFirst(hand, shape.p);
+        const toOver = reach(hand, s[hand].p, over);
+        const toCard = reach(hand, over.p, pull.pose, { lift: 0.002, bow: [0, 0, 0] });
+        const hold = pause(hand, stream.range(c.hands.motion.holdBeforeGrabSeconds[0], c.hands.motion.holdBeforeGrabSeconds[1]));
+        const sag: Phase = { hand, ticks: ticks(stream.range(0.1, 0.14)), to: { ...out, p: add(out.p, [0, -give, 0]) }, ease: "both", bow: [stream.range(-0.002, 0.002), 0, stream.range(-0.002, 0.002)] };
+        const back: Phase = { hand, ticks: ticks(stream.range(0.1, 0.14)), to: out, ease: "both" };
+        const draw = reach(hand, pull.pose.p, out, { lift: 0.002, bow: [0, 0, 0] });
+        return [
+          look,
+          toOver,
+          toCard,
+          hold,
+          { hand, ticks: ticks(0.1), to: { ...pull.pose, ...pull.closed }, holds: shape.id, ease: "both" },
+          // the card is drawn out at once, up its own length, before the fingers have closed round it: closed, they
+          // would stand through the fan
+          draw,
+          pause(hand, c.hands.checks.blendInSeconds * 2),
+          // the settle, clear of the fan: the hand gives a little under the new weight and comes back
+          sag,
+          back,
+        ];
       }
       case "put": {
         const shape = heldShape(world, step.hand);
