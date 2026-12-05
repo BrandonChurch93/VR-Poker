@@ -518,24 +518,26 @@ const measurePokerExample = (_example: string, capPx: number): number => pokerGr
  */
 export const rankingCard = (capPx: number, standIn = false, targetAspect?: number): WordCard => {
   const r = copy.world.ranking;
-  const edge = Math.round(capPx * 0.72);
+  const edge = Math.round(capPx * 0.45);
   // Dedicated blank bottom grip margin so the player's thumb/index pinch covers no hand name and no pip (B397a).
-  let gripMargin = Math.round(capPx * 2.1);
+  let gripMargin = Math.round(capPx * 1.9);
   let pitch = Math.round(capPx * 1.56);
-  const titleCap = Math.round(capPx * 1.32);
-  const titleH = Math.round(titleCap * 1.38);
-  const colGap = Math.round(capPx * 0.95);
+  const titleCap = Math.round(capPx * 1.65);
+  const titleH = Math.round(titleCap * 1.28);
+  const colGap = Math.round(capPx * 0.45);
+  const exCapPx = Math.max(8, Math.round(capPx * 0.86));
   const nameCol = Math.ceil(Math.max(...r.rows.map(([name]) => measureText(name, capPx))));
-  const exCol = Math.ceil(pokerGrid(capPx).totalW);
+  const exCol = Math.ceil(foldedPokerGrid(exCapPx).totalW);
+  const footCapPx = Math.max(8, Math.round(capPx * 0.86));
   const contentWidth = Math.ceil(
     Math.max(
       measureText(r.title, titleCap),
       measureText(r.sub, capPx),
       nameCol + colGap + exCol,
-      measureText(r.foot, capPx),
+      measureText(r.foot, footCapPx),
     ),
   );
-  const gapY = Math.round(capPx * 0.36);
+  const gapY = Math.round(capPx * 0.34);
   const rulePx = Math.max(2, Math.round(capPx * 0.065));
   const width = edge * 2 + contentWidth;
 
@@ -558,7 +560,7 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
     const wantedHeight = Math.round(width / targetAspect);
     if (wantedHeight > naturalHeight) {
       const extra = wantedHeight - naturalHeight;
-      const perRow = Math.floor((extra * 0.7) / r.rows.length);
+      const perRow = Math.floor((extra * 0.72) / r.rows.length);
       pitch += perRow;
       gripMargin += extra - perRow * r.rows.length;
       height = wantedHeight;
@@ -583,25 +585,26 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
   drawBacking(pixels, "card", capPx, standIn);
   applyPaperWear(pixels, capPx, { diagCrease: true, dogEar: true, ringStain: true });
 
-  const ink = ui.backing.card.ink;
-  const dim = ui.backing.card.dim;
+  // Deep letterpress ink for >= 4.5:1 darkest-tenth contrast on both tiers (B555 1c).
+  const ink: Colour = [12, 9, 7];
+  const dim: Colour = [44, 33, 25];
 
   // Header
   drawText(pixels, r.title, edge, titleY + Math.round((titleH + titleCap) / 2), titleCap, ink);
   drawText(pixels, r.sub, edge, subY + Math.round((pitch + capPx) / 2), capPx, dim);
-  drawBar(pixels, edge, ruleTopY, contentWidth, rulePx, CARD_RULE, 0.72);
+  drawBar(pixels, edge, ruleTopY, contentWidth, rulePx, CARD_RULE, 0.78);
 
-  // Nine hands from best to worst: five fixed left-aligned columns.
+  // Nine hands from best to worst: upright rows, name on left, five cards on right (B555 1b).
   const exStartX = edge + contentWidth - exCol;
   r.rows.forEach(([name, example], i) => {
     const by = rowsTop + i * pitch + Math.round((pitch + capPx) / 2);
     drawText(pixels, name, edge, by, capPx, ink);
-    drawPokerExample(pixels, example, exStartX, by, capPx);
+    drawFoldedPokerExample(pixels, example, exStartX, by, exCapPx);
   });
 
   // Footer: two short sentences
-  drawBar(pixels, edge, ruleBotY, contentWidth, rulePx, CARD_RULE, 0.72);
-  drawText(pixels, r.foot, edge, footY + Math.round((pitch + capPx) / 2), capPx, dim);
+  drawBar(pixels, edge, ruleBotY, contentWidth, rulePx, CARD_RULE, 0.78);
+  drawText(pixels, r.foot, edge, footY + Math.round((pitch + footCapPx) / 2), footCapPx, dim);
 
   return finish(pixels, capPx);
 };
