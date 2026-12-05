@@ -1,8 +1,8 @@
 {
  "note": "points and triangles as they are in the files (after the file's own splits), read by file_facts.py from the files try_build.py wrote",
- "builtFrom": "2e345c1f plus the working tree",
+ "builtFrom": "29a8e5bb plus the working tree",
  "film": {
-  "bytes": 9131688,
+  "bytes": 9131692,
   "draws": 11,
   "points": 29679,
   "triangles": 57252,
@@ -82,14 +82,14 @@
   ]
  },
  "rough": {
-  "bytes": 2659400,
+  "bytes": 2659544,
   "draws": 4,
   "points": 7372,
-  "triangles": 13788,
+  "triangles": 13812,
   "parts": {
    "hair": {
     "points": 1154,
-    "triangles": 1970
+    "triangles": 1994
    },
    "fringe": {
     "points": 192,

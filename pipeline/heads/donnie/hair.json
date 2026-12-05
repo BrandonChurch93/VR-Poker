@@ -350,7 +350,7 @@
    "note": "P3's crown is lower than F3's top of the hair (MEASURED on sheet_rows.json: the first row with hair is 168 to 170 on P3, 176 on F3). Slices above fromMm are squeezed so the top slice lands at topMm; the dome adds its own lift (2.4 mm) on top. B825 (2): F3 wins on the crown: the top follows F3's 176 mm from the front, and from the side it may stand up to 6 mm over P3's 170.0."
   },
   "tips": {
-   "note": "pointed locks at the lower edge of the mullet: count of them from one side of the neck round the back to the other (fromDeg is where the first sits, 0 = beside the neck, 90 = middle of the back); each starts sunkMm inside the lump at rootZ, hangs lengthMm (x0.75..1.15), kicks outward by flare at its point (more beside the neck than at the back), is widthMm wide and thickMm thick and narrows late to a rounded end (pointed: how late; roundPower: 1 = a point, 0.5 = a round end; P3 and F3 show rounded ends)",
+   "note": "pointed locks at the lower edge of the mullet: count of them from one side of the neck round the back to the other (fromDeg is where the first sits, 0 = beside the neck, 90 = middle of the back); each starts sunkMm inside the lump at rootZ, hangs lengthMm (x0.75..1.15), kicks outward by flare at its point (more beside the neck than at the back), is widthMm wide and thickMm thick and narrows late to a rounded end (pointed: how late; roundPower: 1 = a point, 0.5 = a round end; P3 and F3 show rounded ends) rowsToTip: over 1 puts more rows near the end. endShare: how wide the lock's last ring is against its belly; over 0.1 the end is closed flat (rough: a four-sided lock that ran to a point read as a wedge from the seat's angle, STATED on c4's picture). rootThin: how thin the lock is at its root against its belly.",
    "seed": 11,
    "count": {
     "film": 30,
@@ -382,7 +382,12 @@
     "rough": 40
    },
    "roundPower": 0.5,
-   "rootThin": 0.35
+   "rootThin": 0.35,
+   "rowsToTip": 1.6,
+   "endShare": {
+    "film": 0.04,
+    "rough": 0.42
+   }
   },
   "rollEdge": {
    "hairlinePoints": 2,
@@ -447,7 +452,7 @@
    -22.0,
    50.0
   ],
-  "fan": 2.0,
+  "fan": 3.0,
   "fanReachMm": 120.0,
   "hangFromZ": -40.0,
   "hangToZ": -120.0,
