@@ -5,8 +5,14 @@
 // "With a voice file the caption follows the file's own timing data": the checked word times of
 // kit/addenda/009, section 4 (public/audio/manifest.json, items[row].timing), where the row passed the check.
 import { config, type ShowcaseConfig } from "../core/config";
+import { measureText } from "../ui/lettering/lettering";
 import { LINE } from "./data";
 import { TUNING } from "./tuning";
+
+/** Single consistent maximum row width in capital-letter heights (matches CAPTION_MAX_ROW_CAPS in src/ui/cards.ts, B401 1e). */
+const MAX_ROW_CAPS = 14.5;
+const rowFits = (text: string, a: number, b: number, maxChars: number): boolean =>
+  b - a <= maxChars && measureText(text.slice(a, b), 100) / 100 <= MAX_ROW_CAPS;
 
 /** Seconds a row lasts while it has no voice file. */
 export const silentSeconds = (lineId: string, c: ShowcaseConfig = config): number => {
@@ -98,19 +104,19 @@ export interface CaptionPart {
  * A take and live play call this with the same times, so a video's captions and the game's agree.
  * Positions are given, never the words, so no line's text is copied anywhere.
  */
-/** Breaks a slice `text.slice(from, to)` into `[start, end]` row spans of at most `width` characters, balancing 2-row splits. */
+/** Breaks a slice `text.slice(from, to)` into `[start, end]` row spans fitting both `width` chars and `MAX_ROW_CAPS` rendered width (B401 1e). */
 const wrapSpan = (text: string, from: number, to: number, width: number): [number, number][] => {
   const rows: [number, number][] = [];
   let rowStart = from;
   let lastSpace = -1;
   for (let i = from; i <= to; i++) {
     const end = i === to;
-    if (!end && text[i] === " ") lastSpace = i;
-    if (i - rowStart >= width && lastSpace > rowStart && !end) {
+    if (!rowFits(text, rowStart, i, width) && lastSpace > rowStart) {
       rows.push([rowStart, lastSpace]);
       rowStart = lastSpace + 1;
       lastSpace = -1;
     }
+    if (!end && text[i] === " ") lastSpace = i;
     if (end && rowStart < to) rows.push([rowStart, to]);
   }
   if (rows.length !== 2) return rows;
@@ -120,15 +126,16 @@ const wrapSpan = (text: string, from: number, to: number, width: number): [numbe
   let bestScore = Infinity;
   for (let i = from + 1; i < to - 1; i++) {
     if (text[i] !== " ") continue;
-    const len1 = i - from;
-    const len2 = to - (i + 1);
-    if (len1 > width || len2 > width || len1 <= 0 || len2 <= 0) continue;
+    if (!rowFits(text, from, i, width) || !rowFits(text, i + 1, to, width)) continue;
+    const w1 = measureText(text.slice(from, i), 100) / 100;
+    const w2 = measureText(text.slice(i + 1, to), 100) / 100;
+    if (w1 <= 0 || w2 <= 0) continue;
     const left = text.slice(from, i);
     const right = text.slice(i + 1, to);
     const leftWords = left.split(" ");
     const rightWords = right.split(" ");
     const lastLeftWord = leftWords[leftWords.length - 1];
-    let score = Math.abs(len1 - len2);
+    let score = Math.abs(w1 - w2) * 2;
     // Avoid a 1-word row when a multi-word split exists.
     if (leftWords.length < 2 || rightWords.length < 2) score += 24;
     // Avoid a lone dangling pronoun/article like "I", "a", "to" at the end of line 1.

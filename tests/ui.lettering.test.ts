@@ -7,7 +7,8 @@ import { copy } from "../src/copy";
 import mouseKeys from "../src/hands/mouse-keys.json";
 import { LINES } from "../src/talk/data";
 import { nameOfScore } from "../src/game/cards";
-import { capPxFor, captionCard, captionSize, handNameCard, helpCard, rankingCard, watchFaceCard } from "../src/ui/cards";
+import { CAPTION_MAX_ROW_CAPS, capPxFor, captionCard, captionPlateWidthCaps, captionSize, handNameCard, helpCard, rankingCard, watchFaceCard } from "../src/ui/cards";
+import { captionParts } from "../src/talk/captions";
 import { speakerPortrait } from "../src/ui/portraits";
 import { CAP, hasGlyph, letters, missingLetters } from "../src/ui/lettering/glyphs";
 import { INK_UNITS, drawText, makePixels, measureText, wrapWords } from "../src/ui/lettering/lettering";
@@ -62,11 +63,11 @@ describe("the lettering", () => {
     const card = captionCard({ rows: ["Ante up."], face: null, speaker: "Sal", capPx: 35 });
     expect([card.pixels.width, card.pixels.height]).toMatchInlineSnapshot(`
       [
-        420,
+        776,
         201,
       ]
     `);
-    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"39049224cb5f06f27c66b5953d604e0afadc420d5afcdaf2acb28ad825cd9f3c"`);
+    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"45a5a5623cb8129b1c24a967a7aa19d2a9608f3023bce72bbddc655724a58e9a"`);
   });
   it("reads no wall clock, no unseeded random number and no font in its source", () => {
     for (const file of ["src/ui/lettering/glyphs.ts", "src/ui/lettering/lettering.ts", "src/ui/cards.ts", "src/ui/portraits.ts", "src/ui/watch3d.ts", "src/ui/placer.ts", "src/ui/system.ts", "src/ui/words3d.ts"]) {
@@ -273,5 +274,29 @@ describe("the page's words", () => {
     expect(copy.page.sitDown).toBe("Sit down");
     expect(copy.howTo.title).toBe("How to play");
     expect(copy.credits.title).toBe("Credits");
+  });
+});
+
+describe("caption one width and one breaking rule (B401 1e, Fault 7)", () => {
+  it("gives all three men one standard plate width and wraps every spoken line by rendered width <= CAPTION_MAX_ROW_CAPS", () => {
+    const std = captionPlateWidthCaps(config);
+    const sal = captionCard({ rows: ["Check."], face: null, speaker: "Sal", capPx: 40 });
+    const vince = captionCard({ rows: ["Five-card draw, that's two", "hundred in front of you."], face: null, speaker: "Vince", capPx: 40 });
+    const donnie = captionCard({ rows: ["I'm in. Let's see it."], face: null, speaker: "Donnie", capPx: 40 });
+    expect(sal.pixels.width).toBe(vince.pixels.width);
+    expect(vince.pixels.width).toBe(donnie.pixels.width);
+    expect(sal.widthCaps).toBeCloseTo(std, 1);
+
+    for (const row of LINES) {
+      if (row.kind !== "line") continue;
+      for (const part of captionParts(row.id, 0, 600, config)) {
+        for (const [a, b] of part.rows) {
+          const text = row.spoken.slice(a, b);
+          if (text.includes(" ")) {
+            expect(measureText(text, 100) / 100, `${row.id}: "${text}"`).toBeLessThanOrEqual(CAPTION_MAX_ROW_CAPS);
+          }
+        }
+      }
+    }
   });
 });

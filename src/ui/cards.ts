@@ -63,6 +63,18 @@ const finish = (pixels: Pixels, capPx: number, spots: WordCard["spots"] = {}): W
   spots,
 });
 
+/** Single consistent maximum row width in capital-letter heights for caption wrapping & one fixed plate width (B401 1e, Fault 7). */
+export const CAPTION_MAX_ROW_CAPS = 14.5;
+
+/** Fixed standard plate width in capital-letter heights so all three men share one plate width (B401 1e, Fault 7). */
+export const captionPlateWidthCaps = (c: ShowcaseConfig = config): number => {
+  const capPx = 100;
+  const edgeX = capEdgeX(capPx);
+  const face = c.captions.facePicture ? Math.round(ui.caption.face * capPx) : 0;
+  const gap = c.captions.facePicture ? Math.round(ui.caption.faceGap * capPx) : 0;
+  return (edgeX * 2 + face + gap) / capPx + CAPTION_MAX_ROW_CAPS;
+};
+
 /** The size of a caption card in capital-letter heights, without drawing it. */
 export const captionSize = (rows: string[], c: ShowcaseConfig = config, minWidthCaps = 0): { widthCaps: number; heightCaps: number } => {
   const capPx = 100;
@@ -73,8 +85,9 @@ export const captionSize = (rows: string[], c: ShowcaseConfig = config, minWidth
   const gap = c.captions.facePicture ? Math.round(ui.caption.faceGap * capPx) : 0;
   const wordsWidth = Math.ceil(shown.reduce((best, r) => Math.max(best, measureText(r, capPx)), 0));
   const wordsHeight = Math.max(1, shown.length) * linePitchPx(capPx);
+  const stdWidth = captionPlateWidthCaps(c);
   return {
-    widthCaps: Math.max(minWidthCaps, (edgeX * 2 + face + gap + wordsWidth) / capPx),
+    widthCaps: Math.max(stdWidth, minWidthCaps, (edgeX * 2 + face + gap + wordsWidth) / capPx),
     heightCaps: (edgeY * 2 + Math.max(face, wordsHeight)) / capPx,
   };
 };
@@ -108,8 +121,9 @@ export const captionCard = (
   const wordsWidth = Math.ceil(shown.reduce((best, r) => Math.max(best, measureText(r, capPx)), 0));
   const wordsHeight = Math.max(1, shown.length) * linePitchPx(capPx);
   const height = edgeY * 2 + Math.max(faceSize, wordsHeight);
+  const stdW = Math.round(captionPlateWidthCaps(c) * capPx);
   const minW = args.minWidthCaps ? Math.round(args.minWidthCaps * capPx) : 0;
-  const width = Math.max(minW, edgeX * 2 + faceSize + gap + wordsWidth);
+  const width = Math.max(stdW, minW, edgeX * 2 + faceSize + gap + wordsWidth);
   const pixels = makePixels(width, height);
   drawBacking(pixels, "soft", capPx, args.standIn);
   if (c.captions.facePicture) {

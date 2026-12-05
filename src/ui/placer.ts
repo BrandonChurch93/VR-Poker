@@ -209,9 +209,10 @@ const clearOf = (input: PlacerInput, rect: Rect, room = 0, held = 0): boolean =>
     const r = rectOfBox(input.view, face);
     if (r && overlaps(rect, r, off)) return false;
   }
+  const obsOff = Math.tan(rad(ui.caption.marginDegrees + Math.max(room, 4.5)));
   for (const obs of input.obstacles ?? []) {
     const r = rectOfBox(input.view, obs);
-    if (r && overlaps(rect, r, off)) return false;
+    if (r && overlaps(rect, r, obsOff)) return false;
   }
   for (const other of input.taken ?? []) {
     const r = rectOfBox(input.view, other);
