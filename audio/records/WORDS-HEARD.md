@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 178 cut files heard; 165 pass (11 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 20 not failed and named to listen to first.
+Counts: 179 cut files heard; 166 pass (11 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 20 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -49,7 +49,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (165)
+## Passed (166)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -192,6 +192,7 @@ None.
 | `A10.20` | rest9 | I'm rich — temporarily. | I'm rich, temporarily. | not needed | passed |
 | `A10.38` | rest9 | Damn. | Damn. | not needed | passed |
 | `A10.39` | rest9 | Well played. | Well played. | not needed | passed |
+| `A11.11` | rest9 | Okay, so — I was lying. | Okay, so... I was lying. | not needed | passed |
 | `A12.04` | rest9 | Don't ask. | Don't ask. | not needed | passed |
 | `B1.01` | rest9 | New guy checks. | New guide checks. | New Guy Checks! | passed |
 | `B1.03` | rest9 | Check from the quiet one. | Check from the quiet one! | not needed | passed |

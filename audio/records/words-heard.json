@@ -22456,6 +22456,82 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:32 AM MT",
    "file": "out/work/sound/rest-cuts/A12.04.take1/A12.04.wav"
+  },
+  "795cd0ca5bf4b1c811131eb04f95da5b1d967655ab8a58af8828c1d41316da35:small.en": {
+   "text": "Okay, so... I was lying.",
+   "words": [
+    {
+     "w": "Okay,",
+     "start": 0,
+     "end": 0.68,
+     "p": 0.737
+    },
+    {
+     "w": "so...",
+     "start": 1.04,
+     "end": 1.96,
+     "p": 0.707
+    },
+    {
+     "w": "I",
+     "start": 1.96,
+     "end": 2.14,
+     "p": 0.843
+    },
+    {
+     "w": "was",
+     "start": 2.14,
+     "end": 2.3,
+     "p": 0.999
+    },
+    {
+     "w": "lying.",
+     "start": 2.3,
+     "end": 2.62,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:33 AM MT",
+   "file": "audio/voice/source/A11.11.take1.wav"
+  },
+  "378bba0fb68ecf9173811dbc2d127b577adc16f95fc6d40ca4ce4713a4d44696:small.en": {
+   "text": "Okay, so... I was lying.",
+   "words": [
+    {
+     "w": "Okay,",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.712
+    },
+    {
+     "w": "so...",
+     "start": 0.92,
+     "end": 1.9,
+     "p": 0.693
+    },
+    {
+     "w": "I",
+     "start": 1.9,
+     "end": 2.1,
+     "p": 0.849
+    },
+    {
+     "w": "was",
+     "start": 2.1,
+     "end": 2.24,
+     "p": 0.998
+    },
+    {
+     "w": "lying.",
+     "start": 2.24,
+     "end": 2.58,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:33 AM MT",
+   "file": "out/work/sound/rest-cuts/A11.11.take1/A11.11.wav"
   }
  },
  "rows": {
@@ -30997,6 +31073,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:32 AM MT"
+  },
+  "A11.11": {
+   "id": "A11.11",
+   "piece": "rest9",
+   "take": "A11.11.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Okay, so — I was lying.",
+   "cut": {
+    "file": "audio/voice/source/A11.11.take1.wav",
+    "start": 0.05,
+    "end": 3.03
+   },
+   "sha256": "378bba0fb68ecf91",
+   "first": {
+    "model": "small.en",
+    "heard": "Okay, so... I was lying.",
+    "pass": true,
+    "want": [
+     "okay",
+     "so",
+     "i",
+     "was",
+     "lying"
+    ],
+    "got": [
+     "okay",
+     "so",
+     "i",
+     "was",
+     "lying"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:33 AM MT"
   }
  }
 }

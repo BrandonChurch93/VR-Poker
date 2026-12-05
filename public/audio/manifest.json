@@ -7767,6 +7767,59 @@
     ]
    }
   },
+  "A11.11": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A11.11",
+     "seconds": 2.98,
+     "loop": null,
+     "lufs": -23.6,
+     "peakDb": -7.3,
+     "index": 0,
+     "id": "A11.11",
+     "take": 1,
+     "source": "audio/voice/cuts/A11.11.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.86
+    },
+    "firstWordAfterSound": 0.232,
+    "words": [
+     {
+      "w": "Okay,",
+      "start": 0.262,
+      "end": 0.705
+     },
+     {
+      "w": "so",
+      "start": 0.966,
+      "end": 1.188
+     },
+     {
+      "w": "I",
+      "start": 2.054,
+      "end": 2.074
+     },
+     {
+      "w": "was",
+      "start": 2.154,
+      "end": 2.255
+     },
+     {
+      "w": "lying.",
+      "start": 2.356,
+      "end": 2.759
+     }
+    ]
+   }
+  },
   "A12.04": {
    "kind": "line",
    "pieces": [
@@ -14387,6 +14440,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Well\" starts at 0.91 s, the file sounds from 0.03 s, 0.88 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A11.11",
+   "id": "A11.11",
+   "piece": "A11.11",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Okay,\" starts at 0.262 s, the file sounds from 0.03 s, 0.232 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -43153,6 +43215,111 @@
       "timing": "public/audio/mp3/voice/A10.41.json"
      }
     }
+   },
+   {
+    "id": "A11.11",
+    "piece": "A11.11",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/A11.11.wav",
+    "gainDb": 0,
+    "seconds": 2.98,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.86
+     },
+     "firstWordAfterSound": 0.232,
+     "movedBy": {
+      "start": {
+       "w": "Okay,",
+       "by": 0.072,
+       "timing": 0.19,
+       "tool": 0.262
+      },
+      "end": {
+       "w": "so",
+       "by": 0.122,
+       "timing": 1.31,
+       "tool": 1.188
+      }
+     },
+     "words": [
+      {
+       "w": "Okay,",
+       "start": 0.262,
+       "end": 0.705
+      },
+      {
+       "w": "so",
+       "start": 0.966,
+       "end": 1.188
+      },
+      {
+       "w": "I",
+       "start": 2.054,
+       "end": 2.074
+      },
+      {
+       "w": "was",
+       "start": 2.154,
+       "end": 2.255
+      },
+      {
+       "w": "lying.",
+       "start": 2.356,
+       "end": 2.759
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A11.11.ogg",
+      "bytes": 29622,
+      "sha256": "564e7be4b09bd436",
+      "seconds": 2.98,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -7.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 143040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.980 s on disk against 2.980 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.3 dB against -7.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -23.6,
+      "timing": "public/audio/opus/voice/A11.11.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A11.11.mp3",
+      "bytes": 24404,
+      "sha256": "5168abcfd5191c4f",
+      "seconds": 2.98,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -7.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 143040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.980 s on disk against 2.980 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.6 dB against -7.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -23.6,
+      "timing": "public/audio/mp3/voice/A11.11.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Okay,\" starts at 0.262 s, the file sounds from 0.03 s, 0.232 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A12.04",
