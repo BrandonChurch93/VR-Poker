@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 188 cut files heard; 175 pass (11 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 20 not failed and named to listen to first.
+Counts: 190 cut files heard; 176 pass (12 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -17,7 +17,7 @@ None.
 
 None.
 
-## Not failed, to listen to first, with what was heard (20)
+## Not failed, to listen to first, with what was heard (21)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ None.
 | `A10.22a` | rest.A10.m03 | Now is good. | That was good. | That was good. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A13.01` | rest.A13.m02 | Who dealt this? | WHO DELT THIS?! | WHO DELT THIS?! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A4.07` | rest.A4.m03 | Sal, it's you. | So, it's you. | So, it's you. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
+| `B3.05` | rest.B3.m02 | Ohh, that one stung. I felt it from here. | Oh, that one stung! I felt it from here! | Oh, that one stung! I felt it from here! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A1.01` | rest9 | Ante up. | Add the up! | Addy up! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A5.08` | rest9 | Two. | 2 | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A5.09` | rest9 | Three. | 3 | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
@@ -49,7 +50,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (175)
+## Passed (176)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -122,6 +123,7 @@ None.
 | `B2.01` | rest.B2.m01 | Look at that, the new guy can play. | Look at that! The new guy can play! | not needed | passed |
 | `B2.02` | rest.B2.m01 | That's my buddy! I brought him! | That's my buddy! I brought him! | not needed | passed |
 | `B2.03` | rest.B2.m01 | Beginner's luck. | Heh, begin his luck. | Heh. Beginner's luck. | passed |
+| `B3.07` | rest.B3.m02 | Should have folded. | Tsk, tsk, should've folded. | Should have folded. | passed |
 | `D1.42` | rest.D1.m07 | Vince, that thing Thursday. | Vince that thing Thursday | not needed | passed |
 | `D1.43` | rest.D1.m07 | Handled. | handled | not needed | passed |
 | `D1.44` | rest.D1.m07 | And the other thing? | Any other thing? | And the other thing? | passed |

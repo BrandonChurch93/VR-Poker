@@ -24528,6 +24528,348 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 3:41 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D2.m05.take1/D2.98.wav"
+  },
+  "afda7e8ba9a5744971d4fd9f51c8f6f8e4b42c286e7f3b71ab82eb16d22171cd:small.en": {
+   "text": "Oh, that one stung. I felt it from here. Should have folded.",
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 0,
+     "end": 1.1,
+     "p": 0.237
+    },
+    {
+     "w": "that",
+     "start": 2.38,
+     "end": 2.62,
+     "p": 0.968
+    },
+    {
+     "w": "one",
+     "start": 2.62,
+     "end": 2.86,
+     "p": 0.957
+    },
+    {
+     "w": "stung.",
+     "start": 2.86,
+     "end": 3.64,
+     "p": 0.99
+    },
+    {
+     "w": "I",
+     "start": 4.18,
+     "end": 4.32,
+     "p": 0.993
+    },
+    {
+     "w": "felt",
+     "start": 4.32,
+     "end": 4.56,
+     "p": 0.94
+    },
+    {
+     "w": "it",
+     "start": 4.56,
+     "end": 4.74,
+     "p": 0.995
+    },
+    {
+     "w": "from",
+     "start": 4.74,
+     "end": 4.9,
+     "p": 0.993
+    },
+    {
+     "w": "here.",
+     "start": 4.9,
+     "end": 5.4,
+     "p": 0.994
+    },
+    {
+     "w": "Should",
+     "start": 6.34,
+     "end": 7.12,
+     "p": 0.893
+    },
+    {
+     "w": "have",
+     "start": 7.12,
+     "end": 7.24,
+     "p": 0.476
+    },
+    {
+     "w": "folded.",
+     "start": 7.24,
+     "end": 7.62,
+     "p": 0.957
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:41 AM MT",
+   "file": "audio/voice/source/rest.B3.m02.take1.wav"
+  },
+  "afda7e8ba9a5744971d4fd9f51c8f6f8e4b42c286e7f3b71ab82eb16d22171cd:medium.en": {
+   "text": "Oh, that one stung. I felt it from here. Should have folded.",
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 0,
+     "end": 1.06,
+     "p": 0.233
+    },
+    {
+     "w": "that",
+     "start": 2.46,
+     "end": 2.68,
+     "p": 0.974
+    },
+    {
+     "w": "one",
+     "start": 2.68,
+     "end": 2.88,
+     "p": 0.988
+    },
+    {
+     "w": "stung.",
+     "start": 2.88,
+     "end": 3.68,
+     "p": 0.963
+    },
+    {
+     "w": "I",
+     "start": 4.26,
+     "end": 4.32,
+     "p": 0.987
+    },
+    {
+     "w": "felt",
+     "start": 4.32,
+     "end": 4.58,
+     "p": 0.956
+    },
+    {
+     "w": "it",
+     "start": 4.58,
+     "end": 4.76,
+     "p": 0.995
+    },
+    {
+     "w": "from",
+     "start": 4.76,
+     "end": 4.96,
+     "p": 0.997
+    },
+    {
+     "w": "here.",
+     "start": 4.96,
+     "end": 5.52,
+     "p": 0.99
+    },
+    {
+     "w": "Should",
+     "start": 7,
+     "end": 7.12,
+     "p": 0.893
+    },
+    {
+     "w": "have",
+     "start": 7.12,
+     "end": 7.3,
+     "p": 0.446
+    },
+    {
+     "w": "folded.",
+     "start": 7.3,
+     "end": 7.68,
+     "p": 0.984
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 3:41 AM MT",
+   "file": "audio/voice/source/rest.B3.m02.take1.wav"
+  },
+  "720563f2731b5845cc6bbd7625913c1881e6754e8e409ef868142a2762ef796e:small.en": {
+   "text": "Oh, that one stung! I felt it from here!",
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 0,
+     "end": 0.88,
+     "p": 0.257
+    },
+    {
+     "w": "that",
+     "start": 2.22,
+     "end": 2.48,
+     "p": 0.973
+    },
+    {
+     "w": "one",
+     "start": 2.48,
+     "end": 2.7,
+     "p": 0.969
+    },
+    {
+     "w": "stung!",
+     "start": 2.7,
+     "end": 3.5,
+     "p": 0.987
+    },
+    {
+     "w": "I",
+     "start": 4,
+     "end": 4.18,
+     "p": 0.994
+    },
+    {
+     "w": "felt",
+     "start": 4.18,
+     "end": 4.4,
+     "p": 0.874
+    },
+    {
+     "w": "it",
+     "start": 4.4,
+     "end": 4.58,
+     "p": 0.997
+    },
+    {
+     "w": "from",
+     "start": 4.58,
+     "end": 4.76,
+     "p": 0.995
+    },
+    {
+     "w": "here!",
+     "start": 4.76,
+     "end": 5.12,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:41 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B3.m02.take1/B3.05.wav"
+  },
+  "2fdc09a55f427a9df8bc58527c585d11dd9b7d98a2cc46ddbda28a8fe1e50e4f:small.en": {
+   "text": "Tsk, tsk, should've folded.",
+   "words": [
+    {
+     "w": "Tsk,",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.255
+    },
+    {
+     "w": "tsk,",
+     "start": 0.6,
+     "end": 0.86,
+     "p": 0.721
+    },
+    {
+     "w": "should've",
+     "start": 1.02,
+     "end": 1.48,
+     "p": 0.629
+    },
+    {
+     "w": "folded.",
+     "start": 1.48,
+     "end": 1.88,
+     "p": 0.978
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:41 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B3.m02.take1/B3.07.wav"
+  },
+  "720563f2731b5845cc6bbd7625913c1881e6754e8e409ef868142a2762ef796e:medium.en": {
+   "text": "Oh, that one stung! I felt it from here!",
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 0.64,
+     "end": 1.16,
+     "p": 0.187
+    },
+    {
+     "w": "that",
+     "start": 2.32,
+     "end": 2.52,
+     "p": 0.97
+    },
+    {
+     "w": "one",
+     "start": 2.52,
+     "end": 2.74,
+     "p": 0.984
+    },
+    {
+     "w": "stung!",
+     "start": 2.74,
+     "end": 3.56,
+     "p": 0.97
+    },
+    {
+     "w": "I",
+     "start": 4.1,
+     "end": 4.18,
+     "p": 0.99
+    },
+    {
+     "w": "felt",
+     "start": 4.18,
+     "end": 4.44,
+     "p": 0.949
+    },
+    {
+     "w": "it",
+     "start": 4.44,
+     "end": 4.62,
+     "p": 0.995
+    },
+    {
+     "w": "from",
+     "start": 4.62,
+     "end": 4.8,
+     "p": 0.995
+    },
+    {
+     "w": "here!",
+     "start": 4.8,
+     "end": 5.16,
+     "p": 0.98
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 3:41 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B3.m02.take1/B3.05.wav"
+  },
+  "2fdc09a55f427a9df8bc58527c585d11dd9b7d98a2cc46ddbda28a8fe1e50e4f:medium.en": {
+   "text": "Should have folded.",
+   "words": [
+    {
+     "w": "Should",
+     "start": 0,
+     "end": 1.34,
+     "p": 0.788
+    },
+    {
+     "w": "have",
+     "start": 1.34,
+     "end": 1.52,
+     "p": 0.379
+    },
+    {
+     "w": "folded.",
+     "start": 1.52,
+     "end": 1.92,
+     "p": 0.979
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 3:41 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B3.m02.take1/B3.07.wav"
   }
  },
  "rows": {
@@ -33569,6 +33911,168 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:39 AM MT"
+  },
+  "B3.05": {
+   "id": "B3.05",
+   "piece": "rest.B3.m02",
+   "take": "rest.B3.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Ohh, that one stung. I felt it from here.",
+   "cut": {
+    "file": "audio/voice/source/rest.B3.m02.take1.wav",
+    "start": 0.15,
+    "end": 5.6
+   },
+   "sha256": "720563f2731b5845",
+   "first": {
+    "model": "small.en",
+    "heard": "Oh, that one stung! I felt it from here!",
+    "pass": false,
+    "want": [
+     "ohh",
+     "that",
+     "one",
+     "stung",
+     "i",
+     "felt",
+     "it",
+     "from",
+     "here"
+    ],
+    "got": [
+     "oh",
+     "that",
+     "one",
+     "stung",
+     "i",
+     "felt",
+     "it",
+     "from",
+     "here"
+    ],
+    "missing": [
+     "ohh"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "oh"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Oh, that one stung! I felt it from here!",
+    "pass": false,
+    "want": [
+     "ohh",
+     "that",
+     "one",
+     "stung",
+     "i",
+     "felt",
+     "it",
+     "from",
+     "here"
+    ],
+    "got": [
+     "oh",
+     "that",
+     "one",
+     "stung",
+     "i",
+     "felt",
+     "it",
+     "from",
+     "here"
+    ],
+    "missing": [
+     "ohh"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "oh"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 3:41 AM MT"
+  },
+  "B3.07": {
+   "id": "B3.07",
+   "piece": "rest.B3.m02",
+   "take": "rest.B3.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Should have folded.",
+   "cut": {
+    "file": "audio/voice/source/rest.B3.m02.take1.wav",
+    "start": 5.76,
+    "end": 8
+   },
+   "sha256": "2fdc09a55f427a9d",
+   "first": {
+    "model": "small.en",
+    "heard": "Tsk, tsk, should've folded.",
+    "pass": false,
+    "want": [
+     "should",
+     "have",
+     "folded"
+    ],
+    "got": [
+     "tsk",
+     "shouldve",
+     "folded"
+    ],
+    "missing": [
+     "should",
+     "have"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "tsk",
+     "shouldve"
+    ],
+    "syllablesLeftOut": [
+     "tsk"
+    ]
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Should have folded.",
+    "pass": true,
+    "want": [
+     "should",
+     "have",
+     "folded"
+    ],
+    "got": [
+     "should",
+     "have",
+     "folded"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 3:41 AM MT"
   }
  }
 }

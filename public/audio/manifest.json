@@ -8953,6 +8953,49 @@
     ]
    }
   },
+  "B3.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B3.07",
+     "seconds": 2.24,
+     "loop": null,
+     "lufs": -20,
+     "peakDb": -2.4,
+     "index": 0,
+     "id": "B3.07",
+     "take": 1,
+     "source": "audio/voice/cuts/B3.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 2.12
+    },
+    "firstWordAfterSound": 1.21,
+    "words": [
+     {
+      "w": "Should",
+      "start": 1.24,
+      "end": 1.36
+     },
+     {
+      "w": "have",
+      "start": 1.44,
+      "end": 1.52
+     },
+     {
+      "w": "folded.",
+      "start": 1.68,
+      "end": 2.08
+     }
+    ]
+   }
+  },
   "B3.09": {
    "kind": "line",
    "pieces": [
@@ -13244,6 +13287,12 @@
    "row": "A6.18",
    "take": 1,
    "why": "the scene `A6.18` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+  },
+  {
+   "row": "B3.05",
+   "take": 1,
+   "heldForItsWords": true,
+   "why": "the line `B3.05` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
   }
  ],
  "listenFirst": [
@@ -15117,6 +15166,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Beginner's\" starts at 0.73 s, the file sounds from 0.03 s, 0.7 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "B3.07",
+   "id": "B3.07",
+   "piece": "rest.B3.m02",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Should\" starts at 1.24 s, the file sounds from 0.03 s, 1.21 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -46115,6 +46173,87 @@
     ]
    },
    {
+    "id": "B3.07",
+    "piece": "rest.B3.m02",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/B3.07.wav",
+    "gainDb": 0,
+    "seconds": 2.24,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.12
+     },
+     "firstWordAfterSound": 1.21,
+     "words": [
+      {
+       "w": "Should",
+       "start": 1.24,
+       "end": 1.36
+      },
+      {
+       "w": "have",
+       "start": 1.44,
+       "end": 1.52
+      },
+      {
+       "w": "folded.",
+       "start": 1.68,
+       "end": 2.08
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B3.07.ogg",
+      "bytes": 19445,
+      "sha256": "c5aedaab8e668d1b",
+      "seconds": 2.24,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 107520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.240 s on disk against 2.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -20,
+      "timing": "public/audio/opus/voice/B3.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B3.07.mp3",
+      "bytes": 18452,
+      "sha256": "374668f80991e576",
+      "seconds": 2.24,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 107520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.240 s on disk against 2.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.2 dB against -2.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -20.4,
+      "timing": "public/audio/mp3/voice/B3.07.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Should\" starts at 1.24 s, the file sounds from 0.03 s, 1.21 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
     "id": "B3.09",
     "piece": "B3.09",
     "speaker": "Donnie",
@@ -54345,6 +54484,12 @@
     "row": "A6.18",
     "take": 1,
     "why": "the scene `A6.18` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+   },
+   {
+    "row": "B3.05",
+    "take": 1,
+    "heldForItsWords": true,
+    "why": "the line `B3.05` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
    }
   ]
  }
