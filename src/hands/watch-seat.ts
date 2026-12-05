@@ -48,6 +48,19 @@ export const watchSeat = (wrist: Pose, c: ShowcaseConfig = config): Pose => {
 };
 
 /**
+ * The watch's own button, which a fingertip presses: the middle of the watch's top (the glass over the face,
+ * WATCH_SEAT.topAboveSeatMm off the seat, 0.9 mm over the face's middle), in the LEFT WRIST'S OWN frame for that
+ * wrist's pose, and the way out of the face there. It follows the seat: with no wrist given the sleeve is taken as
+ * straight. (Ruling B575, 3. It stood at [0, 0.022, 0.035] of the wrist's frame, 22.5 mm up the arm from the watch.)
+ */
+export const watchButton = (wrist?: Pose, c: ShowcaseConfig = config): { at: Vec3; out: Vec3 } => {
+  const top: Vec3 = [WATCH_SEAT.atM[0], WATCH_SEAT.atM[1] + WATCH_SEAT.topAboveSeatMm / 1000, WATCH_SEAT.atM[2]];
+  if (!wrist) return { at: top, out: [0, 1, 0] };
+  const arm = sleeveAim("left", wrist, c);
+  return { at: add(arm.p, rot(arm.q, top)), out: rot(arm.q, [0, 1, 0]) };
+};
+
+/**
  * Is the page's watch drawn on this frame? While the watch is up or the help is open (src/ui/watch3d.ts,
  * src/ui/words3d.ts; the words' builder, Dec 5, 2026: "drawn ONLY while world.ui.watchUp || world.ui.helpOpen, and
  * will stay gated on that"). The hands' own case and face are drawn exactly when this is false.

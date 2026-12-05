@@ -1,0 +1,96 @@
+{
+ "image": "/tmp/appr/H5.png",
+ "size": [
+  2720,
+  1530
+ ],
+ "card": {
+  "top": [
+   941.4581668078168,
+   1047.986180443316
+  ],
+  "right": [
+   1048.8393059490854,
+   1223.4099982861205
+  ],
+  "bottom": [
+   786.4767829647666,
+   1383.7745748569166
+  ],
+  "topBy": "the rough corner dropped onto the fitted edge",
+  "bottomBy": "where two fitted edges cross",
+  "shortPx": 205.67990886282973,
+  "longPx": 307.4912858690925,
+  "longOverShort": 1.4949991351569585,
+  "cornerAngleDeg": 89.96283817842719,
+  "edges": [
+   {
+    "kept": 33,
+    "of": 33,
+    "spreadPx": 0.64199533039766
+   },
+   {
+    "kept": 45,
+    "of": 51,
+    "spreadPx": 0.34443325127708896
+   },
+   {
+    "kept": 31,
+    "of": 31,
+    "spreadPx": 0.31663366774738716
+   },
+   null
+  ],
+  "notes": [
+   "edge left-top (long): not found by its own steps (33 of 38, spread 4.5 px); laid parallel to the opposite edge"
+  ]
+ },
+ "thumb": {
+  "tip": [
+   792.4999389760173,
+   1171.9921884534997
+  ],
+  "breadthPx": 63.5,
+  "breadthOverShort": 0.3087321476904624,
+  "skinReference": [
+   0.8588235378265381,
+   0.6196078658103943,
+   0.5333333611488342
+  ],
+  "creases": [
+   {
+    "fromTipPx": 104.5,
+    "dip": -0.09628869206447555
+   },
+   {
+    "fromTipPx": 121.5,
+    "dip": -0.06803905968447421
+   },
+   {
+    "fromTipPx": 155.0,
+    "dip": -0.035310255471491914
+   },
+   {
+    "fromTipPx": 161.0,
+    "dip": -0.03140217262603806
+   },
+   {
+    "fromTipPx": 178.0,
+    "dip": -0.0328909968413007
+   }
+  ],
+  "endJoint": {
+   "fromTipPx": 113.0,
+   "firstPx": 104.5,
+   "lastPx": 121.5,
+   "lines": 2
+  },
+  "tipToEndJointOverLong": 0.3674900889650161,
+  "tipToEndJointOverLongFirstAndLastLine": [
+   0.3398470291756122,
+   0.39513314875441996
+  ],
+  "nextCreaseFromTipPx": 155.0,
+  "tipToNextCreaseOverLong": 0.5040793255714823
+ }
+}

@@ -146,7 +146,10 @@ describe("room pass-10 audit: zero-emissive, geometry integrity, seating, and de
       const { stage, world, drawing } = await buildAuditedRoom(tier);
       try {
         const meshes = collectMeshes(stage.root);
-        expect(meshes.length, `${tier} mesh count`).toBe(GLOW_OR_SPECIAL_MESHES.size + PASSIVE_PBR_MESHES.size);
+        // On rough, room.fan.tassel and room.phone.cradle are merged into room.fan and room.phone (-2 draws).
+        const expectedCount =
+          GLOW_OR_SPECIAL_MESHES.size + PASSIVE_PBR_MESHES.size - (tier === "rough" ? 2 : 0);
+        expect(meshes.length, `${tier} mesh count`).toBe(expectedCount);
 
         const seenNames = new Set<string>();
         for (const mesh of meshes) {
@@ -176,8 +179,10 @@ describe("room pass-10 audit: zero-emissive, geometry integrity, seating, and de
           }
         }
 
-        // Every expected passive and glow mesh must be present.
+        // Every expected passive and glow mesh must be present (tassel & phone cradle are merged on rough).
+        const mergedOnRough = new Set(["room.fan.tassel", "room.phone.cradle"]);
         for (const expected of [...PASSIVE_PBR_MESHES, ...GLOW_OR_SPECIAL_MESHES]) {
+          if (tier === "rough" && mergedOnRough.has(expected)) continue;
           expect(seenNames.has(expected), `${tier} missing mesh ${expected}`).toBe(true);
         }
 
@@ -325,13 +330,15 @@ describe("room pass-10 audit: zero-emissive, geometry integrity, seating, and de
         expect(Math.abs(phoneBox.min.z - shell.zBack), `${tier} phone flush to zBack`).toBeLessThanOrEqual(0.01);
         expect(phoneBox.max.z, `${tier} phone extends into room`).toBeGreaterThan(shell.zBack + 0.05);
 
-        // Phone cradle: seated cleanly within phone housing bounds.
-        const cradleBox = box("room.phone.cradle");
-        expect(cradleBox.min.x, `${tier} phone cradle minX`).toBeGreaterThanOrEqual(phoneBox.min.x - 0.01);
-        expect(cradleBox.max.x, `${tier} phone cradle maxX`).toBeLessThanOrEqual(phoneBox.max.x + 0.01);
-        expect(cradleBox.min.y, `${tier} phone cradle minY`).toBeGreaterThanOrEqual(phoneBox.min.y - 0.01);
-        expect(cradleBox.max.y, `${tier} phone cradle maxY`).toBeLessThanOrEqual(phoneBox.max.y + 0.01);
-        expect(cradleBox.min.z, `${tier} phone cradle minZ`).toBeGreaterThanOrEqual(shell.zBack - 0.005);
+        // Phone cradle: seated cleanly within phone housing bounds (separate mesh on film; merged into room.phone on rough).
+        if (tier !== "rough") {
+          const cradleBox = box("room.phone.cradle");
+          expect(cradleBox.min.x, `${tier} phone cradle minX`).toBeGreaterThanOrEqual(phoneBox.min.x - 0.01);
+          expect(cradleBox.max.x, `${tier} phone cradle maxX`).toBeLessThanOrEqual(phoneBox.max.x + 0.01);
+          expect(cradleBox.min.y, `${tier} phone cradle minY`).toBeGreaterThanOrEqual(phoneBox.min.y - 0.01);
+          expect(cradleBox.max.y, `${tier} phone cradle maxY`).toBeLessThanOrEqual(phoneBox.max.y + 0.01);
+          expect(cradleBox.min.z, `${tier} phone cradle minZ`).toBeGreaterThanOrEqual(shell.zBack - 0.005);
+        }
 
         // Calendar: flush against left wall (x = shell.xLeft = -1.3), extending into room (+x).
         const calBox = box("room.calendar");
