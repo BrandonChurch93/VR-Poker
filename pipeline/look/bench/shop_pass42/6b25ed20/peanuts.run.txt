@@ -1,0 +1,6 @@
+/tmp/b656/B_rough/peanuts_seat_rough.png  18.7 s  commit 6b25ed20b158204a9ebda77b887b4ceb8149ce98
+/tmp/b656/B_rough/peanuts_3x_rough.png  5.8 s  commit 6b25ed20b158204a9ebda77b887b4ceb8149ce98
+the bought things' middle at 0.2200, 0.7751, 0.1300; size 0.1280 x 0.0703 x 0.1267 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.peanuts.rough of bought.1  materials 1  groups 0  triangles 2284  castShadow true
+  meshes under shop.scene: 2, seen 2

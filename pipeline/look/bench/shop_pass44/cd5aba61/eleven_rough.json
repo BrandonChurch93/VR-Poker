@@ -1,0 +1,236 @@
+{
+ "commit": "cd5aba61b40868e32c2162bd8060473cc0538caa",
+ "what": "several bought things in the room at once, from the seat",
+ "tier": "rough",
+ "format": {
+  "width": 1280,
+  "height": 720
+ },
+ "seed": 1987,
+ "preset": "shop.boombox",
+ "script": [
+  {
+   "tick": 300,
+   "presses": [
+    "shop.buy:extinguisher"
+   ]
+  },
+  {
+   "tick": 360,
+   "presses": [
+    "shop.buy:camera"
+   ]
+  },
+  {
+   "tick": 420,
+   "presses": [
+    "shop.buy:whiskey_bottle"
+   ]
+  },
+  {
+   "tick": 480,
+   "presses": [
+    "shop.buy:peanuts"
+   ]
+  },
+  {
+   "tick": 540,
+   "presses": [
+    "shop.buy:hairspray"
+   ]
+  },
+  {
+   "tick": 600,
+   "presses": [
+    "shop.buy:beer"
+   ]
+  },
+  {
+   "tick": 660,
+   "presses": [
+    "shop.buy:ball"
+   ]
+  },
+  {
+   "tick": 720,
+   "presses": [
+    "shop.buy:quarters"
+   ]
+  },
+  {
+   "tick": 780,
+   "presses": [
+    "shop.buy:lighter"
+   ]
+  },
+  {
+   "tick": 840,
+   "presses": [
+    "shop.buy:glass"
+   ]
+  }
+ ],
+ "frame": 4440,
+ "takeSha256": "86b57a153ad72871af9eadbcfa387daebe04020c7f5e52d5ce390f897a326cea",
+ "asked": [
+  "boombox",
+  "extinguisher",
+  "camera",
+  "whiskey_bottle",
+  "peanuts",
+  "hairspray",
+  "beer",
+  "ball",
+  "quarters",
+  "lighter",
+  "glass"
+ ],
+ "refused": null,
+ "wholeFrame": {
+  "draws": 128,
+  "triangles": 213276
+ },
+ "shop": {
+  "draws": 13,
+  "triangles": 8820,
+  "inShadowPass": 8,
+  "withoutShadow": 5
+ },
+ "boughtThingsAlone": {
+  "draws": 12,
+  "triangles": 8808
+ },
+ "shapesOfTheShop": 9,
+ "shapesOfBoughtThings": 8,
+ "thingsSeen": 8,
+ "things": [
+  {
+   "thing": "bought.1",
+   "item": "boombox",
+   "shapes": 1,
+   "casting": 1,
+   "seeThrough": 0,
+   "triangles": 960,
+   "draws": 1,
+   "mainPass": 0,
+   "inShadowPass": 1,
+   "at": [
+    0.34,
+    0,
+    0.86
+   ]
+  },
+  {
+   "thing": "bought.2",
+   "item": "extinguisher",
+   "shapes": 1,
+   "casting": 1,
+   "seeThrough": 0,
+   "triangles": 698,
+   "draws": 2,
+   "mainPass": 1,
+   "inShadowPass": 1,
+   "at": [
+    0.24,
+    0.74,
+    0.129
+   ]
+  },
+  {
+   "thing": "bought.3",
+   "item": "camera",
+   "shapes": 1,
+   "casting": 1,
+   "seeThrough": 0,
+   "triangles": 248,
+   "draws": 1,
+   "mainPass": 0,
+   "inShadowPass": 1,
+   "at": [
+    0.352,
+    0,
+    0.838
+   ]
+  },
+  {
+   "thing": "bought.4",
+   "item": "whiskey_bottle",
+   "shapes": 1,
+   "casting": 1,
+   "seeThrough": 0,
+   "triangles": 272,
+   "draws": 1,
+   "mainPass": 0,
+   "inShadowPass": 1,
+   "at": [
+    0.352,
+    0,
+    0.86
+   ]
+  },
+  {
+   "thing": "bought.5",
+   "item": "peanuts",
+   "shapes": 1,
+   "casting": 1,
+   "seeThrough": 0,
+   "triangles": 2284,
+   "draws": 1,
+   "mainPass": 0,
+   "inShadowPass": 1,
+   "at": [
+    0.352,
+    0,
+    0.86
+   ]
+  },
+  {
+   "thing": "bought.6",
+   "item": "hairspray",
+   "shapes": 1,
+   "casting": 1,
+   "seeThrough": 0,
+   "triangles": 632,
+   "draws": 2,
+   "mainPass": 1,
+   "inShadowPass": 1,
+   "at": [
+    -0.18,
+    0.74,
+    0.07
+   ]
+  },
+  {
+   "thing": "bought.7",
+   "item": "beer",
+   "shapes": 1,
+   "casting": 1,
+   "seeThrough": 0,
+   "triangles": 376,
+   "draws": 2,
+   "mainPass": 1,
+   "inShadowPass": 1,
+   "at": [
+    -0.17,
+    0.74,
+    -0.001
+   ]
+  },
+  {
+   "thing": "bought.8",
+   "item": "ball",
+   "shapes": 1,
+   "casting": 1,
+   "seeThrough": 0,
+   "triangles": 816,
+   "draws": 2,
+   "mainPass": 1,
+   "inShadowPass": 1,
+   "at": [
+    0.17,
+    0.74,
+    0.01
+   ]
+  }
+ ]
+}

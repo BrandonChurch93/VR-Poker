@@ -8,7 +8,7 @@ import { buildShopScene as buildShopSceneAlone } from "../src/shop/draw3d";
 import { createShopEngine } from "../src/shop/engine";
 import type { HouseCardState } from "../src/shop/menu";
 import { buildShopPropMesh, disposeObject3D } from "../src/shop/props3d";
-import { ROUGH_THINGS_CAST_SHADOW } from "../src/shop/roughthing";
+import { ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_SHADOW_SHAPE, SHADOW_SHAPE_NAME } from "../src/shop/roughthing";
 import { buildLights, SEAT_NAMES } from "../src/world";
 import { BOUGHT } from "../src/scenes/table/kinds";
 import { drawnCountOf, modelNameOf, withTable } from "./shop.things-helper";
@@ -571,6 +571,16 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         let totalVertices = 0;
 
         const all18 = modelsOfAll18(drawer);
+        // The lead's B803: on the rough tier the things that rest cast by one shape of the shop's, not each by its
+        // own shapes. All 21 rest here, so the one shape holds all 21 and casts, and none of their own shapes does.
+        const byOneShape = tier === "rough" && ROUGH_THINGS_CAST_SHADOW && ROUGH_THINGS_ONE_SHADOW_SHAPE !== "off";
+        const oneShape = stage.scene.getObjectByName(SHADOW_SHAPE_NAME) as THREE.Mesh | undefined;
+        if (byOneShape) {
+          expect(oneShape?.castShadow, `${tier}: the one shape casts`).toBe(true);
+          expect(oneShape?.visible, `${tier}: the one shape is drawn`).toBe(true);
+          expect(oneShape?.userData.things, `${tier}: the one shape holds every thing`).toBe(drawer.activePropsGroup.children.length);
+          expect(oneShape?.userData.triangles, `${tier}: the one shape has triangles`).toBeGreaterThan(0);
+        } else expect(oneShape, `${tier}: no one shape`).toBeUndefined();
         for (let i = 0; i < SHOP_ITEMS.length; i++) {
           const itemId = SHOP_ITEMS[i].id;
           // The models of the item together (B421, point 3: two dice, three darts): the same bounds an item had.
@@ -581,8 +591,9 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
               const mesh = child as THREE.Mesh;
               if (!mesh.isMesh) return;
               // On the rough tier whether a bought thing is drawn in the lamp's shadow pass is the shop's one flag
-              // (B656, point 3: src/shop/roughthing.ts); on the film tier every shape casts, as before.
-              expect(mesh.castShadow, `${tier}:${itemId} castShadow`).toBe(tier === "rough" ? ROUGH_THINGS_CAST_SHADOW : true);
+              // (B656, point 3: src/shop/roughthing.ts), and at rest it is drawn there by the one shape (above), not
+              // by its own; on the film tier every shape casts, as before.
+              expect(mesh.castShadow, `${tier}:${itemId} castShadow`).toBe(tier === "rough" ? ROUGH_THINGS_CAST_SHADOW && !byOneShape : true);
               expect(mesh.receiveShadow, `${tier}:${itemId} receiveShadow`).toBe(true);
               expect(mesh.frustumCulled, `${tier}:${itemId} frustumCulled`).toBe(true);
             });

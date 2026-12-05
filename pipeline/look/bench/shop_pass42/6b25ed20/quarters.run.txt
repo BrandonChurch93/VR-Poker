@@ -1,0 +1,6 @@
+/tmp/b656/B_rough/quarters_seat_rough.png  19.6 s  commit 6b25ed20b158204a9ebda77b887b4ceb8149ce98
+/tmp/b656/B_rough/quarters_3x_rough.png  5.1 s  commit 6b25ed20b158204a9ebda77b887b4ceb8149ce98
+the bought things' middle at 0.2500, 0.7543, 0.1200; size 0.0700 x 0.0287 x 0.0287 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.quarters.rough of bought.1  materials 1  groups 0  triangles 224  castShadow true
+  meshes under shop.scene: 2, seen 2

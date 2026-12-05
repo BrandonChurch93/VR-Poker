@@ -1,0 +1,6 @@
+/tmp/b656/A_rough/camera_seat_rough.png  14.1 s  commit 537bf160f363cab2b93647793b8f8d0774e4a866
+/tmp/b656/A_rough/camera_3x_rough.png  3.9 s  commit 537bf160f363cab2b93647793b8f8d0774e4a866
+the bought things' middle at 0.2100, 0.7877, 0.1300; size 0.1201 x 0.0955 x 0.1340 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.camera.rough of bought.1  materials 1  groups 0  triangles 248  castShadow false
+  meshes under shop.scene: 2, seen 2
