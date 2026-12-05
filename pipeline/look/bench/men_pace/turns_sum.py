@@ -18,9 +18,12 @@ def summ(path):
     for r in d['reaches']: R[(r['man'],r['action'])].append(r)
     out['reaches']={}
     for (man,action),rs in sorted(R.items()):
-        w=[r for r in rs if r['atReach']]
+        allw=[r for r in rs if r['atReach']]
+        # Chips: only the rows whose thing is in the air 5 ticks or more are a throw; in the others the probe took a
+        # stack of his that moved in one tick (which stack that is was not found out). Cards (a fold) move in one tick.
+        w=[r for r in allw if r['thingKind']!='stack' or r['landedTick']-r['leftTick']>=5]
         tick=d['tickHz']
-        out['reaches'][f'{man} {action}']=dict(n=len(rs),withThing=len(w),
+        out['reaches'][f'{man} {action}']=dict(n=len(rs),withThing=len(allw),read=len(w),
           kinds=sorted(set(r['thingKind'] for r in w)),
           leavesAtS=round(st.median([(r['leftTick']-r['since'])/tick for r in w]),2) if w else None,
           leavesRange=[min((r['leftTick']-r['since']) for r in w),max((r['leftTick']-r['since']) for r in w)] if w else None,
