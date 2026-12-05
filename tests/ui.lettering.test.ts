@@ -66,7 +66,7 @@ describe("the lettering", () => {
         201,
       ]
     `);
-    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"d2ac28113ef06a64ac21cf28d9340b9ba3e1e5a52f9051fc73d0ceda6c1e76ae"`);
+    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"39049224cb5f06f27c66b5953d604e0afadc420d5afcdaf2acb28ad825cd9f3c"`);
   });
   it("reads no wall clock, no unseeded random number and no font in its source", () => {
     for (const file of ["src/ui/lettering/glyphs.ts", "src/ui/lettering/lettering.ts", "src/ui/cards.ts", "src/ui/portraits.ts", "src/ui/watch3d.ts", "src/ui/placer.ts", "src/ui/system.ts", "src/ui/words3d.ts"]) {
@@ -188,6 +188,31 @@ describe("the lettering", () => {
     const row = Math.floor(soft.height / 2) * soft.width * 4;
     const alphas = Array.from({ length: 12 }, (_, x) => soft.data[row + x * 4 + 3]);
     for (let x = 1; x < alphas.length; x++) expect(alphas[x]).toBeGreaterThanOrEqual(alphas[x - 1]);
+  });
+  it("caption backing is fully opaque inside the edge and its ground under words spreads at most 3 sRGB units (B401 1a)", () => {
+    const capPx = 35;
+    const card = captionCard({ rows: ["   "], face: null, speaker: "Sal", capPx }).pixels;
+    const pad = Math.ceil((ui.backing.pad + ui.backing.soft.feather) * capPx);
+    const faceEnd = Math.ceil((ui.backing.pad + 0.6 + ui.backing.soft.feather + ui.caption.face + ui.caption.faceGap) * capPx);
+    let minR = 255, maxR = 0, minG = 255, maxG = 0, minB = 255, maxB = 0;
+    let sampled = 0;
+    for (let y = pad; y < card.height - pad; y++) {
+      for (let x = faceEnd; x < card.width - pad; x++) {
+        const i = (y * card.width + x) * 4;
+        expect(card.data[i + 3]).toBe(255);
+        minR = Math.min(minR, card.data[i]);
+        maxR = Math.max(maxR, card.data[i]);
+        minG = Math.min(minG, card.data[i + 1]);
+        maxG = Math.max(maxG, card.data[i + 1]);
+        minB = Math.min(minB, card.data[i + 2]);
+        maxB = Math.max(maxB, card.data[i + 2]);
+        sampled++;
+      }
+    }
+    expect(sampled).toBeGreaterThan(200);
+    expect(maxR - minR).toBeLessThanOrEqual(3);
+    expect(maxG - minG).toBeLessThanOrEqual(3);
+    expect(maxB - minB).toBeLessThanOrEqual(3);
   });
   it("draws distinct, deterministic clay portraits for Sal, Vince and Donnie with no pure black or white", () => {
     const sal = speakerPortrait("Sal", 96);

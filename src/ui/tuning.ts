@@ -21,8 +21,8 @@ export const ui = {
     oversample: { rough: 2, preview: 2, film: 3 },
   },
   backing: {
-    /** The one soft backing: warm-dark matte linen/paper film-caption strip. Colours are sRGB 0 to 255. */
-    soft: { ground: [30, 23, 18], ink: [248, 239, 218], dim: [208, 192, 162], opacity: 0.95, feather: 0.12, corner: 0.18, mottle: 0.06 },
+    /** The one soft backing: opaque warm-dark matte card stock (B401 1a, Faults 1 & 20). Colours are sRGB 0 to 255. */
+    soft: { ground: [30, 23, 18], ink: [248, 239, 218], dim: [208, 192, 162], opacity: 1, feather: 0.12, corner: 0.18, mottle: 0.02 },
     /** The same lettering on worn card stock, for a thing that lies on the table. */
     card: { ground: [248, 242, 228], ink: [10, 7, 5], dim: [28, 20, 14], opacity: 1, feather: 0.04, corner: 0.22, mottle: 0.04 },
     /** The flat warning colour a stand-in part carries (kit/04-LOOK.md, section 9, standins). */
