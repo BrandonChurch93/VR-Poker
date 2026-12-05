@@ -372,6 +372,130 @@ const outerSideOnly = <M extends THREE.Material>(mat: M): M => {
   return mat;
 };
 
+/**
+ * How a clear glass thing is drawn in one drawing, with no second drawing of the room behind it
+ * (`transmission` stays 0 on both tiers: MEASURED by the hands unit, 147 draws and 213,380 triangles for
+ * one glass with it). Alpha blending alone gives a pale veil over what is behind. So, in the material's own
+ * shader, read against V1's bottle, tumblers and ashtray:
+ *  1. where the surface turns away from the eye (the two sides of a round wall, a shoulder, a neck) the glass
+ *     covers more, by `edge`, and is dark there: V1's glass is outlined dark, not light;
+ *  2. thin wall (little cover in the model's own picture) keeps `body` of its lit paint: a grey breath;
+ *  3. thick glass (the base, the lip: more cover in the picture) is lit `thick` times its paint: the bright
+ *     foot and the bright rim;
+ *  4. the lamp's glint keeps its full strength and covers what is behind it;
+ *  5. painted parts (a label, a neck band: cover over 0.9) are left as they are.
+ * The numbers are this unit's choices (pipeline/look/bench/table_tools/NOTES.md).
+ */
+interface GlassLook {
+  /** How much of the thin wall's own lit paint is kept, 0 to 1. */
+  body: number;
+  /** The lit paint of thick glass (base, lip) as a multiple. */
+  thick: number;
+  /** The least cover of the clear wall, whatever the model's picture says: the glass's own colour over what is behind. */
+  least: number;
+  /** The glass's own colour, as a multiple of its paint: red, green, blue. */
+  tint: readonly [number, number, number];
+  /** The most cover the turning edge adds, 0 to 1. */
+  edge: number;
+  /** How fast the edge falls off toward the eye: the power on (1 - |normal . eye|). */
+  edgePower: number;
+  /** The edge's own light as a share of the light that falls on it (small: the edge is dark). */
+  edgeLight: number;
+}
+export const GLASS_LOOK: Readonly<Record<string, GlassLook>> = {
+  glass: { body: 0.3, thick: 0.5, least: 0.06, tint: [1, 0.92, 0.84], edge: 0.85, edgePower: 3, edgeLight: 0.02 },
+  whiskey_bottle: { body: 0.4, thick: 0.7, least: 0.22, tint: [0.85, 0.45, 0.26], edge: 0.9, edgePower: 2, edgeLight: 0.015 },
+  ashtray: { body: 0.16, thick: 0.32, least: 0.18, tint: [0.85, 0.84, 0.8], edge: 0.8, edgePower: 2.5, edgeLight: 0.02 },
+};
+const glsl = (n: number): string => (Number.isInteger(n) ? `${n}.0` : `${n}`);
+const vec3Of = (v: readonly number[]): string => `vec3( ${v.map(glsl).join(", ")} )`;
+const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: string): M => {
+  const look = GLASS_LOOK[kindName];
+  if (!look) return mat;
+  mat.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      `{
+        float gClear = 1.0 - smoothstep( 0.80, 0.95, diffuseColor.a );
+        float gA = mix( diffuseColor.a, max( diffuseColor.a, ${glsl(look.least)} ), gClear );
+        float gTurn = 1.0 - abs( dot( normal, normalize( vViewPosition ) ) );
+        float gEdge = pow( gTurn, ${glsl(look.edgePower)} ) * ${glsl(look.edge)} * gClear;
+        float gThick = smoothstep( 0.14, 0.30, diffuseColor.a ) * gClear;
+        vec3 gShine = max( outgoingLight - totalDiffuse - totalEmissiveRadiance, vec3( 0.0 ) );
+        float gGlintCover = clamp( max( gShine.r, max( gShine.g, gShine.b ) ), 0.0, 1.0 ) * gClear;
+        float gCover = max( gA + gEdge * ( 1.0 - gA ), gGlintCover );
+        vec3 gOwn = totalDiffuse * mix( vec3( 1.0 ), ${vec3Of(look.tint)}, gClear );
+        vec3 gPaint = gOwn * mix( 1.0, mix( ${glsl(look.body)}, ${glsl(look.thick)}, gThick ), gClear );
+        vec3 gLight = gPaint * gA + gOwn * ${glsl(look.edgeLight)} * gEdge * ( 1.0 - gA ) + gShine + totalEmissiveRadiance;
+        outgoingLight = gLight / max( gCover, 0.001 );
+        diffuseColor.a = gCover;
+      }
+      #include <opaque_fragment>`,
+    );
+  };
+  mat.customProgramCacheKey = () => `table/clear-glass-v3/${kindName}`;
+  return mat;
+};
+
+/**
+ * The whiskey in a glass or the bottle, read against V1: not one flat orange. Through the middle of the
+ * column the eye looks through the most whiskey, so it is darkest there (`core`); toward the two sides it is
+ * thinner and lighter (`side`); near the foot the thick glass gathers the lamp's light (`foot`); the level top
+ * is lighter than the core, with a brighter line where it meets the wall (`top`, `line`). All of it is paint:
+ * the lamp and the room's light fall on it as on any other thing, and with the lamp out it is dark.
+ * The shape is the unit column of the props file: y from -0.5 to 0.5, radius 1.
+ */
+export const WHISKEY_LOOK = {
+  /** Each is a multiple of the whiskey's own painted colour (the props file's picture), red, green, blue. */
+  core: [0.26, 0.27, 0.16],
+  side: [1.0, 1.25, 0.9],
+  /** How far the light on the column's side is taken as the light on a level top, 0 to 1. */
+  through: 0.8,
+  foot: [1.0, 1.2, 0.9],
+  top: [0.2, 0.2, 0.11],
+  line: [0.55, 0.62, 0.4],
+  /** How much of the room's mirrored picture the level top keeps (the props file gives 1: a pink sheet from the curtain). */
+  mirror: 0.2,
+  /** How much of what is behind the whiskey it covers, through its middle and at its two sides. */
+  coverCore: 0.95,
+  coverSide: 0.8,
+} as const;
+const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
+  const w = WHISKEY_LOOK;
+  mat.envMapIntensity = w.mirror;
+  mat.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWhiskeyAt = position;\nvWhiskeyUp = normal.y;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;")
+      .replace(
+        "#include <normal_fragment_maps>",
+        `#include <normal_fragment_maps>
+        // The whiskey is lit through, not on its skin: the lamp above lights the whole column, also the side
+        // that is turned away from it. Its light is taken as on a level top (${glsl(w.through)} of the way to straight up).
+        vec3 wSkin = normal;
+        normal = normalize( mix( normal, normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ), ${glsl(w.through)} ) );`,
+      )
+      .replace(
+        "#include <emissivemap_fragment>",
+        `{
+          float wTop = smoothstep( 0.5, 0.9, vWhiskeyUp );
+          float wDeep = smoothstep( 0.6, 0.95, abs( dot( wSkin, normalize( vViewPosition ) ) ) );
+          float wFoot = smoothstep( -0.2, -0.5, vWhiskeyAt.y );
+          vec3 wWall = mix( ${vec3Of(w.side)}, ${vec3Of(w.core)}, wDeep );
+          wWall = mix( wWall, ${vec3Of(w.foot)}, wFoot * 0.7 );
+          vec3 wLevel = mix( ${vec3Of(w.top)}, ${vec3Of(w.line)}, smoothstep( 0.84, 0.98, length( vWhiskeyAt.xz ) ) );
+          diffuseColor.rgb *= mix( wWall, wLevel, wTop );
+          diffuseColor.a = mix( mix( ${glsl(w.coverSide)}, ${glsl(w.coverCore)}, wDeep ), 0.92, wTop );
+        }
+        #include <emissivemap_fragment>`,
+      );
+  };
+  mat.customProgramCacheKey = () => "table/whiskey-v2";
+  return mat;
+};
+
 /** Configures a GLB prop material with the game's glass, whiskey, and card-atlas rules (M145 pt 3 & 4). */
 const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Material => {
   const mat = raw.clone();
@@ -384,9 +508,11 @@ const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Mat
       mat.depthWrite = false;
       mat.side = THREE.DoubleSide;
       if ("transmission" in mat) (mat as THREE.MeshPhysicalMaterial).transmission = 0;
+      asClearGlass(mat, kindName);
     } else if (kindName === "liquid") {
       mat.transparent = true;
       mat.depthWrite = true;
+      asWhiskey(mat);
     } else if (kindName === "card") {
       if (mat.map) mat.map.anisotropy = 8;
       const atlasMat = forGlbCardAtlas(mat);
