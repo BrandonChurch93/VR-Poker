@@ -260,8 +260,11 @@ describe("the end of a sleeve from the seat", () => {
       expect(e.lifted, "how far the elbow is over to the arm's circle").toBe(1);
       expect(Math.abs(dist(e.elbow, S) - SLEEVE.upperArmM), "the upper arm's length").toBeLessThanOrEqual(0.001);
       expect(Math.abs(dist(e.elbow, wrist.p) - SLEEVE.forearmM), "the forearm's length").toBeLessThanOrEqual(0.001);
-      // out to the side and lifted: left of the shoulder, above the seat's elbow, the forearm within 25 degrees of level
-      expect(e.elbow[0], "the elbow is out to the left of the shoulder").toBeLessThan(S[0]);
+      // on its own side and lifted: by the shoulder, above the seat's elbow, the forearm within 25 degrees of level
+      // (ruling B935, 2: read at 0.28 m the wrist is across the seat's middle line, so that the forearm lies across
+      // the line of sight and the dial on it is square to the eyes within 15 degrees; the forearm is 0.26 m long, so
+      // the elbow then stands in front of the shoulder, 0.032 m inside it, and no longer out past it as at 0.39 m)
+      expect(e.elbow[0], "the elbow is on its own side, no more than 0.05 m inside the shoulder").toBeLessThan(S[0] + 0.05);
       expect(e.elbow[1], "the elbow is lifted above the seat's").toBeGreaterThan(elbowOf("left")[1] + 0.05);
       expect(level, "the forearm from the level, degrees").toBeLessThanOrEqual(25);
       expect(deg(Math.acos(Math.max(-1, Math.min(1, rot(sleeveAim("left", wrist).q, [0, 0, 1])[2])))), "the whole bend at the wrist, degrees").toBeLessThanOrEqual(30);

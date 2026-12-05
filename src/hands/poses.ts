@@ -110,10 +110,24 @@ export const FAN_UP = {
   show: { out: 0.3, above: 0.41, z: 0.6 },
   showLeanDeg: { left: 0, right: -15 },
 } as const;
-/** The ranking card held to read: the wrist's place (out from the seat's middle line, over the felt, from the table's middle) and the face's tilt up from the level line to the eyes, degrees. */
-export const RANK_READ = { out: 0.06, above: 0.1, z: 0.39, tiltDeg: 47 };
-/** The watch raised to read: the left wrist's place from the eyes, metres, and the back of the hand's tilt toward the lamp overhead, degrees. */
-export const WATCH_READ = { off: [-0.08, -0.165, -0.34] as Vec3, tiltDeg: 12 };
+/**
+ * The ranking card held to read (ruling B935, 2): the wrist's place (out from the seat's middle line, over the felt,
+ * from the table's middle) and the face's tilt up from the level line to the eyes, degrees. The card's middle is then
+ * 0.290 m from the seat's eyes (0.27 to 0.30 allowed; it stood at 0.628 m with out 0.06, above 0.1, z 0.39) on a line
+ * of sight 22.1 degrees below the level (22.5 before), its face 25.5 degrees off square to the eyes (24.7 before), and
+ * the whole card is inside the seat's picture looking straight ahead (room.v1: from 0.01 to 0.75 of the way down
+ * from the middle to the bottom edge). Lower, the card's bottom leaves that picture: at 30 degrees it is past the edge.
+ */
+export const RANK_READ = { out: 0.023, above: 0.231, z: 0.701, tiltDeg: 47 };
+/**
+ * The watch raised to read (ruling B935, 2): the left wrist's place from the eyes, metres, and the back of the hand's
+ * tilt toward the lamp overhead, degrees. The wrist is 0.280 m from the eyes and the dial 0.262 m (0.26 to 0.28
+ * allowed; they stood at 0.386 and 0.367 m with off -0.08 -0.165 -0.34 and a tilt of 12). The wrist is across the
+ * seat's middle line, so the forearm lies across the line of sight and the dial on it is 14.3 degrees off square to
+ * the eyes (14.5 before): brought straight in along the old line the forearm points more at the eyes, the dial stands
+ * 34.7 degrees off and the cuff's band does not ride back.
+ */
+export const WATCH_READ = { off: [0.07, -0.14, -0.232] as Vec3, tiltDeg: 8 };
 /**
  * A thing held up to look. The card fan: seen from its thumb side, the thumb's pad on the top card's face, the fingers
  * behind, the faces to the player's eyes and tipped back a little, the forearm coming in from the lower corner. Any
@@ -227,7 +241,7 @@ export const knockPose = (side: HandSide, c: ShowcaseConfig, at: Vec3, above: nu
   const k = pts.knuckles[1];
   return { p: [at[0] - k[0], c.seat.tableHeightM + above + drop, at[2] - k[2]], q, pinch: 0, curl: CURLS.knock };
 };
-/** The left wrist raised to the reading pose (WATCH_READ, inside the lamp cone), tilted WATCH_READ.tiltDeg toward the overhead lamp (within 15 deg of square to the eye; B436 3), level with the room, clear of every man's head and the player's head. */
+/** The left wrist raised to the reading pose (WATCH_READ: 0.28 m from the eyes, inside the lamp cone), tilted WATCH_READ.tiltDeg toward the overhead lamp (within 15 deg of square to the eye; B436 3), level with the room, clear of every man's head and the player's head. */
 export const watchPose = (_c: ShowcaseConfig, eyes: Vec3): HandPose => {
   const p: Vec3 = add(eyes, WATCH_READ.off);
   const toEyes = norm(sub(eyes, p));
@@ -244,6 +258,8 @@ export const watchPose = (_c: ShowcaseConfig, eyes: Vec3): HandPose => {
   const right = Math.hypot(rawRight[0], rawRight[1], rawRight[2]) > 1e-6 ? norm(rawRight) : ([1, 0, 0] as Vec3);
   return { p, q: qFacing(right, [-faceNormal[0], -faceNormal[1], -faceNormal[2]]), pinch: 0, curl: CURLS.loose };
 };
+/** The finger that presses the watch: its line is this much of the way from a point `fromBelowM` under the right shoulder to the spot, and this much of the way into the back of the left wrist. `ready`: where the hand is drawn back to before and after, from its place on the spot: down and to the right, under the left hand, which is raised across the seat's middle line. */
+export const PRESS = { reach: 1, into: 0.9, fromBelowM: 0.15, ready: [0.12, -0.18, 0] as Vec3 };
 /** The right hand pointing, its index tip `off` metres above a spot of the watch (in the left wrist's frame). `ready`: drawn back to the player's side first. */
 export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, off: number, ready = false): HandPose => {
   const spot = watchSpots(c, leftWrist)[item].at;
@@ -254,12 +270,15 @@ export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, o
   const target = add(leftWrist.p, rot(leftWrist.q, [spot[0] + out[0] * lift, spot[1] + out[1] * lift, spot[2] + out[2] * lift]));
   const back = rot(leftWrist.q, [0, 1, 0]);
   const along = rot(leftWrist.q, [0, 0, -1]);
-  // The finger comes onto the back of the wrist from the side of the eyes; the curled fingers hang on the
-  // player's side of the watch, clear of the left hand's own fingers.
-  const fingers = norm(add([-0.15, 0, 0], [-back[0], -back[1], -back[2]]));
+  // The finger comes onto the back of the wrist along the right arm's own way to it (from under the right shoulder)
+  // and leans into the face; the curled fingers hang on the player's side of the watch, clear of the left hand's own
+  // fingers. Straight in from the side of the eyes (as it was while the watch was read at 0.39 m) the right hand
+  // stood on the line of sight: with the watch read at 0.28 m its nearest part was 0.057 m from the eyes.
+  const from: Vec3 = add(shoulderOf("right", c), [0, -PRESS.fromBelowM, 0]);
+  const fingers = norm(add(scale(norm(sub(target, from)), PRESS.reach), scale(back, -PRESS.into)));
   const hang = cross(along, back);
   const q = qFacing(fingers, hang[1] < 0 ? hang : [-hang[0], -hang[1], -hang[2]]);
   const tip = handPoints("right", { p: [0, 0, 0], q }, 0, CURLS.point).tips[1];
   const p = sub(target, tip);
-  return { p: ready ? add(p, [0.22, -0.05, -0.1]) : p, q, pinch: 0, curl: CURLS.point };
+  return { p: ready ? add(p, PRESS.ready) : p, q, pinch: 0, curl: CURLS.point };
 };
