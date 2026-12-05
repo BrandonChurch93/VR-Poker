@@ -22,7 +22,7 @@ import { createHash } from "node:crypto";
 import { decode, loudness } from "./lib/files.mjs";
 import { marksLaugh, peak, rms, clipRuns, NOT_SILENT_MIN_DB } from "../../tools/lib/audiochecks.mjs";
 import { shipVoice, setsOf, voiceGain } from "./lib/ship.mjs";
-import { laughWords, laughLevel, laughRuns } from "./lib/laugh.mjs";
+import { laughWords, laughLevel, laughRuns, pulsesFields } from "./lib/laugh.mjs";
 import { hearFiles, sameWords, readData, MODELS, TOOL, toolThere, root } from "./hear.mjs";
 
 const config = JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8"));
@@ -97,13 +97,20 @@ const run = () => {
     const inSilence = c.end === null ? null : (() => { for (let i = 0; i + 1 < runsWork.length; i++) if (end > runsWork[i][1] - 1e-9 && end < runsWork[i + 1][0] + 1e-9) return { from: runsWork[i][1], to: runsWork[i + 1][0], seconds: r3(runsWork[i + 1][0] - runsWork[i][1]) }; return null; })();
     // The timing record, as the shipped cut has one: no word, no spoken character.
     const sent = takeJson.inputs?.[1]?.text ?? takeJson.laughReadings?.sent ?? null;
-    const timing = c.ships ? shippedJson : {
+    const base = c.ships ? shippedJson : {
       ...shippedJson, take: path.basename(c.take, ".wav"), text_sent: sent, scene: { file: c.take, start: c.workStart, end: r3(c.workStart + end) }, seconds: r3(cut.seconds),
       laughWrittenOut: { ...shippedJson.laughWrittenOut, letters: String(sent ?? "").replace(/\[[^\]]*\]/g, "").trim() },
       laughEndsInside: c.end === null ? undefined : { cutEnds: end, how: inSilence ? `in the measured silence of ${inSilence.seconds.toFixed(2)} s (${inSilence.from.toFixed(2)} to ${inSilence.to.toFixed(2)} s of the work cut) inside the laugh, at its middle` : "at no measured silence", secondsLeftOut: r3(runsWork[runsWork.length - 1][1] - (inSilence?.to ?? end)) },
       onBrandonsWord: `call ${c.call} of 4 on Brandon's word on Vince's laugh (kit/notes/brief-sound-ninth-owner.md, Job 1)`,
       trial: "not shipped: a cut for Brandon's ear only (the lead's mail B503)",
     };
+    // The lead's mail B511: the timing record of a row with no word carries the laugh's pulses, measured from this cut.
+    const timing = { ...base, ...pulsesFields(cut.mono, cut.rate) };
+    if (c.ships && JSON.stringify(shippedJson.pulses ?? null) !== JSON.stringify(timing.pulses)) {
+      // The cut that ships: its own record is given the pulses, with nothing else changed. `ship --piece peanut` then carries them into the two sets.
+      fs.writeFileSync(path.join(root, "audio/voice/cuts", `${ROW}.json`), JSON.stringify(timing, null, 1) + "\n");
+      console.log(`The record of the cut that ships (audio/voice/cuts/${ROW}.json) now carries its ${timing.pulses.length} pulses. Next: node pipeline/sound/sound.mjs ship --piece peanut`);
+    }
     if (!c.ships) { delete timing.wordTimes; delete timing.timing; }
     fs.writeFileSync(path.join(cutsDir, `${ROW}.json`), JSON.stringify(timing, null, 1) + "\n");
     // The five marks, read the way `--measure` reads them.
@@ -145,6 +152,8 @@ const run = () => {
       fadeAtStart: { milliseconds: FADE * 1000 },
       runsOfTheWorkCut: runsWork,
       runs: laughRuns(cut.mono, cut.rate).map((x) => [r3(x.start), r3(x.end)]),
+      pulses: timing.pulses,
+      pulsesBy: timing.pulsesBy,
       secondsOfLaughingLeftOut: c.end === null ? 0 : r3(runsWork[runsWork.length - 1][1] - (inSilence?.to ?? end)),
       marks,
       marksPass: marks.every((m) => m.pass),
@@ -161,6 +170,7 @@ const run = () => {
     console.log(`${c.key} ${c.name}: ${record.start} to ${record.end} s of ${c.take}, ${record.seconds} s; ${marks.map((m, i) => `mark ${i + 1} ${m.pass ? "PASS" : "MISS"}`).join(", ")}`);
     console.log(`  ends: ${record.endBy}; fade ${record.fadeAtEnd.milliseconds} ms; the last 5 ms before the fade ${record.fadeAtEnd.levelOfTheLastFiveMsBeforeTheFadeDb} dB, 10 ms around the end ${record.fadeAtEnd.levelOfTenMsAroundTheEndDb} dB against the work cut's loudest sample`);
     console.log(`  runs: ${record.runs.map((x) => `${x[0]}-${x[1]}`).join(", ")}; left out ${record.secondsOfLaughingLeftOut} s`);
+    console.log(`  pulses (${record.pulses.length}): ${record.pulses.map((x) => `${x.start}-${x.peak}-${x.end} ${x.level} dB`).join(", ")}`);
     console.log(`  heard: ${record.wordsHeard.each.map((e) => `${e.model} "${String(e.heard).slice(0, 60)}"`).join("; ")}`);
     console.log(`  the cut: true peak ${loud.truePeak} dB, ${loud.lufs} LUFS; the ship's gain ${entry.gainDb} dB`);
     for (const [set, f] of Object.entries(files)) console.log(`  ${set}: ${f.file}, ${f.bytes} bytes, ${f.seconds} s, peak ${f.peakDb} dB, ${f.lufs ?? "no"} LUFS, sha256 ${f.sha256Whole.slice(0, 16)}; read-back ${f.readBack.pass ? "PASS" : "FAIL"}; in the mix ${f.gainInTheMix.gainDb} dB by ${f.gainInTheMix.by}${sameAsShipped ? `; same bytes as the shipped file: ${sameAsShipped[set]}` : ""}`);

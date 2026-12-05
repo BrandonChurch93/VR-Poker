@@ -1,0 +1,8391 @@
+{
+ "what": "The order of buying for the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3). Written by node pipeline/sound/restplan.mjs --write; no call.",
+ "written": "Dec 5, 2026, 12:38:40 AM MT",
+ "price": 0.43993506493506496,
+ "ceiling": 7500,
+ "sources": {
+  "script/lines.json": "1935a3cb925c14572c21df0994f75440b2f2d6427aa667ea5e8f092d348eea0f",
+  "script/moments.json": "865b75d31fd559216474ca869330497f5b8790d8ab56e2efee9a3e1849d3e8ef",
+  "public/audio/manifest.json": "4857d61c8aefd532319d13997e191f0b83e979b9788a475b9526e921eddf9194",
+  "pipeline/sound/rest/voice-plays-by-line.json": "5dcc34533889c0127990ec74e4bce0d720e3ec42ba7946a2832bcfa8f259b62c",
+  "pipeline/sound/rest/shop-ids.json": "ebc4cb68a20a7b50c4d5402269d6253b5cb798b39088d031456782b83dea880f"
+ },
+ "sums": {
+  "none": {
+   "rows": 581,
+   "lines": 526,
+   "sounds": 47,
+   "cues": 8,
+   "spoken": 15528,
+   "characters": 29667,
+   "credits": 13052
+  },
+  "byMan": {
+   "Sal": {
+    "rows": 262,
+    "lines": 242,
+    "sounds": 17,
+    "cues": 3,
+    "spoken": 8339,
+    "characters": 15086,
+    "credits": 6637
+   },
+   "Vince": {
+    "rows": 153,
+    "lines": 137,
+    "sounds": 14,
+    "cues": 2,
+    "spoken": 2087,
+    "characters": 5362,
+    "credits": 2359
+   },
+   "Donnie": {
+    "rows": 166,
+    "lines": 147,
+    "sounds": 16,
+    "cues": 3,
+    "spoken": 5102,
+    "characters": 9219,
+    "credits": 4056
+   }
+  },
+  "byPart": {
+   "A": {
+    "rows": 129,
+    "lines": 129,
+    "sounds": 0,
+    "cues": 0,
+    "spoken": 2777,
+    "characters": 5711,
+    "credits": 2513
+   },
+   "B": {
+    "rows": 77,
+    "lines": 75,
+    "sounds": 0,
+    "cues": 2,
+    "spoken": 2380,
+    "characters": 4239,
+    "credits": 1865
+   },
+   "C": {
+    "rows": 68,
+    "lines": 66,
+    "sounds": 0,
+    "cues": 2,
+    "spoken": 1852,
+    "characters": 3428,
+    "credits": 1509
+   },
+   "D": {
+    "rows": 111,
+    "lines": 108,
+    "sounds": 1,
+    "cues": 2,
+    "spoken": 2718,
+    "characters": 5560,
+    "credits": 2447
+   },
+   "E": {
+    "rows": 48,
+    "lines": 48,
+    "sounds": 0,
+    "cues": 0,
+    "spoken": 1764,
+    "characters": 2932,
+    "credits": 1290
+   },
+   "F": {
+    "rows": 46,
+    "lines": 0,
+    "sounds": 46,
+    "cues": 0,
+    "spoken": 0,
+    "characters": 1423,
+    "credits": 627
+   },
+   "G": {
+    "rows": 77,
+    "lines": 75,
+    "sounds": 0,
+    "cues": 2,
+    "spoken": 3033,
+    "characters": 4794,
+    "credits": 2110
+   },
+   "H": {
+    "rows": 25,
+    "lines": 25,
+    "sounds": 0,
+    "cues": 0,
+    "spoken": 1004,
+    "characters": 1580,
+    "credits": 696
+   }
+  },
+  "shop": {
+   "rows": 122,
+   "lines": 120,
+   "sounds": 0,
+   "cues": 2,
+   "spoken": 4556,
+   "characters": 7330,
+   "credits": 3225
+  },
+  "shopLines": {
+   "rows": 120,
+   "lines": 120,
+   "sounds": 0,
+   "cues": 0,
+   "spoken": 4556,
+   "characters": 7252,
+   "credits": 3191
+  },
+  "asUnits": 13257,
+  "units": 412,
+  "scenes": 68
+ },
+ "share": {
+  "today": {
+   "first": {
+    "plays": 485.6474999999996,
+    "withVoice": 96.63000000000005,
+    "share": 0.19897147622504005
+   },
+   "later": {
+    "plays": 481.1850000000006,
+    "withVoice": 102.935,
+    "share": 0.213919802155096
+   },
+   "doing": {
+    "plays": 719.1824999999997,
+    "withVoice": 135.91999999999996,
+    "share": 0.18899236285643772
+   }
+  },
+  "afterFirst": {
+   "first": {
+    "plays": 485.6474999999996,
+    "withVoice": 381.3975000000004,
+    "share": 0.7853381310518446
+   },
+   "later": {
+    "plays": 481.1850000000006,
+    "withVoice": 398.3950000000001,
+    "share": 0.8279455926514742
+   },
+   "doing": {
+    "plays": 719.1824999999997,
+    "withVoice": 503.5474999999998,
+    "share": 0.7001665085009716
+   }
+  },
+  "afterCeiling": {
+   "first": {
+    "plays": 485.6474999999996,
+    "withVoice": 480.5899999999997,
+    "share": 0.9895860680843618
+   },
+   "later": {
+    "plays": 481.1850000000006,
+    "withVoice": 473.96000000000066,
+    "share": 0.9849849849849851
+   },
+   "doing": {
+    "plays": 719.1824999999997,
+    "withVoice": 671.5174999999998,
+    "share": 0.933723359508887
+   }
+  },
+  "everything": {
+   "first": {
+    "plays": 485.6474999999996,
+    "withVoice": 485.6474999999996,
+    "share": 1
+   },
+   "later": {
+    "plays": 481.1850000000006,
+    "withVoice": 481.1850000000006,
+    "share": 1
+   },
+   "doing": {
+    "plays": 719.1824999999997,
+    "withVoice": 719.1824999999997,
+    "share": 1
+   }
+  }
+ },
+ "insideTheCeiling": {
+  "units": 221,
+  "rows": 345,
+  "credits": 7491
+ },
+ "units": [
+  {
+   "n": 1,
+   "key": "A6.23",
+   "how": "line",
+   "moment": "A6.m02",
+   "ids": [
+    "A6.23"
+   ],
+   "keep": [
+    "A6.23"
+   ],
+   "characters": 20,
+   "credits": 9,
+   "plays": 18.0342,
+   "mostPlayed": "A6.23",
+   "place": 2.003796,
+   "perCredit": 2.003796,
+   "held": []
+  },
+  {
+   "n": 2,
+   "key": "A6.29",
+   "how": "line",
+   "moment": "A6.m03",
+   "ids": [
+    "A6.29"
+   ],
+   "keep": [
+    "A6.29"
+   ],
+   "characters": 25,
+   "credits": 11,
+   "plays": 16.9092,
+   "mostPlayed": "A6.29",
+   "place": 1.537197,
+   "perCredit": 1.537197,
+   "held": []
+  },
+  {
+   "n": 3,
+   "key": "A6.39",
+   "how": "line",
+   "moment": "A6.m03",
+   "ids": [
+    "A6.39"
+   ],
+   "keep": [
+    "A6.39"
+   ],
+   "characters": 19,
+   "credits": 9,
+   "plays": 13.0408,
+   "mostPlayed": "A6.39",
+   "place": 1.448981,
+   "perCredit": 1.448981,
+   "held": []
+  },
+  {
+   "n": 4,
+   "key": "A6.08",
+   "how": "line",
+   "moment": "A6.m01",
+   "ids": [
+    "A6.08"
+   ],
+   "keep": [
+    "A6.08"
+   ],
+   "characters": 21,
+   "credits": 10,
+   "plays": 12.5958,
+   "mostPlayed": "A6.08",
+   "place": 1.259583,
+   "perCredit": 1.259583,
+   "held": []
+  },
+  {
+   "n": 5,
+   "key": "A3.10",
+   "how": "line",
+   "moment": "A3.m03",
+   "ids": [
+    "A3.10"
+   ],
+   "keep": [
+    "A3.10"
+   ],
+   "characters": 32,
+   "credits": 15,
+   "plays": 14.0625,
+   "mostPlayed": "A3.10",
+   "place": 0.9375,
+   "perCredit": 0.9375,
+   "held": []
+  },
+  {
+   "n": 6,
+   "key": "A5.15",
+   "how": "line",
+   "moment": "A5.m03",
+   "ids": [
+    "A5.15"
+   ],
+   "keep": [
+    "A5.15"
+   ],
+   "characters": 21,
+   "credits": 10,
+   "plays": 7.39,
+   "mostPlayed": "A5.15",
+   "place": 0.739,
+   "perCredit": 0.739,
+   "held": []
+  },
+  {
+   "n": 7,
+   "key": "A5.09",
+   "how": "line",
+   "moment": "A5.m02",
+   "ids": [
+    "A5.09"
+   ],
+   "keep": [
+    "A5.09"
+   ],
+   "characters": 23,
+   "credits": 11,
+   "plays": 7.9158,
+   "mostPlayed": "A5.09",
+   "place": 0.719621,
+   "perCredit": 0.719621,
+   "held": []
+  },
+  {
+   "n": 8,
+   "key": "A5.05",
+   "how": "line",
+   "moment": "A5.m01",
+   "ids": [
+    "A5.05"
+   ],
+   "keep": [
+    "A5.05"
+   ],
+   "characters": 43,
+   "credits": 19,
+   "plays": 12.855,
+   "mostPlayed": "A5.05",
+   "place": 0.676579,
+   "perCredit": 0.676579,
+   "held": []
+  },
+  {
+   "n": 9,
+   "key": "B1.07",
+   "how": "line",
+   "moment": "B1.m03",
+   "ids": [
+    "B1.07"
+   ],
+   "keep": [
+    "B1.07"
+   ],
+   "characters": 39,
+   "credits": 18,
+   "plays": 9.755,
+   "mostPlayed": "B1.07",
+   "place": 0.541944,
+   "perCredit": 0.541944,
+   "held": []
+  },
+  {
+   "n": 10,
+   "key": "A6.64",
+   "how": "line",
+   "moment": "A6.m06",
+   "ids": [
+    "A6.64"
+   ],
+   "keep": [
+    "A6.64"
+   ],
+   "characters": 19,
+   "credits": 9,
+   "plays": 4.8008,
+   "mostPlayed": "A6.64",
+   "place": 0.533426,
+   "perCredit": 0.533426,
+   "held": []
+  },
+  {
+   "n": 11,
+   "key": "A1.01",
+   "how": "line",
+   "moment": "A1.m01",
+   "ids": [
+    "A1.01"
+   ],
+   "keep": [
+    "A1.01"
+   ],
+   "characters": 33,
+   "credits": 15,
+   "plays": 7.77,
+   "mostPlayed": "A1.01",
+   "place": 0.518,
+   "perCredit": 0.518,
+   "held": []
+  },
+  {
+   "n": 12,
+   "key": "A7.05",
+   "how": "line",
+   "moment": "A7.m01",
+   "ids": [
+    "A7.05"
+   ],
+   "keep": [
+    "A7.05"
+   ],
+   "characters": 37,
+   "credits": 17,
+   "plays": 8.0267,
+   "mostPlayed": "A7.05",
+   "place": 0.472157,
+   "perCredit": 0.472157,
+   "held": []
+  },
+  {
+   "n": 13,
+   "key": "B1.09",
+   "how": "line",
+   "moment": "B1.m03",
+   "ids": [
+    "B1.09"
+   ],
+   "keep": [
+    "B1.09"
+   ],
+   "characters": 46,
+   "credits": 21,
+   "plays": 9.7117,
+   "mostPlayed": "B1.09",
+   "place": 0.46246,
+   "perCredit": 0.46246,
+   "held": []
+  },
+  {
+   "n": 14,
+   "key": "A9.11",
+   "how": "line",
+   "moment": "A9.m02",
+   "ids": [
+    "A9.11"
+   ],
+   "keep": [
+    "A9.11"
+   ],
+   "characters": 30,
+   "credits": 14,
+   "plays": 6.05,
+   "mostPlayed": "A9.11",
+   "place": 0.432143,
+   "perCredit": 0.432143,
+   "held": []
+  },
+  {
+   "n": 15,
+   "key": "A5.22",
+   "how": "line",
+   "moment": "A5.m04",
+   "ids": [
+    "A5.22"
+   ],
+   "keep": [
+    "A5.22"
+   ],
+   "characters": 44,
+   "credits": 20,
+   "plays": 8.3,
+   "mostPlayed": "A5.22",
+   "place": 0.415,
+   "perCredit": 0.415,
+   "held": []
+  },
+  {
+   "n": 16,
+   "key": "A5.28",
+   "how": "line",
+   "moment": "A5.m05",
+   "ids": [
+    "A5.28"
+   ],
+   "keep": [
+    "A5.28"
+   ],
+   "characters": 47,
+   "credits": 21,
+   "plays": 8.6092,
+   "mostPlayed": "A5.28",
+   "place": 0.40996,
+   "perCredit": 0.40996,
+   "held": []
+  },
+  {
+   "n": 17,
+   "key": "A6.45",
+   "how": "line",
+   "moment": "A6.m04",
+   "ids": [
+    "A6.45"
+   ],
+   "keep": [
+    "A6.45"
+   ],
+   "characters": 26,
+   "credits": 12,
+   "plays": 4.5617,
+   "mostPlayed": "A6.45",
+   "place": 0.380139,
+   "perCredit": 0.380139,
+   "held": []
+  },
+  {
+   "n": 18,
+   "key": "A3.02",
+   "how": "line",
+   "moment": "A3.m01",
+   "ids": [
+    "A3.02"
+   ],
+   "keep": [
+    "A3.02"
+   ],
+   "characters": 37,
+   "credits": 17,
+   "plays": 6.4375,
+   "mostPlayed": "A3.02",
+   "place": 0.378676,
+   "perCredit": 0.378676,
+   "held": []
+  },
+  {
+   "n": 19,
+   "key": "A9.07",
+   "how": "line",
+   "moment": "A9.m02",
+   "ids": [
+    "A9.07"
+   ],
+   "keep": [
+    "A9.07"
+   ],
+   "characters": 30,
+   "credits": 14,
+   "plays": 5.2108,
+   "mostPlayed": "A9.07",
+   "place": 0.372202,
+   "perCredit": 0.372202,
+   "held": []
+  },
+  {
+   "n": 20,
+   "key": "A9.09",
+   "how": "line",
+   "moment": "A9.m02",
+   "ids": [
+    "A9.09"
+   ],
+   "keep": [
+    "A9.09"
+   ],
+   "characters": 28,
+   "credits": 13,
+   "plays": 4.6658,
+   "mostPlayed": "A9.09",
+   "place": 0.35891,
+   "perCredit": 0.35891,
+   "held": []
+  },
+  {
+   "n": 21,
+   "key": "B1.01",
+   "how": "line",
+   "moment": "B1.m01",
+   "ids": [
+    "B1.01"
+   ],
+   "keep": [
+    "B1.01"
+   ],
+   "characters": 40,
+   "credits": 18,
+   "plays": 6.3792,
+   "mostPlayed": "B1.01",
+   "place": 0.354398,
+   "perCredit": 0.354398,
+   "held": []
+  },
+  {
+   "n": 22,
+   "key": "A5.13",
+   "how": "line",
+   "moment": "A5.m03",
+   "ids": [
+    "A5.13"
+   ],
+   "keep": [
+    "A5.13"
+   ],
+   "characters": 19,
+   "credits": 9,
+   "plays": 3.1617,
+   "mostPlayed": "A5.13",
+   "place": 0.351296,
+   "perCredit": 0.351296,
+   "held": []
+  },
+  {
+   "n": 23,
+   "key": "A5.14",
+   "how": "line",
+   "moment": "A5.m03",
+   "ids": [
+    "A5.14"
+   ],
+   "keep": [
+    "A5.14"
+   ],
+   "characters": 19,
+   "credits": 9,
+   "plays": 3.0175,
+   "mostPlayed": "A5.14",
+   "place": 0.335278,
+   "perCredit": 0.335278,
+   "held": []
+  },
+  {
+   "n": 24,
+   "key": "A6.70",
+   "how": "line",
+   "moment": "A6.m06",
+   "ids": [
+    "A6.70"
+   ],
+   "keep": [
+    "A6.70"
+   ],
+   "characters": 23,
+   "credits": 11,
+   "plays": 3.4808,
+   "mostPlayed": "A6.70",
+   "place": 0.316439,
+   "perCredit": 0.316439,
+   "held": []
+  },
+  {
+   "n": 25,
+   "key": "B1.04",
+   "how": "line",
+   "moment": "B1.m02",
+   "ids": [
+    "B1.04"
+   ],
+   "keep": [
+    "B1.04"
+   ],
+   "characters": 38,
+   "credits": 17,
+   "plays": 4.9667,
+   "mostPlayed": "B1.04",
+   "place": 0.292157,
+   "perCredit": 0.292157,
+   "held": []
+  },
+  {
+   "n": 26,
+   "key": "A3.01",
+   "how": "line",
+   "moment": "A3.m01",
+   "ids": [
+    "A3.01"
+   ],
+   "keep": [
+    "A3.01"
+   ],
+   "characters": 48,
+   "credits": 22,
+   "plays": 6.4117,
+   "mostPlayed": "A3.01",
+   "place": 0.291439,
+   "perCredit": 0.291439,
+   "held": []
+  },
+  {
+   "n": 27,
+   "key": "B1.13",
+   "how": "line",
+   "moment": "B1.m05",
+   "ids": [
+    "B1.13"
+   ],
+   "keep": [
+    "B1.13"
+   ],
+   "characters": 39,
+   "credits": 18,
+   "plays": 5.1517,
+   "mostPlayed": "B1.13",
+   "place": 0.286204,
+   "perCredit": 0.286204,
+   "held": []
+  },
+  {
+   "n": 28,
+   "key": "A8.03",
+   "how": "line",
+   "moment": "A8.m02",
+   "ids": [
+    "A8.03"
+   ],
+   "keep": [
+    "A8.03"
+   ],
+   "characters": 46,
+   "credits": 21,
+   "plays": 5.3808,
+   "mostPlayed": "A8.03",
+   "place": 0.25623,
+   "perCredit": 0.25623,
+   "held": []
+  },
+  {
+   "n": 29,
+   "key": "A6.73",
+   "how": "line",
+   "moment": "A6.m06",
+   "ids": [
+    "A6.73"
+   ],
+   "keep": [
+    "A6.73"
+   ],
+   "characters": 31,
+   "credits": 14,
+   "plays": 3.4858,
+   "mostPlayed": "A6.73",
+   "place": 0.248988,
+   "perCredit": 0.248988,
+   "held": []
+  },
+  {
+   "n": 30,
+   "key": "A7.06",
+   "how": "line",
+   "moment": "A7.m02",
+   "ids": [
+    "A7.06"
+   ],
+   "keep": [
+    "A7.06"
+   ],
+   "characters": 38,
+   "credits": 17,
+   "plays": 3.5642,
+   "mostPlayed": "A7.06",
+   "place": 0.209657,
+   "perCredit": 0.209657,
+   "held": []
+  },
+  {
+   "n": 31,
+   "key": "A2.03",
+   "how": "line",
+   "moment": "A2.m01",
+   "ids": [
+    "A2.03"
+   ],
+   "keep": [
+    "A2.03"
+   ],
+   "characters": 42,
+   "credits": 19,
+   "plays": 3.8558,
+   "mostPlayed": "A2.03",
+   "place": 0.202939,
+   "perCredit": 0.202939,
+   "held": []
+  },
+  {
+   "n": 32,
+   "key": "A6.54",
+   "how": "line",
+   "moment": "A6.m04",
+   "ids": [
+    "A6.54"
+   ],
+   "keep": [
+    "A6.54"
+   ],
+   "characters": 36,
+   "credits": 16,
+   "plays": 3.0083,
+   "mostPlayed": "A6.54",
+   "place": 0.188021,
+   "perCredit": 0.188021,
+   "held": []
+  },
+  {
+   "n": 33,
+   "key": "A6.12",
+   "how": "line",
+   "moment": "A6.m02",
+   "ids": [
+    "A6.12"
+   ],
+   "keep": [
+    "A6.12"
+   ],
+   "characters": 29,
+   "credits": 13,
+   "plays": 2.3842,
+   "mostPlayed": "A6.12",
+   "place": 0.183397,
+   "perCredit": 0.183397,
+   "held": []
+  },
+  {
+   "n": 34,
+   "key": "A4.03",
+   "how": "line",
+   "moment": "A4.m01",
+   "ids": [
+    "A4.03"
+   ],
+   "keep": [
+    "A4.03"
+   ],
+   "characters": 38,
+   "credits": 17,
+   "plays": 2.9825,
+   "mostPlayed": "A4.03",
+   "place": 0.175441,
+   "perCredit": 0.175441,
+   "held": []
+  },
+  {
+   "n": 35,
+   "key": "A1.10",
+   "how": "line",
+   "moment": "A1.m02",
+   "ids": [
+    "A1.10"
+   ],
+   "keep": [
+    "A1.10"
+   ],
+   "characters": 55,
+   "credits": 25,
+   "plays": 3.98,
+   "mostPlayed": "A1.10",
+   "place": 0.1592,
+   "perCredit": 0.1592,
+   "held": []
+  },
+  {
+   "n": 36,
+   "key": "A5.08",
+   "how": "line",
+   "moment": "A5.m02",
+   "ids": [
+    "A5.08"
+   ],
+   "keep": [
+    "A5.08"
+   ],
+   "characters": 21,
+   "credits": 10,
+   "plays": 1.5183,
+   "mostPlayed": "A5.08",
+   "place": 0.151833,
+   "perCredit": 0.151833,
+   "held": []
+  },
+  {
+   "n": 37,
+   "key": "rest.A13.m02",
+   "how": "scene",
+   "moment": "A13.m02",
+   "ids": [
+    "A13.01",
+    "A13.04",
+    "A13.06",
+    "A13.08"
+   ],
+   "keep": [
+    "A13.01",
+    "A13.04",
+    "A13.06",
+    "A13.08"
+   ],
+   "characters": 182,
+   "credits": 81,
+   "plays": 6.4117,
+   "mostPlayed": "A13.01",
+   "place": 0.14572,
+   "perCredit": 0.079156,
+   "held": []
+  },
+  {
+   "n": 38,
+   "key": "A7.12",
+   "how": "line",
+   "moment": "A7.m05",
+   "ids": [
+    "A7.12"
+   ],
+   "keep": [
+    "A7.12"
+   ],
+   "characters": 19,
+   "credits": 9,
+   "plays": 1.2633,
+   "mostPlayed": "A7.12",
+   "place": 0.14037,
+   "perCredit": 0.14037,
+   "held": []
+  },
+  {
+   "n": 39,
+   "key": "A6.01",
+   "how": "line",
+   "moment": "A6.m01",
+   "ids": [
+    "A6.01"
+   ],
+   "keep": [
+    "A6.01"
+   ],
+   "characters": 31,
+   "credits": 14,
+   "plays": 1.9575,
+   "mostPlayed": "A6.01",
+   "place": 0.139821,
+   "perCredit": 0.139821,
+   "held": []
+  },
+  {
+   "n": 40,
+   "key": "A9.17",
+   "how": "line",
+   "moment": "A9.m03",
+   "ids": [
+    "A9.17"
+   ],
+   "keep": [
+    "A9.17"
+   ],
+   "characters": 30,
+   "credits": 14,
+   "plays": 1.8858,
+   "mostPlayed": "A9.17",
+   "place": 0.134702,
+   "perCredit": 0.134702,
+   "held": []
+  },
+  {
+   "n": 41,
+   "key": "B1.11",
+   "how": "line",
+   "moment": "B1.m04",
+   "ids": [
+    "B1.11"
+   ],
+   "keep": [
+    "B1.11"
+   ],
+   "characters": 43,
+   "credits": 19,
+   "plays": 2.5283,
+   "mostPlayed": "B1.11",
+   "place": 0.13307,
+   "perCredit": 0.13307,
+   "held": []
+  },
+  {
+   "n": 42,
+   "key": "A6.50",
+   "how": "line",
+   "moment": "A6.m04",
+   "ids": [
+    "A6.50"
+   ],
+   "keep": [
+    "A6.50"
+   ],
+   "characters": 20,
+   "credits": 9,
+   "plays": 1.1783,
+   "mostPlayed": "A6.50",
+   "place": 0.130926,
+   "perCredit": 0.130926,
+   "held": []
+  },
+  {
+   "n": 43,
+   "key": "A7.08",
+   "how": "line",
+   "moment": "A7.m03",
+   "ids": [
+    "A7.08"
+   ],
+   "keep": [
+    "A7.08"
+   ],
+   "characters": 40,
+   "credits": 18,
+   "plays": 2.3342,
+   "mostPlayed": "A7.08",
+   "place": 0.129676,
+   "perCredit": 0.129676,
+   "held": []
+  },
+  {
+   "n": 44,
+   "key": "A9.13",
+   "how": "line",
+   "moment": "A9.m03",
+   "ids": [
+    "A9.13"
+   ],
+   "keep": [
+    "A9.13"
+   ],
+   "characters": 31,
+   "credits": 14,
+   "plays": 1.7792,
+   "mostPlayed": "A9.13",
+   "place": 0.127083,
+   "perCredit": 0.127083,
+   "held": []
+  },
+  {
+   "n": 45,
+   "key": "A6.76",
+   "how": "line",
+   "moment": "A6.m06",
+   "ids": [
+    "A6.76"
+   ],
+   "keep": [
+    "A6.76"
+   ],
+   "characters": 33,
+   "credits": 15,
+   "plays": 1.6592,
+   "mostPlayed": "A6.76",
+   "place": 0.110611,
+   "perCredit": 0.110611,
+   "held": []
+  },
+  {
+   "n": 46,
+   "key": "B1.10",
+   "how": "line",
+   "moment": "B1.m04",
+   "ids": [
+    "B1.10"
+   ],
+   "keep": [
+    "B1.10"
+   ],
+   "characters": 51,
+   "credits": 23,
+   "plays": 2.5308,
+   "mostPlayed": "B1.10",
+   "place": 0.110036,
+   "perCredit": 0.110036,
+   "held": []
+  },
+  {
+   "n": 47,
+   "key": "A5.26",
+   "how": "line",
+   "moment": "A5.m05",
+   "ids": [
+    "A5.26"
+   ],
+   "keep": [
+    "A5.26"
+   ],
+   "characters": 45,
+   "credits": 20,
+   "plays": 2.0233,
+   "mostPlayed": "A5.26",
+   "place": 0.101167,
+   "perCredit": 0.101167,
+   "held": []
+  },
+  {
+   "n": 48,
+   "key": "rest.A4.m03",
+   "how": "scene",
+   "moment": "A4.m03",
+   "ids": [
+    "A4.07",
+    "A4.09"
+   ],
+   "keep": [
+    "A4.07",
+    "A4.09"
+   ],
+   "characters": 90,
+   "credits": 40,
+   "plays": 2.5367,
+   "mostPlayed": "A4.07",
+   "place": 0.099706,
+   "perCredit": 0.063417,
+   "held": []
+  },
+  {
+   "n": 49,
+   "key": "A7.10",
+   "how": "line",
+   "moment": "A7.m04",
+   "ids": [
+    "A7.10"
+   ],
+   "keep": [
+    "A7.10"
+   ],
+   "characters": 42,
+   "credits": 19,
+   "plays": 1.8192,
+   "mostPlayed": "A7.10",
+   "place": 0.095746,
+   "perCredit": 0.095746,
+   "held": []
+  },
+  {
+   "n": 50,
+   "key": "A5.11",
+   "how": "line",
+   "moment": "A5.m02",
+   "ids": [
+    "A5.11"
+   ],
+   "keep": [
+    "A5.11"
+   ],
+   "characters": 36,
+   "credits": 16,
+   "plays": 1.4292,
+   "mostPlayed": "A5.11",
+   "place": 0.089323,
+   "perCredit": 0.089323,
+   "held": []
+  },
+  {
+   "n": 51,
+   "key": "A8.05",
+   "how": "line",
+   "moment": "A8.m03",
+   "ids": [
+    "A8.05"
+   ],
+   "keep": [
+    "A8.05"
+   ],
+   "characters": 44,
+   "credits": 20,
+   "plays": 1.7858,
+   "mostPlayed": "A8.05",
+   "place": 0.089292,
+   "perCredit": 0.089292,
+   "held": []
+  },
+  {
+   "n": 52,
+   "key": "A6.58",
+   "how": "line",
+   "moment": "A6.m05",
+   "ids": [
+    "A6.58"
+   ],
+   "keep": [
+    "A6.58"
+   ],
+   "characters": 40,
+   "credits": 18,
+   "plays": 1.6025,
+   "mostPlayed": "A6.58",
+   "place": 0.089028,
+   "perCredit": 0.089028,
+   "held": []
+  },
+  {
+   "n": 53,
+   "key": "A9.03",
+   "how": "line",
+   "moment": "A9.m01",
+   "ids": [
+    "A9.03"
+   ],
+   "keep": [
+    "A9.03"
+   ],
+   "characters": 26,
+   "credits": 12,
+   "plays": 1.0567,
+   "mostPlayed": "A9.03",
+   "place": 0.088056,
+   "perCredit": 0.088056,
+   "held": []
+  },
+  {
+   "n": 54,
+   "key": "A5.21",
+   "how": "line",
+   "moment": "A5.m04",
+   "ids": [
+    "A5.21"
+   ],
+   "keep": [
+    "A5.21"
+   ],
+   "characters": 42,
+   "credits": 19,
+   "plays": 1.5333,
+   "mostPlayed": "A5.21",
+   "place": 0.080702,
+   "perCredit": 0.080702,
+   "held": []
+  },
+  {
+   "n": 55,
+   "key": "A9.22",
+   "how": "line",
+   "moment": "A9.m04",
+   "ids": [
+    "A9.22"
+   ],
+   "keep": [
+    "A9.22"
+   ],
+   "characters": 29,
+   "credits": 13,
+   "plays": 1.0258,
+   "mostPlayed": "A9.22",
+   "place": 0.07891,
+   "perCredit": 0.07891,
+   "held": []
+  },
+  {
+   "n": 56,
+   "key": "A6.05",
+   "how": "line",
+   "moment": "A6.m01",
+   "ids": [
+    "A6.05"
+   ],
+   "keep": [
+    "A6.05"
+   ],
+   "characters": 28,
+   "credits": 13,
+   "plays": 0.995,
+   "mostPlayed": "A6.05",
+   "place": 0.076538,
+   "perCredit": 0.076538,
+   "held": []
+  },
+  {
+   "n": 57,
+   "key": "A6.18",
+   "how": "line",
+   "moment": "A6.m02",
+   "ids": [
+    "A6.18"
+   ],
+   "keep": [
+    "A6.18"
+   ],
+   "characters": 17,
+   "credits": 8,
+   "plays": 0.6033,
+   "mostPlayed": "A6.18",
+   "place": 0.075417,
+   "perCredit": 0.075417,
+   "held": []
+  },
+  {
+   "n": 58,
+   "key": "A5.24",
+   "how": "line",
+   "moment": "A5.m04",
+   "ids": [
+    "A5.24"
+   ],
+   "keep": [
+    "A5.24"
+   ],
+   "characters": 43,
+   "credits": 19,
+   "plays": 1.4092,
+   "mostPlayed": "A5.24",
+   "place": 0.074167,
+   "perCredit": 0.074167,
+   "held": []
+  },
+  {
+   "n": 59,
+   "key": "A7.11",
+   "how": "line",
+   "moment": "A7.m04",
+   "ids": [
+    "A7.11"
+   ],
+   "keep": [
+    "A7.11"
+   ],
+   "characters": 59,
+   "credits": 26,
+   "plays": 1.8608,
+   "mostPlayed": "A7.11",
+   "place": 0.071571,
+   "perCredit": 0.071571,
+   "held": []
+  },
+  {
+   "n": 60,
+   "key": "A5.18",
+   "how": "line",
+   "moment": "A5.m03",
+   "ids": [
+    "A5.18"
+   ],
+   "keep": [
+    "A5.18"
+   ],
+   "characters": 51,
+   "credits": 23,
+   "plays": 1.4583,
+   "mostPlayed": "A5.18",
+   "place": 0.063406,
+   "perCredit": 0.063406,
+   "held": []
+  },
+  {
+   "n": 61,
+   "key": "A10.38",
+   "how": "line",
+   "moment": "A10.m05",
+   "ids": [
+    "A10.38"
+   ],
+   "keep": [
+    "A10.38"
+   ],
+   "characters": 28,
+   "credits": 13,
+   "plays": 0.815,
+   "mostPlayed": "A10.38",
+   "place": 0.062692,
+   "perCredit": 0.062692,
+   "held": []
+  },
+  {
+   "n": 62,
+   "key": "A9.20",
+   "how": "line",
+   "moment": "A9.m04",
+   "ids": [
+    "A9.20"
+   ],
+   "keep": [
+    "A9.20"
+   ],
+   "characters": 35,
+   "credits": 16,
+   "plays": 1.0008,
+   "mostPlayed": "A9.20",
+   "place": 0.062552,
+   "perCredit": 0.062552,
+   "held": []
+  },
+  {
+   "n": 63,
+   "key": "A3.16",
+   "how": "line",
+   "moment": "A3.m05",
+   "ids": [
+    "A3.16"
+   ],
+   "keep": [
+    "A3.16"
+   ],
+   "characters": 43,
+   "credits": 19,
+   "plays": 1.1617,
+   "mostPlayed": "A3.16",
+   "place": 0.06114,
+   "perCredit": 0.06114,
+   "held": []
+  },
+  {
+   "n": 64,
+   "key": "B6.01",
+   "how": "line",
+   "moment": "B6.m01",
+   "ids": [
+    "B6.01"
+   ],
+   "keep": [
+    "B6.01"
+   ],
+   "characters": 33,
+   "credits": 15,
+   "plays": 0.9158,
+   "mostPlayed": "B6.01",
+   "place": 0.061056,
+   "perCredit": 0.061056,
+   "held": []
+  },
+  {
+   "n": 65,
+   "key": "E4.08",
+   "how": "line",
+   "moment": "E4.m02",
+   "ids": [
+    "E4.08"
+   ],
+   "keep": [
+    "E4.08"
+   ],
+   "characters": 27,
+   "credits": 12,
+   "plays": 0.7192,
+   "mostPlayed": "E4.08",
+   "place": 0.059931,
+   "perCredit": 0.059931,
+   "held": []
+  },
+  {
+   "n": 66,
+   "key": "A6.07",
+   "how": "line",
+   "moment": "A6.m01",
+   "ids": [
+    "A6.07"
+   ],
+   "keep": [
+    "A6.07"
+   ],
+   "characters": 38,
+   "credits": 17,
+   "plays": 1.01,
+   "mostPlayed": "A6.07",
+   "place": 0.059412,
+   "perCredit": 0.059412,
+   "held": []
+  },
+  {
+   "n": 67,
+   "key": "A8.01",
+   "how": "line",
+   "moment": "A8.m01",
+   "ids": [
+    "A8.01"
+   ],
+   "keep": [
+    "A8.01"
+   ],
+   "characters": 46,
+   "credits": 21,
+   "plays": 1.2225,
+   "mostPlayed": "A8.01",
+   "place": 0.058214,
+   "perCredit": 0.058214,
+   "held": []
+  },
+  {
+   "n": 68,
+   "key": "D3.07",
+   "how": "line",
+   "moment": "D3.m01",
+   "ids": [
+    "D3.07"
+   ],
+   "keep": [
+    "D3.07"
+   ],
+   "characters": 31,
+   "credits": 14,
+   "plays": 0.7133,
+   "mostPlayed": "D3.07",
+   "place": 0.050952,
+   "perCredit": 0.050952,
+   "held": []
+  },
+  {
+   "n": 69,
+   "key": "B10.01",
+   "how": "line",
+   "moment": "B10.m01",
+   "ids": [
+    "B10.01"
+   ],
+   "keep": [
+    "B10.01"
+   ],
+   "characters": 38,
+   "credits": 17,
+   "plays": 0.86,
+   "mostPlayed": "B10.01",
+   "place": 0.050588,
+   "perCredit": 0.050588,
+   "held": []
+  },
+  {
+   "n": 70,
+   "key": "A10.20",
+   "how": "line",
+   "moment": "A10.m02",
+   "ids": [
+    "A10.20"
+   ],
+   "keep": [
+    "A10.20"
+   ],
+   "characters": 43,
+   "credits": 19,
+   "plays": 0.9333,
+   "mostPlayed": "A10.20",
+   "place": 0.049123,
+   "perCredit": 0.049123,
+   "held": []
+  },
+  {
+   "n": 71,
+   "key": "A10.08",
+   "how": "line",
+   "moment": "A10.m01",
+   "ids": [
+    "A10.08"
+   ],
+   "keep": [
+    "A10.08"
+   ],
+   "characters": 22,
+   "credits": 10,
+   "plays": 0.4892,
+   "mostPlayed": "A10.08",
+   "place": 0.048917,
+   "perCredit": 0.048917,
+   "held": []
+  },
+  {
+   "n": 72,
+   "key": "A1.11",
+   "how": "line",
+   "moment": "A1.m03",
+   "ids": [
+    "A1.11"
+   ],
+   "keep": [
+    "A1.11"
+   ],
+   "characters": 62,
+   "credits": 28,
+   "plays": 1.3592,
+   "mostPlayed": "A1.11",
+   "place": 0.048542,
+   "perCredit": 0.048542,
+   "held": []
+  },
+  {
+   "n": 73,
+   "key": "A10.39",
+   "how": "line",
+   "moment": "A10.m05",
+   "ids": [
+    "A10.39"
+   ],
+   "keep": [
+    "A10.39"
+   ],
+   "characters": 40,
+   "credits": 18,
+   "plays": 0.82,
+   "mostPlayed": "A10.39",
+   "place": 0.045556,
+   "perCredit": 0.045556,
+   "held": []
+  },
+  {
+   "n": 74,
+   "key": "A7.19",
+   "how": "line",
+   "moment": "A7.m07",
+   "ids": [
+    "A7.19"
+   ],
+   "keep": [
+    "A7.19"
+   ],
+   "characters": 52,
+   "credits": 23,
+   "plays": 0.9942,
+   "mostPlayed": "A7.19",
+   "place": 0.043225,
+   "perCredit": 0.043225,
+   "held": []
+  },
+  {
+   "n": 75,
+   "key": "A5.31",
+   "how": "line",
+   "moment": "A5.m05",
+   "ids": [
+    "A5.31"
+   ],
+   "keep": [
+    "A5.31"
+   ],
+   "characters": 71,
+   "credits": 32,
+   "plays": 1.3675,
+   "mostPlayed": "A5.31",
+   "place": 0.042734,
+   "perCredit": 0.042734,
+   "held": []
+  },
+  {
+   "n": 76,
+   "key": "B3.09",
+   "how": "line",
+   "moment": "B3.m03",
+   "ids": [
+    "B3.09"
+   ],
+   "keep": [
+    "B3.09"
+   ],
+   "characters": 53,
+   "credits": 24,
+   "plays": 0.995,
+   "mostPlayed": "B3.09",
+   "place": 0.041458,
+   "perCredit": 0.041458,
+   "held": []
+  },
+  {
+   "n": 77,
+   "key": "D3.01",
+   "how": "line",
+   "moment": "D3.m01",
+   "ids": [
+    "D3.01"
+   ],
+   "keep": [
+    "D3.01"
+   ],
+   "characters": 40,
+   "credits": 18,
+   "plays": 0.7283,
+   "mostPlayed": "D3.01",
+   "place": 0.040463,
+   "perCredit": 0.040463,
+   "held": []
+  },
+  {
+   "n": 78,
+   "key": "D3.04",
+   "how": "line",
+   "moment": "D3.m01",
+   "ids": [
+    "D3.04"
+   ],
+   "keep": [
+    "D3.04"
+   ],
+   "characters": 40,
+   "credits": 18,
+   "plays": 0.7208,
+   "mostPlayed": "D3.04",
+   "place": 0.040046,
+   "perCredit": 0.040046,
+   "held": []
+  },
+  {
+   "n": 79,
+   "key": "A6.04",
+   "how": "line",
+   "moment": "A6.m01",
+   "ids": [
+    "A6.04"
+   ],
+   "keep": [
+    "A6.04"
+   ],
+   "characters": 44,
+   "credits": 20,
+   "plays": 0.765,
+   "mostPlayed": "A6.04",
+   "place": 0.03825,
+   "perCredit": 0.03825,
+   "held": []
+  },
+  {
+   "n": 80,
+   "key": "rest.D1.m10",
+   "how": "scene",
+   "moment": "D1.m10",
+   "ids": [
+    "D1.99",
+    "D1.100"
+   ],
+   "keep": [
+    "D1.99",
+    "D1.100"
+   ],
+   "characters": 75,
+   "credits": 33,
+   "plays": 1.1892,
+   "mostPlayed": "D1.99",
+   "place": 0.03799,
+   "perCredit": 0.036035,
+   "held": []
+  },
+  {
+   "n": 81,
+   "key": "B5.04",
+   "how": "line",
+   "moment": "B5.m02",
+   "ids": [
+    "B5.04"
+   ],
+   "keep": [
+    "B5.04"
+   ],
+   "characters": 33,
+   "credits": 15,
+   "plays": 0.5592,
+   "mostPlayed": "B5.04",
+   "place": 0.037278,
+   "perCredit": 0.037278,
+   "held": []
+  },
+  {
+   "n": 82,
+   "key": "A7.07",
+   "how": "line",
+   "moment": "A7.m02",
+   "ids": [
+    "A7.07"
+   ],
+   "keep": [
+    "A7.07"
+   ],
+   "characters": 59,
+   "credits": 26,
+   "plays": 0.9583,
+   "mostPlayed": "A7.07",
+   "place": 0.036859,
+   "perCredit": 0.036859,
+   "held": []
+  },
+  {
+   "n": 83,
+   "key": "A2.07",
+   "how": "line",
+   "moment": "A2.m01",
+   "ids": [
+    "A2.07"
+   ],
+   "keep": [
+    "A2.07"
+   ],
+   "characters": 60,
+   "credits": 27,
+   "plays": 0.9725,
+   "mostPlayed": "A2.07",
+   "place": 0.036019,
+   "perCredit": 0.036019,
+   "held": []
+  },
+  {
+   "n": 84,
+   "key": "B1.03",
+   "how": "line",
+   "moment": "B1.m01",
+   "ids": [
+    "B1.03"
+   ],
+   "keep": [
+    "B1.03"
+   ],
+   "characters": 60,
+   "credits": 27,
+   "plays": 0.945,
+   "mostPlayed": "B1.03",
+   "place": 0.035,
+   "perCredit": 0.035,
+   "held": []
+  },
+  {
+   "n": 85,
+   "key": "A8.07",
+   "how": "line",
+   "moment": "A8.m04",
+   "ids": [
+    "A8.07"
+   ],
+   "keep": [
+    "A8.07"
+   ],
+   "characters": 64,
+   "credits": 29,
+   "plays": 1.0117,
+   "mostPlayed": "A8.07",
+   "place": 0.034885,
+   "perCredit": 0.034885,
+   "held": []
+  },
+  {
+   "n": 86,
+   "key": "rest.B2.m01",
+   "how": "scene",
+   "moment": "B2.m01",
+   "ids": [
+    "B2.01",
+    "B2.02",
+    "B2.03"
+   ],
+   "keep": [
+    "B2.01",
+    "B2.02",
+    "B2.03"
+   ],
+   "characters": 159,
+   "credits": 70,
+   "plays": 2.6875,
+   "mostPlayed": "B2.01",
+   "place": 0.034455,
+   "perCredit": 0.038393,
+   "held": []
+  },
+  {
+   "n": 87,
+   "key": "rest.D1.m07",
+   "how": "scene",
+   "moment": "D1.m07",
+   "ids": [
+    "D1.42",
+    "D1.43",
+    "D1.44",
+    "D1.45",
+    "D1.46",
+    "D1.47"
+   ],
+   "keep": [
+    "D1.42",
+    "D1.43",
+    "D1.44",
+    "D1.45",
+    "D1.46",
+    "D1.47"
+   ],
+   "characters": 199,
+   "credits": 88,
+   "plays": 2.7508,
+   "mostPlayed": "D1.42",
+   "place": 0.034123,
+   "perCredit": 0.031259,
+   "held": []
+  },
+  {
+   "n": 88,
+   "key": "A10.30",
+   "how": "line",
+   "moment": "A10.m04",
+   "ids": [
+    "A10.30"
+   ],
+   "keep": [
+    "A10.30"
+   ],
+   "characters": 25,
+   "credits": 11,
+   "plays": 0.3708,
+   "mostPlayed": "A10.30",
+   "place": 0.033712,
+   "perCredit": 0.033712,
+   "held": []
+  },
+  {
+   "n": 89,
+   "key": "A9.24",
+   "how": "line",
+   "moment": "A9.m04",
+   "ids": [
+    "A9.24"
+   ],
+   "keep": [
+    "A9.24"
+   ],
+   "characters": 71,
+   "credits": 32,
+   "plays": 1.0733,
+   "mostPlayed": "A9.24",
+   "place": 0.033542,
+   "perCredit": 0.033542,
+   "held": []
+  },
+  {
+   "n": 90,
+   "key": "A6.82",
+   "how": "line",
+   "moment": "A6.m06",
+   "ids": [
+    "A6.82"
+   ],
+   "keep": [
+    "A6.82"
+   ],
+   "characters": 55,
+   "credits": 25,
+   "plays": 0.8133,
+   "mostPlayed": "A6.82",
+   "place": 0.032533,
+   "perCredit": 0.032533,
+   "held": []
+  },
+  {
+   "n": 91,
+   "key": "rest.A10.m03",
+   "how": "scene",
+   "moment": "A10.m03",
+   "ids": [
+    "A10.22",
+    "A10.22a"
+   ],
+   "keep": [
+    "A10.22",
+    "A10.22a"
+   ],
+   "characters": 95,
+   "credits": 42,
+   "plays": 1.8667,
+   "mostPlayed": "A10.22",
+   "place": 0.032184,
+   "perCredit": 0.044444,
+   "held": []
+  },
+  {
+   "n": 92,
+   "key": "rest.A13.m03",
+   "how": "scene",
+   "moment": "A13.m03",
+   "ids": [
+    "A13.08a",
+    "A13.08b"
+   ],
+   "keep": [
+    "A13.08a",
+    "A13.08b"
+   ],
+   "characters": 109,
+   "credits": 48,
+   "plays": 1.7233,
+   "mostPlayed": "A13.08a",
+   "place": 0.031914,
+   "perCredit": 0.035903,
+   "held": []
+  },
+  {
+   "n": 93,
+   "key": "B6.04",
+   "how": "line",
+   "moment": "B6.m02",
+   "ids": [
+    "B6.04"
+   ],
+   "keep": [
+    "B6.04"
+   ],
+   "characters": 40,
+   "credits": 18,
+   "plays": 0.5708,
+   "mostPlayed": "B6.04",
+   "place": 0.031713,
+   "perCredit": 0.031713,
+   "held": []
+  },
+  {
+   "n": 94,
+   "key": "A7.13",
+   "how": "line",
+   "moment": "A7.m05",
+   "ids": [
+    "A7.13"
+   ],
+   "keep": [
+    "A7.13"
+   ],
+   "characters": 51,
+   "credits": 23,
+   "plays": 0.7233,
+   "mostPlayed": "A7.13",
+   "place": 0.031449,
+   "perCredit": 0.031449,
+   "held": []
+  },
+  {
+   "n": 95,
+   "key": "A12.04",
+   "how": "line",
+   "moment": "A12.m01",
+   "ids": [
+    "A12.04"
+   ],
+   "keep": [
+    "A12.04"
+   ],
+   "characters": 30,
+   "credits": 14,
+   "plays": 0.4333,
+   "mostPlayed": "A12.04",
+   "place": 0.030952,
+   "perCredit": 0.030952,
+   "held": []
+  },
+  {
+   "n": 96,
+   "key": "A11.11",
+   "how": "line",
+   "moment": "A11.m03",
+   "ids": [
+    "A11.11"
+   ],
+   "keep": [
+    "A11.11"
+   ],
+   "characters": 45,
+   "credits": 20,
+   "plays": 0.6183,
+   "mostPlayed": "A11.11",
+   "place": 0.030917,
+   "perCredit": 0.030917,
+   "held": []
+  },
+  {
+   "n": 97,
+   "key": "A1.06",
+   "how": "line",
+   "moment": "A1.m01",
+   "ids": [
+    "A1.06"
+   ],
+   "keep": [
+    "A1.06"
+   ],
+   "characters": 74,
+   "credits": 33,
+   "plays": 0.9967,
+   "mostPlayed": "A1.06",
+   "place": 0.030202,
+   "perCredit": 0.030202,
+   "held": []
+  },
+  {
+   "n": 98,
+   "key": "rest.E4.m01",
+   "how": "scene",
+   "moment": "E4.m01",
+   "ids": [
+    "E4.04",
+    "E4.05",
+    "E4.06"
+   ],
+   "keep": [
+    "E4.04",
+    "E4.05",
+    "E4.06"
+   ],
+   "characters": 146,
+   "credits": 65,
+   "plays": 2.7058,
+   "mostPlayed": "E4.04",
+   "place": 0.029839,
+   "perCredit": 0.041628,
+   "held": []
+  },
+  {
+   "n": 99,
+   "key": "B1.06",
+   "how": "line",
+   "moment": "B1.m02",
+   "ids": [
+    "B1.06"
+   ],
+   "keep": [
+    "B1.06"
+   ],
+   "characters": 67,
+   "credits": 30,
+   "plays": 0.89,
+   "mostPlayed": "B1.06",
+   "place": 0.029667,
+   "perCredit": 0.029667,
+   "held": []
+  },
+  {
+   "n": 100,
+   "key": "A6.60",
+   "how": "line",
+   "moment": "A6.m05",
+   "ids": [
+    "A6.60"
+   ],
+   "keep": [
+    "A6.60"
+   ],
+   "characters": 31,
+   "credits": 14,
+   "plays": 0.415,
+   "mostPlayed": "A6.60",
+   "place": 0.029643,
+   "perCredit": 0.029643,
+   "held": []
+  },
+  {
+   "n": 101,
+   "key": "A6.33",
+   "how": "line",
+   "moment": "A6.m03",
+   "ids": [
+    "A6.33"
+   ],
+   "keep": [
+    "A6.33"
+   ],
+   "characters": 77,
+   "credits": 34,
+   "plays": 0.9975,
+   "mostPlayed": "A6.33",
+   "place": 0.029338,
+   "perCredit": 0.029338,
+   "held": []
+  },
+  {
+   "n": 102,
+   "key": "A6.53",
+   "how": "line",
+   "moment": "A6.m04",
+   "ids": [
+    "A6.53"
+   ],
+   "keep": [
+    "A6.53"
+   ],
+   "characters": 36,
+   "credits": 16,
+   "plays": 0.4692,
+   "mostPlayed": "A6.53",
+   "place": 0.029323,
+   "perCredit": 0.029323,
+   "held": []
+  },
+  {
+   "n": 103,
+   "key": "B1.15",
+   "how": "line",
+   "moment": "B1.m05",
+   "ids": [
+    "B1.15"
+   ],
+   "keep": [
+    "B1.15"
+   ],
+   "characters": 73,
+   "credits": 33,
+   "plays": 0.95,
+   "mostPlayed": "B1.15",
+   "place": 0.028788,
+   "perCredit": 0.028788,
+   "held": []
+  },
+  {
+   "n": 104,
+   "key": "rest.D3.m06",
+   "how": "scene",
+   "moment": "D3.m06",
+   "ids": [
+    "D3.27",
+    "D3.30"
+   ],
+   "keep": [
+    "D3.27",
+    "D3.30"
+   ],
+   "characters": 126,
+   "credits": 56,
+   "plays": 0.8008,
+   "mostPlayed": "D3.27",
+   "place": 0.027803,
+   "perCredit": 0.014301,
+   "held": []
+  },
+  {
+   "n": 105,
+   "key": "rest.D2.m05",
+   "how": "scene",
+   "moment": "D2.m05",
+   "ids": [
+    "D2.97",
+    "D2.98",
+    "D2.99",
+    "D2.100",
+    "D2.101",
+    "D2.102",
+    "D2.103",
+    "D2.104",
+    "D2.105",
+    "D2.106",
+    "D2.107",
+    "D2.108"
+   ],
+   "keep": [
+    "D2.97",
+    "D2.98",
+    "D2.99",
+    "D2.100",
+    "D2.101",
+    "D2.102",
+    "D2.103",
+    "D2.104",
+    "D2.105",
+    "D2.106",
+    "D2.107",
+    "D2.108"
+   ],
+   "characters": 489,
+   "credits": 216,
+   "plays": 5.8033,
+   "mostPlayed": "D2.97",
+   "place": 0.02713,
+   "perCredit": 0.026867,
+   "held": []
+  },
+  {
+   "n": 106,
+   "key": "rest.B3.m02",
+   "how": "scene",
+   "moment": "B3.m02",
+   "ids": [
+    "B3.05",
+    "B3.07"
+   ],
+   "keep": [
+    "B3.05",
+    "B3.07"
+   ],
+   "characters": 123,
+   "credits": 55,
+   "plays": 2,
+   "mostPlayed": "B3.05",
+   "place": 0.027027,
+   "perCredit": 0.036364,
+   "held": []
+  },
+  {
+   "n": 107,
+   "key": "A5.32",
+   "how": "line",
+   "moment": "A5.m06",
+   "ids": [
+    "A5.32"
+   ],
+   "keep": [
+    "A5.32"
+   ],
+   "characters": 62,
+   "credits": 28,
+   "plays": 0.7425,
+   "mostPlayed": "A5.32",
+   "place": 0.026518,
+   "perCredit": 0.026518,
+   "held": []
+  },
+  {
+   "n": 108,
+   "key": "rest.D1.m12",
+   "how": "scene",
+   "moment": "D1.m12",
+   "ids": [
+    "D1.124",
+    "D1.125",
+    "D1.126",
+    "D1.127"
+   ],
+   "keep": [
+    "D1.124",
+    "D1.125",
+    "D1.126",
+    "D1.127"
+   ],
+   "characters": 156,
+   "credits": 69,
+   "plays": 1.915,
+   "mostPlayed": "D1.124",
+   "place": 0.026467,
+   "perCredit": 0.027754,
+   "held": []
+  },
+  {
+   "n": 109,
+   "key": "rest.D1.m13",
+   "how": "scene",
+   "moment": "D1.m13",
+   "ids": [
+    "D1.149",
+    "D1.150"
+   ],
+   "keep": [
+    "D1.149",
+    "D1.150"
+   ],
+   "characters": 81,
+   "credits": 36,
+   "plays": 1.1167,
+   "mostPlayed": "D1.149",
+   "place": 0.0261,
+   "perCredit": 0.031019,
+   "held": []
+  },
+  {
+   "n": 110,
+   "key": "A9.29",
+   "how": "line",
+   "moment": "A9.m06",
+   "ids": [
+    "A9.29"
+   ],
+   "keep": [
+    "A9.29"
+   ],
+   "characters": 29,
+   "credits": 13,
+   "plays": 0.3375,
+   "mostPlayed": "A9.29",
+   "place": 0.025962,
+   "perCredit": 0.025962,
+   "held": []
+  },
+  {
+   "n": 111,
+   "key": "C11.06",
+   "how": "line",
+   "moment": "C11.m02",
+   "ids": [
+    "C11.06"
+   ],
+   "keep": [
+    "C11.06"
+   ],
+   "characters": 28,
+   "credits": 13,
+   "plays": 0.3308,
+   "mostPlayed": "C11.06",
+   "place": 0.025449,
+   "perCredit": 0.025449,
+   "held": []
+  },
+  {
+   "n": 112,
+   "key": "C2.10",
+   "how": "line",
+   "moment": "C2.m04",
+   "ids": [
+    "C2.10"
+   ],
+   "keep": [
+    "C2.10"
+   ],
+   "characters": 26,
+   "credits": 12,
+   "plays": 0.3033,
+   "mostPlayed": "C2.10",
+   "place": 0.025278,
+   "perCredit": 0.025278,
+   "held": []
+  },
+  {
+   "n": 113,
+   "key": "A11.07",
+   "how": "line",
+   "moment": "A11.m03",
+   "ids": [
+    "A11.07"
+   ],
+   "keep": [
+    "A11.07"
+   ],
+   "characters": 46,
+   "credits": 21,
+   "plays": 0.5292,
+   "mostPlayed": "A11.07",
+   "place": 0.025198,
+   "perCredit": 0.025198,
+   "held": []
+  },
+  {
+   "n": 114,
+   "key": "B7.01",
+   "how": "line",
+   "moment": "B7.m01",
+   "ids": [
+    "B7.01"
+   ],
+   "keep": [
+    "B7.01"
+   ],
+   "characters": 40,
+   "credits": 18,
+   "plays": 0.4475,
+   "mostPlayed": "B7.01",
+   "place": 0.024861,
+   "perCredit": 0.024861,
+   "held": []
+  },
+  {
+   "n": 115,
+   "key": "A10.13",
+   "how": "line",
+   "moment": "A10.m02",
+   "ids": [
+    "A10.13"
+   ],
+   "keep": [
+    "A10.13"
+   ],
+   "characters": 73,
+   "credits": 33,
+   "plays": 0.8108,
+   "mostPlayed": "A10.13",
+   "place": 0.024571,
+   "perCredit": 0.024571,
+   "held": []
+  },
+  {
+   "n": 116,
+   "key": "A9.30",
+   "how": "line",
+   "moment": "A9.m06",
+   "ids": [
+    "A9.30"
+   ],
+   "keep": [
+    "A9.30"
+   ],
+   "characters": 39,
+   "credits": 18,
+   "plays": 0.4367,
+   "mostPlayed": "A9.30",
+   "place": 0.024259,
+   "perCredit": 0.024259,
+   "held": []
+  },
+  {
+   "n": 117,
+   "key": "A9.01",
+   "how": "line",
+   "moment": "A9.m01",
+   "ids": [
+    "A9.01"
+   ],
+   "keep": [
+    "A9.01"
+   ],
+   "characters": 60,
+   "credits": 27,
+   "plays": 0.6525,
+   "mostPlayed": "A9.01",
+   "place": 0.024167,
+   "perCredit": 0.024167,
+   "held": []
+  },
+  {
+   "n": 118,
+   "key": "A9.32",
+   "how": "line",
+   "moment": "A9.m07",
+   "ids": [
+    "A9.32"
+   ],
+   "keep": [
+    "A9.32"
+   ],
+   "characters": 36,
+   "credits": 16,
+   "plays": 0.385,
+   "mostPlayed": "A9.32",
+   "place": 0.024062,
+   "perCredit": 0.024062,
+   "held": []
+  },
+  {
+   "n": 119,
+   "key": "A9.05",
+   "how": "line",
+   "moment": "A9.m01",
+   "ids": [
+    "A9.05"
+   ],
+   "keep": [
+    "A9.05"
+   ],
+   "characters": 64,
+   "credits": 29,
+   "plays": 0.6975,
+   "mostPlayed": "A9.05",
+   "place": 0.024052,
+   "perCredit": 0.024052,
+   "held": []
+  },
+  {
+   "n": 120,
+   "key": "B6.06",
+   "how": "line",
+   "moment": "B6.m02",
+   "ids": [
+    "B6.06"
+   ],
+   "keep": [
+    "B6.06"
+   ],
+   "characters": 54,
+   "credits": 24,
+   "plays": 0.5725,
+   "mostPlayed": "B6.06",
+   "place": 0.023854,
+   "perCredit": 0.023854,
+   "held": []
+  },
+  {
+   "n": 121,
+   "key": "C11.01",
+   "how": "line",
+   "moment": "C11.m01",
+   "ids": [
+    "C11.01"
+   ],
+   "keep": [
+    "C11.01"
+   ],
+   "characters": 30,
+   "credits": 14,
+   "plays": 0.3333,
+   "mostPlayed": "C11.01",
+   "place": 0.02381,
+   "perCredit": 0.02381,
+   "held": []
+  },
+  {
+   "n": 122,
+   "key": "rest.D1.m11",
+   "how": "scene",
+   "moment": "D1.m11",
+   "ids": [
+    "D1.105",
+    "D1.106",
+    "D1.107"
+   ],
+   "keep": [
+    "D1.105",
+    "D1.106",
+    "D1.107"
+   ],
+   "characters": 127,
+   "credits": 56,
+   "plays": 1.2425,
+   "mostPlayed": "D1.105",
+   "place": 0.023561,
+   "perCredit": 0.022188,
+   "held": []
+  },
+  {
+   "n": 123,
+   "key": "A10.27",
+   "how": "line",
+   "moment": "A10.m04",
+   "ids": [
+    "A10.27"
+   ],
+   "keep": [
+    "A10.27"
+   ],
+   "characters": 19,
+   "credits": 9,
+   "plays": 0.2117,
+   "mostPlayed": "A10.27",
+   "place": 0.023519,
+   "perCredit": 0.023519,
+   "held": []
+  },
+  {
+   "n": 124,
+   "key": "C11.08",
+   "how": "line",
+   "moment": "C11.m02",
+   "ids": [
+    "C11.08"
+   ],
+   "keep": [
+    "C11.08"
+   ],
+   "characters": 31,
+   "credits": 14,
+   "plays": 0.32,
+   "mostPlayed": "C11.08",
+   "place": 0.022857,
+   "perCredit": 0.022857,
+   "held": []
+  },
+  {
+   "n": 125,
+   "key": "rest.D3.m02",
+   "how": "scene",
+   "moment": "D3.m02",
+   "ids": [
+    "D3.08",
+    "D3.09"
+   ],
+   "keep": [
+    "D3.08",
+    "D3.09"
+   ],
+   "characters": 50,
+   "credits": 22,
+   "plays": 0.5917,
+   "mostPlayed": "D3.08",
+   "place": 0.022756,
+   "perCredit": 0.026894,
+   "held": []
+  },
+  {
+   "n": 126,
+   "key": "rest.B12.m01",
+   "how": "scene",
+   "moment": "B12.m01",
+   "ids": [
+    "B12.04",
+    "B12.05",
+    "B12.06",
+    "B12.07",
+    "B12.08"
+   ],
+   "keep": [
+    "B12.04",
+    "B12.05",
+    "B12.06",
+    "B12.07",
+    "B12.08"
+   ],
+   "characters": 298,
+   "credits": 132,
+   "plays": 2.8292,
+   "mostPlayed": "B12.04",
+   "place": 0.022633,
+   "perCredit": 0.021433,
+   "held": []
+  },
+  {
+   "n": 127,
+   "key": "B3.01",
+   "how": "line",
+   "moment": "B3.m01",
+   "ids": [
+    "B3.01"
+   ],
+   "keep": [
+    "B3.01"
+   ],
+   "characters": 38,
+   "credits": 17,
+   "plays": 0.3667,
+   "mostPlayed": "B3.01",
+   "place": 0.021569,
+   "perCredit": 0.021569,
+   "held": []
+  },
+  {
+   "n": 128,
+   "key": "rest.B2.m03",
+   "how": "scene",
+   "moment": "B2.m03",
+   "ids": [
+    "B2.12",
+    "B2.13",
+    "B2.14",
+    "B2.r01"
+   ],
+   "keep": [
+    "B2.12",
+    "B2.13",
+    "B2.14",
+    "B2.r01"
+   ],
+   "characters": 215,
+   "credits": 95,
+   "plays": 3.1633,
+   "mostPlayed": "B2.12",
+   "place": 0.021374,
+   "perCredit": 0.033298,
+   "held": []
+  },
+  {
+   "n": 129,
+   "key": "D3.10",
+   "how": "line",
+   "moment": "D3.m03",
+   "ids": [
+    "D3.10"
+   ],
+   "keep": [
+    "D3.10"
+   ],
+   "characters": 55,
+   "credits": 25,
+   "plays": 0.5325,
+   "mostPlayed": "D3.10",
+   "place": 0.0213,
+   "perCredit": 0.0213,
+   "held": []
+  },
+  {
+   "n": 130,
+   "key": "rest.D1.m08",
+   "how": "scene",
+   "moment": "D1.m08",
+   "ids": [
+    "D1.56",
+    "D1.57",
+    "D1.58",
+    "D1.59",
+    "D1.60"
+   ],
+   "keep": [
+    "D1.56",
+    "D1.57",
+    "D1.58",
+    "D1.59",
+    "D1.60"
+   ],
+   "characters": 280,
+   "credits": 124,
+   "plays": 2.2208,
+   "mostPlayed": "D1.56",
+   "place": 0.021129,
+   "perCredit": 0.01791,
+   "held": []
+  },
+  {
+   "n": 131,
+   "key": "E4.07",
+   "how": "line",
+   "moment": "E4.m02",
+   "ids": [
+    "E4.07"
+   ],
+   "keep": [
+    "E4.07"
+   ],
+   "characters": 77,
+   "credits": 34,
+   "plays": 0.715,
+   "mostPlayed": "E4.07",
+   "place": 0.021029,
+   "perCredit": 0.021029,
+   "held": []
+  },
+  {
+   "n": 132,
+   "key": "B5.07",
+   "how": "line",
+   "moment": "B5.m03",
+   "ids": [
+    "B5.07"
+   ],
+   "keep": [
+    "B5.07"
+   ],
+   "characters": 72,
+   "credits": 32,
+   "plays": 0.6708,
+   "mostPlayed": "B5.07",
+   "place": 0.020964,
+   "perCredit": 0.020964,
+   "held": []
+  },
+  {
+   "n": 133,
+   "key": "A10.34",
+   "how": "line",
+   "moment": "A10.m05",
+   "ids": [
+    "A10.34"
+   ],
+   "keep": [
+    "A10.34"
+   ],
+   "characters": 24,
+   "credits": 11,
+   "plays": 0.23,
+   "mostPlayed": "A10.34",
+   "place": 0.020909,
+   "perCredit": 0.020909,
+   "held": []
+  },
+  {
+   "n": 134,
+   "key": "A9.26",
+   "how": "line",
+   "moment": "A9.m05",
+   "ids": [
+    "A9.26"
+   ],
+   "keep": [
+    "A9.26"
+   ],
+   "characters": 32,
+   "credits": 15,
+   "plays": 0.3092,
+   "mostPlayed": "A9.26",
+   "place": 0.020611,
+   "perCredit": 0.020611,
+   "held": []
+  },
+  {
+   "n": 135,
+   "key": "A6.63",
+   "how": "line",
+   "moment": "A6.m05",
+   "ids": [
+    "A6.63"
+   ],
+   "keep": [
+    "A6.63"
+   ],
+   "characters": 80,
+   "credits": 36,
+   "plays": 0.7158,
+   "mostPlayed": "A6.63",
+   "place": 0.019884,
+   "perCredit": 0.019884,
+   "held": []
+  },
+  {
+   "n": 136,
+   "key": "E9.01",
+   "how": "line",
+   "moment": "E9.m01",
+   "ids": [
+    "E9.01"
+   ],
+   "keep": [
+    "E9.01"
+   ],
+   "characters": 38,
+   "credits": 17,
+   "plays": 0.3183,
+   "mostPlayed": "E9.01",
+   "place": 0.018725,
+   "perCredit": 0.018725,
+   "held": []
+  },
+  {
+   "n": 137,
+   "key": "rest.D2.m06",
+   "how": "scene",
+   "moment": "D2.m06",
+   "ids": [
+    "D2.109",
+    "D2.110",
+    "D2.111",
+    "D2.112",
+    "D2.113",
+    "D2.114"
+   ],
+   "keep": [
+    "D2.109",
+    "D2.110",
+    "D2.111",
+    "D2.112",
+    "D2.113",
+    "D2.114"
+   ],
+   "characters": 330,
+   "credits": 146,
+   "plays": 2.9058,
+   "mostPlayed": "D2.109",
+   "place": 0.018686,
+   "perCredit": 0.019903,
+   "held": []
+  },
+  {
+   "n": 138,
+   "key": "A10.06",
+   "how": "line",
+   "moment": "A10.m01",
+   "ids": [
+    "A10.06"
+   ],
+   "keep": [
+    "A10.06"
+   ],
+   "characters": 33,
+   "credits": 15,
+   "plays": 0.275,
+   "mostPlayed": "A10.06",
+   "place": 0.018333,
+   "perCredit": 0.018333,
+   "held": []
+  },
+  {
+   "n": 139,
+   "key": "C7.02",
+   "how": "line",
+   "moment": "C7.m01",
+   "ids": [
+    "C7.02"
+   ],
+   "keep": [
+    "C7.02"
+   ],
+   "characters": 34,
+   "credits": 15,
+   "plays": 0.2683,
+   "mostPlayed": "C7.02",
+   "place": 0.017889,
+   "perCredit": 0.017889,
+   "held": []
+  },
+  {
+   "n": 140,
+   "key": "B2.04",
+   "how": "line",
+   "moment": "B2.m02",
+   "ids": [
+    "B2.04"
+   ],
+   "keep": [
+    "B2.04"
+   ],
+   "characters": 31,
+   "credits": 14,
+   "plays": 0.2483,
+   "mostPlayed": "B2.04",
+   "place": 0.017738,
+   "perCredit": 0.017738,
+   "held": []
+  },
+  {
+   "n": 141,
+   "key": "C12.01",
+   "how": "line",
+   "moment": "C12.m01",
+   "ids": [
+    "C12.01"
+   ],
+   "keep": [
+    "C12.01"
+   ],
+   "characters": 32,
+   "credits": 15,
+   "plays": 0.265,
+   "mostPlayed": "C12.01",
+   "place": 0.017667,
+   "perCredit": 0.017667,
+   "held": []
+  },
+  {
+   "n": 142,
+   "key": "E2.01",
+   "how": "line",
+   "moment": "E2.m01",
+   "ids": [
+    "E2.01"
+   ],
+   "keep": [
+    "E2.01"
+   ],
+   "characters": 88,
+   "credits": 39,
+   "plays": 0.6667,
+   "mostPlayed": "E2.01",
+   "place": 0.017094,
+   "perCredit": 0.017094,
+   "held": []
+  },
+  {
+   "n": 143,
+   "key": "D5.01",
+   "how": "line",
+   "moment": "D5.m01",
+   "ids": [
+    "D5.01"
+   ],
+   "keep": [
+    "D5.01"
+   ],
+   "characters": 55,
+   "credits": 25,
+   "plays": 0.425,
+   "mostPlayed": "D5.01",
+   "place": 0.017,
+   "perCredit": 0.017,
+   "held": []
+  },
+  {
+   "n": 144,
+   "key": "C11.15",
+   "how": "line",
+   "moment": "C11.m04",
+   "ids": [
+    "C11.15"
+   ],
+   "keep": [
+    "C11.15"
+   ],
+   "characters": 37,
+   "credits": 17,
+   "plays": 0.2883,
+   "mostPlayed": "C11.15",
+   "place": 0.016961,
+   "perCredit": 0.016961,
+   "held": []
+  },
+  {
+   "n": 145,
+   "key": "rest.B12.m02",
+   "how": "scene",
+   "moment": "B12.m02",
+   "ids": [
+    "B12.09",
+    "B12.10"
+   ],
+   "keep": [
+    "B12.09",
+    "B12.10"
+   ],
+   "characters": 98,
+   "credits": 44,
+   "plays": 0.745,
+   "mostPlayed": "B12.09",
+   "place": 0.016932,
+   "perCredit": 0.016932,
+   "held": []
+  },
+  {
+   "n": 146,
+   "key": "D5.08",
+   "how": "line",
+   "moment": "D5.m01",
+   "ids": [
+    "D5.08"
+   ],
+   "keep": [
+    "D5.08"
+   ],
+   "characters": 59,
+   "credits": 26,
+   "plays": 0.4392,
+   "mostPlayed": "D5.08",
+   "place": 0.016891,
+   "perCredit": 0.016891,
+   "held": []
+  },
+  {
+   "n": 147,
+   "key": "E2.02",
+   "how": "line",
+   "moment": "E2.m02",
+   "ids": [
+    "E2.02"
+   ],
+   "keep": [
+    "E2.02"
+   ],
+   "characters": 87,
+   "credits": 39,
+   "plays": 0.6558,
+   "mostPlayed": "E2.02",
+   "place": 0.016816,
+   "perCredit": 0.016816,
+   "held": []
+  },
+  {
+   "n": 148,
+   "key": "rest.C3.m02",
+   "how": "scene",
+   "moment": "C3.m02",
+   "ids": [
+    "C3.07",
+    "C3.08",
+    "C3.09"
+   ],
+   "keep": [
+    "C3.07",
+    "C3.08",
+    "C3.09"
+   ],
+   "characters": 88,
+   "credits": 39,
+   "plays": 0.595,
+   "mostPlayed": "C3.07",
+   "place": 0.016528,
+   "perCredit": 0.015256,
+   "held": []
+  },
+  {
+   "n": 149,
+   "key": "rest.E1.m01",
+   "how": "scene",
+   "moment": "E1.m01",
+   "ids": [
+    "E1.01",
+    "E1.02",
+    "E1.03",
+    "E1.04",
+    "E1.05",
+    "E1.06",
+    "E1.07",
+    "E1.08",
+    "E1.09",
+    "E1.10",
+    "E1.11",
+    "E1.12",
+    "E1.13"
+   ],
+   "keep": [
+    "E1.01",
+    "E1.02",
+    "E1.03",
+    "E1.04",
+    "E1.05",
+    "E1.06",
+    "E1.07",
+    "E1.08",
+    "E1.09",
+    "E1.10",
+    "E1.11",
+    "E1.12",
+    "E1.13"
+   ],
+   "characters": 659,
+   "credits": 290,
+   "plays": 8.6667,
+   "mostPlayed": "E1.01",
+   "place": 0.01626,
+   "perCredit": 0.029885,
+   "held": []
+  },
+  {
+   "n": 150,
+   "key": "B8.01",
+   "how": "line",
+   "moment": "B8.m01",
+   "ids": [
+    "B8.01"
+   ],
+   "keep": [
+    "B8.01"
+   ],
+   "characters": 24,
+   "credits": 11,
+   "plays": 0.1783,
+   "mostPlayed": "B8.01",
+   "place": 0.016212,
+   "perCredit": 0.016212,
+   "held": []
+  },
+  {
+   "n": 151,
+   "key": "E4.09",
+   "how": "line",
+   "moment": "E4.m02",
+   "ids": [
+    "E4.09"
+   ],
+   "keep": [
+    "E4.09"
+   ],
+   "characters": 99,
+   "credits": 44,
+   "plays": 0.7108,
+   "mostPlayed": "E4.09",
+   "place": 0.016155,
+   "perCredit": 0.016155,
+   "held": []
+  },
+  {
+   "n": 152,
+   "key": "rest.C10.m04",
+   "how": "scene",
+   "moment": "C10.m04",
+   "ids": [
+    "C10.10",
+    "C10.11",
+    "C10.12",
+    "C10.13",
+    "C10.r01"
+   ],
+   "keep": [
+    "C10.10",
+    "C10.11",
+    "C10.12",
+    "C10.13",
+    "C10.r01"
+   ],
+   "characters": 184,
+   "credits": 81,
+   "plays": 1.4042,
+   "mostPlayed": "C10.10",
+   "place": 0.015602,
+   "perCredit": 0.017335,
+   "held": []
+  },
+  {
+   "n": 153,
+   "key": "rest.D3.m04",
+   "how": "scene",
+   "moment": "D3.m04",
+   "ids": [
+    "D3.14",
+    "D3.14a"
+   ],
+   "keep": [
+    "D3.14",
+    "D3.14a"
+   ],
+   "characters": 103,
+   "credits": 46,
+   "plays": 0.785,
+   "mostPlayed": "D3.14",
+   "place": 0.015565,
+   "perCredit": 0.017065,
+   "held": []
+  },
+  {
+   "n": 154,
+   "key": "E2.05",
+   "how": "line",
+   "moment": "E2.m05",
+   "ids": [
+    "E2.05"
+   ],
+   "keep": [
+    "E2.05"
+   ],
+   "characters": 97,
+   "credits": 43,
+   "plays": 0.6667,
+   "mostPlayed": "E2.05",
+   "place": 0.015504,
+   "perCredit": 0.015504,
+   "held": []
+  },
+  {
+   "n": 155,
+   "key": "E8.02",
+   "how": "line",
+   "moment": "E8.m02",
+   "ids": [
+    "E8.02"
+   ],
+   "keep": [
+    "E8.02"
+   ],
+   "characters": 76,
+   "credits": 34,
+   "plays": 0.5208,
+   "mostPlayed": "E8.02",
+   "place": 0.015319,
+   "perCredit": 0.015319,
+   "held": []
+  },
+  {
+   "n": 156,
+   "key": "A9.28",
+   "how": "line",
+   "moment": "A9.m06",
+   "ids": [
+    "A9.28"
+   ],
+   "keep": [
+    "A9.28"
+   ],
+   "characters": 46,
+   "credits": 21,
+   "plays": 0.3217,
+   "mostPlayed": "A9.28",
+   "place": 0.015317,
+   "perCredit": 0.015317,
+   "held": []
+  },
+  {
+   "n": 157,
+   "key": "A9.35",
+   "how": "line",
+   "moment": "A9.m08",
+   "ids": [
+    "A9.35"
+   ],
+   "keep": [
+    "A9.35"
+   ],
+   "characters": 44,
+   "credits": 20,
+   "plays": 0.2992,
+   "mostPlayed": "A9.35",
+   "place": 0.014958,
+   "perCredit": 0.014958,
+   "held": []
+  },
+  {
+   "n": 158,
+   "key": "C11.05",
+   "how": "line",
+   "moment": "C11.m01",
+   "ids": [
+    "C11.05"
+   ],
+   "keep": [
+    "C11.05"
+   ],
+   "characters": 47,
+   "credits": 21,
+   "plays": 0.3133,
+   "mostPlayed": "C11.05",
+   "place": 0.014921,
+   "perCredit": 0.014921,
+   "held": []
+  },
+  {
+   "n": 159,
+   "key": "rest.A12.m02",
+   "how": "scene",
+   "moment": "A12.m02",
+   "ids": [
+    "A12.09",
+    "A12.10"
+   ],
+   "keep": [
+    "A12.09",
+    "A12.10"
+   ],
+   "characters": 132,
+   "credits": 59,
+   "plays": 0.82,
+   "mostPlayed": "A12.09",
+   "place": 0.014561,
+   "perCredit": 0.013898,
+   "held": []
+  },
+  {
+   "n": 160,
+   "key": "rest.B13.m02",
+   "how": "scene",
+   "moment": "B13.m02",
+   "ids": [
+    "B13.05",
+    "B13.06"
+   ],
+   "keep": [
+    "B13.05",
+    "B13.06"
+   ],
+   "characters": 115,
+   "credits": 51,
+   "plays": 0.5117,
+   "mostPlayed": "B13.06",
+   "place": 0.014524,
+   "perCredit": 0.010033,
+   "held": []
+  },
+  {
+   "n": 161,
+   "key": "rest.B6.m03",
+   "how": "scene",
+   "moment": "B6.m03",
+   "ids": [
+    "B6.08",
+    "B6.r01"
+   ],
+   "keep": [
+    "B6.08",
+    "B6.r01"
+   ],
+   "characters": 71,
+   "credits": 32,
+   "plays": 0.6667,
+   "mostPlayed": "B6.08",
+   "place": 0.014493,
+   "perCredit": 0.020833,
+   "held": []
+  },
+  {
+   "n": 162,
+   "key": "A11.05",
+   "how": "line",
+   "moment": "A11.m02",
+   "ids": [
+    "A11.05"
+   ],
+   "keep": [
+    "A11.05"
+   ],
+   "characters": 32,
+   "credits": 15,
+   "plays": 0.2167,
+   "mostPlayed": "A11.05",
+   "place": 0.014444,
+   "perCredit": 0.014444,
+   "held": []
+  },
+  {
+   "n": 163,
+   "key": "D4.05",
+   "how": "line",
+   "moment": "D4.m01",
+   "ids": [
+    "D4.05"
+   ],
+   "keep": [
+    "D4.05"
+   ],
+   "characters": 57,
+   "credits": 26,
+   "plays": 0.375,
+   "mostPlayed": "D4.05",
+   "place": 0.014423,
+   "perCredit": 0.014423,
+   "held": []
+  },
+  {
+   "n": 164,
+   "key": "rest.E1.m02",
+   "how": "scene",
+   "moment": "E1.m02",
+   "ids": [
+    "E1.14",
+    "E1.19",
+    "E1.20",
+    "E1.21",
+    "E1.22",
+    "E1.23"
+   ],
+   "keep": [
+    "E1.14",
+    "E1.19",
+    "E1.20",
+    "E1.21",
+    "E1.22",
+    "E1.23"
+   ],
+   "characters": 412,
+   "credits": 182,
+   "plays": 4,
+   "mostPlayed": "E1.14",
+   "place": 0.014184,
+   "perCredit": 0.021978,
+   "held": []
+  },
+  {
+   "n": 165,
+   "key": "rest.E9.m02",
+   "how": "scene",
+   "moment": "E9.m02",
+   "ids": [
+    "E9.03",
+    "E9.04",
+    "E9.05"
+   ],
+   "keep": [
+    "E9.03",
+    "E9.04",
+    "E9.05"
+   ],
+   "characters": 215,
+   "credits": 95,
+   "plays": 1.425,
+   "mostPlayed": "E9.03",
+   "place": 0.013971,
+   "perCredit": 0.015,
+   "held": []
+  },
+  {
+   "n": 166,
+   "key": "D5.08a",
+   "how": "line",
+   "moment": "D5.m01",
+   "ids": [
+    "D5.08a"
+   ],
+   "keep": [
+    "D5.08a"
+   ],
+   "characters": 22,
+   "credits": 10,
+   "plays": 0.1392,
+   "mostPlayed": "D5.08a",
+   "place": 0.013917,
+   "perCredit": 0.013917,
+   "held": []
+  },
+  {
+   "n": 167,
+   "key": "A8.11",
+   "how": "line",
+   "moment": "A8.m07",
+   "ids": [
+    "A8.11"
+   ],
+   "keep": [
+    "A8.11"
+   ],
+   "characters": 64,
+   "credits": 29,
+   "plays": 0.4,
+   "mostPlayed": "A8.11",
+   "place": 0.013793,
+   "perCredit": 0.013793,
+   "held": []
+  },
+  {
+   "n": 168,
+   "key": "E2.03",
+   "how": "line",
+   "moment": "E2.m03",
+   "ids": [
+    "E2.03"
+   ],
+   "keep": [
+    "E2.03"
+   ],
+   "characters": 110,
+   "credits": 49,
+   "plays": 0.6667,
+   "mostPlayed": "E2.03",
+   "place": 0.013605,
+   "perCredit": 0.013605,
+   "held": []
+  },
+  {
+   "n": 169,
+   "key": "D4.03",
+   "how": "line",
+   "moment": "D4.m01",
+   "ids": [
+    "D4.03"
+   ],
+   "keep": [
+    "D4.03"
+   ],
+   "characters": 35,
+   "credits": 16,
+   "plays": 0.2158,
+   "mostPlayed": "D4.03",
+   "place": 0.01349,
+   "perCredit": 0.01349,
+   "held": []
+  },
+  {
+   "n": 170,
+   "key": "E2.04",
+   "how": "line",
+   "moment": "E2.m04",
+   "ids": [
+    "E2.04"
+   ],
+   "keep": [
+    "E2.04"
+   ],
+   "characters": 113,
+   "credits": 50,
+   "plays": 0.6667,
+   "mostPlayed": "E2.04",
+   "place": 0.013333,
+   "perCredit": 0.013333,
+   "held": []
+  },
+  {
+   "n": 171,
+   "key": "D4.02",
+   "how": "line",
+   "moment": "D4.m01",
+   "ids": [
+    "D4.02"
+   ],
+   "keep": [
+    "D4.02"
+   ],
+   "characters": 65,
+   "credits": 29,
+   "plays": 0.375,
+   "mostPlayed": "D4.02",
+   "place": 0.012931,
+   "perCredit": 0.012931,
+   "held": []
+  },
+  {
+   "n": 172,
+   "key": "B8.06",
+   "how": "line",
+   "moment": "B8.m02",
+   "ids": [
+    "B8.06"
+   ],
+   "keep": [
+    "B8.06"
+   ],
+   "characters": 43,
+   "credits": 19,
+   "plays": 0.2433,
+   "mostPlayed": "B8.06",
+   "place": 0.012807,
+   "perCredit": 0.012807,
+   "held": []
+  },
+  {
+   "n": 173,
+   "key": "C4.04",
+   "how": "line",
+   "moment": "C4.m02",
+   "ids": [
+    "C4.04"
+   ],
+   "keep": [
+    "C4.04"
+   ],
+   "characters": 48,
+   "credits": 22,
+   "plays": 0.2767,
+   "mostPlayed": "C4.04",
+   "place": 0.012576,
+   "perCredit": 0.012576,
+   "held": []
+  },
+  {
+   "n": 174,
+   "key": "A6.15",
+   "how": "line",
+   "moment": "A6.m02",
+   "ids": [
+    "A6.15"
+   ],
+   "keep": [
+    "A6.15"
+   ],
+   "characters": 44,
+   "credits": 20,
+   "plays": 0.2492,
+   "mostPlayed": "A6.15",
+   "place": 0.012458,
+   "perCredit": 0.012458,
+   "held": []
+  },
+  {
+   "n": 175,
+   "key": "A8.09",
+   "how": "line",
+   "moment": "A8.m05",
+   "ids": [
+    "A8.09"
+   ],
+   "keep": [
+    "A8.09"
+   ],
+   "characters": 66,
+   "credits": 30,
+   "plays": 0.3608,
+   "mostPlayed": "A8.09",
+   "place": 0.012028,
+   "perCredit": 0.012028,
+   "held": []
+  },
+  {
+   "n": 176,
+   "key": "C4.05",
+   "how": "line",
+   "moment": "C4.m03",
+   "ids": [
+    "C4.05"
+   ],
+   "keep": [
+    "C4.05"
+   ],
+   "characters": 52,
+   "credits": 23,
+   "plays": 0.275,
+   "mostPlayed": "C4.05",
+   "place": 0.011957,
+   "perCredit": 0.011957,
+   "held": []
+  },
+  {
+   "n": 177,
+   "key": "B11.05",
+   "how": "line",
+   "moment": "B11.m02",
+   "ids": [
+    "B11.05"
+   ],
+   "keep": [
+    "B11.05"
+   ],
+   "characters": 54,
+   "credits": 24,
+   "plays": 0.2867,
+   "mostPlayed": "B11.05",
+   "place": 0.011944,
+   "perCredit": 0.011944,
+   "held": []
+  },
+  {
+   "n": 178,
+   "key": "A12.02",
+   "how": "line",
+   "moment": "A12.m01",
+   "ids": [
+    "A12.02"
+   ],
+   "keep": [
+    "A12.02"
+   ],
+   "characters": 97,
+   "credits": 43,
+   "plays": 0.5133,
+   "mostPlayed": "A12.02",
+   "place": 0.011938,
+   "perCredit": 0.011938,
+   "held": []
+  },
+  {
+   "n": 179,
+   "key": "A9.31",
+   "how": "line",
+   "moment": "A9.m07",
+   "ids": [
+    "A9.31"
+   ],
+   "keep": [
+    "A9.31"
+   ],
+   "characters": 61,
+   "credits": 27,
+   "plays": 0.3175,
+   "mostPlayed": "A9.31",
+   "place": 0.011759,
+   "perCredit": 0.011759,
+   "held": []
+  },
+  {
+   "n": 180,
+   "key": "C10.07",
+   "how": "line",
+   "moment": "C10.m03",
+   "ids": [
+    "C10.07"
+   ],
+   "keep": [
+    "C10.07"
+   ],
+   "characters": 42,
+   "credits": 19,
+   "plays": 0.2225,
+   "mostPlayed": "C10.07",
+   "place": 0.011711,
+   "perCredit": 0.011711,
+   "held": []
+  },
+  {
+   "n": 181,
+   "key": "A8.10",
+   "how": "line",
+   "moment": "A8.m06",
+   "ids": [
+    "A8.10"
+   ],
+   "keep": [
+    "A8.10"
+   ],
+   "characters": 63,
+   "credits": 28,
+   "plays": 0.3267,
+   "mostPlayed": "A8.10",
+   "place": 0.011667,
+   "perCredit": 0.011667,
+   "held": []
+  },
+  {
+   "n": 182,
+   "key": "A9.27",
+   "how": "line",
+   "moment": "A9.m05",
+   "ids": [
+    "A9.27"
+   ],
+   "keep": [
+    "A9.27"
+   ],
+   "characters": 70,
+   "credits": 31,
+   "plays": 0.3483,
+   "mostPlayed": "A9.27",
+   "place": 0.011237,
+   "perCredit": 0.011237,
+   "held": []
+  },
+  {
+   "n": 183,
+   "key": "A10.01",
+   "how": "line",
+   "moment": "A10.m01",
+   "ids": [
+    "A10.01"
+   ],
+   "keep": [
+    "A10.01"
+   ],
+   "characters": 37,
+   "credits": 17,
+   "plays": 0.19,
+   "mostPlayed": "A10.01",
+   "place": 0.011176,
+   "perCredit": 0.011176,
+   "held": []
+  },
+  {
+   "n": 184,
+   "key": "A7.14",
+   "how": "line",
+   "moment": "A7.m06",
+   "ids": [
+    "A7.14"
+   ],
+   "keep": [
+    "A7.14"
+   ],
+   "characters": 64,
+   "credits": 29,
+   "plays": 0.3233,
+   "mostPlayed": "A7.14",
+   "place": 0.011149,
+   "perCredit": 0.011149,
+   "held": []
+  },
+  {
+   "n": 185,
+   "key": "C7.05",
+   "how": "line",
+   "moment": "C7.m02",
+   "ids": [
+    "C7.05"
+   ],
+   "keep": [
+    "C7.05"
+   ],
+   "characters": 55,
+   "credits": 25,
+   "plays": 0.2767,
+   "mostPlayed": "C7.05",
+   "place": 0.011067,
+   "perCredit": 0.011067,
+   "held": []
+  },
+  {
+   "n": 186,
+   "key": "rest.C12.m02",
+   "how": "scene",
+   "moment": "C12.m02",
+   "ids": [
+    "C12.04",
+    "C12.05"
+   ],
+   "keep": [
+    "C12.04",
+    "C12.05"
+   ],
+   "characters": 113,
+   "credits": 50,
+   "plays": 0.5517,
+   "mostPlayed": "C12.04",
+   "place": 0.011033,
+   "perCredit": 0.011033,
+   "held": []
+  },
+  {
+   "n": 187,
+   "key": "rest.C8.m01",
+   "how": "scene",
+   "moment": "C8.m01",
+   "ids": [
+    "C8.01",
+    "C8.02",
+    "C8.03"
+   ],
+   "keep": [
+    "C8.01",
+    "C8.02",
+    "C8.03"
+   ],
+   "characters": 168,
+   "credits": 74,
+   "plays": 0.8492,
+   "mostPlayed": "C8.01",
+   "place": 0.010897,
+   "perCredit": 0.011475,
+   "held": []
+  },
+  {
+   "n": 188,
+   "key": "C11.14",
+   "how": "line",
+   "moment": "C11.m04",
+   "ids": [
+    "C11.14"
+   ],
+   "keep": [
+    "C11.14"
+   ],
+   "characters": 56,
+   "credits": 25,
+   "plays": 0.2717,
+   "mostPlayed": "C11.14",
+   "place": 0.010867,
+   "perCredit": 0.010867,
+   "held": []
+  },
+  {
+   "n": 189,
+   "key": "rest.C8.m02",
+   "how": "scene",
+   "moment": "C8.m02",
+   "ids": [
+    "C8.04",
+    "C8.05",
+    "C8.r01"
+   ],
+   "keep": [
+    "C8.04",
+    "C8.05",
+    "C8.r01"
+   ],
+   "characters": 81,
+   "credits": 36,
+   "plays": 0.3858,
+   "mostPlayed": "C8.04",
+   "place": 0.010764,
+   "perCredit": 0.010718,
+   "held": []
+  },
+  {
+   "n": 190,
+   "key": "rest.C6.m01",
+   "how": "scene",
+   "moment": "C6.m01",
+   "ids": [
+    "C6.01",
+    "C6.02"
+   ],
+   "keep": [
+    "C6.01",
+    "C6.02"
+   ],
+   "characters": 144,
+   "credits": 64,
+   "plays": 0.5508,
+   "mostPlayed": "C6.01",
+   "place": 0.010609,
+   "perCredit": 0.008607,
+   "held": []
+  },
+  {
+   "n": 191,
+   "key": "C7.09",
+   "how": "line",
+   "moment": "C7.m03",
+   "ids": [
+    "C7.09"
+   ],
+   "keep": [
+    "C7.09"
+   ],
+   "characters": 57,
+   "credits": 26,
+   "plays": 0.27,
+   "mostPlayed": "C7.09",
+   "place": 0.010385,
+   "perCredit": 0.010385,
+   "held": []
+  },
+  {
+   "n": 192,
+   "key": "C2.12",
+   "how": "line",
+   "moment": "C2.m05",
+   "ids": [
+    "C2.12"
+   ],
+   "keep": [
+    "C2.12"
+   ],
+   "characters": 67,
+   "credits": 30,
+   "plays": 0.3092,
+   "mostPlayed": "C2.12",
+   "place": 0.010306,
+   "perCredit": 0.010306,
+   "held": []
+  },
+  {
+   "n": 193,
+   "key": "A6.56",
+   "how": "line",
+   "moment": "A6.m04",
+   "ids": [
+    "A6.56"
+   ],
+   "keep": [
+    "A6.56"
+   ],
+   "characters": 56,
+   "credits": 25,
+   "plays": 0.2575,
+   "mostPlayed": "A6.56",
+   "place": 0.0103,
+   "perCredit": 0.0103,
+   "held": []
+  },
+  {
+   "n": 194,
+   "key": "A9.34",
+   "how": "line",
+   "moment": "A9.m08",
+   "ids": [
+    "A9.34"
+   ],
+   "keep": [
+    "A9.34"
+   ],
+   "characters": 66,
+   "credits": 30,
+   "plays": 0.3067,
+   "mostPlayed": "A9.34",
+   "place": 0.010222,
+   "perCredit": 0.010222,
+   "held": []
+  },
+  {
+   "n": 195,
+   "key": "G4.23",
+   "how": "line",
+   "moment": "G4.m15",
+   "ids": [
+    "G4.23"
+   ],
+   "keep": [
+    "G4.23"
+   ],
+   "characters": 19,
+   "credits": 9,
+   "plays": 0.0917,
+   "mostPlayed": "G4.23",
+   "place": 0.010185,
+   "perCredit": 0.010185,
+   "held": []
+  },
+  {
+   "n": 196,
+   "key": "A9.33",
+   "how": "line",
+   "moment": "A9.m07",
+   "ids": [
+    "A9.33"
+   ],
+   "keep": [
+    "A9.33"
+   ],
+   "characters": 67,
+   "credits": 30,
+   "plays": 0.3033,
+   "mostPlayed": "A9.33",
+   "place": 0.010111,
+   "perCredit": 0.010111,
+   "held": []
+  },
+  {
+   "n": 197,
+   "key": "B7.17",
+   "how": "line",
+   "moment": "B7.m04",
+   "ids": [
+    "B7.17"
+   ],
+   "keep": [
+    "B7.17"
+   ],
+   "characters": 34,
+   "credits": 15,
+   "plays": 0.1517,
+   "mostPlayed": "B7.17",
+   "place": 0.010111,
+   "perCredit": 0.010111,
+   "held": []
+  },
+  {
+   "n": 198,
+   "key": "B8.10",
+   "how": "line",
+   "moment": "B8.m03",
+   "ids": [
+    "B8.10"
+   ],
+   "keep": [
+    "B8.10"
+   ],
+   "characters": 67,
+   "credits": 30,
+   "plays": 0.3025,
+   "mostPlayed": "B8.10",
+   "place": 0.010083,
+   "perCredit": 0.010083,
+   "held": []
+  },
+  {
+   "n": 199,
+   "key": "rest.D2.m02",
+   "how": "scene",
+   "moment": "D2.m02",
+   "ids": [
+    "D2.29",
+    "D2.30",
+    "D2.31",
+    "D2.32",
+    "D2.33",
+    "D2.r02",
+    "D2.34",
+    "D2.35",
+    "D2.36",
+    "D2.37",
+    "D2.38",
+    "D2.39",
+    "D2.40",
+    "D2.41"
+   ],
+   "keep": [
+    "D2.29",
+    "D2.30",
+    "D2.31",
+    "D2.32",
+    "D2.33",
+    "D2.r02",
+    "D2.34",
+    "D2.35",
+    "D2.36",
+    "D2.37",
+    "D2.38",
+    "D2.39",
+    "D2.40",
+    "D2.41"
+   ],
+   "characters": 905,
+   "credits": 399,
+   "plays": 6.7442,
+   "mostPlayed": "D2.29",
+   "place": 0.010017,
+   "perCredit": 0.016903,
+   "held": []
+  },
+  {
+   "n": 200,
+   "key": "rest.D2.m03",
+   "how": "scene",
+   "moment": "D2.m03",
+   "ids": [
+    "D2.57",
+    "D2.58",
+    "D2.59",
+    "D2.60",
+    "D2.61",
+    "D2.62",
+    "D2.63",
+    "D2.64",
+    "D2.65",
+    "D2.66",
+    "D2.67",
+    "D2.68",
+    "D2.69"
+   ],
+   "keep": [
+    "D2.57",
+    "D2.58",
+    "D2.59",
+    "D2.60",
+    "D2.61",
+    "D2.62",
+    "D2.63",
+    "D2.64",
+    "D2.65",
+    "D2.66",
+    "D2.67",
+    "D2.68",
+    "D2.69"
+   ],
+   "characters": 772,
+   "credits": 340,
+   "plays": 6.1883,
+   "mostPlayed": "D2.57",
+   "place": 0.009983,
+   "perCredit": 0.018201,
+   "held": []
+  },
+  {
+   "n": 201,
+   "key": "B9.01",
+   "how": "line",
+   "moment": "B9.m01",
+   "ids": [
+    "B9.01"
+   ],
+   "keep": [
+    "B9.01"
+   ],
+   "characters": 64,
+   "credits": 29,
+   "plays": 0.2867,
+   "mostPlayed": "B9.01",
+   "place": 0.009885,
+   "perCredit": 0.009885,
+   "held": []
+  },
+  {
+   "n": 202,
+   "key": "A9.36",
+   "how": "line",
+   "moment": "A9.m08",
+   "ids": [
+    "A9.36"
+   ],
+   "keep": [
+    "A9.36"
+   ],
+   "characters": 67,
+   "credits": 30,
+   "plays": 0.2942,
+   "mostPlayed": "A9.36",
+   "place": 0.009806,
+   "perCredit": 0.009806,
+   "held": []
+  },
+  {
+   "n": 203,
+   "key": "rest.D1.m14",
+   "how": "scene",
+   "moment": "D1.m14",
+   "ids": [
+    "D1.154",
+    "D1.155",
+    "D1.156",
+    "D1.157",
+    "D1.158",
+    "D1.159"
+   ],
+   "keep": [
+    "D1.154",
+    "D1.155",
+    "D1.156",
+    "D1.157",
+    "D1.158",
+    "D1.159"
+   ],
+   "characters": 331,
+   "credits": 146,
+   "plays": 1.5733,
+   "mostPlayed": "D1.154",
+   "place": 0.009767,
+   "perCredit": 0.010776,
+   "held": []
+  },
+  {
+   "n": 204,
+   "key": "C1.01",
+   "how": "line",
+   "moment": "C1.m01",
+   "ids": [
+    "C1.01"
+   ],
+   "keep": [
+    "C1.01"
+   ],
+   "characters": 67,
+   "credits": 30,
+   "plays": 0.2892,
+   "mostPlayed": "C1.01",
+   "place": 0.009639,
+   "perCredit": 0.009639,
+   "held": []
+  },
+  {
+   "n": 205,
+   "key": "C11.04",
+   "how": "line",
+   "moment": "C11.m01",
+   "ids": [
+    "C11.04"
+   ],
+   "keep": [
+    "C11.04"
+   ],
+   "characters": 73,
+   "credits": 33,
+   "plays": 0.3133,
+   "mostPlayed": "C11.04",
+   "place": 0.009495,
+   "perCredit": 0.009495,
+   "held": []
+  },
+  {
+   "n": 206,
+   "key": "rest.E5.m01",
+   "how": "scene",
+   "moment": "E5.m01",
+   "ids": [
+    "E5.01",
+    "E5.02"
+   ],
+   "keep": [
+    "E5.01",
+    "E5.02"
+   ],
+   "characters": 104,
+   "credits": 46,
+   "plays": 0.2383,
+   "mostPlayed": "E5.01",
+   "place": 0.009254,
+   "perCredit": 0.005181,
+   "held": []
+  },
+  {
+   "n": 207,
+   "key": "rest.C2.m02",
+   "how": "scene",
+   "moment": "C2.m02",
+   "ids": [
+    "C2.03",
+    "C2.04",
+    "C2.05"
+   ],
+   "keep": [
+    "C2.03",
+    "C2.04",
+    "C2.05"
+   ],
+   "characters": 171,
+   "credits": 76,
+   "plays": 0.8308,
+   "mostPlayed": "C2.03",
+   "place": 0.00925,
+   "perCredit": 0.010932,
+   "held": []
+  },
+  {
+   "n": 208,
+   "key": "B11.02",
+   "how": "line",
+   "moment": "B11.m01",
+   "ids": [
+    "B11.02"
+   ],
+   "keep": [
+    "B11.02"
+   ],
+   "characters": 67,
+   "credits": 30,
+   "plays": 0.275,
+   "mostPlayed": "B11.02",
+   "place": 0.009167,
+   "perCredit": 0.009167,
+   "held": []
+  },
+  {
+   "n": 209,
+   "key": "C5.02",
+   "how": "line",
+   "moment": "C5.m01",
+   "ids": [
+    "C5.02"
+   ],
+   "keep": [
+    "C5.02"
+   ],
+   "characters": 32,
+   "credits": 15,
+   "plays": 0.1342,
+   "mostPlayed": "C5.02",
+   "place": 0.008944,
+   "perCredit": 0.008944,
+   "held": []
+  },
+  {
+   "n": 210,
+   "key": "A9.25",
+   "how": "line",
+   "moment": "A9.m05",
+   "ids": [
+    "A9.25"
+   ],
+   "keep": [
+    "A9.25"
+   ],
+   "characters": 63,
+   "credits": 28,
+   "plays": 0.2458,
+   "mostPlayed": "A9.25",
+   "place": 0.00878,
+   "perCredit": 0.00878,
+   "held": []
+  },
+  {
+   "n": 211,
+   "key": "C4.03",
+   "how": "line",
+   "moment": "C4.m01",
+   "ids": [
+    "C4.03"
+   ],
+   "keep": [
+    "C4.03"
+   ],
+   "characters": 72,
+   "credits": 32,
+   "plays": 0.275,
+   "mostPlayed": "C4.03",
+   "place": 0.008594,
+   "perCredit": 0.008594,
+   "held": []
+  },
+  {
+   "n": 212,
+   "key": "A10.37",
+   "how": "line",
+   "moment": "A10.m05",
+   "ids": [
+    "A10.37"
+   ],
+   "keep": [
+    "A10.37"
+   ],
+   "characters": 55,
+   "credits": 25,
+   "plays": 0.2142,
+   "mostPlayed": "A10.37",
+   "place": 0.008567,
+   "perCredit": 0.008567,
+   "held": []
+  },
+  {
+   "n": 213,
+   "key": "C1.07",
+   "how": "line",
+   "moment": "C1.m03",
+   "ids": [
+    "C1.07"
+   ],
+   "keep": [
+    "C1.07"
+   ],
+   "characters": 72,
+   "credits": 32,
+   "plays": 0.2725,
+   "mostPlayed": "C1.07",
+   "place": 0.008516,
+   "perCredit": 0.008516,
+   "held": []
+  },
+  {
+   "n": 214,
+   "key": "rest.C15.m01",
+   "how": "scene",
+   "moment": "C15.m01",
+   "ids": [
+    "C15.03",
+    "C15.04",
+    "C15.05"
+   ],
+   "keep": [
+    "C15.03",
+    "C15.04",
+    "C15.05"
+   ],
+   "characters": 134,
+   "credits": 59,
+   "plays": 0.8175,
+   "mostPlayed": "C15.03",
+   "place": 0.008516,
+   "perCredit": 0.013856,
+   "held": []
+  },
+  {
+   "n": 215,
+   "key": "C8.07",
+   "how": "line",
+   "moment": "C8.m03",
+   "ids": [
+    "C8.07"
+   ],
+   "keep": [
+    "C8.07"
+   ],
+   "characters": 46,
+   "credits": 21,
+   "plays": 0.1775,
+   "mostPlayed": "C8.07",
+   "place": 0.008452,
+   "perCredit": 0.008452,
+   "held": []
+  },
+  {
+   "n": 216,
+   "key": "G5.12",
+   "how": "line",
+   "moment": "G5.m10",
+   "ids": [
+    "G5.12"
+   ],
+   "keep": [
+    "G5.12"
+   ],
+   "characters": 25,
+   "credits": 11,
+   "plays": 0.0925,
+   "mostPlayed": "G5.12",
+   "place": 0.008409,
+   "perCredit": 0.008409,
+   "held": []
+  },
+  {
+   "n": 217,
+   "key": "H1.05",
+   "how": "line",
+   "moment": "H1.m05",
+   "ids": [
+    "H1.05"
+   ],
+   "keep": [
+    "H1.05"
+   ],
+   "characters": 23,
+   "credits": 11,
+   "plays": 0.0908,
+   "mostPlayed": "H1.05",
+   "place": 0.008258,
+   "perCredit": 0.008258,
+   "held": []
+  },
+  {
+   "n": 218,
+   "key": "C11.10",
+   "how": "line",
+   "moment": "C11.m03",
+   "ids": [
+    "C11.10"
+   ],
+   "keep": [
+    "C11.10"
+   ],
+   "characters": 89,
+   "credits": 40,
+   "plays": 0.33,
+   "mostPlayed": "C11.10",
+   "place": 0.00825,
+   "perCredit": 0.00825,
+   "held": []
+  },
+  {
+   "n": 219,
+   "key": "G3.10",
+   "how": "line",
+   "moment": "G3.m09",
+   "ids": [
+    "G3.10"
+   ],
+   "keep": [
+    "G3.10"
+   ],
+   "characters": 28,
+   "credits": 13,
+   "plays": 0.1058,
+   "mostPlayed": "G3.10",
+   "place": 0.008141,
+   "perCredit": 0.008141,
+   "held": []
+  },
+  {
+   "n": 220,
+   "key": "rest.E8.m03",
+   "how": "scene",
+   "moment": "E8.m03",
+   "ids": [
+    "E8.05",
+    "E8.06"
+   ],
+   "keep": [
+    "E8.05",
+    "E8.06"
+   ],
+   "characters": 71,
+   "credits": 32,
+   "plays": 0.1642,
+   "mostPlayed": "E8.05",
+   "place": 0.008073,
+   "perCredit": 0.00513,
+   "held": []
+  },
+  {
+   "n": 221,
+   "key": "B5.09",
+   "how": "line",
+   "moment": "B5.m04",
+   "ids": [
+    "B5.09"
+   ],
+   "keep": [
+    "B5.09"
+   ],
+   "characters": 108,
+   "credits": 48,
+   "plays": 0.3867,
+   "mostPlayed": "B5.09",
+   "place": 0.008056,
+   "perCredit": 0.008056,
+   "held": []
+  },
+  {
+   "n": 222,
+   "key": "C2.09",
+   "how": "line",
+   "moment": "C2.m03",
+   "ids": [
+    "C2.09"
+   ],
+   "keep": [
+    "C2.09"
+   ],
+   "characters": 84,
+   "credits": 37,
+   "plays": 0.295,
+   "mostPlayed": "C2.09",
+   "place": 0.007973,
+   "perCredit": 0.007973,
+   "held": []
+  },
+  {
+   "n": 223,
+   "key": "C14.07",
+   "how": "line",
+   "moment": "C14.m02",
+   "ids": [
+    "C14.07"
+   ],
+   "keep": [
+    "C14.07"
+   ],
+   "characters": 29,
+   "credits": 13,
+   "plays": 0.1033,
+   "mostPlayed": "C14.07",
+   "place": 0.007949,
+   "perCredit": 0.007949,
+   "held": []
+  },
+  {
+   "n": 224,
+   "key": "G5.06",
+   "how": "line",
+   "moment": "G5.m04",
+   "ids": [
+    "G5.06"
+   ],
+   "keep": [
+    "G5.06"
+   ],
+   "characters": 28,
+   "credits": 13,
+   "plays": 0.1017,
+   "mostPlayed": "G5.06",
+   "place": 0.007821,
+   "perCredit": 0.007821,
+   "held": []
+  },
+  {
+   "n": 225,
+   "key": "rest.G3.m02",
+   "how": "scene",
+   "moment": "G3.m02",
+   "ids": [
+    "G3.02",
+    "G3.03"
+   ],
+   "keep": [
+    "G3.02",
+    "G3.03"
+   ],
+   "characters": 81,
+   "credits": 36,
+   "plays": 0.2033,
+   "mostPlayed": "G3.02",
+   "place": 0.007821,
+   "perCredit": 0.005648,
+   "held": []
+  },
+  {
+   "n": 226,
+   "key": "G3.05",
+   "how": "line",
+   "moment": "G3.m04",
+   "ids": [
+    "G3.05"
+   ],
+   "keep": [
+    "G3.05"
+   ],
+   "characters": 27,
+   "credits": 12,
+   "plays": 0.0933,
+   "mostPlayed": "G3.05",
+   "place": 0.007778,
+   "perCredit": 0.007778,
+   "held": []
+  },
+  {
+   "n": 227,
+   "key": "A7.21",
+   "how": "line",
+   "moment": "A7.m07",
+   "ids": [
+    "A7.21"
+   ],
+   "keep": [
+    "A7.21"
+   ],
+   "characters": 42,
+   "credits": 19,
+   "plays": 0.1475,
+   "mostPlayed": "A7.21",
+   "place": 0.007763,
+   "perCredit": 0.007763,
+   "held": []
+  },
+  {
+   "n": 228,
+   "key": "rest.D1.m05",
+   "how": "scene",
+   "moment": "D1.m05",
+   "ids": [
+    "D1.15",
+    "D1.16",
+    "D1.17",
+    "D1.18"
+   ],
+   "keep": [
+    "D1.15",
+    "D1.16",
+    "D1.17",
+    "D1.18"
+   ],
+   "characters": 203,
+   "credits": 90,
+   "plays": 0.7517,
+   "mostPlayed": "D1.15",
+   "place": 0.007722,
+   "perCredit": 0.008352,
+   "held": []
+  },
+  {
+   "n": 229,
+   "key": "rest.D1.m03",
+   "how": "scene",
+   "moment": "D1.m03",
+   "ids": [
+    "D1.08",
+    "D1.09",
+    "D1.10"
+   ],
+   "keep": [
+    "D1.08",
+    "D1.09",
+    "D1.10"
+   ],
+   "characters": 143,
+   "credits": 63,
+   "plays": 0.5608,
+   "mostPlayed": "D1.08",
+   "place": 0.007694,
+   "perCredit": 0.008902,
+   "held": []
+  },
+  {
+   "n": 230,
+   "key": "B7.03",
+   "how": "line",
+   "moment": "B7.m01",
+   "ids": [
+    "B7.03"
+   ],
+   "keep": [
+    "B7.03"
+   ],
+   "characters": 22,
+   "credits": 10,
+   "plays": 0.0758,
+   "mostPlayed": "B7.03",
+   "place": 0.007583,
+   "perCredit": 0.007583,
+   "held": []
+  },
+  {
+   "n": 231,
+   "key": "A10.35",
+   "how": "line",
+   "moment": "A10.m05",
+   "ids": [
+    "A10.35"
+   ],
+   "keep": [
+    "A10.35"
+   ],
+   "characters": 65,
+   "credits": 29,
+   "plays": 0.2192,
+   "mostPlayed": "A10.35",
+   "place": 0.007557,
+   "perCredit": 0.007557,
+   "held": []
+  },
+  {
+   "n": 232,
+   "key": "C9.04",
+   "how": "line",
+   "moment": "C9.m03",
+   "ids": [
+    "C9.04"
+   ],
+   "keep": [
+    "C9.04"
+   ],
+   "characters": 32,
+   "credits": 15,
+   "plays": 0.1108,
+   "mostPlayed": "C9.04",
+   "place": 0.007389,
+   "perCredit": 0.007389,
+   "held": []
+  },
+  {
+   "n": 233,
+   "key": "G4.09",
+   "how": "line",
+   "moment": "G4.m06",
+   "ids": [
+    "G4.09"
+   ],
+   "keep": [
+    "G4.09"
+   ],
+   "characters": 28,
+   "credits": 13,
+   "plays": 0.0958,
+   "mostPlayed": "G4.09",
+   "place": 0.007372,
+   "perCredit": 0.007372,
+   "held": []
+  },
+  {
+   "n": 234,
+   "key": "D5.05",
+   "how": "line",
+   "moment": "D5.m01",
+   "ids": [
+    "D5.05"
+   ],
+   "keep": [
+    "D5.05"
+   ],
+   "characters": 55,
+   "credits": 25,
+   "plays": 0.1825,
+   "mostPlayed": "D5.05",
+   "place": 0.0073,
+   "perCredit": 0.0073,
+   "held": []
+  },
+  {
+   "n": 235,
+   "key": "B7.11",
+   "how": "line",
+   "moment": "B7.m03",
+   "ids": [
+    "B7.11"
+   ],
+   "keep": [
+    "B7.11"
+   ],
+   "characters": 66,
+   "credits": 30,
+   "plays": 0.2175,
+   "mostPlayed": "B7.11",
+   "place": 0.00725,
+   "perCredit": 0.00725,
+   "held": []
+  },
+  {
+   "n": 236,
+   "key": "rest.E5.m03",
+   "how": "scene",
+   "moment": "E5.m03",
+   "ids": [
+    "E5.08",
+    "E5.09"
+   ],
+   "keep": [
+    "E5.08",
+    "E5.09"
+   ],
+   "characters": 119,
+   "credits": 53,
+   "plays": 0.4658,
+   "mostPlayed": "E5.08",
+   "place": 0.007193,
+   "perCredit": 0.008789,
+   "held": []
+  },
+  {
+   "n": 237,
+   "key": "H1.02",
+   "how": "line",
+   "moment": "H1.m02",
+   "ids": [
+    "H1.02"
+   ],
+   "keep": [
+    "H1.02"
+   ],
+   "characters": 31,
+   "credits": 14,
+   "plays": 0.1,
+   "mostPlayed": "H1.02",
+   "place": 0.007143,
+   "perCredit": 0.007143,
+   "held": []
+  },
+  {
+   "n": 238,
+   "key": "rest.D1.m02",
+   "how": "scene",
+   "moment": "D1.m02",
+   "ids": [
+    "D1.05",
+    "D1.06",
+    "D1.07",
+    "D1.r02"
+   ],
+   "keep": [
+    "D1.05",
+    "D1.06",
+    "D1.07",
+    "D1.r02"
+   ],
+   "characters": 190,
+   "credits": 84,
+   "plays": 0.7433,
+   "mostPlayed": "D1.05",
+   "place": 0.007135,
+   "perCredit": 0.008849,
+   "held": []
+  },
+  {
+   "n": 239,
+   "key": "C2.01",
+   "how": "line",
+   "moment": "C2.m01",
+   "ids": [
+    "C2.01"
+   ],
+   "keep": [
+    "C2.01"
+   ],
+   "characters": 89,
+   "credits": 40,
+   "plays": 0.2833,
+   "mostPlayed": "C2.01",
+   "place": 0.007083,
+   "perCredit": 0.007083,
+   "held": []
+  },
+  {
+   "n": 240,
+   "key": "C9.01",
+   "how": "line",
+   "moment": "C9.m01",
+   "ids": [
+    "C9.01"
+   ],
+   "keep": [
+    "C9.01"
+   ],
+   "characters": 89,
+   "credits": 40,
+   "plays": 0.2817,
+   "mostPlayed": "C9.01",
+   "place": 0.007042,
+   "perCredit": 0.007042,
+   "held": []
+  },
+  {
+   "n": 241,
+   "key": "G5.17",
+   "how": "line",
+   "moment": "G5.m14",
+   "ids": [
+    "G5.17"
+   ],
+   "keep": [
+    "G5.17"
+   ],
+   "characters": 28,
+   "credits": 13,
+   "plays": 0.0892,
+   "mostPlayed": "G5.17",
+   "place": 0.006859,
+   "perCredit": 0.006859,
+   "held": []
+  },
+  {
+   "n": 242,
+   "key": "A10.23",
+   "how": "line",
+   "moment": "A10.m04",
+   "ids": [
+    "A10.23"
+   ],
+   "keep": [
+    "A10.23"
+   ],
+   "characters": 23,
+   "credits": 11,
+   "plays": 0.075,
+   "mostPlayed": "A10.23",
+   "place": 0.006818,
+   "perCredit": 0.006818,
+   "held": []
+  },
+  {
+   "n": 243,
+   "key": "rest.B12.m04",
+   "how": "scene",
+   "moment": "B12.m04",
+   "ids": [
+    "B12.15",
+    "B12.16",
+    "B12.17"
+   ],
+   "keep": [
+    "B12.15",
+    "B12.16",
+    "B12.17"
+   ],
+   "characters": 212,
+   "credits": 94,
+   "plays": 0.6817,
+   "mostPlayed": "B12.15",
+   "place": 0.006818,
+   "perCredit": 0.007252,
+   "held": []
+  },
+  {
+   "n": 244,
+   "key": "B12.19",
+   "how": "line",
+   "moment": "B12.m05",
+   "ids": [
+    "B12.19"
+   ],
+   "keep": [
+    "B12.19"
+   ],
+   "characters": 64,
+   "credits": 29,
+   "plays": 0.1975,
+   "mostPlayed": "B12.19",
+   "place": 0.00681,
+   "perCredit": 0.00681,
+   "held": []
+  },
+  {
+   "n": 245,
+   "key": "H1.11",
+   "how": "line",
+   "moment": "H1.m11",
+   "ids": [
+    "H1.11"
+   ],
+   "keep": [
+    "H1.11"
+   ],
+   "characters": 34,
+   "credits": 15,
+   "plays": 0.1008,
+   "mostPlayed": "H1.11",
+   "place": 0.006722,
+   "perCredit": 0.006722,
+   "held": []
+  },
+  {
+   "n": 246,
+   "key": "C6.07",
+   "how": "line",
+   "moment": "C6.m03",
+   "ids": [
+    "C6.07"
+   ],
+   "keep": [
+    "C6.07"
+   ],
+   "characters": 36,
+   "credits": 16,
+   "plays": 0.1075,
+   "mostPlayed": "C6.07",
+   "place": 0.006719,
+   "perCredit": 0.006719,
+   "held": []
+  },
+  {
+   "n": 247,
+   "key": "G4.20",
+   "how": "line",
+   "moment": "G4.m12",
+   "ids": [
+    "G4.20"
+   ],
+   "keep": [
+    "G4.20"
+   ],
+   "characters": 35,
+   "credits": 16,
+   "plays": 0.1075,
+   "mostPlayed": "G4.20",
+   "place": 0.006719,
+   "perCredit": 0.006719,
+   "held": []
+  },
+  {
+   "n": 248,
+   "key": "rest.D1.m06",
+   "how": "scene",
+   "moment": "D1.m06",
+   "ids": [
+    "D1.19",
+    "D1.20",
+    "D1.21",
+    "D1.22"
+   ],
+   "keep": [
+    "D1.19",
+    "D1.20",
+    "D1.21",
+    "D1.22"
+   ],
+   "characters": 188,
+   "credits": 83,
+   "plays": 0.7242,
+   "mostPlayed": "D1.19",
+   "place": 0.006667,
+   "perCredit": 0.008725,
+   "held": []
+  },
+  {
+   "n": 249,
+   "key": "H1.08",
+   "how": "line",
+   "moment": "H1.m08",
+   "ids": [
+    "H1.08"
+   ],
+   "keep": [
+    "H1.08"
+   ],
+   "characters": 33,
+   "credits": 15,
+   "plays": 0.0992,
+   "mostPlayed": "H1.08",
+   "place": 0.006611,
+   "perCredit": 0.006611,
+   "held": []
+  },
+  {
+   "n": 250,
+   "key": "B12.22",
+   "how": "line",
+   "moment": "B12.m06",
+   "ids": [
+    "B12.22"
+   ],
+   "keep": [
+    "B12.22"
+   ],
+   "characters": 51,
+   "credits": 23,
+   "plays": 0.15,
+   "mostPlayed": "B12.22",
+   "place": 0.006522,
+   "perCredit": 0.006522,
+   "held": []
+  },
+  {
+   "n": 251,
+   "key": "B8.03",
+   "how": "line",
+   "moment": "B8.m01",
+   "ids": [
+    "B8.03"
+   ],
+   "keep": [
+    "B8.03"
+   ],
+   "characters": 63,
+   "credits": 28,
+   "plays": 0.1825,
+   "mostPlayed": "B8.03",
+   "place": 0.006518,
+   "perCredit": 0.006518,
+   "held": []
+  },
+  {
+   "n": 252,
+   "key": "rest.C10.m02",
+   "how": "scene",
+   "moment": "C10.m02",
+   "ids": [
+    "C10.05",
+    "C10.06",
+    "C10.06a"
+   ],
+   "keep": [
+    "C10.05",
+    "C10.06",
+    "C10.06a"
+   ],
+   "characters": 120,
+   "credits": 53,
+   "plays": 0.2925,
+   "mostPlayed": "C10.05",
+   "place": 0.0065,
+   "perCredit": 0.005519,
+   "held": []
+  },
+  {
+   "n": 253,
+   "key": "B8.11",
+   "how": "line",
+   "moment": "B8.m03",
+   "ids": [
+    "B8.11"
+   ],
+   "keep": [
+    "B8.11"
+   ],
+   "characters": 87,
+   "credits": 39,
+   "plays": 0.2508,
+   "mostPlayed": "B8.11",
+   "place": 0.006432,
+   "perCredit": 0.006432,
+   "held": []
+  },
+  {
+   "n": 254,
+   "key": "H1.14",
+   "how": "line",
+   "moment": "H1.m14",
+   "ids": [
+    "H1.14"
+   ],
+   "keep": [
+    "H1.14"
+   ],
+   "characters": 29,
+   "credits": 13,
+   "plays": 0.0833,
+   "mostPlayed": "H1.14",
+   "place": 0.00641,
+   "perCredit": 0.00641,
+   "held": []
+  },
+  {
+   "n": 255,
+   "key": "G3.15",
+   "how": "line",
+   "moment": "G3.m14",
+   "ids": [
+    "G3.15"
+   ],
+   "keep": [
+    "G3.15"
+   ],
+   "characters": 35,
+   "credits": 16,
+   "plays": 0.1025,
+   "mostPlayed": "G3.15",
+   "place": 0.006406,
+   "perCredit": 0.006406,
+   "held": []
+  },
+  {
+   "n": 256,
+   "key": "B2.15",
+   "how": "line",
+   "moment": "B2.m04",
+   "ids": [
+    "B2.15"
+   ],
+   "keep": [
+    "B2.15"
+   ],
+   "characters": 55,
+   "credits": 25,
+   "plays": 0.16,
+   "mostPlayed": "B2.15",
+   "place": 0.0064,
+   "perCredit": 0.0064,
+   "held": []
+  },
+  {
+   "n": 257,
+   "key": "A8.12",
+   "how": "line",
+   "moment": "A8.m08",
+   "ids": [
+    "A8.12"
+   ],
+   "keep": [
+    "A8.12"
+   ],
+   "characters": 80,
+   "credits": 36,
+   "plays": 0.2258,
+   "mostPlayed": "A8.12",
+   "place": 0.006273,
+   "perCredit": 0.006273,
+   "held": []
+  },
+  {
+   "n": 258,
+   "key": "E5.04",
+   "how": "line",
+   "moment": "E5.m02",
+   "ids": [
+    "E5.04"
+   ],
+   "keep": [
+    "E5.04"
+   ],
+   "characters": 49,
+   "credits": 22,
+   "plays": 0.1367,
+   "mostPlayed": "E5.04",
+   "place": 0.006212,
+   "perCredit": 0.006212,
+   "held": []
+  },
+  {
+   "n": 259,
+   "key": "B9.05",
+   "how": "line",
+   "moment": "B9.m01",
+   "ids": [
+    "B9.05"
+   ],
+   "keep": [
+    "B9.05"
+   ],
+   "characters": 34,
+   "credits": 15,
+   "plays": 0.0925,
+   "mostPlayed": "B9.05",
+   "place": 0.006167,
+   "perCredit": 0.006167,
+   "held": []
+  },
+  {
+   "n": 260,
+   "key": "rest.G4.m01",
+   "how": "scene",
+   "moment": "G4.m01",
+   "ids": [
+    "G4.01",
+    "G4.02"
+   ],
+   "keep": [
+    "G4.01",
+    "G4.02"
+   ],
+   "characters": 68,
+   "credits": 30,
+   "plays": 0.2208,
+   "mostPlayed": "G4.01",
+   "place": 0.006157,
+   "perCredit": 0.007361,
+   "held": []
+  },
+  {
+   "n": 261,
+   "key": "B9.04",
+   "how": "line",
+   "moment": "B9.m01",
+   "ids": [
+    "B9.04"
+   ],
+   "keep": [
+    "B9.04"
+   ],
+   "characters": 63,
+   "credits": 28,
+   "plays": 0.1708,
+   "mostPlayed": "B9.04",
+   "place": 0.006101,
+   "perCredit": 0.006101,
+   "held": []
+  },
+  {
+   "n": 262,
+   "key": "E8.01",
+   "how": "line",
+   "moment": "E8.m01",
+   "ids": [
+    "E8.01"
+   ],
+   "keep": [
+    "E8.01"
+   ],
+   "characters": 48,
+   "credits": 22,
+   "plays": 0.1292,
+   "mostPlayed": "E8.01",
+   "place": 0.005871,
+   "perCredit": 0.005871,
+   "held": []
+  },
+  {
+   "n": 263,
+   "key": "C10.01",
+   "how": "line",
+   "moment": "C10.m01",
+   "ids": [
+    "C10.01"
+   ],
+   "keep": [
+    "C10.01"
+   ],
+   "characters": 43,
+   "credits": 19,
+   "plays": 0.1083,
+   "mostPlayed": "C10.01",
+   "place": 0.005702,
+   "perCredit": 0.005702,
+   "held": []
+  },
+  {
+   "n": 264,
+   "key": "B9.07",
+   "how": "line",
+   "moment": "B9.m02",
+   "ids": [
+    "B9.07"
+   ],
+   "keep": [
+    "B9.07"
+   ],
+   "characters": 40,
+   "credits": 18,
+   "plays": 0.0992,
+   "mostPlayed": "B9.07",
+   "place": 0.005509,
+   "perCredit": 0.005509,
+   "held": []
+  },
+  {
+   "n": 265,
+   "key": "B4.07",
+   "how": "line",
+   "moment": "B4.m03",
+   "ids": [
+    "B4.07"
+   ],
+   "keep": [
+    "B4.07"
+   ],
+   "characters": 88,
+   "credits": 39,
+   "plays": 0.2125,
+   "mostPlayed": "B4.07",
+   "place": 0.005449,
+   "perCredit": 0.005449,
+   "held": []
+  },
+  {
+   "n": 266,
+   "key": "G4.15",
+   "how": "line",
+   "moment": "G4.m09",
+   "ids": [
+    "G4.15"
+   ],
+   "keep": [
+    "G4.15"
+   ],
+   "characters": 78,
+   "credits": 35,
+   "plays": 0.1875,
+   "mostPlayed": "G4.15",
+   "place": 0.005357,
+   "perCredit": 0.005357,
+   "held": []
+  },
+  {
+   "n": 267,
+   "key": "A3.13",
+   "how": "line",
+   "moment": "A3.m04",
+   "ids": [
+    "A3.13"
+   ],
+   "keep": [
+    "A3.13"
+   ],
+   "characters": 38,
+   "credits": 17,
+   "plays": 0.0875,
+   "mostPlayed": "A3.13",
+   "place": 0.005147,
+   "perCredit": 0.005147,
+   "held": []
+  },
+  {
+   "n": 268,
+   "key": "A8.13",
+   "how": "line",
+   "moment": "A8.m09",
+   "ids": [
+    "A8.13"
+   ],
+   "keep": [
+    "A8.13"
+   ],
+   "characters": 88,
+   "credits": 39,
+   "plays": 0.1942,
+   "mostPlayed": "A8.13",
+   "place": 0.004979,
+   "perCredit": 0.004979,
+   "held": []
+  },
+  {
+   "n": 269,
+   "key": "A6.16",
+   "how": "line",
+   "moment": "A6.m02",
+   "ids": [
+    "A6.16"
+   ],
+   "keep": [
+    "A6.16"
+   ],
+   "characters": 52,
+   "credits": 23,
+   "plays": 0.1125,
+   "mostPlayed": "A6.16",
+   "place": 0.004891,
+   "perCredit": 0.004891,
+   "held": []
+  },
+  {
+   "n": 270,
+   "key": "rest.E3.m01",
+   "how": "scene",
+   "moment": "E3.m01",
+   "ids": [
+    "E3.02",
+    "E3.04",
+    "E3.07"
+   ],
+   "keep": [
+    "E3.02",
+    "E3.04",
+    "E3.07"
+   ],
+   "characters": 152,
+   "credits": 67,
+   "plays": 0.28,
+   "mostPlayed": "E3.07",
+   "place": 0.004875,
+   "perCredit": 0.004179,
+   "held": []
+  },
+  {
+   "n": 271,
+   "key": "B5.02",
+   "how": "line",
+   "moment": "B5.m01",
+   "ids": [
+    "B5.02"
+   ],
+   "keep": [
+    "B5.02"
+   ],
+   "characters": 57,
+   "credits": 26,
+   "plays": 0.1267,
+   "mostPlayed": "B5.02",
+   "place": 0.004872,
+   "perCredit": 0.004872,
+   "held": []
+  },
+  {
+   "n": 272,
+   "key": "B7.16",
+   "how": "line",
+   "moment": "B7.m04",
+   "ids": [
+    "B7.16"
+   ],
+   "keep": [
+    "B7.16"
+   ],
+   "characters": 45,
+   "credits": 20,
+   "plays": 0.0958,
+   "mostPlayed": "B7.16",
+   "place": 0.004792,
+   "perCredit": 0.004792,
+   "held": []
+  },
+  {
+   "n": 273,
+   "key": "G3.09",
+   "how": "line",
+   "moment": "G3.m08",
+   "ids": [
+    "G3.09"
+   ],
+   "keep": [
+    "G3.09"
+   ],
+   "characters": 46,
+   "credits": 21,
+   "plays": 0.0983,
+   "mostPlayed": "G3.09",
+   "place": 0.004683,
+   "perCredit": 0.004683,
+   "held": []
+  },
+  {
+   "n": 274,
+   "key": "H1.09",
+   "how": "line",
+   "moment": "H1.m09",
+   "ids": [
+    "H1.09"
+   ],
+   "keep": [
+    "H1.09"
+   ],
+   "characters": 46,
+   "credits": 21,
+   "plays": 0.0983,
+   "mostPlayed": "H1.09",
+   "place": 0.004683,
+   "perCredit": 0.004683,
+   "held": []
+  },
+  {
+   "n": 275,
+   "key": "G4.22",
+   "how": "line",
+   "moment": "G4.m14",
+   "ids": [
+    "G4.22"
+   ],
+   "keep": [
+    "G4.22"
+   ],
+   "characters": 47,
+   "credits": 21,
+   "plays": 0.0933,
+   "mostPlayed": "G4.22",
+   "place": 0.004444,
+   "perCredit": 0.004444,
+   "held": []
+  },
+  {
+   "n": 276,
+   "key": "G3.11",
+   "how": "line",
+   "moment": "G3.m10",
+   "ids": [
+    "G3.11"
+   ],
+   "keep": [
+    "G3.11"
+   ],
+   "characters": 53,
+   "credits": 24,
+   "plays": 0.1058,
+   "mostPlayed": "G3.11",
+   "place": 0.00441,
+   "perCredit": 0.00441,
+   "held": []
+  },
+  {
+   "n": 277,
+   "key": "B9.06",
+   "how": "line",
+   "moment": "B9.m01",
+   "ids": [
+    "B9.06"
+   ],
+   "keep": [
+    "B9.06"
+   ],
+   "characters": 46,
+   "credits": 21,
+   "plays": 0.0925,
+   "mostPlayed": "B9.06",
+   "place": 0.004405,
+   "perCredit": 0.004405,
+   "held": []
+  },
+  {
+   "n": 278,
+   "key": "D5.05a",
+   "how": "line",
+   "moment": "D5.m01",
+   "ids": [
+    "D5.05a"
+   ],
+   "keep": [
+    "D5.05a"
+   ],
+   "characters": 33,
+   "credits": 15,
+   "plays": 0.0625,
+   "mostPlayed": "D5.05a",
+   "place": 0.004167,
+   "perCredit": 0.004167,
+   "held": []
+  },
+  {
+   "n": 279,
+   "key": "C5.05",
+   "how": "line",
+   "moment": "C5.m03",
+   "ids": [
+    "C5.05"
+   ],
+   "keep": [
+    "C5.05"
+   ],
+   "characters": 62,
+   "credits": 28,
+   "plays": 0.1158,
+   "mostPlayed": "C5.05",
+   "place": 0.004137,
+   "perCredit": 0.004137,
+   "held": []
+  },
+  {
+   "n": 280,
+   "key": "G1.02",
+   "how": "line",
+   "moment": "G1.m02",
+   "ids": [
+    "G1.02"
+   ],
+   "keep": [
+    "G1.02"
+   ],
+   "characters": 55,
+   "credits": 25,
+   "plays": 0.1025,
+   "mostPlayed": "G1.02",
+   "place": 0.0041,
+   "perCredit": 0.0041,
+   "held": []
+  },
+  {
+   "n": 281,
+   "key": "G4.04",
+   "how": "line",
+   "moment": "G4.m03",
+   "ids": [
+    "G4.04"
+   ],
+   "keep": [
+    "G4.04"
+   ],
+   "characters": 51,
+   "credits": 23,
+   "plays": 0.0942,
+   "mostPlayed": "G4.04",
+   "place": 0.004094,
+   "perCredit": 0.004094,
+   "held": []
+  },
+  {
+   "n": 282,
+   "key": "C6.11",
+   "how": "line",
+   "moment": "C6.m04",
+   "ids": [
+    "C6.11"
+   ],
+   "keep": [
+    "C6.11"
+   ],
+   "characters": 54,
+   "credits": 24,
+   "plays": 0.0975,
+   "mostPlayed": "C6.11",
+   "place": 0.004062,
+   "perCredit": 0.004062,
+   "held": []
+  },
+  {
+   "n": 283,
+   "key": "G4.08",
+   "how": "line",
+   "moment": "G4.m05",
+   "ids": [
+    "G4.08"
+   ],
+   "keep": [
+    "G4.08"
+   ],
+   "characters": 56,
+   "credits": 25,
+   "plays": 0.1,
+   "mostPlayed": "G4.08",
+   "place": 0.004,
+   "perCredit": 0.004,
+   "held": []
+  },
+  {
+   "n": 284,
+   "key": "H1.15",
+   "how": "line",
+   "moment": "H1.m15",
+   "ids": [
+    "H1.15"
+   ],
+   "keep": [
+    "H1.15"
+   ],
+   "characters": 60,
+   "credits": 27,
+   "plays": 0.105,
+   "mostPlayed": "H1.15",
+   "place": 0.003889,
+   "perCredit": 0.003889,
+   "held": []
+  },
+  {
+   "n": 285,
+   "key": "G5.05",
+   "how": "line",
+   "moment": "G5.m03",
+   "ids": [
+    "G5.05"
+   ],
+   "keep": [
+    "G5.05"
+   ],
+   "characters": 58,
+   "credits": 26,
+   "plays": 0.1008,
+   "mostPlayed": "G5.05",
+   "place": 0.003878,
+   "perCredit": 0.003878,
+   "held": []
+  },
+  {
+   "n": 286,
+   "key": "B5.01",
+   "how": "line",
+   "moment": "B5.m01",
+   "ids": [
+    "B5.01"
+   ],
+   "keep": [
+    "B5.01"
+   ],
+   "characters": 77,
+   "credits": 34,
+   "plays": 0.1308,
+   "mostPlayed": "B5.01",
+   "place": 0.003848,
+   "perCredit": 0.003848,
+   "held": []
+  },
+  {
+   "n": 287,
+   "key": "G5.08",
+   "how": "line",
+   "moment": "G5.m06",
+   "ids": [
+    "G5.08"
+   ],
+   "keep": [
+    "G5.08"
+   ],
+   "characters": 59,
+   "credits": 26,
+   "plays": 0.0967,
+   "mostPlayed": "G5.08",
+   "place": 0.003718,
+   "perCredit": 0.003718,
+   "held": []
+  },
+  {
+   "n": 288,
+   "key": "H1.01",
+   "how": "line",
+   "moment": "H1.m01",
+   "ids": [
+    "H1.01"
+   ],
+   "keep": [
+    "H1.01"
+   ],
+   "characters": 53,
+   "credits": 24,
+   "plays": 0.0875,
+   "mostPlayed": "H1.01",
+   "place": 0.003646,
+   "perCredit": 0.003646,
+   "held": []
+  },
+  {
+   "n": 289,
+   "key": "C3.06",
+   "how": "line",
+   "moment": "C3.m01",
+   "ids": [
+    "C3.06"
+   ],
+   "keep": [
+    "C3.06"
+   ],
+   "characters": 48,
+   "credits": 22,
+   "plays": 0.0792,
+   "mostPlayed": "C3.06",
+   "place": 0.003598,
+   "perCredit": 0.003598,
+   "held": []
+  },
+  {
+   "n": 290,
+   "key": "G4.24",
+   "how": "line",
+   "moment": "G4.m16",
+   "ids": [
+    "G4.24"
+   ],
+   "keep": [
+    "G4.24"
+   ],
+   "characters": 65,
+   "credits": 29,
+   "plays": 0.1042,
+   "mostPlayed": "G4.24",
+   "place": 0.003592,
+   "perCredit": 0.003592,
+   "held": []
+  },
+  {
+   "n": 291,
+   "key": "H1.03",
+   "how": "line",
+   "moment": "H1.m03",
+   "ids": [
+    "H1.03"
+   ],
+   "keep": [
+    "H1.03"
+   ],
+   "characters": 65,
+   "credits": 29,
+   "plays": 0.1042,
+   "mostPlayed": "H1.03",
+   "place": 0.003592,
+   "perCredit": 0.003592,
+   "held": []
+  },
+  {
+   "n": 292,
+   "key": "rest.G2.m04",
+   "how": "scene",
+   "moment": "G2.m04",
+   "ids": [
+    "G2.04",
+    "G2.05"
+   ],
+   "keep": [
+    "G2.04",
+    "G2.05"
+   ],
+   "characters": 133,
+   "credits": 59,
+   "plays": 0.2008,
+   "mostPlayed": "G2.04",
+   "place": 0.003592,
+   "perCredit": 0.003404,
+   "held": []
+  },
+  {
+   "n": 293,
+   "key": "G3.07",
+   "how": "line",
+   "moment": "G3.m06",
+   "ids": [
+    "G3.07"
+   ],
+   "keep": [
+    "G3.07"
+   ],
+   "characters": 62,
+   "credits": 28,
+   "plays": 0.1,
+   "mostPlayed": "G3.07",
+   "place": 0.003571,
+   "perCredit": 0.003571,
+   "held": []
+  },
+  {
+   "n": 294,
+   "key": "rest.G3.m18",
+   "how": "scene",
+   "moment": "G3.m18",
+   "ids": [
+    "G3.22",
+    "G3.23"
+   ],
+   "keep": [
+    "G3.22",
+    "G3.23"
+   ],
+   "characters": 102,
+   "credits": 45,
+   "plays": 0.1833,
+   "mostPlayed": "G3.22",
+   "place": 0.003526,
+   "perCredit": 0.004074,
+   "held": []
+  },
+  {
+   "n": 295,
+   "key": "G3.12",
+   "how": "line",
+   "moment": "G3.m11",
+   "ids": [
+    "G3.12"
+   ],
+   "keep": [
+    "G3.12"
+   ],
+   "characters": 62,
+   "credits": 28,
+   "plays": 0.0983,
+   "mostPlayed": "G3.12",
+   "place": 0.003512,
+   "perCredit": 0.003512,
+   "held": []
+  },
+  {
+   "n": 296,
+   "key": "rest.G3.m16",
+   "how": "scene",
+   "moment": "G3.m16",
+   "ids": [
+    "G3.17",
+    "G3.18"
+   ],
+   "keep": [
+    "G3.17",
+    "G3.18"
+   ],
+   "characters": 133,
+   "credits": 59,
+   "plays": 0.2133,
+   "mostPlayed": "G3.17",
+   "place": 0.003495,
+   "perCredit": 0.003616,
+   "held": []
+  },
+  {
+   "n": 297,
+   "key": "rest.G4.m10",
+   "how": "scene",
+   "moment": "G4.m10",
+   "ids": [
+    "G4.16",
+    "G4.17"
+   ],
+   "keep": [
+    "G4.16",
+    "G4.17"
+   ],
+   "characters": 98,
+   "credits": 44,
+   "plays": 0.215,
+   "mostPlayed": "G4.16",
+   "place": 0.003468,
+   "perCredit": 0.004886,
+   "held": []
+  },
+  {
+   "n": 298,
+   "key": "rest.B12.m03",
+   "how": "scene",
+   "moment": "B12.m03",
+   "ids": [
+    "B12.12",
+    "B12.13",
+    "B12.14"
+   ],
+   "keep": [
+    "B12.12",
+    "B12.13",
+    "B12.14"
+   ],
+   "characters": 166,
+   "credits": 74,
+   "plays": 0.2692,
+   "mostPlayed": "B12.12",
+   "place": 0.003462,
+   "perCredit": 0.003637,
+   "held": []
+  },
+  {
+   "n": 299,
+   "key": "H1.16",
+   "how": "line",
+   "moment": "H1.m16",
+   "ids": [
+    "H1.16"
+   ],
+   "keep": [
+    "H1.16"
+   ],
+   "characters": 66,
+   "credits": 30,
+   "plays": 0.1033,
+   "mostPlayed": "H1.16",
+   "place": 0.003444,
+   "perCredit": 0.003444,
+   "held": []
+  },
+  {
+   "n": 300,
+   "key": "H1.13",
+   "how": "line",
+   "moment": "H1.m13",
+   "ids": [
+    "H1.13"
+   ],
+   "keep": [
+    "H1.13"
+   ],
+   "characters": 67,
+   "credits": 30,
+   "plays": 0.1008,
+   "mostPlayed": "H1.13",
+   "place": 0.003361,
+   "perCredit": 0.003361,
+   "held": []
+  },
+  {
+   "n": 301,
+   "key": "B9.11",
+   "how": "line",
+   "moment": "B9.m04",
+   "ids": [
+    "B9.11"
+   ],
+   "keep": [
+    "B9.11"
+   ],
+   "characters": 69,
+   "credits": 31,
+   "plays": 0.1042,
+   "mostPlayed": "B9.11",
+   "place": 0.00336,
+   "perCredit": 0.00336,
+   "held": []
+  },
+  {
+   "n": 302,
+   "key": "rest.G4.m07",
+   "how": "scene",
+   "moment": "G4.m07",
+   "ids": [
+    "G4.10",
+    "G4.11"
+   ],
+   "keep": [
+    "G4.10",
+    "G4.11"
+   ],
+   "characters": 122,
+   "credits": 54,
+   "plays": 0.1933,
+   "mostPlayed": "G4.10",
+   "place": 0.003222,
+   "perCredit": 0.00358,
+   "held": []
+  },
+  {
+   "n": 303,
+   "key": "H1.07",
+   "how": "line",
+   "moment": "H1.m07",
+   "ids": [
+    "H1.07"
+   ],
+   "keep": [
+    "H1.07"
+   ],
+   "characters": 62,
+   "credits": 28,
+   "plays": 0.0892,
+   "mostPlayed": "H1.07",
+   "place": 0.003185,
+   "perCredit": 0.003185,
+   "held": []
+  },
+  {
+   "n": 304,
+   "key": "rest.G4.m08",
+   "how": "scene",
+   "moment": "G4.m08",
+   "ids": [
+    "G4.12",
+    "G4.13",
+    "G4.14"
+   ],
+   "keep": [
+    "G4.12",
+    "G4.13",
+    "G4.14"
+   ],
+   "characters": 160,
+   "credits": 71,
+   "plays": 0.295,
+   "mostPlayed": "G4.12",
+   "place": 0.003172,
+   "perCredit": 0.004155,
+   "held": []
+  },
+  {
+   "n": 305,
+   "key": "G2.06",
+   "how": "line",
+   "moment": "G2.m05",
+   "ids": [
+    "G2.06"
+   ],
+   "keep": [
+    "G2.06"
+   ],
+   "characters": 76,
+   "credits": 34,
+   "plays": 0.1067,
+   "mostPlayed": "G2.06",
+   "place": 0.003137,
+   "perCredit": 0.003137,
+   "held": []
+  },
+  {
+   "n": 306,
+   "key": "G3.01",
+   "how": "line",
+   "moment": "G3.m01",
+   "ids": [
+    "G3.01"
+   ],
+   "keep": [
+    "G3.01"
+   ],
+   "characters": 74,
+   "credits": 33,
+   "plays": 0.1025,
+   "mostPlayed": "G3.01",
+   "place": 0.003106,
+   "perCredit": 0.003106,
+   "held": []
+  },
+  {
+   "n": 307,
+   "key": "rest.G4.m11",
+   "how": "scene",
+   "moment": "G4.m11",
+   "ids": [
+    "G4.18",
+    "G4.19"
+   ],
+   "keep": [
+    "G4.18",
+    "G4.19"
+   ],
+   "characters": 152,
+   "credits": 67,
+   "plays": 0.17,
+   "mostPlayed": "G4.18",
+   "place": 0.003036,
+   "perCredit": 0.002537,
+   "held": []
+  },
+  {
+   "n": 308,
+   "key": "G5.07",
+   "how": "line",
+   "moment": "G5.m05",
+   "ids": [
+    "G5.07"
+   ],
+   "keep": [
+    "G5.07"
+   ],
+   "characters": 75,
+   "credits": 33,
+   "plays": 0.1,
+   "mostPlayed": "G5.07",
+   "place": 0.00303,
+   "perCredit": 0.00303,
+   "held": []
+  },
+  {
+   "n": 309,
+   "key": "rest.G3.m17",
+   "how": "scene",
+   "moment": "G3.m17",
+   "ids": [
+    "G3.19",
+    "G3.20",
+    "G3.21"
+   ],
+   "keep": [
+    "G3.19",
+    "G3.20",
+    "G3.21"
+   ],
+   "characters": 136,
+   "credits": 60,
+   "plays": 0.3,
+   "mostPlayed": "G3.19",
+   "place": 0.00303,
+   "perCredit": 0.005,
+   "held": []
+  },
+  {
+   "n": 310,
+   "key": "G3.16",
+   "how": "line",
+   "moment": "G3.m15",
+   "ids": [
+    "G3.16"
+   ],
+   "keep": [
+    "G3.16"
+   ],
+   "characters": 79,
+   "credits": 35,
+   "plays": 0.1058,
+   "mostPlayed": "G3.16",
+   "place": 0.003024,
+   "perCredit": 0.003024,
+   "held": []
+  },
+  {
+   "n": 311,
+   "key": "H1.12",
+   "how": "line",
+   "moment": "H1.m12",
+   "ids": [
+    "H1.12"
+   ],
+   "keep": [
+    "H1.12"
+   ],
+   "characters": 74,
+   "credits": 33,
+   "plays": 0.0992,
+   "mostPlayed": "H1.12",
+   "place": 0.003005,
+   "perCredit": 0.003005,
+   "held": []
+  },
+  {
+   "n": 312,
+   "key": "B7.07",
+   "how": "line",
+   "moment": "B7.m02",
+   "ids": [
+    "B7.07"
+   ],
+   "keep": [
+    "B7.07"
+   ],
+   "characters": 75,
+   "credits": 33,
+   "plays": 0.0975,
+   "mostPlayed": "B7.07",
+   "place": 0.002955,
+   "perCredit": 0.002955,
+   "held": []
+  },
+  {
+   "n": 313,
+   "key": "G3.06",
+   "how": "line",
+   "moment": "G3.m05",
+   "ids": [
+    "G3.06"
+   ],
+   "keep": [
+    "G3.06"
+   ],
+   "characters": 79,
+   "credits": 35,
+   "plays": 0.1033,
+   "mostPlayed": "G3.06",
+   "place": 0.002952,
+   "perCredit": 0.002952,
+   "held": []
+  },
+  {
+   "n": 314,
+   "key": "H1.06",
+   "how": "line",
+   "moment": "H1.m06",
+   "ids": [
+    "H1.06"
+   ],
+   "keep": [
+    "H1.06"
+   ],
+   "characters": 74,
+   "credits": 33,
+   "plays": 0.0967,
+   "mostPlayed": "H1.06",
+   "place": 0.002929,
+   "perCredit": 0.002929,
+   "held": []
+  },
+  {
+   "n": 315,
+   "key": "H1.04",
+   "how": "line",
+   "moment": "H1.m04",
+   "ids": [
+    "H1.04"
+   ],
+   "keep": [
+    "H1.04"
+   ],
+   "characters": 92,
+   "credits": 41,
+   "plays": 0.12,
+   "mostPlayed": "H1.04",
+   "place": 0.002927,
+   "perCredit": 0.002927,
+   "held": []
+  },
+  {
+   "n": 316,
+   "key": "rest.G2.m06",
+   "how": "scene",
+   "moment": "G2.m06",
+   "ids": [
+    "G2.07",
+    "G2.08"
+   ],
+   "keep": [
+    "G2.07",
+    "G2.08"
+   ],
+   "characters": 114,
+   "credits": 51,
+   "plays": 0.185,
+   "mostPlayed": "G2.07",
+   "place": 0.002917,
+   "perCredit": 0.003627,
+   "held": []
+  },
+  {
+   "n": 317,
+   "key": "G4.03",
+   "how": "line",
+   "moment": "G4.m02",
+   "ids": [
+    "G4.03"
+   ],
+   "keep": [
+    "G4.03"
+   ],
+   "characters": 75,
+   "credits": 33,
+   "plays": 0.095,
+   "mostPlayed": "G4.03",
+   "place": 0.002879,
+   "perCredit": 0.002879,
+   "held": []
+  },
+  {
+   "n": 318,
+   "key": "G2.02",
+   "how": "line",
+   "moment": "G2.m02",
+   "ids": [
+    "G2.02"
+   ],
+   "keep": [
+    "G2.02"
+   ],
+   "characters": 70,
+   "credits": 31,
+   "plays": 0.0892,
+   "mostPlayed": "G2.02",
+   "place": 0.002876,
+   "perCredit": 0.002876,
+   "held": []
+  },
+  {
+   "n": 319,
+   "key": "G2.03",
+   "how": "line",
+   "moment": "G2.m03",
+   "ids": [
+    "G2.03"
+   ],
+   "keep": [
+    "G2.03"
+   ],
+   "characters": 81,
+   "credits": 36,
+   "plays": 0.1033,
+   "mostPlayed": "G2.03",
+   "place": 0.00287,
+   "perCredit": 0.00287,
+   "held": []
+  },
+  {
+   "n": 320,
+   "key": "H1.10",
+   "how": "line",
+   "moment": "H1.m10",
+   "ids": [
+    "H1.10"
+   ],
+   "keep": [
+    "H1.10"
+   ],
+   "characters": 82,
+   "credits": 37,
+   "plays": 0.1058,
+   "mostPlayed": "H1.10",
+   "place": 0.00286,
+   "perCredit": 0.00286,
+   "held": []
+  },
+  {
+   "n": 321,
+   "key": "C5.06",
+   "how": "line",
+   "moment": "C5.m04",
+   "ids": [
+    "C5.06"
+   ],
+   "keep": [
+    "C5.06"
+   ],
+   "characters": 94,
+   "credits": 42,
+   "plays": 0.12,
+   "mostPlayed": "C5.06",
+   "place": 0.002857,
+   "perCredit": 0.002857,
+   "held": []
+  },
+  {
+   "n": 322,
+   "key": "rest.C6.m02",
+   "how": "scene",
+   "moment": "C6.m02",
+   "ids": [
+    "C6.03",
+    "C6.04"
+   ],
+   "keep": [
+    "C6.03",
+    "C6.04"
+   ],
+   "characters": 133,
+   "credits": 59,
+   "plays": 0.1867,
+   "mostPlayed": "C6.03",
+   "place": 0.002828,
+   "perCredit": 0.003164,
+   "held": []
+  },
+  {
+   "n": 323,
+   "key": "rest.G5.m01",
+   "how": "scene",
+   "moment": "G5.m01",
+   "ids": [
+    "G5.01",
+    "G5.02"
+   ],
+   "keep": [
+    "G5.01",
+    "G5.02"
+   ],
+   "characters": 163,
+   "credits": 72,
+   "plays": 0.1842,
+   "mostPlayed": "G5.01",
+   "place": 0.002794,
+   "perCredit": 0.002558,
+   "held": []
+  },
+  {
+   "n": 324,
+   "key": "C5.04",
+   "how": "line",
+   "moment": "C5.m02",
+   "ids": [
+    "C5.04"
+   ],
+   "keep": [
+    "C5.04"
+   ],
+   "characters": 96,
+   "credits": 43,
+   "plays": 0.12,
+   "mostPlayed": "C5.04",
+   "place": 0.002791,
+   "perCredit": 0.002791,
+   "held": []
+  },
+  {
+   "n": 325,
+   "key": "rest.G5.m02",
+   "how": "scene",
+   "moment": "G5.m02",
+   "ids": [
+    "G5.03",
+    "G5.r01",
+    "G5.04"
+   ],
+   "keep": [
+    "G5.03",
+    "G5.r01",
+    "G5.04"
+   ],
+   "characters": 196,
+   "credits": 87,
+   "plays": 0.2675,
+   "mostPlayed": "G5.03",
+   "place": 0.002786,
+   "perCredit": 0.003075,
+   "held": []
+  },
+  {
+   "n": 326,
+   "key": "G3.08",
+   "how": "line",
+   "moment": "G3.m07",
+   "ids": [
+    "G3.08"
+   ],
+   "keep": [
+    "G3.08"
+   ],
+   "characters": 85,
+   "credits": 38,
+   "plays": 0.1042,
+   "mostPlayed": "G3.08",
+   "place": 0.002741,
+   "perCredit": 0.002741,
+   "held": []
+  },
+  {
+   "n": 327,
+   "key": "G4.21",
+   "how": "line",
+   "moment": "G4.m13",
+   "ids": [
+    "G4.21"
+   ],
+   "keep": [
+    "G4.21"
+   ],
+   "characters": 77,
+   "credits": 34,
+   "plays": 0.0925,
+   "mostPlayed": "G4.21",
+   "place": 0.002721,
+   "perCredit": 0.002721,
+   "held": []
+  },
+  {
+   "n": 328,
+   "key": "H1.17",
+   "how": "line",
+   "moment": "H1.m17",
+   "ids": [
+    "H1.17"
+   ],
+   "keep": [
+    "H1.17"
+   ],
+   "characters": 76,
+   "credits": 34,
+   "plays": 0.0917,
+   "mostPlayed": "H1.17",
+   "place": 0.002696,
+   "perCredit": 0.002696,
+   "held": []
+  },
+  {
+   "n": 329,
+   "key": "rest.G4.m04",
+   "how": "scene",
+   "moment": "G4.m04",
+   "ids": [
+    "G4.05",
+    "G4.06",
+    "G4.07"
+   ],
+   "keep": [
+    "G4.05",
+    "G4.06",
+    "G4.07"
+   ],
+   "characters": 222,
+   "credits": 98,
+   "plays": 0.33,
+   "mostPlayed": "G4.05",
+   "place": 0.002683,
+   "perCredit": 0.003367,
+   "held": []
+  },
+  {
+   "n": 330,
+   "key": "G5.09",
+   "how": "line",
+   "moment": "G5.m07",
+   "ids": [
+    "G5.09"
+   ],
+   "keep": [
+    "G5.09"
+   ],
+   "characters": 77,
+   "credits": 34,
+   "plays": 0.09,
+   "mostPlayed": "G5.09",
+   "place": 0.002647,
+   "perCredit": 0.002647,
+   "held": []
+  },
+  {
+   "n": 331,
+   "key": "C9.03",
+   "how": "line",
+   "moment": "C9.m02",
+   "ids": [
+    "C9.03"
+   ],
+   "keep": [
+    "C9.03"
+   ],
+   "characters": 78,
+   "credits": 35,
+   "plays": 0.0908,
+   "mostPlayed": "C9.03",
+   "place": 0.002595,
+   "perCredit": 0.002595,
+   "held": []
+  },
+  {
+   "n": 332,
+   "key": "rest.G5.m11",
+   "how": "scene",
+   "moment": "G5.m11",
+   "ids": [
+    "G5.13",
+    "G5.r02",
+    "G5.14"
+   ],
+   "keep": [
+    "G5.13",
+    "G5.r02",
+    "G5.14"
+   ],
+   "characters": 170,
+   "credits": 75,
+   "plays": 0.325,
+   "mostPlayed": "G5.13",
+   "place": 0.002579,
+   "perCredit": 0.004333,
+   "held": []
+  },
+  {
+   "n": 333,
+   "key": "G3.14",
+   "how": "line",
+   "moment": "G3.m13",
+   "ids": [
+    "G3.14"
+   ],
+   "keep": [
+    "G3.14"
+   ],
+   "characters": 95,
+   "credits": 42,
+   "plays": 0.1042,
+   "mostPlayed": "G3.14",
+   "place": 0.00248,
+   "perCredit": 0.00248,
+   "held": []
+  },
+  {
+   "n": 334,
+   "key": "G3.13",
+   "how": "line",
+   "moment": "G3.m12",
+   "ids": [
+    "G3.13"
+   ],
+   "keep": [
+    "G3.13"
+   ],
+   "characters": 89,
+   "credits": 40,
+   "plays": 0.0992,
+   "mostPlayed": "G3.13",
+   "place": 0.002479,
+   "perCredit": 0.002479,
+   "held": []
+  },
+  {
+   "n": 335,
+   "key": "B9.09",
+   "how": "line",
+   "moment": "B9.m03",
+   "ids": [
+    "B9.09"
+   ],
+   "keep": [
+    "B9.09"
+   ],
+   "characters": 84,
+   "credits": 37,
+   "plays": 0.0917,
+   "mostPlayed": "B9.09",
+   "place": 0.002477,
+   "perCredit": 0.002477,
+   "held": []
+  },
+  {
+   "n": 336,
+   "key": "B7.02",
+   "how": "line",
+   "moment": "B7.m01",
+   "ids": [
+    "B7.02"
+   ],
+   "keep": [
+    "B7.02"
+   ],
+   "characters": 69,
+   "credits": 31,
+   "plays": 0.0742,
+   "mostPlayed": "B7.02",
+   "place": 0.002392,
+   "perCredit": 0.002392,
+   "held": []
+  },
+  {
+   "n": 337,
+   "key": "G1.03",
+   "how": "line",
+   "moment": "G1.m03",
+   "ids": [
+    "G1.03"
+   ],
+   "keep": [
+    "G1.03"
+   ],
+   "characters": 91,
+   "credits": 41,
+   "plays": 0.0958,
+   "mostPlayed": "G1.03",
+   "place": 0.002337,
+   "perCredit": 0.002337,
+   "held": []
+  },
+  {
+   "n": 338,
+   "key": "G5.10",
+   "how": "line",
+   "moment": "G5.m08",
+   "ids": [
+    "G5.10"
+   ],
+   "keep": [
+    "G5.10"
+   ],
+   "characters": 90,
+   "credits": 40,
+   "plays": 0.0925,
+   "mostPlayed": "G5.10",
+   "place": 0.002313,
+   "perCredit": 0.002313,
+   "held": []
+  },
+  {
+   "n": 339,
+   "key": "G5.16",
+   "how": "line",
+   "moment": "G5.m13",
+   "ids": [
+    "G5.16"
+   ],
+   "keep": [
+    "G5.16"
+   ],
+   "characters": 87,
+   "credits": 39,
+   "plays": 0.0892,
+   "mostPlayed": "G5.16",
+   "place": 0.002286,
+   "perCredit": 0.002286,
+   "held": []
+  },
+  {
+   "n": 340,
+   "key": "C11.13",
+   "how": "line",
+   "moment": "C11.m04",
+   "ids": [
+    "C11.13"
+   ],
+   "keep": [
+    "C11.13"
+   ],
+   "characters": 72,
+   "credits": 32,
+   "plays": 0.0692,
+   "mostPlayed": "C11.13",
+   "place": 0.002161,
+   "perCredit": 0.002161,
+   "held": []
+  },
+  {
+   "n": 341,
+   "key": "G2.01",
+   "how": "line",
+   "moment": "G2.m01",
+   "ids": [
+    "G2.01"
+   ],
+   "keep": [
+    "G2.01"
+   ],
+   "characters": 103,
+   "credits": 46,
+   "plays": 0.0983,
+   "mostPlayed": "G2.01",
+   "place": 0.002138,
+   "perCredit": 0.002138,
+   "held": []
+  },
+  {
+   "n": 342,
+   "key": "A3.19",
+   "how": "line",
+   "moment": "A3.m06",
+   "ids": [
+    "A3.19"
+   ],
+   "keep": [
+    "A3.19"
+   ],
+   "characters": 41,
+   "credits": 19,
+   "plays": 0.0367,
+   "mostPlayed": "A3.19",
+   "place": 0.00193,
+   "perCredit": 0.00193,
+   "held": []
+  },
+  {
+   "n": 343,
+   "key": "G5.11",
+   "how": "line",
+   "moment": "G5.m09",
+   "ids": [
+    "G5.11"
+   ],
+   "keep": [
+    "G5.11"
+   ],
+   "characters": 112,
+   "credits": 50,
+   "plays": 0.0942,
+   "mostPlayed": "G5.11",
+   "place": 0.001883,
+   "perCredit": 0.001883,
+   "held": []
+  },
+  {
+   "n": 344,
+   "key": "G1.01",
+   "how": "line",
+   "moment": "G1.m01",
+   "ids": [
+    "G1.01"
+   ],
+   "keep": [
+    "G1.01"
+   ],
+   "characters": 119,
+   "credits": 53,
+   "plays": 0.0975,
+   "mostPlayed": "G1.01",
+   "place": 0.00184,
+   "perCredit": 0.00184,
+   "held": []
+  },
+  {
+   "n": 345,
+   "key": "A11.04",
+   "how": "line",
+   "moment": "A11.m01",
+   "ids": [
+    "A11.04"
+   ],
+   "keep": [
+    "A11.04"
+   ],
+   "characters": 54,
+   "credits": 24,
+   "plays": 0.0333,
+   "mostPlayed": "A11.04",
+   "place": 0.001389,
+   "perCredit": 0.001389,
+   "held": []
+  },
+  {
+   "n": 346,
+   "key": "B4.01",
+   "how": "line",
+   "moment": "B4.m01",
+   "ids": [
+    "B4.01"
+   ],
+   "keep": [
+    "B4.01"
+   ],
+   "characters": 66,
+   "credits": 30,
+   "plays": 0.0383,
+   "mostPlayed": "B4.01",
+   "place": 0.001278,
+   "perCredit": 0.001278,
+   "held": []
+  },
+  {
+   "n": 347,
+   "key": "rest.B13.m01",
+   "how": "scene",
+   "moment": "B13.m01",
+   "ids": [
+    "B13.01",
+    "B13.02"
+   ],
+   "keep": [
+    "B13.01",
+    "B13.02"
+   ],
+   "characters": 113,
+   "credits": 50,
+   "plays": 0.0433,
+   "mostPlayed": "B13.01",
+   "place": 0.000903,
+   "perCredit": 0.000867,
+   "held": []
+  },
+  {
+   "n": 348,
+   "key": "D3.24",
+   "how": "line",
+   "moment": "D3.m05",
+   "ids": [
+    "D3.24"
+   ],
+   "keep": [
+    "D3.24"
+   ],
+   "characters": 56,
+   "credits": 25,
+   "plays": 0.0192,
+   "mostPlayed": "D3.24",
+   "place": 0.000767,
+   "perCredit": 0.000767,
+   "held": []
+  },
+  {
+   "n": 349,
+   "key": "C6.09",
+   "how": "line",
+   "moment": "C6.m03",
+   "ids": [
+    "C6.09"
+   ],
+   "keep": [
+    "C6.09"
+   ],
+   "characters": 40,
+   "credits": 18,
+   "plays": 0.0133,
+   "mostPlayed": "C6.09",
+   "place": 0.000741,
+   "perCredit": 0.000741,
+   "held": []
+  },
+  {
+   "n": 350,
+   "key": "rest.E8.m04",
+   "how": "scene",
+   "moment": "E8.m04",
+   "ids": [
+    "E8.07",
+    "E8.08"
+   ],
+   "keep": [
+    "E8.07",
+    "E8.08"
+   ],
+   "characters": 145,
+   "credits": 64,
+   "plays": 0.0683,
+   "mostPlayed": "E8.07",
+   "place": 0.000729,
+   "perCredit": 0.001068,
+   "held": []
+  },
+  {
+   "n": 351,
+   "key": "A11.01",
+   "how": "line",
+   "moment": "A11.m01",
+   "ids": [
+    "A11.01"
+   ],
+   "keep": [
+    "A11.01"
+   ],
+   "characters": 73,
+   "credits": 33,
+   "plays": 0.02,
+   "mostPlayed": "A11.01",
+   "place": 0.000606,
+   "perCredit": 0.000606,
+   "held": []
+  },
+  {
+   "n": 352,
+   "key": "D3.23",
+   "how": "line",
+   "moment": "D3.m05",
+   "ids": [
+    "D3.23"
+   ],
+   "keep": [
+    "D3.23"
+   ],
+   "characters": 75,
+   "credits": 33,
+   "plays": 0.02,
+   "mostPlayed": "D3.23",
+   "place": 0.000606,
+   "perCredit": 0.000606,
+   "held": []
+  },
+  {
+   "n": 353,
+   "key": "G3.04",
+   "how": "line",
+   "moment": "G3.m03",
+   "ids": [
+    "G3.04"
+   ],
+   "keep": [
+    "G3.04"
+   ],
+   "characters": 60,
+   "credits": 27,
+   "plays": 0.0158,
+   "mostPlayed": "G3.04",
+   "place": 0.000586,
+   "perCredit": 0.000586,
+   "held": []
+  },
+  {
+   "n": 354,
+   "key": "C6.10",
+   "how": "line",
+   "moment": "C6.m03",
+   "ids": [
+    "C6.10"
+   ],
+   "keep": [
+    "C6.10"
+   ],
+   "characters": 26,
+   "credits": 12,
+   "plays": 0.0017,
+   "mostPlayed": "C6.10",
+   "place": 0.000139,
+   "perCredit": 0.000139,
+   "held": []
+  },
+  {
+   "n": 355,
+   "key": "B4.04",
+   "how": "line",
+   "moment": "B4.m02",
+   "ids": [
+    "B4.04"
+   ],
+   "keep": [
+    "B4.04"
+   ],
+   "characters": 59,
+   "credits": 26,
+   "plays": 0.0008,
+   "mostPlayed": "B4.04",
+   "place": 0.000032,
+   "perCredit": 0.000032,
+   "held": []
+  },
+  {
+   "n": 356,
+   "key": "F1.43",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.43"
+   ],
+   "keep": [
+    "F1.43"
+   ],
+   "characters": 11,
+   "credits": 5,
+   "plays": 0,
+   "mostPlayed": "F1.43",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 357,
+   "key": "F1.42",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.42"
+   ],
+   "keep": [
+    "F1.42"
+   ],
+   "characters": 12,
+   "credits": 6,
+   "plays": 0,
+   "mostPlayed": "F1.42",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 358,
+   "key": "F1.07",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.07"
+   ],
+   "keep": [
+    "F1.07"
+   ],
+   "characters": 18,
+   "credits": 8,
+   "plays": 0,
+   "mostPlayed": "F1.07",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 359,
+   "key": "F1.18",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.18"
+   ],
+   "keep": [
+    "F1.18"
+   ],
+   "characters": 16,
+   "credits": 8,
+   "plays": 0,
+   "mostPlayed": "F1.18",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 360,
+   "key": "F1.22",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.22"
+   ],
+   "keep": [
+    "F1.22"
+   ],
+   "characters": 18,
+   "credits": 8,
+   "plays": 0,
+   "mostPlayed": "F1.22",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 361,
+   "key": "F1.26",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.26"
+   ],
+   "keep": [
+    "F1.26"
+   ],
+   "characters": 17,
+   "credits": 8,
+   "plays": 0,
+   "mostPlayed": "F1.26",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 362,
+   "key": "F1.45",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.45"
+   ],
+   "keep": [
+    "F1.45"
+   ],
+   "characters": 18,
+   "credits": 8,
+   "plays": 0,
+   "mostPlayed": "F1.45",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 363,
+   "key": "F1.20",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.20"
+   ],
+   "keep": [
+    "F1.20"
+   ],
+   "characters": 20,
+   "credits": 9,
+   "plays": 0,
+   "mostPlayed": "F1.20",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 364,
+   "key": "F1.23",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.23"
+   ],
+   "keep": [
+    "F1.23"
+   ],
+   "characters": 19,
+   "credits": 9,
+   "plays": 0,
+   "mostPlayed": "F1.23",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 365,
+   "key": "F1.31",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.31"
+   ],
+   "keep": [
+    "F1.31"
+   ],
+   "characters": 20,
+   "credits": 9,
+   "plays": 0,
+   "mostPlayed": "F1.31",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 366,
+   "key": "F1.37",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.37"
+   ],
+   "keep": [
+    "F1.37"
+   ],
+   "characters": 20,
+   "credits": 9,
+   "plays": 0,
+   "mostPlayed": "F1.37",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 367,
+   "key": "F1.19",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.19"
+   ],
+   "keep": [
+    "F1.19"
+   ],
+   "characters": 22,
+   "credits": 10,
+   "plays": 0,
+   "mostPlayed": "F1.19",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 368,
+   "key": "F1.32",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.32"
+   ],
+   "keep": [
+    "F1.32"
+   ],
+   "characters": 22,
+   "credits": 10,
+   "plays": 0,
+   "mostPlayed": "F1.32",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 369,
+   "key": "F1.34",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.34"
+   ],
+   "keep": [
+    "F1.34"
+   ],
+   "characters": 21,
+   "credits": 10,
+   "plays": 0,
+   "mostPlayed": "F1.34",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 370,
+   "key": "F1.08",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.08"
+   ],
+   "keep": [
+    "F1.08"
+   ],
+   "characters": 23,
+   "credits": 11,
+   "plays": 0,
+   "mostPlayed": "F1.08",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 371,
+   "key": "F1.13",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.13"
+   ],
+   "keep": [
+    "F1.13"
+   ],
+   "characters": 23,
+   "credits": 11,
+   "plays": 0,
+   "mostPlayed": "F1.13",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 372,
+   "key": "H2.04",
+   "how": "line",
+   "moment": "H2.m03",
+   "ids": [
+    "H2.04"
+   ],
+   "keep": [
+    "H2.04"
+   ],
+   "characters": 24,
+   "credits": 11,
+   "plays": 0,
+   "mostPlayed": "H2.04",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 373,
+   "key": "C1.03",
+   "how": "line",
+   "moment": "C1.m02",
+   "ids": [
+    "C1.03"
+   ],
+   "keep": [
+    "C1.03"
+   ],
+   "characters": 27,
+   "credits": 12,
+   "plays": 0,
+   "mostPlayed": "C1.03",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 374,
+   "key": "F1.06",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.06"
+   ],
+   "keep": [
+    "F1.06"
+   ],
+   "characters": 27,
+   "credits": 12,
+   "plays": 0,
+   "mostPlayed": "F1.06",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 375,
+   "key": "F1.11",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.11"
+   ],
+   "keep": [
+    "F1.11"
+   ],
+   "characters": 28,
+   "credits": 13,
+   "plays": 0,
+   "mostPlayed": "F1.11",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 376,
+   "key": "F1.24",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.24"
+   ],
+   "keep": [
+    "F1.24"
+   ],
+   "characters": 28,
+   "credits": 13,
+   "plays": 0,
+   "mostPlayed": "F1.24",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 377,
+   "key": "F1.27",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.27"
+   ],
+   "keep": [
+    "F1.27"
+   ],
+   "characters": 28,
+   "credits": 13,
+   "plays": 0,
+   "mostPlayed": "F1.27",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 378,
+   "key": "F1.46",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.46"
+   ],
+   "keep": [
+    "F1.46"
+   ],
+   "characters": 29,
+   "credits": 13,
+   "plays": 0,
+   "mostPlayed": "F1.46",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 379,
+   "key": "F1.05",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.05"
+   ],
+   "keep": [
+    "F1.05"
+   ],
+   "characters": 30,
+   "credits": 14,
+   "plays": 0,
+   "mostPlayed": "F1.05",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 380,
+   "key": "F1.25",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.25"
+   ],
+   "keep": [
+    "F1.25"
+   ],
+   "characters": 31,
+   "credits": 14,
+   "plays": 0,
+   "mostPlayed": "F1.25",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 381,
+   "key": "F1.30",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.30"
+   ],
+   "keep": [
+    "F1.30"
+   ],
+   "characters": 31,
+   "credits": 14,
+   "plays": 0,
+   "mostPlayed": "F1.30",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 382,
+   "key": "F1.38",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.38"
+   ],
+   "keep": [
+    "F1.38"
+   ],
+   "characters": 30,
+   "credits": 14,
+   "plays": 0,
+   "mostPlayed": "F1.38",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 383,
+   "key": "F1.39",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.39"
+   ],
+   "keep": [
+    "F1.39"
+   ],
+   "characters": 31,
+   "credits": 14,
+   "plays": 0,
+   "mostPlayed": "F1.39",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 384,
+   "key": "F1.14",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.14"
+   ],
+   "keep": [
+    "F1.14"
+   ],
+   "characters": 33,
+   "credits": 15,
+   "plays": 0,
+   "mostPlayed": "F1.14",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 385,
+   "key": "F1.40",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.40"
+   ],
+   "keep": [
+    "F1.40"
+   ],
+   "characters": 34,
+   "credits": 15,
+   "plays": 0,
+   "mostPlayed": "F1.40",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 386,
+   "key": "F1.01",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.01"
+   ],
+   "keep": [
+    "F1.01"
+   ],
+   "characters": 36,
+   "credits": 16,
+   "plays": 0,
+   "mostPlayed": "F1.01",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 387,
+   "key": "F1.04",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.04"
+   ],
+   "keep": [
+    "F1.04"
+   ],
+   "characters": 37,
+   "credits": 17,
+   "plays": 0,
+   "mostPlayed": "F1.04",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 388,
+   "key": "F1.17",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.17"
+   ],
+   "keep": [
+    "F1.17"
+   ],
+   "characters": 37,
+   "credits": 17,
+   "plays": 0,
+   "mostPlayed": "F1.17",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 389,
+   "key": "F1.35",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.35"
+   ],
+   "keep": [
+    "F1.35"
+   ],
+   "characters": 38,
+   "credits": 17,
+   "plays": 0,
+   "mostPlayed": "F1.35",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 390,
+   "key": "F1.02",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.02"
+   ],
+   "keep": [
+    "F1.02"
+   ],
+   "characters": 39,
+   "credits": 18,
+   "plays": 0,
+   "mostPlayed": "F1.02",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 391,
+   "key": "F1.09",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.09"
+   ],
+   "keep": [
+    "F1.09"
+   ],
+   "characters": 39,
+   "credits": 18,
+   "plays": 0,
+   "mostPlayed": "F1.09",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 392,
+   "key": "F1.21",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.21"
+   ],
+   "keep": [
+    "F1.21"
+   ],
+   "characters": 40,
+   "credits": 18,
+   "plays": 0,
+   "mostPlayed": "F1.21",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 393,
+   "key": "F1.41",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.41"
+   ],
+   "keep": [
+    "F1.41"
+   ],
+   "characters": 40,
+   "credits": 18,
+   "plays": 0,
+   "mostPlayed": "F1.41",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 394,
+   "key": "F1.12",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.12"
+   ],
+   "keep": [
+    "F1.12"
+   ],
+   "characters": 41,
+   "credits": 19,
+   "plays": 0,
+   "mostPlayed": "F1.12",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 395,
+   "key": "F1.16",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.16"
+   ],
+   "keep": [
+    "F1.16"
+   ],
+   "characters": 42,
+   "credits": 19,
+   "plays": 0,
+   "mostPlayed": "F1.16",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 396,
+   "key": "F1.29",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.29"
+   ],
+   "keep": [
+    "F1.29"
+   ],
+   "characters": 41,
+   "credits": 19,
+   "plays": 0,
+   "mostPlayed": "F1.29",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 397,
+   "key": "F1.36",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.36"
+   ],
+   "keep": [
+    "F1.36"
+   ],
+   "characters": 42,
+   "credits": 19,
+   "plays": 0,
+   "mostPlayed": "F1.36",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 398,
+   "key": "F1.44",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.44"
+   ],
+   "keep": [
+    "F1.44"
+   ],
+   "characters": 44,
+   "credits": 20,
+   "plays": 0,
+   "mostPlayed": "F1.44",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 399,
+   "key": "H2.05",
+   "how": "line",
+   "moment": "H2.m04",
+   "ids": [
+    "H2.05"
+   ],
+   "keep": [
+    "H2.05"
+   ],
+   "characters": 45,
+   "credits": 20,
+   "plays": 0,
+   "mostPlayed": "H2.05",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 400,
+   "key": "F1.28",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.28"
+   ],
+   "keep": [
+    "F1.28"
+   ],
+   "characters": 46,
+   "credits": 21,
+   "plays": 0,
+   "mostPlayed": "F1.28",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 401,
+   "key": "F1.03",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.03"
+   ],
+   "keep": [
+    "F1.03"
+   ],
+   "characters": 50,
+   "credits": 22,
+   "plays": 0,
+   "mostPlayed": "F1.03",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 402,
+   "key": "F1.10",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.10"
+   ],
+   "keep": [
+    "F1.10"
+   ],
+   "characters": 48,
+   "credits": 22,
+   "plays": 0,
+   "mostPlayed": "F1.10",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 403,
+   "key": "F1.15",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.15"
+   ],
+   "keep": [
+    "F1.15"
+   ],
+   "characters": 51,
+   "credits": 23,
+   "plays": 0,
+   "mostPlayed": "F1.15",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 404,
+   "key": "F1.33",
+   "how": "line",
+   "moment": null,
+   "ids": [
+    "F1.33"
+   ],
+   "keep": [
+    "F1.33"
+   ],
+   "characters": 52,
+   "credits": 23,
+   "plays": 0,
+   "mostPlayed": "F1.33",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 405,
+   "key": "H2.07",
+   "how": "line",
+   "moment": "H2.m06",
+   "ids": [
+    "H2.07"
+   ],
+   "keep": [
+    "H2.07"
+   ],
+   "characters": 78,
+   "credits": 35,
+   "plays": 0,
+   "mostPlayed": "H2.07",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 406,
+   "key": "H2.08",
+   "how": "line",
+   "moment": "H2.m06",
+   "ids": [
+    "H2.08"
+   ],
+   "keep": [
+    "H2.08"
+   ],
+   "characters": 79,
+   "credits": 35,
+   "plays": 0,
+   "mostPlayed": "H2.08",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 407,
+   "key": "H2.01",
+   "how": "line",
+   "moment": "H2.m01",
+   "ids": [
+    "H2.01"
+   ],
+   "keep": [
+    "H2.01"
+   ],
+   "characters": 82,
+   "credits": 37,
+   "plays": 0,
+   "mostPlayed": "H2.01",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 408,
+   "key": "H2.03",
+   "how": "line",
+   "moment": "H2.m02",
+   "ids": [
+    "H2.03"
+   ],
+   "keep": [
+    "H2.03"
+   ],
+   "characters": 100,
+   "credits": 44,
+   "plays": 0,
+   "mostPlayed": "H2.03",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 409,
+   "key": "H2.06",
+   "how": "line",
+   "moment": "H2.m05",
+   "ids": [
+    "H2.06"
+   ],
+   "keep": [
+    "H2.06"
+   ],
+   "characters": 99,
+   "credits": 44,
+   "plays": 0,
+   "mostPlayed": "H2.06",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 410,
+   "key": "G5.15",
+   "how": "line",
+   "moment": "G5.m12",
+   "ids": [
+    "G5.15"
+   ],
+   "keep": [
+    "G5.15"
+   ],
+   "characters": 105,
+   "credits": 47,
+   "plays": 0,
+   "mostPlayed": "G5.15",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 411,
+   "key": "H2.02",
+   "how": "line",
+   "moment": "H2.m02",
+   "ids": [
+    "H2.02"
+   ],
+   "keep": [
+    "H2.02"
+   ],
+   "characters": 106,
+   "credits": 47,
+   "plays": 0,
+   "mostPlayed": "H2.02",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  },
+  {
+   "n": 412,
+   "key": "rest.D1.m15",
+   "how": "scene",
+   "moment": "D1.m15",
+   "ids": [
+    "D1.164",
+    "D1.165",
+    "D1.166"
+   ],
+   "keep": [
+    "D1.164",
+    "D1.165",
+    "D1.166"
+   ],
+   "characters": 134,
+   "credits": 59,
+   "plays": 0,
+   "mostPlayed": "D1.164",
+   "place": 0,
+   "perCredit": 0,
+   "held": []
+  }
+ ]
+}

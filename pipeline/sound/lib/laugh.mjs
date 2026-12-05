@@ -170,3 +170,109 @@ export const laughLevel = ({ truePeakDb, lufs, samplePeakDb, clipRuns, seconds }
 
 /** The runs of the cut, as the marks count them (for the reports: each take's readings side by side). */
 export const laughRuns = (mono, rate) => soundRuns(mono, rate, NOTE_MARKS.runJoinSeconds, NOTE_MARKS.runWithinDb, RUNS_BY.level);
+
+/**
+ * The laugh's pulses, for a row that has no word to hang a mouth on (the lead's mail B511, Dec 5, 2026: "the timing
+ * record of a row with no word carries the laugh's pulses, MEASURED from the cut (each pulse's start, peak and end in
+ * seconds, and its level), under the name `pulses`").
+ *
+ * The measure: the cut in the marks' own slices (NOTE_MARKS.runSliceSeconds, 10 ms, each slice's RMS), evened over
+ * `smooth` slices side by side so that one cycle of the voice's pitch is not read as a pulse. A slice sounds when it
+ * is within NOTE_MARKS.runWithinDb (25 dB) of the loudest evened slice: the line the marks' runs are counted by. Inside
+ * each unbroken stretch of sounding slices every local top is a pulse of its own only where the level between it and
+ * the next top falls `dipDb` or more under the lower of the two; tops parted by less are one pulse (the smallest
+ * dip is taken away first). A pulse runs from the lowest slice before its top to the lowest slice after it, or to the
+ * stretch's edge. `smooth` (3 slices, 30 ms) and `dipDb` (6 dB, half the pressure) are this owner's numbers: the kit
+ * has none for a pulse. Nobody has heard whether a pulse found this way is a "ha".
+ *
+ * Returns [{ start, peak, end, level, underLoudest }]: seconds from the start of the cut, rounded to 10 ms; `level`
+ * is the top's evened RMS in dB against full scale, `underLoudest` the same against the loudest pulse of the cut. Pure.
+ */
+export const PULSES = { smoothSlices: 3, dipDb: 6 };
+export const PULSES_BY = `slices of ${NOTE_MARKS.runSliceSeconds * 1000} ms by RMS, evened over ${PULSES.smoothSlices} slices; a slice sounds within ${NOTE_MARKS.runWithinDb} dB of the loudest; two tops are two pulses where the level between them falls ${PULSES.dipDb} dB or more under the lower top (pipeline/sound/lib/laugh.mjs, laughPulses)`;
+export const laughPulses = (mono, rate, { smooth = PULSES.smoothSlices, dipDb = PULSES.dipDb } = {}) => {
+  const { sec, levels } = levelSlices(mono, rate);
+  const n = levels.length;
+  const half = Math.floor(smooth / 2);
+  const even = new Float64Array(n);
+  let top = 0;
+  for (let i = 0; i < n; i++) {
+    let sum = 0;
+    let count = 0;
+    for (let j = Math.max(0, i - half); j <= Math.min(n - 1, i + half); j++) {
+      sum += levels[j] * levels[j];
+      count++;
+    }
+    even[i] = Math.sqrt(sum / count);
+    if (even[i] > top) top = even[i];
+  }
+  if (!(top > 0)) return [];
+  const dB = (x) => 20 * Math.log10(Math.max(x, 1e-12));
+  const floor = top * Math.pow(10, -NOTE_MARKS.runWithinDb / 20);
+  const total = mono.length / rate;
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const out = [];
+  let from = -1;
+  for (let i = 0; i <= n; i++) {
+    const sounds = i < n && even[i] >= floor;
+    if (sounds && from < 0) from = i;
+    if (sounds || from < 0) continue;
+    const to = i; // the stretch is [from, to)
+    // The tops and the lowest slice between each pair, in order.
+    const tops = [];
+    for (let k = from; k < to; k++) {
+      const left = k === from ? -Infinity : even[k - 1];
+      const right = k === to - 1 ? -Infinity : even[k + 1];
+      if (even[k] > left && even[k] >= right) tops.push(k);
+    }
+    const lows = [];
+    for (let t = 0; t + 1 < tops.length; t++) {
+      let low = tops[t];
+      for (let k = tops[t]; k <= tops[t + 1]; k++) if (even[k] < even[low]) low = k;
+      lows.push(low);
+    }
+    // Take away the smallest dip until every dip left is `dipDb` or more under the lower of its two tops.
+    for (;;) {
+      let at = -1;
+      let least = Infinity;
+      for (let t = 0; t < lows.length; t++) {
+        const dip = dB(Math.min(even[tops[t]], even[tops[t + 1]])) - dB(even[lows[t]]);
+        if (dip < dipDb - 1e-9 && dip < least) {
+          least = dip;
+          at = t;
+        }
+      }
+      if (at < 0) break;
+      // The two tops become one: the higher stays. The lows on its far sides stay as they are.
+      const gone = even[tops[at]] >= even[tops[at + 1]] ? at + 1 : at;
+      tops.splice(gone, 1);
+      lows.splice(at, 1);
+      // The low now between the kept top and its new neighbour, on the side the lost top stood, is the lower of the
+      // two lows that lay around the lost top: read it again from the slices.
+      for (let t = Math.max(0, at - 1); t < Math.min(lows.length, at + 1); t++) {
+        let low = tops[t];
+        for (let k = tops[t]; k <= tops[t + 1]; k++) if (even[k] < even[low]) low = k;
+        lows[t] = low;
+      }
+    }
+    for (let t = 0; t < tops.length; t++) {
+      const a = t === 0 ? from : lows[t - 1];
+      const b = t === tops.length - 1 ? to : lows[t];
+      out.push({ start: r2(a * sec), peak: r2(Math.min(total, (tops[t] + 0.5) * sec)), end: r2(Math.min(total, b * sec)), level: Math.round(dB(even[tops[t]]) * 10) / 10 });
+    }
+    from = -1;
+  }
+  const loudest = Math.max(...out.map((p) => p.level));
+  return out.map((p) => ({ ...p, underLoudest: Math.round((loudest - p.level) * 10) / 10 }));
+};
+
+/** The two fields a timing record of a laugh with no word carries: `pulses` and how they were measured. */
+export const pulsesFields = (mono, rate) => ({
+  pulses: laughPulses(mono, rate),
+  pulsesBy: {
+    how: PULSES_BY,
+    times: "seconds from the start of this file, to 10 ms: where the pulse starts, where it is loudest (peak), where it ends",
+    level: "the pulse's loudest evened slice, RMS, in dB against full scale, read on the cut before the ship's level (the shipped file is lower by the ship's gain, the same for every pulse); underLoudest is how far that is under the loudest pulse of this file, and holds at any gain",
+    note: "MEASURED from the cut. The row has no word, so this is what a face can wear (the lead's mail B511, Dec 5, 2026). Whether each pulse is heard as a beat of the laugh is UNKNOWN: nobody has heard it.",
+  },
+});
