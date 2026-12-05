@@ -37,3 +37,22 @@ Asked of the table's own `orderChoice(list, item)` for each of the menu's 18 thi
 Three orders lie by the floor, the most the cap lets lie there. So for 16 of the 18 things the cap's answer on
 that night is "waits, and the missing room is the floor's"; for the lighter and the dice it is "waits" for the
 whole count.
+
+## The ten nights counted before the take-off and with it (B930, 5; B951, 3)
+
+From commit 54f14d944cb454cfe9f8631f9294d6876c09cd9c, tree clean, the list read (411 items) in every run. Files: `54f14d94/nights/<run>-<none|standin>/`. `none` is the engine as built (no mayTakeOff: nothing can be named). `standin` is a stand-in for the table in the tool alone: mayTakeOff yes for every thing, the named thing away 196 ticks after its naming, no arm drawn. In view = within 61 degrees of straight ahead of the head on the tick the thing was named to go (the cap itself names nothing within 70).
+
+| run | take-off | orders | served | dropped by the guard | served that waited | longest wait of a served order (s) | things named to go by the cap | of them within 61 degrees | within 70 degrees | nearest (degrees) | came of an order not served | take-offs named | taken off | most standing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| nine-3600 | none | 68 | 68 | 0 | 0 | 0 | 13 | 0 | 0 | 74 | 0 | 0 | 0 | 8 |
+| nine-3600 | standin | 68 | 68 | 0 | 0 | 0 | 13 | 0 | 0 | 74 | 0 | 0 | 0 | 8 |
+| nine-end | none | 68 | 68 | 0 | 0 | 0 | 13 | 0 | 0 | 74 | 0 | 0 | 0 | 8 |
+| nine-end | standin | 68 | 68 | 0 | 0 | 0 | 13 | 0 | 0 | 74 | 0 | 0 | 0 | 8 |
+| all-end | none | 184 | 102 | 82 | 0 | 0 | 47 | 0 | 0 | 71.3 | 0 | 0 | 0 | 8 |
+| all-end | standin | 118 | 113 | 5 | 3 | 22.25 | 56 | 0 | 0 | 71.3 | 0 | 4 | 4 | 8 |
+| all-end-lookround | none | 121 | 111 | 8 | 44 | 28.43 | 65 | 0 | 0 | 72.8 | 0 | 0 | 0 | 8 |
+| all-end-lookround | standin | 118 | 109 | 7 | 44 | 15.7 | 57 | 0 | 0 | 72.1 | 0 | 4 | 4 | 8 |
+
+The take-offs of the stand-in, each: all-end, seed 1: bought.1 named on tick 12,631 (the field null again on 12,859), bought.2 on 23,984, bought.3 on 24,213, bought.4 on 26,730. all-end-lookround: seed 1 bought.1 on tick 2,972; seed 3 bought.2 on 5,177; seed 4 bought.1 on 2,320 and bought.1.2 on 5,001. Each was done 228 ticks after its naming; none was taken by the player, given up or ended by its order leaving.
+
+A night with a take-off is not the same night after it: all-end seed 1 ends on tick 59,061 with none (98 orders, 16 served, 82 dropped by the guard) and on tick 35,144 with the stand-in (32 orders, 27 served, 5 dropped by the guard). The other nine nights of all-end have the same length in ticks and the same count of orders and of dropped orders with and without (nothing was named on them).
