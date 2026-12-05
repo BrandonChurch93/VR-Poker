@@ -1,0 +1,68 @@
+# The bought things' models against the boxes of their kinds (the lead's B693)
+
+`src/scenes/table/kinds.ts` holds one box a kind (`size`, metres: across x, up y, along z). `src/shop/draw3d.ts` (`buildThingModel`) draws the shop's model of a bought thing at ONE scale, the one that makes the model's longest side the box's longest side, with its foot on the box's foot. The other two sides were whatever the model was made at.
+
+## Before (MEASURED on `1aec6022`, and by Sal's scene's builder on `630ba14f`: the same nine numbers)
+
+Sides in mm, x, y, z. The other nine kinds are within 0.7 mm on every side.
+
+| Kind | Drawn | Box in `kinds.ts` | Drawn less box |
+| --- | --- | --- | --- |
+| extinguisher | 195.4, 380.0, 133.6 | 130, 380, 130 | +65.4, 0, +3.6 |
+| whiskey_bottle | 117.6, 280.0, 117.6 | 92, 280, 92 | +25.6, 0, +25.6 |
+| peanut_bowl | 128.0, 70.3, 126.7 | 128, 50, 128 | 0, +20.3, -1.3 |
+| beer_bottle | 70.5, 230.0, 71.6 | 60, 230, 60 | +10.5, 0, +11.6 |
+| lighter | 57.1, 69.4, 16.1 | 68.4, 69.4, 13 | -11.3, 0, +3.1 |
+| dart | 23.1, 20.2, 140.0 | 12, 12, 140 | +11.1, +8.2, 0 |
+| glass | 74.3, 85.0, 73.5 | 78, 85, 78 | -3.7, 0, -4.5 |
+| quarters | 70.0, 28.7, 28.7 | 70, 24.3, 24.3 | 0, +4.4, +4.4 |
+| bottle_rocket | 280.0, 37.6, 37.6 | 280, 40, 40 | 0, -2.4, -2.4 |
+
+## Does any of them stand off the felt or sink into it
+
+- As served, standing or lying as its kind's row says: none. The model's foot is put on the box's foot, and `tests/shop.things3d.test.ts` holds the foot within 0.01 mm of the felt for all eighteen.
+- Tipped over or rolled, the box lies on the felt and the model is wider or slimmer than it by half the difference (reckoned from the table above, not drawn): the whiskey bottle 12.8 mm into the felt, the beer bottle 5.2 to 5.8 in, the extinguisher 32.7 in on its lever's side, a rolled roll of quarters up to 4.4 in; the glass 1.9 to 2.2 off it, a bottle rocket turned over 2.4 off it.
+- Upward: the peanuts stood 20.3 mm and a dart's flight 8.2 mm above their boxes.
+
+## What reads the box
+
+All of it is the table's and the hands' code; none of it reads the shop's model.
+
+- `src/scenes/table/bought.ts`: the height a thing is served at, the sweep that finds it a place, the rows of three darts.
+- `src/scenes/table/landing.ts`: the footprint on the felt, the arc of the serve, the height of a top a thing is set on.
+- `src/scenes/table/things.ts` (`halfOf`, `radiusOf`): what a thing knocks against, the rail, whether a point is inside it, how low it lies when tipped.
+- `src/scenes/table/queries.ts`: the reach, a push, tipping.
+- `src/scenes/table/glass.ts`, `draw.ts`: the drink's level, and the table's own plain piece for a thing that is not bought.
+- `src/hands/table-port.ts` (`radiusOf`, `halfOf`): where the fingers close for the hold.
+- The shop's own effects read the box too, not the model (`pointOfThing` in `src/shop/things.ts`: the flare's burning end).
+
+## Which of the two is right against the real thing (real sizes STATED from the makers' pages, not measured)
+
+| Kind | Real thing | Right | Done here |
+| --- | --- | --- | --- |
+| whiskey_bottle | 750 ml bottle: 75 to 90 across, 280 to 330 high ([Kandacork](https://www.kandacork.com/whisky-bottle-dimensions-guide-700ml-750ml-custom-specs/)) | the box (92); 117.6 is wider than any | model to the box |
+| beer_bottle | longneck 12 oz: 61 across, 228.6 high ([Wine & Beer Supply](https://www.wineandbeersupply.com/collections/beer-bottles/products/12-oz-longneck-beer-bottle)) | the box (60) | model to the box |
+| lighter | flip-top, closed: 38.1 wide, 57.2 high, 12.7 deep ([Zippo](https://www.zippo.com/products/classic-high-polish-brass)); the kind is one standing with its lid open | the box (13 deep; the model was 16.1) | model to the box |
+| quarters | a quarter is 24.26 across; a roll of 40 is 70 long ([JM Bullion](https://www.jmbullion.com/investing-guide/numismatics/facts-about-rolled-currency/)) | the box (24.3) | model to the box |
+| glass | no source read; the box is the size of the table's own glass | the box, so a bought glass is the size of the others on the table | model to the box |
+| bottle_rocket | no source read | the box is what is held; 2.4 mm | model to the box |
+| peanut_bowl | no source read | the box is what a thing set on top of it rests at | model to the box (the bowl lower, the shells in its mouth) |
+| dart | 127 to 178 long, barrel 6 to 8 across, a standard flight about 40 across ([Dimensions.com](https://www.dimensions.com/element/darts), [Skipjack](https://www.skipjackdarts.com/steel-tip-darts-measurements-complete-guide-by-skipjack.html)) | neither whole: the box is near the barrel, the model near a small flight | NOT changed; see below |
+| extinguisher | 2.5 lb ABC: 375 high, 124 wide with its lever, tank 86 across ([Buckeye](https://buckeyef.com/wp-content/uploads/2019/01/2.5-LB-ABC-13315.pdf)) | neither: the model's tank is about 132 across, and a round box of 130 cannot hold a tank and a lever and hose on one side | NOT changed; see below |
+
+## What was changed (in `src/shop/props3d.ts` alone)
+
+- Six kinds that are round across their long side, or a bowl, have their two shorter sides stretched to the box when the room's model is built (`FITTED_ACROSS`, `fitAcross` in `buildShopKindMesh`): whiskey_bottle, beer_bottle, glass, quarters, bottle_rocket, peanut_bowl. The stretch goes into the shapes' own corners and normals; the model's scale stays one number.
+- The lighter in the room is built to its box (`buildLighter(true)`): the case 12 deep where it was 16, the lid swung open to 2.1345 where it was 1.85.
+- The bowl of peanuts in the room is built to its box (`buildPeanuts(true)`): the foot and the body lower, the shells in the mouth of the bowl.
+- The card's pictures are the models as they were made (`buildShopPropMesh`): held by the test for the lighter and the peanuts.
+- Triangles and shapes of every model are the same as before.
+
+After (MEASURED by `tests/shop.things3d.test.ts`, both tiers, which passed with the shop's 40 test files): sixteen kinds within 1.0 mm on every side (the largest: hairspray 0.7 in z, flare 0.6 in z, camera 0.5 in y); the seven changed here within 0.05 mm.
+
+## The dart and the extinguisher: proposed, not done
+
+Both need a number in `src/scenes/table/kinds.ts`, which is the table's file. The test holds both at what was measured (dart +11.1, +8.2, 0; extinguisher +65.4, 0, +3.6), so neither moves unseen.
+
+- dart: box `[0.012, 0.012, 0.14]`. Proposed: `[0.022, 0.022, 0.14]`, the model's flights then brought to 22 by the same stretch (1.1 mm and 1.8 mm). The other way, the model to a 12 mm box, makes flights of 12 mm, less than a third of a real one. What the box change would move (reckoned from how the files above read the box, not run): three darts served in a row would stand further apart by the 10 mm, and a dart lying on the felt would lie 5 mm higher, on its flights.
+- extinguisher: box `[0.13, 0.38, 0.13]`, a disc. Proposed: the model's tank made 86/375 of its height across (about 87 mm), and the box `[0.125, 0.38, 0.09]` as a box, lever and hose along x. The other way, the model squeezed into a 130 round, bends the lever and hose into the tank's outline. What the box change would move (reckoned the same way, not run): the hold and the knock would be on 125 by 90 instead of a 130 round, and tipped over it would lie 20 mm lower.

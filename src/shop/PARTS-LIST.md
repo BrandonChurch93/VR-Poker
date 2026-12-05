@@ -43,7 +43,10 @@ section 9 was not sent by this builder (an earlier builder's commit `c94ea656` n
 `out/shop/VR Poker - The Buy Menu And Its Things 01 - 2400x1792.jpg` is on the branch from then; whether it was
 sent or scored is UNKNOWN) and this builder knows of no score of the unit; four are larger than their kind's row by more than 1 mm, as the drawer sizes them (measured again on
 `5297bc02` from `buildShopKindMesh` and `KINDS`): the extinguisher 65.4 mm in x and 3.6 mm in z, the peanut
-bowl 20.3 mm up, a dart 11.1 mm in x and 8.2 mm up, the lighter 8.9 mm in x; the other eight are within 0.7 mm.
+bowl 20.3 mm up, a dart 11.1 mm in x and 8.2 mm up, the lighter 8.9 mm in x; the other eight are within 0.7 mm. Since the lead's B693 (`src/shop/SIZES.md`) sixteen of the eighteen kinds are within 1.0 mm of their
+kind's row on every side (the peanut bowl and the lighter among them), held by `tests/shop.things3d.test.ts`; the dart
+(11.1 mm in x, 8.2 mm up) and the extinguisher (65.4 mm in x, 3.6 mm in z) are as they were, their rows in the table's
+`kinds.ts` being proposed to the lead.
 
 ## Not built: 26 rows
 

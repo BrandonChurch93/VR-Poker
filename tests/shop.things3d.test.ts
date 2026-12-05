@@ -30,11 +30,11 @@ import {
 } from "../src/shop/things";
 import { SHOP_DRAWN_ITEMS, tableStandIn, testPlaceOf } from "./shop.things-helper";
 
-const makeStage = (): Stage => {
+const makeStage = (tier: "rough" | "film" = "rough"): Stage => {
   const scene = new THREE.Scene();
   const root = new THREE.Group();
   scene.add(root);
-  return { scene, root, tier: "rough", standIn: () => {} } as unknown as Stage;
+  return { scene, root, tier, standIn: () => {} } as unknown as Stage;
 };
 const ctx = { config } as unknown as Ctx;
 const frame = (n = 0): FrameInfo => ({ frame: n, dt: 1 / 60, t: n / 60, diagnostic: "none" }) as unknown as FrameInfo;
@@ -140,6 +140,68 @@ describe("the shop's models at the pose of their things", () => {
     // closes on and what lies on the felt: a model that is far past it would be drawn through its neighbours.
     expect(worstOver).toBeLessThan(0.07);
     drawer.dispose();
+  });
+
+  // The lead's B693 (Dec 5, 2026): a bought thing is drawn at the size the table holds for its kind, on every
+  // side and not on its longest alone. The table's box is what a hand closes on, what is set down on the felt
+  // and what knocks against its neighbours; a model stouter than it is drawn through them, and one that lies
+  // over sinks into the felt by half of what it is wider. Seven kinds were brought to their boxes in
+  // src/shop/props3d.ts (the whiskey bottle, the beer bottle, the glass, the roll of quarters, the bottle rocket,
+  // the lighter, the bowl of peanuts). TWO ARE NOT, and stand here at what was measured so that neither moves
+  // unseen: the dart (its flights are wider than the 12 mm of its box) and the extinguisher (its lever and hose
+  // reach past a 130 mm round). For both the box is the side that is off the real thing or cannot hold it, and
+  // the box is the table's file: proposed to the lead, not changed here.
+  it("each kind's model is its kind's box within 1.0 mm on every side, on both tiers; the dart and the extinguisher stand as measured until their boxes are ruled", () => {
+    const WAITING: Readonly<Record<string, readonly [number, number, number]>> = { dart: [11.1, 8.2, 0], extinguisher: [65.4, 0, 3.6] };
+    const rows: string[] = [];
+    for (const tier of ["rough", "film"] as const) {
+      const stage = makeStage(tier);
+      const drawer = buildShopScene(stage, ctx);
+      const world = newWorld();
+      SHOP_DRAWN_ITEMS.forEach((item, i) => {
+        const kind = BOUGHT[item].kind;
+        makeThing(world.things, kind, testPlaceOf(i, kind).p, { id: `bought.${i + 1}`, owner: "You", data: { bought: `bought.${i + 1}` } });
+      });
+      drawer.draw(world, frame(1), closed, 500);
+      expect(drawer.activePropsGroup.children).toHaveLength(18);
+      const seen: string[] = [];
+      for (const model of drawer.activePropsGroup.children) {
+        const t = world.things.list.find((x) => x.id === model.userData.thing) as Thing;
+        const want = KINDS[t.kind].size;
+        const size = boxInThingFrame(model, t).getSize(new THREE.Vector3()).toArray();
+        const offMm = [0, 1, 2].map((a) => (size[a] - want[a]) * 1000);
+        seen.push(t.kind);
+        rows.push(`${tier} ${t.kind}: drawn ${size.map((n) => (n * 1000).toFixed(1)).join(" x ")} mm, box ${want.map((n) => (n * 1000).toFixed(1)).join(" x ")} mm, off by ${offMm.map((n) => n.toFixed(1)).join(", ")} mm`);
+        const waits = WAITING[t.kind];
+        for (let a = 0; a < 3; a++) {
+          if (waits) expect(offMm[a], `${tier} ${t.kind} side ${"xyz"[a]}: as measured, mm`).toBeCloseTo(waits[a], 1);
+          else expect(Math.abs(offMm[a]), `${tier} ${t.kind} side ${"xyz"[a]}: off its box, mm`).toBeLessThanOrEqual(1.0);
+        }
+      }
+      // every one of the eighteen kinds was measured, the two that wait among them
+      expect([...seen].sort()).toEqual([...SHOP_DRAWN_KINDS].sort());
+      drawer.dispose();
+    }
+    console.log(`The shop's models against the boxes of their kinds on every side, MEASURED:\n${rows.join("\n")}`);
+    // the card's picture is not the thing in the room: the two models rebuilt by hand for B693 are, on the
+    // card, the sizes they were made at (model units), with as many triangles on the card as in the room
+    const sizeOf = (g: THREE.Object3D): number[] => new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3()).toArray();
+    const trianglesOf = (g: THREE.Object3D): number => {
+      let n = 0;
+      g.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (mesh.isMesh) n += (mesh.geometry.index ? mesh.geometry.index.count : mesh.geometry.getAttribute("position").count) / 3;
+      });
+      return n;
+    };
+    const cards: Readonly<Record<string, readonly [number, number, number]>> = { lighter: [0.05978, 0.07261, 0.0168], peanuts: [0.0796, 0.04371, 0.07879] };
+    for (const [item, was] of Object.entries(cards)) {
+      const card = buildShopPropMesh(item as never);
+      const thing = buildShopThingMesh(item as never);
+      sizeOf(card).forEach((n, a) => expect(n, `${item} on the card, side ${"xyz"[a]}`).toBeCloseTo(was[a], 4));
+      expect(trianglesOf(thing), item).toBe(trianglesOf(card));
+      expect(thing.children.length, item).toBe(card.children.length);
+    }
   });
 
   it("a model lies as its kind's row says: the rocket's head and the flare's burning end toward +x, the lens, the speakers and the blade toward +z, and the roll is the roll alone", () => {
