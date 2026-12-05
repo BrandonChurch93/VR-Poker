@@ -34,6 +34,8 @@ if (dirty && !trial) {
   console.error("watch_count: the tree has changes; commit first, or give --trial 1 (a trial is never a proof).");
   process.exit(2);
 }
+// the record is taken before anything is written, so that a proof written into the repo names its commit clean
+const made = record({});
 mkdirSync(out, { recursive: true });
 
 const text = readFileSync(join(root, "src/ui/watch3d.ts"), "utf8");
@@ -160,7 +162,11 @@ try {
   // one watch for each builder whose case or dial is drawn on this frame (the hands' case and dial are two meshes of one watch)
   const drawnWatches = [...new Set((read.found ?? []).filter((f) => f.shown && f.drawsColour && ((f.case && f.case.vertices > 0) || (f.all && f.all.vertices > 0))).map((f) => f.whose))];
   const result = {
-    ...record({ what: "the watches the page draws with the watch raised, and where each stands in the left wrist's frame", tier, preset, size }),
+    ...made,
+    what: "the watches the page draws with the watch raised, and where each stands in the left wrist's frame",
+    tier,
+    preset,
+    size,
     how: "live play, mouse hands, the key W; the frame drawn by the page; nothing hidden or moved",
     raised,
     wordsWatchLocalPosM: wordsAt,
@@ -174,7 +180,7 @@ try {
   };
   const text2 = JSON.stringify(result, null, 1);
   writeFileSync(join(out, `watch_raised_${tier}.json`), text2);
-  for (const n of [`watch_raised_eyes_${tier}.png`, `watch_raised_x3_${tier}.png`]) writeFileSync(join(out, `${n}.record.json`), JSON.stringify({ ...record({ what: n, tier, preset }), raised, see: `watch_raised_${tier}.json` }, null, 1));
+  for (const n of [`watch_raised_eyes_${tier}.png`, `watch_raised_x3_${tier}.png`]) writeFileSync(join(out, `${n}.record.json`), JSON.stringify({ ...made, what: n, tier, preset, raised, see: `watch_raised_${tier}.json` }, null, 1));
   console.log(JSON.stringify({ commit: result.commit, raised: { took: raised.took, ticks: raised.ticks, watchUp: raised.watchUp }, watchesDrawn: result.watchesDrawn, found: result.found, others: result.othersNamedWatch, error: result.error }));
 } catch (e) {
   console.error(String(e && e.stack ? e.stack : e));
