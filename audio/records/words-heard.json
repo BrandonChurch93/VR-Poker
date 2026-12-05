@@ -47784,6 +47784,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 8:12 AM MT",
    "file": "out/work/sound/rest-cuts/B1.04.take1.remake/B1.04.wav"
+  },
+  "4b0a70142cc1809701e28034c3d0c12b5f5672218c2e3ba0818f4343783dd5bf:small.en": {
+   "text": "Cards coming!",
+   "words": [
+    {
+     "w": "Cards",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.512
+    },
+    {
+     "w": "coming!",
+     "start": 0.36,
+     "end": 0.72,
+     "p": 0.967
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:13 AM MT",
+   "file": "audio/voice/source/A2.03.take1.remake.wav"
+  },
+  "897cfa9ed6b6caf00dbbc70179a2b816ce34d3a32244166a71b29dc111ceb7cd:small.en": {
+   "text": "Cards coming!",
+   "words": [
+    {
+     "w": "Cards",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.616
+    },
+    {
+     "w": "coming!",
+     "start": 0.32,
+     "end": 0.66,
+     "p": 0.909
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:13 AM MT",
+   "file": "out/work/sound/rest-cuts/A2.03.take1.remake/A2.03.wav"
   }
  },
  "rows": {
@@ -66110,6 +66150,46 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 8:12 AM MT"
+  },
+  "A2.03": {
+   "id": "A2.03",
+   "piece": "rest9",
+   "take": "A2.03.take1.remake",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Cards coming.",
+   "cut": {
+    "file": "audio/voice/source/A2.03.take1.remake.wav",
+    "start": 0.03,
+    "end": 1.08
+   },
+   "sha256": "897cfa9ed6b6caf0",
+   "first": {
+    "model": "small.en",
+    "heard": "Cards coming!",
+    "pass": true,
+    "want": [
+     "cards",
+     "coming"
+    ],
+    "got": [
+     "cards",
+     "coming"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:13 AM MT"
   }
  }
 }

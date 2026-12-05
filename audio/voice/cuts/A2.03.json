@@ -1,0 +1,224 @@
+{
+ "id": "A2.03",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A2.03",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A2.03.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[easy, routine, thrown away] Cards coming.",
+ "scene": {
+  "file": "audio/voice/source/A2.03.take1.remake.wav",
+  "start": 0.03,
+  "end": 1.08
+ },
+ "seconds": 1.05,
+ "words": {
+  "start": 0.343,
+  "end": 1.09
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "C",
+   "start": 0.04,
+   "end": 0.202
+  },
+  {
+   "c": "a",
+   "start": 0.202,
+   "end": 0.222
+  },
+  {
+   "c": "r",
+   "start": 0.222,
+   "end": 0.263
+  },
+  {
+   "c": "d",
+   "start": 0.263,
+   "end": 0.343
+  },
+  {
+   "c": "s",
+   "start": 0.343,
+   "end": 0.384
+  },
+  {
+   "c": " ",
+   "start": 0.384,
+   "end": 0.444
+  },
+  {
+   "c": "c",
+   "start": 0.444,
+   "end": 0.545
+  },
+  {
+   "c": "o",
+   "start": 0.545,
+   "end": 0.586
+  },
+  {
+   "c": "m",
+   "start": 0.586,
+   "end": 0.666
+  },
+  {
+   "c": "i",
+   "start": 0.666,
+   "end": 0.687
+  },
+  {
+   "c": "n",
+   "start": 0.687,
+   "end": 0.727
+  },
+  {
+   "c": "g",
+   "start": 0.727,
+   "end": 0.828
+  },
+  {
+   "c": ".",
+   "start": 0.828,
+   "end": 0.828
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "madeWith": {
+  "rule": "the lead's mails B766 (1) and B777 (2), Dec 5, 2026",
+  "settings": {
+   "stability": 1
+  },
+  "readBack": {
+   "internal_sampling_config": null,
+   "focus": null,
+   "similarity": 0.75,
+   "text_boost": false,
+   "stability": 1
+  },
+  "same": true
+ },
+ "wordTimes": [
+  {
+   "w": "Cards",
+   "start": 0.04,
+   "end": 0.384
+  },
+  {
+   "w": "coming.",
+   "start": 0.444,
+   "end": 0.828
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "897cfa9ed6b6caf0",
+  "sound": {
+   "from": 0.03,
+   "to": 0.93
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "Cards",
+    "by": 0.303,
+    "timing": 0.343,
+    "tool": 0.04
+   },
+   "end": {
+    "w": "coming.",
+    "by": 0.022,
+    "timing": 0.85,
+    "tool": 0.828
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.317,
+   "end": 0.343
+  },
+  {
+   "c": "C",
+   "start": 0.343,
+   "end": 0.349
+  },
+  {
+   "c": "a",
+   "start": 0.349,
+   "end": 0.354
+  },
+  {
+   "c": "r",
+   "start": 0.354,
+   "end": 0.359
+  },
+  {
+   "c": "d",
+   "start": 0.359,
+   "end": 0.365
+  },
+  {
+   "c": "s",
+   "start": 0.365,
+   "end": 0.37
+  },
+  {
+   "c": " ",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "c": "c",
+   "start": 0.45,
+   "end": 0.517
+  },
+  {
+   "c": "o",
+   "start": 0.517,
+   "end": 0.583
+  },
+  {
+   "c": "m",
+   "start": 0.583,
+   "end": 0.65
+  },
+  {
+   "c": "i",
+   "start": 0.65,
+   "end": 0.717
+  },
+  {
+   "c": "n",
+   "start": 0.717,
+   "end": 0.783
+  },
+  {
+   "c": "g",
+   "start": 0.783,
+   "end": 0.85
+  },
+  {
+   "c": ".",
+   "start": 0.85,
+   "end": 1.09
+  }
+ ]
+}

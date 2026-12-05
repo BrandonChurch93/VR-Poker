@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 365 cut files heard; 345 pass (17 of them by the second hearing only); 0 a fault by both hearings; 1 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
+Counts: 366 cut files heard; 346 pass (17 of them by the second hearing only); 0 a fault by both hearings; 1 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -58,7 +58,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (345)
+## Passed (346)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -245,6 +245,7 @@ None.
 | `A1.06` | rest9 | Ten bucks buys you five cards and a dream. | Ten bucks buys you five cards and a dream. | not needed | passed |
 | `A1.10` | rest9 | One stack past the line, new guy. | One stack past the line, new guy. | not needed | passed |
 | `A1.11` | rest9 | We're all waiting on your ten, new guy. | We're all waiting on your 10, new guy. | not needed | passed |
+| `A2.03` | rest9 | Cards coming. | Cards coming! | not needed | passed |
 | `A2.07` | rest9 | Fresh hand, fresh chance to lose to me. | Fresh hand, fresh chance to lose to me! | not needed | passed |
 | `A3.01` | rest9 | On you, new guy. Knock or bet. | On you, new guy. Knock or bet. | not needed | passed |
 | `A3.02` | rest9 | Your move, new guy. | Your move, new guy. | not needed | passed |
