@@ -61221,6 +61221,324 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:48 PM MT",
    "file": "out/work/sound/rest-cuts/A6.16.take1/A6.16.wav"
+  },
+  "6a05c1af8b7f8605c6a0ff44a2d96abed95e48fdbe9639a40fa5c3327e8ab5d7:small.en": {
+   "text": "Get down! Get- Ah, it's the little ones. Are we playin'?",
+   "words": [
+    {
+     "w": "Get",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.753
+    },
+    {
+     "w": "down!",
+     "start": 0.26,
+     "end": 0.72,
+     "p": 0.972
+    },
+    {
+     "w": "Get",
+     "start": 1.08,
+     "end": 1.14,
+     "p": 0.628
+    },
+    {
+     "w": "-",
+     "start": 1.14,
+     "end": 1.48,
+     "p": 0.397
+    },
+    {
+     "w": "Ah,",
+     "start": 1.48,
+     "end": 1.74,
+     "p": 0.155
+    },
+    {
+     "w": "it's",
+     "start": 2.12,
+     "end": 2.48,
+     "p": 0.967
+    },
+    {
+     "w": "the",
+     "start": 2.48,
+     "end": 2.62,
+     "p": 0.996
+    },
+    {
+     "w": "little",
+     "start": 2.62,
+     "end": 2.84,
+     "p": 0.981
+    },
+    {
+     "w": "ones.",
+     "start": 2.84,
+     "end": 3.28,
+     "p": 0.991
+    },
+    {
+     "w": "Are",
+     "start": 3.78,
+     "end": 4,
+     "p": 0.765
+    },
+    {
+     "w": "we",
+     "start": 4,
+     "end": 4.18,
+     "p": 0.999
+    },
+    {
+     "w": "playin'?",
+     "start": 4.18,
+     "end": 4.98,
+     "p": 0.726
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:49 PM MT",
+   "file": "audio/voice/source/rest.G4.m10.take1.wav"
+  },
+  "6a05c1af8b7f8605c6a0ff44a2d96abed95e48fdbe9639a40fa5c3327e8ab5d7:medium.en": {
+   "text": "Get down! Get- ugh, it's the little ones. Are we playing?",
+   "words": [
+    {
+     "w": "Get",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.368
+    },
+    {
+     "w": "down!",
+     "start": 0.28,
+     "end": 0.76,
+     "p": 0.981
+    },
+    {
+     "w": "Get",
+     "start": 1.08,
+     "end": 1.16,
+     "p": 0.66
+    },
+    {
+     "w": "-",
+     "start": 1.16,
+     "end": 1.48,
+     "p": 0.312
+    },
+    {
+     "w": "ugh,",
+     "start": 1.48,
+     "end": 1.94,
+     "p": 0.537
+    },
+    {
+     "w": "it's",
+     "start": 2.26,
+     "end": 2.5,
+     "p": 0.956
+    },
+    {
+     "w": "the",
+     "start": 2.5,
+     "end": 2.66,
+     "p": 0.993
+    },
+    {
+     "w": "little",
+     "start": 2.66,
+     "end": 2.88,
+     "p": 0.988
+    },
+    {
+     "w": "ones.",
+     "start": 2.88,
+     "end": 3.36,
+     "p": 0.988
+    },
+    {
+     "w": "Are",
+     "start": 3.9,
+     "end": 4.02,
+     "p": 0.932
+    },
+    {
+     "w": "we",
+     "start": 4.02,
+     "end": 4.24,
+     "p": 0.999
+    },
+    {
+     "w": "playing?",
+     "start": 4.24,
+     "end": 4.68,
+     "p": 0.608
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:49 PM MT",
+   "file": "audio/voice/source/rest.G4.m10.take1.wav"
+  },
+  "f1c2898fe37e6023dd430aeb997ba75025b424d2a7d883b5018bb6f531350e5a:small.en": {
+   "text": "Get down! It's the little ones.",
+   "words": [
+    {
+     "w": "Get",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.689
+    },
+    {
+     "w": "down!",
+     "start": 0.18,
+     "end": 0.64,
+     "p": 0.96
+    },
+    {
+     "w": "It's",
+     "start": 1.68,
+     "end": 2.38,
+     "p": 0.553
+    },
+    {
+     "w": "the",
+     "start": 2.38,
+     "end": 2.52,
+     "p": 0.98
+    },
+    {
+     "w": "little",
+     "start": 2.52,
+     "end": 2.76,
+     "p": 0.985
+    },
+    {
+     "w": "ones.",
+     "start": 2.76,
+     "end": 3.1,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:49 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m10.take1/G4.16.wav"
+  },
+  "08d5aa3a98722327dc31818b65c4fae3c53b9171e5bc95a69fccb4bc913043c1:small.en": {
+   "text": "Are we playin'?",
+   "words": [
+    {
+     "w": "Are",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.695
+    },
+    {
+     "w": "we",
+     "start": 0.24,
+     "end": 0.4,
+     "p": 0.995
+    },
+    {
+     "w": "playin'?",
+     "start": 0.4,
+     "end": 1.14,
+     "p": 0.69
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:49 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m10.take1/G4.17.wav"
+  },
+  "f1c2898fe37e6023dd430aeb997ba75025b424d2a7d883b5018bb6f531350e5a:medium.en": {
+   "text": "GET DOWN! Get- Ugh, it's the little ones.",
+   "words": [
+    {
+     "w": "GET",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.679
+    },
+    {
+     "w": "DOWN!",
+     "start": 0.2,
+     "end": 0.72,
+     "p": 0.99
+    },
+    {
+     "w": "Get",
+     "start": 1,
+     "end": 1.1,
+     "p": 0.473
+    },
+    {
+     "w": "-",
+     "start": 1.1,
+     "end": 1.38,
+     "p": 0.509
+    },
+    {
+     "w": "Ugh,",
+     "start": 1.38,
+     "end": 1.86,
+     "p": 0.528
+    },
+    {
+     "w": "it's",
+     "start": 2.2,
+     "end": 2.44,
+     "p": 0.95
+    },
+    {
+     "w": "the",
+     "start": 2.44,
+     "end": 2.6,
+     "p": 0.992
+    },
+    {
+     "w": "little",
+     "start": 2.6,
+     "end": 2.8,
+     "p": 0.988
+    },
+    {
+     "w": "ones.",
+     "start": 2.8,
+     "end": 3.18,
+     "p": 0.99
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:50 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m10.take1/G4.16.wav"
+  },
+  "08d5aa3a98722327dc31818b65c4fae3c53b9171e5bc95a69fccb4bc913043c1:medium.en": {
+   "text": "Are we playing?",
+   "words": [
+    {
+     "w": "Are",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.75
+    },
+    {
+     "w": "we",
+     "start": 0.26,
+     "end": 0.48,
+     "p": 0.996
+    },
+    {
+     "w": "playing?",
+     "start": 0.48,
+     "end": 0.88,
+     "p": 0.798
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:50 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m10.take1/G4.17.wav"
   }
  },
  "rows": {
@@ -86326,6 +86644,157 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:48 PM MT"
+  },
+  "G4.16": {
+   "id": "G4.16",
+   "piece": "rest.G4.m10",
+   "take": "rest.G4.m10.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Get down! Get... oh. It's the little ones.",
+   "cut": {
+    "file": "audio/voice/source/rest.G4.m10.take1.wav",
+    "start": 0.07,
+    "end": 3.56
+   },
+   "sha256": "f1c2898fe37e6023",
+   "first": {
+    "model": "small.en",
+    "heard": "Get down! It's the little ones.",
+    "pass": false,
+    "want": [
+     "get",
+     "down",
+     "get",
+     "oh",
+     "its",
+     "the",
+     "little",
+     "ones"
+    ],
+    "got": [
+     "get",
+     "down",
+     "its",
+     "the",
+     "little",
+     "ones"
+    ],
+    "missing": [
+     "get",
+     "oh"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "GET DOWN! Get- Ugh, it's the little ones.",
+    "pass": false,
+    "want": [
+     "get",
+     "down",
+     "get",
+     "oh",
+     "its",
+     "the",
+     "little",
+     "ones"
+    ],
+    "got": [
+     "get",
+     "down",
+     "get",
+     "ugh",
+     "its",
+     "the",
+     "little",
+     "ones"
+    ],
+    "missing": [
+     "oh"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "ugh"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 1:50 PM MT"
+  },
+  "G4.17": {
+   "id": "G4.17",
+   "piece": "rest.G4.m10",
+   "take": "rest.G4.m10.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Are we playing?",
+   "cut": {
+    "file": "audio/voice/source/rest.G4.m10.take1.wav",
+    "start": 3.76,
+    "end": 4.99
+   },
+   "sha256": "08d5aa3a98722327",
+   "first": {
+    "model": "small.en",
+    "heard": "Are we playin'?",
+    "pass": false,
+    "want": [
+     "are",
+     "we",
+     "playing"
+    ],
+    "got": [
+     "are",
+     "we",
+     "playin"
+    ],
+    "missing": [
+     "playing"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "playin"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Are we playing?",
+    "pass": true,
+    "want": [
+     "are",
+     "we",
+     "playing"
+    ],
+    "got": [
+     "are",
+     "we",
+     "playing"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 1:50 PM MT"
   }
  }
 }

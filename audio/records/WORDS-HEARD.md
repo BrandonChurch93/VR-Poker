@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 504 cut files heard; 477 pass (24 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 31 not failed and named to listen to first.
+Counts: 506 cut files heard; 478 pass (25 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -22,7 +22,7 @@ None.
 | `B7.17` | rest9 | Raise. No reason. | Race. No reason. | Race. No reason. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `E2.05` | rest9 | After the draw it's two stacks a bet. That's when it hurts. | After the draw, it's two stacks of bet, that's when it hurts. | After the draw, it's two stacks of bet. Heh, that's when it hurts. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
-## Not failed, to listen to first, with what was heard (31)
+## Not failed, to listen to first, with what was heard (32)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -39,6 +39,7 @@ None.
 | `D2.64` | rest.D2.m03 | I won it in spirit! | I WANT IT IN SPIRIT! | I WANT IT IN SPIRIT! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D2.67` | rest.D2.m03 | Deal the cards! | DEAL THE CODDS! | Steal the cards! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `E1.06` | rest.E1.m01 | Pal. | P.A.L. | Pow. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
+| `G4.16` | rest.G4.m10 | Get down! Get... oh. It's the little ones. | Get down! It's the little ones. | GET DOWN! Get- Ugh, it's the little ones. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A1.01` | rest9 | Ante up. | Add the up! | Addy up! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A5.08` | rest9 | Two. | 2 | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A5.09` | rest9 | Three. | 3 | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
@@ -67,7 +68,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (477)
+## Passed (478)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -311,6 +312,7 @@ None.
 | `G3.21` | rest.G3.m17 | Turn it off. | Turn it off. | not needed | passed |
 | `G4.01` | rest.G4.m01 | Is that my hairspray? | Is that my hairspray? | not needed | passed |
 | `G4.02` | rest.G4.m01 | Not anymore. | Not anymore. | not needed | passed |
+| `G4.17` | rest.G4.m10 | Are we playing? | Are we playin'? | Are we playing? | passed |
 | `A1.06` | rest9 | Ten bucks buys you five cards and a dream. | Ten bucks buys you five cards and a dream. | not needed | passed |
 | `A1.10` | rest9 | One stack past the line, new guy. | One stack past the line, new guy. | not needed | passed |
 | `A1.11` | rest9 | We're all waiting on your ten, new guy. | We're all waiting on your 10, new guy. | not needed | passed |
