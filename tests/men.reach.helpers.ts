@@ -8,7 +8,7 @@ import { config } from "../src/core/config";
 import type { Thing, World } from "../src/core/world";
 import { headOf } from "../src/faces/head";
 import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
-import { PUSH_KINDS, PUSH_STEPS, registerReach, type Reach } from "../src/scenes/men/reach";
+import { PUSH_KINDS, PUSH_STEPS, registerReach, TOP, type Reach } from "../src/scenes/men/reach";
 import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { forgetNoSteps, noSteps } from "../src/scenes/table/handsteps";
 import { TABLE } from "../src/scenes/table/layout";
@@ -160,6 +160,11 @@ export interface WayIn {
   foreign: boolean;
   /** How far over the felt the highest of the stacks stands. */
   highestM: number;
+  /** How many steps later than the clip's the first touch comes (src/scenes/men/reach.ts, rule (a)), and the way it is counted from: his home pose's wrist to the wrist at the touch. */
+  late: number;
+  closedM: number;
+  /** How far the wrist stood from his home pose's wrist on the tick before the way. */
+  startM: number;
 }
 
 /** A way in's even step: its length by the clip's drawn steps it went on (a step's share can arrive on two ticks: the tick the action begins and the tick after, when his stacks are stamped). */
@@ -229,7 +234,8 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
         joint[who].wrist.getWorldPosition(v);
         wristWas[who] = [v.x, v.y, v.z];
       }
-      const now = man.drawAt(w, w.tick).now;
+      const shown = man.drawAt(w, w.tick) as { now: { name: string; step: number; as: string }; drawn: { name: string; step: number } };
+      const now = shown.now;
       man.root.updateMatrixWorld(true);
       const seen = new Set<THREE.Skeleton>();
       const pts: number[][] = [];
@@ -249,13 +255,13 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
       const wristAt = [v.x, v.y, v.z];
       if (live.length > 0 && now.as === "PLAYS" && PUSH_STEPS[now.name]) {
         // The way in: the drawn steps up to the clip's first touch.
-        if (now.step <= PUSH_STEPS[now.name]![0]![0]) {
+        if (shown.drawn.step <= PUSH_STEPS[now.name]![0]![0]) {
           const sl = (w.men as unknown as Record<string, { action: string; actionSince: number }>)[who]!;
           if (!wristWas[who]) out.wayIn[who].unseen++;
           else {
             let way = wayOpen[who];
             if (!way || waySince[who] !== sl.actionSince) {
-              way = { at: `seed ${seed} tick ${w.tick} ${now.name}, his action "${sl.action}"`, clip: now.name, steps: 0, wayM: 0, mostM: 0, over60: 0, each: [], on: [], foreign: false, highestM: 0 };
+              way = { at: `seed ${seed} tick ${w.tick} ${now.name}, his action "${sl.action}"`, clip: now.name, steps: 0, wayM: 0, mostM: 0, over60: 0, each: [], on: [], foreign: false, highestM: 0, late: 0, closedM: 0, startM: far(wristWas[who]!, [...seated.reach[who].homeWrist]) };
               wayOpen[who] = way;
               waySince[who] = sl.actionSince;
               out.wayIn[who].ways.push(way);
@@ -271,6 +277,12 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
             }
             if (live.some((t) => t.data.mvSince !== undefined && (t.data.mvSince !== sl.actionSince || t.data.mvAction !== sl.action))) way.foreign = true;
             way.highestM = Math.max(way.highestM, ...live.map((t) => Number(t.data.mvFy) - feltY));
+            const top = live.find((t) => t.data.mvSince === sl.actionSince && TOP.every((key) => typeof t.data[key] === "number"));
+            const late = seated.reach[who].lateOf(now.name, top ? [Number(top.data[TOP[0]]), Number(top.data[TOP[1]]), Number(top.data[TOP[2]])] : null);
+            if (late) {
+              way.late = late.late;
+              way.closedM = late.wayM;
+            }
           }
         }
         out.drawings++;
@@ -321,7 +333,7 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
           if (w.tick === r.touch) {
             r.padTouch = dp;
             r.holdTouch = far(hold, p);
-            r.drawnAtTouch = `${now.name}@${now.step}`;
+            r.drawnAtTouch = `${now.name}@${shown.drawn.step}`;
           }
           if (w.tick < r.touch && far(p, r.from) > 1e-9) r.movedBefore++;
           if (part === "rides") {
