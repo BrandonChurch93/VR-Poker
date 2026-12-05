@@ -375,4 +375,17 @@ The test's own steps, run one by one with a clock by a script outside the repo (
 - Against `25262a5e` no step is slower on this tree. Against `main` one frame is 0.94 s slower.
 - A window of 640x360 is no mend: under 820 px wide the page is the phone's page (`ui.page.phoneMaxWidthPx`, `src/ui/tuning.ts` line 87) and Sit down does not seat; the canvas does not follow the window (MEASURED: canvas 1280x720 in a 640x360 window). The canvas is named in the address by `w` and `h` (`src/core/address.ts` lines 174 and 175), the window stays 1280x720.
 - My first run of the smaller canvas named it wrongly (`width=`, `height=`: the address does not read those words). MEASURED from that run: canvas still 1280x720, hook 60.6 s, tests 192.4 s, 201.3 s, 294.0 s: no change, as it must be. It is not a measure of the mend.
-- With `&w=640&h=360` (canvas 640x360 read back from the page, rough tier, 395,988 triangles, 234 draws standing-to-seated): one frame 1.01 s over six frames, against 2.57 s. In those six frames the page's own code takes about 0.07 s a frame; 1.14 s a frame is spent inside the one `readPixels` of `src/capture/api.ts` line 213, which waits for the software drawing to end. MEASURED (browser's profiler, `out/work/wgj_tools/frameprof.mjs`). The test's steps at that canvas are being timed now.
+- With `&w=640&h=360` (canvas 640x360 read back from the page, rough tier, 395,988 triangles, 234 draws standing-to-seated): one frame 1.01 s over six frames, against 2.57 s. In those six frames the page's own code takes about 0.07 s a frame; 1.14 s a frame is spent inside the one `readPixels` of `src/capture/api.ts` line 213, which waits for the software drawing to end. MEASURED (browser's profiler, `out/work/wgj_tools/frameprof.mjs`).
+- The same steps at the 640x360 canvas (MEASURED, `ctxtime.mjs`, alone on the machine): the hook 34.0 s (load 1.8, ready 16.5, Sit down 15.7); test 1 77.4 s; test 2 77.3 s; test 3 125.8 s (opening again 19.0, Sit down 15.8, until a pot 1.8, 70 drawn frames 75.7, the second Sit down 12.2).
+
+### The mend (`c5a3349e`), ruling B373 item 2
+
+`tests/page.contextlost.test.ts` names the canvas in its two addresses (`&w=640&h=360`); the window stays 1280x720. No limit is touched, no test is skipped, and what the three tests assert is word for word what it was: the diff is the two addresses and a four-line comment. The file run alone on that commit, MEASURED (`npx vitest run --project browser tests/page.contextlost.test.ts`, exit 0, 326.17 s): 3 of 3 passed, in 81.3 s, 80.5 s and 129.2 s of 240 s each (34 %, 34 % and 54 % of the limit). Before, by the same steps: 192.3 s, 200.0 s and 295.7 s. The third is 9 s over half the limit: it opens the page a second time (19 s) and sits down twice (28 s).
+
+The whole `npm test` on `c5a3349e` was started at 02:11 UTC.
+
+### Named by builders, not taken (no word from the lead yet)
+
+- hands `e82b68fe` on `agent/blender-hands` (the knock rule in `src/core/CONTRACT.md`, `moreOf(world).knockMoves`). STATED by its builder: merges into `02ef2cab` with no conflict, tsc clean.
+- Sal `fd0c73de` and then `9f5af827` on `agent/scene-sal-body` (`REPINS.md`, `reach` in `places.json`; the card-to-glass air rule, one more line in `src/scenes/table/cards.ts`). STATED by its builder: accepted by the lead in B385. I have no mail from the lead that names it.
+- The three B357 commits (the shop's slice fields, its kinds rows, the table's serve): not come.
