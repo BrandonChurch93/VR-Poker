@@ -19094,6 +19094,66 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:55 AM MT",
    "file": "out/work/sound/rest-cuts/A8.01.take1/A8.01.wav"
+  },
+  "26f0c18b6390023b046de42a5151bb7d3c71417be16b7fefa43b55153a8dfa88:small.en": {
+   "text": "Anyway, anyway...",
+   "words": [
+    {
+     "w": "Anyway,",
+     "start": 0,
+     "end": 0.76,
+     "p": 0.695
+    },
+    {
+     "w": "anyway...",
+     "start": 1.88,
+     "end": 2.58,
+     "p": 0.718
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:56 AM MT",
+   "file": "audio/voice/source/D3.07.take1.wav"
+  },
+  "ab97664b619f917f8569942efac4aeccc8e07e421c2526fa226ebb230947bf89:small.en": {
+   "text": "Anyway, anyway.",
+   "words": [
+    {
+     "w": "Anyway,",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.692
+    },
+    {
+     "w": "anyway.",
+     "start": 1.72,
+     "end": 1.94,
+     "p": 0.907
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:56 AM MT",
+   "file": "out/work/sound/rest-cuts/D3.07.take1/D3.07.wav"
+  },
+  "ab97664b619f917f8569942efac4aeccc8e07e421c2526fa226ebb230947bf89:medium.en": {
+   "text": "Anyway... Anyway...",
+   "words": [
+    {
+     "w": "Anyway...",
+     "start": 0,
+     "end": 1.74,
+     "p": 0.633
+    },
+    {
+     "w": "Anyway...",
+     "start": 1.74,
+     "end": 2.46,
+     "p": 0.777
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:57 AM MT",
+   "file": "out/work/sound/rest-cuts/D3.07.take1/D3.07.wav"
   }
  },
  "rows": {
