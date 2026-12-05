@@ -245,7 +245,7 @@ function thinSleeveEnd(root: THREE.Object3D): void {
     const place = mesh.isMesh ? (mesh.geometry?.getAttribute?.("position") as THREE.BufferAttribute | undefined) : undefined;
     if (!place) return;
     let far = false;
-    for (let i = 0; i < place.count && !far; i++) far = place.getZ(i) > ARM.thinInsideFromM;
+    for (let i = 0; i < place.count && !far; i++) far = place.getZ(i) > ARM.endM - ARM.thinM;
     if (!far) return;
     for (const one of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
       const m = one as unknown as Compiled | undefined;

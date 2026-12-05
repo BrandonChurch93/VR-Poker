@@ -51,13 +51,6 @@ export const SLEEVE = {
    */
   thinM: 0.1,
   /**
-   * The tube's inside (ruling B866, 2). The cloth is drawn on both sides, so through the thinned outside the inside
-   * of the far wall showed as a darker shape with an edge. The inner side is thinned earlier by the same pattern:
-   * from thinInsideFromM up the arm, and gone where the outer side begins to thin (endM - thinM). So no inside is
-   * drawn where the outside is thinned, and neither side ends on one line.
-   */
-  thinInsideFromM: 0.3,
-  /**
    * The drawn sleeve does not jump (ruling B866, 1). The solved elbow can swing far in one tick as a hand turns over
    * (31.0 degrees at the most over four nights, the right sleeve at a look after a show), so the right sleeve is
    * drawn on the mean of the solved lines of this tick and the easeTicks - 1 before it (FrameInfo.wristsBefore, which
@@ -449,11 +442,8 @@ export const sleeveEnd = (wrist: Pose, forearm: Pose, n = 24): { middle: Vec3; r
   return { middle: at([0, 0, SLEEVE.endM]), rim };
 };
 
-/** How far the sleeve's cloth is thinned at `z` metres up the arm from the wrist: 0 whole, 1 nothing left (ruling B823). `inside`: the cloth's inner side, thinned earlier (SLEEVE.thinInsideFromM). */
-export const sleeveThin = (z: number, inside = false): number =>
-  inside
-    ? Math.max(0, Math.min(1, (z - SLEEVE.thinInsideFromM) / (SLEEVE.endM - SLEEVE.thinM - SLEEVE.thinInsideFromM)))
-    : Math.max(0, Math.min(1, (z - (SLEEVE.endM - SLEEVE.thinM)) / SLEEVE.thinM));
+/** How far the sleeve's cloth is thinned at `z` metres up the arm from the wrist: 0 whole, 1 nothing left (ruling B823). */
+export const sleeveThin = (z: number): number => Math.max(0, Math.min(1, (z - (SLEEVE.endM - SLEEVE.thinM)) / SLEEVE.thinM));
 
 const half2 = (x: number, y: number): number => {
   const ax = ((Math.floor(x) % 2) + 2) % 2, ay = ((Math.floor(y) % 2) + 2) % 2;
@@ -471,7 +461,7 @@ export const sleeveThinDrawn = (thin: number, x: number, y: number): boolean => 
  * to the files or to the shapes.
  */
 export const SLEEVE_THIN_GLSL = {
-  key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}.${SLEEVE.thinInsideFromM.toFixed(4)}`,
+  key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}`,
   vertexHead: "varying float vSleeveZ;",
   vertexBody: "vSleeveZ = position.z;",
   fragmentHead: [
@@ -479,5 +469,5 @@ export const SLEEVE_THIN_GLSL = {
     "float sleeveHalf2( vec2 p ) { vec2 a = mod( floor( p ), 2.0 ); return fract( a.x * 0.5 + a.y * 0.75 ); }",
     "float sleeveThinLevel( vec2 p ) { return sleeveHalf2( p ) + sleeveHalf2( p * 0.5 ) * 0.25; }",
   ].join("\n"),
-  fragmentBody: `if ( ( gl_FrontFacing ? clamp( ( vSleeveZ - ${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)} ) / ${SLEEVE.thinM.toFixed(4)}, 0.0, 1.0 ) : clamp( ( vSleeveZ - ${SLEEVE.thinInsideFromM.toFixed(4)} ) / ${(SLEEVE.endM - SLEEVE.thinM - SLEEVE.thinInsideFromM).toFixed(4)}, 0.0, 1.0 ) ) > sleeveThinLevel( gl_FragCoord.xy ) ) discard;`,
+  fragmentBody: `if ( clamp( ( vSleeveZ - ${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)} ) / ${SLEEVE.thinM.toFixed(4)}, 0.0, 1.0 ) > sleeveThinLevel( gl_FragCoord.xy ) ) discard;`,
 } as const;
