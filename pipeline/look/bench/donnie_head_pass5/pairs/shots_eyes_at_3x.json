@@ -105,6 +105,7 @@
    ]
   },
   "seat_laugh": {"turnDeg": 43.7, "riseDeg": -5.4, "frameMm": [170, 150], "centreMm": [20, -45], "preset": "open laugh", "note": "B839 (4): the head from the seat across the table (43.7 degrees round to his left, 5.4 under his eye line), the page's peak laugh; drawn on both tiers at every commit"},
+  "eyes_seat_laugh": {"turnDeg": 43.7, "riseDeg": -5.4, "frameMm": [160, 56], "centreMm": [20, -2], "preset": "open laugh", "note": "B857: the eyes from the seat at the page's peak; eye_opening.py reads it"},
   "eyes_seat_other": {
    "turnDeg": -43.7,
    "riseDeg": -5.4,

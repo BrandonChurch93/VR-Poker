@@ -1062,9 +1062,9 @@
    },
    "gumPointsMoved": 320
   },
-  "teethBroughtOutOfTissueAtRest": 432,
-  "tongueOutOpensJawBy": 0.38,
-  "tongueOutLiftedOverTeethAndLipMm": 25.03,
+  "teethBroughtOutOfTissueAtRest": 430,
+  "tongueOutOpensJawBy": 0.3,
+  "tongueOutLiftedOverTeethAndLipMm": 17.61,
   "presetLidsSettledInto": {
    "carriers": {
     "open laugh": "cheekSquint",
@@ -1152,12 +1152,8 @@
     "shareKept": 1.0
    },
    "tongueOut": {
-    "pushedMm": 0.0,
-    "shareKept": 0.85
-   },
-   "viseme_TH": {
-    "pushedMm": 0.0,
-    "shareKept": 0.3
+    "pushedMm": 1.82,
+    "shareKept": 1.0
    }
   },
   "mouthDrawnInFrontOfTheBodysNeck": {
@@ -1464,12 +1460,12 @@
  },
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 9113036,
+  "bytes": 9107548,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
    "teeth_lower": 792,
-   "gums": 1173,
+   "gums": 1163,
    "brow_R": 270,
    "brow_L": 270,
    "mustache": 1152,
@@ -1482,7 +1478,7 @@
    "head": 26772,
    "teeth_upper": 1522,
    "teeth_lower": 1520,
-   "gums": 2248,
+   "gums": 2227,
    "brow_R": 464,
    "brow_L": 464,
    "mustache": 2016,
@@ -1491,7 +1487,7 @@
    "eyeball_L": 864,
    "eyeball_R": 864
   },
-  "triangles": 57294
+  "triangles": 57273
  },
  "stretch": {
   "eyeBlinkLeft": {
@@ -1903,12 +1899,12 @@
    "squeezedShare": 0.0778
   },
   "tongueOut": {
-   "worstStretch": 17.867,
-   "worstSqueeze": 0.652,
-   "stretch99": 1.579,
-   "squeeze01": 0.793,
-   "stretchedShare": 0.0293,
-   "squeezedShare": 0.0115
+   "worstStretch": 14.295,
+   "worstSqueeze": 0.306,
+   "stretch99": 1.453,
+   "squeeze01": 0.812,
+   "stretchedShare": 0.0212,
+   "squeezedShare": 0.0066
   },
   "viseme_sil": {
    "worstStretch": 1.0,
@@ -1935,12 +1931,12 @@
    "squeezedShare": 0.0131
   },
   "viseme_TH": {
-   "worstStretch": 6.855,
-   "worstSqueeze": 0.769,
-   "stretch99": 1.221,
-   "squeeze01": 0.913,
-   "stretchedShare": 0.0088,
-   "squeezedShare": 0.0001
+   "worstStretch": 20.141,
+   "worstSqueeze": 0.536,
+   "stretch99": 1.783,
+   "squeeze01": 0.76,
+   "stretchedShare": 0.036,
+   "squeezedShare": 0.0235
   },
   "viseme_DD": {
    "worstStretch": 10.719,
@@ -2441,12 +2437,12 @@
    "squeezedShare": 0.4182
   },
   "tongueOut": {
-   "worstStretch": 1.456,
-   "worstSqueeze": 0.725,
-   "stretch99": 1.296,
-   "squeeze01": 0.793,
-   "stretchedShare": 0.0228,
-   "squeezedShare": 0.0104
+   "worstStretch": 1.347,
+   "worstSqueeze": 0.78,
+   "stretch99": 1.234,
+   "squeeze01": 0.835,
+   "stretchedShare": 0.0005,
+   "squeezedShare": 0.0025
   },
   "viseme_sil": {
    "worstStretch": 1.0,
@@ -2473,12 +2469,12 @@
    "squeezedShare": 0.1935
   },
   "viseme_TH": {
-   "worstStretch": 1.096,
-   "worstSqueeze": 0.907,
-   "stretch99": 1.073,
-   "squeeze01": 0.93,
-   "stretchedShare": 0.0,
-   "squeezedShare": 0.0
+   "worstStretch": 1.377,
+   "worstSqueeze": 0.727,
+   "stretch99": 1.212,
+   "squeeze01": 0.784,
+   "stretchedShare": 0.001,
+   "squeezedShare": 0.0283
   },
   "viseme_DD": {
    "worstStretch": 1.251,
@@ -2641,12 +2637,12 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2661208,
+  "bytes": 2656200,
   "blenderPoints": {
    "head": 4507,
    "teeth_upper": 249,
    "teeth_lower": 249,
-   "gums": 490,
+   "gums": 477,
    "brow_R": 60,
    "brow_L": 60,
    "mustache": 160,
@@ -2659,7 +2655,7 @@
    "head": 8968,
    "teeth_upper": 434,
    "teeth_lower": 434,
-   "gums": 923,
+   "gums": 895,
    "brow_R": 88,
    "brow_L": 88,
    "mustache": 240,
@@ -2668,7 +2664,7 @@
    "eyeball_L": 216,
    "eyeball_R": 216
   },
-  "triangles": 13817,
+  "triangles": 13789,
   "draws": {
    "head": [
     "head",
