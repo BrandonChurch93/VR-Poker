@@ -9,7 +9,9 @@ import {
   type Stage,
   type World,
 } from "../src/core/world";
+import { BOUGHT } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
+import { thingIdsOfOrder } from "../src/shop/buying";
 import {
   createShopEngine,
   HOUSE_CARD_NAV_DIRECTIONS,
@@ -34,7 +36,7 @@ import { drawnCountOf, SHOP_DRAWN_ITEMS, tableStandIn, withTable } from "./shop.
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
 // game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
-// things on the menu the shop draws a model for eleven; the other seven are the table's own things. The most
+// things on the menu the shop draws a model for each thing of all eighteen (B421, point 3; it was eleven). The most
 // models at once was the eighteen fixed places; it is now MAX_DRAWN_THINGS, however many things the table keeps.
 const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 
@@ -362,7 +364,10 @@ describe("Shop Pass 22: 1,000-Tick Zero-GPU-Allocation, Dirty-Key Caching & Rapi
       const baseDrawCalls = countDrawCalls(drawer.group);
       expect(baseRedraws).toBe(1);
       expect(cardCanvas.getDrawOpCount()).toBeGreaterThan(0);
-      expect(drawer.activePropsGroup.children.length).toBe(6);
+      // B421, point 3: the first six things of the menu are now all the shop's to draw and one of them is the
+      // dice, two models: seven models for six rows (it was six, the first six of the eleven the shop drew).
+      expect(drawnCountOf(world.shop.bought)).toBe(7);
+      expect(drawer.activePropsGroup.children.length).toBe(7);
 
       // Reset canvas op counter and capture baseline GPU allocation counts right before the 1,000-tick idle loop.
       cardCanvas.resetDrawOpCount();
@@ -727,7 +732,9 @@ describe("Shop Pass 22: 1,000-Tick Zero-GPU-Allocation, Dirty-Key Caching & Rapi
       const activeProps = shopGroup.getObjectByName("shop.active.props") as THREE.Group;
       expect(drawnCountOf(shifted)).toBeGreaterThanOrEqual(11);
       expect(activeProps.children.length).toBe(drawnCountOf(shifted));
-      expect(activeProps.children.map((c) => c.userData.thing)).toEqual(shifted.filter((b) => drawnCountOf([b]) === 1).map((b) => b.uid));
+      // B421, point 3: a model for each thing of each row, in the rows' order (it was one model for a row of the eleven items the shop drew).
+      expect(activeProps.children.map((c) => c.userData.thing)).toEqual(shifted.flatMap((b) => thingIdsOfOrder(b.uid, BOUGHT[b.item].count)));
+      expect(activeProps.children.map((c) => c.userData.boughtUid)).toEqual(shifted.flatMap((b) => thingIdsOfOrder(b.uid, BOUGHT[b.item].count).map(() => b.uid)));
       expect(countDrawCalls(shopGroup)).toBeLessThanOrEqual(6 + activeProps.children.length * 8);
     }
 

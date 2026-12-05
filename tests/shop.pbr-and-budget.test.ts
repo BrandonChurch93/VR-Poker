@@ -9,36 +9,32 @@ import { createShopEngine } from "../src/shop/engine";
 import type { HouseCardState } from "../src/shop/menu";
 import { buildShopPropMesh, disposeObject3D } from "../src/shop/props3d";
 import { buildLights, SEAT_NAMES } from "../src/world";
-import { SHOP_DRAWN_ITEMS, withTable } from "./shop.things-helper";
+import { BOUGHT } from "../src/scenes/table/kinds";
+import { drawnCountOf, modelNameOf, withTable } from "./shop.things-helper";
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
 // game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
-// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+// things on the menu the shop draws a model for each thing of every one (B421, point 3; it was eleven of them).
 const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
-const DRAWN_COUNT = SHOP_ITEMS.filter((item) => SHOP_DRAWN_ITEMS.includes(item.id)).length;
+const DRAWN_COUNT = drawnCountOf(SHOP_ITEMS.map((item) => ({ item: item.id })));
 
 /**
- * The eighteen models of the catalog in the menu's order, for an audit of every one: the model the scene draws
- * for each of the eleven things that are the shop's to draw, and for the seven that are now the table's a model
- * built on its own (it is in the catalog still, on no thing in the room). `loose` are those seven, for the
- * caller to dispose.
+ * The models of the catalog in the menu's order, for an audit of every one: for each of the eighteen items the
+ * models the scene draws for it, one for each thing of the order (two dice, three darts, one for every other).
+ * B421, point 3: before it the scene drew eleven of the eighteen and the other seven were built alone here;
+ * now all are the scene's, 21 models, and what was measured of an item is measured of all its models together.
+ * `loose` is kept for the callers and is empty.
  */
-const modelsOfAll18 = (drawer: { activePropsGroup: THREE.Group }): { models: THREE.Object3D[]; loose: THREE.Object3D[] } => {
-  expect(DRAWN_COUNT).toBe(11);
+const modelsOfAll18 = (drawer: { activePropsGroup: THREE.Group }): { models: THREE.Object3D[][]; loose: THREE.Object3D[] } => {
+  expect(DRAWN_COUNT).toBe(21);
   expect(drawer.activePropsGroup.children).toHaveLength(DRAWN_COUNT);
-  const loose: THREE.Object3D[] = [];
   const models = SHOP_ITEMS.map((item) => {
-    const drawn = drawer.activePropsGroup.children.find((c) => c.name === `shop.prop.${item.id}`);
-    if (SHOP_DRAWN_ITEMS.includes(item.id)) {
-      expect(drawn, `the scene's model of ${item.id}`).toBeDefined();
-      return drawn!;
-    }
-    expect(drawn, `${item.id} is the table's to draw`).toBeUndefined();
-    const alone = buildShopPropMesh(item.id);
-    loose.push(alone);
-    return alone;
+    const drawn = drawer.activePropsGroup.children.filter((c) => c.userData.item === item.id);
+    expect(drawn, `the scene's models of ${item.id}`).toHaveLength(BOUGHT[item.id].count);
+    for (const one of drawn) expect(one.name).toBe(modelNameOf(item.id));
+    return drawn;
   });
-  return { models, loose };
+  return { models, loose: [] };
 };
 
 const LINEAR_DATA_MAP_SLOTS = [
@@ -313,11 +309,11 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
           assertPbrMaterialBounds(m, `${tier}:house_card:mat[${idx}]`);
         });
 
-        // Audit all 18 bespoke props: the eleven the scene draws, the seven built alone
+        // Audit all 18 bespoke props, every model the scene draws for each (B421, point 3)
         const all18 = modelsOfAll18(drawer);
         expect(all18.models).toHaveLength(18);
         let auditedMaterials = cardMats.length;
-        for (const prop of all18.models) {
+        for (const prop of all18.models.flat()) {
           prop.traverse((child) => {
             const mesh = child as THREE.Mesh;
             if (!mesh.isMesh) return;
@@ -384,8 +380,7 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         const all18 = modelsOfAll18(drawer);
         for (let i = 0; i < SHOP_ITEMS.length; i++) {
           const itemId = SHOP_ITEMS[i].id;
-          const prop = all18.models[i];
-          prop.traverse((child) => {
+          for (const prop of all18.models[i]) prop.traverse((child) => {
             const mesh = child as THREE.Mesh;
             if (!mesh.isMesh) return;
             const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
@@ -566,18 +561,26 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         const all18 = modelsOfAll18(drawer);
         for (let i = 0; i < SHOP_ITEMS.length; i++) {
           const itemId = SHOP_ITEMS[i].id;
-          const prop = all18.models[i];
-          expect(prop.name).toBe(`shop.prop.${itemId}`);
+          // The models of the item together (B421, point 3: two dice, three darts): the same bounds an item had.
+          const props = all18.models[i];
+          for (const prop of props) {
+            expect(prop.name).toBe(modelNameOf(itemId));
+            prop.traverse((child) => {
+              const mesh = child as THREE.Mesh;
+              if (!mesh.isMesh) return;
+              expect(mesh.castShadow, `${tier}:${itemId} castShadow`).toBe(true);
+              expect(mesh.receiveShadow, `${tier}:${itemId} receiveShadow`).toBe(true);
+              expect(mesh.frustumCulled, `${tier}:${itemId} frustumCulled`).toBe(true);
+            });
+          }
 
-          prop.traverse((child) => {
-            const mesh = child as THREE.Mesh;
-            if (!mesh.isMesh) return;
-            expect(mesh.castShadow, `${tier}:${itemId} castShadow`).toBe(true);
-            expect(mesh.receiveShadow, `${tier}:${itemId} receiveShadow`).toBe(true);
-            expect(mesh.frustumCulled, `${tier}:${itemId} frustumCulled`).toBe(true);
-          });
-
-          const budget = measureObjectBudget(prop);
+          const each = props.map((prop) => measureObjectBudget(prop));
+          const budget: GeometryBudget = {
+            meshCount: each.reduce((n, b) => n + b.meshCount, 0),
+            drawCalls: each.reduce((n, b) => n + b.drawCalls, 0),
+            triangles: each.reduce((n, b) => n + b.triangles, 0),
+            vertices: each.reduce((n, b) => n + b.vertices, 0),
+          };
           expect(budget.meshCount, `${tier}:${itemId} meshCount`).toBeGreaterThanOrEqual(1);
           expect(budget.meshCount, `${tier}:${itemId} meshCount`).toBeLessThanOrEqual(8);
           expect(budget.drawCalls, `${tier}:${itemId} drawCalls`).toBeGreaterThanOrEqual(1);

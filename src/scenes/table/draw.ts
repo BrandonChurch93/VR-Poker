@@ -318,8 +318,14 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     }
     const list = world.things.list;
     const roomFor = (kindName: string) => () => list.reduce((n, t) => n + (t.kind === kindName ? 1 : 0), 0);
+    // One copy of a bought thing (the lead's rulings B408 and B421, point 3): while the shop's scene is up it
+    // draws its own model of every thing that carries `data.bought`, and says so on the stage's root. Such a
+    // thing is passed over here by its own `data.bought`, not by its kind: the table's own lighter, glasses,
+    // bottle and dice carry none and are drawn. The same words as boughtUidOf in src/shop/things.ts.
+    const shopDrawsBought = stage.root.userData.shopDrawsBought === true;
     for (const t of list) {
       if (t.where === "away") continue;
+      if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0) continue;
       if (ALONE.includes(t.kind)) {
         const mesh = shapeOf(t);
         mesh.visible = true;

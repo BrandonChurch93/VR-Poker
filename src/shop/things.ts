@@ -9,13 +9,20 @@ import { orderUidOfThing } from "./buying";
 import type { ShopItemId } from "./catalog";
 
 /**
- * The kinds of loose thing the shop draws its own model for, and the thing of the menu each is. The table's
- * plain shape of these kinds (its "every <kind>") is hidden while the shop draws them. The seven second copies
- * (lighter, whiskey_bottle, glass, beer, dice, peanuts, darts) are not here: the table's own model is the one
- * drawn (the lead's ruling of Dec 4, 2026, 4:27 PM MT, point 7), and so are a loose quarter, one firecracker
- * and a print, which have no model of the shop's yet.
+ * The kind of every bought thing, and the thing of the menu its model is. A bought thing is drawn once, by the
+ * shop, as the shop's model, at the pose of its entry in world.things; the table's draw passes over a thing by
+ * the thing's own `data.bought` (the lead's rulings B408 and B421, point 3, Dec 4, 2026). So the table's own
+ * lighter, glasses, bottle and dice, which carry no `data.bought`, are the table's to draw, and a bought lighter
+ * is the shop's. Before B421 the shop drew eleven kinds by their kind and hid the table's whole shape of each.
  */
 export const SHOP_MODEL_OF_KIND: Readonly<Record<string, ShopItemId>> = {
+  lighter: "lighter",
+  whiskey_bottle: "whiskey_bottle",
+  glass: "glass",
+  beer_bottle: "beer",
+  die: "dice",
+  peanut_bowl: "peanuts",
+  dart: "darts",
   ball: "ball",
   quarters: "quarters",
   camera: "camera",
@@ -39,12 +46,27 @@ const own = (o: object, key: string): boolean => Object.prototype.hasOwnProperty
 /** Is this a thing that is in the room: a whole row, not put away. */
 export const inTheRoom = (t: Thing | null | undefined): t is Thing => !!t && typeof t === "object" && typeof t.id === "string" && typeof t.kind === "string" && t.where !== "away" && finite3(t.p);
 
-/** The things the shop draws its own model for, in the order of the table's list. */
+/**
+ * The order a thing says it was bought under, in the thing's own `data.bought`: a string that is not empty.
+ * These are the words the table's draw passes over a thing by (src/scenes/table/draw.ts), and the two must stay
+ * the same words, or a thing is drawn twice or not at all (tests/shop.onecopy.test.ts).
+ */
+export const boughtUidOf = (t: Thing | null | undefined): string | null => {
+  if (!t || typeof t !== "object" || !t.data || typeof t.data !== "object") return null;
+  const said = (t.data as Record<string, unknown>).bought;
+  return typeof said === "string" && said.length > 0 ? said : null;
+};
+
+/**
+ * The things the shop draws: every bought thing that is in the room and of a kind the table's list knows, in the
+ * order of the table's list. A bought thing of a kind with no model of the shop's (a loose quarter, one
+ * firecracker, a print) is drawn as a plain piece of its kind's size, so that it is not left undrawn.
+ */
 export const drawnThings = (list: readonly Thing[] | null | undefined): Thing[] => {
   const out: Thing[] = [];
   if (!Array.isArray(list)) return out;
   for (const t of list) {
-    if (!inTheRoom(t) || !own(SHOP_MODEL_OF_KIND, t.kind)) continue;
+    if (!inTheRoom(t) || boughtUidOf(t) === null || !own(KINDS, t.kind)) continue;
     out.push(t);
     if (out.length >= MAX_DRAWN_THINGS) break;
   }
