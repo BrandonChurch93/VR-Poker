@@ -37,7 +37,19 @@ SPEECH = json.load(open(os.path.join(HERE, "speech_from_units.json")))
 D = json.load(open(os.path.join(HERE, "donnie.json")))
 
 S = D["scale"]                       # template (eyes 64 mm apart) to Donnie
-R_EYE = D["eyeballRadiusMm"]
+R_T = D["eyeballRadiusMm"]              # the template's ball once scaled: where the cornea stands; depths are measured from it
+R_EYE = D["eye"].get("radiusMm", R_T)   # Donnie's ball (F3's opening is wider than the template's ball is)
+EYE_BACK = R_EYE - R_T                  # its centre is set back by the difference, so the cornea keeps its place
+
+
+def dome_mm(deg):
+    """how far the clear dome over the iris stands off the ball, at `deg` degrees from straight ahead."""
+    co = D["eye"].get("cornea") or {}
+    H = co.get("domeMm", 0.0)
+    if not H:
+        return np.zeros_like(np.asarray(deg, float))
+    t = np.clip(np.asarray(deg, float) / co["overDeg"], 0, 1)
+    return H * np.cos(0.5 * np.pi * t) ** 2
 DSHIFT = D["profileShiftMm"]
 
 
@@ -178,6 +190,78 @@ def make_warp(T):
                 out += w[:, None] * (push * m)[None]
         return out
 
+    def eyes(P):
+        """F3's opening is wider than the template's and no taller. The space round each eye is taken off the
+        template's ball onto Donnie's bigger one, whose cornea stands where the template's did: a point keeps its
+        bearing to the side and its distance off the ball's surface, so the lids still lie on a ball and the opening
+        is wider by the two radii's share; its height above or below the eye line is then multiplied by
+        openingHeightTimes and the whole opening is carried openingUpMm up the ball. Full within fullWithinMm of
+        the ball's surface, none past fadeOverMm further out; frontFadeMm is how far behind the ball's middle the
+        move has died away (the temple's skin runs back there and must not be torn)."""
+        e = D["eye"]
+        if R_EYE == R_T and not e.get("openingUpMm"):
+            return P
+        out = np.array(P, float)
+        for sgn in (1.0, -1.0):
+            c1 = np.array([sgn * 32 * S, 0.0, 0.0]); c2 = np.array([sgn * 32 * S, EYE_BACK, 0.0])
+            u = P - c1
+            r = np.maximum(np.linalg.norm(u, axis=1), 1e-9)
+            n = u / r[:, None]
+            cd = e.get("cornersDown")
+            down = 0.0
+            if cd:   # F3's corners lie under the pupil's row (the lower lid is nearly level, the upper a high arch)
+                nxs = n[:, 0] * sgn
+                down = cd["outerMm"] * smooth01((nxs - cd["fromShare"]) / (cd["fullShare"] - cd["fromShare"])) + \
+                    cd["innerMm"] * smooth01((-nxs - cd["fromShare"]) / (cd["fullShare"] - cd["fromShare"]))
+            nz = np.clip(n[:, 2] * e["openingHeightTimes"] * R_T / R_EYE + (e.get("openingUpMm", 0.0) - down) / R_EYE, -1, 1)
+            f = np.sqrt(1 - nz ** 2) / np.maximum(np.hypot(n[:, 0], n[:, 1]), 1e-6)
+            n2 = np.stack([n[:, 0] * f, n[:, 1] * f, nz], axis=1)
+            tgt = c2 + n2 * (R_EYE + (r - R_T))[:, None]
+            w = (1 - smooth01((r - R_T - e["fullWithinMm"]) / e["fadeOverMm"])) * smooth01((-u[:, 1] + e["frontFadeMm"]) / e["frontFadeMm"])
+            out += w[:, None] * (tgt - P)
+        return out
+
+    def eye_forms(P):
+        """the forms round the eye that F3 has and the template has not, each a move of the space straight out from
+        (or in toward) the ball's middle, so the shapes go through them too and nothing is pushed into the ball:
+        `lidThick` stands the lids' outer skin further off the ball, so the lid has an edge with thickness;
+        each of `forms` is a line on the front view [x, z] from the middle of the eye (x toward his left on his left
+        eye, mirrored on the other), a ridge (outMm > 0) or a groove (outMm < 0) of that width."""
+        e = D["eye"]
+        out = np.array(P, float)
+        for sgn in (1.0, -1.0):
+            c2 = np.array([sgn * 32 * S, EYE_BACK, 0.0])
+            u = P - c2
+            r = np.maximum(np.linalg.norm(u, axis=1), 1e-9)
+            n = u / r[:, None]
+            h = r - R_EYE
+            sel = np.where((h < 40.0) & (u[:, 1] < 6.0))[0]
+            if not len(sel):
+                continue
+            hs = h[sel]
+            amt = np.zeros(len(sel))
+            lt = e.get("lidThick")
+            if lt:
+                amt += lt["outMm"] * smooth01((hs - lt["fromMm"]) / lt["overMm"]) * (1 - smooth01((hs - lt["keepToMm"]) / lt["fadeMm"]))
+            q = np.stack([(P[sel, 0] - c2[0]) * sgn, P[sel, 2]], axis=1)
+            for fo in e.get("forms", []):
+                L = np.array(fo["line"], float)
+                best = np.full(len(sel), 1e9); along = np.zeros(len(sel)); run = 0.0
+                for a_, b_ in zip(L[:-1], L[1:]):
+                    ab = b_ - a_; ln = float(np.linalg.norm(ab))
+                    t = np.clip(((q - a_) @ ab) / (ln * ln), 0, 1)
+                    d = np.linalg.norm(q - (a_ + t[:, None] * ab), axis=1)
+                    nearer = d < best
+                    best = np.where(nearer, d, best); along = np.where(nearer, run + t * ln, along)
+                    run += ln
+                wv = np.exp(-0.5 * (best / fo["widthMm"]) ** 2)
+                fe = fo.get("fadeEndsMm", 0.0)
+                if fe:
+                    wv = wv * smooth01(along / fe) * smooth01((run - along) / fe)
+                amt += fo["outMm"] * wv * smooth01((hs - 0.6) / 1.0) * (1 - smooth01((hs - fo.get("withinMm", 22.0)) / 8.0))
+            out[sel] += n[sel] * (amt * smooth01((-u[sel, 1] + 6.0) / 8.0))[:, None]
+        return out
+
     P1 = p1(V)
     src, dst, kind = [], [], []
     # (a) the middle line takes the profile of P3
@@ -186,7 +270,7 @@ def make_warp(T):
     mid = mid[front]
     for i in mid:
         t = P1[i].copy()
-        t[1] = np.interp(t[2], pz, pd) - R_EYE + DSHIFT
+        t[1] = np.interp(t[2], pz, pd) - R_T + DSHIFT
         src.append(P1[i]); dst.append(t); kind.append("profile")
     # (b) the outline from the front takes F3's at the cheeks and jaw
     wz = np.array([w[0] for w in D["widths"]][::-1])
@@ -212,8 +296,8 @@ def make_warp(T):
         i = TPL["landmarks68"][k]
         src.append(P1[i]); dst.append(P1[i]); kind.append("eye")
     rng = np.random.default_rng(7)
-    eye_near = skin[(np.linalg.norm(P1[skin] - np.array([32 * S, 0, 0]), axis=1) < 1.25 * R_EYE) |
-                    (np.linalg.norm(P1[skin] - np.array([-32 * S, 0, 0]), axis=1) < 1.25 * R_EYE)]
+    eye_near = skin[(np.linalg.norm(P1[skin] - np.array([32 * S, 0, 0]), axis=1) < 1.25 * R_T) |
+                    (np.linalg.norm(P1[skin] - np.array([-32 * S, 0, 0]), axis=1) < 1.25 * R_T)]
     for i in rng.choice(eye_near, size=min(60, len(eye_near)), replace=False):
         src.append(P1[i]); dst.append(P1[i]); kind.append("eye")
     back = skin[P1[skin, 1] > 75]
@@ -226,7 +310,7 @@ def make_warp(T):
     rbf = Rbf(src[keep], dst[keep], ridge=D["rbfRidge"])
 
     def warp(Pm):
-        return sculpt(rbf(p1(np.asarray(Pm) * 1000.0 * S)))
+        return eye_forms(eyes(sculpt(rbf(p1(np.asarray(Pm) * 1000.0 * S)))))
     fitted = {k: int(sum(1 for i in keep if kind[i] == k)) for k in sorted(set(kind))}
     fitted["templateHalfWidths"] = {str(int(z)): round(float(h), 1) for z, h in zip(lv, have)}
     return warp, fitted
@@ -381,16 +465,17 @@ def build_core(T):
     Vk = V[keep]
     tongue = (part_k == "gums") & (np.abs(Vk[:, 0]) < b["xHalf"]) & (Vk[:, 1] > b["yFront"]) & (Vk[:, 1] < b["yBack"]) & (Vk[:, 2] > b["zLow"]) & (Vk[:, 2] < b["zTop"])
     part_k[tongue] = "tongue"
-    eyeC = np.array([[32 * S, 0, 0], [-32 * S, 0, 0]])
+    eyeC = np.array([[32 * S, EYE_BACK, 0], [-32 * S, EYE_BACK, 0]])
 
     def off_eyes(Q, idx, rest=None):
         """skin kept off the eyeballs. With `rest` given (a shape's end place), the end is set far enough out
         that the straight line from rest to it, which is how a shape travels, never dips into the ball."""
-        need = R_EYE + D["lidClearMm"]
         for c in eyeC:
             v = Q[idx] - c
             r = np.linalg.norm(v, axis=1)
-            want = np.full(len(idx), need)
+            # the ball, and over the iris its dome (the eye taken as looking straight ahead)
+            need = R_EYE + D["lidClearMm"] + dome_mm(np.degrees(np.arccos(np.clip(-v[:, 1] / np.maximum(r, 1e-9), -1, 1))))
+            want = need.copy()
             if rest is not None:
                 v0 = rest[idx] - c
                 r0 = np.linalg.norm(v0, axis=1)
@@ -422,7 +507,7 @@ def build_core(T):
     for z, d in D["profile"]:
         bb = mid[(np.abs(P[mid, 2] - z) < 3.0) & (P[mid, 1] < 40)]
         if len(bb):
-            errs.append((z, float(P[bb, 1].min() - (d - R_EYE + DSHIFT))))
+            errs.append((z, float(P[bb, 1].min() - (d - R_T + DSHIFT))))
     fit["profileWorstMm"] = max(errs, key=lambda e: abs(e[1])) if errs else None
     fit["profileMeanAbsMm"] = round(float(np.mean([abs(e[1]) for e in errs])), 2)
     fit["profileErrByHeightMm"] = {str(int(z)): round(e, 1) for z, e in errs}
@@ -799,6 +884,13 @@ def skin_colours(core):
             cc = c * np.array([sgn, 1, 1])
             w = np.exp(-0.5 * (((P[sk] - cc) / r) ** 2).sum(1)) * lobe["strength"]
             C[sk] = C[sk] * (1 - w[:, None]) + np.array(COL[lobe["colour"]])[None] * w[:, None]
+    ll = D["eye"].get("lashLine")
+    if ll:
+        for c in core["eyeC"]:
+            h = np.linalg.norm(P[sk] - c, axis=1) - R_EYE
+            w = (1 - smooth01((h - ll["fullWithinMm"]) / (ll["withinMm"] - ll["fullWithinMm"]))) * smooth01((P[sk, 2] - ll["aboveMm"]) / ll["overMm"]) * (P[sk, 1] < c[1]) * ll["strength"] * \
+                (1 - smooth01((np.abs(P[sk, 0] - c[0]) - ll.get("fadeFromMm", 99.0)) / ll.get("fadeOverMm", 1.0)))
+            C[sk] = C[sk] * (1 - w[:, None]) + np.array(srgb(ll["colour"]))[None] * w[:, None]
     # the skin of the lips runs on round into the mouth; with the jaw open that inner skin is a wall of the mouth and
     # is as dark as the rest of it. A point of skin is inside if, looking straight out to the front from it, there is
     # skin in the way (the lip itself).
@@ -1264,7 +1356,7 @@ def build_hair(nth, nz, skin, voxel, most):
     zs = np.linspace(H[-1, 0], H[0, 0], nz)
     a = np.interp(zs, H[:, 0], H[:, 1]); f = np.interp(zs, H[:, 0], H[:, 2]); b = np.interp(zs, H[:, 0], H[:, 3])
     f = np.where(zs < hp["rollFromMm"], np.minimum(f, hp["lumpFrontMm"]), f)       # under the roll the lump comes forward of the hairline; the cut sets the edge
-    off = -R_EYE + DSHIFT                      # depth from the cornea -> y
+    off = -R_T + DSHIFT                      # depth from the cornea -> y
     half = nth // 2
     verts = []
     for k in range(nz):
@@ -1562,17 +1654,33 @@ def build_fringe(skin, nu, nv, hair=None):
 
 
 def build_eye(nseg, rings):
-    """sphere of radius R_EYE about its own origin, iris toward -Y; colours by angle from the front."""
-    V, C, F = [], [], []
+    """a ball of radius R_EYE about its own origin, iris toward -Y, with the clear dome over the iris (dome_mm);
+    colours by angle from the front; the white is shaded toward its sides (eye.whiteShade), as F3's is."""
+    V, C, F, A = [], [], [], []
     e = D["eye"]
-    V.append((0, -R_EYE, 0)); C.append(COL["pupil"])
+    ws = e.get("whiteShade")
+
+    def colour(deg):
+        if deg < e["pupilDeg"]:
+            return COL["pupil"]
+        if deg < e["irisDeg"]:
+            return COL["iris"]
+        if deg < e["irisDeg"] + e["rimDeg"]:
+            return COL["irisRim"]
+        if not ws:
+            return COL["eye"]
+        t = float(smooth01((deg - ws["fromDeg"]) / (ws["toDeg"] - ws["fromDeg"])))
+        return tuple(np.array(COL["eye"]) * (1 - t) + np.array(srgb(ws["colour"])) * t)
+    r0 = R_EYE + float(dome_mm(0.0))
+    V.append((0, -r0, 0)); C.append(COL["pupil"]); A.append(0.0)
     for deg in rings:
         a = math.radians(deg)
+        rr = R_EYE + float(dome_mm(deg))
         for i in range(nseg):
             t = 2 * math.pi * i / nseg
-            V.append((R_EYE * math.sin(a) * math.cos(t), -R_EYE * math.cos(a), R_EYE * math.sin(a) * math.sin(t)))
-            C.append(COL["pupil"] if deg < e["pupilDeg"] else COL["iris"] if deg < e["irisDeg"] else COL["irisRim"] if deg < e["irisDeg"] + e["rimDeg"] else COL["eye"])
-    V.append((0, R_EYE, 0)); C.append(COL["eye"])
+            V.append((rr * math.sin(a) * math.cos(t), -rr * math.cos(a), rr * math.sin(a) * math.sin(t)))
+            C.append(colour(deg)); A.append(deg)
+    V.append((0, R_EYE, 0)); C.append(colour(180.0)); A.append(180.0)
     last = len(V) - 1
     nr = len(rings)
     for i in range(nseg):
@@ -1584,7 +1692,46 @@ def build_eye(nseg, rings):
             j = (i + 1) % nseg
             a, b = 1 + k * nseg, 1 + (k + 1) * nseg
             F.append((a + i, b + i, b + j, a + j))
-    return np.array(V), outward(np.array(V), F, None), np.array(C)
+    # the point of light: a dab of white clay lying on the dome, at the viewer's upper left of the pupil on both eyes,
+    # as F3 has it in all four of its faces (there it travels with the iris, so it is on the eye and not a lamp's)
+    cl = e.get("catchlight")
+    if cl:
+        a0, el = math.radians(cl["atDeg"]), math.radians(cl["upDeg"])
+        d0 = np.array([-math.sin(a0) * math.cos(el), -math.cos(a0), math.sin(a0) * math.sin(el)])      # -x is the viewer's left
+        tl = math.radians(cl["tiltDeg"])
+        ax = []
+        for v in (np.array([math.cos(tl), 0.0, math.sin(tl)]), np.array([-math.sin(tl), 0.0, math.cos(tl)])):
+            v = v - d0 * (v @ d0)
+            ax.append(v / np.linalg.norm(v))
+        white = tuple(srgb(cl["colour"]))
+        first = len(V)
+        ring = [(0.0, 0.0)] + [(math.cos(2 * math.pi * i / cl["points"]), math.sin(2 * math.pi * i / cl["points"])) for i in range(cl["points"])]
+        for ca, sa in ring:
+            p = d0 * R_EYE + ax[0] * (ca * cl["longMm"] / 2) + ax[1] * (sa * cl["wideMm"] / 2)
+            p = p / np.linalg.norm(p)
+            deg = math.degrees(math.acos(max(-1.0, min(1.0, -p[1]))))
+            V.append(tuple(p * (R_EYE + float(dome_mm(deg)) + cl["proudMm"]))); C.append(white); A.append(deg)
+        for i in range(cl["points"]):
+            F.append((first, first + 1 + i, first + 1 + (i + 1) % cl["points"]))
+    # the shading normals, written into the file. A ball this size mirrors the proof's lamp (3.6 m across at 2.6 m,
+    # about 70 degrees wide from the head) as a patch about 13 mm across: that was the grey block over the iris. Over
+    # the iris the normals are those of a shallow dish instead (they lean highlight.leanDeg from straight ahead,
+    # below zero is toward the eye's own axis, out to keptToDeg, and are the ball's own again by ownByDeg), as an
+    # iris lies under its cornea: no part of the dish faces a lamp in front of him squarely enough to mirror it, and
+    # its far side takes the lamp's light, which is the side of F3's iris that is lighter.
+    V = np.array(V); A = np.array(A)
+    N = V / np.linalg.norm(V, axis=1)[:, None]
+    hl = (e.get("cornea") or {}).get("highlight")
+    if hl:
+        own = np.radians(A)
+        t = smooth01((A - hl["keptToDeg"]) / (hl["ownByDeg"] - hl["keptToDeg"]))
+        lean = np.radians(hl["leanDeg"]) * (1 - t) + own * t
+        side = np.stack([N[:, 0], N[:, 2]], axis=1)
+        side = side / np.maximum(np.linalg.norm(side, axis=1), 1e-9)[:, None]
+        Nb = np.stack([np.sin(lean) * side[:, 0], -np.cos(lean), np.sin(lean) * side[:, 1]], axis=1)
+        Nb[0] = (0, -1, 0); Nb[last:] = N[last:]          # the back pole and the dab keep their own
+        N = Nb
+    return V, outward(V, F, None), np.array(C), N
 
 
 def outward(V, F, direction):
@@ -1599,7 +1746,7 @@ def outward(V, F, direction):
 
 
 # --------------------------------------------------------------------- Blender
-def material(name, rough, sheen=0.0, coat=0.0, relief=None, strength=1.0):
+def material(name, rough, sheen=0.0, coat=0.0, relief=None, strength=1.0, coat_rough=0.08, ior=None, spec=None):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -1614,11 +1761,15 @@ def material(name, rough, sheen=0.0, coat=0.0, relief=None, strength=1.0):
         nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
     if coat:
         bsdf.inputs["Coat Weight"].default_value = coat
-        bsdf.inputs["Coat Roughness"].default_value = 0.08
+        bsdf.inputs["Coat Roughness"].default_value = coat_rough
+    if ior:
+        bsdf.inputs["IOR"].default_value = ior
+    if spec is not None:
+        bsdf.inputs["Specular IOR Level"].default_value = spec
     return m
 
 
-def make_object(name, V, faces, colours, mat, shapes=None, parent=None, origin=None):
+def make_object(name, V, faces, colours, mat, shapes=None, parent=None, origin=None, normals=None):
     me = bpy.data.meshes.new(name)
     Vm = np.asarray(V, float) / 1000.0
     if origin is not None:
@@ -1631,6 +1782,8 @@ def make_object(name, V, faces, colours, mat, shapes=None, parent=None, origin=N
     c4 = np.ones((len(Vm), 4)); c4[:, :3] = colours
     ca.data.foreach_set("color", c4.ravel())
     me.materials.append(mat)
+    if normals is not None:                                          # the piece's own shading normals, written into the file
+        me.normals_split_custom_set_from_vertices([tuple(v) for v in normals])
     ob = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(ob)
     if origin is not None:
@@ -1720,7 +1873,7 @@ def build(tier, out_dir, core, record):
     strands = strand_picture(os.path.join(out_dir, f"donnie-hair-strands.{tier}.png"), D["hair"]["strandPicture"]["px"][tier])
     marks = FaceRelief(skin, core["eyeC"], os.path.join(out_dir, f"donnie-face-marks.{tier}.jpg"), tier)
     mats = dict(face=material("donnie_clay_face", 0.86, relief=marks.image, strength=D["faceRelief"]["strength"]), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"]), mouth=material("donnie_clay_mouth", 0.6),
-                teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", 0.12, coat=1.0))
+                teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", D["eye"]["roughness"], coat=D["eye"]["coat"], coat_rough=D["eye"]["coatRoughness"], ior=D["eye"].get("ior"), spec=D["eye"].get("specularLevel")))
     root = bpy.data.objects.new("donnie_head", None)
     bpy.context.scene.collection.objects.link(root)
     root.location = tuple(np.array(D["mountOffsetMm"]) / 1000.0)
@@ -1777,9 +1930,9 @@ def build(tier, out_dir, core, record):
     fv, ff, fuv = build_fringe(skin, tp["fringeGrid"][0], tp["fringeGrid"][1], hair=(hv, hf))
     made["fringe"] = make_object("fringe", fv, ff, np.tile(COL["hair"], (len(fv), 1)), mats["hair"], None, root)
     lay_uv(made["fringe"], fuv)
-    ev, ef, ec = build_eye(tp["eyeSegments"], D["eye"]["ringsDeg"][tier])
+    ev, ef, ec, en = build_eye(tp["eyeSegments"], D["eye"]["ringsDeg"][tier])
     for nm, c in (("eyeball_L", core["eyeC"][0]), ("eyeball_R", core["eyeC"][1])):
-        made[nm] = make_object(nm, ev + c, ef, ec, mats["eye"], None, root, origin=c)
+        made[nm] = make_object(nm, ev + c, ef, ec, mats["eye"], None, root, origin=c, normals=en)
     path = os.path.join(out_dir, f"donnie-head.{tier}.glb")
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, export_apply=False, export_morph=True,
                               export_morph_normal=False, export_morph_tangent=False, export_try_sparse_sk=True, export_try_omit_sparse_sk=False,

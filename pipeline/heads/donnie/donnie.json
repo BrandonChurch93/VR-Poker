@@ -340,9 +340,9 @@
    214
   ],
   "eye": [
-   246,
-   240,
-   230
+   210,
+   198,
+   188
   ],
   "iris": [
    70,
@@ -1322,38 +1322,241 @@
   }
  },
  "eye": {
-  "pupilDeg": 11,
-  "irisDeg": 27,
-  "rimDeg": 3,
+  "pupilDeg": 13,
+  "irisDeg": 22.5,
+  "rimDeg": 2.5,
   "ringsDeg": {
    "film": [
+    1.6,
     5,
-    10.5,
-    11.5,
+    8,
+    11,
+    12.5,
+    13.5,
+    16,
     19,
-    26.5,
-    27.5,
-    29.5,
-    30.5,
-    40,
-    55,
-    75,
+    22,
+    23,
+    24.5,
+    25.5,
+    28,
+    33,
+    39,
+    60,
     100,
-    130,
-    160
+    150
    ],
    "rough": [
-    10.5,
-    11.5,
-    26.5,
-    27.5,
-    30,
-    31,
-    50,
-    80,
-    120,
-    155
+    5,
+    12.5,
+    13.5,
+    22,
+    25.5,
+    28,
+    39,
+    90,
+    150
    ]
+  },
+  "radiusMm": 21.4,
+  "openingHeightTimes": 0.93,
+  "fullWithinMm": 4,
+  "fadeOverMm": 26,
+  "note": "radiusMm: Donnie's eyeball (the template's, scaled, is eyeballRadiusMm; its cornea's place is kept). The opening's width follows radiusMm / eyeballRadiusMm; openingHeightTimes multiplies its height and openingUpMm carries it up the ball. Angles are measured at the ball's middle from straight ahead: the pupil ends at pupilDeg, the iris at irisDeg, its dark rim rimDeg further. roughness, coat and coatRoughness are the numbers Sal's head settled on (agent/blender-look, HANDOVER.md, letter I2: 0.05, 1.0, 0.075), and cornea.domeMm is Sal's raised dome over the iris (cosine squared, 2 mm there); the lids are kept off it as off the ball. cornea.highlight is this head's own: see build_eye. whiteShade: the white runs to this colour between fromDeg and toDeg from straight ahead. lidThick and forms: see eye_forms in build_head.py. lashLine: the dark edge of the upper lid.",
+  "openingUpMm": 1.3,
+  "frontFadeMm": 14,
+  "roughness": 0.35,
+  "coat": 0.0,
+  "coatRoughness": 0.075,
+  "cornea": {
+   "domeMm": 1.6,
+   "overDeg": 27
+  },
+  "lidThick": {
+   "outMm": 1.2,
+   "fromMm": 0.5,
+   "overMm": 1.2,
+   "keepToMm": 4,
+   "fadeMm": 6
+  },
+  "forms": [
+   {
+    "what": "the fold above the upper lid: a groove that follows the lid's edge",
+    "line": [
+     [
+      -22,
+      -1.0
+     ],
+     [
+      -15,
+      6.6
+     ],
+     [
+      -7.5,
+      10.6
+     ],
+     [
+      0,
+      11.8
+     ],
+     [
+      7.5,
+      10.8
+     ],
+     [
+      14,
+      7.6
+     ],
+     [
+      20,
+      2.6
+     ],
+     [
+      24.5,
+      -1.5
+     ]
+    ],
+    "widthMm": 1.2,
+    "outMm": -2.6,
+    "fadeEndsMm": 5,
+    "withinMm": 12
+   },
+   {
+    "what": "the soft roll over that fold, under the brow",
+    "line": [
+     [
+      -20,
+      5
+     ],
+     [
+      -12,
+      12.5
+     ],
+     [
+      -3,
+      17
+     ],
+     [
+      6,
+      17
+     ],
+     [
+      15,
+      13.5
+     ],
+     [
+      23,
+      6
+     ]
+    ],
+    "widthMm": 3.0,
+    "outMm": 1.0,
+    "fadeEndsMm": 6
+   },
+   {
+    "what": "the bag under the eye",
+    "line": [
+     [
+      -18,
+      -8.5
+     ],
+     [
+      -9,
+      -12.5
+     ],
+     [
+      2,
+      -13.5
+     ],
+     [
+      12,
+      -12.5
+     ],
+     [
+      20,
+      -8.5
+     ]
+    ],
+    "widthMm": 4.6,
+    "outMm": 2.8,
+    "fadeEndsMm": 6
+   },
+   {
+    "what": "the crease under the bag",
+    "line": [
+     [
+      -22,
+      -7.5
+     ],
+     [
+      -15,
+      -15.5
+     ],
+     [
+      -5,
+      -19.5
+     ],
+     [
+      5,
+      -20.5
+     ],
+     [
+      15,
+      -17
+     ],
+     [
+      22.5,
+      -9
+     ]
+    ],
+    "widthMm": 1.3,
+    "outMm": -2.4,
+    "fadeEndsMm": 6
+   }
+  ],
+  "lashLine": {
+   "colour": [
+    62,
+    40,
+    36
+   ],
+   "withinMm": 2.6,
+   "fullWithinMm": 1.5,
+   "aboveMm": -0.5,
+   "overMm": 1.5,
+   "strength": 0.9,
+   "note": "the dark line of the upper lid's edge (F3): skin of the lid's rim that lies within withinMm of the ball and above aboveMm on the eye line takes this colour",
+   "fadeFromMm": 12.0,
+   "fadeOverMm": 7.0
+  },
+  "whiteShade": {
+   "fromDeg": 27,
+   "toDeg": 70,
+   "colour": [
+    150,
+    126,
+    120
+   ]
+  },
+  "catchlight": {
+   "atDeg": 12.0,
+   "upDeg": 62,
+   "longMm": 3.6,
+   "wideMm": 2.3,
+   "tiltDeg": 38,
+   "proudMm": 0.12,
+   "points": 12,
+   "colour": [
+    252,
+    250,
+    246
+   ]
+  },
+  "cornersDown": {
+   "outerMm": 4.0,
+   "innerMm": 1.0,
+   "fromShare": 0.3,
+   "fullShare": 0.85
   }
  },
  "stretch": {
@@ -1717,25 +1920,6 @@
    ]
   },
   {
-   "what": "under the eye, the lower lid's soft bag",
-   "at": [
-    46,
-    -19,
-    -17
-   ],
-   "radius": [
-    20,
-    8,
-    6
-   ],
-   "push": [
-    0,
-    -1.8,
-    0
-   ],
-   "both": true
-  },
-  {
    "what": "corner of the jaw: wider, so the outline under the ear is F3's",
    "at": [
     82,
@@ -2011,57 +2195,40 @@
     "both": true,
     "line": [
      [
-      -19,
-      7
+      -22,
+      -1.0
      ],
      [
-      -12,
-      13.5
+      -15,
+      6.6
      ],
      [
-      -2,
-      16.5
+      -7.5,
+      10.6
      ],
      [
-      9,
-      15
+      0,
+      11.8
      ],
      [
-      19,
-      9.5
+      7.5,
+      10.8
+     ],
+     [
+      14,
+      7.6
+     ],
+     [
+      20,
+      2.6
+     ],
+     [
+      24.5,
+      -1.5
      ]
     ],
-    "widthMm": 1.2,
-    "deepMm": 1.0
-   },
-   {
-    "what": "line under the lower lid",
-    "fromEye": true,
-    "both": true,
-    "line": [
-     [
-      -17,
-      -9
-     ],
-     [
-      -8,
-      -14
-     ],
-     [
-      2,
-      -15.5
-     ],
-     [
-      12,
-      -13.5
-     ],
-     [
-      19,
-      -9
-     ]
-    ],
-    "widthMm": 1.5,
-    "deepMm": 0.6
+    "widthMm": 1.0,
+    "deepMm": 0.8
    },
    {
     "what": "fold from the wing of the nose down past the corner of the mouth",

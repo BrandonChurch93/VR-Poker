@@ -124,7 +124,7 @@ def main():
     head = G["head"]
     HP, HT = head["P"], head["tris"]
     eyes = {k: G[k]["centre"] for k in ("eyeball_L", "eyeball_R")}
-    R = D["eyeballRadiusMm"]
+    R = D["eye"].get("radiusMm", D["eyeballRadiusMm"])
     inner = [k for k in ("teeth_upper", "teeth_lower", "gums") if k in G]
     rest_bvh = bvh_of(HP, HT)
     rest_depth = {k: depth_inside(rest_bvh, G[k]["P"])[0] for k in inner}
