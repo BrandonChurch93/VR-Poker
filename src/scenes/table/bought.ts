@@ -32,7 +32,7 @@ import { SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
 import { halfOf, makeThing, radiusOf, wake } from "./things";
 import { START_FILL } from "./setup";
-import { firstClear, floorLanding, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
+import { comesOutAt, firstClear, floorLanding, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
 import serveList from "./serve-places.json";
 
 export const SERVE = {
@@ -133,22 +133,9 @@ export const serveStart = (kind: Kind, side: 1 | -1 = 1): Vec3 => {
   return [x, TABLE.feltY + SERVE.undersideOverFeltM + kind.size[1] / 2, z];
 };
 
-/** Where a thing that goes by the floor comes out from under the table: on the line from Sal to its place, clear of the table's edge. */
-export const comesOutAt = (kind: Kind, place: Flat): Flat => {
-  const from = SEATS.Sal.at;
-  const dx = place[0] - from[0];
-  const dz = place[1] - from[1];
-  const sweep = kind.shape === "disc" ? kind.size[0] / 2 : Math.hypot(kind.size[0], kind.size[2]) / 2;
-  // The first point of the line, going back from the place toward Sal, that is still outside the table.
-  const edge = TABLE.radius + sweep;
-  let s = 1;
-  for (let n = 0; n <= 200; n++) {
-    const t = 1 - n / 200;
-    if (Math.hypot(from[0] + dx * t, from[1] + dz * t) < edge) break;
-    s = t;
-  }
-  return [from[0] + dx * s, from[1] + dz * s];
-};
+// Where a thing that goes by the floor comes out from under the table is landing.ts's (`comesOutAt`): the
+// floor's places are tested there with the way from it.
+export { comesOutAt };
 
 interface MadeRow { id: string; kind: string; count: number; from: string }
 interface ShopFeed {
@@ -282,7 +269,7 @@ export const orderChoice = (list: readonly Thing[], item: string): { landing: La
   const kind = orderKind(item);
   if (!kind) return null;
   const choice = firstClear(list, kind, servePlacesOf(item), (at) => serveStart(kind, serveSide(at[0])));
-  return { landing: choice.landing ?? floorLanding(kind), tried: choice.tried };
+  return { landing: choice.landing ?? floorLanding(kind, list), tried: choice.tried };
 };
 
 /**

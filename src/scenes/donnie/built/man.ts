@@ -11,6 +11,7 @@ import { DONNIE } from "../character";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
 import { performanceAt, type Now } from "./played";
 import { makePoser } from "../../men/mix";
+import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -57,6 +58,10 @@ export interface ShownDonnie {
   face: Face;
   props: DonniePropState;
   order: string[];
+  /** The breath's rise laid on the chest on this step, metres (eased off through a sip: src/scenes/men/sip.ts). */
+  breathM: number;
+  /** The share of the look's turn and of the breath's rise taken off on this step (0 outside a sip). */
+  sipOff: number;
 }
 
 export interface BuiltDonnie {
@@ -66,6 +71,8 @@ export interface BuiltDonnie {
   standInHead: THREE.Object3D | null;
   props: DonnieProps;
   names: ReadonlySet<string>;
+  /** His sips' rows by the clip's name: the step the hand is at the glass and the step the glass is back (src/scenes/men/sip.ts). */
+  sips: ReadonlyMap<string, SipRow>;
   clips: ReadonlyMap<string, Clip>;
   bones: readonly THREE.Object3D[];
   stepped: boolean;
@@ -203,6 +210,25 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     bone.position.addScaledVector(_v, m);
   };
 
+  // His sips' rows (the step the hand is at the glass, the step the glass is back), read from the clips as
+  // posed, and the look's turn taken off the head and the shoulders for those steps: src/scenes/men/sip.ts.
+  const sips = new Map<string, SipRow>();
+  for (const name of names) {
+    if (!name.startsWith("donnie.action.sip.")) continue;
+    const held: HoldPose[] = [];
+    for (let step = 0; step < clips.get(name)!.steps; step++) {
+      pose(name, step);
+      root.updateMatrixWorld(true);
+      body.holds.R.getWorldPosition(_v);
+      body.holds.R.getWorldQuaternion(_now);
+      held.push({ p: [_v.x, _v.y, _v.z], q: [_now.x, _now.y, _now.z, _now.w] });
+    }
+    const row = sipRowOf(held);
+    if (row) sips.set(name, row);
+  }
+  pose("", 0);
+  root.updateMatrixWorld(true);
+
   const poseDrawn = makePoser(bones, pose);
 
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
@@ -214,6 +240,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
     poseDrawn(now);
     root.updateMatrixWorld(true);
+    // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
+    const off = lookOffAt(sips, now);
     order.push("action");
 
     // 2. Face / live look / breath calculation.
@@ -255,7 +283,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
           stepped: man.stepped,
           head: head?.numbers,
         });
-      face = read();
+      face = lookEased(read(), off);
       if (head && head.eyes.left && head.eyes.right) {
         // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
         // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
@@ -280,7 +308,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         body.head.quaternion.copy(_keepHead);
         chest.quaternion.copy(_keepChest);
         root.updateMatrixWorld(true);
-        face = read();
+        face = lookEased(read(), off);
       }
     }
     order.push("faceAt");
@@ -296,14 +324,17 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // 4. Shoulders turn and chest breath on top of the performance.
     yawOnTop(chest, face.shoulders.yaw);
     order.push("shoulders");
-    riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)));
+    // The breath's rise lifts the arms and the head alike; through a sip it is eased off with the look's turn, so
+    // the hand is at the glass where the clip puts it and the glass is let go at its place (src/scenes/men/sip.ts).
+    const breathM = BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * (1 - Math.min(1, off));
+    riseOnTop(chest, breathM);
     order.push("breath");
 
     // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
     const propState = props.apply(now, clips);
     order.push("props");
     root.updateMatrixWorld(true);
-    return { now, face, props: propState, order };
+    return { now, face, props: propState, order, breathM, sipOff: off };
   };
 
   const dispose = (): void => {
@@ -338,6 +369,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     standInHead,
     props,
     names,
+    sips,
     clips,
     bones,
     stepped: options.stepped !== false,

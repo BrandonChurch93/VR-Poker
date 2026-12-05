@@ -505,27 +505,31 @@ def build_roll(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
 # =============================================================================
 def build_whiskey_glass(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
     r_top = 0.039
-    r_bot = 0.034
+    # The foot is 0.81 of the rim (it was 0.87): from the seat, where the foot is farther from the eye than the
+    # rim, it then reads 0.76 of the rim as V1's tumbler does (the lead's B598, 2).
+    r_bot = 0.0316
     h = 0.085
     hh = h * 0.5
     seg = 18 if detail == "rough" else 32
 
-    # Heavy-bottomed rocks tumbler: outer wall + smooth rounded lip + inner wall down to 15.5 mm thick solid base.
+    # Heavy-bottomed rocks tumbler: outer wall + a thick rounded lip + inner wall down to 15.5 mm thick solid base
+    # (0.18 of the height; V1's reads 0.17).
     # Concentric flat rings on outer bottom & inner floor with flat_caps=True eliminate white triangle-fan streaks (M153 4a).
-    # The outer wall is one straight slope from the foot's corner (r_bot, 2.5 mm up) to the rim's (r_top, 2.5 mm
+    # The outer wall is one straight slope from the foot's corner (r_bot, 2.5 mm up) to the rim's (r_top, 2 mm
     # under the top): the whiskey is drawn to that slope (src/scenes/table/draw.ts, WHISKEY_FIT; the lead's B598, 1).
     def outer(y_up: float) -> float:
-        return r_bot + (r_top - r_bot) * (y_up - 0.0025) / (h - 0.005)
+        return r_bot + (r_top - r_bot) * (y_up - 0.0025) / (h - 0.0045)
 
+    # The lip is 4.6 mm across (it was 3.6): V1's rim is a band 0.053 of the rim's width.
     profile = [
         (r_bot * 0.72, -hh, 0.02),
         (r_bot * 0.90, -hh, 0.03),
         (r_bot, -hh + 0.0025, 0.05),
         (outer(0.0155), -hh + 0.0155, 0.18),
         (outer(hh + 0.004), 0.004, 0.55),
-        (r_top,         hh - 0.0025, 0.95),
-        (r_top - 0.0018, hh, 0.98),
-        (r_top - 0.0036, hh - 0.0025, 0.95),
+        (r_top,         hh - 0.0020, 0.95),
+        (r_top - 0.0023, hh, 0.98),
+        (r_top - 0.0046, hh - 0.0020, 0.95),
         (r_bot - 0.0035, -hh + 0.0165, 0.22),
         (r_bot - 0.0070, -hh + 0.0155, 0.19),
         (r_bot - 0.0130, -hh + 0.0155, 0.18),

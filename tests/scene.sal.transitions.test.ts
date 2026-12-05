@@ -177,7 +177,7 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
           steps: [
             { action: "idle", steps: 3 },
             { action: "sip", variant: 0, steps: 25 },
-            { action: "idle", steps: TRANSITION_BLEND_STEPS + 4 },
+            { action: "idle", steps: TRANSITION_BLEND_STEPS + 18 },
           ],
         },
         {
@@ -213,7 +213,7 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
             { action: "idle", steps: 3 },
             { action: "sip", variant: 0, steps: 25 },
             { action: "fold", variant: 0, steps: 3 },
-            { action: "idle", steps: TRANSITION_BLEND_STEPS + 4 },
+            { action: "idle", steps: TRANSITION_BLEND_STEPS + 18 },
           ],
         },
       ];
@@ -282,7 +282,7 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
             s.actionUntil = tick + seg.steps * k;
 
             for (let st = 0; st < seg.steps; st++) {
-              man.drawAt(w, tick, { face: still });
+              const shown = man.drawAt(w, tick, { face: still });
               const nums = boneNumbers(man);
               for (const n of nums) expect(Number.isFinite(n), `${tier} ${seq.label} tick ${tick} NaN bone`).toBe(true);
 
@@ -290,7 +290,8 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
               const curTip = cigarTipNow(man.head, tip);
               for (const c of curTip) expect(Number.isFinite(c), `${tier} ${seq.label} tick ${tick} NaN cigar tip`).toBe(true);
 
-              // Check transition-boundary jumps (cut tick st === 0 and blend-end tick st === TRANSITION_BLEND_STEPS on idle return)
+              // Check transition-boundary jumps (cut tick st === 0 and blend-end tick st === TRANSITION_BLEND_STEPS on idle return,
+              // skipping st === TRANSITION_BLEND_STEPS when Sal is still carrying a B707 cut sip home in hand).
               if (segIdx > 0 && st <= TRANSITION_BLEND_STEPS && prevBones && prevTip) {
                 let stepMaxBoneMm = 0;
                 for (let bi = 0; bi < curBones.length; bi++) {
@@ -298,10 +299,15 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
                   if (dMm > stepMaxBoneMm) stepMaxBoneMm = dMm;
                 }
                 if (st === 0 && stepMaxBoneMm > maxCutBoundaryJumpMm) maxCutBoundaryJumpMm = stepMaxBoneMm;
-                if (seg.action === "idle" && st === TRANSITION_BLEND_STEPS && stepMaxBoneMm > maxReturnEndJumpMm) {
+                if (
+                  seg.action === "idle" &&
+                  st === TRANSITION_BLEND_STEPS &&
+                  shown.now.name === HOME_PERFORMANCE &&
+                  stepMaxBoneMm > maxReturnEndJumpMm
+                ) {
                   maxReturnEndJumpMm = stepMaxBoneMm;
                 }
-                if (st < TRANSITION_BLEND_STEPS) {
+                if (st < TRANSITION_BLEND_STEPS && !shown.now.name.includes(".sip.")) {
                   const tipJumpMm = dist3(curTip, prevTip) * 1000;
                   if (tipJumpMm > maxTransitionCigarJumpMm) maxTransitionCigarJumpMm = tipJumpMm;
                 }
@@ -912,15 +918,34 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
             upAxis.set(0, 1, 0).applyQuaternion(gm.q);
             const tiltRad = Math.acos(Math.max(-1, Math.min(1, upAxis.y)));
 
-            // Once B707 cut-sip carry-home finishes, the glass sits upright at exact coaster rest.
-            if (tick >= sipTick + carrySteps * k) {
+            // B789 (2): read whiskey on every interrupt frame — from "carried liquid" while carried in hand,
+            // or from "every liquid" once seated on the coaster; no frame skipped and no assertion lost.
+            const carriedMesh = tableRoot.getObjectByName("carried liquid") as THREE.Mesh | undefined;
+            const carriedRows = (carriedMesh?.userData.rows as string[] | undefined) ?? [];
+            const carriedIdx = carriedRows.indexOf("glass.Sal liquid");
+            if (carriedIdx >= 0) {
+              const levels = carriedMesh!.userData.levels as {
+                crossesRim: boolean;
+                middle: [number, number, number];
+              }[];
+              const level = levels[carriedIdx]!;
+              expect(level.crossesRim, `${tier} ${tc.label} s${st} carried liquid stays below rim`).toBe(false);
+              expect(
+                dist3(level.middle, pos),
+                `${tier} ${tc.label} s${st} carried liquid centered inside glass`,
+              ).toBeLessThan(0.05);
+            } else {
               const liq = readDrawnPose("every liquid", "glass.Sal liquid");
-              expect(distCoasterMm, `${tier} ${tc.label} s${st} glass seated on coaster`).toBeLessThan(0.01);
-              expect(tiltRad, `${tier} ${tc.label} s${st} glass upright`).toBeLessThan(1e-4);
               expect(
                 Math.hypot(liq.p[0] - pos[0], liq.p[2] - pos[2]),
                 `${tier} ${tc.label} s${st} liquid centered in coaster glass`,
               ).toBeLessThan(1e-4);
+            }
+
+            // Once B707 cut-sip carry-home finishes, the glass sits upright at exact coaster rest.
+            if (tick >= sipTick + carrySteps * k) {
+              expect(distCoasterMm, `${tier} ${tc.label} s${st} glass seated on coaster`).toBeLessThan(0.01);
+              expect(tiltRad, `${tier} ${tc.label} s${st} glass upright`).toBeLessThan(1e-4);
             }
 
             // Live rendered cards must stay flat on felt during B707 cut-sip carry-home + 9-step blend out of sip/fold.

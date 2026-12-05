@@ -1,0 +1,79 @@
+MEASURED on the code of e0c6c727 (tests/men.test.ts as it stood before this commit), the whole file, Dec 5, 2026, 7:38-7:42 AM MT:
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯  unit  tests/men.test.ts (27 tests | 2 failed) 235379ms
+     ✓ each man's seat is within seat.layoutToleranceM of picture T, read as the table helper reads it 3ms
+     ✓ each man's height against Vince's is within seat.heightTolerance of picture L and of the config 2ms
+     ✓ the three folders each export a system for the slot of the men 0ms
+     ✓ every kind of happening the game has is in the table of answers, and every action named there is in the action table 18ms
+     ✓ every kind the three kept nights give out is answered by a man, but the ones that are not something done at the table 1ms
+     ✓ every action of the game a happening asks for starts on the next puppet step 29ms
+     ✓ every action of the game ends before the game asks the same man for the next one 17ms
+     ✓ the dealer's long actions end inside the time the game's pace gives them 8ms
+     ✓ the marks of an action (a card let go toward a seat, stacks grabbed and let go) fall inside the action 137ms
+     ✓ stacks a man pushes are let go past his line: his hand is inside the line's ring on the tick of every release 7ms
+     ✓ the places the men's hands go to are the table helper's own, and the seats the men read off picture T are its seats 1ms
+     × every stand-in flag of the men names a part of parts/PARTS.json, written out as a plain string, and every action of the table is flagged or known to have no part 18ms
+     ✓ no man holds exactly the same pose for longer than a few puppet steps, anywhere in a kept night 0ms
+     ✓ a man's state changes only on a puppet step, on every tick of the three nights 0ms
+     ✓ between two puppet steps the pose is the same, number for number 0ms
+     ✓ the same seed gives the same poses at every puppet step, and another seed gives others  5202ms
+     ✓ the world of the men stays plain data 0ms
+     × the men's code reads no wall clock and draws no number outside the seeded streams 3ms
+     ✓ each frequent action has at least acting.actionVariantsMin performances, and no man does one the same way twice running 19ms
+     ✓ each man does his own business between the game's actions: Sal his cigar, Donnie his fidgeting, Vince his cuffs 2ms
+     ✓ a line whose act is an action of the table (laughing, leaning in, a small nod) has the man do it as he begins the line 5ms
+     ✓ the men look at the player more when his hand moves than when he sits still  465ms
+     ✓ a man's mouth opens while he says a line and is shut when he has none 1ms
+     ✓ what the other folders read of the men holds on every sampled step 0ms
+     ✓ the hand that holds a man's fan stays under the table helper's hold point through his business and his reactions 0ms
+     ✓ put into the engine's own list of systems in place of the stand-in men, they do not move one happening of a night by a tick  207234ms
+     ✓ each man's mouth at rest is given by the sound's source names, inside his head box, on his side of the table 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/men.test.ts > the men: the table they act on, and the parts they stand in for > every stand-in flag of the men names a part of parts/PARTS.json, written out as a plain string, and every action of the table is flagged or known to have no part
+AssertionError: sal.body: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/men.test.ts:498:140
+    496|       }
+    497|       // His shapes, his frequent actions (config.acting.frequentActio…
+    498|       for (const part of ["body", "head", "skeleton", "clothes", "face…
+       |                                                                                                                                            ^
+    499|       for (const row of register.rows.filter((x) => x.id.startsWith(`$…
+    500|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/men.test.ts > the men: stepped like a puppet, and never still > the men's code reads no wall clock and draws no number outside the seeded streams
+AssertionError: src/scenes/sal/built/headfit.ts: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/men.test.ts:552:108
+    550|         .filter((l) => !l.trim().startsWith("//") && !l.trim().startsW…
+    551|         .join("\n");
+    552|       expect(/Math\.random|Date\.now|performance\.now|new Date\(|setTi…
+       |                                                                                                            ^
+    553|     }
+    554|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 25 passed (27)
+   Start at  14:38:31
+   Duration  237.43s (transform 1.38s, setup 0ms, import 1.82s, tests 235.38s, environment 0ms)
+

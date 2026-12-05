@@ -14,7 +14,7 @@ import { hasLineFile, sayLine } from "../../../talk/system";
 import { cardsOf, handOf } from "../../table/cards";
 import { serveWayOf } from "../../table/bought";
 import { servedThingOf } from "../built/serve";
-import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds, safeActionOf } from "./actions";
+import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
@@ -317,6 +317,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       v = ctx.random.stream(`${ch.unit}.variant`).int(def.variants);
       if (v === s.lastVariant[name]) v = (v + 1) % def.variants;
     }
+    // B752: a push the run squeezed (`ticks` given) is drawn as a variant whose release can be drawn in those
+    // ticks. Only where the engine's ticks are the length of what is drawn: a man with `clipSteps` draws his
+    // performance at its own length and is left his pick.
+    if (ticks !== undefined && !options.clipSteps) v = pushVariantFor(name, v, Math.max(k, Math.floor(ticks / k) * k));
     if (name !== "idle") s.lastVariant[name] = v;
     // The action is a stand-in for a part (CONTRACT.md, F): his own folder flags it, the id written out.
     ch.flags.action(name, v);
