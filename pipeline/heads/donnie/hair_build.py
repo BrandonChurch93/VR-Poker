@@ -538,23 +538,32 @@ def build_hair(nth, nz, skin, voxel, most):
             u[i] = w_ @ ud[[a_, b_, c_]]; v[i] = w_ @ vd[[a_, b_, c_]]
     uv = [[(float(u[i]), float(v[i])) for i in fc] for fc in faces]
     RECORD.setdefault("hair", {})[tier] = dict(lumpPoints=int(len(V)), tipPoints=int(n_tips))
-    Vt, Ft, UVt = _tips(S, tier)
+    tri_l = [(fc[0], fc[q_], fc[q_ + 1]) for fc in faces for q_ in range(1, len(fc) - 1)]
+    Vt, Ft, UVt = _tips(S, tier, skin, BVHTree.FromPolygons([Vector(p_) for p_ in V], tri_l))
     nb0 = len(V)
     faces = list(faces) + [tuple(int(i_) + nb0 for i_ in fc) for fc in Ft]
     V = np.vstack([V, Vt])
     return V, faces, uv + UVt
 
 
-def _tips(S, tier):
-    """the ends of the mullet: separate locks that come out of the lump's lower edge all round the back, hang to
-    different lengths and kick outward at the collar (F3, P3)"""
+def _tips(S, tier, skin=None, lump=None):
+    """the mullet's lower locks: fat locks that come out of the lump under the ear's height all round the back and
+    on the lump's front face beside the neck, lie on the lump down to its lower edge, hang on past it to different
+    lengths and end in round lobes (F3: two lobes beside the neck, the outer one kicked out; P3: the ends rise from
+    the back to the front and the back's curl in). They are placed at equal steps of the outline's length, every
+    other one a little prouder, so that neighbours overlap like locks and not like a fence."""
     hp = H["lump"]; sp = H["strandPicture"]
     tp_ = hp["tips"]
     off = OFF
     rng = np.random.default_rng(tp_["seed"])
 
+    def tv(key):                                                          # a number that may differ by tier
+        v_ = tp_[key]
+        return v_[tier] if isinstance(v_, dict) and tier in v_ else v_
+
     def outline(z):
         a_ = float(np.interp(z, S[:, 0], S[:, 1])); f_ = float(np.interp(z, S[:, 0], S[:, 2])); b_ = float(np.interp(z, S[:, 0], S[:, 3]))
+        f_ = max(f_, tp_["frontMm"])                                          # the mullet's own front behind the ear (the cut line), not the slices' front
         ym = f_ + 0.5 * (b_ - f_)
         n_ = hp["squareMullet"]
 
@@ -564,56 +573,111 @@ def _tips(S, tier):
             y = ym + (b_ - ym if s_ > 0 else ym - f_) * (1 if s_ > 0 else -1) * abs(s_) ** (2 / n_)
             return np.array([x, y + off])
         return at
-    at_root = outline(tp_["rootZ"])
-    ths = np.linspace(tp_["fromDeg"], 180 - tp_["fromDeg"], tp_["count"][tier])
-    Vt, Ft, UVt = [], [], []
+    count = tp_["count"][tier]
     nu, nv = tp_["grid"][tier]
-    for q, thd in enumerate(ths):
-        th = math.radians(thd + rng.uniform(-2.5, 2.5))
-        p0 = at_root(th); p1 = at_root(th + 0.02)
-        tg = (p1 - p0) / np.linalg.norm(p1 - p0); out = np.array([tg[1], -tg[0]])
-        if out @ (p0 - np.array([0.0, at_root(math.pi / 2)[1] - 60.0])) < 0:
-            out = -out
-        side = abs(math.cos(th))
-        L = tp_["lengthMm"] * rng.uniform(0.75, 1.15)
-        flare = (tp_["flareBackMm"] + (tp_["flareSideMm"] - tp_["flareBackMm"]) * side) * rng.uniform(0.7, 1.2)
+    ncap = tp_["capRows"][tier]; nbody = nu - ncap
+    at_h = outline(tp_["holdZ"])
+    thd = np.linspace(tp_["fromDeg"], 180 - tp_["fromDeg"], 721)
+    pts = np.array([at_h(math.radians(t_)) for t_ in thd])
+    arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+    step = arc[-1] / count
+    Vt, Ft, UVt, period = [], [], [], []
+    closed = tp_["endShare"][tier] > 0.1
+    for q in range(count):
+        th = math.radians(float(np.interp((q + 0.5 + rng.uniform(-0.12, 0.12)) * step, arc, thd)))
+        back = float(smooth01(max(math.sin(th), 0.0))) ** tp_["backPower"]    # 0 beside the neck, 1 in the middle of the back
+        root = tv("rootZ") + rng.uniform(-1, 1) * tv("rootSwingMm")
+        end = tp_["endSideZ"] + (tp_["endBackZ"] - tp_["endSideZ"]) * back + rng.uniform(-1, 1) * tp_["endSwingMm"]
+        L = root - end
+        Wd = step * tp_["widthShare"][tier] * rng.uniform(0.9, 1.1) / 2; Dk = Wd * tp_["thickShare"]
+        cap = min(tp_["capShare"] * Wd, 0.45 * L)
+        u0 = 1 - cap / L
+        proud = tv("proudMm") - tp_["backLessMm"] * back + (q % 2) * tp_["layerMm"]   # less proud in the middle of the back (P3's rear line)
+        side_proud = tp_["sideProudMm"] * (1 - back)                          # beside the neck the locks stand further off the lump in their lower half (F3's width there)
+        flare = (tp_["flareSideMm"] * (1 - back) + tp_["flareBackMm"] * back) * rng.uniform(0.7, 1.2)
         sway = rng.uniform(-1, 1) * tp_["swayMm"]
-        Wd = tp_["widthMm"] * rng.uniform(0.8, 1.2) / 2; Dk = tp_["thickMm"] / 2
+        # one frame for the whole lock (which way is out of the lump, which way is across), the mean over its height
+        # on the lump as carved: a frame of its own for each row followed the lump's ridges and the lock's edges zigzagged
+        out_q = None
+        if lump is not None:
+            acc = np.zeros(2)
+            for zq in np.linspace(root - 8.0, tp_["holdZ"], 6):
+                pq = outline(zq)(th)
+                hit, n_, _fi, _d = lump.find_nearest(Vector((pq[0], pq[1], zq)))
+                acc += np.array([n_[0], n_[1]])
+            if np.linalg.norm(acc) > 1.5:
+                out_q = acc / np.linalg.norm(acc)
         base = len(Vt)
+        per = 2.2 * 2 * Wd / sp["tileAcrossMm"]
+        period.append(per)
         for i in range(nu):
-            uu = 1 - (1 - i / (nu - 1)) ** tp_["rowsToTip"]                     # more rows near the end, to round it (even rows left a long wedge on the rough head)
-            cen2 = p0 + out * (-tp_["sunkMm"] * (1 - uu) + flare * uu * uu) + tg * sway * uu * uu
-            z = tp_["rootZ"] - L * uu
-            taper = max(max(1 - uu ** tp_["pointed"], 0.0) ** tp_["roundPower"] + 0.04, tp_["endShare"][tier])   # the rough head's locks end blunt and closed: four-sided points read as wedges
-            thin = tp_["rootThin"] + (1 - tp_["rootThin"]) * float(smooth01(uu / 0.4))   # thin at its root, so that it comes out of the lump gradually and not at one level line
+            if i < nbody:
+                uu = u0 * i / (nbody - 1); taper = 1.0
+            else:
+                ph = 0.5 * math.pi * ((i - nbody + 1) / ncap) ** tp_["capRowsPower"]
+                uu = u0 + (1 - u0) * math.sin(ph); taper = max(math.cos(ph), tp_["endShare"][tier])
+            z = root - L * uu
+            zl = max(z, tp_["holdZ"])
+            at = outline(zl)
+            p0 = at(th); p1 = at(th + 0.02)
+            tg = (p1 - p0) / np.linalg.norm(p1 - p0); out = np.array([tg[1], -tg[0]])
+            if out @ (p0 - np.array([0.0, at(math.pi / 2)[1] - 60.0])) < 0:
+                out = -out
+            if lump is not None:
+                # the lock lies on the lump as it was carved and laid, not on the slices' outline: beside the neck the
+                # lump's cut face is laid down on the skin as a slope, and the outline does not know that
+                if out_q is not None and out_q @ out > -0.2:
+                    out = out_q
+                    tg = np.array([-out[1], out[0]]) * (1 if np.array([-out[1], out[0]]) @ tg > 0 else -1)
+                # where the lump's surface is, looking in along the lock's own way out: only the depth is taken from
+                # the lump, the place across stays the outline's (the nearest spot slid along the lump's ridges)
+                far = p0 + out * 70.0
+                hit = lump.ray_cast(Vector((far[0], far[1], zl)), Vector((-out[0], -out[1], 0.0)), 140.0)[0]
+                if hit is None:
+                    hit = lump.find_nearest(Vector((p0[0], p0[1], zl)))[0]
+                p0 = p0 + out * float((np.array([hit[0], hit[1]]) - p0) @ out)
+            kick = float(smooth01((uu - tp_["flareFrom"]) / (1 - tp_["flareFrom"]))) ** 2
+            rise = min(uu / tp_["emergeTo"]["front" if th < 0 else "back"], 1.0)                              # it comes out of the lump slowly, as a shallow wedge, so that no level line shows where it starts
+            thin = tp_["rootThin"] + (1 - tp_["rootThin"]) * float(smooth01(uu / 0.3))   # thin and narrower at its root
+            # sunkMm and proudMm are where the lock's OUTER face lies against the lump's surface, not its middle: with
+            # the middle at proudMm the face stood half a thickness further out and the lock began at a ledge
+            cen2 = p0 + out * (-tv("sunkMm") + (proud + tv("sunkMm")) * rise + side_proud * float(smooth01((uu - 0.3) / 0.5))
+                               + flare * kick - Dk * thin) + tg * sway * uu * uu
+            wide = tp_["rootWide"] + (1 - tp_["rootWide"]) * float(smooth01(uu / 0.3))
             for j in range(nv):
                 an = 2 * math.pi * j / nv
-                q2 = cen2 + tg * Wd * taper * math.cos(an) + out * Dk * taper * thin * math.sin(an)
+                q2 = cen2 + tg * Wd * wide * taper * math.cos(an) + out * Dk * taper * thin * math.sin(an)
                 Vt.append((q2[0], q2[1], z))
-                UVt.append((q * 0.37 + j / nv * (2 * Wd * 2.2) / sp["tileAcrossMm"], uu * L / sp["tileAlongMm"]))
+                UVt.append((q * 0.37 + j / nv * per, uu * L / sp["tileAlongMm"]))
         for i in range(nu - 1):
             for j in range(nv):
                 j1 = (j + 1) % nv
                 Ft.append((base + i * nv + j, base + i * nv + j1, base + (i + 1) * nv + j1, base + (i + 1) * nv + j))
-        if tp_["endShare"][tier] > 0.1:                                   # the blunt end closed
+        if closed:                                                        # the end closed
             Ft.append(tuple(base + (nu - 1) * nv + j for j in range(nv)))
     Vt = np.array(Vt)
-    per = (nu - 1) * nv + (1 if tp_["endShare"][tier] > 0.1 else 0)
-    fixed = []
-    for q in range(len(ths)):
-        fq = Ft[q * per:(q + 1) * per]
-        idx = np.unique(np.array(fq)); cen = Vt[idx].mean(0)
+    if skin is not None:                                                  # no lock's point lies under the skin of the neck
+        for i_, p_ in enumerate(Vt):
+            hit, n, fi, dist = skin.nearest(p_)
+            if float((p_ - hit) @ n) < tp_["offSkinMm"]:
+                Vt[i_] = np.array(hit) + np.array(n) * tp_["offSkinMm"]
+    per_lock = (nu - 1) * nv + (1 if closed else 0)
+    fixed, lock_of = [], []
+    for q in range(count):
+        fq = Ft[q * per_lock:(q + 1) * per_lock]
+        idx = np.unique(np.array([i_ for fc in fq for i_ in fc])); cen = Vt[idx].mean(0)
         tot = 0.0
         for fc in fq:
             a3, b3, c3 = Vt[fc[0]], Vt[fc[1]], Vt[fc[2]]
             tot += float(np.cross(b3 - a3, c3 - a3) @ ((a3 + b3 + c3) / 3 - cen))
         fixed += [tuple(fc[::-1]) for fc in fq] if tot < 0 else fq
+        lock_of += [q] * len(fq)
     uvt = []
-    for fc in fixed:
+    for fc, q in zip(fixed, lock_of):
         us = [UVt[i_] for i_ in fc]
         j_of = [(i_ % nv) for i_ in fc]
         if max(j_of) == nv - 1 and min(j_of) == 0 and len(set(i_ // nv for i_ in fc)) > 1:      # the picture must not wrap wrongly across a lock's own seam (the closed end keeps its ring's places)
-            us = [((u_ + (2 * tp_["widthMm"] * 1.1) / sp["tileAcrossMm"]) if (i_ % nv) == 0 else u_, v_) for (u_, v_), i_ in zip(us, fc)]
+            us = [((u_ + period[q]) if (i_ % nv) == 0 else u_, v_) for (u_, v_), i_ in zip(us, fc)]
         uvt.append(us)
     return Vt, fixed, uvt
 

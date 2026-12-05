@@ -754,7 +754,7 @@ Read so (MEASURED): the tint that meets F3 under the proof light leaves the seat
 
 ## c8a: one picture of the stand-in skull's result (B923 (4)); no change to hair_build.py or hair.json
 
-Code commit: the commit that adds this section (its hash is written under this heading by the commit after it). The head files are c8's (6e9c7639), not built again.
+Code commit: 43aa6b5f. The head files are c8's (6e9c7639), not built again.
 
 | Picture | What |
 |---|---|
@@ -774,3 +774,140 @@ Code commit: the commit that adds this section (its hash is written under this h
   Rough: hair 177 / 24.7 / 18.0 / 99.1 (own skin 161 / 15.4 / 23.2 / 103.9); fringe 1 / 1.5 / 13.5 / 22.3 (4 / 2.0 / 13.6 / 23.5); each brow 0 / 0.8 / 0.8 / 3.0 (the same).
   Read so: the hair's points that lie under the skin are its tucked edges (about as many on both skulls); on the 4% larger stand-in the hair stands 4.4 mm less proud at the median and its deepest tucked point is 22.3 mm under against 11.6, because the crown, the ear hole and the hairline loop are hair.json's numbers and did not grow with the skull. That is the list B905 named to be measured again on a new skull.
 - `build_on_mesh.py --check` run again after the change: the same point counts, the same faces, furthest apart 0.0 mm (MEASURED, `on_mesh.check.json`).
+
+## c9: the mullet's lower locks as fat round-ended locks on the lump; the ends beside the neck; the rough tail (B905 (b))
+
+Code commit: the commit that adds this section (its hash is written under this heading by the commit after it). Proof pictures: 6 px/mm, 24 samples, the head's own camera and light.
+
+| Picture | What |
+|---|---|
+| `c9.film.front.3x.jpg` | left F3 rest panel (copy), right my hair, fringe and brows on the film head, front |
+| `c9.film.side.3x.jpg` | left P3 profile panel (copy), right the same film head, side |
+| `c9.rough.front.3x.jpg` | the same, rough head, front |
+| `c9.rough.side.3x.jpg` | the same, rough head, side |
+
+Each picture has a `.record.json` beside it (camera, light, samples, box). The measurements are in `c9.film.measure.json` and `c9.rough.measure.json`.
+
+### The four faults (MEASURED, `tools/measure.py`)
+
+| Fault and number | Sheet's copy | Mine, film | Mine, rough | Start 4a1eada6 |
+|---|---|---|---|---|
+| 1 strands: grooves per 100 reader px across the crown | 16.5 | 18 | 18.1 | 22.6 |
+| 1 strands: contrast of the grooves in that strip (spread of brightness, of 255) | 18.8 | 17.3 | 16.3 | 7.3 |
+| 1 strands: spread of the grooves' spacing over its mean (0 = evenly spaced) | 0.49 | 0.47 | 0.43 | - |
+| 1 strands: spread of the grooves' depth over its mean | 0.46 | 0.49 | 0.51 | - |
+| 2 fringe: locks counted (tips of the lower outline) | 6 | 3 | 4 | 7 |
+| 2 fringe: tip width 3 mm above the tip, median, mm | 9.8 | 12.7 | 12.2 | 3.7 |
+| 2 fringe: tip width 6 mm above the tip, median, mm | 19 | 47.2 | 21.4 | 6 |
+| 3 brow, left of the picture: thickness, median, reader px | 18.7 | 19.7 | 15.7 | 28 |
+| 3 brow, left of the picture: thickness, thickest, reader px | 22.3 | 21.7 | 20 | 33 |
+| 3 brow, left of the picture: inner end reaches 80% of its thickness after, mm | 1.2 | 1.2 | 3 | 1.7 |
+| 3 brow, right of the picture: thickness, median, reader px | 22.3 | 20.3 | 18.7 | 28.3 |
+| 3 brow, right of the picture: thickness, thickest, reader px | 30.3 | 22 | 20.3 | 35.7 |
+| 3 brow, right of the picture: inner end reaches 80% of its thickness after, mm | 1.5 | 2.2 | 5.3 | 2.2 |
+| 4 crown: height over the eye line, mm | 170 | 175.7 | 175.7 | 180.5 |
+| 4 crown: mine less the sheet's, side reader px (0.765 mm) | - | 7.5 | 7.5 | 13.7 |
+| 4 fringe: its front, mm behind the forehead's front (minus = in front) | -9.8 | -11 | -11.2 | 2.5 |
+| 4 fringe: mine less the sheet's, side reader px (plus = further back) | - | -1.6 | -1.8 | 16.1 |
+| 4 roll: its front, mm behind the forehead's front | 5.5 | 2.8 | 8.7 | -0.3 |
+| 4 sideburn lock at 0 mm: front edge, mm behind the forehead's front | 109.9 | 107.1 | 109 | 113.1 |
+| 4 sideburn lock at 0 mm: width, mm | 33.8 | 38.3 | 27.2 | 20.5 |
+| 4 sideburn lock at -12 mm: front edge, mm behind the forehead's front | 110.4 | 107.8 | 109.6 | - |
+| 4 sideburn lock at -12 mm: width, mm | 29.3 | 26.3 | 24 | - |
+| 4 sideburn lock at -20 mm: front edge, mm behind the forehead's front | 111.9 | 108.1 | 110.1 | - |
+| 4 sideburn lock at -20 mm: width, mm | 24.3 | 23.8 | 22 | - |
+| 4 sideburn lock: lowest row that has it, mm over the eye line | -28 | -28 | -26 | -22 |
+
+### Counts against the budget (MEASURED, `counts.json`, checked by `hair.test.mjs`)
+
+| Count | Got | Most |
+|---|---|---|
+| Film: hair plus fringe, points | 9933 + 704 = 10637 | 10,895 |
+| Film: the two brows, points | 270 + 270 = 540 | 540 |
+| Film file: points | 29430 | 30,000 |
+| Film file: bytes | 9118692 | 9,500,000 |
+| Film file: draws | 11 | 11 |
+| Rough: hair + fringe + brows, points | 1160 + 200 + 60 + 60 = 1480 | 1,487 |
+| Rough: hair + fringe + brows, triangles | 2021 + 256 + 88 + 88 = 2453 | 2,465 |
+| Rough file: draws | 4 | 4 |
+| Rough file: triangles (the head's own cap is 14,000) | 13855 | 14,000 |
+
+Samples in c9: the four 3x pairs, the four lower pairs and the seat-angle proof-light picture (`c9.rough.seat-angle.proof-light.3x.jpg`) at 24 samples.
+
+### What changed in c9 (B905 (b): the film mullet's lower locks and the ends beside the neck, with the rough tail)
+
+- `_tips` in hair_build.py is written again and `lump.tips` in hair.json with it (the two files travel together). Before: a separate row of pointed tips under the lump. Now: fat locks (film 22, rough 10) laid at equal steps round the lump's outline as it was carved, each beginning under the lump's surface, coming out as a shallow wedge, following the lump down and hanging on past its lower edge to a round lobe (a half circle of 3 rows on film, 2 on rough, closed flat). The ends are asked for at -156 beside the neck and -172 in the middle of the back.
+- `lump.slices`: the two lowest rows (-160, -156) are one row at -152; half width 4 mm more at -60, -68 and -80. `lump.hairline`: the last three points are [168, -70], [175, -100], [178, -200] (were [146, -70], [152, -100], [152, -200]): the mullet's front edge behind the ear is cut further back (P3).
+- `tools/lower_pair.py` is new: the 3x pairs' box stops 40 mm under the eye line, so it cuts a second pair of the same renders from -20 to -200 mm and measures the ends on the sheet's copy and on the render alike (`c9.film.mullet.json`, `c9.rough.mullet.json`). `tools/hair_colour.py` now also gives the luma at the 10th, 50th and 90th hundredth and the lightest and darkest tenth's mean colour (B959 (2)).
+- The colour is not touched: `hairTimes` and `roughHairTimes` are c8's.
+
+| Picture | What |
+|---|---|
+| `c9.film.front.lower.3x.jpg` | left F3 rest panel (copy), right the film head, front, from 20 to 200 mm under the eye line |
+| `c9.film.side.lower.3x.jpg` | left P3 profile panel (copy), right the film head, side, the same heights |
+| `c9.rough.front.lower.3x.jpg`, `c9.rough.side.lower.3x.jpg` | the same, rough head |
+
+### The mullet's lower locks and ends (MEASURED, `tools/lower_pair.py`; mm; heights from the eye line; film / rough)
+
+The hair is told by the same mask as the other measurements (dark and not red), which takes the sheet's black collar for hair too: where the collar lies behind the hair the sheet's row is given as it reads and marked.
+
+| What | Sheet | c8 6e9c7639 | c9 |
+|---|---|---|---|
+| Side: front edge behind the forehead's front at -100 | 171.8 | 156.8 / 158.3 | 165.0 / 163.5 |
+| Side: front edge behind the forehead's front at -110 | 172.0 | 156.3 / 156.7 | 163.8 / 161.8 |
+| Side: front edge behind the forehead's front at -120 | 171.3 | 153.7 / 155.8 | 159.7 / 159.8 |
+| Side: front edge behind the forehead's front at -130 | 169.8 | 150.7 / 151.0 | 157.5 / 158.3 |
+| Side: rear edge behind the forehead's front at -100 | 275.8 | 278.0 / 278.0 | 278.2 / 278.2 |
+| Side: rear edge behind the forehead's front at -120 | 284.3 | 286.2 / 286.5 | 286.8 / 286.3 |
+| Side: rear edge behind the forehead's front at -140 | 287.5 | 289.5 / 289.3 | 291.2 / 290.0 |
+| Side: rear edge behind the forehead's front at -160 | 286.0 | 297.7 / 297.7 | 236.3 / 283.0 |
+| Side: rear edge behind the forehead's front at -170 | 286.7 | 271.0 / 232.8 | 262.7 / 276.8 |
+| Front: outer edge from the middle at -60 | 120.8 | 117.1 / 115.5 | 114.3 / 113.0 |
+| Front: outer edge from the middle at -80 | 120.1 | 116.9 / 117.1 | 114.5 / 112.0 |
+| Front: outer edge from the middle at -100 | 118.2 | 119.2 / 119.1 | 113.9 / 112.5 |
+| Front: outer edge from the middle at -120 | 118.8 | 120.2 / 120.7 | 122.2 / 123.2 |
+| Front: outer edge from the middle at -140 | 127.9 | 123.3 / 122.6 | 126.3 / 122.1 |
+| Front: where the hair stops in the columns 112 to 128 mm from the middle, middle value | -159.5 (lowest -159.7, 17 columns) | -166.6 (lowest -171.5, 20 columns) / -168.5 (lowest -172.2, 19 columns) | -153.2 (lowest -155.7, 25 columns) / -148.5 (lowest -152.3, 27 columns) |
+
+Mine less the sheet's, the range over those rows (film / rough): front edge c8 -19.1 to -15.0 / -18.8 to -13.5, c9 -12.3 to -6.8 / -11.5 to -8.3 (minus = further forward); rear edge at -100 to -140 c8 +1.9 to +2.2 / +1.8 to +2.2, c9 +2.4 to +3.7 / +2.0 to +2.5 (plus = further back); outer edge c8 -4.6 to +1.4 / -5.3 to +1.9, c9 -6.5 to +3.4 / -8.1 to +4.4.
+
+The sheet's rear edge at -160 and -170 and its stop in the front columns are read where the jacket lies under the hair: the stop reads the hair's own dark outline and the collar's edge with it, so the sheet's -159.5 is 2 to 3 mm lower than the lobes' ends seen by eye on the picture (about -157, STATED).
+
+### The colour under the proof light after the new locks (MEASURED, `tools/hair_colour.py`, `c9.hair-colour.json`, `c9.rough.hair-colour.json`; bar: each channel within 8 of F3's)
+
+| Where | F3 in the mask | Mine | Luma at the 10th / 50th / 90th hundredth: F3 | Mine | Lightest tenth: F3 | Mine | Darkest tenth: F3 | Mine |
+|---|---|---|---|---|---|---|---|---|
+| Film head, c9 | 87.5, 67.6, 66.9 | 87.5, 67.4, 66.4 | 42.9 / 70.5 / 103.6 | 36.1 / 73.2 / 105.3 | 128.4, 106.7, 104.9 | 140.9, 107.6, 106.0 | 46.1, 30.0, 31.2 | 31.9, 25.0, 24.8 |
+| Rough head, c9 | 87.4, 67.5, 66.8 | 87.1, 67.1, 66.1 | 42.8 / 70.3 / 103.5 | 38.7 / 72.2 / 103.3 | 128.4, 106.7, 104.9 | 139.6, 106.5, 104.7 | 46.1, 30.0, 31.2 | 33.9, 27.0, 26.7 |
+
+### The numbers that are read off the skull (B943 (2))
+
+If a generated skull for Donnie comes, three things in hair.json are measured on it before the hair is laid, because they do not grow with the skull: the crown (`lump.crown.topMm`, `lump.crown.fromMm`, with the rows of `lump.slices`, which are the lump's half width, front and back at each height), the ear hole (`lump.ear.centre`, `lump.ear.radius`, `lump.ear.fromHalfWidthMm`) and the hairline loop (`lump.hairline`, with `lump.rollEdge`).
+
+### What is seen on the lower pairs (STATED by my eye; not a score, the blind reader's is the lead's to arrange)
+
+- I looked at all four lower pairs before putting them here: each holds the head's lower half with the hair beside and behind the neck.
+- Film: the lower edge ends in rounded lobes, lower at the back than beside the neck. Still there: the locks' beginnings show as a row of scallops at about 80 to 95 mm under the eye line in the side view, where the sheet's strands run through unbroken; two small dark marks on the side face at about -65 and -98.
+- Rough: the ends are blunt, not pointed. Still there: the locks' beginnings show as peaked shapes at about 85 to 100 mm under the eye line; the lower edge reads as one level line at about -150 with one block at the back to -172; the strand picture runs in zigzags on the lump's lower part as before.
+- Front, both tiers: on the bare rest skin the locks behind the neck show under the lobes beside it, where the sheet's collar and shoulders cover them.
+
+### The bars in c9, each said (MEASURED numbers from the tables above; film / rough)
+
+| Bar | Sheet | c9 | Said |
+|---|---|---|---|
+| Counts inside the budget | - | the counts table above | MET (checked by `hair.test.mjs`) |
+| Hair's colour under the proof light, each channel within 8 of F3's | the colour table above | the colour table above | MET on both tiers, the tint not touched |
+| (b) mullet's front edge against P3 at -100 to -130 | 169.8 to 172.0 mm | 157.5 to 165.0 / 158.3 to 163.5 | NOT MET: 6.8 to 12.3 / 8.3 to 11.5 mm further forward (c8: 15.0 to 19.1 / 13.5 to 18.8) |
+| (b) rear edge against P3 at -100 to -140 | 275.8 to 287.5 mm | 278.2 to 291.2 / 278.2 to 290.0 | 2.4 to 3.7 / 2.0 to 2.5 mm further back (c8: 1.9 to 2.2 / 1.8 to 2.2): on film 0.2 to 1.7 mm further back than c8 |
+| (b) outer edge against F3 at -60 to -140 | 118.2 to 127.9 mm | 113.9 to 126.3 / 112.0 to 123.2 | NOT MET at -60 to -100: 4.3 to 6.5 / 5.7 to 8.1 mm narrower (c8: from 3.7 narrower to 1.0 wider / from 5.3 narrower to 0.9 wider): worse than c8 there |
+| (b) ends beside the neck against F3 | stop at -159.5 by the tool, about -157 by eye | -153.2 / -148.5 | film 6.3, rough 11.0 mm short of the tool's reading (c8: 7.1 / 9.0 mm too long) |
+| 1 strands: contrast of the grooves | 18.8 | 17.3 / 16.3 | NOT MET by 1.5 / 2.5 (open: the crown strip alone, after (c), B959 (2)) |
+| 2, 3, 4 | the fault table above | the fault table above | not worked on in c9; against c8 every number is within 0.3 except, on the rough head, the grooves per 100 px 19.1 to 18.1, the fringe's tip width 13.5 to 12.2 and the right brow's inner end 6.0 to 5.3 (UNKNOWN why these moved: no key of the roll, the fringe or the brows was changed) |
+
+### What stands open after c9
+
+- (b) is not closed by these numbers: the locks' beginnings show (both tiers), the film's upper side beside the neck is 6 mm narrower than F3's, the front edge is still 7 to 12 mm further forward than P3's. Cause of the last, STATED from the build: the lump's cut face behind the ear is laid down on the neck skin as a slope, so the realised edge lies in front of the cut line whatever `lump.hairline` says.
+- (c) the sideburn lock's foot (width at -12 mm 26.3 / 24.0 against 29.3).
+- The grooves' contrast on the crown strip alone (B959 (2)), kept only if the whole hair's 10th and 90th luma stay within 1.0.
+- Rough brows' inner end; the fringe's tips by the tool.
+

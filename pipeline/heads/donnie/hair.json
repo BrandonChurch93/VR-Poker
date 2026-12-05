@@ -181,19 +181,19 @@
    ],
    [
     -60,
-    126,
+    130,
     165,
     255
    ],
    [
     -68,
-    128,
+    132,
     150,
     254
    ],
    [
     -80,
-    126,
+    130,
     125,
     254
    ],
@@ -228,16 +228,10 @@
     272
    ],
    [
-    -156,
-    122,
-    112,
-    262
-   ],
-   [
-    -160,
-    104,
-    128,
-    250
+    -152,
+    120,
+    108,
+    266
    ]
   ],
   "squareTop": 2.5,
@@ -332,15 +326,15 @@
     -30
    ],
    [
-    146,
+    168,
     -70
    ],
    [
-    152,
+    175,
     -100
    ],
    [
-    152,
+    178,
     -200
    ]
   ],
@@ -350,44 +344,72 @@
    "note": "P3's crown is lower than F3's top of the hair (MEASURED on sheet_rows.json: the first row with hair is 168 to 170 on P3, 176 on F3). Slices above fromMm are squeezed so the top slice lands at topMm; the dome adds its own lift (2.4 mm) on top. B825 (2): F3 wins on the crown: the top follows F3's 176 mm from the front, and from the side it may stand up to 6 mm over P3's 170.0."
   },
   "tips": {
-   "note": "pointed locks at the lower edge of the mullet: count of them from one side of the neck round the back to the other (fromDeg is where the first sits, 0 = beside the neck, 90 = middle of the back); each starts sunkMm inside the lump at rootZ, hangs lengthMm (x0.75..1.15), kicks outward by flare at its point (more beside the neck than at the back), is widthMm wide and thickMm thick and narrows late to a rounded end (pointed: how late; roundPower: 1 = a point, 0.5 = a round end; P3 and F3 show rounded ends) rowsToTip: over 1 puts more rows near the end. endShare: how wide the lock's last ring is against its belly; over 0.1 the end is closed flat (rough: a four-sided lock that ran to a point read as a wedge from the seat's angle, STATED on c4's picture). rootThin: how thin the lock is at its root against its belly.",
+   "note": "the mullet's lower locks (B905 (b)): `count` fat locks at equal steps of the outline's length at holdZ, from fromDeg (0 = beside the neck at the widest, minus = round onto the lump's front face beside the neck, 90 = middle of the back) to 180 - fromDeg. Each begins at rootZ (plus or minus rootSwingMm) with its OUTER face sunkMm under the lump's surface as carved (found by looking in along the lock's own way out), rootThin of its thickness and rootWide of its width there, and comes out as a shallow wedge: by emergeTo of its length (front: the locks on the lump's front face; back: the rest) its outer face lies proudMm over the lump (every other lock layerMm more; backLessMm less in the middle of the back; beside the neck sideProudMm more in its lower half). It follows the lump down to holdZ and hangs straight on to its end: endSideZ beside the neck, endBackZ in the middle of the back (backPower: over 1 keeps the low ends to the back), plus or minus endSwingMm. Width = the step times widthShare (over 1: neighbours overlap); thickness = width times thickShare. The end is a round lobe: the last capRows rows are a half circle capShare times the half width long (capRowsPower: under 1 puts the rows nearer the lobe's start), closed flat at endShare of the width. From flareFrom of its length on, the end kicks outward by flareSideMm beside the neck and by flareBackMm at the back (minus = curls in, P3). frontMm: the mullet's own front depth behind the ear for these locks (the cut line's, not the slices'). offSkinMm: no point of a lock lies nearer the skin than this. A number given as {film, rough} differs by tier. MEASURED on the sheets' copies (tools/lower_pair.py): F3's ends beside the neck stop at about -157 to -160 in the columns 112 to 128 mm from the middle, outer edge 118 to 128 mm from the middle at -100 to -140; P3's rear edge 276 to 288 mm behind the forehead's front at -100 to -140, its lower edge about -150 at the front and -172 at the back.",
    "seed": 11,
    "count": {
-    "film": 30,
-    "rough": 12
+    "film": 22,
+    "rough": 10
    },
    "grid": {
     "film": [
      8,
-     6
+     8
     ],
     "rough": [
-     4,
+     5,
      4
     ]
    },
-   "fromDeg": 8,
-   "rootZ": -128,
-   "lengthMm": 48,
-   "flareBackMm": 12,
-   "flareSideMm": 10,
-   "swayMm": 5,
-   "widthMm": 26,
-   "thickMm": 11,
-   "sunkMm": 9,
-   "pointed": 5.0,
-   "tileAcrossMm": 30,
+   "capRows": {
+    "film": 3,
+    "rough": 2
+   },
+   "capRowsPower": 0.8,
+   "fromDeg": -40,
+   "holdZ": -146,
+   "rootZ": -66,
+   "rootSwingMm": 12,
+   "endSideZ": -156,
+   "endBackZ": -172,
+   "endSwingMm": 4,
+   "widthShare": {
+    "film": 1.35,
+    "rough": 1.25
+   },
+   "thickShare": 0.55,
+   "capShare": 1.0,
+   "proudMm": {
+    "film": 3,
+    "rough": 6
+   },
+   "layerMm": 2.5,
+   "flareSideMm": 4,
+   "flareBackMm": -9,
+   "flareFrom": 0.6,
+   "swayMm": 4,
+   "sunkMm": {
+    "film": 3,
+    "rough": 6
+   },
+   "rootThin": 0.3,
+   "offSkinMm": 1.5,
+   "frontMm": 150,
    "lumpGivesUp": {
     "film": 40,
     "rough": 40
    },
-   "roundPower": 0.5,
-   "rootThin": 0.35,
-   "rowsToTip": 1.6,
    "endShare": {
-    "film": 0.04,
-    "rough": 0.42
-   }
+    "film": 0.12,
+    "rough": 0.34
+   },
+   "emergeTo": {
+    "front": 0.5,
+    "back": 0.6
+   },
+   "rootWide": 0.6,
+   "backPower": 2,
+   "sideProudMm": 6,
+   "backLessMm": 3
   },
   "rollEdge": {
    "hairlinePoints": 2,

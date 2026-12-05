@@ -1,0 +1,60 @@
+{
+ "mask": "hair on the sheet's copy AND on my film render (measure.py's rule), 40 mm or more over the eye line, without the forehead's window (within 92 mm of the middle, under 112 mm; the fringe is not in it), shrunk 4 px; 6 px a mm",
+ "samples": 24,
+ "sheetF3Rest": {
+  "pixels": 459607,
+  "meanSrgb": [
+   87.5,
+   67.6,
+   66.9
+  ],
+  "meanInLinearLightAsSrgb": [
+   91.6,
+   71.9,
+   71.0
+  ],
+  "lumaAt10_50_90In100": [
+   42.9,
+   70.5,
+   103.6
+  ],
+  "lightestTenthMeanSrgb": [
+   128.4,
+   106.7,
+   104.9
+  ],
+  "darkestTenthMeanSrgb": [
+   46.1,
+   30.0,
+   31.2
+  ]
+ },
+ "filmProofLight": {
+  "pixels": 459607,
+  "meanSrgb": [
+   87.5,
+   67.4,
+   66.4
+  ],
+  "meanInLinearLightAsSrgb": [
+   94.2,
+   72.2,
+   71.1
+  ],
+  "lumaAt10_50_90In100": [
+   36.1,
+   73.2,
+   105.3
+  ],
+  "lightestTenthMeanSrgb": [
+   140.9,
+   107.6,
+   106.0
+  ],
+  "darkestTenthMeanSrgb": [
+   31.9,
+   25.0,
+   24.8
+  ]
+ }
+}

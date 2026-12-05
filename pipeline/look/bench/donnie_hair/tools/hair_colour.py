@@ -39,8 +39,16 @@ def enc(c):
 
 def colour(a, m):
     px = a[m]
+    luma = px @ np.array([0.2126, 0.7152, 0.0722])
+    lo, mid, hi = (float(np.percentile(luma, q)) for q in (10, 50, 90))
+    light = px[luma >= hi]; dark = px[luma <= lo]
     return dict(pixels=int(m.sum()), meanSrgb=[round(float(v), 1) for v in px.mean(0)],
-                meanInLinearLightAsSrgb=[round(float(v), 1) for v in enc(lin(px).mean(0))])
+                meanInLinearLightAsSrgb=[round(float(v), 1) for v in enc(lin(px).mean(0))],
+                # the mean alone hides how the lightness is shared out between ridges and grooves: the same mean can
+                # be lighter ridges over darker grooves
+                lumaAt10_50_90In100=[round(lo, 1), round(mid, 1), round(hi, 1)],
+                lightestTenthMeanSrgb=[round(float(v), 1) for v in light.mean(0)],
+                darkestTenthMeanSrgb=[round(float(v), 1) for v in dark.mean(0)])
 
 
 def main():
