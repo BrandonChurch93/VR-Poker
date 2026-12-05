@@ -3572,25 +3572,78 @@ def apply_pass19_step3_rest_sculpt(H):
         x, y, z = P[:, 0], P[:, 1], P[:, 2]
         ax = np.abs(x)
 
-        # --- Step 3(b): Blunt bulbous nose tip (P1 40 px blunt vertical front) ---
-        # Smoothly round the sharp pointed beak (54.5 mm at z=-38..-40 mm) into a tall,
-        # smooth, blunt vertical cushion (~51 mm across z=-28..-41 mm) with zero ridge.
-        w_nose_x = np.exp(-((ax / 0.016) ** 2))
-        # 1. Soft dome cap on forward protrusion (-y) over the nose tip (z=-44..-24 mm)
-        u_tip = (z - (-0.0345)) / 0.0115
-        w_cap_z = np.exp(-0.5 * (u_tip ** 2))
-        y_fwd = -y
-        # Target smooth rounded front curve peaking at 50.8 mm around z=-34.5 mm
-        y_target = 0.0508 - 0.0030 * np.clip(u_tip, -1.2, 1.2) ** 2
-        excess = np.maximum(0.0, y_fwd - y_target)
-        # Smoothly pull back excess pointed tip protrusion (+Y = back)
-        Q[:, 1] += 0.88 * excess * w_nose_x * _sm(-0.046, -0.040, z) * (1.0 - _sm(-0.026, -0.018, z))
-        # 2. Gently fill upper tip / supratip (z=-32..-24 mm) forward (-Y) so profile forms a tall blunt front
-        w_sup = w_nose_x * np.exp(-(((z - (-0.0295)) / 0.0065) ** 2)) * _sm(-0.036, -0.048, y)
-        Q[:, 1] -= 0.0016 * w_sup
-        # 3. Gently lift drooping underside of tip (+Z) so it does not overhang the upper lip
-        w_lift = w_nose_x * np.exp(-(((z - (-0.0415)) / 0.0048) ** 2)) * _sm(-0.036, -0.050, y)
-        Q[:, 2] += 0.0018 * w_lift
+        # --- B418 (2) NOSE: Big round bulbous F1/P1 clay nose (removes sub-nasal beak & horizontal snout) ---
+        # Target midline profile (y_fwd = -y):
+        #   z = -12 mm (nasion/upper bridge): ~43 mm
+        #   z = -24 mm (mid bridge):          ~54 mm (gentle convex downward curve, NOT 68 mm horizontal beak)
+        #   z = -38..-41 mm (round bulb tip): ~64.5 mm (matches P1 tip-glabella ~0.115 D)
+        #   z = -46 mm (fleshy lower round):  ~60.0 mm (reaches F1 ~0.57-0.58 H)
+        #   z = -53..-60 mm (subnasale/lip):  ~48.0 mm (clean setback -> tip-subnasale ~16.5 mm ~0.085 D)
+        # Front width: plump rounded alar wings reaching ax ~31-33 mm (width ~0.26-0.27 W) with
+        #   soft ball-to-wing crease (ax ~16.5 mm) and crisp alar-cheek crease (ax ~34.5 mm).
+        y_fwd = -y  # positive forward (+Z in glTF)
+        w_front = _sm(0.024, 0.042, y_fwd)
+
+        # 1. Smoothly set back sub-nasal beak & upper-philtrum shelf (z=-57..-47 mm, strictly above upper lip/cigar)
+        w_beak_x = np.exp(-((ax / 0.028) ** 2))
+        w_beak_z = _sm(-0.057, -0.052, z) * (1.0 - _sm(-0.050, -0.044, z))
+        t_sub = np.clip((z - (-0.057)) / 0.012, 0.0, 1.0)
+        y_sub_target = 0.0480 + 0.0110 * (t_sub * t_sub * (3.0 - 2.0 * t_sub))
+        beak_excess = np.maximum(0.0, y_fwd - y_sub_target)
+        Q[:, 1] += 0.94 * beak_excess * w_beak_x * w_beak_z * w_front
+
+        # 2. Smoothly pull back overly-forward upper bridge & tip (z=-48..-14 mm) to a natural P1 convex curve
+        #    peaking at 64.5 mm around z=-39.5 mm (broad round dome, not a 70 mm horizontal snout)
+        u_prof_z = (z - (-0.0395)) / 0.0165
+        # Asymmetric dome: gentler convex slope above tip (bridge), rounder steeper tuck below tip
+        u_eff = np.where(u_prof_z > 0.0, u_prof_z * 0.85, u_prof_z * 1.15)
+        y_prof_target = 0.0645 - 0.0165 * np.minimum(u_eff ** 2, 1.35) - 0.0140 * np.minimum((ax / 0.0235) ** 2, 1.35)
+        w_prof_x = np.exp(-((ax / 0.025) ** 2))
+        w_prof_z = _sm(-0.052, -0.045, z) * (1.0 - _sm(-0.016, -0.008, z))
+        # Blend both excess (pull back) and deficit (fill gently) toward the smooth fleshy dome
+        cur_fwd = -Q[:, 1]
+        delta_prof = y_prof_target - cur_fwd
+        # Pull back excess strongly (0.90), fill deficit moderately (0.65) so bridge/bulb is smooth and plump
+        pull_or_fill = np.where(delta_prof < 0.0, 0.90 * delta_prof, 0.65 * delta_prof)
+        Q[:, 1] -= pull_or_fill * w_prof_x * w_prof_z * w_front
+
+        # Gently round the central bulb slightly downward (-2.5 mm Z) so the fleshy tip sits low like F1/P1
+        w_tip_hang = np.exp(-((ax / 0.0165) ** 2)) * np.exp(-(((z - (-0.042)) / 0.0095) ** 2)) * _sm(0.035, 0.052, y_fwd)
+        Q[:, 2] -= 0.0026 * w_tip_hang
+
+        # 3. Wide, plump rounded alar wings flanking the central ball (ax=18..33 mm -> ~0.27 W)
+        w_above_lip = _sm(-0.058, -0.052, z)
+        w_wing_z = np.exp(-(((z - (-0.0445)) / 0.0088) ** 2)) * w_above_lip
+        w_wing_x = np.exp(-(((ax - 0.0255) / 0.0082) ** 2))
+        w_wing_y = _sm(0.022, 0.040, y_fwd)
+        w_wing = w_wing_z * w_wing_x * w_wing_y
+        Q[:, 0] += np.sign(x) * 0.0046 * w_wing
+        Q[:, 1] -= 0.0038 * w_wing
+        # Soft vertical groove separating central ball from alar wing (ax~16.5 mm)
+        w_ball_wing_cr = (
+            np.exp(-(((ax - 0.0165) / 0.0030) ** 2))
+            * np.exp(-(((z - (-0.043)) / 0.0080) ** 2))
+            * _sm(0.030, 0.048, y_fwd)
+            * w_above_lip
+        )
+        Q[:, 1] += 0.0020 * w_ball_wing_cr
+        # Crisp alar-cheek crease (ax~34.5 mm) framing the wide fleshy wings
+        w_alar_cr = (
+            np.exp(-(((ax - 0.0345) / 0.0042) ** 2))
+            * np.exp(-(((z - (-0.045)) / 0.0085) ** 2))
+            * _sm(0.018, 0.034, y_fwd)
+            * w_above_lip
+        )
+        Q[:, 1] += 0.0028 * w_alar_cr
+        # Subtle tucked nostril-arch underside indentation tucked strictly underneath (never pinching front tip)
+        w_nostril_arch = (
+            np.exp(-(((ax - 0.0155) / 0.0055) ** 2))
+            * np.exp(-(((z - (-0.0510)) / 0.0032) ** 2))
+            * _sm(0.032, 0.046, y_fwd)
+            * (1.0 - _sm(0.052, 0.060, y_fwd))
+        )
+        Q[:, 2] += 0.0009 * w_nostril_arch
+        Q[:, 1] += 0.0009 * w_nostril_arch
 
         # --- Pass 20 (b) 4: Relaxed neutral rest brows & smooth glabella ---
         # Gentle inner lift + mid-brow arch and glabella crease fill so 0% rest reads neutral.
@@ -3611,9 +3664,6 @@ def apply_pass19_step3_rest_sculpt(H):
             * (1.0 - _sm(-0.006, 0.014, y))
         )
         Q[:, 1] -= 0.0014 * w_rest_glab
-        # 4. Subtle bulbous fullness across tip sides (X)
-        w_bulb_x = _sm(0.003, 0.009, ax) * (1.0 - _sm(0.014, 0.023, ax))
-        Q[:, 0] += np.sign(x) * 0.0012 * w_bulb_x * w_cap_z * _sm(-0.036, -0.048, y)
 
         # --- Step 3(c): Widen short mouth & extend corners smoothly back along cheek ---
         w_mz = _sm(-0.092, -0.078, z) * (1.0 - _sm(-0.060, -0.048, z))
@@ -3678,8 +3728,27 @@ def apply_pass19_step3_rest_sculpt(H):
     else:
         jaw_delta = None
     H["verts"] = V_new
+    # B418 (2) NOSE: damp excessive forward (-Y) nose-bulb stretch in smile/laugh shapes
+    # so the solid bulbous clay nose never stretches +19 mm forward into a beak over the cigar.
+    nx_a = np.abs(V_new[:, 0])
+    w_nose_rigid = (
+        (1.0 - _sm(0.018, 0.032, nx_a))
+        * _sm(-0.056, -0.046, V_new[:, 2])
+        * (1.0 - _sm(-0.016, -0.006, V_new[:, 2]))
+        * (1.0 - _sm(-0.042, -0.026, V_new[:, 1]))
+    )
+    nose_damp_shapes = {
+        "mouthSmileLeft", "mouthSmileRight",
+        "mouthUpperUpLeft", "mouthUpperUpRight",
+        "cheekSquintLeft", "cheekSquintRight",
+    }
     for k in list(H["shapes"].keys()):
-        H["shapes"][k] = _warp(V + H["shapes"][k]) - (V_new - jaw_delta if jaw_delta is not None else V_new)
+        d_k = _warp(V + H["shapes"][k]) - (V_new - jaw_delta if jaw_delta is not None else V_new)
+        if k in nose_damp_shapes:
+            # Damp forward (-Y) push on the solid nose bulb by 88% while keeping subtle upward/side wing motion
+            fwd_push = np.minimum(0.0, d_k[:, 1])
+            d_k[:, 1] -= 0.88 * fwd_push * w_nose_rigid
+        H["shapes"][k] = d_k
     if "rest0" in H:
         V0 = H["rest0"].copy()
         V0_new = _warp(V0)
