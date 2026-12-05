@@ -2,7 +2,8 @@
 // is a plain unlit stand-in that flags itself (draw.ts); the layout, the rules and the timing are real.
 //
 // One tick, always in this order, so the same seed and the same inputs give the same things:
-//   1. what the game said a tick ago is shown (cards dealt, a man's stacks pushed, the pot pushed)
+//   1. what the game said a tick ago is shown (cards dealt, a man's stacks pushed, the pot pushed), and
+//      what the shop said: a bought thing is made as it begins to slide, a thing sent away is taken away
 //   2. the player's two hands, left then right: let go, take, carry, knock, push
 //   3. things on a computed path move to where the path is at this tick
 //   4. the free things take clock.physicsSubsteps steps of the same length
@@ -23,6 +24,7 @@ import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, ho
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
 import { stepLiquids } from "./glass";
+import { stepBought } from "./bought";
 
 export * from "./layout";
 export * from "./kinds";
@@ -32,6 +34,8 @@ export * from "./money";
 export * from "./queries";
 export * from "./setup";
 export * from "./glass";
+export * from "./landing";
+export * from "./bought";
 
 type Clock = Ctx["clock"];
 
@@ -214,6 +218,9 @@ export const system: System = {
     // 1. The game's happenings of the tick before (the game steps after the things).
     for (const e of world.game.happenings) show(world, e, safeTick, clock);
     dealWaiting(world, safeTick, clock);
+    // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
+    // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
+    stepBought(world, safeTick, clock);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {
