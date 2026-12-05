@@ -24,6 +24,7 @@ GAP_GREY = (120, 120, 120)
 PAIRS = [("rest_front", "preset_neutral", "F3_rest"), ("rest_side", "side", "P3_profile"), ("laugh", "preset_open_laugh", "F3_laugh"),
          ("laugh_at_the_pages_peak", "page_laugh", "F3_laugh"),        # the page's own recipe at its peak (shots.json views.page_laugh), beside the same tile
          ("laugh_at_the_weights_proposed_for_the_page", "proposed_page_laugh", "F3_laugh"),   # shots.json views.proposed_page_laugh
+         ("laugh_side_at_the_pages_peak", "page_laugh_side", "P3_profile"),   # B774: P3's is a laughing face, so the side pair is the page's peak laugh beside it
          ("scowl", "preset_scowl", "F3_scowl"), ("side_eye", "preset_side_eye", "F3_side_eye"), ("three_quarter", "threequarter", None)]
 
 

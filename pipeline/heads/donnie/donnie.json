@@ -3009,38 +3009,15 @@
    {
     "shape": "mouthSmile",
     "what": "the laugh's one fold: from the wing of the nose out and down past the corner of the mouth, the cheek standing over it (F3 laugh)",
-    "line": [
-     [
-      27,
-      -46
-     ],
-     [
-      40,
-      -56
-     ],
-     [
-      53,
-      -68
-     ],
-     [
-      61,
-      -82
-     ],
-     [
-      63,
-      -97
-     ],
-     [
-      58,
-      -112
-     ]
-    ],
-    "deepMm": 4.0,
-    "widthMm": 3.0,
-    "cheekMm": 6.5,
-    "cheekAtMm": 10,
-    "cheekWideMm": 9,
-    "fadeEndsMm": 10
+    "line": [[28, -47.5], [34, -50], [43, -54], [50.5, -56.5], [56.5, -58.5], [63, -64], [66, -73.5], [66.5, -83.5], [62.5, -94.5], [53, -102]],
+    "lineWas": "[[27,-46],[40,-56],[53,-68],[61,-82],[63,-97],[58,-112]]: in the open laugh that line ran nearly straight down from the wing (fold_dip.py on the face pair, picture's left: 33.5, 38, 39.5, 41 mm from the middle on the rows 46, 50, 54, 58 mm under the eye line) where F3's runs out toward the moustache's end (36.5, 45.5, 53.5, 58 mm on the same rows); the line now is those four points of F3 and the way round the corner, carried back from the open laugh to the smile at 1 through the build's own shapes",
+    "deepMm": 7.0,
+    "widthMm": 2.2,
+    "cheekMm": 8.0,
+    "cheekAtMm": 9,
+    "cheekWideMm": 5.5,
+    "fadeEndsMm": 10,
+    "was": "deepMm 4.0, widthMm 3.0, cheekMm 6.5 at 10 over 9: the cheek's swell was still 3.5 mm at the line itself, so the groove was 0.7 mm deep at its deepest point (build record) and the fold was a step and not a groove"
    },
    {
     "shape": "browDown",
@@ -3159,7 +3136,8 @@
       -7.5
      ]
     ],
-    "deepMm": 1.2,
+    "deepMm": 2.6,
+    "wasDeepMm": "1.2: the bag's swell was 0.95 mm at the line, so the crease was 0.39 mm deep at its deepest point (build record)",
     "widthMm": 1.5,
     "cheekMm": 2.8,
     "cheekAtMm": 5.0,
@@ -3449,7 +3427,7 @@
   "upright": true,
   "uprightNotWithinMmOfTheMiddle": 1.0,
   "middleTeethApartMm": 0.1,
-  "standsIn": {"fromAlongMm": 9.0, "fullAlongMm": 17.0, "mm": 1.0, "note": "MEASURED at 9784e870 without it: lipsOffTeeth held mouthSmileLeft to 0.85 of its travel (the narrower teeth bring the thick corner teeth forward along the face, into the smile's lip)"},
+  "standsIn": {"fromAlongMm": 9.0, "fullAlongMm": 17.0, "mm": 1.3, "note": "MEASURED at 9784e870 without it: lipsOffTeeth held mouthSmileLeft to 0.85 of its travel (the narrower teeth bring the thick corner teeth forward along the face, into the smile's lip)"},
   "evenWidth": {"crownMm": 12.0, "bandMm": 3.0, "most": 1.8},
   "gumWholeWithinMm": 1.5,
   "gumNoneBeyondMm": 9.0
