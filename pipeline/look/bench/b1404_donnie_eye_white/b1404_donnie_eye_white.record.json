@@ -1,0 +1,166 @@
+{
+  "task": "B1404 (4) Donnie eye whites",
+  "date_mt": "2026-12-06T04:31:56.394615-06:00",
+  "material": "donnie_clay_eye (both rough and film under donnie.built)",
+  "constant": {
+    "DONNIE_EYE_SCLERA_FILL": [
+      0.33,
+      0.08,
+      0.035
+    ]
+  },
+  "v1_box_2720x1530": {
+    "rect": [
+      2306,
+      580,
+      2310,
+      582
+    ],
+    "px": 15,
+    "rgb": [
+      200.1,
+      122.9,
+      90.9
+    ]
+  },
+  "game_pose": "room.v1 t33 with Donnie looking at You ([0, 1.24, 0.89]) so upper lids clear sclera",
+  "game_boxes_1280x720": {
+    "r_eye_sclera": [
+      1157,
+      208,
+      1161,
+      210
+    ],
+    "l_eye_sclera": [
+      1085,
+      214,
+      1089,
+      216
+    ],
+    "iris_pupil": [
+      1167,
+      208,
+      1174,
+      210
+    ],
+    "r_eye_point": [
+      1166,
+      206
+    ],
+    "l_eye_point": [
+      1096,
+      212
+    ]
+  },
+  "rough": {
+    "r_eye_before": [
+      125.6,
+      91.0,
+      70.3
+    ],
+    "r_eye_after": [
+      202.1,
+      122.1,
+      91.3
+    ],
+    "r_eye_vs_v1": [
+      2.0,
+      -0.8,
+      0.4
+    ],
+    "l_eye_before": [
+      121.6,
+      82.7,
+      64.1
+    ],
+    "l_eye_after": [
+      198.9,
+      112.9,
+      84.1
+    ],
+    "l_eye_vs_v1": [
+      -1.2,
+      -10.0,
+      -6.8
+    ],
+    "iris_pupil_max_diff": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "r_eye_point_diff": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "l_eye_point_diff": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "outside_donnie_head_max_diff": 0.0,
+    "px_at_255": [
+      0,
+      0,
+      0
+    ]
+  },
+  "film": {
+    "r_eye_before": [
+      127.8,
+      92.8,
+      71.9
+    ],
+    "r_eye_after": [
+      203.7,
+      123.9,
+      92.9
+    ],
+    "r_eye_vs_v1": [
+      3.6,
+      1.0,
+      2.0
+    ],
+    "l_eye_before": [
+      122.0,
+      83.3,
+      64.3
+    ],
+    "l_eye_after": [
+      199.1,
+      113.3,
+      84.3
+    ],
+    "l_eye_vs_v1": [
+      -1.0,
+      -9.6,
+      -6.6
+    ],
+    "iris_pupil_max_diff": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "r_eye_point_diff": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "l_eye_point_diff": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "outside_donnie_head_max_diff": 0.0,
+    "px_at_255": [
+      0,
+      0,
+      0
+    ]
+  },
+  "cost": {
+    "draws_added": 0,
+    "lights_added": 0,
+    "lamp_out_value": 0
+  }
+}
