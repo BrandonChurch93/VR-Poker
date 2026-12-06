@@ -175,6 +175,40 @@
       "lean": 0.08, "side": 0.02, "twist": 0.05,
       "L": {"at": [0.155, -0.365, 0.910], "grip": "cards", "roll": -0.45},
       "R": {"at": [-0.120, -0.285, 0.807], "grip": "rest",  "roll": 0.12}
+    },
+    "glass_lift_1": {
+      "lean": -0.0008,
+      "side": -0.0404,
+      "twist": -0.0672,
+      "L": {
+        "at": [0.195, -0.2908, 0.8334],
+        "grip": "cards",
+        "roll": -0.35
+      },
+      "R": {
+        "at": [-0.19484, -0.29597, 0.94421],
+        "dir": [0.31523, -0.93701, 0.15047],
+        "palm": [0.94898, 0.3098, -0.05888],
+        "grip": "glass",
+        "roll": 0.314
+      }
+    },
+    "glass_lift_2": {
+      "lean": 0.0194,
+      "side": -0.0303,
+      "twist": -0.05373,
+      "L": {
+        "at": [0.195, -0.28743, 0.83172],
+        "grip": "cards",
+        "roll": -0.35
+      },
+      "R": {
+        "at": [-0.16773, -0.25208, 1.08677],
+        "dir": [0.65003, -0.70016, 0.29535],
+        "palm": [0.75669, 0.56067, -0.33626],
+        "grip": "glass",
+        "roll": 0.38133
+      }
     }
   },
   "performances": [
@@ -222,9 +256,9 @@
 
     {"id": "donnie.action.top-up-his-money.1", "keys": [[0, "home"], [6, "pocket_reach", 0.5], [14, "money_reach", 0.5], [20, "home", 0.5]]},
 
-    {"id": "donnie.action.sip.1", "keys": [[0, "home"], [2, "glass_off"], [3, "glass_way"], [6, "glass_grab", 1], [15, "glass_sip", 1], [20, "glass_sip"], [29, "glass_grab", 1], [32, "glass_way", 1], [33, "glass_off"], [35, "home"]]},
-    {"id": "donnie.action.sip.2", "keys": [[0, "home"], [2, "glass_off"], [3, "glass_way"], [5, "glass_grab", 1], [14, "glass_sip", 1], [19, "glass_sip"], [28, "glass_grab", 1], [30, "glass_way", 1], [31, "glass_off"], [33, "home"]]},
-    {"id": "donnie.action.sip.3", "keys": [[0, "home"], [2, "glass_off"], [3, "glass_way"], [6, "glass_grab", 1], [15, "glass_sip", 1], [22, "glass_sip"], [31, "glass_grab", 1], [34, "glass_way", 1], [35, "glass_off"], [37, "home"]]},
+    {"id": "donnie.action.sip.1", "keys": [[0, "home"], [2, "glass_off"], [3, "glass_way"], [6, "glass_grab", 1], [9, "glass_lift_1", 1], [12, "glass_lift_2", 1], [15, "glass_sip", 1], [20, "glass_sip"], [23, "glass_lift_2", 1], [26, "glass_lift_1", 1], [29, "glass_grab", 1], [32, "glass_way", 1], [33, "glass_off"], [35, "home"]]},
+    {"id": "donnie.action.sip.2", "keys": [[0, "home"], [2, "glass_off"], [3, "glass_way"], [5, "glass_grab", 1], [8, "glass_lift_1", 1], [11, "glass_lift_2", 1], [14, "glass_sip", 1], [19, "glass_sip"], [22, "glass_lift_2", 1], [25, "glass_lift_1", 1], [28, "glass_grab", 1], [30, "glass_way", 1], [31, "glass_off"], [33, "home"]]},
+    {"id": "donnie.action.sip.3", "keys": [[0, "home"], [2, "glass_off"], [3, "glass_way"], [6, "glass_grab", 1], [9, "glass_lift_1", 1], [12, "glass_lift_2", 1], [15, "glass_sip", 1], [22, "glass_sip"], [25, "glass_lift_2", 1], [28, "glass_lift_1", 1], [31, "glass_grab", 1], [34, "glass_way", 1], [35, "glass_off"], [37, "home"]]},
 
     {"id": "donnie.action.lean-back.1", "keys": [[0, "home"], [8, "lean_back"], [20, "lean_back"], [28, "home"]]},
     {"id": "donnie.action.lean-back.2", "keys": [[0, "home"], [7, "lean_back"], [16, "chain_touch"], [24, "home"]]},
