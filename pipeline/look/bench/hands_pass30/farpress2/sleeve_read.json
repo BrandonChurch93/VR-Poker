@@ -1,0 +1,113 @@
+{
+ "band": "B - R >= 18, B - G >= 8, G - R >= 5, rows 380 down",
+ "stills": {
+  "rough_Sal_a": {
+   "size": [
+    1360,
+    765
+   ],
+   "columns680to1079": {
+    "pixels": 18227,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 5728,
+    "onTheRight40Columns": 0
+   },
+   "columns680to1359": {
+    "pixels": 18370,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 5827,
+    "onTheRight40Columns": 0
+   }
+  },
+  "rough_Sal_b": {
+   "size": [
+    1360,
+    765
+   ],
+   "columns680to1079": {
+    "pixels": 18231,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 5728,
+    "onTheRight40Columns": 0
+   },
+   "columns680to1359": {
+    "pixels": 18337,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 5823,
+    "onTheRight40Columns": 0
+   }
+  },
+  "rough_Vince_a": {
+   "size": [
+    1360,
+    765
+   ],
+   "columns680to1079": {
+    "pixels": 9281,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 4833,
+    "onTheRight40Columns": 0
+   },
+   "columns680to1359": {
+    "pixels": 9336,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 4871,
+    "onTheRight40Columns": 0
+   }
+  },
+  "rough_Vince_b": {
+   "size": [
+    1360,
+    765
+   ],
+   "columns680to1079": {
+    "pixels": 9278,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 4833,
+    "onTheRight40Columns": 0
+   },
+   "columns680to1359": {
+    "pixels": 9335,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 4871,
+    "onTheRight40Columns": 0
+   }
+  },
+  "rough_Donnie_a": {
+   "size": [
+    1360,
+    765
+   ],
+   "columns680to1079": {
+    "pixels": 13260,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 2528,
+    "onTheRight40Columns": 0
+   },
+   "columns680to1359": {
+    "pixels": 18353,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 6066,
+    "onTheRight40Columns": 0
+   }
+  },
+  "rough_Donnie_b": {
+   "size": [
+    1360,
+    765
+   ],
+   "columns680to1079": {
+    "pixels": 13264,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 2528,
+    "onTheRight40Columns": 0
+   },
+   "columns680to1359": {
+    "pixels": 18388,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 6091,
+    "onTheRight40Columns": 0
+   }
+  }
+ }
+}

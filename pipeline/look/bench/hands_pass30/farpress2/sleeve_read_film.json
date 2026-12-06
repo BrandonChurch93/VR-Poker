@@ -1,0 +1,41 @@
+{
+ "band": "B - R >= 18, B - G >= 8, G - R >= 5, rows 380 down",
+ "stills": {
+  "film_Sal_a": {
+   "size": [
+    1360,
+    765
+   ],
+   "columns680to1079": {
+    "pixels": 18401,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 5768,
+    "onTheRight40Columns": 0
+   },
+   "columns680to1359": {
+    "pixels": 18459,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 5826,
+    "onTheRight40Columns": 0
+   }
+  },
+  "film_Sal_b": {
+   "size": [
+    1360,
+    765
+   ],
+   "columns680to1079": {
+    "pixels": 18412,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 5768,
+    "onTheRight40Columns": 0
+   },
+   "columns680to1359": {
+    "pixels": 18470,
+    "lowestRow": 764,
+    "onTheBottom40Rows": 5826,
+    "onTheRight40Columns": 0
+   }
+  }
+ }
+}

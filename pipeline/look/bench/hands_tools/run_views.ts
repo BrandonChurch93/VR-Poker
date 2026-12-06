@@ -32,9 +32,18 @@ import { gripFor, gripNameFor, heldAs } from "../../../../src/hands/grips";
 import type { ThingShape } from "../../../../src/hands/port";
 import { add, cross, norm, qAxis, qConj, qMul, rot, scale, sub } from "../../../../src/hands/math";
 import { FAN, fanCardPose } from "../../../../src/scenes/table/cards";
+import * as tableCards from "../../../../src/scenes/table/cards";
 import { KINDS } from "../../../../src/scenes/table/kinds";
 import { TABLE } from "../../../../src/scenes/table/layout";
 import { FAN_PLATE_BELOW_MIDDLES_M } from "../../../../src/scenes/table/index";
+
+/**
+ * THE PLAYER'S FAN AS THE TABLE DRAWS IT (ruling B1271, 1): the table's `fanStepOf("You")` (0.33 rad between cards on
+ * the table's commit f9dd156c) goes to `fanCardPose` as its fourth number. On a tree whose table has no such name
+ * yet, the step is left out and the table's own (0.2 rad there) stands; `PLAYER_FAN_STEP` says which was used.
+ */
+export const PLAYER_FAN_STEP: number | undefined = (tableCards as unknown as { fanStepOf?: (seat: string) => number }).fanStepOf?.("You");
+const playerFanCardPose = (hold: Pose, i: number, n: number): Pose => (fanCardPose as unknown as (hold: Pose, i: number, n: number, step?: number) => Pose)(hold, i, n, PLAYER_FAN_STEP);
 
 const a = args();
 const cfg = config();
@@ -84,7 +93,7 @@ interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHa
 
 /** The shape the hands' port would hand to gripFor for a thing of a kind (src/hands/table-port.ts, shapeOf). */
 const shapeOfKind = (kind: string, count?: number): ThingShape => {
-  if (kind === "fan") return { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", ...(count ? { count } : {}) };
+  if (kind === "fan") return { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", ...(count ? { count } : {}), ...(PLAYER_FAN_STEP === undefined ? {} : { step: PLAYER_FAN_STEP }) };
   if (kind === "lamp_chain") return { id: "lamp_chain", kind: "lamp_chain", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.004, halfHeight: 0.06, flat: false, where: "room" };
   const k = KINDS[kind];
   if (!k) throw new Error(`no kind ${kind}`);
@@ -135,7 +144,7 @@ const holding = (side: HandSide, wristIn: Pose, kind: string, cards = 5): { hand
   const card = KINDS.card!;
   if (kind === "fan") {
     const hold = holdOf(held, FAN.pivotM - FAN_PLATE_BELOW_MIDDLES_M);
-    return { hand, things: Array.from({ length: cards }, (_, i) => ({ shape: "box" as const, size: card.size, colour: card.colour, pose: fanCardPose(hold, i, cards), kind: "card", ...(FAN_FACES[i] === undefined ? {} : { face: FAN_FACES[i] }) })) };
+    return { hand, things: Array.from({ length: cards }, (_, i) => ({ shape: "box" as const, size: card.size, colour: card.colour, pose: playerFanCardPose(hold, i, cards), kind: "card", ...(FAN_FACES[i] === undefined ? {} : { face: FAN_FACES[i] }) })) };
   }
   if (kind === "card") {
     const hold = holdOf(held, FAN.pivotM);

@@ -1,0 +1,182 @@
+{
+ "made": "Dec 5, 2026, 8:03 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "148ed509127696146a5ea08877db1bb9eef46eb0",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play: the pointer on a thing on the far felt, the button pressed and held; one still from the eyes at the tick the pressing hand's wrist is farthest from its shoulder",
+ "tier": "film",
+ "preset": "hand.before-draw",
+ "format": "1360x765",
+ "query": {
+  "mode": "live",
+  "preset": "hand.before-draw"
+ },
+ "thing": "glass.Sal",
+ "shoulderM": [
+  0.2,
+  1.04,
+  0.9
+ ],
+ "aimed": {
+  "tick": 4791,
+  "settledAfter": [
+   61,
+   61
+  ],
+  "pointer": [
+   0.13194228578408898,
+   -0.19977172816833902
+  ],
+  "thingAt": [
+   0.22018977418896166,
+   0.7825,
+   -0.46723026192095946
+  ],
+  "rightWrist": [
+   0.2272111,
+   0.8495766,
+   0.3740749
+  ],
+  "leftWrist": [
+   -0.14,
+   0.825,
+   0.52
+  ],
+  "rightFromShoulderM": 0.5599988625352555,
+  "rightHolds": null
+ },
+ "now": {
+  "tick": 4828,
+  "ticksAfterTheDown": 37,
+  "rightWrist": [
+   0.2748954,
+   0.792,
+   -0.3051622
+  ],
+  "rightFromShoulderM": 1.2326918711705694,
+  "rightHolds": null,
+  "leftWrist": [
+   -0.14,
+   0.825,
+   0.52
+  ],
+  "thingAt": [
+   0.22018977418896166,
+   0.7825,
+   -0.46723026192095946
+  ],
+  "thingHeldBy": null
+ },
+ "theWristIsTheFirstPagesAtThatTick": true,
+ "reading": {
+  "down": true,
+  "farthest": {
+   "after": 37,
+   "m": 1.2326918711705694,
+   "holds": null,
+   "wrist": [
+    0.2748954,
+    0.792,
+    -0.3051622
+   ]
+  },
+  "firstTickHolding": null,
+  "atTheEndOf400": {
+   "after": 400,
+   "m": 0.5599989710281262,
+   "holds": null,
+   "wrist": [
+    0.2272114,
+    0.8495766,
+    0.3740748
+   ]
+  },
+  "everyTenth": [
+   [
+    10,
+    0.6401,
+    null
+   ],
+   [
+    20,
+    0.9389,
+    null
+   ],
+   [
+    30,
+    1.1979,
+    null
+   ],
+   [
+    40,
+    1.2327,
+    null
+   ],
+   [
+    50,
+    1.2327,
+    null
+   ],
+   [
+    60,
+    1.194,
+    null
+   ],
+   [
+    70,
+    0.8318,
+    null
+   ],
+   [
+    80,
+    0.5887,
+    null
+   ],
+   [
+    90,
+    0.5624,
+    null
+   ],
+   [
+    100,
+    0.5602,
+    null
+   ],
+   [
+    110,
+    0.56,
+    null
+   ],
+   [
+    120,
+    0.56,
+    null
+   ]
+  ]
+ },
+ "drawn_from": {
+  "scratchMerge": "148ed509127696146a5ea08877db1bb9eef46eb0 (never pushed, nothing changed in its tree)",
+  "lights": "origin agent/light-join at 8c7ba5a32d334530d33b7111d102e8589c8ea897",
+  "heads": "origin agent/tripo-heads-in-game at 2a4d43b1e98d311618a218b6aa3582821b6976ff (inside the light's commit)",
+  "hands": "a3f5dd80dc828bf649401f753b2016d2b3e0e055",
+  "tool": "pipeline/look/bench/hands_tools/reach_far.mjs --tier film --thing glass.Sal",
+  "flag": "the idle hover is on, as the page has it by default (no query flag given)"
+ },
+ "file": {
+  "name": "b.jpg",
+  "jpegQuality": 90,
+  "sha256": "84c6fa9b279893d1470226cdd87e3451bfa59b9d1366d5558386cc5fa015d504",
+  "madeFrom": "b.png, sha256 7938bd2ccdd0ed200ac53f0da76a7ebf6edd770afbe1be643a8a4f24ddd6f6a5, not kept (B985)",
+  "numbersReadFromThisFile": "sleeve_read.json (reach_pair.py reads the JPEG)"
+ }
+}
