@@ -382,14 +382,25 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
    *
    * So the pose a thing is laid down with is turned about the thing's own place, the least of KEEP_OFF_TURNS_DEG to
    * either side at which the open hand's solid (the hands' own balls, system.ts: wrist, palm, finger ends,
-   * knuckles, the watch's two) is KEEP_OFF_M clear of every thing on the table that is not flat, both where it lets
-   * go and where letGo takes it after; with the wrist bent no more than KEEP_OFF_BEND_DEG off the forearm as the
-   * arm is solved, and no farther from the shoulder than the pose it had. Where no such turn is, the pose stays.
-   * The thing lies turned as the hand is.
+   * knuckles, the watch's two) is KEEP_OFF_M clear of every thing on the table that is not flat: where it lets
+   * go, where it has risen and where letGo takes it after; with the wrist bent no more than KEEP_OFF_BEND_DEG off
+   * the forearm as the arm is solved, and no farther from the shoulder than the pose it had. Where no turn alone
+   * does, the wrist is raised about the thing's place as well (the least of KEEP_OFF_TIPS_DEG, and with it the
+   * least turn; no more than KEEP_OFF_FARTHER_M farther from the shoulder): MEASURED with the turn alone, the first
+   * discard's hand at (-0.07, 0.085) stood with its wrist 27.5 mm from the ashtray's middle on 22 to 25 ticks of
+   * a night, no turn clearing it. Where neither does, the pose stays. The thing lies turned as the hand is.
+   * NOT MENDED HERE: a place that is itself inside a standing thing's outline. MEASURED, seeds 5 and 9: the
+   * player's script gathers his stacks at (-0.1, 0.235) (player-script.ts, gather), 62 to 69 mm from the middle
+   * of the ashtray, whose radius is 69 mm: the stack is laid on the ashtray's rim and no pose is clear there.
    */
   const KEEP_OFF_M = 0.01;
   const KEEP_OFF_TURNS_DEG = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
   const KEEP_OFF_BEND_DEG = 60;
+  const KEEP_OFF_TIPS_DEG = [0, 5, 10, 15, 20, 25, 30];
+  /** A pose with its wrist raised may stand this much farther from the shoulder than the pose it had, metres. */
+  const KEEP_OFF_FARTHER_M = 0.02;
+  /** The share of letGo's way back that is the rise alone: the hand comes away upward before it travels (the lead's B1692, 3). */
+  const LET_GO_UP_SHARE = 0.55;
   const LET_GO_RISE: Vec3 = [0, 0.035, 0.03];
   const solidClear = (world: Readonly<World>, hand: HandSide, pose: Pose, but: string): number => {
     const points = handPoints(hand, pose, 0, CURLS.open);
@@ -413,17 +424,26 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
   };
   const keptOff = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, pose: HandPose): HandPose => {
     const ok = (to: HandPose): boolean =>
-      solidClear(world, hand, to, shape.id) >= KEEP_OFF_M + 0.001 && solidClear(world, hand, { p: add(to.p, LET_GO_RISE), q: to.q }, shape.id) >= KEEP_OFF_M + 0.001;
+      solidClear(world, hand, to, shape.id) >= KEEP_OFF_M + 0.001 &&
+      solidClear(world, hand, { p: add(to.p, [0, LET_GO_RISE[1], 0]), q: to.q }, shape.id) >= KEEP_OFF_M + 0.001 &&
+      solidClear(world, hand, { p: add(to.p, LET_GO_RISE), q: to.q }, shape.id) >= KEEP_OFF_M + 0.001;
     if (ok(pose)) return pose;
     const inHand = gripFor(hand, shape).thingInHand.p;
     const S = shoulderOf(hand, c);
     const bend = (to: HandPose): number => (Math.acos(Math.max(-1, Math.min(1, dot(rot(to.q, [0, 0, 1]), norm(sub(elbowFor(hand, { p: to.p, q: to.q }).elbow, to.p)))))) * 180) / Math.PI;
-    for (const deg of KEEP_OFF_TURNS_DEG)
-      for (const way of [1, -1]) {
-        const q = tidyQ(qMul(qAxis([0, 1, 0], (way * deg * Math.PI) / 180), pose.q));
-        const to: HandPose = { ...pose, q, p: tidy3(wristFor(q, inHand, at)) };
-        if (dist(to.p, S) <= dist(pose.p, S) + 1e-6 && bend(to) <= KEEP_OFF_BEND_DEG && ok(to)) return to;
-      }
+    // the wrist raised about the thing's place (KEEP_OFF_TIPS_DEG), then turned about it: the least tip first, and
+    // with it the least turn
+    for (const tip of KEEP_OFF_TIPS_DEG)
+      for (const deg of tip === 0 ? KEEP_OFF_TURNS_DEG : [0, ...KEEP_OFF_TURNS_DEG])
+        for (const way of deg === 0 ? [1] : [1, -1]) {
+          const turned = qMul(qAxis([0, 1, 0], (way * deg * Math.PI) / 180), pose.q);
+          const out = sub(wristFor(turned, inHand, at), at);
+          const flat = Math.hypot(out[0], out[2]);
+          const across: Vec3 = flat > 1e-6 ? [out[2] / flat, 0, -out[0] / flat] : [1, 0, 0];
+          const q = tidyQ(tip === 0 ? turned : qMul(qAxis(across, (-tip * Math.PI) / 180), turned));
+          const to: HandPose = { ...pose, q, p: tidy3(wristFor(q, inHand, at)) };
+          if (dist(to.p, S) <= dist(pose.p, S) + (tip === 0 ? 1e-6 : KEEP_OFF_FARTHER_M) && bend(to) <= KEEP_OFF_BEND_DEG && ok(to)) return to;
+        }
     return pose;
   };
   /** A thing laid down with a pose that keptOff may have turned: the reach keeps the time and the arc of the way to the pose not turned. */
@@ -436,10 +456,18 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     if (to !== pose) s.turned = { ...s.turned, [hand]: { at: tidy3(add(to.p, LET_GO_RISE)), was: add(pose.p, LET_GO_RISE) } };
     return [eyes, { ...way, to }, wait, ...gone];
   };
-  const letGo = (hand: HandSide, pose: HandPose): Phase[] => [
-    { hand, ticks: ticks(0.1), to: { ...pose, pinch: 0, curl: CURLS.open }, holds: null, ease: "both" },
-    { hand, ticks: ticks(stream.range(0.16, 0.24)), to: { ...pose, pinch: 0, curl: CURLS.open, p: add(pose.p, LET_GO_RISE) }, ease: "both", lift: 0.006 },
-  ];
+  // UP FIRST, THEN BACK (the lead's B1692, 3, Dec 6, 2026: "the put comes away upward before it travels"). MEASURED
+  // before this: the hand that had let go rose 0.035 m and went back 0.03 m in one line, both at once. The line's
+  // own ticks are kept, shared between the rise and the way back, so no tick of the night moves.
+  const letGo = (hand: HandSide, pose: HandPose): Phase[] => {
+    const whole = ticks(stream.range(0.16, 0.24));
+    const up = Math.max(1, Math.min(whole - 1, Math.round(whole * LET_GO_UP_SHARE)));
+    return [
+      { hand, ticks: ticks(0.1), to: { ...pose, pinch: 0, curl: CURLS.open }, holds: null, ease: "both" },
+      { hand, ticks: up, to: { ...pose, pinch: 0, curl: CURLS.open, p: add(pose.p, [0, LET_GO_RISE[1], 0]) }, ease: "both", lift: 0.006 },
+      { hand, ticks: whole - up, to: { ...pose, pinch: 0, curl: CURLS.open, p: add(pose.p, LET_GO_RISE) }, ease: "both", lift: 0.006 },
+    ];
+  };
 
   const stepOnce = (world: Readonly<World>) => {
     stream.load(s.stream);
