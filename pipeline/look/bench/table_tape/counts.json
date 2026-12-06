@@ -1,0 +1,204 @@
+{
+ "note": "All read from PNGs drawn from clean trees (each record's commit has no +changes). Headset: UNKNOWN.",
+ "stills3x": {
+  "polygonInsideTheTape": [
+   [
+    728,
+    2010
+   ],
+   [
+    938,
+    1922
+   ],
+   [
+    980,
+    2015
+   ],
+   [
+    742,
+    2120
+   ]
+  ],
+  "pixelsInPolygon": 25636,
+  "railBrownPixelsInsideTheTape": {
+   "rough dbfd05f6407b54f0d312c38aafb86ce39346b59f": 120,
+   "rough e4f078d01041dd0f24c4d88bd92ae06db1dd217e": 0,
+   "film e4f078d01041dd0f24c4d88bd92ae06db1dd217e": 0
+  },
+  "roughPair": {
+   "pixelsOver8LevelsApart": 14231,
+   "x": [
+    706,
+    1236
+   ],
+   "y": [
+    1416,
+    2159
+   ]
+  }
+ },
+ "draws1x": {
+  "rough": {
+   "commit": "e4f078d01041dd0f24c4d88bd92ae06db1dd217e",
+   "draws": 20,
+   "frames": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "aboutTheTape": {
+    "box": [
+     236,
+     640,
+     318,
+     712
+    ],
+    "pixelsInBox": 5904,
+    "pixelsOver8LevelsApartBetweenTwoDraws": 0,
+    "mostApartLevels": 0,
+    "pixelsThatDifferAtAll": 0
+   },
+   "otherBoxesOfTheSameSize": {
+    "the rail beside the tape, no tape in it": {
+     "box": [
+      330,
+      640,
+      412,
+      712
+     ],
+     "pixelsInBox": 5904,
+     "pixelsOver8LevelsApartBetweenTwoDraws": 0,
+     "mostApartLevels": 0,
+     "pixelsThatDifferAtAll": 0
+    },
+    "the felt": {
+     "box": [
+      600,
+      560,
+      682,
+      632
+     ],
+     "pixelsInBox": 5904,
+     "pixelsOver8LevelsApartBetweenTwoDraws": 0,
+     "mostApartLevels": 0,
+     "pixelsThatDifferAtAll": 0
+    },
+    "the wall": {
+     "box": [
+      100,
+      100,
+      182,
+      172
+     ],
+     "pixelsInBox": 5904,
+     "pixelsOver8LevelsApartBetweenTwoDraws": 3492,
+     "mostApartLevels": 225,
+     "pixelsThatDifferAtAll": 5896
+    }
+   },
+   "wholeFrame": {
+    "pixels": 921600,
+    "pixelsOver8LevelsApartBetweenTwoDraws": 174345
+   },
+   "railBrownPixelsInsideTheTapeMostInOneDraw": 0
+  },
+  "film": {
+   "commit": "e4f078d01041dd0f24c4d88bd92ae06db1dd217e",
+   "draws": 20,
+   "frames": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "aboutTheTape": {
+    "box": [
+     236,
+     640,
+     318,
+     712
+    ],
+    "pixelsInBox": 5904,
+    "pixelsOver8LevelsApartBetweenTwoDraws": 368,
+    "mostApartLevels": 25,
+    "pixelsThatDifferAtAll": 5814
+   },
+   "otherBoxesOfTheSameSize": {
+    "the rail beside the tape, no tape in it": {
+     "box": [
+      330,
+      640,
+      412,
+      712
+     ],
+     "pixelsInBox": 5904,
+     "pixelsOver8LevelsApartBetweenTwoDraws": 1485,
+     "mostApartLevels": 114,
+     "pixelsThatDifferAtAll": 5525
+    },
+    "the felt": {
+     "box": [
+      600,
+      560,
+      682,
+      632
+     ],
+     "pixelsInBox": 5904,
+     "pixelsOver8LevelsApartBetweenTwoDraws": 504,
+     "mostApartLevels": 79,
+     "pixelsThatDifferAtAll": 4518
+    },
+    "the wall": {
+     "box": [
+      100,
+      100,
+      182,
+      172
+     ],
+     "pixelsInBox": 5904,
+     "pixelsOver8LevelsApartBetweenTwoDraws": 3660,
+     "mostApartLevels": 229,
+     "pixelsThatDifferAtAll": 5898
+    }
+   },
+   "wholeFrame": {
+    "pixels": 921600,
+    "pixelsOver8LevelsApartBetweenTwoDraws": 230585
+   },
+   "railBrownPixelsInsideTheTapeMostInOneDraw": 0
+  }
+ }
+}
