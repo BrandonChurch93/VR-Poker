@@ -46,6 +46,9 @@ const tableSlideBack = (table as unknown as { slideBack?: SlideBackCall }).slide
 /** The table's own play ahead of a let-go (src/scenes/table/ahead.ts, restOfLetGo), where the table in this tree has it (the lead's B1408, 3). */
 type RestOfLetGoCall = (things: World["things"], id: string, from: Vec3, v: Vec3, tick?: number) => { at: Vec3; flew: boolean; ticks: number; atRest: boolean; where: string } | null;
 const tableRestOfLetGo = (table as unknown as { restOfLetGo?: RestOfLetGoCall }).restOfLetGo;
+/** The table's nearest free place for a thing laid down (its call freePlaceNear, the lead's B1545, 3), where the table in this tree has it. */
+type FreePlaceNearCall = (things: World["things"], id: string, at: [number, number]) => [number, number] | null;
+const tableFreePlaceNear = (table as unknown as { freePlaceNear?: FreePlaceNearCall }).freePlaceNear;
 
 /** The table's hold of a fan or of a single card, from where the hands' grip has the thing. */
 const holdOf = (thing: Pose, up: number): Pose => ({ p: add(thing.p, rot(thing.q, [0, 0, up])), q: qMul(thing.q, TO_HOLD) });
@@ -218,6 +221,8 @@ export const realTablePort = (): TablePort => {
           },
         }
       : {}),
+    // the table's free place, asked of the table itself (a table without the call: left out, the hand lays the thing where the pointer stands)
+    ...(typeof tableFreePlaceNear === "function" ? { freePlace: (world: Readonly<World>, id: string, at: [number, number]) => tableFreePlaceNear(world.things as World["things"], id, at) } : {}),
     rowOfFan: (world) => {
       const held = heldFan(world);
       if (held.length === 0) return null;

@@ -131,4 +131,11 @@ export interface TablePort {
    * Null when no hand holds his fan.
    */
   rowOfFan?(world: Readonly<World>): { own: [number, number]; mid: Vec3; past: (x: number, z: number) => boolean } | null;
+  /**
+   * THE NEAREST FREE PLACE FOR A THING LAID DOWN (the lead's B1545, 3; the table's call freePlaceNear): where the
+   * thing `id`, laid with its middle over `at` (x, z), may lie clear of what stands: `at` itself where it is free.
+   * Null where the table has no such place. A table that has no such call leaves this out, and the hand lays the
+   * thing where the pointer stands, as before.
+   */
+  freePlace?(world: Readonly<World>, id: string, at: [number, number]): [number, number] | null;
 }

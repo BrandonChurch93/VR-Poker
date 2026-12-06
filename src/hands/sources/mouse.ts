@@ -800,6 +800,30 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return pose;
   };
+  /**
+   * THE HAND ASKS THE TABLE WHERE THE THING MAY LIE, AND LAYS IT THERE (the lead's B1545, 3: "A thing laid down where
+   * another stands is laid at the nearest free place beside it, and the standing thing moves 0 mm"; the line agreed
+   * with the table's builder: the hand asks at release and lays the thing at the answer, the table says where a
+   * thing may lie and that it stays there). MEASURED before this, tests/hands.mouse-freeplace.test.ts, the bound
+   * on, the left hand: a stack laid at (0.2, 0.3), 47 mm from his glass's axis, moved the glass 7.00 mm, and a stack
+   * laid at (0.3, 0.2), 28 mm from the whiskey bottle's axis, moved the bottle 6.0 mm. The laid pose is moved across
+   * the felt, turned as it is, until the thing's middle is over the table's answer; the line of release takes the
+   * hand there at its own speed. Null: the table cannot say, has no place, or the place asked is free; a fan is laid
+   * in his row (fanOverRow).
+   */
+  const laidAtFree = (world: Readonly<World>, side: HandSide, h: Hand): HandPose | null => {
+    if (!port.freePlace) return null;
+    const shape = held(world, h);
+    if (!shape || shape.kind === "fan") return null;
+    const plain = carry(world, side, h, true);
+    if (!plain) return null;
+    // where the thing's middle is in the wrist's frame, as the hand has it now
+    const now = world.hands[side].wrist;
+    const lets = add(plain.p, rot(plain.q, rot(qConj(now.q), sub(shape.p, now.p))));
+    const free = port.freePlace(world, shape.id, [lets[0], lets[2]]);
+    if (!free || Math.hypot(free[0] - lets[0], free[1] - lets[2]) < 1e-4) return null;
+    return { ...plain, p: tidy3([plain.p[0] + free[0] - lets[0], plain.p[1], plain.p[2] + free[1] - lets[2]]) };
+  };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
@@ -808,7 +832,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (strokes(world, h)) {
       const put = carry(world, side, h, true);
       if (put && dist(put.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {
-        h.sendTo = aim();
+        // (to the table's free place nearest the pointer's, where the table says one: laidAtFree, above)
+        const a = aim();
+        const free = port.freePlace?.(world, h.holds, [a[0], a[2]]);
+        h.sendTo = free ? [free[0], a[1], free[1]] : a;
         return;
       }
     }
@@ -831,7 +858,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // carries the fan as it holds it, so the laid pose is moved across the felt until the middle of the cards
     // (the port's rowOfFan) is over the row's own middle; the line below takes the hand there at its own speed
     // and lays the fan there.
-    const laid = fanOverRow(world, side, h) ?? carry(world, side, h, true) ?? open;
+    const laid = fanOverRow(world, side, h) ?? laidAtFree(world, side, h) ?? carry(world, side, h, true) ?? open;
     // laid no farther out than the bound (B1286, 2): drawn in across the felt, its height kept
     const down = HOVER.onArm && BOUND.on ? { ...laid, p: onArm(side, laid.p, BOUND_FULL_M) } : laid;
     h.mode = "reach";
