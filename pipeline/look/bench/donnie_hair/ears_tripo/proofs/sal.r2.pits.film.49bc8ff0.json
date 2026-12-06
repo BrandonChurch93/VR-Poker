@@ -1,0 +1,251 @@
+{
+ "file": "sal-head.film.ears.bound.glb",
+ "what": "pits: the nearest thing lies more than deepMm behind Brandon's surface, or nothing is there",
+ "deepMm": 3.0,
+ "box_zy_mm": [
+  -152.0,
+  -90.0,
+  -62.0,
+  14.0
+ ],
+ "dotsAMm": 10.0,
+ "sides": {
+  "hisLeft yaw 0": {
+   "shutInPlaces": 13,
+   "theirAreaMm2": 3.13,
+   "ofThatWithNothingThereMm2": 0.17,
+   "theLargest": [
+    {
+     "mm2": 2.41,
+     "y": -89.5,
+     "acrossMm": -43.9
+    },
+    {
+     "mm2": 0.12,
+     "y": -38.1,
+     "acrossMm": 18.4
+    },
+    {
+     "mm2": 0.1,
+     "y": -70.9,
+     "acrossMm": 12.4
+    },
+    {
+     "mm2": 0.06,
+     "y": -7.7,
+     "acrossMm": 26.1
+    },
+    {
+     "mm2": 0.06,
+     "y": -18.8,
+     "acrossMm": -17.4
+    },
+    {
+     "mm2": 0.06,
+     "y": -21.0,
+     "acrossMm": -17.5
+    },
+    {
+     "mm2": 0.06,
+     "y": -48.8,
+     "acrossMm": -20.6
+    },
+    {
+     "mm2": 0.05,
+     "y": -32.5,
+     "acrossMm": -19.3
+    },
+    {
+     "mm2": 0.05,
+     "y": -71.8,
+     "acrossMm": 17.4
+    },
+    {
+     "mm2": 0.04,
+     "y": -4.7,
+     "acrossMm": -12.2
+    },
+    {
+     "mm2": 0.04,
+     "y": -5.1,
+     "acrossMm": -12.4
+    },
+    {
+     "mm2": 0.04,
+     "y": -5.5,
+     "acrossMm": -12.8
+    }
+   ]
+  },
+  "hisLeft yaw -29.1": {
+   "shutInPlaces": 11,
+   "theirAreaMm2": 488.62,
+   "ofThatWithNothingThereMm2": 351.87,
+   "theLargest": [
+    {
+     "mm2": 450.81,
+     "y": -79.3,
+     "acrossMm": -26.7
+    },
+    {
+     "mm2": 21.75,
+     "y": -16.4,
+     "acrossMm": -39.6
+    },
+    {
+     "mm2": 5.93,
+     "y": 2.0,
+     "acrossMm": -36.9
+    },
+    {
+     "mm2": 5.04,
+     "y": -32.0,
+     "acrossMm": -38.3
+    },
+    {
+     "mm2": 3.84,
+     "y": 11.7,
+     "acrossMm": -36.7
+    },
+    {
+     "mm2": 0.82,
+     "y": -49.5,
+     "acrossMm": -33.2
+    },
+    {
+     "mm2": 0.19,
+     "y": -36.8,
+     "acrossMm": -37.9
+    },
+    {
+     "mm2": 0.1,
+     "y": -23.5,
+     "acrossMm": 44.0
+    },
+    {
+     "mm2": 0.06,
+     "y": -48.9,
+     "acrossMm": 19.3
+    },
+    {
+     "mm2": 0.04,
+     "y": 8.0,
+     "acrossMm": -36.5
+    },
+    {
+     "mm2": 0.04,
+     "y": -2.6,
+     "acrossMm": -38.4
+    }
+   ]
+  },
+  "hisLeft yaw 29.05": {
+   "shutInPlaces": 1,
+   "theirAreaMm2": 0.14,
+   "ofThatWithNothingThereMm2": 0.0,
+   "theLargest": [
+    {
+     "mm2": 0.14,
+     "y": -36.2,
+     "acrossMm": -28.8
+    }
+   ]
+  },
+  "hisRight yaw 0": {
+   "shutInPlaces": 9,
+   "theirAreaMm2": 36.43,
+   "ofThatWithNothingThereMm2": 0.63,
+   "theLargest": [
+    {
+     "mm2": 35.47,
+     "y": -86.4,
+     "acrossMm": -42.8
+    },
+    {
+     "mm2": 0.5,
+     "y": -23.0,
+     "acrossMm": -18.5
+    },
+    {
+     "mm2": 0.13,
+     "y": -65.1,
+     "acrossMm": -37.8
+    },
+    {
+     "mm2": 0.08,
+     "y": -72.0,
+     "acrossMm": 16.4
+    },
+    {
+     "mm2": 0.08,
+     "y": -72.0,
+     "acrossMm": 17.4
+    },
+    {
+     "mm2": 0.05,
+     "y": -71.9,
+     "acrossMm": 15.5
+    },
+    {
+     "mm2": 0.04,
+     "y": -19.0,
+     "acrossMm": -17.6
+    },
+    {
+     "mm2": 0.04,
+     "y": -36.6,
+     "acrossMm": 18.3
+    },
+    {
+     "mm2": 0.04,
+     "y": -50.6,
+     "acrossMm": -8.0
+    }
+   ]
+  },
+  "hisRight yaw -29.1": {
+   "shutInPlaces": 3,
+   "theirAreaMm2": 425.19,
+   "ofThatWithNothingThereMm2": 79.26,
+   "theLargest": [
+    {
+     "mm2": 424.94,
+     "y": -83.5,
+     "acrossMm": -25.1
+    },
+    {
+     "mm2": 0.13,
+     "y": -22.9,
+     "acrossMm": 25.7
+    },
+    {
+     "mm2": 0.12,
+     "y": -65.1,
+     "acrossMm": -0.4
+    }
+   ]
+  },
+  "hisRight yaw 29.05": {
+   "shutInPlaces": 3,
+   "theirAreaMm2": 0.21,
+   "ofThatWithNothingThereMm2": 0.0,
+   "theLargest": [
+    {
+     "mm2": 0.13,
+     "y": -72.0,
+     "acrossMm": -29.9
+    },
+    {
+     "mm2": 0.04,
+     "y": -34.4,
+     "acrossMm": -29.5
+    },
+    {
+     "mm2": 0.04,
+     "y": -35.0,
+     "acrossMm": -29.6
+    }
+   ]
+  }
+ }
+}

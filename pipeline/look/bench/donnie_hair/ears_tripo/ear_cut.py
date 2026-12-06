@@ -1,7 +1,9 @@
 """An ear cut from Brandon's own surface (his Tripo file as it came), for one head file of one tier (B1184 (1)).
 
     python3 ear_cut.py --his <folder of his arrays P,N,UV,I,kinds .npy> --hairKept <name>.hair.kept.npz --frames frames.json --key donnie.film
-        --head <head>.glb --tier film --out <folder> [--zFront -90 --yLow -84 --yHigh 40 --slope 0.6 --kneeY -50 --margin 4 --onSkin 0.3 --onSkinFar 0 --hairByHis 0 --notNearHair 0 --alsoGo <npz: hisLeft, hisRight = head triangles> --alsoGoReach 8]
+        --head <head>.glb --tier film --out <folder> [--zFront -90 --yLow -84 --yHigh 40 --slope 0.6 --kneeY -50 --margin 4 --onSkin 0.3 --onSkinFar 0 --hairByHis 0 --notNearHair 0 --alsoGo <npz: hisLeft, hisRight = head triangles> --alsoGoReach 8 --goesReach 1]
+    --goesReach <mm>: his skin under a head triangle that goes joins the piece when it lies within that far of it (1 mm; more on a coarse tier, whose large
+    triangles span the hollow under the lobe, so that the piece reaches the hole's edge there and carries its own skin to it).
 
 Everything is in the head file's own frame, in mm (frames.json[key]: head = s R his + t, metres).
 1. the core by place: his triangles that are not in the hair piece (hairKept: the triangles of the hair as it was brought), not cloth and not chain, whose
@@ -27,7 +29,7 @@ def main():
     for k in ('his', 'hairKept', 'frames', 'key', 'head', 'tier', 'out'): ap.add_argument('--' + k, required=True)
     ap.add_argument('--zFront', type=float, default=-90.0); ap.add_argument('--yLow', type=float, default=-84.0); ap.add_argument('--yHigh', type=float, default=40.0)
     ap.add_argument('--slope', type=float, default=0.6); ap.add_argument('--kneeY', type=float, default=-50.0); ap.add_argument('--margin', type=float, default=4.0)
-    ap.add_argument('--onSkin', type=float, default=0.3); ap.add_argument('--onSkinFar', type=float, default=0.0); ap.add_argument('--hairByHis', type=int, default=0); ap.add_argument('--notNearHair', type=float, default=0.0); ap.add_argument('--island', type=int, default=400); ap.add_argument('--xLeast', type=float, default=60.0); ap.add_argument('--zBack', type=float, default=-185.0); ap.add_argument('--alsoGo', default=''); ap.add_argument('--alsoGoReach', type=float, default=8.0)
+    ap.add_argument('--goesReach', type=float, default=1.0); ap.add_argument('--onSkin', type=float, default=0.3); ap.add_argument('--onSkinFar', type=float, default=0.0); ap.add_argument('--hairByHis', type=int, default=0); ap.add_argument('--notNearHair', type=float, default=0.0); ap.add_argument('--island', type=int, default=400); ap.add_argument('--xLeast', type=float, default=60.0); ap.add_argument('--zBack', type=float, default=-185.0); ap.add_argument('--alsoGo', default=''); ap.add_argument('--alsoGoReach', type=float, default=8.0)
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     P0 = np.load(a.his + '/P.npy').astype(np.float64); I0 = np.load(a.his + '/I.npy').astype(np.int64); N0 = np.load(a.his + '/N.npy').astype(np.float64); UV0 = np.load(a.his + '/UV.npy')
     kind0 = np.load(a.his + '/kinds.npy'); kz = np.load(a.hairKept); kept0 = np.unpackbits(kz['kept'])[:len(I0)].astype(bool)
@@ -55,7 +57,7 @@ def main():
             also[np.load(a.alsoGo)[nm].astype(np.int64)] = True; also &= ~goes; goes |= also
         nearT = near[HT].all(1) & (sg * Q[HT][:, :, 0].min(1) > 0); Sk = ear_surf.Surf(Q, HT[nearT & ~goes]); Sd = ear_surf.Surf(Q, HT[goes])
         cand = (~kept) & notcloth & (sg * mid[:, 0] > a.xLeast - 5); ci = np.nonzero(cand)[0]; dk, _, _ = Sk.closest(mid[ci]); dd, _, _ = Sd.closest(mid[ci])
-        unc = np.zeros(len(T), bool); unc[ci] = (dd <= dk + 0.02) & (dd < 1.0)
+        unc = np.zeros(len(T), bool); unc[ci] = (dd <= dk + 0.02) & (dd < a.goesReach)
         uncH = np.zeros(len(T), bool)
         if also.any():
             Sa = ear_surf.Surf(Q, HT[also]); da, _, _ = Sa.closest(mid[ci]); unc[ci] |= (da <= dk + 0.02) & (da < a.alsoGoReach)

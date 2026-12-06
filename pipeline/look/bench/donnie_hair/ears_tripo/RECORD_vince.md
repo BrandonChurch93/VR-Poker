@@ -209,3 +209,17 @@ Piece: 1,767 points, 2,990 triangles, alone 752,020 B, texels 3.257 a mm (4.15 a
 My trial head: bound 10,071,248 B (124,244 more; 71,248 over the bound of 10,000,000, which Vince's builder carries in his bytes work by B1272 (3)), still 9,724,428 B; draws 8 -> 8; pictures 3 -> 3; points 27,244 -> 27,458; triangles 50,497 -> 50,615; read back 0.0.
 
 NOT MET: the see-through above (the bar is none seen at 3x; whether 1.04 to 1.70 mm2 shows at 3x or 6x: UNKNOWN, the film head with this piece was not drawn by me); texels. In `proofs/`: `vince_ears.film.json`, `vince.ear_cut.film.json`, `vince.ears.shards.film.{before,after}.json`, `vince.ears.in_head.film.{bound,still}.json`, `vince.slits.vince-head.film.ears.bound.json`, `vince.hand.film.his.json`.
+
+
+# The film piece's see-through on merge 4: cause and trials (8:49 to 8:57 PM MT, 5 December 2026). Nothing handed.
+MEASURED cause: under head triangles named to go (left 18674, 20911; right 19083, 19084, 19149) the reduced piece's rim stands 0.3 to 1.2 mm inside the head's edge.
+Trials with `ear_skirt.py` (a strip on rim edges near a read hole; near / out / down in mm), see-through left / right from the side, and the strip seen (mm2, `ear_strip_seen.py`):
+| strip | see-through left | right | strip seen left | right |
+|---|---|---|---|---|
+| none (the piece handed, d1450154...) | 1.04 | 1.31 | - | - |
+| the whole free rim | 0 | 0 | 142.9 | 236.1 |
+| 2 / 2.5 / 0.4 | 0.24 | 0 | 0.9 | 42.35 |
+| 2.5 / 1.2 / 0.4 | 0.21 | 0 | 0.89 | 23.79 |
+| 2.5 / 1.5 / 1.0 | 0.25 | 0 | 0.87 | 23.14 |
+| 3 / 2 / 1.5 | 0.28 | - | - | 32.38 |
+Not handed: the strip seen on his right is far larger than the hole it closes, and Vince's builder STATED (8:49 PM MT) that he finds no see-through hole in his two film cells with the piece handed. `ear_putback.py` and `ear_untwin.py` (made for Sal after) are not yet tried on Vince.

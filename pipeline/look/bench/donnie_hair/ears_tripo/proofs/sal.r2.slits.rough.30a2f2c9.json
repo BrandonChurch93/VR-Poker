@@ -1,0 +1,146 @@
+{
+ "file": "sal-head.rough.ears.bound.glb",
+ "box_zy_mm": [
+  -152.0,
+  -98.0,
+  -62.0,
+  14.0
+ ],
+ "dotsAMm": 10.0,
+ "sides": {
+  "hisLeft yaw 0": {
+   "shutInPlaces": 3,
+   "theirAreaMm2": 4.05,
+   "theLargest": [
+    {
+     "mm2": 2.86,
+     "y": 6.0,
+     "acrossMm": 26.6
+    },
+    {
+     "mm2": 0.89,
+     "y": -30.2,
+     "acrossMm": 37.1
+    },
+    {
+     "mm2": 0.3,
+     "y": 3.1,
+     "acrossMm": 28.9
+    }
+   ]
+  },
+  "hisLeft yaw -35": {
+   "shutInPlaces": 1,
+   "theirAreaMm2": 8.7,
+   "theLargest": [
+    {
+     "mm2": 8.7,
+     "y": -42.3,
+     "acrossMm": 0.2
+    }
+   ]
+  },
+  "hisLeft yaw 35": {
+   "shutInPlaces": 2,
+   "theirAreaMm2": 6.29,
+   "theLargest": [
+    {
+     "mm2": 5.51,
+     "y": 4.6,
+     "acrossMm": -31.1
+    },
+    {
+     "mm2": 0.78,
+     "y": -30.2,
+     "acrossMm": -22.3
+    }
+   ]
+  },
+  "hisLeft yaw 14": {
+   "shutInPlaces": 2,
+   "theirAreaMm2": 5.12,
+   "theLargest": [
+    {
+     "mm2": 4.23,
+     "y": 5.2,
+     "acrossMm": 3.8
+    },
+    {
+     "mm2": 0.89,
+     "y": -30.2,
+     "acrossMm": 13.8
+    }
+   ]
+  },
+  "hisLeft yaw 44": {
+   "shutInPlaces": 1,
+   "theirAreaMm2": 0.66,
+   "theLargest": [
+    {
+     "mm2": 0.66,
+     "y": -30.2,
+     "acrossMm": -37.0
+    }
+   ]
+  },
+  "hisLeft yaw 74": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  },
+  "hisRight yaw 0": {
+   "shutInPlaces": 1,
+   "theirAreaMm2": 0.28,
+   "theLargest": [
+    {
+     "mm2": 0.28,
+     "y": -10.0,
+     "acrossMm": 31.2
+    }
+   ]
+  },
+  "hisRight yaw -35": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  },
+  "hisRight yaw 35": {
+   "shutInPlaces": 1,
+   "theirAreaMm2": 0.18,
+   "theLargest": [
+    {
+     "mm2": 0.18,
+     "y": -10.0,
+     "acrossMm": -29.2
+    }
+   ]
+  },
+  "hisRight yaw 14": {
+   "shutInPlaces": 1,
+   "theirAreaMm2": 0.2,
+   "theLargest": [
+    {
+     "mm2": 0.2,
+     "y": -10.0,
+     "acrossMm": 7.2
+    }
+   ]
+  },
+  "hisRight yaw 44": {
+   "shutInPlaces": 1,
+   "theirAreaMm2": 0.09,
+   "theLargest": [
+    {
+     "mm2": 0.09,
+     "y": -10.0,
+     "acrossMm": -43.9
+    }
+   ]
+  },
+  "hisRight yaw 74": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  }
+ }
+}

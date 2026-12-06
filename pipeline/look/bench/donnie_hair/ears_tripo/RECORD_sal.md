@@ -81,3 +81,39 @@ Every point of each piece file (twins at the unwrapping's seams counted, so more
 
 ## Not done
 The 3x seat sheets (rest, toDonnie, toVince), the tier-today column at 3x, the piece still (not bound) on rough, the same on merge 4.
+
+
+# Second round, B1287 (3): the film piece against the film file of 49bc8ff0 (9:07 to 9:26 PM MT, 5 December 2026)
+The film file of 49bc8ff0 is MEASURED the same bytes as 30a2f2c9's (sha256 86669b43...f6a82d, 9,292,112 B, 44,750 points, 67,393 triangles). Lines: `run_sal_round2.sh`. Handed to Sal's builder 9:26 PM MT: `sal_ears.film.his.npz` 372,071 B sha256 8b9b3546f0d7486229333d4f72b481236eba4ab15c6cab346df38df04e5cc9af, with the three tiles of 8:45 PM unchanged.
+
+## Causes, MEASURED
+1. The run of 9 points on his right (head points 26256-26260, 26303-26305): the piece was trimmed along it and left unwelded; `ear_shards.py --drop` then named the mixed hair-and-skin triangles beside it to go, and they were the only cover behind the helix there.
+2. Notches between the piece's rim and the hair's edge, and a slit under the lobe where the piece's lower rim stands inside the head's edge.
+3. A black wedge behind his left lower helix in my 9:16 PM picture (not handed) was drawn by a pair of the piece's own triangles lying in the same place and facing opposite ways (the twin `ear_reduce.py --twin 1` adds for a folded triangle of the weld's strip). Blender's still draws both sides; the pair came out near black though the tile under it is skin (mean rgb about 127, 72, 72). With the twin out the wedge is not in the 9:25 PM picture. Why a pair at one place draws black in the still: UNKNOWN (not traced further).
+
+## What was done
+- `ear_putback.py`: the head's triangles named to go that covered a see-through place stay: 5 on his left (30.6 mm2), 13 on his right (155.2 mm2); numbers in `proofs/sal.r2.putback.film.json`.
+- `ear_untwin.py --keep facing`: of 47 triangles in pairs at one place, 24 out (303.5 mm2).
+- `ear_skirt.py --near 2.5 --out 1.2 --down 0.4` at the places `ear_slits.py` and `ear_pits.py` read: 45 rim edges, 52 points, 90 triangles.
+
+## MEASURED (trial join on 49bc8ff0's film, bound)
+| | his left | his right |
+|---|---|---|
+| see-through, nothing behind, from the side (mm2); was 1.61 / 13.91 | 0.11 | 0.37 |
+| the same at the game's turns -29.1 / +29.05 | 0.09 / 0 | 0.11 / 0 |
+| the same at -35 / +35 / 14 / 44 | 0.07 / 0 / 0.05 / 0 | 0.04 / 0 / 0 / 0 |
+| the same at 74 (from behind) | 6.57 (at y -5.1) | 0 |
+| drawn more than 3 mm deeper than his surface, from the side (`ear_pits.py`), inside the cut | 0.72 in 12 places | 0.96 in 8 places |
+| the same, one place at the box's lower back corner below the cut (UNKNOWN what) | 2.41 | 35.47 |
+| strip seen from the side (mm2) | 0.84 | 29.68 |
+| every point to his surface, mean / 95th / most (mm) | 0.069 / 0.227 / 0.4 | 0.068 / 0.226 / 0.4 |
+| shards after: mixed hair and skin over the ear (triangles, mm2) | 5, 5.9 | 13, 56.4 |
+
+Piece 2,277 points / 3,892 triangles; 118 points on 115 head points; 13,743 head triangles go, 140 of the cut stay. Head 44,750 -> 40,350 points, 67,393 -> 57,542 triangles, draws 7 -> 7, 9,292,112 -> 9,087,020 B bound, 8,994,056 B still (bar 9,500,000).
+`ear_pits.py` at the turned views reads the head's outline as a pit (several hundred mm2); only its from-the-side reading is used here.
+
+## STATED, from `proofs/sal_r2_ears_film_pair_6x_49bc8ff0.jpg` (looked at 9:25 PM MT; even light, from the side, at rest, 6x)
+With the piece each ear is one whole ear near Brandon's file. NOT MET to my eye for "no see-through shows at 6x": his left, a small dark notch under the lobe at the seam and 5 or 6 dark specks behind the lower helix among torn hair slivers; his right, a dark sliver behind the helix's top, torn hair slivers behind the helix, one small dark mark by the seam under the lobe. A step in skin tone along the piece's lower edge on both sides. Whether each dark mark is a hole or a dark hair triangle: UNKNOWN. Turned views: not drawn by me (Sal's builder's by B1287 (3)).
+
+## The rough piece, recut wider (sent 9:06 PM MT, before B1287 (4); NOT TAKEN, to be cut again on the thinned head)
+MEASURED on 30a2f2c9's rough (7,899 points, 14,746 triangles; 49bc8ff0's rough is another file: 8,076 / 15,100): `--goesReach 30 --onSkinFar 12`, the piece carries its own skin under the lobe. Piece 743 points / 1,304 triangles; head 7,899 -> 8,566 points, 14,746 -> 15,853 triangles, draws 5 -> 5, 3,398,036 -> 3,668,704 B. See-through from the side left 4.05 (8.70 at -35, 6.29 at 35), right 0.28; under the lobe 0 (was 29.11 / 53.75). To his surface left 0.182 / 0.350 / 10.36 (one point), right 0.144 / 0.340 / 0.697. Texels 1.672 a mm (4.15 asked: NOT MET). Picture `proofs/sal_r2_rough_with_piece_6x_30a2f2c9.jpg`, STATED: whole ears, no dark hole under either lobe; flat facets with grey smeared streaks under and behind the right lobe; dark hair slivers above and behind.

@@ -1,0 +1,267 @@
+{
+ "file": "sal-head.film.ears.bound.glb",
+ "stripTriangles": 90,
+ "byMm": 0.02,
+ "sides": {
+  "hisLeft yaw 0": {
+   "stripSeenMm2": 0.84,
+   "places": 3,
+   "theLargest": [
+    {
+     "mm2": 0.54,
+     "y": -32.6,
+     "acrossMm": -18.4
+    },
+    {
+     "mm2": 0.29,
+     "y": -86.4,
+     "acrossMm": -21.1
+    },
+    {
+     "mm2": 0.01,
+     "y": -28.3,
+     "acrossMm": -17.7
+    }
+   ]
+  },
+  "hisLeft yaw -35": {
+   "stripSeenMm2": 1.4,
+   "places": 3,
+   "theLargest": [
+    {
+     "mm2": 0.97,
+     "y": -30.9,
+     "acrossMm": 34.5
+    },
+    {
+     "mm2": 0.31,
+     "y": -86.4,
+     "acrossMm": 26.9
+    },
+    {
+     "mm2": 0.12,
+     "y": -32.6,
+     "acrossMm": 31.2
+    }
+   ]
+  },
+  "hisLeft yaw 35": {
+   "stripSeenMm2": 0.0,
+   "places": 0,
+   "theLargest": []
+  },
+  "hisLeft yaw 14": {
+   "stripSeenMm2": 0.26,
+   "places": 1,
+   "theLargest": [
+    {
+     "mm2": 0.26,
+     "y": -86.4,
+     "acrossMm": -39.0
+    }
+   ]
+  },
+  "hisLeft yaw -29.1": {
+   "stripSeenMm2": 1.44,
+   "places": 5,
+   "theLargest": [
+    {
+     "mm2": 0.94,
+     "y": -30.9,
+     "acrossMm": 26.6
+    },
+    {
+     "mm2": 0.29,
+     "y": -86.4,
+     "acrossMm": 19.0
+    },
+    {
+     "mm2": 0.19,
+     "y": -32.6,
+     "acrossMm": 23.2
+    },
+    {
+     "mm2": 0.01,
+     "y": -29.8,
+     "acrossMm": 25.9
+    },
+    {
+     "mm2": 0.01,
+     "y": -29.9,
+     "acrossMm": 26.0
+    }
+   ]
+  },
+  "hisLeft yaw 29.05": {
+   "stripSeenMm2": 0.0,
+   "places": 0,
+   "theLargest": []
+  },
+  "hisRight yaw 0": {
+   "stripSeenMm2": 29.68,
+   "places": 28,
+   "theLargest": [
+    {
+     "mm2": 17.79,
+     "y": -80.1,
+     "acrossMm": 1.8
+    },
+    {
+     "mm2": 2.74,
+     "y": -64.7,
+     "acrossMm": -36.0
+    },
+    {
+     "mm2": 2.42,
+     "y": 4.4,
+     "acrossMm": -5.9
+    },
+    {
+     "mm2": 2.03,
+     "y": -62.7,
+     "acrossMm": -36.4
+    },
+    {
+     "mm2": 1.01,
+     "y": -23.5,
+     "acrossMm": -17.9
+    },
+    {
+     "mm2": 0.82,
+     "y": 0.2,
+     "acrossMm": -13.9
+    }
+   ]
+  },
+  "hisRight yaw -35": {
+   "stripSeenMm2": 15.82,
+   "places": 18,
+   "theLargest": [
+    {
+     "mm2": 4.26,
+     "y": -65.3,
+     "acrossMm": 10.0
+    },
+    {
+     "mm2": 4.02,
+     "y": -80.5,
+     "acrossMm": 42.7
+    },
+    {
+     "mm2": 2.17,
+     "y": -62.7,
+     "acrossMm": 9.5
+    },
+    {
+     "mm2": 1.77,
+     "y": -23.5,
+     "acrossMm": 35.2
+    },
+    {
+     "mm2": 1.39,
+     "y": 1.2,
+     "acrossMm": 41.7
+    },
+    {
+     "mm2": 0.83,
+     "y": -61.8,
+     "acrossMm": 12.8
+    }
+   ]
+  },
+  "hisRight yaw 35": {
+   "stripSeenMm2": 4.85,
+   "places": 1,
+   "theLargest": [
+    {
+     "mm2": 4.85,
+     "y": -79.5,
+     "acrossMm": -42.9
+    }
+   ]
+  },
+  "hisRight yaw 14": {
+   "stripSeenMm2": 20.35,
+   "places": 6,
+   "theLargest": [
+    {
+     "mm2": 16.28,
+     "y": -80.1,
+     "acrossMm": -18.4
+    },
+    {
+     "mm2": 2.79,
+     "y": 4.5,
+     "acrossMm": -29.1
+    },
+    {
+     "mm2": 0.54,
+     "y": 2.7,
+     "acrossMm": -33.0
+    },
+    {
+     "mm2": 0.5,
+     "y": -0.2,
+     "acrossMm": -35.8
+    },
+    {
+     "mm2": 0.22,
+     "y": 5.6,
+     "acrossMm": -31.1
+    },
+    {
+     "mm2": 0.02,
+     "y": -1.1,
+     "acrossMm": -36.4
+    }
+   ]
+  },
+  "hisRight yaw -29.1": {
+   "stripSeenMm2": 26.64,
+   "places": 20,
+   "theLargest": [
+    {
+     "mm2": 11.89,
+     "y": -80.4,
+     "acrossMm": 39.3
+    },
+    {
+     "mm2": 4.15,
+     "y": -65.3,
+     "acrossMm": 2.0
+    },
+    {
+     "mm2": 2.24,
+     "y": -62.7,
+     "acrossMm": 1.5
+    },
+    {
+     "mm2": 1.83,
+     "y": -23.5,
+     "acrossMm": 26.7
+    },
+    {
+     "mm2": 1.56,
+     "y": 4.2,
+     "acrossMm": 42.1
+    },
+    {
+     "mm2": 1.33,
+     "y": 1.0,
+     "acrossMm": 32.9
+    }
+   ]
+  },
+  "hisRight yaw 29.05": {
+   "stripSeenMm2": 13.15,
+   "places": 1,
+   "theLargest": [
+    {
+     "mm2": 13.15,
+     "y": -80.0,
+     "acrossMm": -38.6
+    }
+   ]
+  }
+ }
+}

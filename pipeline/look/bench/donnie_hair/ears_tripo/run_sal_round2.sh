@@ -1,0 +1,74 @@
+# Sal's ears, second round (B1287 (3)): the lines as run 8:57 to 9:25 PM MT on 5 December 2026. Work in /tmp/earp/sal after run_sal.sh.
+# FILM, on the film file of 49bc8ff0 (the same bytes as 30a2f2c9's), kept in /tmp/ears/s4
+# 1. put back the head's triangles that covered a see-through place (writes putBack into ear_low; ear_shards --drop then leaves them in)
+python3 -B $T/ear_putback.py --head /tmp/ears/s4/sal-head.film.glb --tier film --work /tmp/earp/sal --at <ear_slits json of the head with the 8:45 PM piece> --yaws 0,-35,35,14 --reach 0.5   # the line as I recall it, not kept in a file; its result is proofs/sal.r2.putback.film.json
+# then ear_shards.py --drop 1 again, ear_bake.py again, the piece kept as sal_ears.film.nostrip.npz, and ear_slits.py on its trial head kept as slits.film.putback.nostrip.json
+# 2. twins out, strip where a hole was read, join, measure
+cd /home/user/workspace/VR-Poker; T=pipeline/look/bench/donnie_hair/ears_tripo; W=/tmp/earp/sal; H=/tmp/ears/s4; O=/tmp/earp/out; t=film; F=/tmp/earp/sal_frames.json
+HM="--his /tmp/tripo/sal --hairKept pipeline/look/bench/donnie_hair/tripo/sal.hair.kept.npz"
+cp $W/sal_ears.film.nostrip.npz $O/sal_ears.film.npz
+python3 -B $T/ear_untwin.py --ears $O/sal_ears.film.npz --keep facing
+python3 -B $T/ear_skirt.py --ears $O/sal_ears.film.npz --his /tmp/tripo/sal --frames $F --key sal.film --at $W/at.film.slits_and_pits.json --near 2.5 --out 1.2 --down 0.4 --json $O/sal.ears.skirt.film.json
+python3 -B $T/ear_shards.py --head $H/sal-head.$t.glb --tier $t --work $W --hairPart 99 $HM --ears $O/sal_ears.$t.npz --json $O/sal.ears.shards.$t.after.json > /dev/null
+for f in bound still; do python3 -B $T/ear_in_head.py --head $H/sal-head.$t.glb --tier $t --work $W --ears $O/sal_ears.$t.npz --grow 1 --follow $f --out $O/sal-head.$t.ears.$f.glb --json $O/sal.ears.in_head.$t.$f.json > $W/inhead.$t.$f.log 2>&1; echo inhead $t $f $?; done
+python3 -B $T/ear_slits.py $O/sal-head.$t.ears.bound.glb --box -152,-98,-62,14 --yaws 0,-35,35,14,44,74,-29.1,29.05 > $O/slits.sal-head.$t.ears.bound.json
+python3 -B $T/ear_strip_seen.py $O/sal-head.$t.ears.bound.glb --ears $O/sal_ears.$t.npz --box -152,-98,-62,14 --yaws 0,-35,35,14,-29.1,29.05 --save $W/kind > $O/sal.ears.strip_seen.$t.json
+python3 -B $T/ear_hand.py --name sal --tier $t --work $W --ears $O/sal_ears.$t.npz --head $H/sal-head.$t.glb --frames $F --key sal.$t --out /tmp/earp/hand/sal4
+python3 -B - <<'P'
+import json
+O='/tmp/earp/out/'; t='film'
+d=json.load(open(O+'slits.sal-head.%s.ears.bound.json'%t)); print('SLITS',{k:(v['shutInPlaces'],v['theirAreaMm2'],[(x['mm2'],x['y'],x['acrossMm']) for x in v['theLargest'][:2]]) for k,v in d['sides'].items()})
+d=json.load(open(O+'sal.ears.strip_seen.film.json')); print('STRIP SEEN',d['stripTriangles'],{k:(v['stripSeenMm2'],v['places']) for k,v in d['sides'].items()})
+for f in ('bound','still'):
+    d=json.load(open(O+'sal.ears.in_head.%s.%s.json'%(t,f))); print(f,d['bytes'],d['draws']['before'],d['draws']['after'],d['pictures'],d['headMesh'],d['follow'].get('welded'))
+d=json.load(open(O+'sal.ears.shards.%s.after.json'%t)); print({s:{k:(v['ofThoseWithAPlaceOverTheEar'],v['areaOverTheEarMm2'],v['ofThatWhereThePieceFacesOutwardMm2'],v['mostMmOver']) for k,v in x.items()} for s,x in d['sides'].items()})
+d=json.load(open(O+'sal.ears.skirt.film.json')); print(d)
+P
+python3 -B $T/ear_pits.py $O/sal-head.$t.ears.bound.glb --his /tmp/tripo/sal --frames $F --key sal.film --box -152,-90,-62,14 --yaws 0,-29.1,29.05 --cache /tmp/earp/pc --save $W/pit > $O/sal.ears.pits.$t.json
+python3 -c "
+import json
+d=json.load(open('$O/sal.ears.pits.$t.json')); print('PITS',{k:(v['shutInPlaces'],v['theirAreaMm2'],v['ofThatWithNothingThereMm2'],[(x['mm2'],x['y'],x['acrossMm']) for x in v['theLargest'][:4]]) for k,v in d['sides'].items()})"
+echo F9DONE
+
+# ROUGH recut wider, on 30a2f2c9's rough (to be cut again on the thinned head, B1287 (4))
+H=/tmp/ears/s4 GR=30 OSF=12 sh /tmp/earp/sal/rough4.sh | cut -c1-200
+HD=/tmp/ears/s4 ROUGH=600 PAST=4 PASTMM=12 WOVER=4 TWIN=2 YAWS=0 sh /tmp/earp/low_rough2.sh sal /tmp/earp/sal
+echo DONE
+
+# --- rough4.sh
+cd /home/user/workspace/VR-Poker; T=pipeline/look/bench/donnie_hair/ears_tripo; W=/tmp/earp/sal; H=${H:-/tmp/ears/s3}
+HM="--his /tmp/tripo/sal --hairKept pipeline/look/bench/donnie_hair/tripo/sal.hair.kept.npz"
+CUT="$HM --frames /tmp/earp/sal_frames.json --out $W --zFront -75 --yLow -80 --yHigh 15 --kneeY -62 --zBack -138 --hairByHis 1 --notNearHair 3 --margin 7"
+python3 -B $T/ear_cut.py $CUT --key sal.rough --head $H/sal-head.rough.glb --tier rough --onSkin 2.5 --onSkinFar ${OSF:-6} --alsoGo $W/also_go.rough.s3c.npz --alsoGoReach 30 --goesReach ${GR:-1} | cut -c1-400; echo R4CUT
+
+# --- rough_after.sh
+cd /home/user/workspace/VR-Poker; T=pipeline/look/bench/donnie_hair/ears_tripo; W=/tmp/earp/sal; H=${H:-/tmp/ears/s3}; O=/tmp/earp/out; t=${TIER:-rough}
+HM="--his /tmp/tripo/sal --hairKept pipeline/look/bench/donnie_hair/tripo/sal.hair.kept.npz"
+python3 -B $T/ear_cover.py --head $H/sal-head.$t.glb --tier $t --work $W | cut -c1-300
+python3 -B $T/ear_bake.py --work $W --his /tmp/tripo/sal --name sal --tier $t ${TILE:---tile 1024,256 --density 4.15} --weldToHis 10 --under 0.2 --out $O > $W/bake.$t.log 2>&1; echo bake $t $?
+[ -n "$DROP" ] && python3 -B $T/ear_shards.py --head $H/sal-head.$t.glb --tier $t --work $W --hairPart 99 $HM --ears $O/sal_ears.$t.npz --drop 1 | grep dropped
+python3 -B $T/ear_shards.py --head $H/sal-head.$t.glb --tier $t --work $W --hairPart 99 $HM --ears $O/sal_ears.$t.npz --save $W/sh2.$t --json $O/sal.ears.shards.$t.after.json > /dev/null
+for f in ${FOLLOW:-bound}; do python3 -B $T/ear_in_head.py --head $H/sal-head.$t.glb --tier $t --work $W --ears $O/sal_ears.$t.npz --grow 1 --follow $f --out $O/sal-head.$t.ears.$f.glb --json $O/sal.ears.in_head.$t.$f.json > $W/inhead.$t.$f.log 2>&1; echo inhead $t $f $?; done
+python3 -B $T/ear_slits.py $O/sal-head.$t.ears.bound.glb --box -152,-98,-62,14 --yaws 0,-35,35,14,44,74 > $O/slits.sal-head.$t.ears.bound.json
+TIER=$t python3 -B - <<'P'
+import json
+import os; O='/tmp/earp/out/'; t=os.environ.get('TIER','rough')
+d=json.load(open(O+'slits.sal-head.%s.ears.bound.json'%t)); print('SLITS',{k:(v['shutInPlaces'],v['theirAreaMm2'],[(x['mm2'],x['y'],x['acrossMm']) for x in v['theLargest'][:2]]) for k,v in d['sides'].items() if v['shutInPlaces']})
+d=json.load(open(O+'sal_ears.%s.json'%t)); print(d['piece'],d['texelsAMm'],[(c['side'],c['chart'],c['triangles'],c['boxMm'],c['sizePx']) for c in d['charts']])
+for s,v in d['sides'].items(): print(s,{k:v[k] for k in v if k.startswith('toHisSurfaceWith') or k.startswith('weldedPairs') or k in('points','triangles','pointsWeldedToTheHeadsEdge')})
+d=json.load(open(O+'sal.ears.in_head.%s.bound.json'%t)); print(d['bytes'],d['draws']['before'],d['draws']['after'],d['pictures'],d['headMesh'],d['follow']['welded'],d['follow']['theHeadsWeldedPointsSetOnHisSurface'])
+d=json.load(open(O+'sal.ears.shards.%s.after.json'%t)); print({s:{k:(v['ofThoseWithAPlaceOverTheEar'],v['areaOverTheEarMm2'],v['ofThatWhereThePieceFacesOutwardMm2'],v['mostMmOver']) for k,v in x.items()} for s,x in d['sides'].items()})
+P
+
+# --- pair.sh (the stills)
+# the 6x pair of each ear for B1272 (5): his file | the built head of 3bd9ca54 | the head with the piece, both tiers
+cd /home/user/workspace/VR-Poker; T=pipeline/look/bench/donnie_hair/ears_tripo
+export FRAMES=/tmp/earp/sal_frames.json SAL_EYE=-0.00121,0.49560,0.21145 SAL_HEAD=-125,-215,-195,125,120,100 SAL_EL=55,-98,-152,112,14,-62 SAL_ER=-112,-98,-152,-55,14,-62
+for e in earL earR; do
+  for t in ${TIERS:-film rough}; do
+    [ -z "$NOPIECE" ] && ONLY=$e sh $T/seat_man.sh sal $t.piece sal.$t --file /tmp/earp/out/sal-head.$t.ears.bound.glb
+    [ -n "$TODAY" ] && ONLY=$e sh $T/seat_man.sh sal $t.today sal.$t --file ${H:-/tmp/ears/s3}/sal-head.$t.glb
+  done
+  [ -n "$HIS" ] && ONLY=$e sh $T/seat_man.sh sal his sal.film --hisArrays /tmp/tripo/sal --hisLeastY ${HISY:-0.05}
+done
+echo PAIRDONE
