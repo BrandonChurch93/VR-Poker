@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.film.glb",
- "bytes": 9977908,
- "sha256": "401da3e1265d55cf558a23df609a759308ebcf6f4b6950efeea70ead04122d9b",
+ "bytes": 9973596,
+ "sha256": "7045351994dd369a3710bf7f1e1ffb3f61814b57d9b67f4747b1a0e22bbe5f13",
  "fit": {
   "tool": "fit.py",
   "tier": "film",
@@ -127,6 +127,7 @@
     -80
    ],
    "lidClearMm": 0.35,
+   "stretchMost": 2.0,
    "lidsOwnLayMm": [
     32.0,
     48.0
@@ -188,8 +189,11 @@
   },
   "shapes": {
    "floorMm": 0.1,
+   "pointsWhoseStretchWasBounded": 227,
+   "stretchMostRead": 7.46,
+   "stretchMost": 2.0,
    "pointsWhollyUnderHisHairWithNoMove": 580,
-   "movesKept": 331379
+   "movesKept": 331159
   },
   "lids": {
    "rimPoints": 125,
@@ -350,7 +354,7 @@
    "triangles": 20576,
    "pointsBeforeTheSeams": 10542
   },
-  "fileBytesBeforeThePictures": 8250028,
+  "fileBytesBeforeThePictures": 8245716,
   "file": {
    "points": 29836,
    "triangles": 52724,
@@ -1071,5 +1075,69 @@
   "bytes": 9977908,
   "bytesBefore": 9977896,
   "sha256": "401da3e1265d55cf558a23df609a759308ebcf6f4b6950efeea70ead04122d9b"
+ },
+ "shapesTakenIn": {
+  "tool": "shapes_in.py",
+  "mesh": "head",
+  "points": 16548,
+  "shapes": 67,
+  "shapesWhoseBytesChanged": 49,
+  "names": [
+   "jawForward",
+   "jawLeft",
+   "jawRight",
+   "jawOpen",
+   "mouthClose",
+   "mouthFunnel",
+   "mouthPucker",
+   "mouthLeft",
+   "mouthRight",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "mouthFrownLeft",
+   "mouthFrownRight",
+   "mouthDimpleLeft",
+   "mouthDimpleRight",
+   "mouthStretchLeft",
+   "mouthStretchRight",
+   "mouthRollUpper",
+   "mouthShrugLower",
+   "mouthShrugUpper",
+   "mouthPressLeft",
+   "mouthPressRight",
+   "mouthLowerDownLeft",
+   "mouthLowerDownRight",
+   "mouthUpperUpLeft",
+   "mouthUpperUpRight",
+   "browInnerUp",
+   "browOuterUpLeft",
+   "browOuterUpRight",
+   "cheekPuff",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "noseSneerLeft",
+   "noseSneerRight",
+   "tongueOut",
+   "viseme_PP",
+   "viseme_FF",
+   "viseme_TH",
+   "viseme_DD",
+   "viseme_kk",
+   "viseme_CH",
+   "viseme_SS",
+   "viseme_nn",
+   "viseme_RR",
+   "viseme_aa",
+   "viseme_E",
+   "viseme_I",
+   "viseme_O",
+   "viseme_U"
+  ],
+  "mostAnyMoveChangedMm": 34.46,
+  "pointsWithAMoveChanged": 335,
+  "bytesBefore": 9977908,
+  "bytesAfter": 9973596,
+  "sha256": "7045351994dd369a3710bf7f1e1ffb3f61814b57d9b67f4747b1a0e22bbe5f13",
+  "intoTheFileOfSha256": "401da3e1265d55cf558a23df609a759308ebcf6f4b6950efeea70ead04122d9b"
  }
 }

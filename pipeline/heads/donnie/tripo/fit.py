@@ -20,7 +20,7 @@ ap.add_argument('--report', default=''); ap.add_argument('--hair-triangles', typ
 a = ap.parse_args()
 S = dict(pxPerMm=2.0, eyeRow=440.0, midCol=420.0, marksFrom=33, sinkMm=5.0, sinkSlope=0.8, neckFreeUnderMm=-196.0,
          alphas=[30, 10, 4, 1.5, 0.6, 0.25, 0.1, 0.05], reachMm=[25, 20, 15, 12, 10, 8, 8, 8], hairDropUnderMm=-162.4,
-         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, lidsOwnLayMm=[32.0, 48.0], lidEndWithinMm=[float(v) for v in os.environ.get('LID_WITHIN', '22,34').split(',')], lidEndFromMm=[float(v) for v in os.environ.get('LID_FROM', '0.5,2.0').split(',')], liningOnBallMm=1.5, liningFacesInUnder=-0.2, rimInMm=1.5, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), noseLiningBoxMm=[42, 30, 14], liningTexel=0.992, noseLiningBackMm=25.0, noseLiningBehindMm=2.5, atlasPx=dict(film=2048, rough=1024),
+         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, stretchMost=2.0, lidsOwnLayMm=[32.0, 48.0], lidEndWithinMm=[float(v) for v in os.environ.get('LID_WITHIN', '22,34').split(',')], lidEndFromMm=[float(v) for v in os.environ.get('LID_FROM', '0.5,2.0').split(',')], liningOnBallMm=1.5, liningFacesInUnder=-0.2, rimInMm=1.5, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), noseLiningBoxMm=[42, 30, 14], liningTexel=0.992, noseLiningBackMm=25.0, noseLiningBehindMm=2.5, atlasPx=dict(film=2048, rough=1024),
          pictureShare=dict(behindDeg=105.0, behind=0.12, lowUnderMm=-150.0, low=0.35, underHair=0.08, lining=0.25, hairRough=0.5, hairMost=0.4, mainTall=dict(film=0.95, rough=0.6)),
          fileFrame=dict(mmAUnit=529.262, origin=[-0.0012, 0.51888, 0.2155], rollDeg=-0.089, yawDeg=-0.041, irisFrontMm=6.0))
 if a.settings: S.update(json.load(open(a.settings)))
@@ -243,10 +243,15 @@ def turn_and_stretch(Xq):
     for _ in range(2):                                              # a little smoothing over the net
         Af_ = 0.5 * Af_ + 0.5 * (A @ Af_.reshape(n, 9)).reshape(n, 3, 3) / deg[:, None, None]
     return Af_
-Af = turn_and_stretch(X)
+def bounded(Af_):
+    """no direction stretched over stretchMost times (singular values clipped from above alone): beside the nose's wing on the film tier the net read a
+    stretch of 7.5 off the nostril's lining taken back behind the skin, and cheekPuff moved 16 points 58 mm"""
+    u_, s_, vt_ = np.linalg.svd(Af_); over = (s_ > S['stretchMost']).any(1)
+    return (u_ * np.minimum(s_, S['stretchMost'])[:, None, :]) @ vt_, int(over.sum()), float(s_.max())
+Af, stretch_over, stretch_most = bounded(turn_and_stretch(X))
 N1 = normals(X, Tw)
 if lining_by_ball:                                              # the turn and stretch too is the first reading's wherever the laying is (the smoothing would else carry the second reading four rings out)
-    Xa = np.where((wq > 0)[:, None], Xa, X); Af = wq[:, None, None] * Af + (1 - wq)[:, None, None] * turn_and_stretch(Xa)
+    Xa = np.where((wq > 0)[:, None], Xa, X); Af = wq[:, None, None] * Af + (1 - wq)[:, None, None] * bounded(turn_and_stretch(Xa))[0]
 Sn = np.einsum('nij,knj->kni', Af, Sw)
 # the blink: the lining squashed behind each lid spoils the turn and stretch read off the net there, and the points the old lid kept folded under the
 # brow have no place of their own on his surface, so a blink carried as a move leaves the ball seen and the lid crumpled. Round each eye the blink
@@ -269,7 +274,7 @@ deep = under_hair.copy(); e_ = np.r_[Tw[:, [0, 1]], Tw[:, [1, 2]], Tw[:, [2, 0]]
 for _ in range(2):
     out_ = ~deep; touch = np.zeros(n, bool); touch[e_[out_[e_[:, 1]], 0]] = True; touch[e_[out_[e_[:, 0]], 1]] = True; deep = deep & ~touch
 Sn[:, deep] = 0.0
-info_shapes = dict(floorMm=fl, pointsWhollyUnderHisHairWithNoMove=int(deep.sum()), movesKept=int((np.abs(Sn).max(2) > 0).sum()))
+info_shapes = dict(floorMm=fl, pointsWhoseStretchWasBounded=stretch_over, stretchMostRead=round(stretch_most, 2), stretchMost=S['stretchMost'], pointsWhollyUnderHisHairWithNoMove=int(deep.sum()), movesKept=int((np.abs(Sn).max(2) > 0).sum()))
 
 # ---- the mouth's own parts and the eyes: one turn, size and move for all of them, from the lips' skin
 def similarity(Xa, Xb):

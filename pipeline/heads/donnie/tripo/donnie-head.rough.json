@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3068752,
- "sha256": "55a53fb8b21e52b5c577cc5be69b8513c5be13c9e483dc2d544235f2e445a160",
+ "bytes": 3068748,
+ "sha256": "852150c6ca23964c85d91edc3dd1da92bf2afae4e7a58aa9b40cea9a0de68a9e",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -127,6 +127,7 @@
     -80
    ],
    "lidClearMm": 0.35,
+   "stretchMost": 2.0,
    "lidsOwnLayMm": [
     32.0,
     48.0
@@ -188,8 +189,11 @@
   },
   "shapes": {
    "floorMm": 0.05,
+   "pointsWhoseStretchWasBounded": 4,
+   "stretchMostRead": 2.45,
+   "stretchMost": 2.0,
    "pointsWhollyUnderHisHairWithNoMove": 214,
-   "movesKept": 91076
+   "movesKept": 91075
   },
   "lids": {
    "rimPoints": 57,
@@ -1017,5 +1021,57 @@
   "bytes": 3068752,
   "bytesBefore": 3068752,
   "sha256": "55a53fb8b21e52b5c577cc5be69b8513c5be13c9e483dc2d544235f2e445a160"
+ },
+ "shapesTakenIn": {
+  "tool": "shapes_in.py",
+  "mesh": "head",
+  "points": 6206,
+  "shapes": 57,
+  "shapesWhoseBytesChanged": 37,
+  "names": [
+   "jawOpen",
+   "mouthFunnel",
+   "mouthPucker",
+   "mouthLeft",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "mouthFrownLeft",
+   "mouthFrownRight",
+   "mouthStretchLeft",
+   "mouthStretchRight",
+   "mouthRollUpper",
+   "mouthShrugUpper",
+   "mouthPressLeft",
+   "mouthPressRight",
+   "mouthUpperUpLeft",
+   "mouthUpperUpRight",
+   "browInnerUp",
+   "browOuterUpLeft",
+   "browOuterUpRight",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "noseSneerLeft",
+   "noseSneerRight",
+   "viseme_PP",
+   "viseme_FF",
+   "viseme_TH",
+   "viseme_DD",
+   "viseme_kk",
+   "viseme_CH",
+   "viseme_SS",
+   "viseme_nn",
+   "viseme_RR",
+   "viseme_aa",
+   "viseme_E",
+   "viseme_I",
+   "viseme_O",
+   "viseme_U"
+  ],
+  "mostAnyMoveChangedMm": 2.3,
+  "pointsWithAMoveChanged": 4,
+  "bytesBefore": 3068752,
+  "bytesAfter": 3068748,
+  "sha256": "852150c6ca23964c85d91edc3dd1da92bf2afae4e7a58aa9b40cea9a0de68a9e",
+  "intoTheFileOfSha256": "55a53fb8b21e52b5c577cc5be69b8513c5be13c9e483dc2d544235f2e445a160"
  }
 }
