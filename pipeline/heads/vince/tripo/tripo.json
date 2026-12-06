@@ -397,9 +397,11 @@
   "neckColourNearest": 40,
   "neckColourEvenPoints": 3.0,
   "tiers": {
+   "note": "lead's B1185 (3): picture is the colour picture's side, normalPicture the normal picture's (film 2048, rough 1024), roughnessPicture the roughness and metal picture's (0: none, one roughness and one metal for the whole head, his picture's means over the showing skin). drawnTimes: each picture is drawn that many times as wide and high and each stored texel is the mean of its block. normalJpegQuality 85 on film: MEASURED at 95 the normal picture is 2,083,091 bytes and the film file 10,907,536 bytes, over the 10 MB a page may load; at 85 it is 1,122,394 bytes and the file 9,946,836. The top-level roughness (0.78) is now only the white corner patch's, which the mouth's parts draw from; hairRoughness is no longer read: his hair's roughness comes from his picture.",
    "film": {
     "picture": 2048,
-    "normalPicture": 1024,
+    "drawnTimes": 2,
+    "normalPicture": 2048,
     "padding": 4,
     "patch": 24,
     "jpegQuality": 90,
@@ -407,11 +409,14 @@
     "smallChart": 80,
     "smallChartRounds": 6,
     "normalFormat": "JPEG",
-    "normalJpegQuality": 95,
+    "normalJpegQuality": 85,
     "roughnessPicture": 512
    },
    "rough": {
+    "shapesLeftOut": ["jawForward", "jawLeft", "jawRight", "mouthClose", "mouthRight", "mouthDimpleLeft", "mouthDimpleRight", "cheekPuff", "tongueOut", "viseme_sil"],
+    "shapesLeftOutNote": "the packer's B1067 (4) and B1078 (4): a rough head file may leave out these 10 names and no other; the film file keeps every name",
     "picture": 1024,
+    "drawnTimes": 3,
     "normalPicture": 1024,
     "padding": 3,
     "patch": 16,

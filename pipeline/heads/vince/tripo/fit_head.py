@@ -4,8 +4,10 @@ The built head's points (8d815493's two tiers: sockets, lids, lip seam, the mout
 the 68 shapes, the toothpick) are carried onto the file's surface: a smooth bend of space found from the 478 places of
 the face on both heads (landmarks.py) and then from the nearest places of his surface, the points that show pressed
 onto his surface, the points that do not show (inside the eye openings, behind the lips, under the hair) carried by
-the bend and their neighbours, the shapes carried as offsets through the bend's own local frame. A fresh unwrapping,
-his colour unchanged and a normal picture drawn by nearest places of his surface. The brow's own piece of the old
+the bend and their neighbours, the shapes carried as offsets through the bend's own local frame. A fresh unwrapping;
+the pictures are his file's own (lead's B1185 (3)): each texel takes the place of his surface nearest to its place on
+this net, his colour picture through his own UVs there, his roughness and metal picture, and the facing his file shades
+with there (his facings turned by his normal picture) written into this net's frame; the material's numbers are his. The brow's own piece of the old
 head is left out (his brows are on his skin); the seams' copies come after the old points, whose order is kept.
 
 usage: python3 fit_head.py <vince_head_tripo_e754451b.glb> <old film glb> <old rough glb> <still film glb> <out folder> [cache folder] [--piece <folder>] [--hairnormal <folder>]
@@ -67,10 +69,9 @@ def sha(path):
 
 # ------------------------------------------------------------------ his surface
 def read_his():
-    """his head above the collar in the game head's frame: places, facings, colours, kinds, height over the cut."""
-    if CACHE and os.path.exists(os.path.join(CACHE, "his.npz")):
-        z = np.load(os.path.join(CACHE, "his.npz"))
-        return z["H"], z["N"], z["C"], z["kind"], z["above"]
+    """his head above the collar in the game head's frame: places, facings, colours, kinds, height over the cut; and his
+    own net and pictures there: the triangles (by the places' numbers), each corner's number in his file, his file's
+    UVs and facings, his three pictures as they decode."""
     assert sha(SRC) == T["sha256"], "not the file Brandon sent"
     f = open(SRC, "rb"); f.read(12); jl, _ = struct.unpack("<II", f.read(8)); J = json.loads(f.read(jl)); f.read(8); off = f.tell()
     mm = np.memmap(SRC, dtype=np.uint8, mode="r", offset=off)
@@ -78,11 +79,23 @@ def read_his():
     def acc(i, dt, n):
         a = J["accessors"][i]; bv = J["bufferViews"][a["bufferView"]]; o = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
         return np.frombuffer(mm[o:o + a["count"] * n * np.dtype(dt).itemsize].tobytes(), dtype=dt).reshape(-1, n)
-    pr = J["meshes"][0]["primitives"][0]
-    P0 = acc(pr["attributes"]["POSITION"], "<f4", 3).astype(np.float64); UV0 = acc(pr["attributes"]["TEXCOORD_0"], "<f4", 2)
+
+    def picture(tex):
+        bv = J["bufferViews"][J["images"][J["textures"][tex["index"]]["source"]]["bufferView"]]
+        return np.asarray(Image.open(io.BytesIO(mm[bv.get("byteOffset", 0):bv.get("byteOffset", 0) + bv["byteLength"]].tobytes())).convert("RGB"))
+    pr = J["meshes"][0]["primitives"][0]; M0 = J["materials"][0]
+    UV0 = acc(pr["attributes"]["TEXCOORD_0"], "<f4", 2)
+    his = {"uv": UV0, "n0": acc(pr["attributes"]["NORMAL"], "<f4", 3), "colour": picture(M0["pbrMetallicRoughness"]["baseColorTexture"]),
+           "metalRough": picture(M0["pbrMetallicRoughness"]["metallicRoughnessTexture"]), "normal": picture(M0["normalTexture"]),
+           "material": {"metallicFactor": M0["pbrMetallicRoughness"].get("metallicFactor", 1.0), "roughnessFactor": M0["pbrMetallicRoughness"].get("roughnessFactor", 1.0),
+                        "baseColorFactor": M0["pbrMetallicRoughness"].get("baseColorFactor", [1.0, 1.0, 1.0, 1.0]), "normalScale": M0["normalTexture"].get("scale", 1.0)}}
+    if CACHE and os.path.exists(os.path.join(CACHE, "his.npz")) and os.path.exists(os.path.join(CACHE, "his_net.npz")):
+        z = np.load(os.path.join(CACHE, "his.npz")); zn = np.load(os.path.join(CACHE, "his_net.npz"))
+        his["tri"], his["co"] = zn["tri"].astype(np.int64), zn["co"].astype(np.int64)
+        return z["H"], z["N"], z["C"], z["kind"], z["above"], his
+    P0 = acc(pr["attributes"]["POSITION"], "<f4", 3).astype(np.float64)
     I0 = acc(pr["indices"], "<u4", 1).reshape(-1, 3).astype(np.int64)
-    bv = J["bufferViews"][J["images"][J["textures"][J["materials"][0]["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"]]["bufferView"]]
-    PIC = np.asarray(Image.open(io.BytesIO(mm[bv.get("byteOffset", 0):bv.get("byteOffset", 0) + bv["byteLength"]].tobytes())).convert("RGB")).astype(np.float32)
+    PIC = his["colour"].astype(np.float32)
     u = np.clip((UV0[:, 0] * PIC.shape[1]).astype(int), 0, PIC.shape[1] - 1); v = np.clip((UV0[:, 1] * PIC.shape[0]).astype(int), 0, PIC.shape[0] - 1)
     C0 = PIC[v, u]
     kind_t = np.load(os.path.join(HERE, K["kinds"]["file"]))["kind"]
@@ -93,7 +106,8 @@ def read_his():
     kind = np.ones(len(P), dtype=np.int8)
     for k_ in (3, 6, 7, 2, 5):                                       # the later named win where two kinds meet at a point
         kind[np.unique(I[kind_t == k_])] = k_
-    I = I[(I[:, 0] != I[:, 1]) & (I[:, 1] != I[:, 2]) & (I[:, 0] != I[:, 2])]
+    whole = (I[:, 0] != I[:, 1]) & (I[:, 1] != I[:, 2]) & (I[:, 0] != I[:, 2])
+    I = I[whole]; I0 = I0[whole]
     Kc = T["collar"]
     rg = C[:, 0] - C[:, 1]
     is_collar = (C[:, 0] > Kc["redOver"]) & (rg >= Kc["redLessGreen"][0]) & (rg <= Kc["redLessGreen"][1]) & (P[:, 1] < Kc["underY"])
@@ -111,10 +125,12 @@ def read_his():
     top = ndimage.median_filter(top, 5, mode="wrap"); top = ndimage.gaussian_filter1d(top, 1.5, mode="wrap")
     edge = np.interp((ang + np.pi) / (2 * np.pi) * n_s - 0.5, np.arange(n_s), top, period=n_s) + Kc["aboveBy"]
     keep_p = P[:, 1] > edge
-    tri = I[keep_p[I].all(1)]
+    over = keep_p[I].all(1)
+    tri = I[over]; I0 = I0[over]
     g = coo_matrix((np.ones(len(tri) * 2, dtype=np.int8), (np.r_[tri[:, 0], tri[:, 1]], np.r_[tri[:, 1], tri[:, 2]])), shape=(len(P), len(P)))
     lab = connected_components(g, directed=False)[1]
-    tri = tri[lab[tri[:, 0]] == lab[int(np.argmax(P[:, 2]))]]
+    one = lab[tri[:, 0]] == lab[int(np.argmax(P[:, 2]))]
+    tri = tri[one]; I0 = I0[one]
     used = np.unique(tri); re = -np.ones(len(P), dtype=np.int64); re[used] = np.arange(len(used))
     Ph, Th = P[used], re[tri]
     fn = np.cross(Ph[Th[:, 1]] - Ph[Th[:, 0]], Ph[Th[:, 2]] - Ph[Th[:, 0]])
@@ -126,8 +142,13 @@ def read_his():
     origin = np.array([F["middleX"], F["eyeLineY"], F["irisFrontZ"] - F["eyeballRadiusM"] / s])
     out = ((Ph - origin) * s).astype(np.float32), Nh.astype(np.float32), C[used].astype(np.float32), kind[used], ((P[used, 1] - edge[used]) * s).astype(np.float32)
     if CACHE:
-        np.savez(os.path.join(CACHE, "his.npz"), H=out[0], N=out[1], C=out[2], kind=out[3], above=out[4])
-    return out
+        if os.path.exists(os.path.join(CACHE, "his.npz")):
+            assert np.array_equal(np.load(os.path.join(CACHE, "his.npz"))["H"], out[0]), "the cache's places are not these"
+        else:
+            np.savez(os.path.join(CACHE, "his.npz"), H=out[0], N=out[1], C=out[2], kind=out[3], above=out[4])
+        np.savez_compressed(os.path.join(CACHE, "his_net.npz"), tri=Th.astype(np.int32), co=I0.astype(np.int32))
+    his["tri"], his["co"] = Th, I0
+    return out + (his,)
 
 
 # ------------------------------------------------------------------ a glb, read whole
@@ -231,8 +252,10 @@ def shows(H, balls_old, lips_old):
 
 
 # ------------------------------------------------------------------ run
-H_, Nh, Ch, Kh, above = read_his()
+H_, Nh, Ch, Kh, above, HIS = read_his()
 H_ = H_.astype(np.float64); Nh = Nh.astype(np.float64); Ch = Ch.astype(np.float64)
+# his triangles round each of his places
+_o = np.argsort(HIS["tri"].reshape(-1), kind="stable"); ADJ_T = (_o // 3).astype(np.int32); ADJ_P = np.r_[0, np.cumsum(np.bincount(HIS["tri"].reshape(-1), minlength=len(H_)))]; del _o
 lap(f"his surface above the collar: {len(H_)} places; kinds " + json.dumps({str(k_): int((Kh == k_).sum()) for k_ in np.unique(Kh)}))
 
 # the neck under the cut, as still_head.py hangs it: sampled as places with the colour of his own skin over the cut
@@ -257,6 +280,8 @@ low_band = np.where(above < K["neckColourFromM"][0])[0]
 _, nr = cKDTree(top_r).query(H_[low_band])
 w_ = np.clip(above[low_band] / K["neckColourFromM"][0], 0, 1)[:, None] ** 2
 C_all = Ch.copy(); C_all[low_band] = Ch[low_band] * w_ + col_ring[nr] * (1 - w_)
+# the same for a colour read from his picture at a place inside one of his triangles: his colour times LOW_W plus LOW_ADD, both by the corners
+LOW_W = np.ones(len(H_), dtype=np.float32); LOW_W[low_band] = w_[:, 0]; LOW_ADD = np.zeros((len(H_), 3), dtype=np.float32); LOW_ADD[low_band] = col_ring[nr] * (1 - w_)
 SKIN_RGB = np.median(col_ring, axis=0)
 REC["neck"] = {"how": "the neck's colour is taken from the file's own skin %g to %g mm above the cut, by the angle round the neck (middle colour of the %d nearest places, evened over %g points of the ring); the band under %g mm over the cut is drawn toward it too"
                % (K["neckColourFromM"][0] * 1e3, K["neckColourFromM"][1] * 1e3, K["neckColourNearest"], K["neckColourEvenPoints"], K["neckColourFromM"][0] * 1e3),
@@ -269,6 +294,77 @@ not_eye = np.where(A_K != 5)[0]; tree_ne = cKDTree(A_P[not_eye])
 fair_skin = np.where((A_K == 1) & (A_C @ np.array([0.2126, 0.7152, 0.0722]) > K["eyeOpeningSeen"]["notDarkerThanShareOfSkin"] * float(SKIN_RGB @ np.array([0.2126, 0.7152, 0.0722]))))[0]; tree_fair = cKDTree(A_P[fair_skin])
 lap("his skin's places not darker than %g of his skin's middle colour: %d of %d" % (K["eyeOpeningSeen"]["notDarkerThanShareOfSkin"], len(fair_skin), int((A_K == 1).sum())))
 hair_places = np.where(A_K == 2)[0]; tree_hair = cKDTree(A_P[hair_places])
+# his picture's roughness and metal at his skin's places (one corner's UV each): the numbers a place of the neck under the cut takes
+_uv = np.zeros((len(H_), 2), dtype=np.float32); _uv[HIS["tri"].reshape(-1)] = HIS["uv"][HIS["co"].reshape(-1)]
+_mr = HIS["metalRough"][np.clip((_uv[:, 1] * HIS["metalRough"].shape[0]).astype(int), 0, HIS["metalRough"].shape[0] - 1), np.clip((_uv[:, 0] * HIS["metalRough"].shape[1]).astype(int), 0, HIS["metalRough"].shape[1] - 1)]
+HIS_SKIN_ROUGH = float(_mr[Kh == 1, 1].mean() / 255.0) * HIS["material"]["roughnessFactor"]; HIS_SKIN_METAL = float(_mr[Kh == 1, 2].mean() / 255.0) * HIS["material"]["metallicFactor"]; del _uv, _mr
+lap("his picture at his skin's places: roughness %.4f, metal %.4f; his material %s" % (HIS_SKIN_ROUGH, HIS_SKIN_METAL, json.dumps(HIS["material"])))
+REC["hisMaterial"] = dict(HIS["material"], roughnessAtHisSkinsPlaces=round(HIS_SKIN_ROUGH, 4), metalAtHisSkinsPlaces=round(HIS_SKIN_METAL, 4))
+
+
+def nearest_on_triangles(p, a, b, c):
+    """the nearest place to p on each triangle a b c: its three weights and the distance squared"""
+    ab = b - a; ac = c - a; ap = p - a
+    d1 = (ab * ap).sum(1); d2 = (ac * ap).sum(1)
+    bp = p - b; d3 = (ab * bp).sum(1); d4 = (ac * bp).sum(1)
+    cp = p - c; d5 = (ab * cp).sum(1); d6 = (ac * cp).sum(1)
+    va = d3 * d6 - d5 * d4; vb = d5 * d2 - d1 * d6; vc = d1 * d4 - d3 * d2
+    den = va + vb + vc; den = np.where(np.abs(den) > 1e-300, den, 1.0)
+    w = np.stack([va / den, vb / den, vc / den], 1)
+    z = np.zeros(len(p))
+
+    def nz(x):
+        return np.where(x != 0, x, 1.0)
+    m = (vc <= 0) & (d1 >= 0) & (d3 <= 0); t = d1 / nz(d1 - d3); w[m] = np.stack([1 - t, t, z], 1)[m]
+    m = (vb <= 0) & (d2 >= 0) & (d6 <= 0); t = d2 / nz(d2 - d6); w[m] = np.stack([1 - t, z, t], 1)[m]
+    m = (va <= 0) & (d4 - d3 >= 0) & (d5 - d6 >= 0); t = (d4 - d3) / nz((d4 - d3) + (d5 - d6)); w[m] = np.stack([z, 1 - t, t], 1)[m]
+    w[(d1 <= 0) & (d2 <= 0)] = (1, 0, 0); w[(d3 >= 0) & (d4 <= d3)] = (0, 1, 0); w[(d6 >= 0) & (d5 <= d6)] = (0, 0, 1)
+    w = np.clip(w, 0, 1); w /= w.sum(1, keepdims=True)
+    q = a * w[:, :1] + b * w[:, 1:2] + c * w[:, 2:]
+    return w, ((p - q) ** 2).sum(1)
+
+
+def his_at(place, near, allow=None):
+    """the nearest place of his surface to each place, on his triangles round his place `near` (those with every corner
+    in `allow`, when given): the triangle, its three weights, the distance. Where no such triangle is, his place itself."""
+    n = len(place); best = np.full(n, np.inf); bt = np.full(n, -1, dtype=np.int64); bw = np.zeros((n, 3))
+    d0 = ADJ_P[near]; cnt = ADJ_P[near + 1] - d0
+    for j in range(int(cnt.max()) if n else 0):
+        m = np.where(cnt > j)[0]; t = ADJ_T[d0[m] + j].astype(np.int64); c = HIS["tri"][t]
+        if allow is not None:
+            ok = allow[c].all(1); m, t, c = m[ok], t[ok], c[ok]
+        w, d2 = nearest_on_triangles(place[m], H_[c[:, 0]], H_[c[:, 1]], H_[c[:, 2]])
+        up = d2 < best[m]; mm = m[up]; best[mm] = d2[up]; bt[mm] = t[up]; bw[mm] = w[up]
+    none = np.where(bt < 0)[0]
+    if len(none):
+        t = ADJ_T[d0[none]].astype(np.int64); bt[none] = t; bw[none] = (HIS["tri"][t] == near[none][:, None]).astype(float); best[none] = ((place[none] - H_[near[none]]) ** 2).sum(1)
+    return bt, bw, np.sqrt(best)
+
+
+def his_picture(img, uv):
+    """his picture between its four texels round a UV (the file's UVs: v runs down the picture)"""
+    hh, ww = img.shape[:2]; x = np.clip(uv[:, 0] * ww - 0.5, 0, ww - 1); y = np.clip(uv[:, 1] * hh - 0.5, 0, hh - 1)
+    x0 = np.floor(x).astype(np.int64); y0 = np.floor(y).astype(np.int64); x1 = np.minimum(x0 + 1, ww - 1); y1 = np.minimum(y0 + 1, hh - 1)
+    fx = (x - x0)[:, None].astype(np.float32); fy = (y - y0)[:, None].astype(np.float32)
+    return (img[y0, x0] * (1 - fx) + img[y0, x1] * fx) * (1 - fy) + (img[y1, x0] * (1 - fx) + img[y1, x1] * fx) * fy
+
+
+def his_look(t, w):
+    """what his file shows at a place of his triangle t with weights w: colour (0 to 255), roughness, metal, and the
+    facing his file shades with there: his own facings between the corners, turned by his normal picture in the frame
+    of his own UVs (the picture's red along u, its green against v, as glTF has it)"""
+    co = HIS["co"][t]; c = HIS["tri"][t]; uvc = HIS["uv"][co].astype(np.float64); uv = (uvc * w[:, :, None]).sum(1)
+    col = his_picture(HIS["colour"], uv); mr = his_picture(HIS["metalRough"], uv) / 255.0
+    N = unit((HIS["n0"][co] * w[:, :, None]).sum(1))
+    e1 = H_[c[:, 1]] - H_[c[:, 0]]; e2 = H_[c[:, 2]] - H_[c[:, 0]]; a1 = uvc[:, 1] - uvc[:, 0]; a2 = uvc[:, 2] - uvc[:, 0]
+    det = a1[:, 0] * a2[:, 1] - a2[:, 0] * a1[:, 1]; ok = np.abs(det) > 1e-14; dd = np.where(ok, det, 1.0)[:, None]
+    dpdu = (e1 * a2[:, 1:] - e2 * a1[:, 1:]) / dd; dpdv = (e2 * a1[:, :1] - e1 * a2[:, :1]) / dd
+    Tn = dpdu - N * (N * dpdu).sum(1)[:, None]; ok &= np.linalg.norm(Tn, axis=1) > 1e-12; Tn = unit(Tn)
+    Bn = np.cross(N, Tn); Bn *= np.where((Bn * dpdv).sum(1) > 0, -1.0, 1.0)[:, None]
+    m = his_picture(HIS["normal"], uv) / 255.0 * 2 - 1; m[:, :2] *= HIS["material"]["normalScale"]
+    n = unit(Tn * m[:, :1] + Bn * m[:, 1:2] + N * m[:, 2:])
+    n[~ok] = N[~ok]
+    return col, mr[:, 1] * HIS["material"]["roughnessFactor"], mr[:, 2] * HIS["material"]["metallicFactor"], n, N
 lap(f"the neck: {len(neck_P)} places under the cut; " + REC["neck"]["how"])
 
 # ---- the eyeballs: by the lids' openings (the eye kind's patch), each in the middle of its own opening
@@ -796,13 +892,17 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     flat = np.linalg.norm(nrm, axis=1) < 1e-14
     nrm[flat] = old_n[flat]; nrm = unit(nrm)
     NRM = nrm[src_of]
-    # the pictures: every texel of a triangle of the skin and hair takes his surface nearest to its place
-    S2 = spec["normalPicture"]
+    # the pictures (lead's B1185 (3)): each is drawn drawnTimes as wide and high as it is stored, and each texel of that
+    # drawing that lies in a triangle of the skin or the hair takes what HIS file shows at the place of his surface
+    # nearest to the texel's place on this net: the colour from his colour picture through his own UVs, the roughness
+    # and the metal from his picture, and the facing his file shades with there (his facings turned by his normal
+    # picture), written into this net's frame as the page builds it. Then each stored texel is the mean of its block.
+    S2 = spec["normalPicture"]; S3 = spec["roughnessPicture"]; ss = spec["drawnTimes"]; Sr = S * ss
     xs, ys, ws, ts = [], [], [], []
-    px = UV[slot] * S                                                   # per atlas point
+    px = UV[slot] * Sr                                                  # per atlas point
     for t_i, t in enumerate(ind):
         p = px[t]
-        x0, x1 = max(int(np.floor(p[:, 0].min())) - 1, 0), min(int(np.ceil(p[:, 0].max())) + 1, S - 1); y0, y1 = max(int(np.floor(p[:, 1].min())) - 1, 0), min(int(np.ceil(p[:, 1].max())) + 1, S - 1)
+        x0, x1 = max(int(np.floor(p[:, 0].min())) - 1, 0), min(int(np.ceil(p[:, 0].max())) + 1, Sr - 1); y0, y1 = max(int(np.floor(p[:, 1].min())) - 1, 0), min(int(np.ceil(p[:, 1].max())) + 1, Sr - 1)
         gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
         d = (p[1, 1] - p[2, 1]) * (p[0, 0] - p[2, 0]) + (p[2, 0] - p[1, 0]) * (p[0, 1] - p[2, 1])
         if abs(d) < 1e-12:
@@ -813,68 +913,86 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         e = -0.6 / max(np.sqrt(abs(d)), 1.0)
         m = (w0 >= e) & (w1 >= e) & (w2 >= e)
         if m.any():
-            xs.append(gx[m].astype(int)); ys.append(gy[m].astype(int)); ws.append(np.stack([w0[m], w1[m], w2[m]], 1)); ts.append(np.full(int(m.sum()), t_i))
+            xs.append(gx[m].astype(np.int32)); ys.append(gy[m].astype(np.int32)); ws.append(np.stack([w0[m], w1[m], w2[m]], 1).astype(np.float32)); ts.append(np.full(int(m.sum()), t_i, dtype=np.int32))
     xs = np.concatenate(xs); ys = np.concatenate(ys); ws = np.vstack(ws); ts = np.concatenate(ts)
-    wc = np.clip(ws, 0, 1); wc /= wc.sum(1, keepdims=True)
-    tv = slot[ind[ts]]                                                  # the three points of each texel's triangle
-    place = (pos[tv] * wc[:, :, None]).sum(1)
-    hidden = (np.isin(st[src_of[tv]], (1, 2))).any(1)                   # texels in the eye openings or behind the lips
-    dist, near = tree_A.query(place, k=3, workers=-1)
-    eye_t = (A_K[near] == 5).any(1) | hidden
-    d2, n2 = tree_ne.query(place[eye_t], k=3, workers=-1)
-    near[eye_t] = not_eye[n2]; dist[eye_t] = d2
-    # skin in an eye opening that keeps room takes his skin's places that are not his painted lashes' dark (MEASURED:
-    # from all his skin's places it took that dark, a near black patch of 3 by 4 mm at each inner corner)
-    open_t = (st[src_of[tv]] == 1).any(1)
-    if open_t.any():
-        d4, n4 = tree_fair.query(place[open_t], k=3, workers=-1)
-        near[open_t] = fair_skin[n4]; dist[open_t] = d4
-    if pu is not None:                                                  # the piece's texels take his hair's places only
-        ptx = ~np.isnan(pu[src_of[tv[:, 0]], 0])
-        d3, n3 = tree_hair.query(place[ptx], k=3, workers=-1)
-        near[ptx] = hair_places[n3]; dist[ptx] = d3
-    wt = 1.0 / np.maximum(dist, 1e-7); wt /= wt.sum(1, keepdims=True)
-    pic = np.zeros((S, S, 3), dtype=np.float32); done = np.zeros((S, S), dtype=bool)
-    # the roughness picture: his hair's own number where a texel lies on his hair, the clay's elsewhere
-    S3 = spec["roughnessPicture"]
-    rpic = np.full((S, S), T["roughness"], dtype=np.float32); rpic[ys, xs] = np.where(A_K[near[:, 0]] == 2, K["hairRoughness"], T["roughness"])
-    pic[ys, xs] = (A_C[near] * wt[:, :, None]).sum(1); done[ys, xs] = True
+    nH = len(Kh); allow = {1: Kh != 5, 2: np.zeros(nH, dtype=bool), 3: Kh == 2}; allow[2][fair_skin[fair_skin < nH]] = True
+    trees = {1: (tree_ne, not_eye), 2: (tree_fair, fair_skin), 3: (tree_hair, hair_places)}
+    pic = np.zeros((Sr, Sr, 3), dtype=np.float32); done = np.zeros((Sr, Sr), dtype=bool)
+    rpic = np.full((Sr, Sr), T["roughness"], dtype=np.float32); mpic = np.zeros((Sr, Sr), dtype=np.float32)
+    npic = np.zeros((Sr, Sr, 3), dtype=np.float32); npic[:, :] = (0, 0, 1)
+    n_hidden = n_flat = n_neck = 0; far = 0.0; turns = []; skin_r = []; skin_m = []; keep = []
+    for a_ in range(0, len(xs), 1 << 20):
+        x_, y_, t_ = xs[a_:a_ + (1 << 20)], ys[a_:a_ + (1 << 20)], ts[a_:a_ + (1 << 20)]
+        wc = np.clip(ws[a_:a_ + (1 << 20)].astype(np.float64), 0, 1); wc /= wc.sum(1, keepdims=True)
+        tv = slot[ind[t_]]                                              # the three points of each texel's triangle
+        place = (pos[tv] * wc[:, :, None]).sum(1); n_ = len(place)
+        stv = st[src_of[tv]]; hidden = np.isin(stv, (1, 2)).any(1)      # texels in the eye openings or behind the lips
+        _, near = tree_A.query(place, workers=-1)
+        cls = np.zeros(n_, dtype=np.int8); cls[(A_K[near] == 5) | hidden] = 1
+        # skin in an eye opening that keeps room takes his skin's places that are not his painted lashes' dark (MEASURED:
+        # from all his skin's places it took that dark, a near black patch of 3 by 4 mm at each inner corner)
+        cls[(stv == 1).any(1)] = 2
+        if pu is not None:                                              # the piece's texels take his hair's places only
+            cls[~np.isnan(pu[src_of[tv[:, 0]], 0])] = 3
+        col = np.zeros((n_, 3), dtype=np.float32); rgh = np.zeros(n_, dtype=np.float32); met = np.zeros(n_, dtype=np.float32); want = np.zeros((n_, 3)); dist = np.zeros(n_); his_skin = np.zeros(n_, dtype=bool)
+        todo = {0: np.where(cls == 0)[0]}
+        for c_ in (0, 1, 2, 3):
+            i_ = todo[c_] if c_ == 0 else np.where(cls == c_)[0]
+            if c_ > 0 and len(i_):
+                near[i_] = trees[c_][1][trees[c_][0].query(place[i_], workers=-1)[1]]
+            nk_ = near[i_] >= nH                                        # the neck under the cut: places with no triangle of his
+            if nk_.any():
+                j_ = i_[nk_]; d3, n3 = tree_A.query(place[j_], k=3, workers=-1); w3 = 1.0 / np.maximum(d3, 1e-7); w3 /= w3.sum(1, keepdims=True)
+                col[j_] = (A_C[n3] * w3[:, :, None]).sum(1); want[j_] = unit((A_N[n3] * w3[:, :, None]).sum(1)); rgh[j_] = HIS_SKIN_ROUGH; met[j_] = HIS_SKIN_METAL; dist[j_] = d3[:, 0]; n_neck += len(j_)
+                i_ = i_[~nk_]
+            if not len(i_):
+                continue
+            th, wh, dh = his_at(place[i_], near[i_], allow.get(c_))
+            if c_ == 0:                                                 # a triangle of his that touches his painted eye: his skin outside it instead
+                eye_ = (Kh[HIS["tri"][th]] == 5).any(1); cls[i_[eye_]] = 1; i_, th, wh, dh = i_[~eye_], th[~eye_], wh[~eye_], dh[~eye_]
+            c4, r4, m4, n4, _ = his_look(th, wh); cr = HIS["tri"][th]
+            col[i_] = c4 * (LOW_W[cr] * wh).sum(1)[:, None] + (LOW_ADD[cr] * wh[:, :, None]).sum(1)
+            rgh[i_] = r4; met[i_] = m4; want[i_] = n4; dist[i_] = dh; his_skin[i_] = (Kh[cr] == 1).all(1)
+        pic[y_, x_] = col; done[y_, x_] = True; rpic[y_, x_] = rgh; mpic[y_, x_] = met
+        # the facing, in the frame the page builds at each pixel (no tangents in the file; the picture's green flipped)
+        No = unit((NRM[tv] * wc[:, :, None]).sum(1))
+        e1 = pos[tv[:, 1]] - pos[tv[:, 0]]; e2 = pos[tv[:, 2]] - pos[tv[:, 0]]
+        d1 = UV[tv[:, 1]] - UV[tv[:, 0]]; d2_ = UV[tv[:, 2]] - UV[tv[:, 0]]
+        q1p = np.cross(e2, No); q0p = np.cross(No, e1)
+        Tt = q1p * d1[:, :1] + q0p * d2_[:, :1]; Bt = q1p * d1[:, 1:] + q0p * d2_[:, 1:]
+        det = np.maximum((Tt * Tt).sum(1), (Bt * Bt).sum(1)); sdet = np.where(det > 0, 1.0 / np.sqrt(np.where(det > 0, det, 1.0)), 0.0)
+        Tt *= sdet[:, None]; Bt *= sdet[:, None]
+        M = np.stack([Tt, Bt, No], axis=2)
+        good = (np.abs(np.linalg.det(M)) > 1e-6) & ~hidden
+        abc = np.zeros((n_, 3)); abc[:, 2] = 1.0
+        abc[good] = np.linalg.solve(M[good], want[good][:, :, None])[:, :, 0]
+        abc[:, 1] *= -1.0
+        over = abc[:, 2] < 0.1
+        abc[over] = (0.0, 0.0, 1.0); abc = unit(abc)
+        npic[y_, x_] = abc
+        n_hidden += int(hidden.sum()); n_flat += int((~good).sum() + over.sum()); far = max(far, float(dist.max()))
+        shows = good & ~over & (st[src_of[tv]] == 0).all(1) & (part[src_of[tv]] == 0).all(1) & his_skin   # this net's showing skin on his skin
+        turns.append(np.degrees(np.arccos(np.clip((No * want).sum(1), -1, 1)))[shows]); skin_r.append(rgh[shows]); skin_m.append(met[shows])
+        k_ = np.where(shows)[0][::7]; keep.append((x_[k_], y_[k_], M[k_].astype(np.float32), want[k_].astype(np.float32)))
+    del xs, ys, ws, ts
+    turn = np.concatenate(turns); skin_rough = float(np.concatenate(skin_r).mean()); skin_metal = float(np.concatenate(skin_m).mean())
     _, (iy, ix) = ndimage.distance_transform_edt(~done, return_indices=True)
-    pic = pic[iy, ix]
-    rpic = rpic[iy, ix]; rpic[S - pa:, S - pa:] = T["roughness"]
+    texels_drawn = int(done.sum()); del done
+    pas = pa * ss
+
+    def stored(a, size, fill):
+        """the drawing with its empty texels filled from the nearest drawn one and the corner patch set, as the mean of each block"""
+        a = a[iy, ix]; a[Sr - pas:, Sr - pas:] = fill; k_ = Sr // size
+        return a.reshape((size, k_, size, k_) + a.shape[2:]).mean(axis=(1, 3))
+    pic = stored(pic, S, 255.0)                                         # the mouth's parts carry their own colours over white
     rb_ = io.BytesIO()
-    if S3:                                                              # 0: no roughness picture, one roughness for the whole head (the rough tier, lead's B1054 (4))
-        k3 = S // S3; rsmall = rpic.reshape(S3, k3, S3, k3).mean(axis=(1, 3))
-        r8 = np.zeros((S3, S3, 3), dtype=np.uint8); r8[:, :, 0] = 255; r8[:, :, 1] = np.clip(rsmall * 255 + 0.5, 0, 255).astype(np.uint8)
+    if S3:                                                              # 0: no roughness picture, one roughness and one metal for the whole head (the rough tier: his picture's mean over the showing skin)
+        r8 = np.zeros((S3, S3, 3), dtype=np.uint8); r8[:, :, 0] = 255
+        r8[:, :, 1] = np.clip(stored(rpic, S3, T["roughness"]) * 255 + 0.5, 0, 255).astype(np.uint8); r8[:, :, 2] = np.clip(stored(mpic, S3, 0.0) * 255 + 0.5, 0, 255).astype(np.uint8)
         Image.fromarray(r8).save(rb_, format="PNG", optimize=True)
-    pic[S - pa:, S - pa:] = 255.0                                       # the mouth's parts carry their own colours over white
-    # the normal picture, in the frame the page builds at each pixel (no tangents in the file; the picture's green flipped)
-    sc = S2 / S
-    want = unit((A_N[near] * wt[:, :, None]).sum(1))
-    No = unit((NRM[tv] * wc[:, :, None]).sum(1))
-    e1 = pos[tv[:, 1]] - pos[tv[:, 0]]; e2 = pos[tv[:, 2]] - pos[tv[:, 0]]
-    d1 = UV[tv[:, 1]] - UV[tv[:, 0]]; d2_ = UV[tv[:, 2]] - UV[tv[:, 0]]
-    q1p = np.cross(e2, No); q0p = np.cross(No, e1)
-    Tt = q1p * d1[:, :1] + q0p * d2_[:, :1]; Bt = q1p * d1[:, 1:] + q0p * d2_[:, 1:]
-    det = np.maximum((Tt * Tt).sum(1), (Bt * Bt).sum(1)); sdet = np.where(det > 0, 1.0 / np.sqrt(np.where(det > 0, det, 1.0)), 0.0)
-    Tt *= sdet[:, None]; Bt *= sdet[:, None]
-    M = np.stack([Tt, Bt, No], axis=2)
-    good = (np.abs(np.linalg.det(M)) > 1e-6) & ~hidden
-    abc = np.zeros((len(tv), 3)); abc[:, 2] = 1.0
-    abc[good] = np.linalg.solve(M[good], want[good][:, :, None])[:, :, 0]
-    abc[:, 1] *= -1.0
-    over = abc[:, 2] < 0.1
-    abc[over] = (0.0, 0.0, 1.0); abc = unit(abc)
-    turn = np.degrees(np.arccos(np.clip((No * want).sum(1), -1, 1)))
-    # drawn at the colour picture's size, then brought to the normal picture's size by the mean of each block
-    npic = np.zeros((S, S, 3), dtype=np.float32); npic[:, :] = (0, 0, 1)
-    npic[ys, xs] = abc
-    npic = npic[iy, ix]
-    npic[S - pa:, S - pa:] = (0, 0, 1)
-    if sc != 1:
-        k_ = S // S2
-        npic = npic.reshape(S2, k_, S2, k_, 3).mean(axis=(1, 3))
-    npic = unit(npic) * 0.5 + 0.5
+    del rpic, mpic
+    npic = unit(stored(npic, S2, (0, 0, 1))) * 0.5 + 0.5
+    del iy, ix
     hair_normal = None
     if HAIRN:
         # the hair's strands as the hair builder drew them into this atlas (lead's B1054 (5)): laid over the texels he drew
@@ -891,6 +1009,13 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         Image.fromarray(np.clip(npic * 255 + 0.5, 0, 255).astype(np.uint8)).save(nb_, format="JPEG", quality=spec["normalJpegQuality"], subsampling=0)
     else:
         Image.fromarray(np.clip(npic * 255 + 0.5, 0, 255).astype(np.uint8)).save(nb_, format="PNG", optimize=True)
+    # the bar: this net's shaded facing as the page makes it from the stored normal picture, against his, over the showing skin
+    back = np.asarray(Image.open(io.BytesIO(nb_.getvalue())).convert("RGB")).astype(np.float32)
+    kx = np.concatenate([k_[0] for k_ in keep]); ky = np.concatenate([k_[1] for k_ in keep]); kM = np.concatenate([k_[2] for k_ in keep]).astype(np.float64); kw = np.concatenate([k_[3] for k_ in keep]).astype(np.float64)
+    mback = his_picture(back, np.c_[(kx + 0.5) / Sr, (ky + 0.5) / Sr]) / 255.0 * 2 - 1; mback[:, 1] *= -1.0
+    shaded = unit(np.einsum("nij,nj->ni", kM, mback.astype(np.float64)))
+    turn_shaded = np.degrees(np.arccos(np.clip((shaded * kw).sum(1), -1, 1)))
+    del back, keep, kM, kw
     # the shapes with the seams' copies
     where = {}
     for k_, o in enumerate(extra_of):
@@ -922,13 +1047,16 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     tris[rewound] = tris[rewound][:, [0, 2, 1]]
     wound = {"hairTrianglesWoundAgainstTheirFacingsRewound": int(rewound.sum()), "ofThoseWhollyOfTheHair": int((rewound & (partn[tris] == 6).all(1)).sum()), "otherTrianglesOfTheHeadWoundAgainstTheirFacings": int((against & ~hair_t).sum())}
     lap(f"{name} winding: " + json.dumps(wound))
-    rec = {"charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()), "roughnessPicture": S3, "roughnessBytes": len(rb_.getvalue()), "hairTexels": int((A_K[near[:, 0]] == 2).sum()),
-           "hairNormal": hair_normal, "texelsDrawn": int(done.sum()), "texelsInTheEyeOpeningsOrBehindTheLips": int(hidden.sum()), "texelsLeftFlat": int((~good).sum() + over.sum()),
-           "turnFromTheLaidSurfaceToHisDegrees": {"middle": round(float(np.median(turn[good])), 2), "p95": round(float(np.percentile(turn[good], 95)), 2)},
-           "farthestHisSurfaceFromATexelMm": round(float(dist[:, 0].max() * 1e3), 2)}
+    rec = {"charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()), "roughnessPicture": S3, "roughnessBytes": len(rb_.getvalue()),
+           "drawnTimesAsWide": ss, "hairNormal": hair_normal, "texelsDrawn": texels_drawn, "texelsInTheEyeOpeningsOrBehindTheLips": n_hidden, "texelsLeftFlat": n_flat, "texelsOfTheNeckUnderTheCut": n_neck,
+           "showingSkinOnHisSkin": {"how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
+                                    "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {"middle": round(float(np.median(turn)), 2), "p95": round(float(np.percentile(turn, 95)), 2)},
+                                    "turnFromThisNetsShadedFacingToHisShadedFacingDegrees": {"middle": round(float(np.median(turn_shaded)), 2), "p95": round(float(np.percentile(turn_shaded, 95)), 2), "most": round(float(turn_shaded.max()), 2), "read": int(len(turn_shaded))},
+                                    "hisRoughnessMean": round(skin_rough, 4), "hisMetalMean": round(skin_metal, 4)},
+           "farthestHisSurfaceFromATexelMm": round(far * 1e3, 2)}
     rec["winding"] = wound
     lap(f"{name} unwrapped and drawn: " + json.dumps(rec))
-    return {"pos": pos, "nrm": NRM, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "src_of": src_of}, rec
+    return {"pos": pos, "nrm": NRM, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
 
 
 # ------------------------------------------------------------------ writing
@@ -962,10 +1090,12 @@ def write(Hd, G, name, toothpick_t, ride):
         if i not in keep_m:
             keep_m[i] = len(new_mats); new_mats.append(mats[i])
         return keep_m[i]
-    # the head's own material: his colour, the normal picture
-    head_m = {"name": "clay_head", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": 1.0, "metallicRoughnessTexture": {"index": 2}}, "normalTexture": {"index": 1}}
+    # the head's own material, its numbers his file's (lead's B1185 (3) d): his colour, normal, roughness and metal pictures
+    # with his factors; a tier with no roughness picture takes one roughness and one metal, his picture's means over the showing skin
+    hm_ = HIS["material"]
+    head_m = {"name": "clay_head", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": hm_["metallicFactor"], "roughnessFactor": hm_["roughnessFactor"], "metallicRoughnessTexture": {"index": 2}}, "normalTexture": {"index": 1}}
     if not G["roughness"]:
-        head_m["pbrMetallicRoughness"] = {"baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": T["roughness"]}
+        head_m["pbrMetallicRoughness"] = {"baseColorTexture": {"index": 0}, "metallicFactor": round(G["skinMetal"], 4), "roughnessFactor": round(G["skinRoughness"], 4)}
     new_mats.append(head_m)
     meshes, nodes = [], []
     for nm, c in (("eyeball_L", balls_new[0]), ("eyeball_R", balls_new[1])):
@@ -988,7 +1118,12 @@ def write(Hd, G, name, toothpick_t, ride):
     accs[att["_PART"]]["count"] = len(pos32)
     ind_a = put(idx, 5123 if idx.dtype.itemsize == 2 else 5125, "SCALAR", 34963)
     targets = []
-    for ix, d_ in G["tg"]:
+    # the packer's B1067 (4) and B1078 (4): a rough head file may leave out these names and no other; the film file keeps every name
+    left_out = set(K["tiers"][name].get("shapesLeftOut", []))
+    assert left_out <= set(Hd["names"]), sorted(left_out - set(Hd["names"]))
+    for (ix, d_), nm_ in zip(G["tg"], Hd["names"]):
+        if nm_ in left_out:
+            continue
         if not len(ix):
             accs.append({"componentType": 5126, "count": len(pos32), "type": "VEC3", "min": [0.0, 0.0, 0.0], "max": [0.0, 0.0, 0.0]})
         else:
@@ -997,6 +1132,9 @@ def write(Hd, G, name, toothpick_t, ride):
                          "sparse": {"count": int(len(ix)), "indices": {"bufferView": view(ix.astype("<u2" if len(pos32) < 65536 else "<u4").tobytes()), "componentType": 5123 if len(pos32) < 65536 else 5125}, "values": {"bufferView": view(d32.tobytes())}}})
         targets.append({"POSITION": len(accs) - 1})
     hm = {k_: v for k_, v in Hd["mesh"].items() if k_ != "primitives"}
+    if left_out:
+        hm["extras"] = dict(hm["extras"]); hm["extras"]["targetNames"] = [nm_ for nm_ in Hd["names"] if nm_ not in left_out]
+        assert len(hm["extras"]["targetNames"]) == len(targets)
     hm["primitives"] = [{"attributes": att, "indices": ind_a, "material": 0, "targets": targets}]
     hm["weights"] = [0.0] * len(targets)
     meshes.append(hm)
@@ -1020,7 +1158,7 @@ def write(Hd, G, name, toothpick_t, ride):
         fo.write(struct.pack("<II", len(binb), 0x004E4942)); fo.write(binb)
     other = sum(int(j["accessors"][p["attributes"]["POSITION"]]["count"]) for nm in ("eyeball_L", "eyeball_R", "toothpick") for p in j["meshes"][Hd["node"][nm]["mesh"]]["primitives"])
     return {"file": os.path.basename(path), "bytes": os.path.getsize(path), "sha256": sha(path), "points": int(len(pos32)) + other, "triangles": int(len(idx)) + sum(int(j["accessors"][p["indices"]]["count"]) // 3 for nm in ("eyeball_L", "eyeball_R", "toothpick") for p in j["meshes"][Hd["node"][nm]["mesh"]]["primitives"]),
-            "draws": 1 + sum(len(j["meshes"][Hd["node"][nm]["mesh"]]["primitives"]) for nm in ("eyeball_L", "eyeball_R", "toothpick")), "shapes": len(targets)}
+            "draws": 1 + sum(len(j["meshes"][Hd["node"][nm]["mesh"]]["primitives"]) for nm in ("eyeball_L", "eyeball_R", "toothpick")), "shapes": len(targets)} | ({"shapesLeftOut": sorted(left_out)} if left_out else {})
 
 
 REC["tiers"] = {}

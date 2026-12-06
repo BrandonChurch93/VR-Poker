@@ -3,7 +3,8 @@
 // src/world/bench/holes.mjs, from where its imports resolve): Vince's head on his body in the game's
 // scene from nine places, at three faces: pixels of the head file where a triangle's back is the first hit, and of those
 // the pixels where no front of the head lies behind (the room or the body shows through).
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, createReadStream, statSync } from "node:fs";
+import { createServer } from "node:http";
 import { args, openPage, pngOf } from "../../../tools/lib/page.mjs";
 import { config } from "../../../tools/lib/paths.mjs";
 const a = args(); const cfg = config();
@@ -25,6 +26,27 @@ try {
   await page.evaluate(async ({ seed }) => { const t = await window.vrPoker.makeTake({ preset: "hand.before-draw", seed }); await window.vrPoker.loadTake(t.text); }, { seed: cfg.seed });
   await page.evaluate(() => window.vrPoker.still("room.v1", 33));
   const centre = await page.evaluate(() => { const d = window.__dbg; const h = d.g.scene.getObjectByName("vince_head"); d.g.scene.updateMatrixWorld(true); const b = new d.THREE.Box3().setFromObject(h); const v = b.getCenter(new d.THREE.Vector3()); return [v.x, v.y, v.z, b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z]; });
+  // --raw <his file> --rawframe <metres a unit,origin x,y,z in his units>: his file as it came stands where the built head
+  // stands, the built head hidden. Nothing of his file is changed: it is loaded by the page's own glTF loader with its own
+  // material and pictures; the OBJECT is scaled and stepped into the frame the built head's points are in (tripo.json
+  // frame) under the built head's own "head" node's parent, and it casts and takes shadows as the built head does. The
+  // file is served to the page from this process and is never in the tree.
+  if (a.flag("raw")) {
+    const path = a.flag("raw"); const fr = a.flag("rawframe").split(",").map(Number);
+    const srv = createServer((q, r) => { r.writeHead(200, { "Access-Control-Allow-Origin": "*", "Content-Type": "model/gltf-binary", "Content-Length": statSync(path).size }); createReadStream(path).pipe(r); });
+    await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
+    const info = await page.evaluate(async ({ url, fr }) => {
+      const d = window.__dbg, T = d.THREE; const root = d.g.scene.getObjectByName("vince_head"); const hn = root.getObjectByName("head");
+      const gltf = await new d.GLTFLoader().loadAsync(url); const raw = gltf.scene;
+      let tris = 0, pts = 0; raw.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; pts += o.geometry.attributes.position.count; } });
+      const wrap = new T.Group(); wrap.name = "his_file_as_it_came"; wrap.position.copy(hn.position); wrap.quaternion.copy(hn.quaternion); wrap.scale.copy(hn.scale);
+      raw.scale.setScalar(fr[0]); raw.position.set(-fr[1] * fr[0], -fr[2] * fr[0], -fr[3] * fr[0]); wrap.add(raw); hn.parent.add(wrap); hn.visible = false;
+      d.g.scene.updateMatrixWorld(true);
+      return { points: pts, triangles: tris, headNodeStep: hn.position.toArray(), headNodeScale: hn.scale.toArray(), parent: hn.parent.name };
+    }, { url: `http://127.0.0.1:${srv.address().port}/raw.glb`, fr });
+    srv.close(); if (srv.closeAllConnections) srv.closeAllConnections(); console.log("his file as it came stands for the built head: " + JSON.stringify(info));
+    writeFileSync(`${out}/raw.json`, JSON.stringify(info, null, 1));
+  }
   if (a.flag("noshadow")) await page.evaluate(() => { const d = window.__dbg; d.g.scene.traverse((o) => { if (o.isLight) o.castShadow = false; }); });
   if (a.flag("nonormalmap")) await page.evaluate(() => { const d = window.__dbg; const h = d.g.scene.getObjectByName("vince_head"); h.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) { if (m.normalMap) { m.normalMap = null; m.needsUpdate = true; } } }); });
   console.log("head box centre, min, max", centre.map((x) => x.toFixed(3)).join(","));
