@@ -7,7 +7,8 @@ import type { HandSide, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } f
 import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
-import { ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
+import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
+import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf } from "./kinds";
 import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, layAt, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, fanCardPose, holdPointOf, isCard, pathEnd, pinchOut, poseFan, spotOf, startPath } from "./cards";
@@ -227,7 +228,36 @@ const dropFree = (t: Thing, v: Vec3, w: Vec3) => {
   letFly(t, v, w);
 };
 
-/** A hand lets go, with the velocity it had. Nothing is put anywhere by this but where the hand left it. */
+/** The ranking card finds its own place again when it is let go this near it (as the fan finds its row, OWN_ROW_NEAR_M). */
+export const RANKING_PLACE_NEAR_M = 0.15;
+/**
+ * The ranking card put down near its place lies at its place, turned as it lay there (the lead's B1235, 1,
+ * Dec 5, 2026: "The place stays (0, 0.170, yaw 90)"). Before, it lay where the hand left it and turned as
+ * the hand held it (its top edge away from the player), which at its place runs into the house card and
+ * beside it lies under the ashtray's rim. The rule is the fan's: let go gentler than LAY_DOWN_SPEED over the
+ * felt and nearer its place than RANKING_PLACE_NEAR_M, it is laid there. Not when a thing stands or lies in
+ * the place (nearer the card's outline there than REST_CLEAR_M): then it falls where the hand left it and
+ * slides off what it lies over (things.ts, slipOffCard). True when it was laid.
+ */
+const layRankingHome = (things: ThingsSlice, t: Thing, v: Vec3): boolean => {
+  if (t.kind !== "ranking_card" || Math.hypot(v[0], v[1], v[2]) >= LAY_DOWN_SPEED) return false;
+  const home = homeOf(things, t);
+  if (!home || groundAt(t.p[0], t.p[2]).name !== "felt" || groundAt(home.at[0], home.at[1]).name !== "felt") return false;
+  if (!(Math.hypot(t.p[0] - home.at[0], t.p[2] - home.at[1]) < RANKING_PLACE_NEAR_M)) return false;
+  const outline = shapeAt(kindOf(t.kind), home.at[0], home.at[1], yawOf(home.q));
+  for (const g of things.list) {
+    if (!g || g === t || g.where !== "table" || g.heldBy !== null) continue;
+    if (Math.abs(g.p[0] - home.at[0]) > 0.5 || Math.abs(g.p[2] - home.at[1]) > 0.5) continue;
+    if (gapBetween(outline, footprintOf(g)) < REST_CLEAR_M) return false;
+  }
+  layAt(things, t, home.at[0], home.at[1], home.q);
+  return true;
+};
+
+/**
+ * A hand lets go, with the velocity it had. Nothing is put anywhere by this but where the hand left it, but
+ * the fan laid gently over the felt (a row) and the ranking card let go gently near its place (layRankingHome).
+ */
 export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0]): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
@@ -265,6 +295,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   }
   const t = thingById(things, id);
   if (!t || t.heldBy === null) return;
+  if (layRankingHome(things, t, sv)) return;
   dropFree(t, sv, sw);
 };
 
