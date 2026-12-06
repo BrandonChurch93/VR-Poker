@@ -358,6 +358,16 @@
   "f2Px": [480, 500, 760, 640],
   "f2Times": 3
  },
+ "facetsProof": {
+  "note": "facets_proof.sh, pair_facets.py (lead's B1468 (5), B1507 (6): on rough, flat three-cornered pale patches at the mouth's corner, the lips and the lid rolls): the rough tier from the seat (camera 0, 1.2, 0.9) with the head turned toward the seat by the game's own bone turn, at 6x at the mouth's corner at the picture's left (cornerAimHeadM, a place in the head's frame taken again as the head stands in each face) and at 6x at the eyes (openingProof's aim), and the whole head at 3x. The laugh wears openingShape.poses.laugh with mouthLowerDown at mouthLowerDown (what the heads' merge 20 holds). sharpOver: a px of a crop is counted sharp where its largest channel stands further than this (of 255) from the middle of the 5 by 5 px round it.",
+  "cornerAimHeadM": [-0.045, -0.105, 0.035],
+  "fovDeg": 8.37,
+  "cornerCropPx": [180, 250, 620, 800],
+  "eyesCropPx": [30, 330, 930, 630],
+  "headCropPx": [90, 60, 790, 760],
+  "mouthLowerDown": 0.5,
+  "sharpOver": 10
+ },
  "openingProof": {
   "note": "opening_proof.sh, pair_opening.py: both eyes from the seat (camera 0, 1.2, 0.9) at 6x, aimed at aimHeadM (a place in the head's frame, taken again as the head stands in each face) with fovDeg; the head turned toward the seat by the game's own bone turn (turnDeg to his right, the neck's share neckShare); cropPx the pixels laid on the sheet; F2's laughing eyes are f2Px of the panel f2Panel, f2Times their pixels. hisCommit: the faces' owner's branch's commit whose rows faces_rows.sh reads. turnedWithinM: the skin's triangles in front of an eyeball's middle and this near it across the face are read for turning over in a pose.",
   "aimHeadM": [0.0, 0.0, 0.035],
@@ -585,7 +595,9 @@
     "smallChart": 80,
     "smallChartRounds": 6,
     "normalFormat": "PNG",
-    "roughnessPicture": 0
+    "roughnessPicture": 0,
+    "tangents": true,
+    "tangentsNote": "lead's B1468 (5), the readers' flat patches like cut facets beside the mouth's corner on rough: the rough file carries a TANGENT at every point of the head and its normal picture is written in the points' frame (fit_head.py). Film carries none: 16 B a point would take it over the bound of 10,000,000 B (lead's B1272 (4))."
    }
   },
   "eyeFitKeepPercent": 90,

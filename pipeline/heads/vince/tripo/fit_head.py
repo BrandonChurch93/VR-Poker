@@ -1902,6 +1902,29 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     if "keepN" in Hd:                                                   # the ears keep his surface's facings
         nrm[Hd["keepN"]] = old_n[Hd["keepN"]]
     NRM = nrm[src_of]
+    # The file's own frame for the normal picture (tiers.<tier>.tangents; the readers' "flat patches like cut facets"
+    # beside the mouth's corner on rough, lead's B1468 (5)). MEASURED on pair f428227a: with no TANGENT in the file the
+    # page builds the picture's frame in each triangle from the moved points, so on rough's large triangles the
+    # picture's own turn (large there: it carries all of his surface the net does not) is laid along each moved
+    # triangle's own sides and the triangles show as facets; with the picture's strength at 0 they are gone. With a
+    # TANGENT at every point the page takes the frame from the points (which no shape moves), the same on both sides
+    # of every edge inside a chart. Each point's tangent is the way the picture's first axis runs over its triangles,
+    # squared to its facing; its fourth number is +1.
+    TAN = None
+    if spec.get("tangents"):
+        ta = slot[ind]; e1_ = pos[ta[:, 1]] - pos[ta[:, 0]]; e2_ = pos[ta[:, 2]] - pos[ta[:, 0]]
+        d1_ = UV[ta[:, 1]] - UV[ta[:, 0]]; d2__ = UV[ta[:, 2]] - UV[ta[:, 0]]
+        dt_ = d1_[:, 0] * d2__[:, 1] - d2__[:, 0] * d1_[:, 1]
+        tu = (e1_ * d2__[:, 1:] - e2_ * d1_[:, 1:]) * np.sign(dt_)[:, None]   # along the first axis, weighted by the triangle's area
+        TAN = np.zeros_like(pos)
+        for c in range(3):
+            np.add.at(TAN, ta[:, c], tu)
+        TAN -= NRM * (TAN * NRM).sum(1, keepdims=True)
+        bad_ = np.linalg.norm(TAN, axis=1) < 1e-12
+        if bad_.any():                                                  # a point in no drawn triangle: any way squared to its facing
+            ax_ = np.where(np.abs(NRM[bad_, :1]) < 0.9, np.array([[1.0, 0.0, 0.0]]), np.array([[0.0, 1.0, 0.0]]))
+            TAN[bad_] = ax_ - NRM[bad_] * (ax_ * NRM[bad_]).sum(1, keepdims=True)
+        TAN = unit(TAN); BIT = unit(np.cross(NRM, TAN))
     # the pictures (lead's B1185 (3)): each is drawn drawnTimes as wide and high as it is stored, and each texel of that
     # drawing that lies in a triangle of the skin or the hair takes what HIS file shows at the place of his surface
     # nearest to the texel's place on this net: the colour from his colour picture through his own UVs, the roughness
@@ -1972,11 +1995,14 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         Tt = q1p * d1[:, :1] + q0p * d2_[:, :1]; Bt = q1p * d1[:, 1:] + q0p * d2_[:, 1:]
         det = np.maximum((Tt * Tt).sum(1), (Bt * Bt).sum(1)); sdet = np.where(det > 0, 1.0 / np.sqrt(np.where(det > 0, det, 1.0)), 0.0)
         Tt *= sdet[:, None]; Bt *= sdet[:, None]
+        if TAN is not None:                                             # the points' own frame, as the page blends it over the triangle
+            Tt = unit((TAN[tv] * wc[:, :, None]).sum(1)); Bt = unit((BIT[tv] * wc[:, :, None]).sum(1))
         M = np.stack([Tt, Bt, No], axis=2)
         good = (np.abs(np.linalg.det(M)) > 1e-6) & ~hidden
         abc = np.zeros((n_, 3)); abc[:, 2] = 1.0
         abc[good] = np.linalg.solve(M[good], want[good][:, :, None])[:, :, 0]
-        abc[:, 1] *= -1.0
+        if TAN is None:
+            abc[:, 1] *= -1.0
         over = abc[:, 2] < 0.1
         abc[over] = (0.0, 0.0, 1.0); abc = unit(abc)
         npic[y_, x_] = abc
@@ -2022,7 +2048,7 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     # the bar: this net's shaded facing as the page makes it from the stored normal picture, against his, over the showing skin
     back = np.asarray(Image.open(io.BytesIO(nb_.getvalue())).convert("RGB")).astype(np.float32)
     kx = np.concatenate([k_[0] for k_ in keep]); ky = np.concatenate([k_[1] for k_ in keep]); kM = np.concatenate([k_[2] for k_ in keep]).astype(np.float64); kw = np.concatenate([k_[3] for k_ in keep]).astype(np.float64)
-    mback = his_picture(back, np.c_[(kx + 0.5) / Sr, (ky + 0.5) / Sr]) / 255.0 * 2 - 1; mback[:, 1] *= -1.0
+    mback = his_picture(back, np.c_[(kx + 0.5) / Sr, (ky + 0.5) / Sr]) / 255.0 * 2 - 1; mback[:, 1] *= -1.0 if TAN is None else 1.0
     shaded = unit(np.einsum("nij,nj->ni", kM, mback.astype(np.float64)))
     turn_shaded = np.degrees(np.arccos(np.clip((shaded * kw).sum(1), -1, 1)))
     del back, keep, kM, kw
@@ -2089,7 +2115,7 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         rec["lipFold"] = fold
     if teeth:
         rec["teethTuck"] = teeth
-    return {"pos": pos, "nrm": NRM, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
+    return {"pos": pos, "nrm": NRM, "tan": TAN, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
 
 
 # ------------------------------------------------------------------ writing
@@ -2165,6 +2191,8 @@ def write(Hd, G, name, toothpick_t, ride):
     att = {"POSITION": put(pos32, 5126, "VEC3", minmax=True), "NORMAL": put(G["nrm"].astype("<f4"), 5126, "VEC3"), "TEXCOORD_0": put(G["uv"].astype("<f4"), 5126, "VEC2"),
            "COLOR_0": put(G["col"], {np.dtype("uint16"): 5123, np.dtype("uint8"): 5121, np.dtype("float32"): 5126}[G["col"].dtype], "VEC4" if G["col"].shape[1] == 4 else "VEC3", normalized=G["col"].dtype.kind == "u"),
            "_PART": put(G["part"].astype("<f4")[:, None], 5126, "SCALAR")}
+    if G["tan"] is not None:
+        att["TANGENT"] = put(np.c_[G["tan"], np.ones(len(pos32))].astype("<f4"), 5126, "VEC4")
     if one_png:
         att["TEXCOORD_1"] = put(np.full((len(pos32), 2), 0.5, dtype="<f4"), 5126, "VEC2")
     accs[att["_PART"]]["count"] = len(pos32)
