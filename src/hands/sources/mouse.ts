@@ -938,6 +938,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!port.freePlace) return null;
     const shape = held(world, h);
     if (!shape || shape.kind === "fan") return null;
+    // (the ranking card is not asked for: its way is home, B1295, 3. MEASURED with it asked, the table of 5014ca3f:
+    // taken at its own place (0, 0.17) and let go there, the table answered (0.1135, 0.0496), 165.0 mm off; it lay
+    // at (0.21, 0.07), 232.6 mm from where it had lain, and with the bound's flag off the wrist went 0.8184 m from
+    // its shoulder to lay it.)
+    if (shape.kind === "ranking_card") return null;
     const plain = carry(world, side, h, true);
     if (!plain) return null;
     // where the thing's middle is in the wrist's frame, as the hand has it now

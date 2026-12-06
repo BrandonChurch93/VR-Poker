@@ -35,7 +35,24 @@ export const bench = (side: HandSide, port: TablePort = tablePort) => {
   const { systems } = makeSystems({ playerByHands: true });
   const engine = createEngine({ seed: 2, systems });
   const world = engine.world;
-  const mouse = mouseHands(config, port);
+  // WHAT THE HAND ASKED THE TABLE AND WHAT THE TABLE ANSWERED (the lead's B1603, 5: the rows that send a thing to a
+  // place that is not free read the distance from the table's answer): each call of the port's freePlace, in order.
+  const asks: {
+    id: string;
+    at: [number, number];
+    gave: [number, number] | null;
+  }[] = [];
+  const asking: TablePort = port.freePlace
+    ? {
+        ...port,
+        freePlace: (w, id, at) => {
+          const gave = port.freePlace!(w, id, at);
+          asks.push({ id, at: [at[0], at[1]], gave });
+          return gave;
+        },
+      }
+    : port;
+  const mouse = mouseHands(config, asking);
   engine.setSource(mouse);
   for (let i = 0; i < hz * 120 && !(world.game.pending?.actor === "You"); i++)
     engine.step(1);
@@ -219,6 +236,9 @@ export const bench = (side: HandSide, port: TablePort = tablePort) => {
       return big;
     },
     /** The largest step of a wrist in a last stroke since mark(), mm (0: no stroke over the reach's largest step). */
+    /** The table's last answer for the thing (null: the hand did not ask, or the table gave no place). */
+    answer: (id: string): [number, number] | null =>
+      asks.filter((a) => a.id === id).pop()?.gave ?? null,
     strokeStep: () => strokeBig,
     emptyTop: () => emptyTopM,
     glassPushedMm: () => glassPushedMm,
