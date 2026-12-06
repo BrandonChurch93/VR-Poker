@@ -18,6 +18,7 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import glbio  # noqa: E402
+from flesh import odd_along, make_room  # noqa: E402
 
 MOUTH_PARTS = (1, 2, 3, 4, 5)
 
@@ -50,6 +51,50 @@ def weld_ids(P):
     key = np.round(P * 1e6).astype(np.int64)
     _, inv = np.unique(key, axis=0, return_inverse=True)
     return inv.reshape(-1)
+
+
+def pick_texel(g, bin_, mat, uv, moved=True, window=0.06):
+    """The one texel the whole piece is painted over. The game bends the light by the head's
+    normal picture too, and where every point of a piece has the same uv the bend's direction
+    is noise (the uv's slope across a pixel is 0 over 0): a texel whose normal is not flat
+    makes the teeth speckle. So: near the hint, among texels as pale and as even as the
+    hint's, the one whose normal picture is flattest."""
+    from PIL import Image
+    from scipy import ndimage
+
+    def pic(i):
+        return np.asarray(Image.open(io.BytesIO(glbio.image_bytes(g, bin_, g["textures"][i]["source"]))).convert("RGB")).astype(float)
+    al = pic(mat["pbrMetallicRoughness"]["baseColorTexture"]["index"])
+    H, W = al.shape[:2]
+    at = lambda a, u, v: a[min(a.shape[0] - 1, int(v * a.shape[0])), min(a.shape[1] - 1, int(u * a.shape[1]))]
+    px = at(al, uv[0], uv[1])
+    out = {"hint": [round(float(x), 4) for x in uv], "hintSrgb": [int(x) for x in px]}
+    if moved and "normalTexture" in mat:
+        nm = pic(mat["normalTexture"]["index"])
+        bend = np.hypot(nm[..., 0] - 128, nm[..., 1] - 128) / 127.0
+        bend = ndimage.maximum_filter(bend, size=5)                      # the worst within 2 texels
+        even = ndimage.maximum_filter(np.abs(al - px).max(-1), size=9)   # albedo's distance from the hint's, worst within 4 texels
+        out["hintNormalBend"] = round(float(at(bend, uv[0], uv[1])), 3)
+        best = None
+        n = 49
+        for dv in np.linspace(-window, window, n):
+            for du in np.linspace(-window, window, n):
+                u, v = uv[0] + du, uv[1] + dv
+                if not (0.002 < u < 0.998 and 0.002 < v < 0.998):
+                    continue
+                if at(even, u, v) > 6:
+                    continue
+                key = (round(float(at(bend, u, v)), 2), du * du + dv * dv)
+                if best is None or key < best[0]:
+                    best = (key, u, v)
+        if best is not None:
+            uv = np.array([best[1], best[2]])
+            px = at(al, uv[0], uv[1])
+            out["normalBend"] = round(float(at(bend, uv[0], uv[1])), 3)
+    texel = srgb_to_linear([int(x) for x in px])
+    out.update({"uv": [round(float(x), 4) for x in uv], "srgb": [int(x) for x in px], "linear": [round(float(x), 4) for x in texel]})
+    return uv, texel, out
+
 
 
 def split_and_loop(P, F, part):
@@ -156,33 +201,6 @@ def jaw_model(P, skin_rows, shapes, names, report):
     report["jaw"] = {"pointsRiding": int(J.sum()), "turnDegreesAtJawOpen1": round(ang, 2), "fitRmsMm": round(float(np.sqrt((res ** 2).sum(1).mean())) * 1000, 3),
                      "chinStepMm": [round(float(x) * 1000, 2) for x in dC.mean(0)], "share": {k: round(v, 4) for k, v in share.items()}, "slide": slide}
     return R, t, share, slide
-
-
-def odd_along(P, tris, pts, d):
-    """For each point: does a ray from it along d cross the triangles an odd number of times?"""
-    d = np.asarray(d, float); d = d / np.linalg.norm(d)
-    a = np.array([1.0, 0, 0]) if abs(d[0]) < 0.9 else np.array([0, 1.0, 0])
-    u = np.cross(d, a); u /= np.linalg.norm(u); v = np.cross(d, u)
-    T = P[tris]                                   # t,3,3
-    tu, tv, tw = T @ u, T @ v, T @ d
-    pu, pv, pw = pts @ u, pts @ v, pts @ d
-    lo_u, hi_u, lo_v, hi_v = pu.min(), pu.max(), pv.min(), pv.max()
-    near = (tu.max(1) >= lo_u) & (tu.min(1) <= hi_u) & (tv.max(1) >= lo_v) & (tv.min(1) <= hi_v) & (tw.max(1) >= pw.min())
-    tu, tv, tw = tu[near], tv[near], tw[near]
-    out = np.zeros(len(pts), dtype=np.int64)
-    ax, ay, bx, by, cx, cy = tu[:, 0], tv[:, 0], tu[:, 1], tv[:, 1], tu[:, 2], tv[:, 2]
-    area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
-    ok = np.abs(area) > 1e-18
-    for s in range(0, len(pts), 256):
-        px, py, pz = pu[s:s + 256, None], pv[s:s + 256, None], pw[s:s + 256, None]
-        with np.errstate(divide="ignore", invalid="ignore"):
-            w0 = ((bx - px) * (cy - py) - (cx - px) * (by - py)) / area
-            w1 = ((cx - px) * (ay - py) - (ax - px) * (cy - py)) / area
-        w2 = 1 - w0 - w1
-        hit = ok & (w0 >= 0) & (w1 >= 0) & (w2 >= 0)
-        z = w0 * tw[:, 0] + w1 * tw[:, 1] + w2 * tw[:, 2]
-        out[s:s + 256] = (hit & (z > pz)).sum(1)
-    return out % 2 == 1
 
 
 def main():
@@ -320,6 +338,8 @@ def main():
     newP = np.concatenate([P[used_rows], X, Q])
     new_part = np.concatenate([part[used_rows], pp, np.full(L, 5)])
     new_shapes = [np.concatenate([shapes[i][used_rows], dX[i], shapes[i][loop_rows]]) for i in range(len(names))]
+    if fit.get("makeRoom", True):
+        new_shapes = make_room(newP, newF, new_part, new_shapes, names, fit, report)
     # normals: the piece's own from its triangles; the loop's copies keep the skin's
     pn = vertex_normals(np.concatenate([X, Q]), np.concatenate([PF, band]))
     newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], A["NORMAL"][loop_rows]])
@@ -330,13 +350,8 @@ def main():
     texel = np.array(fit.get("texelLinear", [1, 1, 1]), float)
     if "texelLinear" not in fit:
         try:
-            from PIL import Image
             mat = g["materials"][draw["prim"]["material"]]
-            ti = mat["pbrMetallicRoughness"]["baseColorTexture"]["index"]
-            im = Image.open(io.BytesIO(glbio.image_bytes(g, bin_, g["textures"][ti]["source"]))).convert("RGB")
-            px = im.getpixel((min(im.width - 1, int(uv[0] * im.width)), min(im.height - 1, int(uv[1] * im.height))))
-            texel = srgb_to_linear(px)
-            report["texel"] = {"uv": [round(float(x), 4) for x in uv], "srgb": list(px), "linear": [round(float(x), 4) for x in texel]}
+            uv, texel, report["texel"] = pick_texel(g, bin_, mat, uv, moved="uv" not in fit)
         except Exception as e:  # no colour picture: the point colours stand alone
             report["texel"] = {"note": f"no colour picture read ({e}); point colours are written as they are"}
     gain = fit.get("colourGain", 1.0)

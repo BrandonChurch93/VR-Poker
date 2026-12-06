@@ -1,0 +1,57 @@
+{
+ "man": "sal",
+ "tier": "film",
+ "facesTried": 76,
+ "facesWithAPointInTheFlesh": 0,
+ "worst": {
+  "points": 0,
+  "deeper": 0,
+  "deepestMm": 0.0
+ },
+ "byFace": {},
+ "shapesTheGameDoesNotDrive": {
+  "note": "each at 1.0; outside bar 4, listed so that nobody is surprised",
+  "byShape": {
+   "mouthRight": {
+    "points": 8,
+    "deepestMm": 2.4,
+    "byPart": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 8
+    }
+   },
+   "mouthRollLower": {
+    "points": 172,
+    "deepestMm": 3.77,
+    "byPart": {
+     "1": 121,
+     "2": 34,
+     "3": 0,
+     "4": 17
+    }
+   },
+   "mouthRollUpper": {
+    "points": 2,
+    "deepestMm": 0.75,
+    "byPart": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 2
+    }
+   },
+   "tongueOut": {
+    "points": 13,
+    "deepestMm": 4.35,
+    "byPart": {
+     "1": 0,
+     "2": 0,
+     "3": 13,
+     "4": 0
+    }
+   }
+  }
+ }
+}

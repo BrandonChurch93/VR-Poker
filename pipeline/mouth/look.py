@@ -98,6 +98,18 @@ def look(draw, face, view, part, loop_rows, png=None, colour=None):
     oh = opening[:, cols].sum(0).astype(float); th = (opening & (seen == 1))[:, cols].sum(0).astype(float)
     out["middle"] = {"openingHeightPx": round(float(oh.mean()), 1), "upperTeethHeightPx": round(float(th.mean()), 1),
                      "upperTeethOverOpening": round(float(th.mean() / oh.mean()), 3) if oh.mean() > 0 else None}
+    # the upper row as the eye has it: the teeth told apart, and the line their lower edges make
+    up = opening & (seen == 1) & front
+    colsum = up.sum(0); has = np.nonzero(colsum > 0)[0]
+    if len(has):
+        span = colsum[has.min():has.max() + 1]
+        runs = np.diff(np.concatenate([[0], (span > 0).astype(int), [0]]))
+        low = np.array([np.nonzero(up[:, x])[0].max() for x in has], float)
+        # a tooth is a run of columns; between two teeth the lower edge rises (a notch) or the row is cut through
+        notch = (low[1:-1] < low[:-2] - 0.99) & (low[1:-1] < low[2:] - 0.99) if len(low) > 2 else np.array([])
+        out["upperRow"] = {"widthPx": int(has.max() - has.min() + 1), "piecesCutApart": int((runs == 1).sum()),
+                           "lowerEdgeSpanPx": round(float(low.max() - low.min()), 1), "lowerEdgeSpanMm": round(float((low.max() - low.min()) / mm), 2),
+                           "notchesInTheLowerEdge": int(np.count_nonzero(np.diff(np.concatenate([[0], (low < np.convolve(low, np.ones(5) / 5, mode="same") - 0.6).astype(int), [0]])) == 1))}
     if png:
         from PIL import Image
         col = colour if colour is not None else np.ones((len(P), 3))

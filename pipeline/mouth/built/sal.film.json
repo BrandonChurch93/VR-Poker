@@ -256,12 +256,37 @@
   }
  },
  "hollowFacesInward": {
-  "band": 0.916,
-  "ringsAsAuthored": 0.06
+  "band": 0.95,
+  "ringsAsAuthored": 0.065
+ },
+ "roomMade": {
+  "viseme_O": {
+   "into": "viseme_O",
+   "points": 3,
+   "farthestMm": 2.35,
+   "notCleared": 0
+  },
+  "viseme_U": {
+   "into": "viseme_U",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0
+  }
  },
  "texel": {
-  "uv": [
+  "hint": [
    0.9,
+   0.7091
+  ],
+  "hintSrgb": [
+   185,
+   179,
+   167
+  ],
+  "hintNormalBend": 0.776,
+  "normalBend": 0.075,
+  "uv": [
+   0.91,
    0.7091
   ],
   "srgb": [
@@ -275,11 +300,11 @@
    0.3864
   ]
  },
- "colourOverOne": 791,
+ "colourOverOne": 929,
  "after": {
   "triangles": 49140,
   "points": 26152,
-  "bytes": 5781192,
+  "bytes": 5781024,
   "pieceTriangles": 4231,
   "piecePoints": 2366,
   "bandTriangles": 119,

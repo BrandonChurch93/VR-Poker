@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+# What lies in the flesh: the count bar 4 is measured by, shared by fit_mouth.py (which makes room where a shape
+# carries the lips into the piece) and sweep.py (which counts what is left).
+import numpy as np
+from scipy.spatial import cKDTree
+
+# The largest weight the game gives each shape (the faces' owner's list, B1362; 1.0 where he named none).
+LARGEST = {"jawOpen": 0.749, "mouthShrugLower": 0.906, "mouthFrownLeft": 0.859, "mouthFrownRight": 0.859,
+           "viseme_DD": 0.851, "viseme_nn": 0.851, "viseme_CH": 0.851, "viseme_kk": 0.851, "viseme_SS": 0.851, "viseme_TH": 0.851,
+           "mouthPucker": 0.5, "mouthPressLeft": 0.384, "mouthPressRight": 0.384, "mouthUpperUpLeft": 0.349, "mouthUpperUpRight": 0.349,
+           "mouthStretchLeft": 0.263, "mouthStretchRight": 0.263, "mouthShrugUpper": 0.231, "mouthFunnel": 0.224, "mouthLeft": 0.145}
+PAIRS = ("mouthSmile", "mouthFrown", "mouthPress", "mouthUpperUp", "mouthLowerDown", "mouthStretch", "cheekSquint", "mouthDimple", "noseSneer")
+DEEPER_MM = 0.2
+
+
+def tri_dist(p, a, b, c):
+    """Distance from points p (n,3) to triangles a,b,c (n,3)."""
+    ab, ac, ap = b - a, c - a, p - a
+    d1, d2 = (ab * ap).sum(1), (ac * ap).sum(1)
+    d00, d01, d11 = (ab * ab).sum(1), (ab * ac).sum(1), (ac * ac).sum(1)
+    den = np.maximum(d00 * d11 - d01 * d01, 1e-30)
+    v = (d11 * d1 - d01 * d2) / den; w = (d00 * d2 - d01 * d1) / den
+    inside = (v >= 0) & (w >= 0) & (v + w <= 1)
+    q = a + ab * v[:, None] + ac * w[:, None]
+    best = np.where(inside, np.linalg.norm(p - q, axis=1), np.inf)
+    for s, e in ((a, b), (b, c), (c, a)):
+        se = e - s; t = np.clip(((p - s) * se).sum(1) / np.maximum((se * se).sum(1), 1e-30), 0, 1)
+        best = np.minimum(best, np.linalg.norm(p - (s + se * t[:, None]), axis=1))
+    return best
+
+
+def odd_along(P, tris, pts, d):
+    """For each point: does a ray from it along d cross the triangles an odd number of times?"""
+    d = np.asarray(d, float); d = d / np.linalg.norm(d)
+    a = np.array([1.0, 0, 0]) if abs(d[0]) < 0.9 else np.array([0, 1.0, 0])
+    u = np.cross(d, a); u /= np.linalg.norm(u); v = np.cross(d, u)
+    T = P[tris]                                   # t,3,3
+    tu, tv, tw = T @ u, T @ v, T @ d
+    pu, pv, pw = pts @ u, pts @ v, pts @ d
+    lo_u, hi_u, lo_v, hi_v = pu.min(), pu.max(), pv.min(), pv.max()
+    near = (tu.max(1) >= lo_u) & (tu.min(1) <= hi_u) & (tv.max(1) >= lo_v) & (tv.min(1) <= hi_v) & (tw.max(1) >= pw.min())
+    tu, tv, tw = tu[near], tv[near], tw[near]
+    out = np.zeros(len(pts), dtype=np.int64)
+    ax, ay, bx, by, cx, cy = tu[:, 0], tv[:, 0], tu[:, 1], tv[:, 1], tu[:, 2], tv[:, 2]
+    area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
+    ok = np.abs(area) > 1e-18
+    for s in range(0, len(pts), 256):
+        px, py, pz = pu[s:s + 256, None], pv[s:s + 256, None], pw[s:s + 256, None]
+        with np.errstate(divide="ignore", invalid="ignore"):
+            w0 = ((bx - px) * (cy - py) - (cx - px) * (by - py)) / area
+            w1 = ((cx - px) * (ay - py) - (ax - px) * (cy - py)) / area
+            w2 = 1 - w0 - w1
+            hit = ok & (w0 >= 0) & (w1 >= 0) & (w2 >= 0)
+            z = w0 * tw[:, 0] + w1 * tw[:, 1] + w2 * tw[:, 2]
+        out[s:s + 256] = (hit & (z > pz)).sum(1)
+    return out % 2 == 1
+
+
+# Mouth shapes the game's face code gives no weight to (they stand in no row of the faces' owner's list; the two rolls
+# are read by src/scenes/men/holds.tool.ts and src/scenes/sal/built/places.tool.ts to find the lips, never drawn).
+NOT_DRIVEN = ("mouthRollUpper", "mouthRollLower", "tongueOut", "mouthRight", "mouthClose", "jawForward", "jawLeft", "jawRight",
+              "mouthDimpleLeft", "mouthDimpleRight", "cheekPuff", "viseme_sil")
+
+
+def sweep_faces(names, fit, driven=True):
+    """The faces bar 4 is counted on: rest, each shape alone at its largest weight, the pairs, the fit's whole faces.
+    driven=False gives the shapes the game does not drive instead, each at 1.0."""
+    if not driven:
+        return {nm: {nm: 1.0} for nm in names if nm in NOT_DRIVEN}
+    faces = {"rest": {}}
+    for nm in names:
+        if nm not in NOT_DRIVEN:
+            faces[nm] = {nm: LARGEST.get(nm, 1.0)}
+    for base in PAIRS:
+        if base + "Left" in names and base + "Right" in names:
+            wgt = LARGEST.get(base + "Left", 1.0)
+            faces[base + " both"] = {base + "Left": wgt, base + "Right": wgt}
+    for nm, f in fit.get("faces", {}).items():
+        faces["face " + nm] = f
+    return faces
+
+
+def flesh_mask(P, soft, pts):
+    """Which of the points lie in the flesh: a ray to the front crosses the skin and the hollow an odd number of
+    times, and one of two rays tilted 4 degrees does too (as tests/faces.head.vince.test.ts counts)."""
+    out = np.zeros(len(pts), bool)
+    if not len(pts):
+        return out
+    idx = np.nonzero(odd_along(P, soft, pts, (0, 0, 1)))[0]
+    if len(idx):
+        xs = np.sign(pts[idx, 0]); xs[xs == 0] = 1
+        for sg in (1, -1):
+            mk = xs == sg
+            if mk.any():
+                q = pts[idx[mk]]
+                out[idx[mk]] = odd_along(P, soft, q, (0.05 * sg, 0.07, 1)) | odd_along(P, soft, q, (-0.05 * sg, -0.07, 1))
+    return out
+
+
+def through(P, soft, hard):
+    """The rows of `hard` in the flesh and how deep (mm) each lies under the nearest soft triangle."""
+    thr = hard[flesh_mask(P, soft, P[hard])]
+    if not len(thr):
+        return thr, np.array([])
+    cen = P[soft].mean(1); tree = cKDTree(cen)
+    _, near = tree.query(P[thr], k=min(24, len(soft)))
+    depth = np.full(len(thr), np.inf)
+    for j in range(near.shape[1]):
+        t = soft[near[:, j]]
+        depth = np.minimum(depth, tri_dist(P[thr], P[t[:, 0]], P[t[:, 1]], P[t[:, 2]]))
+    return thr, depth * 1000
+
+
+def make_room(newP, newF, new_part, new_shapes, names, fit, report):
+    """Where a shape at its largest weight carries the lips or cheeks into a tooth, the tongue or a gum, the piece
+    gives way: the point (a whole tooth together) steps toward the hollow's middle until it is clear, and that step is
+    added to the piece's own delta for the face's leading shape. The skin is never moved."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    soft = newF[np.isin(new_part[newF[:, 0]], (0, 5))]
+    hard = np.nonzero(np.isin(new_part, (1, 2, 3, 4)))[0]
+    tf = newF[np.isin(new_part[newF[:, 0]], (1, 2))]
+    n = len(newP)
+    _, lump = connected_components(coo_matrix((np.ones(len(tf) * 3), (tf.reshape(-1), tf[:, [1, 2, 0]].reshape(-1))), shape=(n, n)), directed=False)
+    is_tooth = np.isin(new_part, (1, 2))
+    made = {}
+    step_m, margin_m, far = 0.00025, fit.get("roomMarginMm", 0.6) * 0.001, 64
+    for nm, f in sweep_faces(names, fit).items():
+        ws = [(names.index(k), w) for k, w in f.items() if k in names and w > 0]
+        if not ws:
+            continue
+        lead, lead_w = max(ws, key=lambda iw: iw[1] * float(np.abs(new_shapes[iw[0]]).max()))
+        for _ in range(3):
+            P = newP.copy()
+            for i, w in ws:
+                P = P + w * new_shapes[i]
+            off = hard[flesh_mask(P, soft, P[hard])]
+            if not len(off):
+                break
+            cen = P[new_part == 5].mean(0)
+            d = cen - P[off]; d /= np.linalg.norm(d, axis=1)[:, None]
+            need = np.zeros(len(off)); left = np.ones(len(off), bool)
+            for k in range(1, far + 1):
+                ids = np.nonzero(left)[0]
+                still = flesh_mask(P, soft, P[off[ids]] + d[ids] * (k * step_m))
+                need[ids[~still]] = k * step_m + margin_m
+                left[ids[~still]] = False
+                if not left.any():
+                    break
+            need[left] = far * step_m
+            move = np.zeros((n, 3))
+            move[off] = d * need[:, None]
+            for lp in np.unique(lump[off[is_tooth[off]]]):
+                o = off[(lump[off] == lp) & is_tooth[off]]
+                move[(lump == lp) & is_tooth] = move[o[np.argmax(np.linalg.norm(move[o], axis=1))]]
+            new_shapes[lead] = new_shapes[lead] + move / lead_w
+            m = made.setdefault(nm, {"into": names[lead], "points": 0, "farthestMm": 0.0, "notCleared": 0})
+            m["points"] += int(len(off)); m["farthestMm"] = max(m["farthestMm"], round(float(need.max()) * 1000, 2)); m["notCleared"] = int(left.sum())
+    report["roomMade"] = made
+    return new_shapes

@@ -249,7 +249,32 @@
   "band": 0.925,
   "ringsAsAuthored": 0.0
  },
+ "roomMade": {
+  "viseme_aa": {
+   "into": "viseme_aa",
+   "points": 5,
+   "farthestMm": 5.35,
+   "notCleared": 0
+  },
+  "viseme_O": {
+   "into": "viseme_O",
+   "points": 3,
+   "farthestMm": 1.1,
+   "notCleared": 0
+  }
+ },
  "texel": {
+  "hint": [
+   0.9,
+   0.6007
+  ],
+  "hintSrgb": [
+   185,
+   179,
+   167
+  ],
+  "hintNormalBend": 0.0,
+  "normalBend": 0.0,
   "uv": [
    0.9,
    0.6007
@@ -265,7 +290,7 @@
    0.3864
   ]
  },
- "colourOverOne": 73,
+ "colourOverOne": 112,
  "after": {
   "triangles": 11566,
   "points": 6358,

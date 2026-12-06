@@ -33,7 +33,7 @@ LO_TEETH = [("central", 5.4, 9.0, 5.8, "incisor", 1.6), ("lateral", 5.9, 9.4, 6.
 GAP = 0.35  # between neighbours along the row
 
 # colours, linear
-TOOTH = np.array([0.80, 0.71, 0.54]); TOOTH_NECK = np.array([0.56, 0.43, 0.27]); TOOTH_BETWEEN = 0.62
+TOOTH = np.array([0.86, 0.79, 0.66]); TOOTH_NECK = np.array([0.60, 0.48, 0.33]); TOOTH_BETWEEN = 0.62
 GUM = np.array([0.42, 0.115, 0.105]); GUM_EDGE = np.array([0.30, 0.07, 0.065])
 TONGUE = np.array([0.50, 0.135, 0.125]); TONGUE_ROOT = np.array([0.16, 0.03, 0.03])
 HOLLOW_LIP = np.array([0.22, 0.045, 0.04]); HOLLOW_MID = np.array([0.10, 0.018, 0.016]); HOLLOW_THROAT = np.array([0.012, 0.002, 0.002])
@@ -134,6 +134,8 @@ def tooth(mesh, arch, s, spec, upper, tier, rng, front):
     cy, sy = math.cos(yaw), math.sin(yaw)
     for r in rows:
         v = prof["v"][r]; fw = prof["w"][r] * w * 0.5; fd = prof["d"][r] * d
+        if tier == "rough" and r == rows[-1] and kind in ("incisor", "premolar", "molar"):
+            fw *= 0.80  # with few rows the crown's corners are cut harder, so that each edge reads rounded
         pts, cols = [], []
         for k in range(n):
             if tier == "film":
@@ -213,7 +215,7 @@ def gum(mesh, arch, teeth, upper, tier):
         name, w, h, d, kind, edge_y = spec
         p0, tan, nor = arch.at(run)
         neck = edge_y + up * (h - (2.3 if between else 0.2))   # the gum comes down between the teeth
-        top = edge_y + up * (h + 8.5)
+        top = edge_y + up * (h + 5.0)
         sect = [(2.2, top + up * 1.5), (2.5, top - up * 3.5), (0.9, neck), (-d - 0.9, neck + up * 0.6), (-d - 3.2, top - up * 3.0), (-d - 5.5, top + up * 2.0)]
         if tier == "rough":
             sect = [sect[0], sect[2], sect[3], sect[5]]
@@ -313,9 +315,9 @@ TONGUE_BY_SHAPE = {
 # Rings from just behind the lips to the throat. Ring 1 wraps round the front of the two rows (the back of the lips
 # and cheeks); the rest are flat. z, half width, height above the origin, depth below it, squareness.
 HOLLOW_RINGS = [  # ring 0 is the head's own lip loop, made by fit_mouth.py
-    dict(z=4.2, a=33.0, up=19.5, dn=17.5, e=2.6, wrap=True),
-    dict(z=-24.0, a=33.0, up=22.5, dn=20.0, e=2.8, wrap=False),
-    dict(z=-37.0, a=33.5, up=23.5, dn=20.5, e=2.8, wrap=False),
+    dict(z=4.2, a=33.0, up=21.5, dn=20.0, e=3.0, wrap=True),
+    dict(z=-24.0, a=35.0, up=24.0, dn=22.0, e=3.2, wrap=False),
+    dict(z=-37.0, a=35.5, up=24.5, dn=22.5, e=3.2, wrap=False),
     dict(z=-52.0, a=30.0, up=21.5, dn=21.0, e=2.6, wrap=False),
     dict(z=-66.0, a=22.0, up=16.0, dn=19.0, e=2.2, wrap=False),
 ]

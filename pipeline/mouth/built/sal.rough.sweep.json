@@ -1,0 +1,47 @@
+{
+ "man": "sal",
+ "tier": "rough",
+ "facesTried": 76,
+ "facesWithAPointInTheFlesh": 0,
+ "worst": {
+  "points": 0,
+  "deeper": 0,
+  "deepestMm": 0.0
+ },
+ "byFace": {},
+ "shapesTheGameDoesNotDrive": {
+  "note": "each at 1.0; outside bar 4, listed so that nobody is surprised",
+  "byShape": {
+   "mouthRight": {
+    "points": 2,
+    "deepestMm": 1.76,
+    "byPart": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 2
+    }
+   },
+   "mouthRollLower": {
+    "points": 39,
+    "deepestMm": 4.34,
+    "byPart": {
+     "1": 26,
+     "2": 4,
+     "3": 0,
+     "4": 9
+    }
+   },
+   "tongueOut": {
+    "points": 7,
+    "deepestMm": 4.31,
+    "byPart": {
+     "1": 0,
+     "2": 0,
+     "3": 7,
+     "4": 0
+    }
+   }
+  }
+ }
+}

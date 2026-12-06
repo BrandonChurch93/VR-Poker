@@ -18,6 +18,13 @@
    "openingHeightPx": 1.2,
    "upperTeethHeightPx": 1.1,
    "upperTeethOverOpening": 0.923
+  },
+  "upperRow": {
+   "widthPx": 54,
+   "piecesCutApart": 5,
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 2.28,
+   "notchesInTheLowerEdge": 0
   }
  },
  "rest.front": {
@@ -39,6 +46,13 @@
    "openingHeightPx": 2.6,
    "upperTeethHeightPx": 2.2,
    "upperTeethOverOpening": 0.87
+  },
+  "upperRow": {
+   "widthPx": 110,
+   "piecesCutApart": 5,
+   "lowerEdgeSpanPx": 7.0,
+   "lowerEdgeSpanMm": 2.66,
+   "notchesInTheLowerEdge": 1
   }
  },
  "rest.left34": {
@@ -60,6 +74,13 @@
    "openingHeightPx": 4.0,
    "upperTeethHeightPx": 3.1,
    "upperTeethOverOpening": 0.783
+  },
+  "upperRow": {
+   "widthPx": 92,
+   "piecesCutApart": 3,
+   "lowerEdgeSpanPx": 5.0,
+   "lowerEdgeSpanMm": 1.9,
+   "notchesInTheLowerEdge": 1
   }
  },
  "rest.right34": {
@@ -81,6 +102,13 @@
    "openingHeightPx": 1.9,
    "upperTeethHeightPx": 1.9,
    "upperTeethOverOpening": 0.975
+  },
+  "upperRow": {
+   "widthPx": 26,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 2.0,
+   "lowerEdgeSpanMm": 0.76,
+   "notchesInTheLowerEdge": 0
   }
  },
  "smile.seat": {
@@ -92,16 +120,23 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 1.317,
   "shows": {
-   "upperTeeth": 879,
+   "upperTeeth": 869,
    "lowerTeeth": 0,
-   "tongue": 231,
-   "gums": 474,
-   "hollow": 244
+   "tongue": 236,
+   "gums": 475,
+   "hollow": 248
   },
   "middle": {
    "openingHeightPx": 22.1,
-   "upperTeethHeightPx": 13.0,
-   "upperTeethOverOpening": 0.588
+   "upperTeethHeightPx": 12.7,
+   "upperTeethOverOpening": 0.576
+  },
+  "upperRow": {
+   "widthPx": 78,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 15.0,
+   "lowerEdgeSpanMm": 11.39,
+   "notchesInTheLowerEdge": 5
   }
  },
  "smile.front": {
@@ -113,37 +148,51 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 3520,
+   "upperTeeth": 3475,
    "lowerTeeth": 0,
    "tongue": 752,
-   "gums": 1995,
-   "hollow": 1092
+   "gums": 1992,
+   "hollow": 1140
   },
   "middle": {
    "openingHeightPx": 44.4,
-   "upperTeethHeightPx": 26.4,
-   "upperTeethOverOpening": 0.594
+   "upperTeethHeightPx": 25.6,
+   "upperTeethOverOpening": 0.577
+  },
+  "upperRow": {
+   "widthPx": 152,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 30.0,
+   "lowerEdgeSpanMm": 11.39,
+   "notchesInTheLowerEdge": 4
   }
  },
  "smile.left34": {
   "pieceSeenOutsideTheLipsOutline": 0,
-  "openingPixels": 5553,
+  "openingPixels": 5550,
   "nothing": 0,
   "backOfATriangle": 0,
   "skinBehind": 0,
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 2513,
+   "upperTeeth": 2489,
    "lowerTeeth": 0,
    "tongue": 0,
-   "gums": 1469,
-   "hollow": 1571
+   "gums": 1453,
+   "hollow": 1608
   },
   "middle": {
    "openingHeightPx": 48.8,
-   "upperTeethHeightPx": 31.7,
-   "upperTeethOverOpening": 0.649
+   "upperTeethHeightPx": 31.2,
+   "upperTeethOverOpening": 0.64
+  },
+  "upperRow": {
+   "widthPx": 108,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 30.0,
+   "lowerEdgeSpanMm": 11.39,
+   "notchesInTheLowerEdge": 4
   }
  },
  "smile.right34": {
@@ -155,16 +204,23 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 1830,
+   "upperTeeth": 1818,
    "lowerTeeth": 0,
    "tongue": 0,
-   "gums": 1498,
-   "hollow": 2063
+   "gums": 1368,
+   "hollow": 2205
   },
   "middle": {
    "openingHeightPx": 44.0,
-   "upperTeethHeightPx": 30.8,
-   "upperTeethOverOpening": 0.7
+   "upperTeethHeightPx": 30.4,
+   "upperTeethOverOpening": 0.69
+  },
+  "upperRow": {
+   "widthPx": 77,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 28.0,
+   "lowerEdgeSpanMm": 10.63,
+   "notchesInTheLowerEdge": 3
   }
  },
  "laugh.seat": {
@@ -176,58 +232,79 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 1.317,
   "shows": {
-   "upperTeeth": 1026,
-   "lowerTeeth": 6,
-   "tongue": 311,
-   "gums": 401,
-   "hollow": 1348
+   "upperTeeth": 1015,
+   "lowerTeeth": 4,
+   "tongue": 313,
+   "gums": 407,
+   "hollow": 1353
   },
   "middle": {
    "openingHeightPx": 37.8,
-   "upperTeethHeightPx": 10.5,
-   "upperTeethOverOpening": 0.279
+   "upperTeethHeightPx": 10.2,
+   "upperTeethOverOpening": 0.269
+  },
+  "upperRow": {
+   "widthPx": 89,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 11.0,
+   "lowerEdgeSpanMm": 8.35,
+   "notchesInTheLowerEdge": 7
   }
  },
  "laugh.front": {
   "pieceSeenOutsideTheLipsOutline": 0,
-  "openingPixels": 12479,
+  "openingPixels": 12477,
   "nothing": 0,
   "backOfATriangle": 0,
   "skinBehind": 0,
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 4192,
-   "lowerTeeth": 9,
-   "tongue": 870,
-   "gums": 1734,
-   "hollow": 5674
+   "upperTeeth": 4139,
+   "lowerTeeth": 8,
+   "tongue": 871,
+   "gums": 1737,
+   "hollow": 5722
   },
   "middle": {
    "openingHeightPx": 76.5,
-   "upperTeethHeightPx": 22.1,
-   "upperTeethOverOpening": 0.289
+   "upperTeethHeightPx": 21.1,
+   "upperTeethOverOpening": 0.276
+  },
+  "upperRow": {
+   "widthPx": 178,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 23.0,
+   "lowerEdgeSpanMm": 8.73,
+   "notchesInTheLowerEdge": 7
   }
  },
  "laugh.left34": {
   "pieceSeenOutsideTheLipsOutline": 0,
-  "openingPixels": 9390,
+  "openingPixels": 9389,
   "nothing": 0,
   "backOfATriangle": 0,
   "skinBehind": 0,
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 2982,
+   "upperTeeth": 2953,
    "lowerTeeth": 39,
    "tongue": 0,
-   "gums": 1322,
-   "hollow": 5047
+   "gums": 1297,
+   "hollow": 5100
   },
   "middle": {
    "openingHeightPx": 81.1,
-   "upperTeethHeightPx": 30.5,
-   "upperTeethOverOpening": 0.376
+   "upperTeethHeightPx": 30.0,
+   "upperTeethOverOpening": 0.371
+  },
+  "upperRow": {
+   "widthPx": 125,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 25.0,
+   "lowerEdgeSpanMm": 9.49,
+   "notchesInTheLowerEdge": 6
   }
  },
  "laugh.right34": {
@@ -239,16 +316,23 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 2429,
-   "lowerTeeth": 36,
+   "upperTeeth": 2403,
+   "lowerTeeth": 35,
    "tongue": 0,
-   "gums": 1800,
-   "hollow": 4891
+   "gums": 1556,
+   "hollow": 5162
   },
   "middle": {
    "openingHeightPx": 75.9,
-   "upperTeethHeightPx": 26.5,
-   "upperTeethOverOpening": 0.349
+   "upperTeethHeightPx": 26.1,
+   "upperTeethOverOpening": 0.344
+  },
+  "upperRow": {
+   "widthPx": 116,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 29.0,
+   "lowerEdgeSpanMm": 11.01,
+   "notchesInTheLowerEdge": 7
   }
  },
  "aaWidest.seat": {
@@ -260,16 +344,23 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 1.317,
   "shows": {
-   "upperTeeth": 479,
+   "upperTeeth": 465,
    "lowerTeeth": 0,
    "tongue": 92,
    "gums": 0,
-   "hollow": 1977
+   "hollow": 1991
   },
   "middle": {
    "openingHeightPx": 62.7,
-   "upperTeethHeightPx": 8.7,
-   "upperTeethOverOpening": 0.139
+   "upperTeethHeightPx": 8.2,
+   "upperTeethOverOpening": 0.13
+  },
+  "upperRow": {
+   "widthPx": 64,
+   "piecesCutApart": 3,
+   "lowerEdgeSpanPx": 7.0,
+   "lowerEdgeSpanMm": 5.32,
+   "notchesInTheLowerEdge": 5
   }
  },
  "aaWidest.front": {
@@ -281,16 +372,23 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 2023,
+   "upperTeeth": 1982,
    "lowerTeeth": 0,
    "tongue": 231,
    "gums": 0,
-   "hollow": 8090
+   "hollow": 8131
   },
   "middle": {
    "openingHeightPx": 128.0,
-   "upperTeethHeightPx": 18.0,
-   "upperTeethOverOpening": 0.141
+   "upperTeethHeightPx": 17.4,
+   "upperTeethOverOpening": 0.136
+  },
+  "upperRow": {
+   "widthPx": 130,
+   "piecesCutApart": 3,
+   "lowerEdgeSpanPx": 15.0,
+   "lowerEdgeSpanMm": 5.7,
+   "notchesInTheLowerEdge": 6
   }
  },
  "aaWidest.left34": {
@@ -302,20 +400,27 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 784,
+   "upperTeeth": 774,
    "lowerTeeth": 1,
    "tongue": 0,
    "gums": 0,
-   "hollow": 4945
+   "hollow": 4955
   },
   "middle": {
    "openingHeightPx": 99.0,
-   "upperTeethHeightPx": 12.6,
-   "upperTeethOverOpening": 0.128
+   "upperTeethHeightPx": 12.3,
+   "upperTeethOverOpening": 0.125
+  },
+  "upperRow": {
+   "widthPx": 53,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 9.0,
+   "lowerEdgeSpanMm": 3.42,
+   "notchesInTheLowerEdge": 4
   }
  },
  "aaWidest.right34": {
-  "pieceSeenOutsideTheLipsOutline": 22,
+  "pieceSeenOutsideTheLipsOutline": 25,
   "openingPixels": 8927,
   "nothing": 0,
   "backOfATriangle": 0,
@@ -323,16 +428,23 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 1701,
-   "lowerTeeth": 16,
+   "upperTeeth": 1675,
+   "lowerTeeth": 15,
    "tongue": 0,
    "gums": 0,
-   "hollow": 7210
+   "hollow": 7237
   },
   "middle": {
    "openingHeightPx": 121.6,
-   "upperTeethHeightPx": 18.8,
-   "upperTeethOverOpening": 0.154
+   "upperTeethHeightPx": 18.5,
+   "upperTeethOverOpening": 0.152
+  },
+  "upperRow": {
+   "widthPx": 112,
+   "piecesCutApart": 3,
+   "lowerEdgeSpanPx": 18.0,
+   "lowerEdgeSpanMm": 6.83,
+   "notchesInTheLowerEdge": 5
   }
  }
 }
