@@ -5,8 +5,9 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { faceStep } from "../core/tick";
 import { lineAt, lineMood } from "./line";
-import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_SHAKE_PITCH_LID_BY_MAN, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick } from "./live";
+import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
+import { applyLidRule } from "./lids";
 import { lookMarkedAt, valuesAt } from "./performance";
 import { restOf } from "./rest";
 import type { Face, FaceInput } from "./types";
@@ -137,16 +138,25 @@ export const faceAt = (input: FaceInput): Face => {
       else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
     }
   }
+  // B1771 (3): Cap whole downward head pitch (body pose + our head pitch) to <= MAX_DOWN_HEAD_PITCH_DEG (25.0 deg).
+  if (input.seat && pitch > 0) {
+    const sf = input.seat.forward;
+    const bodyDownPitch = Math.atan2(-sf[1], Math.hypot(sf[0], sf[2]));
+    const maxDown = Math.max(0, MAX_DOWN_HEAD_PITCH_DEG * RAD - bodyDownPitch);
+    if (pitch > maxDown) pitch = maxDown;
+  }
   // B1151 (3): Per-man laugh-shake lid floor flag from live.ts (no man's name in face.ts).
   const lidPitch = laughSoundActive && !LAUGH_SHAKE_PITCH_LID_BY_MAN[man] ? pitch - headPitch : pitch;
   const pitchLid = lidPitch > 0 ? Math.min(PITCH_LID_MAX, lidPitch * PITCH_LID_PER_RAD) : 0;
 
-  // Lids. A blink always goes through, downward head pitch carries the upper lids with the dip (combined by the largest with blinks and laugh lids), and a wide eye gives way to a blink.
-  const lidFloor = Math.max(blink, pitchLid);
-  for (const [name, shut] of [["eyeBlinkLeft", numbers.blinkShutAt.left], ["eyeBlinkRight", numbers.blinkShutAt.right]] as const) {
-    if (name in shapes) shapes[name] = Math.max(shapes[name]!, lidFloor * shut);
-  }
-  for (const name of ["eyeWideLeft", "eyeWideRight"]) if (name in shapes) shapes[name] = shapes[name]! * (1 - blink);
+  // Lids (B1744 (6)): single-place lid rule.
+  applyLidRule(shapes, {
+    man,
+    blink,
+    pitchLid,
+    blinkShutAt: numbers.blinkShutAt,
+    hasLine: !laughSoundActive && lineValues !== null && line.ease < 1,
+  });
   // Kept inside what the face can do.
   for (const name of names) {
     const v = shapes[name]!;

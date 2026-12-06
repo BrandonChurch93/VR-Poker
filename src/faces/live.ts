@@ -339,6 +339,12 @@ export const turnTo = (seat: Seat, point: Vec3): Turn & { x: number; z: number }
   return { yaw: Math.atan2(x, z), pitch: Math.atan2(-y, Math.hypot(x, z)), x, z };
 };
 
+/** B1744 (7) u1 FIRM: the head takes half of the upward angle to the seat. */
+export const UPWARD_HEAD_SHARE = 0.5;
+
+/** B1771 (3) / B1811 (4): Cap the head's whole downward pitch (body pose + our look) to <= 30.0 deg below level. */
+export const MAX_DOWN_HEAD_PITCH_DEG = 30.0;
+
 const headShareOf = (g: number, comfort: number, max: number, share: number): number => {
   const mag = Math.abs(g);
   return Math.sign(g) * Math.min(max, Math.max(share * mag, mag - comfort));
@@ -425,11 +431,13 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
     const over = Math.abs(yaw) - L.shoulderFromDegrees * RAD;
     return over > 0 ? Math.sign(yaw) * Math.min(L.shoulderMaxDegrees * RAD, over * L.shoulderShare) : 0;
   };
+  const bodyDownPitch = Math.atan2(-seat.forward[1], Math.hypot(seat.forward[0], seat.forward[2]));
+  const maxHeadDown = Math.min(L.headMaxDegrees.down * RAD, Math.max(0, MAX_DOWN_HEAD_PITCH_DEG * RAD - bodyDownPitch));
   const headOf = (g: Turn) => {
     const s = shouldersOf(g.yaw);
     return {
       yaw: headShareOf(g.yaw - s, L.eyeComfortDegrees.yaw * RAD, L.headMaxDegrees.yaw * RAD, L.headShare),
-      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, L.headMaxDegrees.down * RAD, L.headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, L.headShare),
+      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, maxHeadDown, L.headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
     };
   };
   let shoulders: { yaw: number };
@@ -595,7 +603,8 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       cheekSquintRight: 0.32,
       browOuterUpLeft: 0.0,
       browOuterUpRight: 0.0,
-      browInnerUp: 0.0,
+      // B1771 (2): Vince's laugh takes browInnerUp 0.90 (level inner brow, not lowered).
+      browInnerUp: 0.90,
       // B1340 (3): browDown in the laugh goes to 0 for Sal and Vince as a step (not the end).
       browDownLeft: 0.0,
       browDownRight: 0.0,

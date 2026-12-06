@@ -105,7 +105,8 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
     expect(shapes.browDownRight ?? 0).toBe(0);
     expect(shapes.browOuterUpLeft ?? 0).toBe(0);
     expect(shapes.browOuterUpRight ?? 0).toBe(0);
-    expect(shapes.browInnerUp ?? 0).toBe(0);
+    // B1771 (2): Vince's laugh takes browInnerUp 0.90.
+    expect(shapes.browInnerUp ?? 0).toBeCloseTo(0.90, 2);
   });
 
   // B1493 (4) & B1550 (3): Vince laugh peak chin drop within 15% of F2's ([0.0806, 0.1091] IOD) and front teeth rows gap within 0.03 of F2's 0.151 ([0.121, 0.181] IOD) on both tiers.
