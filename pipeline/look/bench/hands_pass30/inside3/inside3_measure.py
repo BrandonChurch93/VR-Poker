@@ -3,7 +3,7 @@
 The tube's third way (B1012): each still before the trial beside the still at the trial's commit, both drawn on a scratch
 merge with the heads' branch. Reads the PNG stills' own pixels, writes inside3_measure.json, a JPEG (quality 90) of every
 still with its record (the PNG's sha256 added) and a 3x pair of each box (JPEG, looked at, not measured)."""
-import hashlib, json, os, sys
+import hashlib, json, os, subprocess, sys
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,6 +24,13 @@ def keep(folder, name, tag):
     Image.open(src).convert("RGB").save(os.path.join(HERE, dst), quality=90)
     rec = json.load(open(src + ".record.json"))
     rec["pngSha256"] = sha
+    # the still's tool on the heads' tree writes the commit short: the full name and its two parents, read from the tree it was drawn in
+    try:
+        full = subprocess.run(["git", "-C", folder, "rev-list", "--parents", "-n", "1", str(rec.get("commit", "")).split("+")[0]], capture_output=True, text=True).stdout.split()
+        if full:
+            rec["commitFull"] = full[0]
+            if len(full) == 3: rec["scratchMerge"] = {"never pushed": True, "the hands' commit": full[1], "the heads' branch (origin agent/tripo-heads-in-game)": full[2]}
+    except Exception: pass
     rec["jpeg"] = "this file is the PNG still saved as JPEG at quality 90; the numbers in inside3_measure.json are read from the PNG"
     json.dump(rec, open(os.path.join(HERE, dst + ".record.json"), "w"), indent=1)
     return dst, sha, rec
@@ -47,7 +54,7 @@ for name in names:
     ca, cb = cloth(A), cloth(B)
     dark = lambda a: int((cloth(a) & (a.sum(axis=2) < 30)).sum())
     row = {
-        "before": fb, "before_png_sha256": sb, "before_commit": rb.get("commit"), "after": fa, "after_png_sha256": sa, "after_commit": ra.get("commit"),
+        "before": fb, "before_png_sha256": sb, "before_commit": rb.get("commitFull", rb.get("commit")), "after": fa, "after_png_sha256": sa, "after_commit": ra.get("commitFull", ra.get("commit")),
         "seed": ra.get("seed"), "frame": ra.get("frame"), "tier": ra.get("tier"), "size": [int(w), int(h)],
         "draws_a_sample": {"before": rb.get("stats", {}).get("perSample", {}).get("calls"), "after": ra.get("stats", {}).get("perSample", {}).get("calls")},
         "triangles_a_sample": {"before": rb.get("stats", {}).get("perSample", {}).get("triangles"), "after": ra.get("stats", {}).get("perSample", {}).get("triangles")},
