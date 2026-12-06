@@ -78,10 +78,10 @@
   }
  },
  "toothpick": {
-  "note": "pick_seat.py. Lead's B1653 (2)(d), B1678 (3): the stick lies on the lower lip inside a band and not in it, its inner end behind the upper row's lower edge. The page lays it by a move only, so it keeps one direction: headingDeg toward his left from straight ahead, downDeg down toward its outer end. radiusMm, lengthMm, taperMm, sides: the stick's own shape (F2's stick reads about 0.06 of the mouth's width thick, with a taper over the outer two fifths of what shows); colour: its base colour, linear, RECKONED from F2's lit stick (about 228, 185, 150 of 255) over what the room's light made of the old colour at the mouth; the old head's stick was 1.3 mm in radius and 0.672, 0.402, 0.162. squeezeLower: between shut lips the stick sinks in both, this share of the way into the lower. restXMm: where along the lower lip's rim, at rest, the patch stands that it is held over; innerMm: how far inward of the patch its inner tip stands; restOnMm: how far from the lower jaw's skin it is let down to (under 0: in it). faceWeight: what a face of the list weighs to one shape alone when the rides are fitted. The faces fitted: presets.json's, and each of faces here at each share of facesAt (the laugh with jawOpen at 0.50 and its quarters, as it rises).",
+  "note": "pick_seat.py. Lead's B1653 (2)(d), B1678 (3): the stick lies on the lower lip inside a band and not in it, its inner end behind the upper row's lower edge. The page lays it by a move only, so it keeps one direction: headingDeg toward his left from straight ahead, downDeg down toward its outer end. radiusMm, lengthMm, taperMm, sides: the stick's own shape (F2's stick reads about 0.06 of the mouth's width thick, with a taper over the outer two fifths of what shows); colour: its base colour, linear, RECKONED from F2's lit stick (about 228, 185, 150 of 255) over what the room's light made of the old colour at the mouth; the old head's stick was 1.3 mm in radius and 0.672, 0.402, 0.162. squeezeLower: between shut lips the stick sinks in both, this share of the way into the lower. restXMm: where along the lower lip's rim, at rest, the patch stands that it is held over; innerMm: how far inward of the patch its inner tip stands; restOnMm: how far from the lower jaw's skin it is let down to (under 0: in it). faceWeight: what a face of the list weighs to one shape alone when the rides are fitted. The faces fitted: presets.json's, and each of faces here at each share of facesAt (the laugh with jawOpen at 0.50 and its quarters, as it rises). B1737 (2): the ride follows the lower lip's corner, not the upper row: by F2 the stick comes out over the lower lip with its inner end in the dark under the upper teeth. So the stick is short: innerMm 4.5 inside the patch (in front of the teeth at rise 0, under the upper row at the laugh's peak) and lengthMm 47 (42.5 outside, where 44 read rough's outside length over F2's give). holdNearMm, holdSlideMm: between shut lips that stand beside so short a stick (the upper lip's showing skin under holdNearMm from it and not on it; MEASURED on rough's scowl, 1.41 mm clear) the stick is slid in along itself, a quarter of a mm at a time and holdSlideMm at most, until the upper lip holds it.",
   "headingDeg": 45.0,
   "downDeg": 31.0,
-  "lengthMm": 82.0,
+  "lengthMm": 47.0,
   "radiusMm": 3.0,
   "taperMm": 27.0,
   "sides": 12,
@@ -90,7 +90,9 @@
   "squeezeLower": 0.2,
   "restXMm": 23.0,
   "patchMm": 3.0,
-  "innerMm": 38.0,
+  "innerMm": 4.5,
+  "holdNearMm": 3.0,
+  "holdSlideMm": 3.0,
   "restOnMm": -0.1,
   "faceWeight": 100.0,
   "proof": {"mmPerPx6x": 0.1873, "f2MmPerPx": 0.6064, "f2MouthPx": {"laugh": [1825, 580], "rest": [625, 570], "scowl": [625, 1466], "sideEye": [1825, 1466]}},

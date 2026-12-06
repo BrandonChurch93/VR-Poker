@@ -163,20 +163,28 @@ def seat(head, cfg, faces, say=None):
         """The inner tip's place in a face: over the patch, let down square to the stick onto the lower jaw's skin."""
         Q = head.posed(W); a0 = Q[patch].mean(0) - d * inner
 
-        def cl(s_):
-            return clearance(a0[None] + n[None] * s_ + d[None] * ts[:, None], Q, low, rad)[0]
-        s_ = 0.012
-        while s_ > -0.006 and cl(s_ - 0.0005) >= want:
-            s_ -= 0.0005
-        lo_, hi_ = s_ - 0.0005, s_
-        for _ in range(14):
-            mid = (lo_ + hi_) / 2
-            if cl(mid) >= want:
-                hi_ = mid
-            else:
-                lo_ = mid
+        def down(a0):
+            def cl(s_):
+                return clearance(a0[None] + n[None] * s_ + d[None] * ts[:, None], Q, low, rad)[0]
+            s_ = 0.012
+            while s_ > -0.006 and cl(s_ - 0.0005) >= want:
+                s_ -= 0.0005
+            lo_, hi_ = s_ - 0.0005, s_
+            for _ in range(14):
+                mid = (lo_ + hi_) / 2
+                if cl(mid) >= want:
+                    hi_ = mid
+                else:
+                    lo_ = mid
+            return lo_, hi_
+        lo_, hi_ = down(a0)
         # between shut lips: the upper lip is in the way, so the stick sinks in both, squeezeLower of the way into the lower
         X = lambda s__: a0[None] + n[None] * s__ + d[None] * ts[:, None]
+        # lips that stand shut beside a short stick (the upper lip's showing skin under holdNearMm from it and not on it):
+        # the stick is slid in along itself, a quarter of a mm at a time and holdSlideMm at most, until the upper lip holds it
+        cu = clearance(X(hi_), Q, upp, rad)[0]; k_ = 0
+        while want <= cu < cfg.get("holdNearMm", 0.0) * 1e-3 and (k_ + 1) * 0.00025 <= cfg.get("holdSlideMm", 0.0) * 1e-3 + 1e-12:
+            k_ += 1; a0 = Q[patch].mean(0) - d * (inner + k_ * 0.00025); lo_, hi_ = down(a0); cu = clearance(X(hi_), Q, upp, rad)[0]
         if clearance(X(hi_), Q, upp, rad)[0] < want:
             g = lambda s__: (1 - q) * clearance(X(s__), Q, low, rad)[0] - q * clearance(X(s__), Q, upp, rad)[0]
             lo_ = hi_ - 2.5 * rad
