@@ -1729,3 +1729,25 @@ Free disk 2663 MB. Heads' hash drawn from: 75462fa5 (no picture drawn on an olde
 - B1449 (3), the touch change 60915cd3, a scratch read on the branch before it (5878a050): a chain over game, talk,
   shop, hands and things on every tick: hand.whole seed 2 6,840 ticks d6053413f789eb42; night.first seed 2 by the
   hands 30,000 ticks ffca963c3ca0e5d7; shop.lighter 3,000 ticks 9ea3ded0cd5202b5. The same read after it: not yet.
+
+## 5:15 AM MT, Dec 6: the 13 nights on 4df7c1f7; the five cases on the table's own answer written (local)
+
+Free disk 2643 MB. Heads' hash drawn from: no picture drawn in this stretch; the tests' merge is on the heads' 4bd5686b.
+
+- MEASURED, the 13 nights on 4df7c1f7 (a scratch read, the list read): 13 of 13 over (8,556 to 48,646 ticks); orders
+  sent away by the guard 2 (seed 18: 1 of 40 orders; seed 93: 1 of 35); things named for the take-off 50, taken off
+  50; the longest any order was in the queue 4,523 ticks (seed 18, quarters). Seed 17 ends with no take-off.
+- Local 62572c0b (over 7b742622, afa34036, fc2833d2; not pushed): tests/shop.takeoff-table.test.ts holds the five
+  cases on the table's own answer (B1454, 1); tests/shop.takeoff-full.test.ts is folded into it. MEASURED on the
+  file alone on fc2833d2 + 0e2b90f1 + the heads' 75462fa5: 17 of 17 (75.90 s), 0 skipped, 0 expected failures.
+  Pinned: (2) taking_payment 3,946, handed over 4,175, 0 dropped; (3) paid 2,776, the reach 4,062, handed over 4,290,
+  6 things standing; (4) 0 dropped by the guard; (5) one dart off by Sal's hand 2,252 to 2,480, two orders by the
+  floor on 2,480, the third darts handed over by 2,708, night_ended 6,971 with 0 dollars, nothing given back; paid
+  200, handed over 200 by the menu, given back 0.
+- NOT pinned, for the lead: (1) the wait through the game's own spend leaves 7 things: the lighter is named for
+  Sal's hand on 3,260, the tick the head begins to turn away, and is off by 3,488; on 3,489 the floor sends the
+  whiskey bottle away unseen and the reach begins. The lighter alone made no room; the whiskey bottle alone would
+  have (8 stand on a table that gives no thing). And the camera named for the flare 601 ticks after its hand-over.
+- The join's newest tree is now fab0663b (next10), the heads' tip 4bd5686b, the table's tip 1964c58b. The whole read
+  of 62572c0b started 5:15 AM MT on 7472cfaa (62572c0b + the table's 0e2b90f1 + fab0663b) and then on 95a7d065
+  (62572c0b + 0e2b90f1 + the heads' 4bd5686b). The ten and 13 nights above are on 4df7c1f7 (the join's 1a2f2a5c).
