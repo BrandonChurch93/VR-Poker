@@ -1,0 +1,195 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/ring_parted.py",
+ "what": "the iris ring against the pupil and, on the picture's left eye, against the nose corner's shade, from the seat at 26.3 degrees upright (the number handed to setCamera, 3.0 times), the look held on the player, the page's own eye shapes; read as the readers of sheet e3 read it",
+ "bars": {
+  "ringOverPupilAtLeast": 25,
+  "onFilmRingFromTheNoseCornersShadeAtLeast": 10,
+  "from_": "the lead, B1844 (3)"
+ },
+ "tiers": {
+  "film": {
+   "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+   "named": {
+    "still": "x6.film.png",
+    "sha256": "b89a15b78ec6e9796047818c8c59612f75ef14c2c827ea4389657f963693d81c"
+   },
+   "marked": {
+    "still": "wb26.film.png",
+    "sha256": "9f898217cbb9bc35edb29e4d1aea37562adb8d3d360ef8886aa94d86d16e2f52",
+    "headSha256": "188bd9522e160c627e5c082fc0121a87b061a42e2cd6e04391fb337eed8a40c1"
+   },
+   "checkout": {
+    "commit": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
+    "parents": [
+     "cd4c894d173bfb42b798d559d29b52b348d6e5d4"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "markedStillsCheckout": {
+    "commit": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
+    "parents": [
+     "cd4c894d173bfb42b798d559d29b52b348d6e5d4"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=film&w=1280&h=720",
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+   "eyeShapesThePageHadSetAtTheStill": {
+    "eyeBlinkLeft": 0.0101,
+    "eyeLookDownLeft": 0.114,
+    "eyeLookOutLeft": 0.4296,
+    "eyeBlinkRight": 0.0101,
+    "eyeLookDownRight": 0.114,
+    "eyeLookInRight": 0.5989
+   },
+   "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+   "namedStillsHeadSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+   "markedStillsHeadSha256": "188bd9522e160c627e5c082fc0121a87b061a42e2cd6e04391fb337eed8a40c1",
+   "eyesFromThePicturesLeft": [
+    {
+     "pupilsMiddlePx": [
+      590.7,
+      318.7
+     ],
+     "pupilPx": 99,
+     "pupilRadiusPx": 5.61,
+     "pupilLum": 0.2,
+     "pupilPxRead": 21,
+     "ringLum": 34.1,
+     "ringPxRead": 21,
+     "ringLumLeftPart": 34.8,
+     "ringLumRightPart": 33.1,
+     "ringOverPupil": 33.9,
+     "noseSide": {
+      "ringLum": 37.6,
+      "ringPx": 8,
+      "cornerLum": 40.1,
+      "cornerPx": 8,
+      "cornerPxThatAreBallInTheMarkedStill": 0,
+      "ringFromCorner": 2.5
+     }
+    },
+    {
+     "pupilsMiddlePx": [
+      704.6,
+      315.8
+     ],
+     "pupilPx": 118,
+     "pupilRadiusPx": 6.13,
+     "pupilLum": 0.0,
+     "pupilPxRead": 22,
+     "ringLum": 27.0,
+     "ringPxRead": 23,
+     "ringLumLeftPart": 28.5,
+     "ringLumRightPart": 24.6,
+     "ringOverPupil": 27.0
+    }
+   ]
+  },
+  "rough": {
+   "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "named": {
+    "still": "x6.rough.png",
+    "sha256": "fd6ac7f8b8b2ae51aefd305d25495671ad980852dfae4a36509644cc75946122"
+   },
+   "marked": {
+    "still": "wb26.rough.png",
+    "sha256": "8301af8a20c393e4662b9c5944e5e1d0e556ece53f8d8c9f8665b0ca91dbde3a",
+    "headSha256": "76319b97d670a35423e340f96ea8164378ba0523255802da11710a24035ff578"
+   },
+   "checkout": {
+    "commit": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
+    "parents": [
+     "cd4c894d173bfb42b798d559d29b52b348d6e5d4"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "markedStillsCheckout": {
+    "commit": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
+    "parents": [
+     "cd4c894d173bfb42b798d559d29b52b348d6e5d4"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=rough&w=1280&h=720",
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+   "eyeShapesThePageHadSetAtTheStill": {
+    "eyeBlinkLeft": 0.0101,
+    "eyeLookDownLeft": 0.114,
+    "eyeLookOutLeft": 0.4296,
+    "eyeBlinkRight": 0.0101,
+    "eyeLookDownRight": 0.114,
+    "eyeLookInRight": 0.5989
+   },
+   "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+   "namedStillsHeadSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "markedStillsHeadSha256": "76319b97d670a35423e340f96ea8164378ba0523255802da11710a24035ff578",
+   "eyesFromThePicturesLeft": [
+    {
+     "pupilsMiddlePx": [
+      590.5,
+      318.4
+     ],
+     "pupilPx": 92,
+     "pupilRadiusPx": 5.41,
+     "pupilLum": 0.9,
+     "pupilPxRead": 11,
+     "ringLum": 35.3,
+     "ringPxRead": 22,
+     "ringLumLeftPart": 35.9,
+     "ringLumRightPart": 35.2,
+     "ringOverPupil": 34.4,
+     "noseSide": {
+      "ringLum": 42.0,
+      "ringPx": 6,
+      "cornerLum": 58.7,
+      "cornerPx": 8,
+      "cornerPxThatAreBallInTheMarkedStill": 1,
+      "ringFromCorner": 16.7
+     }
+    },
+    {
+     "pupilsMiddlePx": [
+      704.7,
+      315.8
+     ],
+     "pupilPx": 120,
+     "pupilRadiusPx": 6.18,
+     "pupilLum": 0.0,
+     "pupilPxRead": 23,
+     "ringLum": 28.1,
+     "ringPxRead": 24,
+     "ringLumLeftPart": 29.1,
+     "ringLumRightPart": 26.3,
+     "ringOverPupil": 28.1
+    }
+   ]
+  }
+ }
+}

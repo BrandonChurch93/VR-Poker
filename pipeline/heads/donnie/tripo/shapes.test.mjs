@@ -673,3 +673,38 @@ describe("Donnie's lower lids' edge on the file: its own step, and beside his pa
     }
   }
 });
+
+/**
+ * B1844 (3): the iris ring's factor is 6 on both tiers (ruled on the two blind readers' reading of sheet e3). The bars are the readers'
+ * own counts on e3's camera (from the seat, the number 26.3 handed to the page's camera, the look held on the player, the page's own eye
+ * shapes): the ring's lum 25 or more over the pupil's in both eyes on both tiers; on film the ring of the picture's left eye 10 lum or
+ * more from the nose corner's shade beside it (no white lies there). ring_parted.py writes ring_parted_on_the_page_26_3.json from the
+ * head file's still and its whole-ball marked copy's still. The reading must be of this very head file. The factor itself lives in the
+ * head files, in the two eyeballs' points' colours (eye_ring.py --times 6.0; donnie-head.<tier>.json, eyeRingTimes6). The rows do not say
+ * how the eye looks, nor how the ring reads at the table's own size (B1844 (4)).
+ */
+describe("Donnie's iris ring parted from the pupil and from the nose corner's shade at 26.3 degrees from the seat (B1844 (3))", () => {
+  const file = JSON.parse(readFileSync(`${DIR}/ring_parted_on_the_page_26_3.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    it(`${tier}: the ring's lum is 25 or more over the pupil's in both eyes, read on this head file`, () => {
+      const r = file.tiers[tier];
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      console.log(`donnie tripo head, ${tier}: ring over pupil, the picture's left eye ${r.eyesFromThePicturesLeft[0].ringLum} over ${r.eyesFromThePicturesLeft[0].pupilLum}, right eye ${r.eyesFromThePicturesLeft[1].ringLum} over ${r.eyesFromThePicturesLeft[1].pupilLum} (bar 25 or more apart)`);
+      expect(r.headSha256).toBe(own);
+      expect(r.camera.fovDeg).toBe(26.3);
+      expect(r.eyesFromThePicturesLeft.length).toBe(2);
+      for (const e of r.eyesFromThePicturesLeft) {
+        expect(e.ringPxRead).toBeGreaterThanOrEqual(6);
+        expect(e.ringOverPupil).toBeGreaterThanOrEqual(25);
+      }
+    });
+  }
+  it("film: the picture's left eye's ring stands 10 lum or more from the nose corner's shade, read on this head file", () => {
+    const r = file.tiers.film;
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
+    const n = r.eyesFromThePicturesLeft[0].noseSide;
+    console.log(`donnie tripo head, film: on the nose side of the picture's left eye the ring reads ${n.ringLum} (${n.ringPx} px) against the corner's ${n.cornerLum} (${n.cornerPx} px): ${n.ringFromCorner} apart (bar 10 or more)`);
+    expect(r.headSha256).toBe(own);
+    expect(n.ringFromCorner).toBeGreaterThanOrEqual(10);
+  });
+});
