@@ -4,6 +4,7 @@
 //
 //   node pipeline/heads/donnie/tripo/seat_pair.mjs --root CHECKOUT --tier film|rough --heads before=a.glb,after=b.glb [--his /tmp/copy.glb]
 //        [--his-cut cut.json] --faces '{"rest":{},"blink":{"eyeBlinkLeft":1,"eyeBlinkRight":1}}' --out DIR [--px 960] [--place x,y,z] [--aim x,y,z] [--fov 17]
+//        [--format W,H] [--no-eye-point]
 //
 // The page is the checkout's own (vite, ?mode=capture&tier=T&preset=hand.before-draw, the take of the config's seed, frame 33). For each head
 // of --heads the page's own request for /assets/men/donnie-head.T.glb is answered with that file's bytes, so the game's own loader, materials
@@ -13,6 +14,10 @@
 // at rest. With --his-cut cut.json it stands by the numbers the tiers were made by (the file's units to mm, levelled, the irises' fronts at
 // z +6 mm of the head's frame, under the head file's own root step), so it stands where the tiers stand. Without, by the light builder's
 // recipe (B1188): its box scaled to the built head's height 0.4006 m, the box's middle at [0.0009, -0.0197, -0.0990] m.
+// --format W,H: the page's own setFormat, so the picture has that many points (the page's own is 1280 by 720). --no-eye-point: the page's
+// mirror point of the bulb on the built eyeballs (src/world/lights.ts, lightGroups.lamp.eyesPoint of config/look.json) is drawn with a
+// strength of nothing, in this tool's copy of the page only (no file of the checkout changes); the record says so. For the pair with and
+// without the point (B1230 (5) (v)).
 // The pictures carry no words. A .record.json beside each names the checkout's commit and how many files differ from it, the files' sha256,
 // the camera, the face, and the lights the scene holds (kind, strength, colour, place), read from the scene itself.
 import { spawn, execSync } from "node:child_process";
@@ -31,6 +36,8 @@ const three = (t) => t.split(",").map(Number);
 const place = three(flag("place", "0,1.25,0.898"));
 const aim = three(flag("aim", "0.827,1.260,0.0"));
 const fov = Number(flag("fov", "17"));
+const format = flag("format", null) ? flag("format", null).split(",").map(Number) : null;
+const noEyePoint = process.argv.includes("--no-eye-point");
 const faces = JSON.parse(flag("faces", '{"rest":{}}'));
 const heads = Object.fromEntries((flag("heads", "") || "").split(",").filter(Boolean).map((s) => { const i = s.indexOf("="); return [s.slice(0, i), path.resolve(s.slice(i + 1))]; }));
 const his = flag("his", null);
@@ -68,7 +75,13 @@ const open = async (file) => {
     const resp = await route.fetch();
     const body = (await resp.text()).replace("while (rootObj.parent) rootObj = rootObj.parent;", "while (rootObj.parent) rootObj = rootObj.parent; window.__WORLD_ROOT = rootObj; window.__THREE_REF = THREE;");
     if (!body.includes("__WORLD_ROOT")) throw new Error("src/world/lights.ts has no place for the hook");
-    return route.fulfill({ response: resp, body });
+    let sent = body;
+    if (noEyePoint) {
+      const was = "eyePoint.uEyeBulbColor.value.set(lampColour.r * s, lampColour.g * s, lampColour.b * s);";
+      if (!sent.includes(was)) throw new Error("src/world/lights.ts has no line that sets the eye's point");
+      sent = sent.replace(was, "eyePoint.uEyeBulbColor.value.set(0, 0, 0);");
+    }
+    return route.fulfill({ response: resp, body: sent });
   });
   let served = 0;
   if (file) await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route) => { served++; return route.fulfill({ status: 200, contentType: "model/gltf-binary", body: fs.readFileSync(file) }); });
@@ -76,6 +89,7 @@ const open = async (file) => {
   await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), { timeout: 300000 });
   await page.evaluate(() => window.vrPoker.ready);
   await page.evaluate(async ({ seed }) => { const t = await window.vrPoker.makeTake({ preset: "hand.before-draw", seed }); await window.vrPoker.loadTake(t.text); window.vrPoker.still("room.v1", 33); }, { seed });
+  if (format) await page.evaluate(({ format }) => window.vrPoker.setFormat(format[0], format[1]), { format });
   await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim, fov });
   if (file && !served) throw new Error(`the page did not ask for donnie-head.${tier}.glb`);
   return { ctx, page, errors, served };
@@ -86,7 +100,7 @@ const lightsOf = (page) => page.evaluate(() => {
   return rows;
 });
 const record = (file, extra) => fs.writeFileSync(file + ".record.json", JSON.stringify({ tool: "pipeline/heads/donnie/tripo/seat_pair.mjs", checkout: { commit, parents, filesThatDifferFromTheCommit: changes }, commitLabel: `${commit}${changes ? `+${changes}changes` : ""}`,
-  page: `?mode=capture&tier=${tier}&preset=hand.before-draw, take of seed ${seed}, frame 33, view eyes`, tier, px: [px, px], camera: { placeM: place, aimM: aim, fovDeg: fov }, lookJsonSha256: sha(path.join(root, "config/look.json")), ...extra }, null, 1) + "\n");
+  page: `?mode=capture&tier=${tier}&preset=hand.before-draw, take of seed ${seed}, frame 33, view eyes`, tier, px: format ?? "the page's own format", eyePoint: noEyePoint ? "drawn with a strength of nothing in this tool's copy of the page (the pair's 'without')" : "as the page draws it", camera: { placeM: place, aimM: aim, fovDeg: fov }, lookJsonSha256: sha(path.join(root, "config/look.json")), ...extra }, null, 1) + "\n");
 
 try {
   for (const [name, file] of Object.entries(heads)) {
