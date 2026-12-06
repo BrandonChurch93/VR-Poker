@@ -29,8 +29,11 @@ export const STATE = {
   // The lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT: a line of more than three words that the forced aligner
   // could not place has its words placed by a second way that costs no credits, and the row says so.
   second: "placed by a second way: the word times of a hearing",
+  // The lead's ruling B1337 (2), Dec 5, 2026, 11:41 PM MT: a named line of one word that no tool could place has
+  // its word placed on the file's own sound (see ENVELOPE), and the row says so.
+  envelope: "placed by the file's own envelope: one word, from the file's first sounding slice to its last",
 };
-export const BY = { service: "the service's letter times as they came", tool: "the forced aligner", none: "nothing to time", heard: "the word times of a speech-to-text hearing of the file" };
+export const BY = { service: "the service's letter times as they came", tool: "the forced aligner", none: "nothing to time", heard: "the word times of a speech-to-text hearing of the file", envelope: "the file's own envelope" };
 
 /** The second way of the lead's ruling B544 (5): for lines of more words than this, when the forced aligner cannot place them. */
 /** The lead's mails B827 (5) and B854 (3): the wordless start of a spoken row, written into its times. */
@@ -66,6 +69,23 @@ export const namedForSecondWay = (id) => SECOND_WAY.named.rows.includes(id);
 
 /** The rule written beside a named row placed by the second way: the mail that named it. Pure. */
 export const namedRuleOf = (id) => SECOND_WAY.named.rules[id] ?? SECOND_WAY.named.rule;
+
+/**
+ * The envelope, the lead's ruling B1337 (2), Dec 5, 2026, 11:41 PM MT: "a line of one word needs no aligner; read
+ * the word's start and end off the file's own envelope (name your threshold), make its mouth file from those and
+ * write the row's source as the envelope; no paid call." Only for the rows he named (`rows`), only for a row of
+ * exactly `words` word, and only where the forced aligner's answer cannot be used and no hearing placed the word.
+ * THE THRESHOLD, the sound owner's: the one this file measures every sound by. A slice of TIMING.sliceSeconds
+ * (0.01 s) sounds when its loudest sample is no more than TIMING.silenceDbUnderPeak (40) dB under the file's own
+ * peak; the word starts at the start of the first sounding slice and ends at the end of the last. A file that
+ * holds a measured silence longer than the tolerance between two sounding runs is not placed so: one word is not
+ * said across a silence, and what lies before such a silence may be no part of the word. MEASURED by a tool; what
+ * the sound between the two edges is, word or breath, is UNKNOWN to the build.
+ */
+export const ENVELOPE = { rows: ["A5.07"], words: 1, rule: "the lead's ruling B1337 (2), Dec 5, 2026, 11:41 PM MT: a line of one word is placed by the file's own envelope" };
+
+/** Is this row one the lead named for the envelope (B1337 (2))? Pure. */
+export const namedForEnvelope = (id) => ENVELOPE.rows.includes(id);
 
 const isLetter = (c) => /[\p{L}\p{N}]/u.test(c);
 const r3 = (x) => Math.round(x * 1000) / 1000;
@@ -379,6 +399,18 @@ export const timeRow = (row, aligned, sound, n = TIMING, second = null) => {
         const wordlessStart = lead && wordTimes.length && wordTimes[0].start > sound.from + EPS ? { start: r3(sound.from), end: r3(wordTimes[0].start), heard: lead.heard, by: h.model, syllables: lead.words, rule: second.wordlessRule ?? WORDLESS_START.rule } : null;
         if (lead && !wordlessStart) continue;
         return { ...(wordlessStart ? { wordlessStart } : {}), passed: true, state: STATE.second, by: `${BY.heard} (${h.model})`, why: `${fault}; its ${cameWords.length} words were placed by the word times of ${h.model}, at no cost (${secondRule})`, characters, wordTimes: words3(wordTimes), came: { ...against, inside: out.length === 0, outside: out.map((w) => w.w) }, moved: { start: against.worstStart, end: against.worstEnd }, trimmed: fitted.trimmed, toolFault: fault, secondWay: { model: h.model, rule: secondRule, tried: (second.hearings ?? []).map((x) => x.model) } };
+      }
+    }
+    // The lead's ruling B1337 (2): a named line of ONE word is placed on the file's own sound, from its first
+    // sounding slice to its last, proven as the tool's words are (inside the sound, not said across a silence).
+    if (second?.envelope === true && cameWords.length === ENVELOPE.words && sound.to > sound.from + EPS) {
+      const as = heardAsToolWords(came, [{ w: cameWords[0].w, start: sound.from, end: sound.to }], () => true);
+      if (as && !toolFault({ words: as }, cameWords.length, sound, n)) {
+        const characters = charactersFromAligned(came, as);
+        const wordTimes = wordsOfTiming(characters);
+        const against = compareWords(cameWords, as, sound, n);
+        const rule = second.envelopeRule ?? ENVELOPE.rule;
+        return { passed: true, state: STATE.envelope, by: BY.envelope, why: `${fault}; its one word was placed on the file's own sound, ${r3(sound.from)} to ${r3(sound.to)} s, at no cost (${rule})`, characters, wordTimes: words3(wordTimes), came: { ...against, inside: out.length === 0, outside: out.map((w) => w.w) }, moved: { start: against.worstStart, end: against.worstEnd }, toolFault: fault, envelope: { rule, from: r3(sound.from), to: r3(sound.to), silenceDbUnderPeak: n.silenceDbUnderPeak, sliceSeconds: n.sliceSeconds, longestSilenceInside: silenceInside(sound, sound.from, sound.to) } };
       }
     }
     // The manager's call M33: the row ships the service's times, not passed, but no word of it may end after the

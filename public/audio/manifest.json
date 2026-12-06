@@ -4778,19 +4778,19 @@
     }
    ],
    "timing": {
-    "passed": false,
-    "state": "not timed: the tool could not place the words",
-    "by": "the service's letter times as they came",
+    "passed": true,
+    "state": "placed by the file's own envelope: one word, from the file's first sounding slice to its last",
+    "by": "the file's own envelope",
     "sound": {
      "from": 0.15,
      "to": 0.72
     },
-    "firstWordAfterSound": 0.08,
+    "firstWordAfterSound": 0,
     "words": [
      {
       "w": "One.",
-      "start": 0.23,
-      "end": 0.63
+      "start": 0.15,
+      "end": 0.72
      }
     ]
    }
@@ -35227,7 +35227,7 @@
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
-    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+    "the one word was placed by the file's own envelope (the lead's ruling B1337 (2), Dec 5, 2026, 11:41 PM MT: a line of one word is placed by the file's own envelope): the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1; its one word was placed on the file's own sound, 0.15 to 0.72 s, at no cost (the lead's ruling B1337 (2), Dec 5, 2026, 11:41 PM MT: a line of one word is placed by the file's own envelope). The word runs from the file's first sounding slice to its last (0.15 to 0.72 s; a slice sounds within 40 dB of the file's peak). No tool placed it and nobody heard it: UNKNOWN to the build whether a mouth or a caption moved by these times lies on the word"
    ]
   },
   {
@@ -60633,21 +60633,42 @@
     "gainDb": 0,
     "seconds": 0.85,
     "timing": {
-     "passed": false,
-     "state": "not timed: the tool could not place the words",
-     "by": "the service's letter times as they came",
-     "why": "the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1",
+     "passed": true,
+     "state": "placed by the file's own envelope: one word, from the file's first sounding slice to its last",
+     "by": "the file's own envelope",
+     "why": "the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1; its one word was placed on the file's own sound, 0.15 to 0.72 s, at no cost (the lead's ruling B1337 (2), Dec 5, 2026, 11:41 PM MT: a line of one word is placed by the file's own envelope)",
      "toleranceSeconds": 0.1,
      "sound": {
       "from": 0.15,
       "to": 0.72
      },
-     "firstWordAfterSound": 0.08,
+     "firstWordAfterSound": 0,
+     "envelope": {
+      "rule": "the lead's ruling B1337 (2), Dec 5, 2026, 11:41 PM MT: a line of one word is placed by the file's own envelope",
+      "from": 0.15,
+      "to": 0.72,
+      "silenceDbUnderPeak": 40,
+      "sliceSeconds": 0.01
+     },
+     "movedBy": {
+      "start": {
+       "w": "One.",
+       "by": 0.08,
+       "timing": 0.23,
+       "tool": 0.15
+      },
+      "end": {
+       "w": "One.",
+       "by": 0.09,
+       "timing": 0.63,
+       "tool": 0.72
+      }
+     },
      "words": [
       {
        "w": "One.",
-       "start": 0.23,
-       "end": 0.63
+       "start": 0.15,
+       "end": 0.72
       }
      ]
     },
@@ -60693,7 +60714,7 @@
     },
     "listenFirst": [
      "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
-     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+     "the one word was placed by the file's own envelope (the lead's ruling B1337 (2), Dec 5, 2026, 11:41 PM MT: a line of one word is placed by the file's own envelope): the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1; its one word was placed on the file's own sound, 0.15 to 0.72 s, at no cost (the lead's ruling B1337 (2), Dec 5, 2026, 11:41 PM MT: a line of one word is placed by the file's own envelope). The word runs from the file's first sounding slice to its last (0.15 to 0.72 s; a slice sounds within 40 dB of the file's peak). No tool placed it and nobody heard it: UNKNOWN to the build whether a mouth or a caption moved by these times lies on the word"
     ]
    },
    {
