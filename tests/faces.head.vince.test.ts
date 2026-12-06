@@ -529,21 +529,29 @@ for (const tier of ["film", "rough"] as const) {
       expect(through).toEqual(Object.fromEntries(Array.from({ length: 11 }, (_, k) => [(k / 10).toFixed(1), { upperTeeth: 0, lowerTeeth: 0 }])));
     });
 
-    it.skipIf(!there)("in the laugh with jawOpen at 0.50 the toothpick's inner end stands behind the upper row over its lower edge: the upper teeth hide it from the front and from the seat", () => {
+    it.skipIf(!there)("the toothpick's inner end stands in front of the teeth with the laugh's rise at 0 and under the upper row at the laugh's peak (lead's B1737 (2))", () => {
+      // This row takes the place of the one that asked the inner end BEHIND the upper row at the peak (B1653 (2)(d)): the
+      // lead's B1737 (2) rules by F2, where the stick comes out over the lower lip at the corner with its inner end in
+      // the dark under the upper teeth. In front of the teeth, at rise 0 (every weight 0, the stick at its rest place):
+      // from the inner end towards the seat's eye and towards the front no triangle of either row of teeth is met.
+      // Under the upper row, at the peak (the laugh's fixed weights with jawOpen at 0.50): the line from the inner end
+      // straight up, (0, 1, 0) in the head's space, meets a triangle of the upper teeth.
       const seat = seatOfTheStick();
       if (!seat) return;
-      const stick = stickOf(seat.glb, LAUGH_AT_JAW_050);
-      const P = posed(seat.prim, LAUGH_AT_JAW_050);
-      const teeth = seat.kinds.upperTeeth!;
-      const hidden = (d: readonly number[]) => {
-        for (let t = 0; t < teeth.length; t += 3) if (rayMeets(stick.inner, d, P, teeth[t]!, teeth[t + 1]!, teeth[t + 2]!)) return true;
+      const meets = (o: readonly number[], d: readonly number[], P: Float32Array, tris: readonly number[]) => {
+        for (let t = 0; t < tris.length; t += 3) if (rayMeets(o, d, P, tris[t]!, tris[t + 1]!, tris[t + 2]!)) return true;
         return false;
       };
-      const fromTheFront = hidden([0, 0, 1]);
-      const fromTheSeat = hidden([-0.3222, -0.0354, 0.946]);
-      const toTheRow = nearestTo([stick.inner], P, teeth).m;
-      console.log(`faces: Vince's ${tier} head, the laugh with jawOpen 0.50: the toothpick's inner end at (${stick.inner.map(mm).join(", ")}) mm, ${mm(toTheRow)} mm from the upper teeth; hidden by them from the front ${fromTheFront}, from the seat ${fromTheSeat}`);
-      expect({ fromTheFront, fromTheSeat }).toEqual({ fromTheFront: true, fromTheSeat: true });
+      const rest = stickOf(seat.glb, {});
+      const P0 = posed(seat.prim, {});
+      const teeth = [...seat.kinds.upperTeeth!, ...seat.kinds.lowerTeeth!];
+      const aToothBeforeItFromTheSeat = meets(rest.inner, [-0.3222, -0.0354, 0.946], P0, teeth);
+      const aToothBeforeItFromTheFront = meets(rest.inner, [0, 0, 1], P0, teeth);
+      const peak = stickOf(seat.glb, LAUGH_AT_JAW_050);
+      const P1 = posed(seat.prim, LAUGH_AT_JAW_050);
+      const underTheUpperRowAtThePeak = meets(peak.inner, [0, 1, 0], P1, seat.kinds.upperTeeth!);
+      console.log(`faces: Vince's ${tier} head, the toothpick's inner end: at rise 0 at (${rest.inner.map(mm).join(", ")}) mm, ${mm(nearestTo([rest.inner], P0, teeth).m)} mm from the nearest tooth, a tooth before it from the seat ${aToothBeforeItFromTheSeat}, from the front ${aToothBeforeItFromTheFront}; at the peak at (${peak.inner.map(mm).join(", ")}) mm, ${mm(nearestTo([peak.inner], P1, seat.kinds.upperTeeth!).m)} mm from the upper teeth, under the upper row ${underTheUpperRowAtThePeak}`);
+      expect({ aToothBeforeItFromTheSeat, aToothBeforeItFromTheFront, underTheUpperRowAtThePeak }).toEqual({ aToothBeforeItFromTheSeat: false, aToothBeforeItFromTheFront: false, underTheUpperRowAtThePeak: true });
     });
 
     it.skipIf(!there)("in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin", () => {
@@ -708,6 +716,51 @@ for (const tier of ["film", "rough"] as const) {
         expect(furthest, "the rows lie where tripo.json names them").toBeLessThan(rows.withinMm);
         expect(middle, "texels a mm2 at the middle of the 40 rows").toBeGreaterThanOrEqual(rows.texelsAMm2);
       });
+
+    it.skipIf(!there)("a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)", () => {
+      // Copies of a point stand along the unwrapping's seams and, since the unwrapping step, in the triangles that take no
+      // room in the picture. A copy has its point's place and its point's normal (the two sides of the mouth's slit stand
+      // in one place too, with normals that differ, and are two points). Where a copy leaves its point in a shape the
+      // skin is torn along that edge, which the builder's own count of torn edges, read along triangles' sides, misses.
+      const bytes = readFileSync(file);
+      const whole = readGlb(new Uint8Array(bytes)).parts.get("head")!;
+      const prim = whole.primitives[0]!;
+      const numbers = whole.extras.partNumbers as Numbers;
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      const jsonLength = view.getUint32(12, true);
+      type Gltf = { nodes: { name?: string; mesh?: number }[]; meshes: { primitives: { attributes: Record<string, number> }[] }[]; accessors: { bufferView: number; byteOffset?: number; count: number }[]; bufferViews: { byteOffset?: number; byteStride?: number }[] };
+      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as Gltf;
+      const acc = json.accessors[json.meshes[json.nodes.find((x) => x.name === "head")!.mesh!]!.primitives[0]!.attributes.NORMAL!]!;
+      const bv = json.bufferViews[acc.bufferView]!;
+      const at = 20 + jsonLength + 8 + (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+      const stride = bv.byteStride ?? 12;
+      const P = prim.positions;
+      const n = P.length / 3;
+      expect(acc.count).toBe(n);
+      const firstAt = new Map<string, number>();
+      const pointOf: [number, number][] = [];
+      for (let i = 0; i < n; i++) {
+        if (prim.partOfPoint![i] !== numbers.skin) continue;
+        const key = [0, 1, 2].map((c) => Math.round(P[3 * i + c]! * 1e7)).concat([0, 1, 2].map((c) => Math.round(view.getFloat32(at + i * stride + 4 * c, true) * 1e4))).join(",");
+        const f = firstAt.get(key);
+        if (f === undefined) firstAt.set(key, i);
+        else pointOf.push([i, f]);
+      }
+      const parted: Record<string, { copies: number; mostMm: number }> = {};
+      for (const [name, D] of prim.shapes) {
+        let copies = 0;
+        let most = 0;
+        for (const [i, f] of pointOf) {
+          const d = Math.hypot(D[3 * i]! - D[3 * f]!, D[3 * i + 1]! - D[3 * f + 1]!, D[3 * i + 2]! - D[3 * f + 2]!);
+          if (d > 0.00001) copies += 1;
+          most = Math.max(most, d);
+        }
+        if (copies) parted[name] = { copies, mostMm: Math.round(most * 100000) / 100 };
+      }
+      console.log(`faces: Vince's ${tier} head, ${pointOf.length} copies of skin points (one place, one normal at rest); shapes in which a copy parts from its point by over 0.01 mm at weight 1: ${JSON.stringify(parted)}`);
+      expect(pointOf.length).toBeGreaterThan(100);
+      expect(parted).toEqual({});
+    });
 
     it.skipIf(!there)("no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))", async () => {
       // The hair's builder's reader found triangles that are not hair whose unwrapping covers up to 0.45 of the picture and
