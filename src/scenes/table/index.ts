@@ -19,7 +19,8 @@ import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, de
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, pastTheLine, pushWith, readKnock, release, knockAt, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, release, knockAt, throwOf } from "./queries";
+import { stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
@@ -37,6 +38,7 @@ export * from "./setup";
 export * from "./glass";
 export * from "./landing";
 export * from "./bought";
+export * from "./letgo";
 
 type Clock = Ctx["clock"];
 
@@ -314,6 +316,7 @@ export const system: System = {
 
     // 3 and 4. Paths, then the free things.
     stepPaths(things, safeTick);
+    stepGoWays(things);
     // A man's body steps on the ticks that are whole puppet steps from his action's start (src/scenes/men/drawn.ts).
     // This step makes the state of `safeTick + 1`, which is the tick it is drawn at.
     const perStep = clock.tickHz / clock.puppetStepHz;
@@ -326,6 +329,8 @@ export const system: System = {
       perStep,
     );
     stepFreeThings(things, clock, safeTick);
+    // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
+    stepLetGoRest(things, homeOf);
 
     // 5. Liquids and strays.
     stepLiquids(things);

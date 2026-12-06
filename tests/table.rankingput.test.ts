@@ -13,7 +13,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type ThingsSlice } from "../src/core/world";
 import {
-  HOME_WAY, LANDING, OFF_THE_CARD, RANKING_PLACE_NEAR_M, REST_CLEAR_M, ROUND_OUT, TABLE, footprintOf, gapBetween, grabbable, halfOf, hold, layAt, makeThing, qAxis, qLying, qMul,
+  HOME_WAY, LANDING, LET_GO, OFF_THE_CARD, RANKING_PLACE_NEAR_M, REST_CLEAR_M, ROUND_OUT, TABLE, footprintOf, gapBetween, grabbable, halfOf, hold, layAt, makeThing, qAxis, qLying, qMul,
   release, shapeAt, kindOf, system, thingById, yawOf,
 } from "../src/scenes/table";
 
@@ -211,11 +211,24 @@ describe("the ranking card let go near its place lies at its place (queries.ts, 
     letGo(things, card, HOME[0] + 0.05, HOME[1], 0.1, heldToRead);
     made.step();
     expect(hold(things, card.id, "right", { p: [card.p[0], card.p[1], card.p[2]], q: heldToRead })).toBe(true);
-    release(things, card.id, [1.2, 1.5, -1.6]);
+    release(things, card.id, [0, 1.5, -1.0]);
     expect([card.data.path, "homeN" in card.data, card.asleep]).toEqual([false, false, false]);
     untilAtRest(made, card);
     expect(card.asleep).toBe(true);
     expect("homeN" in card.data).toBe(false);
+    // Thrown so that it would leave the felt (2.5 m/s toward the rail between Sal and Donnie; before B1295, 3 it
+    // flew there as any thing): it is not asleep and not on the near-place rule's way home, and it is no free
+    // thing: it goes a let-go's computed way (letgo.ts) and comes to rest on the felt.
+    letGo(things, card, HOME[0] + 0.05, HOME[1], 0.1, heldToRead);
+    made.step();
+    expect(hold(things, card.id, "right", { p: [card.p[0], card.p[1], card.p[2]], q: heldToRead })).toBe(true);
+    release(things, card.id, [1.2, 1.5, -1.6]);
+    expect([card.data.path, "homeN" in card.data, "goN" in card.data, card.asleep]).toEqual([true, false, true, false]);
+    const itsWay = untilAtRest(made, card);
+    expect(itsWay.stepMm).toBeLessThanOrEqual(60);
+    expect(card.asleep).toBe(true);
+    expect("homeN" in card.data || "goN" in card.data).toBe(false);
+    expect(Math.hypot(card.p[0], card.p[2])).toBeLessThan(TABLE.feltRadius);
   });
   it("is not laid there when it is thrown, let go farther off, let go over the rail, or when a thing stands in the place", () => {
     const made = makeWorld();
@@ -229,11 +242,25 @@ describe("the ranking card let go near its place lies at its place (queries.ts, 
     letGo(things, card, 0.02, 0.2, 0.1, heldToRead, [0, 0, -1.5]);
     flying("thrown at 1.5 m/s");
     untilAtRest(made, card);
-    // Farther off than 0.15 m.
-    letGo(things, card, HOME[0] + 0.151, HOME[1], 0.05, heldToRead);
+    // Farther off than 0.15 m (over free felt, toward the pot; before B1295, 3 this case let it go over the two dice).
+    letGo(things, card, HOME[0], HOME[1] - 0.151, 0.05, heldToRead);
     flying("0.151 m from its place");
+    expect([card.data.path, "homeN" in card.data], "on no computed way: it falls by the table's physics").toEqual([false, false]);
     untilAtRest(made, card);
     expect(Math.hypot(card.p[0] - HOME[0], card.p[2] - HOME[1]), "it lies where it was let go, not at its place").toBeGreaterThan(0.1);
+    // Where it lies is the pot's place: after LET_GO.restTicks at rest there it goes on to its home (B1295, 3 iii).
+    expect(Math.hypot(card.p[0], card.p[2]), "it lies on the pot's place, m from the middle").toBeLessThan(0.125 + 0.13);
+    for (let i = 0; i <= LET_GO.restTicks && card.asleep; i++) made.step();
+    expect([card.asleep, card.data.path], "it has set off").toEqual([false, true]);
+    untilAtRest(made, card);
+    expect([card.p[0], card.p[2], card.asleep], "from the pot's place it goes on to its home").toEqual([...HOME, true]);
+    // Farther off than 0.15 m, over the two dice (where this case let it go before B1295, 3, and it came down
+    // on them): it comes down on no thing; it is not taken by the near-place rule but goes a let-go's way (letgo.ts).
+    letGo(things, card, HOME[0] + 0.151, HOME[1], 0.05, heldToRead);
+    flying("0.151 m from its place, over the dice");
+    expect(["homeN" in card.data, "goN" in card.data], "a let-go's way, not the near-place rule's").toEqual([false, true]);
+    untilAtRest(made, card);
+    expect([card.p[0], card.p[2], card.asleep]).toEqual([...HOME, true]);
     // Over the rail, 0.149 m from a place that is not there: the rule asks the felt under the hand.
     letGo(things, card, 0, TABLE.feltRadius + 0.03, 0.05, heldToRead);
     flying("over the rail");

@@ -243,8 +243,11 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
  */
 export const HOME_WAY = { stepM: 0.05, turnDegrees: 25, leastTicks: 6 } as const;
 const HOME_WAY_KEYS = ["homeN", "homeK", "homeQx", "homeQy", "homeQz", "homeQw", "homeTx", "homeTy", "homeTz", "homeTw"] as const;
-/** Takes a way home off a thing: it is where it is. */
+/** The keys of a way of letgo.ts (a let-go thing's way down, its slide to a free place or to its home). */
+export const GO_WAY_KEYS = ["goN", "goK", "goPts", "goQx", "goQy", "goQz", "goQw", "goTx", "goTy", "goTz", "goTw", "goLens", "goTurn"] as const;
+/** Takes a way home (and a way of letgo.ts) off a thing: it is where it is. */
 export const dropHomeWay = (t: Thing) => {
+  if ("goN" in t.data) for (const key of GO_WAY_KEYS) if (key in t.data) delete t.data[key];
   if (!("homeN" in t.data)) return;
   for (const key of HOME_WAY_KEYS) if (key in t.data) delete t.data[key];
 };
@@ -354,6 +357,8 @@ export const stepPaths = (things: ThingsSlice, tick: number) => {
       stepHomeWay(things, t);
       continue;
     }
+    // A way of letgo.ts is stepped there (stepGoWays), by its own count.
+    if (typeof t.data.goN === "number") continue;
     const at = pathAt(things.list, t, tick);
     if (at.done) {
       layAt(things, t, at.p[0], at.p[2], at.q);

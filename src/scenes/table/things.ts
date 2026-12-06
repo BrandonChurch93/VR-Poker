@@ -51,6 +51,12 @@ export const SIM = {
   railSlipSpeed: 0.3,
   /** Minimum ticks between repeated physics impact events for the same thing and surface (~50 ms at 60 Hz). */
   impactCooldownTicks: 3,
+  /**
+   * A thing of letgo.ts that the player has let go (`data.letGo`) never moves faster than this, metres a second,
+   * falling or sliding, until it lies: 55 mm in a tick at 60 ticks a second, under B528's 60 mm (the lead's
+   * B1295, 3: "no step over 60 mm a tick"). A free fall alone passes 3.6 m/s after 0.66 m.
+   */
+  letGoSpeed: 3.3,
 } as const;
 
 /** Clamps a 3D point to finite coordinates inside the room bounds (`ROOM`), for safe spatial audio & event placement. */
@@ -805,7 +811,7 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
       if (wn > 0) t.q = qUnit(qMul(qAxis([t.w[0] / wn, t.w[1] / wn, t.w[2] / wn], wn * h), t.q));
     }
   }
-  t.v = clampVelocity(t.v, SIM.maxSpeed);
+  t.v = clampVelocity(t.v, t.data.letGo === true ? SIM.letGoSpeed : SIM.maxSpeed);
   const dx = t.v[0] * h;
   const dy = t.v[1] * h;
   const dz = t.v[2] * h;
@@ -1039,6 +1045,30 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
     }
     remember(things);
   }
+};
+
+/**
+ * ONE THING ALONE, one tick of it, as `stepFreeThings` steps it: the substeps of the fixed clock, then where it
+ * is and whether it lies. For letgo.ts, which asks where a thing would go before it lets it go: `copy` is a
+ * copy of the thing (its own p, q, v, w and data) and `list` the world's list with the copy in the thing's
+ * place. Nothing else of the list is moved (a lone thing pushes nothing: `pushApart` is not run, and the
+ * caller turns away a way that comes near a standing thing). True when the copy has come to lie.
+ */
+export const stepAlone = (list: Thing[], copy: Thing, clock: ClockNumbers): boolean => {
+  const scratch = { list, made: {}, happened: [] } as unknown as ThingsSlice;
+  const h = 1 / (clock.tickHz * clock.physicsSubsteps);
+  for (let s = 0; s < clock.physicsSubsteps; s++) stepOne(scratch, copy, h);
+  const ground = groundAt(copy.p[0], copy.p[2]);
+  const on = undersideOf(copy) <= supportOf(list, copy) + SIM.eps;
+  copy.where = !on ? "air" : ground.name === "floor" ? "floor" : "table";
+  const slow = on && Math.hypot(copy.v[0], copy.v[1], copy.v[2]) < SIM.restSpeed;
+  copy.data.rest = slow ? Number(copy.data.rest ?? 0) + 1 : 0;
+  if (slow && Number(copy.data.rest) >= SIM.restTicks) {
+    copy.v = [0, 0, 0];
+    copy.asleep = true;
+    return true;
+  }
+  return false;
 };
 
 /** Throws or drops a thing: free, awake, with this speed and spin. */

@@ -14,6 +14,7 @@ import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keep
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
+import { forgetLetGo, letGo } from "./letgo";
 
 /**
  * The hand as the table sees it. STAND-IN NUMBERS, not the config's: the hands unit (src/hands) owns the
@@ -184,6 +185,7 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
   t.where = "hand";
   t.data.path = false;
   dropHomeWay(t);
+  forgetLetGo(t);
   t.data.tip = false;
   if ("leftTable" in t.data) delete t.data.leftTable;
   t.v = [0, 0, 0];
@@ -268,7 +270,8 @@ const layRankingHome = (things: ThingsSlice, t: Thing, v: Vec3): boolean => {
 
 /**
  * A hand lets go, with the velocity it had. Nothing is put anywhere by this but where the hand left it, but
- * the fan laid gently over the felt (a row) and the ranking card let go gently near its place (layRankingHome).
+ * the fan laid gently over the felt (a row), the ranking card let go gently near its place (layRankingHome),
+ * and the five things of letgo.ts (the roll, the keys, the two cards of words, the player's own glass).
  */
 export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0]): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
@@ -317,6 +320,8 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   const t = thingById(things, id);
   if (!t || t.heldBy === null) return;
   if (layRankingHome(things, t, sv)) return;
+  // The roll, the keys, the two cards of words and the player's own glass (the lead's B1295, 3): letgo.ts.
+  if (letGo(things, t, sv, sw, homeOf(things, t))) return;
   dropFree(t, sv, sw);
 };
 
