@@ -1,0 +1,116 @@
+{
+ "hv072": {
+  "tool": "pipeline/look/bench/donnie_hair/tools/hair_draw_trial.py",
+  "head": "donnie-head.rough.cb12.glb",
+  "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+  "headBytes": 3417676,
+  "out": "hv072.glb",
+  "outSha256": "4c6f31e5e7ada02b5fbdabf94e7f4ddfbed1570ee7d73cfb5d53cbea254c7787",
+  "outBytes": 3418112,
+  "bytesAdded": 436,
+  "drawsBefore": 4,
+  "drawsAfter": 5,
+  "trianglesOfHeadBefore": 11891,
+  "trianglesOfHeadAfter": 9163,
+  "trianglesOfHair": 2728,
+  "hairPoints": 1586,
+  "pointsAdded": 0,
+  "picturesAdded": 0,
+  "greatestMoveOfAHairPointInAnyShapeM": 0.0,
+  "shapesOfHead": 57,
+  "shapesOfHair": 0,
+  "hairMaterial": {
+   "name": "donnie_clay_hair",
+   "roughness": 0.72,
+   "headsRoughness": 0.72,
+   "copyOf": "donnie_clay_face"
+  },
+  "hairMeshExtras": {
+   "castShadow": false
+  },
+  "headMeshExtrasCastShadow": true,
+  "readBack": {
+   "trianglesOfHeadAndHairTogetherEqualTheHeadsBefore": true,
+   "binaryOutsideTheIndexViewEqual": true,
+   "binaryLengthBefore": 3381744,
+   "binaryLengthAfter": 3381744
+  },
+  "standing": "a trial copy, not a bound file"
+ },
+ "hv086": {
+  "tool": "pipeline/look/bench/donnie_hair/tools/hair_draw_trial.py",
+  "head": "donnie-head.rough.cb12.glb",
+  "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+  "headBytes": 3417676,
+  "out": "hv086.glb",
+  "outSha256": "8067cbe6eb8169d9c8541e140fef2b024b587d9c7b4453e55e11389a4aa27df5",
+  "outBytes": 3418112,
+  "bytesAdded": 436,
+  "drawsBefore": 4,
+  "drawsAfter": 5,
+  "trianglesOfHeadBefore": 11891,
+  "trianglesOfHeadAfter": 9163,
+  "trianglesOfHair": 2728,
+  "hairPoints": 1586,
+  "pointsAdded": 0,
+  "picturesAdded": 0,
+  "greatestMoveOfAHairPointInAnyShapeM": 0.0,
+  "shapesOfHead": 57,
+  "shapesOfHair": 0,
+  "hairMaterial": {
+   "name": "donnie_clay_hair",
+   "roughness": 0.86,
+   "headsRoughness": 0.72,
+   "copyOf": "donnie_clay_face"
+  },
+  "hairMeshExtras": {
+   "castShadow": false
+  },
+  "headMeshExtrasCastShadow": true,
+  "readBack": {
+   "trianglesOfHeadAndHairTogetherEqualTheHeadsBefore": true,
+   "binaryOutsideTheIndexViewEqual": true,
+   "binaryLengthBefore": 3381744,
+   "binaryLengthAfter": 3381744
+  },
+  "standing": "a trial copy, not a bound file"
+ },
+ "hv10": {
+  "tool": "pipeline/look/bench/donnie_hair/tools/hair_draw_trial.py",
+  "head": "donnie-head.rough.cb12.glb",
+  "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+  "headBytes": 3417676,
+  "out": "hv10.glb",
+  "outSha256": "8238bbf8a8d7c069aee2500fbb80b17110558f911f323fce4c568ce2c2caf168",
+  "outBytes": 3418112,
+  "bytesAdded": 436,
+  "drawsBefore": 4,
+  "drawsAfter": 5,
+  "trianglesOfHeadBefore": 11891,
+  "trianglesOfHeadAfter": 9163,
+  "trianglesOfHair": 2728,
+  "hairPoints": 1586,
+  "pointsAdded": 0,
+  "picturesAdded": 0,
+  "greatestMoveOfAHairPointInAnyShapeM": 0.0,
+  "shapesOfHead": 57,
+  "shapesOfHair": 0,
+  "hairMaterial": {
+   "name": "donnie_clay_hair",
+   "roughness": 1.0,
+   "headsRoughness": 0.72,
+   "copyOf": "donnie_clay_face"
+  },
+  "hairMeshExtras": {
+   "castShadow": false
+  },
+  "headMeshExtrasCastShadow": true,
+  "readBack": {
+   "trianglesOfHeadAndHairTogetherEqualTheHeadsBefore": true,
+   "binaryOutsideTheIndexViewEqual": true,
+   "binaryLengthBefore": 3381744,
+   "binaryLengthAfter": 3381744
+  },
+  "standing": "a trial copy, not a bound file"
+ }
+}

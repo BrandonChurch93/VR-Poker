@@ -1,0 +1,93 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rough_picture_cost.py",
+ "head": "donnie-head.rough.cb12.glb",
+ "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+ "picturesTheHeadLoads": [
+  {
+   "name": "donnie_clay_face-colour.rough",
+   "mode": "RGB",
+   "side": [
+    1024,
+    1024
+   ],
+   "bytesInTheFile": 445752,
+   "channels_least_greatest": [
+    [
+     23,
+     249
+    ],
+    [
+     7,
+     245
+    ],
+    [
+     12,
+     233
+    ]
+   ],
+   "channelsOfOneValue": 0
+  },
+  {
+   "name": "donnie_clay_face-normal.rough",
+   "mode": "RGB",
+   "side": [
+    1024,
+    1024
+   ],
+   "bytesInTheFile": 882473,
+   "channels_least_greatest": [
+    [
+     0,
+     255
+    ],
+    [
+     0,
+     255
+    ],
+    [
+     128,
+     255
+    ]
+   ],
+   "channelsOfOneValue": 0
+  }
+ ],
+ "roughnessPicture": [
+  {
+   "side": 256,
+   "skin": 0.72,
+   "hair": 0.86,
+   "hairTexels": 7090,
+   "bytesOnDiskPng": 893,
+   "bytesOnTheCard_level0_rgba8": 262144,
+   "bytesOnTheCard_withAllLevels": 349524
+  },
+  {
+   "side": 256,
+   "skin": 0.72,
+   "hair": 1.0,
+   "hairTexels": 7090,
+   "bytesOnDiskPng": 889,
+   "bytesOnTheCard_level0_rgba8": 262144,
+   "bytesOnTheCard_withAllLevels": 349524
+  },
+  {
+   "side": 512,
+   "skin": 0.72,
+   "hair": 0.86,
+   "hairTexels": 28360,
+   "bytesOnDiskPng": 2233,
+   "bytesOnTheCard_level0_rgba8": 1048576,
+   "bytesOnTheCard_withAllLevels": 1398100
+  },
+  {
+   "side": 512,
+   "skin": 0.72,
+   "hair": 1.0,
+   "hairTexels": 28360,
+   "bytesOnDiskPng": 2207,
+   "bytesOnTheCard_level0_rgba8": 1048576,
+   "bytesOnTheCard_withAllLevels": 1398100
+  }
+ ]
+}
