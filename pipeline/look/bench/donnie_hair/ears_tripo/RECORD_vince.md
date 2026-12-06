@@ -223,3 +223,21 @@ Trials with `ear_skirt.py` (a strip on rim edges near a read hole; near / out / 
 | 2.5 / 1.5 / 1.0 | 0.25 | 0 | 0.87 | 23.14 |
 | 3 / 2 / 1.5 | 0.28 | - | - | 32.38 |
 Not handed: the strip seen on his right is far larger than the hole it closes, and Vince's builder STATED (8:49 PM MT) that he finds no see-through hole in his two film cells with the piece handed. `ear_putback.py` and `ear_untwin.py` (made for Sal after) are not yet tried on Vince.
+
+
+# The film piece again, B1299 (5): strip at the read holes and twins out (9:28 to 9:34 PM MT, 5 December 2026). Handed to Vince's builder 9:34 PM MT.
+`vince_ears.film.his.npz` 148,390 B sha256 c93db57b4cbdeb77b567aa7a677fc37d5dc4d3819040b55730adcd7525be9532, against merge 4's film head (c83cc874...). The piece of 8:23 PM with `ear_skirt.py --near 2.5,0.5 --out 1.0 --down 0.3` (left, right: 1 and 7 rim edges, 13 points, 16 triangles) and `ear_untwin.py --keep facing` (15 of 29 out). `ear_putback.py` finds nothing to put back (no triangle was dropped on film). The head's triangles that go (2,872) and the welds (104 on 95) are the same.
+MEASURED (trial join, bound; his left / his right, mm2):
+| | his left | his right |
+|---|---|---|
+| see-through from the side (was 1.04 / 1.31) | 0.27 | 0 |
+| at 14 (was 0.99 / 1.70) | 0.26 | 0 |
+| at the game's turns +30.04, +29.1 (right was 1.93, 1.98) | 0.23 | 0 |
+| at -30.04, -29.1, -35, 35, 44, 74 | 0 | 0 |
+| strip seen from the side | 0.85 | 9.91 |
+| strip seen at +30.04 / +29.1 | 0.60 / 0.61 | 4.57 / 4.68 |
+| every point to his surface, mean / 95th / most (mm) | 0.094 / 0.240 / 0.399 | 0.098 / 0.252 / 0.419 |
+| drawn more than 3 mm deeper than his surface, from the side (`ear_pits.py`; with the piece of 8:23 PM 51.87 / 69.69) | 51.0 | 68.07 |
+The second count's large places are in front of the ear at the sideburn (y -36 to -39: 15.71 and 12.74 left, 63.13 right) and in the hair above the left ear; not traced, UNKNOWN whether the hair cap lies deeper than his file's hair there.
+Trial head 10,071,248 -> 10,075,052 B bound, draws 8 -> 8, piece 1,780 points / 2,991 triangles.
+STATED from `proofs/vince_r2_film_mend_6x.jpg` (looked at 9:32 PM MT; side, rest, 6x): his right, two or three black marks in front of the ear above the tragus with the piece of 8:23 PM are not there with this one; dark hair slivers and a pale strip behind the helix's top in both. His left: no difference seen; a pale sliver at the helix's top front in both. No turned view, no laugh drawn.

@@ -32,10 +32,10 @@ for t, (i, j, k) in enumerate(tri):
 free = [e[0] for e in ed.values() if len(e) == 1]; rimEdges = len(free); free = [e for e in free if arg.get('--welded') == '1' or not (welded[place[e[0]]] and welded[place[e[1]]])]
 notWelded = len(free); places = 0
 if '--at' in arg:
-    D = json.load(open(arg['--at'])); zc = (D['box_zy_mm'][0] + D['box_zy_mm'][2]) / 2.0; NEAR = float(arg.get('--near', 2.0)); mid = np.array([(co[u] + co[v]) / 2 for u, v, w in free]) * 1000.0; sd = np.array([side[u] for u, v, w in free]); take = np.zeros(len(free), bool)
+    D = json.load(open(arg['--at'])); zc = (D['box_zy_mm'][0] + D['box_zy_mm'][2]) / 2.0; NEAR = [float(v) for v in str(arg.get('--near', 2.0)).split(',')] * 2; mid = np.array([(co[u] + co[v]) / 2 for u, v, w in free]) * 1000.0; sd = np.array([side[u] for u, v, w in free]); take = np.zeros(len(free), bool)
     for k, v in D['sides'].items():
         nm, _, yaw = k.split(' '); sg = 1 if nm == 'hisLeft' else -1; r = np.radians(float(yaw)); rt = np.array([-sg * np.sin(r), 0, np.cos(r)])
-        for x in v['theLargest']: places += 1; take |= (sd == (0 if sg == 1 else 1)) & (np.hypot((mid - [0, 0, zc]) @ rt - x['acrossMm'], mid[:, 1] - x['y']) < NEAR + np.sqrt(x['mm2']))
+        for x in v['theLargest']: places += 1; take |= (sd == (0 if sg == 1 else 1)) & (np.hypot((mid - [0, 0, zc]) @ rt - x['acrossMm'], mid[:, 1] - x['y']) < NEAR[0 if sg == 1 else 1] + np.sqrt(x['mm2']))
     free = [e for e, k in zip(free, take) if k]
 outv = {}                                             # a place's outward way: the sum of its free edges' own
 eo = []
@@ -59,7 +59,7 @@ E['under'] = np.r_[E['under'], np.full(n, DOWN * 1000.0)].astype(E['under'].dtyp
 res = dict(tool='ear_skirt.py', outMm=OUT * 1000.0, downMm=DOWN * 1000.0, rimEdges=rimEdges, ofThoseNotWeldedAtBothEnds=notWelded, seeThroughPlacesNamed=places, edgesGivenTheStrip=len(free), pointsAdded=int(n), trianglesAdded=len(ntri), pointsAfter=int(len(E['co'])), trianglesAfter=int(len(E['tri'])), sides={})
 for s, nm in enumerate(('hisLeft', 'hisRight')):
     S = HIS; sk = E['skirt'] & (E['side'] == s); al = E['side'] == s
-    d = S.closest(E['co'][sk].astype(np.float64) * 1000.0)[0]; da = S.closest(E['co'][al].astype(np.float64) * 1000.0)[0]
+    d = S.closest(E['co'][sk].astype(np.float64) * 1000.0)[0] if sk.any() else np.zeros(1); da = S.closest(E['co'][al].astype(np.float64) * 1000.0)[0]
     res['sides'][nm] = dict(stripPoints=int(sk.sum()), stripToHisSurfaceMm_mean_p95_most=[round(float(d.mean()), 3), round(float(np.percentile(d, 95)), 3), round(float(d.max()), 3)],
                             everyPointWithTheStrip=int(al.sum()), everyPointToHisSurfaceMm_mean_p95_most=[round(float(da.mean()), 3), round(float(np.percentile(da, 95)), 3), round(float(da.max()), 3)])
 said['skirt'] = res; E['said'] = json.dumps(said); np.savez(arg['--ears'], **E); print(json.dumps(res))
