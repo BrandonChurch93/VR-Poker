@@ -278,6 +278,9 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             const ansOff = Math.hypot(ans[0] - px, ans[1] - pz) * 1000;
             const off = Math.hypot(at[0] - ans[0], at[2] - ans[1]) * 1000;
             ansMost = Math.max(ansMost, ansOff);
+            // (the table's rule that sent it on by a way, if one did: the lead's B1865, 2; the table's 40811bae)
+            const ruleRead = b.world.things.list.find((t) => t.id === id)?.data.letGoRule;
+            const rule = typeof ruleRead === "string" ? ruleRead : "none";
             if (process.env.REACH_ROWS)
               console.log(
                 `${say}: first still at (${at.map((v) => v.toFixed(4)).join(", ")}), ${off.toFixed(1)} mm from the table's answer (${ans.map((v) => v.toFixed(4)).join(", ")}), which is ${ansOff.toFixed(1)} mm from the asked place; 200 ticks after the button's up it lies (${tablePort
@@ -288,7 +291,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             offMost = Math.max(offMost, off);
             expect(
               off,
-              `${say}: how far it lies from the table's answer (${ansOff.toFixed(1)} mm from the asked place), mm`,
+              `${say}: how far it lies from the table's answer (${ansOff.toFixed(1)} mm from the asked place), mm (the table's rule that sent it on: ${rule})`,
             ).toBeLessThanOrEqual(10);
           }
         }

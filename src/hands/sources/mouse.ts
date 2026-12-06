@@ -1617,6 +1617,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         h.follow = ticks(FOLLOW_S);
       }
     }
+    // APART AT THE HEIGHT THE STEP ENDS AT (the lead's B1455, 3 a; tests/hands.mouse-reach-two, the carry across).
+    // `aside` keeps an empty hand off the other wrist across the felt at the height its step had THEN; the way over
+    // a standing thing (hoverOver, above) changes that height afterwards. MEASURED before this on a merge with the
+    // table's 0b28f0af, seed 2: the left hand laid a stack the table answered at (0.2164, 0.2242) and came back past
+    // the resting right hand, coming down 4 mm a tick as it went: the wrists stood 199.39 to 199.97 mm apart on 7
+    // ticks (the bar: 200). So the keep-off is read once more for the place the step ends at; a place already
+    // apart is left as it is, and no step is made longer than a tick's top step by it.
+    if (h.mode === "free" && h.holds === null && !hovering) {
+      const kept = aside(side, next, o.p);
+      if (kept !== next && dist(kept, h.p) <= top + 1e-9) next = kept;
+    }
     h.p = tidy3(next);
     h.q = tidyQ(qSlerp(h.q, to.q, 0.22));
     h.pinch = opened ? 0 : tidy(lerp(h.pinch, to.pinch, 0.3));

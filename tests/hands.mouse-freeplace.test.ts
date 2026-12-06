@@ -262,7 +262,16 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
         const answerOff =
           Math.hypot(last.gave[0] - last.at[0], last.gave[1] - last.at[1]) *
           1000;
+        // THE RULE THAT SENT IT HOME, IF ONE DID (the lead's B1865, 2: "the let-go's result carries the name of the
+        // rule that sends a thing home and the row prints it"; the table's 40811bae: data.letGoRule, kept from the
+        // tick a way takes the thing until its next let-go). Read 200 ticks after the button's up; "none" on a
+        // table that does not say, or where no way took it.
+        const ruleRead = b.world.things.list.find((t) => t.id === id)?.data.letGoRule;
+        const rule = typeof ruleRead === "string" ? ruleRead : "none";
         const big = b.bigStep();
+        console.log(
+          `${say}: the table's rule that sent it on by a way: ${rule}`,
+        );
         console.log(
           `${say} (${tablePort.freePlace ? "the table's own call" : "the stand-in"}): asked ${asked.length} times, the last ${askedOff.toFixed(1)} mm from the pointer's place, answered (${last.gave.map((v) => v.toFixed(4)).join(", ")}), ${answerOff.toFixed(2)} mm from the asked place; first still at (${rest!.map((v) => v.toFixed(4)).join(", ")}), ${off.toFixed(2)} mm from the answer, ${gap.toFixed(2)} mm clear of the nearest standing thing; the standing thing moved most ${movedMost.toFixed(3)} mm ${movedWhat}; his glass ${b.glassPushedMm().toFixed(2)} mm; the largest step of a wrist ${big.mm.toFixed(2)} mm, of the stroke ${b.strokeStep().toFixed(2)} mm; inside a standing thing at the button's up ${insideAtUp.mm.toFixed(2)} mm ${insideAtUp.what}, then on ${insideTicks} ticks, deepest ${insideMost.toFixed(2)} mm ${insideWhat}, deeper than the tick before on ${deeperTicks} ticks; nearest other thing of any kind ${nearWhat}, ${nearGap.toFixed(2)} mm by the two radii, moved ${nearMoved.toFixed(3)} mm; any other thing moved most ${anyMost.toFixed(3)} mm ${anyWhat}`,
         );
@@ -282,7 +291,10 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
           .toBeLessThanOrEqual(10);
         // (a thing laid: 1 mm; a thing sent by the stroke: the far place's own bar, 10 mm, from the table's answer)
         expect
-          .soft(off, `${say}: how far from the answer it lies, mm`)
+          .soft(
+            off,
+            `${say}: how far from the answer it lies, mm (the table's rule that sent it on: ${rule})`,
+          )
           .toBeLessThanOrEqual(by ? 1 : 10);
         expect
           .soft(
