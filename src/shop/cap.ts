@@ -13,7 +13,9 @@
 // (src/shop/plate.ts). An order that was paid for and then held (the head turned back in the one tick the game
 // took the money) comes 30 s on that clock with the head where it is: then, and only then, the oldest order goes
 // though the head may see it. A thing in a hand, with a man or on its way never goes; if only such things could make the room, the
-// paid order waits on (not reached in any night counted).
+// paid order waits on, to the night's end, where its price is given back. Reached by hands only: two orders of
+// darts with a dart of each in a hand and a third order of darts paid for (tests/shop.heldback.test.ts, "the keys
+// lost with a price still held (B1403, 3)"); in none of 758 autoplay nights counted (Dec 6, 2026).
 //
 // The shop only NAMES what goes: each name is an order's `uid`, written to `world.shop.gone` for one tick, and the
 // table takes every thing of that order out of the room (src/scenes/table/bought.ts, `stepBought`; B357). So a
