@@ -465,6 +465,17 @@
   },
   "shapeFrameEvenings": 20,
   "shapeTornOverM": 0.004,
-  "shapeTornOverOldM": 0.001
+  "shapeTornOverOldM": 0.001,
+  "teethTuck": {
+   "note": "no point of the teeth or the tongue in the flesh in any face of presets.json (tests/faces.head.vince.test.ts): mix by mix the hidden flesh (the mouth's lining and the skin behind the lips) within reachM of a point that is through moves a step a round away from that tooth's own body (whole within fullM); what is still through is drawn onto the nearest point of its own part that is not. No showing point moves.",
+   "passes": 3,
+   "rounds": 12,
+   "stepM": 0.0005,
+   "fullM": 0.003,
+   "reachM": 0.01,
+   "bodyWithinM": 0.008,
+   "drawRounds": 4,
+   "sharedAmongShapesMovingItOverM": 0.001
+  }
  }
 }

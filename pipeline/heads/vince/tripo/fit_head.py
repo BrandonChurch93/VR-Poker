@@ -741,6 +741,156 @@ def put_piece(Hd, Y, out_kind, tg, name):
     return H2, np.vstack([Y[keep], co]), np.r_[out_kind[keep], np.full(len(co), 2, dtype=out_kind.dtype)], tg2, rec
 
 
+def _odd(P, tris, hard, dirs):
+    """for each hard point: is the count of soft triangles met along (dx, dy, 1) from it odd (tests/faces.head.vince.test.ts's own rule)"""
+    out = np.zeros(len(hard), dtype=bool)
+    for side in (1, -1):
+        dx, dy = dirs(side); hs = np.where((P[hard, 0] >= 0) == (side == 1))[0]
+        if not len(hs):
+            continue
+        S = P.copy(); S[:, 0] -= dx * P[:, 2]; S[:, 1] -= dy * P[:, 2]
+        h = S[hard[hs]]; lo = h[:, :2].min(0) - 1e-4; hi = h[:, :2].max(0) + 1e-4
+        A, B, C = S[tris[:, 0]], S[tris[:, 1]], S[tris[:, 2]]
+        keep = (np.maximum(np.maximum(A[:, :2], B[:, :2]), C[:, :2]) >= lo).all(1) & (np.minimum(np.minimum(A[:, :2], B[:, :2]), C[:, :2]) <= hi).all(1)
+        A, B, C = A[keep], B[keep], C[keep]
+        area = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (B[:, 1] - A[:, 1]); ok = area != 0; A, B, C, area = A[ok], B[ok], C[ok], area[ok]
+        cnt = np.zeros(len(hs), dtype=np.int64)
+        for a0 in range(0, len(hs), 256):
+            p = h[a0:a0 + 256]; px = p[:, 0][:, None]; py = p[:, 1][:, None]
+            w0 = ((B[:, 0] - px) * (C[:, 1] - py) - (C[:, 0] - px) * (B[:, 1] - py)) / area
+            w1 = ((C[:, 0] - px) * (A[:, 1] - py) - (A[:, 0] - px) * (C[:, 1] - py)) / area
+            w2 = 1 - w0 - w1; ins = (w0 >= 0) & (w1 >= 0) & (w2 >= 0)
+            z = w0 * A[:, 2] + w1 * B[:, 2] + w2 * C[:, 2]
+            cnt[a0:a0 + 256] = (ins & (z > p[:, 2][:, None])).sum(1)
+        out[hs] = cnt % 2 == 1
+    return out
+
+
+def _through(P, tris, hard):
+    s = _odd(P, tris, hard, lambda s_: (0.0, 0.0)); one = _odd(P, tris, hard, lambda s_: (0.05 * s_, 0.07)); two = _odd(P, tris, hard, lambda s_: (-0.05 * s_, -0.07))
+    return s & (one | two)
+
+
+def _depth(P, tris, pts):
+    """each point's distance to the nearest soft triangle"""
+    A, B, C = P[tris[:, 0]], P[tris[:, 1]], P[tris[:, 2]]; out = []
+    for i in pts:
+        p = P[i]; m = (np.abs(A - p).max(1) < 0.03); a, b, c = A[m], B[m], C[m]
+        ab = b - a; ac = c - a; ap = p - a; d1 = (ab * ap).sum(1); d2 = (ac * ap).sum(1); bp = p - b; d3 = (ab * bp).sum(1); d4 = (ac * bp).sum(1); cp = p - c; d5 = (ab * cp).sum(1); d6 = (ac * cp).sum(1)
+        va = d3 * d6 - d5 * d4; vb = d5 * d2 - d1 * d6; vc = d1 * d4 - d3 * d2; den = va + vb + vc; den = np.where(np.abs(den) > 1e-300, den, 1.0)
+        w = np.stack([va / den, vb / den, vc / den], 1); z = np.zeros(len(a)); nz = lambda x: np.where(x != 0, x, 1.0)
+        mm = (vc <= 0) & (d1 >= 0) & (d3 <= 0); t = d1 / nz(d1 - d3); w[mm] = np.stack([1 - t, t, z], 1)[mm]
+        mm = (vb <= 0) & (d2 >= 0) & (d6 <= 0); t = d2 / nz(d2 - d6); w[mm] = np.stack([1 - t, z, t], 1)[mm]
+        mm = (va <= 0) & (d4 - d3 >= 0) & (d5 - d6 >= 0); t = (d4 - d3) / nz((d4 - d3) + (d5 - d6)); w[mm] = np.stack([z, 1 - t, t], 1)[mm]
+        w[(d1 <= 0) & (d2 <= 0)] = (1, 0, 0); w[(d3 >= 0) & (d4 <= d3)] = (0, 1, 0); w[(d6 >= 0) & (d5 <= d6)] = (0, 0, 1)
+        q = a * w[:, :1] + b * w[:, 1:2] + c * w[:, 2:]; out.append(np.linalg.norm(p - q, axis=1).min() if len(a) else 0.0)
+    return np.array(out)
+
+
+def tuck_teeth(pos, tris, partn, hidden, tg2, names):
+    """no point of the teeth or the tongue in the flesh in any of his faces (tests/faces.head.vince.test.ts; MEASURED before
+    this on film: the smile 58 points over 0.2 mm, the deepest 3.24 mm; the laugh 1; the rest face 1; on rough the smile
+    6, 0.86 mm). A face is a mix, and a mix carries the mouth's dark lining over a tooth where none of its shapes alone
+    does: for 59 of the film's 61 points in the smile the nearest flesh was the lining, not showing skin. Mix by mix
+    (presets.json's faces and more) the HIDDEN flesh gives way first: the lining's points and the skin's behind the lips
+    within reachM of a point that is through move away from that tooth's own body, a step a round; none that shares its
+    place with a showing point moves, so no edge parts and no showing point moves at all. What is still through is then
+    drawn onto the nearest point of its own part that is not. Either move m is shared among the mix's shapes k as
+    m * w_k / sum(w^2): the mix as a whole moves by m and each shape by less."""
+    T = K["teethTuck"]; pre = json.load(open(os.path.join(HERE, "..", "presets.json")))
+    mixes = list(pre["faces"].items()) + list(pre.get("more", {}).items())
+    soft_t = tris[np.isin(partn[tris[:, 0]], (0, 5))]
+    hard_all = np.where(np.isin(partn, (1, 2, 3)))[0]
+    _, winv = np.unique(np.round(pos, 7), axis=0, return_inverse=True); winv = winv.reshape(-1)
+    can = hidden.copy(); shows_w = np.bincount(winv, weights=(~hidden & ~np.isin(partn, (1, 2, 3))), minlength=winv.max() + 1) > 0; can &= ~shows_w[winv]
+    soft_i = np.where(can)[0]
+    used = sorted({k for _, mix in mixes for k, w in mix.items() if k in names and w})
+    D = {}
+    for k in used:
+        ix, d_ = tg2[names.index(k)]; a = np.zeros((len(pos), 3)); a[ix] = d_; D[k] = a
+    D0 = {k: v.copy() for k, v in D.items()}
+
+    def count():
+        row = {}
+        for nm, mix in mixes:
+            P = pos + sum(w * D[k] for k, w in mix.items() if k in D)
+            t = _through(P, soft_t, hard_all); d = _depth(P, soft_t, hard_all[t])
+            _, first = np.unique(np.c_[partn[hard_all[t]], np.round(pos[hard_all[t]], 9)], axis=0, return_index=True)
+            row[nm] = [int(len(first)), int((d[first] > 2e-4).sum()), round(float(d.max() * 1e3), 2) if len(d) else 0.0]
+        return row
+    rec = {"pointsThroughOver0.2MmAndDeepestMmBefore": count(), "hiddenPointsThatMayMove": int(len(soft_i)), "faces": {}}
+    for _ in range(T["passes"]):
+        dirty = False
+        for nm, mix in mixes:
+            # shared only among the mix's shapes that themselves move the hidden flesh by over sharedAmongShapesMovingItOverM
+            # somewhere (a brow's or an eye's shape takes none of it); among all of the mix's if none does
+            ws = {k: w for k, w in mix.items() if k in D and w}; mouth = {k: w for k, w in ws.items() if len(soft_i) and np.linalg.norm(D0[k][soft_i], axis=1).max() > T["sharedAmongShapesMovingItOverM"]}
+            ws_all = ws; ws = mouth or ws; s2 = sum(w * w for w in ws.values())
+            row = rec["faces"].setdefault(nm, {"mostPointsTheFleshMovedOff": 0, "toothPointsDrawn": 0})
+
+            def bad_now():
+                P = pos + sum(w * D[k] for k, w in ws_all.items())
+                f = _through(P, soft_t, hard_all); Q, W, I = [], [], []
+                for prt in (1, 2, 3):
+                    ii = hard_all[partn[hard_all] == prt]; fb = f[partn[hard_all] == prt]
+                    if not fb.any():
+                        continue
+                    safe = P[ii[~fb]]
+                    for i in ii[fb]:
+                        dd = np.linalg.norm(safe - P[i], axis=1)
+                        body = safe[dd < T["bodyWithinM"]].mean(0) if (dd < T["bodyWithinM"]).any() else safe[dd.argmin()]
+                        way = P[i] - body
+                        Q.append(P[i]); W.append(way / max(np.linalg.norm(way), 1e-9)); I.append((i, safe[dd.argmin()] - P[i]))
+                return P, np.array(Q), np.array(W), I
+            for _r in range(T["rounds"]):
+                P, Q, W, I = bad_now()
+                if not len(Q) or not len(soft_i):
+                    break
+                dirty = True; row["mostPointsTheFleshMovedOff"] = max(row["mostPointsTheFleshMovedOff"], len(Q))
+                dist, near = cKDTree(Q).query(P[soft_i])
+                t = np.clip((dist - T["fullM"]) / (T["reachM"] - T["fullM"]), 0, 1)
+                move = W[near] * ((1.0 - t * t * (3 - 2 * t)) * T["stepM"])[:, None]
+                # the copies of one place move as one
+                mw = np.zeros((winv.max() + 1, 3)); mw[winv[soft_i]] = move; move = mw[winv[soft_i]]
+                if s2:
+                    for k, w in ws.items():
+                        D[k][soft_i] += move * (w / s2)
+                else:
+                    pos[soft_i] += move
+            for _r in range(T["drawRounds"]):
+                P, Q, W, I = bad_now()
+                if not len(Q):
+                    break
+                dirty = True; row["toothPointsDrawn"] += len(I)
+                for i, m in I:
+                    if s2:
+                        for k, w in ws.items():
+                            D[k][i] += m * (w / s2)
+                    else:
+                        pos[i] += m
+        if not dirty:
+            break
+    moved = np.zeros(len(pos)); most = {}
+    for k in used:
+        dd = np.linalg.norm(D[k] - D0[k], axis=1); moved = np.maximum(moved, dd)
+        if dd.max() > 0:
+            most[k] = round(float(dd.max() * 1e3), 2)
+        ix0 = tg2[names.index(k)][0]; keep = np.zeros(len(pos), dtype=bool); keep[ix0] = True; keep |= dd >= K["leastMoveStoredM"]
+        ix = np.where(keep)[0]; tg2[names.index(k)] = (ix, D[k][ix])
+    # an edge the tuck itself parted: its two ends part by over shapeTornOverM in a shape and by over twice what they
+    # parted by before the tuck plus shapeTornOverOldM (the rule of the shapes' own count, against the shape as it was)
+    eo = np.unique(np.sort(np.r_[tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]]], axis=1), axis=0); parted = {}
+    for k in used:
+        jo_ = np.linalg.norm(D0[k][eo[:, 0]] - D0[k][eo[:, 1]], axis=1); jn_ = np.linalg.norm(D[k][eo[:, 0]] - D[k][eo[:, 1]], axis=1)
+        bad_ = (jn_ > K["shapeTornOverM"]) & (jn_ > 2 * jo_ + K["shapeTornOverOldM"])
+        if bad_.any():
+            parted[k] = [int(bad_.sum()), round(float(jn_[bad_].max() * 1e3), 2), int((~hidden[eo[bad_]]).any(1).sum())]
+    rec["edgesTheTuckPartedTheirMostMmAndThoseWithAShowingEnd"] = parted
+    rec.update({"pointsThroughOver0.2MmAndDeepestMmAfter": count(), "pointsMoved": int((moved > 0).sum()), "ofThoseShowing": int(((moved > 0) & ~hidden & ~np.isin(partn, (1, 2, 3))).sum()),
+                "ofThoseOfTheTeethOrTongue": int(((moved > 0) & np.isin(partn, (1, 2, 3))).sum()), "largestChangeToAShapeMm": most})
+    return rec
+
+
 def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     spec = K["tiers"][name]
     part, st, tri = Hd["part"], Hd["st"], Hd["tri"]
@@ -1032,6 +1182,9 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     showing = (st[src_of] == 0) & (part[src_of] == 0)
     kk = out_kind[src_of]
     partn[showing & (kk == 2)] = 6; partn[showing & (kk == 3)] = 7
+    teeth = tuck_teeth(pos, tris, partn, (part[src_of] == 5) | ((part[src_of] == 0) & (st[src_of] == 2)), tg2, list(Hd["names"])) if K.get("teethTuck") else None
+    if teeth:
+        lap(f"{name} teeth: " + json.dumps(teeth))
     col = Hd["col"][src_of].copy()
     full = np.iinfo(col.dtype).max if col.dtype.kind == "u" else 1.0
     col[np.isin(part[src_of], (0, 6))] = full
@@ -1056,6 +1209,8 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
            "farthestHisSurfaceFromATexelMm": round(far * 1e3, 2)}
     rec["winding"] = wound
     lap(f"{name} unwrapped and drawn: " + json.dumps(rec))
+    if teeth:
+        rec["teethTuck"] = teeth
     return {"pos": pos, "nrm": NRM, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
 
 
