@@ -128,10 +128,5 @@
   "gain": 0.6,
   "lower": 0.4
  },
- "archBackNarrow": {
-  "from": -6,
-  "to": -30,
-  "by": 0.16
- },
- "trial": "trial E of Dec 6 2026 on Vince's pair 69630091 (agent/head-vince): named to no merge. The room-making's farthest tooth: film 1.6 mm (face aaWidest), rough 2.35 mm (viseme_O, viseme_U) against 3.0. Trial D (no archBackNarrow) read 5.6 and 3.85."
+ "trial": "trial D of Dec 6 2026 on Vince's pair 69630091 (agent/head-vince): named to no merge; NOT MET by its own measure: the room-making moves a tooth by 5.6 mm on film and 3.85 mm on rough against 3.0 (the arch is too wide at the back for his cheeks)"
 }
