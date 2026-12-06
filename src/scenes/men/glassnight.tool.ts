@@ -46,6 +46,11 @@
 //      readable from the seat, nor from any place the player's head can reach in the seat's box);
 //   4. no such card with its face turned to the seat's eye place at all (under FACE_BACK_DEG to it), nor to any
 //      other tested place of the box (the lead's B772).
+//   5. a carried glass moves at most CARRY_TICK_MM and turns at most CARRY_TICK_DEG in one tick, in a cut and in a
+//      whole sip alike, for each of the three men (the lead's B1326 (2)): every tick from the pick-up's to the
+//      set-down's, the cut's own tick with them.
+//   With --until T each night is walked only to its tick T (a part of a night, for a row run in a minute: the
+//      counts are then of that part and are said so).
 //   With --reach: at rest no pad more than REACH_INSIDE_MM inside ANY money on the felt, a pile of stacks, a bill
 //      or a roll (the lead's B1315 (4), which widened it from a pile of stacks; the stacks' count is still said).
 import { existsSync, readFileSync } from "node:fs";
@@ -101,6 +106,9 @@ const tier = flag("tier", "rough") as Tier;
 const seeds = flag("seeds", "2,5,9").split(",").map(Number);
 const only = flag("man", "");
 const listMost = Number(flag("list", "12"));
+/** With --until T each night is walked only to its tick T. */
+const untilTick = Number(flag("until", "Infinity"));
+if (Number.isNaN(untilTick) || untilTick <= 0) throw new Error("--until is a tick, as 12300");
 /** --reach: also measure the pads of each man's hands against the money the table draws (the lead's B840, 2). */
 const reach = process.argv.includes("--reach");
 /**
@@ -120,6 +128,9 @@ export const HANDS_GLASS_MM = 2;
 /** The glass in the tick of a cut (the lead's B1044): printed against these, no bar of the tool's. */
 const CUT_TICK_MM = 60;
 const CUT_TICK_DEG = 15;
+/** The lead's B1326 (2): a carried glass moves at most this far and turns at most this much in one tick, in a cut and in a whole sip alike; the three men. */
+const CARRY_TICK_MM = 60;
+const CARRY_TICK_DEG = 10;
 /** The lead's ruling B1161 (3): at a cut no hand that holds a thing is more than this from that thing's hold in the next tick (mm). */
 const CUT_HAND_MM = 60;
 const HANDS_GLASS_NEAR_M = 0.25;
@@ -307,6 +318,8 @@ const times: number[] = [];
 let nightMs = 0;
 let nightTicks = 0;
 const failures: string[] = [];
+/** The carried glass in one tick (B1326 (2)): the ticks read, those over each bar, and where it moved the farthest and turned the most. */
+const carryOut = Object.fromEntries(MEN.map((m) => [m, { ticks: 0, overMm: 0, overDeg: 0, far: null as Leave | null, turned: null as Leave | null }])) as Record<Man, { ticks: number; overMm: number; overDeg: number; far: Leave | null; turned: Leave | null }>;
 interface ReachWorst { mm: number; oneMm: number; pileTopOverFeltMm: number; finger: string; tick: number; seed: number; step: number; thing: string; where: string; owner: string | null; asleep: boolean; moved: number; padOverFeltMm: number; thingMiddleOverFeltMm: number; thingAt: number[]; action: string }
 /** One place a hand rests in: the still hold within PLACE_MM of where that place was first seen; its ticks, those with a pad more than REACH_INSIDE_MM inside a pile of stacks, the pads' box, the hold where first seen. */
 interface RestPlace { ticks: number; overStack: number; box: number[] | null; hold: [number, number, number] }
@@ -1096,7 +1109,7 @@ try {
       Man,
       { held: boolean; G: THREE.Matrix4; H: THREE.Matrix4; restY: number | null; cur: Sip | null; begun: number; sips: Sip[]; leave: Leave[]; back: Back[] }
     >;
-    for (let i = 0; i < 400000 && !world.game.over; i++) {
+    for (let i = 0; i < 400000 && !world.game.over && world.tick < untilTick; i++) {
       night.engine.step(1);
       const fanBoth = (["Vince", "Donnie"] as const).every((m) => world.things.list.some((t) => t.kind === "card" && t.data.seat === m && t.data.spot === "fan"));
       const t0 = performance.now();
@@ -1201,6 +1214,12 @@ try {
           // The thing's hold: the hold of the tick before, gone on stiff with the glass; the hand's hold from it.
           const gripMm = h0.setFromMatrixPosition(P.copy(G).multiply(s.G.clone().invert()).multiply(s.H)).distanceTo(h1) * 1000;
           const at = { seed, tick: world.tick, name: now!.name, step: now!.step, grab: row ? row.grab : null, mm, deg, glassMm, glassDeg, holdMm, gripMm };
+          const c = carryOut[m];
+          c.ticks += 1;
+          if (glassMm > CARRY_TICK_MM) c.overMm += 1;
+          if (glassDeg > CARRY_TICK_DEG) c.overDeg += 1;
+          if (!c.far || glassMm > c.far.glassMm) c.far = at;
+          if (!c.turned || glassDeg > c.turned.glassDeg) c.turned = at;
           if (heldNow && !s.held) {
             s.leave.push(at);
             if (s.cur) s.cur.lifted = true;
@@ -1332,6 +1351,13 @@ for (const m of men) {
     `    the glass in a cut's own tick (${cuts.length} cuts): over ${CUT_TICK_MM} mm at ${cuts.filter((b) => b.glassMm > CUT_TICK_MM).length}, over ${CUT_TICK_DEG} degrees at ${cuts.filter((b) => b.glassDeg > CUT_TICK_DEG).length}` +
       (farCut && turnCut ? `; the farthest ${farCut.glassMm.toFixed(1)} mm (${where(farCut)}), the most turned ${turnCut.glassDeg.toFixed(1)} degrees (${where(turnCut)})` : ""),
   );
+  // The carried glass in one tick (the lead's B1326 (2)), a bar for each of the three men.
+  const cy = carryOut[m];
+  console.log(
+    `    the carried glass in one tick (the bar, the lead's B1326 (2): at most ${CARRY_TICK_MM} mm and ${CARRY_TICK_DEG} degrees, in a cut and in a whole sip alike; ${cy.ticks} ticks from each pick-up's to each set-down's): over ${CARRY_TICK_MM} mm at ${cy.overMm}, over ${CARRY_TICK_DEG} degrees at ${cy.overDeg}` +
+      (cy.far && cy.turned ? `; the farthest ${cy.far.glassMm.toFixed(1)} mm (${where(cy.far)}), the most turned ${cy.turned.glassDeg.toFixed(1)} degrees (${where(cy.turned)})` : ""),
+  );
+  if (cy.overMm > 0 || cy.overDeg > 0) failures.push(`${m}: the carried glass moves more than ${CARRY_TICK_MM} mm in one tick at ${cy.overMm} of ${cy.ticks} ticks (the farthest ${cy.far!.glassMm.toFixed(1)} mm) and turns more than ${CARRY_TICK_DEG} degrees at ${cy.overDeg} (the most ${cy.turned!.glassDeg.toFixed(1)})`);
   // The hand at a cut (the lead's B1161 (3)): at a cut no hand that holds a thing is more than 60 mm from that thing's hold in the next tick.
   const farHand = cuts.reduce<Back | null>((w, b) => (!w || b.gripMm > w.gripMm ? b : w), null);
   const handOff = cuts.filter((b) => b.gripMm > CUT_HAND_MM);
@@ -1511,7 +1537,7 @@ if (times.length > 0)
   console.log(`the four draws (the three men and the table), seed ${seeds[0]}, the first ${times.length} ticks with a card in Vince's fan and in Donnie's: median ${median(times).toFixed(3)} ms, worst ${Math.max(...times).toFixed(3)} ms, mean ${(times.reduce((x, y) => x + y, 0) / times.length).toFixed(3)} ms; every tick of that night (${nightTicks}): mean ${(nightMs / Math.max(1, nightTicks)).toFixed(3)} ms (node, nothing rendered)`);
 if (failures.length === 0) console.log(`men:glassnight: every pick-up and set-down under ${JUMP_MM} mm and ${JUMP_DEG} degree, no cut faster than a whole sip's fastest tick, and no face of a man's card within ${FACE_DEG} degrees of the line to a tested place of the seat's box nor turned to one at all (under ${FACE_BACK_DEG}), and at every lips' step read the level top 0 to ${LIPS_UNDER_MM} mm under the rim's lowest point${reach ? `, and at rest no pad more than ${REACH_INSIDE_MM} mm inside any money on the felt` : ""}`);
 else {
-  console.log(`men:glassnight: ${failures.length} bars not met`);
+  console.log(`men:glassnight: ${failures.length} bars not met${Number.isFinite(untilTick) ? ` (EACH NIGHT WALKED ONLY TO ITS TICK ${untilTick}: a part of a night)` : ""}`);
   for (const f of failures) console.log(`  ${f}`);
 }
 process.exit(check && failures.length > 0 ? 1 : 0);
