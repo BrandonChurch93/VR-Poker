@@ -122,7 +122,9 @@ describe("the rows the word test names as shared out by characters (the loop sto
     // Until Dec 6, 2026, 2:19 AM MT this line read `toBeGreaterThanOrEqual(3)`. A3.16's words were placed (the lead's
     // ruling B1368 (1)) and it left the list by the rule below; no row not passed is left to join in its place, so
     // the list names two rows (A6.53, which has no timing in the list of files; C6.21, which has no word).
-    expect(named.length).toBeGreaterThanOrEqual(2);
+    // Since Dec 6, 2026, 2:41 AM MT (the lead's ruling B1398 (2)) no floor stands here, neither 3 nor 2: the list
+    // is pinned by id. A row that joins it or leaves it fails this test until a ruling names the row.
+    expect(named).toEqual(["A6.53", "C6.21"]);
     // Until Dec 6, 2026 this line read `toContain("A5.07")`. A5.07's one word was placed by the file's own envelope
     // (the lead's ruling B1337 (2)) and it left the list by the rule below. What the line held is kept without a
     // row's name: the list names a row of the list of files whose word times did not pass, while there is one.
