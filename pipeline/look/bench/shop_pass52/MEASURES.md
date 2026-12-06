@@ -536,3 +536,24 @@ Scratch merges, never pushed, tree clean: `22d2c4035dbf865649f5f0905b1564bb17f79
   none of them the shop's.
 - Tests on `2e10136b`: tsc 0; the three whole-night files 3 files, 22 of 22, 124.43 s; the nine
   `tests/talk*` files 160 of 160, 344.12 s; the shop's 47 files 558 of 558, 177.90 s.
+
+## The house card's grid: the page builder's diff for the view v16, read before it is applied (B1202, B1239)
+
+The diff as sent (the tabs' type 0.025 to 0.034 of the canvas's width; the struck price's line level and thin; the
+picture at 0.36 of the tile's height and 0.56 of its shorter side; each thing's name on the price's row, held to
+0.56 of the tile, the price held to 0.42) was put into the tree and read by `tests/shop.card-layout.test.ts` and
+by sums over the layout (`src/shop/card.ts`), widths by a typewriter face's advance of 0.6 em. Not from a picture.
+
+- MEASURED, the test's existing line "badge collides with icon", with the test's two numbers set to the diff's: on
+  the film canvas (1024x674) the lighter's badge ends at 188.716 and the picture starts at 187.603; the picture's
+  top is 1.1 px inside the SHORT and OWNED badges.
+- MEASURED by the sums: on the price's row the name lies over the price on four tiles: Bottle of whiskey, Instant
+  camera and Boombox with Donnie's tape by 9.9 px of the card's 1024, Fire extinguisher by 12.5 px. "Boombox with
+  Donnie's tape" is drawn at 0.49 of its own width, "String of firecrackers" at 0.51.
+- MEASURED by the sums and by a line added to the test: held to 0.42 of the tile, the struck pair's type falls
+  from 32 px to 28.2 px in the tabs of three columns and to 20.0 px in the tab of four (the test reads the two
+  prices' sizes as 25 and 30 where they were 28 and 33).
+- STATED, kit/13-SHOP.md section 3: a tile carries "a small picture of the thing and its price"; the name is on
+  the thing's big view; "There is no other text on it". The lead's B1239 (7:01 PM MT): the kit stands, the name's
+  block is taken out; the tabs' type and the level thin strike are kept, the price keeps its row and its size,
+  the picture stands where it clears the badges (where it was: 0.41 and 0.64).
