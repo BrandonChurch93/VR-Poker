@@ -345,9 +345,9 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9947004,
-    "sha256": "c83cc874e0a6f65d373ed38909264ac64bb60fbd45b930745b02cf8e2f683e42",
-    "points": 28140,
+    "bytes": 9993024,
+    "sha256": "4a585092684c825d12a4633a6afbef7c46beeeca8ab05c3babac63f745afc699",
+    "points": 28226,
     "triangles": 51949,
     "draws": 8,
     "shapes": 68
@@ -357,27 +357,27 @@
     "showingTriangles": 30551,
     "showingTrianglesTurnedOver": {
      "afterTheBend": 1,
-     "afterThePress": 67
+     "afterThePress": 98
     },
-    "pressedOntoHisSurface": 16798,
-    "noPlaceFound": 139,
+    "pressedOntoHisSurface": 16912,
+    "noPlaceFound": 25,
     "pressStepMm": {
-     "middle": 1.45,
-     "p95": 5.11,
-     "most": 18.04
+     "middle": 1.5,
+     "p95": 5.67,
+     "most": 18.77
     },
-    "skinPushedOutOfTheEyeballs": 952,
+    "skinPushedOutOfTheEyeballs": 1167,
     "turnedOverUnturned": {
-     "turnedBefore": 143,
+     "turnedBefore": 86,
      "rounds": 23,
-     "turnedByTheBendLeftAlone": 1,
+     "turnedByTheBendLeftAlone": 12,
      "turnedUnderTheNeckLineBefore": 66,
      "turnedAfter": 0,
-     "pointsMoved": 1444,
+     "pointsMoved": 1009,
      "movedMostMm": 6.92,
-     "movedMiddleMm": 1.06,
+     "movedMiddleMm": 1.28,
      "turnedUnderTheNeckLineAfter": 66,
-     "turnedByTheBendAndStillTurned": 1,
+     "turnedByTheBendAndStillTurned": 5,
      "stillTurnedAtMmAndItsHairPoints": [],
      "mostMovedAtMmAndItsPart": [
       111.0,
@@ -386,7 +386,350 @@
       6
      ],
      "movedOver3Mm": 181,
-     "hairMovedOver3Mm": 156
+     "hairMovedOver3Mm": 156,
+     "turnedWithPointsOnTheLidLine": 56,
+     "ofThoseTheirFacingAlongHisSurfaces": [
+      0.72,
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      -0.99,
+      -0.08,
+      -0.29,
+      -0.33,
+      -0.99,
+      -0.65,
+      0.8,
+      0.6,
+      1.0,
+      0.97,
+      0.99,
+      0.99,
+      -0.34,
+      0.54,
+      -0.88,
+      -0.34,
+      -0.97,
+      -0.76,
+      -0.62,
+      0.82,
+      0.98,
+      0.97,
+      1.0,
+      -0.97,
+      -0.96,
+      -0.97,
+      0.46,
+      -0.47,
+      0.26,
+      -0.31,
+      0.78,
+      -0.78,
+      0.93,
+      -0.72,
+      -0.38,
+      -0.76,
+      -0.58,
+      -1.0,
+      -0.97,
+      -0.68,
+      -0.83,
+      -0.96,
+      0.88,
+      -0.8,
+      -0.89
+     ],
+     "ofThoseAtMm": [
+      [
+       -27.9,
+       -2.2,
+       25.7
+      ],
+      [
+       -25.1,
+       -0.2,
+       28.1
+      ],
+      [
+       -25.4,
+       -0.8,
+       28.2
+      ],
+      [
+       -25.5,
+       -1.6,
+       28.8
+      ],
+      [
+       -25.5,
+       -1.4,
+       28.6
+      ],
+      [
+       -25.9,
+       -2.7,
+       29.2
+      ],
+      [
+       -25.8,
+       -2.3,
+       29.0
+      ],
+      [
+       -26.2,
+       -3.6,
+       29.7
+      ],
+      [
+       -26.8,
+       -5.4,
+       30.6
+      ],
+      [
+       -26.5,
+       -4.6,
+       30.5
+      ],
+      [
+       -26.5,
+       -4.4,
+       30.0
+      ],
+      [
+       -83.6,
+       -7.5,
+       1.4
+      ],
+      [
+       75.6,
+       -3.0,
+       9.5
+      ],
+      [
+       75.7,
+       -3.1,
+       9.0
+      ],
+      [
+       75.4,
+       -2.6,
+       10.7
+      ],
+      [
+       69.6,
+       -7.0,
+       21.5
+      ],
+      [
+       71.5,
+       -6.5,
+       18.9
+      ],
+      [
+       81.7,
+       -1.6,
+       1.7
+      ],
+      [
+       81.1,
+       -2.2,
+       1.8
+      ],
+      [
+       20.3,
+       2.3,
+       31.5
+      ],
+      [
+       74.5,
+       -1.8,
+       14.0
+      ],
+      [
+       74.8,
+       -2.6,
+       12.9
+      ],
+      [
+       74.7,
+       -2.4,
+       13.3
+      ],
+      [
+       87.2,
+       -7.0,
+       -6.4
+      ],
+      [
+       74.7,
+       -2.0,
+       13.4
+      ],
+      [
+       70.9,
+       -6.5,
+       19.9
+      ],
+      [
+       68.8,
+       -7.4,
+       22.3
+      ],
+      [
+       69.5,
+       -7.1,
+       21.6
+      ],
+      [
+       73.7,
+       -5.7,
+       14.9
+      ],
+      [
+       74.6,
+       -5.3,
+       12.5
+      ],
+      [
+       72.1,
+       -6.2,
+       17.9
+      ],
+      [
+       75.9,
+       -4.7,
+       6.9
+      ],
+      [
+       76.3,
+       -4.6,
+       5.9
+      ],
+      [
+       20.1,
+       4.6,
+       30.4
+      ],
+      [
+       25.8,
+       0.1,
+       27.5
+      ],
+      [
+       73.3,
+       -4.9,
+       16.2
+      ],
+      [
+       74.5,
+       -3.6,
+       13.4
+      ],
+      [
+       74.1,
+       -4.5,
+       14.5
+      ],
+      [
+       73.2,
+       -5.5,
+       16.2
+      ],
+      [
+       75.4,
+       -4.6,
+       10.1
+      ],
+      [
+       75.2,
+       -5.0,
+       10.9
+      ],
+      [
+       75.5,
+       -4.3,
+       9.9
+      ],
+      [
+       -38.1,
+       -2.2,
+       25.6
+      ],
+      [
+       -79.4,
+       -7.2,
+       9.9
+      ],
+      [
+       74.4,
+       -1.2,
+       14.1
+      ],
+      [
+       74.9,
+       -1.8,
+       12.7
+      ],
+      [
+       66.7,
+       -8.2,
+       24.2
+      ],
+      [
+       26.9,
+       3.1,
+       26.1
+      ],
+      [
+       27.6,
+       -0.3,
+       28.1
+      ],
+      [
+       67.6,
+       -7.8,
+       23.6
+      ],
+      [
+       67.4,
+       -7.9,
+       23.7
+      ],
+      [
+       66.2,
+       -8.0,
+       24.7
+      ],
+      [
+       68.3,
+       -7.3,
+       22.9
+      ],
+      [
+       63.6,
+       -8.4,
+       26.6
+      ],
+      [
+       74.4,
+       -1.3,
+       14.2
+      ],
+      [
+       73.7,
+       -0.6,
+       15.6
+      ]
+     ],
+     "ofThoseTheWindingTurned": 29,
+     "ofThoseFacingAsHisSurfaceLeftAsTheyAre": 27
     },
     "mouthPointsPushedUnderHisSurface": 45,
     "show": 16053,
@@ -394,6 +737,193 @@
     "behindTheLips": 673,
     "skinUnderTheHair": 884,
     "mouthParts": 5919,
+    "lidLine": {
+     "offBeforeMm": [
+      [
+       {
+        "middleOfTheSizes": 2.45,
+        "p95": 4.54,
+        "most": 5.3
+       },
+       {
+        "middleOfTheSizes": 1.32,
+        "p95": 5.88,
+        "most": 7.4
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.17,
+        "p95": 1.82,
+        "most": 2.34
+       },
+       {
+        "middleOfTheSizes": 0.37,
+        "p95": 1.05,
+        "most": 2.32
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.14,
+        "p95": 1.27,
+        "most": 2.31
+       },
+       {
+        "middleOfTheSizes": 0.18,
+        "p95": 0.74,
+        "most": 1.72
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.12,
+        "p95": 0.96,
+        "most": 1.9
+       },
+       {
+        "middleOfTheSizes": 0.13,
+        "p95": 0.55,
+        "most": 1.48
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.12,
+        "p95": 0.78,
+        "most": 1.77
+       },
+       {
+        "middleOfTheSizes": 0.09,
+        "p95": 0.51,
+        "most": 1.27
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.13,
+        "p95": 0.69,
+        "most": 1.67
+       },
+       {
+        "middleOfTheSizes": 0.1,
+        "p95": 0.73,
+        "most": 1.76
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.1,
+        "p95": 0.74,
+        "most": 1.52
+       },
+       {
+        "middleOfTheSizes": 0.09,
+        "p95": 0.75,
+        "most": 1.37
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.12,
+        "p95": 0.64,
+        "most": 1.39
+       },
+       {
+        "middleOfTheSizes": 0.1,
+        "p95": 0.46,
+        "most": 1.49
+       }
+      ]
+     ],
+     "pointsMoved": 3086,
+     "offAfterMm": [
+      {
+       "middleOfTheSizes": 0.1,
+       "p95": 0.63,
+       "most": 1.31
+      },
+      {
+       "middleOfTheSizes": 0.08,
+       "p95": 0.63,
+       "most": 1.43
+      }
+     ],
+     "offOfTheLaidEdgeMm": [
+      {
+       "middleOfTheSizes": 0.1,
+       "p95": 0.63,
+       "most": 1.31,
+       "mean": -0.06
+      },
+      {
+       "middleOfTheSizes": 0.08,
+       "p95": 0.63,
+       "most": 1.43,
+       "mean": 0.04
+      }
+     ]
+    },
+    "blink": {
+     "Left": {
+      "edgePointsUpperLower": [
+       107,
+       65
+      ],
+      "atTheBallsMiddleOpeningMm": 13.95,
+      "openingBeforeTheLidLineMm": 18.05,
+      "theShapeCarriedTheEdgesMm": 16.22,
+      "theOneNumber": 1.073,
+      "share": 0.827,
+      "shareLeastMost": [
+       0.825,
+       1.239
+      ],
+      "leftAt1OverTheMiddleColumnsMm": [
+       -4.6,
+       1.4
+      ],
+      "largestHoleLeftWithBothAt1RoundByRoundMm": [
+       2.2,
+       1.35,
+       0.8,
+       0.15,
+       0.1,
+       0.1,
+       0.05,
+       0.0
+      ]
+     },
+     "Right": {
+      "edgePointsUpperLower": [
+       77,
+       52
+      ],
+      "atTheBallsMiddleOpeningMm": 14.02,
+      "openingBeforeTheLidLineMm": 17.26,
+      "theShapeCarriedTheEdgesMm": 17.62,
+      "theOneNumber": 1.029,
+      "share": 0.816,
+      "shareLeastMost": [
+       0.688,
+       1.084
+      ],
+      "leftAt1OverTheMiddleColumnsMm": [
+       -3.06,
+       0.69
+      ],
+      "largestHoleLeftWithBothAt1RoundByRoundMm": [
+       1.05,
+       0.2,
+       0.05,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
     "shapes": {
      "names": 68,
      "tornEdges": {},
@@ -404,49 +934,49 @@
      ],
      "movesOfTheHairsShellStilled": 0,
      "largestStilledMoveMm": 0.0,
-     "movesStored": 454907,
-     "movesUnder0.1MmLeftOut": 92435
+     "movesStored": 454616,
+     "movesUnder0.1MmLeftOut": 92628
     }
    },
    "drawn": {
-    "charts": 95,
-    "chartsMadeHere": 104,
+    "charts": 124,
+    "chartsMadeHere": 111,
     "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": 136,
-    "seamCopies": 1447,
-    "headPoints": 27244,
+    "seamCopies": 1533,
+    "headPoints": 27330,
     "headTriangles": 50497,
     "colourPicture": 2048,
-    "colourBytes": 308853,
+    "colourBytes": 318797,
     "normalPicture": 2048,
-    "normalBytes": 1122394,
+    "normalBytes": 1133670,
     "roughnessPicture": 512,
-    "roughnessBytes": 148284,
+    "roughnessBytes": 151491,
     "drawnTimesAsWide": 2,
     "hairNormal": null,
-    "texelsDrawn": 9402405,
-    "texelsInTheEyeOpeningsOrBehindTheLips": 79563,
-    "texelsLeftFlat": 290444,
-    "texelsOfTheNeckUnderTheCut": 885108,
+    "texelsDrawn": 9485547,
+    "texelsInTheEyeOpeningsOrBehindTheLips": 80380,
+    "texelsLeftFlat": 292245,
+    "texelsOfTheNeckUnderTheCut": 892071,
     "showingSkinOnHisSkin": {
      "how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
      "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {
       "middle": 3.93,
-      "p95": 32.41
+      "p95": 32.68
      },
      "turnFromThisNetsShadedFacingToHisShadedFacingDegrees": {
-      "middle": 0.75,
-      "p95": 4.63,
-      "most": 150.8,
-      "read": 618236
+      "middle": 0.74,
+      "p95": 4.67,
+      "most": 171.45,
+      "read": 623912
      },
      "hisRoughnessMean": 0.373,
      "hisMetalMean": 0.0757
     },
-    "farthestHisSurfaceFromATexelMm": 51.88,
+    "farthestHisSurfaceFromATexelMm": 51.85,
     "winding": {
      "hairTrianglesWoundAgainstTheirFacingsRewound": 15,
      "ofThoseWhollyOfTheHair": 12,
-     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 224
+     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 244
     },
     "teethTuck": {
      "pointsThroughOver0.2MmAndDeepestMmBefore": {
@@ -563,9 +1093,9 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3534024,
-    "sha256": "e9b23ff13d1ccb82c52557c091149143390bc9ed79393b543b83afc4a32dd366",
-    "points": 7867,
+    "bytes": 3539416,
+    "sha256": "224cd3024a0cbf45d8f0603ab88f31b4e632db2cc195252f9588129a461c1abf",
+    "points": 7869,
     "triangles": 13664,
     "draws": 4,
     "shapes": 68
@@ -575,25 +1105,25 @@
     "showingTriangles": 7467,
     "showingTrianglesTurnedOver": {
      "afterTheBend": 0,
-     "afterThePress": 2
+     "afterThePress": 7
     },
-    "pressedOntoHisSurface": 4322,
-    "noPlaceFound": 78,
+    "pressedOntoHisSurface": 4370,
+    "noPlaceFound": 30,
     "pressStepMm": {
-     "middle": 1.32,
-     "p95": 4.82,
+     "middle": 1.36,
+     "p95": 5.05,
      "most": 10.09
     },
-    "skinPushedOutOfTheEyeballs": 193,
+    "skinPushedOutOfTheEyeballs": 227,
     "turnedOverUnturned": {
-     "turnedBefore": 5,
+     "turnedBefore": 3,
      "rounds": 3,
      "turnedByTheBendLeftAlone": 0,
      "turnedUnderTheNeckLineBefore": 2,
      "turnedAfter": 0,
-     "pointsMoved": 98,
+     "pointsMoved": 55,
      "movedMostMm": 2.97,
-     "movedMiddleMm": 0.75,
+     "movedMiddleMm": 1.07,
      "turnedUnderTheNeckLineAfter": 2,
      "turnedByTheBendAndStillTurned": 0,
      "stillTurnedAtMmAndItsHairPoints": [],
@@ -604,7 +1134,80 @@
       0
      ],
      "movedOver3Mm": 0,
-     "hairMovedOver3Mm": 0
+     "hairMovedOver3Mm": 0,
+     "turnedWithPointsOnTheLidLine": 11,
+     "ofThoseTheirFacingAlongHisSurfaces": [
+      1.0,
+      0.97,
+      0.19,
+      -0.88,
+      0.4,
+      -0.47,
+      0.73,
+      -0.55,
+      -0.31,
+      -0.48,
+      -0.59
+     ],
+     "ofThoseAtMm": [
+      [
+       -27.0,
+       -5.7,
+       30.1
+      ],
+      [
+       84.7,
+       3.5,
+       -1.4
+      ],
+      [
+       -79.2,
+       -7.5,
+       10.2
+      ],
+      [
+       63.9,
+       -8.7,
+       26.0
+      ],
+      [
+       67.8,
+       -7.6,
+       23.2
+      ],
+      [
+       75.3,
+       -5.4,
+       10.1
+      ],
+      [
+       75.0,
+       -5.5,
+       11.0
+      ],
+      [
+       74.8,
+       -5.8,
+       11.9
+      ],
+      [
+       -73.7,
+       -9.8,
+       18.7
+      ],
+      [
+       -76.2,
+       -8.8,
+       15.1
+      ],
+      [
+       62.3,
+       -8.5,
+       27.5
+      ]
+     ],
+     "ofThoseTheWindingTurned": 6,
+     "ofThoseFacingAsHisSurfaceLeftAsTheyAre": 5
     },
     "mouthPointsPushedUnderHisSurface": 4,
     "show": 4081,
@@ -612,6 +1215,183 @@
     "behindTheLips": 106,
     "skinUnderTheHair": 319,
     "mouthParts": 1680,
+    "lidLine": {
+     "offBeforeMm": [
+      [
+       {
+        "middleOfTheSizes": 2.22,
+        "p95": 4.27,
+        "most": 5.38
+       },
+       {
+        "middleOfTheSizes": 1.55,
+        "p95": 5.34,
+        "most": 6.76
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.26,
+        "p95": 1.75,
+        "most": 2.2
+       },
+       {
+        "middleOfTheSizes": 0.4,
+        "p95": 1.35,
+        "most": 2.27
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.08,
+        "p95": 1.1,
+        "most": 2.02
+       },
+       {
+        "middleOfTheSizes": 0.13,
+        "p95": 0.55,
+        "most": 1.19
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.08,
+        "p95": 0.84,
+        "most": 1.94
+       },
+       {
+        "middleOfTheSizes": 0.09,
+        "p95": 0.5,
+        "most": 1.11
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.09,
+        "p95": 0.76,
+        "most": 1.8
+       },
+       {
+        "middleOfTheSizes": 0.08,
+        "p95": 0.48,
+        "most": 0.89
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.08,
+        "p95": 0.79,
+        "most": 1.59
+       },
+       {
+        "middleOfTheSizes": 0.12,
+        "p95": 0.57,
+        "most": 1.11
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.08,
+        "p95": 0.57,
+        "most": 1.46
+       },
+       {
+        "middleOfTheSizes": 0.09,
+        "p95": 0.6,
+        "most": 1.32
+       }
+      ],
+      [
+       {
+        "middleOfTheSizes": 0.09,
+        "p95": 0.53,
+        "most": 1.27
+       },
+       {
+        "middleOfTheSizes": 0.1,
+        "p95": 0.64,
+        "most": 1.38
+       }
+      ]
+     ],
+     "pointsMoved": 548,
+     "offAfterMm": [
+      {
+       "middleOfTheSizes": 0.08,
+       "p95": 0.48,
+       "most": 1.1
+      },
+      {
+       "middleOfTheSizes": 0.12,
+       "p95": 0.82,
+       "most": 1.5
+      }
+     ],
+     "offOfTheLaidEdgeMm": [
+      {
+       "middleOfTheSizes": 0.08,
+       "p95": 0.48,
+       "most": 1.1,
+       "mean": 0.02
+      },
+      {
+       "middleOfTheSizes": 0.12,
+       "p95": 0.82,
+       "most": 1.5,
+       "mean": -0.11
+      }
+     ]
+    },
+    "blink": {
+     "Left": {
+      "edgePointsUpperLower": [
+       15,
+       11
+      ],
+      "atTheBallsMiddleOpeningMm": 13.89,
+      "openingBeforeTheLidLineMm": 17.79,
+      "theShapeCarriedTheEdgesMm": 15.3,
+      "theOneNumber": 1.142,
+      "share": 0.885,
+      "shareLeastMost": [
+       0.885,
+       1.3
+      ],
+      "leftAt1OverTheMiddleColumnsMm": [
+       -7.36,
+       0.38
+      ],
+      "largestHoleLeftWithBothAt1RoundByRoundMm": [
+       0.5,
+       0.05,
+       0.0
+      ]
+     },
+     "Right": {
+      "edgePointsUpperLower": [
+       13,
+       12
+      ],
+      "atTheBallsMiddleOpeningMm": 14.02,
+      "openingBeforeTheLidLineMm": 16.82,
+      "theShapeCarriedTheEdgesMm": 17.65,
+      "theOneNumber": 0.989,
+      "share": 0.818,
+      "shareLeastMost": [
+       0.809,
+       1.136
+      ],
+      "leftAt1OverTheMiddleColumnsMm": [
+       -2.58,
+       0.7
+      ],
+      "largestHoleLeftWithBothAt1RoundByRoundMm": [
+       1.45,
+       0.0,
+       0.0
+      ]
+     }
+    },
     "shapes": {
      "names": 68,
      "tornEdges": {},
@@ -622,40 +1402,40 @@
      ],
      "movesOfTheHairsShellStilled": 0,
      "largestStilledMoveMm": 0.0,
-     "movesStored": 112684,
-     "movesUnder0.1MmLeftOut": 22129
+     "movesStored": 112648,
+     "movesUnder0.1MmLeftOut": 22146
     }
    },
    "drawn": {
-    "charts": 43,
-    "chartsMadeHere": 44,
+    "charts": 45,
+    "chartsMadeHere": 41,
     "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": 107,
-    "seamCopies": 534,
-    "headPoints": 7211,
+    "seamCopies": 536,
+    "headPoints": 7213,
     "headTriangles": 12692,
     "colourPicture": 1024,
-    "colourBytes": 93684,
+    "colourBytes": 94449,
     "normalPicture": 1024,
-    "normalBytes": 1222172,
+    "normalBytes": 1225854,
     "roughnessPicture": 0,
     "roughnessBytes": 0,
     "drawnTimesAsWide": 3,
     "hairNormal": null,
-    "texelsDrawn": 4916085,
-    "texelsInTheEyeOpeningsOrBehindTheLips": 38068,
-    "texelsLeftFlat": 117466,
-    "texelsOfTheNeckUnderTheCut": 295682,
+    "texelsDrawn": 4919093,
+    "texelsInTheEyeOpeningsOrBehindTheLips": 37899,
+    "texelsLeftFlat": 117782,
+    "texelsOfTheNeckUnderTheCut": 295705,
     "showingSkinOnHisSkin": {
      "how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
      "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {
-      "middle": 6.93,
-      "p95": 35.5
+      "middle": 6.94,
+      "p95": 35.62
      },
      "turnFromThisNetsShadedFacingToHisShadedFacingDegrees": {
       "middle": 0.46,
       "p95": 5.69,
-      "most": 142.89,
-      "read": 435516
+      "most": 142.91,
+      "read": 435892
      },
      "hisRoughnessMean": 0.3749,
      "hisMetalMean": 0.0751
@@ -664,7 +1444,7 @@
     "winding": {
      "hairTrianglesWoundAgainstTheirFacingsRewound": 16,
      "ofThoseWhollyOfTheHair": 13,
-     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 91
+     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 92
     },
     "teethTuck": {
      "pointsThroughOver0.2MmAndDeepestMmBefore": {
