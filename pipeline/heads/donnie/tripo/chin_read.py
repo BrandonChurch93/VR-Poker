@@ -15,9 +15,10 @@ between the two balls' middles:
   underside:  the height at which the band's skin faces most downward (least normal y, mean over 3 mm of height) under the chin's front:
               the middle of the dark band a light from above leaves under a chin, which a picture from the front shows as the chin's lower edge;
   turn:       the height at which the skin under the chin's front first faces down by half or more (normal y -0.5 or less).
-  patch:      THE READING THE BAR IS HELD TO HERE. The band's points under the chin's front (down to 50 mm under it) whose normal at rest
-              faces down by --patch-ny or more (-0.6): the chin's own underside. They are followed as the same points; the reading is
-              their mean height. (underside and turn are heights of a facing, which slide over the skin as it moves; patch does not.)
+  patch:      THE READING THE BAR IS HELD TO HERE. The chin's own underside as the same skin: the middle's skin that at rest lies between
+              --patch-top (-152) and --patch-foot (-168) mm, read at every 2 mm of its rest height by straight lines between the band's
+              points, so that a tier with 2 points there and a tier with 7 are read alike. The reading is the mean height of those
+              samples. (underside and turn are heights of a facing, which slide over the skin as it moves; patch does not.)
 THE TEETH'S GAP, in the same band: the upper row's lowest point (film: draw teeth_upper; rough: the draw mouth's _PART 1) to the lower
 row's highest point (film: teeth_lower; rough: _PART 2) in the face; below 0 the rows overlap. Said beside it: how far the lower row came down.
 THE RATIOS: each chin reading's drop over the teeth's gap.
@@ -29,7 +30,7 @@ def opt(k, d):
         i = av.index(k); v = av[i + 1]; del av[i:i + 2]; return v
     return d
 face = json.loads(opt('--face', '{"jawOpen":0.5,"mouthSmileLeft":1,"mouthSmileRight":1,"mouthLowerDownLeft":1,"mouthLowerDownRight":1,"cheekSquintLeft":0.75,"cheekSquintRight":0.75}'))
-band = float(opt('--band-mm', 6)); back = float(opt('--back-mm', -35)); ctop = float(opt('--chin-top', -110)); clow = float(opt('--chin-low', -150)); rep = opt('--report', None); pny = float(opt('--patch-ny', -0.6)); out = {}
+band = float(opt('--band-mm', 6)); back = float(opt('--back-mm', -35)); ctop = float(opt('--chin-top', -110)); clow = float(opt('--chin-low', -150)); rep = opt('--report', None); ptop = float(opt('--patch-top', -152)); pfoot = float(opt('--patch-foot', -168)); out = {}
 def draw(J, B, name):
     ms = [m for m in J['meshes'] if m.get('name') == name]
     if not ms: return None
@@ -62,8 +63,9 @@ for p in av:
         under = float(ys[int(ny.argmin())]); tr = np.where(ny <= -0.5)[0]
         return dict(front=float(Q[fi, 1]), underside=under, turn=float(ys[tr[0]]) if len(tr) else None, leastNormalY=round(float(ny.min()), 3))
     r0 = read(P); r1 = read(P + D)
-    N0 = normals(P, F); pt = np.where(sel0 & (P[:, 1] < P[fi, 1]) & (P[:, 1] > P[fi, 1] - 50) & (N0[:, 1] <= pny) & (N0[:, 2] > 0))[0]
-    r0['patch'] = float(P[pt, 1].mean()); r1['patch'] = float((P + D)[pt, 1].mean()); row['patchPoints'] = len(pt); row['patchHeightsAtRestMm'] = sorted(round(float(v), 1) for v in P[pt, 1])[::-1]
+    N0 = normals(P, F); pt = np.where(sel0 & (P[:, 1] < P[fi, 1]) & (P[:, 1] > P[fi, 1] - 75) & (N0[:, 2] > 0))[0]; pt = pt[np.argsort(P[pt, 1])]
+    hs = np.arange(ptop, pfoot - 0.01, -2.0); r0['patch'] = float(hs.mean()); r1['patch'] = float((hs + np.interp(hs, P[pt, 1], D[pt, 1])).mean())
+    row['patchBandPointsAtRestMm'] = [round(float(v), 1) for v in P[pt, 1][::-1] if pfoot - 25 <= v <= ptop + 15]
     if any(m.get('name') == 'teeth_upper' for m in J['meshes']):
         Pu, Du, _, _ = draw(J, B, 'teeth_upper'); Pl, Dl, _, _ = draw(J, B, 'teeth_lower')
     else:
