@@ -60,6 +60,46 @@ its start. B3.05 is not on the lead's list of rows with a wordless start (`WORDL
 What would let B3.05 into the list is the lead's to say, with a number of his, for both the 0.12 s inside "stung."
 and the wordless start. No tolerance was changed.
 
+## After the lead's mail B1200 (Dec 5, 2026)
+
+- (a) The 0.12 s inside "stung.": measured against every shipped file in `pipeline/sound/reports/inword-silences.md`.
+  The silences before a stop's burst are a group of their own, and its largest is 0.11 s; 0.12 s is one slice over
+  it. No number was moved; the row went back to the lead with the numbers.
+- (b) The 1.21 s before the first word: B3.05 is on the list of rows with a wordless start
+  (`WORDLESS_START.rows` in `pipeline/sound/lib/retime.mjs`), by B1200, with its MEASURED span, 0.03 to 1.24 s.
+  `measuredWordlessStart` reads that span off the file and gives nothing for a file with another span. The row is
+  held out still, so no file carries the start yet. `B3.05.first-1.5s.png` is the envelope and the spectrum of the
+  file's first 1.5 s; `B3.05.first-1.5s.bands.txt` its bands: 0.03-0.64 s has 9% of its energy at 4 kHz and over
+  and 45% under 1 kHz; 0.66-1.24 s has 92% at 4 kHz and over. What the sound is stays UNKNOWN until Brandon hears
+  it at Review stop 2. The clip itself is not in the repo; it is cut with
+  `ffmpeg -i audio/voice/cuts/B3.05.wav -t 1.5 -c:a pcm_s16le B3.05.first-1.5s.wav`.
+
+## After the lead's mail B1214 (Dec 5, 2026; written 5:57 PM MT): B3.05 on the road D1.07 took
+
+The lead: "B3.05 TAKES D1.07'S ROAD, not a new one: the same hearing, by the same tool and the same rule, that
+placed D1.07's words when its aligner answer was refused. If that hearing places B3.05's words, the row ships as
+D1.07 did ... If the hearing does not place them, it stays held; nothing is bought either way."
+
+What the hearing is: faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model
+small.en and then medium.en, run on this machine at no credits. The rule: the lead's ruling B544 (5), as `timeRow` in
+`pipeline/sound/lib/retime.mjs` has it: the hearing's words must be the row's words one for one, and its word times
+are proven on the file's sound as the aligner's are (every word inside the sound, none said across a silence longer
+than 0.1 s). The first hearing that holds places the row.
+
+Result: the hearing does NOT place B3.05. `node pipeline/sound/secondway.mjs
+pipeline/sound/reports/placing/B3.05.second-way.json D1.07 B3.05` (no call, nothing written to a cut):
+
+| Row | Hearing | What it wrote (STATED) | One for one | Its word over the silence | The check's answer |
+| --- | --- | --- | --- | --- | --- |
+| D1.07 | small.en | "I told him I quit the doctor!" | yes | "doctor." 1.56-1.90 s; the silence is 1.86-1.97 s | passes: the word holds 0.04 s of it |
+| B3.05 | small.en | "Oh, that one stung! I felt it from here!" | yes | "stung." 2.70-3.50 s; the silence is 3.03-3.15 s | "holds a measured silence of 0.12 s, longer than the tolerance" |
+| B3.05 | medium.en | "Oh, that one stung! I felt it from here!" | yes | "stung." 2.74-3.56 s; the silence is 3.03-3.15 s | the same |
+
+Why the same road ends differently, MEASURED: D1.07's hearing ends "doctor." 0.04 s into the silence, so the word
+that ships does not span it, and the sound after it (1.97-2.21 s) lies after the row's last word. Both hearings of
+B3.05 put "stung." across the whole silence, with sound of the word on both sides. B3.05 stays held out. Nothing
+was bought. No number was moved.
+
 ## How to run it again (no call, about 20 s of CPU a model)
 
 ```
