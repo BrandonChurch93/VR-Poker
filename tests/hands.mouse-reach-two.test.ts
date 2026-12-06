@@ -144,6 +144,11 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
       // before the stroke's line kept clear (mouse.ts, STROKE_TURNS_DEG): the keys sent to (0.44, 0) were let go
       // 0.25 m over the felt, 0.2 m over the other wrist, into the whiskey bottle, and lay 499.0 mm from the place.
       // (0.3, 0.2) is 28 mm from the bottle's axis and (0.2, 0.3) 47 mm from his glass's: no end is held there.
+      // NOT HELD on a merge with the table's let-go (next14 + 3b5b7123, MEASURED at 2466fdd5): there (0.44, 0) is
+      // 25 mm from the axis of a man's roll (roll.Donnie.0 at (0.462, -0.012), 54 mm tall) and 86 to 100 mm from
+      // five of his stacks; the keys lie at (0.222, 0.153), 266.5 mm from the place, and from no place on a grid of
+      // 50 mm across the felt does the table's play bring them nearer than 70 mm. The place is not free: its row
+      // waits for the table's freePlaceNear (the lead's B1545, 3).
       const places: [string, number, number, boolean][] = [
         ["stack", 0.44, 0, true],
         ["keys", 0.44, 0, true],
