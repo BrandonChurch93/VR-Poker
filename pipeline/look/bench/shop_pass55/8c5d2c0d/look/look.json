@@ -1,0 +1,123 @@
+{
+  "merge": "8c5d2c0d400742a281bcc1f1f18dac291fa54ab5",
+  "parents": {
+    "heads agent/tripo-heads-in-game": "406cd30135cfc9b7e963c45c2cc7218e70e8c6f5",
+    "shop agent/shop-unit": "9830305491e96b91b68e967c6b5623c2147b06bf"
+  },
+  "neverPushed": true,
+  "changesInTheTreeAfterTheDraws": {
+    "rough": 0,
+    "film": 0
+  },
+  "tool": "pipeline/look/bench/shop_tools/seat3x.mjs --tier rough|film --out <dir> --jpeg [--preset shop.card.in-hand --frame 290|226] --name felt|held_grid|held_big (tools/look.sh)",
+  "pictures": [
+    {
+      "file": "felt_card_3x_film.jpg",
+      "bytes": 625284,
+      "take": "hand.before-draw",
+      "frame": 33,
+      "view": "free camera",
+      "times": 3,
+      "tier": "film"
+    },
+    {
+      "file": "felt_card_3x_rough.jpg",
+      "bytes": 258716,
+      "take": "hand.before-draw",
+      "frame": 33,
+      "view": "free camera",
+      "times": 3,
+      "tier": "rough"
+    },
+    {
+      "file": "felt_seat_film.jpg",
+      "bytes": 699833,
+      "take": "hand.before-draw",
+      "frame": 33,
+      "view": "room.v1",
+      "times": 1,
+      "tier": "film"
+    },
+    {
+      "file": "felt_seat_rough.jpg",
+      "bytes": 223364,
+      "take": "hand.before-draw",
+      "frame": 33,
+      "view": "room.v1",
+      "times": 1,
+      "tier": "rough"
+    },
+    {
+      "file": "held_big_card_3x_film.jpg",
+      "bytes": 411923,
+      "take": "shop.card.in-hand",
+      "frame": 226,
+      "view": "free camera",
+      "times": 3,
+      "tier": "film"
+    },
+    {
+      "file": "held_big_card_3x_rough.jpg",
+      "bytes": 168072,
+      "take": "shop.card.in-hand",
+      "frame": 226,
+      "view": "free camera",
+      "times": 3,
+      "tier": "rough"
+    },
+    {
+      "file": "held_big_seat_film.jpg",
+      "bytes": 630690,
+      "take": "shop.card.in-hand",
+      "frame": 226,
+      "view": "room.v1",
+      "times": 1,
+      "tier": "film"
+    },
+    {
+      "file": "held_big_seat_rough.jpg",
+      "bytes": 212791,
+      "take": "shop.card.in-hand",
+      "frame": 226,
+      "view": "room.v1",
+      "times": 1,
+      "tier": "rough"
+    },
+    {
+      "file": "held_grid_card_3x_film.jpg",
+      "bytes": 504532,
+      "take": "shop.card.in-hand",
+      "frame": 290,
+      "view": "free camera",
+      "times": 3,
+      "tier": "film"
+    },
+    {
+      "file": "held_grid_card_3x_rough.jpg",
+      "bytes": 188507,
+      "take": "shop.card.in-hand",
+      "frame": 290,
+      "view": "free camera",
+      "times": 3,
+      "tier": "rough"
+    },
+    {
+      "file": "held_grid_seat_film.jpg",
+      "bytes": 642828,
+      "take": "shop.card.in-hand",
+      "frame": 290,
+      "view": "room.v1",
+      "times": 1,
+      "tier": "film"
+    },
+    {
+      "file": "held_grid_seat_rough.jpg",
+      "bytes": 210989,
+      "take": "shop.card.in-hand",
+      "frame": 290,
+      "view": "room.v1",
+      "times": 1,
+      "tier": "rough"
+    }
+  ]
+}

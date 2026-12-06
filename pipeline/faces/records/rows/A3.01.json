@@ -2,19 +2,19 @@
  "id": "A3.01",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 2,
- "frames": 121,
+ "silent": false,
+ "seconds": 2.51,
+ "frames": 152,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A3.01.timing.passed",
+  "file": "public/audio/opus/voice/A3.01.json",
+  "sha": "a469077a15b847e9"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 3,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,50 +22,50 @@
    "word": "On",
    "sounds": "AA1 N",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.191
+   "start": 0.141,
+   "end": 0.241
   },
   {
    "word": "you",
    "sounds": "Y UW1",
    "from": "dictionary",
-   "start": 0.247,
-   "end": 0.414
+   "start": 0.261,
+   "end": 0.402
   },
   {
    "word": "new",
    "sounds": "N UW1",
    "from": "dictionary",
-   "start": 0.525,
-   "end": 0.692
+   "start": 0.522,
+   "end": 0.643
   },
   {
    "word": "guy",
    "sounds": "G AY1",
    "from": "dictionary",
-   "start": 0.748,
-   "end": 0.915
+   "start": 0.703,
+   "end": 0.863
   },
   {
    "word": "Knock",
    "sounds": "N AA1 K",
    "from": "dictionary",
-   "start": 1.026,
-   "end": 1.305
+   "start": 1.386,
+   "end": 1.626
   },
   {
    "word": "or",
    "sounds": "AO1 R",
    "from": "dictionary",
-   "start": 1.36,
-   "end": 1.472
+   "start": 1.948,
+   "end": 2.048
   },
   {
    "word": "bet",
    "sounds": "B EH1 T",
    "from": "dictionary",
-   "start": 1.527,
-   "end": 1.694
+   "start": 2.068,
+   "end": 2.309
   }
  ],
  "sounds": [
@@ -74,128 +74,128 @@
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.153
+   "start": 0.079,
+   "end": 0.206
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.153,
-   "end": 0.191
+   "start": 0.206,
+   "end": 0.241
   },
   {
    "word": 1,
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.247,
-   "end": 0.295
+   "start": 0.261,
+   "end": 0.301
   },
   {
    "word": 1,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.295,
-   "end": 0.414
+   "start": 0.301,
+   "end": 0.402
   },
   {
    "word": 2,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.525,
-   "end": 0.583
+   "start": 0.522,
+   "end": 0.564
   },
   {
    "word": 2,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.583,
-   "end": 0.692
+   "start": 0.564,
+   "end": 0.643
   },
   {
    "word": 3,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.748,
-   "end": 0.793
+   "start": 0.703,
+   "end": 0.746
   },
   {
    "word": 3,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.793,
-   "end": 0.915
+   "start": 0.746,
+   "end": 0.863
   },
   {
    "word": 4,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.026,
-   "end": 1.101
+   "start": 1.324,
+   "end": 1.45
   },
   {
    "word": 4,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 1.101,
-   "end": 1.24
+   "start": 1.45,
+   "end": 1.57
   },
   {
    "word": 4,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 1.24,
-   "end": 1.305
+   "start": 1.57,
+   "end": 1.626
   },
   {
    "word": 5,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 1.36,
-   "end": 1.436
+   "start": 1.886,
+   "end": 2.016
   },
   {
    "word": 5,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 1.436,
-   "end": 1.472
+   "start": 2.016,
+   "end": 2.048
   },
   {
    "word": 6,
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 1.527,
-   "end": 1.568
+   "start": 2.068,
+   "end": 2.126
   },
   {
    "word": 6,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 1.568,
-   "end": 1.654
+   "start": 2.126,
+   "end": 2.251
   },
   {
    "word": 6,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.654,
-   "end": 1.694
+   "start": 2.251,
+   "end": 2.309
   }
  ],
  "closures": 1,
@@ -203,9 +203,10 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "you",
-  "new",
-  "Knock"
+  "On",
+  "guy",
+  "Knock",
+  "bet"
  ],
  "mood": [
   [
@@ -216,5 +217,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A3.01.wav"
 }

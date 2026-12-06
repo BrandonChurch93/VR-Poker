@@ -1,0 +1,125 @@
+{
+ "made": "Dec 6, 2026, 12:48 AM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "cbf8aa875136ead8ee409b16721ee232e4cf1505",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play: the pointer on one of the player's own things, the button pressed and held, then the pointer to a far thing's place with the button held; one still from the eyes at the tick a wrist is farthest from its shoulder at rest",
+ "tier": "rough",
+ "preset": "hand.before-draw",
+ "format": "1360x765",
+ "query": {
+  "mode": "live",
+  "preset": "hand.before-draw",
+  "handsBound": "1"
+ },
+ "thing": "stack.You.0",
+ "carryTo": "glass.Sal",
+ "mouseFirstPutOnTheOtherHand": false,
+ "shouldersAtRestM": {
+  "left": [
+   -0.2,
+   1.04,
+   0.9
+  ],
+  "right": [
+   0.2,
+   1.04,
+   0.9
+  ]
+ },
+ "reading": {
+  "thing": "stack.You.0",
+  "lay": [
+   -0.3225622037071735,
+   0.743,
+   0.30038693319447335
+  ],
+  "firstTickHolding": 16,
+  "takenBy": "left",
+  "farthest": {
+   "ticksAfterThePress": 56,
+   "leftM": 0.562397082813887,
+   "rightM": 0.42327364769577847,
+   "heldBy": "left"
+  },
+  "mostOverAllTicks": {
+   "leftM": 0.5681406962614982,
+   "rightM": 0.4514481863495412
+  },
+  "ticksRead": 176
+ },
+ "onTheStillsPage": {
+  "tick": 5030,
+  "wrists": [
+   -0.3316403,
+   0.7993192,
+   0.4090478,
+   0.1399998,
+   0.8634769,
+   0.5199998
+  ],
+  "leftM": 0.562397082813887,
+  "rightM": 0.42327364769577847,
+  "leftHolds": "stack.You.0",
+  "rightHolds": null,
+  "thingAt": [
+   -0.3246287,
+   0.7725668,
+   0.2965456
+  ],
+  "glassMovedMm": 0
+ },
+ "sameWristsAsTheReading": true,
+ "kept_as": "JPEG quality 90 of the PNG the page drew",
+ "png_sha256": "1c205c96921ee932b8cd1bc24c5f911f4b5251dcb685063068da3c396581ec2a",
+ "drawn_from": {
+  "scratch_merge": "cbf8aa875136ead8ee409b16721ee232e4cf1505",
+  "heads": "df9f774d89e97ff989bd3b6b08875f55133346eb",
+  "hands": "f7ed90dcbd9b1602efe7233b6ac14ba04979dbe6"
+ },
+ "sleeveRead": {
+  "size": [
+   1360,
+   765
+  ],
+  "pieces": [
+   {
+    "pixels": 10804,
+    "box": [
+     225,
+     659,
+     394,
+     764
+    ],
+    "onTheBottom40Rows": 4828,
+    "onTheLeft40Columns": 0,
+    "onTheRight40Columns": 0,
+    "reachesAnEdge": true
+   },
+   {
+    "pixels": 7044,
+    "box": [
+     806,
+     697,
+     937,
+     764
+    ],
+    "onTheBottom40Rows": 4720,
+    "onTheLeft40Columns": 0,
+    "onTheRight40Columns": 0,
+    "reachesAnEdge": true
+   }
+  ],
+  "endInTheAir": 0
+ }
+}

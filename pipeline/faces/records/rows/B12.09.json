@@ -2,19 +2,19 @@
  "id": "B12.09",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.4,
- "frames": 85,
+ "silent": false,
+ "seconds": 3.36,
+ "frames": 203,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B12.09.timing.passed",
+  "file": "public/audio/opus/voice/B12.09.json",
+  "sha": "24b880d9e1a8ba7f"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "Now",
    "sounds": "N AW1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.233
+   "start": 1.569,
+   "end": 1.831
   },
   {
    "word": "it's",
    "sounds": "IH1 T S",
    "from": "dictionary",
-   "start": 0.284,
-   "end": 0.488
+   "start": 1.972,
+   "end": 2.122
   },
   {
    "word": "a",
    "sounds": "AH0",
    "from": "dictionary",
-   "start": 0.539,
-   "end": 0.59
+   "start": 2.173,
+   "end": 2.223
   },
   {
    "word": "card",
    "sounds": "K AA1 R D",
    "from": "dictionary",
-   "start": 0.64,
-   "end": 0.844
+   "start": 2.334,
+   "end": 2.636
   },
   {
    "word": "game",
    "sounds": "G EY1 M",
    "from": "dictionary",
-   "start": 0.895,
-   "end": 1.099
+   "start": 2.736,
+   "end": 3.159
   }
  ],
  "sounds": [
@@ -60,113 +60,121 @@
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.125
+   "start": 1.507,
+   "end": 1.647
   },
   {
    "word": 0,
    "sound": "AW1",
    "closed": false,
    "teeth": false,
-   "start": 0.125,
-   "end": 0.233
+   "start": 1.647,
+   "end": 1.831
   },
   {
    "word": 1,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.284,
-   "end": 0.379
+   "start": 1.972,
+   "end": 2.042
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.379,
-   "end": 0.424
+   "start": 2.042,
+   "end": 2.075
   },
   {
    "word": 1,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.424,
-   "end": 0.488
+   "start": 2.075,
+   "end": 2.122
   },
   {
    "word": 2,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.539,
-   "end": 0.59
+   "start": 2.173,
+   "end": 2.223
   },
   {
    "word": 3,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.64,
-   "end": 0.68
+   "start": 2.334,
+   "end": 2.393
   },
   {
    "word": 3,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.68,
-   "end": 0.765
+   "start": 2.393,
+   "end": 2.519
   },
   {
    "word": 3,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.765,
-   "end": 0.805
+   "start": 2.519,
+   "end": 2.577
   },
   {
    "word": 3,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.805,
-   "end": 0.844
+   "start": 2.577,
+   "end": 2.636
   },
   {
    "word": 4,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.895,
-   "end": 0.937
+   "start": 2.736,
+   "end": 2.823
   },
   {
    "word": 4,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.937,
-   "end": 1.051
+   "start": 2.823,
+   "end": 3.059
   },
   {
    "word": 4,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.051,
-   "end": 1.099
+   "start": 3.059,
+   "end": 3.159
   }
  ],
  "closures": 1,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "laugh",
+   "size": 0.75,
+   "from": 1,
+   "to": 91,
+   "pulses": 3
+  }
+ ],
  "leanedOn": [
-  "card",
-  "game"
+  "Now",
+  "it's"
  ],
  "mood": [
   [
@@ -175,7 +183,10 @@
    0.4
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+ ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B12.09.wav"
 }

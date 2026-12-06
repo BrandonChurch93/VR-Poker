@@ -6,15 +6,15 @@
  "seconds": 2.185,
  "frames": 132,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.13.timing.passed",
   "file": "public/audio/opus/voice/D1.13.json",
-  "sha": "f2711cb0e467d33e"
+  "sha": "208dad2aa4983952"
  },
  "lead": {
   "seconds": 0.062,
-  "wordsLed": 2,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "It",
    "sounds": "IH1 T",
    "from": "dictionary",
-   "start": 0.07,
-   "end": 0.23
+   "start": 0.03,
+   "end": 0.26
   },
   {
    "word": "took",
    "sounds": "T UH1 K",
    "from": "dictionary",
-   "start": 0.31,
-   "end": 0.55
+   "start": 0.26,
+   "end": 0.54
   },
   {
    "word": "me",
    "sounds": "M IY1",
    "from": "dictionary",
-   "start": 0.63,
-   "end": 0.87
+   "start": 0.54,
+   "end": 0.84
   },
   {
    "word": "eight",
    "sounds": "EY1 T",
    "from": "dictionary",
-   "start": 0.95,
-   "end": 1.19
+   "start": 0.84,
+   "end": 1.18
   },
   {
    "word": "months",
    "sounds": "M AH1 N TH S",
    "from": "dictionary",
-   "start": 1.43,
-   "end": 1.99
+   "start": 1.18,
+   "end": 1.72
   }
  ],
  "sounds": [
@@ -60,122 +60,121 @@
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.008,
-   "end": 0.179
+   "start": 0,
+   "end": 0.187
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.179,
-   "end": 0.23
+   "start": 0.187,
+   "end": 0.26
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.31,
-   "end": 0.368
+   "start": 0.26,
+   "end": 0.328
   },
   {
    "word": 1,
    "sound": "UH1",
    "closed": false,
    "teeth": false,
-   "start": 0.368,
-   "end": 0.492
+   "start": 0.328,
+   "end": 0.472
   },
   {
    "word": 1,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.492,
-   "end": 0.55
+   "start": 0.472,
+   "end": 0.54
   },
   {
    "word": 2,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.63,
-   "end": 0.713
+   "start": 0.54,
+   "end": 0.644
   },
   {
    "word": 2,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.713,
-   "end": 0.87
+   "start": 0.644,
+   "end": 0.84
   },
   {
    "word": 3,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.95,
-   "end": 1.125
+   "start": 0.84,
+   "end": 1.088
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.125,
-   "end": 1.19
+   "start": 1.088,
+   "end": 1.18
   },
   {
    "word": 4,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.368,
-   "end": 1.518
+   "start": 1.18,
+   "end": 1.265
   },
   {
    "word": 4,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 1.518,
-   "end": 1.683
+   "start": 1.265,
+   "end": 1.424
   },
   {
    "word": 4,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.683,
-   "end": 1.77
+   "start": 1.424,
+   "end": 1.508
   },
   {
    "word": 4,
    "sound": "TH",
    "closed": false,
    "teeth": false,
-   "start": 1.77,
-   "end": 1.88
+   "start": 1.508,
+   "end": 1.614
   },
   {
    "word": 4,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 1.88,
-   "end": 1.99
+   "start": 1.614,
+   "end": 1.72
   }
  ],
  "closures": 2,
  "lipToTeeth": 0,
- "pastTop": 2,
+ "pastTop": 1,
  "wordless": [],
  "leanedOn": [
   "took",
-  "eight",
-  "months"
+  "eight"
  ],
  "mood": [
   [
@@ -185,7 +184,7 @@
   ]
  ],
  "warnings": [
-  "2 values were past the top of a shape's range before they were kept inside it"
+  "1 values were past the top of a shape's range before they were kept inside it"
  ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
  "rules": 1,

@@ -151,7 +151,9 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
   return {
     level1TalkActive,
     salDealing,
-    nightOver: world.game.over,
+    // The night's end is whichever comes first of the view's and the game's own (B1345, 2): after a leave the view
+    // says it at once, while world.game.over waits for Sal's end_night, and the page stands up on the view's.
+    nightOver: world.game.over || world.game.view?.nightOver === true,
     deferSpendToGame: true,
     gameMoneySpent,
     gameSpendRefused,
@@ -552,6 +554,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           engine.onHandEnd();
         }
       }
+
+      // What the shop held at the night's end is given back by the game itself (B1379, 1: world.shop.held,
+      // Game.shopHolds): it is in the view's count just read, and nothing is added here.
 
       // Settle any pending `taking_payment` order against this tick's `game.happenings` BEFORE
       // processing new shop presses so `netAvailableDollars` never double-deducts an order

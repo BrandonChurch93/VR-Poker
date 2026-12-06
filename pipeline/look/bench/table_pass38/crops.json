@@ -1,0 +1,10 @@
+{
+ "note": "Boxes are [x, y, width, height] in pixels of the 1280x720 seat still (room.v1, rough, hand.before-draw frame 33); each is shown at 3x.",
+ "seat": [
+  { "what": "the bottle, the player's glass before it and Donnie's glass behind it", "box": [790, 385, 135, 275] },
+  { "what": "Sal's glass", "box": [695, 400, 60, 60] },
+  { "what": "Vince's glass", "box": [422, 438, 60, 62] },
+  { "what": "the ashtray", "box": [485, 528, 115, 72] },
+  { "what": "the ranking card", "box": [598, 582, 165, 80] }
+ ]
+}

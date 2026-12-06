@@ -30,6 +30,7 @@ export interface FocusTarget {
 const COS_IN_15 = Math.cos((15 * Math.PI) / 180);
 const COS_OUT_20 = Math.cos((20 * Math.PI) / 180);
 const COS_CLOSE_30 = Math.cos((30 * Math.PI) / 180);
+const COS_FAN_35 = Math.cos((35 * Math.PI) / 180);
 const COS_FACE_60 = Math.cos((60 * Math.PI) / 180);
 const FOCUS_COC_PX = 1;
 const FOCUS_REF_HEIGHT_PX = 1530;
@@ -155,6 +156,12 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
 
   const cosGazeLimit = prevHeldEngaged ? COS_OUT_20 : COS_IN_15;
   let heldHit = false;
+  // B1324 (3): Track player-held card fans (>= 2 cards in one hand facing the eye within 35 deg of gaze)
+  // so a raised fan read off-centre (~25-32 deg) is brought inside film's thin-lens focus.
+  const fanByHand: Record<"left" | "right", { depths: number[]; corners: Vec3[] }> = {
+    left: { depths: [], corners: [] },
+    right: { depths: [], corners: [] },
+  };
   for (const t of world.things.list) {
     if (t.where !== "hand") continue;
     if (t.heldBy !== "left" && t.heldBy !== "right") continue;
@@ -167,14 +174,11 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
     if (dist < 1e-6) continue;
     const d = dx * fx + dy * fy + dz * fz;
     if (d < 0.15 || d > 0.7) continue;
-    const isCloseReadCard = (t.kind === "ranking_card" || t.kind === "house_card") && d <= 0.35;
-    if (d / dist < (isCloseReadCard ? COS_CLOSE_30 : cosGazeLimit)) continue;
     const rawNormal = turn([0, 1, 0], t.q);
     const nl = Math.hypot(rawNormal[0], rawNormal[1], rawNormal[2]);
     if (nl < 1e-6) continue;
     const cosFace = (rawNormal[0] * -dx + rawNormal[1] * -dy + rawNormal[2] * -dz) / (nl * dist);
     if (cosFace < COS_FACE_60) continue;
-    heldHit = true;
     const [w, thick, h] = kindOf(t.kind).size;
     const hw = w / 2;
     const hh = h / 2;
@@ -185,7 +189,23 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
       worldPt(t.p, t.q, [-hw, hy, hh]),
       worldPt(t.p, t.q, [hw, hy, hh]),
     ];
+    if (t.kind === "card" && d / dist >= COS_FAN_35) {
+      const bucket = fanByHand[t.heldBy];
+      bucket.depths.push(d);
+      bucket.corners.push(...corners);
+    }
+    const isCloseReadCard = (t.kind === "ranking_card" || t.kind === "house_card") && d <= 0.35;
+    if (d / dist < (isCloseReadCard ? COS_CLOSE_30 : cosGazeLimit)) continue;
+    heldHit = true;
     consider(d, 0.7, corners);
+  }
+  for (const side of ["left", "right"] as const) {
+    const bucket = fanByHand[side];
+    if (bucket.depths.length >= 2) {
+      const meanD = bucket.depths.reduce((a, b) => a + b, 0) / bucket.depths.length;
+      heldHit = true;
+      consider(meanD, 0.7, bucket.corners);
+    }
   }
 
   return { depthM: best, heldEngaged: heldHit, maxInvDelta: bestInvDelta };

@@ -1,0 +1,421 @@
+{
+  "commit": "5998bc4ddb8e219660bcac0a360ab3b598263b09",
+  "what": "Donnie's cards turned face up where they lie in his row, from the seat at 3 times: one picture a tick, each cut to (340, 210, 940, 510) of the 1280x720 picture, tiled 5 to a row",
+  "tier": "rough",
+  "seed": 5,
+  "preset": "night.first",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      0.255,
+      0.74015,
+      -0.095
+    ],
+    "fov": 26.27556255681157
+  },
+  "ticks": [
+    52211,
+    52212,
+    52213,
+    52214,
+    52215,
+    52216,
+    52217,
+    52218,
+    52219,
+    52220,
+    52221
+  ],
+  "cards": {
+    "52211": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": false,
+        "showUp": null
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": false,
+        "showUp": null
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": false,
+        "showUp": null
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": false,
+        "showUp": null
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": false,
+        "showUp": null
+      }
+    ],
+    "52212": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 1
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 1
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 1
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 1
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 1
+      }
+    ],
+    "52213": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 2
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 2
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 2
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 2
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 2
+      }
+    ],
+    "52214": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 3
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 3
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 3
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 3
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 3
+      }
+    ],
+    "52215": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 4
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 4
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 4
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 4
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 4
+      }
+    ],
+    "52216": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 5
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 5
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 5
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 5
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 5
+      }
+    ],
+    "52217": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 6
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 6
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 6
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 6
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 6
+      }
+    ],
+    "52218": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      }
+    ],
+    "52219": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      }
+    ],
+    "52220": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      }
+    ],
+    "52221": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      }
+    ]
+  },
+  "renderer": null,
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "made": "Dec 5, 2026, 4:36 PM MT",
+  "jpegQuality": 90,
+  "size": [
+    3096,
+    1066
+  ],
+  "sha256": "595d8a99bd3432359be7d0c6850feee1ba5f005b2ceec37e70f7ac876811d327",
+  "picturesSha256": {
+    "after_tick52211_rough.png": "691be1c24194d9d4de99da1c2617bb28be40edc5bd388ba562b6865f21ca6523",
+    "after_tick52212_rough.png": "4a602b0148b79a2c5deb4a9059475e0aba06df5378333d1f8b2ec59bc84c3c06",
+    "after_tick52213_rough.png": "d9f63d3844065556f49c60657f48a6d62efff69c3610b3beecf867600c9f9d45",
+    "after_tick52214_rough.png": "f0962c4411987f8672ec057e26b178a31388e1025236d254cd38ddded5075222",
+    "after_tick52215_rough.png": "24b609db3864fd501bce062e2a62cccc4edde12010269828b9b3a29c069b548f",
+    "after_tick52216_rough.png": "d11323a78bd8b6b76217021c41f10c328b3836f1210771dbce0a9b0b889cddc4",
+    "after_tick52217_rough.png": "46c8afc9fee67ae6f3fcfdd34490a58886942c18606767a461204315ed85ee31",
+    "after_tick52218_rough.png": "c9c66d660ecc8a0aad82e6c6a59e6b7f33e4c5c6e428f7c60a3c6435814617f9",
+    "after_tick52219_rough.png": "c9c66d660ecc8a0aad82e6c6a59e6b7f33e4c5c6e428f7c60a3c6435814617f9",
+    "after_tick52220_rough.png": "a5279a44646274cbb2b51c873178442f542467d08c9cb764403fcdce8504ea52",
+    "after_tick52221_rough.png": "a5279a44646274cbb2b51c873178442f542467d08c9cb764403fcdce8504ea52"
+  },
+  "tools": [
+    "pipeline/look/bench/table_pass35/showturn.mjs",
+    "pipeline/look/bench/table_pass35/sheets.py"
+  ]
+}

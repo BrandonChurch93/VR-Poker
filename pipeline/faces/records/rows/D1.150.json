@@ -2,19 +2,19 @@
  "id": "D1.150",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.14,
+ "frames": 69,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.150.timing.passed",
+  "file": "public/audio/opus/voice/D1.150.json",
+  "sha": "a35bb9aff5bee4b9"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.147
+   "start": 0.244,
+   "end": 0.294
   },
   {
    "word": "asked",
    "sounds": "AE1 S K T",
    "from": "dictionary",
-   "start": 0.213,
-   "end": 0.547
+   "start": 0.59,
+   "end": 0.875
   }
  ],
  "sounds": [
@@ -39,40 +39,40 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.147
+   "start": 0.182,
+   "end": 0.294
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.213,
-   "end": 0.342
+   "start": 0.528,
+   "end": 0.7
   },
   {
    "word": 1,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.342,
-   "end": 0.427
+   "start": 0.7,
+   "end": 0.773
   },
   {
    "word": 1,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.427,
-   "end": 0.487
+   "start": 0.773,
+   "end": 0.824
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.487,
-   "end": 0.547
+   "start": 0.824,
+   "end": 0.875
   }
  ],
  "closures": 0,
@@ -80,6 +80,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
+  "I",
   "asked"
  ],
  "mood": [
@@ -91,5 +92,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/D1.150.wav"
 }

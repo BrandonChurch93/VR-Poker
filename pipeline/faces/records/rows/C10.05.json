@@ -2,19 +2,19 @@
  "id": "C10.05",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.267,
- "frames": 77,
+ "silent": false,
+ "seconds": 1.3,
+ "frames": 79,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C10.05.timing.passed",
+  "file": "public/audio/opus/voice/C10.05.json",
+  "sha": "76e11f77959211bd"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "For",
    "sounds": "F AO1 R",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.228
+   "start": 0.06,
+   "end": 0.21
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.277,
-   "end": 0.425
+   "start": 0.22,
+   "end": 0.32
   },
   {
    "word": "kid's",
    "sounds": "K IH1 D Z",
    "from": "dictionary",
-   "start": 0.474,
-   "end": 0.721
+   "start": 0.38,
+   "end": 0.7
   },
   {
    "word": "debt",
    "sounds": "D EH1 T",
    "from": "dictionary",
-   "start": 0.77,
-   "end": 0.967
+   "start": 0.78,
+   "end": 1.02
   }
  ],
  "sounds": [
@@ -53,96 +53,96 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.08,
-   "end": 0.126
+   "start": 0,
+   "end": 0.107
   },
   {
    "word": 0,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.126,
-   "end": 0.196
+   "start": 0.107,
+   "end": 0.177
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.196,
-   "end": 0.228
+   "start": 0.177,
+   "end": 0.21
   },
   {
    "word": 1,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.277,
-   "end": 0.349
+   "start": 0.22,
+   "end": 0.269
   },
   {
    "word": 1,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.349,
-   "end": 0.425
+   "start": 0.269,
+   "end": 0.32
   },
   {
    "word": 2,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.474,
-   "end": 0.519
+   "start": 0.38,
+   "end": 0.437
   },
   {
    "word": 2,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.519,
-   "end": 0.613
+   "start": 0.437,
+   "end": 0.561
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.613,
-   "end": 0.658
+   "start": 0.561,
+   "end": 0.618
   },
   {
    "word": 2,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.658,
-   "end": 0.721
+   "start": 0.618,
+   "end": 0.7
   },
   {
    "word": 3,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.77,
-   "end": 0.818
+   "start": 0.78,
+   "end": 0.838
   },
   {
    "word": 3,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.818,
-   "end": 0.92
+   "start": 0.838,
+   "end": 0.962
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.92,
-   "end": 0.967
+   "start": 0.962,
+   "end": 1.02
   }
  ],
  "closures": 0,
@@ -161,5 +161,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C10.05.wav"
 }

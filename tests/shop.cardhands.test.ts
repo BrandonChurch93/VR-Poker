@@ -11,7 +11,7 @@ import { tablePort } from "../src/hands";
 import { rot } from "../src/hands/math";
 import { CURLS } from "../src/hands/poses";
 import { handPoints } from "../src/hands/skeleton";
-import { hitTestHouseCardUv } from "../src/shop/card";
+import { getHouseCardLayout, hitTestHouseCardUv, type UvBox } from "../src/shop/card";
 import { CARD_PLAYS, cardHands, cardPlayNames, presetOfCardPlay, tapPose } from "../src/shop/cardhands";
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld, createCardTouchReader, fingerOnCard, TOUCH } from "../src/shop/touch";
 
@@ -89,6 +89,52 @@ describe("the house card under the player's hands", () => {
     expect(w.shop.bought.map((b) => b.item)).toEqual(["lighter"]);
     expect(w.shop.cardOpen).toBe(true);
     expect(cardOf(w).heldBy).toBeNull();
+  });
+
+  // B1305 (3): the tile that stands in the first view where BACK stood in the big view was drawn lit two ticks
+  // after BACK, under a finger that had only tapped the plate. A fingertip that has tapped BUY or BACK lights no
+  // tile while it is still over the rectangle where that plate stood, at pointing distance; a tap there is a tap
+  // as before, and once it has left, the tiles light under it as before.
+  const onPlate = (box: UvBox, uv: readonly [number, number] | null, gapM: number): boolean => uv !== null && uv[0] >= box[0] && uv[0] <= box[2] && uv[1] >= box[1] && uv[1] <= box[3] && gapM <= TOUCH.hoverM;
+
+  it("after BACK or BUY is tapped no tile is lit while the fingertip has not left the rectangle where the tapped plate stood (B1305, 3)", () => {
+    for (const name of ["in-hand", "where-it-lies"]) {
+      const preset = presetOfCardPlay(name);
+      const night = startNight({ preset });
+      const w = night.engine.world;
+      let plate: { side: HandSide; box: UvBox; press: string } | null = null;
+      const taps: string[] = [];
+      const ticksOnIt: Record<string, number> = { "shop.buy": 0, "shop.back": 0 };
+      const lit: string[] = [];
+      for (let i = 0; i < gamePresets[preset].seconds * HZ; i++) {
+        const before = getHouseCardLayout(cardStateOfWorld(w));
+        night.engine.step(1);
+        const seen = night.set.shop.cardTouch();
+        if (plate) {
+          const f = seen.fingers.find((x) => x.side === plate!.side);
+          if (!f || !onPlate(plate.box, f.uv, f.gapM)) plate = null;
+          else {
+            ticksOnIt[plate.press]++;
+            const hover = seen.presses.filter((p) => p.startsWith("shop.hover:") && p !== "shop.hover:none");
+            if (hover.length > 0 || (w.shop.card.hovered ?? null) !== null) lit.push(`${name}, tick ${w.tick}, after ${plate.press}: ${hover.join(" ") || "no press"}, lit ${String(w.shop.card.hovered)}`);
+          }
+        }
+        const tapped = seen.presses.find((p) => p === "shop.buy" || p === "shop.back");
+        if (tapped) {
+          const region = before.regions.find((r) => r.press === tapped)!;
+          const finger = seen.fingers.find((f) => f.touching && f.hit.press === tapped)!;
+          expect(region, `${name} ${tapped}`).toBeDefined();
+          expect(finger, `${name} ${tapped}`).toBeDefined();
+          plate = { side: finger.side, box: region.uv, press: tapped };
+          taps.push(tapped);
+        }
+      }
+      expect(taps, name).toEqual(["shop.buy", "shop.back"]);
+      // the finger was over the plate's rectangle after each tap, so the rule was read and not passed by
+      expect(ticksOnIt["shop.buy"], name).toBeGreaterThan(3);
+      expect(ticksOnIt["shop.back"], name).toBeGreaterThan(3);
+      expect(lit, name).toEqual([]);
+    }
   });
 
   it("the script of a play gives poses and what a hand holds, and never a press", () => {
@@ -186,6 +232,76 @@ describe("a fingertip against the card", () => {
     const tip = handPoints("right", w.hands.right.wrist, w.hands.right.pinch, w.hands.right.curl).tips[1];
     expect(fingerOnCard(w, "right", pose, state).tip).toEqual(tip);
     expect(w.hands.right.curl).toEqual(CURLS.point);
+  });
+
+  it("once the fingertip has left the tapped plate's rectangle the tiles light under it again, there too (B1305, 3)", () => {
+    const w = openNight();
+    const pose = cardPoseOfWorld(w)!;
+    const normal = rot(pose.q, [0, 1, 0]);
+    const grid = cardStateOfWorld(w);
+    expect(grid.view).toBe("grid");
+    const first = getHouseCardLayout(grid).tiles[0];
+    const big = { ...grid, view: "detail" as const, selectedItemId: first.id, hoveredItemId: null, detailFocus: null };
+    const hovers = (presses: string[]) => presses.filter((p) => p.startsWith("shop.hover:"));
+    for (const plate of ["back", "buy"] as const) {
+      const b = getHouseCardLayout(big)[plate]!.uv;
+      const mid: [number, number] = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
+      // spots inside the plate's rectangle where a tile of the first view stands
+      const inside: { u: number; v: number; id: string }[] = [];
+      for (let a = 1; a < 8; a++) {
+        for (let c = 1; c < 8; c++) {
+          const u = b[0] + ((b[2] - b[0]) * a) / 8;
+          const v = b[1] + ((b[3] - b[1]) * c) / 8;
+          const hit = hitTestHouseCardUv(u, v, grid);
+          if (hit.kind === "tile" && hit.id) inside.push({ u, v, id: hit.id });
+        }
+      }
+      expect(inside.length, plate).toBeGreaterThan(1);
+      const other = getHouseCardLayout(grid).tiles.find((t) => t.uv[2] < b[0] || t.uv[0] > b[2] || t.uv[3] < b[1] || t.uv[1] > b[3])!;
+      expect(other, plate).toBeDefined();
+      const otherMid: [number, number] = [(other.uv[0] + other.uv[2]) / 2, (other.uv[1] + other.uv[3]) / 2];
+
+      /** A reader whose right fingertip has just tapped the plate in the big view; the card is in the first view from then on. */
+      const tapped = () => {
+        const reader = createCardTouchReader(config);
+        let tick = 100;
+        const got: string[] = [];
+        for (const off of [0.05, 0.03, 0.015, 0.003, -0.002]) {
+          putRight(w, cardPointOfUv(pose, mid[0], mid[1]), normal, off);
+          got.push(...reader.read(w, tick++, big));
+        }
+        expect(got, plate).toEqual([`shop.${plate}`]);
+        const point = (u: number, v: number, off: number): string[] => {
+          putRight(w, cardPointOfUv(pose, u, v), normal, off);
+          return reader.read(w, tick++, grid);
+        };
+        return { point };
+      };
+
+      // still over the rectangle, at pointing distance: it moves about in it and lights nothing
+      let r = tapped();
+      for (const off of [-0.002, 0.01, 0.02, 0.04]) expect(hovers(r.point(mid[0], mid[1], off)), `${plate}, lifting ${off}`).toEqual([]);
+      for (const s of inside) expect(hovers(r.point(s.u, s.v, 0.02)), `${plate}, inside over ${s.id}`).toEqual([]);
+      // off the rectangle, over another tile: that tile is lit
+      expect(hovers(r.point(otherMid[0], otherMid[1], 0.02)), plate).toEqual([`shop.hover:${other.id}`]);
+      // and back over where the plate stood: the tile there is lit now
+      expect(hovers(r.point(inside[0].u, inside[0].v, 0.02)), plate).toEqual([`shop.hover:${inside[0].id}`]);
+
+      // lifted off the face past the pointing distance and brought down again over the same spot: the tile there is lit
+      r = tapped();
+      expect(hovers(r.point(inside[0].u, inside[0].v, 0.02)), plate).toEqual([]);
+      expect(hovers(r.point(inside[0].u, inside[0].v, TOUCH.hoverM + 0.02)), plate).toEqual([]);
+      expect(hovers(r.point(inside[0].u, inside[0].v, 0.02)), plate).toEqual([`shop.hover:${inside[0].id}`]);
+
+      // a tap in the rectangle, on the tile that stands there now, is a tap as before: the rule holds back the light only
+      r = tapped();
+      expect(hovers(r.point(inside[0].u, inside[0].v, 0.02)), plate).toEqual([]);
+      const again: string[] = [];
+      for (let i = 0; i < Math.ceil(TOUCH.againSeconds * HZ); i++) again.push(...r.point(inside[0].u, inside[0].v, 0.02));
+      for (const off of [0.015, 0.003, -0.002]) again.push(...r.point(inside[0].u, inside[0].v, off));
+      // (the card would turn to the big view on that tap; here it is kept in the first view, so only the taps are read)
+      expect(again.filter((p) => !p.startsWith("shop.hover:")), plate).toEqual([`shop.tile:${inside[0].id}`]);
+    }
   });
 
   it("a tap is the finger coming onto the face; resting on it, coming from behind it, a full hand or a card swung into the finger is none", () => {

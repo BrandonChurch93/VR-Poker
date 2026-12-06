@@ -1,0 +1,7 @@
+/tmp/stepA/draw/before/ballaim_aimed_rough.png
+/tmp/stepA/draw/before/ballaim_seat_rough.png  commit b6515c84bddad5cc26eafd4ff27a57b61d23119c
+asked 1 buys (ball); frame 560; things of the shop drawn by a shape of their own: 1 (ball)
+whole frame 90 draws, 188733 triangles; lamp {"on":true,"level":1,"pulls":0}; stood by the tool 0; one shadow shape {"things":1,"triangles":720,"made":1,"layersMask":1,"visible":true}; one still shape null; shapes of bought things casting by themselves 0; the shop with no thing in view 0 draws
+the shop alone 2 draws (1 of them in the lamp's shadow pass; 1 without), 1450 triangles; its bought things alone 0 draws
+  ball (bought.1): shapes 1, casting 0, see-through 0, triangles 720; alone 0 draws (main pass 0, shadow pass 0); at 0.24, 0.74, 0.12
+exit 0 in 36 s
