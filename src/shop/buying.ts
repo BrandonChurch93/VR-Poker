@@ -52,7 +52,20 @@ export interface PendingServe {
   paid: boolean;
   phase: ServePhase;
   phaseSinceTick: number;
+  /**
+   * THE GUARD'S CLOCK (the lead's ruling B993, 3). The ticks this order has stood in the queue, not begun, BEHIND:
+   * an earlier order was still in the queue (waiting, or being served), or Sal's hand was taking a thing off the
+   * table for another order. The guard's clock does not run on those ticks: it counts the ticks in which the order
+   * is itself first in line (`guardClockTicks`).
+   */
+  behindTicks: number;
+  /** The last tick counted into `behindTicks` or passed over as first in line. */
+  clockTick: number;
 }
+
+/** The guard's clock of an order on a tick (B993, 3): the ticks since its press, less those it stood behind. */
+export const guardClockTicks = (o: Pick<PendingServe, "orderedAtTick" | "behindTicks">, tick: number): number =>
+  Math.max(0, tick - o.orderedAtTick - o.behindTicks);
 
 export interface LooseShopItem {
   readonly uid: string;
@@ -93,6 +106,8 @@ export interface ServeGate {
   readonly gameSpendRefused?: boolean;
   /** True while Sal takes a thing off the table by hand (src/shop/takeoff.ts; B930, 2): no serve begins. */
   readonly takeOffRuns?: boolean;
+  /** The order the take-off runs for, when one runs (B993, 3: an order behind another's take-off does not age). */
+  readonly takeOffFor?: string | null;
 }
 
 export interface ServeStepOutput {
@@ -300,6 +315,8 @@ export const placePurchaseOrder = (
     paid: false,
     phase: "queued",
     phaseSinceTick: safeTick,
+    behindTicks: 0,
+    clockTick: safeTick,
   };
   buying.queue.push(order);
   return {
@@ -433,7 +450,20 @@ export const stepServeQueue = (
   const reachTicks = secondsToTicks(c.shop.reachUnderSeconds, c);
   const slideTicks = secondsToTicks(c.shop.slideAcrossSeconds, c);
   const limitTicks = secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, c);
-  const pastLimit = (o: PendingServe): boolean => safeTick - o.orderedAtTick >= limitTicks;
+  // The guard's clock (B993, 3): an order not yet begun that stands behind an earlier order still in the queue, or
+  // behind a take-off that runs for another order, does not age on this tick. Asked before anything begins or
+  // leaves on this tick, so an order is first in line from the tick after the one before it left or was delivered.
+  let earlier = false;
+  for (const o of buying.queue) {
+    if (o.phase === "delivered") continue;
+    if (o.phase === "queued" || o.phase === "waiting") {
+      const behind = earlier || (gate.takeOffRuns === true && typeof gate.takeOffFor === "string" && gate.takeOffFor !== o.orderId);
+      if (behind) o.behindTicks += Math.max(0, safeTick - o.clockTick);
+      o.clockTick = Math.max(o.clockTick, safeTick);
+    }
+    earlier = true;
+  }
+  const pastLimit = (o: PendingServe): boolean => guardClockTicks(o, safeTick) >= limitTicks;
   const full: NonNullable<ServeStepOutput["full"]> = [];
 
   // Find active serve in progress, if any.

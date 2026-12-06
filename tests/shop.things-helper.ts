@@ -183,3 +183,23 @@ export const PICTURES_WITH_ALL_BOUGHT: readonly string[] = ["shop.flare.smoke", 
  */
 export const picturesWithAllBought = (tier: "rough" | "film" | "preview"): readonly string[] =>
   tier === "rough" ? [...PICTURES_WITH_ALL_BOUGHT, "shop.rough-table"].sort() : PICTURES_WITH_ALL_BOUGHT;
+
+/** How many of these models have their joined shape in the shop's one still shape (rough tier; `shop.things.still`, src/shop/roughthing.ts; the lead's B930, point 7). */
+export const heldInStillShape = (models: readonly { userData: Record<string, unknown> }[]): number => models.filter((m) => m.userData.inStillShape === true).length;
+
+interface SeenShape {
+  readonly name: string;
+  readonly visible: boolean;
+  parent: unknown;
+}
+/**
+ * The names of the models the frame does not draw, given the shapes it does (`shapes`: the seen ones). A model is
+ * drawn if a seen shape is its own (it, or a parent of it, is the model), or if its joined shape stands in the one
+ * still shape and that shape is one of the seen. Empty when every model is drawn one way or the other.
+ */
+export const modelsNotDrawn = (models: readonly { name: string; userData: Record<string, unknown> }[], shapes: readonly SeenShape[]): string[] => {
+  const stillSeen = shapes.some((x) => x.name === "shop.things.still" && x.visible);
+  const owners = new Set<unknown>();
+  for (const x of shapes) for (let o: unknown = x; o; o = (o as { parent: unknown }).parent) owners.add(o);
+  return models.filter((m) => !owners.has(m) && !(m.userData.inStillShape === true && stillSeen)).map((m) => m.name);
+};
