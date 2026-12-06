@@ -211,7 +211,9 @@ def read(dump, his=None, cam=None, mask=None):
                       "hisWithNoWallBehind": int((~np.isfinite(hb[~oc])).sum())}
     # through
     cr = crossing(P, T, Q, col["wall"])
-    out["through"] = {"columnTriangles": int((cr & tc).sum()), "hisTriangles": int((cr & ~tc).sum()),
+    cm = P[T[cr]].mean(1); where = lambda m: sorted([int(round(float(a))), round(float((top[k] - y) * 1e3), 1)] for a, y, k in zip(ang(cm[m]), cm[m][:, 1], sec(cm[m]))) if m.any() else []
+    out["through"] = {"columnTrianglesAtDegAndMmUnderTop": where(tc[cr]), "hisTrianglesAtDegAndMmUnderTop": where(~tc[cr]),
+                      "columnTriangles": int((cr & tc).sum()), "hisTriangles": int((cr & ~tc).sum()),
                       "wallTrianglesThroughHead": int(crossing(Q, col["wall"], P, T[(P[T].min(1)[:, 1] < np.nanmax(top) + 0.002)]).sum())}
     sp = stub["pts"]; S = stub["P"][sp]; lowest = P[near, 1].min()
     out["stub"]["pointsOverHeadsEnd"] = int((S[:, 1] > lowest).sum())

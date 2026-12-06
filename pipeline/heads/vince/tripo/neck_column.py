@@ -127,6 +127,10 @@ def column(top_d, H, Kh, above, Ch, body, cfg, rows):
                 q = np.stack([p0, p0 + np.array([-cfg["lipLeastM"], 0.0])])
             else:
                 q = q[keep]
+                # and ends there inside the wall's line, so a triangle from this end to a column that runs on down lies inside
+                r_in = float(B.by_angle_level(B.w_least, B.wl, np.array([th[j]]), np.array([top_hi[j]]))[0]) - cfg["wallClearM"]
+                if q[-1, 0] > r_in:
+                    q = np.vstack([q, [r_in, q[-1, 1]]])
         s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
         if s[-1] < 1e-9:
             q = np.stack([p0, p0 + np.array([-cfg["lipLeastM"], 0.0])]); s = np.array([0.0, cfg["lipLeastM"]])
@@ -158,4 +162,4 @@ def column(top_d, H, Kh, above, Ch, body, cfg, rows):
            "runMmLeastMost": [round(float(run[-1].min()) * 1e3, 2), round(float(run[-1].max()) * 1e3, 2)],
            "footYMm": [round(float(Y[-1][dive].min()) * 1e3, 1), round(float(Y[-1][dive].max()) * 1e3, 1)] if dive.any() else None,
            "footRadiusMm": [round(float(R[-1][dive].min()) * 1e3, 1), round(float(R[-1][dive].max()) * 1e3, 1)] if dive.any() else None}
-    return P, N, C, run, {"out": out, "web": web, "dive": dive}, rec
+    return P, N, C, run, {"out": out, "web": web, "dive": dive, "topHi": top_hi}, rec

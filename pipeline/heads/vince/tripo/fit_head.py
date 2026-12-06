@@ -297,7 +297,7 @@ REC["neck"] = {"how": "the neck's colour is taken from the file's own skin %g to
 NCOL = T["neck"]["column"]; BODY_NECK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "body_neck.json")))
 ring_o = neck_column.ring_order(low_r, T["neck"]["ringMiddleXZM"], T["neck"]["ringHalfXZM"])
 top_d, low_d = neck_column.dense_ring(top_r, low_r, ring_o, NCOL["between"])
-col_P, col_N, col_C, col_run, _, col_rec = neck_column.column(top_d, H_, Kh, above, Ch, BODY_NECK, NCOL, rows)
+col_P, col_N, col_C, col_run, col_kind, col_rec = neck_column.column(top_d, H_, Kh, above, Ch, BODY_NECK, NCOL, rows)
 ring_d, _ = neck_column.dense_ring(col_ring, col_ring, ring_o, NCOL["between"])
 _w = np.clip(col_run / NCOL["colourBlendM"], 0, 1)[:, :, None] ** 2
 col_C = ring_d[None] * (1 - _w) + col_C * _w
@@ -316,17 +316,22 @@ def to_new_column(Q):
         best = (dist[None], t_[None], j[None]) if best is None else tuple(np.r_[a_, b_[None]] for a_, b_ in zip(best, (dist, t_, j)))
     dist, t_, j = best                                                  # the line it is nearest, and the nearer of that line's two neighbours
     # on the column: under the cut on its line and no nearer his surface than the line; or past his surface's own edge
-    # (off his surface, and what is nearest of it lies low by the cut): such a point of the old head lay inside his own
-    # collar, where his file has nothing, and goes to the cut's edge, the column's first row
+    # (off his surface, and what is nearest of it is the cut's own edge): such a point of the old head lay inside his
+    # own collar, where his file has nothing, and goes to the cut's edge, the column's first row
     his_d, his_i = tree_all.query(Q)
-    on = (dist[1] < NCOL["onColumnWithinM"]) & np.where(t_[1] > 0, dist[1] < his_d + NCOL["onColumnOverHisM"], (his_d > NCOL["onColumnOverHisM"]) & (above[his_i] < NCOL["pastTheEdgeHisWithinM"]))
+    # past the edge: from the nearest place of his surface, the point lies away from where his surface goes on
+    b_ = H_[his_i]; inward = unit(H_[tree_all.query(b_, k=NCOL["pastTheEdgeNearest"])[1]].mean(1) - b_)
+    past = ((Q - b_) * inward).sum(1) < -NCOL["pastTheEdgeByM"]
+    on = (dist[1] < NCOL["onColumnWithinM"]) & np.where(t_[1] > 0, dist[1] < his_d + NCOL["onColumnOverHisM"], (his_d > NCOL["floatsOverHisM"]) | ((his_d > NCOL["onColumnOverHisM"]) & (cKDTree(top_d).query(H_[his_i])[0] < NCOL["pastTheEdgeHisWithinM"]) & past))
     side = np.where(dist[0] <= dist[2], 0, 2); ar = np.arange(len(Q))
     d0, d1 = dist[1], dist[side, ar]; f = d0 / np.maximum(d0 + d1, 1e-12)
 
     def at(jj, tt):
         g = tt * (rows - 1); i0 = np.minimum(np.floor(g).astype(int), rows - 2); v = (g - i0)[:, None]
         return col_P[i0, jj] * (1 - v) + col_P[i0 + 1, jj] * v
-    return on, at(j[1], t_[1]) * (1 - f)[:, None] + at(j[side, ar], t_[side, ar]) * f[:, None]
+    new = at(j[1], t_[1]) * (1 - f)[:, None] + at(j[side, ar], t_[side, ar]) * f[:, None]
+    # and of each: does its line stay on the cut's edge in front of the collar (no way in), and does it lie inside the collar under the top edge
+    return on, new, col_kind["out"][j[1]], ~col_kind["out"][j[1]] & (new[:, 1] < col_kind["topHi"][j[1]])
 
 
 A_P2 = np.vstack([H_, col_P.reshape(-1, 3)]); A_N2 = np.vstack([Nh, col_N.reshape(-1, 3)])
@@ -1893,12 +1898,20 @@ for name, Hd in (("film", film), ("rough", rough)):
     _high = np.zeros(_lab.max() + 1, bool); _high[_lab[(Y[:, 1] >= K["ringStaysUnderYM"] + K["ringBlendM"]) | (Hd["part"] != 0)]] = True
     capp_ = ~_high[_lab]; cap_ = capp_[_t].all(1)
     on_col = np.where((Hd["part"] == 0) & (Y[:, 1] < top_d[:, 1].max() + 0.005) & ~capp_)[0]
-    on_, new_ = to_new_column(Y[on_col]); on_col, new_ = on_col[on_], new_[on_]
+    on_, new_, edge_, in_ = to_new_column(Y[on_col]); on_col, new_ = on_col[on_], new_[on_]
     was_ = Y[on_col].copy(); Y[on_col] = new_
     Hd["tri"] = Hd["tri"][~cap_]
+    # where the column has no way into the collar its points stay on the cut's edge: their triangles of no area go too
+    _t = Hd["tri"]; _oc = np.zeros(len(Y), bool); _oc[on_col] = True
+    flat_ = _oc[_t].any(1) & (np.linalg.norm(np.cross(Y[_t[:, 1]] - Y[_t[:, 0]], Y[_t[:, 2]] - Y[_t[:, 0]]), axis=1) < 2 * NCOL["noAreaUnderM2"])
+    # and a triangle that ties a point kept on the cut's edge in front of the collar to a point inside the collar under
+    # its top edge would pass through the collar's wall: taken out (the sheet's side is open there, under the cut)
+    _e = np.zeros(len(Y), bool); _e[on_col] = edge_[on_]; _i = np.zeros(len(Y), bool); _i[on_col] = in_[on_]
+    thru_ = ~flat_ & _e[_t].any(1) & _i[_t].any(1)
+    Hd["tri"] = _t[~flat_ & ~thru_]
     left_ = np.setdiff1d(np.where(capp_)[0], np.unique(Hd["tri"])); Y[left_] = col_P[-1].mean(0)   # the cap's own points, no triangle's now
     rec["column"] = {"pointsCarriedToTheNewColumn": int(len(on_col)), "movedMmMost": round(float(np.linalg.norm(Y[on_col] - was_, axis=1).max()) * 1e3, 2), "lowestYMm": round(float(Y[on_col][:, 1].min()) * 1e3, 2),
-                     "capTrianglesTakenOut": int(cap_.sum()), "capPointsLeftWithNoTriangle": int(len(left_))}
+                     "capTrianglesTakenOut": int(cap_.sum()), "capPointsLeftWithNoTriangle": int(len(left_)), "columnTrianglesOfNoAreaTakenOut": int(flat_.sum()), "columnTrianglesFromTheEdgeInFrontToInsideTheCollarTakenOut": int(thru_.sum())}
     lap(f"{name} column: " + json.dumps(rec["column"]))
     if CACHE:
         np.savez(os.path.join(CACHE, f"laid_{name}.npz"), X=Hd["X"], Y=Y, tri=Hd["tri"], part=Hd["part"], st=Hd["st"], P=Hd["P"])
