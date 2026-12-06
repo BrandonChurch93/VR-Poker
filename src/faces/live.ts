@@ -707,15 +707,17 @@ export interface LaughLineContext {
 /** B718 (d): Per-man closed-mouth smile mixes tuned on the built film heads against F1, F2, and F3. */
 const SMILE_MIX_BY_MAN: Record<ManName, Mix> = {
   Sal: {
-    mouthSmileLeft: 0.68,
-    mouthSmileRight: 0.68,
+    mouthSmileLeft: 0.70,
+    mouthSmileRight: 0.70,
+    jawOpen: 0.43,
     cheekSquintLeft: 0.35,
     cheekSquintRight: 0.35,
     eyeSquintLeft: 0.10,
     eyeSquintRight: 0.10,
-    browOuterUpLeft: 0.30,
-    browOuterUpRight: 0.30,
-    browInnerUp: 0.20,
+    // B1388 (8): uneven smile brows (R low, L arched high; passes smile-scowl & opening-shape on both tiers).
+    browOuterUpLeft: 0.40,
+    browOuterUpRight: 0.14,
+    browInnerUp: 0.10,
   },
   Vince: {
     mouthSmileLeft: 0.65,
@@ -889,7 +891,8 @@ export const addsAt = (
         // B582 (2): without a spoken sound row, show pleased smile with mouth shut and a small head shake.
         const env = laughEnvelope(tick, body.laugh.since, body.laugh.until, easeTicks);
         if (env > 0) {
-          add(adds, SMILE_MIX_BY_MAN[man] ?? L.smileMix, 0.75 * env * mixScale(L.smileMix, "mouthSmileLeft", 0.7));
+          const { jawOpen: _closedJaw, ...closedSmile } = SMILE_MIX_BY_MAN[man] ?? L.smileMix;
+          add(adds, closedSmile, 0.75 * env * mixScale(L.smileMix, "mouthSmileLeft", 0.7));
           const span = Math.max(1, body.laugh.until - body.laugh.since);
           const phase = ((tick - body.laugh.since) / span) * Math.PI * 4;
           headYaw += Math.sin(phase) * 2.5 * RAD * env;
