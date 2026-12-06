@@ -54,7 +54,7 @@ def read(a):
         R, G, B = c[..., 0], c[..., 1], c[..., 2]; pup = (G > 40) & (G > 2 * R) & (G > 2 * B); iri = (B > 40) & (B > 2 * R) & (B > 2 * G)
         cols = np.where((pup | iri).any(0))[0]; row = dict(still=os.path.basename(p), stillSha256=sha(p), px=[im.shape[1], im.shape[0]], eyes=[])
         if len(cols):
-            gaps = np.diff(cols); cut = cols[int(np.argmax(gaps))] + 1 if len(gaps) and gaps.max() > 8 else None
+            gaps = np.diff(cols); cut = int(cols[int(np.argmax(gaps))]) + 1 if len(gaps) and gaps.max() > 8 else None
             parts = [(0, cut), (cut, c.shape[1])] if cut else [(0, c.shape[1])]
             for (s, e) in parts:
                 e_ = dict()
