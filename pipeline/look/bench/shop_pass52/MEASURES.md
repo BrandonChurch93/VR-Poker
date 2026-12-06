@@ -849,3 +849,32 @@ read from a drawn badge: UNKNOWN to the pixel. Nothing is built for it (the orde
 MEASURED on 2f68f0d1 with only the new test added: `npx vitest run tests/shop.card-layout.test.ts --project unit`
 gave 1 failed, 10 passed; the failing line: "film (1024x674): under the left hand's fingers on the page as it was
 seen: expected [ 'flare BACK plate' ] to deeply equal []".
+
+## B1282 (2): the big view's plates above the holding fingers, commit e5196a5b, read 03:44 to 04:10 UTC
+
+The change: `HOUSE_CARD_LAYOUT` detailBtnH 0.135, detailBuyY 0.43, detailBackY 0.585 (they were 0.17, 0.50, 0.72):
+BUY at y 0.43 to 0.565, BACK at 0.585 to 0.72, the lower 0.28 of the face bare.
+
+MEASURED, every tree clean, expected failures 0, skips 0 in each log:
+- e5196a5b3754705530ed120088157368835f8d7b itself: the shop's 47 files 560 of 560, 178.36 s (559 + the new test; no
+  other test's line or count moved).
+- Merge 262d6f8ba66c70fea1417c84906b90788d30df80 = e5196a5b + fd6285a43d3bc3f9c0536b1be5f0667ab40278a9: tsc 0; the
+  three whole-night files 22 of 22, 124.20 s; the nine talk files 160 of 160, 338.16 s.
+- Scratch 5c3cff7d0fd87ee85e301cd1043552d8faa7163a = the heads' tip 048b3f94e44ed35f29e8019d5c703571b1911282 +
+  e5196a5b (never pushed): tsc 0; three 22 of 22, 124.85 s; talk 160 of 160, 335.76 s; shop 560 of 560, 174.80 s.
+- Four changes of the numbers, each put back: detailBackY 0.60 fails (0.735 > 0.72); detailBtnH 0.17 fails (the
+  flare's BACK plate under the fingers, and the plates overlap); detailBuyY 0.50 fails (BUY's foot 0.635 under BACK's
+  top 0.585); detailBuyY 0.36 fails (the price's foot 271.88 px under the plate's top 242.64 px).
+- The holding hand: `fing.ts` on e5196a5b gives the same card pose and the same joints of the holding hand at ticks
+  230, 316, 408 and 500 (the tag, the big view opened, BUY, BACK). On the hold's own picture (tick 230, the PNG in
+  shop_pass54/28824772, the same bytes when drawn again from c139a777 and from 5c3cff7d: sha256 f9c99ecd6a89e43a...)
+  the cells under a hand in the plates' boxes: BACK as it was (v 0.11 to 0.28) 3,282 of 13,056 (25.1%) at the read
+  lens, 3,403 (26.1%) at the eyes lens; BACK as it is (v 0.28 to 0.415) 0 of 10,368 at both; BUY as it was and as
+  it is 0 at both.
+- In the frame two ticks after BACK is tapped the card shows the grid again and the pointing finger, still where the
+  BACK plate was, is over tile 7 of the lower row, which is drawn lit (hovered). The take's changes of the card stay
+  79 taken-up, 228 tag, 314 tile, 406 buy, 498 back, 633 laid-down: no second page opened. Before the change the
+  BACK plate lay under the grid's rows and the finger rested on bare paper.
+- The big view's left tile (its frame x 0.06 to 0.42, v 0.10 to 0.90) reaches into the band under a RIGHT hand's
+  holding fingers (the mirror strips, u 0.20 to 0.55); its picture's square ends at v 0.287, above the band. Not in
+  the order; a measure.
