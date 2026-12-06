@@ -1,0 +1,234 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/still_edge_tips.py",
+ "box": [
+  640,
+  470,
+  845,
+  620
+ ],
+ "darkIsMeanUnder": 70.0,
+ "runOfDarkPx": 4,
+ "hangPx": 3.0,
+ "windowColumns": 21,
+ "stills": [
+  {
+   "still": "bound.film.x3.rest.rest.png",
+   "columns": 205,
+   "columnsWithAnEdge": 205,
+   "edgeStepColumnToColumnPx_mean": 0.3,
+   "stepsOf2PxOrMore": 1,
+   "strandEndsHanging": 1,
+   "theirLengthsPx_least_middle_most": [
+    4.0,
+    4.0,
+    4.0
+   ],
+   "theirWidthsColumns_middle": 3.0,
+   "ends_x_width_length": [
+    [
+     842,
+     3,
+     4.0
+    ]
+   ]
+  },
+  {
+   "still": "s5.film.x3.rest.rest.png",
+   "columns": 205,
+   "columnsWithAnEdge": 205,
+   "edgeStepColumnToColumnPx_mean": 1.07,
+   "stepsOf2PxOrMore": 39,
+   "strandEndsHanging": 10,
+   "theirLengthsPx_least_middle_most": [
+    3.0,
+    4.75,
+    12.0
+   ],
+   "theirWidthsColumns_middle": 1.5,
+   "ends_x_width_length": [
+    [
+     771,
+     1,
+     3.0
+    ],
+    [
+     783,
+     1,
+     3.0
+    ],
+    [
+     787,
+     1,
+     3.0
+    ],
+    [
+     795,
+     2,
+     9.0
+    ],
+    [
+     805,
+     4,
+     9.0
+    ],
+    [
+     812,
+     1,
+     4.0
+    ],
+    [
+     818,
+     1,
+     4.0
+    ],
+    [
+     826,
+     2,
+     8.0
+    ],
+    [
+     836,
+     2,
+     12.0
+    ],
+    [
+     842,
+     2,
+     5.5
+    ]
+   ]
+  },
+  {
+   "still": "s6.film.x3.rest.rest.png",
+   "columns": 205,
+   "columnsWithAnEdge": 205,
+   "edgeStepColumnToColumnPx_mean": 1.07,
+   "stepsOf2PxOrMore": 39,
+   "strandEndsHanging": 10,
+   "theirLengthsPx_least_middle_most": [
+    3.0,
+    4.75,
+    12.0
+   ],
+   "theirWidthsColumns_middle": 1.5,
+   "ends_x_width_length": [
+    [
+     771,
+     1,
+     3.0
+    ],
+    [
+     783,
+     1,
+     3.0
+    ],
+    [
+     787,
+     1,
+     3.0
+    ],
+    [
+     795,
+     2,
+     9.0
+    ],
+    [
+     805,
+     4,
+     9.0
+    ],
+    [
+     812,
+     1,
+     4.0
+    ],
+    [
+     818,
+     1,
+     4.0
+    ],
+    [
+     826,
+     2,
+     8.0
+    ],
+    [
+     836,
+     2,
+     12.0
+    ],
+    [
+     842,
+     2,
+     5.5
+    ]
+   ]
+  },
+  {
+   "still": "s8.film.x3.rest.rest.png",
+   "columns": 205,
+   "columnsWithAnEdge": 205,
+   "edgeStepColumnToColumnPx_mean": 1.07,
+   "stepsOf2PxOrMore": 39,
+   "strandEndsHanging": 10,
+   "theirLengthsPx_least_middle_most": [
+    3.0,
+    4.75,
+    12.0
+   ],
+   "theirWidthsColumns_middle": 1.5,
+   "ends_x_width_length": [
+    [
+     771,
+     1,
+     3.0
+    ],
+    [
+     783,
+     1,
+     3.0
+    ],
+    [
+     787,
+     1,
+     3.0
+    ],
+    [
+     795,
+     2,
+     9.0
+    ],
+    [
+     805,
+     4,
+     9.0
+    ],
+    [
+     812,
+     1,
+     4.0
+    ],
+    [
+     818,
+     1,
+     4.0
+    ],
+    [
+     826,
+     2,
+     8.0
+    ],
+    [
+     836,
+     2,
+     12.0
+    ],
+    [
+     842,
+     2,
+     5.5
+    ]
+   ]
+  }
+ ]
+}

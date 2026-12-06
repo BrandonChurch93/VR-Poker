@@ -1,0 +1,95 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_strands.py",
+ "head": "vince-head.film.glb",
+ "headSha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+ "headBytes": 9756696,
+ "box": "-100,80,-40,100,160,100",
+ "seed": 11,
+ "only": null,
+ "flatNormal": false,
+ "rowsInTheBox": {
+  "all": 982,
+  "allHair": 287,
+  "hairAndSkin": 80,
+  "allSkin": 615,
+  "stretched_allHair": 43,
+  "stretched_allSkin": 1
+ },
+ "texelsUnderThem": 102547,
+ "picture": 2048,
+ "hairsDarkColour": [
+  39.0,
+  26.0,
+  38.0
+ ],
+ "skinsMiddleColour": [
+  233.0,
+  151.0,
+  136.0
+ ],
+ "strands": {
+  "n": 308,
+  "over_s_mm": [
+   -123.5,
+   122.2
+  ],
+  "roundsMiddleDistanceMm": 99.2,
+  "lengthsMm_least_middle_most": [
+   1.5,
+   2.83,
+   6.46
+  ]
+ },
+ "texels": {
+  "hairTexelsPaleMadeDark": 1178,
+  "hairTexelsDarkGivenAStrandsTone": 7926,
+  "skinSideTexelsGivenASkinColour": 5476,
+  "skinSideTexelsUnderAStrandTip": 0
+ },
+ "texelsAMm_skinSideUnderTips_middle": null,
+ "colourPicture": {
+  "name": "his_colour",
+  "size": 2048,
+  "format": "JPEG, the picture's own tables",
+  "bytesWas": 366710,
+  "bytesNow": 361650,
+  "texelsWritten": 13978
+ },
+ "tips": {
+  "strandsByLot": 308,
+  "tipsBuilt": 238,
+  "skipped": {
+   "noEdgeAtItsPlace": 33,
+   "tipNotOverSkin": 31,
+   "rootNotInHair": 6
+  },
+  "pointsMore": 714,
+  "rowsMore": 238,
+  "pointsBefore": 27670,
+  "rowsBefore": 50600,
+  "liftMm": 0.35,
+  "rootInTheHairMm": 1.2,
+  "lengthsMm_least_middle_most": [
+   0.99,
+   3.7,
+   7.53
+  ],
+  "surfaceSamples": 994354,
+  "sampleStepMm": 0.3,
+  "shapeEntriesAdded": 1331,
+  "darkPlacesInThePictureUsed": 8,
+  "theirNormalTexelsOffFlat_least_most": [
+   0.0,
+   1.0
+  ],
+  "tipsNormal": "the skin's at the strand's place turned 70 degrees towards the downward line along the surface"
+ },
+ "out": "s6.film.glb",
+ "outSha256": "8583a47e66c8d803421692909a5feb63b8784ed56768b386556f7ed8d38073b2",
+ "outBytes": 9800252,
+ "everyOldPointRowAndUnwrappingAsBefore": true,
+ "shapesOfTheOldPointsAsBefore": true,
+ "pointsAfter": 28384,
+ "rowsAfter": 50838,
+ "newPointsMostMoveByAShapeMm": 5.139
+}

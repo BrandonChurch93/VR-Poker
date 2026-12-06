@@ -20,6 +20,8 @@ and a tone by lot (0.6 to 1.9 times the hair's dark colour: the middle colour of
 --widths a,b and --gap g: the strands' widths by lot a to b mm and the gaps 0 to g mm (defaults 0.6,1.4 and 1.0). A tip's end is set aside by lot (bell 0.1 mm + 0.12 of its length).
 --only flatNormal: nothing but that (to read what the normal texels do to a still). --only flatNormalAll: the normal texels under EVERY row of the box flat, nothing else.
 --paintTips 0: no strand tip is painted on the skin side (the hair and skin colours are still set).
+--keepHair: no texel under a hair row is recoloured (the bound picture's own streaks at the hair's edge stay).
+--keepSkin: no skin-side texel is given a skin colour either (with --keepHair and --paintTips 0 the colour picture is the bound one, byte for byte unless a texel changes).
 --tips ((c), the lip as a piece): the strand tips are built as rows of their own, one thin triangle a strand: the box's rows are sampled every --step mm; a strand's
 place is a skin sample at the hair's edge (within 1.5 steps of a hair sample) by lot within 0.25 mm of its s; its two root points lie --rootIn mm up the surface from
 there (against the downward line along the surface), the strand's width apart: the hair samples nearest those two places, none farther than 2 mm; its tip is the skin
@@ -38,7 +40,7 @@ from hairline_island import raster
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head'); ap.add_argument('--box'); ap.add_argument('--out'); ap.add_argument('--seed', type=int, default=7); ap.add_argument('--only'); ap.add_argument('--flatNormal', action='store_true')
     ap.add_argument('--dark', type=float, default=70.0); ap.add_argument('--blend', type=float, default=1.5); ap.add_argument('--reach', type=float, default=14.0); ap.add_argument('--skinOff', type=float, default=45.0); ap.add_argument('--stretched', type=float, default=0.2155)
-    ap.add_argument('--lengths', default='0.8,4.5'); ap.add_argument('--widths', default='0.6,1.4'); ap.add_argument('--gap', type=float, default=1.0); ap.add_argument('--flatEdge', action='store_true'); ap.add_argument('--tipNormalDown', type=float, default=0.0); ap.add_argument('--paintTips', type=int, default=1); ap.add_argument('--tips', action='store_true'); ap.add_argument('--lift', type=float, default=0.35); ap.add_argument('--step', type=float, default=0.3); ap.add_argument('--rootIn', type=float, default=1.2); ap.add_argument('--json'); a = ap.parse_args(); rng = np.random.default_rng(a.seed)
+    ap.add_argument('--lengths', default='0.8,4.5'); ap.add_argument('--widths', default='0.6,1.4'); ap.add_argument('--gap', type=float, default=1.0); ap.add_argument('--flatEdge', action='store_true'); ap.add_argument('--tipNormalDown', type=float, default=0.0); ap.add_argument('--paintTips', type=int, default=1); ap.add_argument('--tips', action='store_true'); ap.add_argument('--lift', type=float, default=0.35); ap.add_argument('--step', type=float, default=0.3); ap.add_argument('--rootIn', type=float, default=1.2); ap.add_argument('--keepHair', action='store_true'); ap.add_argument('--keepSkin', action='store_true'); ap.add_argument('--json'); a = ap.parse_args(); rng = np.random.default_rng(a.seed)
     J, B = g.load(a.head); mi, pr = g.mesh(J, B, 'head'); M = g.read_mesh(J, B, 'head'); P = M['P'] * 1000; T = M['T']; UV = M['UV']; part = M['part'].ravel(); V = J['bufferViews']
     raws = [bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]) for v in V]
     out = {'tool': 'pipeline/look/bench/donnie_hair/tools/hairline_strands.py', 'head': os.path.basename(a.head), 'headSha256': hashlib.sha256(open(a.head, 'rb').read()).hexdigest(), 'headBytes': os.path.getsize(a.head), 'box': a.box, 'seed': a.seed, 'only': a.only, 'flatNormal': bool(a.flatNormal)}
@@ -88,12 +90,12 @@ def main():
         new = own.copy(); n = {}
         # hair texels
         tS = cKDTree(Q[skin]); dS, _ = tS.query(Q[hair]); hi_ = np.where(hair)[0]; target = hairC[None] * tone[hi_, None]
-        pale = ~dark[hi_]; new[hi_[pale]] = target[pale]; n['hairTexelsPaleMadeDark'] = int(pale.sum())
-        near = dark[hi_] & (dS < a.reach); f = 0.6 * np.clip(1 - (dS - 6) / (a.reach - 6), 0, 1)[:, None]; new[hi_[near]] = (own[hi_] * (1 - f) + target * f)[near]; n['hairTexelsDarkGivenAStrandsTone'] = int(near.sum())
+        pale = ~dark[hi_] & (not a.keepHair); new[hi_[pale]] = target[pale]; n['hairTexelsPaleMadeDark'] = int(pale.sum())
+        near = dark[hi_] & (dS < a.reach) & (not a.keepHair); f = 0.6 * np.clip(1 - (dS - 6) / (a.reach - 6), 0, 1)[:, None]; new[hi_[near]] = (own[hi_] * (1 - f) + target * f)[near]; n['hairTexelsDarkGivenAStrandsTone'] = int(near.sum())
         # skin-side texels
         tH = cKDTree(Q4[hair]); _, j = tH.query(Q4[skin]); si = np.where(skin)[0]; depth = np.linalg.norm(PL[si] - PL[hi_[j]], axis=1); close = depth < hi + 4
         good = ref & (np.linalg.norm(own - skinC, axis=1) < a.skinOff); tG = cKDTree(PL[good]); gi = np.where(good)[0]
-        bad = close & ((np.linalg.norm(own[si] - skinC, axis=1) >= a.skinOff) | (LE[si] < a.stretched) | (K[si] == 1)); _, nn = tG.query(PL[si[bad]], k=6); new[si[bad]] = own[gi[nn]].mean(1); n['skinSideTexelsGivenASkinColour'] = int(bad.sum())
+        bad = close & ((np.linalg.norm(own[si] - skinC, axis=1) >= a.skinOff) | (LE[si] < a.stretched) | (K[si] == 1)) & (not a.keepSkin); _, nn = tG.query(PL[si[bad]], k=6); new[si[bad]] = own[gi[nn]].mean(1); n['skinSideTexelsGivenASkinColour'] = int(bad.sum())
         al = np.where(inS[si], np.clip((length[si] - depth) / 0.8, 0, 1), 0)[:, None] * (1 if a.paintTips else 0); new[si] = new[si] * (1 - al) + hairC[None] * tone[si, None] * al; n['skinSideTexelsUnderAStrandTip'] = int((al[:, 0] > 0).sum())
         new8 = np.clip(np.round(new), 0, 255).astype(np.uint8); ch = np.zeros((S, S), bool); d = (new8 != col[Y, X]).any(1); ch[Y[d], X[d]] = True; col[Y, X] = new8; out['texels'] = n; out['texelsAMm_skinSideUnderTips_middle'] = round(float(np.median(LE[si][al[:, 0] > 0])), 3) if (al > 0).any() else None
         out['colourPicture'] = store(ci, im0, col, was, ch)
