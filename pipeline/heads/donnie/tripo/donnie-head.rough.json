@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3579640,
- "sha256": "d7c1c074c33b903a3bfa5b601e97f2314010c5d31e3d5a1e3339b1c839b94b49",
+ "bytes": 3579932,
+ "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -1635,7 +1635,8 @@
   "hairTipsAndCornerA11",
   "swatchForTheMouthsFit",
   "neckPaintFeather12",
-  "hairNormalsG4"
+  "hairNormalsG4",
+  "farCornerRowsDrawnAgain"
  ],
  "noseShut": {
   "tool": "nose_shut.py",
@@ -6724,5 +6725,116 @@
   },
   "marks": "own:0,lining0:7519,laid:7549,lining:7632,bag:8721,hair:9163",
   "file": "donnie-head.rough.glb"
+ },
+ "farCornerRowsDrawnAgain": {
+  "tool": "corner_shade.py",
+  "file": "donnie-head.rough.glb",
+  "sha256Before": "d7c1c074c33b903a3bfa5b601e97f2314010c5d31e3d5a1e3339b1c839b94b49",
+  "rows": [
+   2918,
+   2919,
+   2920
+  ],
+  "points": [
+   2867,
+   2868,
+   2869,
+   6494,
+   6528
+  ],
+  "restAreaMm2": [
+   0.31,
+   0.31,
+   0.61
+  ],
+  "insideLinear": "0.008,0.003,0.003",
+  "picturesColourAtThePointsLinear": [
+   [
+    0.5711,
+    0.2159,
+    0.1946
+   ],
+   [
+    0.7157,
+    0.1946,
+    0.1912
+   ],
+   [
+    0.6584,
+    0.1812,
+    0.1812
+   ],
+   [
+    0.5395,
+    0.1441,
+    0.1441
+   ],
+   [
+    0.491,
+    0.1274,
+    0.1274
+   ]
+  ],
+  "colourBefore": [
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0
+   ]
+  ],
+  "colourAfter": [
+   [
+    0.014,
+    0.0139,
+    0.0154
+   ],
+   [
+    0.0112,
+    0.0154,
+    0.0157
+   ],
+   [
+    0.0122,
+    0.0166,
+    0.0166
+   ],
+   [
+    0.0148,
+    0.0208,
+    0.0208
+   ],
+   [
+    0.0163,
+    0.0235,
+    0.0235
+   ]
+  ],
+  "drawnAgainRidingOn": "2867:555,2868:515,2869:641,6494:6493,6528:6529",
+  "normal": "partner",
+  "placesNormalsShapesTrianglesTexels": "the named rows' points take their partners' places and moves; nothing else",
+  "notDrawn": false,
+  "furthestAPointWentAtRestMm": 11.35,
+  "bytes": 3579932,
+  "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00"
  }
 }
