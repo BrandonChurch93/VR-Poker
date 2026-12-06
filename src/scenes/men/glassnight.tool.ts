@@ -46,6 +46,8 @@
 //      readable from the seat, nor from any place the player's head can reach in the seat's box);
 //   4. no such card with its face turned to the seat's eye place at all (under FACE_BACK_DEG to it), nor to any
 //      other tested place of the box (the lead's B772).
+//   With --reach: at rest no pad more than REACH_INSIDE_MM inside ANY money on the felt, a pile of stacks, a bill
+//      or a roll (the lead's B1315 (4), which widened it from a pile of stacks; the stacks' count is still said).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -539,6 +541,9 @@ const drawnGlass = handsGlass ? await drawnGlassOf() : null;
 interface ReachRow { ticks: number; inside: number; over: number; overStack: number; worst: ReachWorst | null; box: number[] | null; still: number; stillBox: number[] | null }
 const reachRowsOut = new Map<string, ReachRow>();
 const reachPerfOut = new Map<string, ReachRow>();
+/** At rest, by the performance and its step: the ticks with money near, those with a pad more than REACH_INSIDE_MM inside any money, each finger's deepest pad, and at the step's deepest tick the thing, the hold and the tick. */
+interface ReachStep { ticks: number; over: number; deep: Record<string, number>; deepest: number; thing: string; hold: number[]; seed: number; tick: number }
+const reachStepOut = new Map<string, Map<number, ReachStep>>();
 const reachPadsCount: Partial<Record<Man, Record<"L" | "R", number>>> = {};
 try {
   const every = scene.root.getObjectByName("every glass") as THREE.InstancedMesh | undefined;
@@ -716,6 +721,7 @@ try {
         let deepest = 0;
         let deepestStack = 0;
         let found: ReachWorst | null = null;
+        const fingerDeep: Record<string, number> = { thumb: 0, index: 0, middle: 0, ring: 0, little: 0 };
         // Where his pads are in this tick (those under 250 mm over the felt): x, z and the height over the felt.
         const box = [Infinity, -Infinity, Infinity, -Infinity, Infinity, -Infinity];
         for (const h of pads) {
@@ -802,6 +808,7 @@ try {
                   depth = Math.min(side, top - rv.y, bottom <= TABLE.feltY + 0.001 ? Infinity : rv.y - bottom);
                 }
                 if (b.stack && depth > deepestStack) deepestStack = depth;
+                if (depth > fingerDeep[f]!) fingerDeep[f] = depth;
                 if (depth > deepest) {
                   deepest = depth;
                   const t = world.things.list.find((x) => x.id === b.id);
@@ -835,6 +842,22 @@ try {
           place.ticks += 1;
           if (deepestStack * 1000 > REACH_INSIDE_MM) place.overStack += 1;
           if (box[0]! <= box[1]!) place.box = widen(place.box, box);
+        }
+        if (atRest) {
+          let steps = reachStepOut.get(keys[1]!);
+          if (!steps) reachStepOut.set(keys[1]!, (steps = new Map()));
+          let st = steps.get(now.step);
+          if (!st) steps.set(now.step, (st = { ticks: 0, over: 0, deep: { thumb: 0, index: 0, middle: 0, ring: 0, little: 0 }, deepest: 0, thing: "", hold: [rh.x, rh.y, rh.z], seed, tick: world.tick }));
+          st.ticks += 1;
+          if (deepest * 1000 > REACH_INSIDE_MM) st.over += 1;
+          for (const f of FINGERS) if (fingerDeep[f]! > st.deep[f]!) st.deep[f] = fingerDeep[f]!;
+          if (deepest > st.deepest) {
+            st.deepest = deepest;
+            st.thing = (found as ReachWorst | null)?.thing ?? st.thing;
+            st.hold = [rh.x, rh.y, rh.z];
+            st.seed = seed;
+            st.tick = world.tick;
+          }
         }
         for (const key of keys) {
           const table = key === keys[0] ? reachRowsOut : reachPerfOut;
@@ -1460,7 +1483,14 @@ if (reach) {
           );
         }
       }
-      if (rest.overStack > 0) failures.push(`${m} ${side}: at rest a pad stands more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${rest.overStack} of ${rest.ticks} ticks`);
+      // By the step (the lead's B1315 (4)): every performance at rest with a pad more than REACH_INSIDE_MM inside any money.
+      for (const [k, r] of rows.filter(([k2, r2]) => k2.includes(REST_NAME) && r2.over > 0).sort((a, b) => b[1].over - a[1].over).slice(0, listMost)) {
+        const steps = [...(reachStepOut.get(k)?.entries() ?? [])].sort((a, b) => a[0] - b[0]);
+        console.log(`      ${k.slice(`${m} ${side} `.length)} AT REST, BY ITS STEP (${r.over} of ${r.ticks} ticks with a pad more than ${REACH_INSIDE_MM} mm inside any money; each finger's deepest pad in mm, 0.0 where none is inside; the thing, the hold and the tick at the step's deepest):`);
+        for (const [step, st] of steps)
+          console.log(`        step ${step}: ${st.over} of ${st.ticks} ticks; ${Object.entries(st.deep).map(([f, d]) => `${f} ${(d * 1000).toFixed(1)}`).join(", ")}${st.deepest > 0 ? `; ${st.thing}, the hold at [${st.hold.map((v) => v.toFixed(3)).join(", ")}], seed ${st.seed} tick ${st.tick}` : ""}`);
+      }
+      if (rest.over > 0) failures.push(`${m} ${side}: at rest a pad stands more than ${REACH_INSIDE_MM} mm inside money on the felt at ${rest.over} of ${rest.ticks} ticks (inside a pile of stacks at ${rest.overStack})`);
     }
     const worst = [...reachPerfOut.entries()].filter(([k, r]) => k.startsWith(`${m} `) && r.worst !== null).sort((a, b) => Math.round(b[1].worst!.mm * 10) - Math.round(a[1].worst!.mm * 10) || b[1].over - a[1].over);
     console.log(`  ${m}, THE TEN WORST (a hand and a performance each; by the deepest pad to a tenth of a mm, then by the ticks more than ${REACH_INSIDE_MM} mm inside):`);
@@ -1469,7 +1499,7 @@ if (reach) {
 }
 if (times.length > 0)
   console.log(`the four draws (the three men and the table), seed ${seeds[0]}, the first ${times.length} ticks with a card in Vince's fan and in Donnie's: median ${median(times).toFixed(3)} ms, worst ${Math.max(...times).toFixed(3)} ms, mean ${(times.reduce((x, y) => x + y, 0) / times.length).toFixed(3)} ms; every tick of that night (${nightTicks}): mean ${(nightMs / Math.max(1, nightTicks)).toFixed(3)} ms (node, nothing rendered)`);
-if (failures.length === 0) console.log(`men:glassnight: every pick-up and set-down under ${JUMP_MM} mm and ${JUMP_DEG} degree, no cut faster than a whole sip's fastest tick, and no face of a man's card within ${FACE_DEG} degrees of the line to a tested place of the seat's box nor turned to one at all (under ${FACE_BACK_DEG}), and at every lips' step read the level top 0 to ${LIPS_UNDER_MM} mm under the rim's lowest point${reach ? `, and at rest no pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks` : ""}`);
+if (failures.length === 0) console.log(`men:glassnight: every pick-up and set-down under ${JUMP_MM} mm and ${JUMP_DEG} degree, no cut faster than a whole sip's fastest tick, and no face of a man's card within ${FACE_DEG} degrees of the line to a tested place of the seat's box nor turned to one at all (under ${FACE_BACK_DEG}), and at every lips' step read the level top 0 to ${LIPS_UNDER_MM} mm under the rim's lowest point${reach ? `, and at rest no pad more than ${REACH_INSIDE_MM} mm inside any money on the felt` : ""}`);
 else {
   console.log(`men:glassnight: ${failures.length} bars not met`);
   for (const f of failures) console.log(`  ${f}`);
