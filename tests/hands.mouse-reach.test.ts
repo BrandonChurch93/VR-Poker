@@ -319,8 +319,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           // that does not leaves them where they lay.
           b.step(Math.max(0, upAt + 160 - b.world.tick));
           const late = lies();
-          const lateMm =
-            Math.hypot(late[0] - ans[0], late[2] - ans[1]) * 1000;
+          const lateMm = Math.hypot(late[0] - ans[0], late[2] - ans[1]) * 1000;
           const data = b.world.things.list.find((t) => t.id === id)!.data;
           const homeMm =
             Math.hypot(
