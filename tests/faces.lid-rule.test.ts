@@ -153,3 +153,42 @@ describe("B1744 (6)(c): laugh peak lifts no lid above the laugh's own", () => {
     }
   }
 });
+
+describe("B1744 (6)(d): blink half over look down keeps convex handoff with L and R within 1 px", () => {
+  const findHalfBlinkTick = (man: ManName): number => {
+    const world = worldWith(1987, man, null, 100);
+    let bestTick = 200;
+    let bestDiff = 999;
+    for (let t = 60; t < 1500; t++) {
+      const b = blinkAt(world, man, t, config);
+      const diff = Math.abs(b - 0.5);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestTick = t;
+      }
+      if (diff < 0.05) break;
+    }
+    return bestTick;
+  };
+
+  for (const man of MEN) {
+    for (const tier of TIERS) {
+      it(`${man} ${tier}: blink half over look down keeps both eyes open > 0 and |L - R| <= 1 px`, () => {
+        const tick = findHalfBlinkTick(man);
+        const world = worldWith(1987, man, null, 100);
+        const pt: [number, number, number] = [0, -2.0, 0.2];
+        world.men[man].lookPoint = pt;
+        world.men[man].lookFromPoint = pt;
+        const face = faceAt({ man, tick, world, config, seat: seatOf(man), stepped: false });
+        // Convex handoff: eyeLookDown has yielded below its unblinked look-down value.
+        expect(face.shapes.eyeLookDownLeft ?? 0).toBeLessThan(0.5);
+        const glb = resolve(`public/assets/men/${man.toLowerCase()}-head.${tier}.glb`);
+        const reader = loadHeadPictureReader(glb);
+        const res = reader.measureBothEyes(deformMesh(reader.head, face.shapes));
+        const diffMm = Math.abs(res.L.expr.heightMm - res.R.expr.heightMm);
+        expect(diffMm, `${man} ${tier} L=${res.L.expr.heightMm}mm R=${res.R.expr.heightMm}mm`).toBeLessThanOrEqual(MM_PER_PX);
+        expect(Math.max(res.L.expr.heightMm, res.R.expr.heightMm)).toBeGreaterThan(0);
+      });
+    }
+  }
+});

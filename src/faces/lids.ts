@@ -16,6 +16,11 @@ const DOWN_TO_BLINK = 0.45;
 const DOWN_BALANCE_BY_MAN: Partial<Record<ManName, { downScale: number; left: number; right: number }>> = {
   Sal: { downScale: 0.6, left: 0.222, right: 0.389 },
 };
+/** Per-man half-blink right-lid balance (peaks at blink=0.5, zero at 0 and 1) so L and R stay within 1 px (B1744 (6)(d)). */
+const HALF_BLINK_RIGHT_BALANCE_BY_MAN: Partial<Record<ManName, number>> = {
+  Sal: 0.08,
+  Vince: 0.06,
+};
 
 export interface LidRuleInput {
   man?: ManName;
@@ -29,6 +34,7 @@ export interface LidRuleInput {
 export const applyLidRule = (shapes: Record<string, number>, input: LidRuleInput): void => {
   const { man, blink, pitchLid, blinkShutAt } = input;
   const downBal = man ? DOWN_BALANCE_BY_MAN[man] : undefined;
+  const halfBlinkRight = man ? (HALF_BLINK_RIGHT_BALANCE_BY_MAN[man] ?? 0) : 0;
 
   for (const [side, shut] of [
     ["Left", blinkShutAt.left],
@@ -45,8 +51,11 @@ export const applyLidRule = (shapes: Record<string, number>, input: LidRuleInput
     const downEquiv = down * DOWN_TO_BLINK;
     const balGain = side === "Left" ? (downBal?.left ?? 0) : (downBal?.right ?? 0);
     const sideBal = down > 0.1 ? balGain * down : 0;
-    if (down > 0.1 && downBal) {
-      shapes[dk] = down * downBal.downScale;
+    // B1744 (6)(d): convex handoff over a blink on downward look + per-man half-blink L/R balance.
+    const blinkEff = Math.min(1, blink + (side === "Right" ? halfBlinkRight * 4 * blink * (1 - blink) : 0));
+    if (down > 0) {
+      const baseDown = down > 0.1 && downBal ? down * downBal.downScale : down;
+      shapes[dk] = baseDown * (1 - blink);
     }
 
     if (down > 0 && downEquiv >= pitchLid) {
@@ -54,12 +63,12 @@ export const applyLidRule = (shapes: Record<string, number>, input: LidRuleInput
       // B1744 (6)(c): during a laugh/squint, never reduce fileBlink below the laugh's own.
       if (bk in shapes) {
         const ownBlink = squintActive ? fileBlink : fileBlink * (1 - down);
-        shapes[bk] = Math.max(blink * shut, sideBal * shut, ownBlink);
+        shapes[bk] = Math.max(blinkEff * shut, sideBal * shut, ownBlink);
       }
     } else {
       if (bk in shapes) {
         const netPitch = Math.max(0, pitchLid - downEquiv);
-        shapes[bk] = Math.max(fileBlink, Math.max(netPitch, sideBal, blink) * shut);
+        shapes[bk] = Math.max(fileBlink, Math.max(netPitch, sideBal, blinkEff) * shut);
       }
     }
     if (wk in shapes) shapes[wk] = shapes[wk]! * (1 - blink);
