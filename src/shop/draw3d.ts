@@ -11,6 +11,7 @@ import {
   CARD_PALETTE,
   getHouseCardLayout,
   hitTestHouseCardUv,
+  HOUSE_CARD_LAYOUT,
   uvBoxToCanvasRect,
   type HouseCardHitResult,
 } from "./card";
@@ -953,11 +954,12 @@ export const renderHouseCardCanvas = (
 
   const layout = getHouseCardLayout(state, cfg);
 
+  // The coffee ring: one stain, at one place in both views, in the lower band where no tile, plate or price stands (B1315, 6).
+  drawCoffeeRing(ctx, w * HOUSE_CARD_LAYOUT.bandRingX, h * HOUSE_CARD_LAYOUT.bandRingY, w * HOUSE_CARD_LAYOUT.bandRingR);
+
   if (layout.view === "detail" && layout.buy && layout.back) {
     const detail = getExpandedDetailView(state, playerNonPotDollars, cfg);
     if (detail) {
-      drawCoffeeRing(ctx, w * 0.14, h * 0.80, w * 0.10);
-
       // Left large item tile
       const tileX = w * 0.06;
       const tileY = h * 0.10;
@@ -1113,7 +1115,13 @@ export const renderHouseCardCanvas = (
   }
 
   // ---- Grid view: 3 category tabs across top + 3x2 / 4x2 item tiles ----
-  drawCoffeeRing(ctx, w * 0.84, h * 0.34, w * 0.11);
+  // One rule in the border's ink closes the grid at the band's top (B1315, 6): the grid's width, the inner border's weight.
+  ctx.strokeStyle = PALETTE.crimson;
+  ctx.lineWidth = Math.max(1.5, w * 0.0024);
+  ctx.beginPath();
+  ctx.moveTo(w * HOUSE_CARD_LAYOUT.gridX, h * HOUSE_CARD_LAYOUT.bandRuleY);
+  ctx.lineTo(w * (1 - HOUSE_CARD_LAYOUT.gridX), h * HOUSE_CARD_LAYOUT.bandRuleY);
+  ctx.stroke();
 
   for (const tabRegion of layout.tabs) {
     const rect = uvBoxToCanvasRect(tabRegion.uv, w, h);
