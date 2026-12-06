@@ -1,0 +1,1208 @@
+{
+ "commit": "564010c93510654e74733d3a20254b4c217f32ea",
+ "changes": 0,
+ "picture": "564010c9_the_eye_from_the_seat_x6_in_the_games_room_columns_his_file_as_it_came_film_tier_rough_tier_rows_rest_balls_at_the_files_rest_turn_same_without_point_of_light_rest_at_the_games_gaze_smile_laughs_peak_blink.jpg",
+ "sha256": "dfe2e94b831797c8f0bbc6a427adf4a5d9a193baf9fd66cc9c46df97bcb61230",
+ "jpegQuality": 90,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "what": "the eye the seat sees on three heads standing on Vince's body in the game's own scene, drawn by the game's page from the seat (camera at 0, 1.2, 0.9 looking at [-0.7967, 1.3492, -0.0246], field of view 8.37 degrees: 6x, a picture of its own and not the 3x picture enlarged); each cell is the box [120, 240, 840, 720] of the 960 by 960 frame, pixel for pixel; columns: his file as it came, the film tier, the rough tier; rows: rest with the eyeballs held at the turn the head's file gives them at rest (his file stands still, and the game's gaze turns the balls a little at this still: see eyeRead ... ballsFromTheFilesRestDegAsTheGameHeldThem); the same with the eyeballs' materials drawn with roughness 1, no clear coat and no specular for that picture only (the files are not changed; his file has no ball of its own, so his cell is the same picture in the first three rows); rest with the balls as the game's gaze holds them; the smile and the laugh's peak at the weights of tripo.json lidsProof.faces (see its note: the weights sent to the faces' owner, his to take or change; the look straight, the balls not turned; given whole under 'faces'); both eyeBlinks at 1. His file carries no shapes: its cells in the last three rows are left white.",
+ "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
+ "light": "the game's own light at the scratch worktree's commit, the same for all three; skin, eye white and hair colour from the seat are the light's",
+ "ballSeenFromTheSeat": {
+  "how": "the same camera and cell, the eyeballs drawn in one flat unlit colour and the pixels of that colour counted; the far eye lies outside the cell",
+  "film": {
+   "rest": {
+    "pixels": 14707,
+    "widthPx": 243,
+    "heightPx": 89,
+    "tallestColumnPx": 86,
+    "boxInTheCell": [
+     213,
+     187,
+     455,
+     275
+    ]
+   },
+   "smile": {
+    "pixels": 10711,
+    "widthPx": 238,
+    "heightPx": 72,
+    "tallestColumnPx": 62,
+    "boxInTheCell": [
+     217,
+     187,
+     454,
+     258
+    ]
+   },
+   "laugh": {
+    "pixels": 7779,
+    "widthPx": 228,
+    "heightPx": 62,
+    "tallestColumnPx": 46,
+    "boxInTheCell": [
+     227,
+     192,
+     454,
+     253
+    ]
+   },
+   "scowl": {
+    "pixels": 13914,
+    "widthPx": 241,
+    "heightPx": 87,
+    "tallestColumnPx": 84,
+    "boxInTheCell": [
+     215,
+     189,
+     455,
+     275
+    ]
+   },
+   "blink": {
+    "pixels": 0,
+    "widthPx": 0,
+    "heightPx": 0,
+    "tallestColumnPx": 0,
+    "boxInTheCell": null
+   }
+  },
+  "rough": {
+   "rest": {
+    "pixels": 14793,
+    "widthPx": 239,
+    "heightPx": 96,
+    "tallestColumnPx": 88,
+    "boxInTheCell": [
+     217,
+     187,
+     455,
+     282
+    ]
+   },
+   "smile": {
+    "pixels": 10755,
+    "widthPx": 229,
+    "heightPx": 74,
+    "tallestColumnPx": 65,
+    "boxInTheCell": [
+     226,
+     186,
+     454,
+     259
+    ]
+   },
+   "laugh": {
+    "pixels": 7787,
+    "widthPx": 218,
+    "heightPx": 62,
+    "tallestColumnPx": 47,
+    "boxInTheCell": [
+     237,
+     192,
+     454,
+     253
+    ]
+   },
+   "scowl": {
+    "pixels": 14014,
+    "widthPx": 237,
+    "heightPx": 93,
+    "tallestColumnPx": 85,
+    "boxInTheCell": [
+     219,
+     189,
+     455,
+     281
+    ]
+   },
+   "blink": {
+    "pixels": 0,
+    "widthPx": 0,
+    "heightPx": 0,
+    "tallestColumnPx": 0,
+    "boxInTheCell": null
+   }
+  }
+ },
+ "eyeRead": {
+  "how": "eye_read.py : the eye's bar read from the 6x cells of the seat's eye (B1230 (5), B1265 (2)(a)). One rule for every\npicture: WHITE = (R-B)/R < 0.45 and R > 60, opened by a 4 px disc; BLACK = max(R,G,B) < 30, opened by a 5 px disc. The\ndisc = the part of BLACK with most pixels within 12 px of the largest part of WHITE. The opening = the disc with every\npart of WHITE of 30 px or more that is the largest or lies within 12 px of the disc, closed by a 5 px disc, holes\nfilled. The white's box = 24 by 10 px at the median place of the white (4 px inside its edge); the disc's box = 16 by\n16 px at the middle of the disc's box. (An earlier rule took DARK = luma < 45 and so took the lid's shadow at the inner\ncorner into the disc on his file.)",
+  "hisFile": {
+   "open": [
+    256,
+    93
+   ],
+   "openBox": [
+    200,
+    186,
+    455,
+    278
+   ],
+   "openAtDiscColumn": 89,
+   "disc": [
+    73,
+    70
+   ],
+   "discBox": [
+    358,
+    186,
+    430,
+    255
+   ],
+   "discPx": 3683,
+   "discMid": [
+    394.0,
+    220.5
+   ],
+   "discCentroid": [
+    396.5,
+    217.4
+   ],
+   "whiteAll": [
+    135.7,
+    113.5,
+    95.4
+   ],
+   "whiteBox": [
+    119.0,
+    95.1,
+    78.1
+   ],
+   "whiteBoxAt": [
+    321,
+    245
+   ],
+   "discBoxMean": [
+    7.4,
+    2.4,
+    3.1
+   ]
+  },
+  "film": {
+   "rest_held_no_point": {
+    "read": {
+     "open": [
+      239,
+      91
+     ],
+     "openBox": [
+      217,
+      187,
+      455,
+      277
+     ],
+     "openAtDiscColumn": 86,
+     "disc": [
+      69,
+      69
+     ],
+     "discBox": [
+      355,
+      187,
+      423,
+      255
+     ],
+     "discPx": 3371,
+     "discMid": [
+      389.0,
+      221.0
+     ],
+     "discCentroid": [
+      393.1,
+      217.7
+     ],
+     "whiteAll": [
+      136.7,
+      113.5,
+      95.0
+     ],
+     "whiteBox": [
+      124.5,
+      100.2,
+      82.6
+     ],
+     "whiteBoxAt": [
+      328,
+      243
+     ],
+     "discBoxMean": [
+      8.2,
+      2.7,
+      3.4
+     ]
+    },
+    "besideHis": {
+     "openingWidthPct": -6.6,
+     "openingHeightPct": -2.2,
+     "openingAtTheDiscsColumnPct": -3.4,
+     "discWidthPct": -5.5,
+     "discHeightPct": -1.4,
+     "discPixelsPct": -8.5,
+     "discBoxMiddlePx": [
+      -5.0,
+      0.5
+     ],
+     "discCentroidPx": [
+      -3.4,
+      0.3
+     ],
+     "whiteBoxOf255": [
+      5.5,
+      5.1,
+      4.5
+     ],
+     "allTheWhiteOf255": [
+      1.0,
+      0.0,
+      -0.4
+     ],
+     "discBoxOf255": [
+      0.8,
+      0.3,
+      0.3
+     ]
+    },
+    "ballsHeldAtTheFilesRestTurn": true,
+    "ballsFromTheFilesRestDegAsTheGameHeldThem": [
+     {
+      "down": 2.72,
+      "toHisLeft": -1.42
+     },
+     {
+      "down": 2.72,
+      "toHisLeft": 2.22
+     }
+    ]
+   },
+   "rest_held": {
+    "read": {
+     "open": [
+      239,
+      91
+     ],
+     "openBox": [
+      217,
+      187,
+      455,
+      277
+     ],
+     "openAtDiscColumn": 86,
+     "disc": [
+      69,
+      69
+     ],
+     "discBox": [
+      355,
+      187,
+      423,
+      255
+     ],
+     "discPx": 3371,
+     "discMid": [
+      389.0,
+      221.0
+     ],
+     "discCentroid": [
+      393.1,
+      217.7
+     ],
+     "whiteAll": [
+      136.7,
+      113.5,
+      95.0
+     ],
+     "whiteBox": [
+      124.5,
+      100.2,
+      82.6
+     ],
+     "whiteBoxAt": [
+      328,
+      243
+     ],
+     "discBoxMean": [
+      8.2,
+      2.7,
+      3.4
+     ]
+    },
+    "besideHis": {
+     "openingWidthPct": -6.6,
+     "openingHeightPct": -2.2,
+     "openingAtTheDiscsColumnPct": -3.4,
+     "discWidthPct": -5.5,
+     "discHeightPct": -1.4,
+     "discPixelsPct": -8.5,
+     "discBoxMiddlePx": [
+      -5.0,
+      0.5
+     ],
+     "discCentroidPx": [
+      -3.4,
+      0.3
+     ],
+     "whiteBoxOf255": [
+      5.5,
+      5.1,
+      4.5
+     ],
+     "allTheWhiteOf255": [
+      1.0,
+      0.0,
+      -0.4
+     ],
+     "discBoxOf255": [
+      0.8,
+      0.3,
+      0.3
+     ]
+    },
+    "ballsHeldAtTheFilesRestTurn": true,
+    "ballsFromTheFilesRestDegAsTheGameHeldThem": [
+     {
+      "down": 2.72,
+      "toHisLeft": -1.42
+     },
+     {
+      "down": 2.72,
+      "toHisLeft": 2.22
+     }
+    ]
+   },
+   "rest_no_point": {
+    "read": {
+     "open": [
+      239,
+      91
+     ],
+     "openBox": [
+      217,
+      187,
+      455,
+      277
+     ],
+     "openAtDiscColumn": 86,
+     "disc": [
+      67,
+      76
+     ],
+     "discBox": [
+      360,
+      187,
+      426,
+      262
+     ],
+     "discPx": 3767,
+     "discMid": [
+      393.0,
+      224.5
+     ],
+     "discCentroid": [
+      395.7,
+      221.6
+     ],
+     "whiteAll": [
+      137.5,
+      114.1,
+      95.5
+     ],
+     "whiteBox": [
+      124.6,
+      99.8,
+      82.2
+     ],
+     "whiteBoxAt": [
+      324,
+      242
+     ],
+     "discBoxMean": [
+      8.2,
+      2.9,
+      3.6
+     ]
+    },
+    "besideHis": {
+     "openingWidthPct": -6.6,
+     "openingHeightPct": -2.2,
+     "openingAtTheDiscsColumnPct": -3.4,
+     "discWidthPct": -8.2,
+     "discHeightPct": 8.6,
+     "discPixelsPct": 2.3,
+     "discBoxMiddlePx": [
+      -1.0,
+      4.0
+     ],
+     "discCentroidPx": [
+      -0.8,
+      4.2
+     ],
+     "whiteBoxOf255": [
+      5.6,
+      4.7,
+      4.1
+     ],
+     "allTheWhiteOf255": [
+      1.8,
+      0.6,
+      0.1
+     ],
+     "discBoxOf255": [
+      0.8,
+      0.5,
+      0.5
+     ]
+    },
+    "ballsHeldAtTheFilesRestTurn": false,
+    "ballsFromTheFilesRestDegAsTheGameHeldThem": [
+     {
+      "down": 2.72,
+      "toHisLeft": -1.42
+     },
+     {
+      "down": 2.72,
+      "toHisLeft": 2.22
+     }
+    ]
+   },
+   "rest": {
+    "read": {
+     "open": [
+      239,
+      91
+     ],
+     "openBox": [
+      217,
+      187,
+      455,
+      277
+     ],
+     "openAtDiscColumn": 79,
+     "disc": [
+      67,
+      76
+     ],
+     "discBox": [
+      360,
+      187,
+      426,
+      262
+     ],
+     "discPx": 2589,
+     "discMid": [
+      393.0,
+      224.5
+     ],
+     "discCentroid": [
+      398.1,
+      227.7
+     ],
+     "whiteAll": [
+      134.0,
+      111.7,
+      93.8
+     ],
+     "whiteBox": [
+      122.8,
+      98.5,
+      81.1
+     ],
+     "whiteBoxAt": [
+      326,
+      241
+     ],
+     "discBoxMean": [
+      57.0,
+      49.2,
+      40.6
+     ]
+    },
+    "besideHis": {
+     "openingWidthPct": -6.6,
+     "openingHeightPct": -2.2,
+     "openingAtTheDiscsColumnPct": -11.2,
+     "discWidthPct": -8.2,
+     "discHeightPct": 8.6,
+     "discPixelsPct": -29.7,
+     "discBoxMiddlePx": [
+      -1.0,
+      4.0
+     ],
+     "discCentroidPx": [
+      1.6,
+      10.3
+     ],
+     "whiteBoxOf255": [
+      3.8,
+      3.4,
+      3.0
+     ],
+     "allTheWhiteOf255": [
+      -1.7,
+      -1.8,
+      -1.6
+     ],
+     "discBoxOf255": [
+      49.6,
+      46.8,
+      37.5
+     ]
+    },
+    "ballsHeldAtTheFilesRestTurn": false,
+    "ballsFromTheFilesRestDegAsTheGameHeldThem": [
+     {
+      "down": 2.72,
+      "toHisLeft": -1.42
+     },
+     {
+      "down": 2.72,
+      "toHisLeft": 2.22
+     }
+    ]
+   }
+  },
+  "rough": {
+   "rest_held_no_point": {
+    "read": {
+     "open": [
+      232,
+      100
+     ],
+     "openBox": [
+      224,
+      187,
+      455,
+      286
+     ],
+     "openAtDiscColumn": 87,
+     "disc": [
+      72,
+      68
+     ],
+     "discBox": [
+      354,
+      188,
+      425,
+      255
+     ],
+     "discPx": 3330,
+     "discMid": [
+      389.5,
+      221.5
+     ],
+     "discCentroid": [
+      394.2,
+      217.2
+     ],
+     "whiteAll": [
+      139.9,
+      115.9,
+      96.2
+     ],
+     "whiteBox": [
+      122.1,
+      98.5,
+      81.0
+     ],
+     "whiteBoxAt": [
+      329,
+      247
+     ],
+     "discBoxMean": [
+      8.4,
+      2.7,
+      3.4
+     ]
+    },
+    "besideHis": {
+     "openingWidthPct": -9.4,
+     "openingHeightPct": 7.5,
+     "openingAtTheDiscsColumnPct": -2.2,
+     "discWidthPct": -1.4,
+     "discHeightPct": -2.9,
+     "discPixelsPct": -9.6,
+     "discBoxMiddlePx": [
+      -4.5,
+      1.0
+     ],
+     "discCentroidPx": [
+      -2.3,
+      -0.2
+     ],
+     "whiteBoxOf255": [
+      3.1,
+      3.4,
+      2.9
+     ],
+     "allTheWhiteOf255": [
+      4.2,
+      2.4,
+      0.8
+     ],
+     "discBoxOf255": [
+      1.0,
+      0.3,
+      0.3
+     ]
+    },
+    "ballsHeldAtTheFilesRestTurn": true,
+    "ballsFromTheFilesRestDegAsTheGameHeldThem": [
+     {
+      "down": 2.72,
+      "toHisLeft": -1.42
+     },
+     {
+      "down": 2.72,
+      "toHisLeft": 2.22
+     }
+    ]
+   },
+   "rest_held": {
+    "read": {
+     "open": [
+      232,
+      100
+     ],
+     "openBox": [
+      224,
+      187,
+      455,
+      286
+     ],
+     "openAtDiscColumn": 87,
+     "disc": [
+      72,
+      68
+     ],
+     "discBox": [
+      354,
+      188,
+      425,
+      255
+     ],
+     "discPx": 3330,
+     "discMid": [
+      389.5,
+      221.5
+     ],
+     "discCentroid": [
+      394.2,
+      217.2
+     ],
+     "whiteAll": [
+      139.9,
+      115.9,
+      96.2
+     ],
+     "whiteBox": [
+      122.1,
+      98.5,
+      81.0
+     ],
+     "whiteBoxAt": [
+      329,
+      247
+     ],
+     "discBoxMean": [
+      8.4,
+      2.7,
+      3.4
+     ]
+    },
+    "besideHis": {
+     "openingWidthPct": -9.4,
+     "openingHeightPct": 7.5,
+     "openingAtTheDiscsColumnPct": -2.2,
+     "discWidthPct": -1.4,
+     "discHeightPct": -2.9,
+     "discPixelsPct": -9.6,
+     "discBoxMiddlePx": [
+      -4.5,
+      1.0
+     ],
+     "discCentroidPx": [
+      -2.3,
+      -0.2
+     ],
+     "whiteBoxOf255": [
+      3.1,
+      3.4,
+      2.9
+     ],
+     "allTheWhiteOf255": [
+      4.2,
+      2.4,
+      0.8
+     ],
+     "discBoxOf255": [
+      1.0,
+      0.3,
+      0.3
+     ]
+    },
+    "ballsHeldAtTheFilesRestTurn": true,
+    "ballsFromTheFilesRestDegAsTheGameHeldThem": [
+     {
+      "down": 2.72,
+      "toHisLeft": -1.42
+     },
+     {
+      "down": 2.72,
+      "toHisLeft": 2.22
+     }
+    ]
+   },
+   "rest_no_point": {
+    "read": {
+     "open": [
+      232,
+      100
+     ],
+     "openBox": [
+      224,
+      187,
+      455,
+      286
+     ],
+     "openAtDiscColumn": 87,
+     "disc": [
+      71,
+      76
+     ],
+     "discBox": [
+      360,
+      187,
+      430,
+      262
+     ],
+     "discPx": 3849,
+     "discMid": [
+      395.0,
+      224.5
+     ],
+     "discCentroid": [
+      397.1,
+      220.5
+     ],
+     "whiteAll": [
+      140.9,
+      116.7,
+      96.8
+     ],
+     "whiteBox": [
+      122.8,
+      98.1,
+      80.8
+     ],
+     "whiteBoxAt": [
+      325,
+      246
+     ],
+     "discBoxMean": [
+      7.5,
+      2.7,
+      3.4
+     ]
+    },
+    "besideHis": {
+     "openingWidthPct": -9.4,
+     "openingHeightPct": 7.5,
+     "openingAtTheDiscsColumnPct": -2.2,
+     "discWidthPct": -2.7,
+     "discHeightPct": 8.6,
+     "discPixelsPct": 4.5,
+     "discBoxMiddlePx": [
+      1.0,
+      4.0
+     ],
+     "discCentroidPx": [
+      0.6,
+      3.1
+     ],
+     "whiteBoxOf255": [
+      3.8,
+      3.0,
+      2.7
+     ],
+     "allTheWhiteOf255": [
+      5.2,
+      3.2,
+      1.4
+     ],
+     "discBoxOf255": [
+      0.1,
+      0.3,
+      0.3
+     ]
+    },
+    "ballsHeldAtTheFilesRestTurn": false,
+    "ballsFromTheFilesRestDegAsTheGameHeldThem": [
+     {
+      "down": 2.72,
+      "toHisLeft": -1.42
+     },
+     {
+      "down": 2.72,
+      "toHisLeft": 2.22
+     }
+    ]
+   },
+   "rest": {
+    "read": {
+     "open": [
+      231,
+      100
+     ],
+     "openBox": [
+      224,
+      187,
+      454,
+      286
+     ],
+     "openAtDiscColumn": 80,
+     "disc": [
+      56,
+      76
+     ],
+     "discBox": [
+      375,
+      187,
+      430,
+      262
+     ],
+     "discPx": 2274,
+     "discMid": [
+      402.5,
+      224.5
+     ],
+     "discCentroid": [
+      406.0,
+      228.7
+     ],
+     "whiteAll": [
+      137.2,
+      114.1,
+      94.9
+     ],
+     "whiteBox": [
+      121.0,
+      96.9,
+      79.8
+     ],
+     "whiteBoxAt": [
+      327,
+      245
+     ],
+     "discBoxMean": [
+      41.2,
+      34.8,
+      28.4
+     ]
+    },
+    "besideHis": {
+     "openingWidthPct": -9.8,
+     "openingHeightPct": 7.5,
+     "openingAtTheDiscsColumnPct": -10.1,
+     "discWidthPct": -23.3,
+     "discHeightPct": 8.6,
+     "discPixelsPct": -38.3,
+     "discBoxMiddlePx": [
+      8.5,
+      4.0
+     ],
+     "discCentroidPx": [
+      9.5,
+      11.3
+     ],
+     "whiteBoxOf255": [
+      2.0,
+      1.8,
+      1.7
+     ],
+     "allTheWhiteOf255": [
+      1.5,
+      0.6,
+      -0.5
+     ],
+     "discBoxOf255": [
+      33.8,
+      32.4,
+      25.3
+     ]
+    },
+    "ballsHeldAtTheFilesRestTurn": false,
+    "ballsFromTheFilesRestDegAsTheGameHeldThem": [
+     {
+      "down": 2.72,
+      "toHisLeft": -1.42
+     },
+     {
+      "down": 2.72,
+      "toHisLeft": 2.22
+     }
+    ]
+   }
+  }
+ },
+ "game": {
+  "scratchWorktreeCommit": "e6807c57feffa051b40fb7546dc18f705ad44f8d",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, copied there from pipeline/heads/vince/tripo/holes.mjs of this commit), the head's two files replaced by this build's, and a hook in src/capture/api.ts that hands the tool the page's three.js, its renderer, its scene and its glTF loader",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67
+ },
+ "faces": {
+  "rest": {
+   "shapes": {}
+  },
+  "rest_no_point": {
+   "shapes": {},
+   "eyesMatte": true,
+   "at": [
+    "eye6x"
+   ]
+  },
+  "rest_held": {
+   "shapes": {},
+   "eyesAtRest": true,
+   "at": [
+    "eye6x"
+   ]
+  },
+  "rest_held_no_point": {
+   "shapes": {},
+   "eyesAtRest": true,
+   "at": [
+    "eye6x"
+   ],
+   "eyesMatte": true
+  },
+  "rest_held_flat": {
+   "shapes": {},
+   "eyesAtRest": true,
+   "at": [
+    "eye6x"
+   ],
+   "eyesFlat": true
+  },
+  "smile": {
+   "shapes": {
+    "mouthSmileLeft": 0.65,
+    "mouthSmileRight": 0.65,
+    "cheekSquintLeft": 0.42,
+    "cheekSquintRight": 0.42,
+    "eyeSquintLeft": 0.1,
+    "eyeSquintRight": 0.1,
+    "browOuterUpLeft": 0.1,
+    "browOuterUpRight": 0.1,
+    "browInnerUp": 0.08
+   },
+   "at": [
+    "eye6x"
+   ]
+  },
+  "laugh": {
+   "shapes": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "eyeBlinkLeft": 0.04,
+    "eyeBlinkRight": 0.04,
+    "eyeSquintLeft": 0.24,
+    "eyeSquintRight": 0.24,
+    "cheekSquintLeft": 0.45,
+    "cheekSquintRight": 0.45,
+    "browDownLeft": 0.78,
+    "browDownRight": 0.78,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "jawOpen": 0.38,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.3,
+    "mouthUpperUpRight": 0.3
+   }
+  },
+  "scowl": {
+   "shapes": {
+    "browDownLeft": 0.95,
+    "browDownRight": 0.95,
+    "noseSneerLeft": 0.05,
+    "noseSneerRight": 0.05,
+    "mouthFrownLeft": 0.78,
+    "mouthFrownRight": 0.78,
+    "mouthPressLeft": 0.28,
+    "mouthPressRight": 0.28
+   }
+  },
+  "blink": {
+   "shapes": {
+    "eyeBlinkLeft": 1,
+    "eyeBlinkRight": 1
+   },
+   "at": [
+    "eye6x"
+   ]
+  },
+  "laugh_turned": {
+   "shapes": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "eyeBlinkLeft": 0.04,
+    "eyeBlinkRight": 0.04,
+    "eyeSquintLeft": 0.24,
+    "eyeSquintRight": 0.24,
+    "cheekSquintLeft": 0.45,
+    "cheekSquintRight": 0.45,
+    "browDownLeft": 0.78,
+    "browDownRight": 0.78,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "jawOpen": 0.38,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.3,
+    "mouthUpperUpRight": 0.3
+   },
+   "turnTo": "player",
+   "turnMostDeg": 70,
+   "at": [
+    "seat3x"
+   ]
+  },
+  "scowl_turned": {
+   "shapes": {
+    "browDownLeft": 0.95,
+    "browDownRight": 0.95,
+    "noseSneerLeft": 0.05,
+    "noseSneerRight": 0.05,
+    "mouthFrownLeft": 0.78,
+    "mouthFrownRight": 0.78,
+    "mouthPressLeft": 0.28,
+    "mouthPressRight": 0.28
+   },
+   "turnTo": "player",
+   "turnMostDeg": 70,
+   "at": [
+    "seat3x"
+   ]
+  },
+  "rest_flat": {
+   "shapes": {},
+   "eyesFlat": true,
+   "at": [
+    "eye6x"
+   ]
+  },
+  "smile_flat": {
+   "shapes": {
+    "mouthSmileLeft": 0.65,
+    "mouthSmileRight": 0.65,
+    "cheekSquintLeft": 0.42,
+    "cheekSquintRight": 0.42,
+    "eyeSquintLeft": 0.1,
+    "eyeSquintRight": 0.1,
+    "browOuterUpLeft": 0.1,
+    "browOuterUpRight": 0.1,
+    "browInnerUp": 0.08
+   },
+   "eyesFlat": true,
+   "at": [
+    "eye6x"
+   ]
+  },
+  "laugh_flat": {
+   "shapes": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "eyeBlinkLeft": 0.04,
+    "eyeBlinkRight": 0.04,
+    "eyeSquintLeft": 0.24,
+    "eyeSquintRight": 0.24,
+    "cheekSquintLeft": 0.45,
+    "cheekSquintRight": 0.45,
+    "browDownLeft": 0.78,
+    "browDownRight": 0.78,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "jawOpen": 0.38,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.3,
+    "mouthUpperUpRight": 0.3
+   },
+   "eyesFlat": true,
+   "at": [
+    "eye6x"
+   ]
+  },
+  "scowl_flat": {
+   "shapes": {
+    "browDownLeft": 0.95,
+    "browDownRight": 0.95,
+    "noseSneerLeft": 0.05,
+    "noseSneerRight": 0.05,
+    "mouthFrownLeft": 0.78,
+    "mouthFrownRight": 0.78,
+    "mouthPressLeft": 0.28,
+    "mouthPressRight": 0.28
+   },
+   "eyesFlat": true,
+   "at": [
+    "eye6x"
+   ]
+  },
+  "blink_flat": {
+   "shapes": {
+    "eyeBlinkLeft": 1,
+    "eyeBlinkRight": 1
+   },
+   "eyesFlat": true,
+   "at": [
+    "eye6x"
+   ]
+  }
+ },
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "asThePageLoadedIt": {
+   "points": 2531473,
+   "triangles": 4999726,
+   "headNodeStep": [
+    0,
+    0,
+    0
+   ],
+   "headNodeScale": [
+    1,
+    1,
+    1
+   ],
+   "parent": "vince_head"
+  }
+ },
+ "tiers": {
+  "film": {
+   "file": "vince-head.film.glb",
+   "sha256": "1bb455b9a543f282ee7b562102774550ada7ba2dda2bd46dbd63da4a3545bb33",
+   "bytes": 9704968
+  },
+  "rough": {
+   "file": "vince-head.rough.glb",
+   "sha256": "9cfba062ae62cb82d716f3a351b4dd86fb32f77e87c8cfa84b4658c537c6906e",
+   "bytes": 3499440
+  }
+ }
+}
