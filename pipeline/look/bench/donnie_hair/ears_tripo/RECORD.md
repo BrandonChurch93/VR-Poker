@@ -1,0 +1,84 @@
+# Donnie's ears from Brandon's own surface, a piece each (B1184)
+
+Written 6:02 PM MT, Dec 5. Every line is MEASURED (a tool printed it; the json beside this file holds it), STATED (my eye on a picture, or my choice) or UNKNOWN.
+
+His file: `donnie_head_tripo_5b6fceb5.glb` as it came (read from its arrays: 2,547,792 points, 4,995,584 triangles; its colour, rough/metal and normal pictures).
+The head files the pieces were laid into: `donnie-head.film.glb` sha256 180d6a20... (9,977,896 B) and `donnie-head.rough.glb` sha256 7b0f7b3b... (3,068,752 B), of d946d098 on `agent/head-donnie`.
+No glb and no array of his surface is in git; only the tools, the json and the jpg proofs.
+
+## How (tools, in order)
+
+1. `ear_cut.py`: his triangles that are not hair and not cloth, behind z -90 mm and between y -84 and 40 mm in the head file's own frame (the ear, the skin behind it to his hair, a strip of cheek and neck before and under it) are the piece's core; a 4 mm margin goes with it. The head's triangles that go: all-skin triangles with a point whose nearest place on his surface is the core.
+2. `ear_reduce.py` (Blender): his triangles of the piece reduced (film 1,400 asked a side, rough 600), unwrapped as its own charts (outer face, in two halves on film; back). THE WELD: along the run of the hole's edge that lies on his skin (within 0.3 mm of his surface) the piece ends at the head's own edge points, at their places to the float; the run takes one point more at an end where the head's skin goes in under his hair's edge (`--weldPast 1`). Past the run's ends, under his hair, the piece laps 0.3 mm under.
+3. `ear_bake.py`: his colour (mean in linear light) and his normals (three.js's rule for a net without TANGENT) read from his surface onto the piece's own tile.
+4. `ear_in_head.py`: the head's triangles that go are taken out, the piece's points are added to the head's own `head` mesh and its tile is laid into the free part of the head's own colour and normal pictures: 0 more draws, 0 more pictures. `--follow bound` or `still`.
+5. `ear_seat.py` (Blender, Cycles, the head builder's even light of 15bdad7a's sheet: white sky 1.0 alone, Standard) and `ear_sheet.py`: the stills and the sheets. `ear_chk_weld.py`: a reduced piece against his surface.
+
+## (1) The bars
+
+| | film, his left | film, his right | rough, his left | rough, his right |
+|---|---|---|---|---|
+| points / triangles of the piece (MEASURED) | 788 / 1,463 | 795 / 1,470 | 346 / 635 | 348 / 635 |
+| every point to his surface, mean (bar 0.2 mm) (MEASURED) | 0.084 | 0.090 | 0.122 | 0.127 |
+| 95th (bar 0.6 mm) (MEASURED) | 0.308 | 0.315 | 0.333 | 0.351 |
+| most (MEASURED) | 2.772 | 1.704 | 0.914 | 1.135 |
+| points standing on the head's edge points (MEASURED) | 29 | 28 | 17 | 17 |
+| triangles of the weld's strip / of those facing against his surface (MEASURED) | 71 / 1 (0.37 mm2) | 70 / 1 (11.94 mm2) | 36 / 0 | 36 / 2 (1.55, 7.31 mm2) |
+
+The numbers of the first three rows are with the rim's lap turned 0.3 mm under; as reduced the means are 0.053 / 0.054 / 0.102 / 0.100 and the 95th 0.119 / 0.120 / 0.243 / 0.264 (MEASURED).
+The "most" is the one point a side taken past the run's end: it is a point of the HEAD's skin where that skin goes in under his hair's edge, 0.9 to 2.8 mm off his surface (MEASURED). Without it (`--weldPast 0`) the most was 0.44 to 0.58 mm and 0 strip triangles faced against his surface on all four, but a slit showed under the sideburn's lower edge (see the seam).
+The strip triangles that face against his surface lie at the run's ends under his hair's edge: film left (106, -31, -89) mm, film right (-106, -29, -89), rough right (-91, -84, -132) and (-90, -84, -129) (MEASURED). NOT MENDED.
+1 to 3 triangles a piece from the reducer itself face against his surface inside the ear's folds (MEASURED; not looked at one by one).
+Texels: film 3.191 a mm on the piece's tile against 4.15 of his own colour there, held by the height of the free band of the head's 2048 picture (283 rows); rough 2.548 a mm (2.6 asked) (MEASURED).
+
+The seam to the head's skin, from the seat (1.241 m, 46.34 degrees to his left, 20 mm under his eye line) at 3x, the head turned by the game's own turns as the faces' owner measured them (to the player +30.09 degrees to his left and 0.55 down; to Sal -29.15 and 0.85 down), `proofs/donnie_ears_turns.jpg`:
+- film, at rest, to the player, to Sal: no line on the skin between the ear and the cheek or neck (STATED, my eye at full size). At the sideburn's lower edge a thin light sliver with a short dark tick; a sliver of the same kind is there on the tier today (STATED).
+- rough, at rest and to Sal: one faint slanted crease on the cheek before and under the lobe (STATED). To the player: none seen (STATED). At the ear's top, slivers of skin show under the rough hair's edge (STATED).
+- at 6x from the side (`proofs/donnie_ears_sheet.jpg`): film: no line on the cheek; a faint dark hairline at the hair's edge up before his left ear; a small dark tick under his right lobe at the hair. Rough: faint creases on the cheek and on the ear's rim, flat facets on the rim, a dark tick under his right lobe (all STATED).
+- At 14x a slit under the sideburn's lower edge was seen with `--weldPast 0` and not with `--weldPast 1` (STATED; his left on film alone was drawn at 14x).
+- The camera is carried round the still head by the turn's inverse about the upright line through the point 80 mm behind the eyes; the neck's bones are not turned (STATED). The shoulders' part and the head's part of the turn are summed.
+- UNKNOWN: the seam in the game's own drawing (three.js), in motion, and under the room's light. Nothing was drawn in the browser.
+
+Triangles and bytes, and what they add (MEASURED):
+
+| | film | rough |
+|---|---|---|
+| the two pieces alone: points / triangles | 1,734 / 2,933 | 740 / 1,270 |
+| the two pieces alone as a glb with their own pictures | 478,380 B (points and triangles 73,086; colour 151,525; normal 252,166) | 302,772 B (31,300; 95,774; 174,103) |
+| the head's triangles that go | 2,895 | 1,249 |
+| the head's `head` mesh, triangles before -> after | 26,772 -> 26,810 (+38) | 10,634 -> 10,655 (+21) |
+| points before -> after | 16,548 -> 16,563 (+15) | 6,206 -> 6,173 (-33) |
+| the head's file, the piece bound | 9,977,896 -> 9,963,884 B (-14,012) | 3,068,752 -> 3,299,572 B (+230,820) |
+| the head's file, the piece still | 9,977,896 -> 9,613,704 B (-364,192) | 3,068,752 -> 3,151,092 B (+82,340) |
+| the head's colour picture | 452,105 -> 489,510 B (jpeg) | 421,701 -> 515,400 B (png) |
+| the head's normal picture | 1,275,897 -> 1,350,157 B (jpeg) | 853,871 -> 1,037,958 B (png) |
+| draws (the file's meshes counted) | 7 -> 7 | 4 -> 4 |
+| pictures | 4 -> 4 | 2 -> 2 |
+
+0 more draws on both tiers: the piece rides in the head's own mesh, material and pictures. On film the tile lies at (0, 1765) of the 2048 pictures, 2048 x 283; on rough at (399, 602) of the 1024 pictures, 617 x 414; 0 texels there were other than the fill before (MEASURED).
+The film pictures were written again as jpeg by my tool (the same picture written again unchanged by it: colour 452,956 B, normal 1,276,717 B); the head's builder said that if texels go into his film pictures he lays them in before they are encoded: the tiles (`donnie_ears.<tier>.colour.png`, `.normal.png`) are handed to him for that.
+
+## (2) How the piece follows the head (the 67 names on film, 57 on rough)
+
+Both ways were written and measured; the stills are of `bound`.
+
+BOUND: each ear point takes the move of the nearest place on the head's skin as it came (that skin triangle's three points, weighed by the place), in every shape. The welded points take the head's own edge points' moves row for row (read back from the file written: 0 apart at rest, in every shape and in the normal, MEASURED).
+- film: 26,436 rows written, 370,104 B; every one of the 1,734 ear points moves in some shape; the most an ear point moves in one shape at full 7.644 mm (a taken-out point of the head: 7.777 mm). At the laugh (jawOpen 0.5, mouthSmile L/R 1, cheekSquint L/R 0.75, mouthLowerDown L/R 1): ear points up to 2.916 mm (the head's taken-out points up to 2.975 mm; the hole's edge up to 1.553 mm).
+- the part of the hole's edge on the skin that is NOT welded (14 points on film, 12 on rough, at his hair) to the piece under it, more than at rest: film at most 0.884 mm in one shape at full (jawOpen), 0.387 mm at the laugh; rough 0.656 mm (jawOpen), 0.223 mm at the laugh.
+- what is lost: the move an ear point takes is the move of the game net's skin 2.3 mm from it in the mean and up to 13.0 mm (film; rough 2.6 and 14.7), since the game net's ear does not lie where his does. It is the game net's ear's move by place, not a move made for his ear. UNKNOWN how it looks moving: no shape was drawn.
+
+STILL: the ear points carry no rows; the welded points alone move with the head's edge.
+- saves 350,180 B on film and 148,480 B on rough against `bound`.
+- what is lost: the head's skin at the weld moves up to 3.782 mm in one shape at full (jawOpen; 2.202 mm of it across the skin) and up to 1.553 mm at the laugh, on film, while the next ring of the ear stands: the strip's triangles take all of it. 22 shapes move a point of the hole's edge more than 0.3 mm (film), 18 (rough). The edge not welded parts from the piece by up to 1.931 mm (film, jawOpen), 2.029 mm (rough), 0.775 / 0.712 mm at the laugh.
+
+My choice: `bound` (STATED): the film file stays under 10,000,000 B with it (9,963,884 B) and the seam's part that is not welded parts less than half as far.
+
+## (3) The sheets
+
+- `proofs/donnie_ears_sheet.jpg`: his file | the tier today | the tier with the piece; the head from the seat at rest at 3x, his left ear and his right ear from the side at 6x; film above, rough under.
+- `proofs/donnie_ears_turns.jpg`: the tier with the piece from the seat at 3x, at rest, turned to the player, turned to Sal; film above, rough under.
+- His file is drawn from its arrays (his triangles under y 0.05 m of his own frame are left out: the jacket's lower part), since his glb is not on this disk. The tier with the piece is the `bound` file. Each still was looked at and holds the head (STATED).
+
+## (4) Handed to Donnie's builder
+
+`donnie_ears.<tier>.glb` (the two pieces alone, their own pictures), `.npz` (points, normals, unwrapping on the tile, triangles, side, the head point each welded point stands on), `.colour.png`, `.normal.png`, `.json`; the cut's lists of the head's triangles that go; the tools. Nothing is named to the joiner.

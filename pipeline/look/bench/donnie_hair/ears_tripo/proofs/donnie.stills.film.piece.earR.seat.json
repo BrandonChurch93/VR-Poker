@@ -1,0 +1,52 @@
+{
+ "tool": "ear_seat.py",
+ "drawn": "donnie-head.film.ears.bound.glb",
+ "drawnSha256": "fb81e8f23428da1c978d20281c82a0eb1218f1dfc6c8f9e6a5b8ad2dd37646ac",
+ "key": "donnie.film",
+ "his": false,
+ "mirror": true,
+ "engine": "CYCLES",
+ "samples": 48,
+ "blender": "5.3.0",
+ "light": {
+  "sky": 1.0,
+  "skyColour": [
+   1,
+   1,
+   1
+  ],
+  "lamps": 0,
+  "viewTransform": "Standard"
+ },
+ "framePx": [
+  3060,
+  3600
+ ],
+ "stills": {
+  "side": {
+   "file": "film.piece.earR.side.png",
+   "headsTurnInTheRoomDeg": {
+    "yawToHisLeft": -0.0,
+    "pitchDown": 0.0
+   },
+   "cameraFromTheHeadsCentreInTheHeadsOwnAxesM": [
+    -1.241,
+    -0.02,
+    0.0
+   ],
+   "seatM": [
+    -1.241,
+    -0.02,
+    0.0
+   ],
+   "distanceM": 1.2412,
+   "times": 6,
+   "border": [
+    0.10752,
+    0.41471,
+    0.32694,
+    0.645
+   ]
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "tool": "ear_seat.py",
+ "drawn": "his file from its arrays: 4198781 triangles of 4995584",
+ "drawnSha256": null,
+ "key": "donnie.film",
+ "his": true,
+ "mirror": false,
+ "engine": "CYCLES",
+ "samples": 48,
+ "blender": "5.3.0",
+ "light": {
+  "sky": 1.0,
+  "skyColour": [
+   1,
+   1,
+   1
+  ],
+  "lamps": 0,
+  "viewTransform": "Standard"
+ },
+ "framePx": [
+  1530,
+  1800
+ ],
+ "stills": {
+  "rest": {
+   "file": "his.seat.rest.png",
+   "headsTurnInTheRoomDeg": {
+    "yawToHisLeft": 0.0,
+    "pitchDown": 0.0
+   },
+   "cameraFromTheHeadsCentreInTheHeadsOwnAxesM": [
+    0.898,
+    -0.02,
+    0.857
+   ],
+   "seatM": [
+    0.898,
+    -0.02,
+    0.857
+   ],
+   "distanceM": 1.2415,
+   "times": 3,
+   "border": [
+    0.0,
+    1.0,
+    0.00444,
+    1.0
+   ]
+  },
+  "toPlayer": {
+   "file": "his.seat.toPlayer.png",
+   "headsTurnInTheRoomDeg": {
+    "yawToHisLeft": 30.09,
+    "pitchDown": 0.55
+   },
+   "cameraFromTheHeadsCentreInTheHeadsOwnAxesM": [
+    0.3072,
+    -0.0079,
+    1.1809
+   ],
+   "seatM": [
+    0.898,
+    -0.02,
+    0.857
+   ],
+   "distanceM": 1.2415,
+   "times": 3,
+   "border": [
+    0.0,
+    0.93072,
+    0.00611,
+    1.0
+   ]
+  },
+  "toSal": {
+   "file": "his.seat.toSal.png",
+   "headsTurnInTheRoomDeg": {
+    "yawToHisLeft": -29.15,
+    "pitchDown": 0.85
+   },
+   "cameraFromTheHeadsCentreInTheHeadsOwnAxesM": [
+    1.2407,
+    -0.0143,
+    0.3009
+   ],
+   "seatM": [
+    0.898,
+    -0.02,
+    0.857
+   ],
+   "distanceM": 1.2415,
+   "times": 3,
+   "border": [
+    0.0,
+    1.0,
+    0.01778,
+    1.0
+   ]
+  }
+ }
+}

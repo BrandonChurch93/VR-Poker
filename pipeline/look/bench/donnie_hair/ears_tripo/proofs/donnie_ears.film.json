@@ -1,0 +1,324 @@
+{
+ "tool": "ear_bake.py",
+ "tier": "film",
+ "tilePx": [
+  2048,
+  283
+ ],
+ "sides": {
+  "hisLeft": {
+   "points": 788,
+   "triangles": 1463,
+   "areaMm2": 9011.1,
+   "pointsOnTheRim": 111,
+   "pointsWeldedToTheHeadsEdge": 29,
+   "pointsTurnedUnder": 140,
+   "mostTurnedUnderMm": 0.3,
+   "toHisSurfaceAsReduced": {
+    "meanMm": 0.053,
+    "p95Mm": 0.119,
+    "mostMm": 2.772
+   },
+   "toHisSurfaceWithTheRimTurnedUnder": {
+    "meanMm": 0.084,
+    "p95Mm": 0.308,
+    "mostMm": 2.772
+   },
+   "toHisSurfacePointsNotTurnedUnder": {
+    "meanMm": 0.052,
+    "p95Mm": 0.111,
+    "mostMm": 2.772
+   },
+   "reduce": {
+    "tool": "ear_reduce.py",
+    "welded": [
+     {
+      "theHolesEdgePointsOnHisSkinInARun": 29,
+      "itsEdges": 28,
+      "itsEdgeMm_median_most": [
+       3.82,
+       9.62
+      ],
+      "hisTrianglesTakenOutOfThePiece": 2117,
+      "scrapsTakenOut": 0,
+      "weldInMm": 1.0,
+      "weldOutMm": 8.0,
+      "weldNearMm": 4.0,
+      "itsEdgesThatAreThePiecesRimAfter": 28,
+      "rimEdgesNearTheRunAfterTheReducer": 44,
+      "ofThoseInTheRunJoined": 43,
+      "stepsOfThePiecesEdgeDrawnTogether": 7,
+      "pointsOfThePiecesEdgeSetInsideTheHeadsEdge": 1,
+      "trianglesOfTheStrip": 71,
+      "ofThoseTurnedAgainstHisSurface": 1,
+      "teethOfTheHoleTakenAsTheHeadsOwnTriangle": 0
+     }
+    ],
+    "pointsWelded": 29,
+    "splitAtYMm": -32.1,
+    "his": {
+     "points": 25685,
+     "triangles": 50808,
+     "edgesOnTheRim": 560
+    },
+    "trianglesFillingTheRimsSmallLoops": 0,
+    "edgesOnTheRimBeforeAndAfterEvening": [
+     611,
+     164
+    ],
+    "leastEdgeMm": 1.5,
+    "asked": 1400,
+    "unwrapping": "MINIMUM_STRETCH",
+    "low": {
+     "points": 788,
+     "triangles": 1463,
+     "edgesOnTheRim": 111,
+     "loopsOfTheRim": 1,
+     "edgesOfMoreThanTwo": 0,
+     "eulerNumber": 1,
+     "trianglesAgainstHisSurface": 4,
+     "seamEdges": 78,
+     "trianglesOfTheOuterChart": 728,
+     "trianglesOfTheBackChart": 104,
+     "trianglesOfTheOuterChartsLowerHalf": 631
+    }
+   },
+   "placesRead": 367131,
+   "placesToHisSurfaceMm_mean_most": [
+    0.042,
+    2.799
+   ],
+   "hisRoughnessThere_mean": 0.632,
+   "hisNormalPictureLeansFromHisSurface_deg_mean_p99": [
+    2.46,
+    46.23
+   ],
+   "pointsAfterTheSeams": 868
+  },
+  "hisRight": {
+   "points": 795,
+   "triangles": 1470,
+   "areaMm2": 8888.2,
+   "pointsOnTheRim": 118,
+   "pointsWeldedToTheHeadsEdge": 28,
+   "pointsTurnedUnder": 157,
+   "mostTurnedUnderMm": 0.3,
+   "toHisSurfaceAsReduced": {
+    "meanMm": 0.054,
+    "p95Mm": 0.12,
+    "mostMm": 1.704
+   },
+   "toHisSurfaceWithTheRimTurnedUnder": {
+    "meanMm": 0.09,
+    "p95Mm": 0.315,
+    "mostMm": 1.704
+   },
+   "toHisSurfacePointsNotTurnedUnder": {
+    "meanMm": 0.053,
+    "p95Mm": 0.117,
+    "mostMm": 1.704
+   },
+   "reduce": {
+    "tool": "ear_reduce.py",
+    "welded": [
+     {
+      "theHolesEdgePointsOnHisSkinInARun": 28,
+      "itsEdges": 27,
+      "itsEdgeMm_median_most": [
+       3.65,
+       9.62
+      ],
+      "hisTrianglesTakenOutOfThePiece": 2982,
+      "scrapsTakenOut": 85,
+      "weldInMm": 1.0,
+      "weldOutMm": 8.0,
+      "weldNearMm": 4.0,
+      "itsEdgesThatAreThePiecesRimAfter": 27,
+      "rimEdgesNearTheRunAfterTheReducer": 47,
+      "ofThoseInTheRunJoined": 43,
+      "stepsOfThePiecesEdgeDrawnTogether": 0,
+      "pointsOfThePiecesEdgeSetInsideTheHeadsEdge": 0,
+      "trianglesOfTheStrip": 69,
+      "ofThoseTurnedAgainstHisSurface": 1,
+      "teethOfTheHoleTakenAsTheHeadsOwnTriangle": 1
+     }
+    ],
+    "pointsWelded": 28,
+    "splitAtYMm": -33.6,
+    "his": {
+     "points": 26284,
+     "triangles": 51886,
+     "edgesOnTheRim": 682
+    },
+    "trianglesFillingTheRimsSmallLoops": 0,
+    "edgesOnTheRimBeforeAndAfterEvening": [
+     715,
+     178
+    ],
+    "leastEdgeMm": 1.5,
+    "asked": 1400,
+    "unwrapping": "MINIMUM_STRETCH",
+    "low": {
+     "points": 795,
+     "triangles": 1470,
+     "edgesOnTheRim": 118,
+     "loopsOfTheRim": 1,
+     "edgesOfMoreThanTwo": 0,
+     "eulerNumber": 1,
+     "trianglesAgainstHisSurface": 2,
+     "seamEdges": 69,
+     "trianglesOfTheOuterChart": 700,
+     "trianglesOfTheBackChart": 75,
+     "trianglesOfTheOuterChartsLowerHalf": 695
+    }
+   },
+   "placesRead": 362150,
+   "placesToHisSurfaceMm_mean_most": [
+    0.043,
+    1.638
+   ],
+   "hisRoughnessThere_mean": 0.624,
+   "hisNormalPictureLeansFromHisSurface_deg_mean_p99": [
+    2.18,
+    44.97
+   ],
+   "pointsAfterTheSeams": 866
+  }
+ },
+ "texelsAMm": 3.191,
+ "texelsAMmAsked": 4.15,
+ "charts": [
+  {
+   "side": "hisLeft",
+   "chart": "outer, lower half",
+   "triangles": 631,
+   "turnedDeg": 105.0,
+   "boxMm": [
+    110.1,
+    83.7
+   ],
+   "atPx": [
+    8,
+    8
+   ],
+   "sizePx": [
+    352,
+    267
+   ]
+  },
+  {
+   "side": "hisRight",
+   "chart": "outer",
+   "triangles": 700,
+   "turnedDeg": 38.0,
+   "boxMm": [
+    117.3,
+    83.4
+   ],
+   "atPx": [
+    368,
+    8
+   ],
+   "sizePx": [
+    375,
+    267
+   ]
+  },
+  {
+   "side": "hisLeft",
+   "chart": "outer",
+   "triangles": 728,
+   "turnedDeg": 130.0,
+   "boxMm": [
+    104.0,
+    82.3
+   ],
+   "atPx": [
+    751,
+    8
+   ],
+   "sizePx": [
+    332,
+    263
+   ]
+  },
+  {
+   "side": "hisRight",
+   "chart": "outer, lower half",
+   "triangles": 695,
+   "turnedDeg": 91.0,
+   "boxMm": [
+    87.9,
+    83.2
+   ],
+   "atPx": [
+    1091,
+    8
+   ],
+   "sizePx": [
+    281,
+    266
+   ]
+  },
+  {
+   "side": "hisLeft",
+   "chart": "back",
+   "triangles": 104,
+   "turnedDeg": 0.0,
+   "boxMm": [
+    15.3,
+    64.9
+   ],
+   "atPx": [
+    1380,
+    8
+   ],
+   "sizePx": [
+    49,
+    208
+   ]
+  },
+  {
+   "side": "hisRight",
+   "chart": "back",
+   "triangles": 75,
+   "turnedDeg": 0.0,
+   "boxMm": [
+    12.7,
+    53.6
+   ],
+   "atPx": [
+    1437,
+    8
+   ],
+   "sizePx": [
+    41,
+    171
+   ]
+  }
+ ],
+ "texels": {
+  "drawn": 184208,
+  "padded": 45220,
+  "placesRead": 729281,
+  "placesWhoseNormalStoodBehindThePiece": 144,
+  "theWrittenNormalLeansFromThePiece_deg_mean_p99_most": [
+   7.78,
+   56.08,
+   87.14
+  ],
+  "hisRoughnessOnTheEars_mean": 0.628,
+  "theHeadsOwnRoughnessFactor": 0.72
+ },
+ "piece": {
+  "points": 1734,
+  "triangles": 2933,
+  "glbBytes": 478380,
+  "picturesBytesInTheGlb": [
+   151525,
+   252166
+  ],
+  "pointsAndTrianglesBytes": 73086,
+  "sha256": "4e69f69381bfb2dc2a9f289cdb82c264d8db783ede387ad41f1469b748e141b8"
+ }
+}

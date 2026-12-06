@@ -1,0 +1,12 @@
+film hisLeft tris 1463 against 4 of which strip 1 | strip tris 71 strip mid to his mm mean/max 0.051 1.276 | points mean/p95/max 0.053 0.119 2.772 welded pts to his 0.117 2.772
+  strip against: mid [[106.0, -31.0, -89.0]] area [0.37]
+  strip dot min/mean -0.0 0.97 strip area 181.0 strip tris under 0.2 mm2 0
+film hisRight tris 1470 against 3 of which strip 1 | strip tris 70 strip mid to his mm mean/max 0.056 0.771 | points mean/p95/max 0.054 0.12 1.704 welded pts to his 0.09 1.704
+  strip against: mid [[-106.0, -29.0, -89.0]] area [11.94]
+  strip dot min/mean -0.91 0.97 strip area 190.6 strip tris under 0.2 mm2 1
+rough hisLeft tris 635 against 3 of which strip 0 | strip tris 36 strip mid to his mm mean/max 0.127 1.022 | points mean/p95/max 0.102 0.243 0.914 welded pts to his 0.102 0.914
+  strip against: mid [] area []
+  strip dot min/mean 0.73 0.98 strip area 259.9 strip tris under 0.2 mm2 0
+rough hisRight tris 635 against 4 of which strip 2 | strip tris 36 strip mid to his mm mean/max 0.167 1.18 | points mean/p95/max 0.1 0.264 1.135 welded pts to his 0.104 1.135
+  strip against: mid [[-91.0, -84.0, -132.0], [-90.0, -84.0, -129.0]] area [1.55, 7.31]
+  strip dot min/mean -0.8 0.89 strip area 223.2 strip tris under 0.2 mm2 0

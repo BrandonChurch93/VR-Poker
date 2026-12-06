@@ -1,0 +1,109 @@
+{
+ "tool": "ear_cut.py",
+ "key": "donnie.rough",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "7b0f7b3b34ac70f829c44698f78a41d2b092a862d3da385ab8ac3f473736b7c6",
+ "tier": "rough",
+ "byPlace": {
+  "zFront": -90.0,
+  "yLow": -84.0,
+  "yHigh": 40.0,
+  "slope": 0.6,
+  "kneeY": -50.0,
+  "xLeast": 60.0,
+  "zBack": -185.0,
+  "marginMm": 4.0
+ },
+ "headMesh": {
+  "points": 6206,
+  "triangles": 10634
+ },
+ "sides": {
+  "hisLeft": {
+   "headTrianglesThatGo": 641,
+   "headPointsWhoseNearestPlaceIsTheCore": 394,
+   "hisTriangles": {
+    "coreByPlace": 42783,
+    "uncoveredByTheHoleBeyondIt": 1150,
+    "margin": 7500,
+    "ofTheMarginIslandsTakenIn": 0,
+    "piece": 51433
+   },
+   "hisPoints": 26008,
+   "areaMm2": {
+    "coreByPlace": 7741.7,
+    "piece": 9642.3
+   },
+   "kindsInThePiece": {
+    "skin": 44945,
+    "hair": 6488
+   },
+   "edgesOnThePiecesRim": 581,
+   "edgesOfMoreThanTwo": 0,
+   "eulerNumber": 1,
+   "holesLoop": {
+    "edges": 59,
+    "points": 65,
+    "pointsOnThePiece": 21,
+    "ofThoseLeastMmInsideThePiecesRim": 3.3,
+    "pointsNotOnThePiece": 44,
+    "note": "the points not on the piece lie on the head's skin under his hair, behind and over the ear"
+   },
+   "boxMm": [
+    [
+     87.6,
+     -98.5,
+     -167.0
+    ],
+    [
+     127.2,
+     21.4,
+     -81.3
+    ]
+   ]
+  },
+  "hisRight": {
+   "headTrianglesThatGo": 608,
+   "headPointsWhoseNearestPlaceIsTheCore": 381,
+   "hisTriangles": {
+    "coreByPlace": 42046,
+    "uncoveredByTheHoleBeyondIt": 1242,
+    "margin": 9016,
+    "ofTheMarginIslandsTakenIn": 0,
+    "piece": 52304
+   },
+   "hisPoints": 26499,
+   "areaMm2": {
+    "coreByPlace": 7538.6,
+    "piece": 9437.2
+   },
+   "kindsInThePiece": {
+    "skin": 44726,
+    "hair": 7578
+   },
+   "edgesOnThePiecesRim": 692,
+   "edgesOfMoreThanTwo": 0,
+   "eulerNumber": 1,
+   "holesLoop": {
+    "edges": 53,
+    "points": 57,
+    "pointsOnThePiece": 23,
+    "ofThoseLeastMmInsideThePiecesRim": 3.13,
+    "pointsNotOnThePiece": 34,
+    "note": "the points not on the piece lie on the head's skin under his hair, behind and over the ear"
+   },
+   "boxMm": [
+    [
+     -126.8,
+     -92.3,
+     -167.6
+    ],
+    [
+     -88.8,
+     19.9,
+     -80.9
+    ]
+   ]
+  }
+ }
+}
