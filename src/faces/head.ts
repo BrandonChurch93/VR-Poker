@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Tier } from "../core/config";
 import type { ManName } from "../game/events";
 import { roughHeadCastsNone } from "./headcast";
+import { attachSalCreases, type CreaseHandle } from "./creases";
 import { HEAD_NUMBERS_STATED } from "./live";
 import { OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
 import type { Face, HeadNumbers } from "./types";
@@ -40,6 +41,8 @@ export interface Head {
     /** null: in the mouth, riding the lip. "L" or "R": in that hand (`moveOwnThing` in body.ts); `applyFace` then leaves it alone. */
     heldBy: "L" | "R" | null;
   } | null;
+  /** B1438 (8) trial: RNM crease normal-map handle on Sal's head material (null for other men). */
+  creases?: CreaseHandle | null;
 }
 
 /** The rough tier loads the rough head; preview and film load the film head. */
@@ -77,6 +80,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
     numbers: own ?? HEAD_NUMBERS_STATED,
     numbersFrom: own ? "file" : "stated",
     own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: rideMOf(thing.userData), home: thing.parent ?? root, restTurn: thing.quaternion.clone(), restSize: thing.scale.clone(), heldBy: null } : null,
+    creases: attachSalCreases(man, set, skins),
   };
 };
 
@@ -95,6 +99,9 @@ export const applyFace = (head: Head, face: Face): void => {
   for (const { mesh, at } of head.skins) {
     const values = mesh.morphTargetInfluences!;
     for (const name in at) values[at[name]!] = face.shapes[name] ?? 0;
+  }
+  if (head.creases) {
+    head.creases.setWeight(Math.max(face.shapes.cheekSquintLeft ?? 0, face.shapes.cheekSquintRight ?? 0));
   }
   if (head.missing.length === 0) {
     for (const name in face.shapes) if (face.shapes[name]! > 0 && !head.names.includes(name) && !head.missing.includes(name)) head.missing.push(name);
