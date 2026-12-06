@@ -1,6 +1,10 @@
 // THE STAND-IN'S HEAD GOES ON FROM WHERE IT IS WHEN A NEW LOOK BEGINS (the lead's ruling of Dec 2, 2026,
 // 6:06 PM MT; CONTRACT.md, section L).
 //
+// ON WHICH TREE THE PINS ARE READ (the lead's B1620 (4), Dec 6, 2026): the three pinned counts (38 / 58 / 71) are
+// read on the merge of the join's next15 a06ad906 with agent/rough-bodies; on agent/rough-bodies alone the rows
+// read 44 / 64 / 64 and fail by the pin. No pin moves for this line.
+//
 // WHAT THIS GUARDS. A man's slice holds four from-points of a look. Three are the faces' (`lookFromEyes`,
 // `lookFromPoint` for the head, `lookFromShoulders`): the faces' head waits 0.1 s and takes 0.5 s. The
 // fourth, `lookFromStand`, is the stand-in's own: its head arrives in 3 to 6 puppet steps (0.2 to 0.4 s).
