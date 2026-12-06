@@ -78,6 +78,8 @@ const bench = (side: HandSide) => {
   let big: { mm: number; tick: number; side: HandSide; holds: string | null } =
     { mm: 0, tick: 0, side: "left", holds: null };
   const wristWas: Record<HandSide, Vec3 | null> = { left: null, right: null };
+  // the highest an empty hand's wrist has stood since mark() (the lead's B1382, 7)
+  let emptyTopM = 0;
   // HIS GLASS MOVES 0 MM UNLESS A HAND HAS CLOSED ON IT (ruling B1307, 4). Where it stands with no hand on it is
   // kept; once a hand has held it and put it down, where it then comes to rest is kept instead.
   const glassAt = (): Vec3 =>
@@ -117,6 +119,8 @@ const bench = (side: HandSide) => {
             };
         }
         wristWas[x] = [...w.p] as Vec3;
+        if (world.hands[x].holds === null)
+          emptyTopM = Math.max(emptyTopM, w.p[1]);
         const S = shoulderNow(x, w);
         farthestM = Math.max(farthestM, dist(w.p, S));
         leanMostM = Math.max(leanMostM, dist(S, shoulderOf(x, config)));
@@ -197,8 +201,10 @@ const bench = (side: HandSide) => {
     fastest: () => fastestMs,
     mark: () => {
       big = { mm: 0, tick: world.tick, side: "left", holds: null };
+      emptyTopM = 0;
     },
     bigStep: () => big,
+    emptyTop: () => emptyTopM,
     glassPushedMm: () => glassPushedMm,
   };
 };
@@ -859,4 +865,72 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
     },
     LONG,
   );
+  // DIFFERENCE 3 (the lead's B1382, 7). MEASURED before the mend: the empty right hand, free again beside the whiskey
+  // bottle after a put-down at the far place, was put over the bottle's top, the wrist from 0.805 m to 1.065 m in
+  // one tick (the shoulder is at 1.04 m), and stood there; and a hand free again beside a glass was put over it in
+  // one tick, 58.6 to 129.6 mm. Now a thing taller than a glass is gone round, and the hand rises where it is.
+  // THE BARS, on each of his six things carried to the far place by the mouse on each hand, held there 2 s, let go,
+  // and 200 ticks more: no wrist steps farther in one tick than the reach's own largest (2.2 m/s: 36.67 mm), and an
+  // empty hand's wrist stands no higher than 0.90 m. A ROW THAT NEEDS MORE, with the bound's flag on: a stack and
+  // the keys leave by the last stroke (B1319, 2 c and d), whose speed is what carries the thing to a place 0.6 m
+  // past the bound; there the step is the stroke's (MEASURED 75.0 mm and 51.4 mm) and only the height is held.
+  const REACH_STEP_MM = (2.2 / hz) * 1000;
+  const EMPTY_TOP_M = 0.9;
+  // Each case walks three nights to the first ante (a row is a night of its own), so that a slow machine keeps it
+  // inside the limit: 24 rows in 8 cases.
+  for (const on of [true, false])
+    for (const side of HAND_SIDES)
+      for (const group of [0, 1])
+        it(
+          `an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag ${on ? "on" : "off"}, the mouse on the ${side} hand, ${group === 0 ? "his stack, roll and keys" : "the house card, the ranking card and his glass"}`,
+          () => {
+            HOVER.onArm = true;
+            BOUND.on = on;
+            let first: ReturnType<typeof bench> | null = bench(side);
+            const ids = ownThings(first).slice(group * 3, group * 3 + 3);
+            for (const id of ids) {
+              const b = first ?? bench(side);
+              first = null;
+              const bottle = [
+                ...tablePort.shape(b.world, "whiskey_bottle")!.p,
+              ] as Vec3;
+              const by = b.take(id);
+              const say = `the flag ${on ? "on" : "off"}, mouse on the ${side} hand, ${id} in the ${by} hand`;
+              expect(by, `${say}: taken`).not.toBeNull();
+              b.mark();
+              expect(
+                b.to(farPlace(b), 1.4),
+                `${say}: the far place is in the frame`,
+              ).toBe(true);
+              b.step(2 * hz);
+              b.mouse.push(b.world.tick, { type: "up" });
+              b.step(200);
+              const stroke = on && (id.startsWith("stack.") || id === "keys");
+              const big = b.bigStep();
+              if (process.env.REACH_ROWS)
+                console.log(
+                  `${say}: largest step ${big.mm.toFixed(2)} mm (${big.side}, holds ${big.holds}, tick ${big.tick}), an empty wrist's highest ${b.emptyTop().toFixed(4)} m, the bottle moved ${(dist(tablePort.shape(b.world, "whiskey_bottle")!.p, bottle) * 1000).toFixed(2)} mm, his glass pushed ${b.glassPushedMm().toFixed(2)} mm`,
+                );
+              if (!stroke)
+                expect(
+                  big.mm,
+                  `${say}: the largest step of a wrist in one tick, mm (the ${big.side} wrist, holding ${big.holds})`,
+                ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+              expect(
+                b.emptyTop(),
+                `${say}: the highest an empty hand's wrist stood, metres`,
+              ).toBeLessThanOrEqual(EMPTY_TOP_M);
+              expect(
+                dist(tablePort.shape(b.world, "whiskey_bottle")!.p, bottle) *
+                  1000,
+                `${say}: the bottle moved, mm`,
+              ).toBe(0);
+              expect(
+                b.glassPushedMm(),
+                `${say}: his glass moved with no hand closed on it, mm`,
+              ).toBe(0);
+            }
+          },
+          LONG,
+        );
 });
