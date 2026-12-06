@@ -168,6 +168,19 @@ export const injectEyePointShader = (
     "      vec3 wGiven = reflectedLight.directDiffuse;",
     "      RE_Direct( wEyeLight, geometryPosition, wCornea, geometryViewDir, wCornea, wWet, reflectedLight );",
     "      reflectedLight.directDiffuse = wGiven;",
+    "      #ifdef USE_CLEARCOAT",
+    "      vec3 wEyeSpec = ( reflectedLight.directSpecular + clearcoatSpecularDirect * material.clearcoat ) / ( 1.0 + 0.65 * material.clearcoat );",
+    "      clearcoatSpecularDirect = vec3( 0.0 );",
+    "      #else",
+    "      vec3 wEyeSpec = reflectedLight.directSpecular;",
+    "      #endif",
+    "      wEyeSpec *= 2.0;",
+    "      float wSpecMax = max( wEyeSpec.r, max( wEyeSpec.g, wEyeSpec.b ) );",
+    "      if ( wSpecMax > 0.0001 ) {",
+    "        float wKnee = ( wSpecMax * 0.85 ) / ( 0.85 + wSpecMax );",
+    "        wEyeSpec *= ( wKnee / wSpecMax );",
+    "      }",
+    "      reflectedLight.directSpecular = wEyeSpec;",
     "    }",
     "  }",
     "}",
@@ -223,7 +236,7 @@ export const tagBuiltEyes = (
     }
   };
   root.traverse((obj) => {
-    if (!EYE_NODE_NAMES.has(obj.name)) return;
+    if (!EYE_NODE_NAMES.has(obj.name) && !obj.name.startsWith("eyeball_L") && !obj.name.startsWith("eyeball_R")) return;
     const bias: readonly [number, number] = isUnderSal(obj) ? cfg.salBias : [0, 0];
     if ((obj as THREE.Mesh).isMesh) {
       tagMesh(obj as THREE.Mesh, bias);
@@ -288,8 +301,19 @@ export const HAND_EXEMPT_NAMES: ReadonlySet<string> = new Set([
 /** Sal's `_HEAD_AO` darkening exponent (B1159 (b) / B1236 (2) / B1244 (2)(b)): locked at 0.0 (no `_HEAD_AO` darkening). */
 export const SAL_HEAD_AO_EXPONENT = 0.0;
 
-/** Shared uniform for state-gated held-card fill (`cardHeldSeat > 0` on `"every card"`, B1224 / B1236 (3)). Zero when lamp is off. */
+/** Shared uniform for state-gated men's held-card fill (`cardHeldSeat` 1..3 on `"every card"`, B1224 / B1236 (3)). Zero when lamp is off. */
 export const HELD_CARD_FILL_UNIFORM = { value: new THREE.Vector3(0, 0, 0) };
+
+/**
+ * Shared uniforms for the player's held cards (`cardHeldSeat === 4`, B1271 (4) / B1280 (3)).
+ * `HELD_CARD_FILL_YOU_UNIFORM` carries the lamp-scaled fill radiance (zero when lamp is off);
+ * `HELD_CARD_FILL_YOU_FROM_UNIFORM` places the fill origin upper-left of the player's seat so the
+ * fanned cards receive a natural directional gradient instead of a single flat value.
+ */
+export const HELD_CARD_FILL_YOU_FROM_POINT: readonly [number, number, number] = [-0.35, 1.30, 0.56];
+export const HELD_CARD_FILL_YOU_COLOR: readonly [number, number, number] = [0.65, 1.04, 1.55];
+export const HELD_CARD_FILL_YOU_UNIFORM = { value: new THREE.Vector3(0, 0, 0) };
+export const HELD_CARD_FILL_YOU_FROM_UNIFORM = { value: new THREE.Vector3(...HELD_CARD_FILL_YOU_FROM_POINT) };
 
 export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, number, number]): WorldLights => {
   const g = look.lightGroups;
@@ -594,14 +618,26 @@ if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
       });
     }
     handScanCalls++;
+    HELD_CARD_FILL_YOU_FROM_UNIFORM.value.set(
+      HELD_CARD_FILL_YOU_FROM_POINT[0],
+      HELD_CARD_FILL_YOU_FROM_POINT[1],
+      HELD_CARD_FILL_YOU_FROM_POINT[2],
+    );
     if (now.lamp > 0) {
       const hs = Math.min(1, now.lamp) * HAND_FILL_STRENGTH;
       uHandFillColor.value.set(lampColour.r * hs, lampColour.g * hs, lampColour.b * hs);
       const cs = now.lamp * g.lamp.men.fill.strength;
       HELD_CARD_FILL_UNIFORM.value.set(lampColour.r * cs, lampColour.g * cs, lampColour.b * cs);
+      const ys = Math.min(1, now.lamp);
+      HELD_CARD_FILL_YOU_UNIFORM.value.set(
+        HELD_CARD_FILL_YOU_COLOR[0] * ys,
+        HELD_CARD_FILL_YOU_COLOR[1] * ys,
+        HELD_CARD_FILL_YOU_COLOR[2] * ys,
+      );
     } else {
       uHandFillColor.value.set(0, 0, 0);
       HELD_CARD_FILL_UNIFORM.value.set(0, 0, 0);
+      HELD_CARD_FILL_YOU_UNIFORM.value.set(0, 0, 0);
     }
     if (headFeltTaggedCount < 3 && (headFeltScanCalls < 4 || headFeltScanCalls % 30 === 0)) {
       const t0 = typeof performance !== "undefined" ? performance.now() : 0;
