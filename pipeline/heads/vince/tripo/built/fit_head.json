@@ -481,8 +481,8 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9782444,
-    "sha256": "9771c9213ab5026225970e6d5f72e6d6e1f72bea858082de1c8fdd3cd037be1b",
+    "bytes": 9782440,
+    "sha256": "51a5f218f7f630fca8fbfbdb2b1dc602983f5e184233d46f0c523395eb437cc9",
     "points": 28536,
     "triangles": 52132,
     "draws": 4,
@@ -1162,6 +1162,100 @@
       ]
      }
     },
+    "openingShape": {
+     "Left": {
+      "rounds": 12,
+      "poses": {
+       "laugh": {
+        "before": {
+         "atTheBallsMiddleMm": 6.15,
+         "greatestMm": 8.2,
+         "greatestOverTheMiddles": 1.333,
+         "greatestAtMmFromTheMiddle": 8.0
+        },
+        "after": {
+         "atTheBallsMiddleMm": 6.3,
+         "greatestMm": 6.3,
+         "greatestOverTheMiddles": 1.0,
+         "greatestAtMmFromTheMiddle": 0.0
+        }
+       },
+       "smile": {
+        "before": {
+         "atTheBallsMiddleMm": 9.15,
+         "greatestMm": 10.95,
+         "greatestOverTheMiddles": 1.197,
+         "greatestAtMmFromTheMiddle": 8.0
+        },
+        "after": {
+         "atTheBallsMiddleMm": 9.35,
+         "greatestMm": 9.4,
+         "greatestOverTheMiddles": 1.005,
+         "greatestAtMmFromTheMiddle": 1.0
+        }
+       }
+      },
+      "edgesEasedAtMost": 1,
+      "easings": 34,
+      "edgesStillTorn": 0,
+      "trianglesTurnedOverInAPoseBefore": 61,
+      "trianglesTheMoreTurnTurnedOverEasedAtMost": 3,
+      "trianglesTheMoreTurnStillTurnsOver": 0,
+      "pointsTurnedUpMore": 115,
+      "mostMoreInTheFirstPoseMm": 2.44,
+      "mostLessInTheFirstPoseMm": 0.68,
+      "ofItToEyeSquintAndCheekSquintAt1": [
+       1.029,
+       1.3
+      ]
+     },
+     "Right": {
+      "rounds": 11,
+      "poses": {
+       "laugh": {
+        "before": {
+         "atTheBallsMiddleMm": 6.1,
+         "greatestMm": 7.05,
+         "greatestOverTheMiddles": 1.156,
+         "greatestAtMmFromTheMiddle": -17.0
+        },
+        "after": {
+         "atTheBallsMiddleMm": 6.25,
+         "greatestMm": 6.3,
+         "greatestOverTheMiddles": 1.008,
+         "greatestAtMmFromTheMiddle": -17.0
+        }
+       },
+       "smile": {
+        "before": {
+         "atTheBallsMiddleMm": 9.35,
+         "greatestMm": 9.6,
+         "greatestOverTheMiddles": 1.027,
+         "greatestAtMmFromTheMiddle": -5.0
+        },
+        "after": {
+         "atTheBallsMiddleMm": 9.5,
+         "greatestMm": 9.6,
+         "greatestOverTheMiddles": 1.011,
+         "greatestAtMmFromTheMiddle": -3.0
+        }
+       }
+      },
+      "edgesEasedAtMost": 0,
+      "easings": 0,
+      "edgesStillTorn": 0,
+      "trianglesTurnedOverInAPoseBefore": 45,
+      "trianglesTheMoreTurnTurnedOverEasedAtMost": 0,
+      "trianglesTheMoreTurnStillTurnsOver": 0,
+      "pointsTurnedUpMore": 73,
+      "mostMoreInTheFirstPoseMm": 1.12,
+      "mostLessInTheFirstPoseMm": 0.39,
+      "ofItToEyeSquintAndCheekSquintAt1": [
+       1.029,
+       1.3
+      ]
+     }
+    },
     "shapes": {
      "names": 68,
      "tornEdges": {},
@@ -1726,8 +1820,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3529584,
-    "sha256": "2dbdb212bec149b1ff25b80a8d551f850ce39fcbbf484c0a2a2a2ff672ae752e",
+    "bytes": 3529588,
+    "sha256": "4f85a9f90bb623bc8e37eb2da9436d03cc16a54be7fd12a4a546b616ad2b6fbc",
     "points": 7812,
     "triangles": 13522,
     "draws": 4,
@@ -2112,6 +2206,100 @@
        1.45,
        0.0,
        0.0
+      ]
+     }
+    },
+    "openingShape": {
+     "Left": {
+      "rounds": 13,
+      "poses": {
+       "laugh": {
+        "before": {
+         "atTheBallsMiddleMm": 6.15,
+         "greatestMm": 7.9,
+         "greatestOverTheMiddles": 1.285,
+         "greatestAtMmFromTheMiddle": 8.0
+        },
+        "after": {
+         "atTheBallsMiddleMm": 6.3,
+         "greatestMm": 6.3,
+         "greatestOverTheMiddles": 1.0,
+         "greatestAtMmFromTheMiddle": -1.0
+        }
+       },
+       "smile": {
+        "before": {
+         "atTheBallsMiddleMm": 9.15,
+         "greatestMm": 10.75,
+         "greatestOverTheMiddles": 1.175,
+         "greatestAtMmFromTheMiddle": 9.0
+        },
+        "after": {
+         "atTheBallsMiddleMm": 9.35,
+         "greatestMm": 9.35,
+         "greatestOverTheMiddles": 1.0,
+         "greatestAtMmFromTheMiddle": 0.0
+        }
+       }
+      },
+      "edgesEasedAtMost": 1,
+      "easings": 1,
+      "edgesStillTorn": 0,
+      "trianglesTurnedOverInAPoseBefore": 7,
+      "trianglesTheMoreTurnTurnedOverEasedAtMost": 0,
+      "trianglesTheMoreTurnStillTurnsOver": 0,
+      "pointsTurnedUpMore": 40,
+      "mostMoreInTheFirstPoseMm": 2.14,
+      "mostLessInTheFirstPoseMm": 0.62,
+      "ofItToEyeSquintAndCheekSquintAt1": [
+       1.029,
+       1.3
+      ]
+     },
+     "Right": {
+      "rounds": 15,
+      "poses": {
+       "laugh": {
+        "before": {
+         "atTheBallsMiddleMm": 6.1,
+         "greatestMm": 7.15,
+         "greatestOverTheMiddles": 1.172,
+         "greatestAtMmFromTheMiddle": -17.0
+        },
+        "after": {
+         "atTheBallsMiddleMm": 6.3,
+         "greatestMm": 6.85,
+         "greatestOverTheMiddles": 1.087,
+         "greatestAtMmFromTheMiddle": -7.0
+        }
+       },
+       "smile": {
+        "before": {
+         "atTheBallsMiddleMm": 9.5,
+         "greatestMm": 10.15,
+         "greatestOverTheMiddles": 1.068,
+         "greatestAtMmFromTheMiddle": -8.0
+        },
+        "after": {
+         "atTheBallsMiddleMm": 9.55,
+         "greatestMm": 10.15,
+         "greatestOverTheMiddles": 1.063,
+         "greatestAtMmFromTheMiddle": -8.0
+        }
+       }
+      },
+      "edgesEasedAtMost": 2,
+      "easings": 16,
+      "edgesStillTorn": 0,
+      "trianglesTurnedOverInAPoseBefore": 4,
+      "trianglesTheMoreTurnTurnedOverEasedAtMost": 2,
+      "trianglesTheMoreTurnStillTurnsOver": 0,
+      "pointsTurnedUpMore": 35,
+      "mostMoreInTheFirstPoseMm": 1.45,
+      "mostLessInTheFirstPoseMm": 1.79,
+      "ofItToEyeSquintAndCheekSquintAt1": [
+       1.029,
+       1.3
       ]
      }
     },
