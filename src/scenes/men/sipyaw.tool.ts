@@ -232,8 +232,9 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
     console.log(`${who} ${tier}: the look's point ${handed}`);
     console.log(`${who} ${tier}: glass.${who} stands with its middle at ${thing.p.map((x: number) => x.toFixed(4)).join(", ")}; hand ${count(parts.hand)} points, forearm and cuff ${count(parts.arm)} points; the look's shoulders' yaw at rest in the test's own world ${yawWas.toFixed(1)} degrees; over a round of looks ${Math.min(...yaws).toFixed(1)} to ${Math.max(...yaws).toFixed(1)} degrees`);
     Object.assign(s, asWas);
-    for (const want of WANT) {
-      const pick = scan.reduce((a, x) => (Math.abs(x.yaw - want) < Math.abs(a.yaw - want) ? x : a));
+    const LOOKS = (process.env.LOOKS ?? "").split(",").filter(Boolean).map(Number);
+    for (const want of (LOOKS.length ? LOOKS : WANT)) {
+      const pick = LOOKS.length ? scan.find((x) => x.deg === want)! : scan.reduce((a, x) => (Math.abs(x.yaw - want) < Math.abs(a.yaw - want) ? x : a));
       lookAt(pick.deg);
       const over: Record<"R" | "L", string[]> = { R: [], L: [] };
       const worst: Record<"R" | "L", { mm: number; where: string }> = { R: { mm: 0, where: "" }, L: { mm: 0, where: "" } };
