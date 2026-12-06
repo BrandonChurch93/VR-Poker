@@ -266,11 +266,49 @@ const fixedPlaceOf = (t: Thing, outline?: Poly): number => {
   return -1;
 };
 /**
+ * THE KEPT OUTLINES (the lead's B1849, 4, Dec 6, 2026: "builds the cheapest cut he sees (a coarse grid of the
+ * standing things kept from tick to tick is one)"; and B1881, 1: "The kept outlines: ALLOWED, one map by name
+ * ... No second map without a ruling.").
+ * What is kept of a thing as it lies: its outline seen from above, the circle about the outline's middle
+ * (`b`, as blockersOf reads it), the circle about the thing's own middle (`stand`, as the let-go's reading of
+ * what stands reads it) and the fixed place it lies wholly inside (-1: none). The four are made from the
+ * thing's kind, its id, where its middle is seen from above and how it is turned, and from nothing else
+ * (footprintOf, fixedPlaceOf); they are kept under exactly those, so what is read is what would be made anew,
+ * and a thing that has moved or turned is made anew. Nothing that reads a kept outline writes to it. No
+ * cooldown, no sound and nothing of the game is in it: it holds nothing the list does not say.
+ * MEASURED before this (0b28f0af): of a call of freePlaceNear for the keys asked (0.44, 0), 2.2 ms, the
+ * outlines of the table's things made anew in each call were about 0.5 ms.
+ * The rows: tests/table.keptoutlines (the kept equal to the fresh on every reading of the four seeds' whole
+ * nights; the answers the same with the map emptied in the middle of a night).
+ */
+export interface KeptOutline { kind: string; id: string; x: number; z: number; q0: number; q1: number; q2: number; q3: number; epoch: number; fixed: number; b: Blocker; stand: Blocker }
+const keptOutlines = new WeakMap<Thing, KeptOutline>();
+/**
+ * For the rows alone: `check`, when set, is given every kept outline as it is read (kept or just made);
+ * `epoch` up by one empties the map (what was kept before is made anew at its next reading).
+ */
+export const KEPT_OUTLINES: { epoch: number; check: ((t: Thing, kept: KeptOutline, wasKept: boolean) => void) | null } = { epoch: 0, check: null };
+export const keptOutlineOf = (t: Thing): KeptOutline => {
+  const k = keptOutlines.get(t);
+  if (k && k.epoch === KEPT_OUTLINES.epoch && k.kind === t.kind && k.id === t.id && k.x === t.p[0] && k.z === t.p[2] && k.q0 === t.q[0] && k.q1 === t.q[1] && k.q2 === t.q[2] && k.q3 === t.q[3]) {
+    if (KEPT_OUTLINES.check) KEPT_OUTLINES.check(t, k, true);
+    return k;
+  }
+  const outline = footprintOf(t);
+  const c: Flat = [t.p[0], t.p[2]];
+  let r = -Infinity;
+  for (const p of outline) r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
+  const made: KeptOutline = { kind: t.kind, id: t.id, x: t.p[0], z: t.p[2], q0: t.q[0], q1: t.q[1], q2: t.q[2], q3: t.q[3], epoch: KEPT_OUTLINES.epoch, fixed: fixedPlaceOf(t, outline), b: blocker(t.id, outline), stand: { what: t.id, poly: outline, c, r } };
+  keptOutlines.set(t, made);
+  if (KEPT_OUTLINES.check) KEPT_OUTLINES.check(t, made, false);
+  return made;
+};
+/**
  * Everything a sliding thing must stay clear of on the felt: each thing that lies or stands on the table
  * (a thing on a computed way counts where it will stop), the pot's disc, and each seat's five card places.
  * `withHands` adds the player's two resting hands: they bar a resting place, not the way.
  */
-export const blockersOf = (list: readonly Thing[], withHands: boolean, except: ReadonlySet<string> = new Set(), made?: ReadonlyMap<Thing, Poly>): Blocker[] => {
+export const blockersOf = (list: readonly Thing[], withHands: boolean, except: ReadonlySet<string> = new Set()): Blocker[] => {
   const out: Blocker[] = [];
   // Things piled on one another (a pile of stacks, the deck) count once: the outline around the pile, under
   // the name of the first of them in the list.
@@ -280,11 +318,17 @@ export const blockersOf = (list: readonly Thing[], withHands: boolean, except: R
     if (t.where === "away" || t.where === "man" || t.where === "hand" || t.where === "floor" || t.heldBy !== null) continue;
     const counted = asCounted(list, t);
     if (Math.hypot(counted.p[0], counted.p[2]) > TABLE.radius + 0.2) continue;
-    // `made`: the outlines of things as they lie that the caller has made already in this same call (B1849, 4:
-    // one call made the outline of each standing thing twice). Nothing is kept from one call to the next.
-    const outline = (counted === t ? made?.get(t) : undefined) ?? footprintOf(counted);
-    if (fixedPlaceOf(counted, outline) >= 0) continue; // the place it lies in is kept clear below
-    const b = blocker(t.id, outline);
+    let b: Blocker;
+    if (counted === t) {
+      // As it lies: its outline, its circle and the place it lies in are kept while it lies so (keptOutlineOf).
+      const k = keptOutlineOf(t);
+      if (k.fixed >= 0) continue; // the place it lies in is kept clear below
+      b = k.b;
+    } else {
+      const outline = footprintOf(counted);
+      if (fixedPlaceOf(counted, outline) >= 0) continue; // the place it lies in is kept clear below
+      b = blocker(t.id, outline);
+    }
     const pile = piles.find((p) => Math.abs(p.first.r - b.r) <= LANDING.pileM / 4 && Math.hypot(p.first.c[0] - b.c[0], p.first.c[1] - b.c[1]) <= LANDING.pileM);
     if (pile) {
       pile.points.push(...b.poly);

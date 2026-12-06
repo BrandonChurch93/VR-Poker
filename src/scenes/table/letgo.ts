@@ -45,7 +45,7 @@ import type { Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
 import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
-import { LANDING, blockersOf, depthBetween, footprintOf, gapBetween, type Blocker } from "./landing";
+import { LANDING, blockersOf, depthBetween, footprintOf, gapBetween, keptOutlineOf, type Blocker } from "./landing";
 import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
@@ -467,13 +467,7 @@ export const whyNotFree = (list: readonly Thing[], t: Thing): string | null => {
  */
 export const SHORT_UNREAD = 1e-9;
 export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?: ReadAgainst): ((there: Thing, outline?: Flat[]) => number) => {
-  // The outlines the call has made already (`ready`) are not made again (B1849, 4).
-  let made: Map<Thing, Flat[]> | undefined;
-  if (ready) {
-    made = new Map();
-    for (let i = 0; i < ready.standing.length; i++) if (ready.from[i]! >= 0) made.set(ready.every[ready.from[i]!]!.g, ready.standing[i]!.poly);
-  }
-  const blockers = blockersOf(list, false, new Set([t.id]), made);
+  const blockers = blockersOf(list, false, new Set([t.id]));
   const hisToMove = t.kind === "roll" || t.kind === "keys";
   const f = SEATS.You.facing;
   const want = LANDING.clearM + roomM - 1e-6;
@@ -658,11 +652,8 @@ export const standingFor = (list: readonly Thing[], except: ReadonlySet<string>,
     // is a place the let-go takes"): the keys were answered a place inside the outline of a man's stacks, which
     // no slide reaches.
     if (isFlat(g) && ((room === 0 && !pilesStand) || isLow(g.kind) || g.p[1] + halfOf(g) - groundAt(g.p[0], g.p[2]).y < LET_GO.pileM)) continue;
-    const poly = footprintOf(g);
-    const c: Flat = [g.p[0], g.p[2]];
-    let r = -Infinity;
-    for (const p of poly) r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
-    standing.push({ what: g.id, poly, c, r });
+    // Its outline as it lies, kept while it lies so (landing.ts, keptOutlineOf; B1881, 1).
+    standing.push(keptOutlineOf(g).stand);
     from.push(every.length - 1);
   }
   return { standing, from, every, low };
