@@ -1260,3 +1260,30 @@ No code changed, no picture drawn.
   empty on each of 288 steps after. MEASURED: 6 of 6; with the filter keeping a paid waiting order the row fails
   (1 failed | 5 passed), undone after. On 742c31e57b1c5a949228901005a3c457b6686376 the shop's 48 files 570 of 570
   in 179.59 s, tsc 0, 0 skipped, 0 expected failures. The name to the joiner stays 9ebc8b60.
+
+## After the report of 08:11 UTC: six nights scanned, and one tick mended (08:15 UTC Dec 6)
+
+- (7a) THE PRICE THAT TAKES THE LAST STACK, read in nights, MEASURED on 991924e6 with a scratch file (deleted),
+  the list read first ("THE LIST READ (411 items ...)"): the still-head night with the whole menu round and
+  round, seeds 1 to 6. A giving back in 0 of the 6 nights; the card and the game's count both 0 at each end.
+
+  | seed | view.nightOver | world.game.over | spends | the last spend | all in "by spending" at |
+  |---|---|---|---|---|---|
+  | 1 | 58,821 | 59,061 | 16 | 11,732 dice, 60 left | 2,973 |
+  | 2 | 19,483 | 19,893 | 15 | 10,445 lighter, 0 left | 2,732 and 10,445 |
+  | 3 | 10,781 | 11,191 | 10 | 4,532 lighter, 0 left | none |
+  | 4 | 9,471 | 9,881 | 9 | 2,795 flare, 0 left | 2,795 |
+  | 5 | 6,474 | 6,714 | 8 | 2,541 flare, 10 left | none |
+  | 6 | 8,804 | 9,214 | 8 | 2,225 firecrackers, 0 left | 2,225 |
+
+  The nearest a last spend came to its night's end: 3,933 ticks (seed 5), against the 228 ticks of a reach and a
+  slide. All in by spending happened in 4 of the 6 nights and in none did the night end inside the serve. So the
+  case is not met in these six; whether a night can end inside 228 ticks of a price being taken without a leave
+  is UNKNOWN.
+- ONE TICK MENDED, found by reading my own change: on a tick that carries night_started in the same world
+  (the rollover of tests/shop.engine-integration.test.ts), src/shop/system.ts added the stacks given back the
+  night before to the wallet before onNewNight emptied the list. Row 7 of tests/shop.nightend.test.ts written
+  first, MEASURED red on 991924e6: "the shop's dollars on the tick the new night begins: expected 200 to be 190".
+  The adding now stands below the happenings; 7 of 7; with the adding removed 3 of 7 fail. Local commit
+  eaf114449e77c3e284138f074e828c16cb519991, being read on the merges before it is pushed. The page makes a new
+  engine when the player sits down again (init), so whether that tick is ever met on the page is UNKNOWN.
