@@ -58,6 +58,10 @@ const stillFace = (world: ReturnType<typeof emptyWorld>) => {
 };
 
 /** The pinned points of a joined man, seated, at the home pose with a still face. */
+/** B1459 (5): local-Y threshold below which B1411 neck-skirt vertices sit (0 added draws). */
+export const headSkirtBelowY = (skin: THREE.Object3D): number =>
+  typeof skin.userData?.skirtBelowY === "number" ? skin.userData.skirtBelowY : -0.2055;
+
 export const placesOf = (man: BuiltSal, from: { body: string; head: string }): Places => {
   seatSal(man, config);
   const world = emptyWorld(config, 1);
@@ -68,12 +72,22 @@ export const placesOf = (man: BuiltSal, from: { body: string; head: string }): P
   // The head's skin as it is drawn now (its shapes laid on), in the room.
   const skin = man.head.skins[0]!.mesh;
   const count = skin.geometry.attributes.position!.count;
+  // B1459 (5): exclude B1411 neck-skirt vertices (local y below the pre-skirt neck base -0.205 m)
+  // from head.centre / halfSize / radiusM so the skirt does not sink head.centre.
+  const skirtBelowY = headSkirtBelowY(skin);
   const room: THREE.Vector3[] = [];
-  for (let i = 0; i < count; i++) room.push(skin.getVertexPosition(i, new THREE.Vector3()).applyMatrix4(skin.matrixWorld));
-  const box = new THREE.Box3().setFromPoints(room);
+  const headRoom: THREE.Vector3[] = [];
+  for (let i = 0; i < count; i++) {
+    const local = skin.getVertexPosition(i, new THREE.Vector3());
+    const worldPt = local.clone().applyMatrix4(skin.matrixWorld);
+    room.push(worldPt);
+    if (local.y >= skirtBelowY) headRoom.push(worldPt);
+  }
+  const headPts = headRoom.length > 0 ? headRoom : room;
+  const box = new THREE.Box3().setFromPoints(headPts);
   const centre = box.getCenter(new THREE.Vector3());
   const halfSize = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
-  const radius = Math.max(...room.map((v) => v.distanceTo(centre)));
+  const radius = Math.max(...headPts.map((v) => v.distanceTo(centre)));
   // A lip: the skin's points that the shape moves more than half as far as the point it moves the most.
   const lip = (shape: string): THREE.Vector3[] => {
     const k = man.head.skins[0]!.at[shape];
