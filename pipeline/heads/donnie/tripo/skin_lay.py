@@ -5,7 +5,8 @@ texels of the triangles whose points went elsewhere are read again from his pict
 his (numpy, scipy, PIL).
 
     python3 skin_lay.py --glb TIER.glb --src DIR --own N [--laid a:b] --box x0,y0,z0,x1,y1,z1 --out OUT.glb [--report x.json]
-                        [--chord 0.4] [--rounds 3] [--points 300] [--relax 12] [--flips 8] [--paint] [--folds wind|cut|keep]
+                        [--chord 0.4] [--rounds 3] [--points 300] [--relax 12] [--flips 8] [--paint] [--bake] [--moves 4]
+                        [--folds wind|cut|keep]
                         [--marks 6651,6681,...] [--both-sides: the box is given for his left, x as |x|]
 
 WHY (B1285 (4), B1300 (3), B1231 (8)): from the seat at 3x the nose's wings carry a pale crescent with torn dark bits, and a line of light
@@ -32,6 +33,9 @@ WHAT IT DOES, inside --box only (mm, the head's frame):
  2c. TURN (--flips N passes). An edge between two skin triangles of one island of the unwrapping is turned to the other diagonal when the
     worse of the two triangles then faces his normal more squarely.
  2d. A skin triangle with two corners at one place has no area and goes.
+ 2e. THE MOVES (--moves N). The move in every shape of a point that went elsewhere, and of a new point, is eased N times toward the mean
+    of its neighbours' moves along the skin's edges; the points that stayed keep theirs. Without it small triangles between a point that
+    went and one that stayed turn over in a shape and are seen from their back.
  3. NORMALS. A point is INNER when every skin triangle on it has its three points in the box. An inner point within --on mm of his surface
     takes his normal at its place; so does every point of the laid skin, every new point, every point that was laid, and a point of the
     box's edge ring whose normal stands more than acos(--cos) from his.
@@ -43,8 +47,12 @@ WHAT IT DOES, inside --box only (mm, the head's frame):
     a one-sided material would cull). cut: it goes; the leaves over it stay (a fold's leaves that face his way cover his surface at least
     once without it). keep: it stays as it is. The materials are two-sided: a triangle seen from its back is lit with its normal turned
     over, which is the dark or the light bit.
- 6. THE NORMAL PICTURE is set flat (128, 128, 255) on the texels of every own triangle whose three points carry his normal: those texels
-    were drawn against the old normals. What is lost: the fine relief his surface has between the net's points inside the box.
+ 6. THE NORMAL PICTURE. Without --bake it is set flat (128, 128, 255) on the texels of every own triangle whose three points carry his
+    normal: those texels were drawn against the old normals (lost: the relief his surface has between the net's points in the box).
+    With --bake every texel of an own triangle with at least one such point is the one that, read as the page reads it (the frame from
+    the slopes of the place and of the unwrapping round the point's normal, the picture's y turned over as the loader does for a draw
+    without tangents), gives his surface's normal at the nearest place: the triangles of the box's edge ring, whose points carry old and
+    new normals side by side, are baked like the rest. His own normal picture is not read: the relief is his surface's, not his picture's.
 His surface: the triangles of his file that are skin (src_kp 1, 3, 4, 6), their normals and paint; the nearest place is the nearest place
 on the triangles round the five nearest points.
 
@@ -67,7 +75,7 @@ ap.add_argument('--own', type=int, required=True); ap.add_argument('--laid', def
 ap.add_argument('--off', type=float, default=0.3); ap.add_argument('--on', type=float, default=0.5); ap.add_argument('--most', type=float, default=3.5); ap.add_argument('--cos', type=float, default=0.5)
 ap.add_argument('--chord', type=float, default=0.4); ap.add_argument('--least', type=float, default=1.2); ap.add_argument('--rounds', type=int, default=3); ap.add_argument('--points', type=int, default=300)
 ap.add_argument('--relax', type=int, default=0); ap.add_argument('--lam', type=float, default=0.5); ap.add_argument('--cap', type=float, default=2.5); ap.add_argument('--flips', type=int, default=0)
-ap.add_argument('--folds', default='wind', choices=['wind', 'cut', 'keep']); ap.add_argument('--paint', action='store_true'); ap.add_argument('--laid-edge', type=float, default=0.0); ap.add_argument('--keep-picture', action='store_true'); ap.add_argument('--both-sides', action='store_true')
+ap.add_argument('--bake', action='store_true'); ap.add_argument('--moves', type=int, default=0); ap.add_argument('--folds', default='wind', choices=['wind', 'cut', 'keep']); ap.add_argument('--paint', action='store_true'); ap.add_argument('--laid-edge', type=float, default=0.0); ap.add_argument('--keep-picture', action='store_true'); ap.add_argument('--both-sides', action='store_true')
 a = ap.parse_args()
 box = np.array([float(v) for v in a.box.split(',')])
 lin_ = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
@@ -115,6 +123,7 @@ C = np.asarray(m['C'], np.float64).copy(); S = np.asarray(m['S'], np.float64) * 
 n0, t0 = len(P), len(T); l0, l1 = ([int(v) for v in a.laid.split(':')] if a.laid else (0, 0))
 kind = np.zeros(len(T), np.int8); kind[:a.own] = 1; kind[l0:l1] = 2          # 1 own skin, 2 laid skin, 0 anything else
 orig = np.arange(len(T))                                                     # the old row a triangle comes from
+P0 = P.copy(); T0 = T[kind > 0].copy(); S0 = S.copy()                       # the old net: its skin triangles, its points' moves in every shape
 def inbox(X):
     X = np.c_[np.abs(X[:, 0]), X[:, 1:]] if a.both_sides else X; return (X >= box[:3]).all(1) & (X <= box[3:]).all(1)
 
@@ -190,7 +199,7 @@ for r in range(a.rounds):
     E = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); ek = np.sort(w[E], 1); key = ek[:, 0] * nw + ek[:, 1]; et = np.tile(np.arange(len(T)), 3)
     sk = kind[et] > 0; ib = inbox(P[E[:, 0]]) & inbox(P[E[:, 1]]); mid = 0.5 * (P[E[:, 0]] + P[E[:, 1]]); ln = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1)
     cand = sk & ib & (ln > a.least); ku, first = np.unique(key[cand], return_index=True); ci = np.nonzero(cand)[0][first]
-    dm = closest(mid[ci])[2]; want = dm > a.chord
+    dm = closest(mid[ci])[2]; want = (dm > a.chord) & (dm <= a.most)
     if a.laid_edge > 0:
         laid_key = np.unique(key[cand & (kind[et] == 2)]); want |= np.isin(ku, laid_key) & (ln[ci] > a.laid_edge)
     o = np.argsort(-dm); o = o[want[o]]
@@ -233,6 +242,22 @@ for r in range(a.rounds):
     rounds.append(dict(edgesOverTheChord=int(want.sum()), edgesSplit=int(len(take)), newPoints=k_new, trianglesCut=cut, ofThemNotSkin=cut_other, farthestMiddleMm=round(float(dm[want].max()), 3) if want.any() else 0.0))
 
 rel2 = relax(a.relax); flipped = flips(a.flips)
+# 2e. THE MOVES (--moves N). A point that went elsewhere, and a new point, stands at another place of the face than the one its moves were
+# made for, and a small triangle between it and a point that stayed turns over in a shape. Its move in every shape is eased N times toward
+# the mean of its neighbours' moves along the skin's edges (points at one place go as one); the points that stayed keep theirs and hold
+# the field. (Reading the moves again from the old net at the point's new place was tried: the old net lies in leaves over one another
+# there with unlike moves, and more triangles turned over, 62 against 30 in the smile on rough.)
+moves_d = np.zeros(0); moves_n = 0
+if a.moves:
+    _sp = np.zeros(len(P), bool); _sp[T[kind > 0].ravel()] = True; _go = np.ones(len(P), bool); _go[:n0] = np.linalg.norm(P[:n0] - P0, axis=1) > 1e-6
+    w_ = weld(P); nw_ = int(w_.max()) + 1; free_w = np.zeros(nw_, bool); free_w[w_[_sp & _go & inbox(P)]] = True; hold_w = np.zeros(nw_, bool); hold_w[w_[~(_sp & _go & inbox(P))]] = True; free_w &= ~hold_w
+    Ts = w_[T[kind > 0]]; E_ = np.unique(np.sort(np.concatenate([Ts[:, [0, 1]], Ts[:, [1, 2]], Ts[:, [2, 0]]]), 1), axis=0); E_ = E_[E_[:, 0] != E_[:, 1]]
+    Sw = np.zeros((S.shape[0], nw_, 3)); cnt_ = np.zeros(nw_); np.add.at(cnt_, w_, 1); np.add.at(Sw, (slice(None), w_), S); Sw /= np.maximum(cnt_, 1)[None, :, None]; Sw0 = Sw.copy()
+    deg = np.zeros(nw_); np.add.at(deg, E_[:, 0], 1); np.add.at(deg, E_[:, 1], 1)
+    for _ in range(a.moves):
+        acc = np.zeros_like(Sw); np.add.at(acc, (slice(None), E_[:, 0]), Sw[:, E_[:, 1]]); np.add.at(acc, (slice(None), E_[:, 1]), Sw[:, E_[:, 0]])
+        Sw[:, free_w] = 0.5 * Sw[:, free_w] + 0.5 * acc[:, free_w] / np.maximum(deg[free_w], 1)[None, :, None]
+    fp = free_w[w_]; moves_d = np.linalg.norm(Sw[:, w_[fp]] - S[:, fp], axis=2).max(0); S[:, fp] = Sw[:, w_[fp]]; moves_n = int(fp.sum())
 # 2d. a skin triangle in the box with two corners at one place has no area and goes (its row goes with it)
 w_ = weld(P); gone = (kind > 0) & inbox(P)[T].all(1) & ((w_[T[:, 0]] == w_[T[:, 1]]) | (w_[T[:, 1]] == w_[T[:, 2]]) | (w_[T[:, 0]] == w_[T[:, 2]]))
 T = T[~gone]; kind = kind[~gone]; orig = orig[~gone]
@@ -259,21 +284,21 @@ if len(lp):
 # from his colour picture at the nearest place on his surface to the texel's place on the triangle (over the points' own colour).
 def texels_of(t, W_, H_):
     q = UV[T[t]] * [W_, H_] - 0.5; x0_, y0_ = np.floor(q.min(0) - 1).astype(int); x1_, y1_ = np.ceil(q.max(0) + 1).astype(int); x0_, y0_, x1_, y1_ = max(x0_, 0), max(y0_, 0), min(x1_, W_ - 1), min(y1_, H_ - 1)
-    if x1_ < x0_ or y1_ < y0_: return np.zeros((0, 2), int), np.zeros((0, 3))
+    if x1_ < x0_ or y1_ < y0_: return np.zeros((0, 2), int), np.zeros((0, 3)), np.zeros(0, bool)
     gx, gy = np.meshgrid(np.arange(x0_, x1_ + 1), np.arange(y0_, y1_ + 1)); g = np.c_[gx.ravel(), gy.ravel()].astype(np.float64)
     dist = np.full(len(g), 1e9); inside = np.ones(len(g), bool); ar = (q[1, 0] - q[0, 0]) * (q[2, 1] - q[0, 1]) - (q[1, 1] - q[0, 1]) * (q[2, 0] - q[0, 0]); sg = 1.0 if ar >= 0 else -1.0
     for e in range(3):
         p0, p1 = q[e], q[(e + 1) % 3]; ev = p1 - p0; L2 = max(float(ev @ ev), 1e-12); u_ = np.clip(((g - p0) @ ev) / L2, 0, 1); dist = np.minimum(dist, np.linalg.norm(g - (p0 + u_[:, None] * ev), axis=1))
         inside &= sg * (ev[0] * (g[:, 1] - p0[1]) - ev[1] * (g[:, 0] - p0[0])) >= 0
-    hit = inside | (dist <= 0.71); g = g[hit]
-    if abs(ar) < 1e-9 or not len(g): return np.zeros((0, 2), int), np.zeros((0, 3))
+    hit = inside | (dist <= 0.71); g = g[hit]; inside = inside[hit]
+    if abs(ar) < 1e-9 or not len(g): return np.zeros((0, 2), int), np.zeros((0, 3)), np.zeros(0, bool)
     w1 = ((g[:, 0] - q[0, 0]) * (q[2, 1] - q[0, 1]) - (g[:, 1] - q[0, 1]) * (q[2, 0] - q[0, 0])) / ar; w2 = ((q[1, 0] - q[0, 0]) * (g[:, 1] - q[0, 1]) - (q[1, 1] - q[0, 1]) * (g[:, 0] - q[0, 0])) / ar
-    bw = np.clip(np.c_[1 - w1 - w2, w1, w2], 0, 1); bw /= bw.sum(1, keepdims=True); return g.astype(int), bw
+    bw = np.clip(np.c_[1 - w1 - w2, w1, w2], 0, 1); bw /= bw.sum(1, keepdims=True); return g.astype(int), bw, inside
 paint_t = np.nonzero((kind == 1) & went[T].any(1) & on[T].all(1))[0] if a.paint else np.zeros(0, int); paint_n = 0; paint_blob = None; paint_d = np.zeros(0)
 if len(paint_t):
     cbv, cim0 = image_of(mat['pbrMetallicRoughness']['baseColorTexture']); cfmt = cim0.format; cpx = np.array(cim0.convert('RGB')); H_, W_ = cpx.shape[:2]; seen_ = np.zeros((H_, W_), bool); diffs = []
     for t in paint_t:
-        g, bw = texels_of(t, W_, H_)
+        g, bw, _in = texels_of(t, W_, H_)
         if not len(g): continue
         new_ = lin_(closest(bw @ P[T[t]], picture=True)[3]) / np.maximum(bw @ C[T[t], :3], 1e-6); new_ = np.clip(np.where(new_ <= 0.0031308, new_ * 12.92, 1.055 * np.clip(new_, 0, None) ** (1 / 2.4) - 0.055), 0, 1)
         nb = np.round(new_ * 255).astype(np.uint8); diffs.append(np.abs(nb.astype(int) - cpx[g[:, 1], g[:, 0]].astype(int)).max(1)); cpx[g[:, 1], g[:, 0]] = nb; seen_[g[:, 1], g[:, 0]] = True
@@ -293,20 +318,25 @@ elif a.folds == 'cut':
     T = T[~turn]; kind = kind[~turn]; orig = orig[~turn]; skin_t = kind > 0; ce = P[T].mean(1)
 
 # 6. THE NORMAL PICTURE
-flat_t = np.nonzero((kind == 1) & his_n[T].all(1))[0]; texels = 0; blobs = None
+flat_t = np.nonzero((kind == 1) & (his_n[T].any(1) if a.bake else his_n[T].all(1)) & (on[T].all(1) if a.bake else True))[0]; texels = 0; blobs = None; bake_d = np.zeros(0)
 if 'normalTexture' in mat and len(flat_t) and not a.keep_picture:
-    bv, nim = image_of(mat['normalTexture']); fmt = nim.format; px = np.array(nim.convert('RGB')); H_, W_ = px.shape[:2]; mark = np.zeros((H_, W_), bool)
-    for t in flat_t:
-        q = UV[T[t]] * [W_, H_] - 0.5; x0_, y0_ = np.floor(q.min(0) - 1).astype(int); x1_, y1_ = np.ceil(q.max(0) + 1).astype(int)
-        x0_, y0_, x1_, y1_ = max(x0_, 0), max(y0_, 0), min(x1_, W_ - 1), min(y1_, H_ - 1)
-        if x1_ < x0_ or y1_ < y0_: continue
-        gx, gy = np.meshgrid(np.arange(x0_, x1_ + 1), np.arange(y0_, y1_ + 1)); g = np.c_[gx.ravel(), gy.ravel()].astype(np.float64)
-        dist = np.full(len(g), 1e9); inside = np.ones(len(g), bool); ar = (q[1, 0] - q[0, 0]) * (q[2, 1] - q[0, 1]) - (q[1, 1] - q[0, 1]) * (q[2, 0] - q[0, 0]); sg = 1.0 if ar >= 0 else -1.0
-        for e in range(3):
-            p0, p1 = q[e], q[(e + 1) % 3]; ev = p1 - p0; L2 = max(float(ev @ ev), 1e-12); u_ = np.clip(((g - p0) @ ev) / L2, 0, 1); dist = np.minimum(dist, np.linalg.norm(g - (p0 + u_[:, None] * ev), axis=1))
-            inside &= sg * (ev[0] * (g[:, 1] - p0[1]) - ev[1] * (g[:, 0] - p0[0])) >= 0
-        hit = inside | (dist <= 0.71); mark[g[hit, 1].astype(int), g[hit, 0].astype(int)] = True
-    texels = int(mark.sum()); px[mark] = (128, 128, 255); buf = io.BytesIO(); out_im = Image.fromarray(px)
+    bv, nim = image_of(mat['normalTexture']); fmt = nim.format; px = np.array(nim.convert('RGB')); H_, W_ = px.shape[:2]; mark = np.zeros((H_, W_), bool); px0 = px.copy()
+    for inner_pass in (False, True):                       # a texel inside a triangle is that triangle's: the rim texels are written first
+        for t in flat_t:
+            g, bw, ins_ = texels_of(t, W_, H_); g = g[ins_ == inner_pass]; bw = bw[ins_ == inner_pass]
+            if not len(g): continue
+            mark[g[:, 1], g[:, 0]] = True
+            if not a.bake: px[g[:, 1], g[:, 0]] = (128, 128, 255); continue
+            # the texel that, read by the page (three.js: the frame from the place's and the unwrapping's slopes round the point's normal, the
+            # picture's y turned over as the loader does without tangents), gives his normal at the nearest place on his surface
+            i0_, i1_, i2_ = T[t]; e1 = P[i1_] - P[i0_]; e2 = P[i2_] - P[i0_]; d1 = UV[i1_] - UV[i0_]; d2 = UV[i2_] - UV[i0_]
+            nv = bw @ N[T[t]]; nv /= np.maximum(np.linalg.norm(nv, axis=1, keepdims=True), 1e-12); nh = closest(bw @ P[T[t]])[1]
+            q1p = np.cross(e2, nv); q0p = np.cross(nv, e1); Tg = q1p * d1[0] + q0p * d2[0]; Bg = q1p * d1[1] + q0p * d2[1]
+            sc = 1.0 / np.sqrt(np.maximum(np.maximum((Tg * Tg).sum(1), (Bg * Bg).sum(1)), 1e-30)); Mx = np.stack([Tg * sc[:, None], -Bg * sc[:, None], nv], -1)
+            ok_ = np.abs(np.linalg.det(Mx)) > 1e-6; mm = np.tile([0.0, 0.0, 1.0], (len(g), 1))
+            if ok_.any(): mm[ok_] = np.linalg.solve(Mx[ok_], nh[ok_][..., None])[..., 0]
+            mm[:, 2] = np.maximum(mm[:, 2], 0.05); mm /= np.linalg.norm(mm, axis=1, keepdims=True); px[g[:, 1], g[:, 0]] = np.clip(np.round((mm * 0.5 + 0.5) * 255), 0, 255).astype(np.uint8)
+    texels = int(mark.sum()); bake_d = np.abs(px[mark].astype(int) - px0[mark].astype(int)).max(1); buf = io.BytesIO(); out_im = Image.fromarray(px)
     if fmt == 'JPEG':
         from PIL import JpegImagePlugin
         out_im.save(buf, 'JPEG', qtables=nim.quantization, subsampling=JpegImagePlugin.get_sampling(nim))
@@ -334,14 +364,14 @@ rep = dict(tool='skin_lay.py', file=os.path.basename(a.out), sha256Before=hashli
            laid=dict(points=side(mv), moveMm=dict(mean=round(float(lay_d.mean()), 3) if len(lay_d) else 0, most=round(float(lay_d.max()), 3) if len(lay_d) else 0), outsideFartherThanMostLeft=int(far.sum())),
            relax=dict(rounds=a.relax, lam=a.lam, capMm=a.cap, beforeTheSplit=dict(points=int(len(rel1)), moveMm=dict(mean=round(float(rel1.mean()), 3) if len(rel1) else 0, most=round(float(rel1.max()), 3) if len(rel1) else 0)),
                       afterTheSplit=dict(points=int(len(rel2)), moveMm=dict(mean=round(float(rel2.mean()), 3) if len(rel2) else 0, most=round(float(rel2.max()), 3) if len(rel2) else 0))),
-           edgesFlipped=int(flipped), trianglesWithNoAreaGone=int(gone.sum()),
+           edgesFlipped=int(flipped), movesEased=dict(rounds=a.moves, points=moves_n, changeMm=dict(mean=round(float(moves_d.mean()), 3), most=round(float(moves_d.max()), 3)) if len(moves_d) else None), trianglesWithNoAreaGone=int(gone.sum()),
            split=dict(rounds=rounds, newPoints=int(len(P) - n0), newTriangles=int(len(T) - t0)),
            skinInTheBoxAfter=dict(points=int((skin_p & ib).sum()), pointsOffHisSurfaceMm=dict(mean=round(float(dA.mean()), 3), p95=round(float(np.percentile(dA, 95)), 3), most=round(float(dA.max()), 3)),
                                   triangles=int(len(ceA)), middlesOffHisSurfaceMm=dict(mean=round(float(dC.mean()), 3), p95=round(float(np.percentile(dC, 95)), 3), most=round(float(dC.max()), 3))),
            normalsSetToHis=dict(points=int(his_n.sum()), ofTheOldPointsAgainstHisBefore=against_before, laidSkinPoints=int(len(lp))),
            trianglesAgainstHisSurface=turned,
            colourPicture=dict(trianglesReadAgain=int(len(paint_t)), texelsReadAgain=paint_n, changeOf255=dict(mean=round(float(paint_d.mean()), 2), p95=round(float(np.percentile(paint_d, 95)), 1), most=int(paint_d.max())) if len(paint_d) else None, written=(paint_blob[2] if paint_blob else None)),
-           normalPicture=dict(trianglesSetFlat=int(len(flat_t)), texelsSetFlat=texels, written=(blobs[2] if blobs else None)),
+           normalPicture=dict(how='baked from his surface' if a.bake else 'flat', triangles=int(len(flat_t)), texels=texels, changeOf255=dict(mean=round(float(bake_d.mean()), 2), p95=round(float(np.percentile(bake_d, 95)), 1), most=int(bake_d.max())) if len(bake_d) else None, written=(blobs[2] if blobs else None)),
            bytes=os.path.getsize(a.out), sha256=hashlib.sha256(open(a.out, 'rb').read()).hexdigest())
 if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
 print(json.dumps(rep))
