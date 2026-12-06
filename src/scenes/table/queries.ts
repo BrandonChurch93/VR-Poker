@@ -14,7 +14,7 @@ import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keep
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
-import { forgetLetGo, letGo } from "./letgo";
+import { forgetLetGo, freeBesideStanding, letGo } from "./letgo";
 
 /**
  * The hand as the table sees it. STAND-IN NUMBERS, not the config's: the hands unit (src/hands) owns the
@@ -270,6 +270,51 @@ const layRankingHome = (things: ThingsSlice, t: Thing, v: Vec3): boolean => {
   return true;
 };
 
+/** Where the cards of the fan let go gently with their middle at `mid` are laid: his own row's places near them, else a row about `mid` (release). */
+const fanPlaces = (cards: readonly Thing[], mid: Flat): Flat[] => {
+  const own = ROWS.You;
+  const ownRow = Math.hypot(mid[0] - own.at[0], mid[1] - own.at[1]) < OWN_ROW_NEAR_M;
+  const step = Math.hypot(own.step[0], own.step[1]);
+  return cards.map((t, i): Flat => {
+    const at: Flat = ownRow ? rowPlace("You", Number(t.data.slot)) : [mid[0] + (i - (cards.length - 1) / 2) * step, mid[1]];
+    const far = Math.hypot(at[0], at[1]);
+    const most = TABLE.feltRadius - kindOf("card").size[2] / 2;
+    const keep = far > most ? most / far : 1;
+    return [at[0] * keep, at[1] * keep];
+  });
+};
+
+/**
+ * FOR THE HAND THAT LAYS A THING DOWN (the lead's B1545, 3): where the thing `id`, asked for the place `at`
+ * (x, z on the table), is to be laid so that no standing thing moves and the laid thing stays: `at` itself
+ * when it is free, else the nearest free place beside what stands there (letgo.ts, freeBesideStanding: 3.0 mm
+ * clear of every standing thing and of the two cards of words, wholly on the felt). FAN_ID stands for the
+ * player's cards as one: `at` is the row's middle, the cards are counted where release lays them, and an
+ * answer that is not `at` says the row asked for is not free. (No place is offered within FAN_ROW_EDGE_M of
+ * the ring about his own row where release changes from his row's places to a row about the middle.)
+ * The thing is counted lying, or standing, turned about the upright axis as it is now.
+ * Nothing is remembered and nothing is moved by this. null: no such thing, or no free place on the felt.
+ */
+const FAN_ROW_EDGE_M = 0.005;
+export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [number, number]): [number, number] | null => {
+  if (id === FAN_ID) {
+    const held = playersFan(things);
+    const cards = (held.length > 0 ? held : cardsOf(things).filter((t) => t.data.seat === "You" && spotOf(t) === "row")).sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+    if (cards.length === 0) return null;
+    const lying = qLying(ROWS.You.yaw);
+    const laid = (mid: Flat, asked: boolean): Thing[] | null => {
+      if (!asked && Math.abs(Math.hypot(mid[0] - ROWS.You.at[0], mid[1] - ROWS.You.at[1]) - OWN_ROW_NEAR_M) < FAN_ROW_EDGE_M) return null;
+      return fanPlaces(cards, mid).map((p, i): Thing => ({ ...cards[i]!, p: [p[0], TABLE.feltY, p[1]], q: lying }));
+    };
+    return freeBesideStanding(things.list, new Set(cards.map((t) => t.id)), laid, [at[0], at[1]]);
+  }
+  const t = thingById(things, id);
+  if (!t) return null;
+  const q = qLying(yawOf(t.q));
+  const laid = (mid: Flat): Thing[] => [{ ...t, p: [mid[0], t.p[1], mid[1]], q, data: { ...t.data, tip: false } }];
+  return freeBesideStanding(things.list, new Set([t.id]), laid, [at[0], at[1]]);
+};
+
 /**
  * A hand lets go, with the velocity it had. Nothing is put anywhere by this but where the hand left it, but
  * the fan laid gently over the felt (a row), the ranking card let go gently near its place (layRankingHome),
@@ -287,17 +332,8 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
     // The faces looked up when the fan was let go: it is laid face up (a show). Otherwise face down.
     const faceUp = cards.reduce((s, t) => s + qTurn(t.q, [0, 1, 0])[1], 0) / cards.length > 0.6;
     if (ground.name === "felt" && speed < LAY_DOWN_SPEED) {
-      const own = ROWS.You;
-      const ownRow = Math.hypot(mid[0] - own.at[0], mid[1] - own.at[1]) < OWN_ROW_NEAR_M;
-      const step = Math.hypot(own.step[0], own.step[1]);
-      const lying = qLying(own.yaw, faceUp);
-      const places = cards.map((t, i): Flat => {
-        const at: Flat = ownRow ? rowPlace("You", Number(t.data.slot)) : [mid[0] + (i - (cards.length - 1) / 2) * step, mid[1]];
-        const far = Math.hypot(at[0], at[1]);
-        const most = TABLE.feltRadius - kindOf("card").size[2] / 2;
-        const keep = far > most ? most / far : 1;
-        return [at[0] * keep, at[1] * keep];
-      });
+      const lying = qLying(ROWS.You.yaw, faceUp);
+      const places = fanPlaces(cards, mid);
       // Not laid on that tick (the lead's B1271, 2: "a thing the player lets go does not jump ... the fan's row
       // rule the same"): each card goes to its place in the row over the ticks of a way home (cards.ts,
       // startHomeWay), all five in the ticks of the one that needs the most, and lies there at the way's end.

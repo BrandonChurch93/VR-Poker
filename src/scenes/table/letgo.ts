@@ -46,7 +46,7 @@ import { clockNumbers } from "../../core/config";
 import { REST_CLEAR_M, TABLE, type Flat } from "./layout";
 import { hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, footprintOf, gapBetween, type Blocker } from "./landing";
-import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, footprintHolds, groundAt, halfOf, isFlat, layAt, letFly, pileAt, standsYet, stepAlone, wake } from "./things";
+import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, footprintHolds, gapToCard, groundAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -385,7 +385,7 @@ export const liesFree = (list: readonly Thing[], t: Thing): boolean => {
   return leastGapTo(poly, [t.p[0], t.p[2]], reachOf(t), blockersOf(list, false, new Set([t.id])), LANDING.clearM - 1e-6) >= LANDING.clearM - 1e-6;
 };
 /** The free place nearest `near` for `t` turned `q`: on the grid, the whole of it on the felt, LANDING.clearM (and a little) clear of everything. */
-const freePlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mostM = Infinity, may?: (x: number, z: number) => boolean): Flat | null => {
+const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mostM = Infinity, may?: (x: number, z: number) => boolean): Flat | null => {
   const blockers = blockersOf(list, false, new Set([t.id]));
   const base = footprintOf(ghostAt(t, [0, 0], q));
   let r = 0;
@@ -406,6 +406,79 @@ const freePlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mo
     if (may && !may(c.x, c.z)) continue;
     const poly = base.map((p): Flat => [p[0] + c.x, p[1] + c.z]);
     if (leastGapTo(poly, [c.x, c.z], r, blockers, want) >= want) return [c.x, c.z];
+  }
+  return null;
+};
+/**
+ * FOR THE HAND THAT LAYS A THING DOWN (the lead's B1545, 3, Dec 6, 2026): "A thing laid down where another
+ * stands is laid at the nearest free place beside it, and the standing thing moves 0 mm."
+ * `laidAt(at, asked)` gives the laid thing (or the cards of the row) as it would lie with its middle at `at`,
+ * or null where nothing is laid. A place is free when, laid there,
+ *   - each outline is REST_CLEAR_M (3.0 mm) clear of every STANDING thing on the table: a thing that is not
+ *     flat, not held and not in `except`;
+ *   - each is 3.0 mm clear of the ranking card and the house card, outline to outline as things.ts reads it
+ *     where a thing goes off a card (no thing ends at rest over either: a row of cards laid over the house
+ *     card slides apart, each card its own way); one of those two cards laid is clear by its sides of EVERY
+ *     thing (clearOfCard), as it is where it goes off a thing.
+ * What else lies flat (a card, a bill, a stack) and the fixed places (the pot, the card places) do not bar it:
+ * money is bet into the pot and a stack is laid on a stack. The asked place itself is the answer when it is
+ * free. Else the nearest free place wholly on the felt: rings about the asked place, 1 mm apart, read at
+ * points no more than 1 mm apart along the ring from the heading +x on; the first free point is the answer.
+ * null when no ring has one.
+ */
+export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat): Flat | null => {
+  const standing: Blocker[] = [];
+  const low: { card: Thing; r: number }[] = [];
+  const every: { g: Thing; kind: ReturnType<typeof kindOf>; r: number }[] = [];
+  for (const g of list) {
+    if (!g || !hasKind(g.kind) || except.has(g.id) || g.where !== "table" || g.heldBy !== null) continue;
+    const kind = kindOf(g.kind);
+    const reach = Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2;
+    every.push({ g, kind, r: reach });
+    if (isLow(g.kind)) low.push({ card: g, r: reach });
+    if (isFlat(g)) continue;
+    const poly = footprintOf(g);
+    const c: Flat = [g.p[0], g.p[2]];
+    standing.push({ what: g.id, poly, c, r: Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) });
+  }
+  const free = (x: number, z: number, asked: boolean): boolean => {
+    const laid = laidAt([x, z], asked);
+    if (!laid) return false;
+    for (const t of laid) {
+      const poly = footprintOf(t);
+      const kind = kindOf(t.kind);
+      const c: Flat = [t.p[0], t.p[2]];
+      let r = 0;
+      for (const p of poly) {
+        r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
+        if (!asked && Math.hypot(p[0], p[1]) > TABLE.feltRadius - LET_GO.edgeM) return false;
+      }
+      if (leastGapTo(poly, c, r, standing, REST_CLEAR_M) < REST_CLEAR_M) return false;
+      if (isLow(t.kind)) {
+        for (const e of every) {
+          if (Math.hypot(e.g.p[0] - c[0], e.g.p[2] - c[1]) > r + e.r + 2 * REST_CLEAR_M) continue;
+          if (!clearOfCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2])) return false;
+        }
+      } else {
+        for (const l of low) {
+          if (Math.hypot(l.card.p[0] - c[0], l.card.p[2] - c[1]) > r + l.r + 2 * REST_CLEAR_M) continue;
+          if (!clearOfCard(l.card, l.card.p[0], l.card.p[2], t, kind, c[0], c[1]) && gapToCard(l.card, t, kind, c[0], c[1]) < REST_CLEAR_M) return false;
+        }
+      }
+    }
+    return true;
+  };
+  if (!Number.isFinite(at[0]) || !Number.isFinite(at[1])) return null;
+  if (free(at[0], at[1], true)) return [at[0], at[1]];
+  const ring = 0.001;
+  for (let d = ring; d <= 2 * TABLE.feltRadius; d += ring) {
+    const n = Math.ceil((2 * Math.PI * d) / ring);
+    for (let i = 0; i < n; i++) {
+      const a = (2 * Math.PI * i) / n;
+      const x = at[0] + d * Math.cos(a);
+      const z = at[1] + d * Math.sin(a);
+      if (free(x, z, false)) return [x, z];
+    }
   }
   return null;
 };
@@ -667,12 +740,12 @@ const goalOf = (list: readonly Thing[], t: Thing, home: Home): { at: Flat; q: Qu
   const q = home ? qUnit(home.q) : qLying(yawOf(t.q));
   if (home && groundAt(home.at[0], home.at[1]).name === "felt" && placeFree(list, t, home.at, q)) return { at: home.at, q };
   if (!home) {
-    const at = freePlaceNear(list, t, q, [t.p[0], t.p[2]]);
+    const at = freeGridPlaceNear(list, t, q, [t.p[0], t.p[2]]);
     return at ? { at, q } : null;
   }
   const now = Math.hypot(t.p[0] - home.at[0], t.p[2] - home.at[1]);
   const nearer = (x: number, z: number): boolean => Math.hypot(x - home.at[0], z - home.at[1]) <= now;
-  const at = freePlaceNear(list, t, q, home.at, LET_GO.nearHomeM) ?? freePlaceNear(list, t, q, [t.p[0], t.p[2]], LET_GO.nearHomeM, nearer);
+  const at = freeGridPlaceNear(list, t, q, home.at, LET_GO.nearHomeM) ?? freeGridPlaceNear(list, t, q, [t.p[0], t.p[2]], LET_GO.nearHomeM, nearer);
   return at ? { at, q } : null;
 };
 
@@ -709,7 +782,7 @@ const glassDown = (things: ThingsSlice, t: Thing): void => {
   const there = ghostAt(t, down, up);
   there.p[1] = supportY(list, t, down[0], down[1]) + halfOf(there);
   if (!liesFree(list, there)) {
-    const free = freePlaceNear(list, t, up, down);
+    const free = freeGridPlaceNear(list, t, up, down);
     if (free) {
       const way = slideWay(standingOf(list, there, true), down, free, r);
       if (way) for (const p of way) pts.push([p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]);

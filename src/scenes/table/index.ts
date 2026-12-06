@@ -19,7 +19,7 @@ import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, de
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, release, knockAt, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, release, knockAt, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
@@ -363,4 +363,4 @@ let drawer: ((world: Readonly<World>, frame: FrameInfo) => void) | null = null;
 export const setDrawer = (fn: typeof drawer) => {
   drawer = fn;
 };
-export { FAN_ID, potOf, stacksWorth };
+export { FAN_ID, freePlaceNear, potOf, stacksWorth };

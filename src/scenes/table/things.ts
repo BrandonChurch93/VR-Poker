@@ -634,7 +634,7 @@ export const OFF_THE_CARD = { speed: 0.3, clearM: REST_CLEAR_M, stepM: 0.005, fa
 const RANKING = "ranking_card";
 const HOUSE = "house_card";
 /** The two cards that lie low and are ridden over: one rule for both (the lead's B1461, 5). */
-const isLow = (kind: string): boolean => kind === RANKING || kind === HOUSE;
+export const isLow = (kind: string): boolean => kind === RANKING || kind === HOUSE;
 /**
  * A round thing is read as wide as landing.ts draws it: the 16-sided outline AROUND its circle (roundPoly,
  * LANDING.roundSides), whose corners stand out 1.96 % of the radius (1.35 mm on the ashtray). So the gap the
@@ -650,7 +650,7 @@ const reachOf = (g: Thing, kind: Kind, nx: number, nz: number): number => {
   return kind.shape === "disc" ? (Math.max(kind.size[0], kind.size[2]) / 2) * ROUND_OUT : reachAlong(g.q, kind, nx, nz);
 };
 /** Is the thing `g`, were its middle at (gx, gz), `clear` or more from the card, were the card's middle at (cx, cz)? */
-const clearOfCard = (card: Thing, cx: number, cz: number, g: Thing, gKind: Kind, gx: number, gz: number, clear: number = OFF_THE_CARD.clearM): boolean => {
+export const clearOfCard = (card: Thing, cx: number, cz: number, g: Thing, gKind: Kind, gx: number, gz: number, clear: number = OFF_THE_CARD.clearM): boolean => {
   const size = kindOf(card.kind).size;
   const ax = qTurn(card.q, [1, 0, 0]);
   const az = qTurn(card.q, [0, 0, 1]);
@@ -697,7 +697,7 @@ const toEdge = (p: Flat2, a: Flat2, b: Flat2): number => {
   return Math.hypot(p[0] - a[0] - dx * k, p[1] - a[1] - dz * k);
 };
 /** The gap seen from above between the card where it lies and the thing `g`, were its middle at (x, z); 0 when they touch or overlap. */
-const gapToCard = (card: Thing, g: Thing, kind: Kind, x: number, z: number): number => {
+export const gapToCard = (card: Thing, g: Thing, kind: Kind, x: number, z: number): number => {
   const a = outlineAt(card, kindOf(card.kind), card.p[0], card.p[2]);
   const b = outlineAt(g, kind, x, z);
   if (within(a[0]!, b) || within(b[0]!, a)) return 0;
