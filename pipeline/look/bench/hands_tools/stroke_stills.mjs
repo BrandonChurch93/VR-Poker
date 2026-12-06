@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node pipeline/look/bench/hands_tools/stroke_stills.mjs --out <folder> [--tier rough] [--thing stack.You.0] [--to "0,-0.44"] [--preset hand.before-draw]
+// node pipeline/look/bench/hands_tools/stroke_stills.mjs --out <folder> [--tier rough] [--thing stack.You.0] [--to "0,-0.44"] [--preset hand.before-draw] [--seed 1987]
 // The page's own code in live play (mouse hands), the bound's flag asked in the page's address (?handsBound=1):
 // the pointer is put on a thing of his own, the button is pressed and held, the pointer is put on a place of the
 // far felt, the hand waits, the button comes up and the last stroke sends the thing. Three stills from the eyes,
@@ -21,6 +21,8 @@ const tier = a.flag("tier", "rough");
 const thing = a.flag("thing", "stack.You.0");
 const to = a.flag("to", "0,-0.44").split(",").map(Number);
 const preset = a.flag("preset", "hand.before-draw");
+// The night's seed is named: live play with none named draws one from the browser, and no two runs are then one night.
+const seed = Number(a.flag("seed", "1987"));
 const READ = 300;
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim();
 const made = { ...record({}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
@@ -83,7 +85,7 @@ const play = async (page, stops, draw) =>
 let code = 0;
 try {
   // first page: the reading
-  const one = await openPage({ width: 1280, height: 720, tier: "rough", query });
+  const one = await openPage({ width: 1280, height: 720, tier: "rough", seed, query });
   let first;
   try { first = await play(one.page, [], false); } finally { await one.close(); }
   if (first.error) throw new Error(first.error);
@@ -98,7 +100,7 @@ try {
   const letGo = first.read.find((r) => r.holds === null);
   const offMm = Math.hypot(last.thing[0] - first.place[0], last.thing[2] - first.place[2]) * 1000;
   const reading = {
-    thing, hand: first.side, place: first.place, pointer: first.pointer, settledAfter: first.settledAfter,
+    seed, thing, hand: first.side, place: first.place, pointer: first.pointer, settledAfter: first.settledAfter,
     buttonUpAtTick: first.read[0].tick, fastest: { after: fastest.after, stepMm: fastest.stepMm, wrist: fastest.wrist },
     firstTickNotHolding: letGo ? letGo.after : null, atRest: { after: end.after, thing: end.thing, kind: end.kind },
     stillLyingStillAtTheEndOf: READ, fromThePlaceAcrossTheFeltMm: offMm,
@@ -107,7 +109,7 @@ try {
   };
   // second page: the three stills
   const stops = [0, fastest.after, end.after];
-  const two = await openPage({ width: 1280, height: 720, tier, query });
+  const two = await openPage({ width: 1280, height: 720, tier, seed, query });
   try {
     const drawn = await play(two.page, stops, true);
     if (drawn.error) throw new Error(drawn.error);
