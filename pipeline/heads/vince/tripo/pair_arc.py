@@ -44,6 +44,15 @@ def rim(b, t):
     return json.loads(open(os.path.join(WORK, b, f"upper_rim.{t}.laugh.json")).read().splitlines()[0])
 
 
+def ride(b, t):
+    """What the bench tool did with the toothpick in that build's pictures: holes.mjs lays the file's ride (rest + the sum of
+    weight x extras.rideM) only when src/faces/names.ts of the scratch worktree names Vince's toothpick in OWN_THING, as the
+    page itself would; else the stick stands at its rest place, as in the game."""
+    f = os.path.join(WORK, b, "mouth", t, f"{t}.seat3x.rows.json")
+    rows = json.load(open(f)) if os.path.exists(f) else []
+    return [dict(r.get("theToothpicksRide") or {}, face=r.get("face"), place=r.get("place")) for r in rows]
+
+
 COMMIT = git("rev-parse", "HEAD"); P8 = COMMIT[:8]; B8 = BEFORE[:8]
 CHANGES = len([l for l in git("status", "--porcelain", "--untracked-files=no").splitlines() if l.strip()])
 G = json.load(open(os.path.join(WORK, "game.json"))); FACES = json.load(open(os.path.join(WORK, "faces.json")))
@@ -68,6 +77,7 @@ for t in ("film", "rough"):
     json.dump({"commit": COMMIT, "changes": CHANGES, "jpegQuality": 90, "headMirrored": False, "bodyMirrored": False, "picture": name, "sha256": sha(os.path.join(OUT, name)), "tier": t,
                "what": "the fitted head on Vince's body in the game's own scene, drawn by the game's page from the seat with the head bone turned toward the seat by the game's own turn, wearing the laugh's peak as the heads' tip holds it. top row at 3x, bottom row at 6x at the mouth; left: the built pair of leftBuild.commit; middle: this commit's build; right: F2's laughing face and its mouth, cut from a copy of the approved sheet (a picture of another kind: drawn, straight on, its own light). Nothing is written on the picture.",
                "theLaugh": {"startTick": 0, "peakTick": 35, "aBlinkStandsInIt": False, "theEyesDart": 0, "weights": "set fixed on the head as faces.laugh.shapes; no tick runs"},
+               "theToothpicksRide": {b: ride(b, t) for b in ("before", "shell")},
                "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
                "light": "the game's own light at the scratch worktree's commit; skin, eye white and hair colour from the seat are the light's",
                "camera": {"placeM": G["placeM"], "at3x": {"aimM": A["aim3M"], "fovDeg": A["fov3Deg"], "note": "the whole picture"}, "at6x": {"aimedAtTheHeadsOwnPlaceM": L["aimHeadM"], "fovDeg": L["fovDeg"], "cropPx": c},
