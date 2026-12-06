@@ -12,7 +12,7 @@
 //     60.2 mm at tick 46164, card.51) is gone: a card on its way down is drawn as the card of the fan it was
 //     when it was laid (`fanI` of `fanN`, cards.ts layFanOnItsWay), so the fan does not close up on that tick;
 //   - a card that stands (its face more than 26 degrees off lying) is in the hand: its middle within 0.15 m of
-//     the man's left hold at an end, as tests/join.oneglass.test.ts holds for the cards of a fan. A CHANGED
+//     the man's left hold at an end, as tests/join.oneglass.walk.ts holds for the cards of a fan. A CHANGED
 //     CLAIM (the lead's B1066 (2), Dec 5, 2026): for a card ON ITS WAY the line is "within 0.25 m of the hold",
 //     in both files. Until then it was 0.15 m on a way too, and the card took its whole turn inside 0.13 m of
 //     the hold, in the last three ticks of a way of 12: Sal's up to 178 degrees in a tick. With the turn held
@@ -72,7 +72,7 @@
 // THE DRAWER KEEPS NOTHING (B818, 3): how far a card is on its way is in the world (`data.fanUp` of the card,
 // moved by the table's step), so the cards are drawn at the same places at a tick whether every tick before it
 // was drawn or none was. Held by the second test at ticks where a card is in the middle of its way.
-// No browser and nothing rendered: the scene's own objects are read, as tests/join.oneglass.test.ts reads them.
+// No browser and nothing rendered: the scene's own objects are read, as tests/join.oneglass.walk.ts reads them.
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as THREE from "three";
@@ -123,7 +123,7 @@ const TABLE_LARGEST_UNDER_M = 0.08;
 const TABLE_OVER_MOST = 0;
 /** The lead's B1037 (2), Dec 5, 2026: no card on a way to or from a man's hand turns more than this in one tick, degrees. */
 const TURN_MOST_DEGREES = 30;
-/** A card that stands has its middle this near the man's left hold, at the most (tests/join.oneglass.test.ts). */
+/** A card that stands has its middle this near the man's left hold, at the most (tests/join.oneglass.walk.ts). */
 const IN_HAND_M = 0.15;
 /** The same for a card on its way between row and hand (the lead's B1066 (2): a changed claim, see the head of this file). */
 const ON_WAY_M = 0.25;
