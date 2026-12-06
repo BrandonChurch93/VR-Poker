@@ -686,7 +686,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const ownLineLook = ownLineTarget();
     if (ownLineLook) {
       if (s.lookAt !== ownLineLook.target) {
-        look(s, ownLineLook.target, T, Math.max(k, ownLineLook.until - T), world, ctx, k);
+        look(s, ownLineLook.target, T, Math.max(ticksOf(1.2 * ch.tempo, ctx), ownLineLook.until - T), world, ctx, k);
       } else if (s.lookUntil < ownLineLook.until) {
         s.lookUntil = ownLineLook.until;
       }
