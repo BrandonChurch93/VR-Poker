@@ -1,0 +1,118 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/strand_flow_trial.py",
+ "head": "n05p10.glb",
+ "headSha256": "feaf704f682ac7f3e17d5e2eedef441ceac7fd6e1f40b4a6a52796a6e0ea2659",
+ "headBytes": 4312896,
+ "points": 6664,
+ "hairPoints": 1586,
+ "hairPlaces": 1387,
+ "hairRows": 2728,
+ "joinedPiecesOfHair": 1,
+ "his": {
+  "points": 1175190,
+  "hisPictureTurnsHisPointNormalDeg_mean_p95": [
+   0.72,
+   1.14
+  ]
+ },
+ "radiusMm": 5,
+ "hisPointsReadAtAPlace_least_middle_most": [
+  0,
+  399,
+  1117
+ ],
+ "placesWithNoDirectionOfTheirOwn": 175,
+ "sureness_p10_middle_p90": [
+  0.0,
+  0.952,
+  0.987
+ ],
+ "edgesBetweenPlaces": 3963,
+ "edgesWhoseDirectionsDisagreeAfterTheSetting": 86,
+ "c_mm_least_most": [
+  0.0,
+  412.0
+ ],
+ "gradC_onTheHairRows_byArea": {
+  "p5_p25_middle_p75_p95": [
+   0.203,
+   0.464,
+   0.693,
+   0.938,
+   1.548
+  ],
+  "shareWithin_0.8_1.25": 0.336,
+  "shareWithin_0.5_2": 0.729,
+  "shareUnder_0.5_theLinesSpread": 0.264,
+  "shareOver_2_theLinesCrowd": 0.007
+ },
+ "pointsWrittenTwice": 0,
+ "rowBytes_asWritten_float32OnAllPoints": 26656,
+ "rowBytes_reckoned_sparseOnTheHairAlone_uint16IndexAndFloat32": 9516,
+ "tile": {
+  "widthMm": 64.0,
+  "texels": 256,
+  "texelsAMmAcross": 4.0,
+  "strands": 20,
+  "strandWidthsMm": [
+   3.48,
+   2.24,
+   1.93,
+   2.67,
+   2.4,
+   5.99,
+   1.83,
+   3.95,
+   3.86,
+   3.7,
+   3.35,
+   3.45,
+   1.75,
+   2.84,
+   3.71,
+   5.09,
+   2.94,
+   3.39,
+   2.59,
+   2.84
+  ],
+  "seed": 1,
+  "maxSlope": 1.0,
+  "bytes_asOneRowOf8BitSlopes": 256,
+  "widthsReadFromHisFile": {
+   "placesRead": 507,
+   "widthsRead": 641,
+   "mm_p10_p25_middle_p75_p90": [
+    2.02,
+    2.42,
+    3.22,
+    4.16,
+    4.91
+   ],
+   "mm_mean": 3.38,
+   "window": "his points within 5 mm of the place, so no width over about 8 mm can be read",
+   "binMm": 0.25
+  }
+ },
+ "leanRow": {
+  "strengthOfThePicturesOwnLines_p10_p40_middle_p80_p90": [
+   0.2148,
+   0.2799,
+   0.2906,
+   0.3296,
+   0.3541
+  ],
+  "fullLeanAtOrUnder": 0.2799,
+  "leastLeanAtOrOver": 0.3296,
+  "leastLean": 0.15,
+  "placesAtFullLean": 555,
+  "placesAtLeastLean": 344,
+  "meanLeanOverPlaces": 0.653,
+  "rowBytes_asWritten_float32OnAllPoints": 26656,
+  "rowBytes_reckoned_sparseOnTheHairAlone_uint16IndexAndUint8": 4758
+ },
+ "out": "tl3.glb",
+ "outSha256": "bc352ce23cefa6209c4f3e6211833ba4e425760a7cccd498051556f52b94c011",
+ "outBytes": 4366572,
+ "bytesMore": 53676
+}
