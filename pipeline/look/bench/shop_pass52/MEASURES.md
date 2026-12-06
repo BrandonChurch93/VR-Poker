@@ -505,3 +505,14 @@ of 100, the three ways in turn; the middle round's mean, and (the least round's)
 **The shop's own draw** (`drawtime.ts`, node 20, no picture; `drawer.draw()` with 21 things at rest, 22,000 draws
 a way in 11 rounds; three runs on `7f6d9d83`, `7f6d9d83/drawtime_1.json` to `_3`): off 0.0137 to 0.0140 ms a draw,
 "own" 0.0145 to 0.0153 ms: 0.001 ms more.
+
+## The tip read again on the merge with fd6285a4 (B1173 (3), B1191 (4))
+
+MEASURED, 01:24 to 01:35 UTC on Dec 6, nothing else running: commit `dc5ee288ecae43d8c0175f352db178af9f5a7b58`
+merged with `fd6285a43d3bc3f9c0536b1be5f0667ab40278a9` in a scratch tree (merge `41fe900d7ee993c1520752610a555e8ede3509c0`,
+never pushed, tree clean: 0 lines of `git status --short`): tsc 0; the three whole-night files 3 files, 22 of 22,
+125.22 s; the nine `tests/talk*` files 160 of 160, 339.81 s; the shop's 47 files 558 of 558, 178.41 s.
+
+The heads' branch moved after the pictures of this pass were drawn (from `bfece1cb`): at 01:24 UTC its tip is
+`668fee15db3ff74cd136360c2109b944ad2d0ba3`. Scratch merges on it, never pushed: `22d2c4035dbf865649f5f0905b1564bb17f798c7`
+(with `26f54d59`, the before) and `2e10136bd44e368348638c6abc30b39564e6d7af` (with `dc5ee288`); tsc 0 on the second.
