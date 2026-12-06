@@ -109,3 +109,47 @@ describe("B1744 (6)(b): look down keeps L/R openings within 1 px and both show d
     }
   }
 });
+
+describe("B1744 (6)(c): laugh peak lifts no lid above the laugh's own", () => {
+  const LAUGH_SOUND = {
+    seconds: 4.0,
+    bursts: [[0.1, 3.5]] as [number, number][],
+    level30: Array(120).fill(-10) as number[],
+  };
+
+  for (const man of MEN) {
+    for (const tier of TIERS) {
+      it(`${man} ${tier}: laugh peak has upper lid no higher than the laugh's own`, () => {
+        const world = worldWith(1987, man, null, 100);
+        world.men[man].lookPoint = SEAT_EYE;
+        world.men[man].lookFromPoint = SEAT_EYE;
+        world.men[man].action = "laugh";
+        world.men[man].actionSince = 100;
+        world.men[man].actionUntil = 340;
+        world.talk.speaking.push({
+          speaker: man,
+          lineId: "F1.03",
+          what: "cue",
+          startTick: 100,
+          endTick: 340,
+          cutTick: null,
+          momentId: null,
+        });
+        const face = faceAt({ man, tick: 124, world, config, seat: seatOf(man), laughSound: LAUGH_SOUND, stepped: false });
+        // No rule-added eyeWide during laugh peak.
+        expect(face.shapes.eyeWideLeft ?? 0).toBe(0);
+        expect(face.shapes.eyeWideRight ?? 0).toBe(0);
+        // Compare against laugh shapes with zero rule-lifted wide.
+        const glb = resolve(`public/assets/men/${man.toLowerCase()}-head.${tier}.glb`);
+        const reader = loadHeadPictureReader(glb);
+        const withRule = reader.measureBothEyes(deformMesh(reader.head, face.shapes));
+        const laughOwn = reader.measureBothEyes(
+          deformMesh(reader.head, { ...face.shapes, eyeWideLeft: 0, eyeWideRight: 0 }),
+        );
+        for (const side of ["L", "R"] as const) {
+          expect(withRule[side].expr.topY).toBeLessThanOrEqual(laughOwn[side].expr.topY + 1e-6);
+        }
+      });
+    }
+  }
+});

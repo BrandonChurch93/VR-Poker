@@ -37,8 +37,11 @@ export const applyLidRule = (shapes: Record<string, number>, input: LidRuleInput
     const bk = `eyeBlink${side}`;
     const dk = `eyeLookDown${side}`;
     const wk = `eyeWide${side}`;
+    const sk = `eyeSquint${side}`;
+    const ck = `cheekSquint${side}`;
     const down = shapes[dk] ?? 0;
     const fileBlink = shapes[bk] ?? 0;
+    const squintActive = (shapes[sk] ?? 0) > 0 || (shapes[ck] ?? 0) > 0;
     const downEquiv = down * DOWN_TO_BLINK;
     const balGain = side === "Left" ? (downBal?.left ?? 0) : (downBal?.right ?? 0);
     const sideBal = down > 0.1 ? balGain * down : 0;
@@ -48,8 +51,10 @@ export const applyLidRule = (shapes: Record<string, number>, input: LidRuleInput
 
     if (down > 0 && downEquiv >= pitchLid) {
       // Non-additive (B1744 (6)(b)): eyeLookDown owns the upper-lid drop; pitchLid does not stack on top.
+      // B1744 (6)(c): during a laugh/squint, never reduce fileBlink below the laugh's own.
       if (bk in shapes) {
-        shapes[bk] = Math.max(blink * shut, sideBal * shut, fileBlink * (1 - down));
+        const ownBlink = squintActive ? fileBlink : fileBlink * (1 - down);
+        shapes[bk] = Math.max(blink * shut, sideBal * shut, ownBlink);
       }
     } else {
       if (bk in shapes) {
