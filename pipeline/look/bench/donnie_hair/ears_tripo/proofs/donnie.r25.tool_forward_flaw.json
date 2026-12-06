@@ -1,0 +1,286 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/game_three_views.mjs",
+ "what": "Donnie's bound rough head (commit 4331d1cb) in the game (tree 4bd5686b), one opening, views in this order: 1x rest, 1x toPlayer (30.09, 0.55), 3x rest, 3x toPlayer; the head's whole turn in the room asked. Each row is copied from the still's own record (asDrawn).",
+ "runs": {
+  "--settle 0 (the tool as it was)": [
+   {
+    "still": "x1.rest.rest",
+    "pngSha256": "440700bb8db0e6fd45dfb6d9267081c6c4f3746ce460ff04c82a8713b7135af3",
+    "viewAsked": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "yawOfThatForwardDeg": -0.02,
+    "stillsOfThisView": [
+     {
+      "pass": 0,
+      "mountsTurnMovedInTheStillDeg": 0.0277,
+      "midOfTheEyesInTheRoomM": [
+       0.7471,
+       1.2399,
+       -0.0017
+      ],
+      "headsTurnOffTheOneAskedDeg": 0.0192
+     }
+    ]
+   },
+   {
+    "still": "x1.rest.toPlayer",
+    "pngSha256": "230907b1cf7ea326ac3981474588826f0a76b534c67ab9691fd29191cc05607d",
+    "viewAsked": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "headsForwardInTheRoom": [
+     -0.8502,
+     -0.0096,
+     0.5263
+    ],
+    "yawOfThatForwardDeg": 31.76,
+    "stillsOfThisView": [
+     {
+      "pass": 0,
+      "mountsTurnMovedInTheStillDeg": 1.6691,
+      "midOfTheEyesInTheRoomM": [
+       0.7422,
+       1.2402,
+       -0.0139
+      ],
+      "headsTurnOffTheOneAskedDeg": 1.669
+     }
+    ]
+   },
+   {
+    "still": "x3.rest.rest",
+    "pngSha256": "5274235ff19a3f894dfecb6c3c095fee7557c950f11a0a847ea93927988ab8ea",
+    "viewAsked": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -0.9995,
+     0,
+     -0.0308
+    ],
+    "yawOfThatForwardDeg": -1.77,
+    "stillsOfThisView": [
+     {
+      "pass": 0,
+      "mountsTurnMovedInTheStillDeg": 1.7652,
+      "midOfTheEyesInTheRoomM": [
+       0.7471,
+       1.2399,
+       -0.001
+      ],
+      "headsTurnOffTheOneAskedDeg": 1.7651
+     }
+    ]
+   },
+   {
+    "still": "x3.rest.toPlayer",
+    "pngSha256": "aca29564b53414208aa67a0d9b85d802f4e1099ae6190ab423097be6154e6e32",
+    "viewAsked": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "headsForwardInTheRoom": [
+     -0.8493,
+     -0.0096,
+     0.5278
+    ],
+    "yawOfThatForwardDeg": 31.86,
+    "stillsOfThisView": [
+     {
+      "pass": 0,
+      "mountsTurnMovedInTheStillDeg": 1.77,
+      "midOfTheEyesInTheRoomM": [
+       0.7421,
+       1.2402,
+       -0.0139
+      ],
+      "headsTurnOffTheOneAskedDeg": 1.7699
+     }
+    ]
+   }
+  ],
+  "--settle 3 (the tool now, unless told otherwise)": [
+   {
+    "still": "x1.rest.rest",
+    "pngSha256": "440700bb8db0e6fd45dfb6d9267081c6c4f3746ce460ff04c82a8713b7135af3",
+    "viewAsked": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "yawOfThatForwardDeg": -0.02,
+    "stillsOfThisView": [
+     {
+      "pass": 0,
+      "mountsTurnMovedInTheStillDeg": 0.0277,
+      "midOfTheEyesInTheRoomM": [
+       0.7471,
+       1.2399,
+       -0.0017
+      ],
+      "headsTurnOffTheOneAskedDeg": 0.0192
+     }
+    ]
+   },
+   {
+    "still": "x1.rest.toPlayer",
+    "pngSha256": "c4e5fd55b1e18c9db0953f643867c56d247d2431959f841d0dd3754a6fa2f908",
+    "viewAsked": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "headsForwardInTheRoom": [
+     -0.8652,
+     -0.0096,
+     0.5014
+    ],
+    "yawOfThatForwardDeg": 30.09,
+    "stillsOfThisView": [
+     {
+      "pass": 0,
+      "mountsTurnMovedInTheStillDeg": 1.6691,
+      "midOfTheEyesInTheRoomM": [
+       0.7422,
+       1.2402,
+       -0.0139
+      ],
+      "headsTurnOffTheOneAskedDeg": 1.669
+     },
+     {
+      "pass": 1,
+      "mountsTurnMovedInTheStillDeg": 0.0864,
+      "midOfTheEyesInTheRoomM": [
+       0.7427,
+       1.2402,
+       -0.0133
+      ],
+      "headsTurnOffTheOneAskedDeg": 0.0842
+     },
+     {
+      "pass": 2,
+      "mountsTurnMovedInTheStillDeg": 0.0199,
+      "midOfTheEyesInTheRoomM": [
+       0.7426,
+       1.2402,
+       -0.0133
+      ],
+      "headsTurnOffTheOneAskedDeg": 0.0043
+     }
+    ]
+   },
+   {
+    "still": "x3.rest.rest",
+    "pngSha256": "836189d608c1e18f213bd1698c4dfa9212cfd041a25029cf29aab0503103ecb5",
+    "viewAsked": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0001
+    ],
+    "yawOfThatForwardDeg": -0.01,
+    "stillsOfThisView": [
+     {
+      "pass": 0,
+      "mountsTurnMovedInTheStillDeg": 1.6806,
+      "midOfTheEyesInTheRoomM": [
+       0.7471,
+       1.2399,
+       -0.001
+      ],
+      "headsTurnOffTheOneAskedDeg": 1.6805
+     },
+     {
+      "pass": 1,
+      "mountsTurnMovedInTheStillDeg": 0.1,
+      "midOfTheEyesInTheRoomM": [
+       0.7471,
+       1.2399,
+       -0.0018
+      ],
+      "headsTurnOffTheOneAskedDeg": 0.0979
+     },
+     {
+      "pass": 2,
+      "mountsTurnMovedInTheStillDeg": 0.0208,
+      "midOfTheEyesInTheRoomM": [
+       0.7471,
+       1.2399,
+       -0.0017
+      ],
+      "headsTurnOffTheOneAskedDeg": 0.0057
+     }
+    ]
+   },
+   {
+    "still": "x3.rest.toPlayer",
+    "pngSha256": "fd4707f7ea6c388696d839bee195c2ba5b79b5f74cae9b2a1f729956bf8cb848",
+    "viewAsked": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "headsForwardInTheRoom": [
+     -0.8652,
+     -0.0096,
+     0.5014
+    ],
+    "yawOfThatForwardDeg": 30.09,
+    "stillsOfThisView": [
+     {
+      "pass": 0,
+      "mountsTurnMovedInTheStillDeg": 1.6683,
+      "midOfTheEyesInTheRoomM": [
+       0.7422,
+       1.2402,
+       -0.0139
+      ],
+      "headsTurnOffTheOneAskedDeg": 1.6682
+     },
+     {
+      "pass": 1,
+      "mountsTurnMovedInTheStillDeg": 0.0864,
+      "midOfTheEyesInTheRoomM": [
+       0.7427,
+       1.2402,
+       -0.0133
+      ],
+      "headsTurnOffTheOneAskedDeg": 0.0842
+     },
+     {
+      "pass": 2,
+      "mountsTurnMovedInTheStillDeg": 0.0199,
+      "midOfTheEyesInTheRoomM": [
+       0.7426,
+       1.2402,
+       -0.0133
+      ],
+      "headsTurnOffTheOneAskedDeg": 0.0043
+     }
+    ]
+   }
+  ]
+ }
+}

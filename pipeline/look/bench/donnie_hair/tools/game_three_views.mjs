@@ -54,6 +54,7 @@ const paint = flag("paint", "");   // colour: every draw of the head that has a 
 const grey = Number(flag("grey", "0.5"));
 if (paint && paint !== "colour" && paint !== "grey") throw new Error("--paint is colour or grey");
 const hisShader = process.argv.includes("--hisShader");   // his file is drawn by the built head's own material as the page patched it, his pictures put in; without it his file keeps its own material, which the page does not patch
+const settle = Number(flag("settle", "3"));   // see drawView: how many times more a still is drawn to bring the turn of the head to the one asked
 const onTop = process.argv.includes("--on-top");   // the turn put on top of what the page gives the head at that frame, in place of the head's whole turn in the room
 if (his && /references\/approved|VR-Poker\//.test(path.resolve(his))) throw new Error("--his must be a copy outside the repo");
 fs.mkdirSync(out, { recursive: true });
@@ -116,7 +117,7 @@ const open = async (file) => {
   }, { centre, man });
   return { ctx, page, errors, served, stood };
 };
-const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows, paint, grey }) => {
+const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows, paint, grey, settle }) => {
   const T = window.__THREE_REF; const { pivot, head } = window.__HV;
   if (paint && !window.__PAINTED) {
     const done = [];
@@ -131,14 +132,27 @@ const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows, pai
   // `castShadow = false` before the still is undone by the still itself (MEASURED: 0 px changed). The property is PINNED on the light's own object.
   if (noShadow && !window.__NOSH) { let top = window.__WORLD_ROOT; while (top.parent) top = top.parent; const names = []; top.traverse((o) => { if (o.isLight && o.shadow) { if (o.castShadow) names.push(o.name); Object.defineProperty(o, "castShadow", { get: () => false, set: () => {}, configurable: true }); } }); window.__NOSH = names; }
   const turn = new T.Quaternion().setFromEuler(new T.Euler((v.pitch * Math.PI) / 180, (v.yaw * Math.PI) / 180, 0, "YXZ"));
-  if (onTop) pivot.quaternion.copy(turn);
-  else {      // the head's whole turn in the room: at 0:0 it faces [-1, 0, 0] level, his left to +z (the faces' owner's numbers for Donnie's seat)
+  // THE FLAW FOUND (round 25): the page's own look reads where the man's EYES stand in the room (src/scenes/<man>/built/man.ts, the second reading of the
+  // face) and turns his neck and head by it. The pivot carries the eyes with the head, so the mount's turn IN the still depends on the pivot's turn, while
+  // the pivot was set from the mount's turn as the still BEFORE left it. --settle N (3 unless given; 0 = as the tool was): the pivot is set again from the
+  // mount's turn as the still left it and the still drawn again, up to N times more, until the head's turn in the room is within 0.02 degrees of the one asked.
+  const deg = (qa, qb) => +((2 * Math.acos(Math.min(1, Math.abs(qa.dot(qb)))) * 180) / Math.PI).toFixed(4);
+  const qw = new T.Quaternion().setFromEuler(new T.Euler(0, -Math.PI / 2, 0)).multiply(turn);      // the head's whole turn in the room: at 0:0 it faces [-1, 0, 0] level, his left to +z (the faces' owner's numbers for Donnie's seat)
+  const eyesAt = () => { const l = head.getObjectByName("eyeball_L"); const r = head.getObjectByName("eyeball_R"); if (!l || !r) return null; return l.getWorldPosition(new T.Vector3()).add(r.getWorldPosition(new T.Vector3())).multiplyScalar(0.5).toArray().map((x) => +x.toFixed(4)); };
+  const passes = []; let url = null;
+  for (let pass = 0; ; pass++) {
     window.__WORLD_ROOT.updateMatrixWorld(true);
-    const pq = pivot.parent.getWorldQuaternion(new T.Quaternion()); const qw = new T.Quaternion().setFromEuler(new T.Euler(0, -Math.PI / 2, 0)).multiply(turn);
-    pivot.quaternion.copy(pq.invert().multiply(qw).multiply(head.quaternion.clone().invert()));
+    const before = pivot.parent.getWorldQuaternion(new T.Quaternion());
+    if (onTop) pivot.quaternion.copy(turn);
+    else pivot.quaternion.copy(before.clone().invert().multiply(qw).multiply(head.quaternion.clone().invert()));
+    url = window.vrPoker.still("eyes", 33);
+    window.__WORLD_ROOT.updateMatrixWorld(true);
+    const after = pivot.parent.getWorldQuaternion(new T.Quaternion());
+    const e = { pass, mountsTurnMovedInTheStillDeg: deg(before, after), midOfTheEyesInTheRoomM: eyesAt() };
+    if (!onTop) e.headsTurnOffTheOneAskedDeg = deg(head.getWorldQuaternion(new T.Quaternion()), qw);
+    passes.push(e);
+    if (onTop || e.headsTurnOffTheOneAskedDeg <= 0.02 || pass >= settle) break;
   }
-  const url = window.vrPoker.still("eyes", 33);
-  window.__WORLD_ROOT.updateMatrixWorld(true);
   let cast = null;
   if (castRows.length) {      // from points of the named rows of the head's draw toward the lamp's place as the page has it after the still
     let top = window.__WORLD_ROOT; while (top.parent) top = top.parent;
@@ -185,8 +199,8 @@ const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows, pai
     for (const [m, sd] of mats) m.side = sd;
   }
   const q = head.getWorldQuaternion(new T.Quaternion()); const f = new T.Vector3(0, 0, 1).applyQuaternion(q); const p = pivot.getWorldPosition(new T.Vector3());
-  return { url, painted: paint ? { how: paint, greySrgb: paint === "grey" ? grey : null, draws: window.__PAINTED } : null, lightsWhoseShadowWasPinnedOff: noShadow ? window.__NOSH : null, cast, headsForwardInTheRoom: f.toArray().map((x) => +x.toFixed(4)), centreInTheRoomM: p.toArray().map((x) => +x.toFixed(4)), headUnderThePivot: head.parent === pivot, headLocal: { position: head.position.toArray().map((x) => +x.toFixed(5)), quaternion: head.quaternion.toArray().map((x) => +x.toFixed(5)) } };
-}, { v, onTop, noShadow, castRows, paint, grey });
+  return { url, painted: paint ? { how: paint, greySrgb: paint === "grey" ? grey : null, draws: window.__PAINTED } : null, lightsWhoseShadowWasPinnedOff: noShadow ? window.__NOSH : null, cast, stillsOfThisView: passes, headsForwardInTheRoom: f.toArray().map((x) => +x.toFixed(4)), centreInTheRoomM: p.toArray().map((x) => +x.toFixed(4)), headUnderThePivot: head.parent === pivot, headLocal: { position: head.position.toArray().map((x) => +x.toFixed(5)), quaternion: head.quaternion.toArray().map((x) => +x.toFixed(5)) } };
+}, { v, onTop, noShadow, castRows, paint, grey, settle });
 const record = (file, extra) => fs.writeFileSync(file + ".record.json", JSON.stringify({ tool: "pipeline/look/bench/donnie_hair/tools/game_three_views.mjs", checkout: { commit, filesThatDifferFromTheCommit: changes },
   shadowsPinnedOff: noShadow, page: `?mode=capture&tier=${tier}&preset=hand.before-draw${query ? "&" + query : ""}, take of seed ${seed}, frame 33, view eyes`, tier, format, camera: { placeM: place, aimM: aim, fovDeg: fov }, centreInTheHeadFileM: centre, lookJsonSha256: sha(path.join(root, "config/look.json")), ...extra }, null, 1) + "\n");
 let code = 0;
@@ -199,7 +213,7 @@ try {
       for (const v of views) {
         const r = await drawView(page, v); const f = cam ? `${out}/${name}.${tier}.${cam.name}.${pose}.${v.name}.png` : `${out}/${name}.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
         record(f, { man, head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, cameraOfThisStill: cam, pose, faceHeld: pose === "rest" ? null : { ...face, onDraws: heldOn }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
-        console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, under: r.headUnderThePivot, errors: errors.length }));
+        console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, stills: r.stillsOfThisView, under: r.headUnderThePivot, errors: errors.length }));
       }
     }
     await ctx.close();
@@ -226,7 +240,7 @@ try {
       if (cam) await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim: cam.aim, fov: cam.fov });
       const r = await drawView(page, v); const f = cam ? `${out}/his.${tier}.${cam.name}.rest.${v.name}.png` : `${out}/his.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
       record(f, { head: { file: his, sha256: sha(his), bytes: fs.statSync(his).size, howItStands: "Brandon's file from its arrays, already in the head file's frame, under <man>_head with the built head's draws hidden; " + (hisShader ? "drawn by the built head's material as the page patched it, his colour and normal pictures put in" : "its own material"), ...info }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
-      console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, info, errors: errors.length }));
+      console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, stills: r.stillsOfThisView, info, errors: errors.length }));
     }
     await ctx.close();
   }
