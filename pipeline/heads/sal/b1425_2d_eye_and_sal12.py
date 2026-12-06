@@ -281,7 +281,7 @@ def replace_image(g: dict, bd: bytearray, img_idx: int, png_bytes: bytes):
     g["images"][img_idx]["mimeType"] = "image/png"
 
 
-def adjust_upper_lid(g: dict, bd: bytearray, tier: str, side: str, drop_mm: float, y_center: float = 4.2):
+def adjust_upper_lid(g: dict, bd: bytearray, tier: str, side: str, drop_mm: float, y_center: float = 4.2, cx_offset_mm: float = 0.0):
     """Smoothly lower upper eyelid rest rim by drop_mm using a flat-top horizontal arch
     and compensate eyeBlinkLeft/Right so closed blink seals identically.
     """
@@ -294,7 +294,7 @@ def adjust_upper_lid(g: dict, bd: bytearray, tier: str, side: str, drop_mm: floa
     y = pos[:, 1] * 1000.0
     z = pos[:, 2] * 1000.0
 
-    cx = 41.3 if side == "L" else -41.3
+    cx = (41.3 if side == "L" else -41.3) + cx_offset_mm
     blink_name = "eyeBlinkLeft" if side == "L" else "eyeBlinkRight"
 
     skin = part == 0
@@ -318,6 +318,32 @@ def adjust_upper_lid(g: dict, bd: bytearray, tier: str, side: str, drop_mm: floa
     comp[:, 1] = -dy_m
     update_sparse_or_dense_target(g, bd, prim["targets"][bi]["POSITION"], comp)
     print(f"[{tier}] {side} upper lid adjusted: {moved} verts, max drop={-dy_m.min()*1000:.2f} mm ({blink_name} compensated)")
+
+
+def scale_lower_lid_squint(g: dict, bd: bytearray, tier: str, side: str, scale: float, include_eye_squint: bool = True):
+    """Proportionally scale lower-lid Y-lift on cheekSquint/mouthSmile(/eyeSquint) for the adjusted eye
+    so the laugh eye opening ratio stays centered inside [0.536, 0.736] without loosening scowl."""
+    hm = max(g["meshes"], key=lambda m: g["accessors"][m["primitives"][0]["attributes"]["POSITION"]]["count"])
+    prim = hm["primitives"][0]
+    pos = read_dense(g, bd, prim["attributes"]["POSITION"])
+    part = read_dense(g, bd, prim["attributes"]["_PART"])
+    x = pos[:, 0] * 1000.0
+    y = pos[:, 1] * 1000.0
+    z = pos[:, 2] * 1000.0
+    cx = 41.3 if side == "L" else -41.3
+    mask = (part == 0) & (np.abs(x - cx) < 22.0) & (y > -24.0) & (y < 2.0) & (z > 14.0)
+    tnames = hm["extras"]["targetNames"]
+    sfx = "Left" if side == "L" else "Right"
+    targets = (f"cheekSquint{sfx}", f"eyeSquint{sfx}", f"mouthSmile{sfx}") if include_eye_squint else (f"cheekSquint{sfx}", f"mouthSmile{sfx}")
+    for nm in targets:
+        if nm not in tnames:
+            continue
+        ti = tnames.index(nm)
+        d = read_accessor_with_sparse(g, bd, prim["targets"][ti]["POSITION"])
+        upd = np.zeros_like(d)
+        upd[mask, 1] = d[mask, 1] * (scale - 1.0)
+        update_sparse_or_dense_target(g, bd, prim["targets"][ti]["POSITION"], upd)
+    print(f"[{tier}] {side} lower-lid squint scaled by {scale:.2f} ({int(mask.sum())} verts)")
 
 
 def bind_sal13_film(g: dict, bd: bytearray):
@@ -501,11 +527,13 @@ def main():
 
         # Adjust upper lid rest openings to match Brandon (R=0.359, L=0.319 +- 0.03)
         if tier == "film":
-            adjust_upper_lid(g, bd, tier, "L", drop_mm=1.75, y_center=3.2)
+            adjust_upper_lid(g, bd, tier, "L", drop_mm=1.95, y_center=4.2)
+            scale_lower_lid_squint(g, bd, tier, "L", scale=0.76)
             bind_sal13_film(g, bd)
         else:
             adjust_upper_lid(g, bd, tier, "L", drop_mm=1.15)
-            adjust_upper_lid(g, bd, tier, "R", drop_mm=1.15)
+            adjust_upper_lid(g, bd, tier, "R", drop_mm=1.40, cx_offset_mm=-4.0)
+            scale_lower_lid_squint(g, bd, tier, "R", scale=0.90, include_eye_squint=False)
             restore_sal7_rough_ear_tile(g, bd)
 
         write_glb(path, g, bd)
