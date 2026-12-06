@@ -418,8 +418,8 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
   /** The share of letGo's way back that is the rise alone: the hand comes away upward before it travels (the lead's B1692, 3). */
   const LET_GO_UP_SHARE = 0.55;
   const LET_GO_RISE: Vec3 = [0, 0.035, 0.03];
-  const solidClear = (world: Readonly<World>, hand: HandSide, pose: Pose, but: string): number => {
-    const points = handPoints(hand, pose, 0, CURLS.open);
+  const solidClear = (world: Readonly<World>, hand: HandSide, pose: Pose, but: string, pinch = 0, curl: FiveFingers = CURLS.open): number => {
+    const points = handPoints(hand, pose, pinch, curl);
     const balls: { c: Vec3; r: number }[] = [
       { c: pose.p, r: HAND.wristRadius },
       { c: add(pose.p, rot(pose.q, HAND.palmCollider)), r: HAND.palmRadius },
@@ -439,11 +439,24 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     return clear;
   };
   const keptOff = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, pose: HandPose): HandPose => {
-    const ok = (to: HandPose): boolean =>
+    // (the hand lets go closed and opens over LET_GO's first ticks: MEASURED with the open hand alone read, seeds 5
+    // and 9, the left hand that had laid a stack at his bet's place stood, on the two ticks after the let-go, with
+    // the end of finger 4 half curled 2.0 mm from the ashtray, the wrist 43.6 mm over its top)
+    // First a pose clear closed, half open and open; where there is none, of the poses clear open the one that is
+    // clearest closed and half open.
+    const half = (to: HandPose): FiveFingers => to.curl.map((k, i) => (k + CURLS.open[i]!) / 2) as unknown as FiveFingers;
+    const open = (to: HandPose): boolean =>
       solidClear(world, hand, to, shape.id) >= KEEP_OFF_M + 0.001 &&
       solidClear(world, hand, { p: add(to.p, [0, LET_GO_RISE[1], 0]), q: to.q }, shape.id) >= KEEP_OFF_M + 0.001 &&
       solidClear(world, hand, { p: add(to.p, LET_GO_RISE), q: to.q }, shape.id) >= KEEP_OFF_M + 0.001;
-    if (ok(pose)) return pose;
+    const closing = (to: HandPose): number => Math.min(solidClear(world, hand, to, shape.id, to.pinch, to.curl), solidClear(world, hand, to, shape.id, to.pinch / 2, half(to)));
+    let best: HandPose | null = null;
+    let bestClear = -Infinity;
+    if (open(pose)) {
+      bestClear = closing(pose);
+      if (bestClear >= KEEP_OFF_M + 0.001) return pose;
+      best = pose;
+    }
     const inHand = gripFor(hand, shape).thingInHand.p;
     const S = shoulderOf(hand, c);
     const bend = (to: HandPose): number => (Math.acos(Math.max(-1, Math.min(1, dot(rot(to.q, [0, 0, 1]), norm(sub(elbowFor(hand, { p: to.p, q: to.q }).elbow, to.p)))))) * 180) / Math.PI;
@@ -458,9 +471,15 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
           const across: Vec3 = flat > 1e-6 ? [out[2] / flat, 0, -out[0] / flat] : [1, 0, 0];
           const q = tidyQ(tip === 0 ? turned : qMul(qAxis(across, (-tip * Math.PI) / 180), turned));
           const to: HandPose = { ...pose, q, p: tidy3(wristFor(q, inHand, at)) };
-          if (dist(to.p, S) <= dist(pose.p, S) + (tip === 0 ? 1e-6 : KEEP_OFF_FARTHER_M) && bend(to) <= KEEP_OFF_BEND_DEG && ok(to)) return to;
+          if (!(dist(to.p, S) <= dist(pose.p, S) + (tip === 0 ? 1e-6 : KEEP_OFF_FARTHER_M) && bend(to) <= KEEP_OFF_BEND_DEG && open(to))) continue;
+          const clear = closing(to);
+          if (clear >= KEEP_OFF_M + 0.001) return to;
+          if (clear > bestClear + 1e-9) {
+            bestClear = clear;
+            best = to;
+          }
         }
-    return pose;
+    return best ?? pose;
   };
   /**
    * THE HAND THAT COMES FOR A STACK KEEPS OFF WHAT STANDS BESIDE IT (the lead's B1658, 4 a: "an empty hand on its
