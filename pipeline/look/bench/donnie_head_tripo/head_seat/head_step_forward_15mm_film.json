@@ -1,0 +1,25 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/head_step.py",
+ "read": {
+  "file": "e1.film.glb",
+  "sha256": "091e628e9d0c2a7183f78a72559ab5ae2fa5b83bb1a9d9ab4dcd0b6c57c13f92"
+ },
+ "rootNode": "donnie_head",
+ "stepWasM": [
+  0,
+  0,
+  0.07199999690055847
+ ],
+ "stepNowM": [
+  0,
+  0.0,
+  0.08699999690055847
+ ],
+ "forwardMm": 15.0,
+ "upMm": 0.0,
+ "wrote": {
+  "file": "fwd15.film.glb",
+  "sha256": "1336395f3297c1290997a5b3f397cbdf0872fb4ee7da9e5a76248c74370f1322",
+  "bytes": 9884168
+ }
+}

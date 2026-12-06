@@ -1,0 +1,25 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/head_step.py",
+ "read": {
+  "file": "l1.rough.glb",
+  "sha256": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a"
+ },
+ "rootNode": "donnie_head",
+ "stepWasM": [
+  0,
+  0,
+  0.07199999690055847
+ ],
+ "stepNowM": [
+  0,
+  0.0,
+  0.08699999690055847
+ ],
+ "forwardMm": 15.0,
+ "upMm": 0.0,
+ "wrote": {
+  "file": "fwd15.rough.glb",
+  "sha256": "10e1734577d12247cde0461eec08064b97ae626348e8c6d55494522f0dc52ea8",
+  "bytes": 3417676
+ }
+}

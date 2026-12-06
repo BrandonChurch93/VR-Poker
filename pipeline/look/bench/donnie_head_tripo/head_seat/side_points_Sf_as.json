@@ -1,0 +1,88 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/side_points.py",
+ "dump": "/tmp/seat/Sf_as/dump.film",
+ "pose": "ahead",
+ "tier": "film",
+ "head": {
+  "file": "/tmp/jaw/e1.film.glb",
+  "sha256": "091e628e9d0c2a7183f78a72559ab5ae2fa5b83bb1a9d9ab4dcd0b6c57c13f92",
+  "bytes": 9884164,
+  "timesAsked": 1
+ },
+ "body": {
+  "file": "/tmp/seat/body.film.glb",
+  "sha256": "e25e4504aa2e47642e480cc71a1b4429e14d9a851be1587fe2169e68e0ba37f5",
+  "is": "a TRIAL copy answered to the page's request for the body file; the men's file is not written",
+  "timesAsked": 1,
+  "theMensFile": {
+   "file": "/tmp/w/j2/public/assets/men/donnie-body.film.glb",
+   "sha256": "d99db701b803bbaa37424e26e8acff7692049f818f96cea64936fa6d54ef5386"
+  }
+ },
+ "checkout": {
+  "commit": "722a66e5f4b8e4eb80d018fc2d42951da58a3ed1",
+  "parents": [
+   "3868d8ba8923698fc8ce122e179cd03dc7731033",
+   "77956021870c5be356a34f3487a69ff47e341a4a"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "camera": {
+  "placeM": [
+   0.827,
+   1.24,
+   1.4
+  ],
+  "aimM": [
+   0.827,
+   1.24,
+   0
+  ],
+  "fovDeg": 22
+ },
+ "px": [
+  1280,
+  720
+ ],
+ "crownY": 58.8,
+ "collarDraw": "donnie_jacket_rib",
+ "chin": [
+  537.7,
+  467.1
+ ],
+ "chinBandPx": [
+  440.0,
+  500.0
+ ],
+ "jacketFrontTopEnds": {
+  "near": [
+   576.8,
+   549.8
+  ],
+  "far": [
+   592.4,
+   530.7
+  ]
+ },
+ "jacketFrontTop": [
+  584.6,
+  540.2
+ ],
+ "collarRingFront": [
+  645.7,
+  493.3
+ ],
+ "ringBoxPx": [
+  640.0,
+  700.0,
+  470.0,
+  545.0
+ ],
+ "neckSkinFrontUnderTheCollarsTopX": 604.5,
+ "neckSkinForwardOfTheCollarPx": -19.9,
+ "collarBoxPx": [
+  600.0,
+  560.0
+ ],
+ "mmPerPxAtTheMansMiddle": 0.758
+}
