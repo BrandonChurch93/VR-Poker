@@ -1,0 +1,305 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_travel.py",
+ "files": {
+  "/tmp/w/j2/public/assets/men/donnie-head.rough.glb": {
+   "eyeLookDownLeft": {
+    "mostMove": 0.01128,
+    "thatMove": [
+     4e-05,
+     -0.01127,
+     -0.00016
+    ],
+    "draw": "head",
+    "pointsMoved": 474
+   },
+   "eyeLookDownRight": {
+    "mostMove": 0.01038,
+    "thatMove": [
+     0.00082,
+     -0.00909,
+     -0.00493
+    ],
+    "draw": "head",
+    "pointsMoved": 486
+   },
+   "eyeBlinkLeft": {
+    "mostMove": 0.01012,
+    "thatMove": [
+     0.00373,
+     -0.00858,
+     0.00384
+    ],
+    "draw": "head",
+    "pointsMoved": 702
+   },
+   "eyeBlinkRight": {
+    "mostMove": 0.01014,
+    "thatMove": [
+     0.00998,
+     0.00181,
+     0.00023
+    ],
+    "draw": "head",
+    "pointsMoved": 716
+   },
+   "lookDownAsAShareOfTheBlinkLeft": 1.115,
+   "lookDownAsAShareOfTheBlinkRight": 1.024,
+   "nodeScales": [],
+   "usesQuantization": false
+  },
+  "/tmp/w/j2/public/assets/men/donnie-head.film.glb": {
+   "eyeLookDownLeft": {
+    "mostMove": 0.01057,
+    "thatMove": [
+     -0.00189,
+     -0.01035,
+     0.00105
+    ],
+    "draw": "head",
+    "pointsMoved": 1379
+   },
+   "eyeLookDownRight": {
+    "mostMove": 0.0096,
+    "thatMove": [
+     -0.00132,
+     -0.00856,
+     0.00413
+    ],
+    "draw": "head",
+    "pointsMoved": 1444
+   },
+   "eyeBlinkLeft": {
+    "mostMove": 0.01218,
+    "thatMove": [
+     0.00115,
+     -0.01137,
+     0.00422
+    ],
+    "draw": "head",
+    "pointsMoved": 1468
+   },
+   "eyeBlinkRight": {
+    "mostMove": 0.01266,
+    "thatMove": [
+     -0.00044,
+     -0.01255,
+     0.00163
+    ],
+    "draw": "head",
+    "pointsMoved": 1536
+   },
+   "lookDownAsAShareOfTheBlinkLeft": 0.868,
+   "lookDownAsAShareOfTheBlinkRight": 0.758,
+   "nodeScales": [],
+   "usesQuantization": false
+  },
+  "/tmp/w/j2/public/assets/men/sal-head.rough.glb": {
+   "eyeBlinkLeft": {
+    "mostMove": 0.01811,
+    "thatMove": [
+     0.0,
+     -0.01777,
+     0.00354
+    ],
+    "draw": "head.001",
+    "pointsMoved": 863
+   },
+   "eyeBlinkRight": {
+    "mostMove": 0.0177,
+    "thatMove": [
+     0.0,
+     -0.0174,
+     0.00325
+    ],
+    "draw": "head.001",
+    "pointsMoved": 864
+   },
+   "nodeScales": [],
+   "usesQuantization": false
+  },
+  "/tmp/w/j2/public/assets/men/sal-head.film.glb": {
+   "eyeLookDownLeft": {
+    "mostMove": 0.00266,
+    "thatMove": [
+     -9e-05,
+     -0.00266,
+     -0.0001
+    ],
+    "draw": "head",
+    "pointsMoved": 272
+   },
+   "eyeLookDownRight": {
+    "mostMove": 0.00268,
+    "thatMove": [
+     8e-05,
+     -0.00267,
+     -6e-05
+    ],
+    "draw": "head",
+    "pointsMoved": 269
+   },
+   "eyeBlinkLeft": {
+    "mostMove": 0.01372,
+    "thatMove": [
+     0.0,
+     -0.01335,
+     0.00317
+    ],
+    "draw": "head",
+    "pointsMoved": 861
+   },
+   "eyeBlinkRight": {
+    "mostMove": 0.01671,
+    "thatMove": [
+     0.0,
+     -0.01631,
+     0.00365
+    ],
+    "draw": "head",
+    "pointsMoved": 869
+   },
+   "lookDownAsAShareOfTheBlinkLeft": 0.194,
+   "lookDownAsAShareOfTheBlinkRight": 0.16,
+   "nodeScales": [],
+   "usesQuantization": false
+  },
+  "/tmp/w/j2/public/assets/men/vince-head.rough.glb": {
+   "eyeLookDownLeft": {
+    "mostMove": 0.01387,
+    "thatMove": [
+     -0.00079,
+     -0.01384,
+     0.00044
+    ],
+    "draw": "head",
+    "pointsMoved": 624
+   },
+   "eyeLookDownRight": {
+    "mostMove": 0.01351,
+    "thatMove": [
+     0.00029,
+     -0.0135,
+     0.00049
+    ],
+    "draw": "head",
+    "pointsMoved": 584
+   },
+   "eyeBlinkLeft": {
+    "mostMove": 0.02086,
+    "thatMove": [
+     -0.00106,
+     -0.02084,
+     -0.00032
+    ],
+    "draw": "head",
+    "pointsMoved": 767
+   },
+   "eyeBlinkRight": {
+    "mostMove": 0.01679,
+    "thatMove": [
+     0.00077,
+     -0.01668,
+     0.00178
+    ],
+    "draw": "head",
+    "pointsMoved": 664
+   },
+   "lookDownAsAShareOfTheBlinkLeft": 0.665,
+   "lookDownAsAShareOfTheBlinkRight": 0.805,
+   "nodeScales": [],
+   "usesQuantization": false
+  },
+  "/tmp/w/j2/public/assets/men/vince-head.film.glb": {
+   "eyeLookDownLeft": {
+    "mostMove": 0.01397,
+    "thatMove": [
+     -0.00042,
+     -0.01393,
+     0.00093
+    ],
+    "draw": "head",
+    "pointsMoved": 3077
+   },
+   "eyeLookDownRight": {
+    "mostMove": 0.01373,
+    "thatMove": [
+     0.00013,
+     -0.01369,
+     0.00094
+    ],
+    "draw": "head",
+    "pointsMoved": 2950
+   },
+   "eyeBlinkLeft": {
+    "mostMove": 0.01866,
+    "thatMove": [
+     -1e-05,
+     -0.01864,
+     0.00092
+    ],
+    "draw": "head",
+    "pointsMoved": 3519
+   },
+   "eyeBlinkRight": {
+    "mostMove": 0.01645,
+    "thatMove": [
+     -1e-05,
+     -0.01644,
+     0.00039
+    ],
+    "draw": "head",
+    "pointsMoved": 3222
+   },
+   "lookDownAsAShareOfTheBlinkLeft": 0.749,
+   "lookDownAsAShareOfTheBlinkRight": 0.835,
+   "nodeScales": [],
+   "usesQuantization": false
+  },
+  "/tmp/cmp/hCA.rough.glb": {
+   "eyeLookDownLeft": {
+    "mostMove": 0.01128,
+    "thatMove": [
+     4e-05,
+     -0.01127,
+     -0.00016
+    ],
+    "draw": "head",
+    "pointsMoved": 474
+   },
+   "eyeLookDownRight": {
+    "mostMove": 0.01038,
+    "thatMove": [
+     0.00082,
+     -0.00909,
+     -0.00493
+    ],
+    "draw": "head",
+    "pointsMoved": 486
+   },
+   "eyeBlinkLeft": {
+    "mostMove": 0.01012,
+    "thatMove": [
+     0.00373,
+     -0.00858,
+     0.00384
+    ],
+    "draw": "head",
+    "pointsMoved": 702
+   },
+   "eyeBlinkRight": {
+    "mostMove": 0.01014,
+    "thatMove": [
+     0.00998,
+     0.00181,
+     0.00023
+    ],
+    "draw": "head",
+    "pointsMoved": 716
+   },
+   "lookDownAsAShareOfTheBlinkLeft": 1.115,
+   "lookDownAsAShareOfTheBlinkRight": 1.024,
+   "nodeScales": [],
+   "usesQuantization": false
+  }
+ }
+}
