@@ -1,0 +1,327 @@
+{
+ "id": "B5.02",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B5.02",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B5.02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[calm, firm] Easy, twenty's the bet. Nobody needs a hero.",
+ "scene": {
+  "file": "audio/voice/source/B5.02.take1.wav",
+  "start": 0.05,
+  "end": 3.62
+ },
+ "seconds": 3.57,
+ "words": {
+  "start": 0.11,
+  "end": 3.71
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.16,
+   "end": 0.16
+  },
+  {
+   "c": "E",
+   "start": 0.16,
+   "end": 0.201
+  },
+  {
+   "c": "a",
+   "start": 0.201,
+   "end": 0.281
+  },
+  {
+   "c": "s",
+   "start": 0.281,
+   "end": 0.421
+  },
+  {
+   "c": "y",
+   "start": 0.421,
+   "end": 0.441
+  },
+  {
+   "c": ",",
+   "start": 0.441,
+   "end": 0.441
+  },
+  {
+   "c": " ",
+   "start": 0.441,
+   "end": 0.903
+  },
+  {
+   "c": "t",
+   "start": 0.903,
+   "end": 0.963
+  },
+  {
+   "c": "w",
+   "start": 0.963,
+   "end": 1.063
+  },
+  {
+   "c": "e",
+   "start": 1.063,
+   "end": 1.083
+  },
+  {
+   "c": "n",
+   "start": 1.083,
+   "end": 1.143
+  },
+  {
+   "c": "t",
+   "start": 1.143,
+   "end": 1.183
+  },
+  {
+   "c": "y",
+   "start": 1.183,
+   "end": 1.243
+  },
+  {
+   "c": "'",
+   "start": 1.243,
+   "end": 1.264
+  },
+  {
+   "c": "s",
+   "start": 1.264,
+   "end": 1.304
+  },
+  {
+   "c": " ",
+   "start": 1.304,
+   "end": 1.364
+  },
+  {
+   "c": "t",
+   "start": 1.364,
+   "end": 1.384
+  },
+  {
+   "c": "h",
+   "start": 1.384,
+   "end": 1.424
+  },
+  {
+   "c": "e",
+   "start": 1.424,
+   "end": 1.444
+  },
+  {
+   "c": " ",
+   "start": 1.444,
+   "end": 1.504
+  },
+  {
+   "c": "b",
+   "start": 1.504,
+   "end": 1.584
+  },
+  {
+   "c": "e",
+   "start": 1.584,
+   "end": 1.685
+  },
+  {
+   "c": "t",
+   "start": 1.685,
+   "end": 1.705
+  },
+  {
+   "c": ".",
+   "start": 1.705,
+   "end": 1.705
+  },
+  {
+   "c": " ",
+   "start": 1.705,
+   "end": 2.286
+  },
+  {
+   "c": "N",
+   "start": 2.286,
+   "end": 2.347
+  },
+  {
+   "c": "o",
+   "start": 2.347,
+   "end": 2.427
+  },
+  {
+   "c": "b",
+   "start": 2.427,
+   "end": 2.507
+  },
+  {
+   "c": "o",
+   "start": 2.507,
+   "end": 2.547
+  },
+  {
+   "c": "d",
+   "start": 2.547,
+   "end": 2.607
+  },
+  {
+   "c": "y",
+   "start": 2.607,
+   "end": 2.627
+  },
+  {
+   "c": " ",
+   "start": 2.627,
+   "end": 2.688
+  },
+  {
+   "c": "n",
+   "start": 2.688,
+   "end": 2.728
+  },
+  {
+   "c": "e",
+   "start": 2.728,
+   "end": 2.788
+  },
+  {
+   "c": "e",
+   "start": 2.788,
+   "end": 2.808
+  },
+  {
+   "c": "d",
+   "start": 2.808,
+   "end": 2.848
+  },
+  {
+   "c": "s",
+   "start": 2.848,
+   "end": 2.888
+  },
+  {
+   "c": " ",
+   "start": 2.888,
+   "end": 2.948
+  },
+  {
+   "c": "a",
+   "start": 2.948,
+   "end": 2.968
+  },
+  {
+   "c": " ",
+   "start": 2.968,
+   "end": 3.049
+  },
+  {
+   "c": "h",
+   "start": 3.049,
+   "end": 3.129
+  },
+  {
+   "c": "e",
+   "start": 3.129,
+   "end": 3.209
+  },
+  {
+   "c": "r",
+   "start": 3.209,
+   "end": 3.389
+  },
+  {
+   "c": "o",
+   "start": 3.389,
+   "end": 3.45
+  },
+  {
+   "c": ".",
+   "start": 3.45,
+   "end": 3.45
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "firstTakeShips": {
+  "rule": "kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026",
+  "heard": "B5.02: the row \"Easy, twenty's the bet. Nobody needs a hero.\"; small.en heard \"Easy. 20's the bet. Nobody needs a hero.\"; medium.en heard \"Easy. 20's the bet. Nobody needs a hero.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake)"
+ },
+ "wordTimes": [
+  {
+   "w": "Easy,",
+   "start": 0.16,
+   "end": 0.441
+  },
+  {
+   "w": "twenty's",
+   "start": 0.903,
+   "end": 1.304
+  },
+  {
+   "w": "the",
+   "start": 1.364,
+   "end": 1.444
+  },
+  {
+   "w": "bet.",
+   "start": 1.504,
+   "end": 1.705
+  },
+  {
+   "w": "Nobody",
+   "start": 2.286,
+   "end": 2.627
+  },
+  {
+   "w": "needs",
+   "start": 2.688,
+   "end": 2.888
+  },
+  {
+   "w": "a",
+   "start": 2.948,
+   "end": 2.968
+  },
+  {
+   "w": "hero.",
+   "start": 3.049,
+   "end": 3.45
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "bb688b7b1695cea8",
+  "sound": {
+   "from": 0.03,
+   "to": 3.45
+  },
+  "firstWordAfterSound": 0.13,
+  "movedBy": {
+   "start": {
+    "w": "hero.",
+    "by": 0.141,
+    "timing": 3.19,
+    "tool": 3.049
+   },
+   "end": {
+    "w": "Easy,",
+    "by": 0.069,
+    "timing": 0.51,
+    "tool": 0.441
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

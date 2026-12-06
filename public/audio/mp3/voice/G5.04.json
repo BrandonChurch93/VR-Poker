@@ -1,0 +1,226 @@
+{
+ "id": "G5.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.G5.m02",
+ "take": "rest.G5.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[laughing, winded] [wheezing] Kid, you're gonna want a hat.",
+ "scene": {
+  "file": "audio/voice/source/rest.G5.m02.take1.wav",
+  "start": 7.545,
+  "end": 11.46
+ },
+ "seconds": 3.915,
+ "words": {
+  "start": 1.735,
+  "end": 4.135
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.015,
+   "end": 1.135
+  },
+  {
+   "c": " ",
+   "start": 1.695,
+   "end": 1.735
+  },
+  {
+   "c": "K",
+   "start": 1.735,
+   "end": 1.842
+  },
+  {
+   "c": "i",
+   "start": 1.842,
+   "end": 1.948
+  },
+  {
+   "c": "d",
+   "start": 1.948,
+   "end": 2.055
+  },
+  {
+   "c": ",",
+   "start": 2.055,
+   "end": 2.535
+  },
+  {
+   "c": " ",
+   "start": 2.535,
+   "end": 2.615
+  },
+  {
+   "c": "y",
+   "start": 2.615,
+   "end": 2.642
+  },
+  {
+   "c": "o",
+   "start": 2.642,
+   "end": 2.668
+  },
+  {
+   "c": "u",
+   "start": 2.668,
+   "end": 2.695
+  },
+  {
+   "c": "'",
+   "start": 2.695,
+   "end": 2.722
+  },
+  {
+   "c": "r",
+   "start": 2.722,
+   "end": 2.748
+  },
+  {
+   "c": "e",
+   "start": 2.748,
+   "end": 2.775
+  },
+  {
+   "c": " ",
+   "start": 2.775,
+   "end": 2.815
+  },
+  {
+   "c": "g",
+   "start": 2.815,
+   "end": 2.828
+  },
+  {
+   "c": "o",
+   "start": 2.828,
+   "end": 2.842
+  },
+  {
+   "c": "n",
+   "start": 2.842,
+   "end": 2.855
+  },
+  {
+   "c": "n",
+   "start": 2.855,
+   "end": 2.935
+  },
+  {
+   "c": "a",
+   "start": 2.935,
+   "end": 3.015
+  },
+  {
+   "c": " ",
+   "start": 3.015,
+   "end": 3.095
+  },
+  {
+   "c": "w",
+   "start": 3.095,
+   "end": 3.115
+  },
+  {
+   "c": "a",
+   "start": 3.115,
+   "end": 3.135
+  },
+  {
+   "c": "n",
+   "start": 3.135,
+   "end": 3.155
+  },
+  {
+   "c": "t",
+   "start": 3.155,
+   "end": 3.175
+  },
+  {
+   "c": " ",
+   "start": 3.175,
+   "end": 3.255
+  },
+  {
+   "c": "a",
+   "start": 3.255,
+   "end": 3.335
+  },
+  {
+   "c": " ",
+   "start": 3.335,
+   "end": 3.415
+  },
+  {
+   "c": "h",
+   "start": 3.415,
+   "end": 3.522
+  },
+  {
+   "c": "a",
+   "start": 3.522,
+   "end": 3.628
+  },
+  {
+   "c": "t",
+   "start": 3.628,
+   "end": 3.735
+  },
+  {
+   "c": ".",
+   "start": 3.735,
+   "end": 4.135
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Kid,",
+   "start": 1.735,
+   "end": 2.055
+  },
+  {
+   "w": "you're",
+   "start": 2.615,
+   "end": 2.775
+  },
+  {
+   "w": "gonna",
+   "start": 2.815,
+   "end": 3.015
+  },
+  {
+   "w": "want",
+   "start": 3.095,
+   "end": 3.175
+  },
+  {
+   "w": "a",
+   "start": 3.255,
+   "end": 3.335
+  },
+  {
+   "w": "hat.",
+   "start": 3.415,
+   "end": 3.735
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "dd24fbf33c8faf14",
+  "sound": {
+   "from": 0.02,
+   "to": 3.79
+  },
+  "firstWordAfterSound": 1.715
+ }
+}

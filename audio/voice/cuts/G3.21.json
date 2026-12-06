@@ -1,0 +1,208 @@
+{
+ "id": "G3.21",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.G3.m17",
+ "take": "rest.G3.m17.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, quiet] Turn it off.",
+ "scene": {
+  "file": "audio/voice/source/rest.G3.m17.take1.wav",
+  "start": 5.7,
+  "end": 6.88
+ },
+ "seconds": 1.18,
+ "words": {
+  "start": -0.58,
+  "end": 0.62
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.061,
+   "end": 0.061
+  },
+  {
+   "c": "T",
+   "start": 0.061,
+   "end": 0.163
+  },
+  {
+   "c": "u",
+   "start": 0.163,
+   "end": 0.183
+  },
+  {
+   "c": "r",
+   "start": 0.183,
+   "end": 0.224
+  },
+  {
+   "c": "n",
+   "start": 0.224,
+   "end": 0.264
+  },
+  {
+   "c": " ",
+   "start": 0.264,
+   "end": 0.346
+  },
+  {
+   "c": "i",
+   "start": 0.346,
+   "end": 0.366
+  },
+  {
+   "c": "t",
+   "start": 0.366,
+   "end": 0.407
+  },
+  {
+   "c": " ",
+   "start": 0.407,
+   "end": 0.671
+  },
+  {
+   "c": "o",
+   "start": 0.671,
+   "end": 0.692
+  },
+  {
+   "c": "f",
+   "start": 0.692,
+   "end": 0.793
+  },
+  {
+   "c": "f",
+   "start": 0.793,
+   "end": 0.814
+  },
+  {
+   "c": ".",
+   "start": 0.814,
+   "end": 0.814
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Turn",
+   "start": 0.061,
+   "end": 0.264
+  },
+  {
+   "w": "it",
+   "start": 0.346,
+   "end": 0.407
+  },
+  {
+   "w": "off.",
+   "start": 0.671,
+   "end": 0.814
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 3 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "1b10340a6d9d5e62",
+  "sound": {
+   "from": 0.03,
+   "to": 1.1
+  },
+  "firstWordAfterSound": 0.031,
+  "movedBy": {
+   "start": {
+    "w": "off.",
+    "by": 0.771,
+    "timing": -0.1,
+    "tool": 0.671
+   },
+   "end": {
+    "w": "Turn",
+    "by": 0.684,
+    "timing": -0.42,
+    "tool": 0.264
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Turn",
+   "it",
+   "off."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.59,
+   "end": -0.58
+  },
+  {
+   "c": "T",
+   "start": -0.58,
+   "end": -0.54
+  },
+  {
+   "c": "u",
+   "start": -0.54,
+   "end": -0.5
+  },
+  {
+   "c": "r",
+   "start": -0.5,
+   "end": -0.46
+  },
+  {
+   "c": "n",
+   "start": -0.46,
+   "end": -0.42
+  },
+  {
+   "c": " ",
+   "start": -0.42,
+   "end": -0.34
+  },
+  {
+   "c": "i",
+   "start": -0.34,
+   "end": -0.3
+  },
+  {
+   "c": "t",
+   "start": -0.3,
+   "end": -0.26
+  },
+  {
+   "c": " ",
+   "start": -0.26,
+   "end": -0.1
+  },
+  {
+   "c": "o",
+   "start": -0.1,
+   "end": 0.033
+  },
+  {
+   "c": "f",
+   "start": 0.033,
+   "end": 0.167
+  },
+  {
+   "c": "f",
+   "start": 0.167,
+   "end": 0.3
+  },
+  {
+   "c": ".",
+   "start": 0.3,
+   "end": 0.62
+  }
+ ]
+}

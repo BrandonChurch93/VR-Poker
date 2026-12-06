@@ -34,7 +34,25 @@ export const BY = { service: "the service's letter times as they came", tool: "t
 
 /** The second way of the lead's ruling B544 (5): for lines of more words than this, when the forced aligner cannot place them. */
 /** The lead's mails B827 (5) and B854 (3): the wordless start of a spoken row, written into its times. */
-export const WORDLESS_START = { rule: "the lead's mails B827 (5) and B854 (3), Dec 5, 2026" };
+export const WORDLESS_START = {
+  rule: "the lead's mails B827 (5) and B854 (3), Dec 5, 2026",
+  // The rows that may have one, each with the number of the lead's mail that named it (B1082 (2): "No row joins the
+  // list without a number of mine"). C6.04's rule is its own mail's.
+  rows: [{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }],
+  rules: { "C6.04": "the lead's mail B1082 (1), Dec 5, 2026" },
+};
+
+/**
+ * May this row have a wordless start written into its times? Only a row the lead has named (`WORDLESS_START.rows`)
+ * whose script row asks for a wordless sound at its start (`asked`: the ids with a `sound_lead` in script/lines.json).
+ * The rule was ruled for two rows; a third, C6.04, met it by the tool alone on Dec 5, 2026, 2:28 PM MT, before any
+ * mail named it (this owner's fault; B1082 (1) then said yes). A row goes onto the list by the lead's word, never by
+ * the tool's; any other row whose words cannot be placed is held out by B544 (5) (B1082 (2)). Pure.
+ */
+export const mayHaveWordlessStart = (id, asked) => WORDLESS_START.rows.some((r) => r.id === id) && asked.has(id);
+
+/** The rule written beside a row's wordless start: the mail that named the row; null for a row not on the list. Pure. */
+export const wordlessRuleOf = (id) => (WORDLESS_START.rows.some((r) => r.id === id) ? WORDLESS_START.rules[id] ?? WORDLESS_START.rule : null);
 export const SECOND_WAY = { moreWordsThan: 3, rule: "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT" };
 
 const isLetter = (c) => /[\p{L}\p{N}]/u.test(c);
@@ -345,7 +363,7 @@ export const timeRow = (row, aligned, sound, n = TIMING, second = null) => {
         // B827 (5), B854 (3): the wordless start is written into the row's times. It runs from the file's first
         // sounding slice (MEASURED) to the start of the row's first word as the hearing places it.
         const lead = leadingSyllables(cameWords.length, h.words, second.syllables ?? []);
-        const wordlessStart = lead && wordTimes.length && wordTimes[0].start > sound.from + EPS ? { start: r3(sound.from), end: r3(wordTimes[0].start), heard: lead.heard, by: h.model, syllables: lead.words, rule: WORDLESS_START.rule } : null;
+        const wordlessStart = lead && wordTimes.length && wordTimes[0].start > sound.from + EPS ? { start: r3(sound.from), end: r3(wordTimes[0].start), heard: lead.heard, by: h.model, syllables: lead.words, rule: second.wordlessRule ?? WORDLESS_START.rule } : null;
         if (lead && !wordlessStart) continue;
         return { ...(wordlessStart ? { wordlessStart } : {}), passed: true, state: STATE.second, by: `${BY.heard} (${h.model})`, why: `${fault}; its ${cameWords.length} words were placed by the word times of ${h.model}, at no cost (${SECOND_WAY.rule})`, characters, wordTimes: words3(wordTimes), came: { ...against, inside: out.length === 0, outside: out.map((w) => w.w) }, moved: { start: against.worstStart, end: against.worstEnd }, trimmed: fitted.trimmed, toolFault: fault, secondWay: { model: h.model, rule: SECOND_WAY.rule, tried: (second.hearings ?? []).map((x) => x.model) } };
       }

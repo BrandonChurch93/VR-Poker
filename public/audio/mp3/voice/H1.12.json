@@ -1,0 +1,358 @@
+{
+ "id": "H1.12",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "H1.12",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "H1.12.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[sputtering, then fair] Ahh! Cold! Okay, okay. I probably had that coming.",
+ "scene": {
+  "file": "audio/voice/source/H1.12.take1.remake.wav",
+  "start": 0,
+  "end": 5.41
+ },
+ "seconds": 5.41,
+ "words": {
+  "start": 0.96,
+  "end": 5.6
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.202,
+   "end": 1.202
+  },
+  {
+   "c": "A",
+   "start": 1.202,
+   "end": 1.242
+  },
+  {
+   "c": "h",
+   "start": 1.242,
+   "end": 1.282
+  },
+  {
+   "c": "h",
+   "start": 1.282,
+   "end": 1.302
+  },
+  {
+   "c": "!",
+   "start": 1.302,
+   "end": 1.302
+  },
+  {
+   "c": " ",
+   "start": 1.302,
+   "end": 1.643
+  },
+  {
+   "c": "C",
+   "start": 1.643,
+   "end": 1.843
+  },
+  {
+   "c": "o",
+   "start": 1.843,
+   "end": 1.924
+  },
+  {
+   "c": "l",
+   "start": 1.924,
+   "end": 2.004
+  },
+  {
+   "c": "d",
+   "start": 2.004,
+   "end": 2.044
+  },
+  {
+   "c": "!",
+   "start": 2.044,
+   "end": 2.044
+  },
+  {
+   "c": " ",
+   "start": 2.044,
+   "end": 2.565
+  },
+  {
+   "c": "O",
+   "start": 2.565,
+   "end": 2.645
+  },
+  {
+   "c": "k",
+   "start": 2.645,
+   "end": 2.725
+  },
+  {
+   "c": "a",
+   "start": 2.725,
+   "end": 2.785
+  },
+  {
+   "c": "y",
+   "start": 2.785,
+   "end": 2.805
+  },
+  {
+   "c": ",",
+   "start": 2.805,
+   "end": 2.805
+  },
+  {
+   "c": " ",
+   "start": 2.805,
+   "end": 3.066
+  },
+  {
+   "c": "o",
+   "start": 3.066,
+   "end": 3.146
+  },
+  {
+   "c": "k",
+   "start": 3.146,
+   "end": 3.246
+  },
+  {
+   "c": "a",
+   "start": 3.246,
+   "end": 3.306
+  },
+  {
+   "c": "y",
+   "start": 3.306,
+   "end": 3.326
+  },
+  {
+   "c": ".",
+   "start": 3.326,
+   "end": 3.326
+  },
+  {
+   "c": " ",
+   "start": 3.326,
+   "end": 3.887
+  },
+  {
+   "c": "I",
+   "start": 3.887,
+   "end": 3.907
+  },
+  {
+   "c": " ",
+   "start": 3.907,
+   "end": 4.128
+  },
+  {
+   "c": "p",
+   "start": 4.128,
+   "end": 4.168
+  },
+  {
+   "c": "r",
+   "start": 4.168,
+   "end": 4.228
+  },
+  {
+   "c": "o",
+   "start": 4.228,
+   "end": 4.288
+  },
+  {
+   "c": "b",
+   "start": 4.288,
+   "end": 4.328
+  },
+  {
+   "c": "a",
+   "start": 4.328,
+   "end": 4.368
+  },
+  {
+   "c": "b",
+   "start": 4.368,
+   "end": 4.428
+  },
+  {
+   "c": "l",
+   "start": 4.428,
+   "end": 4.488
+  },
+  {
+   "c": "y",
+   "start": 4.488,
+   "end": 4.508
+  },
+  {
+   "c": " ",
+   "start": 4.508,
+   "end": 4.568
+  },
+  {
+   "c": "h",
+   "start": 4.568,
+   "end": 4.609
+  },
+  {
+   "c": "a",
+   "start": 4.609,
+   "end": 4.649
+  },
+  {
+   "c": "d",
+   "start": 4.649,
+   "end": 4.689
+  },
+  {
+   "c": " ",
+   "start": 4.689,
+   "end": 4.749
+  },
+  {
+   "c": "t",
+   "start": 4.749,
+   "end": 4.769
+  },
+  {
+   "c": "h",
+   "start": 4.769,
+   "end": 4.809
+  },
+  {
+   "c": "a",
+   "start": 4.809,
+   "end": 4.829
+  },
+  {
+   "c": "t",
+   "start": 4.829,
+   "end": 4.869
+  },
+  {
+   "c": " ",
+   "start": 4.869,
+   "end": 4.929
+  },
+  {
+   "c": "c",
+   "start": 4.929,
+   "end": 5.009
+  },
+  {
+   "c": "o",
+   "start": 5.009,
+   "end": 5.029
+  },
+  {
+   "c": "m",
+   "start": 5.029,
+   "end": 5.109
+  },
+  {
+   "c": "i",
+   "start": 5.109,
+   "end": 5.129
+  },
+  {
+   "c": "n",
+   "start": 5.129,
+   "end": 5.15
+  },
+  {
+   "c": "g",
+   "start": 5.15,
+   "end": 5.19
+  },
+  {
+   "c": ".",
+   "start": 5.19,
+   "end": 5.19
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Ahh!",
+   "start": 1.202,
+   "end": 1.302
+  },
+  {
+   "w": "Cold!",
+   "start": 1.643,
+   "end": 2.044
+  },
+  {
+   "w": "Okay,",
+   "start": 2.565,
+   "end": 2.805
+  },
+  {
+   "w": "okay.",
+   "start": 3.066,
+   "end": 3.326
+  },
+  {
+   "w": "I",
+   "start": 3.887,
+   "end": 3.907
+  },
+  {
+   "w": "probably",
+   "start": 4.128,
+   "end": 4.508
+  },
+  {
+   "w": "had",
+   "start": 4.568,
+   "end": 4.689
+  },
+  {
+   "w": "that",
+   "start": 4.749,
+   "end": 4.869
+  },
+  {
+   "w": "coming.",
+   "start": 4.929,
+   "end": 5.19
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "421f4abbc3d58246",
+  "sound": {
+   "from": 0.02,
+   "to": 5.29
+  },
+  "firstWordAfterSound": 1.182,
+  "movedBy": {
+   "start": {
+    "w": "Ahh!",
+    "by": 0.242,
+    "timing": 0.96,
+    "tool": 1.202
+   },
+   "end": {
+    "w": "had",
+    "by": 0.049,
+    "timing": 4.64,
+    "tool": 4.689
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

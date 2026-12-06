@@ -1,0 +1,341 @@
+{
+ "id": "C10.06",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.C10.m02",
+ "take": "rest.C10.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[hopeful, quick] So now I only owe fifty?",
+ "scene": {
+  "file": "audio/voice/source/rest.C10.m02.take1.wav",
+  "start": 1.56,
+  "end": 3.325
+ },
+ "seconds": 1.765,
+ "words": {
+  "start": -0.2,
+  "end": 1.267
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.16,
+   "end": 0.16
+  },
+  {
+   "c": "S",
+   "start": 0.16,
+   "end": 0.221
+  },
+  {
+   "c": "o",
+   "start": 0.221,
+   "end": 0.261
+  },
+  {
+   "c": " ",
+   "start": 0.261,
+   "end": 0.361
+  },
+  {
+   "c": "n",
+   "start": 0.361,
+   "end": 0.441
+  },
+  {
+   "c": "o",
+   "start": 0.441,
+   "end": 0.461
+  },
+  {
+   "c": "w",
+   "start": 0.461,
+   "end": 0.481
+  },
+  {
+   "c": " ",
+   "start": 0.481,
+   "end": 0.622
+  },
+  {
+   "c": "I",
+   "start": 0.622,
+   "end": 0.642
+  },
+  {
+   "c": " ",
+   "start": 0.642,
+   "end": 0.742
+  },
+  {
+   "c": "o",
+   "start": 0.742,
+   "end": 0.762
+  },
+  {
+   "c": "n",
+   "start": 0.762,
+   "end": 0.842
+  },
+  {
+   "c": "l",
+   "start": 0.842,
+   "end": 0.882
+  },
+  {
+   "c": "y",
+   "start": 0.882,
+   "end": 0.903
+  },
+  {
+   "c": " ",
+   "start": 0.903,
+   "end": 0.983
+  },
+  {
+   "c": "o",
+   "start": 0.983,
+   "end": 1.023
+  },
+  {
+   "c": "w",
+   "start": 1.023,
+   "end": 1.063
+  },
+  {
+   "c": "e",
+   "start": 1.063,
+   "end": 1.083
+  },
+  {
+   "c": " ",
+   "start": 1.083,
+   "end": 1.163
+  },
+  {
+   "c": "f",
+   "start": 1.163,
+   "end": 1.244
+  },
+  {
+   "c": "i",
+   "start": 1.244,
+   "end": 1.264
+  },
+  {
+   "c": "f",
+   "start": 1.264,
+   "end": 1.364
+  },
+  {
+   "c": "t",
+   "start": 1.364,
+   "end": 1.444
+  },
+  {
+   "c": "y",
+   "start": 1.444,
+   "end": 1.464
+  },
+  {
+   "c": "?",
+   "start": 1.464,
+   "end": 1.464
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "So",
+   "start": 0.16,
+   "end": 0.261
+  },
+  {
+   "w": "now",
+   "start": 0.361,
+   "end": 0.481
+  },
+  {
+   "w": "I",
+   "start": 0.622,
+   "end": 0.642
+  },
+  {
+   "w": "only",
+   "start": 0.742,
+   "end": 0.903
+  },
+  {
+   "w": "owe",
+   "start": 0.983,
+   "end": 1.083
+  },
+  {
+   "w": "fifty?",
+   "start": 1.163,
+   "end": 1.464
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "5927d167d92cd4f6",
+  "sound": {
+   "from": 0.03,
+   "to": 1.66
+  },
+  "firstWordAfterSound": 0.13,
+  "movedBy": {
+   "start": {
+    "w": "So",
+    "by": 0.36,
+    "timing": -0.2,
+    "tool": 0.16
+   },
+   "end": {
+    "w": "owe",
+    "by": 0.323,
+    "timing": 0.76,
+    "tool": 1.083
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "So"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.24,
+   "end": -0.2
+  },
+  {
+   "c": "S",
+   "start": -0.2,
+   "end": -0.12
+  },
+  {
+   "c": "o",
+   "start": -0.12,
+   "end": -0.04
+  },
+  {
+   "c": " ",
+   "start": -0.04,
+   "end": 0.04
+  },
+  {
+   "c": "n",
+   "start": 0.04,
+   "end": 0.093
+  },
+  {
+   "c": "o",
+   "start": 0.093,
+   "end": 0.147
+  },
+  {
+   "c": "w",
+   "start": 0.147,
+   "end": 0.2
+  },
+  {
+   "c": " ",
+   "start": 0.2,
+   "end": 0.28
+  },
+  {
+   "c": "I",
+   "start": 0.28,
+   "end": 0.36
+  },
+  {
+   "c": " ",
+   "start": 0.36,
+   "end": 0.48
+  },
+  {
+   "c": "o",
+   "start": 0.48,
+   "end": 0.51
+  },
+  {
+   "c": "n",
+   "start": 0.51,
+   "end": 0.54
+  },
+  {
+   "c": "l",
+   "start": 0.54,
+   "end": 0.57
+  },
+  {
+   "c": "y",
+   "start": 0.57,
+   "end": 0.6
+  },
+  {
+   "c": " ",
+   "start": 0.6,
+   "end": 0.68
+  },
+  {
+   "c": "o",
+   "start": 0.68,
+   "end": 0.707
+  },
+  {
+   "c": "w",
+   "start": 0.707,
+   "end": 0.733
+  },
+  {
+   "c": "e",
+   "start": 0.733,
+   "end": 0.76
+  },
+  {
+   "c": " ",
+   "start": 0.76,
+   "end": 0.84
+  },
+  {
+   "c": "f",
+   "start": 0.84,
+   "end": 1.04
+  },
+  {
+   "c": "i",
+   "start": 1.04,
+   "end": 1.09
+  },
+  {
+   "c": "f",
+   "start": 1.09,
+   "end": 1.14
+  },
+  {
+   "c": "t",
+   "start": 1.14,
+   "end": 1.19
+  },
+  {
+   "c": "y",
+   "start": 1.19,
+   "end": 1.24
+  },
+  {
+   "c": "?",
+   "start": 1.24,
+   "end": 1.267
+  }
+ ]
+}

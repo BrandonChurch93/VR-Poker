@@ -1,6 +1,40 @@
 {
-  "rows": 205,
-  "withFile": 364,
+  "rows": 276,
+  "withFile": 492,
+  "first": [
+    {
+      "id": "B5.02",
+      "word": "twenty's",
+      "written": "20's",
+      "note": "the tool wrote the number in figures"
+    },
+    {
+      "id": "B9.06",
+      "word": "Lou's",
+      "written": "Lose",
+      "note": "the tool wrote another word of English"
+    },
+    {
+      "id": "C6.04",
+      "wordlessStart": true,
+      "rule": "the lead's mail B1082 (1), Dec 5, 2026",
+      "reading": {
+        "start": 0.03,
+        "end": 2.02,
+        "bursts": 1,
+        "lengths": [
+          1.96
+        ],
+        "gaps": [],
+        "widest": 0,
+        "levelDb": -22.5,
+        "wordsStart": 2.02,
+        "wordsEnd": 3.46,
+        "wordsLevelDb": -17,
+        "heard": "Hahaha"
+      }
+    }
+  ],
   "list": [
     {
       "id": "A1.01",
@@ -87,6 +121,18 @@
       "reasons": [
         "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"you.\" (score 0, at 1.489 to 1.549 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
         "the first word starts late after the file's first sound (Decision B48): \"Forty\" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "A3.19",
+      "speaker": "Sal",
+      "spoken": "Sixty to you.",
+      "files": [
+        "public/audio/opus/voice/A3.19.ogg",
+        "public/audio/mp3/voice/A3.19.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Sixty\" starts at 0.17 s, the file sounds from 0.03 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     },
     {
@@ -480,6 +526,18 @@
       ]
     },
     {
+      "id": "A7.21",
+      "speaker": "Sal",
+      "spoken": "Dead even, split it.",
+      "files": [
+        "public/audio/opus/voice/A7.21.ogg",
+        "public/audio/mp3/voice/A7.21.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Dead\" starts at 0.202 s, the file sounds from 0.03 s, 0.172 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
       "id": "A8.03",
       "speaker": "Sal",
       "spoken": "Pair for the new guy.",
@@ -515,6 +573,30 @@
       "reasons": [
         "a voice row held by its peak (Decision B50): the file that ships measures -20.6 LUFS with its loudest sample at -1.3 dB. To reach mix.voiceLufs (-19) it would be turned up 1.6 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.3 dB. It plays 1.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
         "the first word starts late after the file's first sound (Decision B48): \"Full\" starts at 0.281 s, the file sounds from 0.03 s, 0.251 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "A8.12",
+      "speaker": "Sal",
+      "spoken": "Four of a kind. Who dealt this? Nobody answer that.",
+      "files": [
+        "public/audio/opus/voice/A8.12.ogg",
+        "public/audio/mp3/voice/A8.12.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Four\" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "A8.13",
+      "speaker": "Sal",
+      "spoken": "Straight flush, in my bar. Somebody check his sleeves!",
+      "files": [
+        "public/audio/opus/voice/A8.13.ogg",
+        "public/audio/mp3/voice/A8.13.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Straight\" starts at 0.281 s, the file sounds from 0.03 s, 0.251 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     },
     {
@@ -788,6 +870,19 @@
       ]
     },
     {
+      "id": "A10.23",
+      "speaker": "Sal",
+      "spoken": "Bah.",
+      "files": [
+        "public/audio/opus/voice/A10.23.ogg",
+        "public/audio/mp3/voice/A10.23.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Bah.\"; small.en heard \"BWAH!\"; medium.en heard \"Bleh!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+        "the first word starts late after the file's first sound (Decision B48): \"Bah.\" starts at 0.162 s, the file sounds from 0.03 s, 0.132 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
       "id": "A10.27",
       "speaker": "Vince",
       "spoken": "Hm.",
@@ -812,6 +907,18 @@
         "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Aw, man.\"; small.en heard \"Oh, man.\"; medium.en heard \"Oh, man...\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
         "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"Aw,\" (score 0.011, at 0.382 to 0.745 s), \"man.\" (score 0.001, at 1.228 to 1.288 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
         "its first take, shipped because its one remake was not kept (kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026): not marked failed and not silent. A10.30: the row \"Aw, man.\"; small.en heard \"Oh, man.\"; medium.en heard \"Oh, man...\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake) (STATED by a tool). UNKNOWN to the build which word is said"
+      ]
+    },
+    {
+      "id": "A10.35",
+      "speaker": "Sal",
+      "spoken": "That was my money. That was all my money.",
+      "files": [
+        "public/audio/opus/voice/A10.35.ogg",
+        "public/audio/mp3/voice/A10.35.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"That\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     },
     {
@@ -1046,6 +1153,32 @@
       ]
     },
     {
+      "id": "B2.15",
+      "speaker": "Sal",
+      "spoken": "Three in a row. Nobody's that lucky.",
+      "files": [
+        "public/audio/opus/voice/B2.15.ogg",
+        "public/audio/mp3/voice/B2.15.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -23.6 LUFS with its loudest sample at -1.2 dB. To reach mix.voiceLufs (-19) it would be turned up 4.6 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.2 dB. It plays 4.4 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+        "the first word starts late after the file's first sound (Decision B48): \"Three\" starts at 0.241 s, the file sounds from 0.03 s, 0.211 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "B2.r01",
+      "speaker": "Sal",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/B2.r01.ogg",
+        "public/audio/mp3/voice/B2.r01.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -24.9 LUFS with its loudest sample at -5.8 dB. To reach mix.voiceLufs (-19) it would be turned up 5.9 dB; mix.truePeakMaxDb (-1) lets it be turned up 4.8 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.37 s long; 2 bursts of 0.71, 0.07 s, gaps of 0.15 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
       "id": "B3.01",
       "speaker": "Donnie",
       "spoken": "Tough break, pal.",
@@ -1067,6 +1200,20 @@
       ],
       "reasons": [
         "the first word starts late after the file's first sound (Decision B48): \"Should\" starts at 1.24 s, the file sounds from 0.03 s, 1.21 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "B5.02",
+      "speaker": "Sal",
+      "spoken": "Easy, twenty's the bet. Nobody needs a hero.",
+      "files": [
+        "public/audio/opus/voice/B5.02.ogg",
+        "public/audio/mp3/voice/B5.02.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Easy, twenty's the bet. Nobody needs a hero.\"; small.en heard \"Easy. 20's the bet. Nobody needs a hero.\"; medium.en heard \"Easy. 20's the bet. Nobody needs a hero.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+        "the first word starts late after the file's first sound (Decision B48): \"Easy,\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again",
+        "its first take, shipped because its one remake was not kept (kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026): not marked failed and not silent. B5.02: the row \"Easy, twenty's the bet. Nobody needs a hero.\"; small.en heard \"Easy. 20's the bet. Nobody needs a hero.\"; medium.en heard \"Easy. 20's the bet. Nobody needs a hero.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake) (STATED by a tool). UNKNOWN to the build which word is said"
       ]
     },
     {
@@ -1158,6 +1305,18 @@
       ]
     },
     {
+      "id": "B7.07",
+      "speaker": "Donnie",
+      "spoken": "I'm not looking, I'm not looking... okay, I looked.",
+      "files": [
+        "public/audio/opus/voice/B7.07.ogg",
+        "public/audio/mp3/voice/B7.07.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"I'm\" starts at 0.18 s, the file sounds from 0.03 s, 0.15 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
       "id": "B7.17",
       "speaker": "Vince",
       "spoken": "Raise. No reason.",
@@ -1168,6 +1327,55 @@
       "reasons": [
         "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Raise. No reason.\"; small.en heard \"Race. No reason.\"; medium.en heard \"Race. No reason.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
         "its first take, shipped because its one remake was not kept (kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026): not marked failed and not silent. B7.17: the row \"Raise. No reason.\"; small.en heard \"Race. No reason.\"; medium.en heard \"Race. No reason.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake) (STATED by a tool). UNKNOWN to the build which word is said"
+      ]
+    },
+    {
+      "id": "B8.11",
+      "speaker": "Sal",
+      "spoken": "Once is curious, twice is cheating. There's no third.",
+      "files": [
+        "public/audio/opus/voice/B8.11.ogg",
+        "public/audio/mp3/voice/B8.11.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Once\" starts at 0.301 s, the file sounds from 0.03 s, 0.271 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "B9.05",
+      "speaker": "Vince",
+      "spoken": "Lou used to do that.",
+      "files": [
+        "public/audio/opus/voice/B9.05.ogg",
+        "public/audio/mp3/voice/B9.05.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Lou used to do that.\"; small.en heard \"Lowe used to do that.\"; medium.en heard \"Lo used to do that.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+      ]
+    },
+    {
+      "id": "B9.06",
+      "speaker": "Sal",
+      "spoken": "Lou's in Florida now.",
+      "files": [
+        "public/audio/opus/voice/B9.06.ogg",
+        "public/audio/mp3/voice/B9.06.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Lou's in Florida now.\"; small.en heard \"Lose in Florida now.\"; medium.en heard \"Lose in Florida now.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+        "its first take, shipped because its one remake was not kept (kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026): not marked failed and not silent. B9.06: the row \"Lou's in Florida now.\"; small.en heard \"Lose in Florida now.\"; medium.en heard \"Lose in Florida now.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake) (STATED by a tool). UNKNOWN to the build which word is said"
+      ]
+    },
+    {
+      "id": "B9.07",
+      "speaker": "Vince",
+      "spoken": "That's mine, I counted it.",
+      "files": [
+        "public/audio/opus/voice/B9.07.ogg",
+        "public/audio/mp3/voice/B9.07.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"That's\" starts at 0.182 s, the file sounds from 0.02 s, 0.162 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     },
     {
@@ -1219,6 +1427,67 @@
       ]
     },
     {
+      "id": "B12.12",
+      "speaker": "Sal",
+      "spoken": "Damn! He keeps the car!",
+      "files": [
+        "public/audio/opus/voice/B12.12.ogg",
+        "public/audio/mp3/voice/B12.12.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Damn!\" starts at 1.484 s, the file sounds from 0.02 s, 1.464 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "B12.13",
+      "speaker": "Donnie",
+      "spoken": "Yes! Pal, you're driving me home!",
+      "files": [
+        "public/audio/opus/voice/B12.13.ogg",
+        "public/audio/mp3/voice/B12.13.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Yes!\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "B12.14",
+      "speaker": "Vince",
+      "spoken": "Shame. I'd already picked a color.",
+      "files": [
+        "public/audio/opus/voice/B12.14.ogg",
+        "public/audio/mp3/voice/B12.14.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Shame. I'd already picked a color.\"; small.en heard \"Shane, I'd already picked a color.\"; medium.en heard \"Shane, I'd already picked a color.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+        "the first word starts late after the file's first sound (Decision B48): \"Shame.\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "B12.16",
+      "speaker": "Donnie",
+      "spoken": "I'll call you a cab. You got cab money? Right.",
+      "files": [
+        "public/audio/opus/voice/B12.16.ogg",
+        "public/audio/mp3/voice/B12.16.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -21.7 LUFS with its loudest sample at -1.8 dB. To reach mix.voiceLufs (-19) it would be turned up 2.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.8 dB. It plays 1.9 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+      ]
+    },
+    {
+      "id": "B12.19",
+      "speaker": "Sal",
+      "spoken": "No keys? Then it's good night, new guy.",
+      "files": [
+        "public/audio/opus/voice/B12.19.ogg",
+        "public/audio/mp3/voice/B12.19.mp3"
+      ],
+      "reasons": [
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"guy.\" (score 0.001, at 2.539 to 2.599 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+      ]
+    },
+    {
       "id": "B13.05",
       "speaker": "Sal",
       "spoken": "You tried to bluff me? I invented lying.",
@@ -1240,6 +1509,18 @@
       ],
       "reasons": [
         "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool placed 6 of 7 words; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+      ]
+    },
+    {
+      "id": "C2.09",
+      "speaker": "Sal",
+      "spoken": "Little more... little more... I'll say when. When!",
+      "files": [
+        "public/audio/opus/voice/C2.09.ogg",
+        "public/audio/mp3/voice/C2.09.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Little\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     },
     {
@@ -1307,6 +1588,57 @@
       ]
     },
     {
+      "id": "C5.05",
+      "speaker": "Vince",
+      "spoken": "You'll pour me another.",
+      "files": [
+        "public/audio/opus/voice/C5.05.ogg",
+        "public/audio/mp3/voice/C5.05.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"You'll\" starts at 0.848 s, the file sounds from 0.03 s, 0.818 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "C6.04",
+      "speaker": "Donnie",
+      "spoken": "Right off the head!",
+      "files": [
+        "public/audio/opus/voice/C6.04.ogg",
+        "public/audio/mp3/voice/C6.04.mp3"
+      ],
+      "reasons": [
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"head!\" (score 0.003, at 3.359 to 3.439 s): its own score for the word is under 0.1; its 4 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words",
+        "the first word starts late after the file's first sound (Decision B48): \"Right\" starts at 2.02 s, the file sounds from 0.03 s, 1.99 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again",
+        "a spoken row whose file starts with a sound that is no word of it (the lead's mail B1082 (1), Dec 5, 2026): from 0.030 to 2.020 s, before the row's first word (MEASURED: the file's first sounding slice, and the first word's start as placed), small.en wrote \"Hahaha\" (STATED by a tool, not a hearing). The row's words were placed after it by that hearing's word times. UNKNOWN to the build what the sound is"
+      ]
+    },
+    {
+      "id": "C6.07",
+      "speaker": "Vince",
+      "spoken": "Don't.",
+      "files": [
+        "public/audio/opus/voice/C6.07.ogg",
+        "public/audio/mp3/voice/C6.07.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -25 LUFS with its loudest sample at -5.7 dB. To reach mix.voiceLufs (-19) it would be turned up 6 dB; mix.truePeakMaxDb (-1) lets it be turned up 4.7 dB. It plays 1.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+        "the first word starts late after the file's first sound (Decision B48): \"Don't.\" starts at 2.01 s, the file sounds from 0.03 s, 1.98 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "C6.11",
+      "speaker": "Donnie",
+      "spoken": "Hey! Okay, you asked for it.",
+      "files": [
+        "public/audio/opus/voice/C6.11.ogg",
+        "public/audio/mp3/voice/C6.11.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Hey!\" starts at 0.302 s, the file sounds from 0.03 s, 0.272 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
       "id": "C7.02",
       "speaker": "Sal",
       "spoken": "Wrong game, new guy.",
@@ -1352,6 +1684,67 @@
       ],
       "reasons": [
         "a row with no word, made inside its scene and sent as its bracket and the filler (the lead's mails B597 and B612 (2), Dec 5, 2026): 0.52 s long; 1 burst of 0.30 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
+      "id": "C9.04",
+      "speaker": "Vince",
+      "spoken": "I quit.",
+      "files": [
+        "public/audio/opus/voice/C9.04.ogg",
+        "public/audio/mp3/voice/C9.04.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"I quit.\"; small.en heard \"I quit.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+        "the second saying of its take ships, by the kit's rule (the stretch the service's letters lie in; kit/addenda/009, section 6). The first saying is the other choice, at no call: audio/voice/cuts/other/C9.04.wav (1.07 s), not shipped; it held every measure of B544 (3) (MEASURED) and small.en wrote \"I quit.\", medium.en wrote \"I quit.\" for it (STATED by a tool, not a hearing). UNKNOWN to the build how either sounds. Brandon to say which he would rather have (the lead's mail B1003 (2), Dec 5, 2026)"
+      ]
+    },
+    {
+      "id": "C10.01",
+      "speaker": "Sal",
+      "spoken": "Finally, somebody paying me.",
+      "files": [
+        "public/audio/opus/voice/C10.01.ogg",
+        "public/audio/mp3/voice/C10.01.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Finally,\" starts at 0.21 s, the file sounds from 0.03 s, 0.18 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "C10.05",
+      "speaker": "Vince",
+      "spoken": "For the kid's debt.",
+      "files": [
+        "public/audio/opus/voice/C10.05.ogg",
+        "public/audio/mp3/voice/C10.05.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"For the kid's debt.\"; small.en heard \"for the kids dead.\"; medium.en heard \"for the kids dead.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended"
+      ]
+    },
+    {
+      "id": "C10.06",
+      "speaker": "Donnie",
+      "spoken": "So now I only owe fifty?",
+      "files": [
+        "public/audio/opus/voice/C10.06.ogg",
+        "public/audio/mp3/voice/C10.06.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"So\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "C10.06a",
+      "speaker": "Vince",
+      "spoken": "Sixty. That was interest.",
+      "files": [
+        "public/audio/opus/voice/C10.06a.ogg",
+        "public/audio/mp3/voice/C10.06a.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Sixty.\" starts at 0.201 s, the file sounds from 0.03 s, 0.171 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     },
     {
@@ -1449,6 +1842,18 @@
       ],
       "reasons": [
         "the first word starts late after the file's first sound (Decision B48): \"Okay,\" starts at 0.582 s, the file sounds from 0.03 s, 0.552 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "C14.07",
+      "speaker": "Vince",
+      "spoken": "The jacket. No.",
+      "files": [
+        "public/audio/opus/voice/C14.07.ogg",
+        "public/audio/mp3/voice/C14.07.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -25 LUFS with its loudest sample at -5.9 dB. To reach mix.voiceLufs (-19) it would be turned up 6 dB; mix.truePeakMaxDb (-1) lets it be turned up 4.9 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
       ]
     },
     {
@@ -2087,6 +2492,18 @@
       ]
     },
     {
+      "id": "D5.05a",
+      "speaker": "Vince",
+      "spoken": "Don't ruin it.",
+      "files": [
+        "public/audio/opus/voice/D5.05a.ogg",
+        "public/audio/mp3/voice/D5.05a.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Don't\" starts at 0.162 s, the file sounds from 0.03 s, 0.132 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
       "id": "D5.08",
       "speaker": "Vince",
       "spoken": "Kid, you're humming.",
@@ -2233,6 +2650,18 @@
       ]
     },
     {
+      "id": "E3.02",
+      "speaker": "Sal",
+      "spoken": "New guy — not so new anymore.",
+      "files": [
+        "public/audio/opus/voice/E3.02.ogg",
+        "public/audio/mp3/voice/E3.02.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"New\" starts at 0.87 s, the file sounds from 0.03 s, 0.84 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
       "id": "E4.06",
       "speaker": "Donnie",
       "spoken": "I told you he's alright!",
@@ -2269,6 +2698,42 @@
       ]
     },
     {
+      "id": "E5.01",
+      "speaker": "Sal",
+      "spoken": "Careful, I've seen your work.",
+      "files": [
+        "public/audio/opus/voice/E5.01.ogg",
+        "public/audio/mp3/voice/E5.01.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -21.2 LUFS with its loudest sample at -1.7 dB. To reach mix.voiceLufs (-19) it would be turned up 2.2 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.7 dB. It plays 1.5 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+      ]
+    },
+    {
+      "id": "E5.02",
+      "speaker": "Donnie",
+      "spoken": "Everybody lift your cards, he's pouring.",
+      "files": [
+        "public/audio/opus/voice/E5.02.ogg",
+        "public/audio/mp3/voice/E5.02.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Everybody\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "E5.04",
+      "speaker": "Sal",
+      "spoken": "Don't you dare.",
+      "files": [
+        "public/audio/opus/voice/E5.04.ogg",
+        "public/audio/mp3/voice/E5.04.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Don't\" starts at 1.52 s, the file sounds from 0.02 s, 1.5 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
       "id": "E5.09",
       "speaker": "Vince",
       "spoken": "I didn't laugh.",
@@ -2278,6 +2743,18 @@
       ],
       "reasons": [
         "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.194 s, the file sounds from 0.03 s, 0.164 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "E8.06",
+      "speaker": "Sal",
+      "spoken": "I am not puffing!",
+      "files": [
+        "public/audio/opus/voice/E8.06.ogg",
+        "public/audio/mp3/voice/E8.06.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     },
     {
@@ -2419,6 +2896,19 @@
       ]
     },
     {
+      "id": "F1.26",
+      "speaker": "Vince",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.26.ogg",
+        "public/audio/mp3/voice/F1.26.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.59 s long; 1 burst of 0.15 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it",
+        "its one third take, bought with other words in its bracket, \"[dry] Hah!\", after its take and its remake each came as two sounds (the lead's mails B953 (2) and B979 (3), Dec 5, 2026; B979 (3): kept only if the tool does not name it stop-start). MEASURED: 1 burst, 0.15 s of sound in a file of 0.59 s; that is under the 0.30 s the lead's rule for a stretch cut from a take of two asks (B937 (2)), which is not the rule of this take. UNKNOWN to the build how it sounds; no fourth take is bought. Brandon to say"
+      ]
+    },
+    {
       "id": "F1.27",
       "speaker": "Vince",
       "spoken": "",
@@ -2509,6 +2999,236 @@
       ]
     },
     {
+      "id": "G1.02",
+      "speaker": "Sal",
+      "spoken": "With what? I don't do credit. Ask the kid.",
+      "files": [
+        "public/audio/opus/voice/G1.02.ogg",
+        "public/audio/mp3/voice/G1.02.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -21.4 LUFS with its loudest sample at -1.8 dB. To reach mix.voiceLufs (-19) it would be turned up 2.4 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.8 dB. It plays 1.6 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G2.06",
+      "speaker": "Sal",
+      "spoken": "Those are the honest ones. The other ones aren't on the card.",
+      "files": [
+        "public/audio/opus/voice/G2.06.ogg",
+        "public/audio/mp3/voice/G2.06.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -20.6 LUFS with its loudest sample at -1 dB. To reach mix.voiceLufs (-19) it would be turned up 1.6 dB; mix.truePeakMaxDb (-1) lets it be turned up 0 dB. It plays 1.6 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G2.07",
+      "speaker": "Donnie",
+      "spoken": "A new bowl! When did we ever get a new bowl?",
+      "files": [
+        "public/audio/opus/voice/G2.07.ogg",
+        "public/audio/mp3/voice/G2.07.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"A\" starts at 0.682 s, the file sounds from 0.03 s, 0.652 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G3.01",
+      "speaker": "Sal",
+      "spoken": "Darts — the board's on the wall. I'm not the board.",
+      "files": [
+        "public/audio/opus/voice/G3.01.ogg",
+        "public/audio/mp3/voice/G3.01.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Darts\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G3.07",
+      "speaker": "Donnie",
+      "spoken": "A pinky ball! Pal — over here! I'm open!",
+      "files": [
+        "public/audio/opus/voice/G3.07.ogg",
+        "public/audio/mp3/voice/G3.07.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"A\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G3.15",
+      "speaker": "Vince",
+      "spoken": "I'll hold on to that.",
+      "files": [
+        "public/audio/opus/voice/G3.15.ogg",
+        "public/audio/mp3/voice/G3.15.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"I'll\" starts at 0.243 s, the file sounds from 0.03 s, 0.213 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G3.17",
+      "speaker": "Donnie",
+      "spoken": "That's my tape! Pal, you bought my tape!",
+      "files": [
+        "public/audio/opus/voice/G3.17.ogg",
+        "public/audio/mp3/voice/G3.17.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"That's\" starts at 0.12 s, the file sounds from 0.01 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G3.20",
+      "speaker": "Sal",
+      "spoken": "Turn it down.",
+      "files": [
+        "public/audio/opus/voice/G3.20.ogg",
+        "public/audio/mp3/voice/G3.20.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -21 LUFS with its loudest sample at -1.7 dB. To reach mix.voiceLufs (-19) it would be turned up 2 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.7 dB. It plays 1.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+        "the first word starts late after the file's first sound (Decision B48): \"Turn\" starts at 0.824 s, the file sounds from 0.03 s, 0.794 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G3.22",
+      "speaker": "Donnie",
+      "spoken": "Hey! It was just getting to the good part!",
+      "files": [
+        "public/audio/opus/voice/G3.22.ogg",
+        "public/audio/mp3/voice/G3.22.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Hey!\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G4.01",
+      "speaker": "Donnie",
+      "spoken": "Is that my hairspray?",
+      "files": [
+        "public/audio/opus/voice/G4.01.ogg",
+        "public/audio/mp3/voice/G4.01.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Is\" starts at 0.141 s, the file sounds from 0.02 s, 0.121 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G4.02",
+      "speaker": "Sal",
+      "spoken": "Not anymore.",
+      "files": [
+        "public/audio/opus/voice/G4.02.ogg",
+        "public/audio/mp3/voice/G4.02.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Not\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G4.08",
+      "speaker": "Sal",
+      "spoken": "I already had a light.",
+      "files": [
+        "public/audio/opus/voice/G4.08.ogg",
+        "public/audio/mp3/voice/G4.08.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -26.7 LUFS with its loudest sample at -7.6 dB. To reach mix.voiceLufs (-19) it would be turned up 7.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 6.6 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+        "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 1.25 s, the file sounds from 0.03 s, 1.22 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G4.13",
+      "speaker": "Donnie",
+      "spoken": "Everybody looks so cool right now.",
+      "files": [
+        "public/audio/opus/voice/G4.13.ogg",
+        "public/audio/mp3/voice/G4.13.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Everybody\" starts at 0.12 s, the file sounds from 0.01 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G4.14",
+      "speaker": "Vince",
+      "spoken": "I can't see my cards.",
+      "files": [
+        "public/audio/opus/voice/G4.14.ogg",
+        "public/audio/mp3/voice/G4.14.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.201 s, the file sounds from 0.03 s, 0.171 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G4.15",
+      "speaker": "Sal",
+      "spoken": "Fireworks — I never sold you those. We never met.",
+      "files": [
+        "public/audio/opus/voice/G4.15.ogg",
+        "public/audio/mp3/voice/G4.15.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Fireworks\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G4.16",
+      "speaker": "Donnie",
+      "spoken": "Get down! Get... oh. It's the little ones.",
+      "files": [
+        "public/audio/opus/voice/G4.16.ogg",
+        "public/audio/mp3/voice/G4.16.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Get down! Get... oh. It's the little ones.\"; small.en heard \"Get down! It's the little ones.\"; medium.en heard \"GET DOWN! Get- Ugh, it's the little ones.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+      ]
+    },
+    {
+      "id": "G4.17",
+      "speaker": "Vince",
+      "spoken": "Are we playing?",
+      "files": [
+        "public/audio/opus/voice/G4.17.ogg",
+        "public/audio/mp3/voice/G4.17.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Are\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G4.20",
+      "speaker": "Vince",
+      "spoken": "Buy another.",
+      "files": [
+        "public/audio/opus/voice/G4.20.ogg",
+        "public/audio/mp3/voice/G4.20.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Buy\" starts at 0.3 s, the file sounds from 0.03 s, 0.27 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G4.22",
+      "speaker": "Sal",
+      "spoken": "That was lit.",
+      "files": [
+        "public/audio/opus/voice/G4.22.ogg",
+        "public/audio/mp3/voice/G4.22.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"That\" starts at 1.31 s, the file sounds from 0.03 s, 1.28 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
       "id": "G4.23",
       "speaker": "Vince",
       "spoken": "Brisk.",
@@ -2518,6 +3238,188 @@
       ],
       "reasons": [
         "the first word starts late after the file's first sound (Decision B48): \"Brisk.\" starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G5.03",
+      "speaker": "Donnie",
+      "spoken": "Not the back! Pal, the back is the whole look!",
+      "files": [
+        "public/audio/opus/voice/G5.03.ogg",
+        "public/audio/mp3/voice/G5.03.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Not\" starts at 0.721 s, the file sounds from 0.03 s, 0.691 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G5.04",
+      "speaker": "Sal",
+      "spoken": "Kid, you're gonna want a hat.",
+      "files": [
+        "public/audio/opus/voice/G5.04.ogg",
+        "public/audio/mp3/voice/G5.04.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Kid,\" starts at 1.735 s, the file sounds from 0.02 s, 1.715 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G5.05",
+      "speaker": "Donnie",
+      "spoken": "Eight months! That was eight months!",
+      "files": [
+        "public/audio/opus/voice/G5.05.ogg",
+        "public/audio/mp3/voice/G5.05.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Eight\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G5.06",
+      "speaker": "Vince",
+      "spoken": "Even it up.",
+      "files": [
+        "public/audio/opus/voice/G5.06.ogg",
+        "public/audio/mp3/voice/G5.06.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Even\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G5.13",
+      "speaker": "Sal",
+      "spoken": "What is that? What's... is that hair? That's hair!",
+      "files": [
+        "public/audio/opus/voice/G5.13.ogg",
+        "public/audio/mp3/voice/G5.13.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"What\" starts at 0.743 s, the file sounds from 0.03 s, 0.713 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G5.17",
+      "speaker": "Vince",
+      "spoken": "I have hair.",
+      "files": [
+        "public/audio/opus/voice/G5.17.ogg",
+        "public/audio/mp3/voice/G5.17.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "G5.r01",
+      "speaker": "Sal",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/G5.r01.ogg",
+        "public/audio/mp3/voice/G5.r01.mp3"
+      ],
+      "reasons": [
+        "a row with no word, made inside its scene and sent as its bracket and the filler (the lead's mails B597 and B612 (2), Dec 5, 2026): 3.29 s long; 1 burst of 3.15 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
+      "id": "G5.r02",
+      "speaker": "Vince",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/G5.r02.ogg",
+        "public/audio/mp3/voice/G5.r02.mp3"
+      ],
+      "reasons": [
+        "a row with no word, made inside its scene and sent as its bracket and the filler (the lead's mails B597 and B612 (2), Dec 5, 2026): 0.76 s long; 1 burst of 0.49 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+      ]
+    },
+    {
+      "id": "H1.01",
+      "speaker": "Sal",
+      "spoken": "You get one. That was the one.",
+      "files": [
+        "public/audio/opus/voice/H1.01.ogg",
+        "public/audio/mp3/voice/H1.01.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -24.9 LUFS with its loudest sample at -4.5 dB. To reach mix.voiceLufs (-19) it would be turned up 5.9 dB; mix.truePeakMaxDb (-1) lets it be turned up 3.5 dB. It plays 2.4 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+      ]
+    },
+    {
+      "id": "H1.03",
+      "speaker": "Donnie",
+      "spoken": "Ow! What did I do... what did I do this time?",
+      "files": [
+        "public/audio/opus/voice/H1.03.ogg",
+        "public/audio/mp3/voice/H1.03.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Ow!\" starts at 0.361 s, the file sounds from 0.03 s, 0.331 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "H1.05",
+      "speaker": "Vince",
+      "spoken": "Slow.",
+      "files": [
+        "public/audio/opus/voice/H1.05.ogg",
+        "public/audio/mp3/voice/H1.05.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Slow.\" starts at 0.163 s, the file sounds from 0.03 s, 0.133 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again",
+        "a one-word take with a short sound after its word (MEASURED): 0.890 s of sound, a silence of 0.270 s, then 0.010 s of sound; less than 0.1 s is not counted as a second saying of the word (the lead's ruling B559, Dec 5, 2026, 2:34 AM MT, point 3; the number is the sound owner's). UNKNOWN what the short sound is"
+      ]
+    },
+    {
+      "id": "H1.08",
+      "speaker": "Vince",
+      "spoken": "We're not there yet.",
+      "files": [
+        "public/audio/opus/voice/H1.08.ogg",
+        "public/audio/mp3/voice/H1.08.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"We're\" starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "H1.09",
+      "speaker": "Donnie",
+      "spoken": "Thanks, pal, I needed that.",
+      "files": [
+        "public/audio/opus/voice/H1.09.ogg",
+        "public/audio/mp3/voice/H1.09.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Thanks,\" starts at 0.16 s, the file sounds from 0.02 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "H1.12",
+      "speaker": "Donnie",
+      "spoken": "Ahh! Cold! Okay, okay. I probably had that coming.",
+      "files": [
+        "public/audio/opus/voice/H1.12.ogg",
+        "public/audio/mp3/voice/H1.12.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Ahh!\" starts at 1.202 s, the file sounds from 0.02 s, 1.182 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "H1.15",
+      "speaker": "Sal",
+      "spoken": "New rule. Nobody touches the hair.",
+      "files": [
+        "public/audio/opus/voice/H1.15.ogg",
+        "public/audio/mp3/voice/H1.15.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -20.3 LUFS with its loudest sample at -1 dB. To reach mix.voiceLufs (-19) it would be turned up 1.3 dB; mix.truePeakMaxDb (-1) lets it be turned up 0 dB. It plays 1.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+        "the first word starts late after the file's first sound (Decision B48): \"New\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     }
   ],
