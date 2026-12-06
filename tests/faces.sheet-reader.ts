@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 
@@ -337,6 +338,7 @@ export interface MouthColumnReading {
 }
 
 export interface HeadPicturePair {
+  glbPath: string;
   head: GlbMesh;
   eyeL: GlbMesh;
   eyeR: GlbMesh;
@@ -532,6 +534,7 @@ export const loadHeadPictureReader = (glbPath: string): HeadPicturePair => {
   };
 
   return {
+    glbPath,
     head,
     eyeL,
     eyeR,
@@ -540,4 +543,135 @@ export const loadHeadPictureReader = (glbPath: string): HeadPicturePair => {
     measureBothEyes: (pos: Float32Array) => ({ L: pL.compare(pos), R: pR.compare(pos) }),
     measureMouth,
   };
+};
+
+// B1429 (5): ONE rule for all three heads — set each side's vertical brow window from that
+// head's own brow hair at rest (darkest 2mm bin above the eye expanded across contiguous bins
+// below min(0.80 * skin, 0.55 * (min + skin)) in the front-facing [12, 54] mm band).
+const browWindowCache = new Map<string, { L: [number, number]; R: [number, number] }>();
+
+const browHairWindowForGlb = (glbPath: string): { L: [number, number]; R: [number, number] } => {
+  const hit = browWindowCache.get(glbPath);
+  if (hit) return hit;
+  const py = `
+import json, struct, io, sys
+import numpy as np
+from PIL import Image
+with open(sys.argv[1], 'rb') as f: data = f.read()
+jlen, _ = struct.unpack('<II', data[12:20])
+gltf = json.loads(data[20:20+jlen])
+off = 20 + jlen
+blen, _ = struct.unpack('<II', data[off:off+8])
+buf = data[off+8:off+8+blen]
+def read_acc(idx):
+    acc = gltf['accessors'][idx]
+    cm = {5126: np.float32, 5123: np.uint16, 5125: np.uint32, 5121: np.uint8}
+    nm = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+    dt, cnt = cm[acc['componentType']], nm[acc['type']]
+    bv = gltf['bufferViews'][acc['bufferView']]
+    boff = bv.get('byteOffset', 0) + acc.get('byteOffset', 0)
+    arr = np.frombuffer(buf, dtype=dt, count=acc['count']*cnt, offset=boff).copy()
+    return arr.reshape(acc['count'], cnt) if cnt > 1 else arr
+ec, head = {}, None
+for n in gltf['nodes']:
+    if 'mesh' not in n: continue
+    m = gltf['meshes'][n['mesh']]
+    nm = n.get('name', '')
+    if 'head' in nm.lower() or 'head' in m.get('name','').lower(): head = m
+    elif nm in ('eyeball_L', 'eyeball_R'):
+        p = read_acc(m['primitives'][0]['attributes']['POSITION'])
+        ec[nm] = (p * np.array(n.get('scale',[1,1,1])) + np.array(n.get('translation',[0,0,0]))).mean(axis=0)
+prim = head['primitives'][0]
+pos = read_acc(prim['attributes']['POSITION']).astype(np.float64)
+uv = read_acc(prim['attributes']['TEXCOORD_0']).astype(np.float64)
+mat = gltf['materials'][prim['material']]
+img_idx = gltf['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]['source']
+bv = gltf['bufferViews'][gltf['images'][img_idx]['bufferView']]
+tex = np.array(Image.open(io.BytesIO(buf[bv.get('byteOffset',0):bv.get('byteOffset',0)+bv['byteLength']])).convert('RGB'), dtype=np.float32)/255.0
+H, W, _ = tex.shape
+rgb = tex[np.clip((uv[:,1]%1)*(H-1),0,H-1).astype(int), np.clip((uv[:,0]%1)*(W-1),0,W-1).astype(int)]
+lum = 0.2126*rgb[:,0] + 0.7152*rgb[:,1] + 0.0722*rgb[:,2]
+out = {}
+for side in ('L', 'R'):
+    e = ec['eyeball_' + side]
+    sgn = 1 if side == 'L' else -1
+    mask = (pos[:,2] > e[2] - 0.010) & (pos[:,0]*sgn > 0.010) & (pos[:,0]*sgn < 0.068) & (pos[:,1] > e[1]+0.012) & (pos[:,1] < e[1]+0.060)
+    dy_mm = (pos[mask, 1] - e[1]) * 1000.0
+    ll = lum[mask]
+    skin = float(np.percentile(ll, 85))
+    bin_ys = list(range(12, 54, 2))
+    bin_lums = [float(ll[(dy_mm>=y)&(dy_mm<y+2)].mean()) if ((dy_mm>=y)&(dy_mm<y+2)).any() else skin for y in bin_ys]
+    min_i = int(np.argmin(bin_lums))
+    thr = min(skin * 0.80, (bin_lums[min_i] + skin) * 0.55)
+    lo_i = min_i
+    while lo_i > 0 and bin_lums[lo_i-1] <= thr: lo_i -= 1
+    hi_i = min_i
+    while hi_i < len(bin_ys)-1 and bin_lums[hi_i+1] <= thr: hi_i += 1
+    out[side] = [bin_ys[lo_i] / 1000.0, (bin_ys[hi_i] + 2) / 1000.0]
+print(json.dumps(out))
+`;
+  const parsed = JSON.parse(execFileSync("python3", ["-c", py, glbPath], { encoding: "utf8" }).trim()) as {
+    L: [number, number];
+    R: [number, number];
+  };
+  browWindowCache.set(glbPath, parsed);
+  return parsed;
+};
+
+export interface BrowSideReading {
+  inner: number;
+  mid: number;
+  outer: number;
+  mean: number;
+  windowMm: [number, number];
+}
+
+export const measureBrowRidgeMeans = (
+  reader: HeadPicturePair,
+  pos: Float32Array,
+): { L: BrowSideReading; R: BrowSideReading } => {
+  const h = reader.head;
+  const part = h.part;
+  const eyeCenter = (e: { base: Float32Array }) => {
+    let sx = 0, sy = 0, sz = 0;
+    const n = e.base.length / 3;
+    for (let i = 0; i < e.base.length; i += 3) {
+      sx += e.base[i]!;
+      sy += e.base[i + 1]!;
+      sz += e.base[i + 2]!;
+    }
+    return [sx / n, sy / n, sz / n] as const;
+  };
+  const eL = eyeCenter(reader.eyeL);
+  const eR = eyeCenter(reader.eyeR);
+  const iodM = reader.iodMm / 1000;
+  const windows = browHairWindowForGlb(reader.glbPath);
+  const readSide = (side: "L" | "R"): BrowSideReading => {
+    const ec = side === "L" ? eL : eR;
+    const sign = side === "L" ? 1 : -1;
+    const [yLo, yHi] = windows[side];
+    const idxs: number[] = [];
+    for (let i = 0; i < h.base.length / 3; i++) {
+      if (part && part[i] !== 0) continue;
+      const x = h.base[i * 3]!, y = h.base[i * 3 + 1]!, z = h.base[i * 3 + 2]!;
+      if (z > ec[2] - 0.01 && y >= ec[1] + yLo && y <= ec[1] + yHi && x * sign > 0.010 && x * sign < 0.068) {
+        idxs.push(i);
+      }
+    }
+    const xs = idxs.map((i) => Math.abs(h.base[i * 3]!));
+    const xMin = Math.min(...xs);
+    const span = Math.max(1e-6, Math.max(...xs) - xMin);
+    const thirds: [number[], number[], number[]] = [[], [], []];
+    for (const i of idxs) {
+      const t = (Math.abs(h.base[i * 3]!) - xMin) / span;
+      thirds[t < 1 / 3 ? 0 : t < 2 / 3 ? 1 : 2].push(i);
+    }
+    const meanDy = (arr: number[]) =>
+      arr.reduce((s, i) => s + (pos[i * 3 + 1]! - h.base[i * 3 + 1]!), 0) / ((arr.length || 1) * iodM);
+    const inner = meanDy(thirds[0]);
+    const mid = meanDy(thirds[1]);
+    const outer = meanDy(thirds[2]);
+    return { inner, mid, outer, mean: (inner + mid + outer) / 3, windowMm: [yLo * 1000, yHi * 1000] };
+  };
+  return { L: readSide("L"), R: readSide("R") };
 };

@@ -5,7 +5,7 @@ import { config } from "../src/core/config";
 import { faceAt } from "../src/faces/face";
 import type { ManName } from "../src/game/events";
 import { SEAT, worldWith } from "./faces.helpers";
-import { deformMesh, loadHeadPictureReader, SPLIT_GIVE_OR_TAKE } from "./faces.sheet-reader";
+import { deformMesh, loadHeadPictureReader, measureBrowRidgeMeans, SPLIT_GIVE_OR_TAKE } from "./faces.sheet-reader";
 
 // B718 (d): Per-man smile and scowl weights in src/faces/live.ts, measured directly
 // on the built film heads (public/assets/men/*-head.film.glb) for mouth width,
@@ -306,49 +306,7 @@ function sampleScowl(man: ManName) {
 //   bottom-edge: Sal R +0.0258 IOD (0.0014 in / 0.0503 mid / 0.0264 out), Sal L +0.0651 IOD (0.0445 in / 0.0840 mid / 0.0667 out);
 //   centroid:    Sal R +0.0447 IOD, Sal L +0.0692 IOD.
 // Two-sided bar (B1371 (2)): each brow (R and L) rises in [0.021, 0.069] IOD.
-function measureBrowRidgeMeans(reader: ReturnType<typeof loadHeadPictureReader>, pos: Float32Array) {
-  const h = reader.head;
-  const part = h.part;
-  const eyeCenter = (e: { base: Float32Array }) => {
-    let sx = 0, sy = 0, sz = 0;
-    const n = e.base.length / 3;
-    for (let i = 0; i < e.base.length; i += 3) {
-      sx += e.base[i]!;
-      sy += e.base[i + 1]!;
-      sz += e.base[i + 2]!;
-    }
-    return [sx / n, sy / n, sz / n] as const;
-  };
-  const eL = eyeCenter(reader.eyeL);
-  const eR = eyeCenter(reader.eyeR);
-  const iodM = reader.iodMm / 1000;
-  const readSide = (side: "L" | "R") => {
-    const ec = side === "L" ? eL : eR;
-    const sign = side === "L" ? 1 : -1;
-    const idxs: number[] = [];
-    for (let i = 0; i < h.base.length / 3; i++) {
-      if (part && part[i] !== 0) continue;
-      const x = h.base[i * 3]!, y = h.base[i * 3 + 1]!, z = h.base[i * 3 + 2]!;
-      if (z > ec[2] - 0.01 && y > ec[1] + 0.012 && y < ec[1] + 0.040 && x * sign > 0.010 && x * sign < 0.068) {
-        idxs.push(i);
-      }
-    }
-    const xs = idxs.map((i) => Math.abs(h.base[i * 3]!));
-    const xMin = Math.min(...xs);
-    const span = Math.max(1e-6, Math.max(...xs) - xMin);
-    const thirds: [number[], number[], number[]] = [[], [], []];
-    for (const i of idxs) {
-      const t = (Math.abs(h.base[i * 3]!) - xMin) / span;
-      thirds[t < 1 / 3 ? 0 : t < 2 / 3 ? 1 : 2].push(i);
-    }
-    const meanDy = (arr: number[]) => arr.reduce((s, i) => s + (pos[i * 3 + 1]! - h.base[i * 3 + 1]!), 0) / ((arr.length || 1) * iodM);
-    const inner = meanDy(thirds[0]);
-    const mid = meanDy(thirds[1]);
-    const outer = meanDy(thirds[2]);
-    return { inner, mid, outer, mean: (inner + mid + outer) / 3 };
-  };
-  return { L: readSide("L"), R: readSide("R") };
-}
+// B1429 (5): measureBrowRidgeMeans imported from faces.sheet-reader.ts (ONE rule for all three heads).
 
 const measurePictureBothTiers = (man: ManName, expr: "smile" | "scowl", shapes: Record<string, number>, oldM: ReturnType<typeof measurePose>) =>
   (["film", "rough"] as const).map((tier) => {
@@ -416,11 +374,8 @@ describe("B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the b
       }
     });
 
-    // B1232 (2) / B1252 / B1285 (3): open sheet bars on Merge 6 —
-    // - Vince scowl (B1231 (2)): dBrowYIod -0.1064 > -0.114, pic lidOpenPct film L 82.9% / R 85.3%, rough 88.2% < 93%; owed by Vince head builder / faces weights.
-    // (Donnie scowl closed in Merge 6 by f0bc1019: film L 84.6% / R 84.6%, rough L 84.0% / R 88.0% inside 75..92%.)
-    const scowlIt = man === "Vince" ? it.fails : it;
-    scowlIt(`${man} scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids`, () => {
+    // B1429 (5): Vince scowl closed on both tiers (eyeSquint 0.05 -> 96.3% >= 93%, browDown 0.98 -> <= -0.114).
+    it(`${man} scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids`, () => {
       const shapes = sampleScowl(man);
       const m = measurePose(man, shapes);
       const picByTier = measurePictureBothTiers(man, "scowl", shapes, m);
