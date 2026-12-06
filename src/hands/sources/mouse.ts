@@ -934,6 +934,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * hand there at its own speed. Null: the table cannot say, has no place, or the place asked is free; a fan is laid
    * in his row (fanOverRow).
    */
+  /** A thing let go this near the place it was taken from, across the felt, is let go over its own place, metres. */
+  const OWN_PLACE_M = 0.05;
   const laidAtFree = (world: Readonly<World>, side: HandSide, h: Hand): HandPose | null => {
     if (!port.freePlace) return null;
     const shape = held(world, h);
@@ -949,6 +951,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const now = world.hands[side].wrist;
     const inHand = rot(qConj(now.q), sub(shape.p, now.p));
     const lets = add(plain.p, rot(plain.q, inHand));
+    // (nor the house card or his roll over the place it was taken from: it lay there. The table's builder, Dec 6, on
+    // his call of 5014ca3f and 01f7a29e: these asked over their own places are answered elsewhere, a fault of the
+    // call he mends; "until then do not ask for those three over their own places". MEASURED, the table of 01f7a29e:
+    // the house card held over its own place (0.055, 0.29) was answered (0.1885, 0.0523), 272 mm off, and with the
+    // bound's flag off the wrist went 0.7641 m from its shoulder; his roll, held 39.4 mm from where it had lain, was
+    // answered 32 mm off.)
+    if ((shape.kind === "house_card" || shape.kind === "roll") && h.tookAt && Math.hypot(lets[0] - h.tookAt[0], lets[2] - h.tookAt[2]) < OWN_PLACE_M) return null;
     const free = port.freePlace(world, shape.id, [lets[0], lets[2]]);
     if (!free || Math.hypot(free[0] - lets[0], free[1] - lets[2]) < 1e-4) return null;
     // The pose is read anew for the free place, as for a pointer that stood there (its height too: MEASURED with
