@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // npm run clip -- [--take FILE.take.json | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view eyes]
-//                 [--tier preview] [--format preview|WIDTHxHEIGHT] [--captions] [--sounds DIR] [--chunk N]
+//                 [--tier preview] [--format preview|WIDTHxHEIGHT] [--captions | --no-captions] [--sounds DIR] [--chunk N]
 //                 [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]
 //                 --status NAME
 // Run it as: node tools/clip.mjs --preset phase0.throw --seconds 4
@@ -39,7 +39,7 @@ import { holdPeak } from "./lib/cardvideo.mjs";
 // The name under which a kept take is served to the page, beside the site.
 export const HANDED_TAKE = "clip-take.json";
 
-export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions] [--sounds DIR] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
+export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions | --no-captions] [--sounds DIR] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
 
 /** The chunks of a run of frames. Pure. */
 export const chunksOf = (from, frames, chunk) => {
@@ -81,6 +81,50 @@ export const mergeStandInUnits = (first, last, order = []) => {
   const ordered = order.filter((u) => seen.has(u));
   for (const u of seen) if (!ordered.includes(u)) ordered.push(u);
   return ordered;
+};
+
+/** What was asked of the page's in-world words: "on" (--captions), "off" (--no-captions) or null (neither: the page's own switch stands). */
+export const captionsAskedOf = (o) => {
+  if (o.captions && o["no-captions"]) throw new Error("Give one of --captions and --no-captions, not both.");
+  return o.captions ? "on" : o["no-captions"] ? "off" : null;
+};
+
+/**
+ * What the record says of the page's in-world words (the lead's B1730 (1)). Before this the record's field was
+ * the tool's own --captions switch, which only turns the page's switch on: a take drawn with the plates in the
+ * frame was recorded captions: false (MEASURED: Sal, D2.10, frames 76 to 104, a plate's dark lower edge across
+ * the top). Now it is read at the draw: `pageFirst` and `pageLast` are window.vrPoker.info().captions just after
+ * the clip's first and last frames were drawn (the switch a frame is drawn with), `take` the take's own switch
+ * (its field captions: the world's ui.captionsOn when it was made; null where the take does not say). A plate is
+ * drawn where a man speaks while both are on (src/ui/words3d.ts). Pure.
+ */
+export const captionsRecordOf = ({ asked = null, pageFirst, pageLast, take = null, plates = null }) => {
+  const read = typeof pageFirst === "boolean" || typeof pageLast === "boolean";
+  const page = read ? pageFirst === true || pageLast === true : asked === "on";
+  return {
+    captions: page && take !== false,
+    captionsRead: {
+      what: read
+        ? "MEASURED by the recorder: window.vrPoker.info().captions just after the clip's first and last frames were drawn (the page's switch a frame is drawn with), and the take's own switch (its field captions). true: the plates of the page's words are drawn wherever a man speaks in the clip. " + (plates ? "The frames that hold a plate are counted from window.vrPoker.info().plates after each frame was drawn." : "It reads the switches, not which frames hold a plate (this page gives no info().plates).")
+        : "NOT READ: the page gave no switch; this is what the command asked, and the take's own switch.",
+      asked,
+      pageFirst: typeof pageFirst === "boolean" ? pageFirst : null,
+      pageLast: typeof pageLast === "boolean" ? pageLast : null,
+      take: typeof take === "boolean" ? take : null,
+      plates,
+    },
+  };
+};
+
+/**
+ * The clip's frames that hold a plate of the page's words, over every chunk: how many, the first and the last.
+ * A chunk's `plates` is the list of its frames drawn with one or more plates (window.vrPoker.info().plates after
+ * each frame). Null: a chunk was drawn by a page that does not give the field, so it was not read. Pure.
+ */
+export const platesOfChunks = (done) => {
+  if (!done.length || done.some((d) => !Array.isArray(d.plates))) return null;
+  const all = done.flatMap((d) => d.plates);
+  return { frames: all.length, first: all.length ? Math.min(...all) : null, last: all.length ? Math.max(...all) : null };
 };
 
 const frameName = (i) => `f${String(i).padStart(6, "0")}.png`;
@@ -149,13 +193,14 @@ const status = (name) => {
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "attached", "detached", "fresh"] });
+  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "no-captions", "attached", "detached", "fresh"] });
   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
   // --dir: another folder than out/work/clips for the clip and its working folder (never an approved one).
   if (o.dir) clipsAt = dirname(safeOutput(join(resolve(o.dir), "x")));
   if (o.status) return status(o.status);
   if (o.take && (o.preset || o.seed)) throw new UsageError("Give --take, or --preset with --seed, not both.");
   if (o.attached && o.detached) throw new UsageError("Give --attached or --detached, not both.");
+  if (o.captions && o["no-captions"]) throw new UsageError("Give --captions or --no-captions, not both.");
   const cfg = config();
   const tier = o.tier ?? "preview";
   if (!cfg.tiers[tier]) throw new UsageError(`No tier is named ${tier}. The tiers are ${Object.keys(cfg.tiers).join(", ")}.`);
@@ -195,7 +240,7 @@ const run = async (argv) => {
   };
   // The name comes from what was asked, so the working folder is known before anything is built or drawn.
   const takeText = o.take ? readFileSync(resolve(o.take), "utf8") : null;
-  const name = safeName(o.name ?? `${o.take ? basename(o.take).replace(/\.take\.json$/, "") : `${preset}${o.seed ? `.s${seed}` : ""}`}.${view}.${tier}.${format.width}x${format.height}${o.captions ? ".captions" : ""}.f${from}.${secondsAsked !== null ? `${secondsAsked}s` : "whole"}`);
+  const name = safeName(o.name ?? `${o.take ? basename(o.take).replace(/\.take\.json$/, "") : `${preset}${o.seed ? `.s${seed}` : ""}`}.${view}.${tier}.${format.width}x${format.height}${o.captions ? ".captions" : o["no-captions"] ? ".nocaptions" : ""}.f${from}.${secondsAsked !== null ? `${secondsAsked}s` : "whole"}`);
   const dir = join(clipsDir(), name);
   const out = join(clipsDir(), `${name}.mp4`);
   const site = join(dir, "site");
@@ -207,7 +252,7 @@ const run = async (argv) => {
   const mixCode = { "tools/mix.mjs": sha256Of(at("tools", "mix.mjs")), "tools/lib/mixer.mjs": sha256Of(at("tools", "lib", "mixer.mjs")) };
   // What was asked. A clip that was stopped carries on only for the same asking, from the site and the take
   // it began with; what the pictures are made of is the built site, kept by its hash.
-  const request = signatureOf({ take: takeText ? sha256(takeText) : null, preset: o.take ? null : preset, seed: o.take ? null : o.seed ? seed : null, view, tier, width: format.width, height: format.height, captions: !!o.captions, from, seconds: secondsAsked, chunk, code, browser: base.browser });
+  const request = signatureOf({ take: takeText ? sha256(takeText) : null, preset: o.take ? null : preset, seed: o.take ? null : o.seed ? seed : null, view, tier, width: format.width, height: format.height, captions: !!o.captions, ...(captionsAskedOf(o) === "off" ? { captionsOff: true } : {}), from, seconds: secondsAsked, chunk, code, browser: base.browser });
   let state = readState(dir);
   const save = () => writeJson(join(dir, "clip.state.json"), state);
   if (state && !state.finished && state.pid && state.pid !== process.pid && alive(state.pid)) throw new Error(`Clip ${name} is being made by process ${state.pid}; ask with --status ${name}.`);
@@ -279,6 +324,8 @@ const run = async (argv) => {
     save();
     const usedAgain = state.done.length;
     if (o.captions) await page.evaluate(() => window.vrPoker.setCaptions(true));
+    // --no-captions (B1730 (1)): the page's own switch off before any frame is drawn, so no plate of its words lies in a frame.
+    if (o["no-captions"]) await page.evaluate(() => window.vrPoker.setCaptions(false));
 
     const draw = async (i) => pngOf(await page.evaluate(({ view, i }) => window.vrPoker.still(view, i), { view, i }));
     let where = null;
@@ -298,19 +345,26 @@ const run = async (argv) => {
       rmSync(frames, { recursive: true, force: true });
       mkdirSync(frames, { recursive: true });
       const t0 = now();
+      // The chunk's frames drawn with a plate of the page's words (B1730 (1)); null once the page gives no count.
+      let withPlate = [];
       for (let k = 0; k < c.count; k++) {
         const f0 = now();
         const frameIdx = c.from + k;
         const bytes = await draw(frameIdx);
         writeFileSync(join(frames, frameName(k)), bytes);
+        const plates = await page.evaluate(() => window.vrPoker.info().plates);
+        if (typeof plates !== "number") withPlate = null;
+        else if (withPlate && plates > 0) withPlate.push(frameIdx);
         if (frameIdx === plan.from) {
           state.firstFrameSha256 = sha256(bytes);
           state.standInsFirst = await page.evaluate(() => {
             const i = window.vrPoker.info();
             return i.standInUnits ?? i.standIns;
           });
+          state.captionsFirst = await page.evaluate(() => window.vrPoker.info().captions);
         }
         if (frameIdx === plan.from + plan.frames - 1) {
+          state.captionsLast = await page.evaluate(() => window.vrPoker.info().captions);
           state.standInsLast = await page.evaluate(() => {
             const i = window.vrPoker.info();
             return i.standInUnits ?? i.standIns;
@@ -340,7 +394,7 @@ const run = async (argv) => {
       if (!got || got.frames !== c.count) throw new Error(`Chunk ${c.index} was encoded with ${got?.frames ?? 0} frames, not ${c.count}; its frames are kept in ${shown(frames)}.`);
       rmSync(frames, { recursive: true, force: true });
       state.now = null;
-      state.done.push({ index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)) });
+      state.done.push({ index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)), plates: withPlate });
       state.done.sort((a, b) => a.index - b.index);
       state.drawSeconds = Number((state.drawSeconds + seconds(t0)).toFixed(2));
       save();
@@ -393,7 +447,7 @@ const run = async (argv) => {
     writeJson(`${out}.record.json`, {
       ...base, what: "clip", name,
       take: { preset: take.preset, seed: take.seed, sha256: takeSha256, file: o.take ? resolve(o.take) : null, kept: shown(join(dir, "take.json")), ticks: take.ticks, tickHz: take.clock.tickHz },
-      view, tier, samples: info.samples, format, captions: !!o.captions, from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
+      view, tier, samples: info.samples, format, ...captionsRecordOf({ asked: captionsAskedOf(o), pageFirst: state.captionsFirst ?? endInfo.captions, pageLast: state.captionsLast ?? endInfo.captions, take: typeof take.captions === "boolean" ? take.captions : null, plates: platesOfChunks(state.done) }), from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
       drawnAlone, drawnAloneMeasured, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
       renderer: endInfo.renderer, standIns, stats,
       sound: { mixCode, mix: cfg.mix, stats: m.stats, levelRule: m.rule,
