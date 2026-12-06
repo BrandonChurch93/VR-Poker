@@ -481,8 +481,8 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9782420,
-    "sha256": "f4392514a6faa4a4068e628984e603f3d9d1a8aeebfccddc9340c5980a3b011f",
+    "bytes": 9782472,
+    "sha256": "91fe9d3e7865c05245da88dab2128f55630d795d4b9cb2894fb0b3aa84dc8a12",
     "points": 28536,
     "triangles": 52132,
     "draws": 4,
@@ -1229,6 +1229,70 @@
      "ofThoseWhollyOfTheHair": 12,
      "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 339
     },
+    "lipFold": {
+     "foldPoints": 492,
+     "edgePoints": 106,
+     "pointsUnderTheEdge": 236,
+     "deepestUnderTheEdgeMm": 5.75,
+     "atTheMix": {
+      "needCarried": 0.994,
+      "pointsLeftOver0.5MmUnder": 3,
+      "deepestLeftMm": 0.62,
+      "pointsLiftedPastTheirNeed": 0
+     },
+     "shapes": {
+      "jawOpen": {
+       "weightAtTheMix": 0.3583,
+       "pointsLifted": 236,
+       "mostLiftAt1Mm": 10.76,
+       "edgesTornByTheLift": 0,
+       "anEdgesPartingMostMmBeforeAndAfter": [
+        4.91,
+        5.31
+       ]
+      },
+      "mouthLowerDownLeft": {
+       "weightAtTheMix": 0.199,
+       "pointsLifted": 60,
+       "mostLiftAt1Mm": 3.54,
+       "edgesTornByTheLift": 0,
+       "anEdgesPartingMostMmBeforeAndAfter": [
+        0.7,
+        3.28
+       ]
+      },
+      "mouthLowerDownRight": {
+       "weightAtTheMix": 0.199,
+       "pointsLifted": 55,
+       "mostLiftAt1Mm": 2.07,
+       "edgesTornByTheLift": 0,
+       "anEdgesPartingMostMmBeforeAndAfter": [
+        0.69,
+        2.07
+       ]
+      },
+      "mouthUpperUpLeft": {
+       "weightAtTheMix": 0.1592,
+       "pointsLifted": 236,
+       "mostLiftAt1Mm": 9.0,
+       "edgesTornByTheLift": 0,
+       "anEdgesPartingMostMmBeforeAndAfter": [
+        1.66,
+        3.99
+       ]
+      },
+      "mouthUpperUpRight": {
+       "weightAtTheMix": 0.1592,
+       "pointsLifted": 236,
+       "mostLiftAt1Mm": 8.39,
+       "edgesTornByTheLift": 0,
+       "anEdgesPartingMostMmBeforeAndAfter": [
+        1.62,
+        3.99
+       ]
+      }
+     }
+    },
     "teethTuck": {
      "pointsThroughOver0.2MmAndDeepestMmBefore": {
       "rest": [
@@ -1378,8 +1442,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3529572,
-    "sha256": "5fc72afcf2c9a8f1af476bacd5d7a3158b020ef0d2c088194f3379a7eff602fe",
+    "bytes": 3529584,
+    "sha256": "601d09a9edb589fa67cb4429ca2e75987f30643f54ebfa82c19ea15d4b734978",
     "points": 7812,
     "triangles": 13522,
     "draws": 4,
@@ -1833,6 +1897,70 @@
      "hairTrianglesWoundAgainstTheirFacingsRewound": 25,
      "ofThoseWhollyOfTheHair": 15,
      "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 243
+    },
+    "lipFold": {
+     "foldPoints": 78,
+     "edgePoints": 24,
+     "pointsUnderTheEdge": 49,
+     "deepestUnderTheEdgeMm": 5.91,
+     "atTheMix": {
+      "needCarried": 0.828,
+      "pointsLeftOver0.5MmUnder": 21,
+      "deepestLeftMm": 2.74,
+      "pointsLiftedPastTheirNeed": 0
+     },
+     "shapes": {
+      "jawOpen": {
+       "weightAtTheMix": 0.3583,
+       "pointsLifted": 49,
+       "mostLiftAt1Mm": 9.94,
+       "edgesTornByTheLift": 0,
+       "anEdgesPartingMostMmBeforeAndAfter": [
+        10.7,
+        16.92
+       ]
+      },
+      "mouthLowerDownLeft": {
+       "weightAtTheMix": 0.199,
+       "pointsLifted": 9,
+       "mostLiftAt1Mm": 2.58,
+       "edgesTornByTheLift": 0,
+       "anEdgesPartingMostMmBeforeAndAfter": [
+        1.42,
+        3.25
+       ]
+      },
+      "mouthLowerDownRight": {
+       "weightAtTheMix": 0.199,
+       "pointsLifted": 11,
+       "mostLiftAt1Mm": 3.51,
+       "edgesTornByTheLift": 0,
+       "anEdgesPartingMostMmBeforeAndAfter": [
+        1.49,
+        3.99
+       ]
+      },
+      "mouthUpperUpLeft": {
+       "weightAtTheMix": 0.1592,
+       "pointsLifted": 49,
+       "mostLiftAt1Mm": 7.94,
+       "edgesTornByTheLift": 0,
+       "anEdgesPartingMostMmBeforeAndAfter": [
+        4.2,
+        5.79
+       ]
+      },
+      "mouthUpperUpRight": {
+       "weightAtTheMix": 0.1592,
+       "pointsLifted": 49,
+       "mostLiftAt1Mm": 8.24,
+       "edgesTornByTheLift": 0,
+       "anEdgesPartingMostMmBeforeAndAfter": [
+        4.24,
+        6.16
+       ]
+      }
+     }
     },
     "teethTuck": {
      "pointsThroughOver0.2MmAndDeepestMmBefore": {
