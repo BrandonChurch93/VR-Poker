@@ -13,6 +13,10 @@ type TierStats = {
   shelfMinG: number;
   nrmSpikes: number;
   nrmMaxDev: number;
+  ocPale: number;
+  ocMaxLum: number;
+  ocMinMrG: number;
+  ocNrmSpikes: number;
   gapR: number;
   gapL: number;
 };
@@ -73,6 +77,7 @@ for m in g["meshes"]:
             ll = (np.abs(pos[:,0]) > 0.018) & (np.abs(pos[:,0]) < 0.062) & (pos[:,1] > -0.014) & (pos[:,1] < 0.002) & (pos[:,2] > 0.010)
             shelf = ll & (nrm[:,1] > 0.5)
             canth = (np.abs(pos[:,0]) > 0.052) & (np.abs(pos[:,0]) < 0.064) & (pos[:,1] > -0.006) & (pos[:,1] < 0.006) & (pos[:,2] > 0.014)
+            oc_wide = (np.abs(pos[:,0]) > 0.048) & (np.abs(pos[:,0]) < 0.072) & (pos[:,1] > -0.012) & (pos[:,1] < 0.015) & (pos[:,2] > 0.010)
             lid_all = ll | canth
 
             def gap_mm(ename):
@@ -88,6 +93,10 @@ for m in g["meshes"]:
                 "shelfMinG": int(cmr[shelf, 1].min()),
                 "nrmSpikes": int((ndev[lid_all] > 75.0).sum()),
                 "nrmMaxDev": float(ndev[lid_all].max()),
+                "ocPale": int((lum_a[oc_wide] > 120).sum()),
+                "ocMaxLum": float(lum_a[oc_wide].max()),
+                "ocMinMrG": int(cmr[oc_wide, 1].min()),
+                "ocNrmSpikes": int((ndev[oc_wide] > 50.0).sum()),
                 "gapR": gap_mm("eyeball_R"),
                 "gapL": gap_mm("eyeball_L"),
             }))
@@ -114,6 +123,14 @@ describe("B1830 (3): Sal rough/film lower-lid specks, shelf roughness, and film 
     console.log(`MEASURED B1830 rough lid normal map: nrmSpikes=${s.nrmSpikes}, nrmMaxDev=${s.nrmMaxDev.toFixed(1)}`);
     expect(s.nrmSpikes).toBe(0);
     expect(s.nrmMaxDev).toBeLessThanOrEqual(75);
+  });
+
+  it("rough: outer-corner wide box has 0 pale specks (>120 lum), matte roughness (>=210), and 0 normal spikes (>50 dev) (B1850 (4)(b))", () => {
+    const s = measureGlb("public/assets/men/sal-head.rough.glb");
+    console.log(`MEASURED B1850 (4)(b) rough outer corners: ocPale=${s.ocPale} (maxLum=${s.ocMaxLum.toFixed(1)}), ocMinMrG=${s.ocMinMrG}, ocNrmSpikes=${s.ocNrmSpikes}`);
+    expect(s.ocPale).toBe(0);
+    expect(s.ocMinMrG).toBeGreaterThanOrEqual(210);
+    expect(s.ocNrmSpikes).toBe(0);
   });
 
   it("film: viewer-right (eyeball_L) upper-lid clearance matches viewer-left (eyeball_R) within 0.15 mm for catchlight", () => {
