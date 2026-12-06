@@ -10,7 +10,8 @@ import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, t
 import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
-import { hasLineFile, sayLine } from "../../../talk/system";
+import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
+import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { cardsOf, handOf } from "../../table/cards";
 import { serveWayOf } from "../../table/bought";
 import { servedThingOf } from "../built/serve";
@@ -262,7 +263,24 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lookVariant = v;
   };
 
+  // THE BODY'S LAUGH BY THE ROW'S BEATS (src/scenes/men/laughs.ts; the lead's B1560 (4), B1566 (3)). A laugh row
+  // he asks of the talk on this step is kept here for the one start that follows it: where the row's beats
+  // are in the table, the asking does not begin the body's laugh, its first beat does (the step below).
+  let askedRow: string | null = null;
+  const sayLine = (world: World, lineId: string): boolean => {
+    const said = sayToTalk(world, lineId);
+    askedRow = said ? lineId : null;
+    return said;
+  };
+
   const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
+    if (rawName === "laugh") {
+      // No laugh begins before the beats of the row it belongs to: the row he asked for on this step, else the row he is saying.
+      const row = askedRow ?? s.lineId;
+      const sinceRow = askedRow !== null ? 0 : T - s.lineSince;
+      askedRow = null;
+      if (row !== null && laughWaits(row, sinceRow)) return;
+    }
     const name = hasAction(rawName) ? rawName : "idle";
     const def = safeActionOf(name);
     // Every action starts from where his hands and trunk are now.
@@ -590,6 +608,22 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // what comes in its place, here his rest, starts from where his hands are now. A puff with the cigar in
     // his teeth and the deck are left alone (kit/14-FACES.md, section 3, Sal's row: "He talks around it").
     if (s.lineId !== null && s.lineId !== wasSaying && cutByHisOwnLine(s.action, s.variant) && s.actionSince < T && T < s.actionUntil) start(s, "idle", [], T, world, ctx, k);
+    // THE BODY'S LAUGH BY THE ROW'S BEATS (src/scenes/men/laughs.ts): while a row of the table sounds and no
+    // action of the game holds him (and Sal serves nothing), his laugh begins by its first beat, runs of the
+    // clip follow one another while a beat is still to come, and it is over by its last beat; where the row
+    // ends or is cut under a laugh, the laugh ends with it.
+    {
+      const span = laughSpanOf(s.lineId);
+      const laughing = s.action === "laugh" && T < s.actionUntil;
+      const held = musts.length > 0 || s.queue.length > 0 || s.action === "serve" || (safeActionOf(s.action).kind === "game" && T < s.actionUntil);
+      if (span !== null && !held) {
+        const step = laughStepOf(span, T - s.lineSince, laughing);
+        if (step === "start") start(s, "laugh", [], T, world, ctx, k);
+        else if (step === "stop") start(s, "idle", [], T, world, ctx, k);
+      } else if (s.lineId === null && wasSaying !== null && laughing && laughSpanOf(wasSaying) !== null) {
+        start(s, "idle", [], T, world, ctx, k);
+      }
+    }
     if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
     // While a look at his cards waits for them he is busy for the game: no step of his comes before it.
     if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;
