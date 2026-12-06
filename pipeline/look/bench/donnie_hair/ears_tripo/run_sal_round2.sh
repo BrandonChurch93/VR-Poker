@@ -122,7 +122,7 @@ echo PAIRDONE
 # python3 -B $T/ear_hand.py --name sal --tier rough --work /tmp/earp/sr --ears <E with weldToHis[369] set> --head /tmp/ears/s8/sal-head.rough.glb --frames $F --key sal.rough --out /tmp/earp/hand/sal8
 # the stills: SAL_EL=55,-135,-150,112,-45,-60 EARVIEWS=side:0:0,toDonnie:29.05:-0.85,toVince:-29.10:-1.70 ONLY=earL sh $T/seat_man.sh sal lobe.v0u sal.rough --file $W/t.v0u.glb (lobe.bound: s13; lobe.b651: s14; lobe.his --hisArrays)
 # python3 -B $T/ear_turn_sheet.py /tmp/earp/st/sal earL $T/proofs/sal_r7_rough_earL_under_lobe_6x_6514a388.jpg "<2 short lines>" "side:rest,toDonnie:to Donnie +29.05/-0.85,toVince:to Vince -29.10/-1.70" lobe.his,lobe.bound,lobe.b651,lobe.v0u "Brandon's file|bound 2853673f|bound 6514a388|trial (this)"
-# --- ROUND 8 (B1384 (6)): the film places L-A, R-A, R-B, L-G, R-D on the film file of e0e8ec72 (/tmp/ears/s12); W=/tmp/earp/fp. As run 1:42 to 2:26 AM MT, Dec 6.
+# --- ROUND 8 (B1384 (6)): the film places L-A, R-A, R-B, L-G, R-D on the film file of e0e8ec72 (/tmp/ears/s12); W=/tmp/earp/fp. As run 1:42 to 2:24 AM MT, Dec 6.
 # b12.npz = the film piece with its points and rows read back from the bound file (points 34521.., rows 46546..)
 # python3 -B $T/ear_mark.py /tmp/ears/s12/sal-head.film.glb --pieceAt 34521,46546 ...   (which rows stand at each place); python3 -B $T/ear_wire.py <still> ... (a crop with the mesh's edges)
 # python3 -B $T/ear_trial_goes.py /tmp/ears/s12/sal-head.film.glb 13334,13333,31875,28908,13845 $W/t1.glb

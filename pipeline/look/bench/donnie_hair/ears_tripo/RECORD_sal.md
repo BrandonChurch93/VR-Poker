@@ -287,7 +287,7 @@ The same bytes: the piece's rows of POSITION, NORMAL, TEXCOORD_0, COLOR_0, _PART
 ## UNKNOWN
 How this piece reads once Sal's builder binds it himself; whether he keeps head point 3778 and the panes under the left lobe where 6514a388 has them (the five rim points are set to those panes).
 
-# B1384 (6): the film places L-A, R-A, R-B, L-G and R-D on the film file of e0e8ec72 (handed 2:26 AM MT, 6 December 2026; replaces the film hand file 5288af7d)
+# B1384 (6): the film places L-A, R-A, R-B, L-G and R-D on the film file of e0e8ec72 (handed 2:24 AM MT, 6 December 2026; replaces the film hand file 5288af7d)
 
 Every number below is read either on Sal's film file as his builder bound it at e0e8ec72 (9,372,356 B, sha ded4e4d6…; my piece at points 34,521.. and rows 46,546.. of the head mesh: 2,731 points, 4,748 rows) or on a TRIAL COPY of it made by me (`t9.glb`, 9,372,356 B, sha 72559a36…: six head rows made idle with `ear_trial_goes.py`, the piece's moved points and one row written in place with `ear_trial_copy.py`). The trial copy is not a bound file. Stills are Cycles under sky light at about 10 px a mm; UNKNOWN whether the game's renderer draws these steps the same way.
 
