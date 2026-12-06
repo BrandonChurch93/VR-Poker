@@ -430,7 +430,7 @@ describe("Donnie's upper lids at the look down: the ball shows in one stretch, w
  * own normal in the face points more than 90 degrees away from its normal at rest. The bar is 0 at the two widest faces of the page's
  * speech: jawOpen 0.678 alone (Donnie's line E1.10, frame 17, the largest jawOpen in his lines) and viseme_aa 1 with jawOpen 0.749.
  */
-const turnedUnderTheLip = (glb, face) => {
+const turnedUnderTheLip = (glb, face, box = [-60, 60, -180, -75, -40, Infinity]) => {
   const part = glb.parts.get("head");
   const head = part.primitives[0];
   const n = head.positions.length / 3;
@@ -451,7 +451,7 @@ const turnedUnderTheLip = (glb, face) => {
     const [a, b, c] = [head.indices[t], head.indices[t + 1], head.indices[t + 2]];
     if (!skin(a) || !skin(b) || !skin(c)) continue;
     const mid = [0, 1, 2].map((k) => (P[3 * a + k] + P[3 * b + k] + P[3 * c + k]) / 3);
-    if (Math.abs(mid[0]) > 60 || mid[1] < -180 || mid[1] >= -75 || mid[2] <= -40) continue;
+    if (mid[0] < box[0] || mid[0] > box[1] || mid[1] < box[2] || mid[1] >= box[3] || mid[2] <= box[4] || mid[2] > box[5]) continue;
     const n0 = normal(P, a, b, c), n1 = normal(Q, a, b, c);
     if (n0[0] * n1[0] + n0[1] * n1[1] + n0[2] * n1[2] < 0) { turned++; area += Math.hypot(...n0) / 2; }
   }
@@ -464,6 +464,26 @@ describe("Donnie's skin under the lower lip does not turn over at the page's wid
       it(`${tier}, ${name}: no skin triangle of the chin and the fold under the lower lip is turned over`, () => {
         const r = turnedUnderTheLip(readGlb(new Uint8Array(readFileSync(`${DIR}/donnie-head.${tier}.glb`))), face);
         console.log(`donnie tripo head, ${tier}, ${name}: ${r.turned} skin triangles under the lower lip turned over, ${r.area.toFixed(1)} mm2 at rest`);
+        expect(r.turned).toBe(0);
+      });
+    }
+  }
+});
+
+/**
+ * B1731 (6), the line itself. Where the black line of that still stands (an arc under the lower lip, round the chin's front) the turned
+ * triangles are those of the FOLD UNDER THE LOWER LIP: at rest between 155 and 125 mm under the head's origin, within 60 mm of x 0, in
+ * front of the head's origin and not over 40 mm in front of it (film: 10 at jawOpen 0.678, 87 at the widest speech; rough: 0 and 4). The
+ * other turned triangles of the row above stand at the lips' seam (the skin that joins the two lips, the mouth's builder's piece by B1646)
+ * and at the back corner of the skin's mouth pocket, 57 mm behind the lips. This row reads the fold alone, so its mend can be told from
+ * theirs; the row above stands as it is. Mended by unturn.py --mend-box=-60,60,-155,-125,0,40.
+ */
+describe("Donnie's fold under the lower lip does not turn over at the page's widest speech (B1731 (6), the black line's own place)", () => {
+  for (const tier of ["film", "rough"]) {
+    for (const [name, face] of [["jawOpen 0.678 alone", { jawOpen: 0.678 }], ["viseme_aa 1 with jawOpen 0.749", { viseme_aa: 1, jawOpen: 0.749 }]]) {
+      it(`${tier}, ${name}: no skin triangle of the fold under the lower lip is turned over`, () => {
+        const r = turnedUnderTheLip(readGlb(new Uint8Array(readFileSync(`${DIR}/donnie-head.${tier}.glb`))), face, [-60, 60, -155, -125, 0, 40]);
+        console.log(`donnie tripo head, ${tier}, ${name}: ${r.turned} skin triangles of the fold under the lower lip turned over, ${r.area.toFixed(1)} mm2 at rest`);
         expect(r.turned).toBe(0);
       });
     }
