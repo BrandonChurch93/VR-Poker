@@ -79,6 +79,7 @@ ap.add_argument('--off', type=float, default=0.3); ap.add_argument('--on', type=
 ap.add_argument('--chord', type=float, default=0.4); ap.add_argument('--least', type=float, default=1.2); ap.add_argument('--rounds', type=int, default=3); ap.add_argument('--points', type=int, default=300)
 ap.add_argument('--relax', type=int, default=0); ap.add_argument('--lam', type=float, default=0.5); ap.add_argument('--cap', type=float, default=2.5); ap.add_argument('--flips', type=int, default=0)
 ap.add_argument('--linings', default=''); ap.add_argument('--under', type=float, default=1.5); ap.add_argument('--bake', action='store_true'); ap.add_argument('--moves', type=int, default=0); ap.add_argument('--folds', default='wind', choices=['wind', 'cut', 'keep']); ap.add_argument('--paint', action='store_true'); ap.add_argument('--laid-edge', type=float, default=0.0); ap.add_argument('--keep-picture', action='store_true'); ap.add_argument('--both-sides', action='store_true')
+ap.add_argument('--field', default=''); ap.add_argument('--field-linings', default=''); ap.add_argument('--field-under', type=float, default=2.0); ap.add_argument('--field-stiff', type=float, default=60.0); ap.add_argument('--field-grid', type=float, default=0.2)
 a = ap.parse_args()
 box = np.array([float(v) for v in a.box.split(',')])
 lin_ = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
@@ -133,11 +134,92 @@ def inbox(X):
 # 1. LAY
 skin_p = np.zeros(len(P), bool); skin_p[T[kind > 0].ravel()] = True
 cd_ = np.nonzero(inbox(P) & skin_p)[0]; cp_, n_, dc_, _ = closest(P[cd_]); d = np.full(len(P), 1e9); d[cd_] = dc_; sd = np.zeros(len(P)); sd[cd_] = ((P[cd_] - cp_) * n_).sum(1)
-mv = inbox(P) & skin_p & (sd > a.off) & (d <= a.most); far = inbox(P) & skin_p & (sd > a.off) & (d > a.most); lay_d = d[mv].copy()
+mv = inbox(P) & skin_p & (sd > a.off) & (d <= a.most); far = inbox(P) & skin_p & (sd > a.off) & (d > a.most)
+if a.field: mv[:] = False                                                    # the field lays every free point itself
+lay_d = d[mv].copy()
 P[mv] = closest(P[mv])[0]; laid_pts = np.nonzero(mv)[0]; his_n = np.zeros(len(P), bool); his_n[mv] = True; went = mv.copy()        # went: the point stands elsewhere than it did
 
 def weld(P):
     _, w = np.unique(np.round(P * 1000).astype(np.int64), axis=0, return_inverse=True); return w.ravel()
+
+# 1f. THE FIELD (--field x,y,z, a direction out of his left side; mirrored for his right with --both-sides). In the box the game's skin lies
+# in leaves over one another (its own ear's folds, front and back, wrapped onto his ear). The net of the box (the skin's triangles and the
+# linings named by --field-linings a:b,c:d, old rows, that fill its holes) is laid flat as seen against the direction: every free point
+# (all of its triangles are of the net with three points in the box, and it is no rim of the net) goes to the mean of the points it shares
+# an edge with, the points round the box holding theirs (Tutte's map; an edge that only linings hold pulls --field-stiff times as hard, so a
+# hole's filling shuts to a seam). Then each free point goes along the direction onto his surface where the direction sees it first (his
+# whole surface, hair too, read into a grid of --field-grid mm); where that is his hair, --field-under mm below it. One leaf is left, and
+# no triangle of it lies over another as the direction sees it. What his ear has behind its rim is not in it.
+field_rep = None; field_pts = np.zeros(len(P), bool)
+def field_lay():
+    global P, field_rep, field_pts
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.linalg import spsolve
+    v0 = np.array([float(x) for x in a.field.split(',')]); v0 /= np.linalg.norm(v0)
+    lin_t = np.zeros(len(T), bool)
+    for r_ in [x for x in a.field_linings.split(',') if x]:
+        la_, lb_ = [int(x) for x in r_.split(':')]; lin_t |= (kind == 0) & (orig >= la_) & (orig < lb_)
+    net = (kind > 0) | lin_t; Pa = np.load(a.src + '/src_P.npy').astype(np.float64); Ta = np.load(a.src + '/src_T.npy'); ka = np.load(a.src + '/src_kp.npy'); sides = []
+    for sgn in ([1.0, -1.0] if a.both_sides else [1.0]):
+        v = v0 * [sgn, 1, 1]; e1 = np.cross([0.0, 1.0, 0.0], v); e1 /= np.linalg.norm(e1); e2 = np.cross(v, e1)
+        w = weld(P); nw = int(w.max()) + 1; Tw = w[T]; X = np.c_[P[:, 0] * sgn, P[:, 1:]]; ibs = (X >= box[:3]).all(1) & (X <= box[3:]).all(1); R = net & ibs[T].all(1)
+        fixed = np.zeros(nw, bool); fixed[Tw[~R].ravel()] = True
+        En = np.sort(np.concatenate([Tw[net][:, [0, 1]], Tw[net][:, [1, 2]], Tw[net][:, [2, 0]]]), 1); En = En[En[:, 0] != En[:, 1]]; eu, ec = np.unique(En, axis=0, return_counts=True); fixed[eu[ec != 2].ravel()] = True
+        # the back of his ear stays: a triangle of the box's net that the direction sees from its back, reached from a point that holds through
+        # such triangles edge by edge (the ear's back down to the skin's rim under his hair), keeps its three points
+        Pw = np.zeros((nw, 3)); Pw[w] = P; ri = np.nonzero(R)[0]; t3 = Pw[Tw[ri]]; fb = (np.cross(t3[:, 1] - t3[:, 0], t3[:, 2] - t3[:, 0]) @ v) <= 0
+        stay = fb & fixed[Tw[ri]].any(1); e_of = {}
+        for q_ in np.nonzero(fb)[0]:
+            tt = Tw[ri[q_]]
+            for x_, y_ in ((tt[0], tt[1]), (tt[1], tt[2]), (tt[2], tt[0])): e_of.setdefault((min(int(x_), int(y_)), max(int(x_), int(y_))), []).append(int(q_))
+        todo = list(np.nonzero(stay)[0])
+        while todo:
+            tt = Tw[ri[todo.pop()]]
+            for x_, y_ in ((tt[0], tt[1]), (tt[1], tt[2]), (tt[2], tt[0])):
+                for o_ in e_of.get((min(int(x_), int(y_)), max(int(x_), int(y_))), []):
+                    if not stay[o_]: stay[o_] = True; todo.append(o_)
+        back_n = int(stay.sum()); ring_n = int(fixed[np.unique(Tw[ri])].sum()); fixed[Tw[ri[stay]].ravel()] = True; Rall = R.copy(); R = R.copy(); R[ri[stay]] = False
+        inR = np.zeros(nw, bool); inR[Tw[R].ravel()] = True; free = inR & ~fixed; fi = np.nonzero(free)[0]
+        # the edges of the box's net, each once, and whether a skin triangle holds it
+        tr = Tw[R]; isl = lin_t[R]; ee = np.concatenate([tr[:, [0, 1]], tr[:, [1, 2]], tr[:, [2, 0]]]); el = np.tile(isl, 3); es = np.sort(ee, 1); ok_ = es[:, 0] != es[:, 1]; es = es[ok_]; el = el[ok_]
+        key = es[:, 0] * nw + es[:, 1]; uk, inv = np.unique(key, return_inverse=True); only_l = np.ones(len(uk), bool); np.logical_and.at(only_l, inv, el); ea = uk // nw; eb = uk % nw; wt = np.where(only_l, a.field_stiff, 1.0)
+        xy = np.c_[Pw @ e1, Pw @ e2]; col_ = -np.ones(nw, np.int64); col_[fi] = np.arange(len(fi)); nf = len(fi)
+        deg = np.zeros(nw); np.add.at(deg, ea, wt); np.add.at(deg, eb, wt); rhs = np.zeros((nf, 2)); rI = [np.arange(nf)]; rJ = [np.arange(nf)]; rV = [deg[fi]]
+        for p_, q_ in ((ea, eb), (eb, ea)):
+            fr_ = free[p_]; both = fr_ & free[q_]; rI.append(col_[p_[both]]); rJ.append(col_[q_[both]]); rV.append(-wt[both]); hold = fr_ & ~free[q_]; np.add.at(rhs, col_[p_[hold]], wt[hold, None] * xy[q_[hold]])
+        A_ = coo_matrix((np.concatenate(rV), (np.concatenate(rI), np.concatenate(rJ))), shape=(nf, nf)).tocsc(); xy[fi] = np.c_[spsolve(A_, rhs[:, 0]), spsolve(A_, rhs[:, 1])]
+        if os.environ.get('FIELD_DBG'): np.savez(os.environ['FIELD_DBG'] + ('L' if sgn > 0 else 'R') + '.npz', xy=xy, Tw=Tw[R], lin=lin_t[R], fixed=fixed, free=free, xy0=np.c_[Pw @ e1, Pw @ e2])
+        # his surface as the direction sees it first: depth and kind in a grid
+        g = a.field_grid; lo = xy[inR].min(0) - 2.0; hi = xy[inR].max(0) + 2.0; W_ = int(np.ceil((hi[0] - lo[0]) / g)) + 1; H_ = int(np.ceil((hi[1] - lo[1]) / g)) + 1
+        pa = np.c_[Pa @ e1, Pa @ e2]; da = Pa @ v; dref = float((Pw[inR] @ v).min()) - 25.0
+        tin = ((pa[Ta] >= lo - 1.0).all(2) & (pa[Ta] <= hi + 1.0).all(2)).all(1) & (da[Ta].min(1) > dref); Tq = Ta[tin]
+        A2, B2, C2 = pa[Tq[:, 0]], pa[Tq[:, 1]], pa[Tq[:, 2]]; kdiv = np.clip(np.ceil(np.maximum(np.maximum(np.abs(B2 - A2).max(1), np.abs(C2 - B2).max(1)), np.abs(A2 - C2).max(1)) / g).astype(int) + 1, 1, 40)
+        depth = np.full(W_ * H_, -1e9); kd_ = np.zeros(W_ * H_, np.int8)
+        for k_ in np.unique(kdiv):
+            tk = Tq[kdiv == k_]; ii, jj = np.meshgrid(np.arange(k_ + 1), np.arange(k_ + 1)); ok2 = (ii + jj) <= k_; b1 = ii[ok2] / k_; b2 = jj[ok2] / k_; b0 = 1 - b1 - b2
+            sx = (b0[None] * pa[tk[:, 0], 0:1] + b1[None] * pa[tk[:, 1], 0:1] + b2[None] * pa[tk[:, 2], 0:1]).ravel(); sy = (b0[None] * pa[tk[:, 0], 1:2] + b1[None] * pa[tk[:, 1], 1:2] + b2[None] * pa[tk[:, 2], 1:2]).ravel()
+            sd_ = (b0[None] * da[tk[:, 0], None] + b1[None] * da[tk[:, 1], None] + b2[None] * da[tk[:, 2], None]).ravel(); sk_ = np.repeat(ka[tk[:, 0]], len(b0))
+            ix = np.round((sx - lo[0]) / g).astype(int); iy = np.round((sy - lo[1]) / g).astype(int); okp = (ix >= 0) & (ix < W_) & (iy >= 0) & (iy < H_); idx = iy[okp] * W_ + ix[okp]; sd_ = sd_[okp]; sk_ = sk_[okp]
+            o_ = np.lexsort((sd_, idx)); idx = idx[o_]; last = np.r_[idx[1:] != idx[:-1], True]; ui = idx[last]; ud = sd_[o_][last]; uk_ = sk_[o_][last]; better = ud > depth[ui]; depth[ui[better]] = ud[better]; kd_[ui[better]] = uk_[better]
+        depth = depth.reshape(H_, W_); kd_ = kd_.reshape(H_, W_); empty0 = int((depth < -1e8).sum())
+        for _ in range(60):                                # a cell no sample fell in takes the deepest... the farthest-out of its filled neighbours
+            em = depth < -1e8
+            if not em.any(): break
+            pd = np.pad(depth, 1, constant_values=-1e9); pk = np.pad(kd_, 1); st = np.stack([pd[:-2, 1:-1], pd[2:, 1:-1], pd[1:-1, :-2], pd[1:-1, 2:]]); sk2 = np.stack([pk[:-2, 1:-1], pk[2:, 1:-1], pk[1:-1, :-2], pk[1:-1, 2:]])
+            am = st.argmax(0); best = st.max(0); fill = em & (best > -1e8); depth[fill] = best[fill]; kd_[fill] = np.take_along_axis(sk2, am[None], 0)[0][fill]
+        qx = (xy[fi, 0] - lo[0]) / g; qy = (xy[fi, 1] - lo[1]) / g; x0 = np.clip(np.floor(qx).astype(int), 0, W_ - 2); y0 = np.clip(np.floor(qy).astype(int), 0, H_ - 2); fx = np.clip(qx - x0, 0, 1); fy = np.clip(qy - y0, 0, 1)
+        d4 = np.stack([depth[y0, x0], depth[y0, x0 + 1], depth[y0 + 1, x0], depth[y0 + 1, x0 + 1]], 1); nx = np.clip(np.round(qx).astype(int), 0, W_ - 1); ny = np.clip(np.round(qy).astype(int), 0, H_ - 1)
+        bil = d4[:, 0] * (1 - fx) * (1 - fy) + d4[:, 1] * fx * (1 - fy) + d4[:, 2] * (1 - fx) * fy + d4[:, 3] * fx * fy; dq = np.where(np.ptp(d4, 1) < 1.0, bil, depth[ny, nx]); kq = kd_[ny, nx]; hairy = ~np.isin(kq, [1, 3, 4, 6])
+        new = xy[fi, 0:1] * e1 + xy[fi, 1:2] * e2 + (dq - np.where(hairy, a.field_under, 0.0))[:, None] * v
+        cq, _, dd_, _ = closest(new[~hairy]); sn = dd_ <= 1.0; tmp = new[~hairy]; tmp[sn] = cq[sn]; new[~hairy] = tmp
+        moved = np.linalg.norm(new - Pw[fi], axis=1); Pw[fi] = new; rows_ = np.isin(w, fi); P[rows_] = Pw[w[rows_]]; field_pts |= rows_
+        # what the direction now sees: triangles of the box's net that it sees from the back, or edge on
+        tr3 = Pw[Tw[R]]; fnv = np.cross(tr3[:, 1] - tr3[:, 0], tr3[:, 2] - tr3[:, 0]) @ v; ar_ = 0.5 * np.linalg.norm(np.cross(tr3[:, 1] - tr3[:, 0], tr3[:, 2] - tr3[:, 0]), axis=1)
+        sides.append(dict(side='hisLeft' if sgn > 0 else 'hisRight', direction=[round(float(x), 4) for x in v], netTriangles=int(Rall.sum()), ofThemTheBackThatStays=back_n, laidTriangles=int(R.sum()), ofThemLinings=int((R & lin_t).sum()), pointsThatHold=int((inR & fixed).sum()), ofThemRoundTheBox=ring_n, pointsLaid=int(nf),
+                          ofThemUnderHisHair=int(hairy.sum()), moveMm=dict(mean=round(float(moved.mean()), 3), most=round(float(moved.max()), 3)), gridCells=[W_, H_], cellsNoSampleFellIn=empty0, hisTrianglesRead=int(len(Tq)),
+                          seenFromTheBack=dict(skin=int(((fnv <= 0) & ~lin_t[R]).sum()), linings=int(((fnv <= 0) & lin_t[R]).sum())), liningsAreaMm2=round(float(ar_[lin_t[R]].sum()), 2), skinAreaMm2=round(float(ar_[~lin_t[R]].sum()), 1)))
+    field_rep = dict(direction=a.field, underHisHairMm=a.field_under, liningsPullTimes=a.field_stiff, gridMm=a.field_grid, liningRows=a.field_linings, sides=sides)
+if a.field: field_lay(); his_n |= field_pts; went |= field_pts
 
 def relax(rounds):
     """1b/2b. RELAX: every free point of the skin in the box goes --lam of the way to the mean of the points it shares an edge with and back
@@ -283,6 +365,8 @@ _, nA, d2, colA = closest(P); on = d2 <= a.on; cos0 = (N * nA).sum(1)
 inner = ib & skin_p & ~edge_ring & on
 his_n = (his_n & on) | inner | (ib & laid_p & on) | (ib & skin_p & edge_ring & on & (cos0 < a.cos))
 against_before = int((his_n[:n0] & (cos0[:n0] < 0)).sum()); N[his_n] = nA[his_n]
+if a.field and (field_pts & ~his_n).any():                                   # a laid point that is not on his skin (under his hair) takes the net's own normal
+    _gn = glbedit.normals(P / 1000.0, T[(kind > 0)]); _fp = field_pts & ~his_n & skin_p; N[_fp] = _gn[_fp]
 
 # 4. THE LAID SKIN'S COLOUR
 mat = J['materials'][[p_ for me in J['meshes'] if me['name'] == 'head' for p_ in me['primitives']][0]['material']]
@@ -399,6 +483,7 @@ rep = dict(tool='skin_lay.py', file=os.path.basename(a.out), sha256Before=hashli
                                   triangles=int(len(ceA)), middlesOffHisSurfaceMm=dict(mean=round(float(dC.mean()), 3), p95=round(float(np.percentile(dC, 95)), 3), most=round(float(dC.max()), 3))),
            normalsSetToHis=dict(points=int(his_n.sum()), ofTheOldPointsAgainstHisBefore=against_before, laidSkinPoints=int(len(lp))),
            trianglesAgainstHisSurface=turned,
+           field=field_rep,
            colourPicture=dict(trianglesReadAgain=int(len(paint_t)), texelsReadAgain=paint_n, changeOf255=dict(mean=round(float(paint_d.mean()), 2), p95=round(float(np.percentile(paint_d, 95)), 1), most=int(paint_d.max())) if len(paint_d) else None, written=(paint_blob[2] if paint_blob else None)),
            normalPicture=dict(how='baked from his surface' if a.bake else 'flat', triangles=int(len(flat_t)), texels=texels, changeOf255=dict(mean=round(float(bake_d.mean()), 2), p95=round(float(np.percentile(bake_d, 95)), 1), most=int(bake_d.max())) if len(bake_d) else None, written=(blobs[2] if blobs else None)),
            bytes=os.path.getsize(a.out), sha256=hashlib.sha256(open(a.out, 'rb').read()).hexdigest())
