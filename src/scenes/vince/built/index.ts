@@ -39,7 +39,7 @@ export interface BuiltState {
 const state: BuiltState = { drawn: "not built yet", why: "", man: null };
 export const builtState = (): Readonly<BuiltState> => state;
 
-let stepped = true;
+let stepped = false;
 /** The switch a capture sets before it draws: true, the face in steps of faces.stepHz; false, smooth. */
 export const setVinceStepped = (on: boolean): void => {
   stepped = on;
