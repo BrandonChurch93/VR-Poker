@@ -115,7 +115,7 @@
           "asked": 720,
           "triangles": 720,
           "corners": 368,
-          "error": 0.0169,
+          "error": 0.01747,
           "colour": [
             0.00800000037997961,
             0.00800000037997961,
@@ -232,14 +232,14 @@
   "from": {
     "file": "out/work/donnie/donnie-body.rough.parts.glb",
     "bytes": 1926568,
-    "sha256": "96fe006af20fd12ee67e7de9cfdb529d4118e791501665efb4a7cb3d0040fc33",
+    "sha256": "8800af7d3acc572b358268a052ff8a2aac81cded44a3df1193ca0f0fa21c4562",
     "meshes": 13,
     "materials": 11
   },
   "to": {
     "file": "out/work/donnie/donnie-body.rough.glb",
     "bytes": 1663448,
-    "sha256": "2d7c51a2eeffa583a494a8d48a45c16aff77d7c14dfe9b0a61cb686cd27fa894",
+    "sha256": "cd31fd21aa546b46fe8c634250768e0378d3e77a11da4f6f666f9d8c3314a939",
     "meshes": 3,
     "materials": 3,
     "nodes": 58,

@@ -15,9 +15,10 @@ import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../
 import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
 import { rideOf } from "../../../faces/names";
-import type { Face, FaceWorld, Performance } from "../../../faces/types";
+import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
 import { SAL } from "../character";
 import { aheadOf, frameOf, poseOf } from "../puppet/pose";
+import { seatedHead } from "../puppet/rest";
 import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
@@ -27,6 +28,7 @@ import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
+import { onHoldsWay, shouldersYawAt, withShouldersHeld } from "../../men/lookhold";
 import { ACT_OF_LINE } from "./played";
 
 /**
@@ -851,6 +853,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const up = _b.set(0, 1, 0).applyQuaternion(_want);
       const told = poseOf(s, safeTick, safeWorld.seed, SAL, c);
       const puff = Math.max(told.puff, builtPuffAt(now));
+      const seat: Seat = { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z] };
       face = faceAt({
         man: "Sal",
         world: faceWorld,
@@ -858,7 +861,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         config: c,
         performance: options.lines?.get(s.lineId) ?? null,
         lastPerformance: options.lines?.get(s.lastLineId) ?? null,
-        seat: { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z] },
+        seat,
         body: {
           puff,
           smile: told.smile,
@@ -892,6 +895,21 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           head: { ...face.head, yaw: easedYaw },
           eyes: { left: shiftEye(face.eyes.left, true), right: shiftEye(face.eyes.right, false) },
         };
+      }
+      // B1694 (2): while the sip's hold is on its way (its first step to the step before `grab`) a look does
+      // not begin to turn his shoulders: they stay where the look had them on the sip's first tick, and the
+      // eyes carry what they do not turn (src/scenes/men/lookhold.ts). The head is not touched.
+      if (!play && now === rawNow && rawNow.as === "PLAYS" && s.action === "sip") {
+        const wayRow = clips.get(rawNow.name)?.steps === SIP_GLASS_WINDOWS[rawNow.name]?.steps ? SIP_GLASS_WINDOWS[rawNow.name] : undefined;
+        if (onHoldsWay(rawNow.step, wayRow)) {
+          const first = Math.max(0, faceTick - Math.max(0, safeTick - s.actionSince));
+          // read from his seat at rest (his eyes' rest point, the way his root faces), so the action's own
+          // turn of the head does not move the held yaw from step to step
+          const ahead = _a.set(0, 0, 1).applyQuaternion(_man);
+          const top = _b.set(0, 1, 0).applyQuaternion(_man);
+          const atRest: Seat = { eyes: seatedHead("Sal", c), forward: [ahead.x, ahead.y, ahead.z], up: [top.x, top.y, top.z] };
+          face = withShouldersHeld(face, shouldersYawAt(faceWorld, "Sal", first, c, atRest, head.numbers), head.numbers, c);
+        }
       }
     }
     face = sanitizeFace(face);
