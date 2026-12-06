@@ -1,0 +1,87 @@
+{
+ "file": "sal-head.rough.ears.bound.glb",
+ "stripTriangles": 16,
+ "byMm": 0.02,
+ "sides": {
+  "hisLeft yaw 0": {
+   "stripSeenMm2": 15.54,
+   "places": 2,
+   "theLargest": [
+    {
+     "mm2": 13.63,
+     "y": 5.0,
+     "acrossMm": 28.6
+    },
+    {
+     "mm2": 1.91,
+     "y": -30.1,
+     "acrossMm": 35.5
+    }
+   ]
+  },
+  "hisLeft yaw -29.1": {
+   "stripSeenMm2": 15.43,
+   "places": 1,
+   "theLargest": [
+    {
+     "mm2": 15.43,
+     "y": -41.2,
+     "acrossMm": -8.0
+    }
+   ]
+  },
+  "hisLeft yaw 29.05": {
+   "stripSeenMm2": 13.97,
+   "places": 2,
+   "theLargest": [
+    {
+     "mm2": 12.33,
+     "y": 4.7,
+     "acrossMm": -20.7
+    },
+    {
+     "mm2": 1.64,
+     "y": -30.1,
+     "acrossMm": -13.5
+    }
+   ]
+  },
+  "hisRight yaw 0": {
+   "stripSeenMm2": 2.54,
+   "places": 2,
+   "theLargest": [
+    {
+     "mm2": 2.53,
+     "y": -10.0,
+     "acrossMm": 32.1
+    },
+    {
+     "mm2": 0.01,
+     "y": -10.5,
+     "acrossMm": 30.4
+    }
+   ]
+  },
+  "hisRight yaw -29.1": {
+   "stripSeenMm2": 0.0,
+   "places": 0,
+   "theLargest": []
+  },
+  "hisRight yaw 29.05": {
+   "stripSeenMm2": 1.91,
+   "places": 2,
+   "theLargest": [
+    {
+     "mm2": 1.9,
+     "y": -10.0,
+     "acrossMm": -18.4
+    },
+    {
+     "mm2": 0.01,
+     "y": -10.5,
+     "acrossMm": -19.6
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "tool": "ear_pit_trace.py",
+ "file": "sal-head.rough.ears.bound.glb",
+ "deepMm": 3.0,
+ "leastMm2": 5.0,
+ "capPart": 99,
+ "box_zy_mm": [
+  -152.0,
+  -90.0,
+  -62.0,
+  14.0
+ ],
+ "sides": {
+  "hisLeft": [
+   {
+    "mm2": 62.13,
+    "y": 11.5,
+    "z": -146.3,
+    "boxMm": {
+     "y": [
+      6.5,
+      14.0
+     ],
+     "z": [
+      -152.0,
+      -137.5
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "head's skin": 62.13
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.68,
+     "worst": 4.44,
+     "worstAt": {
+      "y": 14.0,
+      "z": -140.5
+     },
+     "worstIs": "head's skin"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 6213,
+     "ofThoseHisHair": 6213,
+     "kinds": {
+      "2": 6213
+     }
+    },
+    "eachKindThere": {
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 62.13,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.68,
+        4.44
+       ]
+      },
+      "anyFacing": {
+       "mm2": 62.13,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.68,
+        4.44
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "hisRight": [
+   {
+    "mm2": 16.14,
+    "y": -86.0,
+    "z": -151.1,
+    "boxMm": {
+     "y": [
+      -89.9,
+      -80.1
+     ],
+     "z": [
+      -152.0,
+      -148.6
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "head's skin": 16.14
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.8,
+     "worst": 11.03,
+     "worstAt": {
+      "y": -89.9,
+      "z": -152.0
+     },
+     "worstIs": "head's skin"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 1614,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 1273,
+      "7": 341
+     }
+    },
+    "eachKindThere": {
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 16.14,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.8,
+        11.03
+       ]
+      },
+      "anyFacing": {
+       "mm2": 16.14,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.8,
+        11.03
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

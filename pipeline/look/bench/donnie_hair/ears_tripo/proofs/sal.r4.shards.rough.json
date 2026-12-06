@@ -1,0 +1,76 @@
+{
+ "tool": "ear_shards.py",
+ "head": "sal-head.rough.glb",
+ "tier": "rough",
+ "overMm": 0.3,
+ "sides": {
+  "hisLeft": {
+   "leftInByEarCover": {
+    "trianglesNearTheEar": 5,
+    "ofThoseWithAPlaceOverTheEar": 0,
+    "theirAreaMm2": 0.0,
+    "areaOverTheEarMm2": 0.0,
+    "ofThatWhereThePieceFacesOutwardMm2": 0.0,
+    "mostMmOver": 0.0
+   },
+   "mixedHairAndSkin": {
+    "trianglesNearTheEar": 27,
+    "ofThoseWithAPlaceOverTheEar": 0,
+    "theirAreaMm2": 0.0,
+    "areaOverTheEarMm2": 0.0,
+    "ofThatWhereThePieceFacesOutwardMm2": 0.0,
+    "mostMmOver": 0.0
+   },
+   "hair": {
+    "trianglesNearTheEar": 119,
+    "ofThoseWithAPlaceOverTheEar": 0,
+    "theirAreaMm2": 0.0,
+    "areaOverTheEarMm2": 0.0,
+    "ofThatWhereThePieceFacesOutwardMm2": 0.0,
+    "mostMmOver": 0.0
+   },
+   "skinOutsideTheCut": {
+    "trianglesNearTheEar": 90,
+    "ofThoseWithAPlaceOverTheEar": 35,
+    "theirAreaMm2": 3085.9,
+    "areaOverTheEarMm2": 969.4,
+    "ofThatWhereThePieceFacesOutwardMm2": 836.7,
+    "mostMmOver": 3.8
+   }
+  },
+  "hisRight": {
+   "leftInByEarCover": {
+    "trianglesNearTheEar": 6,
+    "ofThoseWithAPlaceOverTheEar": 0,
+    "theirAreaMm2": 0.0,
+    "areaOverTheEarMm2": 0.0,
+    "ofThatWhereThePieceFacesOutwardMm2": 0.0,
+    "mostMmOver": 0.0
+   },
+   "mixedHairAndSkin": {
+    "trianglesNearTheEar": 17,
+    "ofThoseWithAPlaceOverTheEar": 1,
+    "theirAreaMm2": 291.5,
+    "areaOverTheEarMm2": 41.6,
+    "ofThatWhereThePieceFacesOutwardMm2": 41.6,
+    "mostMmOver": 1.93
+   },
+   "hair": {
+    "trianglesNearTheEar": 125,
+    "ofThoseWithAPlaceOverTheEar": 0,
+    "theirAreaMm2": 0.0,
+    "areaOverTheEarMm2": 0.0,
+    "ofThatWhereThePieceFacesOutwardMm2": 0.0,
+    "mostMmOver": 0.0
+   },
+   "skinOutsideTheCut": {
+    "trianglesNearTheEar": 95,
+    "ofThoseWithAPlaceOverTheEar": 54,
+    "theirAreaMm2": 1100.4,
+    "areaOverTheEarMm2": 526.5,
+    "ofThatWhereThePieceFacesOutwardMm2": 521.5,
+    "mostMmOver": 9.94
+   }
+  }
+ }
+}

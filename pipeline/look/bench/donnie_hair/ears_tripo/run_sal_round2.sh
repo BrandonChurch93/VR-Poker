@@ -81,3 +81,16 @@ echo PAIRDONE
 # the stills, three views an ear (rest and the game's two turns):
 #   EARVIEWS=side:0:0,toDonnie:29.05:-0.85,toVince:-29.10:-1.70 ONLY=earL sh $T/seat_man.sh sal film.piece sal.film --file $O/sal-head.film.ears.bound.glb   (and film.today --file $H/sal-head.film.glb; his --hisArrays /tmp/tripo/sal)
 #   python3 -B $T/ear_nohair.py ... ; python3 -B $T/ear_turn_sheet.py ... ; python3 -B $T/ear_mark.py <head with the piece>.glb --ears <piece>.npz --still <still>.png --json <seat json> --marks name:x:y,... --frames ... --key sal.film --eye -0.00121,0.49560,0.21145
+
+# --- ROUND 4 (B1320 (1), B1329 (3)): the ROUGH piece on the thinned rough head of b1cb722c (kept in /tmp/ears/s8); W=/tmp/earp/sr, O=$W/out. As run 11:08 to 11:20 PM MT, Dec 5.
+# also_go.rough.s8.npz = proofs/sal.r4.also_go.rough.json as arrays hisLeft, hisRight (the list of 30a2f2c9's rough head carried by place: each triangle's middle found at 0.0 mm)
+# python3 -B $T/ear_cut.py $HM --frames $F --out $W --zFront -75 --yLow -80 --yHigh 15 --kneeY -62 --zBack -138 --hairByHis 1 --notNearHair 3 --margin 7 --key sal.rough --head $H/sal-head.rough.glb --tier rough --onSkin 2.5 --onSkinFar 12 --alsoGo /tmp/earp/sal/also_go.rough.s8.npz --alsoGoReach 30 --goesReach 30
+# for each side: .tools/blender/blender -b --python $T/ear_reduce.py -- --cut $W/ear_cut.rough.<side>.npz --side <1|-1> --triangles 600 --leastEdge 2.5 --head $H/sal-head.rough.glb --weldIn 1.5 --weldLeast 1.0 --weldNear 5 --weldPast 4 --weldPastMm 12 --weldOver 4 --samePlace 1 --weldBridge 1 --weldYMost 1000 --twin 2 --out $W/ear_low.rough.<side>.npz
+# python3 -B $T/ear_cover.py --head $H/sal-head.rough.glb --tier rough --work $W
+# python3 -B $T/ear_bake.py --work $W --his /tmp/tripo/sal --name sal --tier rough --tile 1024,640 --density 4.15 --weldToHis 10 --under 0.2 --out $O
+# python3 -B $T/ear_shards.py --head $H/sal-head.rough.glb --tier rough --work $W --hairPart 99 $HM --ears $O/sal_ears.rough.npz --drop 1
+#   then `goesMore` of ear_low.rough.hisRight.npz emptied by hand (triangle 662 stays: dropping it opens 164.93 mm2 under the right lobe); proofs/sal.r4.lists.rough.json
+# python3 -B $T/ear_in_head.py ... --follow bound; python3 -B $T/ear_slits.py <head with the piece> --box -152,-98,-62,14 --yaws 0,-35,35,14,44,74,-29.1,29.05 > $O/slits.nd.json
+# python3 -B $T/ear_skirt.py --ears $O/sal_ears.rough.npz --his /tmp/tripo/sal --frames $F --key sal.rough --at $O/slits.nd.json --near 2.5 --out 2.5 --down 0.4 --json $O/skirt.2.5.json
+# then ear_in_head, ear_slits, ear_shards, ear_strip_seen (--yaws 0,-29.1,29.05), ear_pits (--box -152,-90,-62,14 --yaws 0,-29.1,29.05), ear_pit_trace (--capPart 99 --least 5), ear_hand --out /tmp/earp/hand/sal6
+# the stills: EARVIEWS=side:0:0,toDonnie:29.05:-0.85,toVince:-29.10:-1.70 ONLY=earL sh $T/seat_man.sh sal rough.new sal.rough --file <head with the piece>  (rough.today --file $H/sal-head.rough.glb; his --hisArrays /tmp/tripo/sal --hisLeastY 0.05)
