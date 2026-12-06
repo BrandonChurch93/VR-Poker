@@ -43,7 +43,7 @@
 import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
 import { clockNumbers } from "../../core/config";
-import { TABLE, type Flat } from "./layout";
+import { REST_CLEAR_M, TABLE, type Flat } from "./layout";
 import { hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, footprintOf, gapBetween, type Blocker } from "./landing";
 import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, footprintHolds, groundAt, halfOf, isFlat, layAt, letFly, pileAt, standsYet, stepAlone, wake } from "./things";
@@ -993,9 +993,76 @@ export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false
     if (near) { by = near; break; }
     ok = i;
   }
-  const card0 = list.find((g) => g && g.kind === "ranking_card" && g.where === "table" && g.heldBy === null && !g.data?.path);
-  const overCardAt = (x: number, z: number): boolean =>
-    Boolean(card0 && card0 !== t && gapBetween(mine.map((p): Flat => [p[0] - from[0] + x, p[1] - from[1] + z]), footprintOf(card0)) < OFF_THE_CARD.clearM);
+  // The two cards that lie low (the ranking card, the house card): it ends over neither (the lead's B1461, 5).
+  const low = list.filter((g) => g && g !== t && (g.kind === "ranking_card" || g.kind === "house_card") && g.where === "table" && g.heldBy === null && !g.data?.path).map((g) => ({ id: g.id, poly: footprintOf(g) }));
+  const laidAt = (x: number, z: number): Flat[] => mine.map((p): Flat => [p[0] - from[0] + x, p[1] - from[1] + z]);
+  const overCardAt = (x: number, z: number): boolean => {
+    if (low.length === 0) return false;
+    const poly = laidAt(x, z);
+    return low.some((c) => gapBetween(poly, c.poly) < OFF_THE_CARD.clearM);
+  };
+  // ITS OUTLINE INSIDE THE OUTLINE OF A PILE OR OF A STANDING THING AT ITS OWN HEIGHT (the lead's B1461 (2),
+  // Dec 6, 2026: "at rest no thing's outline overlaps the outline of a pile or of a standing thing at its own
+  // height unless it lies on it. The slide played backward stops the thing at the rest gap of 3.0 mm from the
+  // pile's outline and plays no further."). Such a thing (a card on the felt whose edge a stroke left inside
+  // the outline of the pot's lowest stack) is not left there: where the way asked for is stopped, or would
+  // end with it still inside, it slides over the felt the nearest way out, to the first place where it is
+  // REST_CLEAR_M from the outline of every pile and standing thing at its height, off both cards that lie
+  // low, the whole of it on the felt and no higher than it rests now; and there it lies. `stoppedBy` names
+  // what stopped the way asked for.
+  const ownTop = t.p[1] + halfOf(t);
+  const ownUnder = t.p[1] - halfOf(t);
+  const underOf = new Map<string, number>();
+  for (const g of list) if (g && hasKind(g.kind)) underOf.set(g.id, g.p[1] - halfOf(g));
+  const level = st.filter((g) => (underOf.get(g.id) ?? Infinity) < ownTop - 1e-4 && g.top > ownUnder + 1e-4);
+  const insideAt = (x: number, z: number, clear: number): string => {
+    let poly: Flat[] | null = null;
+    for (const g of level) {
+      if (Math.hypot(x - g.x, z - g.z) - g.r - r >= clear) continue;
+      poly ??= laidAt(x, z);
+      if (gapBetween(poly, g.poly) < clear - 1e-9) return g.id;
+    }
+    return "";
+  };
+  const inNow = insideAt(from[0], from[1], 1e-7);
+  if (inNow !== "" && (ok < steps || insideAt(to[0], to[1], REST_CLEAR_M) !== "") && insideAt(...at(ok), REST_CLEAR_M) !== "") {
+    const freeAt = (x: number, z: number): boolean =>
+      insideAt(x, z, REST_CLEAR_M) === "" && outAt(x, z) <= TABLE.feltRadius - LET_GO.edgeM && !overCardAt(x, z) && supportY(list, t, x, z) <= restsNow + 1e-6;
+    // Thirty-two ways, the one toward the place asked for first; by 1 mm, then halved to the first free place.
+    const toward = Math.atan2(to[1] - from[1], to[0] - from[0]);
+    let out: Flat | null = null;
+    for (let n = 1; n <= 400 && !out; n++) {
+      for (let k = 0; k < 32 && !out; k++) {
+        const a = toward + ((k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * Math.PI) / 16;
+        const wx = Math.cos(a);
+        const wz = Math.sin(a);
+        if (!freeAt(from[0] + wx * n * 0.001, from[1] + wz * n * 0.001)) continue;
+        let lo = (n - 1) * 0.001;
+        let hi = n * 0.001;
+        for (let i = 0; i < 12; i++) {
+          const mid = (lo + hi) / 2;
+          if (freeAt(from[0] + wx * mid, from[1] + wz * mid)) hi = mid;
+          else lo = mid;
+        }
+        out = [from[0] + wx * hi, from[1] + wz * hi];
+      }
+    }
+    if (!out) return stay(by || inNow);
+    forget(t);
+    // Level, at the height it rests at (its middle may lie under a pile's overhang: it climbs nothing); over
+    // what lies low on its way it rides as every slide does.
+    const wayOut: Pt[] = [];
+    const goes = Math.hypot(out[0] - from[0], out[1] - from[1]);
+    const legs = Math.max(1, Math.ceil(goes / 0.0025));
+    for (let i = 1; i <= legs; i++) {
+      const x = from[0] + ((out[0] - from[0]) * i) / legs;
+      const z = from[1] + ((out[1] - from[1]) * i) / legs;
+      const y = supportY(list, t, x, z);
+      wayOut.push([x, (y - groundAt(x, z).y < LET_GO.pileM ? Math.max(y, restsNow) : restsNow) + halfOf(t), z, 0]);
+    }
+    const ticks = startGoWay(things, t, wayOut, qUnit(t.q));
+    return { ticks, ends: out, arrives: false, stoppedBy: by || inNow, shortM: Math.hypot(to[0] - out[0], to[1] - out[1]), round: false, lifted: false };
+  }
   // ASKED TO GO ROUND (`round`), and a standing thing stops the straight way: the way round it over the felt
   // (slideWay, the way a let-go thing goes home by), where there is one and the place asked for is on the felt
   // and off the ranking card. It passes every standing thing by its widest reach, LET_GO.standClearM clear.
@@ -1021,19 +1088,12 @@ export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false
     const ticks = startGoWay(things, t, over.pts, q, over.turnOn);
     return { ticks, ends: [to[0], to[1]], arrives: true, stoppedBy: "", shortM: 0, round: false, lifted: true };
   }
-  // Not left over the ranking card, stopped short or at the place asked for: back to the last place clear of it.
-  const card = ok > 0 ? list.find((g) => g && g.kind === "ranking_card" && g.where === "table" && g.heldBy === null && !g.data?.path) : undefined;
-  if (card && card !== t) {
-    const cardPoly = footprintOf(card);
-    const overCard = (i: number): boolean => {
-      const [x, z] = at(i);
-      return gapBetween(mine.map((p): Flat => [p[0] - from[0] + x, p[1] - from[1] + z]), cardPoly) < OFF_THE_CARD.clearM;
-    };
-    if (overCard(ok)) {
-      // What stopped it is the thing that stood in its way; the card is named only when nothing else did.
-      if (ok === steps) by = card.id;
-      while (ok > 0 && overCard(ok)) ok--;
-    }
+  // Not left over the ranking card or the house card, stopped short or at the place asked for: back to the
+  // last place clear of both.
+  if (ok > 0 && low.length > 0 && overCardAt(...at(ok))) {
+    // What stopped it is the thing that stood in its way; the card is named only when nothing else did.
+    if (ok === steps) by = low.find((c) => gapBetween(laidAt(...at(ok)), c.poly) < OFF_THE_CARD.clearM)!.id;
+    while (ok > 0 && overCardAt(...at(ok))) ok--;
   }
   if (ok === 0) return stay(by);
   const ends = at(ok);
