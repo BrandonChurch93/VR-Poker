@@ -72,8 +72,8 @@ const fmtEye = (tag: string, e: ReturnType<ReturnType<typeof loadHeadPictureRead
   `${tag}: rat=${e.ratio.toFixed(3)} low=${e.lowerRiseFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} up=${e.upperDropFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} maxH/pupil=${e.expr.shapeRatio.toFixed(2)}@${e.expr.maxOffsetD.toFixed(2)}D`;
 
 describe("B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes)", () => {
-  // B1312 (2): Vince closed in Merge 8 by 9262cd92.
-  it("Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and lowered brows", () => {
+  // B1312 (2): Vince closed in Merge 8 by 9262cd92; B1340 (3): browDown = 0 in the laugh.
+  it("Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows", () => {
     const shapes = peakLaughShapes("Vince");
     const byTier = TIERS.map((tier) => {
       const m = measureTier("Vince", tier, shapes);
@@ -90,8 +90,9 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
       expect(mouth.dMouthOpenIod, `Vince ${tier} laugh mouth opening delta ${mouth.dMouthOpenIod.toFixed(4)} IOD < 0.213`).toBeGreaterThanOrEqual(0.213);
       expect(mouth.mouthGapIod, `Vince ${tier} laugh lip gap ${mouth.mouthGapIod.toFixed(4)} IOD < 0.225`).toBeGreaterThanOrEqual(0.225);
     }
-    expect(shapes.browDownLeft ?? 0).toBeGreaterThan(0);
-    expect(shapes.browDownRight ?? 0).toBeGreaterThan(0);
+    // B1340 (3): browDown in the laugh is 0 for Sal and Vince.
+    expect(shapes.browDownLeft ?? 0).toBe(0);
+    expect(shapes.browDownRight ?? 0).toBe(0);
     expect(shapes.browOuterUpLeft ?? 0).toBe(0);
     expect(shapes.browOuterUpRight ?? 0).toBe(0);
     expect(shapes.browInnerUp ?? 0).toBe(0);
