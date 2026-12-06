@@ -10,7 +10,10 @@ import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, t
 import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
-import { hasLineFile, sayLine } from "../../../talk/system";
+import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
+import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
+import { heldLookPoint } from "../../men/lookbound";
+import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf } from "../../table/cards";
 import { serveWayOf } from "../../table/bought";
 import { servedThingOf } from "../built/serve";
@@ -124,6 +127,12 @@ const isMan = (s: string): s is ManName => (MEN as readonly string[]).includes(s
 
 /** The point a look target names, room space. The player's head is read from the world when the look begins and held. */
 export const lookPointOf = (target: string | null, ch: Character, s: ManState, world: Readonly<World>, ctx: Pick<Ctx, "config">): Vec3 => {
+  const raw = rawLookPointOf(target, ch, s, world, ctx);
+  // A point more than 90 degrees round from his front at rest is held at his bound (src/scenes/men/lookbound.ts).
+  if (!isFiniteV3(raw) || !isMan(ch.name)) return raw;
+  return tidy3(heldLookPoint(raw, seatedHead(ch.name, ctx.config), frameOf(ch.name, ctx.config).f, s.lookPoint));
+};
+const rawLookPointOf = (target: string | null, ch: Character, s: ManState, world: Readonly<World>, ctx: Pick<Ctx, "config">): Vec3 => {
   const c = ctx.config;
   const fr = frameOf(ch.name, c);
   const sz = sizesOf(ch, c);
@@ -262,13 +271,35 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lookVariant = v;
   };
 
+  // THE BODY'S LAUGH BY THE ROW'S BEATS (src/scenes/men/laughs.ts; the lead's B1560 (4), B1566 (3)). A laugh row
+  // he asks of the talk on this step is kept here for the one start that follows it: where the row's beats
+  // are in the table, the asking does not begin the body's laugh, its first beat does (the step below).
+  let askedRow: string | null = null;
+  const sayLine = (world: World, lineId: string): boolean => {
+    const said = sayToTalk(world, lineId);
+    askedRow = said ? lineId : null;
+    return said;
+  };
+
   const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
+    if (rawName === "laugh") {
+      // No laugh begins before the beats of the row it belongs to: the row he asked for on this step, else the row he is saying.
+      const row = askedRow ?? s.lineId;
+      const sinceRow = askedRow !== null ? 0 : T - s.lineSince;
+      askedRow = null;
+      if (row !== null && laughWaits(row, sinceRow)) return;
+    }
     const name = hasAction(rawName) ? rawName : "idle";
     const def = safeActionOf(name);
     // Every action starts from where his hands and trunk are now.
     const before = toldAt(s, T, ch, ctx.config);
     // A cut: this action is started over one that had not run out (by the game, by a reaction, by a line of his).
-    const cut = cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
+    // A start over an action that began on this very tick: that one was never drawn, so what this start says of
+    // the cut is what that start said (as `before` stays the one before it, below). MEASURED on the join's tree
+    // with the laugh by beats, silent lengths, seed 1987 tick 13648: Sal's laugh of 13608 is ended with its row,
+    // his rest begins, and a puff he picks on the same step wrote `cut` false over the cut of the laugh.
+    const sameTick = s.before !== null && s.actionSince === T;
+    const cut = sameTick ? s.cut : cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
     // What a hand held at a cut, and where, goes with him into this action and travels to its own place over
     // its first move (the lead's ruling B237): no thing he holds jumps. A thing still on its way from a cut
     // before goes on from where it is. His fan at rest in his left hand is not carried: it stays in that hand.
@@ -290,7 +321,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.carried = carried;
     // The action that was cut, for a drawer that plays whole performances (the built man): it finds the pose he
     // was in from this and `actionSince`, and keeps no history of its own (B237).
-    s.cutOf = cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
+    s.cutOf = sameTick ? s.cutOf : cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
     s.cut = cut;
     // What he was doing before, at every start, an idle's too, cut or not (asked by the scene's third owner,
     // Dec 2, 2026, 2:19 PM MT): a drawer whose row is longer than the action eases out of it from this.
@@ -447,6 +478,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     for (const h of world.things.happened) if (h.what === "hit" && h.on === me) s.startledAt = tick;
     // His temper from the shop (the shop steps after the men; CONTRACT.md:18 — each man's scene owns world.men.<man>).
     if (world.shop.temper) s.temper = world.shop.temper[me];
+    // Who began to speak when (src/scenes/men/saidto.ts): read on every tick, kept outside the world.
+    noteTalk(world);
     if (T % k !== 0) return;
 
     // ---- a puppet step ----
@@ -624,6 +657,25 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // what comes in its place, here his rest, starts from where his hands are now. A puff with the cigar in
     // his teeth and the deck are left alone (kit/14-FACES.md, section 3, Sal's row: "He talks around it").
     if (s.lineId !== null && s.lineId !== wasSaying && cutByHisOwnLine(s.action, s.variant) && s.actionSince < T && T < s.actionUntil) start(s, "idle", [], T, world, ctx, k);
+    // THE BODY'S LAUGH BY THE ROW'S BEATS (src/scenes/men/laughs.ts): while a row of the table sounds and no
+    // action of the game holds him (and Sal serves nothing), his laugh begins by its first beat, runs of the
+    // clip follow one another while a beat is still to come, and it is over by its last beat; where the row
+    // ends or is cut under a laugh, the laugh ends with it.
+    {
+      const span = laughSpanOf(s.lineId);
+      const laughing = s.action === "laugh" && T < s.actionUntil;
+      // (While a look at his cards waits for them he is busy for the game, below: no action of his own begins
+      // under that wait. On the join's tree a laugh kept for later is asked for there, MEASURED seed 2 tick 4068,
+      // Donnie, D1.r02; the laugh is then laid over his rest, src/scenes/men/laughover.ts.)
+      const held = musts.length > 0 || s.queue.length > 0 || s.awaits.length > 0 || s.action === "serve" || (safeActionOf(s.action).kind === "game" && T < s.actionUntil);
+      if (span !== null && !held) {
+        const step = laughStepOf(span, T - s.lineSince, laughing);
+        if (step === "start") start(s, "laugh", [], T, world, ctx, k);
+        else if (step === "stop") start(s, "idle", [], T, world, ctx, k);
+      } else if (s.lineId === null && wasSaying !== null && laughing && laughSpanOf(wasSaying) !== null) {
+        start(s, "idle", [], T, world, ctx, k);
+      }
+    }
     if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
     // While a look at his cards waits for them he is busy for the game: no step of his comes before it.
     if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;
@@ -645,7 +697,26 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const acting = T < s.actionUntil && s.action !== "idle";
     const lookStream = ctx.random.stream(`${ch.unit}.look`);
     const second = ctx.clock.tickHz;
-    if (lookTo !== undefined && !(acting && safeActionOf(s.action).look)) {
+    // WHILE HIS OWN ROW SOUNDS his look is on the one the row is said to, from its first tick to its last (the
+    // lead's B1512 (3), B1520 (2), B1524 (3); src/scenes/men/saidto.ts). Nothing the game does and no wandering
+    // takes it to a thing. An action of his own that has a look keeps it; under one that takes the hands and
+    // not the head he glances at that one and goes back.
+    const saidTo = s.lineId !== null ? saidToOf(world, me, s.lineId, s.lineSince) : null;
+    if (saidTo !== null) {
+      const own = safeActionOf(s.action).look;
+      if (acting && HANDS_ACTIONS.includes(s.action)) {
+        const glance = saidTo === "table" ? null : glanceOf(T - s.lineSince, s.lineUntil - T, s.lookAt === saidTo, T - s.lookSince, s.lookSince > s.lineSince && s.lookSince > s.actionSince);
+        if (glance === "glance") look(s, saidTo, T, GLANCE_TICKS, world, ctx, k);
+        else if (glance === "back" && own) {
+          const target = own === "arg0" ? String(s.args.find((a) => typeof a === "string") ?? "pot") : own;
+          look(s, target === me ? "cards" : target, T, s.actionUntil - T, world, ctx, k);
+        }
+      } else if (!(acting && own)) {
+        const one = saidTo === "table" ? tableLookOf(world, me, s.lineSince, T - s.lineSince, s.lineUntil - s.lineSince) : saidTo;
+        if (s.lookAt !== one) look(s, one, T, s.lineUntil - T, world, ctx, k);
+        else if (s.lookUntil < s.lineUntil) s.lookUntil = s.lineUntil;
+      }
+    } else if (lookTo !== undefined && !(acting && safeActionOf(s.action).look)) {
       look(s, lookTo === me ? "cards" : lookTo, T, ticksOf(1.2 * ch.tempo, ctx), world, ctx, k);
     } else if (s.lineId !== null && s.lineId !== wasSaying && !acting) {
       // He looks at the one he speaks to.

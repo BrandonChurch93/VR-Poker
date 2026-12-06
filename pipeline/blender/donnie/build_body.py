@@ -502,11 +502,39 @@ def build_trunk_clothes():
     a0_c = math.radians(COL["openHalfDeg"])
     angs_c = np.linspace(a0_c, 2.0 * math.pi - a0_c, na_c)
     P_c, C_c = [], []
+    FIT = COL.get("fitToNeck")
+
+    def collar_inner_r(a, t):
+        """The collar's inside wall about (0, NECK_Y), fitted to the head's own neck (body.json jacket.collar.fitToNeck).
+        `neckMm` is the neck's skin as read off the head's files with the head level: its radius about the ring's middle
+        at 7 heights from the collar's foot to its top, at `anglesDeg` from his front, the two sides folded together.
+        The wall stands `buryM` inside that skin, so no gap shows beside the neck; toward the opening's edge it dives a
+        further `endTuckM` (over `endTuckDeg`), so the collar's ends lie down on the neck; round the back it widens to
+        `backM`, where the head's neck swings to when the head goes 28 degrees down."""
+        deg = abs(math.degrees(math.atan2(math.sin(a), math.cos(a))))
+        A = [float(x) for x in FIT["anglesDeg"]]
+        rows = FIT["neckMm"]
+        f = min(max(t, 0.0), 1.0) * (len(rows) - 1)
+        k0 = min(int(f), len(rows) - 2)
+        fk = f - k0
+        d = min(max(deg, A[0]), A[-1])
+        i0 = max(0, min(len(A) - 2, max(i for i in range(len(A)) if A[i] <= d)))
+        fa = (d - A[i0]) / (A[i0 + 1] - A[i0])
+        at = lambda k, i: float(rows[k][i]) * 0.001
+        neck = (at(k0, i0) * (1 - fa) + at(k0, i0 + 1) * fa) * (1 - fk) + (at(k0 + 1, i0) * (1 - fa) + at(k0 + 1, i0 + 1) * fa) * fk
+        e = 1.0 - min(1.0, max(0.0, (deg - COL["openHalfDeg"]) / float(FIT["endTuckDeg"])))
+        level = neck - float(FIT["buryM"]) - float(FIT["endTuckM"]) * e * e * (3.0 - 2.0 * e)
+        w = min(1.0, max(0.0, (deg - float(FIT["backFromDeg"])) / (float(FIT["backFullDeg"]) - float(FIT["backFromDeg"]))))
+        w = w * w * (3.0 - 2.0 * w)
+        return level + (float(FIT["backM"]) - level) * w
+
     for k, z in enumerate(zs_c):
         t = k / max(1, nz_c - 1)
         r = COL["radiusOutM"] + 0.007 * (1.0 - t)
         row = []
         for a in angs_c:
+            if FIT:
+                r = collar_inner_r(a, t) + COL["thickM"]
             rib = 0.0020 * math.cos(32.0 * a)
             x = (r + rib) * math.sin(a)
             y = NECK_Y - (r + rib) * math.cos(a)
@@ -1021,6 +1049,13 @@ def build_arms_and_hands():
 
 # ---------------------------------------------------------------- 4. Clay neck & clean clay stand-in head
 def build_neck():
+    # B1395 (1), Dec 6, 2026: the body's neck piece is out of Donnie's body files; his head brings its own neck
+    # (the heads' pair 86a2d783). The seated film file gets none. The rough parts file still gets it, as the
+    # last triangles of donnie_skin: the rough pack's shadow set is thinned from the whole of donnie_skin, so the
+    # body casts the neck's shadow as before, and the pack leaves the piece out of the main draw by the plan's
+    # "shadowOnly" (pipeline/blender/donnie/rough_pack.json). The standing stills keep it.
+    if POSE == "seated" and LEVEL == "film":
+        return
     ST = B["standing"]
     p_skin = part("donnie_skin", "donnie_clay_skin")
     z0 = ST["neckBaseZ"] - 0.025 + DZ

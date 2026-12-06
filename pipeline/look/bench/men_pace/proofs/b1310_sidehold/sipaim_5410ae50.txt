@@ -1,0 +1,24 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > the build's standing glass is the game's, 0.5 mm or nearer
+MEASURED: the game's glass.Donnie in his build frame [-0.1422, -0.4572, 0.7825], the build's [-0.1422, -0.4572, 0.7825]: 0.03 mm apart; the kind's radius 0.039, half height 0.0425
+
+stdout | tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > Donnie, rough: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+MEASURED Donnie rough donnie.action.sip.1 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 bc6955b6db86, of the head a6e1c4275670; step 16), tilt there 50.0 degrees, the most over the held steps 50.0; 0.0 mm from the lips' point of this tree's lips.measured.json (head a6e1c4275670)
+MEASURED Donnie rough donnie.action.sip.2 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 bc6955b6db86, of the head a6e1c4275670; step 15), tilt there 50.0 degrees, the most over the held steps 50.0; 0.0 mm from the lips' point of this tree's lips.measured.json (head a6e1c4275670)
+MEASURED Donnie rough donnie.action.sip.3 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 bc6955b6db86, of the head a6e1c4275670; step 19), tilt there 50.0 degrees, the most over the held steps 50.0; 0.0 mm from the lips' point of this tree's lips.measured.json (head a6e1c4275670)
+
+stdout | tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > Donnie, film: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+MEASURED Donnie film donnie.action.sip.1 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 bc6955b6db86, of the head c0e0dcb1f4c8; step 16), tilt there 50.0 degrees, the most over the held steps 50.0; 0.0 mm from the lips' point of this tree's lips.measured.json (head c0e0dcb1f4c8)
+MEASURED Donnie film donnie.action.sip.2 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 bc6955b6db86, of the head c0e0dcb1f4c8; step 15), tilt there 50.0 degrees, the most over the held steps 50.0; 0.0 mm from the lips' point of this tree's lips.measured.json (head c0e0dcb1f4c8)
+MEASURED Donnie film donnie.action.sip.3 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 bc6955b6db86, of the head c0e0dcb1f4c8; step 19), tilt there 50.0 degrees, the most over the held steps 50.0; 0.0 mm from the lips' point of this tree's lips.measured.json (head c0e0dcb1f4c8)
+
+ ✓  unit  tests/men.sipaim.test.ts (4 tests) 251ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  05:42:51
+   Duration  1.33s (transform 644ms, setup 0ms, import 846ms, tests 251ms, environment 0ms)
+
+EXIT 0
