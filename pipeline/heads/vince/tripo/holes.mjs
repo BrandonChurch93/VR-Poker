@@ -54,11 +54,13 @@ try {
   console.log("head box centre, min, max", centre.map((x) => x.toFixed(3)).join(","));
   for (const [pn, place, o] of places) {
     for (const [fname, face] of Object.entries(faces)) {
+      // face.at: the places this face is drawn from (all of them where it is not given)
+      if (face.at && !face.at.includes(pn)) continue;
       const aim = o ? o.aim : [centre[0], centre[1], centre[2]];
       const dist = Math.hypot(place[0] - aim[0], place[1] - aim[1], place[2] - aim[2]);
       const fov = o ? o.fov : 2 * Math.atan(HALF / dist) * 180 / Math.PI;
       await page.evaluate(({ place, aim, fov }) => { const c = window.__dbg.g.camera; c.position.set(...place); c.up.set(0, 1, 0); c.lookAt(...aim); c.fov = fov; c.aspect = 1; c.updateProjectionMatrix(); c.updateMatrixWorld(true); }, { place, aim, fov });
-      const r = await page.evaluate(({ face, W, H, probeAt, PUSH, wantNormals, twoAt }) => {
+      const r = await page.evaluate(({ face, W, H, probeAt, PUSH, wantNormals, twoAt, litOnly }) => {
         const d = window.__dbg, T = d.THREE, g = d.g, R = d.renderer;
         const head = g.scene.getObjectByName("vince_head");
         const meshes = []; head.traverse((o) => { if (o.isMesh) meshes.push(o); });
@@ -109,6 +111,15 @@ try {
         }
         g.scene.updateMatrixWorld(true);
         const was = meshes.map((m) => m.material); const sides = meshes.map((m) => [].concat(m.material).map((x) => x.side));
+        // --litonly: the lit picture as the game's materials draw it and nothing counted (no facing passes, no rays)
+        if (litOnly) {
+          R.render(g.scene, g.camera); const lit = R.domElement.toDataURL("image/png");
+          for (const [o, m0] of flats) o.material = m0;
+          for (const [x, r0, c0, s0] of mattes) { x.roughness = r0; if (c0 !== undefined) x.clearcoat = c0; if (s0 !== undefined) x.specularIntensity = s0; x.needsUpdate = true; }
+          meshes.forEach((m, i) => { if (keptInfl[i]) for (let k = 0; k < keptInfl[i].length; k++) m.morphTargetInfluences[k] = keptInfl[i][k]; });
+          [hb, nb].forEach((b, i) => { if (b && kept[i]) b.quaternion.copy(kept[i]); }); balls.forEach((b, i) => { if (b && keptBalls[i]) b.quaternion.copy(keptBalls[i]); }); g.scene.updateMatrixWorld(true);
+          return { litOnly: true, turnedDeg, lit, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null] };
+        }
         const rt = new T.WebGLRenderTarget(W, H); const px = () => { const b = new Uint8Array(W * H * 4); R.readRenderTargetPixels(rt, 0, 0, W, H, b); return b; };
         const draw = () => { R.setRenderTarget(rt); R.clear(); R.render(g.scene, g.camera); R.setRenderTarget(null); return px(); };
         const facings = meshes.map((m, i) => { const f = new T.MeshBasicMaterial({ side: T.DoubleSide, toneMapped: false, fog: false }); const bl = ((i + 1) * 20 / 255).toFixed(4);
@@ -200,8 +211,9 @@ try {
         [hb, nb].forEach((b, i) => { if (b && kept[i]) b.quaternion.copy(kept[i]); }); balls.forEach((b, i) => { if (b && keptBalls[i]) b.quaternion.copy(keptBalls[i]); }); g.scene.updateMatrixWorld(true); rt.dispose(); facings.forEach((f) => f.dispose()); facings2.forEach((f) => f.dispose()); fronts.dispose();
         const probe = (probeAt || []).map(([x, y]) => { const o = ((H - 1 - y) * W + x) * 4; return { x, y, facing: [A[o], A[o + 1], A[o + 2]], facingBackPushed: [A2[o], A2[o + 1], A2[o + 2]], frontsOnlyInScene: [B[o], B[o + 1], B[o + 2]], frontsOnlyHeadAlone: [C[o], C[o + 1], C[o + 2]] }; });
         return { turnedDeg, wireUrl, partsUrl, normalsUrl, skinUrl, normalInfo, twoSided, ties, probe, headPx, back, through, back2, through2, near: g.camera.near, far: g.camera.far, by, box: back ? box : null, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null], lit, maskUrl, soloUrl };
-      }, { face, wantNormals: !!a.flag("normals"), twoAt: a.flag("twosided") ? a.flag("twosided").split(",").map(Number) : null, PUSH: a.flag("push", "1e-6"), W: o ? W : TW, H: o ? H : TH, probeAt: a.flag("probe") ? a.flag("probe").split(";").map((t) => t.split(",").map(Number)) : [] });
+      }, { face, litOnly: !!a.flag("litonly"), wantNormals: !!a.flag("normals"), twoAt: a.flag("twosided") ? a.flag("twosided").split(",").map(Number) : null, PUSH: a.flag("push", "1e-6"), W: o ? W : TW, H: o ? H : TH, probeAt: a.flag("probe") ? a.flag("probe").split(";").map((t) => t.split(",").map(Number)) : [] });
       const stem = `${tier}.${fname}.${pn}`;
+      if (r.litOnly) { writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); const row = { litOnly: true, eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), meshes: r.meshes, sides: r.sides, bones: r.bones, turnedDeg: r.turnedDeg }; rows.push(row); console.log(JSON.stringify(row)); continue; }
       writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); writeFileSync(`${out}/${stem}.mask.png`, pngOf(r.maskUrl)); writeFileSync(`${out}/${stem}.solo.png`, pngOf(r.soloUrl));
       if (r.normalsUrl) { writeFileSync(`${out}/${stem}.normals.png`, pngOf(r.normalsUrl)); writeFileSync(`${out}/${stem}.skin.png`, pngOf(r.skinUrl)); if (r.partsUrl) writeFileSync(`${out}/${stem}.parts.png`, pngOf(r.partsUrl)); } if (r.wireUrl) writeFileSync(`${out}/${stem}.wire.png`, pngOf(r.wireUrl));
       const row = { eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, normalInfo: r.normalInfo, twoSided: r.twoSided, ties: r.ties, probe: r.probe, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), headPixels: r.headPx, mmPerPixel: +(2 * HALF * 1000 / TW).toFixed(3), backFirst: r.back, nothingOfTheHeadBehind: r.through, backFirstWhenATieGoesToTheFront: r.back2, ofThoseNothingBehind: r.through2, cameraNearFar: [r.near, r.far], byMesh: r.by, boxOfBacks: r.box, meshes: r.meshes, sides: r.sides, bones: r.bones };

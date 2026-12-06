@@ -47,6 +47,6 @@ rec = {"commit": COMMIT, "changes": CHANGES, "picture": name, "sha256": sha(os.p
        "hisFile": {"how": "loaded by the page's own glTF loader as it came, with its own one material and three pictures; nothing in it changed; the OBJECT is scaled by tripo.json frame.metresAUnit and stepped so its origin lies between the eyes (the frame the tiers' points are in), hung under the built head's own node in place of the built head, which is hidden; it casts and takes shadows as the built head does; drawn on the film tier's page",
                    "sha256": T["sha256"], "asThePageLoadedIt": json.load(open(os.path.join(WORK, "seat", "his", "raw.json")))},
        "tiers": {t: {"file": f"vince-head.{t}.glb", "sha256": sha(os.path.join(WORK, "shell", f"vince-head.{t}.glb")), "bytes": os.path.getsize(os.path.join(WORK, "shell", f"vince-head.{t}.glb"))} for t in ("film", "rough")},
-       "shots": {k: {"headPixels": r["headPixels"], "placeM": r["placeM"], "aimM": r["aimM"], "fovDeg": r["fovDeg"]} for k, r in rows.items()}}
+       "shots": {k: {"placeM": r["placeM"], "aimM": r["aimM"], "fovDeg": r["fovDeg"]} for k, r in rows.items()}}
 json.dump(rec, open(os.path.join(OUT, name[:-4] + ".record.json"), "w"), indent=1)
 print(name)

@@ -244,7 +244,51 @@
   "eyeAimM": [-0.7967, 1.3492, -0.0246],
   "eyeFovDeg": 8.37,
   "cellBoxPx": [120, 240, 840, 720],
-  "laughsPeakEyeBlink": 0.1
+  "laughsPeakEyeBlink": 0.1,
+  "faces": {
+   "note": "the faces lids_proof.sh draws (lead's B1254 (1), (2)): the weights this builder sent the faces' owner at 7:28 PM MT on Dec 5 for his merge 6, at which every one of Vince's rows of B1231 reads inside its bar by the faces' owner's own readers on the heads' branch 2a4d43b1; they are HIS to take or change, and stand here only so that a proof names what it drew. The laugh's peak is his hold and his pulse added (hold: mouthSmile 0.85, eyeBlink 0.03, eyeSquint 0.14, cheekSquint 0.30, browDown 0.78, noseSneer 0.11; pulse: jawOpen 0.38, mouthLowerDown 0.20, mouthUpperUp 0.30, mouthSmile 0.15, eyeBlink 0.01, eyeSquint 0.10, cheekSquint 0.15). The look is straight in all of them (lead's B1252 (6)): no eyeLook shape, the balls not turned.",
+   "smile": {
+    "mouthSmileLeft": 0.65,
+    "mouthSmileRight": 0.65,
+    "cheekSquintLeft": 0.42,
+    "cheekSquintRight": 0.42,
+    "eyeSquintLeft": 0.1,
+    "eyeSquintRight": 0.1,
+    "browOuterUpLeft": 0.1,
+    "browOuterUpRight": 0.1,
+    "browInnerUp": 0.08
+   },
+   "laugh": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "eyeBlinkLeft": 0.04,
+    "eyeBlinkRight": 0.04,
+    "eyeSquintLeft": 0.24,
+    "eyeSquintRight": 0.24,
+    "cheekSquintLeft": 0.45,
+    "cheekSquintRight": 0.45,
+    "browDownLeft": 0.78,
+    "browDownRight": 0.78,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "jawOpen": 0.38,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.3,
+    "mouthUpperUpRight": 0.3
+   },
+   "scowl": {
+    "browDownLeft": 0.95,
+    "browDownRight": 0.95,
+    "noseSneerLeft": 0.05,
+    "noseSneerRight": 0.05,
+    "mouthFrownLeft": 0.78,
+    "mouthFrownRight": 0.78,
+    "mouthPressLeft": 0.28,
+    "mouthPressRight": 0.28
+   }
+  },
+  "panel": {"note": "faces_sheet.py: a copy of F2's panel beside the seat's pictures at 3x. The panel is drawn at the seat picture's size of head (the panel's proof.frontMetresAPixel over the seat picture's metres a pixel at the head, seatMetresAPixel: the frame's height at the aim's distance over 960), a square of the cell's size about the point belowEyeMidM under the middle of its four eye corners. The panel is seen from the front and the seat sees him from his left side; turnedToTheSeatMostDeg: the two columns in which the head bone alone turns the head toward the seat (holes.mjs face.turnTo), so that the face is seen from the front in the room's light", "seatMetresAPixel": 0.0003746, "belowEyeMidM": 0.06, "turnedToTheSeatMostDeg": 70}
  },
  "fit": {
   "note": "fit_head.py's numbers (lead's B987 (1)): the old head's points carried onto his surface.",
