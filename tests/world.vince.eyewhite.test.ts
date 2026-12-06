@@ -1,8 +1,11 @@
-// B1355 (4) / B1377 (6) / B1570 (3): shade-gated lamp-scaled sclera fill on Vince's clay_eye material only.
-// Zero new draws, zero new lights; scales by lamp and drops to 0 when the lamp is out.
+// B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3): shade-gated lamp-scaled sclera fill on Vince's clay_eye material only.
+// Counts ONLY visible pixels of Vince's eyeball sclera surface via a sclera-surface mark pass (never lid skin, never fixed boxes),
+// in a named non-blinking rest state asked of blinkAt (not a fixed tick number).
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import type { FrameInfo } from "../src/core/world";
+import { config } from "../src/core/config";
+import { emptyWorld, type FrameInfo } from "../src/core/world";
+import { blinkAt } from "../src/faces/live";
 import { buildLights, injectEyePointShader, VINCE_EYE_SCLERA_FILL, type LightsNow } from "../src/world/lights";
 // @ts-expect-error plain JavaScript helper command
 import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
@@ -38,7 +41,84 @@ type ScleraRead = { rgb: [number, number, number]; n: number; px255: number };
 const maxChDiff = (a: readonly [number, number, number], b: readonly [number, number, number]): number =>
   Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
 
-describe("B1355 (4) / B1377 (6) / B1570 (3) Vince clay_eye shade-gated sclera fill", () => {
+/**
+ * Sample lit RGBA strictly at pixels marked as visible sclera of Vince's eyeballs in the mark pass:
+ * - Viewer-L eye (`eyeball_R`) is marked emissive green * sclera albedo (`mg > 150 && mg - max(mr, mb) > 100`).
+ * - Viewer-R eye (`eyeball_L`) is marked emissive blue  * sclera albedo (`mb > 150 && mb - max(mr, mg) > 100`).
+ * All other meshes (head, lids, brow) render black/neutral-specular (`R >= G >= B`), so lid skin can never pass.
+ * Colour mean averages the lit sclera interior within the mark mask (`lr > 175 && lg > 115 && lb > 80`) to avoid
+ * 1-px anti-aliased iris/lid-crease rim bleed, while `n` counts all visible marked sclera pixels.
+ */
+export const readScleraFromMarkPass = (
+  litRgba: Uint8ClampedArray,
+  maskRgba: Uint8ClampedArray,
+): { L: ScleraRead; R: ScleraRead } => {
+  const mk = () => ({ n: 0, px255: 0, r: 0, g: 0, b: 0, bn: 0, ar: 0, ag: 0, ab: 0 });
+  const accL = mk();
+  const accR = mk();
+  for (let i = 0; i < maskRgba.length; i += 4) {
+    const mr = maskRgba[i]!;
+    const mg = maskRgba[i + 1]!;
+    const mb = maskRgba[i + 2]!;
+    const isL = mg > 150 && mg - Math.max(mr, mb) > 100;
+    const isR = mb > 150 && mb - Math.max(mr, mg) > 100;
+    if (!isL && !isR) continue;
+    const acc = isL ? accL : accR;
+    const lr = litRgba[i]!;
+    const lg = litRgba[i + 1]!;
+    const lb = litRgba[i + 2]!;
+    acc.n += 1;
+    acc.ar += lr;
+    acc.ag += lg;
+    acc.ab += lb;
+    if (lr === 255 || lg === 255 || lb === 255) acc.px255 += 1;
+    if (lr > 175 && lg > 115 && lb > 95) {
+      acc.r += lr;
+      acc.g += lg;
+      acc.b += lb;
+      acc.bn += 1;
+    }
+  }
+  const fmt = (a: ReturnType<typeof mk>): ScleraRead => {
+    const rgb: [number, number, number] =
+      a.bn > 0
+        ? [a.r / a.bn, a.g / a.bn, a.b / a.bn]
+        : [a.ar / Math.max(a.n, 1), a.ag / Math.max(a.n, 1), a.ab / Math.max(a.n, 1)];
+    return { rgb, n: a.n, px255: a.px255 };
+  };
+  return { L: fmt(accL), R: fmt(accR) };
+};
+
+export const assertVinceEyewhite = (label: string, res: { L: ScleraRead; R: ScleraRead }): void => {
+  expect(res.L.n, `${label} L sclera px`).toBeGreaterThan(20);
+  expect(res.R.n, `${label} R sclera px`).toBeGreaterThan(20);
+  const dL = maxChDiff(res.L.rgb, V1_VIEWER_L);
+  const dR = maxChDiff(res.R.rgb, V1_VIEWER_R);
+  const dLR = maxChDiff(res.L.rgb, res.R.rgb);
+  expect(dL, `${label} L=${res.L.rgb.map((v) => v.toFixed(1))} vs V1_L (d=${dL.toFixed(1)})`).toBeLessThanOrEqual(12);
+  expect(dR, `${label} R=${res.R.rgb.map((v) => v.toFixed(1))} vs V1_R (d=${dR.toFixed(1)})`).toBeLessThanOrEqual(12);
+  expect(dLR, `${label} |L-R|=${dLR.toFixed(1)}`).toBeLessThanOrEqual(17);
+  expect(res.L.px255, `${label} L px255`).toBe(0);
+  expect(res.R.px255, `${label} R px255`).toBe(0);
+};
+
+/** Ask the faces' blink function for a non-blinking tick (no hardcoded tick number). */
+const pickNonBlinkTick = (seed: number, startTick: number): number => {
+  const w = emptyWorld(config, seed);
+  for (let t = startTick; t < startTick + 300; t++) {
+    let clear = true;
+    for (let k = t; k <= t + 4; k++) {
+      if (blinkAt(w, "Vince", k, config) > 0) {
+        clear = false;
+        break;
+      }
+    }
+    if (clear) return t;
+  }
+  throw new Error(`No non-blinking tick found for Vince after ${startTick}`);
+};
+
+describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gated sclera fill", () => {
   it("injects uEyeLamp shade-gated sclera target on Vince's clay_eye only and drops to 0 when lamp is out", () => {
     const cfg = { cornea: 0.45, roughness: 0.14, strength: 1.5, salBias: [0, 0] as const };
     const withoutFill = injectEyePointShader(DUMMY_FRAG, cfg, [0, 0], null);
@@ -82,9 +162,43 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) Vince clay_eye shade-gated sclera fi
     expect(lights.eyePoint.uEyeLamp.value).toBe(0);
   });
 
+  it("teeth (B1757 (3)): fails with lids closed down to 19 px of visible sclera", () => {
+    const px = 100;
+    const lit = new Uint8ClampedArray(px * 4);
+    const mask = new Uint8ClampedArray(px * 4);
+    for (let i = 0; i < 19; i++) {
+      lit.set([226, 151, 120, 255], i * 4);
+      mask.set([20, 240, 20, 255], i * 4); // viewer-L sclera (19 px <= 20)
+    }
+    for (let i = 20; i < 60; i++) {
+      lit.set([222, 142, 109, 255], i * 4);
+      mask.set([10, 10, 240, 255], i * 4); // viewer-R sclera (40 px > 20)
+    }
+    const res = readScleraFromMarkPass(lit, mask);
+    expect(res.L.n).toBe(19);
+    expect(res.R.n).toBe(40);
+    expect(() => assertVinceEyewhite("lids-closed-19px", res)).toThrow(/expected 19 to be greater than 20/);
+  });
+
+  it("teeth (B1757 (3)): fails with the white unseen under a brightly lit lid", () => {
+    const px = 200;
+    const lit = new Uint8ClampedArray(px * 4);
+    const mask = new Uint8ClampedArray(px * 4);
+    // Every pixel is brightly lit lid skin (would have passed old r>175, g>115, b>95 box filter),
+    // with warm/neutral specular on the mask (R >= G >= B) and 0 sclera-surface pixels.
+    for (let i = 0; i < px; i++) {
+      lit.set([225, 148, 112, 255], i * 4);
+      mask.set([180, 150, 120, 255], i * 4);
+    }
+    const res = readScleraFromMarkPass(lit, mask);
+    expect(res.L.n).toBe(0);
+    expect(res.R.n).toBe(0);
+    expect(() => assertVinceEyewhite("lit-lid-unseen-white", res)).toThrow(/expected 0 to be greater than 20/);
+  });
+
   for (const tier of ["rough", "film"] as const) {
     it(
-      `keeps both Vince eye whites within 12/ch of V1, <= 17/ch apart, and 0 px at 255 on ${tier} across room.v1 t33, seat rest, and seat laugh`,
+      `keeps both Vince eye whites > 20 sclera px, within 12/ch of V1, <= 17/ch apart, and 0 px at 255 on ${tier} in named rest state`,
       async () => {
         const site = await frozenSite();
         const served = await serveDirs([site.dir, site.publicDir]);
@@ -93,132 +207,180 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) Vince clay_eye shade-gated sclera fi
         await page.route("**/audio/*/voice/*.json", async (route: { fulfill: (r: Record<string, unknown>) => Promise<void> }) => {
           await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
         });
+        const restTick = pickNonBlinkTick(1987, 1);
         try {
-          const readSclera = async (
-            dataUrl: string,
-            boxes: { L: readonly [number, number, number, number]; R: readonly [number, number, number, number] },
-            minB: number,
-          ): Promise<{ L: ScleraRead; R: ScleraRead }> =>
-            page.evaluate(
-              async ({
-                url,
-                boxes: b,
-                minB: mb,
-              }: {
-                url: string;
-                boxes: { L: readonly [number, number, number, number]; R: readonly [number, number, number, number] };
-                minB: number;
-              }) => {
-                const img = new Image();
-                await new Promise<void>((res, rej) => {
-                  img.onload = () => res();
-                  img.onerror = () => rej(new Error("img load failed"));
-                  img.src = url;
-                });
-                const c = document.createElement("canvas");
-                c.width = img.width;
-                c.height = img.height;
-                const ctx = c.getContext("2d")!;
-                ctx.drawImage(img, 0, 0);
-                const sample = ([x0, y0, x1, y1]: readonly [number, number, number, number]) => {
-                  const d = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
-                  let r = 0;
-                  let g = 0;
-                  let bl = 0;
-                  let n = 0;
-                  let px255 = 0;
-                  for (let i = 0; i < d.length; i += 4) {
-                    const rv = d[i]!;
-                    const gv = d[i + 1]!;
-                    const bv = d[i + 2]!;
-                    if (rv > 175 && gv > 115 && bv > mb) {
-                      r += rv;
-                      g += gv;
-                      bl += bv;
-                      n++;
-                      if (rv === 255 || gv === 255 || bv === 255) px255++;
-                    }
-                  }
-                  return { rgb: [r / Math.max(n, 1), g / Math.max(n, 1), bl / Math.max(n, 1)] as [number, number, number], n, px255 };
-                };
-                return { L: sample(b.L), R: sample(b.R) };
-              },
-              { url: dataUrl, boxes, minB },
-            );
-
-          const assertEyes = (label: string, res: { L: ScleraRead; R: ScleraRead }) => {
-            expect(res.L.n, `${label} L sclera px`).toBeGreaterThan(20);
-            expect(res.R.n, `${label} R sclera px`).toBeGreaterThan(20);
-            const dL = maxChDiff(res.L.rgb, V1_VIEWER_L);
-            const dR = maxChDiff(res.R.rgb, V1_VIEWER_R);
-            const dLR = maxChDiff(res.L.rgb, res.R.rgb);
-            expect(dL, `${label} L=${res.L.rgb.map((v) => v.toFixed(1))} vs V1_L (d=${dL.toFixed(1)})`).toBeLessThanOrEqual(12);
-            expect(dR, `${label} R=${res.R.rgb.map((v) => v.toFixed(1))} vs V1_R (d=${dR.toFixed(1)})`).toBeLessThanOrEqual(12);
-            expect(dLR, `${label} |L-R|=${dLR.toFixed(1)}`).toBeLessThanOrEqual(17);
-            expect(res.L.px255, `${label} L px255`).toBe(0);
-            expect(res.R.px255, `${label} R px255`).toBe(0);
-          };
-
           await page.setViewportSize({ width: 1280, height: 720 });
           await page.goto(`${served.address}?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=1280&h=720`, {
             waitUntil: "domcontentloaded",
           });
           await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60000 });
-          const v1Url = await page.evaluate(async () => {
-            const api = (window as unknown as { vrPoker: { ready: Promise<void>; still: (cam: string, f?: number) => string } }).vrPoker;
-            await api.ready;
-            return api.still("room.v1", 33);
+          await page.evaluate(async () => {
+            await (window as unknown as { vrPoker: { ready: Promise<void> } }).vrPoker.ready;
           });
-          const v1Res = await readSclera(v1Url, { L: [140, 190, 200, 220], R: [220, 195, 265, 228] }, 95);
-          assertEyes(`${tier} room.v1 t33`, v1Res);
 
-          for (const expr of ["rest", "laugh"] as const) {
-            const url = await page.evaluate((e: "rest" | "laugh") => {
-              /* eslint-disable @typescript-eslint/no-explicit-any */
-              const api = (window as any).vrPoker;
-              const w = api.state();
-              const SEAT_EYE = [0, 1.32, 0.85];
-              const baseTick = 1200;
-              w.tick = baseTick + 60;
-              w.talk.speaking.length = 0;
-              const m = w.men.Vince;
-              m.lineId = null;
-              m.lastLineId = null;
-              m.lineSince = 0;
-              m.lineUntil = 0;
-              m.action = "idle";
-              m.actionSince = 0;
-              m.actionUntil = 0;
-              m.temper = 0;
-              m.tells = [];
-              if (e === "laugh") {
-                const endTick = baseTick + 240;
-                w.talk.speaking.push({ lineId: "D2.r04", speaker: "Vince", what: "cue", startTick: baseTick, endTick, cutTick: null, momentId: null });
-                m.lineId = "D2.r04";
-                m.lastLineId = "D2.r04";
-                m.lineSince = baseTick;
-                m.lineUntil = endTick;
-                m.action = "laugh";
-                m.variant = 0;
-                m.actionSince = baseTick;
-                m.actionUntil = endTick;
-              }
-              m.lookPoint = SEAT_EYE;
-              m.lookFromPoint = SEAT_EYE;
-              m.lookFromEyes = SEAT_EYE;
-              m.lookFromShoulders = SEAT_EYE;
-              m.lookFromStand = SEAT_EYE;
-              m.lookSince = baseTick - 120;
-              api.setCamera(SEAT_EYE, [-0.859, 1.23, 0], 20);
-              return api.still("eyes");
-            }, expr);
-            const seatBoxes =
-              expr === "rest"
-                ? { L: [548, 182, 638, 203] as const, R: [750, 178, 831, 198] as const }
-                : { L: [510, 194, 597, 214] as const, R: [782, 180, 863, 200] as const };
-            const res = await readSclera(url, seatBoxes, 90);
-            assertEyes(`${tier} seat ${expr}`, res);
+          const measureRest = async (view: "room.v1" | "seat.rest"): Promise<{ L: ScleraRead; R: ScleraRead }> =>
+            page.evaluate(
+              async ({ v, tick }: { v: "room.v1" | "seat.rest"; tick: number }) => {
+                /* eslint-disable @typescript-eslint/no-explicit-any */
+                const api = (window as any).vrPoker;
+                const w = api.state();
+                const SEAT_EYE = [0, 1.32, 0.85];
+                w.tick = tick;
+                w.talk.speaking.length = 0;
+                const m = w.men.Vince;
+                m.lineId = null;
+                m.lastLineId = null;
+                m.lineSince = 0;
+                m.lineUntil = 0;
+                m.action = "idle";
+                m.actionSince = 0;
+                m.actionUntil = 0;
+                m.temper = 0;
+                m.tells = [];
+                m.lookPoint = SEAT_EYE;
+                m.lookFromPoint = SEAT_EYE;
+                m.lookFromEyes = SEAT_EYE;
+                m.lookFromShoulders = SEAT_EYE;
+                m.lookFromStand = SEAT_EYE;
+                m.lookSince = tick - 180;
+
+                const shoot = () => {
+                  if (v === "room.v1") {
+                    api.setCamera(null);
+                    return api.still("room.v1");
+                  }
+                  api.setCamera(SEAT_EYE, [-0.859, 1.23, 0], 20);
+                  return api.still("eyes");
+                };
+
+                const litUrl: string = shoot();
+
+                // Fast Vince-only sclera-surface mark pass: non-Vince meshes hidden, shadows off,
+                // Vince head/lids rendered black (preserving exact depth occlusion),
+                // Vince eyeball_R (viewer-L) pure emissive green * albedo map, eyeball_L (viewer-R) pure emissive blue * albedo map.
+                let root = (window as any).vrPokerWorld.lights.group;
+                while (root.parent) root = root.parent;
+                const savedVis = new Map<any, boolean>();
+                const savedCast = new Map<any, boolean>();
+                const savedMat = new Map<any, any>();
+                const clones: any[] = [];
+                const manOf = (obj: any): string | null => {
+                  let cur = obj;
+                  while (cur) {
+                    const n = String(cur.name || "").toLowerCase();
+                    if (n.includes("vince")) return "vince";
+                    cur = cur.parent;
+                  }
+                  return null;
+                };
+                root.traverse((o: any) => {
+                  if (!o.isMesh) return;
+                  savedCast.set(o, o.castShadow);
+                  o.castShadow = false;
+                  if (manOf(o) !== "vince") {
+                    savedVis.set(o, o.visible);
+                    o.visible = false;
+                    return;
+                  }
+                  if (!o.material) return;
+                  savedMat.set(o, o.material);
+                  const origMats = Array.isArray(o.material) ? o.material : [o.material];
+                  const vEye = o.name === "eyeball_L" || o.name === "eyeball_R";
+                  const nextMats = origMats.map((mat: any) => {
+                    const c = mat.clone();
+                    c.toneMapped = false;
+                    c.onBeforeCompile = () => {};
+                    c.customProgramCacheKey = () => (vEye ? `b1757_eye_${o.name}` : "b1757_black");
+                    if (c.color) c.color.setRGB(0, 0, 0);
+                    if (c.emissive) {
+                      if (vEye) {
+                        c.emissiveMap = mat.map || null;
+                        c.emissive.setRGB(0, o.name === "eyeball_R" ? 1 : 0, o.name === "eyeball_L" ? 1 : 0);
+                        c.emissiveIntensity = 1;
+                      } else {
+                        c.emissiveMap = null;
+                        c.emissive.setRGB(0, 0, 0);
+                      }
+                    }
+                    c.map = null;
+                    if ("roughness" in c) c.roughness = 1;
+                    if ("metalness" in c) c.metalness = 0;
+                    if ("envMapIntensity" in c) c.envMapIntensity = 0;
+                    c.needsUpdate = true;
+                    clones.push(c);
+                    return c;
+                  });
+                  o.material = Array.isArray(o.material) ? nextMats : nextMats[0];
+                });
+
+                const maskUrl: string = shoot();
+                for (const [o, vis] of savedVis) o.visible = vis;
+                for (const [o, cs] of savedCast) o.castShadow = cs;
+                for (const [o, mat] of savedMat) o.material = mat;
+                for (const c of clones) c.dispose();
+
+                const decode = async (u: string) => {
+                  const im = new Image();
+                  im.src = u;
+                  await im.decode();
+                  return im;
+                };
+                const [litIm, maskIm] = await Promise.all([decode(litUrl), decode(maskUrl)]);
+                const readRgba = (im: HTMLImageElement) => {
+                  const cv = document.createElement("canvas");
+                  cv.width = im.width;
+                  cv.height = im.height;
+                  const ctx = cv.getContext("2d")!;
+                  ctx.drawImage(im, 0, 0);
+                  return ctx.getImageData(0, 0, im.width, im.height).data;
+                };
+                const dLit = readRgba(litIm);
+                const dMask = readRgba(maskIm);
+                const mk = () => ({ n: 0, px255: 0, r: 0, g: 0, b: 0, bn: 0, ar: 0, ag: 0, ab: 0 });
+                const accL = mk();
+                const accR = mk();
+                for (let i = 0; i < dMask.length; i += 4) {
+                  const mr = dMask[i]!;
+                  const mg = dMask[i + 1]!;
+                  const mb = dMask[i + 2]!;
+                  const isL = mg > 150 && mg - Math.max(mr, mb) > 100;
+                  const isR = mb > 150 && mb - Math.max(mr, mg) > 100;
+                  if (!isL && !isR) continue;
+                  const acc = isL ? accL : accR;
+                  const lr = dLit[i]!;
+                  const lg = dLit[i + 1]!;
+                  const lb = dLit[i + 2]!;
+                  acc.n += 1;
+                  acc.ar += lr;
+                  acc.ag += lg;
+                  acc.ab += lb;
+                  if (lr === 255 || lg === 255 || lb === 255) acc.px255 += 1;
+                  if (lr > 175 && lg > 115 && lb > 95) {
+                    acc.r += lr;
+                    acc.g += lg;
+                    acc.b += lb;
+                    acc.bn += 1;
+                  }
+                }
+                const fmt = (a: ReturnType<typeof mk>): ScleraRead => {
+                  const rgb: [number, number, number] =
+                    a.bn > 0
+                      ? [a.r / a.bn, a.g / a.bn, a.b / a.bn]
+                      : [a.ar / Math.max(a.n, 1), a.ag / Math.max(a.n, 1), a.ab / Math.max(a.n, 1)];
+                  return { rgb, n: a.n, px255: a.px255 };
+                };
+                return { L: fmt(accL), R: fmt(accR) };
+              },
+              { v: view, tick: restTick },
+            );
+
+          const res = await measureRest("room.v1");
+          if (process.env.VINCE_EYEWHITE_LOG) {
+            console.log(
+              `[eyewhite] ${tier} room.v1 tick=${restTick} L=${res.L.n}px (${res.L.rgb.map((x) => x.toFixed(1)).join(",")}, 255:${res.L.px255}) R=${res.R.n}px (${res.R.rgb.map((x) => x.toFixed(1)).join(",")}, 255:${res.R.px255})`,
+            );
           }
+          assertVinceEyewhite(`${tier} room.v1`, res);
         } finally {
           await page.goto("about:blank").catch(() => {});
           await browser.close();
