@@ -187,13 +187,17 @@ describe("a hand that arrives inside a loose thing", () => {
     const t = thingById(things, "house_card")!;
     const y = t.p[1] + halfOf(t) + 0.005;
     const speed = 0.5;
-    let x = t.p[0] + 0.2;
+    // The hand comes from the card's left and pushes it to the right, where the felt beside it is free: since the
+    // card lies at (0.010, 0.29) (the lead's B1768, 4, Dec 6, 2026) the ashtray stops the card 3.1 mm into a push to
+    // the left (the card shoved stops at what lies beside it, B1342, 3); to the right 90.2 mm are free. MEASURED
+    // with the push to the left as this row had it: the most the card went was 0 m/s.
+    let x = t.p[0] - 0.2;
     setHand(world, "left", [1.5, 1.2, 1.5]);
     setHand(world, "right", [x, y, t.p[2]]);
     step(1);
     let most = 0;
     for (let k = 0; k < 30; k++) {
-      x -= speed / clock.tickHz;
+      x += speed / clock.tickHz;
       setHand(world, "right", [x, y, t.p[2]]);
       step(1);
       most = Math.max(most, flatSpeed(t));
@@ -201,7 +205,7 @@ describe("a hand that arrives inside a loose thing", () => {
     // Pushed at the hand's speed (read after the tick, so less one tick of the felt's drag), never faster.
     expect(most).toBeGreaterThan(speed - (kindOf(t.kind).drag * SIM.gravity) / clock.tickHz - 1e-9);
     expect(most).toBeLessThanOrEqual(speed + 1e-9);
-    expect(t.p[0]).toBeLessThan(placeOf("house_card").at[0] - 0.02);
+    expect(t.p[0]).toBeGreaterThan(placeOf("house_card").at[0] + 0.02);
   });
 });
 
@@ -212,9 +216,12 @@ describe("the house card and the hands' two one-tick steps", () => {
     const home = placeOf("house_card").at;
     const y = t.p[1] + halfOf(t) + 0.005;
     setHand(world, "left", [1.5, 1.2, 1.5]);
-    setHand(world, "right", [home[0] + 0.083, y + 0.1, home[1] + 0.016]);
+    // The hand comes onto the card from its left (mirrored across the card's middle since the card lies at
+    // (0.010, 0.29), B1768, 4: to its left the ashtray stops the card after 3.1 mm, B1342, 3; MEASURED with the
+    // hand from the right as this row had it: 0.00015 m/s).
+    setHand(world, "right", [home[0] - 0.083, y + 0.1, home[1] + 0.016]);
     step(1);
-    setHand(world, "right", [home[0] + 0.02, y, home[1] + 0.004]);
+    setHand(world, "right", [home[0] - 0.02, y, home[1] + 0.004]);
     step(1);
     expect(flatSpeed(t)).toBeGreaterThan(0.1);
     expect(flatSpeed(t)).toBeLessThanOrEqual(HAND.easeMostSpeed);

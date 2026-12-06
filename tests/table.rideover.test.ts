@@ -341,6 +341,7 @@ describe("what slides over the ranking card or the house card rides over it and 
       const steps = (ticks: number) => { for (let i = 0; i < ticks; i++) n.step(); };
       const cards = CARDS.map((id) => thingById(n.things, id)!);
       const house = cards[1]!;
+      const houseWas: [number, number] = [house.p[0], house.p[2]];
       const cardsWas = JSON.stringify(cards.map((c) => [c.p, c.q]));
       const cardHigh = kindOf("house_card").size[1];
       expect(cardHigh).toBe(0.001);
@@ -396,7 +397,7 @@ describe("what slides over the ranking card or the house card rides over it and 
       for (; after < 600; after++) { n.step(); read(); if (after >= 30 && allStill()) break; }
       const slidOnMm = Math.hypot(stack.p[0] - stopped[0], stack.p[2] - stopped[1]) * 1000;
       const clearMm = gapTo(footprintOf(stack), cards.map((c) => footprintOf(c))) * 1000;
-      const cardWentMm = Math.hypot(house.p[0] - 0.055, house.p[2] - 0.29) * 1000;
+      const cardWentMm = Math.hypot(house.p[0] - houseWas[0], house.p[2] - houseWas[1]) * 1000;
       console.log(`MEASURED a stack pushed 0.5 m/s for ${pushTicks} ticks from (${from[0].toFixed(3)}, ${from[2].toFixed(3)}), ${hand.name}: dragged ${(dragged * 1000).toFixed(1)} mm; ${overTicks} ticks with its outline over the house card's; highest ${highMm.toFixed(3)} mm over where it lay on the felt (the card is ${(cardHigh * 1000).toFixed(1)} mm), lowest ${lowMm.toFixed(3)} mm, the most up or down in one tick ${stepMm.toFixed(3)} mm; deepest in the card ${sinkMm.toFixed(3)} mm; when the hand stopped it lay ${overWhenStopped ? "over the card" : "off the card"} at (${stopped[0].toFixed(3)}, ${stopped[1].toFixed(3)}); all at rest ${underHand} ticks on under the still hand and ${after} ticks after the hand was taken away; it lies ${slidOnMm.toFixed(1)} mm from where the hand stopped at (${stack.p[0].toFixed(3)}, ${stack.p[2].toFixed(3)}), ${((stack.p[1] - from[1]) * 1000).toFixed(3)} mm over where it lay, ${clearMm.toFixed(2)} mm clear of the nearer card; the house card lies ${cardWentMm.toFixed(1)} mm from its home`);
       expect(overTicks, "its stroke crosses the house card").toBeGreaterThan(5);
       expect(overWhenStopped, "the hand stops with the stack over the card").toBe(true);
