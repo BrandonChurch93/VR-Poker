@@ -2396,3 +2396,9 @@ All MEASURED on `a06ad906f3f76394233b1aea113d2205bf2e9fb1`, alone on the joiner'
 - Expected-fail marks on 0ae59098: the same 5 (read in the files). New files under tests/ against 83d52402: 10.
 - Running on 0ae59098 since 3:45:44 PM, alone: the nights group whole, then tests/engine.headset, the owners' unit and browser rows, the three whole-night files. (The nights group is put before the headset file here so that a moved pin is known before the second reader reaches his nights group.)
 - The table's builder (3:40 PM): by the lead's B1849 (5) no tip of the table's is named until two of the hands' rows pass on a merge of the two tips; lay nothing of the table's yet.
+
+## 4:05 PM MT, Dec 6: the nights group on 0ae59098 at 4 of 20, 0 failed; the second reader began on 0ae59098 at 3:56:38 PM (clock read 16:04:29 before this was written)
+
+- MEASURED on 0ae59098 (the sequence's tip, next18) in the nights group, began 3:45:44 PM, alone: tests/join.oneglass.film.9 1 of 1 (337,679 ms), rough.9 1 of 1 (318,017 ms), film.5 1 of 1 (222,312 ms), tests/men.cuts 5 of 5 (218,795 ms).
+- The second reader (STATED, 3:56 PM): his machine holds 0ae59098, tree 0129a9f4, fetched by hash; status empty; approved 15 OK; dictionary the pinned one; tsc 0; tests/engine.headset alone began 3:56:38 PM MT, the whole test starts by itself when it ends. 4 processors, 7,957 MB memory, 8,517 MB disk free.
+- Named since, not laid: the faces' merge 30 b3390463 (Sal's head 0e7741db, Vince kept at a291090d, Donnie 20fb5d52; Sal's laugh's head pitch cap; gate STATED tsc 0, 70 of 70 files); the sound's tip 7f565447 (tools/clip.mjs; not gated; bafec251 stays the named one until the lead rules).
