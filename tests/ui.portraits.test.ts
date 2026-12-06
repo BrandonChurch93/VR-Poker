@@ -123,9 +123,10 @@ describe("face pictures (B555 (2), B560)", () => {
     let maxX = -1;
     let minY = height;
     let maxY = -1;
-    // Left third of card holds the portrait ring; detect warm brass rim pixels (R > 130, R > G > B).
+    // Left square of card holds the portrait ring; detect warm brass rim pixels (R > 130, R > G > B).
+    const ringScanX = Math.min(width, Math.round(height * 1.15));
     for (let y = 0; y < height; y++) {
-      for (let x = 0; x < Math.floor(width * 0.35); x++) {
+      for (let x = 0; x < ringScanX; x++) {
         const i = (y * width + x) * 4;
         const r = data[i];
         const g = data[i + 1];

@@ -86,8 +86,9 @@ export const captionSize = (rows: string[], c: ShowcaseConfig = config, minWidth
   const wordsWidth = Math.ceil(shown.reduce((best, r) => Math.max(best, measureText(r, capPx)), 0));
   const wordsHeight = Math.max(1, shown.length) * linePitchPx(capPx);
   const stdWidth = captionPlateWidthCaps(c);
+  const fittedWidth = Math.max(11.5, Math.min(stdWidth, (edgeX * 2 + face + gap + wordsWidth) / capPx));
   return {
-    widthCaps: Math.max(stdWidth, minWidthCaps, (edgeX * 2 + face + gap + wordsWidth) / capPx),
+    widthCaps: Math.max(fittedWidth, Math.min(stdWidth, minWidthCaps)),
     heightCaps: (edgeY * 2 + Math.max(face, wordsHeight)) / capPx,
   };
 };
@@ -124,8 +125,9 @@ export const captionCard = (
   const wordsHeight = Math.max(1, shown.length) * linePitchPx(capPx);
   const height = edgeY * 2 + Math.max(faceSize, wordsHeight);
   const stdW = Math.round(captionPlateWidthCaps(c) * capPx);
-  const minW = args.minWidthCaps ? Math.round(args.minWidthCaps * capPx) : 0;
-  const width = Math.max(stdW, minW, edgeX * 2 + faceSize + gap + wordsWidth);
+  const minW = args.minWidthCaps ? Math.min(stdW, Math.round(args.minWidthCaps * capPx)) : 0;
+  const fittedW = Math.max(Math.round(11.5 * capPx), Math.min(stdW, edgeX * 2 + faceSize + gap + wordsWidth));
+  const width = Math.max(fittedW, minW);
   const pixels = makePixels(width, height);
   drawBacking(pixels, "soft", capPx, args.standIn);
   if (c.captions.facePicture) {

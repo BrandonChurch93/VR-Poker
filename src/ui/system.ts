@@ -608,6 +608,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         // Two men may speak at once: a caption that already hangs keeps its place first, then each new
         // one is hung clear of the faces, the men's hands and held fans, the player's hands and forearms,
         // the player's cards and every caption hung before it.
+        const sideBandOf = (speaker: ManName): "left" | "middle" | "right" =>
+          speaker === "Vince" ? "left" : speaker === "Donnie" ? "right" : "middle";
         const due: { caption: Caption; effEndTick: number; input: PlacerInput }[] = active.map((a) => ({
           caption: a.caption,
           effEndTick: a.effEndTick,
@@ -621,6 +623,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             cards,
             widthCaps: a.maxW,
             heightCaps: a.maxH,
+            sideBand: sideBandOf(a.caption.speaker),
           },
         }));
         // Prune slide targets and softBlocked state for lines no longer speaking.

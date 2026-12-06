@@ -54,6 +54,8 @@ export interface PlacerInput {
   ignoreHeldMargin?: boolean;
   /** Optional: override obstacle standoff in degrees (e.g. 0.5 deg for refusal plate beside padded hand box, B912 6). */
   headRoomDegrees?: number;
+  /** B1473 (3)(a) / B1508 (3): keep plate center inside its speaker's horizontal third of the frame ("left" = Vince, "middle" = Sal, "right" = Donnie). */
+  sideBand?: "left" | "middle" | "right";
   /** Optional: skip the expensive `forced` fallback when the caller will keep its existing placement on `forced`. */
   skipForced?: boolean;
   /** Optional: skip `trySoft`, `plain`, and `forced` when the caller will keep its existing placement on `softHit`/`forced`. */
@@ -605,7 +607,34 @@ export const startPlaceCaption = (input: PlacerInput, c: ShowcaseConfig = config
   const basis = makeViewBasis(view);
   const tmpRect: Rect = { x0: 0, y0: 0, x1: 0, y1: 0 };
   const tmpBoxRect: Rect = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  // B1508 (3): reject any candidate slot whose smallest corner capital stands under captions.textHeightDegrees.
+  const cosMinCapRad = Math.cos(rad(c.captions.textHeightDegrees + 1e-4));
+  const cosMinCapRadSq = cosMinCapRad * cosMinCapRad;
+  const slotMeetsCapBar = (x: number, y: number, cM: number): boolean => {
+    const inv = distanceM / Math.sqrt(x * x + y * y + 1);
+    const px = x * inv, py = y * inv, pz = -inv;
+    const hw = halfWCaps * cM;
+    const hh = halfHCaps * cM;
+    const hwx = basis.vrx * hw, hwy = basis.vry * hw, hwz = basis.vrz * hw;
+    const hhx = basis.vux * hh, hhy = basis.vuy * hh, hhz = basis.vuz * hh;
+    const cux = basis.vux * cM, cuy = basis.vuy * cM, cuz = basis.vuz * cM;
+    for (let i = 0; i < 4; i++) {
+      const sx = (i & 1) === 0 ? -1 : 1;
+      const sy = (i & 2) === 0 ? -1 : 1;
+      const cx = px + sx * hwx + sy * hhx;
+      const cy = py + sx * hwy + sy * hhy;
+      const cz = pz + sx * hwz + sy * hhz;
+      const ix = cx - sy * cux;
+      const iy = cy - sy * cuy;
+      const iz = cz - sy * cuz;
+      const dot = cx * ix + cy * iy + cz * iz;
+      const l2 = (cx * cx + cy * cy + cz * cz) * (ix * ix + iy * iy + iz * iz);
+      if (dot > 0 && dot * dot > cosMinCapRadSq * l2) return false;
+    }
+    return true;
+  };
   const boxClearsFaces = (x: number, y: number, cM: number): boolean => {
+    if (!slotMeetsCapBar(x, y, cM)) return false;
     const hw = halfWCaps * cM;
     const hh = halfHCaps * cM;
     const inv = distanceM / Math.sqrt(x * x + y * y + 1);
@@ -758,13 +787,32 @@ export const startPlaceCaption = (input: PlacerInput, c: ShowcaseConfig = config
     gridData[o + 4] = cM;
     return (st & rejectMask) !== 0 ? -1 : cM;
   };
+  // B1473 (3)(a) / B1508 (3): speaker's horizontal third of the frame for center x.
+  const fullW = bounds.x1 - bounds.x0;
+  const bandX0 =
+    input.sideBand === "middle"
+      ? bounds.x0 + fullW / 3
+      : input.sideBand === "right"
+        ? bounds.x0 + (2 * fullW) / 3
+        : bounds.x0;
+  const bandX1 =
+    input.sideBand === "left"
+      ? bounds.x0 + fullW / 3
+      : input.sideBand === "middle"
+        ? bounds.x0 + (2 * fullW) / 3
+        : bounds.x1;
   // Outward-from-(wantX, wantY) 2D grid sweep: finds a low-cost candidate immediately and prunes rows/cols by best.cost.
   const sweepGrid = (
     edge: Rect,
     visitCell: (kx: number, ky: number, x: number, y: number, distCost: number) => void,
+    useBand = false,
   ): void => {
     const [ky0, ky1] = gridIndexRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step);
-    const [kx0, kx1] = gridIndexRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step);
+    const effEdgeX0 = useBand ? bounds.x0 : edge.x0;
+    const effEdgeX1 = useBand ? bounds.x1 : edge.x1;
+    const minX = useBand ? Math.max(effEdgeX0 + minHalfW, bandX0) : effEdgeX0 + minHalfW;
+    const maxX = useBand ? Math.min(effEdgeX1 - minHalfW, bandX1) : effEdgeX1 - minHalfW;
+    const [kx0, kx1] = gridIndexRange(minX, maxX, bounds.x0, step);
     if (ky0 > ky1 || kx0 > kx1) return;
     const cy = Math.max(ky0, Math.min(ky1, Math.round((wantY - bounds.y0) / step)));
     const cx = Math.max(kx0, Math.min(kx1, Math.round((wantX - bounds.x0) / step)));
@@ -818,9 +866,10 @@ export const startPlaceCaption = (input: PlacerInput, c: ShowcaseConfig = config
   const offHalf = headRoom === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + headRoom / 2));
   const cardOffFull = headRoom >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
   const cardOffHalf = headRoom / 2 >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
-  const runCross = (edge: Rect, off: number, cardOff: number, sp: number, cur: { cost: number; x: number; y: number } | null) => {
+  const runCross = (edge: Rect, off: number, cardOff: number, sp: number, cur: { cost: number; x: number; y: number } | null, useBand = false) => {
     let b = cur;
     const tryAt = (x: number, y: number) => {
+      if (useBand && (x < bandX0 || x > bandX1)) return;
       const dx = Math.abs(x - wantX);
       const dy = y - wantY;
       const cost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
@@ -834,7 +883,12 @@ export const startPlaceCaption = (input: PlacerInput, c: ShowcaseConfig = config
       }
     };
     const [yStart2, yEnd2] = gridRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step / 2);
-    const [xStart2, xEnd2] = gridRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step / 2);
+    const [xStart2, xEnd2] = gridRange(
+      useBand ? Math.max(edge.x0 + minHalfW, bandX0) : edge.x0 + minHalfW,
+      useBand ? Math.min(edge.x1 - minHalfW, bandX1) : edge.x1 - minHalfW,
+      bounds.x0,
+      step / 2,
+    );
     if (wantX >= edge.x0 + minHalfW && wantX <= edge.x1 - minHalfW) {
       for (let y = yStart2; y <= yEnd2; y += step / 2) tryAt(wantX, y);
     }
@@ -843,8 +897,9 @@ export const startPlaceCaption = (input: PlacerInput, c: ShowcaseConfig = config
     }
     return b;
   };
-  const tryDirect = (edge: Rect, room: number, off: number, cardOff: number, sp: number) => {
+  const tryDirect = (edge: Rect, room: number, off: number, cardOff: number, sp: number, useBand = false) => {
     const x = wantX;
+    if (useBand && (x < bandX0 || x > bandX1)) return null;
     const y = wantY - Math.tan(rad(room));
     const dx = Math.abs(x - wantX);
     const dy = y - wantY;
@@ -902,45 +957,48 @@ export const startPlaceCaption = (input: PlacerInput, c: ShowcaseConfig = config
     Math.max(0, Math.min(a.y1, b.y1 + pad) - Math.max(a.y0, b.y0 - pad));
 
   const runStage0 = (): Placement | null => {
-  // Group 1 (heldBounds): passes [headRoom, headRoom/2, 0] in ONE single grid scan.
-  best = tryDirect(heldBounds, headRoom, offFull, cardOffFull, BASE_MARGIN);
+  const bandOuter = input.sideBand === "left" || input.sideBand === "right";
+  const g1Edge = bandOuter ? bounds : heldBounds;
+  for (const useBand of input.sideBand ? [true, false] : [false]) {
+  // Group 1 (heldBounds / bounds for sideBand outer): passes [headRoom, headRoom/2, 0] in ONE single grid scan.
+  best = tryDirect(g1Edge, headRoom, offFull, cardOffFull, BASE_MARGIN, useBand);
   if (!best) {
     let b0: { cost: number; x: number; y: number } | null = null;
-    let b1: { cost: number; x: number; y: number } | null = tryDirect(heldBounds, headRoom / 2, offHalf, cardOffHalf, BASE_MARGIN);
-    let b2: { cost: number; x: number; y: number } | null = tryDirect(heldBounds, 0, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN);
-    sweepGrid(heldBounds, (kx, ky, x, y, cost) => {
+    let b1: { cost: number; x: number; y: number } | null = tryDirect(g1Edge, headRoom / 2, offHalf, cardOffHalf, BASE_MARGIN, useBand);
+    let b2: { cost: number; x: number; y: number } | null = tryDirect(g1Edge, 0, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, useBand);
+    sweepGrid(g1Edge, (kx, ky, x, y, cost) => {
       if (b0 && cost >= b0.cost) return;
       const cM = loadGridCell(kx, ky, x, y, 14);
       if (cM < 0) return;
       const idx = ky * gridStride + kx;
-      if (clearOfProjectedFast(heldBounds, proj, tmpRect, BASE_MARGIN, offFull, cardOffFull, true, BASE_MARGIN, true) && boxClearsFacesCached(idx, x, y, cM)) {
+      if (clearOfProjectedFast(g1Edge, proj, tmpRect, BASE_MARGIN, offFull, cardOffFull, true, BASE_MARGIN, true) && boxClearsFacesCached(idx, x, y, cM)) {
         b0 = { cost, x, y };
         best = b0;
         return;
       }
       if (!b0 && (!b1 || cost < b1.cost)) {
-        if (clearOfProjectedFast(heldBounds, proj, tmpRect, BASE_MARGIN, offHalf, cardOffHalf, true, BASE_MARGIN, true) && boxClearsFacesCached(idx, x, y, cM)) {
+        if (clearOfProjectedFast(g1Edge, proj, tmpRect, BASE_MARGIN, offHalf, cardOffHalf, true, BASE_MARGIN, true) && boxClearsFacesCached(idx, x, y, cM)) {
           b1 = { cost, x, y };
         }
       }
       if (!b0 && !b1 && (!b2 || cost < b2.cost)) {
-        if (clearOfProjectedFast(heldBounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, true, BASE_MARGIN, true) && boxClearsFacesCached(idx, x, y, cM)) {
+        if (clearOfProjectedFast(g1Edge, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, true, BASE_MARGIN, true) && boxClearsFacesCached(idx, x, y, cM)) {
           b2 = { cost, x, y };
         }
       }
-    });
-    best = runCross(heldBounds, offFull, cardOffFull, BASE_MARGIN, b0)
-      ?? runCross(heldBounds, offHalf, cardOffHalf, BASE_MARGIN, b1)
-      ?? runCross(heldBounds, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, b2);
+    }, useBand);
+    best = runCross(g1Edge, offFull, cardOffFull, BASE_MARGIN, b0, useBand)
+      ?? runCross(g1Edge, offHalf, cardOffHalf, BASE_MARGIN, b1, useBand)
+      ?? runCross(g1Edge, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, b2, useBand);
   }
   // Group 2 (bounds): passes [headRoom, 0, halfSoftPad] in ONE single grid scan.
   if (!best) {
-    best = tryDirect(bounds, headRoom, offFull, cardOffFull, BASE_MARGIN);
+    best = tryDirect(bounds, headRoom, offFull, cardOffFull, BASE_MARGIN, useBand);
     if (!best) {
       let b3: { cost: number; x: number; y: number } | null = null;
-      let b4: { cost: number; x: number; y: number } | null = tryDirect(bounds, 0, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN);
+      let b4: { cost: number; x: number; y: number } | null = tryDirect(bounds, 0, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, useBand);
       let b5: { cost: number; x: number; y: number } | null =
-        proj.softObstacles.length > 0 ? tryDirect(bounds, 0, BASE_MARGIN, BASE_MARGIN, halfSoftPad) : null;
+        proj.softObstacles.length > 0 ? tryDirect(bounds, 0, BASE_MARGIN, BASE_MARGIN, halfSoftPad, useBand) : null;
       sweepGrid(bounds, (kx, ky, x, y, cost) => {
         if (b3 && cost >= b3.cost) return;
         const cM = loadGridCell(kx, ky, x, y, 14);
@@ -961,11 +1019,13 @@ export const startPlaceCaption = (input: PlacerInput, c: ShowcaseConfig = config
             b5 = { cost, x, y };
           }
         }
-      });
-      best = runCross(bounds, offFull, cardOffFull, BASE_MARGIN, b3)
-        ?? runCross(bounds, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, b4)
-        ?? (proj.softObstacles.length > 0 ? runCross(bounds, BASE_MARGIN, BASE_MARGIN, halfSoftPad, b5) : null);
+      }, useBand);
+      best = runCross(bounds, offFull, cardOffFull, BASE_MARGIN, b3, useBand)
+        ?? runCross(bounds, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, b4, useBand)
+        ?? (proj.softObstacles.length > 0 ? runCross(bounds, BASE_MARGIN, BASE_MARGIN, halfSoftPad, b5, useBand) : null);
     }
+  }
+  if (best) break;
   }
     if (best) return finalize(false);
     return null;

@@ -63,11 +63,11 @@ describe("the lettering", () => {
     const card = captionCard({ rows: ["Ante up."], face: null, speaker: "Sal", capPx: 35 });
     expect([card.pixels.width, card.pixels.height]).toMatchInlineSnapshot(`
       [
-        776,
+        420,
         201,
       ]
     `);
-    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"1ec0cd82c1d5002b5feed7d6e23fed4bbb5dda7cc4260f3d6137aa26a7aa6339"`);
+    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"1b1a2683255d99d2103f0399883368404ccd5e29af1766121e0adfb73f1ec5f5"`);
   });
   it("reads no wall clock, no unseeded random number and no font in its source", () => {
     for (const file of ["src/ui/lettering/glyphs.ts", "src/ui/lettering/lettering.ts", "src/ui/cards.ts", "src/ui/portraits.ts", "src/ui/watch3d.ts", "src/ui/placer.ts", "src/ui/system.ts", "src/ui/words3d.ts"]) {
@@ -277,15 +277,16 @@ describe("the page's words", () => {
   });
 });
 
-describe("caption one width and one breaking rule (B401 1e, Fault 7)", () => {
-  it("gives all three men one standard plate width and wraps every spoken line by rendered width <= CAPTION_MAX_ROW_CAPS", () => {
+describe("caption fitted width and one breaking rule (B401 1e, B1508 3)", () => {
+  it("fits each plate's width to its words within [11.5, std] caps and wraps every spoken line by rendered width <= CAPTION_MAX_ROW_CAPS", () => {
     const std = captionPlateWidthCaps(config);
     const sal = captionCard({ rows: ["Check."], face: null, speaker: "Sal", capPx: 40 });
     const vince = captionCard({ rows: ["Five-card draw, that's two", "hundred in front of you."], face: null, speaker: "Vince", capPx: 40 });
     const donnie = captionCard({ rows: ["I'm in. Let's see it."], face: null, speaker: "Donnie", capPx: 40 });
-    expect(sal.pixels.width).toBe(vince.pixels.width);
-    expect(vince.pixels.width).toBe(donnie.pixels.width);
-    expect(sal.widthCaps).toBeCloseTo(std, 1);
+    expect(sal.widthCaps).toBeGreaterThanOrEqual(11.5);
+    expect(sal.widthCaps).toBeLessThan(donnie.widthCaps);
+    expect(donnie.widthCaps).toBeLessThanOrEqual(vince.widthCaps);
+    expect(vince.widthCaps).toBeLessThanOrEqual(std + 0.1);
 
     for (const row of LINES) {
       if (row.kind !== "line") continue;
