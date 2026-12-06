@@ -72,6 +72,18 @@
 // tick). WHAT MOVED THEM: UNKNOWN when this was written; the joiner reads it among the heads' merges 9 to 11, the
 // table's a5054a17 and the light's 69c071a8. The bar 0.30 rad is asserted first and does not move; the width stays
 // 0.005 rad.
+//
+// THE PINS ON THE NEXT TREE 1a2f2a5c (the lead's ruling B1426 (1) and (2), Dec 6, 2026). MEASURED on the joiner's
+// agent/whole-game-scratch-next9 1a2f2a5c with the pins above it, 3:54 to 3:57 AM MT, silent lengths (the test reads
+// no list): five of the six moved down past the width, old pin -> read: Vince seed 2 0.2518 -> 0.2431 (tick 65,728,
+// idle), seed 3 0.2411 -> 0.2325 (tick 96,408, idle); Donnie seed 2 0.2657 -> 0.2599 (tick 54,028, show his cards,
+// line A9.11), seed 1987 0.2658 -> 0.2600 (tick 62,244, show his cards, line A9.11), seed 3 0.2597 -> 0.2510 (tick
+// 5,944, fix his hair). The sixth, Vince seed 1987, reads 0.2307 (tick 104,140, idle), 0.0034 from its pin 0.2341,
+// inside the width: its pin is not set again. WHAT MOVED THEM, MEASURED by the joiner: the join's merge 8d9c9367 of
+// Sal's scene's seat 1f60350f (Sal's head 51.87 mm forward on its mount, B1327 (1)); on its parent c3dfc800 the six
+// read their pins, on 8d9c9367 alone the same five numbers as on the whole tree. It is a meant move of where Sal's
+// head stands, which the two men look at. No head turns over 0.30; the bar 0.30 rad is asserted first and does not
+// move; the width stays 0.005 rad.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -93,8 +105,8 @@ const HELD: readonly Man[] = ["Vince", "Donnie"];
 const PIN_WIDTH_RAD = 0.005;
 /** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2518, 1987: 0.2341, 3: 0.2411 },
-  Donnie: { 2: 0.2657, 1987: 0.2658, 3: 0.2597 },
+  Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.2325 },
+  Donnie: { 2: 0.2599, 1987: 0.26, 3: 0.251 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
