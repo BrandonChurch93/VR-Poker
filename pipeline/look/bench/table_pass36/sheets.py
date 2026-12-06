@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The sheets of showturn.mjs's pictures (the lead's B1066 (1) and B1193 (1), Dec 5, 2026).
 
-  python3 pipeline/look/bench/table_pass36/sheets.py NAME [NAME ...]
+  python3 pipeline/look/bench/table_pass36/sheets.py [--caption TEXT] NAME [NAME ...]
 
 For each NAME: the pictures out/work/table_pass36/NAME_tick<T>_<tier>.png, in tick order, each cut to the
 part where the man's row lies (CROP of a 1280 x 720 picture, scaled for the film tier's 2720 x 1530; the
@@ -9,7 +9,8 @@ camera is aimed at the row's middle, so it is the picture's middle) and brought 
 a row with the tick under each, and written as a JPEG of quality 90 to
 pipeline/look/bench/table_pass36/cards_show_NAME_<tier>.jpg with a .record.json beside it. The record's
 commit is the one the pictures' own records name (all the same, with no +changes, or this stops), with that
-commit's parents when it is a merge. Nothing in a sheet says which commit is which or what differs.
+commit's parents when it is a merge. --caption: words for the record alone ("caption"), not drawn in the
+sheet. Nothing in a sheet says which commit is which or what differs.
 """
 import glob
 import hashlib
@@ -68,6 +69,7 @@ def sheet(name):
     record = {
         "commit": commit,
         "parents": first.get("parents"),
+        **({"caption": CAPTION} if CAPTION else {}),
         "what": f"{first['what']}: one picture a tick, each cut to {CROP} of the {first['format']['name']} picture, tiled {COLS} to a row",
         "tier": tier,
         "seed": first["seed"],
@@ -90,5 +92,9 @@ def sheet(name):
     print(os.path.relpath(path, ROOT), out.size, os.path.getsize(path), "bytes", commit)
 
 
-for n in sys.argv[1:]:
+ARGS = sys.argv[1:]
+CAPTION = None
+if ARGS[:1] == ["--caption"]:
+    CAPTION, ARGS = ARGS[1], ARGS[2:]
+for n in ARGS:
     sheet(n)
