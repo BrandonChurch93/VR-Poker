@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The tape on the rail (the lead's B1538, Dec 6, 2026): reads the box about the tape in the draws of draws.mjs.
-   python3 pipeline/look/bench/table_tape/read.py <folder of f*.png> [x0,y0,x1,y1 at 1280x720]
+   python3 pipeline/look/bench/table_tape/read.py <folder of f*.png or d*.png> [x0,y0,x1,y1 at 1280x720]
 Prints, over all pairs of draws, how many pixels of the box stand more than 8 levels apart in any channel between
 any two draws (per pixel: the channel's highest less its lowest over the draws), and the most any pixel stands apart."""
 import glob, sys
@@ -9,7 +9,7 @@ from PIL import Image
 
 BOX = (236, 640, 318, 712)  # at 1280x720: the grey tape on the front-left rail, clear of the money and the sleeve
 def read(folder, box=BOX):
-    files = sorted(glob.glob(folder + "/f*.png"))
+    files = sorted(glob.glob(folder + "/f*.png") + glob.glob(folder + "/d*.png"))
     first = Image.open(files[0])
     k = first.size[0] / 1280
     b = tuple(int(round(v * k)) for v in box)
