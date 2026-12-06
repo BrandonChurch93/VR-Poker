@@ -193,7 +193,10 @@ def main():
         st = np.array(st); run = 0; best = 0; last = None
         for x_, v_ in zip(stx, st):                               # B1453 (2)(v): the longest run of columns side by side whose step is over 10 levels
             run = (run + 1 if last is not None and x_ == last + 1 else 1) if v_ > 10 else 0; last = x_; best = max(best, run)
-        if len(st): r['stepAcrossTheLine'] = dict(columns=int(len(st)), median=round(float(np.median(st)), 1), q90=round(float(np.quantile(st, 0.9)), 1), most=round(float(st.max()), 1), columnsOver10Levels=int((st > 10).sum()), longestRunSideBySideOver10Levels=int(best), what='levels of 255, per column: the mean of the two px above the line less the mean of the two px under it')
+        run4 = 0; best4 = 0; last = None
+        for x_, v_ in zip(stx, st):                               # B1484 (2): the same run for steps over 4 levels (read under no light)
+            run4 = (run4 + 1 if last is not None and x_ == last + 1 else 1) if v_ > 4 else 0; last = x_; best4 = max(best4, run4)
+        if len(st): r['stepAcrossTheLine'] = dict(columns=int(len(st)), median=round(float(np.median(st)), 1), q90=round(float(np.quantile(st, 0.9)), 1), most=round(float(st.max()), 1), columnsOver10Levels=int((st > 10).sum()), longestRunSideBySideOver10Levels=int(best), columnsOver4Levels=int((st > 4).sum()), longestRunSideBySideOver4Levels=int(best4), what='levels of 255, per column: the mean of the two px above the line less the mean of the two px under it')
         def worst(tt, axis0):
             i = int(np.argmax(tt)); return dict(px=round(float(tt[i]), 2), at=int(i + axis0), over1px=int((tt > 1).sum()))
         r.update(outlineAtTheViewersRight=dict(rows=int(np.isfinite(right).sum()), mostTooth=worst(tr_, y0)), outlineAtTheViewersLeft=dict(rows=int(np.isfinite(left).sum()), mostTooth=worst(tl_, y0)),

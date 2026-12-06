@@ -1,7 +1,7 @@
 // B1374 (2): the neck from the seat, in the game's own page, at rest, at the laugh's frames and at the head's turns.
 //
 //   node pipeline/heads/donnie/tripo/neck_probe.mjs --root . --tier rough --head HEAD.glb --out DIR
-//        [--body TRIAL_BODY.glb] [--stills rest,laugh,you,sal] [--dumps] [--port N]
+//        [--body TRIAL_BODY.glb] [--stills rest,laugh,you,sal] [--dumps] [--dumps-of-stills-only] [--flat] [--port N]
 //        [--place 0,1.25,0.898] [--aim 0.827,1.205,0.0] [--fov 17]
 //
 // The page is the game's own (?mode=capture&tier=..&preset=hand.before-draw, the take of the config's seed, frame 33, as
@@ -44,6 +44,8 @@ const file = path.resolve(flag("head", ""));
 const trial = flag("body", "") ? path.resolve(flag("body", "")) : null;
 const stills = flag("stills", "rest,laugh,you,sal").split(",").filter(Boolean);
 const dumps = process.argv.includes("--dumps");
+const flat = process.argv.includes("--flat");                 // B1484 (2): the head's draws take a material with no light in it (the colour picture times the points' colour, nothing else)
+const stillsOnly = process.argv.includes("--dumps-of-stills-only");
 const near = Number(flag("near", "0.3"));
 // yaw to his left, pitch down, shoulders' yaw, degrees
 const looks = JSON.parse(flag("looks", '{"you":[24.39,2.66,5.7],"sal":[-20.64,0.6,0],"cards":[0,28,0]}'));
@@ -174,6 +176,12 @@ try {
     return url;
   }, { shapes, hold });
 
+  const flatDraws = flat ? await page.evaluate(() => {
+    const T = window.__THREE_REF; const mount = window.__WORLD_ROOT.getObjectByName("donnie_head_mount"); const rows = [];
+    mount.traverse((o) => { if (!o.isMesh) return; const m = o.material; rows.push({ draw: o.name, was: m.type + " " + m.name, picture: !!m.map, pointsColour: !!m.vertexColors, colour: m.color ? "#" + m.color.getHexString() : null });
+      const b = new T.MeshBasicMaterial({ map: m.map || null, vertexColors: !!m.vertexColors, side: m.side }); if (m.color) b.color.copy(m.color); b.name = m.name + ".flat"; o.material = b; });
+    return rows;
+  }) : null;
   // the page's own frame 33: drawn once, its bones read
   await still("rest", {}, null);
   const pageBones = await page.evaluate(() => window.__NP.bones());
@@ -184,7 +192,7 @@ try {
     if (n === "rest" || n === "laugh") poses.push({ name: n, still: true, shapes: faces[n], hold: null });
     else poses.push({ name: n, still: true, shapes: {}, hold: { keys: frame33, look: looks[n] } });
   }
-  if (dumps) {
+  if (dumps && !stillsOnly) {
     for (const [c, frames] of Object.entries(clips)) frames.forEach((keys, k) => {
       for (const [ln, look] of [["none", [0, 0, 0]], ...Object.entries(looks), ["nod-down", [1.5, 3.5, 0]], ["nod-up", [-1.5, -3.5, 0]]]) poses.push({ name: `L${c}.${String(k).padStart(2, "0")}.${ln}`, still: false, shapes: LAUGH, hold: { keys: { ...keys, neck: rest.neck, head: rest.head }, look } });
     });
@@ -215,6 +223,7 @@ try {
     laughClips: Object.fromEntries(Object.entries(clips).map(([c, f]) => [`donnie.action.laugh.${c}`, { steps: f.length, bonesWritten: Object.keys(f[0]).length }])),
     notCarried: "the breath's rise of the chest and the eased start of a look are not laid on a pose made here",
     draws: found.sel.map((s) => ({ name: s.name, head: s.head, material: s.material, side: s.side, pointsInTheDraw: s.pointsInTheDraw, trianglesInTheDraw: s.trianglesInTheDraw, trianglesDrawnInThePicture: s.trianglesDrawnInThePicture, pointsRead: s.pointRows.length })),
+    flat: flat ? { is: "NOT THE GAME'S LIGHT: each draw of the head is drawn by a MeshBasicMaterial holding the same colour picture, the points' colour and the same sides; no light, no normal and no shader of the game acts on the head; the page's own tone curve stays", draws: flatDraws } : null,
     poses: listed, lights, pageErrors: errors,
   };
   for (const p of poses) if (p.still) fs.writeFileSync(`${base}.${p.name}.png.record.json`, JSON.stringify({ ...record, poses: undefined, pose: listed.find((q) => q.name === p.name), face: { name: p.name, shapes: p.shapes }, lights }, null, 1));
