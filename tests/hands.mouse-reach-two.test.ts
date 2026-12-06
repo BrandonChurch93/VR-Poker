@@ -154,6 +154,13 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
       // five of his stacks; the keys lie at (0.222, 0.153), 266.5 mm from the place, and from no place on a grid of
       // 50 mm across the felt does the table's play bring them nearer than 70 mm. The place is not free: its row
       // waits for the table's freePlaceNear (the lead's B1545, 3).
+      // THE KEYS' ROW AT (0.44, 0) ON THE TABLE'S FREE PLACE (01f7a29e), MEASURED Dec 6, 2026 on a merge with it: the
+      // table answers (0.3970, 0.0404); the stroke is made on the tick after the button's up, from where the keys
+      // are, (-0.0409, 0.3360), on a line 92.7 mm from the whiskey bottle's axis (the two radii 91 mm). The table's
+      // own play ahead and the keys' real way agree: at 1.875 m/s they lie at (0.2395, 0.1467), 0.338 m of the
+      // 0.530 m, and no speed from 0.125 to 3.25 m/s is read farther than 0.342 m (the table lets a thing go with a
+      // share of the hand's speed that keeps it 2 mm off every standing thing: letgo.ts, LET_GO.shares). So the
+      // fault is the line, the hands', not the table's reading. NOT MET: 190.07 mm from the answer.
       const places: [string, number, number, boolean][] = [
         ["stack", 0.44, 0, true],
         ["keys", 0.44, 0, true],
