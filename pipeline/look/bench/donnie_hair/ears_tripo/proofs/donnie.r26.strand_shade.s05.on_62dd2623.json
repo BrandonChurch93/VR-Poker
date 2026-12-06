@@ -1,0 +1,50 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/strand_shade_bake.py",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+ "headBytes": 3579932,
+ "picture": 1024,
+ "strength": 0.5,
+ "k": 24,
+ "floor": 0.7,
+ "ymin": null,
+ "hairTexels": 113458,
+ "hisPointsNear": 1536951,
+ "nearestOfHisMm_middle_most": [
+  0.53,
+  4.75
+ ],
+ "texelsLeft_hisFartherThan4mm": 10,
+ "f_10th_middle_90th_mean": [
+  0.496,
+  0.882,
+  0.975,
+  0.79
+ ],
+ "gain_10th_middle_90th_mean": [
+  0.748,
+  0.941,
+  0.987,
+  0.908
+ ],
+ "hairTexelsMeanRgb_was_now": [
+  [
+   70.9,
+   35.9,
+   40.2
+  ],
+  [
+   64.5,
+   32.6,
+   36.5
+  ]
+ ],
+ "texelsChanged": 111521,
+ "texelsChangedUnderRowsThatAreNotAllHair": 0,
+ "pictureBytesWas": 445752,
+ "pictureBytesNow": 504657,
+ "pictureSizeUnchanged": true,
+ "out": "sh2.glb",
+ "outSha256": "3937cf1a6daaa39dc3a8d48aa47cd692a7ff5de7f342fe61ebdee0e5cfabb455",
+ "outBytes": 3638840
+}

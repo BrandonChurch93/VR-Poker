@@ -6,7 +6,7 @@
   1770,
   500
  ],
- "hairPx": "not (r over 110 and r - b over 30)",
+ "hairPx": "not (r over 110 and r - b over 30 and g over 90)",
  "shrinkPx": 2,
  "L": "(greatest + least of 8-bit r, g, b) / 2, 0..255",
  "bars": {
@@ -46,14 +46,19 @@
      ]
     }
    },
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
    "view": {
     "name": "toPlayer",
     "yaw": 30.09,
     "pitch": 0.55
-   }
+   },
+   "turn": "the head's whole turn in the room"
   }
  },
- "hisHairPxInTheBox": 17805,
+ "hisHairPxInTheBox": 18442,
  "kinds": {
   "bound": {
    "still": "bound.rough.x1.rest.toPlayer.png",
@@ -65,40 +70,182 @@
      "bytes": 3579932,
      "timesAsked": 1
     },
+    "checkout": {
+     "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+     "filesThatDifferFromTheCommit": 0
+    },
     "view": {
      "name": "toPlayer",
      "yaw": 30.09,
      "pitch": 0.55
+    },
+    "turn": "the head's whole turn in the room",
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ]
     }
    },
-   "hairPxInTheBox": 16663,
-   "pxMeasured": 13433,
+   "hairPxInTheBox": 18358,
+   "pxMeasured": 16550,
    "his": {
-    "meanL": 27.51,
-    "darkestTenth_meanL": 1.36,
-    "tenthHundredthOfL": 2.0,
+    "meanL": 32.92,
+    "darkestTenth_meanL": 1.69,
+    "tenthHundredthOfL": 2.5,
     "meanRgb": [
-     38.41,
-     16.73,
-     21.04
+     45.24,
+     20.99,
+     25.36
     ],
-    "meanCieLstar": 8.98,
-    "pxUnder_L20": 6402
+    "meanGrey_rgbOver3": 30.53,
+    "meanCieLstar": 11.17,
+    "pxUnder_L20": 6790
    },
    "this": {
-    "meanL": 26.38,
+    "meanL": 35.75,
     "darkestTenth_meanL": 1.42,
     "tenthHundredthOfL": 2.0,
     "meanRgb": [
-     36.68,
-     16.19,
-     19.95
+     48.06,
+     23.87,
+     27.32
     ],
-    "meanCieLstar": 8.56,
-    "pxUnder_L20": 6754
+    "meanGrey_rgbOver3": 33.09,
+    "meanCieLstar": 12.37,
+    "pxUnder_L20": 6924
    },
-   "meanL_minusHis": -1.13,
-   "darkestTenth_minusHis": 0.06,
+   "meanL_minusHis": 2.83,
+   "darkestTenth_minusHis": -0.27,
+   "meanBarMet": false,
+   "darkBarMet": true
+  },
+  "sh1": {
+   "still": "sh1.rough.x1.rest.toPlayer.png",
+   "stillSha256": "3ac2a58201bc29dc4932cc2e52b5a4cc64eb090b3b1c855af68e794b0219db82",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/bk9/sh1.glb",
+     "sha256": "59d2c2f8f1f5a1e4aa1a12c388fe0d9dd9b6494a297992bb75d758d9774817ee",
+     "bytes": 3656232,
+     "timesAsked": 1
+    },
+    "checkout": {
+     "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "turn": "the head's whole turn in the room",
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ]
+    }
+   },
+   "hairPxInTheBox": 18363,
+   "pxMeasured": 16554,
+   "his": {
+    "meanL": 32.93,
+    "darkestTenth_meanL": 1.69,
+    "tenthHundredthOfL": 2.5,
+    "meanRgb": [
+     45.25,
+     21.0,
+     25.37
+    ],
+    "meanGrey_rgbOver3": 30.54,
+    "meanCieLstar": 11.18,
+    "pxUnder_L20": 6790
+   },
+   "this": {
+    "meanL": 30.42,
+    "darkestTenth_meanL": 0.61,
+    "tenthHundredthOfL": 1.0,
+    "meanRgb": [
+     40.11,
+     21.53,
+     22.64
+    ],
+    "meanGrey_rgbOver3": 28.09,
+    "meanCieLstar": 10.59,
+    "pxUnder_L20": 7577
+   },
+   "meanL_minusHis": -2.51,
+   "darkestTenth_minusHis": -1.08,
+   "meanBarMet": false,
+   "darkBarMet": true
+  },
+  "sh2": {
+   "still": "sh2.rough.x1.rest.toPlayer.png",
+   "stillSha256": "91a502f1dc1bac473e3d0ae2067cb6285d0cddeb522b8952570c0e16180afb73",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/bk9/sh2.glb",
+     "sha256": "3937cf1a6daaa39dc3a8d48aa47cd692a7ff5de7f342fe61ebdee0e5cfabb455",
+     "bytes": 3638840,
+     "timesAsked": 1
+    },
+    "checkout": {
+     "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "turn": "the head's whole turn in the room",
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ]
+    }
+   },
+   "hairPxInTheBox": 18358,
+   "pxMeasured": 16550,
+   "his": {
+    "meanL": 32.92,
+    "darkestTenth_meanL": 1.69,
+    "tenthHundredthOfL": 2.5,
+    "meanRgb": [
+     45.24,
+     20.99,
+     25.36
+    ],
+    "meanGrey_rgbOver3": 30.53,
+    "meanCieLstar": 11.17,
+    "pxUnder_L20": 6790
+   },
+   "this": {
+    "meanL": 32.86,
+    "darkestTenth_meanL": 1.02,
+    "tenthHundredthOfL": 1.5,
+    "meanRgb": [
+     43.7,
+     22.58,
+     24.75
+    ],
+    "meanGrey_rgbOver3": 30.34,
+    "meanCieLstar": 11.39,
+    "pxUnder_L20": 7264
+   },
+   "meanL_minusHis": -0.06,
+   "darkestTenth_minusHis": -0.67,
    "meanBarMet": true,
    "darkBarMet": true
   },
@@ -112,88 +259,57 @@
      "bytes": 3579996,
      "timesAsked": 1
     },
-    "view": {
-     "name": "toPlayer",
-     "yaw": 30.09,
-     "pitch": 0.55
-    }
-   },
-   "hairPxInTheBox": 16671,
-   "pxMeasured": 13229,
-   "his": {
-    "meanL": 27.13,
-    "darkestTenth_meanL": 1.36,
-    "tenthHundredthOfL": 2.0,
-    "meanRgb": [
-     37.92,
-     16.45,
-     20.73
-    ],
-    "meanCieLstar": 8.83,
-    "pxUnder_L20": 6383
-   },
-   "this": {
-    "meanL": 25.89,
-    "darkestTenth_meanL": 1.4,
-    "tenthHundredthOfL": 2.0,
-    "meanRgb": [
-     36.05,
-     15.84,
-     19.56
-    ],
-    "meanCieLstar": 8.39,
-    "pxUnder_L20": 6760
-   },
-   "meanL_minusHis": -1.24,
-   "darkestTenth_minusHis": 0.04,
-   "meanBarMet": true,
-   "darkBarMet": true
-  },
-  "nm1": {
-   "still": "nm1.rough.x1.rest.toPlayer.png",
-   "stillSha256": "2c7fefb6489857324e066ccd909d81e0e3a6a54d87240525f0285878522e9ec0",
-   "record": {
-    "head": {
-     "file": "/tmp/earp/bk9/nm1.glb",
-     "sha256": "bbd97b96c30aaa11a4a98301d5b921c6475f676cbf2534a20bbbbde958d0f327",
-     "bytes": 3579996,
-     "timesAsked": 1
+    "checkout": {
+     "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+     "filesThatDifferFromTheCommit": 0
     },
     "view": {
      "name": "toPlayer",
      "yaw": 30.09,
      "pitch": 0.55
+    },
+    "turn": "the head's whole turn in the room",
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ]
     }
    },
-   "hairPxInTheBox": 16655,
-   "pxMeasured": 13386,
+   "hairPxInTheBox": 18351,
+   "pxMeasured": 16539,
    "his": {
-    "meanL": 27.44,
-    "darkestTenth_meanL": 1.36,
-    "tenthHundredthOfL": 2.0,
+    "meanL": 32.92,
+    "darkestTenth_meanL": 1.69,
+    "tenthHundredthOfL": 2.5,
     "meanRgb": [
-     38.31,
-     16.68,
-     20.98
+     45.24,
+     20.99,
+     25.36
     ],
-    "meanCieLstar": 8.96,
-    "pxUnder_L20": 6393
+    "meanGrey_rgbOver3": 30.53,
+    "meanCieLstar": 11.17,
+    "pxUnder_L20": 6783
    },
    "this": {
-    "meanL": 26.15,
-    "darkestTenth_meanL": 1.41,
+    "meanL": 35.77,
+    "darkestTenth_meanL": 1.4,
     "tenthHundredthOfL": 2.0,
     "meanRgb": [
-     36.4,
-     16.01,
-     19.78
+     48.07,
+     23.9,
+     27.34
     ],
-    "meanCieLstar": 8.47,
-    "pxUnder_L20": 6793
+    "meanGrey_rgbOver3": 33.1,
+    "meanCieLstar": 12.39,
+    "pxUnder_L20": 6945
    },
-   "meanL_minusHis": -1.29,
-   "darkestTenth_minusHis": 0.05,
-   "meanBarMet": true,
+   "meanL_minusHis": 2.85,
+   "darkestTenth_minusHis": -0.29,
+   "meanBarMet": false,
    "darkBarMet": true
   }
  }
