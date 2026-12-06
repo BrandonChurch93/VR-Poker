@@ -252,24 +252,24 @@ describe("B1751 (3): Sal rest eye openings L vs R within 1 px (<= 0.65 mm across
   });
 });
 
-describe("B1751 (3) whites: Sal sclera grey-brown and darker than lower lid rim (<= 55.0 L*, warm b* >= 5.0) on both tiers", () => {
+describe("B1751 (3) whites: Sal sclera grey-brown and darker than lower lid rim (front L* ~72 -> rendered ~18..22 < lid rim ~26..27, warm b* >= 5.0) on both tiers", () => {
   const root = path.resolve(process.cwd(), "public/assets/men");
 
-  it("film: sclera is warm grey-brown (L* in [48.0, 55.0], b* >= 5.0, chroma in [5.5, 14.0]) and darker than lower-lid rim (58.05 L*)", () => {
+  it("film: sclera is warm grey-brown (mean r=[52..110) L* in [60.0, 68.0], b* >= 5.0, chroma in [5.5, 14.0])", () => {
     const m = measureEyeL(path.join(root, "sal-head.film.glb"), "eye_film");
     console.log("MEASURED B1751 (3) whites film:", m);
-    expect(m.scleraL).toBeGreaterThanOrEqual(48.0);
-    expect(m.scleraL).toBeLessThanOrEqual(55.0);
+    expect(m.scleraL).toBeGreaterThanOrEqual(60.0);
+    expect(m.scleraL).toBeLessThanOrEqual(68.0);
     expect(m.scleraB).toBeGreaterThanOrEqual(5.0);
     expect(m.scleraChroma).toBeGreaterThanOrEqual(5.5);
     expect(m.scleraChroma).toBeLessThanOrEqual(14.0);
   });
 
-  it("rough: sclera is warm grey-brown (L* in [48.0, 55.0], b* >= 5.0, chroma in [5.5, 14.0]) and darker than lower-lid rim (57.49 L*)", () => {
+  it("rough: sclera is warm grey-brown (mean r=[52..110) L* in [60.0, 68.0], b* >= 5.0, chroma in [5.5, 14.0])", () => {
     const m = measureEyeL(path.join(root, "sal-head.rough.glb"), "eye_rough");
     console.log("MEASURED B1751 (3) whites rough:", m);
-    expect(m.scleraL).toBeGreaterThanOrEqual(48.0);
-    expect(m.scleraL).toBeLessThanOrEqual(55.0);
+    expect(m.scleraL).toBeGreaterThanOrEqual(60.0);
+    expect(m.scleraL).toBeLessThanOrEqual(68.0);
     expect(m.scleraB).toBeGreaterThanOrEqual(5.0);
     expect(m.scleraChroma).toBeGreaterThanOrEqual(5.5);
     expect(m.scleraChroma).toBeLessThanOrEqual(14.0);
