@@ -40,6 +40,7 @@ const BROWSER_TESTS = [
   "tests/tools.page.test.ts",
   "tests/ui.words.pass5.browser.test.ts",
   "tests/ui.words3d.test.ts",
+  "tests/world.sal.bodymask.test.ts",
 ];
 
 // Whole-night files and the rows that have fallen on their TIME, not on their value, when they ran beside
