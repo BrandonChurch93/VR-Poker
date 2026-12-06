@@ -1,0 +1,89 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/roll_strand_lines.py",
+ "box_x0_y0_x1_y1": [
+  1565,
+  402,
+  1680,
+  452
+ ],
+ "hairPx": "not (r over 110 and r - b over 30 and g over 90)",
+ "shrinkPx": 2,
+ "deepLevels": 4.0,
+ "lineLongPx": 5,
+ "standWhenAtLeastThisShareOfHis": 0.5,
+ "his": {
+  "still": "his.rough.x1.rest.rest.png",
+  "stillSha256": "91f9b65760947ad1dc3ce37398ef185098683d3087020e48aa1356c026bf984a",
+  "record": {
+   "head": {
+    "file": "/tmp/earp/g3/his.inframe.glb",
+    "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "bytes": 94761108
+   },
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "view": {
+    "name": "rest",
+    "yaw": 0,
+    "pitch": 0
+   }
+  }
+ },
+ "kinds": {
+  "rk15": {
+   "still": "rk15.rough.x1.rest.rest.png",
+   "stillSha256": "d73abbfacc941006cbf9ee48370a4d73d4e105a9ea8f922f8fce9d8b30038043",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/d2/rk15.glb",
+     "sha256": "61a9116692b27af6ca2021ead6374b97557c2eec515cacc701a38740b1800e1c",
+     "bytes": 6872556
+    },
+    "checkout": {
+     "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ]
+    }
+   },
+   "his": {
+    "pxMeasured": 4617,
+    "valleyPx": 1125,
+    "valleyPxPer1000": 243.66,
+    "pieces": 91,
+    "lines": 12,
+    "pxInLines": 1000,
+    "pxInLinesPer1000": 216.59,
+    "pxInPiecesThatAreNoLinePer1000": 27.07,
+    "longestLinePx": 58
+   },
+   "this": {
+    "pxMeasured": 4617,
+    "valleyPx": 608,
+    "valleyPxPer1000": 131.69,
+    "pieces": 75,
+    "lines": 18,
+    "pxInLines": 506,
+    "pxInLinesPer1000": 109.59,
+    "pxInPiecesThatAreNoLinePer1000": 22.09,
+    "longestLinePx": 41
+   },
+   "shareOfHis": 0.506,
+   "strandsStand": true
+  }
+ }
+}

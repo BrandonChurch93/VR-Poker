@@ -1,0 +1,225 @@
+{
+ "a": {
+  "still": "n05p10.rough.x1.rest.toPlayer.png",
+  "head": {
+   "file": "/tmp/earp/d2/n05p10.glb",
+   "sha256": "feaf704f682ac7f3e17d5e2eedef441ceac7fd6e1f40b4a6a52796a6e0ea2659",
+   "bytes": 4312896,
+   "timesAsked": 1
+  },
+  "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "shadowsPinnedOff": false,
+  "lightsWhoseShadowWasPinnedOff": null,
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "name": "x1",
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0,
+    1.25,
+    -0.88
+   ],
+   "fovDeg": 70
+  },
+  "view": {
+   "name": "toPlayer",
+   "yaw": 30.09,
+   "pitch": 0.55
+  }
+ },
+ "b": {
+  "still": "rk15.rough.x1.rest.toPlayer.png",
+  "head": {
+   "file": "/tmp/earp/d2/rk15.glb",
+   "sha256": "61a9116692b27af6ca2021ead6374b97557c2eec515cacc701a38740b1800e1c",
+   "bytes": 6872556,
+   "timesAsked": 1
+  },
+  "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "shadowsPinnedOff": false,
+  "lightsWhoseShadowWasPinnedOff": null,
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "name": "x1",
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0,
+    1.25,
+    -0.88
+   ],
+   "fovDeg": 70
+  },
+  "view": {
+   "name": "toPlayer",
+   "yaw": 30.09,
+   "pitch": 0.55
+  }
+ },
+ "frame": [
+  1920,
+  1080
+ ],
+ "whole": {
+  "px": 2073600,
+  "pxThatDifferAtAll": 11841,
+  "pxWithAStepOver8": 2245,
+  "pxWithAStepOver30": 331,
+  "largestStep": 83,
+  "boxRoundThePxThatDiffer": [
+   1506,
+   403,
+   1755,
+   670
+  ],
+  "meanRgbOverThePxThatDiffer": {
+   "a": [
+    53.0,
+    24.1,
+    30.2
+   ],
+   "b": [
+    53.5,
+    24.4,
+    30.4
+   ]
+  }
+ },
+ "boxes": {
+  "cheek": {
+   "px": 3111,
+   "pxThatDifferAtAll": 0,
+   "pxWithAStepOver8": 0,
+   "pxWithAStepOver30": 0,
+   "largestStep": 0,
+   "boxRoundThePxThatDiffer": null,
+   "meanRgbOverThePxThatDiffer": null,
+   "box": [
+    1680,
+    570,
+    1740,
+    620
+   ],
+   "darkPxInA": 1,
+   "ofThemStillDarkInB": 1,
+   "darkPxInB": 1,
+   "meanRgbOverTheDarkPxOfA": {
+    "a": [
+     40.0,
+     9.0,
+     6.0
+    ],
+    "b": [
+     40.0,
+     9.0,
+     6.0
+    ]
+   }
+  },
+  "roll": {
+   "px": 7744,
+   "pxThatDifferAtAll": 6639,
+   "pxWithAStepOver8": 791,
+   "pxWithAStepOver30": 47,
+   "largestStep": 83,
+   "boxRoundThePxThatDiffer": [
+    1550,
+    412,
+    1725,
+    455
+   ],
+   "meanRgbOverThePxThatDiffer": {
+    "a": [
+     51.4,
+     23.1,
+     29.5
+    ],
+    "b": [
+     52.6,
+     23.9,
+     30.2
+    ]
+   },
+   "box": [
+    1550,
+    412,
+    1725,
+    455
+   ],
+   "darkPxInA": 3021,
+   "ofThemStillDarkInB": 2843,
+   "darkPxInB": 2955,
+   "meanRgbOverTheDarkPxOfA": {
+    "a": [
+     12.0,
+     2.1,
+     4.7
+    ],
+    "b": [
+     13.4,
+     2.7,
+     5.5
+    ]
+   }
+  },
+  "whole": {
+   "px": 31436,
+   "pxThatDifferAtAll": 11795,
+   "pxWithAStepOver8": 2239,
+   "pxWithAStepOver30": 331,
+   "largestStep": 83,
+   "boxRoundThePxThatDiffer": [
+    1506,
+    403,
+    1749,
+    500
+   ],
+   "meanRgbOverThePxThatDiffer": {
+    "a": [
+     53.1,
+     24.1,
+     30.2
+    ],
+    "b": [
+     53.5,
+     24.4,
+     30.4
+    ]
+   },
+   "box": [
+    1500,
+    385,
+    1770,
+    500
+   ],
+   "darkPxInA": 7704,
+   "ofThemStillDarkInB": 7320,
+   "darkPxInB": 7675,
+   "meanRgbOverTheDarkPxOfA": {
+    "a": [
+     11.1,
+     1.8,
+     4.3
+    ],
+    "b": [
+     12.5,
+     2.5,
+     5.2
+    ]
+   }
+  }
+ }
+}
