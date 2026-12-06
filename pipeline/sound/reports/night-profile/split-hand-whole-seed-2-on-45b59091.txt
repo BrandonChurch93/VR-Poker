@@ -1,0 +1,53 @@
+The engine's step split by system over the 6,840 ticks of hand.whole seed 2 (the lead's B1445 (2); a second read by another hand).
+Made by sound_owner_ninth, Dec 6, 2026, 4:50 to 4:52 AM MT, alone on the machine. Tree: 45b5909185a2d61ae811df0c727280c4c3ee3d4f (agent/whole-game-scratch-next9), detached; nothing in src/ changed.
+Way 1, timers: split.mjs.txt run from the tree's root (each system's step wrapped in memory with performance.now). Plain, no timers, twice: 12,887.2 ms and 12,941.9 ms of stepping. With timers:
+{"preset":"hand.whole","seed":2,"startTick":1865,"ticks":6840,"endTick":8705,"soundEvents":212,"startNightMs":1074.7,"stepMs":12595.5,"plain":false,"systems":13,"sumOfSystemsMs":12062.6}
+     9687.6 ms   76.9 %   1416.3 us a tick  ui (slot ui)
+      703.1 ms    5.6 %    102.8 us a tick  hands (slot hands)
+      548.7 ms    4.4 %     80.2 us a tick  things (slot things)
+      379.1 ms    3.0 %     55.4 us a tick  shop (slot shop)
+      254.9 ms    2.0 %     37.3 us a tick  moves (slot moves)
+      120.6 ms    1.0 %     17.6 us a tick  game (slot game)
+      103.2 ms    0.8 %     15.1 us a tick  sal (slot men)
+       73.4 ms    0.6 %     10.7 us a tick  room (slot room)
+       67.1 ms    0.5 %      9.8 us a tick  sound (slot sound)
+       49.3 ms    0.4 %      7.2 us a tick  donnie (slot men)
+       38.8 ms    0.3 %      5.7 us a tick  talk (slot talk)
+       34.6 ms    0.3 %      5.1 us a tick  vince (slot men)
+        2.2 ms    0.0 %      0.3 us a tick  game.shopGives (slot game)
+
+Way 2, a sampled profile of the plain run (node --cpu-prof split.mjs --plain; 13,059.3 ms of stepping), read by cols.mjs and names.mjs:
+SELF
+  2.32 s  src/ui/placer.ts col 7693 (anonymous) -> clearOfProjected   [...nst clearOfProjected=__name(|(edge,proj,rect,room=0,checkSoft=t]
+  1.36 s  (native) set natives
+  0.93 s  src/ui/placer.ts col 47 __name -> __name   [...t.defineProperty;var __name=|(target,value)=>__defProp(target,"]
+  0.91 s  src/ui/placer.ts col 13886 (anonymous) -> tryClearHands   [...{const tryClearHands=__name(|(x,y)=>{const cM=capAt(x,y);const ]
+  0.66 s  src/ui/placer.ts col 9948 (anonymous) -> capAt   [...tCaps*.5;const capAt=__name(|(x,y)=>{const zc=distanceM/Math.sq]
+  0.60 s  src/ui/placer.ts col 9444 (anonymous) -> placeCaption   [...);const placeCaption=__name(|(input,c=config)=>{placeCaptionCal]
+  0.52 s  src/ui/placer.ts col 17339 (anonymous) -> sumOver   [...over");const sumOver=__name(|list=>{let s2=0;for(let i=0;i<list]
+  0.47 s  src/hands/math.ts col 518 (anonymous) -> len   [...],"cross");const len=__name(|a=>Math.hypot(a[0],a[1],a[2]),"len]
+  0.39 s  src/ui/placer.ts col 4215 (anonymous) -> hangRectInto   [...);const hangRectInto=__name(|(b,x,y,distanceM,halfW,halfH,out)=]
+  0.38 s  src/ui/placer.ts col 14974 (anonymous) -> trySoft   [...nds]]){const trySoft=__name(|(x,y)=>{const cM=capAt(x,y);const ]
+  0.36 s  src/ui/placer.ts col 16998 (anonymous) -> weigh   [...gin,.08);const weigh=__name(|(x,y)=>{const cM=capAt(x,y);const ]
+  0.34 s  src/ui/placer.ts col 17188 (anonymous) -> over   [...y1-r.y0));const over=__name(|(list,pad=0)=>{let m=0;for(let i=0]
+  0.32 s  (native) (garbage collector)
+  0.18 s  src/ui/system.ts col 8260 (anonymous) -> step   [...acement");const step=__name(|(world,inputs,tick,ctx)=>{const c=]
+  0.17 s  src/hands/math.ts col 1819 (anonymous) -> rot   [...},"qAxis");const rot=__name(|(q,v)=>{const u=[q[0],q[1],q[2]];c]
+  0.16 s  src/ui/placer.ts col 12362 (anonymous) -> tryAt   [...continue;const tryAt=__name(|(x,y)=>{const dx=Math.abs(x-wantX)]
+INCL
+  13.78 s  src/core/engine.ts col 1825 (anonymous) -> step   [...t),"setSource"),step:__name(|(ticks=1)=>{const n=Math.max(0,Mat]
+  13.74 s  src/core/engine.ts col 1500 (anonymous) -> one   [...nputs=null;const one=__name(|()=>{const tick=world.tick;const i]
+  10.21 s  src/ui/system.ts col 8260 (anonymous) -> step   [...acement");const step=__name(|(world,inputs,tick,ctx)=>{const c=]
+  9.06 s  src/ui/placer.ts col 9444 (anonymous) -> placeCaption   [...);const placeCaption=__name(|(input,c=config)=>{placeCaptionCal]
+  3.52 s  src/ui/placer.ts col 16998 (anonymous) -> weigh   [...gin,.08);const weigh=__name(|(x,y)=>{const cM=capAt(x,y);const ]
+  2.40 s  src/ui/placer.ts col 7693 (anonymous) -> clearOfProjected   [...nst clearOfProjected=__name(|(edge,proj,rect,room=0,checkSoft=t]
+  2.06 s  src/ui/placer.ts col 47 __name -> __name   [...t.defineProperty;var __name=|(target,value)=>__defProp(target,"]
+  1.91 s  src/ui/placer.ts col 13886 (anonymous) -> tryClearHands   [...{const tryClearHands=__name(|(x,y)=>{const cM=capAt(x,y);const ]
+  1.90 s  src/ui/placer.ts col 12362 (anonymous) -> tryAt   [...continue;const tryAt=__name(|(x,y)=>{const dx=Math.abs(x-wantX)]
+  1.02 s  src/capture/worldtake.ts col 1310 (anonymous) -> startNight   [...2e6;const startNight=__name(|(o={})=>{const config=o.config??sh]
+  1.02 s  src/capture/worldtake.ts col 1793 (anonymous) -> make   [...eset:null;const make=__name(|seed2=>{const cards=o.cards&&o.car]
+  0.78 s  src/hands/system.ts col 20068 step -> ?   [...rld.hands.right.wrist)},step|(world,inputs,tick,ctx){const safe]
+  0.77 s  src/ui/placer.ts col 14974 (anonymous) -> trySoft   [...nds]]){const trySoft=__name(|(x,y)=>{const cM=capAt(x,y);const ]
+  0.68 s  src/scenes/sal/puppet/pose.ts col 10303 (anonymous) -> poseOf   [...index");const poseOf=__name(|(s,tick,seed,ch,c=config)=>{const ]
+  0.66 s  src/ui/placer.ts col 9948 (anonymous) -> capAt   [...tCaps*.5;const capAt=__name(|(x,y)=>{const zc=distanceM/Math.sq]
+  0.64 s  src/hands/system.ts col 5365 (anonymous) -> stepHand   [...old");const stepHand=__name(|(world,side,input,tick,ctx)=>{cons]

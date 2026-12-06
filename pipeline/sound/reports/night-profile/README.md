@@ -18,3 +18,15 @@ STATED, UNKNOWN. Nothing in `src/` was changed for it or by it; the numbers were
   the const it is assigned to. A name could be wrong where two functions start within a few characters.
 - UNKNOWN: whether any of it can be made lighter without changing a night. `tests/livesound.listread.test.ts` stands
   as it is, its limit of 240 s untouched (B1398 (7)).
+- Added 4:52 AM MT (the lead's B1445 (2), B1449 (5)): `names.mjs.txt`, the reader that names a function by its column
+  (copy it as `names.mjs` into the repo's root so that it finds esbuild, run it on the json `cols.mjs` wrote, delete
+  the copy). `split.mjs.txt`: the engine's step split by system with timers, each system's step wrapped in memory, run
+  from a tree's root. `split-hand-whole-seed-2-on-45b59091.txt`: MEASURED on the joiner's tree `45b59091`, the 6,840
+  ticks of `hand.whole` seed 2: 12,595.5 ms of stepping with timers (12,887.2 and 12,941.9 ms without), the ui system
+  9,687.6 ms (76.9 %, 1.416 ms a tick); by the sampled profile `placeCaption` of `src/ui/placer.ts` 9.06 s of the ui
+  step's 10.21 s. Sal's scene's builder read the ui system at 9,792 of 13,638 ms (STATED by the lead).
+- THE COMMAND, for any system's seconds before and after a change: `node --cpu-prof --cpu-prof-dir=<dir>
+  src/sound/testing/nightguard.mjs --seeds 2 --take-only --takes-dir <a scratch dir>`, alone on the machine; then
+  `node read.mjs <dir>/<the file ending .0.001.cpuprofile> <the repo's root with a slash at its end>`; for a system's
+  step and its callees `node cols.mjs <profile> <root/> cols.json`, `node names.mjs cols.json 40`, and
+  `node kids.mjs <profile> <root/> <file> <column> 1 12` with the file and column `names.mjs` printed.
