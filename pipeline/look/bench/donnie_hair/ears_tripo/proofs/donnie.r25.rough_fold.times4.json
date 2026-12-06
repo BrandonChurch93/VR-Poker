@@ -1,0 +1,194 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rough_fold_mips.py",
+ "head": "b4n.glb",
+ "headSha256": "1fc1255e6074d7b63d2b3ca0d04850730b9a6e391fe50e1726b8b41f73d1cae3",
+ "base": 0.72,
+ "normalPicturePx": 4096,
+ "colourPicturePx": 1024,
+ "roughnessPictureInTheHead": false,
+ "allHairRows": 2728,
+ "hairsTexels": 1815282,
+ "hairsShareOfThePictureIn100": 10.82,
+ "levelsWritten": 13,
+ "levels": [
+  {
+   "level": 1,
+   "px": 2048,
+   "blocksWithHair": 454701,
+   "spreadS2_middle_90th": [
+    0.0016,
+    0.026
+   ],
+   "roughness_middle_90th_most": [
+    0.721,
+    0.737,
+    1.0
+   ]
+  },
+  {
+   "level": 2,
+   "px": 1024,
+   "blocksWithHair": 114126,
+   "spreadS2_middle_90th": [
+    0.009,
+    0.1086
+   ],
+   "roughness_middle_90th_most": [
+    0.726,
+    0.784,
+    1.0
+   ]
+  },
+  {
+   "level": 3,
+   "px": 512,
+   "blocksWithHair": 28760,
+   "spreadS2_middle_90th": [
+    0.0362,
+    0.2189
+   ],
+   "roughness_middle_90th_most": [
+    0.743,
+    0.836,
+    1.0
+   ]
+  },
+  {
+   "level": 4,
+   "px": 256,
+   "blocksWithHair": 7299,
+   "spreadS2_middle_90th": [
+    0.087,
+    0.2946
+   ],
+   "roughness_middle_90th_most": [
+    0.772,
+    0.866,
+    1.0
+   ]
+  },
+  {
+   "level": 5,
+   "px": 128,
+   "blocksWithHair": 1880,
+   "spreadS2_middle_90th": [
+    0.1329,
+    0.3057
+   ],
+   "roughness_middle_90th_most": [
+    0.796,
+    0.871,
+    1.0
+   ]
+  },
+  {
+   "level": 6,
+   "px": 64,
+   "blocksWithHair": 498,
+   "spreadS2_middle_90th": [
+    0.1593,
+    0.3058
+   ],
+   "roughness_middle_90th_most": [
+    0.809,
+    0.871,
+    1.0
+   ]
+  },
+  {
+   "level": 7,
+   "px": 32,
+   "blocksWithHair": 137,
+   "spreadS2_middle_90th": [
+    0.1765,
+    0.2818
+   ],
+   "roughness_middle_90th_most": [
+    0.817,
+    0.861,
+    1.0
+   ]
+  },
+  {
+   "level": 8,
+   "px": 16,
+   "blocksWithHair": 41,
+   "spreadS2_middle_90th": [
+    0.1825,
+    0.28
+   ],
+   "roughness_middle_90th_most": [
+    0.82,
+    0.861,
+    0.942
+   ]
+  },
+  {
+   "level": 9,
+   "px": 8,
+   "blocksWithHair": 13,
+   "spreadS2_middle_90th": [
+    0.1853,
+    0.3059
+   ],
+   "roughness_middle_90th_most": [
+    0.821,
+    0.871,
+    0.876
+   ]
+  },
+  {
+   "level": 10,
+   "px": 4,
+   "blocksWithHair": 4,
+   "spreadS2_middle_90th": [
+    0.1952,
+    0.2603
+   ],
+   "roughness_middle_90th_most": [
+    0.825,
+    0.853,
+    0.862
+   ]
+  },
+  {
+   "level": 11,
+   "px": 2,
+   "blocksWithHair": 1,
+   "spreadS2_middle_90th": [
+    0.192,
+    0.192
+   ],
+   "roughness_middle_90th_most": [
+    0.824,
+    0.824,
+    0.824
+   ]
+  },
+  {
+   "level": 12,
+   "px": 1,
+   "blocksWithHair": 1,
+   "spreadS2_middle_90th": [
+    0.192,
+    0.192
+   ],
+   "roughness_middle_90th_most": [
+    0.824,
+    0.824,
+    0.824
+   ]
+  }
+ ],
+ "costMB_texelsX4BytesX4Thirds": {
+  "theHeadsPicturesAsTheCardHoldsThem": {
+   "colour": 5.59,
+   "normal": 89.48,
+   "sum": 95.07
+  },
+  "theHairsOwnShare_normal": 9.68,
+  "theHairsOwnShare_roughness": 9.68,
+  "theHairsOwnShare_both": 19.36
+ },
+ "bytesOfTheLevelsOnDisk": 256191
+}

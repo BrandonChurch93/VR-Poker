@@ -153,3 +153,16 @@ Head commit 4331d1cb (bound rough sha 62dd2623...), his file his.inframe.glb sha
 - Hair's px, mean r, g, b at 1x at rest: his file 35.3, 15.2, 19.2; bound 39.7, 18.6, 22.0; lock6 39.0, 18.3, 21.6 (mo2 on the sheet: 42, 20, 24 against 52, 26, 30).
 - A RECORD FLAW of the tool, MEASURED: the still's record json holds under `camera` the same aim (0.999, 1.345, -0.205) and 9.6 degrees for the x1 stills as for the x3 stills of Donnie; SEEN the x1 stills are the seat's 70 degree view. So that field does not say the camera drawn; the file's name does. Not mended yet.
 - CORRECTION (12:02:35 PM MT) to the forwards named above: I wrote two; the jsons hold four, one a frame, the same in the mask and the stills of each frame: 1x at rest -1, 0, -0.0003; 1x toPlayer -0.8502, -0.0096, 0.5263; 3x at rest -0.9995, 0, -0.0308; 3x toPlayer -0.8493, -0.0096, 0.5278.
+
+### B1726 (4): T3's bar as ruled (12:08:01 PM MT)
+- T3's bar is now, by the lead's ruling B1726 (4): no more rows of dots than the bound file reads in the same frame, and none of more than 4 dots. T4 stays 0, T1 stays 0.8 of his file's at 3x, T2 stays stated. His file's own 14 and 6 rows of dots and 7 and 5 stairs at 1x may not come to the seat.
+
+### B1726 (3): the row for the fringe's rim, written 12:08:01 PM MT before its reader is written or run
+The frame: as the strands' row (1x and 3x, at rest and toPlayer, settle on, every kind in one frame). Reader: `tools/outline_runs.py` (committed before any number of this row is sent).
+- THE FRINGE'S OUTLINE in a still: inside a box of the still named in the json (the forehead under the fringe, the same box for every kind in a frame), the px whose mean of r, g, b is under 70 are dark; the dark px joined (8 neighbours) to the largest dark body of the box are the hair; the outline is the hair's px that have a px that is not hair beside them (4 neighbours) and do not lie on the box's own side.
+- A STRAIGHT RUN: the outline is walked px by px along each of its joined lines; a run grows while every px of it lies within 1.0 px of the straight line between its two ends; when one does not, the run ends and the next begins there. A run's length is the distance between its ends.
+- O1 at 3x, BARS: the longest straight run no longer than 1.5 times his file's longest in the same frame; the outline's px lying in runs of 30 px or more (5.4 mm at the head) no more than his file's share plus 10 in 100.
+- O2 at 1x: the longest run and the share of the outline in runs of 6 px or more (8.9 mm), stated beside his file's and the bound file's. No bar: at 1x the two readers did not tell outlines apart beyond 62 to 126 px.
+- O3, stated: the outline's length in px against his file's, and the px that are hair in one and not in the other (mo2's measure, 3,600 to 7,100 px at 3x between the bound file and his).
+- THE COUNT'S OWN TEST: run first on d2's stills; the bound file's longest run must read longer than his file's (the readers saw straight cuts in the bound file and rounded locks in his). If not, the count is changed by an amendment committed before a rim trial is read.
+- Each rim trial is stated with its cost beside today's: points (bar 8,000), MB on the card (texels x 4 bytes x 4/3), and draws.
