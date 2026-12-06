@@ -147,7 +147,7 @@ const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left")
  *     bound and goes on with the hand's speed, by the table's own play; a thing with no way stays in the hand, the
  *     wrist at the bound;
  *   - a put-down, and the hand's going on after a throw, end no farther out than the bound.
- * His cards alone reach as they did (pressReachesAsNow): no ruling names them, and he must be able to take them.
+ * His fan reaches as it did, and a card of the fan in his other hand is brought within the reach (pressReachesAsNow, grab).
  */
 /** The shoulder's lean at the most (ruling B1319, 2 a: 0.08 m; B1286 had 0.15 m from a shoulder that did not move). */
 export const REACH_LEAN_M = BOUND.leanMostM;
@@ -188,14 +188,15 @@ export const goesByStroke = (shape: ThingShape): boolean => shape.kind === "stac
 // bars of ruling B1319 (3) pass whole.
 export { BOUND };
 /**
- * The things a press sends the hand to however far their grasp lies. With the bound on: his cards alone (no ruling
- * names them, and he must be able to take them). With it off, as it was (B1275, 3): the things the game means for
+ * The things a press sends the hand to however far their grasp lies. With the bound on: his fan, and a card of the
+ * fan in his other hand, which that hand brings within the reach (grab; ruling B1319, 4: a hand never goes past its
+ * leaned reach, so a card that lies on the felt past it is not reached for). With it off, as it was (B1275, 3): the things the game means for
  * the player, his money, his cards, the keys, the house's card, the ranking card and his own glass by the hand of
  * its side.
  */
 export const pressReachesAsNow = (port: TablePort, world: Readonly<World>, shape: ThingShape, side?: HandSide): boolean =>
   shape.kind === "fan" ||
-  port.playerCards(world).some((k) => k.id === shape.id) ||
+  port.playerCards(world).some((k) => k.id === shape.id && (!BOUND.on || k.inFan)) ||
   (!BOUND.on &&
     ((shape.id === "glass.You" && (side === undefined || shape.p[0] * (side === "right" ? 1 : -1) > 0)) ||
       shape.kind === "keys" ||
@@ -455,20 +456,46 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const OVER_LIFT_M = 0.05;
 
   // ---- what the events do ----
-  const grab = (world: Readonly<World>, side: HandSide, shape: ThingShape) => {
+  const grab = (world: Readonly<World>, side: HandSide, lies: ThingShape) => {
     const h = s[side];
+    let shape = lies;
     const grip = gripFor(side, shape);
     const closed = closedFor(grip);
     const inFan = port.playerCards(world).find((k) => k.id === shape.id)?.inFan === true;
     let pose = graspPose(side, c, shape);
     let over: HandPose | null = null;
-    if (inFan) {
-      // out of a held fan: from over it, on the card's far edge, the palm to its face
+    /** Out of a held fan: from over it, on the card's far edge, the palm to its face. */
+    const fromFan = () => {
       const face = rot(shape.q, [0, 1, 0]);
       const edge = add(shape.p, rot(shape.q, [0, 0, -(shape.radius + 0.018)]));
       const q = qFacing(norm(sub(shape.p, edge)), face);
       pose = { p: wristFor(q, grip.thingInHand.p, edge), q, pinch: 0, curl: CURLS.open };
       over = { ...pose, p: add(pose.p, scale(norm(sub(edge, shape.p)), 0.13)) };
+      return over.p;
+    };
+    if (inFan) {
+      let far = fromFan();
+      // A CARD OF THE FAN PAST THIS HAND'S REACH (ruling B1319, 4: a hand never goes past its leaned reach). MEASURED
+      // before this: the left hand taking the fourth card of a fan held at the right stood 0.8227 m from its
+      // shoulder, the bound being 0.79 m there, and let the card fall at once. The hand that holds the fan brings
+      // it toward the taking hand, as far as the card's place is past the reach, and stays there.
+      const o = s[other(side)];
+      const sh = shoulderOf(side, c);
+      const most = BOUND_FULL_M - 0.004;
+      if (HOVER.onArm && BOUND.on && o.mode === "latched" && o.stay && dist(far, sh) > most) {
+        const was = shape;
+        let d: Vec3 = [0, 0, 0];
+        for (let i = 0; i < 6 && dist(far, sh) > most; i++) {
+          d = add(d, scale(norm(sub(sh, far)), dist(far, sh) - most + 0.002));
+          shape = { ...was, p: add(was.p, d) };
+          far = fromFan();
+        }
+        if (dist(far, sh) <= most && dist(add(o.stay.p, d), shoulderOf(other(side), c)) <= BOUND_FULL_M) o.stay = { ...o.stay, p: tidy3(add(o.stay.p, d)) };
+        else {
+          shape = was;
+          fromFan();
+        }
+      }
     }
     // A THING THAT STANDS IS COME DOWN ON FROM OVER IT (ruling B1286, 5: the push of his own glass is not meant).
     // MEASURED before this: the right hand sent for his glass from its rest place came in level through where the
@@ -670,6 +697,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (shape && playersOwn(port, world, shape)) {
         const o = other(side);
         if (!s.watchUp && s[o].holds === null && s[o].mode === "free" && s[o].line.length === 0 && s[o].follow === 0 && from(o, shape) < from(side, shape) - 1e-9) by = o;
+      }
+      // A CARD OF HIS ON THE FELT PAST THE REACH OF THE HAND THE MOUSE IS ON (the bound on; ruling B1319, 4): the other
+      // hand takes it when it is free and the card lies within its reach. (MEASURED: a card at (-0.07, 0.085) asks
+      // the right wrist 0.7998 m from its shoulder at rest, the left 0.7687 m; the bound is 0.79 m there.)
+      if (shape && by === side && HOVER.onArm && BOUND.on && shape.kind === "card" && port.playerCards(world).some((k) => k.id === shape.id && !k.inFan)) {
+        const o = other(side);
+        if (!s.watchUp && s[o].holds === null && s[o].mode === "free" && s[o].line.length === 0 && s[o].follow === 0 && from(side, shape) > BOUND_FULL_M && from(o, shape) <= BOUND_FULL_M) by = o;
       }
       // a press on any other thing is by the hand he chose: the lent hand, empty and at ease, gives the mouse back
       if (shape && by === side && s.lent !== null && !playersOwn(port, world, shape) && !s.watchUp) {
