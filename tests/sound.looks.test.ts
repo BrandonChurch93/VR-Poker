@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { BAR, HANDS_ACTIONS, LAUGH_ROWS, LAUGH_WORDS, LINE_ROWS, WATCH_ROWS, checksOf, lookKind } from "../pipeline/sound/looks.mjs";
+import { BAR, HANDS_ACTIONS, LAUGH_ROWS, LAUGH_WORDS, LINE_ROWS, WATCH_ROWS, checksOf, lookKind, readingOf, report, wholeSpan } from "../pipeline/sound/looks.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 type Run = [string, string, number];
@@ -103,6 +103,47 @@ describe("the three rows of kind line (the lead's B1560 (3))", () => {
     expect(checksOf(saying([["You", "idle", 212]], { row: "D2.10" }), {}, face).line).toMatchObject({ ok: false, never: true });
     // A face file with no beat (the silent form): nothing to hold the laugh against, so it fails.
     expect(checksOf(saying(laugh(4, 100), { row: "D2.38" }), {}, { hz: 60, words: [[5, 54, "out"]], accents: [] }).line).toMatchObject({ ok: false, never: false });
+  });
+});
+
+describe("the body's laugh read by the men's own function laughWholeAt (the lead's B1651 (4))", () => {
+  it("wholeSpan: from the first tick the function is true to the tick after the last, counted from the saying's first tick", () => {
+    expect(wholeSpan([false, false, true, true, true, false], 1)).toEqual({ from: 3, to: 6, ticks: 3 });
+    expect(wholeSpan([true], 0)).toEqual({ from: 0, to: 1, ticks: 1 });
+    // A hole inside is not hidden: the span is first to last, the ticks are the true ones.
+    expect(wholeSpan([true, true, false, false, true], 10)).toEqual({ from: 10, to: 15, ticks: 3 });
+    expect(wholeSpan([false, false, false], 1)).toBeNull();
+    expect(wholeSpan([], 1)).toBeNull();
+  });
+  it("a saying that carries `whole` is judged by it and not by its runs of the action", () => {
+    // The laugh laid over an action: no run of the action "laugh" at all, whole from tick 24 to 452.
+    const over = saying([["Vince", "sip", 100], ["glass", "idle", 376]], { whole: { from: 24, to: 452, ticks: 428 } });
+    expect(checksOf(over, {}, pulses(23, 451)).a).toMatchObject({ ok: true, never: false, from: 24, to: 452, want: { from: 23, to: 451, by: "pulses" } });
+    // The function was read and never true: it fails as never, even where a run of the action stands in the saying.
+    const never = saying([["Vince", "idle", 22], ["Vince", "laugh", 428], ["glass", "idle", 26]], { whole: null });
+    expect(checksOf(never, {}, pulses(23, 451)).a).toMatchObject({ ok: false, never: true, from: null });
+    // No `whole` on the saying (a tree without the function, or sayings saved before it): the runs of the action, as before.
+    const old = saying([["Vince", "idle", 22], ["Vince", "laugh", 428], ["glass", "idle", 26]]);
+    expect(checksOf(old, {}, pulses(23, 451)).a).toMatchObject({ ok: true, from: 23, to: 451 });
+    // The three line rows, the watch line and the rows outside the list read it the same way.
+    const face = { hz: 60, made: { route: "letters" }, words: [[150, 194, "Allergies"]], accents: [["beat", 18, 1, 3, 7], ["beat", 105, 0.85, 3, 7]] };
+    expect(checksOf(saying([["You", "idle", 212]], { row: "D2.10", whole: { from: 20, to: 104, ticks: 84 } }), {}, face).line).toMatchObject({ ok: true, never: false, from: 20, to: 104 });
+    expect(checksOf(saying([["You", "laugh", 212]], { row: "D2.10", whole: null }), {}, face).line).toMatchObject({ ok: false, never: true });
+    expect(checksOf(saying([["You", "idle", 44]], { row: "D2.r04", whole: { from: 12, to: 44, ticks: 32 } }), {}, { hz: 60, seconds: 0.7, made: { route: "pulses" }, accents: [["beat", 11, 1, 3, 7]] }).watch).toMatchObject({ ok: true, from: 12, to: 44 });
+    expect(checksOf(saying([["You", "idle", 100]], { row: "F1.27", whole: { from: 5, to: 45, ticks: 40 } }), {}, null)).toMatchObject({ a: null, outside: { from: 5, to: 45 } });
+    expect(checksOf(saying([["You", "laugh", 100]], { row: "F1.27", whole: null }), {}, null)).toMatchObject({ a: null, outside: null });
+  });
+  it("readingOf says by which reading a set of sayings was counted", () => {
+    const a = saying([["You", "idle", 10]], { whole: null }), b = saying([["You", "idle", 10]]);
+    expect(readingOf([a, a])).toBe("laughWholeAt");
+    expect(readingOf([b])).toBe("action");
+    expect(readingOf([a, b])).toBe("mixed");
+    expect(readingOf([])).toBe("action");
+  });
+  it("the first line of the counts names the reading", () => {
+    expect(report([], root).text.split("\n")[0]).toContain('the body\'s laugh read by the runs of the action "laugh"');
+    expect(report([saying([["You", "idle", 10]], { whole: null })], root).text.split("\n")[0]).toContain("the body's laugh read by the men's laughWholeAt on every tick");
+    expect(report([saying([["You", "idle", 10]], { whole: null }), saying([["You", "idle", 10]])], root).text.split("\n")[0]).toContain("BOTH");
   });
 });
 

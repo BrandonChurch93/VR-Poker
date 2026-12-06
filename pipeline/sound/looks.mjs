@@ -28,9 +28,17 @@
 //   (d) a row said to you or to a man that begins inside one of HANDS_ACTIONS: one unbroken look of at least 30 ticks
 //       at that one inside the row's first 120 ticks.
 // A count, not a judgement: which actions "take the hands and not the head" is the list below, the lead's three.
+//
+// "The body's laugh" (the lead's B1651 (4)): where the tree holds the men's own function laughWholeAt
+// (src/scenes/men/laughs.ts), every tick of a saying is read by it: true while the man's action is "laugh" or the
+// laugh is laid over his action at its whole size (its falling end is not counted). The saying then carries
+// `whole`: { from, to, ticks } (first true tick, the tick after the last, how many were true) or null, and (a), the
+// watch line, the three line rows and the rows outside the list are counted by it. On a tree without the function,
+// and for sayings saved before it, the runs of the action "laugh" are read as before. The first line of the counts
+// says which reading it was. The function reads the men's rule, not the drawn body (STATED by the men's builder).
 import { register } from "tsx/esm/api";
 import { pathToFileURL } from "node:url";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 export const MEN = ["Sal", "Vince", "Donnie"];
@@ -46,6 +54,19 @@ export const LAUGH_WORDS = /laugh|giggl|chuckl|cackl|snicker/i;
 export const HANDS_ACTIONS = ["shuffle", "deal", "push the pot"];
 export const BAR = { idleShare: 0.9, laughWithinTicks: 12, laughLeastTicks: 24, seatShare: 0.6, tableLongerThanTicks: 120, thingShare: 0.4, glanceTicks: 30, glanceInsideTicks: 120 };
 
+/** The span of a saying's ticks on which the men's laughWholeAt was true: `flags` one a tick from the saying's first tick `firstTick`. Null: never. */
+export const wholeSpan = (flags, firstTick) => {
+  const first = flags.indexOf(true);
+  if (first < 0) return null;
+  return { from: firstTick + first, to: firstTick + flags.lastIndexOf(true) + 1, ticks: flags.filter(Boolean).length };
+};
+
+/** By which reading the sayings hold the body's laugh: "laughWholeAt" (every saying carries `whole`), "action" (none does) or "mixed". */
+export const readingOf = (sayings) => {
+  const n = sayings.filter((s) => s.whole !== undefined).length;
+  return n === 0 ? "action" : n === sayings.length ? "laughWholeAt" : "mixed";
+};
+
 /** Where a look is: "man", "seat", "thing" or "none". */
 export const lookKind = (l) => (MEN.includes(l) ? "man" : l === "You" ? "seat" : l === "none" ? "none" : "thing");
 
@@ -57,6 +78,8 @@ export const checksOf = (s, row, face) => {
   const out = { a: null, b: null, c: null, d: null, outside: null, watch: null, line: null };
   let at = s.firstTick, from = null, to = null;
   for (const [, action, n] of s.runs) { if (action === "laugh") { from ??= at; to = at + n; } at += n; }
+  // The men's own function was read on every tick of this saying (B1651 (4)): it stands, the runs of the action do not.
+  if (s.whole !== undefined) { from = s.whole ? s.whole.from : null; to = s.whole ? s.whole.to : null; }
   const beats = face?.made?.route === "pulses" ? (face.accents ?? []).filter((x) => x[0] === "beat") : [];
   const listed = LAUGH_ROWS.includes(s.row), watched = WATCH_ROWS.includes(s.row);
   if (LINE_ROWS.includes(s.row)) {
@@ -96,20 +119,31 @@ export const count = async (seeds, root = process.cwd()) => {
   const { readTheList } = await import(at("src/sound/testing/listread.ts"));
   await readTheList();
   const { startNight } = await import(at("src/capture/worldtake.ts"));
+  // The men's own reading of the body's laugh, where the tree holds it (B1651 (4)); k: the puppet's step in ticks.
+  let laughWholeAt = null, k = 4;
+  if (existsSync(join(root, "src/scenes/men/laughs.ts"))) {
+    const laughs = await import(at("src/scenes/men/laughs.ts"));
+    if (typeof laughs.laughWholeAt === "function") {
+      laughWholeAt = laughs.laughWholeAt;
+      const { config } = await import(at("src/core/config.ts"));
+      k = config.clock.tickHz / config.clock.puppetStepHz;
+    }
+  }
   const done = [];
   for (const seed of seeds) {
     const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true }), w = () => night.engine.world;
     let t = 0; const open = {};
-    const shut = (man) => { if (open[man]) { done.push(open[man]); delete open[man]; } };
+    const shut = (man) => { if (open[man]) { const s = open[man]; if (laughWholeAt) s.whole = wholeSpan(s.flags, s.firstTick); delete s.flags; done.push(s); delete open[man]; } };
     while (!w().game.over && t < 60 * 60 * 90) {
       night.engine.step(1); t++;
       for (const man of MEN) {
         const m = w().men[man];
         if (!m.lineId) { shut(man); continue; }
         const key = m.lineId + "@" + m.lineSince;
-        if (open[man]?.key !== key) { shut(man); open[man] = { seed, man, row: m.lineId, key, since: m.lineSince - night.startTick, firstTick: t + night.startTick - m.lineSince, rowTicks: m.lineUntil - m.lineSince, runs: [] }; }
+        if (open[man]?.key !== key) { shut(man); open[man] = { seed, man, row: m.lineId, key, since: m.lineSince - night.startTick, firstTick: t + night.startTick - m.lineSince, rowTicks: m.lineUntil - m.lineSince, runs: [], flags: [] }; }
         const runs = open[man].runs, last = runs[runs.length - 1], look = m.lookAt ?? "none";
         if (last && last[0] === look && last[1] === m.action) last[2]++; else runs.push([look, m.action, 1]);
+        if (laughWholeAt) open[man].flags.push(laughWholeAt(m, w().tick, k) === true);
       }
     }
     for (const man of MEN) shut(man);
@@ -131,7 +165,7 @@ export const report = (sayings, root = process.cwd()) => {
     c: (l) => `seat visited in ${l.filter((x) => x.seat).length}, another man in ${l.filter((x) => x.man).length}, thing ${pct(Math.min(...l.map((x) => x.thing)))} to ${pct(Math.max(...l.map((x) => x.thing)))}`,
     d: (l) => `longest look at ${[...new Set(l.map((x) => x.one))].join("/")} in the first ${BAR.glanceInsideTicks} ticks: ${Math.min(...l.map((x) => x.glance))} to ${Math.max(...l.map((x) => x.glance))} ticks; begins in ${[...new Set(l.map((x) => x.action))].join("/")}`,
   };
-  const lines = [`sayings ${sayings.length}, rows ${new Set(sayings.map((s) => s.row + s.man)).size}, nights ${new Set(sayings.map((s) => s.seed)).size}, ticks ${sayings.reduce((a, s) => a + s.runs.reduce((b, r) => b + r[2], 0), 0)}`];
+  const lines = [`sayings ${sayings.length}, rows ${new Set(sayings.map((s) => s.row + s.man)).size}, nights ${new Set(sayings.map((s) => s.seed)).size}, ticks ${sayings.reduce((a, s) => a + s.runs.reduce((b, r) => b + r[2], 0), 0)}; the body's laugh read by ${{ laughWholeAt: "the men's laughWholeAt on every tick", action: 'the runs of the action "laugh"', mixed: "BOTH (some sayings by laughWholeAt, some by the action): not one count" }[readingOf(sayings)]}`];
   const totals = {};
   for (const k of "abcd") {
     const rows = Object.entries(by[k]).map(([name, l]) => ({ name, l, bad: l.filter((x) => !x.ok).length })).sort((x, y) => y.bad - x.bad || x.name.localeCompare(y.name, "en", { numeric: true }));
