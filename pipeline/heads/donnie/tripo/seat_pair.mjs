@@ -4,7 +4,7 @@
 //
 //   node pipeline/heads/donnie/tripo/seat_pair.mjs --root CHECKOUT --tier film|rough --heads before=a.glb,after=b.glb [--his /tmp/copy.glb]
 //        [--his-cut cut.json] --faces '{"rest":{},"blink":{"eyeBlinkLeft":1,"eyeBlinkRight":1}}' --out DIR [--px 960] [--place x,y,z] [--aim x,y,z] [--fov 17]
-//        [--format W,H] [--no-eye-point] [--eyes-at-rest] [--also-without-balls]
+//        [--format W,H] [--no-eye-point] [--eyes-at-rest] [--also-without-balls] [--mark-backs MATERIAL]
 //
 // The page is the checkout's own (vite, ?mode=capture&tier=T&preset=hand.before-draw, the take of the config's seed, frame 33). For each head
 // of --heads the page's own request for /assets/men/donnie-head.T.glb is answered with that file's bytes, so the game's own loader, materials
@@ -17,7 +17,8 @@
 // --format W,H: the page's own setFormat, so the picture has that many points (the page's own is 1280 by 720). --no-eye-point: the page's
 // mirror point of the bulb on the built eyeballs (src/world/lights.ts, lightGroups.lamp.eyesPoint of config/look.json) is drawn with a
 // strength of nothing, in this tool's copy of the page only (no file of the checkout changes); the record says so. For the pair with and
-// without the point (B1230 (5) (v)).
+// without the point (B1230 (5) (v)). --mark-backs MATERIAL: a counting picture and no proof: every fragment of that material which the
+// page itself draws from its back (gl_FrontFacing false) comes out pure green; the record says so.
 // --eyes-at-rest: the turn the game's look gives the two eyeballs at that frame is dropped while the still is drawn (src/faces/head.ts sets
 // each ball to its rest turn times the look's; the look's part is left out), so the balls stand as the file has them, as his file's painted
 // eyes do. Each record carries the turn of each ball from its node's own axes as it was drawn, in degrees.
@@ -46,6 +47,7 @@ const format = flag("format", null) ? flag("format", null).split(",").map(Number
 const noEyePoint = process.argv.includes("--no-eye-point");
 const eyesAtRest = process.argv.includes("--eyes-at-rest");
 const alsoNoBalls = process.argv.includes("--also-without-balls");
+const markBacks = flag("mark-backs", null);
 const faces = JSON.parse(flag("faces", '{"rest":{}}'));
 const heads = Object.fromEntries((flag("heads", "") || "").split(",").filter(Boolean).map((s) => { const i = s.indexOf("="); return [s.slice(0, i), path.resolve(s.slice(i + 1))]; }));
 const his = flag("his", null);
@@ -108,15 +110,22 @@ const lightsOf = (page) => page.evaluate(() => {
   return rows;
 });
 const record = (file, extra) => fs.writeFileSync(file + ".record.json", JSON.stringify({ tool: "pipeline/heads/donnie/tripo/seat_pair.mjs", checkout: { commit, parents, filesThatDifferFromTheCommit: changes }, commitLabel: `${commit}${changes ? `+${changes}changes` : ""}`,
-  page: `?mode=capture&tier=${tier}&preset=hand.before-draw, take of seed ${seed}, frame 33, view eyes`, tier, px: format ?? "the page's own format", eyePoint: noEyePoint ? "drawn with a strength of nothing in this tool's copy of the page (the pair's 'without')" : "as the page draws it", camera: { placeM: place, aimM: aim, fovDeg: fov }, lookJsonSha256: sha(path.join(root, "config/look.json")), ...extra }, null, 1) + "\n");
+  page: `?mode=capture&tier=${tier}&preset=hand.before-draw, take of seed ${seed}, frame 33, view eyes`, tier, px: format ?? "the page's own format", backsMarked: markBacks ? `NOT A PROOF: every fragment of the material ${markBacks} that the page draws from its back is drawn pure green, in this tool's copy of the page only, to count them` : undefined, eyePoint: noEyePoint ? "drawn with a strength of nothing in this tool's copy of the page (the pair's 'without')" : "as the page draws it", camera: { placeM: place, aimM: aim, fovDeg: fov }, lookJsonSha256: sha(path.join(root, "config/look.json")), ...extra }, null, 1) + "\n");
 
 try {
   for (const [name, file] of Object.entries(heads)) {
     const { ctx, page, errors, served } = await open(file);
     const lights = await lightsOf(page);
     for (const [fname, shapes] of Object.entries(faces)) {
-      const r = await page.evaluate(({ shapes, eyesAtRest, alsoNoBalls }) => {
+      const r = await page.evaluate(({ shapes, eyesAtRest, alsoNoBalls, markBacks }) => {
         const mount = window.__WORLD_ROOT.getObjectByName("donnie_head_mount"); if (!mount) throw new Error("no donnie_head_mount");
+        const marked = [];
+        if (markBacks) mount.traverse((o) => {
+          if (!o.isMesh || !o.material || o.material.name !== markBacks || o.material.__backsMarked) return;
+          const was = o.material.onBeforeCompile; o.material.__backsMarked = true; marked.push(o.name);
+          o.material.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r); const at = sh.fragmentShader.lastIndexOf("}"); sh.fragmentShader = sh.fragmentShader.slice(0, at) + "\n  if (!gl_FrontFacing) gl_FragColor = vec4(0.0, 1.0, 0.0, 1.0);\n" + sh.fragmentShader.slice(at); };
+          const key = o.material.customProgramCacheKey; o.material.customProgramCacheKey = function () { return (key ? key.call(this) : "") + "|backsMarked"; }; o.material.needsUpdate = true;
+        });
         const balls = ["eyeball_L", "eyeball_R"].map((n) => mount.getObjectByName(n)).filter(Boolean);
         if (eyesAtRest) for (const b of balls) b.quaternion.multiply = function () { return this; };
         const meshes = []; mount.traverse((o) => { if (o.isMesh && o.visible) meshes.push(o); });
@@ -130,12 +139,12 @@ try {
         if (alsoNoBalls) { for (const b of balls) b.visible = false; urlNoBalls = window.vrPoker.still("eyes", 33); for (const b of balls) b.visible = true; }
         for (const b of balls) { const f = new T.Vector3(0, 0, 1).applyQuaternion(b.quaternion); ballsTurnDeg[b.name] = { toHisLeft: +((Math.atan2(f.x, f.z) * 180) / Math.PI).toFixed(2), up: +((Math.asin(f.y) * 180) / Math.PI).toFixed(2) }; if (eyesAtRest) delete b.quaternion.multiply; }
         meshes.forEach((m, i) => { m.morphTargetInfluences = real[i]; if (kept[i]) for (let k = 0; k < kept[i].length; k++) m.morphTargetInfluences[k] = kept[i][k]; });
-        return { url, urlNoBalls, ballsTurnDeg, draws: meshes.map((m) => m.name), drawsThatTookEachShape: set, shapeNamesOnTheHead: names.size, askedAndNotOnTheHead: Object.keys(shapes).filter((k) => shapes[k] && !names.has(k)) };
-      }, { shapes, eyesAtRest, alsoNoBalls });
+        return { url, urlNoBalls, ballsTurnDeg, marked, draws: meshes.map((m) => m.name), drawsThatTookEachShape: set, shapeNamesOnTheHead: names.size, askedAndNotOnTheHead: Object.keys(shapes).filter((k) => shapes[k] && !names.has(k)) };
+      }, { shapes, eyesAtRest, alsoNoBalls, markBacks });
       const f = `${out}/${name}.${tier}.${fname}.png`; fs.writeFileSync(f, pngOf(r.url));
       if (r.urlNoBalls) fs.writeFileSync(`${out}/${name}.${tier}.${fname}.noballs.png`, pngOf(r.urlNoBalls));
       record(f, { head: { file, sha256: sha(file), bytes: fs.statSync(file).size, howItStands: "answered to the page's own request for /assets/men/donnie-head." + tier + ".glb", timesAsked: served }, face: { name: fname, shapes }, eyeballs: { look: eyesAtRest ? "the game's look dropped for the still: the balls as the file has them" : "as the game's look turns them at that frame", turnFromTheNodesOwnAxesDeg: r.ballsTurnDeg }, draws: r.draws, drawsThatTookEachShape: r.drawsThatTookEachShape, shapeNamesOnTheHead: r.shapeNamesOnTheHead, askedAndNotOnTheHead: r.askedAndNotOnTheHead, lights, pageErrors: errors });
-      console.log(JSON.stringify({ wrote: f, shapes, took: r.drawsThatTookEachShape, lacks: r.askedAndNotOnTheHead, errors: errors.length }));
+      console.log(JSON.stringify({ wrote: f, shapes, took: r.drawsThatTookEachShape, marked: r.marked, lacks: r.askedAndNotOnTheHead, errors: errors.length }));
     }
     await ctx.close();
   }

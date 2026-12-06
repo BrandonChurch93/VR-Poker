@@ -48,7 +48,8 @@ WHAT IT DOES, inside --box only (mm, the head's frame):
  5. FOLDS (--folds). A triangle of the skin whose three points lie within --on mm of his surface and that faces against his surface there
     is a leaf of the net folded under its neighbours. wind: it is wound the other way (it then walks its edges as its neighbours do, which
     a one-sided material would cull). cut: it goes; the leaves over it stay (a fold's leaves that face his way cover his surface at least
-    once without it). keep: it stays as it is. The materials are two-sided: a triangle seen from its back is lit with its normal turned
+    once without it). A triangle whose going would leave a three-edged hole stays, wound so
+    that it walks each edge against its neighbour (its own facing at rest says nothing where it is a sliver). keep: it stays as it is. The materials are two-sided: a triangle seen from its back is lit with its normal turned
     over, which is the dark or the light bit.
  6. THE NORMAL PICTURE. Without --bake it is set flat (128, 128, 255) on the texels of every own triangle whose three points carry his
     normal: those texels were drawn against the old normals (lost: the relief his surface has between the net's points in the box).
@@ -331,6 +332,21 @@ turn = np.zeros(len(T), bool); turn[cs_] = (fn[cs_] * closest(ce[cs_])[1]).sum(1
 turned = dict(own=int((turn & (kind == 1)).sum()), laid=int((turn & (kind == 2)).sum()), what=a.folds)
 if a.folds == 'wind': T[turn] = T[turn][:, [0, 2, 1]]
 elif a.folds == 'cut':
+    # a triangle whose going would leave a three-edged hole (each of its edges is held by one skin triangle that stays) is no leaf of a fold: it stays
+    _, wd_ = np.unique(np.round(P * 1000).astype(np.int64), axis=0, return_inverse=True); wd_ = wd_.ravel(); ek_ = lambda tt: np.sort(np.stack([wd_[tt[:, [0, 1]]], wd_[tt[:, [1, 2]]], wd_[tt[:, [2, 0]]]], 1), 2)
+    back_n = 0; wound_n = 0
+    for _round in range(4):
+        keep_e = ek_(T[skin_t & ~turn]).reshape(-1, 2); ue, uc = np.unique(keep_e, axis=0, return_counts=True); held = {(int(x), int(y)): int(c) for (x, y), c in zip(ue, uc)}
+        tn = np.nonzero(turn)[0]; hole = np.array([all(held.get((int(x), int(y)), 0) == 1 for x, y in e3) for e3 in ek_(T[tn])], bool) if len(tn) else np.zeros(0, bool)
+        if not hole.any(): break
+        dir_e = {}                                         # the staying skin's edges as they are walked
+        for tt in wd_[T[skin_t & ~turn]]:
+            for x, y in ((tt[0], tt[1]), (tt[1], tt[2]), (tt[2], tt[0])): dir_e[(int(x), int(y))] = dir_e.get((int(x), int(y)), 0) + 1
+        for t in tn[hole]:                                 # it is wound so that it walks each edge against its neighbour, as a net's triangles do
+            tt = wd_[T[t]]; same = sum(dir_e.get((int(x), int(y)), 0) for x, y in ((tt[0], tt[1]), (tt[1], tt[2]), (tt[2], tt[0])))
+            if same >= 2: T[t] = T[t][[0, 2, 1]]; wound_n += 1
+        turn[tn[hole]] = False; back_n += int(hole.sum())
+    turned['stayAsTheirGoingLeavesAHole'] = back_n; turned['ofThemWoundTheOtherWay'] = wound_n; turned['own'] = int((turn & (kind == 1)).sum()); turned['laid'] = int((turn & (kind == 2)).sum())
     T = T[~turn]; kind = kind[~turn]; orig = orig[~turn]; skin_t = kind > 0; ce = P[T].mean(1)
 
 # 6. THE NORMAL PICTURE
