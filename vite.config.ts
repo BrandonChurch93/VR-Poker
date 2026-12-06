@@ -21,6 +21,7 @@ const BROWSER_TESTS = [
   "tests/engine.headset.test.ts",
   "tests/engine.headsetgrade.test.ts",
   "tests/faces.downward-head-cap.test.ts",
+  "tests/faces.vince-laugh-brow.test.ts",
   "tests/join.drawlines.test.ts",
   "tests/join.glass.test.ts",
   "tests/join.heads.test.ts",

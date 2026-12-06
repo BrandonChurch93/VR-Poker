@@ -603,7 +603,8 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       cheekSquintRight: 0.32,
       browOuterUpLeft: 0.0,
       browOuterUpRight: 0.0,
-      browInnerUp: 0.0,
+      // B1771 (2): Vince's laugh takes browInnerUp 0.90 (level inner brow, not lowered).
+      browInnerUp: 0.90,
       // B1340 (3): browDown in the laugh goes to 0 for Sal and Vince as a step (not the end).
       browDownLeft: 0.0,
       browDownRight: 0.0,
