@@ -105,21 +105,47 @@ const readGlb = (filePath: string): Map<string, GlbMesh> => {
     if (nd.mesh === undefined) continue;
     const m = gltf.meshes[nd.mesh];
     const name: string = m.name ?? nd.name ?? "";
-    const prim = m.primitives[0];
-    const base = readVec3(prim.attributes.POSITION);
     const [tx, ty, tz] = worldT(ni);
-    for (let i = 0; i < base.length; i += 3) {
-      base[i] = base[i]! + tx;
-      base[i + 1] = base[i + 1]! + ty;
-      base[i + 2] = base[i + 2]! + tz;
+    const prims = m.primitives ?? [];
+    const baseParts: Float32Array[] = [];
+    const idxParts: Uint32Array[] = [];
+    let totalBase = 0;
+    let totalIdx = 0;
+    for (const prim of prims) {
+      const pBase = readVec3(prim.attributes.POSITION);
+      for (let i = 0; i < pBase.length; i += 3) {
+        pBase[i] = pBase[i]! + tx;
+        pBase[i + 1] = pBase[i + 1]! + ty;
+        pBase[i + 2] = pBase[i + 2]! + tz;
+      }
+      const pIdx = prim.indices !== undefined ? readIndices(prim.indices) : new Uint32Array(0);
+      baseParts.push(pBase);
+      idxParts.push(pIdx);
+      totalBase += pBase.length;
+      totalIdx += pIdx.length;
     }
-    const indices = prim.indices !== undefined ? readIndices(prim.indices) : new Uint32Array(0);
+    const base = new Float32Array(totalBase);
+    const indices = new Uint32Array(totalIdx);
+    let bOff = 0;
+    let iOff = 0;
+    for (let pi = 0; pi < baseParts.length; pi++) {
+      const pBase = baseParts[pi]!;
+      const pIdx = idxParts[pi]!;
+      const vBase = bOff / 3;
+      base.set(pBase, bOff);
+      for (let k = 0; k < pIdx.length; k++) indices[iOff + k] = pIdx[k]! + vBase;
+      bOff += pBase.length;
+      iOff += pIdx.length;
+    }
     const targetNames: string[] = m.extras?.targetNames ?? [];
     const targets = new Map<string, Float32Array>();
-    for (let ti = 0; ti < (prim.targets?.length ?? 0); ti++) {
-      const tn = targetNames[ti];
-      const posAcc = prim.targets[ti]?.POSITION;
-      if (tn && posAcc !== undefined) targets.set(tn, readVec3(posAcc));
+    const prim0 = prims[0];
+    if (prim0) {
+      for (let ti = 0; ti < (prim0.targets?.length ?? 0); ti++) {
+        const tn = targetNames[ti];
+        const posAcc = prim0.targets[ti]?.POSITION;
+        if (tn && posAcc !== undefined) targets.set(tn, readVec3(posAcc));
+      }
     }
     byName.set(name, { name, base, indices, targets });
   }
