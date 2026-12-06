@@ -1111,6 +1111,9 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
       { word: "ORDERED", orders: 12 },
       { word: "TABLE'S FULL", orders: 0 },
       { word: "TABLE'S FULL", orders: 1 },
+      // NO MONEY (B1537, 3): of TABLE'S FULL's look
+      { word: "NO MONEY", orders: 0 },
+      { word: "NO MONEY", orders: 1 },
     ];
     expect(PLATE_LOOK).toEqual({ orderedFill: "#1e1712", fullFill: "#2a1814", border: "#9c7b43", borderFocus: "#c8a564", ink: "#f8efda", borderPxAt1024: 2, typeOfWidth: 0.04 });
     let drawn = 0;
@@ -1162,7 +1165,7 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
         expect(buildHouseCardRenderKey(state, 99_999, {}, { word: "BUY", orders: 0 })).toBe(buildHouseCardRenderKey(state, 99_999, {}));
       }
     }
-    expect(drawn).toBe(2 * 18 * 5 * 3);
+    expect(drawn).toBe(2 * 18 * 7 * 3);
   });
 
   it("the OWNED badge is of the plates' family (B980, 2a): the ORDERED plate's ground and border, the ink #d0c0a2, its own box and its own type kept, the same hovered, in focus or neither, on the 18 pages and the 18 tiles and both canvas sizes", () => {
@@ -1279,7 +1282,7 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
     const plateSays = (): string[] => {
       cap.texts.length = 0;
       drawer.draw(world, frame, state, 500);
-      return cap.texts.filter((t) => ["BUY", "TABLE'S FULL"].includes(t.text) || t.text.startsWith("ORDERED")).map((t) => t.text);
+      return cap.texts.filter((t) => ["BUY", "TABLE'S FULL", "NO MONEY"].includes(t.text) || t.text.startsWith("ORDERED")).map((t) => t.text);
     };
     expect(plateSays()).toEqual(["BUY"]);
     expect(plateSays(), "nothing changed: no redraw").toEqual([]);
@@ -1304,6 +1307,14 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
     // another thing's order or drop does not change this page
     world.shop.full = [{ item: "flare", tick: 95 }];
     expect(plateSays()).toEqual([]);
+    // NO MONEY while world.shop.short holds the thing (B1537, 3); another thing's does not change this page
+    world.shop.short = [{ item: "flare", tick: 96 }];
+    expect(plateSays()).toEqual([]);
+    world.shop.short = [{ item: "flare", tick: 96 }, { item: "camera", tick: 97 }];
+    expect(plateSays()).toEqual(["NO MONEY"]);
+    expect(plateSays(), "nothing changed: no redraw").toEqual([]);
+    world.shop.short = [];
+    expect(plateSays()).toEqual(["ORDERED"]);
     drawer.dispose();
   });
 

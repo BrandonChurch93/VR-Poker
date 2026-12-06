@@ -58,7 +58,7 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
     const worldDrops: { item: string; at: number; pressed: number }[] = [];
     const lastDrop = new Map<string, number>();
     const lastPress = new Map<string, number>();
-    const plateTicks = { BUY: 0, ORDERED: 0, "TABLE'S FULL": 0 };
+    const plateTicks = { BUY: 0, ORDERED: 0, "TABLE'S FULL": 0, "NO MONEY": 0 };
     let mostOrdersOfOne = 0;
     while (!world.game.over && world.tick - night.startTick < 400_000) {
       night.engine.step(1);
@@ -102,8 +102,14 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
         const n = world.shop.orders.filter((o) => o.item === item).length + (world.shop.serve?.item === item ? 1 : 0);
         const dropped = lastDrop.get(item);
         const full = dropped !== undefined && tick - dropped < FULL && !((lastPress.get(item) ?? -1) > dropped);
+        // NO MONEY (B1537, 3): for FULL ticks from the tick an order of it left for want of dollars (the engine's
+        // own list of them), unless an order of it was made since; the later of the two words says.
+        const left = shop.shortOrders.filter((o) => o.itemId === item).at(-1);
+        const leftAt = left ? left.tick - night.startTick : undefined;
+        const short = leftAt !== undefined && tick - leftAt < FULL && !((lastPress.get(item) ?? -1) > leftAt);
+        const word = short && (!full || (leftAt as number) > (dropped as number)) ? "NO MONEY" : full ? "TABLE'S FULL" : n > 0 ? "ORDERED" : "BUY";
         const plate = shop.plate(item as ShopItemId);
-        expect(plate, `tick ${tick}: the plate of ${item}`).toEqual({ word: full ? "TABLE'S FULL" : n > 0 ? "ORDERED" : "BUY", orders: n });
+        expect(plate, `tick ${tick}: the plate of ${item}`).toEqual({ word, orders: n });
         // and the plate a drawing reads from the world alone (B930, 3) is that plate
         expect(plateFromWorld(world.shop, item), `tick ${tick}: the plate of ${item} read from the world`).toEqual(plate);
         plateTicks[plate.word] += 1;
