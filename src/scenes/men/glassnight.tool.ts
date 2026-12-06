@@ -124,7 +124,22 @@ const linesBy = flag("lines", "silent");
  * a measuring tool, NO BAR. The mark a count is taken at is HANDS_GLASS_MM.
  */
 const handsGlass = process.argv.includes("--hands-glass");
+/** The night's time (the lead's B1344 (1), B1360 (3)). --arms-off: the forearm's and the cuff's rows are not read (a run for the time only, no bar's row). --skin-each: a part's points are skinned again for every glass, as before B1360 (3); without it they are skinned once a tick and used for every glass (the same numbers, by a run of both ways). */
+const armsOff = process.argv.includes("--arms-off");
+const skinEach = process.argv.includes("--skin-each");
 export const HANDS_GLASS_MM = 2;
+/**
+ * --wrists: how far each man's wrist (the bone hand_L, hand_R as drawn, in the room) goes in one tick over the nights
+ * (the lead's B1051 (3), B1414 (1)): a measuring row, NO BAR of the tool's (the bar is this count against another
+ * tree's). A tick over WRIST_STEP_MM is told apart: inside a performance (the same name as the tick before) or at a
+ * cut (another name than the tick before).
+ */
+const wrists = process.argv.includes("--wrists");
+export const WRIST_STEP_MM = 60;
+interface WristFar { mm: number; seed: number; tick: number; name: string; step: number; cut: boolean }
+interface WristRow { ticks: number; over: number; overCut: number; far: WristFar | null; by: Map<string, { over: number; overCut: number; far: WristFar }> }
+const wristRows = new Map<string, WristRow>();
+const wristMissing: string[] = [];
 /** The glass in the tick of a cut (the lead's B1044): printed against these, no bar of the tool's. */
 const CUT_TICK_MM = 60;
 const CUT_TICK_DEG = 15;
@@ -138,7 +153,7 @@ const HANDS_GLASS_NEAR_M = 0.25;
 const HANDS_GLASS_ARM_NEAR_M = 0.55;
 /** A hand, or that side's forearm and cuff: the two are counted apart. */
 type HgPart = "L" | "R" | "L ARM" | "R ARM";
-const HG_PARTS: readonly HgPart[] = ["L", "R", "L ARM", "R ARM"];
+const HG_PARTS: readonly HgPart[] = armsOff ? ["L", "R"] : ["L", "R", "L ARM", "R ARM"];
 const HG_ARM = " FOREARM AND CUFF";
 if (linesBy !== "list" && linesBy !== "silent") throw new Error("--lines is list or silent");
 /** The bar the lead proposes (B840, 2): no pad more than this far inside a stack, a bill or a roll. */
@@ -918,7 +933,8 @@ try {
   // where the hand's hold is within HANDS_GLASS_NEAR_M of the glass's middle. CARRIED: the man's own glass, the hand
   // his glass.json names (Sal: L), while the glass is off its place; those ticks are counted apart, for a hand
   // that carries a glass closes on it.
-  interface HandPts { mesh: THREE.SkinnedMesh; verts: number[]; bones: string[] }
+  /** `world`: the points as drawn at the tick `stamp` names, in the room (three numbers a point), skinned once a tick. */
+  interface HandPts { mesh: THREE.SkinnedMesh; verts: number[]; bones: string[]; world: Float64Array; stamp: string }
   const handPtsOf = (m: Man, side: "L" | "R", arm = false): HandPts[] => {
     const root = (scene.man[m] as unknown as { root?: THREE.Object3D }).root ?? scene.root.getObjectByName(`${m.toLowerCase()}.built`);
     const out: HandPts[] = [];
@@ -943,7 +959,7 @@ try {
           bones.push(bone);
         }
       }
-      if (verts.length > 0) out.push({ mesh, verts, bones });
+      if (verts.length > 0) out.push({ mesh, verts, bones, world: new Float64Array(verts.length * 3), stamp: "" });
     });
     return out;
   };
@@ -1001,6 +1017,7 @@ try {
     if (!handPts) return;
     const rows = every.userData.rows as string[];
     every.updateWorldMatrix(true, false);
+    const stamp = `${seed}:${world.tick}`;
     const nowOf: Partial<Record<Man, { name: string; step: number }>> = {};
     for (let r = 0; r < every.count; r++) {
       const id = rows[r] ?? `glass ${r}`;
@@ -1042,8 +1059,20 @@ try {
             }
             const got: HandGlassRead = { mm: 0, bone: "", radMm: 0, underRimMm: 0, overBottomMm: 0, hollow: false, outside: false, hollowOver: 0, glassOver: 0, outsideOver: 0, glassMm: 0, glassBone: "", ownWall: 0, ownHollow: 0, ownMm: 0, ownBone: "", ownHollowDeepest: false, bones: new Map() };
             for (const h of hands) {
+              // One skinning of a part's points a tick, used for every glass (B1360 (3)): the same sums in the same
+              // order as skinning them again for each glass, kept in doubles.
+              if (!skinEach && h.stamp !== stamp) {
+                for (let k = 0; k < h.verts.length; k++) {
+                  h.mesh.getVertexPosition(h.verts[k]!, hgV).applyMatrix4(h.mesh.matrixWorld);
+                  h.world[k * 3] = hgV.x;
+                  h.world[k * 3 + 1] = hgV.y;
+                  h.world[k * 3 + 2] = hgV.z;
+                }
+                h.stamp = stamp;
+              }
               for (let k = 0; k < h.verts.length; k++) {
-                h.mesh.getVertexPosition(h.verts[k]!, hgV).applyMatrix4(h.mesh.matrixWorld).applyMatrix4(hgI);
+                if (skinEach) h.mesh.getVertexPosition(h.verts[k]!, hgV).applyMatrix4(h.mesh.matrixWorld).applyMatrix4(hgI);
+                else hgV.set(h.world[k * 3]!, h.world[k * 3 + 1]!, h.world[k * 3 + 2]!).applyMatrix4(hgI);
                 const rad = Math.hypot(hgV.x, hgV.z);
                 if (rad >= hgR || Math.abs(hgV.y) >= hgH) continue;
                 const deep = Math.min(hgR - rad, hgH - Math.abs(hgV.y)) * hgS.x * 1000;
@@ -1114,6 +1143,56 @@ try {
       }
     }
   };
+  // THE WRISTS (--wrists).
+  const wristBone = (m: Man, side: "L" | "R"): THREE.Object3D | null => {
+    const root = (scene.man[m] as unknown as { root?: THREE.Object3D }).root ?? scene.root.getObjectByName(`${m.toLowerCase()}.built`);
+    let found: THREE.Object3D | null = null;
+    root?.traverse((o) => {
+      if (!found && (o as THREE.Bone).isBone && o.name === `hand_${side}`) found = o;
+    });
+    return found;
+  };
+  const wristBones = wrists ? men.flatMap((m) => (["L", "R"] as const).map((side) => ({ m, side, bone: wristBone(m, side) }))) : [];
+  for (const b of wristBones) if (!b.bone) wristMissing.push(`${b.m} ${b.side}: no bone named hand_${b.side}: not read`);
+  const wristLast = new Map<string, { tick: number; at: THREE.Vector3; name: string }>();
+  const wristAt = new THREE.Vector3();
+  const measureWrists = (world: Readonly<World>, seed: number): void => {
+    const nowOf: Partial<Record<Man, { name: string; step: number }>> = {};
+    for (const { m, side, bone } of wristBones) {
+      if (!bone) continue;
+      bone.updateWorldMatrix(true, false);
+      wristAt.setFromMatrixPosition(bone.matrixWorld);
+      const now = (nowOf[m] ??= scene.man[m].drawAt(world as never, world.tick).now);
+      const key = `${m} ${side}`;
+      const lastKey = `${seed}:${key}`;
+      const last = wristLast.get(lastKey);
+      if (last && last.tick === world.tick - 1) {
+        let row = wristRows.get(key);
+        if (!row) wristRows.set(key, (row = { ticks: 0, over: 0, overCut: 0, far: null, by: new Map() }));
+        const mm = last.at.distanceTo(wristAt) * 1000;
+        const cut = last.name !== now.name;
+        const far: WristFar = { mm, seed, tick: world.tick, name: now.name, step: now.step, cut };
+        row.ticks += 1;
+        if (!row.far || mm > row.far.mm) row.far = far;
+        if (mm > WRIST_STEP_MM) {
+          row.over += 1;
+          if (cut) row.overCut += 1;
+          const by = row.by.get(now.name);
+          if (!by) row.by.set(now.name, { over: 1, overCut: cut ? 1 : 0, far });
+          else {
+            by.over += 1;
+            if (cut) by.overCut += 1;
+            if (mm > by.far.mm) by.far = far;
+          }
+        }
+      }
+      if (last) {
+        last.tick = world.tick;
+        last.at.copy(wristAt);
+        last.name = now.name;
+      } else wristLast.set(lastKey, { tick: world.tick, at: wristAt.clone(), name: now.name });
+    }
+  };
   for (const seed of seeds) {
     const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
     const world = night.engine.world;
@@ -1130,6 +1209,7 @@ try {
       if (seed === seeds[0] && fanBoth && times.length < 300) times.push(dt);
       if (reach) measureReach(world, seed);
       if (handsGlass) measureHandsGlass(world, seed);
+      if (wrists) measureWrists(world, seed);
       if (seed === seeds[0]) {
         nightMs += dt;
         nightTicks += 1;
@@ -1428,6 +1508,7 @@ for (const m of men) {
 }
 if (handsGlass) {
   console.log(`HANDS AGAINST GLASSES (the bar, the lead's B1161 (2): 0 points of a hand more than ${HANDS_GLASS_MM} mm inside the glass as the page draws it, its wall or its hollow, at any tick the hand's hold is near it, read against the glass's OWN surface: its outer side, its underside and its rim's plane; the nights' lines: ${linesRead.timed}): every point of a hand against every glass as drawn, ${hgDrawn.said}; a point's depth is read against the rules' bar (the hollow counted as inside it), where it stands against the glass as the page draws it; read where the hand's hold is within ${HANDS_GLASS_NEAR_M * 1000} mm of the glass's middle; THE FOREARM AND THE CUFF (the lead's B1328 (3)) are counted apart from the hand, in rows of their own: every point of the skin and of the sleeve whose heaviest bone is that side's forearm, read where the hand's hold is within ${HANDS_GLASS_ARM_NEAR_M * 1000} mm of the glass's middle`);
+  console.log(`  the points of a hand, a forearm and a cuff: ${skinEach ? "skinned again for every glass (--skin-each, the way before B1360 (3))" : "skinned once a tick and used for every glass (B1360 (3))"}${armsOff ? "; THE FOREARM'S AND THE CUFF'S ROWS ARE OFF (--arms-off): a run for the night's time only, no bar's row" : ""}`);
   for (const m of men) for (const side of HG_PARTS) console.log(`  ${m} ${side}: ${hgPoints.get(`${m} ${side}`)?.points ?? 0} points, of the bones ${(hgPoints.get(`${m} ${side}`)?.bones ?? []).join(", ") || "none"}`);
   // What a bone's points are: a finger's last bone carries its pad and nail, its first and second its knuckles, the hand's bone the palm and the back of the hand.
   const part = (bone: string): string => (/_3_[LR]$/.test(bone) ? "pad or nail" : /_[12]_[LR]$/.test(bone) ? "knuckle" : /^(hand|palm)/i.test(bone) ? "palm or back of the hand" : /^(forearm|lower_?arm)/i.test(bone) ? "forearm or cuff" : "other");
@@ -1454,6 +1535,17 @@ if (handsGlass) {
     const by = [...hgRows].filter(([k, x]) => k.startsWith(`${key} | `) && x.inside > 0).sort((x, y) => (y[1].worst?.read.mm ?? 0) - (x[1].worst?.read.mm ?? 0) || y[1].over - x[1].over);
     for (const [k, x] of by.slice(0, listMost)) console.log(`      ${said(k.slice(key.length + 3), x)}`);
     if (by.length > listMost) console.log(`      and ${by.length - listMost} more performances with a point inside`);
+  }
+}
+if (wrists) {
+  const farSaid = (f: WristFar): string => `${f.mm.toFixed(1)} mm (seed ${f.seed} tick ${f.tick}, ${f.name} step ${f.step}${f.cut ? ", at a cut" : ""})`;
+  console.log(`THE WRISTS (${tier}, seeds ${seeds.join(", ")}; --wrists; no bar of the tool's): the bone hand_L, hand_R as drawn, tick to tick; over ${WRIST_STEP_MM} mm counted, inside a performance and at a cut apart`);
+  for (const line of wristMissing) console.log(`  ${line}`);
+  for (const [key, r] of [...wristRows].sort(([x], [y]) => x.localeCompare(y))) {
+    console.log(`  ${key} WRIST: ${r.ticks} ticks; over ${WRIST_STEP_MM} mm at ${r.over} (inside a performance ${r.over - r.overCut}, at a cut ${r.overCut}), in ${r.by.size} performances; the farthest ${r.far ? farSaid(r.far) : "none"}`);
+    const by = [...r.by].sort((x, y) => y[1].over - x[1].over || x[0].localeCompare(y[0]));
+    for (const [name, x] of by.slice(0, listMost)) console.log(`      ${name}: ${x.over} ticks (at a cut ${x.overCut}), the farthest ${farSaid(x.far)}`);
+    if (by.length > listMost) console.log(`      and ${by.length - listMost} more performances`);
   }
 }
 if (reach) {
@@ -1498,6 +1590,8 @@ if (reach) {
       const boxOf = (b: number[] | null): string => (b ? `x ${b[0]!.toFixed(3)} to ${b[1]!.toFixed(3)}, z ${b[2]!.toFixed(3)} to ${b[3]!.toFixed(3)}, ${(b[4]! * 1000).toFixed(1)} to ${(b[5]! * 1000).toFixed(1)} mm over the felt` : "none under 250 mm over the felt");
       console.log(`  ${m} ${side} AT REST: ${rest.ticks} ticks; a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${rest.overStack} (inside any money at ${rest.over}), deepest ${rest.deepest.toFixed(1)} mm; where his pads are at rest: ${boxOf(rest.box)}; in the ${rest.still} of those ticks with the hold under ${STILL_MM} mm from where it was the tick before: ${boxOf(rest.stillBox)}`);
       console.log(`  ${m} ${side} NOT AT REST: ${other.ticks} ticks; a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${other.overStack} (inside any money at ${other.over}), deepest ${other.deepest.toFixed(1)} mm`);
+      // Each performance's own ticks with money near (the lead's B1444 (1): a count of ticks at rest that moves is read to the performance it moved in).
+      console.log(`      ${m} ${side}: ticks with money within ${REACH_NEAR_M * 1000} mm of the hold, by the performance (each of them, a pad inside or not): ${rows.map(([k, r]) => `${k.slice(`${m} ${side} `.length).replace(`${m.toLowerCase()}.action.`, "")} ${r.ticks}`).sort().join(", ")}`);
       const places = [...(restPlaces.get(`${m} ${side}`) ?? [])].sort((a, b) => b.ticks - a.ticks);
       if (places.length > 0) {
         console.log(`      the places his ${side} hand rests in (the still hold within ${PLACE_MM} mm of where the place was first seen): ${places.length}; the ${Math.min(6, places.length)} with the most ticks:`);
@@ -1552,4 +1646,5 @@ else {
   console.log(`men:glassnight: ${failures.length} bars not met${Number.isFinite(untilTick) ? ` (EACH NIGHT WALKED ONLY TO ITS TICK ${untilTick}: a part of a night)` : ""}`);
   for (const f of failures) console.log(`  ${f}`);
 }
-process.exit(check && failures.length > 0 ? 1 : 0);
+if (armsOff) console.log("men:glassnight: THE FOREARM'S AND THE CUFF'S ROWS WERE OFF (--arms-off): a run for the night's time only; it is no bar's row, and --check does not pass on it");
+process.exit(check && (failures.length > 0 || armsOff) ? 1 : 0);
