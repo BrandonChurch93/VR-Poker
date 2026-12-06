@@ -127,9 +127,18 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         ["keys", 0.2, 0.3, false],
         ["stack", 0.15, 0.45, false],
       ];
+      // AND THE OTHER HAND, WHICH IS EMPTY (the lead's B1455, 3 a, b and c). MEASURED before the empty hand kept off
+      // the other wrist across the felt (mouse.ts, aside): an empty wrist stood 1.0939 m high (two empty hands rose
+      // over each other, each tick a little more), the wrists came within 0.1837 m, and the right hand ended 85 mm
+      // over where it had stood. (0.2, 0.3) is his own glass's place: its row is read apart.
+      const APART_M = 0.2;
       let offMost = 0;
       let emptyTop = 0;
       let nearest = Infinity;
+      let nearestAtHisGlass = Infinity;
+      let endedOffMost = 0;
+      let endedOffAtHisGlass = 0;
+      let glassAtHisGlass = 0;
       for (const side of HAND_SIDES) {
         for (const [what, px, pz, ends] of places) {
           const b = bench(side);
@@ -141,9 +150,12 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           const say = `mouse on the ${side} hand, ${id} in the ${by} hand, across to (${px}, ${pz})`;
           expect(by, `${say}: taken`).toBe("left");
           b.mark();
+          const atHisGlass = px === 0.2 && pz === 0.3;
+          const stood = [...b.world.hands.right.wrist.p] as Vec3;
+          let rowNearest = Infinity;
           const apart = () => {
-            nearest = Math.min(
-              nearest,
+            rowNearest = Math.min(
+              rowNearest,
               dist(b.world.hands.left.wrist.p, b.world.hands.right.wrist.p),
             );
           };
@@ -171,6 +183,31 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             `${say}: the largest step of a wrist in the last stroke, mm`,
           ).toBeLessThanOrEqual(STROKE_STEP_MM);
           emptyTop = Math.max(emptyTop, b.emptyTop());
+          expect(
+            b.emptyTop(),
+            `${say}: the highest an empty hand's wrist stood, metres`,
+          ).toBeLessThanOrEqual(EMPTY_TOP_M);
+          const endedOff = dist(b.world.hands.right.wrist.p, stood) * 1000;
+          if (process.env.REACH_ROWS)
+            console.log(
+              `${say}: an empty wrist's highest ${b.emptyTop().toFixed(4)} m, the wrists' nearest ${rowNearest.toFixed(4)} m, the right hand ends ${endedOff.toFixed(1)} mm from where it stood`,
+            );
+          if (atHisGlass) {
+            nearestAtHisGlass = Math.min(nearestAtHisGlass, rowNearest);
+            endedOffAtHisGlass = Math.max(endedOffAtHisGlass, endedOff);
+            glassAtHisGlass = Math.max(glassAtHisGlass, b.glassPushedMm());
+          } else {
+            nearest = Math.min(nearest, rowNearest);
+            endedOffMost = Math.max(endedOffMost, endedOff);
+            expect(
+              rowNearest,
+              `${say}: the nearest the two wrists came, metres`,
+            ).toBeGreaterThanOrEqual(APART_M);
+            expect(
+              endedOff,
+              `${say}: the right hand ends this far from where it stood, mm`,
+            ).toBeLessThanOrEqual(2);
+          }
           if (ends) {
             const at = tablePort.shape(b.world, id)!.p;
             const off = Math.hypot(at[0] - px, at[2] - pz) * 1000;
@@ -183,7 +220,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         }
       }
       console.log(
-        `a carry across the other hand, MEASURED: ${HAND_SIDES.length * places.length} rows, no wrist step over ${REACH_STEP_MM.toFixed(2)} mm, a stack and the keys sent to (0.44, 0) lie ${offMost.toFixed(1)} mm from it at the most; NOT HELD here: an empty wrist stood as high as ${emptyTop.toFixed(4)} m and the wrists came as near as ${nearest.toFixed(4)} m`,
+        `a carry across the other hand, MEASURED: ${HAND_SIDES.length * places.length} rows, no wrist step over ${REACH_STEP_MM.toFixed(2)} mm, a stack and the keys sent to (0.44, 0) lie ${offMost.toFixed(1)} mm from it at the most; an empty wrist stood as high as ${emptyTop.toFixed(4)} m, the wrists came as near as ${nearest.toFixed(4)} m and the right hand ended ${endedOffMost.toFixed(1)} mm from where it stood at the most; NOT HELD, at his own glass's place (0.2, 0.3): the wrists came as near as ${nearestAtHisGlass.toFixed(4)} m, the right hand ended ${endedOffAtHisGlass.toFixed(1)} mm from where it stood, and his glass, no hand closed on it, moved ${glassAtHisGlass.toFixed(1)} mm`,
       );
     },
     LONG,
