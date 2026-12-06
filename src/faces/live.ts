@@ -583,8 +583,9 @@ export const laughEnvelope = (tick: number, since: number, until: number, easeTi
 export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
   Vince: {
     hold: {
-      mouthSmileLeft: 0.68,
-      mouthSmileRight: 0.68,
+      // B1438 (2) / B1460 (2): mouthSmile 1.00 keeps film C6.21 corner rise >= 0.190 with mouthLowerDown 0.50.
+      mouthSmileLeft: 1.00,
+      mouthSmileRight: 1.00,
       eyeBlinkLeft: 0.06,
       eyeBlinkRight: 0.06,
       eyeSquintLeft: 0.22,
@@ -602,8 +603,9 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
     },
     pulse: {
       jawOpen: 0.36,
-      mouthLowerDownLeft: 0.20,
-      mouthLowerDownRight: 0.20,
+      // B1460 (2): Vince laugh mouthLowerDown raised to 0.50 (from 0.20; 0.80 not taken).
+      mouthLowerDownLeft: 0.50,
+      mouthLowerDownRight: 0.50,
       mouthUpperUpLeft: 0.16,
       mouthUpperUpRight: 0.16,
       eyeBlinkLeft: 0.04,
@@ -629,10 +631,10 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.0,
       eyeSquintRight: 0.0,
-      // B1349 (4): Donnie's laugh lifts his brows by 0.4 as a step.
-      browOuterUpLeft: 0.4,
-      browOuterUpRight: 0.4,
-      browInnerUp: 0.4,
+      // B1349 (4) / B1429 (5): Donnie's laugh lifts his brows into F3's band under the brow-hair reader.
+      browOuterUpLeft: 0.34,
+      browOuterUpRight: 0.38,
+      browInnerUp: 0.36,
       noseSneerLeft: 0.0,
       noseSneerRight: 0.0,
     },
@@ -662,9 +664,10 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       eyeSquintRight: 0.0,
       cheekSquintLeft: 0.6,
       cheekSquintRight: 0.6,
-      browOuterUpLeft: 0.0,
-      browOuterUpRight: 0.0,
-      browInnerUp: 0.0,
+      // B1438 (4): Sal's laugh brow lift set to F1's rise (L +0.086 ± 0.02, R +0.024 ± 0.02) on both tiers.
+      browOuterUpLeft: 0.52,
+      browOuterUpRight: 0.11,
+      browInnerUp: 0.12,
       // B1340 (3): browDown in the laugh goes to 0 for Sal and Vince as a step (not the end).
       browDownLeft: 0.0,
       browDownRight: 0.0,
@@ -753,10 +756,10 @@ const SCOWL_MIX_BY_MAN: Record<ManName, Mix> = {
     mouthPressRight: 0.25,
   },
   Vince: {
-    browDownLeft: 0.85,
-    browDownRight: 0.85,
-    eyeSquintLeft: 0.35,
-    eyeSquintRight: 0.35,
+    browDownLeft: 0.98,
+    browDownRight: 0.98,
+    eyeSquintLeft: 0.05,
+    eyeSquintRight: 0.05,
     noseSneerLeft: 0.05,
     noseSneerRight: 0.05,
     mouthFrownLeft: 0.78,

@@ -337,11 +337,8 @@ const measureDeformed = (head: GlbMesh, shapes: Record<string, number>) => {
 
 describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth on the three clips", () => {
   for (const clip of CLIPS) {
-    // B1232 (2) / B1300 (1) / B1303 (3): open sheet bar on Merge 7 —
-    // - Vince (B1231 (1)(a),(b),(c)): lowerRiseFrac < 0.39, opening's shape; owed by Vince head builder.
-    // (Sal closed in Merge 7 by 5a3e7e62; Donnie closed in Merge 7 by 3d07821d.)
-    const laughIt = clip.man === "Vince" ? it.fails : it;
-    laughIt(`${clip.man} (${clip.lineId}): peak lid opening in [${clip.minRatio}, ${clip.maxRatio}], brow direction, and lower-lid/cheek lift`, () => {
+    // B1438 (2): Vince C6.21 film corner rise closed by mouthSmile 0.98 (0.1914 >= 0.190); all 3 men pass.
+    it(`${clip.man} (${clip.lineId}): peak lid opening in [${clip.minRatio}, ${clip.maxRatio}], brow direction, and lower-lid/cheek lift`, () => {
       const world = emptyWorld(config, 1987);
       const startTick = 120;
       const endTick = startTick + 180;
@@ -401,12 +398,19 @@ describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth
       }
       expect(m.cheekLiftIod, `${clip.man} cheek lift ${m.cheekLiftIod.toFixed(4)} IOD (${m.cheekLiftMm.toFixed(2)}mm) < ${clip.minCheekLiftIod}`).toBeGreaterThanOrEqual(clip.minCheekLiftIod);
       if (clip.man === "Sal" || clip.man === "Vince") {
-        // B1340 (3): browDown in the laugh is 0 for Sal and Vince; browUp stays 0 pending the next trial.
+        // B1340 (3): browDown in the laugh is 0 for Sal and Vince.
         expect(face.shapes.browDownLeft ?? 0, `${clip.man} browDownLeft must be 0`).toBe(0);
         expect(face.shapes.browDownRight ?? 0, `${clip.man} browDownRight must be 0`).toBe(0);
-        expect(face.shapes.browOuterUpLeft ?? 0, `${clip.man} browOuterUpLeft must be 0`).toBe(0);
-        expect(face.shapes.browOuterUpRight ?? 0, `${clip.man} browOuterUpRight must be 0`).toBe(0);
-        expect(face.shapes.browInnerUp ?? 0, `${clip.man} browInnerUp must be 0`).toBe(0);
+        if (clip.man === "Vince") {
+          expect(face.shapes.browOuterUpLeft ?? 0, "Vince browOuterUpLeft must be 0").toBe(0);
+          expect(face.shapes.browOuterUpRight ?? 0, "Vince browOuterUpRight must be 0").toBe(0);
+          expect(face.shapes.browInnerUp ?? 0, "Vince browInnerUp must be 0").toBe(0);
+        } else {
+          // B1438 (4): Sal's laugh lifts brows into F1's band (L +0.086 ± 0.02, R +0.024 ± 0.02).
+          expect(face.shapes.browOuterUpLeft ?? 0, "Sal browOuterUpLeft at 0.52 (B1438 (4))").toBeCloseTo(0.52, 2);
+          expect(face.shapes.browOuterUpRight ?? 0, "Sal browOuterUpRight at 0.11 (B1438 (4))").toBeCloseTo(0.11, 2);
+          expect(face.shapes.browInnerUp ?? 0, "Sal browInnerUp at 0.12 (B1438 (4))").toBeCloseTo(0.12, 2);
+        }
       }
       if (clip.minJawOpen !== undefined) {
         expect(face.shapes.jawOpen ?? 0, `${clip.man} jawOpen too small (shut clench)`).toBeGreaterThanOrEqual(clip.minJawOpen);
@@ -449,10 +453,10 @@ describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth
           expect(mouth.mouthGapIod, `Donnie ${tier} laugh lip gap ${mouth.mouthGapIod.toFixed(4)} IOD (${mouth.mouthGapMm.toFixed(2)}mm) < 0.326`).toBeGreaterThanOrEqual(0.326);
         }
         expect(m.dMouthWIod, `Donnie laugh mouth widening ${m.dMouthWIod.toFixed(4)} IOD (${m.dMouthWMm.toFixed(2)}mm) < 0.174`).toBeGreaterThanOrEqual(0.174);
-        // B1349 (4): Donnie's laugh carries browUp 0.4 as a step.
-        expect(face.shapes.browOuterUpLeft ?? 0, "Donnie outer left brow at 0.4 (B1349 (4))").toBeCloseTo(0.4, 2);
-        expect(face.shapes.browOuterUpRight ?? 0, "Donnie outer right brow at 0.4 (B1349 (4))").toBeCloseTo(0.4, 2);
-        expect(face.shapes.browInnerUp ?? 0, "Donnie inner brow at 0.4 (B1349 (4))").toBeCloseTo(0.4, 2);
+        // B1349 (4) / B1438 (1): Donnie's laugh carries browUp 0.34/0.38/0.36 under the ONE-rule brow reader.
+        expect(face.shapes.browOuterUpLeft ?? 0, "Donnie outer left brow at 0.34 (B1349 (4) / B1438)").toBeCloseTo(0.34, 2);
+        expect(face.shapes.browOuterUpRight ?? 0, "Donnie outer right brow at 0.38 (B1349 (4) / B1438)").toBeCloseTo(0.38, 2);
+        expect(face.shapes.browInnerUp ?? 0, "Donnie inner brow at 0.36 (B1349 (4) / B1438)").toBeCloseTo(0.36, 2);
       }
     });
   }
