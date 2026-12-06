@@ -639,6 +639,9 @@ describe("a place with room about it for a thing that will be sent (B1711, 2)", 
 describe("the call's answers are the ones every point read gave (B1747, 5)", () => {
   // MEASURED on 594f0622 (before the mend of the call's cost), seed 2, dealt, the thing held in the left hand over (0.1, 0.25):
   // the thing, the asked place, the margin, the answer. "stack" is the first of the player's stacks.
+  // 8 of the 64 were read again on the commit that reads a round thing off a card's corner by its circle (the lead's
+  // B1795, 2 and 4, Dec 6, 2026): the house card and the ranking card are answered places off the corners of round
+  // things that the square about a circle had barred. Before and after are in that commit's message.
   const BEFORE: [string, Flat, number, Flat][] = [
     ["keys", [0.44, 0], 0, [0.3790081655875167, -0.0009980656292156926]],
     ["keys", [0.44, 0], 0.01, [0.3005223227900363, -0.12305274300117505]],
@@ -673,21 +676,21 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["stack", [0, 0.17], 0, [-1.6349034768617175e-17, 0.08099999999999995]],
     ["stack", [0, 0.17], 0.01, [-0.013691957581810361, 0.07094178329094593]],
     ["house_card", [0.44, 0], 0, [0.3110728260925677, -0.2552915663084913]],
-    ["house_card", [0.44, 0], 0.01, [0.24798703580584916, -0.25348574236310784]],
+    ["house_card", [0.44, 0], 0.01, [0.2683623754322273, -0.25333086237711433]],
     ["house_card", [0.3, 0.2], 0, [0.09293550957358987, 0.2954373973055175]],
-    ["house_card", [0.3, 0.2], 0.01, [0.2421672841873838, -0.25332590592391413]],
-    ["house_card", [-0.09, 0.34], 0, [0.02061552001382634, 0.2989122070187409]],
+    ["house_card", [0.3, 0.2], 0.01, [0.2608007222618305, -0.2533083019588392]],
+    ["house_card", [-0.09, 0.34], 0, [0.00710270844671565, 0.3000492301411831]],
     ["house_card", [-0.09, 0.34], 0.01, [0.16138480486479675, -0.2539955217702307]],
-    ["house_card", [0, 0.17], 0, [0.02238149689359967, 0.2950122737846241]],
+    ["house_card", [0, 0.17], 0, [0.014958601894820471, 0.2951089134688344]],
     ["house_card", [0, 0.17], 0.01, [0.16110330630871236, -0.2533848423082734]],
     ["ranking_card", [0.44, 0], 0, [0.24285513604014622, 0.06631668428269627]],
-    ["ranking_card", [0.44, 0], 0.01, [0.1374630577891892, -0.19140375805540688]],
+    ["ranking_card", [0.44, 0], 0.01, [0.23281562280794962, 0.07399076866435618]],
     ["ranking_card", [0.3, 0.2], 0, [0.21815193227495103, 0.20498936966718315]],
-    ["ranking_card", [0.3, 0.2], 0.01, [0.13777854464414355, -0.19065739391726372]],
+    ["ranking_card", [0.3, 0.2], 0.01, [0.21442419592698742, 0.09818751669241446]],
     ["ranking_card", [-0.09, 0.34], 0, [0.2125334221712066, 0.2032610937977832]],
-    ["ranking_card", [-0.09, 0.34], 0.01, [0.1339594278720192, -0.19284723389282815]],
+    ["ranking_card", [-0.09, 0.34], 0.01, [0.21410618476528506, 0.09903645838529321]],
     ["ranking_card", [0, 0.17], 0, [0, 0.17]],
-    ["ranking_card", [0, 0.17], 0.01, [0.13644596557630875, -0.19107962899885253]],
+    ["ranking_card", [0, 0.17], 0.01, [0.2138948395346734, 0.10018597833933075]],
     ["ashtray", [0.44, 0], 0, [0.37838587368120274, 0.05561204400101928]],
     ["ashtray", [0.44, 0], 0.01, [0.222330063857557, 0.01199161789521568]],
     ["ashtray", [0.3, 0.2], 0, [0.21649353618568518, 0.14870993759773202]],
@@ -722,6 +725,6 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
       rings += tally.rings;
       expect(off, `${what} asked (${at[0]}, ${at[1]}) with ${room}: (${now[0]}, ${now[1]}) against (${was[0]}, ${was[1]})`).toBeLessThanOrEqual(1e-12);
     }
-    console.log(`the call's answers against those of 594f0622, ${BEFORE.length} calls, MEASURED: the most any differs is ${(most * 1000).toExponential(2)} mm; ${rings} rings gone out over in all, ${read} places read`);
+    console.log(`the call's answers against the pinned ones, ${BEFORE.length} calls, MEASURED: the most any differs is ${(most * 1000).toExponential(2)} mm; ${rings} rings gone out over in all, ${read} places read`);
   });
 });

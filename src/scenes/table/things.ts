@@ -624,8 +624,8 @@ export const slipOffRail = (t: Thing, kind: Kind): [number, number] | null => {
  *
  * The outlines against the card: the card's own rectangle as it lies; a box's rectangle as it lies or stands;
  * a round thing's circle; a thing on its side, or not upright, the half of its box's longest diagonal. Each is
- * read along the card's two sides only, so near a corner a thing is taken a little sooner than its outline
- * says, never later. Two standing things against each other: as `pushApart` reads them.
+ * read along the card's two sides, and a thing read as a circle off the card's corner by its circle (clearOfCard),
+ * so near a corner a box is taken a little sooner than its outline says, never later. Two standing things against each other: as `pushApart` reads them.
  *
  * What it keeps, in the thing's own data and only while it is awake: `offX`, `offZ` (where it slides to) and
  * `offCardM` (how far it has slid).
@@ -649,23 +649,29 @@ const reachOf = (g: Thing, kind: Kind, nx: number, nz: number): number => {
   if (!upright(g)) return Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2;
   return kind.shape === "disc" ? (Math.max(kind.size[0], kind.size[2]) / 2) * ROUND_OUT : reachAlong(g.q, kind, nx, nz);
 };
-/** Is the thing `g`, were its middle at (gx, gz), `clear` or more from the card, were the card's middle at (cx, cz)? */
-export const clearOfCard = (card: Thing, cx: number, cz: number, g: Thing, gKind: Kind, gx: number, gz: number, clear: number = OFF_THE_CARD.clearM): boolean => {
-  const size = kindOf(card.kind).size;
-  const ax = qTurn(card.q, [1, 0, 0]);
-  const az = qTurn(card.q, [0, 0, 1]);
-  const dx = gx - cx;
-  const dz = gz - cz;
-  const du = dx * ax[0] + dz * ax[2];
-  const ru = size[0] / 2 + reachOf(g, gKind, ax[0], ax[2]) + clear;
-  if (du >= ru || du <= -ru) return true;
-  const dv = dx * az[0] + dz * az[2];
-  const rv = size[2] / 2 + reachOf(g, gKind, az[0], az[2]) + clear;
-  return dv >= rv || dv <= -rv;
+/** The radius a thing is read by when it is read as a circle (a round thing upright; a thing not upright); else, for a box, -1. */
+const roundReachOf = (g: Thing, kind: Kind): number => {
+  if (kind.flat && kind.shape === "box") return -1;
+  if (!upright(g)) return Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2;
+  return kind.shape === "disc" ? (Math.max(kind.size[0], kind.size[2]) / 2) * ROUND_OUT : -1;
 };
 /**
- * 0 where the thing `g`, were its middle at (gx, gz), is `clear` or more from the card by its sides (clearOfCard);
- * else how far at least its middle must be moved for that: the less of what it lacks along the card's two sides.
+ * Is the thing `g`, were its middle at (gx, gz), `clear` or more from the card, were the card's middle at (cx, cz)?
+ * A box is read along the card's two sides. A thing read as a circle is read by its circle: beside a side as
+ * before, and off a corner by how far its middle is from the corner (the lead's B1768, 4, Dec 6, 2026. MEASURED
+ * on f18eb4f9 with the house card at (0.010, 0.29): the ashtray, its outline 6.99 mm from the card's off the
+ * card's corner, was read 0.0 mm clear, the square about its circle against the card's rectangle; over a 2 mm
+ * grid with a gap of 10 mm that reading stood up to 31.73 mm under the outlines' gap). The circle is the one
+ * about the 16-sided outline (ROUND_OUT): the reading is never over the outline's gap, and at most 1.96 % of
+ * the radius under it.
+ */
+export const clearOfCard = (card: Thing, cx: number, cz: number, g: Thing, gKind: Kind, gx: number, gz: number, clear: number = OFF_THE_CARD.clearM): boolean =>
+  deepInCard(card, cx, cz, g, gKind, gx, gz, clear) === 0;
+/**
+ * 0 where the thing `g`, were its middle at (gx, gz), is `clear` or more from the card (clearOfCard); else how
+ * far at least its middle must be moved for that: for a box the less of what it lacks along the card's two
+ * sides; for a thing read as a circle the same over the card and beside a side, and off a corner what its
+ * middle lacks of its radius and `clear` from the corner.
  */
 export const deepInCard = (card: Thing, cx: number, cz: number, g: Thing, gKind: Kind, gx: number, gz: number, clear: number = OFF_THE_CARD.clearM): number => {
   const size = kindOf(card.kind).size;
@@ -673,13 +679,15 @@ export const deepInCard = (card: Thing, cx: number, cz: number, g: Thing, gKind:
   const az = qTurn(card.q, [0, 0, 1]);
   const dx = gx - cx;
   const dz = gz - cz;
-  const du = dx * ax[0] + dz * ax[2];
-  const ru = size[0] / 2 + reachOf(g, gKind, ax[0], ax[2]) + clear;
-  if (du >= ru || du <= -ru) return 0;
-  const dv = dx * az[0] + dz * az[2];
-  const rv = size[2] / 2 + reachOf(g, gKind, az[0], az[2]) + clear;
-  if (dv >= rv || dv <= -rv) return 0;
-  return Math.min(ru - Math.abs(du), rv - Math.abs(dv));
+  const du = Math.abs(dx * ax[0] + dz * ax[2]);
+  const round = roundReachOf(g, gKind);
+  const ru = size[0] / 2 + (round >= 0 ? round : reachOf(g, gKind, ax[0], ax[2])) + clear;
+  if (du >= ru) return 0;
+  const dv = Math.abs(dx * az[0] + dz * az[2]);
+  const rv = size[2] / 2 + (round >= 0 ? round : reachOf(g, gKind, az[0], az[2])) + clear;
+  if (dv >= rv) return 0;
+  if (round >= 0 && du > size[0] / 2 && dv > size[2] / 2) return Math.max(0, round + clear - Math.hypot(du - size[0] / 2, dv - size[2] / 2));
+  return Math.min(ru - du, rv - dv);
 };
 type Flat2 = readonly [number, number];
 /** The thing's outline seen from above, were its middle at (x, z): as landing.ts draws it (a round thing 16-sided, around its circle). */
