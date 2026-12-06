@@ -742,9 +742,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         else if (by === s.lent) s.lent = null;
         s.active = by;
         grab(world, by, shape);
-      } else if (BOUND.on && comesBack(world, shape)) {
-        // his own stack, card or keys past the reach of the hand that would take it: taken by the stroke in
-        // reverse (the lead's B1347, 1), the hand at its waiting place inside the bound
+      } else if (BOUND.on && comesBack(world, shape) && from(other(by), shape) > BOUND_FULL_M) {
+        // his own stack, card or keys past the reach of both hands: taken by the stroke in reverse (the lead's
+        // B1347, 1), the hand at its waiting place inside the bound. One that lies within the other hand's reach
+        // is that hand's to take; with that hand busy it is not reached for and does not move, as before.
         if (by !== side && s.lent === null) s.lent = side;
         else if (by === s.lent) s.lent = null;
         s.active = by;
