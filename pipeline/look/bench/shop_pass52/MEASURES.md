@@ -1939,3 +1939,21 @@ Free disk 2643 MB. Heads' hash drawn from: no picture drawn in this stretch; the
 - Step B, second form (local 9c8305fa, NOT PUSHED): the film tier's pair with the lamp out ended at 16:08:22 UTC; the
   pair with the lamp on has one draw still running. The numbers of both pairs go under the next heading, read from the
   files when both are there.
+
+## 9:23 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+Newest whole-read-clean code commit: c54bb9254c1e9600ace3a84157da5318f917f0e6. Free disk MEASURED 1,277 MB (the mail of 9:23 AM MT said 1,540 MB: that number was not read at that minute; a scratch tree for the ear's rows was made since the read of 1,561 MB).
+
+Step B, second form (9c8305fa, not pushed):
+- MEASURED from scratch 00bc9bbb028ae9aff92330fd86aa6ef160536ae8 (9c8305fa + next12 1448b445 + seed 3's pin + the heads' bf79c0dd; tree clean): the one shape against the things drawn by themselves, 21 things at rest, from the seat: rough lamp on 0 px differ, rough lamp out 0 px, film lamp on 0 px, film lamp out 0 px. The two PNGs of each pair have the same sha256. The bar of B1427 (3) (no more than 16 px, none by more than 6 levels) is met on both tiers.
+- MEASURED on rough: the bought things alone 2 draws with the shape, 22 without. Film: the shape is never built (555 draws both ways).
+- Whole read RUNNING on scratch 3daaefaa4f6ed25561e54d7a08eedf326a0dcfce (9c8305fa + next12 + seed 3's pin): tsc 0; the three whole-night files exit 0; tests/talk* exit 0; the shop's files running. Then the same on 2f36d1a7dae9a2818bf5427cf4d76326cf5e5a6b (+ the heads' cd63861b). Counts and times UNKNOWN until read from the logs.
+
+G1.02 plain (the sound's two files as sent at 9:15 AM MT, not yet pushed; in a scratch tree only):
+- MEASURED: tests/shop.nomoney.test.ts 8 of 11 pass, 3 fail, 0 skipped, 0 expected failures. Seed 166: the ball leaves on 18,409, pinned 18,386. Seed 2: the hairspray leaves on 17,536, pinned 17,501. Seed 93: the guard takes the lighter off on 30,431, pinned 30,347. Cause MEASURED by a probe: Sal says G1.02 again 9,000 ticks or more after the first, and the night's ticks shift from there.
+- MEASURED: of the 10 orders lost for dollars, G1.02 begins on none; each lies inside the lockout of a G1.02 begun by a press on a struck Buy.
+- UNKNOWN: which pinned chains of other builders move. Sent to the lead at 9:23 AM MT.
+
+The NO MONEY still: tool written (pipeline/look/bench/shop_tools/nomoney.mjs), not committed, not drawn.
+
+Heads: the draws are from a tree with the heads' bf79c0dd; no man's head is in them. The read's second merge holds cd63861b.
