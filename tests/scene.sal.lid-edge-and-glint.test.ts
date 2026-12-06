@@ -11,6 +11,8 @@ type TierStats = {
   canthBright: number;
   shelfCount: number;
   shelfMinG: number;
+  nrmSpikes: number;
+  nrmMaxDev: number;
   gapR: number;
   gapL: number;
 };
@@ -52,6 +54,7 @@ for m in g["meshes"]:
             uv = acc(prim["attributes"]["TEXCOORD_0"])
             alb = get_img(g["textures"][mat["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"])
             mr = get_img(g["textures"][mat["pbrMetallicRoughness"]["metallicRoughnessTexture"]["index"]]["source"])
+            nrm_im = get_img(g["textures"][mat["normalTexture"]["index"]]["source"])
             h, w, _ = alb.shape
             u = np.clip((uv[:,0] % 1.0) * (w - 1), 0, w - 1).astype(int)
             v = np.clip((uv[:,1] % 1.0) * (h - 1), 0, h - 1).astype(int)
@@ -61,10 +64,16 @@ for m in g["meshes"]:
             um = np.clip((uv[:,0] % 1.0) * (wm - 1), 0, wm - 1).astype(int)
             vm = np.clip((uv[:,1] % 1.0) * (hm - 1), 0, hm - 1).astype(int)
             cmr = mr[vm, um]
+            hn, wn, _ = nrm_im.shape
+            un = np.clip((uv[:,0] % 1.0) * (wn - 1), 0, wn - 1).astype(int)
+            vn = np.clip((uv[:,1] % 1.0) * (hn - 1), 0, hn - 1).astype(int)
+            cn = nrm_im[vn, un].astype(float)
+            ndev = np.sqrt((cn[:,0] - 128.0)**2 + (cn[:,1] - 128.0)**2)
 
             ll = (np.abs(pos[:,0]) > 0.018) & (np.abs(pos[:,0]) < 0.062) & (pos[:,1] > -0.014) & (pos[:,1] < 0.002) & (pos[:,2] > 0.010)
             shelf = ll & (nrm[:,1] > 0.5)
             canth = (np.abs(pos[:,0]) > 0.052) & (np.abs(pos[:,0]) < 0.064) & (pos[:,1] > -0.006) & (pos[:,1] < 0.006) & (pos[:,2] > 0.014)
+            lid_all = ll | canth
 
             def gap_mm(ename):
                 c = ec[ename]
@@ -77,6 +86,8 @@ for m in g["meshes"]:
                 "canthBright": int((lum_a[canth] > 150).sum()),
                 "shelfCount": int(shelf.sum()),
                 "shelfMinG": int(cmr[shelf, 1].min()),
+                "nrmSpikes": int((ndev[lid_all] > 75.0).sum()),
+                "nrmMaxDev": float(ndev[lid_all].max()),
                 "gapR": gap_mm("eyeball_R"),
                 "gapL": gap_mm("eyeball_L"),
             }))
@@ -97,6 +108,13 @@ describe("B1830 (3): Sal rough/film lower-lid specks, shelf roughness, and film 
       expect(s.shelfMinG).toBeGreaterThanOrEqual(200);
     });
   }
+
+  it("rough: lower-lid and outer-corner normal map has no extreme bake spikes (>75 dev)", () => {
+    const s = measureGlb("public/assets/men/sal-head.rough.glb");
+    console.log(`MEASURED B1830 rough lid normal map: nrmSpikes=${s.nrmSpikes}, nrmMaxDev=${s.nrmMaxDev.toFixed(1)}`);
+    expect(s.nrmSpikes).toBe(0);
+    expect(s.nrmMaxDev).toBeLessThanOrEqual(75);
+  });
 
   it("film: viewer-right (eyeball_L) upper-lid clearance matches viewer-left (eyeball_R) within 0.15 mm for catchlight", () => {
     const s = measureGlb("public/assets/men/sal-head.film.glb");
