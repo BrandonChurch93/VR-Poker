@@ -1,0 +1,93 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/look_down_lids.py",
+ "lowerDeg": 7.0,
+ "outerDeg": 4.0,
+ "outerAzimuths": [
+  26.0,
+  34.0,
+  46.0,
+  56.0
+ ],
+ "upperMiddle": 1.0,
+ "roughMadeFromTheFilms": true,
+ "film": {
+  "lowerLid": {
+   "Left": {
+    "pointsMoved": 161,
+    "mostAddedMm": 3.376
+   },
+   "Right": {
+    "pointsMoved": 172,
+    "mostAddedMm": 3.41
+   }
+  },
+  "outerShoulder": {
+   "Left": {
+    "pointsMoved": 159,
+    "mostAddedMm": 1.611
+   },
+   "Right": {
+    "pointsMoved": 137,
+    "mostAddedMm": 1.585
+   }
+  },
+  "in": "/tmp/lid/in.film.glb",
+  "inSha256": "1c5b7af09e82f50cf2d40f7312614650077b76c165d8cef0812d73a5e553e6eb",
+  "out": "/tmp/lid/n1.film.glb",
+  "outSha256": "da26d9667f9d7163d0bee290e094123285136450aa6f758efb6580b1d579d694",
+  "restPointsApartMm": 0.0,
+  "normalsSame": true,
+  "trianglesSame": true,
+  "otherShapesMostApartMm": 0.0,
+  "shapes": {
+   "eyeLookDownLeft": {
+    "mostMoveMmBefore": 10.574,
+    "mostMoveMmAfter": 12.07,
+    "pointsMovedBefore": 1379,
+    "pointsMovedAfter": 1396
+   },
+   "eyeLookDownRight": {
+    "mostMoveMmBefore": 9.599,
+    "mostMoveMmAfter": 10.143,
+    "pointsMovedBefore": 1444,
+    "pointsMovedAfter": 1461
+   }
+  }
+ },
+ "rough": {
+  "carriedOver": {
+   "Left": {
+    "roughPointsWithin60Mm": 619,
+    "farthestNearestFilmPointMm": 3.122,
+    "meanNearestFilmPointMm": 1.003
+   },
+   "Right": {
+    "roughPointsWithin60Mm": 653,
+    "farthestNearestFilmPointMm": 3.071,
+    "meanNearestFilmPointMm": 1.087
+   }
+  },
+  "in": "/tmp/lid/in.rough.glb",
+  "inSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+  "out": "/tmp/lid/n1.rough.glb",
+  "outSha256": "957f7bd9ea2d1d895bb7116fcc54620e1154b458f6bf7cbdbf329f06e37c70cb",
+  "restPointsApartMm": 0.0,
+  "normalsSame": true,
+  "trianglesSame": true,
+  "otherShapesMostApartMm": 0.0,
+  "shapes": {
+   "eyeLookDownLeft": {
+    "mostMoveMmBefore": 11.276,
+    "mostMoveMmAfter": 11.065,
+    "pointsMovedBefore": 475,
+    "pointsMovedAfter": 510
+   },
+   "eyeLookDownRight": {
+    "mostMoveMmBefore": 10.375,
+    "mostMoveMmAfter": 10.143,
+    "pointsMovedBefore": 486,
+    "pointsMovedAfter": 533
+   }
+  }
+ }
+}

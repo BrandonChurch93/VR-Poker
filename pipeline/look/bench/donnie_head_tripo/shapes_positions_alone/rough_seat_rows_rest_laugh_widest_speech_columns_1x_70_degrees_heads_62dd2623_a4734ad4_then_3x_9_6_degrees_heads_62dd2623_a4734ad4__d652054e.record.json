@@ -1,0 +1,1185 @@
+{
+ "file": "rough_seat_rows_rest_laugh_widest_speech_columns_1x_70_degrees_heads_62dd2623_a4734ad4_then_3x_9_6_degrees_heads_62dd2623_a4734ad4__d652054e.png",
+ "layout": "rows: at rest, the laugh's peak (jawOpen 0.5, mouthSmile 1, mouthLowerDown 1, cheekSquint 0.75), the widest speech shape (viseme_aa 1, jawOpen 0.749); rough, frame 33, from the seat; columns 1 and 2 at 1x (70 degrees upright), columns 3 and 4 at 3x (9.6 degrees upright); columns 1 and 3 head 62dd2623, columns 2 and 4 head a4734ad4; nothing drawn on the pictures",
+ "cropOfTheStillPx": [
+  400,
+  150,
+  800,
+  720
+ ],
+ "enlarged": 1,
+ "commit": "d652054e392ee943643ebacc7e850117f7718af5",
+ "changes": 0,
+ "commitLabel": "d652054e392ee943643ebacc7e850117f7718af5",
+ "drawnInTheCheckoutOf": {
+  "commit": "d652054e392ee943643ebacc7e850117f7718af5",
+  "parents": [
+   "511f3457ce97e4940e636699432219c5a135fbd5"
+  ],
+  "filesThatDifferedFromIt": 0
+ },
+ "laidBy": {
+  "tool": "pipeline/heads/donnie/tripo/seat_row.py",
+  "commit": "85ec83d7583a79bb5a7c34e6052da6c84d32e871",
+  "changes": 0
+ },
+ "lightsOfTheScene": [
+  [
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "strength": 4.1074,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.61,
+     0
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "strength": 11.94,
+    "colour": "#ff3d8c",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "strength": 1.5,
+    "colour": "#6a5a4a",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "strength": 1.176,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   }
+  ]
+ ],
+ "oneLightForEveryCell": true,
+ "cells": [
+  [
+   {
+    "still": "with.rough.rest.png",
+    "stillSha256": "caaee458b15abc193a324f3a6709ffa05c5676795d51d1c6c9eb8daf05e383a6",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "rest",
+     "shapes": {}
+    },
+    "man": null,
+    "frame": null,
+    "eyeShapesThePageSet": null,
+    "eyeBlinkDrawn": null,
+    "head": {
+     "file": "/tmp/nn/with.rough.glb",
+     "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+     "bytes": 3579932,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 70
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     },
+     "thePagesOwnTurnAtThatFrameDeg": {
+      "eyeball_L": {
+       "down": 23.4,
+       "toHisLeft": -10.33
+      },
+      "eyeball_R": {
+       "down": 23.4,
+       "toHisLeft": 11.7
+      }
+     },
+     "ballsDownHeldToDeg": null,
+     "eyeShapesThePageHadSetAtThatFrame": {
+      "eyeBlinkLeft": 0.035,
+      "eyeLookDownLeft": 0.9,
+      "eyeLookInLeft": 0.3442,
+      "eyeBlinkRight": 0.035,
+      "eyeLookDownRight": 0.9,
+      "eyeLookInRight": 0.3899
+     },
+     "eyeShapesTheStillWasDrawnWith": {},
+     "pageEyeLookKept": false
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "without.rough.rest.png",
+    "stillSha256": "caaee458b15abc193a324f3a6709ffa05c5676795d51d1c6c9eb8daf05e383a6",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "rest",
+     "shapes": {}
+    },
+    "man": null,
+    "frame": null,
+    "eyeShapesThePageSet": null,
+    "eyeBlinkDrawn": null,
+    "head": {
+     "file": "/tmp/nn/nonormals.rough.glb",
+     "sha256": "a4734ad4f6af52fce082a1ad710e2a2fcef1ff9ab008a3afa46eaf9cfc3bb44f",
+     "bytes": 3416472,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 70
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     },
+     "thePagesOwnTurnAtThatFrameDeg": {
+      "eyeball_L": {
+       "down": 23.4,
+       "toHisLeft": -10.33
+      },
+      "eyeball_R": {
+       "down": 23.4,
+       "toHisLeft": 11.7
+      }
+     },
+     "ballsDownHeldToDeg": null,
+     "eyeShapesThePageHadSetAtThatFrame": {
+      "eyeBlinkLeft": 0.035,
+      "eyeLookDownLeft": 0.9,
+      "eyeLookInLeft": 0.3442,
+      "eyeBlinkRight": 0.035,
+      "eyeLookDownRight": 0.9,
+      "eyeLookInRight": 0.3899
+     },
+     "eyeShapesTheStillWasDrawnWith": {},
+     "pageEyeLookKept": false
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "with.rough.rest.png",
+    "stillSha256": "ce126fd78d521f95d9e308cbcd75ddf630aca3128aa0da4792b3012fd5a9df9b",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "rest",
+     "shapes": {}
+    },
+    "man": null,
+    "frame": null,
+    "eyeShapesThePageSet": null,
+    "eyeBlinkDrawn": null,
+    "head": {
+     "file": "/tmp/nn/with.rough.glb",
+     "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+     "bytes": 3579932,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     },
+     "thePagesOwnTurnAtThatFrameDeg": {
+      "eyeball_L": {
+       "down": 23.4,
+       "toHisLeft": -10.33
+      },
+      "eyeball_R": {
+       "down": 23.4,
+       "toHisLeft": 11.7
+      }
+     },
+     "ballsDownHeldToDeg": null,
+     "eyeShapesThePageHadSetAtThatFrame": {
+      "eyeBlinkLeft": 0.035,
+      "eyeLookDownLeft": 0.9,
+      "eyeLookInLeft": 0.3442,
+      "eyeBlinkRight": 0.035,
+      "eyeLookDownRight": 0.9,
+      "eyeLookInRight": 0.3899
+     },
+     "eyeShapesTheStillWasDrawnWith": {},
+     "pageEyeLookKept": false
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "without.rough.rest.png",
+    "stillSha256": "ce126fd78d521f95d9e308cbcd75ddf630aca3128aa0da4792b3012fd5a9df9b",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "rest",
+     "shapes": {}
+    },
+    "man": null,
+    "frame": null,
+    "eyeShapesThePageSet": null,
+    "eyeBlinkDrawn": null,
+    "head": {
+     "file": "/tmp/nn/nonormals.rough.glb",
+     "sha256": "a4734ad4f6af52fce082a1ad710e2a2fcef1ff9ab008a3afa46eaf9cfc3bb44f",
+     "bytes": 3416472,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     },
+     "thePagesOwnTurnAtThatFrameDeg": {
+      "eyeball_L": {
+       "down": 23.4,
+       "toHisLeft": -10.33
+      },
+      "eyeball_R": {
+       "down": 23.4,
+       "toHisLeft": 11.7
+      }
+     },
+     "ballsDownHeldToDeg": null,
+     "eyeShapesThePageHadSetAtThatFrame": {
+      "eyeBlinkLeft": 0.035,
+      "eyeLookDownLeft": 0.9,
+      "eyeLookInLeft": 0.3442,
+      "eyeBlinkRight": 0.035,
+      "eyeLookDownRight": 0.9,
+      "eyeLookInRight": 0.3899
+     },
+     "eyeShapesTheStillWasDrawnWith": {},
+     "pageEyeLookKept": false
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   }
+  ],
+  [
+   {
+    "still": "with.rough.laugh.png",
+    "stillSha256": "a3cb5fb8d265573c51d1c4c206392822989a015e2ccc4b17649afe2ff495807a",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "laugh",
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75
+     }
+    },
+    "man": null,
+    "frame": null,
+    "eyeShapesThePageSet": null,
+    "eyeBlinkDrawn": null,
+    "head": {
+     "file": "/tmp/nn/with.rough.glb",
+     "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+     "bytes": 3579932,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 70
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     },
+     "thePagesOwnTurnAtThatFrameDeg": {
+      "eyeball_L": {
+       "down": 23.4,
+       "toHisLeft": -10.33
+      },
+      "eyeball_R": {
+       "down": 23.4,
+       "toHisLeft": 11.7
+      }
+     },
+     "ballsDownHeldToDeg": null,
+     "eyeShapesThePageHadSetAtThatFrame": {
+      "eyeBlinkLeft": 0.035,
+      "eyeLookDownLeft": 0.9,
+      "eyeLookInLeft": 0.3442,
+      "eyeBlinkRight": 0.035,
+      "eyeLookDownRight": 0.9,
+      "eyeLookInRight": 0.3899
+     },
+     "eyeShapesTheStillWasDrawnWith": {},
+     "pageEyeLookKept": false
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "without.rough.laugh.png",
+    "stillSha256": "642c2852136a02c3f5b2c430f4d96018b9e44d4b9eb1c61bde828f8eb0deeb20",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "laugh",
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75
+     }
+    },
+    "man": null,
+    "frame": null,
+    "eyeShapesThePageSet": null,
+    "eyeBlinkDrawn": null,
+    "head": {
+     "file": "/tmp/nn/nonormals.rough.glb",
+     "sha256": "a4734ad4f6af52fce082a1ad710e2a2fcef1ff9ab008a3afa46eaf9cfc3bb44f",
+     "bytes": 3416472,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 70
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     },
+     "thePagesOwnTurnAtThatFrameDeg": {
+      "eyeball_L": {
+       "down": 23.4,
+       "toHisLeft": -10.33
+      },
+      "eyeball_R": {
+       "down": 23.4,
+       "toHisLeft": 11.7
+      }
+     },
+     "ballsDownHeldToDeg": null,
+     "eyeShapesThePageHadSetAtThatFrame": {
+      "eyeBlinkLeft": 0.035,
+      "eyeLookDownLeft": 0.9,
+      "eyeLookInLeft": 0.3442,
+      "eyeBlinkRight": 0.035,
+      "eyeLookDownRight": 0.9,
+      "eyeLookInRight": 0.3899
+     },
+     "eyeShapesTheStillWasDrawnWith": {},
+     "pageEyeLookKept": false
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "with.rough.laugh.png",
+    "stillSha256": "b3c7937de8fe973cfc9eb06abca325a3b5d343e442a18d095d0786ff7d265cab",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "laugh",
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75
+     }
+    },
+    "man": null,
+    "frame": null,
+    "eyeShapesThePageSet": null,
+    "eyeBlinkDrawn": null,
+    "head": {
+     "file": "/tmp/nn/with.rough.glb",
+     "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+     "bytes": 3579932,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     },
+     "thePagesOwnTurnAtThatFrameDeg": {
+      "eyeball_L": {
+       "down": 23.4,
+       "toHisLeft": -10.33
+      },
+      "eyeball_R": {
+       "down": 23.4,
+       "toHisLeft": 11.7
+      }
+     },
+     "ballsDownHeldToDeg": null,
+     "eyeShapesThePageHadSetAtThatFrame": {
+      "eyeBlinkLeft": 0.035,
+      "eyeLookDownLeft": 0.9,
+      "eyeLookInLeft": 0.3442,
+      "eyeBlinkRight": 0.035,
+      "eyeLookDownRight": 0.9,
+      "eyeLookInRight": 0.3899
+     },
+     "eyeShapesTheStillWasDrawnWith": {},
+     "pageEyeLookKept": false
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "without.rough.laugh.png",
+    "stillSha256": "c9c33daf3038abd26787e83fd6de4680bbac92a3a464be6c8d365f8c875ec0f4",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "laugh",
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75
+     }
+    },
+    "man": null,
+    "frame": null,
+    "eyeShapesThePageSet": null,
+    "eyeBlinkDrawn": null,
+    "head": {
+     "file": "/tmp/nn/nonormals.rough.glb",
+     "sha256": "a4734ad4f6af52fce082a1ad710e2a2fcef1ff9ab008a3afa46eaf9cfc3bb44f",
+     "bytes": 3416472,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     },
+     "thePagesOwnTurnAtThatFrameDeg": {
+      "eyeball_L": {
+       "down": 23.4,
+       "toHisLeft": -10.33
+      },
+      "eyeball_R": {
+       "down": 23.4,
+       "toHisLeft": 11.7
+      }
+     },
+     "ballsDownHeldToDeg": null,
+     "eyeShapesThePageHadSetAtThatFrame": {
+      "eyeBlinkLeft": 0.035,
+      "eyeLookDownLeft": 0.9,
+      "eyeLookInLeft": 0.3442,
+      "eyeBlinkRight": 0.035,
+      "eyeLookDownRight": 0.9,
+      "eyeLookInRight": 0.3899
+     },
+     "eyeShapesTheStillWasDrawnWith": {},
+     "pageEyeLookKept": false
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   }
+  ],
+  [
+   {
+    "still": "with.rough.widestSpeech.png",
+    "stillSha256": "a8a146194daaefcb3f719e5a72d0c7432cf53dbb87355ed4469bdb6859bb9f16",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "widestSpeech",
+     "shapes": {
+      "viseme_aa": 1,
+      "jawOpen": 0.749
+     }
+    },
+    "man": null,
+    "frame": null,
+    "eyeShapesThePageSet": null,
+    "eyeBlinkDrawn": null,
+    "head": {
+     "file": "/tmp/nn/with.rough.glb",
+     "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+     "bytes": 3579932,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 70
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     },
+     "thePagesOwnTurnAtThatFrameDeg": {
+      "eyeball_L": {
+       "down": 23.4,
+       "toHisLeft": -10.33
+      },
+      "eyeball_R": {
+       "down": 23.4,
+       "toHisLeft": 11.7
+      }
+     },
+     "ballsDownHeldToDeg": null,
+     "eyeShapesThePageHadSetAtThatFrame": {
+      "eyeBlinkLeft": 0.035,
+      "eyeLookDownLeft": 0.9,
+      "eyeLookInLeft": 0.3442,
+      "eyeBlinkRight": 0.035,
+      "eyeLookDownRight": 0.9,
+      "eyeLookInRight": 0.3899
+     },
+     "eyeShapesTheStillWasDrawnWith": {},
+     "pageEyeLookKept": false
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "without.rough.widestSpeech.png",
+    "stillSha256": "b39c8b09512214b2c234811f3b730d95a2f0248088fd198ed3051126d4c4e250",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "widestSpeech",
+     "shapes": {
+      "viseme_aa": 1,
+      "jawOpen": 0.749
+     }
+    },
+    "man": null,
+    "frame": null,
+    "eyeShapesThePageSet": null,
+    "eyeBlinkDrawn": null,
+    "head": {
+     "file": "/tmp/nn/nonormals.rough.glb",
+     "sha256": "a4734ad4f6af52fce082a1ad710e2a2fcef1ff9ab008a3afa46eaf9cfc3bb44f",
+     "bytes": 3416472,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 70
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     },
+     "thePagesOwnTurnAtThatFrameDeg": {
+      "eyeball_L": {
+       "down": 23.4,
+       "toHisLeft": -10.33
+      },
+      "eyeball_R": {
+       "down": 23.4,
+       "toHisLeft": 11.7
+      }
+     },
+     "ballsDownHeldToDeg": null,
+     "eyeShapesThePageHadSetAtThatFrame": {
+      "eyeBlinkLeft": 0.035,
+      "eyeLookDownLeft": 0.9,
+      "eyeLookInLeft": 0.3442,
+      "eyeBlinkRight": 0.035,
+      "eyeLookDownRight": 0.9,
+      "eyeLookInRight": 0.3899
+     },
+     "eyeShapesTheStillWasDrawnWith": {},
+     "pageEyeLookKept": false
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "with.rough.widestSpeech.png",
+    "stillSha256": "961767a8c30f81a1cd84f8f3f0a3ef75833a9db94613a4fb43b6f299a85db89f",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "widestSpeech",
+     "shapes": {
+      "viseme_aa": 1,
+      "jawOpen": 0.749
+     }
+    },
+    "man": null,
+    "frame": null,
+    "eyeShapesThePageSet": null,
+    "eyeBlinkDrawn": null,
+    "head": {
+     "file": "/tmp/nn/with.rough.glb",
+     "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+     "bytes": 3579932,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     },
+     "thePagesOwnTurnAtThatFrameDeg": {
+      "eyeball_L": {
+       "down": 23.4,
+       "toHisLeft": -10.33
+      },
+      "eyeball_R": {
+       "down": 23.4,
+       "toHisLeft": 11.7
+      }
+     },
+     "ballsDownHeldToDeg": null,
+     "eyeShapesThePageHadSetAtThatFrame": {
+      "eyeBlinkLeft": 0.035,
+      "eyeLookDownLeft": 0.9,
+      "eyeLookInLeft": 0.3442,
+      "eyeBlinkRight": 0.035,
+      "eyeLookDownRight": 0.9,
+      "eyeLookInRight": 0.3899
+     },
+     "eyeShapesTheStillWasDrawnWith": {},
+     "pageEyeLookKept": false
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "without.rough.widestSpeech.png",
+    "stillSha256": "a3ecce9fabf3ca499fa3e0cccb2aaad4715a380304dd20d81a735d460c061abe",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "widestSpeech",
+     "shapes": {
+      "viseme_aa": 1,
+      "jawOpen": 0.749
+     }
+    },
+    "man": null,
+    "frame": null,
+    "eyeShapesThePageSet": null,
+    "eyeBlinkDrawn": null,
+    "head": {
+     "file": "/tmp/nn/nonormals.rough.glb",
+     "sha256": "a4734ad4f6af52fce082a1ad710e2a2fcef1ff9ab008a3afa46eaf9cfc3bb44f",
+     "bytes": 3416472,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     },
+     "thePagesOwnTurnAtThatFrameDeg": {
+      "eyeball_L": {
+       "down": 23.4,
+       "toHisLeft": -10.33
+      },
+      "eyeball_R": {
+       "down": 23.4,
+       "toHisLeft": 11.7
+      }
+     },
+     "ballsDownHeldToDeg": null,
+     "eyeShapesThePageHadSetAtThatFrame": {
+      "eyeBlinkLeft": 0.035,
+      "eyeLookDownLeft": 0.9,
+      "eyeLookInLeft": 0.3442,
+      "eyeBlinkRight": 0.035,
+      "eyeLookDownRight": 0.9,
+      "eyeLookInRight": 0.3899
+     },
+     "eyeShapesTheStillWasDrawnWith": {},
+     "pageEyeLookKept": false
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   }
+  ]
+ ]
+}

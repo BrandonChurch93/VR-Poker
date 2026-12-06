@@ -1,0 +1,50 @@
+{
+ "carriedOver": {
+  "Left": {
+   "roughPointsWithin60Mm": 619,
+   "farthestNearestFilmPointMm": 3.122,
+   "meanNearestFilmPointMm": 1.003
+  },
+  "Right": {
+   "roughPointsWithin60Mm": 653,
+   "farthestNearestFilmPointMm": 3.071,
+   "meanNearestFilmPointMm": 1.087
+  }
+ },
+ "in": "donnie-head.rough.glb of 4331d1cb",
+ "inSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+ "out": "donnie-head.rough.glb",
+ "outSha256": "d42a192ffb0f99c482e68c4115e5347aa8907152dc6f6e988476b0de9204a5e8",
+ "restPointsApartMm": 0.0,
+ "normalsSame": true,
+ "trianglesSame": true,
+ "otherShapesMostApartMm": 0.0,
+ "shapes": {
+  "eyeLookDownLeft": {
+   "mostMoveMmBefore": 11.276,
+   "mostMoveMmAfter": 11.086,
+   "pointsMovedBefore": 475,
+   "pointsMovedAfter": 510
+  },
+  "eyeLookDownRight": {
+   "mostMoveMmBefore": 10.375,
+   "mostMoveMmAfter": 10.195,
+   "pointsMovedBefore": 486,
+   "pointsMovedAfter": 533
+  }
+ },
+ "tool": "pipeline/heads/donnie/tripo/look_down_lids.py",
+ "call": "--lower-deg 6 --outer-deg 3 (outer azimuths 8,22,34,44), the rough made from that film shape",
+ "what": "eyeLookDownLeft and eyeLookDownRight alone: each rough point within 60 mm of a ball takes the mean move of the four nearest film points of the film shape made with the lower lid at 6 degrees and the outer shoulder at 3 degrees over azimuths 8 to 44; that film shape is NOT the one the film tier carries (7, 4 over 26 to 56): carried from the film tier's own the rough read 1 px of white above the disc, from this one 0; B1579 (5)",
+ "filmShapeItWasMadeFrom": {
+  "sha256": "d3ee9fb646c28a8164c7d0b817d1cb23c4553dc37381547c437a1fed99bff46d",
+  "lowerDeg": 6,
+  "outerDeg": 3,
+  "outerAzimuths": [
+   8,
+   22,
+   34,
+   44
+  ]
+ }
+}

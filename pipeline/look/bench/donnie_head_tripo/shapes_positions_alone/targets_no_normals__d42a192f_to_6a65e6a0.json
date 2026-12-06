@@ -1,0 +1,311 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/targets_no_normals.py",
+ "draw": "head",
+ "in": {
+  "file": "/tmp/land/after.rough.glb",
+  "sha256": "d42a192ffb0f99c482e68c4115e5347aa8907152dc6f6e988476b0de9204a5e8",
+  "bytes": 3581080
+ },
+ "out": {
+  "file": "/tmp/nn/after.nonormals.rough.glb",
+  "sha256": "6a65e6a0ade6c3f75de9520238f19ed33a9474b9f1bc1a27e7e327d0db239d9a",
+  "bytes": 3417624
+ },
+ "shapes": 57,
+ "shapesThatCarriedANormalEntry": 57,
+ "shapesThatCarryOneAfter": 0,
+ "mostApartFromTheFileRead": {
+  "pointsAtRest": 0.0,
+  "normalsAtRest": 0.0,
+  "shapesMoves": 0.0,
+  "triangles": 0.0,
+  "uv": 0.0
+ },
+ "lostByShape": {
+  "eyeBlinkLeft": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeLookDownLeft": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeLookInLeft": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeLookOutLeft": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeLookUpLeft": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeSquintLeft": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeWideLeft": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeBlinkRight": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeLookDownRight": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeLookInRight": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeLookOutRight": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeLookUpRight": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeSquintRight": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "eyeWideRight": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "jawOpen": {
+   "pointsWithANormalAddition": 375,
+   "largestTurnDeg": 161.422,
+   "meanTurnOfThosePointsDeg": 32.312
+  },
+  "mouthFunnel": {
+   "pointsWithANormalAddition": 377,
+   "largestTurnDeg": 152.135,
+   "meanTurnOfThosePointsDeg": 33.166
+  },
+  "mouthPucker": {
+   "pointsWithANormalAddition": 368,
+   "largestTurnDeg": 132.086,
+   "meanTurnOfThosePointsDeg": 24.377
+  },
+  "mouthLeft": {
+   "pointsWithANormalAddition": 371,
+   "largestTurnDeg": 151.894,
+   "meanTurnOfThosePointsDeg": 29.393
+  },
+  "mouthSmileLeft": {
+   "pointsWithANormalAddition": 296,
+   "largestTurnDeg": 143.515,
+   "meanTurnOfThosePointsDeg": 18.081
+  },
+  "mouthSmileRight": {
+   "pointsWithANormalAddition": 302,
+   "largestTurnDeg": 107.203,
+   "meanTurnOfThosePointsDeg": 19.03
+  },
+  "mouthFrownLeft": {
+   "pointsWithANormalAddition": 221,
+   "largestTurnDeg": 132.969,
+   "meanTurnOfThosePointsDeg": 21.23
+  },
+  "mouthFrownRight": {
+   "pointsWithANormalAddition": 241,
+   "largestTurnDeg": 159.909,
+   "meanTurnOfThosePointsDeg": 24.099
+  },
+  "mouthStretchLeft": {
+   "pointsWithANormalAddition": 173,
+   "largestTurnDeg": 148.07,
+   "meanTurnOfThosePointsDeg": 19.522
+  },
+  "mouthStretchRight": {
+   "pointsWithANormalAddition": 156,
+   "largestTurnDeg": 174.779,
+   "meanTurnOfThosePointsDeg": 31.716
+  },
+  "mouthRollLower": {
+   "pointsWithANormalAddition": 208,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 8.76
+  },
+  "mouthRollUpper": {
+   "pointsWithANormalAddition": 226,
+   "largestTurnDeg": 124.96,
+   "meanTurnOfThosePointsDeg": 20.331
+  },
+  "mouthShrugLower": {
+   "pointsWithANormalAddition": 298,
+   "largestTurnDeg": 154.798,
+   "meanTurnOfThosePointsDeg": 34.518
+  },
+  "mouthShrugUpper": {
+   "pointsWithANormalAddition": 206,
+   "largestTurnDeg": 156.305,
+   "meanTurnOfThosePointsDeg": 26.726
+  },
+  "mouthPressLeft": {
+   "pointsWithANormalAddition": 162,
+   "largestTurnDeg": 105.2,
+   "meanTurnOfThosePointsDeg": 11.386
+  },
+  "mouthPressRight": {
+   "pointsWithANormalAddition": 193,
+   "largestTurnDeg": 167.22,
+   "meanTurnOfThosePointsDeg": 12.932
+  },
+  "mouthLowerDownLeft": {
+   "pointsWithANormalAddition": 183,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 10.974
+  },
+  "mouthLowerDownRight": {
+   "pointsWithANormalAddition": 198,
+   "largestTurnDeg": 106.62,
+   "meanTurnOfThosePointsDeg": 15.459
+  },
+  "mouthUpperUpLeft": {
+   "pointsWithANormalAddition": 222,
+   "largestTurnDeg": 152.646,
+   "meanTurnOfThosePointsDeg": 28.136
+  },
+  "mouthUpperUpRight": {
+   "pointsWithANormalAddition": 219,
+   "largestTurnDeg": 168.557,
+   "meanTurnOfThosePointsDeg": 35.2
+  },
+  "browDownLeft": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "browDownRight": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "browInnerUp": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "browOuterUpLeft": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "browOuterUpRight": {
+   "pointsWithANormalAddition": 0,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 0.0
+  },
+  "cheekSquintLeft": {
+   "pointsWithANormalAddition": 96,
+   "largestTurnDeg": 90.0,
+   "meanTurnOfThosePointsDeg": 9.91
+  },
+  "cheekSquintRight": {
+   "pointsWithANormalAddition": 101,
+   "largestTurnDeg": 124.97,
+   "meanTurnOfThosePointsDeg": 13.701
+  },
+  "noseSneerLeft": {
+   "pointsWithANormalAddition": 255,
+   "largestTurnDeg": 163.239,
+   "meanTurnOfThosePointsDeg": 35.321
+  },
+  "noseSneerRight": {
+   "pointsWithANormalAddition": 264,
+   "largestTurnDeg": 177.441,
+   "meanTurnOfThosePointsDeg": 38.973
+  },
+  "viseme_PP": {
+   "pointsWithANormalAddition": 316,
+   "largestTurnDeg": 131.953,
+   "meanTurnOfThosePointsDeg": 15.899
+  },
+  "viseme_FF": {
+   "pointsWithANormalAddition": 312,
+   "largestTurnDeg": 132.374,
+   "meanTurnOfThosePointsDeg": 19.914
+  },
+  "viseme_TH": {
+   "pointsWithANormalAddition": 342,
+   "largestTurnDeg": 147.563,
+   "meanTurnOfThosePointsDeg": 32.017
+  },
+  "viseme_DD": {
+   "pointsWithANormalAddition": 327,
+   "largestTurnDeg": 106.18,
+   "meanTurnOfThosePointsDeg": 18.061
+  },
+  "viseme_kk": {
+   "pointsWithANormalAddition": 334,
+   "largestTurnDeg": 147.68,
+   "meanTurnOfThosePointsDeg": 25.679
+  },
+  "viseme_CH": {
+   "pointsWithANormalAddition": 371,
+   "largestTurnDeg": 161.917,
+   "meanTurnOfThosePointsDeg": 28.56
+  },
+  "viseme_SS": {
+   "pointsWithANormalAddition": 359,
+   "largestTurnDeg": 164.115,
+   "meanTurnOfThosePointsDeg": 30.156
+  },
+  "viseme_nn": {
+   "pointsWithANormalAddition": 295,
+   "largestTurnDeg": 91.811,
+   "meanTurnOfThosePointsDeg": 12.782
+  },
+  "viseme_RR": {
+   "pointsWithANormalAddition": 367,
+   "largestTurnDeg": 154.521,
+   "meanTurnOfThosePointsDeg": 22.619
+  },
+  "viseme_aa": {
+   "pointsWithANormalAddition": 366,
+   "largestTurnDeg": 161.122,
+   "meanTurnOfThosePointsDeg": 44.388
+  },
+  "viseme_E": {
+   "pointsWithANormalAddition": 359,
+   "largestTurnDeg": 158.659,
+   "meanTurnOfThosePointsDeg": 31.567
+  },
+  "viseme_I": {
+   "pointsWithANormalAddition": 363,
+   "largestTurnDeg": 167.792,
+   "meanTurnOfThosePointsDeg": 31.934
+  },
+  "viseme_O": {
+   "pointsWithANormalAddition": 375,
+   "largestTurnDeg": 170.912,
+   "meanTurnOfThosePointsDeg": 41.25
+  },
+  "viseme_U": {
+   "pointsWithANormalAddition": 376,
+   "largestTurnDeg": 168.258,
+   "meanTurnOfThosePointsDeg": 32.316
+  }
+ }
+}

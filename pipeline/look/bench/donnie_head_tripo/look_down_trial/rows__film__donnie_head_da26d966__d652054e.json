@@ -1,0 +1,116 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/floor_rows.py",
+ "darkIsLuminanceUnder": 50,
+ "rows": [
+  {
+   "still": "donnie.film.floorAsThePageGives.png",
+   "man": "donnie",
+   "tier": "film",
+   "frame": 33,
+   "cell": "floorAsThePageGives",
+   "lidFloorCap": null,
+   "commit": "d652054e392ee943643ebacc7e850117f7718af5",
+   "headSha256": "da26d9667f9d7163d0bee290e094123285136450aa6f758efb6580b1d579d694",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.035,
+    "eyeBlinkRight": 0.035,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookDownRight": 0.9
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0.035,
+    "eyeBlinkRight": 0.035
+   },
+   "headMountPitchDownDeg": 24.56,
+   "nearEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     698.5,
+     358.5
+    ],
+    "box": [
+     657,
+     388,
+     693,
+     402
+    ],
+    "openPx": 326,
+    "tallPx": 15,
+    "widePx": 35,
+    "darkPx": 295,
+    "darkShare": 0.905,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 115.5
+   },
+   "farEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     584.8,
+     361.4
+    ],
+    "box": [
+     545,
+     383,
+     565,
+     401
+    ],
+    "openPx": 290,
+    "tallPx": 19,
+    "widePx": 20,
+    "darkPx": 257,
+    "darkShare": 0.886,
+    "whiteAboveTheDiscPx": 10,
+    "whiteAboveTheDiscMostInOneColumnPx": 3,
+    "restsMeanLuminance": 89.6
+   }
+  },
+  {
+   "still": "donnie.film.fullBlink.png",
+   "man": "donnie",
+   "tier": "film",
+   "frame": 33,
+   "cell": "fullBlink",
+   "lidFloorCap": null,
+   "commit": "d652054e392ee943643ebacc7e850117f7718af5",
+   "headSha256": "da26d9667f9d7163d0bee290e094123285136450aa6f758efb6580b1d579d694",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.035,
+    "eyeBlinkRight": 0.035,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookDownRight": 0.9
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 1,
+    "eyeBlinkRight": 1
+   },
+   "headMountPitchDownDeg": 24.56,
+   "nearEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     698.5,
+     358.5
+    ],
+    "openPx": 0,
+    "tallPx": 0,
+    "darkPx": 0,
+    "darkShare": null,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0
+   },
+   "farEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     584.8,
+     361.4
+    ],
+    "openPx": 0,
+    "tallPx": 0,
+    "darkPx": 0,
+    "darkShare": null,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0
+   }
+  }
+ ]
+}
