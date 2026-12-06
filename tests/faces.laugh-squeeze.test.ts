@@ -401,9 +401,9 @@ describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth
       }
       expect(m.cheekLiftIod, `${clip.man} cheek lift ${m.cheekLiftIod.toFixed(4)} IOD (${m.cheekLiftMm.toFixed(2)}mm) < ${clip.minCheekLiftIod}`).toBeGreaterThanOrEqual(clip.minCheekLiftIod);
       if (clip.man === "Sal" || clip.man === "Vince") {
-        // B856: brows move the sheet's way (downward) at laugh peak, never raised.
-        expect(face.shapes.browDownLeft ?? 0, `${clip.man} browDownLeft must be > 0`).toBeGreaterThan(0);
-        expect(face.shapes.browDownRight ?? 0, `${clip.man} browDownRight must be > 0`).toBeGreaterThan(0);
+        // B1340 (3): browDown in the laugh is 0 for Sal and Vince; browUp stays 0 pending the next trial.
+        expect(face.shapes.browDownLeft ?? 0, `${clip.man} browDownLeft must be 0`).toBe(0);
+        expect(face.shapes.browDownRight ?? 0, `${clip.man} browDownRight must be 0`).toBe(0);
         expect(face.shapes.browOuterUpLeft ?? 0, `${clip.man} browOuterUpLeft must be 0`).toBe(0);
         expect(face.shapes.browOuterUpRight ?? 0, `${clip.man} browOuterUpRight must be 0`).toBe(0);
         expect(face.shapes.browInnerUp ?? 0, `${clip.man} browInnerUp must be 0`).toBe(0);

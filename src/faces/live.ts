@@ -594,8 +594,9 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       browOuterUpLeft: 0.0,
       browOuterUpRight: 0.0,
       browInnerUp: 0.0,
-      browDownLeft: 0.78,
-      browDownRight: 0.78,
+      // B1340 (3): browDown in the laugh goes to 0 for Sal and Vince as a step (not the end).
+      browDownLeft: 0.0,
+      browDownRight: 0.0,
       noseSneerLeft: 0.11,
       noseSneerRight: 0.11,
     },
@@ -663,8 +664,9 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       browOuterUpLeft: 0.0,
       browOuterUpRight: 0.0,
       browInnerUp: 0.0,
-      browDownLeft: 0.35,
-      browDownRight: 0.35,
+      // B1340 (3): browDown in the laugh goes to 0 for Sal and Vince as a step (not the end).
+      browDownLeft: 0.0,
+      browDownRight: 0.0,
       noseSneerLeft: 0.14,
       noseSneerRight: 0.14,
     },
