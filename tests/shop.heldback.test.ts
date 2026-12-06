@@ -1,0 +1,423 @@
+// WHAT THE SHOP HOLDS IS GIVEN BACK BY THE GAME ITSELF (the lead's rulings B1365, 2 and 3; B1378, 1; B1379).
+//
+// "The shop writes on every tick what it holds, world.shop.held (uid, item, stacks: the prices taken for things not
+// yet handed over). The game gives them back itself: inside the leave, on the leave's own tick, before player_left
+// is said; and inside every other end of the night before night_ended is said. No new kind of happening. player_left
+// and night_ended each get one added field for what was given back, and the referee counts from it."
+//
+// HOW IT IS DONE. The game steps before the shop in a tick, and player_left is said inside the leave, so the game
+// cannot be told of a giving back after the leave and still say the right number. So the shop tells BEFORE: the
+// list it wrote on the tick before is handed to the game (src/game/system.ts, beside the spends) ahead of the
+// game's step, and the game takes those stacks out of the house and puts them in the player's seat at the moment
+// the night ends, whichever way it ends. The shop then sees the night's end on that same tick, drops those orders
+// and writes an empty list. The shop's card reads the game's count alone: nothing is added by the shop.
+//
+// THE NIGHT OF ROW B is the one sent to the lead tick by tick (B1365, 7a): seed 1, live, a still player; five things
+// for $190 pressed at ticks 200 to 204, the lighter ($10, his last stack) pressed at 1,598, its price taken at 1,600,
+// the leave pressed 60 ticks later, in the reach.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { stillInputs, type InputSource, type World } from "../src/core/world";
+import type { GameEvent } from "../src/game/events";
+import { Game, type PlayerInput } from "../src/game/game";
+import { gameNumbers } from "../src/game/numbers";
+import { Referee } from "../src/game/referee";
+
+const n = gameNumbers();
+const LEAVE = 'move:{"do":"leave"}';
+const FIVE = { 200: "shop.buy:boombox", 201: "shop.buy:camera", 202: "shop.buy:extinguisher", 203: "shop.buy:clippers", 204: "shop.buy:tonic" };
+
+interface Held {
+  uid: string;
+  item: string;
+  stacks: number;
+}
+/** What was given back, in dollars, as the happening says it: the field is left out where nothing was. */
+const backOf = (e: GameEvent): number | undefined => (e as { givenBack?: number }).givenBack;
+const heldOf = (w: World): Held[] | undefined => (w.shop as unknown as { held?: Held[] }).held?.map((h) => ({ ...h }));
+
+/** Seed 1's live night on the stepped clock, the game's own count read on every tick. */
+const play = (presses: Record<number, string>, upTo: number) => {
+  const night = startNight({ mode: "live", seed: 1, byHands: true });
+  const w: World = night.engine.world;
+  const waiting: string[] = [];
+  const source: InputSource = { name: "keys", at: (tick) => ({ ...stillInputs(tick, config), presses: waiting.splice(0) }) };
+  night.setSource(source);
+  const game = night.set.game.night()!.game;
+  const seen: string[] = [];
+  const said: string[] = [];
+  const held: { tick: number; held: Held[] | undefined }[] = [];
+  const apart: string[] = [];
+  const unconserved: string[] = [];
+  let spent = 0;
+  let back = 0;
+  let made = 0;
+  let endTick: number | null = null;
+  let heldBefore = "";
+  const start = n.startTotalStacks + 3 * n.menStartStacks;
+  while (w.tick < upTo && !w.game.over) {
+    if (presses[w.tick]) waiting.push(presses[w.tick]);
+    night.engine.step(1);
+    for (const h of w.game.happenings) {
+      if (h.kind === "money_spent") {
+        seen.push(`${w.tick} money_spent ${h.what} ${h.dollars}`);
+        if (h.to === "house") spent += h.stacks;
+      } else if (h.kind === "player_left") {
+        seen.push(`${w.tick} player_left dollars ${h.dollars} givenBack ${backOf(h)}`);
+        back += (backOf(h) ?? 0) / n.stackValue;
+      } else if (h.kind === "night_ended") {
+        seen.push(`${w.tick} night_ended ${h.reason} playerDollars ${h.playerDollars} givenBack ${backOf(h)}`);
+        // night_ended carries all that was given back at this night's end; what player_left said is part of it.
+        back = (backOf(h) ?? 0) / n.stackValue;
+      } else if (h.kind === "man_tops_up") made += h.dollars / n.stackValue;
+      else if (h.kind === "out_of_money" || h.kind === "keys_offered" || h.kind === "keys_kept") seen.push(`${w.tick} ${h.kind}`);
+    }
+    for (const l of w.talk.started) if (l.momentId?.startsWith("E9.")) said.push(`${w.tick} ${l.momentId} ${l.lineId} ${l.speaker}`);
+    const now = JSON.stringify(heldOf(w));
+    if (now !== heldBefore) held.push({ tick: w.tick, held: heldOf(w) });
+    heldBefore = now;
+    const v = w.game.view!;
+    if (endTick === null && v.nightOver) endTick = w.tick;
+    // THE CARD AND THE GAME: the card shows the game's count less the orders not yet paid for; with no order waiting
+    // unpaid and no price in the air they are one number.
+    if (w.shop.orders.length === 0 && w.shop.serve?.phase !== "taking_payment" && w.shop.card.dollars !== v.seats.You.dollars) apart.push(`tick ${w.tick}: card ${w.shop.card.dollars}, game ${v.seats.You.dollars}`);
+    // THE MONEY OF THE NIGHT: the seats, the middle, and what was spent on things less what was given back.
+    // The game's own count moves on the tick the night ends; the happening that says it (night_ended) may come
+    // later, so the sum is taken from the game itself and, on the ticks a happening has said it, from the view.
+    const seats = v.order.reduce((sum, s) => sum + v.seats[s].stacks, 0);
+    if (game.totalStacks() !== game.expectedTotalStacks()) unconserved.push(`tick ${w.tick}: the game counts ${game.totalStacks()} stacks, ${game.expectedTotalStacks()} expected`);
+    if (game.expectedTotalStacks() !== start + made) unconserved.push(`tick ${w.tick}: ${game.expectedTotalStacks()} expected by the game, ${start + made} by the happenings`);
+    if (endTick === null || w.game.over || back > 0) {
+      if (seats + v.potStacks + spent - back !== start + made) unconserved.push(`tick ${w.tick}: seats ${seats} + pot ${v.potStacks} + spent ${spent} - given back ${back} is not ${start + made}`);
+    }
+  }
+  return { night, w, game, seen, said, held, apart, unconserved, end: () => endTick, shop: night.set.shop.engine() };
+};
+
+describe("what the shop holds is given back by the game itself at the night's end (B1379)", () => {
+  it("row B: the last stack paid for the lighter at tick 1,600, the leave in the reach: player_left says 10 with 10 given back, night_ended says 10, the card and the game read 10 from the leave's own tick, the held list is empty after it, nothing is handed over, and Sal's parting line is the one for a player who leaves with no more than he sat down with", () => {
+    const b = play({ ...FIVE, 1598: "shop.buy:lighter", 1660: LEAVE }, 6000);
+    expect(b.seen.filter((s) => !/ money_spent (boombox|camera|extinguisher|clippers|tonic) /.test(s))).toEqual([
+      "1600 money_spent lighter 10",
+      "1661 player_left dollars 10 givenBack 10",
+      "2500 night_ended left playerDollars 10 givenBack 10",
+    ]);
+    expect(b.end()).toBe(1661);
+    // what the shop held, as it wrote it: the lighter from the tick its price was taken, nothing from the leave on
+    const lighter = b.held.filter((h) => h.tick >= 1600);
+    expect(lighter).toEqual([
+      { tick: 1600, held: [{ uid: "bought.6", item: "lighter", stacks: 1 }] },
+      { tick: 1661, held: [] },
+    ]);
+    // the card and the game are one number on every tick that no order waits unpaid: 0 from 1,600, 10 from 1,661
+    expect(b.apart).toEqual([]);
+    expect(b.w.shop.card.dollars).toBe(10);
+    expect(b.w.game.view!.seats.You.dollars).toBe(10);
+    // after the leave the shop hands nothing over: five things bought, the lighter not among them, no serve, no order
+    expect(b.w.shop.bought.map((x) => x.item)).toEqual(["boombox", "camera", "extinguisher", "clippers", "tonic"]);
+    expect(b.w.shop.serve).toBeNull();
+    expect(b.w.shop.orders).toEqual([]);
+    expect(b.shop.buying.queue).toEqual([]);
+    expect(b.shop.givenBack.map((g) => `${g.uid} ${g.item} ${g.stacks} ${g.dollars} ${g.tick} ${g.phase}`)).toEqual(["bought.6 lighter 1 10 1661 reaching_under"]);
+    // the money of the night, on every tick
+    expect(b.unconserved).toEqual([]);
+    // Sal's parting line: E9.m01 is for a player who leaves with more than game.startMoney; with 10 it is E9.m02
+    expect(config.game.startMoney).toBe(200);
+    // (script/moments.json: E9.m01 "You leave while ahead" is the one line E9.01; E9.m02 "You leave" is E9.03, E9.04, E9.05)
+    expect(b.said).toEqual(["1883 E9.m02 E9.03 Sal", "2127 E9.m02 E9.04 Donnie", "2428 E9.m02 E9.05 Vince"]);
+  });
+
+  it("the night first measured on the page (the lighter bought at tick 200, the leave at 260 in the reach): player_left says 200 with 10 given back, and the game's count reads 200 from the leave's own tick", () => {
+    const p = play({ 200: "shop.buy:lighter", 260: LEAVE }, 264);
+    expect(p.seen).toEqual(["243 money_spent lighter 10", "261 player_left dollars 200 givenBack 10"]);
+    expect(p.held).toEqual([
+      { tick: 1, held: [] },
+      { tick: 243, held: [{ uid: "bought.1", item: "lighter", stacks: 1 }] },
+      { tick: 261, held: [] },
+    ]);
+    expect(p.w.tick).toBe(264);
+    expect(p.w.game.view!.seats.You.dollars).toBe(200);
+    expect(p.w.shop.card.dollars).toBe(200);
+    expect(p.apart).toEqual([]);
+    expect(p.unconserved).toEqual([]);
+  });
+
+  it("row A, unchanged: no leave, the lighter handed over, the keys kept: the price stays taken, nothing is given back, and the two happenings carry no added field", () => {
+    const a = play({ ...FIVE, 1598: "shop.buy:lighter" }, 6000);
+    expect(a.seen.filter((s) => !/ money_spent (boombox|camera|extinguisher|clippers|tonic) /.test(s))).toEqual([
+      "1600 money_spent lighter 10",
+      "1865 out_of_money",
+      "1865 keys_offered",
+      "3065 keys_kept",
+      "3315 night_ended kept_keys playerDollars 0 givenBack undefined",
+    ]);
+    expect(a.w.shop.bought.map((x) => x.item)).toEqual(["boombox", "camera", "extinguisher", "clippers", "tonic", "lighter"]);
+    expect(a.w.shop.bought[5].tick).toBe(1828);
+    expect(a.held.filter((h) => h.tick >= 1600)).toEqual([
+      { tick: 1600, held: [{ uid: "bought.6", item: "lighter", stacks: 1 }] },
+      { tick: 1828, held: [] },
+    ]);
+    expect(a.shop.givenBack).toEqual([]);
+    expect(a.w.game.view!.seats.You.dollars).toBe(0);
+    expect(a.w.shop.card.dollars).toBe(0);
+    expect(a.apart).toEqual([]);
+    expect(a.unconserved).toEqual([]);
+  });
+});
+
+// ---- the game alone, told by hand what the shop holds ----
+
+type Told = Game & { shopHolds?: (stacks: number) => void };
+const alone = (seed: number) => {
+  const referee = new Referee(n);
+  const events: GameEvent[] = [];
+  const game: Told = new Game({
+    seed,
+    onEvent: (e) => {
+      events.push(e);
+      referee.see(e);
+    },
+  });
+  game.startNight();
+  const tell = (stacks: number) => game.shopHolds?.(stacks);
+  /** The men's and the dealer's steps, until the player is asked or the night is said to be over. */
+  const on = (until: (g: Game) => boolean = () => false) => {
+    for (let i = 0; i < 100000 && !game.over && !until(game); i++) {
+      game.tick++;
+      const step = game.pending();
+      if (!step) break;
+      if (step.actor === "You") break;
+      game.advance();
+    }
+  };
+  const you = () => game.view().seats.You.stacks;
+  const whole = () => ({ game: game.totalStacks() - game.expectedTotalStacks(), referee: referee.total() - referee.expectedTotal(), referees: referee.stacksOf("You") - you(), problems: referee.problems });
+  const of = <K extends GameEvent["kind"]>(kind: K) => events.filter((e): e is Extract<GameEvent, { kind: K }> => e.kind === kind);
+  return { game, referee, events, tell, on, you, whole, of };
+};
+const SOUND = { game: 0, referee: 0, referees: 0, problems: [] };
+
+describe("the game alone: what it is told the shop holds", () => {
+  it("a leave: the stacks held are in the seat before player_left is said, the house has them no longer, and the referee's count is the table's", () => {
+    const g = alone(7);
+    expect(g.game.player({ do: "spend", stacks: 3, to: "house", what: "camera" })).toBe(true);
+    expect(g.you()).toBe(n.startTotalStacks - 3);
+    g.tell(3);
+    expect(g.game.player({ do: "leave" })).toBe(true);
+    const left = g.of("player_left")[0];
+    expect(left.dollars).toBe(n.startTotalStacks * n.stackValue);
+    expect(backOf(left)).toBe(3 * n.stackValue);
+    expect(g.you()).toBe(n.startTotalStacks);
+    expect(g.whole()).toEqual(SOUND);
+    g.on();
+    const ended = g.of("night_ended")[0];
+    expect(ended.reason).toBe("left");
+    expect(ended.playerDollars).toBe(n.startTotalStacks * n.stackValue);
+    expect(backOf(ended)).toBe(3 * n.stackValue);
+    expect(g.whole()).toEqual(SOUND);
+  });
+
+  it("the keys kept: the stacks held are his on the step the night ends, before night_ended is said, and night_ended says them", () => {
+    const g = alone(7);
+    expect(g.game.player({ do: "spend", stacks: n.startTotalStacks, to: "house", what: "everything" })).toBe(true);
+    g.on((game) => game.view().stage === "keys_offer");
+    expect(g.game.view().stage).toBe("keys_offer");
+    expect(g.you()).toBe(0);
+    g.tell(2);
+    g.game.keysHoldRanOut();
+    expect(g.game.view().nightOver).toBe(true);
+    expect(g.of("night_ended")).toEqual([]);
+    expect(g.you(), "his stacks on the step the night ended").toBe(2);
+    expect(g.game.totalStacks()).toBe(g.game.expectedTotalStacks());
+    g.on();
+    const ended = g.of("night_ended")[0];
+    expect(ended.reason).toBe("kept_keys");
+    expect(ended.playerDollars).toBe(2 * n.stackValue);
+    expect(backOf(ended)).toBe(2 * n.stackValue);
+    expect(g.whole()).toEqual(SOUND);
+  });
+
+  it("a price taken after the shop last told is held too: the shop cannot have handed the thing over yet", () => {
+    const g = alone(7);
+    g.tell(0);
+    expect(g.game.player({ do: "spend", stacks: 2, to: "house", what: "darts" })).toBe(true);
+    expect(g.game.player({ do: "spend", stacks: 1, to: "Vince", what: "thrown" })).toBe(true);
+    expect(g.game.player({ do: "leave" })).toBe(true);
+    expect(backOf(g.of("player_left")[0])).toBe(2 * n.stackValue);
+    expect(g.you()).toBe(n.startTotalStacks - 1);
+    expect(g.whole()).toEqual(SOUND);
+  });
+
+  it("nothing held, nothing given: the telling of 0 after a thing was handed over leaves the price taken, and a game no shop ever told gives nothing back; the two happenings then carry no added field", () => {
+    const handed = alone(7);
+    handed.game.player({ do: "spend", stacks: 3, to: "house", what: "camera" });
+    handed.tell(3);
+    handed.tell(0);
+    handed.game.player({ do: "leave" });
+    handed.on();
+    expect(handed.you()).toBe(n.startTotalStacks - 3);
+    expect("givenBack" in handed.of("player_left")[0]).toBe(false);
+    expect("givenBack" in handed.of("night_ended")[0]).toBe(false);
+    expect(handed.whole()).toEqual(SOUND);
+    const untold = alone(7);
+    untold.game.player({ do: "spend", stacks: 3, to: "house", what: "camera" });
+    untold.game.player({ do: "leave" });
+    untold.on();
+    expect(untold.you()).toBe(n.startTotalStacks - 3);
+    expect(untold.of("night_ended")[0].playerDollars).toBe((n.startTotalStacks - 3) * n.stackValue);
+    expect(untold.whole()).toEqual(SOUND);
+  });
+
+  it("no money is made: told of more than the house took, the game gives back what the house took and no more; told a number that is no count, it gives nothing; told after the night's end, nothing moves", () => {
+    const more = alone(7);
+    more.game.player({ do: "spend", stacks: 2, to: "house", what: "darts" });
+    more.tell(9);
+    more.game.player({ do: "leave" });
+    expect(more.you()).toBe(n.startTotalStacks);
+    expect(backOf(more.of("player_left")[0])).toBe(2 * n.stackValue);
+    more.tell(5);
+    more.on();
+    expect(more.you()).toBe(n.startTotalStacks);
+    expect(more.whole()).toEqual(SOUND);
+    for (const bad of [Number.NaN, -3, 1.5, Number.POSITIVE_INFINITY]) {
+      const g = alone(7);
+      g.game.player({ do: "spend", stacks: 2, to: "house", what: "darts" });
+      g.tell(bad);
+      g.game.player({ do: "leave" });
+      expect(g.you(), `told ${bad}`).toBe(n.startTotalStacks - 2);
+      expect(g.whole()).toEqual(SOUND);
+    }
+  });
+});
+
+// ---- a storm of whole nights with a made-up shop ----
+
+/**
+ * The storm of tests/game.sim.test.ts in small, with a shop of its own: every price the house takes is an order
+ * held until a number of steps have passed (one serve at a time), and what is held is told to the game before each
+ * step, as src/game/system.ts tells it before each tick. The player tries anything, leaves at any point of a hand,
+ * stakes the keys or keeps them. After every happening the game's sum and the referee's are held to what was sat
+ * down with, and the referee's count of every seat to the table's.
+ */
+const storm = (seed: number, handsWanted: number) => {
+  const r = createRandom(seed).stream("test.heldback");
+  const t = { hands: 0, nights: 0, happenings: 0, spends: 0, handedOver: 0, givings: 0, stacksBack: 0, ends: {} as Record<string, number>, backBy: {} as Record<string, number>, problems: [] as string[] };
+  const MEN = ["Donnie", "Vince", "Sal"] as const;
+  for (let night = 0; t.hands < handsWanted && t.problems.length < 20; night++) {
+    const referee = new Referee(n);
+    let paid: number[] = [];
+    let said = 0;
+    let ended: Extract<GameEvent, { kind: "night_ended" }> | null = null;
+    /** Between the step the night ends on and night_ended, the game has given back and no happening has yet said so. */
+    let owed = 0;
+    const game: Told = new Game({
+      seed: seed * 100000 + night,
+      onEvent: (e, g) => {
+        referee.see(e);
+        t.happenings++;
+        if (e.kind === "money_spent" && e.to === "house") paid.push(e.stacks);
+        if (e.kind === "player_left") said += (backOf(e) ?? 0) / n.stackValue;
+        if (e.kind === "night_ended") {
+          ended = e;
+          said = (backOf(e) ?? 0) / n.stackValue;
+          owed = 0;
+        }
+        const v = g.view();
+        if (g.totalStacks() !== g.expectedTotalStacks() || referee.total() !== referee.expectedTotal()) t.problems.push(`night ${night}, tick ${e.tick}, ${e.kind}: money was made or lost`);
+        for (const s of v.order) if (referee.stacksOf(s) + (s === "You" ? owed : 0) !== v.seats[s].stacks) t.problems.push(`night ${night}, tick ${e.tick}, ${e.kind}: the referee counts ${referee.stacksOf(s)} stacks for ${s}, the table ${v.seats[s].stacks}`);
+      },
+    });
+    /** The made-up shop: the orders paid for and not handed over, oldest first, each with the steps its serve still takes. */
+    let held: { stacks: number; left: number }[] = [];
+    let heldAtEnd: number | null = null;
+    const shopSteps = () => {
+      if (game.view().nightOver) {
+        if (heldAtEnd === null) {
+          heldAtEnd = held.reduce((sum, h) => sum + h.stacks, 0) + paid.reduce((sum, s) => sum + s, 0);
+          owed = heldAtEnd - said;
+        }
+        held = [];
+        paid = [];
+        return;
+      }
+      for (const stacks of paid.splice(0)) {
+        held.push({ stacks, left: 1 + r.int(60) });
+        t.spends++;
+      }
+      if (held.length > 0 && --held[0].left <= 0) {
+        held.shift();
+        t.handedOver++;
+      }
+    };
+    const anyInput = (): PlayerInput => {
+      const roll = r.int(24);
+      if (roll < 7) return { do: "push_stacks", stacks: 1 + r.int(roll === 0 ? 30 : 4) };
+      if (roll < 10) return { do: "knock" };
+      if (roll < 14) return { do: "cards_past_line", cards: [...new Set(Array.from({ length: r.int(5) }, () => r.int(5)))] };
+      if (roll < 16) return { do: "show" };
+      if (roll < 17) return { do: "stake_keys" };
+      if (roll < 18) return { do: "spend", stacks: 1, to: MEN[r.int(3)], what: "thrown" };
+      return { do: "spend", stacks: 1 + r.int(4), to: "house", what: "a thing" };
+    };
+    game.startNight();
+    const leaveAfter = 3 + r.int(40);
+    for (let steps = 0; !game.over; steps++) {
+      if (steps > 400000) {
+        t.problems.push(`night ${night}: did not end`);
+        break;
+      }
+      game.tick++;
+      game.shopHolds?.(held.reduce((sum, h) => sum + h.stacks, 0));
+      const v = game.view();
+      const step = game.pending()!;
+      if (step.what === "end_night") game.advance();
+      // he gets up at any point of a hand, a serve under way or not
+      else if (v.handNumber >= leaveAfter && r.chance(0.02)) game.player({ do: "leave" });
+      else if (step.actor !== "You") {
+        if (r.chance(0.2)) game.player(anyInput());
+        if (!game.over && game.pending() && game.pending()!.actor !== "You") game.advance();
+      } else if (step.what === "stake_keys") {
+        if (r.chance(0.5)) game.player(anyInput());
+        else if (r.chance(0.8)) game.player({ do: "stake_keys" });
+        else game.keysHoldRanOut();
+      } else game.player(anyInput());
+      shopSteps();
+    }
+    t.nights++;
+    t.hands += referee.handsFinished;
+    for (const p of referee.problems) t.problems.push(`night ${night}: ${p}`);
+    const end = ended as Extract<GameEvent, { kind: "night_ended" }> | null;
+    if (!end) t.problems.push(`night ${night}: night_ended was never said`);
+    else {
+      t.ends[end.reason] = (t.ends[end.reason] ?? 0) + 1;
+      if (said !== (heldAtEnd ?? 0)) t.problems.push(`night ${night} (${end.reason}): the shop held ${heldAtEnd} stacks at the night's end, the happenings say ${said} were given back`);
+      if (end.playerDollars !== game.view().seats.You.dollars) t.problems.push(`night ${night}: night_ended says ${end.playerDollars}, the table ${game.view().seats.You.dollars}`);
+      if (said > 0) {
+        t.givings++;
+        t.stacksBack += said;
+        t.backBy[end.reason] = (t.backBy[end.reason] ?? 0) + 1;
+      }
+    }
+  }
+  return t;
+};
+
+describe("a storm of 10,000 hands with a shop that holds prices: the money of every night is whole", () => {
+  const t = storm(1987, 10000);
+  it("plays at least 10,000 hands; the game's sum and the referee's are whole after every happening; at every night's end what was given back is what the shop held", () => {
+    console.log(
+      `MEASURED: ${t.hands} hands in ${t.nights} nights; ${t.happenings} happenings; ${t.spends} prices taken by the house, ${t.handedOver} things handed over; ` +
+        `${t.givings} nights ended with a giving back (${JSON.stringify(t.backBy)}), ${t.stacksBack} stacks given back in all; nights ended ${JSON.stringify(t.ends)}; problems ${t.problems.length}`,
+    );
+    expect(t.problems.slice(0, 10)).toEqual([]);
+    expect(t.hands).toBeGreaterThanOrEqual(10000);
+  });
+  it("the storm reached the corners: a giving back at a leave and at the keys kept, and nights with none", () => {
+    expect(t.backBy.left ?? 0).toBeGreaterThan(0);
+    expect(t.backBy.kept_keys ?? 0).toBeGreaterThan(0);
+    expect(t.givings).toBeLessThan(t.nights);
+    expect(Object.keys(t.ends).sort()).toEqual(["kept_keys", "left", "lost_keys_hand"]);
+  });
+});
