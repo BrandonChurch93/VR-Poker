@@ -1378,8 +1378,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3528724,
-    "sha256": "e5a52729dbdc50807ea7780bf719dbc7fc0e793279ec1c6a03eff004022d6ea8",
+    "bytes": 3529572,
+    "sha256": "5fc72afcf2c9a8f1af476bacd5d7a3158b020ef0d2c088194f3379a7eff602fe",
     "points": 7812,
     "triangles": 13522,
     "draws": 4,
@@ -1789,7 +1789,7 @@
      "columnTrianglesOfNoAreaTakenOut": 3,
      "columnPointsOnTheCrossingPlaces": 13,
      "firstRingPointsLiftedOverTheRim": 9,
-     "liftedMmMost": 17.31,
+     "liftedMmMost": 6.0,
      "columnTrianglesWrittenWoundBothWays": 54,
      "columnTrianglesThroughTheCollarsWall": 2
     }
@@ -1802,28 +1802,28 @@
     "headPoints": 7298,
     "headTriangles": 12646,
     "colourPicture": 1024,
-    "colourBytes": 109438,
+    "colourBytes": 109081,
     "normalPicture": 1024,
-    "normalBytes": 1300841,
+    "normalBytes": 1302048,
     "roughnessPicture": 0,
     "roughnessBytes": 0,
     "drawnTimesAsWide": 3,
     "hairNormal": null,
-    "texelsDrawn": 4896187,
-    "texelsInTheEyeOpeningsOrBehindTheLips": 42567,
-    "texelsLeftFlat": 80189,
-    "texelsOfTheNeckUnderTheCut": 200945,
+    "texelsDrawn": 4895770,
+    "texelsInTheEyeOpeningsOrBehindTheLips": 42591,
+    "texelsLeftFlat": 78148,
+    "texelsOfTheNeckUnderTheCut": 199808,
     "showingSkinOnHisSkin": {
      "how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
      "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {
       "middle": 6.46,
-      "p95": 32.85
+      "p95": 32.86
      },
      "turnFromThisNetsShadedFacingToHisShadedFacingDegrees": {
       "middle": 0.45,
-      "p95": 4.79,
-      "most": 126.41,
-      "read": 426360
+      "p95": 4.83,
+      "most": 125.66,
+      "read": 426705
      },
      "hisRoughnessMean": 0.3715,
      "hisMetalMean": 0.0771
@@ -1832,7 +1832,7 @@
     "winding": {
      "hairTrianglesWoundAgainstTheirFacingsRewound": 25,
      "ofThoseWhollyOfTheHair": 15,
-     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 244
+     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 243
     },
     "teethTuck": {
      "pointsThroughOver0.2MmAndDeepestMmBefore": {
