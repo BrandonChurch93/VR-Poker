@@ -1,0 +1,25 @@
+const T = "/tmp/look/heads";
+const { heardAsToolWords, fitToSound, toolFault, TIMING, charactersFromAligned, wordsOfTiming, compareWords } = await import(`${T}/pipeline/sound/lib/retime.mjs`);
+const { soundOfFile, cameOf } = await import(`${T}/pipeline/sound/timing.mjs`);
+import fs from "node:fs";
+const tryIt = (id, label, words) => {
+  const cut = JSON.parse(fs.readFileSync(`${T}/audio/voice/cuts/${id}.json`, "utf8"));
+  const sound = soundOfFile(`${T}/audio/voice/cuts/${id}.wav`);
+  const came = cameOf(cut);
+  const as = heardAsToolWords(came, words, () => true, []);
+  const f = fitToSound(as, sound, TIMING);
+  const fault = toolFault({ words: f.words }, words.length, sound, TIMING);
+  const chars = charactersFromAligned(came, f.words);
+  const wt = wordsOfTiming(chars).map((w) => `${w.w} ${w.start.toFixed(3)}-${w.end.toFixed(3)}`);
+  const ag = compareWords(wordsOfTiming(came), f.words, sound, TIMING);
+  console.log(id, "|", label, "| fault:", fault, "|", wt.join("; "), "| moved from the service's:", ag.worstStart, ag.worstEnd, "| trimmed:", JSON.stringify(f.trimmed));
+};
+tryIt("A3.16", "small.en's hearing as it is", [{ w: "40", start: 0, end: 0.56 }, { w: "to", start: 0.56, end: 1.14 }, { w: "you.", start: 1.14, end: 1.4 }]);
+tryIt("A3.16", "the same, 'to' started at the end of the silence it holds (0.89)", [{ w: "40", start: 0, end: 0.56 }, { w: "to", start: 0.89, end: 1.14 }, { w: "you.", start: 1.14, end: 1.4 }]);
+tryIt("A3.16", "aligner's two sure words; 'you.' from the end of 'to' to the last sounding slice", [{ w: "Forty", start: 0.201, end: 0.583 }, { w: "to", start: 1.006, end: 1.328 }, { w: "you.", start: 1.328, end: 1.63 }]);
+tryIt("A10.30", "the aligner given the words both hearings wrote (Oh, man.)", [{ w: "Oh,", start: 0.382, end: 0.483 }, { w: "man.", start: 0.725, end: 1.268 }]);
+tryIt("A10.30", "small.en's hearing as it is, by place", [{ w: "Oh,", start: 0, end: 0.48 }, { w: "man.", start: 0.94, end: 1.0 }]);
+tryIt("A10.30", "medium.en's hearing as it is, by place", [{ w: "Oh,", start: 0, end: 0.48 }, { w: "man...", start: 0.7, end: 1.54 }]);
+tryIt("D1.157", "the hearing told Swedish (model small), as it is", [{ w: "Jag", start: 0, end: 0.44 }, { w: "älskar", start: 0.44, end: 1.34 }, { w: "dig.", start: 1.34, end: 1.52 }]);
+tryIt("D1.157", "the same, 'älskar' started at the end of the silence it holds (0.75)", [{ w: "Jag", start: 0, end: 0.44 }, { w: "älskar", start: 0.75, end: 1.34 }, { w: "dig.", start: 1.34, end: 1.52 }]);
+tryIt("D1.157", "the aligner's own three words (dig. scored 0.088)", [{ w: "Jag", start: 0.081, end: 0.425 }, { w: "älskar", start: 0.91, end: 1.315 }, { w: "dig.", start: 1.376, end: 1.639 }]);
