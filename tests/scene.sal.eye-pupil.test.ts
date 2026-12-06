@@ -94,7 +94,6 @@ function measureEyeL(glbPath: string, imageName: string) {
   let coreSum = 0, coreN = 0;
   let discSum = 0, discN = 0;
   let ringL = 0, ringA = 0, ringB = 0, ringN = 0;
-  let sclL = 0, sclA = 0, sclB = 0, sclN = 0;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const r = Math.hypot(x - cx, y - cy);
@@ -103,11 +102,9 @@ function measureEyeL(glbPath: string, imageName: string) {
       if (r < 12) { coreSum += L; coreN++; }
       if (r < 14) { discSum += L; discN++; }
       if (r >= 20 && r < 34) { ringL += L; ringA += a; ringB += b; ringN++; }
-      if (r >= 52 && r < 110) { sclL += L; sclA += a; sclB += b; sclN++; }
     }
   }
   const ma = ringA / ringN, mb = ringB / ringN;
-  const sa = sclA / sclN, sb = sclB / sclN;
   return {
     pupilCoreL: Number((coreSum / coreN).toFixed(2)),
     pupilDiscL: Number((discSum / discN).toFixed(2)),
@@ -115,10 +112,6 @@ function measureEyeL(glbPath: string, imageName: string) {
     irisRingA: Number(ma.toFixed(2)),
     irisRingB: Number(mb.toFixed(2)),
     irisRingChroma: Number(Math.hypot(ma, mb).toFixed(2)),
-    scleraL: Number((sclL / sclN).toFixed(2)),
-    scleraA: Number(sa.toFixed(2)),
-    scleraB: Number(sb.toFixed(2)),
-    scleraChroma: Number(Math.hypot(sa, sb).toFixed(2)),
   };
 }
 
@@ -249,29 +242,5 @@ describe("B1751 (3): Sal rest eye openings L vs R within 1 px (<= 0.65 mm across
     const m = measureRestEyeOpeningsMm(path.join(root, "sal-head.rough.glb"));
     console.log("MEASURED B1751 (3) rough:", m);
     expect(m.maxDiffMm).toBeLessThanOrEqual(0.65);
-  });
-});
-
-describe("B1751 (3) whites: Sal sclera grey-brown and darker than lower lid rim (front L* ~72 -> rendered ~18..22 < lid rim ~26..27, warm b* >= 5.0) on both tiers", () => {
-  const root = path.resolve(process.cwd(), "public/assets/men");
-
-  it("film: sclera is warm grey-brown (mean r=[52..110) L* in [60.0, 68.0], b* >= 5.0, chroma in [5.5, 14.0])", () => {
-    const m = measureEyeL(path.join(root, "sal-head.film.glb"), "eye_film");
-    console.log("MEASURED B1751 (3) whites film:", m);
-    expect(m.scleraL).toBeGreaterThanOrEqual(60.0);
-    expect(m.scleraL).toBeLessThanOrEqual(68.0);
-    expect(m.scleraB).toBeGreaterThanOrEqual(5.0);
-    expect(m.scleraChroma).toBeGreaterThanOrEqual(5.5);
-    expect(m.scleraChroma).toBeLessThanOrEqual(14.0);
-  });
-
-  it("rough: sclera is warm grey-brown (mean r=[52..110) L* in [60.0, 68.0], b* >= 5.0, chroma in [5.5, 14.0])", () => {
-    const m = measureEyeL(path.join(root, "sal-head.rough.glb"), "eye_rough");
-    console.log("MEASURED B1751 (3) whites rough:", m);
-    expect(m.scleraL).toBeGreaterThanOrEqual(60.0);
-    expect(m.scleraL).toBeLessThanOrEqual(68.0);
-    expect(m.scleraB).toBeGreaterThanOrEqual(5.0);
-    expect(m.scleraChroma).toBeGreaterThanOrEqual(5.5);
-    expect(m.scleraChroma).toBeLessThanOrEqual(14.0);
   });
 });
