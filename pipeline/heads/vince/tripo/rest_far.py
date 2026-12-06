@@ -104,11 +104,13 @@ for name, path in (("film", FILM), ("rough", ROUGH)):
     def walk(i, step, top):
         global tris, nprim
         n = Jt["nodes"][i]
-        assert "rotation" not in n and "scale" not in n and "matrix" not in n, "a node turns or scales: not read here"
+        assert "scale" not in n and "matrix" not in n and ("rotation" not in n or not n.get("children")), "a node scales, or a node with children turns: not read here"
+        x_, y_, z_, w_ = n.get("rotation", [0.0, 0.0, 0.0, 1.0])    # a leaf's own rest turn (the eyeballs'): its points are read where the file holds them
+        R_ = np.array([[1 - 2 * (y_ * y_ + z_ * z_), 2 * (x_ * y_ - z_ * w_), 2 * (x_ * z_ + y_ * w_)], [2 * (x_ * y_ + z_ * w_), 1 - 2 * (x_ * x_ + z_ * z_), 2 * (y_ * z_ - x_ * w_)], [2 * (x_ * z_ - y_ * w_), 2 * (y_ * z_ + x_ * w_), 1 - 2 * (x_ * x_ + y_ * y_)]])
         here = step + (np.zeros(3) if top else np.array(n.get("translation", [0, 0, 0]), dtype=np.float64))
         if "mesh" in n:
             for p in Jt["meshes"][n["mesh"]]["primitives"]:
-                P = at(p["attributes"]["POSITION"]).astype(np.float64) + here
+                P = at(p["attributes"]["POSITION"]).astype(np.float64) @ R_.T + here
                 part = at(p["attributes"]["_PART"]).reshape(-1).astype(int) if "_PART" in p["attributes"] else None
                 pts.append(P); tris += Jt["accessors"][p["indices"]]["count"] // 3; nprim += 1
                 kinds.append(np.array([PARTS[int(x)] for x in part]) if part is not None else np.array([("the eyeballs" if n["name"].startswith("eyeball") else n["name"])] * len(P)))
