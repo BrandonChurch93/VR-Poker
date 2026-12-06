@@ -1063,3 +1063,27 @@ picture of its own (a die) is left.
   fourth's right edge and the ring stands under it at the right, its left edge behind the holding hand's second
   fingertip, its lower edge over the border's lines; in the big view the same ring at the same place, under BACK,
   right of the fingertips, no rule.
+
+## B1262 (1): is a paid order served before the page leaves the room? Read 06:40 UTC on 852021ea; nothing built
+
+- STATED by the code, the page's side (none of it the shop's, none edited): `src/ui/system.ts` (line 307) sets
+  `world.ui.screen` to "over" on the step the game's view says the night is over; `src/ui/page/page.ts` (lines 268
+  to 283) calls `page.standUp()` on its next frame that reads "over"; `src/main.ts` (line 366) then calls
+  `api.stand()`, and `src/capture/api.ts` (line 359) steps the night (`engine.follow`) only while seated, at most
+  `clock.maxCatchUpTicks` = 4 ticks for one drawn frame (tickHz 60). In a headset the same loop asks the session
+  to end on the frame it draws the night over (line 381). So after the tick the night ends the world is stepped
+  for the rest of that frame's 4 ticks and for the frames until the page stands up, and then not again: a later
+  "Sit down" finds the screen "over" and stands up at the next frame (src/core/HANDOVER.md, point 5, STATED).
+- MEASURED on the shop's serve alone (a scratch test with `createShopEngine`, run once and deleted, not
+  committed): the reach is 149 ticks, the slide 79; an order paid for comes to the felt 228 steps after its reach
+  begins, night over or not. With the night over from the step after the buy: delivered 227 steps after the end;
+  over at step 60 of the reach: 168 after; over on the first step of the slide: 79 after; over 28 steps before the
+  felt: 28 after; over on the last step but one: 1 after. An order paid for and held (`waiting`) begins its reach
+  only when its hold ends, so 228 steps at the least.
+- So, STATED from the two together: a paid order is on the felt before the page leaves only if it was within the
+  few ticks the page still steps (4 for a frame) of the end of its slide when the night ended; a held one, one in
+  the reach, and one in the slide's first 70 ticks or so are not served on the page. His dollars at `player_left`
+  already lack the price (the spend is taken before the reach), and `world.shop.bought` gets its row on the tick
+  of delivery (src/shop/buying.ts, the `delivered` branch), so such an order is in neither.
+- UNKNOWN still: the count of frames the page steps between the night's end and its standing up, on a desktop and
+  in a headset (not run in a browser here; the ask was a reading). Nothing is built or changed for this.
