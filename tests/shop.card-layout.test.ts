@@ -22,11 +22,13 @@ import {
   CARD_HEIGHT_M,
   CARD_WIDTH_M,
   formatShopDollars,
+  GRID_PRICE_FONT_RATIO,
   houseCardUvToWorldPoint,
   raycastHouseCard,
   OWNED_LOOK,
   PLATE_LOOK,
   renderHouseCardCanvas,
+  TILE_ICON,
 } from "../src/shop/draw3d";
 import { createHouseCardState, type HouseCardState } from "../src/shop/menu";
 import type { ShopPlate } from "../src/shop/plate";
@@ -453,6 +455,8 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
             expect(tabText!.right).toBeLessThanOrEqual(tabRect.x + tabRect.w - 1);
             expect(tabText!.top).toBeGreaterThanOrEqual(tabRect.y + 1);
             expect(tabText!.bottom).toBeLessThanOrEqual(tabRect.y + tabRect.h - 1);
+            // the tabs' type is 0.034 of the canvas's width (B1202; it was 0.025)
+            expect(tabText!.fontPx, `${res.label} tab "${tab.id}" type`).toBe(Math.round(res.w * 0.034));
 
             if (tab.id === category) {
               const accentH = Math.max(3, tabRect.h * 0.11);
@@ -511,6 +515,8 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
             }
 
             // Icon vertical zone stays strictly below top badges and above bottom price labels
+            // (the picture's place as the drawer holds it: these two numbers are the ones below)
+            expect(TILE_ICON).toEqual({ cy: 0.41, size: 0.64 });
             const iconCy = rect.y + rect.h * 0.41;
             const iconSize = Math.min(rect.w, rect.h) * 0.64;
             const iconTop = iconCy - iconSize * 0.34;
@@ -530,6 +536,34 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
                 `${res.label} ${tile.id} old/new price collision`,
               ).toBe(false);
             }
+
+            // A tile carries the picture and the price and no name (kit/13-SHOP.md section 3; the lead's
+            // B1239): the thing's name is nowhere on the grid. And no price is made smaller than its size: the
+            // struck one keeps 0.88 of the price's size, the new one beside it 1.04, the one price alone the
+            // whole of it.
+            const itemOfTile = items.find((it) => it.id === tile.id)!;
+            expect(
+              uiTexts.filter((t) => t.text === itemOfTile.name),
+              `${res.label} ${tile.id} name on the grid (${sc.label})`,
+            ).toEqual([]);
+            // The struck price's line is the pen's, level, through the price's middle and as long as the price
+            // with 2 px over at each end (B1202): one line a struck price, none on a tile with one price.
+            const penLines = cap.strokeSegments.filter(
+              (sg) => sg.strokeStyle === "#041038" && sg.x0 >= rect.x && sg.x1 <= rect.x + rect.w && sg.y0 >= rect.y && sg.y0 <= rect.y + rect.h,
+            );
+            expect(penLines.length, `${res.label} ${tile.id} pen lines (${sc.label})`).toBe(priceTexts.length === 2 ? 1 : 0);
+            if (priceTexts.length === 2) {
+              const struck = priceTexts[0];
+              expect(penLines[0].y0, `${res.label} ${tile.id} the strike is level`).toBe(penLines[0].y1);
+              expect(penLines[0].y0, `${res.label} ${tile.id} the strike is at the price's middle`).toBe(struck.y);
+              expect(penLines[0].x0).toBeCloseTo(struck.left - 2, 6);
+              expect(penLines[0].x1).toBeCloseTo(struck.right + 2, 6);
+            }
+            const priceFontPx = Math.round(res.w * GRID_PRICE_FONT_RATIO);
+            expect(
+              priceTexts.map((pt) => pt.fontPx),
+              `${res.label} ${tile.id} price type made smaller (${sc.label})`,
+            ).toEqual(priceTexts.length === 2 ? [Math.round(priceFontPx * 0.88), Math.round(priceFontPx * 1.04)] : [priceFontPx]);
           }
         }
       }

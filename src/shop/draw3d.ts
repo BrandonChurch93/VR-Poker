@@ -174,6 +174,14 @@ export const raycastHouseCard = (
 export const GRID_PRICE_FONT_RATIO = 0.0315;
 
 /**
+ * A grid tile's picture: its middle as a part of the tile's height and its size as a part of the tile's shorter
+ * side. It stands clear of the SHORT and OWNED badges above it and of the price under it. A tile carries the
+ * picture and the price and no name (kit/13-SHOP.md section 3; the lead's B1239): the name is on the thing's
+ * big view.
+ */
+export const TILE_ICON = { cy: 0.41, size: 0.64 } as const;
+
+/**
  * Ergonomic open-on-felt pose for the house card when the buy menu is open and not held in hand.
  * Centered at x = 0.0 between the player's resting hands (wrists at x = +/-0.14, z = 0.52,
  * thumbs reaching ~x = +/-0.075 at z = 0.34..0.45), placed in the clear felt patch at z = 0.24,
@@ -794,14 +802,14 @@ const drawPrice = (
     ctx.textAlign = align === "right" ? "right" : "left";
     ctx.fillStyle = PALETTE.inkMuted;
     ctx.fillText(oldText, oldX, y);
-    // Blue pen strike through old price
+    // Clean thin horizontal blue pen strike so the old digit ($8, $15) stays legible
     const strikeX0 = align === "right" ? oldX - oldW - 2 : oldX - 2;
     const strikeX1 = align === "right" ? oldX + 2 : oldX + oldW + 2;
     ctx.strokeStyle = PALETTE.penBlue;
-    ctx.lineWidth = Math.max(1.8, effFontPx * 0.09);
+    ctx.lineWidth = Math.max(1.2, effFontPx * 0.055);
     ctx.beginPath();
-    ctx.moveTo(strikeX0, y + effFontPx * 0.12);
-    ctx.lineTo(strikeX1, y - effFontPx * 0.16);
+    ctx.moveTo(strikeX0, y);
+    ctx.lineTo(strikeX1, y);
     ctx.stroke();
 
     ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px Georgia, serif`;
@@ -1129,7 +1137,7 @@ export const renderHouseCardCanvas = (
     }
 
     ctx.fillStyle = active ? PALETTE.creamText : PALETTE.ink;
-    ctx.font = `bold ${Math.round(w * 0.025)}px 'Courier New', monospace`;
+    ctx.font = `bold ${Math.round(w * 0.034)}px 'Courier New', monospace`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(tabRegion.id, rect.x + rect.w / 2, rect.y + rect.h * (active ? 0.45 : 0.50), rect.w * 0.92);
@@ -1181,7 +1189,7 @@ export const renderHouseCardCanvas = (
 
     ctx.save();
     if (!affordable) ctx.globalAlpha = 0.45;
-    drawItemIcon(ctx, tile.id, x + cellW / 2, y + cellH * 0.41, Math.min(cellW, cellH) * 0.64);
+    drawItemIcon(ctx, tile.id, x + cellW / 2, y + cellH * TILE_ICON.cy, Math.min(cellW, cellH) * TILE_ICON.size);
     ctx.restore();
 
     const innerBadgeSpan = Math.max(1, cellW - badgeInsetX * 2);
