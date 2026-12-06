@@ -1047,3 +1047,9 @@ picture of its own (a die) is left.
   8449c0ed0abc478e822ee4e52d55873ba0471834 (229e9a2e + fd6285a43d3bc3f9c0536b1be5f0667ab40278a9): tsc 0; the three
   whole-night files 22 of 22, 119.31 s; the nine tests/talk* files 160 of 160, 333.00 s. Trees clean (0, 0);
   expected failures 0, skips 0.
+- On the scratch 0a4b89f1b96ecc57029c81ef39e57c75a9aa1c26 (the heads' f9299b355ec62d55d51a4058715d5d5f56a42c8a,
+  merge 8, + 229e9a2e; never pushed), 05:57 to 06:08 UTC: tsc 0; the three whole-night files 22 of 22, 122.79 s;
+  the nine tests/talk* files 160 of 160, 334.12 s; the shop's 47 files 564 of 564, 176.49 s. Tree clean; expected
+  failures 0, skips 0. The first run of step A and of B1305 (3) on merge 8 as well.
+- Pushed 06:08 UTC as the merge 852021ea9fa9cba91fab2292646bed757d8768ac (parents the notes e86add97 and
+  229e9a2e; the tree differs from 229e9a2e's by this file alone; tsc 0). Named to the joiner in B446's form.
