@@ -457,3 +457,55 @@ half of the sheet). Film: 4,717 dark head px (rgb sum under 210), 1,184 of them 
 
 ## Not done in this round
 R-D; my rows at R-A and R-B; the slit under the right lobe by probe; the px of the rough marks at 3x (dark V and pale plate left, pale bar right).
+
+# ROUND 11 (B1407, B1431 (2)): L-A by taking the head's low row; R-D; whose rows at R-A and R-B; the rough marks under the lobes
+Clock at writing: 4:13 AM MT, Dec 6. Everything here is read on Sal's builder's head files of 72a46aac (film sha256 45d20c59...2ef1d3f, rough f39052cb...f792a6) or on
+trial copies of them made in /tmp; a trial copy is not a bound file. My Cycles stills draw back faces; the game's head material is one-sided.
+
+## L-A (film), bars 551 / 359 / 565 dark px at rest / to Donnie / to Vince
+- Trial e1 (B1431 (2)'s way: row 4677 split at an interior point lifted onto Brandon's surface, 0 triangles added, head row 13340 kept), MEASURED: 561 / 439 / 539.
+  To Donnie it is worse than the bound file (398): the lifted edge stands over the head's low row 13340 and shades it. `sal.r11.LA.film.trial_e1.*`.
+- Trial f1 (the piece takes the low head row's place: head row 13340 (7057,7079,7070) idle; piece spare point 2689 on Brandon's surface over the middle of edge
+  7070-7079; spare point 2690 at head point 7057's place and normal, to weld; rows 4677 (2688,2689,853), 4680 (2689,1303,853), 4681 (2690,1303,2689),
+  4682 (2690,2689,2688); texels read again in tile box (937,333)-(972,354): colour 485, normal 503, rough 472 changed; 0 points and 0 triangles added),
+  MEASURED: 492 / 346 / 494. Hand file sal12 (sent 3:54 AM).
+- Trial h1 = f1 plus the two points of R-D below, MEASURED on one copy: L-A 492 / 346 / 494; see-through 0 mm2 on both sides at yaws 0, +-35, 14, 44, -29.1, 29.05
+  (his left at yaw 74: 6.57 mm2, as before); left piece to Brandon's surface 0.065 mean / 0.179 at the 95th / 0.453 most, right 0.063 / 0.182 / 0.400.
+  Hand file sal13 (sent 4:11 AM; takes the place of sal12): `sal.r11.film.hand_sal13.json`. NOT BOUND at this writing.
+  Seen on `sal.r11.LA.film.trial_h1.6x.jpg`: to Donnie the dark notch beside the helix band is narrower than on the bound file; a darker facet stays in the hair above.
+
+## R-D (film), bar 5 dark px a view; bound 72a46aac 4 / 13 / 1 (Brandon 0 / 0 / 0)
+Whose px on the bound file (`sal.r11.RD.film.72a46aac.rows.json`): to Donnie head row 31368: 5, my piece row 3902: 4, head rows 31365: 2 and 17004: 2. The tick stands
+where head row 31368 comes up through piece row 3902 (2118,2151,2197); the head's cut edge there runs 24063-24176-24292-24418-24544-24677-24806-24942.
+- Sinking the piece under the head's cut edge made it worse (a dark crevice along that edge): g2 (2197 in 0.4, 2151 in 0.3) 71 / 95 / 21; g3 (0.30, -0.03) 41 / 52 / 6;
+  g4 (g3 and 2235 out 0.1) 35 / 50 / 4. `sal.r11.RD.film.trial_g3_g4.*`.
+- Raising it (g5: piece point 2197 out 0.15 mm, 2151 out 0.25 mm along their normals, so head points 24292, 24418, 24544, 24677, 24806, 24417, 24676 lie 0.05 to 0.28 mm
+  under the piece), MEASURED: 0 / 4 / 0. The 4 px to Donnie are head rows 17004 and 31365, the corner of a dark triangle in the hair left of the box.
+  `sal.r11.RD.film.trial_g5.*`; on trial h1 the same 0 / 4 / 0 (`sal.r11.right.film.trial_h1.*`). In hand file sal13.
+  Seen on the sheet: a faint tick stays in the box at rest and to Donnie; outside the box a dark line below it and the dark triangle to its left stand as on the bound file.
+
+## R-A and R-B (film, bound 72a46aac): whose rows (`sal.r11.RA_RB.film.72a46aac.rows.6x.jpg`, `sal.r11.RA.*.rows.json`, `sal.r11.RB.*.rows.json`)
+R-A dark px 362 / 300 / 252 (Brandon 350 / 303 / 232). Dark px that are not dark in his still, at rest: my rows 2973: 23, 2971: 18, 2975: 13; head rows 15784: 18,
+25166: 11, 31370: 9. The reddish curved mark in the hair lies on the head's rows; the thin dark lines run along the borders of my rows 2971 / 2973 / 2975, which lie
+within 0.06 mm of the head's surface and cross it over a band of head rows. Not mended in this round.
+R-B dark px 389 / 182 / 390 (Brandon 419 / 253 / 440: fewer than his). The jagged facets are head rows 13691 (32 / 7 / 44 px), 13867 (31 / 3 / 37), 13690, 13843; rows
+13691 and 13690 lie 0.24 mm mean / 0.58 most off Brandon's surface. My rows there (3470, 3588, 3310, 3469, 3338, 3309) draw at most 4 such px each.
+
+## The rough marks under the lobes (rough head of 72a46aac), `still_mark_px.py`
+- The pale plate (left) and the pale bar (right) are texels, MEASURED: of the tile's 287,158 drawn texels 49,936 stand in the head's picture
+  (sal_mended_albedo_rough, tile at px (0,1024)) otherwise than in the tile I handed (sal7) by more than 30 in |r|+|g|+|b|; 49,497 of them paler; mean handed
+  (187,113,101), which is Brandon's colour at those places, mean in the head's picture (197,138,127); box in the tile (4,48)-(976,513). The head's own neck rows
+  beside them (633, 628) hold the same paler colour. The plate's edge is the edge of that change. The picture is the head's builder's: named to him 4:11 AM.
+  Px the seat draws of them at 3x (`sal.r11.rough.72a46aac.changed_texels.seat3x.*`): at rest 0; to Donnie 4,097 (right ear); to Vince 2,762 (left ear).
+  At 6x from the side: left 127,000 px, right 108,125 px (`...changed_texels.6x.*`).
+- The dark slit under the left lobe, from the seat to Vince at 3x, window (1140,900)-(1185,965): 260 dark px; 216 are head rows 638 (3800,6880,6881; 558 mm2) and
+  639 (6880,3800,6859; 899 mm2), which face away from the seat's camera (-0.43, -0.04): rows seen from behind, which the game's one-sided material does not draw;
+  44 are my rows p12 (29) and p1 (15). At rest 0 px.
+- The dark slash under the right lobe, to Donnie at 3x, window (300,960)-(390,1060): 108 dark px; head rows 568: 26, 7805: 11, 566: 10; my rows p1269: 30,
+  p1052: 13, p1051: 9, p1152: 6, p1299: 3 (p1051 and p1052 face away from the camera; p1269 / p1299 are one triangle drawn on both sides). Not mended in this round.
+  `sal.r11.rough.72a46aac.slit_under_lobe.*.json`, `sal.r11.rough.72a46aac.seat3x.ears.jpg`.
+
+## Not done in this round
+The read-back of sal13 (not bound yet); my rows at R-A; my rows under the right lobe on rough (p1269, p1299, p1051, p1052, p1152) and p12, p1 on the left;
+the straight-edged facets in the rough hair and the dark triangles above the ears (B1431 (2)); Donnie's rough lock tips and the film parting read in the game's
+own shader (B1431 (3)).

@@ -1,0 +1,107 @@
+{
+ "tool": "ear_place_sheet.py",
+ "ear": "earR",
+ "darkUnderRgbSum": 210,
+ "rPx": 22,
+ "placesHeadMm": {
+  "R-D": [
+   -86.0,
+   1.4,
+   -135.3
+  ]
+ },
+ "counts": {
+  "R-D": {
+   "side": {
+    "his": {
+     "atPx": [
+      181,
+      120
+     ],
+     "darkPixels": 0
+    },
+    "film.s19": {
+     "atPx": [
+      181,
+      120
+     ],
+     "darkPixels": 4
+    },
+    "film.g3": {
+     "atPx": [
+      181,
+      120
+     ],
+     "darkPixels": 41
+    },
+    "film.g4": {
+     "atPx": [
+      181,
+      120
+     ],
+     "darkPixels": 35
+    }
+   },
+   "toDonnie": {
+    "his": {
+     "atPx": [
+      268,
+      128
+     ],
+     "darkPixels": 0
+    },
+    "film.s19": {
+     "atPx": [
+      268,
+      128
+     ],
+     "darkPixels": 13
+    },
+    "film.g3": {
+     "atPx": [
+      268,
+      128
+     ],
+     "darkPixels": 52
+    },
+    "film.g4": {
+     "atPx": [
+      268,
+      128
+     ],
+     "darkPixels": 50
+    }
+   },
+   "toVince": {
+    "his": {
+     "atPx": [
+      274,
+      142
+     ],
+     "darkPixels": 0
+    },
+    "film.s19": {
+     "atPx": [
+      274,
+      142
+     ],
+     "darkPixels": 1
+    },
+    "film.g3": {
+     "atPx": [
+      274,
+      142
+     ],
+     "darkPixels": 6
+    },
+    "film.g4": {
+     "atPx": [
+      274,
+      142
+     ],
+     "darkPixels": 4
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "tool": "still_mark_px.py",
+ "drawn": "sal-head.rough.glb",
+ "bothSides": true,
+ "headsPicture": "sal_mended_albedo_rough",
+ "tile": "sal_ears.rough.colour.png",
+ "tileAtPx": [
+  0,
+  1024
+ ],
+ "differsOverRgbAbsSum": 30,
+ "texelsOfTheTile": 287158,
+ "texelsThatDiffer": 49936,
+ "ofThemPaler": 49497,
+ "boxInTheTilePx": [
+  4,
+  48,
+  976,
+  513
+ ],
+ "meanHandedRgb": [
+  187,
+  113,
+  101
+ ],
+ "meanInTheHeadsPictureRgb": [
+  197,
+  138,
+  127
+ ],
+ "stills": {
+  "rough.s19.seat:rest": {
+   "file": "rough.s19.seat.rest.png",
+   "pxOfThePiece": 17228,
+   "pxOnTexelsThatDiffer": 0,
+   "ofThemPaler": 0
+  },
+  "rough.s19.seat:toDonnie": {
+   "file": "rough.s19.seat.toDonnie.png",
+   "pxOfThePiece": 45613,
+   "pxOnTexelsThatDiffer": 4097,
+   "ofThemPaler": 4094,
+   "boxPx": [
+    279,
+    563,
+    367,
+    1082
+   ],
+   "byRow": {
+    "p1082": 454,
+    "p1095": 360,
+    "p1147": 341,
+    "p1083": 268,
+    "p1061": 230,
+    "p931": 201,
+    "p1148": 199,
+    "p1084": 186,
+    "p1087": 167,
+    "p1108": 164,
+    "p1094": 156,
+    "p1192": 144,
+    "p1153": 139,
+    "p1213": 131
+   }
+  },
+  "rough.s19.seat:toVince": {
+   "file": "rough.s19.seat.toVince.png",
+   "pxOfThePiece": 45443,
+   "pxOnTexelsThatDiffer": 2762,
+   "ofThemPaler": 2761,
+   "boxPx": [
+    1128,
+    919,
+    1168,
+    1062
+   ],
+   "byRow": {
+    "p105": 397,
+    "p104": 246,
+    "p205": 215,
+    "p13": 209,
+    "p12": 202,
+    "p191": 158,
+    "p94": 156,
+    "p143": 155,
+    "p103": 130,
+    "p204": 130,
+    "p151": 101,
+    "p241": 98,
+    "p120": 58,
+    "p203": 58
+   }
+  }
+ },
+ "sheet": "tx.seat.jpg"
+}

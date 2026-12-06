@@ -1,0 +1,90 @@
+{
+ "tool": "still_mark_px.py",
+ "drawn": "sal-head.rough.glb",
+ "bothSides": true,
+ "headsPicture": "sal_mended_albedo_rough",
+ "tile": "sal_ears.rough.colour.png",
+ "tileAtPx": [
+  0,
+  1024
+ ],
+ "differsOverRgbAbsSum": 30,
+ "texelsOfTheTile": 287158,
+ "texelsThatDiffer": 49936,
+ "ofThemPaler": 49497,
+ "boxInTheTilePx": [
+  4,
+  48,
+  976,
+  513
+ ],
+ "meanHandedRgb": [
+  187,
+  113,
+  101
+ ],
+ "meanInTheHeadsPictureRgb": [
+  197,
+  138,
+  127
+ ],
+ "stills": {
+  "rough.s19.earL:side": {
+   "file": "rough.s19.earL.side.png",
+   "pxOfThePiece": 644227,
+   "pxOnTexelsThatDiffer": 127000,
+   "ofThemPaler": 126458,
+   "boxPx": [
+    326,
+    97,
+    850,
+    1076
+   ],
+   "byRow": {
+    "p120": 20842,
+    "p13": 9061,
+    "p105": 8068,
+    "p11": 7390,
+    "p104": 4926,
+    "p94": 4872,
+    "p9": 4832,
+    "p12": 4787,
+    "p192": 4580,
+    "p1": 4312,
+    "p143": 3906,
+    "p14": 3805,
+    "p2": 3796,
+    "p0": 3372
+   }
+  },
+  "rough.s19.earR:side": {
+   "file": "rough.s19.earR.side.png",
+   "pxOfThePiece": 601653,
+   "pxOnTexelsThatDiffer": 108125,
+   "ofThemPaler": 108083,
+   "boxPx": [
+    44,
+    63,
+    703,
+    1076
+   ],
+   "byRow": {
+    "p1147": 10860,
+    "p930": 7671,
+    "p931": 6514,
+    "p1082": 6470,
+    "p1095": 6389,
+    "p1192": 5847,
+    "p1148": 5611,
+    "p1233": 5591,
+    "p1234": 5406,
+    "p1146": 3044,
+    "p1094": 2861,
+    "p1153": 2716,
+    "p1088": 2137,
+    "p1213": 2081
+   }
+  }
+ },
+ "sheet": "tx.side.jpg"
+}

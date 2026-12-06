@@ -1,0 +1,86 @@
+{
+ "tool": "ear_place_sheet.py",
+ "ear": "earL",
+ "darkUnderRgbSum": 210,
+ "rPx": 22,
+ "placesHeadMm": {
+  "L-A": [
+   91.7,
+   -7.2,
+   -80.3
+  ]
+ },
+ "counts": {
+  "L-A": {
+   "side": {
+    "his": {
+     "atPx": [
+      188,
+      202
+     ],
+     "darkPixels": 501
+    },
+    "film.s19": {
+     "atPx": [
+      188,
+      202
+     ],
+     "darkPixels": 551
+    },
+    "film.e1": {
+     "atPx": [
+      188,
+      202
+     ],
+     "darkPixels": 561
+    }
+   },
+   "toDonnie": {
+    "his": {
+     "atPx": [
+      340,
+      203
+     ],
+     "darkPixels": 327
+    },
+    "film.s19": {
+     "atPx": [
+      340,
+      203
+     ],
+     "darkPixels": 398
+    },
+    "film.e1": {
+     "atPx": [
+      340,
+      203
+     ],
+     "darkPixels": 439
+    }
+   },
+   "toVince": {
+    "his": {
+     "atPx": [
+      266,
+      206
+     ],
+     "darkPixels": 514
+    },
+    "film.s19": {
+     "atPx": [
+      266,
+      206
+     ],
+     "darkPixels": 554
+    },
+    "film.e1": {
+     "atPx": [
+      266,
+      206
+     ],
+     "darkPixels": 539
+    }
+   }
+  }
+ }
+}

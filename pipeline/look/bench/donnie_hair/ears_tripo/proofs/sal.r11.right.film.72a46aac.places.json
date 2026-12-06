@@ -1,0 +1,238 @@
+{
+ "tool": "ear_place_sheet.py",
+ "ear": "earR",
+ "darkUnderRgbSum": 210,
+ "rPx": 22,
+ "placesHeadMm": {
+  "R-D": [
+   -86.0,
+   1.4,
+   -135.3
+  ],
+  "R-A": [
+   -96.8,
+   5.6,
+   -94.5
+  ],
+  "R-B": [
+   -94.3,
+   -11.8,
+   -78.2
+  ]
+ },
+ "counts": {
+  "R-D": {
+   "side": {
+    "his": {
+     "atPx": [
+      181,
+      120
+     ],
+     "darkPixels": 0
+    },
+    "film.s15": {
+     "atPx": [
+      181,
+      120
+     ],
+     "darkPixels": 4
+    },
+    "film.s19": {
+     "atPx": [
+      181,
+      120
+     ],
+     "darkPixels": 4
+    }
+   },
+   "toDonnie": {
+    "his": {
+     "atPx": [
+      268,
+      128
+     ],
+     "darkPixels": 0
+    },
+    "film.s15": {
+     "atPx": [
+      268,
+      128
+     ],
+     "darkPixels": 13
+    },
+    "film.s19": {
+     "atPx": [
+      268,
+      128
+     ],
+     "darkPixels": 13
+    }
+   },
+   "toVince": {
+    "his": {
+     "atPx": [
+      274,
+      142
+     ],
+     "darkPixels": 0
+    },
+    "film.s15": {
+     "atPx": [
+      274,
+      142
+     ],
+     "darkPixels": 1
+    },
+    "film.s19": {
+     "atPx": [
+      274,
+      142
+     ],
+     "darkPixels": 1
+    }
+   }
+  },
+  "R-A": {
+   "side": {
+    "his": {
+     "atPx": [
+      559,
+      81
+     ],
+     "darkPixels": 350
+    },
+    "film.s15": {
+     "atPx": [
+      559,
+      81
+     ],
+     "darkPixels": 361
+    },
+    "film.s19": {
+     "atPx": [
+      559,
+      81
+     ],
+     "darkPixels": 362
+    }
+   },
+   "toDonnie": {
+    "his": {
+     "atPx": [
+      523,
+      84
+     ],
+     "darkPixels": 303
+    },
+    "film.s15": {
+     "atPx": [
+      523,
+      84
+     ],
+     "darkPixels": 291
+    },
+    "film.s19": {
+     "atPx": [
+      523,
+      84
+     ],
+     "darkPixels": 300
+    }
+   },
+   "toVince": {
+    "his": {
+     "atPx": [
+      667,
+      90
+     ],
+     "darkPixels": 232
+    },
+    "film.s15": {
+     "atPx": [
+      667,
+      90
+     ],
+     "darkPixels": 244
+    },
+    "film.s19": {
+     "atPx": [
+      667,
+      90
+     ],
+     "darkPixels": 252
+    }
+   }
+  },
+  "R-B": {
+   "side": {
+    "his": {
+     "atPx": [
+      715,
+      246
+     ],
+     "darkPixels": 419
+    },
+    "film.s15": {
+     "atPx": [
+      715,
+      246
+     ],
+     "darkPixels": 385
+    },
+    "film.s19": {
+     "atPx": [
+      715,
+      246
+     ],
+     "darkPixels": 389
+    }
+   },
+   "toDonnie": {
+    "his": {
+     "atPx": [
+      665,
+      246
+     ],
+     "darkPixels": 253
+    },
+    "film.s15": {
+     "atPx": [
+      665,
+      246
+     ],
+     "darkPixels": 182
+    },
+    "film.s19": {
+     "atPx": [
+      665,
+      246
+     ],
+     "darkPixels": 182
+    }
+   },
+   "toVince": {
+    "his": {
+     "atPx": [
+      797,
+      250
+     ],
+     "darkPixels": 440
+    },
+    "film.s15": {
+     "atPx": [
+      797,
+      250
+     ],
+     "darkPixels": 393
+    },
+    "film.s19": {
+     "atPx": [
+      797,
+      250
+     ],
+     "darkPixels": 390
+    }
+   }
+  }
+ }
+}
