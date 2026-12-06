@@ -1,0 +1,84 @@
+{
+ "hisRowsInThePiece": 134199,
+ "hisPointsInThePiece": 70131,
+ "theRimThatIsSeen_oneSheet": true,
+ "rollsAxisZMm": -80.0,
+ "rollsRadiusMm": 92.4,
+ "gridMm": 0.5,
+ "insideGridMm": 3.0,
+ "hisEndBesideTheBoxWalkedAtSideMm": true,
+ "depthSmoothedMm": 0.0,
+ "bordersWalked": 1,
+ "pointsOnTheBorder": 362,
+ "pointsInside": 586,
+ "sheetsAreaOnTheRollMm2": 6190.0,
+ "rowsOfTheNewFringe": 1605,
+ "pointsOfTheNewFringe": 947,
+ "normalsAgreeWithHisIn100": 95.5,
+ "areaMm2": 11165.0,
+ "rim": {
+  "sides": 287,
+  "lengthMm": 916.4,
+  "hisHairsTrueEnd_sideWithin1mmOfIt": {
+   "sides": 154,
+   "lengthMm": 333.3,
+   "aSidesLengthMm_10th_middle_90th": [
+    1.52,
+    1.84,
+    3.33
+   ]
+  },
+  "theBoxsCut": {
+   "sides": 133,
+   "lengthMm": 583.1,
+   "aSidesLengthMm_10th_middle_90th": [
+    1.71,
+    2.11,
+    6.62
+   ]
+  }
+ },
+ "boxMm_x0_y0_x1_y1": [
+  -84.0,
+  58.0,
+  84.0,
+  100.0
+ ],
+ "boxZOverMm": -60.0,
+ "head": "donnie-head.rough.glb",
+ "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+ "sideMm": 1.5,
+ "sideAlongTheBoxsCutMm": 6.0,
+ "pointsBesideTheBoxSunkUnderTheHeadsHair": 238,
+ "sunkByThisMuchOfTheirDistanceFromTheBox": 1.0,
+ "overlapBesideTheBoxMm": 6.0,
+ "theNewRowsAreNotWeldedToTheHairBesideTheBox": true,
+ "theFringeCarriesNoStrandsPicture_onePlaceOfThePicturesForAllItsPoints_uv": [
+  0.36927,
+  0.82235
+ ],
+ "thatPlacesNormalTexel": [
+  128,
+  128,
+  255
+ ],
+ "oldFringe": {
+  "rows": 221,
+  "points": 161,
+  "pointsOnlyItsRowsUsed_writtenOver": 116,
+  "movedByTheHeadsShapesMm": 0.0
+ },
+ "cost": {
+  "pointsOfTheHeadsDraw_before": 6664,
+  "pointsOfTheHeadsDraw_now": 7495,
+  "pointsAdded": 831,
+  "pointsNoRowUses_now": 0,
+  "rowsOfTheHeadsDraw_before": 11891,
+  "rowsOfTheHeadsDraw_now": 13275,
+  "drawsOfTheFile_beforeAndNow": 4,
+  "MBOnTheCard_pictures": "none added: no texel is added"
+ },
+ "trial": "rimZ2.glb",
+ "trialSha256": "71f94aaffe40b4c3f371598d8133c2fbed740f3c0f55b7ec8f694736f7009de2",
+ "tool": "pipeline/look/bench/donnie_hair/tools/fringe_rim_trial.py"
+}

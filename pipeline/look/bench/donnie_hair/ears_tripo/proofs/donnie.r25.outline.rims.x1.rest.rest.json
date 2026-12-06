@@ -693,6 +693,55 @@
    "hairInOneAndNotInHisFilesPx": 305,
    "outlinePxAgainstHisFiles": 1.13,
    "longestRunAgainstHisFiles": 1.44
+  },
+  "rimZ2": {
+   "still": "rimZ2.rough.x1.rest.rest.png",
+   "sha256": "d712aa6de7f0d143a3421eb79dacb8bcc74e4a09ccfc7cd0fac5ca2fa3240c47",
+   "record": {
+    "headSha256": "71f94aaffe40b4c3f371598d8133c2fbed740f3c0f55b7ec8f694736f7009de2",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 6733,
+   "outlinePx": 348,
+   "lines": 1,
+   "runs": 38,
+   "longestRunPx": 31.4,
+   "runsLengthPx_middle_90th": [
+    8.3,
+    21.1
+   ],
+   "runsOfThatOrMore": 24,
+   "outlinePxInThemIn100": 91.7,
+   "corners": 1,
+   "points": 5,
+   "hairInOneAndNotInHisFilesPx": 306,
+   "outlinePxAgainstHisFiles": 1.13,
+   "longestRunAgainstHisFiles": 1.44
   }
  },
  "marks": {
