@@ -55,6 +55,7 @@ const grey = Number(flag("grey", "0.5"));
 if (paint && paint !== "colour" && paint !== "grey") throw new Error("--paint is colour or grey");
 const normalMips = Object.fromEntries((flag("normalMips", "") || "").split(",").filter(Boolean).map((x) => x.split("=")));   // --normalMips name=dir,name=dir: hand-made levels of the normal picture for the head of that name
 const roughMips = Object.fromEntries((flag("roughMips", "") || "").split(",").filter(Boolean).map((x) => x.split("=")));   // --roughMips name=dir,name=dir: hand-made roughness mips for the head of that name (see below)
+const strandTile = Object.fromEntries((flag("strandTile", "") || "").split(",").filter(Boolean).map((x) => x.split("=")));   // --strandTile name=tile.json: kind tl1 (tools/strand_flow_trial.py): AT DRAW TIME ONLY the normal of the head of that name is leaned, after its normal picture, by the tile's slope along the direction of its point row _FLOW (c, metres across the strands) on the surface; the page's own patch of the material runs first and is left as it is; no file of src is touched
 const hisShader = process.argv.includes("--hisShader");   // his file is drawn by the built head's own material as the page patched it, his pictures put in; without it his file keeps its own material, which the page does not patch
 const settle = Number(flag("settle", "3"));   // see drawView: how many times more a still is drawn to bring the turn of the head to the one asked
 const onTop = process.argv.includes("--on-top");   // the turn put on top of what the page gives the head at that frame, in place of the head's whole turn in the room
@@ -240,12 +241,41 @@ try {
       }, { levels, man });
       folded.from = dir; if (!folded.on.length) throw new Error("no material " + man + "_clay_face with a normal picture to put the roughness mips on");
     }
+    let tiled = null;
+    if (strandTile[name]) {
+      const tile = JSON.parse(fs.readFileSync(strandTile[name], "utf8"));
+      tiled = await page.evaluate(({ tile }) => {
+        const T = window.__THREE_REF; const n = tile.slopes.length; const data = new Uint8Array(n * 4 * 4);
+        for (let y = 0; y < 4; y++) for (let x = 0; x < n; x++) { const v = Math.max(0, Math.min(255, Math.round((tile.slopes[x] * 0.5 + 0.5) * 255))); const o = (y * n + x) * 4; data[o] = v; data[o + 1] = v; data[o + 2] = v; data[o + 3] = 255; }
+        const tex = new T.DataTexture(data, n, 4, T.RGBAFormat, T.UnsignedByteType); tex.wrapS = T.RepeatWrapping; tex.wrapT = T.RepeatWrapping; tex.magFilter = T.LinearFilter; tex.minFilter = T.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.colorSpace = T.NoColorSpace; tex.needsUpdate = true;
+        const on = [];
+        window.__HV.head.traverse((o) => {
+          if (!o.isMesh || !o.geometry.attributes._flow) return;
+          const ms = Array.isArray(o.material) ? o.material : [o.material];
+          for (const m of ms) {
+            if (!m || m.__tiled) continue; m.__tiled = true; const old = m.onBeforeCompile; const oldKey = m.customProgramCacheKey;
+            m.onBeforeCompile = function (sh, r) {
+              if (old) old.call(this, sh, r);
+              if (!sh.fragmentShader.includes("#include <normal_fragment_maps>") || !sh.vertexShader.includes("#include <begin_vertex>")) throw new Error("the head's material has no place to lean the normal");
+              sh.uniforms.uStrandTile = { value: tex }; sh.uniforms.uStrandTileM = { value: tile.tileM }; sh.uniforms.uStrandSlope = { value: tile.maxSlope };
+              sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute float _flow;\nvarying float vStrandFlow;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvStrandFlow = _flow;");
+              sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vStrandFlow;\nuniform sampler2D uStrandTile;\nuniform float uStrandTileM;\nuniform float uStrandSlope;")
+                .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n{\n  vec3 sp_ = -vViewPosition; vec3 dpx_ = dFdx(sp_); vec3 dpy_ = dFdy(sp_); vec3 r1_ = cross(dpy_, normal); vec3 r2_ = cross(normal, dpx_); float det_ = dot(dpx_, r1_);\n  if (abs(det_) > 1e-14) {\n    vec3 gc_ = (dFdx(vStrandFlow) * r1_ + dFdy(vStrandFlow) * r2_) / det_;\n    float s_ = (texture2D(uStrandTile, vec2(vStrandFlow / uStrandTileM, 0.5)).r * 2.0 - 1.0) * uStrandSlope;\n    normal = normalize(normal - s_ * gc_);\n  }\n}");
+            };
+            m.customProgramCacheKey = function () { return (oldKey ? oldKey.call(this) : "") + "|strandTile"; };
+            m.needsUpdate = true; on.push({ draw: o.name, material: m.name, hadItsOwnPatch: Boolean(old), flowLeastMost: [o.geometry.attributes._flow.array.reduce((p, q) => Math.min(p, q), 1e9), o.geometry.attributes._flow.array.reduce((p, q) => Math.max(p, q), -1e9)] });
+          }
+        });
+        return { tileM: tile.tileM, maxSlope: tile.maxSlope, texels: n, on };
+      }, { tile });
+      tiled.from = strandTile[name]; tiled.sha256 = sha(strandTile[name]); if (!tiled.on.length) throw new Error("no draw of the head carries the point row _FLOW");
+    }
     for (const cam of (cams.length ? cams : [null])) for (const pose of (face ? ["rest", face.name] : ["rest"]).filter((q) => !posesOnly || posesOnly.includes(q))) {
       if (cam) await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim: cam.aim, fov: cam.fov });
       const heldOn = await page.evaluate(({ shapes }) => { window.__FACE = shapes; return window.__HELD; }, { shapes: pose === "rest" ? null : face.shapes });
       for (const v of views) {
         const r = await drawView(page, v); const f = cam ? `${out}/${name}.${tier}.${cam.name}.${pose}.${v.name}.png` : `${out}/${name}.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
-        record(f, { ...(cam ? { camera: { name: cam.name, placeM: place, aimM: cam.aim, fovDeg: cam.fov } } : {}), roughnessMipsPutOn: folded, normalLevelsPutOn: levelled, man, head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, cameraOfThisStill: cam, pose, faceHeld: pose === "rest" ? null : { ...face, onDraws: heldOn }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
+        record(f, { ...(cam ? { camera: { name: cam.name, placeM: place, aimM: cam.aim, fovDeg: cam.fov } } : {}), roughnessMipsPutOn: folded, normalLevelsPutOn: levelled, strandTilePutOn: tiled, man, head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, cameraOfThisStill: cam, pose, faceHeld: pose === "rest" ? null : { ...face, onDraws: heldOn }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
         console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, stills: r.stillsOfThisView, under: r.headUnderThePivot, errors: errors.length }));
       }
     }
