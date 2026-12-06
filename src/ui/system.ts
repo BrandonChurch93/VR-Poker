@@ -220,13 +220,13 @@ const getLineInfo = (lineId: string, startTick: number, endTick: number, c: Show
 /** Per-world caption placement state: active slide targets and last full pose-check signature so steady captions don't re-solve poses every tick. */
 interface WorldUiCache {
   slideTargets: Map<string, { target: Placement; startedTick: number }>;
+  softBlocked: Map<string, string>;
   lastCheckTick: number;
   headP: Vec3;
   headQ: Quat;
   actionsKey: string;
   linesKey: string;
   cardsSig: string;
-  pHandsSig: string;
   rankingOpenLinear: number;
   refusalTurnKey: string;
   refusalCount: number;
@@ -240,13 +240,13 @@ const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
   if (!c) {
     c = {
       slideTargets: new Map(),
+      softBlocked: new Map(),
       lastCheckTick: -999,
       headP: [0, 0, 0],
       headQ: [0, 0, 0, 1],
       actionsKey: "",
       linesKey: "",
       cardsSig: "",
-      pHandsSig: "",
       rankingOpenLinear: 0,
       refusalTurnKey: "",
       refusalCount: 0,
@@ -268,13 +268,13 @@ const init = (world: World, ctx: Ctx): void => {
   (world.ui as { rankingOpen?: number; refusalLine?: string | null; focus?: FocusRamp }).focus = { blend: 0, nearM: 1.25 };
   uiCacheMap.set(world, {
     slideTargets: new Map(),
+    softBlocked: new Map(),
     lastCheckTick: -999,
     headP: [0, 0, 0],
     headQ: [0, 0, 0, 1],
     actionsKey: "",
     linesKey: "",
     cardsSig: "",
-    pHandsSig: "",
     rankingOpenLinear: 0,
     refusalTurnKey: "",
     refusalCount: 0,
@@ -461,9 +461,6 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       const cardsSig = cards
         ? `${Math.round(cards.min[0] * 100)},${Math.round(cards.min[1] * 100)},${Math.round(cards.min[2] * 100)},${Math.round(cards.max[0] * 100)},${Math.round(cards.max[1] * 100)},${Math.round(cards.max[2] * 100)}`
         : "";
-      const lw = world.hands.left?.wrist?.p;
-      const rw = world.hands.right?.wrist?.p;
-      const pHandsSig = `${lw ? `${Math.round(lw[0] * 40)},${Math.round(lw[1] * 40)},${Math.round(lw[2] * 40)}` : ""}|${rw ? `${Math.round(rw[0] * 40)},${Math.round(rw[1] * 40)},${Math.round(rw[2] * 40)}` : ""}`;
       const checkInterval = anyActing ? 3 : 6;
       const needCheck =
         !allPlaced ||
@@ -472,7 +469,6 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         linesKey !== cache.linesKey ||
         actionsKey !== cache.actionsKey ||
         cardsSig !== cache.cardsSig ||
-        pHandsSig !== cache.pHandsSig ||
         tick - cache.lastCheckTick >= checkInterval;
 
       if (!needCheck) {
@@ -484,7 +480,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         cache.actionsKey = actionsKey;
         cache.linesKey = linesKey;
         cache.cardsSig = cardsSig;
-        cache.pHandsSig = pHandsSig;
+
+        const softBlocked = cache.softBlocked;
 
         // The view that is drawn: the head of this tick, as the capture aims its camera (Decision B29).
         const eyes = eyesView(inputs.head, c);
@@ -509,10 +506,11 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             heightCaps: a.maxH,
           },
         }));
-        // Prune slide targets for lines no longer speaking.
-        if (slideTargets.size > 0) {
+        // Prune slide targets and softBlocked state for lines no longer speaking.
+        if (slideTargets.size > 0 || softBlocked.size > 0) {
           const activeIds = new Set(due.map((d) => d.caption.lineId));
           for (const id of slideTargets.keys()) if (!activeIds.has(id)) slideTargets.delete(id);
+          for (const id of softBlocked.keys()) if (!activeIds.has(id)) softBlocked.delete(id);
         }
         // A caption stays where it hangs in the room. It is hung again only when it would leave the view
         // or come to lie over a face, the cards or another caption, or when its words change.
@@ -520,7 +518,11 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         const kept = new Map<Caption, NonNullable<Caption["place"]>>();
         for (const d of due) {
           const old = d.caption.place;
-          if (old && stillGood({ ...d.input, taken }, old)) {
+          const allowSoft = softBlocked.has(d.caption.lineId);
+          if (
+            old &&
+            stillGood({ ...d.input, softObstacles: allowSoft ? [] : d.input.softObstacles, taken }, old)
+          ) {
             taken.push(boxOfPlacement(old));
             slideTargets.delete(d.caption.lineId);
           } else {
@@ -536,22 +538,33 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             // only re-run `placeCaption` when the caption first comes up or its target is no longer clear.
             let found: Placement;
             let slideSince = cached ? cached.startedTick : tick;
-            if (cached && !cached.target.forced && stillGood({ ...d.input, taken }, cached.target)) {
+            if (
+              cached &&
+              !cached.target.forced &&
+              stillGood({ ...d.input, softObstacles: cached.target.softHit ? [] : d.input.softObstacles, taken }, cached.target)
+            ) {
               found = cached.target;
             } else {
               found = placeCaption({ ...d.input, taken }, c);
               if (!found.forced) slideTargets.set(d.caption.lineId, { target: found, startedTick: slideSince });
               else slideTargets.delete(d.caption.lineId);
             }
-            if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
-            else if (old && stillInView(d.input.view, old)) {
-              const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
-              d.caption.place = stillGood({ ...d.input, taken }, stepped)
-                ? stepped
-                : { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
-            } else {
+            if (found.softHit) softBlocked.set(d.caption.lineId, "1");
+            else softBlocked.delete(d.caption.lineId);
+            if ((found.forced || found.softHit) && old && stillGood({ ...d.input, softObstacles: [], taken }, old)) {
               slideTargets.delete(d.caption.lineId);
-              d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
+              d.caption.place = old;
+            } else if (old && stillInView(d.input.view, old)) {
+              const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
+              const arrived =
+                Math.hypot(stepped.p[0] - found.p[0], stepped.p[1] - found.p[1], stepped.p[2] - found.p[2]) < 1e-3;
+              if (arrived || !stillGood({ ...d.input, softObstacles: found.softHit ? [] : d.input.softObstacles, taken }, stepped)) {
+                d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
+              } else {
+                d.caption.place = stepped;
+              }
+            } else {
+              d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
             }
             taken.push(boxOfPlacement(d.caption.place));
           }
