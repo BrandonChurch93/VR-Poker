@@ -313,6 +313,16 @@ const fanPlaces = (cards: readonly Thing[], mid: Flat): Flat[] => {
  * ranking card asked nearer its own place than RANKING_PLACE_NEAR_M is answered its place, where release
  * lays it turned as it lay there (rankingHomeFrom), when that place is free.
  * Nothing is remembered and nothing is moved by this. null: no such thing, or no free place on the felt.
+ *
+ * `roomM`, FOR A THING THAT WILL BE SENT (the lead's B1711 (1) and (2), Dec 6, 2026: "A thing that will be SENT
+ * is given a place with room about it; a place under 6 mm long on the stroke's line is no place to send to";
+ * "the margin as you named it, one argument in metres added to each clearance the call reads, 0 by default so
+ * that every call of today answers as today"). Over 0, the answer is a place where the thing stays and stays
+ * at every place within `roomM` of it too: each clearance read is that much greater (the 5 mm, the let-go's
+ * LANDING.clearM, the felt's edge, the way past the player's line for the roll and the keys), a stack or a
+ * pile bars the place as a standing thing does (letgo.ts, freeBesideStanding), and no place is answered for
+ * being the thing's own home or the ranking card's place (there the thing stays, but not beside it). The
+ * ranking card is answered no place within `roomM` of where release would lay it at its own place.
  */
 const FAN_ROW_EDGE_M = 0.005;
 /**
@@ -336,7 +346,8 @@ export const fanRowOutline = (): Flat[] => {
   }
   return [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([a, b]): Flat => [a! * u[0] + b! * v[0], a! * u[1] + b! * v[1]]);
 };
-export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [number, number]): [number, number] | null => {
+export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM = 0): [number, number] | null => {
+  const room = Number.isFinite(roomM) && roomM > 0 ? roomM : 0;
   if (id === FAN_ID) {
     const held = playersFan(things);
     const cards = (held.length > 0 ? held : cardsOf(things).filter((t) => t.data.seat === "You" && spotOf(t) === "row")).sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
@@ -346,7 +357,7 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
       if (!asked && Math.abs(Math.hypot(mid[0] - ROWS.You.at[0], mid[1] - ROWS.You.at[1]) - OWN_ROW_NEAR_M) < FAN_ROW_EDGE_M) return null;
       return fanPlaces(cards, mid).map((p, i): Thing => ({ ...cards[i]!, p: [p[0], TABLE.feltY, p[1]], q: lying }));
     };
-    return freeBesideStanding(things.list, new Set(cards.map((t) => t.id)), laid, [at[0], at[1]]);
+    return freeBesideStanding(things.list, new Set(cards.map((t) => t.id)), laid, [at[0], at[1]], { roomM: room });
   }
   const t = thingById(things, id);
   if (!t) return null;
@@ -360,7 +371,7 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
     return !!h && Math.hypot(g.p[0] - h.at[0], g.p[2] - h.at[1]) <= OWN_PLACE_M;
   };
   const keptFree = [fanRowOutline()];
-  const rankingHome = rankingHomeFrom(things, t, at[0], at[1]);
+  const rankingHome = room > 0 ? null : rankingHomeFrom(things, t, at[0], at[1]);
   if (rankingHome) {
     const there: Thing = { ...t, p: [rankingHome.at[0], t.p[1], rankingHome.at[1]], q: rankingHome.q };
     const atHome = freeBesideStanding(things.list, new Set([t.id]), (_mid, asked) => (asked ? [there] : null), [rankingHome.at[0], rankingHome.at[1]], { keptFree, askedOnly: true, atItsHome });
@@ -374,26 +385,33 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
   const ownHome = (): Flat | null => (home ? freeBesideStanding(things.list, only, laid, [home.at[0], home.at[1]], { keptFree, askedOnly: true, atItsHome }) : null);
   const farFromHome = home ? Math.hypot(at[0] - home.at[0], at[1] - home.at[1]) : Infinity;
   if (!isLetGoThing(t)) {
-    if (farFromHome <= OWN_PLACE_M) {
+    if (room === 0 && farFromHome <= OWN_PLACE_M) {
       const atHome = ownHome();
       if (atHome) return atHome;
     }
-    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree });
+    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room });
   }
   // One of the five let-go things (B1658, 1): only a place where the let-go leaves it. Asked within 1 mm of
   // its home, its home. Else the asked place where it stays; else the nearer of its home (where a thing let
   // go that may not stay is sent) and the nearest place beside the asked one where it stays.
-  if (farFromHome <= HOME_ASKED_M) {
+  if (room === 0 && farFromHome <= HOME_ASKED_M) {
     const atHome = ownHome();
     if (atHome) return atHome;
   }
-  const leaves = letGoShortAt(things.list, t);
+  const leaves = letGoShortAt(things.list, t, room);
   // The ranking card let go gently nearer its place than RANKING_PLACE_NEAR_M is laid at its place (layRankingHome): it stays nowhere else that near.
-  const short = (g: Thing): number => leaves(g) || (rankingHomeFrom(things, t, g.p[0], g.p[2]) === null ? 0 : SHORT_UNREAD);
-  const asked = freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, askedOnly: true, short });
+  // With room asked for: nor at a place with such a place within `room` of it (read at the place and at 8 points about it).
+  const laidHomeFrom = (x: number, z: number): boolean => {
+    if (rankingHomeFrom(things, t, x, z) !== null) return true;
+    if (room === 0 || t.kind !== "ranking_card" || !home || Math.hypot(x - home.at[0], z - home.at[1]) >= RANKING_PLACE_NEAR_M + room) return false;
+    for (let k = 0; k < 8; k++) if (rankingHomeFrom(things, t, x + room * Math.cos((k * Math.PI) / 4), z + room * Math.sin((k * Math.PI) / 4)) !== null) return true;
+    return false;
+  };
+  const short = (g: Thing): number => leaves(g) || (laidHomeFrom(g.p[0], g.p[2]) ? SHORT_UNREAD : 0);
+  const asked = freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, askedOnly: true, short, roomM: room });
   if (asked) return asked;
-  const atHome = ownHome();
-  return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, withinM: atHome ? farFromHome : Infinity }) ?? atHome;
+  const atHome = room === 0 ? ownHome() : null;
+  return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, withinM: atHome ? farFromHome : Infinity, roomM: room }) ?? atHome;
 };
 
 /**

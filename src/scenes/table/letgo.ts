@@ -398,27 +398,32 @@ export const liesFree = (list: readonly Thing[], t: Thing): boolean => {
  * and the keys; SHORT_UNREAD where that is not read), so that a search need not read those places.
  * Its own home is not read here: at its home a thing stays (stepLetGoRest), and the call reads that place
  * itself. What lies on the table is read once, when the reading is made.
+ * `roomM` (the lead's B1711 (2), Dec 6, 2026: "one argument in metres added to each clearance the call reads,
+ * 0 by default so that every call of today answers as today"): the reading is 0 only where the thing is left
+ * at `there` and at every place within `roomM` of it: LANDING.clearM and `roomM` clear, the whole of it `roomM`
+ * inside the felt's edge; and past the player's line the roll and the keys stay only where the place is past
+ * it by `roomM` or more (nearer the line than that, it must be clear as on the player's side).
  */
 export const SHORT_UNREAD = 1e-9;
-export const letGoShortAt = (list: readonly Thing[], t: Thing): ((there: Thing) => number) => {
+export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0): ((there: Thing) => number) => {
   const blockers = blockersOf(list, false, new Set([t.id]));
   const hisToMove = t.kind === "roll" || t.kind === "keys";
   const f = SEATS.You.facing;
-  const want = LANDING.clearM - 1e-6;
+  const want = LANDING.clearM + roomM - 1e-6;
   return (there: Thing): number => {
     const x = there.p[0];
     const z = there.p[2];
-    if (hisToMove && isPastLineOf("You", [x, z])) return 0;
+    // How far it is to the nearest place past his line (under 0: past it by that much), where the roll and the keys stay whatever lies there.
+    const toLine = hisToMove ? Math.min(Math.hypot(x, z) - LINE.radius, (-f[0] * x - f[1] * z) / Math.hypot(f[0], f[1])) : Infinity;
+    if (hisToMove && (roomM > 0 ? toLine <= -roomM : isPastLineOf("You", [x, z]))) return 0;
     if (groundAt(x, z).name !== "felt") return SHORT_UNREAD;
     const poly = footprintOf(there);
-    for (const p of poly) if (Math.hypot(p[0], p[1]) > TABLE.feltRadius + 1e-6) return SHORT_UNREAD;
+    for (const p of poly) if (Math.hypot(p[0], p[1]) > TABLE.feltRadius - roomM + 1e-6) return SHORT_UNREAD;
     const r = reachOf(there);
-    if (!isFlat(there) && !onFelt(x, z, r)) return SHORT_UNREAD;
+    if (!isFlat(there) && !onFelt(x, z, r + roomM)) return SHORT_UNREAD;
     const gap = leastGapTo(poly, [x, z], r, blockers, want);
     if (gap >= want) return 0;
-    // How far it is to the nearest place past his line, where the roll and the keys stay whatever lies there.
-    const toLine = hisToMove ? Math.min(Math.hypot(x, z) - LINE.radius, (-f[0] * x - f[1] * z) / Math.hypot(f[0], f[1])) : Infinity;
-    return Math.max(SHORT_UNREAD, Math.min(want - gap, toLine));
+    return Math.max(SHORT_UNREAD, Math.min(want - gap, toLine + roomM));
   };
 };
 /** The free place nearest `near` for `t` turned `q`: on the grid, the whole of it on the felt, LANDING.clearM (and a little) clear of everything. */
@@ -486,6 +491,14 @@ const LAY_TIE_M = 1e-9;
  * within which no place is one it is left at. Those places are marked on a grid of the rings' own step and
  * not read again: the answer is the same as with every point read, in fewer readings. `withinM`: no ring
  * farther than this is read.
+ * `roomM` (the lead's B1711 (2), Dec 6, 2026: "A thing that will be SENT is given a place with room about it";
+ * "one argument in metres added to each clearance the call reads, 0 by default so that every call of today
+ * answers as today"): over 0, it is added to the 5 mm (and to the rest gap of a thing at its home), and a free
+ * place lies that much farther inside the felt's edge, the asked place too. And one thing more is read as
+ * standing then: every flat thing whose top is LET_GO.pileM over the felt or more (a stack, a pile). A sent
+ * thing slides on the felt and such a thing stops its way (slideBack, B357); laid with its edge over a pile
+ * the thing slid off it and was sent home (MEASURED: the keys asked for (0.44, 0) were answered a place over
+ * Donnie's piles, and at 5 of 8 points 10 mm about it they went home, 786 to 805 mm).
  */
 export interface FreeBeside {
   /** Outlines kept free of the laid thing (the fan's row). */
@@ -498,9 +511,13 @@ export interface FreeBeside {
   short?: (laid: Thing) => number;
   /** No ring farther from the asked place than this is read. */
   withinM?: number;
+  /** Room about the place, metres (B1711, 2): added to each clearance, and piles are read as standing. 0 when left out. */
+  roomM?: number;
 }
 export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat, opts: FreeBeside = {}): Flat | null => {
   const { keptFree = [], askedOnly = false, atItsHome, short, withinM = Infinity } = opts;
+  const room = Number.isFinite(opts.roomM) && opts.roomM! > 0 ? opts.roomM! : 0;
+  const lay = LAY_CLEAR_M + room;
   const standing: Blocker[] = [];
   /** For the asked place when it is the thing's own home: the standing things away from their homes, and those at home. */
   const away: Blocker[] = [];
@@ -519,14 +536,15 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
     const home = atItsHome ? atItsHome(g) : false;
     every.push({ g, kind, r: reach, home });
     if (isLow(g.kind)) low.push({ card: g, r: reach, home });
-    if (isFlat(g)) continue;
+    // What lies flat does not bar a laid thing; with room asked for, a pile does (a sent thing slides on the felt).
+    if (isFlat(g) && (room === 0 || isLow(g.kind) || g.p[1] + halfOf(g) - groundAt(g.p[0], g.p[2]).y < LET_GO.pileM)) continue;
     const poly = footprintOf(g);
     const c: Flat = [g.p[0], g.p[2]];
     standing.push({ what: g.id, poly, c, r: Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) });
     (home ? homed : away).push(standing[standing.length - 1]!);
   }
   /** How clear of a thing the laid thing lies: 5 mm, or the rest gap of a thing at its home when the asked place is the laid thing's own home. */
-  const clearOf = (asked: boolean, home: boolean): number => (asked && home ? REST_CLEAR_M : LAY_CLEAR_M) - LAY_TIE_M;
+  const clearOf = (asked: boolean, home: boolean): number => (asked && home ? REST_CLEAR_M : LAY_CLEAR_M) + room - LAY_TIE_M;
   /** 0 when the place is free; else over 0 (the length `short` gives, SHORT_UNREAD from every other bar). */
   const lack = (x: number, z: number, asked: boolean): number => {
     const laid = laidAt([x, z], asked);
@@ -538,7 +556,7 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       let r = 0;
       for (const p of poly) {
         r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
-        if (Math.hypot(p[0], p[1]) > TABLE.feltRadius - (asked ? 0 : LET_GO.edgeM)) return SHORT_UNREAD;
+        if (Math.hypot(p[0], p[1]) > TABLE.feltRadius - (asked ? 0 : LET_GO.edgeM) - room) return SHORT_UNREAD;
       }
       // Read first: it says how far about this place need not be read at all.
       if (short) {
@@ -546,16 +564,16 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
         if (far > 0) return laid.length > 1 ? SHORT_UNREAD : far;
       }
       if (asked && atItsHome) {
-        if (leastGapTo(poly, c, r, away, LAY_CLEAR_M) < clearOf(true, false) || leastGapTo(poly, c, r, homed, REST_CLEAR_M) < clearOf(true, true)) return SHORT_UNREAD;
-      } else if (leastGapTo(poly, c, r, standing, LAY_CLEAR_M) < LAY_CLEAR_M - LAY_TIE_M) return SHORT_UNREAD;
+        if (leastGapTo(poly, c, r, away, lay) < clearOf(true, false) || leastGapTo(poly, c, r, homed, REST_CLEAR_M + room) < clearOf(true, true)) return SHORT_UNREAD;
+      } else if (leastGapTo(poly, c, r, standing, lay) < lay - LAY_TIE_M) return SHORT_UNREAD;
       if (isLow(t.kind)) {
         for (const e of every) {
-          if (Math.hypot(e.g.p[0] - c[0], e.g.p[2] - c[1]) > r + e.r + 2 * LAY_CLEAR_M) continue;
+          if (Math.hypot(e.g.p[0] - c[0], e.g.p[2] - c[1]) > r + e.r + 2 * lay) continue;
           if (!clearOfCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], clearOf(asked, e.home))) return SHORT_UNREAD;
         }
       } else {
         for (const l of low) {
-          if (Math.hypot(l.card.p[0] - c[0], l.card.p[2] - c[1]) > r + l.r + 2 * LAY_CLEAR_M) continue;
+          if (Math.hypot(l.card.p[0] - c[0], l.card.p[2] - c[1]) > r + l.r + 2 * lay) continue;
           if (!clearOfCard(l.card, l.card.p[0], l.card.p[2], t, kind, c[0], c[1], clearOf(asked, l.home)) && gapToCard(l.card, t, kind, c[0], c[1]) < clearOf(asked, l.home)) return SHORT_UNREAD;
         }
       }
