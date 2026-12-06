@@ -2410,3 +2410,12 @@ against the pictures: the badge OWNED is 33 px wide in the picture (33.7 compute
   beside it. Beside the picture there are 85.7 px of the canvas (49.1 in Bad ideas): OWNED at 1.4 times fits there, OWNED x2 does not at
   the size it is now (0.95; 0.62 in Bad ideas).
 What still differs from the plan: whether a reader reads the badge at 5 px is UNKNOWN (the lead's reader's); a larger type is his to rule.
+
+## 2:49 PM MT, Dec 6 — SHORT and the BUY that cannot be pressed are reached by presses after all (pipeline/look/bench/shop_pass62)
+
+A correction of 2:32 PM: SHORT in the grid and the struck BUY of an opened tile need no preset night. Tool f792fdfb (capture.mjs, the
+plate set): on the night's first ticks five other things are bought by presses, dearest first (boombox, camera, extinguisher, bottle
+rocket, clippers: $190 of $200), and the whiskey at $20 is then short. MEASURED on the scratch 18cfd2136cb7c19d26471c6bac90b9e3bbd38b72
+(7a3d739b with f792fdfb, clean tree): tsc 0; tests/shop.* 55 files, 652 of 652, 0 expected failures, 247.63 s. Drawn from it, zero
+changes: 8 pictures, 0 errors; the two new ones kept as the tool's PNGs (card.plate.short.grid, card.plate.short.tile). NO MONEY and
+TABLE'S FULL stay undrawn: each shows for 3 s after an order leaves the line, which no press brings about in the held take.
