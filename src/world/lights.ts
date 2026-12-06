@@ -434,6 +434,9 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const menHandsSeen = new WeakSet<THREE.Material>();
   let menHandsTaggedCount = 0;
   let menHandsScanCalls = 0;
+  const heldCardSeen = new WeakSet<THREE.Material>();
+  let heldCardTaggedCount = 0;
+  let heldCardScanCalls = 0;
   const uMenHandsTint = { value: 0 };
   const HEAD_WRAP_BY_MAT: Record<string, number> = {
     donnie_clay_face: 0.05,
@@ -989,6 +992,42 @@ if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
     }
     menHandsScanCalls++;
     uMenHandsTint.value = !MEN_HANDS_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
+    if (heldCardTaggedCount < 3 && (heldCardScanCalls < 4 || heldCardScanCalls % 30 === 0)) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh || o.name !== "every card") return;
+        const m = o as THREE.Mesh;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || heldCardSeen.has(mat)) continue;
+          heldCardSeen.add(mat);
+          heldCardTaggedCount++;
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|heldCardYouV1`;
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.uniforms.uHeldCardFillYou = HELD_CARD_FILL_YOU_UNIFORM;
+            shader.uniforms.uHeldCardFillYouFrom = HELD_CARD_FILL_YOU_FROM_UNIFORM;
+            shader.vertexShader = shader.vertexShader
+              .replace("#include <common>", "#include <common>\nvarying vec3 vHeldCardWorldPos;\nvarying vec3 vHeldCardWorldNormal;")
+              .replace(
+                "#include <worldpos_vertex>",
+                "#include <worldpos_vertex>\n{\n  vec4 hcWp = vec4(transformed, 1.0);\n  vec3 hcWn = objectNormal;\n  #ifdef USE_INSTANCING\n    hcWp = instanceMatrix * hcWp;\n    hcWn = mat3(instanceMatrix) * hcWn;\n  #endif\n  vHeldCardWorldPos = (modelMatrix * hcWp).xyz;\n  vHeldCardWorldNormal = normalize(mat3(modelMatrix) * hcWn);\n}",
+              );
+            shader.fragmentShader = shader.fragmentShader
+              .replace("#include <common>", "#include <common>\nuniform vec3 uHeldCardFillYou;\nuniform vec3 uHeldCardFillYouFrom;\nvarying vec3 vHeldCardWorldPos;\nvarying vec3 vHeldCardWorldNormal;")
+              .replace(
+                "#include <lights_fragment_end>",
+                "#include <lights_fragment_end>\n{\n  float hcRaised = smoothstep(0.90, 0.96, vHeldCardWorldPos.y) * smoothstep(0.18, 0.30, vHeldCardWorldPos.z);\n  float hcFacing = smoothstep(0.05, 0.35, vHeldCardWorldNormal.z);\n  float hcFaceUv = 1.0;\n  #ifdef USE_MAP\n    hcFaceUv = step(0.33, vMapUv.y);\n  #endif\n  float hcMask = hcRaised * hcFacing * hcFaceUv;\n  if (hcMask > 0.001) {\n    vec3 hcDir = normalize(uHeldCardFillYouFrom - vHeldCardWorldPos);\n    float hcGrad = 0.72 + 0.28 * clamp(dot(normalize(vHeldCardWorldNormal), hcDir), 0.0, 1.0);\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * uHeldCardFillYou * (hcMask * hcGrad * 0.26);\n  }\n}",
+              );
+          };
+          mat.needsUpdate = true;
+        }
+      });
+    }
+    heldCardScanCalls++;
   };
   return { group, lamp, wide, men, neon, eyePoint, set };
 };
