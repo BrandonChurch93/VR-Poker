@@ -1,0 +1,3147 @@
+{
+ "commit": "b9d43daab44dfa49c7b0eb8b25a48b8285e02632",
+ "changes": 0,
+ "jpegQuality": 90,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "picture": "1cfeeee7_rough_the_three_mens_eyes_from_the_seat_x6_frame_0_of_hand_before_draw_the_pages_own_look_rows_donnie_sal_vince_columns_eyeBlink_0_0_5_1_at_07542430_then_0_0_5_1_at_1cfeeee7.jpg",
+ "sha256": "2055dd91c62ed8dc620dac710c94a8068788cc76dd73e47af2801624f28e391c",
+ "tier": "rough",
+ "what": "the three men's eyes on the game's own page from the seat (0, 1.25, 0.898), each camera aimed at the middle between the man's two eyeballs, at frame 0 of hand.before-draw (the page's own look and head turn of that frame); the face the page laid, with eyeBlinkLeft and eyeBlinkRight set to the column's value, laid again by the page's own applyFace. Rows top to bottom: Donnie, Sal, Vince. Columns left to right: eyeBlink 0, 0.5, 1 on the checkout of 'before', then 0, 0.5, 1 on the checkout of 'after'. Each cell the still's own px, nothing scaled, nothing written on the picture.",
+ "noLaughStandsInIt": true,
+ "theLook": "the page's own of frame 0 at each checkout",
+ "theEyesDart": "as the page gives it at frame 0; not set by this tool",
+ "before": {
+  "checkoutCommit": "075424306d5776be00215e1f16e3d00cbfca64b4"
+ },
+ "after": {
+  "checkoutCommit": "1cfeeee7d2500efd64998519382f9b7b23191515"
+ },
+ "boxPx": [
+  780,
+  320
+ ],
+ "light": "the game's own light at each checkout's commit; skin, eye white and hair colour from the seat are the light's",
+ "theReadersRowsAtItsOwnFieldOfView": {
+  "tool": "Donnie's head's builder's floor_rows.py and eye_seen.py, as they stand on agent/head-donnie at 5a67929f, unchanged; read on the stills of the folders given by --rows3x (the reader's own 17 degrees)",
+  "rows": {
+   "before": [
+    {
+     "still": "donnie.rough.blinkLaid0.png",
+     "man": "donnie",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid0",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0,
+      "eyeBlinkRight": 0
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       672.8,
+       356
+      ],
+      "box": [
+       621,
+       349,
+       659,
+       377
+      ],
+      "openPx": 665,
+      "tallPx": 28,
+      "widePx": 37,
+      "darkPx": 128,
+      "darkShare": 0.192,
+      "whiteAboveTheDiscPx": 29,
+      "whiteAboveTheDiscMostInOneColumnPx": 10,
+      "restsMeanLuminance": 98.7
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       609.3,
+       363.7
+      ],
+      "box": [
+       623,
+       342,
+       623,
+       342
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 76.9
+     }
+    },
+    {
+     "still": "donnie.rough.blinkLaid0_5.png",
+     "man": "donnie",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid0_5",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0.5,
+      "eyeBlinkRight": 0.5
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       672.8,
+       356
+      ],
+      "box": [
+       622,
+       358,
+       656,
+       372
+      ],
+      "openPx": 327,
+      "tallPx": 15,
+      "widePx": 34,
+      "darkPx": 82,
+      "darkShare": 0.251,
+      "whiteAboveTheDiscPx": 1,
+      "whiteAboveTheDiscMostInOneColumnPx": 1,
+      "restsMeanLuminance": 94.6
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       609.3,
+       363.7
+      ],
+      "box": [
+       622,
+       358,
+       656,
+       372
+      ],
+      "openPx": 327,
+      "tallPx": 15,
+      "widePx": 34,
+      "darkPx": 82,
+      "darkShare": 0.251,
+      "whiteAboveTheDiscPx": 1,
+      "whiteAboveTheDiscMostInOneColumnPx": 1,
+      "restsMeanLuminance": 94.6
+     }
+    },
+    {
+     "still": "donnie.rough.blinkLaid1.png",
+     "man": "donnie",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid1",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       672.8,
+       356
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       609.3,
+       363.7
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     }
+    },
+    {
+     "still": "donnie.rough.floorAsThePageGives.png",
+     "man": "donnie",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "floorAsThePageGives",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0.1905,
+      "eyeBlinkRight": 0.1905
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       672.8,
+       356
+      ],
+      "box": [
+       621,
+       353,
+       658,
+       375
+      ],
+      "openPx": 532,
+      "tallPx": 23,
+      "widePx": 36,
+      "darkPx": 116,
+      "darkShare": 0.218,
+      "whiteAboveTheDiscPx": 10,
+      "whiteAboveTheDiscMostInOneColumnPx": 6,
+      "restsMeanLuminance": 94.0
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       609.3,
+       363.7
+      ],
+      "box": [
+       621,
+       353,
+       658,
+       375
+      ],
+      "openPx": 532,
+      "tallPx": 23,
+      "widePx": 36,
+      "darkPx": 116,
+      "darkShare": 0.218,
+      "whiteAboveTheDiscPx": 10,
+      "whiteAboveTheDiscMostInOneColumnPx": 6,
+      "restsMeanLuminance": 94.0
+     }
+    },
+    {
+     "still": "donnie.rough.fullBlink.png",
+     "man": "donnie",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "fullBlink",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       672.8,
+       356
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       609.3,
+       363.7
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     }
+    },
+    {
+     "still": "sal.rough.blinkLaid0.png",
+     "man": "sal",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid0",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0,
+      "eyeBlinkRight": 0
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       742.7,
+       359.5
+      ],
+      "box": [
+       708,
+       379,
+       789,
+       403
+      ],
+      "openPx": 1199,
+      "tallPx": 21,
+      "widePx": 77,
+      "darkPx": 712,
+      "darkShare": 0.594,
+      "whiteAboveTheDiscPx": 14,
+      "whiteAboveTheDiscMostInOneColumnPx": 4,
+      "restsMeanLuminance": 75.2
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       537.6,
+       360.5
+      ],
+      "box": [
+       491,
+       377,
+       572,
+       405
+      ],
+      "openPx": 1472,
+      "tallPx": 25,
+      "widePx": 76,
+      "darkPx": 903,
+      "darkShare": 0.613,
+      "whiteAboveTheDiscPx": 37,
+      "whiteAboveTheDiscMostInOneColumnPx": 6,
+      "restsMeanLuminance": 70.7
+     }
+    },
+    {
+     "still": "sal.rough.blinkLaid0_5.png",
+     "man": "sal",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid0_5",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0.5,
+      "eyeBlinkRight": 0.5
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       742.7,
+       359.5
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       537.6,
+       360.5
+      ],
+      "box": [
+       502,
+       395,
+       549,
+       405
+      ],
+      "openPx": 154,
+      "tallPx": 5,
+      "widePx": 31,
+      "darkPx": 97,
+      "darkShare": 0.63,
+      "whiteAboveTheDiscPx": 4,
+      "whiteAboveTheDiscMostInOneColumnPx": 1,
+      "restsMeanLuminance": 72.7
+     }
+    },
+    {
+     "still": "sal.rough.blinkLaid1.png",
+     "man": "sal",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid1",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       742.7,
+       359.5
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       537.6,
+       360.5
+      ],
+      "box": [
+       485,
+       356,
+       485,
+       356
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 1,
+      "darkShare": 1.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": null
+     }
+    },
+    {
+     "still": "sal.rough.floorAsThePageGives.png",
+     "man": "sal",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "floorAsThePageGives",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0.35,
+      "eyeBlinkRight": 0.35
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       742.7,
+       359.5
+      ],
+      "box": [
+       711,
+       387,
+       783,
+       403
+      ],
+      "openPx": 302,
+      "tallPx": 6,
+      "widePx": 44,
+      "darkPx": 184,
+      "darkShare": 0.609,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 76.6
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       537.6,
+       360.5
+      ],
+      "box": [
+       498,
+       388,
+       567,
+       405
+      ],
+      "openPx": 535,
+      "tallPx": 11,
+      "widePx": 63,
+      "darkPx": 331,
+      "darkShare": 0.619,
+      "whiteAboveTheDiscPx": 1,
+      "whiteAboveTheDiscMostInOneColumnPx": 1,
+      "restsMeanLuminance": 73.7
+     }
+    },
+    {
+     "still": "sal.rough.fullBlink.png",
+     "man": "sal",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "fullBlink",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       742.7,
+       359.5
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       537.6,
+       360.5
+      ],
+      "box": [
+       485,
+       356,
+       485,
+       356
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 1,
+      "darkShare": 1.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": null
+     }
+    },
+    {
+     "still": "vince.rough.blinkLaid0.png",
+     "man": "vince",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid0",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0,
+      "eyeBlinkRight": 0
+     },
+     "nearEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       575.3,
+       355.9
+      ],
+      "box": [
+       547,
+       369,
+       631,
+       400
+      ],
+      "openPx": 1147,
+      "tallPx": 24,
+      "widePx": 71,
+      "darkPx": 401,
+      "darkShare": 0.35,
+      "whiteAboveTheDiscPx": 32,
+      "whiteAboveTheDiscMostInOneColumnPx": 12,
+      "restsMeanLuminance": 79.9
+     },
+     "farEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       700.2,
+       363.8
+      ],
+      "box": [
+       754,
+       348,
+       754,
+       348
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 155.2
+     }
+    },
+    {
+     "still": "vince.rough.blinkLaid0_5.png",
+     "man": "vince",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid0_5",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0.5,
+      "eyeBlinkRight": 0.5
+     },
+     "nearEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       575.3,
+       355.9
+      ],
+      "box": [
+       570,
+       387,
+       611,
+       400
+      ],
+      "openPx": 146,
+      "tallPx": 5,
+      "widePx": 20,
+      "darkPx": 35,
+      "darkShare": 0.24,
+      "whiteAboveTheDiscPx": 1,
+      "whiteAboveTheDiscMostInOneColumnPx": 1,
+      "restsMeanLuminance": 106.7
+     },
+     "farEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       700.2,
+       363.8
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     }
+    },
+    {
+     "still": "vince.rough.blinkLaid1.png",
+     "man": "vince",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid1",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "nearEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       575.3,
+       355.9
+      ],
+      "box": [
+       596,
+       393,
+       596,
+       393
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 95.7
+     },
+     "farEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       700.2,
+       363.8
+      ],
+      "box": [
+       754,
+       348,
+       754,
+       348
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 156.3
+     }
+    },
+    {
+     "still": "vince.rough.floorAsThePageGives.png",
+     "man": "vince",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "floorAsThePageGives",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0.35,
+      "eyeBlinkRight": 0.35
+     },
+     "nearEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       575.3,
+       355.9
+      ],
+      "box": [
+       562,
+       382,
+       562,
+       382
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 78.7
+     },
+     "farEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       700.2,
+       363.8
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     }
+    },
+    {
+     "still": "vince.rough.fullBlink.png",
+     "man": "vince",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "fullBlink",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "nearEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       575.3,
+       355.9
+      ],
+      "box": [
+       596,
+       393,
+       596,
+       393
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 95.7
+     },
+     "farEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       700.2,
+       363.8
+      ],
+      "box": [
+       754,
+       348,
+       754,
+       348
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 156.3
+     }
+    }
+   ],
+   "after": [
+    {
+     "still": "donnie.rough.blinkLaid0.png",
+     "man": "donnie",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid0",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0,
+      "eyeBlinkRight": 0
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       672.8,
+       356
+      ],
+      "box": [
+       621,
+       349,
+       659,
+       377
+      ],
+      "openPx": 665,
+      "tallPx": 28,
+      "widePx": 37,
+      "darkPx": 128,
+      "darkShare": 0.192,
+      "whiteAboveTheDiscPx": 29,
+      "whiteAboveTheDiscMostInOneColumnPx": 10,
+      "restsMeanLuminance": 98.7
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       609.3,
+       363.7
+      ],
+      "box": [
+       623,
+       342,
+       623,
+       342
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 76.9
+     }
+    },
+    {
+     "still": "donnie.rough.blinkLaid0_5.png",
+     "man": "donnie",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid0_5",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0.5,
+      "eyeBlinkRight": 0.5
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       672.8,
+       356
+      ],
+      "box": [
+       622,
+       359,
+       658,
+       372
+      ],
+      "openPx": 341,
+      "tallPx": 14,
+      "widePx": 36,
+      "darkPx": 79,
+      "darkShare": 0.232,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 92.6
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       609.3,
+       363.7
+      ],
+      "box": [
+       622,
+       359,
+       658,
+       372
+      ],
+      "openPx": 341,
+      "tallPx": 14,
+      "widePx": 36,
+      "darkPx": 79,
+      "darkShare": 0.232,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 92.6
+     }
+    },
+    {
+     "still": "donnie.rough.blinkLaid1.png",
+     "man": "donnie",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid1",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       672.8,
+       356
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       609.3,
+       363.7
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     }
+    },
+    {
+     "still": "donnie.rough.floorAsThePageGives.png",
+     "man": "donnie",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "floorAsThePageGives",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0.1905,
+      "eyeBlinkRight": 0.1905
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       672.8,
+       356
+      ],
+      "box": [
+       621,
+       353,
+       659,
+       375
+      ],
+      "openPx": 549,
+      "tallPx": 23,
+      "widePx": 37,
+      "darkPx": 119,
+      "darkShare": 0.217,
+      "whiteAboveTheDiscPx": 10,
+      "whiteAboveTheDiscMostInOneColumnPx": 6,
+      "restsMeanLuminance": 92.9
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       609.3,
+       363.7
+      ],
+      "box": [
+       621,
+       353,
+       659,
+       375
+      ],
+      "openPx": 549,
+      "tallPx": 23,
+      "widePx": 37,
+      "darkPx": 119,
+      "darkShare": 0.217,
+      "whiteAboveTheDiscPx": 10,
+      "whiteAboveTheDiscMostInOneColumnPx": 6,
+      "restsMeanLuminance": 92.9
+     }
+    },
+    {
+     "still": "donnie.rough.fullBlink.png",
+     "man": "donnie",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "fullBlink",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       672.8,
+       356
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       609.3,
+       363.7
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     }
+    },
+    {
+     "still": "sal.rough.blinkLaid0.png",
+     "man": "sal",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid0",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0,
+      "eyeBlinkRight": 0
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       742.7,
+       359.5
+      ],
+      "box": [
+       708,
+       379,
+       789,
+       403
+      ],
+      "openPx": 1199,
+      "tallPx": 21,
+      "widePx": 77,
+      "darkPx": 712,
+      "darkShare": 0.594,
+      "whiteAboveTheDiscPx": 14,
+      "whiteAboveTheDiscMostInOneColumnPx": 4,
+      "restsMeanLuminance": 75.2
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       537.6,
+       360.5
+      ],
+      "box": [
+       491,
+       377,
+       572,
+       405
+      ],
+      "openPx": 1472,
+      "tallPx": 25,
+      "widePx": 76,
+      "darkPx": 903,
+      "darkShare": 0.613,
+      "whiteAboveTheDiscPx": 37,
+      "whiteAboveTheDiscMostInOneColumnPx": 6,
+      "restsMeanLuminance": 70.7
+     }
+    },
+    {
+     "still": "sal.rough.blinkLaid0_5.png",
+     "man": "sal",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid0_5",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0.5,
+      "eyeBlinkRight": 0.5
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       742.7,
+       359.5
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       537.6,
+       360.5
+      ],
+      "box": [
+       502,
+       395,
+       549,
+       405
+      ],
+      "openPx": 154,
+      "tallPx": 5,
+      "widePx": 31,
+      "darkPx": 97,
+      "darkShare": 0.63,
+      "whiteAboveTheDiscPx": 4,
+      "whiteAboveTheDiscMostInOneColumnPx": 1,
+      "restsMeanLuminance": 72.7
+     }
+    },
+    {
+     "still": "sal.rough.blinkLaid1.png",
+     "man": "sal",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid1",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       742.7,
+       359.5
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       537.6,
+       360.5
+      ],
+      "box": [
+       485,
+       356,
+       485,
+       356
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 1,
+      "darkShare": 1.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": null
+     }
+    },
+    {
+     "still": "sal.rough.floorAsThePageGives.png",
+     "man": "sal",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "floorAsThePageGives",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0.35,
+      "eyeBlinkRight": 0.35
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       742.7,
+       359.5
+      ],
+      "box": [
+       711,
+       387,
+       783,
+       403
+      ],
+      "openPx": 302,
+      "tallPx": 6,
+      "widePx": 44,
+      "darkPx": 184,
+      "darkShare": 0.609,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 76.6
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       537.6,
+       360.5
+      ],
+      "box": [
+       498,
+       388,
+       567,
+       405
+      ],
+      "openPx": 535,
+      "tallPx": 11,
+      "widePx": 63,
+      "darkPx": 331,
+      "darkShare": 0.619,
+      "whiteAboveTheDiscPx": 1,
+      "whiteAboveTheDiscMostInOneColumnPx": 1,
+      "restsMeanLuminance": 73.7
+     }
+    },
+    {
+     "still": "sal.rough.fullBlink.png",
+     "man": "sal",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "fullBlink",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "nearEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       742.7,
+       359.5
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     },
+     "farEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       537.6,
+       360.5
+      ],
+      "box": [
+       485,
+       356,
+       485,
+       356
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 1,
+      "darkShare": 1.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": null
+     }
+    },
+    {
+     "still": "vince.rough.blinkLaid0.png",
+     "man": "vince",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid0",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0,
+      "eyeBlinkRight": 0
+     },
+     "nearEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       575.3,
+       355.9
+      ],
+      "box": [
+       547,
+       369,
+       631,
+       400
+      ],
+      "openPx": 1147,
+      "tallPx": 24,
+      "widePx": 71,
+      "darkPx": 401,
+      "darkShare": 0.35,
+      "whiteAboveTheDiscPx": 32,
+      "whiteAboveTheDiscMostInOneColumnPx": 12,
+      "restsMeanLuminance": 79.9
+     },
+     "farEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       700.2,
+       363.8
+      ],
+      "box": [
+       754,
+       348,
+       754,
+       348
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 155.2
+     }
+    },
+    {
+     "still": "vince.rough.blinkLaid0_5.png",
+     "man": "vince",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid0_5",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0.5,
+      "eyeBlinkRight": 0.5
+     },
+     "nearEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       575.3,
+       355.9
+      ],
+      "box": [
+       564,
+       381,
+       625,
+       397
+      ],
+      "openPx": 404,
+      "tallPx": 10,
+      "widePx": 45,
+      "darkPx": 136,
+      "darkShare": 0.337,
+      "whiteAboveTheDiscPx": 2,
+      "whiteAboveTheDiscMostInOneColumnPx": 2,
+      "restsMeanLuminance": 85.8
+     },
+     "farEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       700.2,
+       363.8
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     }
+    },
+    {
+     "still": "vince.rough.blinkLaid1.png",
+     "man": "vince",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "blinkLaid1",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "nearEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       575.3,
+       355.9
+      ],
+      "box": [
+       596,
+       393,
+       596,
+       393
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 61.3
+     },
+     "farEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       700.2,
+       363.8
+      ],
+      "box": [
+       754,
+       348,
+       754,
+       348
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 143.4
+     }
+    },
+    {
+     "still": "vince.rough.floorAsThePageGives.png",
+     "man": "vince",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "floorAsThePageGives",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 0.35,
+      "eyeBlinkRight": 0.35
+     },
+     "nearEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       575.3,
+       355.9
+      ],
+      "box": [
+       559,
+       379,
+       628,
+       398
+      ],
+      "openPx": 624,
+      "tallPx": 15,
+      "widePx": 56,
+      "darkPx": 210,
+      "darkShare": 0.337,
+      "whiteAboveTheDiscPx": 5,
+      "whiteAboveTheDiscMostInOneColumnPx": 5,
+      "restsMeanLuminance": 83.9
+     },
+     "farEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       700.2,
+       363.8
+      ],
+      "box": [
+       753,
+       345,
+       753,
+       345
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 157.5
+     }
+    },
+    {
+     "still": "vince.rough.fullBlink.png",
+     "man": "vince",
+     "tier": "rough",
+     "frame": 0,
+     "cell": "fullBlink",
+     "eyeBlinkDrawn": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "nearEye": {
+      "ball": "eyeball_R",
+      "ballPx": [
+       575.3,
+       355.9
+      ],
+      "box": [
+       596,
+       393,
+       596,
+       393
+      ],
+      "openPx": 1,
+      "tallPx": 1,
+      "widePx": 1,
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0,
+      "restsMeanLuminance": 95.0
+     },
+     "farEye": {
+      "ball": "eyeball_L",
+      "ballPx": [
+       700.2,
+       363.8
+      ],
+      "openPx": 0,
+      "tallPx": 0,
+      "darkPx": 0,
+      "darkShare": null,
+      "whiteAboveTheDiscPx": 0,
+      "whiteAboveTheDiscMostInOneColumnPx": 0
+     }
+    }
+   ]
+  }
+ },
+ "cells": [
+  {
+   "row": "donnie",
+   "side": "before",
+   "eyeBlink": 0.0,
+   "still": "donnie.rough.blinkLaid0.png",
+   "stillSha256": "dd4b0402f1e6f8bfc1666dd1a2525c8d7bbe1765af5b084837ef3d6c73504065",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+    "parents": [
+     "33fef27366a22402fd46651eaecade5f410e2a1f"
+    ],
+    "filesThatDifferFromTheCommit": 2,
+    "theyAre": [
+     "?? node_modules",
+     "?? src/world/bench/holes.mjs"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/donnie-head.rough.glb",
+    "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+    "bytes": 3405912,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.7846,
+     1.2869,
+     -0.0288
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid0",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 0,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 0, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules",
+    "?? src/world/bench/holes.mjs"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.1905,
+    "eyeLookInLeft": 0.9,
+    "eyeLookUpLeft": 0.2708,
+    "eyeBlinkRight": 0.1905,
+    "eyeLookOutRight": 0.3008,
+    "eyeLookUpRight": 0.2708
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 0,
+    "eyeLookDownLeft": 0,
+    "eyeLookInLeft": 0.9,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0.2708,
+    "eyeBlinkRight": 0,
+    "eyeLookDownRight": 0,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0.3008,
+    "eyeLookUpRight": 0.2708
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     -0.05053,
+     -0.23313,
+     -0.01213,
+     0.97106
+    ],
+    [
+     -0.05178,
+     -0.0838,
+     -0.00436,
+     0.99513
+    ]
+   ],
+   "headMountPitchDownDeg": 6.49,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "donnie",
+   "side": "before",
+   "eyeBlink": 0.5,
+   "still": "donnie.rough.blinkLaid0_5.png",
+   "stillSha256": "8768bd65f0806ced48bb432adf43dbf744a9128c4d68ccf39b43e8a2f00a10d2",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+    "parents": [
+     "33fef27366a22402fd46651eaecade5f410e2a1f"
+    ],
+    "filesThatDifferFromTheCommit": 2,
+    "theyAre": [
+     "?? node_modules",
+     "?? src/world/bench/holes.mjs"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/donnie-head.rough.glb",
+    "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+    "bytes": 3405912,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.7846,
+     1.2869,
+     -0.0288
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid0_5",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 0.5,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 0.5, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules",
+    "?? src/world/bench/holes.mjs"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.1905,
+    "eyeLookInLeft": 0.9,
+    "eyeLookUpLeft": 0.2708,
+    "eyeBlinkRight": 0.1905,
+    "eyeLookOutRight": 0.3008,
+    "eyeLookUpRight": 0.2708
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 0.5,
+    "eyeLookDownLeft": 0,
+    "eyeLookInLeft": 0.9,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0.2708,
+    "eyeBlinkRight": 0.5,
+    "eyeLookDownRight": 0,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0.3008,
+    "eyeLookUpRight": 0.2708
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     -0.05053,
+     -0.23313,
+     -0.01213,
+     0.97106
+    ],
+    [
+     -0.05178,
+     -0.0838,
+     -0.00436,
+     0.99513
+    ]
+   ],
+   "headMountPitchDownDeg": 6.49,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "donnie",
+   "side": "before",
+   "eyeBlink": 1.0,
+   "still": "donnie.rough.blinkLaid1.png",
+   "stillSha256": "14f53d45fbaf9e50f39e6dc967ff138e22e8a369fd6a10698173110e490c7258",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+    "parents": [
+     "33fef27366a22402fd46651eaecade5f410e2a1f"
+    ],
+    "filesThatDifferFromTheCommit": 2,
+    "theyAre": [
+     "?? node_modules",
+     "?? src/world/bench/holes.mjs"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/donnie-head.rough.glb",
+    "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+    "bytes": 3405912,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.7846,
+     1.2869,
+     -0.0288
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid1",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 1,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 1, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules",
+    "?? src/world/bench/holes.mjs"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.1905,
+    "eyeLookInLeft": 0.9,
+    "eyeLookUpLeft": 0.2708,
+    "eyeBlinkRight": 0.1905,
+    "eyeLookOutRight": 0.3008,
+    "eyeLookUpRight": 0.2708
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 1,
+    "eyeLookDownLeft": 0,
+    "eyeLookInLeft": 0.9,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0.2708,
+    "eyeBlinkRight": 1,
+    "eyeLookDownRight": 0,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0.3008,
+    "eyeLookUpRight": 0.2708
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     -0.05053,
+     -0.23313,
+     -0.01213,
+     0.97106
+    ],
+    [
+     -0.05178,
+     -0.0838,
+     -0.00436,
+     0.99513
+    ]
+   ],
+   "headMountPitchDownDeg": 6.49,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "sal",
+   "side": "before",
+   "eyeBlink": 0.0,
+   "still": "sal.rough.blinkLaid0.png",
+   "stillSha256": "058f430f4d365ae12142b4dfa12f27f456008b0a32641dc509138e435a99e787",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+    "parents": [
+     "33fef27366a22402fd46651eaecade5f410e2a1f"
+    ],
+    "filesThatDifferFromTheCommit": 2,
+    "theyAre": [
+     "?? node_modules",
+     "?? src/world/bench/holes.mjs"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/sal-head.rough.glb",
+    "sha256": "b686a05ad5beefe3e67dff358608722063da061621d91580a006353c64026ffb",
+    "bytes": 4028672,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.0066,
+     1.2215,
+     -0.6051
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid0",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 0,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 0, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules",
+    "?? src/world/bench/holes.mjs"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.4235,
+    "eyeLookInLeft": 0.0122,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.4235,
+    "eyeLookInRight": 0.1244
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 0,
+    "eyeLookDownLeft": 0.4235,
+    "eyeLookInLeft": 0.0122,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 0,
+    "eyeLookDownRight": 0.4235,
+    "eyeLookInRight": 0.1244,
+    "eyeLookOutRight": 0,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     0.09593,
+     -0.00959,
+     0.00092,
+     0.99534
+    ],
+    [
+     0.0959,
+     0.02602,
+     -0.00251,
+     0.99505
+    ]
+   ],
+   "headMountPitchDownDeg": 28.69,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "sal",
+   "side": "before",
+   "eyeBlink": 0.5,
+   "still": "sal.rough.blinkLaid0_5.png",
+   "stillSha256": "eb1fec27be29d5238322dd0ba06c04c2c1af224a0d17de12aa2352b22cc93d0b",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+    "parents": [
+     "33fef27366a22402fd46651eaecade5f410e2a1f"
+    ],
+    "filesThatDifferFromTheCommit": 2,
+    "theyAre": [
+     "?? node_modules",
+     "?? src/world/bench/holes.mjs"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/sal-head.rough.glb",
+    "sha256": "b686a05ad5beefe3e67dff358608722063da061621d91580a006353c64026ffb",
+    "bytes": 4028672,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.0066,
+     1.2215,
+     -0.6051
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid0_5",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 0.5,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 0.5, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules",
+    "?? src/world/bench/holes.mjs"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.4235,
+    "eyeLookInLeft": 0.0122,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.4235,
+    "eyeLookInRight": 0.1244
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 0.5,
+    "eyeLookDownLeft": 0.4235,
+    "eyeLookInLeft": 0.0122,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 0.5,
+    "eyeLookDownRight": 0.4235,
+    "eyeLookInRight": 0.1244,
+    "eyeLookOutRight": 0,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     0.09593,
+     -0.00959,
+     0.00092,
+     0.99534
+    ],
+    [
+     0.0959,
+     0.02602,
+     -0.00251,
+     0.99505
+    ]
+   ],
+   "headMountPitchDownDeg": 28.69,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "sal",
+   "side": "before",
+   "eyeBlink": 1.0,
+   "still": "sal.rough.blinkLaid1.png",
+   "stillSha256": "6ebb8b959dc57a927517d47b9fc83627608a26ef6c272163914c6c6fa6000bcc",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+    "parents": [
+     "33fef27366a22402fd46651eaecade5f410e2a1f"
+    ],
+    "filesThatDifferFromTheCommit": 2,
+    "theyAre": [
+     "?? node_modules",
+     "?? src/world/bench/holes.mjs"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/sal-head.rough.glb",
+    "sha256": "b686a05ad5beefe3e67dff358608722063da061621d91580a006353c64026ffb",
+    "bytes": 4028672,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.0066,
+     1.2215,
+     -0.6051
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid1",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 1,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 1, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules",
+    "?? src/world/bench/holes.mjs"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.4235,
+    "eyeLookInLeft": 0.0122,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.4235,
+    "eyeLookInRight": 0.1244
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 1,
+    "eyeLookDownLeft": 0.4235,
+    "eyeLookInLeft": 0.0122,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 1,
+    "eyeLookDownRight": 0.4235,
+    "eyeLookInRight": 0.1244,
+    "eyeLookOutRight": 0,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     0.09593,
+     -0.00959,
+     0.00092,
+     0.99534
+    ],
+    [
+     0.0959,
+     0.02602,
+     -0.00251,
+     0.99505
+    ]
+   ],
+   "headMountPitchDownDeg": 28.69,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "vince",
+   "side": "before",
+   "eyeBlink": 0.0,
+   "still": "vince.rough.blinkLaid0.png",
+   "stillSha256": "0aa3c1cbffa43c4fc3d28bc7e4ec8069262ec4daaf65bcc44e35b82b3b6bc499",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+    "parents": [
+     "33fef27366a22402fd46651eaecade5f410e2a1f"
+    ],
+    "filesThatDifferFromTheCommit": 2,
+    "theyAre": [
+     "?? node_modules",
+     "?? src/world/bench/holes.mjs"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/vince-head.rough.glb",
+    "sha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+    "bytes": 3454320,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.6882,
+     1.2721,
+     -0.0086
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid0",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 0,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 0, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules",
+    "?? src/world/bench/holes.mjs"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.6522,
+    "eyeLookInLeft": 0.1739,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.6522,
+    "eyeLookOutRight": 0.046
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 0,
+    "eyeLookDownLeft": 0.6522,
+    "eyeLookInLeft": 0.1739,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 0,
+    "eyeLookDownRight": 0.6522,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0.046,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     0.02324,
+     0.01497,
+     0.01008,
+     0.99957
+    ],
+    [
+     0.03068,
+     -0.04423,
+     -0.00429,
+     0.99854
+    ]
+   ],
+   "headMountPitchDownDeg": 22.96,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "vince",
+   "side": "before",
+   "eyeBlink": 0.5,
+   "still": "vince.rough.blinkLaid0_5.png",
+   "stillSha256": "5e79a0d944982f1482b847351bacb800ffaf3983e8b186b7c60c5b7a2f4499ab",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+    "parents": [
+     "33fef27366a22402fd46651eaecade5f410e2a1f"
+    ],
+    "filesThatDifferFromTheCommit": 2,
+    "theyAre": [
+     "?? node_modules",
+     "?? src/world/bench/holes.mjs"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/vince-head.rough.glb",
+    "sha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+    "bytes": 3454320,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.6882,
+     1.2721,
+     -0.0086
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid0_5",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 0.5,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 0.5, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules",
+    "?? src/world/bench/holes.mjs"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.6522,
+    "eyeLookInLeft": 0.1739,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.6522,
+    "eyeLookOutRight": 0.046
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 0.5,
+    "eyeLookDownLeft": 0.6522,
+    "eyeLookInLeft": 0.1739,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 0.5,
+    "eyeLookDownRight": 0.6522,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0.046,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     0.02324,
+     0.01497,
+     0.01008,
+     0.99957
+    ],
+    [
+     0.03068,
+     -0.04423,
+     -0.00429,
+     0.99854
+    ]
+   ],
+   "headMountPitchDownDeg": 22.96,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "vince",
+   "side": "before",
+   "eyeBlink": 1.0,
+   "still": "vince.rough.blinkLaid1.png",
+   "stillSha256": "6912e16274cfc836e5c0a69b66481b3a59a99e463ac33b6dd1c5fb68316e550a",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+    "parents": [
+     "33fef27366a22402fd46651eaecade5f410e2a1f"
+    ],
+    "filesThatDifferFromTheCommit": 2,
+    "theyAre": [
+     "?? node_modules",
+     "?? src/world/bench/holes.mjs"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/vince-head.rough.glb",
+    "sha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+    "bytes": 3454320,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.6882,
+     1.2721,
+     -0.0086
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid1",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 1,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 1, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules",
+    "?? src/world/bench/holes.mjs"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.6522,
+    "eyeLookInLeft": 0.1739,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.6522,
+    "eyeLookOutRight": 0.046
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 1,
+    "eyeLookDownLeft": 0.6522,
+    "eyeLookInLeft": 0.1739,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 1,
+    "eyeLookDownRight": 0.6522,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0.046,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     0.02324,
+     0.01497,
+     0.01008,
+     0.99957
+    ],
+    [
+     0.03068,
+     -0.04423,
+     -0.00429,
+     0.99854
+    ]
+   ],
+   "headMountPitchDownDeg": 22.96,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "donnie",
+   "side": "after",
+   "eyeBlink": 0.0,
+   "still": "donnie.rough.blinkLaid0.png",
+   "stillSha256": "dd4b0402f1e6f8bfc1666dd1a2525c8d7bbe1765af5b084837ef3d6c73504065",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "1cfeeee7d2500efd64998519382f9b7b23191515",
+    "parents": [
+     "4c0734bc5373a24bb968b37845c9fd9b569251c6"
+    ],
+    "filesThatDifferFromTheCommit": 1,
+    "theyAre": [
+     "?? node_modules"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/donnie-head.rough.glb",
+    "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+    "bytes": 3405912,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.7846,
+     1.2869,
+     -0.0288
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid0",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 0,
+    "lookGivenInPlaceOfThePages": null,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 0, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.1905,
+    "eyeLookInLeft": 0.7285,
+    "eyeLookUpLeft": 0.2192,
+    "eyeBlinkRight": 0.1905,
+    "eyeLookOutRight": 0.2435,
+    "eyeLookUpRight": 0.2192
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 0,
+    "eyeLookDownLeft": 0,
+    "eyeLookInLeft": 0.9,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0.2708,
+    "eyeBlinkRight": 0,
+    "eyeLookDownRight": 0,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0.3008,
+    "eyeLookUpRight": 0.2708
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     -0.05053,
+     -0.23313,
+     -0.01213,
+     0.97106
+    ],
+    [
+     -0.05178,
+     -0.0838,
+     -0.00436,
+     0.99513
+    ]
+   ],
+   "headMountPitchDownDeg": 6.49,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "donnie",
+   "side": "after",
+   "eyeBlink": 0.5,
+   "still": "donnie.rough.blinkLaid0_5.png",
+   "stillSha256": "70bf1d004cbc7b1b7a68f12001cf85b853e95b781b1a73ebaf00022d863812d3",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "1cfeeee7d2500efd64998519382f9b7b23191515",
+    "parents": [
+     "4c0734bc5373a24bb968b37845c9fd9b569251c6"
+    ],
+    "filesThatDifferFromTheCommit": 1,
+    "theyAre": [
+     "?? node_modules"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/donnie-head.rough.glb",
+    "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+    "bytes": 3405912,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.7846,
+     1.2869,
+     -0.0288
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid0_5",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 0.5,
+    "lookGivenInPlaceOfThePages": null,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 0.5, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.1905,
+    "eyeLookInLeft": 0.7285,
+    "eyeLookUpLeft": 0.2192,
+    "eyeBlinkRight": 0.1905,
+    "eyeLookOutRight": 0.2435,
+    "eyeLookUpRight": 0.2192
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 0.5,
+    "eyeLookDownLeft": 0,
+    "eyeLookInLeft": 0.45,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0.1354,
+    "eyeBlinkRight": 0.5,
+    "eyeLookDownRight": 0,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0.1504,
+    "eyeLookUpRight": 0.1354
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     -0.05053,
+     -0.23313,
+     -0.01213,
+     0.97106
+    ],
+    [
+     -0.05178,
+     -0.0838,
+     -0.00436,
+     0.99513
+    ]
+   ],
+   "headMountPitchDownDeg": 6.49,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "donnie",
+   "side": "after",
+   "eyeBlink": 1.0,
+   "still": "donnie.rough.blinkLaid1.png",
+   "stillSha256": "a8159ec37fb3d927f62bf996d9a075a7bdef896d1532a9cda5dadbb41d1f5672",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "1cfeeee7d2500efd64998519382f9b7b23191515",
+    "parents": [
+     "4c0734bc5373a24bb968b37845c9fd9b569251c6"
+    ],
+    "filesThatDifferFromTheCommit": 1,
+    "theyAre": [
+     "?? node_modules"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/donnie-head.rough.glb",
+    "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+    "bytes": 3405912,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.7846,
+     1.2869,
+     -0.0288
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid1",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 1,
+    "lookGivenInPlaceOfThePages": null,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 1, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.1905,
+    "eyeLookInLeft": 0.7285,
+    "eyeLookUpLeft": 0.2192,
+    "eyeBlinkRight": 0.1905,
+    "eyeLookOutRight": 0.2435,
+    "eyeLookUpRight": 0.2192
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 1,
+    "eyeLookDownLeft": 0,
+    "eyeLookInLeft": 0,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 1,
+    "eyeLookDownRight": 0,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     -0.05053,
+     -0.23313,
+     -0.01213,
+     0.97106
+    ],
+    [
+     -0.05178,
+     -0.0838,
+     -0.00436,
+     0.99513
+    ]
+   ],
+   "headMountPitchDownDeg": 6.49,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "sal",
+   "side": "after",
+   "eyeBlink": 0.0,
+   "still": "sal.rough.blinkLaid0.png",
+   "stillSha256": "058f430f4d365ae12142b4dfa12f27f456008b0a32641dc509138e435a99e787",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "1cfeeee7d2500efd64998519382f9b7b23191515",
+    "parents": [
+     "4c0734bc5373a24bb968b37845c9fd9b569251c6"
+    ],
+    "filesThatDifferFromTheCommit": 1,
+    "theyAre": [
+     "?? node_modules"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/sal-head.rough.glb",
+    "sha256": "b686a05ad5beefe3e67dff358608722063da061621d91580a006353c64026ffb",
+    "bytes": 4028672,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.0066,
+     1.2215,
+     -0.6051
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid0",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 0,
+    "lookGivenInPlaceOfThePages": null,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 0, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.2752,
+    "eyeLookInLeft": 0.0079,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.2752,
+    "eyeLookInRight": 0.0809
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 0,
+    "eyeLookDownLeft": 0.4235,
+    "eyeLookInLeft": 0.0122,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 0,
+    "eyeLookDownRight": 0.4235,
+    "eyeLookInRight": 0.1244,
+    "eyeLookOutRight": 0,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     0.09593,
+     -0.00959,
+     0.00092,
+     0.99534
+    ],
+    [
+     0.0959,
+     0.02602,
+     -0.00251,
+     0.99505
+    ]
+   ],
+   "headMountPitchDownDeg": 28.69,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "sal",
+   "side": "after",
+   "eyeBlink": 0.5,
+   "still": "sal.rough.blinkLaid0_5.png",
+   "stillSha256": "eb1fec27be29d5238322dd0ba06c04c2c1af224a0d17de12aa2352b22cc93d0b",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "1cfeeee7d2500efd64998519382f9b7b23191515",
+    "parents": [
+     "4c0734bc5373a24bb968b37845c9fd9b569251c6"
+    ],
+    "filesThatDifferFromTheCommit": 1,
+    "theyAre": [
+     "?? node_modules"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/sal-head.rough.glb",
+    "sha256": "b686a05ad5beefe3e67dff358608722063da061621d91580a006353c64026ffb",
+    "bytes": 4028672,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.0066,
+     1.2215,
+     -0.6051
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid0_5",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 0.5,
+    "lookGivenInPlaceOfThePages": null,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 0.5, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.2752,
+    "eyeLookInLeft": 0.0079,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.2752,
+    "eyeLookInRight": 0.0809
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 0.5,
+    "eyeLookDownLeft": 0.2117,
+    "eyeLookInLeft": 0.0061,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 0.5,
+    "eyeLookDownRight": 0.2117,
+    "eyeLookInRight": 0.0622,
+    "eyeLookOutRight": 0,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     0.09593,
+     -0.00959,
+     0.00092,
+     0.99534
+    ],
+    [
+     0.0959,
+     0.02602,
+     -0.00251,
+     0.99505
+    ]
+   ],
+   "headMountPitchDownDeg": 28.69,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "sal",
+   "side": "after",
+   "eyeBlink": 1.0,
+   "still": "sal.rough.blinkLaid1.png",
+   "stillSha256": "6ebb8b959dc57a927517d47b9fc83627608a26ef6c272163914c6c6fa6000bcc",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "1cfeeee7d2500efd64998519382f9b7b23191515",
+    "parents": [
+     "4c0734bc5373a24bb968b37845c9fd9b569251c6"
+    ],
+    "filesThatDifferFromTheCommit": 1,
+    "theyAre": [
+     "?? node_modules"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/sal-head.rough.glb",
+    "sha256": "b686a05ad5beefe3e67dff358608722063da061621d91580a006353c64026ffb",
+    "bytes": 4028672,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.0066,
+     1.2215,
+     -0.6051
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid1",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 1,
+    "lookGivenInPlaceOfThePages": null,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 1, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.2752,
+    "eyeLookInLeft": 0.0079,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.2752,
+    "eyeLookInRight": 0.0809
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 1,
+    "eyeLookDownLeft": 0,
+    "eyeLookInLeft": 0,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 1,
+    "eyeLookDownRight": 0,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     0.09593,
+     -0.00959,
+     0.00092,
+     0.99534
+    ],
+    [
+     0.0959,
+     0.02602,
+     -0.00251,
+     0.99505
+    ]
+   ],
+   "headMountPitchDownDeg": 28.69,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "vince",
+   "side": "after",
+   "eyeBlink": 0.0,
+   "still": "vince.rough.blinkLaid0.png",
+   "stillSha256": "0aa3c1cbffa43c4fc3d28bc7e4ec8069262ec4daaf65bcc44e35b82b3b6bc499",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "1cfeeee7d2500efd64998519382f9b7b23191515",
+    "parents": [
+     "4c0734bc5373a24bb968b37845c9fd9b569251c6"
+    ],
+    "filesThatDifferFromTheCommit": 1,
+    "theyAre": [
+     "?? node_modules"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/vince-head.rough.glb",
+    "sha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+    "bytes": 3454320,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.6882,
+     1.2721,
+     -0.0086
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid0",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 0,
+    "lookGivenInPlaceOfThePages": null,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 0, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.4239,
+    "eyeLookInLeft": 0.113,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.4239,
+    "eyeLookOutRight": 0.0299
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 0,
+    "eyeLookDownLeft": 0.6522,
+    "eyeLookInLeft": 0.1739,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 0,
+    "eyeLookDownRight": 0.6522,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0.046,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     0.02324,
+     0.01497,
+     0.01008,
+     0.99957
+    ],
+    [
+     0.03068,
+     -0.04423,
+     -0.00429,
+     0.99854
+    ]
+   ],
+   "headMountPitchDownDeg": 22.96,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "vince",
+   "side": "after",
+   "eyeBlink": 0.5,
+   "still": "vince.rough.blinkLaid0_5.png",
+   "stillSha256": "acebf7bf2a01f7e665fa25ddc168422e896c0d15af15f49a556d6fcb89cbcaa0",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "1cfeeee7d2500efd64998519382f9b7b23191515",
+    "parents": [
+     "4c0734bc5373a24bb968b37845c9fd9b569251c6"
+    ],
+    "filesThatDifferFromTheCommit": 1,
+    "theyAre": [
+     "?? node_modules"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/vince-head.rough.glb",
+    "sha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+    "bytes": 3454320,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.6882,
+     1.2721,
+     -0.0086
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid0_5",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 0.5,
+    "lookGivenInPlaceOfThePages": null,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 0.5, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.4239,
+    "eyeLookInLeft": 0.113,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.4239,
+    "eyeLookOutRight": 0.0299
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 0.5,
+    "eyeLookDownLeft": 0.3261,
+    "eyeLookInLeft": 0.087,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 0.5,
+    "eyeLookDownRight": 0.3261,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0.023,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     0.02324,
+     0.01497,
+     0.01008,
+     0.99957
+    ],
+    [
+     0.03068,
+     -0.04423,
+     -0.00429,
+     0.99854
+    ]
+   ],
+   "headMountPitchDownDeg": 22.96,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  },
+  {
+   "row": "vince",
+   "side": "after",
+   "eyeBlink": 1.0,
+   "still": "vince.rough.blinkLaid1.png",
+   "stillSha256": "e57879b4bb5ffe299a0b2619524df55eca5690f3c9aeb8c984ff22fae6af82b8",
+   "cutPx": [
+    250,
+    200,
+    1030,
+    520
+   ],
+   "checkout": {
+    "commit": "1cfeeee7d2500efd64998519382f9b7b23191515",
+    "parents": [
+     "4c0734bc5373a24bb968b37845c9fd9b569251c6"
+    ],
+    "filesThatDifferFromTheCommit": 1,
+    "theyAre": [
+     "?? node_modules"
+    ]
+   },
+   "head": {
+    "file": "public/assets/men/vince-head.rough.glb",
+    "sha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+    "bytes": 3454320,
+    "howItStands": "the page's own file, loaded by the page"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.6882,
+     1.2721,
+     -0.0086
+    ],
+    "aimIs": "the middle between his two eyeballs at that frame",
+    "fovDeg": 8.5
+   },
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes",
+   "cell": {
+    "name": "blinkLaid1",
+    "lidFloorCap": null,
+    "fullBlink": false,
+    "blinkLaidByThePagesApplyFace": 1,
+    "lookGivenInPlaceOfThePages": null,
+    "is": "the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight 1, laid by the page's own applyFace"
+   },
+   "filesOfTheCheckoutGitDoesNotTrack": [
+    "?? node_modules"
+   ],
+   "theFaceThePageLaidAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.4239,
+    "eyeLookInLeft": 0.113,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.4239,
+    "eyeLookOutRight": 0.0299
+   },
+   "onTheSkinAsDrawn": {
+    "eyeBlinkLeft": 1,
+    "eyeLookDownLeft": 0,
+    "eyeLookInLeft": 0,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeBlinkRight": 1,
+    "eyeLookDownRight": 0,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0,
+    "eyeLookUpRight": 0
+   },
+   "eyeballsTurnAsDrawn": [
+    [
+     0.02324,
+     0.01497,
+     0.01008,
+     0.99957
+    ],
+    [
+     0.03068,
+     -0.04423,
+     -0.00429,
+     0.99854
+    ]
+   ],
+   "headMountPitchDownDeg": 22.96,
+   "pageErrors": [],
+   "tool": "pipeline/heads/vince/tripo/seat_blink.mjs"
+  }
+ ]
+}
