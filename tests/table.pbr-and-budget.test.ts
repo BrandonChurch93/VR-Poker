@@ -75,7 +75,7 @@ const FLAT_NO_SHADOW_ON_ROUGH = new Set(["tablefelt", "tablethe-line", "tablerai
  * test, and cast again while one is in a hand or moved by the world (the lead's B967 (2b), Dec 5, 2026: each read
  * 0 px of shadow at rest; tests/table.far.test.ts holds the hand and the push). On the film tier each casts.
  */
-const REST_NO_SHADOW_ON_ROUGH = new Set(["every cap", "every matchbook", "every bottle_opener", "every cigar_cutter"]);
+const REST_NO_SHADOW_ON_ROUGH = new Set(["every cap", "every matchbook", "every bottle_opener", "every cigar_cutter", "every peanut_bowl", "every cigar_box"]);
 
 const parseGlbFromDisk = async (relPath: string): Promise<{ scene: THREE.Group }> => {
   const abs = resolve(process.cwd(), relPath);
