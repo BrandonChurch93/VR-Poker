@@ -1144,29 +1144,36 @@ def lay(Hd, name):
         ref_o = {}; near_o = np.exp(-0.5 * (cols_o / OS["middleHalfM"]) ** 2)
 
         def even_o():
-            for _r in range(OS["rounds"] + 1):
-                got_ = read_o(); more_ = False
+            for _r in range(OS["rounds"] + OS["holdRounds"] + 1):
+                got_ = read_o(); more_ = False; hold_ = _r >= OS["rounds"]   # the last rounds move the middle column alone, to where it is held
                 for side in ("Left", "Right"):
-                    need_ = np.zeros(len(cols_o)); fell_ = 0.0
+                    need_ = np.zeros(len(cols_o)); fell_ = 0.0; off_ = []
                     for p_ in OS["poses"]:
                         h_, f_ = got_[p_, side]; rs_ = rec["openingShape"][side]["poses"].setdefault(p_, {})
                         rs_.setdefault("before", said_(h_))
                         rs_["after"] = said_(h_)
                         ref_o.setdefault((p_, side), float(h_[i0_o]) + OS["middleSpareM"])   # the middle column's height as the lid's turn left it, and the spare
                         over_ = h_ - OS["aim"] * ref_o[p_, side]
-                        if f_ > 0:
+                        if f_ > 0 and hold_:
+                            off_.append((h_[i0_o] - ref_o[p_, side]) / f_)
+                        elif f_ > 0:
                             need_ = np.maximum(need_, np.where(over_ > 0, over_ + OS["spareM"], 0.0) / f_)
                             if h_[i0_o] < ref_o[p_, side] - OS["middleGiveM"]:   # the middle column is not this row's: what it lost goes back
                                 fell_ = min(fell_, (h_[i0_o] - ref_o[p_, side]) / f_)
-                    if (need_.max() <= 0 and fell_ == 0) or _r == OS["rounds"]:
+                    if hold_ and off_ and abs(min(off_)) > OS["holdWithinM"]:
+                        fell_ = min(off_)                               # the pose with the least to spare is brought to its height: no pose is left under
+                    if (need_.max() <= 0 and fell_ == 0) or _r == OS["rounds"] + OS["holdRounds"]:
                         continue
                     more_ = True; rec["openingShape"][side]["rounds"] += 1
-                    need_ = ndimage.gaussian_filter1d(ndimage.maximum_filter1d(need_, 3, mode="nearest"), OS["evenColumns"], mode="nearest") + fell_ * near_o
+                    need_ = OS["gain"] * (ndimage.gaussian_filter1d(ndimage.maximum_filter1d(need_, 3, mode="nearest"), OS["evenColumns"], mode="nearest") + fell_ * near_o)
                     rise_o[side] = np.clip(rise_o[side] + np.interp(Y[:, 0], lid_c[side][0] + cols_o, need_, left=0.0, right=0.0) * vw_o[side], -OS["mostBackM"], OS["mostM"])
                     for n_ in ("eyeSquint", "cheekSquint"):
                         lid_ang[n_ + side] = ang0[n_ + side] + share_o[side][n_] * rise_o[side] / R_new
-                if not more_:
+                if not more_ and (hold_ or not OS["holdRounds"]):
                     break
+                if not more_:
+                    continue
+                ease_o()                                                # each round's turn is eased before the next reads it
         # No turn may tear the mesh (lead's B1069): an edge torn by the rule below in eyeSquint or cheekSquint at 1 has
         # the more-turn of its two ends drawn openingShape.easeShare of their difference together, weld by weld,
         # openingShape.easings times at most; the opening is then read once more. Nor may it turn a triangle over
@@ -1218,8 +1225,7 @@ def lay(Hd, name):
                 was_ = rec["openingShape"][side]
                 rec["openingShape"][side].update({"edgesEasedAtMost": max(eased_, was_.get("edgesEasedAtMost", 0)), "easings": tries_ + was_.get("easings", 0), "edgesStillTorn": int(torn_o(side).sum()),
                                                   "trianglesTurnedOverInAPoseBefore": int(turned0_[side].sum()), "trianglesTheMoreTurnTurnedOverEasedAtMost": max(unturned_, was_.get("trianglesTheMoreTurnTurnedOverEasedAtMost", 0)), "trianglesTheMoreTurnStillTurnsOver": int((turned_o(side) & ~turned0_[side]).sum())})
-        for _pass in range(OS["passes"]):                              # evened, then eased; and again, since the easing moves the middle column
-            even_o(); ease_o()
+        even_o()
         got_ = read_o()
         for (p_, side), (h_, f_) in got_.items():
             rec["openingShape"][side]["poses"][p_]["after"] = said_(h_)
