@@ -11,15 +11,20 @@ slits on the left cheek at rest and the dark pieces by the nose's wing.
 
 WHAT THIS DOES, nothing else touched:
   1. THE NOSTRILS. His file has no hole there: the nostril is painted on a closed surface. Each nostril's lining (the part of the net not seen
-     from outside that hangs from the nostril's rim; --fit says which points are seen) is laid as a skin across its rim: each lining point at the
-     mean of its neighbours with the rim held (one solve), then onto the nearest place of his surface; its normal is his there; in every shape it
-     goes as the same mean of the rim's moves; its colour is his paint at that place (COLOR_0 is the paint over the ONE texel the nostril reads).
+     from outside that hangs from the nostril's rim; --fit says which points are seen) is DROPPED, points and triangles, with the few single
+     triangles of skin left standing inside it. The hole that leaves in the skin is closed by ONE skin (fill): the rim's own many-sided shape
+     cut into the triangles of least whole area, inner edges longer than --patch-mm halved (never one that stands on a longer rim edge), the new
+     points laid at the mean of their neighbours and onto his surface where it lies within --snap-within mm and faces the same way. The new skin
+     is wound as the skin beside it. Its rim points are copies of the rim's (place, normal, shapes); an inner point goes in every shape as the
+     mean of its neighbours with the rim held; its normal is his. Its colour is his paint at that place: all of a nostril's new points read
+     ONE texel of the picture (a seen skin texel near by, light enough, the flattest in the normal picture) and COLOR_0 carries his paint over
+     that texel.
   2. THE MOUTH'S LINING. A lining point outside the nostrils that has an edge more than --stretch times its length on the old head and
      --grown mm longer, with the lining points round it (--rings), is laid at the mean of its neighbours with all others held, rest and every
      shape; then any of them that is not --under mm under his surface goes there.
   3. --floor-mm F: a move shorter than F in a shape is no move (the list of that shape loses the entry); for the film file's bound of bytes.
-Points added: one copy of each rim point a nostril (see below). No triangle is added or dropped and their order stands; a triangle of a nostril's
-lining that faced in is turned to face out.
+The new triangles stand where the first dropped lining triangle stood (after the triangles that own texels), so the tier's json must say the
+new count of linings (the report's liningTriangles).
 """
 import argparse, hashlib, io, json, os, sys
 import numpy as np
@@ -161,8 +166,6 @@ def at(img, uv): return img[np.clip((uv[:, 1] * img.shape[0]).astype(int), 0, im
 # held. One texel a nostril: every corner of the new skin reads the same texel of the tier's colour picture (the seen skin's texel within
 # --texel-within mm that is at least as light as his paint anywhere on the new skin and whose normal texel is flattest) and COLOR_0 is his
 # paint over that texel.
-from scipy.spatial import Delaunay
-from matplotlib.path import Path
 rep['nostrils'] = []; newP, newN, newS, newC, newUV, newPart, newT = [], [], [], [], [], [], []; drop_t = np.zeros(len(T), bool); k0 = n; Tg_ = g[T]
 for q in nostrils:
     inq = np.zeros(ng, bool); inq[q] = True; drop_t |= inq[Tg_].any(1)
@@ -171,7 +174,7 @@ for q in nostrils:
 te_ = np.nonzero(~drop_t)[0]; ek = np.sort(np.concatenate([Tg_[te_][:, [0, 1]], Tg_[te_][:, [1, 2]], Tg_[te_][:, [2, 0]]]), 1); key = ek[:, 0] * ng + ek[:, 1]; o_ = np.argsort(key, kind='stable'); ti_ = np.tile(np.arange(len(te_)), 3)[o_]; ks = key[o_]
 same = ks[1:] == ks[:-1]; _, tl = connected_components(coo_matrix((np.ones(int(same.sum())), (ti_[:-1][same], ti_[1:][same])), shape=(len(te_), len(te_))), directed=False)
 size = np.bincount(tl); island = np.zeros(len(T), bool); near_nose = (np.abs(P[T].mean(1)[:, 0]) < 40) & (P[T].mean(1)[:, 1] > -70) & (P[T].mean(1)[:, 1] < -25) & (P[T].mean(1)[:, 2] > 10)
-island[te_[(size[tl] < a.island_most) & near_nose[te_]]] = True; drop_t |= island; rep['islandsOfSkinInsideTheNostrilsDropped'] = dict(triangles=int(island.sum()))
+island[te_[(size[tl] < a.island_most) & near_nose[te_]]] = True; drop_t |= island; rep['islandsOfSkinInsideTheNostrilsDropped'] = dict(triangles=int(island.sum()), at=np.nonzero(island)[0].tolist())
 te_ = np.nonzero(~drop_t)[0]; ek = np.sort(np.concatenate([Tg_[te_][:, [0, 1]], Tg_[te_][:, [1, 2]], Tg_[te_][:, [2, 0]]]), 1)
 used_kept = np.zeros(n, bool); used_kept[T[~drop_t].ravel()] = True; drop_p = ~used_kept; drop_p[T[~drop_t].ravel()] = False
 tt_all = np.nonzero(drop_t)[0]; tg = Tg_[tt_all]; kept_place = np.zeros(ng, bool); kept_place[g[used_kept]] = True
@@ -235,7 +238,7 @@ for loop in loops:
 P2 = np.r_[P2, *newP]; N2 = np.r_[N2, *newN]; S2 = np.concatenate([S2] + newS, 1); C2 = np.r_[C2, *newC]; UV2 = np.r_[UV2, *newUV]
 if part2 is not None: part2 = np.r_[part2, *newPart]
 own_before = int((~drop_t[:int(np.nonzero(drop_t & ~island)[0].min())]).sum()); ins = own_before; Tk = T[~drop_t]; T2 = np.r_[Tk[:ins], np.concatenate(newT), Tk[ins:]]
-rep['pointsDropped'] = int(drop_p.sum()); keep = np.r_[~drop_p, np.ones(len(P2) - n, bool)]; remap = np.cumsum(keep) - 1
+rep['pointsDropped'] = int(drop_p.sum()); rep['trianglesDroppedAt'] = dict(first=int(np.nonzero(drop_t)[0].min()), last=int(np.nonzero(drop_t)[0].max()), firstThatIsNoIsland=int(np.nonzero(drop_t & ~island)[0].min())); keep = np.r_[~drop_p, np.ones(len(P2) - n, bool)]; remap = np.cumsum(keep) - 1
 if not keep[T2].all(): sys.exit('a kept triangle stands on a dropped point')
 T2 = remap[T2]; P2 = P2[keep]; N2 = N2[keep]; S2 = S2[:, keep]; C2 = C2[keep]; UV2 = UV2[keep]
 if part2 is not None: part2 = part2[keep]
