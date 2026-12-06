@@ -41,7 +41,7 @@
   ]
 ,
   "column": {
-   "note": "lead's B1296 (2): the head's own column under the cut ends inside the body's collar (neck_column.py tells how; body_neck.json holds what was MEASURED of the body). between: places laid for every one of the cut's ring; rimOverM: clearance over the collar's top edge; wallClearM: least room to the collar's wall; webM: along the cut from a place under the top edge and not inside the wall, columns stop over the rim; underTopM: how far under the collar's top edge the column ends (the lead's bar: 15 mm at most); stubClearM, stubLeastM, stubFromUnderCutM: room outside the body's pale stub at the foot, on the way, and from how far under the cut it is kept; lip*: the level lip where the cut stands under the top edge in front of the wall; line*: his surface's own line at the cut that the column leaves along; colour*: his skin's places over the cut whose colours the column takes mirrored about the cut; colourBlendM: over this run from the cut the old ring colour (the band over the cut is drawn to it) gives way to them; onColumnWithinM, onColumnOverHisM: a point of the laid head is the column's when it lies this near a line of the old column under the cut and no further from it than from his surface plus this.",
+   "note": "lead's B1296 (2): the head's own column under the cut ends inside the body's collar (neck_column.py tells how; body_neck.json holds what was MEASURED of the body). between: places laid for every one of the cut's ring; rimOverM: clearance over the collar's top edge; wallClearM: least room to the collar's wall; webM: along the cut from a place under the top edge and not inside the wall, columns stop over the rim; underTopM: how far under the collar's top edge the column ends (the lead's bar: 15 mm at most); stubClearM, stubLeastM, stubFromUnderCutM: room outside the body's pale stub at the foot, on the way, and from how far under the cut it is kept; lip*: the level lip where the cut stands under the top edge in front of the wall; line*: his surface's own line at the cut that the column leaves along; colour*: his skin's places over the cut whose colours the column takes mirrored about the cut; colourBlendM: over this run from the cut the old ring colour (the band over the cut is drawn to it) gives way to them; onColumnWithinM, onColumnOverHisM: a point of the laid head is the column's when it lies this near a line of the old column under the cut and no further from it than from his surface plus this; the old head's flat end (the cap that closed its neck at the ring, a piece of its own lying wholly under ringStaysUnderYM + ringBlendM) is found by its shared points and its triangles are taken out.",
    "between": 8,
    "rimOverM": 0.0015,
    "wallClearM": 0.003,
@@ -70,7 +70,8 @@
    "colourNearest": 5,
    "colourBlendM": 0.004,
    "onColumnWithinM": 0.03,
-   "onColumnOverHisM": 0.0005
+   "onColumnOverHisM": 0.0005,
+   "pastTheEdgeHisWithinM": 0.012
   }
  },
  "roughness": 0.78,

@@ -315,8 +315,11 @@ def to_new_column(Q):
         dist = np.linalg.norm(Q - (top_d[j] + ab * t_[:, None]), axis=1)
         best = (dist[None], t_[None], j[None]) if best is None else tuple(np.r_[a_, b_[None]] for a_, b_ in zip(best, (dist, t_, j)))
     dist, t_, j = best                                                  # the line it is nearest, and the nearer of that line's two neighbours
-    # on the column: under the cut on its line (not at the line's top end), and no nearer his surface than the line
-    on = (t_[1] > 0) & (dist[1] < NCOL["onColumnWithinM"]) & (dist[1] < tree_all.query(Q)[0] + NCOL["onColumnOverHisM"])
+    # on the column: under the cut on its line and no nearer his surface than the line; or past his surface's own edge
+    # (off his surface, and what is nearest of it lies low by the cut): such a point of the old head lay inside his own
+    # collar, where his file has nothing, and goes to the cut's edge, the column's first row
+    his_d, his_i = tree_all.query(Q)
+    on = (dist[1] < NCOL["onColumnWithinM"]) & np.where(t_[1] > 0, dist[1] < his_d + NCOL["onColumnOverHisM"], (his_d > NCOL["onColumnOverHisM"]) & (above[his_i] < NCOL["pastTheEdgeHisWithinM"]))
     side = np.where(dist[0] <= dist[2], 0, 2); ar = np.arange(len(Q))
     d0, d1 = dist[1], dist[side, ar]; f = d0 / np.maximum(d0 + d1, 1e-12)
 
@@ -1878,10 +1881,24 @@ for name, Hd in (("film", film), ("rough", rough)):
         continue
     Y, J, out_kind, tg, rec = lay(Hd, name)
     # the points the press laid on the old column go to the new one (no point over the cut is among them)
-    on_col = np.where((Hd["part"] == 0) & (Y[:, 1] < top_d[:, 1].max() + 0.005))[0]
+    # the old head's flat end, the cap that closed its neck at the ring: it goes. Where his cut stands in front of the
+    # collar the new column never enters the collar, so a cap from there to the foot inside would pass through the wall;
+    # and the foot lies under the collar's own lid, where nothing is seen
+    # (the cap is a piece of its own in the old file, joined to the column only by place: the pieces of the skin, by
+    # shared points, that lie wholly at the old ring's level)
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    _t = Hd["tri"]; _e = np.concatenate([_t[:, [0, 1]], _t[:, [1, 2]]])
+    _, _lab = connected_components(coo_matrix((np.ones(len(_e)), (_e[:, 0], _e[:, 1])), shape=(len(Y), len(Y))), directed=False)
+    _high = np.zeros(_lab.max() + 1, bool); _high[_lab[(Y[:, 1] >= K["ringStaysUnderYM"] + K["ringBlendM"]) | (Hd["part"] != 0)]] = True
+    capp_ = ~_high[_lab]; cap_ = capp_[_t].all(1)
+    on_col = np.where((Hd["part"] == 0) & (Y[:, 1] < top_d[:, 1].max() + 0.005) & ~capp_)[0]
     on_, new_ = to_new_column(Y[on_col]); on_col, new_ = on_col[on_], new_[on_]
     was_ = Y[on_col].copy(); Y[on_col] = new_
-    rec["column"] = {"pointsCarriedToTheNewColumn": int(len(on_col)), "movedMmMost": round(float(np.linalg.norm(Y[on_col] - was_, axis=1).max()) * 1e3, 2), "lowestYMm": round(float(Y[on_col][:, 1].min()) * 1e3, 2)}
+    Hd["tri"] = Hd["tri"][~cap_]
+    left_ = np.setdiff1d(np.where(capp_)[0], np.unique(Hd["tri"])); Y[left_] = col_P[-1].mean(0)   # the cap's own points, no triangle's now
+    rec["column"] = {"pointsCarriedToTheNewColumn": int(len(on_col)), "movedMmMost": round(float(np.linalg.norm(Y[on_col] - was_, axis=1).max()) * 1e3, 2), "lowestYMm": round(float(Y[on_col][:, 1].min()) * 1e3, 2),
+                     "capTrianglesTakenOut": int(cap_.sum()), "capPointsLeftWithNoTriangle": int(len(left_))}
     lap(f"{name} column: " + json.dumps(rec["column"]))
     if CACHE:
         np.savez(os.path.join(CACHE, f"laid_{name}.npz"), X=Hd["X"], Y=Y, tri=Hd["tri"], part=Hd["part"], st=Hd["st"], P=Hd["P"])
