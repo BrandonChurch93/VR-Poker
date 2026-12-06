@@ -394,6 +394,36 @@ balls_new = [np.array(eye_rec[n]["byRadius"]["%g" % (R_new * 1e3)]["middleMm"]) 
 REC["eyeballs"] = {"radiusM": R_new, "oldRadiusM": R_old, "left": eye_rec["left"], "right": eye_rec["right"], "middlesMm": {"left": [round(float(x * 1e3), 2) for x in balls_new[0]], "right": [round(float(x * 1e3), 2) for x in balls_new[1]]}}
 lap("eyeballs: " + json.dumps(REC["eyeballs"]))
 
+
+# ---- his painted lid line (lead's B1185 (1)): the outline of his painted eye in the front view, as the radius from
+# the middle of his opening at each of lidLine.angles angles; and a tier's own opening read the same way
+LL = K["lidLine"]; LL_ANG = np.arange(LL["angles"]) * (2 * np.pi / LL["angles"]); LL_DIR = np.stack([np.cos(LL_ANG), np.sin(LL_ANG)], 1)
+
+
+def first_or_last_crossing(c0, A, B, last):
+    """the rays from c0 (front view) through the segments A-B: each ray's nearest (or farthest) crossing, inf (0) where none"""
+    out = np.full(len(LL_DIR), 0.0 if last else np.inf)
+    for i0 in range(0, len(A), 4000):
+        a = A[i0:i0 + 4000] - c0; e = B[i0:i0 + 4000] - A[i0:i0 + 4000]
+        den = LL_DIR[:, None, 0] * e[None, :, 1] - LL_DIR[:, None, 1] * e[None, :, 0]
+        den = np.where(np.abs(den) < 1e-14, 1e-14, den)
+        t = (a[None, :, 0] * e[None, :, 1] - a[None, :, 1] * e[None, :, 0]) / den
+        u = (a[None, :, 0] * LL_DIR[:, None, 1] - a[None, :, 1] * LL_DIR[:, None, 0]) / den
+        hit = (t > 0) & (u >= 0) & (u <= 1)
+        out = np.maximum(out, np.where(hit, t, 0.0).max(1)) if last else np.minimum(out, np.where(hit, t, np.inf).min(1))
+    return out
+
+
+def his_lid_line(sgn, c0):
+    t = HIS["tri"]; t = t[(Kh[t] == 5).all(1)]; t = t[np.sign(H_[t[:, 0], 0]) == sgn]
+    e = np.sort(np.r_[t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]], axis=1); e, n_ = np.unique(e, axis=0, return_counts=True); e = e[n_ == 1]
+    return first_or_last_crossing(c0, H_[e[:, 0], :2], H_[e[:, 1], :2], True)
+
+
+LL_C0 = [np.array(eye_rec[n]["openingMiddleMm"]) * 1e-3 for n in ("left", "right")]
+LL_HIS = [his_lid_line(sgn, c0) for sgn, c0 in zip((1, -1), LL_C0)]
+lap("his painted lid line: radius from his opening's middle, mm, right / up / left / down: " + json.dumps([[round(float(r_[int(q * LL["angles"] / 4)] * 1e3), 2) for q in range(4)] for r_ in LL_HIS]))
+
 film = old_head(OLD_FILM); rough = old_head(OLD_ROUGH)
 balls_old = [np.array(film["node"]["eyeball_L"]["translation"]), np.array(film["node"]["eyeball_R"]["translation"])]
 LO = json.load(open(os.path.join(HERE, K["landmarks"]["old"]))); LH = json.load(open(os.path.join(HERE, K["landmarks"]["his"])))
@@ -478,6 +508,8 @@ def lay(Hd, name):
     out_kind = np.ones(len(P), dtype=np.int8)
     groups = [(np.where((st == 0) & ~lid)[0], tree_A, None), (np.where((st == 0) & lid)[0], tree_ne, not_eye), (np.where(st == 3)[0], tree_A, None)]
 
+    on_line = np.zeros(len(P), dtype=bool)
+
     def press(Z0, rounds, reach):
         """along each point's own bent facing to his surface: the step toward his nearest place, its part along the facing
         only, taken again from where it lands; so the points keep their places beside each other. Lids only onto what is
@@ -491,11 +523,13 @@ def lay(Hd, name):
                 q0 = nb if ti is None else ti[nb]
                 fits = ((A_N[q0] * Nw[ii][:, None, :]).sum(2) > K["facingAgrees"]) & (d < K["pressReachM"])
                 firstfit = np.argmax(fits, axis=1); ok_ = fits.any(1) | (d[:, 0] < K["pressReachM"])
-                q = q0[np.arange(len(ii)), firstfit]
-                cs = (Nw[ii] * A_N[q]).sum(1)
+                sl_ = on_line[ii]                                           # a point the lid line moved: to his nearest place, along his surface's own facing there
+                q = np.where(sl_, q0[:, 0], q0[np.arange(len(ii)), firstfit]); ok_ = ok_ | (sl_ & (d[:, 0] < K["pressReachM"]))
+                dirs = np.where(sl_[:, None], A_N[q], Nw[ii])
+                cs = (dirs * A_N[q]).sum(1)
                 along = ((A_P[q] - Z[ii]) * A_N[q]).sum(1) / np.maximum(np.abs(cs), K["pressSlant"]) * np.where(cs < 0, -1.0, 1.0)
                 along = np.clip(along, -reach, reach)
-                Z[ii[ok_]] += (Nw[ii] * along[:, None])[ok_]
+                Z[ii[ok_]] += (dirs * along[:, None])[ok_]
                 got[ii[ok_]] = True; out_kind[ii[ok_]] = A_K[q[ok_]]
         return Z, got
 
@@ -519,14 +553,74 @@ def lay(Hd, name):
             rw = 0.5 * rw + 0.5 * (Aw @ rw) / degw[:, None]
         out = res.copy(); out[outer] = rw[winv[outer]]
         return out
-    Z, got = press(X, K["pressRounds"], K["pressReachM"])
-    res = carried(Z - X, got)
-    # The press's steps are evened over the net and the press taken again with a shorter reach. MEASURED on the film tier
-    # without this: 1,287 of 30,551 showing triangles turned over by the press (ears, hair, the brows' inner ends).
-    for reach in K["pressAgainReachM"]:
-        res = evened(res, K["pressEvenings"])
-        Z, g2 = press(X + res, 1, reach)
-        res = carried(Z - X, got | g2)
+    def pressed(X):
+        Z, got = press(X, K["pressRounds"], K["pressReachM"])
+        res = carried(Z - X, got)
+        # The press's steps are evened over the net and the press taken again with a shorter reach. MEASURED on the film tier
+        # without this: 1,287 of 30,551 showing triangles turned over by the press (ears, hair, the brows' inner ends).
+        for reach in K["pressAgainReachM"]:
+            res = evened(res, K["pressEvenings"])
+            Z, g2 = press(X + res, 1, reach)
+            got = got | g2
+            res = carried(Z - X, got)
+        return res, got
+
+    # The lids' edges onto his painted lid line (lead's B1185 (1)). The opening of this net, read from the front as the
+    # eyeball's part no skin lies before, is drawn onto his painted eye's outline: about the middle of his opening, a
+    # point inside this net's opening moves along its ray by his radius over this net's; a point outside by his radius
+    # less this net's, fading to nothing lidLine.reachM further out. Across and up only; the press then lays the
+    # points on his surface again, and the step is taken lidLine.passes times from where the press left the edge.
+    skin_t = Hd["tri"][(part[Hd["tri"]] == 0).all(1)]
+
+    def opening_line(Yc, c, c0):
+        Yb = Yc.copy(); v = Yb - c; r = np.linalg.norm(v, axis=1); m_ = (r < R_new + K["lidClearM"]) & (part == 0)
+        Yb[m_] = c + v[m_] / r[m_, None] * (R_new + K["lidClearM"])
+        cen = Yb[skin_t].mean(1); rho2 = ((cen[:, :2] - c[:2]) ** 2).sum(1)
+        t = skin_t[(np.abs(cen[:, :2] - c0).max(1) < 0.05) & (cen[:, 2] > c[2]) & ((rho2 >= R_new ** 2) | (cen[:, 2] > c[2] + np.sqrt(np.maximum(R_new ** 2 - rho2, 0)) - 1e-5))]
+        A_ = np.r_[Yb[t[:, 0], :2], Yb[t[:, 1], :2], Yb[t[:, 2], :2]]; B_ = np.r_[Yb[t[:, 1], :2], Yb[t[:, 2], :2], Yb[t[:, 0], :2]]
+        return first_or_last_crossing(c0, A_, B_, False)
+
+    def chains(c0, r):
+        """an outline (radius at each angle) as its upper and its lower run from the corner of least x to the corner of
+        most x, each lidLine.places places evenly along the run's own length"""
+        q = c0 + LL_DIR * r[:, None]; a_, b_ = int(np.argmin(q[:, 0])), int(np.argmax(q[:, 0])); n_ = len(q)
+        out = []
+        for run in (np.arange(b_, b_ + (a_ - b_) % n_ + 1) % n_, np.arange(a_, a_ + (b_ - a_) % n_ + 1) % n_):   # angles rise: from most x over the top to least x; from least x under to most x
+            pts = q[run]
+            if pts[0, 0] > pts[-1, 0]:
+                pts = pts[::-1]
+            l_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]; t_ = np.linspace(0, l_[-1], LL["places"])
+            out.append(np.stack([np.interp(t_, l_, pts[:, 0]), np.interp(t_, l_, pts[:, 1])], 1))
+        return out
+
+    def lid_step(Yc, Xc):
+        step = np.zeros_like(Xc); off = []; lines = []
+        for c, c0, rh in zip(balls_new, LL_C0, LL_HIS):
+            ro = opening_line(Yc, c, c0)
+            ok_ = np.isfinite(ro) & (ro < 0.05) & (rh > 0)
+            ro = np.where(ok_, ro, rh)
+            off.append(rh - ro); lines.append(ro)
+            mine = np.vstack(chains(c0, ro)); his_ = np.vstack(chains(c0, rh)); d_ = his_ - mine
+            v = Yc[:, :2] - c0; r = np.linalg.norm(v, axis=1); near = np.where((r < 0.06) & (Yc[:, 2] > c[2] - LL["behindM"]) & (r > 1e-9))[0]
+            a = np.arctan2(v[near, 1], v[near, 0]) % (2 * np.pi) / (2 * np.pi) * LL["angles"]; i0 = np.floor(a).astype(int) % LL["angles"]; i1 = (i0 + 1) % LL["angles"]; f_ = a - np.floor(a)
+            ro_p = ro[i0] * (1 - f_) + ro[i1] * f_
+            dd = np.linalg.norm(Yc[near, None, :2] - mine[None, :, :], axis=2)
+            wt = 1.0 / (dd ** 2 + LL["blendM"] ** 2) ** 2; wt /= wt.sum(1, keepdims=True)
+            t_ = np.clip(np.where(r[near] <= ro_p, 0.0, dd.min(1) / LL["reachM"]), 0, 1)
+            step[near, :2] = (wt @ d_) * ((1 - t_) ** 2 * (1 + 2 * t_))[:, None]
+        return step, off, lines
+    Hd["lidLine"] = {"offBeforeMm": [], "pointsMoved": 0}
+    res, got = pressed(X)
+    for pass_ in range(LL["passes"]):
+        step, off, lines = lid_step(X + res, X)
+        if pass_ == 0:
+            lines_first = lines
+        Hd["lidLine"]["offBeforeMm"].append([{"middleOfTheSizes": round(float(np.median(np.abs(o_)) * 1e3), 2), "p95": round(float(np.percentile(np.abs(o_), 95) * 1e3), 2), "most": round(float(np.abs(o_).max() * 1e3), 2)} for o_ in off])
+        on_line |= np.linalg.norm(step, axis=1) > LL["slidOverM"]
+        X = X + step; Hd["lidLine"]["pointsMoved"] = max(Hd["lidLine"]["pointsMoved"], int((np.linalg.norm(step, axis=1) > 1e-5).sum()))
+        res, got = pressed(X)
+    off = lid_step(X + res, X)[1]
+    Hd["lidLine"]["offAfterMm"] = [{"middleOfTheSizes": round(float(np.median(np.abs(o_)) * 1e3), 2), "p95": round(float(np.percentile(np.abs(o_), 95) * 1e3), 2), "most": round(float(np.abs(o_).max() * 1e3), 2)} for o_ in off]
     res_before_dip = res.copy()
     ii = groups[2][0]
     if len(ii):
@@ -568,6 +662,10 @@ def lay(Hd, name):
             Q_[m] = c + v[m] / r[m, None] * (R_new + K["lidClearM"])
         return Q_
     wt_ = ~turned_(X) & (P[tsh_].mean(1)[:, 1] > U["notUnderYM"]); held_w = np.bincount(winv, weights=(w < 1), minlength=nW) > 0; Y_was = Y.copy(); res_ = Ypre - X; skin_w = np.bincount(winv, weights=(part == 0), minlength=nW) > 0
+    # A point the lid line moved stays where the press laid it on his painted line (lead's B1185 (1), (5)): the unturn
+    # holds it, and a triangle with such a point is not unturned by moving points; where it lies turned
+    # with its points within unturn.rewindWithinM of his surface its winding is turned instead.
+    line_w = np.bincount(winv, weights=on_line, minlength=nW) > 0; held_w |= line_w; of_line = line_w[winv[tsh_]].any(1); wt_all = wt_.copy(); wt_ &= ~of_line
     region = np.zeros(nW, dtype=bool); slid = np.zeros(nW, dtype=bool); stuck = np.zeros(len(tsh_), dtype=np.int64)
     low_ = P[tsh_].mean(1)[:, 1] <= U["notUnderYM"]
     unturned = {"turnedBefore": int((turned_(Y) & wt_).sum()), "rounds": 0, "turnedByTheBendLeftAlone": int(turned_(X).sum()), "turnedUnderTheNeckLineBefore": int((turned_(Y) & low_).sum())}
@@ -577,7 +675,7 @@ def lay(Hd, name):
             b_ = turned_(Y) & wt_ & ~pre
             if not b_.any():
                 break
-            sl = np.zeros(nW, dtype=bool); sl[winv[tsh_[b_]].ravel()] = True; sl &= skin_w; slid |= sl
+            sl = np.zeros(nW, dtype=bool); sl[winv[tsh_[b_]].ravel()] = True; sl &= skin_w & ~line_w; slid |= sl
             Yw = knots_(Y); Yw[sl] = 0.5 * Yw[sl] + 0.5 * ((Aw @ Yw) / degw[:, None])[sl]
             m = sl[winv] & outer; Y[m] = Yw[winv[m]]; Y = out_of_the_balls(Y)
         m = slid[winv] & outer; res_[m] = Y[m] - X[m]
@@ -599,7 +697,8 @@ def lay(Hd, name):
             q_ = X[tsh_[t_]]; L_ = [np.linalg.norm(q_[(i_ + 1) % 3] - q_[(i_ + 2) % 3]) for i_ in range(3)]; i_ = int(np.argmax(L_))
             ia, ib, ic = tsh_[t_][(i_ + 1) % 3], tsh_[t_][(i_ + 2) % 3], tsh_[t_][i_]
             tt = np.clip(((X[ic] - X[ia]) @ (X[ib] - X[ia])) / max(L_[i_] ** 2, 1e-18), 0, 1)
-            res_[(winv == winv[ic]) & outer] = (1 - tt) * res_[ia] + tt * res_[ib]
+            if not line_w[winv[ic]]:
+                res_[(winv == winv[ic]) & outer] = (1 - tt) * res_[ia] + tt * res_[ib]
     Y = out_of_the_balls(X + res_); mvd_ = np.linalg.norm(Y - Y_was, axis=1)
     unturned.update({"turnedAfter": int((turned_(Y) & wt_).sum()), "pointsMoved": int((mvd_ > 1e-7).sum()), "movedMostMm": round(float(mvd_.max() * 1e3), 2), "movedMiddleMm": round(float(np.median(mvd_[mvd_ > 1e-7]) * 1e3), 2) if (mvd_ > 1e-7).any() else 0.0})
     unturned["turnedUnderTheNeckLineAfter"] = int((turned_(Y) & low_).sum()); unturned["turnedByTheBendAndStillTurned"] = int((turned_(Y) & turned_(X)).sum())
@@ -607,6 +706,19 @@ def lay(Hd, name):
     unturned["stillTurnedAtMmAndItsHairPoints"] = [[round(float(v_ * 1e3), 1) for v_ in Y[tsh_[t_]].mean(0)] + [int((part[tsh_[t_]] == 6).sum())] for t_ in lf_]
     unturned["mostMovedAtMmAndItsPart"] = [round(float(v_ * 1e3), 1) for v_ in Y[im_]] + [int(part[im_])]
     unturned["movedOver3Mm"] = int((mvd_ > 0.003).sum()); unturned["hairMovedOver3Mm"] = int(((mvd_ > 0.003) & (part == 6)).sum())
+    rew_rows = np.zeros(len(Hd["tri"]), dtype=bool)
+    tl_ = np.where(turned_(Y) & wt_all & of_line)[0]; unturned["turnedWithPointsOnTheLidLine"] = int(len(tl_)); rewound = 0
+    if len(tl_):
+        # such a triangle lies on his surface along his painted line; what tells whether it shows its back is his
+        # surface's own facing there, not the old head's (a lid's rim that faced up may rightly face forward now)
+        q_ = Y[tsh_[tl_]]; fn_ = unit(np.cross(q_[:, 1] - q_[:, 0], q_[:, 2] - q_[:, 0])); hn_ = unit(A_N[tree_A.query(q_.reshape(-1, 3))[1]].reshape(-1, 3, 3).sum(1))
+        dot_ = (fn_ * hn_).sum(1); back_ = dot_ < 0; rows_ = np.where((st[Hd["tri"]] == 0).all(1))[0][tl_[back_]]
+        Hd["tri"][rows_] = Hd["tri"][rows_][:, [0, 2, 1]]; rewound = int(back_.sum()); rew_rows[rows_] = True
+        unturned["ofThoseTheirFacingAlongHisSurfaces"] = [round(float(v_), 2) for v_ in dot_]
+        unturned["ofThoseAtMm"] = [[round(float(v_ * 1e3), 1) for v_ in c_] for c_ in q_.mean(1)]
+    unturned["ofThoseTheWindingTurned"] = rewound; unturned["ofThoseFacingAsHisSurfaceLeftAsTheyAre"] = int(len(tl_)) - rewound
+    if os.environ.get("LAY_DUMP"):
+        np.savez(os.environ["LAY_DUMP"] + "_" + name + ".npz", P=P, X=X, Ypre=Ypre, Ywas=Y_was, Y=Y, tsh=tsh_, turned=turned_(Y) & wt_, turnedWas=turned_(Y_was) & wt_, st=st, part=part, lid=lid, tri=Hd["tri"], winv=winv, got=got)
     # the mouth's parts and the skin behind the lips stay under his surface
     inn = np.where((st == 4) | (st == 2))[0]
     d, nb = tree_A.query(Y[inn]); sd = ((Y[inn] - A_P[nb]) * A_N[nb]).sum(1)
@@ -616,11 +728,14 @@ def lay(Hd, name):
     off = np.linalg.norm(res, axis=1)
     tri_ = Hd["tri"]; tsh = tri_[(st[tri_] == 0).all(1)]
     f0 = np.cross(P[tsh[:, 1]] - P[tsh[:, 0]], P[tsh[:, 2]] - P[tsh[:, 0]])
-    turned = {k_: int(((np.cross(Q_[tsh[:, 1]] - Q_[tsh[:, 0]], Q_[tsh[:, 2]] - Q_[tsh[:, 0]]) * f0).sum(1) < 0).sum()) for k_, Q_ in (("afterTheBend", Hd["X"]), ("afterThePress", Y))}
+    rw_ = rew_rows[(st[tri_] == 0).all(1)]                              # a triangle whose winding was turned faces as the old head's did when its points' order is against the old order
+    turned = {k_: int((((np.cross(Q_[tsh[:, 1]] - Q_[tsh[:, 0]], Q_[tsh[:, 2]] - Q_[tsh[:, 0]]) * f0).sum(1) < 0) ^ (rw_ & r_)).sum()) for k_, Q_, r_ in (("afterTheBend", Hd["X"], False), ("afterThePress", Y, True))}
     rec = {"points": int(len(P)), "showingTriangles": int(len(tsh)), "showingTrianglesTurnedOver": turned, "pressedOntoHisSurface": int((got & ((st == 0) | (st == 3))).sum()), "noPlaceFound": int((~got & ((st == 0) | (st == 3))).sum()),
            "pressStepMm": {"middle": round(float(np.median(off[got]) * 1e3), 2), "p95": round(float(np.percentile(off[got], 95) * 1e3), 2), "most": round(float(off[got].max() * 1e3), 2)},
            "skinPushedOutOfTheEyeballs": pushed, "turnedOverUnturned": unturned, "mouthPointsPushedUnderHisSurface": int(m.sum()),
            "show": int((st == 0).sum()), "inTheEyeOpenings": int((st == 1).sum()), "behindTheLips": int((st == 2).sum()), "skinUnderTheHair": int((st == 3).sum()), "mouthParts": int((st == 4).sum())}
+    Hd["lidLine"]["offOfTheLaidEdgeMm"] = [{"middleOfTheSizes": round(float(np.median(np.abs(o_)) * 1e3), 2), "p95": round(float(np.percentile(np.abs(o_), 95) * 1e3), 2), "most": round(float(np.abs(o_).max() * 1e3), 2), "mean": round(float(o_.mean() * 1e3), 2)} for o_ in lid_step(Y, Y)[1]]
+    rec["lidLine"] = Hd["lidLine"]
     # the shapes: each move through the bend's local frame; the hair's own shell stays still (skin that lies on his
     # painted hair or cloth moves as the old head's skin did: stilled, it tore from its neighbours)
     still_pts = part == 6
@@ -660,11 +775,76 @@ def lay(Hd, name):
         ix, d_ = Hd["tg"][Hd["names"].index("eyeBlink" + side)]
         held = np.zeros(len(P)); held[ix] = ramp(-np.einsum("nij,nj->ni", Js[ix], d_)[:, 1] / K["lidRise"]["upperLidHeldOverM"])
         for nm_ in ("eyeSquint", "cheekSquint"):
-            ang = K["lidRise"][nm_ + "M"] * K["lidRise"]["tierGain"][name] / R_new * w; ca, sa = np.cos(ang), np.sin(ang)
+            ang = K["lidRise"][nm_ + "M"] * K["lidRise"]["tierGain"][name][side] / R_new * w; ca, sa = np.cos(ang), np.sin(ang)
             e = np.zeros((len(P), 3)); e[:, 1] = v[:, 1] * ca + v[:, 2] * sa - v[:, 1]; e[:, 2] = -v[:, 1] * sa + v[:, 2] * ca - v[:, 2]
             lid_rise[nm_ + side] = e; lid_held[nm_ + side] = held
+    # The blink closes the opening as it now lies on his painted line (lead's B1185 (1): "the blink must close the eye at
+    # 1"). Every move of eyeBlink is multiplied by a share that goes with its point's place across the eye: the
+    # opening's height now over its height before the lids' edges were drawn onto his line, place for place along the
+    # two outlines' runs (read where the old height is over blink.heightsOverM, the ends' shares carried outward,
+    # evened over blink.evenPlaces places, kept within blink.shareWithin); times one number an eye, by which the
+    # shape's two edges (the skin within blink.edgeWithinM of the opening's outline that the shape moves: upper down,
+    # lower up) meet with blink.meetOverM to spare over the middle blink.middleShare of the opening's width.
+    BL = K["blink"]; blink_share = {}; blink_nd = {}; blink_edges = {}; rec["blink"] = {}
+    tri_skin_ = Hd["tri"][(part[Hd["tri"]] == 0).all(1)]
+    for side, c, c0, ro0 in (("Left", balls_new[0], LL_C0[0], lines_first[0]), ("Right", balls_new[1], LL_C0[1], lines_first[1])):
+        ix, d_ = Hd["tg"][Hd["names"].index("eyeBlink" + side)]
+        by = np.zeros(len(P)); by[ix] = np.einsum("nij,nj->ni", Js[ix], d_)[:, 1]
+        ro = opening_line(Y, c, c0); up_, lo_ = chains(c0, ro); up0_, lo0_ = chains(c0, ro0)
+        h1_ = up_[:, 1] - lo_[:, 1]; h0_ = up0_[:, 1] - lo0_[:, 1]; okp = h0_ > BL["heightsOverM"]; i0_, i1_ = np.where(okp)[0][[0, -1]]
+        rt_ = np.where(okp, h1_ / np.maximum(h0_, 1e-9), 1.0); rt_[:i0_] = rt_[i0_]; rt_[i1_ + 1:] = rt_[i1_]
+        rt_ = ndimage.gaussian_filter1d(rt_, BL["evenPlaces"], mode="nearest"); xp_ = 0.5 * (up_[:, 0] + lo_[:, 0]); o_ = np.argsort(xp_)
+        cand = np.where((part == 0) & (np.abs(Y[:, :2] - c0).max(1) < 0.05) & (Y[:, 2] > c[2]))[0]
+        xs = np.linspace(max(up_[0, 0], lo_[0, 0]), min(up_[-1, 0], lo_[-1, 0]), BL["columns"]); rx_ = np.interp(xs, xp_[o_], rt_[o_])
+        hgt = np.interp(xs, up_[:, 0], up_[:, 1]) - np.interp(xs, lo_[:, 0], lo_[:, 1]); trav = np.zeros(len(xs)); edge_n = []
+        for ch_, sg_ in ((up_, -1.0), (lo_, 1.0)):
+            dd = np.linalg.norm(Y[cand, None, :2] - ch_[None, :, :], axis=2).min(1); e_ = cand[(dd < BL["edgeWithinM"]) & (by[cand] * sg_ > 0)]
+            oe_ = np.argsort(Y[e_, 0]); trav += np.interp(xs, Y[e_[oe_], 0], by[e_[oe_]] * sg_); edge_n.append(int(len(e_)))
+            if sg_ < 0:
+                e_up_ = e_
+            else:
+                e_lo_ = e_
+        mid_ = np.abs(xs - 0.5 * (xs[0] + xs[-1])) < 0.5 * BL["middleShare"] * (xs[-1] - xs[0])
+        one_ = float(np.median(((hgt + BL["meetOverM"]) / np.maximum(trav * rx_, 1e-9))[mid_]))
+        sh_ = np.clip(rx_ * one_, *BL["shareWithin"]); blink_share[side] = np.interp(Y[:, 0], xs, sh_); im_ = int(np.argmin(np.abs(xs - c[0])))
+        nb_ = np.zeros((len(P), 3)); nb_[ix] = np.einsum("nij,nj->ni", Js[ix], d_) * blink_share[side][ix][:, None]
+        blink_nd[side] = nb_; blink_edges[side] = (e_up_[np.argsort(Y[e_up_, 0])], e_lo_[np.argsort(Y[e_lo_, 0])], c)
+        if os.environ.get("LAY_DUMP"):
+            np.savez(os.environ["LAY_DUMP"] + "_blink_" + name + side + ".npz", xs=xs, hgt=hgt, trav=trav, sh=sh_, up=up_, lo=lo_, by=by, Y=Y, cand=cand, st=st, part=part, lid=lid)
+        rec["blink"][side] = {"edgePointsUpperLower": edge_n, "atTheBallsMiddleOpeningMm": round(float(hgt[im_] * 1e3), 2), "openingBeforeTheLidLineMm": round(float(np.interp(c[0], xp_[o_], h0_[o_]) * 1e3), 2), "theShapeCarriedTheEdgesMm": round(float(trav[im_] * 1e3), 2),
+                              "theOneNumber": round(one_, 3), "share": round(float(sh_[im_]), 3), "shareLeastMost": [round(float(sh_.min()), 3), round(float(sh_.max()), 3)],
+                              "leftAt1OverTheMiddleColumnsMm": [round(float((hgt - sh_ * trav)[mid_].min() * 1e3), 2), round(float((hgt - sh_ * trav)[mid_].max() * 1e3), 2)]}
+    # And the eyes are shut at 1 everywhere across them, not over the middle alone (MEASURED before this on the builds
+    # of 5de473cf, the hole left in the skin in front of the ball with both eyeBlinks at 1, column by column: rough up
+    # to 2.3 mm (left) and 1.5 (right), film 0.6 and 1.6). The hole is read as it is drawn (the run of places down a
+    # column at which the ball is in front of every triangle of the skin) with BOTH shapes worn, as the player wears
+    # them (each shape moves a few points at the other eye's inner corner, the old head's own); where one is left,
+    # that eye's shape is lengthened in that column by the hole plus meetOverM over its two edges' travel there (taken
+    # as closeTravelLeastM at least, the lengthening closeMostARound at most; the columns evened over
+    # closeEvenColumns; none outside the columns), closeRounds times at most.
+    cols_ = np.arange(-BL["closeHalfWidthM"], BL["closeHalfWidthM"] + 1e-9, BL["closeColumnM"]); closing = {"Left": [], "Right": []}
+    for _r in range(BL["closeRounds"] + 1):
+        Pb_ = Y + blink_nd["Left"] + blink_nd["Right"]; left_ = 0.0
+        for side in ("Left", "Right"):
+            up_e, lo_e, c = blink_edges[side]; nb_ = blink_nd[side]
+            holes_ = np.array([hole_down_a_column(Pb_, tri_skin_, c, dx_) for dx_ in cols_]); closing[side].append(round(float(holes_.max() * 1e3), 2)); left_ = max(left_, float(holes_.max()))
+            if holes_.max() <= 0 or _r == BL["closeRounds"]:
+                continue
+            need_ = np.where(holes_ > 0, holes_ + BL["meetOverM"], 0.0)
+            need_ = ndimage.gaussian_filter1d(ndimage.maximum_filter1d(need_, 3, mode="nearest"), BL["closeEvenColumns"], mode="nearest")
+            trav_b = np.interp(c[0] + cols_, Y[up_e, 0], -nb_[up_e, 1]) + np.interp(c[0] + cols_, Y[lo_e, 0], nb_[lo_e, 1])
+            more_ = np.interp(Y[:, 0], c[0] + cols_, np.minimum(need_ / np.maximum(trav_b, BL["closeTravelLeastM"]), BL["closeMostARound"]), left=0.0, right=0.0)
+            nb_ *= (1.0 + more_)[:, None]
+        if left_ <= 0:
+            break
+    for side in ("Left", "Right"):
+        rec["blink"][side]["largestHoleLeftWithBothAt1RoundByRoundMm"] = closing[side]
+        if os.environ.get("LAY_DUMP"):
+            np.savez(os.environ["LAY_DUMP"] + "_blinknd_" + name + side + ".npz", nb=blink_nd[side], Y=Y, tri=tri_skin_, c=blink_edges[side][2])
     for (ix, d_), nm_ in zip(Hd["tg"], Hd["names"]):
         nd = np.einsum("nij,nj->ni", Js[ix], d_)
+        if nm_.startswith("eyeBlink"):
+            nd = blink_nd[nm_[len("eyeBlink"):]][ix]
         if nm_.startswith("eyeLookDown"):
             # the upper lid follows the eye down by the iris's own travel and no more (lead's B1132 (1)): the old head's
             # shape carried its edge further at the ball's middle (MEASURED on film at 1: 15.55 / 15.75 mm where the
@@ -691,6 +871,8 @@ def lay(Hd, name):
         tg.append((ix[~z & ~small], nd[~z & ~small]))
     rec["shapes"] = {"names": len(tg), "tornEdges": torn, "tornEdgesOfAllShapes": int(sum(v_[0] for v_ in torn.values())), "jawOpenLargestMoveMmOldAndNew": most_move, "movesOfTheHairsShellStilled": zeroed, "largestStilledMoveMm": round(most_zeroed * 1e3, 2), "movesStored": stored, "movesUnder%gMmLeftOut" % (K["leastMoveStoredM"] * 1e3): left_out}
     lap(f"{name} laid: " + json.dumps(rec))
+    if os.environ.get("LAY_ONLY"):
+        sys.exit(0)
     return Y, J, out_kind, tg, rec
 
 
@@ -785,6 +967,26 @@ def _depth(P, tris, pts):
         w[(d1 <= 0) & (d2 <= 0)] = (1, 0, 0); w[(d3 >= 0) & (d4 <= d3)] = (0, 1, 0); w[(d6 >= 0) & (d5 <= d6)] = (0, 0, 1)
         q = a * w[:, :1] + b * w[:, 1:2] + c * w[:, 2:]; out.append(np.linalg.norm(p - q, axis=1).min() if len(a) else 0.0)
     return np.array(out)
+
+
+def hole_down_a_column(Q, tri_s, c, dx):
+    """the longest run of places down the column x = c.x + dx at which the eyeball about c is in front of every
+    triangle of the skin: the hole in the skin there as it is drawn from the front (m; 0 where there is none)"""
+    x = c[0] + dx; ys = c[1] + np.arange(-0.022, 0.022, 0.00005)
+    a, b, cc = Q[tri_s[:, 0]], Q[tri_s[:, 1]], Q[tri_s[:, 2]]
+    keep = (np.minimum(np.minimum(a[:, 0], b[:, 0]), cc[:, 0]) <= x) & (np.maximum(np.maximum(a[:, 0], b[:, 0]), cc[:, 0]) >= x) & (np.maximum(np.maximum(a[:, 2], b[:, 2]), cc[:, 2]) > c[2])
+    a, b, cc = a[keep], b[keep], cc[keep]
+    v0 = (b - a)[:, :2]; v1 = (cc - a)[:, :2]; den = v0[:, 0] * v1[:, 1] - v0[:, 1] * v1[:, 0]; den = np.where(den == 0, 1e-30, den)
+    q = np.stack([np.full(len(ys), x), ys], 1)[:, None, :] - a[None, :, :2]
+    u = (q[:, :, 0] * v1[None, :, 1] - q[:, :, 1] * v1[None, :, 0]) / den; v = (v0[None, :, 0] * q[:, :, 1] - v0[None, :, 1] * q[:, :, 0]) / den
+    hit = (u >= 0) & (v >= 0) & (u + v <= 1)
+    z = np.where(hit, a[None, :, 2] + u * (b[:, 2] - a[:, 2])[None] + v * (cc[:, 2] - a[:, 2])[None], -np.inf).max(1)
+    rho2 = dx * dx + (ys - c[1]) ** 2; zb = np.where(rho2 < R_new * R_new, c[2] + np.sqrt(np.maximum(R_new * R_new - rho2, 0)), -np.inf)
+    idx = np.where(zb > z)[0]
+    if not len(idx):
+        return 0.0
+    best = max(np.split(idx, np.where(np.diff(idx) > 1)[0] + 1), key=len)
+    return float(ys[best[-1]] - ys[best[0]])
 
 
 def tuck_teeth(pos, tris, partn, hidden, tg2, names):

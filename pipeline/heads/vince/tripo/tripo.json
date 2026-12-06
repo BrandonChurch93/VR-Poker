@@ -239,6 +239,13 @@
    "v1ScaleNote": "by eye: brow to chin 235 px in V1, about 624 px in the seat picture at 3x"
   }
  },
+ "lidsProof": {
+  "note": "lids_proof.sh and pair_lids.py: the second place of the page's camera (the seat's own place, aimed at the eye the seat sees, the field of view halved again: 6x), the box of that 960 by 960 frame each cell shows, and the eyeBlink the laugh's peak is read at (lead's B1231 (1) read the lids at 0.10; the scratch worktree's player gives 0.21 at its peak)",
+  "eyeAimM": [-0.7967, 1.3492, -0.0246],
+  "eyeFovDeg": 8.37,
+  "cellBoxPx": [120, 240, 840, 720],
+  "laughsPeakEyeBlink": 0.1
+ },
  "fit": {
   "note": "fit_head.py's numbers (lead's B987 (1)): the old head's points carried onto his surface.",
   "kinds": {
@@ -320,12 +327,28 @@
    "notDarkerThanShareOfSkin": 0.6,
    "seenRings": {"film": 1, "rough": 0}
   },
+  "blink": {
+   "note": "lead's B1185 (1): the lids' rest edges lie on his painted line, so the opening is lower than the old head's bent one (MEASURED at 3115e1b1 at the ball's middle 17.65 / 17.50 mm, his 13.8 / 14.2); eyeBlink's moves are multiplied by the opening's height now over its height before, place for place across the eye, times one number an eye by which the shape's two edges meet at 1 with meetOverM to spare over the middle of the opening",
+   "columns": 200,
+   "edgeWithinM": 0.0012,
+   "heightsOverM": 0.006,
+   "evenPlaces": 6,
+   "middleShare": 0.5,
+   "meetOverM": 0.0004,
+   "closeRounds": 8,
+   "closeColumnM": 0.001,
+   "closeHalfWidthM": 0.022,
+   "closeEvenColumns": 1.5,
+   "closeTravelLeastM": 0.003,
+   "closeMostARound": 0.3,
+   "shareWithin": [0.5, 1.3]
+  },
   "lidRise": {
-   "note": "eyeSquint and cheekSquint turn the lower lid up round its eyeball's middle by this much where eyeSquint's own rise is largest (lead's B1069 (3) with the bar of B1097 (1): at the laugh's peak the gap at the ball's middle 0.33 to 0.45 of the iris's width, 0.55 to 0.70 of the closing from the lower lid); the field is evened 'evenings' times over the net; in both shapes the upper lid is held where it is, whole where the blink carries a point down by upperLidHeldOverM or more",
+   "note": "eyeSquint and cheekSquint turn the lower lid up round its eyeball's middle by this much where eyeSquint's own rise is largest (lead's B1069 (3); the bar is B1231 (1)(b)'s, see tierGainNote); the field is evened 'evenings' times over the net; in both shapes the upper lid is held where it is, whole where the blink carries a point down by upperLidHeldOverM or more",
    "eyeSquintM": 0.0019,
    "cheekSquintM": 0.0024,
-   "tierGain": {"film": 1.0, "rough": 1.3},
-   "tierGainNote": "each tier's own multiple of the two rises (lead's B1163 (5)): the rough net is coarser, the evened field leaves its lower lid's edge 0.3 mm lower at the ball's middle than the film's and its upper lid 0.2 / 0.05 mm higher, so at eyeBlink 0.10 its gap stood at 0.453 / 0.462 of the iris's width over the bar's 0.45. MEASURED at 1.3: 0.428 / 0.437, the lower lid's share 0.697 / 0.679; 1.4 took the left share to 0.702, over 0.70. Film at 1.0 is the file as it was, byte for byte",
+   "tierGain": {"film": {"Left": 1.39, "Right": 1.71}, "rough": {"Left": 1.66, "Right": 2.1}},
+   "tierGainNote": "each tier's and each eye's own multiple of the two rises (lead's B1163 (5), and B1231 (1)(b) in place of B1097: at the laugh's peak the opening 0.382 to 0.582 of its rest opening, the lower lid's rise 0.39 or more of it on each eye, the upper lid's drop 0.20 or less). The upper lid's drop at the peak is not these shapes': MEASURED 0.169 / 0.172 of the rest opening, 0.10 from eyeBlink 0.10 and 0.079 from the gaze's eyeLookDown 0.0917, so the lower lid's rise must lie between 0.39 and about 0.445; the numbers aim at its middle. MEASURED at the peak with eyeBlink 0.10, eyeSquint 0.40, cheekSquint 0.46 (left / right): film at 0.1 / 0.1 the rise 0.281 / 0.240, at 1.0 / 1.0 0.378 / 0.340, at 1.39 / 1.71 0.417 / 0.423 with the opening 0.414 / 0.405; rough at 0.3 / 0.3 0.292 / 0.244, at 1.8 / 2.35 0.433 / 0.448 with the opening 0.397 / 0.373 (the right under the floor), at 1.66 / 2.01 0.419 / 0.401 with the opening 0.412 / 0.419, so 1.66 / 2.1. The right eye's cheekSquint as carried lifts its lid less than the left's, hence its larger number",
    "evenings": 8,
    "upperLidHeldOverM": 0.004,
    "eyeLookDownUpperLid": {
@@ -394,6 +417,16 @@
    0.005,
    0.01
   ],
+  "lidLine": {
+   "note": "lead's B1185 (1): the lids' rest edges onto his painted lid line. angles: the rays about the middle of his opening the two outlines are read at; reachM: how far outside the opening the skin still slides with the edge; passes: times the step is taken again from where the press left the edge; behindM: points this far behind the eyeball's middle and nearer slide too",
+   "angles": 720,
+   "places": 96,
+   "blendM": 0.002,
+   "slidOverM": 0.0002,
+   "reachM": 0.014,
+   "passes": 8,
+   "behindM": 0.01
+  },
   "neckColourNearest": 40,
   "neckColourEvenPoints": 3.0,
   "tiers": {

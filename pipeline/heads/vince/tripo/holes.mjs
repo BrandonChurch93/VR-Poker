@@ -20,6 +20,8 @@ const one = a.flag("place") ? { place: three(a.flag("place")), aim: three(a.flag
 if (one && !a.flag("add")) places.length = 0;
 if (a.flag("only")) { const keep = a.flag("only").split(","); for (let i = places.length - 1; i >= 0; i--) if (!keep.some((k) => places[i][0].includes(k))) places.splice(i, 1); }
 if (one) places.push([one.name, one.place, one]);
+// --place2 --aim2 --fov2 --name2: a second place of one's own in the same run (the eye read nearer, lead's B1230 (5))
+if (a.flag("place2")) { const two = { place: three(a.flag("place2")), aim: three(a.flag("aim2")), fov: Number(a.flag("fov2")), name: a.flag("name2", "two") }; places.push([two.name, two.place, two]); }
 const { page, close } = await openPage({ width: W, height: H, tier, seed: cfg.seed, query: { preset: "hand.before-draw", lamp: "1" } });
 const rows = [];
 try {
@@ -63,6 +65,14 @@ try {
         // the face
         const keptInfl = meshes.map((m) => (m.morphTargetInfluences ? m.morphTargetInfluences.slice() : null));
         for (const m of meshes) if (m.morphTargetDictionary) for (const [k, i] of Object.entries(m.morphTargetDictionary)) m.morphTargetInfluences[i] = face.shapes[k] ?? 0;
+        // face.eyesMatte: the eyeballs' materials drawn with no point of light for this face (roughness 1, no clear coat, no
+        // specular), for the pair of lead's B1230 (5)(v); the file is not changed and the materials are put back after
+        const mattes = [];
+        if (face.eyesMatte) for (const n of ["eyeball_L", "eyeball_R"]) { const b = head.getObjectByName(n); if (b) b.traverse((o) => { if (o.isMesh) for (const x of [].concat(o.material)) { mattes.push([x, x.roughness, x.clearcoat, x.specularIntensity]); x.roughness = 1; if ("clearcoat" in x) x.clearcoat = 0; if ("specularIntensity" in x) x.specularIntensity = 0; x.needsUpdate = true; } }); }
+        // face.eyesFlat: the eyeballs drawn in one flat unlit colour (255, 0, 255) for this face, so that the pixels at which a
+        // ball is seen can be counted in the lit picture (the blink read from the seat; the opening's width and height)
+        const flats = [];
+        if (face.eyesFlat) { const fm = new T.MeshBasicMaterial({ color: 0xff00ff, toneMapped: false, fog: false }); for (const n of ["eyeball_L", "eyeball_R"]) { const b = head.getObjectByName(n); if (b) b.traverse((o) => { if (o.isMesh) { flats.push([o, o.material]); o.material = fm; } }); } }
         // the head thrown back: the bones head and neck turned about his left-right axis, in the room
         const mount = head.parent; let hb = mount; while (hb && hb.name !== "head") hb = hb.parent; const nb = hb ? hb.parent : null;
         const kept = [hb, nb].map((b) => (b ? b.quaternion.clone() : null));
@@ -184,6 +194,8 @@ try {
         const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").putImageData(new ImageData(mask, W, H), 0, 0);
         const maskUrl = c.toDataURL("image/png");
         // put back
+        for (const [o, m0] of flats) o.material = m0;
+        for (const [x, r0, c0, s0] of mattes) { x.roughness = r0; if (c0 !== undefined) x.clearcoat = c0; if (s0 !== undefined) x.specularIntensity = s0; x.needsUpdate = true; }
         meshes.forEach((m, i) => { if (keptInfl[i]) for (let k = 0; k < keptInfl[i].length; k++) m.morphTargetInfluences[k] = keptInfl[i][k]; });
         [hb, nb].forEach((b, i) => { if (b && kept[i]) b.quaternion.copy(kept[i]); }); balls.forEach((b, i) => { if (b && keptBalls[i]) b.quaternion.copy(keptBalls[i]); }); g.scene.updateMatrixWorld(true); rt.dispose(); facings.forEach((f) => f.dispose()); facings2.forEach((f) => f.dispose()); fronts.dispose();
         const probe = (probeAt || []).map(([x, y]) => { const o = ((H - 1 - y) * W + x) * 4; return { x, y, facing: [A[o], A[o + 1], A[o + 2]], facingBackPushed: [A2[o], A2[o + 1], A2[o + 2]], frontsOnlyInScene: [B[o], B[o + 1], B[o + 2]], frontsOnlyHeadAlone: [C[o], C[o + 1], C[o + 2]] }; });
@@ -192,7 +204,7 @@ try {
       const stem = `${tier}.${fname}.${pn}`;
       writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); writeFileSync(`${out}/${stem}.mask.png`, pngOf(r.maskUrl)); writeFileSync(`${out}/${stem}.solo.png`, pngOf(r.soloUrl));
       if (r.normalsUrl) { writeFileSync(`${out}/${stem}.normals.png`, pngOf(r.normalsUrl)); writeFileSync(`${out}/${stem}.skin.png`, pngOf(r.skinUrl)); if (r.partsUrl) writeFileSync(`${out}/${stem}.parts.png`, pngOf(r.partsUrl)); } if (r.wireUrl) writeFileSync(`${out}/${stem}.wire.png`, pngOf(r.wireUrl));
-      const row = { normalInfo: r.normalInfo, twoSided: r.twoSided, ties: r.ties, probe: r.probe, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), headPixels: r.headPx, mmPerPixel: +(2 * HALF * 1000 / TW).toFixed(3), backFirst: r.back, nothingOfTheHeadBehind: r.through, backFirstWhenATieGoesToTheFront: r.back2, ofThoseNothingBehind: r.through2, cameraNearFar: [r.near, r.far], byMesh: r.by, boxOfBacks: r.box, meshes: r.meshes, sides: r.sides, bones: r.bones };
+      const row = { eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, normalInfo: r.normalInfo, twoSided: r.twoSided, ties: r.ties, probe: r.probe, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), headPixels: r.headPx, mmPerPixel: +(2 * HALF * 1000 / TW).toFixed(3), backFirst: r.back, nothingOfTheHeadBehind: r.through, backFirstWhenATieGoesToTheFront: r.back2, ofThoseNothingBehind: r.through2, cameraNearFar: [r.near, r.far], byMesh: r.by, boxOfBacks: r.box, meshes: r.meshes, sides: r.sides, bones: r.bones };
       row.turnedDeg = r.turnedDeg;
       rows.push(row); console.log(JSON.stringify(row));
     }

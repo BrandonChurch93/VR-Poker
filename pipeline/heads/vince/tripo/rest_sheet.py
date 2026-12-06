@@ -32,7 +32,7 @@ for c, k in enumerate(cols):
         im = Image.open(os.path.join(WORK, f"{k}_{v}.png")).convert("RGB")
         assert im.size == (w, h)
         sheet.paste(im, (c * w, lab + r * h))
-name = f"{COMMIT[:8]}_at_rest_his_file_as_it_came_film_tier_rough_tier_rows_front_three_quarter_one_camera_one_even_light.jpg"
+name = f"{COMMIT[:8]}_at_rest_his_file_as_it_came_film_tier_rough_tier_rows_front_three_quarter_one_camera_one_even_light_its_normal_picture_read_by_cycles_rule_not_the_pages.jpg"
 os.makedirs(OUT, exist_ok=True)
 sheet.save(os.path.join(OUT, name), quality=90)
 far = json.load(open(FAR))
