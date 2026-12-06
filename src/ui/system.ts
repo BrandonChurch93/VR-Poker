@@ -7,6 +7,7 @@ import { readingFocusTarget, stepReadingFocus, type FocusRamp } from "../capture
 import type { ManName } from "../game/events";
 import { look, type ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
+import { sleeveAim } from "../hands/sleeve";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
 import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
@@ -103,8 +104,13 @@ const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { face
 /** Boxes around every man's two hands and every man's held card/fan (B401 1d, Fault 5). */
 export const menHandsAndFansBoxes = (world: Readonly<World>, c: ShowcaseConfig): Box[] => menFacesAndObstacles(world, c).obstacles;
 
-/** Boxes around the player's own left & right hands (wrist + palm/fingers) and any player-held card (B555 4c). */
-const playerHandObstacles = (world: Readonly<World>, r = 0.065, wristOnly = false): Box[] => {
+/** Boxes around the player's own left & right hands (wrist, palm/fingers, forearms) and any player-held card (B555 4c, B1255 2). */
+export const playerHandObstacles = (
+  world: Readonly<World>,
+  r = 0.065,
+  wristOnly = false,
+  c?: ShowcaseConfig,
+): Box[] => {
   const out: Box[] = [];
   for (const side of ["left", "right"] as const) {
     const h = world.hands[side];
@@ -114,6 +120,11 @@ const playerHandObstacles = (world: Readonly<World>, r = 0.065, wristOnly = fals
     if (!wristOnly) {
       const fwd = turn([0, 0, -0.09], h.wrist.q);
       pts.push([wp[0] + fwd[0], wp[1] + fwd[1], wp[2] + fwd[2]]);
+      const arm = sleeveAim(side, h.wrist, c);
+      for (const dist of [0.1, 0.2, 0.3]) {
+        const back = turn([0, 0, dist], arm.q);
+        pts.push([wp[0] + back[0], wp[1] + back[1], wp[2] + back[2]]);
+      }
     }
     for (const pt of pts) {
       out.push({
@@ -219,6 +230,7 @@ interface WorldUiCache {
   actionsKey: string;
   linesKey: string;
   cardsSig: string;
+  pHandsSig: string;
   rankingOpenLinear: number;
   refusalTurnKey: string;
   refusalCount: number;
@@ -238,6 +250,7 @@ const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
       actionsKey: "",
       linesKey: "",
       cardsSig: "",
+      pHandsSig: "",
       rankingOpenLinear: 0,
       refusalTurnKey: "",
       refusalCount: 0,
@@ -265,6 +278,7 @@ const init = (world: World, ctx: Ctx): void => {
     actionsKey: "",
     linesKey: "",
     cardsSig: "",
+    pHandsSig: "",
     rankingOpenLinear: 0,
     refusalTurnKey: "",
     refusalCount: 0,
@@ -451,6 +465,9 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       const cardsSig = cards
         ? `${Math.round(cards.min[0] * 100)},${Math.round(cards.min[1] * 100)},${Math.round(cards.min[2] * 100)},${Math.round(cards.max[0] * 100)},${Math.round(cards.max[1] * 100)},${Math.round(cards.max[2] * 100)}`
         : "";
+      const lw = world.hands.left?.wrist?.p;
+      const rw = world.hands.right?.wrist?.p;
+      const pHandsSig = `${lw ? `${Math.round(lw[0] * 40)},${Math.round(lw[1] * 40)},${Math.round(lw[2] * 40)}` : ""}|${rw ? `${Math.round(rw[0] * 40)},${Math.round(rw[1] * 40)},${Math.round(rw[2] * 40)}` : ""}`;
       const checkInterval = anyActing ? 3 : 6;
       const needCheck =
         !allPlaced ||
@@ -459,6 +476,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         linesKey !== cache.linesKey ||
         actionsKey !== cache.actionsKey ||
         cardsSig !== cache.cardsSig ||
+        pHandsSig !== cache.pHandsSig ||
         tick - cache.lastCheckTick >= checkInterval;
 
       if (!needCheck) {
@@ -470,6 +488,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         cache.actionsKey = actionsKey;
         cache.linesKey = linesKey;
         cache.cardsSig = cardsSig;
+        cache.pHandsSig = pHandsSig;
 
         // The view that is drawn: the head of this tick, as the capture aims its camera (Decision B29).
         const eyes = eyesView(inputs.head, c);
@@ -477,15 +496,17 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
         const drawn = { ...world, tick: tick + 1 };
         const { faces, obstacles } = menFacesAndObstacles(drawn, c);
+        const captionObstacles = [...obstacles, ...playerHandObstacles(drawn, 0.065, false, c)];
         // Two men may speak at once: a caption that already hangs keeps its place first, then each new
-        // one is hung clear of the faces, the men's hands and held fans, the player's cards and every caption hung before it.
+        // one is hung clear of the faces, the men's hands and held fans, the player's hands and forearms,
+        // the player's cards and every caption hung before it.
         const due: { caption: Caption; input: PlacerInput }[] = active.map((a) => ({
           caption: a.caption,
           input: {
             view: eyes,
             speaker: faces[MEN.indexOf(a.caption.speaker)],
             faces,
-            obstacles,
+            obstacles: captionObstacles,
             cards,
             widthCaps: a.maxW,
             heightCaps: a.maxH,
@@ -528,7 +549,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
             else if (old && stillInView(d.input.view, old)) {
               const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
-              d.caption.place = stillInView(d.input.view, stepped)
+              d.caption.place = stillGood({ ...d.input, taken }, stepped)
                 ? stepped
                 : { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
             } else {
