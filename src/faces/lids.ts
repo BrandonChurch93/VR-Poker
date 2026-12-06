@@ -10,6 +10,12 @@
 import type { ManName } from "../game/events";
 
 export const REST_LID_FLOOR = 0;
+/** Approximate eyeBlink equivalent per unit eyeLookDown so micro-darts do not drop below pitchLid. */
+const DOWN_TO_BLINK = 0.45;
+/** Per-man downward-look lid balance so L and R openings stay within 1 px with both showing the disc (B1744 (6)(b)). */
+const DOWN_BALANCE_BY_MAN: Partial<Record<ManName, { downScale: number; left: number; right: number }>> = {
+  Sal: { downScale: 0.6, left: 0.222, right: 0.389 },
+};
 
 export interface LidRuleInput {
   man?: ManName;
@@ -21,16 +27,36 @@ export interface LidRuleInput {
 }
 
 export const applyLidRule = (shapes: Record<string, number>, input: LidRuleInput): void => {
-  const { blink, pitchLid, blinkShutAt } = input;
-  const lidFloor = Math.max(blink, pitchLid);
+  const { man, blink, pitchLid, blinkShutAt } = input;
+  const downBal = man ? DOWN_BALANCE_BY_MAN[man] : undefined;
 
   for (const [side, shut] of [
     ["Left", blinkShutAt.left],
     ["Right", blinkShutAt.right],
   ] as const) {
     const bk = `eyeBlink${side}`;
+    const dk = `eyeLookDown${side}`;
     const wk = `eyeWide${side}`;
-    if (bk in shapes) shapes[bk] = Math.max(shapes[bk]!, lidFloor * shut);
+    const down = shapes[dk] ?? 0;
+    const fileBlink = shapes[bk] ?? 0;
+    const downEquiv = down * DOWN_TO_BLINK;
+    const balGain = side === "Left" ? (downBal?.left ?? 0) : (downBal?.right ?? 0);
+    const sideBal = down > 0.1 ? balGain * down : 0;
+    if (down > 0.1 && downBal) {
+      shapes[dk] = down * downBal.downScale;
+    }
+
+    if (down > 0 && downEquiv >= pitchLid) {
+      // Non-additive (B1744 (6)(b)): eyeLookDown owns the upper-lid drop; pitchLid does not stack on top.
+      if (bk in shapes) {
+        shapes[bk] = Math.max(blink * shut, sideBal * shut, fileBlink * (1 - down));
+      }
+    } else {
+      if (bk in shapes) {
+        const netPitch = Math.max(0, pitchLid - downEquiv);
+        shapes[bk] = Math.max(fileBlink, Math.max(netPitch, sideBal, blink) * shut);
+      }
+    }
     if (wk in shapes) shapes[wk] = shapes[wk]! * (1 - blink);
   }
 };

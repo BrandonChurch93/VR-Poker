@@ -86,3 +86,26 @@ describe("B1744 (6)(a): rest with eyes on seat moves no lid edge > 0.5 px and ta
     }
   }
 });
+
+describe("B1744 (6)(b): look down keeps L/R openings within 1 px and both show disc or neither does", () => {
+  for (const man of MEN) {
+    for (const tier of TIERS) {
+      it(`${man} ${tier}: look down has |L - R| <= 1 px and matching disc visibility`, () => {
+        const tick = findZeroBlinkTick(man);
+        const world = worldWith(1987, man, null, 100);
+        const pt: [number, number, number] = [0, -2.0, 0.2];
+        world.men[man].lookPoint = pt;
+        world.men[man].lookFromPoint = pt;
+        const face = faceAt({ man, tick, world, config, seat: seatOf(man), stepped: false });
+        const glb = resolve(`public/assets/men/${man.toLowerCase()}-head.${tier}.glb`);
+        const reader = loadHeadPictureReader(glb);
+        const res = reader.measureBothEyes(deformMesh(reader.head, face.shapes));
+        const diffMm = Math.abs(res.L.expr.heightMm - res.R.expr.heightMm);
+        expect(diffMm, `${man} ${tier} L=${res.L.expr.heightMm}mm R=${res.R.expr.heightMm}mm`).toBeLessThanOrEqual(MM_PER_PX);
+        const lShows = res.L.expr.irisCovPct < 98;
+        const rShows = res.R.expr.irisCovPct < 98;
+        expect(lShows, `${man} ${tier} L_cov=${res.L.expr.irisCovPct} R_cov=${res.R.expr.irisCovPct}`).toBe(rShows);
+      });
+    }
+  }
+});
