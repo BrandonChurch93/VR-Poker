@@ -980,3 +980,27 @@ Bake facts (62dd2623): 2,581 rows; 111,732 texels at 1024 (1.418 mm a texel), 44
 RECKONED, not measured in the game: a 2048 RGBA picture with its smaller copies holds about 22.4 MB on the card against 5.6 MB at 1024. The bar does not name this cost.
 SEEN on `donnie.r21.bake.crown.<rest|toPlayer>.game3x.jpg` (the crown, not the whole head) and `donnie.r21.bake.head.<rest|toPlayer>.game1x.jpg` (the whole head): his file shows fine raised strands; the bound rough shows broad blurred ones; b1 shows strands along his directions broken into rows of texel-sized beads at 3x, and at 1x rows of dots like a weave on the crown and over the ear that his file does not show; b2n shows finer strands nearer his with stepped edges at 3x, and at 1x strands on the crown and side with no rows of dots seen at that size.
 Not done: no bound file is changed (the bind is the head's builder's); the patches `donnie.hair_normal.times<1|2>.on_62dd2623.npz` (texel_row, texel_col, was, to, size, times) are not in git.
+
+## ROUND 21, second part (B1571 (4): Vince's hairline, the pair and the cause), 8:16 to 8:29 AM MT, Dec 6
+
+Files: `pipeline/heads/vince/tripo/built/vince-head.film.glb` (09ce94e7..., 9,756,696 B) and `vince-head.rough.glb` (7f4bc93d..., 3,454,320 B) of head commit 57d1c55d on agent/head-vince; Brandon's file from its arrays (/tmp/tripo/vince), taken into the head's frame by `tripo/hair.on_head.frames.json` keys vince.film / vince.rough.
+The pair: `proofs/vince.r21.hairline.pair.front.jpg`, `proofs/vince.r21.hairline.pair.seat.jpg` (bench stills under an even white sky, `ear_seat.py --times 6 --box -100,55,-45,100,150,100`, head at rest, 9 px to the mm: what a 1080 px frame gives at 5.5 degrees; the game's 6x is 4.8 degrees. Not the game's light or shader). Sheets by `tools/cells_sheet.py`.
+SEEN on them: his file's hair ends over the forehead in one smooth dark lip that stands out over the skin; on film the lowest band of the hair is drawn in upright streaks, dark and brown side by side, ending in a jagged edge of straight pieces, with a brown smear on the skin under it; on rough the streaks are longer and paler and run across the hairline onto the skin.
+
+MEASURED (`tools/picture_stretch.py --box -100,80,-40,100,160,100`: the colour picture's texels to the mm along each row's two chief directions; a row is "streaked" when its least stands under a quarter of the middle of all rows):
+
+| | film | rough |
+|---|---|---|
+| colour picture | 2048 | 1024 |
+| least texels a mm, middle of all rows | 1.541 | 0.431 |
+| rows in the box / streaked | 982 / 141 | 326 / 18 |
+| streaked area, mm2 | 6,752 | 2,722 |
+| of them all hair: rows, mm2 | 114, 6,122 | 12, 2,438 |
+| a texel's length on those rows, mm: middle, most | 4.36, 10.32 | 12.29, 117.14 |
+| the streak's direction (mean of abs x, y, z) | 0.10, 0.95, 0.23 | 0.13, 0.94, 0.30 |
+| texels across the stretch a row: middle | 5.06 | 2.21 |
+| mm on the head along the stretch: middle, most | 23.7, 34.4 | 26.2, 37.5 |
+
+`tools/streak_colour.py` (the picture's texels under the rows beside his colour at the same places on the head): the picture holds his colours there (film, streaked hair rows: picture mean RGB 65.7, 41.1, 48.9, his 64.2, 41.4, 49.9; his nearest point 1.36 mm off, middle). Pale texels (red over 110) under the streaked hair rows: film 756 of 4,963, rough 77 of 319. Dark texels under all-skin rows in the box: film 3,409 of 76,572, rough 529 of 15,205; his file is dark at those places too (3,453 / 567): the head's skin rows there lie where his file has hair.
+The colour picture is not his own picture made smaller (mean abs difference 66 to 77 of 255 in every turn of it): it is his colours laid into the head's own unwrapping. Texels under no row: film 6.0 in 100, rough 16.1 in 100; largest free rectangle after a margin (4 / 3 texels): film 35 x 1,150, rough 58 x 379.
+THE CAUSE, one line: the rows that climb the front wall of his hair have a strip of the colour picture only 5 (film) or 2 (rough) texels across for 24 to 26 mm of height, so each texel is drawn as a streak 4.4 mm (film) or 12.3 mm (rough) long, and the strip holds his hair's dark and his skin's pale side by side.

@@ -1,0 +1,41 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/streak_colour.py",
+ "head": "vince-head.rough.glb",
+ "headSha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+ "picture": [
+  "his_colour",
+  1024
+ ],
+ "kind": "allHair",
+ "rowsFrom": "rough.streak.npz",
+ "rows": 12,
+ "texelsUnderThem": 319,
+ "texelsAcrossTheStretch_middle_least_most": [
+  2.21,
+  0.2,
+  3.6
+ ],
+ "mmOnTheHeadAlongTheStretch_middle_most": [
+  26.2,
+  37.5
+ ],
+ "thePicturesMeanRgb": [
+  77.4,
+  45.6,
+  49.9
+ ],
+ "hisMeanRgbAtTheSamePlaces": [
+  72.9,
+  46.7,
+  54.0
+ ],
+ "mmToHisNearestPoint_middle_p95": [
+  1.41,
+  3.73
+ ],
+ "pale": 110,
+ "paleTexelsOfThePicture": 77,
+ "paleAtHisSamePlaces": 58,
+ "darkTexelsOfThePicture": 242,
+ "darkAtHisSamePlaces": 261
+}

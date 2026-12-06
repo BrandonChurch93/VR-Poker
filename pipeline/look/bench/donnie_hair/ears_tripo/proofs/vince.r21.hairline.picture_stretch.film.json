@@ -1,0 +1,76 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/picture_stretch.py",
+ "head": "vince-head.film.glb",
+ "headSha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+ "picture": [
+  "his_colour",
+  [
+   2048,
+   2048
+  ]
+ ],
+ "rows": 50600,
+ "leastTexelsAMm_middleOfAllRows": 1.541,
+ "mostTexelsAMm_middleOfAllRows": 3.016,
+ "times": 4.0,
+ "box": "-100,80,-40,100,160,100",
+ "rowsInTheBox": 982,
+ "areaInTheBoxMm2": 24580.1,
+ "streakedRows": 141,
+ "streakedAreaMm2": 6752.3,
+ "byKind": {
+  "allHair": {
+   "rowsInTheBox": 287,
+   "areaMm2": 10790.8,
+   "streaked": 114,
+   "streakedAreaMm2": 6122.0,
+   "streakMmATexel_middle_most": [
+    4.36,
+    10.32
+   ],
+   "streakDirection_meanOfAbs_xyz": [
+    0.1,
+    0.95,
+    0.23
+   ]
+  },
+  "allSkin": {
+   "rowsInTheBox": 615,
+   "areaMm2": 11976.9,
+   "streaked": 10,
+   "streakedAreaMm2": 229.6,
+   "streakMmATexel_middle_most": [
+    3.41,
+    4.7
+   ],
+   "streakDirection_meanOfAbs_xyz": [
+    0.51,
+    0.84,
+    0.15
+   ]
+  },
+  "hairAndSkin": {
+   "rowsInTheBox": 80,
+   "areaMm2": 1812.5,
+   "streaked": 17,
+   "streakedAreaMm2": 400.7,
+   "streakMmATexel_middle_most": [
+    3.19,
+    4.5
+   ],
+   "streakDirection_meanOfAbs_xyz": [
+    0.32,
+    0.87,
+    0.15
+   ]
+  },
+  "other": {
+   "rowsInTheBox": 0,
+   "areaMm2": 0.0,
+   "streaked": 0,
+   "streakedAreaMm2": 0.0,
+   "streakMmATexel_middle_most": null,
+   "streakDirection_meanOfAbs_xyz": null
+  }
+ }
+}
