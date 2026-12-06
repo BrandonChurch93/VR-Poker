@@ -63,10 +63,13 @@ try {
     if (load) await v.loadTake(t.text);
     const info = v.info();
     // each row of the shop without the card's own state (which page lies open), as text: the same night has the same rows
-    const shopRows = (take.slices.shop ?? []).map(([at, part]) => {
+    // (a take writes a row when any of the slice changed, so a row on which the card's page alone changed is left out here)
+    const shopRows = [];
+    for (const [at, part] of take.slices.shop ?? []) {
       const { cardOpen, card, ...rest } = part ?? {};
-      return [at, JSON.stringify(rest)];
-    });
+      const text = JSON.stringify(rest);
+      if (shopRows.length === 0 || shopRows[shopRows.length - 1][1] !== text) shopRows.push([at, text]);
+    }
     const short = (take.slices.shop ?? []).map(([at, part]) => ({ tick: at, short: part?.short ?? null }));
     const game = (take.slices.game ?? []).map(([at, part]) => [at, part?.view?.seats?.You?.dollars ?? null]);
     const shopParts = (take.slices.shop ?? []).map(([at, part]) => [at, {
@@ -101,6 +104,11 @@ try {
   const sameNight = made.shopRows.length === plain.shopRows.length && made.shopRows.every(([at, text], i) => plain.shopRows[i][0] === at && plain.shopRows[i][1] === text);
   const leftAgain = leftOf(made);
   stage(`the take is made and loaded: ${made.ticks} ticks; the shop's rows without the card's page ${sameNight ? "are" : "are NOT"} the first take's`);
+  if (!sameNight) {
+    const i = made.shopRows.findIndex(([at, text], k) => !plain.shopRows[k] || plain.shopRows[k][0] !== at || plain.shopRows[k][1] !== text);
+    console.error(`nomoney.mjs: the shop's rows first differ at row ${i} of ${made.shopRows.length} against ${plain.shopRows.length}: with the press tick ${made.shopRows[i]?.[0]} ${String(made.shopRows[i]?.[1]).slice(0, 400)} | without, tick ${plain.shopRows[i]?.[0]} ${String(plain.shopRows[i]?.[1]).slice(0, 400)}`);
+    process.exit(1);
+  }
   if (leftAgain !== left) { console.error(`nomoney.mjs: with the press more the ${ITEM} left on ${leftAgain}, not ${left}`); process.exit(1); }
 
   const frame = drawTick / made.ticksPerFrame;
@@ -160,6 +168,8 @@ try {
     times: TIMES,
     camera,
     file: name,
+    // what the page said of errors while it drew (a shader of the game's that did not compile is named here)
+    pageErrors: consoleLines.filter((l) => /^(error|pageerror)/.test(l)).map((l) => l.split("\n").filter((x) => /ERROR|Material Name|Shader Error/.test(x)).join(" | ").slice(0, 600)),
   };
   writeRecord(file, record);
   console.log(`${name}: seed ${SEED}, the ${ITEM} left for want of dollars on tick ${left} with ${record.dollarsOnThatTick} dollars against ${record.price}; drawn on tick ${drawTick} (${drawTick - left} after); the take's shop row there ${JSON.stringify(shopOnDraw)}`);
