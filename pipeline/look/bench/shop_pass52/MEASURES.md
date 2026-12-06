@@ -1126,3 +1126,32 @@ picture of its own (a die) is left.
   tests/shop.takeoff-night.test.ts seed 1 took 66,508 ms and seed 2 62,408 ms against the 60,000 ms limit.
   MEASURED here on b6bda1bd, the file alone: seed 1 9,042 ms, seed 2 6,736 ms; in the shop's own run of 47 files
   the whole file took 50,661 ms (band's run). No limit is touched.
+
+### B1338 (2): the row (MEASURED, desktop page; a headset UNKNOWN)
+
+Scratch 4df21247 (heads f9299b35 + 852021ea), clean; built site, ?mode=live&tier=rough&seed=1, window 1280x720,
+the pinned headless browser on the software GPU; "Sit down" clicked (the click came back after 40.2 s), the clock
+the page's own. Record: pipeline/look/bench/shop_pass59/.
+
+| what | read |
+|---|---|
+| buy pressed (shop.buy:lighter, $10) | tick 200; the order waits 41 ticks |
+| the money taken | tick 242: 200 -> 190 dollars; the reach begins on 243 |
+| leave pressed | tick 260; player_left on tick 260 with 190 dollars |
+| the night's end E (first tick with world.ui.screen "over") | 261: 61 steps after the buy's press, 18 steps into the reach |
+| the page's last tick F | 264: 3 steps past the end, all in the frame the end fell in (4 ticks a frame) |
+| ticks moved in the 6 s after the page stood up | 0 |
+| after the page stood up | dollars 190, world.shop.bought [] (0 rows), world.shop.serve still bought.1 lighter reaching_under since 243, orders [], seated false, the page shows "Sit down" |
+| the same night stepped to F | the same world, field for field |
+| stepped on past F (the page does not) | slide from 392, the row in world.shop.bought at 471 (210 steps after the end) |
+
+The frames here: 66 in 216.6 s seated (0.3 a second, 1.2 ticks a second): every frame owed its 4 ticks, so the 3
+steps past the end are this machine's; at a screen's own beat it is 0 to 3 by the code (STATED), not measured.
+world.game.over stays false to the end of the look (the step waited on is Sal's end_night); the page reads
+world.ui.screen, which is "over" from view.nightOver.
+
+### B1338 (3)
+
+No take holds the card in the right hand: src/shop/cardhands.ts has two `take` steps (plays "in-hand" and "held"),
+both `hand: "left"`; "where-it-lies" takes nothing up. The step's type allows the right hand; no play uses it.
+No code changed, no picture drawn.
