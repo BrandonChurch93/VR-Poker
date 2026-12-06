@@ -1,7 +1,7 @@
 {
- "made": "Dec 6, 2026, 12:38 PM MT",
+ "made": "Dec 6, 2026, 12:42 PM MT",
  "agent": "hands_unit_twentyfive",
- "commit": "705d2e994243c8b7a01f9c2f2434f1ed809b61ef",
+ "commit": "129471790b9a58ac40d62dc95921efc8b79d08fb",
  "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
  "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
  "browser": "Google Chrome for Testing 159.0.8154.6",
@@ -16,7 +16,7 @@
  "what": "still",
  "handsReach": false,
  "view": "eyes",
- "frame": 3105,
+ "frame": 3125,
  "preset": "hand.whole",
  "seed": 9,
  "tier": "rough",
@@ -27,22 +27,22 @@
   "name": "seatStill"
  },
  "diagnostic": "none",
- "takeSha256": "1896f30d1159e876cf19ee1b30f543403df82ceec4e015d48411a6788689aa5f",
- "takeTicks": 6300,
- "loadSeconds": 8.414847965,
- "drawSeconds": 15.637340236,
+ "takeSha256": "d68874b687d388c0dc9847e0b89859a8659e1ea226e8d8988fc7da15da979c18",
+ "takeTicks": 6400,
+ "loadSeconds": 10.738173825,
+ "drawSeconds": 26.00319122,
  "stats": {
-  "calls": 109,
-  "triangles": 187050,
+  "calls": 112,
+  "triangles": 177819,
   "points": 0,
   "lines": 0,
   "samples": 1,
-  "geometries": 59,
-  "textures": 117,
-  "programs": 50,
+  "geometries": 63,
+  "textures": 116,
+  "programs": 53,
   "perSample": {
-   "calls": 107,
-   "triangles": 187046
+   "calls": 110,
+   "triangles": 177815
   }
  },
  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -83,6 +83,6 @@
   "vince.action.look-at-another-man",
   "vince.action.look-at-the-player"
  ],
- "commitShort": "705d2e994",
+ "commitShort": "129471790",
  "jpeg": "quality 90, saved from the PNG the tool drew outside the repo (B908, B985); the tool wrote the commit short and it is written here in full"
 }
