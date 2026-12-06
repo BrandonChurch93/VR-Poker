@@ -34,6 +34,16 @@
 // six moved by more than the width (0.0022 to 0.0031 rad), with no pose changed: the heads of merge 4 moved them.
 // UNKNOWN which of the heads' files or the faces' code. A pose moves the largest turn by 0.0079 rad and more
 // (MEASURED on the men's 4682421d: Vince seed 1987 -0.0147, seed 3 -0.0079).
+//
+// THE WIDTH IS 0.005 rad (the lead's ruling B1268 (3), Dec 5, 2026, 8:11 PM MT), where it was 0.002: between the
+// most a tree's heads have moved a largest turn with no pose changed, 0.0031 rad (MEASURED on merge 4, the row
+// above), and the least a changed pose has moved one, 0.0079 rad (MEASURED on the men's 4682421d, the row above).
+// THE PINS ON THE JOINED TREE (B1268 (2)): read on the joiner's 54efb254 (his batch 2c8815af with the heads'
+// merge 5 2972d7f6; silent lengths, the test reads no list; 8:22 to 8:25 PM MT), MEASURED: the six read as on
+// merge 4 to four places, on the same ticks and in the same actions (Vince 0.2518 idle, 0.2487 idle, 0.2487
+// idle; Donnie 0.2460 lean back, a cut, 0.2557 idle, 0.2607 fix his hair), so no pin moves here. That tree holds
+// agent/rough-bodies up to 2d0589f9 and none of its later commits; a tree that holds the men's re-posed sips
+// (4682421d) reads other pins for Vince.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -51,8 +61,8 @@ const MEN: readonly Man[] = ["Sal", "Vince", "Donnie"];
 /** The bar for each head, radians a drawn step (B698 (3)). Sal's is reported against 0.60 and does not fail. */
 const MOST_RAD: Record<Man, number> = { Sal: 0.6, Vince: 0.3, Donnie: 0.3 };
 const HELD: readonly Man[] = ["Vince", "Donnie"];
-/** How far from its pin a held man's largest turn may read, radians (B1213 (2)). */
-const PIN_WIDTH_RAD = 0.002;
+/** How far from its pin a held man's largest turn may read, radians (B1268 (3); it was 0.002, B1213 (2)). */
+const PIN_WIDTH_RAD = 0.005;
 /** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
   Vince: { 2: 0.2518, 1987: 0.2487, 3: 0.2487 },
