@@ -1318,3 +1318,34 @@ No code changed, no picture drawn.
   row B (player_left 10, night_ended 10, card and game 10 from the leave's tick, the held list, Sal's line),
   the page's night (player_left 200), row A unchanged, five rows of the game alone told by hand, and a storm of
   10,000 hands with a made-up shop that holds prices.
+- THE CODE OF B1379, on a local branch (test 64f08008193b79a9d21d4d6c987e5be2589fb66f, then code
+  03c97e37c1f95297a8ca1a37a1cde6f1af2c88d1), being read on the merges before it is pushed.
+  WHAT IT IS: the shop writes world.shop.held whole on every tick (engine.syncWorld: the queue's orders paid for
+  and not delivered). src/game/system.ts tells the game the stacks of that list before its step
+  (Game.shopHolds). The game gives them back out of the house inside the leave before player_left is said, and
+  inside finishNight for every other end, before night_ended is said. player_left and night_ended carry
+  `givenBack` in dollars; night_ended's is the whole of the night's end. The referee counts from both. The shop
+  adds nothing to its wallet where the game holds the money.
+  FILES outside the shop's folders: src/core/world.ts (ShopHeld, world.shop.held, its empty default),
+  src/game/game.ts, src/game/events.ts, src/game/referee.ts, src/game/transcript.ts (words added to the two
+  lines only where something was given back), src/game/system.ts.
+  TWO THINGS THAT DIFFER FROM THE RULING'S WORDS, both to be said to the lead:
+  (a) the added field is LEFT OUT where nothing was given back, not written as 0: tests/men.rowswhole.test.ts
+  and tests/talk.siren.test.ts pin a chained sha256 of JSON.stringify(world.game) over whole nights, and a
+  field of 0 on night_ended would move all six chains. The referee reads a field left out as 0.
+  (b) a price the house takes after the shop last told is counted as held by the game itself (one line in
+  playerSpends): the shop's list of the tick before cannot have it, and its thing cannot have been handed over.
+  It is only counted once a shop has told the game anything, so a game played with no shop gives nothing back.
+- MEASURED on the working tree before the commit: red on the test alone 9 failed, 1 passed of 10. With the code
+  11 of 11 (one row added with the code: an order not yet paid for is not held). The game's own four files
+  128 of 128, 5.5 s before and after. The shop's files 49 files, 581 of 581, 181.83 s (before the last row was
+  added). tsc 0. 19 mutations, each fails (/tmp/b1379/mut.log on the machine).
+  The storm with a made-up shop that holds prices (seed 1987): 10,000 hands in 3,030 nights, 583,253
+  happenings, 19,846 prices taken by the house, 10,215 things handed over, 2,713 nights ended with a giving
+  back (left 73, kept_keys 600, lost_keys_hand 2,040), 22,503 stacks given back, 0 problems.
+  Row B: 1,600 money_spent lighter 10; 1,661 player_left dollars 10, givenBack 10; 2,500 night_ended left,
+  playerDollars 10, givenBack 10; held [bought.6 lighter 1] from 1,600, [] from 1,661; card 10 and game 10;
+  the moment said is E9.m02 (lines E9.03 Sal at 1,883, E9.04 Donnie at 2,127, E9.05 Vince at 2,428); E9.m01's
+  line E9.01 is not said.
+  Two rows of tests/shop.nightend.test.ts that said the game's count was 190 "as it stands today" say 200
+  (row 1: player_left dollars and the view; row 7: the view before the rollover).
