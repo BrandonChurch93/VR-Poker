@@ -124,17 +124,6 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
           standing(b.world, id).map((o) => [o.id, [...o.p] as Vec3]),
         );
         if (by) expect(stood.has(by), `${say}: ${by} stands`).toBe(true);
-        expect(
-          b.to([px, feltY, pz], 0.0001),
-          `${say}: the place is in the frame`,
-        ).toBe(true);
-        b.step(90);
-        expect(b.holder(id), `${say}: held`).toBe("left");
-        b.mouse.push(b.world.tick, { type: "up" });
-        // where the thing first lies still in no hand (the keys go home when the commit's seconds end)
-        let rest: Vec3 | null = null;
-        let was = [...tablePort.shape(b.world, id)!.p] as Vec3;
-        let still = 0;
         // ON THE WAY NO TICK PUTS THE THING INSIDE A STANDING THING (the lead's B1603, 3). Inside: seen from above its
         // circle over the standing thing's, and its underside lower than that thing's top; how deep, by the two
         // radii. Read on every tick from the button's up. A thing HELD at a pointer's place that is itself inside a
@@ -161,6 +150,34 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
           }
           return { mm, what };
         };
+        // THE CARRY TOO (the lead's B1649, 2: "a held stack stands 49.48 mm inside the bottle's outline for 6
+        // ticks"): read on every tick from the pointer's move to the button's up.
+        let carryTicks = 0;
+        let carryMost = 0;
+        let carryWhat = "";
+        const carried = () => {
+          const inside = deepIn();
+          if (inside.mm > 0) carryTicks++;
+          if (inside.mm > carryMost) {
+            carryMost = inside.mm;
+            carryWhat = inside.what;
+          }
+        };
+        expect(
+          b.to([px, feltY, pz], 0.0001),
+          `${say}: the place is in the frame`,
+        ).toBe(true);
+        carried();
+        for (let i = 0; i < 90; i++) {
+          b.step(1);
+          carried();
+        }
+        expect(b.holder(id), `${say}: held`).toBe("left");
+        b.mouse.push(b.world.tick, { type: "up" });
+        // where the thing first lies still in no hand (the keys go home when the commit's seconds end)
+        let rest: Vec3 | null = null;
+        let was = [...tablePort.shape(b.world, id)!.p] as Vec3;
+        let still = 0;
         const insideAtUp = deepIn();
         let insideWas = insideAtUp.mm;
         let insideTicks = 0;
@@ -264,6 +281,18 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
           .soft(
             deeperTicks,
             `${say}: ticks of the way on which it was deeper inside a standing thing than the tick before (deepest ${insideMost.toFixed(2)} mm, ${insideWhat})`,
+          )
+          .toBe(0);
+        expect
+          .soft(
+            carryTicks,
+            `${say}: ticks of the carry on which the held thing was inside a standing thing (deepest ${carryMost.toFixed(2)} mm, ${carryWhat})`,
+          )
+          .toBe(0);
+        expect
+          .soft(
+            insideTicks,
+            `${say}: ticks from the button's up on which it was inside a standing thing (deepest ${insideMost.toFixed(2)} mm, ${insideWhat})`,
           )
           .toBe(0);
         expect
@@ -441,6 +470,67 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
         Math.max(...offsAgain),
         "a card of the fan let go at rest from the fan's place, mm",
       ).toBeLessThanOrEqual(0.05);
+    },
+    LONG,
+  );
+
+  // A TAKE MOVES NO OTHER THING. MEASURED before this row, seed 2 at his ante: the left hand, empty, sent for the
+  // ranking card, moved the ashtray 35.14 mm onto the card's own place before it closed (ticks 3668 to 3674), and
+  // the table's call then read that place not free. The bar is the bet's (the lead's B1382, 6): 5 mm.
+  it(
+    "the take of each of his own things moves no other thing on the table over 5 mm",
+    async () => {
+      const read = await readTheList();
+      console.log(`list read: ${read.said}`);
+      HOVER.onArm = true;
+      BOUND.on = true;
+      for (const side of ["left"] as const)
+        for (const what of [
+          "ranking_card",
+          "house_card",
+          "keys",
+          "roll",
+          "glass.You",
+          "stack",
+        ]) {
+          const b = bench(side);
+          const all = tablePort.all(b.world);
+          const id =
+            what === "stack"
+              ? ownThings(b)[0]
+              : what === "roll"
+                ? all.find((s) => s.id.startsWith("roll.You"))!.id
+                : (all.find((s) => s.id === what) ??
+                    all.find((s) => s.kind === what))!.id;
+          const lay = new Map(
+            all
+              .filter((o) => o.id !== id && o.where === "table")
+              .map((o) => [o.id, [...o.p] as Vec3]),
+          );
+          const by = b.take(id);
+          expect(by, `${id}, the ${side} hand first: taken`).not.toBeNull();
+          b.step(30);
+          let most = 0;
+          let which = "";
+          for (const [o, p] of lay) {
+            const now = tablePort.shape(b.world, o);
+            if (!now || now.where !== "table") continue;
+            const m = Math.hypot(now.p[0] - p[0], now.p[2] - p[2]) * 1000;
+            if (m > most) {
+              most = m;
+              which = o;
+            }
+          }
+          console.log(
+            `${id} taken by the ${by} hand (the ${side} hand first): the most another thing moved ${most.toFixed(2)} mm (${which || "none"})`,
+          );
+          expect
+            .soft(
+              most,
+              `${id} taken by the ${by} hand (the ${side} hand first): the most another thing moved (${which}), mm`,
+            )
+            .toBeLessThanOrEqual(5);
+        }
     },
     LONG,
   );
