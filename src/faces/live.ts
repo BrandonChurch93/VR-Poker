@@ -342,6 +342,9 @@ export const turnTo = (seat: Seat, point: Vec3): Turn & { x: number; z: number }
 /** B1744 (7) u1 FIRM: the head takes half of the upward angle to the seat. */
 export const UPWARD_HEAD_SHARE = 0.5;
 
+/** B1771 (3): Cap the head's whole downward pitch (body pose + our look) to <= 25.0 deg below level. */
+export const MAX_DOWN_HEAD_PITCH_DEG = 25.0;
+
 const headShareOf = (g: number, comfort: number, max: number, share: number): number => {
   const mag = Math.abs(g);
   return Math.sign(g) * Math.min(max, Math.max(share * mag, mag - comfort));
@@ -428,11 +431,13 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
     const over = Math.abs(yaw) - L.shoulderFromDegrees * RAD;
     return over > 0 ? Math.sign(yaw) * Math.min(L.shoulderMaxDegrees * RAD, over * L.shoulderShare) : 0;
   };
+  const bodyDownPitch = Math.atan2(-seat.forward[1], Math.hypot(seat.forward[0], seat.forward[2]));
+  const maxHeadDown = Math.min(L.headMaxDegrees.down * RAD, Math.max(0, MAX_DOWN_HEAD_PITCH_DEG * RAD - bodyDownPitch));
   const headOf = (g: Turn) => {
     const s = shouldersOf(g.yaw);
     return {
       yaw: headShareOf(g.yaw - s, L.eyeComfortDegrees.yaw * RAD, L.headMaxDegrees.yaw * RAD, L.headShare),
-      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, L.headMaxDegrees.down * RAD, L.headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
+      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, maxHeadDown, L.headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
     };
   };
   let shoulders: { yaw: number };
