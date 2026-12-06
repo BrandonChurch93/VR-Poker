@@ -94,3 +94,19 @@ echo PAIRDONE
 # python3 -B $T/ear_skirt.py --ears $O/sal_ears.rough.npz --his /tmp/tripo/sal --frames $F --key sal.rough --at $O/slits.nd.json --near 2.5 --out 2.5 --down 0.4 --json $O/skirt.2.5.json
 # then ear_in_head, ear_slits, ear_shards, ear_strip_seen (--yaws 0,-29.1,29.05), ear_pits (--box -152,-90,-62,14 --yaws 0,-29.1,29.05), ear_pit_trace (--capPart 99 --least 5), ear_hand --out /tmp/earp/hand/sal6
 # the stills: EARVIEWS=side:0:0,toDonnie:29.05:-0.85,toVince:-29.10:-1.70 ONLY=earL sh $T/seat_man.sh sal rough.new sal.rough --file <head with the piece>  (rough.today --file $H/sal-head.rough.glb; his --hisArrays /tmp/tripo/sal --hisLeastY 0.05)
+# --- ROUND 6 (B1336 (1), B1359 (3)): the dark sliver in the rough right concha; W=/tmp/earp/sr, O=$W/out; the piece of round 4 kept as $W/v/pre.npz
+# E=$O/sal_ears.rough.npz
+# python3 -B $T/ear_refan.py --ears $E --twin 741,572,742 --as "741,643,742;741,705,643" --onto "680:705,643:0.2;647:643,742:0.2"
+# python3 -B $T/ear_refan.py --ears $E --twin 740,572,741 --as "741,705,740;705,712,740"
+# python3 -B $T/ear_refan.py --ears $E --twin 739,572,740 --as "740,712,696;740,696,678"
+# python3 -B $T/ear_refan.py --ears $E --twin 738,572,739 --as "740,678,739;738,572,739"
+# python3 -B $T/ear_refan.py --ears $E --twin 738,572,739 --one 1 --as "738,621,739"
+#   (not taken: python3 -B $T/ear_drop.py --ears $E --tris "738,572,739"; python3 -B $T/ear_weld_sink.py --ears $E --his /tmp/tripo/sal --frames $F --key sal.rough --point 742 --near -41,-88.7)
+# the trial copy of the builder's bound file (622d6839's rough, kept as /tmp/ears/s10): his file with the piece's changed index rows and moved points written in place
+#   python3 -B $T/ear_trial_copy.py /tmp/ears/s10/sal-head.rough.glb $W/v/pre.npz $E $W/still.bound.glb
+# python3 -B $T/ear_slits.py $W/still.bound.glb --box -152,-98,-62,14 --yaws 0,-35,35,14,44,74,-29.1,29.05
+# python3 -B $T/ear_pits.py $W/still.bound.glb --his /tmp/tripo/sal --frames $F --key sal.rough --box -152,-90,-62,14 --yaws 0,-29.1,29.05 --deep 3 --cache /tmp/earp/pc
+# python3 -B $T/ear_weld_before.py --ears $E --yaws 0,-29.1,29.05
+# python3 -B $T/ear_hand.py --name sal --tier rough --work $W --ears $E --head /tmp/ears/s8/sal-head.rough.glb --frames $F --key sal.rough --out /tmp/earp/hand/sal7
+# the stills: EARVIEWS=side:0:0,toDonnie:29.05:-0.85,toVince:-29.10:-1.70 ONLY=earR sh $T/seat_man.sh sal rough.s622 sal.rough --file /tmp/ears/s10/sal-head.rough.glb (rough.x621 --file $W/still.bound.glb; his --hisArrays /tmp/tripo/sal --hisLeastY 0.05)
+# python3 -B $T/ear_turn_sheet.py /tmp/earp/st/sal earR $T/proofs/sal_r6_rough_earR_6x_turns_622d6839.jpg "<2 short lines>" "side:rest,toDonnie:to Donnie +29.05/-0.85,toVince:to Vince -29.10/-1.70" his,rough.s622,rough.x621 "Brandon's file|bound 622d6839|strip re-pointed (this)"

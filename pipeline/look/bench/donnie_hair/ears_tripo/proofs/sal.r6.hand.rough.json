@@ -1,0 +1,37 @@
+{
+ "tool": "ear_hand.py",
+ "name": "sal",
+ "tier": "rough",
+ "headFile": {
+  "name": "sal-head.rough.glb",
+  "bytes": 2436144,
+  "sha256": "72c1342736017cc60a822fcfb24a6437e78232bbaa1587cfce141bd18ac4e84d",
+  "headMeshPoints": 6172,
+  "headMeshTriangles": 11210
+ },
+ "frame": {
+  "headMetres": "his x s + t, no turn",
+  "s": 0.5077899,
+  "t": [
+   0.00062,
+   -0.251687371,
+   -0.1004234995
+  ]
+ },
+ "tilePx": [
+  1024,
+  640
+ ],
+ "points": 755,
+ "triangles": 1320,
+ "pointsThatMustStandOnAHeadPoint": 33,
+ "headPointsTheyStandOn": 33,
+ "headTrianglesThatGo": 201,
+ "headPointsUsedOnlyByThem": 80,
+ "trianglesOfTheCutLeftIn": 11,
+ "file": {
+  "name": "sal_ears.rough.his.npz",
+  "bytes": 46875,
+  "sha256": "5f5b36da93fa2f705aab05835f589a47d9fd4375db6505e3172fb51876663d9b"
+ }
+}

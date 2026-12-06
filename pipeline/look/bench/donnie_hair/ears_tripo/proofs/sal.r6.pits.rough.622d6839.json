@@ -1,0 +1,361 @@
+{
+ "file": "sal-head.rough.glb",
+ "what": "pits: the nearest thing lies more than deepMm behind Brandon's surface, or nothing is there",
+ "deepMm": 3.0,
+ "box_zy_mm": [
+  -152.0,
+  -90.0,
+  -62.0,
+  14.0
+ ],
+ "dotsAMm": 10.0,
+ "sides": {
+  "hisLeft yaw 0": {
+   "shutInPlaces": 28,
+   "theirAreaMm2": 151.15,
+   "ofThatWithNothingThereMm2": 0.15,
+   "theLargest": [
+    {
+     "mm2": 64.21,
+     "y": 11.4,
+     "acrossMm": -39.3
+    },
+    {
+     "mm2": 38.1,
+     "y": -87.3,
+     "acrossMm": 35.1
+    },
+    {
+     "mm2": 22.43,
+     "y": -31.4,
+     "acrossMm": -27.9
+    },
+    {
+     "mm2": 7.43,
+     "y": -88.6,
+     "acrossMm": -43.8
+    },
+    {
+     "mm2": 5.09,
+     "y": -20.6,
+     "acrossMm": 40.4
+    },
+    {
+     "mm2": 2.58,
+     "y": -23.3,
+     "acrossMm": 43.6
+    },
+    {
+     "mm2": 1.88,
+     "y": -66.7,
+     "acrossMm": 6.2
+    },
+    {
+     "mm2": 1.82,
+     "y": -6.4,
+     "acrossMm": -13.2
+    },
+    {
+     "mm2": 1.6,
+     "y": 7.8,
+     "acrossMm": -11.3
+    },
+    {
+     "mm2": 1.34,
+     "y": -14.6,
+     "acrossMm": -16.6
+    },
+    {
+     "mm2": 1.05,
+     "y": -35.2,
+     "acrossMm": -15.3
+    },
+    {
+     "mm2": 0.98,
+     "y": 1.3,
+     "acrossMm": -2.5
+    }
+   ]
+  },
+  "hisLeft yaw -29.1": {
+   "shutInPlaces": 16,
+   "theirAreaMm2": 1457.35,
+   "ofThatWithNothingThereMm2": 1024.99,
+   "theLargest": [
+    {
+     "mm2": 1175.3,
+     "y": -46.6,
+     "acrossMm": -29.7
+    },
+    {
+     "mm2": 144.04,
+     "y": -31.7,
+     "acrossMm": -20.7
+    },
+    {
+     "mm2": 74.97,
+     "y": 9.5,
+     "acrossMm": -21.5
+    },
+    {
+     "mm2": 27.32,
+     "y": -31.2,
+     "acrossMm": 15.6
+    },
+    {
+     "mm2": 10.9,
+     "y": 12.2,
+     "acrossMm": -0.2
+    },
+    {
+     "mm2": 9.28,
+     "y": 12.8,
+     "acrossMm": 5.2
+    },
+    {
+     "mm2": 8.83,
+     "y": 12.9,
+     "acrossMm": 11.1
+    },
+    {
+     "mm2": 2.94,
+     "y": 7.1,
+     "acrossMm": 34.7
+    },
+    {
+     "mm2": 0.9,
+     "y": -43.1,
+     "acrossMm": 34.5
+    },
+    {
+     "mm2": 0.89,
+     "y": -16.5,
+     "acrossMm": 31.4
+    },
+    {
+     "mm2": 0.68,
+     "y": -2.5,
+     "acrossMm": 37.5
+    },
+    {
+     "mm2": 0.61,
+     "y": 1.2,
+     "acrossMm": 43.3
+    }
+   ]
+  },
+  "hisLeft yaw 29.05": {
+   "shutInPlaces": 8,
+   "theirAreaMm2": 74.87,
+   "ofThatWithNothingThereMm2": 0.12,
+   "theLargest": [
+    {
+     "mm2": 48.55,
+     "y": -86.6,
+     "acrossMm": -12.2
+    },
+    {
+     "mm2": 20.0,
+     "y": -21.4,
+     "acrossMm": -8.4
+    },
+    {
+     "mm2": 3.04,
+     "y": -25.9,
+     "acrossMm": -5.0
+    },
+    {
+     "mm2": 2.45,
+     "y": -39.8,
+     "acrossMm": -27.4
+    },
+    {
+     "mm2": 0.47,
+     "y": -71.4,
+     "acrossMm": -32.6
+    },
+    {
+     "mm2": 0.2,
+     "y": -2.3,
+     "acrossMm": -26.9
+    },
+    {
+     "mm2": 0.12,
+     "y": -1.5,
+     "acrossMm": -17.1
+    },
+    {
+     "mm2": 0.04,
+     "y": -2.8,
+     "acrossMm": -25.8
+    }
+   ]
+  },
+  "hisRight yaw 0": {
+   "shutInPlaces": 28,
+   "theirAreaMm2": 46.62,
+   "ofThatWithNothingThereMm2": 0.09,
+   "theLargest": [
+    {
+     "mm2": 16.99,
+     "y": -85.8,
+     "acrossMm": -44.1
+    },
+    {
+     "mm2": 9.23,
+     "y": -51.3,
+     "acrossMm": -9.6
+    },
+    {
+     "mm2": 5.92,
+     "y": -22.3,
+     "acrossMm": -35.7
+    },
+    {
+     "mm2": 3.85,
+     "y": -41.3,
+     "acrossMm": -42.7
+    },
+    {
+     "mm2": 3.62,
+     "y": -6.1,
+     "acrossMm": -13.7
+    },
+    {
+     "mm2": 1.92,
+     "y": 13.8,
+     "acrossMm": -0.3
+    },
+    {
+     "mm2": 1.47,
+     "y": -22.3,
+     "acrossMm": -17.4
+    },
+    {
+     "mm2": 0.64,
+     "y": -40.3,
+     "acrossMm": 19.7
+    },
+    {
+     "mm2": 0.55,
+     "y": 7.9,
+     "acrossMm": -16.2
+    },
+    {
+     "mm2": 0.55,
+     "y": 2.7,
+     "acrossMm": -5.8
+    },
+    {
+     "mm2": 0.42,
+     "y": -70.1,
+     "acrossMm": 10.5
+    },
+    {
+     "mm2": 0.31,
+     "y": -22.4,
+     "acrossMm": -32.1
+    }
+   ]
+  },
+  "hisRight yaw -29.1": {
+   "shutInPlaces": 13,
+   "theirAreaMm2": 1553.73,
+   "ofThatWithNothingThereMm2": 0.44,
+   "theLargest": [
+    {
+     "mm2": 850.41,
+     "y": -12.7,
+     "acrossMm": -11.4
+    },
+    {
+     "mm2": 423.48,
+     "y": -83.5,
+     "acrossMm": -25.1
+    },
+    {
+     "mm2": 174.42,
+     "y": -8.9,
+     "acrossMm": -34.7
+    },
+    {
+     "mm2": 72.82,
+     "y": -35.2,
+     "acrossMm": -28.2
+    },
+    {
+     "mm2": 13.3,
+     "y": -34.0,
+     "acrossMm": -37.6
+    },
+    {
+     "mm2": 5.94,
+     "y": -50.9,
+     "acrossMm": 32.9
+    },
+    {
+     "mm2": 5.19,
+     "y": -22.7,
+     "acrossMm": 12.1
+    },
+    {
+     "mm2": 4.39,
+     "y": -38.5,
+     "acrossMm": -18.7
+    },
+    {
+     "mm2": 1.7,
+     "y": -39.6,
+     "acrossMm": -21.6
+    },
+    {
+     "mm2": 1.67,
+     "y": -19.3,
+     "acrossMm": 32.0
+    },
+    {
+     "mm2": 0.19,
+     "y": -44.1,
+     "acrossMm": -28.6
+    },
+    {
+     "mm2": 0.17,
+     "y": -22.6,
+     "acrossMm": 8.4
+    }
+   ]
+  },
+  "hisRight yaw 29.05": {
+   "shutInPlaces": 5,
+   "theirAreaMm2": 2.78,
+   "ofThatWithNothingThereMm2": 0.0,
+   "theLargest": [
+    {
+     "mm2": 1.71,
+     "y": 13.8,
+     "acrossMm": -43.4
+    },
+    {
+     "mm2": 0.8,
+     "y": -34.6,
+     "acrossMm": -29.4
+    },
+    {
+     "mm2": 0.19,
+     "y": -69.8,
+     "acrossMm": -36.8
+    },
+    {
+     "mm2": 0.04,
+     "y": -70.2,
+     "acrossMm": -36.0
+    },
+    {
+     "mm2": 0.04,
+     "y": -70.6,
+     "acrossMm": -35.5
+    }
+   ]
+  }
+ }
+}

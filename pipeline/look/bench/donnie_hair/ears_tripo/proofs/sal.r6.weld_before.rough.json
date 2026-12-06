@@ -1,0 +1,214 @@
+{
+ "tool": "ear_weld_before.py",
+ "ears": "/tmp/earp/sr/v/fin3.npz",
+ "points": 755,
+ "triangles": 1320,
+ "byMm": 0.05,
+ "cellMm": 0.25,
+ "sides": {
+  "hisLeft": {
+   "yaw 0": {
+    "mm2": 288.0,
+    "mostMmBefore": 10.52,
+    "theLargest": [
+     {
+      "points": [
+       369,
+       370,
+       149
+      ],
+      "mm2": 265.31,
+      "itsAreaMm2": 353.8
+     },
+     {
+      "points": [
+       149,
+       369,
+       368
+      ],
+      "mm2": 17.31,
+      "itsAreaMm2": 63.9
+     },
+     {
+      "points": [
+       358,
+       359,
+       226
+      ],
+      "mm2": 5.38,
+      "itsAreaMm2": 5.9
+     }
+    ]
+   },
+   "yaw -29.1": {
+    "mm2": 278.81,
+    "mostMmBefore": 12.66,
+    "theLargest": [
+     {
+      "points": [
+       369,
+       370,
+       149
+      ],
+      "mm2": 269.5,
+      "itsAreaMm2": 353.8
+     },
+     {
+      "points": [
+       358,
+       359,
+       226
+      ],
+      "mm2": 5.19,
+      "itsAreaMm2": 5.9
+     },
+     {
+      "points": [
+       368,
+       369,
+       149
+      ],
+      "mm2": 4.12,
+      "itsAreaMm2": 63.9
+     }
+    ]
+   },
+   "yaw 29.05": {
+    "mm2": 233.88,
+    "mostMmBefore": 12.91,
+    "theLargest": [
+     {
+      "points": [
+       369,
+       370,
+       149
+      ],
+      "mm2": 191.0,
+      "itsAreaMm2": 353.8
+     },
+     {
+      "points": [
+       149,
+       369,
+       368
+      ],
+      "mm2": 38.75,
+      "itsAreaMm2": 63.9
+     },
+     {
+      "points": [
+       358,
+       359,
+       226
+      ],
+      "mm2": 4.12,
+      "itsAreaMm2": 5.9
+     }
+    ]
+   },
+   "weldTriangles": 42
+  },
+  "hisRight": {
+   "yaw 0": {
+    "mm2": 26.31,
+    "mostMmBefore": 3.2,
+    "theLargest": [
+     {
+      "points": [
+       738,
+       621,
+       739
+      ],
+      "mm2": 22.5,
+      "itsAreaMm2": 66.7
+     },
+     {
+      "points": [
+       739,
+       678,
+       740
+      ],
+      "mm2": 1.88,
+      "itsAreaMm2": 30.6
+     },
+     {
+      "points": [
+       737,
+       572,
+       738
+      ],
+      "mm2": 0.81,
+      "itsAreaMm2": 25.0
+     }
+    ]
+   },
+   "yaw -29.1": {
+    "mm2": 21.19,
+    "mostMmBefore": 4.02,
+    "theLargest": [
+     {
+      "points": [
+       738,
+       621,
+       739
+      ],
+      "mm2": 18.31,
+      "itsAreaMm2": 66.7
+     },
+     {
+      "points": [
+       739,
+       678,
+       740
+      ],
+      "mm2": 1.38,
+      "itsAreaMm2": 30.6
+     },
+     {
+      "points": [
+       737,
+       572,
+       738
+      ],
+      "mm2": 0.81,
+      "itsAreaMm2": 25.0
+     }
+    ]
+   },
+   "yaw 29.05": {
+    "mm2": 24.88,
+    "mostMmBefore": 3.44,
+    "theLargest": [
+     {
+      "points": [
+       738,
+       621,
+       739
+      ],
+      "mm2": 21.25,
+      "itsAreaMm2": 66.7
+     },
+     {
+      "points": [
+       739,
+       678,
+       740
+      ],
+      "mm2": 2.0,
+      "itsAreaMm2": 30.6
+     },
+     {
+      "points": [
+       723,
+       512,
+       724
+      ],
+      "mm2": 0.62,
+      "itsAreaMm2": 8.6
+     }
+    ]
+   },
+   "weldTriangles": 60
+  }
+ }
+}

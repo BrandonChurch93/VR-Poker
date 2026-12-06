@@ -1,0 +1,37 @@
+{
+ "tool": "ear_weld_sink.py",
+ "point": 742,
+ "side": "hisRight",
+ "standsOnHeadPoint": 3801,
+ "trianglesOnIt": 2,
+ "nearYZ": [
+  -41.0,
+  -88.7
+ ],
+ "rMm": 6.0,
+ "cellMm": 0.5,
+ "was": [
+  -90.72,
+  -31.58,
+  -92.24
+ ],
+ "now": [
+  -85.92,
+  -39.67,
+  -90.47
+ ],
+ "movedMm": 9.57,
+ "deeperMm": 4.8,
+ "itsTrianglesBeforeThePiecesOwnSurfaceFromTheSide": {
+  "before": {
+   "mm2": 28.9,
+   "mostMm": 4.36
+  },
+  "after": {
+   "mm2": 0.3,
+   "mostMm": 0.38
+  }
+ },
+ "points": 755,
+ "triangles": 1320
+}

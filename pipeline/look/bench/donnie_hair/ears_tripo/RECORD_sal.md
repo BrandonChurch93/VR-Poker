@@ -194,3 +194,53 @@ How it was made: the list of head triangles named to go (`--alsoGo`) was carried
 
 The eye (`proofs/sal_r4_rough_earL_6x_turns_b1cb722c.jpg`, `proofs/sal_r4_rough_earR_6x_turns_b1cb722c.jpg`: Brandon's file | the rough head of b1cb722c | the head with the piece; rest and the game's two turns).
 STATED from the two sheets (each cell looked at; each holds the head): in the middle column (the rough head as it came) the ear is the head's own coarse ear: the helix's rim stands doubled with dark slits on both sides, a flap crosses the right ear and a dark bar stands at the left ear's top. In the right column (the piece) each ear reads as one whole ear near Brandon's file at rest and at both turns; none of those three is seen there. What is seen there: a small pale notch at the helix's top on both sides; a hard dark sliver in the right concha beside the tragus; large flat facets of the head's own skin under and behind both lobes with hard edges between them, and hard-edged facets of the head's hair behind the left ear (the head's triangles, not the piece's). UNKNOWN: how it reads in the game's own light.
+
+# B1336 (1) / B1359 (3): the dark sliver in the ROUGH right concha (handed 1:17 AM MT, 6 December 2026; replaces 86158fa3)
+
+Read on `public/models/sal/sal-head.rough.glb` of 622d6839add0f93c27926f288c63e65ac35c5a5b (`agent/blender-look`; 3,289,900 B, sha256 cfec4002...; 14,000 triangles, 5 draws; head mesh 6,815 points, my piece its last 755 points and last 1,320 triangles), on a TRIAL COPY of that file: his file with 8 index rows and 2 points of my piece written in place (`ear_trial_copy.py`), nothing else of it touched (3,289,900 B, sha256 cec45979...). Not read on a file Sal's builder bound with this piece. Where a number is read on my own trial join on b1cb722c's head, it says so.
+
+## What the sliver is (MEASURED by tracing the still's own camera rays through the dark pixels, first on 4b72fb8a's file, the same on 622d6839's)
+- The dark itself is the piece's picture of the concha's floor by the ear canal; Brandon's file is dark there too, softly.
+- Its hard straight edge is the edge of ONE triangle of my weld strip and its twin: points (741, 572, 742), 1,324.6 mm2 each. The strip is a fan from rim point 572 (the lobe's foot) to the thinned head's edge points; this last triangle runs from behind the ear (741) to 742, which stands on a head edge point that lies under the ear's own bowl at the concha's top. It stands up to 4.4 mm before the bowl's floor as a flat pane. All the pair shut was a slit of about 32 mm2 behind the ear, between the head's edge 741-742 and the piece's rim (705, 680, 643, 647, 601).
+- The same fan is what the eye met under the right lobe as a pane with a vertical hard edge: pairs (740, 572, 741) 460.2 mm2, (739, 572, 740) 230.6 mm2, (738, 572, 739) 87.8 mm2. So a part of the "flat panes with hard edges under and behind both lobes" that B1336 (1) gave to the head was my strip's.
+
+## Tried and not taken (MEASURED; see-through of his right by `ear_slits.py`, mm2, my trial join on b1cb722c)
+| tried | from the side / -35 / 14 / to Vince -29.1 | why not |
+|---|---|---|
+| the large pair dropped | 32.35 / 42.52 / 26.06 / 40.92 | over the bar of 2 |
+| welded point 742 un-welded | 20.63 / 23.58 / 16.94 / 23.74 | over the bar |
+| two triangles (741, 643, 601), (741, 601, 742) | 15.28 / 21.54 / 13.14 / 19.31 | over the bar |
+| a further try at two fills (which points: not kept in my notes) | 3.58 / 10.15 / 3.00 / 7.75 | over the bar |
+| welded point 742 slid 9.57 mm into the canal (`ear_weld_sink.py`; pane before the bowl 28.9 -> 0.3 mm2) | not read | it moves the head's own point at that place: a welded pair would move (`proofs/sal.r6.weld_sink.not_taken.json`) |
+| after the re-pointing below, the last fan triangle (738, 572, 739) dropped (1,319 triangles) | 0 at all 8 views | opens Brandon's own crease under the lobe below the head's coarse edge: more dark pixels (table below) |
+
+## Taken (`ear_refan.py`; `proofs/sal.r6.refan.rough.json`): the fan's four pairs given other work, 0 triangles more, 0 points more
+1. (741, 572, 742) x 2 -> (741, 643, 742) 48.8 mm2 and (741, 705, 643) 9.8 mm2; rim points 680 and 647 (not welded) set 0.2 mm past the new edges: moved 1.03 and 0.90 mm.
+2. (740, 572, 741) x 2 -> (740, 705, 741) 20.0 and (740, 712, 705) 12.9 mm2.
+3. (739, 572, 740) x 2 -> (696, 712, 740) 17.7 and (678, 696, 740) 27.5 mm2.
+4. (738, 572, 739) x 2 -> (739, 678, 740) 30.6 mm2 and (738, 621, 739) 66.7 mm2: a ramp from the head's edge 738-739 down to the piece's own point 621 under the lobe.
+The new triangles are one-sided and wound to face the eye from the side. MEASURED facing: all eight are drawn (face the eye) at yaws 0, -35, 35, 14, -29.1, 29.05; at 44 one, (740, 712, 705), faces away (n.v +0.04); at 74 (from behind) seven of the eight face away. Neither 44 nor 74 is a game view; the see-through read at both is 0 on his right. Piece 755 points / 1,320 triangles as before; uv, normals, welds, the left ear: every array the same. No welded point moved. Hand file `sal_ears.rough.his.npz` 46,875 B, sha256 5f5b36da93fa2f705aab05835f589a47d9fd4375db6505e3172fb51876663d9b; tiles unchanged (colour b88c85b8..., normal c3159800..., rough b8ffadfe...).
+
+## MEASURED
+| | 622d6839 as bound | trial copy with this piece | bar |
+|---|---|---|---|
+| see-through his right (`ear_slits.py`), mm2: side / -35 / 35 / 14 / 44 / 74 / to Vince -29.1 / to Donnie +29.05 | 0 at each | 0 at each | 2 a side: MET by this measure |
+| see-through his left, the same views | 0 / 0.05 / 0.04 / 0 / 0.35 / 0 / 0 / 0 | the same | MET |
+| second count his right (`ear_pits.py`, over 3 mm behind his surface): side / -29.1 / +29.05 | 46.62 / 1,553.73 / 2.78 | 46.62 / 1,553.73 / 2.78 | none set; no place more |
+| weld triangles standing BEFORE the piece's own surface, his right (`ear_weld_before.py`, the piece alone), mm2 (most mm): side / -29.1 / +29.05 | 306.00 (4.69) / 228.75 (5.95) / 299.75 (4.91) | 26.31 (3.20) / 21.19 (4.02) / 24.88 (3.44); of it the ramp 22.50 / 18.31 / 21.25 | none set |
+| the piece's points to his surface, his right, mean / 95th / most, mm (strip counted) | 0.141 / 0.335 / 0.697 | 0.143 / 0.338 / 0.697 (647: 0.02 -> 0.48; 680: 0.13 -> 0.29) | 0.2 / 0.6: MET |
+| his left, the same | 0.176 / 0.360 / 10.18 | the same | as before |
+| the file: triangles / draws / bytes | 14,000 / 5 / 3,289,900 | 14,000 / 5 / 3,289,900 | 14,000 / 5: MET; 0 triangles more |
+
+Under his right lobe, the still from the side at 6x, the box x 520..700, y 900..1045 px (26,100 px): pixels with red under 150 / pixels darker than Brandon's file at the same pixel by over 25 / lighter by over 25: bound 302 / 215 / 3,316; with (738, 572, 739) dropped 1,013 / 519 / 491; with the ramp (taken) 294 / 196 / 542. Red under 150 in the like boxes at the turns: to Donnie 794 / 1,030 / 732; to Vince 0 / 662 / 7.
+The hard horizontal edge that stays under the right lobe at y -95: the HEAD's own triangle (head points 3732, 3731, 3759 of 622d6839's file; its upper edge is the head's edge my points 738-739 stand on), standing 2.93 to 3.16 mm before the piece's skin there (two rays probed). Both ends of that edge are on Brandon's surface; the edge is a straight 25 mm chord over the hollow under the lobe. The ramp runs from that chord to the piece's skin.
+My own trial join on b1cb722c's head (not his file): see-through his right 0 at all 8 views, his left 0.17 at -35 and 0.24 at -29.1; bytes 2,436,144 -> 2,704,664; head mesh 12,329 triangles; 33 welded pairs read back 0.0 m apart.
+
+## STATED from the stills (`proofs/sal_r6_rough_earR_6x_turns_622d6839.jpg`: Brandon's file | bound 622d6839 | the trial copy; `proofs/sal_r6_rough_earR_under_lobe_6x_622d6839.jpg`; each cell looked at; the first sheet's cells each hold the ear and the head round it, the second sheet is a crop)
+- In the trial copy's column the flap and the hard-edged dark sliver beside the tragus are not seen at rest, to Donnie or to Vince. The concha's floor is dark there as in Brandon's file.
+- What is still seen in the concha at 6x in both columns (bound and trial), and not in Brandon's file: the tragus's outline is angular (two straight edges), and a faint hairline about 20 a channel darker runs from the concha's lower tip towards the antitragus. MEASURED by probe: the hairline is the piece's own triangle (459, 457, 509), 5.96 mm2 and 1.1 mm wide, on the antitragus's rim; Brandon's file has a soft crease at that place. Not changed.
+- Under the lobe the vertical pane edge is not seen; a small flat facet (the ramp) with two faint edges stands above the head's horizontal edge. Behind the ear the head's hair facets are as bound.
+
+## Known and not changed
+- His LEFT ear has the same kind of fan: weld triangle (369, 370, 149) and its twin, 353.8 mm2 each, from the lobe's foot (149) to behind the ear (370) and down to 369 on the neck. 369 is the one welded point left where the head's point is (10.18 mm off Brandon's surface). MEASURED (`ear_weld_before.py`): it stands before the piece's own skin over 265.31 mm2 from the side (288.00 mm2 for all the left's weld triangles; most 10.52 mm). This is a pane under the left lobe. Not changed in this hand-over.
+- UNKNOWN: how the trial copy reads once Sal's builder binds this piece himself (his route may move welded pairs).
