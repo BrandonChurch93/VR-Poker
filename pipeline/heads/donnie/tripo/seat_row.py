@@ -21,8 +21,8 @@ for r in rows:
         commits.add(rec['checkout']['commit']); im = Image.open(p).convert('RGB'); k = im.crop(box)
         line.append(k.resize((k.width * a.times, k.height * a.times), Image.LANCZOS))
         if rec.get('lights') not in lights: lights.append(rec.get('lights'))
-        rl.append(dict(still=os.path.basename(p), stillSha256=hashlib.sha256(open(p, 'rb').read()).hexdigest(), stillPx=list(im.size), tier=rec['tier'], face=rec['face'],
-                       head=rec['head'], draws=rec.get('draws'), camera=rec['camera'], eyePoint=rec.get('eyePoint', 'as the page draws it'), eyeballs=rec.get('eyeballs'), lightsRow=lights.index(rec.get('lights')), lookJsonSha256=rec['lookJsonSha256'], page=rec['page']))
+        rl.append(dict(still=os.path.basename(p), stillSha256=hashlib.sha256(open(p, 'rb').read()).hexdigest(), stillPx=list(im.size), tier=rec['tier'], face=rec.get('face', rec.get('cell')), man=rec.get('man'), frame=rec.get('frame'), eyeShapesThePageSet=rec.get('eyeShapesThePageSet'), eyeBlinkDrawn=rec.get('eyeBlinkDrawn'),
+                       head=rec['head'], draws=rec.get('draws'), camera=rec['camera'], eyePoint=rec.get('eyePoint', 'as the page draws it'), eyeballs=rec.get('eyeballs'), lightsRow=lights.index(rec.get('lights')), lookJsonSha256=rec.get('lookJsonSha256'), page=rec['page']))
     cells.append(line); recs.append(rl)
 if len(commits) != 1: raise SystemExit(f'the stills were drawn in {len(commits)} checkouts: {sorted(commits)}')
 W, H = cells[0][0].size; g = a.gap; nc = max(len(r) for r in cells)
