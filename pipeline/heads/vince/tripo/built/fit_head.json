@@ -482,7 +482,7 @@
    "written": {
     "file": "vince-head.film.glb",
     "bytes": 9756696,
-    "sha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+    "sha256": "5a8a0e4d240f73d39fc2b39690d03cb63fc4478526961f4434b37efcc37a50a2",
     "points": 28536,
     "triangles": 52132,
     "draws": 4,
@@ -1779,7 +1779,7 @@
     "winding": {
      "hairTrianglesWoundAgainstTheirFacingsRewound": 15,
      "ofThoseWhollyOfTheHair": 12,
-     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 339
+     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 341
     },
     "lipFold": {
      "first": {
@@ -2234,6 +2234,15 @@
       "vince_toothpickBite": 1.12
      }
     },
+    "lowerRowLevel": {
+     "pointsOfTheLowerRow": 1263,
+     "pointsLowered": 615,
+     "theRowsHighestPointOverItsFrontTopsMmBefore": 7.92,
+     "theBackTeethsTopsOverTheFrontTopsMmBefore": 7.92,
+     "theRowsHighestPointOverItsFrontTopsMmAfter": 0.9,
+     "theBackTeethsTopsOverTheFrontTopsMmAfter": -9.17,
+     "largestMoveMm": 17.09
+    },
     "ears": {
      "file": "vince_ears.film.his.npz",
      "sha256": "d14501542a338526572dec5d6f453e8ec6657b9ec47d40315cbc4ef4314bdd7f",
@@ -2279,7 +2288,7 @@
    "written": {
     "file": "vince-head.rough.glb",
     "bytes": 3454320,
-    "sha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+    "sha256": "a0e847a799c8fab18cf225ca5e1da7f7acce032224b67eefab47bdb9281a8ef9",
     "points": 7812,
     "triangles": 13522,
     "draws": 4,
@@ -3733,6 +3742,15 @@
       "noseSneerRight": 0.25,
       "vince_toothpickBite": 1.17
      }
+    },
+    "lowerRowLevel": {
+     "pointsOfTheLowerRow": 441,
+     "pointsLowered": 224,
+     "theRowsHighestPointOverItsFrontTopsMmBefore": 8.49,
+     "theBackTeethsTopsOverTheFrontTopsMmBefore": 8.49,
+     "theRowsHighestPointOverItsFrontTopsMmAfter": 0.93,
+     "theBackTeethsTopsOverTheFrontTopsMmAfter": -9.1,
+     "largestMoveMm": 17.59
     },
     "ears": {
      "file": "vince_ears.rough.his.npz",

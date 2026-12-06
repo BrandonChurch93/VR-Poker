@@ -1,0 +1,606 @@
+{
+ "commit": "cbb69f1f5092776d917400c32e54f0d32ea491e5",
+ "changes": 0,
+ "jpegQuality": 90,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "picture": "cbb69f1f_film_the_mouth_from_the_seat_x6_laugh_peak_start_tick_0_no_blink_rows_as_the_merge_holds_it_and_with_mouthLowerDownLeft_1_left_57d1c55d_right_cbb69f1f.jpg",
+ "sha256": "950cf29733c3df534ed7eb8a9ba5554515e23d5567954bad592cbcaaaf9d801b",
+ "tier": "film",
+ "what": "the fitted head on Vince's body in the game's own scene, drawn by the game's page from the seat with the head bone turned toward the seat by the game's own turn, at 6x at the mouth. top row: the laugh's peak as the heads' merge holds it; bottom row: the same face with mouthLowerDownLeft at withLowerDownLeft, which is not the game's face. left the pair before, right this commit's build. Each cell is cropPx of a 960 px picture, not resized.",
+ "theLaugh": {
+  "startTick": 0,
+  "peakTick": 35,
+  "aBlinkStandsInIt": false,
+  "theEyesDart": 0,
+  "weights": "set fixed on the head as faces.laugh.shapes; no tick runs",
+  "withLowerDownLeft": 1.0
+ },
+ "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
+ "light": "the game's own light at the scratch worktree's commit; skin, eye white and hair colour from the seat are the light's",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimedAtTheHeadsOwnPlaceM": [
+   0.0,
+   -0.105,
+   0.05
+  ],
+  "fovDeg": 8.37,
+  "cropPx": [
+   130,
+   230,
+   830,
+   730
+  ],
+  "headTurnDeg": -30,
+  "neckShare": 0.4,
+  "note": "the seat's own picture has a field of view of 50 degrees"
+ },
+ "game": {
+  "scratchWorktreeCommit": "bf79c0dd5e70b9c3cbb453cc23544cdf26fdd19f",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, copied there from pipeline/heads/vince/tripo/holes.mjs of this commit) and the head's two files replaced by each build's in turn; the shapes are set on the head as given and each eyeball is turned by the two angles eye_turn.py gives for the weights; no tick runs and no blink of the game's stands in a picture",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ]
+ },
+ "theHeadsMergeTheSheetIsDrawnOn": "bf79c0dd5e70b9c3cbb453cc23544cdf26fdd19f",
+ "leftBuild": {
+  "commit": "57d1c55d8e564d7ad561e12c032ec28fab44658a",
+  "film": {
+   "bytes": 9756696,
+   "sha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14"
+  },
+  "rough": {
+   "bytes": 3454320,
+   "sha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59"
+  }
+ },
+ "rightBuild": {
+  "commit": "cbb69f1f5092776d917400c32e54f0d32ea491e5",
+  "film": {
+   "bytes": 9756696,
+   "sha256": "5a8a0e4d240f73d39fc2b39690d03cb63fc4478526961f4434b37efcc37a50a2"
+  },
+  "rough": {
+   "bytes": 3454320,
+   "sha256": "a0e847a799c8fab18cf225ca5e1da7f7acce032224b67eefab47bdb9281a8ef9"
+  }
+ },
+ "lowerRowLevelAsBuilt": {
+  "pointsOfTheLowerRow": 1263,
+  "pointsLowered": 615,
+  "theRowsHighestPointOverItsFrontTopsMmBefore": 7.92,
+  "theBackTeethsTopsOverTheFrontTopsMmBefore": 7.92,
+  "theRowsHighestPointOverItsFrontTopsMmAfter": 0.9,
+  "theBackTeethsTopsOverTheFrontTopsMmAfter": -9.17,
+  "largestMoveMm": 17.09
+ },
+ "whatStandsInTheMouthsOpeningByTheHeadsParts": {
+  "note": "mouth_parts.py: the head posed with the face's weights and drawn with no light from its own place 17 degrees to the seat's side of straight ahead of the mouth, not from the seat; F2's laughing face by the same tool on a copy: the lower row a strip 0.372 of the opening's width and 0.102 of its height",
+  "laugh": {
+   "leftBuild": {
+    "lowerRowAsAStrip": {
+     "openingsWidthPx": 787,
+     "openingsHeightPx": 277,
+     "stripsWidthPx": 137,
+     "stripsHeightPx": 34.0,
+     "widthShare": 0.174,
+     "heightShare": 0.123
+    },
+    "pxOfEachPartInTheOpening": {
+     "upperTeeth": 93066,
+     "lowerTeeth": 3853,
+     "tongue": 0,
+     "gums": 63096,
+     "hollow": 18039,
+     "toothpick": 9118
+    },
+    "lowerTeethAcrossTheFaceMm": [
+     29.3,
+     44.4
+    ],
+    "camera": {
+     "placeM": [
+      -0.16217345630888566,
+      -0.18948713237105835,
+      0.5996957056383516
+     ],
+     "aimM": [
+      0.012,
+      -0.118,
+      0.03
+     ],
+     "fovDeg": 9.0
+    }
+   },
+   "rightBuild": {
+    "lowerRowAsAStrip": {
+     "openingsWidthPx": 787,
+     "openingsHeightPx": 277,
+     "stripsWidthPx": 0,
+     "stripsHeightPx": 0,
+     "widthShare": 0.0,
+     "heightShare": 0.0
+    },
+    "pxOfEachPartInTheOpening": {
+     "upperTeeth": 93066,
+     "lowerTeeth": 0,
+     "tongue": 0,
+     "gums": 65422,
+     "hollow": 19566,
+     "toothpick": 9118
+    },
+    "lowerTeethAcrossTheFaceMm": null,
+    "camera": {
+     "placeM": [
+      -0.16217345630888566,
+      -0.18948713237105835,
+      0.5996957056383516
+     ],
+     "aimM": [
+      0.012,
+      -0.118,
+      0.03
+     ],
+     "fovDeg": 9.0
+    }
+   }
+  },
+  "laughWithLowerDownLeft": {
+   "leftBuild": {
+    "lowerRowAsAStrip": {
+     "openingsWidthPx": 786,
+     "openingsHeightPx": 313,
+     "stripsWidthPx": 366,
+     "stripsHeightPx": 14.5,
+     "widthShare": 0.466,
+     "heightShare": 0.046
+    },
+    "pxOfEachPartInTheOpening": {
+     "upperTeeth": 93127,
+     "lowerTeeth": 11414,
+     "tongue": 327,
+     "gums": 71490,
+     "hollow": 23051,
+     "toothpick": 9118
+    },
+    "lowerTeethAcrossTheFaceMm": [
+     -18.1,
+     44.4
+    ],
+    "camera": {
+     "placeM": [
+      -0.16217345630888566,
+      -0.18948713237105835,
+      0.5996957056383516
+     ],
+     "aimM": [
+      0.012,
+      -0.118,
+      0.03
+     ],
+     "fovDeg": 9.0
+    }
+   },
+   "rightBuild": {
+    "lowerRowAsAStrip": {
+     "openingsWidthPx": 786,
+     "openingsHeightPx": 313,
+     "stripsWidthPx": 340,
+     "stripsHeightPx": 12.0,
+     "widthShare": 0.433,
+     "heightShare": 0.038
+    },
+    "pxOfEachPartInTheOpening": {
+     "upperTeeth": 93127,
+     "lowerTeeth": 3841,
+     "tongue": 327,
+     "gums": 75524,
+     "hollow": 26590,
+     "toothpick": 9118
+    },
+    "lowerTeethAcrossTheFaceMm": [
+     -18.1,
+     30.7
+    ],
+    "camera": {
+     "placeM": [
+      -0.16217345630888566,
+      -0.18948713237105835,
+      0.5996957056383516
+     ],
+     "aimM": [
+      0.012,
+      -0.118,
+      0.03
+     ],
+     "fovDeg": 9.0
+    }
+   }
+  }
+ },
+ "theLowerRowAgainstTheLowerLipsRim": {
+  "note": "lower_row.py, in the head's own frame, 8 mm columns across the face (his left is +): the gap between the rows, the lower row's front tops over the lip's rim (under 0: the lip hides them from straight ahead), the row's back teeth over its front tops in that column",
+  "laugh": {
+   "leftBuild": [
+    {
+     "xMm": -24,
+     "rowsGapMm": 10.9,
+     "rowsTopOverTheRimMm": -3.3,
+     "backTeethOverTheFrontTopsMm": -1.5
+    },
+    {
+     "xMm": -16,
+     "rowsGapMm": 13.4,
+     "rowsTopOverTheRimMm": -2.7,
+     "backTeethOverTheFrontTopsMm": -3.6
+    },
+    {
+     "xMm": -8,
+     "rowsGapMm": 13.3,
+     "rowsTopOverTheRimMm": -0.7,
+     "backTeethOverTheFrontTopsMm": -5.5
+    },
+    {
+     "xMm": 0,
+     "rowsGapMm": 12.6,
+     "rowsTopOverTheRimMm": -1.2,
+     "backTeethOverTheFrontTopsMm": -8.1
+    },
+    {
+     "xMm": 8,
+     "rowsGapMm": 14.1,
+     "rowsTopOverTheRimMm": -2.1,
+     "backTeethOverTheFrontTopsMm": -7.1
+    },
+    {
+     "xMm": 16,
+     "rowsGapMm": 13.4,
+     "rowsTopOverTheRimMm": -3.8,
+     "backTeethOverTheFrontTopsMm": -3.6
+    },
+    {
+     "xMm": 24,
+     "rowsGapMm": 11.7,
+     "rowsTopOverTheRimMm": -6.7,
+     "backTeethOverTheFrontTopsMm": 2.4
+    },
+    {
+     "xMm": 32,
+     "rowsGapMm": 9.2,
+     "rowsTopOverTheRimMm": -7.2,
+     "backTeethOverTheFrontTopsMm": 9.7
+    },
+    {
+     "xMm": 40,
+     "rowsGapMm": 10.1,
+     "rowsTopOverTheRimMm": -10.8,
+     "backTeethOverTheFrontTopsMm": 9.8
+    }
+   ],
+   "rightBuild": [
+    {
+     "xMm": -24,
+     "rowsGapMm": 10.9,
+     "rowsTopOverTheRimMm": -3.3,
+     "backTeethOverTheFrontTopsMm": -1.5
+    },
+    {
+     "xMm": -16,
+     "rowsGapMm": 13.4,
+     "rowsTopOverTheRimMm": -2.7,
+     "backTeethOverTheFrontTopsMm": -3.6
+    },
+    {
+     "xMm": -8,
+     "rowsGapMm": 13.3,
+     "rowsTopOverTheRimMm": -0.7,
+     "backTeethOverTheFrontTopsMm": -5.5
+    },
+    {
+     "xMm": 0,
+     "rowsGapMm": 12.6,
+     "rowsTopOverTheRimMm": -1.2,
+     "backTeethOverTheFrontTopsMm": -8.1
+    },
+    {
+     "xMm": 8,
+     "rowsGapMm": 14.1,
+     "rowsTopOverTheRimMm": -2.1,
+     "backTeethOverTheFrontTopsMm": -7.1
+    },
+    {
+     "xMm": 16,
+     "rowsGapMm": 13.4,
+     "rowsTopOverTheRimMm": -3.8,
+     "backTeethOverTheFrontTopsMm": -3.6
+    },
+    {
+     "xMm": 24,
+     "rowsGapMm": 11.7,
+     "rowsTopOverTheRimMm": -6.7,
+     "backTeethOverTheFrontTopsMm": 1.7
+    },
+    {
+     "xMm": 32,
+     "rowsGapMm": 12.2,
+     "rowsTopOverTheRimMm": -10.2,
+     "backTeethOverTheFrontTopsMm": -2.6
+    },
+    {
+     "xMm": 40,
+     "rowsGapMm": 19.7,
+     "rowsTopOverTheRimMm": -20.4,
+     "backTeethOverTheFrontTopsMm": 2.6
+    }
+   ]
+  },
+  "laughWithLowerDownLeft": {
+   "leftBuild": [
+    {
+     "xMm": -24,
+     "rowsGapMm": 10.9,
+     "rowsTopOverTheRimMm": -1.9,
+     "backTeethOverTheFrontTopsMm": -1.5
+    },
+    {
+     "xMm": -16,
+     "rowsGapMm": 13.4,
+     "rowsTopOverTheRimMm": -0.7,
+     "backTeethOverTheFrontTopsMm": -3.6
+    },
+    {
+     "xMm": -8,
+     "rowsGapMm": 13.3,
+     "rowsTopOverTheRimMm": 2.0,
+     "backTeethOverTheFrontTopsMm": -5.5
+    },
+    {
+     "xMm": 0,
+     "rowsGapMm": 12.6,
+     "rowsTopOverTheRimMm": 1.8,
+     "backTeethOverTheFrontTopsMm": -8.1
+    },
+    {
+     "xMm": 8,
+     "rowsGapMm": 14.1,
+     "rowsTopOverTheRimMm": 1.3,
+     "backTeethOverTheFrontTopsMm": -7.1
+    },
+    {
+     "xMm": 16,
+     "rowsGapMm": 13.4,
+     "rowsTopOverTheRimMm": 0.0,
+     "backTeethOverTheFrontTopsMm": -3.6
+    },
+    {
+     "xMm": 24,
+     "rowsGapMm": 11.7,
+     "rowsTopOverTheRimMm": -3.1,
+     "backTeethOverTheFrontTopsMm": 2.4
+    },
+    {
+     "xMm": 32,
+     "rowsGapMm": 9.2,
+     "rowsTopOverTheRimMm": -4.3,
+     "backTeethOverTheFrontTopsMm": 9.7
+    },
+    {
+     "xMm": 40,
+     "rowsGapMm": 10.1,
+     "rowsTopOverTheRimMm": -9.3,
+     "backTeethOverTheFrontTopsMm": 9.8
+    }
+   ],
+   "rightBuild": [
+    {
+     "xMm": -24,
+     "rowsGapMm": 10.9,
+     "rowsTopOverTheRimMm": -1.9,
+     "backTeethOverTheFrontTopsMm": -1.5
+    },
+    {
+     "xMm": -16,
+     "rowsGapMm": 13.4,
+     "rowsTopOverTheRimMm": -0.7,
+     "backTeethOverTheFrontTopsMm": -3.6
+    },
+    {
+     "xMm": -8,
+     "rowsGapMm": 13.3,
+     "rowsTopOverTheRimMm": 2.0,
+     "backTeethOverTheFrontTopsMm": -5.5
+    },
+    {
+     "xMm": 0,
+     "rowsGapMm": 12.6,
+     "rowsTopOverTheRimMm": 1.8,
+     "backTeethOverTheFrontTopsMm": -8.1
+    },
+    {
+     "xMm": 8,
+     "rowsGapMm": 14.1,
+     "rowsTopOverTheRimMm": 1.3,
+     "backTeethOverTheFrontTopsMm": -7.1
+    },
+    {
+     "xMm": 16,
+     "rowsGapMm": 13.4,
+     "rowsTopOverTheRimMm": 0.0,
+     "backTeethOverTheFrontTopsMm": -3.6
+    },
+    {
+     "xMm": 24,
+     "rowsGapMm": 11.7,
+     "rowsTopOverTheRimMm": -3.1,
+     "backTeethOverTheFrontTopsMm": 1.7
+    },
+    {
+     "xMm": 32,
+     "rowsGapMm": 12.2,
+     "rowsTopOverTheRimMm": -7.2,
+     "backTeethOverTheFrontTopsMm": -2.6
+    },
+    {
+     "xMm": 40,
+     "rowsGapMm": 19.7,
+     "rowsTopOverTheRimMm": -18.9,
+     "backTeethOverTheFrontTopsMm": 2.6
+    }
+   ]
+  }
+ },
+ "tornEdgesOfAllShapesAsLaid": {
+  "leftBuild": {
+   "film": 0,
+   "rough": 0
+  },
+  "rightBuild": {
+   "film": 0,
+   "rough": 0
+  }
+ },
+ "jawOpenLargestMoveMmOldHeadAndBuild": {
+  "leftBuild": {
+   "film": [
+    68.52,
+    63.63
+   ],
+   "rough": [
+    68.49,
+    63.11
+   ]
+  },
+  "rightBuild": {
+   "film": [
+    68.52,
+    63.63
+   ],
+   "rough": [
+    68.49,
+    63.11
+   ]
+  }
+ },
+ "theFacesOwnersRowsForVince": {
+  "hisCommit": "bf79c0dd5e70b9c3cbb453cc23544cdf26fdd19f",
+  "leftBuild": [
+   "MEASURED B1252 Vince (C6.21) film laugh | L: pic rat=0.519 low=0.444\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.14@0.14D | R: pic rat=0.556 low=0.444\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.00@-0.08D | mouth: dOpen=0.2250 IOD (22.68mm) gap=0.2362 IOD (23.81mm)",
+   "MEASURED B1252 Vince (C6.21) rough laugh | L: pic rat=0.519 low=0.444\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.14@0.23D | R: pic rat=0.556 low=0.407\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.00@-0.09D | mouth: dOpen=0.2262 IOD (22.81mm) gap=0.2411 IOD (24.31mm)",
+   "     \u2713 Vince (C6.21): peak lid opening in [0.382, 0.582], brow direction, and lower-lid/cheek lift  513ms",
+   "MEASURED B1252 Vince film smile | L: pic rat=0.667 (66.7%) low=0.333\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.06@0.06D | R: pic rat=0.704 (70.4%) low=0.333\u00b10.09 up=-0.037\u00b10.09 maxH/pupil=1.00@-0.08D | mouth: dOpen=-0.0026 IOD (-0.27mm) gap=0.0000 IOD (0.00mm)",
+   "MEASURED B1252 Vince rough smile | L: pic rat=0.667 (66.7%) low=0.333\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.00@-0.02D | R: pic rat=0.704 (70.4%) low=0.296\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.00@-0.18D | mouth: dOpen=-0.0030 IOD (-0.30mm) gap=0.0000 IOD (0.00mm)",
+   "MEASURED B1252 Vince film scowl | L: pic rat=0.963 (96.3%) low=0.037\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.00@-0.02D | R: pic rat=0.963 (96.3%) low=0.037\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.04@-0.13D | mouth: dOpen=-0.0217 IOD (-2.18mm) gap=0.0000 IOD (0.00mm)",
+   "MEASURED B1252 Vince rough scowl | L: pic rat=0.963 (96.3%) low=0.037\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.00@-0.01D | R: pic rat=0.963 (96.3%) low=0.000\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.08@-0.17D | mouth: dOpen=-0.0226 IOD (-2.28mm) gap=0.0000 IOD (0.00mm)",
+   "     \u2713 Vince smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed  497ms",
+   "     \u2713 Vince scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids  306ms",
+   "MEASURED B1252 Vince film laugh | L: rat=0.519 low=0.444\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.14@0.18D | R: rat=0.556 low=0.444\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.00@-0.08D | dMouthOpen=0.2250 IOD (22.68mm) mouthGap=0.2362 IOD (23.81mm)",
+   "MEASURED B1252 Vince rough laugh | L: rat=0.519 low=0.444\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.07@-0.02D | R: rat=0.556 low=0.407\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.00@-0.08D | dMouthOpen=0.2262 IOD (22.81mm) mouthGap=0.2411 IOD (24.31mm)",
+   "     \u2713 Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows  886ms",
+   "     \u2713 Vince laugh peak chin drop stands within 15% of F2's on both tiers (B1493 (4)) 220ms",
+   "     \u2713 Vince: the opening's shape (greatest visible-ball height <= 1.15x pupil column in laugh and smile, both eyes, both tiers) 217ms",
+   "     \u00d7 Vince's laugh brows drop into F2's band [-0.0935, -0.0535] IOD on both tiers (B1392 (4) / B1527 (4), owed by Vince's head builder) 96ms",
+   "AssertionError: Vince film laugh L brow -0.0117 outside [-0.0935, -0.0535]: expected -0.011650039360764487 to be less than or equal to -0.0535"
+  ],
+  "rightBuild": [
+   "MEASURED B1252 Vince film smile | L: pic rat=0.667 (66.7%) low=0.333\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.06@0.06D | R: pic rat=0.704 (70.4%) low=0.333\u00b10.09 up=-0.037\u00b10.09 maxH/pupil=1.00@-0.08D | mouth: dOpen=-0.0026 IOD (-0.27mm) gap=0.0000 IOD (0.00mm)",
+   "MEASURED B1252 Vince rough smile | L: pic rat=0.667 (66.7%) low=0.333\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.00@-0.02D | R: pic rat=0.704 (70.4%) low=0.296\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.00@-0.18D | mouth: dOpen=-0.0030 IOD (-0.30mm) gap=0.0000 IOD (0.00mm)",
+   "MEASURED B1252 Vince (C6.21) film laugh | L: pic rat=0.519 low=0.444\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.14@0.14D | R: pic rat=0.556 low=0.444\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.00@-0.08D | mouth: dOpen=0.2250 IOD (22.68mm) gap=0.2362 IOD (23.81mm)",
+   "MEASURED B1252 Vince (C6.21) rough laugh | L: pic rat=0.519 low=0.444\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.14@0.23D | R: pic rat=0.556 low=0.407\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.00@-0.09D | mouth: dOpen=0.2262 IOD (22.81mm) gap=0.2411 IOD (24.31mm)",
+   "     \u2713 Vince (C6.21): peak lid opening in [0.382, 0.582], brow direction, and lower-lid/cheek lift  415ms",
+   "MEASURED B1252 Vince film scowl | L: pic rat=0.963 (96.3%) low=0.037\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.00@-0.02D | R: pic rat=0.963 (96.3%) low=0.037\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.04@-0.13D | mouth: dOpen=-0.0217 IOD (-2.18mm) gap=0.0000 IOD (0.00mm)",
+   "MEASURED B1252 Vince rough scowl | L: pic rat=0.963 (96.3%) low=0.037\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.00@-0.01D | R: pic rat=0.963 (96.3%) low=0.000\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.08@-0.17D | mouth: dOpen=-0.0226 IOD (-2.28mm) gap=0.0000 IOD (0.00mm)",
+   "     \u2713 Vince smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed  397ms",
+   "     \u2713 Vince scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids  347ms",
+   "MEASURED B1252 Vince film laugh | L: rat=0.519 low=0.444\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.14@0.18D | R: rat=0.556 low=0.444\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.00@-0.08D | dMouthOpen=0.2250 IOD (22.68mm) mouthGap=0.2362 IOD (23.81mm)",
+   "MEASURED B1252 Vince rough laugh | L: rat=0.519 low=0.444\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.07@-0.02D | R: rat=0.556 low=0.407\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.00@-0.08D | dMouthOpen=0.2262 IOD (22.81mm) mouthGap=0.2411 IOD (24.31mm)",
+   "     \u2713 Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows  817ms",
+   "     \u2713 Vince laugh peak chin drop stands within 15% of F2's on both tiers (B1493 (4)) 143ms",
+   "     \u2713 Vince: the opening's shape (greatest visible-ball height <= 1.15x pupil column in laugh and smile, both eyes, both tiers) 296ms",
+   "     \u00d7 Vince's laugh brows drop into F2's band [-0.0935, -0.0535] IOD on both tiers (B1392 (4) / B1527 (4), owed by Vince's head builder) 88ms",
+   "AssertionError: Vince film laugh L brow -0.0117 outside [-0.0935, -0.0535]: expected -0.011650039360764487 to be less than or equal to -0.0535"
+  ]
+ },
+ "headsOwnTestOnTheRightBuild": {
+  "passed": 11,
+  "failed": 0,
+  "file": "tests/faces.head.vince.test.ts"
+ },
+ "faces": {
+  "laugh": {
+   "shapes": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "eyeSquintLeft": 0.28,
+    "eyeSquintRight": 0.28,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "jawOpen": 0.27,
+    "mouthLowerDownLeft": 0.5,
+    "mouthLowerDownRight": 0.5,
+    "mouthUpperUpLeft": 0.16,
+    "mouthUpperUpRight": 0.16
+   },
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 0.0,
+     "pitchDownDeg": 0.0
+    },
+    "right": {
+     "yawToHisLeftDeg": -0.0,
+     "pitchDownDeg": 0.0
+    }
+   },
+   "gameTurn": {
+    "yawDeg": -30,
+    "pitchDeg": 0,
+    "neckShare": 0.4
+   }
+  },
+  "laughWithLowerDownLeft": {
+   "shapes": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "eyeSquintLeft": 0.28,
+    "eyeSquintRight": 0.28,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "jawOpen": 0.27,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 0.5,
+    "mouthUpperUpLeft": 0.16,
+    "mouthUpperUpRight": 0.16
+   },
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 0.0,
+     "pitchDownDeg": 0.0
+    },
+    "right": {
+     "yawToHisLeftDeg": -0.0,
+     "pitchDownDeg": 0.0
+    }
+   },
+   "gameTurn": {
+    "yawDeg": -30,
+    "pitchDeg": 0,
+    "neckShare": 0.4
+   }
+  }
+ }
+}
