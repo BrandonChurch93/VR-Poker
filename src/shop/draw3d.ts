@@ -177,9 +177,11 @@ export const GRID_PRICE_FONT_RATIO = 0.0315;
  * A grid tile's picture: its middle as a part of the tile's height and its size as a part of the tile's shorter
  * side. It stands clear of the SHORT and OWNED badges above it and of the price under it. A tile carries the
  * picture and the price and no name (kit/13-SHOP.md section 3; the lead's B1239): the name is on the thing's
- * big view.
+ * big view. The numbers are for the tile as it is with the band under the grid left free for the holding hand's
+ * fingers (card.ts, `heldFingersBand`; the lead's B1260): the tile is lower than it was, the badges and the price
+ * are the size they were, and the picture has what is left between them.
  */
-export const TILE_ICON = { cy: 0.41, size: 0.64 } as const;
+export const TILE_ICON = { cy: 0.462, size: 0.6 } as const;
 
 /**
  * Ergonomic open-on-felt pose for the house card when the buy menu is open and not held in hand.

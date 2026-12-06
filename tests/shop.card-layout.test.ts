@@ -6,6 +6,7 @@ import { restPose } from "../src/hands/poses";
 import { TABLE } from "../src/scenes/table/layout";
 import {
   getHouseCardLayout,
+  HOUSE_CARD_LAYOUT,
   hitTestHouseCardUv,
   uvBoxToCanvasRect,
   type UvBox,
@@ -516,9 +517,9 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
 
             // Icon vertical zone stays strictly below top badges and above bottom price labels
             // (the picture's place as the drawer holds it: these two numbers are the ones below)
-            expect(TILE_ICON).toEqual({ cy: 0.41, size: 0.64 });
-            const iconCy = rect.y + rect.h * 0.41;
-            const iconSize = Math.min(rect.w, rect.h) * 0.64;
+            expect(TILE_ICON).toEqual({ cy: 0.462, size: 0.6 });
+            const iconCy = rect.y + rect.h * 0.462;
+            const iconSize = Math.min(rect.w, rect.h) * 0.6;
             const iconTop = iconCy - iconSize * 0.34;
             const iconBottom = iconCy + iconSize * 0.41;
             for (const br of badgeRects) {
@@ -566,6 +567,89 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
             ).toEqual(priceTexts.length === 2 ? [Math.round(priceFontPx * 0.88), Math.round(priceFontPx * 1.04)] : [priceFontPx]);
           }
         }
+      }
+    }
+  });
+
+  it("no tile's picture or price lies under a finger of the hand that holds the card (B1260, 2): the seventh tile of the tab as it was seen first, then every tile of the three tabs under either hand, at both canvas sizes; the grid ends where the band free of tiles begins", () => {
+    // Where the holding hand's skin lies on the card's face, MEASURED on the two card-in-hand pictures of the
+    // scratch merge d9ae8b82 (take shop.card.in-hand, tick 230, the left hand holds; the read lens and the eyes'
+    // lens, the higher of the two): by strips of u (from the card's left edge), the highest v (up from the card's
+    // lower edge) the skin reaches. The hands' unit read the same two pictures with its own tool and differs by
+    // 0.008 at most (pipeline/look/bench/shop_pass52/MEASURES.md). The right hand is the left one's mirror.
+    const LEFT_HAND_FINGERS: readonly (readonly [u0: number, u1: number, vTop: number])[] = [
+      [0.45, 0.5, 0.075],
+      [0.55, 0.6, 0.255],
+      [0.6, 0.65, 0.263],
+      [0.65, 0.7, 0.207],
+      [0.7, 0.75, 0.188],
+      [0.75, 0.8, 0.163],
+    ];
+    const RIGHT_HAND_FINGERS = LEFT_HAND_FINGERS.map(([u0, u1, vTop]) => [1 - u1, 1 - u0, vTop] as const);
+    const HIGHEST_FINGERTIP = Math.max(...LEFT_HAND_FINGERS.map((f) => f[2]));
+    expect(HIGHEST_FINGERTIP).toBe(0.263);
+
+    type Box = { left: number; right: number; top: number; bottom: number };
+    /** A canvas box lies under a finger when it reaches into one of the strips below the strip's top. */
+    const underFinger = (box: Box, fingers: readonly (readonly [number, number, number])[], w: number, h: number): boolean =>
+      fingers.some(([u0, u1, vTop]) => box.right / w > u0 && box.left / w < u1 && 1 - box.bottom / h < vTop);
+
+    /** What of each tile lies under the hand's fingers: "<tab> tile <n> <id> <what>", in the tiles' order. */
+    const hidden = (
+      category: (typeof SHOP_CATEGORIES)[number],
+      fingers: readonly (readonly [number, number, number])[],
+      res: { w: number; h: number },
+    ): string[] => {
+      const state: HouseCardState = { ...createHouseCardState(config), open: true, category, view: "grid", selectedItemId: null, hoveredItemId: null };
+      const cap = makeAuditCanvas(res.w, res.h);
+      // the prices as the catalog has them: the struck pair where a thing has an old price, one price elsewhere
+      renderHouseCardCanvas(cap.canvas, state, 20, config, { ownedCounts: {} });
+      const layout = getHouseCardLayout(state, config);
+      const out: string[] = [];
+      layout.tiles.forEach((tile, n) => {
+        const rect = uvBoxToCanvasRect(tile.uv, res.w, res.h);
+        const size = Math.min(rect.w, rect.h) * TILE_ICON.size;
+        const cx = rect.x + rect.w / 2;
+        const cy = rect.y + rect.h * TILE_ICON.cy;
+        // the picture's whole square, wider than what is drawn in it
+        const picture: Box = { left: cx - size / 2, right: cx + size / 2, top: cy - size / 2, bottom: cy + size / 2 };
+        if (underFinger(picture, fingers, res.w, res.h)) out.push(`${category} tile ${n + 1} ${tile.id} picture`);
+        const prices = cap.texts.filter(
+          (t) => !t.isLocalTransformed && t.text.startsWith("$") && t.x >= rect.x && t.x <= rect.x + rect.w && t.y >= rect.y && t.y <= rect.y + rect.h,
+        );
+        expect(prices.length, `${category} tile ${n + 1} ${tile.id} has a price`).toBeGreaterThanOrEqual(1);
+        if (prices.some((pt) => underFinger(pt, fingers, res.w, res.h))) out.push(`${category} tile ${n + 1} ${tile.id} price`);
+      });
+      return out;
+    };
+
+    // First what was seen (the lead's eye, B1260, 1): the tab "Bad ideas", the left hand, the read lens' picture
+    // is of the rough canvas. Its seventh tile is the tonic.
+    const seenTab = SHOP_CATEGORIES.find((cat) => itemsInCategory(cat, config).length > 6)!;
+    expect(itemsInCategory(seenTab, config)[6].id).toBe("tonic");
+    for (const res of RESOLUTIONS) {
+      expect(hidden(seenTab, LEFT_HAND_FINGERS, res), `${res.label}: under the left hand's fingers on the tab as it was seen`).toEqual([]);
+    }
+
+    // Then every tile of every tab, under either hand, at both canvas sizes
+    for (const res of RESOLUTIONS) {
+      for (const category of SHOP_CATEGORIES) {
+        expect(hidden(category, LEFT_HAND_FINGERS, res), `${res.label} ${category}: under the left hand's fingers`).toEqual([]);
+        expect(hidden(category, RIGHT_HAND_FINGERS, res), `${res.label} ${category}: under the right hand's fingers`).toEqual([]);
+      }
+    }
+
+    // The rule the layout holds, wider than the fingers as measured: a band the whole width of the card, at its
+    // lower edge, that no tile reaches into, higher than the highest fingertip by 0.015 of the card's height or
+    // more (1.9 mm of 125), and the grid ends where it begins.
+    expect(HOUSE_CARD_LAYOUT.heldFingersBand).toBeGreaterThanOrEqual(HIGHEST_FINGERTIP + 0.015);
+    expect(HOUSE_CARD_LAYOUT.gridY + HOUSE_CARD_LAYOUT.gridH).toBeCloseTo(1 - HOUSE_CARD_LAYOUT.heldFingersBand, 9);
+    for (const category of SHOP_CATEGORIES) {
+      const state: HouseCardState = { ...createHouseCardState(config), open: true, category, view: "grid", selectedItemId: null, hoveredItemId: null };
+      const layout = getHouseCardLayout(state, config);
+      expect(layout.tiles.length).toBe(itemsInCategory(category, config).length);
+      for (const tile of layout.tiles) {
+        expect(tile.uv[1], `${category} ${tile.id}: the tile's lower edge in the band`).toBeGreaterThanOrEqual(HOUSE_CARD_LAYOUT.heldFingersBand - 1e-9);
       }
     }
   });
