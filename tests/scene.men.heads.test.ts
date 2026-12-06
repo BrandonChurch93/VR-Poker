@@ -254,8 +254,12 @@ describe("a missing head file is said aloud: no built body with a plain ball", (
           if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh);
         });
         expect(meshes.length, `${man} ${tier}: draws`).toBe(draws);
-        expect(meshes.filter((m) => m.castShadow).length, `${man} ${tier}: cast`).toBe(cast);
-        for (const m of meshes) expect(m.castShadow, `${man} ${tier} ${m.name}`).toBe(m.userData.castShadow !== false);
+        // B1232 (3) / Place 2 (headcast.ts): the rough head casts no shadow (0); the film head casts per extras.castShadow.
+        const expectedCast = tier === "rough" ? 0 : cast;
+        expect(meshes.filter((m) => m.castShadow).length, `${man} ${tier}: cast`).toBe(expectedCast);
+        for (const m of meshes) {
+          expect(m.castShadow, `${man} ${tier} ${m.name}`).toBe(tier === "rough" ? false : m.userData.castShadow !== false);
+        }
         said[`${man} ${tier}`] = { draws, cast, carriesTheWord: cast < draws };
         built.dispose();
       }

@@ -585,8 +585,8 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
     hold: {
       mouthSmileLeft: 0.68,
       mouthSmileRight: 0.68,
-      eyeBlinkLeft: 0.10,
-      eyeBlinkRight: 0.10,
+      eyeBlinkLeft: 0.06,
+      eyeBlinkRight: 0.06,
       eyeSquintLeft: 0.22,
       eyeSquintRight: 0.22,
       cheekSquintLeft: 0.32,
@@ -605,8 +605,8 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       mouthLowerDownRight: 0.20,
       mouthUpperUpLeft: 0.16,
       mouthUpperUpRight: 0.16,
-      eyeBlinkLeft: 0.05,
-      eyeBlinkRight: 0.05,
+      eyeBlinkLeft: 0.04,
+      eyeBlinkRight: 0.04,
       eyeSquintLeft: 0.12,
       eyeSquintRight: 0.12,
       cheekSquintLeft: 0.18,
@@ -682,6 +682,13 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       cheekSquintRight: 0.0,
     },
   },
+};
+
+/** B1151 (3): Per-man flag for whether the laugh's downward head-shake carries into pitchLid (false = laugh mix owns the upper lid). */
+export const LAUGH_SHAKE_PITCH_LID_BY_MAN: Record<ManName, boolean> = {
+  Sal: true,
+  Vince: false,
+  Donnie: true,
 };
 
 const DEFAULT_LAUGH_HOLD: Mix = LAUGH_MIX_BY_MAN.Sal.hold;

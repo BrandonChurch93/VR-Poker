@@ -6,9 +6,10 @@
 //   none of their own. The shape holds only places (no normals, no UVs, no picture) and is not drawn in the main
 //   pass. Off with ?tableOneCaster=0 (or VITE_TABLE_ONE_CASTER=0 when the page is built).
 //
-//   A cap, the matchbook, the bottle opener and the cigar cutter cast no shadow while every thing of the kind
-//   lies at rest; while one of a kind is in a hand, in the air, with a man or on a man's move, the kind's one
-//   shape casts as before (the switch is the shape's, so all of the kind cast then). Another list with
+//   A cap, the matchbook, the bottle opener, the cigar cutter, and by B1045 (1) a peanut bowl and the cigar box,
+//   cast no shadow while every thing of the kind lies at rest; while one of a kind is in a hand, in the air, with
+//   a man or on a man's move, the kind's one shape casts as before (the switch is the shape's, so all of the kind
+//   cast then). Another list with
 //   ?tableRestNoShadow=cap,matchbook (or VITE_TABLE_REST_NO_SHADOW); none with ?tableRestNoShadow=none.
 //
 // How the one caster is kept out of the main pass: three.js (0.185) asks a shape's material, not the shape, whether
@@ -28,8 +29,12 @@ const asked = (query: string, env: string): string | null => {
   return new URLSearchParams(window.location?.search ?? "").get(query) ?? (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.[env] ?? null;
 };
 const list = (s: string): ReadonlySet<string> => new Set(s.split(",").map((x) => x.trim()).filter((x) => x.length > 0 && x !== "none"));
-/** The kinds that cast nothing at rest unless another list is asked (B967, 2b: each read 0 pixels at 3x from the seat). */
-export const REST_NO_SHADOW_KINDS = "cap,matchbook,bottle_opener,cigar_cutter";
+/**
+ * The kinds that cast nothing at rest unless another list is asked (B967, 2b: each read 0 pixels at 3x from the seat;
+ * B1045 (1), Dec 5, 2026: the peanut bowl and the cigar box, the seat's three views at 3x the same bytes with
+ * theirs off).
+ */
+export const REST_NO_SHADOW_KINDS = "cap,matchbook,bottle_opener,cigar_cutter,peanut_bowl,cigar_box";
 
 export const FAR = {
   /** One caster for what never moves. */

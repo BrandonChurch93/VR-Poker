@@ -9,6 +9,7 @@ import { config, look } from "../src/core/config";
 import { emptyWorld, type FrameInfo } from "../src/core/world";
 import { faceAt } from "../src/faces/face";
 import { builtCigarTip, builtSal, builtState } from "../src/scenes/sal/built";
+import cigarSteps from "../src/scenes/sal/built/cigar.json";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
 import salPlaces from "../src/scenes/sal/built/places.json";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
@@ -116,14 +117,17 @@ describe("Call 252 (M160): Sal cigar-smoke continuity across sip.3 (0..41) and l
         }
         expect(noseIdx).toBeGreaterThanOrEqual(0);
 
-        // 1. sal.action.sip.3 (steps 0..41): cigar in mouth 0..9, in hand R 10..25, returned to mouth 26..41
+        // 1. sal.action.sip.3: cigar in mouth 0..out-1, in hand R out..back-1, returned to mouth back..steps-1
         const sipClip = man.clips.get("sal.action.sip.3")!;
-        expect(sipClip.steps).toBe(42);
+        const sipCigar = cigarSteps.performances["sal.action.sip.3"];
+        expect(sipClip.steps).toBeGreaterThanOrEqual(42);
+        expect(sipCigar.out).toBeGreaterThan(0);
+        expect(sipCigar.back).toBeGreaterThan(sipCigar.out);
         const sipTips: [number, number, number][] = [];
 
         for (let s = 0; s < sipClip.steps; s++) {
           const shown = man.drawAt(world, s * 4, { play: { name: "sal.action.sip.3", step: s }, face: still });
-          const expectedCigar = s >= 10 && s < 26 ? "R" : "head";
+          const expectedCigar = s >= sipCigar.out && s < sipCigar.back ? "R" : "head";
           expect(shown.cigar, `${tier} sip.3@${s} cigar holder`).toBe(expectedCigar);
 
           const tip = builtCigarTip()!;
@@ -154,14 +158,15 @@ describe("Call 252 (M160): Sal cigar-smoke continuity across sip.3 (0..41) and l
           sipTips.push(tip);
         }
 
-        // 0.00 mm discontinuity at take (s9 -> s10) and return (s25 -> s26)
-        expect(dist3(sipTips[9]!, sipTips[10]!), `${tier} sip.3 take jump (s9->s10)`).toBeLessThan(1e-5);
-        expect(dist3(sipTips[25]!, sipTips[26]!), `${tier} sip.3 return jump (s25->s26)`).toBeLessThan(1e-5);
+        // 0.00 mm discontinuity at take (out-1 -> out) and return (back-1 -> back)
+        expect(dist3(sipTips[sipCigar.out - 1]!, sipTips[sipCigar.out]!), `${tier} sip.3 take jump`).toBeLessThan(1e-5);
+        expect(dist3(sipTips[sipCigar.back - 1]!, sipTips[sipCigar.back]!), `${tier} sip.3 return jump`).toBeLessThan(1e-5);
         // Starts and ends cleanly at rest cigar tip
         expect(dist3(sipTips[0]!, salPlaces.cigarTip), `${tier} sip.3@0 rest`).toBeLessThan(1e-3);
-        expect(dist3(sipTips[41]!, salPlaces.cigarTip), `${tier} sip.3@41 rest`).toBeLessThan(1e-3);
-        // Step 16 is clearly held away from mouth in right hand
-        expect(dist3(sipTips[16]!, sipTips[0]!), `${tier} sip.3@16 hand excursion`).toBeGreaterThan(0.25);
+        expect(dist3(sipTips[sipClip.steps - 1]!, salPlaces.cigarTip), `${tier} sip.3@end rest`).toBeLessThan(1e-3);
+        // Mid-sip step is clearly held away from mouth in right hand
+        const midHand = Math.floor((sipCigar.out + sipCigar.back) / 2);
+        expect(dist3(sipTips[midHand]!, sipTips[0]!), `${tier} sip.3@${midHand} hand excursion`).toBeGreaterThan(0.25);
 
         // 2. sal.action.lean-back.3 (steps 0..43): cigar stays in mouth throughout, peak lean-back at s11
         const leanClip = man.clips.get("sal.action.lean-back.3")!;
@@ -220,17 +225,18 @@ describe("Call 252 (M160): Sal cigar-smoke continuity across sip.3 (0..41) and l
       const man = builtState().man!;
       const world = emptyWorld(config, 2);
 
-      // Evaluate s9->s10 (take) and s25->s26 (return) at the SAME tick so breath is held constant,
+      // Evaluate out-1->out (take) and back-1->back (return) at the SAME tick so breath is held constant,
       // confirming LOOK_STILL + RIDE_IN_HAND preserve 0.00 mm handoff discontinuity under live faceAt.
-      man.drawAt(world, 40, { play: { name: "sal.action.sip.3", step: 9 } });
+      const sipCigar = cigarSteps.performances["sal.action.sip.3"];
+      man.drawAt(world, sipCigar.out * 4, { play: { name: "sal.action.sip.3", step: sipCigar.out - 1 } });
       const tipTakeBefore = builtCigarTip()!;
-      man.drawAt(world, 40, { play: { name: "sal.action.sip.3", step: 10 } });
+      man.drawAt(world, sipCigar.out * 4, { play: { name: "sal.action.sip.3", step: sipCigar.out } });
       const tipTakeAfter = builtCigarTip()!;
       expect(dist3(tipTakeBefore, tipTakeAfter)).toBeLessThan(1e-4);
 
-      man.drawAt(world, 104, { play: { name: "sal.action.sip.3", step: 25 } });
+      man.drawAt(world, sipCigar.back * 4, { play: { name: "sal.action.sip.3", step: sipCigar.back - 1 } });
       const tipReturnBefore = builtCigarTip()!;
-      man.drawAt(world, 104, { play: { name: "sal.action.sip.3", step: 26 } });
+      man.drawAt(world, sipCigar.back * 4, { play: { name: "sal.action.sip.3", step: sipCigar.back } });
       const tipReturnAfter = builtCigarTip()!;
       expect(dist3(tipReturnBefore, tipReturnAfter)).toBeLessThan(1e-4);
     });
