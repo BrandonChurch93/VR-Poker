@@ -908,3 +908,28 @@ in when the tip was found moved.
   right edge at 3 times; the lower part of the face is bare paper in all of them.
 - `look.sh` wrote the log of the second and third draw of a tier to one file name (the later replaced the
   earlier); each picture has its own record.
+
+## B1262 (2), step A: the ball in the one shape, drawn 04:43 to 04:47 UTC
+
+The commit, held back until the tests on the two merges are read: 8b355b3359f4fe053ad526978121fa39af1f65be (on
+ae489244). `mergeThingForRough` joins one solid shape without a picture the way it joins several; a shape with a
+picture of its own (a die) is left.
+
+- Tests first, MEASURED on the old code with the new tests: 3 failed, 25 passed in tests/shop.onestill.test.ts and
+  tests/shop.roughthing.test.ts ("expected 9 to be 8", "expected 18 to be 21", "expected +0 to be 1").
+- MEASURED with the change, the shop's 47 files in my tree: 561 of 561, 175.44 s (560 + 1: one test of
+  shop.roughthing became two). Lines that moved, by name: shop.onestill "with the labels' pictures there": shapes
+  with the one shape 9 to 8; the things in it 14 to 15 (shop.prop.ball added); corners 5,998 to 6,423; triangles
+  4,932 to 5,652; the list still drawn by themselves loses shop.prop.ball/. shop.roughthing "the one material":
+  joined 18 to 21 (with no canvas the ball and the two dice are joins of one).
+- The draws, rough tier, from scratch merges of the heads' tip e8f72fa8e2e0b4fb718b1442d0a9bfaa0e0a167e (04:38
+  UTC): before b6515c84bddad5cc26eafd4ff27a57b61d23119c (+ ae489244), after
+  f4b2e594cac25a773747cefe3c8e0fafb24d7317 (+ 8b355b33). Never pushed. Trees clean after (0, 0, 0, 0).
+  `manybought.mjs --things camera --one-of-each` (21 things): pixels that differ 0 of 921,600; whole frame 99
+  draws before, 98 after; the bought things alone 9 before, 8 after; the one shape 14 things / 5,998 corners /
+  4,932 triangles before, 15 / 6,423 / 5,652 after; triangles of the whole frame 201,961 both.
+  `manybought.mjs --things ball` (the ball's own take) from the seat: 0 of 921,600; whole frame 90 draws both; the
+  one still shape null before, 1 thing / 425 corners / 720 triangles after.
+  The same take aimed at the ball (--aim-at 0.24,0.76,0.12 --fov 20): 0 of 921,600.
+  Each pair has one sha256 (each21 0683b0c49f80c5cb, the ball from the seat d0477019389a1777, aimed
+  149df84432514172).
