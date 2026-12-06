@@ -20,7 +20,12 @@ front, so its points' rest normals are part of the rest picture, which is his fi
                 edge, MEASURED, so the head is written with none). --not-shapes eye,brow: shapes with those first letters stay
                 as they are. The file's rest normals are not touched, so the rest picture is the same by construction (MEASURED:
                 0 points of the rest still differ). three.js adds the additions by the shapes' values and makes the sum one long;
-                it keeps one float texel more a point a shape on the card for it (the report's gpu row). --check faces.json
+                it keeps one float texel more a point a shape on the card for it (the report's gpu row).
+                --near-lips R0,R1: the addition is whole within R0 mm of where the two lips touch at rest (points of the skin in
+                --lips-box with another within --touch mm whose normal opposes theirs), fades to nothing at R1 mm and is left out
+                beyond. Written everywhere (--box none, no --near-lips) the additions changed the light on the whole face in the
+                smile and the laugh (MEASURED from the seat on rough: 51,839 px by over 8 of 255 in the laugh, facets under the
+                eye and on the cheek); the fault they are for is the mouth's. --check faces.json
                 reports, per face, how far the lit normal stands from the surface's own before and after.
 --do bag-rim    The bag's own points that stand on the rim (ring 0) take --bag-normal like the bag's other points: the first
                 ring's triangles were lit through the two rim points' normals (a grey wedge, the bag's colour is the inside's dark).
@@ -35,7 +40,7 @@ import glbedit
 ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--out', required=True); ap.add_argument('--marks', required=True)
 ap.add_argument('--do', required=True, choices=['shape-normals', 'bag-rim', 'bag-double']); ap.add_argument('--report')
 ap.add_argument('--box', default='-52,-120,-25,52,-66,45'); ap.add_argument('--bag-normal', default='0,-1,0')
-ap.add_argument('--kinds', default='own,laid,lining0,lining'); ap.add_argument('--least', type=float, default=0.05); ap.add_argument('--check', default=''); ap.add_argument('--not-shapes', default=''); a = ap.parse_args()
+ap.add_argument('--kinds', default='own,laid,lining0,lining'); ap.add_argument('--least', type=float, default=0.05); ap.add_argument('--check', default=''); ap.add_argument('--not-shapes', default=''); ap.add_argument('--near-lips', default=''); ap.add_argument('--touch', type=float, default=1.5); ap.add_argument('--lips-box', default='-45,-100,5,45,-80,45'); a = ap.parse_args()
 J, B = glbedit.load(a.glb); m = glbedit.read(J, B, 'head'); U = 1000.0
 P = np.asarray(m['P'], np.float64) * U; T = np.asarray(m['T']).reshape(-1, 3).copy(); N = np.asarray(m['N'], np.float64).copy(); S = np.asarray(m['S'], np.float64) * U; names = list(m['names'])
 marks = [(k.split(':')[0], int(k.split(':')[1])) for k in a.marks.split(',')]; kind = np.empty(len(T), object)
@@ -67,11 +72,24 @@ if a.do == 'shape-normals':
         for c in range(3): np.add.at(sm, group[Tt[:, c]], fn)
         sm = sm[group]; ln = np.linalg.norm(sm, axis=1); return sm / np.maximum(ln, 1e-12)[:, None], ln > 1e-9
     g0, ok0 = smooth(P); can = onsurf & ok0 & (inb(P) if a.box != 'none' else True); SN = np.zeros_like(S); per = {}; skip = tuple(x for x in a.not_shapes.split(',') if x)
+    wt = np.ones(len(P))
+    if a.near_lips:
+        # where the two lips touch at rest: points of the skin in --lips-box that have another within --touch mm whose normal opposes theirs
+        from scipy.spatial import cKDTree
+        r0, r1 = [float(x) for x in a.near_lips.split(',')]; lb = np.array(a.lips_box.split(','), float)
+        skin = np.zeros(len(P), bool); skin[T[np.isin(kind, ['own', 'laid'])].ravel()] = True
+        cand = np.nonzero(skin & ((P >= lb[:3]) & (P <= lb[3:])).all(1))[0]; tr = cKDTree(P[cand]); touch = np.zeros(len(P), bool)
+        for i, js in zip(cand, tr.query_ball_point(P[cand], a.touch)):
+            for j in cand[js]:
+                if N[i] @ N[j] < -0.3: touch[i] = True; touch[j] = True
+        tp = np.nonzero(touch)[0]; dist = cKDTree(P[tp]).query(P)[0]; x = np.clip((r1 - dist) / (r1 - r0), 0, 1); wt = x * x * (3 - 2 * x); can = can & (wt > 0)
+        rep.update(nearLips=dict(fullWithinMm=r0, noneBeyondMm=r1, touchMm=a.touch, lipsBox=a.lips_box, pointsWhereTheLipsTouch=int(len(tp)), theirBoxMm=[np.round(P[tp].min(0), 1).tolist(), np.round(P[tp].max(0), 1).tolist()],
+                                 pointsWithTheWholeAddition=int((wt >= 1).sum()), pointsWithAPart=int(((wt > 0) & (wt < 1)).sum())))
     for k, name in enumerate(names):
         moved = np.abs(S[k]).max(1) > 1e-6
         if name.startswith(skip) if skip else False: continue
         if not (moved & can).any(): continue
-        gk, okk = smooth(P + S[k]); d = gk - g0; d[~(can & okk)] = 0; d[np.linalg.norm(d, axis=1) < a.least] = 0
+        gk, okk = smooth(P + S[k]); d = (gk - g0) * wt[:, None]; d[~(can & okk)] = 0; d[np.linalg.norm(d, axis=1) < a.least] = 0
         SN[k] = d; c = int((np.abs(d).max(1) > 0).sum())
         if c: per[name] = c
     m['SN'] = SN / 1.0
