@@ -1,0 +1,120 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/skin_top_rows.py",
+ "box_x0_y0_x1_y1": [
+  820,
+  515,
+  1070,
+  660
+ ],
+ "skinPx": "lum over 105 and red over 150",
+ "runPx": 3,
+ "jumpPx": 2,
+ "bandPx": 17,
+ "darkUnderLum": 12.0,
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+  "record": {
+   "head": {
+    "file": "/tmp/vh/his.inframe.glb",
+    "sha256": "265cdf4902e60c48c7f23f724600c6b30797a43c7b62b051ea51ad6e9b94a54e",
+    "bytes": 105838012
+   },
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "view": {
+    "name": "rest",
+    "yaw": 0,
+    "pitch": 0
+   },
+   "camera": {
+    "name": "x3",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.81,
+     1.47,
+     -0.02
+    ],
+    "fovDeg": 26.3
+   }
+  },
+  "columnsWithNoTop": 0,
+  "bandPx": 4086,
+  "darkPxInItsOwnBand": 3750,
+  "meanStepOfLumBetweenColumnsInTheBand": 1.85
+ },
+ "kinds": {
+  "hl14m": {
+   "still": "hl14m.rough.x3.rest.rest.png",
+   "stillSha256": "9c81d657c58ab496fdf7d11ceb89eeaa3309236f29ab886a7c2c72778640d7c1",
+   "record": {
+    "head": {
+     "file": "/tmp/vh/c/hl14m.glb",
+     "sha256": "27fb1a07e3d7f19d23d1edc37ae68162622f5f766702286e85c34532b7a9901f",
+     "bytes": 3536688
+    },
+    "checkout": {
+     "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      -0.81,
+      1.47,
+      -0.02
+     ],
+     "fovDeg": 26.3
+    }
+   },
+   "columnsWithNoTop": 0,
+   "columnsRead_bothHaveATop": 250,
+   "sawEdge": {
+    "his": {
+     "pairsOfColumns": 249,
+     "jumpsOf2PxOrMore": 3,
+     "jumpsOf4PxOrMore": 2,
+     "jumpsOf8PxOrMore": 2,
+     "largestJumpPx": 32
+    },
+    "this": {
+     "pairsOfColumns": 249,
+     "jumpsOf2PxOrMore": 14,
+     "jumpsOf4PxOrMore": 5,
+     "jumpsOf8PxOrMore": 1,
+     "largestJumpPx": 23
+    },
+    "rowMet": false
+   },
+   "wedges": {
+    "bandPx": 3767,
+    "darkPxInItsOwnBand": 3247,
+    "darkPxWhereHisIsNotDark_theCount": 149,
+    "darkPxOnHisSkin": 71,
+    "meanStepOfLumBetweenColumnsInTheBand": 3.22,
+    "rowMet": false
+   },
+   "topMinusHisTopPx_mean_middle_p95abs": [
+    -4.25,
+    -5.0,
+    11.0
+   ]
+  }
+ }
+}

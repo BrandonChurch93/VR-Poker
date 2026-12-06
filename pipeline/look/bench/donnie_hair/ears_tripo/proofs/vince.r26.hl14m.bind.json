@@ -1,0 +1,93 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_bind.py",
+ "head": "vince-head.rough.pair0299.glb",
+ "headSha256": "c9ea508bdde697a7e6864c2af7bbe421d3565b59c318beab33186ff4d2ad434d",
+ "headBytes": 3517764,
+ "patch": "hl14m.patch.npz",
+ "patchSha256": "cf23354a47685bcd359f44d2313e94d37f8b33f3622a547e0d3d048d33024a19",
+ "rows": 53,
+ "pieces": 9,
+ "pointsBefore": 7405,
+ "triangles": 12646,
+ "shapesBefore": {
+  "jawOpen": {
+   "largestMoveMm": 63.114,
+   "pointsMoved": 3469,
+   "listed": 3469
+  },
+  "eyeBlinkLeft": {
+   "largestMoveMm": 20.865,
+   "pointsMoved": 803,
+   "listed": 803
+  },
+  "mouthSmileLeft": {
+   "largestMoveMm": 37.679,
+   "pointsMoved": 1947,
+   "listed": 1947
+  }
+ },
+ "pointsMore": 46,
+ "pointsAfter": 7451,
+ "pointsOfTheRowsNowUsedByNoRow": 0,
+ "shapes": 68,
+ "shapeEntriesAdded": 110,
+ "colourWasAsThePatchSays": true,
+ "colourPicture": {
+  "name": "his_colour",
+  "format": "JPEG, the picture's own tables",
+  "bytesWas": 114280,
+  "bytesNow": 115598,
+  "texelsWritten": 21996,
+  "jpegStoredAnew_otherTexelsMoved_mean_p99_most": [
+   0.173,
+   3,
+   37
+  ],
+  "writtenTexelsOffTheirValue_mean_most": [
+   2.45,
+   55
+  ]
+ },
+ "normalWasAsThePatchSays": true,
+ "normalPicture": {
+  "name": "his_normal",
+  "format": "PNG",
+  "bytesWas": 1140401,
+  "bytesNow": 1153528,
+  "texelsWritten": 27371,
+  "writtenTexelsOffTheirValue_mean_most": [
+   0.0,
+   0
+  ]
+ },
+ "out": "hl14m.glb",
+ "outSha256": "27fb1a07e3d7f19d23d1edc37ae68162622f5f766702286e85c34532b7a9901f",
+ "outBytes": 3536688,
+ "bytesMore": 18924,
+ "shapesAfter": {
+  "jawOpen": {
+   "largestMoveMm": 63.114,
+   "pointsMoved": 3471,
+   "listed": 3471
+  },
+  "eyeBlinkLeft": {
+   "largestMoveMm": 20.865,
+   "pointsMoved": 807,
+   "listed": 807
+  },
+  "mouthSmileLeft": {
+   "largestMoveMm": 37.679,
+   "pointsMoved": 1947,
+   "listed": 1947
+  }
+ },
+ "everyRowStandsWhereItStood": true,
+ "everyShapeMovesEveryRowCornerAsBefore_mostOffM": 0.0,
+ "tangents": {
+  "lengthOffOne_most": 4.5752559740819265e-08,
+  "dotWithNormal_most": 7.204856150577754e-08,
+  "fourthNumbers": [
+   1.0
+  ]
+ }
+}

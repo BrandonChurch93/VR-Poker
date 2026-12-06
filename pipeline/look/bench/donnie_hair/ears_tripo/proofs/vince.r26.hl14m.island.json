@@ -1,0 +1,154 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_island.py",
+ "head": "vince-head.rough.pair0299.glb",
+ "headSha256": "c9ea508bdde697a7e6864c2af7bbe421d3565b59c318beab33186ff4d2ad434d",
+ "headBytes": 3517764,
+ "picture": 1024,
+ "box": null,
+ "times": 4.0,
+ "leastTexelsAMm_middleOfAllRows": 0.419,
+ "rows": 53,
+ "rowsAreaMm2": 6143.5,
+ "groups": 7,
+ "pieces": 9,
+ "piecesAt": [
+  [
+   2,
+   2,
+   33,
+   29,
+   false
+  ],
+  [
+   233,
+   2,
+   70,
+   37,
+   false
+  ],
+  [
+   35,
+   2,
+   37,
+   30,
+   false
+  ],
+  [
+   93,
+   2,
+   51,
+   26,
+   false
+  ],
+  [
+   72,
+   2,
+   18,
+   13,
+   false
+  ],
+  [
+   303,
+   2,
+   63,
+   31,
+   false
+  ],
+  [
+   831,
+   2,
+   66,
+   57,
+   false
+  ],
+  [
+   428,
+   2,
+   74,
+   56,
+   false
+  ],
+  [
+   349,
+   235,
+   74,
+   80,
+   false
+  ]
+ ],
+ "texelsAMmAsked": 1.4,
+ "ratioAsked": 0.0,
+ "softTexels": 0.0,
+ "timesAsked": 4.0,
+ "texelsAMmLaid": 1.4,
+ "marginTexels": 2,
+ "rowsLeastTexelsAMm_before_middle_least": [
+  0.264,
+  0.008
+ ],
+ "rowsLeastTexelsAMm_after_middle_least": [
+  1.4,
+  1.237
+ ],
+ "rowsMostTexelsAMm_after_middle_most": [
+  1.4,
+  1.638
+ ],
+ "texelsUnderTheRowsBefore": 5372,
+ "texelsUnderTheRowsAfter": 12025,
+ "texelsOfTheEdgesFilled": 9971,
+ "mmToHisNearestPoint_middle_p95": [
+  1.69,
+  5.4
+ ],
+ "points": 7405,
+ "pointsMore": 46,
+ "trianglesMore": 0,
+ "normalTexelsLaidFlat": 0,
+ "bake": {
+  "texels": 12025,
+  "sigmaTexels": 0.5,
+  "near": 16,
+  "frame": "the split points' tangents made anew, y not turned",
+  "texelsWhereNoneOfHisPointsFacesTheRow_laidFlat": 777,
+  "liftedTo0.1": 0,
+  "bakedAgainstHis_deg_mean_mid_p95": [
+   0.18,
+   0.18,
+   0.32
+  ],
+  "rowsReadingHis": {
+   "hair": 39,
+   "skin": 0,
+   "any": 14
+  },
+  "fairOver": 0.0,
+  "mixedRows": "corner",
+  "mixedRowsTexelsReadingHis": {
+   "hair": 928,
+   "skin": 1640
+  }
+ },
+ "bakeRuleCheck": {
+  "rows": 400,
+  "texels": 31221,
+  "asThePageDecodes": [
+   22.88,
+   17.25,
+   61.46
+  ],
+  "yTheOtherWay": [
+   24.26,
+   18.82,
+   62.64
+  ],
+  "aFlatPicture": [
+   1.77,
+   0.0,
+   12.68
+  ]
+ },
+ "normalTexelsVacatedFilled": 5375,
+ "normalTexelsVacatedChanged": 5335,
+ "patch": "hl14m.patch.npz"
+}
