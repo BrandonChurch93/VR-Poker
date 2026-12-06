@@ -1,0 +1,62 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_normal_bake.py",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+ "pictureWas": 1024,
+ "pictureNow": 2048,
+ "times": 2,
+ "madeLargerBy": "each texel four times",
+ "sigmaTexels": 0.5,
+ "crownAndSidesRows": 2581,
+ "texelsBaked": 446865,
+ "mmATexel": 0.709,
+ "his": {
+  "points": 1175190,
+  "hisPictureTurnsHisPointNormalDeg_mean_p95": [
+   0.72,
+   1.14
+  ]
+ },
+ "hisNearestPointMm_mean_p95": [
+  0.663,
+  1.585
+ ],
+ "texelsWhereNoneOfHisPointsFacesTheRow_laidFlat": 27923,
+ "presentAgainstHis_deg_mean_mid_p95": {
+  "asTheGameDecodes": [
+   26.72,
+   21.02,
+   69.02
+  ],
+  "yNotTurned": [
+   28.57,
+   24.01,
+   67.55
+  ],
+  "aFlatPicture": [
+   21.83,
+   18.42,
+   53.79
+  ]
+ },
+ "liftedTo3Deg": 358,
+ "bakedAgainstHis_deg_mean_mid_p95": [
+  0.18,
+  0.16,
+  0.32
+ ],
+ "hisPictureAgainstHisPointNormalsAtTheTexels_deg_mean_mid_p95": [
+  0.63,
+  0.54,
+  1.13
+ ],
+ "texelsOfTheBorderFilled": 2364,
+ "normalPngBytesWas": 882473,
+ "normalPngBytesNow": 1727572,
+ "trial": "b2n.glb",
+ "trialSha256": "9898e9c12ac2e2f6dcbb029fa51ad452005511ad589faeb86010943055393a53",
+ "trialBytes": 5307560,
+ "headBytes": 3579932,
+ "heavierIfTheOldPictureWereTakenOut": 845099,
+ "note": "the trial copy still carries the old picture's bytes unused; the weight a bound file would gain is normalPngBytesNow - normalPngBytesWas"
+}

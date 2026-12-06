@@ -1,0 +1,172 @@
+{
+ "head": "donnie-head.rough.glb",
+ "name": "bound",
+ "off": 30,
+ "window": "-56,58,56,100",
+ "rows": {
+  "hair": 2728,
+  "fringe": 147,
+  "crownAndSides": 2581
+ },
+ "crownAndSidesAreaMm2": 224524.7,
+ "mmATexel": 0.8,
+ "texelsTheyWouldNeed": 350820,
+ "views": {
+  "rest": {
+   "fovDeg": 70,
+   "headSha256": "62dd2623",
+   "crownAndSides": {
+    "px": 37217,
+    "roughMeanRgb": [
+     34.3,
+     26.2,
+     19.8
+    ],
+    "hisMeanRgb": [
+     29.9,
+     22.7,
+     17.1
+    ],
+    "over_asDrawn": 8754,
+    "stored": {
+     "oneGain": 0.868,
+     "over_oneGain": 8611,
+     "threeGains": [
+      0.872,
+      0.866,
+      0.862
+     ],
+     "over_threeGains": 8599
+    },
+    "linear": {
+     "oneGain": 0.871,
+     "over_oneGain": 8359,
+     "threeGains": [
+      0.858,
+      0.873,
+      0.895
+     ],
+     "over_threeGains": 8291
+    }
+   },
+   "hisToo": {
+    "px": 37216,
+    "roughMeanRgb": [
+     34.3,
+     26.2,
+     19.8
+    ],
+    "hisMeanRgb": [
+     29.9,
+     22.7,
+     17.1
+    ],
+    "over_asDrawn": 8754,
+    "stored": {
+     "oneGain": 0.868,
+     "over_oneGain": 8611,
+     "threeGains": [
+      0.872,
+      0.866,
+      0.862
+     ],
+     "over_threeGains": 8599
+    },
+    "linear": {
+     "oneGain": 0.871,
+     "over_oneGain": 8359,
+     "threeGains": [
+      0.858,
+      0.873,
+      0.895
+     ],
+     "over_threeGains": 8291
+    }
+   },
+   "pxAMm": 0.858,
+   "smoothed": {
+    "squarePx": 10,
+    "over_asDrawn": 2970,
+    "over_threeGainsStored": 1541
+   }
+  },
+  "toPlayer": {
+   "fovDeg": 70,
+   "headSha256": "62dd2623",
+   "crownAndSides": {
+    "px": 21279,
+    "roughMeanRgb": [
+     44.0,
+     30.1,
+     21.2
+    ],
+    "hisMeanRgb": [
+     43.4,
+     29.5,
+     20.7
+    ],
+    "over_asDrawn": 4072,
+    "stored": {
+     "oneGain": 0.981,
+     "over_oneGain": 4110,
+     "threeGains": [
+      0.986,
+      0.98,
+      0.973
+     ],
+     "over_threeGains": 4124
+    },
+    "linear": {
+     "oneGain": 0.938,
+     "over_oneGain": 4061,
+     "threeGains": [
+      0.947,
+      0.926,
+      0.92
+     ],
+     "over_threeGains": 4069
+    }
+   },
+   "hisToo": {
+    "px": 21279,
+    "roughMeanRgb": [
+     44.0,
+     30.1,
+     21.2
+    ],
+    "hisMeanRgb": [
+     43.4,
+     29.5,
+     20.7
+    ],
+    "over_asDrawn": 4072,
+    "stored": {
+     "oneGain": 0.981,
+     "over_oneGain": 4110,
+     "threeGains": [
+      0.986,
+      0.98,
+      0.973
+     ],
+     "over_threeGains": 4124
+    },
+    "linear": {
+     "oneGain": 0.938,
+     "over_oneGain": 4061,
+     "threeGains": [
+      0.947,
+      0.926,
+      0.92
+     ],
+     "over_threeGains": 4069
+    }
+   },
+   "pxAMm": 1.041,
+   "smoothed": {
+    "squarePx": 12,
+    "over_asDrawn": 956,
+    "over_threeGainsStored": 860
+   }
+  }
+ }
+}

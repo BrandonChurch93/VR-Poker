@@ -957,3 +957,26 @@ The crown's a and b (tools/crown_ab.py; rough d7c1c074 of head commit 30477b03, 
 
 So the red is in the picture: a 22.2 with no light against V1's 11.1 to 11.6, and his file's picture holds the same 22.2. The yellow is part picture (b 7.2 against 3.55 to 4.50) and part the game's light (a grey reads b 13.9 to 14.5 under it; the lit hair at grade 0 reads b 10.6 to 12.0). The grade adds neither: at 0.25 it takes a down by 1.2 to 1.3 and b down by 2.2 to 2.4.
 OWN ERROR, commit aad1a21c: `--hisShader` failed there (the flag was not passed into the page); mended in the next commit. The label "4 px a px" on round 18's seat sheet was wrong where the head's box is tall (it was 4 px to 3 px); mended in seat_sheet.py.
+
+## ROUND 21 (B1571 (3): the strands, one trial; the normal picture under the crown's and sides' hair rows baked anew from his file), 7:59 to 8:16 AM MT, Dec 6
+
+Tool: `tools/hair_normal_bake.py` (its header states the rule). The head's draw has no TANGENT, so the game makes each px' frame from the row itself; the tool writes, for each texel under a crown or side hair row and under no row that is not hair, the picture value that makes the game draw his normal there. His normal = his point normal turned by his own picture, 16 of his points near the row's normal line averaged; his points facing away are left out; a texel with none is laid flat. Sheets: `tools/bake_sheet.py`. Reader: `tools/hair_gain_reckon.py` as in round 20 (crown and sides, px over 30 off his file drawn under the head's patched material; whole head painted grey sRGB 0.147, the game's light, hair grade off, game tree 4bd5686b).
+
+MEASURED, 3x (9.6 degrees), rest / toPlayer, then 1x (70 degrees), rest / toPlayer; in brackets the same after 12 mm averaging:
+
+| head | 3x rest | 3x toPlayer | 1x rest | 1x toPlayer | normal PNG bytes | heavier |
+|---|---|---|---|---|---|---|
+| rough e52c5d67 of 35d755ed, bound | 194,524 (50,048) | 139,914 (20,219) | 8,754 (2,970) | 4,074 (956) | 882,611 | |
+| b1: 1024, sigma 0.5 | 92,633 (18,195) | 69,882 (4,327) | 4,499 (1,397) | 2,465 (519) | 894,211 | 11,600 |
+| b1s: 1024, sigma 0.9 | 93,302 (18,301) | 70,268 (4,578) | 4,541 (1,409) | 2,487 (530) | 893,801 | 11,190 |
+| b2: 2048, made larger bicubic | 64,990 (9,785) | 52,357 (327) | 4,032 (1,350) | 2,406 (619) | 2,736,133 | 1,853,522 |
+| b2n: 2048, each old texel four times | 64,971 (9,784) | 52,355 (329) | 4,032 (1,350) | 2,405 (619) | 1,727,791 | 845,180 |
+| rough 62dd2623 of 4331d1cb, bound | 194,538 (50,048) | 139,927 (20,219) | 8,754 (2,970) | 4,072 (956) | 882,473 | |
+| b1 on 62dd2623 | 92,627 (18,195) | 69,892 (4,327) | 4,499 (1,397) | 2,465 (519) | 894,074 | 11,601 |
+| b2n on 62dd2623 | 64,979 (9,784) | 52,360 (329) | 4,032 (1,350) | 2,404 (619) | 1,727,572 | 845,099 |
+
+Falls at 3x on 62dd2623: b1 52.4 / 50.1 in 100; b2n 66.6 / 62.6 in 100. The bar (a third or more, no more than 1.0 MB heavier, no draw more): b1, b1s and b2n meet it by the numbers; b2 fails the weight. No draw more in any (the same material, the same draw). "Heavier" = the new normal PNG less the old; the trial glbs still carry the old picture's bytes unused (trial b2n on 62dd2623 5,307,560 bytes; the head 3,579,932).
+Bake facts (62dd2623): 2,581 rows; 111,732 texels at 1024 (1.418 mm a texel), 446,865 at 2048 (0.709 mm); his nearest point 0.66 mm mean from a texel's place; texels laid flat for want of a facing point of his 6,938 / 27,923; lifted to 3 degrees 96 / 358; border texels filled 1,178 / 2,364; the baked picture decodes to within 0.18 degrees mean of the normals it was asked for. The bound picture, decoded as the game decodes, stands 26.3 degrees mean off his normals where a flat picture stands 21.2: its bake was in another frame than the one the game makes (cause UNKNOWN; not looked into).
+RECKONED, not measured in the game: a 2048 RGBA picture with its smaller copies holds about 22.4 MB on the card against 5.6 MB at 1024. The bar does not name this cost.
+SEEN on `donnie.r21.bake.crown.<rest|toPlayer>.game3x.jpg` (the crown, not the whole head) and `donnie.r21.bake.head.<rest|toPlayer>.game1x.jpg` (the whole head): his file shows fine raised strands; the bound rough shows broad blurred ones; b1 shows strands along his directions broken into rows of texel-sized beads at 3x, and at 1x rows of dots like a weave on the crown and over the ear that his file does not show; b2n shows finer strands nearer his with stepped edges at 3x, and at 1x strands on the crown and side with no rows of dots seen at that size.
+Not done: no bound file is changed (the bind is the head's builder's); the patches `donnie.hair_normal.times<1|2>.on_62dd2623.npz` (texel_row, texel_col, was, to, size, times) are not in git.
