@@ -15,6 +15,11 @@ Per face and per upright slice 3 mm wide (x = -40 .. 40 by 10):
   lowerTeeth       [top y, front z]; lowerTeethUnder = how far the top stands under the higher of edge and fold; lowerTeethBehind =
                    how far the row's front stands behind the lower lip's edge
 And once per face: the points of each fold more than 0.5 mm past its lip's edge (count, deepest mm, the middle of those).
+The lip's edge there is the rim itself: the mesh's own edges whose two ends are showing skin of that lip and each share a triangle
+with the fold, read at the fold point's x along the edge (the lowest of them for the upper lip, the highest for the lower). Before
+this the edge was the lowest showing point in each mm of x; a mm that held no rim point took a point one row up the lip, so the
+edge read too high there (MEASURED on one film build at the laugh's peak: 17 of 74 points counted that the rim does not count; on
+rough 9 of 13 slices read the edge 3 to 8 mm too high).
 """
 import io, json, struct, sys
 import numpy as np
@@ -61,6 +66,25 @@ def posed(g, w):
     return P
 
 
+def rim(T, fold, shows):
+    """the rim between a fold and its lip's showing skin: the edges of the fold's triangles with both ends showing"""
+    tf = T[fold[T].any(1)]; E = np.unique(np.sort(np.vstack([tf[:, [0, 1]], tf[:, [1, 2]], tf[:, [2, 0]]]), axis=1), axis=0)
+    return E[shows[E].all(1)]
+
+
+def rim_y(P, E, x, sg):
+    """the rim's height at each x: along each rim edge that spans x (to 0.05 mm), the lowest (sg 1) or highest (sg -1); past the
+    rim's ends, the nearest end's"""
+    xa, xb = P[E[:, 0], 0], P[E[:, 1], 0]; ya, yb = P[E[:, 0], 1], P[E[:, 1], 1]; lo, hi = np.minimum(xa, xb), np.maximum(xa, xb)
+    t = np.clip((x[:, None] - xa[None]) / np.where(np.abs(xb - xa) < 1e-9, 1e-9, xb - xa)[None], 0, 1); y = ya[None] + t * (yb - ya)[None]
+    on = (x[:, None] >= lo[None] - 0.05) & (x[:, None] <= hi[None] + 0.05)
+    out = (np.where(on, sg * y, np.inf)).min(1) * sg
+    ends = np.r_[E[:, 0], E[:, 1]]; none = ~on.any(1)
+    if none.any():
+        out[none] = P[ends[np.abs(P[ends, 0][None] - x[none][:, None]).argmin(1)], 1]
+    return out
+
+
 def read(glb, laid, faces):
     g = load(glb); h = g["head"]; part = h["part"]; dd = np.load(laid)
     dist, ii = cKDTree(dd["Y"]).query(h["P"]); st = np.where(dist < 2e-5, dd["st"][ii], -1)
@@ -97,13 +121,11 @@ def read(glb, laid, faces):
                     o["lowerTeethUnder"] = r1(max(le[0], lf[0] if lf else le[0]) - P[tl, 1].max()); o["lowerTeethBehind"] = r1(le[1] - P[tl, 2].max())
             rows[str(x)] = o
         f = {"slices": rows}
-        # the folds past their lips' edges: every fold point within 35 mm of the middle against its lip's edge there (the edge's line is the
-        # lowest showing point of the upper lip, the highest of the lower, in each mm of x, then the running extreme over 3 mm)
-        for side, sel, sg in (("upperFoldPastTheEdge", up & (P[:, 1] < -88), 1.0), ("lowerFoldPastTheEdge", ~up & (P[:, 1] > -140), -1.0)):
-            e = np.where(near & skin & (st == 0) & sel & (np.abs(P[:, 0]) < 38))[0]; fl = np.where(near & skin & (st == 2) & sel & (np.abs(P[:, 0]) < 35))[0]
-            b = np.round(P[e, 0]).astype(int); xs = np.unique(b); y1 = np.array([(sg * P[e[b == v], 1]).min() for v in xs])
-            ye = np.array([y1[np.abs(xs - v) <= 1].min() for v in xs]) * sg
-            past = sg * (np.interp(P[fl, 0], xs, ye) - P[fl, 1])
+        # the folds past their lips' edges: every fold point within 35 mm of the middle against its lip's rim there
+        for side, sel, lip, sg in (("upperFoldPastTheEdge", up & (P[:, 1] < -88), up, 1.0), ("lowerFoldPastTheEdge", ~up & (P[:, 1] > -140), ~up, -1.0)):
+            fl = np.where(near & skin & (st == 2) & sel & (np.abs(P[:, 0]) < 35))[0]
+            E = rim(h["T"], skin & (st == 2) & lip, skin & (st == 0) & lip)
+            past = sg * (rim_y(P, E, P[fl, 0], sg) - P[fl, 1])
             f[side] = {"points": int(len(fl)), "over0.5Mm": int((past > 0.5).sum()), "deepestMm": round(float(max(past.max(), 0)), 2), "middleOfThoseMm": round(float(np.median(past[past > 0.5])), 2) if (past > 0.5).any() else 0.0}
         out["faces"][nm] = f
     return out
