@@ -1662,3 +1662,26 @@ Free disk 2,681 MB. Heads' hash drawn from: 75462fa5 (scratch 3b37028f, never pu
 - The rows' pinned ticks that move with it: row A night_ended 3,315 to 4,117; the keys kept 3,699 to 4,501; the keys
   lost: keys_lost 6,560 to 6,387, night_ended 6,971 to 6,798, the giving back 6,680 to 6,507. In the keys-lost row
   the keys are staked on 1,866 and B12.04 and B12.05 are begun after it (2,043, 2,188).
+
+## 4:51 AM MT, Dec 6: the proof on 4df7c1f7 read at 5 failed; the mend afa34036 (local); the pixel is the draw's
+
+Free disk 2667 MB. Heads' hash drawn from: 75462fa5 (scratch 3b37028f, never pushed); no picture pushed this stretch.
+
+- MEASURED on 4df7c1f7 (fc2833d2 + the table's 0e2b90f1 + the join's 1a2f2a5c): tsc 0; the three 23 of 23
+  (167.18 s); talk 11 files 166 of 166 (438.30 s); the shop's 50 files 590 of 595 (325.76 s), 0 skipped, 0 expected
+  failures. fc2833d2 is NOT pushed. The five that fail are rows written before the take-off, each a full room with
+  an order that has no room, where Sal now takes a thing off after 600 ticks:
+  shop.cap: a wait through the game's own spend (7 things where 8 are pinned); the guard, an order not paid for (the
+  camera taking_payment on 3,946); the guard, an order paid for (the reach on 4,062 where 4,410 is pinned);
+  shop.guard: the still-head night of seed 1 (0 orders dropped by the guard); shop.heldback: the keys lost with a
+  price held (the third darts handed over, night_ended 6,971 with 0 dollars and nothing given back).
+- The mend, local afa34036 over fc2833d2 (tests only): each of the five rows is read on a table that gives no thing
+  (the engine's mayTakeOff answers false for every thing), every pinned number as it was. MEASURED on c333fdf0
+  (fc2833d2 + 0e2b90f1) with it: shop.cap 10 of 10, shop.heldback 13 of 13, shop.guard 2 of 2 (60.37 s, 20 orders
+  dropped by the guard). Rows for the five cases on the table's own answer are owed. The whole read on
+  00231fb3 (afa34036 + 0e2b90f1 + 1a2f2a5c) and b84a832c (+ the heads' 75462fa5) is queued behind the ten nights.
+- (9) MEASURED: rough, lamp on, the seat's still drawn five times on 3b37028f: (254, 677) reads 133,111,93 (own,
+  first draw), 120,95,78 (own, second), 133,111,93 (own, third), 120,95,78 (off, first), 133,111,93 (off, second).
+  Each setting gives both values; every other pixel of the five is the same. The pixel is the draw's and not the
+  shape's; named to the light's builder with both values. On the things alone: 0 px on rough, lamp on and lamp out.
+  Film's first case has run 30 minutes and is not done.
