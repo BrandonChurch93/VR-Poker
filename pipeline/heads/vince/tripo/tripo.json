@@ -358,6 +358,19 @@
   "f2Px": [480, 500, 760, 640],
   "f2Times": 3
  },
+ "openingProof": {
+  "note": "opening_proof.sh, pair_opening.py: both eyes from the seat (camera 0, 1.2, 0.9) at 6x, aimed at aimHeadM (a place in the head's frame, taken again as the head stands in each face) with fovDeg; the head turned toward the seat by the game's own bone turn (turnDeg to his right, the neck's share neckShare); cropPx the pixels laid on the sheet; F2's laughing eyes are f2Px of the panel f2Panel, f2Times their pixels. hisCommit: the faces' owner's branch's commit whose rows faces_rows.sh reads. turnedWithinM: the skin's triangles in front of an eyeball's middle and this near it across the face are read for turning over in a pose.",
+  "aimHeadM": [0.0, 0.0, 0.035],
+  "fovDeg": 8.37,
+  "turnDeg": -30,
+  "neckShare": 0.4,
+  "cropPx": [30, 330, 930, 630],
+  "f2Panel": "laugh",
+  "f2Px": [420, 330, 780, 450],
+  "f2Times": 3,
+  "hisCommit": "fbe81c7c4450f847aa6f463f4eb40de19fc1b8d1",
+  "turnedWithinM": 0.035
+ },
  "fit": {
   "note": "fit_head.py's numbers (lead's B987 (1)): the old head's points carried onto his surface.",
   "kinds": {
@@ -654,6 +667,29 @@
   "shapeTornOverM": 0.004,
   "shapeTornOverOldM": 0.001,
   "ears": {"note": "fit_head.py --ears <folder>: the hair builder's pieces of his own ears (agent/head-donnie-hair; the set he sent at 6:59 PM MT, Dec 5: film 1,753 points / 2,949 triangles with twins, rough 618 / 1,132), in the file's frame and units; never in git. tilePx: the piece's own tile, by which its uv are made square. byNearestWithinM: a triangle the piece names whose corner has moved since the piece was cut is found by the nearest points within this. followWithinM, rimPoints: see put_ears", "film": {"file": "vince_ears.film.his.npz", "sha256": "d14501542a338526572dec5d6f453e8ec6657b9ec47d40315cbc4ef4314bdd7f", "tilePx": [2048, 400]}, "rough": {"file": "vince_ears.rough.his.npz", "sha256": "755cebb88da9aaa40fe30e3bc435345feb5b9333059591df61a2f28ff1b83c09", "tilePx": [1024, 256]}, "byNearestWithinM": 0.004, "followWithinM": 0.02, "rimPoints": 4},
+  "openingShape": {
+   "note": "the opening's shape in the laugh and the smile (fit_head.py, after the blink; lead's B1252 (2), B1350 (5), B1412 (8)): no column of the eye's opening taller than aim times the column through the ball's middle, read from the front in each pose with the shapes as laid; where one is, the lower lid and the bag under it turn up round the eyeball's middle by the height over plus spareM, in columns of columnM out to halfWidthM each side of the ball's middle, the need evened over evenColumns columns, the field evened evenings times over the net from the skin at or under the lower lid's rest edge (edgeOverM over it at most) and the skin the lid's own turn carries by over whereTheLidTurnsOver of its most, mostM at most, rounds times at most. The middle column is the eye's opening's row and not this one's: where a pose's middle column comes out over middleGiveM lower than the lid's turn left it, that much turn is taken back round the middle (a bell of middleHalfM), mostBackM at most. No turn may tear the mesh (lead's B1069): an edge that the rule of shapeTornOverM and shapeTornOverOldM (less tornSpareM) calls torn in eyeSquint or cheekSquint at 1 has the more-turn of its two ends drawn easeShare of their difference together, easings times at most. The sheets' measurer's bar is 1.15 on a 0.5 mm grid, on which a height reads up to 0.5 mm under itself: at the laugh's peak the middle column is about 6 mm high, and the middle column may itself read 0.5 mm under, so 1.15 times 5.6 over 6.1 is 1.056; aim is set under that. poses: the faces' owner's own weights of his rows at fbe81c7c4450f847aa6f463f4eb40de19fc1b8d1 (tests/faces.laugh-shapes.test.ts peakLaughShapes and smileShapes for Vince), the laugh first: the more is shared so that the first pose gets the whole of it.",
+   "aim": 1.0,
+   "spareM": 0.0,
+   "columnM": 0.001,
+   "halfWidthM": 0.024,
+   "evenColumns": 2.5,
+   "evenings": 6,
+   "edgeOverM": 0.0005,
+   "whereTheLidTurnsOver": 0.05,
+   "middleHalfM": 0.003,
+   "middleGiveM": 0.0001,
+   "mostM": 0.005,
+   "mostBackM": 0.003,
+   "tornSpareM": 0.0002,
+   "easeShare": 0.25,
+   "easings": 40,
+   "rounds": 10,
+   "poses": {
+    "laugh": {"eyeBlinkLeft": 0.1, "eyeLookDownLeft": 0.03058, "eyeLookOutLeft": 0.00024, "eyeSquintLeft": 0.34, "eyeBlinkRight": 0.1, "eyeLookDownRight": 0.03058, "eyeLookInRight": 0.07665, "eyeSquintRight": 0.34, "jawOpen": 0.36, "mouthSmileLeft": 0.68, "mouthSmileRight": 0.68, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11},
+    "smile": {"eyeLookDownLeft": 0.03058, "eyeLookOutLeft": 0.00024, "eyeSquintLeft": 0.2, "eyeLookDownRight": 0.03058, "eyeLookInRight": 0.07665, "eyeSquintRight": 0.2, "mouthSmileLeft": 0.65, "mouthSmileRight": 0.65, "browInnerUp": 0.08, "browOuterUpLeft": 0.1, "browOuterUpRight": 0.1, "cheekSquintLeft": 0.42, "cheekSquintRight": 0.42}
+   }
+  },
   "lipFold": {
    "note": "the upper lip's hidden fold out of the teeth's way once the lips part (fit_head.py lip_fold; lead's B1351 (3), B1394 (3)): the skin behind the upper lip tucks behind the lower lip at rest and hung before the upper teeth with the lips parted. Each fold point's need is how far it lies under the lip's rim at its own x in the pose (the laugh's peak whole, the faces' owner's mix as of the merge 8178149763bbb3e8d69c456c1b2534fc1375fbd2, read by laugh_faces.ts; the eyes' and brows' weights move no point here and are left out), less underTheEdgeM, plus riseBehindTheEdge for each unit it stands behind the rim up to riseOverM. flatAt is the pose's lips-parting shapes with their weights there, which carry the lift; mouthSmile is not among them because it alone does not part the lips. Each shape carries the need by its weight's share, then what the others could not carry, as far as no edge is torn by the head's own rule (shapeTornOverM, shapeTornOverOldM, against the shape as it was laid). pastTheNeedM: a point's neighbours may rise this far past their own need at the pose where an edge at its allowance holds the point short. passes: the fold and the teeth's tuck run this many times, because the tuck moves the hidden fold again in mouthSmile and cheekSquint. No showing point moves; nothing moves at rest.",
    "underTheEdgeM": 0.0003,
