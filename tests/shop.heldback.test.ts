@@ -20,6 +20,8 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { stillInputs, type InputSource, type World } from "../src/core/world";
+import { standingOrders } from "../src/shop/cap";
+import type { ShopEngine } from "../src/shop/engine";
 import type { GameEvent } from "../src/game/events";
 import { Game, type PlayerInput } from "../src/game/game";
 import { gameNumbers } from "../src/game/numbers";
@@ -38,16 +40,43 @@ interface Held {
 const backOf = (e: GameEvent): number | undefined => (e as { givenBack?: number }).givenBack;
 const heldOf = (w: World): Held[] | undefined => (w.shop as unknown as { held?: Held[] }).held?.map((h) => ({ ...h }));
 
-/** Seed 1's live night on the stepped clock, the game's own count read on every tick. */
-const play = (presses: Record<number, string>, upTo: number) => {
+/** A head turned `yaw` about the upright axis (positive to the player's left) and then `pitch` up (as tests/shop.cap.test.ts). */
+const headQ = (yawDeg: number, pitchDeg: number): [number, number, number, number] => {
+  const y = (yawDeg * Math.PI) / 360;
+  const p = (pitchDeg * Math.PI) / 360;
+  return [Math.cos(y) * Math.sin(p), Math.sin(y) * Math.cos(p), -Math.sin(y) * Math.sin(p), Math.cos(y) * Math.cos(p)];
+};
+/** The stand-in head: at the player's eye, looking down at the table when it faces it; it turns no faster than 8 degrees a tick. */
+const EYE = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+const HEAD_DEGREES_A_TICK = 8;
+const headAt = (yaw: number) => ({ p: EYE, q: headQ(yaw, -35 * (1 - Math.min(1, Math.abs(yaw) / 170))) });
+/** Where a row's head wants to be turned on this tick, in degrees: asked before the tick's step, the world as the tick before left it. */
+type HeadWants = (at: { w: World; shop: ShopEngine; yaw: number }) => number;
+
+/** Seed 1's live night on the stepped clock, the game's own count read on every tick. With `head`, a head is given on every tick. */
+const play = (presses: Record<number, string>, upTo: number, head?: HeadWants) => {
   const night = startNight({ mode: "live", seed: 1, byHands: true });
   const w: World = night.engine.world;
   const waiting: string[] = [];
-  const source: InputSource = { name: "keys", at: (tick) => ({ ...stillInputs(tick, config), presses: waiting.splice(0) }) };
+  let yaw = 0;
+  const source: InputSource = {
+    name: "keys",
+    at: (tick) => {
+      const inputs = { ...stillInputs(tick, config), presses: waiting.splice(0) };
+      if (head) {
+        const to = head({ w, shop: night.set.shop.engine(), yaw });
+        yaw += Math.max(-HEAD_DEGREES_A_TICK, Math.min(HEAD_DEGREES_A_TICK, to - yaw));
+        inputs.head = headAt(yaw) as typeof inputs.head;
+      }
+      return inputs;
+    },
+  };
   night.setSource(source);
   const game = night.set.game.night()!.game;
   const seen: string[] = [];
   const said: string[] = [];
+  const lines: string[] = [];
+  const turns: { tick: number; yaw: number }[] = [];
   const held: { tick: number; held: Held[] | undefined }[] = [];
   const apart: string[] = [];
   const unconserved: string[] = [];
@@ -75,6 +104,8 @@ const play = (presses: Record<number, string>, upTo: number) => {
       else if (h.kind === "out_of_money" || h.kind === "keys_offered" || h.kind === "keys_kept") seen.push(`${w.tick} ${h.kind}`);
     }
     for (const l of w.talk.started) if (l.momentId?.startsWith("E9.")) said.push(`${w.tick} ${l.momentId} ${l.lineId} ${l.speaker}`);
+    for (const l of w.talk.started) lines.push(`${w.tick} ${l.momentId} ${l.lineId} ${l.speaker}`);
+    if (head && (turns.length === 0 || turns[turns.length - 1].yaw !== yaw)) turns.push({ tick: w.tick, yaw });
     const now = JSON.stringify(heldOf(w));
     if (now !== heldBefore) held.push({ tick: w.tick, held: heldOf(w) });
     heldBefore = now;
@@ -93,7 +124,7 @@ const play = (presses: Record<number, string>, upTo: number) => {
       if (seats + v.potStacks + spent - back !== start + made) unconserved.push(`tick ${w.tick}: seats ${seats} + pot ${v.potStacks} + spent ${spent} - given back ${back} is not ${start + made}`);
     }
   }
-  return { night, w, game, seen, said, held, apart, unconserved, end: () => endTick, shop: night.set.shop.engine() };
+  return { night, w, game, seen, said, lines, turns, held, apart, unconserved, end: () => endTick, shop: night.set.shop.engine() };
 };
 
 describe("what the shop holds is given back by the game itself at the night's end (B1379)", () => {
@@ -182,6 +213,64 @@ describe("what the shop holds is given back by the game itself at the night's en
     expect(a.apart).toEqual([]);
     expect(a.unconserved).toEqual([]);
   });
+
+  // AN END THAT IS NOT A LEAVE, IN THE WHOLE GAME (B1386, c). A price is held longer than a reach and a slide only
+  // when the room is full and the head turns back in the one tick the game takes the money (src/shop/cap.ts: the
+  // order is then paid for and waits, up to 30 s, longer than the 20 s the keys are on offer). Five orders make
+  // eight things ($160); the head sees all eight; a camera ($40, his last four stacks) is pressed at 1,599 and
+  // waits unpaid; the head then goes to and fro across the turn at which the oldest order may go, 8 degrees a tick,
+  // until the money is asked on a tick it is out and taken on the next, when it is back.
+  it("the keys kept with a price still held, the shop and the game together: the room full, the ninth thing paid for with his last four stacks as the head turns back; at the keys kept the game gives the 40 back, night_ended says 40 with 40 given back, the card and the game read 40, and the thing is never handed over", () => {
+    let out: number | null = null;
+    let paid = false;
+    const head: HeadWants = ({ w, shop, yaw }) => {
+      if (w.tick < 1600) return 0;
+      if (out === null) {
+        // the first turn, in steps of the head's own speed, at which the cap would let an order go
+        for (let deg = 0; deg >= -168 && out === null; deg -= HEAD_DEGREES_A_TICK) if (standingOrders(w.things.list as never, headAt(deg)).some((o) => o.mayGo)) out = deg;
+        if (out === null) return 0;
+      }
+      const seesAll = out + HEAD_DEGREES_A_TICK;
+      paid = paid || shop.buying.queue.some((o) => o.paid && o.phase !== "delivered");
+      if (paid || yaw > seesAll) return seesAll;
+      return yaw === out ? seesAll : out;
+    };
+    const k = play({ 30: "shop.buy:darts", 31: "shop.buy:dice", 32: "shop.buy:boombox", 33: "shop.buy:camera", 34: "shop.buy:extinguisher", 1599: "shop.buy:camera" }, 8000, head);
+    expect(k.seen).toEqual([
+      "243 money_spent darts 20",
+      "512 money_spent dice 10",
+      "776 money_spent boombox 50",
+      "1129 money_spent camera 40",
+      "1370 money_spent extinguisher 40",
+      "1607 money_spent camera 40",
+      "1865 out_of_money",
+      "1865 keys_offered",
+      "3065 keys_kept",
+      "3643 night_ended kept_keys playerDollars 40 givenBack 40",
+    ]);
+    // the head: still to 1,600, then to the last turn at which it sees all eight, out for one tick, and back
+    expect(out).toBe(-48);
+    expect(k.turns.map((t) => `${t.tick}:${t.yaw}`)).toEqual(["1:0", "1601:-8", "1602:-16", "1603:-24", "1604:-32", "1605:-40", "1606:-48", "1607:-40"]);
+    // what the shop held: the second camera from the tick its price was taken to the tick the keys were kept
+    expect(k.held.filter((h) => h.tick >= 1600)).toEqual([
+      { tick: 1607, held: [{ uid: "bought.6", item: "camera", stacks: 4 }] },
+      { tick: 3065, held: [] },
+    ]);
+    expect(k.shop.givenBack.map((g) => `${g.uid} ${g.item} ${g.stacks} ${g.dollars} ${g.tick} ${g.phase}`)).toEqual(["bought.6 camera 4 40 3065 waiting"]);
+    // nothing is handed over after it: five orders bought, the second camera not among them, no serve, no order
+    expect(k.w.shop.bought.map((x) => x.item)).toEqual(["darts", "dice", "boombox", "camera", "extinguisher"]);
+    expect(k.w.shop.serve).toBeNull();
+    expect(k.w.shop.orders).toEqual([]);
+    expect(k.shop.buying.queue).toEqual([]);
+    // the card and the game: 0 from 1,607, 40 from 3,065
+    expect(k.apart).toEqual([]);
+    expect(k.w.shop.card.dollars).toBe(40);
+    expect(k.w.game.view!.seats.You.dollars).toBe(40);
+    expect(k.unconserved).toEqual([]);
+    // no parting line of a leave is said; the lines said from the keys' offer on are written out for the lead
+    expect(k.said).toEqual([]);
+    console.log(`MEASURED the keys kept with a price held: lines begun from tick 1,865 on: ${k.lines.filter((l) => Number(l.split(" ")[0]) >= 1865).join("; ")}`);
+  }, 60_000);
 });
 
 // ---- the game alone, told by hand what the shop holds ----
