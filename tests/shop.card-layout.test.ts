@@ -308,6 +308,27 @@ const RESOLUTIONS: readonly { label: string; w: number; h: number }[] = [
   { label: "rough (512x337)", w: 512, h: Math.round(512 * (CARD_HEIGHT_M / CARD_WIDTH_M)) },
 ];
 
+// Where the holding hand's skin lies on the card's face, MEASURED on the two card-in-hand pictures of the
+// scratch merge d9ae8b82 (take shop.card.in-hand, tick 230, the left hand holds; the read lens and the eyes'
+// lens, the higher of the two): by strips of u (from the card's left edge), the highest v (up from the card's
+// lower edge) the skin reaches. The hands' unit read the same two pictures with its own tool and differs by
+// 0.008 at most (pipeline/look/bench/shop_pass52/MEASURES.md). The right hand is the left one's mirror.
+const LEFT_HAND_FINGERS: readonly (readonly [u0: number, u1: number, vTop: number])[] = [
+  [0.45, 0.5, 0.075],
+  [0.55, 0.6, 0.255],
+  [0.6, 0.65, 0.263],
+  [0.65, 0.7, 0.207],
+  [0.7, 0.75, 0.188],
+  [0.75, 0.8, 0.163],
+];
+const RIGHT_HAND_FINGERS = LEFT_HAND_FINGERS.map(([u0, u1, vTop]) => [1 - u1, 1 - u0, vTop] as const);
+const HIGHEST_FINGERTIP = Math.max(...LEFT_HAND_FINGERS.map((f) => f[2]));
+
+type FingerBox = { left: number; right: number; top: number; bottom: number };
+/** A canvas box lies under a finger when it reaches into one of the strips below the strip's top. */
+const underFinger = (box: FingerBox, fingers: readonly (readonly [number, number, number])[], w: number, h: number): boolean =>
+  fingers.some(([u0, u1, vTop]) => box.right / w > u0 && box.left / w < u1 && 1 - box.bottom / h < vTop);
+
 describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll & Hitbox Integrity", () => {
   it("verifies every interactive hitbox across all 3 tabs and all 18 Detail views lies inside [0,1]x[0,1] and inner border safe margins with positive area and zero sibling overlap", () => {
     const innerPadU = 0.035;
@@ -572,27 +593,7 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
   });
 
   it("no tile's picture or price lies under a finger of the hand that holds the card (B1260, 2): the seventh tile of the tab as it was seen first, then every tile of the three tabs under either hand, at both canvas sizes; the grid ends where the band free of tiles begins", () => {
-    // Where the holding hand's skin lies on the card's face, MEASURED on the two card-in-hand pictures of the
-    // scratch merge d9ae8b82 (take shop.card.in-hand, tick 230, the left hand holds; the read lens and the eyes'
-    // lens, the higher of the two): by strips of u (from the card's left edge), the highest v (up from the card's
-    // lower edge) the skin reaches. The hands' unit read the same two pictures with its own tool and differs by
-    // 0.008 at most (pipeline/look/bench/shop_pass52/MEASURES.md). The right hand is the left one's mirror.
-    const LEFT_HAND_FINGERS: readonly (readonly [u0: number, u1: number, vTop: number])[] = [
-      [0.45, 0.5, 0.075],
-      [0.55, 0.6, 0.255],
-      [0.6, 0.65, 0.263],
-      [0.65, 0.7, 0.207],
-      [0.7, 0.75, 0.188],
-      [0.75, 0.8, 0.163],
-    ];
-    const RIGHT_HAND_FINGERS = LEFT_HAND_FINGERS.map(([u0, u1, vTop]) => [1 - u1, 1 - u0, vTop] as const);
-    const HIGHEST_FINGERTIP = Math.max(...LEFT_HAND_FINGERS.map((f) => f[2]));
     expect(HIGHEST_FINGERTIP).toBe(0.263);
-
-    type Box = { left: number; right: number; top: number; bottom: number };
-    /** A canvas box lies under a finger when it reaches into one of the strips below the strip's top. */
-    const underFinger = (box: Box, fingers: readonly (readonly [number, number, number])[], w: number, h: number): boolean =>
-      fingers.some(([u0, u1, vTop]) => box.right / w > u0 && box.left / w < u1 && 1 - box.bottom / h < vTop);
 
     /** What of each tile lies under the hand's fingers: "<tab> tile <n> <id> <what>", in the tiles' order. */
     const hidden = (
@@ -612,7 +613,7 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
         const cx = rect.x + rect.w / 2;
         const cy = rect.y + rect.h * TILE_ICON.cy;
         // the picture's whole square, wider than what is drawn in it
-        const picture: Box = { left: cx - size / 2, right: cx + size / 2, top: cy - size / 2, bottom: cy + size / 2 };
+        const picture: FingerBox = { left: cx - size / 2, right: cx + size / 2, top: cy - size / 2, bottom: cy + size / 2 };
         if (underFinger(picture, fingers, res.w, res.h)) out.push(`${category} tile ${n + 1} ${tile.id} picture`);
         const prices = cap.texts.filter(
           (t) => !t.isLocalTransformed && t.text.startsWith("$") && t.x >= rect.x && t.x <= rect.x + rect.w && t.y >= rect.y && t.y <= rect.y + rect.h,
@@ -651,6 +652,67 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
       for (const tile of layout.tiles) {
         expect(tile.uv[1], `${category} ${tile.id}: the tile's lower edge in the band`).toBeGreaterThanOrEqual(HOUSE_CARD_LAYOUT.heldFingersBand - 1e-9);
       }
+    }
+  });
+
+  it("no plate and no price of the thing's big view lies under a finger of the hand that holds the card (B1282, 2): the road flare's page as it was seen first, then the 18 pages under either hand, at both canvas sizes, with the name, the OWNED badge and the picture's square as well", () => {
+    /** What of a thing's big view lies under the hand's fingers: "<thing> <what>", in the order drawn below. */
+    const hidden = (
+      id: ShopItemId,
+      fingers: readonly (readonly [number, number, number])[],
+      res: { w: number; h: number },
+      dollars: number,
+    ): string[] => {
+      const item = SHOP_ITEMS.find((it) => it.id === id)!;
+      const state: HouseCardState = { ...createHouseCardState(config), open: true, category: item.category, view: "detail", selectedItemId: id, detailFocus: "buy" };
+      const cap = makeAuditCanvas(res.w, res.h);
+      renderHouseCardCanvas(cap.canvas, state, dollars, config, { ownedCounts: { [id]: 99 } });
+      const layout = getHouseCardLayout(state, config);
+      const out: string[] = [];
+      const box = (r: { x: number; y: number; w: number; h: number }): FingerBox => ({ left: r.x, right: r.x + r.w, top: r.y, bottom: r.y + r.h });
+      const texts = cap.texts.filter((t) => !t.isLocalTransformed);
+      const name = texts.filter((t) => t.text === item.name);
+      expect(name.length, `${id}: the name is on the page`).toBe(1);
+      if (underFinger(name[0], fingers, res.w, res.h)) out.push(`${id} name`);
+      const prices = texts.filter((t) => t.text.startsWith("$"));
+      expect(prices.length, `${id}: a price is on the page`).toBeGreaterThanOrEqual(1);
+      if (prices.some((pt) => underFinger(pt, fingers, res.w, res.h))) out.push(`${id} price`);
+      const badges = cap.rects.filter((r) => r.kind === "roundRect" && !r.isLocalTransformed && r.fillStyle === OWNED_LOOK.fill);
+      expect(badges.length, `${id}: the OWNED badge is on the page`).toBe(1);
+      if (underFinger(box(badges[0]), fingers, res.w, res.h)) out.push(`${id} OWNED badge`);
+      // the picture's whole square in the left tile, as the drawer places it: the tile is 0.06 to 0.42 of the
+      // width and 0.10 to 0.90 of the height, the picture 0.78 of its shorter side, in its middle
+      const size = Math.min(res.w * 0.36, res.h * 0.8) * 0.78;
+      const picture: FingerBox = { left: res.w * 0.24 - size / 2, right: res.w * 0.24 + size / 2, top: res.h * 0.5 - size / 2, bottom: res.h * 0.5 + size / 2 };
+      if (underFinger(picture, fingers, res.w, res.h)) out.push(`${id} picture`);
+      if (underFinger(box(uvBoxToCanvasRect(layout.buy!.uv, res.w, res.h)), fingers, res.w, res.h)) out.push(`${id} BUY plate`);
+      if (underFinger(box(uvBoxToCanvasRect(layout.back!.uv, res.w, res.h)), fingers, res.w, res.h)) out.push(`${id} BACK plate`);
+      return out;
+    };
+
+    // First what was seen (the take shop.card.in-hand: the road flare's page, the left hand holds)
+    for (const res of RESOLUTIONS) {
+      expect(hidden("flare", LEFT_HAND_FINGERS, res, 200), `${res.label}: under the left hand's fingers on the page as it was seen`).toEqual([]);
+    }
+    // Then the 18 pages, under either hand, at both canvas sizes, with money for the thing and with none
+    for (const res of RESOLUTIONS) {
+      for (const item of SHOP_ITEMS) {
+        for (const dollars of [0, 99_999]) {
+          expect(hidden(item.id, LEFT_HAND_FINGERS, res, dollars), `${res.label} ${item.id} $${dollars}: under the left hand's fingers`).toEqual([]);
+          expect(hidden(item.id, RIGHT_HAND_FINGERS, res, dollars), `${res.label} ${item.id} $${dollars}: under the right hand's fingers`).toEqual([]);
+        }
+      }
+    }
+    // The rule the layout holds, wider than the fingers as measured: the two plates end where the band begins,
+    // BUY over BACK, neither lower than the band free of tiles on the grid.
+    const L = HOUSE_CARD_LAYOUT;
+    expect(L.detailBackY + L.detailBtnH).toBeLessThanOrEqual(1 - L.heldFingersBand + 1e-9);
+    expect(L.detailBuyY + L.detailBtnH).toBeLessThan(L.detailBackY);
+    for (const item of SHOP_ITEMS) {
+      const state: HouseCardState = { ...createHouseCardState(config), open: true, category: item.category, view: "detail", selectedItemId: item.id };
+      const layout = getHouseCardLayout(state, config);
+      expect(layout.buy!.uv[1], `${item.id}: the BUY plate's lower edge`).toBeGreaterThanOrEqual(L.heldFingersBand - 1e-9);
+      expect(layout.back!.uv[1], `${item.id}: the BACK plate's lower edge`).toBeGreaterThanOrEqual(L.heldFingersBand - 1e-9);
     }
   });
 

@@ -91,9 +91,11 @@ export const HOUSE_CARD_LAYOUT = {
   heldFingersBand: 0.28,
   detailRightX: 0.46,
   detailRightW: 0.48,
-  detailBtnH: 0.17,
-  detailBuyY: 0.50,
-  detailBackY: 0.72,
+  // The thing's big view: BUY over BACK, both above the band the holding hand's fingers lie in (the lead's
+  // B1282, 2). They were 0.17 high at 0.50 and 0.72, and BACK then lay under the fingers (25% of its box).
+  detailBtnH: 0.135,
+  detailBuyY: 0.43,
+  detailBackY: 0.585,
 } as const;
 
 /**
