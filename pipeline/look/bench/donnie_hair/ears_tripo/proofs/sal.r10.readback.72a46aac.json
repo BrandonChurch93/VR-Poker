@@ -1,0 +1,113 @@
+{
+ "film": {
+  "file": "sal-head.film.glb of 72a46aac",
+  "bytes": 9426064,
+  "headPoints": 37459,
+  "headRows": 51630,
+  "trianglesInFile": 54380,
+  "draws": 7,
+  "piecePointsOffHandFile_over1um": 0,
+  "pointsOff": [],
+  "mostOff_mm": 1.4901161193847656e-05,
+  "pieceRowsEqualHandFile": 4748,
+  "pieceRows": 4748,
+  "rowsNotEqual": {},
+  "uvOffHandFile_over1e6": 0,
+  "uvOffPoints": [],
+  "normalsOffHandFile_over1e3": 71,
+  "normalsOffPoints": [
+   1301,
+   1302,
+   1303,
+   1304,
+   1305,
+   1306,
+   1307,
+   1308,
+   1309,
+   1310,
+   1311,
+   1312,
+   1313,
+   1314,
+   1315,
+   1316,
+   1317,
+   1318,
+   1319,
+   1320,
+   1321,
+   1322,
+   1323,
+   1324,
+   1325,
+   1326,
+   1327,
+   2288,
+   2633,
+   2634
+  ],
+  "headRowsIdled": {
+   "13335": [
+    7073,
+    7073,
+    7073
+   ],
+   "13336": [
+    7073,
+    7073,
+    7073
+   ],
+   "13321": [
+    7072,
+    7072,
+    7072
+   ]
+  },
+  "headPointsMovedVs3b23_notPiece": 2461,
+  "headRowsChangedVs3b23_notPiece": 3,
+  "rowsThatUse2688": [
+   [
+    2318,
+    [
+     37209,
+     35374,
+     35260
+    ]
+   ],
+   [
+    4677,
+    [
+     37209,
+     35824,
+     35374
+    ]
+   ]
+  ],
+  "rowsThatUse7070": 4
+ },
+ "rough": {
+  "file": "sal-head.rough.glb of 72a46aac",
+  "headPoints": 6954,
+  "headRows": 12336,
+  "piecePointsOff99d81c24": 0,
+  "pieceRowsDiffering": 0,
+  "row569": [
+   [
+    -92.833,
+    -72.274,
+    -72.546
+   ],
+   [
+    -92.125,
+    -76.237,
+    -75.572
+   ],
+   [
+    -92.631,
+    -77.864,
+    -70.637
+   ]
+  ]
+ }
+}

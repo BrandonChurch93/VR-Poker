@@ -1,0 +1,1 @@
+{"tool": "still_whose.py", "drawn": "donnie-head.film.glb", "still": "film.h1.brow.toPlayer.png", "winPx": [300, 260, 1500, 560], "darkUnderRgbSum": 210, "meshes": {"hair": {"px": 247697, "darkPx": 152249}, "head": {"px": 112303, "darkPx": 4717, "darkInThePicture": 1184, "darkInTheStillOnly": 3533, "pictureDarkStillNot": 174}}, "none": 0, "agree_hairDraws_stillDark": 0.7218}

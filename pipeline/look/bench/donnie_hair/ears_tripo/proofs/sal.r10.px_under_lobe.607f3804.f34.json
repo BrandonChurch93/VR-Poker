@@ -1,0 +1,48 @@
+{
+ "tool": "ear_view_px.py",
+ "file": "sal-head.rough.glb",
+ "cam": [
+  -0.14,
+  -0.05,
+  0.25
+ ],
+ "at": [
+  -0.0925,
+  -0.069,
+  -0.0845
+ ],
+ "fovDeg": 2.667,
+ "px": 512,
+ "yawDeg": 0.0,
+ "pitchDeg": 0.0,
+ "win": [
+  0,
+  0,
+  512,
+  512
+ ],
+ "pxAMmAtTheAim": 32.5,
+ "fileDrawsHisDoesNot": {
+  "all": 0,
+  "piece": 0,
+  "head": 0,
+  "byRow": []
+ },
+ "hisDrawsFileDoesNot": 4049,
+ "namedRowsDrawnPx": {
+  "1193": 0,
+  "1194": 0,
+  "1195": 0,
+  "1233": 0
+ },
+ "notchPx": {
+  "note": "background px with a drawn px straight above and straight below within 16 px",
+  "file": 0,
+  "his": 0,
+  "fileWhereHisDraws": 0
+ },
+ "fileBeforeHisBy": {
+  "note": "where both draw: the file nearer the camera than his file, mm",
+  "p95": 0.57
+ }
+}

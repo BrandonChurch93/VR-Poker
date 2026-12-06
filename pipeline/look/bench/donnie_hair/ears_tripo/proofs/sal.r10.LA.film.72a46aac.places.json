@@ -1,0 +1,162 @@
+{
+ "tool": "ear_place_sheet.py",
+ "ear": "earL",
+ "darkUnderRgbSum": 210,
+ "rPx": 22,
+ "placesHeadMm": {
+  "L-A": [
+   91.7,
+   -7.2,
+   -80.3
+  ],
+  "L-G": [
+   84.9,
+   3.4,
+   -136.3
+  ]
+ },
+ "counts": {
+  "L-A": {
+   "side": {
+    "his": {
+     "atPx": [
+      188,
+      202
+     ],
+     "darkPixels": 501
+    },
+    "film.s15": {
+     "atPx": [
+      188,
+      202
+     ],
+     "darkPixels": 673
+    },
+    "film.s19": {
+     "atPx": [
+      188,
+      202
+     ],
+     "darkPixels": 551
+    }
+   },
+   "toDonnie": {
+    "his": {
+     "atPx": [
+      340,
+      203
+     ],
+     "darkPixels": 327
+    },
+    "film.s15": {
+     "atPx": [
+      340,
+      203
+     ],
+     "darkPixels": 464
+    },
+    "film.s19": {
+     "atPx": [
+      340,
+      203
+     ],
+     "darkPixels": 398
+    }
+   },
+   "toVince": {
+    "his": {
+     "atPx": [
+      266,
+      206
+     ],
+     "darkPixels": 514
+    },
+    "film.s15": {
+     "atPx": [
+      266,
+      206
+     ],
+     "darkPixels": 709
+    },
+    "film.s19": {
+     "atPx": [
+      266,
+      206
+     ],
+     "darkPixels": 554
+    }
+   }
+  },
+  "L-G": {
+   "side": {
+    "his": {
+     "atPx": [
+      712,
+      101
+     ],
+     "darkPixels": 0
+    },
+    "film.s15": {
+     "atPx": [
+      712,
+      101
+     ],
+     "darkPixels": 0
+    },
+    "film.s19": {
+     "atPx": [
+      712,
+      101
+     ],
+     "darkPixels": 0
+    }
+   },
+   "toDonnie": {
+    "his": {
+     "atPx": [
+      736,
+      109
+     ],
+     "darkPixels": 0
+    },
+    "film.s15": {
+     "atPx": [
+      736,
+      109
+     ],
+     "darkPixels": 0
+    },
+    "film.s19": {
+     "atPx": [
+      736,
+      109
+     ],
+     "darkPixels": 0
+    }
+   },
+   "toVince": {
+    "his": {
+     "atPx": [
+      773,
+      122
+     ],
+     "darkPixels": 0
+    },
+    "film.s15": {
+     "atPx": [
+      773,
+      122
+     ],
+     "darkPixels": 0
+    },
+    "film.s19": {
+     "atPx": [
+      773,
+      122
+     ],
+     "darkPixels": 0
+    }
+   }
+  }
+ }
+}

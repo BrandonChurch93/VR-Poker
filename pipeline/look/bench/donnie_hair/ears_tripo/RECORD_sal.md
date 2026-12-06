@@ -402,3 +402,57 @@ The probe says whose rows hold the dark pixels at the place, not which row draws
 
 ## Not done in this round
 B1397 (1)/(2) the film cut widened over head rows 13335, 13336, 13321 (its cost in bytes and triangles: UNKNOWN, not cut yet); (3) the R-D tick (4 / 13 / 1 dark px on the bound file; bar 5); (5) the mend of the piece's own rows at R-A and R-B.
+
+# ROUND 10 (B1407 (5), B1415; Dec 6, 2:59 to 3:45 AM MT): the film piece widened at L-A, read-backs, Donnie's hairline
+
+Words: MEASURED = a number of a tool named here; STATED = another builder's word or mine without a number; UNKNOWN = not read. Trial copies are not bound files.
+
+## Read-back of the bound rough file 99d81c24 (my trial r2, bound by Sal's builder), MEASURED
+`sal.r10.readback.rough.99d81c24.json`, `sal.r10.px_under_lobe.99d81c24.*.json`, `sal.r10.slits.rough.99d81c24.*.json`, `sal.r10.dist.rough.99d81c24.json`.
+0 of 755 points off the trial, 1,320 rows equal; px beyond Brandon's outline at lobeR_f34 6x: 2 (head row 569), piece 0; notch px 0 to Donnie, 0 to Vince;
+see-through 0 mm2 at 8 yaws, both sides, both boxes; right piece to Brandon's surface 0.179 mean / 0.352 at the 95th (most 4.522 at point 646); left 0.176 / 0.374.
+
+## L-A on the film file (B1397 (1), (2))
+The fault, MEASURED on 3b23e53a: head rows 13321 (7072,7070,7073), 13335 (7073,7070,7079), 13336 (7073,7079,7078) chord a groove (up to 2.1 mm before Brandon's
+surface); the piece's rows 2249 and 2318 lay over it with the stale uv of weld-moved rim points (1301 to 1304): the pale triangle.
+The mend (0 points and 0 triangles added): skirt point 2688 goes to head point 7070's exact place and takes that point's normal; 853 and 912 are lifted onto
+Brandon's surface (0.45, 0.39 mm); six rows are re-pointed: 2318 (2688,853,739), 4676 (853,1303,912), 4677 (2688,1303,853), 4678 (912,1303,1301),
+4679 (912,1301,723), 4683 (723,1301,806); `ear_patch_bake.py` solves the uv of 2688, 1301, 1303, 1304 by least stretch and bakes the patch rows' texels again
+from Brandon's file (colour 747, normal 770, rough 743 texels of the 2048 x 512 tile, box about (948,332)-(982,374)); the three head rows go idle.
+A first fan (trial d2) held a row turned against its neighbours (4676 = (2688,912,853), 0.22 mm2, normal (0.26,-0.74,0.62) beside (0.56,0.60,-0.57)): a thin dark
+line in the stills. `ear_still_rows.py` named it; the fan of d3 / d4 has no such row.
+Tools new in this round: `ear_patch_bake.py`, `ear_trial_pics.py` (a trial copy with uv, normals and the changed texels), `ear_still_rows.py` (the row under every
+pixel of a counted box of a still), `ear_hand_patch.py` now carries uv, normals, the pictures' names and sha256, and `standsAt`.
+
+| L-A dark px within 2.2 mm at 6x | rest | to Donnie | to Vince |
+|---|---|---|---|
+| Brandon's file | 501 | 327 | 514 |
+| bar (his + 10 %) | 551 | 359 | 565 |
+| bound before (piece as on 3b23e53a) | 673 | 464 | 709 |
+| trial d4 (not a bound file) | 544 | 394 | 539 |
+| BOUND 72a46aac | 551 | 398 | 554 |
+
+To Donnie is NOT MET (398 against 359). On the bound file, of the 152 px dark to Donnie where Brandon's file is not: piece row 4677: 42; head rows 13340: 34,
+13339: 12, 13343: 10, 13341: 6; piece rows 1540: 17, 1498: 9, 1497: 8, 2318: 6, 1589: 6 (`sal.r10.LA.film.72a46aac.rows.json`). Row 4677 shares the head's
+edge 7079-7070, which lies 0.49 mm under Brandon's surface at mid-edge.
+Bound 72a46aac, MEASURED (`sal.r10.readback.72a46aac.json`): sal-head.film.glb 9,426,064 B (bound 9,500,000; before 9,443,456: 17,392 B fewer), 54,380 triangles,
+7 draws; piece 0 of 2,731 points off the hand file, 4,748 rows equal, uv 0 off; normals differ at 71 points, the welded ones (the head's own normals, as before);
+the three head rows idle; see-through 0 mm2 on both sides at yaws 0, +-35, 14, 44, -29.1, 29.05 (his left at yaw 74: 6.57 mm2, as before); left piece to Brandon's
+surface 0.065 mean / 0.179 at the 95th / 0.453 most, right 0.063 / 0.182 / 0.400. L-G: 0 dark px in the box in all three views.
+Seen on `sal.r10.LA.film.72a46aac.6x.jpg` (Cycles stills, back faces drawn): the pale triangle is not there; to Vince no dark wedge across the helix band; a
+straight-edged darker facet stays in the hair above the place. UNKNOWN: the look in the game's own shader.
+
+## Rough 607f3804 and 72a46aac
+607f3804 (row 569 tucked +0.8 mm by Sal's builder), MEASURED: px beyond Brandon's outline at lobeR_f34 0; but notch px to Donnie 16 and see-through on his right
+3.01 mm2 at yaw 29.05 (3.17 at 35, 4.60 at 44, 0.25 at 14): NOT MET; told to Sal's builder at 3:36 AM. 72a46aac (row 569 back at 99d81c24's place), MEASURED:
+px beyond the outline 2 (row 569), notch px 0 and 0, see-through 0 mm2 at 8 yaws both sides; my piece 0 of 755 points off, 0 rows differing.
+Sheets at 6x of both ears at rest and both turns: `sal.r10.rough.607f3804.ears.6x.jpg`, `sal.r10.rough.72a46aac.ears.6x.jpg`.
+
+## Donnie's hairline (B1415 (3)), built heads of 900b8e93
+`still_whose.py` on a 6x still from the player's seat with the head turned to the player, window (300,260)-(1500,560) px over the fringe: every dark pixel of the
+band along the fringe's edge is drawn by the HEAD mesh, none by the hair piece. Film: 4,717 dark head px, 1,184 of them dark in the head's own colour picture and
+3,533 dark in the still only (shade where the skin runs under the piece). Rough: 4,317; 2,394 and 1,923. `donnie.r10.hairline.900b8e93.6x.jpg`,
+`donnie.r10.hairline.whose.*.json`. On rough the piece's lock tips end short of the dark outline of Brandon's tips that the head's picture carries.
+
+## Not done in this round
+R-D; my rows at R-A and R-B; the slit under the right lobe by probe; the px of the rough marks at 3x (dark V and pale plate left, pale bar right).

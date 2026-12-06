@@ -1,0 +1,28 @@
+{
+ "tool": "ear_dist.py",
+ "key": "sal.rough",
+ "barMm": {
+  "mean": 0.2,
+  "p95": 0.6
+ },
+ "pieces": {
+  "rough.rb.npz": {
+   "hisLeft": {
+    "points": 381,
+    "triangles": 659,
+    "mean": 0.176,
+    "p95": 0.374,
+    "most": 2.959,
+    "mostAtPoint": 98
+   },
+   "hisRight": {
+    "points": 374,
+    "triangles": 661,
+    "mean": 0.179,
+    "p95": 0.352,
+    "most": 4.522,
+    "mostAtPoint": 646
+   }
+  }
+ }
+}

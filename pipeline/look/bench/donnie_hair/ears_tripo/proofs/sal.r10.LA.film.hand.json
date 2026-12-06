@@ -1,0 +1,222 @@
+{
+ "tool": "ear_hand_patch.py",
+ "name": "sal",
+ "tier": "film",
+ "firstHandFile": {
+  "sha256": "bed95ae2dff36452f257cd2bb6b4fef97c712caeff7a9e4ad99816c098c97d09",
+  "madeOnHead": null
+ },
+ "boundHeadFile": {
+  "name": "sal-head.film.glb",
+  "bytes": 9443456,
+  "sha256": "76961224b7c21c8ff28dbe98c56b0b3ccdfbae6affb2b68db4ab46e749ad6902",
+  "headMeshPoints": 37459,
+  "headMeshTriangles": 51630
+ },
+ "frame": {
+  "headMetres": "his x s + t, no turn",
+  "s": 0.5077899,
+  "t": [
+   0.00062,
+   -0.251687371,
+   -0.1004234995
+  ]
+ },
+ "points": 2731,
+ "triangles": 4748,
+ "pointsMoved": 3,
+ "mostMoveMm": 2.43,
+ "rowsChanged": {
+  "2318": {
+   "was": [
+    874,
+    1302,
+    1301
+   ],
+   "now": [
+    2688,
+    853,
+    739
+   ]
+  },
+  "4676": {
+   "was": [
+    912,
+    853,
+    2688
+   ],
+   "now": [
+    853,
+    1303,
+    912
+   ]
+  },
+  "4677": {
+   "was": [
+    912,
+    2688,
+    2689
+   ],
+   "now": [
+    2688,
+    1303,
+    853
+   ]
+  },
+  "4678": {
+   "was": [
+    723,
+    912,
+    2689
+   ],
+   "now": [
+    912,
+    1303,
+    1301
+   ]
+  },
+  "4679": {
+   "was": [
+    723,
+    2689,
+    2690
+   ],
+   "now": [
+    912,
+    1301,
+    723
+   ]
+  },
+  "4683": {
+   "was": [
+    1301,
+    2691,
+    2692
+   ],
+   "now": [
+    723,
+    1301,
+    806
+   ]
+  }
+ },
+ "headTrianglesThatGoAsWell": {
+  "13335": [
+   7073,
+   7070,
+   7079
+  ],
+  "13336": [
+   7073,
+   7079,
+   7078
+  ],
+  "13321": [
+   7072,
+   7070,
+   7073
+  ]
+ },
+ "picturesChanged": {
+  "colour": {
+   "file": "sal_ears.film.colour.png",
+   "bytes": 342568,
+   "sha256": "fd419a861728ac955031249197b23d460763c93151fed315376b1d069570aa9c",
+   "px": [
+    2048,
+    512
+   ],
+   "texelsChanged": 747,
+   "boxPx": [
+    948,
+    332,
+    979,
+    373
+   ]
+  },
+  "normal": {
+   "file": "sal_ears.film.normal.png",
+   "bytes": 597418,
+   "sha256": "605a8bffaaad737ff032fb49257b6f7acead75e6da08cbdf93baa4e18829994c",
+   "px": [
+    2048,
+    512
+   ],
+   "texelsChanged": 770,
+   "boxPx": [
+    948,
+    332,
+    981,
+    373
+   ]
+  },
+  "rough": {
+   "file": "sal_ears.film.rough.png",
+   "bytes": 312595,
+   "sha256": "b3085b5c65713020e6ce941470748c4349867621ed3c94502fca45fe5293d4ee",
+   "px": [
+    2048,
+    512
+   ],
+   "texelsChanged": 743,
+   "boxPx": [
+    948,
+    333,
+    981,
+    373
+   ]
+  }
+ },
+ "uvChangedPoints": [
+  1301,
+  1303,
+  1304,
+  2688
+ ],
+ "normalChangedPoints": [
+  2688
+ ],
+ "uvNow_tilePx": {
+  "1301": [
+   977.53,
+   343.45
+  ],
+  "1303": [
+   964.98,
+   346.83
+  ],
+  "1304": [
+   961.45,
+   360.46
+  ],
+  "2688": [
+   966.25,
+   336.13
+  ]
+ },
+ "standsAtHeadPointOfTheBoundHead": {
+  "2688": {
+   "headPoint": 7070,
+   "placeHis": [
+    0.1813411136683727,
+    0.48538699148323283,
+    0.04415909531512575
+   ],
+   "headNormal": [
+    0.9486178159713745,
+    -0.09940186142921448,
+    -0.3004056215286255
+   ],
+   "pieceNormal": [
+    0.9486178159713745,
+    -0.09940186142921448,
+    -0.3004056215286255
+   ]
+  }
+ },
+ "file": {
+  "name": "sal_ears.film.his.npz",
+  "bytes": 519881,
+  "sha256": "dafed1fc90bda4083419577ba3345813cccf9656c50f678cb1bdbddfa8bce608"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "file": "/tmp/ears/s17/sal-head.rough.glb (99d81c24)",
+ "headPoints": 6954,
+ "headRows": 12336,
+ "trianglesInFile": 14000,
+ "draws": 5,
+ "piecePointsOffTrialR2_over1um": 0,
+ "mostOff_mm": 0.0,
+ "rowsEqualTrial": 1320,
+ "pieceRows": 1320,
+ "pieceUVequalBound7af": true,
+ "pieceNequalBound7af": true,
+ "headPointsMovedVs7af_notPiece": 0,
+ "headRowsChangedVs7af": 0
+}
