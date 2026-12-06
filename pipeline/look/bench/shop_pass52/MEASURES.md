@@ -1389,3 +1389,43 @@ No code changed, no picture drawn.
   files 22 of 22 (hands.playthrough 55.2 s, table.dealjoin 105.3 s, shop.economy-stress 125.2 s; 127.03 s wall);
   the tests/talk* files there, 11 files, 167 of 167 (332.32 s); the shop's 49 files 582 of 582 (179.18 s).
 - 0 skipped and 0 expected failures in every run above. Free disk 2,890 MB.
+
+## 2:57 AM MT Dec 6: B1403: the page's clock (shop_pass61), the keys kept with a price held, the keys lost
+
+- B1403 (4), MEASURED on the page (clean scratch merge d63fa624, proofs commit bd5217e4, pipeline/look/bench/
+  shop_pass61/): the lighter pressed at 200 and the leave at 260 on the page's own clock: at the last tick read
+  (264) card 200, game 200, held 0 rows, bought 0 rows; stepped: the money taken at world tick 243, player_left at
+  261 with dollars 200 and givenBack 10, the end at 261. 0.3 frames a second in this machine's browser; in a
+  headset UNKNOWN.
+- A new row (test only, commit 99017055, tests/shop.heldback.test.ts): "the keys kept with a price still held, the
+  shop and the game together". MEASURED: seed 1 live by hands; darts 30, dice 31, boombox 32, camera 33,
+  extinguisher 34 (8 things, 160 dollars); a second camera pressed at 1,599; the stand-in head turns 8 degrees a
+  tick to -48 and back to -40; money asked 1,606, taken 1,607, the order paid and "waiting"; held
+  [bought.6 camera 4] from 1,607; out_of_money and keys_offered 1,865; keys_kept 3,065: game 40, card 40, held [];
+  night_ended kept_keys playerDollars 40 givenBack 40 at 3,643; the second camera is never handed over.
+  The shop's 49 files on 99017055: 583 of 583 (181.14 s), tsc 0, 0 skipped, 0 expected failures. Not yet read on
+  the merges.
+- MEASURED in that night, lines begun after the price was held: 3,055 G3.m12 G3.13 Sal (the camera's own line,
+  said though the camera is never handed over); 3,543 B12.m01 B12.04 Sal (the moment "The player cannot pay the
+  ante", begun 478 ticks after the 40 came back).
+- B1403 (3), the keys lost with a price held: MEASURED, 200 seeds at one press tick (preset night.later, autoplay,
+  seeds 1 to 200, one press each 300 ticks from tick 30, the things in turn; list read): 200 nights, 11,078
+  presses, 2,182 prices taken; ended lost_keys_hand 144, kept_keys 47, not over at 70,000 ticks 9. A price held
+  on the tick before the night's end: 0 of 200. The longest any price was held: 228 ticks in every night (the
+  reach 149 and the slide 79). In the 144 nights the keys were lost, from out_of_money to keys_lost at least 2,928
+  ticks (seed 88) and from keys_staked to keys_lost at least 2,675; from the last price taken to keys_lost at
+  least 3,168 (seed 86). No giving back in any of the 200.
+- MEASURED in the 9 nights not over at 70,000 ticks: 8 end with orders standing unpaid in world.shop.orders (6 to
+  22 of them) and the card below the game by their prices (seed 17: card 0, game 220, 13 orders). Why orders stand
+  that long there: UNKNOWN, to be read.
+- What stands in the way, read in src/shop/buying.ts and src/shop/cap.ts: a price is held (a) for the reach and
+  the slide, 228 ticks, or (b) as a paid order "waiting", which the guard (B907 2a) serves 1,800 ticks from the
+  press with the head where it is. The player has no money from out_of_money to keys_lost, so no price is taken in
+  the keys hand, and the keys hand is longer than 1,800 + 228 ticks in every night counted. MEASURED by hands on
+  seed 1 with the keys staked at the offer: the second camera's reach begins at 3,399 (1,599 + 1,800), it is
+  handed over at 3,627; keys_staked 1,866, the deal 4,212, the player's draw turn 5,034.
+- The one road left, read in standingOrders (src/shop/cap.ts): a paid order past the guard still waits when no
+  order that would make the room may go, and an order with a thing in a hand never goes. Two orders of darts
+  (6 things), one dart of each in a hand, and a third order of darts paid for: 9 over 8, nothing may go, it waits
+  until the night's end. Not yet built: it needs the head's turn of the kept row and two grabs by the hands' inputs.
+- Running: the other 19 press ticks (0, 15, 45 ... 285) over seeds 1 to 200, 3,800 nights, 4 processes.
