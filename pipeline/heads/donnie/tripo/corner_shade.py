@@ -20,13 +20,16 @@ and the move in every shape of its partner, a point of the skin around the openi
 face; its colour goes to --inside over the picture's colour as above. --normal partner (the default) gives it the partner's normal and
 the partner's normal moves; --normal x,y,z gives every named point that one normal in the head's frame (made unit) and no move of it in
 any shape. No other point, no row, no mark, no count and no texel is changed.
+--lit OWN[,OWN] (with --ride): these named points of the rows keep the picture's own colour (COLOR_0 of 1,1,1) instead of --inside, so the
+row runs from the picture's paint at those points to the inside's colour at the others (the corner's point lit, the lips' points dark:
+the paint of the corner fades into the opening instead of ending at an edge).
 """
 import argparse, hashlib, io, json, os
 import numpy as np
 from PIL import Image
 import glbedit
 ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--out', required=True); ap.add_argument('--rows', required=True)
-ap.add_argument('--inside', default='0.008,0.003,0.003'); ap.add_argument('--not-drawn', action='store_true'); ap.add_argument('--ride'); ap.add_argument('--normal', default='partner'); ap.add_argument('--report'); a = ap.parse_args()
+ap.add_argument('--inside', default='0.008,0.003,0.003'); ap.add_argument('--not-drawn', action='store_true'); ap.add_argument('--ride'); ap.add_argument('--normal', default='partner'); ap.add_argument('--lit'); ap.add_argument('--report'); a = ap.parse_args()
 J, B = glbedit.load(a.glb); m = glbedit.read(J, B, 'head'); T = np.asarray(m['T']).reshape(-1, 3); P = np.asarray(m['P'], np.float64) * 1000.0; UV = np.asarray(m['UV'], np.float64); C = np.asarray(m['C'], np.float64).copy()
 rows = sorted(int(v) for v in a.rows.split(',')); pts = np.unique(T[rows]); users = np.nonzero(np.isin(T, pts).any(1))[0]
 if set(users.tolist()) - set(rows): raise SystemExit(f'points of the named rows are used by rows not named: {sorted(set(users.tolist()) - set(rows))}')
@@ -55,13 +58,18 @@ elif a.ride:
         if SN is not None: SN[:, own] = 0
     if SN is not None: m2['SN'] = SN
     m2['P'] = Pm; m2['S'] = S; m2['N'] = N; P = Pm.astype(np.float64) * 1000.0
-    C[pts, :3] = np.clip(inside / np.maximum(tex, 1e-4), 0.0, 1.0); m2['C'] = C.astype(np.asarray(m['C']).dtype)
+    C[pts, :3] = np.clip(inside / np.maximum(tex, 1e-4), 0.0, 1.0)
+    if a.lit:
+        lit = [int(v) for v in a.lit.split(',')]
+        if set(lit) - set(int(v) for v in pts): raise SystemExit('--lit names a point that is not of the rows')
+        C[lit, :3] = 1.0
+    m2['C'] = C.astype(np.asarray(m['C']).dtype)
 else:
     C[pts, :3] = np.clip(inside / np.maximum(tex, 1e-4), 0.0, 1.0); m2['C'] = C.astype(np.asarray(m['C']).dtype)
 area = np.linalg.norm(np.cross(P[T[rows, 1]] - P[T[rows, 0]], P[T[rows, 2]] - P[T[rows, 0]]), axis=1) / 2
 J, B = glbedit.replace(J, B, 'head', m2); glbedit.save(a.out, J, B); b = open(a.out, 'rb').read()
 rep = dict(tool='corner_shade.py', file=os.path.basename(a.out), sha256Before=hashlib.sha256(open(a.glb, 'rb').read()).hexdigest(), rows=rows, points=[int(v) for v in pts], restAreaMm2=[round(float(v), 2) for v in area],
            insideLinear=a.inside, picturesColourAtThePointsLinear=[[round(float(v), 4) for v in r] for r in tex], colourBefore=[[round(float(v), 4) for v in r] for r in before], colourAfter=[[round(float(v), 4) for v in r] for r in C[pts, :3]],
-           drawnAgainRidingOn=a.ride, normal=a.normal if a.ride else None, placesNormalsShapesTrianglesTexels=('the named rows\' points take their partners\' places and moves; nothing else' if a.ride else 'unchanged') if not a.not_drawn else 'the named rows\' points stand at one place and move as one; nothing else', notDrawn=bool(a.not_drawn), furthestAPointWentAtRestMm=round(moved, 2), bytes=len(b), sha256=hashlib.sha256(b).hexdigest())
+           drawnAgainRidingOn=a.ride, pointsThatKeepThePicturesColour=a.lit, normal=a.normal if a.ride else None, placesNormalsShapesTrianglesTexels=('the named rows\' points take their partners\' places and moves; nothing else' if a.ride else 'unchanged') if not a.not_drawn else 'the named rows\' points stand at one place and move as one; nothing else', notDrawn=bool(a.not_drawn), furthestAPointWentAtRestMm=round(moved, 2), bytes=len(b), sha256=hashlib.sha256(b).hexdigest())
 print(json.dumps(rep))
 if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
