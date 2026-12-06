@@ -16,6 +16,7 @@ interface GlbMesh {
   pos: Float32Array;
   targets: Record<string, Float32Array>;
   eyeCenterL: [number, number, number];
+  iodMm: number;
 }
 
 const loadHeadGlb = (man: ManName): GlbMesh => {
@@ -71,25 +72,35 @@ const loadHeadGlb = (man: ManName): GlbMesh => {
   const ebNode = (j.nodes as Array<{ name?: string; translation?: [number, number, number] }>).find(
     (n) => n.name === "eyeball_L",
   );
-  return { pos, targets, eyeCenterL: ebNode?.translation ?? [0.04, 0, 0] };
+  const ebRNode = (j.nodes as Array<{ name?: string; translation?: [number, number, number] }>).find(
+    (n) => n.name === "eyeball_R",
+  );
+  const ecL: [number, number, number] = ebNode?.translation ?? [0.04, 0, 0];
+  const ecR: [number, number, number] = ebRNode?.translation ?? [-ecL[0], ecL[1], ecL[2]];
+  const iodMm = Math.hypot(ecL[0] - ecR[0], ecL[1] - ecR[1], ecL[2] - ecR[2]) * 1000;
+  return { pos, targets, eyeCenterL: ecL, iodMm };
 };
 
 // Sheet targets measured from copies of approved R4 sheets (/tmp/b673_sheets/VR Poker - R4 F{1,2,3} - 2400x1792.png):
 // laugh_opening / rest_opening ratio at iris center.
+// B1217 (2): mm bars pinned on the old head (fd6285a4) are expressed as fractions of each head's own
+// rest eye opening (gap0Mm: Sal 9.74, Vince 13.53, Donnie 13.39) or rest inter-eyeball distance
+// (iodMm: Sal 72.0000, Vince 101.6643, Donnie 92.1600). Ratio bars from R4 sheets are untouched.
 const CLIPS: ReadonlyArray<{
   man: ManName;
   lineId: string;
   minRatio: number;
   maxRatio: number;
-  minLowerLidMm: number;
-  minCheekLiftMm: number;
+  minLowerLidFrac: number;
+  minCheekLiftIod: number;
   minJawOpen?: number;
 }> = [
-  // B856 / B871 (3): Sal keeps eye/cheek squeeze at 0 so rendered opening stays inside F1's 0.062–0.104 band on all 4 views.
-  { man: "Sal", lineId: "F1.03", minRatio: 0.82, maxRatio: 0.95, minLowerLidMm: 0.5, minCheekLiftMm: 1.0, minJawOpen: 0.40 },
-  // B871 (3): Vince lower-lid rise dropped -0.108 mm (3.294 -> 3.186 mm) when removing browUp: 0.06 (browInnerUp/browOuterUp bleed).
-  { man: "Vince", lineId: "C6.21", minRatio: 0.48, maxRatio: 0.72, minLowerLidMm: 3.1, minCheekLiftMm: 7.5 },
-  { man: "Donnie", lineId: "F1.33", minRatio: 0.504, maxRatio: 0.756, minLowerLidMm: 3.2, minCheekLiftMm: 7.5 },
+  // B856 / B871 (3) / B1217 (2): Sal 0.5 / 9.74 = 0.0513 gap0, 1.0 / 72.0000 = 0.0139 IOD.
+  { man: "Sal", lineId: "F1.03", minRatio: 0.82, maxRatio: 0.95, minLowerLidFrac: 0.0513, minCheekLiftIod: 0.0139, minJawOpen: 0.40 },
+  // B871 (3) / B1217 (2): Vince 3.1 / 13.53 = 0.2291 gap0, 7.5 / 101.6643 = 0.0738 IOD.
+  { man: "Vince", lineId: "C6.21", minRatio: 0.48, maxRatio: 0.72, minLowerLidFrac: 0.2291, minCheekLiftIod: 0.0738 },
+  // B741 / B771 / B1217 (2): Donnie 3.2 / 13.39 = 0.239 gap0, 7.5 / 92.1600 = 0.0814 IOD.
+  { man: "Donnie", lineId: "F1.33", minRatio: 0.504, maxRatio: 0.756, minLowerLidFrac: 0.239, minCheekLiftIod: 0.0814 },
 ];
 
 const PEAK_SOUND: LaughSound = {
@@ -161,13 +172,20 @@ const measureDeformed = (head: GlbMesh, shapes: Record<string, number>) => {
   const ch = chIdx.reduce((a, i) => a + yAt(i, shapes), 0) / chIdx.length;
   const gap = (u - l) * 1000;
 
+  const upperDropMm = (u0 - u) * 1000;
+  const lowerRiseMm = (l - l0) * 1000;
+  const cheekLiftMm = (ch - ch0) * 1000;
+
   return {
     gap0Mm: gap0,
     gapMm: gap,
     ratio: gap / gap0,
-    upperDropMm: (u0 - u) * 1000,
-    lowerRiseMm: (l - l0) * 1000,
-    cheekLiftMm: (ch - ch0) * 1000,
+    upperDropMm,
+    upperDropFrac: upperDropMm / gap0,
+    lowerRiseMm,
+    lowerRiseFrac: lowerRiseMm / gap0,
+    cheekLiftMm,
+    cheekLiftIod: cheekLiftMm / head.iodMm,
   };
 };
 
@@ -209,8 +227,8 @@ describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth
 
       expect(m.ratio, `${clip.man} lid ratio ${m.ratio.toFixed(3)} outside [${clip.minRatio}, ${clip.maxRatio}]`).toBeGreaterThanOrEqual(clip.minRatio);
       expect(m.ratio, `${clip.man} lid ratio ${m.ratio.toFixed(3)} outside [${clip.minRatio}, ${clip.maxRatio}]`).toBeLessThanOrEqual(clip.maxRatio);
-      expect(m.lowerRiseMm, `${clip.man} lower-lid rise ${m.lowerRiseMm.toFixed(2)}mm < ${clip.minLowerLidMm}mm`).toBeGreaterThanOrEqual(clip.minLowerLidMm);
-      expect(m.cheekLiftMm, `${clip.man} cheek lift ${m.cheekLiftMm.toFixed(2)}mm < ${clip.minCheekLiftMm}mm`).toBeGreaterThanOrEqual(clip.minCheekLiftMm);
+      expect(m.lowerRiseFrac, `${clip.man} lower-lid rise ${m.lowerRiseFrac.toFixed(3)} gap0 (${m.lowerRiseMm.toFixed(2)}mm) < ${clip.minLowerLidFrac}`).toBeGreaterThanOrEqual(clip.minLowerLidFrac);
+      expect(m.cheekLiftIod, `${clip.man} cheek lift ${m.cheekLiftIod.toFixed(4)} IOD (${m.cheekLiftMm.toFixed(2)}mm) < ${clip.minCheekLiftIod}`).toBeGreaterThanOrEqual(clip.minCheekLiftIod);
       if (clip.man === "Sal" || clip.man === "Vince") {
         // B856: brows move the sheet's way (downward) at laugh peak, never raised.
         expect(face.shapes.browDownLeft ?? 0, `${clip.man} browDownLeft must be > 0`).toBeGreaterThan(0);
@@ -238,7 +256,7 @@ describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth
         expect(face.shapes.mouthUpperUpLeft ?? 0, "Donnie mouthUpperUp must be 0 in Preset A").toBe(0);
         expect(face.shapes.noseSneerLeft ?? 0, "Donnie noseSneer must be 0 in Preset A").toBe(0);
         expect(face.shapes.eyeBlinkLeft ?? 0, "Donnie upper lid must not drop (keep 15-23% iris cover)").toBeLessThanOrEqual(0.05);
-        expect(m.upperDropMm, "Donnie upper lid drop stays near rest (narrowing from lower lid + cheek)").toBeLessThanOrEqual(1.2);
+        expect(m.upperDropFrac, `Donnie upper lid drop ${m.upperDropFrac.toFixed(3)} gap0 (${m.upperDropMm.toFixed(2)}mm) > 0.090`).toBeLessThanOrEqual(0.090);
         expect(m.lowerRiseMm, "Donnie narrowing comes from lower lid + cheek, not upper lid").toBeGreaterThan(m.upperDropMm * 3);
         expect(face.shapes.browOuterUpLeft ?? 0, "Donnie outer brows not above rest").toBeLessThanOrEqual(0);
         expect(face.shapes.browOuterUpRight ?? 0, "Donnie outer brows not above rest").toBeLessThanOrEqual(0);
