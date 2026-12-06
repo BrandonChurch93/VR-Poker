@@ -418,7 +418,7 @@ export const tagBuiltEyes = (
   root.traverse((obj) => {
     if (!EYE_NODE_NAMES.has(obj.name) && !obj.name.startsWith("eyeball_L") && !obj.name.startsWith("eyeball_R")) return;
     const underSal = isUnder(obj, "sal.built");
-    const bias: readonly [number, number] = underSal ? cfg.salBias : [0, 0];
+    const bias: readonly [number, number] = cfg.salBias;
     const underVince = isUnder(obj, "vince.built");
     const underDonnie = isUnder(obj, "donnie.built");
     if ((obj as THREE.Mesh).isMesh) {
