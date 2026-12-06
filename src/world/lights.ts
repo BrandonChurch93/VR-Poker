@@ -209,6 +209,9 @@ export const HAND_EXEMPT_NAMES: ReadonlySet<string> = new Set([
   "right_hand_shadow",
 ]);
 
+/** Sal's `_HEAD_AO` darkening exponent (B1159 (b) / B1236 (2) / B1244 (2)(b)): locked at 0.0 (no `_HEAD_AO` darkening). */
+export const SAL_HEAD_AO_EXPONENT = 0.0;
+
 export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, number, number]): WorldLights => {
   const g = look.lightGroups;
   const lampColour = new THREE.Color(g.lamp.colour);
