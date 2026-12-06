@@ -583,3 +583,21 @@ by sums over the layout (`src/shop/card.ts`), widths by a typewriter face's adva
   5c11768fef888662819c470563567bbc99d0478d with 888998ea, clean, 02:15 to 02:26 UTC): tsc 0; 22 of 22 in
   125.41 s; 160 of 160 in 341.95 s; the shop's files 558 of 558 in 177.70 s. The heads' branch moved to
   2a4d43b1e98d311618a218b6aa3582821b6976ff (merge 4) while this ran; the read on it follows.
+- MEASURED on the scratch merge d9ae8b82ffe327663476a7cffe518139441c18f3 (the heads' merge 4,
+  2a4d43b1e98d311618a218b6aa3582821b6976ff, with 888998ea; clean; never pushed; 02:29 to 02:40 UTC Dec 6): tsc 0;
+  the three whole-night files 22 of 22 in 126.24 s; the nine talk files 160 of 160 in 355.86 s; the shop's files
+  558 of 558 in 176.58 s; no expected failure, no skip and no todo in these files' three logs. The heads' other
+  files (men.lookstand, scene.sal.transitions, the faces' files) were not run by me: UNKNOWN here.
+- The pictures, `pipeline/look/bench/shop_pass53/3965b5b4/` (the heads' merge 4 with f98129ac, the card as it was)
+  and `pipeline/look/bench/shop_pass53/d9ae8b82/` (with 888998ea): rough tier, 1280x720, the take
+  hand.before-draw frame 33 from the seat (`shop_seat_rough.jpg`) and at 3 times that size
+  (`shop_card_3x_rough.jpg`), the tab "Buy it again"; and the card held in the hand with the tab "Bad ideas"
+  (four columns, two struck prices in view) through the reading lens and the eyes' lens. All JPEG at quality 90;
+  no number is read from their pixels. The card-in-hand pictures are the tool's PNGs saved again as JPEG outside
+  the tool (`merge.json` in each folder names each PNG's sha256); the record beside each is the tool's own.
+  1.83 MB in 20 files. Each record names its merge's full commit with no `+changes`; each tree had 0 changes
+  after its draws.
+- STATED from the pictures, not measured: in the seat's own picture the card is about 140 px wide and no tab's
+  word nor price can be read at that size, before or after; at 3x the tabs' words are larger and each struck
+  price's line is level; the lower row's right tile is under the right hand in both. What still differs from the
+  blind reading's ask: the tiles carry no names (the kit), and the struck price's type is the size it was.
