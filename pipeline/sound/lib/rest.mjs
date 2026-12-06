@@ -48,6 +48,12 @@ export const REST9 = {
   // The lead's mail B637 (1), 4:29 AM MT: "then the two second takes (F1.31, F1.05) and A6.18's (8 credits planned)
   // in one run; then the loop goes on with the rows left".
   secondOnTheLeadsWord: { rule: "the lead's mails B612 (4) and B637 (1), Dec 5, 2026", keys: ["F1.31", "F1.05", "A6.18"] },
+  // The lead's mails B953 (2), 11:50 AM MT, and B979 (3), 12:17 PM MT, Dec 5, 2026: "One third take is allowed, at the
+  // end of the loop's run to 9,500 and inside Job 3's ceiling, on eleven_v4, the bracket worded by you so that one
+  // sound is asked; if that too comes as two bursts the row stays silent and no fourth is bought." "[dry] Hah!" in
+  // place of "[scoffs] Hah!": YES, "kept only if the tool does not name it stop-start". This row and no other. The
+  // take's file is <row>.take1.third.wav; `sentAs` is what this one call sends in the place of first.json's words.
+  thirdOnTheLeadsWord: { rule: "the lead's mails B953 (2) and B979 (3), Dec 5, 2026", keys: ["F1.26"], sentAs: { "F1.26": "[dry] Hah!" }, stem: (key) => `${key}.take1.third` },
   // The lead's mail B766 (1), Dec 5, 2026, 7:43 AM MT: "THE SECOND TAKES NOW, INSIDE THE 7,500, THEN FIRST TAKES WITH
   // WHAT IS LEFT ... Each with its why-line in the plan's row before its call (B676 (4)): what is changed in what is
   // sent, so that this take can pass where the first did not. A unit with no such line is not bought. One second
@@ -124,6 +130,18 @@ export const REST9 = {
  */
 export const B626 = { rule: "the lead's ruling B626 (a), Dec 5, 2026", stays: "stays", ships: "ships", out: "out" };
 export const shipOrStay = ({ inList, passes, held }) => (passes && !held ? B626.ships : inList ? B626.stays : B626.out);
+
+/**
+ * The lead's mail B1082 (3), Dec 5, 2026, 2:58 PM MT: "from here it runs every test file of yours that reads what a
+ * unit writes (tests/sound.retime.test.ts among them) before each push, beside the two pinned tests. Say the seconds
+ * this adds a unit; if it is over 60 s, say so and run it every third unit instead, with no push between."
+ * The files: every tests/sound.*.test.ts (48 files, 616 tests). MEASURED Dec 5, 2026, 3:03 to 3:07 PM MT: 247 s,
+ * over 60 s; so every third unit, and once more when the run stops with a commit not pushed. Why: the loop ran only
+ * the two pinned tests, and pushed 15 tips on which tests/sound.retime.test.ts read failed (C6.04, this owner's fault).
+ */
+export const OWN_GATE = { rule: "the lead's mail B1082 (3), Dec 5, 2026", files: /^sound\..+\.test\.ts$/, measuredSeconds: 247, overSeconds: 60, every: 3 };
+/** Are the files run and the branch pushed now? `unpushed`: the units committed since the last push. Pure. */
+export const ownGateDue = ({ unpushed, stopping = false, every = OWN_GATE.every }) => unpushed > 0 && (stopping || unpushed >= every);
 
 /** The parts of the script whose rows are the shop's: none of them is bought unless its id is on the lead's list. */
 export const SHOP_PARTS = ["G", "H"];
@@ -385,7 +403,7 @@ export const secondNowOrder = (units) => [
  * The note of a second take begins as the note of every remake does ("remake of take 1 of 1"), so that the rules
  * that read the ledger (lib/plan.mjs, `unitState`, `keptTake`) know it.
  */
-export const rest9Guard = (rows, unit, units, planned, { second = null, retry = null, ceiling = REST9.ceiling, paidRetries = 1 } = {}) => {
+export const rest9Guard = (rows, unit, units, planned, { second = null, retry = null, third = null, ceiling = REST9.ceiling, paidRetries = 1 } = {}) => {
   const charged = rest9Charged(rows);
   const mine = rows.filter((r) => isRest9Row(r) && r.row_id === unit.key);
   const bad = (r) => /failed call|refused|thrown away|cut off/i.test(r.note);
@@ -396,6 +414,14 @@ export const rest9Guard = (rows, unit, units, planned, { second = null, retry = 
   if (unit.held.length) return { ok: false, charged, why: `${unit.key} is held: ${unit.held.join("; ")}.` };
   if (charged + planned > ceiling) return { ok: false, charged, why: `${unit.key} is planned at ${planned} credits; the job has ${charged} of its ${ceiling} charged, and this call would make ${charged + planned}.` };
   const walk = restWalk(units.filter((u) => !bought(u.key)), ceiling, charged);
+  if (third) {
+    // One third take, of the rows the lead names, after the take and its second take; never a fourth.
+    if (second || retry) return { ok: false, charged, why: "a call is a third take, a second take or a retry, never two of them." };
+    if (!REST9.thirdOnTheLeadsWord.keys.includes(unit.key)) return { ok: false, charged, why: `${unit.key} is not a row the lead gave a third take (${REST9.thirdOnTheLeadsWord.keys.join(", ")}; ${REST9.thirdOnTheLeadsWord.rule}).` };
+    if (mine.some((r) => /^third take of the row\b/.test(r.note))) return { ok: false, charged, why: `${unit.key} has had its one third take: no fourth is bought (${REST9.thirdOnTheLeadsWord.rule}).` };
+    if (!mine.some((r) => /^remake of take 1\b/.test(r.note))) return { ok: false, charged, why: `${unit.key} has not had its second take: a third take comes only after it.` };
+    return { ok: true, charged, sum: charged + planned, note: `third take of the row: ${third}; ${REST9.reason}: one third take with other words, on the lead's word (${REST9.thirdOnTheLeadsWord.rule})` };
+  }
   if (second && retry) return { ok: false, charged, why: "a call is a second take or a retry, not both." };
   if (retry) {
     if (!mine.length) return { ok: false, charged, why: `${unit.key} has no failed call to make again.` };

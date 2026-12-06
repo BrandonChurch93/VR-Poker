@@ -1,0 +1,478 @@
+{
+ "id": "B4.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B4.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B4.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[patient, then dry] You can knock for free, new guy — free. I don't say that word a lot.",
+ "scene": {
+  "file": "audio/voice/source/B4.07.take1.wav",
+  "start": 0.07,
+  "end": 4.91
+ },
+ "seconds": 4.84,
+ "words": {
+  "start": 0.09,
+  "end": 4.97
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "Y",
+   "start": 0.06,
+   "end": 0.1
+  },
+  {
+   "c": "o",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "c": "u",
+   "start": 0.12,
+   "end": 0.141
+  },
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.201
+  },
+  {
+   "c": "c",
+   "start": 0.201,
+   "end": 0.281
+  },
+  {
+   "c": "a",
+   "start": 0.281,
+   "end": 0.301
+  },
+  {
+   "c": "n",
+   "start": 0.301,
+   "end": 0.321
+  },
+  {
+   "c": " ",
+   "start": 0.321,
+   "end": 0.382
+  },
+  {
+   "c": "k",
+   "start": 0.382,
+   "end": 0.402
+  },
+  {
+   "c": "n",
+   "start": 0.402,
+   "end": 0.462
+  },
+  {
+   "c": "o",
+   "start": 0.462,
+   "end": 0.482
+  },
+  {
+   "c": "c",
+   "start": 0.482,
+   "end": 0.522
+  },
+  {
+   "c": "k",
+   "start": 0.522,
+   "end": 0.542
+  },
+  {
+   "c": " ",
+   "start": 0.542,
+   "end": 0.623
+  },
+  {
+   "c": "f",
+   "start": 0.623,
+   "end": 0.683
+  },
+  {
+   "c": "o",
+   "start": 0.683,
+   "end": 0.703
+  },
+  {
+   "c": "r",
+   "start": 0.703,
+   "end": 0.723
+  },
+  {
+   "c": " ",
+   "start": 0.723,
+   "end": 0.864
+  },
+  {
+   "c": "f",
+   "start": 0.864,
+   "end": 0.944
+  },
+  {
+   "c": "r",
+   "start": 0.944,
+   "end": 1.024
+  },
+  {
+   "c": "e",
+   "start": 1.024,
+   "end": 1.125
+  },
+  {
+   "c": "e",
+   "start": 1.125,
+   "end": 1.145
+  },
+  {
+   "c": ",",
+   "start": 1.145,
+   "end": 1.145
+  },
+  {
+   "c": " ",
+   "start": 1.145,
+   "end": 1.305
+  },
+  {
+   "c": "n",
+   "start": 1.305,
+   "end": 1.386
+  },
+  {
+   "c": "e",
+   "start": 1.386,
+   "end": 1.406
+  },
+  {
+   "c": "w",
+   "start": 1.406,
+   "end": 1.426
+  },
+  {
+   "c": " ",
+   "start": 1.426,
+   "end": 1.506
+  },
+  {
+   "c": "g",
+   "start": 1.506,
+   "end": 1.647
+  },
+  {
+   "c": "u",
+   "start": 1.647,
+   "end": 1.687
+  },
+  {
+   "c": "y",
+   "start": 1.687,
+   "end": 1.707
+  },
+  {
+   "c": " ",
+   "start": 1.707,
+   "end": 2.269
+  },
+  {
+   "c": "—",
+   "start": 1.707,
+   "end": 2.269
+  },
+  {
+   "c": " ",
+   "start": 1.707,
+   "end": 2.269
+  },
+  {
+   "c": "f",
+   "start": 2.269,
+   "end": 2.37
+  },
+  {
+   "c": "r",
+   "start": 2.37,
+   "end": 2.47
+  },
+  {
+   "c": "e",
+   "start": 2.47,
+   "end": 2.551
+  },
+  {
+   "c": "e",
+   "start": 2.551,
+   "end": 2.571
+  },
+  {
+   "c": ".",
+   "start": 2.571,
+   "end": 2.571
+  },
+  {
+   "c": " ",
+   "start": 2.571,
+   "end": 3.374
+  },
+  {
+   "c": "I",
+   "start": 3.374,
+   "end": 3.394
+  },
+  {
+   "c": " ",
+   "start": 3.394,
+   "end": 3.454
+  },
+  {
+   "c": "d",
+   "start": 3.454,
+   "end": 3.474
+  },
+  {
+   "c": "o",
+   "start": 3.474,
+   "end": 3.515
+  },
+  {
+   "c": "n",
+   "start": 3.515,
+   "end": 3.555
+  },
+  {
+   "c": "'",
+   "start": 3.555,
+   "end": 3.575
+  },
+  {
+   "c": "t",
+   "start": 3.575,
+   "end": 3.615
+  },
+  {
+   "c": " ",
+   "start": 3.615,
+   "end": 3.695
+  },
+  {
+   "c": "s",
+   "start": 3.695,
+   "end": 3.776
+  },
+  {
+   "c": "a",
+   "start": 3.776,
+   "end": 3.816
+  },
+  {
+   "c": "y",
+   "start": 3.816,
+   "end": 3.856
+  },
+  {
+   "c": " ",
+   "start": 3.856,
+   "end": 3.916
+  },
+  {
+   "c": "t",
+   "start": 3.916,
+   "end": 3.936
+  },
+  {
+   "c": "h",
+   "start": 3.936,
+   "end": 3.976
+  },
+  {
+   "c": "a",
+   "start": 3.976,
+   "end": 4.017
+  },
+  {
+   "c": "t",
+   "start": 4.017,
+   "end": 4.037
+  },
+  {
+   "c": " ",
+   "start": 4.037,
+   "end": 4.097
+  },
+  {
+   "c": "w",
+   "start": 4.097,
+   "end": 4.157
+  },
+  {
+   "c": "o",
+   "start": 4.157,
+   "end": 4.197
+  },
+  {
+   "c": "r",
+   "start": 4.197,
+   "end": 4.258
+  },
+  {
+   "c": "d",
+   "start": 4.258,
+   "end": 4.278
+  },
+  {
+   "c": " ",
+   "start": 4.278,
+   "end": 4.358
+  },
+  {
+   "c": "a",
+   "start": 4.358,
+   "end": 4.378
+  },
+  {
+   "c": " ",
+   "start": 4.378,
+   "end": 4.458
+  },
+  {
+   "c": "l",
+   "start": 4.458,
+   "end": 4.579
+  },
+  {
+   "c": "o",
+   "start": 4.579,
+   "end": 4.639
+  },
+  {
+   "c": "t",
+   "start": 4.639,
+   "end": 4.659
+  },
+  {
+   "c": ".",
+   "start": 4.659,
+   "end": 4.659
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You",
+   "start": 0.06,
+   "end": 0.141
+  },
+  {
+   "w": "can",
+   "start": 0.201,
+   "end": 0.321
+  },
+  {
+   "w": "knock",
+   "start": 0.382,
+   "end": 0.542
+  },
+  {
+   "w": "for",
+   "start": 0.623,
+   "end": 0.723
+  },
+  {
+   "w": "free,",
+   "start": 0.864,
+   "end": 1.145
+  },
+  {
+   "w": "new",
+   "start": 1.305,
+   "end": 1.426
+  },
+  {
+   "w": "guy",
+   "start": 1.506,
+   "end": 1.707
+  },
+  {
+   "w": "free.",
+   "start": 2.269,
+   "end": 2.571
+  },
+  {
+   "w": "I",
+   "start": 3.374,
+   "end": 3.394
+  },
+  {
+   "w": "don't",
+   "start": 3.454,
+   "end": 3.615
+  },
+  {
+   "w": "say",
+   "start": 3.695,
+   "end": 3.856
+  },
+  {
+   "w": "that",
+   "start": 3.916,
+   "end": 4.037
+  },
+  {
+   "w": "word",
+   "start": 4.097,
+   "end": 4.278
+  },
+  {
+   "w": "a",
+   "start": 4.358,
+   "end": 4.378
+  },
+  {
+   "w": "lot.",
+   "start": 4.458,
+   "end": 4.659
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "10d3569f47ab6a1c",
+  "sound": {
+   "from": 0.03,
+   "to": 4.72
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "lot.",
+    "by": 0.165,
+    "timing": 4.623,
+    "tool": 4.458
+   },
+   "end": {
+    "w": "free.",
+    "by": 0.639,
+    "timing": 3.21,
+    "tool": 2.571
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

@@ -2,19 +2,19 @@
  "id": "A6.58",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.733,
- "frames": 105,
+ "silent": false,
+ "seconds": 2.27,
+ "frames": 137,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.58.timing.passed",
+  "file": "public/audio/opus/voice/A6.58.json",
+  "sha": "2a56013bdbdffd32"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "Again",
    "sounds": "AH0 G EH1 N",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.35
+   "start": 0.03,
+   "end": 0.51
   },
   {
    "word": "and",
    "sounds": "AH0 N D",
    "from": "dictionary",
-   "start": 0.458,
-   "end": 0.62
+   "start": 0.91,
+   "end": 1.15
   },
   {
    "word": "that's",
    "sounds": "DH AE1 T S",
    "from": "dictionary",
-   "start": 0.674,
-   "end": 0.998
+   "start": 1.23,
+   "end": 1.55
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 1.052,
-   "end": 1.213
+   "start": 1.63,
+   "end": 1.73
   },
   {
    "word": "cap",
    "sounds": "K AE1 P",
    "from": "dictionary",
-   "start": 1.267,
-   "end": 1.429
+   "start": 1.79,
+   "end": 2.11
   }
  ],
  "sounds": [
@@ -60,128 +60,128 @@
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.15
+   "start": 0,
+   "end": 0.154
   },
   {
    "word": 0,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.15,
-   "end": 0.197
+   "start": 0.154,
+   "end": 0.237
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.197,
-   "end": 0.297
+   "start": 0.237,
+   "end": 0.415
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.297,
-   "end": 0.35
+   "start": 0.415,
+   "end": 0.51
   },
   {
    "word": 1,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.458,
-   "end": 0.524
+   "start": 0.848,
+   "end": 1.009
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.524,
-   "end": 0.575
+   "start": 1.009,
+   "end": 1.084
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.575,
-   "end": 0.62
+   "start": 1.084,
+   "end": 1.15
   },
   {
    "word": 2,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.674,
-   "end": 0.751
+   "start": 1.23,
+   "end": 1.306
   },
   {
    "word": 2,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.751,
-   "end": 0.866
+   "start": 1.306,
+   "end": 1.42
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.866,
-   "end": 0.92
+   "start": 1.42,
+   "end": 1.474
   },
   {
    "word": 2,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.92,
-   "end": 0.998
+   "start": 1.474,
+   "end": 1.55
   },
   {
    "word": 3,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 1.052,
-   "end": 1.131
+   "start": 1.63,
+   "end": 1.679
   },
   {
    "word": 3,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 1.131,
-   "end": 1.213
+   "start": 1.679,
+   "end": 1.73
   },
   {
    "word": 4,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 1.267,
-   "end": 1.307
+   "start": 1.79,
+   "end": 1.867
   },
   {
    "word": 4,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 1.307,
-   "end": 1.39
+   "start": 1.867,
+   "end": 2.033
   },
   {
    "word": 4,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 1.39,
-   "end": 1.429
+   "start": 2.033,
+   "end": 2.11
   }
  ],
  "closures": 1,
@@ -202,5 +202,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.58.wav"
 }

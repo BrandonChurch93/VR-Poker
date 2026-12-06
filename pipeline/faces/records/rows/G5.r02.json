@@ -2,15 +2,15 @@
  "id": "G5.r02",
  "man": "Vince",
  "route": "pulses",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.76,
+ "frames": 47,
  "timing": {
-  "from": "silent",
+  "from": "pulses",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/G5.r02.json",
+  "sha": "ec901c435a5ea0ba"
  },
  "lead": {
   "seconds": 0,
@@ -27,7 +27,7 @@
    "sound": "sound",
    "size": 0.5,
    "from": 1,
-   "to": 71,
+   "to": 45,
    "pulses": 1
   }
  ],
@@ -41,5 +41,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/G5.r02.wav"
 }

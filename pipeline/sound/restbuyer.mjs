@@ -4,9 +4,11 @@
 // credential; its ledger row; the take measured outside the wrapper (no call); the cuts that passed shipped into the
 // two sets (no call); the gate's table; a commit; main fetched and merged; a push. Only then the next call.
 //
-//   SOUND_CREDENTIAL=<handle of the saved credential> node pipeline/sound/restbuyer.mjs --calls <n> [--minutes <m>] [--until <job credits>] [--second]
+//   SOUND_CREDENTIAL=<handle of the saved credential> node pipeline/sound/restbuyer.mjs --calls <n> [--minutes <m>] [--until <job credits>] [--mark <job credits>] [--second]
 //
 // --until: the run stops once the job's charged credits reach this number (the lead is written to there).
+// --mark: the run stops BEFORE a unit whose planned credits would carry the job past this number (B997 (3)); the
+//   plan's number is read against the mark before the call. A unit that ends exactly on the mark is bought.
 // --second: the second pass. Only when no unit of the first pass that fits is left: each unit whose one take missed
 //   a check is bought once more, once. A unit that misses twice is set aside and named (B514).
 // The key is never seen here: `pplx credentials run <handle> -- node pipeline/sound/sound.mjs ...` adds it on the way out.
@@ -20,7 +22,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { readLedger, runningTotal, num } from "./lib/ledger.mjs";
-import { REST9, isRest9Row, rest9Charged, restWalk, secondWhy, secondWhySetting, secondWhyKit, secondNowOrder, firstShips, kitRemakeOf, secondWhyKitNow, tagWordsHeard } from "./lib/rest.mjs";
+import { REST9, isRest9Row, rest9Charged, restWalk, secondWhy, secondWhySetting, secondWhyKit, secondNowOrder, firstShips, kitRemakeOf, secondWhyKitNow, tagWordsHeard, OWN_GATE, ownGateDue } from "./lib/rest.mjs";
 import { restNow } from "./restplan.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -36,6 +38,9 @@ if (!handle && !dryDir) {
 const maxCalls = Number(flag("calls", 1));
 const until = Date.now() + Number(flag("minutes", 9)) * 60000;
 const untilCredits = flag("until") ? Number(flag("until")) : Infinity;
+// The lead's mail B997 (3), Dec 5, 2026, 12:58 PM MT: "the loop stops BEFORE a unit whose planned charge would carry
+// Job 3 past the mark: read the plan's number against the mark before the call, not the log after it."
+const markCredits = flag("mark") ? Number(flag("mark")) : Infinity;
 const secondPass = flag("second") === true;
 const branch = "agent/pipeline-sound";
 const cap = JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8")).elevenlabs.cap;
@@ -51,13 +56,35 @@ const sound = (...a) => sh("node", ["pipeline/sound/sound.mjs", ...a]);
 const TRAILER = "Co-authored-by: Perplexity <noreply@perplexity.ai>";
 
 let calls = 0;
+// B1082 (3): the units committed since the last push. A run that starts with commits not pushed counts them as one.
+let unpushed = !dryDir && git("rev-parse", "HEAD").stdout.trim() !== git("rev-parse", `origin/${branch}`).stdout.trim() ? 1 : 0;
+let gating = false;
 const stop = (why, code = 0) => {
+  // What is committed and not pushed is tested and pushed before the run ends (never over a tree that is not clean).
+  if (!dryDir && !gating && ownGateDue({ unpushed, stopping: true })) {
+    if (git("status", "--short").stdout.trim()) console.log(`NOT PUSHED: ${unpushed} unit${unpushed === 1 ? "" : "s"} committed on this machine only; the work tree is not clean, so my test files were not run (${OWN_GATE.rule}).`);
+    else ownGateAndPush();
+  }
   const ledger = readLedger(ledgerFile);
   console.log(`STOPPED, ${mt()}: ${why}. Calls made in this run: ${calls}. This job: ${rest9Charged(ledger)} of ${REST9.ceiling}. Ledger: ${runningTotal(ledger)} of ${cap}. Branch ${branch} at ${git("rev-parse", "HEAD").stdout.trim()}.`);
   process.exit(code);
 };
 const missedOf = (note) => (/check not passed: ([^;]*)/.exec(note.slice(Math.max(0, note.lastIndexOf("check not passed")))) ?? [])[1] ?? "a machine check";
 const PINNED_TESTS = ["tests/talk.wordtimes.test.ts", "tests/livesound.listread.test.ts"];
+// The lead's mail B1082 (3): my own test files that read what a unit writes, then the push; a failed file pushes nothing.
+const ownGateAndPush = () => {
+  gating = true;
+  const files = fs.readdirSync(path.join(root, "tests")).filter((n) => OWN_GATE.files.test(n)).sort().map((n) => `tests/${n}`);
+  const from = Date.now();
+  const t = sh("npx", ["vitest", "run", ...files]);
+  log(`---- ${mt()} my own test files that read what a unit writes: ${files.length} files, exit ${t.status}, ${Math.round((Date.now() - from) / 1000)} s, over ${unpushed} unit${unpushed === 1 ? "" : "s"} not pushed (${OWN_GATE.rule})\n${String(t.stdout || "").split("\n").filter((l) => /Test Files|Tests |Duration|FAIL|×/.test(l)).join("\n")}`);
+  if (t.status !== 0) stop(`my own test files do not read 0 failed (exit ${t.status}): NOTHING IS PUSHED; ${unpushed} unit${unpushed === 1 ? "" : "s"} committed on this machine only; the lead is told at once (${OWN_GATE.rule})`, 28);
+  const p = git("push", "-q", "origin", branch);
+  if (p.status !== 0) stop(`the push failed: ${(p.stderr || "").slice(0, 300)}`, 15);
+  log(`---- ${mt()} pushed ${git("rev-parse", "HEAD").stdout.trim()}`);
+  unpushed = 0;
+  gating = false;
+};
 const says = (note) => (note.lastIndexOf("check not passed") > note.lastIndexOf("checks passed") ? "not passed" : note.includes("checks passed") ? "passed" : "not measured");
 
 for (;;) {
@@ -119,11 +146,13 @@ for (;;) {
     if (unit) second = secondWhy({ unit, missed: missedOf(mine(unit.key).pop().note), lines: now.lines });
   }
   if (!unit) stop(secondPass ? "no unit of the first pass and no second take fits what is left of the ceiling" : `no unit of the first pass fits what is left of the ceiling (${REST9.ceiling - charged} credits); held ${walk.held.length}, spoken in no night ${walk.unplayed.length}, over the ceiling ${walk.over.length}`);
-  // B827 (2): "Stop when the next unit does not fit": no smaller unit further down the order is bought in its place.
+  // B1082 (4), Dec 5, 2026: "a unit that does not fit skipped for the next that fits" (until then B827 (2) stopped
+  // the run at the first unit of the order that did not fit).
   const firstOver = walk.over[0] ?? null;
-  if (unit && unit === walk.buy[0] && firstOver && now.units.indexOf(firstOver) < now.units.indexOf(unit)) stop(`the order's next unit ${firstOver.key} is planned at ${firstOver.credits} credits and ${REST9.ceiling - charged} are left of the ceiling of ${REST9.ceiling}: it does not fit, and no smaller unit after it is bought in its place (${REST9.kitRemake.rule})`);
+  if (unit && unit === walk.buy[0] && firstOver && now.units.indexOf(firstOver) < now.units.indexOf(unit)) log(`---- ${mt()} ${firstOver.key} is planned at ${firstOver.credits} credits and ${REST9.ceiling - charged} are left of the ceiling of ${REST9.ceiling}: it does not fit and is skipped for the next that fits, ${unit.key} at ${unit.credits} (the lead's mail B1082 (4), Dec 5, 2026)`);
   // B827 (2): "THE LEDGER NEVER OVER 23,000 BY JOB 3".
   if (runningTotal(ledger) + unit.credits > REST9.ledgerMax) stop(`${unit.key} is planned at ${unit.credits} credits and the ledger stands at ${runningTotal(ledger)}: with it the ledger would pass ${REST9.ledgerMax} (the lead's mail B827 (2))`);
+  if (charged + unit.credits > markCredits) stop(`${unit.key} is planned at ${unit.credits} credits and the job has ${charged} charged: with it the job would pass the mark of ${markCredits} given to this run, so the unit is not begun and no call is made (the lead's mail B997 (3))`);
   if (dryDir && !dryPlan.answers?.[unit.key]) stop(`the dry run holds no made-up answer for the order's next unit ${unit.key}`, 19);
   if (!dryDir && git("status", "--short").stdout.trim()) stop("the work tree is not clean before a paid call: the last call's files are committed and pushed first", 11);
 
@@ -221,8 +250,9 @@ for (;;) {
       const tsc = sh("npx", ["tsc", "--noEmit"]);
       if (tsc.status !== 0) stop(`tsc is not 0 after the merge of main (exit ${tsc.status}): nothing is pushed`, 15);
     }
-    const p = git("push", "-q", "origin", branch);
-    if (p.status !== 0) stop(`the push failed: ${(p.stderr || "").slice(0, 300)}`, 15);
+    unpushed += 1;
+    if (ownGateDue({ unpushed })) ownGateAndPush();
+    else log(`---- ${mt()} committed, not pushed yet: ${unpushed} of ${OWN_GATE.every} units since the last push (${OWN_GATE.rule})`);
   }
   console.log(`${dryDir ? "DRY, no call | " : ""}${mt()} | ${unit.key}${unit.how === "scene" ? ` (${unit.ids.length} rows, kept ${unit.keep.length})` : ""}${second ? " SECOND" : ""} | planned ${row.planned_credits} charged ${row.credits_charged} | job ${job} | total ${total} | ${verdict}${firstNote}${shipNote} | call ${callSeconds.toFixed(0)} s, all ${((Date.now() - started) / 1000).toFixed(0)} s`);
   // What stops the buying.

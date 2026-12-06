@@ -170,10 +170,10 @@
   },
   "Donnie": {
     "rough": {
-      "head": "a6e1c42756704c7aa1c0a6d23c53a0f2d0eda8b81868fba788b7861e1ed6e229",
+      "head": "e794dacc52a3e6b4784f066ed030c6fcc488f3edc3566003a0b885b9f7c921e7",
       "lipsInHeadMm": [
         -1.1,
-        -90.2,
+        -90.3,
         111.9
       ],
       "eyesM": [
@@ -193,7 +193,7 @@
       ],
       "sips": {
         "donnie.action.sip.1": {
-          "step": 16,
+          "step": 19,
           "rimLowestToLipsMm": 0.1,
           "rimNearestToLipsMm": 0.1,
           "tiltDeg": 50,
@@ -222,7 +222,7 @@
           ]
         },
         "donnie.action.sip.2": {
-          "step": 15,
+          "step": 18,
           "rimLowestToLipsMm": 0.1,
           "rimNearestToLipsMm": 0.1,
           "tiltDeg": 50,
@@ -251,7 +251,7 @@
           ]
         },
         "donnie.action.sip.3": {
-          "step": 19,
+          "step": 18,
           "rimLowestToLipsMm": 0.1,
           "rimNearestToLipsMm": 0.1,
           "tiltDeg": 50,
@@ -282,10 +282,10 @@
       }
     },
     "film": {
-      "head": "c0e0dcb1f4c82402d1447caddd34a29d2c7748cdf77350684bef43ddb67db3e1",
+      "head": "717511d4505ec056528cfe9789b74b2b0d94910aa71d8e9328cda9f57a9dce2f",
       "lipsInHeadMm": [
         -1.4,
-        -90.1,
+        -90,
         111.8
       ],
       "eyesM": [
@@ -296,12 +296,12 @@
       "lipsAtHomeM": [
         -0.0013,
         -0.1274,
-        1.1414
+        1.1415
       ],
       "lipsFromEyesM": [
         -0.0007,
         -0.0158,
-        -0.1072
+        -0.1071
       ],
       "sips": {
         "donnie.action.sip.1": {
@@ -315,7 +315,7 @@
           "lipsM": [
             0.0012,
             -0.1586,
-            1.1942
+            1.1943
           ],
           "rimLowestM": [
             0.0013,
@@ -330,7 +330,7 @@
           "moveM": [
             -0.0001,
             0,
-            0
+            0.0001
           ]
         },
         "donnie.action.sip.2": {
@@ -344,7 +344,7 @@
           "lipsM": [
             0.0012,
             -0.1586,
-            1.1942
+            1.1943
           ],
           "rimLowestM": [
             0.0013,
@@ -359,7 +359,7 @@
           "moveM": [
             -0.0001,
             0,
-            0
+            0.0001
           ]
         },
         "donnie.action.sip.3": {
@@ -373,7 +373,7 @@
           "lipsM": [
             0.0012,
             -0.1586,
-            1.1942
+            1.1943
           ],
           "rimLowestM": [
             0.0013,
@@ -388,7 +388,7 @@
           "moveM": [
             -0.0001,
             0,
-            0
+            0.0001
           ]
         }
       }

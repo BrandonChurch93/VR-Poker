@@ -2,19 +2,19 @@
  "id": "H1.11",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.4,
- "frames": 85,
+ "silent": false,
+ "seconds": 1.44,
+ "frames": 87,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.H1.11.timing.passed",
+  "file": "public/audio/opus/voice/H1.11.json",
+  "sha": "80a91031f24f6b03"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -23,28 +23,28 @@
    "sounds": "Y UW1",
    "from": "dictionary",
    "start": 0.08,
-   "end": 0.233
+   "end": 0.24
   },
   {
    "word": "missed",
    "sounds": "M IH1 S T",
    "from": "dictionary",
-   "start": 0.284,
-   "end": 0.59
+   "start": 0.32,
+   "end": 0.52
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.64,
-   "end": 0.793
+   "start": 0.52,
+   "end": 0.62
   },
   {
    "word": "glass",
    "sounds": "G L AE1 S",
    "from": "dictionary",
-   "start": 0.844,
-   "end": 1.099
+   "start": 0.64,
+   "end": 1.2
   }
  ],
  "sounds": [
@@ -53,96 +53,96 @@
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.124
+   "start": 0.018,
+   "end": 0.126
   },
   {
    "word": 0,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.124,
-   "end": 0.233
+   "start": 0.126,
+   "end": 0.24
   },
   {
    "word": 1,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.284,
-   "end": 0.345
+   "start": 0.32,
+   "end": 0.36
   },
   {
    "word": 1,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.345,
-   "end": 0.46
+   "start": 0.36,
+   "end": 0.435
   },
   {
    "word": 1,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.46,
-   "end": 0.536
+   "start": 0.435,
+   "end": 0.485
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.536,
-   "end": 0.59
+   "start": 0.485,
+   "end": 0.52
   },
   {
    "word": 2,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.64,
-   "end": 0.715
+   "start": 0.52,
+   "end": 0.569
   },
   {
    "word": 2,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.715,
-   "end": 0.793
+   "start": 0.569,
+   "end": 0.62
   },
   {
    "word": 3,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.844,
-   "end": 0.89
+   "start": 0.64,
+   "end": 0.741
   },
   {
    "word": 3,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.89,
-   "end": 0.936
+   "start": 0.741,
+   "end": 0.841
   },
   {
    "word": 3,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.936,
-   "end": 1.034
+   "start": 0.841,
+   "end": 1.056
   },
   {
    "word": 3,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 1.034,
-   "end": 1.099
+   "start": 1.056,
+   "end": 1.2
   }
  ],
  "closures": 1,
@@ -161,5 +161,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/H1.11.wav"
 }

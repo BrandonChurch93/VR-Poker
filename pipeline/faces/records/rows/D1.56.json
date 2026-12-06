@@ -2,19 +2,19 @@
  "id": "D1.56",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 2.4,
- "frames": 145,
+ "silent": false,
+ "seconds": 2.58,
+ "frames": 156,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.56.timing.passed",
+  "file": "public/audio/opus/voice/D1.56.json",
+  "sha": "862a0a741039e9dc"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,57 +22,57 @@
    "word": "Kid",
    "sounds": "K IH1 D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.253
+   "start": 0.06,
+   "end": 0.302
   },
   {
    "word": "your",
    "sounds": "Y AO1 R",
    "from": "dictionary",
-   "start": 0.368,
-   "end": 0.597
+   "start": 0.746,
+   "end": 0.896
   },
   {
    "word": "mother's",
    "sounds": "M AH1 DH ER0 Z",
    "from": "dictionary",
-   "start": 0.655,
-   "end": 1.115
+   "start": 0.947,
+   "end": 1.25
   },
   {
    "word": "got",
    "sounds": "G AA1 T",
    "from": "dictionary",
-   "start": 1.172,
-   "end": 1.345
+   "start": 1.31,
+   "end": 1.492
   },
   {
    "word": "me",
    "sounds": "M IY1",
    "from": "dictionary",
-   "start": 1.402,
-   "end": 1.518
+   "start": 1.552,
+   "end": 1.652
   },
   {
    "word": "on",
    "sounds": "AA1 N",
    "from": "dictionary",
-   "start": 1.575,
-   "end": 1.69
+   "start": 1.693,
+   "end": 1.793
   },
   {
    "word": "a",
    "sounds": "AH0",
    "from": "dictionary",
-   "start": 1.748,
-   "end": 1.805
+   "start": 1.814,
+   "end": 1.864
   },
   {
    "word": "diet",
    "sounds": "D AY1 AH0 T",
    "from": "dictionary",
-   "start": 1.862,
-   "end": 2.093
+   "start": 1.995,
+   "end": 2.378
   }
  ],
  "sounds": [
@@ -81,184 +81,184 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.122
+   "start": 0,
+   "end": 0.118
   },
   {
    "word": 0,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.122,
-   "end": 0.211
+   "start": 0.118,
+   "end": 0.244
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.211,
-   "end": 0.253
+   "start": 0.244,
+   "end": 0.302
   },
   {
    "word": 1,
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.368,
-   "end": 0.417
+   "start": 0.684,
+   "end": 0.778
   },
   {
    "word": 1,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.417,
-   "end": 0.54
+   "start": 0.778,
+   "end": 0.859
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.54,
-   "end": 0.597
+   "start": 0.859,
+   "end": 0.896
   },
   {
    "word": 2,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.655,
-   "end": 0.724
+   "start": 0.947,
+   "end": 0.992
   },
   {
    "word": 2,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.724,
-   "end": 0.853
+   "start": 0.992,
+   "end": 1.077
   },
   {
    "word": 2,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.853,
-   "end": 0.939
+   "start": 1.077,
+   "end": 1.134
   },
   {
    "word": 2,
    "sound": "ER0",
    "closed": false,
    "teeth": false,
-   "start": 0.939,
-   "end": 1.029
+   "start": 1.134,
+   "end": 1.193
   },
   {
    "word": 2,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 1.029,
-   "end": 1.115
+   "start": 1.193,
+   "end": 1.25
   },
   {
    "word": 3,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 1.172,
-   "end": 1.214
+   "start": 1.31,
+   "end": 1.354
   },
   {
    "word": 3,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 1.214,
-   "end": 1.303
+   "start": 1.354,
+   "end": 1.448
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.303,
-   "end": 1.345
+   "start": 1.448,
+   "end": 1.492
   },
   {
    "word": 4,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.402,
-   "end": 1.443
+   "start": 1.552,
+   "end": 1.587
   },
   {
    "word": 4,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 1.443,
-   "end": 1.518
+   "start": 1.587,
+   "end": 1.652
   },
   {
    "word": 5,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 1.575,
-   "end": 1.65
+   "start": 1.693,
+   "end": 1.758
   },
   {
    "word": 5,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.65,
-   "end": 1.69
+   "start": 1.758,
+   "end": 1.793
   },
   {
    "word": 6,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 1.748,
-   "end": 1.805
+   "start": 1.814,
+   "end": 1.864
   },
   {
    "word": 7,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 1.862,
-   "end": 1.9
+   "start": 1.995,
+   "end": 2.057
   },
   {
    "word": 7,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 1.9,
-   "end": 2
+   "start": 2.057,
+   "end": 2.224
   },
   {
    "word": 7,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 2,
-   "end": 2.055
+   "start": 2.224,
+   "end": 2.316
   },
   {
    "word": 7,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 2.055,
-   "end": 2.093
+   "start": 2.316,
+   "end": 2.378
   }
  ],
  "closures": 2,
@@ -268,7 +268,7 @@
  "leanedOn": [
   "Kid",
   "mother's",
-  "diet"
+  "got"
  ],
  "mood": [
   [
@@ -277,7 +277,10 @@
    0.5
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+ ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.56.wav"
 }

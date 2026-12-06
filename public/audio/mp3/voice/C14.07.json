@@ -1,0 +1,156 @@
+{
+ "id": "C14.07",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "C14.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C14.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[quiet, flat] The jacket. No.",
+ "scene": {
+  "file": "audio/voice/source/C14.07.take1.wav",
+  "start": 0.08,
+  "end": 1.95
+ },
+ "seconds": 1.87,
+ "words": {
+  "start": 0,
+  "end": 2
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "T",
+   "start": 0.06,
+   "end": 0.08
+  },
+  {
+   "c": "h",
+   "start": 0.08,
+   "end": 0.121
+  },
+  {
+   "c": "e",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.221
+  },
+  {
+   "c": "j",
+   "start": 0.221,
+   "end": 0.362
+  },
+  {
+   "c": "a",
+   "start": 0.362,
+   "end": 0.382
+  },
+  {
+   "c": "c",
+   "start": 0.382,
+   "end": 0.462
+  },
+  {
+   "c": "k",
+   "start": 0.462,
+   "end": 0.543
+  },
+  {
+   "c": "e",
+   "start": 0.543,
+   "end": 0.603
+  },
+  {
+   "c": "t",
+   "start": 0.603,
+   "end": 0.623
+  },
+  {
+   "c": ".",
+   "start": 0.623,
+   "end": 0.623
+  },
+  {
+   "c": " ",
+   "start": 0.623,
+   "end": 1.367
+  },
+  {
+   "c": "N",
+   "start": 1.367,
+   "end": 1.528
+  },
+  {
+   "c": "o",
+   "start": 1.528,
+   "end": 1.548
+  },
+  {
+   "c": ".",
+   "start": 1.548,
+   "end": 1.548
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.06,
+   "end": 0.141
+  },
+  {
+   "w": "jacket.",
+   "start": 0.221,
+   "end": 0.623
+  },
+  {
+   "w": "No.",
+   "start": 1.367,
+   "end": 1.548
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0b25feda98110e58",
+  "sound": {
+   "from": 0.03,
+   "to": 1.75
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "The",
+    "by": 0.06,
+    "timing": 0,
+    "tool": 0.06
+   },
+   "end": {
+    "w": "jacket.",
+    "by": 0.097,
+    "timing": 0.72,
+    "tool": 0.623
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "The"
+  ]
+ }
+}

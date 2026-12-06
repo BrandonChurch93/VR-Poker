@@ -2,13 +2,13 @@
 
 MADE BY A TOOL: `node pipeline/sound/partslist.mjs --write`. It reads `parts/PARTS.json` (unit `sound`) and `public/audio/manifest.json` and looks for every file on the disk. No call is made. "Own file" means: the manifest names the row and every file of every piece is there in both sets. It says nothing of how a file sounds.
 
-Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 519. Without: 264.
+Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 692. Without: 91.
 
 | group | rows | own file | none |
 |---|---|---|---|
 | sound | 132 | 130 | 2 |
 | music | 5 | 5 | 0 |
-| voice | 645 | 384 | 261 |
+| voice | 645 | 557 | 88 |
 | mix | 1 | 0 | 1 |
 
 ## Rows with their own file
@@ -162,7 +162,9 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.A3.02 | 1 | public/audio/opus/voice/A3.02.ogg |
 | sound.voice.A3.07 | 1 | public/audio/opus/voice/A3.07.ogg |
 | sound.voice.A3.10 | 1 | public/audio/opus/voice/A3.10.ogg |
+| sound.voice.A3.13 | 1 | public/audio/opus/voice/A3.13.ogg |
 | sound.voice.A3.16 | 1 | public/audio/opus/voice/A3.16.ogg |
+| sound.voice.A3.19 | 1 | public/audio/opus/voice/A3.19.ogg |
 | sound.voice.A4.03 | 1 | public/audio/opus/voice/A4.03.ogg |
 | sound.voice.A4.07 | 1 | public/audio/opus/voice/A4.07.ogg |
 | sound.voice.A4.09 | 1 | public/audio/opus/voice/A4.09.ogg |
@@ -195,6 +197,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.A6.11 | 1 | public/audio/opus/voice/A6.11.ogg |
 | sound.voice.A6.12 | 1 | public/audio/opus/voice/A6.12.ogg |
 | sound.voice.A6.15 | 1 | public/audio/opus/voice/A6.15.ogg |
+| sound.voice.A6.16 | 1 | public/audio/opus/voice/A6.16.ogg |
 | sound.voice.A6.18 | 1 | public/audio/opus/voice/A6.18.ogg |
 | sound.voice.A6.22 | 1 | public/audio/opus/voice/A6.22.ogg |
 | sound.voice.A6.23 | 1 | public/audio/opus/voice/A6.23.ogg |
@@ -231,6 +234,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.A7.13 | 1 | public/audio/opus/voice/A7.13.ogg |
 | sound.voice.A7.14 | 1 | public/audio/opus/voice/A7.14.ogg |
 | sound.voice.A7.19 | 1 | public/audio/opus/voice/A7.19.ogg |
+| sound.voice.A7.21 | 1 | public/audio/opus/voice/A7.21.ogg |
 | sound.voice.A8.01 | 1 | public/audio/opus/voice/A8.01.ogg |
 | sound.voice.A8.03 | 1 | public/audio/opus/voice/A8.03.ogg |
 | sound.voice.A8.05 | 1 | public/audio/opus/voice/A8.05.ogg |
@@ -238,6 +242,8 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.A8.09 | 1 | public/audio/opus/voice/A8.09.ogg |
 | sound.voice.A8.10 | 1 | public/audio/opus/voice/A8.10.ogg |
 | sound.voice.A8.11 | 1 | public/audio/opus/voice/A8.11.ogg |
+| sound.voice.A8.12 | 1 | public/audio/opus/voice/A8.12.ogg |
+| sound.voice.A8.13 | 1 | public/audio/opus/voice/A8.13.ogg |
 | sound.voice.A9.01 | 1 | public/audio/opus/voice/A9.01.ogg |
 | sound.voice.A9.03 | 1 | public/audio/opus/voice/A9.03.ogg |
 | sound.voice.A9.05 | 1 | public/audio/opus/voice/A9.05.ogg |
@@ -250,6 +256,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.A9.20 | 1 | public/audio/opus/voice/A9.20.ogg |
 | sound.voice.A9.22 | 1 | public/audio/opus/voice/A9.22.ogg |
 | sound.voice.A9.24 | 1 | public/audio/opus/voice/A9.24.ogg |
+| sound.voice.A9.25 | 1 | public/audio/opus/voice/A9.25.ogg |
 | sound.voice.A9.26 | 1 | public/audio/opus/voice/A9.26.ogg |
 | sound.voice.A9.27 | 1 | public/audio/opus/voice/A9.27.ogg |
 | sound.voice.A9.28 | 1 | public/audio/opus/voice/A9.28.ogg |
@@ -260,6 +267,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.A9.33 | 1 | public/audio/opus/voice/A9.33.ogg |
 | sound.voice.A9.34 | 1 | public/audio/opus/voice/A9.34.ogg |
 | sound.voice.A9.35 | 1 | public/audio/opus/voice/A9.35.ogg |
+| sound.voice.A9.36 | 1 | public/audio/opus/voice/A9.36.ogg |
 | sound.voice.A10.01 | 1 | public/audio/opus/voice/A10.01.ogg |
 | sound.voice.A10.06 | 1 | public/audio/opus/voice/A10.06.ogg |
 | sound.voice.A10.08 | 1 | public/audio/opus/voice/A10.08.ogg |
@@ -268,9 +276,12 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.A10.20 | 1 | public/audio/opus/voice/A10.20.ogg |
 | sound.voice.A10.22 | 1 | public/audio/opus/voice/A10.22.ogg |
 | sound.voice.A10.22a | 1 | public/audio/opus/voice/A10.22a.ogg |
+| sound.voice.A10.23 | 1 | public/audio/opus/voice/A10.23.ogg |
 | sound.voice.A10.27 | 1 | public/audio/opus/voice/A10.27.ogg |
 | sound.voice.A10.30 | 1 | public/audio/opus/voice/A10.30.ogg |
 | sound.voice.A10.34 | 1 | public/audio/opus/voice/A10.34.ogg |
+| sound.voice.A10.35 | 1 | public/audio/opus/voice/A10.35.ogg |
+| sound.voice.A10.37 | 1 | public/audio/opus/voice/A10.37.ogg |
 | sound.voice.A10.38 | 1 | public/audio/opus/voice/A10.38.ogg |
 | sound.voice.A10.39 | 1 | public/audio/opus/voice/A10.39.ogg |
 | sound.voice.A10.41 | 1 | public/audio/opus/voice/A10.41.ogg |
@@ -304,19 +315,39 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.B2.12 | 1 | public/audio/opus/voice/B2.12.ogg |
 | sound.voice.B2.13 | 1 | public/audio/opus/voice/B2.13.ogg |
 | sound.voice.B2.14 | 1 | public/audio/opus/voice/B2.14.ogg |
+| sound.voice.B2.15 | 1 | public/audio/opus/voice/B2.15.ogg |
 | sound.voice.B3.01 | 1 | public/audio/opus/voice/B3.01.ogg |
 | sound.voice.B3.07 | 1 | public/audio/opus/voice/B3.07.ogg |
 | sound.voice.B3.09 | 1 | public/audio/opus/voice/B3.09.ogg |
+| sound.voice.B4.07 | 1 | public/audio/opus/voice/B4.07.ogg |
+| sound.voice.B5.01 | 1 | public/audio/opus/voice/B5.01.ogg |
+| sound.voice.B5.02 | 1 | public/audio/opus/voice/B5.02.ogg |
 | sound.voice.B5.04 | 1 | public/audio/opus/voice/B5.04.ogg |
 | sound.voice.B5.07 | 1 | public/audio/opus/voice/B5.07.ogg |
+| sound.voice.B5.09 | 1 | public/audio/opus/voice/B5.09.ogg |
 | sound.voice.B6.01 | 1 | public/audio/opus/voice/B6.01.ogg |
 | sound.voice.B6.04 | 1 | public/audio/opus/voice/B6.04.ogg |
 | sound.voice.B6.06 | 1 | public/audio/opus/voice/B6.06.ogg |
 | sound.voice.B6.08 | 1 | public/audio/opus/voice/B6.08.ogg |
 | sound.voice.B7.01 | 1 | public/audio/opus/voice/B7.01.ogg |
+| sound.voice.B7.03 | 1 | public/audio/opus/voice/B7.03.ogg |
+| sound.voice.B7.07 | 1 | public/audio/opus/voice/B7.07.ogg |
+| sound.voice.B7.11 | 1 | public/audio/opus/voice/B7.11.ogg |
+| sound.voice.B7.16 | 1 | public/audio/opus/voice/B7.16.ogg |
+| sound.voice.B7.17 | 1 | public/audio/opus/voice/B7.17.ogg |
 | sound.voice.B8.01 | 1 | public/audio/opus/voice/B8.01.ogg |
+| sound.voice.B8.03 | 1 | public/audio/opus/voice/B8.03.ogg |
 | sound.voice.B8.06 | 1 | public/audio/opus/voice/B8.06.ogg |
+| sound.voice.B8.10 | 1 | public/audio/opus/voice/B8.10.ogg |
+| sound.voice.B8.11 | 1 | public/audio/opus/voice/B8.11.ogg |
+| sound.voice.B9.01 | 1 | public/audio/opus/voice/B9.01.ogg |
+| sound.voice.B9.04 | 1 | public/audio/opus/voice/B9.04.ogg |
+| sound.voice.B9.05 | 1 | public/audio/opus/voice/B9.05.ogg |
+| sound.voice.B9.06 | 1 | public/audio/opus/voice/B9.06.ogg |
+| sound.voice.B9.07 | 1 | public/audio/opus/voice/B9.07.ogg |
+| sound.voice.B9.11 | 1 | public/audio/opus/voice/B9.11.ogg |
 | sound.voice.B10.01 | 1 | public/audio/opus/voice/B10.01.ogg |
+| sound.voice.B11.02 | 1 | public/audio/opus/voice/B11.02.ogg |
 | sound.voice.B11.05 | 1 | public/audio/opus/voice/B11.05.ogg |
 | sound.voice.B12.04 | 1 | public/audio/opus/voice/B12.04.ogg |
 | sound.voice.B12.05 | 1 | public/audio/opus/voice/B12.05.ogg |
@@ -325,20 +356,42 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.B12.08 | 1 | public/audio/opus/voice/B12.08.ogg |
 | sound.voice.B12.09 | 1 | public/audio/opus/voice/B12.09.ogg |
 | sound.voice.B12.10 | 1 | public/audio/opus/voice/B12.10.ogg |
+| sound.voice.B12.12 | 1 | public/audio/opus/voice/B12.12.ogg |
+| sound.voice.B12.13 | 1 | public/audio/opus/voice/B12.13.ogg |
+| sound.voice.B12.14 | 1 | public/audio/opus/voice/B12.14.ogg |
+| sound.voice.B12.15 | 1 | public/audio/opus/voice/B12.15.ogg |
+| sound.voice.B12.16 | 1 | public/audio/opus/voice/B12.16.ogg |
+| sound.voice.B12.17 | 1 | public/audio/opus/voice/B12.17.ogg |
+| sound.voice.B12.19 | 1 | public/audio/opus/voice/B12.19.ogg |
+| sound.voice.B12.22 | 1 | public/audio/opus/voice/B12.22.ogg |
 | sound.voice.B13.05 | 1 | public/audio/opus/voice/B13.05.ogg |
 | sound.voice.B13.06 | 1 | public/audio/opus/voice/B13.06.ogg |
+| sound.voice.C1.01 | 1 | public/audio/opus/voice/C1.01.ogg |
+| sound.voice.C1.07 | 1 | public/audio/opus/voice/C1.07.ogg |
+| sound.voice.C2.01 | 1 | public/audio/opus/voice/C2.01.ogg |
 | sound.voice.C2.03 | 1 | public/audio/opus/voice/C2.03.ogg |
 | sound.voice.C2.04 | 1 | public/audio/opus/voice/C2.04.ogg |
 | sound.voice.C2.05 | 1 | public/audio/opus/voice/C2.05.ogg |
+| sound.voice.C2.09 | 1 | public/audio/opus/voice/C2.09.ogg |
 | sound.voice.C2.10 | 1 | public/audio/opus/voice/C2.10.ogg |
 | sound.voice.C2.12 | 1 | public/audio/opus/voice/C2.12.ogg |
+| sound.voice.C3.06 | 1 | public/audio/opus/voice/C3.06.ogg |
 | sound.voice.C3.07 | 1 | public/audio/opus/voice/C3.07.ogg |
 | sound.voice.C3.08 | 1 | public/audio/opus/voice/C3.08.ogg |
 | sound.voice.C3.09 | 1 | public/audio/opus/voice/C3.09.ogg |
+| sound.voice.C4.03 | 1 | public/audio/opus/voice/C4.03.ogg |
 | sound.voice.C4.04 | 1 | public/audio/opus/voice/C4.04.ogg |
+| sound.voice.C4.05 | 1 | public/audio/opus/voice/C4.05.ogg |
 | sound.voice.C5.02 | 1 | public/audio/opus/voice/C5.02.ogg |
+| sound.voice.C5.04 | 1 | public/audio/opus/voice/C5.04.ogg |
+| sound.voice.C5.05 | 1 | public/audio/opus/voice/C5.05.ogg |
 | sound.voice.C6.01 | 1 | public/audio/opus/voice/C6.01.ogg |
 | sound.voice.C6.02 | 1 | public/audio/opus/voice/C6.02.ogg |
+| sound.voice.C6.03 | 1 | public/audio/opus/voice/C6.03.ogg |
+| sound.voice.C6.04 | 1 | public/audio/opus/voice/C6.04.ogg |
+| sound.voice.C6.07 | 1 | public/audio/opus/voice/C6.07.ogg |
+| sound.voice.C6.10 | 1 | public/audio/opus/voice/C6.10.ogg |
+| sound.voice.C6.11 | 1 | public/audio/opus/voice/C6.11.ogg |
 | sound.voice.C6.19 | 1 | public/audio/opus/voice/C6.19.ogg |
 | sound.voice.C6.20 | 1 | public/audio/opus/voice/C6.20.ogg |
 | sound.voice.C6.21 | 1 | public/audio/opus/voice/C6.21.ogg |
@@ -353,15 +406,24 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.C8.03 | 1 | public/audio/opus/voice/C8.03.ogg |
 | sound.voice.C8.04 | 1 | public/audio/opus/voice/C8.04.ogg |
 | sound.voice.C8.05 | 1 | public/audio/opus/voice/C8.05.ogg |
+| sound.voice.C8.07 | 1 | public/audio/opus/voice/C8.07.ogg |
+| sound.voice.C9.01 | 1 | public/audio/opus/voice/C9.01.ogg |
+| sound.voice.C9.04 | 1 | public/audio/opus/voice/C9.04.ogg |
+| sound.voice.C10.01 | 1 | public/audio/opus/voice/C10.01.ogg |
+| sound.voice.C10.05 | 1 | public/audio/opus/voice/C10.05.ogg |
+| sound.voice.C10.06 | 1 | public/audio/opus/voice/C10.06.ogg |
+| sound.voice.C10.06a | 1 | public/audio/opus/voice/C10.06a.ogg |
 | sound.voice.C10.07 | 1 | public/audio/opus/voice/C10.07.ogg |
 | sound.voice.C10.10 | 1 | public/audio/opus/voice/C10.10.ogg |
 | sound.voice.C10.11 | 1 | public/audio/opus/voice/C10.11.ogg |
 | sound.voice.C10.12 | 1 | public/audio/opus/voice/C10.12.ogg |
 | sound.voice.C10.13 | 1 | public/audio/opus/voice/C10.13.ogg |
 | sound.voice.C11.01 | 1 | public/audio/opus/voice/C11.01.ogg |
+| sound.voice.C11.04 | 1 | public/audio/opus/voice/C11.04.ogg |
 | sound.voice.C11.05 | 1 | public/audio/opus/voice/C11.05.ogg |
 | sound.voice.C11.06 | 1 | public/audio/opus/voice/C11.06.ogg |
 | sound.voice.C11.08 | 1 | public/audio/opus/voice/C11.08.ogg |
+| sound.voice.C11.10 | 1 | public/audio/opus/voice/C11.10.ogg |
 | sound.voice.C11.14 | 1 | public/audio/opus/voice/C11.14.ogg |
 | sound.voice.C11.15 | 1 | public/audio/opus/voice/C11.15.ogg |
 | sound.voice.C12.01 | 1 | public/audio/opus/voice/C12.01.ogg |
@@ -371,14 +433,32 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.C14.02 | 1 | public/audio/opus/voice/C14.02.ogg |
 | sound.voice.C14.03 | 1 | public/audio/opus/voice/C14.03.ogg |
 | sound.voice.C14.04 | 1 | public/audio/opus/voice/C14.04.ogg |
+| sound.voice.C14.07 | 1 | public/audio/opus/voice/C14.07.ogg |
+| sound.voice.C15.03 | 1 | public/audio/opus/voice/C15.03.ogg |
+| sound.voice.C15.04 | 1 | public/audio/opus/voice/C15.04.ogg |
+| sound.voice.C15.05 | 1 | public/audio/opus/voice/C15.05.ogg |
 | sound.voice.D1.01 | 1 | public/audio/opus/voice/D1.01.ogg |
 | sound.voice.D1.02 | 1 | public/audio/opus/voice/D1.02.ogg |
 | sound.voice.D1.03 | 1 | public/audio/opus/voice/D1.03.ogg |
 | sound.voice.D1.04 | 1 | public/audio/opus/voice/D1.04.ogg |
+| sound.voice.D1.05 | 1 | public/audio/opus/voice/D1.05.ogg |
+| sound.voice.D1.06 | 1 | public/audio/opus/voice/D1.06.ogg |
+| sound.voice.D1.07 | 1 | public/audio/opus/voice/D1.07.ogg |
+| sound.voice.D1.08 | 1 | public/audio/opus/voice/D1.08.ogg |
+| sound.voice.D1.09 | 1 | public/audio/opus/voice/D1.09.ogg |
+| sound.voice.D1.10 | 1 | public/audio/opus/voice/D1.10.ogg |
 | sound.voice.D1.11 | 1 | public/audio/opus/voice/D1.11.ogg |
 | sound.voice.D1.12 | 1 | public/audio/opus/voice/D1.12.ogg |
 | sound.voice.D1.13 | 1 | public/audio/opus/voice/D1.13.ogg |
 | sound.voice.D1.14 | 1 | public/audio/opus/voice/D1.14.ogg |
+| sound.voice.D1.15 | 1 | public/audio/opus/voice/D1.15.ogg |
+| sound.voice.D1.16 | 1 | public/audio/opus/voice/D1.16.ogg |
+| sound.voice.D1.17 | 1 | public/audio/opus/voice/D1.17.ogg |
+| sound.voice.D1.18 | 1 | public/audio/opus/voice/D1.18.ogg |
+| sound.voice.D1.19 | 1 | public/audio/opus/voice/D1.19.ogg |
+| sound.voice.D1.20 | 1 | public/audio/opus/voice/D1.20.ogg |
+| sound.voice.D1.21 | 1 | public/audio/opus/voice/D1.21.ogg |
+| sound.voice.D1.22 | 1 | public/audio/opus/voice/D1.22.ogg |
 | sound.voice.D1.42 | 1 | public/audio/opus/voice/D1.42.ogg |
 | sound.voice.D1.43 | 1 | public/audio/opus/voice/D1.43.ogg |
 | sound.voice.D1.44 | 1 | public/audio/opus/voice/D1.44.ogg |
@@ -405,6 +485,12 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.D1.127 | 1 | public/audio/opus/voice/D1.127.ogg |
 | sound.voice.D1.149 | 1 | public/audio/opus/voice/D1.149.ogg |
 | sound.voice.D1.150 | 1 | public/audio/opus/voice/D1.150.ogg |
+| sound.voice.D1.154 | 1 | public/audio/opus/voice/D1.154.ogg |
+| sound.voice.D1.155 | 1 | public/audio/opus/voice/D1.155.ogg |
+| sound.voice.D1.156 | 1 | public/audio/opus/voice/D1.156.ogg |
+| sound.voice.D1.157 | 1 | public/audio/opus/voice/D1.157.ogg |
+| sound.voice.D1.158 | 1 | public/audio/opus/voice/D1.158.ogg |
+| sound.voice.D1.159 | 1 | public/audio/opus/voice/D1.159.ogg |
 | sound.voice.D2.01 | 1 | public/audio/opus/voice/D2.01.ogg |
 | sound.voice.D2.02 | 1 | public/audio/opus/voice/D2.02.ogg |
 | sound.voice.D2.03 | 1 | public/audio/opus/voice/D2.03.ogg |
@@ -429,6 +515,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.D2.38 | 1 | public/audio/opus/voice/D2.38.ogg |
 | sound.voice.D2.39 | 1 | public/audio/opus/voice/D2.39.ogg |
 | sound.voice.D2.40 | 1 | public/audio/opus/voice/D2.40.ogg |
+| sound.voice.D2.41 | 1 | public/audio/opus/voice/D2.41.ogg |
 | sound.voice.D2.57 | 1 | public/audio/opus/voice/D2.57.ogg |
 | sound.voice.D2.58 | 1 | public/audio/opus/voice/D2.58.ogg |
 | sound.voice.D2.59 | 1 | public/audio/opus/voice/D2.59.ogg |
@@ -489,6 +576,8 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.D4.03 | 1 | public/audio/opus/voice/D4.03.ogg |
 | sound.voice.D4.05 | 1 | public/audio/opus/voice/D4.05.ogg |
 | sound.voice.D5.01 | 1 | public/audio/opus/voice/D5.01.ogg |
+| sound.voice.D5.05 | 1 | public/audio/opus/voice/D5.05.ogg |
+| sound.voice.D5.05a | 1 | public/audio/opus/voice/D5.05a.ogg |
 | sound.voice.D5.08 | 1 | public/audio/opus/voice/D5.08.ogg |
 | sound.voice.D5.08a | 1 | public/audio/opus/voice/D5.08a.ogg |
 | sound.voice.E1.01 | 1 | public/audio/opus/voice/E1.01.ogg |
@@ -514,30 +603,114 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 5
 | sound.voice.E2.02 | 1 | public/audio/opus/voice/E2.02.ogg |
 | sound.voice.E2.03 | 1 | public/audio/opus/voice/E2.03.ogg |
 | sound.voice.E2.04 | 1 | public/audio/opus/voice/E2.04.ogg |
+| sound.voice.E3.02 | 1 | public/audio/opus/voice/E3.02.ogg |
+| sound.voice.E3.04 | 1 | public/audio/opus/voice/E3.04.ogg |
+| sound.voice.E3.07 | 1 | public/audio/opus/voice/E3.07.ogg |
 | sound.voice.E4.04 | 1 | public/audio/opus/voice/E4.04.ogg |
 | sound.voice.E4.05 | 1 | public/audio/opus/voice/E4.05.ogg |
 | sound.voice.E4.06 | 1 | public/audio/opus/voice/E4.06.ogg |
 | sound.voice.E4.07 | 1 | public/audio/opus/voice/E4.07.ogg |
 | sound.voice.E4.08 | 1 | public/audio/opus/voice/E4.08.ogg |
 | sound.voice.E4.09 | 1 | public/audio/opus/voice/E4.09.ogg |
+| sound.voice.E5.01 | 1 | public/audio/opus/voice/E5.01.ogg |
+| sound.voice.E5.02 | 1 | public/audio/opus/voice/E5.02.ogg |
+| sound.voice.E5.04 | 1 | public/audio/opus/voice/E5.04.ogg |
+| sound.voice.E5.09 | 1 | public/audio/opus/voice/E5.09.ogg |
+| sound.voice.E8.01 | 1 | public/audio/opus/voice/E8.01.ogg |
 | sound.voice.E8.02 | 1 | public/audio/opus/voice/E8.02.ogg |
+| sound.voice.E8.05 | 1 | public/audio/opus/voice/E8.05.ogg |
+| sound.voice.E8.06 | 1 | public/audio/opus/voice/E8.06.ogg |
 | sound.voice.E9.01 | 1 | public/audio/opus/voice/E9.01.ogg |
 | sound.voice.E9.03 | 1 | public/audio/opus/voice/E9.03.ogg |
 | sound.voice.E9.04 | 1 | public/audio/opus/voice/E9.04.ogg |
 | sound.voice.E9.05 | 1 | public/audio/opus/voice/E9.05.ogg |
 | sound.voice.F1.03 | 1 | public/audio/opus/voice/F1.03.ogg |
 | sound.voice.F1.04 | 1 | public/audio/opus/voice/F1.04.ogg |
+| sound.voice.F1.18 | 1 | public/audio/opus/voice/F1.18.ogg |
+| sound.voice.F1.19 | 1 | public/audio/opus/voice/F1.19.ogg |
+| sound.voice.F1.20 | 1 | public/audio/opus/voice/F1.20.ogg |
+| sound.voice.F1.22 | 1 | public/audio/opus/voice/F1.22.ogg |
+| sound.voice.F1.23 | 1 | public/audio/opus/voice/F1.23.ogg |
+| sound.voice.F1.24 | 1 | public/audio/opus/voice/F1.24.ogg |
+| sound.voice.F1.25 | 1 | public/audio/opus/voice/F1.25.ogg |
+| sound.voice.F1.26 | 1 | public/audio/opus/voice/F1.26.ogg |
+| sound.voice.F1.27 | 1 | public/audio/opus/voice/F1.27.ogg |
+| sound.voice.F1.29 | 1 | public/audio/opus/voice/F1.29.ogg |
 | sound.voice.F1.31 | 1 | public/audio/opus/voice/F1.31.ogg |
 | sound.voice.F1.32 | 1 | public/audio/opus/voice/F1.32.ogg |
 | sound.voice.F1.33 | 1 | public/audio/opus/voice/F1.33.ogg |
 | sound.voice.F1.34 | 1 | public/audio/opus/voice/F1.34.ogg |
 | sound.voice.F1.35 | 1 | public/audio/opus/voice/F1.35.ogg |
+| sound.voice.G1.02 | 1 | public/audio/opus/voice/G1.02.ogg |
+| sound.voice.G2.04 | 1 | public/audio/opus/voice/G2.04.ogg |
+| sound.voice.G2.05 | 1 | public/audio/opus/voice/G2.05.ogg |
+| sound.voice.G2.06 | 1 | public/audio/opus/voice/G2.06.ogg |
+| sound.voice.G2.07 | 1 | public/audio/opus/voice/G2.07.ogg |
+| sound.voice.G2.08 | 1 | public/audio/opus/voice/G2.08.ogg |
+| sound.voice.G3.01 | 1 | public/audio/opus/voice/G3.01.ogg |
+| sound.voice.G3.02 | 1 | public/audio/opus/voice/G3.02.ogg |
+| sound.voice.G3.03 | 1 | public/audio/opus/voice/G3.03.ogg |
+| sound.voice.G3.05 | 1 | public/audio/opus/voice/G3.05.ogg |
+| sound.voice.G3.06 | 1 | public/audio/opus/voice/G3.06.ogg |
+| sound.voice.G3.07 | 1 | public/audio/opus/voice/G3.07.ogg |
+| sound.voice.G3.09 | 1 | public/audio/opus/voice/G3.09.ogg |
+| sound.voice.G3.10 | 1 | public/audio/opus/voice/G3.10.ogg |
+| sound.voice.G3.11 | 1 | public/audio/opus/voice/G3.11.ogg |
+| sound.voice.G3.15 | 1 | public/audio/opus/voice/G3.15.ogg |
+| sound.voice.G3.16 | 1 | public/audio/opus/voice/G3.16.ogg |
+| sound.voice.G3.17 | 1 | public/audio/opus/voice/G3.17.ogg |
+| sound.voice.G3.18 | 1 | public/audio/opus/voice/G3.18.ogg |
+| sound.voice.G3.19 | 1 | public/audio/opus/voice/G3.19.ogg |
+| sound.voice.G3.20 | 1 | public/audio/opus/voice/G3.20.ogg |
+| sound.voice.G3.21 | 1 | public/audio/opus/voice/G3.21.ogg |
+| sound.voice.G3.22 | 1 | public/audio/opus/voice/G3.22.ogg |
+| sound.voice.G3.23 | 1 | public/audio/opus/voice/G3.23.ogg |
+| sound.voice.G4.01 | 1 | public/audio/opus/voice/G4.01.ogg |
+| sound.voice.G4.02 | 1 | public/audio/opus/voice/G4.02.ogg |
+| sound.voice.G4.04 | 1 | public/audio/opus/voice/G4.04.ogg |
+| sound.voice.G4.05 | 1 | public/audio/opus/voice/G4.05.ogg |
+| sound.voice.G4.06 | 1 | public/audio/opus/voice/G4.06.ogg |
+| sound.voice.G4.07 | 1 | public/audio/opus/voice/G4.07.ogg |
+| sound.voice.G4.08 | 1 | public/audio/opus/voice/G4.08.ogg |
+| sound.voice.G4.09 | 1 | public/audio/opus/voice/G4.09.ogg |
+| sound.voice.G4.10 | 1 | public/audio/opus/voice/G4.10.ogg |
+| sound.voice.G4.11 | 1 | public/audio/opus/voice/G4.11.ogg |
+| sound.voice.G4.12 | 1 | public/audio/opus/voice/G4.12.ogg |
+| sound.voice.G4.13 | 1 | public/audio/opus/voice/G4.13.ogg |
+| sound.voice.G4.14 | 1 | public/audio/opus/voice/G4.14.ogg |
+| sound.voice.G4.15 | 1 | public/audio/opus/voice/G4.15.ogg |
+| sound.voice.G4.16 | 1 | public/audio/opus/voice/G4.16.ogg |
+| sound.voice.G4.17 | 1 | public/audio/opus/voice/G4.17.ogg |
+| sound.voice.G4.20 | 1 | public/audio/opus/voice/G4.20.ogg |
+| sound.voice.G4.22 | 1 | public/audio/opus/voice/G4.22.ogg |
 | sound.voice.G4.23 | 1 | public/audio/opus/voice/G4.23.ogg |
+| sound.voice.G5.03 | 1 | public/audio/opus/voice/G5.03.ogg |
+| sound.voice.G5.04 | 1 | public/audio/opus/voice/G5.04.ogg |
+| sound.voice.G5.05 | 1 | public/audio/opus/voice/G5.05.ogg |
+| sound.voice.G5.06 | 1 | public/audio/opus/voice/G5.06.ogg |
+| sound.voice.G5.07 | 1 | public/audio/opus/voice/G5.07.ogg |
+| sound.voice.G5.08 | 1 | public/audio/opus/voice/G5.08.ogg |
 | sound.voice.G5.12 | 1 | public/audio/opus/voice/G5.12.ogg |
+| sound.voice.G5.13 | 1 | public/audio/opus/voice/G5.13.ogg |
+| sound.voice.G5.14 | 1 | public/audio/opus/voice/G5.14.ogg |
+| sound.voice.G5.17 | 1 | public/audio/opus/voice/G5.17.ogg |
+| sound.voice.H1.01 | 1 | public/audio/opus/voice/H1.01.ogg |
+| sound.voice.H1.02 | 1 | public/audio/opus/voice/H1.02.ogg |
+| sound.voice.H1.03 | 1 | public/audio/opus/voice/H1.03.ogg |
+| sound.voice.H1.05 | 1 | public/audio/opus/voice/H1.05.ogg |
+| sound.voice.H1.07 | 1 | public/audio/opus/voice/H1.07.ogg |
+| sound.voice.H1.08 | 1 | public/audio/opus/voice/H1.08.ogg |
+| sound.voice.H1.09 | 1 | public/audio/opus/voice/H1.09.ogg |
+| sound.voice.H1.11 | 1 | public/audio/opus/voice/H1.11.ogg |
+| sound.voice.H1.12 | 1 | public/audio/opus/voice/H1.12.ogg |
+| sound.voice.H1.13 | 1 | public/audio/opus/voice/H1.13.ogg |
+| sound.voice.H1.14 | 1 | public/audio/opus/voice/H1.14.ogg |
+| sound.voice.H1.15 | 1 | public/audio/opus/voice/H1.15.ogg |
+| sound.voice.H1.16 | 1 | public/audio/opus/voice/H1.16.ogg |
 
 ## Rows without (the game treats them as stand-ins)
 
 - sound: tape.load rocket.launch
 - music: none
-- voice: A3.13 A3.19 A6.16 A6.53 A6.60 A7.21 A8.12 A8.13 A9.25 A9.36 A10.23 A10.35 A10.37 A11.01 A11.04 B2.15 B3.05 B4.01 B4.04 B4.07 B5.01 B5.02 B5.09 B7.02 B7.03 B7.07 B7.11 B7.16 B7.17 B8.03 B8.10 B8.11 B9.01 B9.04 B9.05 B9.06 B9.07 B9.09 B9.11 B11.02 B12.12 B12.13 B12.14 B12.15 B12.16 B12.17 B12.19 B12.22 B13.01 B13.02 C1.01 C1.03 C1.07 C2.01 C2.09 C3.06 C4.03 C4.05 C5.04 C5.05 C5.06 C6.03 C6.04 C6.07 C6.09 C6.10 C6.11 C8.07 C9.01 C9.03 C9.04 C10.01 C10.05 C10.06 C10.06a C11.04 C11.10 C11.13 C14.07 C15.03 C15.04 C15.05 D1.05 D1.06 D1.07 D1.08 D1.09 D1.10 D1.15 D1.16 D1.17 D1.18 D1.19 D1.20 D1.21 D1.22 D1.154 D1.155 D1.156 D1.157 D1.158 D1.159 D1.164 D1.165 D1.166 D2.41 D3.23 D3.24 D5.05 D5.05a E2.05 E3.02 E3.04 E3.07 E5.01 E5.02 E5.04 E5.08 E5.09 E8.01 E8.05 E8.06 E8.07 E8.08 F1.01 F1.02 F1.05 F1.06 F1.07 F1.08 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.16 F1.17 F1.18 F1.19 F1.20 F1.21 F1.22 F1.23 F1.24 F1.25 F1.26 F1.27 F1.28 F1.29 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.45 F1.46 G1.01 G1.02 G1.03 G2.01 G2.02 G2.03 G2.04 G2.05 G2.06 G2.07 G2.08 G3.01 G3.02 G3.03 G3.04 G3.05 G3.06 G3.07 G3.08 G3.09 G3.10 G3.11 G3.12 G3.13 G3.14 G3.15 G3.16 G3.17 G3.18 G3.19 G3.20 G3.21 G3.22 G3.23 G4.01 G4.02 G4.03 G4.04 G4.05 G4.06 G4.07 G4.08 G4.09 G4.10 G4.11 G4.12 G4.13 G4.14 G4.15 G4.16 G4.17 G4.18 G4.19 G4.20 G4.21 G4.22 G4.24 G5.01 G5.02 G5.03 G5.04 G5.05 G5.06 G5.07 G5.08 G5.09 G5.10 G5.11 G5.13 G5.14 G5.15 G5.16 G5.17 H1.01 H1.02 H1.03 H1.04 H1.05 H1.06 H1.07 H1.08 H1.09 H1.10 H1.11 H1.12 H1.13 H1.14 H1.15 H1.16 H1.17 H2.01 H2.02 H2.03 H2.04 H2.05 H2.06 H2.07 H2.08
+- voice: A6.53 A6.60 A11.01 A11.04 B3.05 B4.01 B4.04 B7.02 B9.09 B13.01 B13.02 C1.03 C5.06 C6.09 C9.03 C11.13 D1.164 D1.165 D1.166 D3.23 D3.24 E2.05 E5.08 E8.07 E8.08 F1.01 F1.02 F1.05 F1.06 F1.07 F1.08 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.16 F1.17 F1.21 F1.28 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.45 F1.46 G1.01 G1.03 G2.01 G2.02 G2.03 G3.04 G3.08 G3.12 G3.13 G3.14 G4.03 G4.18 G4.19 G4.21 G4.24 G5.01 G5.02 G5.09 G5.10 G5.11 G5.15 G5.16 H1.04 H1.06 H1.10 H1.17 H2.01 H2.02 H2.03 H2.04 H2.05 H2.06 H2.07 H2.08
 - mix: mix

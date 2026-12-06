@@ -2,19 +2,19 @@
  "id": "C3.09",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.08,
+ "frames": 66,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C3.09.timing.passed",
+  "file": "public/audio/opus/voice/C3.09.json",
+  "sha": "83e208f2d219dfd5"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "The",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.143,
+   "end": 0.245
   },
   {
    "word": "game",
    "sounds": "G EY1 M",
    "from": "dictionary",
-   "start": 0.347,
-   "end": 0.613
+   "start": 0.326,
+   "end": 0.815
   }
  ],
  "sounds": [
@@ -39,40 +39,40 @@
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.178
+   "start": 0.081,
+   "end": 0.193
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.178,
-   "end": 0.28
+   "start": 0.193,
+   "end": 0.245
   },
   {
    "word": 1,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.347,
-   "end": 0.402
+   "start": 0.326,
+   "end": 0.427
   },
   {
    "word": 1,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.402,
-   "end": 0.551
+   "start": 0.427,
+   "end": 0.7
   },
   {
    "word": 1,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.551,
-   "end": 0.613
+   "start": 0.7,
+   "end": 0.815
   }
  ],
  "closures": 1,
@@ -91,5 +91,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C3.09.wav"
 }

@@ -2,15 +2,15 @@
  "id": "D2.106",
  "man": "Sal",
  "route": "pulses",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.53,
+ "frames": 33,
  "timing": {
-  "from": "silent",
+  "from": "pulses",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/D2.106.json",
+  "sha": "f8e93c53e49f2f54"
  },
  "lead": {
   "seconds": 0,
@@ -27,8 +27,8 @@
    "sound": "laugh",
    "size": 0.5,
    "from": 1,
-   "to": 71,
-   "pulses": 4
+   "to": 31,
+   "pulses": 1
   }
  ],
  "leanedOn": [],
@@ -41,5 +41,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/D2.106.wav"
 }

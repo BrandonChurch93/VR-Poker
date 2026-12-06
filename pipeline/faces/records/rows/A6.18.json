@@ -2,19 +2,19 @@
  "id": "A6.18",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.78,
+ "frames": 48,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.18.timing.passed",
+  "file": "public/audio/opus/voice/A6.18.json",
+  "sha": "2ca9968a0e030f55"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Bet",
    "sounds": "B EH1 T",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.13,
+   "end": 0.53
   }
  ],
  "sounds": [
@@ -32,24 +32,24 @@
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.128
+   "start": 0.068,
+   "end": 0.227
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.128,
-   "end": 0.232
+   "start": 0.227,
+   "end": 0.433
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.232,
-   "end": 0.28
+   "start": 0.433,
+   "end": 0.53
   }
  ],
  "closures": 1,
@@ -68,5 +68,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.18.wav"
 }

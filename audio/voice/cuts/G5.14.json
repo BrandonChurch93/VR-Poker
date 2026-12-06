@@ -1,0 +1,399 @@
+{
+ "id": "G5.14",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.G5.m11",
+ "take": "rest.G5.m11.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[hushed, sincere] Uncle Sal... you're beautiful.",
+ "scene": {
+  "file": "audio/voice/source/rest.G5.m11.take1.remake.wav",
+  "start": 5.95,
+  "end": 8.72
+ },
+ "seconds": 2.77,
+ "joinBefore": {
+  "afterWordless": true,
+  "row": "G5.r02",
+  "at": 5.695,
+  "silence": {
+   "from": 5.41,
+   "to": 5.98
+  },
+  "firstWordHeardAt": 6.24,
+  "note": "The row before is wordless: this row begins at its first sound by level after the last measured silence (Decision B68). Times are in seconds of the scene."
+ },
+ "words": {
+  "start": 0.05,
+  "end": 2.93
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "U",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "c": "n",
+   "start": 0.12,
+   "end": 0.201
+  },
+  {
+   "c": "c",
+   "start": 0.201,
+   "end": 0.281
+  },
+  {
+   "c": "l",
+   "start": 0.281,
+   "end": 0.301
+  },
+  {
+   "c": "e",
+   "start": 0.301,
+   "end": 0.321
+  },
+  {
+   "c": " ",
+   "start": 0.321,
+   "end": 0.422
+  },
+  {
+   "c": "S",
+   "start": 0.422,
+   "end": 0.642
+  },
+  {
+   "c": "a",
+   "start": 0.642,
+   "end": 0.743
+  },
+  {
+   "c": "l",
+   "start": 0.743,
+   "end": 0.763
+  },
+  {
+   "c": ".",
+   "start": 0.763,
+   "end": 0.763
+  },
+  {
+   "c": ".",
+   "start": 0.763,
+   "end": 0.763
+  },
+  {
+   "c": ".",
+   "start": 0.763,
+   "end": 0.763
+  },
+  {
+   "c": " ",
+   "start": 0.763,
+   "end": 1.586
+  },
+  {
+   "c": "y",
+   "start": 1.586,
+   "end": 1.606
+  },
+  {
+   "c": "o",
+   "start": 1.606,
+   "end": 1.646
+  },
+  {
+   "c": "u",
+   "start": 1.646,
+   "end": 1.726
+  },
+  {
+   "c": "'",
+   "start": 1.726,
+   "end": 1.746
+  },
+  {
+   "c": "r",
+   "start": 1.746,
+   "end": 1.786
+  },
+  {
+   "c": "e",
+   "start": 1.786,
+   "end": 1.807
+  },
+  {
+   "c": " ",
+   "start": 1.807,
+   "end": 1.907
+  },
+  {
+   "c": "b",
+   "start": 1.907,
+   "end": 2.007
+  },
+  {
+   "c": "e",
+   "start": 2.007,
+   "end": 2.067
+  },
+  {
+   "c": "a",
+   "start": 2.067,
+   "end": 2.108
+  },
+  {
+   "c": "u",
+   "start": 2.108,
+   "end": 2.208
+  },
+  {
+   "c": "t",
+   "start": 2.208,
+   "end": 2.268
+  },
+  {
+   "c": "i",
+   "start": 2.268,
+   "end": 2.328
+  },
+  {
+   "c": "f",
+   "start": 2.328,
+   "end": 2.449
+  },
+  {
+   "c": "u",
+   "start": 2.449,
+   "end": 2.469
+  },
+  {
+   "c": "l",
+   "start": 2.469,
+   "end": 2.509
+  },
+  {
+   "c": ".",
+   "start": 2.509,
+   "end": 2.509
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Uncle",
+   "start": 0.1,
+   "end": 0.321
+  },
+  {
+   "w": "Sal...",
+   "start": 0.422,
+   "end": 0.763
+  },
+  {
+   "w": "you're",
+   "start": 1.586,
+   "end": 1.807
+  },
+  {
+   "w": "beautiful.",
+   "start": 1.907,
+   "end": 2.509
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c59a6c94eb9bbd53",
+  "sound": {
+   "from": 0.03,
+   "to": 2.65
+  },
+  "firstWordAfterSound": 0.07,
+  "movedBy": {
+   "start": {
+    "w": "beautiful.",
+    "by": 0.303,
+    "timing": 2.21,
+    "tool": 1.907
+   },
+   "end": {
+    "w": "Sal...",
+    "by": 0.167,
+    "timing": 0.93,
+    "tool": 0.763
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.042,
+   "end": 0.05
+  },
+  {
+   "c": "U",
+   "start": 0.05,
+   "end": 0.103
+  },
+  {
+   "c": "n",
+   "start": 0.103,
+   "end": 0.157
+  },
+  {
+   "c": "c",
+   "start": 0.157,
+   "end": 0.21
+  },
+  {
+   "c": "l",
+   "start": 0.21,
+   "end": 0.25
+  },
+  {
+   "c": "e",
+   "start": 0.25,
+   "end": 0.29
+  },
+  {
+   "c": " ",
+   "start": 0.29,
+   "end": 0.45
+  },
+  {
+   "c": "S",
+   "start": 0.45,
+   "end": 0.61
+  },
+  {
+   "c": "a",
+   "start": 0.61,
+   "end": 0.77
+  },
+  {
+   "c": "l",
+   "start": 0.77,
+   "end": 0.93
+  },
+  {
+   "c": ".",
+   "start": 0.93,
+   "end": 1.117
+  },
+  {
+   "c": ".",
+   "start": 1.117,
+   "end": 1.303
+  },
+  {
+   "c": ".",
+   "start": 1.303,
+   "end": 1.49
+  },
+  {
+   "c": " ",
+   "start": 1.49,
+   "end": 1.57
+  },
+  {
+   "c": "y",
+   "start": 1.57,
+   "end": 1.597
+  },
+  {
+   "c": "o",
+   "start": 1.597,
+   "end": 1.623
+  },
+  {
+   "c": "u",
+   "start": 1.623,
+   "end": 1.65
+  },
+  {
+   "c": "'",
+   "start": 1.65,
+   "end": 1.73
+  },
+  {
+   "c": "r",
+   "start": 1.73,
+   "end": 1.81
+  },
+  {
+   "c": "e",
+   "start": 1.81,
+   "end": 1.89
+  },
+  {
+   "c": " ",
+   "start": 1.89,
+   "end": 2.21
+  },
+  {
+   "c": "b",
+   "start": 2.21,
+   "end": 2.246
+  },
+  {
+   "c": "e",
+   "start": 2.246,
+   "end": 2.281
+  },
+  {
+   "c": "a",
+   "start": 2.281,
+   "end": 2.317
+  },
+  {
+   "c": "u",
+   "start": 2.317,
+   "end": 2.352
+  },
+  {
+   "c": "t",
+   "start": 2.352,
+   "end": 2.388
+  },
+  {
+   "c": "i",
+   "start": 2.388,
+   "end": 2.423
+  },
+  {
+   "c": "f",
+   "start": 2.423,
+   "end": 2.459
+  },
+  {
+   "c": "u",
+   "start": 2.459,
+   "end": 2.494
+  },
+  {
+   "c": "l",
+   "start": 2.494,
+   "end": 2.53
+  },
+  {
+   "c": ".",
+   "start": 2.53,
+   "end": 2.93
+  }
+ ]
+}
