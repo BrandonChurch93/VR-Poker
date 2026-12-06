@@ -1905,3 +1905,20 @@ Free disk 2643 MB. Heads' hash drawn from: no picture drawn in this stretch; the
   running from scratch 00bc9bbb (9c8305fa + next12 + pin + heads' bf79c0dd).
 - The one-line trace (B1549 (3)) was sent at 8:10 AM MT. The rows for the ear wait for the sound's commit of G1.02.
 - The 11 unserved orders: by sight MEASURED in tests/shop.nomoney.test.ts (11 of 11); by ear UNKNOWN.
+
+## 8:34 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+- Free disk: 1560 MB (MEASURED, df).
+- Heads: the draws below come from scratch 00bc9bbb, which holds the heads' bf79c0dd (merge 22); no man is in any of them.
+- Step B, second form (local 9c8305fa81b3671a93a1a359962a24fd4c3ab38f, NOT PUSHED). Drawn from scratch
+  00bc9bbb028ae9aff92330fd86aa6ef160536ae8 (9c8305fa + next12 1448b445 + seed 3's pin patch + heads' bf79c0dd), tree
+  clean, the records name the commit with no +changes; rough tier, from the seat, 21 things at rest. MEASURED: the one
+  shape against the things drawn by themselves, lamp on 0 pixels differ, lamp out 0 pixels differ (the two PNGs of each
+  pair have the same sha256: on 2c8343aa…, out 2f4dbf7b…); against the draws from df204993 (before Step B) 0 pixels in
+  both lamps, with the shape and without. The bar of B1427 (3) MET on the rough tier. The page's own count in that
+  draw: the bought things alone 2 draws (the one shape with 21 things, 8,513 corners, 7,254 triangles; the glass's
+  see-through wall).
+- Film tier: UNKNOWN. Its 4 draws were started at 15:21 UTC, two at a time; none has ended.
+- Then: the whole read on 3daaefaa (9c8305fa + next12 + pin) and on 6f7cef88 (+ the heads' tip 511f3457), with nothing
+  beside it; push; naming; proofs in a second commit.
+- The rows for the ear wait for the sound's commit of G1.02; none has come. The 11 orders by ear: UNKNOWN.
