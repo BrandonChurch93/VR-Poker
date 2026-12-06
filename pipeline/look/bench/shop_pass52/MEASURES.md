@@ -1110,3 +1110,19 @@ picture of its own (a die) is left.
   So no place in the band is clear of all four at this size. UNKNOWN: the thumb's edge as a count (read by eye).
 - (The heading above says 06:50 UTC; it was written at 06:43 UTC.) `src/shop/AGAINST-KIT13.md`, section 3's row
   on the card stock and the ring, brought to what stands on 852021ea (06:46 UTC); no code changed.
+
+## B1338 (received 06:47 UTC Dec 6)
+
+- (1) STATED by the lead: 0.80 stands, nothing moved; the band is taken as built at 852021ea.
+- (2) in work: one run of the desktop page (live play, the page's own clock, "Sit down" clicked) on scratch
+  4df21247 (heads f9299b35, merge 8, + 852021ea), a buy pressed about 60 steps before the leave. Nothing in src/.
+  First look with the stepped clock (MEASURED, seed 1, rough): buy pressed at tick 200, the order waits 41 ticks,
+  the money is taken on tick 242 (200 -> 190 dollars), the reach begins on 243; a leave pressed at 260 gives
+  player_left on that tick and world.ui.screen is "over" from tick 261 while world.game.over stays false
+  (the step waited on is Sal's end_night). Stepped on (which the page does not do), the slide begins at 392 and
+  the row is in world.shop.bought at 471.
+- The heads' branch has moved to 28322425 (merge 9) since; (2) is read on the scratch of merge 8 as ordered.
+- A fact from the packer (11:48 PM MT), his machine: in the unit project run whole (413 files at once),
+  tests/shop.takeoff-night.test.ts seed 1 took 66,508 ms and seed 2 62,408 ms against the 60,000 ms limit.
+  MEASURED here on b6bda1bd, the file alone: seed 1 9,042 ms, seed 2 6,736 ms; in the shop's own run of 47 files
+  the whole file took 50,661 ms (band's run). No limit is touched.
