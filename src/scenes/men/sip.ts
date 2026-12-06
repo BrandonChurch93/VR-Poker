@@ -116,6 +116,29 @@ export const wayHomeOf = (row: Readonly<SipRow>, step: number): number[] | null 
 /** The most drawn steps any way home of a sip takes. */
 export const longestWayHome = (row: Readonly<SipRow>): number => Math.max(row.top - 1 - row.grab, row.back - row.lowers);
 
+/**
+ * THE WAY TO REST OF A SIP THAT HIS REST CUTS (the lead's rulings B1027 (4), "the clips' own steps home", B1123
+ * (1) and B1134 (3), Dec 5, 2026). A line of his own cuts a sip and leaves him at rest. Up to that day the hand
+ * went from where it was (the glass's place, once the glass stood again) to rest by the going-over: a straight
+ * line in four drawn steps, a fifth of the gap a step. MEASURED: Vince's wrist 63.3 mm a step on it, and on the
+ * page's nights his pads under the table's drawn top by up to 38.7 mm and in a pile of his stacks by up to
+ * 30.7 mm (the holds' builder, seed 9 ticks 102656 and 41728), every such tick in the 17 after such a cut.
+ * `step` is the sip's step on the drawn step before the cut. The answer is the clip's own steps drawn after it,
+ * one a drawn step, to the clip's first step (on the way to the lips: back the way he came, past the glass's
+ * place, where the glass is let go as the clip lets it go) or to its last (at the lips or after: on as the clip
+ * goes). Null on the clip's first and last steps. The hand goes where a whole sip takes it, no faster.
+ */
+export const wayToRestOf = (row: Readonly<SipRow>, step: number): number[] | null => {
+  if (step <= 0 || step >= row.steps - 1) return null;
+  const out: number[] = [];
+  if (step < row.top) for (let s = step - 1; s >= 0; s--) out.push(s);
+  else for (let s = Math.max(step, row.lowers) + 1; s <= row.steps - 1; s++) out.push(s);
+  return out;
+};
+
+/** The most drawn steps any way to rest of a sip takes. */
+export const longestWayToRest = (row: Readonly<SipRow>): number => Math.max(row.top - 1, row.steps - 1 - row.lowers);
+
 const smooth = (t: number): number => {
   const x = Math.max(0, Math.min(1, t));
   return x * x * (3 - 2 * x);
