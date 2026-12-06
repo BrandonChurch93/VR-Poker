@@ -89,8 +89,8 @@ def column(top_d, H, Kh, above, Ch, body, cfg, rows):
     if out.any():
         s = np.r_[0, np.cumsum(seg)[:-1]]; total = seg.sum(); so = s[out]
         dd = np.abs(s[:, None] - so[None]); far = np.minimum(dd, total - dd).min(1)
-    web = ~out & (far < cfg["webM"])
-    dive = ~out & ~web
+    web = np.zeros(n, bool)
+    dive = ~out
     # his surface's own line at the cut, in each place's upright half plane: from his skin a little over the cut to the cut
     skin = np.where((Kh == 1) & (above > cfg["lineFromM"][0]) & (above < cfg["lineFromM"][1]))[0]
     _, nb = cKDTree(H[skin]).query(top_d, k=cfg["lineNearest"])
@@ -105,10 +105,16 @@ def column(top_d, H, Kh, above, Ch, body, cfg, rows):
     tt = np.linspace(0, 1, rows)
     for j in range(n):
         if out[j]:
-            near = w_most0[j] + cfg["lipClearM"]                           # no nearer the wall than this
-            # room for a lip: toward the wall, lipMostM at most; none: lipLeastM AWAY from the wall, under his own surface
-            end = max(near, r0[j] - cfg["lipMostM"]) if r0[j] - cfg["lipLeastM"] > near else r0[j] + cfg["lipLeastM"]
-            R[:, j] = r0[j] + (end - r0[j]) * tt; Y[:, j] = y0[j]
+            # no way in from the cut here: the first row stays on the cut's edge, and the rest is the tube inside the
+            # collar, from a rim's clearance over the top edge inside the wall's line down to the foot; the two are not tied
+            ty = np.linspace(top_hi[j] + cfg["rimOverM"], yf[j], 4 * rows)
+            wl_ = B.by_angle_level(B.w_least, B.wl, np.full(len(ty), th[j]), ty) - cfg["wallClearM"]
+            st_ = B.by_angle_level(B.stub, B.sl, np.full(len(ty), th[j]), ty) + cfg["stubLeastM"]
+            f_ = np.linspace(0, 1, len(ty)) ** 2
+            tr = np.maximum(wl_[0] * (1 - f_) + rf[j] * f_, np.minimum(st_, wl_)); tr = np.minimum(tr, wl_)
+            s = np.r_[0, np.cumsum(np.hypot(np.diff(tr), np.diff(ty)))]; t1 = np.linspace(0, 1, rows - 1)
+            R[0, j] = r0[j]; Y[0, j] = y0[j]
+            R[1:, j] = np.interp(t1 * s[-1], s, tr); Y[1:, j] = np.interp(t1 * s[-1], s, ty)
             continue
         p0 = np.array([r0[j], y0[j]]); p1 = np.array([rf[j], yf[j]]); L = np.linalg.norm(p1 - p0)
         d1 = _unit(_unit(p1 - p0) + np.array([0.0, -1.0]) * cfg["footDown"])
@@ -121,16 +127,6 @@ def column(top_d, H, Kh, above, Ch, body, cfg, rows):
         st_ = B.by_angle_level(B.stub, B.sl, np.full(len(q), th[j]), q[:, 1]) + cfg["stubLeastM"]
         deep = q[:, 1] < y0[j] - cfg["stubFromUnderCutM"]
         q[deep, 0] = np.maximum(q[deep, 0], np.minimum(st_[deep], wl_[deep]))
-        if web[j]:                                                          # stops a rim's clearance over the top edge
-            stop = max(top_hi[j] + cfg["rimOverM"], yf[j]); keep = q[:, 1] >= stop
-            if keep.sum() < 2:
-                q = np.stack([p0, p0 + np.array([-cfg["lipLeastM"], 0.0])])
-            else:
-                q = q[keep]
-                # and ends there inside the wall's line, so a triangle from this end to a column that runs on down lies inside
-                r_in = float(B.by_angle_level(B.w_least, B.wl, np.array([th[j]]), np.array([top_hi[j]]))[0]) - cfg["wallClearM"]
-                if q[-1, 0] > r_in:
-                    q = np.vstack([q, [r_in, q[-1, 1]]])
         s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
         if s[-1] < 1e-9:
             q = np.stack([p0, p0 + np.array([-cfg["lipLeastM"], 0.0])]); s = np.array([0.0, cfg["lipLeastM"]])
@@ -158,8 +154,21 @@ def column(top_d, H, Kh, above, Ch, body, cfg, rows):
     _, nb = tree.query(np.c_[arm * np.sin(thr).ravel(), arm * np.cos(thr).ravel(), up.ravel()], k=cfg["colourNearest"])
     C = Ch[band][nb].mean(1).reshape(rows, n, 3)
     rec = {"places": int(rows * n), "placesRoundTheCut": int(n),
-           "cutPlacesUnderTheTopEdgeAndNotInsideTheWall": int(out.sum()), "cutPlacesStoppedOverTheRim": int(web.sum()), "cutPlacesRunInsideTheCollar": int(dive.sum()),
+           "cutPlacesUnderTheTopEdgeAndNotInsideTheWall": int(out.sum()), "cutPlacesRunInsideTheCollar": int(dive.sum()),
            "runMmLeastMost": [round(float(run[-1].min()) * 1e3, 2), round(float(run[-1].max()) * 1e3, 2)],
            "footYMm": [round(float(Y[-1][dive].min()) * 1e3, 1), round(float(Y[-1][dive].max()) * 1e3, 1)] if dive.any() else None,
            "footRadiusMm": [round(float(R[-1][dive].min()) * 1e3, 1), round(float(R[-1][dive].max()) * 1e3, 1)] if dive.any() else None}
     return P, N, C, run, {"out": out, "web": web, "dive": dive, "topHi": top_hi}, rec
+
+
+def through_wall(tris, body, n=14, give=0.0):
+    """of triangles (m, 3, 3): which pass through the collar's wall: a place of the triangle lies between the wall's least
+    and most radius at its angle and level, under the top edge"""
+    B = Body(body); ax = B.ax; hit = np.zeros(len(tris), bool)
+    for a in range(n + 1):
+        for b in range(n + 1 - a):
+            w = np.array([a, b, n - a - b]) / n; p = (tris * w[None, :, None]).sum(1)
+            d = np.c_[p[:, 0] - ax[0], p[:, 2] - ax[1]]; r = np.linalg.norm(d, axis=1); th = np.degrees(np.arctan2(d[:, 0], d[:, 1]))
+            hit |= (p[:, 1] < B.by_angle(B.top_hi, th) + give) & (r > B.by_angle_level(B.w_least, B.wl, th, p[:, 1]) - give) & (r < B.by_angle_level(B.w_most, B.wl, th, p[:, 1]) + give)
+    return hit
+

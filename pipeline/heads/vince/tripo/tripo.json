@@ -75,6 +75,7 @@
    "pastTheEdgeNearest": 40,
    "pastTheEdgeByM": 0.001,
    "floatsOverHisM": 0.004,
+   "throughGiveM": 0.0005,
    "noAreaUnderM2": 1e-09
   }
  },

@@ -327,10 +327,13 @@ def to_new_column(Q):
     d0, d1 = dist[1], dist[side, ar]; f = d0 / np.maximum(d0 + d1, 1e-12)
 
     def at(jj, tt):
-        g = tt * (rows - 1); i0 = np.minimum(np.floor(g).astype(int), rows - 2); v = (g - i0)[:, None]
+        g = tt * (rows - 1); g = np.where(col_kind["out"][jj] & (g > 0), np.maximum(g, 1.0), g)   # a line with no way in: the edge, or the tube
+        i0 = np.minimum(np.floor(g).astype(int), rows - 2); v = (g - i0)[:, None]
         return col_P[i0, jj] * (1 - v) + col_P[i0 + 1, jj] * v
     new = at(j[1], t_[1]) * (1 - f)[:, None] + at(j[side, ar], t_[side, ar]) * f[:, None]
     # and of each: does its line stay on the cut's edge in front of the collar (no way in), and does it lie inside the collar under the top edge
+    if os.environ.get("NECK_T"):
+        np.savez(os.environ["NECK_T"], t=t_[1][on], j=j[1][on], Q=Q[on])
     return on, new, col_kind["out"][j[1]], ~col_kind["out"][j[1]] & (new[:, 1] < col_kind["topHi"][j[1]])
 
 
@@ -1904,14 +1907,14 @@ for name, Hd in (("film", film), ("rough", rough)):
     # where the column has no way into the collar its points stay on the cut's edge: their triangles of no area go too
     _t = Hd["tri"]; _oc = np.zeros(len(Y), bool); _oc[on_col] = True
     flat_ = _oc[_t].any(1) & (np.linalg.norm(np.cross(Y[_t[:, 1]] - Y[_t[:, 0]], Y[_t[:, 2]] - Y[_t[:, 0]]), axis=1) < 2 * NCOL["noAreaUnderM2"])
-    # and a triangle that ties a point kept on the cut's edge in front of the collar to a point inside the collar under
-    # its top edge would pass through the collar's wall: taken out (the sheet's side is open there, under the cut)
-    _e = np.zeros(len(Y), bool); _e[on_col] = edge_[on_]; _i = np.zeros(len(Y), bool); _i[on_col] = in_[on_]
-    thru_ = ~flat_ & _e[_t].any(1) & _i[_t].any(1)
+    # and a triangle of the column that passes through the collar's wall (from the cut's edge in front of the collar to
+    # the tube inside it) is taken out: the edge and the tube are not tied there
+    thru_ = np.zeros(len(_t), bool); _c = np.where(~flat_ & _oc[_t].any(1))[0]
+    thru_[_c] = neck_column.through_wall(Y[_t[_c]], BODY_NECK, give=NCOL["throughGiveM"])
     Hd["tri"] = _t[~flat_ & ~thru_]
     left_ = np.setdiff1d(np.where(capp_)[0], np.unique(Hd["tri"])); Y[left_] = col_P[-1].mean(0)   # the cap's own points, no triangle's now
     rec["column"] = {"pointsCarriedToTheNewColumn": int(len(on_col)), "movedMmMost": round(float(np.linalg.norm(Y[on_col] - was_, axis=1).max()) * 1e3, 2), "lowestYMm": round(float(Y[on_col][:, 1].min()) * 1e3, 2),
-                     "capTrianglesTakenOut": int(cap_.sum()), "capPointsLeftWithNoTriangle": int(len(left_)), "columnTrianglesOfNoAreaTakenOut": int(flat_.sum()), "columnTrianglesFromTheEdgeInFrontToInsideTheCollarTakenOut": int(thru_.sum())}
+                     "capTrianglesTakenOut": int(cap_.sum()), "capPointsLeftWithNoTriangle": int(len(left_)), "columnTrianglesOfNoAreaTakenOut": int(flat_.sum()), "columnTrianglesThroughTheCollarsWallTakenOut": int(thru_.sum())}
     lap(f"{name} column: " + json.dumps(rec["column"]))
     if CACHE:
         np.savez(os.path.join(CACHE, f"laid_{name}.npz"), X=Hd["X"], Y=Y, tri=Hd["tri"], part=Hd["part"], st=Hd["st"], P=Hd["P"])
