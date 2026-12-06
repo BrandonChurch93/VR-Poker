@@ -1,0 +1,1297 @@
+{
+ "file": "lid_floor_seat_3x_9_6_degrees_rows_donnie_f33_sal_f60_vince_f0_each_rough_then_film_columns_floor_0_35_0_175_0_eye_shapes_the_pages_own_but_eyeBlink__511f3457.png",
+ "layout": "rows: donnie frame 33 rough, donnie film, sal frame 60 rough, sal film, vince frame 0 rough, vince film; columns: the lid floor as the page gives it (eyeBlink 0.35), capped at 0.175, capped at 0; from the seat at 3x (9.6 degrees upright); every other eye shape the page's own; nothing drawn on the pictures",
+ "cropOfTheStillPx": [
+  500,
+  280,
+  780,
+  440
+ ],
+ "enlarged": 2,
+ "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+ "changes": 0,
+ "commitLabel": "511f3457ce97e4940e636699432219c5a135fbd5",
+ "drawnInTheCheckoutOf": {
+  "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+  "parents": [
+   "bf79c0dd5e70b9c3cbb453cc23544cdf26fdd19f"
+  ],
+  "filesThatDifferedFromIt": 0
+ },
+ "laidBy": {
+  "tool": "pipeline/heads/donnie/tripo/seat_row.py",
+  "commit": "4aaf550982b2e832408a14bdd461cefcd7f4b8ba",
+  "changes": 0
+ },
+ "lightsOfTheScene": [
+  [
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "strength": 4.1074,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.61,
+     0
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "strength": 11.94,
+    "colour": "#ff3d8c",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "strength": 1.5,
+    "colour": "#6a5a4a",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "strength": 1.176,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   }
+  ],
+  [
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "strength": 4.1074,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.015,
+     1.61,
+     -0.004
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "strength": 11.94,
+    "colour": "#ff3d8c",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "strength": 1.5,
+    "colour": "#6a5a4a",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "strength": 1.176,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   }
+  ]
+ ],
+ "oneLightForEveryCell": false,
+ "cells": [
+  [
+   {
+    "still": "donnie.rough.floorAsThePageGives.png",
+    "stillSha256": "5983df768082647b4ee8c696bbc58cc9fc5b742c2c662f7eff84d9543d0983d8",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "floorAsThePageGives",
+     "lidFloorCap": null,
+     "fullBlink": false,
+     "is": "the page's own face, nothing changed"
+    },
+    "man": "donnie",
+    "frame": 33,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookDownLeft": 0.9,
+     "eyeLookInLeft": 0.3442,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownRight": 0.9,
+     "eyeLookInRight": 0.3899
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.35,
+     "eyeBlinkRight": 0.35
+    },
+    "head": {
+     "file": "public/assets/men/donnie-head.rough.glb",
+     "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+     "bytes": 3405912,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.7439,
+      1.2528,
+      -0.0018
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "donnie.rough.floorCappedAt0_175.png",
+    "stillSha256": "84a19340c9b462923bedab6dbf154adfbdb14a5c1cd6acb246ec12aba15385e8",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "floorCappedAt0_175",
+     "lidFloorCap": 0.175,
+     "fullBlink": false,
+     "is": "the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and 0.175"
+    },
+    "man": "donnie",
+    "frame": 33,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookDownLeft": 0.9,
+     "eyeLookInLeft": 0.3442,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownRight": 0.9,
+     "eyeLookInRight": 0.3899
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.175,
+     "eyeBlinkRight": 0.175
+    },
+    "head": {
+     "file": "public/assets/men/donnie-head.rough.glb",
+     "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+     "bytes": 3405912,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.7439,
+      1.2528,
+      -0.0018
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "donnie.rough.floorCappedAt0.png",
+    "stillSha256": "249dd265c34db3bcee4aea369e18feaaad556805b9c728887776d326a4bad84d",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "floorCappedAt0",
+     "lidFloorCap": 0,
+     "fullBlink": false,
+     "is": "the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and 0"
+    },
+    "man": "donnie",
+    "frame": 33,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookDownLeft": 0.9,
+     "eyeLookInLeft": 0.3442,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownRight": 0.9,
+     "eyeLookInRight": 0.3899
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0,
+     "eyeBlinkRight": 0
+    },
+    "head": {
+     "file": "public/assets/men/donnie-head.rough.glb",
+     "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+     "bytes": 3405912,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.7439,
+      1.2528,
+      -0.0018
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   }
+  ],
+  [
+   {
+    "still": "donnie.film.floorAsThePageGives.png",
+    "stillSha256": "1185019fdf21e7c9e0828ad12ea6c37ca78de5057dc9a5d3056353f8f2ff2e4e",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "floorAsThePageGives",
+     "lidFloorCap": null,
+     "fullBlink": false,
+     "is": "the page's own face, nothing changed"
+    },
+    "man": "donnie",
+    "frame": 33,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookDownLeft": 0.9,
+     "eyeLookInLeft": 0.3442,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownRight": 0.9,
+     "eyeLookInRight": 0.3899
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.35,
+     "eyeBlinkRight": 0.35
+    },
+    "head": {
+     "file": "public/assets/men/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.7439,
+      1.2528,
+      -0.0018
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 1,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "donnie.film.floorCappedAt0_175.png",
+    "stillSha256": "daa82289ded4f397c71847d77ef943d06fa62dddb86e90767d568487839cc854",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "floorCappedAt0_175",
+     "lidFloorCap": 0.175,
+     "fullBlink": false,
+     "is": "the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and 0.175"
+    },
+    "man": "donnie",
+    "frame": 33,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookDownLeft": 0.9,
+     "eyeLookInLeft": 0.3442,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownRight": 0.9,
+     "eyeLookInRight": 0.3899
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.175,
+     "eyeBlinkRight": 0.175
+    },
+    "head": {
+     "file": "public/assets/men/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.7439,
+      1.2528,
+      -0.0018
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 1,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "donnie.film.floorCappedAt0.png",
+    "stillSha256": "376d86b8e0cab65f1ff8ae49c8f83a0df9555ce24585fb8e2780b0a54ec9eb54",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "floorCappedAt0",
+     "lidFloorCap": 0,
+     "fullBlink": false,
+     "is": "the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and 0"
+    },
+    "man": "donnie",
+    "frame": 33,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookDownLeft": 0.9,
+     "eyeLookInLeft": 0.3442,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownRight": 0.9,
+     "eyeLookInRight": 0.3899
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0,
+     "eyeBlinkRight": 0
+    },
+    "head": {
+     "file": "public/assets/men/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.7439,
+      1.2528,
+      -0.0018
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 1,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   }
+  ],
+  [
+   {
+    "still": "sal.rough.floorAsThePageGives.png",
+    "stillSha256": "155fb94e27ddc6cc04b7ff1b0372c3bde129d6c7481f7062ef988df206fb74ed",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "floorAsThePageGives",
+     "lidFloorCap": null,
+     "fullBlink": false,
+     "is": "the page's own face, nothing changed"
+    },
+    "man": "sal",
+    "frame": 60,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookDownLeft": 0.9,
+     "eyeLookInLeft": 0.466,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownRight": 0.9,
+     "eyeLookInRight": 0.2526
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.35,
+     "eyeBlinkRight": 0.35
+    },
+    "head": {
+     "file": "public/assets/men/sal-head.rough.glb",
+     "sha256": "4aa61b7ad94b385ed17cbff2afb40dfe44c9de76804f1f3bf364a9a594d402da",
+     "bytes": 4027984,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.0163,
+      1.1809,
+      -0.5406
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 60, view eyes"
+   },
+   {
+    "still": "sal.rough.floorCappedAt0_175.png",
+    "stillSha256": "c46b01c8acfdf446da568b7d025e6cd7361d6b594b0cec7a536e97f29776ab21",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "floorCappedAt0_175",
+     "lidFloorCap": 0.175,
+     "fullBlink": false,
+     "is": "the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and 0.175"
+    },
+    "man": "sal",
+    "frame": 60,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookDownLeft": 0.9,
+     "eyeLookInLeft": 0.466,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownRight": 0.9,
+     "eyeLookInRight": 0.2526
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.175,
+     "eyeBlinkRight": 0.175
+    },
+    "head": {
+     "file": "public/assets/men/sal-head.rough.glb",
+     "sha256": "4aa61b7ad94b385ed17cbff2afb40dfe44c9de76804f1f3bf364a9a594d402da",
+     "bytes": 4027984,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.0163,
+      1.1809,
+      -0.5406
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 60, view eyes"
+   },
+   {
+    "still": "sal.rough.floorCappedAt0.png",
+    "stillSha256": "5d3dc35890bb0ba79471c08fc0aff769f58c1407229464da9126ddc78331c350",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "floorCappedAt0",
+     "lidFloorCap": 0,
+     "fullBlink": false,
+     "is": "the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and 0"
+    },
+    "man": "sal",
+    "frame": 60,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookDownLeft": 0.9,
+     "eyeLookInLeft": 0.466,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownRight": 0.9,
+     "eyeLookInRight": 0.2526
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0,
+     "eyeBlinkRight": 0
+    },
+    "head": {
+     "file": "public/assets/men/sal-head.rough.glb",
+     "sha256": "4aa61b7ad94b385ed17cbff2afb40dfe44c9de76804f1f3bf364a9a594d402da",
+     "bytes": 4027984,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.0163,
+      1.1809,
+      -0.5406
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 60, view eyes"
+   }
+  ],
+  [
+   {
+    "still": "sal.film.floorAsThePageGives.png",
+    "stillSha256": "08d3dd338fe9f781e2e5d13599a18488de95d509c22aee9265a13f624ae5f51e",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "floorAsThePageGives",
+     "lidFloorCap": null,
+     "fullBlink": false,
+     "is": "the page's own face, nothing changed"
+    },
+    "man": "sal",
+    "frame": 60,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookDownLeft": 0.9,
+     "eyeLookInLeft": 0.466,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownRight": 0.9,
+     "eyeLookInRight": 0.2526
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.35,
+     "eyeBlinkRight": 0.35
+    },
+    "head": {
+     "file": "public/assets/men/sal-head.film.glb",
+     "sha256": "0dbd4e4e787f44805f1712f5c909e9da57341336e39743eda2af9d03866f7833",
+     "bytes": 9239164,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.0163,
+      1.1809,
+      -0.5406
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 1,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 60, view eyes"
+   },
+   {
+    "still": "sal.film.floorCappedAt0_175.png",
+    "stillSha256": "44d74c5ec7995a15289959c27516f6d26b876a22a0455722c7a8d486c4897101",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "floorCappedAt0_175",
+     "lidFloorCap": 0.175,
+     "fullBlink": false,
+     "is": "the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and 0.175"
+    },
+    "man": "sal",
+    "frame": 60,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookDownLeft": 0.9,
+     "eyeLookInLeft": 0.466,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownRight": 0.9,
+     "eyeLookInRight": 0.2526
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.175,
+     "eyeBlinkRight": 0.175
+    },
+    "head": {
+     "file": "public/assets/men/sal-head.film.glb",
+     "sha256": "0dbd4e4e787f44805f1712f5c909e9da57341336e39743eda2af9d03866f7833",
+     "bytes": 9239164,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.0163,
+      1.1809,
+      -0.5406
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 1,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 60, view eyes"
+   },
+   {
+    "still": "sal.film.floorCappedAt0.png",
+    "stillSha256": "df5e3879c288365051682c2697040e7a175738bf691ff2d44fe9c1e992c1d37e",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "floorCappedAt0",
+     "lidFloorCap": 0,
+     "fullBlink": false,
+     "is": "the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and 0"
+    },
+    "man": "sal",
+    "frame": 60,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookDownLeft": 0.9,
+     "eyeLookInLeft": 0.466,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownRight": 0.9,
+     "eyeLookInRight": 0.2526
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0,
+     "eyeBlinkRight": 0
+    },
+    "head": {
+     "file": "public/assets/men/sal-head.film.glb",
+     "sha256": "0dbd4e4e787f44805f1712f5c909e9da57341336e39743eda2af9d03866f7833",
+     "bytes": 9239164,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.0163,
+      1.1809,
+      -0.5406
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 1,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 60, view eyes"
+   }
+  ],
+  [
+   {
+    "still": "vince.rough.floorAsThePageGives.png",
+    "stillSha256": "3707da4d8173a23c082670363bbc47132a3058e4d482d5ecaf0399de0d5a7e85",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "floorAsThePageGives",
+     "lidFloorCap": null,
+     "fullBlink": false,
+     "is": "the page's own face, nothing changed"
+    },
+    "man": "vince",
+    "frame": 0,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookInLeft": 0.9,
+     "eyeLookUpLeft": 0.4666,
+     "eyeBlinkRight": 0.35,
+     "eyeLookOutRight": 0.9,
+     "eyeLookUpRight": 0.4666
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.35,
+     "eyeBlinkRight": 0.35
+    },
+    "head": {
+     "file": "public/assets/men/vince-head.rough.glb",
+     "sha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+     "bytes": 3454320,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      -0.7101,
+      1.2923,
+      0.0453
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes"
+   },
+   {
+    "still": "vince.rough.floorCappedAt0_175.png",
+    "stillSha256": "78e2767a6b08a4850d6a3659e57e959e6a9745cadfa651857547ab16ee9ee854",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "floorCappedAt0_175",
+     "lidFloorCap": 0.175,
+     "fullBlink": false,
+     "is": "the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and 0.175"
+    },
+    "man": "vince",
+    "frame": 0,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookInLeft": 0.9,
+     "eyeLookUpLeft": 0.4666,
+     "eyeBlinkRight": 0.35,
+     "eyeLookOutRight": 0.9,
+     "eyeLookUpRight": 0.4666
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.175,
+     "eyeBlinkRight": 0.175
+    },
+    "head": {
+     "file": "public/assets/men/vince-head.rough.glb",
+     "sha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+     "bytes": 3454320,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      -0.7101,
+      1.2923,
+      0.0453
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes"
+   },
+   {
+    "still": "vince.rough.floorCappedAt0.png",
+    "stillSha256": "a72735ad5c01ae45a982cdeb98be8180750079f419d36d73137b6d16dc331f20",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "floorCappedAt0",
+     "lidFloorCap": 0,
+     "fullBlink": false,
+     "is": "the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and 0"
+    },
+    "man": "vince",
+    "frame": 0,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookInLeft": 0.9,
+     "eyeLookUpLeft": 0.4666,
+     "eyeBlinkRight": 0.35,
+     "eyeLookOutRight": 0.9,
+     "eyeLookUpRight": 0.4666
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0,
+     "eyeBlinkRight": 0
+    },
+    "head": {
+     "file": "public/assets/men/vince-head.rough.glb",
+     "sha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+     "bytes": 3454320,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      -0.7101,
+      1.2923,
+      0.0453
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 0, view eyes"
+   }
+  ],
+  [
+   {
+    "still": "vince.film.floorAsThePageGives.png",
+    "stillSha256": "04100420d1dc5ee5b723426ce814478c2694c0548e951bf1adf6e0573130ca11",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "floorAsThePageGives",
+     "lidFloorCap": null,
+     "fullBlink": false,
+     "is": "the page's own face, nothing changed"
+    },
+    "man": "vince",
+    "frame": 0,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookInLeft": 0.9,
+     "eyeLookUpLeft": 0.4666,
+     "eyeBlinkRight": 0.35,
+     "eyeLookOutRight": 0.9,
+     "eyeLookUpRight": 0.4666
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.35,
+     "eyeBlinkRight": 0.35
+    },
+    "head": {
+     "file": "public/assets/men/vince-head.film.glb",
+     "sha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+     "bytes": 9756696,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      -0.7101,
+      1.2923,
+      0.0453
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 1,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 0, view eyes"
+   },
+   {
+    "still": "vince.film.floorCappedAt0_175.png",
+    "stillSha256": "2aff18611758e4c27bdb4a1aea3724aecf150714936baf9188294f89ab2e31de",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "floorCappedAt0_175",
+     "lidFloorCap": 0.175,
+     "fullBlink": false,
+     "is": "the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and 0.175"
+    },
+    "man": "vince",
+    "frame": 0,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookInLeft": 0.9,
+     "eyeLookUpLeft": 0.4666,
+     "eyeBlinkRight": 0.35,
+     "eyeLookOutRight": 0.9,
+     "eyeLookUpRight": 0.4666
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.175,
+     "eyeBlinkRight": 0.175
+    },
+    "head": {
+     "file": "public/assets/men/vince-head.film.glb",
+     "sha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+     "bytes": 9756696,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      -0.7101,
+      1.2923,
+      0.0453
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 1,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 0, view eyes"
+   },
+   {
+    "still": "vince.film.floorCappedAt0.png",
+    "stillSha256": "2a31c894541fa464930445d66d9e27b3369122ae887b20dba593a49e14b89378",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "floorCappedAt0",
+     "lidFloorCap": 0,
+     "fullBlink": false,
+     "is": "the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and 0"
+    },
+    "man": "vince",
+    "frame": 0,
+    "eyeShapesThePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeLookInLeft": 0.9,
+     "eyeLookUpLeft": 0.4666,
+     "eyeBlinkRight": 0.35,
+     "eyeLookOutRight": 0.9,
+     "eyeLookUpRight": 0.4666
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0,
+     "eyeBlinkRight": 0
+    },
+    "head": {
+     "file": "public/assets/men/vince-head.film.glb",
+     "sha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+     "bytes": 9756696,
+     "howItStands": "the page's own file, loaded by the page"
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      -0.7101,
+      1.2923,
+      0.0453
+     ],
+     "aimIs": "the middle between his two eyeballs at that frame",
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 1,
+    "lookJsonSha256": null,
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 0, view eyes"
+   }
+  ]
+ ]
+}
