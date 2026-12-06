@@ -1,6 +1,6 @@
 """pupil_mark.py: how much of the pupil and of the iris a still shows, read with a MARKED trial copy of the head (numpy, PIL; no render).
 
-    python3 pupil_mark.py mark --glb donnie-head.rough.glb --out /tmp/MARKED.glb [--report R.json]
+    python3 pupil_mark.py mark --glb donnie-head.rough.glb --out /tmp/MARKED.glb [--whole-ball] [--report R.json]
     python3 pupil_mark.py read STILL.png [STILL.png ..] [--box x0,y0,x1,y1] [--report R.json]
 
 mark: writes a TRIAL copy that is never a head file of any commit. In the two eyeballs' points' colours alone, every point of the pupil (luma
@@ -35,14 +35,16 @@ def mark(a):
         inner = [k for k in sorted(set(keys.tolist())) if k < a.rim_deg]; front = [k for k in sorted(set(keys.tolist())) if k < a.iris_deg]
         li = max(float(ring_mean(k) @ LUM) for k in inner); lw = max(float(ring_mean(k) @ LUM) for k in front)
         pupil = lum < a.pupil_luma; iris = (~pupil) & (ang < a.iris_deg) & (lum <= (li + lw) / 2)
-        out = C16.copy(); out[pupil, :3] = (0, 65535, 0); out[iris, :3] = (0, 0, 65535); glbio.put(J, B, pr['attributes']['COLOR_0'], out)
+        out = C16.copy()
+        if a.whole_ball: out[:, :3] = (65535, 0, 0)  # --whole-ball: every other point of the ball pure red, so a still shows where the ball is seen (lid_edge.py)
+        out[pupil, :3] = (0, 65535, 0); out[iris, :3] = (0, 0, 65535); glbio.put(J, B, pr['attributes']['COLOR_0'], out)
         area = np.linalg.norm(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1) / 2; scale = 1000.0 if r.max() < 1 else 1.0
         ap_ = float(area[pupil[T].all(1)].sum()); ai = float(area[iris[T].all(1)].sum()); mixed = float(area[(pupil[T].any(1) | iris[T].any(1)) & ~pupil[T].all(1) & ~iris[T].all(1)].sum())
         rep['eyes'][name] = dict(points=len(P), pupilPoints=int(pupil.sum()), irisPoints=int(iris.sum()), ballRadiusMm=round(float(np.median(r)) * scale, 2),
                                  pupilWidestDeg=round(float(ang[pupil].max()), 1), irisWidestDeg=round(float(ang[iris].max()), 1),
                                  pupilRadiusMm=round(float(np.median(r) * np.sin(np.radians(ang[pupil].max()))) * scale, 2), irisRadiusMm=round(float(np.median(r) * np.sin(np.radians(ang[iris].max()))) * scale, 2),
                                  pupilShareOfTheMarkedAreaAtRest=round(ap_ / max(ap_ + ai, 1e-12), 3), areaOfTrianglesBetweenTheMarksShareOfAllMarked=round(mixed / max(ap_ + ai + mixed, 1e-12), 3))
-    glbio.save(a.out, J, B); rep.update(wrote=a.out, sha256=sha(a.out), is_='a marked trial copy for counting, never a head file')
+    glbio.save(a.out, J, B); rep.update(wholeBallMarkedRed=bool(a.whole_ball), wrote=a.out, sha256=sha(a.out), is_='a marked trial copy for counting, never a head file')
     print(json.dumps(rep))
     if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
 
@@ -69,7 +71,7 @@ def read(a):
 def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd', required=True)
     m = sub.add_parser('mark'); m.add_argument('--glb', required=True); m.add_argument('--out', required=True); m.add_argument('--report')
-    m.add_argument('--rim-deg', type=float, default=18.0); m.add_argument('--iris-deg', type=float, default=30.0); m.add_argument('--pupil-luma', type=float, default=0.006)
+    m.add_argument('--rim-deg', type=float, default=18.0); m.add_argument('--iris-deg', type=float, default=30.0); m.add_argument('--pupil-luma', type=float, default=0.006); m.add_argument('--whole-ball', action='store_true')
     r = sub.add_parser('read'); r.add_argument('stills', nargs='+'); r.add_argument('--box'); r.add_argument('--report')
     a = ap.parse_args(); (mark if a.cmd == 'mark' else read)(a)
 
