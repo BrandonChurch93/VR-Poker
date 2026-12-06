@@ -1,0 +1,440 @@
+{
+ "what": "B1440 (5)/(6): the neck from the seat at 1280x720 in four poses; head 900b8e93 against the normal-carry trial (neck_normal.py at a1e47452, --reach 20 --src 2,6 --edge 1.6 --smooth 4 --lean 60). No number here says how it looks.",
+ "body": "agent/rough-bodies c568e9de3eaf063c748db54ad34e4df486f0e363",
+ "lights": {
+  "top": 6.2,
+  "fill": 1.88,
+  "fillColour": "#ffe6c2",
+  "lamp": 4.1074,
+  "neon": 11.94,
+  "hemisphere": 1.5
+ },
+ "rough": {
+  "head900b8e93": {
+   "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+   "rows": [
+    {
+     "pose": "rest",
+     "fringePx": 185,
+     "pxWithin3mm": 329,
+     "lab": 24.52,
+     "seamColumns": 35,
+     "seamColumnsOver10Levels": 35,
+     "seamMedianStep": 26.6,
+     "outlineLeftMostToothPx": {
+      "px": 5.5,
+      "at": 578,
+      "over1px": 9
+     },
+     "lineMostToothPx": {
+      "px": 1.0,
+      "at": 662,
+      "over1px": 0
+     }
+    },
+    {
+     "pose": "laugh",
+     "fringePx": 1,
+     "pxWithin3mm": 1,
+     "lab": null,
+     "seamColumns": null,
+     "seamColumnsOver10Levels": null,
+     "seamMedianStep": null,
+     "outlineLeftMostToothPx": {
+      "px": 6.5,
+      "at": 592,
+      "over1px": 12
+     },
+     "lineMostToothPx": {
+      "px": 0.0,
+      "at": 470,
+      "over1px": 0
+     }
+    },
+    {
+     "pose": "you",
+     "fringePx": 131,
+     "pxWithin3mm": 1351,
+     "lab": 11.18,
+     "seamColumns": 130,
+     "seamColumnsOver10Levels": 78,
+     "seamMedianStep": 11.0,
+     "outlineLeftMostToothPx": {
+      "px": 4.0,
+      "at": 454,
+      "over1px": 17
+     },
+     "lineMostToothPx": {
+      "px": 3.0,
+      "at": 582,
+      "over1px": 8
+     }
+    },
+    {
+     "pose": "sal",
+     "fringePx": 1,
+     "pxWithin3mm": 1593,
+     "lab": 12.29,
+     "seamColumns": 125,
+     "seamColumnsOver10Levels": 27,
+     "seamMedianStep": 5.9,
+     "outlineLeftMostToothPx": {
+      "px": 3.5,
+      "at": 597,
+      "over1px": 8
+     },
+     "lineMostToothPx": {
+      "px": 6.0,
+      "at": 659,
+      "over1px": 16
+     }
+    }
+   ]
+  },
+  "trial": {
+   "sha256": "56e41d420901bda468b93c7d6a04d3f456e775b75217cd316794cc08a983e35b",
+   "rows": [
+    {
+     "pose": "rest",
+     "fringePx": 314,
+     "pxWithin3mm": 329,
+     "lab": 7.6,
+     "seamColumns": 35,
+     "seamColumnsOver10Levels": 2,
+     "seamMedianStep": 5.0,
+     "outlineLeftMostToothPx": {
+      "px": 5.5,
+      "at": 578,
+      "over1px": 9
+     },
+     "lineMostToothPx": {
+      "px": 1.0,
+      "at": 662,
+      "over1px": 0
+     }
+    },
+    {
+     "pose": "laugh",
+     "fringePx": 1,
+     "pxWithin3mm": 1,
+     "lab": null,
+     "seamColumns": null,
+     "seamColumnsOver10Levels": null,
+     "seamMedianStep": null,
+     "outlineLeftMostToothPx": {
+      "px": 6.5,
+      "at": 592,
+      "over1px": 12
+     },
+     "lineMostToothPx": {
+      "px": 0.0,
+      "at": 470,
+      "over1px": 0
+     }
+    },
+    {
+     "pose": "you",
+     "fringePx": 573,
+     "pxWithin3mm": 1351,
+     "lab": 3.1,
+     "seamColumns": 130,
+     "seamColumnsOver10Levels": 8,
+     "seamMedianStep": 4.1,
+     "outlineLeftMostToothPx": {
+      "px": 4.0,
+      "at": 454,
+      "over1px": 17
+     },
+     "lineMostToothPx": {
+      "px": 3.0,
+      "at": 582,
+      "over1px": 8
+     }
+    },
+    {
+     "pose": "sal",
+     "fringePx": 6,
+     "pxWithin3mm": 1593,
+     "lab": 5.83,
+     "seamColumns": 125,
+     "seamColumnsOver10Levels": 3,
+     "seamMedianStep": 2.4,
+     "outlineLeftMostToothPx": {
+      "px": 3.5,
+      "at": 597,
+      "over1px": 8
+     },
+     "lineMostToothPx": {
+      "px": 6.0,
+      "at": 659,
+      "over1px": 16
+     }
+    }
+   ]
+  }
+ },
+ "film": {
+  "head900b8e93": {
+   "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+   "rows": [
+    {
+     "pose": "rest",
+     "fringePx": 242,
+     "pxWithin3mm": 380,
+     "lab": 31.82,
+     "seamColumns": null,
+     "seamColumnsOver10Levels": null,
+     "seamMedianStep": null,
+     "outlineLeftMostToothPx": {
+      "px": 1.0,
+      "at": 474,
+      "over1px": 0
+     },
+     "lineMostToothPx": {
+      "px": 2.0,
+      "at": 653,
+      "over1px": 2
+     }
+    },
+    {
+     "pose": "laugh",
+     "fringePx": 69,
+     "pxWithin3mm": 87,
+     "lab": 15.42,
+     "seamColumns": null,
+     "seamColumnsOver10Levels": null,
+     "seamMedianStep": null,
+     "outlineLeftMostToothPx": {
+      "px": 2.5,
+      "at": 467,
+      "over1px": 5
+     },
+     "lineMostToothPx": {
+      "px": 0.5,
+      "at": 659,
+      "over1px": 0
+     }
+    },
+    {
+     "pose": "you",
+     "fringePx": 439,
+     "pxWithin3mm": 1851,
+     "lab": 28.07,
+     "seamColumns": null,
+     "seamColumnsOver10Levels": null,
+     "seamMedianStep": null,
+     "outlineLeftMostToothPx": {
+      "px": 2.5,
+      "at": 456,
+      "over1px": 7
+     },
+     "lineMostToothPx": {
+      "px": 2.0,
+      "at": 577,
+      "over1px": 4
+     }
+    },
+    {
+     "pose": "sal",
+     "fringePx": 186,
+     "pxWithin3mm": 2455,
+     "lab": 22.65,
+     "seamColumns": null,
+     "seamColumnsOver10Levels": null,
+     "seamMedianStep": null,
+     "outlineLeftMostToothPx": {
+      "px": 1.0,
+      "at": 486,
+      "over1px": 0
+     },
+     "lineMostToothPx": {
+      "px": 3.5,
+      "at": 656,
+      "over1px": 12
+     }
+    }
+   ],
+   "seamColumnsOver10Levels": {
+    "rest": [
+     28,
+     28
+    ],
+    "you": [
+     133,
+     133
+    ],
+    "sal": [
+     110,
+     136
+    ]
+   },
+   "seamMedianStep": {
+    "rest": 55.2,
+    "you": 40.9,
+    "sal": 21.1
+   }
+  },
+  "trial": {
+   "sha256": "4eb094c7f938cb7642d0e4c44628607a3a631786e21c0476a7c2b3507c9edcf9",
+   "rows": [
+    {
+     "pose": "rest",
+     "fringePx": 351,
+     "pxWithin3mm": 380,
+     "lab": 4.66,
+     "seamColumns": 28,
+     "seamColumnsOver10Levels": 2,
+     "seamMedianStep": 1.1,
+     "outlineLeftMostToothPx": {
+      "px": 6.0,
+      "at": 578,
+      "over1px": 3
+     },
+     "lineMostToothPx": {
+      "px": 2.0,
+      "at": 653,
+      "over1px": 2
+     }
+    },
+    {
+     "pose": "laugh",
+     "fringePx": 69,
+     "pxWithin3mm": 87,
+     "lab": 11.29,
+     "seamColumns": null,
+     "seamColumnsOver10Levels": null,
+     "seamMedianStep": null,
+     "outlineLeftMostToothPx": {
+      "px": 5.5,
+      "at": 590,
+      "over1px": 9
+     },
+     "lineMostToothPx": {
+      "px": 0.5,
+      "at": 659,
+      "over1px": 0
+     }
+    },
+    {
+     "pose": "you",
+     "fringePx": 1132,
+     "pxWithin3mm": 1851,
+     "lab": 3.86,
+     "seamColumns": 133,
+     "seamColumnsOver10Levels": 15,
+     "seamMedianStep": 3.1,
+     "outlineLeftMostToothPx": {
+      "px": 3.0,
+      "at": 596,
+      "over1px": 15
+     },
+     "lineMostToothPx": {
+      "px": 2.0,
+      "at": 577,
+      "over1px": 4
+     }
+    },
+    {
+     "pose": "sal",
+     "fringePx": 1024,
+     "pxWithin3mm": 2455,
+     "lab": 9.51,
+     "seamColumns": 136,
+     "seamColumnsOver10Levels": 16,
+     "seamMedianStep": 3.8,
+     "outlineLeftMostToothPx": {
+      "px": 3.0,
+      "at": 595,
+      "over1px": 7
+     },
+     "lineMostToothPx": {
+      "px": 3.5,
+      "at": 656,
+      "over1px": 12
+     }
+    }
+   ]
+  }
+ },
+ "fringeOnHisPaintOfAllFringe": {
+  "rough900b8e93": {
+   "rest": [
+    172,
+    185
+   ],
+   "you": [
+    127,
+    131
+   ],
+   "sal": [
+    1,
+    1
+   ]
+  },
+  "film900b8e93": {
+   "rest": [
+    191,
+    242
+   ],
+   "laugh": [
+    64,
+    69
+   ],
+   "you": [
+    439,
+    439
+   ],
+   "sal": [
+    186,
+    186
+   ]
+  }
+ },
+ "ownSkinUnderTheJawWithRedGreenBlueSummedUnder60": {
+  "film900b8e93": {
+   "rest": 1339,
+   "laugh": 625,
+   "you": 978,
+   "sal": 2,
+   "onHisPaintAtRest": 1335
+  },
+  "rough900b8e93": {
+   "rest": 112,
+   "laugh": 24,
+   "you": 0,
+   "sal": 0
+  },
+  "filmTrial4ab4c958": {
+   "rest": 1518,
+   "laugh": 628,
+   "you": 1482,
+   "sal": 92
+  },
+  "roughTrial": {
+   "rest": 112,
+   "laugh": 24,
+   "you": 0,
+   "sal": 0
+  }
+ },
+ "throughRow8617AtTheNodDownInTheLaughOnRough": {
+  "frames": 75,
+  "framesWithAPixelSeenThrough": 4,
+  "barePx": 0,
+  "pxOntoTheHeadsOwnDraws": 4,
+  "poses": [
+   "L2.14",
+   "L2.17",
+   "L3.07",
+   "L3.17"
+  ]
+ },
+ "thePalePixelAtStill574x556InTheLookAtYouOnRough": {
+  "value": [
+   235,
+   194,
+   172
+  ],
+  "finding": "no open edge: the six triangles round point row 311 (-58.7,-189.6,-75.5 mm) close, each edge has two triangles; rows 6590 and 4617 are under 1 px wide from the seat there"
+ }
+}
