@@ -237,6 +237,9 @@ interface Sip {
   lifted: boolean;
   tiltMost: number;
   tiltAtLips: number | null;
+  /** The night's seed, and the first tick of this sip drawn at the lips' step (null where it does not reach it): the tick a picture of the sip's top is drawn at. */
+  seed: number;
+  lipsTick: number | null;
   /** Ticks at which the level top with all of the fill would stand over the rim's lowest point, and by how much at the most (mm). */
   cross: number;
   overMm: number;
@@ -1180,7 +1183,7 @@ try {
         if (sipping || heldNow || s.held) now = scene.man[m].drawAt(world as never, world.tick).now;
         if (sipping && (!s.cur || s.cur.since !== a.actionSince)) {
           if (s.cur && s.cur.end === "") s.cur.end = "ended";
-          s.cur = { name: now!.name, since: a.actionSince, lifted: false, tiltMost: 0, tiltAtLips: null, cross: 0, overMm: 0, fastest: 0, end: "", near: null, low: null, gapAtLips: null, noneAtLips: false, fillBegun: Number(thing.data.fill), fillAtLips: null, fillDown: null };
+          s.cur = { name: now!.name, since: a.actionSince, lifted: false, tiltMost: 0, tiltAtLips: null, seed, lipsTick: null, cross: 0, overMm: 0, fastest: 0, end: "", near: null, low: null, gapAtLips: null, noneAtLips: false, fillBegun: Number(thing.data.fill), fillAtLips: null, fillDown: null };
           s.sips.push(s.cur);
           s.begun += 1;
         }
@@ -1217,7 +1220,10 @@ try {
         }
         if (heldNow && s.cur && now) {
           s.cur.tiltMost = Math.max(s.cur.tiltMost, tilt);
-          if (row && row.lips !== null && now.step === row.lips) s.cur.tiltAtLips = tilt;
+          if (row && row.lips !== null && now.step === row.lips) {
+            s.cur.tiltAtLips = tilt;
+            s.cur.lipsTick ??= world.tick;
+          }
           const lv = levels.find((l) => l.middle && Math.hypot(l.middle[0] - p.x, l.middle[1] - p.y, l.middle[2] - p.z) < 0.06) ?? (tilt >= 90 ? null : undefined);
           const crosses = lv === null ? true : lv ? lv.crossesRim : false;
           if (crosses) s.cur.cross += 1;
@@ -1355,6 +1361,10 @@ for (const m of men) {
     `    at the lips' step (${atLips.length} sips that reach it of ${a.sips.filter((x) => x.lifted).length} lifted): the level top ${range(gaps, 1)} mm under the rim's lowest point (under 0: over it), nothing of the whiskey drawn in ${none}, no level read in ${unread}; ` +
       `outside 0 to ${LIPS_UNDER_MM} mm under it: ${off.length}; the glass's fill in his sips ${range(fills, 3)}; the fill a whole sip takes ${range(drops, 3)}${atLips.length === 0 ? "; NOT MEASURED: no sip of his names a lips' step that the glass reaches" : ""}`,
   );
+  // Where a picture of the sip's top is drawn (the lead's B1310 (3)): the first whole sip of each seed and each clip that reaches the lips' step.
+  const tops = new Map<string, Sip>();
+  for (const x of a.sips) if (x.lifted && x.end === "whole" && x.lipsTick !== null && !tops.has(`${x.seed} ${x.name}`)) tops.set(`${x.seed} ${x.name}`, x);
+  if (tops.size > 0) console.log(`    the first whole sip of each seed and clip at its lips' step (the tick it is first drawn there): ${[...tops.values()].map((x) => `seed ${x.seed} tick ${x.lipsTick} ${x.name}`).join("; ")}`);
   if (off.length > 0) failures.push(`${m}: at the lips' step the level top is not within 0 to ${LIPS_UNDER_MM} mm under the rim's lowest point in ${off.length} of ${atLips.length} sips (${range(gaps, 1)} mm under it; nothing drawn in ${none})`);
   const nl = nightLips[m];
   if (nl) {
