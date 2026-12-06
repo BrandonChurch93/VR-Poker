@@ -1,10 +1,12 @@
 // One shape in the frame for the bought things that rest and are plain (the lead's B394, point 4, and B930, point 7;
-// src/shop/roughthing.ts). The setting is "on": the joined shape of a resting bought thing with no label is not drawn
+// src/shop/roughthing.ts). The setting is "own": the joined shape of a resting bought thing with no label is not drawn
 // by itself, and one shape with one material holds its corners where the thing stands. A thing that is held or moves
 // is drawn by itself; so is a thing with a label, the see-through wall of the glass, and a thing whose solid parts
 // were one shape already. Asked "off" (here by the scene's option, on the page by `?shopOneStill=`), nothing of it is
 // built and every bought thing is drawn by its own shapes.
 import * as THREE from "three";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage, type Thing, type World } from "../src/core/world";
@@ -92,6 +94,28 @@ const withPaintedLabels = <T,>(run: () => T): T => {
   }
 };
 
+const repo = join(__dirname, "..");
+let sourceFilesRead = 0;
+/** Every file the page is built from (src/, and the pages at the top) that names three.js's both-eyes-in-one-draw. Test files are not the page. */
+const filesAskingForBothEyesInOneDraw = (): string[] => {
+  const found: string[] = [];
+  sourceFilesRead = 0;
+  const read = (path: string): void => {
+    sourceFilesRead++;
+    if (/multiview/i.test(readFileSync(join(repo, path), "utf8"))) found.push(path);
+  };
+  const walk = (dir: string): void => {
+    for (const name of readdirSync(join(repo, dir)).sort()) {
+      const path = `${dir}/${name}`;
+      if (statSync(join(repo, path)).isDirectory()) walk(path);
+      else if (/\.(ts|tsx|js|mjs|html)$/.test(name) && !/\.test\.ts$/.test(name)) read(path);
+    }
+  };
+  walk("src");
+  for (const name of readdirSync(repo)) if (/\.(html|ts|js|mjs)$/.test(name)) read(name);
+  return found;
+};
+
 const aCamera = (at: readonly [number, number, number] = [0.1, 1.2, 1.4]): THREE.PerspectiveCamera => {
   const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.05, 30);
   camera.position.set(at[0], at[1], at[2]);
@@ -130,9 +154,9 @@ const ownAgainstStood = (shape: THREE.Mesh, scene: THREE.Scene, camera: THREE.Ca
 };
 
 describe("one shape in the frame for the resting plain bought things (B394, 4; B930, 7)", () => {
-  it('is "on" as it stands: with nothing asked the shape is built and the resting plain things are not drawn by their own joined shape', () => {
-    expect(ROUGH_THINGS_ONE_STILL_SHAPE).toBe("on");
-    expect(oneStillShapeAsked()).toBe("on");
+  it('is "own" as it stands: with nothing asked the shape is built and the resting plain things are not drawn by their own joined shape', () => {
+    expect(ROUGH_THINGS_ONE_STILL_SHAPE).toBe("own");
+    expect(oneStillShapeAsked()).toBe("own");
     const { stage, drawer } = built(undefined);
     expect(drawer.activePropsGroup.children).toHaveLength(21);
     const shape = shapeOf(stage) as THREE.Mesh;
@@ -154,7 +178,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
   });
 
   it("on the film tier it is not built, asked for or not: the film tier's things are drawn shape for shape", () => {
-    for (const asked of [undefined, "on"] as const) {
+    for (const asked of [undefined, "own"] as const) {
       const { stage, drawer } = built(asked, "film");
       expect(shapeOf(stage)).toBeUndefined();
       for (const m of drawer.activePropsGroup.children) for (const x of meshesOf(m)) expect(x.visible, m.name).toBe(true);
@@ -164,7 +188,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
 
   it("the 21 resting things: the frame's draws of the bought things with it and without, counted; the one shape holds every corner of every plain joined shape where it stands, with its normal, colour and both uv, and its material has the plain one's numbers", () => {
     const off = built("off");
-    const on = built("on");
+    const on = built("own");
     const shape = shapeOf(on.stage) as THREE.Mesh;
     off.stage.scene.updateMatrixWorld(true);
     on.stage.scene.updateMatrixWorld(true);
@@ -242,14 +266,14 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
   });
 
   it("the lamp's shadow is kept: with the one shadow shape the still shape does not cast and every thing in it is in the shadow shape; with the shadow shape off the still shape casts as the flag says and its things' own shapes are not drawn at all", () => {
-    const withShadowShape = built("on", "rough", "range");
+    const withShadowShape = built("own", "rough", "range");
     const still = shapeOf(withShadowShape.stage) as THREE.Mesh;
     expect(still.castShadow).toBe(false);
     expect(withShadowShape.stage.scene.getObjectByName(SHADOW_SHAPE_NAME)).toBeDefined();
     for (const m of withShadowShape.drawer.activePropsGroup.children) if (m.userData.inStillShape === true) expect(m.userData.inShadowShape, m.name).toBe(true);
     withShadowShape.drawer.dispose();
 
-    const without = built("on", "rough", "off");
+    const without = built("own", "rough", "off");
     const alone = shapeOf(without.stage) as THREE.Mesh;
     expect(without.stage.scene.getObjectByName(SHADOW_SHAPE_NAME)).toBeUndefined();
     expect(alone.castShadow).toBe(ROUGH_THINGS_CAST_SHADOW);
@@ -266,7 +290,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
   it("with the labels' pictures there, as on the page: a thing with a label is one joined shape with its picture, drawn by itself with the one shape as without; the 14 plain joined shapes are the one shape; 22 shapes to 9, by name", () => {
     withPaintedLabels(() => {
       const off = built("off");
-      const on = built("on");
+      const on = built("own");
       const shape = shapeOf(on.stage) as THREE.Mesh;
       const pictured = (m: THREE.Mesh): boolean => (m.material as THREE.MeshStandardMaterial).map !== null;
       const nameOf = (m: THREE.Mesh): string => `${m.parent?.name ?? ""}/${m.name}`;
@@ -311,7 +335,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
   });
 
   it("is made once for things that stay: ten more draws of the same room make it no more", () => {
-    const { stage, drawer, world } = built("on");
+    const { stage, drawer, world } = built("own");
     const shape = shapeOf(stage) as THREE.Mesh;
     const geometry = shape.geometry;
     expect(shape.userData.made).toBe(1);
@@ -322,7 +346,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
   });
 
   it("a thing in a hand, awake, on a path or in the air is drawn by its own shapes and is not in the shape; back at rest it is in it again", () => {
-    const { stage, drawer, world } = built("on");
+    const { stage, drawer, world } = built("own");
     const shape = shapeOf(stage) as THREE.Mesh;
     const all = shape.userData.things as number;
     const allTriangles = shape.userData.triangles as number;
@@ -354,7 +378,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
   });
 
   it("a thing that is somewhere else than at the last draw is drawn by itself for that draw, where it is, and is in the shape again, at its new place, once it stays", () => {
-    const { stage, drawer, world } = built("on");
+    const { stage, drawer, world } = built("own");
     const shape = shapeOf(stage) as THREE.Mesh;
     const all = shape.userData.things as number;
     const t = world.things.list.find((x) => x.data.bought && model(drawer, x.id).userData.inStillShape === true) as Thing;
@@ -377,8 +401,8 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     drawer.dispose();
   });
 
-  const woken = (word: OneStillShape): void => {
-    const { stage, drawer, world } = built(word);
+  it("a thing woken while it stands in the one shape: on the first draw of the world in which it is picked up, knocked, moved, sent on a path or put away its own shape is back and its corners are out of the one shape; no draw shows a thing twice or not at all, read from the corners themselves, and every corner the frame draws from its own numbers stands where the kept corner stands", () => {
+    const { stage, drawer, world } = built("own");
     const shape = shapeOf(stage) as THREE.Mesh;
     const inv = new THREE.Matrix4();
     const m4 = new THREE.Matrix4();
@@ -433,7 +457,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
       expect(held, `${what}: corners in the one shape against the corners of the things shown by it`).toBe(cornersOfThoseInOne);
       // asked "own", what the frame draws is each thing's own corners moved by its own matrix of this draw: that is
       // where the corners above stand, for every corner
-      if (word === "own" && held > 0) expect(ownAgainstStood(shape, stage.scene, aCamera()), `${what}: a corner drawn from its own numbers, off the place it is kept at`).toBeLessThan(1e-5);
+      if (held > 0) expect(ownAgainstStood(shape, stage.scene, aCamera()), `${what}: a corner drawn from its own numbers, off the place it is kept at`).toBeLessThan(1e-5);
       return how;
     };
     let tick = 500;
@@ -505,12 +529,10 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
       expect(how.get(moved.id)).toBe("one");
     }
     drawer.dispose();
-  };
-  it("a thing woken while it stands in the one shape: on the first draw of the world in which it is picked up, knocked, moved, sent on a path or put away its own shape is back and its corners are out of the one shape; no draw shows a thing twice or not at all, read from the corners themselves", () => woken("on"));
-  it("the same of a woken thing when the one shape is sent the things' own corners (asked own): shown once in every draw, and every corner drawn from its own numbers stands where the kept corner stands", () => woken("own"));
+  });
 
   it("things put away leave the shape; with none left it is not drawn and holds no triangle", () => {
-    const { stage, drawer, world } = built("on");
+    const { stage, drawer, world } = built("own");
     const shape = shapeOf(stage) as THREE.Mesh;
     const all = shape.userData.things as number;
     const inIt = world.things.list.filter((t) => t.data.bought && model(drawer, t.id).userData.inStillShape === true);
@@ -527,7 +549,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
   });
 
   it("a shape is held only if it is the plain joined one: a label's picture, a see-through or two-sided material, another table's pictures, a missing set of corners' numbers or a shape that takes no shadow keeps a thing out", () => {
-    const { drawer } = built("on");
+    const { drawer } = built("own");
     const table = makeRoughTable();
     const other = makeRoughTable();
     const held = drawer.activePropsGroup.children.find((m) => m.userData.inStillShape === true) as THREE.Object3D;
@@ -587,21 +609,9 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     table.dispose();
   });
 
-  it('asked "own": the same things in the one shape and the same shapes drawn as with "on"; the shape holds each thing\'s own corners and normals as they are in the thing\'s joined shape, to the bit, a row\'s number at every corner, and the corners where the things stand as well', () => {
-    const on = built("on");
+  it("the shape holds each thing's own corners and normals as they are in the thing's joined shape, to the bit, a row's number at every corner, and a table of a row a thing", () => {
     const own = built("own");
-    const a = shapeOf(on.stage) as THREE.Mesh;
     const b = shapeOf(own.stage) as THREE.Mesh;
-    expect(b.userData.things).toBe(a.userData.things);
-    expect(b.userData.triangles).toBe(a.userData.triangles);
-    expect(drawnIn(own.drawer).map((m) => m.name)).toEqual(drawnIn(on.drawer).map((m) => m.name));
-    // the corners where the things stand, the same numbers as with "on": the cull sphere, and any other material
-    for (const name of STILL_SHAPE_ATTRIBUTES) expect(Array.from(b.geometry.attributes[name].array), name).toEqual(Array.from(a.geometry.attributes[name].array));
-    expect(Array.from((b.geometry.index as THREE.BufferAttribute).array)).toEqual(Array.from((a.geometry.index as THREE.BufferAttribute).array));
-    expect(b.geometry.boundingSphere?.radius).toBe(a.geometry.boundingSphere?.radius);
-    // "on" is sent none of the own numbers
-    expect(a.geometry.attributes.ownPosition).toBeUndefined();
-    expect(a.userData.matrices).toBeUndefined();
     // the own corners: thing by thing, in the order the things are held
     const held = own.world.things.list.filter((t) => t.data.bought && model(own.drawer, t.id)?.userData.inStillShape === true).map((t) => model(own.drawer, t.id).userData.stillPart as THREE.Mesh);
     expect(held.length).toBe(b.userData.things);
@@ -624,11 +634,11 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     expect(table.type).toBe(THREE.FloatType);
     expect(table.format).toBe(THREE.RGBAFormat);
     expect([table.magFilter, table.minFilter, table.generateMipmaps]).toEqual([THREE.NearestFilter, THREE.NearestFilter, false]);
-    on.drawer.dispose();
+    expect(b.userData.held).toEqual(held);
     own.drawer.dispose();
   });
 
-  it('asked "own", at each draw the table holds for every thing the numbers three.js hands a shape of its own for that draw\'s camera (its matrix seen from the camera, that matrix\'s for normals, its matrix in the room), as 32-bit numbers, and is marked to be sent; told of another camera (the other eye) it holds that camera\'s', () => {
+  it('at each draw the table holds for every thing the numbers three.js hands a shape of its own for that draw\'s camera (its matrix seen from the camera, that matrix\'s for normals, its matrix in the room), as 32-bit numbers, and is marked to be sent; told of another camera (the other eye) it holds that camera\'s', () => {
     const { stage, drawer, world } = built("own");
     const shape = shapeOf(stage) as THREE.Mesh;
     const table = shape.userData.matrices as THREE.DataTexture;
@@ -666,10 +676,9 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     expect(shape.parent).toBeNull();
   });
 
-  it('asked "own", the shape\'s material moves a corner by the table\'s matrices and by no matrix of the one shape: the vertex shader as it is compiled, read; "on" compiles the plain one', () => {
+  it("the shape's material moves a corner by the table's matrices and by no matrix of the one shape: the vertex shader as it is compiled, read", () => {
     const table = makeRoughTable();
-    const own = makeStillShape(table, false, true);
-    const on = makeStillShape(table, false);
+    const own = makeStillShape(table, false);
     const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
     const material = own.mesh.material as THREE.MeshStandardMaterial;
     (material.onBeforeCompile as unknown as (s: typeof shader, r: unknown) => void)(shader, null);
@@ -708,22 +717,17 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     expect(second).not.toBe(first);
     expect(second.image.height).toBe(2);
     expect(shader.uniforms.stillMatrices.value).toBe(second);
-    // a program of its own, so the plain shape's program is never taken for it
+    // a program of its own, so the standard material's program is never taken for it
     expect(material.customProgramCacheKey()).toBe("shop.things.still.own");
-    const plainMaterial = on.mesh.material as THREE.MeshStandardMaterial;
-    expect(plainMaterial.customProgramCacheKey()).not.toBe(material.customProgramCacheKey());
-    const untouched = { uniforms: {}, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
-    (plainMaterial.onBeforeCompile as unknown as (s: typeof untouched, r: unknown) => void)(untouched, null);
-    expect(untouched.vertexShader).toBe(THREE.ShaderLib.standard.vertexShader);
+    expect(new THREE.MeshStandardMaterial().customProgramCacheKey()).not.toBe(material.customProgramCacheKey());
     own.dispose();
-    on.dispose();
     g.dispose();
     (part.material as THREE.Material).dispose();
     table.dispose();
   });
 
-  it('the page\'s word: "own" is a word of `?shopOneStill=`; the setting as it stands is still "on"', () => {
-    expect(ROUGH_THINGS_ONE_STILL_SHAPE).toBe("on");
+  it('the page\'s words are "off" and "own"; any other word, "on" among them, is the setting as it stands', () => {
+    expect(ROUGH_THINGS_ONE_STILL_SHAPE).toBe("own");
     const before = Object.getOwnPropertyDescriptor(globalThis, "window");
     const ask = (search: string): OneStillShape => {
       Object.defineProperty(globalThis, "window", { configurable: true, writable: true, value: { location: { search } } });
@@ -736,8 +740,16 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     };
     expect(ask("?shopOneStill=own")).toBe("own");
     expect(ask("?shopOneStill=off")).toBe("off");
-    expect(ask("?shopOneStill=on")).toBe("on");
+    expect(ask("?shopOneStill=on")).toBe(ROUGH_THINGS_ONE_STILL_SHAPE);
     expect(ask("?shopOneStill=yes")).toBe(ROUGH_THINGS_ONE_STILL_SHAPE);
     expect(ask("")).toBe(ROUGH_THINGS_ONE_STILL_SHAPE);
+  });
+
+  it('THE LIMIT of "own": the table of matrices is written for the ONE camera three.js hands a draw, so each eye must be a draw of its own. three.js can draw both eyes in one draw (the renderer\'s multiviewStereo); the table would then hold one eye\'s matrices for both and the resting bought things would be drawn in the second eye from the first eye\'s place. While the setting is "own", no file the page is built from asks for it; if you turn it on, set ROUGH_THINGS_ONE_STILL_SHAPE to "off" or make the one shape\'s table hold both eyes first', () => {
+    const asks = filesAskingForBothEyesInOneDraw();
+    expect(sourceFilesRead).toBeGreaterThan(200);
+    if (ROUGH_THINGS_ONE_STILL_SHAPE === "own") expect(asks, "these files name multiview while the shop's one still shape is set to \"own\"").toEqual([]);
+    // and the search does find it where it is written: three.js's own renderer has the word
+    expect(/multiview/i.test(readFileSync(join(repo, "node_modules/three/src/renderers/WebGLRenderer.js"), "utf8"))).toBe(true);
   });
 });
