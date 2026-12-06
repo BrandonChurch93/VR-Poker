@@ -1043,3 +1043,7 @@ picture of its own (a die) is left.
   line in the band: expected 2 to be 1").
 - On the working tree before the commit: tsc 0; the shop's 47 files 564 of 564, 177.77 s (563 + the new row),
   expected failures 0, skips 0. The runs on the commit and on the two merges follow.
+- On the commit 229e9a2e itself (05:46 UTC): the shop's 47 files 564 of 564, 175.98 s. On the merge
+  8449c0ed0abc478e822ee4e52d55873ba0471834 (229e9a2e + fd6285a43d3bc3f9c0536b1be5f0667ab40278a9): tsc 0; the three
+  whole-night files 22 of 22, 119.31 s; the nine tests/talk* files 160 of 160, 333.00 s. Trees clean (0, 0);
+  expected failures 0, skips 0.
