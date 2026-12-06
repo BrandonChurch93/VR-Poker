@@ -19,6 +19,15 @@
     "said": "THE LIST READ (411 items, from public/audio/manifest.json on disk): 276 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 276 lines handed to the captions, 256 kept."
   },
   "insideMm": 2,
+  "glass": {
+    "innerRadiusMm": 31.09,
+    "baseMm": 15.5,
+    "sheetStepMm": 2
+  },
+  "lifted": {
+    "overRestMm": 5,
+    "leanDegrees": 5
+  },
   "mostDrawnAtOneTick": {
     "glass": 4,
     "whiskey_bottle": 1,
@@ -277,6 +286,7 @@
       "man": "Sal",
       "state": "on its way",
       "thing": "glass",
+      "stood": "stood",
       "hits": 2533,
       "touches": 2723,
       "worst": {
@@ -287,61 +297,112 @@
         "thing": "glass.Sal",
         "action": "sip",
         "state": "on its way",
-        "point": "corner +x +z"
+        "point": "corner +x +z",
+        "cardIs": {
+          "spot": "row",
+          "fanUp": 6.666668,
+          "fanOf": null,
+          "path": false,
+          "mvSeat": "Sal",
+          "mvKind": "deal",
+          "mvAction": "deal",
+          "faceUp": false,
+          "drawnAt": [
+            0.192,
+            0.827,
+            -0.415
+          ]
+        },
+        "thingIs": {
+          "stood": "stood",
+          "drawnAt": [
+            0.219,
+            0.783,
+            -0.38
+          ],
+          "liftMm": 0,
+          "leanDegrees": 0,
+          "where": "table",
+          "heldBy": null,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "worldAt": [
+            0.219,
+            0.783,
+            -0.38
+          ],
+          "menDoing": {
+            "Sal": "sip",
+            "Vince": "idle",
+            "Donnie": "idle"
+          }
+        }
       }
     },
     {
       "man": "Sal",
       "state": "on its way",
-      "thing": "bottle",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "on its way",
-      "thing": "pile",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "on its way",
-      "thing": "roll",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "on its way",
-      "thing": "bowl",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "on its way",
-      "thing": "ashtray",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "on its way",
-      "thing": "pad",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
+      "thing": "glass wall and base",
+      "stood": "stood",
+      "hits": 3173,
+      "touches": 3624,
+      "worst": {
+        "mm": 3.95,
+        "seed": 9,
+        "tick": 135414,
+        "card": "card.4",
+        "thing": "glass.Sal",
+        "action": "lean back",
+        "state": "on its way",
+        "point": "sheet",
+        "cardIs": {
+          "spot": "row",
+          "fanUp": 5.333335,
+          "fanOf": null,
+          "path": false,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "faceUp": false,
+          "drawnAt": [
+            0.145,
+            0.811,
+            -0.372
+          ]
+        },
+        "thingIs": {
+          "stood": "stood",
+          "drawnAt": [
+            0.219,
+            0.783,
+            -0.38
+          ],
+          "liftMm": 0,
+          "leanDegrees": 0,
+          "where": "table",
+          "heldBy": null,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "worldAt": [
+            0.219,
+            0.783,
+            -0.38
+          ],
+          "menDoing": {
+            "Sal": "lean back",
+            "Vince": "idle",
+            "Donnie": "idle"
+          }
+        }
+      }
     },
     {
       "man": "Sal",
       "state": "on its way",
       "thing": "pad on the sheet",
+      "stood": "-",
       "hits": 3,
       "touches": 3,
       "worst": {
@@ -352,77 +413,30 @@
         "thing": "Sal index_3_R",
         "action": "sip",
         "state": "on its way",
-        "point": "sheet"
+        "point": "sheet",
+        "cardIs": {
+          "spot": "row",
+          "fanUp": 4.000002,
+          "fanOf": null,
+          "path": false,
+          "mvSeat": "Sal",
+          "mvKind": "deal",
+          "mvAction": "deal",
+          "faceUp": false,
+          "drawnAt": [
+            0.037,
+            0.795,
+            -0.34
+          ]
+        },
+        "thingIs": null
       }
-    },
-    {
-      "man": "Sal",
-      "state": "in the hand",
-      "thing": "glass",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "in the hand",
-      "thing": "bottle",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "in the hand",
-      "thing": "pile",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "in the hand",
-      "thing": "roll",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "in the hand",
-      "thing": "bowl",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "in the hand",
-      "thing": "ashtray",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "in the hand",
-      "thing": "pad",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "in the hand",
-      "thing": "pad on the sheet",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
     },
     {
       "man": "Sal",
       "state": "on a path",
       "thing": "glass",
+      "stood": "stood",
       "hits": 364,
       "touches": 423,
       "worst": {
@@ -433,69 +447,112 @@
         "thing": "glass.Sal",
         "action": "fold",
         "state": "on a path",
-        "point": "corner +x +z"
+        "point": "corner +x +z",
+        "cardIs": {
+          "spot": "discards",
+          "fanUp": 11,
+          "fanOf": 17,
+          "path": true,
+          "mvSeat": "Sal",
+          "mvKind": "fold",
+          "mvAction": "fold",
+          "faceUp": false,
+          "drawnAt": [
+            0.196,
+            0.839,
+            -0.417
+          ]
+        },
+        "thingIs": {
+          "stood": "stood",
+          "drawnAt": [
+            0.219,
+            0.783,
+            -0.38
+          ],
+          "liftMm": 0,
+          "leanDegrees": 0,
+          "where": "table",
+          "heldBy": null,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "worldAt": [
+            0.219,
+            0.783,
+            -0.38
+          ],
+          "menDoing": {
+            "Sal": "fold",
+            "Vince": "idle",
+            "Donnie": "idle"
+          }
+        }
       }
     },
     {
       "man": "Sal",
       "state": "on a path",
-      "thing": "bottle",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "on a path",
-      "thing": "pile",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "on a path",
-      "thing": "roll",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "on a path",
-      "thing": "bowl",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "on a path",
-      "thing": "ashtray",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "on a path",
-      "thing": "pad",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Sal",
-      "state": "on a path",
-      "thing": "pad on the sheet",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
+      "thing": "glass wall and base",
+      "stood": "stood",
+      "hits": 474,
+      "touches": 550,
+      "worst": {
+        "mm": 3.95,
+        "seed": 9,
+        "tick": 136999,
+        "card": "card.32",
+        "thing": "glass.Sal",
+        "action": "fold",
+        "state": "on a path",
+        "point": "sheet",
+        "cardIs": {
+          "spot": "discards",
+          "fanUp": 10,
+          "fanOf": 17,
+          "path": true,
+          "mvSeat": "Sal",
+          "mvKind": "fold",
+          "mvAction": "fold",
+          "faceUp": false,
+          "drawnAt": [
+            0.178,
+            0.831,
+            -0.401
+          ]
+        },
+        "thingIs": {
+          "stood": "stood",
+          "drawnAt": [
+            0.219,
+            0.783,
+            -0.38
+          ],
+          "liftMm": 0,
+          "leanDegrees": 0,
+          "where": "table",
+          "heldBy": null,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "worldAt": [
+            0.219,
+            0.783,
+            -0.38
+          ],
+          "menDoing": {
+            "Sal": "fold",
+            "Vince": "idle",
+            "Donnie": "idle"
+          }
+        }
+      }
     },
     {
       "man": "Vince",
       "state": "on its way",
       "thing": "glass",
+      "stood": "stood",
       "hits": 4133,
       "touches": 4262,
       "worst": {
@@ -506,133 +563,112 @@
         "thing": "glass.Vince",
         "action": "idle",
         "state": "on its way",
-        "point": "middle"
+        "point": "middle",
+        "cardIs": {
+          "spot": "fan",
+          "fanUp": 5.333332,
+          "fanOf": null,
+          "path": false,
+          "mvSeat": "Sal",
+          "mvKind": "deal",
+          "mvAction": "deal",
+          "faceUp": false,
+          "drawnAt": [
+            -0.384,
+            0.792,
+            -0.113
+          ]
+        },
+        "thingIs": {
+          "stood": "stood",
+          "drawnAt": [
+            -0.39,
+            0.783,
+            -0.112
+          ],
+          "liftMm": 0,
+          "leanDegrees": 0,
+          "where": "table",
+          "heldBy": null,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "worldAt": [
+            -0.39,
+            0.783,
+            -0.112
+          ],
+          "menDoing": {
+            "Sal": "idle",
+            "Vince": "idle",
+            "Donnie": "idle"
+          }
+        }
       }
     },
     {
       "man": "Vince",
       "state": "on its way",
-      "thing": "bottle",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "on its way",
-      "thing": "pile",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "on its way",
-      "thing": "roll",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "on its way",
-      "thing": "bowl",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "on its way",
-      "thing": "ashtray",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "on its way",
-      "thing": "pad",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "on its way",
-      "thing": "pad on the sheet",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "in the hand",
-      "thing": "glass",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "in the hand",
-      "thing": "bottle",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "in the hand",
-      "thing": "pile",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "in the hand",
-      "thing": "roll",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "in the hand",
-      "thing": "bowl",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "in the hand",
-      "thing": "ashtray",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "in the hand",
-      "thing": "pad",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "in the hand",
-      "thing": "pad on the sheet",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
+      "thing": "glass wall and base",
+      "stood": "stood",
+      "hits": 4319,
+      "touches": 4464,
+      "worst": {
+        "mm": 3.95,
+        "seed": 9,
+        "tick": 142771,
+        "card": "card.42",
+        "thing": "glass.Vince",
+        "action": "show his cards",
+        "state": "on its way",
+        "point": "sheet",
+        "cardIs": {
+          "spot": "row",
+          "fanUp": 4.000002,
+          "fanOf": null,
+          "path": false,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "faceUp": true,
+          "drawnAt": [
+            -0.341,
+            0.782,
+            -0.091
+          ]
+        },
+        "thingIs": {
+          "stood": "stood",
+          "drawnAt": [
+            -0.39,
+            0.783,
+            -0.112
+          ],
+          "liftMm": 0,
+          "leanDegrees": 0,
+          "where": "table",
+          "heldBy": null,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "worldAt": [
+            -0.39,
+            0.783,
+            -0.112
+          ],
+          "menDoing": {
+            "Sal": "read a hand",
+            "Vince": "show his cards",
+            "Donnie": "sip"
+          }
+        }
+      }
     },
     {
       "man": "Vince",
       "state": "on a path",
       "thing": "glass",
+      "stood": "stood",
       "hits": 845,
       "touches": 909,
       "worst": {
@@ -643,85 +679,112 @@
         "thing": "glass.Vince",
         "action": "fold",
         "state": "on a path",
-        "point": "middle"
+        "point": "middle",
+        "cardIs": {
+          "spot": "discards",
+          "fanUp": 8,
+          "fanOf": 18,
+          "path": true,
+          "mvSeat": "Vince",
+          "mvKind": "fold",
+          "mvAction": "fold",
+          "faceUp": false,
+          "drawnAt": [
+            -0.385,
+            0.791,
+            -0.119
+          ]
+        },
+        "thingIs": {
+          "stood": "stood",
+          "drawnAt": [
+            -0.39,
+            0.783,
+            -0.112
+          ],
+          "liftMm": 0,
+          "leanDegrees": 0,
+          "where": "table",
+          "heldBy": null,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "worldAt": [
+            -0.39,
+            0.783,
+            -0.112
+          ],
+          "menDoing": {
+            "Sal": "take a fold",
+            "Vince": "fold",
+            "Donnie": "idle"
+          }
+        }
       }
     },
     {
       "man": "Vince",
       "state": "on a path",
-      "thing": "bottle",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "on a path",
-      "thing": "pile",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "on a path",
-      "thing": "roll",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "on a path",
-      "thing": "bowl",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "on a path",
-      "thing": "ashtray",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "on a path",
-      "thing": "pad",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Vince",
-      "state": "on a path",
-      "thing": "pad on the sheet",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "on its way",
-      "thing": "glass",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "on its way",
-      "thing": "bottle",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
+      "thing": "glass wall and base",
+      "stood": "stood",
+      "hits": 892,
+      "touches": 950,
+      "worst": {
+        "mm": 3.95,
+        "seed": 9,
+        "tick": 140990,
+        "card": "card.3",
+        "thing": "glass.Vince",
+        "action": "ask for cards",
+        "state": "on a path",
+        "point": "sheet",
+        "cardIs": {
+          "spot": "discards",
+          "fanUp": 7,
+          "fanOf": 19,
+          "path": true,
+          "mvSeat": "Vince",
+          "mvKind": "discard",
+          "mvAction": "ask for cards",
+          "faceUp": false,
+          "drawnAt": [
+            -0.363,
+            0.781,
+            -0.13
+          ]
+        },
+        "thingIs": {
+          "stood": "stood",
+          "drawnAt": [
+            -0.39,
+            0.783,
+            -0.112
+          ],
+          "liftMm": 0,
+          "leanDegrees": 0,
+          "where": "table",
+          "heldBy": null,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "worldAt": [
+            -0.39,
+            0.783,
+            -0.112
+          ],
+          "menDoing": {
+            "Sal": "deal the draw",
+            "Vince": "ask for cards",
+            "Donnie": "idle"
+          }
+        }
+      }
     },
     {
       "man": "Donnie",
       "state": "on its way",
       "thing": "pile",
+      "stood": "stood",
       "hits": 2642,
       "touches": 5923,
       "worst": {
@@ -732,69 +795,54 @@
         "thing": "stack.Donnie.8",
         "action": "ask for cards",
         "state": "on its way",
-        "point": "corner -x -z"
+        "point": "corner -x -z",
+        "cardIs": {
+          "spot": "row",
+          "fanUp": 2.666669,
+          "fanOf": null,
+          "path": false,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "faceUp": false,
+          "drawnAt": [
+            0.289,
+            0.767,
+            -0.012
+          ]
+        },
+        "thingIs": {
+          "stood": "stood",
+          "drawnAt": [
+            0.343,
+            0.767,
+            0.006
+          ],
+          "liftMm": 24,
+          "leanDegrees": 0,
+          "where": "table",
+          "heldBy": null,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "worldAt": [
+            0.343,
+            0.767,
+            0.006
+          ],
+          "menDoing": {
+            "Sal": "deal the draw",
+            "Vince": "idle",
+            "Donnie": "ask for cards"
+          }
+        }
       }
-    },
-    {
-      "man": "Donnie",
-      "state": "on its way",
-      "thing": "roll",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "on its way",
-      "thing": "bowl",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "on its way",
-      "thing": "ashtray",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "on its way",
-      "thing": "pad",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "on its way",
-      "thing": "pad on the sheet",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "in the hand",
-      "thing": "glass",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "in the hand",
-      "thing": "bottle",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
     },
     {
       "man": "Donnie",
       "state": "in the hand",
       "thing": "pile",
+      "stood": "stood",
       "hits": 2233,
       "touches": 6813,
       "worst": {
@@ -805,69 +853,54 @@
         "thing": "stack.Sal.48",
         "action": "idle",
         "state": "in the hand",
-        "point": "corner +x -z"
+        "point": "corner +x -z",
+        "cardIs": {
+          "spot": "fan",
+          "fanUp": null,
+          "fanOf": null,
+          "path": false,
+          "mvSeat": "Sal",
+          "mvKind": "deal",
+          "mvAction": "deal",
+          "faceUp": false,
+          "drawnAt": [
+            0.441,
+            0.884,
+            0.136
+          ]
+        },
+        "thingIs": {
+          "stood": "stood",
+          "drawnAt": [
+            0.389,
+            0.929,
+            0.073
+          ],
+          "liftMm": 186,
+          "leanDegrees": 0,
+          "where": "table",
+          "heldBy": null,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "worldAt": [
+            0.389,
+            0.929,
+            0.073
+          ],
+          "menDoing": {
+            "Sal": "idle",
+            "Vince": "idle",
+            "Donnie": "idle"
+          }
+        }
       }
-    },
-    {
-      "man": "Donnie",
-      "state": "in the hand",
-      "thing": "roll",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "in the hand",
-      "thing": "bowl",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "in the hand",
-      "thing": "ashtray",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "in the hand",
-      "thing": "pad",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "in the hand",
-      "thing": "pad on the sheet",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "on a path",
-      "thing": "glass",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "on a path",
-      "thing": "bottle",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
     },
     {
       "man": "Donnie",
       "state": "on a path",
       "thing": "pile",
+      "stood": "stood",
       "hits": 393,
       "touches": 992,
       "worst": {
@@ -878,48 +911,48 @@
         "thing": "stack.Donnie.9",
         "action": "ask for cards",
         "state": "on a path",
-        "point": "corner -x -z"
+        "point": "corner -x -z",
+        "cardIs": {
+          "spot": "discards",
+          "fanUp": 2,
+          "fanOf": 17,
+          "path": true,
+          "mvSeat": "Donnie",
+          "mvKind": "discard",
+          "mvAction": "ask for cards",
+          "faceUp": false,
+          "drawnAt": [
+            0.268,
+            0.779,
+            -0.056
+          ]
+        },
+        "thingIs": {
+          "stood": "stood",
+          "drawnAt": [
+            0.339,
+            0.779,
+            0.006
+          ],
+          "liftMm": 36,
+          "leanDegrees": 0,
+          "where": "table",
+          "heldBy": null,
+          "mvSeat": null,
+          "mvKind": null,
+          "mvAction": null,
+          "worldAt": [
+            0.339,
+            0.779,
+            0.006
+          ],
+          "menDoing": {
+            "Sal": "deal the draw",
+            "Vince": "idle",
+            "Donnie": "ask for cards"
+          }
+        }
       }
-    },
-    {
-      "man": "Donnie",
-      "state": "on a path",
-      "thing": "roll",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "on a path",
-      "thing": "bowl",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "on a path",
-      "thing": "ashtray",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "on a path",
-      "thing": "pad",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
-    },
-    {
-      "man": "Donnie",
-      "state": "on a path",
-      "thing": "pad on the sheet",
-      "hits": 0,
-      "touches": 0,
-      "worst": null
     }
   ]
 }

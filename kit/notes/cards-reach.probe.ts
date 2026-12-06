@@ -29,6 +29,12 @@
 // pad's ball reaches through the sheet's plane within the card's outline (or past its edge), mm. A pad that
 // only lies on a card reads its radius less the gap, so the depth here says how far the pad's MIDDLE is from
 // the sheet, and a hit is a pad whose middle is nearer the sheet than its radius less INSIDE_M.
+// "glass wall and base" (the lead's B1206 (2a)) is the glass read as its stuff alone, not as a solid disc:
+// the card's WHOLE sheet, a point every 2 mm, against what lies between the glass's outer disc and its
+// hollow (open at the rim); a card over the rim inside the hollow counts only where its sheet is in the wall
+// or the base. Every count is also split by whether the thing STOOD where it rests on the felt or was
+// LIFTED (its drawn middle over 5 mm above its rest, or leaning over 5 degrees), and the deepest of each
+// names what the world says of the card and of the thing at that tick (B1206 (2b)).
 // STATED limits: a glass and a bowl are read as their solid outer disc (the hollow is counted as inside); a
 // pad is read as a ball, not as its skin (the holds' builder reads pads vertex by vertex in his own tool,
 // src/scenes/men/glassnight.tool.ts; nothing of his is called here); five points of a card are read, not its whole sheet.
@@ -52,6 +58,7 @@ import { system as tableSystem } from "../src/scenes/table";
 import { readTheList } from "../src/sound/testing/listread";
 import { wayFromOf } from "../src/scenes/table/cards";
 import { hasKind, kindOf } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
 import { joinVince } from "../src/scenes/vince/built/man";
 import { VINCE } from "../src/scenes/vince/character";
@@ -128,7 +135,31 @@ interface Worst {
   action: string;
   state: State;
   point: string;
+  cardIs: Record<string, unknown>;
+  thingIs: Record<string, unknown> | null;
 }
+/** Whether the thing stood where it rests on the felt or was lifted or leaning ("-" for a pad). */
+type Stood = "stood" | "lifted" | "-";
+const STOODS: readonly Stood[] = ["stood", "lifted", "-"];
+interface Solid { id: string; kind: string; group: string; inv: THREE.Matrix4; at: number[]; liftMm: number; leanDeg: number; lifted: boolean; thing: World["things"]["list"][number] }
+const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const str = (v: unknown): string | null => (typeof v === "string" ? v : null);
+const r3 = (v: number): number => Math.round(v * 1000) / 1000;
+/** A thing whose drawn middle is this far over its rest on the felt, or leans this much, is "lifted". */
+const LIFTED_M = 0.005;
+const LEAN_DEGREES = 5;
+/**
+ * The glass as wall and base: the stuff between its outer disc (kinds.ts, 78 x 85 mm) and its hollow. The
+ * hollow's radius and the base's thickness are the page's whiskey's (draw.ts: the fitted column's radius
+ * 31.09 mm, STATED by the holds' builder from `whiskeyFitOf("glass").rad`; the lift over the thick base
+ * 15.5 mm, `plainLift`), so the wall is 7.9 mm thick here and the base 15.5 mm. The drawn model's own wall is
+ * not read (a GLB is not loaded in Node).
+ */
+const GLASS_INNER_RADIUS_M = 0.03109;
+const GLASS_BASE_M = 0.0155;
+const GLASS_NEAR_M = 0.13;
+/** The card's sheet is read at a point every this far, metres. */
+const SHEET_STEP_M = 0.002;
 interface Cell {
   /** Card-ticks with a point over INSIDE_M inside; with a point inside at all. */
   hits: number;
@@ -196,8 +227,8 @@ describe("what a man's card goes into on its way and in a hand (B1084 3): a prob
     const solidsSeen: Record<string, number> = {};
     const began = Date.now();
     const cells = new Map<string, Cell>();
-    const cellOf = (man: Man, state: State, kind: string): Cell => {
-      const key = `${man}|${state}|${kind}`;
+    const cellOf = (man: Man, state: State, kind: string, stood: Stood): Cell => {
+      const key = `${man}|${state}|${kind}|${stood}`;
       let c = cells.get(key);
       if (!c) cells.set(key, (c = { hits: 0, touches: 0, worst: null }));
       return c;
@@ -206,6 +237,8 @@ describe("what a man's card goes into on its way and in a hand (B1084 3): a prob
     const m = new THREE.Matrix4();
     const at = new THREE.Vector3();
     const cardInv = new THREE.Matrix4();
+    const nx = Math.ceil(size[0] / SHEET_STEP_M);
+    const nz = Math.ceil(size[2] / SHEET_STEP_M);
     const p = new THREE.Vector3();
     try {
       for (const seed of SEEDS) {
@@ -237,7 +270,7 @@ describe("what a man's card goes into on its way and in a hand (B1084 3): a prob
           scene.draw(world, seed);
           scene.root.updateMatrixWorld(true);
           // The solids as drawn: the inverse of each one's drawn place, with its kind.
-          const solids: { id: string; kind: string; group: string; inv: THREE.Matrix4 }[] = [];
+          const solids: Solid[] = [];
           const byId = new Map(world.things.list.filter((x) => x && x.kind in SOLIDS && x.where !== "away").map((x) => [x.id, x]));
           for (const o of host.children) {
             const every = o as THREE.InstancedMesh;
@@ -249,7 +282,12 @@ describe("what a man's card goes into on its way and in a hand (B1084 3): a prob
               every.getMatrixAt(r, m);
               m.premultiply(every.matrixWorld);
               if (!(Math.hypot(m.elements[4]!, m.elements[5]!, m.elements[6]!) > 0)) continue;
-              solids.push({ id: t.id, kind: t.kind, group: SOLIDS[t.kind]!, inv: new THREE.Matrix4().copy(m).invert() });
+              // Lifted: its drawn middle over where it rests on the felt, or its own upright axis leaning.
+              const sz = kindOf(t.kind).size;
+              const lift = m.elements[13]! - (TABLE.feltY + sz[1] / 2);
+              const lean = (Math.acos(Math.max(-1, Math.min(1, m.elements[5]!))) * 180) / Math.PI;
+              const flat = t.kind === "stack";
+              solids.push({ id: t.id, kind: t.kind, group: SOLIDS[t.kind]!, inv: new THREE.Matrix4().copy(m).invert(), at: [m.elements[12]!, m.elements[13]!, m.elements[14]!], liftMm: lift * 1000, leanDeg: lean, lifted: !flat && (lift > LIFTED_M || lean > LEAN_DEGREES), thing: t });
             }
           }
           for (const kind of Object.keys(SOLIDS)) solidsSeen[kind] = Math.max(solidsSeen[kind] ?? 0, solids.filter((x) => x.kind === kind).length);
@@ -264,10 +302,11 @@ describe("what a man's card goes into on its way and in a hand (B1084 3): a prob
             cardTicks[card.man][card.state] += 1;
             const action = String(world.men[card.man]?.action ?? "");
             // The deepest of this card's points in each thing's group at this tick.
-            const deep = new Map<string, { mm: number; thing: string; point: string }>();
-            const note = (group: string, depth: number, thing: string, point: string) => {
-              const was = deep.get(group);
-              if (!was || depth * 1000 > was.mm) deep.set(group, { mm: depth * 1000, thing, point });
+            const deep = new Map<string, { group: string; stood: Stood; mm: number; thing: string; point: string; solid: Solid | null }>();
+            const note = (group: string, depth: number, thing: string, point: string, solid: Solid | null = null) => {
+              const stood: Stood = !solid ? "-" : solid.lifted ? "lifted" : "stood";
+              const was = deep.get(`${group}|${stood}`);
+              if (!was || depth * 1000 > was.mm) deep.set(`${group}|${stood}`, { group, stood, mm: depth * 1000, thing, point, solid });
             };
             for (let k = 0; k < local.length; k++) {
               at.copy(local[k]!).applyMatrix4(m);
@@ -283,13 +322,37 @@ describe("what a man's card goes into on its way and in a hand (B1084 3): a prob
                   const out = upright ? Math.hypot(p.x, p.z) : Math.hypot(p.y, p.z);
                   depth = Math.min(radius - out, half - Math.abs(along));
                 } else depth = Math.min(sz[0] / 2 - Math.abs(p.x), sz[1] / 2 - Math.abs(p.y), sz[2] / 2 - Math.abs(p.z));
-                if (depth > 0) note(s.group, depth, s.id, POINTS[k]!);
+                if (depth > 0) note(s.group, depth, s.id, POINTS[k]!, s);
               }
               for (const pad of pads) {
                 if (pad.man === card.man && pad.hand === "L") continue;
                 const depth = pad.radius - pad.at.distanceTo(at);
                 if (depth > 0) note("pad", depth, `${pad.man} ${pad.name}`, POINTS[k]!);
               }
+            }
+            // The glasses as wall and base (B1206 (2a)): the card's whole sheet, a point every SHEET_STEP_M,
+            // against the glass's stuff alone: inside its outer disc and not in its hollow. How deep a point is
+            // in the stuff: the least of its way out through the outside and its way out into the hollow.
+            for (const s of solids) {
+              if (s.kind !== "glass") continue;
+              if (Math.hypot(m.elements[12]! - s.at[0], m.elements[13]! - s.at[1], m.elements[14]! - s.at[2]) > GLASS_NEAR_M) continue;
+              const sz = kindOf("glass").size;
+              const floor = -sz[1] / 2 + GLASS_BASE_M;
+              let most = 0;
+              for (let ix = 0; ix <= nx; ix++)
+                for (let iz = 0; iz <= nz; iz++) {
+                  p.set(-size[0] / 2 + (ix / nx) * size[0], 0, -size[2] / 2 + (iz / nz) * size[2]).applyMatrix4(m).applyMatrix4(s.inv);
+                  const out = Math.hypot(p.x, p.z);
+                  const outer = Math.min(sz[0] / 2 - out, sz[1] / 2 - Math.abs(p.y));
+                  if (!(outer > 0)) continue;
+                  // Out of the hollow by this much (0 or under: in the hollow, which is open at the rim).
+                  const dr = out - GLASS_INNER_RADIUS_M;
+                  const dy = floor - p.y;
+                  const fromHollow = dr > 0 && dy > 0 ? Math.hypot(dr, dy) : Math.max(dr, dy);
+                  const depth = Math.min(outer, fromHollow);
+                  if (depth > most) most = depth;
+                }
+              if (most > 0) note("glass wall and base", most, s.id, "sheet", s);
             }
             // The pads against the card's whole sheet: from the pad's middle to the nearest point of the sheet.
             cardInv.copy(m).invert();
@@ -299,11 +362,19 @@ describe("what a man's card goes into on its way and in a hand (B1084 3): a prob
               const depth = pad.radius - Math.hypot(Math.max(Math.abs(p.x) - size[0] / 2, 0), p.y, Math.max(Math.abs(p.z) - size[2] / 2, 0));
               if (depth > 0) note("pad on the sheet", depth, `${pad.man} ${pad.name}`, "sheet");
             }
-            for (const [group, d] of deep) {
-              const c = cellOf(card.man, card.state, group);
+            for (const d of deep.values()) {
+              const c = cellOf(card.man, card.state, d.group, d.stood);
               c.touches += 1;
               if (d.mm > INSIDE_M * 1000) c.hits += 1;
-              if (!c.worst || d.mm > c.worst.mm) c.worst = { mm: Math.round(d.mm * 100) / 100, seed, tick: world.tick, card: card.id, thing: d.thing, action, state: card.state, point: d.point };
+              if (c.worst && d.mm <= c.worst.mm) continue;
+              const t = world.things.list.find((x) => x.id === card.id)!;
+              const g = d.solid;
+              c.worst = {
+                mm: Math.round(d.mm * 100) / 100, seed, tick: world.tick, card: card.id, thing: d.thing, action, state: card.state, point: d.point,
+                // What moved the card: its spot, its way (fanUp, of fanOf steps), its path and the move's stamp.
+                cardIs: { spot: String(t.data.spot), fanUp: num(t.data.fanUp), fanOf: num(t.data.fanOf), path: Boolean(t.data.path), mvSeat: str(t.data.mvSeat), mvKind: str(t.data.mvKind), mvAction: str(t.data.mvAction), faceUp: t.data.faceUp === true, drawnAt: [r3(m.elements[12]!), r3(m.elements[13]!), r3(m.elements[14]!)] },
+                thingIs: g ? { stood: d.stood, drawnAt: g.at.map(r3), liftMm: Math.round(g.liftMm * 10) / 10, leanDegrees: Math.round(g.leanDeg * 10) / 10, where: String(g.thing.where), heldBy: g.thing.heldBy === null ? null : String(g.thing.heldBy), mvSeat: str(g.thing.data.mvSeat), mvKind: str(g.thing.data.mvKind), mvAction: str(g.thing.data.mvAction), worldAt: g.thing.p.map(r3), menDoing: Object.fromEntries(MEN.map((x) => [x, String(world.men[x]?.action ?? "")])) } : null,
+              };
             }
           }
         }
@@ -315,17 +386,22 @@ describe("what a man's card goes into on its way and in a hand (B1084 3): a prob
     } finally {
       scene.dispose();
     }
-    const groups = ["glass", "bottle", "pile", "roll", "bowl", "ashtray", "pad", "pad on the sheet"];
-    const table = MEN.flatMap((man) => STATES.flatMap((state) => groups.map((g) => ({ man, state, thing: g, ...(cells.get(`${man}|${state}|${g}`) ?? { hits: 0, touches: 0, worst: null }) }))));
+    const groups = ["glass", "glass wall and base", "bottle", "pile", "roll", "bowl", "ashtray", "pad", "pad on the sheet"];
+    const none: Cell = { hits: 0, touches: 0, worst: null };
+    const table = MEN.flatMap((man) => STATES.flatMap((state) => groups.flatMap((g) => STOODS.filter((st) => cells.has(`${man}|${state}|${g}|${st}`)).map((stood) => ({ man, state, thing: g, stood, ...(cells.get(`${man}|${state}|${g}|${stood}`) ?? none) })))));
     for (const man of MEN)
       for (const g of groups) {
         const rowsOf = table.filter((x) => x.man === man && x.thing === g);
         const hits = rowsOf.reduce((n, x) => n + x.hits, 0);
         const touches = rowsOf.reduce((n, x) => n + x.touches, 0);
+        const sum = (f: (x: (typeof rowsOf)[number]) => boolean): number => rowsOf.filter(f).reduce((n, x) => n + x.hits, 0);
         const worst = rowsOf.map((x) => x.worst).filter((x): x is Worst => x !== null).sort((a, b) => b.mm - a.mm)[0];
-        console.log(`MEASURED rough, seeds ${SEEDS.join(", ")}, the list read: ${man}'s cards in a ${g}: over ${INSIDE_M * 1000} mm inside at ${hits} card-ticks (${STATES.map((s) => `${s} ${rowsOf.find((x) => x.state === s)!.hits}`).join(", ")}), inside at all at ${touches}${worst ? `; the deepest ${worst.mm.toFixed(1)} mm: seed ${worst.seed}, tick ${worst.tick}, ${worst.card} (${worst.state}, its ${worst.point}) in ${worst.thing}, ${man} doing "${worst.action}"` : ""}`);
+        console.log(
+          `MEASURED rough, seeds ${SEEDS.join(", ")}, the list read: ${man}'s cards in a ${g}: over ${INSIDE_M * 1000} mm inside at ${hits} card-ticks (${STATES.map((st) => `${st} ${sum((x) => x.state === st)}`).join(", ")}; the thing stood ${sum((x) => x.stood === "stood")}, was lifted ${sum((x) => x.stood === "lifted")}), inside at all at ${touches}` +
+            (worst ? `; the deepest ${worst.mm.toFixed(1)} mm: seed ${worst.seed}, tick ${worst.tick}, ${worst.card} (${worst.state}, its ${worst.point}) in ${worst.thing}, ${man} doing "${worst.action}"; the card ${JSON.stringify(worst.cardIs)}; the thing ${JSON.stringify(worst.thingIs)}` : ""),
+        );
       }
-    writeFileSync(OUT, JSON.stringify({ what: "a man's card's four corners and middle against the glasses, bottles, piles, bowls, the ashtray and the men's finger pads other than the holding hand's, as drawn, at every tick the card is on its way, in a hand, or on a path out of a hand (kit/notes/cards-reach.probe.ts)", tier: "rough", preset: "night.first", seeds: SEEDS, night: "the sound's list read (the page's night)", listRead: read, insideMm: INSIDE_M * 1000, mostDrawnAtOneTick: solidsSeen, pads: pads.map((x) => ({ man: x.man, bone: x.name, vertices: x.verts.length, radiusMm: Math.round(x.radius * 10000) / 10 })), read: read1, table }, null, 2) + "\n");
+    writeFileSync(OUT, JSON.stringify({ what: "a man's card's four corners and middle against the glasses, bottles, piles, bowls, the ashtray and the men's finger pads other than the holding hand's, as drawn, at every tick the card is on its way, in a hand, or on a path out of a hand (kit/notes/cards-reach.probe.ts)", tier: "rough", preset: "night.first", seeds: SEEDS, night: "the sound's list read (the page's night)", listRead: read, insideMm: INSIDE_M * 1000, glass: { innerRadiusMm: GLASS_INNER_RADIUS_M * 1000, baseMm: GLASS_BASE_M * 1000, sheetStepMm: SHEET_STEP_M * 1000 }, lifted: { overRestMm: LIFTED_M * 1000, leanDegrees: LEAN_DEGREES }, mostDrawnAtOneTick: solidsSeen, pads: pads.map((x) => ({ man: x.man, bone: x.name, vertices: x.verts.length, radiusMm: Math.round(x.radius * 10000) / 10 })), read: read1, table }, null, 2) + "\n");
     expect(Object.keys(read1).length).toBe(SEEDS.length);
   }, 1800000);
 });
