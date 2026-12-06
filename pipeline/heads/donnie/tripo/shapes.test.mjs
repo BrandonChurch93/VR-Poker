@@ -313,3 +313,82 @@ describe("Donnie's eyes' discs: F3's colour and a pupil (B1646 (5))", () => {
     }
   }
 });
+
+/**
+ * The lids' edges on the one picture column through a ball's centre, straight from the front, the ball at rest: the topmost and the lowest
+ * place on that column where the ball is the nearest surface, metres. It is eye_rows.py's reading at its 0.1 mm step (itself the port of
+ * the faces' owner's reader, tests/faces.sheet-reader.ts of 048b3f94), kept to the one column.
+ */
+const lidColumn = (glb, ballName, weights) => {
+  const STEP = 0.0001;
+  const placed = (part) => {
+    const prim = part.primitives[0];
+    const P = new Float64Array(prim.positions.length);
+    for (let i = 0; i < P.length; i++) P[i] = prim.positions[i] + part.translation[i % 3];
+    return { P, I: prim.indices, prim };
+  };
+  const ball = placed(glb.parts.get(ballName));
+  const head = placed(glb.parts.get("head"));
+  for (const [name, w] of Object.entries(weights)) {
+    const s = head.prim.shapes.get(name);
+    if (s && w) for (let i = 0; i < head.P.length; i++) head.P[i] += w * s[i];
+  }
+  let [bx0, bx1, by0, by1] = [Infinity, -Infinity, Infinity, -Infinity];
+  for (let i = 0; i < ball.P.length; i += 3) {
+    bx0 = Math.min(bx0, ball.P[i]);
+    bx1 = Math.max(bx1, ball.P[i]);
+    by0 = Math.min(by0, ball.P[i + 1]);
+    by1 = Math.max(by1, ball.P[i + 1]);
+  }
+  const [ecx, ecy, R] = [(bx0 + bx1) / 2, (by0 + by1) / 2, Math.max(bx1 - bx0, by1 - by0) / 2];
+  const [x0, x1, y0, y1] = [ecx - 2.5 * STEP, ecx + 2.5 * STEP, ecy - R * 1.1, ecy + R * 1.1];
+  const ny = Math.ceil((y1 - y0) / STEP);
+  const column = ({ P, I }) => {
+    const z = new Float64Array(ny).fill(-1e9);
+    for (let t = 0; t < I.length; t += 3) {
+      const [a, b, c] = [3 * I[t], 3 * I[t + 1], 3 * I[t + 2]];
+      const [ax, ay, az, bx, by, bz, cx, cy, cz] = [P[a], P[a + 1], P[a + 2], P[b], P[b + 1], P[b + 2], P[c], P[c + 1], P[c + 2]];
+      const [mnx, mxx, mny, mxy] = [Math.min(ax, bx, cx), Math.max(ax, bx, cx), Math.min(ay, by, cy), Math.max(ay, by, cy)];
+      if (mxx < x0 || mnx > x1 || mxy < y0 || mny > y1) continue;
+      const den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+      if (Math.abs(den) < 1e-12) continue;
+      const [j0, j1] = [Math.max(0, Math.floor((mny - y0) / STEP)), Math.min(ny - 1, Math.ceil((mxy - y0) / STEP))];
+      for (let j = j0; j <= j1; j++) {
+        const py = y0 + (j + 0.5) * STEP;
+        const w0 = ((by - cy) * (ecx - cx) + (cx - bx) * (py - cy)) / den;
+        const w1 = ((cy - ay) * (ecx - cx) + (ax - cx) * (py - cy)) / den;
+        const w2 = 1 - w0 - w1;
+        if (w0 < -1e-4 || w1 < -1e-4 || w2 < -1e-4) continue;
+        const d = w0 * az + w1 * bz + w2 * cz;
+        if (d > z[j]) z[j] = d;
+      }
+    }
+    return z;
+  };
+  const [ze, zh] = [column(ball), column(head)];
+  let [top, low] = [null, null];
+  for (let j = 0; j < ny; j++) {
+    if (!(ze[j] > -1e8 && ze[j] >= zh[j] - 1e-4)) continue;
+    const y = y0 + (j + 0.5) * STEP;
+    if (low === null) low = y;
+    top = y;
+  }
+  return { top, low };
+};
+const LOOK_DOWN = { eyeLookDownLeft: 1, eyeLookDownRight: 1 };
+
+describe("Donnie's upper lids at the look down (B1679 (3)): the rough lid follows as the film lid does", () => {
+  const dropOf = (tier, ball) => {
+    const glb = readGlb(new Uint8Array(readFileSync(`${DIR}/donnie-head.${tier}.glb`)));
+    const rest = lidColumn(glb, ball, {});
+    const down = lidColumn(glb, ball, LOOK_DOWN);
+    return { restMm: (rest.top - rest.low) * 1000, drop: (rest.top - down.top) / (rest.top - rest.low), left: (down.top - down.low) / (rest.top - rest.low) };
+  };
+  for (const ball of ["eyeball_L", "eyeball_R"]) {
+    it(`${ball}: at eyeLookDown 1 the rough upper lid comes down within 0.10 of the rest opening of what the film lid comes down`, () => {
+      const [film, rough] = [dropOf("film", ball), dropOf("rough", ball)];
+      console.log(`donnie tripo head, ${ball}, eyeLookDown 1 alone: the upper lid comes down ${film.drop.toFixed(3)} of the rest opening on film (rest ${film.restMm.toFixed(2)} mm, ${film.left.toFixed(3)} left open) and ${rough.drop.toFixed(3)} on rough (rest ${rough.restMm.toFixed(2)} mm, ${rough.left.toFixed(3)} left open)`);
+      expect(Math.abs(rough.drop - film.drop)).toBeLessThanOrEqual(0.1);
+    });
+  }
+});
