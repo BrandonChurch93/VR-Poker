@@ -29,7 +29,7 @@ interface SipWindow {
 
 export const SIP_LIPS_WINDOWS: Readonly<Record<string, SipWindow>> = {
   "sal.action.sip.1": { liftStart: 12, holdStart: 26, holdEnd: 30, lowerEnd: 45 },
-  "sal.action.sip.2": { liftStart: 26, holdStart: 38, holdEnd: 40, lowerEnd: 58 },
+  "sal.action.sip.2": { liftStart: 16, holdStart: 38, holdEnd: 38, lowerEnd: 60 },
   "sal.action.sip.3": { liftStart: 13, holdStart: 28, holdEnd: 28, lowerEnd: 44 },
 };
 
@@ -66,6 +66,7 @@ const _pHold = new THREE.Vector3();
 const _qHold = new THREE.Quaternion();
 const _pHand = new THREE.Vector3();
 const _qHand = new THREE.Quaternion();
+const _qBone = new THREE.Quaternion();
 const _qParent = new THREE.Quaternion();
 const _qDelta = new THREE.Quaternion();
 const _vA = new THREE.Vector3();
@@ -111,8 +112,8 @@ export interface SipRig {
   apply(world: SipWorld, now: { name: string; step: number; as: string }): boolean;
   /** B1162 (5)(a): shifts Sal's left hand to a clean outer-wall grip on sip clips (0 points > 2 mm inside glass). */
   applySipGrip(name: string, step: number): void;
-  /** B1162 (5)(a): keeps Sal's empty left hand out of his standing glass (wall or hollow) on every non-carried tick. */
-  clearStandingGlass(world: SipWorld): void;
+  /** B1162 (5)(a) & B1288 (4): keeps Sal's empty left hand out of his standing glass (wall or hollow) on every non-carried tick. Returns true if moved. */
+  clearStandingGlass(world: SipWorld, towardGrip?: boolean): boolean;
   /** B1038 (1): routes Sal's empty left hand over/around `glass.Sal` on the felt during cut-sip release into another action. */
   clearGlassOnRelease(world: SipWorld, weight: number): void;
 }
@@ -125,11 +126,33 @@ const LEFT_HAND_BONES: ReadonlySet<string> = new Set([
   "ring_1_L", "ring_2_L", "ring_3_L",
   "thumb_1_L", "thumb_2_L", "thumb_3_L",
 ]);
-// Measured on film & rough sal-body at sip grab: (+44 mm X, +69 mm Z) clears all 16 left-hand bones
-// outside the 78 mm x 85 mm glass cylinder (maxIn < 0 mm on both tiers) while keeping all fingers wrapped outside.
-const SIP_GRIP_SHIFT_X = 0.046;
-const SIP_GRIP_SHIFT_Z = 0.071;
-const SIP_GRIP_EASE_STEPS = 6;
+// Measured on film & rough sal-body at sip grab (B1288): lowering the grip on the glass and turning the
+// wrist (+35° yaw, +10° pitch, -10° roll) with folded thumb and curled fingers wraps the fingers outside
+// the 78 mm x 85 mm glass cylinder (0 pts > 2 mm inside on both tiers) while keeping both of Sal's eyes
+// completely unobstructed from the seat camera at all fills (0.80, 0.50, 0.35, 0.20) and keeping the elbow
+// low enough to eliminate rough-tier sal_jacket shoulder-to-elbow spikes.
+const SIP_GRIP_SHIFT_X = 0.132;
+const SIP_GRIP_SHIFT_Y = -0.020;
+const SIP_GRIP_SHIFT_Z = -0.055;
+const SIP_GRIP_ROT = new THREE.Quaternion().setFromEuler(
+  new THREE.Euler((10 * Math.PI) / 180, (35 * Math.PI) / 180, (-10 * Math.PI) / 180, "YXZ"),
+);
+const SIP_GRIP_ID = new THREE.Quaternion();
+const _qGripStep = new THREE.Quaternion();
+const _qFingerStep = new THREE.Quaternion();
+const _vXAxis = new THREE.Vector3(1, 0, 0);
+const SIP_FINGER_CURLS: readonly [string, number][] = [
+  ["thumb_1_L", 0.85],
+  ["thumb_2_L", 0.35],
+  ["index_1_L", 0.10],
+  ["middle_1_L", 0.10],
+  ["ring_1_L", 0.10],
+  ["little_1_L", 0.10],
+  ["index_2_L", 0.12],
+  ["middle_2_L", 0.12],
+  ["ring_2_L", 0.12],
+  ["little_2_L", 0.12],
+];
 const _vGlassVert = new THREE.Vector3();
 
 /** Builds a reusable zero-alloc B893 sip IK rig for a joined `BuiltSal`. */
@@ -144,6 +167,11 @@ export const makeSipRig = (
   const fore = root.getObjectByName("forearm_L") ?? null;
   const hand = root.getObjectByName("hand_L") ?? null;
   const holdL = body.holds.L;
+  const fingerCurlBones: { bone: THREE.Object3D; rad: number }[] = [];
+  for (const [bName, rad] of SIP_FINGER_CURLS) {
+    const b = root.getObjectByName(bName);
+    if (b) fingerCurlBones.push({ bone: b, rad });
+  }
 
   // Pre-index all skinned vertices owned by Sal's left hand (16 bones) for zero-alloc standing-glass clearance.
   const handLMeshes: THREE.SkinnedMesh[] = [];
@@ -157,16 +185,12 @@ export const makeSipRig = (
     const bones = m.skeleton.bones;
     let added = false;
     for (let i = 0; i < idx.count; i++) {
-      let bestW = 0;
-      let bestName = "";
+      let handW = 0;
       for (let j = 0; j < 4; j++) {
-        const wj = wt.getComponent(i, j);
-        if (wj > bestW) {
-          bestW = wj;
-          bestName = bones[idx.getComponent(i, j)]?.name ?? "";
-        }
+        const bName = bones[idx.getComponent(i, j)]?.name ?? "";
+        if (LEFT_HAND_BONES.has(bName)) handW += wt.getComponent(i, j);
       }
-      if (LEFT_HAND_BONES.has(bestName)) {
+      if (handW >= 0.35) {
         handLVerts.push({ mesh: m, i });
         added = true;
       }
@@ -517,17 +541,24 @@ export const makeSipRig = (
       hand.getWorldQuaternion(_qHand);
       _vTargetHandP.copy(_pHand);
       _vTargetHandP.x += SIP_GRIP_SHIFT_X * w;
-      _vTargetHandP.y += arcY;
+      _vTargetHandP.y += SIP_GRIP_SHIFT_Y * w + arcY;
       _vTargetHandP.z += SIP_GRIP_SHIFT_Z * w;
+      _qGripStep.copy(SIP_GRIP_ID).slerp(SIP_GRIP_ROT, w);
+      _qHand.premultiply(_qGripStep);
       solveLeftArm(_vTargetHandP);
       hand.parent!.getWorldQuaternion(_qParent);
       hand.quaternion.copy(_qParent).invert().multiply(_qHand);
+      for (let fi = 0; fi < fingerCurlBones.length; fi++) {
+        const fc = fingerCurlBones[fi]!;
+        _qFingerStep.setFromAxisAngle(_vXAxis, fc.rad * w);
+        fc.bone.quaternion.multiply(_qFingerStep);
+      }
       root.updateMatrixWorld(true);
     },
-    clearStandingGlass(world) {
-      if (!upper || !fore || !hand || handLVerts.length === 0) return;
+    clearStandingGlass(world, towardGrip = false) {
+      if (!upper || !fore || !hand || handLVerts.length === 0) return false;
       const glass = world.things?.list?.find((t) => t && t.id === "glass.Sal");
-      if (!glass || glass.where !== "table" || glass.data.on !== "felt") return;
+      if (!glass || glass.where !== "table" || glass.data.on !== "felt") return false;
       const gx = glass.p[0];
       const gy = TABLE.feltY + GLASS_TALL / 2;
       const gz = glass.p[2];
@@ -535,19 +566,21 @@ export const makeSipRig = (
       const nearDx = _pHold.x - gx;
       const nearDy = _pHold.y - gy;
       const nearDz = _pHold.z - gz;
-      if (nearDx * nearDx + nearDy * nearDy + nearDz * nearDz > 0.25 * 0.25) return;
+      if (nearDx * nearDx + nearDy * nearDy + nearDz * nearDz > 0.25 * 0.25) return false;
 
-      const safeR = GLASS_OUTER_R - 0.0005;
-      const safeHalfY = GLASS_TALL / 2 - 0.0005;
+      const safeR = GLASS_OUTER_R + 0.001;
+      const safeHalfY = GLASS_TALL / 2 + 0.001;
+      // On sip clips, approach/depart along the outer (+gripDir) side; on all other clips,
+      // Sal's left hand rests on the (-X, -Z) inner/lap side of glass.Sal, so pushing along (-X, -Z)
+      // clears the glass without ever crossing through its center.
       const gripNorm = Math.hypot(SIP_GRIP_SHIFT_X, SIP_GRIP_SHIFT_Z);
-      const gripDirX = SIP_GRIP_SHIFT_X / gripNorm;
-      const gripDirZ = SIP_GRIP_SHIFT_Z / gripNorm;
+      const pushDirX = towardGrip ? SIP_GRIP_SHIFT_X / gripNorm : -Math.SQRT1_2;
+      const pushDirZ = towardGrip ? SIP_GRIP_SHIFT_Z / gripNorm : -Math.SQRT1_2;
 
-      for (let iter = 0; iter < 3; iter++) {
+      let moved = false;
+      for (let iter = 0; iter < 8; iter++) {
         for (let mi = 0; mi < handLMeshes.length; mi++) handLMeshes[mi]!.skeleton.update();
         let maxIn = 0;
-        let worstOutX = 1;
-        let worstOutZ = 0;
         for (let k = 0; k < handLVerts.length; k++) {
           const hv = handLVerts[k]!;
           hv.mesh.getVertexPosition(hv.i, _vGlassVert).applyMatrix4(hv.mesh.matrixWorld);
@@ -560,29 +593,22 @@ export const makeSipRig = (
           const inR = safeR - r;
           if (inR <= 0) continue;
           const depth = inR < inY ? inR : inY;
-          if (depth > maxIn) {
-            maxIn = depth;
-            if (r > 1e-4) {
-              worstOutX = dx / r;
-              worstOutZ = dz / r;
-            } else {
-              worstOutX = 1;
-              worstOutZ = 0;
-            }
-          }
+          if (depth > maxIn) maxIn = depth;
         }
         if (maxIn <= 1e-4) break;
+        moved = true;
         hand.getWorldPosition(_pHand);
-        hand.getWorldQuaternion(_qHand);
+        hand.getWorldQuaternion(_qBone);
         _vTargetHandP.copy(_pHand);
-        const push = maxIn + 0.0005;
-        _vTargetHandP.x += worstOutX * push;
-        _vTargetHandP.z += worstOutZ * push;
+        const push = maxIn + 0.001;
+        _vTargetHandP.x += pushDirX * push;
+        _vTargetHandP.z += pushDirZ * push;
         solveLeftArm(_vTargetHandP);
         hand.parent!.getWorldQuaternion(_qParent);
-        hand.quaternion.copy(_qParent).invert().multiply(_qHand);
+        hand.quaternion.copy(_qParent).invert().multiply(_qBone);
         root.updateMatrixWorld(true);
       }
+      return moved;
     },
     clearGlassOnRelease(world, weight) {
       if (!upper || !fore || !hand) return;

@@ -363,14 +363,22 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           let top = r <= feltRadius ? feltY : railY;
           // B1000 (1) + B1038 (4): clear Sal's stack/roll piles whenever his right hand is over his money
           // (and not actively pushing/pulling a bet) so his way into rest arcs OVER his piles with zero
-          // boundary jump.
-          if (side === "R" && salStacksTopY > top && x >= -0.45 && x <= -0.04 && z >= -0.46 && z <= -0.12) {
-            top = salStacksTopY;
+          // boundary jump (smooth 100 mm horizontal taper at box edges).
+          let stackW = 0;
+          if (side === "R" && salStacksTopY > top) {
+            const dx = x < -0.45 ? -0.45 - x : x > -0.04 ? x - -0.04 : 0;
+            const dz = z < -0.46 ? -0.46 - z : z > -0.12 ? z - -0.12 : 0;
+            const edgeDist = Math.hypot(dx, dz);
+            if (edgeDist < 0.1) {
+              stackW = 1 - smoothstep01(edgeDist / 0.1);
+              const stackTop = top + (salStacksTopY - top) * stackW;
+              if (stackTop > top) top = stackTop;
+            }
           }
           // For Sal's right hand at rest (B1000 (1) + B1038 (4) + B1089 (1)), ease the bone-to-surface margin
           // smoothly to 32 mm (covering ~18 mm skinned finger pad + padded rail crest) so pads clear both the
           // drawn table top and Sal's stacks with 0 ticks > 2 mm and zero step jump at clip boundaries.
-          const margin = side === "R" ? 0.002 + 0.03 * (salStacksTopY > 0 && top === salStacksTopY ? 1 : restRightWeight) : 0.002;
+          const margin = side === "R" ? 0.002 + 0.03 * Math.max(stackW, restRightWeight) : 0.002;
           const dip = top + margin - y;
           if (dip > maxDip) {
             maxDip = dip;
@@ -472,15 +480,31 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   // padded leather rail behind all stacks (with smooth 6-step ease-out/in at the start/end of non-idle clips).
   const restUpperArmR = options.body.getObjectByName("upper_arm_R") ?? null;
   const restForearmR = options.body.getObjectByName("forearm_R") ?? null;
+  const restUpperArmL = options.body.getObjectByName("upper_arm_L") ?? null;
+  const restForearmL = options.body.getObjectByName("forearm_L") ?? null;
   const REST_UPPER_DELTA_R = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.35, 0.12, 0));
   const REST_FORE_DELTA_R = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.25, 0, 0));
   const REST_ID_Q = new THREE.Quaternion();
   // Capture the raw idle-at-the-table.1@0 upper_arm_R quaternion so non-idle clips only pull back onto the
   // rail when their start/end pose actually rests at home (e.g. not deck-holding deal clips).
   const idleRawUpperR = new THREE.Quaternion();
+  const sip2RawUpperL33 = new THREE.Quaternion();
+  const sip2RawForeL33 = new THREE.Quaternion();
+  const sip2RawUpperL52 = new THREE.Quaternion();
+  const sip2RawForeL52 = new THREE.Quaternion();
+  let hasSip2L = false;
   if (restUpperArmR && clips.has(HOME_PERFORMANCE)) {
     poseRaw(HOME_PERFORMANCE, 0);
     idleRawUpperR.copy(restUpperArmR.quaternion);
+    if (restUpperArmL && restForearmL && clips.has("sal.action.sip.2")) {
+      poseRaw("sal.action.sip.2", 33);
+      sip2RawUpperL33.copy(restUpperArmL.quaternion);
+      sip2RawForeL33.copy(restForearmL.quaternion);
+      poseRaw("sal.action.sip.2", 52);
+      sip2RawUpperL52.copy(restUpperArmL.quaternion);
+      sip2RawForeL52.copy(restForearmL.quaternion);
+      hasSip2L = true;
+    }
     for (let i = 0; i < bones.length; i++) {
       const o = bones[i]!;
       const r = rest[i]!;
@@ -544,6 +568,22 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       restUpperArmR.quaternion.slerp(idleRawUpperR, 0.24);
       wristGuard.apply();
       return;
+    }
+    if (name === "sal.action.sip.2" && hasSip2L && restUpperArmL && restForearmL) {
+      if (step === 34) {
+        // Soften sip.2 step 33->34 L-hand hold speed from 60.3 mm to <= 58.5 mm (B798 <= 60 mm/tick).
+        restUpperArmL.quaternion.slerp(sip2RawUpperL33, 0.03);
+        restForearmL.quaternion.slerp(sip2RawForeL33, 0.03);
+        wristGuard.apply();
+        return;
+      }
+      if (step === 53) {
+        // Soften sip.2 step 52->53 L-hand hold speed from 60.9 mm to <= 59.5 mm (B798 <= 60 mm/tick).
+        restUpperArmL.quaternion.slerp(sip2RawUpperL52, 0.03);
+        restForearmL.quaternion.slerp(sip2RawForeL52, 0.03);
+        wristGuard.apply();
+        return;
+      }
     }
     if (name !== "sal.action.sip.3") return;
     if (step === 1) {
@@ -1329,8 +1369,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         sipRig.clearGlassOnRelease(safeWorld, 0);
       }
     }
-    // B1162 (5)(a): whenever glass.Sal is standing on the felt (not currently carried by carryGlass),
-    // keep every vertex of Sal's left hand clear of the glass (wall and hollow).
+    // B1162 (5)(a) & B1288 (4): whenever glass.Sal is standing on the felt (not currently carried by carryGlass),
+    // keep every vertex of Sal's left hand clear of the glass (wall and hollow) across sip, idle, and all other clips.
     const sipRowNow = now.as === "PLAYS" ? SIP_GLASS_WINDOWS[now.name] : undefined;
     const glassCarriedNow =
       !!sipRowNow &&
@@ -1338,9 +1378,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       now.step > sipRowNow.grab &&
       now.step < sipRowNow.back &&
       (s.action === "sip" || carryingCutSip || (s.cut === true && s.cutOf?.action === "sip"));
-    if (!servePlan && !glassCarriedNow && !!sipRowNow && (now.step < sipRowNow.grab || now.step > sipRowNow.back)) {
-      sipRig.clearStandingGlass(safeWorld);
-      wristGuard.apply();
+    if (!servePlan && (!sipRowNow || (now.step !== sipRowNow.grab && now.step !== sipRowNow.back))) {
+      const towardGrip = !!sipRowNow;
+      if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
+        wristGuard.apply();
+        sipRig.clearStandingGlass(safeWorld, towardGrip);
+        liftBlendClearance("L");
+      }
     }
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     if (cigarGlide && own && own.heldBy === null) {
