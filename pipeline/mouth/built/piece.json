@@ -1,0 +1,75 @@
+{
+ "seed": 7,
+ "frame": "mm; origin the middle of the upper front teeth's biting edge; +x his left, +y up, +z forward",
+ "tongueByShape": {
+  "jawOpen": {
+   "backDown": 1.0
+  },
+  "tongueOut": {
+   "out": 1.0
+  },
+  "viseme_DD": {
+   "tipUp": 1.0
+  },
+  "viseme_nn": {
+   "tipUp": 1.0
+  },
+  "viseme_SS": {
+   "tipUp": 0.55
+  },
+  "viseme_CH": {
+   "tipUp": 0.45,
+   "backUp": 0.2
+  },
+  "viseme_RR": {
+   "tipUp": 0.55,
+   "backDown": 0.25
+  },
+  "viseme_TH": {
+   "between": 1.0
+  },
+  "viseme_kk": {
+   "backUp": 1.0
+  },
+  "viseme_aa": {
+   "backDown": 0.45
+  },
+  "viseme_E": {
+   "tipUp": 0.12
+  },
+  "viseme_I": {
+   "backUp": 0.35
+  },
+  "viseme_O": {
+   "backDown": 0.4
+  },
+  "viseme_U": {
+   "backDown": 0.3,
+   "backUp": 0.25
+  }
+ },
+ "tiers": {
+  "film": {
+   "points": 2295,
+   "triangles": 4112,
+   "trianglesByPart": {
+    "teeth_upper": 1452,
+    "teeth_lower": 1452,
+    "tongue": 240,
+    "gums": 536,
+    "hollow": 432
+   }
+  },
+  "rough": {
+   "points": 451,
+   "triangles": 682,
+   "trianglesByPart": {
+    "teeth_upper": 200,
+    "teeth_lower": 200,
+    "tongue": 60,
+    "gums": 152,
+    "hollow": 70
+   }
+  }
+ }
+}

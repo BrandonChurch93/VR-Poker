@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+// Draws a man's mouth in the game's own page for the mouth's proof: rest, smile, the laugh's peak (the game's own
+// face code drives all three) from the front, the seat and both three-quarter views, on the tiers named.
+//   node pipeline/mouth/proof.mjs --man Sal --tiers film,rough --out /tmp/mouth-proof/sal [--size 1080]
+// The stills go to a folder outside the tree (addendum 015). The heads are the ones in public/assets/men/.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { openPage, pngOf } from "../../tools/lib/page.mjs";
+
+const argv = process.argv.slice(2);
+const flag = (n, d = null) => { const i = argv.indexOf(`--${n}`); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
+const MAN = flag("man", "Sal");
+const TIERS = flag("tiers", "film,rough").split(",");
+const OUT = resolve(flag("out", `/tmp/mouth-proof/${MAN.toLowerCase()}`));
+const SIZE = Number(flag("size", "1080"));
+const VIEWS = flag("views", "front,seat").split(",");
+const FACES = flag("faces", "rest,smile,laugh").split(",");
+mkdirSync(OUT, { recursive: true });
+
+// Where each man's mouth is in the room (metres) and which way he faces; the seat's eye is the player's.
+const SEAT_EYE = [0, 1.25, 0.898];
+const MEN = {
+  Sal: { lineId: "F1.03", mouth: [0, 1.20, -0.859], facing: [0, 0, 1] },
+  Vince: { lineId: "D2.r04", mouth: [-0.859, 1.23, 0], facing: [1, 0, 0] },
+  Donnie: { lineId: "F1.31", mouth: [0.859, 1.23, 0], facing: [-1, 0, 0] },
+}[MAN];
+const seatFov = 70;
+const zoom = (times) => (2 * Math.atan(Math.tan((seatFov * Math.PI) / 360) / times) * 180) / Math.PI;
+const turned = ([x, y, z], deg) => { const a = (deg * Math.PI) / 180; return [x * Math.cos(a) + z * Math.sin(a), y, -x * Math.sin(a) + z * Math.cos(a)]; };
+const along = (dir, d) => [MEN.mouth[0] + dir[0] * d, MEN.mouth[1], MEN.mouth[2] + dir[2] * d];
+const dSeat = Math.hypot(SEAT_EYE[0] - MEN.mouth[0], SEAT_EYE[2] - MEN.mouth[2]);
+const CAMS = {
+  front: { from: along(MEN.facing, dSeat), aim: MEN.mouth, fov: zoom(6) },
+  seat: { from: SEAT_EYE, aim: MEN.mouth, fov: zoom(3) },
+  left34: { from: along(turned(MEN.facing, 40), dSeat), aim: MEN.mouth, fov: zoom(6) },
+  right34: { from: along(turned(MEN.facing, -40), dSeat), aim: MEN.mouth, fov: zoom(6) },
+};
+const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
+
+for (const tier of TIERS) {
+  const { page, close } = await openPage({ width: SIZE, height: SIZE, tier, seed: 1987, query: { preset: "night.open" } });
+  try {
+    await page.route("**/audio/*/voice/*.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) }));
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), null, { timeout: 600000 });
+    await page.evaluate(() => window.vrPoker.ready);
+    await page.evaluate(() => window.vrPoker.step(60));
+    for (const view of VIEWS) {
+      const cam = CAMS[view];
+      for (const expr of FACES) {
+        const url = await page.evaluate(({ man, lineId, cam, expr, look }) => {
+          const w = window.vrPoker.state();
+          const baseTick = 1200;
+          w.tick = baseTick + 60;
+          w.talk.speaking.length = 0;
+          const m = w.men[man];
+          m.lineId = null; m.lastLineId = null; m.lineSince = 0; m.lineUntil = 0;
+          m.action = "idle"; m.actionSince = 0; m.actionUntil = 0; m.temper = 0; m.tells = [];
+          const endTick = baseTick + 240;
+          if (expr === "laugh") {
+            w.talk.speaking.push({ lineId, speaker: man, what: "cue", startTick: baseTick, endTick, cutTick: null, momentId: null });
+            m.lineId = lineId; m.lastLineId = lineId; m.lineSince = baseTick; m.lineUntil = endTick;
+            m.action = "laugh"; m.variant = 0; m.actionSince = baseTick; m.actionUntil = endTick;
+          } else if (expr === "smile") {
+            m.action = "laugh"; m.variant = 0; m.actionSince = baseTick; m.actionUntil = endTick;
+          }
+          m.lookPoint = look; m.lookFromPoint = look; m.lookFromEyes = look; m.lookFromShoulders = look; m.lookFromStand = look;
+          m.lookSince = baseTick - 120;
+          window.vrPoker.setCamera(cam.from, cam.aim, cam.fov);
+          return window.vrPoker.still("eyes");
+        }, { man: MAN, lineId: MEN.lineId, cam, expr, look: SEAT_EYE });
+        const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${expr}.png`;
+        writeFileSync(file, pngOf(url));
+        console.log(file);
+      }
+    }
+  } finally {
+    await close();
+  }
+}

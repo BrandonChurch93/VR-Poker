@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Builds the mouth's inside again and fits it into a man's head on both tiers.
+#   pipeline/mouth/build.sh <man> <commit that holds the head pair to fit to>
+# The head pair is read out of git at the named commit (never from the working tree, which may already
+# hold a fitted pair), the piece is authored by make_piece.py, and the fitted pair is written to
+# public/assets/men/ with its numbers beside the recipe in pipeline/mouth/built/.
+set -euo pipefail
+man="$1"; from="$2"
+here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../.." && pwd)"
+tmp="$(mktemp -d /tmp/mouth-in.XXXXXX)"
+python3 "$here/make_piece.py" "$here/built" >/dev/null
+for tier in film rough; do
+  git -C "$root" show "$from:public/assets/men/$man-head.$tier.glb" > "$tmp/$man-head.$tier.glb"
+  python3 "$here/fit_mouth.py" --man "$man" --tier "$tier" --in "$tmp/$man-head.$tier.glb" \
+    --out "$root/public/assets/men/$man-head.$tier.glb" --report "$here/built/$man.$tier.json" --from "$from" >/dev/null
+  echo "$man $tier: $(sha256sum "$root/public/assets/men/$man-head.$tier.glb" | cut -c1-64) $(stat -c %s "$root/public/assets/men/$man-head.$tier.glb") B"
+done
+rm -rf "$tmp"

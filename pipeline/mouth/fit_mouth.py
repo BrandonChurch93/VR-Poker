@@ -1,0 +1,408 @@
+# Fits the one inside of the mouth (pipeline/mouth/make_piece.py) to a man's head file and puts it in the place of
+# the head's own teeth, tongue, gums and inside. Reads a .glb, writes a .glb; numpy, scipy and Pillow, no Blender.
+#
+#   python3 pipeline/mouth/fit_mouth.py --man sal --tier film --in <head.glb> --out <head.glb> [--report <json>]
+#
+# What it does, in order:
+#   1. takes out every triangle of the head's draw that has a point of part 1..5 (teeth, tongue, gums, inside);
+#   2. finds the open edge that this leaves round the mouth (the lip loop);
+#   3. reads how the jaw moves in every shape from the skin of the chin (the heads have no jaw bone);
+#   4. sizes and places the piece by pipeline/mouth/fit/<man>.json, gives every point its step in every shape
+#      (lower row, tongue and floor ride the jaw; upper row and roof stay; the tongue's own shapes on top);
+#   5. sews the hollow's first ring to the lip loop, point for point, so the mouth is shut all round;
+#   6. writes the file with the same names, the same material and the same number of draws.
+import sys, os, json, io, argparse, math
+import numpy as np
+from scipy.spatial import cKDTree
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import glbio  # noqa: E402
+
+MOUTH_PARTS = (1, 2, 3, 4, 5)
+
+
+def srgb_to_linear(c):
+    c = np.asarray(c, float) / 255.0
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def kabsch(A, B, w=None):
+    w = np.ones(len(A)) if w is None else w
+    ca = (A * w[:, None]).sum(0) / w.sum(); cb = (B * w[:, None]).sum(0) / w.sum()
+    H = ((A - ca) * w[:, None]).T @ (B - cb)
+    U, S, Vt = np.linalg.svd(H)
+    d = np.sign(np.linalg.det(Vt.T @ U.T))
+    R = Vt.T @ np.diag([1, 1, d]) @ U.T
+    return R, cb - R @ ca
+
+
+def vertex_normals(P, F):
+    n = np.zeros_like(P)
+    fn = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
+    for k in range(3):
+        np.add.at(n, F[:, k], fn)
+    l = np.linalg.norm(n, axis=1, keepdims=True)
+    return n / np.where(l > 1e-20, l, 1)
+
+
+def weld_ids(P):
+    key = np.round(P * 1e6).astype(np.int64)
+    _, inv = np.unique(key, axis=0, return_inverse=True)
+    return inv.reshape(-1)
+
+
+def split_and_loop(P, F, part):
+    """What stays, what goes, and the open edge the skin is left with round the mouth (point rows in order, running
+    as the skin's own triangles run). Small shells of part 0 that hang on the old inside go with it."""
+    import scipy.sparse as sp, scipy.sparse.csgraph as cg
+    w = weld_ids(P); n = int(w.max()) + 1
+    mouth = np.isin(part[F], MOUTH_PARTS).any(1)
+    rest = F[~mouth]; wf = w[rest]
+    G = sp.coo_matrix((np.ones(len(wf) * 3), (np.concatenate([wf[:, 0], wf[:, 1], wf[:, 2]]), np.concatenate([wf[:, 1], wf[:, 2], wf[:, 0]]))), shape=(n, n))
+    _, lab = cg.connected_components(G, directed=False)
+    tri_lab = lab[wf[:, 0]]
+    main = np.bincount(tri_lab).argmax()
+    mouth_w = np.zeros(n, bool); mouth_w[w[F[mouth]].reshape(-1)] = True
+    hangs = np.zeros(len(rest), bool)
+    shells = []
+    for c in np.unique(tri_lab):
+        if c == main:
+            continue
+        sel = tri_lab == c
+        if mouth_w[wf[sel]].any() and (part[rest[sel]] == 0).all():
+            hangs |= sel; shells.append(int(sel.sum()))
+    kept = rest[~hangs]
+    removed = np.concatenate([F[mouth], rest[hangs]])
+    gone_w = np.zeros(n, bool); gone_w[w[removed].reshape(-1)] = True
+    mainF = rest[tri_lab == main]
+    e = np.concatenate([mainF[:, [0, 1]], mainF[:, [1, 2]], mainF[:, [2, 0]]]); we = w[e]
+    und = np.sort(we, axis=1); keys = und[:, 0] * n + und[:, 1]
+    uniq, cnt = np.unique(keys, return_counts=True)
+    once = set(uniq[cnt == 1].tolist())
+    nxt, row = {}, {}
+    for (ra, rb), k, (wa, wb) in zip(e, keys, we):
+        if k in once and wa != wb:
+            nxt.setdefault(int(wa), []).append(int(wb)); row.setdefault(int(wa), int(ra)); row.setdefault(int(wb), int(rb))
+    loops, seen = [], set()
+    for start in list(nxt):
+        if start in seen:
+            continue
+        loop, cur = [], start
+        while cur in nxt and cur not in seen:
+            seen.add(cur); loop.append(cur)
+            free = [x for x in nxt[cur] if x not in seen]
+            cur = free[0] if free else nxt[cur][0]
+        loops.append((loop, cur == start, int(gone_w[loop].sum())))
+    loops.sort(key=lambda L: -L[2])
+    loop, closed, shared = loops[0]
+    info = {"shellsOfSkinThatHungOnTheOldInside": shells, "openEdgesOfTheSkin": len(loops), "loopPointsSharedWithTheOldInside": shared}
+    return kept, removed, [row[x] for x in loop], closed, info
+
+
+def loop_turns(Q):
+    """A place round the mouth for every loop point: 0 the man's left corner, 0.25 top middle, 0.5 right corner, 0.75 bottom."""
+    n = len(Q)
+    iL = int(np.argmax(Q[:, 0])); iR = int(np.argmin(Q[:, 0]))
+    def path(a, b):
+        out = [a]
+        while out[-1] != b:
+            out.append((out[-1] + 1) % n)
+        return out
+    p1, p2 = path(iL, iR), path(iR, iL)
+    up_first = Q[p1, 1].mean() > Q[p2, 1].mean()
+    turn = np.zeros(n)
+    def fill(p, t0):
+        seg = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(Q[p], axis=0), axis=1))])
+        seg = seg / max(seg[-1], 1e-12)
+        for i, s in zip(p[:-1], seg[:-1]):
+            turn[i] = t0 + 0.5 * s
+    if up_first:
+        fill(p1, 0.0); fill(p2, 0.5)
+        order = p1[:-1] + p2[:-1]        # runs with rising turn
+        rising = True
+    else:
+        fill(p2[::-1], 0.0); fill(p1[::-1], 0.5)
+        order = p2[::-1][:-1] + p1[::-1][:-1]
+        rising = False
+    return turn, rising
+
+
+def jaw_model(P, skin_rows, shapes, names, report):
+    """How the jaw moves: one turn and step for jawOpen from the skin that rides it, and each other shape's share of it."""
+    D = shapes[names.index("jawOpen")][skin_rows]
+    mag = np.linalg.norm(D, axis=1)
+    top = np.percentile(mag, 99.0)
+    J = mag > 0.6 * top
+    R, t = kabsch(P[skin_rows][J], P[skin_rows][J] + D[J])
+    res = (P[skin_rows][J] @ R.T + t) - (P[skin_rows][J] + D[J])
+    ang = math.degrees(math.acos(max(-1, min(1, (np.trace(R) - 1) / 2))))
+    C = (mag > 0.85 * top) & (mag <= top)   # the chin's point
+    dC = D[C]
+    share, slide = {}, {}
+    for i, nm in enumerate(names):
+        if nm == "jawOpen":
+            share[nm] = 1.0; continue
+        Ds = shapes[i][skin_rows][C]
+        if np.abs(Ds).max() < 1e-5:
+            continue
+        if nm in ("jawForward", "jawLeft", "jawRight"):
+            slide[nm] = Ds.mean(0).tolist(); continue
+        a = float((Ds * dC).sum() / (dC * dC).sum())
+        left = float(np.linalg.norm(Ds - a * dC) / max(np.linalg.norm(Ds), 1e-12))
+        if nm.startswith("viseme_") and abs(a) > 0.02:
+            share[nm] = a
+        report.setdefault("jawSharesSeen", {})[nm] = [round(a, 4), round(left, 3)]
+    report["jaw"] = {"pointsRiding": int(J.sum()), "turnDegreesAtJawOpen1": round(ang, 2), "fitRmsMm": round(float(np.sqrt((res ** 2).sum(1).mean())) * 1000, 3),
+                     "chinStepMm": [round(float(x) * 1000, 2) for x in dC.mean(0)], "share": {k: round(v, 4) for k, v in share.items()}, "slide": slide}
+    return R, t, share, slide
+
+
+def odd_along(P, tris, pts, d):
+    """For each point: does a ray from it along d cross the triangles an odd number of times?"""
+    d = np.asarray(d, float); d = d / np.linalg.norm(d)
+    a = np.array([1.0, 0, 0]) if abs(d[0]) < 0.9 else np.array([0, 1.0, 0])
+    u = np.cross(d, a); u /= np.linalg.norm(u); v = np.cross(d, u)
+    T = P[tris]                                   # t,3,3
+    tu, tv, tw = T @ u, T @ v, T @ d
+    pu, pv, pw = pts @ u, pts @ v, pts @ d
+    lo_u, hi_u, lo_v, hi_v = pu.min(), pu.max(), pv.min(), pv.max()
+    near = (tu.max(1) >= lo_u) & (tu.min(1) <= hi_u) & (tv.max(1) >= lo_v) & (tv.min(1) <= hi_v) & (tw.max(1) >= pw.min())
+    tu, tv, tw = tu[near], tv[near], tw[near]
+    out = np.zeros(len(pts), dtype=np.int64)
+    ax, ay, bx, by, cx, cy = tu[:, 0], tv[:, 0], tu[:, 1], tv[:, 1], tu[:, 2], tv[:, 2]
+    area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
+    ok = np.abs(area) > 1e-18
+    for s in range(0, len(pts), 256):
+        px, py, pz = pu[s:s + 256, None], pv[s:s + 256, None], pw[s:s + 256, None]
+        with np.errstate(divide="ignore", invalid="ignore"):
+            w0 = ((bx - px) * (cy - py) - (cx - px) * (by - py)) / area
+            w1 = ((cx - px) * (ay - py) - (ax - px) * (cy - py)) / area
+        w2 = 1 - w0 - w1
+        hit = ok & (w0 >= 0) & (w1 >= 0) & (w2 >= 0)
+        z = w0 * tw[:, 0] + w1 * tw[:, 1] + w2 * tw[:, 2]
+        out[s:s + 256] = (hit & (z > pz)).sum(1)
+    return out % 2 == 1
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--man", required=True); ap.add_argument("--tier", required=True)
+    ap.add_argument("--in", dest="src", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--piece", default=None); ap.add_argument("--fit", default=None); ap.add_argument("--report", default=None); ap.add_argument("--from", dest="from_commit", default=None)
+    a = ap.parse_args()
+    fit = json.load(open(a.fit or os.path.join(HERE, "fit", f"{a.man}.json")))
+    fit = {**fit, **fit.get(a.tier, {})}
+    piece = np.load(a.piece or os.path.join(HERE, "built", f"piece.{a.tier}.npz"))
+    import hashlib
+    report = {"man": a.man, "tier": a.tier, "in": os.path.basename(a.src), "inSha256": hashlib.sha256(open(a.src, "rb").read()).hexdigest(),
+              "inFromCommit": a.from_commit}
+
+    g, bin_ = glbio.load(a.src)
+    draw = glbio.read_draw(g, bin_, fit.get("headNode", "head"))
+    A = draw["attrs"]; P = A["POSITION"]; F = draw["idx"]; names = draw["names"]; shapes = draw["targets"]
+    part = np.round(A["_PART"][:, 0]).astype(int)
+    assert draw["targetKeys"] in (["POSITION"], []), draw["targetKeys"]
+
+    # 1. out with the old inside
+    kept, removed, loop_rows, closed, info = split_and_loop(P, F, part)
+    tp = part[F].max(1)
+    report["before"] = {"triangles": int(len(F)), "points": int(len(P)), "trianglesTakenOut": int(len(removed)),
+                        "byPart": {str(p): int((tp == p).sum()) for p in MOUTH_PARTS}}
+    # 2. the lip loop
+    report["lipLoop"] = {"points": len(loop_rows), "closed": bool(closed), **info}
+    assert closed, "the lip loop is not closed"
+    Q = P[loop_rows]
+    turn, rising = loop_turns(Q)
+    report["lipLoop"]["boxMm"] = [[round(float(x) * 1000, 1) for x in Q.min(0)], [round(float(x) * 1000, 1) for x in Q.max(0)]]
+
+    # 3. the jaw
+    used = np.zeros(len(P), bool); used[kept.reshape(-1)] = True
+    skin_rows = np.nonzero(used & (part == 0))[0]
+    R, t, share, slide = jaw_model(P, skin_rows, shapes, names, report)
+
+    # 4. the piece in the head's space
+    s = fit["scale"]; O = np.array(fit["origin"], float); pitch = math.radians(fit.get("pitchDegrees", 0.0))
+    Rp = np.array([[1, 0, 0], [0, math.cos(pitch), -math.sin(pitch)], [0, math.sin(pitch), math.cos(pitch)]])
+    lower = np.array(fit.get("lowerShiftMm", [0, 0, 0]), float)
+    V = piece["v"].astype(float).copy()
+    pj = piece["jaw"].astype(float); pp = piece["part"].astype(int); ring = piece["ring"].astype(int); pturn = piece["turn"].astype(float)
+    rides = np.isin(pp, (2, 3)) | ((pp == 4) & (pj > 0.5))
+    V[rides] += lower
+    to_head = lambda v: O + (v @ Rp.T) * (s * 0.001)
+    X = to_head(V)
+    m = int(piece["columns"])
+    n_new = len(X)
+    dX = np.zeros((len(names), n_new, 3))
+    jaw_step = (X @ R.T + t) - X
+    tongue_by_shape = json.load(open(os.path.join(os.path.dirname(a.piece) if a.piece else os.path.join(HERE, "built"), "piece.json")))["tongueByShape"]
+    for i, nm in enumerate(names):
+        if nm in share:
+            dX[i] += pj[:, None] * share[nm] * jaw_step
+        if nm in slide:
+            dX[i] += pj[:, None] * np.array(slide[nm])
+        for k, wgt in tongue_by_shape.get(nm, {}).items():
+            dX[i] += wgt * (piece["tongue_" + k].astype(float) @ Rp.T) * (s * 0.001)
+
+    # 5. the hollow's first ring sewn to the lip loop
+    L = len(loop_rows)
+    loop_new = np.arange(n_new, n_new + L)                      # copies of the loop's points, in the hollow's colour
+    ring1 = np.nonzero(ring == 1)[0]
+    assert len(ring1) == m
+    # each ring-1 point follows a share of the lip point at the same place round the mouth
+    order = np.argsort(turn); t_sorted = turn[order]
+    follow = fit.get("ringFollowsLips", 0.3)
+    for k, r in enumerate(ring1):
+        u = pturn[r]
+        j = np.searchsorted(t_sorted, u) % L; j0 = (j - 1) % L
+        ua, ub = t_sorted[j0], t_sorted[j]
+        span = (ub - ua) % 1.0; w = ((u - ua) % 1.0) / span if span > 1e-9 else 0.0
+        ra, rb = loop_rows[order[j0]], loop_rows[order[j]]
+        for i in range(len(names)):
+            lipd = (1 - w) * shapes[i][ra] + w * shapes[i][rb]
+            dX[i][r] += follow * (lipd - dX[i][r])
+    # the band between: walk both rings by their place round the mouth
+    band = []
+    lo = list(order) if rising else list(order)                # loop points by rising turn
+    i, k = 0, 0
+    while i < L or k < m:
+        la, lb = lo[i % L], lo[(i + 1) % L]
+        ka, kb = ring1[k % m], ring1[(k + 1) % m]
+        ti = turn[lo[i]] if i < L else 2.0
+        tk = pturn[ring1[k]] if k < m else 2.0
+        t_next_i = turn[lo[i + 1]] if i + 1 < L else 1.0
+        t_next_k = pturn[ring1[k + 1]] if k + 1 < m else 1.0
+        if k >= m or (i < L and t_next_i <= t_next_k):
+            band.append((loop_new[la], loop_new[lb], ka)); i += 1
+        else:
+            band.append((loop_new[la], kb, ka)); k += 1
+    band = np.array(band, dtype=np.int64)
+    # the skin's own edge runs one way; the band must run the other way along it
+    first_edge_with_skin = (loop_rows.index(loop_rows[lo[0]]) + 1) % L == lo[1] if L > 1 else True
+    # lo runs with rising turn; loop_rows runs as the skin's triangles do. If both run the same way, flip the band.
+    same_way = ((lo[1] - lo[0]) % L) == 1
+    if same_way:
+        band = band[:, ::-1]
+    PF = piece["f"].astype(np.int64)
+    # does the authored hollow face the same way as the band? compare with the hollow's middle
+    hol = np.nonzero(pp == 5)[0]
+    cen = X[hol].mean(0)
+    Xall = np.concatenate([X, Q])
+    def inward_share(tris):
+        nrm = np.cross(Xall[tris[:, 1]] - Xall[tris[:, 0]], Xall[tris[:, 2]] - Xall[tris[:, 0]])
+        mid = Xall[tris].mean(1)
+        return float((((cen - mid) * nrm).sum(1) > 0).mean())
+    is_h = (pp[PF] == 5).all(1)
+    report["hollowFacesInward"] = {"band": round(inward_share(band), 3), "ringsAsAuthored": round(inward_share(PF[is_h]), 3)}
+    if inward_share(PF[is_h]) < 0.5:
+        PF[is_h] = PF[is_h][:, ::-1]
+    if inward_share(band) < 0.5:
+        report["hollowFacesInward"]["bandTurnedByTheMiddleNotByTheSkinsEdge"] = True
+        band = band[:, ::-1]
+
+    # ---- the new draw ----
+    used_rows = np.nonzero(used)[0]
+    remap = -np.ones(len(P), dtype=np.int64); remap[used_rows] = np.arange(len(used_rows))
+    n_old = len(used_rows)
+    newF = np.concatenate([remap[kept], PF + n_old, band + n_old])
+    newP = np.concatenate([P[used_rows], X, Q])
+    new_part = np.concatenate([part[used_rows], pp, np.full(L, 5)])
+    new_shapes = [np.concatenate([shapes[i][used_rows], dX[i], shapes[i][loop_rows]]) for i in range(len(names))]
+    # normals: the piece's own from its triangles; the loop's copies keep the skin's
+    pn = vertex_normals(np.concatenate([X, Q]), np.concatenate([PF, band]))
+    newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], A["NORMAL"][loop_rows]])
+    # colour: the head's own colour picture at one texel, times the point's colour
+    old_teeth = np.nonzero(part == 1)[0]
+    like = int(old_teeth[0]) if len(old_teeth) else int(loop_rows[0])
+    uv = np.array(fit["uv"], float) if "uv" in fit else A["TEXCOORD_0"][like]
+    texel = np.array(fit.get("texelLinear", [1, 1, 1]), float)
+    if "texelLinear" not in fit:
+        try:
+            from PIL import Image
+            mat = g["materials"][draw["prim"]["material"]]
+            ti = mat["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+            im = Image.open(io.BytesIO(glbio.image_bytes(g, bin_, g["textures"][ti]["source"]))).convert("RGB")
+            px = im.getpixel((min(im.width - 1, int(uv[0] * im.width)), min(im.height - 1, int(uv[1] * im.height))))
+            texel = srgb_to_linear(px)
+            report["texel"] = {"uv": [round(float(x), 4) for x in uv], "srgb": list(px), "linear": [round(float(x), 4) for x in texel]}
+        except Exception as e:  # no colour picture: the point colours stand alone
+            report["texel"] = {"note": f"no colour picture read ({e}); point colours are written as they are"}
+    gain = fit.get("colourGain", 1.0)
+    pc = np.concatenate([piece["col"].astype(float), np.tile(np.array(fit.get("lipEdgeColour", [0.22, 0.045, 0.04])), (L, 1))]) * gain / texel
+    report["colourOverOne"] = int((pc > 1.0).any(1).sum())
+    new_attrs = {}
+    n_add = n_new + L
+    for k, arr in A.items():
+        if k == "POSITION":
+            new_attrs[k] = newP
+        elif k == "NORMAL":
+            new_attrs[k] = newN
+        elif k == "_PART":
+            new_attrs[k] = new_part.reshape(-1, 1).astype(float)
+        elif k == "TEXCOORD_0":
+            new_attrs[k] = np.concatenate([arr[used_rows], np.tile(uv, (n_add, 1))])
+        elif k == "COLOR_0":
+            c = np.ones((n_add, arr.shape[1])); c[:, :3] = pc
+            new_attrs[k] = np.concatenate([arr[used_rows], c])
+        else:
+            new_attrs[k] = np.concatenate([arr[used_rows], np.tile(arr[like], (n_add, 1))])
+
+    rw = glbio.Rewriter(g, bin_)
+    prim = draw["prim"]
+    old_types = {k: g["accessors"][v] for k, v in prim["attributes"].items()}
+    rw.drop_prim(prim)
+    attrs = {}
+    for k, arr in new_attrs.items():
+        o = old_types[k]
+        attrs[k] = rw.add(arr, o["type"], o["componentType"], normalized=bool(o.get("normalized")), target=34962, minmax=(k == "POSITION"))
+    it = 5125 if len(newP) > 65535 else g["accessors"][prim["indices"]]["componentType"]
+    if it == 5121:
+        it = 5123
+    prim["attributes"] = attrs
+    prim["indices"] = rw.add(newF.reshape(-1, 1), "SCALAR", it, target=34963)
+    prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
+    draw["mesh"].setdefault("extras", {})["mouthInside"] = {"by": "pipeline/mouth/fit_mouth.py", "triangles": int(len(PF) + len(band)), "points": int(n_add)}
+    size = rw.write(a.out)
+
+    tp2 = new_part[newF].max(1)
+    report["after"] = {"triangles": int(len(newF)), "points": int(len(newP)), "bytes": int(size),
+                       "pieceTriangles": int(len(PF) + len(band)), "piecePoints": int(n_add), "bandTriangles": int(len(band)),
+                       "byPart": {str(p): int((tp2 == p).sum()) for p in MOUTH_PARTS}}
+    report["fit"] = {k: fit[k] for k in ("scale", "origin") if k in fit}
+
+    # ---- the count of points through the flesh, as tests/faces.head.vince.test.ts counts it, on this file ----
+    faces = fit.get("faces", {})
+    soft = newF[np.isin(new_part[newF[:, 0]], (0, 5))]
+    hard = np.nonzero(np.isin(new_part, (1, 2, 3)))[0]
+    through = {}
+    for nm, face in {"rest": {}, **faces}.items():
+        Pp = newP.copy()
+        for sh, wgt in face.items():
+            if sh in names:
+                Pp += wgt * new_shapes[names.index(sh)]
+        st = odd_along(Pp, soft, Pp[hard], (0, 0, 1))
+        cnt = 0
+        if st.any():
+            sub = hard[st]; xs = np.sign(Pp[sub, 0]); xs[xs == 0] = 1
+            one = np.zeros(len(sub), bool); two = np.zeros(len(sub), bool)
+            for sg in (1, -1):
+                mk = xs == sg
+                if mk.any():
+                    one[mk] = odd_along(Pp, soft, Pp[sub[mk]], (0.05 * sg, 0.07, 1)); two[mk] = odd_along(Pp, soft, Pp[sub[mk]], (-0.05 * sg, -0.07, 1))
+            thr = sub[one | two]
+            cnt = len(thr)
+            if cnt:
+                tree = cKDTree(Pp[np.unique(soft)])
+                dist, _ = tree.query(Pp[thr])
+                by = {int(p): int((new_part[thr] == p).sum()) for p in (1, 2, 3)}
+                through[nm] = {"points": int(cnt), "byPart": by, "farthestFromASoftPointMm": round(float(dist.max()) * 1000, 2)}
+                continue
+        through[nm] = {"points": 0}
+    report["throughTheFlesh"] = through
+    if a.report:
+        json.dump(report, open(a.report, "w"), indent=1)
+    print(json.dumps(report))
+
+
+if __name__ == "__main__":
+    main()
