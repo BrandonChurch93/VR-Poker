@@ -1,5 +1,5 @@
 {
-  "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the head and body files named in src/scenes/men/holds.measured.json `files` (each set's `head` here is its head file's sha256): for each sip, at the held step where the rim's lowest point comes nearest the point between the lips of the BUILT head (as the table draws it, tick = step x 4, with breath), that point, the rim's lowest point and the right hold in the man's build frame (x as his body file has it, y = -(the file's z), z up; metres) and `moveM` = `lipsM` less `rimLowestM`: the move that carries the rim's lowest point to the lips with the tilt as it is. For whoever poses the sips (the lead's B1257 (2) and B1266): the lips' step is aimed at `lipsM`, read from this file at build, so a new head never asks a new number. Bars (B1195, B1266): `rimLowestToLipsMm` at most 6, `tiltDeg` at most 60, `nearestPadMm` 0 to 3 with `handDeepestMm` not under -1.",
+  "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the head and body files named in src/scenes/men/holds.measured.json `files` (each set's `head` here is its head file's sha256): for each sip, at the held step where the rim's lowest point comes nearest the point between the lips of the BUILT head (as the table draws it, tick = step x 4, with breath), that point, the rim's lowest point and the right hold in the man's build frame (x as his body file has it, y = -(the file's z), z up; metres) and `moveM` = `lipsM` less `rimLowestM`: the move that carries the rim's lowest point to the lips with the tilt as it is. For whoever poses the sips (the lead's B1257 (2) and B1266): the lips' step is aimed at `lipsM`, read from this file at build, so a new head never asks a new number. Bars (B1195, B1266): `rimLowestToLipsMm` at most 6, `tiltDeg` at most 60, `nearestPadMm` 0 to 3 with `handDeepestMm` not under -1. `handDeepestMm` reads the hand's surface (B1276 (4): its points and the triangles between them), `handDeepestPointMm` its points alone.",
   "Vince": {
     "rough": {
       "head": "dbeba425921aeac388700c88304013c18a667974a5d19a23796da244ef4473c9",
@@ -30,7 +30,8 @@
           "rimNearestToLipsMm": 127.3,
           "tiltDeg": 97.7,
           "nearestPadMm": -11.8,
-          "handDeepestMm": -26.1,
+          "handDeepestMm": -26.3,
+          "handDeepestPointMm": -26.1,
           "lipsM": [
             -0.0011,
             -0.2064,
@@ -58,7 +59,8 @@
           "rimNearestToLipsMm": 127.3,
           "tiltDeg": 97.7,
           "nearestPadMm": -11.8,
-          "handDeepestMm": -26.1,
+          "handDeepestMm": -26.3,
+          "handDeepestPointMm": -26.1,
           "lipsM": [
             -0.0011,
             -0.2064,
@@ -111,7 +113,8 @@
           "rimNearestToLipsMm": 126.1,
           "tiltDeg": 97.7,
           "nearestPadMm": -20.2,
-          "handDeepestMm": -27.5,
+          "handDeepestMm": -27.7,
+          "handDeepestPointMm": -27.5,
           "lipsM": [
             -0.0011,
             -0.2075,
@@ -139,7 +142,8 @@
           "rimNearestToLipsMm": 126.1,
           "tiltDeg": 97.7,
           "nearestPadMm": -20.2,
-          "handDeepestMm": -27.5,
+          "handDeepestMm": -27.7,
+          "handDeepestPointMm": -27.5,
           "lipsM": [
             -0.0011,
             -0.2075,
@@ -194,7 +198,8 @@
           "rimNearestToLipsMm": 74.1,
           "tiltDeg": 65.3,
           "nearestPadMm": 12.3,
-          "handDeepestMm": -22.9,
+          "handDeepestMm": -25.3,
+          "handDeepestPointMm": -22.9,
           "lipsM": [
             0.0075,
             -0.1722,
@@ -222,7 +227,8 @@
           "rimNearestToLipsMm": 74.1,
           "tiltDeg": 65.3,
           "nearestPadMm": 12.3,
-          "handDeepestMm": -22.9,
+          "handDeepestMm": -25.3,
+          "handDeepestPointMm": -22.9,
           "lipsM": [
             0.0075,
             -0.1722,
@@ -250,7 +256,8 @@
           "rimNearestToLipsMm": 74.1,
           "tiltDeg": 65.3,
           "nearestPadMm": 12.3,
-          "handDeepestMm": -22.9,
+          "handDeepestMm": -25.3,
+          "handDeepestPointMm": -22.9,
           "lipsM": [
             0.0075,
             -0.1722,
@@ -303,7 +310,8 @@
           "rimNearestToLipsMm": 74.3,
           "tiltDeg": 65.3,
           "nearestPadMm": 12.3,
-          "handDeepestMm": -24,
+          "handDeepestMm": -25.3,
+          "handDeepestPointMm": -24,
           "lipsM": [
             0.008,
             -0.1724,
@@ -331,7 +339,8 @@
           "rimNearestToLipsMm": 74.3,
           "tiltDeg": 65.3,
           "nearestPadMm": 12.3,
-          "handDeepestMm": -24,
+          "handDeepestMm": -25.3,
+          "handDeepestPointMm": -24,
           "lipsM": [
             0.008,
             -0.1724,
@@ -359,7 +368,8 @@
           "rimNearestToLipsMm": 74.3,
           "tiltDeg": 65.3,
           "nearestPadMm": 12.3,
-          "handDeepestMm": -24,
+          "handDeepestMm": -25.3,
+          "handDeepestPointMm": -24,
           "lipsM": [
             0.008,
             -0.1724,
