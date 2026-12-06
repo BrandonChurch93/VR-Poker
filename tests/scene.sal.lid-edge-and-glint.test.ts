@@ -19,6 +19,10 @@ type TierStats = {
   ocNrmSpikes: number;
   gapR: number;
   gapL: number;
+  cardsZeroDiffMm: number;
+  cardsQuarterDiffMm: number;
+  cardsHalfDiffMm: number;
+  cardsQuarterMinHMm: number;
 };
 
 function measureGlb(relPath: string): TierStats {
@@ -36,12 +40,28 @@ boff = 20 + jlen + 8
 
 def acc(idx):
     a = g["accessors"][idx]
-    bv = g["bufferViews"][a["bufferView"]]
-    off = boff + bv.get("byteOffset", 0) + a.get("byteOffset", 0)
     dt = {5120:np.int8,5121:np.uint8,5122:np.int16,5123:np.uint16,5125:np.uint32,5126:np.float32}[a["componentType"]]
     nc = {"SCALAR":1,"VEC2":2,"VEC3":3,"VEC4":4}[a["type"]]
-    arr = np.frombuffer(b, dtype=dt, count=a["count"]*nc, offset=off)
-    return arr.reshape(a["count"], nc) if nc > 1 else arr
+    if "bufferView" in a:
+        bv = g["bufferViews"][a["bufferView"]]
+        off = boff + bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+        arr = np.frombuffer(b, dtype=dt, count=a["count"]*nc, offset=off).copy()
+        arr = arr.reshape(a["count"], nc) if nc > 1 else arr
+    else:
+        arr = np.zeros((a["count"], nc) if nc > 1 else (a["count"],), dtype=dt)
+    if "sparse" in a:
+        sp = a["sparse"]
+        cnt = sp["count"]
+        ibv = g["bufferViews"][sp["indices"]["bufferView"]]
+        ioff = boff + ibv.get("byteOffset", 0) + sp["indices"].get("byteOffset", 0)
+        idt = {5121:np.uint8,5123:np.uint16,5125:np.uint32}[sp["indices"]["componentType"]]
+        idxs = np.frombuffer(b, dtype=idt, count=cnt, offset=ioff)
+        vbv = g["bufferViews"][sp["values"]["bufferView"]]
+        voff = boff + vbv.get("byteOffset", 0) + sp["values"].get("byteOffset", 0)
+        vals = np.frombuffer(b, dtype=dt, count=cnt*nc, offset=voff)
+        vals = vals.reshape(cnt, nc) if nc > 1 else vals
+        arr[idxs] = vals
+    return arr
 
 def get_img(idx):
     im = g["images"][idx]
@@ -85,6 +105,23 @@ for m in g["meshes"]:
                 ul = (np.abs(pos[:,0] - c[0]) < 0.008) & (pos[:,1] > c[1]-0.002) & (pos[:,1] < c[1]+0.015) & (pos[:,2] > c[2]+0.008)
                 return float((pos[ul,1].min() - c[1]) * 1000.0)
 
+            tnames = m.get("extras", {}).get("targetNames", [])
+            tmap = {tnames[i]: prim["targets"][i] for i in range(len(prim.get("targets", [])))}
+            tpos = {k: acc(tmap[k]["POSITION"]) for k in ("eyeBlinkLeft","eyeBlinkRight","eyeLookDownLeft","eyeLookDownRight") if k in tmap}
+            def eye_open_diff(blink_w):
+                p2 = pos + 0.9 * tpos["eyeLookDownLeft"] + 0.9 * tpos["eyeLookDownRight"] + blink_w * tpos["eyeBlinkLeft"] + blink_w * tpos["eyeBlinkRight"]
+                hs = {}
+                for ename in ("eyeball_R", "eyeball_L"):
+                    c = ec[ename]
+                    ul = (np.abs(pos[:,0] - c[0]) < 0.006) & (pos[:,1] > c[1] - 0.002) & (pos[:,1] < c[1] + 0.015) & (pos[:,2] > c[2] + 0.008)
+                    ll2 = (np.abs(pos[:,0] - c[0]) < 0.006) & (pos[:,1] < c[1] - 0.002) & (pos[:,1] > c[1] - 0.016) & (pos[:,2] > c[2] + 0.008)
+                    hs[ename] = float((p2[ul,1].min() - p2[ll2,1].max()) * 1000.0)
+                return abs(hs["eyeball_L"] - hs["eyeball_R"]), min(hs["eyeball_L"], hs["eyeball_R"])
+
+            z_diff, _ = eye_open_diff(0.0)
+            q_diff, q_min = eye_open_diff(0.175)
+            h_diff, _ = eye_open_diff(0.35)
+
             print(json.dumps({
                 "llBright": int((lum_a[ll] > 150).sum()),
                 "llMaxLum": float(lum_a[ll].max()),
@@ -99,6 +136,10 @@ for m in g["meshes"]:
                 "ocNrmSpikes": int((ndev[oc_wide] > 50.0).sum()),
                 "gapR": gap_mm("eyeball_R"),
                 "gapL": gap_mm("eyeball_L"),
+                "cardsZeroDiffMm": z_diff,
+                "cardsQuarterDiffMm": q_diff,
+                "cardsHalfDiffMm": h_diff,
+                "cardsQuarterMinHMm": q_min,
             }))
             sys.exit(0)
 `;
@@ -139,4 +180,17 @@ describe("B1830 (3): Sal rough/film lower-lid specks, shelf roughness, and film 
     expect(s.gapL).toBeGreaterThanOrEqual(3.0);
     expect(Math.abs(s.gapL - s.gapR)).toBeLessThanOrEqual(0.15);
   });
+
+  for (const tier of ["rough", "film"] as const) {
+    it(`${tier}: look-at-cards L vs R eye openings match within 0.80 mm across zero/quarter/half floors and quarter min >= 3.2 mm (B1883 (6)(c))`, () => {
+      const s = measureGlb(`public/assets/men/sal-head.${tier}.glb`);
+      console.log(
+        `MEASURED B1883 (6)(c) ${tier} cards eye symmetry: zeroDiff=${s.cardsZeroDiffMm.toFixed(2)}mm, quarterDiff=${s.cardsQuarterDiffMm.toFixed(2)}mm, halfDiff=${s.cardsHalfDiffMm.toFixed(2)}mm, quarterMinH=${s.cardsQuarterMinHMm.toFixed(2)}mm`,
+      );
+      expect(s.cardsZeroDiffMm).toBeLessThanOrEqual(0.8);
+      expect(s.cardsQuarterDiffMm).toBeLessThanOrEqual(0.8);
+      expect(s.cardsHalfDiffMm).toBeLessThanOrEqual(0.8);
+      expect(s.cardsQuarterMinHMm).toBeGreaterThanOrEqual(3.2);
+    });
+  }
 });
