@@ -1108,3 +1108,5 @@ picture of its own (a die) is left.
     on the felt; in the big view it lies over the picture frame's lower left corner;
   - between 0.20 and 0.80 a holding hand of one side or the other lies over it.
   So no place in the band is clear of all four at this size. UNKNOWN: the thumb's edge as a count (read by eye).
+- (The heading above says 06:50 UTC; it was written at 06:43 UTC.) `src/shop/AGAINST-KIT13.md`, section 3's row
+  on the card stock and the ring, brought to what stands on 852021ea (06:46 UTC); no code changed.
