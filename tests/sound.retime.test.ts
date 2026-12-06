@@ -8,11 +8,11 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { TIMING, STATE, BY, SECOND_WAY, namedForSecondWay, namedRuleOf, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, namedForSecondWay, namedRuleOf, namedForEnvelope, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
 // @ts-expect-error a plain module with no types
 import { readAligned, firstWordGap, heldForItsWords, isRestCut } from "../pipeline/sound/timing.mjs";
 // @ts-expect-error a plain module with no types
-import { shipVoice, setsOf, gameManifest, listenFirstOf, timingFlags, TIMING_NOT_PASSED, TIMING_LATE, TIMING_SECOND_WAY, VOICE_ORDER } from "../pipeline/sound/lib/ship.mjs";
+import { shipVoice, setsOf, gameManifest, listenFirstOf, timingFlags, TIMING_NOT_PASSED, TIMING_LATE, TIMING_SECOND_WAY, TIMING_ENVELOPE, VOICE_ORDER } from "../pipeline/sound/lib/ship.mjs";
 
 type Ch = { c: string; start: number; end: number };
 type Word = { w: string; start: number; end: number };
@@ -369,6 +369,64 @@ describe("the second way: a hearing's word times place the words the tool could 
     expect(namedRuleOf("D1.13")).toContain("B1315 (5)");
     expect(namedForSecondWay("A9.11")).toBe(true);
     expect(namedForSecondWay("A3.16")).toBe(false);
+  });
+
+  // The lead's ruling B1337 (2), Dec 5, 2026, 11:41 PM MT: "a line of one word needs no aligner; read the word's
+  // start and end off the file's own envelope (name your threshold) ... write the row's source as the envelope".
+  it("a named line of one word the tool cannot place is placed on the file's own sound, first sounding slice to last; not named, or across a silence, it stays on the service's times", () => {
+    const one = "One.";
+    const cameOne = chars(one, 0.5, 0.03); // as it came: 0.5 to 0.59 s, in a file that sounds from 0.15 to 0.72 s
+    const badOne = () => tool(one, 0.546, 0.02, 0).map((w) => ({ ...w, score: 0.048 }));
+    const s1 = sound(0.15, 0.72);
+    const hearings = [{ model: "small.en", words: [{ w: "1", start: 0.1, end: 0.7 }] }]; // not the row's word
+    const notNamed = timeRow(line(cameOne), { words: badOne() }, s1, TIMING, { hearings });
+    expect(notNamed.passed).toBe(false);
+    expect(notNamed.state).toBe(STATE.untimed);
+    const v = timeRow(line(cameOne), { words: badOne() }, s1, TIMING, { hearings, envelope: true, envelopeRule: ENVELOPE.rule });
+    expect(v.passed).toBe(true);
+    expect(v.state).toBe(STATE.envelope);
+    expect(v.by).toBe(BY.envelope);
+    expect(v.wordTimes).toEqual([{ w: "One.", start: 0.15, end: 0.72 }]);
+    expect(v.characters.map((c: Ch) => c.c).join("")).toBe(one);
+    // The three letters share the word evenly; the mark has no length and stands at the word's end.
+    expect(v.characters.map((c: Ch) => [c.start, c.end])).toEqual([[0.15, 0.34], [0.34, 0.53], [0.53, 0.72], [0.72, 0.72]]);
+    expect(v.envelope).toEqual({ rule: ENVELOPE.rule, from: 0.15, to: 0.72, silenceDbUnderPeak: TIMING.silenceDbUnderPeak, sliceSeconds: TIMING.sliceSeconds, longestSilenceInside: 0 });
+    expect(v.why).toContain("B1337 (2)");
+    expect(v.why).toContain("0.15 to 0.72 s");
+    expect(v.moved.start.by).toBeCloseTo(0.35, 3);
+    expect(v.secondWay).toBeUndefined();
+    // A hearing that writes the row's word wins over the envelope: the envelope is the last way, not the first.
+    const heardIt = timeRow(line(cameOne), { words: badOne() }, s1, TIMING, { hearings: [{ model: "small.en", words: [{ w: "One.", start: 0.2, end: 0.7 }] }], named: true, envelope: true });
+    expect(heardIt.state).toBe(STATE.second);
+    // One word is not said across a silence: a file with 0.2 s of measured silence inside is not placed so.
+    const holed = timeRow(line(cameOne), { words: badOne() }, sound(0.15, 0.72, [[0.15, 0.3], [0.5, 0.72]]), TIMING, { hearings, envelope: true });
+    expect(holed.passed).toBe(false);
+    expect(holed.state).toBe(STATE.untimed);
+    // A silence no longer than the tolerance inside the word does not stop it.
+    const dip = timeRow(line(cameOne), { words: badOne() }, sound(0.15, 0.72, [[0.15, 0.4], [0.48, 0.72]]), TIMING, { hearings, envelope: true });
+    expect(dip.state).toBe(STATE.envelope);
+    expect(dip.envelope.longestSilenceInside).toBeCloseTo(0.08, 3);
+    // A row of two words is never placed by the envelope, named for it or not.
+    const two = chars("Still you.", 0.1, 0.08);
+    const twoWords = timeRow(line(two), { words: tool("Still you.", 0.1, 0.08, 0.02).map((w) => ({ ...w, score: 0 })) }, sound(0.08, 0.95), TIMING, { hearings: [], envelope: true });
+    expect(twoWords.passed).toBe(false);
+    // A row the tool does place is not touched by the envelope.
+    const placed = timeRow(line(chars(one, 0.16, 0.14)), { words: tool(one, 0.16, 0.14, 0) }, sound(0.15, 0.6), TIMING, { hearings, envelope: true });
+    expect(placed.state).toBe(STATE.asCame);
+  });
+
+  it("the envelope's rows are a list of the lead's: A5.07 and no other; a row so placed is on the list to listen to first with the rule's name", () => {
+    expect(ENVELOPE.rows).toEqual(["A5.07"]);
+    expect(ENVELOPE.words).toBe(1);
+    expect(ENVELOPE.rule).toContain("B1337 (2)");
+    expect(namedForEnvelope("A5.07")).toBe(true);
+    expect(namedForEnvelope("A3.16")).toBe(false);
+    expect(namedForSecondWay("A5.07")).toBe(false);
+    const flags = timingFlags({ timing: { passed: true, state: STATE.envelope, why: "x", envelope: { rule: ENVELOPE.rule, from: 0.15, to: 0.72, silenceDbUnderPeak: 40, sliceSeconds: 0.01 }, firstWordAfterSound: 0, toleranceSeconds: 0.1, words: [{ w: "One.", start: 0.15, end: 0.72 }], sound: { from: 0.15, to: 0.72 } } });
+    expect(flags.length).toBe(1);
+    expect(flags[0]).toContain(TIMING_ENVELOPE);
+    expect(flags[0]).toContain("B1337 (2)");
+    expect(flags[0]).toContain("UNKNOWN");
   });
 
   it("a line of five words the tool is not sure of is placed by the first hearing that holds, and the row says so", () => {

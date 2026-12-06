@@ -22,7 +22,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readData, sameWords, MODELS, TOOL } from "./hear.mjs";
 import { wordsOf } from "./lib/words.mjs";
-import { TIMING, STATE, BY, SECOND_WAY, namedForSecondWay, namedRuleOf, wordsOfTiming, soundOfSamples, onSound, outsideSound, silenceInside, compareWords, timeRow, mayHaveWordlessStart, wordlessRuleOf } from "./lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, namedForSecondWay, namedRuleOf, namedForEnvelope, wordsOfTiming, soundOfSamples, onSound, outsideSound, silenceInside, compareWords, timeRow, mayHaveWordlessStart, wordlessRuleOf } from "./lib/retime.mjs";
 import { REST9 } from "./lib/rest.mjs";
 
 export { TIMING, STATE, BY, SECOND_WAY, wordsOfTiming, soundOfSamples, compareWords, timeRow };
@@ -119,12 +119,13 @@ export const timeCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), ids = 
     r.sound = soundOfFile(r.wav);
     r.aligned = answers.get(r.wav) ?? null;
     const named = namedForSecondWay(r.id); // B1301 (2): rows the lead named, whatever their count of words
-    const second = (isRestCut(r.cut) || named) && r.cut.kind === "line" ? { ...(named ? { named: true, rule: namedRuleOf(r.id) } : {}), hearings: MODELS.map((m) => heard[`${shaOf(r.wav)}:${m}`]).filter((h) => h && Array.isArray(h.words)).map((h) => ({ model: h.model, words: h.words })), sameWord, syllables: mayHaveWordlessStart(r.id, leadRows) ? wordless.syllables : [], wordlessRule: wordlessRuleOf(r.id) ?? undefined } : null;
+    const envelope = namedForEnvelope(r.id); // B1337 (2): a line of one word the lead named, placed by the file's own envelope
+    const second = (isRestCut(r.cut) || named || envelope) && r.cut.kind === "line" ? { ...(named ? { named: true, rule: namedRuleOf(r.id) } : {}), ...(envelope ? { envelope: true, envelopeRule: ENVELOPE.rule } : {}), hearings: MODELS.map((m) => heard[`${shaOf(r.wav)}:${m}`]).filter((h) => h && Array.isArray(h.words)).map((h) => ({ model: h.model, words: h.words })), sameWord, syllables: mayHaveWordlessStart(r.id, leadRows) ? wordless.syllables : [], wordlessRule: wordlessRuleOf(r.id) ?? undefined } : null;
     r.verdict = timeRow({ kind: r.cut.kind, characters: r.came }, r.aligned, r.sound, TIMING, second);
     if (write) {
       const next = { ...r.cut, characters: r.verdict.characters, wordTimes: r.verdict.wordTimes, timing: timingOf(r.verdict, r.sound, shaOf(r.wav).slice(0, 16)) };
       delete next.charactersAsCame;
-      if (r.verdict.state === STATE.again || r.verdict.state === STATE.second || r.verdict.endMoved?.length) next.charactersAsCame = r.came;
+      if (r.verdict.state === STATE.again || r.verdict.state === STATE.second || r.verdict.state === STATE.envelope || r.verdict.endMoved?.length) next.charactersAsCame = r.came;
       const text = JSON.stringify(next, null, 1) + "\n";
       if (text !== fs.readFileSync(r.file, "utf8")) fs.writeFileSync(r.file, text);
       r.cut = next;
@@ -148,8 +149,9 @@ export const timingOf = (v, sound, cutSha = null) => ({
   why: v.why,
   rule: "kit/addenda/009, section 4 (M23)",
   toleranceSeconds: TIMING.toleranceSeconds,
-  tool: v.by === BY.none ? null : v.secondWay ? `${TOOL}, model ${v.secondWay.model}; the forced aligner (${ALIGN.tool}) could not place the words` : ALIGN.tool,
+  tool: v.by === BY.none ? null : v.envelope ? `none: the forced aligner (${ALIGN.tool}) could not place the word and no hearing wrote it; the file's own sound was read` : v.secondWay ? `${TOOL}, model ${v.secondWay.model}; the forced aligner (${ALIGN.tool}) could not place the words` : ALIGN.tool,
   ...(v.secondWay ? { secondWay: { ...v.secondWay, note: "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed." } } : {}),
+  ...(v.envelope ? { envelope: { ...v.envelope, note: "the row's one word runs from the start of the file's first sounding slice to the end of its last (MEASURED: a slice sounds when its loudest sample is no more than `silenceDbUnderPeak` dB under the file's own peak, slices of `sliceSeconds` s); its letters are spread evenly over it. `movedBy` is the distance from the service's times as they came. No tool placed this word and nobody heard it: UNKNOWN to the build whether the sound between the two edges is all the word." } } : {}),
   cut: cutSha,
   sound: { from: sound.from, to: sound.to },
   firstWordAfterSound: firstWordGap(v.wordTimes, sound),
