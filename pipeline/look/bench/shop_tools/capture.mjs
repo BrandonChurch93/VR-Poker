@@ -15,6 +15,8 @@
 //          a narrow lens to read it. With --read-ppd N that lens is set so the picture's middle holds N pixels to
 //          a degree of view: the size of a frame of the kit's reading test (kit/07-QUALITY-BAR.md, Reading;
 //          captions.readingPixelsPerDegree in config/showcase.json, 25). Without it the lens is 26 degrees high.
+//   tile   (only when asked: --only tile) the card in the left hand with one thing's tile opened, through the
+//          reading lens: the thing's name, its price, Buy and Back. One picture a thing (--things a,b for fewer).
 //   close  each bought thing alone, close, where Sal's slide leaves it
 //   seat   the same take, from the seat (the view room.v1 and the player's eyes looking down at the felt)
 //   lamp   the room from the seat after one pull of the lamp's chain, with three bought things on the felt
@@ -162,7 +164,7 @@ const ext = tier === "film" ? "jpg" : "jpg";
 const run = async () => {
   const summary = { commit: fullCommit, changes: changes.length, tier, format: { width: WIDTH, height: HEIGHT }, preset: PRESET, seed: SEED, shots: [], errors: [] };
 
-  if (only.some((s) => ["card", "close", "seat"].includes(s))) {
+  if (only.some((s) => ["card", "tile", "close", "seat"].includes(s))) {
     const o = await open();
     const { page } = o;
     try {
@@ -195,6 +197,30 @@ const run = async () => {
           const d2 = await draw(page, "eyes", frame, camera);
           const fromEyes = +len(sub(drawn.centre, EYES)).toFixed(4);
           save(name.replace(`.${tier}.png`, `.read.${tier}.png`), d2.dataUrl, { what: "the same frame from the place of the player's eyes through a narrow lens, to read the card", camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), cardFromTheEyesM: fromEyes, ...common, drawSeconds: d2.drawSeconds });
+          summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null });
+        }
+      }
+
+      // ---- the card, in the left hand, with one thing's tile opened: its name, its price, Buy and Back ----
+      if (only.includes("tile")) {
+        for (const it of cfg.shop.items.filter((x) => things.includes(x.id))) {
+          // Two presses alone: the thing's tab, then its tile. The hold is the preset's, as in the card set.
+          const script = [{ tick: 200, presses: [`shop.category:${it.category}`] }, { tick: 230, presses: [`shop.tile:${it.id}`] }];
+          const made = await takeOf(page, script, 330, "shop.card.held");
+          const frame = Math.floor(made.ticks / TICKS_PER_FRAME);
+          const shop = shopAt(made.take, made.ticks);
+          const held = made.take.slices.things.at(-1)[1].list.find((t) => t.kind === "house_card");
+          const heldBy = held?.heldBy ?? null;
+          if (heldBy !== "left") summary.errors.push(`tile ${it.id}: the left hand does not hold the card at the take's end (heldBy ${heldBy})`);
+          if (!shop.cardOpen || shop.card?.view !== "detail" || shop.card?.selected !== it.id) summary.errors.push(`tile ${it.id}: the card does not show that thing's tile opened at the take's end (${JSON.stringify(shop.card ?? null)})`);
+          // The page says where the card is drawn only once the frame has been drawn: the frame is drawn through the
+          // seat's own lens first (not kept), then through the reading lens aimed at the card's middle.
+          await draw(page, "eyes", frame, null);
+          const drawn = await page.evaluate(() => window.vrPokerShop.card());
+          const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: READ_FOV };
+          const d = await draw(page, "eyes", frame, camera);
+          const name = `card.tile.${it.id.replace(/[^a-z0-9]+/g, "-")}.read.${tier}.png`;
+          save(name, d.dataUrl, { what: "the house card with one thing's tile opened, in the left hand, from the place of the player's eyes through a narrow lens, to read the card", camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), cardFromTheEyesM: +len(sub(drawn.centre, EYES)).toFixed(4), frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, cardHeldBy: heldBy, cardDrawnAt: drawn, loadSeconds: o.loadSeconds, drawSeconds: d.drawSeconds });
           summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null });
         }
       }
