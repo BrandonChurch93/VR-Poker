@@ -479,6 +479,17 @@ def main():
                 edge = V[m_, 1].max() if top else V[m_, 1].min()
                 V[m_, 1] = edge + (V[m_, 1] - edge) * float(gd[nm_])
         report["gumDepth"] = gd
+    # A man whose cheeks close in behind his mouth's corners has no room for the arches' whole width at the back (Vince
+    # at scale 1.84: the room-making moved an upper back tooth 5.6 mm in jawOpen). `archBackNarrow` {"from": z, "to": z,
+    # "by": k} (the piece's own mm, the front teeth at 0, the back at -35) draws teeth and gums of both arches toward
+    # the middle line, by nothing in front of `from` and by the share `by` behind `to`, smoothly between: the front
+    # teeth keep their width. A fit without it is left byte for byte as it was.
+    abn = fit.get("archBackNarrow")
+    if abn:
+        hard_ = np.isin(pp, (1, 2, 4))
+        t_ = np.clip((V[hard_, 2] - float(abn["from"])) / (float(abn["to"]) - float(abn["from"])), 0.0, 1.0); t_ = t_ * t_ * (3 - 2 * t_)
+        V[hard_, 0] *= 1.0 - float(abn["by"]) * t_
+        report["archBackNarrow"] = {**abn, "pointsDrawnIn": int((t_ > 0).sum())}
     V[rides] += lower
     upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
     if "upperShiftMm" in fit:                                # a fit without the knob is left byte for byte as it was
