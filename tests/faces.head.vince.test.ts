@@ -15,6 +15,7 @@
 // extras, beside targetNames, and the head's meshes do not, so the head alone casts. Counted after loading with
 // three's own loader (the pictures are left out: no picture can be read here, and none is asked about).
 // This count was broken on purpose once too, with the files of c625b268 (7 draws, 14,648 triangles, no such word).
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -712,6 +713,30 @@ for (const tier of ["film", "rough"] as const) {
       expect(opening.at0076, "the seat's reading at 0.076 of the width").toBeLessThanOrEqual(was.at0076);
     });
 
+    // A mend of one shape may not move another unseen (lead's B1855 (4)(a)). The corner mend of d561c55a was a mend of jawOpen;
+    // it also moved the skin behind the lips in mouthLowerDownLeft/Right and mouthUpperUpLeft/Right, by up to 11.65 mm on film,
+    // and no row said so. pipeline/heads/vince/tripo/shape_pins.json holds, for the pair before, every shape's moves point by
+    // point (showing and hidden) as a sha256, and the names of the shapes the mend names. Asked of a head built by fit_head.py.
+    it.skipIf(!there)("every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))", () => {
+      const bytes = readFileSync(file);
+      const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string } };
+      if (!(json.asset.generator ?? "").endsWith("fit_head.py")) return;
+      const pins = JSON.parse(readFileSync("pipeline/heads/vince/tripo/shape_pins.json", "utf8")) as { pairBefore: string; theMendNames: string[] } & Record<"film" | "rough", { points: number; shapes: Record<string, string> }>;
+      const { prim } = open();
+      const moved: string[] = [];
+      const gone: string[] = [];
+      for (const [name, was] of Object.entries(pins[tier].shapes)) {
+        const now = prim.shapes.get(name);
+        if (!now) { gone.push(name); continue; }
+        const sum = createHash("sha256").update(new Uint8Array(now.buffer, now.byteOffset, now.byteLength)).digest("hex");
+        if (sum !== was && !pins.theMendNames.includes(name)) moved.push(name);
+      }
+      console.log(`faces: Vince's ${tier} head against the pair of ${pins.pairBefore.slice(0, 8)}: the mend names ${pins.theMendNames.join(", ") || "no shape"}; shapes that move a point otherwise and are not named: ${moved.length ? moved.join(", ") : "none"}`);
+      expect(prim.positions.length / 3, "points of the head's draw").toBe(pins[tier].points);
+      expect(gone, "shapes of the pair before that this file does not carry").toEqual([]);
+      expect(moved, `shapes the mend does not name that move a point otherwise than on the pair of ${pins.pairBefore.slice(0, 8)}`).toEqual([]);
+    });
 
     it.skipIf(!there)("the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted", () => {
       const { prim, numbers } = open();
