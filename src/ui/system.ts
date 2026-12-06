@@ -492,7 +492,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
         const drawn = { ...world, tick: tick + 1 };
         const { faces, obstacles } = menFacesAndObstacles(drawn, c);
-        const captionObstacles = [...obstacles, ...playerHandObstacles(drawn, 0.065, false, c)];
+        const softObstacles = playerHandObstacles(drawn, 0.065, false, c);
         // Two men may speak at once: a caption that already hangs keeps its place first, then each new
         // one is hung clear of the faces, the men's hands and held fans, the player's hands and forearms,
         // the player's cards and every caption hung before it.
@@ -502,7 +502,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             view: eyes,
             speaker: faces[MEN.indexOf(a.caption.speaker)],
             faces,
-            obstacles: captionObstacles,
+            obstacles,
+            softObstacles,
             cards,
             widthCaps: a.maxW,
             heightCaps: a.maxH,

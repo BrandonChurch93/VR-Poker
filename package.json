@@ -32,6 +32,7 @@
     "faces": "node pipeline/faces/faces.mjs",
     "determinism": "node tools/determinism.mjs",
     "draws": "node src/capture/testing/draws.mjs",
+    "rough:handscan": "node pipeline/look/bench/whole_game_join1/rough_hand_scan.mjs",
     "budget": "node tools/budget.mjs",
     "hostcheck": "node tools/hostcheck.mjs",
     "crops": "node tools/crops.mjs",
