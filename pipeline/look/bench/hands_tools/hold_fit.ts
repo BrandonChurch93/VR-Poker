@@ -24,16 +24,27 @@ import { captureClayHandRest, poseClayHand, type ClayHandRig } from "../../../..
 import { fanHold, gripFor } from "../../../../src/hands/grips";
 import { qAxis, qMul, rot } from "../../../../src/hands/math";
 import type { ThingShape } from "../../../../src/hands/port";
-import { FAN, FAN_PLATE_BELOW_MIDDLES_M, fanCardPose, kindOf } from "../../../../src/scenes/table/index";
+import { FAN, FAN_PLATE_BELOW_MIDDLES_M, kindOf } from "../../../../src/scenes/table/index";
 import * as tableCards from "../../../../src/scenes/table/cards";
 
 /**
- * THE PLAYER'S FAN AS THE TABLE DRAWS IT (ruling B1271, 1): the table's `fanStepOf("You")` (0.33 rad between cards on
- * the table's commit f9dd156c) goes to `fanCardPose` as its fourth number. On a tree whose table has no such name
- * yet, the step is left out and the table's own (0.2 rad there) stands; `PLAYER_FAN_STEP` says which was used.
+ * THE PLAYER'S FAN AS THE TABLE DRAWS IT (rulings B1271, 1 and B1286, 6): the turn from one card to the next is the
+ * table's own `fanStepOf("You")` (0.33 rad from the table's commit f9dd156c on); on a tree whose table has no such
+ * name yet it is the table's `FAN.step` (0.2 rad).
  */
-export const PLAYER_FAN_STEP: number | undefined = (tableCards as unknown as { fanStepOf?: (seat: string) => number }).fanStepOf?.("You");
-const playerFanCardPose = (hold: Pose, i: number, n: number): Pose => (fanCardPose as unknown as (hold: Pose, i: number, n: number, step?: number) => Pose)(hold, i, n, PLAYER_FAN_STEP);
+export const PLAYER_FAN_STEP: number = (tableCards as unknown as { fanStepOf?: (seat: string) => number }).fanStepOf?.("You") ?? FAN.step;
+/**
+ * The table's `fanCardPose` with the step said: the pose of card `i` of `n` in a fan held at `hold` (its z the way the
+ * faces look, its y up the cards). Written out here so that a hold can be reckoned and measured for a step this
+ * tree's table does not draw yet; tests/hands.fan-hold.test.ts holds it to the table's own poses.
+ */
+export const fanCardPoseAt = (hold: Pose, i: number, n: number, step: number): Pose => {
+  const faces = rot(hold.q, [0, 0, 1]);
+  const spread = qMul(qAxis(faces, -(i - (n - 1) / 2) * step), hold.q);
+  const up = rot(spread, [0, 1, 0]);
+  const out = (k: 0 | 1 | 2) => hold.p[k] + up[k] * FAN.pivotM + faces[k] * i * FAN.layerM;
+  return { p: [out(0), out(1), out(2)], q: qMul(spread, qAxis([1, 0, 0], Math.PI / 2)) };
+};
 
 export const GROUPS = ["thumb pad", "thumb root", "index", "middle", "ring", "little", "palm"] as const;
 export type Group = (typeof GROUPS)[number];
@@ -83,10 +94,10 @@ export const plateOf = (side: HandSide, p: Vec3, turnDeg: number, tiltDeg: numbe
 };
 
 /** The cards of a fan of `n` held at `plate` (the hand's frame): each card's pose, as the table's own fan places it. */
-export const cardsAt = (plate: Pose, n: number): Pose[] => {
+export const cardsAt = (plate: Pose, n: number, step: number = PLAYER_FAN_STEP): Pose[] => {
   const d = rot(plate.q, [0, 0, FAN.pivotM - FAN_PLATE_BELOW_MIDDLES_M]);
   const hold: Pose = { p: [plate.p[0] + d[0], plate.p[1] + d[1], plate.p[2] + d[2]], q: qMul(plate.q, qAxis([1, 0, 0], -Math.PI / 2)) };
-  return Array.from({ length: n }, (_, i) => playerFanCardPose(hold, i, n));
+  return Array.from({ length: n }, (_, i) => fanCardPoseAt(hold, i, n, step));
 };
 
 const CARD = kindOf("card").size; // wide, thick, long
@@ -137,14 +148,17 @@ export const measure = (clay: Clay, curl: FiveFingers, pinch: number, around: nu
   return { front, back, cut, over, top, overTop };
 };
 
-/** The plate of a fan of `n` whose top card lies where the top card of a fan of five held at `plate5` lies. */
-export const plateForCount = (plate5: Pose, n: number): Pose => {
+/**
+ * The plate of a fan of `n` at `step` whose top card lies where the top card of a fan of five held at `plate5` lies
+ * (that fan of five at `step5`: the same step unless said).
+ */
+export const plateForCount = (plate5: Pose, n: number, step: number = PLAYER_FAN_STEP, step5: number = step): Pose => {
   const up5 = FAN.pivotM - FAN_PLATE_BELOW_MIDDLES_M;
   const hold5q = qMul(plate5.q, qAxis([1, 0, 0], -Math.PI / 2));
   const d5 = rot(plate5.q, [0, 0, up5]);
   const pivot: Vec3 = [plate5.p[0] + d5[0], plate5.p[1] + d5[1], plate5.p[2] + d5[2]];
   const faces = rot(hold5q, [0, 0, 1]);
-  const holdq = qMul(qAxis(faces, -(2 - (n - 1) / 2) * FAN.step), hold5q);
+  const holdq = qMul(qAxis(faces, -(2 * step5 - ((n - 1) / 2) * step)), hold5q);
   const lift = (5 - n) * FAN.layerM;
   const q = qMul(holdq, qAxis([1, 0, 0], Math.PI / 2));
   const d = rot(q, [0, 0, up5]);
@@ -167,12 +181,12 @@ export const fitFingers = (clays: Clay[], thumb: number, around: number, cards: 
   return [thumb, c[0]!, c[1]!, c[2]!, c[3]!];
 };
 
-const solve = async (side: HandSide, plate5: Pose, thumb: number, around: number, rest: number[]) => {
+const solve = async (side: HandSide, plate5: Pose, thumb: number, around: number, rest: number[], step: number = PLAYER_FAN_STEP) => {
   const clays = [await loadClay(side, "rough"), await loadClay(side, "film")];
   const mm = (x: number) => (Number.isFinite(x) ? (x * 1000).toFixed(2) : "-");
   for (let n = 5; n >= 1; n--) {
-    const plate = plateForCount(plate5, n);
-    const cards = cardsAt(plate, n);
+    const plate = plateForCount(plate5, n, step);
+    const cards = cardsAt(plate, n, step);
     // a finger that reaches no card of a smaller fan stays where it was for the fan one card larger
     const curl = fitFingers(clays, thumb, around, cards, rest);
     rest = curl.slice(1);
@@ -186,23 +200,27 @@ const main = async () => {
   const flag = (name: string, d: string) => { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1]! : d; };
   const side = flag("side", "left") as HandSide, tier = flag("tier", "rough") as "rough" | "film", n = Number(flag("cards", "5"));
   const nums = (s: string) => s.split(",").map(Number);
+  // --step: the turn from one card to the next the cards are placed at (the table's own for the player unless said);
+  // --from-step, with --refit: the rows of src/hands/grips.ts that are started from were reckoned at this step, and
+  // the plate of five is first turned about the fan's pivot so that the top card lies where those rows have it
+  const step = Number(flag("step", String(PLAYER_FAN_STEP))), fromStep = Number(flag("from-step", String(step)));
   if (flag("refit", "0") === "1") {
     // the hand's clay has changed: the plate of five as src/hands/grips.ts has it now is moved along the way its faces
     // look until the thumb's pad is 0.25 mm in the top card's face (the mean of the two tiers), and the rows are solved
     const clays = [await loadClay(side, "rough"), await loadClay(side, "film")];
     const thumb = Number(flag("thumb", String(fanHold(side, 5).curl[0])));
-    const row5 = fanHold(side, 5);
+    const row5 = { ...fanHold(side, 5), ...plateForCount(fanHold(side, 5), 5, step, fromStep) };
     const faces = rot(row5.q, [0, 1, 0]);
     const at = (d: number): Pose => ({ p: [row5.p[0] + faces[0] * d, row5.p[1] + faces[1] * d, row5.p[2] + faces[2] * d], q: row5.q });
-    const pad = (d: number) => clays.reduce((a, c) => a + measure(c, row5.curl.map((x, k) => (k === 0 ? thumb : x)) as FiveFingers, 0, 0, cardsAt(at(d), 5)).top["thumb pad"], 0) / clays.length;
+    const pad = (d: number) => clays.reduce((a, c) => a + measure(c, row5.curl.map((x, k) => (k === 0 ? thumb : x)) as FiveFingers, 0, 0, cardsAt(at(d), 5, step)).top["thumb pad"], 0) / clays.length;
     let lo = -0.012, hi = 0.012; // the pad goes deeper as the plate comes toward the thumb (+)
     for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (pad(mid) > 0.00025) hi = mid; else lo = mid; }
     console.log(`  // ${side}: the plate of five moved ${(lo * 1000).toFixed(2)} mm along its faces' way; the pad was ${(pad(0) * 1000).toFixed(2)} mm in, is ${(pad(lo) * 1000).toFixed(2)}`);
-    await solve(side, at(lo), thumb, Number(flag("around", "0")), nums(flag("rest", "0.6,0.7,0.75,0.8")));
+    await solve(side, at(lo), thumb, Number(flag("around", "0")), nums(flag("rest", "0.6,0.7,0.75,0.8")), step);
     return;
   }
   if (flag("solve", "0") === "1") {
-    await solve(side, plateOf(side, nums(flag("p", "")) as Vec3, Number(flag("turn", "0")), Number(flag("tilt", "0")), Number(flag("roll", "0"))), Number(flag("thumb", "0.3")), Number(flag("around", "0")), nums(flag("rest", "0.6,0.7,0.75,0.8")));
+    await solve(side, plateOf(side, nums(flag("p", "")) as Vec3, Number(flag("turn", "0")), Number(flag("tilt", "0")), Number(flag("roll", "0"))), Number(flag("thumb", "0.3")), Number(flag("around", "0")), nums(flag("rest", "0.6,0.7,0.75,0.8")), step);
     return;
   }
   const clay = await loadClay(side, tier);
@@ -211,7 +229,7 @@ const main = async () => {
   const plate = flag("p", "") ? plateOf(side, nums(flag("p", "")) as Vec3, Number(flag("turn", "0")), Number(flag("tilt", "0")), Number(flag("roll", "0"))) : grip.thingInHand;
   const curl = (flag("curl", "") ? nums(flag("curl", "")) : grip.curl) as FiveFingers;
   const around = Number(flag("around", String(grip.around ?? 0))), pinch = Number(flag("pinch", String(grip.pinch)));
-  const r = measure(clay, curl, pinch, around, cardsAt(plate, n));
+  const r = measure(clay, curl, pinch, around, cardsAt(plate, n, step));
   const mm = (x: number) => (Number.isFinite(x) ? Number((x * 1000).toFixed(2)) : null);
   const out = { side, tier, cards: n, plate: { p: plate.p.map((x) => mm(x)), q: plate.q.map((x) => Number(x.toFixed(4))) }, curl, around, pinch, points: clay.index.length,
     groups: Object.fromEntries(GROUPS.map((g) => [g, { pointsOverACard: r.over[g], fromTheFrontMm: mm(r.front[g]), fromTheBackMm: mm(r.back[g]), cutMm: mm(r.cut[g]) }])) };
