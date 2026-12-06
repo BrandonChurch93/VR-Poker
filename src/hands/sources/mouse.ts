@@ -15,6 +15,7 @@ import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
+import { BOUND } from "../reach";
 import { jointsOf, pinchPointLocal, qFacing } from "../skeleton";
 import { SLEEVE, shoulderOf } from "../sleeve";
 import { handsTuning as T } from "../tuning";
@@ -72,6 +73,14 @@ interface Hand extends HandPose {
   tookAt: Vec3 | null;
   /** Ticks left of a throw's follow-through: the hand goes on after the pointer before the idle hover brings it back onto the arm. */
   follow: number;
+  /** The last stroke (ruling B1319, 2 c): the wrist's step each tick, and the ticks left with the thing in the hand. */
+  stroke: { step: Vec3; left: number } | null;
+  /** The pointer's place when the button came up over a place past the bound: the thing is sent there by the stroke. */
+  sendTo: Vec3 | null;
+  /** How far a thing let go at each of STROKE.speeds goes on, metres: read once for the thing in the hand. */
+  ways: { id: string; ds: number[] } | null;
+  /** Ticks the wrist has stood still at the bound with a thing whose way is home. */
+  still: number;
 }
 interface State {
   tick: number;
@@ -127,8 +136,9 @@ const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left")
  * arm behind it, and the glass was pushed 87 mm and never taken. Now a press on a thing whose grasp lies past the
  * arm's length sends the hand nowhere: it stays on its arm, toward the pointer, and the thing is taken only from
  * inside the arm's length. By the same flag as the idle hover (HOVER.onArm; off, a press is what it was).
- * RULED SINCE (B1286, B1295 (3) (i)), and built behind BOUND.on (below; the first line here holds with it off too): past 0.56 m the shoulders lean toward the thing by up to REACH_LEAN_M, and the
- * camera does not move with the lean; so the wrist's bound is 0.71 m from the shoulder at rest.
+ * RULED SINCE (B1286, B1295 (3) (i), B1319 (2)), and built behind BOUND.on (below; the first line here holds with it
+ * off too): past 0.56 m the shoulder leans toward the wrist by up to REACH_LEAN_M (0.08 m), the eyes do not move, and
+ * the wrist's bound is 0.71 m from the leaned shoulder (0.79 m from the shoulder's place over the seat).
  *   - his own things on the table (playersOwn: his stacks, his roll, the keys, the house card, the ranking card, his
  *     own glass) are taken by the hand whose grasp is the nearer, when that hand is free;
  *   - a press sends a hand to a thing whose grasp lies within the bound, and to no other;
@@ -139,7 +149,8 @@ const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left")
  *   - a put-down, and the hand's going on after a throw, end no farther out than the bound.
  * His cards alone reach as they did (pressReachesAsNow): no ruling names them, and he must be able to take them.
  */
-export const REACH_LEAN_M = 0.15;
+/** The shoulder's lean at the most (ruling B1319, 2 a: 0.08 m; B1286 had 0.15 m from a shoulder that did not move). */
+export const REACH_LEAN_M = BOUND.leanMostM;
 /**
  * The flat of the hand as the table pushes with it (src/scenes/table/queries.ts, HAND: gripOffset, pushRadiusM,
  * palmBelowM), and how the idle hover keeps over a standing thing (hoverOver, below): `handM` from the wrist to the
@@ -159,28 +170,22 @@ const RANKING_HOME_M = 0.15;
 export const hasWay = (shape: ThingShape, tookAt: Vec3 | null): boolean =>
   shape.kind === "stack" || shape.kind === "card" || shape.kind === "fan" || (shape.kind === "ranking_card" && tookAt !== null && Math.hypot(shape.p[0] - tookAt[0], shape.p[2] - tookAt[2]) <= RANKING_HOME_M);
 /**
- * THE BOUND'S FLAG. OFF unless asked: `?handsBound=1` in a page's address, VRPOKER_HANDS_BOUND=1, or BOUND.on set
- * true by a test. Off, the things the game means for the player reach and are carried as they were (below), and
- * only the nearer hand (B1286, 1) and the way in to a standing thing (B1307, 4) are new.
- * WHY OFF (MEASURED, Dec 5, 2026, 10 PM MT): the line is a ring of 0.16 m around the table's middle, and a stack
- * that lies just past it is taken with the wrist 0.736 m from the nearer shoulder: the whole line lies past the
- * bound. With the bound on, 12 cases of tests/hands.mouse.test.ts, tests/hands.mouse-table.test.ts and
- * tests/hands.playthrough.test.ts fail: a stack let go at the bound stops short of the line, the keys (no way of
- * their own) cannot be staked, a stack that lies past the line cannot be taken back. Those tests are not changed
- * here; the lead rules.
+ * THE LAST STROKE (ruling B1319, 2 c and d). A stack, a card or the keys carried toward a place past the bound is
+ * not held back at the bound and is not dropped there: the hand's last stroke is as fast as carries the thing to
+ * the pointer's place by the table's own way for a thing let go (its fall and its slide; TablePort.restOf plays it
+ * ahead on a copy). The stroke is STROKE.ticks ticks at one speed along the flat line to the place, the wrist's
+ * turn and height kept, the thing let go on the tick after (the table lets a thing go with the mean of the hand's
+ * last four ticks: src/scenes/table/queries.ts, throwOf); it begins as far inside the bound as it is long, so no
+ * tick of it is past the bound. No stroke is faster than STROKE.mostSpeed: a place farther than that carries is
+ * fallen short of.
  */
-export const BOUND: { on: boolean } = {
-  on: (() => {
-    try {
-      const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
-      if (env?.VRPOKER_HANDS_BOUND === "1") return true;
-      const search = (globalThis as { location?: { search?: string } }).location?.search;
-      return typeof search === "string" && new URLSearchParams(search).get("handsBound") === "1";
-    } catch {
-      return false;
-    }
-  })(),
-};
+export const STROKE = { ticks: 4, mostSpeed: 4.5, speeds: [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5] };
+export const goesByStroke = (shape: ThingShape): boolean => shape.kind === "stack" || shape.kind === "card" || shape.kind === "keys";
+// THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
+// test. Off, the things the game means for the player reach and are carried as they were (below), and only the
+// nearer hand (B1286, 1) and the way in to a standing thing (B1307, 4) are new. It goes on in the page when the
+// bars of ruling B1319 (3) pass whole.
+export { BOUND };
 /**
  * The things a press sends the hand to however far their grasp lies. With the bound on: his cards alone (no ruling
  * names them, and he must be able to take them). With it off, as it was (B1275, 3): the things the game means for
@@ -228,7 +233,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const MAX_VALID_TICK = 1e9;
   const isValidTick = (tick: number): boolean => Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK;
   const queue: { tick: number; event: MouseEvent }[] = [];
-  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false, tookAt: null, follow: 0 });
+  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false, tookAt: null, follow: 0, stroke: null, sendTo: null, ways: null, still: 0 });
   // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
   // start turned up from that line to it; the drag's limits stay about the line to the table.
   const toTable = norm(sub([0, feltY, 0.12], headAt));
@@ -322,7 +327,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const turn = onFelt ? (TURNS[h.turn] === "up" ? "up" : "down") : TURNS[h.turn];
     if (turn === "you") return lookPose(side, c, grip, headAt, shape.kind);
     if (turn === "men") return showPose(side, c, grip);
-    const a = aim();
+    const a = h.sendTo ?? aim();
     const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : 0.03 + h.lift + (turn === "up" ? 0.03 : 0));
     return carryPose(side, c, shape, [a[0], y, a[2]], turn);
   };
@@ -341,8 +346,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    */
   const ARM_FULL_M = SLEEVE.upperArmM + SLEEVE.forearmM;
   // a place off the arm is put a hair inside (the poses are kept to 1e-7 m, tidy3), so the kept place is never over
-  /** The wrist's bound for a reach, a carry, a put-down and a throw's going on: the arm and the shoulders' lean (ruling B1286, 2). */
-  const BOUND_FULL_M = ARM_FULL_M + REACH_LEAN_M;
+  /**
+   * The wrist's bound for a reach, a carry, a put-down and a throw's going on, from the shoulder's place over the
+   * seat: 0.71 m from the shoulder leaned its most (ruling B1319, 2 a; ../reach.ts, boundLean leans along the line to
+   * the wrist, so the two add).
+   */
+  const BOUND_FULL_M = BOUND.reachM + BOUND.leanMostM;
   const onArm = (side: HandSide, p: Vec3, fullM = ARM_FULL_M): Vec3 => {
     const S = shoulderOf(side, c);
     if (dist(p, S) <= fullM - 5e-7) return p;
@@ -483,9 +492,81 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       ...(over && !down ? [{ to: { ...over, ...closed }, ticks: ticks(0.25), then: "carry" as Mode }] : [{ to: { ...pose, ...closed, p: add(pose.p, [0, 0.012, 0]) }, ticks: ticks(0.1), then: "carry" as Mode }]),
     ]);
   };
+  /** The thing in a carrying hand, if it is one the last stroke sends on (the bound's flag on, and a table that can say where it would rest). */
+  const strokes = (world: Readonly<World>, h: Hand): ThingShape | null => {
+    if (!HOVER.onArm || !BOUND.on || !port.restOf || h.mode !== "carry") return null;
+    const shape = held(world, h);
+    return shape && goesByStroke(shape) && (TURNS[h.turn] === "down" || TURNS[h.turn] === "up") ? shape : null;
+  };
+  /** How far along the flat line `u` from `p` the bound lies, metres (0 at it or past it). */
+  const roomTo = (side: HandSide, p: Vec3, u: Vec3): number => {
+    const d = sub(p, shoulderOf(side, c));
+    const R = BOUND_FULL_M - 2e-6;
+    const b = dot(d, u);
+    const disc = b * b - (dot(d, d) - R * R);
+    return disc <= 0 ? 0 : Math.max(0, -b + Math.sqrt(disc));
+  };
+  /** How far along `u` from `at` the thing comes to rest, let go after a stroke of speed `v` begun with it at `at`. */
+  const restBy = (world: Readonly<World>, id: string, at: Vec3, u: Vec3, v: number, run = STROKE.ticks): number => {
+    const far = (run * v) / hz;
+    const r = port.restOf!(world, id, [at[0] + u[0] * far, at[1], at[2] + u[2] * far], [u[0] * v, 0, u[2] * v]);
+    return r ? (r[0] - at[0]) * u[0] + (r[2] - at[2]) * u[2] : far;
+  };
+  /** The stroke's speed for a place `D` metres along `u`: by the table's own way, halved 16 times (to 0.07 mm/s). */
+  const strokeSpeed = (world: Readonly<World>, id: string, at: Vec3, u: Vec3, D: number): number => {
+    let lo = 0;
+    let hi = STROKE.mostSpeed;
+    if (restBy(world, id, at, u, hi) <= D) return hi;
+    for (let i = 0; i < 16; i++) {
+      const mid = (lo + hi) / 2;
+      if (restBy(world, id, at, u, mid) < D) lo = mid;
+      else hi = mid;
+    }
+    return (lo + hi) / 2;
+  };
+  /** The same speed, near enough to say when the stroke must begin: from the thing's ways read once (h.ways). */
+  const strokeSpeedAbout = (world: Readonly<World>, h: Hand, id: string, at: Vec3, u: Vec3, D: number): number => {
+    if (h.ways?.id !== id) h.ways = { id, ds: STROKE.speeds.map((v) => tidy(restBy(world, id, at, u, v, 0))) };
+    const far = (i: number) => h.ways!.ds[i] + (STROKE.ticks * STROKE.speeds[i]) / hz;
+    for (let i = 1; i < STROKE.speeds.length; i++) {
+      if (far(i) >= D) {
+        const share = far(i) > far(i - 1) ? clamp01((D - far(i - 1)) / (far(i) - far(i - 1))) : 1;
+        return lerp(STROKE.speeds[i - 1], STROKE.speeds[i], share);
+      }
+    }
+    return STROKE.mostSpeed;
+  };
+  /** One tick of the stroke: the wrist goes on by its step; on the tick after the last, the thing is let go. */
+  const strokeOn = (h: Hand) => {
+    const k = h.stroke!;
+    h.p = tidy3(add(h.p, k.step));
+    if (k.left > 0) {
+      k.left--;
+      return;
+    }
+    h.holds = null;
+    h.mode = "free";
+    h.lift = 0;
+    h.turn = 0;
+    h.pinch = 0;
+    h.curl = CURLS.open;
+    h.follow = ticks(FOLLOW_S);
+    h.stroke = null;
+    h.sendTo = null;
+    h.ways = null;
+  };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
+    if (h.stroke || h.sendTo) return;
+    // a stack, a card or the keys let go over a place past the bound: the hand goes on to its stroke and sends the thing there
+    if (strokes(world, h)) {
+      const put = carry(world, side, h, true);
+      if (put && dist(put.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {
+        h.sendTo = aim();
+        return;
+      }
+    }
     const speed = len(world.hands.more[side].v);
     const open: HandPose = { p: h.p, q: h.q, pinch: 0, curl: CURLS.open };
     if (speed >= T.putDownMetresPerSecond) {
@@ -701,6 +782,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       return;
     }
+    if (h.stroke) {
+      strokeOn(h);
+      return;
+    }
     if (h.mode === "reach") h.mode = "free";
     // follow the aim: a first-order lag with a top speed, so a hand never jumps
     const to = target(world, side);
@@ -740,10 +825,34 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // an empty hand on its way back to its arm or to its rest goes over a standing thing too (B1307, 4)
     if (HOVER.onArm && !wasOnArm && h.mode === "free" && h.holds === null) next = hoverOver(world, next, h.q);
     let opened = false;
+    // THE LAST STROKE (above, STROKE): toward a place past the bound, begun as far inside the bound as it is long
+    const sent = strokes(world, h);
+    if (sent && dist(to.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {
+      const a = h.sendTo ?? aim();
+      const D = Math.hypot(a[0] - sent.p[0], a[2] - sent.p[2]);
+      if (D > 1e-6) {
+        const u: Vec3 = [(a[0] - sent.p[0]) / D, 0, (a[2] - sent.p[2]) / D];
+        const room = roomTo(side, h.p, u);
+        const needs = (v: number) => ((STROKE.ticks + 1) * v) / hz;
+        if (room - Math.max(0, dot(sub(next, h.p), u)) < needs(strokeSpeedAbout(world, h, sent.id, sent.p, u, D)) * 1.03 + 0.002) {
+          const v = strokeSpeed(world, sent.id, sent.p, u, D);
+          if (needs(v) <= room) {
+            h.stroke = { step: tidy3([(u[0] * v) / hz, 0, (u[2] * v) / hz]), left: STROKE.ticks };
+            strokeOn(h);
+            return;
+          }
+          // too near the bound for the stroke: the hand draws back along the line first
+          next = add(h.p, scale(u, -Math.min(top, needs(v) - room + 0.002)));
+        }
+      }
+    }
     if (HOVER.onArm && BOUND.on && !hovering && (h.mode === "carry" || h.mode === "free") && dist(next, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {
       next = onArm(side, next, BOUND_FULL_M);
       const shape = h.mode === "carry" ? held(world, h) : null;
-      if (shape && hasWay(shape, h.tookAt)) {
+      // the ranking card's way is home (B1295, 3): it is let go when the wrist has stood at the bound as long as the
+      // table's mean of a throw is, so that it lies where it is let go
+      h.still = shape?.kind === "ranking_card" && dist(next, h.p) < 1e-6 ? h.still + 1 : 0;
+      if (shape && hasWay(shape, h.tookAt) && (shape.kind !== "ranking_card" || h.still > STROKE.ticks)) {
         h.holds = null;
         h.mode = "free";
         h.lift = 0;
@@ -764,6 +873,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const gone = !port.shape(world, h.holds);
       const dropped = h.line.length === 0 && (h.mode === "carry" || h.mode === "latched") && world.hands[side].holds !== h.holds;
       if (gone || dropped) {
+        h.stroke = null;
+        h.sendTo = null;
+        h.ways = null;
         h.holds = null;
         h.mode = "free";
         h.stay = null;

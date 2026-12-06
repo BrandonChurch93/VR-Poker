@@ -1,6 +1,8 @@
 // THE PLAYER'S REACH BY THE MOUSE (the lead's rulings B1286 and B1295 (3) (i), Dec 5, 2026).
-// The arm as drawn is 0.56 m (SLEEVE.upperArmM + SLEEVE.forearmM). Past it the shoulders lean toward the thing by
-// up to 0.15 m, so the wrist's bound is 0.71 m from the shoulder at rest. The bar here, in the world's numbers, on
+// The arm as drawn is 0.56 m (SLEEVE.upperArmM + SLEEVE.forearmM). Past it the shoulder nearer the reach leans
+// toward the wrist by up to 0.08 m, the eyes still, and the wrist's bound is 0.71 m from the shoulder so leaned
+// (ruling B1319, 2 a; src/hands/reach.ts, BOUND and boundLean; the sleeve runs to the leaned shoulder, shoulderFor).
+// With the bound's flag on every distance here is from the leaned shoulder. The bar, in the world's numbers, on
 // the real engine and the real table, with the mouse on the right hand and on the left:
 //   1. his own things on the table (his stacks, his roll, the keys, the house card, the ranking card, his own
 //      glass) are taken by the hand whose grasp is the nearer, when that hand is free; and at no tick of the press
@@ -26,7 +28,7 @@ import type { HandSide, Vec3 } from "../src/core/world";
 import { HAND_SIDES } from "../src/core/world";
 import { dist } from "../src/hands/math";
 import { graspPose } from "../src/hands/poses";
-import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
+import { shoulderFor, shoulderOf } from "../src/hands/sleeve";
 import {
   BOUND,
   HOVER,
@@ -39,9 +41,15 @@ import { tablePort } from "../src/hands/table-port";
 
 const LONG = 120_000;
 const hz = config.clock.tickHz;
-const ARM_M = SLEEVE.upperArmM + SLEEVE.forearmM;
-/** The ruling's own numbers: 0.56 m of arm and 0.15 m of lean. */
-const BOUND_M = ARM_M + 0.15;
+/** The ruling's own numbers (B1319, 2 a): 0.71 m from the leaned shoulder, the lean 0.08 m at the most. */
+const BOUND_M = 0.71;
+const LEAN_M = 0.08;
+/** The shoulder as the sleeve is drawn to it: leaned with the bound's flag on, over the seat with it off. */
+const shoulderNow = (
+  side: HandSide,
+  wrist: { p: Vec3; q: [number, number, number, number] },
+): Vec3 =>
+  BOUND.on ? shoulderFor(side, wrist, config) : shoulderOf(side, config);
 const switchCode = mouseKeys.keys.find((k) => k.do === "switch")!.codes[0];
 const other = (side: HandSide): HandSide =>
   side === "left" ? "right" : "left";
@@ -64,6 +72,7 @@ const bench = (side: HandSide) => {
   if (mouse.active() !== side) switchHands();
   expect(mouse.active()).toBe(side);
   let farthestM = 0;
+  let leanMostM = 0;
   // HIS GLASS MOVES 0 MM UNLESS A HAND HAS CLOSED ON IT (ruling B1307, 4). Where it stands with no hand on it is
   // kept; once a hand has held it and put it down, where it then comes to rest is kept instead.
   const glassAt = (): Vec3 =>
@@ -89,11 +98,12 @@ const bench = (side: HandSide) => {
       } else
         glassPushedMm = Math.max(glassPushedMm, dist(now, glassStood) * 1000);
       glassWas = now;
-      for (const x of HAND_SIDES)
-        farthestM = Math.max(
-          farthestM,
-          dist(world.hands[x].wrist.p, shoulderOf(x, config)),
-        );
+      for (const x of HAND_SIDES) {
+        const w = world.hands[x].wrist;
+        const S = shoulderNow(x, w);
+        farthestM = Math.max(farthestM, dist(w.p, S));
+        leanMostM = Math.max(leanMostM, dist(S, shoulderOf(x, config)));
+      }
     }
   };
   let x = 0;
@@ -166,6 +176,7 @@ const bench = (side: HandSide) => {
     holder,
     switchHands,
     farthest: () => farthestM,
+    leanMost: () => leanMostM,
     glassPushedMm: () => glassPushedMm,
   };
 };
@@ -240,6 +251,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             `${say}: the farthest a wrist stood from its shoulder, metres`,
           ).toBeLessThanOrEqual(BOUND_M + 1e-6);
           expect(
+            b.leanMost(),
+            "the farthest a shoulder leaned, metres",
+          ).toBeLessThanOrEqual(LEAN_M + 1e-6);
+          expect(
             b.glassPushedMm(),
             "his glass moved with no hand closed on it, mm",
           ).toBe(0);
@@ -259,7 +274,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
       expect(
         b.from("right", keys),
         "the keys from the right shoulder, metres",
-      ).toBeGreaterThan(BOUND_M);
+      ).toBeGreaterThan(BOUND_M + LEAN_M);
       const stack = tablePort.playerMoney(b.world)[0].id;
       expect(b.take(stack)).toBe("left");
       // the mouse goes over to the right hand; the left keeps the stack
@@ -291,6 +306,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         "the farthest a wrist stood from its shoulder, metres",
       ).toBeLessThanOrEqual(BOUND_M + 1e-6);
       expect(
+        b.leanMost(),
+        "the farthest a shoulder leaned, metres",
+      ).toBeLessThanOrEqual(LEAN_M + 1e-6);
+      expect(
         b.glassPushedMm(),
         "his glass moved with no hand closed on it, mm",
       ).toBe(0);
@@ -311,14 +330,16 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           const by = b.take(id);
           const say = `mouse on the ${side} hand, ${id} in the ${by} hand`;
           expect(by, `${say}: taken`).not.toBeNull();
-          const S = shoulderOf(by!, config);
           // the pointer far across the table in 0.4 s, the button held 2 s more
           expect(
             b.to(farPlace(b), 0.4),
             `${say}: the far place is in the frame`,
           ).toBe(true);
           b.step(2 * hz);
-          const wristM = dist(b.world.hands[by!].wrist.p, S);
+          const wristM = dist(
+            b.world.hands[by!].wrist.p,
+            shoulderNow(by!, b.world.hands[by!].wrist),
+          );
           const hasWay = id.startsWith("stack.");
           if (process.env.REACH_ROWS)
             console.log(
@@ -328,6 +349,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             b.farthest(),
             `${say}: the farthest a wrist stood from its shoulder, metres`,
           ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+          expect(
+            b.leanMost(),
+            "the farthest a shoulder leaned, metres",
+          ).toBeLessThanOrEqual(LEAN_M + 1e-6);
           expect(
             b.glassPushedMm(),
             "his glass moved with no hand closed on it, mm",
@@ -366,6 +391,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             b.farthest(),
             `${say}: the farthest a wrist stood from its shoulder after the put-down, metres`,
           ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+          expect(
+            b.leanMost(),
+            "the farthest a shoulder leaned, metres",
+          ).toBeLessThanOrEqual(LEAN_M + 1e-6);
           expect(
             b.glassPushedMm(),
             `${say}: his glass moved with no hand closed on it, mm`,
@@ -429,6 +458,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         b.up();
         expect(b.holder("glass.You")).toBeNull();
         expect(b.farthest()).toBeLessThanOrEqual(BOUND_M + 1e-6);
+        expect(
+          b.leanMost(),
+          "the farthest a shoulder leaned, metres",
+        ).toBeLessThanOrEqual(LEAN_M + 1e-6);
         expect(
           b.glassPushedMm(),
           "his glass moved with no hand closed on it, mm",

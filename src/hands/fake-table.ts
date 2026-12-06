@@ -184,6 +184,28 @@ export const fakeTable = (c: ShowcaseConfig): FakeTable => {
         .map((t) => ({ id: t.id, place: t.data.place as number, faceUp: t.data.faceUp === true, faceNormal: rot(t.q, [0, 1, 0]), heldBy: t.heldBy, inFan: t.data.fan === true, onFelt: t.where === "table", pastLine: past(t.p), atRest: t.asleep })),
     playerThingsBusy: (world, what) =>
       world.things.list.some((t) => t.owner === "You" && (what === "money" ? isMoney(t) : what === "cards" ? t.kind === "card" || t.kind === "fan" : t.kind === "keys") && (t.heldBy !== null || t.where === "air")),
+    // this table's own rule for a thing let go (the system's step below), played ahead: laid where it is, or thrown and landed
+    restOf: (world, id, from, v) => {
+      const t = world.things.list.find((x) => x.id === id);
+      if (!t) return null;
+      const size = sizeOf(t.kind);
+      const lie = (p: Vec3): Vec3 => tidy3([p[0], L.feltY + size.halfHeight, p[2]]);
+      if (onTable(from) && len(v) < handsTuning.putDownMetresPerSecond && from[1] - (L.feltY + size.halfHeight) < 0.03) return lie(from);
+      const dt = 1 / c.clock.tickHz / c.clock.physicsSubsteps;
+      let p: Vec3 = [from[0], from[1], from[2]];
+      let u: Vec3 = [v[0], v[1], v[2]];
+      for (let i = 0; i < 600; i++) {
+        for (let n = 0; n < c.clock.physicsSubsteps; n++) {
+          u = [u[0], u[1] - 9.81 * dt, u[2]];
+          p = add(p, scale(u, dt));
+          if (onTable(p) && p[1] <= L.feltY + size.halfHeight && p[1] > L.feltY - 0.04) return lie(p);
+          if (p[1] <= size.halfHeight) return [p[0], size.halfHeight, p[2]];
+        }
+        p = tidy3(p);
+        u = tidy3(u);
+      }
+      return p;
+    },
     solids: (): Solid[] => [
       ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
         const e = L.menEyes[name];

@@ -86,4 +86,11 @@ export interface TablePort {
   /** True while one of the player's money things or cards is in a hand or still moving. */
   playerThingsBusy(world: Readonly<World>, what: "money" | "cards" | "keys"): boolean;
   solids(world: Readonly<World>): Solid[];
+  /**
+   * Where a held thing would come to rest if it were let go with its middle at `from`, at speed `v`, the table as
+   * it lies this tick: the table's own way for a thing let go (its fall, its slide, what it meets), played ahead
+   * on a copy. Writes nothing. Null where the table cannot say (no such thing). For the hand that lets a thing go
+   * at its reach's bound toward a place past it (src/hands/sources/mouse.ts, the last stroke; ruling B1319, 2 c).
+   */
+  restOf?(world: Readonly<World>, id: string, from: Vec3, v: Vec3): Vec3 | null;
 }

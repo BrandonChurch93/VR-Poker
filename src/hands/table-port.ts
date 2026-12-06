@@ -11,6 +11,7 @@
 //      grip". `tableGripOf` is that grip point, in the table's own terms; `tableFollowingHands` makes
 //      the table's system use it without a change to the table's files. The table's own line for it:
 //      in src/scenes/table/index.ts, `const grip = tableGripOf(world, side) ?? gripPoseOf(hand.wrist)`.
+import { clockNumbers } from "../core/config";
 import type { HandSide, Pose, Quat, System, Thing, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
@@ -26,6 +27,8 @@ const FAN_OUT_M = FAN_PLATE_BELOW_MIDDLES_M;
 /** Half the long side of a card (the table's own number for the kind). */
 const CARD_HALF_LONG_M = kindOf("card").size[2] / 2;
 const FAN_SIZE = { radius: 0.06, halfHeight: 0.002 } as const;
+/** The most ticks a thing let go is played ahead for restOf (10 s: no slide or toss on the table lasts as long). */
+const REST_MOST_TICKS = 600;
 /** From the table's frame of a held fan (z the faces' way, y up the cards) to the hands' fan thing (y the face, -z up the cards), and back. */
 const TO_THING: Quat = qAxis([1, 0, 0], Math.PI / 2);
 const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
@@ -176,6 +179,22 @@ export const realTablePort = (): TablePort => {
         }
         return false;
       }),
+    // the table's own steps on a copy of its things (things.ts, stepFreeThings; queries.ts, release): nothing of the world is written
+    restOf: (world, id, from, v) => {
+      if (!world.things.list.some((t) => t.id === id && t.heldBy !== null)) return null;
+      const copy = structuredClone(world.things);
+      const t = copy.list.find((x) => x.id === id)!;
+      t.p = [from[0], from[1], from[2]];
+      table.release(copy, id, [v[0], v[1], v[2]]);
+      const clock = clockNumbers();
+      let still = 0;
+      for (let i = 0; i < REST_MOST_TICKS && still < 3; i++) {
+        const was = t.p;
+        table.stepFreeThings(copy, clock, world.tick + i);
+        still = t.asleep || (t.p[0] === was[0] && t.p[1] === was[1] && t.p[2] === was[2]) ? still + 1 : 0;
+      }
+      return [t.p[0], t.p[1], t.p[2]];
+    },
     solids: (): Solid[] => [
       ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
         const e = eyesOf(name);
