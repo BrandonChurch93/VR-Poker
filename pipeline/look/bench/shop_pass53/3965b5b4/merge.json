@@ -1,0 +1,36 @@
+{
+  "merge": "3965b5b4f1381bbbced92e5b46adf56e3023127b",
+  "parents": {
+    "heads agent/tripo-heads-in-game": "2a4d43b1e98d311618a218b6aa3582821b6976ff",
+    "shop agent/shop-unit": "f98129ac0a6f168cadbcf7721f4b0127c93fe631"
+  },
+  "neverPushed": true,
+  "changesInTheTreeAfterTheDraws": 0,
+  "tools": [
+    "pipeline/look/bench/shop_tools/seat3x.mjs --tier rough --out <dir> --jpeg",
+    "pipeline/look/bench/shop_tools/cardhands.mjs --tier rough --out <dir> --plays in-hand --whats tag --lens both"
+  ],
+  "pictures": [
+    "shop_seat_rough.jpg",
+    "shop_card_3x_rough.jpg",
+    "cardhands.in-hand.03.tag.read.rough.jpg",
+    "cardhands.in-hand.03.tag.eyes.rough.jpg"
+  ],
+  "jpegsMadeFromTheToolsPng": {
+    "how": "PIL 13.0.0, Image.save(quality=90), outside the tool; the record beside each is the tool's own for the PNG, bytes unchanged; no number is read from these pixels (B831)",
+    "files": [
+      {
+        "jpeg": "cardhands.in-hand.03.tag.read.rough.jpg",
+        "fromPng": "cardhands.in-hand.03.tag.read.rough.png",
+        "pngSha256": "249d23c8ee9a2a7df3b6adf4db2f701515d47e98fec6bfdd20b0048afd25576c",
+        "pngBytes": 1385321
+      },
+      {
+        "jpeg": "cardhands.in-hand.03.tag.eyes.rough.jpg",
+        "fromPng": "cardhands.in-hand.03.tag.eyes.rough.png",
+        "pngSha256": "14045f5c9a9b92f465e2fe830d3ed3933d7d15b30ca3f60147f1f82c50e2bedc",
+        "pngBytes": 1613229
+      }
+    ]
+  }
+}
