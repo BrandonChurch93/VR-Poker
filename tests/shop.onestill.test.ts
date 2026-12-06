@@ -287,7 +287,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     without.drawer.dispose();
   });
 
-  it("with the labels' pictures there, as on the page: a thing with a label is one joined shape with its picture, drawn by itself with the one shape as without; the 14 plain joined shapes are the one shape; 22 shapes to 9, by name", () => {
+  it("with the labels' pictures there, as on the page: a thing with a label is one joined shape with its picture, drawn by itself with the one shape as without; the 15 plain joined shapes are the one shape; 22 shapes to 8, by name", () => {
     withPaintedLabels(() => {
       const off = built("off");
       const on = built("own");
@@ -311,19 +311,21 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
       expect(inIt).toHaveLength(plainOff.length);
       expect(shape.userData.things).toBe(plainOff.length);
       expect(drawsOn).toBe(drawsOff - plainOff.length + 1);
-      // The page's own numbers (pipeline/look/bench/shop_tools/manybought.mjs --one-of-each on d0af8b5e, with it
-      // and with --one-still off): 22 shapes of bought things without it, 9 with it; 14 things, 5,998 corners
-      // and 4,932 triangles in the one shape.
+      // 22 shapes of bought things without it, 8 with it; 15 things, 6,423 corners and 5,652 triangles in the
+      // one shape. The rubber ball is one of the 15 since it is a joined shape of its own one part (the lead's
+      // B1262, 2): before that the page's own numbers (pipeline/look/bench/shop_tools/manybought.mjs
+      // --one-of-each on d0af8b5e) were 22 and 9, 14 things, 5,998 corners and 4,932 triangles; the ball's own
+      // shape is the other 425 corners and 720 triangles.
       expect(drawsOff).toBe(22);
-      expect(drawsOn).toBe(9);
+      expect(drawsOn).toBe(8);
       expect(inIt.slice().sort()).toEqual(
-        ["shop.prop.lighter", "shop.prop.glass", "shop.prop.peanuts", "shop.thing.dart", "shop.thing.dart", "shop.thing.dart", "shop.prop.quarters", "shop.prop.camera", "shop.prop.boombox", "shop.prop.hairspray", "shop.prop.flare", "shop.prop.firecrackers", "shop.prop.bottle_rocket", "shop.prop.clippers"].sort(),
+        ["shop.prop.lighter", "shop.prop.glass", "shop.prop.peanuts", "shop.thing.dart", "shop.thing.dart", "shop.thing.dart", "shop.prop.quarters", "shop.prop.camera", "shop.prop.boombox", "shop.prop.hairspray", "shop.prop.flare", "shop.prop.firecrackers", "shop.prop.bottle_rocket", "shop.prop.clippers", "shop.prop.ball"].sort(),
       );
-      expect(shape.geometry.attributes.position.count).toBe(5998);
-      expect(shape.userData.triangles).toBe(4932);
+      expect(shape.geometry.attributes.position.count).toBe(6423);
+      expect(shape.userData.triangles).toBe(5652);
       const left = drawnIn(on.drawer).map(nameOf);
       expect(left.slice().sort()).toEqual(
-        ["shop.prop.whiskey_bottle/shop.prop.whiskey_bottle.rough", "shop.prop.beer/shop.prop.beer.rough", "shop.prop.tonic/shop.prop.tonic.rough", "shop.prop.extinguisher/shop.prop.extinguisher.rough", "shop.prop.glass/", "shop.thing.die/", "shop.thing.die/", "shop.prop.ball/"].sort(),
+        ["shop.prop.whiskey_bottle/shop.prop.whiskey_bottle.rough", "shop.prop.beer/shop.prop.beer.rough", "shop.prop.tonic/shop.prop.tonic.rough", "shop.prop.extinguisher/shop.prop.extinguisher.rough", "shop.prop.glass/", "shop.thing.die/", "shop.thing.die/"].sort(),
       );
       console.log(
         `MEASURED one still shape, labels' pictures there, 21 resting things: shapes drawn in the frame for the bought things ${drawsOff} without it, ${drawsOn} with it (${plainOff.length} joined shapes as 1; ${shape.geometry.attributes.position.count} corners, ${shape.userData.triangles} triangles); ` +
