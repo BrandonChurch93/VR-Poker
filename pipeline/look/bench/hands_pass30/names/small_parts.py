@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 tree, rough, film, sh = sys.argv[1:5]; sh = json.loads(sh)
+if len(sys.argv) > 5: HERE = os.path.abspath(sys.argv[5]); os.makedirs(HERE, exist_ok=True)  # a later read goes to its own folder
 git = lambda *a: subprocess.run(["git", "-C", tree, *a], capture_output=True, text=True).stdout
 rnd = lambda v: [round(float(x), 1) for x in v]
 out = {"shoulders_m": sh, "tiers": {}}; cells = []
