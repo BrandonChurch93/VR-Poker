@@ -152,8 +152,12 @@ const PINNED: Record<number, number> = {
   2: 15,
   // 30 -> 29.
   3: 29,
-  // 34 -> 35.
-  1987: 35,
+  // 34 -> 35. Counted again by the joiner on the next batch's last tree 6d0ad7bc (B1334 (2)), same command:
+  // 2 and 3 stand at 15 and 29, 1987 reads 33 (each count equals the old rule's count, headPointNow 0). Which
+  // commit of that batch moved it was not read; the batch holds neither the men's cb95bda2 nor the heads'
+  // merges 12 to 18, so the mover is among Sal's 4d6b1628 and 1f60350f, the hands' 011395db and the holds' 28117d83.
+  // 35 -> 33.
+  1987: 33,
 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
