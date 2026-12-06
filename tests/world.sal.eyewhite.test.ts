@@ -3,9 +3,6 @@
 // holds the eye specular catchlight untouched via wSpecHold.
 // B1830 (2): from the seat at rest (26.3 deg upright, both tiers), Sal's sclera mean luma
 // over his lit cheek's mean luma stands within 0.10 of the same ratio read on a /tmp copy of F1 (0.9756).
-import http from "node:http";
-import path from "node:path";
-import { createReadStream, existsSync, statSync } from "node:fs";
 import * as THREE from "three";
 import { chromium } from "playwright";
 import { createServer } from "vite";
@@ -61,25 +58,6 @@ const MIME: Record<string, string> = {
 };
 
 const serve = async (): Promise<{ url: string; close: () => Promise<void> }> => {
-  const distDir = path.resolve(process.cwd(), "dist");
-  if (existsSync(path.join(distDir, "index.html"))) {
-    const srv = http.createServer((req, res) => {
-      const clean = decodeURIComponent((req.url ?? "/").split("?")[0]!);
-      let file = path.join(distDir, clean === "/" ? "index.html" : clean.replace(/^\/+/, ""));
-      if (!existsSync(file) || statSync(file).isDirectory()) {
-        file = path.join(distDir, "index.html");
-      }
-      const ext = path.extname(file).toLowerCase();
-      res.writeHead(200, { "Content-Type": MIME[ext] ?? "application/octet-stream" });
-      createReadStream(file).pipe(res);
-    });
-    await new Promise<void>((r) => srv.listen(0, "127.0.0.1", r));
-    const addr = srv.address() as { port: number };
-    return {
-      url: `http://127.0.0.1:${addr.port}`,
-      close: () => new Promise((r) => srv.close(() => r())),
-    };
-  }
   const vite = await createServer({ server: { host: "127.0.0.1", port: 0, strictPort: false }, logLevel: "error" });
   await vite.listen();
   const addr = vite.httpServer!.address() as { port: number };
