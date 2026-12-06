@@ -29,6 +29,7 @@ import {
   type HouseCardNavResult,
 } from "./card";
 import { createShopEngine, type ShopEngine } from "./engine";
+import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
@@ -419,9 +420,20 @@ export const applyHouseCardNav = (
 
 export { cardStateOfWorld };
 
+/**
+ * The table's own `mayTakeOff` (src/scenes/table; the lead's B1416, 3), read where the engine is made: the shop
+ * asks it and nothing else which thing Sal may take off by hand. Where the table has none the engine keeps null and
+ * no thing is ever named.
+ */
+const withTheTablesAnswer = (engine: ShopEngine): ShopEngine => {
+  const own = (tableScene as unknown as { mayTakeOff?: ShopEngine["mayTakeOff"] }).mayTakeOff;
+  engine.mayTakeOff = typeof own === "function" ? own : null;
+  return engine;
+};
+
 export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   const baseConfig = options.config ?? defaultConfig;
-  let engine: ShopEngine = createShopEngine({ config: baseConfig, startTick: 0 });
+  let engine: ShopEngine = withTheTablesAnswer(createShopEngine({ config: baseConfig, startTick: 0 }));
   let soundCursor = 0;
   let eventCursor = 0;
   let dispatched: DispatchedShopEvent[] = [];
@@ -516,11 +528,11 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     refusedPresses: () => refused,
     cardTouch: () => touch.last(),
     init(world: World, ctx: Ctx): void {
-      engine = createShopEngine({
+      engine = withTheTablesAnswer(createShopEngine({
         config: ctx.config,
         startTick: world.tick,
         wallet: walletFromView(world.game.view, ctx.config),
-      });
+      }));
       soundCursor = 0;
       eventCursor = 0;
       dispatched = [];
