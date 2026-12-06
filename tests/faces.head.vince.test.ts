@@ -21,6 +21,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { describe, expect, it } from "vitest";
 import { posed, readGlb } from "../src/faces/glb";
 import type { GlbPrimitive } from "../src/faces/glb";
+import { rideMOf, rideOf } from "../src/faces/names";
 
 const DIR = process.env.VINCE_HEAD_DIR ?? "public/assets/men";
 const DEEPER_THAN_M = 0.0002;
@@ -145,6 +146,104 @@ const toTriangle = (P: Float32Array, i: number, a: number, b: number, c: number)
   return Math.hypot(p[0]! - q[0]!, p[1]! - q[1]!, p[2]! - q[2]!);
 };
 
+/** How far a place lies from a triangle of P. */
+const placeToTriangle = (p: readonly number[], P: Float32Array, a: number, b: number, c: number): number => {
+  const Q = new Float32Array(12);
+  for (let k = 0; k < 3; k++) {
+    Q[k] = P[a * 3 + k]!;
+    Q[3 + k] = P[b * 3 + k]!;
+    Q[6 + k] = P[c * 3 + k]!;
+    Q[9 + k] = p[k]!;
+  }
+  return toTriangle(Q, 3, 0, 1, 2);
+};
+
+/** Whether the ray from a place along a direction meets a triangle of P. */
+const rayMeets = (o: readonly number[], d: readonly number[], P: Float32Array, a: number, b: number, c: number): boolean => {
+  const A = [P[a * 3]!, P[a * 3 + 1]!, P[a * 3 + 2]!];
+  const e1 = [P[b * 3]! - A[0]!, P[b * 3 + 1]! - A[1]!, P[b * 3 + 2]! - A[2]!];
+  const e2 = [P[c * 3]! - A[0]!, P[c * 3 + 1]! - A[1]!, P[c * 3 + 2]! - A[2]!];
+  const cross = (u: readonly number[], v: readonly number[]) => [u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, u[0]! * v[1]! - u[1]! * v[0]!];
+  const dot = (u: readonly number[], v: readonly number[]) => u[0]! * v[0]! + u[1]! * v[1]! + u[2]! * v[2]!;
+  const h = cross(d, e2);
+  const det = dot(e1, h);
+  if (Math.abs(det) < 1e-18) return false;
+  const s = [o[0]! - A[0]!, o[1]! - A[1]!, o[2]! - A[2]!];
+  const u = dot(s, h) / det;
+  if (u < 0 || u > 1) return false;
+  const q = cross(s, e1);
+  const v = dot(d, q) / det;
+  if (v < 0 || u + v > 1) return false;
+  return dot(e2, q) / det > 1e-6;
+};
+
+/**
+ * The toothpick where the page lays a man's own thing: the node's rest place plus the sum of weight times the file's own
+ * move a shape (src/faces/names.ts rideOf: a move only, no turn), with the stick's own shapes on it if its mesh carries any.
+ * Gives its two ends (the inner one is the nearer to the middle of the face), its thickest radius and places along its
+ * middle line every 0.5 mm, all in metres in the head's space.
+ */
+const stickOf = (glb: ReturnType<typeof readGlb>, face: Readonly<Record<string, number>>) => {
+  const part = glb.parts.get("toothpick")!;
+  const prim = part.primitives[0]!;
+  const at = rideOf(part.translation, rideMOf(part.extras) ?? {}, face);
+  const Q = posed(prim, face);
+  const n = Q.length / 3;
+  for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) Q[i * 3 + k]! += at[k]!;
+  // its middle line: through the middle of its points along their longest spread (20 steps of the power method)
+  const mid = [0, 0, 0];
+  for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) mid[k]! += Q[i * 3 + k]! / n;
+  let dir = [0.6, -0.3, 0.7];
+  for (let step = 0; step < 20; step++) {
+    const next = [0, 0, 0];
+    for (let i = 0; i < n; i++) {
+      const v = [Q[i * 3]! - mid[0]!, Q[i * 3 + 1]! - mid[1]!, Q[i * 3 + 2]! - mid[2]!];
+      const t = v[0]! * dir[0]! + v[1]! * dir[1]! + v[2]! * dir[2]!;
+      for (let k = 0; k < 3; k++) next[k]! += t * v[k]!;
+    }
+    const size = Math.hypot(next[0]!, next[1]!, next[2]!);
+    dir = [next[0]! / size, next[1]! / size, next[2]! / size];
+  }
+  let lo = Infinity;
+  let hi = -Infinity;
+  let radius = 0;
+  for (let i = 0; i < n; i++) {
+    const v = [Q[i * 3]! - mid[0]!, Q[i * 3 + 1]! - mid[1]!, Q[i * 3 + 2]! - mid[2]!];
+    const t = v[0]! * dir[0]! + v[1]! * dir[1]! + v[2]! * dir[2]!;
+    lo = Math.min(lo, t);
+    hi = Math.max(hi, t);
+    radius = Math.max(radius, Math.hypot(v[0]! - t * dir[0]!, v[1]! - t * dir[1]!, v[2]! - t * dir[2]!));
+  }
+  let inner = [mid[0]! + lo * dir[0]!, mid[1]! + lo * dir[1]!, mid[2]! + lo * dir[2]!];
+  let outer = [mid[0]! + hi * dir[0]!, mid[1]! + hi * dir[1]!, mid[2]! + hi * dir[2]!];
+  if (Math.abs(inner[0]!) > Math.abs(outer[0]!)) {
+    [inner, outer] = [outer, inner];
+    dir = [-dir[0]!, -dir[1]!, -dir[2]!];
+  }
+  const far = hi - lo;
+  const along: number[][] = [];
+  for (let t = 0; t <= far; t += 0.0005) along.push([inner[0]! + t * dir[0]!, inner[1]! + t * dir[1]!, inner[2]! + t * dir[2]!]);
+  return { inner, outer, dir, length: far, radius, along };
+};
+
+/** The nearest that any place of a list comes to triangles of P (three corners a triangle), and how far along the list. */
+const nearestTo = (places: readonly number[][], P: Float32Array, tris: readonly number[]): { m: number; at: number } => {
+  let m = Infinity;
+  let at = -1;
+  places.forEach((p, k) => {
+    for (let t = 0; t < tris.length; t += 3) {
+      const a = tris[t]!;
+      if (Math.abs(P[a * 3]! - p[0]!) > 0.03 || Math.abs(P[a * 3 + 1]! - p[1]!) > 0.03 || Math.abs(P[a * 3 + 2]! - p[2]!) > 0.03) continue;
+      const d = placeToTriangle(p, P, a, tris[t + 1]!, tris[t + 2]!);
+      if (d < m) {
+        m = d;
+        at = k;
+      }
+    }
+  });
+  return { m, at };
+};
+
 /** The points through the flesh with a face on, each with its depth in metres. */
 const through = (prim: GlbPrimitive, numbers: Numbers, face: Readonly<Record<string, number>>, moved?: (P: Float32Array, hard: number[]) => void): number[] => {
   const { tris, hard } = softAndHard(prim, numbers);
@@ -258,6 +357,93 @@ for (const tier of ["film", "rough"] as const) {
       );
       expect(points).toBeGreaterThan(20);
       expect(over).toBe(0);
+    });
+
+    // The toothpick's seat (lead's B1653 (2)(d), B1678 (3), B1683 (2)): "on the lip inside a band and not in it; its inner end
+    // behind the upper row's lower edge". Read with the stick where the page lays a man's own thing by the file's own ride
+    // (rideOf: rest + the sum of weight x extras.rideM, a move only). The skin of the lower jaw is the skin jawOpen moves by
+    // half its greatest step or more; the skin behind the lips is what the file names (extras.skinBehindTheLips). The seat's
+    // eye from the mouth, in the head's own space with the head turned as the proofs turn it (yaw -30, neckShare 0.4), lies
+    // along (-0.3222, -0.0354, 0.9460). Asked of a head built by fit_head.py only (B987: the old head stays as it is).
+    const seatOfTheStick = () => {
+      const bytes = readFileSync(file);
+      const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string } };
+      if (!(json.asset.generator ?? "").endsWith("fit_head.py")) return null;
+      const glb = readGlb(new Uint8Array(bytes));
+      const head = glb.parts.get("head")!;
+      const prim = head.primitives[0]!;
+      const numbers = head.extras.partNumbers as Numbers;
+      const n = prim.positions.length / 3;
+      const behind = new Uint8Array(n);
+      for (const i of (head.extras.skinBehindTheLips as number[] | undefined) ?? []) behind[i] = 1;
+      const jaw = prim.shapes.get("jawOpen")!;
+      const step = (i: number) => Math.hypot(jaw[3 * i]!, jaw[3 * i + 1]!, jaw[3 * i + 2]!);
+      let most = 0;
+      for (let i = 0; i < n; i++) most = Math.max(most, step(i));
+      const part = prim.partOfPoint!;
+      const kinds: Record<string, number[]> = { lowerJaw: [], lowerShowing: [], upperShowing: [], skin: [], upperTeeth: [] };
+      for (let t = 0; t < prim.indices.length; t += 3) {
+        const c = [prim.indices[t]!, prim.indices[t + 1]!, prim.indices[t + 2]!];
+        if (c.every((i) => part[i] === numbers.teeth_upper)) kinds.upperTeeth!.push(...c);
+        if (!c.every((i) => part[i] === numbers.skin)) continue;
+        kinds.skin!.push(...c);
+        const low = c.every((i) => step(i) >= 0.5 * most);
+        const up = c.every((i) => step(i) < 0.5 * most);
+        const shows = c.every((i) => behind[i] === 0);
+        if (low) kinds.lowerJaw!.push(...c);
+        if (low && shows) kinds.lowerShowing!.push(...c);
+        if (up && shows) kinds.upperShowing!.push(...c);
+      }
+      return { glb, prim, kinds };
+    };
+    const mm = (m: number) => (m * 1000).toFixed(2);
+
+    it.skipIf(!there)("in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it", () => {
+      const seat = seatOfTheStick();
+      if (!seat) return;
+      const stick = stickOf(seat.glb, LAUGH_AT_JAW_050);
+      const near = nearestTo(stick.along, posed(seat.prim, LAUGH_AT_JAW_050), seat.kinds.lowerJaw!);
+      const clear = near.m - stick.radius;
+      console.log(`faces: Vince's ${tier} head, the laugh with jawOpen 0.50: the toothpick (${mm(stick.length)} mm long, radius ${mm(stick.radius)} mm) stands ${mm(clear)} mm clear of the lower jaw's skin at ${(near.at * 0.5).toFixed(1)} mm along from its inner end`);
+      expect(clear).toBeLessThanOrEqual(0.0005);
+      expect(clear).toBeGreaterThanOrEqual(-0.0003);
+    });
+
+    it.skipIf(!there)("in the laugh with jawOpen at 0.50 the toothpick's inner end stands behind the upper row over its lower edge: the upper teeth hide it from the front and from the seat", () => {
+      const seat = seatOfTheStick();
+      if (!seat) return;
+      const stick = stickOf(seat.glb, LAUGH_AT_JAW_050);
+      const P = posed(seat.prim, LAUGH_AT_JAW_050);
+      const teeth = seat.kinds.upperTeeth!;
+      const hidden = (d: readonly number[]) => {
+        for (let t = 0; t < teeth.length; t += 3) if (rayMeets(stick.inner, d, P, teeth[t]!, teeth[t + 1]!, teeth[t + 2]!)) return true;
+        return false;
+      };
+      const fromTheFront = hidden([0, 0, 1]);
+      const fromTheSeat = hidden([-0.3222, -0.0354, 0.946]);
+      const toTheRow = nearestTo([stick.inner], P, teeth).m;
+      console.log(`faces: Vince's ${tier} head, the laugh with jawOpen 0.50: the toothpick's inner end at (${stick.inner.map(mm).join(", ")}) mm, ${mm(toTheRow)} mm from the upper teeth; hidden by them from the front ${fromTheFront}, from the seat ${fromTheSeat}`);
+      expect({ fromTheFront, fromTheSeat }).toEqual({ fromTheFront: true, fromTheSeat: true });
+    });
+
+    it.skipIf(!there)("in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin", () => {
+      const seat = seatOfTheStick();
+      if (!seat) return;
+      const rows: Record<string, { upper: boolean; lower: boolean; free: boolean }> = {};
+      for (const name of ["rest", "scowl", "sideEye", "smile"]) {
+        const face = FACES[name]!;
+        const stick = stickOf(seat.glb, face);
+        const P = posed(seat.prim, face);
+        const upper = nearestTo(stick.along, P, seat.kinds.upperShowing!);
+        const lower = nearestTo(stick.along, P, seat.kinds.lowerShowing!);
+        // past the lips: from 4 mm beyond where the stick is nearest to a lip's showing skin, out to its outer end
+        const from = Math.max(upper.at, lower.at) + 8;
+        const past = nearestTo(stick.along.slice(from), P, seat.kinds.skin!);
+        console.log(`faces: Vince's ${tier} head, ${name}: the toothpick's middle line comes within ${mm(upper.m)} mm of the upper lip's showing skin (at ${(upper.at * 0.5).toFixed(1)} mm along) and ${mm(lower.m)} mm of the lower lip's (at ${(lower.at * 0.5).toFixed(1)} mm); radius ${mm(stick.radius)} mm; past the lips it stays ${mm(past.m - stick.radius)} mm clear of all skin`);
+        rows[name] = { upper: upper.m <= stick.radius, lower: lower.m <= stick.radius, free: past.m - stick.radius >= 0 };
+      }
+      expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k) => [k, { upper: true, lower: true, free: true }])));
     });
 
     it.skipIf(!there)("the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted", () => {
