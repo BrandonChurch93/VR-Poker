@@ -1366,3 +1366,12 @@ No code changed, no picture drawn.
 - MEASURED by reading src/talk: the talk reads his dollars from player_left only (adapter.ts line 69, the E9
   moments); night_ended gives the talk "night.end" with no dollars, and keys_lost gives "keys.lost" with none;
   the next night's "ended bust" comes from the talk's own memory, not from his dollars.
+
+## 2:11 AM MT Dec 6: B1379's code on a merge with the join's batch d3d8166d
+
+- MEASURED: scratch merge d63fa624 (03c97e37 + the join's batch tree d3d8166d, never pushed, tree clean): tsc 0;
+  the three whole-night files 23 of 23 (hands.playthrough 66.5 s of 6 rows, table.dealjoin 112.8 s, 134.40 s wall);
+  the tests/talk* files there, 11 files, 166 of 166 (360.50 s); the shop's 49 files 582 of 582 (193.33 s).
+  0 skipped, 0 expected failures in each.
+- Running now on the same merge: the men's two pinned-chain files, the game's, the engine's and the core's files and
+  the 13 files of other builders that read the shop; then the merge with the heads' 27e6db8a (aa72f578).
