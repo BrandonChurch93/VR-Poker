@@ -2041,3 +2041,21 @@ Not pushed as code yet: the change stands in the work tree until the shop's file
   - with the change: 34 orders, 17 served, 16 taken off by the guard; the longest first in line 4,152 ticks, extinguisher (order_31); the longest first in line with Sal free 1,800; the longest "queued" or "waiting" 16,368 ticks (272.80 s), lighter (order_26), pressed on tick 26,731, taken off on tick 43,099; the longest from a press to a serve begun 241 ticks, the same order.
 - UNKNOWN: the same on the line (next15 + the table's + the hands' + the heads' + the sound's); the other nights; which pinned ticks move.
 - Free disk 2,776 MB.
+
+## 10:58 AM MT, Dec 6 — way (a) read on the line's merge; the count for B1660 (2); B1668 (2) taken
+
+Scratch 2c742505 = the line 87d352c6 (next15 a06ad906 + the table's f9670000 + the hands' f033d29f + the heads' 4f4646b9) + the guard's draft 8fb9d147 (the tip + way (a)), tree clean. Not pushed.
+
+- MEASURED: tsc 0. The shop's files 633 of 636, 246.73 s (54 files, 0 skipped). The three whole-night files 23 of 23, 125.62 s. tests/talk* 167 of 168, 295.70 s: the one row is tests/talk.siren's seed 3 (96,388 against the pin 96,524), the mover named before (the shop's 5e2c4150), the joiner's pin.
+- MEASURED, the three shop rows that move, each read again with the new statement on the same tree:
+  - tests/shop.cap "the guard, an order not paid for": the camera pressed on 2,610 left the queue on tick 4,410; now 4,459 (49 ticks of a level-1 line or a deal not counted).
+  - tests/shop.cap "the guard, an order paid for": the reach began on tick 4,410; now 4,459 (the same 49).
+  - tests/shop.nomoney seed 93: the lighter pressed on 26,131 was taken off by the guard on 30,347; now 31,622.
+- MEASURED, the still-head night of seed 1 (tests/shop.guard.test.ts) on that merge: 65,009 ticks, 217 presses.
+  - before (scratch 2dede522): 43 orders, 15 served, 28 taken off by the guard; the longest "queued" or "waiting" 21,599 ticks, peanuts (order_36); most orders in the queue at once 12.
+  - with way (a): 33 orders, 15 served, 16 taken off; the longest first in line 4,226 ticks; first in line with Sal free 1,800; the longest stand of an order that left with no serve 28,558 ticks (475.97 s), lighter (order_28), pressed on 26,731, taken off on 55,289; the longest from a press to a serve begun 37 ticks; most orders in the queue at once 9.
+- MEASURED, the nights on the table's own answer (tests/shop.takeoff-table.test.ts) on that merge: the ten nights' counts as before (124 orders, 117 served, 0 by the guard; longest from the queue to its end 2,412, 4,395, 1,945, 2,663, 815, 758, 2,757, 1,166, 1,997, 754); the still-head night 30,906 ticks, 28 served, 0 by the guard, the longest stand from a press to a serve begun 4,312 ticks (71.87 s), quarters (order_19), pressed 12,931, begun 17,243. The three nights of tests/shop.economy-stress: the longest stand 287 or 288 ticks, none left unserved.
+- MEASURED on the work tree (not the merge), the count the lead asked: of the 16 orders the guard takes off with way (a) on the still-head night, 16 had 8 bought things standing and the cap's answer "waits" on the tick of the press; the most dollars set aside 110 on tick 24,931 with the player's 120.
+- STATED by the lead (B1668, 2): a press on a thing for which the cap answers waits is refused at the press; test first, in a commit of its own after way (a).
+- UNKNOWN: the same rows on a tree with the sound's commit; what the cap named on the 10 presses with eight standing.
+- Free disk 2774 MB.
