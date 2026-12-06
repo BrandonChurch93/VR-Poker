@@ -2003,3 +2003,12 @@ Still differs from the plan: no headset read; the read on the heads' merge 92239
 - MEASURED on 6f5c0fba (tool 5de3a4fa + next15 a06ad906 + heads' cd63861b), in node, seeds 18 and 1 of night.later, 6,000 ticks each, no press: the house card's thing lies flat, its centre 0.5 mm over TABLE.feltY (0.74 m) on every tick, held on none. The drawn shape (src/shop/draw3d.ts: the thing's place + 0.9 mm, 1.6 mm thick) has its underside 0.6 mm and its printed face 2.2 mm over TABLE.feltY, the same at all four corners. With the card open on the felt (OPEN_CARD_FELT_POSE: centre 26 mm up, tilted 0.36 rad, 0.86 of its size) the underside lies 6.4 to 44.3 mm and the printed face 7.7 to 45.6 mm over TABLE.feltY, by arithmetic from the pose. The pose is the same on both tiers by the code. UNKNOWN: the height of the drawn felt's own surface on rough against TABLE.feltY (not read from the page).
 - The NO MONEY still redrawn on a merge holding next15's lights.ts (6f5c0fba): not committed yet; its tool's two commits wait for the shop's files on a merge holding them (running on 40161b9d = 5de3a4fa + d837af4e).
 - Free disk 1251 MB.
+
+## 10:06 AM MT, Dec 6 — a still of the buy card from the seat (B1593 (4), B1608 (6))
+
+- `6f5c0fba/nomoney_seed18_tick1212_3x_rough.jpg` (228,239 bytes, JPEG q90, 1280x720) and its record. No number in the record is read from the file's pixels.
+- Drawn by `pipeline/look/bench/shop_tools/nomoney.mjs` from the scratch merge 6f5c0fbab9dc4d94b716a483c1357749abe0030d = (the shop's 5de3a4fa + next15 a06ad906, 7eec0299) + the heads' cd63861b; tree clean, the record names it with no +changes. That tree holds next15's src/world/lights.ts. Never pushed; it is made again from the three named commits.
+- MEASURED (the record): night.later, seed 18, the head still, Buy pressed on ticks 30, 60, 90, 120, 150, 180 (boombox, camera, extinguisher, bottle_rocket, tonic, lighter) and one press more, shop.tile:lighter on tick 1183, which opens that thing's page and buys nothing; the shop's rows are the night's without that press. The lighter left on tick 1181 with 0 dollars against 10; world.shop.short holds it to tick 1360; drawn on tick 1212 (frame 606), free camera at the seat's eye, 3 times. The page's error lines on that draw: none.
+- Read by eye on the file: the card's words are Lighter, $10, NO MONEY, BACK. No man's head is in the view.
+- MEASURED before the tool's push (09108763): tests/shop.* 53 files 629 of 629, tsc 0, on 40161b9d (5de3a4fa + d837af4e).
+- This commit adds 0.22 MB. Free disk 1162 MB.
