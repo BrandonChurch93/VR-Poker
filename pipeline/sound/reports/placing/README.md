@@ -60,6 +60,20 @@ its start. B3.05 is not on the lead's list of rows with a wordless start (`WORDL
 What would let B3.05 into the list is the lead's to say, with a number of his, for both the 0.12 s inside "stung."
 and the wordless start. No tolerance was changed.
 
+## After the lead's mail B1200 (Dec 5, 2026)
+
+- (a) The 0.12 s inside "stung.": measured against every shipped file in `pipeline/sound/reports/inword-silences.md`.
+  The silences before a stop's burst are a group of their own, and its largest is 0.11 s; 0.12 s is one slice over
+  it. No number was moved; the row went back to the lead with the numbers.
+- (b) The 1.21 s before the first word: B3.05 is on the list of rows with a wordless start
+  (`WORDLESS_START.rows` in `pipeline/sound/lib/retime.mjs`), by B1200, with its MEASURED span, 0.03 to 1.24 s.
+  `measuredWordlessStart` reads that span off the file and gives nothing for a file with another span. The row is
+  held out still, so no file carries the start yet. `B3.05.first-1.5s.png` is the envelope and the spectrum of the
+  file's first 1.5 s; `B3.05.first-1.5s.bands.txt` its bands: 0.03-0.64 s has 9% of its energy at 4 kHz and over
+  and 45% under 1 kHz; 0.66-1.24 s has 92% at 4 kHz and over. What the sound is stays UNKNOWN until Brandon hears
+  it at Review stop 2. The clip itself is not in the repo; it is cut with
+  `ffmpeg -i audio/voice/cuts/B3.05.wav -t 1.5 -c:a pcm_s16le B3.05.first-1.5s.wav`.
+
 ## How to run it again (no call, about 20 s of CPU a model)
 
 ```
