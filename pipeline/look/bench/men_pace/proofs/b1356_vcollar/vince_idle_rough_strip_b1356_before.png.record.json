@@ -1,0 +1,43 @@
+{
+  "made": "Dec 6, 2026, 2:09 AM MT",
+  "agent": "lead",
+  "commit": "ccb978508dd82fcdb64dffa153a419fc4433cee5",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "commitWhenWritten": "ccb978508dd82fcdb64dffa153a419fc4433cee5",
+  "what": "Vince's \"idle\" from the seat, 2 steps, rough tier",
+  "tier": "rough",
+  "samples": 4,
+  "format": {
+    "width": 640,
+    "height": 720
+  },
+  "seed": 9,
+  "preset": "night.first",
+  "found": {
+    "tick": 1,
+    "since": 0,
+    "until": 16,
+    "variant": 0,
+    "cards": 0,
+    "line": null
+  },
+  "loadSeconds": 8.764281995,
+  "drawSeconds": 18.458225833,
+  "men": {
+    "Sal": {
+      "drawn": "built",
+      "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+      "set": "rough"
+    }
+  }
+}
