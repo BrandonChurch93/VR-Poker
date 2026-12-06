@@ -1,0 +1,28 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_cause_copies.py",
+ "head": "vince-head.rough.a291090d.glb",
+ "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+ "headBytes": 3517756,
+ "kind": "dropRows",
+ "aTrialCopy_boundNowhere": true,
+ "rowsOfTheHead": 12646,
+ "rowsMadeToDrawNothing": 5,
+ "theirKinds": {
+  "allHair": 5,
+  "allSkin": 0,
+  "hairAndSkin": 0,
+  "other": 0
+ },
+ "rows": [
+  5044,
+  5818,
+  5022,
+  5860,
+  5890
+ ],
+ "box": null,
+ "dropKind": null,
+ "out": "noBig.glb",
+ "outSha256": "02628321504de788edf544c13acbf79b25b8b3e626fd2099e5aeaa09b381a695",
+ "outBytes": 3517756
+}

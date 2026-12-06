@@ -1,0 +1,123 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/roll_texels.py",
+ "box_x0_y0_x1_y1": [
+  1550,
+  412,
+  1725,
+  455
+ ],
+ "still": "cb12.rough.x1.rest.toPlayer.png",
+ "hisStill": "his.rough.x1.rest.toPlayer.png",
+ "camera": {
+  "fov": 70.0
+ },
+ "forward": [
+  -0.8652,
+  -0.0096,
+  0.5014
+ ],
+ "checkout": {
+  "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "strandsOnTheStill_degFromXTowardDown": 124.9,
+ "howStronglyItStands_0to1": 0.563,
+ "assumed": "no roll about the forward, scale 1",
+ "rough": {
+  "head": "donnie-head.rough.cb12.glb",
+  "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+  "pxOfTheBoxWithARow": 7355,
+  "pxOfTheBox": 7525,
+  "rows": 241,
+  "pxOrAreaWeighed": 7355.0,
+  "pxAMmAlong_across_middle": [
+   0.835,
+   1.02
+  ],
+  "pictures": {
+   "colour": {
+    "side": 1024,
+    "texelsAMm_along_across_middle": [
+     0.601,
+     0.558
+    ],
+    "texelsAMm_least_most_middle": [
+     0.505,
+     0.682
+    ],
+    "pxATexel_along_across_middle": [
+     1.34,
+     1.8
+    ]
+   },
+   "normal": {
+    "side": 1024,
+    "texelsAMm_along_across_middle": [
+     0.601,
+     0.558
+    ],
+    "texelsAMm_least_most_middle": [
+     0.505,
+     0.682
+    ],
+    "pxATexel_along_across_middle": [
+     1.34,
+     1.8
+    ]
+   }
+  }
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "rowsFacingInTheBox": 205998,
+  "pxOfTheBoxWithARowsMiddle": 7374,
+  "rows": 152102,
+  "pxOrAreaWeighed": 7110.6,
+  "pxAMmAlong_across_middle": [
+   0.849,
+   1.006
+  ],
+  "pictures": {
+   "colour": {
+    "side": 4096,
+    "texelsAMm_along_across_middle": [
+     4.23,
+     4.422
+    ],
+    "texelsAMm_least_most_middle": [
+     3.396,
+     5.144
+    ],
+    "pxATexel_along_across_middle": [
+     0.19,
+     0.22
+    ]
+   },
+   "normal": {
+    "side": 4096,
+    "texelsAMm_along_across_middle": [
+     4.23,
+     4.422
+    ],
+    "texelsAMm_least_most_middle": [
+     3.396,
+     5.144
+    ],
+    "pxATexel_along_across_middle": [
+     0.19,
+     0.22
+    ]
+   }
+  }
+ },
+ "roughOverHis_texelsAMm_along_across": {
+  "colour": [
+   0.142,
+   0.126
+  ],
+  "normal": [
+   0.142,
+   0.126
+  ]
+ }
+}

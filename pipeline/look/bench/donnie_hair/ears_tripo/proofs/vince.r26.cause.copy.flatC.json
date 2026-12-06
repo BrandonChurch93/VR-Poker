@@ -1,0 +1,33 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_cause_copies.py",
+ "head": "vince-head.rough.a291090d.glb",
+ "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+ "headBytes": 3517756,
+ "kind": "flatColour",
+ "aTrialCopy_boundNowhere": true,
+ "picture": [
+  "his_colour",
+  [
+   1024,
+   1024
+  ]
+ ],
+ "texelsUnderAllHairRows": 168935,
+ "ofThemAlsoUnderAnotherKindOfRow_leftAlone": 40,
+ "texelsSet": 168895,
+ "setTo": [
+  41,
+  28,
+  39
+ ],
+ "meanOfThemBefore": [
+  41,
+  28,
+  39
+ ],
+ "texelsChanged": 168895,
+ "texelsChangedOutsideThem": 0,
+ "out": "flatC.glb",
+ "outSha256": "e3021e5489a7d1df724af715fa656434f62dffb36d7e5f63b2e8623aacd7bbbf",
+ "outBytes": 4043588
+}
