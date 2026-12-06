@@ -1173,3 +1173,44 @@ No code changed, no picture drawn.
   dropped only at world.game.over; the engine's own row keeps its paid order), then src/shop/buying.ts,
   engine.ts and system.ts; the five rows pass; the shop's whole run and the merges are next. Not pushed yet.
 - B1345 (3): the right hand's hold closes as not in the game. (4): no limit touched, nothing made lighter.
+
+## B1345 (2), the giving back at the night's end: built, on a local commit, being read on the merges (07:23 UTC Dec 6)
+
+- Local commit 1cfc032ee8953c3feec97db34f665d2df6a73c54 (not pushed until the merges are read): src/shop/buying.ts,
+  src/shop/engine.ts, src/shop/system.ts; tests/shop.nightend.test.ts (new, 5 rows); two rows of the shop's own
+  changed by name (below). No file outside the shop's folders.
+- RED first, MEASURED on 2d415362 (/tmp/b1338/red_values.log): 4 failed | 1 passed. The page's row (buy 200, leave
+  260): the card's dollars 190 where 200 is asked; the unpaid order left at 220: 190 (the order was kept until
+  world.game.over); the leave in the slide: 190; the engine alone: its paid order still in the queue. The row
+  "handed over before the leave" passes before and after.
+- GREEN, MEASURED on the working tree that became 1cfc032e: 5 of 5. Row 1 at the page's last tick 264: the card's
+  dollars 200, world.shop.bought 0 rows, world.shop.serve null, one giving back
+  { bought.1, lighter, 1 stack, $10, tick 261, in the reach }, serve changes 1 none / 242 taking_payment /
+  243 reaching_under / 261 none; the same 320 ticks later. The game's own count (world.game.view.seats.You.dollars)
+  still says 190: that line is in src/game, not the shop's.
+- MUTATIONS, MEASURED, each undone after (/tmp/b1345/mut.log), 10 of 10 fail: the gate on world.game.over alone
+  (3 rows fail); no adding to the wallet read from the view (2); a thing in its slide not named to go (1); the
+  paid order kept in the queue (3: 270 dollars); dropped with no giving back (3); the engine writes the row and
+  adds no stacks (1); the old filter that serves a paid order after the night (3); the old branch that begins a
+  reach on the night's last tick (tests/shop.economy-stress.test.ts, 1); the step not carrying the row out (1);
+  the settle before the presses not carrying it (2).
+- THE SHOP'S OWN FILES on the working tree, first run: 48 files, 567 passed, 2 failed, 0 skipped, 0 expected
+  failures, 184.60 s. The two, by name, both pinned on the old road and changed to the ruled one:
+  (a) tests/shop.economy-stress.test.ts "buys all 18 catalog items ... settleTakingPayment + onNewNight edge
+  cases", edge 3: it held that a price taken on the tick the night ends begins a reach after the night
+  ("shop.under", the order kept, reaching_under). Now: no "shop.under", the queue empty, one giving back
+  "beer 1 stack $10 taking_payment", no beer in purchaseHistory, the same call again gives nothing back.
+  (b) tests/shop.guard.test.ts, the still-head night of seed 1: the test's own count of the guard's drops skipped
+  an order that left "the night not over" by world.game.over alone; it now reads the first of view.nightOver and
+  world.game.over. The count that moved, names checked against /tmp/band/v3/shop.log (852021ea): 26 -> 25 dropped
+  by the guard; the 25 are the same things on the same ticks; the one that left is "peanuts on tick 58830", an
+  unpaid order pressed at 49830 that the guard dropped 9 ticks after view.nightOver (58821) and that now leaves
+  with the night at 58821. 59,061 ticks, 197 presses, 42 orders, 16 served, the longest wait 10,799 ticks
+  (hairspray, order_29), most in the queue 6, most standing 8, most of one thing 2: all as before. Plate ticks
+  BUY 883,829 -> 884,018, ORDERED 174,947 -> 174,938 (that order's 9 ticks), TABLE'S FULL 4,322 -> 4,142 (its
+  180). After the change the three files: 19 of 19.
+- WHAT ELSE CHANGES with the night's end read at view.nightOver (the shop's side only): from that tick the shop
+  takes no press and starts no serve (before: until world.game.over, 240 ticks later in the guard's night, where
+  Sal still speaks). A thing that the cap sent away to make room for a reach that is then given back is not
+  brought back. No row yet for a paid order held "waiting" by the cap at the night's end: the code treats every
+  paid phase with one filter; by a test of its own UNKNOWN.
