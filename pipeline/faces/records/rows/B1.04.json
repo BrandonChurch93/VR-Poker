@@ -10,7 +10,7 @@
   "checked": true,
   "field": "items.B1.04.timing.passed",
   "file": "public/audio/opus/voice/B1.04.json",
-  "sha": "13f72b8dbf3452b0"
+  "sha": "50a3c1ba36fd8a60"
  },
  "lead": {
   "seconds": 0.062,
@@ -109,7 +109,15 @@
  "closures": 1,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sound",
+   "size": 0.224,
+   "from": 54,
+   "to": 81,
+   "pulses": 0
+  }
+ ],
  "leanedOn": [
   "New"
  ],
@@ -120,7 +128,9 @@
    0.6
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "no pulse was found in the wordless stretch \"\" (frames 54 to 81)"
+ ],
  "presets": "pipeline/blender/sal/sal.json",
  "rules": 1,
  "sound": "audio/voice/cuts/B1.04.wav"

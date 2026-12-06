@@ -60,12 +60,57 @@ const smileShapes = (man: ManName): Record<string, number> => {
   }).shapes;
 };
 
+const measureBrowRidgeMeans = (reader: ReturnType<typeof loadHeadPictureReader>, pos: Float32Array) => {
+  const h = reader.head;
+  const part = h.part;
+  const eyeCenter = (e: { base: Float32Array }) => {
+    let sx = 0, sy = 0, sz = 0;
+    const n = e.base.length / 3;
+    for (let i = 0; i < e.base.length; i += 3) {
+      sx += e.base[i]!;
+      sy += e.base[i + 1]!;
+      sz += e.base[i + 2]!;
+    }
+    return [sx / n, sy / n, sz / n] as const;
+  };
+  const eL = eyeCenter(reader.eyeL);
+  const eR = eyeCenter(reader.eyeR);
+  const iodM = reader.iodMm / 1000;
+  const readSide = (side: "L" | "R") => {
+    const ec = side === "L" ? eL : eR;
+    const sign = side === "L" ? 1 : -1;
+    const idxs: number[] = [];
+    for (let i = 0; i < h.base.length / 3; i++) {
+      if (part && part[i] !== 0) continue;
+      const x = h.base[i * 3]!, y = h.base[i * 3 + 1]!, z = h.base[i * 3 + 2]!;
+      if (z > ec[2] - 0.01 && y > ec[1] + 0.012 && y < ec[1] + 0.040 && x * sign > 0.010 && x * sign < 0.068) {
+        idxs.push(i);
+      }
+    }
+    const xs = idxs.map((i) => Math.abs(h.base[i * 3]!));
+    const xMin = Math.min(...xs);
+    const span = Math.max(1e-6, Math.max(...xs) - xMin);
+    const thirds: [number[], number[], number[]] = [[], [], []];
+    for (const i of idxs) {
+      const t = (Math.abs(h.base[i * 3]!) - xMin) / span;
+      thirds[t < 1 / 3 ? 0 : t < 2 / 3 ? 1 : 2].push(i);
+    }
+    const meanDy = (arr: number[]) => arr.reduce((s, i) => s + (pos[i * 3 + 1]! - h.base[i * 3 + 1]!), 0) / ((arr.length || 1) * iodM);
+    const inner = meanDy(thirds[0]);
+    const mid = meanDy(thirds[1]);
+    const outer = meanDy(thirds[2]);
+    return { inner, mid, outer, mean: (inner + mid + outer) / 3 };
+  };
+  return { L: readSide("L"), R: readSide("R") };
+};
+
 const measureTier = (man: ManName, tier: "film" | "rough", shapes: Record<string, number>) => {
   const r = loadHeadPictureReader(resolve(`public/assets/men/${man.toLowerCase()}-head.${tier}.glb`));
   const pos = deformMesh(r.head, shapes);
   const eyes = r.measureBothEyes(pos);
   const mouth = r.measureMouth(pos);
-  return { eyes, mouth };
+  const brows = measureBrowRidgeMeans(r, pos);
+  return { eyes, mouth, brows };
 };
 
 const fmtEye = (tag: string, e: ReturnType<ReturnType<typeof loadHeadPictureReader>["measureBothEyes"]>["L"]) =>
@@ -159,4 +204,29 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
       }
     });
   }
+
+  // B1392 (3): Donnie's laugh brows MET on both tiers against F3 laugh vs rest:
+  //   F3 laugh - rest lower-edge mean: Donnie R +0.0853 IOD (band [0.0653, 0.1053]), Donnie L +0.0656 IOD (band [0.0456, 0.0856]).
+  it("Donnie's laugh brows rise into F3's band on both tiers (B1392 (3))", () => {
+    const shapes = peakLaughShapes("Donnie");
+    for (const tier of TIERS) {
+      const { brows } = measureTier("Donnie", tier, shapes);
+      expect(brows.R.mean, `Donnie ${tier} laugh R brow ${brows.R.mean.toFixed(4)} outside [0.0653, 0.1053]`).toBeGreaterThanOrEqual(0.0653);
+      expect(brows.R.mean, `Donnie ${tier} laugh R brow ${brows.R.mean.toFixed(4)} outside [0.0653, 0.1053]`).toBeLessThanOrEqual(0.1053);
+      expect(brows.L.mean, `Donnie ${tier} laugh L brow ${brows.L.mean.toFixed(4)} outside [0.0456, 0.0856]`).toBeGreaterThanOrEqual(0.0456);
+      expect(brows.L.mean, `Donnie ${tier} laugh L brow ${brows.L.mean.toFixed(4)} outside [0.0456, 0.0856]`).toBeLessThanOrEqual(0.0856);
+    }
+  });
+
+  // B1392 (4): Vince's left brow in laugh NOT MET on either tier (owed by Vince's head builder):
+  //   F2 laugh - rest lower-edge mean: Vince L -0.0735 IOD (band [-0.0935, -0.0535]);
+  //   built e8fd48ec2: lower-edge +0.0008 film / +0.0015 rough (ridge mean -0.0075 film / -0.0085 rough); browDownLeft=1.0 caps at -0.0306/-0.0394.
+  it.fails("Vince's left brow in laugh drops into F2's band [-0.0935, -0.0535] IOD on both tiers (B1392 (4), owed by Vince's head builder)", () => {
+    const shapes = peakLaughShapes("Vince");
+    for (const tier of TIERS) {
+      const { brows } = measureTier("Vince", tier, shapes);
+      expect(brows.L.mean, `Vince ${tier} laugh L brow ${brows.L.mean.toFixed(4)} outside [-0.0935, -0.0535]`).toBeGreaterThanOrEqual(-0.0935);
+      expect(brows.L.mean, `Vince ${tier} laugh L brow ${brows.L.mean.toFixed(4)} outside [-0.0935, -0.0535]`).toBeLessThanOrEqual(-0.0535);
+    }
+  });
 });

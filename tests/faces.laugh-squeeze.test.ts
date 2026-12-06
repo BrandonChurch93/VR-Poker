@@ -449,9 +449,10 @@ describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth
           expect(mouth.mouthGapIod, `Donnie ${tier} laugh lip gap ${mouth.mouthGapIod.toFixed(4)} IOD (${mouth.mouthGapMm.toFixed(2)}mm) < 0.326`).toBeGreaterThanOrEqual(0.326);
         }
         expect(m.dMouthWIod, `Donnie laugh mouth widening ${m.dMouthWIod.toFixed(4)} IOD (${m.dMouthWMm.toFixed(2)}mm) < 0.174`).toBeGreaterThanOrEqual(0.174);
-        expect(face.shapes.browOuterUpLeft ?? 0, "Donnie outer brows not above rest").toBeLessThanOrEqual(0);
-        expect(face.shapes.browOuterUpRight ?? 0, "Donnie outer brows not above rest").toBeLessThanOrEqual(0);
-        expect(face.shapes.browInnerUp ?? 0, "Donnie inner brows not above rest").toBeLessThanOrEqual(0);
+        // B1349 (4): Donnie's laugh carries browUp 0.4 as a step.
+        expect(face.shapes.browOuterUpLeft ?? 0, "Donnie outer left brow at 0.4 (B1349 (4))").toBeCloseTo(0.4, 2);
+        expect(face.shapes.browOuterUpRight ?? 0, "Donnie outer right brow at 0.4 (B1349 (4))").toBeCloseTo(0.4, 2);
+        expect(face.shapes.browInnerUp ?? 0, "Donnie inner brow at 0.4 (B1349 (4))").toBeCloseTo(0.4, 2);
       }
     });
   }

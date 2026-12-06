@@ -10,7 +10,7 @@
   "checked": true,
   "field": "items.D1.124.timing.passed",
   "file": "public/audio/opus/voice/D1.124.json",
-  "sha": "dbb303496f3f701a"
+  "sha": "fafc866b596cccad"
  },
  "lead": {
   "seconds": 0.062,
@@ -208,6 +208,13 @@
    "size": 0.75,
    "from": 1,
    "to": 40,
+   "pulses": 1
+  },
+  {
+   "sound": "sound",
+   "size": 0.2,
+   "from": 169,
+   "to": 239,
    "pulses": 1
   }
  ],

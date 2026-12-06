@@ -301,36 +301,86 @@ function sampleScowl(man: ManName) {
   return f.shapes;
 }
 
+// B1371 (2): Sal smile brow rise read on brow-ridge skin points (mean of inner, mid, outer thirds) in IOD.
+// F1 top-right panel vs rest (pupil-locked IOD 187.44 px rest / 185.43 px smile):
+//   bottom-edge: Sal R +0.0258 IOD (0.0014 in / 0.0503 mid / 0.0264 out), Sal L +0.0651 IOD (0.0445 in / 0.0840 mid / 0.0667 out);
+//   centroid:    Sal R +0.0447 IOD, Sal L +0.0692 IOD.
+// Two-sided bar (B1371 (2)): each brow (R and L) rises in [0.021, 0.069] IOD.
+function measureBrowRidgeMeans(reader: ReturnType<typeof loadHeadPictureReader>, pos: Float32Array) {
+  const h = reader.head;
+  const part = h.part;
+  const eyeCenter = (e: { base: Float32Array }) => {
+    let sx = 0, sy = 0, sz = 0;
+    const n = e.base.length / 3;
+    for (let i = 0; i < e.base.length; i += 3) {
+      sx += e.base[i]!;
+      sy += e.base[i + 1]!;
+      sz += e.base[i + 2]!;
+    }
+    return [sx / n, sy / n, sz / n] as const;
+  };
+  const eL = eyeCenter(reader.eyeL);
+  const eR = eyeCenter(reader.eyeR);
+  const iodM = reader.iodMm / 1000;
+  const readSide = (side: "L" | "R") => {
+    const ec = side === "L" ? eL : eR;
+    const sign = side === "L" ? 1 : -1;
+    const idxs: number[] = [];
+    for (let i = 0; i < h.base.length / 3; i++) {
+      if (part && part[i] !== 0) continue;
+      const x = h.base[i * 3]!, y = h.base[i * 3 + 1]!, z = h.base[i * 3 + 2]!;
+      if (z > ec[2] - 0.01 && y > ec[1] + 0.012 && y < ec[1] + 0.040 && x * sign > 0.010 && x * sign < 0.068) {
+        idxs.push(i);
+      }
+    }
+    const xs = idxs.map((i) => Math.abs(h.base[i * 3]!));
+    const xMin = Math.min(...xs);
+    const span = Math.max(1e-6, Math.max(...xs) - xMin);
+    const thirds: [number[], number[], number[]] = [[], [], []];
+    for (const i of idxs) {
+      const t = (Math.abs(h.base[i * 3]!) - xMin) / span;
+      thirds[t < 1 / 3 ? 0 : t < 2 / 3 ? 1 : 2].push(i);
+    }
+    const meanDy = (arr: number[]) => arr.reduce((s, i) => s + (pos[i * 3 + 1]! - h.base[i * 3 + 1]!), 0) / ((arr.length || 1) * iodM);
+    const inner = meanDy(thirds[0]);
+    const mid = meanDy(thirds[1]);
+    const outer = meanDy(thirds[2]);
+    return { inner, mid, outer, mean: (inner + mid + outer) / 3 };
+  };
+  return { L: readSide("L"), R: readSide("R") };
+}
+
 const measurePictureBothTiers = (man: ManName, expr: "smile" | "scowl", shapes: Record<string, number>, oldM: ReturnType<typeof measurePose>) =>
   (["film", "rough"] as const).map((tier) => {
     const reader = loadHeadPictureReader(resolve(`public/assets/men/${man.toLowerCase()}-head.${tier}.glb`));
     const pos = deformMesh(reader.head, shapes);
     const eyes = reader.measureBothEyes(pos);
     const mouth = reader.measureMouth(pos);
+    const brows = man === "Sal" && expr === "smile" ? measureBrowRidgeMeans(reader, pos) : null;
     console.log(
       `MEASURED B1252 ${man} ${tier} ${expr} | ` +
         `L: pic rat=${eyes.L.ratio.toFixed(3)} (${(eyes.L.ratio * 100).toFixed(1)}%) low=${eyes.L.lowerRiseFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} up=${eyes.L.upperDropFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} maxH/pupil=${eyes.L.expr.shapeRatio.toFixed(2)}@${eyes.L.expr.maxOffsetD.toFixed(2)}D | ` +
         `R: pic rat=${eyes.R.ratio.toFixed(3)} (${(eyes.R.ratio * 100).toFixed(1)}%) low=${eyes.R.lowerRiseFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} up=${eyes.R.upperDropFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} maxH/pupil=${eyes.R.expr.shapeRatio.toFixed(2)}@${eyes.R.expr.maxOffsetD.toFixed(2)}D | ` +
         `oldVertex(film): lidOpen=${oldM.lidOpenPct.toFixed(1)}% L rat=${oldM.eyeL.ratio.toFixed(3)} low=${oldM.eyeL.lowerRiseFrac.toFixed(3)} up=${oldM.eyeL.upperDropFrac.toFixed(3)}, R rat=${oldM.eyeR.ratio.toFixed(3)} low=${oldM.eyeR.lowerRiseFrac.toFixed(3)} up=${oldM.eyeR.upperDropFrac.toFixed(3)} | ` +
-        `mouth: dOpen=${mouth.dMouthOpenIod.toFixed(4)} IOD (${mouth.dMouthOpenMm.toFixed(2)}mm) gap=${mouth.mouthGapIod.toFixed(4)} IOD (${mouth.mouthGapMm.toFixed(2)}mm)`,
+        `mouth: dOpen=${mouth.dMouthOpenIod.toFixed(4)} IOD (${mouth.dMouthOpenMm.toFixed(2)}mm) gap=${mouth.mouthGapIod.toFixed(4)} IOD (${mouth.mouthGapMm.toFixed(2)}mm)` +
+        (brows ? ` | brows(IOD): R=${brows.R.mean.toFixed(4)} L=${brows.L.mean.toFixed(4)}` : ""),
     );
-    return { tier, eyes, mouth };
+    return { tier, eyes, mouth, brows };
   });
 
 describe("B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes)", () => {
   for (const man of ["Sal", "Vince", "Donnie"] as const) {
     const bars = BARS_BY_MAN[man];
-    // B1230 (1) / B1336 (4): Sal film smile lip gap closed on 94534cf2 (>= 0.19 IOD); all 3 men now run as plain it().
     it(`${man} smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed`, () => {
       const shapes = sampleSmile(man);
       const m = measurePose(man, shapes);
       const picByTier = measurePictureBothTiers(man, "smile", shapes, m);
       if (man === "Sal") {
-        // B1230 (1): Sal's F1 smile is open-mouthed with teeth showing, lower-lid squeeze, raised brows,
-        // and widening bar fallen to 0.034 IOD.
+        // B1230 (1) / B1371 (2)-(3): Sal's F1 smile is open-mouthed with teeth showing, lower-lid squeeze,
+        // raised brows ([0.021, 0.069] IOD on both brows), and widening bar fallen to 0.034 IOD.
         expect(m.dMouthWIod, `Sal smile dMouthW ${m.dMouthWIod.toFixed(4)} IOD (${m.dMouthWMm.toFixed(2)}mm) < 0.034`).toBeGreaterThanOrEqual(0.034);
         expect(m.dCornerRYIod, `Sal smile right corner rise ${m.dCornerRYIod.toFixed(4)} IOD (${m.dCornerRYMm.toFixed(2)}mm) < 0.101`).toBeGreaterThanOrEqual(0.101);
-        for (const { tier, eyes, mouth } of picByTier) {
+        for (const { tier, eyes, mouth, brows } of picByTier) {
           for (const [side, e] of [["L", eyes.L], ["R", eyes.R]] as const) {
             expect(e.ratio, `Sal ${tier} smile eye ${side} ratio ${e.ratio.toFixed(3)} outside [0.536, 0.736]`).toBeGreaterThanOrEqual(0.536);
             expect(e.ratio, `Sal ${tier} smile eye ${side} ratio ${e.ratio.toFixed(3)} outside [0.536, 0.736]`).toBeLessThanOrEqual(0.736);
@@ -339,8 +389,12 @@ describe("B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the b
           }
           expect(mouth.dMouthOpenIod, `Sal ${tier} smile mouth opening delta ${mouth.dMouthOpenIod.toFixed(4)} IOD (${mouth.dMouthOpenMm.toFixed(2)}mm) < 0.176`).toBeGreaterThanOrEqual(0.176);
           expect(mouth.mouthGapIod, `Sal ${tier} smile lip gap ${mouth.mouthGapIod.toFixed(4)} IOD (${mouth.mouthGapMm.toFixed(2)}mm) < 0.19`).toBeGreaterThanOrEqual(0.19);
+          for (const side of ["R", "L"] as const) {
+            const rise = brows![side].mean;
+            expect(rise, `Sal ${tier} smile ${side} brow rise ${rise.toFixed(4)} IOD < 0.021`).toBeGreaterThanOrEqual(0.021);
+            expect(rise, `Sal ${tier} smile ${side} brow rise ${rise.toFixed(4)} IOD > 0.069`).toBeLessThanOrEqual(0.069);
+          }
         }
-        expect(m.dBrowRYIod, `Sal smile right brow rise ${m.dBrowRYIod.toFixed(4)} IOD (${m.dBrowRYMm.toFixed(2)}mm) < 0.055`).toBeGreaterThanOrEqual(0.055);
       } else {
         expect(shapes.jawOpen ?? 0).toBeLessThanOrEqual(0.02);
         expect(m.dMouthWIod, `${man} dMouthW ${m.dMouthWIod.toFixed(4)} IOD (${m.dMouthWMm.toFixed(2)}mm) < ${bars.minMouthWIod}`).toBeGreaterThanOrEqual(bars.minMouthWIod);

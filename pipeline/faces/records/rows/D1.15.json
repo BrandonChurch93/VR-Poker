@@ -10,7 +10,7 @@
   "checked": true,
   "field": "items.D1.15.timing.passed",
   "file": "public/audio/opus/voice/D1.15.json",
-  "sha": "a6674db165b01a94"
+  "sha": "c1941c4bd14e3621"
  },
  "lead": {
   "seconds": 0.062,
@@ -226,7 +226,15 @@
  "closures": 0,
  "lipToTeeth": 1,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sound",
+   "size": 0.75,
+   "from": 135,
+   "to": 182,
+   "pulses": 2
+  }
+ ],
  "leanedOn": [
   "Vince",
   "do",

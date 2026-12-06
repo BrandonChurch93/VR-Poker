@@ -10,7 +10,7 @@
   "checked": true,
   "field": "items.A7.05.timing.passed",
   "file": "public/audio/opus/voice/A7.05.json",
-  "sha": "96999a3d7468418e"
+  "sha": "d719b85cbf555731"
  },
  "lead": {
   "seconds": 0.062,
@@ -141,7 +141,15 @@
  "closures": 2,
  "lipToTeeth": 1,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sound",
+   "size": 0.2,
+   "from": 98,
+   "to": 127,
+   "pulses": 0
+  }
+ ],
  "leanedOn": [
   "Moment"
  ],
@@ -152,7 +160,9 @@
    0.6
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "no pulse was found in the wordless stretch \"\" (frames 98 to 127)"
+ ],
  "presets": "pipeline/blender/sal/sal.json",
  "rules": 1,
  "sound": "audio/voice/cuts/A7.05.wav"
