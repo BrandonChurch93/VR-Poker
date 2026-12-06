@@ -142,17 +142,11 @@ export const playerHandObstacles = (
         out.push({ min: [x0, y0, z0], max: [x1, y1, z1] });
       };
       for (const z of [SLEEVE.forearmM * 0.35, SLEEVE.forearmM * 0.7, SLEEVE.forearmM]) {
-        const frac = z / SLEEVE.endM;
-        const hw = 0.044 + (SLEEVE.endHalfWideM - 0.044) * frac;
-        const hd = 0.036 + (SLEEVE.endHalfDeepM - 0.036) * frac;
-        pushRing(aim.forearm, z, hw, hd);
+        pushRing(aim.forearm, z, SLEEVE.endHalfWideM, SLEEVE.endHalfDeepM);
       }
       const upperLen = SLEEVE.endM - SLEEVE.forearmM;
       for (const z of [SLEEVE.forearmM + upperLen * 0.35, SLEEVE.forearmM + upperLen * 0.7, SLEEVE.endM]) {
-        const frac = z / SLEEVE.endM;
-        const hw = 0.044 + (SLEEVE.endHalfWideM - 0.044) * frac;
-        const hd = 0.036 + (SLEEVE.endHalfDeepM - 0.036) * frac;
-        pushRing(aim.upper, z, hw, hd);
+        pushRing(aim.upper, z, SLEEVE.endHalfWideM, SLEEVE.endHalfDeepM);
       }
     }
   }
