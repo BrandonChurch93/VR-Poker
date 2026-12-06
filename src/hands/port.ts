@@ -94,6 +94,13 @@ export interface TablePort {
    */
   restOf?(world: Readonly<World>, id: string, from: Vec3, v: Vec3): Vec3 | null;
   /**
+   * The same let-go played ahead by the table's own steps in the table's own order, where the table in this tree
+   * has the call (src/scenes/table, restOfLetGo; the lead's B1408, 3): where the thing lies at rest, and whether
+   * it FLEW there. False: the table took it by a way of its own (home), because no flight from that place is
+   * clear of what stands (a let-go inside a standing thing's outline, at its height). Writes nothing.
+   */
+  letGoAhead?(world: Readonly<World>, id: string, from: Vec3, v: Vec3): { at: Vec3; flew: boolean } | null;
+  /**
    * Whether the thing is a stack or a roll of the player's money, a card of his not in a fan, or the keys, lying on
    * the table in nobody's hand, at rest or still sliding (playerMoney lists only what is asleep). For the stroke in
    * reverse (src/hands/reach.ts, STROKE_BACK; the lead's B1347, 1).

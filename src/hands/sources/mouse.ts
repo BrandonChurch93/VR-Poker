@@ -80,7 +80,7 @@ interface Hand extends HandPose {
   /** The thing this hand has asked back by the table's slide and waits for at its waiting place (the lead's B1366, 3), and the height it lay at. */
   calls: { id: string; y: number } | null;
   /** How far a thing let go at each of STROKE.speeds goes on, metres: read once for the thing in the hand. */
-  ways: { id: string; y: number; u: Vec3; ds: number[] } | null;
+  ways: { id: string; y: number; u: Vec3; at?: Vec3; ds: number[] } | null;
   /** Ticks the wrist has stood still at the bound with a thing whose way is home. */
   still: number;
 }
@@ -630,29 +630,46 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return disc <= 0 ? 0 : Math.max(0, -b + Math.sqrt(disc));
   };
   /** How far along `u` from `at` the thing comes to rest, let go after a stroke of speed `v` begun with it at `at`. */
-  const restBy = (world: Readonly<World>, id: string, at: Vec3, u: Vec3, v: number, run = STROKE.ticks): number => {
+  const restBy = (world: Readonly<World>, id: string, at: Vec3, u: Vec3, v: number, run = STROKE.ticks, rise = 0): number => {
     const far = (run * v) / hz;
-    const r = port.restOf!(world, id, [at[0] + u[0] * far, at[1], at[2] + u[2] * far], [u[0] * v, 0, u[2] * v]);
+    const r = port.restOf!(world, id, [at[0] + u[0] * far, at[1] + rise, at[2] + u[2] * far], [u[0] * v, run > 0 ? (rise * hz) / run : 0, u[2] * v]);
     return r ? (r[0] - at[0]) * u[0] + (r[2] - at[2]) * u[2] : far;
   };
+  /**
+   * WHAT LIES LOW IS RIDDEN OVER (the lead's B1396, 2 and B1408, 3). The table does not let a thing fly from a place
+   * inside a standing thing's outline at its height: it takes it home by a way. MEASURED before this, on a merge
+   * with the table's let-go: the keys stroked toward (0, 0.06) were let go 28.4 mm inside the ashtray's outline,
+   * their underside level with its top, and lay at their home, 414.4 mm from the pointer's place. So where the
+   * table says the stroke's let-go would not fly, the stroke rises as it goes, by the least of STROKE_RISES_M from
+   * which the table says it flies, and its speed is read again for that height. A table that cannot say: as before.
+   */
+  const STROKE_RISES_M = [0.01, 0.02, 0.03, 0.04, 0.06];
+  const strokeFlies = (world: Readonly<World>, id: string, at: Vec3, u: Vec3, v: number, rise: number): boolean => {
+    if (!port.letGoAhead) return true;
+    const far = (STROKE.ticks * v) / hz;
+    const r = port.letGoAhead(world, id, [at[0] + u[0] * far, at[1] + rise, at[2] + u[2] * far], [u[0] * v, (rise * hz) / STROKE.ticks, u[2] * v]);
+    return r === null || r.flew;
+  };
   /** The stroke's speed for a place `D` metres along `u`: by the table's own way, halved 16 times (to 0.07 mm/s). */
-  const strokeSpeed = (world: Readonly<World>, id: string, at: Vec3, u: Vec3, D: number): number => {
+  const strokeSpeed = (world: Readonly<World>, id: string, at: Vec3, u: Vec3, D: number, rise = 0): number => {
     let lo = 0;
     let hi = STROKE.mostSpeed;
-    if (restBy(world, id, at, u, hi) <= D) return hi;
+    if (restBy(world, id, at, u, hi, STROKE.ticks, rise) <= D) return hi;
     for (let i = 0; i < 16; i++) {
       const mid = (lo + hi) / 2;
-      if (restBy(world, id, at, u, mid) < D) lo = mid;
+      if (restBy(world, id, at, u, mid, STROKE.ticks, rise) < D) lo = mid;
       else hi = mid;
     }
     return (lo + hi) / 2;
   };
   /** The same speed, near enough to say when the stroke must begin: from the thing's ways at its height along this line (h.ways). */
-  const strokeSpeedAbout = (world: Readonly<World>, h: Hand, id: string, at: Vec3, u: Vec3, D: number): number => {
+  const strokeSpeedAbout = (world: Readonly<World>, h: Hand, id: string, at: Vec3, u: Vec3, D: number, fromThere = false): number => {
     // read again when the thing is at another height or the line turns: a card let go higher goes farther
-    const same = h.ways && h.ways.id === id && Math.abs(h.ways.y - at[1]) < 0.002 && h.ways.u[0] * u[0] + h.ways.u[2] * u[2] > 0.995;
-    if (!same) h.ways = { id, y: at[1], u, ds: STROKE.speeds.map((v) => tidy(restBy(world, id, at, u, v, 0))) };
-    const far = (i: number) => h.ways!.ds[i] + (STROKE.ticks * STROKE.speeds[i]) / hz;
+    // (and, read for the let-go's own place, when that place has moved 5 mm)
+    const same = h.ways && h.ways.id === id && Math.abs(h.ways.y - at[1]) < 0.002 && h.ways.u[0] * u[0] + h.ways.u[2] * u[2] > 0.995 && (!fromThere || (h.ways.at !== undefined && Math.hypot(h.ways.at[0] - at[0], h.ways.at[2] - at[2]) < 0.005));
+    if (!same) h.ways = { id, y: at[1], u, at: fromThere ? at : undefined, ds: STROKE.speeds.map((v) => tidy(restBy(world, id, at, u, v, 0))) };
+    // read for the let-go's own place the thing goes on from there; else the stroke's own length comes first
+    const far = (i: number) => h.ways!.ds[i] + (fromThere ? 0 : (STROKE.ticks * STROKE.speeds[i]) / hz);
     for (let i = 1; i < STROKE.speeds.length; i++) {
       if (far(i) >= D) {
         const share = far(i) > far(i - 1) ? clamp01((D - far(i - 1)) / (far(i) - far(i - 1))) : 1;
@@ -978,11 +995,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const D = Math.hypot(a[0] - sent.p[0], a[2] - sent.p[2]);
       if (D > 1e-6) {
         const u: Vec3 = [(a[0] - sent.p[0]) / D, 0, (a[2] - sent.p[2]) / D];
-        const needs = ((STROKE.ticks + 1) * strokeSpeedAbout(world, h, sent.id, sent.p, u, D)) / hz;
+        const edge = onArm(side, to.p, BOUND_FULL_M);
+        // WHERE THE TABLE SAYS WHETHER A LET-GO FLIES (the lead's B1408, 3), the speed is read for the place the
+        // thing is let go from, at the bound, not for where the thing is now: by the table's let-go a thing let
+        // go over his money or inside a standing thing's outline does not fly, it goes home. MEASURED before
+        // this on a merge with the table's let-go: read from where the keys were (over his money, no speed
+        // flies) the stroke was taken for the fastest, the hand waited 0.39 m back from the bound, and the keys
+        // were let go 28.4 mm inside the ashtray's outline and went home, 414.4 mm from the pointer's place.
+        const atEdge: Vec3 = [sent.p[0] + edge[0] - h.p[0], sent.p[1], sent.p[2] + edge[2] - h.p[2]];
+        const about = port.letGoAhead
+          ? strokeSpeedAbout(world, h, sent.id, atEdge, u, (a[0] - atEdge[0]) * u[0] + (a[2] - atEdge[2]) * u[2], true)
+          : strokeSpeedAbout(world, h, sent.id, sent.p, u, D);
+        const needs = ((STROKE.ticks + 1) * about) / hz;
         // the place to wait: back along the line from the bound until the stroke has its room there (the line
         // seldom runs straight out from the shoulder, so the room is read, not taken as the way back)
         const wants = needs * 1.05 + 0.004;
-        const edge = onArm(side, to.p, BOUND_FULL_M);
         let back = wants;
         goal = add(edge, scale(u, -back));
         for (let i = 0; i < 8 && roomTo(side, goal, u) < wants; i++) {
@@ -1026,12 +1053,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const stood = dist(next, h.p) < 1e-4;
       if (dist(h.p, wait.at) < STROKE.nearM || stood) {
         const room = roomTo(side, h.p, wait.u);
-        const full = strokeSpeed(world, wait.id, wait.from, wait.u, wait.D);
+        let full = strokeSpeed(world, wait.id, wait.from, wait.u, wait.D);
+        // what lies low is ridden over (STROKE_RISES_M, above)
+        let rise = 0;
+        if (!strokeFlies(world, wait.id, wait.from, wait.u, full, 0)) {
+          for (const up of STROKE_RISES_M) {
+            const v = strokeSpeed(world, wait.id, wait.from, wait.u, wait.D, up);
+            if (!strokeFlies(world, wait.id, wait.from, wait.u, v, up) || Math.abs(restBy(world, wait.id, wait.from, wait.u, v, STROKE.ticks, up) - wait.D) > 0.01) continue;
+            rise = up;
+            full = v;
+            break;
+          }
+        }
         // a hand that can come no nearer its waiting place makes the stroke its room allows: the thing falls short
         const v = stood ? Math.min(full, (room * hz) / (STROKE.ticks + 1)) : full;
         const needs = ((STROKE.ticks + 1) * v) / hz;
         if (needs <= room + 1e-9) {
-          h.stroke = { step: tidy3([(wait.u[0] * v) / hz, 0, (wait.u[2] * v) / hz]), left: STROKE.ticks };
+          h.stroke = { step: tidy3([(wait.u[0] * v) / hz, rise / STROKE.ticks, (wait.u[2] * v) / hz]), left: STROKE.ticks };
           strokeOn(h);
           return;
         }
