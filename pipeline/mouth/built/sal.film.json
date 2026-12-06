@@ -453,11 +453,35 @@
    0.3864
   ]
  },
- "colourOverOne": 1157,
+ "colourOverOneBefore": {
+  "points": 1157,
+  "greatest": 2.6198
+ },
+ "teethBroughtDownBy": [
+  1.8127,
+  2.0416,
+  2.6198
+ ],
+ "colourOverOne": 0,
+ "mouthNode": {
+  "atMm": [
+   -3.51,
+   -81.89,
+   57.78
+  ],
+  "stillFace": {
+   "mouthFrownLeft": 0.4,
+   "mouthFrownRight": 0.4,
+   "mouthShrugLower": 0.6,
+   "sal_cigarClench": 1
+  },
+  "upperPoints": 2118,
+  "lowerPoints": 717
+ },
  "after": {
   "triangles": 49140,
   "points": 26146,
-  "bytes": 5322080,
+  "bytes": 5322344,
   "pieceTriangles": 4231,
   "piecePoints": 2366,
   "bandTriangles": 119,

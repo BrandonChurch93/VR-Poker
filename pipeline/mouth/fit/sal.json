@@ -123,5 +123,11 @@
     "speechWidest": "public/faces/B12.12.json frame 207: of Sal's 272 lines the frame whose weights open the lip loop's middle the most (brows and eyes left out)"
   },
   "keepInHead": true,
-  "giveBackClosingAtJawOpen": 0.43
+  "giveBackClosingAtJawOpen": 0.43,
+  "stillFace": {
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6,
+    "sal_cigarClench": 1
+  }
 }

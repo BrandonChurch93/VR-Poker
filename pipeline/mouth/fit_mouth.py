@@ -506,6 +506,17 @@ def main():
             report["texel"] = {"note": f"no colour picture read ({e}); point colours are written as they are"}
     gain = fit.get("colourGain", 1.0)
     pc = np.concatenate([piece["col"].astype(float), np.tile(np.array(fit.get("lipEdgeColour", [0.22, 0.045, 0.04])), (L, 1))]) * gain / texel
+    # A point's colour is never over 1 (tests/scene.sal.pbr-and-budget.test.ts; a colour over 1 cannot be written in the
+    # head's whole-number colours). The teeth stand on the head's palest texel and cannot be paler than it: each channel
+    # of the teeth is brought down by one number so that their palest point is 1 and their shading is kept. Paler teeth
+    # than that need a paler texel in the head's picture.
+    pp_all = np.concatenate([pp, np.full(L, 5)]); tooth = np.isin(pp_all, (1, 2))
+    report["colourOverOneBefore"] = {"points": int((pc > 1.0).any(1).sum()), "greatest": round(float(pc.max()), 4)}
+    if tooth.any():
+        top = pc[tooth].max(0); down = np.maximum(top, 1.0)
+        pc[tooth] /= down
+        report["teethBroughtDownBy"] = [round(float(x), 4) for x in down]
+    pc = np.clip(pc, 0.0, 1.0)
     report["colourOverOne"] = int((pc > 1.0).any(1).sum())
     new_attrs = {}
     n_add = n_new + L
@@ -543,6 +554,27 @@ def main():
     prim["attributes"] = attrs
     prim["indices"] = rw.add(newF.reshape(-1, 1), "SCALAR", it, target=34963)
     prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
+    # The mouth's pinned point (src/scenes/sal/built/places.tool.ts takes a node named "mouth" before it measures the
+    # lips): the tool's own measure on the head as it came, before its old lining was taken out. The old lining's points
+    # were in that measure; without them the measure falls on the lips and the chin. The node keeps the point.
+    if fit.get("mouthNode", True) and "mouthRollUpper" in names and "mouthRollLower" in names:
+        # at the game's still face (fit "stillFace": the face player's shapes at tick 0 of an empty table, which is the
+        # face the tool lays on before it measures), so that the node stands where the tool read the lips
+        Pstill = P.astype(float).copy()
+        for nm_, w_ in fit.get("stillFace", {}).items():
+            if nm_ in names:
+                Pstill += w_ * shapes[names.index(nm_)]
+        def lip_of(nm):
+            far = np.linalg.norm(shapes[names.index(nm)], axis=1)
+            return Pstill[far > far.max() / 2]
+        up, lo = lip_of("mouthRollUpper"), lip_of("mouthRollLower")
+        at = (up.mean(0) + lo.mean(0)) / 2; at[2] = max(up[:, 2].max(), lo[:, 2].max())
+        hi_, hn = glbio.node_of(g, fit.get("headNode", "head"))
+        if glbio.node_of(g, "mouth")[1] is None:
+            g["nodes"].append({"name": "mouth", "translation": [float(x) for x in at],
+                               "extras": {"by": "pipeline/mouth/fit_mouth.py", "what": "the mouth's pinned point: midway between the lips as the head came, at the game's still face, at their front"}})
+            hn.setdefault("children", []).append(len(g["nodes"]) - 1)
+            report["mouthNode"] = {"atMm": [round(float(x) * 1000, 2) for x in at], "stillFace": fit.get("stillFace", {}), "upperPoints": int(len(up)), "lowerPoints": int(len(lo))}
     draw["mesh"].setdefault("extras", {})["mouthInside"] = {"by": "pipeline/mouth/fit_mouth.py", "triangles": int(len(PF) + len(band)), "points": int(n_add), "loopPoints": int(L),
                                                        "texelLinear": [float(x) for x in texel]}
     size = rw.write(a.out)
