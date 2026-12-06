@@ -2,6 +2,12 @@
 // 2026: one night a file, every assertion word for word; before, the six nights were the six tests of one
 // file, tests/join.oneglass.test.ts, 1,063.91 s alone on a quiet machine). This file is no test file: each of
 // the six calls `oneGlassNights` with its one tier and its one seed.
+// THE NIGHTS ARE THE PAGE'S (the lead's B1122 and B1130 (4), Dec 5, 2026): the sound's list is read before
+// each night as the page reads it (`readTheList`, src/sound/testing/listread.ts), so every line lasts its
+// voice file's length and the night's ticks are the page's. Before, the nights were Node's with silent
+// lengths (67,059, 93,247 and 138,154 ticks for seeds 2, 5 and 9), which alone meet no bar on a night. What
+// the list read was is printed first for each night; the list's commit is the tree's
+// (`git log -1 --format=%H -- public/audio/manifest.json`).
 // ONE GLASS AT EACH PLACE, THE TABLE'S (the lead's rulings B510 and B621, Dec 5, 2026). Three whole nights
 // (seeds 2, 5 and 9, `night.first`, the made-up player playing the player's moves) are stepped tick by tick;
 // at every tick the three built men and the table are drawn into a scene of each tier (`rough`, the headset
@@ -48,6 +54,7 @@ import { fileURLToPath } from "node:url";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
 import { clockNumbers, config } from "../src/core/config";
 import { markStandIn } from "../src/core/parts";
 import { createRandom } from "../src/core/random";
@@ -366,6 +373,9 @@ export const oneGlassNights = (tiers: readonly Tier[] = TIERS, seeds: readonly n
     // one test film took 473.5 s on Dec 5, 2026). Each builds the tier's scene of its own and holds every bar.
     for (const seed of seeds) {
       it(`${tier}, seed ${seed}: at every tick of the whole night, exactly one glass at Sal's, Vince's, Donnie's and the player's place`, async () => {
+        const read = await readTheList();
+        console.log(`MEASURED ${tier}, night.first seed ${seed}: ${read.said}`);
+        expect(read.linesTimed, `${tier} seed ${seed}: lines that last their voice file's length, by the list read`).toBeGreaterThan(0);
         const scene = await sceneOf(tier);
         try {
           const wrong: string[] = [];
