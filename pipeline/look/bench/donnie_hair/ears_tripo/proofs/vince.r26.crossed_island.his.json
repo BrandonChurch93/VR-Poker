@@ -1,0 +1,214 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_island.py",
+ "head": "vince-head.rough.a291090d.glb",
+ "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+ "headBytes": 3517756,
+ "picture": 1024,
+ "box": null,
+ "times": 4.0,
+ "leastTexelsAMm_middleOfAllRows": 0.419,
+ "rows": 104,
+ "rowsAreaMm2": 10999.1,
+ "groups": 24,
+ "pieces": 24,
+ "piecesAt": [
+  [
+   2,
+   2,
+   62,
+   32,
+   false
+  ],
+  [
+   93,
+   2,
+   40,
+   24,
+   false
+  ],
+  [
+   64,
+   2,
+   26,
+   15,
+   false
+  ],
+  [
+   233,
+   2,
+   47,
+   38,
+   false
+  ],
+  [
+   280,
+   2,
+   69,
+   35,
+   false
+  ],
+  [
+   497,
+   97,
+   105,
+   51,
+   false
+  ],
+  [
+   428,
+   2,
+   67,
+   21,
+   false
+  ],
+  [
+   349,
+   2,
+   29,
+   14,
+   false
+  ],
+  [
+   615,
+   2,
+   65,
+   46,
+   false
+  ],
+  [
+   378,
+   2,
+   34,
+   20,
+   false
+  ],
+  [
+   550,
+   2,
+   43,
+   16,
+   false
+  ],
+  [
+   862,
+   461,
+   116,
+   55,
+   false
+  ],
+  [
+   746,
+   2,
+   35,
+   22,
+   false
+  ],
+  [
+   2,
+   638,
+   108,
+   49,
+   false
+  ],
+  [
+   680,
+   2,
+   53,
+   12,
+   false
+  ],
+  [
+   169,
+   351,
+   138,
+   39,
+   false
+  ],
+  [
+   813,
+   2,
+   46,
+   18,
+   false
+  ],
+  [
+   374,
+   216,
+   70,
+   60,
+   false
+  ],
+  [
+   859,
+   2,
+   64,
+   33,
+   false
+  ],
+  [
+   800,
+   20,
+   58,
+   27,
+   false
+  ],
+  [
+   923,
+   2,
+   54,
+   20,
+   false
+  ],
+  [
+   977,
+   2,
+   42,
+   25,
+   false
+  ],
+  [
+   349,
+   22,
+   51,
+   25,
+   false
+  ],
+  [
+   427,
+   23,
+   58,
+   15,
+   false
+  ]
+ ],
+ "texelsAMmAsked": 1.4,
+ "ratioAsked": 0.0,
+ "softTexels": 0.0,
+ "timesAsked": 4.0,
+ "texelsAMmLaid": 1.4,
+ "marginTexels": 2,
+ "rowsLeastTexelsAMm_before_middle_least": [
+  0.189,
+  0.008
+ ],
+ "rowsLeastTexelsAMm_after_middle_least": [
+  1.4,
+  1.4
+ ],
+ "rowsMostTexelsAMm_after_middle_most": [
+  1.4,
+  1.4
+ ],
+ "texelsUnderTheRowsBefore": 4819,
+ "texelsUnderTheRowsAfter": 21517,
+ "texelsOfTheEdgesFilled": 28985,
+ "mmToHisNearestPoint_middle_p95": [
+  1.72,
+  4.88
+ ],
+ "points": 7405,
+ "pointsMore": 124,
+ "trianglesMore": 0,
+ "normalTexelsLaidFlat": 50502,
+ "patch": "isl_his.npz"
+}
