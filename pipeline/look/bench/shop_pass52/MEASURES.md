@@ -391,3 +391,28 @@ same before pictures: 21 things from the seat 0 pixels, nine from the seat 0, ni
 101 draws and 91, as with the one shape today. So the last bit of the corners kept where the things stand is the
 cause of the 10, the 1 and the 4. Its pictures are not committed here; they are to be drawn from a commit of this
 branch once the way is on it with its tests.
+
+## "own" is the setting; "on" is taken out (B1191)
+
+Code `f4c4d1a8f9a991b981f870a14e2eeaba35192389` (`ROUGH_THINGS_ONE_STILL_SHAPE = "own"`; the words of
+`?shopOneStill=` are `off` and `own`; `makeStillShape` draws the own way always). No test needed "on".
+Tools `9450656602054a0bb54434ca3f99b3ebbdd992b0` (`manybought.mjs --two-eyes`, `--stale-right-eye`, `--time`;
+`pairdiff.py --halves`; `drawtime.ts`): bench tools only.
+
+MEASURED on `f4c4d1a8`, 00:19 to 00:30 UTC Dec 6:
+
+- The shop's files: 47 files, 558 of 558, 180.30 s. The count stays 558; `tests/shop.onestill.test.ts` stays 18,
+  with these names moved: the second woken-thing test (asked own) is folded into the first, whose name now ends
+  "and every corner the frame draws from its own numbers stands where the kept corner stands"; the test that
+  compared "own" with "on" is now "the shape holds each thing's own corners and normals as they are in the thing's
+  joined shape, to the bit, a row's number at every corner, and a table of a row a thing"; "the page's word: ..."
+  is now 'the page's words are "off" and "own"; any other word, "on" among them, is the setting as it stands';
+  one test is new: 'THE LIMIT of "own": ...' (fails if a file the page is built from names three.js's
+  both-eyes-in-one-draw while the setting is "own"; seen to fail once with such a file put in `src/shop/`).
+- Scratch merge `176aea2f1affc5a86dee22129d8c40ae3ec4360c` (`f4c4d1a8` with `fd6285a43d3bc3f9c0536b1be5f0667ab40278a9`,
+  never pushed, the tree clean): `tsc` 0; the three whole-night files 22 of 22, 128.85 s; the nine `tests/talk*`
+  files 160 of 160, 339.97 s.
+- origin has no branch `agent/whole-game-scratch-fd6285a4` any more (`git ls-remote`, 00:21 UTC); the commit is in
+  this clone and was merged by its hash.
+
+The two eyes, the cost, and the pictures on the heads' merge follow in the next commit.
