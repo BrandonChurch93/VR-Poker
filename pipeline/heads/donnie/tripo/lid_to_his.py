@@ -13,7 +13,8 @@ laid on the median stands 0.7 mm from his paint there; a share between the two c
 --how nearest (with --line painted): a point standing more than --over-mm above his painted line in its column goes to the NEAREST place
 of that line, sideways too, no farther sideways than --reach-mm, and there to --clear-mm behind the ball's
 front (a negative --clear-mm leaves it that far in front of the ball, so the lid's edge is read at the point itself). A tooth of the
-tier's rim so lands on the notch his own paint has beside it, not on a line drawn through his notch.
+tier's rim so lands on the notch his own paint has beside it, not on a line drawn through his notch. --below-mm: the point lands that
+far under the line (the edge between two points that lie on a line bending downward stands above that line between them).
 
 What it reads, as lid_teeth.py does: straight from the front, the balls at rest, the head at the file's rest, every column of each ball's
 box at --step-mm. A column's lower edge is the lowest place where the ball is the nearest surface: once against the tier's skin, once
@@ -38,7 +39,7 @@ from lid_clear import raster
 ap = argparse.ArgumentParser()
 for k in ('glb', 'his', 'place', 'out', 'report'): ap.add_argument('--' + k, required=True)
 for k, d in (('over-mm', 0.3), ('clear-mm', 0.3), ('step-mm', 0.1), ('from-mm', -13.0), ('to-mm', 13.0), ('under-mm', 3.5)): ap.add_argument('--' + k, type=float, default=d)
-ap.add_argument('--rounds', type=int, default=6); ap.add_argument('--how', default='down', choices=['down', 'back', 'nearest']); ap.add_argument('--line', default='surface', choices=['surface', 'painted']); ap.add_argument('--kinds', default=''); ap.add_argument('--smooth-mm', type=float, default=2.5); ap.add_argument('--reach-mm', type=float, default=1.5); ap.add_argument('--median-share', type=float, default=1.0); a = ap.parse_args()
+ap.add_argument('--rounds', type=int, default=6); ap.add_argument('--how', default='down', choices=['down', 'back', 'nearest']); ap.add_argument('--line', default='surface', choices=['surface', 'painted']); ap.add_argument('--kinds', default=''); ap.add_argument('--smooth-mm', type=float, default=2.5); ap.add_argument('--reach-mm', type=float, default=1.5); ap.add_argument('--below-mm', type=float, default=0.0); ap.add_argument('--median-share', type=float, default=1.0); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); step = a.step_mm / 1000.0; half = 27; skip = 15
 J, B = glbedit.load(a.glb); m = glbedit.read(J, B, 'head'); names = list(m['names']); P = np.asarray(m['P'], np.float64).copy(); S = np.asarray(m['S'], np.float64).copy(); P0, S0 = P.copy(), S.copy()
 part = np.asarray(m['part']).reshape(-1).round().astype(int) if m.get('part') is not None else np.zeros(len(P), int)
@@ -67,7 +68,7 @@ def read(side):
     return dict(standsAboveHisAtMostMm=round(float(d[k]), 2), atMmFromTheBallsMiddle=round(xmm(cs[k]), 1), medianAboveHisMm=round(float(np.median(d)), 2), columnsHalfAMmOrMoreAboveHis=int((d >= 0.5).sum()), columnsRead=len(cs), edgesOwnGreatestStepMm=round(float(st.max()), 2))
 def seen(Q): return {s: int(lows(s, Q, I)[1].sum()) for s in ('L', 'R')}
 blink = lambda: P + off + S[names.index('eyeBlinkLeft')] + S[names.index('eyeBlinkRight')]
-out = dict(tool='pipeline/heads/donnie/tripo/lid_to_his.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), his=how, overMm=a.over_mm, clearMm=a.clear_mm, stepMm=a.step_mm, columnsFromToMm=[a.from_mm, a.to_mm], underTheBallsMiddleByAtLeastMm=a.under_mm, hisLine=('the lower end of his painted eye (kind 5 of %s), %.2f of its median over %.1f mm and the rest the reading itself' % (os.path.basename(a.kinds), a.median_share, a.smooth_mm)) if a.line == 'painted' else 'where the tier\'s ball comes out of his surface',
+out = dict(tool='pipeline/heads/donnie/tripo/lid_to_his.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), his=how, overMm=a.over_mm, belowMm=a.below_mm, reachMm=a.reach_mm, clearMm=a.clear_mm, stepMm=a.step_mm, columnsFromToMm=[a.from_mm, a.to_mm], underTheBallsMiddleByAtLeastMm=a.under_mm, hisLine=('the lower end of his painted eye (kind 5 of %s), %.2f of its median over %.1f mm and the rest the reading itself' % (os.path.basename(a.kinds), a.median_share, a.smooth_mm)) if a.line == 'painted' else 'where the tier\'s ball comes out of his surface',
            ballsPlacesSeenAtEyeBlink1Before=seen(blink()), rounds=[], pointsSetBack={}, how=a.how, pointsSetBackSays='each moved point with its rest move in mm [x, y, z]')
 for rnd in range(a.rounds + 1):
     row = {}; moved = 0
@@ -83,6 +84,8 @@ for rnd in range(a.rounds + 1):
             if (cy - HIS[side][cx]) * a.step_mm <= a.over_mm: continue
             if a.how == 'nearest':
                 c2, y2 = min(((c, y) for c, y in RAW[side].items() if abs(c - cx) * a.step_mm <= a.reach_mm and e['ze'][y, c] > -1e8), key=lambda t: (t[0] - cx) ** 2 + (t[1] - cy) ** 2)
+                y2 -= int(round(a.below_mm / a.step_mm))
+                if e['ze'][y2, c2] < -1e8: continue
                 d = np.array([(x0 + (c2 + 0.5) * step) - q[0], (y0 + (y2 + 0.5) * step) - q[1], (e['ze'][y2, c2] - a.clear_mm / 1000.0) - q[2]])
                 if np.abs(d).max() < 1e-6: continue
             else: ty = HIS[side][cx] if a.how == 'down' else cy; d = np.array([0.0, (y0 + (ty + 0.5) * step) - q[1] if a.how == 'down' else 0.0, (e['ze'][ty, cx] - a.clear_mm / 1000.0) - q[2]])
