@@ -1,0 +1,145 @@
+// THE LAST STROKE ASKS THE TABLE'S PLAY NOTHING INSIDE A TICK (the lead's B1732, 3: the bar for the bound's flag
+// ON is "no restOf call inside the step on any tick of four seeds" and "the stroke's worst tick under 2.0 ms").
+// The bound's flag stays OFF in the game; this row is what stands between it and ON, and it is committed failing.
+//
+// How it is read: the port's restOf and letGoAhead (the table's play of a thing let go, src/hands/port.ts) are
+// stood in for by themselves with a count that keeps each call's run and tick. Both flags are on, as the mouse's
+// rows set them. The mouse's left hand takes a stack and the keys and is sent to places past the bound (the same
+// places as tests/hands.mouse-freeplace and tests/hands.mouse-reach), held 90 ticks, the button comes up, 200
+// ticks more; the made-up player plays hand.whole on seeds 1987, 2, 5 and 9. Every call counted here is made
+// inside a step (nothing else runs between the steps). Each tick of the mouse's runs is timed about its step.
+// The time is this machine's, with whatever ran beside it: the count is the bar that does not move with load.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { TablePort } from "../src/hands/port";
+import { BOUND, HOVER } from "../src/hands/sources/mouse";
+import { tablePort } from "../src/hands/table-port";
+import { readTheList } from "../src/sound/testing/listread";
+import { bench, ownThings } from "./hands.mouse-reach.bench";
+
+const SEEDS = [1987, 2, 5, 9];
+const TICKS = 9300;
+/** The stroke's worst tick, ms (the lead's B1732, 3). */
+const TICK_MS = 2.0;
+const ROWS: [string, number, number][] = [
+  ["stack", 0.44, 0],
+  ["keys", 0.44, 0],
+  ["keys", 0.3, -0.33],
+  ["stack", 0, -0.3],
+];
+
+describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
+  it(
+    "with the bound's flag on, no tick calls the table's play of a thing let go (restOf, letGoAhead), and no tick of a carry past the bound takes over 2.0 ms: the mouse's hand sending a stack and the keys, and the made-up player on seeds 1987, 2, 5 and 9",
+    { timeout: 600_000 },
+    async () => {
+      const read = await readTheList();
+      console.log(`list read: ${read.said}`);
+      const port = tablePort as {
+        restOf?: TablePort["restOf"];
+        letGoAhead?: TablePort["letGoAhead"];
+      };
+      const ownRest = tablePort.restOf;
+      const ownAhead = tablePort.letGoAhead;
+      const calls: { run: string; tick: number; what: string }[] = [];
+      let run = "";
+      if (ownRest)
+        port.restOf = (...a: Parameters<NonNullable<TablePort["restOf"]>>) => {
+          calls.push({ run, tick: a[0].tick, what: "restOf" });
+          return ownRest(...a);
+        };
+      if (ownAhead)
+        port.letGoAhead = (
+          ...a: Parameters<NonNullable<TablePort["letGoAhead"]>>
+        ) => {
+          calls.push({ run, tick: a[0].tick, what: "letGoAhead" });
+          return ownAhead(...a);
+        };
+      const was = HOVER.onArm;
+      const wasBound = BOUND.on;
+      HOVER.onArm = true;
+      BOUND.on = true;
+      const slow: { run: string; ms: number; tick: number; over: number }[] =
+        [];
+      try {
+        const feltY = config.seat.tableHeightM;
+        for (const [what, px, pz] of ROWS) {
+          run = `the mouse, ${what} to (${px}, ${pz})`;
+          const b = bench("left");
+          const id =
+            what === "keys"
+              ? tablePort.all(b.world).find((s) => s.kind === "keys")!.id
+              : ownThings(b)[0]!;
+          expect(b.take(id), `${run}: taken`).toBe("left");
+          b.mark();
+          b.to([px, feltY, pz], 0.0001);
+          let worst = 0;
+          let worstTick = 0;
+          let over = 0;
+          const timed = (n: number) => {
+            for (let i = 0; i < n; i++) {
+              const t0 = performance.now();
+              b.step(1);
+              const ms = performance.now() - t0;
+              if (ms > TICK_MS) over++;
+              if (ms > worst) {
+                worst = ms;
+                worstTick = b.world.tick;
+              }
+            }
+          };
+          timed(90);
+          b.mouse.push(b.world.tick, { type: "up" });
+          timed(200);
+          slow.push({ run, ms: worst, tick: worstTick, over });
+        }
+        for (const seed of SEEDS) {
+          run = `the made-up player, seed ${seed}`;
+          const night = startNight({ preset: "hand.whole", seed });
+          night.engine.step(TICKS);
+        }
+      } finally {
+        HOVER.onArm = was;
+        BOUND.on = wasBound;
+        if (ownRest) port.restOf = ownRest;
+        if (ownAhead) port.letGoAhead = ownAhead;
+      }
+      const by = new Map<string, { run: string; tick: number; n: number }>();
+      const runs = new Map<string, { rest: number; ahead: number }>();
+      for (const k of calls) {
+        const key = `${k.run}|${k.tick}`;
+        const row = by.get(key);
+        if (row) row.n++;
+        else by.set(key, { run: k.run, tick: k.tick, n: 1 });
+        const r = runs.get(k.run) ?? { rest: 0, ahead: 0 };
+        if (k.what === "restOf") r.rest++;
+        else r.ahead++;
+        runs.set(k.run, r);
+      }
+      const ticksOf = (name: string) =>
+        [...by.values()].filter((r) => r.run === name);
+      const lines = [...runs].map(([name, n]) => {
+        const ts = ticksOf(name);
+        const most = ts.reduce((a, r) => (r.n > a.n ? r : a), ts[0]!);
+        return `${name}: restOf ${n.rest}, letGoAhead ${n.ahead}, on ${ts.length} ticks, the most ${most.n} on tick ${most.tick}`;
+      });
+      console.log(
+        `[stroke-calls] the port ${ownRest ? "offers" : "does not offer"} restOf and ${ownAhead ? "offers" : "does not offer"} letGoAhead; calls by run: ${lines.join("; ") || "none"}`,
+      );
+      console.log(
+        `[stroke-calls] the worst tick of each of the mouse's runs, ms: ${slow.map((s) => `${s.run}: ${s.ms.toFixed(2)} at tick ${s.tick}, ${s.over} ticks over ${TICK_MS}`).join("; ")}`,
+      );
+      expect
+        .soft(
+          lines,
+          "runs in which a tick calls the table's play of a thing let go",
+        )
+        .toEqual([]);
+      for (const s of slow)
+        expect
+          .soft(s.ms, `${s.run}: the worst tick, ms (tick ${s.tick})`)
+          .toBeLessThanOrEqual(TICK_MS);
+    },
+  );
+});
