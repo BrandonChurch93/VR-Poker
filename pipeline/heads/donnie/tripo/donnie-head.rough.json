@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3774224,
- "sha256": "60d54dbf95de38410e766e7f9a213beff3c618fb3a4e786fbebd678c72ac9854",
+ "bytes": 3775524,
+ "sha256": "b8239699ede4b820f0d1f0d12f20639828c74b31138e2c468381837849e4899d",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -1625,7 +1625,8 @@
   "earLay",
   "turnOut",
   "shapeNormals",
-  "bagRim"
+  "bagRim",
+  "bagDouble"
  ],
  "noseShut": {
   "tool": "nose_shut.py",
@@ -4977,5 +4978,25 @@
   ],
   "bytes": 3774224,
   "sha256": "60d54dbf95de38410e766e7f9a213beff3c618fb3a4e786fbebd678c72ac9854"
+ },
+ "bagDouble": {
+  "tool": "open_normals.py",
+  "do": "bag-double",
+  "file": "donnie-head.rough.glb",
+  "sha256Before": "60d54dbf95de38410e766e7f9a213beff3c618fb3a4e786fbebd678c72ac9854",
+  "marks": "own:0,lining0:7241,laid:7271,lining:7354,bag:8425,hair:8642",
+  "bagTriangles": {
+   "before": 217,
+   "after": 434
+  },
+  "firstDouble": 8642,
+  "pointsAdded": 0,
+  "triangles": {
+   "before": 11343,
+   "after": 11560
+  },
+  "marksNow": "own:0,lining0:7241,laid:7271,lining:7354,bag:8425,hair:8859",
+  "bytes": 3775524,
+  "sha256": "b8239699ede4b820f0d1f0d12f20639828c74b31138e2c468381837849e4899d"
  }
 }
