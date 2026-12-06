@@ -906,6 +906,9 @@ export const maySlideBack = (t: Thing): boolean => {
  * stops it short (the felt's edge, the ranking card, a place asked for that it may not be set down on): `arrives`
  * is then false and `stoppedBy` names it; with nowhere to go at all `ticks` is 0 and it is not touched. With
  * `round` it goes round what stands between where there is a way round, before the lifted way is taken.
+ * A thing whose outline lies over a standing thing's as it lies (a card on the felt with its edge over a pile's)
+ * comes no nearer that thing, climbs no pile and is not lifted: it stops short, or stays (the hands' builder's
+ * card at rest 18 mm over the felt, Dec 6, 2026).
  */
 export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false): SlideBack | null => {
   if (!maySlideBack(t) || !Array.isArray(to) || !Number.isFinite(to[0]) || !Number.isFinite(to[1])) return null;
@@ -940,14 +943,34 @@ export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false
   // stay as near THAT thing as it lies now, and no nearer; every other thing keeps the way's own clearance.
   const nearNow = new Map<string, number>();
   for (const g of gapsAt(from[0], from[1])) if (g.gap < LET_GO.standClearM) nearNow.set(g.id, g.gap);
+  // Where its outline lies OVER a thing's as it lies now (a card on the felt with its edge over a pile's: a gap
+  // of 0, which says nothing of how far over), "no nearer" is read at its middle: its middle comes no nearer
+  // that thing's outline than it is now.
+  const middle = (x: number, z: number): Flat[] => [[x, z], [x + 1e-7, z], [x, z + 1e-7]];
+  const overNow = new Map<string, { poly: Flat[]; gap: number }>();
+  for (const g of st) if ((nearNow.get(g.id) ?? 1) <= 1e-9) overNow.set(g.id, { poly: g.poly, gap: gapBetween(middle(from[0], from[1]), g.poly) });
   /** The standing thing it would be too near, laid at (x, z); "" when none. */
   const tooNearAt = (x: number, z: number): string => {
     const nearStart = nearNow.size > 0 && Math.hypot(x - from[0], z - from[1]) <= LET_GO.nearM;
     for (const g of gapsAt(x, z)) {
       const least = nearStart ? (nearNow.get(g.id) ?? LET_GO.standClearM) : LET_GO.standClearM;
       if (g.gap < least - 1e-9) return g.id;
+      const over = nearStart ? overNow.get(g.id) : undefined;
+      if (over && gapBetween(middle(x, z), over.poly) < over.gap - 1e-9) return g.id;
     }
     return "";
+  };
+  // A way over the felt climbs no pile: a place where it would rest LET_GO.pileM or more over the ground, and
+  // higher than it rests now, stops it (its middle under a pile's top thing; the thing is named). So a card
+  // that lies on the felt under a stack's overhang stays where it lies.
+  const restsNow = t.p[1] - halfOf(t);
+  const climbsAt = (x: number, z: number): string => {
+    const y = supportY(list, t, x, z);
+    if (y <= restsNow + 1e-6 || y - groundAt(x, z).y < LET_GO.pileM - 1e-9) return "";
+    let id = "a pile";
+    let top = -Infinity;
+    for (const g of st) if (g.top > top && g.top <= y + 1e-6 && gapBetween(middle(x, z), g.poly) <= 1e-9) { top = g.top; id = g.id; }
+    return id;
   };
   const steps = Math.max(1, Math.ceil(far / LET_GO.sampleM));
   const at = (i: number): Flat => (i >= steps ? [to[0], to[1]] : [from[0] + ((to[0] - from[0]) * i) / steps, from[1] + ((to[1] - from[1]) * i) / steps]);
@@ -966,7 +989,7 @@ export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false
     const out = outAt(x, z);
     if (out > TABLE.feltRadius - LET_GO.edgeM && out > outWas + 1e-9) { by = "the felt's edge"; break; }
     outWas = out;
-    const near = tooNearAt(x, z);
+    const near = tooNearAt(x, z) || climbsAt(x, z);
     if (near) { by = near; break; }
     ok = i;
   }
@@ -976,7 +999,8 @@ export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false
   // ASKED TO GO ROUND (`round`), and a standing thing stops the straight way: the way round it over the felt
   // (slideWay, the way a let-go thing goes home by), where there is one and the place asked for is on the felt
   // and off the ranking card. It passes every standing thing by its widest reach, LET_GO.standClearM clear.
-  if (round && ok < steps && by !== "the felt's edge" && outAt(to[0], to[1]) <= TABLE.feltRadius - LET_GO.edgeM && !overCardAt(to[0], to[1])) {
+  // (Not where its outline lies over a standing thing's now: neither the way round nor the lifted way starts there.)
+  if (round && overNow.size === 0 && ok < steps && by !== "the felt's edge" && outAt(to[0], to[1]) <= TABLE.feltRadius - LET_GO.edgeM && !overCardAt(to[0], to[1])) {
     const way = slideWay(st, from, to, r);
     if (way) {
       forget(t);
@@ -988,7 +1012,8 @@ export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false
   // be set down on: the whole of it on the felt, off the ranking card, LET_GO.standClearM clear of every
   // standing thing as it will lie. Up where it lies, level LET_GO.liftClearM over the top of what stands
   // between, down on the place; turned as it lies all the way. Else it stops short, as before.
-  if (ok < steps && by !== "" && by !== "the felt's edge" && outAt(to[0], to[1]) <= TABLE.feltRadius - LET_GO.edgeM && !overCardAt(to[0], to[1])
+  // Where its outline lies over a standing thing's now it is not lifted (it would go up through that thing).
+  if (ok < steps && overNow.size === 0 && by !== "" && by !== "the felt's edge" && outAt(to[0], to[1]) <= TABLE.feltRadius - LET_GO.edgeM && !overCardAt(to[0], to[1])
     && gapsAt(to[0], to[1]).every((g) => g.gap >= LET_GO.standClearM - 1e-9)) {
     const q = qUnit(t.q);
     const over = liftedWay(list, t, st, to, q);
