@@ -1,0 +1,53 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/strand_rough_trial.py",
+ "head": "tl1.glb",
+ "headSha256": "0e95cfc60c2b0c85ead8addf51e49f91fb5560828cef9789f14357d8fa6a8197",
+ "headBytes": 4339740,
+ "points": 6664,
+ "hairPoints": 1586,
+ "rowsWithHairAndOtherPoints": 0,
+ "presentPicture": {
+  "side": [
+   256,
+   256
+  ],
+  "greenUnderHairPoints": {
+   "184": 206,
+   "255": 1380
+  },
+  "greenUnderOtherPoints": {
+   "184": 5078
+  },
+  "hairValueTaken": 255,
+  "skinValueTaken": 184
+ },
+ "tile": {
+  "widthMm": 32.0,
+  "valleys": 11,
+  "crestRoughness": 0.55,
+  "roughnessAcross_least_mean_most": [
+   0.55,
+   0.7,
+   1.0
+  ]
+ },
+ "newPicture": {
+  "side": 256,
+  "pngBytes": 862,
+  "oldPngBytesLeftInTheFile": 889,
+  "sampler": "repeat across, clamped up and down",
+  "readBy": "TEXCOORD_1"
+ },
+ "secondCoordinates": {
+  "bytes_float32OnAllPoints": 53312,
+  "bytes_reckoned_sparseOnTheHairAlone_uint16IndexAndFloat32x2": 15860,
+  "uLeastMostOnHair": [
+   0.0,
+   12.875
+  ]
+ },
+ "out": "tr1.glb",
+ "outSha256": "4f5b5594141eaf0cc592a42d05bbe575d95df32b09b395860a8e31e9f3a831c1",
+ "outBytes": 4394364,
+ "bytesMore": 54624
+}
