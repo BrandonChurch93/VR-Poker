@@ -1830,7 +1830,25 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
             pt = np.zeros(len(Y), dtype=bool); pt[tri[seen_t]] = True; seen_t |= is_c & pt[tri].any(1)
         lap("%s: skin in the eye openings that shows: %d triangles first met from the front or %s degrees to a side, %d with their %d rings, of %d with no room; these keep room in the pictures" % (name, first, SE["yawsDeg"][name], int(seen_t.sum()), SE["seenRings"][name], len(cand_t)))
         allhid &= ~seen_t
-    Fo = tri[outer_t & ~allhid]; Fm = tri[~outer_t | allhid]
+    # Laid skin with no laid skin round it (lead's B1726 (2)). MEASURED on rough at 44ac8a81: 20 islands of laid skin
+    # (joined to no other laid triangle by an edge) share points with triangles that have no room: inside the lips
+    # (1.9 to 82.8 mm2), on the sockets' walls (14.0 and 33.2 mm2) and 2 in the nostrils (91.3 and 135.7 mm2). A point with a place in the picture
+    # that a triangle with no room also uses must be copied for that triangle (see below); with all of them copied
+    # rough stood at 8,042 points, over its 8,000, 70 of them for these islands. So such an island under
+    # islandsWithNoRoomUnderMm2 of this tier takes no room and is drawn in the skin's middle colour, as the skin with
+    # no room round it is.
+    lay_t = outer_t & ~allhid; isl_rec = None; isl_under = T.get("unwrapping", {}).get("islandsWithNoRoomUnderMm2", {}).get(name, 0)
+    if isl_under:
+        _, wi_ = np.unique(np.c_[np.round(Hd["P"], 6), Hd.get("noWeld", np.zeros(len(Y), dtype=np.int64))], axis=0, return_inverse=True); wi_ = wi_.reshape(-1)
+        tl_ = wi_[tri[lay_t]]; nw_ = int(wi_.max()) + 1; ek_ = np.sort(np.stack([tl_[:, [0, 1]], tl_[:, [1, 2]], tl_[:, [2, 0]]], 1), 2).reshape(-1, 2)
+        ko_ = np.argsort(ek_[:, 0] * np.int64(nw_) + ek_[:, 1], kind="stable"); ks_ = (ek_[:, 0] * np.int64(nw_) + ek_[:, 1])[ko_]; ts_ = np.repeat(np.arange(len(tl_)), 3)[ko_]; sm_ = ks_[1:] == ks_[:-1]
+        _, ct_ = connected_components(coo_matrix((np.ones(int(sm_.sum())), (ts_[:-1][sm_], ts_[1:][sm_])), shape=(len(tl_), len(tl_))), directed=False); cc_ = ct_
+        ar_ = 0.5 * np.linalg.norm(np.cross(Y[tri[lay_t][:, 1]] - Y[tri[lay_t][:, 0]], Y[tri[lay_t][:, 2]] - Y[tri[lay_t][:, 0]]), axis=1) * 1e6
+        tot_ = np.bincount(ct_, weights=ar_, minlength=int(cc_.max()) + 1); nr_ = np.zeros(len(Y), dtype=bool); nr_[tri[~lay_t]] = True
+        meets_ = np.bincount(ct_, weights=nr_[tri[lay_t]].any(1), minlength=len(tot_)) > 0; out_ = (tot_[ct_] < isl_under) & meets_[ct_]; isl_t = np.zeros(len(tri), dtype=bool); isl_t[np.where(lay_t)[0][out_]] = True
+        isl_rec = {"underMm2": isl_under, "islands": int(len(np.unique(ct_[out_]))), "triangles": int(out_.sum()), "areaMm2": round(float(ar_[out_].sum()), 1), "theLargestMm2": round(float(tot_[np.unique(ct_[out_])].max()), 1) if out_.any() else 0.0}
+        lay_t &= ~isl_t; lap("%s: islands of laid skin that take no room: %s" % (name, json.dumps(isl_rec)))
+    Fo = tri[lay_t]; Fm = tri[~lay_t]
     used = np.unique(Fo); re = -np.ones(len(Y), dtype=np.int64); re[used] = np.arange(len(used))
     V = Y[used]; Fc = re[Fo]
     # The unwrapping. MEASURED: xatlas's own charts cut the old film head's skin and hair (19,858 places) into 745 to
@@ -1858,7 +1876,19 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     pu = Hd.get("pieceUV")
     piece_t = ~np.isnan(pu[used[Fc[:, 0]], 0]) if pu is not None else np.zeros(len(Fc), dtype=bool)
     label[piece_t] = 6
-    UA = np.vstack([UA, [0, 0, 0]]); VA = np.vstack([VA, [0, 0, 0]])
+    UA = np.vstack([UA, [0, 0, 0], [0, 0, 0]]); VA = np.vstack([VA, [0, 0, 0], [0, 0, 0]])
+    # The hairline's rows (tripo.json hairlineRows; lead's B1696 (3), B1718 (4)). MEASURED on rough of pair 69630091: the
+    # 40 triangles the hair's builder named at the front hairline (23 of skin, 17 of hair, 2,772.5 mm2) held 0.34 texels
+    # a mm2 at the middle and showed the hair's edge as a smear some 5 mm wide, where film's colour at the same places
+    # holds 2.59 a mm2. They are named by their number among the laid triangles, and by the place of each one's middle
+    # so that a changed net stops the build; they go into charts of their own (the named triangles that meet at an
+    # edge), each laid flat by looking along its own mean facing, at texelsAMm2.
+    HR = T.get("hairlineRows", {}).get(name); own_t = np.zeros(len(Fc), dtype=bool)
+    if HR:
+        off_, ix_ = cKDTree(Y[Fo].mean(1) * 1e3).query(np.array(HR["placesMm"]))
+        assert off_.max() < HR["withinMm"] and len(np.unique(ix_)) == len(ix_), "%s: the hairline's rows are not where tripo.json names them (furthest %.2f mm): the net changed, name them anew" % (name, off_.max())
+        assert (ix_ == np.array(HR["triangles"])).all(), "%s: the hairline's rows lie where tripo.json names them, at other numbers among the laid triangles; tripo.json must number them so: %s" % (name, json.dumps(ix_.tolist()))
+        own_t[ix_] = True; label[own_t] = 7
     # which triangles meet at an edge
     ek = np.sort(np.r_[Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]], axis=1); et = np.tile(np.arange(len(Fw)), 3)
     o_ = np.lexsort((ek[:, 1], ek[:, 0])); ek, et = ek[o_], et[o_]
@@ -1871,12 +1901,13 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         return connected_components(g, directed=False)[1]
     for _ in range(spec["smallChartRounds"]):
         comp = charts_of(label); size = np.bincount(comp)
-        small = (size[comp] < spec["smallChart"]) & ~piece_t
+        small = (size[comp] < spec["smallChart"]) & ~piece_t & ~own_t
         if not small.any():
             break
-        votes = np.zeros((len(Fw), 7))
+        votes = np.zeros((len(Fw), 8))
         for x_, y_ in ((ta, tb2), (tb2, ta)):
             np.add.at(votes, (x_, label[y_]), np.where(small[y_], 0.25, 1.0))
+        votes[:, 7] = 0                                                 # no triangle joins the hairline's own charts
         votes[np.arange(len(Fw)), label] *= 0.5
         label = np.where(small & (votes.sum(1) > 0), np.argmax(votes, axis=1), label)
     comp = charts_of(label)
@@ -1897,11 +1928,53 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     # corner (MEASURED at 89f6474f, in metres: 1,185 triangles of film and 68 of rough, 332 and 3 of them at the eyes,
     # drew the texel at 0, 0, his hair's dark). So the charts go to it in millimetres; the packing does not depend
     # on the unit.
-    atlas = xatlas.Atlas(); atlas.add_mesh((Vs[px_] * 1e3).astype(np.float32), Fx.astype(np.uint32), uvs=(uv_in * 1e3).astype(np.float32))
-    co = xatlas.ChartOptions(); co.use_input_mesh_uvs = True
-    po = xatlas.PackOptions(); po.padding = spec["padding"]; po.resolution = spec["picture"]; po.bilinear = True; po.rotate_charts = False
-    atlas.generate(co, po)
-    vmap, ind, uv = atlas[0]
+    def pack(uv_in, pos_in):
+        atlas = xatlas.Atlas(); atlas.add_mesh((pos_in * 1e3).astype(np.float32), Fx.astype(np.uint32), uvs=(uv_in * 1e3).astype(np.float32))
+        co = xatlas.ChartOptions(); co.use_input_mesh_uvs = True
+        po = xatlas.PackOptions(); po.padding = spec["padding"]; po.resolution = spec["picture"]; po.bilinear = True; po.rotate_charts = False
+        atlas.generate(co, po)
+        return atlas
+    # The packing gives a chart the room of its area among the points handed to it, and leaves out a triangle with no
+    # area there. MEASURED on the pair of 44ac8a81 (lead's B1726 (2)): 9 of rough's 79 charts were left out, their points
+    # at 0, 0 (56 triangles, 582 mm2, inside the lips and on the sockets' inner walls; film 117 triangles): islands of
+    # laid skin with no laid skin round them, which the evening had drawn together to nothing. So a chart the evened
+    # copy holds under evenedAwayShare of its true area (as a share of what the evening leaves of the whole head's) is
+    # handed over as its points lie, flat along its own mean facing; and so are the hairline's own charts, their points made larger until the rows hold texelsAMm2.
+    UW = T.get("unwrapping", {}); Vt = V[wfirst]; ncomp = int(comp.max()) + 1
+
+    def area_(Q):
+        return 0.5 * np.linalg.norm(np.cross(Q[Fw[:, 1]] - Q[Fw[:, 0]], Q[Fw[:, 2]] - Q[Fw[:, 0]]), axis=1)
+    aS_ = np.bincount(comp, weights=area_(Vs), minlength=ncomp); aT_ = np.bincount(comp, weights=area_(Vt), minlength=ncomp)
+    away_c = np.where((aS_ < UW.get("evenedAwayShare", 0.0) * aT_ * aS_.sum() / aT_.sum()) & (lab_c != 6))[0]; own_c = np.unique(comp[own_t])
+    pos_in = Vs[px_].copy(); mine = np.zeros(len(uk), dtype=bool); kept_ = []
+    for c_ in np.union1d(away_c, own_c):
+        f_ = Fw[comp == c_]; n_ = np.cross(Vt[f_[:, 1]] - Vt[f_[:, 0]], Vt[f_[:, 2]] - Vt[f_[:, 0]]); s_ = n_.sum(0)
+        nm_ = unit(s_[None])[0] if np.linalg.norm(s_) > 0.3 * np.linalg.norm(n_, axis=1).sum() else np.eye(3)[int(np.abs(n_).sum(0).argmax())]
+        u_ = np.cross([0.0, 1.0, 0.0], nm_); u_ = unit((u_ if np.linalg.norm(u_) > 1e-6 else np.array([1.0, 0.0, 0.0]))[None])[0]; v_ = -np.cross(nm_, u_)
+        m_ = cx == c_; uv_in[m_] = np.c_[Vt[px_[m_]] @ u_, Vt[px_[m_]] @ v_]; pos_in[m_] = Vt[px_[m_]]
+        if c_ in own_c:
+            mine |= m_; kept_.extend(np.abs(unit(n_) @ nm_).tolist())
+    hr_rec = None
+    if own_t.any():
+        a3_ = 0.5 * np.linalg.norm(np.cross(Y[Fo[own_t][:, 1]] - Y[Fo[own_t][:, 0]], Y[Fo[own_t][:, 2]] - Y[Fo[own_t][:, 0]]), axis=1) * 1e6
+        f_own = 1.0; passes = []
+        for k_ in range(HR["passes"]):
+            pos_try = pos_in.copy(); pos_try[mine] *= f_own
+            atlas = pack(uv_in, pos_try); vmap, ind, uv = atlas[0]; q_ = uv[ind.astype(np.int64).reshape(-1, 3)[own_t]] * (spec["picture"] - spec["patch"])
+            d_ = 0.5 * np.abs((q_[:, 1, 0] - q_[:, 0, 0]) * (q_[:, 2, 1] - q_[:, 0, 1]) - (q_[:, 2, 0] - q_[:, 0, 0]) * (q_[:, 1, 1] - q_[:, 0, 1])) / a3_
+            passes.append({"pointsLargerBy": round(float(f_own), 4), "texelsAMm2": {"least": round(float(d_.min()), 2), "middle": round(float(np.median(d_)), 2), "most": round(float(d_.max()), 2)}})
+            if HR["texelsAMm2"] <= np.median(d_) <= HR["texelsAMm2"] * HR["over"]:
+                break
+            f_own *= np.sqrt(HR["texelsAMm2"] * (1 + HR["over"]) / 2 / np.median(d_))
+        assert np.median(d_) >= HR["texelsAMm2"], "%s: the hairline's rows hold %.2f texels a mm2 at the middle after %d packings, under %s" % (name, np.median(d_), len(passes), HR["texelsAMm2"])
+        hr_rec = {"triangles": int(own_t.sum()), "chartsOfTheirOwn": int(len(own_c)), "chartPoints": int(mine.sum()), "areaMm2": round(float(a3_.sum()), 1), "shareOfATrianglesAreaKeptByItsChartsLaying": {"least": round(float(min(kept_)), 3), "middle": round(float(np.median(kept_)), 3)},
+                  "packings": passes, "texels": int(round(float((d_ * a3_).sum())))}
+        lap("%s: the hairline's rows: %s" % (name, json.dumps(hr_rec)))
+    else:
+        atlas = pack(uv_in, pos_in); vmap, ind, uv = atlas[0]
+    away_rec = {"chartsHandedOverAsTheirPointsLie": int(len(away_c)), "theirTriangles": int(np.isin(comp, away_c).sum()), "theirAreaMm2": round(float(aT_[away_c].sum() * 1e6), 1), "evenedAwayShare": UW.get("evenedAwayShare", 0.0),
+                "trianglesThePackingStillLeftOut": int((np.abs(uv[ind.astype(np.int64).reshape(-1, 3)]).max(2) == 0).all(1).sum())}
+    lap("%s: charts the evening drew together: %s" % (name, json.dumps(away_rec)))
     ind = ind.astype(np.int64).reshape(-1, 3)
     # a triangle's corners as the old points they are (two old points at one place stay two)
     corner_old = np.zeros((len(ind), 3), dtype=np.int64)
@@ -1921,11 +1994,30 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
             taken[o] = True; slot[k_] = o
         else:
             slot[k_] = n + len(extra_of); extra_of.append(int(o))
+    # A triangle with no room in the pictures (skin out of sight, the mouth's inside) used a laid point where it met the
+    # laid skin: one corner at that point's place in the picture and the others at the parked texel, so its unwrapping
+    # ran across the picture (MEASURED on the pair of 44ac8a81, lead's B1726 (2): film 894 triangles, rough 192, up to
+    # 0.45 of the picture each, over the hair's texels too). Such a triangle takes a copy of that point, parked with
+    # its others; the copy moves with the point in every shape (the seams' copies' road below).
+    # A triangle with no room whose three corners are all laid keeps them where it covers under noRoomShareMost of the
+    # picture (it lies in one chart, over its neighbours' skin).
+    uv_o = np.zeros((n, 2)); uv_o[vmap[::-1]] = uv[::-1]; lk_ = taken[Fm]; qm_ = uv_o[Fm]
+    sh_ = 0.5 * np.abs((qm_[:, 1, 0] - qm_[:, 0, 0]) * (qm_[:, 2, 1] - qm_[:, 0, 1]) - (qm_[:, 2, 0] - qm_[:, 0, 0]) * (qm_[:, 1, 1] - qm_[:, 0, 1]))
+    # ... and only where the three lie in ONE chart: a sliver between two charts covers little and still runs across
+    # the picture (MEASURED on a trial: one of the mouth's right corner, 0.0000175 of the picture, over 8 hair cells).
+    ch_o = -np.ones(n, dtype=np.int64); ch_o[vmap[::-1]] = connected_components(coo_matrix((np.ones(ind.size), (ind.reshape(-1), np.roll(ind, 1, 1).reshape(-1))), shape=(len(vmap), len(vmap))), directed=False)[1][::-1]
+    one_ = (ch_o[Fm] == ch_o[Fm][:, :1]).all(1)
+    go_ = lk_.any(1) & (~lk_.all(1) | ~one_ | (sh_ > UW.get("noRoomShareMost", 0.0)))
+    fm_laid = np.unique(Fm[go_][lk_[go_]]); noroom_rec = {"trianglesWithNoRoomThatUsedALaidPoint": int(lk_.any(1).sum()), "ofThoseWhollyOfLaidPoints": int(lk_.all(1).sum()), "ofThoseAcrossCharts": int((lk_.all(1) & ~one_).sum()), "ofThoseLeftAsTheyLie": int((lk_.any(1) & ~go_).sum()), "pointsCopiedForThem": int(len(fm_laid))}
+    if len(fm_laid) and UW.get("copyForNoRoom", False):
+        cp_ = -np.ones(n, dtype=np.int64); cp_[fm_laid] = n + len(extra_of) + np.arange(len(fm_laid)); extra_of.extend(int(o) for o in fm_laid)
+        Fm[go_] = np.where(cp_[Fm[go_]] >= 0, cp_[Fm[go_]], Fm[go_])
+    lap("%s: triangles with no room: %s" % (name, json.dumps(noroom_rec)))
     src_of = np.r_[np.arange(n), np.array(extra_of, dtype=np.int64)]
     UV = np.tile(np.array([1 - 0.5 * pa / S, 1 - 0.5 * pa / S]), (len(src_of), 1))
     UV[slot] = uv
     # a triangle the ears' piece carries wound both ways is written again the other way round, on the same points
-    tw_ = Hd["twinned"][outer_t & ~allhid] if "twinned" in Hd else np.zeros(len(ind), dtype=bool)
+    tw_ = Hd["twinned"][lay_t] if "twinned" in Hd else np.zeros(len(ind), dtype=bool)
     tris = np.vstack([slot[ind], slot[ind[tw_]][:, ::-1], Fm])
     pos = Y[src_of]
     # facings: of the laid surface, one a place
@@ -2181,7 +2273,7 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     tris[rewound] = tris[rewound][:, [0, 2, 1]]
     wound = {"hairTrianglesWoundAgainstTheirFacingsRewound": int(rewound.sum()), "ofThoseWhollyOfTheHair": int((rewound & (partn[tris] == 6).all(1)).sum()), "otherTrianglesOfTheHeadWoundAgainstTheirFacings": int((against & ~hair_t).sum())}
     lap(f"{name} winding: " + json.dumps(wound))
-    rec = {"charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()), "roughnessPicture": S3, "roughnessBytes": len(rb_.getvalue()),
+    rec = {**({"hairlineRows": hr_rec} if hr_rec else {}), "unwrapping": {**away_rec, **noroom_rec, "islandsOfLaidSkinThatTakeNoRoom": isl_rec}, "charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()), "roughnessPicture": S3, "roughnessBytes": len(rb_.getvalue()),
            "drawnTimesAsWide": ss, "hairNormal": hair_normal, "texelsDrawn": texels_drawn, "texelsInTheEyeOpeningsOrBehindTheLips": n_hidden, "texelsLeftFlat": n_flat, "texelsOfTheNeckUnderTheCut": n_neck,
            "showingSkinOnHisSkin": {"how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
                                     "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {"middle": round(float(np.median(turn)), 2), "p95": round(float(np.percentile(turn, 95)), 2)},
