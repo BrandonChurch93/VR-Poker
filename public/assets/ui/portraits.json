@@ -2,19 +2,19 @@
   "heads": {
     "vince": {
       "file": "portrait-vince.png",
-      "sha256": "51a5f218f7f630fca8fbfbdb2b1dc602983f5e184233d46f0c523395eb437cc9",
+      "sha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
       "sources": [
         {
           "file": "public/assets/men/vince-head.film.glb",
-          "sha256": "51a5f218f7f630fca8fbfbdb2b1dc602983f5e184233d46f0c523395eb437cc9"
+          "sha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14"
         },
         {
           "file": "public/assets/men/vince-body.film.glb",
-          "sha256": "241d47ece3054ee99fb84e88e94d837c8f46678347ee66ce9d4f4103f2eae814"
+          "sha256": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861"
         }
       ],
       "commit": "f56bb9a6",
-      "renderedAt": "2026-12-06T12:57:34.903Z"
+      "renderedAt": "2026-12-06T16:28:46.097Z"
     },
     "donnie": {
       "file": "portrait-donnie.png",
@@ -26,27 +26,27 @@
         },
         {
           "file": "public/assets/men/donnie-body.film.glb",
-          "sha256": "ec249a432c981143650b04d26b1ac4a717660f5b787b1aaefbc0605e623f0368"
+          "sha256": "79a000a4b454f1f6228edcb9391fb0d1b9d96f9a3bfbc35cba44224a7d5b5f27"
         }
       ],
       "commit": "b60e7983",
-      "renderedAt": "2026-12-06T12:57:38.097Z"
+      "renderedAt": "2026-12-06T16:28:49.426Z"
     },
     "sal": {
       "file": "portrait-sal.png",
-      "sha256": "52bf55baddd3e1fa1aaacbc6066e45784930424584b5e87a42a65f3fa1e47fbf",
+      "sha256": "9ccb822f26e7dcd167d1411fc893890c57e43d764c3d917b6fa231aab67b6e2e",
       "sources": [
         {
           "file": "public/assets/men/sal-head.film.glb",
-          "sha256": "52bf55baddd3e1fa1aaacbc6066e45784930424584b5e87a42a65f3fa1e47fbf"
+          "sha256": "9ccb822f26e7dcd167d1411fc893890c57e43d764c3d917b6fa231aab67b6e2e"
         },
         {
           "file": "public/assets/men/sal-body.film.glb",
-          "sha256": "843f5a49f65838dc770736d2c9f3f3f26ee49bf61ff0d8f448ea29a4536a8f3d"
+          "sha256": "7b1f7f4053b60cb5615350281456692b1a6ec2a967b446bf2f74c613bbfcfc8f"
         }
       ],
       "commit": "efec0f75",
-      "renderedAt": "2026-12-06T12:57:31.705Z"
+      "renderedAt": "2026-12-06T16:28:42.811Z"
     }
   }
 }
