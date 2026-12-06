@@ -9,6 +9,7 @@
 import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, type Stage, type System, type Vec3, type World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
+import { wordTimesOf } from "../../../talk/captions";
 import { LINE } from "../../../talk/data";
 import { hasLineFile, sayLine } from "../../../talk/system";
 import { cardsOf, handOf } from "../../table/cards";
@@ -645,12 +646,56 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const acting = T < s.actionUntil && s.action !== "idle";
     const lookStream = ctx.random.stream(`${ch.unit}.look`);
     const second = ctx.clock.tickHz;
-    if (lookTo !== undefined && !(acting && safeActionOf(s.action).look)) {
+    // B1580 (5): Whenever a spoken line of his own is on (or about to start its letters) and he is not acting,
+    // the look holds the line's listener ("You" when none is named), from at least 10 ticks before the first
+    // letter (with head-turn lead so the head is already up by the first letter) to the last letter.
+    const ownLineLead = Math.max(10, ticksOf(ctx.config.faces.live.headDelaySeconds + ctx.config.faces.live.headSeconds, ctx));
+    const ownLineTarget = (): { target: string; until: number } | null => {
+      if (acting) return null;
+      const listenerOf = (lineId: string): string => {
+        const to = (LINE.get(lineId) as unknown as { to?: string } | undefined)?.to;
+        return to === "you" ? "You" : to && isMan(to) && to !== me ? to : "You";
+      };
+      const letterSpanOf = (lineId: string, startTick: number, endTick: number): { first: number; last: number } | null => {
+        const row = LINE.get(lineId);
+        if (!row || row.kind !== "line") return null;
+        const wt = wordTimesOf(lineId);
+        if (wt && wt.length > 0) {
+          return {
+            first: startTick + Math.round(wt[0].start * second),
+            last: startTick + Math.round(wt[wt.length - 1].end * second),
+          };
+        }
+        return { first: startTick, last: endTick };
+      };
+      if (s.lineId !== null) {
+        const span = letterSpanOf(s.lineId, s.lineSince, s.lineUntil);
+        if (span && T <= span.last && (T >= span.first - ownLineLead || s.lineId !== wasSaying)) {
+          return { target: listenerOf(s.lineId), until: Math.max(span.last, T + k) };
+        }
+      }
+      const nextMine = world.talk.coming.find((l) => l.speaker === me && l.cutTick === null);
+      if (nextMine) {
+        const span = letterSpanOf(nextMine.lineId, nextMine.startTick, nextMine.endTick);
+        if (span && T >= span.first - ownLineLead && T <= span.last) {
+          return { target: listenerOf(nextMine.lineId), until: Math.max(span.last, T + k) };
+        }
+      }
+      return null;
+    };
+    const ownLineLook = ownLineTarget();
+    if (ownLineLook) {
+      if (s.lookAt !== ownLineLook.target) {
+        look(s, ownLineLook.target, T, Math.max(k, ownLineLook.until - T), world, ctx, k);
+      } else if (s.lookUntil < ownLineLook.until) {
+        s.lookUntil = ownLineLook.until;
+      }
+    } else if (lookTo !== undefined && !(acting && safeActionOf(s.action).look)) {
       look(s, lookTo === me ? "cards" : lookTo, T, ticksOf(1.2 * ch.tempo, ctx), world, ctx, k);
     } else if (s.lineId !== null && s.lineId !== wasSaying && !acting) {
-      // He looks at the one he speaks to.
+      // Non-spoken line (sound/cue) starting: look at named listener if any.
       const to = (LINE.get(s.lineId) as unknown as { to?: string } | undefined)?.to;
-      const target = to === "you" ? "You" : to && isMan(to) && to !== me ? to : to === "himself" ? "cards" : null;
+      const target = to === "you" ? "You" : to && isMan(to) && to !== me ? to : null;
       if (target) look(s, target, T, s.lineUntil - T, world, ctx, k);
     } else if (T >= s.lookUntil && !acting) {
       // Nothing asks for his eyes: the speaker, the player when his hands are at work, his cards on his turn, the pot, another man.

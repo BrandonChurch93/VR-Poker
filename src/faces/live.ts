@@ -586,11 +586,11 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       // B1438 (2) / B1460 (2): mouthSmile 1.00 keeps film C6.21 corner rise >= 0.190 with mouthLowerDown 0.50.
       mouthSmileLeft: 1.00,
       mouthSmileRight: 1.00,
-      // B1527 (6): Vince laugh eyes >= 0.80 of F2's opening on both tiers with cheeks still raised (cheekSquint 0.50).
+      // B1580 (7)(b): Vince laugh eyeSquint sum 0.57 (0.37 hold + 0.20 pulse) with jawOpen 0.324.
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
-      eyeSquintLeft: 0.18,
-      eyeSquintRight: 0.18,
+      eyeSquintLeft: 0.37,
+      eyeSquintRight: 0.37,
       cheekSquintLeft: 0.32,
       cheekSquintRight: 0.32,
       browOuterUpLeft: 0.0,
@@ -603,8 +603,8 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerRight: 0.11,
     },
     pulse: {
-      // B1493 (4): Vince laugh peak jawOpen cut 0.36 -> 0.27 so chin drop stands within 15% of F2's (0.0948 IOD -> [0.0806, 0.1091] IOD) on both tiers.
-      jawOpen: 0.27,
+      // B1580 (7)(b): Vince laugh peak jawOpen 0.324 with eyeSquint 0.57 (0.37 hold + 0.20 pulse).
+      jawOpen: 0.324,
       // B1460 (2): Vince laugh mouthLowerDown raised to 0.50 (from 0.20; 0.80 not taken).
       mouthLowerDownLeft: 0.50,
       mouthLowerDownRight: 0.50,
@@ -612,8 +612,8 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       mouthUpperUpRight: 0.16,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
-      eyeSquintLeft: 0.10,
-      eyeSquintRight: 0.10,
+      eyeSquintLeft: 0.20,
+      eyeSquintRight: 0.20,
       cheekSquintLeft: 0.18,
       cheekSquintRight: 0.18,
     },
@@ -697,6 +697,13 @@ export const LAUGH_SHAKE_PITCH_LID_BY_MAN: Record<ManName, boolean> = {
   Sal: true,
   Vince: false,
   Donnie: true,
+};
+
+/** B1580 (1): Per-man lower-lid lift (`eyeSquint`) at performance laugh beats (`kind === "beat"`). */
+export const LAUGH_BEAT_SQUINT_BY_MAN: Record<ManName, { left: number; right: number }> = {
+  Sal: { left: 0.425, right: 0.350 },
+  Vince: { left: 0, right: 0 },
+  Donnie: { left: 0, right: 0 },
 };
 
 const DEFAULT_LAUGH_HOLD: Mix = LAUGH_MIX_BY_MAN.Sal.hold;

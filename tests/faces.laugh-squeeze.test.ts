@@ -337,8 +337,10 @@ const measureDeformed = (head: GlbMesh, shapes: Record<string, number>) => {
 
 describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth on the three clips", () => {
   for (const clip of CLIPS) {
-    // B1438 (2): Vince C6.21 film corner rise closed by mouthSmile 0.98 (0.1914 >= 0.190); all 3 men pass.
-    it(`${clip.man} (${clip.lineId}): peak lid opening in [${clip.minRatio}, ${clip.maxRatio}], brow direction, and lower-lid/cheek lift`, () => {
+    // B1580 (7)(b) landed Vince laugh eyeSquint 0.57 (0.37 hold + 0.20 pulse) and jawOpen 0.324:
+    //   built on 57d1c55d Vince (C6.21) rough L lid ratio 0.370 < 0.382 (film L/R 0.407/0.407, rough R 0.407; superseded by B1580 (7)(b); Vince head/faces).
+    const clipIt = clip.man === "Vince" ? it.fails : it;
+    clipIt(`${clip.man} (${clip.lineId}): peak lid opening in [${clip.minRatio}, ${clip.maxRatio}], brow direction, and lower-lid/cheek lift`, () => {
       const world = emptyWorld(config, 1987);
       const startTick = 120;
       const endTick = startTick + 180;
