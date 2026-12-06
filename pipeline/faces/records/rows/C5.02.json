@@ -2,19 +2,19 @@
  "id": "C5.02",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 2.5,
+ "frames": 151,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C5.02.timing.passed",
+  "file": "public/audio/opus/voice/C5.02.json",
+  "sha": "e19b01eccd142e09"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 3,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "Ohh",
    "sounds": "OW1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.266
+   "start": 0.262,
+   "end": 0.524
   },
   {
    "word": "Man",
    "sounds": "M AE1 N",
    "from": "dictionary",
-   "start": 0.391,
-   "end": 0.577
+   "start": 1.129,
+   "end": 1.431
   },
   {
    "word": "down",
    "sounds": "D AW1 N",
    "from": "dictionary",
-   "start": 0.639,
-   "end": 0.888
+   "start": 1.593,
+   "end": 2.258
   }
  ],
  "sounds": [
@@ -46,56 +46,56 @@
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.266
+   "start": 0.2,
+   "end": 0.524
   },
   {
    "word": 1,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.391,
-   "end": 0.439
+   "start": 1.067,
+   "end": 1.207
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.439,
-   "end": 0.529
+   "start": 1.207,
+   "end": 1.353
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.529,
-   "end": 0.577
+   "start": 1.353,
+   "end": 1.431
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.639,
-   "end": 0.69
+   "start": 1.531,
+   "end": 1.73
   },
   {
    "word": 2,
    "sound": "AW1",
    "closed": false,
    "teeth": false,
-   "start": 0.69,
-   "end": 0.829
+   "start": 1.73,
+   "end": 2.102
   },
   {
    "word": 2,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.829,
-   "end": 0.888
+   "start": 2.102,
+   "end": 2.258
   }
  ],
  "closures": 1,
@@ -104,7 +104,7 @@
  "wordless": [],
  "leanedOn": [
   "Ohh",
-  "down"
+  "Man"
  ],
  "mood": [
   [
@@ -115,5 +115,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C5.02.wav"
 }

@@ -2,19 +2,19 @@
  "id": "B6.08",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.8,
- "frames": 109,
+ "silent": false,
+ "seconds": 1.85,
+ "frames": 112,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B6.08.timing.passed",
+  "file": "public/audio/opus/voice/B6.08.json",
+  "sha": "78072ccec9d0c2a6"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "I've",
    "sounds": "AY1 V",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.298
+   "start": 0.141,
+   "end": 0.302
   },
   {
    "word": "had",
    "sounds": "HH AE1 D",
    "from": "dictionary",
-   "start": 0.352,
-   "end": 0.516
+   "start": 0.362,
+   "end": 0.512
   },
   {
    "word": "shorter",
    "sounds": "SH AO1 R T ER0",
    "from": "dictionary",
-   "start": 0.57,
-   "end": 0.951
+   "start": 0.664,
+   "end": 1.005
   },
   {
    "word": "marriages",
    "sounds": "M EH1 R IH0 JH IH0 Z",
    "from": "dictionary",
-   "start": 1.006,
-   "end": 1.496
+   "start": 1.066,
+   "end": 1.649
   }
  ],
  "sounds": [
@@ -53,31 +53,31 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.223
+   "start": 0.079,
+   "end": 0.246
   },
   {
    "word": 0,
    "sound": "V",
    "closed": false,
    "teeth": true,
-   "start": 0.223,
-   "end": 0.298
+   "start": 0.246,
+   "end": 0.302
   },
   {
    "word": 1,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.352,
-   "end": 0.377
+   "start": 0.362,
+   "end": 0.385
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.377,
+   "start": 0.385,
    "end": 0.472
   },
   {
@@ -86,103 +86,103 @@
    "closed": false,
    "teeth": false,
    "start": 0.472,
-   "end": 0.516
+   "end": 0.512
   },
   {
    "word": 2,
    "sound": "SH",
    "closed": false,
    "teeth": false,
-   "start": 0.57,
-   "end": 0.647
+   "start": 0.602,
+   "end": 0.733
   },
   {
    "word": 2,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.647,
-   "end": 0.762
+   "start": 0.733,
+   "end": 0.836
   },
   {
    "word": 2,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.762,
-   "end": 0.816
+   "start": 0.836,
+   "end": 0.884
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.816,
-   "end": 0.87
+   "start": 0.884,
+   "end": 0.933
   },
   {
    "word": 2,
    "sound": "ER0",
    "closed": false,
    "teeth": false,
-   "start": 0.87,
-   "end": 0.951
+   "start": 0.933,
+   "end": 1.005
   },
   {
    "word": 3,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.006,
-   "end": 1.061
+   "start": 1.066,
+   "end": 1.132
   },
   {
    "word": 3,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 1.061,
-   "end": 1.164
+   "start": 1.132,
+   "end": 1.255
   },
   {
    "word": 3,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 1.164,
-   "end": 1.213
+   "start": 1.255,
+   "end": 1.312
   },
   {
    "word": 3,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 1.213,
-   "end": 1.285
+   "start": 1.312,
+   "end": 1.399
   },
   {
    "word": 3,
    "sound": "JH",
    "closed": false,
    "teeth": false,
-   "start": 1.285,
-   "end": 1.354
+   "start": 1.399,
+   "end": 1.481
   },
   {
    "word": 3,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 1.354,
-   "end": 1.427
+   "start": 1.481,
+   "end": 1.567
   },
   {
    "word": 3,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 1.427,
-   "end": 1.496
+   "start": 1.567,
+   "end": 1.649
   }
  ],
  "closures": 1,
@@ -190,8 +190,8 @@
  "pastTop": 4,
  "wordless": [],
  "leanedOn": [
-  "shorter",
-  "marriages"
+  "I've",
+  "had"
  ],
  "mood": [
   [
@@ -204,5 +204,6 @@
   "4 values were past the top of a shape's range before they were kept inside it"
  ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B6.08.wav"
 }

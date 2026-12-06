@@ -1,0 +1,143 @@
+{
+ "id": "E5.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "E5.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "E5.04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[sharp, half laughing] [chuckles] Don't you dare.",
+ "scene": {
+  "file": "audio/voice/source/E5.04.take1.wav",
+  "start": 0,
+  "end": 3.04
+ },
+ "seconds": 3.04,
+ "words": {
+  "start": 1.52,
+  "end": 3.04
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "c": " ",
+   "start": 1.28,
+   "end": 1.52
+  },
+  {
+   "c": "D",
+   "start": 1.52,
+   "end": 1.573
+  },
+  {
+   "c": "o",
+   "start": 1.573,
+   "end": 1.627
+  },
+  {
+   "c": "n",
+   "start": 1.627,
+   "end": 1.68
+  },
+  {
+   "c": "'",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "c": "t",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "c": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "c": "y",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "c": "o",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "c": "u",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "c": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "c": "d",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "c": "a",
+   "start": 2.32,
+   "end": 2.427
+  },
+  {
+   "c": "r",
+   "start": 2.427,
+   "end": 2.533
+  },
+  {
+   "c": "e",
+   "start": 2.533,
+   "end": 2.64
+  },
+  {
+   "c": ".",
+   "start": 2.64,
+   "end": 3.04
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Don't",
+   "start": 1.52,
+   "end": 1.84
+  },
+  {
+   "w": "you",
+   "start": 1.92,
+   "end": 2.16
+  },
+  {
+   "w": "dare.",
+   "start": 2.24,
+   "end": 2.64
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "3dbefae5431a87b0",
+  "sound": {
+   "from": 0.02,
+   "to": 3.04
+  },
+  "firstWordAfterSound": 1.5
+ }
+}

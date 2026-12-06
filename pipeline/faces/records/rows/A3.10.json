@@ -2,19 +2,19 @@
  "id": "A3.10",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.93,
+ "frames": 57,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A3.10.timing.passed",
+  "file": "public/audio/opus/voice/A3.10.json",
+  "sha": "3dcd9681fdaf1c5a"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "Twenty",
    "sounds": "T W EH1 N T IY0",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.453
+   "start": 0.06,
+   "end": 0.36
   },
   {
    "word": "to",
    "sounds": "T UW1",
    "from": "dictionary",
-   "start": 0.515,
-   "end": 0.639
+   "start": 0.38,
+   "end": 0.48
   },
   {
    "word": "you",
    "sounds": "Y UW1",
    "from": "dictionary",
-   "start": 0.701,
-   "end": 0.888
+   "start": 0.54,
+   "end": 0.78
   }
  ],
  "sounds": [
@@ -46,80 +46,80 @@
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.129
+   "start": 0,
+   "end": 0.099
   },
   {
    "word": 0,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.129,
-   "end": 0.171
+   "start": 0.099,
+   "end": 0.133
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.171,
-   "end": 0.275
+   "start": 0.133,
+   "end": 0.217
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.275,
-   "end": 0.331
+   "start": 0.217,
+   "end": 0.262
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.331,
-   "end": 0.38
+   "start": 0.262,
+   "end": 0.301
   },
   {
    "word": 0,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 0.38,
-   "end": 0.453
+   "start": 0.301,
+   "end": 0.36
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.515,
-   "end": 0.555
+   "start": 0.38,
+   "end": 0.412
   },
   {
    "word": 1,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.555,
-   "end": 0.639
+   "start": 0.412,
+   "end": 0.48
   },
   {
    "word": 2,
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.701,
-   "end": 0.755
+   "start": 0.54,
+   "end": 0.609
   },
   {
    "word": 2,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.755,
-   "end": 0.888
+   "start": 0.609,
+   "end": 0.78
   }
  ],
  "closures": 0,
@@ -138,5 +138,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A3.10.wav"
 }

@@ -2,19 +2,19 @@
  "id": "C2.03",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 2.8,
- "frames": 169,
+ "silent": false,
+ "seconds": 3.55,
+ "frames": 214,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C2.03.timing.passed",
+  "file": "public/audio/opus/voice/C2.03.json",
+  "sha": "c727f29c013a4729"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 3,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,57 +22,57 @@
    "word": "Whoa",
    "sounds": "W OW1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.315
+   "start": 0.1,
+   "end": 0.381
   },
   {
    "word": "whoa",
    "sounds": "W OW1",
    "from": "dictionary",
-   "start": 0.433,
-   "end": 0.668
+   "start": 0.602,
+   "end": 0.923
   },
   {
    "word": "That's",
    "sounds": "DH AE1 T S",
    "from": "dictionary",
-   "start": 0.786,
-   "end": 1.139
+   "start": 1.364,
+   "end": 1.564
   },
   {
    "word": "a",
    "sounds": "AH0",
    "from": "dictionary",
-   "start": 1.197,
-   "end": 1.256
+   "start": 1.645,
+   "end": 1.695
   },
   {
    "word": "table",
    "sounds": "T EY1 B AH0 L",
    "from": "dictionary",
-   "start": 1.315,
-   "end": 1.609
+   "start": 1.785,
+   "end": 2.246
   },
   {
    "word": "not",
    "sounds": "N AA1 T",
    "from": "dictionary",
-   "start": 1.727,
-   "end": 1.903
+   "start": 2.367,
+   "end": 2.517
   },
   {
    "word": "a",
    "sounds": "AH0",
    "from": "dictionary",
-   "start": 1.962,
-   "end": 2.021
+   "start": 2.587,
+   "end": 2.637
   },
   {
    "word": "bathtub",
    "sounds": "B AE1 TH T AH0 B",
    "from": "dictionary",
-   "start": 2.08,
-   "end": 2.491
+   "start": 2.728,
+   "end": 3.41
   }
  ],
  "sounds": [
@@ -81,192 +81,192 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.136
+   "start": 0.038,
+   "end": 0.167
   },
   {
    "word": 0,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.136,
-   "end": 0.315
+   "start": 0.167,
+   "end": 0.381
   },
   {
    "word": 1,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.433,
-   "end": 0.489
+   "start": 0.54,
+   "end": 0.679
   },
   {
    "word": 1,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.489,
-   "end": 0.668
+   "start": 0.679,
+   "end": 0.923
   },
   {
    "word": 2,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.786,
-   "end": 0.87
+   "start": 1.302,
+   "end": 1.412
   },
   {
    "word": 2,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.87,
-   "end": 0.996
+   "start": 1.412,
+   "end": 1.483
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.996,
-   "end": 1.055
+   "start": 1.483,
+   "end": 1.516
   },
   {
    "word": 2,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 1.055,
-   "end": 1.139
+   "start": 1.516,
+   "end": 1.564
   },
   {
    "word": 3,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 1.197,
-   "end": 1.256
+   "start": 1.645,
+   "end": 1.695
   },
   {
    "word": 4,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.315,
-   "end": 1.356
+   "start": 1.785,
+   "end": 1.849
   },
   {
    "word": 4,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 1.356,
-   "end": 1.466
+   "start": 1.849,
+   "end": 2.022
   },
   {
    "word": 4,
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 1.466,
-   "end": 1.507
+   "start": 2.022,
+   "end": 2.086
   },
   {
    "word": 4,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 1.507,
-   "end": 1.568
+   "start": 2.086,
+   "end": 2.182
   },
   {
    "word": 4,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 1.568,
-   "end": 1.609
+   "start": 2.182,
+   "end": 2.246
   },
   {
    "word": 5,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.727,
-   "end": 1.774
+   "start": 2.367,
+   "end": 2.407
   },
   {
    "word": 5,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 1.774,
-   "end": 1.862
+   "start": 2.407,
+   "end": 2.482
   },
   {
    "word": 5,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.862,
-   "end": 1.903
+   "start": 2.482,
+   "end": 2.517
   },
   {
    "word": 6,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 1.962,
-   "end": 2.021
+   "start": 2.587,
+   "end": 2.637
   },
   {
    "word": 7,
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 2.08,
-   "end": 2.131
+   "start": 2.728,
+   "end": 2.812
   },
   {
    "word": 7,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 2.131,
-   "end": 2.24
+   "start": 2.812,
+   "end": 2.994
   },
   {
    "word": 7,
    "sound": "TH",
    "closed": false,
    "teeth": false,
-   "start": 2.24,
-   "end": 2.313
+   "start": 2.994,
+   "end": 3.114
   },
   {
    "word": 7,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 2.313,
-   "end": 2.364
+   "start": 3.114,
+   "end": 3.199
   },
   {
    "word": 7,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 2.364,
-   "end": 2.44
+   "start": 3.199,
+   "end": 3.326
   },
   {
    "word": 7,
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 2.44,
-   "end": 2.491
+   "start": 3.326,
+   "end": 3.41
   }
  ],
  "closures": 3,
@@ -276,7 +276,7 @@
  "leanedOn": [
   "Whoa",
   "whoa",
-  "That's",
+  "table",
   "bathtub"
  ],
  "mood": [
@@ -287,8 +287,10 @@
   ]
  ],
  "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s",
   "8 values were past the top of a shape's range before they were kept inside it"
  ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C2.03.wav"
 }

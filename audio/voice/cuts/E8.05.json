@@ -1,0 +1,208 @@
+{
+ "id": "E8.05",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.E8.m03",
+ "take": "rest.E8.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a plain report] He's puffing.",
+ "scene": {
+  "file": "audio/voice/source/rest.E8.m03.take1.wav",
+  "start": 0.15,
+  "end": 1.31
+ },
+ "seconds": 1.16,
+ "words": {
+  "start": 0.01,
+  "end": 0.908
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.041,
+   "end": 0.041
+  },
+  {
+   "c": "H",
+   "start": 0.041,
+   "end": 0.102
+  },
+  {
+   "c": "e",
+   "start": 0.102,
+   "end": 0.163
+  },
+  {
+   "c": "'",
+   "start": 0.163,
+   "end": 0.204
+  },
+  {
+   "c": "s",
+   "start": 0.204,
+   "end": 0.224
+  },
+  {
+   "c": " ",
+   "start": 0.224,
+   "end": 0.366
+  },
+  {
+   "c": "p",
+   "start": 0.366,
+   "end": 0.488
+  },
+  {
+   "c": "u",
+   "start": 0.488,
+   "end": 0.509
+  },
+  {
+   "c": "f",
+   "start": 0.509,
+   "end": 0.611
+  },
+  {
+   "c": "f",
+   "start": 0.611,
+   "end": 0.753
+  },
+  {
+   "c": "i",
+   "start": 0.753,
+   "end": 0.773
+  },
+  {
+   "c": "n",
+   "start": 0.773,
+   "end": 0.794
+  },
+  {
+   "c": "g",
+   "start": 0.794,
+   "end": 0.895
+  },
+  {
+   "c": ".",
+   "start": 0.895,
+   "end": 0.895
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He's",
+   "start": 0.041,
+   "end": 0.224
+  },
+  {
+   "w": "puffing.",
+   "start": 0.366,
+   "end": 0.895
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2507323f75ecd5e7",
+  "sound": {
+   "from": 0.03,
+   "to": 1.04
+  },
+  "firstWordAfterSound": 0.011,
+  "movedBy": {
+   "start": {
+    "w": "He's",
+    "by": 0.031,
+    "timing": 0.01,
+    "tool": 0.041
+   },
+   "end": {
+    "w": "He's",
+    "by": 0.106,
+    "timing": 0.33,
+    "tool": 0.224
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.002,
+   "end": 0.01
+  },
+  {
+   "c": "H",
+   "start": 0.01,
+   "end": 0.05
+  },
+  {
+   "c": "e",
+   "start": 0.05,
+   "end": 0.09
+  },
+  {
+   "c": "'",
+   "start": 0.09,
+   "end": 0.21
+  },
+  {
+   "c": "s",
+   "start": 0.21,
+   "end": 0.33
+  },
+  {
+   "c": " ",
+   "start": 0.33,
+   "end": 0.37
+  },
+  {
+   "c": "p",
+   "start": 0.37,
+   "end": 0.41
+  },
+  {
+   "c": "u",
+   "start": 0.41,
+   "end": 0.49
+  },
+  {
+   "c": "f",
+   "start": 0.49,
+   "end": 0.57
+  },
+  {
+   "c": "f",
+   "start": 0.57,
+   "end": 0.65
+  },
+  {
+   "c": "i",
+   "start": 0.65,
+   "end": 0.73
+  },
+  {
+   "c": "n",
+   "start": 0.73,
+   "end": 0.81
+  },
+  {
+   "c": "g",
+   "start": 0.81,
+   "end": 0.89
+  },
+  {
+   "c": ".",
+   "start": 0.89,
+   "end": 0.908
+  }
+ ]
+}

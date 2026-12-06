@@ -2,19 +2,19 @@
  "id": "D1.125",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.78,
+ "frames": 48,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.125.timing.passed",
+  "file": "public/audio/opus/voice/D1.125.json",
+  "sha": "1886e22e62cb1fc0"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Once",
    "sounds": "W AH1 N S",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.226,
+   "end": 0.472
   }
  ],
  "sounds": [
@@ -32,32 +32,32 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.121
+   "start": 0.164,
+   "end": 0.264
   },
   {
    "word": 0,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.121,
-   "end": 0.224
+   "start": 0.264,
+   "end": 0.358
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.224,
-   "end": 0.278
+   "start": 0.358,
+   "end": 0.409
   },
   {
    "word": 0,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.278,
-   "end": 0.347
+   "start": 0.409,
+   "end": 0.472
   }
  ],
  "closures": 0,
@@ -76,5 +76,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.125.wav"
 }

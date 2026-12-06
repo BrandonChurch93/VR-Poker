@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { TIMING, STATE, BY, SECOND_WAY, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, namedForSecondWay, namedRuleOf, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
 // @ts-expect-error a plain module with no types
 import { readAligned, firstWordGap, heldForItsWords, isRestCut } from "../pipeline/sound/timing.mjs";
 // @ts-expect-error a plain module with no types
@@ -335,6 +335,42 @@ describe("the second way: a hearing's word times place the words the tool could 
     expect(v.state).toBe(STATE.untimed);
   });
 
+  // The lead's rulings B1301 (2) and B1311 (2), Dec 5, 2026: the rows the forced aligner could not place are put to
+  // the hearing at no cost whatever their count of words. The rows are a list, and only the lead adds to it.
+  it("a row of two words the lead named is placed by a hearing; the same row not named stays on the service's times", () => {
+    const two = "Still you.";
+    const cameTwo = chars(two, 0.1, 0.08);
+    const badTwo = () => tool(two, 0.1, 0.08, 0.02).map((w, i, all) => (i === all.length - 1 ? { ...w, score: 0 } : w));
+    const heardTwo = [
+      { w: "Still", start: 0.1, end: 0.5 },
+      { w: "you.", start: 0.5, end: 0.86 },
+    ];
+    const s2 = sound(0.08, 0.95);
+    const hearings = [{ model: "small.en", words: heardTwo }];
+    const notNamed = timeRow(line(cameTwo), { words: badTwo() }, s2, TIMING, { hearings });
+    expect(notNamed.passed).toBe(false);
+    expect(notNamed.state).toBe(STATE.untimed);
+    const named = timeRow(line(cameTwo), { words: badTwo() }, s2, TIMING, { hearings, named: true });
+    expect(named.passed).toBe(true);
+    expect(named.state).toBe(STATE.second);
+    expect(named.secondWay).toEqual({ model: "small.en", rule: SECOND_WAY.named.rule, tried: ["small.en"] });
+    expect(named.wordTimes).toEqual(heardTwo);
+    expect(named.why).toContain(SECOND_WAY.named.rule);
+    // A named row whose hearing is not its words, one for one, stays not timed.
+    const other = timeRow(line(cameTwo), { words: badTwo() }, s2, TIMING, { hearings: [{ model: "small.en", words: [{ w: "Steel", start: 0.1, end: 0.5 }, heardTwo[1]] }], named: true });
+    expect(other.passed).toBe(false);
+    expect(other.state).toBe(STATE.untimed);
+  });
+
+  it("the named rows are the seven the hearing placed on Dec 5, 2026, and no other; D1.13 carries its own mail", () => {
+    expect(SECOND_WAY.named.rows).toEqual(["A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.13", "D1.17"]);
+    expect(SECOND_WAY.named.rule).toContain("B1301 (2)");
+    expect(namedRuleOf("A9.11")).toBe(SECOND_WAY.named.rule);
+    expect(namedRuleOf("D1.13")).toContain("B1315 (5)");
+    expect(namedForSecondWay("A9.11")).toBe(true);
+    expect(namedForSecondWay("A3.16")).toBe(false);
+  });
+
   it("a line of five words the tool is not sure of is placed by the first hearing that holds, and the row says so", () => {
     const v = timeRow(line(came), { words: badTool() }, snd, TIMING, { hearings: [{ model: "small.en", words: heardWords.slice(0, 3) }, { model: "medium.en", words: heardWords }] });
     expect(v.passed).toBe(true);
@@ -387,7 +423,24 @@ describe("the second way: a hearing's word times place the words the tool could 
 
   it("the two rows the lead names ship their wordless start, and no other row's times are written by this rule", () => {
     const withStart = readdirSync("audio/voice/cuts").filter((n) => n.endsWith(".json")).map((n) => JSON.parse(readFileSync(`audio/voice/cuts/${n}`, "utf8"))).filter((c) => c.timing?.wordlessStart);
-    expect(withStart.map((c) => c.id).sort()).toEqual(["C4.05", "D2.41"]);
+    expect(withStart.map((c) => c.id).sort()).toEqual(["C4.05", "C6.04", "D2.41"]);
+    // The way is held to the ids of the code's list, each with the number of the lead's mail that put it there
+    // (B1082 (2): "No row joins the list without a number of mine"). C6.04 was bought Dec 5, 2026, 2:28 PM MT, and
+    // the tool wrote its wordless start before any mail named it: this owner's fault, told; B1082 (1) said yes.
+    expect(WORDLESS_START.rows).toEqual([{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }]);
+    const asked = new Set(["C4.05", "C6.04", "D2.38"]);
+    expect(mayHaveWordlessStart("C4.05", asked)).toBe(true);
+    expect(mayHaveWordlessStart("C6.04", asked)).toBe(true);
+    expect(mayHaveWordlessStart("D2.38", asked)).toBe(false); // asked for by the script, not named by the lead
+    expect(mayHaveWordlessStart("D2.41", asked)).toBe(false); // named by the lead, not asked for by the script
+    expect(wordlessRuleOf("C4.05")).toBe(WORDLESS_START.rule);
+    expect(wordlessRuleOf("C6.04")).toContain("B1082 (1)");
+    expect(wordlessRuleOf("D2.38")).toBeNull();
+    const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8"));
+    const inList = Object.entries(list.items as Record<string, { timing?: { wordlessStart?: unknown } }>).filter(([, e]) => e.timing?.wordlessStart).map(([id]) => id).sort();
+    expect(inList).toEqual(["C4.05", "C6.04", "D2.41"]);
+    expect(withStart.find((c) => c.id === "C6.04").timing.wordlessStart.rule).toContain("B1082 (1)");
+    expect(withStart.find((c) => c.id === "C4.05").timing.wordlessStart.rule).toBe(WORDLESS_START.rule);
     const syllables: string[] = JSON.parse(readFileSync("config/showcase.json", "utf8")).elevenlabs.checks.sameWords.wordless.syllables;
     const items = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")).items;
     for (const c of withStart) {

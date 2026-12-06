@@ -2,19 +2,19 @@
  "id": "D2.32",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.85,
+ "frames": 52,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.32.timing.passed",
+  "file": "public/audio/opus/voice/D2.32.json",
+  "sha": "168ac88091f73393"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Why",
    "sounds": "W AY1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.182,
+   "end": 0.668
   }
  ],
  "sounds": [
@@ -32,16 +32,16 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.128
+   "start": 0.12,
+   "end": 0.299
   },
   {
    "word": 0,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.128,
-   "end": 0.28
+   "start": 0.299,
+   "end": 0.668
   }
  ],
  "closures": 0,
@@ -60,5 +60,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.32.wav"
 }

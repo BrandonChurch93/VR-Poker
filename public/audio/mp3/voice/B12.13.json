@@ -1,0 +1,259 @@
+{
+ "id": "B12.13",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.B12.m03",
+ "take": "rest.B12.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[shouting, overjoyed] Yes! Pal, you're driving me home!",
+ "scene": {
+  "file": "audio/voice/source/rest.B12.m03.take1.wav",
+  "start": 3.8,
+  "end": 6.94
+ },
+ "seconds": 3.14,
+ "words": {
+  "start": 0.2,
+  "end": 3.253
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.181,
+   "end": 0.181
+  },
+  {
+   "c": "Y",
+   "start": 0.181,
+   "end": 0.382
+  },
+  {
+   "c": "e",
+   "start": 0.382,
+   "end": 0.463
+  },
+  {
+   "c": "s",
+   "start": 0.463,
+   "end": 0.503
+  },
+  {
+   "c": "!",
+   "start": 0.503,
+   "end": 0.503
+  },
+  {
+   "c": " ",
+   "start": 0.503,
+   "end": 1.027
+  },
+  {
+   "c": "P",
+   "start": 1.027,
+   "end": 1.228
+  },
+  {
+   "c": "a",
+   "start": 1.228,
+   "end": 1.248
+  },
+  {
+   "c": "l",
+   "start": 1.248,
+   "end": 1.268
+  },
+  {
+   "c": ",",
+   "start": 1.268,
+   "end": 1.268
+  },
+  {
+   "c": " ",
+   "start": 1.268,
+   "end": 1.61
+  },
+  {
+   "c": "y",
+   "start": 1.61,
+   "end": 1.651
+  },
+  {
+   "c": "o",
+   "start": 1.651,
+   "end": 1.671
+  },
+  {
+   "c": "u",
+   "start": 1.671,
+   "end": 1.731
+  },
+  {
+   "c": "'",
+   "start": 1.731,
+   "end": 1.771
+  },
+  {
+   "c": "r",
+   "start": 1.771,
+   "end": 1.791
+  },
+  {
+   "c": "e",
+   "start": 1.791,
+   "end": 1.832
+  },
+  {
+   "c": " ",
+   "start": 1.832,
+   "end": 1.872
+  },
+  {
+   "c": "d",
+   "start": 1.872,
+   "end": 1.912
+  },
+  {
+   "c": "r",
+   "start": 1.912,
+   "end": 2.053
+  },
+  {
+   "c": "i",
+   "start": 2.053,
+   "end": 2.113
+  },
+  {
+   "c": "v",
+   "start": 2.113,
+   "end": 2.174
+  },
+  {
+   "c": "i",
+   "start": 2.174,
+   "end": 2.194
+  },
+  {
+   "c": "n",
+   "start": 2.194,
+   "end": 2.234
+  },
+  {
+   "c": "g",
+   "start": 2.234,
+   "end": 2.254
+  },
+  {
+   "c": " ",
+   "start": 2.254,
+   "end": 2.315
+  },
+  {
+   "c": "m",
+   "start": 2.315,
+   "end": 2.375
+  },
+  {
+   "c": "e",
+   "start": 2.375,
+   "end": 2.395
+  },
+  {
+   "c": " ",
+   "start": 2.395,
+   "end": 2.496
+  },
+  {
+   "c": "h",
+   "start": 2.496,
+   "end": 2.758
+  },
+  {
+   "c": "o",
+   "start": 2.758,
+   "end": 2.798
+  },
+  {
+   "c": "m",
+   "start": 2.798,
+   "end": 2.838
+  },
+  {
+   "c": "e",
+   "start": 2.838,
+   "end": 3.019
+  },
+  {
+   "c": "!",
+   "start": 3.019,
+   "end": 3.019
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Yes!",
+   "start": 0.181,
+   "end": 0.503
+  },
+  {
+   "w": "Pal,",
+   "start": 1.027,
+   "end": 1.268
+  },
+  {
+   "w": "you're",
+   "start": 1.61,
+   "end": 1.832
+  },
+  {
+   "w": "driving",
+   "start": 1.872,
+   "end": 2.254
+  },
+  {
+   "w": "me",
+   "start": 2.315,
+   "end": 2.395
+  },
+  {
+   "w": "home!",
+   "start": 2.496,
+   "end": 3.019
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d98eda4ec5effabd",
+  "sound": {
+   "from": 0.03,
+   "to": 3.05
+  },
+  "firstWordAfterSound": 0.151,
+  "movedBy": {
+   "start": {
+    "w": "me",
+    "by": 0.045,
+    "timing": 2.36,
+    "tool": 2.315
+   },
+   "end": {
+    "w": "home!",
+    "by": 0.221,
+    "timing": 3.24,
+    "tool": 3.019
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "home!"
+  ]
+ }
+}

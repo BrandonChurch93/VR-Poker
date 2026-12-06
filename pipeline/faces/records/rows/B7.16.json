@@ -2,19 +2,19 @@
  "id": "B7.16",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.733,
- "frames": 105,
+ "silent": false,
+ "seconds": 2.28,
+ "frames": 138,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B7.16.timing.passed",
+  "file": "public/audio/opus/voice/B7.16.json",
+  "sha": "7311b0b22bb4cf5d"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,50 +22,50 @@
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.134
+   "start": 0.101,
+   "end": 0.151
   },
   {
    "word": "saw",
    "sounds": "S AO1",
    "from": "dictionary",
-   "start": 0.188,
-   "end": 0.35
+   "start": 0.242,
+   "end": 0.424
   },
   {
    "word": "what",
    "sounds": "W AH1 T",
    "from": "dictionary",
-   "start": 0.404,
-   "end": 0.62
+   "start": 0.504,
+   "end": 0.654
   },
   {
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 0.674,
-   "end": 0.728
+   "start": 0.686,
+   "end": 0.736
   },
   {
    "word": "saw",
    "sounds": "S AO1",
    "from": "dictionary",
-   "start": 0.782,
-   "end": 0.944
+   "start": 0.827,
+   "end": 1.09
   },
   {
    "word": "I'm",
    "sounds": "AY1 M",
    "from": "dictionary",
-   "start": 1.052,
-   "end": 1.213
+   "start": 1.755,
+   "end": 1.855
   },
   {
    "word": "out",
    "sounds": "AW1 T",
    "from": "dictionary",
-   "start": 1.267,
-   "end": 1.429
+   "start": 1.977,
+   "end": 2.078
   }
  ],
  "sounds": [
@@ -74,104 +74,104 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.134
+   "start": 0.039,
+   "end": 0.151
   },
   {
    "word": 1,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.188,
-   "end": 0.253
+   "start": 0.242,
+   "end": 0.315
   },
   {
    "word": 1,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.253,
-   "end": 0.35
+   "start": 0.315,
+   "end": 0.424
   },
   {
    "word": 2,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.404,
-   "end": 0.45
+   "start": 0.504,
+   "end": 0.536
   },
   {
    "word": 2,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.45,
-   "end": 0.566
+   "start": 0.536,
+   "end": 0.617
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.566,
-   "end": 0.62
+   "start": 0.617,
+   "end": 0.654
   },
   {
    "word": 3,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.674,
-   "end": 0.728
+   "start": 0.686,
+   "end": 0.736
   },
   {
    "word": 4,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.782,
-   "end": 0.846
+   "start": 0.827,
+   "end": 0.932
   },
   {
    "word": 4,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.846,
-   "end": 0.944
+   "start": 0.932,
+   "end": 1.09
   },
   {
    "word": 5,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 1.052,
-   "end": 1.165
+   "start": 1.693,
+   "end": 1.825
   },
   {
    "word": 5,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.165,
-   "end": 1.213
+   "start": 1.825,
+   "end": 1.855
   },
   {
    "word": 6,
    "sound": "AW1",
    "closed": false,
    "teeth": false,
-   "start": 1.267,
-   "end": 1.386
+   "start": 1.977,
+   "end": 2.051
   },
   {
    "word": 6,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.386,
-   "end": 1.429
+   "start": 2.051,
+   "end": 2.078
   }
  ],
  "closures": 1,
@@ -179,8 +179,8 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "what",
-  "out"
+  "saw",
+  "I'm"
  ],
  "mood": [
   [
@@ -189,7 +189,10 @@
    0.6
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+ ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B7.16.wav"
 }

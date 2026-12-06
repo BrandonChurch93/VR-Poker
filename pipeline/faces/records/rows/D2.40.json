@@ -2,19 +2,19 @@
  "id": "D2.40",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.4,
- "frames": 85,
+ "silent": false,
+ "seconds": 1.36,
+ "frames": 83,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.40.timing.passed",
+  "file": "public/audio/opus/voice/D2.40.json",
+  "sha": "7642b666a98b8b7e"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "I'd",
    "sounds": "AY1 D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.233
+   "start": 0.101,
+   "end": 0.264
   },
   {
    "word": "like",
    "sounds": "L AY1 K",
    "from": "dictionary",
-   "start": 0.284,
-   "end": 0.488
+   "start": 0.304,
+   "end": 0.467
   },
   {
    "word": "to",
    "sounds": "T UW1",
    "from": "dictionary",
-   "start": 0.539,
-   "end": 0.64
+   "start": 0.548,
+   "end": 0.648
   },
   {
    "word": "meet",
    "sounds": "M IY1 T",
    "from": "dictionary",
-   "start": 0.691,
-   "end": 0.895
+   "start": 0.71,
+   "end": 0.913
   },
   {
    "word": "her",
    "sounds": "HH ER1",
    "from": "dictionary",
-   "start": 0.946,
-   "end": 1.099
+   "start": 0.995,
+   "end": 1.177
   }
  ],
  "sounds": [
@@ -60,96 +60,96 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.192
+   "start": 0.039,
+   "end": 0.22
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.192,
-   "end": 0.233
+   "start": 0.22,
+   "end": 0.264
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.284,
-   "end": 0.327
+   "start": 0.304,
+   "end": 0.339
   },
   {
    "word": 1,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.327,
-   "end": 0.444
+   "start": 0.339,
+   "end": 0.432
   },
   {
    "word": 1,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.444,
-   "end": 0.488
+   "start": 0.432,
+   "end": 0.467
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.539,
-   "end": 0.571
+   "start": 0.548,
+   "end": 0.58
   },
   {
    "word": 2,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.571,
-   "end": 0.64
+   "start": 0.58,
+   "end": 0.648
   },
   {
    "word": 3,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.691,
-   "end": 0.746
+   "start": 0.71,
+   "end": 0.764
   },
   {
    "word": 3,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.746,
-   "end": 0.848
+   "start": 0.764,
+   "end": 0.866
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.848,
-   "end": 0.895
+   "start": 0.866,
+   "end": 0.913
   },
   {
    "word": 4,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.946,
-   "end": 0.978
+   "start": 0.995,
+   "end": 1.033
   },
   {
    "word": 4,
    "sound": "ER1",
    "closed": false,
    "teeth": false,
-   "start": 0.978,
-   "end": 1.099
+   "start": 1.033,
+   "end": 1.177
   }
  ],
  "closures": 1,
@@ -168,5 +168,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.40.wav"
 }
