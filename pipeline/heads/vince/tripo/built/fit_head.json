@@ -2278,8 +2278,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3523008,
-    "sha256": "f4e105161082d3adabbed3e3fbc2845066b72c42cb6cb7c16bb6d9539404be5b",
+    "bytes": 3454320,
+    "sha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
     "points": 7812,
     "triangles": 13522,
     "draws": 4,
@@ -3256,26 +3256,26 @@
     "colourPicture": 1024,
     "colourBytes": 109081,
     "normalPicture": 1024,
-    "normalBytes": 1302048,
+    "normalBytes": 1116429,
     "roughnessPicture": 0,
     "roughnessBytes": 0,
     "drawnTimesAsWide": 3,
     "hairNormal": null,
     "texelsDrawn": 4895770,
     "texelsInTheEyeOpeningsOrBehindTheLips": 42591,
-    "texelsLeftFlat": 78148,
+    "texelsLeftFlat": 78156,
     "texelsOfTheNeckUnderTheCut": 199808,
     "showingSkinOnHisSkin": {
      "how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
      "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {
       "middle": 6.46,
-      "p95": 32.86
+      "p95": 32.85
      },
      "turnFromThisNetsShadedFacingToHisShadedFacingDegrees": {
-      "middle": 0.45,
-      "p95": 4.83,
-      "most": 125.66,
-      "read": 426705
+      "middle": 0.36,
+      "p95": 2.22,
+      "most": 87.49,
+      "read": 426700
      },
      "hisRoughnessMean": 0.3715,
      "hisMetalMean": 0.0771
