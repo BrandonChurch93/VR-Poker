@@ -738,6 +738,69 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
   );
 
   it(
+    "a carry across the other hand (the lead's B1382, 7): a stack and the keys carried by the left hand to a place on the right hand's side, held there, let go and the hand back: no wrist steps over 36.67 mm in any tick",
+    () => {
+      HOVER.onArm = true;
+      BOUND.on = true;
+      const feltY = config.seat.tableHeightM;
+      // MEASURED before the round way (src/hands/sources/mouse.ts, roundTo), the largest step of a wrist in these
+      // rows, in this order: 169.0, 169.5, 166.9, 322.7 and 122.7 mm
+      const places: [string, number, number][] = [
+        ["stack", 0.44, 0],
+        ["keys", 0.44, 0],
+        ["stack", 0.3, 0.2],
+        ["keys", 0.2, 0.3],
+        ["stack", 0.15, 0.45],
+      ];
+      let emptyTop = 0;
+      let nearest = Infinity;
+      for (const side of HAND_SIDES) {
+        for (const [what, px, pz] of places) {
+          const b = bench(side);
+          const id =
+            what === "keys"
+              ? tablePort.all(b.world).find((s) => s.kind === "keys")!.id
+              : ownThings(b)[0];
+          const by = b.take(id);
+          const say = `mouse on the ${side} hand, ${id} in the ${by} hand, across to (${px}, ${pz})`;
+          expect(by, `${say}: taken`).toBe("left");
+          b.mark();
+          const apart = () => {
+            nearest = Math.min(
+              nearest,
+              dist(b.world.hands.left.wrist.p, b.world.hands.right.wrist.p),
+            );
+          };
+          expect(
+            b.to([px, feltY, pz], 0.0001),
+            `${say}: the place is in the frame`,
+          ).toBe(true);
+          for (let i = 0; i < 90; i++) {
+            b.step(1);
+            apart();
+          }
+          b.mouse.push(b.world.tick, { type: "up" });
+          for (let i = 0; i < 200; i++) {
+            b.step(1);
+            apart();
+          }
+          expect(b.holder(id), `${say}: let go`).toBeNull();
+          const big = b.bigStep();
+          expect(
+            big.mm,
+            `${say}: the largest step of a wrist, mm (the ${big.side} wrist at tick ${big.tick}, in it ${big.holds})`,
+          ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+          emptyTop = Math.max(emptyTop, b.emptyTop());
+        }
+      }
+      console.log(
+        `a carry across the other hand, MEASURED: ${HAND_SIDES.length * places.length} rows, no wrist step over ${REACH_STEP_MM.toFixed(2)} mm; NOT HELD here: an empty wrist stood as high as ${emptyTop.toFixed(4)} m and the wrists came as near as ${nearest.toFixed(4)} m`,
+      );
+    },
+    LONG,
+  );
+
+  it(
     "the last stroke, a card (B1319, 2 c): a card of his held fan, taken by the other hand and let go over a place past the bound, comes to rest within 10 mm of the pointer's place; the fan's hand brings the card within the taking hand's reach, and no wrist goes past the bound",
     () => {
       HOVER.onArm = true;

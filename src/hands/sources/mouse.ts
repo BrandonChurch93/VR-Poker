@@ -414,6 +414,33 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   /** The wrists are kept this far apart, metres. */
   const APART_M = 0.2;
+  /**
+   * From `from` toward `to`, a place `r` from `o`, round `o` at `r` from it: the farthest place on that way no more
+   * than `most` from `from`. A hand that is inside `r` by more than `most` goes straight out, `most` of the way.
+   */
+  const roundTo = (from: Vec3, to: Vec3, o: Vec3, r: number, most: number): Vec3 => {
+    const f = sub(from, o);
+    const a = len(f) > 1e-6 ? norm(f) : ([0, 1, 0] as Vec3);
+    const b = norm(sub(to, o));
+    const angle = Math.acos(clamp(dot(a, b), -1, 1));
+    // straight across from each other: round by the side the hand is on, else by the near side of the table
+    const side: Vec3 = Math.sin(angle) > 1e-6 ? b : norm(cross(a, Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [0, 0, 1]));
+    const whole = Math.sin(angle) > 1e-6 ? angle : Math.PI / 2;
+    const at = (share: number): Vec3 => {
+      const d = norm(add(scale(a, Math.sin((1 - share) * whole)), scale(side, Math.sin(share * whole))));
+      return add(o, scale(d, r));
+    };
+    const start = at(0);
+    if (dist(start, from) > most) return add(from, scale(norm(sub(start, from)), most));
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 20; i++) {
+      const mid = (lo + hi) / 2;
+      if (dist(at(mid), from) <= most) lo = mid;
+      else hi = mid;
+    }
+    return at(lo);
+  };
   /** A hair outside that (tidy3 again): a kept place is not put out again, and the other hand, which keeps off this one in its turn, is not pushed from where it rests. */
   const KEEP_M = APART_M + 4e-6;
   const clearOfIt = (p: Vec3, o: Vec3) => dist(p, o) >= APART_M + 2e-6;
@@ -1080,10 +1107,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const on = hoverStep(side, next, clearOf);
       const over = hoverOver(world, on, h.q);
       next = hoverStep(side, over === on ? on : offStep(h.p, over), clearOf);
+      // (and no farther than a tick's top step: MEASURED before this, the left hand that had laid a stack at
+      // (0.15, 0.45), 0.18 m from the right wrist, turned idle there and stepped 117.0 mm to the keep-off's edge)
+      if (dist(next, h.p) > top) next = add(h.p, scale(norm(sub(next, h.p)), top));
     } else if (h.mode !== "watch" && h.mode !== "latched" && h.mode !== "press" && dist(next, o.p) < apart) {
       // on its way past the other hand: over it, never through it
       const out = sub(next, o.p);
-      next = add(o.p, scale(norm([out[0], Math.abs(out[1]) + 0.03, out[2]]), apart));
+      const over = add(o.p, scale(norm([out[0], Math.abs(out[1]) + 0.03, out[2]]), apart));
+      // ROUND IT, NOT ACROSS IT IN ONE TICK (the lead's B1382, 7: no wrist step over 36.67 mm). The place over the
+      // other wrist is the mirror of a place under it. MEASURED before this, real table, seed 2, the bound on: the
+      // left hand carried a stack toward (0.44, 0) and came to the right wrist's 0.2 m from 63 mm under it, and
+      // stepped 156.3 mm up in one tick; let go and on its way back it stepped 44.0, 41.8 and 38.1 mm; the right
+      // hand at rest, the left passing 67 mm over it, stepped 169.0 mm up in one tick. So a place over it that is
+      // farther than a tick's top step is gone toward round the 0.2 m, a top step at a time.
+      next = dist(over, h.p) <= top + 1e-9 ? over : roundTo(h.p, over, o.p, apart, top);
     }
     // THE BOUND (rulings B1286, 2 and 3; B1295, 3 (i)): a hand that carries, or goes on after a throw, is asked no
     // farther from its shoulder than the arm and the lean. A carried thing with a way of its own is let go as the
