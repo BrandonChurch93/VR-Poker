@@ -1053,3 +1053,13 @@ picture of its own (a die) is left.
   failures 0, skips 0. The first run of step A and of B1305 (3) on merge 8 as well.
 - Pushed 06:08 UTC as the merge 852021ea9fa9cba91fab2292646bed757d8768ac (parents the notes e86add97 and
   229e9a2e; the tree differs from 229e9a2e's by this file alone; tsc 0). Named to the joiner in B446's form.
+- Drawn 06:08 to 06:38 UTC from the heads' f9299b35 (still the newest at 06:08 UTC): before = the scratch
+  7306ee13104f39400d5f34b2139f26cde0ece703 (+ a01c3062), after = the scratch
+  4df212471ecaede1eb2a20c7b4aea01a0c96a3e9 (+ 852021ea); never pushed. 0 draws added: the one-of-each frame
+  98 draws / 197,066 triangles before and after (the shop's own 10 draws / 14,678 both); the held card's frame
+  (seat3x, shop.card.in-hand frame 290, rough) 68 calls / 153,365 triangles before and after.
+- Seen in the rough pictures at 3 times (right hand holding): before, the ring lies behind the fourth tile of the
+  first row and the band is bare; after, the rule runs under the grid from the first tile's left edge to the
+  fourth's right edge and the ring stands under it at the right, its left edge behind the holding hand's second
+  fingertip, its lower edge over the border's lines; in the big view the same ring at the same place, under BACK,
+  right of the fingertips, no rule.
