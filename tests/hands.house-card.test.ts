@@ -12,7 +12,7 @@ import { makeSystems } from "../src/core/systems";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../src/core/world";
 import { HAND_SIDES } from "../src/core/world";
 import { gripFor } from "../src/hands/grips";
-import { dist } from "../src/hands/math";
+import { dist, rot } from "../src/hands/math";
 import { mouseHands, mouseKeys } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 import { kindOf } from "../src/scenes/table/index";
@@ -196,6 +196,12 @@ describe("the house card in the hand", () => {
         dist(tablePort.shape(world, id)!.p, lay),
         `${side}: the card is back where it lay, metres`,
       ).toBeLessThanOrEqual(0.03);
+      // laid square to his seat, as it lay: its long side across him (a card laid turned lies over the ranking card's edge)
+      const long = rot(tablePort.shape(world, id)!.q, [0, 0, 1]);
+      expect(
+        Math.abs((Math.atan2(long[0], long[2]) * 180) / Math.PI),
+        `${side}: the card laid back is turned off square, degrees`,
+      ).toBeLessThanOrEqual(0.5);
       // the lead's B1382 (5): a carry by the left hand as well as by the right
       expect(
         [...by].sort(),

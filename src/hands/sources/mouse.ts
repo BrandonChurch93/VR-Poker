@@ -17,7 +17,7 @@ import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose,
 import type { TablePort, ThingShape } from "../port";
 import { BOUND, STROKE_BACK } from "../reach";
 import { jointsOf, pinchPointLocal, qFacing } from "../skeleton";
-import { SLEEVE, shoulderOf } from "../sleeve";
+import { SLEEVE, elbowFor, shoulderOf } from "../sleeve";
 import { handsTuning as T } from "../tuning";
 
 export const mouseKeys = keys;
@@ -344,8 +344,43 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (turn === "men") return showPose(side, c, grip);
     const a = h.sendTo ?? aim();
     const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : 0.03 + h.lift + (turn === "up" ? 0.03 : 0));
-    return carryPose(side, c, shape, [a[0], y, a[2]], turn);
+    const pose = carryPose(side, c, shape, [a[0], y, a[2]], turn);
+    if (!onFelt || shape.kind !== "house_card" || turn !== "down") return pose;
+    // THE HOUSE CARD IS LAID SQUARE TO HIS SEAT. The hand's turn is along the line from its shoulder to the place, and
+    // the card lies as the hand is turned. MEASURED before this (tests/hands.house-card.test.ts): the right hand
+    // laid it at (-0.22, 0.24) turned 32.46 degrees, the left laid it back at its own place (0.055, 0.29) turned
+    // 22.67 degrees the other way, where it had lain at 0; on a table whose things slide off the ranking card
+    // (things.ts, slipOffCard) the card so turned lay over the ranking card's edge and slid 35 mm. So the hand that
+    // lays it turns about the upright line through the card's middle until the card's long side lies across him; the
+    // card's middle stays where it was asked. It turns no farther than the wrist bends LAY_SQUARE_BEND_DEG off the
+    // forearm's line (sleeve.ts, elbowFor): MEASURED, square at its own place bends the left wrist 37.9 degrees and
+    // the right 30.5 (18.4 and 19.7 with no turn); square at (-0.22, 0.24) would bend the right 68.5, so there the
+    // card is laid part of the way to square.
+    const at: Vec3 = [a[0], y, a[2]];
+    const f = rot(qMul(pose.q, grip.thingInHand.q), [0, 0, 1]);
+    const off = Math.atan2(f[0], f[2]);
+    const turned = (share: number): HandPose => {
+      const q = qMul(qAxis([0, 1, 0], -off * share), pose.q);
+      return { ...pose, q, p: wristFor(q, grip.thingInHand.p, at) };
+    };
+    const bend = (to: HandPose): number => (Math.acos(clamp(dot(rot(to.q, [0, 0, 1]), norm(sub(elbowFor(side, { p: to.p, q: to.q }).elbow, to.p))), -1, 1)) * 180) / Math.PI;
+    let share = 1;
+    if (bend(turned(1)) > LAY_SQUARE_BEND_DEG) {
+      if (bend(pose) > LAY_SQUARE_BEND_DEG) return pose;
+      let lo = 0;
+      let hi = 1;
+      for (let i = 0; i < 12; i++) {
+        const mid = (lo + hi) / 2;
+        if (bend(turned(mid)) > LAY_SQUARE_BEND_DEG) hi = mid;
+        else lo = mid;
+      }
+      share = lo;
+    }
+    const to = turned(share);
+    return { ...to, q: tidyQ(to.q), p: tidy3(to.p) };
   };
+  /** The most the wrist bends off the forearm's line, as the arm is solved, for a hand turned to lay the house card square, degrees. */
+  const LAY_SQUARE_BEND_DEG = 40;
   const hover = (side: HandSide): HandPose => {
     const a = aim();
     const q = reachTurn(side, c, a);
