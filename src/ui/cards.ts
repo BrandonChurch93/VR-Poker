@@ -188,8 +188,9 @@ export const handNameSize = (name: string): { widthCaps: number; heightCaps: num
 /** The hand's name under the player's fan ("Two pair") or refusal plate: understated matte dark strip with generous side margins. */
 export const handNameCard = (name: string, capPx: number, standIn = false): WordCard => {
   const rows = handNameRows(name);
-  const edgeY = edgePx("soft", capPx);
-  const edgeX = edgeY + Math.round(capPx * 0.75);
+  // B1199 (4): tighten inner margin so refusal tag letters match the speech box's cap size without growing the plate footprint.
+  const edgeY = Math.max(4, Math.round(edgePx("soft", capPx) * 0.75));
+  const edgeX = edgeY + Math.round(capPx * 0.55);
   const wordsWidth = Math.ceil(rows.reduce((best, r) => Math.max(best, measureText(r, capPx)), 0));
   const width = edgeX * 2 + wordsWidth;
   const height = edgeY * 2 + Math.max(1, rows.length) * linePitchPx(capPx);
