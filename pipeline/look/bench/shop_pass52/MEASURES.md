@@ -1608,3 +1608,37 @@ Free disk 2,768 MB. No picture drawn. Heads' hash: none drawn from.
   trees is UNKNOWN (the tree carries main 3cef1fe7 and the table's branch; not read). Neither is on the join's tip.
 - capnights.ts (a6f5d440, the tool alone) now writes which answer the engine asked: the table's own, none, or the
   tool's stand-in.
+
+## 4:16 AM MT, Dec 6 — B1427: the take-off's commit and its test, B12.04's commit, the pinned chains read
+
+Free disk 2,705 MB. No picture drawn. Heads' hash: none drawn from; the merges below are with the heads' 75462fa5.
+
+- MEASURED, the cap's line b7175acc merged with fd6285a4 (a77c16b3, clean): tsc 0; the three whole-night files 22
+  of 22 (hands.playthrough 53.3 s, table.dealjoin 106.5 s, shop.economy-stress 122.7 s; 124.58 s in all); talk 9
+  files 160 of 160 (346.04 s); the shop's 49 files 584 of 584 (195.50 s). 0 skipped, 0 expected failures. Its merge
+  with the heads' newest tip 75462fa5 (97890972) is running.
+- (4) The take-off. One local commit, not pushed: fc2833d2 (the edit in src/shop/system.ts and the new file
+  tests/shop.takeoff-table.test.ts, 11 tests; over the cap's line). The tool's print is a6f5d440, pushed before the
+  lead's word that the three be one commit; nothing pushed is rewritten. MEASURED on 78b779c8 (the edit + the
+  table's 0e2b90f1): the new file 11 of 11 (59.09 s): 123 orders, 115 served, 8 not served, none by the guard; 9
+  things named and 9 taken off, none given up; the longest from the queue to its end, a night: 2,388, 5,170, 1,945,
+  2,663, 815, 758, 2,757, 1,166, 3,003, 754 ticks. tsc 0 on the commit alone. On a tree whose table exports no
+  mayTakeOff the new file fails at its first line, so the commit is not pushed until it can be named over 0e2b90f1.
+  The proof of record is queued: fc2833d2 + 0e2b90f1 + the join's newest tree 1a2f2a5c (4df7c1f7), then the same
+  with the heads' 75462fa5 (b6676c08).
+- (1) B12.04. One local commit, not pushed: a83fd3d9 (src/talk/triggers.ts, engine.ts, facts.ts, adapter.ts and
+  the row in tests/shop.heldback.test.ts). MEASURED by a scratch read of the whole nights of seeds 2, 3 and 1987,
+  not stopping at the first, on a scratch merge of 2f01aeff with the join's 1a2f2a5c (693b0594), before and after
+  the change: seed 2 e2a102439332e890 both (67,059 ticks, 385 lines begun, none differs); seed 3 661d1469c24b88b1
+  both (96,524; 524; none); seed 1987 17f7f3c7b2c59215 both (113,921; 658; none). The pinned chains do not move.
+- CORRECTED: the report of 3:51 AM said seed 2's chain moved to 3908ea50de4f0f16 with the change. That reading was
+  on agent/shop-unit alone with no reading before the change on the same tree. MEASURED now on 2f01aeff alone,
+  before and after: 3908ea50de4f0f16, 7d9f3c93f6967826, 55e2397091923303 both times. The pin does not hold on this
+  branch alone, with or without the change; the change moves nothing.
+- The keys-kept row on the same merge, before: lines from 1,865 on end 3,331 G4.21, 3,543 B12.m01 B12.04 (the
+  player's dollars 40); after: 3,331 G4.21, 3,543 B12.m05 B12.19; night_ended 3,643 before, 3,699 after; 13 of 13
+  each way with its own pinned tick.
+- (2), read only: B12.m01 is level 2 and so are the moments on a buy (G1.m01, G2.m05, G3.m01, G3.m12, G3.m16,
+  G4.m13). Within a level the engine takes the moments in the order set off (src/talk/engine.ts, goesFirst), and
+  rule 1's stale drop is asked of levels 3 and 4 only (line 1335), so a waiting line on a buy is neither dropped
+  nor passed. Nothing built.
