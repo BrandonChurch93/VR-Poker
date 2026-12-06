@@ -458,24 +458,12 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3185656,
-    "sha256": "dd74a93b9639239643e02de3fd4ee37ecf9841be882dcc597a5559b4e8169b0a",
+    "bytes": 3533940,
+    "sha256": "60f08ea55fafce5f1a396ce5f4c7587ec83065a9104c73a97f2a32ea3aa63678",
     "points": 7867,
     "triangles": 13664,
     "draws": 4,
-    "shapes": 58,
-    "shapesLeftOut": [
-     "cheekPuff",
-     "jawForward",
-     "jawLeft",
-     "jawRight",
-     "mouthClose",
-     "mouthDimpleLeft",
-     "mouthDimpleRight",
-     "mouthRight",
-     "tongueOut",
-     "viseme_sil"
-    ]
+    "shapes": 68
    },
    "laid": {
     "points": 6677,
