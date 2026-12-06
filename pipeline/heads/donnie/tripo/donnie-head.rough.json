@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3304564,
- "sha256": "e766b0048bbb2bb0707970732cbb1484895833065bf677f1fbdcb27a18d787a1",
+ "bytes": 3315000,
+ "sha256": "923e98bcea729421b031016936abcc481e681107950bcc99bb2c0a6a2898d973",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -363,12 +363,12 @@
    "trianglesWhoseSeenCornersShareNoPiece": 0,
    "fillTexel": null,
    "outerPointsWithTheSeams": 3955,
-   "trianglesThatOwnTexels": 7239,
+   "trianglesThatOwnTexels": 7241,
    "asFitPyLeftThem": {
     "trianglesThatOwnTexels": 6655,
     "trianglesWithAPointNotSeenAtRest": 1426
    },
-   "note": "the two counts are the file's as it stands after nose_shut.py (the nostrils' linings dropped, one skin laid in each hole, a few islands of skin inside them dropped) and skin_lay.py (the skin round the nose laid on his surface, split, and its leaves that faced against his surface cut) and turn_out.py (the triangles seen from behind with no facing one behind them doubled inside their own kind's rows, the material one-sided); asFitPyLeftThem holds fit.py's own"
+   "note": "the two counts are the file's as it stands after nose_shut.py (the nostrils' linings dropped, one skin laid in each hole, a few islands of skin inside them dropped), skin_lay.py round the nose (the skin laid on his surface, split, and its leaves that faced against his surface cut), skin_lay.py --field at the ears (earLay: the skin of each ear's window laid on his surface as seen along one direction, the row order kept) and turn_out.py run again on that file (the triangles seen from behind with no facing one behind them doubled inside their own kind's rows, the material one-sided); turnOutBeforeTheEar holds the counts of the run that stood before the ear's lay; asFitPyLeftThem holds fit.py's own"
   },
   "noseLinings": {
    "liningPointsOfTheNose": 123,
@@ -1622,6 +1622,7 @@
   "mouthDark",
   "skinLay",
   "lipsPointAfterSkinLay",
+  "earLay",
   "turnOut"
  ],
  "noseShut": {
@@ -3684,17 +3685,12 @@
  "turnOut": {
   "tool": "turn_out.py",
   "file": "donnie-head.rough.glb",
-  "sha256Before": "e794dacc52a3e6b4784f066ed030c6fcc488f3edc3566003a0b885b9f7c921e7",
+  "sha256Before": "fa6a1aaa7af21b5697855cf1cf242224ba8709c3d94499d60239db7f3f892473",
   "facesRead": [
+   {},
    {
-    "eyeBlink": 1
-   },
-   {
-    "jawOpen": 0.35,
-    "mouthFunnel": 1
-   },
-   {
-    "jawOpen": 1
+    "mouthSmile": 0.74,
+    "cheekSquint": 0.48
    },
    {
     "jawOpen": 0.5,
@@ -3702,7 +3698,6 @@
     "mouthLowerDown": 1,
     "cheekSquint": 0.75
    },
-   {},
    {
     "eyeSquint": 0.28,
     "mouthFrown": 0.82,
@@ -3711,15 +3706,21 @@
     "noseSneer": 0.04
    },
    {
-    "mouthSmile": 0.74,
-    "cheekSquint": 0.48
+    "eyeBlink": 1
+   },
+   {
+    "jawOpen": 1
+   },
+   {
+    "jawOpen": 0.35,
+    "mouthFunnel": 1
    }
   ],
   "draw": "head",
   "open": {
-   "own": 10,
+   "own": 12,
    "bag": 4,
-   "hair": 158
+   "hair": 159
   },
   "turned": {
    "own": 2,
@@ -3727,22 +3728,22 @@
    "hair": 11
   },
   "doubled": {
-   "own": 8,
-   "hair": 147
+   "own": 10,
+   "hair": 148
   },
   "turnedTriangles": {
    "cornersWhoseNormalIsKept": 5,
    "pointsWhoseNormalIsTurnedOverInPlace": 3,
    "pointsDoubledWithTheNormalTurnedOver": 30
   },
-  "pointsMadeForTheDoubles": 194,
+  "pointsMadeForTheDoubles": 197,
   "points": {
-   "before": 6412,
-   "after": 6636
+   "before": 6246,
+   "after": 6473
   },
   "triangles": {
    "before": 11185,
-   "after": 11340
+   "after": 11343
   },
   "rowsBefore": {
    "own": 0,
@@ -3754,11 +3755,11 @@
   },
   "rowsNow": {
    "own": 0,
-   "lining0": 7239,
-   "laid": 7269,
-   "lining": 7352,
-   "bag": 8423,
-   "hair": 8640
+   "lining0": 7241,
+   "laid": 7271,
+   "lining": 7354,
+   "bag": 8425,
+   "hair": 8642
   },
   "material": {
    "donnie_clay_face": {
@@ -3791,16 +3792,20 @@
     611,
     675,
     793,
-    1716,
-    1718,
+    1884,
+    1888,
     2853,
     2943,
     3120,
+    4841,
+    5335,
     8632,
     8635,
     8651,
     8652,
     8842,
+    8870,
+    8882,
     8901,
     8902,
     8929,
@@ -3939,283 +3944,578 @@
     11135,
     11147,
     11150,
-    11157,
     11160,
     11172,
     11184
    ],
    "normalTurnedInPlace": [
-    5666,
-    5697,
-    6386
+    4773,
+    4804,
+    5490
    ],
    "madePointCopies": [
-    6063,
-    6387,
-    6143,
-    6274,
-    6290,
-    5992,
-    6023,
-    6024,
-    5994,
-    6025,
-    6026,
-    6032,
-    4727,
-    4711,
+    5170,
+    5491,
+    5250,
+    5379,
+    5395,
+    5099,
+    5130,
+    5131,
+    5101,
+    5132,
+    5133,
+    5139,
+    3834,
+    3818,
+    3837,
+    4715,
+    4716,
+    4718,
+    3936,
+    3990,
     4730,
-    5608,
-    5609,
-    5611,
-    4829,
-    4883,
-    5623,
-    5628,
-    5639,
-    5645,
-    5657,
-    5650,
-    5658,
-    5665,
-    5612,
-    5617,
-    6046,
+    4735,
+    4746,
+    4752,
+    4764,
+    4757,
+    4765,
+    4772,
+    4719,
+    4724,
+    5153,
     840,
-    965,
+    963,
     480,
     605,
     560,
-    6054,
-    964,
+    5161,
+    962,
     841,
-    977,
-    1109,
-    1040,
-    1181,
-    649,
-    6202,
-    561,
-    4535,
-    4666,
-    4493,
-    4508,
-    4599,
-    4542,
-    4567,
-    4661,
-    4614,
-    4618,
-    4707,
-    4591,
-    4667,
-    4685,
-    4624,
-    4597,
-    4711,
-    4727,
-    4713,
-    4710,
-    4739,
-    4745,
-    4716,
-    4734,
-    4746,
-    4717,
-    4730,
-    5063,
-    5076,
-    5028,
-    4668,
-    4693,
-    4725,
-    4697,
-    4754,
-    4705,
-    4767,
-    4699,
-    4769,
-    5812,
-    5810,
-    5811,
-    4933,
-    4953,
-    4975,
-    4941,
-    4991,
-    5002,
-    5066,
-    5025,
-    5082,
-    5089,
-    5053,
-    5065,
-    5121,
-    5104,
-    5167,
-    5144,
-    5136,
-    5150,
-    5107,
-    5084,
-    5116,
-    5180,
-    5083,
-    5105,
-    5078,
-    5125,
-    5213,
-    5169,
-    5218,
-    5215,
-    5184,
-    5176,
-    5272,
-    5240,
-    5219,
-    5217,
-    5254,
-    5252,
-    5255,
-    5222,
-    5264,
-    5298,
-    5417,
-    5375,
-    5450,
-    5376,
-    5399,
-    5356,
-    5420,
-    5363,
-    5424,
-    5461,
-    5377,
-    5548,
-    5543,
-    5542,
-    5505,
-    5485,
-    5501,
-    5483,
-    5651,
-    5607,
-    5591,
-    5816,
-    5814,
-    5647,
-    5633,
-    5616,
-    5723,
-    5537,
-    5523,
-    5586,
-    5585,
-    5599,
-    5614,
-    5617,
-    5609,
+    5598,
     5571,
-    5568,
-    5720,
-    5684,
-    5613,
-    5640,
-    5533,
-    5563,
-    5729,
-    5643,
-    5639,
-    5642,
-    5650,
-    5645,
-    5822,
-    5821,
-    5818,
-    5657,
-    5662,
-    5658,
-    5665,
-    5623,
-    5628,
-    5618,
-    5620,
-    5619,
-    5589,
-    5700,
-    5668,
-    5699,
-    5755,
-    5736,
-    5701,
-    5654,
-    5592,
-    5819,
-    5742,
-    5738,
-    5734,
-    5776,
-    5711,
-    5677,
-    5813,
-    4641,
-    5849,
-    5735,
-    5868,
-    5710,
+    5543,
+    5544,
+    649,
+    5309,
+    561,
+    5689,
+    5534,
+    3642,
+    3773,
+    3600,
+    3615,
+    3706,
+    3649,
+    3674,
+    3768,
+    3721,
+    3725,
+    3814,
+    3729,
+    3712,
+    3728,
+    3751,
+    3698,
+    3774,
+    3792,
+    3731,
+    3704,
+    3818,
+    3834,
+    3820,
+    3817,
+    3846,
+    3852,
+    3823,
+    3841,
+    3853,
+    3824,
+    3837,
+    4170,
+    4183,
+    4135,
+    3775,
+    3800,
+    3832,
+    3804,
+    3861,
+    3812,
+    3874,
+    3806,
+    3876,
+    4919,
+    4917,
+    4918,
+    4040,
+    4060,
+    4082,
+    4048,
+    4098,
+    4109,
+    4173,
+    4132,
+    4189,
+    4196,
+    4160,
+    4172,
+    4228,
+    4211,
+    4274,
+    4251,
+    4243,
+    4257,
+    4214,
+    4191,
+    4223,
+    4287,
+    4190,
+    4212,
+    4185,
+    4232,
+    4320,
+    4276,
+    4325,
+    4322,
+    4291,
+    4283,
+    4379,
+    4347,
+    4326,
+    4324,
+    4361,
+    4359,
+    4362,
+    4329,
+    4371,
+    4405,
+    4524,
+    4482,
+    4557,
+    4483,
+    4506,
+    4463,
+    4527,
+    4470,
+    4531,
+    4568,
+    4484,
+    4655,
+    4650,
+    4649,
+    4612,
+    4592,
+    4608,
+    4590,
+    4758,
+    4714,
+    4698,
+    4923,
+    4921,
+    4754,
+    4740,
+    4723,
+    4830,
     4644,
-    5828,
-    4622,
-    5848,
-    5851,
-    5860,
-    5856,
-    5870,
-    5826,
-    5830,
-    5869
+    4630,
+    4693,
+    4692,
+    4706,
+    4721,
+    4724,
+    4716,
+    4678,
+    4675,
+    4827,
+    4791,
+    4720,
+    4747,
+    4640,
+    4670,
+    4836,
+    4750,
+    4746,
+    4749,
+    4757,
+    4752,
+    4929,
+    4928,
+    4925,
+    4764,
+    4769,
+    4765,
+    4772,
+    4730,
+    4735,
+    4725,
+    4727,
+    4726,
+    4696,
+    4807,
+    4775,
+    4806,
+    4862,
+    4843,
+    4808,
+    4761,
+    4699,
+    4926,
+    4849,
+    4845,
+    4841,
+    4883,
+    4818,
+    4784,
+    4920,
+    3748,
+    4956,
+    4842,
+    4975,
+    4817,
+    4935,
+    4955,
+    4958,
+    4967,
+    4963,
+    4933,
+    4937,
+    4976
    ]
   },
-  "bytes": 3304564,
-  "sha256": "e766b0048bbb2bb0707970732cbb1484895833065bf677f1fbdcb27a18d787a1",
-  "reading": {
-   "tool": "backs_seen.py",
-   "mmAPoint": 0.3,
-   "faces": [
-    "rest",
-    "smile",
-    "laugh",
-    "scowl",
-    "eyeBlink 1",
-    "jawOpen 1",
-    "jawOpen 0.35 + mouthFunnel 1"
+  "bytes": 3315000,
+  "sha256": "923e98bcea729421b031016936abcc481e681107950bcc99bb2c0a6a2898d973"
+ },
+ "earLay": {
+  "tool": "skin_lay.py",
+  "file": "donnie-head.rough.glb",
+  "sha256Before": "e794dacc52a3e6b4784f066ed030c6fcc488f3edc3566003a0b885b9f7c921e7",
+  "boxMm": [
+   35.0,
+   -90.0,
+   -190.0,
+   135.0,
+   50.0,
+   -60.0
+  ],
+  "offMm": 0.3,
+  "onMm": 0.5,
+  "mostMm": 3.5,
+  "cosUnder": 0.5,
+  "chordMm": 0.4,
+  "leastEdgeMm": 1.2,
+  "headDraw": {
+   "pointsBefore": 6412,
+   "pointsAfter": 6246,
+   "trianglesBefore": 11185,
+   "trianglesAfter": 11185
+  },
+  "ownTriangles": {
+   "before": 7231,
+   "after": 7359
+  },
+  "laidSkinRows": {
+   "before": [
+    7261,
+    7344
    ],
-   "openReadFrom": [
-    "seat",
-    "seatR",
-    "front",
-    "left",
-    "right",
-    "above",
-    "left45",
-    "right45",
-    "back",
-    "backL",
-    "backR",
-    "top"
-   ],
-   "seenFromTheFrontReadFromAlso": [
-    "below",
-    "lowL",
-    "lowR",
-    "lowBack"
-   ],
-   "notReadForOpen": "the four views from under the table's top (600 to 700 mm under the head): from there a back of the hair or the skin is not drawn any more",
-   "nearMm": {
-    "skinAndLinings": 64,
-    "hair": 8
+   "after": [
+    7261,
+    7344
+   ]
+  },
+  "rowsNow": {
+   "7231": 7231,
+   "7261": 7261,
+   "7344": 7344,
+   "8415": 8415,
+   "8632": 8632
+  },
+  "laid": {
+   "points": {
+    "hisLeft": 0,
+    "hisRight": 0
    },
-   "rule": "a back with a facing triangle of the draw within that many mm behind it is left to the one-sided material (the facing one shows); every other back seen is doubled, or turned where no view sees its front"
-  }
+   "moveMm": {
+    "mean": 0,
+    "most": 0
+   },
+   "outsideFartherThanMostLeft": 15
+  },
+  "relax": {
+   "rounds": 0,
+   "lam": 0.5,
+   "capMm": 2.5,
+   "beforeTheSplit": {
+    "points": 0,
+    "moveMm": {
+     "mean": 0,
+     "most": 0
+    }
+   },
+   "afterTheSplit": {
+    "points": 0,
+    "moveMm": {
+     "mean": 0,
+     "most": 0
+    }
+   }
+  },
+  "edgesFlipped": 382,
+  "liningsUnder": {
+   "rows": "",
+   "underMm": 1.5,
+   "points": 0,
+   "moveMm": null
+  },
+  "movesEased": {
+   "rounds": 200,
+   "points": 659,
+   "floorMm": 0.03,
+   "movesUnderTheFloorSetToNone": 6487,
+   "changeMm": {
+    "mean": 1.359,
+    "most": 5.27
+   }
+  },
+  "trianglesWithNoAreaGone": 0,
+  "split": {
+   "rounds": [],
+   "newPoints": 0,
+   "newTriangles": 0
+  },
+  "skinInTheBoxAfter": {
+   "points": 958,
+   "pointsOffHisSurfaceMm": {
+    "mean": 5.87,
+    "p95": 25.728,
+    "most": 72.664
+   },
+   "triangles": 1761,
+   "middlesOffHisSurfaceMm": {
+    "mean": 5.655,
+    "p95": 24.913,
+    "most": 70.127
+   }
+  },
+  "normalsSetToHis": {
+   "points": 448,
+   "ofTheOldPointsAgainstHisBefore": 0,
+   "laidSkinPoints": 0
+  },
+  "trianglesAgainstHisSurface": {
+   "own": 1,
+   "laid": 0,
+   "what": "keep"
+  },
+  "field": {
+   "direction": "0.9,0.1,0.42",
+   "underHisHairMm": 5.0,
+   "liningsPullTimes": 60.0,
+   "gridMm": 0.2,
+   "liningRows": "7231:7261,7344:8415",
+   "sides": [
+    {
+     "side": "hisLeft",
+     "direction": [
+      0.9016,
+      0.1002,
+      0.4208
+     ],
+     "netTriangles": 701,
+     "ofThemTheBackThatStays": 0,
+     "laidTriangles": 695,
+     "ofThemLinings": 77,
+     "pointsThatHold": 33,
+     "ofThemRoundTheBox": 41,
+     "pointsLaid": 332,
+     "ofThemUnderHisHair": 158,
+     "moveMm": {
+      "mean": 14.941,
+      "most": 38.765
+     },
+     "gridCells": [
+      446,
+      550
+     ],
+     "cellsNoSampleFellIn": 17,
+     "hisTrianglesRead": 107086,
+     "seenFromTheBack": {
+      "skin": 1,
+      "linings": 0
+     },
+     "trianglesWhoseThreePointsHoldLeftOut": 6,
+     "evened": {
+      "turned": 8,
+      "areaMm2Least": -15.522,
+      "most": 77.76
+     },
+     "turnedOverPutRight": {
+      "turnedBefore": 8,
+      "sweeps": 9,
+      "turnedAfter": 0
+     },
+     "cliffs": {
+      "jumpMm": 2.5,
+      "marginMm": 0.3,
+      "lean": 0.15,
+      "pointMovesTried": 139,
+      "taken": 138,
+      "turnedOverAfter": 0
+     },
+     "hairOfTheDraw": {
+      "hairPointsInTheWindow": 84,
+      "putUnderHisSkin": 3,
+      "putOntoHisHair": 11,
+      "moveMm": {
+       "mean": 1.776,
+       "most": 7.748
+      }
+     },
+     "chart": {
+      "texelsAMm": 1.5,
+      "place": [
+       532,
+       594
+      ],
+      "size": [
+       141,
+       172
+      ],
+      "pointRows": 365,
+      "ofThemDoublesOfThePointsRoundTheWindow": 33,
+      "liningsThatNowOwnTexels": 77
+     },
+     "liningsAreaMm2": 885.95,
+     "skinAreaMm2": 10132.5
+    },
+    {
+     "side": "hisRight",
+     "direction": [
+      -0.9016,
+      0.1002,
+      0.4208
+     ],
+     "netTriangles": 696,
+     "ofThemTheBackThatStays": 0,
+     "laidTriangles": 690,
+     "ofThemLinings": 51,
+     "pointsThatHold": 38,
+     "ofThemRoundTheBox": 45,
+     "pointsLaid": 327,
+     "ofThemUnderHisHair": 153,
+     "moveMm": {
+      "mean": 14.266,
+      "most": 38.235
+     },
+     "gridCells": [
+      431,
+      564
+     ],
+     "cellsNoSampleFellIn": 22,
+     "hisTrianglesRead": 104940,
+     "seenFromTheBack": {
+      "skin": 2,
+      "linings": 0
+     },
+     "trianglesWhoseThreePointsHoldLeftOut": 6,
+     "evened": {
+      "turned": 9,
+      "areaMm2Least": -14.824,
+      "most": 90.21
+     },
+     "turnedOverPutRight": {
+      "turnedBefore": 9,
+      "sweeps": 12,
+      "turnedAfter": 0
+     },
+     "cliffs": {
+      "jumpMm": 2.5,
+      "marginMm": 0.3,
+      "lean": 0.15,
+      "pointMovesTried": 129,
+      "taken": 125,
+      "turnedOverAfter": 0
+     },
+     "hairOfTheDraw": {
+      "hairPointsInTheWindow": 100,
+      "putUnderHisSkin": 5,
+      "putOntoHisHair": 11,
+      "moveMm": {
+       "mean": 1.691,
+       "most": 4.382
+      }
+     },
+     "chart": {
+      "texelsAMm": 1.5,
+      "place": [
+       673,
+       594
+      ],
+      "size": [
+       136,
+       176
+      ],
+      "pointRows": 365,
+      "ofThemDoublesOfThePointsRoundTheWindow": 38,
+      "liningsThatNowOwnTexels": 51
+     },
+     "liningsAreaMm2": 307.83,
+     "skinAreaMm2": 10888.6
+    }
+   ],
+   "pointRowsNoTriangleUsesDropped": 896
+  },
+  "colourPicture": {
+   "trianglesReadAgain": 1385,
+   "texelsReadAgain": 30179,
+   "texelsOfTheOldPlacesSetFlat": 20249,
+   "changeOf255": {
+    "mean": 22.97,
+    "p95": 107.0,
+    "most": 169
+   },
+   "written": "PNG"
+  },
+  "normalPicture": {
+   "how": "baked from his surface",
+   "chartedTrianglesTooSteepLeftFlat": 196,
+   "triangles": 1512,
+   "texels": 43906,
+   "changeOf255": {
+    "mean": 28.46,
+    "p95": 105.0,
+    "most": 181
+   },
+   "written": "PNG"
+  },
+  "bytes": 3290428,
+  "sha256": "fa6a1aaa7af21b5697855cf1cf242224ba8709c3d94499d60239db7f3f892473"
+ },
+ "turnOutBeforeTheEar": {
+  "sha256Before": "e794dacc52a3e6b4784f066ed030c6fcc488f3edc3566003a0b885b9f7c921e7",
+  "open": {
+   "own": 10,
+   "bag": 4,
+   "hair": 158
+  },
+  "turned": {
+   "own": 2,
+   "bag": 4,
+   "hair": 11
+  },
+  "doubled": {
+   "own": 8,
+   "hair": 147
+  },
+  "rowsNow": {
+   "own": 0,
+   "lining0": 7239,
+   "laid": 7269,
+   "lining": 7352,
+   "bag": 8423,
+   "hair": 8640
+  },
+  "sha256": "e766b0048bbb2bb0707970732cbb1484895833065bf677f1fbdcb27a18d787a1"
  }
 }
