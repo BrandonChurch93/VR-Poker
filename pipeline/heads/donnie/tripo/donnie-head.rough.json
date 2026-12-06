@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
  "bytes": 3581080,
- "sha256": "d42a192ffb0f99c482e68c4115e5347aa8907152dc6f6e988476b0de9204a5e8",
+ "sha256": "25b800a6bf9d52aca40e151ea86d7cc8de17002f994c391ecbb16957ea580d03",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -1637,7 +1637,8 @@
   "neckPaintFeather12",
   "hairNormalsG4",
   "farCornerRowsDrawnAgain",
-  "lookDownLids"
+  "lookDownLids",
+  "jawChin"
  ],
  "noseShut": {
   "tool": "nose_shut.py",
@@ -6887,6 +6888,147 @@
     44
    ]
   },
+  "file": "donnie-head.rough.glb"
+ },
+ "jawChin": {
+  "tool": "pipeline/heads/donnie/tripo/jaw_chin.py",
+  "args": {
+   "over": 1.24,
+   "top_y": -136.0,
+   "under_y": -160.0,
+   "foot_y": -216.0,
+   "band_mm": 6.0,
+   "back_mm": -35.0,
+   "depth_full": -35.0,
+   "depth_none": -75.0,
+   "front_band": "-125,-135"
+  },
+  "in": "donnie-head.rough.glb",
+  "inSha256": "d42a192ffb0f99c482e68c4115e5347aa8907152dc6f6e988476b0de9204a5e8",
+  "out": "/tmp/jaw/new.rough.glb",
+  "outSha256": "25b800a6bf9d52aca40e151ea86d7cc8de17002f994c391ecbb16957ea580d03",
+  "outBytes": 3581080,
+  "chinsFrontDownMmAtJawOpen1": 36.448,
+  "curvesEvery5Mm": [
+   {
+    "y": -136.0,
+    "oldDownMm": 35.09,
+    "wantDownMm": 36.45,
+    "addMm": 1.36
+   },
+   {
+    "y": -141.0,
+    "oldDownMm": 34.04,
+    "wantDownMm": 38.27,
+    "addMm": 4.23
+   },
+   {
+    "y": -146.0,
+    "oldDownMm": 31.2,
+    "wantDownMm": 40.09,
+    "addMm": 8.89
+   },
+   {
+    "y": -151.0,
+    "oldDownMm": 29.04,
+    "wantDownMm": 41.92,
+    "addMm": 12.88
+   },
+   {
+    "y": -156.0,
+    "oldDownMm": 26.83,
+    "wantDownMm": 43.74,
+    "addMm": 16.9
+   },
+   {
+    "y": -161.0,
+    "oldDownMm": 24.8,
+    "wantDownMm": 44.39,
+    "addMm": 19.59
+   },
+   {
+    "y": -166.0,
+    "oldDownMm": 22.77,
+    "wantDownMm": 40.35,
+    "addMm": 17.58
+   },
+   {
+    "y": -171.0,
+    "oldDownMm": 21.32,
+    "wantDownMm": 36.32,
+    "addMm": 15.0
+   },
+   {
+    "y": -176.0,
+    "oldDownMm": 17.68,
+    "wantDownMm": 32.28,
+    "addMm": 14.61
+   },
+   {
+    "y": -181.0,
+    "oldDownMm": 14.03,
+    "wantDownMm": 28.25,
+    "addMm": 14.21
+   },
+   {
+    "y": -186.0,
+    "oldDownMm": 11.85,
+    "wantDownMm": 24.21,
+    "addMm": 12.36
+   },
+   {
+    "y": -191.0,
+    "oldDownMm": 10.08,
+    "wantDownMm": 20.18,
+    "addMm": 10.09
+   },
+   {
+    "y": -196.0,
+    "oldDownMm": 5.66,
+    "wantDownMm": 16.14,
+    "addMm": 10.48
+   },
+   {
+    "y": -201.0,
+    "oldDownMm": 2.12,
+    "wantDownMm": 12.11,
+    "addMm": 9.98
+   },
+   {
+    "y": -206.0,
+    "oldDownMm": 2.12,
+    "wantDownMm": 8.07,
+    "addMm": 5.95
+   },
+   {
+    "y": -211.0,
+    "oldDownMm": 2.12,
+    "wantDownMm": 4.04,
+    "addMm": 1.91
+   },
+   {
+    "y": -216.0,
+    "oldDownMm": 2.12,
+    "wantDownMm": 0.0,
+    "addMm": 0.0
+   }
+  ],
+  "pointsChanged": 119,
+  "mostMoveMmBefore": 48.379,
+  "mostMoveMmAfter": 48.442,
+  "mostAddedDownMm": 18.736,
+  "middlePointsThatPassTheOneUnderThemAtJawOpen1": 0,
+  "middlePointsThatPassAtTheWidestSpeechShape": 0,
+  "neckFromTheUndersideToTheFootMm": {
+   "atRest": 53.23895812034607,
+   "atJawOpen1": 13.498920947313309,
+   "atVisemeAa1WithJawOpen0749": 9.888384062796831
+  },
+  "restPointsApartMm": 0.0,
+  "normalsSame": true,
+  "trianglesSame": true,
+  "otherShapesMostApartMm": 0.0,
+  "jawOpenXZMostApartMm": 0.0,
   "file": "donnie-head.rough.glb"
  }
 }

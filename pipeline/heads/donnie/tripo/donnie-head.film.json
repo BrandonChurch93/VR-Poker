@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.film.glb",
  "bytes": 9884148,
- "sha256": "da26d9667f9d7163d0bee290e094123285136450aa6f758efb6580b1d579d694",
+ "sha256": "9b2032968b366fe55f4a36a2275ccd22049baa1923c74b3d030df2fbaf4427fb",
  "fit": {
   "tool": "fit.py",
   "tier": "film",
@@ -1459,7 +1459,8 @@
   "earLay",
   "turnOut",
   "neckPaintFeather12",
-  "lookDownLids"
+  "lookDownLids",
+  "jawChin"
  ],
  "unfold": {
   "tool": "unfold.py",
@@ -4555,6 +4556,147 @@
   "tool": "pipeline/heads/donnie/tripo/look_down_lids.py",
   "call": "--lower-deg 7 --outer-deg 4 --outer-az 26,34,46,56",
   "what": "eyeLookDownLeft and eyeLookDownRight alone: the lower lid goes down with the look (7 degrees about the ball's own axis) and the upper lid's temple-side shoulder comes down with the disc (4 degrees, azimuths 26 to 56, full from 34 to 46); B1579 (5)",
+  "file": "donnie-head.film.glb"
+ },
+ "jawChin": {
+  "tool": "pipeline/heads/donnie/tripo/jaw_chin.py",
+  "args": {
+   "over": 1.05,
+   "top_y": -136.0,
+   "under_y": -160.0,
+   "foot_y": -216.0,
+   "band_mm": 6.0,
+   "back_mm": -35.0,
+   "depth_full": -35.0,
+   "depth_none": -75.0,
+   "front_band": "-125,-135"
+  },
+  "in": "donnie-head.film.glb",
+  "inSha256": "da26d9667f9d7163d0bee290e094123285136450aa6f758efb6580b1d579d694",
+  "out": "/tmp/jaw/new.film.glb",
+  "outSha256": "9b2032968b366fe55f4a36a2275ccd22049baa1923c74b3d030df2fbaf4427fb",
+  "outBytes": 9884148,
+  "chinsFrontDownMmAtJawOpen1": 39.382,
+  "curvesEvery5Mm": [
+   {
+    "y": -136.0,
+    "oldDownMm": 37.82,
+    "wantDownMm": 39.38,
+    "addMm": 1.57
+   },
+   {
+    "y": -141.0,
+    "oldDownMm": 32.14,
+    "wantDownMm": 39.79,
+    "addMm": 7.66
+   },
+   {
+    "y": -146.0,
+    "oldDownMm": 27.81,
+    "wantDownMm": 40.2,
+    "addMm": 12.39
+   },
+   {
+    "y": -151.0,
+    "oldDownMm": 24.21,
+    "wantDownMm": 40.61,
+    "addMm": 16.4
+   },
+   {
+    "y": -156.0,
+    "oldDownMm": 21.66,
+    "wantDownMm": 41.02,
+    "addMm": 19.36
+   },
+   {
+    "y": -161.0,
+    "oldDownMm": 19.97,
+    "wantDownMm": 40.61,
+    "addMm": 20.64
+   },
+   {
+    "y": -166.0,
+    "oldDownMm": 17.96,
+    "wantDownMm": 36.92,
+    "addMm": 18.96
+   },
+   {
+    "y": -171.0,
+    "oldDownMm": 15.43,
+    "wantDownMm": 33.23,
+    "addMm": 17.8
+   },
+   {
+    "y": -176.0,
+    "oldDownMm": 13.96,
+    "wantDownMm": 29.54,
+    "addMm": 15.57
+   },
+   {
+    "y": -181.0,
+    "oldDownMm": 11.52,
+    "wantDownMm": 25.84,
+    "addMm": 14.33
+   },
+   {
+    "y": -186.0,
+    "oldDownMm": 11.52,
+    "wantDownMm": 22.15,
+    "addMm": 10.64
+   },
+   {
+    "y": -191.0,
+    "oldDownMm": 8.94,
+    "wantDownMm": 18.46,
+    "addMm": 9.52
+   },
+   {
+    "y": -196.0,
+    "oldDownMm": 6.37,
+    "wantDownMm": 14.77,
+    "addMm": 8.4
+   },
+   {
+    "y": -201.0,
+    "oldDownMm": 4.83,
+    "wantDownMm": 11.08,
+    "addMm": 6.25
+   },
+   {
+    "y": -206.0,
+    "oldDownMm": 4.83,
+    "wantDownMm": 7.38,
+    "addMm": 2.56
+   },
+   {
+    "y": -211.0,
+    "oldDownMm": 4.83,
+    "wantDownMm": 3.69,
+    "addMm": 0.0
+   },
+   {
+    "y": -216.0,
+    "oldDownMm": 4.83,
+    "wantDownMm": 0.0,
+    "addMm": 0.0
+   }
+  ],
+  "pointsChanged": 283,
+  "mostMoveMmBefore": 51.766,
+  "mostMoveMmAfter": 51.773,
+  "mostAddedDownMm": 21.076,
+  "middlePointsThatPassTheOneUnderThemAtJawOpen1": 2,
+  "middlePointsThatPassAtTheWidestSpeechShape": 5,
+  "neckFromTheUndersideToTheFootMm": {
+   "atRest": 60.59248745441437,
+   "atJawOpen1": 19.358742982149124,
+   "atVisemeAa1WithJawOpen0749": 17.263241481035948
+  },
+  "restPointsApartMm": 0.0,
+  "normalsSame": true,
+  "trianglesSame": true,
+  "otherShapesMostApartMm": 0.0,
+  "jawOpenXZMostApartMm": 0.0,
   "file": "donnie-head.film.glb"
  }
 }
