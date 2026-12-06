@@ -377,28 +377,28 @@
   "viseme_aa": {
    "into": "viseme_aa",
    "points": 1,
-   "farthestMm": 3.0,
+   "farthestMm": 2.5,
    "notBroughtIn": 0
   }
  },
- "roomRounds": 3,
+ "roomRounds": 2,
  "roomMade": {
   "rest": {
    "into": "the piece's place at rest",
-   "points": 22,
-   "farthestMm": 5.6,
+   "points": 27,
+   "farthestMm": 7.35,
    "notCleared": 0
   },
   "jawOpen": {
    "into": "jawOpen",
-   "points": 5,
+   "points": 8,
    "farthestMm": 3.35,
    "notCleared": 0
   },
   "mouthPucker": {
    "into": "mouthPucker",
-   "points": 2,
-   "farthestMm": 0.85,
+   "points": 1,
+   "farthestMm": 1.1,
    "notCleared": 0
   },
   "mouthPressRight": {
@@ -407,46 +407,46 @@
    "farthestMm": 0.85,
    "notCleared": 0
   },
+  "viseme_PP": {
+   "into": "viseme_PP",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0
+  },
   "viseme_RR": {
    "into": "viseme_RR",
-   "points": 2,
+   "points": 5,
    "farthestMm": 1.1,
    "notCleared": 0
   },
   "viseme_aa": {
    "into": "viseme_aa",
-   "points": 24,
-   "farthestMm": 4.6,
+   "points": 39,
+   "farthestMm": 4.1,
    "notCleared": 0
   },
   "viseme_O": {
    "into": "viseme_O",
-   "points": 3,
-   "farthestMm": 1.85,
+   "points": 6,
+   "farthestMm": 1.6,
    "notCleared": 0
   },
   "viseme_U": {
    "into": "viseme_U",
-   "points": 2,
-   "farthestMm": 0.85,
-   "notCleared": 0
-  },
-  "mouthPress both": {
-   "into": "mouthPressRight",
-   "points": 1,
+   "points": 5,
    "farthestMm": 0.85,
    "notCleared": 0
   },
   "mouthDimple both": {
    "into": "mouthDimpleRight",
-   "points": 3,
-   "farthestMm": 0.85,
+   "points": 2,
+   "farthestMm": 1.1,
    "notCleared": 0
   },
   "face aaWidest": {
    "into": "viseme_aa",
-   "points": 6,
-   "farthestMm": 3.6,
+   "points": 1,
+   "farthestMm": 1.6,
    "notCleared": 0
   }
  },
@@ -477,18 +477,18 @@
    0.3864
   ]
  },
- "colourOverOne": 160,
+ "colourOverOne": 172,
  "after": {
-  "triangles": 11566,
-  "points": 6438,
-  "bytes": 3038640,
-  "pieceTriangles": 762,
-  "piecePoints": 517,
+  "triangles": 11646,
+  "points": 6484,
+  "bytes": 3049084,
+  "pieceTriangles": 842,
+  "piecePoints": 563,
   "bandTriangles": 80,
   "byPart": {
-   "1": 200,
-   "2": 200,
-   "3": 60,
+   "1": 230,
+   "2": 230,
+   "3": 80,
    "4": 152,
    "5": 150
   }
@@ -497,13 +497,13 @@
   "scale": 1.35,
   "origin": [
    0.0008,
-   -0.07795,
+   -0.07615,
    0.04
   ],
   "pitchDegrees": 0,
   "lowerShiftMm": [
    0,
-   -7.363,
+   -8.696,
    0
   ],
   "lowerFollowsLip": 0.0

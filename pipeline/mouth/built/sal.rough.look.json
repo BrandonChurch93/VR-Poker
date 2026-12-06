@@ -117,16 +117,16 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 1.317,
   "shows": {
-   "upperTeeth": 1040,
-   "lowerTeeth": 3,
-   "tongue": 277,
+   "upperTeeth": 864,
+   "lowerTeeth": 7,
+   "tongue": 283,
    "gums": 0,
-   "hollow": 1371
+   "hollow": 1537
   },
   "across": {
    "openingWidthPx": 116,
-   "upperTeethWidthPx": 93,
-   "upperTeethOverOpeningWidth": 0.802
+   "upperTeethWidthPx": 90,
+   "upperTeethOverOpeningWidth": 0.776
   },
   "middle": {
    "openingHeightPx": 35.6,
@@ -134,20 +134,20 @@
    "upperTeethOverOpening": 0.309
   },
   "upperRow": {
-   "widthPx": 93,
+   "widthPx": 90,
    "piecesCutApart": 1,
-   "lowerEdgeSpanPx": 4.0,
-   "lowerEdgeSpanMm": 3.04,
-   "notchesInTheLowerEdge": 5
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 2.28,
+   "notchesInTheLowerEdge": 1
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 64,
-   "hollow": 10,
+   "columnsBetweenTheCanines": 65,
+   "hollow": 0,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
    "skinFacingDown": 18,
-   "deepestMm": 5.32
+   "deepestMm": 2.28
   }
  },
  "smile.front": {
@@ -160,16 +160,16 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 4527,
+   "upperTeeth": 3818,
    "lowerTeeth": 2,
-   "tongue": 724,
+   "tongue": 743,
    "gums": 0,
-   "hollow": 5656
+   "hollow": 6346
   },
   "across": {
    "openingWidthPx": 234,
-   "upperTeethWidthPx": 185,
-   "upperTeethOverOpeningWidth": 0.791
+   "upperTeethWidthPx": 182,
+   "upperTeethOverOpeningWidth": 0.778
   },
   "middle": {
    "openingHeightPx": 71.9,
@@ -177,19 +177,19 @@
    "upperTeethOverOpening": 0.332
   },
   "upperRow": {
-   "widthPx": 187,
-   "piecesCutApart": 2,
-   "lowerEdgeSpanPx": 8.0,
-   "lowerEdgeSpanMm": 3.04,
-   "notchesInTheLowerEdge": 7
+   "widthPx": 182,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 1.14,
+   "notchesInTheLowerEdge": 3
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 124,
-   "hollow": 3,
+   "columnsBetweenTheCanines": 129,
+   "hollow": 0,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 47,
+   "skinFacingDown": 54,
    "deepestMm": 1.9
   }
  },
@@ -203,37 +203,37 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 2247,
-   "lowerTeeth": 2,
+   "upperTeeth": 1923,
+   "lowerTeeth": 3,
    "tongue": 0,
    "gums": 0,
-   "hollow": 5872
+   "hollow": 6195
   },
   "across": {
    "openingWidthPx": 171,
-   "upperTeethWidthPx": 119,
-   "upperTeethOverOpeningWidth": 0.696
+   "upperTeethWidthPx": 110,
+   "upperTeethOverOpeningWidth": 0.643
   },
   "middle": {
    "openingHeightPx": 71.6,
-   "upperTeethHeightPx": 28.2,
-   "upperTeethOverOpening": 0.394
+   "upperTeethHeightPx": 24.2,
+   "upperTeethOverOpening": 0.338
   },
   "upperRow": {
    "widthPx": 132,
-   "piecesCutApart": 3,
-   "lowerEdgeSpanPx": 20.0,
-   "lowerEdgeSpanMm": 7.59,
-   "notchesInTheLowerEdge": 7
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 19.0,
+   "lowerEdgeSpanMm": 7.21,
+   "notchesInTheLowerEdge": 3
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 114,
-   "hollow": 24,
+   "columnsBetweenTheCanines": 110,
+   "hollow": 4,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 168,
-   "deepestMm": 4.94
+   "skinFacingDown": 145,
+   "deepestMm": 2.28
   }
  },
  "smile.right34": {
@@ -246,37 +246,37 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 2977,
-   "lowerTeeth": 6,
+   "upperTeeth": 2533,
+   "lowerTeeth": 0,
    "tongue": 0,
    "gums": 0,
-   "hollow": 5464
+   "hollow": 5914
   },
   "across": {
    "openingWidthPx": 181,
-   "upperTeethWidthPx": 138,
-   "upperTeethOverOpeningWidth": 0.762
+   "upperTeethWidthPx": 137,
+   "upperTeethOverOpeningWidth": 0.757
   },
   "middle": {
    "openingHeightPx": 68.9,
-   "upperTeethHeightPx": 27.5,
-   "upperTeethOverOpening": 0.399
+   "upperTeethHeightPx": 23.9,
+   "upperTeethOverOpening": 0.347
   },
   "upperRow": {
-   "widthPx": 138,
-   "piecesCutApart": 1,
+   "widthPx": 139,
+   "piecesCutApart": 2,
    "lowerEdgeSpanPx": 19.0,
    "lowerEdgeSpanMm": 7.21,
-   "notchesInTheLowerEdge": 6
+   "notchesInTheLowerEdge": 5
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 134,
-   "hollow": 27,
+   "columnsBetweenTheCanines": 137,
+   "hollow": 3,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 202,
-   "deepestMm": 6.08
+   "skinFacingDown": 201,
+   "deepestMm": 4.18
   }
  },
  "laugh.seat": {
@@ -289,80 +289,80 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 1.317,
   "shows": {
-   "upperTeeth": 1173,
-   "lowerTeeth": 47,
-   "tongue": 304,
+   "upperTeeth": 1000,
+   "lowerTeeth": 59,
+   "tongue": 315,
    "gums": 0,
-   "hollow": 1622
+   "hollow": 1772
   },
   "across": {
    "openingWidthPx": 120,
-   "upperTeethWidthPx": 92,
-   "upperTeethOverOpeningWidth": 0.767
+   "upperTeethWidthPx": 91,
+   "upperTeethOverOpeningWidth": 0.758
   },
   "middle": {
    "openingHeightPx": 40.0,
-   "upperTeethHeightPx": 12.7,
-   "upperTeethOverOpening": 0.318
+   "upperTeethHeightPx": 13.0,
+   "upperTeethOverOpening": 0.325
   },
   "upperRow": {
-   "widthPx": 92,
+   "widthPx": 91,
    "piecesCutApart": 1,
-   "lowerEdgeSpanPx": 4.0,
-   "lowerEdgeSpanMm": 3.04,
-   "notchesInTheLowerEdge": 6
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 2.28,
+   "notchesInTheLowerEdge": 1
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 64,
-   "hollow": 13,
+   "columnsBetweenTheCanines": 65,
+   "hollow": 0,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 37,
-   "deepestMm": 6.08
+   "skinFacingDown": 38,
+   "deepestMm": 2.28
   }
  },
  "laugh.front": {
   "pieceSeenOutsideTheLipsOutline": 0,
   "ofThoseMoreThanAPixelOffTheOutline": 0,
-  "openingPixels": 12646,
+  "openingPixels": 12647,
   "nothing": 0,
   "backOfATriangle": 0,
   "skinBehind": 0,
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 4960,
-   "lowerTeeth": 113,
-   "tongue": 927,
+   "upperTeeth": 4263,
+   "lowerTeeth": 156,
+   "tongue": 920,
    "gums": 0,
-   "hollow": 6646
+   "hollow": 7308
   },
   "across": {
    "openingWidthPx": 239,
-   "upperTeethWidthPx": 186,
-   "upperTeethOverOpeningWidth": 0.778
+   "upperTeethWidthPx": 185,
+   "upperTeethOverOpeningWidth": 0.774
   },
   "middle": {
    "openingHeightPx": 80.1,
-   "upperTeethHeightPx": 26.1,
-   "upperTeethOverOpening": 0.326
+   "upperTeethHeightPx": 26.4,
+   "upperTeethOverOpening": 0.33
   },
   "upperRow": {
-   "widthPx": 188,
-   "piecesCutApart": 2,
-   "lowerEdgeSpanPx": 20.0,
-   "lowerEdgeSpanMm": 7.59,
-   "notchesInTheLowerEdge": 7
+   "widthPx": 185,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 4.0,
+   "lowerEdgeSpanMm": 1.52,
+   "notchesInTheLowerEdge": 3
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 124,
-   "hollow": 8,
+   "columnsBetweenTheCanines": 129,
+   "hollow": 0,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 116,
-   "deepestMm": 1.9
+   "skinFacingDown": 126,
+   "deepestMm": 2.28
   }
  },
  "laugh.left34": {
@@ -375,37 +375,37 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 2467,
-   "lowerTeeth": 107,
+   "upperTeeth": 2130,
+   "lowerTeeth": 103,
    "tongue": 0,
    "gums": 0,
-   "hollow": 6827
+   "hollow": 7168
   },
   "across": {
    "openingWidthPx": 176,
-   "upperTeethWidthPx": 120,
-   "upperTeethOverOpeningWidth": 0.682
+   "upperTeethWidthPx": 113,
+   "upperTeethOverOpeningWidth": 0.642
   },
   "middle": {
    "openingHeightPx": 79.9,
-   "upperTeethHeightPx": 30.5,
-   "upperTeethOverOpening": 0.382
+   "upperTeethHeightPx": 26.6,
+   "upperTeethOverOpening": 0.333
   },
   "upperRow": {
    "widthPx": 135,
-   "piecesCutApart": 4,
-   "lowerEdgeSpanPx": 18.0,
-   "lowerEdgeSpanMm": 6.83,
-   "notchesInTheLowerEdge": 7
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 17.0,
+   "lowerEdgeSpanMm": 6.46,
+   "notchesInTheLowerEdge": 3
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 115,
-   "hollow": 24,
+   "columnsBetweenTheCanines": 113,
+   "hollow": 1,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 99,
-   "deepestMm": 5.7
+   "skinFacingDown": 93,
+   "deepestMm": 1.9
   }
  },
  "laugh.right34": {
@@ -418,11 +418,11 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 3319,
-   "lowerTeeth": 58,
+   "upperTeeth": 2881,
+   "lowerTeeth": 46,
    "tongue": 0,
-   "gums": 4,
-   "hollow": 6397
+   "gums": 0,
+   "hollow": 6851
   },
   "across": {
    "openingWidthPx": 187,
@@ -431,24 +431,24 @@
   },
   "middle": {
    "openingHeightPx": 77.4,
-   "upperTeethHeightPx": 30.4,
-   "upperTeethOverOpening": 0.393
+   "upperTeethHeightPx": 26.4,
+   "upperTeethOverOpening": 0.341
   },
   "upperRow": {
    "widthPx": 142,
    "piecesCutApart": 1,
-   "lowerEdgeSpanPx": 19.0,
-   "lowerEdgeSpanMm": 7.21,
-   "notchesInTheLowerEdge": 9
+   "lowerEdgeSpanPx": 18.0,
+   "lowerEdgeSpanMm": 6.83,
+   "notchesInTheLowerEdge": 5
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 137,
-   "hollow": 30,
-   "gums": 4,
+   "columnsBetweenTheCanines": 142,
+   "hollow": 3,
+   "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
    "skinFacingDown": 228,
-   "deepestMm": 6.08
+   "deepestMm": 3.04
   }
  },
  "laughC3b.seat": {
@@ -461,36 +461,36 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 1.317,
   "shows": {
-   "upperTeeth": 583,
+   "upperTeeth": 412,
    "lowerTeeth": 0,
-   "tongue": 253,
+   "tongue": 250,
    "gums": 0,
-   "hollow": 780
+   "hollow": 954
   },
   "across": {
    "openingWidthPx": 112,
-   "upperTeethWidthPx": 89,
-   "upperTeethOverOpeningWidth": 0.795
+   "upperTeethWidthPx": 87,
+   "upperTeethOverOpeningWidth": 0.777
   },
   "middle": {
    "openingHeightPx": 21.5,
-   "upperTeethHeightPx": 5.9,
-   "upperTeethOverOpening": 0.275
+   "upperTeethHeightPx": 5.1,
+   "upperTeethOverOpening": 0.237
   },
   "upperRow": {
-   "widthPx": 89,
+   "widthPx": 87,
    "piecesCutApart": 1,
-   "lowerEdgeSpanPx": 4.0,
-   "lowerEdgeSpanMm": 3.04,
-   "notchesInTheLowerEdge": 7
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 2.28,
+   "notchesInTheLowerEdge": 1
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 63,
-   "hollow": 1,
+   "columnsBetweenTheCanines": 65,
+   "hollow": 0,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 234,
+   "skinFacingDown": 242,
    "deepestMm": 4.56
   }
  },
@@ -504,36 +504,36 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 2658,
+   "upperTeeth": 1933,
    "lowerTeeth": 0,
-   "tongue": 591,
+   "tongue": 598,
    "gums": 0,
-   "hollow": 3275
+   "hollow": 3993
   },
   "across": {
    "openingWidthPx": 226,
-   "upperTeethWidthPx": 186,
-   "upperTeethOverOpeningWidth": 0.823
+   "upperTeethWidthPx": 177,
+   "upperTeethOverOpeningWidth": 0.783
   },
   "middle": {
    "openingHeightPx": 43.6,
-   "upperTeethHeightPx": 13.0,
-   "upperTeethOverOpening": 0.297
+   "upperTeethHeightPx": 11.6,
+   "upperTeethOverOpening": 0.267
   },
   "upperRow": {
-   "widthPx": 187,
-   "piecesCutApart": 2,
-   "lowerEdgeSpanPx": 8.0,
-   "lowerEdgeSpanMm": 3.04,
-   "notchesInTheLowerEdge": 6
+   "widthPx": 177,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 1.14,
+   "notchesInTheLowerEdge": 3
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 125,
-   "hollow": 8,
+   "columnsBetweenTheCanines": 129,
+   "hollow": 0,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 948,
+   "skinFacingDown": 976,
    "deepestMm": 4.94
   }
  },
@@ -547,37 +547,37 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 1383,
+   "upperTeeth": 1005,
    "lowerTeeth": 0,
    "tongue": 0,
    "gums": 0,
-   "hollow": 3375
+   "hollow": 3753
   },
   "across": {
    "openingWidthPx": 164,
-   "upperTeethWidthPx": 107,
-   "upperTeethOverOpeningWidth": 0.652
+   "upperTeethWidthPx": 98,
+   "upperTeethOverOpeningWidth": 0.598
   },
   "middle": {
    "openingHeightPx": 44.1,
-   "upperTeethHeightPx": 17.6,
-   "upperTeethOverOpening": 0.4
+   "upperTeethHeightPx": 13.5,
+   "upperTeethOverOpening": 0.307
   },
   "upperRow": {
    "widthPx": 123,
    "piecesCutApart": 3,
-   "lowerEdgeSpanPx": 10.0,
-   "lowerEdgeSpanMm": 3.8,
-   "notchesInTheLowerEdge": 6
+   "lowerEdgeSpanPx": 8.0,
+   "lowerEdgeSpanMm": 3.04,
+   "notchesInTheLowerEdge": 4
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 103,
-   "hollow": 6,
+   "columnsBetweenTheCanines": 98,
+   "hollow": 1,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 675,
-   "deepestMm": 6.08
+   "skinFacingDown": 677,
+   "deepestMm": 4.56
   }
  },
  "laughC3b.right34": {
@@ -590,37 +590,37 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 1738,
+   "upperTeeth": 1295,
    "lowerTeeth": 0,
    "tongue": 0,
    "gums": 0,
-   "hollow": 3443
+   "hollow": 3886
   },
   "across": {
    "openingWidthPx": 178,
-   "upperTeethWidthPx": 130,
-   "upperTeethOverOpeningWidth": 0.73
+   "upperTeethWidthPx": 129,
+   "upperTeethOverOpeningWidth": 0.725
   },
   "middle": {
    "openingHeightPx": 42.5,
-   "upperTeethHeightPx": 15.4,
-   "upperTeethOverOpening": 0.362
+   "upperTeethHeightPx": 11.9,
+   "upperTeethOverOpening": 0.28
   },
   "upperRow": {
-   "widthPx": 131,
-   "piecesCutApart": 2,
-   "lowerEdgeSpanPx": 16.0,
-   "lowerEdgeSpanMm": 6.08,
-   "notchesInTheLowerEdge": 6
+   "widthPx": 129,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 7.0,
+   "lowerEdgeSpanMm": 2.66,
+   "notchesInTheLowerEdge": 4
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 127,
-   "hollow": 10,
+   "columnsBetweenTheCanines": 129,
+   "hollow": 0,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 668,
-   "deepestMm": 6.08
+   "skinFacingDown": 685,
+   "deepestMm": 4.18
   }
  },
  "speechWidest.seat": {
@@ -633,36 +633,36 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 1.317,
   "shows": {
-   "upperTeeth": 268,
+   "upperTeeth": 144,
    "lowerTeeth": 0,
-   "tongue": 214,
+   "tongue": 217,
    "gums": 0,
-   "hollow": 2979
+   "hollow": 3100
   },
   "across": {
    "openingWidthPx": 112,
-   "upperTeethWidthPx": 64,
-   "upperTeethOverOpeningWidth": 0.571
+   "upperTeethWidthPx": 63,
+   "upperTeethOverOpeningWidth": 0.562
   },
   "middle": {
    "openingHeightPx": 41.5,
-   "upperTeethHeightPx": 3.3,
-   "upperTeethOverOpening": 0.079
+   "upperTeethHeightPx": 2.5,
+   "upperTeethOverOpening": 0.061
   },
   "upperRow": {
-   "widthPx": 66,
-   "piecesCutApart": 3,
-   "lowerEdgeSpanPx": 4.0,
-   "lowerEdgeSpanMm": 3.04,
-   "notchesInTheLowerEdge": 5
+   "widthPx": 63,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 2.0,
+   "lowerEdgeSpanMm": 1.52,
+   "notchesInTheLowerEdge": 2
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 61,
+   "columnsBetweenTheCanines": 63,
    "hollow": 0,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 242,
+   "skinFacingDown": 245,
    "deepestMm": 6.83
   }
  },
@@ -676,36 +676,36 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 1257,
+   "upperTeeth": 734,
    "lowerTeeth": 0,
-   "tongue": 483,
+   "tongue": 508,
    "gums": 0,
-   "hollow": 12355
+   "hollow": 12853
   },
   "across": {
    "openingWidthPx": 224,
-   "upperTeethWidthPx": 136,
-   "upperTeethOverOpeningWidth": 0.607
+   "upperTeethWidthPx": 130,
+   "upperTeethOverOpeningWidth": 0.58
   },
   "middle": {
    "openingHeightPx": 84.4,
-   "upperTeethHeightPx": 7.4,
-   "upperTeethOverOpening": 0.088
+   "upperTeethHeightPx": 5.3,
+   "upperTeethOverOpening": 0.063
   },
   "upperRow": {
-   "widthPx": 137,
-   "piecesCutApart": 2,
-   "lowerEdgeSpanPx": 9.0,
-   "lowerEdgeSpanMm": 3.42,
-   "notchesInTheLowerEdge": 7
+   "widthPx": 130,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 4.0,
+   "lowerEdgeSpanMm": 1.52,
+   "notchesInTheLowerEdge": 2
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 124,
+   "columnsBetweenTheCanines": 129,
    "hollow": 0,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 933,
+   "skinFacingDown": 960,
    "deepestMm": 6.46
   }
  },
@@ -719,36 +719,36 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 775,
+   "upperTeeth": 490,
    "lowerTeeth": 0,
-   "tongue": 16,
+   "tongue": 1,
    "gums": 0,
-   "hollow": 9554
+   "hollow": 9854
   },
   "across": {
    "openingWidthPx": 178,
-   "upperTeethWidthPx": 70,
-   "upperTeethOverOpeningWidth": 0.393
+   "upperTeethWidthPx": 65,
+   "upperTeethOverOpeningWidth": 0.365
   },
   "middle": {
    "openingHeightPx": 88.4,
-   "upperTeethHeightPx": 14.0,
-   "upperTeethOverOpening": 0.158
+   "upperTeethHeightPx": 9.5,
+   "upperTeethOverOpening": 0.108
   },
   "upperRow": {
-   "widthPx": 70,
+   "widthPx": 65,
    "piecesCutApart": 1,
-   "lowerEdgeSpanPx": 9.0,
-   "lowerEdgeSpanMm": 3.42,
-   "notchesInTheLowerEdge": 3
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 1.14,
+   "notchesInTheLowerEdge": 2
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 66,
+   "columnsBetweenTheCanines": 65,
    "hollow": 0,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 391,
+   "skinFacingDown": 405,
    "deepestMm": 6.83
   }
  },
@@ -762,36 +762,36 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 584,
+   "upperTeeth": 307,
    "lowerTeeth": 0,
    "tongue": 0,
    "gums": 0,
-   "hollow": 10530
+   "hollow": 10807
   },
   "across": {
    "openingWidthPx": 188,
-   "upperTeethWidthPx": 71,
-   "upperTeethOverOpeningWidth": 0.378
+   "upperTeethWidthPx": 63,
+   "upperTeethOverOpeningWidth": 0.335
   },
   "middle": {
    "openingHeightPx": 85.4,
-   "upperTeethHeightPx": 10.3,
-   "upperTeethOverOpening": 0.12
+   "upperTeethHeightPx": 6.7,
+   "upperTeethOverOpening": 0.078
   },
   "upperRow": {
-   "widthPx": 71,
+   "widthPx": 63,
    "piecesCutApart": 1,
-   "lowerEdgeSpanPx": 9.0,
-   "lowerEdgeSpanMm": 3.42,
-   "notchesInTheLowerEdge": 3
+   "lowerEdgeSpanPx": 5.0,
+   "lowerEdgeSpanMm": 1.9,
+   "notchesInTheLowerEdge": 1
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 69,
+   "columnsBetweenTheCanines": 63,
    "hollow": 0,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 490,
+   "skinFacingDown": 440,
    "deepestMm": 6.08
   }
  },
@@ -805,31 +805,31 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 1.317,
   "shows": {
-   "upperTeeth": 94,
-   "lowerTeeth": 7,
-   "tongue": 164,
+   "upperTeeth": 47,
+   "lowerTeeth": 12,
+   "tongue": 157,
    "gums": 0,
-   "hollow": 3678
+   "hollow": 3727
   },
   "across": {
    "openingWidthPx": 96,
-   "upperTeethWidthPx": 36,
-   "upperTeethOverOpeningWidth": 0.375
+   "upperTeethWidthPx": 30,
+   "upperTeethOverOpeningWidth": 0.312
   },
   "middle": {
    "openingHeightPx": 65.8,
-   "upperTeethHeightPx": 3.2,
-   "upperTeethOverOpening": 0.048
+   "upperTeethHeightPx": 2.4,
+   "upperTeethOverOpening": 0.036
   },
   "upperRow": {
-   "widthPx": 46,
-   "piecesCutApart": 5,
-   "lowerEdgeSpanPx": 3.0,
-   "lowerEdgeSpanMm": 2.28,
-   "notchesInTheLowerEdge": 3
+   "widthPx": 30,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 0.0,
+   "lowerEdgeSpanMm": 0.0,
+   "notchesInTheLowerEdge": 0
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 36,
+   "columnsBetweenTheCanines": 30,
    "hollow": 0,
    "gums": 0,
    "tongue": 0,
@@ -848,31 +848,31 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 493,
-   "lowerTeeth": 11,
-   "tongue": 347,
+   "upperTeeth": 218,
+   "lowerTeeth": 18,
+   "tongue": 362,
    "gums": 0,
-   "hollow": 15202
+   "hollow": 15455
   },
   "across": {
    "openingWidthPx": 193,
-   "upperTeethWidthPx": 100,
-   "upperTeethOverOpeningWidth": 0.518
+   "upperTeethWidthPx": 62,
+   "upperTeethOverOpeningWidth": 0.321
   },
   "middle": {
    "openingHeightPx": 133.3,
-   "upperTeethHeightPx": 7.3,
-   "upperTeethOverOpening": 0.055
+   "upperTeethHeightPx": 5.1,
+   "upperTeethOverOpening": 0.038
   },
   "upperRow": {
-   "widthPx": 108,
-   "piecesCutApart": 5,
-   "lowerEdgeSpanPx": 8.0,
-   "lowerEdgeSpanMm": 3.04,
-   "notchesInTheLowerEdge": 4
+   "widthPx": 65,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 5.0,
+   "lowerEdgeSpanMm": 1.9,
+   "notchesInTheLowerEdge": 2
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 100,
+   "columnsBetweenTheCanines": 62,
    "hollow": 0,
    "gums": 0,
    "tongue": 0,
@@ -882,8 +882,8 @@
   }
  },
  "aaWidest.left34": {
-  "pieceSeenOutsideTheLipsOutline": 3,
-  "ofThoseMoreThanAPixelOffTheOutline": 2,
+  "pieceSeenOutsideTheLipsOutline": 4,
+  "ofThoseMoreThanAPixelOffTheOutline": 3,
   "openingPixels": 11839,
   "nothing": 0,
   "backOfATriangle": 0,
@@ -891,37 +891,37 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 360,
-   "lowerTeeth": 105,
+   "upperTeeth": 122,
+   "lowerTeeth": 129,
    "tongue": 0,
    "gums": 0,
-   "hollow": 11374
+   "hollow": 11588
   },
   "across": {
    "openingWidthPx": 158,
-   "upperTeethWidthPx": 53,
-   "upperTeethOverOpeningWidth": 0.335
+   "upperTeethWidthPx": 35,
+   "upperTeethOverOpeningWidth": 0.222
   },
   "middle": {
    "openingHeightPx": 126.0,
-   "upperTeethHeightPx": 3.9,
-   "upperTeethOverOpening": 0.031
+   "upperTeethHeightPx": 0.3,
+   "upperTeethOverOpening": 0.003
   },
   "upperRow": {
-   "widthPx": 53,
+   "widthPx": 35,
    "piecesCutApart": 1,
-   "lowerEdgeSpanPx": 5.0,
-   "lowerEdgeSpanMm": 1.9,
-   "notchesInTheLowerEdge": 2
+   "lowerEdgeSpanPx": 2.0,
+   "lowerEdgeSpanMm": 0.76,
+   "notchesInTheLowerEdge": 1
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 49,
+   "columnsBetweenTheCanines": 35,
    "hollow": 0,
    "gums": 0,
    "tongue": 0,
    "lowerTeeth": 0,
-   "skinFacingDown": 3,
-   "deepestMm": 1.14
+   "skinFacingDown": 0,
+   "deepestMm": 0.0
   }
  },
  "aaWidest.right34": {
@@ -934,31 +934,31 @@
   "seeThrough": 0,
   "pixelsAMillimetre": 2.634,
   "shows": {
-   "upperTeeth": 366,
-   "lowerTeeth": 86,
+   "upperTeeth": 140,
+   "lowerTeeth": 82,
    "tongue": 0,
    "gums": 0,
-   "hollow": 11380
+   "hollow": 11610
   },
   "across": {
    "openingWidthPx": 163,
-   "upperTeethWidthPx": 55,
-   "upperTeethOverOpeningWidth": 0.337
+   "upperTeethWidthPx": 42,
+   "upperTeethOverOpeningWidth": 0.258
   },
   "middle": {
    "openingHeightPx": 127.6,
-   "upperTeethHeightPx": 4.7,
-   "upperTeethOverOpening": 0.037
+   "upperTeethHeightPx": 0.9,
+   "upperTeethOverOpening": 0.007
   },
   "upperRow": {
-   "widthPx": 55,
-   "piecesCutApart": 1,
-   "lowerEdgeSpanPx": 7.0,
-   "lowerEdgeSpanMm": 2.66,
-   "notchesInTheLowerEdge": 1
+   "widthPx": 52,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 4.0,
+   "lowerEdgeSpanMm": 1.52,
+   "notchesInTheLowerEdge": 0
   },
   "betweenLipAndUpperRow": {
-   "columnsBetweenTheCanines": 53,
+   "columnsBetweenTheCanines": 42,
    "hollow": 0,
    "gums": 0,
    "tongue": 0,

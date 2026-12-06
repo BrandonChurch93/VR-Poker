@@ -128,13 +128,16 @@ def tooth(mesh, arch, s, spec, upper, tier, rng, front):
     rows = list(range(6)) if tier == "film" else ROUGH_ROWS[kind]
     if tier == "rough" and not front:
         rows = [0, 3, 5] if kind != "molar" else [0, 5]
-    n = (12 if front else 10) if tier == "film" else 4
+    n = (12 if front else 10) if tier == "film" else (5 if front else 4)
+    five = tier == "rough" and front  # a rough front tooth has a point in the middle of its front face, so that the gaps are drawn in colour
     part = 1 if upper else 2
     rings = []
     cy, sy = math.cos(yaw), math.sin(yaw)
     for r in rows:
         v = prof["v"][r]; fw = prof["w"][r] * w * 0.5; fd = prof["d"][r] * d
-        if tier == "rough" and r == rows[-1] and kind in ("incisor", "premolar", "molar"):
+        if five:  # no taper to the neck (rough's gum has too few points to fill it); neighbours stay within a pixel of each other at the biting edge
+            fw = ((0.97 if kind == "incisor" else 0.94) if r == rows[-1] else 1.0) * w * 0.5
+        elif tier == "rough" and r == rows[-1] and kind in ("incisor", "premolar", "molar"):
             fw *= 0.80  # with few rows the crown's corners are cut harder, so that each edge reads rounded
         pts, cols = [], []
         for k in range(n):
@@ -144,6 +147,10 @@ def tooth(mesh, arch, s, spec, upper, tier, rng, front):
                 e = prof["e"]
                 a = fw * math.copysign(abs(ca) ** (2 / e), ca)
                 b = 0.5 * fd * math.copysign(abs(sa) ** (2 / e), sa)
+            elif five:
+                ca, sa = (1, 0, -1, -1, 1)[k], (1, 1, 1, -1, -1)[k]
+                a = (fw + (0.5 * GAP + 0.05 if r != rows[-1] and k != 3 and k != 4 else 0.0)) * ca * (1.0 if k < 3 else 0.80)
+                b = 0.5 * fd * sa + (0.3 if k == 1 else 0.0)
             else:
                 a = fw * (1, -1, -1, 1)[k] * (0.92 if k in (0, 1) else 0.80)
                 b = 0.5 * fd * (1, 1, -1, -1)[k]
@@ -153,12 +160,17 @@ def tooth(mesh, arch, s, spec, upper, tier, rng, front):
             b_centre = -0.5 * fd + bulge - (1 - prof["d"][r]) * d * (0.18 if kind in ("incisor", "canine") else 0.0) + push
             la, lb = a * cy - (b + b_centre) * sy, a * sy + (b + b_centre) * cy
             y = edge_y + up * (1 - v) * h
+            if five and r == rows[-1] and kind == "canine" and k != 1:
+                y += up * 0.9  # the canine keeps its point: its corners sit higher than its middle
             lb += (1 - v) * h * math.tan(lean) * 0.5
             pts.append(p0 + tan * la + nor * lb + np.array([0, y, 0]))
             neck = smooth(0.0, 0.5, v)
             c = (TOOTH_NECK + (TOOTH - TOOTH_NECK) * neck) * tint
             side = abs(ca)  # 1 at the two sides that face the neighbours
-            c = c * (1 - (1 - TOOTH_BETWEEN) * smooth(0.55, 1.0, side) * (0.6 + 0.4 * (1 - neck)))
+            if five:
+                c = c * (0.52 if side else 1.0)  # the gap between two crowns, drawn in colour
+            else:
+                c = c * (1 - (1 - TOOTH_BETWEEN) * smooth(0.55, 1.0, side) * (0.6 + 0.4 * (1 - neck)))
             if sa < 0:
                 c = c * 0.78  # the face toward the tongue
             cols.append(c * shade_depth(pts[-1][2]))
@@ -172,10 +184,9 @@ def tooth(mesh, arch, s, spec, upper, tier, rng, front):
         c = mesh.add([cen], part, np.array(mesh.col[last:last + n]).mean(0), 0.0 if upper else 1.0)
         mesh.fan(last, n, c, flip=not upper)
     else:
-        t1, t2 = (last, last + 1, last + 2), (last, last + 2, last + 3)
-        if not upper:
-            t1, t2 = t1[::-1], t2[::-1]
-        mesh.f.append(t1); mesh.f.append(t2)
+        for j in range(1, n - 1):
+            t = (last, last + j, last + j + 1)
+            mesh.f.append(t if upper else t[::-1])
     return w
 
 
@@ -246,7 +257,7 @@ TONGUE_ST = [(-9.0, -3.2, 9.0, 3.0), (-11.5, -2.6, 15.0, 6.0), (-16.0, -1.6, 20.
 
 def tongue(mesh, tier):
     st = TONGUE_ST if tier == "film" else [TONGUE_ST[i] for i in (0, 2, 4, 6, 9)]
-    n = 12 if tier == "film" else 6
+    n = 12 if tier == "film" else 8  # eight puts a point on the rough tongue's top, so that it is not a flat slab
     rows = []
     for i, (z, y, w, th) in enumerate(st):
         q = (TONGUE_ST[0][0] - z) / (TONGUE_ST[0][0] - TONGUE_ST[-1][0])
@@ -261,6 +272,8 @@ def tongue(mesh, tier):
             pts.append([x, yy, z + LO["z0"]])
             c = TONGUE + (TONGUE_ROOT - TONGUE) * smooth(0.45, 1.0, q)
             c = c * (1.0 if sa > -0.2 else 0.6)
+            if tier == "rough":
+                c = c * (0.58 + 0.42 * max(sa, 0.0)) * 1.12  # rough has too few points to be lit round: the sides are drawn darker
             cols.append(c * shade_depth(z + LO["z0"]) ** 0.6)
         rows.append(mesh.add(pts, 3, np.array(cols), 1.0, q=q))
     for a, b in zip(rows[:-1], rows[1:]):
