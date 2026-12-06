@@ -510,8 +510,9 @@ export interface RoughLitUpdate {
   darkShare?: number;
 }
 
-/** B1199 (2): Dark-room warm parchment floor constants (0.0 when lamp is on; warm paper 0xe8d8bc). */
-export const CARD_DARK_FLOOR = 0.42;
+/** B1199 (2): Dark-room warm parchment floor constants (0.0 when lamp is on; warm paper 0xe8d8bc;
+ * 0.055 linear keeps lamp-out paper mean / lamp-on paper mean <= 0.50 on both tiers with zero glow). */
+export const CARD_DARK_FLOOR = 0.055;
 export const CARD_DARK_TINT = 0xe8d8bc;
 export const WATCH_LUME_FLOOR = 0.16;
 

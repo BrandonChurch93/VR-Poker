@@ -558,8 +558,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     const cards = playerCardsBox(world);
     const taken = now.filter((cap) => cap.place).map((cap) => boxOfPlacement(cap.place!));
     const size = handNameSize(activeRefusal);
-    // B1199 (4): keep refusal tag letters at the speech box's size (v06, v07).
-    const refusalScale = 1.22;
+    // B1199 (4): keep refusal tag letters at the speech box's size (v06, v07) with zero hand overlap.
+    const refusalScale = 1.14;
     const refusalWidthCaps = size.widthCaps * refusalScale;
     const refusalHeightCaps = size.heightCaps * refusalScale;
     // B912 (6): anchor refusal plate beside the reaching hand (20–60 px from hand box at 1280x720),
