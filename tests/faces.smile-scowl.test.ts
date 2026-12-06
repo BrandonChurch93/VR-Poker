@@ -320,11 +320,8 @@ const measurePictureBothTiers = (man: ManName, expr: "smile" | "scowl", shapes: 
 describe("B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes)", () => {
   for (const man of ["Sal", "Vince", "Donnie"] as const) {
     const bars = BARS_BY_MAN[man];
-    // B1232 (2) / B1252 / B1285 (3): open sheet bars on Merge 6 —
-    // - Sal smile (B1230 (1) / B1231 (6)): dMouthOpenIod -0.0013 < 0.176; mouthGapIod 0.0000 < 0.19; dBrowRYIod < 0.055; owed by Sal head builder / faces weights.
-    // (Donnie smile closed in Merge 6 by f0bc1019: film L 73.1% / R 76.9%, rough L 72.0% / R 76.0% inside 65..83%.)
-    const smileIt = man === "Sal" ? it.fails : it;
-    smileIt(`${man} smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed`, () => {
+    // B1303 (3): Sal smile closed in Merge 7 by 5a3e7e62; Donnie smile closed in Merge 6 by f0bc1019.
+    it(`${man} smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed`, () => {
       const shapes = sampleSmile(man);
       const m = measurePose(man, shapes);
       const picByTier = measurePictureBothTiers(man, "smile", shapes, m);

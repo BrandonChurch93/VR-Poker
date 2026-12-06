@@ -170,10 +170,10 @@
   },
   "Donnie": {
     "rough": {
-      "head": "81966efde0cfdd767146d8d3585c697c4ba17c1950c2045d139806a8ff26704d",
+      "head": "a6e1c42756704c7aa1c0a6d23c53a0f2d0eda8b81868fba788b7861e1ed6e229",
       "lipsInHeadMm": [
-        -1.4,
-        -90.1,
+        -1.1,
+        -90.2,
         111.9
       ],
       "eyesM": [
@@ -182,28 +182,28 @@
         1.2486
       ],
       "lipsAtHomeM": [
-        -0.0013,
+        -0.001,
         -0.1275,
-        1.1413
+        1.1412
       ],
       "lipsFromEyesM": [
-        -0.0007,
+        -0.0004,
         -0.0159,
-        -0.1073
+        -0.1074
       ],
       "sips": {
         "donnie.action.sip.1": {
           "step": 15,
-          "rimLowestToLipsMm": 88.7,
-          "rimNearestToLipsMm": 43.6,
+          "rimLowestToLipsMm": 88.9,
+          "rimNearestToLipsMm": 43.8,
           "tiltDeg": 65.6,
           "nearestPadMm": 5.5,
           "handDeepestMm": -12.4,
           "handDeepestPointMm": -1,
           "lipsM": [
-            0.0012,
+            0.0015,
             -0.1587,
-            1.1942
+            1.194
           ],
           "rimLowestM": [
             -0.0705,
@@ -216,23 +216,23 @@
             1.2491
           ],
           "moveM": [
-            0.0717,
+            0.072,
             0.0432,
-            0.0292
+            0.029
           ]
         },
         "donnie.action.sip.2": {
           "step": 14,
-          "rimLowestToLipsMm": 88.7,
-          "rimNearestToLipsMm": 43.6,
+          "rimLowestToLipsMm": 88.9,
+          "rimNearestToLipsMm": 43.8,
           "tiltDeg": 65.6,
           "nearestPadMm": 5.5,
           "handDeepestMm": -12.4,
           "handDeepestPointMm": -1,
           "lipsM": [
-            0.0012,
+            0.0015,
             -0.1587,
-            1.1942
+            1.194
           ],
           "rimLowestM": [
             -0.0705,
@@ -245,23 +245,23 @@
             1.2491
           ],
           "moveM": [
-            0.0717,
+            0.072,
             0.0432,
-            0.0292
+            0.029
           ]
         },
         "donnie.action.sip.3": {
           "step": 20,
-          "rimLowestToLipsMm": 88.7,
-          "rimNearestToLipsMm": 43.6,
+          "rimLowestToLipsMm": 88.9,
+          "rimNearestToLipsMm": 43.8,
           "tiltDeg": 65.6,
           "nearestPadMm": 5.5,
           "handDeepestMm": -12.4,
           "handDeepestPointMm": -1,
           "lipsM": [
-            0.0012,
+            0.0015,
             -0.1587,
-            1.1942
+            1.194
           ],
           "rimLowestM": [
             -0.0705,
@@ -274,15 +274,15 @@
             1.2491
           ],
           "moveM": [
-            0.0717,
+            0.072,
             0.0432,
-            0.0292
+            0.029
           ]
         }
       }
     },
     "film": {
-      "head": "5b5ab4d289eecd40aea260734962c77295dff79b69ec1f42b1717a2123d6a6ef",
+      "head": "c0e0dcb1f4c82402d1447caddd34a29d2c7748cdf77350684bef43ddb67db3e1",
       "lipsInHeadMm": [
         -1.4,
         -90.1,
