@@ -16,7 +16,9 @@ import type { TableView } from "../game/events";
 import type { PlayerInput, Step } from "../game/game";
 import { gameNumbers, ticksOf } from "../game/numbers";
 import { madeUpNightPlayer } from "../game/player";
-import type { TablePort } from "./port";
+import { rot } from "./math";
+import type { TablePort, ThingShape } from "./port";
+import { shoulderOf } from "./sleeve";
 import { scriptedHands, type ScriptedHands, type ScriptedOptions, type ScriptStep } from "./sources/scripted";
 
 export const FAN = "fan.You";
@@ -87,8 +89,25 @@ export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<Wo
       // More than one thing: a reach back to his pile for each would take longer than the commit time, and
       // the first stack would be read as a bet of its own. So he gathers them first in one small pile just
       // short of the line (nothing is counted there), then slides them over one after the other from there.
-      const gather: [number, number] = [-0.1, layout.lineRadius + 0.075];
+      // THE PLACE IS ONE WHERE NOTHING LIES OR STANDS (the lead's B1658, 4 a, and B1545, 3). MEASURED before this,
+      // seeds 5 and 9 of the made-up night: the place as written, (-0.1, 0.235), is 68.6 mm from the middle of the
+      // ashtray at its home (-0.15, 0.188), whose radius is 69 mm; the stacks were laid on its rim, no pose of the
+      // hand was clear of it there, and the laid stacks shoved it, to (-0.227, 0.227) by tick 9641. The table's own
+      // call (freePlaceNear, the table's 2380c62a) answers (-0.1155, 0.0808) for that place, 155 mm off and past
+      // his line, where a stack is counted: so the place is read here, the nearest to the one written, on a grid
+      // of GATHER_STEP_M, that is short of his line by the stack's half and GATHER_CLEAR_M, that far clear of the
+      // outline of every thing on the table (a round thing's radius, a flat thing's own rectangle as the port
+      // says it), and where the hand that lays it, taken as the line from GATHER_HAND_M[0] past the place to
+      // GATHER_HAND_M[1] back from it toward the left shoulder, is GATHER_BESIDE_M from the outline of every thing
+      // that stands and GATHER_OFF_FACE_M from the house card's. MEASURED on the way here, neither committed:
+      // with the stack's own room only (20 mm more of a standing thing) the knuckles were 6.8 mm inside the bar's
+      // reach of his roll and the finger ends 1.1 mm inside the ashtray's; with the things' radii alone the place
+      // was (-0.040, 0.260), on the corner of the house card (0.19 m wide, its radius reads 0.0625), a finger
+      // touched its face, the card opened (src/shop/touch.ts reads a touch of the closed card as a pick) and Sal
+      // said G1.01 on seeds 5 and 9, two lines that were not said before.
       const staged = picks.slice(0, -1);
+      const wanted: [number, number] = [-0.1, layout.lineRadius + 0.075];
+      const gather = staged.length > 0 ? gatherPlace(world, port, wanted, layout.lineRadius, new Set(picks), shoulderOf("left", c)) : wanted;
       for (const id of staged) out.push({ do: "take", hand: "left", thing: id }, { do: "put", hand: "left", at: gather });
       if (picks.length > 0) out.push({ do: "take", hand: "left", thing: picks[picks.length - 1] }, { do: "put", hand: "left", at: spot() });
       // the gathered pile, from its top down
@@ -119,6 +138,58 @@ export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<Wo
     default:
       return null;
   }
+};
+
+/** The gathered pile's place (planStep, push_stacks): how fine it is searched, how far, and how clear it is, metres. */
+const GATHER_STEP_M = 0.005;
+const GATHER_FAR_M = 0.15;
+const GATHER_CLEAR_M = 0.005;
+const GATHER_HAND_M = [-0.05, 0.14];
+const GATHER_BESIDE_M = 0.055;
+const GATHER_OFF_FACE_M = 0.04;
+const GATHER_STACK_M = 0.0315;
+const gatherPlace = (world: Readonly<World>, port: TablePort, wanted: [number, number], lineRadius: number, but: ReadonlySet<string>, shoulder: readonly number[]): [number, number] => {
+  const things = port.all(world).filter((o) => o.where === "table" && !but.has(o.id));
+  // how far a point on the felt is from a thing's outline (0 inside it)
+  const off = (o: ThingShape, x: number, z: number): number => {
+    if (!o.flat) return Math.max(0, Math.hypot(o.p[0] - x, o.p[2] - z) - o.radius);
+    const ax = rot(o.q, [1, 0, 0]);
+    const az = rot(o.q, [0, 0, 1]);
+    const lx = Math.abs((x - o.p[0]) * ax[0] + (z - o.p[2]) * ax[2]) - (o.flatHalf?.[0] ?? o.radius);
+    const lz = Math.abs((x - o.p[0]) * az[0] + (z - o.p[2]) * az[2]) - (o.flatHalf?.[1] ?? o.halfLength ?? o.radius);
+    return Math.hypot(Math.max(0, lx), Math.max(0, lz));
+  };
+  const hand = things.filter((o) => !o.flat || o.kind === "house_card");
+  const len = GATHER_HAND_M[1] - GATHER_HAND_M[0];
+  const cuts = Math.ceil(len / GATHER_STEP_M);
+  const free = (x: number, z: number): boolean => {
+    if (z <= 0 || Math.hypot(x, z) < lineRadius + GATHER_STACK_M + GATHER_CLEAR_M) return false;
+    if (!things.every((o) => off(o, x, z) >= GATHER_STACK_M + GATHER_CLEAR_M)) return false;
+    const far = Math.hypot(shoulder[0]! - x, shoulder[2]! - z);
+    const u = far > 1e-6 ? [(shoulder[0]! - x) / far, (shoulder[2]! - z) / far] : [0, 1];
+    for (let i = 0; i <= cuts; i++) {
+      const t = GATHER_HAND_M[0]! + (len * i) / cuts;
+      const hx = x + u[0]! * t;
+      const hz = z + u[1]! * t;
+      if (!hand.every((o) => off(o, hx, hz) >= (o.flat ? GATHER_OFF_FACE_M : GATHER_BESIDE_M))) return false;
+    }
+    return true;
+  };
+  if (free(wanted[0], wanted[1])) return wanted;
+  let best: [number, number] | null = null;
+  let bestD = Infinity;
+  const n = Math.round(GATHER_FAR_M / GATHER_STEP_M);
+  for (let i = -n; i <= n; i++)
+    for (let k = -n; k <= n; k++) {
+      const d = Math.hypot(i, k) * GATHER_STEP_M;
+      if (d > GATHER_FAR_M + 1e-9 || d >= bestD - 1e-9) continue;
+      const x = wanted[0] + i * GATHER_STEP_M;
+      const z = wanted[1] + k * GATHER_STEP_M;
+      if (!free(x, z)) continue;
+      best = [x, z];
+      bestD = d;
+    }
+  return best ?? wanted;
 };
 
 /** The made-up player's hands by the night's own random, so a test over a whole night can ask what line is in play. */

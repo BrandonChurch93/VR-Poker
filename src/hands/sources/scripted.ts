@@ -130,7 +130,8 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       case "take": {
         const shape = port.shape(world, step.thing);
         if (!shape) return skip(step);
-        return take(step.hand, shape, graspPose(step.hand, c, shape));
+        const pose = graspPose(step.hand, c, shape);
+        return take(step.hand, shape, pose, undefined, takenOff(world, step.hand, shape, pose));
       }
       case "pull": {
         const card = port.playerCards(world).find((k) => k.place === step.card);
@@ -194,6 +195,17 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
             { hand: step.hand, ticks: 1, to: sent.gone, ease: "even", holds: null },
             ...letGo(step.hand, sent.gone),
           ];
+        // A STACK LAID ON A PILE IS LAID AT THE PILE'S TOP. MEASURED before this, hand.whole, seed 5, on a merge with
+        // the table's 2380c62a: the third stack of the pile he gathers at (-0.090, 0.340) was let go with the hand
+        // at the height of a stack laid on the felt, 12 mm into the two under it, lay at (-0.090, 0.755, 0.340) on
+        // tick 6412 and was at (-0.113, 0.755, 0.349) five ticks later, 24.6 mm off, the hand not having moved; the
+        // hand that came for it then stood with a finger's end 9.4 mm inside his roll's outline. The reach keeps
+        // the time of the way to the pose on the felt (layDown), so no line of the night moves for it.
+        const top = shape.kind === "stack" ? Math.max(feltY, ...port.all(world).filter((o) => o.kind === "stack" && o.where === "table" && o.id !== shape.id && Math.hypot(o.p[0] - at[0], o.p[2] - at[2]) < o.radius).map((o) => o.p[1] + o.halfHeight)) : feltY;
+        if (top > feltY + 1e-6) {
+          const on: Vec3 = [at[0], at[1] + top - feltY, at[2]];
+          return layDown(world, step.hand, shape, on, carryPose(step.hand, c, shape, on, up ? "up" : "down"), pose);
+        }
         return layDown(world, step.hand, shape, at, pose);
       }
       case "toss": {
@@ -281,15 +293,17 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     skipped.push(`${s.tick}: ${JSON.stringify(step)}`);
     return [];
   };
-  const take = (hand: HandSide, shape: ThingShape, pose: HandPose, from?: Vec3): Phase[] => {
+  /** A take. `turned`: the pose takenOff turned the grasp to; the reach keeps the time and the arc of the way to the pose not turned. */
+  const take = (hand: HandSide, shape: ThingShape, asked: HandPose, from?: Vec3, turned?: HandPose): Phase[] => {
+    const pose = turned ?? asked;
     const over: HandPose | null = from ? { ...pose, p: add(pose.p, from) } : null;
     const grip = gripFor(hand, shape);
     const closed = closedFor(grip);
     const settle = stream.range(0.004, 0.008);
     const up: Vec3 = [0, 1, 0];
-    return [
+    const out: Phase[] = [
       eyesFirst(hand, shape.p),
-      ...(over ? [reach(hand, s[hand].p, over), reach(hand, over.p, pose, { lift: 0.002, bow: [0, 0, 0] })] : [reach(hand, s[hand].p, pose)]),
+      ...(over ? [reach(hand, s[hand].p, over), reach(hand, over.p, pose, { lift: 0.002, bow: [0, 0, 0] })] : [{ ...reach(hand, s[hand].p, asked), to: pose }]),
       pause(hand, stream.range(c.hands.motion.holdBeforeGrabSeconds[0], c.hands.motion.holdBeforeGrabSeconds[1])),
       { hand, ticks: ticks(0.1), to: { ...pose, ...closed }, holds: shape.id, ease: "both" },
       pause(hand, c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)),
@@ -298,6 +312,8 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       { hand, ticks: ticks(stream.range(0.1, 0.14)), to: { ...pose, ...closed, p: add(pose.p, scale(up, 0.012)) }, ease: "both" },
       ...(over ? [reach(hand, pose.p, { ...over, ...closed }, { lift: 0.002, bow: [0, 0, 0] })] : []),
     ];
+    if (pose !== asked && !over) s.turned = { ...s.turned, [hand]: { at: add(pose.p, scale(up, 0.012)), was: add(asked.p, scale(up, 0.012)) } };
+    return out;
   };
   /**
    * A PUT PAST THE REACH'S BOUND (ruling B1319, 2 c, d and 4; on the bound's flag, ../reach.ts BOUND). The hand never
@@ -446,14 +462,39 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         }
     return pose;
   };
-  /** A thing laid down with a pose that keptOff may have turned: the reach keeps the time and the arc of the way to the pose not turned. */
-  const layDown = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, pose: HandPose): Phase[] => {
+  /**
+   * THE HAND THAT COMES FOR A STACK KEEPS OFF WHAT STANDS BESIDE IT (the lead's B1658, 4 a: "an empty hand on its
+   * way ... to a grip keeps its solid 10 mm clear of every standing thing it does not reach for"). MEASURED before
+   * this, hand.whole, seed 5, tests/hands.keepoff.test.ts: the left hand that came for a stack of the gathered
+   * pile at (-0.090, 0.340) stood with its wrist at (-0.157, 0.447) and the end of its finger 3 inside his roll's
+   * outline at (-0.172, 0.292), 9.4 mm inside it at the nearest, on 57 ticks of the night. A stack is round: the
+   * grasp is turned about the stack's own middle, the least of KEEP_OFF_TURNS_DEG to either side at which the
+   * open hand's solid is KEEP_OFF_M clear of every other thing that stands, with the wrist bent no more than
+   * KEEP_OFF_BEND_DEG and no more than KEEP_OFF_FARTHER_M farther from the shoulder. Where no turn does, the
+   * grasp stays. No draw from the stream.
+   */
+  const takenOff = (world: Readonly<World>, hand: HandSide, shape: ThingShape, pose: HandPose): HandPose => {
+    if (shape.kind !== "stack" || shape.where !== "table") return pose;
+    const ok = (to: HandPose): boolean => solidClear(world, hand, to, shape.id) >= KEEP_OFF_M + 0.001;
+    if (ok(pose)) return pose;
+    const S = shoulderOf(hand, c);
+    const bend = (to: HandPose): number => (Math.acos(Math.max(-1, Math.min(1, dot(rot(to.q, [0, 0, 1]), norm(sub(elbowFor(hand, { p: to.p, q: to.q }).elbow, to.p)))))) * 180) / Math.PI;
+    for (const deg of KEEP_OFF_TURNS_DEG)
+      for (const way of [1, -1]) {
+        const turn = qAxis([0, 1, 0], (way * deg * Math.PI) / 180);
+        const to: HandPose = { ...pose, q: tidyQ(qMul(turn, pose.q)), p: tidy3(add(shape.p, rot(turn, sub(pose.p, shape.p)))) };
+        if (dist(to.p, S) <= dist(pose.p, S) + KEEP_OFF_FARTHER_M && bend(to) <= KEEP_OFF_BEND_DEG && ok(to)) return to;
+      }
+    return pose;
+  };
+  /** A thing laid down with a pose that keptOff may have turned: the reach keeps the time and the arc of the way to the pose not turned (`timed`: to the pose on the felt, for a stack laid on a pile). */
+  const layDown = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, pose: HandPose, timed: HandPose = pose): Phase[] => {
     const eyes = eyesFirst(hand, at);
-    const way = reach(hand, s[hand].p, pose);
+    const way = reach(hand, s[hand].p, timed);
     const wait = pause(hand, stream.range(0.04, 0.1));
     const to = keptOff(world, hand, shape, at, pose);
     const gone = letGo(hand, to);
-    if (to !== pose) s.turned = { ...s.turned, [hand]: { at: tidy3(add(to.p, LET_GO_RISE)), was: add(pose.p, LET_GO_RISE) } };
+    if (to !== timed) s.turned = { ...s.turned, [hand]: { at: tidy3(add(to.p, LET_GO_RISE)), was: add(timed.p, LET_GO_RISE) } };
     return [eyes, { ...way, to }, wait, ...gone];
   };
   // UP FIRST, THEN BACK (the lead's B1692, 3, Dec 6, 2026: "the put comes away upward before it travels"). MEASURED
