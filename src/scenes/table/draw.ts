@@ -481,6 +481,44 @@ export const thinShadowCover = (kindName: string, tier: Stage["tier"]): number |
  */
 export const FLAT_ON_THE_TOP: ReadonlySet<string> = new Set(["tablefelt", "tablethe-line", "tablerailtape", "every card", "ranking_card"]);
 
+/**
+ * THE TAPE STANDS CLEAR OF THE RAIL (the lead's B1538, Dec 6, 2026: "the brown rail shows through the grey tape
+ * on the front-left rail as a seam 1 px wide"; "the tape stands clear of the rail so that no sample flips: lift
+ * it by the least height that ends the flip and say it in mm, or give its material a polygon offset").
+ *
+ * MEASURED on the two files (tests/table.audit.test.ts reads them the same way): in table.rough.glb the rail's
+ * faces stand over the tape's by up to 0.725 mm (2.5 % of the rail's face under the tape): a crossing of the
+ * two shapes, drawn the same in every one of 20 draws, not a tie in the depth. In table.film.glb the tape is
+ * 0.236 mm or more over the rail everywhere. So the tape is lifted, each corner along its own normal, when
+ * the file is loaded: by 1.0 mm on the rough file (0.5 mm leaves the rail over it by 0.217 mm, 0.8 mm leaves
+ * it 0.086 mm clear, 1.0 mm leaves it 0.285 mm clear, as much as the film file has) and by nothing on the film
+ * file. Not a polygon offset: an offset that hides 0.725 mm from the seat would draw the tape over what stands
+ * some 18 mm over it from 3 m, since a step of the depth is that much longer there.
+ */
+export const TAPE_LIFT_M: Readonly<Record<"rough" | "film", number>> = { rough: 0.001, film: 0 };
+/** The corners `positions` (x, y, z in turn), each moved `m` along its own normal: a new array. */
+export const liftedAlongNormals = (positions: ArrayLike<number>, normals: ArrayLike<number>, m: number): Float32Array => {
+  const out = new Float32Array(positions.length);
+  for (let i = 0; i < positions.length; i++) out[i] = positions[i]! + normals[i]! * m;
+  return out;
+};
+const liftTape = (g: THREE.BufferGeometry, m: number): void => {
+  const p = g.getAttribute("position");
+  const n = g.getAttribute("normal");
+  if (m === 0 || !p || !n) return;
+  const at = new Float32Array(p.count * 3);
+  const up = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    at[i * 3] = p.getX(i); at[i * 3 + 1] = p.getY(i); at[i * 3 + 2] = p.getZ(i);
+    up[i * 3] = n.getX(i); up[i * 3 + 1] = n.getY(i); up[i * 3 + 2] = n.getZ(i);
+  }
+  const lifted = liftedAlongNormals(at, up, m);
+  for (let i = 0; i < p.count; i++) p.setXYZ(i, lifted[i * 3]!, lifted[i * 3 + 1]!, lifted[i * 3 + 2]!);
+  p.needsUpdate = true;
+  g.computeBoundingBox();
+  g.computeBoundingSphere();
+};
+
 /** Whether a solid shape of the table is drawn into the lamp's shadow picture on a tier. */
 export const castsOnTier = (shape: string, tier: Stage["tier"]): boolean => tier === "film" || !FLAT_ON_THE_TOP.has(shape);
 
@@ -980,6 +1018,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
     ]);
     tableGltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
+        if (obj.name === "tablerailtape") liftTape(obj.geometry, TAPE_LIFT_M[set]);
         ensureBounds(obj.geometry);
         obj.castShadow = tableShapeCasts(obj.name, obj.userData, tier);
         obj.receiveShadow = true;
