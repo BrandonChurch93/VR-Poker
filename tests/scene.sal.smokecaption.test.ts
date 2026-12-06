@@ -8,7 +8,7 @@ import { emptyWorld, type FrameInfo } from "../src/core/world";
 import { builtCigarTip, builtSal, builtState } from "../src/scenes/sal/built";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
 import salPlaces from "../src/scenes/sal/built/places.json";
-import { placesOf } from "../src/scenes/sal/built/places.tool";
+import { headSkirtBelowY, placesOf } from "../src/scenes/sal/built/places.tool";
 import { BUILT_FILES_ON_MAIN } from "../src/scenes/sal/built/shipped";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
@@ -161,11 +161,14 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
       const box155 = headBox(world, "Sal", config, { Sal: scaled.head });
       const poseOff = manPose(world, "Sal").head.map((n, i) => n - trunkAtRest(SAL, config).head[i]!);
       const skin = man.head.skins[0]!.mesh;
+      const skirtBelowY = headSkirtBelowY(skin);
       man.root.updateWorldMatrix(true, true);
       const v = new THREE.Vector3();
       let outside = 0;
       for (let i = 0; i < skin.geometry.attributes.position!.count; i++) {
-        skin.getVertexPosition(i, v).applyMatrix4(skin.matrixWorld);
+        skin.getVertexPosition(i, v);
+        if (v.y < skirtBelowY) continue;
+        v.applyMatrix4(skin.matrixWorld);
         const vx = v.x + poseOff[0]!;
         const vy = v.y + poseOff[1]!;
         const vz = v.z + poseOff[2]!;
