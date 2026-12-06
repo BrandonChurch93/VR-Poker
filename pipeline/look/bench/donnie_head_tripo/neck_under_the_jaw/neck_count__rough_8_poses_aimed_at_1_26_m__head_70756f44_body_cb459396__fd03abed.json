@@ -1,0 +1,291 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/neck_count.py",
+ "dumpOf": {
+  "tool": "pipeline/heads/donnie/tripo/neck_probe.mjs",
+  "checkout": {
+   "commit": "fd03abeda1c2e6d500adac96bd46e6180edd66a1",
+   "parents": [
+    "219d1e6a6b835260377af4b50bfacf0501b19f73",
+    "9ae8a10fe86d0b844e459afbc4d6aafde6053b5b"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "tier": "rough",
+  "head": {
+   "file": "/tmp/jaw/l1.rough.glb",
+   "sha256": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a",
+   "bytes": 3417676,
+   "timesAsked": 1
+  },
+  "body": {
+   "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
+   "sha256": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c",
+   "is": "the men's own file as the page asks for it"
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 17
+  },
+  "px": [
+   1280,
+   720
+  ],
+  "looksDeg": {
+   "is": "yaw to his left, pitch down, shoulders' yaw",
+   "you": [
+    24.39,
+    2.66,
+    5.7
+   ],
+   "sal": [
+    -20.64,
+    0.6,
+    0
+   ],
+   "cards": [
+    0,
+    28,
+    0
+   ]
+  },
+  "thePagesOwnLookAtFrame33Deg": {
+   "is": "yaw to his left, pitch down, roll: the head now against the head at the file's rest turns, in the man's axes",
+   "value": [
+    0.18,
+    28,
+    0
+   ]
+  }
+ },
+ "trial": {
+  "report": "/tmp/jaw/body_noneck.rough.json",
+  "mesh": "donnie_body",
+  "aboveM": null,
+  "bodyFileSha256": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c",
+  "trialCopySha256": "b98906a5be3c831fea3f8534f2769bfa25934834ea37d6d7b416cf1f761f53f7",
+  "trianglesTaken": 72,
+  "ofThemReadInTheDump": 72
+ },
+ "lowerLoop": {
+  "points": 44,
+  "edges": 44,
+  "restYMmInTheDrawsFrame": [
+   -220.038,
+   -219.99
+  ]
+ },
+ "totals": {
+  "laughFrames": {
+   "poses": 0,
+   "barePx": 0,
+   "barePxThroughTheHead": 0,
+   "barePxElsewhere": 0,
+   "posesWithBarePxElsewhere": 0,
+   "posesWithBarePx": 0,
+   "mostBarePxInAPose": 0,
+   "posesWithTheLowerLoopSeen": 0,
+   "mostLoopEdgesSeenInAPose": 0,
+   "neckPx": 0,
+   "head": 0,
+   "bodyFront": 0,
+   "bodyInside": 0,
+   "posesWithNeckPointsOutsideThePicture": 0
+  },
+  "laughFramesByLook": {},
+  "stillsPoses": {
+   "poses": 8,
+   "barePx": 0,
+   "barePxThroughTheHead": 0,
+   "barePxElsewhere": 0,
+   "posesWithBarePxElsewhere": 0,
+   "posesWithBarePx": 0,
+   "mostBarePxInAPose": 0,
+   "posesWithTheLowerLoopSeen": 0,
+   "mostLoopEdgesSeenInAPose": 0,
+   "neckPx": 46013,
+   "head": 34004,
+   "bodyFront": 12009,
+   "bodyInside": 0,
+   "posesWithNeckPointsOutsideThePicture": 8
+  }
+ },
+ "poses": [
+  {
+   "pose": "laugh",
+   "mapBoxPx": [
+    532,
+    422,
+    860,
+    720
+   ],
+   "neckPx": 578,
+   "head": 407,
+   "bodyFront": 171,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 35
+  },
+  {
+   "pose": "lineE1_10_frame17",
+   "mapBoxPx": [
+    532,
+    422,
+    860,
+    720
+   ],
+   "neckPx": 1499,
+   "head": 1205,
+   "bodyFront": 294,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 35
+  },
+  {
+   "pose": "rest",
+   "mapBoxPx": [
+    532,
+    422,
+    860,
+    720
+   ],
+   "neckPx": 3772,
+   "head": 1499,
+   "bodyFront": 2273,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 35
+  },
+  {
+   "pose": "sal+widestSpeech",
+   "mapBoxPx": [
+    532,
+    437,
+    838,
+    720
+   ],
+   "neckPx": 3967,
+   "head": 3464,
+   "bodyFront": 503,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 35
+  },
+  {
+   "pose": "sal",
+   "mapBoxPx": [
+    532,
+    437,
+    838,
+    720
+   ],
+   "neckPx": 10146,
+   "head": 8093,
+   "bodyFront": 2053,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 35
+  },
+  {
+   "pose": "widestSpeech",
+   "mapBoxPx": [
+    532,
+    422,
+    860,
+    720
+   ],
+   "neckPx": 7588,
+   "head": 5131,
+   "bodyFront": 2457,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 35
+  },
+  {
+   "pose": "you+widestSpeech",
+   "mapBoxPx": [
+    532,
+    439,
+    833,
+    720
+   ],
+   "neckPx": 9087,
+   "head": 8003,
+   "bodyFront": 1084,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 38
+  },
+  {
+   "pose": "you",
+   "mapBoxPx": [
+    532,
+    439,
+    833,
+    720
+   ],
+   "neckPx": 9376,
+   "head": 6202,
+   "bodyFront": 3174,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 38
+  }
+ ]
+}
