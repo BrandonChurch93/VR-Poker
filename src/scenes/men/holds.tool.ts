@@ -201,14 +201,41 @@ const handPointsOf = (man: Joined, side: Side = "R"): HandPoints[] => {
   return out;
 };
 
+/** A point of a lip: where it is, and how far the lip's shape moves it. */
+export interface LipPoint {
+  at: THREE.Vector3;
+  far: number;
+}
+
+/**
+ * One point a place (the lead's B1805 (4)): a head's file may hold a point several times over at one place (where
+ * its skin is cut for the picture laid on it, or for a hard edge), and a mean over the file's points then counts
+ * that place several times, so the mouth moved when a head was written again with other cuts and no lip moved
+ * (Vince's rough head of a291090d: the rim 4.6 mm from the lips against 5, MEASURED by the men's builder). Points
+ * nearer than a micrometre on each axis are one place; of them the one the shape moves farthest is kept, and the
+ * order of the places is the order each is first met in.
+ */
+export const onePointAPlace = (points: readonly LipPoint[]): LipPoint[] => {
+  const PLACE_M = 1e-6;
+  const places = new Map<string, LipPoint>();
+  for (const point of points) {
+    const key = `${Math.round(point.at.x / PLACE_M)},${Math.round(point.at.y / PLACE_M)},${Math.round(point.at.z / PLACE_M)}`;
+    const held = places.get(key);
+    if (!held) places.set(key, point);
+    else if (point.far > held.far) places.set(key, { at: held.at, far: point.far });
+  }
+  return [...places.values()];
+};
+
 /**
  * Between the lips, at their front, as `npm run sal:places` finds Sal's mouth (src/scenes/sal/built/places.tool.ts):
- * a lip is the points a lip's shape (`mouthRollUpper`, `mouthRollLower`) moves more than half as far as the point
- * it moves the most; here over every skin of the head that carries the shape (a head may be cut into several).
+ * a lip is the places a lip's shape (`mouthRollUpper`, `mouthRollLower`) moves more than half as far as the place
+ * it moves the most; here over every skin of the head that carries the shape (a head may be cut into several),
+ * each place counted once (`onePointAPlace`).
  */
-const mouthOf = (head: Head): THREE.Vector3 => {
+export const mouthOf = (head: Pick<Head, "skins" | "root">): THREE.Vector3 => {
   const lip = (shape: string): THREE.Vector3[] => {
-    const all: { at: THREE.Vector3; far: number }[] = [];
+    const every: LipPoint[] = [];
     const d = new THREE.Vector3();
     for (const skin of head.skins) {
       const k = skin.at[shape];
@@ -217,10 +244,11 @@ const mouthOf = (head: Head): THREE.Vector3 => {
       const reader = skin.mesh as THREE.Mesh & { getVertexPosition(i: number, v: THREE.Vector3): THREE.Vector3 };
       for (let i = 0; i < moves.count; i++) {
         const far = d.fromBufferAttribute(moves, i).length();
-        if (far > 0) all.push({ at: reader.getVertexPosition(i, new THREE.Vector3()).applyMatrix4(skin.mesh.matrixWorld), far });
+        if (far > 0) every.push({ at: reader.getVertexPosition(i, new THREE.Vector3()).applyMatrix4(skin.mesh.matrixWorld), far });
       }
     }
-    if (all.length === 0) throw new Error(`men:holds: no skin of the head carries the shape ${shape}`);
+    if (every.length === 0) throw new Error(`men:holds: no skin of the head carries the shape ${shape}`);
+    const all = onePointAPlace(every);
     const most = Math.max(...all.map((x) => x.far));
     return all.filter((x) => x.far > most / 2).map((x) => x.at);
   };
