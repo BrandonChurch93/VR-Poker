@@ -5,7 +5,11 @@
 // The made-up player plays hand.whole on the four seeds. Every 30 ticks, each stack of his that lies still past his
 // line is read against every other stack that lies still: its outline from above (the port's flatHalf, turned as
 // it lies) against the other's. A pair with a stack that is not his (by its name) and lies INTO_M or more into his
-// is counted. WHOSE MOVER, MEASURED: the table's toPot sends each man's stack to potPlace(n) (src/scenes/table/
+// is counted.
+// A stack is of HIS PILE from the reading in which it comes from one of his hands (heldBy left or right) to the table inside his line's ring (the
+// table's isPastTheLine) until it has moved 1 mm across the felt from where it came to lie: a stack's name outlives its owner (the pot
+// goes to its winner and stack.You.12 is Sal's from then on), so the name alone does not say whose pile it is in.
+// WHOSE MOVER, MEASURED: the table's toPot sends each man's stack to potPlace(n) (src/scenes/table/
 // money.ts), the n-th place of a loose heap about the centre, whatever lies there: the middle up to 93.5 mm from
 // the centre, the outline up to 167.5 mm, where his line's ring is 160 mm. Read against the heap's own places with
 // his stack turned 12 ways, his best place in the ring is 7.7 mm clear of the first 16 heap places, 0.8 mm of the
@@ -20,7 +24,9 @@ import { readTheList } from "../src/sound/testing/listread";
 
 const SEEDS = [1987, 2, 5, 9];
 const TICKS = 9300;
-const EVERY = 30;
+const EVERY = 10;
+/** The pairs are read each this many ticks. */
+const READ_EVERY = 30;
 /** Two outlines this far into each other lie one on the other, metres. */
 const INTO_M = 0.0005;
 /** Two stacks whose middles are this near across the felt are a pile laid on purpose, metres. */
@@ -74,6 +80,10 @@ describe("no man's stack lies into the player's pile (the lead's B1806, 2)", () 
         let before = new Map<string, number[]>();
         const pairs = new Map<string, { t: number; mm: number }>();
         const piled = new Set<string>();
+        const laid = new Map<string, number[] | null>();
+        const p10Was = new Map<string, number[]>();
+        const fromHisHand = new Set<string>();
+        const his = new Set<string>();
         let read = 0;
         for (let t = EVERY; t <= TICKS; t += EVERY) {
           night.engine.step(EVERY);
@@ -82,18 +92,35 @@ describe("no man's stack lies into the player's pile (the lead's B1806, 2)", () 
             const p = before.get(o.id);
             return p !== undefined && Math.hypot(o.p[0] - p[0]!, o.p[1] - p[1]!, o.p[2] - p[2]!) < 1e-6;
           });
-          before = new Map(stacks.map((o) => [o.id, [...o.p]]));
+          if (t % READ_EVERY === 0) before = new Map(stacks.map((o) => [o.id, [...o.p]]));
+          for (const o of w.things.list as { id: string; kind: string; where: string; heldBy: string | null; p: number[] }[]) {
+            if (o.kind !== "stack") continue;
+            const p10 = p10Was.get(o.id);
+            // from a hand to the table inside the ring: of his pile, its place read once it lies still
+            if (o.heldBy === "left" || o.heldBy === "right") fromHisHand.add(o.id);
+            else if (o.where === "table" && fromHisHand.delete(o.id) && table.isPastTheLine([o.p[0]!, o.p[2]!])) laid.set(o.id, null);
+            if (laid.has(o.id)) {
+              const at = laid.get(o.id) ?? null;
+              if (o.where !== "table") laid.delete(o.id);
+              else if (!at && p10 && Math.hypot(o.p[0]! - p10[0]!, o.p[1]! - p10[1]!, o.p[2]! - p10[2]!) < 1e-6) laid.set(o.id, [...o.p]);
+              // moved across the felt (a fall of one level where the stack under it is taken is not a move)
+              else if (at && Math.hypot(o.p[0]! - at[0]!, o.p[2]! - at[2]!) > 0.001) laid.delete(o.id);
+            }
+            p10Was.set(o.id, [...o.p]);
+          }
+          if (t % READ_EVERY) continue;
           for (const a of still) {
-            if (!/^stack\.You\./.test(a.id) || !table.isPastLineOf("You", [a.p[0], a.p[2]])) continue;
+            if (!laid.has(a.id)) continue;
             read++;
             for (const b of still) {
               if (b.id === a.id) continue;
               const mm = into(rectOf(a), rectOf(b)) * 1000;
               if (mm < INTO_M * 1000) continue;
-              if (/^stack\.You\./.test(b.id) && Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]) < PILE_M) {
+              if (laid.has(b.id) && Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]) < PILE_M) {
                 piled.add([a.id, b.id].sort().join("+"));
                 continue;
               }
+              if (laid.has(b.id)) his.add([a.id, b.id].sort().join(" on or under "));
               const key = [a.id, b.id].sort().join(" on or under ");
               const was = pairs.get(key);
               if (!was || mm > was.mm) pairs.set(key, { t: was?.t ?? t, mm });
@@ -102,7 +129,7 @@ describe("no man's stack lies into the player's pile (the lead's B1806, 2)", () 
         }
         console.log(`[betpile-men] seed ${seed}: pairs of his laid as a pile (middles within ${PILE_M * 1000} mm): ${piled.size}`);
         expect(read, `seed ${seed}: readings of a stack of his lying past his line`).toBeGreaterThan(0);
-        for (const [key, v] of pairs) (key.split(" on or under ").every((id) => /^stack\.You\./.test(id)) ? own : others).push(`seed ${seed} ${key}, ${v.mm.toFixed(1)} mm into each other, first read at tick ${v.t}`);
+        for (const [key, v] of pairs) (his.has(key) ? own : others).push(`seed ${seed} ${key}, ${v.mm.toFixed(1)} mm into each other, first read at tick ${v.t}`);
       }
       console.log(`[betpile-men] pairs of his own: ${own.length}${own.length ? `: ${own.join("; ")}` : ""}; pairs with another man's stack: ${others.length}${others.length ? `: ${others.join("; ")}` : ""}`);
       expect(others.length, `pairs of a stack of his past his line with a stack that is not his, lying into each other: ${others.slice(0, 6).join("; ")}`).toBe(0);
