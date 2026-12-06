@@ -25,8 +25,8 @@ import { config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import type { HandSide, Pose, Quat, Vec3 } from "../src/core/world";
 import { cross, dist, dot, norm, rot, sub } from "../src/hands/math";
-import { captureClayHandRest, poseClayHand } from "../src/hands/clay-pose";
-import { SLEEVE, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAim, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveEnd, sleeveSampleShare, sleeveSeenThroughEnd, sleeveThin, sleeveThinDrawn, sleeveThinLevel } from "../src/hands/sleeve";
+import { captureClayHandRest } from "../src/hands/clay-pose";
+import { SLEEVE, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAim, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveEnd, sleeveSampleShare, sleeveThin, sleeveThinDrawn, sleeveThinLevel } from "../src/hands/sleeve";
 import { readTheList } from "../src/sound/testing/listread";
 
 const SEEDS = [1987, 2, 5, 9];
@@ -64,8 +64,6 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
   /** The meshes that draw the sleeve's far end, by tier, and those of them whose programs do not read the sample's place in the shutter. */
   const farMeshes: Record<string, number> = {};
   const noShutter: Record<string, number> = {};
-  /** Those of them whose programs do not carry the inner side's rule with this hand's own end cap (B1012, the third way). */
-  const noInside: Record<string, number> = {};
   const g = globalThis as Record<string, unknown>;
   const had = { window: g.window, self: g.self, createImageBitmap: g.createImageBitmap };
   beforeAll(async () => {
@@ -79,11 +77,10 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
       capDrawn[tier] = 0;
       farMeshes[tier] = 0;
       noShutter[tier] = 0;
-      noInside[tier] = 0;
       for (const side of SIDES) {
         const buf = fs.readFileSync(path.resolve(process.cwd(), `public/models/hands/${side}-hand.${tier}.glb`));
         const root = (await new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer, "")).scene;
-        const rig = captureClayHandRest(root);
+        captureClayHandRest(root);
         let cap = 0, drawn = 0, thinned = 0, meshes = 0;
         root.traverse((o) => {
           const mesh = o as THREE.Mesh;
@@ -115,16 +112,6 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
             farMeshes[tier]!++;
             const reads = ruled && program.fragmentShader.includes(`uniform float ${SLEEVE_THIN_GLSL.shutterUniform};`) && program.fragmentShader.includes(`fract( sleeveThinLevel( gl_FragCoord.xy ) + ${SLEEVE_THIN_GLSL.shutterUniform} )`);
             if (!reads || program.uniforms?.[SLEEVE_THIN_GLSL.shutterUniform] !== SLEEVE_SHUTTER) noShutter[tier]!++;
-            const given = program.uniforms as Record<string, { value: unknown }> | undefined;
-            const inside =
-              ruled &&
-              program.fragmentShader.includes(SLEEVE_THIN_GLSL.insideBody) &&
-              program.vertexShader.includes(`${SLEEVE_THIN_GLSL.vertexAfter}\n\t${SLEEVE_THIN_GLSL.vertexWorld}`) &&
-              !!rig.sleeveEnd &&
-              given?.[SLEEVE_THIN_GLSL.endUniforms.middle]?.value === rig.sleeveEnd.middle &&
-              given?.[SLEEVE_THIN_GLSL.endUniforms.wide]?.value === rig.sleeveEnd.wide &&
-              given?.[SLEEVE_THIN_GLSL.endUniforms.deep]?.value === rig.sleeveEnd.deep;
-            if (!inside) noInside[tier]!++;
           }
         });
         capDrawn[tier]! += drawn;
@@ -216,68 +203,6 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
     expect(farMeshes.rough).toBeGreaterThan(0);
     expect(farMeshes.film).toBeGreaterThan(0);
     expect(noShutter).toEqual({ rough: 0, film: 0 });
-  });
-
-  it("the cloth's inner side is drawn only where its outer side lies in front: not where the eye sees it straight in through the open far end (B1012, the third way)", { timeout: 60_000 }, async () => {
-    // every mesh that draws the far end carries the rule, with its own hand's end cap
-    for (const tier of ["rough", "film"]) {
-      expect(farMeshes[tier], `${tier}: meshes that draw the sleeve's far end`).toBeGreaterThan(0);
-      expect(noInside[tier], `${tier}: meshes that draw the sleeve's far end without the inner side's rule`).toBe(0);
-    }
-    // the cap the programs are given is the drawn sleeve's own end, wherever the arm is
-    const random = createRandom(11).stream("inside");
-    let wrists = 0, mostOff = 0, straightIn = 0, throughTheWall = 0;
-    for (const tier of ["rough", "film"]) {
-      for (const side of SIDES) {
-        const buf = fs.readFileSync(path.resolve(process.cwd(), `public/models/hands/${side}-hand.${tier}.glb`));
-        const root = (await new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer, "")).scene;
-        const rig = captureClayHandRest(root);
-        expect(rig.sleeveEnd, `${tier} ${side}: the hand's end cap for its programs`).toBeDefined();
-        const S = shoulderOf(side);
-        for (let i = 0; i < 60; i++) {
-          const r = random.range(0.15, 0.7);
-          const way = norm([random.range(-1, 1), random.range(-1, 0.4), random.range(-1, 0.2)]);
-          const wrist: Pose = { p: [S[0] + way[0] * r, S[1] + way[1] * r, S[2] + way[2] * r], q: norm4([random.range(-1, 1), random.range(-1, 1), random.range(-1, 1), random.range(-1, 1)]) };
-          poseClayHand(rig, side, wrist, 0, [0.2, 0.2, 0.2, 0.2, 0.2]);
-          rig.sleeveEnd!.place();
-          const end = armEnd(side, wrist, config, 4);
-          const cap = { middle: [...rig.sleeveEnd!.middle] as Vec3, wide: [...rig.sleeveEnd!.wide] as Vec3, deep: [...rig.sleeveEnd!.deep] as Vec3 };
-          const where = `${tier} ${side} wrist ${wrist.p.map((x) => x.toFixed(3)).join(", ")}`;
-          const off = Math.max(
-            dist(cap.middle, end.middle),
-            // a rim point's offset laid on its own vector gives 1, on the other 0
-            Math.abs(dot(sub(end.rim[0]!, end.middle), cap.wide) - 1) * SLEEVE.endHalfWideM,
-            Math.abs(dot(sub(end.rim[1]!, end.middle), cap.deep) - 1) * SLEEVE.endHalfDeepM,
-            Math.abs(dot(sub(end.rim[1]!, end.middle), cap.wide)) * SLEEVE.endHalfWideM,
-            Math.abs(dot(sub(end.rim[0]!, end.middle), cap.deep)) * SLEEVE.endHalfDeepM,
-          );
-          mostOff = Math.max(mostOff, off);
-          expect(off, `${where}: the programs' end cap off the drawn sleeve's end, m`).toBeLessThanOrEqual(2e-5);
-          wrists++;
-          // the piece's wall 0.05 to 0.20 m in from the cap, 24 points round it at each of 4 depths
-          const out = norm(cross(sub(end.rim[0]!, end.middle), sub(end.rim[1]!, end.middle)));
-          const up = dot(sub(end.middle, end.elbow), out) > 0 ? out : ([-out[0], -out[1], -out[2]] as Vec3);
-          const rimOf = armEnd(side, wrist, config, 24).rim;
-          const beyond: Vec3 = [end.middle[0] + up[0] * 0.3, end.middle[1] + up[1] * 0.3, end.middle[2] + up[2] * 0.3];
-          const acrossWay = norm(sub(end.rim[0]!, end.middle));
-          for (const inM of [0.05, 0.1, 0.15, 0.2]) {
-            for (const rimPoint of rimOf) {
-              const wall: Vec3 = [rimPoint[0] - up[0] * inM, rimPoint[1] - up[1] * inM, rimPoint[2] - up[2] * inM];
-              // an eye on the tube's own line 0.3 m past the cap looks straight in: no outer side lies in front
-              expect(sleeveSeenThroughEnd(beyond, wall, cap), `${where}: a wall point ${inM} m in, from 0.3 m past the cap on the tube's line`).toBe(true);
-              straightIn++;
-              // an eye 0.3 m beside the tube at that depth, and one in the cap's own plane 0.3 m from its middle, look through the wall
-              const beside: Vec3 = [end.middle[0] - up[0] * inM + acrossWay[0] * 0.3, end.middle[1] - up[1] * inM + acrossWay[1] * 0.3, end.middle[2] - up[2] * inM + acrossWay[2] * 0.3];
-              const level: Vec3 = [end.middle[0] + acrossWay[0] * 0.3, end.middle[1] + acrossWay[1] * 0.3, end.middle[2] + acrossWay[2] * 0.3];
-              expect(sleeveSeenThroughEnd(beside, wall, cap), `${where}: a wall point ${inM} m in, from 0.3 m beside the tube`).toBe(false);
-              expect(sleeveSeenThroughEnd(level, wall, cap), `${where}: a wall point ${inM} m in, from the cap's plane 0.3 m out`).toBe(false);
-              throughTheWall += 2;
-            }
-          }
-        }
-      }
-    }
-    console.log(`[upper-arm] the inner side's rule (B1012): the end cap given to the programs is the drawn sleeve's end at ${wrists} posed wrists on both tiers' files, the most off ${(mostOff * 1e6).toFixed(2)} thousandths of a mm; ${straightIn} wall points seen straight in from past the cap are not drawn, ${throughTheWall} seen from beside the tube and from the cap's plane are`);
   });
 
   it("inside the arm's reach the cloth's elbow is the solved one and the piece ends on the line to the shoulder, 0.04 m short of it; past the reach the sleeve runs straight", () => {

@@ -516,71 +516,21 @@ export const sleeveThinDrawn = (thin: number, x: number, y: number, share = 0): 
 };
 
 /**
- * The tube's inside, the third way (ruling B1012). The cloth is drawn on both sides. Its inner side is drawn only
- * where the sleeve's outer side lies in front of it: seen through the thinned cloth it stays, so the cloth's outline
- * does not stand against the room, and seen straight in at the open far end it is not drawn. The sleeve is a tube
- * whose wrist end the hand closes, so the outer side lies in front of a point of the inner side unless the eye sees
- * that point through the far end's opening: the line from the eye to the point crosses the end cap's plane inside
- * the cap's rim. That is asked of each picture point in the cloth's own program: no draw, no shape and no file more.
- * `end` is the cap in the room: its middle, and across it two vectors `wide` and `deep` that each give 1 when a rim
- * point's offset from the middle is laid on them (the half-axis's direction over its length).
- */
-export const sleeveSeenThroughEnd = (eye: Vec3, at: Vec3, end: { middle: Vec3; wide: Vec3; deep: Vec3 }): boolean => {
-  const dot = (p: Vec3, q: Vec3): number => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-  const n: Vec3 = [end.wide[1] * end.deep[2] - end.wide[2] * end.deep[1], end.wide[2] * end.deep[0] - end.wide[0] * end.deep[2], end.wide[0] * end.deep[1] - end.wide[1] * end.deep[0]];
-  const ray: Vec3 = [at[0] - eye[0], at[1] - eye[1], at[2] - eye[2]];
-  const den = dot(ray, n);
-  if (!(Math.abs(den) > 1e-12)) return false;
-  const t = dot([end.middle[0] - eye[0], end.middle[1] - eye[1], end.middle[2] - eye[2]], n) / den;
-  if (!(t > 0 && t < 1)) return false;
-  const x: Vec3 = [eye[0] + t * ray[0] - end.middle[0], eye[1] + t * ray[1] - end.middle[1], eye[2] + t * ray[2] - end.middle[2]];
-  const a = dot(x, end.wide), b = dot(x, end.deep);
-  return a * a + b * b < 1;
-};
-
-const THIN_RULE = `if ( clamp( ( vSleeveZ - ${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)} ) / ${SLEEVE.thinM.toFixed(4)}, 0.0, 1.0 ) > fract( sleeveThinLevel( gl_FragCoord.xy ) + uSleeveShutter ) ) discard;`;
-/** The inner side's rule as the program has it (sleeveSeenThroughEnd). */
-const INSIDE_RULE = [
-  "if ( ! gl_FrontFacing ) {",
-  "\t\tvec3 sleeveRay = vSleeveWorld - cameraPosition;",
-  "\t\tvec3 sleeveEndN = cross( uSleeveEndWide, uSleeveEndDeep );",
-  "\t\tfloat sleeveDen = dot( sleeveRay, sleeveEndN );",
-  "\t\tif ( abs( sleeveDen ) > 1e-12 ) {",
-  "\t\t\tfloat sleeveT = dot( uSleeveEndMiddle - cameraPosition, sleeveEndN ) / sleeveDen;",
-  "\t\t\tvec3 sleeveX = cameraPosition + sleeveT * sleeveRay - uSleeveEndMiddle;",
-  "\t\t\tvec2 sleeveAB = vec2( dot( sleeveX, uSleeveEndWide ), dot( sleeveX, uSleeveEndDeep ) );",
-  "\t\t\tif ( sleeveT > 0.0 && sleeveT < 1.0 && dot( sleeveAB, sleeveAB ) < 1.0 ) discard;",
-  "\t\t}",
-  "\t}",
-].join("\n");
-
-/**
- * The same rules for the drawing: what is put into the vertex and the fragment programs of a material that draws the
+ * The same rule for the drawing: what is put into the vertex and the fragment programs of a material that draws the
  * sleeve's end (clay-pose.ts, thinSleeveEnd). A vertex's place at rest is its place up the arm, so nothing is added
  * to the files or to the shapes.
  */
 export const SLEEVE_THIN_GLSL = {
-  key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}.by-samples.inside-by-the-end`,
+  key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}.by-samples`,
   /** The uniform that carries the sample's share (SLEEVE_SHUTTER). */
   shutterUniform: "uSleeveShutter",
-  /** The uniforms that carry the end cap in the room (sleeveSeenThroughEnd): its middle, and the two vectors across it. */
-  endUniforms: { middle: "uSleeveEndMiddle", wide: "uSleeveEndWide", deep: "uSleeveEndDeep" },
-  vertexHead: "varying float vSleeveZ;\nvarying vec3 vSleeveWorld;",
+  vertexHead: "varying float vSleeveZ;",
   vertexBody: "vSleeveZ = position.z;",
-  /** Where the point's place in the room is known: after this line of three.js's own program. */
-  vertexAfter: "#include <project_vertex>",
-  vertexWorld: "vSleeveWorld = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;",
   fragmentHead: [
     "varying float vSleeveZ;",
-    "varying vec3 vSleeveWorld;",
     "uniform float uSleeveShutter;",
-    "uniform vec3 uSleeveEndMiddle;",
-    "uniform vec3 uSleeveEndWide;",
-    "uniform vec3 uSleeveEndDeep;",
     "float sleeveHalf2( vec2 p ) { vec2 a = mod( floor( p ), 2.0 ); return fract( a.x * 0.5 + a.y * 0.75 ); }",
     "float sleeveThinLevel( vec2 p ) { return sleeveHalf2( p ) + sleeveHalf2( p * 0.5 ) * 0.25; }",
   ].join("\n"),
-  /** The inner side's rule alone, as it stands in fragmentBody. */
-  insideBody: INSIDE_RULE,
-  fragmentBody: `${INSIDE_RULE}\n\t${THIN_RULE}`,
+  fragmentBody: `if ( clamp( ( vSleeveZ - ${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)} ) / ${SLEEVE.thinM.toFixed(4)}, 0.0, 1.0 ) > fract( sleeveThinLevel( gl_FragCoord.xy ) + uSleeveShutter ) ) discard;`,
 } as const;

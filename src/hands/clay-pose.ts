@@ -28,12 +28,6 @@ export interface ClayHandRig {
   elbow?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
   upperArm?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
   /**
-   * The sleeve's end cap in the room as the cloth's programs are given it (sleeve.ts, sleeveSeenThroughEnd): its
-   * middle and the two vectors across it. `place` reads them from the posed bones; each of the hand's meshes that
-   * draws the sleeve's end calls it before it is drawn.
-   */
-  sleeveEnd?: { middle: Float32Array; wide: Float32Array; deep: Float32Array; place: () => void };
-  /**
    * The cuff's band with its button, which rides back up the forearm when the watch is turned to the eyes
    * (watch-seat.ts, cuffRide): made with the forearm, and kept out of `bones` like it. It hangs on the forearm's
    * bone at no offset and no turn; `up` is one metre up the arm in that bone's own frame.
@@ -228,7 +222,7 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   });
   const rig: ClayHandRig = { root, bones, restQ };
   splitForearm(rig);
-  thinSleeveEnd(root, rig);
+  thinSleeveEnd(root);
   const watch = gatherWatch(root);
   if (watch) rig.watch = watch;
   return rig;
@@ -245,53 +239,14 @@ const CLIP = "#include <clipping_planes_fragment>";
  * and is not thinned. No shape, no file and no draw is added. A program without the two places the rule goes into
  * is an error thrown by name, not a sleeve drawn whole.
  */
-function thinSleeveEnd(root: THREE.Object3D, rig: ClayHandRig): void {
-  // the end cap in the room, one set for this hand's materials (sleeve.ts, sleeveSeenThroughEnd): read from the
-  // bone the upper-arm piece follows whenever one of the hand's meshes is about to be drawn
-  // (three.js is known to this file by its types alone, so the three numbers are kept and worked as plain arrays)
-  const end = { middle: { value: new Float32Array(3) }, wide: { value: new Float32Array(3) }, deep: { value: new Float32Array(3) } };
-  const carrier: { mesh?: THREE.Mesh } = {};
-  type M16 = ArrayLike<number>;
-  const times = (a: M16, b: M16): number[] => {
-    const out = new Array<number>(16).fill(0);
-    for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) out[c * 4 + r]! += a[k * 4 + r]! * b[c * 4 + k]!;
-    return out;
-  };
-  const put = (m: M16, x: number, y: number, z: number): [number, number, number] => [
-    m[0]! * x + m[4]! * y + m[8]! * z + m[12]!,
-    m[1]! * x + m[5]! * y + m[9]! * z + m[13]!,
-    m[2]! * x + m[6]! * y + m[10]! * z + m[14]!,
-  ];
-  const place = (): void => {
-    const mesh = carrier.mesh;
-    if (!mesh) return;
-    const skinned = mesh as THREE.SkinnedMesh;
-    const bone = rig.upperArm?.bone;
-    const at = bone && skinned.isSkinnedMesh && skinned.skeleton ? skinned.skeleton.bones.indexOf(bone) : -1;
-    // a point at rest that follows the upper-arm piece alone stands in the room at bone x inverse x bind x point
-    const to: M16 = at >= 0 ? times(times(bone!.matrixWorld.elements, skinned.skeleton.boneInverses[at]!.elements), skinned.bindMatrix.elements) : mesh.matrixWorld.elements;
-    const middle = put(to, 0, 0, ARM.endM);
-    end.middle.value.set(middle);
-    for (const [into, rim] of [[end.wide.value, put(to, ARM.endHalfWideM, 0, ARM.endM)], [end.deep.value, put(to, 0, ARM.endHalfDeepM, ARM.endM)]] as const) {
-      const d = [rim[0] - middle[0], rim[1] - middle[1], rim[2] - middle[2]] as const;
-      const l2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
-      into.set([d[0] / l2, d[1] / l2, d[2] / l2]);
-    }
-  };
-  rig.sleeveEnd = { middle: end.middle.value, wide: end.wide.value, deep: end.deep.value, place };
+function thinSleeveEnd(root: THREE.Object3D): void {
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
-    const place_ = mesh.isMesh ? (mesh.geometry?.getAttribute?.("position") as THREE.BufferAttribute | undefined) : undefined;
-    if (!place_) return;
+    const place = mesh.isMesh ? (mesh.geometry?.getAttribute?.("position") as THREE.BufferAttribute | undefined) : undefined;
+    if (!place) return;
     let far = false;
-    for (let i = 0; i < place_.count && !far; i++) far = place_.getZ(i) > ARM.endM - ARM.thinM;
+    for (let i = 0; i < place.count && !far; i++) far = place.getZ(i) > ARM.endM - ARM.thinM;
     if (!far) return;
-    carrier.mesh ??= mesh;
-    const drawn = mesh.onBeforeRender;
-    mesh.onBeforeRender = function (this: THREE.Mesh, ...given: Parameters<THREE.Mesh["onBeforeRender"]>) {
-      drawn.apply(this, given);
-      place();
-    };
     for (const one of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
       const m = one as unknown as Compiled | undefined;
       if (!m || m.userData?.sleeveThin === SLEEVE_THIN_GLSL.key) continue;
@@ -299,18 +254,12 @@ function thinSleeveEnd(root: THREE.Object3D, rig: ClayHandRig): void {
       const key = m.customProgramCacheKey;
       m.onBeforeCompile = (shader, renderer) => {
         before?.call(m, shader, renderer);
-        if (!shader.vertexShader.includes(MAIN) || !shader.vertexShader.includes(SLEEVE_THIN_GLSL.vertexAfter) || !shader.fragmentShader.includes(MAIN) || !shader.fragmentShader.includes(CLIP)) {
+        if (!shader.vertexShader.includes(MAIN) || !shader.fragmentShader.includes(MAIN) || !shader.fragmentShader.includes(CLIP)) {
           throw new Error(`hands: the sleeve's end cannot be thinned: the program of ${mesh.name || "a hand's mesh"} has no place for the rule. The arm's cut end is not drawn whole in its place.`);
         }
         // the sample's place in the shutter: one number for every material that carries the rule (sleeve.ts, SLEEVE_SHUTTER)
-        const uniforms = (shader.uniforms ??= {});
-        uniforms[SLEEVE_THIN_GLSL.shutterUniform] = SLEEVE_SHUTTER;
-        uniforms[SLEEVE_THIN_GLSL.endUniforms.middle] = end.middle;
-        uniforms[SLEEVE_THIN_GLSL.endUniforms.wide] = end.wide;
-        uniforms[SLEEVE_THIN_GLSL.endUniforms.deep] = end.deep;
-        shader.vertexShader = shader.vertexShader
-          .replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}`)
-          .replace(SLEEVE_THIN_GLSL.vertexAfter, `${SLEEVE_THIN_GLSL.vertexAfter}\n\t${SLEEVE_THIN_GLSL.vertexWorld}`);
+        (shader.uniforms ??= {})[SLEEVE_THIN_GLSL.shutterUniform] = SLEEVE_SHUTTER;
+        shader.vertexShader = shader.vertexShader.replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}`);
         shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${SLEEVE_THIN_GLSL.fragmentHead}\n${MAIN}`).replace(CLIP, `${CLIP}\n\t${SLEEVE_THIN_GLSL.fragmentBody}`);
       };
       m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|${SLEEVE_THIN_GLSL.key}`;
