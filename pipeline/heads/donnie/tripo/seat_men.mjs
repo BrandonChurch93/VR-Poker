@@ -4,7 +4,9 @@
 // changes no file of the checkout it draws in).
 //
 //   node seat_men.mjs --root CHECKOUT --tier film|rough --men donnie:33,sal:F,vince:F --floors page,0.175,0 --out DIR [--fov 17]
-//        [--format 1280,720] [--port N] [--blink-too]
+//        [--format 1280,720] [--port N] [--blink-too] [--head donnie=/tmp/x.glb[,sal=...]]
+// --head MAN=FILE: the page's own request for /assets/men/MAN-head.TIER.glb is answered with FILE's bytes (a trial head that is not the
+// checkout's own; no file of the checkout changes); the record names the file, its sha256 and that it is not the checkout's own.
 //   node seat_men.mjs --root CHECKOUT --tier rough --scan FROM,TO,STEP --out DIR      (no picture kept: a table of each man's lids by frame)
 //
 // The page is the checkout's own (vite, ?mode=capture&tier=T&preset=hand.before-draw, the take of the config's seed), with its own head
@@ -33,6 +35,7 @@ const men = flag("men", "donnie:33").split(",").map((s) => { const [m, f] = s.sp
 const floors = flag("floors", "page").split(",");
 const blinkToo = process.argv.includes("--blink-too");
 const scan = flag("scan", null) ? flag("scan", null).split(",").map(Number) : null;
+const headOf = Object.fromEntries((flag("head", "") || "").split(",").filter(Boolean).map((x) => { const i = x.indexOf("="); return [x.slice(0, i), path.resolve(x.slice(i + 1))]; }));
 fs.mkdirSync(out, { recursive: true });
 const sha = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const git = (c) => execSync(`git ${c}`, { cwd: root }).toString().trim();
@@ -55,6 +58,8 @@ try {
     if (!body.includes("__WORLD_ROOT")) throw new Error("src/world/lights.ts has no place for the hook");
     return route.fulfill({ response: resp, body });
   });
+  const served = {};
+  for (const [man, file] of Object.entries(headOf)) await page.route(`**/assets/men/${man}-head.${tier}.glb*`, (route) => { served[man] = (served[man] || 0) + 1; return route.fulfill({ status: 200, contentType: "model/gltf-binary", body: fs.readFileSync(file) }); });
   await page.goto(`http://127.0.0.1:${VITE}/?mode=capture&tier=${tier}&preset=hand.before-draw`, { waitUntil: "domcontentloaded", timeout: 300000 });
   await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), { timeout: 300000 });
   await page.evaluate(() => window.vrPoker.ready);
@@ -79,7 +84,8 @@ try {
   } else {
     const lights = await page.evaluate(() => { const rows = []; const root = window.__WORLD_ROOT; const T = window.__THREE_REF; root.updateMatrixWorld(true); root.traverse((o) => { if (o.isLight) { const p = o.getWorldPosition(new T.Vector3()); rows.push({ kind: o.type, name: o.name, strength: +o.intensity.toFixed(4), colour: "#" + o.color.getHexString(), placeM: p.toArray().map((v) => +v.toFixed(3)), castsShadow: !!o.castShadow, seen: o.visible }); } }); return rows; });
     for (const { man, frame } of men) {
-      const headFile = path.join(root, `public/assets/men/${man}-head.${tier}.glb`);
+      const headFile = headOf[man] || path.join(root, `public/assets/men/${man}-head.${tier}.glb`);
+      if (headOf[man] && !served[man]) throw new Error(`the page never asked for ${man}-head.${tier}.glb`);
       const cells = floors.map((f) => ({ name: f === "page" ? "floorAsThePageGives" : "floorCappedAt" + f.replace(".", "_"), cap: f === "page" ? null : Number(f) }));
       if (blinkToo) cells.push({ name: "fullBlink", cap: null, full: true });
       for (const cell of cells) {
@@ -107,7 +113,7 @@ try {
         const f = `${out}/${man}.${tier}.${cell.name}.png`; fs.writeFileSync(f, pngOf(r.url)); fs.writeFileSync(f.replace(/\.png$/, ".noballs.png"), pngOf(r.urlNoBalls));
         fs.writeFileSync(f + ".record.json", JSON.stringify({ tool: "pipeline/heads/donnie/tripo/seat_men.mjs", checkout: { commit, parents, filesThatDifferFromTheCommit: changes }, commitLabel: `${commit}${changes ? `+${changes}changes` : ""}`,
           page: `?mode=capture&tier=${tier}&preset=hand.before-draw, take of seed ${seed}, frame ${frame}, view eyes`, take, tier, px: format, man, frame,
-          head: { file: path.relative(root, headFile), sha256: sha(headFile), bytes: fs.statSync(headFile).size, howItStands: "the page's own file, loaded by the page" },
+          head: { file: headOf[man] ? headFile : path.relative(root, headFile), sha256: sha(headFile), bytes: fs.statSync(headFile).size, howItStands: headOf[man] ? "NOT the checkout's own: this file's bytes answered to the page's own request for its head, loaded by the page's own loader" : "the page's own file, loaded by the page" },
           camera: { placeM: place, aimM: r.aim.map((v) => +v.toFixed(4)), aimIs: "the middle between his two eyeballs at that frame", fovDeg: fov },
           cell: { name: cell.name, lidFloorCap: cell.cap, fullBlink: !!cell.full, is: cell.full ? "eyeBlinkLeft and eyeBlinkRight at 1" : cell.cap === null ? "the page's own face, nothing changed" : `the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and ${cell.cap}` },
           eyeShapesThePageSet: r.pageEyeShapes, eyeBlinkDrawn: r.drawn, ballsSeen: r.ballsSeen, headMountPitchDownDeg: r.mountPitchDownDeg, lights, pageErrors: errors }, null, 1));
