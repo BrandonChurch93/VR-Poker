@@ -10,6 +10,10 @@ WHAT IT READS (seat_pair.mjs stills of one camera; nothing drawn):
  - WHITE ABOVE AND BELOW THE DARK (B1565 (3)): in each column of the opening that holds dark px, the opening's px above the topmost dark px
    and below the lowest one; their sums and the tallest such run, in px. The same tallest runs over the middle third of the dark's columns
    alone (the disc's own middle, where its round edge does not count as white above it).
+   ABOVE THE DISC'S BODY is the reading for the bar "no white above the dark disc": the largest joined piece of the dark, over the columns
+   where that piece is at least half as tall as at its tallest; in those columns the opening's px above the piece's top that are not dark
+   (sum, and the most in one column). Stray dark px at a lid's edge and the white beside the disc's round edge do not count there. The
+   bright point of light on the ball counts as not dark where it stands above the piece's top.
  - IN THAT SAME OPENING, on the bound head's still, on each --ours-also still (the same camera) and on his file's still: how many px are
    dark (luminance under --dark of 255: the iris and the pupil), where their middle lies from the opening's top as a share of its height
    (0 the top, 1 the bottom), the mean luminance of the dark px and of the px that are not dark (the white), and of the whole opening.
@@ -43,7 +47,14 @@ def read(img, m):
     for x in dx:
         col = np.nonzero(m[:, x])[0]; dk = np.nonzero(D[:, x])[0]; ua = int((col < dk.min()).sum()); ub = int((col > dk.max()).sum()); above += ua; below += ub; tallA = max(tallA, ua); tallB = max(tallB, ub)
         if lo <= x <= hi: midA = max(midA, ua); midB = max(midB, ub)
-    return {'px': int(m.sum()), 'darkPx': int(d.sum()), 'darkShare': round(float(d.mean()), 3), 'notDarkPxAboveTheDarkInItsColumns': above, 'tallestSuchRunAbovePx': tallA, 'notDarkPxBelowTheDarkInItsColumns': below, 'tallestSuchRunBelowPx': tallB, 'tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx': midA, 'tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx': midB,
+    # the disc's body: the largest piece of the dark (4-neighbours), over the columns where it is at least half as tall as at its tallest
+    from scipy import ndimage
+    lb, k = ndimage.label(D); bodyA = bodyB = bodySumA = 0; bodyCols = 0
+    if k:
+        big = lb == (1 + int(np.argmax(ndimage.sum(D, lb, range(1, k + 1))))); hcol = big.sum(0); cols = np.nonzero(hcol >= 0.5 * hcol.max())[0]; bodyCols = int(len(cols))
+        for x in cols:
+            col = np.nonzero(m[:, x])[0]; dk = np.nonzero(big[:, x])[0]; ua = int(((col < dk.min()) & ~D[col, x]).sum()); ub = int(((col > dk.max()) & ~D[col, x]).sum()); bodyA = max(bodyA, ua); bodyB = max(bodyB, ub); bodySumA += ua
+    return {'px': int(m.sum()), 'darkPx': int(d.sum()), 'darkShare': round(float(d.mean()), 3), 'notDarkPxAboveTheDarkInItsColumns': above, 'tallestSuchRunAbovePx': tallA, 'notDarkPxBelowTheDarkInItsColumns': below, 'tallestSuchRunBelowPx': tallB, 'aboveTheDiscsBody': {'columns': bodyCols, 'notDarkPxAbove': bodySumA, 'mostInOneColumnPx': bodyA, 'mostBelowInOneColumnPx': bodyB}, 'tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx': midA, 'tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx': midB,
             'darksMiddleFromTheOpeningsTop': round(float((yd.mean() - top) / max(1, bot - top)), 2) if d.any() else None,
             'darksMeanLuminance': round(float(L[d].mean()), 1) if d.any() else None, 'restsMeanLuminance': round(float(L[~d].mean()), 1) if (~d).any() else None,
             'meanLuminance': round(float(L.mean()), 1), 'meanColour': [round(float(v), 1) for v in img[m].mean(0)]}
