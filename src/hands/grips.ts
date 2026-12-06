@@ -385,12 +385,7 @@ export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
       const held: Vec3 = [t * 0.034, -0.042, -0.092];
       const thumb = 0.46;
       const tip = thumbChain(side, thumb)[3];
-      // `five`: the plate of five of the MAN'S rows whatever the fan's step, by which the hand is placed in the room
-      // (poses.ts, fanUp): the wrist then stands where it stood before the wider rows, and the script's reaches keep
-      // their lengths and ticks. Placed by the wider rows' own plate the fan hand's wrist stood some mm elsewhere, the
-      // reaches ran 1 to 4 ticks shorter, and on the join's tree the line A3.10 was hung 6 times in its 72 ticks
-      // against the 4 of tests/engine.captions.test.ts (the joiner's finding, 12:52 AM Dec 6); so it is 4 again.
-      const hold = fanHold(side, shape.count, shape.step), five = fanHold(side, 5);
+      const hold = fanHold(side, shape.count, shape.step), five = fanHold(side, 5, shape.step);
       // the thumb's seat on the top card's face: the tip's own middle, carried the skin's depth along the faces' way into the fan
       const upTip = thumbChain(side, hold.curl[0])[3];
       const upSeat = add(upTip, scale(rot(hold.q, [0, 1, 0]), -HAND.tipRadius));
@@ -404,7 +399,7 @@ export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
         core: "card fan",
         thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
         // turned up off the level: the fan stands between the thumb's pad and the fingers (FAN_HOLD)
-        // (`fiveInHand`: where the plate of a fan of five of the man's rows is, by which the hand is placed in the room)
+        // (`fiveInHand`: where the plate of a fan of five of the same rows is, by which the hand is placed in the room)
         up: { thingInHand: { p: hold.p, q: hold.q }, curl: hold.curl, thumbSeat: upSeat, fiveInHand: { p: five.p, q: five.q } },
       };
     }
