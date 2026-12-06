@@ -2297,3 +2297,22 @@ to (-0.05, 0.08), 11.0 mm against 10); "a carry across the other hand (the lead'
 So the labels' commit bc4f141f does not move them; they stand on the line.
 
 Next: the card in the hand at 25 px a degree, each of the three tabs (B1792 (5)); the reading lens of capture.mjs gets a flag for it.
+
+## 1:54 PM MT, Dec 6 — B1792 (5): the card in the hand at 25 px a degree, each tab (pipeline/look/bench/shop_pass62)
+
+Tool: a2dbbcb5 (capture.mjs --read-ppd). MEASURED on the scratch 58ab07da7c6750b579efbb4c23450640e6d5c5a7 (the line fa4e8da2 with a2dbbcb5,
+clean tree): tsc 0; tests/shop.* 55 files, 649 and 1 expected failure of 650, 245.38 s. The three whole-night files and tests/talk* were not
+run again on it: against 659be97c it differs by capture.mjs and these notes alone, and no file under src, tests or tools names capture.mjs.
+
+Drawn from that scratch, zero changes: `node pipeline/look/bench/shop_tools/capture.mjs --out /tmp/b1792/read --tier rough --only card
+--read-ppd 25`. Preset shop.card.held, seed 1987, frame 165, one press (the tab) at tick 200; from the eyes [0, 1.2, 0.9], aimed at the card's
+middle, 1280 x 720, lens 28.2156 degrees high (25 px a degree at the picture's middle; a pinhole holds more toward its edges); the card
+0.4844 m from the eyes. Nothing is printed on the pictures. Kept here: the three reading pictures (tab 1 as the tool's PNG, since the numbers
+below are read from its pixels; tabs 2 and 3 as JPEG q90 with the PNG's sha256 in the record). The three wide pictures of the same frames
+are not kept (the tool's summary names them).
+
+Read from the pixels of card.tab1.buy-it-again.read.rough.png (luma under 70 as print): a tab's capital 12 px high; a plain price's digit
+14 px high and 12 wide; a pen price's digit 13 px, its dollar sign 16; a struck price's digit 11 px, its dollar sign 13, the strike on two
+rows through the digits' middle. Against the type's em by arithmetic (19.1, 17.7, 15.6 px) and a caption's 35 px.
+What still differs from the plan: the reading test itself (kit/09-QA-GAUNTLET.md row 22, a fresh reviewer) is not done; it is the lead's
+reader's. The tiles carry a picture and a price and no name (B1239), so a thing's name is not there to read.
