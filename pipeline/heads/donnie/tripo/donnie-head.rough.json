@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3578284,
- "sha256": "f0e12456d1f9770df4bf4c57248534a372a380b4edbae21022327b6a690f6b63",
+ "bytes": 3578932,
+ "sha256": "562f9f84a4d01a73800e2bf5dd4450b366a671ad57b3d7f8e450df17ef56b4c3",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -1631,7 +1631,8 @@
   "lipSplit",
   "shapeNormalsAfterLipSplit",
   "farCornerSliverNotDrawn",
-  "lipsPointAfterLipSplit"
+  "lipsPointAfterLipSplit",
+  "hairTipsAndCornerA11"
  ],
  "noseShut": {
   "tool": "nose_shut.py",
@@ -6362,5 +6363,75 @@
     "what": "leaves the lip"
    }
   ]
+ },
+ "hairTipsAndCornerA11": {
+  "tool": "pipeline/heads/donnie/tripo/hair_patch_in.py",
+  "file": "donnie-head.rough.glb",
+  "sha256Before": "f0e12456d1f9770df4bf4c57248534a372a380b4edbae21022327b6a690f6b63",
+  "patch": "donnie_rough_tips.a11.on20cf7f34.patch.npz",
+  "patchSha256": "ea447382e041d7dfc274f57e5aea8b49eb8c2239456c4f58f4334b5c644e1f3f",
+  "marks": "own:0,lining0:7519,laid:7549,lining:7632,bag:8721,hair:9163",
+  "pointsMoved": 13,
+  "movedIndex": [
+   4053,
+   4082,
+   4287,
+   4293,
+   4351,
+   4952,
+   4956,
+   4958,
+   4959,
+   6342,
+   6361,
+   6461,
+   6467
+  ],
+  "furthestAMovedPointWentMm": 2.451,
+  "largestShapeStepOfAMovedPointMm": 0.0,
+  "pointsAdded": 11,
+  "coloursOfTheHairsPoints": 1,
+  "newPointsColours": [
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  ],
+  "rowsChanged": 20,
+  "rowsAdded": 27,
+  "points": {
+   "before": 6653,
+   "after": 6664
+  },
+  "rows": {
+   "before": 11864,
+   "after": 11891
+  },
+  "hairRows": {
+   "before": 2701,
+   "after": 2728
+  },
+  "skinRowsThatDiffer": 0,
+  "skinPointsThatMoved": 0,
+  "readBackAgainstThePatchMm": {
+   "moved": 0.0,
+   "new": 0.0
+  },
+  "bytes": 3578932,
+  "sha256": "562f9f84a4d01a73800e2bf5dd4450b366a671ad57b3d7f8e450df17ef56b4c3"
  }
 }
