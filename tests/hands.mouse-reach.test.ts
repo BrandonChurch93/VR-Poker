@@ -74,6 +74,9 @@ const bench = (side: HandSide) => {
   let farthestM = 0;
   let leanMostM = 0;
   let fastestMs = 0;
+  // the largest step of a wrist in one tick since mark() (the lead's B1366, 4)
+  let big: { mm: number; tick: number; side: HandSide; holds: string | null } =
+    { mm: 0, tick: 0, side: "left", holds: null };
   const wristWas: Record<HandSide, Vec3 | null> = { left: null, right: null };
   // HIS GLASS MOVES 0 MM UNLESS A HAND HAS CLOSED ON IT (ruling B1307, 4). Where it stands with no hand on it is
   // kept; once a hand has held it and put it down, where it then comes to rest is kept instead.
@@ -102,8 +105,17 @@ const bench = (side: HandSide) => {
       glassWas = now;
       for (const x of HAND_SIDES) {
         const w = world.hands[x].wrist;
-        if (wristWas[x])
+        if (wristWas[x]) {
           fastestMs = Math.max(fastestMs, dist(w.p, wristWas[x]!) * hz);
+          const mm = dist(w.p, wristWas[x]!) * 1000;
+          if (mm > big.mm)
+            big = {
+              mm,
+              tick: world.tick,
+              side: x,
+              holds: world.hands[x].holds,
+            };
+        }
         wristWas[x] = [...w.p] as Vec3;
         const S = shoulderNow(x, w);
         farthestM = Math.max(farthestM, dist(w.p, S));
@@ -183,6 +195,10 @@ const bench = (side: HandSide) => {
     farthest: () => farthestM,
     leanMost: () => leanMostM,
     fastest: () => fastestMs,
+    mark: () => {
+      big = { mm: 0, tick: world.tick, side: "left", holds: null };
+    },
+    bigStep: () => big,
     glassPushedMm: () => glassPushedMm,
   };
 };
@@ -533,17 +549,37 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           );
           if (past) pastBoth++;
           // the button down on it again, the pointer where it was: inside game.commitSeconds
+          b.mark();
+          const pressedAt = b.world.tick;
           b.mouse.push(b.world.tick, { type: "down" });
           let after = 0;
           for (; after < commitTicks - 3 && b.holder(id) === null; after++)
             b.step(1);
           const back = b.holder(id);
+          const heldAt = b.world.tick;
+          const out = b.bigStep();
+          b.mark();
+          b.step(4);
+          const came = b.bigStep();
+          b.mark();
+          b.step(8);
+          const home12 = b.bigStep();
+          if (process.env.REACH_ROWS)
+            console.log(
+              `${say}: the wrist's largest step in one tick, out to the hold ${out.mm.toFixed(2)} mm (${out.side}, tick ${out.tick - pressedAt} of ${heldAt - pressedAt}); in the stroke's 4 ticks after the hold ${came.mm.toFixed(2)} mm (${came.side}); in the 8 ticks after those ${home12.mm.toFixed(2)} mm (${home12.side}, tick ${home12.tick - heldAt})`,
+            );
           expect(
             back,
             `${say}: back in a hand inside game.commitSeconds of its rest (${after + 3} of ${commitTicks} ticks)`,
           ).not.toBeNull();
+          // by the stroke the hand comes up evenly as the thing comes (the lead's B1366, 4): MEASURED 3.59 mm a tick
+          // where it was put up 20.23 mm in one
+          if (past)
+            expect(
+              came.mm,
+              `${say}: the wrist's largest step in one tick in the stroke's ticks, mm`,
+            ).toBeLessThanOrEqual(5);
           // the pointer home, the thing laid where it was taken from
-          b.step(12);
           expect(b.to([lay[0], feltY, lay[2]], 0.6)).toBe(true);
           b.step(20);
           b.up();
