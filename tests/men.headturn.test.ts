@@ -29,6 +29,19 @@
 // 0.2518 -> 0.2439 (tick 96,412, idle), Donnie seed 3 0.2629 -> 0.2619 (tick 5,944, fix his hair); the last
 // two because the men's action starts fall on other ticks. Vince's seed 2 and Donnie's seeds 2 and 1987 did
 // not move. TODAY pins the two held men (the lead's ruling B734 (2)); the bar stays 0.30 rad.
+//
+// THE PINS' WIDTH (the lead's ruling B1213 (2), Dec 5, 2026): the bar 0.30 rad is asserted first and stays as it
+// is; each pin is "within 0.002 rad of the pinned number", so that a head's file does not fail a pin and a pose
+// does. Both measures, MEASURED: a head's file moves the largest turn by under 0.001 rad (Donnie's head of the
+// heads' branch d892edf0, made from Brandon's file, against the head before it on ac647ab8, the same men's files
+// 4682421d: +0.0008 / +0.0003 / +0.0007 rad on seeds 2 / 1987 / 3; Vince's and Sal's 0.0000); a pose moves it by
+// 0.01 rad and more (4682421d's re-posed sips: Vince seed 1987 -0.0147, seed 3 -0.0079; the sips' ease before it
+// +0.0110 and +0.0142). The pins are taken on the heads' newest tip of that minute, d892edf0 merged with these
+// men's files (silent lengths; the test reads no list), old -> new: Vince seed 2 0.2548 -> 0.2548, seed 1987
+// 0.2369 -> 0.2369 (tick 27,896; pinned by 4682421d, where his largest turn now falls on a sip), seed 3 0.2439 ->
+// 0.2439; Donnie seed 2 0.2461 -> 0.2469 (tick 44,756), seed 1987 0.2581 -> 0.2584 (tick 37,152), seed 3 0.2619
+// -> 0.2626 (tick 5,944). With the heads before (the old heads on fd6285a4; ac647ab8) Donnie reads the old three,
+// inside the width.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -46,10 +59,12 @@ const MEN: readonly Man[] = ["Sal", "Vince", "Donnie"];
 /** The bar for each head, radians a drawn step (B698 (3)). Sal's is reported against 0.60 and does not fail. */
 const MOST_RAD: Record<Man, number> = { Sal: 0.6, Vince: 0.3, Donnie: 0.3 };
 const HELD: readonly Man[] = ["Vince", "Donnie"];
+/** How far from its pin a held man's largest turn may read, radians (B1213 (2)). */
+const PIN_WIDTH_RAD = 0.002;
 /** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
   Vince: { 2: 0.2548, 1987: 0.2369, 3: 0.2439 },
-  Donnie: { 2: 0.2461, 1987: 0.2581, 3: 0.2619 },
+  Donnie: { 2: 0.2469, 1987: 0.2584, 3: 0.2626 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
@@ -113,7 +128,7 @@ describe("the built heads: the largest turn between two drawn steps over whole n
         const held = HELD.includes(m);
         console.log(`MEASURED seed ${seed} ${m}: largest head turn in one drawn step ${r.rad.toFixed(4)} rad at tick ${r.tick} (${r.action}${r.cut ? ", a cut" : ""}${r.line ? `, line ${r.line}` : ""}); ${held ? "bar" : "reported against"} ${MOST_RAD[m]}`);
         if (held && r.rad > MOST_RAD[m]) over.push(`seed ${seed} ${m}: ${r.rad.toFixed(4)} rad at tick ${r.tick}`);
-        if (held && Math.abs(r.rad - TODAY[m as "Vince" | "Donnie"][seed]!) > 0.00006) moved.push(`seed ${seed} ${m}: ${r.rad.toFixed(4)} rad at tick ${r.tick}, pinned ${TODAY[m as "Vince" | "Donnie"][seed]}`);
+        if (held && Math.abs(r.rad - TODAY[m as "Vince" | "Donnie"][seed]!) > PIN_WIDTH_RAD) moved.push(`seed ${seed} ${m}: ${r.rad.toFixed(4)} rad at tick ${r.tick}, pinned ${TODAY[m as "Vince" | "Donnie"][seed]}`);
       }
     }
     expect(over).toEqual([]);
