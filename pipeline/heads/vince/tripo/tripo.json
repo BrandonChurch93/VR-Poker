@@ -1,0 +1,773 @@
+{
+ "note": "Brandon's own head of Vince, made in Tripo, sent 12:04 PM MT Dec 5 (lead's B971). The file is in the repo's draft release tripo-heads-20261205, outside git. Everything here is MEASURED from the file by still_head.py's rules or read from the old head (8d815493) where said.",
+ "file": "vince_head_tripo_e754451b.glb",
+ "bytes": 146987832,
+ "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+ "collar": {
+  "note": "the roll collar is told from the skin by colour: the skin's red less green is 79 to 90 (face, middle 86), the collar's 49 to 53; its upper edge is the 97th height in 100 of the collar's points in each of 72 sectors round the neck's upright middle line, evened; the head is what stands over that edge.",
+  "redOver": 110,
+  "redLessGreen": [
+   35,
+   66
+  ],
+  "underY": 0.345,
+  "sectors": 72,
+  "percentile": 97,
+  "aboveBy": 0.002
+ },
+ "frame": {
+  "note": "the file's units are not metres; y up, the face toward +z. The irises' middles (dark points inside each eye's white): his right x -0.1243 y 0.6053 z 0.2133, his left x 0.0981 y 0.6114 z 0.2199. The ears stand at x -0.2873 and +0.2871 and the nose's tip at x -0.0017, so the middle is x 0 and the eyes are not alike about it. Size: the hair's top stands 0.392 units over the eye line and the old head's 0.187 m: 0.477 m a unit (by the irises' distance it would be 0.457, by the ears' 0.503).",
+  "middleX": 0.0,
+  "eyeLineY": 0.6083,
+  "irisFrontZ": 0.2166,
+  "eyeballRadiusM": 0.029,
+  "metresAUnit": 0.477
+ },
+ "rootStepM": [
+  0,
+  0,
+  0.10773
+ ],
+ "neck": {
+  "note": "the old head's ring (8d815493: y -0.244, middle z -0.1281, half width 0.0639, half depth 0.0530), where the body's collar was built round the old neck. The still head (still_head.py) runs its plain neck down to it. The fitted head no longer does (lead's B1296 (2)): fit_head.py takes from the ring only the order of the cut's places round the neck; its column is neck.column's and ends under the collar's top edge.",
+  "ringYM": -0.244,
+  "ringMiddleXZM": [
+   0.0,
+   -0.1281
+  ],
+  "ringHalfXZM": [
+   0.0639,
+   0.053
+  ]
+,
+  "column": {
+   "note": "lead's B1296 (2): the head's own column under the cut ends inside the body's collar (neck_column.py tells how; body_neck.json holds what was MEASURED of the body). between: places laid for every one of the cut's ring; rimOverM: clearance over the collar's top edge; wallClearM: least room to the collar's wall; underTopM: how far under the collar's top edge the column ends (the lead's bar: 15 mm at most); stubClearM, stubLeastM, stubFromUnderCutM: room outside the body's pale stub at the foot, on the way, and from how far under the cut it is kept; cross*: where the cut stands outside the wall's line the column's second row is a crossing place inside that line, so high that the straight way to it from the cut's edge passes rimOverM over the top edge crossClearM outside the wall's outer face, crossMostOverTopM over the top edge at most (crossEvenPlaces: no lower than any line's within this many places; 0: its own); crossFacingFromRow: the rows of a crossing line over this one (the near level sheet from the edge to the crossing place, which would face down and shade as a dark notch over the rim) take this row's facing, the tube's top; edgeShare: a point of the old column this share of the way down its line or less stays on the cut's edge; a point of the tube that a triangle ties to a point at or over the cut sits on its line's crossing place, and the triangles with such a point are written wound both ways (the sheet from the edge to the crossing places lies near level or rises inward and is seen from either side as the head turns); throughGiveM: a triangle of the column counts as passing through the wall when a place of it lies between the wall's least and most radius under the top edge, give or take this; line*: his surface's own line at the cut that the column leaves along; colour*: his skin's places over the cut whose colours the column takes mirrored about the cut; colourBlendM: over this run from the cut the old ring colour (the band over the cut is drawn to it) gives way to them; onColumnWithinM, onColumnOverHisM: a point of the laid head is the column's when it lies this near a line of the old column under the cut and no further from it than from his surface plus this; pastTheEdge*: or when it lies off his surface, the nearest place of his surface is within pastTheEdgeHisWithinM of the cut's edge and the point lies pastTheEdgeByM or more away from where his surface goes on from that place (the middle of its pastTheEdgeNearest nearest places): the old head ran on inside his own collar, where his file has nothing, and such a point goes to the cut's edge, as does one that lies over the old column's top end more than floatsOverHisM off his surface; noAreaUnderM2: a triangle of the column smaller than this (its points came to one place on the cut's edge) is taken out; the old head's flat end (the cap that closed its neck at the ring, a piece of its own lying wholly under ringStaysUnderYM + ringBlendM) is found by its shared points and its triangles are taken out. B1350 (3): a point of the first ring (on a crossing place) is lifted so far that the straight way from every point of the cut's edge a triangle ties it to passes rimOverM over the collar's top edge at the wall's outer face, held at crossMostOverTopM like the crossing place itself (neck_column.over_the_rim); no point of the cut's edge moves; liftMostM: the most such a point rises (with none, two points on rough rose 17.3 and 10.5 mm and the pocket under them drew as a dark notch at the cut's edge from the seat; MEASURED by the fit's own count on rough: no lift 6 of the column's triangles through the wall, 3 mm 5, 6 mm 2, no bound 2).",
+   "between": 8,
+   "rimOverM": 0.0015,
+   "wallClearM": 0.003,
+   "lineFromM": [
+    0.003,
+    0.009
+   ],
+   "lineNearest": 40,
+   "lineEvenPlaces": 6.0,
+   "lineLeastDown": 0.15,
+   "lineReach": 0.8,
+   "footDown": 0.6,
+   "underTopM": 0.012,
+   "stubClearM": 0.005,
+   "stubLeastM": 0.003,
+   "stubFromUnderCutM": 0.006,
+   "footEvenPlaces": 6.0,
+   "noRunM": 0.0003,
+   "facingEvenings": 4,
+   "colourFromM": 0.004,
+   "colourToM": 0.016,
+   "colourArmM": 0.06,
+   "colourNearest": 5,
+   "colourBlendM": 0.004,
+   "onColumnWithinM": 0.03,
+   "onColumnOverHisM": 0.0005,
+   "pastTheEdgeHisWithinM": 0.005,
+   "pastTheEdgeNearest": 40,
+   "pastTheEdgeByM": 0.001,
+   "floatsOverHisM": 0.004,
+   "throughGiveM": 0.0,
+   "edgeShare": 0.03, "crossClearM": 0.001, "crossMostOverTopM": 0.02, "liftMostM": 0.006, "crossEvenPlaces": 0, "crossFacingFromRow": 2,
+   "noAreaUnderM2": 1e-09
+  }
+ },
+ "roughness": 0.78,
+ "tiers": {
+  "film": {
+   "triangles": 46000,
+   "picture": 2048,
+   "chartCost": 40.0,
+   "padding": 4,
+   "patch": 24,
+   "jpegQuality": 90,
+   "normalWeight": 0.6,
+   "unwrapSmoothings": 15,
+   "normalEvery": 4,
+   "normalBell": 1.0
+  },
+  "rough": {
+   "triangles": 11600,
+   "picture": 1024,
+   "chartCost": 40.0,
+   "padding": 3,
+   "patch": 16,
+   "jpegQuality": 90,
+   "normalWeight": 0.6,
+   "unwrapSmoothings": 15,
+   "normalEvery": 4,
+   "normalBell": 1.0
+  }
+ },
+ "names": [
+  "eyeBlinkLeft",
+  "eyeLookDownLeft",
+  "eyeLookInLeft",
+  "eyeLookOutLeft",
+  "eyeLookUpLeft",
+  "eyeSquintLeft",
+  "eyeWideLeft",
+  "eyeBlinkRight",
+  "eyeLookDownRight",
+  "eyeLookInRight",
+  "eyeLookOutRight",
+  "eyeLookUpRight",
+  "eyeSquintRight",
+  "eyeWideRight",
+  "jawForward",
+  "jawLeft",
+  "jawRight",
+  "jawOpen",
+  "mouthClose",
+  "mouthFunnel",
+  "mouthPucker",
+  "mouthLeft",
+  "mouthRight",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthDimpleLeft",
+  "mouthDimpleRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekPuff",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "tongueOut",
+  "viseme_sil",
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_TH",
+  "viseme_DD",
+  "viseme_kk",
+  "viseme_CH",
+  "viseme_SS",
+  "viseme_nn",
+  "viseme_RR",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_I",
+  "viseme_O",
+  "viseme_U",
+  "vince_toothpickBite"
+ ],
+ "proof": {
+  "note": "the old head's proof camera and lamp (export_head.py studio and views, vince.json proofs), and the numbers that lay a sheet's panel beside a still: read from the old head's build (geometry.json originShiftM, fit.json metres a pixel) so the two heads' pairs are laid alike.",
+  "oldOriginShiftM": [
+   0.0,
+   0.00783,
+   0.004
+  ],
+  "frontMetresAPixel": 0.00061203559731366,
+  "profileMetresAPixel": 0.0009736842105263157,
+  "views": {
+   "front": [
+    [
+     0,
+     -0.045,
+     -0.045
+    ],
+    0.56,
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "side": [
+    [
+     0,
+     0.06,
+     -0.045
+    ],
+    0.56,
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "sideRight": [
+    [
+     0,
+     0.06,
+     -0.045
+    ],
+    0.56,
+    [
+     -1,
+     0,
+     0
+    ]
+   ]
+  },
+  "ears": {
+   "note": "boxes picked by eye in the stills (920 px) and in the seat's picture at 3x (960 px), for pair_eyes.py's pictures of each ear and of the lids; seatTimes: how many times across each pixel of the seat's picture is drawn",
+   "studioBoxPx": {"side": [480, 330, 660, 550], "sideRight": [260, 330, 440, 550]},
+   "seatEarBoxPx": [70, 250, 310, 610],
+   "seatLidsBoxPx": [470, 260, 770, 440],
+   "seatTimes": 2
+  },
+  "size": [
+   920,
+   920
+  ],
+  "lensMm": 110,
+  "sensorMm": 24,
+  "f2Panels": {
+   "note": "F2's four faces: the panel's column and row of the sheet's two by two, and the middle of its four eye corners in the panel's own pixels (read by a face-landmark net from a copy)",
+   "rest": {"at": [0, 0], "eyeMidPx": [599.67, 391.36]},
+   "laugh": {"at": [1, 0], "eyeMidPx": [599.5, 388.1]},
+   "scowl": {"at": [0, 1], "eyeMidPx": [598.6, 384.0]},
+   "sideEye": {"at": [1, 1], "eyeMidPx": [599.3, 389.1]}
+  },
+  "picks": {
+   "note": "which of F2's panels a pick of laugh_faces.ts is laid beside",
+   "laughPeak": "laugh",
+   "smile": "laugh",
+   "blink": "rest",
+   "eyeLookDownAt1": "rest"
+  },
+  "ownPicks": {
+   "note": "no faces of the player: one shape at a weight, to show that shape through the proof tools",
+   "eyeLookDownAt1": {
+    "shapes": {
+     "eyeLookDownLeft": 1,
+     "eyeLookDownRight": 1
+    },
+    "line": "eyeLookDown at 1 on both eyes and nothing else"
+   }
+  },
+  "tornOverM": 0.004,
+  "hair": {
+   "closePx": 2,
+   "commonInPx": 8,
+   "v1Box": [
+    415,
+    405,
+    525,
+    437
+   ],
+   "v1BoxNote": "a box wholly on Vince's hair in a copy of V1 (2720 x 1530), picked by eye",
+   "v1Scale": 0.38,
+   "v1ScaleNote": "by eye: brow to chin 235 px in V1, about 624 px in the seat picture at 3x"
+  }
+ },
+ "earsProof": {
+  "note": "ears_proof.sh, pair_ears.py: the ear the seat sees (his right) at 6x. before: the commit whose built pair stands in the column beside this commit's build. earAimInTheHeadsFrameM: the mean of the film piece's points on his right, in the head file's own frame; holes.mjs --aim2head takes it into the room. earFovDeg: the 6x eye picture's. cellBoxPx: the box of the 960 by 960 frame that is shown, pixel for pixel",
+  "before": "212822584433f3987e589c1657cbcc03c7eee1a2",
+  "turns": {
+   "note": "lead's B1272 (2): the rough tier from the seat at 3x at rest and in both of the game's turns, beside the same three views of the heads' branch's merge 4. ears_proof.sh, turns_sheet.py. The turn is holes.mjs's turnTo (the head bone alone about the room's upright toward the seat or toward Sal's head, no further than mostDeg) with the head tipped down by downDeg: the faces' owner's numbers of the game's own turn, as the hair's builder's record gives them (STATED there).",
+   "besideCommit": "2a4d43b1e98d311618a218b6aa3582821b6976ff",
+   "besideFile": "public/assets/men/vince-head.rough.glb",
+   "besideSha256": "e9b23ff13d1ccb82c52557c091149143390bc9ed79393b543b83afc4a32dd366",
+   "views": {"rest": {"label": "at rest"}, "turnSeat": {"label": "turned toward the seat", "turnTo": "player", "mostDeg": 30.04, "downDeg": 1.38}, "turnSal": {"label": "turned toward Sal", "turnTo": "sal", "mostDeg": 29.10, "downDeg": 1.70}}
+  },
+  "earAimInTheHeadsFrameM": [-0.1128, -0.0328, -0.1354],
+  "earFovDeg": 8.37,
+  "cellBoxPx": [200, 130, 800, 830]
+ },
+ "neckProof": {
+  "note": "neck_proof.sh, neck_sheet.py (lead's B1296 (2)): the head turned by the game's own bone turn, and the sheet's cells and boxes in the 960 by 960 frame from the seat at 3x",
+  "turnDeg": 30, "pitchUpDeg": 20, "pitchDownDeg": 28, "neckShare": 0.4, "cropPx": [120, 400, 840, 960], "pitchCropPx": [120, 360, 840, 960],
+  "boxesNote": "in the rest frame: upper, middle and lower are places where his file's frame shows his own neck's skin over his own collar and the tiers' frames show the neck under the cut; overTheBodysCollar is the neck just over the body's collar in the tiers' frames, where his file's frame shows his own collar (no like place of his)",
+  "boxesPx": {"upper": [290, 675, 315, 700], "middle": [285, 700, 315, 725], "lower": [300, 720, 330, 745], "overTheBodysCollar": [285, 735, 335, 775]}
+ },
+ "lidsProof": {
+  "note": "lids_proof.sh and pair_lids.py: the second place of the page's camera (the seat's own place, aimed at the eye the seat sees, the field of view halved again: 6x), the box of that 960 by 960 frame each cell shows, and the eyeBlink the laugh's peak is read at (lead's B1231 (1) read the lids at 0.10; the scratch worktree's player gives 0.21 at its peak)",
+  "eyeAimM": [-0.7967, 1.3492, -0.0246],
+  "eyeFovDeg": 8.37,
+  "cellBoxPx": [120, 240, 840, 720],
+  "laughsPeakEyeBlink": 0.1,
+  "faces": {
+   "note": "the faces lids_proof.sh draws (lead's B1254 (1), (2)): the weights this builder sent the faces' owner at 7:28 PM MT on Dec 5 for his merge 6, at which every one of Vince's rows of B1231 reads inside its bar by the faces' owner's own readers on the heads' branch 2a4d43b1; they are HIS to take or change, and stand here only so that a proof names what it drew. The laugh's peak is his hold and his pulse added (hold: mouthSmile 0.85, eyeBlink 0.03, eyeSquint 0.14, cheekSquint 0.30, browDown 0.78, noseSneer 0.11; pulse: jawOpen 0.38, mouthLowerDown 0.20, mouthUpperUp 0.30, mouthSmile 0.15, eyeBlink 0.01, eyeSquint 0.10, cheekSquint 0.15). The look is straight in all of them (lead's B1252 (6)): no eyeLook shape, the balls not turned.",
+   "smile": {
+    "mouthSmileLeft": 0.65,
+    "mouthSmileRight": 0.65,
+    "cheekSquintLeft": 0.42,
+    "cheekSquintRight": 0.42,
+    "eyeSquintLeft": 0.1,
+    "eyeSquintRight": 0.1,
+    "browOuterUpLeft": 0.1,
+    "browOuterUpRight": 0.1,
+    "browInnerUp": 0.08
+   },
+   "laugh": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "eyeBlinkLeft": 0.04,
+    "eyeBlinkRight": 0.04,
+    "eyeSquintLeft": 0.24,
+    "eyeSquintRight": 0.24,
+    "cheekSquintLeft": 0.45,
+    "cheekSquintRight": 0.45,
+    "browDownLeft": 0.78,
+    "browDownRight": 0.78,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "jawOpen": 0.38,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.3,
+    "mouthUpperUpRight": 0.3
+   },
+   "scowl": {
+    "browDownLeft": 0.95,
+    "browDownRight": 0.95,
+    "noseSneerLeft": 0.05,
+    "noseSneerRight": 0.05,
+    "mouthFrownLeft": 0.78,
+    "mouthFrownRight": 0.78,
+    "mouthPressLeft": 0.28,
+    "mouthPressRight": 0.28
+   }
+  },
+  "panel": {"note": "faces_sheet.py: a copy of F2's panel beside the seat's pictures at 3x. The panel is drawn at the seat picture's size of head (the panel's proof.frontMetresAPixel over the seat picture's metres a pixel at the head, seatMetresAPixel: the frame's height at the aim's distance over 960), a square of the cell's size about the point belowEyeMidM under the middle of its four eye corners. The panel is seen from the front and the seat sees him from his left side; turnedToTheSeatMostDeg: the two columns in which the head bone alone turns the head toward the seat (holes.mjs face.turnTo), so that the face is seen from the front in the room's light", "seatMetresAPixel": 0.0003746, "belowEyeMidM": 0.06, "turnedToTheSeatMostDeg": 70}
+ },
+ "mouthProof": {
+  "note": "mouth_proof.sh, pair_mouth.py: the mouth from the seat (camera 0, 1.2, 0.9) at 6x, aimed at aimHeadM (a place in the head's frame, taken again as the head stands in each face) with fovDeg; the head turned toward the seat by the game's own bone turn (turnDeg to his right, the neck's share neckShare); cropPx is the part of the 960 px picture laid on the sheet; f2Px is F2's laughing panel's mouth (pixels of that panel, picked by eye), drawn f2Times as large",
+  "aimHeadM": [0.004, -0.112, 0.045],
+  "fovDeg": 8.37,
+  "turnDeg": -30,
+  "neckShare": 0.4,
+  "cropPx": [200, 260, 760, 680],
+  "f2Panel": "laugh",
+  "f2Px": [480, 500, 760, 640],
+  "f2Times": 3
+ },
+ "facetsProof": {
+  "note": "facets_proof.sh, pair_facets.py (lead's B1468 (5), B1507 (6): on rough, flat three-cornered pale patches at the mouth's corner, the lips and the lid rolls): the rough tier from the seat (camera 0, 1.2, 0.9) with the head turned toward the seat by the game's own bone turn, at 6x at the mouth's corner at the picture's left (cornerAimHeadM, a place in the head's frame taken again as the head stands in each face) and at 6x at the eyes (openingProof's aim), and the whole head at 3x. The laugh wears openingShape.poses.laugh with mouthLowerDown at mouthLowerDown (what the heads' merge 20 holds). sharpOver: a px of a crop is counted sharp where its largest channel stands further than this (of 255) from the middle of the 5 by 5 px round it.",
+  "cornerAimHeadM": [-0.045, -0.105, 0.035],
+  "fovDeg": 8.37,
+  "cornerCropPx": [180, 250, 620, 800],
+  "eyesCropPx": [30, 330, 930, 630],
+  "headCropPx": [90, 60, 790, 760],
+  "mouthLowerDown": 0.5,
+  "sharpOver": 10
+ },
+ "openingProof": {
+  "note": "opening_proof.sh, pair_opening.py: both eyes from the seat (camera 0, 1.2, 0.9) at 6x, aimed at aimHeadM (a place in the head's frame, taken again as the head stands in each face) with fovDeg; the head turned toward the seat by the game's own bone turn (turnDeg to his right, the neck's share neckShare); cropPx the pixels laid on the sheet; F2's laughing eyes are f2Px of the panel f2Panel, f2Times their pixels. hisCommit: the faces' owner's branch's commit whose rows faces_rows.sh reads. turnedWithinM: the skin's triangles in front of an eyeball's middle and this near it across the face are read for turning over in a pose.",
+  "aimHeadM": [0.0, 0.0, 0.035],
+  "fovDeg": 8.37,
+  "turnDeg": -30,
+  "neckShare": 0.4,
+  "cropPx": [30, 330, 930, 630],
+  "f2Panel": "laugh",
+  "f2Px": [420, 330, 780, 450],
+  "f2Times": 3,
+  "hisCommit": "2ee45f78f47a92442d377d0ad5ef7b72c3d29219",
+  "turnedWithinM": 0.035
+ },
+ "fit": {
+  "note": "fit_head.py's numbers (lead's B987 (1)): the old head's points carried onto his surface.",
+  "kinds": {
+   "file": "vince.kinds.tri.npz",
+   "from": "the hair builder's commit a9092a3e on agent/head-donnie-hair, pipeline/look/bench/donnie_hair/tripo/vince.kinds.tri.npz: one kind a triangle in the file's own order; 1 skin, 2 hair, 3 brow, 5 eye, 6 lip, 7 cloth, 9 not told"
+  },
+  "landmarks": {
+   "old": "landmarks.old.json",
+   "his": "landmarks.his.json",
+   "from": "landmarks.py (with the nearest of nine pixels) on the old film head's and the still head's front stills",
+   "leftOut": [
+    10,
+    338,
+    297,
+    332,
+    284,
+    251,
+    389,
+    356,
+    454,
+    323,
+    361,
+    288,
+    397,
+    365,
+    379,
+    378,
+    400,
+    377,
+    152,
+    148,
+    176,
+    149,
+    150,
+    136,
+    172,
+    58,
+    132,
+    93,
+    234,
+    127,
+    162,
+    21,
+    54,
+    103,
+    67,
+    109
+   ],
+   "leftOutWhy": "the face's outline: found at the silhouette, where a pixel's place on the surface is not sure in depth",
+   "sieveRounds": 3,
+   "sieveSmoothing": 10.0,
+   "sieveAtLeastM": 0.0025,
+   "sieveTimesMiddle": 3.0
+  },
+  "oldEyeballRadiusM": 0.028,
+  "eyeballRadiusM": 0.028,
+  "eyeballRadiiTriedM": [
+   0.028,
+   0.026,
+   0.024
+  ],
+  "eyeFrontWithinM": 0.006,
+  "lidClearM": 0.0004,
+  "unturn": {
+   "rings": 1,
+   "ringsMost": 12,
+   "rounds": 60,
+   "evenings": 400,
+   "slideRounds": 40,
+   "sliverAfterRounds": 3,
+   "notUnderYM": -0.110,
+   "note": "lead's B1083 B: no showing triangle above the neck line (the old head's y over notUnderYM) turned over against the old head's. MEASURED before: film 209 after the press (66 of them under the neck line, 1 turned by the bend itself), rough 7 (2 under the neck line)."
+  },
+  "eyeOpeningSeen": {
+   "note": "skin marked as in an eye opening that shows all the same keeps room in the pictures: first met along the front's line of sight or one turned by yawsDeg, in front of the ball, on a grid of metresAPixel over the points within withinRadii of a ball's middle; and the like triangles within seenRings of those. Rough looks from the front alone and takes no ring: with the two side looks it has 8,049 points, over its 8,000. Their texels take his skin's places no darker than notDarkerThanShareOfSkin of his skin's middle colour (his painted lashes' dark lies there)",
+   "yawsDeg": {"film": [0, -35, 35], "rough": [0]},
+   "metresAPixel": 0.0001,
+   "withinRadii": 1.6,
+   "notDarkerThanShareOfSkin": 0.6,
+   "seenRings": {"film": 1, "rough": 0}
+  },
+  "blink": {
+   "note": "lead's B1185 (1): the lids' rest edges lie on his painted line, so the opening is lower than the old head's bent one (MEASURED at 3115e1b1 at the ball's middle 17.65 / 17.50 mm, his 13.8 / 14.2); eyeBlink's moves are multiplied by the opening's height now over its height before, place for place across the eye, times one number an eye by which the shape's two edges meet at 1 with meetOverM to spare over the middle of the opening",
+   "columns": 200,
+   "edgeWithinM": 0.0012,
+   "heightsOverM": 0.006,
+   "evenPlaces": 6,
+   "middleShare": 0.5,
+   "meetOverM": 0.0004,
+   "closeRounds": 8,
+   "closeColumnM": 0.001,
+   "closeHalfWidthM": 0.022,
+   "closeEvenColumns": 1.5,
+   "closeTravelLeastM": 0.003,
+   "closeMostARound": 0.3,
+   "shareWithin": [0.5, 1.3]
+  },
+  "lidRise": {
+   "note": "eyeSquint and cheekSquint turn the lower lid up round its eyeball's middle by this much where eyeSquint's own rise is largest (lead's B1069 (3); the bar is B1231 (1)(b)'s, see tierGainNote); the field is evened 'evenings' times over the net; in both shapes the upper lid is held where it is, whole where the blink carries a point down by upperLidHeldOverM or more",
+   "eyeSquintM": 0.0019,
+   "cheekSquintM": 0.0024,
+   "tierGain": {"film": {"Left": 1.39, "Right": 1.71}, "rough": {"Left": 1.45, "Right": 2.1}},
+   "tierGainNote": "each tier's and each eye's own multiple of the two rises (lead's B1163 (5), and B1231 (1)(b) in place of B1097: at the laugh's peak the opening 0.382 to 0.582 of its rest opening, the lower lid's rise 0.39 or more of it on each eye, the upper lid's drop 0.20 or less). The upper lid's drop at the peak is not these shapes': MEASURED 0.169 / 0.172 of the rest opening, 0.10 from eyeBlink 0.10 and 0.079 from the gaze's eyeLookDown 0.0917, so the lower lid's rise must lie between 0.39 and about 0.445; the numbers aim at its middle. MEASURED at the peak with eyeBlink 0.10, eyeSquint 0.40, cheekSquint 0.46 (left / right): film at 0.1 / 0.1 the rise 0.281 / 0.240, at 1.0 / 1.0 0.378 / 0.340, at 1.39 / 1.71 0.417 / 0.423 with the opening 0.414 / 0.405; rough at 0.3 / 0.3 0.292 / 0.244, at 1.8 / 2.35 0.433 / 0.448 with the opening 0.397 / 0.373 (the right under the floor), at 1.66 / 2.01 0.419 / 0.401 with the opening 0.412 / 0.419, so 1.66 / 2.1. The right eye's cheekSquint as carried lifts its lid less than the left's, hence its larger number",
+   "evenings": 8,
+   "upperLidHeldOverM": 0.004,
+   "eyeLookDownUpperLid": {
+    "Left": 0.797,
+    "Right": 0.787
+   },
+   "underDeg": [
+    -30,
+    -55
+   ],
+   "reachM": [
+    0.036,
+    0.046
+   ]
+  },
+  "socketReachM": 0.008,
+  "socketFacing": 0.2,
+  "mouthBoxM": [
+   0.045,
+   0.018,
+   0.05
+  ],
+  "lipRayReachM": 0.04,
+  "underHairReachM": 0.025,
+  "underHairCone": 0.82,
+  "underHairDipM": 0.003,
+  "underHairDipOverM": 0.012,
+  "hairLiftM": 0.0003,
+  "askedPoints": 2000,
+  "nearestEvery": 6,
+  "kernel": "linear",
+  "facingAgrees": 0.2,
+  "smoothing": {
+   "landmarks": 1.0,
+   "eyeballs": 0.0003,
+   "ring": 0.0001,
+   "nearest": [
+    30.0,
+    10.0,
+    5.0,
+    3.0,
+    2.0,
+    1.5,
+    1.0
+   ]
+  },
+  "nearestReachM": [
+   0.03,
+   0.03,
+   0.025,
+   0.02,
+   0.015,
+   0.012,
+   0.01
+  ],
+  "ringStaysUnderYM": -0.238,
+  "ringBlendM": 0.012,
+  "ringEvery": 2,
+  "pressReachM": 0.012,
+  "carriedByNearest": 6,
+  "carriedFadeM": 0.05,
+  "mouthUnderM": 0.0012,
+  "lipBackUnderM": 0.0003,
+  "neckRows": 60,
+  "neckColourFromM": [
+   0.005,
+   0.01
+  ],
+  "lidLine": {
+   "note": "lead's B1185 (1): the lids' rest edges onto his painted lid line. angles: the rays about the middle of his opening the two outlines are read at; reachM: how far outside the opening the skin still slides with the edge; passes: times the step is taken again from where the press left the edge; behindM: points this far behind the eyeball's middle and nearer slide too",
+   "angles": 720,
+   "places": 96,
+   "blendM": 0.002,
+   "slidOverM": 0.0002,
+   "reachM": 0.014,
+   "passes": 8,
+   "behindM": 0.01
+  },
+  "neckColourNearest": 40,
+  "neckColourEvenPoints": 3.0,
+  "tiers": {
+   "note": "lead's B1185 (3): picture is the colour picture's side, normalPicture the normal picture's (film 2048, rough 1024), roughnessPicture the roughness and metal picture's (0: none, one roughness and one metal for the whole head, his picture's means over the showing skin). drawnTimes: each picture is drawn that many times as wide and high and each stored texel is the mean of its block. normalJpegQuality 85 on film: MEASURED at 95 the normal picture is 2,083,091 bytes and the film file 10,907,536 bytes, over the 10 MB a page may load; at 85 it is 1,122,394 bytes and the file 9,946,836. The top-level roughness (0.78) is now only the white corner patch's, which the mouth's parts draw from; hairRoughness is no longer read: his hair's roughness comes from his picture.",
+   "film": {
+    "picture": 2048,
+    "drawnTimes": 2,
+    "normalPicture": 2048,
+    "padding": 4,
+    "patch": 24,
+    "jpegQuality": 90,
+    "unwrapSmoothings": 40,
+    "smallChart": 80,
+    "smallChartRounds": 6,
+    "normalFormat": "JPEG",
+    "normalJpegQuality": 85,
+    "roughnessPicture": 512
+   },
+   "rough": {
+    "shapesLeftOut": [],
+    "shapesLeftOutNote": "the packer's B1067 (4) and B1078 (4): a rough head file may leave out these 10 names and no other (jawForward, jawLeft, jawRight, mouthClose, mouthRight, mouthDimpleLeft, mouthDimpleRight, cheekPuff, tongueOut, viseme_sil); the film file keeps every name. Vince's rough file leaves out none: his faces sideEye and smile use mouthDimpleLeft and mouthDimpleRight, and tests/faces.head.vince.test.ts asks 68 names of every head mesh (lead's B1228 (2))",
+    "oneRoughnessAsAPictureOnTheSecondUnwrapping": 4,
+    "oneRoughnessNote": "lead's B1185 (3) c: rough keeps one roughness, his picture's mean over the showing skin. tests/faces.head.vince.test.ts asks that the rough head's material read its roughness from a picture under 4096 bytes on the second unwrapping, with no metal: so the one number is every texel of a picture this many texels a side, every point's place on the second unwrapping its middle, and the metal is 0 (his picture's mean over the showing skin is 0.075)",
+    "picture": 1024,
+    "drawnTimes": 3,
+    "normalPicture": 1024,
+    "padding": 3,
+    "patch": 16,
+    "jpegQuality": 88,
+    "unwrapSmoothings": 80,
+    "smallChart": 80,
+    "smallChartRounds": 6,
+    "normalFormat": "PNG",
+    "roughnessPicture": 0,
+    "tangents": true,
+    "tangentsNote": "lead's B1468 (5), the readers' flat patches like cut facets beside the mouth's corner on rough: the rough file carries a TANGENT at every point of the head and its normal picture is written in the points' frame (fit_head.py). Film carries none: 16 B a point would take it over the bound of 10,000,000 B (lead's B1272 (4))."
+   }
+  },
+  "eyeFitKeepPercent": 90,
+  "pressRounds": 4,
+  "pressSlant": 0.5,
+  "pressAgainReachM": [
+   0.003,
+   0.0015,
+   0.0008
+  ],
+  "pressEvenings": 6,
+  "leastMoveStoredM": 0.0001,
+  "ballsBackCutBeyondDeg": 105,
+  "ball": {
+   "note": "lead's B1265 (2) (a): the ball's white and disc are his file's own texels. His painted eye (the eye kind's patch of his surface) is drawn into a tile for each eye, looking down the ball's own +z from the ball's middle, as far out as tileHalfAngleDeg from the front. The disc's rim is found at findAtPx: the dark texels (under the middle between his white's and his disc's middle values) that touch a light one; the circle of the ball through them gives the disc's middle and half angle. The eyeball's node is turned at rest so that its +z runs through that middle (the game keeps a ball's rest turn and turns the eye on top of it). What his lids hide is filled with his own texels' middle value at the same angle from the disc's middle (steps of profileStepDeg, out to profileBeyondDeg past the rim; beyond it his white's middle value from whiteFromBeyondDeg past the rim on); his texels are taken whole from insetPxAt128 + featherPxAt128 texels inside his painted eye's edge (at a 128 px tile, more in proportion) and faded into the fill from insetPxAt128 on, because his lid's skin bleeds into the edge. The ball is a plain cap of rings about +z (ringsDeg, segments), one draw, no bulge (his painted eye has none: MEASURED 28.5 mm from the ball's middle at the disc's middle against 28.2 in the white on his left eye, 28.1 against 28.3 on his right); a cap point beyond the tile is drawn in to tileRim of the tile's half width, where the fill is white. The material is the old head's clay_eye with its colour factor taken out; nothing glows.",
+   "tileHalfAngleDeg": 70,
+   "tileRim": 0.985,
+   "findAtPx": 256,
+   "lightOver": 128,
+   "darkUnder": 64,
+   "profileStepDeg": 0.5,
+   "profileBeyondDeg": 6,
+   "whiteFromBeyondDeg": 4,
+   "profileLeastTexels": 6,
+   "insetPxAt128": 2,
+   "featherPxAt128": 3,
+   "jpegQuality": 90,
+   "relief": {
+    "note": "the disc's relief is his surface's own. The wall: in each slice of wallSliceDeg about the axis, within sectorDeg of straight down from the disc's middle (no lid covers it there), among his painted eye's points within wallWithinDeg of the circle, the low and high levels are the 10th and 90th hundredths of their distance from the ball's middle, and the step is the angle that leaves the fewest points over the levels' middle before it and under it beyond it; a slice with under wallLeastPointsASide points on a side of the circle or a rise under wallLeastRiseM is not read; a circle through the slices' steps gives the wall's axis and half angle, wallPasses times over, starting from the painted disc's circle; under wallLeastSlices slices stops the build. The run: each slice's points slid along the angle so that its step lies on the circle, then the middle value of the distance in rings of stepDeg (a ring with under leastPoints points takes its neighbours' run) out to beyondDeg past the circle. The groove is the lowest ring within grooveWithinDeg inside the circle; his white beside the wall is the highest ring from the groove outward; the wall's foot is the last ring from the groove outward that has risen no more than footShare of the way to that white and its top the first that has risen all but footShare; a wall narrower than leastWallDeg is widened to it about its middle. The ball lies under its own radius by what his surface lies under that white, from the middle to the foot, runs straight from the foot to the top, and keeps its own radius from the top on.",
+    "sectorDeg": 75,
+    "wallSliceDeg": 15,
+    "wallWithinDeg": 5,
+    "wallLeastPointsASide": 8,
+    "wallLeastRiseM": 0.0015,
+    "wallPasses": 2,
+    "wallLeastSlices": 6,
+    "stepDeg": 0.25,
+    "leastPoints": 4,
+    "beyondDeg": 8,
+    "grooveWithinDeg": 3,
+    "footShare": 0.15,
+    "leastWallDeg": 0.4,
+    "paintNote": "the wall's own room in the eyes' picture: seen from the ball's middle the wall is under a degree wide, so the picture is drawn with the wall unrolled. Each of his points keeps its angle about the axis; its angle from the axis grows by the wall's height taken as an arc on the ball, in the share of the wall's rise that the point has climbed where it lies within wallPaintWithinDeg of the circle, by none of it inside that and by all of it outside; near the wall each slice is first slid onto the circle, fading to nothing slideFadeDeg either side. The cap's rings take their places in the picture by the same rule.",
+    "wallPaintWithinDeg": 1.5,
+    "slideFadeDeg": 6
+   },
+   "tiers": {
+    "film": {"tilePx": 384, "discRingsOfTheFoot": [0.25, 0.5, 0.75], "whiteRingsDeg": [32, 42, 52, 62, 72, 88, 105], "segments": 32},
+    "rough": {"tilePx": 256, "discRingsOfTheFoot": [0.5], "whiteRingsDeg": [32, 44, 56, 70, 87.5, 105], "segments": 24}
+   }
+  },
+  "ballsBackCutNote": "write(): a triangle of an eyeball whose three corners all lie more than this from the ball's front is not written (never seen: the lids' opening spans about 32 degrees either way of the front, the ball turns 32 at the most)",
+  "coloursAt8Bits": true,
+  "coloursAt8BitsNote": "lead's B1254 (4) (i): COLOR_0 written as normalized bytes, each the nearest 255th to the old head's 65535th",
+  "hairRoughness": 0.4183,
+  "hairPiece": {
+   "note": "the hair builder's piece of Vince's hair (agent/head-donnie-hair; the set he sent at 1:43 PM MT, Dec 5: film 5,578 points / 10,973 triangles, rough 1,385 / 2,678, rims included), in the file's frame and units; never in git",
+   "film": {
+    "file": "vince_hair.film.npz",
+    "sha256": "a0e285b7308f4b8988e03d017f29aff192f8f0a58e5b6dd55385b156ac68314e"
+   },
+   "rough": {
+    "file": "vince_hair.rough.npz",
+    "sha256": "2b1628d17797ca3b752d4ae10c19813b05db0bfff3d02b7d3a7158976a2057ca"
+   },
+   "skinWithinM": 0.006,
+   "skinUnderAtTheEdgeM": 0.0005,
+   "deepFromM": 0.01
+  },
+  "hairNormal": {
+   "note": "the hair builder's normal picture of the Tripo file's hair drawn into this head's atlas (16 rays a texel from this head's hair shell to the file's hair; three.js's frame, green up; alpha on the texels drawn), outside git; laid over the head's normal picture with --hairnormal (lead's B1054 (5))",
+   "file": "vince_hair_normal_in_his_atlas.%s.png",
+   "sha256": {
+    "film": "38936e42ce87e2f9803e89929c570e293ab22b4e4300cca9d48f4c8ddd29f617",
+    "rough": "d65ec3b45b37c5c29bddad176dcaa2ce730f959cd52d4d5e7d9b45ad53853500"
+   }
+  },
+  "shapeFrameEvenings": 20,
+  "shapeTornOverM": 0.004,
+  "shapeTornOverOldM": 0.001,
+  "ears": {"note": "fit_head.py --ears <folder>: the hair builder's pieces of his own ears (agent/head-donnie-hair; the set he sent at 6:59 PM MT, Dec 5: film 1,753 points / 2,949 triangles with twins, rough 618 / 1,132), in the file's frame and units; never in git. tilePx: the piece's own tile, by which its uv are made square. byNearestWithinM: a triangle the piece names whose corner has moved since the piece was cut is found by the nearest points within this. followWithinM, rimPoints: see put_ears", "film": {"file": "vince_ears.film.his.npz", "sha256": "d14501542a338526572dec5d6f453e8ec6657b9ec47d40315cbc4ef4314bdd7f", "tilePx": [2048, 400]}, "rough": {"file": "vince_ears.rough.his.npz", "sha256": "755cebb88da9aaa40fe30e3bc435345feb5b9333059591df61a2f28ff1b83c09", "tilePx": [1024, 256]}, "byNearestWithinM": 0.004, "followWithinM": 0.02, "rimPoints": 4},
+  "lidOnBall": {"note": "lead's B1442 (3) (b) as restated in B1456 (3): the lower lid and the bag under it ride the ball as one piece (fit_head.py, before the opening's shape, so that stage reads the opening with it); no rest point moves (B1456 (1)). In every shape but leaveShapes the band (whole from overEdgeM[1] over the rest's lower edge down to wholeUnderM under it; none noneUnderM under it, beyondCornersM past the opening's corners or overEdgeM[0] over the edge) moves as the edge itself moves at its place across the eye, turned round the ball's middle: the turn up is the middle of the edge points' own rise over their depth in front of the ball's middle (the skin from edgeBandM[0] over the edge to edgeBandM[1] under it that the blink does not carry down, in columns of edgeColumnM read columnHalfM to each side, evened over evenColumns columns), the turn across likewise. So a point of the band keeps its distance from the ball's middle and its place under the edge: the skin under the edge no longer climbs over it. leaveShapes: eyeBlink is left as it is built (it must close the eye at 1) and the brows' shapes do not carry the lower lid. No ride may tear the mesh (B1069): where an edge whole without the ride would be torn by the head's rule with it (shapeTornOverM, shapeTornOverOldM, read tornSpare early), the end the ride moves more has its ride brought easeShare of the way to the other end's, easings times at most", "wholeUnderM": 0.006, "noneUnderM": 0.02, "beyondCornersM": 0.008, "cornerM": {"film": 0.0, "rough": 0.003}, "cornerNote": "each tier's own: within cornerM of either corner of the opening (the two ends of the rest's lower edge) the ride falls to none, so the join of the lower lid with the held upper one moves as the shapes laid it. On rough (4,095 points of skin) the ride without it turned over triangles at the corners that the pair did not (the laugh's right eye 3 to 4); on film a bench with 0.003 put the left eye's most stand-off 1.53 mm over the rest's against the bar's 1.0, and film's turned counts fall without it, so film has none", "overEdgeM": [0.002, 0.001], "edgeBandM": [0.001, 0.0015], "edgeColumnM": 0.001, "columnHalfM": 0.0015, "evenColumns": 2, "leaveShapes": ["eyeBlink", "brow"], "easings": 60, "easeShare": 0.5, "tornSpare": 0.97},
+  "openingShape": {
+   "note": "the opening's shape in the laugh and the smile (fit_head.py, after the blink; lead's B1252 (2), B1350 (5), B1412 (8)): no column of the eye's opening taller than aim times the column through the ball's middle, read from the front in each pose with the shapes as laid; where one is, the lower lid and the bag under it turn up round the eyeball's middle by the height over plus spareM, in columns of columnM out to halfWidthM each side of the ball's middle, the need evened over evenColumns columns, the field evened evenings times over the net from the skin at or under the lower lid's rest edge (edgeOverM over it at most) and the skin the lid's own turn carries by over whereTheLidTurnsOver of its most, mostM at most, rounds times at most. The middle column is the eye's opening's row and not this one's: where a pose's middle column comes out over middleGiveM lower than the lid's turn left it, that much turn is taken back round the middle (a bell of middleHalfM), mostBackM at most. middleSpareM: the faces' owner's reader counts 0.5 mm cells, and the smile's left lid stood 0.02 mm from one of its cells' middles (66.7 percent on one side of it, 63.0 on the other, his bar 65); the middle column is left this much higher than the lid's turn left it, so the row does not hang on which side a cell falls. No turn may tear the mesh (lead's B1069): an edge that the rule of shapeTornOverM and shapeTornOverOldM (less tornSpareM) calls torn in eyeSquint or cheekSquint at 1 has the more-turn of its two ends drawn easeShare of their difference together, easings times at most. Nor may a turn turn a triangle over (lead's B1265 (c)): a triangle of the skin in front of the eyeball's middle and within turnedWithinM of it across the face that a pose turns over with the more-turn, and did not without it, is eased the same way; turned over is read turnedSpareCos early (the cosine between its facing at rest and in the pose under that, not under 0), so that a triangle the stage leaves a hair short of turning does not turn in the file. holdRounds: after the rounds, this many more move the middle column alone (the bell of middleHalfM), by how far the pose with the least to spare stands off its held height, until that is within holdWithinM; no pose's middle is left under its height. gain: each round gives this share of what its read asks, and each round's turn is eased before the next round reads it, so that the easing's own move of the middle column is read and held too. The sheets' measurer's bar is 1.15 on a 0.5 mm grid, on which a height reads up to 0.5 mm under itself: at the laugh's peak the middle column is about 6 mm high, and the middle column may itself read 0.5 mm under, so 1.15 times 5.6 over 6.1 is 1.056; aim is set under that. poses: the faces' owner's own weights of his rows at fbe81c7c4450f847aa6f463f4eb40de19fc1b8d1 (tests/faces.laugh-shapes.test.ts peakLaughShapes and smileShapes for Vince), the laugh first: the more is shared so that the first pose gets the whole of it.",
+   "aim": 1.0,
+   "spareM": 0.0,
+   "columnM": 0.001,
+   "halfWidthM": 0.024,
+   "evenColumns": 2.5,
+   "evenings": 6,
+   "edgeOverM": 0.0005,
+   "whereTheLidTurnsOver": 0.05,
+   "middleHalfM": 0.003,
+   "middleGiveM": 0.0001,
+"middleSpareM": 0.00015,
+"turnedWithinM": 0.035,
+"turnedSpareCos": 0.1,
+"gain": 0.7,
+   "mostM": 0.005,
+   "mostBackM": 0.003,
+   "tornSpareM": 0.0002,
+   "easeShare": 0.25,
+   "easings": 40,
+   "rounds": 10,
+"holdRounds": 5,
+"holdWithinM": 0.00004,
+   "poses": {
+    "laugh": {"eyeBlinkLeft": 0.1, "eyeLookDownLeft": 0.03058, "eyeLookOutLeft": 0.00024, "eyeSquintLeft": 0.34, "eyeBlinkRight": 0.1, "eyeLookDownRight": 0.03058, "eyeLookInRight": 0.07665, "eyeSquintRight": 0.34, "jawOpen": 0.36, "mouthSmileLeft": 0.68, "mouthSmileRight": 0.68, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11},
+    "smile": {"eyeLookDownLeft": 0.03058, "eyeLookOutLeft": 0.00024, "eyeSquintLeft": 0.2, "eyeLookDownRight": 0.03058, "eyeLookInRight": 0.07665, "eyeSquintRight": 0.2, "mouthSmileLeft": 0.65, "mouthSmileRight": 0.65, "browInnerUp": 0.08, "browOuterUpLeft": 0.1, "browOuterUpRight": 0.1, "cheekSquintLeft": 0.42, "cheekSquintRight": 0.42}
+   }
+  },
+  "lipFold": {
+   "note": "the upper lip's hidden fold out of the teeth's way once the lips part (fit_head.py lip_fold; lead's B1351 (3), B1394 (3)): the skin behind the upper lip tucks behind the lower lip at rest and hung before the upper teeth with the lips parted. Each fold point's need is how far it lies under the lip's rim at its own x in the pose (the laugh's peak whole, the faces' owner's mix as of the merge 8178149763bbb3e8d69c456c1b2534fc1375fbd2, read by laugh_faces.ts; the eyes' and brows' weights move no point here and are left out), less underTheEdgeM, plus riseBehindTheEdge for each unit it stands behind the rim up to riseOverM. flatAt is the pose's lips-parting shapes with their weights there, which carry the lift; mouthSmile is not among them because it alone does not part the lips. Each shape carries the need by its weight's share, then what the others could not carry, as far as no edge is torn by the head's own rule (shapeTornOverM, shapeTornOverOldM, against the shape as it was laid). pastTheNeedM: a point's neighbours may rise this far past their own need at the pose where an edge at its allowance holds the point short. passes: the fold and the teeth's tuck run this many times, because the tuck moves the hidden fold again in mouthSmile and cheekSquint. No showing point moves; nothing moves at rest.",
+   "underTheEdgeM": 0.0003,
+   "riseBehindTheEdge": 0.0,
+   "riseOverM": 0.008,
+   "pastTheNeedM": 0.004,
+   "rounds": 6,
+   "passes": 3,
+   "pose": {"jawOpen": 0.3583, "mouthSmileLeft": 0.68, "mouthSmileRight": 0.68, "mouthLowerDownLeft": 0.199, "mouthLowerDownRight": 0.199, "mouthUpperUpLeft": 0.1592, "mouthUpperUpRight": 0.1592, "cheekSquintLeft": 0.4991, "cheekSquintRight": 0.4991, "noseSneerLeft": 0.11, "noseSneerRight": 0.11},
+   "flatAt": {"jawOpen": 0.3583, "mouthLowerDownLeft": 0.199, "mouthLowerDownRight": 0.199, "mouthUpperUpLeft": 0.1592, "mouthUpperUpRight": 0.1592}
+  },
+  "teethTuck": {
+   "note": "no point of the teeth or the tongue in the flesh in any face of presets.json (tests/faces.head.vince.test.ts): mix by mix the hidden flesh (the mouth's lining and the skin behind the lips) within reachM of a point that is through moves a step a round away from that tooth's own body (whole within fullM); what is still through is drawn onto the nearest point of its own part that is not. No showing point moves.",
+   "passes": 3,
+   "rounds": 12,
+   "stepM": 0.0005,
+   "fullM": 0.003,
+   "reachM": 0.01,
+   "bodyWithinM": 0.008,
+   "drawRounds": 4,
+   "sharedAmongShapesMovingItOverM": 0.001
+  },
+  "lowerRowLevel": {
+   "note": "the lower row made level at rest (lead's B1568 (4): the pale lump low in the mouth beside the toothpick, which is the row's back teeth showing through the mouth's near corner at the laugh; F2 shows a level strip of front tops and no tooth at a corner): what of the row stands over a line keeps the share keep of that height. The line is the front tops' (the highest point of the row's front frontDepthM within middleHalfM of its middle) plus overFrontM; it falls by dropBackM between backFromM and backToM behind the row's front. Only the lower row's points move, only in y, only at rest.",
+   "overFrontM": 0.0005,
+   "keep": 0.12,
+   "frontDepthM": 0.008,
+   "middleHalfM": 0.02,
+   "dropBackM": 0.012,
+   "backFromM": 0.025,
+   "backToM": 0.05
+  },
+  "smileArc": {
+   "note": "fit_head.py, the lay stage: each mouthSmile's lift (y only) keeps keep of itself at the face's middle line, rising smoothly to all of itself halfWidthM to either side; whole within wholeWithinM over and under the lips' line lineYM, fading to nothing a further fadeM off; only on points in front of frontFromZM (whole from frontOverM further forward); not on the hair. Lead's B1568 (4): the upper lip's edge stood straight at the laugh where F2's is an arc.",
+   "keep": 0.4,
+   "halfWidthM": 0.036,
+   "lineYM": -0.105,
+   "wholeWithinM": 0.008,
+   "fadeM": 0.01,
+   "frontFromZM": 0.02,
+   "frontOverM": 0.015
+  }
+ },
+ "arcProof": {
+  "note": "arc_proof.sh, pair_arc.py: the laugh's peak from the seat (camera 0, 1.2, 0.9) on both tiers, the head turned toward the seat by the game's own bone turn (openingProof's turnDeg and neckShare): at 3x the seat's own aim with fov3Deg, the whole picture; at 6x aimed at lowerRowProof's aimHeadM with its fovDeg and cropPx. laugh: the laugh's peak as the heads' tip hisCommit holds it in src/faces/live.ts (start tick 0, peak tick 35, no blink, the eyes' dart at 0; the weights are set fixed on the head, no tick runs). f2: the approved sheet's file name, the box of its laughing face and of that face's mouth in the sheet's own px; the sheet is copied out of the tree before it is opened. columnsMm: the columns across the face where upper_rim.py reads the upper lip's rim.",
+  "fov3Deg": 16.67,
+  "aim3M": [-0.83, 1.285, 0.0],
+  "laugh": {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "eyeSquintLeft": 0.28, "eyeSquintRight": 0.28, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "jawOpen": 0.3, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16},
+  "hisCommit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+  "f2": {"file": "VR Poker - R4 F2 - 2400x1792.png", "faceBoxPx": [1550, 60, 2050, 720], "mouthBoxPx": [1660, 470, 1960, 684]},
+  "columnsMm": [-40, -32, -24, -16, -8, 0, 8, 16, 24, 32, 40]
+ },
+ "lowerRowProof": {
+  "note": "lower_row_proof.sh, pair_lower_row.py: the mouth from the seat (camera 0, 1.2, 0.9) at 6x on both tiers, aimed at aimHeadM (a place in the head's frame, taken again as the head stands in the face) with fovDeg, the head turned toward the seat by the game's own bone turn (openingProof's turnDeg and neckShare); cropPx the pixels laid on the sheet. laugh: the laugh's peak as the heads' merge hisCommit holds it in src/faces/live.ts (start tick 0, peak tick 35, no blink, the eyes' dart at 0; the weights are set fixed on the head, no tick runs). withLowerDownLeft: the same face with mouthLowerDownLeft at this weight, a second row of cells that is not the game's face. hisCommit: the heads' merge whose reader faces_rows.sh reads the rows with.",
+  "aimHeadM": [0.0, -0.105, 0.05],
+  "fovDeg": 8.37,
+  "cropPx": [130, 230, 830, 730],
+  "laugh": {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "eyeSquintLeft": 0.28, "eyeSquintRight": 0.28, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "jawOpen": 0.27, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16},
+  "withLowerDownLeft": 1.0,
+  "hisCommit": "bf79c0dd5e70b9c3cbb453cc23544cdf26fdd19f"
+ }
+}
