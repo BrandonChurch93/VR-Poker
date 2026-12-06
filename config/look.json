@@ -84,7 +84,12 @@
         "roughness": 0.14,
         "strength": 4.3,
         "salBias": [0.14, 0.11],
-        "note": "Catchlight mirror term on built eyeballs (`eyeball_L`, `eyeball_R`; B532/B539, unified for all three men in B1615 (3) / B1619 (6)). Runs only on built eyeball materials via `onBeforeCompile` in `src/world/lights.ts`, driven by the real bulb position (`uEyeBulbPos`) and lamp-scaled bulb colour (`uEyeBulbColor`, zero when lamp is off). `salBias` ([viewer-right, up] radians in eyeball space) places the catchlight in the upper-right quadrant (~12:30-1:30, ~0.35-0.45 R) on Sal, Vince, and Donnie alike by one and the same code. Zero extra lights, zero extra draws."
+        "biasByMan": {
+          "sal": [0.10, -0.17],
+          "vince": [0.08, -0.06],
+          "donnie": [0.14, 0.11]
+        },
+        "note": "Catchlight mirror term on built eyeballs (`eyeball_L`, `eyeball_R`; B532/B539, per-man bias in B1644 (4)). Runs only on built eyeball materials via `onBeforeCompile` in `src/world/lights.ts`, driven by the real bulb position (`uEyeBulbPos`) and lamp-scaled bulb colour (`uEyeBulbColor`, zero when lamp is off). `biasByMan` ([viewer-right, up] radians in eyeball space) keeps Donnie at [0.14, 0.11] and sets Sal ([0.10, -0.17]) and Vince ([0.08, -0.06]) as near F1's upper-right place as each man's upper lid allows while staying >= 1 px clear of the lid edge at 6x at rest and at his everyday lid floor. Zero extra lights, zero extra draws."
       },
       "shadowNormalBias": 0.012,
       "shadowFocus": 0.7,

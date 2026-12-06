@@ -1,5 +1,5 @@
-// B1615 (3) / B1619 (6): unified cornea catchlight placement for Sal, Vince, and Donnie
-// (upper-disc ~1:00-1:30 position from F1/V1; one and the same code for all six eyes; zero when lamp=0).
+// B1615 (3) / B1619 (6) / B1644 (4): per-man cornea catchlight bias for Sal, Vince, and Donnie
+// (Donnie keeps [0.14, 0.11]; Sal and Vince use per-man bias clearing their upper lids; zero when lamp=0).
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { buildLights, tagBuiltEyes, type EyePointUniforms } from "../src/world/lights";
@@ -31,8 +31,8 @@ const compileEye = (manName: string, matName: string) => {
   return { shader, cfg };
 };
 
-describe("B1615 (3) / B1619 (6) unified eye catchlight placement", () => {
-  it("applies the same upward-biased catchlight vector to Sal, Vince, and Donnie", () => {
+describe("B1644 (4) per-man eye catchlight bias", () => {
+  it("keeps Donnie at [0.14, 0.11] and lowers y-bias per man for Sal and Vince to clear their upper lids", () => {
     const sal = compileEye("sal", "clay_eye.001");
     const vince = compileEye("vince", "clay_eye");
     const donnie = compileEye("donnie", "donnie_clay_eye");
@@ -43,13 +43,19 @@ describe("B1615 (3) / B1619 (6) unified eye catchlight placement", () => {
     expect(sm).not.toBeNull();
     expect(vm).not.toBeNull();
     expect(dm).not.toBeNull();
-    // All three men use one and the same wForward vector
-    expect(sm![1]).toBe(vm![1]);
-    expect(sm![2]).toBe(vm![2]);
-    expect(sm![1]).toBe(dm![1]);
-    expect(sm![2]).toBe(dm![2]);
-    // Upward bias (y > 0) so the dot sits in the upper disc (~12:30-1:30), never pulled down into the center
-    expect(Number(sm![2])).toBeGreaterThan(0);
+    // Donnie keeps [0.14, 0.11]
+    expect(Number(dm![1])).toBeCloseTo(0.14, 4);
+    expect(Number(dm![2])).toBeCloseTo(0.11, 4);
+    // Sal and Vince keep viewer-right bias (> 0) and lower y-bias below Donnie's 0.11 so the dot clears the upper lid
+    expect(Number(sm![1])).toBeGreaterThan(0);
+    expect(Number(vm![1])).toBeGreaterThan(0);
+    expect(Number(sm![2])).toBeLessThan(0);
+    expect(Number(vm![2])).toBeLessThan(0.02);
+    expect(Number(sm![2])).toBeLessThan(Number(vm![2]));
+    // Config exposes biasByMan for all three men
+    expect(sal.cfg?.biasByMan?.donnie).toEqual([0.14, 0.11]);
+    expect(sal.cfg?.biasByMan?.sal?.[1]).toBeLessThan(0);
+    expect(sal.cfg?.biasByMan?.vince?.[1]).toBeLessThan(0.02);
   });
 
   it("sets uEyeBulbColor to zero when the lamp is out", () => {
