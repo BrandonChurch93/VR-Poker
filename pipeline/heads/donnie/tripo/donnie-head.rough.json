@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
  "bytes": 3068752,
- "sha256": "7b0f7b3b34ac70f829c44698f78a41d2b092a862d3da385ab8ac3f473736b7c6",
+ "sha256": "55a53fb8b21e52b5c577cc5be69b8513c5be13c9e483dc2d544235f2e445a160",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -690,5 +690,332 @@
   ],
   "pictureWasBytes": 842007,
   "pictureBytes": 853871
+ },
+ "eyesFromHis": {
+  "tool": "eyes_from_his.py",
+  "file": "before.rough.glb",
+  "hisFile": "donnie_head_tripo_5b6fceb5.glb",
+  "hisFileSha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "sha256Before": "7b0f7b3b34ac70f829c44698f78a41d2b092a862d3da385ab8ac3f473736b7c6",
+  "eyes": {
+   "eyeball_L": {
+    "ballsMiddleMm": [
+     45.96,
+     0.14,
+     -19.19
+    ],
+    "hisDarkDiscsMiddleMm": [
+     46.11,
+     -0.05
+    ],
+    "hisEyeTriangles": 2979,
+    "placesReadOnHisPicture": 47664,
+    "hisIrisLuma255": 33.7,
+    "hisWhiteLuma255": 236.4,
+    "hisDiscsMiddleByItsEdgeMm": [
+     45.28,
+     1.48
+    ],
+    "hisIrisEdgeMmFromThatMiddle": 9.16,
+    "hisIrisWidthMm": 18.32,
+    "raysWithAnEdge": 37,
+    "edgePlacesOffTheCircleMm": {
+     "middle": 0.08,
+     "nineInTen": 0.24
+    },
+    "ballsAxisTurnedDeg": {
+     "toHisLeft": -1.65,
+     "up": 3.26
+    },
+    "ballsIrisEdgeWasMmFromItsAxis": 8.96,
+    "ringsRunOffHisPicturesRunLuma255Rms": 3.54,
+    "rings": [
+     {
+      "ringDegWas": 0.0,
+      "ringDegIs": 0.0,
+      "mmFromTheAxisFromTheFront": 0.0,
+      "colourSrgb255": [
+       62,
+       28,
+       42
+      ],
+      "hisTexelsRead": 111
+     },
+     {
+      "ringDegWas": 4.5,
+      "ringDegIs": 19.65,
+      "mmFromTheAxisFromTheFront": 8.4,
+      "colourSrgb255": [
+       46,
+       16,
+       29
+      ],
+      "hisTexelsRead": 727
+     },
+     {
+      "ringDegWas": 11.3,
+      "ringDegIs": 20.85,
+      "mmFromTheAxisFromTheFront": 8.7,
+      "colourSrgb255": [
+       61,
+       29,
+       42
+      ],
+      "hisTexelsRead": 752
+     },
+     {
+      "ringDegWas": 12.3,
+      "ringDegIs": 21.44,
+      "mmFromTheAxisFromTheFront": 8.9,
+      "colourSrgb255": [
+       99,
+       66,
+       77
+      ],
+      "hisTexelsRead": 892
+     },
+     {
+      "ringDegWas": 20.7,
+      "ringDegIs": 22.9,
+      "mmFromTheAxisFromTheFront": 9.2,
+      "colourSrgb255": [
+       195,
+       169,
+       178
+      ],
+      "hisTexelsRead": 2864
+     },
+     {
+      "ringDegWas": 24.0,
+      "ringDegIs": 23.56,
+      "mmFromTheAxisFromTheFront": 9.4,
+      "colourSrgb255": [
+       171,
+       143,
+       149
+      ],
+      "hisTexelsRead": 3202
+     },
+     {
+      "ringDegWas": 26.5,
+      "ringDegIs": 24.92,
+      "mmFromTheAxisFromTheFront": 9.9,
+      "colourSrgb255": [
+       251,
+       238,
+       239
+      ],
+      "hisTexelsRead": 1369
+     },
+     {
+      "ringDegWas": 36.0,
+      "ringDegIs": 36.0,
+      "mmFromTheAxisFromTheFront": 13.81,
+      "colourSrgb255": [
+       237,
+       224,
+       222
+      ],
+      "hisTexelsRead": 313
+     },
+     {
+      "ringDegWas": 90.0,
+      "ringDegIs": 90.0,
+      "mmFromTheAxisFromTheFront": null,
+      "colourSrgb255": [
+       222,
+       191,
+       188
+      ],
+      "hisTexelsRead": 108
+     },
+     {
+      "ringDegWas": 150.0,
+      "ringDegIs": 150.0,
+      "mmFromTheAxisFromTheFront": null,
+      "colourSrgb255": [
+       222,
+       191,
+       188
+      ],
+      "hisTexelsRead": 108
+     },
+     {
+      "ringDegWas": 180.0,
+      "ringDegIs": 180.0,
+      "mmFromTheAxisFromTheFront": null,
+      "colourSrgb255": [
+       222,
+       191,
+       188
+      ],
+      "hisTexelsRead": 108
+     }
+    ]
+   },
+   "eyeball_R": {
+    "ballsMiddleMm": [
+     -46.2,
+     0.42,
+     -18.92
+    ],
+    "hisDarkDiscsMiddleMm": [
+     -46.12,
+     0.2
+    ],
+    "hisEyeTriangles": 2693,
+    "placesReadOnHisPicture": 43088,
+    "hisIrisLuma255": 36.7,
+    "hisWhiteLuma255": 222.3,
+    "hisDiscsMiddleByItsEdgeMm": [
+     -45.84,
+     0.63
+    ],
+    "hisIrisEdgeMmFromThatMiddle": 9.11,
+    "hisIrisWidthMm": 18.21,
+    "raysWithAnEdge": 35,
+    "edgePlacesOffTheCircleMm": {
+     "middle": 0.132,
+     "nineInTen": 0.365
+    },
+    "ballsAxisTurnedDeg": {
+     "toHisLeft": 0.88,
+     "up": 0.51
+    },
+    "ballsIrisEdgeWasMmFromItsAxis": 8.96,
+    "ringsRunOffHisPicturesRunLuma255Rms": 1.36,
+    "rings": [
+     {
+      "ringDegWas": 0.0,
+      "ringDegIs": 0.0,
+      "mmFromTheAxisFromTheFront": 0.0,
+      "colourSrgb255": [
+       66,
+       30,
+       44
+      ],
+      "hisTexelsRead": 137
+     },
+     {
+      "ringDegWas": 4.5,
+      "ringDegIs": 18.68,
+      "mmFromTheAxisFromTheFront": 8.0,
+      "colourSrgb255": [
+       58,
+       24,
+       39
+      ],
+      "hisTexelsRead": 685
+     },
+     {
+      "ringDegWas": 11.3,
+      "ringDegIs": 20.1,
+      "mmFromTheAxisFromTheFront": 8.4,
+      "colourSrgb255": [
+       69,
+       35,
+       49
+      ],
+      "hisTexelsRead": 889
+     },
+     {
+      "ringDegWas": 12.3,
+      "ringDegIs": 21.19,
+      "mmFromTheAxisFromTheFront": 8.8,
+      "colourSrgb255": [
+       108,
+       72,
+       82
+      ],
+      "hisTexelsRead": 853
+     },
+     {
+      "ringDegWas": 20.7,
+      "ringDegIs": 22.64,
+      "mmFromTheAxisFromTheFront": 9.1,
+      "colourSrgb255": [
+       163,
+       131,
+       137
+      ],
+      "hisTexelsRead": 1193
+     },
+     {
+      "ringDegWas": 24.0,
+      "ringDegIs": 23.83,
+      "mmFromTheAxisFromTheFront": 9.5,
+      "colourSrgb255": [
+       229,
+       215,
+       214
+      ],
+      "hisTexelsRead": 3000
+     },
+     {
+      "ringDegWas": 26.5,
+      "ringDegIs": 25.72,
+      "mmFromTheAxisFromTheFront": 10.2,
+      "colourSrgb255": [
+       238,
+       222,
+       220
+      ],
+      "hisTexelsRead": 480
+     },
+     {
+      "ringDegWas": 36.0,
+      "ringDegIs": 36.0,
+      "mmFromTheAxisFromTheFront": 13.81,
+      "colourSrgb255": [
+       231,
+       210,
+       211
+      ],
+      "hisTexelsRead": 249
+     },
+     {
+      "ringDegWas": 90.0,
+      "ringDegIs": 90.0,
+      "mmFromTheAxisFromTheFront": null,
+      "colourSrgb255": [
+       223,
+       189,
+       187
+      ],
+      "hisTexelsRead": 55
+     },
+     {
+      "ringDegWas": 150.0,
+      "ringDegIs": 150.0,
+      "mmFromTheAxisFromTheFront": null,
+      "colourSrgb255": [
+       223,
+       189,
+       187
+      ],
+      "hisTexelsRead": 55
+     },
+     {
+      "ringDegWas": 180.0,
+      "ringDegIs": 180.0,
+      "mmFromTheAxisFromTheFront": null,
+      "colourSrgb255": [
+       223,
+       189,
+       187
+      ],
+      "hisTexelsRead": 55
+     }
+    ]
+   }
+  },
+  "eyeMaterial": {
+   "roughness": 0.05000000074505806,
+   "clearCoatWas": 1,
+   "clearCoatIs": 0.0
+  },
+  "bytes": 3068752,
+  "bytesBefore": 3068752,
+  "sha256": "55a53fb8b21e52b5c577cc5be69b8513c5be13c9e483dc2d544235f2e445a160"
  }
 }
