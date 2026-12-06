@@ -1,6 +1,13 @@
-// B1355 (4) / B1377 (6) / B1570 (3): shade-gated lamp-scaled sclera fill on Vince's clay_eye material only.
+// B1355 (4) / B1377 (6) / B1570 (3) / B1858 (2): shade-gated lamp-scaled sclera fill on Vince's clay_eye material only.
 // Zero new draws, zero new lights; scales by lamp and drops to 0 when the lamp is out.
+// B1858 (2): from the seat at rest (26.3 deg upright, both tiers), Vince's sclera mean luma
+// over his lit cheek's mean luma stands within 0.10 of the same ratio read on a /tmp copy of F2 (1.0760).
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import * as THREE from "three";
+import { chromium } from "playwright";
+import { createServer } from "vite";
 import { describe, expect, it } from "vitest";
 import type { FrameInfo } from "../src/core/world";
 import { buildLights, injectEyePointShader, VINCE_EYE_SCLERA_FILL, type LightsNow } from "../src/world/lights";
@@ -8,6 +15,165 @@ import { buildLights, injectEyePointShader, VINCE_EYE_SCLERA_FILL, type LightsNo
 import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { launch } from "../tools/lib/browser.mjs";
+
+// Measured from /tmp/ref_F2.png (copy of VR Poker - R4 F2 - 2400x1792.png, top-left Vince rest panel):
+// sclera mean luma = 182.35 (L=171.21, R=192.41), lit cheek mean luma = 169.47 (L=154.68, R=184.26),
+// ratio = 182.35 / 169.47 = 1.0760.
+const F2_VINCE_WHITE_CHEEK_RATIO = 1.0760;
+
+const gitBlobSha = (buf: Buffer): string =>
+  createHash("sha1")
+    .update(`blob ${buf.length}\0`)
+    .update(buf)
+    .digest("hex");
+
+const serveVite = async (): Promise<{ url: string; close: () => Promise<void> }> => {
+  const vite = await createServer({ server: { host: "127.0.0.1", port: 0, strictPort: false }, logLevel: "error" });
+  await vite.listen();
+  const addr = vite.httpServer!.address() as { port: number };
+  return { url: `http://127.0.0.1:${addr.port}`, close: () => vite.close() };
+};
+
+interface VinceWhiteCheekRead {
+  headPath: string;
+  headBlob: string;
+  scleraLuma: number;
+  scleraRgb: [number, number, number];
+  scleraN: number;
+  cheekLuma: number;
+  cheekRgb: [number, number, number];
+  cheekN: number;
+  ratio: number;
+  px255: number;
+  lrMaxChDiff: number;
+}
+
+const measureVinceWhiteCheek = async (tier: "rough" | "film"): Promise<VinceWhiteCheekRead> => {
+  const defaultRel = `public/assets/men/vince-head.${tier}.glb`;
+  const overridePath = tier === "rough" ? process.env.VINCE_HEAD_ROUGH_GLB : process.env.VINCE_HEAD_FILM_GLB;
+  const headPath = overridePath || defaultRel;
+  const absHead = path.isAbsolute(headPath) ? headPath : path.resolve(process.cwd(), headPath);
+  const headBuf = fs.readFileSync(absHead);
+  const headBlob = gitBlobSha(headBuf);
+
+  const served = await serveVite();
+  const browser = await chromium.launch({
+    headless: true,
+    args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+  });
+  const page = await browser.newPage({ viewport: { width: 960, height: 960 } });
+  if (overridePath) {
+    await page.route(`**/assets/men/vince-head.${tier}.glb*`, async (route) => {
+      await route.fulfill({ status: 200, contentType: "model/gltf-binary", body: headBuf });
+    });
+  }
+  try {
+    const url = `${served.url}/?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=960&h=960`;
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60_000 });
+    const res = await page.evaluate(async () => {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
+      const api = (window as any).vrPoker;
+      await api.ready;
+      const w = api.state();
+      const SEAT_EYE: [number, number, number] = [0.0, 1.32, 0.85];
+      const tick = 1260;
+      w.tick = tick;
+      w.talk.speaking.length = 0;
+      const m = w.men.Vince;
+      m.lineId = null;
+      m.lastLineId = null;
+      m.lineSince = 0;
+      m.lineUntil = 0;
+      m.action = "idle";
+      m.actionSince = 0;
+      m.actionUntil = 0;
+      m.temper = 0;
+      m.tells = [];
+      m.lookPoint = SEAT_EYE;
+      m.lookFromPoint = SEAT_EYE;
+      m.lookFromEyes = SEAT_EYE;
+      m.lookFromShoulders = SEAT_EYE;
+      m.lookFromStand = SEAT_EYE;
+      m.lookSince = tick - 180;
+      api.setCamera(SEAT_EYE, [-0.999, 1.255, -0.205], 26.3);
+      const dataUrl: string = api.still("eyes");
+      const img = new Image();
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error("vince still load failed"));
+        img.src = dataUrl;
+      });
+      const c = document.createElement("canvas");
+      c.width = img.width;
+      c.height = img.height;
+      const ctx = c.getContext("2d")!;
+      ctx.drawImage(img, 0, 0);
+      const sampleBoxes = (boxes: ReadonlyArray<readonly [number, number, number, number]>) => {
+        let sr = 0;
+        let sg = 0;
+        let sb = 0;
+        let n = 0;
+        let px255 = 0;
+        for (const [x0, y0, x1, y1] of boxes) {
+          const d = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+          for (let i = 0; i < d.length; i += 4) {
+            const rv = d[i]!;
+            const gv = d[i + 1]!;
+            const bv = d[i + 2]!;
+            sr += rv;
+            sg += gv;
+            sb += bv;
+            n++;
+            if (rv === 255 || gv === 255 || bv === 255) px255++;
+          }
+        }
+        const rgb: [number, number, number] = [sr / Math.max(n, 1), sg / Math.max(n, 1), sb / Math.max(n, 1)];
+        const luma = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+        return { luma, rgb, n, px255 };
+      };
+      const sL = sampleBoxes([
+        [328, 368, 348, 384],
+        [383, 365, 408, 382],
+      ]);
+      const sR = sampleBoxes([
+        [530, 363, 540, 378],
+        [578, 366, 602, 382],
+      ]);
+      const sAll = sampleBoxes([
+        [328, 368, 348, 384],
+        [383, 365, 408, 382],
+        [530, 363, 540, 378],
+        [578, 366, 602, 382],
+      ]);
+      const cheek = sampleBoxes([
+        [290, 415, 355, 445],
+        [555, 415, 620, 465],
+      ]);
+      const lrMaxChDiff = Math.max(
+        Math.abs(sL.rgb[0] - sR.rgb[0]),
+        Math.abs(sL.rgb[1] - sR.rgb[1]),
+        Math.abs(sL.rgb[2] - sR.rgb[2]),
+      );
+      return {
+        scleraLuma: sAll.luma,
+        scleraRgb: sAll.rgb,
+        scleraN: sAll.n,
+        cheekLuma: cheek.luma,
+        cheekRgb: cheek.rgb,
+        cheekN: cheek.n,
+        ratio: sAll.luma / cheek.luma,
+        px255: sAll.px255,
+        lrMaxChDiff,
+      };
+    });
+    return { headPath, headBlob, ...res };
+  } finally {
+    await page.goto("about:blank").catch(() => {});
+    await browser.close();
+    await served.close();
+  }
+};
 
 const frame = (tier: "rough" | "film"): FrameInfo => ({
   tick: 33,
@@ -224,6 +390,31 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) Vince clay_eye shade-gated sclera fi
           await browser.close();
           await served.close();
         }
+      },
+      180_000,
+    );
+
+    it(
+      `keeps Vince's sclera/cheek mean luma ratio within 0.10 of F2 (${F2_VINCE_WHITE_CHEEK_RATIO.toFixed(4)}) from the seat at 26.3 deg on ${tier}`,
+      async () => {
+        const r = await measureVinceWhiteCheek(tier);
+        if (process.env.VINCE_EYE_LOG) {
+          console.log(
+            `[vince-eye] ${tier} path=${r.headPath} blob=${r.headBlob.slice(0, 8)}` +
+              ` | scleraLuma=${r.scleraLuma.toFixed(2)} rgb=(${r.scleraRgb.map((v) => v.toFixed(1)).join(",")}) n=${r.scleraN}` +
+              ` | cheekLuma=${r.cheekLuma.toFixed(2)} rgb=(${r.cheekRgb.map((v) => v.toFixed(1)).join(",")}) n=${r.cheekN}` +
+              ` | ratio=${r.ratio.toFixed(4)} (F2=${F2_VINCE_WHITE_CHEEK_RATIO.toFixed(4)}, diff=${(r.ratio - F2_VINCE_WHITE_CHEEK_RATIO).toFixed(4)})` +
+              ` | |L-R|=${r.lrMaxChDiff.toFixed(1)} px255=${r.px255}`,
+          );
+        }
+        expect(r.scleraN).toBeGreaterThan(80);
+        expect(r.cheekN).toBeGreaterThan(400);
+        expect(r.px255).toBe(0);
+        expect(r.lrMaxChDiff).toBeLessThanOrEqual(17);
+        expect(
+          Math.abs(r.ratio - F2_VINCE_WHITE_CHEEK_RATIO),
+          `${tier} path=${r.headPath} blob=${r.headBlob.slice(0, 8)} ratio=${r.ratio.toFixed(4)} vs F2=${F2_VINCE_WHITE_CHEEK_RATIO.toFixed(4)}`,
+        ).toBeLessThanOrEqual(0.10);
       },
       180_000,
     );
