@@ -198,14 +198,16 @@ const splitAtClauses = (text: string, width: number, maxLines: number): [number,
     const minPlatesLeft = (pos: number) => Math.ceil(wrapSpan(text, pos + 1, text.length, width).length / maxLines);
     const bestRemaining = minPlatesLeft(cuts[upperIdx]);
 
-    // Prefer the latest sentence boundary (. ? !), then clause boundary (— ; : ,) within [1..upperIdx]
-    // that keeps at least 2 words on both sides and does not add extra plates.
+    // B1473 (4): A page does not end inside a phrase when a full stop, comma, or dash lies within its
+    // last five words. Prefer the latest sentence boundary (. ? !), then clause boundary (— ; : ,)
+    // within [1..upperIdx]; allow adding a plate when the boundary lies within the last 5 words.
     let chosenIdx = upperIdx;
     let bestRank = 0; // 2 = sentence end (. ? !), 1 = clause end (— ; : ,)
     for (let k = upperIdx; k >= 1; k--) {
       if (cuts.length - k < 1) continue; // need >= 2 words remaining
       const pos = cuts[k];
-      if (minPlatesLeft(pos) > bestRemaining) continue;
+      const withinLast5 = upperIdx - k < 5;
+      if (!withinLast5 && minPlatesLeft(pos) > bestRemaining) continue;
       const wordStart = k === 0 ? start : cuts[k - 1] + 1;
       const word = text.slice(wordStart, pos);
       const rank = /[.!?]["'\u2019\u201d)]*$/.test(word) ? 2 : /[;,:\u2014]["'\u2019\u201d)]*$/.test(word) ? 1 : 0;

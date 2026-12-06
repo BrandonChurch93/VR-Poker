@@ -54,6 +54,8 @@ export interface PlacerInput {
   ignoreHeldMargin?: boolean;
   /** Optional: override obstacle standoff in degrees (e.g. 0.5 deg for refusal plate beside padded hand box, B912 6). */
   headRoomDegrees?: number;
+  /** B1473 (3)(a): keep plate center inside its speaker's horizontal third of the frame ("left" = Vince, "middle" = Sal, "right" = Donnie). */
+  sideBand?: "left" | "middle" | "right";
 }
 export interface Placement {
   /** The middle of the card, in room space, and its turn: it faces the player's eyes, upright. */
@@ -686,13 +688,33 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     gridData[o + 4] = cM;
     return (st & rejectMask) !== 0 ? -1 : cM;
   };
+  // B1473 (3)(a): speaker's horizontal third of the frame for center x.
+  const fullW = bounds.x1 - bounds.x0;
+  const bandX0 =
+    input.sideBand === "middle"
+      ? bounds.x0 + fullW / 3
+      : input.sideBand === "right"
+        ? bounds.x0 + (2 * fullW) / 3
+        : bounds.x0;
+  const bandX1 =
+    input.sideBand === "left"
+      ? bounds.x0 + fullW / 3
+      : input.sideBand === "middle"
+        ? bounds.x0 + (2 * fullW) / 3
+        : bounds.x1;
+
   // Outward-from-(wantX, wantY) 2D grid sweep: finds a low-cost candidate immediately and prunes rows/cols by best.cost.
   const sweepGrid = (
     edge: Rect,
     visitCell: (kx: number, ky: number, x: number, y: number, distCost: number) => void,
+    useBand = false,
   ): void => {
     const [ky0, ky1] = gridIndexRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step);
-    const [kx0, kx1] = gridIndexRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step);
+    const effEdgeX0 = useBand ? bounds.x0 : edge.x0;
+    const effEdgeX1 = useBand ? bounds.x1 : edge.x1;
+    const minX = useBand ? Math.max(effEdgeX0 + minHalfW, bandX0) : effEdgeX0 + minHalfW;
+    const maxX = useBand ? Math.min(effEdgeX1 - minHalfW, bandX1) : effEdgeX1 - minHalfW;
+    const [kx0, kx1] = gridIndexRange(minX, maxX, bounds.x0, step);
     if (ky0 > ky1 || kx0 > kx1) return;
     const cy = Math.max(ky0, Math.min(ky1, Math.round((wantY - bounds.y0) / step)));
     const cx = Math.max(kx0, Math.min(kx1, Math.round((wantX - bounds.x0) / step)));
@@ -743,51 +765,66 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   };
   const halfSoftPad = Math.tan(rad(ui.caption.marginDegrees / 2));
   const cardOffWithHeadRoom = Math.tan(rad(ui.caption.marginDegrees + 1));
-  for (const [room, edge, softPad] of [
-    [headRoom, heldBounds, undefined] as const,
-    [headRoom / 2, heldBounds, undefined] as const,
-    [0, heldBounds, undefined] as const,
-    [headRoom, bounds, undefined] as const,
-    [0, bounds, undefined] as const,
-    [0, bounds, halfSoftPad] as const,
-  ]) {
-    if (softPad !== undefined && proj.softObstacles.length === 0) continue;
-    const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
-    const cardOff = room >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
-    const sp = softPad ?? BASE_MARGIN;
-    const tryAt = (x: number, y: number) => {
-      const dx = Math.abs(x - wantX);
-      const dy = y - wantY;
-      // Lower is better than higher; sideways costs a little more than down.
-      const cost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
-      if (best && cost >= best.cost) return;
-      const cM = capAt(x, y);
-      if (
-        clearOfProjectedFast(edge, proj, hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect), BASE_MARGIN, off, cardOff, true, sp, true) &&
-        boxClearsFaces(x, y, cM)
-      ) {
-        best = { cost, x, y };
-      }
-    };
-    tryAt(wantX, wantY - Math.tan(rad(room)));
-    if (!best) {
-      sweepGrid(edge, (kx, ky, x, y, cost) => {
+  for (const useBand of input.sideBand ? [true, false] : [false]) {
+    const bandOuter = input.sideBand === "left" || input.sideBand === "right";
+    for (const [room, rawEdge, softPad] of [
+      [headRoom, heldBounds, undefined] as const,
+      [headRoom / 2, heldBounds, undefined] as const,
+      [0, heldBounds, undefined] as const,
+      [headRoom, bounds, undefined] as const,
+      [0, bounds, undefined] as const,
+      [0, bounds, halfSoftPad] as const,
+    ]) {
+      const edge = bandOuter ? bounds : rawEdge;
+      if (softPad !== undefined && proj.softObstacles.length === 0) continue;
+      const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
+      const cardOff = room >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
+      const sp = softPad ?? BASE_MARGIN;
+      const tryAt = (x: number, y: number) => {
+        if (useBand && (x < bandX0 || x > bandX1)) return;
+        const dx = Math.abs(x - wantX);
+        const dy = y - wantY;
+        // Lower is better than higher; sideways costs a little more than down.
+        const cost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
         if (best && cost >= best.cost) return;
-        const cM = loadGridCell(kx, ky, x, y, 14);
-        if (cM < 0) return;
-        if (clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, true, sp, true) && boxClearsFaces(x, y, cM)) {
+        const cM = capAt(x, y);
+        if (
+          clearOfProjectedFast(edge, proj, hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect), BASE_MARGIN, off, cardOff, true, sp, true) &&
+          boxClearsFaces(x, y, cM)
+        ) {
           best = { cost, x, y };
         }
-      });
-      // And the rows and columns through the first choice, so a place straight under or beside it is found exactly.
-      const [yStart2, yEnd2] = gridRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step / 2);
-      const [xStart2, xEnd2] = gridRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step / 2);
-      if (wantX >= edge.x0 + minHalfW && wantX <= edge.x1 - minHalfW) {
-        for (let y = yStart2; y <= yEnd2; y += step / 2) tryAt(wantX, y);
+      };
+      tryAt(wantX, wantY - Math.tan(rad(room)));
+      if (!best) {
+        sweepGrid(
+          edge,
+          (kx, ky, x, y, cost) => {
+            if (best && cost >= best.cost) return;
+            const cM = loadGridCell(kx, ky, x, y, 14);
+            if (cM < 0) return;
+            if (clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, true, sp, true) && boxClearsFaces(x, y, cM)) {
+              best = { cost, x, y };
+            }
+          },
+          useBand,
+        );
+        // And the rows and columns through the first choice, so a place straight under or beside it is found exactly.
+        const [yStart2, yEnd2] = gridRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step / 2);
+        const [xStart2, xEnd2] = gridRange(
+          useBand ? Math.max(edge.x0 + minHalfW, bandX0) : edge.x0 + minHalfW,
+          useBand ? Math.min(edge.x1 - minHalfW, bandX1) : edge.x1 - minHalfW,
+          bounds.x0,
+          step / 2,
+        );
+        if (wantX >= edge.x0 + minHalfW && wantX <= edge.x1 - minHalfW) {
+          for (let y = yStart2; y <= yEnd2; y += step / 2) tryAt(wantX, y);
+        }
+        if (wantY >= edge.y0 + minHalfH && wantY <= edge.y1 - minHalfH) {
+          for (let x = xStart2; x <= xEnd2; x += step / 2) tryAt(x, wantY);
+        }
       }
-      if (wantY >= edge.y0 + minHalfH && wantY <= edge.y1 - minHalfH) {
-        for (let x = xStart2; x <= xEnd2; x += step / 2) tryAt(x, wantY);
-      }
+      if (best) break;
     }
     if (best) break;
   }

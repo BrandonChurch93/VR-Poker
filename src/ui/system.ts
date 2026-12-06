@@ -17,6 +17,101 @@ import { boxOfPlacement, eyesView, overlaps, placeCaption, rectOfBox, stillGood,
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
+
+/** B1473 (3): switch between Trial (a) ("band": speaker-side third) and Trial (b) ("world": world-anchored before chest at far rim). */
+let captionAnchorMode: "band" | "world" = "band";
+export function setCaptionAnchorMode(mode: "band" | "world"): void {
+  captionAnchorMode = mode;
+}
+export function getCaptionAnchorMode(): "band" | "world" {
+  if (typeof window !== "undefined") {
+    const q = new URLSearchParams(window.location.search).get("captionMode");
+    if (q === "world") return "world";
+    if (q === "band") return "band";
+  }
+  return captionAnchorMode;
+}
+
+/** B1473 (3)(b): world-anchored plate under its speaker, before his chest at the table's far rim, clear of faces, hands, cards, and money. */
+export function placeWorldAnchoredCaption(
+  world: World,
+  speaker: ManName,
+  eyes: ReturnType<typeof eyesView>,
+  widthCaps: number,
+  heightCaps: number,
+  faces: Box[],
+  obstacles: Box[],
+  tableObstacles: Box[],
+  cards: Box | null,
+  c: ShowcaseConfig,
+): Omit<NonNullable<Caption["place"]>, "sinceTick"> {
+  const pose = manPose(world, speaker, c);
+  const rimR = c.seat.tableDiameterM * 0.5;
+  // Unit vector from table center (0, 0) toward speaker's chest.
+  const cx = pose.chest[0];
+  const cz = pose.chest[2];
+  const clen = Math.hypot(cx, cz) || 1;
+  const ux = cx / clen;
+  const uz = cz / clen;
+  // Base anchor: directly above the table's far rim before his chest, between hand height (0.79) and chin (~1.08).
+  const baseX = ux * rimR;
+  const baseZ = uz * rimR;
+  const baseY = Math.min(pose.neck[1] - 0.11, Math.max(c.seat.tableHeightM + 0.22, pose.chest[1] + 0.08));
+  // Fixed world-anchored size: cap height from the player's nominal seat distance so the plate stays anchored in room size.
+  const seatEye: Vec3 = [0, c.seat.eyeHeightM, c.seat.tableDiameterM * 0.5 + 0.26];
+  const distFromSeat = Math.hypot(baseX - seatEye[0], baseY - seatEye[1], baseZ - seatEye[2]);
+  const capM = distFromSeat * Math.tan((c.captions.textHeightDegrees * Math.PI) / 180) * 0.85;
+  const wM = widthCaps * capM;
+  const hM = heightCaps * capM;
+  // Tangent along the table rim for gentle lateral avoidance if a hand rises.
+  const tx = -uz;
+  const tz = ux;
+  const blockers: Box[] = [...faces, ...obstacles, ...tableObstacles, ...(cards ? [cards] : [])];
+  const blockerRects = blockers.map((b) => rectOfBox(eyes, b)).filter((r): r is NonNullable<typeof r> => r !== null);
+
+  let best: Omit<NonNullable<Caption["place"]>, "sinceTick"> | null = null;
+  let bestScore = Infinity;
+  // Candidate offsets: stay right at the far rim before the chest, nudging slightly in y or along the rim if needed.
+  const dyList = [0, 0.03, -0.03, 0.06, -0.06, 0.09, -0.09];
+  const dtList = [0, 0.06, -0.06, 0.12, -0.12, 0.18, -0.18];
+  const drList = [0, 0.05, -0.05];
+  for (const dr of drList) {
+    for (const dy of dyList) {
+      for (const dt of dtList) {
+        const p: Vec3 = [
+          baseX + ux * dr + tx * dt,
+          Math.max(c.seat.tableHeightM + hM * 0.55, Math.min(pose.neck[1] - hM * 0.52, baseY + dy)),
+          baseZ + uz * dr + tz * dt,
+        ];
+        const q = turnedTo(eyes.eye, p);
+        const cand: Omit<NonNullable<Caption["place"]>, "sinceTick"> = { p, q, widthM: wM, heightM: hM, atEdge: false };
+        const pr = rectOfBox(eyes, boxOfPlacement(cand));
+        if (!pr) continue;
+        let hitArea = 0;
+        for (const br of blockerRects) {
+          const ox = Math.max(0, Math.min(pr.x1, br.x1) - Math.max(pr.x0, br.x0));
+          const oy = Math.max(0, Math.min(pr.y1, br.y1) - Math.max(pr.y0, br.y0));
+          hitArea += ox * oy;
+        }
+        const score = hitArea * 1e6 + Math.abs(dy) * 2 + Math.abs(dt) + Math.abs(dr) * 1.5;
+        if (score < bestScore) {
+          bestScore = score;
+          best = cand;
+          if (hitArea === 0 && dy === 0 && dt === 0 && dr === 0) return cand;
+        }
+      }
+    }
+  }
+  return (
+    best ?? {
+      p: [baseX, baseY, baseZ],
+      q: turnedTo(eyes.eye, [baseX, baseY, baseZ]),
+      widthM: wM,
+      heightM: hM,
+      atEdge: false,
+    }
+  );
+}
 /** The names the hands' watch gives the two press-and-hold items (src/hands/system.ts), and the ui's names for them. */
 const HELD: Record<string, "setSeat" | "leave"> = { seat: "setSeat", leave: "leave" };
 
@@ -582,6 +677,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         // Two men may speak at once: a caption that already hangs keeps its place first, then each new
         // one is hung clear of the faces, the men's hands and held fans, the player's hands and forearms,
         // the player's cards and every caption hung before it.
+        const sideBandOf = (speaker: ManName): "left" | "middle" | "right" =>
+          speaker === "Vince" ? "left" : speaker === "Donnie" ? "right" : "middle";
         const due: { caption: Caption; effEndTick: number; input: PlacerInput }[] = active.map((a) => ({
           caption: a.caption,
           effEndTick: a.effEndTick,
@@ -595,6 +692,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             cards,
             widthCaps: a.maxW,
             heightCaps: a.maxH,
+            sideBand: sideBandOf(a.caption.speaker),
           },
         }));
         // Prune slide targets and softBlocked state for lines no longer speaking.
@@ -640,6 +738,25 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           }
           return true;
         };
+        const anchorMode = getCaptionAnchorMode();
+        if (anchorMode === "world") {
+          for (const d of due) {
+            const wp = placeWorldAnchoredCaption(
+              drawn,
+              d.caption.speaker,
+              eyes,
+              d.input.widthCaps,
+              d.input.heightCaps,
+              faces,
+              obstacles,
+              tableObstacles,
+              cards,
+              c,
+            );
+            d.caption.place = { ...wp, sinceTick: d.caption.place?.sinceTick ?? tick };
+            now.push(d.caption);
+          }
+        } else {
         for (const d of due) {
           const old = d.caption.place;
           const blk = softBlocked.get(d.caption.lineId);
@@ -786,6 +903,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             takenMeta.push({ box: placedBox, effEndTick: d.effEndTick });
           }
           now.push(d.caption);
+        }
         }
         // Compute minimum 2D gap between any active caption and any man's face so intermediate ticks can skip headBox when far away.
         let minFaceGap = Infinity;
