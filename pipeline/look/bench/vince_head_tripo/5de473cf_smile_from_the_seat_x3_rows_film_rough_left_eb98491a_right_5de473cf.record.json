@@ -1,0 +1,316 @@
+{
+ "commit": "5de473cfbf39c61120013e6f3bdd178730315b1f",
+ "changes": 0,
+ "picture": "5de473cf_smile_from_the_seat_x3_rows_film_rough_left_eb98491a_right_5de473cf.jpg",
+ "sha256": "b17459fa34bbfdeb0e18f4edc91734aa8f6881e78695b4e3aa033e2b020fbe49",
+ "jpegQuality": 90,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "what": "the fitted head standing on Vince's body in the game's own scene, drawn by the game's page from the seat (camera at 0, 1.2, 0.9 looking at -0.83, 1.285, 0.0, field of view 16.67 degrees: 3x), wearing the smile of pipeline/heads/vince/presets.json (more.smile); the head bone at rest. rows: the film tier, the rough tier. left: the build of the commit eb98491a8b5fdcafa2b9d100ea8b518b041ea96a. right: the build of this commit. whole. The files stood in for public/assets/men/vince-head.*.glb in a scratch worktree only.",
+ "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
+ "light": "the game's own light at the scratch worktree's commit; skin, eye white and hair colour from the seat are the light's",
+ "game": {
+  "scratchWorktreeCommit": "e6807c57feffa051b40fb7546dc18f705ad44f8d",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, copied there from pipeline/heads/vince/tripo/holes.mjs of this commit) and the head's two files replaced by each build's in turn; the shapes are set on the head as given and each eyeball is turned by the two angles its eyeLook weights stand for (eye_turn.py); the head bone is not turned or pitched",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67
+ },
+ "face": {
+  "smile": {
+   "shapes": {
+    "mouthSmileLeft": 0.7,
+    "mouthSmileRight": 0.7,
+    "cheekSquintLeft": 0.7,
+    "cheekSquintRight": 0.7,
+    "eyeSquintLeft": 0.35,
+    "eyeSquintRight": 0.35,
+    "mouthDimpleLeft": 0.2,
+    "mouthDimpleRight": 0.2,
+    "browOuterUpLeft": 0.2,
+    "browOuterUpRight": 0.2,
+    "vince_toothpickBite": 0.5
+   },
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 0.0,
+     "pitchDownDeg": 0.0
+    },
+    "right": {
+     "yawToHisLeftDeg": -0.0,
+     "pitchDownDeg": 0.0
+    }
+   }
+  }
+ },
+ "leftBuild": {
+  "commit": "eb98491a8b5fdcafa2b9d100ea8b518b041ea96a",
+  "tiers": {
+   "film": {
+    "file": "vince-head.film.glb",
+    "bytes": 9946836,
+    "sha256": "fefe6e5efe48905298357c77bd46fca75a4e89d0fdc6b7c5bcfb6305ae7e3d6e",
+    "points": 28140,
+    "triangles": 51949,
+    "draws": 8,
+    "shapes": 68
+   },
+   "rough": {
+    "file": "vince-head.rough.glb",
+    "bytes": 3533940,
+    "sha256": "60f08ea55fafce5f1a396ce5f4c7587ec83065a9104c73a97f2a32ea3aa63678",
+    "points": 7867,
+    "triangles": 13664,
+    "draws": 4,
+    "shapes": 68
+   }
+  }
+ },
+ "rightBuild": {
+  "commit": "5de473cfbf39c61120013e6f3bdd178730315b1f",
+  "tiers": {
+   "film": {
+    "file": "vince-head.film.glb",
+    "bytes": 9947004,
+    "sha256": "c83cc874e0a6f65d373ed38909264ac64bb60fbd45b930745b02cf8e2f683e42",
+    "points": 28140,
+    "triangles": 51949,
+    "draws": 8,
+    "shapes": 68
+   },
+   "rough": {
+    "file": "vince-head.rough.glb",
+    "bytes": 3534024,
+    "sha256": "e9b23ff13d1ccb82c52557c091149143390bc9ed79393b543b83afc4a32dd366",
+    "points": 7867,
+    "triangles": 13664,
+    "draws": 4,
+    "shapes": 68
+   }
+  }
+ },
+ "teethAndTongueInTheFleshByTheTestsRuleOnTheRightBuild": {
+  "film": {
+   "pointsThroughOver0.2MmAndDeepestMmBefore": {
+    "rest": [
+     3,
+     1,
+     0.31
+    ],
+    "laugh": [
+     2,
+     1,
+     0.83
+    ],
+    "scowl": [
+     1,
+     0,
+     0.03
+    ],
+    "sideEye": [
+     1,
+     0,
+     0.15
+    ],
+    "smile": [
+     61,
+     58,
+     3.24
+    ]
+   },
+   "hiddenPointsThatMayMove": 2777,
+   "faces": {
+    "rest": {
+     "mostPointsTheFleshMovedOff": 3,
+     "toothPointsDrawn": 0
+    },
+    "laugh": {
+     "mostPointsTheFleshMovedOff": 2,
+     "toothPointsDrawn": 0
+    },
+    "scowl": {
+     "mostPointsTheFleshMovedOff": 1,
+     "toothPointsDrawn": 0
+    },
+    "sideEye": {
+     "mostPointsTheFleshMovedOff": 1,
+     "toothPointsDrawn": 0
+    },
+    "smile": {
+     "mostPointsTheFleshMovedOff": 60,
+     "toothPointsDrawn": 0
+    }
+   },
+   "edgesTheTuckPartedTheirMostMmAndThoseWithAShowingEnd": {},
+   "pointsThroughOver0.2MmAndDeepestMmAfter": {
+    "rest": [
+     0,
+     0,
+     0.0
+    ],
+    "laugh": [
+     0,
+     0,
+     0.0
+    ],
+    "scowl": [
+     0,
+     0,
+     0.0
+    ],
+    "sideEye": [
+     0,
+     0,
+     0.0
+    ],
+    "smile": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "pointsMoved": 584,
+   "ofThoseShowing": 0,
+   "ofThoseOfTheTeethOrTongue": 0,
+   "largestChangeToAShapeMm": {
+    "cheekSquintLeft": 1.56,
+    "cheekSquintRight": 1.56,
+    "jawOpen": 0.09,
+    "mouthDimpleLeft": 0.45,
+    "mouthDimpleRight": 0.45,
+    "mouthFrownLeft": 0.21,
+    "mouthFrownRight": 0.32,
+    "mouthLowerDownLeft": 0.31,
+    "mouthLowerDownRight": 0.31,
+    "mouthPressLeft": 0.37,
+    "mouthPressRight": 0.26,
+    "mouthShrugLower": 0.23,
+    "mouthShrugUpper": 0.04,
+    "mouthSmileLeft": 1.56,
+    "mouthSmileRight": 1.56,
+    "mouthUpperUpLeft": 0.11,
+    "mouthUpperUpRight": 0.11,
+    "noseSneerLeft": 0.08,
+    "noseSneerRight": 0.08,
+    "vince_toothpickBite": 1.12
+   }
+  },
+  "rough": {
+   "pointsThroughOver0.2MmAndDeepestMmBefore": {
+    "rest": [
+     0,
+     0,
+     0.0
+    ],
+    "laugh": [
+     0,
+     0,
+     0.0
+    ],
+    "scowl": [
+     2,
+     0,
+     0.11
+    ],
+    "sideEye": [
+     0,
+     0,
+     0.0
+    ],
+    "smile": [
+     10,
+     6,
+     0.86
+    ]
+   },
+   "hiddenPointsThatMayMove": 546,
+   "faces": {
+    "rest": {
+     "mostPointsTheFleshMovedOff": 0,
+     "toothPointsDrawn": 0
+    },
+    "laugh": {
+     "mostPointsTheFleshMovedOff": 0,
+     "toothPointsDrawn": 0
+    },
+    "scowl": {
+     "mostPointsTheFleshMovedOff": 2,
+     "toothPointsDrawn": 0
+    },
+    "sideEye": {
+     "mostPointsTheFleshMovedOff": 0,
+     "toothPointsDrawn": 0
+    },
+    "smile": {
+     "mostPointsTheFleshMovedOff": 10,
+     "toothPointsDrawn": 0
+    }
+   },
+   "edgesTheTuckPartedTheirMostMmAndThoseWithAShowingEnd": {},
+   "pointsThroughOver0.2MmAndDeepestMmAfter": {
+    "rest": [
+     0,
+     0,
+     0.0
+    ],
+    "laugh": [
+     0,
+     0,
+     0.0
+    ],
+    "scowl": [
+     0,
+     0,
+     0.0
+    ],
+    "sideEye": [
+     0,
+     0,
+     0.0
+    ],
+    "smile": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "pointsMoved": 72,
+   "ofThoseShowing": 0,
+   "ofThoseOfTheTeethOrTongue": 0,
+   "largestChangeToAShapeMm": {
+    "cheekSquintLeft": 1.63,
+    "cheekSquintRight": 1.63,
+    "mouthDimpleLeft": 0.47,
+    "mouthDimpleRight": 0.47,
+    "mouthFrownLeft": 0.41,
+    "mouthFrownRight": 0.41,
+    "mouthPressLeft": 0.12,
+    "mouthPressRight": 0.12,
+    "mouthShrugLower": 0.33,
+    "mouthShrugUpper": 0.12,
+    "mouthSmileLeft": 1.63,
+    "mouthSmileRight": 1.63,
+    "noseSneerLeft": 0.25,
+    "noseSneerRight": 0.25,
+    "vince_toothpickBite": 1.17
+   }
+  }
+ },
+ "shapesTornEdgesOfTheRightBuild": {
+  "film": 0,
+  "rough": 0
+ }
+}

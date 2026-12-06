@@ -345,8 +345,8 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9946836,
-    "sha256": "fefe6e5efe48905298357c77bd46fca75a4e89d0fdc6b7c5bcfb6305ae7e3d6e",
+    "bytes": 9947004,
+    "sha256": "c83cc874e0a6f65d373ed38909264ac64bb60fbd45b930745b02cf8e2f683e42",
     "points": 28140,
     "triangles": 51949,
     "draws": 8,
@@ -447,6 +447,111 @@
      "hairTrianglesWoundAgainstTheirFacingsRewound": 15,
      "ofThoseWhollyOfTheHair": 12,
      "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 224
+    },
+    "teethTuck": {
+     "pointsThroughOver0.2MmAndDeepestMmBefore": {
+      "rest": [
+       3,
+       1,
+       0.31
+      ],
+      "laugh": [
+       2,
+       1,
+       0.83
+      ],
+      "scowl": [
+       1,
+       0,
+       0.03
+      ],
+      "sideEye": [
+       1,
+       0,
+       0.15
+      ],
+      "smile": [
+       61,
+       58,
+       3.24
+      ]
+     },
+     "hiddenPointsThatMayMove": 2777,
+     "faces": {
+      "rest": {
+       "mostPointsTheFleshMovedOff": 3,
+       "toothPointsDrawn": 0
+      },
+      "laugh": {
+       "mostPointsTheFleshMovedOff": 2,
+       "toothPointsDrawn": 0
+      },
+      "scowl": {
+       "mostPointsTheFleshMovedOff": 1,
+       "toothPointsDrawn": 0
+      },
+      "sideEye": {
+       "mostPointsTheFleshMovedOff": 1,
+       "toothPointsDrawn": 0
+      },
+      "smile": {
+       "mostPointsTheFleshMovedOff": 60,
+       "toothPointsDrawn": 0
+      }
+     },
+     "edgesTheTuckPartedTheirMostMmAndThoseWithAShowingEnd": {},
+     "pointsThroughOver0.2MmAndDeepestMmAfter": {
+      "rest": [
+       0,
+       0,
+       0.0
+      ],
+      "laugh": [
+       0,
+       0,
+       0.0
+      ],
+      "scowl": [
+       0,
+       0,
+       0.0
+      ],
+      "sideEye": [
+       0,
+       0,
+       0.0
+      ],
+      "smile": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "pointsMoved": 584,
+     "ofThoseShowing": 0,
+     "ofThoseOfTheTeethOrTongue": 0,
+     "largestChangeToAShapeMm": {
+      "cheekSquintLeft": 1.56,
+      "cheekSquintRight": 1.56,
+      "jawOpen": 0.09,
+      "mouthDimpleLeft": 0.45,
+      "mouthDimpleRight": 0.45,
+      "mouthFrownLeft": 0.21,
+      "mouthFrownRight": 0.32,
+      "mouthLowerDownLeft": 0.31,
+      "mouthLowerDownRight": 0.31,
+      "mouthPressLeft": 0.37,
+      "mouthPressRight": 0.26,
+      "mouthShrugLower": 0.23,
+      "mouthShrugUpper": 0.04,
+      "mouthSmileLeft": 1.56,
+      "mouthSmileRight": 1.56,
+      "mouthUpperUpLeft": 0.11,
+      "mouthUpperUpRight": 0.11,
+      "noseSneerLeft": 0.08,
+      "noseSneerRight": 0.08,
+      "vince_toothpickBite": 1.12
+     }
     }
    },
    "toothpickM": [
@@ -458,8 +563,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3533940,
-    "sha256": "60f08ea55fafce5f1a396ce5f4c7587ec83065a9104c73a97f2a32ea3aa63678",
+    "bytes": 3534024,
+    "sha256": "e9b23ff13d1ccb82c52557c091149143390bc9ed79393b543b83afc4a32dd366",
     "points": 7867,
     "triangles": 13664,
     "draws": 4,
@@ -560,6 +665,106 @@
      "hairTrianglesWoundAgainstTheirFacingsRewound": 16,
      "ofThoseWhollyOfTheHair": 13,
      "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 91
+    },
+    "teethTuck": {
+     "pointsThroughOver0.2MmAndDeepestMmBefore": {
+      "rest": [
+       0,
+       0,
+       0.0
+      ],
+      "laugh": [
+       0,
+       0,
+       0.0
+      ],
+      "scowl": [
+       2,
+       0,
+       0.11
+      ],
+      "sideEye": [
+       0,
+       0,
+       0.0
+      ],
+      "smile": [
+       10,
+       6,
+       0.86
+      ]
+     },
+     "hiddenPointsThatMayMove": 546,
+     "faces": {
+      "rest": {
+       "mostPointsTheFleshMovedOff": 0,
+       "toothPointsDrawn": 0
+      },
+      "laugh": {
+       "mostPointsTheFleshMovedOff": 0,
+       "toothPointsDrawn": 0
+      },
+      "scowl": {
+       "mostPointsTheFleshMovedOff": 2,
+       "toothPointsDrawn": 0
+      },
+      "sideEye": {
+       "mostPointsTheFleshMovedOff": 0,
+       "toothPointsDrawn": 0
+      },
+      "smile": {
+       "mostPointsTheFleshMovedOff": 10,
+       "toothPointsDrawn": 0
+      }
+     },
+     "edgesTheTuckPartedTheirMostMmAndThoseWithAShowingEnd": {},
+     "pointsThroughOver0.2MmAndDeepestMmAfter": {
+      "rest": [
+       0,
+       0,
+       0.0
+      ],
+      "laugh": [
+       0,
+       0,
+       0.0
+      ],
+      "scowl": [
+       0,
+       0,
+       0.0
+      ],
+      "sideEye": [
+       0,
+       0,
+       0.0
+      ],
+      "smile": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "pointsMoved": 72,
+     "ofThoseShowing": 0,
+     "ofThoseOfTheTeethOrTongue": 0,
+     "largestChangeToAShapeMm": {
+      "cheekSquintLeft": 1.63,
+      "cheekSquintRight": 1.63,
+      "mouthDimpleLeft": 0.47,
+      "mouthDimpleRight": 0.47,
+      "mouthFrownLeft": 0.41,
+      "mouthFrownRight": 0.41,
+      "mouthPressLeft": 0.12,
+      "mouthPressRight": 0.12,
+      "mouthShrugLower": 0.33,
+      "mouthShrugUpper": 0.12,
+      "mouthSmileLeft": 1.63,
+      "mouthSmileRight": 1.63,
+      "noseSneerLeft": 0.25,
+      "noseSneerRight": 0.25,
+      "vince_toothpickBite": 1.17
+     }
     }
    },
    "toothpickM": [
