@@ -49,8 +49,8 @@ const BROWSER_TESTS = [
 // A line that names one of them still runs it where it always ran (B1393 (5)):
 //   npx vitest run --project unit tests/men.cuts.test.ts      runs the file, in `unit`, as before
 //   npx vitest run tests/scene.sal.                           runs Sal's files, each once, in `unit`
-//   npx vitest run --project nights                           runs the 19, one at a time
-//   npx vitest run --project unit                             runs the unit files WITHOUT the 19
+//   npx vitest run --project nights                           runs the 20, one at a time
+//   npx vitest run --project unit                             runs the unit files WITHOUT the 20
 //   npm test                                                  runs every file: unit, then nights, then browser
 const NIGHT_TESTS = [
   "tests/hands.mouse-press.test.ts",
@@ -72,6 +72,7 @@ const NIGHT_TESTS = [
   "tests/scene.sal.sip-glass.test.ts",
   "tests/scene.sal.sync-fan.test.ts",
   "tests/shop.takeoff-night.test.ts",
+  "tests/shop.takeoff-table.test.ts",
 ];
 
 // The group stands apart unless the command line names a night file (vitest's file filter is a part of a
