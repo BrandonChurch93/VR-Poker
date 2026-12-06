@@ -2352,3 +2352,42 @@ characters, the longest) 271 px wide, 10.4 px a character, where "Lighter" is 12
 of its width; BUY's letters 14 px high, light on the dark plate; BACK's capital 14 px.
 What still differs from the plan: the reading test is not done (the lead's reader's). Not drawn: the plates a tile shows in place of BUY
 (ordered, short of money and the like), the OWNED and short badges of the grid.
+
+## 2:32 PM MT, Dec 6 — the lying card at (0.010, 0.29): the laid-down frame drawn again, the expected failure made a plain row, the print's row (pipeline/look/bench/shop_pass62)
+
+Code: 93c7098c (tests/shop.card-rest.test.ts, six rows, no expected failure) on 060fc568 (capture.mjs --only plate). The table's builder
+named 0e33b7f544f074d5e6b5d380e2e06267ea4d8728 (STATED by him: the house card's two numbers [0.01, 0.29] in src/scenes/table/layout.ts,
+serve-places.json made again, on 990eb8ce and f18eb4f9). No commit of the shop's touches a file under src/scenes/table/.
+
+Scratch, never pushed: 7a3d739b (the line fa4e8da2f2870a7b5b6d1b4f16d6f6716b9ba5af with the table's 0e33b7f5), then
+d01b71e6c264a875c750d48dae0e16d58189af14 (7a3d739b with 93c7098c), clean tree. MEASURED on d01b71e6: tsc 0; tests/shop.* 55 files, 652 of
+652, 0 expected failures, 253.78 s; tests/table.dealjoin, tests/shop.economy-stress, tests/hands.playthrough 3 files, 23 of 23, 128.94 s;
+tests/talk* 11 files, 167 of 168, 288.50 s. The one failing row is the same name with the same numbers as on 659be97c: tests/talk.siren,
+"a night in which no siren is due is the night as it stands", seed 3, last tick: expected 96388 to be 96524. No pin set or moved by the
+shop. The row 93c7098c passes only on a tree that holds the table's two numbers: on the shop's branch alone the card still lies at 0.055.
+
+Drawn from d01b71e6, zero changes, and read from the pictures' pixels (numbers beside each picture in a .pixels.json):
+- cardhands.in-hand.07.laid-down.read.rough.png (`cardhands.mjs --tier rough --plays in-hand --whats laid-down --lens read`): the hands
+  at the hands' rest, the card lying. Right hand: 482 of the card's 44,601 px are skin, all in the strips u 0.9 to 1.0 that the row pins
+  (the same four strips as the row's REST_RIGHT_SKIN); 0 px in any box of any tab; the nearest box is the peanuts' at 3.2 mm (Buy it
+  again), 20.9 mm in the two other tabs. Left hand: 0 px on the card, nearest box 22.8 mm.
+- stillhand.before-draw.33.read.rough.png (preset hand.before-draw, frame 33, the capture's still hands): 0 px of either hand on the card;
+  nearest box 14.6 mm right, 33.8 mm left.
+What still differs from the plan: 3.2 mm between the resting right hand's skin and the peanuts' box is about 6 px at this lens; the
+row holds it as strips of the card's face, and a hand's rest that moves by more than that turns the row red. The headset is UNKNOWN.
+
+The print's row (in 93c7098c, the kit's measure of 25 px a degree, the type's em, least over the boxes' corners): the card in the hand,
+tags 18.7 px across and 18.9 up, prices 17.1 and 17.1, struck prices 15.0 and 15.1; the card lying at (0.010, 0.29), least 9.39 across and
+5.50 up. The row pins what is; no bar is set where the card lies (B1792, 5).
+
+The words an order puts on the card, drawn from d01b71e6 with `capture.mjs --only plate --read-ppd 25`, 6 pictures, 0 errors, thing: the
+lighter, the same eyes and lens as the reading test's stills: ORDERED and ORDERED x2 on the opened tile's plate; OWNED in the grid and
+beside the opened tile's price; OWNED x2 the same two. Read from the pixels of card.plate.owned.grid.read.rough.png (kept as the tool's
+PNG): the OWNED badge's letters are 5 px high (rows 262 to 266) in a badge 17 px high and 33 px wide. It is the smallest print on the
+card: a tab's capital is 12 px, a price's digit 14. Whether a reader reads it is UNKNOWN (the lead's reader's).
+Not drawn: SHORT, the struck BUY, NO MONEY, TABLE'S FULL. They need a night short of money or the guard's drop, which no press reaches
+inside the 470 ticks the held take lasts.
+
+The machine: a fetch without gc.auto=0 started git's own gc, which wrote a 5.18 GB temp pack and left 6 MB free; one plate render died of
+it (ENOSPC). With no git process alive the temp pack was removed (nothing else lost, pictures and records checked), gc.auto is now 0 in
+the repo's config, and the six plates were drawn again whole. Free now 4,946 MB.
