@@ -1309,3 +1309,123 @@ No code changed, no picture drawn.
   player_left cannot. Said to the lead with the way that would do it (a second field the shop writes each tick).
 - A CLOCK ERROR of mine: the mails I marked 1:31 AM and 1:44 AM MT were sent at about 1:16 and 1:29 AM MT by
   the machine's clock (date -u read 08:29:39 after the second).
+- B1378 (1:29 AM MT) and B1379 (1:31 AM MT) received. B1379 changes the way: the shop writes world.shop.held on
+  every tick (uid, item, stacks); the game gives back itself, inside the leave before player_left is said and
+  inside every other end before night_ended is said; no new kind of happening; one added field on player_left and
+  on night_ended; the field world.shop.givenBack is not made.
+- THE FAILING TEST, written first (tests/shop.heldback.test.ts, on a local branch, not pushed until its code
+  passes): MEASURED red on the tree of 416f9a20 with that file alone added: 9 failed, 1 passed of 10. The rows:
+  row B (player_left 10, night_ended 10, card and game 10 from the leave's tick, the held list, Sal's line),
+  the page's night (player_left 200), row A unchanged, five rows of the game alone told by hand, and a storm of
+  10,000 hands with a made-up shop that holds prices.
+- THE CODE OF B1379, on a local branch (test 64f08008193b79a9d21d4d6c987e5be2589fb66f, then code
+  03c97e37c1f95297a8ca1a37a1cde6f1af2c88d1), being read on the merges before it is pushed.
+  WHAT IT IS: the shop writes world.shop.held whole on every tick (engine.syncWorld: the queue's orders paid for
+  and not delivered). src/game/system.ts tells the game the stacks of that list before its step
+  (Game.shopHolds). The game gives them back out of the house inside the leave before player_left is said, and
+  inside finishNight for every other end, before night_ended is said. player_left and night_ended carry
+  `givenBack` in dollars; night_ended's is the whole of the night's end. The referee counts from both. The shop
+  adds nothing to its wallet where the game holds the money.
+  FILES outside the shop's folders: src/core/world.ts (ShopHeld, world.shop.held, its empty default),
+  src/game/game.ts, src/game/events.ts, src/game/referee.ts, src/game/transcript.ts (words added to the two
+  lines only where something was given back), src/game/system.ts.
+  TWO THINGS THAT DIFFER FROM THE RULING'S WORDS, both to be said to the lead:
+  (a) the added field is LEFT OUT where nothing was given back, not written as 0: tests/men.rowswhole.test.ts
+  and tests/talk.siren.test.ts pin a chained sha256 of JSON.stringify(world.game) over whole nights, and a
+  field of 0 on night_ended would move all six chains. The referee reads a field left out as 0.
+  (b) a price the house takes after the shop last told is counted as held by the game itself (one line in
+  playerSpends): the shop's list of the tick before cannot have it, and its thing cannot have been handed over.
+  It is only counted once a shop has told the game anything, so a game played with no shop gives nothing back.
+- MEASURED on the working tree before the commit: red on the test alone 9 failed, 1 passed of 10. With the code
+  11 of 11 (one row added with the code: an order not yet paid for is not held). The game's own four files
+  128 of 128, 5.5 s before and after. The shop's files 49 files, 581 of 581, 181.83 s (before the last row was
+  added). tsc 0. 19 mutations, each fails (/tmp/b1379/mut.log on the machine).
+  The storm with a made-up shop that holds prices (seed 1987): 10,000 hands in 3,030 nights, 583,253
+  happenings, 19,846 prices taken by the house, 10,215 things handed over, 2,713 nights ended with a giving
+  back (left 73, kept_keys 600, lost_keys_hand 2,040), 22,503 stacks given back, 0 problems.
+  Row B: 1,600 money_spent lighter 10; 1,661 player_left dollars 10, givenBack 10; 2,500 night_ended left,
+  playerDollars 10, givenBack 10; held [bought.6 lighter 1] from 1,600, [] from 1,661; card 10 and game 10;
+  the moment said is E9.m02 (lines E9.03 Sal at 1,883, E9.04 Donnie at 2,127, E9.05 Vince at 2,428); E9.m01's
+  line E9.01 is not said.
+  Two rows of tests/shop.nightend.test.ts that said the game's count was 190 "as it stands today" say 200
+  (row 1: player_left dollars and the view; row 7: the view before the rollover).
+
+## 1:58 AM MT Dec 6: B1379's code on a merge with fd6285a4; row C; B1386's answers
+
+- STATED (the lead, B1386, 1:54 AM MT): (a) the field left out where nothing was given back stands, the referee
+  reads a field left out as 0; (b) a price the house takes after the shop last told is counted as held, stands;
+  (c) at the keys lost what the shop still holds is given back too, as at every end.
+- MEASURED: the code commit 03c97e37 (local, not yet pushed): the shop's 49 files 582 of 582, 183.04 s, 0 skipped,
+  0 expected failures. Scratch merge 233e95ba (03c97e37 + fd6285a4, never pushed): tsc 0; the three whole-night
+  files 22 of 22 (hands.playthrough 54.8 s, table.dealjoin 105.5 s, shop.economy-stress 123.0 s; 124.79 s wall);
+  the nine tests/talk* files 160 of 160 (331.89 s).
+- MEASURED, row C on the new code (startNight preset night.later, seed 6, autoplay, one press each 300 ticks):
+  2,225 money_spent firecrackers 20 and player_all_in; held [bought.8 firecrackers 2] from 2,225, [] from 2,453;
+  keys_offered 5,122; keys_staked 5,478; keys_lost 8,677; view.nightOver 8,804; night_ended lost_keys_hand
+  playerDollars 0 at 9,214 with no givenBack field; 8 things bought, card 0, game 0. The same ticks as before.
+- MEASURED by reading src/talk: the talk reads his dollars from player_left only (adapter.ts line 69, the E9
+  moments); night_ended gives the talk "night.end" with no dollars, and keys_lost gives "keys.lost" with none;
+  the next night's "ended bust" comes from the talk's own memory, not from his dollars.
+
+## 2:11 AM MT Dec 6: B1379's code on a merge with the join's batch d3d8166d
+
+- MEASURED: scratch merge d63fa624 (03c97e37 + the join's batch tree d3d8166d, never pushed, tree clean): tsc 0;
+  the three whole-night files 23 of 23 (hands.playthrough 66.5 s of 6 rows, table.dealjoin 112.8 s, 134.40 s wall);
+  the tests/talk* files there, 11 files, 166 of 166 (360.50 s); the shop's 49 files 582 of 582 (193.33 s).
+  0 skipped, 0 expected failures in each.
+- Running now on the same merge: the men's two pinned-chain files, the game's, the engine's and the core's files and
+  the 13 files of other builders that read the shop; then the merge with the heads' 27e6db8a (aa72f578).
+
+## 2:28 AM MT Dec 6: B1379's code pushed (tip b85c5a8f); the other builders' files; the heads' merge
+
+- The failing test 64f08008 and its code 03c97e37 are in the branch by the merge commit b85c5a8f (pushed 09:17 UTC).
+- MEASURED on d63fa624 (03c97e37 + the join's batch d3d8166d): 19 files of other builders, 470 of 471: the men's
+  pinned chains hold (tests/men.rowswhole.test.ts 3 of 3, tests/men.cuts.test.ts 5 of 5; tests/talk.siren.test.ts
+  is in the talk files, 166 of 166); the game's four files 128 of 128, tests/engine.test.ts 23 of 23,
+  tests/core.test.ts 9 of 9. The one failing row is tests/ui.system.test.ts "hangs two men's captions clear of
+  each other when they speak at once, and the first keeps its place" (line 261, expected true to be false).
+- MEASURED: the same row fails the same way on d3d8166d alone (12 of 13 in that file), without the shop's commit.
+- MEASURED on aa72f578 (03c97e37 + the heads' 27e6db8a, never pushed, tree clean): tsc 0; the three whole-night
+  files 22 of 22 (hands.playthrough 55.2 s, table.dealjoin 105.3 s, shop.economy-stress 125.2 s; 127.03 s wall);
+  the tests/talk* files there, 11 files, 167 of 167 (332.32 s); the shop's 49 files 582 of 582 (179.18 s).
+- 0 skipped and 0 expected failures in every run above. Free disk 2,890 MB.
+
+## 2:57 AM MT Dec 6: B1403: the page's clock (shop_pass61), the keys kept with a price held, the keys lost
+
+- B1403 (4), MEASURED on the page (clean scratch merge d63fa624, proofs commit bd5217e4, pipeline/look/bench/
+  shop_pass61/): the lighter pressed at 200 and the leave at 260 on the page's own clock: at the last tick read
+  (264) card 200, game 200, held 0 rows, bought 0 rows; stepped: the money taken at world tick 243, player_left at
+  261 with dollars 200 and givenBack 10, the end at 261. 0.3 frames a second in this machine's browser; in a
+  headset UNKNOWN.
+- A new row (test only, commit 99017055, tests/shop.heldback.test.ts): "the keys kept with a price still held, the
+  shop and the game together". MEASURED: seed 1 live by hands; darts 30, dice 31, boombox 32, camera 33,
+  extinguisher 34 (8 things, 160 dollars); a second camera pressed at 1,599; the stand-in head turns 8 degrees a
+  tick to -48 and back to -40; money asked 1,606, taken 1,607, the order paid and "waiting"; held
+  [bought.6 camera 4] from 1,607; out_of_money and keys_offered 1,865; keys_kept 3,065: game 40, card 40, held [];
+  night_ended kept_keys playerDollars 40 givenBack 40 at 3,643; the second camera is never handed over.
+  The shop's 49 files on 99017055: 583 of 583 (181.14 s), tsc 0, 0 skipped, 0 expected failures. Not yet read on
+  the merges.
+- MEASURED in that night, lines begun after the price was held: 3,055 G3.m12 G3.13 Sal (the camera's own line,
+  said though the camera is never handed over); 3,543 B12.m01 B12.04 Sal (the moment "The player cannot pay the
+  ante", begun 478 ticks after the 40 came back).
+- B1403 (3), the keys lost with a price held: MEASURED, 200 seeds at one press tick (preset night.later, autoplay,
+  seeds 1 to 200, one press each 300 ticks from tick 30, the things in turn; list read): 200 nights, 11,078
+  presses, 2,182 prices taken; ended lost_keys_hand 144, kept_keys 47, not over at 70,000 ticks 9. A price held
+  on the tick before the night's end: 0 of 200. The longest any price was held: 228 ticks in every night (the
+  reach 149 and the slide 79). In the 144 nights the keys were lost, from out_of_money to keys_lost at least 2,928
+  ticks (seed 88) and from keys_staked to keys_lost at least 2,675; from the last price taken to keys_lost at
+  least 3,168 (seed 86). No giving back in any of the 200.
+- MEASURED in the 9 nights not over at 70,000 ticks: 8 end with orders standing unpaid in world.shop.orders (6 to
+  22 of them) and the card below the game by their prices (seed 17: card 0, game 220, 13 orders). Why orders stand
+  that long there: UNKNOWN, to be read.
+- What stands in the way, read in src/shop/buying.ts and src/shop/cap.ts: a price is held (a) for the reach and
+  the slide, 228 ticks, or (b) as a paid order "waiting", which the guard (B907 2a) serves 1,800 ticks from the
+  press with the head where it is. The player has no money from out_of_money to keys_lost, so no price is taken in
+  the keys hand, and the keys hand is longer than 1,800 + 228 ticks in every night counted. MEASURED by hands on
+  seed 1 with the keys staked at the offer: the second camera's reach begins at 3,399 (1,599 + 1,800), it is
+  handed over at 3,627; keys_staked 1,866, the deal 4,212, the player's draw turn 5,034.
+- The one road left, read in standingOrders (src/shop/cap.ts): a paid order past the guard still waits when no
+  order that would make the room may go, and an order with a thing in a hand never goes. Two orders of darts
+  (6 things), one dart of each in a hand, and a third order of darts paid for: 9 over 8, nothing may go, it waits
+  until the night's end. Not yet built: it needs the head's turn of the kept row and two grabs by the hands' inputs.
+- Running: the other 19 press ticks (0, 15, 45 ... 285) over seeds 1 to 200, 3,800 nights, 4 processes.
