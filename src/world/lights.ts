@@ -285,6 +285,20 @@ export const HAND_FILL_NAMES: ReadonlySet<string> = new Set([
   "right_cuff_button",
 ]);
 
+/** Player-hand skin mesh names (clay skin on `film`, or `_part === 0` on `rough`) that receive the B1332 (2) skin lift. */
+export const HAND_SKIN_NAMES: ReadonlySet<string> = new Set([
+  "left_hand",
+  "right_hand",
+  "left_hand_clay",
+  "right_hand_clay",
+]);
+
+/** B1332 (2): Unified player-hand skin lift & de-orange grade (identical on `rough` `_part < 0.5` and `film` clay meshes). */
+export const PLAYER_HAND_SKIN_GRADE = {
+  desat: 0.34,
+  scale: [2.15, 2.25, 2.38] as readonly [number, number, number],
+} as const;
+
 /** Player-hand denim cuff mesh names without `_part` (`film` tier) that receive the cuff lift directly. */
 export const HAND_CUFF_LIFT_NAMES: ReadonlySet<string> = new Set([
   "left_denim_cuff",
@@ -538,10 +552,15 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           handSeen.add(mat);
           handTaggedCount++;
           const hasPartAttr = Boolean(m.geometry?.attributes?._part);
+          const isSkin = HAND_SKIN_NAMES.has(o.name);
+          const [hsR, hsG, hsB] = PLAYER_HAND_SKIN_GRADE.scale;
+          const hsDesat = PLAYER_HAND_SKIN_GRADE.desat;
+          const skinLiftGlsl = `float sY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(sY), ${hsDesat.toFixed(4)}) * vec3(${hsR.toFixed(4)}, ${hsG.toFixed(4)}, ${hsB.toFixed(4)});`;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|${isCuff && !hasPartAttr ? "handCuffLiftV1" : `handFillV1${hasPartAttr ? "|sleeveV1" : ""}`}`;
+            `${prevKey ? prevKey() : ""}|${isCuff && !hasPartAttr ? "handCuffLiftV1" : `handFillV1${hasPartAttr ? "|sleeveV1|skinLiftV1" : isSkin ? "|skinLiftV1" : ""}`}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHandFillColor = uHandFillColor;
@@ -554,9 +573,13 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                 .replace(
                   "#include <map_fragment>",
                   `#include <map_fragment>
-if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.0001) {
-  float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), 0.18) * vec3(1.65, 2.20, 2.00);
+if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
+  if (vHandPart < 0.5) {
+    ${skinLiftGlsl}
+  } else if (vHandPart > 0.5 && vHandPart < 1.5) {
+    float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), 0.18) * vec3(1.65, 2.20, 2.00);
+  }
 }`,
                 )
                 .replace(
@@ -599,15 +622,23 @@ if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
 }`,
                 );
             } else {
-              shader.fragmentShader = shader.fragmentShader
-                .replace(
-                  "#include <common>",
-                  "#include <common>\nuniform vec3 uHandFillColor;",
-                )
-                .replace(
-                  "#include <lights_fragment_end>",
-                  "#include <lights_fragment_end>\n{\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);\n  float hfView = clamp(normal.z, 0.0, 1.0);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));\n}",
+              let frag = shader.fragmentShader.replace(
+                "#include <common>",
+                "#include <common>\nuniform vec3 uHandFillColor;",
+              );
+              if (isSkin) {
+                frag = frag.replace(
+                  "#include <map_fragment>",
+                  `#include <map_fragment>
+if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
+  ${skinLiftGlsl}
+}`,
                 );
+              }
+              shader.fragmentShader = frag.replace(
+                "#include <lights_fragment_end>",
+                "#include <lights_fragment_end>\n{\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);\n  float hfView = clamp(normal.z, 0.0, 1.0);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));\n}",
+              );
             }
           };
           mat.needsUpdate = true;
