@@ -603,8 +603,8 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerRight: 0.11,
     },
     pulse: {
-      // B1493 (4): Vince laugh peak jawOpen cut 0.36 -> 0.27 so chin drop stands within 15% of F2's (0.0948 IOD -> [0.0806, 0.1091] IOD) on both tiers.
-      jawOpen: 0.27,
+      // B1493 (4) & B1550 (3): Vince laugh peak jawOpen 0.30 puts both chin drop ([0.0806, 0.1091] IOD) and teeth rows gap (F2 0.151 ± 0.03 -> [0.121, 0.181] IOD) inside their bands on both tiers.
+      jawOpen: 0.30,
       // B1460 (2): Vince laugh mouthLowerDown raised to 0.50 (from 0.20; 0.80 not taken).
       mouthLowerDownLeft: 0.50,
       mouthLowerDownRight: 0.50,

@@ -105,8 +105,8 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
     expect(shapes.browInnerUp ?? 0).toBe(0);
   });
 
-  // B1493 (4): Vince laugh peak jawOpen cut until chin drop stands within 15% of F2's (0.0948 IOD -> [0.0806, 0.1091] IOD).
-  it("Vince laugh peak chin drop stands within 15% of F2's on both tiers (B1493 (4))", () => {
+  // B1493 (4) & B1550 (3): Vince laugh peak chin drop within 15% of F2's ([0.0806, 0.1091] IOD) and front teeth rows gap within 0.03 of F2's 0.151 ([0.121, 0.181] IOD) on both tiers.
+  it("Vince laugh peak chin drop and teeth rows gap stand inside their bands on both tiers (B1493 (4), B1550 (3))", () => {
     const shapes = peakLaughShapes("Vince");
     for (const tier of TIERS) {
       const r = loadHeadPictureReader(resolve(`public/assets/men/vince-head.${tier}.glb`));
@@ -115,19 +115,28 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
       const part = r.head.part;
       let restMinY = Infinity;
       let exprMinY = Infinity;
+      let upMidMinY = Infinity;
+      let loMidMaxY = -Infinity;
       for (let i = 0; i < base.length / 3; i++) {
-        if (part && part[i] !== 0) continue;
+        const p = part ? part[i] : 0;
         const x = base[i * 3]!;
         const y = base[i * 3 + 1]!;
         const z = base[i * 3 + 2]!;
-        if (Math.abs(x) < 0.025 && z > 0.035 && y < -0.05) {
+        const py = pos[i * 3 + 1]!;
+        if (p === 0 && Math.abs(x) < 0.025 && z > 0.035 && y < -0.05) {
           if (y < restMinY) restMinY = y;
-          if (pos[i * 3 + 1]! < exprMinY) exprMinY = pos[i * 3 + 1]!;
+          if (py < exprMinY) exprMinY = py;
         }
+        // Vince GLB partNumbers: 1 = teeth_upper, 2 = teeth_lower
+        if (p === 1 && Math.abs(x) < 0.015 && py < upMidMinY) upMidMinY = py;
+        if (p === 2 && Math.abs(x) < 0.015 && py > loMidMaxY) loMidMaxY = py;
       }
       const chinDropIod = ((restMinY - exprMinY) * 1000) / r.iodMm;
+      const teethGapIod = ((upMidMinY - loMidMaxY) * 1000) / r.iodMm;
       expect(chinDropIod, `Vince ${tier} chin drop ${chinDropIod.toFixed(4)} IOD outside [0.0806, 0.1091]`).toBeGreaterThanOrEqual(0.0806);
       expect(chinDropIod, `Vince ${tier} chin drop ${chinDropIod.toFixed(4)} IOD outside [0.0806, 0.1091]`).toBeLessThanOrEqual(0.1091);
+      expect(teethGapIod, `Vince ${tier} teeth rows gap ${teethGapIod.toFixed(4)} IOD outside [0.121, 0.181]`).toBeGreaterThanOrEqual(0.121);
+      expect(teethGapIod, `Vince ${tier} teeth rows gap ${teethGapIod.toFixed(4)} IOD outside [0.121, 0.181]`).toBeLessThanOrEqual(0.181);
     }
   });
 
