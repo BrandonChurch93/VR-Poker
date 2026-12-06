@@ -1,0 +1,91 @@
+{
+  "made": "Dec 4, 2026, 3:53 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "one bought thing alone, close, where it is left on the felt",
+  "camera": {
+    "place": [
+      0.0547,
+      0.9068,
+      0.4293
+    ],
+    "aim": [
+      0.185,
+      0.762,
+      0.215
+    ],
+    "fov": 22
+  },
+  "item": "ball",
+  "price": 10,
+  "frame": 162,
+  "servedAtTick": 234,
+  "take": {
+    "ticks": 1200,
+    "sha256": "aad39e2a724609b443b0c507454a17f5a2da71bbbaa816ac42ce3f4b4371252e",
+    "script": [
+      {
+        "tick": 0,
+        "right": {
+          "wrist": {
+            "p": [
+              0.47,
+              0.8,
+              0.6
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "tick": 4,
+        "presses": [
+          "shop.buy:ball"
+        ]
+      }
+    ]
+  },
+  "lands": {
+    "slot": {
+      "x": 0.185,
+      "z": 0.215,
+      "yaw": 0
+    },
+    "centre": [
+      0.185,
+      0.7619999999403954,
+      0.215
+    ],
+    "size": [
+      0.04399999976158142,
+      0.04399999964237211,
+      0.04399999976158142
+    ],
+    "radius": 0.03810511752562599
+  },
+  "loadSeconds": 5.77,
+  "drawSeconds": 2.64
+}

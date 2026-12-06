@@ -1,0 +1,79 @@
+{
+  "made": "Dec 4, 2026, 3:52 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the same thing where it lands, from the seat (view room.v1)",
+  "view": "room.v1",
+  "item": "glass",
+  "price": 10,
+  "frame": 162,
+  "servedAtTick": 234,
+  "take": {
+    "ticks": 1200,
+    "sha256": "b19914aac302c68a976939f905089faaf09a203d96bea035bf3cffcc2b950d59",
+    "script": [
+      {
+        "tick": 0,
+        "right": {
+          "wrist": {
+            "p": [
+              0.47,
+              0.8,
+              0.6
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "tick": 4,
+        "presses": [
+          "shop.buy:glass"
+        ]
+      }
+    ]
+  },
+  "lands": {
+    "slot": {
+      "x": 0.185,
+      "z": 0.215,
+      "yaw": 0
+    },
+    "centre": [
+      0.185,
+      0.7713559509962797,
+      0.215
+    ],
+    "size": [
+      0.05480000004172325,
+      0.06271190193295484,
+      0.05424221605062485
+    ],
+    "radius": 0.04969416628414264
+  },
+  "loadSeconds": 5.77,
+  "drawSeconds": 3.97
+}

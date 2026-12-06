@@ -1,0 +1,623 @@
+{
+ "id": "E2.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "E2.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "E2.04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[easy, then offhand] Pinch the cards you don't want and slide 'em to me, up to three. Love 'em all, keep 'em all.",
+ "scene": {
+  "file": "audio/voice/source/E2.04.take1.wav",
+  "start": 0.02,
+  "end": 5.18
+ },
+ "seconds": 5.16,
+ "words": {
+  "start": 0.132,
+  "end": 5.26
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "P",
+   "start": 0.04,
+   "end": 0.1
+  },
+  {
+   "c": "i",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "c": "n",
+   "start": 0.12,
+   "end": 0.161
+  },
+  {
+   "c": "c",
+   "start": 0.161,
+   "end": 0.201
+  },
+  {
+   "c": "h",
+   "start": 0.201,
+   "end": 0.221
+  },
+  {
+   "c": " ",
+   "start": 0.221,
+   "end": 0.301
+  },
+  {
+   "c": "t",
+   "start": 0.301,
+   "end": 0.321
+  },
+  {
+   "c": "h",
+   "start": 0.321,
+   "end": 0.341
+  },
+  {
+   "c": "e",
+   "start": 0.341,
+   "end": 0.361
+  },
+  {
+   "c": " ",
+   "start": 0.361,
+   "end": 0.402
+  },
+  {
+   "c": "c",
+   "start": 0.402,
+   "end": 0.522
+  },
+  {
+   "c": "a",
+   "start": 0.522,
+   "end": 0.542
+  },
+  {
+   "c": "r",
+   "start": 0.542,
+   "end": 0.582
+  },
+  {
+   "c": "d",
+   "start": 0.582,
+   "end": 0.622
+  },
+  {
+   "c": "s",
+   "start": 0.622,
+   "end": 0.642
+  },
+  {
+   "c": " ",
+   "start": 0.642,
+   "end": 0.683
+  },
+  {
+   "c": "y",
+   "start": 0.683,
+   "end": 0.703
+  },
+  {
+   "c": "o",
+   "start": 0.703,
+   "end": 0.723
+  },
+  {
+   "c": "u",
+   "start": 0.723,
+   "end": 0.743
+  },
+  {
+   "c": " ",
+   "start": 0.743,
+   "end": 0.803
+  },
+  {
+   "c": "d",
+   "start": 0.803,
+   "end": 0.823
+  },
+  {
+   "c": "o",
+   "start": 0.823,
+   "end": 0.863
+  },
+  {
+   "c": "n",
+   "start": 0.863,
+   "end": 0.904
+  },
+  {
+   "c": "'",
+   "start": 0.904,
+   "end": 0.944
+  },
+  {
+   "c": "t",
+   "start": 0.944,
+   "end": 0.964
+  },
+  {
+   "c": " ",
+   "start": 0.964,
+   "end": 1.044
+  },
+  {
+   "c": "w",
+   "start": 1.044,
+   "end": 1.144
+  },
+  {
+   "c": "a",
+   "start": 1.144,
+   "end": 1.185
+  },
+  {
+   "c": "n",
+   "start": 1.185,
+   "end": 1.225
+  },
+  {
+   "c": "t",
+   "start": 1.225,
+   "end": 1.245
+  },
+  {
+   "c": " ",
+   "start": 1.245,
+   "end": 1.405
+  },
+  {
+   "c": "a",
+   "start": 1.405,
+   "end": 1.426
+  },
+  {
+   "c": "n",
+   "start": 1.426,
+   "end": 1.466
+  },
+  {
+   "c": "d",
+   "start": 1.466,
+   "end": 1.486
+  },
+  {
+   "c": " ",
+   "start": 1.486,
+   "end": 1.606
+  },
+  {
+   "c": "s",
+   "start": 1.606,
+   "end": 1.687
+  },
+  {
+   "c": "l",
+   "start": 1.687,
+   "end": 1.787
+  },
+  {
+   "c": "i",
+   "start": 1.787,
+   "end": 1.827
+  },
+  {
+   "c": "d",
+   "start": 1.827,
+   "end": 1.847
+  },
+  {
+   "c": "e",
+   "start": 1.847,
+   "end": 1.887
+  },
+  {
+   "c": " ",
+   "start": 1.887,
+   "end": 1.927
+  },
+  {
+   "c": "'",
+   "start": 1.927,
+   "end": 1.927
+  },
+  {
+   "c": "e",
+   "start": 1.927,
+   "end": 1.948
+  },
+  {
+   "c": "m",
+   "start": 1.948,
+   "end": 1.988
+  },
+  {
+   "c": " ",
+   "start": 1.988,
+   "end": 2.028
+  },
+  {
+   "c": "t",
+   "start": 2.028,
+   "end": 2.088
+  },
+  {
+   "c": "o",
+   "start": 2.088,
+   "end": 2.108
+  },
+  {
+   "c": " ",
+   "start": 2.108,
+   "end": 2.188
+  },
+  {
+   "c": "m",
+   "start": 2.188,
+   "end": 2.249
+  },
+  {
+   "c": "e",
+   "start": 2.249,
+   "end": 2.269
+  },
+  {
+   "c": ",",
+   "start": 2.269,
+   "end": 2.269
+  },
+  {
+   "c": " ",
+   "start": 2.269,
+   "end": 2.63
+  },
+  {
+   "c": "u",
+   "start": 2.63,
+   "end": 2.65
+  },
+  {
+   "c": "p",
+   "start": 2.65,
+   "end": 2.69
+  },
+  {
+   "c": " ",
+   "start": 2.69,
+   "end": 2.751
+  },
+  {
+   "c": "t",
+   "start": 2.751,
+   "end": 2.791
+  },
+  {
+   "c": "o",
+   "start": 2.791,
+   "end": 2.811
+  },
+  {
+   "c": " ",
+   "start": 2.811,
+   "end": 2.891
+  },
+  {
+   "c": "t",
+   "start": 2.891,
+   "end": 2.911
+  },
+  {
+   "c": "h",
+   "start": 2.911,
+   "end": 2.972
+  },
+  {
+   "c": "r",
+   "start": 2.972,
+   "end": 3.032
+  },
+  {
+   "c": "e",
+   "start": 3.032,
+   "end": 3.112
+  },
+  {
+   "c": "e",
+   "start": 3.112,
+   "end": 3.132
+  },
+  {
+   "c": ".",
+   "start": 3.132,
+   "end": 3.132
+  },
+  {
+   "c": " ",
+   "start": 3.132,
+   "end": 3.534
+  },
+  {
+   "c": "L",
+   "start": 3.534,
+   "end": 3.614
+  },
+  {
+   "c": "o",
+   "start": 3.614,
+   "end": 3.654
+  },
+  {
+   "c": "v",
+   "start": 3.654,
+   "end": 3.694
+  },
+  {
+   "c": "e",
+   "start": 3.694,
+   "end": 3.714
+  },
+  {
+   "c": " ",
+   "start": 3.714,
+   "end": 3.795
+  },
+  {
+   "c": "'",
+   "start": 3.795,
+   "end": 3.795
+  },
+  {
+   "c": "e",
+   "start": 3.795,
+   "end": 3.815
+  },
+  {
+   "c": "m",
+   "start": 3.815,
+   "end": 3.835
+  },
+  {
+   "c": " ",
+   "start": 3.835,
+   "end": 3.955
+  },
+  {
+   "c": "a",
+   "start": 3.955,
+   "end": 3.975
+  },
+  {
+   "c": "l",
+   "start": 3.975,
+   "end": 4.056
+  },
+  {
+   "c": "l",
+   "start": 4.056,
+   "end": 4.096
+  },
+  {
+   "c": ",",
+   "start": 4.096,
+   "end": 4.096
+  },
+  {
+   "c": " ",
+   "start": 4.096,
+   "end": 4.397
+  },
+  {
+   "c": "k",
+   "start": 4.397,
+   "end": 4.457
+  },
+  {
+   "c": "e",
+   "start": 4.457,
+   "end": 4.538
+  },
+  {
+   "c": "e",
+   "start": 4.538,
+   "end": 4.558
+  },
+  {
+   "c": "p",
+   "start": 4.558,
+   "end": 4.598
+  },
+  {
+   "c": " ",
+   "start": 4.598,
+   "end": 4.718
+  },
+  {
+   "c": "'",
+   "start": 4.718,
+   "end": 4.718
+  },
+  {
+   "c": "e",
+   "start": 4.718,
+   "end": 4.738
+  },
+  {
+   "c": "m",
+   "start": 4.738,
+   "end": 4.758
+  },
+  {
+   "c": " ",
+   "start": 4.758,
+   "end": 4.899
+  },
+  {
+   "c": "a",
+   "start": 4.899,
+   "end": 4.919
+  },
+  {
+   "c": "l",
+   "start": 4.919,
+   "end": 4.979
+  },
+  {
+   "c": "l",
+   "start": 4.979,
+   "end": 5.019
+  },
+  {
+   "c": ".",
+   "start": 5.019,
+   "end": 5.019
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pinch",
+   "start": 0.04,
+   "end": 0.221
+  },
+  {
+   "w": "the",
+   "start": 0.301,
+   "end": 0.361
+  },
+  {
+   "w": "cards",
+   "start": 0.402,
+   "end": 0.642
+  },
+  {
+   "w": "you",
+   "start": 0.683,
+   "end": 0.743
+  },
+  {
+   "w": "don't",
+   "start": 0.803,
+   "end": 0.964
+  },
+  {
+   "w": "want",
+   "start": 1.044,
+   "end": 1.245
+  },
+  {
+   "w": "and",
+   "start": 1.405,
+   "end": 1.486
+  },
+  {
+   "w": "slide",
+   "start": 1.606,
+   "end": 1.887
+  },
+  {
+   "w": "'em",
+   "start": 1.927,
+   "end": 1.988
+  },
+  {
+   "w": "to",
+   "start": 2.028,
+   "end": 2.108
+  },
+  {
+   "w": "me,",
+   "start": 2.188,
+   "end": 2.269
+  },
+  {
+   "w": "up",
+   "start": 2.63,
+   "end": 2.69
+  },
+  {
+   "w": "to",
+   "start": 2.751,
+   "end": 2.811
+  },
+  {
+   "w": "three.",
+   "start": 2.891,
+   "end": 3.132
+  },
+  {
+   "w": "Love",
+   "start": 3.534,
+   "end": 3.714
+  },
+  {
+   "w": "'em",
+   "start": 3.795,
+   "end": 3.835
+  },
+  {
+   "w": "all,",
+   "start": 3.955,
+   "end": 4.096
+  },
+  {
+   "w": "keep",
+   "start": 4.397,
+   "end": 4.598
+  },
+  {
+   "w": "'em",
+   "start": 4.718,
+   "end": 4.758
+  },
+  {
+   "w": "all.",
+   "start": 4.899,
+   "end": 5.019
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0833f07424510e78",
+  "sound": {
+   "from": 0.03,
+   "to": 5.04
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "three.",
+    "by": 0.289,
+    "timing": 3.18,
+    "tool": 2.891
+   },
+   "end": {
+    "w": "three.",
+    "by": 0.368,
+    "timing": 3.5,
+    "tool": 3.132
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

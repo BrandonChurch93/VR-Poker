@@ -1,0 +1,345 @@
+{
+ "id": "B1.03",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B1.03",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B1.03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, a little amused] Check from the quiet one.",
+ "scene": {
+  "file": "audio/voice/source/B1.03.take1.wav",
+  "start": 0.14,
+  "end": 1.93
+ },
+ "seconds": 1.79,
+ "words": {
+  "start": 0.1,
+  "end": 1.86
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "C",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": "h",
+   "start": 0.161,
+   "end": 0.302
+  },
+  {
+   "c": "e",
+   "start": 0.302,
+   "end": 0.322
+  },
+  {
+   "c": "c",
+   "start": 0.322,
+   "end": 0.382
+  },
+  {
+   "c": "k",
+   "start": 0.382,
+   "end": 0.402
+  },
+  {
+   "c": " ",
+   "start": 0.402,
+   "end": 0.523
+  },
+  {
+   "c": "f",
+   "start": 0.523,
+   "end": 0.543
+  },
+  {
+   "c": "r",
+   "start": 0.543,
+   "end": 0.603
+  },
+  {
+   "c": "o",
+   "start": 0.603,
+   "end": 0.644
+  },
+  {
+   "c": "m",
+   "start": 0.644,
+   "end": 0.664
+  },
+  {
+   "c": " ",
+   "start": 0.664,
+   "end": 0.744
+  },
+  {
+   "c": "t",
+   "start": 0.744,
+   "end": 0.764
+  },
+  {
+   "c": "h",
+   "start": 0.764,
+   "end": 0.784
+  },
+  {
+   "c": "e",
+   "start": 0.784,
+   "end": 0.804
+  },
+  {
+   "c": " ",
+   "start": 0.804,
+   "end": 0.905
+  },
+  {
+   "c": "q",
+   "start": 0.905,
+   "end": 0.945
+  },
+  {
+   "c": "u",
+   "start": 0.945,
+   "end": 1.126
+  },
+  {
+   "c": "i",
+   "start": 1.126,
+   "end": 1.227
+  },
+  {
+   "c": "e",
+   "start": 1.227,
+   "end": 1.267
+  },
+  {
+   "c": "t",
+   "start": 1.267,
+   "end": 1.287
+  },
+  {
+   "c": " ",
+   "start": 1.287,
+   "end": 1.488
+  },
+  {
+   "c": "o",
+   "start": 1.488,
+   "end": 1.529
+  },
+  {
+   "c": "n",
+   "start": 1.529,
+   "end": 1.549
+  },
+  {
+   "c": "e",
+   "start": 1.549,
+   "end": 1.669
+  },
+  {
+   "c": ".",
+   "start": 1.669,
+   "end": 1.669
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Check",
+   "start": 0.141,
+   "end": 0.402
+  },
+  {
+   "w": "from",
+   "start": 0.523,
+   "end": 0.664
+  },
+  {
+   "w": "the",
+   "start": 0.744,
+   "end": 0.804
+  },
+  {
+   "w": "quiet",
+   "start": 0.905,
+   "end": 1.287
+  },
+  {
+   "w": "one.",
+   "start": 1.488,
+   "end": 1.669
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "98a1be5dac4b6dd1",
+  "sound": {
+   "from": 0.03,
+   "to": 1.67
+  },
+  "firstWordAfterSound": 0.111,
+  "movedBy": {
+   "start": {
+    "w": "one.",
+    "by": 0.108,
+    "timing": 1.38,
+    "tool": 1.488
+   },
+   "end": {
+    "w": "the",
+    "by": 0.064,
+    "timing": 0.74,
+    "tool": 0.804
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.089,
+   "end": 0.1
+  },
+  {
+   "c": "C",
+   "start": 0.1,
+   "end": 0.164
+  },
+  {
+   "c": "h",
+   "start": 0.164,
+   "end": 0.228
+  },
+  {
+   "c": "e",
+   "start": 0.228,
+   "end": 0.292
+  },
+  {
+   "c": "c",
+   "start": 0.292,
+   "end": 0.356
+  },
+  {
+   "c": "k",
+   "start": 0.356,
+   "end": 0.42
+  },
+  {
+   "c": " ",
+   "start": 0.42,
+   "end": 0.5
+  },
+  {
+   "c": "f",
+   "start": 0.5,
+   "end": 0.54
+  },
+  {
+   "c": "r",
+   "start": 0.54,
+   "end": 0.58
+  },
+  {
+   "c": "o",
+   "start": 0.58,
+   "end": 0.62
+  },
+  {
+   "c": "m",
+   "start": 0.62,
+   "end": 0.66
+  },
+  {
+   "c": " ",
+   "start": 0.66,
+   "end": 0.7
+  },
+  {
+   "c": "t",
+   "start": 0.7,
+   "end": 0.713
+  },
+  {
+   "c": "h",
+   "start": 0.713,
+   "end": 0.727
+  },
+  {
+   "c": "e",
+   "start": 0.727,
+   "end": 0.74
+  },
+  {
+   "c": " ",
+   "start": 0.74,
+   "end": 0.9
+  },
+  {
+   "c": "q",
+   "start": 0.9,
+   "end": 0.98
+  },
+  {
+   "c": "u",
+   "start": 0.98,
+   "end": 1.06
+  },
+  {
+   "c": "i",
+   "start": 1.06,
+   "end": 1.14
+  },
+  {
+   "c": "e",
+   "start": 1.14,
+   "end": 1.22
+  },
+  {
+   "c": "t",
+   "start": 1.22,
+   "end": 1.3
+  },
+  {
+   "c": " ",
+   "start": 1.3,
+   "end": 1.38
+  },
+  {
+   "c": "o",
+   "start": 1.38,
+   "end": 1.46
+  },
+  {
+   "c": "n",
+   "start": 1.46,
+   "end": 1.54
+  },
+  {
+   "c": "e",
+   "start": 1.54,
+   "end": 1.62
+  },
+  {
+   "c": ".",
+   "start": 1.62,
+   "end": 1.86
+  }
+ ]
+}

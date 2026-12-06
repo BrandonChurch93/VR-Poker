@@ -91,7 +91,11 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
     page.on("console", (m: { type(): string; text(): string }) => {
       if (m.type() === "error") consoleErrors.push(m.text());
     });
-    await page.goto(`http://127.0.0.1:${port}/?seed=2`, { waitUntil: "load" });
+    // The canvas is 640 x 360 in the 1280 x 720 window (the address's w and h; the lead's ruling B373, Dec 4, 2026):
+    // this file judges no look, and in this browser a frame is drawn in software, so its cost follows the
+    // canvas (MEASURED on the whole-game join 11940994: one frame 2.57 s at 1280 x 720, 1.01 s at 640 x 360).
+    // The window stays 1280 x 720: under 820 px wide the page is the phone's page and nobody sits down.
+    await page.goto(`http://127.0.0.1:${port}/?seed=2&w=640&h=360`, { waitUntil: "load" });
     await page.waitForFunction(() => (window as any).vrPoker?.ready);
     await page.evaluate(() => (window as any).vrPoker.ready);
     await page.click("#sit");
@@ -233,7 +237,7 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
   // there the hands are the visitor's and the men play on by themselves. No test waits some thousands of live
   // ticks for that hand (kit/05, Tests: nothing waits on wall time).
   it("a loss in the middle of a hand, with money in the pot: the sitting ends, and 'Sit down' goes on with the same hand", async () => {
-    await page.goto(`http://127.0.0.1:${port}/?seed=2&preset=hand.before-draw`, { waitUntil: "load" });
+    await page.goto(`http://127.0.0.1:${port}/?seed=2&preset=hand.before-draw&w=640&h=360`, { waitUntil: "load" });
     await page.waitForFunction(() => (window as any).vrPoker?.ready);
     await page.evaluate(() => (window as any).vrPoker.ready);
     await page.click("#sit");

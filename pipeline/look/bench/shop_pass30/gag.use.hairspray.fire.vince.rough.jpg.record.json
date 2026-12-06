@@ -1,0 +1,60 @@
+{
+  "made": "Dec 4, 2026, 3:58 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "one frame of a gag's take from the seat (view room.v1), in the middle of the first line said for the gag's event",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "gag": "use.hairspray.fire.vince",
+  "preset": "gag.use.hairspray.fire.vince",
+  "event": {
+    "event": "use.hairspray.fire.vince",
+    "when": "The ball of fire reaches Vince. Raised after use.hairspray.fire",
+    "man": "Vince",
+    "moment": "G4.m06",
+    "temper": 1
+  },
+  "frame": 776,
+  "tickOfTheTake": 1552,
+  "line": {
+    "id": "G4.09",
+    "speaker": "Vince",
+    "startTick": 1515,
+    "endTick": 1587
+  },
+  "linesOfTheMomentInTheTake": [
+    {
+      "id": "G4.09",
+      "speaker": "Vince",
+      "startTick": 1515,
+      "endTick": 1587
+    }
+  ],
+  "bought": [
+    {
+      "item": "hairspray",
+      "tick": 260
+    }
+  ],
+  "take": {
+    "ticks": 1800,
+    "sha256": "c27332f1189ea88b7b7efa1a577040044a074c5c8af1ab5d09ab7c65cfaf138b"
+  },
+  "drawSeconds": 11.8
+}

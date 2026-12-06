@@ -1,0 +1,103 @@
+{
+ "id": "A9.13",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A9.13",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.13.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[confident, no hurry] Two pair.",
+ "scene": {
+  "file": "audio/voice/source/A9.13.take1.wav",
+  "start": 0.18,
+  "end": 1.05
+ },
+ "seconds": 0.87,
+ "words": {
+  "start": 0.06,
+  "end": 0.94
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.047,
+   "end": 0.06
+  },
+  {
+   "c": "T",
+   "start": 0.06,
+   "end": 0.113
+  },
+  {
+   "c": "w",
+   "start": 0.113,
+   "end": 0.167
+  },
+  {
+   "c": "o",
+   "start": 0.167,
+   "end": 0.22
+  },
+  {
+   "c": " ",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": "p",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": "a",
+   "start": 0.38,
+   "end": 0.46
+  },
+  {
+   "c": "i",
+   "start": 0.46,
+   "end": 0.54
+  },
+  {
+   "c": "r",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": ".",
+   "start": 0.62,
+   "end": 0.94
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Two",
+   "start": 0.06,
+   "end": 0.22
+  },
+  {
+   "w": "pair.",
+   "start": 0.3,
+   "end": 0.62
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "db51d4dae57e3037",
+  "sound": {
+   "from": 0.03,
+   "to": 0.75
+  },
+  "firstWordAfterSound": 0.03
+ }
+}

@@ -1,0 +1,72 @@
+{
+  "near_glass": {
+    "A": {
+      "dir": "count_r0.04",
+      "trianglesBothHands": 24796
+    },
+    "B": {
+      "dir": "count_film",
+      "trianglesBothHands": 284208
+    },
+    "C": {
+      "dir": "count_r0.06",
+      "trianglesBothHands": 29602
+    }
+  },
+  "near_open": {
+    "A": {
+      "dir": "count_film",
+      "trianglesBothHands": 284208
+    },
+    "B": {
+      "dir": "count_r0.06",
+      "trianglesBothHands": 29602
+    },
+    "C": {
+      "dir": "count_r0.04",
+      "trianglesBothHands": 24796
+    }
+  },
+  "near_raised": {
+    "A": {
+      "dir": "count_film",
+      "trianglesBothHands": 284208
+    },
+    "B": {
+      "dir": "count_r0.06",
+      "trianglesBothHands": 29602
+    },
+    "C": {
+      "dir": "count_r0.04",
+      "trianglesBothHands": 24796
+    }
+  },
+  "seat": {
+    "A": {
+      "dir": "count_r0.06",
+      "trianglesBothHands": 29602
+    },
+    "B": {
+      "dir": "count_film",
+      "trianglesBothHands": 284208
+    },
+    "C": {
+      "dir": "count_r0.04",
+      "trianglesBothHands": 24796
+    }
+  },
+  "seat_x3_right": {
+    "A": {
+      "dir": "count_r0.06",
+      "trianglesBothHands": 29602
+    },
+    "B": {
+      "dir": "count_film",
+      "trianglesBothHands": 284208
+    },
+    "C": {
+      "dir": "count_r0.04",
+      "trianglesBothHands": 24796
+    }
+  }
+}

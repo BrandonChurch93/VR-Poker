@@ -1,0 +1,477 @@
+{
+  "pass": "shop_pass10",
+  "method": "Live WebGL/Three.js render inside Join 37 room scene (src/world/lights.ts + src/world/look.ts)",
+  "manifest_meta": {
+    "preset": "hand.before-draw",
+    "seed": 1987,
+    "frame": 33,
+    "width": 1280,
+    "height": 720
+  },
+  "summary_gates": {
+    "all_views_captured": true,
+    "zero_blown_white_highlights_film": true,
+    "zero_blown_white_highlights_rough": true,
+    "max_subject_blown_white_pct_film": 0.0,
+    "max_subject_blown_white_pct_rough": 0.0,
+    "max_subject_single_channel_ge_250_pct_film": 0.0,
+    "max_subject_single_channel_ge_250_pct_rough": 0.0,
+    "min_active_tab_contrast_film": 6.27,
+    "min_active_tab_contrast_rough": 6.09,
+    "min_price_contrast_film": 5.45,
+    "min_price_contrast_rough": 5.66,
+    "all_contrast_ge_4_5_film": true,
+    "all_contrast_ge_4_5_rough": true,
+    "max_film_vs_rough_subject_delta_e": 1.4
+  },
+  "contrast": {
+    "film": {
+      "tab1_active_label": 6.39,
+      "tab2_active_label": 6.46,
+      "tab3_active_label": 6.27,
+      "inactive_tab_label": 5.31,
+      "hovered_tile_ink_price": 9.23,
+      "unaffordable_tile_pen_price": 5.45,
+      "fun_hovered_pen_price": 8.5,
+      "bad_grid_ink_price": 8.52,
+      "bad_hovered_short_tonic_price": 6.01
+    },
+    "rough": {
+      "tab1_active_label": 6.36,
+      "tab2_active_label": 6.26,
+      "tab3_active_label": 6.09,
+      "inactive_tab_label": 6.45,
+      "hovered_tile_ink_price": 9.44,
+      "unaffordable_tile_pen_price": 5.66,
+      "fun_hovered_pen_price": 9.29,
+      "bad_grid_ink_price": 8.53,
+      "bad_hovered_short_tonic_price": 6.18
+    }
+  },
+  "views": {
+    "tab1_buy_it_again": {
+      "label": "1. Tab 1: Buy it again ($10 \u2014 Hover: Glass, Short: Whiskey, Owned: Beer & Peanuts x2)",
+      "subject_roi_norm": [
+        0.26,
+        0.22,
+        0.74,
+        0.78
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            134.38,
+            113.99,
+            85.39
+          ],
+          "max_rgb": [
+            241,
+            216,
+            213
+          ],
+          "lab": [
+            49.25,
+            3.56,
+            18.83
+          ],
+          "mean_luminance": 0.2703,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            194.6,
+            144.41,
+            97.27
+          ],
+          "max_rgb": [
+            241,
+            198,
+            172
+          ],
+          "lab": [
+            63.75,
+            13.31,
+            32.35
+          ],
+          "mean_luminance": 0.3504,
+          "p99_luminance": 0.4859,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            133.51,
+            113.06,
+            84.77
+          ],
+          "max_rgb": [
+            241,
+            216,
+            213
+          ],
+          "lab": [
+            48.89,
+            3.64,
+            18.7
+          ],
+          "mean_luminance": 0.2684,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            192.66,
+            141.25,
+            95.16
+          ],
+          "max_rgb": [
+            241,
+            198,
+            172
+          ],
+          "lab": [
+            62.72,
+            14.04,
+            32.13
+          ],
+          "mean_luminance": 0.3426,
+          "p99_luminance": 0.5034,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_subject_delta_e": 1.28
+    },
+    "tab2_fun_and_games": {
+      "label": "2. Tab 2: Fun and games ($20 \u2014 Hover: Darts, Short: Camera/Boombox, Owned: Ball/Boombox)",
+      "subject_roi_norm": [
+        0.26,
+        0.22,
+        0.74,
+        0.78
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            133.62,
+            113.48,
+            84.97
+          ],
+          "max_rgb": [
+            237,
+            216,
+            213
+          ],
+          "lab": [
+            49.02,
+            3.47,
+            18.76
+          ],
+          "mean_luminance": 0.2676,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            191.91,
+            142.04,
+            95.42
+          ],
+          "max_rgb": [
+            233,
+            195,
+            163
+          ],
+          "lab": [
+            62.83,
+            13.32,
+            32.13
+          ],
+          "mean_luminance": 0.34,
+          "p99_luminance": 0.4877,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            132.75,
+            112.54,
+            84.35
+          ],
+          "max_rgb": [
+            237,
+            216,
+            213
+          ],
+          "lab": [
+            48.66,
+            3.56,
+            18.62
+          ],
+          "mean_luminance": 0.2657,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            189.97,
+            138.84,
+            93.31
+          ],
+          "max_rgb": [
+            233,
+            195,
+            163
+          ],
+          "lab": [
+            61.79,
+            14.07,
+            31.9
+          ],
+          "mean_luminance": 0.3322,
+          "p99_luminance": 0.4871,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_subject_delta_e": 1.3
+    },
+    "tab3_bad_ideas": {
+      "label": "3. Tab 3: Bad ideas ($20, 4x2 \u2014 Hover+Short: Tonic, Owned: Flare & Extinguisher)",
+      "subject_roi_norm": [
+        0.26,
+        0.22,
+        0.74,
+        0.78
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            133.59,
+            112.22,
+            83.81
+          ],
+          "max_rgb": [
+            255,
+            216,
+            213
+          ],
+          "lab": [
+            48.65,
+            4.04,
+            18.93
+          ],
+          "mean_luminance": 0.2636,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0728,
+          "pct_pixels_ge_254": 0.0567,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            188.82,
+            138.39,
+            91.69
+          ],
+          "max_rgb": [
+            240,
+            193,
+            160
+          ],
+          "lab": [
+            61.53,
+            13.68,
+            32.42
+          ],
+          "mean_luminance": 0.3242,
+          "p99_luminance": 0.4666,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            132.65,
+            111.23,
+            83.17
+          ],
+          "max_rgb": [
+            255,
+            216,
+            213
+          ],
+          "lab": [
+            48.27,
+            4.12,
+            18.77
+          ],
+          "mean_luminance": 0.2616,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0726,
+          "pct_pixels_ge_254": 0.0565,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            186.63,
+            134.98,
+            89.5
+          ],
+          "max_rgb": [
+            240,
+            195,
+            163
+          ],
+          "lab": [
+            60.4,
+            14.45,
+            32.13
+          ],
+          "mean_luminance": 0.3161,
+          "p99_luminance": 0.465,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_subject_delta_e": 1.4
+    },
+    "detail_owned_short": {
+      "label": "4. Detail View: Boombox ($20 \u2014 Struck BUY + Owned Badge)",
+      "subject_roi_norm": [
+        0.26,
+        0.22,
+        0.74,
+        0.78
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            134.19,
+            113.55,
+            85.45
+          ],
+          "max_rgb": [
+            255,
+            237,
+            231
+          ],
+          "lab": [
+            49.11,
+            3.74,
+            18.6
+          ],
+          "mean_luminance": 0.2713,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0011,
+          "pct_pixels_ge_254": 0.001,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            193.21,
+            147.55,
+            100.1
+          ],
+          "max_rgb": [
+            224,
+            188,
+            153
+          ],
+          "lab": [
+            64.43,
+            11.28,
+            31.66
+          ],
+          "mean_luminance": 0.3577,
+          "p99_luminance": 0.4666,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            133.48,
+            112.89,
+            85.0
+          ],
+          "max_rgb": [
+            255,
+            238,
+            233
+          ],
+          "lab": [
+            48.84,
+            3.76,
+            18.5
+          ],
+          "mean_luminance": 0.2701,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0013,
+          "pct_pixels_ge_254": 0.001,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            191.89,
+            145.4,
+            98.65
+          ],
+          "max_rgb": [
+            227,
+            191,
+            157
+          ],
+          "lab": [
+            63.72,
+            11.77,
+            31.51
+          ],
+          "mean_luminance": 0.3525,
+          "p99_luminance": 0.465,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_subject_delta_e": 0.88
+    }
+  }
+}

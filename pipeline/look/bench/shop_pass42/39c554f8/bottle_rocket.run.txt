@@ -1,0 +1,9 @@
+/tmp/b656/before_rough/bottle_rocket_seat_rough.png  13.5 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+/tmp/b656/before_rough/bottle_rocket_3x_rough.png  3.7 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+the bought things' middle at 0.1927, 0.7588, 0.1380; size 0.0942 x 0.0376 x 0.2763 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 32  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 96  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 64  castShadow true
+  meshes under shop.scene: 4, seen 4
+bottle_rocket EXIT 0

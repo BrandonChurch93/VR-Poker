@@ -1,0 +1,117 @@
+{
+ "folder": "out/work/men_heads/rough",
+ "tier": "rough",
+ "lamp": "on",
+ "frame": 2638,
+ "boxM": 0.12,
+ "pictures": {
+  "donnie_front_x3_man": {
+   "neckAtPx": [
+    640.0,
+    481.5
+   ],
+   "neckInPicture": true,
+   "mmPerPxAtNeck": 0.823,
+   "whitePieces": 1,
+   "holes": 0,
+   "holePx": 0,
+   "greatestHolePx": 0,
+   "greatestHoleMm2": 0,
+   "eyesAtPx": [
+    591.2,
+    210.5
+   ],
+   "headAndNeckOneOutline": true
+  },
+  "donnie_left_x3_man": {
+   "neckAtPx": [
+    640.0,
+    481.1
+   ],
+   "neckInPicture": true,
+   "mmPerPxAtNeck": 0.825,
+   "whitePieces": 2,
+   "holes": 0,
+   "holePx": 0,
+   "greatestHolePx": 0,
+   "greatestHoleMm2": 0,
+   "eyesAtPx": [
+    513.7,
+    205.5
+   ],
+   "headAndNeckOneOutline": true
+  },
+  "donnie_right_x3_man": {
+   "neckAtPx": [
+    640.0,
+    481.1
+   ],
+   "neckInPicture": true,
+   "mmPerPxAtNeck": 0.825,
+   "whitePieces": 1,
+   "holes": 1,
+   "holePx": 1,
+   "greatestHolePx": 1,
+   "greatestHoleMm2": 0.7,
+   "eyesAtPx": [
+    744.4,
+    232.3
+   ],
+   "headAndNeckOneOutline": true
+  },
+  "vince_front_x3_man": {
+   "neckAtPx": [
+    640.0,
+    483.3
+   ],
+   "neckInPicture": true,
+   "mmPerPxAtNeck": 0.811,
+   "whitePieces": 1,
+   "holes": 0,
+   "holePx": 0,
+   "greatestHolePx": 0,
+   "greatestHoleMm2": 0,
+   "eyesAtPx": [
+    684.7,
+    177.2
+   ],
+   "headAndNeckOneOutline": true
+  },
+  "vince_left_x3_man": {
+   "neckAtPx": [
+    640.0,
+    482.9
+   ],
+   "neckInPicture": true,
+   "mmPerPxAtNeck": 0.814,
+   "whitePieces": 2,
+   "holes": 0,
+   "holePx": 0,
+   "greatestHolePx": 0,
+   "greatestHoleMm2": 0,
+   "eyesAtPx": [
+    522.2,
+    216.9
+   ],
+   "headAndNeckOneOutline": true
+  },
+  "vince_right_x3_man": {
+   "neckAtPx": [
+    640.0,
+    482.9
+   ],
+   "neckInPicture": true,
+   "mmPerPxAtNeck": 0.814,
+   "whitePieces": 1,
+   "holes": 0,
+   "holePx": 0,
+   "greatestHolePx": 0,
+   "greatestHoleMm2": 0,
+   "eyesAtPx": [
+    799.1,
+    166.7
+   ],
+   "headAndNeckOneOutline": true
+  }
+ }
+}

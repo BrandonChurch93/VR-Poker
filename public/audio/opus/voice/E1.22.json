@@ -1,0 +1,526 @@
+{
+ "id": "E1.22",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E1.m02",
+ "take": "rest.E1.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[back to business, lighter] You forget what beats what, there's a card by your elbow. Or check your watch.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m02.take1.wav",
+  "start": 11.21,
+  "end": 15.47
+ },
+ "seconds": 4.26,
+ "words": {
+  "start": 0.072,
+  "end": 4.472
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "Y",
+   "start": 0.04,
+   "end": 0.06
+  },
+  {
+   "c": "o",
+   "start": 0.06,
+   "end": 0.08
+  },
+  {
+   "c": "u",
+   "start": 0.08,
+   "end": 0.1
+  },
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.201
+  },
+  {
+   "c": "f",
+   "start": 0.201,
+   "end": 0.241
+  },
+  {
+   "c": "o",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": "r",
+   "start": 0.261,
+   "end": 0.301
+  },
+  {
+   "c": "g",
+   "start": 0.301,
+   "end": 0.362
+  },
+  {
+   "c": "e",
+   "start": 0.362,
+   "end": 0.422
+  },
+  {
+   "c": "t",
+   "start": 0.422,
+   "end": 0.442
+  },
+  {
+   "c": " ",
+   "start": 0.442,
+   "end": 0.522
+  },
+  {
+   "c": "w",
+   "start": 0.522,
+   "end": 0.543
+  },
+  {
+   "c": "h",
+   "start": 0.543,
+   "end": 0.603
+  },
+  {
+   "c": "a",
+   "start": 0.603,
+   "end": 0.643
+  },
+  {
+   "c": "t",
+   "start": 0.643,
+   "end": 0.663
+  },
+  {
+   "c": " ",
+   "start": 0.663,
+   "end": 0.723
+  },
+  {
+   "c": "b",
+   "start": 0.723,
+   "end": 0.784
+  },
+  {
+   "c": "e",
+   "start": 0.784,
+   "end": 0.844
+  },
+  {
+   "c": "a",
+   "start": 0.844,
+   "end": 0.884
+  },
+  {
+   "c": "t",
+   "start": 0.884,
+   "end": 0.944
+  },
+  {
+   "c": "s",
+   "start": 0.944,
+   "end": 0.965
+  },
+  {
+   "c": " ",
+   "start": 0.965,
+   "end": 1.045
+  },
+  {
+   "c": "w",
+   "start": 1.045,
+   "end": 1.065
+  },
+  {
+   "c": "h",
+   "start": 1.065,
+   "end": 1.186
+  },
+  {
+   "c": "a",
+   "start": 1.186,
+   "end": 1.246
+  },
+  {
+   "c": "t",
+   "start": 1.246,
+   "end": 1.266
+  },
+  {
+   "c": ",",
+   "start": 1.266,
+   "end": 1.266
+  },
+  {
+   "c": " ",
+   "start": 1.266,
+   "end": 1.467
+  },
+  {
+   "c": "t",
+   "start": 1.467,
+   "end": 1.487
+  },
+  {
+   "c": "h",
+   "start": 1.487,
+   "end": 1.527
+  },
+  {
+   "c": "e",
+   "start": 1.527,
+   "end": 1.547
+  },
+  {
+   "c": "r",
+   "start": 1.547,
+   "end": 1.567
+  },
+  {
+   "c": "e",
+   "start": 1.567,
+   "end": 1.608
+  },
+  {
+   "c": "'",
+   "start": 1.608,
+   "end": 1.628
+  },
+  {
+   "c": "s",
+   "start": 1.628,
+   "end": 1.668
+  },
+  {
+   "c": " ",
+   "start": 1.668,
+   "end": 1.708
+  },
+  {
+   "c": "a",
+   "start": 1.708,
+   "end": 1.728
+  },
+  {
+   "c": " ",
+   "start": 1.728,
+   "end": 1.808
+  },
+  {
+   "c": "c",
+   "start": 1.808,
+   "end": 1.909
+  },
+  {
+   "c": "a",
+   "start": 1.909,
+   "end": 1.929
+  },
+  {
+   "c": "r",
+   "start": 1.929,
+   "end": 1.989
+  },
+  {
+   "c": "d",
+   "start": 1.989,
+   "end": 2.009
+  },
+  {
+   "c": " ",
+   "start": 2.009,
+   "end": 2.09
+  },
+  {
+   "c": "b",
+   "start": 2.09,
+   "end": 2.17
+  },
+  {
+   "c": "y",
+   "start": 2.17,
+   "end": 2.19
+  },
+  {
+   "c": " ",
+   "start": 2.19,
+   "end": 2.271
+  },
+  {
+   "c": "y",
+   "start": 2.271,
+   "end": 2.291
+  },
+  {
+   "c": "o",
+   "start": 2.291,
+   "end": 2.331
+  },
+  {
+   "c": "u",
+   "start": 2.331,
+   "end": 2.351
+  },
+  {
+   "c": "r",
+   "start": 2.351,
+   "end": 2.391
+  },
+  {
+   "c": " ",
+   "start": 2.391,
+   "end": 2.452
+  },
+  {
+   "c": "e",
+   "start": 2.452,
+   "end": 2.492
+  },
+  {
+   "c": "l",
+   "start": 2.492,
+   "end": 2.572
+  },
+  {
+   "c": "b",
+   "start": 2.572,
+   "end": 2.673
+  },
+  {
+   "c": "o",
+   "start": 2.673,
+   "end": 2.713
+  },
+  {
+   "c": "w",
+   "start": 2.713,
+   "end": 2.733
+  },
+  {
+   "c": ".",
+   "start": 2.733,
+   "end": 2.733
+  },
+  {
+   "c": " ",
+   "start": 2.733,
+   "end": 3.155
+  },
+  {
+   "c": "O",
+   "start": 3.155,
+   "end": 3.195
+  },
+  {
+   "c": "r",
+   "start": 3.195,
+   "end": 3.215
+  },
+  {
+   "c": " ",
+   "start": 3.215,
+   "end": 3.396
+  },
+  {
+   "c": "c",
+   "start": 3.396,
+   "end": 3.416
+  },
+  {
+   "c": "h",
+   "start": 3.416,
+   "end": 3.496
+  },
+  {
+   "c": "e",
+   "start": 3.496,
+   "end": 3.517
+  },
+  {
+   "c": "c",
+   "start": 3.517,
+   "end": 3.557
+  },
+  {
+   "c": "k",
+   "start": 3.557,
+   "end": 3.577
+  },
+  {
+   "c": " ",
+   "start": 3.577,
+   "end": 3.617
+  },
+  {
+   "c": "y",
+   "start": 3.617,
+   "end": 3.657
+  },
+  {
+   "c": "o",
+   "start": 3.657,
+   "end": 3.677
+  },
+  {
+   "c": "u",
+   "start": 3.677,
+   "end": 3.717
+  },
+  {
+   "c": "r",
+   "start": 3.717,
+   "end": 3.738
+  },
+  {
+   "c": " ",
+   "start": 3.738,
+   "end": 3.798
+  },
+  {
+   "c": "w",
+   "start": 3.798,
+   "end": 3.878
+  },
+  {
+   "c": "a",
+   "start": 3.878,
+   "end": 3.898
+  },
+  {
+   "c": "t",
+   "start": 3.898,
+   "end": 3.979
+  },
+  {
+   "c": "c",
+   "start": 3.979,
+   "end": 3.999
+  },
+  {
+   "c": "h",
+   "start": 3.999,
+   "end": 4.019
+  },
+  {
+   "c": ".",
+   "start": 4.019,
+   "end": 4.019
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You",
+   "start": 0.04,
+   "end": 0.1
+  },
+  {
+   "w": "forget",
+   "start": 0.201,
+   "end": 0.442
+  },
+  {
+   "w": "what",
+   "start": 0.522,
+   "end": 0.663
+  },
+  {
+   "w": "beats",
+   "start": 0.723,
+   "end": 0.965
+  },
+  {
+   "w": "what,",
+   "start": 1.045,
+   "end": 1.266
+  },
+  {
+   "w": "there's",
+   "start": 1.467,
+   "end": 1.668
+  },
+  {
+   "w": "a",
+   "start": 1.708,
+   "end": 1.728
+  },
+  {
+   "w": "card",
+   "start": 1.808,
+   "end": 2.009
+  },
+  {
+   "w": "by",
+   "start": 2.09,
+   "end": 2.19
+  },
+  {
+   "w": "your",
+   "start": 2.271,
+   "end": 2.391
+  },
+  {
+   "w": "elbow.",
+   "start": 2.452,
+   "end": 2.733
+  },
+  {
+   "w": "Or",
+   "start": 3.155,
+   "end": 3.215
+  },
+  {
+   "w": "check",
+   "start": 3.396,
+   "end": 3.577
+  },
+  {
+   "w": "your",
+   "start": 3.617,
+   "end": 3.738
+  },
+  {
+   "w": "watch.",
+   "start": 3.798,
+   "end": 4.019
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2b1f99c514fa6b41",
+  "sound": {
+   "from": 0.03,
+   "to": 4.14
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "watch.",
+    "by": 0.114,
+    "timing": 3.912,
+    "tool": 3.798
+   },
+   "end": {
+    "w": "elbow.",
+    "by": 0.299,
+    "timing": 3.032,
+    "tool": 2.733
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

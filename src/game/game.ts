@@ -55,7 +55,13 @@ export type PlayerInput =
   /** A drink poured for a man. */
   | { readonly do: "pour_for"; readonly man: ManName }
   /** Anything else the game only carries in its list (for the buy menu: a name of script/shop_events.json). */
-  | { readonly do: "thing"; readonly name: string; readonly man: ManName | null }
+  | {
+      readonly do: "thing";
+      readonly name: string;
+      readonly man: ManName | null;
+      /** The tick the thing happened on, where it is given to the game later than that (an event of the shop: the tick of the use). Carried on `thing_done`; the game does not read it. */
+      readonly happenedTick?: number;
+    }
   /** Money that leaves his pile outside a bet: a thing bought from Sal ("house"), or money thrown at a man. */
   | { readonly do: "spend"; readonly stacks: number; readonly to: "house" | ManName; readonly what: string };
 
@@ -925,7 +931,7 @@ export class Game {
         this.playerLeaves();
         return true;
       case "thing":
-        this.emit({ kind: "thing_done", name: input.name, man: input.man });
+        this.emit({ kind: "thing_done", name: input.name, man: input.man, ...(typeof input.happenedTick === "number" ? { happenedTick: input.happenedTick } : {}) });
         return true;
       case "pour_for":
         this.seats[input.man].plainUntilHand = this.handNumber + this.n.pourTellHands;

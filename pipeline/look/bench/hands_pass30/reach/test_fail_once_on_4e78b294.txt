@@ -1,0 +1,56 @@
+4e78b294a19eec520133ace843d19edf6f2ee788
+ M src/hands/player-script.ts
+ M src/hands/sources/scripted.ts
+?? tests/hands.reach.test.ts
+
+ RUN  v4.1.12 /tmp/wp/wt4e
+
+stdout | tests/hands.reach.test.ts > no pose asks a wrist farther than 0.50 m from its shoulder, but a reach over the felt (ruling B732, 2) > at every tick of hand.whole on seeds 1987, 2, 5 and 9: wrists past 0.50 m by the line that moved the hand, none outside the reaches
+wrists past 0.5 m from their shoulders, by action
+left back from a reach (pull): 640 of 640 ticks past 0.5 m, farthest 0.736 m (seed 2 tick 4523)
+left back from a reach (rest): 235 of 235 ticks past 0.5 m, farthest 0.776 m (seed 5 tick 6892)
+left pull: 353 of 442 ticks past 0.5 m, farthest 0.640 m (seed 1987 tick 4031)
+left reach (knock): 127 of 238 ticks past 0.5 m, farthest 0.529 m (seed 1987 tick 2999)
+left reach (put): 1837 of 1837 ticks past 0.5 m, farthest 0.815 m (seed 5 tick 6875)
+left reach (take): 1351 of 1634 ticks past 0.5 m, farthest 0.748 m (seed 5 tick 6773)
+left rest: 0 of 32174 ticks past 0.5 m
+right back from a reach (rest): 18 of 18 ticks past 0.5 m, farthest 0.773 m (seed 1987 tick 5317)
+right look: 0 of 17784 ticks past 0.5 m
+right reach (drop): 0 of 12 ticks past 0.5 m
+right reach (put): 43 of 266 ticks past 0.5 m, farthest 0.813 m (seed 1987 tick 5292)
+right reach (take): 0 of 671 ticks past 0.5 m
+right rest: 0 of 18003 ticks past 0.5 m
+right show: 0 of 446 ticks past 0.5 m
+
+ ❯ |unit| tests/hands.reach.test.ts (1 test | 1 failed) 29177ms
+     × at every tick of hand.whole on seeds 1987, 2, 5 and 9: wrists past 0.50 m by the line that moved the hand, none outside the reaches 29176ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/hands.reach.test.ts > no pose asks a wrist farther than 0.50 m from its shoulder, but a reach over the felt (ruling B732, 2) > at every tick of hand.whole on seeds 1987, 2, 5 and 9: wrists past 0.50 m by the line that moved the hand, none outside the reaches
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "left pull: 353 ticks, farthest 0.640 m (seed 1987 tick 4031)",
++ ]
+
+ ❯ tests/hands.reach.test.ts:71:141
+     69|       console.log(`wrists past ${COMFORT_M} m from their shoulders, by…
+     70|       const outside = Object.entries(past).filter(([name]) => !name.in…
+     71|       expect(outside.map(([name, c]) => `${name}: ${c.ticks} ticks, fa…
+       |                                                                                                                                             ^
+     72|     },
+     73|     120_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  14:28:57
+   Duration  30.75s (transform 1.09s, setup 0ms, import 1.40s, tests 29.18s, environment 0ms)
+

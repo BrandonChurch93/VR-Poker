@@ -1,0 +1,80 @@
+lighter: kind lighter, 1 a buy; a thing is 5 meshes, 140 triangles, 10 draws (main and shadow); a buy 10 draws
+       24 tri  MeshStandardMaterial  #c89a38  rough 0.36 metal 0.62  casts
+       12 tri  MeshStandardMaterial  #9a201a  rough 0.68 metal 0.06  casts
+       60 tri  MeshStandardMaterial  #a2a09a  rough 0.32 metal 0.72  casts
+       12 tri  MeshStandardMaterial  #201c1a  rough 0.82 metal 0.08  casts
+       32 tri  MeshStandardMaterial  #c4b598  rough 0.9 metal 0  casts
+whiskey_bottle: kind whiskey_bottle, 1 a buy; a thing is 4 meshes, 272 triangles, 8 draws (main and shadow); a buy 8 draws
+      140 tri  MeshStandardMaterial  #7e3714  rough 0.32 metal 0.05  casts
+       64 tri  MeshStandardMaterial  #c49436  rough 0.38 metal 0.55  casts
+       64 tri  MeshStandardMaterial  #281c15  rough 0.72 metal 0.05  casts
+        4 tri  MeshStandardMaterial  #e6d5b2  rough 0.8 metal 0  casts
+glass: kind glass, 1 a buy; a thing is 4 meshes, 664 triangles, 8 draws (main and shadow); a buy 8 draws
+      520 tri  MeshStandardMaterial  #cac0ae  rough 0.26 metal 0.06  casts
+       40 tri  MeshStandardMaterial  #d6cab6  rough 0.24 metal 0.06  see-through opacity 0.42  side double  casts
+       80 tri  MeshStandardMaterial  #c46c1c  rough 0.26 metal 0.04  casts
+       24 tri  MeshStandardMaterial  #dcd4c4  rough 0.32 metal 0.02  casts
+beer: kind beer_bottle, 1 a buy; a thing is 3 meshes, 376 triangles, 6 draws (main and shadow); a buy 6 draws
+      224 tri  MeshStandardMaterial  #5e2d12  rough 0.3 metal 0.06  casts
+      120 tri  MeshStandardMaterial  #c89a38  rough 0.36 metal 0.62  casts
+       32 tri  MeshStandardMaterial  #e8d8b8  rough 0.8 metal 0  casts
+dice: kind die, 2 a buy; a thing is 1 meshes, 12 triangles, 2 draws (main and shadow); a buy 4 draws
+       12 tri  MeshStandardMaterial  #9c1e1a  rough 0.62 metal 0.02  casts
+peanuts: kind peanut_bowl, 1 a buy; a thing is 4 meshes, 2284 triangles, 8 draws (main and shadow); a buy 8 draws
+      600 tri  MeshStandardMaterial  #7d3f1e  rough 0.76 metal 0.02  casts
+       64 tri  MeshStandardMaterial  #9c7240  rough 0.86 metal 0  casts
+      900 tri  MeshStandardMaterial  #cfa362  rough 0.88 metal 0  casts
+      720 tri  MeshStandardMaterial  #bd8e4e  rough 0.88 metal 0  casts
+darts: kind dart, 3 a buy; a thing is 2 meshes, 132 triangles, 4 draws (main and shadow); a buy 12 draws
+       68 tri  MeshStandardMaterial  #ffffff  rough 0.34 metal 0.7  vertexColors  casts
+       64 tri  MeshStandardMaterial  #b52420  rough 0.74 metal 0  casts
+ball: kind ball, 1 a buy; a thing is 1 meshes, 816 triangles, 2 draws (main and shadow); a buy 2 draws
+      816 tri  MeshStandardMaterial  #b25a5e  rough 0.78 metal 0  casts
+quarters: kind quarters, 1 a buy; a thing is 2 meshes, 224 triangles, 4 draws (main and shadow); a buy 4 draws
+       80 tri  MeshStandardMaterial  #c28a46  rough 0.84 metal 0  casts
+      144 tri  MeshStandardMaterial  #a8a49c  rough 0.34 metal 0.72  casts
+camera: kind camera, 1 a buy; a thing is 7 meshes, 248 triangles, 14 draws (main and shadow); a buy 14 draws
+       24 tri  MeshStandardMaterial  #282422  rough 0.66 metal 0.08  casts
+       80 tri  MeshStandardMaterial  #9a9892  rough 0.35 metal 0.55  casts
+       72 tri  MeshStandardMaterial  #16242c  rough 0.15 metal 0.3  casts
+       12 tri  MeshStandardMaterial  #b8ab94  rough 0.52 metal 0.08  casts
+       36 tri  MeshStandardMaterial  #ffffff  rough 0.7 metal 0  vertexColors  casts
+       12 tri  MeshStandardMaterial  #b4a994  rough 0.8 metal 0  casts
+       12 tri  MeshStandardMaterial  #3a4d3f  rough 0.55 metal 0  casts
+boombox: kind boombox, 1 a buy; a thing is 5 meshes, 960 triangles, 10 draws (main and shadow); a buy 10 draws
+       12 tri  MeshStandardMaterial  #4b4642  rough 0.72 metal 0.08  casts
+      308 tri  MeshStandardMaterial  #221f1d  rough 0.65 metal 0.1  casts
+      468 tri  MeshStandardMaterial  #9a968e  rough 0.35 metal 0.65  casts
+      160 tri  MeshStandardMaterial  #181615  rough 0.82 metal 0.05  casts
+       12 tri  MeshStandardMaterial  #d8a832  rough 0.55 metal 0  casts
+hairspray: kind hairspray, 1 a buy; a thing is 4 meshes, 632 triangles, 8 draws (main and shadow); a buy 8 draws
+      468 tri  MeshStandardMaterial  #2b8a7d  rough 0.54 metal 0.1  casts
+       88 tri  MeshStandardMaterial  #c04f72  rough 0.64 metal 0.03  casts
+       64 tri  MeshStandardMaterial  #a8977d  rough 0.78 metal 0  casts
+       12 tri  MeshStandardMaterial  #26211e  rough 0.7 metal 0  casts
+flare: kind flare, 1 a buy; a thing is 3 meshes, 216 triangles, 6 draws (main and shadow); a buy 6 draws
+       72 tri  MeshStandardMaterial  #c4281c  rough 0.76 metal 0  casts
+       72 tri  MeshStandardMaterial  #dca936  rough 0.74 metal 0  casts
+       72 tri  MeshStandardMaterial  #28211d  rough 0.8 metal 0.05  casts
+firecrackers: kind firecrackers, 1 a buy; a thing is 3 meshes, 992 triangles, 6 draws (main and shadow); a buy 6 draws
+       32 tri  MeshStandardMaterial  #5a4c3a  rough 0.9 metal 0  casts
+      480 tri  MeshStandardMaterial  #be241c  rough 0.78 metal 0  casts
+      480 tri  MeshStandardMaterial  #d09e30  rough 0.65 metal 0.15  casts
+bottle_rocket: kind bottle_rocket, 1 a buy; a thing is 3 meshes, 192 triangles, 6 draws (main and shadow); a buy 6 draws
+       32 tri  MeshStandardMaterial  #b89660  rough 0.84 metal 0  casts
+       96 tri  MeshStandardMaterial  #9a1e18  rough 0.78 metal 0  casts
+       64 tri  MeshStandardMaterial  #b2a58e  rough 0.8 metal 0  casts
+extinguisher: kind extinguisher, 1 a buy; a thing is 4 meshes, 698 triangles, 8 draws (main and shadow); a buy 8 draws
+      548 tri  MeshStandardMaterial  #961c18  rough 0.72 metal 0.04  casts
+       68 tri  MeshStandardMaterial  #be9034  rough 0.42 metal 0.55  casts
+       80 tri  MeshStandardMaterial  #1f1c1a  rough 0.85 metal 0.02  casts
+        2 tri  MeshStandardMaterial  #e8dcc2  rough 0.78 metal 0  casts
+clippers: kind clippers, 1 a buy; a thing is 3 meshes, 36 triangles, 6 draws (main and shadow); a buy 6 draws
+       12 tri  MeshStandardMaterial  #aea086  rough 0.78 metal 0.02  casts
+       12 tri  MeshStandardMaterial  #3a3735  rough 0.38 metal 0.65  casts
+       12 tri  MeshStandardMaterial  #b82420  rough 0.55 metal 0  casts
+tonic: kind tonic, 1 a buy; a thing is 4 meshes, 232 triangles, 8 draws (main and shadow); a buy 8 draws
+       84 tri  MeshStandardMaterial  #1f7a3e  rough 0.34 metal 0.04  casts
+       72 tri  MeshStandardMaterial  #144e27  rough 0.45 metal 0  casts
+       72 tri  MeshStandardMaterial  #c89a38  rough 0.36 metal 0.55  casts
+        4 tri  MeshStandardMaterial  #e6d5b2  rough 0.82 metal 0  casts

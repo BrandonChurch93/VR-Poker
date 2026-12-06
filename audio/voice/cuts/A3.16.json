@@ -1,0 +1,128 @@
+{
+ "id": "A3.16",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A3.16",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A3.16.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a prompt, slower, weightier] Forty to you.",
+ "scene": {
+  "file": "audio/voice/source/A3.16.take1.wav",
+  "start": 0.05,
+  "end": 1.8
+ },
+ "seconds": 1.75,
+ "words": {
+  "start": 0.19,
+  "end": 1.79
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.183,
+   "end": 0.19
+  },
+  {
+   "c": "F",
+   "start": 0.19,
+   "end": 0.27
+  },
+  {
+   "c": "o",
+   "start": 0.27,
+   "end": 0.35
+  },
+  {
+   "c": "r",
+   "start": 0.35,
+   "end": 0.43
+  },
+  {
+   "c": "t",
+   "start": 0.43,
+   "end": 0.51
+  },
+  {
+   "c": "y",
+   "start": 0.51,
+   "end": 0.67
+  },
+  {
+   "c": " ",
+   "start": 0.67,
+   "end": 0.99
+  },
+  {
+   "c": "t",
+   "start": 0.99,
+   "end": 1.03
+  },
+  {
+   "c": "o",
+   "start": 1.03,
+   "end": 1.07
+  },
+  {
+   "c": " ",
+   "start": 1.07,
+   "end": 1.23
+  },
+  {
+   "c": "y",
+   "start": 1.23,
+   "end": 1.337
+  },
+  {
+   "c": "o",
+   "start": 1.337,
+   "end": 1.443
+  },
+  {
+   "c": "u",
+   "start": 1.443,
+   "end": 1.55
+  },
+  {
+   "c": ".",
+   "start": 1.55,
+   "end": 1.79
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Forty",
+   "start": 0.19,
+   "end": 0.67
+  },
+  {
+   "w": "to",
+   "start": 0.99,
+   "end": 1.07
+  },
+  {
+   "w": "you.",
+   "start": 1.23,
+   "end": 1.55
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"you.\" (score 0, at 1.489 to 1.549 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "78dcb0ee95e6fa68",
+  "sound": {
+   "from": 0.03,
+   "to": 1.63
+  },
+  "firstWordAfterSound": 0.16
+ }
+}

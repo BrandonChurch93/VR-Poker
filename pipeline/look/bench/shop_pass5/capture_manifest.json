@@ -1,0 +1,265 @@
+{
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 33,
+  "width": 1280,
+  "height": 720,
+  "tiers": {
+    "rough": {
+      "tier": "rough",
+      "samples": 1,
+      "loadSeconds": 8.09,
+      "shots": [
+        {
+          "name": "seat_front_grid",
+          "label": "Player Seat View — Open House Card on Felt (Clear of Resting Hands)",
+          "file": "raw/seat_front_grid_rough.png",
+          "drawSeconds": 2.66,
+          "stats": {
+            "calls": 240,
+            "triangles": 52154,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 238,
+              "triangles": 52150
+            }
+          }
+        },
+        {
+          "name": "card_front_grid",
+          "label": "House Card Front Grid (Buy it again — 6 Tiles, +21% Price Text)",
+          "file": "raw/card_front_grid_rough.png",
+          "drawSeconds": 0.46,
+          "stats": {
+            "calls": 173,
+            "triangles": 46744,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 171,
+              "triangles": 46740
+            }
+          }
+        },
+        {
+          "name": "card_detail_affordable",
+          "label": "Expanded Detail — Affordable BUY (Hair tonic, $30 <= $200)",
+          "file": "raw/card_detail_affordable_rough.png",
+          "drawSeconds": 0.59,
+          "stats": {
+            "calls": 173,
+            "triangles": 46744,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 171,
+              "triangles": 46740
+            }
+          }
+        },
+        {
+          "name": "card_detail_short",
+          "label": "Expanded Detail — Short-Funds Struck BUY (Boombox, $50 > $20)",
+          "file": "raw/card_detail_short_rough.png",
+          "drawSeconds": 0.43,
+          "stats": {
+            "calls": 173,
+            "triangles": 46744,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 171,
+              "triangles": 46740
+            }
+          }
+        },
+        {
+          "name": "props_closeup",
+          "label": "Close-Up — 3D Miniature Shop Props on Table Felt",
+          "file": "raw/props_closeup_rough.png",
+          "drawSeconds": 0.78,
+          "stats": {
+            "calls": 375,
+            "triangles": 56642,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 204,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 373,
+              "triangles": 56638
+            }
+          }
+        },
+        {
+          "name": "lamp_out",
+          "label": "Lamp-Out Proof (?lamp=0) — House Card & 12 3D Props in Dark Room",
+          "file": "raw/lamp_out_rough.png",
+          "drawSeconds": 2.31,
+          "stats": {
+            "calls": 279,
+            "triangles": 53672,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 177,
+            "textures": 18,
+            "programs": 18,
+            "perSample": {
+              "calls": 277,
+              "triangles": 53668
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    },
+    "film": {
+      "tier": "film",
+      "samples": 16,
+      "loadSeconds": 10.33,
+      "shots": [
+        {
+          "name": "seat_front_grid",
+          "label": "Player Seat View — Open House Card on Felt (Clear of Resting Hands)",
+          "file": "raw/seat_front_grid_film.png",
+          "drawSeconds": 13.98,
+          "stats": {
+            "calls": 3825,
+            "triangles": 6126690,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 238,
+              "triangles": 382916
+            }
+          }
+        },
+        {
+          "name": "card_front_grid",
+          "label": "House Card Front Grid (Buy it again — 6 Tiles, +21% Price Text)",
+          "file": "raw/card_front_grid_film.png",
+          "drawSeconds": 5.97,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "card_detail_affordable",
+          "label": "Expanded Detail — Affordable BUY (Hair tonic, $30 <= $200)",
+          "file": "raw/card_detail_affordable_film.png",
+          "drawSeconds": 6.04,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "card_detail_short",
+          "label": "Expanded Detail — Short-Funds Struck BUY (Boombox, $50 > $20)",
+          "file": "raw/card_detail_short_film.png",
+          "drawSeconds": 6.14,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "props_closeup",
+          "label": "Close-Up — 3D Miniature Shop Props on Table Felt",
+          "file": "raw/props_closeup_film.png",
+          "drawSeconds": 11.32,
+          "stats": {
+            "calls": 5985,
+            "triangles": 6108258,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 204,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 373,
+              "triangles": 381764
+            }
+          }
+        },
+        {
+          "name": "lamp_out",
+          "label": "Lamp-Out Proof (?lamp=0) — House Card & 12 3D Props in Dark Room",
+          "file": "raw/lamp_out_film.png",
+          "drawSeconds": 12.01,
+          "stats": {
+            "calls": 4449,
+            "triangles": 6060738,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 177,
+            "textures": 18,
+            "programs": 18,
+            "perSample": {
+              "calls": 277,
+              "triangles": 378794
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    }
+  }
+}

@@ -1,0 +1,17 @@
+The twelve poses set against his own head, body or the money, drawn as before the mend (B614 (3)): the lean as drawn, and what rule (1) (travel from the rest kept, direction turned) would have drawn. Positive is toward the table.
+Vince, degrees (rest -5.0):
+  smooth_jacket   drawn -1.0   rule (1) -9.0
+  top_up_pocket   drawn -2.0   rule (1) -8.0
+  sip_mouth       drawn -2.0   rule (1) -8.0
+  bet_grab        drawn -10.0  rule (1)  0.0
+  bet_push        drawn -14.0  rule (1) +4.0
+  bet_toss_high   drawn -11.0  rule (1) +1.0
+Donnie, radians (rest -0.06):
+  chain_touch     drawn -0.04  rule (1) -0.08
+  pocket_reach    drawn +0.05  rule (1) -0.17
+  glass_sip       drawn +0.04  rule (1) -0.16
+  money_reach     drawn -0.14  rule (1) +0.02
+  bet_push        drawn -0.22  rule (1) +0.10
+  raise_push      drawn -0.28  rule (1) +0.16
+The six money poses lean BACK from the rest while the hand pushes forward, as before; the givers' port turns them. MEASURED on f2296c0c (clear.ts, rough): at Vince's bet_push 11 vertices of his back are through his chair's back, deepest 5.7 mm; at Donnie's raise_push 16, deepest 16.7 mm. STATED: these six are drawn as before the mend, so the same held before it (not measured apart).
+Held short of the chair (B614 (4)), not by rule (1): Vince lean_back (rule -19.0) and laugh_peak (rule -17.0) at -9.6 degrees; Donnie lean_back (rule -0.28), laugh_back (rule -0.26), fold_back (rule -0.22) at -0.16 rad.

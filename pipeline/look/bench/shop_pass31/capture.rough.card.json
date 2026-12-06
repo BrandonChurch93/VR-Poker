@@ -1,0 +1,58 @@
+{
+  "commit": "5f6ebbd068b88adf2d9575371e352e2dc61322bb",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "shots": [
+    {
+      "name": "card.tab1.buy-it-again.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tab2.fun-and-games.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Fun and games",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tab3.bad-ideas.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Bad ideas",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    }
+  ],
+  "errors": [],
+  "files": [
+    "card.tab1.buy-it-again.rough.png",
+    "card.tab1.buy-it-again.read.rough.png",
+    "card.tab2.fun-and-games.rough.png",
+    "card.tab2.fun-and-games.read.rough.png",
+    "card.tab3.bad-ideas.rough.png",
+    "card.tab3.bad-ideas.read.rough.png"
+  ]
+}

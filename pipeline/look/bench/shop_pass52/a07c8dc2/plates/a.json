@@ -1,0 +1,150 @@
+{
+ "commit": "a07c8dc2bc442a44f062fec8a3b94cbbe52c06f5",
+ "what": "the house card at 3x, from the seat",
+ "tier": "rough",
+ "preset": "shop.lighter",
+ "seed": 1987,
+ "takeSha256": "72aa9e8d8126ff06d3d75089f39eee72ef0d02a53eaaec51dbb59e07e48ad1f8",
+ "bought": [
+  "lighter",
+  "glass",
+  "whiskey_bottle",
+  "peanuts",
+  "hairspray",
+  "beer",
+  "ball",
+  "quarters",
+  "camera"
+ ],
+ "ninthBoughtAtTick": 2610,
+ "againAtTick": null,
+ "lastTick": 4718,
+ "mostStandingOnAnyTick": 8,
+ "ticksPerFrame": 2,
+ "times": 3,
+ "fovDegrees": 26.27556255681157,
+ "pictures": [
+  {
+   "file": "a_c418.jpg",
+   "frame": 1514,
+   "tick": 3028,
+   "ticksAfterTheNinthsPress": 418,
+   "shop": {
+    "tick": 2611,
+    "orders": [
+     {
+      "uid": "bought.9",
+      "item": "camera",
+      "tick": 2610
+     }
+    ],
+    "full": [],
+    "cardDollars": 60,
+    "bought": [
+     "bought.1:lighter",
+     "bought.2:glass",
+     "bought.3:whiskey_bottle",
+     "bought.4:peanuts",
+     "bought.5:hairspray",
+     "bought.6:beer",
+     "bought.7:ball",
+     "bought.8:quarters"
+    ],
+    "serve": null
+   },
+   "view": "free camera",
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     0,
+     0.766,
+     0.24
+    ],
+    "fov": 26.27556255681157
+   }
+  },
+  {
+   "file": "a_c1830.jpg",
+   "frame": 2220,
+   "tick": 4440,
+   "ticksAfterTheNinthsPress": 1830,
+   "shop": {
+    "tick": 4410,
+    "orders": [],
+    "full": [
+     {
+      "item": "camera",
+      "tick": 4410
+     }
+    ],
+    "cardDollars": 100,
+    "bought": [
+     "bought.1:lighter",
+     "bought.2:glass",
+     "bought.3:whiskey_bottle",
+     "bought.4:peanuts",
+     "bought.5:hairspray",
+     "bought.6:beer",
+     "bought.7:ball",
+     "bought.8:quarters"
+    ],
+    "serve": null
+   },
+   "view": "free camera",
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     0,
+     0.766,
+     0.24
+    ],
+    "fov": 26.27556255681157
+   }
+  },
+  {
+   "file": "a_c2100.jpg",
+   "frame": 2355,
+   "tick": 4710,
+   "ticksAfterTheNinthsPress": 2100,
+   "shop": {
+    "tick": 4590,
+    "orders": [],
+    "full": [],
+    "cardDollars": 100,
+    "bought": [
+     "bought.1:lighter",
+     "bought.2:glass",
+     "bought.3:whiskey_bottle",
+     "bought.4:peanuts",
+     "bought.5:hairspray",
+     "bought.6:beer",
+     "bought.7:ball",
+     "bought.8:quarters"
+    ],
+    "serve": null
+   },
+   "view": "free camera",
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     0,
+     0.766,
+     0.24
+    ],
+    "fov": 26.27556255681157
+   }
+  }
+ ]
+}

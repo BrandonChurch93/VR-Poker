@@ -1,0 +1,76 @@
+{
+ "what": "each still before against the still at the commit, the stills' own pixels",
+ "dot": "a picture point whose r+g+b stands over 40 from the mean of its four neighbours",
+ "rows": {
+  "reach_film": {
+   "before": "../inside/reach_a_film.png",
+   "after": "reach_film.png",
+   "size": [
+    1360,
+    765
+   ],
+   "px_differing_at_all": 38255,
+   "px_differing_over_24": 4233,
+   "box_of_the_differing": [
+    1098,
+    502,
+    1360,
+    765
+   ],
+   "pair_box": [
+    1060,
+    465,
+    1360,
+    765
+   ],
+   "dots_in_the_pair_box": {
+    "before": 4259,
+    "after": 0
+   },
+   "dots_in_the_whole_still": {
+    "before": 38757,
+    "after": 34498
+   },
+   "mean_step_from_the_four_neighbours_in_the_pair_box": {
+    "before": 8.7,
+    "after": 1.91
+   },
+   "pair": "pair_reach_film_x3.jpg"
+  },
+  "tube_film": {
+   "before": "../inside/tube_a_film.png",
+   "after": "tube_film.png",
+   "size": [
+    1785,
+    765
+   ],
+   "px_differing_at_all": 59998,
+   "px_differing_over_24": 7353,
+   "box_of_the_differing": [
+    1039,
+    448,
+    1348,
+    764
+   ],
+   "pair_box": [
+    1030,
+    455,
+    1330,
+    755
+   ],
+   "dots_in_the_pair_box": {
+    "before": 14177,
+    "after": 236
+   },
+   "dots_in_the_whole_still": {
+    "before": 52869,
+    "after": 38883
+   },
+   "mean_step_from_the_four_neighbours_in_the_pair_box": {
+    "before": 17.24,
+    "after": 2.58
+   },
+   "pair": "pair_tube_film_x3.jpg"
+  }
+ }
+}

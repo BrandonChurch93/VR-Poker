@@ -1,0 +1,123 @@
+{
+  "made": "Dec 5, 2026, 8:18 AM MT",
+  "commit": "25560e3db273b475051708dd9f6d423880d07dae",
+  "changes": 0,
+  "what": "table proof",
+  "file": "beforeafter_glass_rough_3x.jpg",
+  "sha256": "7efad8cac3caae9ac5862b997d5058d35d6c57b91d3826d87c1aa3d553eb9283",
+  "left": "the build at 15944a3bb12b14ba4c6614e75cb4b4437bf033f2 (its record: pipeline/look/bench/table_pass32/seat_rough.jpg.record.json), rough tier, lamp on, the seat's view room.v1 (hand.before-draw frame 33) at 2720x1530, box [1659, 1180, 220, 250] drawn at 3x",
+  "right": "the build at this record's commit, the same view, tier and box",
+  "shows": "the player's glass",
+  "size": [
+    1332,
+    750
+  ],
+  "still": {
+    "made": "Dec 5, 2026, 8:13 AM MT",
+    "agent": "table_builder_twenty",
+    "commit": "25560e3d",
+    "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+    "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "browser": "Google Chrome for Testing 159.0.8154.6",
+    "machine": {
+      "host": "space-sandbox",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+      "cores": 4,
+      "memoryGb": 7.8,
+      "platform": "linux 6.1.155",
+      "node": "v20.20.2"
+    },
+    "what": "world bench still",
+    "view": "room.v1",
+    "frame": 33,
+    "preset": "hand.before-draw",
+    "seed": 1987,
+    "tier": "rough",
+    "samples": 4,
+    "format": {
+      "width": 2720,
+      "height": 1530,
+      "name": "2720x1530"
+    },
+    "query": {
+      "preset": "hand.before-draw",
+      "lamp": "1"
+    },
+    "place": null,
+    "aim": null,
+    "tried": null,
+    "loadSeconds": 9.980525705,
+    "firstSeconds": 29.240342332,
+    "drawSeconds": null,
+    "stats": {
+      "calls": 107,
+      "triangles": 196670,
+      "points": 0,
+      "lines": 0,
+      "samples": 1,
+      "geometries": 79,
+      "textures": 115,
+      "programs": 64,
+      "perSample": {
+        "calls": 105,
+        "triangles": 196666
+      }
+    },
+    "world": {
+      "names": [
+        "wool.512",
+        "leather.512",
+        "satin.512",
+        "plaster.512",
+        "floor.512",
+        "plain.512",
+        "wood.512",
+        "enamel.512",
+        "smoke.512"
+      ],
+      "bytes": 12582909
+    },
+    "layers": null,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "standIns": [
+      "code.made-up-player",
+      "donnie.action.idle-at-the-table",
+      "donnie.action.lean-back",
+      "donnie.action.look-at-another-man",
+      "donnie.action.look-at-his-cards",
+      "donnie.action.look-at-the-player",
+      "donnie.action.push-a-bet",
+      "donnie.action.sip",
+      "room.beads",
+      "room.calendar",
+      "room.crates",
+      "room.dartboard",
+      "room.door",
+      "room.fan",
+      "room.floor",
+      "room.kegs",
+      "room.lamp",
+      "room.lamp-chain",
+      "room.light-bake",
+      "room.neon-sign",
+      "room.phone",
+      "room.radio",
+      "room.shelf",
+      "room.smoke-in-the-room",
+      "room.walls",
+      "shop.house-card",
+      "shop.item.camera",
+      "shop.item.firecrackers",
+      "shop.item.quarters",
+      "table.thing.banded-stack",
+      "vince.act.E1.06",
+      "vince.action.idle-at-the-table",
+      "vince.action.lean-back",
+      "vince.action.look-at-another-man",
+      "vince.action.look-at-his-cards",
+      "vince.action.look-at-the-player",
+      "vince.action.push-a-bet",
+      "vince.action.sip"
+    ]
+  }
+}

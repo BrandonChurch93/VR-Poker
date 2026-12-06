@@ -1,0 +1,164 @@
+{
+  "call": "M130 Call 217",
+  "head_ref_commit": "d8568bfe",
+  "headMount_scale": 1.55,
+  "deterministic_sha256": {
+    "sal_body_film_glb": "f84c9533c7c1b4163978da09f50f9875d1df63102a629973d24c217c55953549",
+    "record_seated_film_json": "fa44d8b6ea632f08f6e39eeec9e0d80035e1c0ba15fb5c8ecafd716b00aba731"
+  },
+  "head_clear_rest": {
+    "shirt_points": 0,
+    "tie_points": 0,
+    "waistcoat_points": 0,
+    "jacket_points": 0,
+    "collarRimToSkin_m": [
+      0.006,
+      0.0088
+    ]
+  },
+  "proportions": {
+    "P1_front_2400x1792": {
+      "head_cheeks": {
+        "y": 330,
+        "x0": 417,
+        "x1": 620,
+        "px": 203
+      },
+      "head_ears": {
+        "y": 290,
+        "x0": 405,
+        "x1": 628,
+        "px": 223
+      },
+      "shoulder_corner": {
+        "y": 465,
+        "x0": 274,
+        "x1": 747,
+        "px": 473
+      },
+      "shoulder_deltoid": {
+        "y": 540,
+        "x0": 236,
+        "x1": 786,
+        "px": 550
+      },
+      "ratios": {
+        "cheeks_over_corner": 0.429,
+        "cheeks_over_deltoid": 0.369,
+        "ears_over_corner": 0.471,
+        "ears_over_deltoid": 0.405
+      }
+    },
+    "V1_seat_2720x1530": {
+      "head_cheeks": {
+        "y": 560,
+        "x0": 1266,
+        "x1": 1465,
+        "px": 199
+      },
+      "head_ears": {
+        "y": 520,
+        "x0": 1256,
+        "x1": 1471,
+        "px": 215
+      },
+      "shoulder_corner": {
+        "y": 700,
+        "x0": 1126,
+        "x1": 1602,
+        "px": 476
+      },
+      "shoulder_deltoid": {
+        "y": 760,
+        "x0": 1102,
+        "x1": 1630,
+        "px": 528
+      },
+      "widest_sleeves": {
+        "y": 820,
+        "x0": 1072,
+        "x1": 1661,
+        "px": 589
+      },
+      "eye_avg_y_px": 515.5,
+      "cigar": {
+        "mouth_xy": [
+          1390,
+          597
+        ],
+        "tip_xy": [
+          1490,
+          608
+        ],
+        "visible_length_px": 100.6,
+        "barrel_thickness_px": 27.8
+      },
+      "ratios": {
+        "cheeks_over_corner": 0.418,
+        "cheeks_over_deltoid": 0.377,
+        "ears_over_corner": 0.452,
+        "ears_over_deltoid": 0.407
+      }
+    },
+    "Built_seat_scale155_d8568bfe_2720x1530": {
+      "head_cheeks": {
+        "y": 560,
+        "x0": 1261,
+        "x1": 1455,
+        "px": 194,
+        "vs_V1_pct": -2.51
+      },
+      "head_ears": {
+        "y": 520,
+        "x0": 1250,
+        "x1": 1467,
+        "px": 217,
+        "vs_V1_pct": 0.93
+      },
+      "shoulder_corner": {
+        "y": 700,
+        "x0": 1141,
+        "x1": 1571,
+        "px": 430,
+        "vs_before_px": 0
+      },
+      "shoulder_deltoid": {
+        "y": 760,
+        "x0": 1094,
+        "x1": 1610,
+        "px": 516,
+        "vs_before_px": 0
+      },
+      "widest_sleeves": {
+        "y": 820,
+        "x0": 1084,
+        "x1": 1628,
+        "px": 544,
+        "vs_before_px": 0
+      },
+      "eye_avg_y_px": 507.0,
+      "eye_world_z_m": 1.302,
+      "cigar": {
+        "mouth_xy": [
+          1372,
+          586
+        ],
+        "tip_xy": [
+          1479,
+          608
+        ],
+        "visible_length_px": 109.2,
+        "barrel_thickness_px": 33.3,
+        "length_vs_V1_pct": 8.5,
+        "thickness_vs_V1_pct": 19.8,
+        "world_length_m": 0.2085
+      },
+      "ratios": {
+        "cheeks_over_corner": 0.451,
+        "cheeks_over_deltoid": 0.376,
+        "ears_over_corner": 0.505,
+        "ears_over_deltoid": 0.421
+      }
+    }
+  }
+}

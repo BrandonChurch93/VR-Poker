@@ -1,0 +1,22 @@
+/tmp/b656/F_before/camera_3x_film.png  118.8 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+the bought things' middle at 0.2100, 0.7877, 0.1300; size 0.1201 x 0.0955 x 0.1340 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 24  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 80  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 72  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 12  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 36  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 12  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 12  castShadow true
+  meshes under shop.scene: 8, seen 8
+/tmp/b656/F_before/darts_3x_film.png  113.2 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+the bought things' middle at 0.2200, 0.7501, 0.1500; size 0.0631 x 0.0202 x 0.1400 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 68  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 64  castShadow true
+  seen: (no name) of bought.1.2  materials 1  groups 0  triangles 68  castShadow true
+  seen: (no name) of bought.1.2  materials 1  groups 0  triangles 64  castShadow true
+  seen: (no name) of bought.1.3  materials 1  groups 0  triangles 68  castShadow true
+  seen: (no name) of bought.1.3  materials 1  groups 0  triangles 64  castShadow true
+  meshes under shop.scene: 7, seen 7
+seat3x.mjs failed: page.evaluate: Target page, context or browser has been closed

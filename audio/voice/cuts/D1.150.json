@@ -1,0 +1,158 @@
+{
+ "id": "D1.150",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D1.m13",
+ "take": "rest.D1.m13.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, bad news] I asked.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m13.take1.wav",
+  "start": 2.57,
+  "end": 3.71
+ },
+ "seconds": 1.14,
+ "words": {
+  "start": 0.15,
+  "end": 1.35
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.244,
+   "end": 0.244
+  },
+  {
+   "c": "I",
+   "start": 0.244,
+   "end": 0.265
+  },
+  {
+   "c": " ",
+   "start": 0.265,
+   "end": 0.59
+  },
+  {
+   "c": "a",
+   "start": 0.59,
+   "end": 0.631
+  },
+  {
+   "c": "s",
+   "start": 0.631,
+   "end": 0.753
+  },
+  {
+   "c": "k",
+   "start": 0.753,
+   "end": 0.814
+  },
+  {
+   "c": "e",
+   "start": 0.814,
+   "end": 0.835
+  },
+  {
+   "c": "d",
+   "start": 0.835,
+   "end": 0.875
+  },
+  {
+   "c": ".",
+   "start": 0.875,
+   "end": 0.875
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.244,
+   "end": 0.265
+  },
+  {
+   "w": "asked.",
+   "start": 0.59,
+   "end": 0.875
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "671411d6382784d4",
+  "sound": {
+   "from": 0.03,
+   "to": 1.02
+  },
+  "firstWordAfterSound": 0.214,
+  "movedBy": {
+   "start": {
+    "w": "asked.",
+    "by": 0.12,
+    "timing": 0.47,
+    "tool": 0.59
+   },
+   "end": {
+    "w": "asked.",
+    "by": 0.075,
+    "timing": 0.95,
+    "tool": 0.875
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.13,
+   "end": 0.15
+  },
+  {
+   "c": "I",
+   "start": 0.15,
+   "end": 0.31
+  },
+  {
+   "c": " ",
+   "start": 0.31,
+   "end": 0.47
+  },
+  {
+   "c": "a",
+   "start": 0.47,
+   "end": 0.577
+  },
+  {
+   "c": "s",
+   "start": 0.577,
+   "end": 0.683
+  },
+  {
+   "c": "k",
+   "start": 0.683,
+   "end": 0.79
+  },
+  {
+   "c": "e",
+   "start": 0.79,
+   "end": 0.87
+  },
+  {
+   "c": "d",
+   "start": 0.87,
+   "end": 0.95
+  },
+  {
+   "c": ".",
+   "start": 0.95,
+   "end": 1.35
+  }
+ ]
+}

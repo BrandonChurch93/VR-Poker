@@ -1,0 +1,179 @@
+{
+ "renderedFrom": {
+  "commit": "2a01806db5f5df5f0c2d00ca11076ab402cafc81",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page; the top half is the rough file of c9f636dad680b3767288bb2cf0e23bfda5c0a630 drawn the same way from that clean commit"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2899432,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half"
+ },
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "face": "rest",
+ "layout": "top: before; bottom: after; same camera, face and light",
+ "caption": "top: rough file of c9f636da, mean level of the whole half 75.64, of the head's pixels 80.52; bottom: rough file of 2a01806d, mean level of the whole half 75.79, of the head's pixels 80.73",
+ "meanLevels": {
+  "topWholeHalf": 75.64,
+  "bottomWholeHalf": 75.79,
+  "topHeadPixels": 80.52,
+  "bottomHeadPixels": 80.73
+ },
+ "angleToFilmsShadedNormalDeg": {
+  "before": {
+   "pixels": 466068,
+   "roughSkin": 572225,
+   "filmSkin": 466394,
+   "median": 0.56,
+   "mean": 1.24,
+   "p90": 2.25,
+   "p99": 12.62
+  },
+  "after": {
+   "pixels": 466068,
+   "roughSkin": 572225,
+   "filmSkin": 466394,
+   "median": 0.56,
+   "mean": 1.24,
+   "p90": 2.25,
+   "p99": 12.62
+  }
+ },
+ "outline": {
+  "roughBeforeVsAfterPixelsThatDiffer": 0,
+  "overlapWithFilmBefore": 0.99831,
+  "overlapWithFilmAfter": 0.99831,
+  "headPixelsBefore": 635627,
+  "headPixelsAfter": 635627
+ },
+ "roughNormalPicture": {
+  "size": 1024,
+  "texelsOfSkin": 452269,
+  "texelsBaked": 452223,
+  "texelsLeftFlat": {
+   "noFilmSkinWithin4Mm": 46,
+   "frameWithoutArea": 0,
+   "over84Degrees": 10
+  },
+  "found": {
+   "rayOutward": 258544,
+   "rayInward": 193668,
+   "nearestPlace": 11
+  },
+  "trianglesOfSkin": 7235,
+  "trianglesLeftOutAsSwept": 0,
+  "trianglesTheWrongWayRound": 1119,
+  "shareOfOutwardSkinAreaWhoseTexelsAnotherTriangleOwns": 0.053,
+  "turnFromRoughsOwnNormalDeg": {
+   "median": 1.43,
+   "p90": 6.49,
+   "p99": 20.35
+  },
+  "errorAfter8BitsDeg": {
+   "median": 0.153,
+   "p99": 0.305
+  },
+  "filmDetailPictureRead": true,
+  "texelsSmoothedUnderTheJaw": {
+   "texels": 102042,
+   "ofThoseWholly": 79632,
+   "sigmaMm": 6.0,
+   "softMm": 16.0
+  },
+  "hairStrip": {
+   "tile": "hair_normal.png",
+   "tileTexels": 256,
+   "texelsOfTheStripATile": 59.29,
+   "steepestLeanDeg": {
+    "tile": 39.0,
+    "strip": 29.7
+   },
+   "meanLeanDeg": {
+    "tile": 11.22,
+    "strip": 10.14
+   }
+  },
+  "settings": {
+   "file": "rough_skin_normal.png",
+   "flatFile": "rough_flat_normal.png",
+   "colourFile": "skin_colour_q88.jpg",
+   "uvMap": "UVMap2",
+   "size": 1024,
+   "centreM": [
+    0.0,
+    0.09,
+    0.0
+   ],
+   "linearToDeg": 130.0,
+   "linearShare": 0.44,
+   "rim": 0.47,
+   "flatUv": [
+    0.03,
+    0.03
+   ],
+   "reachMm": 4.0,
+   "minAgree": 0.2,
+   "longestEdgeUv": 0.2,
+   "borderPx": 8,
+   "smoothUnderTheJaw": {
+    "sigmaMm": 6.0,
+    "softMm": 16.0,
+    "line": [
+     [
+      -0.1,
+      -0.105
+     ],
+     [
+      -0.08,
+      -0.115
+     ],
+     [
+      -0.04,
+      -0.135
+     ],
+     [
+      0.0,
+      -0.15
+     ],
+     [
+      0.03,
+      -0.172
+     ]
+    ]
+   },
+   "hairStrip": {
+    "tile": "hair_normal.png",
+    "rows": [
+     0,
+     18
+    ],
+    "row": 8,
+    "x": [
+     8.0,
+     1016.0
+    ],
+    "u": [
+     0.5,
+     17.5
+    ]
+   }
+  },
+  "bakedOnTheFilesOwnPointsNormalsAndUnwrapping": true
+ },
+ "picture": "2a01806d_rough_in_the_games_scene_from_the_seat_x3_rest_lamp_on_top_file_of_c9f636da_bottom_file_of_2a01806d.png",
+ "sha256": "38b5f6c467e2dd14c3ddffd2d5eae688a3a247d06ab4ea712610535d441f61c0"
+}

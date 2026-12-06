@@ -1,0 +1,7 @@
+{
+  "tool": "npx tsx pipeline/look/bench/hands_tools/knock_grid.ts --out branch_after.json",
+  "commit": "112987f14bf7e1ab1577830ddddaf6f24d73aac2",
+  "changes": 0,
+  "commitIs": "agent/blender-hands, the rule of B376 on the branch's own table",
+  "seed": 14
+}

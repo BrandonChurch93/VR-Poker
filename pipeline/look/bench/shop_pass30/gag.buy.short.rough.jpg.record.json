@@ -1,0 +1,72 @@
+{
+  "made": "Dec 4, 2026, 3:59 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "one frame of a gag's take from the seat (view room.v1), in the middle of the first line said for the gag's event",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "gag": "buy.short",
+  "preset": "gag.buy.short",
+  "event": {
+    "event": "buy.short",
+    "when": "The player taps Buy on a thing he has too little money for",
+    "man": null,
+    "moment": "G1.m02",
+    "temper": 0
+  },
+  "frame": 1137,
+  "tickOfTheTake": 2274,
+  "line": {
+    "id": "G1.02",
+    "speaker": "Sal",
+    "startTick": 2214,
+    "endTick": 2382
+  },
+  "linesOfTheMomentInTheTake": [
+    {
+      "id": "G1.02",
+      "speaker": "Sal",
+      "startTick": 2214,
+      "endTick": 2382
+    }
+  ],
+  "bought": [
+    {
+      "item": "boombox",
+      "tick": 260
+    },
+    {
+      "item": "boombox",
+      "tick": 520
+    },
+    {
+      "item": "boombox",
+      "tick": 821
+    },
+    {
+      "item": "boombox",
+      "tick": 1122
+    }
+  ],
+  "take": {
+    "ticks": 2580,
+    "sha256": "26f1553d8ef65d670f28751ca45be7bfc523c4b960a0f8464aabb9fb61c37602"
+  },
+  "drawSeconds": 3.6
+}

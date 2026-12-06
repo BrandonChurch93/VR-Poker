@@ -1,0 +1,134 @@
+{
+ "made": "Dec 5, 2026, 4:26 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "3f7c624d11013c003ce21d9c2c763e19732c3171",
+ "changes": "0 (the stand-in's proof files in hands_pass30/intake were being written anew beside this; no other tracked file differs)",
+ "what": "the rough hand alone from the player's eyes at 3x, the frames' own pixels cut to the hand: rows a chip pinched, the fan of five, a glass wrapped; columns: the left hand of set a, the left hand of set b, the right hand of set a, the right hand of set b. No word is drawn on the picture. JPEG at quality 90; the numbers are read from the frames' PNGs, none from this file's pixels.",
+ "sets": {
+  "a": {
+   "frames": "out/work/stretch2",
+   "commitOfEveryFrame": [
+    "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08"
+   ]
+  },
+  "b": {
+   "frames": "out/work/stretch3",
+   "commitOfEveryFrame": [
+    "3f7c624d11013c003ce21d9c2c763e19732c3171"
+   ]
+  }
+ },
+ "command": "run_views.ts --out out/work/stretch3 --tier rough --only stretch; stretch_marks.mts --raw out/work/stretch3 --tier rough; pair_sheet.py --a out/work/stretch2 --b out/work/stretch3 --out <this file>",
+ "numbers": {
+  "chip_left": {
+   "boxPx": [
+    582,
+    130,
+    1982,
+    1530
+   ],
+   "pixelsDifferingByOver8": 12156,
+   "byOver60": 5008,
+   "ofPixels": 1960000
+  },
+  "chip_right": {
+   "boxPx": [
+    736,
+    130,
+    2136,
+    1530
+   ],
+   "pixelsDifferingByOver8": 13304,
+   "byOver60": 5079,
+   "ofPixels": 1960000
+  },
+  "fan_left": {
+   "boxPx": [
+    479,
+    0,
+    1879,
+    1400
+   ],
+   "pixelsDifferingByOver8": 9656,
+   "byOver60": 2567,
+   "ofPixels": 1960000
+  },
+  "fan_right": {
+   "boxPx": [
+    833,
+    0,
+    2233,
+    1400
+   ],
+   "pixelsDifferingByOver8": 8035,
+   "byOver60": 1971,
+   "ofPixels": 1960000
+  },
+  "glass_left": {
+   "boxPx": [
+    710,
+    130,
+    2110,
+    1530
+   ],
+   "pixelsDifferingByOver8": 17055,
+   "byOver60": 2479,
+   "ofPixels": 1960000
+  },
+  "glass_right": {
+   "boxPx": [
+    610,
+    130,
+    2010,
+    1530
+   ],
+   "pixelsDifferingByOver8": 22134,
+   "byOver60": 2372,
+   "ofPixels": 1960000
+  }
+ },
+ "stretch": {
+  "fan_left": {
+   "edges": 11454,
+   "over2": 214,
+   "over10": 0,
+   "most": 7.5,
+   "least": 5.01
+  },
+  "fan_right": {
+   "edges": 11534,
+   "over2": 206,
+   "over10": 0,
+   "most": 8.08,
+   "least": 4.49
+  },
+  "glass_left": {
+   "edges": 11454,
+   "over2": 480,
+   "over10": 5,
+   "most": 12.48,
+   "least": 8.61
+  },
+  "glass_right": {
+   "edges": 11534,
+   "over2": 458,
+   "over10": 7,
+   "most": 11.99,
+   "least": 8.5
+  },
+  "chip_left": {
+   "edges": 11454,
+   "over2": 421,
+   "over10": 0,
+   "most": 8.89,
+   "least": 6.5
+  },
+  "chip_right": {
+   "edges": 11534,
+   "over2": 417,
+   "over10": 1,
+   "most": 10.09,
+   "least": 6.63
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "id": "A6.08",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A6.08",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.08.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[light, quick] Check.",
+ "scene": {
+  "file": "audio/voice/source/A6.08.take1.wav",
+  "start": 0.05,
+  "end": 0.72
+ },
+ "seconds": 0.67,
+ "words": {
+  "start": 0.304,
+  "end": 0.67
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.061,
+   "end": 0.061
+  },
+  {
+   "c": "C",
+   "start": 0.061,
+   "end": 0.081
+  },
+  {
+   "c": "h",
+   "start": 0.081,
+   "end": 0.162
+  },
+  {
+   "c": "e",
+   "start": 0.162,
+   "end": 0.203
+  },
+  {
+   "c": "c",
+   "start": 0.203,
+   "end": 0.244
+  },
+  {
+   "c": "k",
+   "start": 0.244,
+   "end": 0.264
+  },
+  {
+   "c": ".",
+   "start": 0.264,
+   "end": 0.264
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Check.",
+   "start": 0.061,
+   "end": 0.264
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f5d2ce308c82f7e0",
+  "sound": {
+   "from": 0.03,
+   "to": 0.67
+  },
+  "firstWordAfterSound": 0.031,
+  "movedBy": {
+   "start": {
+    "w": "Check.",
+    "by": 0.243,
+    "timing": 0.304,
+    "tool": 0.061
+   },
+   "end": {
+    "w": "Check.",
+    "by": 0.086,
+    "timing": 0.35,
+    "tool": 0.264
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.259,
+   "end": 0.304
+  },
+  {
+   "c": "C",
+   "start": 0.304,
+   "end": 0.313
+  },
+  {
+   "c": "h",
+   "start": 0.313,
+   "end": 0.323
+  },
+  {
+   "c": "e",
+   "start": 0.323,
+   "end": 0.332
+  },
+  {
+   "c": "c",
+   "start": 0.332,
+   "end": 0.341
+  },
+  {
+   "c": "k",
+   "start": 0.341,
+   "end": 0.35
+  },
+  {
+   "c": ".",
+   "start": 0.35,
+   "end": 0.67
+  }
+ ]
+}

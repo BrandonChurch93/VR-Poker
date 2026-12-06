@@ -1,0 +1,302 @@
+{
+ "commit": "119a6184de69dad4cb83cb541f6f929eba85046a",
+ "changes": 0,
+ "made": "Dec 5, 2026, 2:51 AM MT",
+ "how": "left: the build; right: the approved picture (a /tmp copy). The lamp is on in every picture. Nothing is written on a picture.",
+ "pictures": [
+  {
+   "file": "1.jpg",
+   "what": "the bottle and two glasses",
+   "zoom": 3,
+   "tier": "film",
+   "view": "room.v1",
+   "buildBoxAt2720": [
+    1679,
+    829,
+    420,
+    460
+   ],
+   "approvedBoxAt2720": [
+    1500,
+    690,
+    420,
+    460
+   ],
+   "approvedBoxScaledToTheBuildBox": false,
+   "approved": "V1",
+   "approvedSha256": "417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26",
+   "stillSha256": "1a7a0cfb28740da26c4a3c0532a7f4f3685405fffe793533f9696379756b77d8",
+   "measured": {
+    "build": {
+     "L": 42.5,
+     "a": 11.4,
+     "b": 20.94,
+     "C": 23.84,
+     "h": 61.4,
+     "L_p05": 10.46,
+     "L_p95": 84.92,
+     "L_std": 22.81,
+     "detail": 1.718
+    },
+    "approved": {
+     "L": 40.71,
+     "a": 18.75,
+     "b": 16.37,
+     "C": 24.89,
+     "h": 41.1,
+     "L_p05": 16.0,
+     "L_p95": 75.0,
+     "L_std": 17.95,
+     "detail": 3.259
+    },
+    "dE2000_of_means": 7.69,
+    "dL": 1.79,
+    "dC": -1.05,
+    "detail_ratio_build_over_approved": 0.527,
+    "L_spread_ratio_build_over_approved": 1.262
+   }
+  },
+  {
+   "file": "2.jpg",
+   "what": "a whiskey glass (build: the glass at the left seat; approved: the player's)",
+   "zoom": 3,
+   "tier": "film",
+   "view": "room.v1",
+   "buildBoxAt2720": [
+    850,
+    873,
+    220,
+    250
+   ],
+   "approvedBoxAt2720": [
+    1870,
+    1280,
+    220,
+    250
+   ],
+   "approvedBoxScaledToTheBuildBox": false,
+   "approved": "V1",
+   "approvedSha256": "417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26",
+   "stillSha256": "1a7a0cfb28740da26c4a3c0532a7f4f3685405fffe793533f9696379756b77d8",
+   "measured": {
+    "build": {
+     "L": 45.89,
+     "a": 11.57,
+     "b": 22.07,
+     "C": 24.92,
+     "h": 62.3,
+     "L_p05": 11.22,
+     "L_p95": 85.37,
+     "L_std": 26.55,
+     "detail": 2.151
+    },
+    "approved": {
+     "L": 41.16,
+     "a": 1.88,
+     "b": 21.53,
+     "C": 21.62,
+     "h": 85.0,
+     "L_p05": 22.55,
+     "L_p95": 60.4,
+     "L_std": 11.84,
+     "detail": 1.381
+    },
+    "dE2000_of_means": 10.11,
+    "dL": 4.73,
+    "dC": 3.3,
+    "detail_ratio_build_over_approved": 1.558,
+    "L_spread_ratio_build_over_approved": 1.959
+   }
+  },
+  {
+   "file": "3.jpg",
+   "what": "the ashtray",
+   "zoom": 3,
+   "tier": "film",
+   "view": "room.v1",
+   "buildBoxAt2720": [
+    988,
+    1126,
+    320,
+    180
+   ],
+   "approvedBoxAt2720": [
+    440,
+    1170,
+    320,
+    180
+   ],
+   "approvedBoxScaledToTheBuildBox": false,
+   "approved": "V1",
+   "approvedSha256": "417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26",
+   "stillSha256": "1a7a0cfb28740da26c4a3c0532a7f4f3685405fffe793533f9696379756b77d8",
+   "measured": {
+    "build": {
+     "L": 55.2,
+     "a": -3.6,
+     "b": 21.59,
+     "C": 21.89,
+     "h": 99.5,
+     "L_p05": 29.74,
+     "L_p95": 84.44,
+     "L_std": 17.39,
+     "detail": 2.215
+    },
+    "approved": {
+     "L": 41.67,
+     "a": 5.58,
+     "b": 13.87,
+     "C": 14.95,
+     "h": 68.1,
+     "L_p05": 19.07,
+     "L_p95": 74.54,
+     "L_std": 16.1,
+     "detail": 3.344
+    },
+    "dE2000_of_means": 17.81,
+    "dL": 13.53,
+    "dC": 6.94,
+    "detail_ratio_build_over_approved": 0.662,
+    "L_spread_ratio_build_over_approved": 0.986
+   }
+  },
+  {
+   "file": "4.jpg",
+   "what": "the player's glass, the bottle and the ashtray, from above",
+   "zoom": 3,
+   "tier": "film",
+   "view": "table.top",
+   "buildBoxAt2720": [
+    1190,
+    760,
+    420,
+    280
+   ],
+   "approvedBoxAt2720": [
+    597,
+    808,
+    479,
+    319
+   ],
+   "approvedBoxScaledToTheBuildBox": true,
+   "approved": "T",
+   "approvedSha256": "0cd8ef9256326a63039f36f6944b3d8a69353be64e3d374fef5b65b41ea98881",
+   "stillSha256": "efa2d893e6c84eafe41537022fb43cee7db92db49ce5e9f178f4ff5868229db3",
+   "measured": {
+    "build": {
+     "L": 57.72,
+     "a": 2.61,
+     "b": 21.19,
+     "C": 21.35,
+     "h": 83.0,
+     "L_p05": 28.07,
+     "L_p95": 85.39,
+     "L_std": 18.97,
+     "detail": 1.353
+    },
+    "approved": {
+     "L": 55.95,
+     "a": -10.7,
+     "b": 15.74,
+     "C": 19.04,
+     "h": 124.2,
+     "L_p05": 19.36,
+     "L_p95": 94.6,
+     "L_std": 21.15,
+     "detail": 2.896
+    },
+    "dE2000_of_means": 14.36,
+    "dL": 1.77,
+    "dC": 2.31,
+    "detail_ratio_build_over_approved": 0.467,
+    "L_spread_ratio_build_over_approved": 0.762
+   }
+  },
+  {
+   "file": "5.jpg",
+   "what": "the player's whole view, film tier, 2720x1530",
+   "tier": "film",
+   "view": "room.v1",
+   "size": [
+    2720,
+    1530
+   ],
+   "approved": "V1",
+   "approvedSha256": "417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26",
+   "approvedResized": false,
+   "stillSha256": "1a7a0cfb28740da26c4a3c0532a7f4f3685405fffe793533f9696379756b77d8",
+   "measured": {
+    "build": {
+     "L": 40.22,
+     "a": 10.9,
+     "b": 16.63,
+     "C": 19.89,
+     "h": 56.7,
+     "L_p05": 0.98,
+     "L_p95": 85.76,
+     "L_std": 24.94,
+     "detail": 1.149
+    },
+    "approved": {
+     "L": 38.7,
+     "a": 12.12,
+     "b": 15.3,
+     "C": 19.51,
+     "h": 51.6,
+     "L_p05": 6.25,
+     "L_p95": 76.0,
+     "L_std": 19.58,
+     "detail": 1.927
+    },
+    "dE2000_of_means": 2.15,
+    "dL": 1.52,
+    "dC": 0.38,
+    "detail_ratio_build_over_approved": 0.596,
+    "L_spread_ratio_build_over_approved": 1.215
+   }
+  },
+  {
+   "file": "6.jpg",
+   "what": "the player's whole view, rough tier, 1280x720 (the approved picture made the same size)",
+   "tier": "rough",
+   "view": "room.v1",
+   "size": [
+    1280,
+    720
+   ],
+   "approved": "V1",
+   "approvedSha256": "417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26",
+   "approvedResized": true,
+   "stillSha256": "84b99ca067f740ab2740e2d4874228aeadf2bb36096db59185410832686d2218",
+   "measured": {
+    "build": {
+     "L": 40.28,
+     "a": 10.89,
+     "b": 16.69,
+     "C": 19.93,
+     "h": 56.9,
+     "L_p05": 1.02,
+     "L_p95": 85.76,
+     "L_std": 24.84,
+     "detail": 1.962
+    },
+    "approved": {
+     "L": 38.71,
+     "a": 12.11,
+     "b": 15.29,
+     "C": 19.5,
+     "h": 51.6,
+     "L_p05": 6.37,
+     "L_p95": 75.3,
+     "L_std": 19.39,
+     "detail": 2.577
+    },
+    "dE2000_of_means": 2.21,
+    "dL": 1.57,
+    "dC": 0.43,
+    "detail_ratio_build_over_approved": 0.761,
+    "L_spread_ratio_build_over_approved": 1.229
+   }
+  }
+ ]
+}

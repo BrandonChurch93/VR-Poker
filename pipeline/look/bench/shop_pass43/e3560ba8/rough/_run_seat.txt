@@ -1,0 +1,37 @@
+/tmp/b693/rough/lighter_seat_rough.png  17.1 s  commit e3560ba8ec9e3351e34127075e2c9ee2822c6b2b
+the bought things' middle at 0.2300, 0.7747, 0.1200; size 0.0657 x 0.0694 x 0.0455 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.lighter.rough of bought.1  materials 1  groups 0  triangles 140  castShadow true
+  meshes under shop.scene: 2, seen 2
+/tmp/b693/rough/glass_seat_rough.png  8.9 s  commit e3560ba8ec9e3351e34127075e2c9ee2822c6b2b
+the bought things' middle at 0.2200, 0.7825, 0.1300; size 0.0780 x 0.0850 x 0.0780 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 40  castShadow true
+  seen: shop.prop.glass.rough of bought.1  materials 1  groups 0  triangles 624  castShadow true
+  meshes under shop.scene: 3, seen 3
+/tmp/b693/rough/whiskey_bottle_seat_rough.png  7.8 s  commit e3560ba8ec9e3351e34127075e2c9ee2822c6b2b
+the bought things' middle at 0.2200, 0.8800, 0.1300; size 0.0920 x 0.2800 x 0.0920 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.whiskey_bottle.rough of bought.1  materials 1  groups 0  triangles 272  castShadow true
+  meshes under shop.scene: 2, seen 2
+/tmp/b693/rough/peanuts_seat_rough.png  6.6 s  commit e3560ba8ec9e3351e34127075e2c9ee2822c6b2b
+the bought things' middle at 0.2200, 0.7650, 0.1300; size 0.1280 x 0.0500 x 0.1280 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.peanuts.rough of bought.1  materials 1  groups 0  triangles 2284  castShadow true
+  meshes under shop.scene: 2, seen 2
+/tmp/b693/rough/beer_seat_rough.png  6.3 s  commit e3560ba8ec9e3351e34127075e2c9ee2822c6b2b
+the bought things' middle at 0.2200, 0.8550, 0.1300; size 0.0600 x 0.2300 x 0.0600 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.beer.rough of bought.1  materials 1  groups 0  triangles 376  castShadow true
+  meshes under shop.scene: 2, seen 2
+/tmp/b693/rough/bottle_rocket_seat_rough.png  5.4 s  commit e3560ba8ec9e3351e34127075e2c9ee2822c6b2b
+the bought things' middle at 0.2000, 0.7600, 0.1400; size 0.1111 x 0.0400 x 0.2808 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.bottle_rocket.rough of bought.1  materials 1  groups 0  triangles 192  castShadow true
+  meshes under shop.scene: 2, seen 2
+/tmp/b693/rough/quarters_seat_rough.png  3.9 s  commit e3560ba8ec9e3351e34127075e2c9ee2822c6b2b
+the bought things' middle at 0.2500, 0.7521, 0.1200; size 0.0700 x 0.0243 x 0.0243 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.quarters.rough of bought.1  materials 1  groups 0  triangles 224  castShadow true
+  meshes under shop.scene: 2, seen 2
+exit 0

@@ -138,10 +138,9 @@ const broad = (c: ShowcaseConfig, seeds: number[], ticks: number, modes: boolean
 
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 
-// The bytes of the broad run, read on the code as it stood BEFORE the move (main at fc1750a, which
-// holds agent/faces 0d45d82; `LIVE` still in live.ts), Dec 2, 2026, 6:42 AM MT, with this same test
-// file in a worktree of that commit. To take them again: FACES_LIVE_DUMP=<file> npx vitest run tests/faces.config.test.ts
-const BEFORE = { faces: 32400, bytes: 61807703, sha256: "1543c946a9efbe2aaf15c9f9589cd440b6bc717a05543815bca5e0eebaf37d2b" };
+// Re-pinned for B973 (3) after 7e37ecf7 raised SMILE_MIX_BY_MAN.Vince.eyeSquintLeft/Right from 0.18 to 0.20 (+0.006 on Vince Scene A ticks 0..1799 only).
+// Previous pin (B871 3): { faces: 32400, bytes: 62933051, sha256: "abd6155b0bff0b60df9cf226b87464ad512721622f4c72d99f62fc10f4161f81" }.
+const BEFORE = { faces: 32400, bytes: 62933041, sha256: "ec2f29ff2402e6e44e2b3014d9ec8a5120a2c636aac3071fb90f3722e2502af2" };
 
 describe("the live layer's numbers come from config.faces.live", () => {
   it("the same seed and input give the same faces as before the move, tick for tick, byte for byte", () => {

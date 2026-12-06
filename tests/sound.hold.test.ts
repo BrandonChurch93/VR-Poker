@@ -69,13 +69,24 @@ describe("a word that ends after the file has stopped sounding ends at that edge
     const after = [{ c: " ", start: 0, end: 2.5 }, ...letters("Heh.", 2.5, 2.7)];
     expect(endAtSound(after, sound).moved).toEqual([]);
   });
-  it("the row that ships so, C6.21, stays not passed, ends at its file's last sound, and keeps its letters as they came", () => {
+  it("no row ships so since Dec 5, 2026: C6.21, the one row that did, is a laugh with no word in its timing record", () => {
+    // Until Dec 5, 2026 C6.21 shipped as the word "Heh." whose letters ended at 2.73 s in a file that stopped
+    // sounding at 2.42 s: not passed, its end moved to the sound. The cut that replaced it (Brandon's word on the
+    // laugh, kit/notes/brief-sound-ninth-owner.md, Job 1) is a laugh with no word: there is no letter to move.
     const cut = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../audio/voice/cuts/C6.21.json"), "utf8"));
-    expect(cut.timing.passed).toBe(false);
-    expect(cut.wordTimes.at(-1).end).toBe(cut.timing.sound.to);
-    expect(cut.timing.endMovedToTheSound.words).toEqual([{ w: "Heh.", from: 2.73, to: 2.42 }]);
-    expect(Math.max(...cut.charactersAsCame.map((c: { end: number }) => c.end))).toBeGreaterThan(cut.timing.sound.to);
-    expect(timeRow({ kind: "line", characters: cut.charactersAsCame }, null, { from: 0.03, to: 2.42, runs: [] }).passed).toBe(false);
+    expect(cut.timing.passed).toBe(true);
+    expect(cut.timing.state).toBe("no words");
+    expect(cut.wordTimes).toEqual([]);
+    expect(cut.characters).toEqual([]);
+    expect(cut.words).toBeNull();
+    expect(cut.timing.endMovedToTheSound).toBeUndefined();
+    expect(cut.charactersAsCame).toBeUndefined();
+    // Since Dec 5, 2026, 10:25 AM MT the cut is call 2's (the lead's mail B884 (2)): it ends in a measured silence
+    // inside the laugh, so its last sound lies a little before the file's end and never after it.
+    expect(cut.timing.sound.to).toBeLessThanOrEqual(cut.seconds);
+    expect(cut.seconds - cut.timing.sound.to).toBeLessThan(0.1);
+    // The letters of the old cut, as they came, still do not pass against the sound it had.
+    expect(timeRow({ kind: "line", characters: came }, null, { from: 0.03, to: 2.42, runs: [] }).passed).toBe(false);
   });
 });
 

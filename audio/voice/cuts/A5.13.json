@@ -1,0 +1,115 @@
+{
+ "id": "A5.13",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A5.13",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.13.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[quick, eager] One.",
+ "scene": {
+  "file": "audio/voice/source/A5.13.take1.wav",
+  "start": 0.06,
+  "end": 0.72
+ },
+ "seconds": 0.66,
+ "words": {
+  "start": 0.1,
+  "end": 0.66
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.227,
+   "end": 0.227
+  },
+  {
+   "c": "O",
+   "start": 0.227,
+   "end": 0.247
+  },
+  {
+   "c": "n",
+   "start": 0.247,
+   "end": 0.289
+  },
+  {
+   "c": "e",
+   "start": 0.289,
+   "end": 0.392
+  },
+  {
+   "c": ".",
+   "start": 0.392,
+   "end": 0.392
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "One.",
+   "start": 0.227,
+   "end": 0.392
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "52e678b35ef84984",
+  "sound": {
+   "from": 0.03,
+   "to": 0.54
+  },
+  "firstWordAfterSound": 0.197,
+  "movedBy": {
+   "start": {
+    "w": "One.",
+    "by": 0.127,
+    "timing": 0.1,
+    "tool": 0.227
+   },
+   "end": {
+    "w": "One.",
+    "by": 0.028,
+    "timing": 0.42,
+    "tool": 0.392
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.082,
+   "end": 0.1
+  },
+  {
+   "c": "O",
+   "start": 0.1,
+   "end": 0.207
+  },
+  {
+   "c": "n",
+   "start": 0.207,
+   "end": 0.313
+  },
+  {
+   "c": "e",
+   "start": 0.313,
+   "end": 0.42
+  },
+  {
+   "c": ".",
+   "start": 0.42,
+   "end": 0.66
+  }
+ ]
+}

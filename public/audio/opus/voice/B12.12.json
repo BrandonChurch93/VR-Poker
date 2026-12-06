@@ -1,0 +1,209 @@
+{
+ "id": "B12.12",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.B12.m03",
+ "take": "rest.B12.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[loud, robbed, laughing] [laughs] Damn! He keeps the car!",
+ "scene": {
+  "file": "audio/voice/source/rest.B12.m03.take1.wav",
+  "start": 0,
+  "end": 3.79
+ },
+ "seconds": 3.79,
+ "words": {
+  "start": 1.44,
+  "end": 3.927
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.484,
+   "end": 1.484
+  },
+  {
+   "c": " ",
+   "start": 1.484,
+   "end": 1.484
+  },
+  {
+   "c": "D",
+   "start": 1.484,
+   "end": 1.664
+  },
+  {
+   "c": "a",
+   "start": 1.664,
+   "end": 2.005
+  },
+  {
+   "c": "m",
+   "start": 2.005,
+   "end": 2.086
+  },
+  {
+   "c": "n",
+   "start": 2.086,
+   "end": 2.106
+  },
+  {
+   "c": "!",
+   "start": 2.106,
+   "end": 2.106
+  },
+  {
+   "c": " ",
+   "start": 2.106,
+   "end": 2.426
+  },
+  {
+   "c": "H",
+   "start": 2.426,
+   "end": 2.507
+  },
+  {
+   "c": "e",
+   "start": 2.507,
+   "end": 2.547
+  },
+  {
+   "c": " ",
+   "start": 2.547,
+   "end": 2.647
+  },
+  {
+   "c": "k",
+   "start": 2.647,
+   "end": 2.707
+  },
+  {
+   "c": "e",
+   "start": 2.707,
+   "end": 2.787
+  },
+  {
+   "c": "e",
+   "start": 2.787,
+   "end": 2.807
+  },
+  {
+   "c": "p",
+   "start": 2.807,
+   "end": 2.868
+  },
+  {
+   "c": "s",
+   "start": 2.868,
+   "end": 2.888
+  },
+  {
+   "c": " ",
+   "start": 2.888,
+   "end": 2.988
+  },
+  {
+   "c": "t",
+   "start": 2.988,
+   "end": 3.008
+  },
+  {
+   "c": "h",
+   "start": 3.008,
+   "end": 3.068
+  },
+  {
+   "c": "e",
+   "start": 3.068,
+   "end": 3.088
+  },
+  {
+   "c": " ",
+   "start": 3.088,
+   "end": 3.168
+  },
+  {
+   "c": "c",
+   "start": 3.168,
+   "end": 3.509
+  },
+  {
+   "c": "a",
+   "start": 3.509,
+   "end": 3.67
+  },
+  {
+   "c": "r",
+   "start": 3.67,
+   "end": 3.73
+  },
+  {
+   "c": "!",
+   "start": 3.73,
+   "end": 3.73
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Damn!",
+   "start": 1.484,
+   "end": 2.106
+  },
+  {
+   "w": "He",
+   "start": 2.426,
+   "end": 2.547
+  },
+  {
+   "w": "keeps",
+   "start": 2.647,
+   "end": 2.888
+  },
+  {
+   "w": "the",
+   "start": 2.988,
+   "end": 3.088
+  },
+  {
+   "w": "car!",
+   "start": 3.168,
+   "end": 3.73
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0f1a53884bb37f8a",
+  "sound": {
+   "from": 0.02,
+   "to": 3.75
+  },
+  "firstWordAfterSound": 1.464,
+  "movedBy": {
+   "start": {
+    "w": "Damn!",
+    "by": 0.044,
+    "timing": 1.44,
+    "tool": 1.484
+   },
+   "end": {
+    "w": "car!",
+    "by": 0.19,
+    "timing": 3.92,
+    "tool": 3.73
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "car!"
+  ]
+ }
+}

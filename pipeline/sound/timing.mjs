@@ -22,9 +22,19 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readData, sameWords, MODELS, TOOL } from "./hear.mjs";
 import { wordsOf } from "./lib/words.mjs";
-import { TIMING, STATE, BY, wordsOfTiming, soundOfSamples, onSound, outsideSound, silenceInside, compareWords, timeRow } from "./lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, wordsOfTiming, soundOfSamples, onSound, outsideSound, silenceInside, compareWords, timeRow, mayHaveWordlessStart, wordlessRuleOf } from "./lib/retime.mjs";
+import { REST9 } from "./lib/rest.mjs";
 
-export { TIMING, STATE, BY, wordsOfTiming, soundOfSamples, compareWords, timeRow };
+export { TIMING, STATE, BY, SECOND_WAY, wordsOfTiming, soundOfSamples, compareWords, timeRow };
+
+/** Is this cut a row of the lines without a voice (the ninth owner's brief, Job 3)? A line made alone, or a row of one of its scenes. */
+export const isRestCut = (cut) => cut.of === REST9.of || String(cut.piece ?? "").startsWith("rest.");
+
+/**
+ * The lead's ruling B544 (5): a line of the lines without a voice with more than three words whose words no way
+ * could place is held out of the game's list (it stays on the branch) until they are placed.
+ */
+export const heldForItsWords = (cut) => isRestCut(cut) && cut.kind === "line" && cut.timing && cut.timing.passed === false && (cut.wordTimes ?? []).length > SECOND_WAY.moreWordsThan;
 export { charactersFromAligned, toolFault, onSound, silenceInside } from "./lib/retime.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -98,14 +108,22 @@ export const timeCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), ids = 
   }
   const lines = rows.filter((r) => r.cut.kind === "line" && wordsOfTiming(r.came).length);
   const answers = alignFiles(lines.map((r) => ({ wav: r.wav, words: textWords(r.came) })), data, { run });
+  // The second way (B544 (5)) is for the lines without a voice only: what the two hearings heard on the cut file
+  // itself, read from the record (audio/records/words-heard.json, by the file's sha256); nothing is heard here.
+  const heard = readData().heard ?? {};
+  const { same, wordless } = sameWords();
+  const sameWord = (a, b) => JSON.stringify(wordsOf(a, same)) === JSON.stringify(wordsOf(b, same));
+  // B827 (5), B854 (3): only a row whose `sound_lead` asks for a wordless sound at its start may have one written.
+  const leadRows = new Set(JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8")).filter((l) => l.sound_lead).map((l) => l.id));
   for (const r of rows) {
     r.sound = soundOfFile(r.wav);
     r.aligned = answers.get(r.wav) ?? null;
-    r.verdict = timeRow({ kind: r.cut.kind, characters: r.came }, r.aligned, r.sound);
+    const second = isRestCut(r.cut) && r.cut.kind === "line" ? { hearings: MODELS.map((m) => heard[`${shaOf(r.wav)}:${m}`]).filter((h) => h && Array.isArray(h.words)).map((h) => ({ model: h.model, words: h.words })), sameWord, syllables: mayHaveWordlessStart(r.id, leadRows) ? wordless.syllables : [], wordlessRule: wordlessRuleOf(r.id) ?? undefined } : null;
+    r.verdict = timeRow({ kind: r.cut.kind, characters: r.came }, r.aligned, r.sound, TIMING, second);
     if (write) {
       const next = { ...r.cut, characters: r.verdict.characters, wordTimes: r.verdict.wordTimes, timing: timingOf(r.verdict, r.sound, shaOf(r.wav).slice(0, 16)) };
       delete next.charactersAsCame;
-      if (r.verdict.state === STATE.again || r.verdict.endMoved?.length) next.charactersAsCame = r.came;
+      if (r.verdict.state === STATE.again || r.verdict.state === STATE.second || r.verdict.endMoved?.length) next.charactersAsCame = r.came;
       const text = JSON.stringify(next, null, 1) + "\n";
       if (text !== fs.readFileSync(r.file, "utf8")) fs.writeFileSync(r.file, text);
       r.cut = next;
@@ -129,10 +147,12 @@ export const timingOf = (v, sound, cutSha = null) => ({
   why: v.why,
   rule: "kit/addenda/009, section 4 (M23)",
   toleranceSeconds: TIMING.toleranceSeconds,
-  tool: v.by === BY.none ? null : ALIGN.tool,
+  tool: v.by === BY.none ? null : v.secondWay ? `${TOOL}, model ${v.secondWay.model}; the forced aligner (${ALIGN.tool}) could not place the words` : ALIGN.tool,
+  ...(v.secondWay ? { secondWay: { ...v.secondWay, note: "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed." } } : {}),
   cut: cutSha,
   sound: { from: sound.from, to: sound.to },
   firstWordAfterSound: firstWordGap(v.wordTimes, sound),
+  ...(v.wordlessStart ? { wordlessStart: { ...v.wordlessStart, note: "the file starts with a sound that is no word of the row: `start` is the file's first sounding slice (MEASURED), `end` the start of the row's first word as the hearing places it, `heard` what that hearing wrote for it (STATED by a tool, not a hearing by a person); every syllable of it is on the config's list of wordless syllables and the script's `sound_lead` asks for a wordless sound there" } } : {}),
   ...(v.moved ? { movedBy: { start: v.moved.start, end: v.moved.end, note: "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end" } } : {}),
   ...(v.came && !v.came.inside ? { outsideTheSoundAsItCame: v.came.outside } : {}),
   ...(v.trimmed?.length ? { trimmedToTheSound: v.trimmed } : {}),

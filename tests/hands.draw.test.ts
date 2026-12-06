@@ -1,6 +1,11 @@
-// The stand-in drawing of the player's hands, built with no browser: three.js makes shapes without one.
-// What is checked is what the picture stands on: each hand is one flagged group, its 25 balls are at the
-// 25 joints of the hand the world holds, on every tick of a scripted reach, grab and put-down.
+// WHAT THIS FILE HOLDS OF THE BALLS AND STICKS (the lead's ruling B473, item 3, Dec 4, 2026): where it builds the
+// skeleton's drawing of src/hands/draw.ts (buildHands, or handsSystem.build with no browser), it holds the joints'
+// reckoning and that builder's own safety, NOT what a player is drawn. In a browser the hands' system builds the two
+// clay hands only and never calls that builder (tests/hands.built.test.ts).
+// The balls-and-sticks drawing of the hands' skeleton, built with no browser: three.js makes shapes without one.
+// It was the hands' stand-in; the clay hands are built now and it is flagged as nothing (B441). What is checked:
+// each hand is one group that no part's stand-in mark is on, and its 25 balls are at the 25 joints of the hand
+// the world holds, on every tick of a scripted reach, grab and put-down.
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { config } from "../src/core/config";
@@ -24,17 +29,17 @@ const build = async () => {
   return { system, root, flagged };
 };
 
-describe("the player's hands drawn as stand-ins", () => {
-  it("each hand is one group flagged as the stand-in of its part: 25 balls, a stick a bone, a palm; the watch on the left", async () => {
+describe("the hands' skeleton drawn as balls and sticks, where there is no browser", () => {
+  it("each hand is one group, flagged as no part's stand-in (B441: the clay hands are built): 25 balls, a stick a bone, a palm; the watch on the left", async () => {
     const { root, flagged } = await build();
-    expect(flagged).toEqual(["hands.left-hand", "hands.right-hand"]);
+    expect(flagged).toEqual([]);
     expect(root.children.map((c) => c.name)).toEqual(["hands.left-hand", "hands.right-hand"]);
     expect(BONES.length).toBe(24);
     for (const group of root.children) {
       const meshes: THREE.Mesh[] = [];
       group.traverse((o) => void ((o as THREE.Mesh).isMesh && meshes.push(o as THREE.Mesh)));
       expect(meshes.length).toBe(25 + 24 + 1 + (group.name === "hands.left-hand" ? 1 : 0));
-      for (const m of meshes) expect(m.userData[STAND_IN_MARK], m.name).toBe(group.name);
+      for (const m of meshes) expect(m.userData[STAND_IN_MARK], m.name).toBeUndefined();
     }
     expect(root.getObjectByName("left.watch")).toBeDefined();
     expect(root.getObjectByName("right.watch")).toBeUndefined();

@@ -1,0 +1,138 @@
+{
+ "id": "C12.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "C12.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C12.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, watchful] Going somewhere?",
+ "scene": {
+  "file": "audio/voice/source/C12.01.take1.wav",
+  "start": 0.11,
+  "end": 1.34
+ },
+ "seconds": 1.23,
+ "words": {
+  "start": 0.13,
+  "end": 1.33
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.107,
+   "end": 0.13
+  },
+  {
+   "c": "G",
+   "start": 0.13,
+   "end": 0.178
+  },
+  {
+   "c": "o",
+   "start": 0.178,
+   "end": 0.226
+  },
+  {
+   "c": "i",
+   "start": 0.226,
+   "end": 0.274
+  },
+  {
+   "c": "n",
+   "start": 0.274,
+   "end": 0.322
+  },
+  {
+   "c": "g",
+   "start": 0.322,
+   "end": 0.37
+  },
+  {
+   "c": " ",
+   "start": 0.37,
+   "end": 0.53
+  },
+  {
+   "c": "s",
+   "start": 0.53,
+   "end": 0.557
+  },
+  {
+   "c": "o",
+   "start": 0.557,
+   "end": 0.583
+  },
+  {
+   "c": "m",
+   "start": 0.583,
+   "end": 0.61
+  },
+  {
+   "c": "e",
+   "start": 0.61,
+   "end": 0.677
+  },
+  {
+   "c": "w",
+   "start": 0.677,
+   "end": 0.743
+  },
+  {
+   "c": "h",
+   "start": 0.743,
+   "end": 0.81
+  },
+  {
+   "c": "e",
+   "start": 0.81,
+   "end": 0.877
+  },
+  {
+   "c": "r",
+   "start": 0.877,
+   "end": 0.943
+  },
+  {
+   "c": "e",
+   "start": 0.943,
+   "end": 1.01
+  },
+  {
+   "c": "?",
+   "start": 1.01,
+   "end": 1.33
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Going",
+   "start": 0.13,
+   "end": 0.37
+  },
+  {
+   "w": "somewhere?",
+   "start": 0.53,
+   "end": 1.01
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c618de15ff0e571f",
+  "sound": {
+   "from": 0.03,
+   "to": 1.11
+  },
+  "firstWordAfterSound": 0.1
+ }
+}

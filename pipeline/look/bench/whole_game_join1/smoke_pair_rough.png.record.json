@@ -1,0 +1,41 @@
+{
+ "what": "the room's smoke alone, room.v1, hand.before-draw frame 33, rough tier 1280x720, two pictures pasted side by side unchanged, no label",
+ "left": {
+  "file": "smoke_after_f75ff834_rough.png",
+  "sha256": "14dc4dd87a667b4417a8a969d8038262e07c8c9c73e46bd6a00a37425a15a864",
+  "commit": "f75ff834cd09d093e943a74fc7af24606da83e93",
+  "smoke": "src/world/smoke.ts and the smoke numbers of config/look.json as Sal's branch brought them (merge 3b7b03d1)"
+ },
+ "right": {
+  "file": "smoke_before_7fef7e24_rough.png",
+  "sha256": "416b558237733e8958210a07d148bf6bbb82ff44830671dc4812a45882e04208",
+  "commit": "7fef7e247e43baf58a782363b7e501d56bf9883d",
+  "smoke": "src/world/smoke.ts and config/look.json as they were on this branch one commit before that merge (the light builder's)"
+ },
+ "sha256": "826e7255c91f19bf1d60c3a13a790249deeeff3dfcaab1837bdbd32d505b6465",
+ "measured": {
+  "left": {
+   "meanLuma": 9.46,
+   "maxLuma": 143,
+   "pixelsOverLuma2": 167971,
+   "pixelsOverLuma30": 108345,
+   "box": "x 161-1105, y 0-555",
+   "meanLumaOfThosePixels": 51.8,
+   "triangles": 1028,
+   "draws": 6
+  },
+  "right": {
+   "meanLuma": 1.93,
+   "maxLuma": 77,
+   "pixelsOverLuma2": 101989,
+   "pixelsOverLuma30": 16664,
+   "box": "x 283-974, y 0-467",
+   "meanLumaOfThosePixels": 17.2,
+   "triangles": 964,
+   "draws": 6
+  }
+ },
+ "by": "whole_game_joiner",
+ "made": "Dec 4, 2026, 10:04 PM MT",
+ "tool": "PIL paste; luma = 0.2126 R + 0.7152 G + 0.0722 B of the 8-bit picture"
+}

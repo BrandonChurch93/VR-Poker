@@ -1,0 +1,516 @@
+{
+ "id": "D2.113",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D2.m06",
+ "take": "rest.D2.m06.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[apologetic, covering for him] [chuckles] He tells it better when he's had a few.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m06.take1.wav",
+  "start": 8.68,
+  "end": 11.51
+ },
+ "seconds": 2.83,
+ "words": {
+  "start": 1.107,
+  "end": 2.938
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.044,
+   "end": 1.044
+  },
+  {
+   "c": " ",
+   "start": 1.044,
+   "end": 1.044
+  },
+  {
+   "c": "H",
+   "start": 1.044,
+   "end": 1.084
+  },
+  {
+   "c": "e",
+   "start": 1.084,
+   "end": 1.124
+  },
+  {
+   "c": " ",
+   "start": 1.124,
+   "end": 1.224
+  },
+  {
+   "c": "t",
+   "start": 1.224,
+   "end": 1.264
+  },
+  {
+   "c": "e",
+   "start": 1.264,
+   "end": 1.285
+  },
+  {
+   "c": "l",
+   "start": 1.285,
+   "end": 1.345
+  },
+  {
+   "c": "l",
+   "start": 1.345,
+   "end": 1.405
+  },
+  {
+   "c": "s",
+   "start": 1.405,
+   "end": 1.445
+  },
+  {
+   "c": " ",
+   "start": 1.445,
+   "end": 1.525
+  },
+  {
+   "c": "i",
+   "start": 1.525,
+   "end": 1.545
+  },
+  {
+   "c": "t",
+   "start": 1.545,
+   "end": 1.566
+  },
+  {
+   "c": " ",
+   "start": 1.566,
+   "end": 1.626
+  },
+  {
+   "c": "b",
+   "start": 1.626,
+   "end": 1.686
+  },
+  {
+   "c": "e",
+   "start": 1.686,
+   "end": 1.706
+  },
+  {
+   "c": "t",
+   "start": 1.706,
+   "end": 1.766
+  },
+  {
+   "c": "t",
+   "start": 1.766,
+   "end": 1.786
+  },
+  {
+   "c": "e",
+   "start": 1.786,
+   "end": 1.806
+  },
+  {
+   "c": "r",
+   "start": 1.806,
+   "end": 1.826
+  },
+  {
+   "c": " ",
+   "start": 1.826,
+   "end": 1.887
+  },
+  {
+   "c": "w",
+   "start": 1.887,
+   "end": 1.907
+  },
+  {
+   "c": "h",
+   "start": 1.907,
+   "end": 1.927
+  },
+  {
+   "c": "e",
+   "start": 1.927,
+   "end": 1.947
+  },
+  {
+   "c": "n",
+   "start": 1.947,
+   "end": 1.967
+  },
+  {
+   "c": " ",
+   "start": 1.967,
+   "end": 2.007
+  },
+  {
+   "c": "h",
+   "start": 2.007,
+   "end": 2.027
+  },
+  {
+   "c": "e",
+   "start": 2.027,
+   "end": 2.067
+  },
+  {
+   "c": "'",
+   "start": 2.067,
+   "end": 2.087
+  },
+  {
+   "c": "s",
+   "start": 2.087,
+   "end": 2.107
+  },
+  {
+   "c": " ",
+   "start": 2.107,
+   "end": 2.168
+  },
+  {
+   "c": "h",
+   "start": 2.168,
+   "end": 2.228
+  },
+  {
+   "c": "a",
+   "start": 2.228,
+   "end": 2.288
+  },
+  {
+   "c": "d",
+   "start": 2.288,
+   "end": 2.308
+  },
+  {
+   "c": " ",
+   "start": 2.308,
+   "end": 2.388
+  },
+  {
+   "c": "a",
+   "start": 2.388,
+   "end": 2.409
+  },
+  {
+   "c": " ",
+   "start": 2.409,
+   "end": 2.489
+  },
+  {
+   "c": "f",
+   "start": 2.489,
+   "end": 2.569
+  },
+  {
+   "c": "e",
+   "start": 2.569,
+   "end": 2.649
+  },
+  {
+   "c": "w",
+   "start": 2.649,
+   "end": 2.73
+  },
+  {
+   "c": ".",
+   "start": 2.73,
+   "end": 2.73
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He",
+   "start": 1.044,
+   "end": 1.124
+  },
+  {
+   "w": "tells",
+   "start": 1.224,
+   "end": 1.445
+  },
+  {
+   "w": "it",
+   "start": 1.525,
+   "end": 1.566
+  },
+  {
+   "w": "better",
+   "start": 1.626,
+   "end": 1.826
+  },
+  {
+   "w": "when",
+   "start": 1.887,
+   "end": 1.967
+  },
+  {
+   "w": "he's",
+   "start": 2.007,
+   "end": 2.107
+  },
+  {
+   "w": "had",
+   "start": 2.168,
+   "end": 2.308
+  },
+  {
+   "w": "a",
+   "start": 2.388,
+   "end": 2.409
+  },
+  {
+   "w": "few.",
+   "start": 2.489,
+   "end": 2.73
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "4697e1d77b4ccd98",
+  "sound": {
+   "from": 0.03,
+   "to": 2.76
+  },
+  "firstWordAfterSound": 1.014,
+  "movedBy": {
+   "start": {
+    "w": "few.",
+    "by": 0.271,
+    "timing": 2.76,
+    "tool": 2.489
+   },
+   "end": {
+    "w": "a",
+    "by": 0.191,
+    "timing": 2.6,
+    "tool": 2.409
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "few."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.825,
+   "end": 0.884
+  },
+  {
+   "c": " ",
+   "start": 1.053,
+   "end": 1.107
+  },
+  {
+   "c": "H",
+   "start": 1.107,
+   "end": 1.133
+  },
+  {
+   "c": "e",
+   "start": 1.133,
+   "end": 1.16
+  },
+  {
+   "c": " ",
+   "start": 1.16,
+   "end": 1.24
+  },
+  {
+   "c": "t",
+   "start": 1.24,
+   "end": 1.32
+  },
+  {
+   "c": "e",
+   "start": 1.32,
+   "end": 1.34
+  },
+  {
+   "c": "l",
+   "start": 1.34,
+   "end": 1.36
+  },
+  {
+   "c": "l",
+   "start": 1.36,
+   "end": 1.38
+  },
+  {
+   "c": "s",
+   "start": 1.38,
+   "end": 1.4
+  },
+  {
+   "c": " ",
+   "start": 1.4,
+   "end": 1.48
+  },
+  {
+   "c": "i",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "c": "t",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "c": " ",
+   "start": 1.56,
+   "end": 1.64
+  },
+  {
+   "c": "b",
+   "start": 1.64,
+   "end": 1.667
+  },
+  {
+   "c": "e",
+   "start": 1.667,
+   "end": 1.693
+  },
+  {
+   "c": "t",
+   "start": 1.693,
+   "end": 1.72
+  },
+  {
+   "c": "t",
+   "start": 1.72,
+   "end": 1.747
+  },
+  {
+   "c": "e",
+   "start": 1.747,
+   "end": 1.773
+  },
+  {
+   "c": "r",
+   "start": 1.773,
+   "end": 1.8
+  },
+  {
+   "c": " ",
+   "start": 1.8,
+   "end": 1.88
+  },
+  {
+   "c": "w",
+   "start": 1.88,
+   "end": 1.9
+  },
+  {
+   "c": "h",
+   "start": 1.9,
+   "end": 1.92
+  },
+  {
+   "c": "e",
+   "start": 1.92,
+   "end": 1.94
+  },
+  {
+   "c": "n",
+   "start": 1.94,
+   "end": 1.96
+  },
+  {
+   "c": " ",
+   "start": 1.96,
+   "end": 2.013
+  },
+  {
+   "c": "h",
+   "start": 2.013,
+   "end": 2.04
+  },
+  {
+   "c": "e",
+   "start": 2.04,
+   "end": 2.067
+  },
+  {
+   "c": "'",
+   "start": 2.067,
+   "end": 2.093
+  },
+  {
+   "c": "s",
+   "start": 2.093,
+   "end": 2.12
+  },
+  {
+   "c": " ",
+   "start": 2.12,
+   "end": 2.2
+  },
+  {
+   "c": "h",
+   "start": 2.2,
+   "end": 2.227
+  },
+  {
+   "c": "a",
+   "start": 2.227,
+   "end": 2.253
+  },
+  {
+   "c": "d",
+   "start": 2.253,
+   "end": 2.28
+  },
+  {
+   "c": " ",
+   "start": 2.28,
+   "end": 2.44
+  },
+  {
+   "c": "a",
+   "start": 2.44,
+   "end": 2.6
+  },
+  {
+   "c": " ",
+   "start": 2.6,
+   "end": 2.76
+  },
+  {
+   "c": "f",
+   "start": 2.76,
+   "end": 2.813
+  },
+  {
+   "c": "e",
+   "start": 2.813,
+   "end": 2.867
+  },
+  {
+   "c": "w",
+   "start": 2.867,
+   "end": 2.92
+  },
+  {
+   "c": ".",
+   "start": 2.92,
+   "end": 2.938
+  }
+ ]
+}

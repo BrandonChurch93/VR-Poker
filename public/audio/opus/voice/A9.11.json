@@ -1,0 +1,78 @@
+{
+ "id": "A9.11",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A9.11",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.11.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[hopeful, a little loud] Pair!",
+ "scene": {
+  "file": "audio/voice/source/A9.11.take1.wav",
+  "start": 0.01,
+  "end": 0.95
+ },
+ "seconds": 0.94,
+ "words": {
+  "start": 0.15,
+  "end": 0.95
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.143,
+   "end": 0.15
+  },
+  {
+   "c": "P",
+   "start": 0.15,
+   "end": 0.29
+  },
+  {
+   "c": "a",
+   "start": 0.29,
+   "end": 0.43
+  },
+  {
+   "c": "i",
+   "start": 0.43,
+   "end": 0.57
+  },
+  {
+   "c": "r",
+   "start": 0.57,
+   "end": 0.71
+  },
+  {
+   "c": "!",
+   "start": 0.71,
+   "end": 0.95
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pair!",
+   "start": 0.15,
+   "end": 0.71
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"Pair!\" (score 0, at 0.552 to 0.654 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "1b43533640bc4dda",
+  "sound": {
+   "from": 0.03,
+   "to": 0.82
+  },
+  "firstWordAfterSound": 0.12
+ }
+}

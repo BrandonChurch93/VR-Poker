@@ -1,0 +1,11 @@
+--- a/pipeline/blender/look/build_head.py
++++ b/pipeline/blender/look/build_head.py
+@@ -51,7 +51,7 @@
+ MOUTH = ("teeth_upper", "teeth_lower", "tongue", "gums")
+ CLAY = {"skin": None, "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.05, 0.015, 0.015),
+         "gums": (0.55, 0.25, 0.25), "tongue": (0.27, 0.09, 0.09), "teeth_upper": (0.86, 0.82, 0.70),
+-        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.16, 0.085, 0.045), "pupil": (0.008, 0.008, 0.008),
++        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.034, 0.0345, 0.048), "pupil": (0.008, 0.008, 0.008),
+         "cigar": (0.36, 0.21, 0.11), "band": (0.78, 0.62, 0.22), "ember": (0.55, 0.12, 0.04)}
+ 
+ 

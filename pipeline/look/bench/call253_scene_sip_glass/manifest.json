@@ -1,0 +1,234 @@
+{
+  "bench": "call253_scene_sip_glass",
+  "baseCommit": "293b66fe",
+  "camera": "room.v1",
+  "tier": "film",
+  "resolution": [
+    1280,
+    720
+  ],
+  "sheet": "pipeline/look/bench/call253_scene_sip_glass/call253_sip_glass_sheet.jpg",
+  "pixelDiffs": {
+    "idleRestBeforeVsAfter": {
+      "changedPixels": 0,
+      "totalPixels": 921600,
+      "changedPct": 0.0,
+      "maxChannelDiff": 0
+    },
+    "sip1S20BeforeVsAfter": {
+      "changedPixels": 1470,
+      "totalPixels": 921600,
+      "changedPct": 0.1595,
+      "maxChannelDiff": 237
+    },
+    "sip2S32BeforeVsAfter": {
+      "changedPixels": 1470,
+      "totalPixels": 921600,
+      "changedPct": 0.1595,
+      "maxChannelDiff": 237
+    },
+    "sip3S16BeforeVsAfter": {
+      "changedPixels": 1447,
+      "totalPixels": 921600,
+      "changedPct": 0.157,
+      "maxChannelDiff": 237
+    }
+  },
+  "shots": [
+    {
+      "id": "before_sip1_s20",
+      "label": "BEFORE (293b66fe): sip.1 @ s20",
+      "action": "sip",
+      "variant": 0,
+      "step": 20,
+      "totalSteps": 60,
+      "phase": "before",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/before_sip1_s20.png"
+    },
+    {
+      "id": "before_sip2_s32",
+      "label": "BEFORE (293b66fe): sip.2 @ s32",
+      "action": "sip",
+      "variant": 1,
+      "step": 32,
+      "totalSteps": 72,
+      "phase": "before",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/before_sip2_s32.png"
+    },
+    {
+      "id": "before_sip3_s16",
+      "label": "BEFORE (293b66fe): sip.3 @ s16",
+      "action": "sip",
+      "variant": 2,
+      "step": 16,
+      "totalSteps": 42,
+      "phase": "before",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/before_sip3_s16.png"
+    },
+    {
+      "id": "before_idle_rest",
+      "label": "BEFORE (293b66fe): idle rest @ s0",
+      "action": "idle",
+      "variant": 0,
+      "step": 0,
+      "totalSteps": 44,
+      "phase": "before",
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/before_idle_rest.png"
+    },
+    {
+      "id": "after_sip1_s12",
+      "label": "AFTER: sip.1 @ s12 (pickup)",
+      "action": "sip",
+      "variant": 0,
+      "step": 12,
+      "totalSteps": 60,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/after_sip1_s12.png"
+    },
+    {
+      "id": "after_sip1_s13",
+      "label": "AFTER: sip.1 @ s13 (lift)",
+      "action": "sip",
+      "variant": 0,
+      "step": 13,
+      "totalSteps": 60,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 239.5,
+      "triangles": 498975,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/after_sip1_s13.png"
+    },
+    {
+      "id": "after_sip1_s20",
+      "label": "AFTER: sip.1 @ s20 (peak sip)",
+      "action": "sip",
+      "variant": 0,
+      "step": 20,
+      "totalSteps": 60,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/after_sip1_s20.png"
+    },
+    {
+      "id": "after_sip1_s42",
+      "label": "AFTER: sip.1 @ s42 (return)",
+      "action": "sip",
+      "variant": 0,
+      "step": 42,
+      "totalSteps": 60,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/after_sip1_s42.png"
+    },
+    {
+      "id": "after_sip2_s14",
+      "label": "AFTER: sip.2 @ s14 (swirl)",
+      "action": "sip",
+      "variant": 1,
+      "step": 14,
+      "totalSteps": 72,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/after_sip2_s14.png"
+    },
+    {
+      "id": "after_sip2_s32",
+      "label": "AFTER: sip.2 @ s32 (long sip peak)",
+      "action": "sip",
+      "variant": 1,
+      "step": 32,
+      "totalSteps": 72,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/after_sip2_s32.png"
+    },
+    {
+      "id": "after_sip2_s54",
+      "label": "AFTER: sip.2 @ s54 (return)",
+      "action": "sip",
+      "variant": 1,
+      "step": 54,
+      "totalSteps": 72,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/after_sip2_s54.png"
+    },
+    {
+      "id": "after_sip3_s10",
+      "label": "AFTER: sip.3 @ s10 (pickup)",
+      "action": "sip",
+      "variant": 2,
+      "step": 10,
+      "totalSteps": 42,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/after_sip3_s10.png"
+    },
+    {
+      "id": "after_sip3_s16",
+      "label": "AFTER: sip.3 @ s16 (quick toss peak)",
+      "action": "sip",
+      "variant": 2,
+      "step": 16,
+      "totalSteps": 42,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/after_sip3_s16.png"
+    },
+    {
+      "id": "after_sip3_s25",
+      "label": "AFTER: sip.3 @ s25 (return)",
+      "action": "sip",
+      "variant": 2,
+      "step": 25,
+      "totalSteps": 42,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/after_sip3_s25.png"
+    },
+    {
+      "id": "after_idle_rest",
+      "label": "AFTER: idle rest @ s0 (rest)",
+      "action": "idle",
+      "variant": 0,
+      "step": 0,
+      "totalSteps": 44,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call253_scene_sip_glass/raw/after_idle_rest.png"
+    }
+  ]
+}

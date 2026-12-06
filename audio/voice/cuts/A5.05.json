@@ -1,0 +1,270 @@
+{
+ "id": "A5.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A5.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, brisk] New guy, how many?",
+ "scene": {
+  "file": "audio/voice/source/A5.05.take1.wav",
+  "start": 0.04,
+  "end": 1.52
+ },
+ "seconds": 1.48,
+ "words": {
+  "start": 0.2,
+  "end": 1.64
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.203,
+   "end": 0.203
+  },
+  {
+   "c": "N",
+   "start": 0.203,
+   "end": 0.284
+  },
+  {
+   "c": "e",
+   "start": 0.284,
+   "end": 0.324
+  },
+  {
+   "c": "w",
+   "start": 0.324,
+   "end": 0.345
+  },
+  {
+   "c": " ",
+   "start": 0.345,
+   "end": 0.405
+  },
+  {
+   "c": "g",
+   "start": 0.405,
+   "end": 0.527
+  },
+  {
+   "c": "u",
+   "start": 0.527,
+   "end": 0.547
+  },
+  {
+   "c": "y",
+   "start": 0.547,
+   "end": 0.568
+  },
+  {
+   "c": ",",
+   "start": 0.568,
+   "end": 0.568
+  },
+  {
+   "c": " ",
+   "start": 0.568,
+   "end": 0.872
+  },
+  {
+   "c": "h",
+   "start": 0.872,
+   "end": 0.953
+  },
+  {
+   "c": "o",
+   "start": 0.953,
+   "end": 0.973
+  },
+  {
+   "c": "w",
+   "start": 0.973,
+   "end": 0.993
+  },
+  {
+   "c": " ",
+   "start": 0.993,
+   "end": 1.075
+  },
+  {
+   "c": "m",
+   "start": 1.075,
+   "end": 1.156
+  },
+  {
+   "c": "a",
+   "start": 1.156,
+   "end": 1.196
+  },
+  {
+   "c": "n",
+   "start": 1.196,
+   "end": 1.277
+  },
+  {
+   "c": "y",
+   "start": 1.277,
+   "end": 1.298
+  },
+  {
+   "c": "?",
+   "start": 1.298,
+   "end": 1.298
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.203,
+   "end": 0.345
+  },
+  {
+   "w": "guy,",
+   "start": 0.405,
+   "end": 0.568
+  },
+  {
+   "w": "how",
+   "start": 0.872,
+   "end": 0.993
+  },
+  {
+   "w": "many?",
+   "start": 1.075,
+   "end": 1.298
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f4896292624b8b18",
+  "sound": {
+   "from": 0.03,
+   "to": 1.36
+  },
+  "firstWordAfterSound": 0.173,
+  "movedBy": {
+   "start": {
+    "w": "guy,",
+    "by": 0.045,
+    "timing": 0.36,
+    "tool": 0.405
+   },
+   "end": {
+    "w": "guy,",
+    "by": 0.112,
+    "timing": 0.68,
+    "tool": 0.568
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.185,
+   "end": 0.2
+  },
+  {
+   "c": "N",
+   "start": 0.2,
+   "end": 0.227
+  },
+  {
+   "c": "e",
+   "start": 0.227,
+   "end": 0.253
+  },
+  {
+   "c": "w",
+   "start": 0.253,
+   "end": 0.28
+  },
+  {
+   "c": " ",
+   "start": 0.28,
+   "end": 0.36
+  },
+  {
+   "c": "g",
+   "start": 0.36,
+   "end": 0.44
+  },
+  {
+   "c": "u",
+   "start": 0.44,
+   "end": 0.56
+  },
+  {
+   "c": "y",
+   "start": 0.56,
+   "end": 0.68
+  },
+  {
+   "c": ",",
+   "start": 0.68,
+   "end": 0.76
+  },
+  {
+   "c": " ",
+   "start": 0.76,
+   "end": 0.84
+  },
+  {
+   "c": "h",
+   "start": 0.84,
+   "end": 0.893
+  },
+  {
+   "c": "o",
+   "start": 0.893,
+   "end": 0.947
+  },
+  {
+   "c": "w",
+   "start": 0.947,
+   "end": 1
+  },
+  {
+   "c": " ",
+   "start": 1,
+   "end": 1.08
+  },
+  {
+   "c": "m",
+   "start": 1.08,
+   "end": 1.14
+  },
+  {
+   "c": "a",
+   "start": 1.14,
+   "end": 1.2
+  },
+  {
+   "c": "n",
+   "start": 1.2,
+   "end": 1.26
+  },
+  {
+   "c": "y",
+   "start": 1.26,
+   "end": 1.32
+  },
+  {
+   "c": "?",
+   "start": 1.32,
+   "end": 1.64
+  }
+ ]
+}

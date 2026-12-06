@@ -1,0 +1,180 @@
+{
+ "id": "A6.18",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A6.18",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.18.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, even] Bet.",
+ "scene": {
+  "file": "audio/voice/source/A6.18.take1.remake.wav",
+  "start": 1.07,
+  "end": 1.85
+ },
+ "seconds": 0.78,
+ "words": {
+  "start": 0.13,
+  "end": 0.53
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0,
+   "end": 0.13
+  },
+  {
+   "c": "B",
+   "start": 0.13,
+   "end": 0.263
+  },
+  {
+   "c": "e",
+   "start": 0.263,
+   "end": 0.397
+  },
+  {
+   "c": "t",
+   "start": 0.397,
+   "end": 0.53
+  },
+  {
+   "c": ".",
+   "start": 0.53,
+   "end": 0.78
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "halves": {
+  "decision": "M27",
+  "rule": "kit/addenda/009, section 6: the take holds the row's words twice with a measured silence between; it was cut at that silence at no cost",
+  "when": "Dec 5, 2026, 5:18:26 AM MT",
+  "takeBefore": "A6.18.take1.remake",
+  "silence": {
+   "from": 0.73,
+   "to": 1.22
+  },
+  "kept": "second",
+  "lettersLieIn": "second",
+  "lettersInTake": {
+   "start": 1.2,
+   "end": 1.6
+  },
+  "timedAgain": false,
+  "other": {
+   "file": "audio/voice/cuts/other/A6.18.wav",
+   "start": 0,
+   "end": 0.88
+  },
+  "heard": {
+   "first": {
+    "small.en": "Bet.",
+    "medium.en": "Bet."
+   },
+   "second": {
+    "small.en": "Bet.",
+    "medium.en": "Bet."
+   }
+  },
+  "tried": [
+   "A6.18.take1.remake"
+  ],
+  "b544": {
+   "rule": "the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT",
+   "firstTake": false,
+   "measures": {
+    "first": {
+     "sounds": 1,
+     "runs": 1,
+     "oneSound": true,
+     "quietBefore": 0.13,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 41,
+     "pitch": {
+      "ends": "up",
+      "semitones": 6.352585675601821,
+      "frames": 29,
+      "from": 0.15,
+      "to": 0.48,
+      "hzFrom": 88.16151289038328,
+      "hzTo": 127.24447595401547
+     },
+     "endsDownOrHeld": false,
+     "levelDb": -20
+    },
+    "second": {
+     "sounds": 1,
+     "runs": 1,
+     "oneSound": true,
+     "quietBefore": 0.15,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 40.5,
+     "pitch": {
+      "ends": "down",
+      "semitones": -3.66304930987322,
+      "frames": 19,
+      "from": 1.265,
+      "to": 1.415,
+      "hzFrom": 106.50068169737314,
+      "hzTo": 86.19096527032261
+     },
+     "endsDownOrHeld": true,
+     "levelDb": -20
+    }
+   },
+   "rangeOfTheMan": {
+    "man": "Vince",
+    "lines": 54,
+    "min": -25.9,
+    "max": -16.7,
+    "lowest": "A10.38",
+    "highest": "A13.08b"
+   },
+   "pitchNumbers": {
+    "frameSeconds": 0.04,
+    "hopSeconds": 0.005,
+    "minHz": 55,
+    "maxHz": 400,
+    "clarity": 0.5,
+    "silenceDbUnderPeak": 40,
+    "aroundMedian": 1.5,
+    "lastSeconds": 0.15,
+    "leastFrames": 6,
+    "holdsWithinSemitones": 1
+   },
+   "bothStretchesKept": [
+    "out/work/halves/A6.18.take1.remake.first.wav",
+    "out/work/halves/A6.18.take1.remake.second.wav"
+   ]
+  }
+ },
+ "wordTimes": [
+  {
+   "w": "Bet.",
+   "start": 0.13,
+   "end": 0.53
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "fea4f66b8b5721cb",
+  "sound": {
+   "from": 0.15,
+   "to": 0.63
+  },
+  "firstWordAfterSound": -0.02
+ }
+}

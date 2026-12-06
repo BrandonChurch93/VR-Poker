@@ -1,0 +1,106 @@
+{
+ "id": "D2.110",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D2.m06",
+ "take": "rest.D2.m06.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, final, not unkind] No.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m06.take1.wav",
+  "start": 2.63,
+  "end": 3.32
+ },
+ "seconds": 0.69,
+ "words": {
+  "start": 0.902,
+  "end": 0.915
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.162,
+   "end": 0.162
+  },
+  {
+   "c": "N",
+   "start": 0.162,
+   "end": 0.406
+  },
+  {
+   "c": "o",
+   "start": 0.406,
+   "end": 0.446
+  },
+  {
+   "c": ".",
+   "start": 0.446,
+   "end": 0.446
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "No.",
+   "start": 0.162,
+   "end": 0.446
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "85091a7158cacf0f",
+  "sound": {
+   "from": 0.03,
+   "to": 0.57
+  },
+  "firstWordAfterSound": 0.132,
+  "movedBy": {
+   "start": {
+    "w": "No.",
+    "by": 0.74,
+    "timing": 0.902,
+    "tool": 0.162
+   },
+   "end": {
+    "w": "No.",
+    "by": 0.462,
+    "timing": 0.908,
+    "tool": 0.446
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "No."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.896,
+   "end": 0.902
+  },
+  {
+   "c": "N",
+   "start": 0.902,
+   "end": 0.905
+  },
+  {
+   "c": "o",
+   "start": 0.905,
+   "end": 0.908
+  },
+  {
+   "c": ".",
+   "start": 0.908,
+   "end": 0.915
+  }
+ ]
+}

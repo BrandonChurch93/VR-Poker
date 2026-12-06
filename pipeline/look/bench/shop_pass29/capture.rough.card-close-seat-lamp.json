@@ -1,0 +1,532 @@
+{
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "shots": [
+    {
+      "name": "card.tab1.buy-it-again.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 190
+      }
+    },
+    {
+      "name": "card.tab2.fun-and-games.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Fun and games",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 190
+      }
+    },
+    {
+      "name": "card.tab3.bad-ideas.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Bad ideas",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 190
+      }
+    },
+    {
+      "item": "lighter",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.17351044941693544,
+          0.7763029542639852,
+          0.215
+        ],
+        "size": [
+          0.059779101982712746,
+          0.07260590730607508,
+          0.01679999940097332
+        ],
+        "radius": 0.047768710442795716
+      }
+    },
+    {
+      "item": "whiskey_bottle",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.185,
+          0.7995000004470348,
+          0.215
+        ],
+        "size": [
+          0.05000000074505806,
+          0.11900000458955762,
+          0.05000000074505806
+        ],
+        "radius": 0.06921163421225933
+      }
+    },
+    {
+      "item": "glass",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.185,
+          0.7713559509962797,
+          0.215
+        ],
+        "size": [
+          0.05480000004172325,
+          0.06271190193295484,
+          0.05424221605062485
+        ],
+        "radius": 0.04969416628414264
+      }
+    },
+    {
+      "item": "beer",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.185,
+          0.8019999992400408,
+          0.21530000042170286
+        ],
+        "size": [
+          0.03799999877810478,
+          0.12399999746680257,
+          0.038599999621510506
+        ],
+        "radius": 0.0676571490119182
+      }
+    },
+    {
+      "item": "dice",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.1852135680988431,
+          0.7509999999701977,
+          0.21621356826275587
+        ],
+        "size": [
+          0.059650180861353874,
+          0.021999999821186056,
+          0.03965018130838871
+        ],
+        "radius": 0.03746425278419587
+      }
+    },
+    {
+      "item": "peanuts",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.185,
+          0.7618553263563663,
+          0.21499999999999997
+        ],
+        "size": [
+          0.07959999889135361,
+          0.043710652764886615,
+          0.0787897855043411
+        ],
+        "radius": 0.06011366585156836
+      }
+    },
+    {
+      "item": "darts",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.185,
+          0.7470000001080335,
+          0.20920759081840512
+        ],
+        "size": [
+          0.04690781980752945,
+          0.014000000648200506,
+          0.09758482128381726
+        ],
+        "radius": 0.054587409084512845
+      }
+    },
+    {
+      "item": "ball",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.185,
+          0.7619999999403954,
+          0.215
+        ],
+        "size": [
+          0.04399999976158142,
+          0.04399999964237211,
+          0.04399999976158142
+        ],
+        "radius": 0.03810511752562599
+      }
+    },
+    {
+      "item": "quarters",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.185,
+          0.7525000000931322,
+          0.22674999913200733
+        ],
+        "size": [
+          0.061000000685453415,
+          0.02500000055879359,
+          0.04849999863654372
+        ],
+        "radius": 0.04092141853391003
+      }
+    },
+    {
+      "item": "camera",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.185,
+          0.7709999995231629,
+          0.22949999958276746
+        ],
+        "size": [
+          0.07800000160932541,
+          0.061999998927116384,
+          0.08699999749660489
+        ],
+        "radius": 0.0661381124663126
+      }
+    },
+    {
+      "item": "boombox",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.185,
+          0.7889999977946281,
+          0.21899999972432851
+        ],
+        "size": [
+          0.14800000190734863,
+          0.09799999928474423,
+          0.053999999538064
+        ],
+        "radius": 0.0927685296510837
+      }
+    },
+    {
+      "item": "hairspray",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.185,
+          0.8010000014901162,
+          0.215
+        ],
+        "size": [
+          0.03840507194399834,
+          0.12199999976158138,
+          0.03880000114440918
+        ],
+        "radius": 0.06682886648308442
+      }
+    },
+    {
+      "item": "flare",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.18899999879300594,
+          0.7511999997970997,
+          0.215
+        ],
+        "size": [
+          0.11600000038743019,
+          0.022059693539631553,
+          0.02239999920129776
+        ],
+        "radius": 0.060092408283335605
+      }
+    },
+    {
+      "item": "firecrackers",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.185,
+          0.744500000140979,
+          0.21499999999999997
+        ],
+        "size": [
+          0.052000001072883606,
+          0.00836929798242636,
+          0.08799999952316281
+        ],
+        "radius": 0.05127876065286484
+      }
+    },
+    {
+      "item": "bottle_rocket",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.1915000019967556,
+          0.7492000001020729,
+          0.215
+        ],
+        "size": [
+          0.13700000196695328,
+          0.01840000061243774,
+          0.018400000408291817
+        ],
+        "radius": 0.06972467385457613
+      }
+    },
+    {
+      "item": "extinguisher",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.1777004063501954,
+          0.8089657109975814,
+          0.2152499995753169
+        ],
+        "size": [
+          0.07091905362904072,
+          0.13793142080307008,
+          0.048499999567866325
+        ],
+        "radius": 0.08125090610337121
+      }
+    },
+    {
+      "item": "clippers",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.18650000024586916,
+          0.7499999998882413,
+          0.2225000002980232
+        ],
+        "size": [
+          0.038999998942017555,
+          0.019999999329447737,
+          0.10300000011920926
+        ],
+        "radius": 0.05596874108645912
+      }
+    },
+    {
+      "item": "tonic",
+      "servedAtTick": 234,
+      "lands": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.185,
+          0.7952500009834766,
+          0.215
+        ],
+        "size": [
+          0.04399999976158142,
+          0.11049999886751172,
+          0.035999998450279236
+        ],
+        "radius": 0.06213342421185107
+      }
+    },
+    {
+      "name": "room.lamp-pulled",
+      "lamp": {
+        "on": false,
+        "level": 0,
+        "pulls": 1
+      },
+      "bought": [
+        {
+          "item": "flare",
+          "tick": 4505
+        },
+        {
+          "item": "boombox",
+          "tick": 4735
+        },
+        {
+          "item": "whiskey_bottle",
+          "tick": 4965
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "files": [
+    "card.tab1.buy-it-again.rough.png",
+    "card.tab1.buy-it-again.read.rough.png",
+    "card.tab2.fun-and-games.rough.png",
+    "card.tab2.fun-and-games.read.rough.png",
+    "card.tab3.bad-ideas.rough.png",
+    "card.tab3.bad-ideas.read.rough.png",
+    "thing.lighter.close.rough.jpg",
+    "thing.lighter.seat.rough.jpg",
+    "thing.lighter.felt.rough.jpg",
+    "thing.whiskey_bottle.close.rough.jpg",
+    "thing.whiskey_bottle.seat.rough.jpg",
+    "thing.whiskey_bottle.felt.rough.jpg",
+    "thing.glass.close.rough.jpg",
+    "thing.glass.seat.rough.jpg",
+    "thing.glass.felt.rough.jpg",
+    "thing.beer.close.rough.jpg",
+    "thing.beer.seat.rough.jpg",
+    "thing.beer.felt.rough.jpg",
+    "thing.dice.close.rough.jpg",
+    "thing.dice.seat.rough.jpg",
+    "thing.dice.felt.rough.jpg",
+    "thing.peanuts.close.rough.jpg",
+    "thing.peanuts.seat.rough.jpg",
+    "thing.peanuts.felt.rough.jpg",
+    "thing.darts.close.rough.jpg",
+    "thing.darts.seat.rough.jpg",
+    "thing.darts.felt.rough.jpg",
+    "thing.ball.close.rough.jpg",
+    "thing.ball.seat.rough.jpg",
+    "thing.ball.felt.rough.jpg",
+    "thing.quarters.close.rough.jpg",
+    "thing.quarters.seat.rough.jpg",
+    "thing.quarters.felt.rough.jpg",
+    "thing.camera.close.rough.jpg",
+    "thing.camera.seat.rough.jpg",
+    "thing.camera.felt.rough.jpg",
+    "thing.boombox.close.rough.jpg",
+    "thing.boombox.seat.rough.jpg",
+    "thing.boombox.felt.rough.jpg",
+    "thing.hairspray.close.rough.jpg",
+    "thing.hairspray.seat.rough.jpg",
+    "thing.hairspray.felt.rough.jpg",
+    "thing.flare.close.rough.jpg",
+    "thing.flare.seat.rough.jpg",
+    "thing.flare.felt.rough.jpg",
+    "thing.firecrackers.close.rough.jpg",
+    "thing.firecrackers.seat.rough.jpg",
+    "thing.firecrackers.felt.rough.jpg",
+    "thing.bottle_rocket.close.rough.jpg",
+    "thing.bottle_rocket.seat.rough.jpg",
+    "thing.bottle_rocket.felt.rough.jpg",
+    "thing.extinguisher.close.rough.jpg",
+    "thing.extinguisher.seat.rough.jpg",
+    "thing.extinguisher.felt.rough.jpg",
+    "thing.clippers.close.rough.jpg",
+    "thing.clippers.seat.rough.jpg",
+    "thing.clippers.felt.rough.jpg",
+    "thing.tonic.close.rough.jpg",
+    "thing.tonic.seat.rough.jpg",
+    "thing.tonic.felt.rough.jpg",
+    "room.lamp-pulled.seat.rough.png",
+    "room.lamp-pulled.felt.rough.png"
+  ]
+}

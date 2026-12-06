@@ -1,0 +1,332 @@
+--- a/pipeline/blender/sal/sal.json	2026-12-03 03:35:14.810275412 +0000
++++ b/pipeline/blender/sal/sal.json	2026-12-03 03:35:15.018275412 +0000
+@@ -947,6 +947,56 @@
+           0.19
+         ],
+         "share": 0.6
++      },
++      {
++        "name": "lash line",
++        "kind": "line",
++        "mirror": true,
++        "line": [
++          [
++            0.0205,
++            -0.0012
++          ],
++          [
++            0.0247,
++            0.0016
++          ],
++          [
++            0.0279,
++            0.0032
++          ],
++          [
++            0.0322,
++            0.0037
++          ],
++          [
++            0.0353,
++            0.0035
++          ],
++          [
++            0.0386,
++            0.0024
++          ],
++          [
++            0.0412,
++            0.0013
++          ],
++          [
++            0.0443,
++            -0.001
++          ]
++        ],
++        "halfWidth": 0.0009,
++        "edgeShare": 0.5,
++        "frontUntilY": 0.012,
++        "heightM": 0.0,
++        "clay": "tint",
++        "rgb": [
++          0.05,
++          0.035,
++          0.03
++        ],
++        "share": 0.9
+       }
+     ],
+     "thumbMarks": {
+@@ -977,7 +1027,7 @@
+         "at": [
+           0.034,
+           -0.016,
+-          0.0125
++          0.015
+         ],
+         "radius": [
+           0.022,
+@@ -986,8 +1036,8 @@
+         ],
+         "move": [
+           0,
+-          -0.005,
+-          -0.0028
++          -0.009,
++          -0.004
+         ]
+       },
+       {
+@@ -1018,19 +1068,20 @@
+         "at": [
+           0.032,
+           -0.015,
+-          -0.015
++          -0.014
+         ],
+         "radius": [
+           0.019,
+-          0.012,
+-          0.009
++          0.03,
++          0.007
+         ],
+         "move": [
+           0,
+-          -0.014,
++          -0.0156,
+           -0.001
+         ],
+-        "head4Note": "2 December 2026, head_builder_four: radius up-down 8 to 9 mm, move out 10.5 to 14 mm. A deeper groove under it (6 mm deep, 4 mm wide) was tried with it and brought fault 18 back, so the groove keeps its old depth and width"
++        "head4Note": "2 December 2026, head_builder_four: radius up-down 8 to 9 mm, move out 10.5 to 14 mm. A deeper groove under it (6 mm deep, 4 mm wide) was tried with it and brought fault 18 back, so the groove keeps its old depth and width",
++        "rides": 0.8
+       },
+       {
+         "op": "crease",
+@@ -1038,23 +1089,95 @@
+         "mirror": true,
+         "line": [
+           [
+-            0.019,
+-            -0.026
++            0.014,
++            -0.012
+           ],
+           [
+-            0.032,
+-            -0.032
++            0.018,
++            -0.021
++          ],
++          [
++            0.026,
++            -0.027
++          ],
++          [
++            0.035,
++            -0.028
++          ],
++          [
++            0.045,
++            -0.024
++          ],
++          [
++            0.053,
++            -0.016
+           ],
+           [
+-            0.05,
+-            -0.025
++            0.057,
++            -0.009
+           ]
+         ],
+-        "width": 0.0038,
++        "width": 0.003,
+         "depth": 0.0045,
+         "frontUntilY": 0.0,
+         "fadeEndsM": 0.016,
+-        "fadeEndsNote": "fault 18, the dark tick beside the nose under the eye: the groove began at its full depth (4.5 mm) at its inner end, on the side wall of the nose, and showed there as a short dark notch. With the nose-to-mouth fold (ops 24) taken out the tick was still SEEN, so it was this groove. It now rises from nothing over its first and last 16 mm (9 mm was enough until the pouch above it grew to 14 mm out; with the larger pouch the tick was SEEN again at 9 mm and NOT SEEN at 16 mm)"
++        "fadeEndsNote": "fault 18, the dark tick beside the nose under the eye: the groove began at its full depth (4.5 mm) at its inner end, on the side wall of the nose, and showed there as a short dark notch. With the nose-to-mouth fold (ops 24) taken out the tick was still SEEN, so it was this groove. It now rises from nothing over its first and last 16 mm (9 mm was enough until the pouch above it grew to 14 mm out; with the larger pouch the tick was SEEN again at 9 mm and NOT SEEN at 16 mm)",
++        "rides": true
++      },
++      {
++        "op": "crease",
++        "why": "trial: the crease between the lid and the brow",
++        "mirror": true,
++        "line": [
++          [
++            0.018,
++            0.004
++          ],
++          [
++            0.024,
++            0.0085
++          ],
++          [
++            0.032,
++            0.0105
++          ],
++          [
++            0.04,
++            0.009
++          ],
++          [
++            0.046,
++            0.006
++          ],
++          [
++            0.052,
++            0.0015
++          ]
++        ],
++        "width": 0.0022,
++        "depth": 0.003,
++        "frontUntilY": 0.0,
++        "fadeEndsM": 0.006,
++        "rides": true
++      },
++      {
++        "op": "blob",
++        "mirror": true,
++        "at": [
++          0.0197,
++          -0.01,
++          -0.0015
++        ],
++        "radius": [
++          0.006,
++          0.012,
++          0.003
++        ],
++        "move": [
++          -0.003,
++          0.003,
++          0
++        ]
+       }
+     ],
+     "eyeSetBackM": 0.004,
+@@ -1063,9 +1186,18 @@
+     "mouthPartsWidthNote": "the tooth rows, gums and tongue are 0.85 as wide as the widened jaw would make them: at 1.0 the back teeth stood 5 to 8 mm outside the mouth's inner wall at rest (64 of 280 points of the upper row)",
+     "evenUnderTheLip": {
+       "note": "the groove under the lower lip (the dent, brief step 4 of the seventh builder). After every other shape is made (the speech mixes, the clench, the collar), every shape's move of the groove's skin points is made the even move of the skin round them: the rows just under the lip and on top of the chin, read as one affine move fitted near each point (weights fall off with sigmaM). topM and bottomM are heights in metres on the finished head (the fade in, then whole), acrossM the fade to the sides, frontYM keeps it to the front of the face, reachM is how far past the fades the skin is read. MEASURED on the film head, middle column, the outline's turn at the groove's bottom row: rest 64.5 degrees before, 65.9 after; frame 174 of D1.79 77.5 before, 67.8 after; frame 52 75.8, 68.0; frame 167 77.6, 72.3; jawOpen 1 83.1, 62.5. 43 points (26 whole), 491 points read; the largest change of a point 7.96 mm, in mouthRollLower. Stretch p99: jawOpen 3.375 both; mouthDimpleRight 1.466 to 1.467; the pass-through sum 881 both. The mouth check's count of lower lip points at the middle goes 66 to 64 (two groove points no longer move as the lip in mouthRollLower)",
+-      "topM": [-0.080, -0.083],
+-      "bottomM": [-0.0945, -0.092],
+-      "acrossM": [0.034, 0.026],
++      "topM": [
++        -0.08,
++        -0.083
++      ],
++      "bottomM": [
++        -0.0945,
++        -0.092
++      ],
++      "acrossM": [
++        0.034,
++        0.026
++      ],
+       "frontYM": -0.02,
+       "reachM": 0.012,
+       "sigmaM": 0.008
+@@ -1338,7 +1470,29 @@
+     "axisOnTheLipLine": true,
+     "axisOnTheLipLineNote": "the cigar's middle line lies on the line where the lips meet at the cigar's own place, so both lips part round it. Before, it lay 3.5 mm under that line and the lower lip alone was pushed down, 9 to 11 mm at the middle of the mouth; with the clench on, the lower lip stood 4.48 to 8.10 mm from the upper teeth at the F and V sounds (MEASURED with the faces' own code)",
+     "acrossFromMiddleM": 0.0241,
+-    "lipsHold": { "fullWithinM": 0.0015, "fadeAcrossM": 0.008, "fadeUpDownM": 0.014, "fromInsideM": 0.012, "fullFromInsideM": 0.006, "lowerLipShare": 0.4, "middleFreeM": 0.002, "middleFullM": 0.014, "innerSideFreeDeg": [90, 160], "innerSideUnwraps": true, "neverDeeperTried": { "marginM": 0.0015, "anglesDeg": [90, 130], "note": "SWITCHED OFF (the builder reads the key neverDeeper, not this one). The step 5 trial of 2 December (head_builder_seven), build_head.py lips_out_of_the_cigar: with these two numbers under the key neverDeeper no point of cigar is SEEN through the upper lip at frames 068 and 170 of D1.79, and the points inside the cigar on the side facing the middle (135 to 225 degrees) go 9 to 0 at frame 068. Not pushed as the head: stretch p99 viseme_aa 2.858 to 2.879 and 22 more rows worse (jawOpen 3.375 to 3.314, better), the opening over the cigar from the front at jawOpen 1 20.2 to 20.8 mm2 on the film head and 17.2 to 22.2 on the rough one, and a flap of upper lip with a hard edge SEEN beside the cigar at 068. See HANDOVER.md." } },
++    "lipsHold": {
++      "fullWithinM": 0.0015,
++      "fadeAcrossM": 0.008,
++      "fadeUpDownM": 0.014,
++      "fromInsideM": 0.012,
++      "fullFromInsideM": 0.006,
++      "lowerLipShare": 0.4,
++      "middleFreeM": 0.002,
++      "middleFullM": 0.014,
++      "innerSideFreeDeg": [
++        90,
++        160
++      ],
++      "innerSideUnwraps": true,
++      "neverDeeperTried": {
++        "marginM": 0.0015,
++        "anglesDeg": [
++          90,
++          130
++        ],
++        "note": "SWITCHED OFF (the builder reads the key neverDeeper, not this one). The step 5 trial of 2 December (head_builder_seven), build_head.py lips_out_of_the_cigar: with these two numbers under the key neverDeeper no point of cigar is SEEN through the upper lip at frames 068 and 170 of D1.79, and the points inside the cigar on the side facing the middle (135 to 225 degrees) go 9 to 0 at frame 068. Not pushed as the head: stretch p99 viseme_aa 2.858 to 2.879 and 22 more rows worse (jawOpen 3.375 to 3.314, better), the opening over the cigar from the front at jawOpen 1 20.2 to 20.8 mm2 on the film head and 17.2 to 22.2 on the rough one, and a flap of upper lip with a hard edge SEEN beside the cigar at 068. See HANDOVER.md."
++      }
++    },
+     "innerSideFreeNote": "2 December 2026, head_builder_six (B142; step 2a of builder five's road, with one thing added): the collar lets go on the side of the cigar that faces the middle of the face. Round the cigar 0 degrees is toward the corner, 90 straight up (or down), 180 toward the middle: the hold is whole up to 90 degrees and gone from 160, on the upper lip and on the lower. With 120 to 150 and nothing else a sharp notch was SEEN in the lower lip beside the cigar: the freed lip kept the round the clench shape gave it. So (innerSideUnwraps) where the collar has let go, a lip that a shape itself parts from the cigar gives the clench's parting back, as far as its own move covers it. The cigar's ride is still read on the whole collar, so it is as it was. MEASURED on the film head, held_end.py table 5, inner side lower lip at jawOpen 1, viseme_aa 1, f49, f131, f178: 0, 0, 0, 0, 0 (before 3, 5, 8, 7, 7); inner side upper lip 9, 11, 20, 14, 15 (before 35, 39, 28, 32, 32). WORSE: the inside of the mouth seen from the front under the cigar at jawOpen 1 13.5 mm, 29 mm2 (before 0.5, 0.2; on 5700592e 10.5, 116), over it 10.5 mm, 20 mm2 (before 7.5, 8; on 5700592e 17.5, 302)",
+     "lipsHoldNote": "the lips keep hold of the cigar (B125, 2 December; the lead's word of 8:31 AM MT). In a collar round the cigar (soft parts only; whole within 1.5 mm of its face, gone 8 mm from it along the lips and 14 mm up and down, and from 6 to 12 mm inside the mouth; nothing nearer than 2 mm to the middle of the face, whole from 14 mm; it was 6 and 12 on 1a5d7a5e, where the lower lip stood as a straight upright edge at the cigar's inner side: SEEN in my stills, and stretch at jawOpen 3.645, now 3.463) every other shape moves the lips, across the cigar's middle line only, as one piece with the cigar; the cigar's ride is that piece's move, lowerLipShare of the lower lip's and the rest of the upper lip's. MEASURED before it with cigar_hold.py: the lips parted wider than the cigar at 13 of 20 rows and a ride only shared the opening between over and under (viseme_aa: 21.5 mm to share on both 5700592e and b102d6e). Tried and left: moving the lips along the cigar too (the opening at the middle fell: viseme_aa 27.01 to 9.01 mm, jawOpen 33.33 to 10.68); lowerLipShare 0.5 (the rough head failed the face player's test, 8.2 mm apart of 6.3 allowed; 0.4 gives 5.3). Cost: with the clench at 0 the same shapes open less on his left; all 294 of Sal's performance files hold the clench at 1 in every frame (MEASURED 2 December). The numbers that got worse are in RESULTS.md",
+     "acrossFromMiddleNote": "the cigar's middle line crosses the lips 24.1 mm from the middle of the face, where it lay on 2aa71f1 (MEASURED on a build of it: 24.07 mm). Read from the corner (inFromCornerM) it had come to 21.4 mm, and the clench pushed the middle of the lower lip down 3.7 to 6.4 mm (0.2 to 3.6 mm on 2aa71f1)",
+@@ -1417,7 +1571,7 @@
+     "mouthShare": 0.36,
+     "mouthHeightM": 0.21
+   },
+-  "irisHalfAngleDeg": 25,
++  "irisHalfAngleDeg": 18,
+   "stand": {
+     "note": "a plain clay neck and shoulders under the head, for the stills only; never exported",
+     "neckRadiusM": [
+@@ -1468,7 +1622,9 @@
+   },
+   "teethClearOfLipAtRest": {
+     "note": "kit/14, section 9 at rest: a point of these parts that stands in the flesh of a lip (through_table's own ray rule) is moved straight back into the mouth, 0.1 mm at a time, until it no longer counts and is gapM clear of the soft surface; never further than mostM; no skin is moved",
+-    "parts": ["teeth_upper"],
++    "parts": [
++      "teeth_upper"
++    ],
+     "gapM": 0.0002,
+     "mostM": 0.003
+   },
+@@ -1692,6 +1848,24 @@
+           0,
+           -0.002
+         ]
++      },
++      {
++        "op": "blob",
++        "at": [
++          0.032,
++          -0.015,
++          -0.014
++        ],
++        "radius": [
++          0.019,
++          0.012,
++          0.007
++        ],
++        "move": [
++          0,
++          0.004,
++          0
++        ]
+       }
+     ],
+     "eyeSquint*": [
+@@ -1753,6 +1927,24 @@
+           -0.004,
+           0.007
+         ]
++      },
++      {
++        "op": "blob",
++        "at": [
++          0.032,
++          -0.015,
++          -0.014
++        ],
++        "radius": [
++          0.019,
++          0.012,
++          0.007
++        ],
++        "move": [
++          0,
++          0.004,
++          0
++        ]
+       }
+     ],
+     "noseSneer*": [

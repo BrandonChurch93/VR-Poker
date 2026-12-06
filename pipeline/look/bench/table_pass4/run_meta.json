@@ -1,0 +1,382 @@
+{
+  "renderer": {
+    "file": "src/scenes/table/draw.ts",
+    "function": "buildTable",
+    "sceneModule": "src/scenes/table/index.ts",
+    "diagnostic": "none"
+  },
+  "carriedLight": {
+    "lampIntensity": 4.10736,
+    "lampAngleDeg": 38,
+    "lampPenumbra": 0.22,
+    "lampCastShadow": true,
+    "wideIntensity": 0,
+    "bounceIntensity": 1.176
+  },
+  "shots": {
+    "raw_table_from_seat_film": {
+      "calls": 1073,
+      "triangles": 7367266,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 86,
+      "programs": 29,
+      "perSample": {
+        "calls": 66,
+        "triangles": 460452
+      }
+    },
+    "raw_table_from_above_film": {
+      "calls": 1137,
+      "triangles": 7500898,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 94,
+      "programs": 29,
+      "perSample": {
+        "calls": 70,
+        "triangles": 468804
+      }
+    },
+    "raw_table_lamp_out_film": {
+      "calls": 1073,
+      "triangles": 7367266,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 94,
+      "programs": 29,
+      "perSample": {
+        "calls": 66,
+        "triangles": 460452
+      }
+    },
+    "raw_close_glasses_bottle_lighter": {
+      "calls": 1041,
+      "triangles": 7283554,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 94,
+      "programs": 29,
+      "perSample": {
+        "calls": 64,
+        "triangles": 455220
+      }
+    },
+    "raw_close_lighter_noshadow": {
+      "calls": 673,
+      "triangles": 6587618,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 94,
+      "programs": 42,
+      "perSample": {
+        "calls": 41,
+        "triangles": 411724
+      }
+    },
+    "raw_close_glass_over_dark": {
+      "calls": 1025,
+      "triangles": 7267170,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 94,
+      "programs": 45,
+      "perSample": {
+        "calls": 63,
+        "triangles": 454196
+      }
+    },
+    "raw_close_cards_backs_and_faces": {
+      "calls": 1041,
+      "triangles": 7283554,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 94,
+      "programs": 45,
+      "perSample": {
+        "calls": 64,
+        "triangles": 455220
+      }
+    },
+    "raw_close_bills_and_roll": {
+      "calls": 993,
+      "triangles": 7266946,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 94,
+      "programs": 45,
+      "perSample": {
+        "calls": 61,
+        "triangles": 454182
+      }
+    },
+    "raw_close_keys_dice_ashtray": {
+      "calls": 1009,
+      "triangles": 7283330,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 94,
+      "programs": 45,
+      "perSample": {
+        "calls": 62,
+        "triangles": 455206
+      }
+    },
+    "raw_side_table_V2": {
+      "calls": 993,
+      "triangles": 7227010,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 94,
+      "programs": 45,
+      "perSample": {
+        "calls": 61,
+        "triangles": 451686
+      }
+    },
+    "raw_side_crate_V3": {
+      "calls": 1041,
+      "triangles": 7279490,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 94,
+      "programs": 45,
+      "perSample": {
+        "calls": 64,
+        "triangles": 454966
+      }
+    },
+    "raw_table_from_seat_rough": {
+      "calls": 68,
+      "triangles": 82398,
+      "points": 0,
+      "lines": 0,
+      "samples": 1,
+      "geometries": 40,
+      "textures": 172,
+      "programs": 29,
+      "perSample": {
+        "calls": 66,
+        "triangles": 82394
+      }
+    }
+  },
+  "propPositionsSample": {
+    "glass.You": [
+      0.238,
+      0.7825,
+      0.328
+    ],
+    "glass.Sal": [
+      0.219,
+      0.7825,
+      -0.38
+    ],
+    "glass.Vince": [
+      -0.39,
+      0.7825,
+      -0.112
+    ],
+    "glass.Donnie": [
+      0.398,
+      0.7825,
+      -0.143
+    ],
+    "glass.You liquid": [
+      0.238,
+      0.7689999999999999,
+      0.328
+    ],
+    "whiskey_bottle liquid": [
+      0.328,
+      0.802,
+      0.199
+    ],
+    "glass.Sal liquid": [
+      0.219,
+      0.7689999999999999,
+      -0.38
+    ],
+    "glass.Vince liquid": [
+      -0.39,
+      0.7689999999999999,
+      -0.112
+    ],
+    "glass.Donnie liquid": [
+      0.398,
+      0.7689999999999999,
+      -0.143
+    ],
+    "whiskey_bottle": [
+      0.328,
+      0.88,
+      0.199
+    ],
+    "keys": [
+      -0.39,
+      0.744,
+      0.2
+    ],
+    "ashtray": [
+      -0.15,
+      0.755,
+      0.188
+    ],
+    "lighter": [
+      0.428,
+      0.7746999999999999,
+      0.277
+    ],
+    "dice.0": [
+      0.088,
+      0.748,
+      0.158
+    ],
+    "dice.1": [
+      0.131,
+      0.748,
+      0.145
+    ],
+    "cigar_box": [
+      0.717,
+      0.765,
+      0.697
+    ],
+    "cigar_cutter": [
+      0.557,
+      0.743,
+      0.866
+    ],
+    "matchbook": [
+      0.667,
+      0.7424999999999999,
+      0.945
+    ],
+    "peanut_bowl": [
+      0.816,
+      0.765,
+      0.896
+    ],
+    "beer_case": [
+      -0.79,
+      0.5700000000000001,
+      0.786
+    ],
+    "bottle_opener": [
+      -0.559,
+      0.452,
+      0.916
+    ],
+    "caps.0": [
+      -0.576,
+      0.453,
+      0.726
+    ],
+    "caps.1": [
+      -0.531,
+      0.453,
+      0.706
+    ],
+    "caps.2": [
+      -0.538,
+      0.453,
+      0.756
+    ],
+    "house_card": [
+      0.055,
+      0.7404999999999999,
+      0.29
+    ],
+    "ranking_card": [
+      0.335,
+      0.74025,
+      0.305
+    ],
+    "ranking_card face": [
+      0,
+      0.0009,
+      0
+    ],
+    "card.0": [
+      -0.027,
+      0.74015,
+      -0.367
+    ],
+    "card.1": [
+      0.145,
+      0.7416499999999998,
+      -0.2
+    ],
+    "card.2": [
+      0.165,
+      0.7410499999999999,
+      -0.24
+    ],
+    "card.3": [
+      0.165,
+      0.7428499999999997,
+      -0.24
+    ],
+    "card.4": [
+      -0.027,
+      0.7404499999999999,
+      -0.367
+    ],
+    "card.5": [
+      0.165,
+      0.7437499999999996,
+      -0.24
+    ],
+    "card.6": [
+      -0.027,
+      0.7407499999999999,
+      -0.367
+    ],
+    "card.7": [
+      0.46101966299824804,
+      0.9990183274015729,
+      -0.029206375673148797
+    ]
+  },
+  "roughTierGlassWhiskeyCost": {
+    "withAll": {
+      "msPerFrame": 904.5,
+      "calls": 68,
+      "triangles": 82398
+    },
+    "withoutGlassAndWhiskey": {
+      "msPerFrame": 869.94,
+      "calls": 60,
+      "triangles": 75542
+    },
+    "glassAndWhiskeyDelta": {
+      "calls": 8,
+      "triangles": 6856,
+      "msPerFrame": 34.56
+    },
+    "extraRenderPasses": 0,
+    "note": "Single-pass alpha blending (no KHR_materials_transmission / no extra transmission pass)."
+  }
+}

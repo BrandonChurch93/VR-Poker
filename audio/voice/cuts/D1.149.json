@@ -1,0 +1,421 @@
+{
+ "id": "D1.149",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D1.m13",
+ "take": "rest.D1.m13.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[cocky, out of nowhere] I'm a great dancer, ask anybody.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m13.take1.wav",
+  "start": 0.06,
+  "end": 2.36
+ },
+ "seconds": 2.3,
+ "words": {
+  "start": 0.02,
+  "end": 2.46
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "I",
+   "start": 0.101,
+   "end": 0.141
+  },
+  {
+   "c": "'",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": "m",
+   "start": 0.161,
+   "end": 0.182
+  },
+  {
+   "c": " ",
+   "start": 0.182,
+   "end": 0.242
+  },
+  {
+   "c": "a",
+   "start": 0.242,
+   "end": 0.262
+  },
+  {
+   "c": " ",
+   "start": 0.262,
+   "end": 0.363
+  },
+  {
+   "c": "g",
+   "start": 0.363,
+   "end": 0.404
+  },
+  {
+   "c": "r",
+   "start": 0.404,
+   "end": 0.504
+  },
+  {
+   "c": "e",
+   "start": 0.504,
+   "end": 0.525
+  },
+  {
+   "c": "a",
+   "start": 0.525,
+   "end": 0.585
+  },
+  {
+   "c": "t",
+   "start": 0.585,
+   "end": 0.605
+  },
+  {
+   "c": " ",
+   "start": 0.605,
+   "end": 0.686
+  },
+  {
+   "c": "d",
+   "start": 0.686,
+   "end": 0.807
+  },
+  {
+   "c": "a",
+   "start": 0.807,
+   "end": 0.847
+  },
+  {
+   "c": "n",
+   "start": 0.847,
+   "end": 0.908
+  },
+  {
+   "c": "c",
+   "start": 0.908,
+   "end": 1.029
+  },
+  {
+   "c": "e",
+   "start": 1.029,
+   "end": 1.049
+  },
+  {
+   "c": "r",
+   "start": 1.049,
+   "end": 1.069
+  },
+  {
+   "c": ",",
+   "start": 1.069,
+   "end": 1.069
+  },
+  {
+   "c": " ",
+   "start": 1.069,
+   "end": 1.412
+  },
+  {
+   "c": "a",
+   "start": 1.412,
+   "end": 1.453
+  },
+  {
+   "c": "s",
+   "start": 1.453,
+   "end": 1.513
+  },
+  {
+   "c": "k",
+   "start": 1.513,
+   "end": 1.533
+  },
+  {
+   "c": " ",
+   "start": 1.533,
+   "end": 1.695
+  },
+  {
+   "c": "a",
+   "start": 1.695,
+   "end": 1.715
+  },
+  {
+   "c": "n",
+   "start": 1.715,
+   "end": 1.796
+  },
+  {
+   "c": "y",
+   "start": 1.796,
+   "end": 1.856
+  },
+  {
+   "c": "b",
+   "start": 1.856,
+   "end": 1.937
+  },
+  {
+   "c": "o",
+   "start": 1.937,
+   "end": 1.977
+  },
+  {
+   "c": "d",
+   "start": 1.977,
+   "end": 2.038
+  },
+  {
+   "c": "y",
+   "start": 2.038,
+   "end": 2.078
+  },
+  {
+   "c": ".",
+   "start": 2.078,
+   "end": 2.078
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'm",
+   "start": 0.101,
+   "end": 0.182
+  },
+  {
+   "w": "a",
+   "start": 0.242,
+   "end": 0.262
+  },
+  {
+   "w": "great",
+   "start": 0.363,
+   "end": 0.605
+  },
+  {
+   "w": "dancer,",
+   "start": 0.686,
+   "end": 1.069
+  },
+  {
+   "w": "ask",
+   "start": 1.412,
+   "end": 1.533
+  },
+  {
+   "w": "anybody.",
+   "start": 1.695,
+   "end": 2.078
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "3677fd9b3bcaf325",
+  "sound": {
+   "from": 0.03,
+   "to": 2.18
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "I'm",
+    "by": 0.081,
+    "timing": 0.02,
+    "tool": 0.101
+   },
+   "end": {
+    "w": "anybody.",
+    "by": 0.342,
+    "timing": 2.42,
+    "tool": 2.078
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "anybody."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.014,
+   "end": 0.02
+  },
+  {
+   "c": "I",
+   "start": 0.02,
+   "end": 0.1
+  },
+  {
+   "c": "'",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "c": "m",
+   "start": 0.12,
+   "end": 0.14
+  },
+  {
+   "c": " ",
+   "start": 0.14,
+   "end": 0.18
+  },
+  {
+   "c": "a",
+   "start": 0.18,
+   "end": 0.26
+  },
+  {
+   "c": " ",
+   "start": 0.26,
+   "end": 0.34
+  },
+  {
+   "c": "g",
+   "start": 0.34,
+   "end": 0.388
+  },
+  {
+   "c": "r",
+   "start": 0.388,
+   "end": 0.436
+  },
+  {
+   "c": "e",
+   "start": 0.436,
+   "end": 0.484
+  },
+  {
+   "c": "a",
+   "start": 0.484,
+   "end": 0.532
+  },
+  {
+   "c": "t",
+   "start": 0.532,
+   "end": 0.58
+  },
+  {
+   "c": " ",
+   "start": 0.58,
+   "end": 0.66
+  },
+  {
+   "c": "d",
+   "start": 0.66,
+   "end": 0.86
+  },
+  {
+   "c": "a",
+   "start": 0.86,
+   "end": 0.9
+  },
+  {
+   "c": "n",
+   "start": 0.9,
+   "end": 0.94
+  },
+  {
+   "c": "c",
+   "start": 0.94,
+   "end": 0.98
+  },
+  {
+   "c": "e",
+   "start": 0.98,
+   "end": 1.02
+  },
+  {
+   "c": "r",
+   "start": 1.02,
+   "end": 1.06
+  },
+  {
+   "c": ",",
+   "start": 1.06,
+   "end": 1.22
+  },
+  {
+   "c": " ",
+   "start": 1.22,
+   "end": 1.38
+  },
+  {
+   "c": "a",
+   "start": 1.38,
+   "end": 1.433
+  },
+  {
+   "c": "s",
+   "start": 1.433,
+   "end": 1.487
+  },
+  {
+   "c": "k",
+   "start": 1.487,
+   "end": 1.54
+  },
+  {
+   "c": " ",
+   "start": 1.54,
+   "end": 1.62
+  },
+  {
+   "c": "a",
+   "start": 1.62,
+   "end": 1.7
+  },
+  {
+   "c": "n",
+   "start": 1.7,
+   "end": 1.78
+  },
+  {
+   "c": "y",
+   "start": 1.78,
+   "end": 1.86
+  },
+  {
+   "c": "b",
+   "start": 1.86,
+   "end": 2
+  },
+  {
+   "c": "o",
+   "start": 2,
+   "end": 2.14
+  },
+  {
+   "c": "d",
+   "start": 2.14,
+   "end": 2.28
+  },
+  {
+   "c": "y",
+   "start": 2.28,
+   "end": 2.42
+  },
+  {
+   "c": ".",
+   "start": 2.42,
+   "end": 2.46
+  }
+ ]
+}

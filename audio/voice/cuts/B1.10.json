@@ -1,0 +1,235 @@
+{
+ "id": "B1.10",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B1.10",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B1.10.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, mildly surprised] New guy raises.",
+ "scene": {
+  "file": "audio/voice/source/B1.10.take1.wav",
+  "start": 0.03,
+  "end": 1.66
+ },
+ "seconds": 1.63,
+ "words": {
+  "start": 0.21,
+  "end": 1.73
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.221,
+   "end": 0.221
+  },
+  {
+   "c": "N",
+   "start": 0.221,
+   "end": 0.322
+  },
+  {
+   "c": "e",
+   "start": 0.322,
+   "end": 0.342
+  },
+  {
+   "c": "w",
+   "start": 0.342,
+   "end": 0.362
+  },
+  {
+   "c": " ",
+   "start": 0.362,
+   "end": 0.443
+  },
+  {
+   "c": "g",
+   "start": 0.443,
+   "end": 0.563
+  },
+  {
+   "c": "u",
+   "start": 0.563,
+   "end": 0.584
+  },
+  {
+   "c": "y",
+   "start": 0.584,
+   "end": 0.604
+  },
+  {
+   "c": " ",
+   "start": 0.604,
+   "end": 0.785
+  },
+  {
+   "c": "r",
+   "start": 0.785,
+   "end": 0.926
+  },
+  {
+   "c": "a",
+   "start": 0.926,
+   "end": 0.946
+  },
+  {
+   "c": "i",
+   "start": 0.946,
+   "end": 1.026
+  },
+  {
+   "c": "s",
+   "start": 1.026,
+   "end": 1.167
+  },
+  {
+   "c": "e",
+   "start": 1.167,
+   "end": 1.248
+  },
+  {
+   "c": "s",
+   "start": 1.248,
+   "end": 1.288
+  },
+  {
+   "c": ".",
+   "start": 1.288,
+   "end": 1.288
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.221,
+   "end": 0.362
+  },
+  {
+   "w": "guy",
+   "start": 0.443,
+   "end": 0.604
+  },
+  {
+   "w": "raises.",
+   "start": 0.785,
+   "end": 1.288
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "78a2fc53af4004f7",
+  "sound": {
+   "from": 0.03,
+   "to": 1.51
+  },
+  "firstWordAfterSound": 0.191,
+  "movedBy": {
+   "start": {
+    "w": "raises.",
+    "by": 0.015,
+    "timing": 0.77,
+    "tool": 0.785
+   },
+   "end": {
+    "w": "raises.",
+    "by": 0.122,
+    "timing": 1.41,
+    "tool": 1.288
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.2,
+   "end": 0.21
+  },
+  {
+   "c": "N",
+   "start": 0.21,
+   "end": 0.237
+  },
+  {
+   "c": "e",
+   "start": 0.237,
+   "end": 0.263
+  },
+  {
+   "c": "w",
+   "start": 0.263,
+   "end": 0.29
+  },
+  {
+   "c": " ",
+   "start": 0.29,
+   "end": 0.45
+  },
+  {
+   "c": "g",
+   "start": 0.45,
+   "end": 0.53
+  },
+  {
+   "c": "u",
+   "start": 0.53,
+   "end": 0.57
+  },
+  {
+   "c": "y",
+   "start": 0.57,
+   "end": 0.61
+  },
+  {
+   "c": " ",
+   "start": 0.61,
+   "end": 0.77
+  },
+  {
+   "c": "r",
+   "start": 0.77,
+   "end": 0.877
+  },
+  {
+   "c": "a",
+   "start": 0.877,
+   "end": 0.983
+  },
+  {
+   "c": "i",
+   "start": 0.983,
+   "end": 1.09
+  },
+  {
+   "c": "s",
+   "start": 1.09,
+   "end": 1.197
+  },
+  {
+   "c": "e",
+   "start": 1.197,
+   "end": 1.303
+  },
+  {
+   "c": "s",
+   "start": 1.303,
+   "end": 1.41
+  },
+  {
+   "c": ".",
+   "start": 1.41,
+   "end": 1.73
+  }
+ ]
+}

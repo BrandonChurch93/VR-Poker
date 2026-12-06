@@ -1,0 +1,326 @@
+{
+ "id": "E1.02",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E1.m01",
+ "take": "rest.E1.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[blunt, hopeful] The one with the money?",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m01.take1.wav",
+  "start": 4.16,
+  "end": 5.23
+ },
+ "seconds": 1.07,
+ "words": {
+  "start": 0,
+  "end": 0.891
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "T",
+   "start": 0.04,
+   "end": 0.061
+  },
+  {
+   "c": "h",
+   "start": 0.061,
+   "end": 0.081
+  },
+  {
+   "c": "e",
+   "start": 0.081,
+   "end": 0.101
+  },
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.202
+  },
+  {
+   "c": "o",
+   "start": 0.202,
+   "end": 0.222
+  },
+  {
+   "c": "n",
+   "start": 0.222,
+   "end": 0.262
+  },
+  {
+   "c": "e",
+   "start": 0.262,
+   "end": 0.283
+  },
+  {
+   "c": " ",
+   "start": 0.283,
+   "end": 0.323
+  },
+  {
+   "c": "w",
+   "start": 0.323,
+   "end": 0.343
+  },
+  {
+   "c": "i",
+   "start": 0.343,
+   "end": 0.384
+  },
+  {
+   "c": "t",
+   "start": 0.384,
+   "end": 0.404
+  },
+  {
+   "c": "h",
+   "start": 0.404,
+   "end": 0.424
+  },
+  {
+   "c": " ",
+   "start": 0.424,
+   "end": 0.464
+  },
+  {
+   "c": "t",
+   "start": 0.464,
+   "end": 0.505
+  },
+  {
+   "c": "h",
+   "start": 0.505,
+   "end": 0.525
+  },
+  {
+   "c": "e",
+   "start": 0.525,
+   "end": 0.545
+  },
+  {
+   "c": " ",
+   "start": 0.545,
+   "end": 0.606
+  },
+  {
+   "c": "m",
+   "start": 0.606,
+   "end": 0.686
+  },
+  {
+   "c": "o",
+   "start": 0.686,
+   "end": 0.727
+  },
+  {
+   "c": "n",
+   "start": 0.727,
+   "end": 0.787
+  },
+  {
+   "c": "e",
+   "start": 0.787,
+   "end": 0.808
+  },
+  {
+   "c": "y",
+   "start": 0.808,
+   "end": 0.929
+  },
+  {
+   "c": "?",
+   "start": 0.929,
+   "end": 0.929
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.04,
+   "end": 0.101
+  },
+  {
+   "w": "one",
+   "start": 0.202,
+   "end": 0.283
+  },
+  {
+   "w": "with",
+   "start": 0.323,
+   "end": 0.424
+  },
+  {
+   "w": "the",
+   "start": 0.464,
+   "end": 0.545
+  },
+  {
+   "w": "money?",
+   "start": 0.606,
+   "end": 0.929
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "1db6c9a5b1061a71",
+  "sound": {
+   "from": 0.03,
+   "to": 0.95
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "money?",
+    "by": 0.046,
+    "timing": 0.56,
+    "tool": 0.606
+   },
+   "end": {
+    "w": "the",
+    "by": 0.065,
+    "timing": 0.48,
+    "tool": 0.545
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "The"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.008,
+   "end": 0
+  },
+  {
+   "c": "T",
+   "start": 0,
+   "end": 0.027
+  },
+  {
+   "c": "h",
+   "start": 0.027,
+   "end": 0.053
+  },
+  {
+   "c": "e",
+   "start": 0.053,
+   "end": 0.08
+  },
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "c": "o",
+   "start": 0.16,
+   "end": 0.187
+  },
+  {
+   "c": "n",
+   "start": 0.187,
+   "end": 0.213
+  },
+  {
+   "c": "e",
+   "start": 0.213,
+   "end": 0.24
+  },
+  {
+   "c": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "c": "w",
+   "start": 0.32,
+   "end": 0.34
+  },
+  {
+   "c": "i",
+   "start": 0.34,
+   "end": 0.36
+  },
+  {
+   "c": "t",
+   "start": 0.36,
+   "end": 0.38
+  },
+  {
+   "c": "h",
+   "start": 0.38,
+   "end": 0.4
+  },
+  {
+   "c": " ",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "c": "t",
+   "start": 0.44,
+   "end": 0.453
+  },
+  {
+   "c": "h",
+   "start": 0.453,
+   "end": 0.467
+  },
+  {
+   "c": "e",
+   "start": 0.467,
+   "end": 0.48
+  },
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "c": "m",
+   "start": 0.56,
+   "end": 0.624
+  },
+  {
+   "c": "o",
+   "start": 0.624,
+   "end": 0.688
+  },
+  {
+   "c": "n",
+   "start": 0.688,
+   "end": 0.752
+  },
+  {
+   "c": "e",
+   "start": 0.752,
+   "end": 0.816
+  },
+  {
+   "c": "y",
+   "start": 0.816,
+   "end": 0.88
+  },
+  {
+   "c": "?",
+   "start": 0.88,
+   "end": 0.891
+  }
+ ]
+}

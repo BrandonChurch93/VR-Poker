@@ -1,0 +1,531 @@
+{
+ "id": "B3.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.B3.m02",
+ "take": "rest.B3.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[wincing, enjoying it] [inhales sharply] Ohh, that one stung. I felt it from here.",
+ "scene": {
+  "file": "audio/voice/source/rest.B3.m02.take1.wav",
+  "start": 0.15,
+  "end": 5.6
+ },
+ "seconds": 5.45,
+ "words": {
+  "start": 1.53,
+  "end": 5.637
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.63,
+   "end": 0.65
+  },
+  {
+   "c": " ",
+   "start": 1.498,
+   "end": 1.53
+  },
+  {
+   "c": "O",
+   "start": 1.53,
+   "end": 1.73
+  },
+  {
+   "c": "h",
+   "start": 1.73,
+   "end": 1.93
+  },
+  {
+   "c": "h",
+   "start": 1.93,
+   "end": 2.09
+  },
+  {
+   "c": ",",
+   "start": 2.09,
+   "end": 2.21
+  },
+  {
+   "c": " ",
+   "start": 2.21,
+   "end": 2.33
+  },
+  {
+   "c": "t",
+   "start": 2.33,
+   "end": 2.37
+  },
+  {
+   "c": "h",
+   "start": 2.37,
+   "end": 2.41
+  },
+  {
+   "c": "a",
+   "start": 2.41,
+   "end": 2.45
+  },
+  {
+   "c": "t",
+   "start": 2.45,
+   "end": 2.49
+  },
+  {
+   "c": " ",
+   "start": 2.49,
+   "end": 2.57
+  },
+  {
+   "c": "o",
+   "start": 2.57,
+   "end": 2.623
+  },
+  {
+   "c": "n",
+   "start": 2.623,
+   "end": 2.677
+  },
+  {
+   "c": "e",
+   "start": 2.677,
+   "end": 2.73
+  },
+  {
+   "c": " ",
+   "start": 2.73,
+   "end": 2.97
+  },
+  {
+   "c": "s",
+   "start": 2.97,
+   "end": 3.09
+  },
+  {
+   "c": "t",
+   "start": 3.09,
+   "end": 3.21
+  },
+  {
+   "c": "u",
+   "start": 3.21,
+   "end": 3.343
+  },
+  {
+   "c": "n",
+   "start": 3.343,
+   "end": 3.477
+  },
+  {
+   "c": "g",
+   "start": 3.477,
+   "end": 3.61
+  },
+  {
+   "c": ".",
+   "start": 3.61,
+   "end": 3.85
+  },
+  {
+   "c": " ",
+   "start": 3.85,
+   "end": 4.09
+  },
+  {
+   "c": "I",
+   "start": 4.09,
+   "end": 4.17
+  },
+  {
+   "c": " ",
+   "start": 4.17,
+   "end": 4.25
+  },
+  {
+   "c": "f",
+   "start": 4.25,
+   "end": 4.29
+  },
+  {
+   "c": "e",
+   "start": 4.29,
+   "end": 4.33
+  },
+  {
+   "c": "l",
+   "start": 4.33,
+   "end": 4.37
+  },
+  {
+   "c": "t",
+   "start": 4.37,
+   "end": 4.41
+  },
+  {
+   "c": " ",
+   "start": 4.41,
+   "end": 4.49
+  },
+  {
+   "c": "i",
+   "start": 4.49,
+   "end": 4.53
+  },
+  {
+   "c": "t",
+   "start": 4.53,
+   "end": 4.57
+  },
+  {
+   "c": " ",
+   "start": 4.57,
+   "end": 4.69
+  },
+  {
+   "c": "f",
+   "start": 4.69,
+   "end": 4.72
+  },
+  {
+   "c": "r",
+   "start": 4.72,
+   "end": 4.75
+  },
+  {
+   "c": "o",
+   "start": 4.75,
+   "end": 4.78
+  },
+  {
+   "c": "m",
+   "start": 4.78,
+   "end": 4.81
+  },
+  {
+   "c": " ",
+   "start": 4.81,
+   "end": 4.89
+  },
+  {
+   "c": "h",
+   "start": 4.89,
+   "end": 5.07
+  },
+  {
+   "c": "e",
+   "start": 5.07,
+   "end": 5.25
+  },
+  {
+   "c": "r",
+   "start": 5.25,
+   "end": 5.33
+  },
+  {
+   "c": "e",
+   "start": 5.33,
+   "end": 5.33
+  },
+  {
+   "c": ".",
+   "start": 5.33,
+   "end": 5.33
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Ohh,",
+   "start": 1.53,
+   "end": 2.09
+  },
+  {
+   "w": "that",
+   "start": 2.33,
+   "end": 2.49
+  },
+  {
+   "w": "one",
+   "start": 2.57,
+   "end": 2.73
+  },
+  {
+   "w": "stung.",
+   "start": 2.97,
+   "end": 3.61
+  },
+  {
+   "w": "I",
+   "start": 4.09,
+   "end": 4.17
+  },
+  {
+   "w": "felt",
+   "start": 4.25,
+   "end": 4.41
+  },
+  {
+   "w": "it",
+   "start": 4.49,
+   "end": 4.57
+  },
+  {
+   "w": "from",
+   "start": 4.69,
+   "end": 4.81
+  },
+  {
+   "w": "here.",
+   "start": 4.89,
+   "end": 5.33
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool's \"stung.\" (2.945 to 3.466 s) holds a measured silence of 0.12 s, longer than the tolerance: one word is not said across a silence",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "720563f2731b5845",
+  "sound": {
+   "from": 0.03,
+   "to": 5.33
+  },
+  "firstWordAfterSound": 1.5,
+  "outsideTheSoundAsItCame": [
+   "here."
+  ],
+  "endMovedToTheSound": {
+   "words": [
+    {
+     "w": "here.",
+     "from": 5.61,
+     "to": 5.33
+    }
+   ],
+   "note": "the manager's call M33: the word as it came ended after the file's last sounding slice (slices of 0.01 s, within 40 dB of the file's peak); its end is moved to that edge, in seconds from the file's start. Nothing else of the row's timing is changed and the row stays not passed."
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.63,
+   "end": 0.65
+  },
+  {
+   "c": " ",
+   "start": 1.498,
+   "end": 1.53
+  },
+  {
+   "c": "O",
+   "start": 1.53,
+   "end": 1.73
+  },
+  {
+   "c": "h",
+   "start": 1.73,
+   "end": 1.93
+  },
+  {
+   "c": "h",
+   "start": 1.93,
+   "end": 2.09
+  },
+  {
+   "c": ",",
+   "start": 2.09,
+   "end": 2.21
+  },
+  {
+   "c": " ",
+   "start": 2.21,
+   "end": 2.33
+  },
+  {
+   "c": "t",
+   "start": 2.33,
+   "end": 2.37
+  },
+  {
+   "c": "h",
+   "start": 2.37,
+   "end": 2.41
+  },
+  {
+   "c": "a",
+   "start": 2.41,
+   "end": 2.45
+  },
+  {
+   "c": "t",
+   "start": 2.45,
+   "end": 2.49
+  },
+  {
+   "c": " ",
+   "start": 2.49,
+   "end": 2.57
+  },
+  {
+   "c": "o",
+   "start": 2.57,
+   "end": 2.623
+  },
+  {
+   "c": "n",
+   "start": 2.623,
+   "end": 2.677
+  },
+  {
+   "c": "e",
+   "start": 2.677,
+   "end": 2.73
+  },
+  {
+   "c": " ",
+   "start": 2.73,
+   "end": 2.97
+  },
+  {
+   "c": "s",
+   "start": 2.97,
+   "end": 3.09
+  },
+  {
+   "c": "t",
+   "start": 3.09,
+   "end": 3.21
+  },
+  {
+   "c": "u",
+   "start": 3.21,
+   "end": 3.343
+  },
+  {
+   "c": "n",
+   "start": 3.343,
+   "end": 3.477
+  },
+  {
+   "c": "g",
+   "start": 3.477,
+   "end": 3.61
+  },
+  {
+   "c": ".",
+   "start": 3.61,
+   "end": 3.85
+  },
+  {
+   "c": " ",
+   "start": 3.85,
+   "end": 4.09
+  },
+  {
+   "c": "I",
+   "start": 4.09,
+   "end": 4.17
+  },
+  {
+   "c": " ",
+   "start": 4.17,
+   "end": 4.25
+  },
+  {
+   "c": "f",
+   "start": 4.25,
+   "end": 4.29
+  },
+  {
+   "c": "e",
+   "start": 4.29,
+   "end": 4.33
+  },
+  {
+   "c": "l",
+   "start": 4.33,
+   "end": 4.37
+  },
+  {
+   "c": "t",
+   "start": 4.37,
+   "end": 4.41
+  },
+  {
+   "c": " ",
+   "start": 4.41,
+   "end": 4.49
+  },
+  {
+   "c": "i",
+   "start": 4.49,
+   "end": 4.53
+  },
+  {
+   "c": "t",
+   "start": 4.53,
+   "end": 4.57
+  },
+  {
+   "c": " ",
+   "start": 4.57,
+   "end": 4.69
+  },
+  {
+   "c": "f",
+   "start": 4.69,
+   "end": 4.72
+  },
+  {
+   "c": "r",
+   "start": 4.72,
+   "end": 4.75
+  },
+  {
+   "c": "o",
+   "start": 4.75,
+   "end": 4.78
+  },
+  {
+   "c": "m",
+   "start": 4.78,
+   "end": 4.81
+  },
+  {
+   "c": " ",
+   "start": 4.81,
+   "end": 4.89
+  },
+  {
+   "c": "h",
+   "start": 4.89,
+   "end": 5.07
+  },
+  {
+   "c": "e",
+   "start": 5.07,
+   "end": 5.25
+  },
+  {
+   "c": "r",
+   "start": 5.25,
+   "end": 5.43
+  },
+  {
+   "c": "e",
+   "start": 5.43,
+   "end": 5.61
+  },
+  {
+   "c": ".",
+   "start": 5.61,
+   "end": 5.637
+  }
+ ]
+}

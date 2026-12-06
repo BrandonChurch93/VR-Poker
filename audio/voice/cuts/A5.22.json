@@ -1,0 +1,158 @@
+{
+ "id": "A5.22",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A5.22",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.22.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] Dealer takes three.",
+ "scene": {
+  "file": "audio/voice/source/A5.22.take1.wav",
+  "start": 0.03,
+  "end": 1.68
+ },
+ "seconds": 1.65,
+ "words": {
+  "start": 0.13,
+  "end": 1.65
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.122,
+   "end": 0.13
+  },
+  {
+   "c": "D",
+   "start": 0.13,
+   "end": 0.183
+  },
+  {
+   "c": "e",
+   "start": 0.183,
+   "end": 0.237
+  },
+  {
+   "c": "a",
+   "start": 0.237,
+   "end": 0.29
+  },
+  {
+   "c": "l",
+   "start": 0.29,
+   "end": 0.343
+  },
+  {
+   "c": "e",
+   "start": 0.343,
+   "end": 0.397
+  },
+  {
+   "c": "r",
+   "start": 0.397,
+   "end": 0.45
+  },
+  {
+   "c": " ",
+   "start": 0.45,
+   "end": 0.53
+  },
+  {
+   "c": "t",
+   "start": 0.53,
+   "end": 0.594
+  },
+  {
+   "c": "a",
+   "start": 0.594,
+   "end": 0.658
+  },
+  {
+   "c": "k",
+   "start": 0.658,
+   "end": 0.722
+  },
+  {
+   "c": "e",
+   "start": 0.722,
+   "end": 0.786
+  },
+  {
+   "c": "s",
+   "start": 0.786,
+   "end": 0.85
+  },
+  {
+   "c": " ",
+   "start": 0.85,
+   "end": 0.93
+  },
+  {
+   "c": "t",
+   "start": 0.93,
+   "end": 0.994
+  },
+  {
+   "c": "h",
+   "start": 0.994,
+   "end": 1.058
+  },
+  {
+   "c": "r",
+   "start": 1.058,
+   "end": 1.122
+  },
+  {
+   "c": "e",
+   "start": 1.122,
+   "end": 1.186
+  },
+  {
+   "c": "e",
+   "start": 1.186,
+   "end": 1.25
+  },
+  {
+   "c": ".",
+   "start": 1.25,
+   "end": 1.65
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Dealer",
+   "start": 0.13,
+   "end": 0.45
+  },
+  {
+   "w": "takes",
+   "start": 0.53,
+   "end": 0.85
+  },
+  {
+   "w": "three.",
+   "start": 0.93,
+   "end": 1.25
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "3b08f7f615873993",
+  "sound": {
+   "from": 0.03,
+   "to": 1.65
+  },
+  "firstWordAfterSound": 0.1
+ }
+}

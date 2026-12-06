@@ -1,0 +1,113 @@
+{
+ "id": "A1.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A1.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A1.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, brisk] Ante up.",
+ "scene": {
+  "file": "audio/voice/source/A1.01.take1.wav",
+  "start": 0.14,
+  "end": 1.12
+ },
+ "seconds": 0.98,
+ "words": {
+  "start": 0.02,
+  "end": 0.98
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.143,
+   "end": 0.143
+  },
+  {
+   "c": "A",
+   "start": 0.143,
+   "end": 0.163
+  },
+  {
+   "c": "n",
+   "start": 0.163,
+   "end": 0.286
+  },
+  {
+   "c": "t",
+   "start": 0.286,
+   "end": 0.347
+  },
+  {
+   "c": "e",
+   "start": 0.347,
+   "end": 0.367
+  },
+  {
+   "c": " ",
+   "start": 0.367,
+   "end": 0.51
+  },
+  {
+   "c": "u",
+   "start": 0.51,
+   "end": 0.572
+  },
+  {
+   "c": "p",
+   "start": 0.572,
+   "end": 0.592
+  },
+  {
+   "c": ".",
+   "start": 0.592,
+   "end": 0.592
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Ante",
+   "start": 0.143,
+   "end": 0.367
+  },
+  {
+   "w": "up.",
+   "start": 0.51,
+   "end": 0.592
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2ae6e024aa951747",
+  "sound": {
+   "from": 0.03,
+   "to": 0.67
+  },
+  "firstWordAfterSound": 0.113,
+  "movedBy": {
+   "start": {
+    "w": "Ante",
+    "by": 0.123,
+    "timing": 0.02,
+    "tool": 0.143
+   },
+   "end": {
+    "w": "up.",
+    "by": 0.068,
+    "timing": 0.66,
+    "tool": 0.592
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

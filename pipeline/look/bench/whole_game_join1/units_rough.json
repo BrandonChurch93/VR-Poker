@@ -1,0 +1,366 @@
+{
+ "whole": {
+  "triangles": 396100,
+  "draws": 290,
+  "ms": 2408,
+  "msEach": [
+   2370,
+   2408,
+   2455
+  ]
+ },
+ "wholeAgain": {
+  "triangles": 396100,
+  "draws": 290,
+  "ms": 2440,
+  "msEach": [
+   2416,
+   2440,
+   2460
+  ]
+ },
+ "pngMs": 41,
+ "rows": [
+  {
+   "unit": "clay hands",
+   "shapes": 11,
+   "skinnedShapes": 11,
+   "trianglesInItsShapes": 97224,
+   "alone": {
+    "triangles": 194448,
+    "draws": 22,
+    "ms": 138,
+    "msEach": [
+     129,
+     138,
+     387
+    ]
+   },
+   "without": {
+    "triangles": 201652,
+    "draws": 268,
+    "ms": 2300,
+    "msEach": [
+     2263,
+     2300,
+     2342
+    ]
+   },
+   "share": {
+    "triangles": 194448,
+    "draws": 22,
+    "ms": 108
+   }
+  },
+  {
+   "unit": "table things",
+   "shapes": 29,
+   "skinnedShapes": 0,
+   "trianglesInItsShapes": 29754,
+   "alone": {
+    "triangles": 57550,
+    "draws": 53,
+    "ms": 353,
+    "msEach": [
+     343,
+     353,
+     436
+    ]
+   },
+   "without": {
+    "triangles": 338550,
+    "draws": 237,
+    "ms": 2893,
+    "msEach": [
+     2109,
+     2893,
+     2938
+    ]
+   },
+   "share": {
+    "triangles": 57550,
+    "draws": 53,
+    "ms": -485
+   }
+  },
+  {
+   "unit": "Sal body",
+   "shapes": 10,
+   "skinnedShapes": 10,
+   "trianglesInItsShapes": 19154,
+   "alone": {
+    "triangles": 38308,
+    "draws": 20,
+    "ms": 141,
+    "msEach": [
+     118,
+     141,
+     163
+    ]
+   },
+   "without": {
+    "triangles": 357792,
+    "draws": 270,
+    "ms": 2353,
+    "msEach": [
+     2276,
+     2353,
+     2913
+    ]
+   },
+   "share": {
+    "triangles": 38308,
+    "draws": 20,
+    "ms": 55
+   }
+  },
+  {
+   "unit": "Sal head (head, eyes, cigar)",
+   "shapes": 9,
+   "skinnedShapes": 0,
+   "trianglesInItsShapes": 10767,
+   "alone": {
+    "triangles": 18848,
+    "draws": 10,
+    "ms": 38,
+    "msEach": [
+     37,
+     38,
+     185
+    ]
+   },
+   "without": {
+    "triangles": 377252,
+    "draws": 280,
+    "ms": 2375,
+    "msEach": [
+     2326,
+     2375,
+     2378
+    ]
+   },
+   "share": {
+    "triangles": 18848,
+    "draws": 10,
+    "ms": 33
+   }
+  },
+  {
+   "unit": "Vince body (with his cards and glass)",
+   "shapes": 15,
+   "skinnedShapes": 8,
+   "trianglesInItsShapes": 8640,
+   "alone": {
+    "triangles": 17280,
+    "draws": 80,
+    "ms": 185,
+    "msEach": [
+     180,
+     185,
+     309
+    ]
+   },
+   "without": {
+    "triangles": 378820,
+    "draws": 210,
+    "ms": 2272,
+    "msEach": [
+     2214,
+     2272,
+     2326
+    ]
+   },
+   "share": {
+    "triangles": 17280,
+    "draws": 80,
+    "ms": 136
+   }
+  },
+  {
+   "unit": "the two stand-in heads",
+   "shapes": 2,
+   "skinnedShapes": 1,
+   "trianglesInItsShapes": 736,
+   "alone": {
+    "triangles": 1184,
+    "draws": 3,
+    "ms": 33,
+    "msEach": [
+     32,
+     33,
+     64
+    ]
+   },
+   "without": {
+    "triangles": 394916,
+    "draws": 287,
+    "ms": 2406,
+    "msEach": [
+     2343,
+     2406,
+     2416
+    ]
+   },
+   "share": {
+    "triangles": 1184,
+    "draws": 3,
+    "ms": 2
+   }
+  },
+  {
+   "unit": "Donnie body (with his cards and glass)",
+   "shapes": 32,
+   "skinnedShapes": 12,
+   "trianglesInItsShapes": 11512,
+   "alone": {
+    "triangles": 23024,
+    "draws": 64,
+    "ms": 255,
+    "msEach": [
+     240,
+     255,
+     330
+    ]
+   },
+   "without": {
+    "triangles": 373076,
+    "draws": 226,
+    "ms": 2223,
+    "msEach": [
+     2193,
+     2223,
+     2244
+    ]
+   },
+   "share": {
+    "triangles": 23024,
+    "draws": 64,
+    "ms": 185
+   }
+  },
+  {
+   "unit": "room",
+   "shapes": 22,
+   "skinnedShapes": 0,
+   "trianglesInItsShapes": 44410,
+   "alone": {
+    "triangles": 44410,
+    "draws": 22,
+    "ms": 1406,
+    "msEach": [
+     1359,
+     1406,
+     1655
+    ]
+   },
+   "without": {
+    "triangles": 351690,
+    "draws": 268,
+    "ms": 1090,
+    "msEach": [
+     1068,
+     1090,
+     1166
+    ]
+   },
+   "share": {
+    "triangles": 44410,
+    "draws": 22,
+    "ms": 1318
+   }
+  },
+  {
+   "unit": "smoke",
+   "shapes": 2,
+   "skinnedShapes": 0,
+   "trianglesInItsShapes": 136,
+   "alone": {
+    "triangles": 1024,
+    "draws": 4,
+    "ms": 59,
+    "msEach": [
+     59,
+     59,
+     132
+    ]
+   },
+   "without": {
+    "triangles": 395076,
+    "draws": 286,
+    "ms": 2354,
+    "msEach": [
+     2343,
+     2354,
+     2390
+    ]
+   },
+   "share": {
+    "triangles": 1024,
+    "draws": 4,
+    "ms": 54
+   }
+  },
+  {
+   "unit": "shop things",
+   "shapes": 1,
+   "skinnedShapes": 0,
+   "trianglesInItsShapes": 12,
+   "alone": {
+    "triangles": 24,
+    "draws": 12,
+    "ms": 7,
+    "msEach": [
+     7,
+     7,
+     14
+    ]
+   },
+   "without": {
+    "triangles": 396076,
+    "draws": 278,
+    "ms": 2454,
+    "msEach": [
+     2439,
+     2454,
+     2469
+    ]
+   },
+   "share": {
+    "triangles": 24,
+    "draws": 12,
+    "ms": -46
+   }
+  }
+ ],
+ "shapes": 133,
+ "trianglesInAllShapes": 222345,
+ "bendingShapes": [],
+ "withoutBendingShapes": {
+  "triangles": 396100,
+  "draws": 290,
+  "ms": 2476,
+  "msEach": [
+   2411,
+   2476,
+   2498
+  ]
+ },
+ "stats": {
+  "calls": 292,
+  "triangles": 396104,
+  "points": 0,
+  "lines": 0,
+  "samples": 1,
+  "geometries": 117,
+  "textures": 118,
+  "programs": 71,
+  "perSample": {
+   "calls": 290,
+   "triangles": 396100
+  }
+ },
+ "info": {
+  "samples": 1,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ }
+}

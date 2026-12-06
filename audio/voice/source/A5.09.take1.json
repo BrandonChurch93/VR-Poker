@@ -1,0 +1,242 @@
+{
+ "piece": "A5.09",
+ "take": "A5.09.take1",
+ "when": "Dec 5, 2026, 1:17:58 AM MT",
+ "model_sent": "eleven_v4",
+ "model_named": [
+  {
+   "where": "the service's history item of the call (c8mviNVQspxnJ7SnDbyZ, found by the request id)",
+   "model": "eleven_v4"
+  }
+ ],
+ "output_format": "pcm_48000",
+ "inputs": [
+  {
+   "text": "[flat, no hurry] Three.",
+   "voice_id": "C9irrDLknTy8Zt3d9QPK"
+  }
+ ],
+ "headers": {
+  "date": "Sat, 05 Dec 2026 08:17:55 GMT",
+  "request-id": "slFfFPnQ98wJFQ4dUNn0",
+  "history-item-id": "c8mviNVQspxnJ7SnDbyZ",
+  "character-cost": "10",
+  "content-type": "application/json",
+  "content-length": "267446"
+ },
+ "history": {
+  "found": true,
+  "by": "the request id",
+  "history_item_id": "c8mviNVQspxnJ7SnDbyZ",
+  "request_id": "slFfFPnQ98wJFQ4dUNn0",
+  "model_id": "eleven_v4",
+  "source": "TTS",
+  "charged": 10
+ },
+ "failedRows": [
+  "A5.09"
+ ],
+ "joinRule": "M81",
+ "rest": {
+  "unit": "A5.09",
+  "how": "line",
+  "moment": "A5.m02",
+  "ids": [
+   "A5.09"
+  ],
+  "keep": [
+   "A5.09"
+  ],
+  "mostPlayed": "A5.09",
+  "place": 0.7196212121212121,
+  "planned": 11,
+  "charged": 10,
+  "chargedBy": "the API's character-cost header",
+  "accountBefore": 83552,
+  "accountAfter": 83552,
+  "drop": 0,
+  "shape": "raw 16-bit PCM at 48000 Hz, read as 1 channel: 2.080 s that way, and the timing data's last moment is at 2.080 s (as two channels it would be 1.040 s); channel ratio 1.03 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1), which by itself says: UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it); the channel count of a scene is told from its timing data, not from the ratio",
+  "modelLine": "sent as `model_id` `eleven_v4`; named `eleven_v4` by the service's history item of the call (c8mviNVQspxnJ7SnDbyZ, found by the request id) (MEASURED)",
+  "measured": "Dec 5, 2026, 1:18:12 AM MT",
+  "passed": false,
+  "keptCuts": [],
+  "cutsNotKept": []
+ },
+ "answer": {
+  "alignment": {
+   "characters": [
+    "[",
+    "f",
+    "l",
+    "a",
+    "t",
+    ",",
+    " ",
+    "n",
+    "o",
+    " ",
+    "h",
+    "u",
+    "r",
+    "r",
+    "y",
+    "]",
+    " ",
+    "T",
+    "h",
+    "r",
+    "e",
+    "e",
+    "."
+   ],
+   "character_start_times_seconds": [
+    0,
+    0.08,
+    0.093,
+    0.107,
+    0.12,
+    0.133,
+    0.187,
+    0.24,
+    0.32,
+    0.4,
+    0.56,
+    0.64,
+    0.7,
+    0.76,
+    0.82,
+    0.88,
+    1.08,
+    1.28,
+    1.36,
+    1.44,
+    1.52,
+    1.6,
+    1.68
+   ],
+   "character_end_times_seconds": [
+    0.08,
+    0.093,
+    0.107,
+    0.12,
+    0.133,
+    0.187,
+    0.24,
+    0.32,
+    0.4,
+    0.56,
+    0.64,
+    0.7,
+    0.76,
+    0.82,
+    0.88,
+    1.08,
+    1.28,
+    1.36,
+    1.44,
+    1.52,
+    1.6,
+    1.68,
+    2.08
+   ]
+  },
+  "normalized_alignment": {
+   "characters": [
+    "[",
+    "f",
+    "l",
+    "a",
+    "t",
+    ",",
+    " ",
+    "n",
+    "o",
+    " ",
+    "h",
+    "u",
+    "r",
+    "r",
+    "y",
+    "]",
+    " ",
+    "T",
+    "h",
+    "r",
+    "e",
+    "e",
+    "."
+   ],
+   "character_start_times_seconds": [
+    0,
+    0.08,
+    0.093,
+    0.107,
+    0.12,
+    0.133,
+    0.187,
+    0.24,
+    0.32,
+    0.4,
+    0.56,
+    0.64,
+    0.7,
+    0.76,
+    0.82,
+    0.88,
+    1.08,
+    1.28,
+    1.36,
+    1.44,
+    1.52,
+    1.6,
+    1.68
+   ],
+   "character_end_times_seconds": [
+    0.08,
+    0.093,
+    0.107,
+    0.12,
+    0.133,
+    0.187,
+    0.24,
+    0.32,
+    0.4,
+    0.56,
+    0.64,
+    0.7,
+    0.76,
+    0.82,
+    0.88,
+    1.08,
+    1.28,
+    1.36,
+    1.44,
+    1.52,
+    1.6,
+    1.68,
+    2.08
+   ]
+  },
+  "voice_segments": [
+   {
+    "voice_id": "C9irrDLknTy8Zt3d9QPK",
+    "start_time_seconds": 0,
+    "end_time_seconds": 2.08,
+    "character_start_index": 0,
+    "character_end_index": 23,
+    "dialogue_input_index": 0
+   }
+  ]
+ },
+ "cutBy": "the sound, and the words heard (kit/addenda/009, section 3)",
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "model": "small.en",
+  "scene": "3 3",
+  "faults": [
+   "A5.09"
+  ],
+  "listenFirst": [],
+  "remakeOfALineAlone": []
+ }
+}

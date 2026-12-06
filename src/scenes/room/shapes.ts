@@ -48,14 +48,12 @@ import {
   pullCordMaterial,
   radioMaterial,
   reshapeCratesGeometry,
-  reshapeDoorGeometry,
-  reshapeKegsGeometry,
-  reshapeRadioGeometry,
   reshapeShelfGeometry,
   shelfMaterial,
   wallsMaterial,
 } from "./surfaces";
 import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, showLights, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
+import { builtCigarTip } from "../sal/built";
 
 export type ShapeSet = "rough" | "film";
 /** The smaller set runs live and in tests; preview and film draw the film set (config.tiers). */
@@ -394,53 +392,21 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const parts = {} as Record<RoomPart, THREE.Group>;
   for (const part of new Set<RoomPart>([...Object.values(SHAPE_PARTS), "room.smoke-in-the-room", "room.light-bake"])) parts[part] = group(part);
 
-  const scaleDartboardGeometry = (src: THREE.BufferGeometry): THREE.BufferGeometry => {
-    const row = places.find((p) => p.id === "dartboard");
-    if (!row) return src;
-    const g = src.clone();
-    g.computeBoundingBox();
-    const bb = g.boundingBox;
-    if (!bb) return g;
-    const curW = bb.max.x - bb.min.x;
-    const targetW = row.size[0];
-    if (curW <= 0 || Math.abs(targetW - curW) < 1e-4) return g;
-    const s = targetW / curW;
-    const cx = row.at[0];
-    const cy = row.at[1];
-    const pos = g.getAttribute("position");
-    for (let i = 0; i < pos.count; i++) {
-      pos.setX(i, cx + (pos.getX(i) - cx) * s);
-      pos.setY(i, cy + (pos.getY(i) - cy) * s);
-    }
-    pos.needsUpdate = true;
-    g.computeBoundingBox();
-    g.computeBoundingSphere();
-    return g;
-  };
-
   /** A copy of one object of the file, where the file put it, in the plain material (or a glow). */
   const take = (name: string, material?: THREE.Material): THREE.Mesh => {
     const from = shapes.meshes.get(name) as THREE.Mesh;
     // What stands still wears the light map when there is one and the file gave the object the map's UVs.
     const mapped = baked && LIGHT_MAPPED.includes(name) && from.geometry.getAttribute("uv") !== undefined;
     const geom =
-      name === "room.dartboard"
-        ? scaleDartboardGeometry(from.geometry)
-        : name === "room.door"
-          ? reshapeDoorGeometry(from.geometry)
-          : name === "room.crates"
-            ? reshapeCratesGeometry(from.geometry)
-            : name === "room.kegs"
-              ? reshapeKegsGeometry(from.geometry)
-              : name === "room.radio"
-                ? reshapeRadioGeometry(from.geometry)
-                : name === "room.shelf"
-                  ? reshapeShelfGeometry(from.geometry)
-                  : name === "room.phone"
-                    ? buildPhoneGeometry(stage.tier, from.geometry)
-                    : name === "room.neon-sign.tube"
-                      ? buildNeonTubeGeometry(stage.tier)
-                      : from.geometry;
+      name === "room.crates"
+        ? reshapeCratesGeometry(from.geometry)
+        : name === "room.shelf"
+          ? reshapeShelfGeometry(from.geometry)
+          : name === "room.phone"
+            ? buildPhoneGeometry(stage.tier, from.geometry)
+            : name === "room.neon-sign.tube"
+              ? buildNeonTubeGeometry(stage.tier)
+              : from.geometry;
     const mesh = new THREE.Mesh(geom, material ?? (mapped ? bakedFor(name) : plain));
     // What stands still takes the shadow of what moves; its own shadows are in the bake.
     mesh.receiveShadow = mapped;
@@ -461,7 +427,18 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   }
   for (const list of stillByMaterial.values()) {
     const joinable = list.length > 1 && list.every((m) => m.position.lengthSq() === 0 && m.receiveShadow === list[0].receiveShadow);
-    const joined = joinable ? mergeGeometries(list.map((m) => m.geometry), false) : null;
+    const joinSources = joinable
+      ? list.map((m) => {
+          if (!m.geometry.getAttribute("aPhoneCradle")) return m.geometry;
+          const stripped = m.geometry.clone();
+          stripped.deleteAttribute("aPhoneCradle");
+          return stripped;
+        })
+      : [];
+    const joined = joinable ? mergeGeometries(joinSources, false) : null;
+    for (let i = 0; i < joinSources.length; i++) {
+      if (joinSources[i] !== list[i].geometry) joinSources[i].dispose();
+    }
     if (!joined) {
       for (const mesh of list) parts[SHAPE_PARTS[mesh.name]].add(mesh);
       continue;
@@ -493,12 +470,17 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   rotor.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
   parts["room.fan"].add(rotor);
 
-  const fanTasselMat = fanTasselMaterial(stage.tier);
-  const fanTasselUniforms = (fanTasselMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms;
-  const fanTassel = new THREE.Mesh(buildFanTasselGeometry(stage.tier), fanTasselMat);
-  fanTassel.name = "room.fan.tassel";
-  fanTassel.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
-  parts["room.fan"].add(fanTassel);
+  // On `rough`, pull chain + tassel are folded into `room.fan` (-1 draw, 0 visual loss); `film` keeps them separate.
+  const fanTasselMat = stage.tier === "rough" ? null : fanTasselMaterial(stage.tier);
+  const fanTasselUniforms = fanTasselMat
+    ? (fanTasselMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms
+    : null;
+  const fanTassel = fanTasselMat ? new THREE.Mesh(buildFanTasselGeometry(stage.tier), fanTasselMat) : null;
+  if (fanTassel) {
+    fanTassel.name = "room.fan.tassel";
+    fanTassel.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
+    parts["room.fan"].add(fanTassel);
+  }
 
   // Optional bench-only query parameters for proof stills (?fanAngle=<deg>, ?lampSwing=<rad>, ?lampSwingZ=<rad>); never used in play.
   const searchParams = typeof location !== "undefined" ? new URLSearchParams(location.search) : null;
@@ -542,15 +524,20 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   parts["room.lamp-chain"].add(pull);
 
   // Pass 5 / M163 Point 5: Brushed-steel wall-phone cradle hooks & bottom cord grommet (baked lightmap UV blocks live neon at ?lamp=0).
+  // On `rough`, the cradle is folded into `room.phone` (-1 draw, 0 visual loss); `film` keeps it separate.
   const phoneRow = places.find((p) => p.id === "phone");
   const phoneSource = (shapes.meshes.get("room.phone") as THREE.Mesh | undefined)?.geometry;
   const phoneFrontUv = phoneSource ? extractPhoneFrontUv(phoneSource) : ([0.5, 0.5] as [number, number]);
-  const phoneCradleMat = phoneCradleMaterial(stage.tier, bakedUniforms);
-  const phoneCradleUniforms = (phoneCradleMat as unknown as { uniforms: { uCradleLampLevel: { value: number } } }).uniforms;
-  const phoneCradle = new THREE.Mesh(buildPhoneCradleGeometry(stage.tier, phoneFrontUv), phoneCradleMat);
-  phoneCradle.name = "room.phone.cradle";
-  if (phoneRow) phoneCradle.position.set(phoneRow.at[0], phoneRow.at[1], phoneRow.at[2]);
-  parts["room.phone"].add(phoneCradle);
+  const phoneCradleMat = stage.tier === "rough" ? null : phoneCradleMaterial(stage.tier, bakedUniforms);
+  const phoneCradleUniforms = phoneCradleMat
+    ? (phoneCradleMat as unknown as { uniforms: { uCradleLampLevel: { value: number } } }).uniforms
+    : null;
+  const phoneCradle = phoneCradleMat ? new THREE.Mesh(buildPhoneCradleGeometry(stage.tier, phoneFrontUv), phoneCradleMat) : null;
+  if (phoneCradle) {
+    phoneCradle.name = "room.phone.cradle";
+    if (phoneRow) phoneCradle.position.set(phoneRow.at[0], phoneRow.at[1], phoneRow.at[2]);
+    parts["room.phone"].add(phoneCradle);
+  }
 
   // The beads: one close dark beaded strand, drawn beads.strands times, hung from the door's head (M163 Point 2).
   const beadsStrandGeo = buildBeadStrandGeometry(stage.tier);
@@ -580,8 +567,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   hung.rotation.order = "XZY";
 
   // The smoke: the shared look's (src/world/smoke.ts), a function of the tick and the seed. Still flagged as a stand-in:
-  // nothing disturbs it yet and it does not thicken over the night.
-  const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]]);
+  // nothing disturbs it yet and it does not thicken over the night. Thread 0 starts at Sal's built cigar tip when built Sal is active.
+  const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]], builtCigarTip());
 
   // Every part is still a stand-in, and says so (the ids of parts/PARTS.json, written out).
   stage.standIn("room.walls", parts["room.walls"]);
@@ -708,16 +695,16 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     flagMaterial(enamel, flagged);
     flagMaterial(fanRodMat, flagged);
     flagMaterial(fanRotorMat, flagged);
-    flagMaterial(fanTasselMat, flagged);
+    if (fanTasselMat) flagMaterial(fanTasselMat, flagged);
     flagMaterial(pullMat, flagged);
-    flagMaterial(phoneCradleMat, flagged);
+    if (phoneCradleMat) flagMaterial(phoneCradleMat, flagged);
     flagMaterial(beadsRailMat, flagged);
     flagMaterial(beadsStrandMat, flagged);
     enamelUniforms.uLampLevel.value = lampLevel;
     fanRodUniforms.uFanLampLevel.value = lampLevel;
     fanRotorUniforms.uFanLampLevel.value = lampLevel;
-    fanTasselUniforms.uFanLampLevel.value = lampLevel;
-    phoneCradleUniforms.uCradleLampLevel.value = lampLevel;
+    if (fanTasselUniforms) fanTasselUniforms.uFanLampLevel.value = lampLevel;
+    if (phoneCradleUniforms) phoneCradleUniforms.uCradleLampLevel.value = lampLevel;
     beadsRailUniforms.uRailLampLevel.value = lampLevel;
     beadsStrandUniforms.lampLevel.value = lampLevel;
     beadsStrandUniforms.uNeonLevel.value = neonLevel;
@@ -729,7 +716,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.neon.tubeWhenOff, 1, neonLevel));
     tubeGlow.uniforms.uNeonLevel.value = neonLevel;
     tubeGlow.uniforms.uFlagged.value = flagged ? 1 : 0;
-    roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame, hz);
+    roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame, hz, builtCigarTip());
   };
 
   let disposed = false;
@@ -742,9 +729,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       lampGeoms.bulb,
       fanRod.geometry,
       rotor.geometry,
-      fanTassel.geometry,
+      ...(fanTassel ? [fanTassel.geometry] : []),
       pull.geometry,
-      phoneCradle.geometry,
+      ...(phoneCradle ? [phoneCradle.geometry] : []),
       beadsRail.geometry,
       beadsStrandGeo,
     ]);
@@ -754,11 +741,11 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       tubeGlow.material,
       fanRodMat,
       fanRotorMat,
-      fanTasselMat,
+      ...(fanTasselMat ? [fanTasselMat] : []),
       enamel,
       insideGlow.material,
       pullMat,
-      phoneCradleMat,
+      ...(phoneCradleMat ? [phoneCradleMat] : []),
       beadsRailMat,
       beadsStrandMat,
       ...bakedOf.values(),

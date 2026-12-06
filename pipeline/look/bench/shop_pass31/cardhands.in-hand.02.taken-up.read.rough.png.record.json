@@ -1,0 +1,174 @@
+{
+  "made": "Dec 4, 2026, 4:23 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "5f6ebbd068b88adf2d9575371e352e2dc61322bb",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the same frame from the place of the player's eyes through a narrow lens aimed at the card",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "fov": 30
+  },
+  "play": "in-hand",
+  "preset": "shop.card.in-hand",
+  "change": {
+    "what": "taken-up",
+    "tickOfTheChange": 79,
+    "card": {
+      "open": true,
+      "view": "grid",
+      "category": "Buy it again",
+      "selected": null,
+      "dollars": 200,
+      "heldBy": "left"
+    }
+  },
+  "frame": 100,
+  "tickOfTheTake": 200,
+  "worldAtTheFrame": {
+    "card": {
+      "open": true,
+      "view": "grid",
+      "category": "Buy it again",
+      "selected": null,
+      "dollars": 200,
+      "heldBy": "left"
+    },
+    "hands": {
+      "left": {
+        "tracked": true,
+        "wrist": {
+          "p": [
+            -0.0493082,
+            0.8397277,
+            0.466842
+          ],
+          "q": [
+            0.0730073,
+            -0.5302097,
+            0.8434699,
+            0.0458928
+          ]
+        },
+        "pinch": 0,
+        "curl": [
+          1,
+          0.34675,
+          0.9,
+          0.9,
+          0.9
+        ],
+        "holds": "house_card",
+        "grip": "pinch",
+        "gripBlend": 1
+      },
+      "right": {
+        "tracked": true,
+        "wrist": {
+          "p": [
+            0.1381036,
+            0.8408473,
+            0.5250883
+          ],
+          "q": [
+            0.0510586,
+            0.0567295,
+            0.0179844,
+            0.9969209
+          ]
+        },
+        "pinch": 0,
+        "curl": [
+          0.2665104,
+          0.2858482,
+          0.3450015,
+          0.364058,
+          0.3831146
+        ],
+        "holds": null,
+        "grip": null,
+        "gripBlend": 0
+      }
+    },
+    "houseCard": {
+      "id": "house_card",
+      "kind": "house_card",
+      "p": [
+        -0.075,
+        0.99,
+        0.47
+      ],
+      "q": [
+        0.5302097,
+        0.0730073,
+        -0.0458928,
+        0.8434699
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "asleep": false,
+      "heldBy": "left",
+      "where": "hand",
+      "owner": "You",
+      "data": {
+        "rest": 0,
+        "on": "felt",
+        "place": "house_card",
+        "homeX": 0.055,
+        "homeZ": 0.29,
+        "homeYaw": 0,
+        "path": false,
+        "tip": false
+      }
+    }
+  },
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "scale": 1
+  },
+  "take": {
+    "ticks": 960,
+    "sha256": "11b5653e1973cf502875d2c36b9fd921f7122179c643369ca384138d8dc270c0",
+    "scriptRows": 0
+  },
+  "loadSeconds": 4.37,
+  "drawSeconds": 4
+}

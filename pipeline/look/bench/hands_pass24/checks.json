@@ -1,0 +1,29 @@
+{
+  "branch": "agent/blender-hands",
+  "mergeCommit": "e9c64dd00cbad7d44316d37d6f6fa21156fd6c79",
+  "merged": "origin/main fc7c1554e04dc73d8fb64599af48d0ab1f04a7e8 into d8744bc0251aba55fc270b447f406debcdd6c9e3",
+  "conflicts": 0,
+  "codeCommit": "70d77c0695a35eab97565731bf41b22e1d2174b8",
+  "tsc": { "command": "npx tsc --noEmit", "exit": 0 },
+  "build": { "command": "npm run build", "exit": 0 },
+  "wholeTestRun": {
+    "command": "npm test",
+    "onCommit": "e9c64dd00cbad7d44316d37d6f6fa21156fd6c79",
+    "testFiles": { "failed": 1, "passed": 201, "skipped": 3, "all": 205 },
+    "tests": { "failed": 1, "passed": 2000, "skipped": 38, "all": 2039 },
+    "seconds": 1974,
+    "exit": 1,
+    "failedFile": "tests/table.hands.test.ts",
+    "firstFailingLine": "expected { feltY: 0.74, tableRadius: 0.6, …(4) } to deeply equal { feltY: 0.74, tableRadius: 0.6, …(2) }",
+    "filesThatSkipThemselves": ["tests/faces.body.sal.test.ts", "tests/look.winding.test.ts", "tests/faces.head.test.ts"]
+  },
+  "mend": {
+    "commit": "009c037fe4ab8314f5c1a79b8042939be872994d",
+    "file": "tests/table.hands.test.ts",
+    "what": "the test's expected layout names feltRadius and railRise too",
+    "why": "the port's type (src/hands/port.ts, TableLayout) declares both as optional fields since hands pass 12 (3b8a1b47); src/hands/table-port.ts fills them from the table's own TABLE.feltRadius and TABLE.railRise (src/scenes/table/layout.ts), and src/hands/system.ts reads them to keep the palm above the rail; the test asked for exactly the older four fields",
+    "fileAloneAfter": { "testFiles": { "passed": 1 }, "tests": { "passed": 13 }, "onCommit": "9ffafadfbe3ebe3b1a2e80a5c585ce4fcf8df05b" },
+    "wholeRunAfterTheMend": "not run yet"
+  },
+  "approvedPictures": { "gitStatusShort": "", "manifest": "15 OK" }
+}

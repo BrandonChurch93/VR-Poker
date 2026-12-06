@@ -1,0 +1,47 @@
+{
+  "made": "Dec 4, 2026, 5:39 PM MT",
+  "commit": "852228e6a3bb4c42d21c4115b4c42beb4f7b58cc",
+  "changes": 0,
+  "what": "table proof",
+  "file": "crop_money_rough.jpg",
+  "sha256": "09c51ae15a3902873b642f81d7c15fc182e763a2229ff0700775850f573d8200",
+  "left": "the build, 3x",
+  "right": "approved picture V1, 3x (a /tmp copy; sha256 417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26)",
+  "zoom": 3,
+  "resample": "bicubic",
+  "tier": "rough",
+  "view": "room.v1",
+  "boxes": [
+    {
+      "what": "the pot",
+      "buildBoxAt2720": [
+        1100,
+        967,
+        520,
+        240
+      ],
+      "approvedBoxAt2720": [
+        1140,
+        1070,
+        520,
+        240
+      ]
+    },
+    {
+      "what": "a man's banded stacks",
+      "buildBoxAt2720": [
+        620,
+        1250,
+        400,
+        210
+      ],
+      "approvedBoxAt2720": [
+        1820,
+        1110,
+        400,
+        210
+      ]
+    }
+  ],
+  "stillCommit": "852228e6"
+}

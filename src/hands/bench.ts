@@ -7,10 +7,10 @@ import type { HandSide, InputSource, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { gameSystem, type GameSetup } from "../game/system";
 import { fakeTable, type FakeTable } from "./fake-table";
-import { depthInThing, gripBody, gripFor } from "./grips";
+import { depthInHeld, genericGripFor, gripFor, heldAs, isWrapped } from "./grips";
 import { dist } from "./math";
 import { movesSystem } from "./moves";
-import { HAND, handPoints, thumbChain } from "./skeleton";
+import { HAND, handPoints, shownCurls, thumbChain } from "./skeleton";
 import { handsSystem, moreOf, type HandsOptions } from "./system";
 import { system as tableSystem } from "../scenes/table";
 import { tablePort } from "./table-port";
@@ -35,15 +35,18 @@ export const handsBench = (o: { seed: number; game?: boolean | GameSetup; source
   return { engine, world: engine.world, table, config, tick: () => engine.step(1) };
 };
 
-/** How deep, in metres, the deepest fingertip of a clay hand is inside the thing it holds (0 or less: none is). */
+/**
+ * How deep, in metres, a clay hand's skin is inside the thing it holds (0 or less: it is not): the deepest fingertip
+ * against the thing's stand-in body for a generic grip; the whole length of every finger and the thumb against the
+ * thing's real round wall and ends for a whole-hand core grip.
+ */
 export const skinDepth = (world: Readonly<World>, side: HandSide, table: FakeTable): number => {
   const hand = world.hands[side];
   const m = moreOf(world)[side];
   if (hand.holds === null || !m.thingInHand) return 0;
   const shape = table.port.shape(world, hand.holds);
   if (!shape) return 0;
-  const local = handPoints(side, { p: [0, 0, 0], q: [0, 0, 0, 1] }, hand.pinch, hand.curl);
-  return Math.max(...local.tips.map((tip) => depthInThing(tip, m.thingInHand!.p, gripBody(shape))));
+  return depthInHeld(side, shownCurls(hand.pinch, hand.curl), m.thingInHand, shape, m.wrapped === true, m.around ?? 0);
 };
 /** How far, in metres, the thumb's skin is from its seat on the held thing; null when nothing is held or the grip is not in yet. */
 export const thumbFromSeat = (world: Readonly<World>, side: HandSide, table: FakeTable): number | null => {
@@ -52,13 +55,13 @@ export const thumbFromSeat = (world: Readonly<World>, side: HandSide, table: Fak
   if (hand.holds === null || hand.gripBlend < 1 || !m.thingInHand) return null;
   const shape = table.port.shape(world, hand.holds);
   if (!shape) return null;
-  const grip = gripFor(side, shape);
-  const tip = thumbChain(side, hand.curl[0])[3];
-  return Math.max(0, dist(tip, grip.thumbSeat) - HAND.tipRadius);
+  const grip = m.wrapped === true || !isWrapped(shape) ? gripFor(side, shape) : genericGripFor(side, shape);
+  const tip = thumbChain(side, hand.curl[0], m.around ?? 0)[3];
+  return Math.max(0, dist(tip, heldAs(grip, hand.wrist.q).thumbSeat) - HAND.tipRadius);
 };
 const balls = (world: Readonly<World>, side: HandSide): { c: Vec3; r: number }[] => {
   const hand = world.hands[side];
-  const pts = handPoints(side, hand.wrist, hand.pinch, hand.curl);
+  const pts = handPoints(side, hand.wrist, hand.pinch, hand.curl, moreOf(world)[side]?.around ?? 0);
   return [{ c: pts.wrist, r: HAND.wristRadius }, ...pts.tips.map((c) => ({ c, r: HAND.tipRadius })), ...pts.knuckles.map((c) => ({ c, r: HAND.knuckleRadius }))];
 };
 /** The head as a ball for "the hands and the head keep clear": its radius, metres (a stand-in number). */

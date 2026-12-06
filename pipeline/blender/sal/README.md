@@ -47,7 +47,14 @@ It writes `out/work/sal/` (git-ignored):
 
 ## Names (for the helper who puts the look's materials on by name)
 
-One material slot per mesh. The colours in the file are plain preview colours only.
+One material slot per mesh. `body.json` holds each colour as screen values (0 to 1). `build_body.py` (`to_linear`) turns
+them to linear light before they are written, because glTF reads `baseColorFactor` as linear light (the lead, B209).
+`tests/blender.sal.test.ts` holds the 8 colours of the built file against `body.json` to 0.002. THE SKIN HAS ONE NUMBER
+(the lead, B236, Dec 2, 2026): `sal_clay_skin` is read from `config/look.json`, `materials.clay.colourA`, at build time
+(`build_body.py`, `look_colour`), `body.json` keeps no number for it, and the test holds the built file against that
+key. It changes the preview only: MEASURED, 114 of the 129 older moves kept their `moveSha` and the other 15 were
+changed on purpose in the same build. The stand-ins of the
+stills (table, seat, card, marks) are in no built file and keep their numbers. The pinstripe itself is the look's.
 
 | Mesh | Material slot | What it is |
 | --- | --- | --- |
@@ -158,6 +165,22 @@ python3 pipeline/blender/sal/reach_roads.py fromlogs onlytext   # the text and t
   than 0.002 m over his chin's line and under the line of the top of his head. The chin, the top and the width are read
   on the head builder's file at build time. Each performance's record carries `handOverChinLineM`, `handBeforeFaceM`
   and `handBeforeFaceSteps` for the left and the right hand; `RESULTS.md` shows them in the last column of the table.
+  Since Dec 2, 2026 (the reviewers' A1 and A6) it also carries `handCoversFaceShare` (the share of the face's box, the
+  head's width by chin to top, inside the outline round all the hand's points: the most it can be) and
+  `handOverMouthLineM` (how far the hand's highest point before his face stands over the line of his mouth, the middle
+  of the cigar), each also at the first step of every held pose (`handCoversFaceAtHeld`, `handOverMouthLineAtHeld`).
+- The key `cigar` (the four rows that take the cigar out): `close` and `back` are the SECOND step of the held pose at
+  the mouth, so his trunk and head have stood still one step when the cigar changes hands (the scene's owner's test).
+- Strips: `--stripFov=<degrees>` and `--stripSideM=<metres>` widen the two views so the whole of him is in the picture;
+  `--only` takes several ids with commas; a strip shows each different pose once, in order, 6 at most.
+- `answer_strips.py --names=<performance>,... --one`: strips of any rows by name, one sheet for each strip (the eye's
+  row over the side's row); its KEY.md says for each row which thing of the table it waits for.
+- `read_built.py --mouth`: the share of the mouth's own box each hand covers at a step, read on the built files.
+- `neck_gap.py` (a measure, no build): on the built files, the gap between the neck's skin and the shirt collar's rim by 10 degrees, cloth points inside the head (`inhead`), what a ray from the eye, the front and his two sides meets between jowl and collar (`between`, `widths`, `map=`), and the same with the head turned live (`turn=`, `seen`); its words are at the file's top.
+- `neck_read.py` (a measure on a picture): the same six numbers at the same places on a built neck still and on P1's copy (the dark band N1 to N3, the rim, and C and D: the cream and the dark between the neck's skin and the jacket, in px and as a share of the neck's width W).
+- `neck_turns.sh [<built folder>] [<out folder>]`: `neck_gap.py` at 46 live turns of the head at the home pose (`inhead`, `seen`), then the table by `neck_turns_sum.py` (which also takes two folders, A beside B); about 1 minute.
+- `neck_steps.sh [<built folder>] [<out folder>] [<part of a row's name>]`: `neck_gap.py` with `inhead` at every step of every row, four runs side by side, and one line of sums; about 8 minutes for all rows.
+- `neck_sheet.py <A neck stills> <B neck stills> out/work/sal/ref/P1.png <out.png>`: one sheet of the neck close (the eye, the front, his right, his left, at rest and at two turns) of two builds beside the same cuts of P1's copy; codes only on the picture, the key in a file apart.
 - `--only=<part of an id>` builds and measures only the performances whose id holds that text (a quick run of one row;
   `make_body.sh` never uses it). With `--stills --strips` it draws that row's held poses from the player's eye.
 - `--stepStills=<performance>:<step, deep or moved>[,...]` (with `--stills --strips`) draws one step larger: room.v1's
@@ -205,3 +228,34 @@ depth is its distance to the nearest skin. The record of each performance carrie
 two points whose answer is known (one in the skull, one over the head). The head stands as the chest carries it,
 looking straight ahead: where he looks is aimed live by the game and is not in this measure. The cigar and the
 eyeballs are not in it. It is not a count of the Counts line.
+
+## One part in another, in depth; `apart` and `lift`; the wrist (added Dec 2, 2026, the fourth builder)
+
+One part in another (`actions.py`, `_measure_touch`). At every step of every performance the build counts the points of
+one hand that stand inside the other hand, and the points of the shirt that stand inside the head (the mesh `head` of
+the head file the build reads, looking straight ahead, mouth shut; the cigar and the eyeballs are not in it). A point
+counts when it is deeper than 0.002 m. Each row of the record carries `touch`: for `hand L in hand R`, `hand R in hand
+L` and `shirt in head` a list: the deepest point in metres, the most points deeper than 0.002 m at one step, the most
+crossing faces at one step, the step of the deepest, and the count of steps with either. Before
+anything is measured the build tries the measure on 6 cases with a known answer (`touchTried` in the record: a point
+in the palm, a point off the palm, a card laid through the pocket square, a card over it, a point behind a face of the
+pocket square, a point before it) and stops if one fails. `RESULTS.md` section 5, "One part in another, in depth".
+
+`apart` and `lift` (a pose of `actions.json`). `apart: 0.05` moves each wrist 0.05 m outward (the left to his left,
+the right to his right) after the pose is worked out; `lift: 0.05` raises the right wrist 0.05 m. They are the pose's
+own: a pose that names this one as its `base` does not take them. The trial command with `--poses --spread` prints,
+for each pose with a hand in a hand over 0.002 m, the smallest `apart` and the smallest `lift` that clears it
+(`grep "^SPREAD"`).
+
+A beat's fourth number. A beat is `[pose, steps of change, steps held]`. After the change the timeline adds one step
+that stands past the pose by `rules.overshootShare` of the way. A fourth number sets that share for the beat; 0 puts
+that step on the pose itself. The step count does not change.
+
+The wrist. Each row of the record carries `wristBendDeg` (the largest angle between the forearm and the hand, each
+hand) and `forearmTurnDeg` (the smallest and the largest turn of the hand about the forearm's own line, each hand). No
+limit is ruled and the build stops on neither.
+
+Draw flags (the trial command): `--side` draws each strip from his right side too; `--stripSize=448` sets the size of
+one picture of a strip; `answer_strips.py <out> <out>/strips [part of an id] --first=<number>` writes the strips with
+`KEY.md` and `CHECKS.md` (a worse number first). The cards he lays down: `cardsDown` and `cardsUp` in a row of the
+record (`step`, `seconds`, `node`, `pose`).

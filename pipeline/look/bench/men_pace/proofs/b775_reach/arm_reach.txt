@@ -1,0 +1,14 @@
+Vince shoulder_R upper_arm_R forearm_R hand_R
+   shoulder_R -0.874, 0.999, 0.038
+   upper_arm_R -0.884, 0.998, 0.222
+   forearm_R -0.736, 0.807, 0.313
+   hand_R -0.529, 0.790, 0.189
+   hold R -0.469, 0.752, 0.173
+   farthest pad point of index/middle/ring from hand_R: 198 mm
+Donnie shoulder_R upper_arm_R forearm_R hand_R
+   shoulder_R 0.859, 1.040, -0.067
+   upper_arm_R 0.841, 1.013, -0.204
+   forearm_R 0.746, 0.817, -0.337
+   hand_R 0.535, 0.785, -0.216
+   hold R 0.487, 0.757, -0.174
+   farthest pad point of index/middle/ring from hand_R: 165 mm

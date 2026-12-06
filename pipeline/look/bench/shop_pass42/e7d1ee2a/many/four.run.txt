@@ -1,0 +1,8 @@
+/tmp/b656/D_many/four_seat_rough.png  commit e7d1ee2a787b5f21c645387bf11f1fe68bf3fbbb
+asked 4 buys (camera, lighter, glass, whiskey_bottle); frame 4020; things of the shop seen: 4 (camera, lighter, glass, whiskey_bottle)
+whole frame 123 draws, 206180 triangles
+the shop alone 8 draws (5 of them in the lamp's shadow pass; 3 without), 1724 triangles; its bought things alone 7 draws
+  camera (bought.1): shapes 1, casting 1, see-through 0, triangles 248; alone 2 draws (main pass 1, shadow pass 1); at 0.21, 0.74, 0.108
+  lighter (bought.2): shapes 1, casting 1, see-through 0, triangles 140; alone 2 draws (main pass 1, shadow pass 1); at -0.17, 0.74, 0.029
+  glass (bought.3): shapes 2, casting 2, see-through 1, triangles 664; alone 2 draws (main pass 0, shadow pass 2); at 0.352, 0, 0.86
+  whiskey_bottle (bought.4): shapes 1, casting 1, see-through 0, triangles 272; alone 1 draws (main pass 0, shadow pass 1); at 0.352, 0, 0.86

@@ -1,0 +1,45 @@
+{
+ "folder": "out/work/men_heads/film_lamp0",
+ "tier": "film",
+ "lamp": "0",
+ "frame": 2638,
+ "boxM": 0.12,
+ "pictures": {
+  "donnie_front_x3_man": {
+   "neckAtPx": [
+    639.5,
+    481.4
+   ],
+   "neckInPicture": true,
+   "mmPerPxAtNeck": 0.823,
+   "whitePieces": 1,
+   "holes": 0,
+   "holePx": 0,
+   "greatestHolePx": 0,
+   "greatestHoleMm2": 0,
+   "eyesAtPx": [
+    590.6,
+    210.5
+   ],
+   "headAndNeckOneOutline": true
+  },
+  "vince_front_x3_man": {
+   "neckAtPx": [
+    639.5,
+    483.2
+   ],
+   "neckInPicture": true,
+   "mmPerPxAtNeck": 0.811,
+   "whitePieces": 1,
+   "holes": 0,
+   "holePx": 0,
+   "greatestHolePx": 0,
+   "greatestHoleMm2": 0,
+   "eyesAtPx": [
+    684.1,
+    177.5
+   ],
+   "headAndNeckOneOutline": true
+  }
+ }
+}

@@ -1,0 +1,6 @@
+u0.2:mouthSmileLeft=0.847,mouthSmileRight=0.847,jawOpen=0.714,cheekSquintLeft=0.988,cheekSquintRight=0.988,sal_cigarClench=1,mouthFrownLeft=0.063,mouthFrownRight=0.063,mouthShrugLower=0.09,mouthUpperUpLeft=0.2,mouthUpperUpRight=0.2
+u0.3:mouthSmileLeft=0.847,mouthSmileRight=0.847,jawOpen=0.714,cheekSquintLeft=0.988,cheekSquintRight=0.988,sal_cigarClench=1,mouthFrownLeft=0.063,mouthFrownRight=0.063,mouthShrugLower=0.09,mouthUpperUpLeft=0.3,mouthUpperUpRight=0.3
+u0.51:mouthSmileLeft=0.847,mouthSmileRight=0.847,jawOpen=0.714,cheekSquintLeft=0.988,cheekSquintRight=0.988,sal_cigarClench=1,mouthFrownLeft=0.063,mouthFrownRight=0.063,mouthShrugLower=0.09,mouthUpperUpLeft=0.51,mouthUpperUpRight=0.51
+u0.6:mouthSmileLeft=0.847,mouthSmileRight=0.847,jawOpen=0.714,cheekSquintLeft=0.988,cheekSquintRight=0.988,sal_cigarClench=1,mouthFrownLeft=0.063,mouthFrownRight=0.063,mouthShrugLower=0.09,mouthUpperUpLeft=0.6,mouthUpperUpRight=0.6
+up1:mouthUpperUpLeft=1,mouthUpperUpRight=1
+rest:sal_cigarClench=0

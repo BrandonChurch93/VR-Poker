@@ -1,0 +1,148 @@
+{
+ "id": "B3.01",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "B3.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B3.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[sympathetic, light] Tough break, pal.",
+ "scene": {
+  "file": "audio/voice/source/B3.01.take1.wav",
+  "start": 0.04,
+  "end": 1.59
+ },
+ "seconds": 1.55,
+ "words": {
+  "start": 0.12,
+  "end": 1.56
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.111,
+   "end": 0.12
+  },
+  {
+   "c": "T",
+   "start": 0.12,
+   "end": 0.2
+  },
+  {
+   "c": "o",
+   "start": 0.2,
+   "end": 0.26
+  },
+  {
+   "c": "u",
+   "start": 0.26,
+   "end": 0.32
+  },
+  {
+   "c": "g",
+   "start": 0.32,
+   "end": 0.38
+  },
+  {
+   "c": "h",
+   "start": 0.38,
+   "end": 0.44
+  },
+  {
+   "c": " ",
+   "start": 0.44,
+   "end": 0.52
+  },
+  {
+   "c": "b",
+   "start": 0.52,
+   "end": 0.584
+  },
+  {
+   "c": "r",
+   "start": 0.584,
+   "end": 0.648
+  },
+  {
+   "c": "e",
+   "start": 0.648,
+   "end": 0.712
+  },
+  {
+   "c": "a",
+   "start": 0.712,
+   "end": 0.776
+  },
+  {
+   "c": "k",
+   "start": 0.776,
+   "end": 0.84
+  },
+  {
+   "c": ",",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "c": " ",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "c": "p",
+   "start": 0.92,
+   "end": 1.053
+  },
+  {
+   "c": "a",
+   "start": 1.053,
+   "end": 1.187
+  },
+  {
+   "c": "l",
+   "start": 1.187,
+   "end": 1.32
+  },
+  {
+   "c": ".",
+   "start": 1.32,
+   "end": 1.56
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Tough",
+   "start": 0.12,
+   "end": 0.44
+  },
+  {
+   "w": "break,",
+   "start": 0.52,
+   "end": 0.84
+  },
+  {
+   "w": "pal.",
+   "start": 0.92,
+   "end": 1.32
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c3c43efc42540855",
+  "sound": {
+   "from": 0.03,
+   "to": 1.43
+  },
+  "firstWordAfterSound": 0.09
+ }
+}

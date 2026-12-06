@@ -1,0 +1,185 @@
+{
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 33,
+  "width": 1280,
+  "height": 720,
+  "tiers": {
+    "rough": {
+      "tier": "rough",
+      "samples": 1,
+      "loadSeconds": 4.51,
+      "shots": [
+        {
+          "name": "tab1_buy_it_again",
+          "label": "Tab 1: Buy it again ($10 bankroll — Hover: Glass, Short: Whiskey, Owned: Beer & Peanuts x2)",
+          "file": "raw/tab1_buy_it_again_rough.png",
+          "drawSeconds": 2.3,
+          "stats": {
+            "calls": 186,
+            "triangles": 51944,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 82,
+            "textures": 16,
+            "programs": 18,
+            "perSample": {
+              "calls": 184,
+              "triangles": 51940
+            }
+          }
+        },
+        {
+          "name": "tab2_fun_and_games",
+          "label": "Tab 2: Fun and games ($20 bankroll — Hover: Darts, Short: Camera & Boombox, Owned: Ball & Boombox)",
+          "file": "raw/tab2_fun_and_games_rough.png",
+          "drawSeconds": 0.43,
+          "stats": {
+            "calls": 180,
+            "triangles": 49336,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 77,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 178,
+              "triangles": 49332
+            }
+          }
+        },
+        {
+          "name": "tab3_bad_ideas",
+          "label": "Tab 3: Bad ideas ($20 bankroll, 4x2 grid — Hover+Short: Tonic, Owned: Flare & Extinguisher)",
+          "file": "raw/tab3_bad_ideas_rough.png",
+          "drawSeconds": 0.47,
+          "stats": {
+            "calls": 183,
+            "triangles": 47874,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 78,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 181,
+              "triangles": 47870
+            }
+          }
+        },
+        {
+          "name": "detail_owned_short",
+          "label": "Detail View: Boombox ($20 bankroll — Struck BUY + Owned Badge)",
+          "file": "raw/detail_owned_short_rough.png",
+          "drawSeconds": 0.43,
+          "stats": {
+            "calls": 183,
+            "triangles": 48664,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 76,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 181,
+              "triangles": 48660
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    },
+    "film": {
+      "tier": "film",
+      "samples": 16,
+      "loadSeconds": 5.44,
+      "shots": [
+        {
+          "name": "tab1_buy_it_again",
+          "label": "Tab 1: Buy it again ($10 bankroll — Hover: Glass, Short: Whiskey, Owned: Beer & Peanuts x2)",
+          "file": "raw/tab1_buy_it_again_film.png",
+          "drawSeconds": 8.57,
+          "stats": {
+            "calls": 2965,
+            "triangles": 6033650,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 82,
+            "textures": 16,
+            "programs": 18,
+            "perSample": {
+              "calls": 184.25,
+              "triangles": 377101
+            }
+          }
+        },
+        {
+          "name": "tab2_fun_and_games",
+          "label": "Tab 2: Fun and games ($20 bankroll — Hover: Darts, Short: Camera & Boombox, Owned: Ball & Boombox)",
+          "file": "raw/tab2_fun_and_games_film.png",
+          "drawSeconds": 6.06,
+          "stats": {
+            "calls": 2869,
+            "triangles": 5991922,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 77,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 178.25,
+              "triangles": 374493
+            }
+          }
+        },
+        {
+          "name": "tab3_bad_ideas",
+          "label": "Tab 3: Bad ideas ($20 bankroll, 4x2 grid — Hover+Short: Tonic, Owned: Flare & Extinguisher)",
+          "file": "raw/tab3_bad_ideas_film.png",
+          "drawSeconds": 6.16,
+          "stats": {
+            "calls": 2917,
+            "triangles": 5968530,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 78,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 181.25,
+              "triangles": 373031
+            }
+          }
+        },
+        {
+          "name": "detail_owned_short",
+          "label": "Detail View: Boombox ($20 bankroll — Struck BUY + Owned Badge)",
+          "file": "raw/detail_owned_short_film.png",
+          "drawSeconds": 6.21,
+          "stats": {
+            "calls": 2917,
+            "triangles": 5981170,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 76,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 181.25,
+              "triangles": 373821
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    }
+  }
+}

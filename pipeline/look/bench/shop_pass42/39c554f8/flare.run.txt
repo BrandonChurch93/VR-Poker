@@ -1,0 +1,9 @@
+/tmp/b656/before_rough/flare_seat_rough.png  13.2 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+/tmp/b656/before_rough/flare_3x_rough.png  3.6 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+the bought things' middle at 0.2006, 0.7590, 0.1602; size 0.0879 x 0.0380 x 0.2029 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 72  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 72  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 72  castShadow true
+  meshes under shop.scene: 4, seen 4
+flare EXIT 0

@@ -1,0 +1,631 @@
+{
+  "common_mm_per_px": 0.4,
+  "gate_pass_count": 29,
+  "gate_total_rows": 29,
+  "gate_pass_all_10pct": true,
+  "h3": {
+    "mm_per_px": 0.2906,
+    "cuff_y": 847.0,
+    "webs": [
+      [
+        129.0,
+        566.0
+      ],
+      [
+        203.0,
+        536.0
+      ],
+      [
+        286.5,
+        536.0
+      ]
+    ],
+    "fingers": {
+      "little": {
+        "tip": [
+          73.2,
+          431.0
+        ],
+        "web_y": 566.0,
+        "mid_y": 498,
+        "mid_x0": 42,
+        "mid_x1": 109,
+        "visible_len_mm": 39.23,
+        "drop_below_mid_mm": 33.42,
+        "width_mm": 19.76,
+        "width_over_vis_len": 0.5037
+      },
+      "ring": {
+        "tip": [
+          150.8,
+          355.0
+        ],
+        "web_y": 551.0,
+        "mid_y": 453,
+        "mid_x0": 115,
+        "mid_x1": 190,
+        "visible_len_mm": 56.96,
+        "drop_below_mid_mm": 11.33,
+        "width_mm": 22.09,
+        "width_over_vis_len": 0.3878
+      },
+      "middle": {
+        "tip": [
+          241.8,
+          316.0
+        ],
+        "web_y": 536.0,
+        "mid_y": 426,
+        "mid_x0": 203,
+        "mid_x1": 281,
+        "visible_len_mm": 63.93,
+        "drop_below_mid_mm": 0.0,
+        "width_mm": 22.96,
+        "width_over_vis_len": 0.3591
+      },
+      "fore": {
+        "tip": [
+          339.5,
+          355.0
+        ],
+        "web_y": 536.0,
+        "mid_y": 446,
+        "mid_x0": 300,
+        "mid_x1": 375,
+        "visible_len_mm": 52.6,
+        "drop_below_mid_mm": 11.33,
+        "width_mm": 22.09,
+        "width_over_vis_len": 0.4199
+      }
+    },
+    "spacing_mm": {
+      "little_ring": 22.38,
+      "ring_middle": 26.01,
+      "middle_fore": 27.75
+    },
+    "finger_row_mm": 96.77,
+    "finger_row_line": [
+      41,
+      489,
+      373,
+      489
+    ],
+    "palm_under_webs_mm": 91.25,
+    "palm_under_webs_line": [
+      54,
+      567,
+      367,
+      567
+    ],
+    "palm_at_C_mm": 89.8,
+    "palm_at_C_line": [
+      67,
+      643,
+      375,
+      643
+    ],
+    "web_to_cuff_mm": 90.38,
+    "tip_to_cuff_mm": 154.31,
+    "C": [
+      375.0,
+      643.0
+    ],
+    "T": [
+      499.5,
+      597.2
+    ],
+    "thumb_CT_mm": 38.56,
+    "thumb_CT_over_W": 0.4294,
+    "thumb_thickness_mm": 31.17,
+    "thumb_thickness_over_W": 0.3471,
+    "thumb_thickness_line": [
+      424.6,
+      585.6,
+      461.6,
+      686.3
+    ],
+    "thumb_crotch_below_mid_fore_web_mm": 31.09,
+    "wrist_5mm_above_cuff_mm": 71.2,
+    "wrist_10mm_above_cuff_mm": 75.56,
+    "wrist_15mm_above_cuff_mm": 82.53,
+    "wrist_lines": {
+      "5": [
+        110,
+        830,
+        354,
+        830
+      ],
+      "10": [
+        107,
+        813,
+        366,
+        813
+      ],
+      "15": [
+        99,
+        795,
+        382,
+        795
+      ]
+    },
+    "bbox_skin": [
+      38,
+      316,
+      504,
+      880
+    ]
+  },
+  "built_film": {
+    "mm_per_px": 0.487989,
+    "cuff_y": 475.0,
+    "webs": [
+      [
+        580.5,
+        306.0
+      ],
+      [
+        631.5,
+        288.0
+      ],
+      [
+        684.5,
+        296.0
+      ]
+    ],
+    "fingers": {
+      "little": {
+        "tip": [
+          555.0,
+          229.0
+        ],
+        "web_y": 306.0,
+        "mid_y": 268,
+        "mid_x0": 538,
+        "mid_x1": 576,
+        "visible_len_mm": 37.58,
+        "drop_below_mid_mm": 33.67,
+        "width_mm": 19.03,
+        "width_over_vis_len": 0.5065
+      },
+      "ring": {
+        "tip": [
+          598.2,
+          185.0
+        ],
+        "web_y": 297.0,
+        "mid_y": 241,
+        "mid_x0": 584,
+        "mid_x1": 627,
+        "visible_len_mm": 54.65,
+        "drop_below_mid_mm": 12.2,
+        "width_mm": 21.47,
+        "width_over_vis_len": 0.3929
+      },
+      "middle": {
+        "tip": [
+          647.5,
+          160.0
+        ],
+        "web_y": 292.0,
+        "mid_y": 226,
+        "mid_x0": 636,
+        "mid_x1": 683,
+        "visible_len_mm": 64.41,
+        "drop_below_mid_mm": 0.0,
+        "width_mm": 23.42,
+        "width_over_vis_len": 0.3636
+      },
+      "fore": {
+        "tip": [
+          720.2,
+          184.0
+        ],
+        "web_y": 296.0,
+        "mid_y": 240,
+        "mid_x0": 690,
+        "mid_x1": 734,
+        "visible_len_mm": 54.65,
+        "drop_below_mid_mm": 11.71,
+        "width_mm": 21.96,
+        "width_over_vis_len": 0.4018
+      }
+    },
+    "spacing_mm": {
+      "little_ring": 23.67,
+      "ring_middle": 26.35,
+      "middle_fore": 25.62
+    },
+    "finger_row_mm": 95.65,
+    "finger_row_line": [
+      538,
+      265,
+      733,
+      265
+    ],
+    "palm_under_webs_mm": 92.72,
+    "palm_under_webs_line": [
+      542,
+      310,
+      731,
+      310
+    ],
+    "palm_at_C_mm": 86.86,
+    "palm_at_C_line": [
+      545,
+      360,
+      722,
+      360
+    ],
+    "web_to_cuff_mm": 89.3,
+    "tip_to_cuff_mm": 153.72,
+    "C": [
+      722.5,
+      360.0
+    ],
+    "T": [
+      797.7,
+      335.4
+    ],
+    "thumb_CT_mm": 38.6,
+    "thumb_CT_over_W": 0.4444,
+    "thumb_thickness_mm": 30.26,
+    "thumb_thickness_over_W": 0.3483,
+    "thumb_thickness_line": [
+      753.2,
+      326.6,
+      772.4,
+      385.5
+    ],
+    "thumb_crotch_below_mid_fore_web_mm": 31.23,
+    "wrist_5mm_above_cuff_mm": 73.2,
+    "wrist_10mm_above_cuff_mm": 79.05,
+    "wrist_15mm_above_cuff_mm": 85.4,
+    "wrist_lines": {
+      "5": [
+        564,
+        465,
+        713,
+        465
+      ],
+      "10": [
+        560,
+        455,
+        721,
+        455
+      ],
+      "15": [
+        556,
+        444,
+        730,
+        444
+      ]
+    },
+    "bbox_skin": [
+      538,
+      153,
+      800,
+      476
+    ]
+  },
+  "comparison": {
+    "little_visible_mm": {
+      "h3": 39.23,
+      "built": 37.58,
+      "diff_pct": -4.21,
+      "pass_10pct": true
+    },
+    "ring_visible_mm": {
+      "h3": 56.96,
+      "built": 54.65,
+      "diff_pct": -4.06,
+      "pass_10pct": true
+    },
+    "middle_visible_mm": {
+      "h3": 63.93,
+      "built": 64.41,
+      "diff_pct": 0.75,
+      "pass_10pct": true
+    },
+    "fore_visible_mm": {
+      "h3": 52.6,
+      "built": 54.65,
+      "diff_pct": 3.9,
+      "pass_10pct": true
+    },
+    "little_drop_mm": {
+      "h3": 33.42,
+      "built": 33.67,
+      "diff_pct": 0.75,
+      "pass_10pct": true
+    },
+    "ring_drop_mm": {
+      "h3": 11.33,
+      "built": 12.2,
+      "diff_pct": 7.68,
+      "pass_10pct": true
+    },
+    "fore_drop_mm": {
+      "h3": 11.33,
+      "built": 11.71,
+      "diff_pct": 3.35,
+      "pass_10pct": true
+    },
+    "fore_width_mm": {
+      "h3": 22.09,
+      "built": 21.96,
+      "diff_pct": -0.59,
+      "pass_10pct": true
+    },
+    "middle_width_mm": {
+      "h3": 22.96,
+      "built": 23.42,
+      "diff_pct": 2.0,
+      "pass_10pct": true
+    },
+    "ring_width_mm": {
+      "h3": 22.09,
+      "built": 21.47,
+      "diff_pct": -2.81,
+      "pass_10pct": true
+    },
+    "little_width_mm": {
+      "h3": 19.76,
+      "built": 19.03,
+      "diff_pct": -3.69,
+      "pass_10pct": true
+    },
+    "fore_w_over_vislen": {
+      "h3": 0.4199,
+      "built": 0.4018,
+      "diff_pct": -4.31,
+      "pass_10pct": true
+    },
+    "middle_w_over_vislen": {
+      "h3": 0.3591,
+      "built": 0.3636,
+      "diff_pct": 1.25,
+      "pass_10pct": true
+    },
+    "ring_w_over_vislen": {
+      "h3": 0.3878,
+      "built": 0.3929,
+      "diff_pct": 1.32,
+      "pass_10pct": true
+    },
+    "little_w_over_vislen": {
+      "h3": 0.5037,
+      "built": 0.5065,
+      "diff_pct": 0.56,
+      "pass_10pct": true
+    },
+    "spacing_little_ring_mm": {
+      "h3": 22.38,
+      "built": 23.67,
+      "diff_pct": 5.76,
+      "pass_10pct": true
+    },
+    "spacing_ring_middle_mm": {
+      "h3": 26.01,
+      "built": 26.35,
+      "diff_pct": 1.31,
+      "pass_10pct": true
+    },
+    "spacing_middle_fore_mm": {
+      "h3": 27.75,
+      "built": 25.62,
+      "diff_pct": -7.68,
+      "pass_10pct": true
+    },
+    "finger_row_mm": {
+      "h3": 96.77,
+      "built": 95.65,
+      "diff_pct": -1.16,
+      "pass_10pct": true
+    },
+    "palm_under_webs_mm": {
+      "h3": 91.25,
+      "built": 92.72,
+      "diff_pct": 1.61,
+      "pass_10pct": true
+    },
+    "palm_at_C_W_mm": {
+      "h3": 89.8,
+      "built": 86.86,
+      "diff_pct": -3.27,
+      "pass_10pct": true
+    },
+    "web_to_cuff_mm": {
+      "h3": 90.38,
+      "built": 89.3,
+      "diff_pct": -1.19,
+      "pass_10pct": true
+    },
+    "tip_to_cuff_mm": {
+      "h3": 154.31,
+      "built": 153.72,
+      "diff_pct": -0.38,
+      "pass_10pct": true
+    },
+    "thumb_CT_mm": {
+      "h3": 38.56,
+      "built": 38.6,
+      "diff_pct": 0.1,
+      "pass_10pct": true
+    },
+    "thumb_thickness_mm": {
+      "h3": 31.17,
+      "built": 30.26,
+      "diff_pct": -2.92,
+      "pass_10pct": true
+    },
+    "thumb_crotch_below_mf_mm": {
+      "h3": 31.09,
+      "built": 31.23,
+      "diff_pct": 0.45,
+      "pass_10pct": true
+    },
+    "wrist_5mm_above_cuff_mm": {
+      "h3": 71.2,
+      "built": 73.2,
+      "diff_pct": 2.81,
+      "pass_10pct": true
+    },
+    "wrist_10mm_above_cuff_mm": {
+      "h3": 75.56,
+      "built": 79.05,
+      "diff_pct": 4.62,
+      "pass_10pct": true
+    },
+    "wrist_15mm_above_cuff_mm": {
+      "h3": 82.53,
+      "built": 85.4,
+      "diff_pct": 3.48,
+      "pass_10pct": true
+    }
+  },
+  "pinch_skeleton": {
+    "thumbCurl": 0.48,
+    "indexCurl": 0.64,
+    "tipCenterGapMm": 19.191,
+    "twoTipRadiusMm": 19,
+    "clearanceMm": 0.191,
+    "openGapMm": 77.385,
+    "loopAreaYzMm2": 1259.3,
+    "loopAspect": 1
+  },
+  "pinch_o_ring_area": {
+    "h3": {
+      "ring_px": 5707,
+      "ring_area_mm2": 481.9
+    },
+    "built_side_film": {
+      "ring_px": 5994,
+      "ring_area_mm2": 1356.0
+    },
+    "built_front_film": {
+      "ring_px": 5994,
+      "ring_area_mm2": 1356.0
+    }
+  },
+  "finger_crease_check": {
+    "max_crease_band_mm": 1.95,
+    "max_dark_dip_pct": 9.1,
+    "max_bright_ledge_pct": 5.4,
+    "max_silhouette_pinch_px": 1.0
+  },
+  "held_grips": {
+    "fan": {
+      "curl": [
+        0.46,
+        0.26,
+        0.22,
+        0.28,
+        0.9
+      ],
+      "thingInHand": {
+        "p": [
+          0.034,
+          -0.042,
+          -0.092
+        ],
+        "q": [
+          0,
+          0,
+          1,
+          6.123233995736766e-17
+        ]
+      },
+      "seatMmPerPx": 0.9375,
+      "closeMmPerPx": 0.3026,
+      "closeVsSeat": 3.1,
+      "contactMmPerPx": 0.1693,
+      "contactVsSeat": 5.54
+    },
+    "card": {
+      "curl": [
+        0.24,
+        0.64,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "thingInHand": {
+        "p": [
+          -0.036,
+          -0.0415,
+          -0.103
+        ],
+        "q": [
+          0,
+          0,
+          1,
+          6.123233995736766e-17
+        ]
+      },
+      "seatMmPerPx": 1.0837,
+      "closeMmPerPx": 0.1473,
+      "closeVsSeat": 7.36,
+      "palmMmPerPx": 0.1729,
+      "palmVsSeat": 6.27
+    },
+    "chip": {
+      "curl": [
+        0.46,
+        0.52,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "thingInHand": {
+        "p": [
+          -0.03421290222656143,
+          -0.048253248232803636,
+          -0.08168919488042635
+        ],
+        "q": [
+          -0.029276622130854545,
+          -0.39918299359625575,
+          0.9163149846849559,
+          -0.01275405276559894
+        ]
+      },
+      "seatMmPerPx": 1.0768,
+      "closeMmPerPx": 0.1386,
+      "closeVsSeat": 7.77,
+      "palmMmPerPx": 0.1383,
+      "palmVsSeat": 7.78
+    }
+  },
+  "speck_check": {
+    "rough": {
+      "max_dark_drop_luma": 34.2,
+      "dark_speck_pixels_gt35": 0
+    },
+    "film": {
+      "max_dark_drop_luma": 31.7,
+      "dark_speck_pixels_gt35": 0
+    }
+  },
+  "fist_slot_check": {
+    "film": {
+      "wall_slots_inside_fist_px": 235
+    },
+    "rough": {
+      "wall_slots_inside_fist_px": 299
+    }
+  },
+  "hands_own_draw_share": {
+    "film": {
+      "seatWithHandsCalls": 153,
+      "seatWithoutHandsCalls": 131,
+      "handsOwnCalls": 22,
+      "sharePct": 14.4
+    },
+    "rough": {
+      "seatWithHandsCalls": 153,
+      "seatWithoutHandsCalls": 131,
+      "handsOwnCalls": 22,
+      "sharePct": 14.4
+    }
+  }
+}

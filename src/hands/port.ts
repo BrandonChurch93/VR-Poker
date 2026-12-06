@@ -19,6 +19,8 @@ export interface ThingShape {
   halfLength?: number;
   /** Flat on the table (a card, the row of five, the ranking card): picked up in two stages. */
   flat: boolean;
+  /** The fan: how many cards are in it (a port that does not say: five). */
+  count?: number;
   /** Where it is now, as world.things says. */
   where: string;
 }
@@ -30,6 +32,10 @@ export interface TableLayout {
   feltY: number;
   tableRadius: number;
   lineRadius: number;
+  /** Inner radius of the raised leather rail (defaults to tableRadius when omitted). */
+  feltRadius?: number;
+  /** Height of the leather rail above the felt (defaults to 0 when omitted). */
+  railRise?: number;
   /** Where each man's eyes are, for "turned to face the men". */
   menEyes: Record<"Donnie" | "Vince" | "Sal", Vec3>;
 }

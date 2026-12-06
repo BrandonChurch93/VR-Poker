@@ -1,0 +1,331 @@
+{
+ "id": "A8.10",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A8.10",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A8.10.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a call, then sour] Flush, all the same suit. How nice for you.",
+ "scene": {
+  "file": "audio/voice/source/A8.10.take1.wav",
+  "start": 0.05,
+  "end": 3.92
+ },
+ "seconds": 3.87,
+ "words": {
+  "start": 0.614,
+  "end": 3.95
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.16,
+   "end": 0.16
+  },
+  {
+   "c": "F",
+   "start": 0.16,
+   "end": 0.241
+  },
+  {
+   "c": "l",
+   "start": 0.241,
+   "end": 0.401
+  },
+  {
+   "c": "u",
+   "start": 0.401,
+   "end": 0.461
+  },
+  {
+   "c": "s",
+   "start": 0.461,
+   "end": 0.501
+  },
+  {
+   "c": "h",
+   "start": 0.501,
+   "end": 0.561
+  },
+  {
+   "c": ",",
+   "start": 0.561,
+   "end": 0.561
+  },
+  {
+   "c": " ",
+   "start": 0.561,
+   "end": 1.123
+  },
+  {
+   "c": "a",
+   "start": 1.123,
+   "end": 1.143
+  },
+  {
+   "c": "l",
+   "start": 1.143,
+   "end": 1.243
+  },
+  {
+   "c": "l",
+   "start": 1.243,
+   "end": 1.263
+  },
+  {
+   "c": " ",
+   "start": 1.263,
+   "end": 1.343
+  },
+  {
+   "c": "t",
+   "start": 1.343,
+   "end": 1.364
+  },
+  {
+   "c": "h",
+   "start": 1.364,
+   "end": 1.404
+  },
+  {
+   "c": "e",
+   "start": 1.404,
+   "end": 1.424
+  },
+  {
+   "c": " ",
+   "start": 1.424,
+   "end": 1.544
+  },
+  {
+   "c": "s",
+   "start": 1.544,
+   "end": 1.684
+  },
+  {
+   "c": "a",
+   "start": 1.684,
+   "end": 1.745
+  },
+  {
+   "c": "m",
+   "start": 1.745,
+   "end": 1.785
+  },
+  {
+   "c": "e",
+   "start": 1.785,
+   "end": 1.825
+  },
+  {
+   "c": " ",
+   "start": 1.825,
+   "end": 2.025
+  },
+  {
+   "c": "s",
+   "start": 2.025,
+   "end": 2.146
+  },
+  {
+   "c": "u",
+   "start": 2.146,
+   "end": 2.166
+  },
+  {
+   "c": "i",
+   "start": 2.166,
+   "end": 2.246
+  },
+  {
+   "c": "t",
+   "start": 2.246,
+   "end": 2.266
+  },
+  {
+   "c": ".",
+   "start": 2.266,
+   "end": 2.266
+  },
+  {
+   "c": " ",
+   "start": 2.266,
+   "end": 2.807
+  },
+  {
+   "c": "H",
+   "start": 2.807,
+   "end": 2.887
+  },
+  {
+   "c": "o",
+   "start": 2.887,
+   "end": 2.908
+  },
+  {
+   "c": "w",
+   "start": 2.908,
+   "end": 2.928
+  },
+  {
+   "c": " ",
+   "start": 2.928,
+   "end": 3.088
+  },
+  {
+   "c": "n",
+   "start": 3.088,
+   "end": 3.188
+  },
+  {
+   "c": "i",
+   "start": 3.188,
+   "end": 3.248
+  },
+  {
+   "c": "c",
+   "start": 3.248,
+   "end": 3.268
+  },
+  {
+   "c": "e",
+   "start": 3.268,
+   "end": 3.309
+  },
+  {
+   "c": " ",
+   "start": 3.309,
+   "end": 3.389
+  },
+  {
+   "c": "f",
+   "start": 3.389,
+   "end": 3.449
+  },
+  {
+   "c": "o",
+   "start": 3.449,
+   "end": 3.469
+  },
+  {
+   "c": "r",
+   "start": 3.469,
+   "end": 3.489
+  },
+  {
+   "c": " ",
+   "start": 3.489,
+   "end": 3.589
+  },
+  {
+   "c": "y",
+   "start": 3.589,
+   "end": 3.629
+  },
+  {
+   "c": "o",
+   "start": 3.629,
+   "end": 3.71
+  },
+  {
+   "c": "u",
+   "start": 3.71,
+   "end": 3.75
+  },
+  {
+   "c": ".",
+   "start": 3.75,
+   "end": 3.75
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Flush,",
+   "start": 0.16,
+   "end": 0.561
+  },
+  {
+   "w": "all",
+   "start": 1.123,
+   "end": 1.263
+  },
+  {
+   "w": "the",
+   "start": 1.343,
+   "end": 1.424
+  },
+  {
+   "w": "same",
+   "start": 1.544,
+   "end": 1.825
+  },
+  {
+   "w": "suit.",
+   "start": 2.025,
+   "end": 2.266
+  },
+  {
+   "w": "How",
+   "start": 2.807,
+   "end": 2.928
+  },
+  {
+   "w": "nice",
+   "start": 3.088,
+   "end": 3.309
+  },
+  {
+   "w": "for",
+   "start": 3.389,
+   "end": 3.489
+  },
+  {
+   "w": "you.",
+   "start": 3.589,
+   "end": 3.75
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0995c914d2aa8e6e",
+  "sound": {
+   "from": 0.03,
+   "to": 3.75
+  },
+  "firstWordAfterSound": 0.13,
+  "movedBy": {
+   "start": {
+    "w": "Flush,",
+    "by": 0.454,
+    "timing": 0.614,
+    "tool": 0.16
+   },
+   "end": {
+    "w": "Flush,",
+    "by": 0.109,
+    "timing": 0.67,
+    "tool": 0.561
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "you.",
+    "edge": "end",
+    "from": 3.77,
+    "to": 3.75
+   }
+  ]
+ }
+}

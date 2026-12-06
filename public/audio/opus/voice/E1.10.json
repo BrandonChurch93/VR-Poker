@@ -1,0 +1,196 @@
+{
+ "id": "E1.10",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.E1.m01",
+ "take": "rest.E1.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[too quick, stalling] [chuckles] Sure he's got a name.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m01.take1.wav",
+  "start": 23.41,
+  "end": 25.17
+ },
+ "seconds": 1.76,
+ "words": {
+  "start": 0.222,
+  "end": 1.32
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.587,
+   "end": 0.587
+  },
+  {
+   "c": " ",
+   "start": 0.587,
+   "end": 0.587
+  },
+  {
+   "c": "S",
+   "start": 0.587,
+   "end": 0.688
+  },
+  {
+   "c": "u",
+   "start": 0.688,
+   "end": 0.749
+  },
+  {
+   "c": "r",
+   "start": 0.749,
+   "end": 0.809
+  },
+  {
+   "c": "e",
+   "start": 0.809,
+   "end": 0.829
+  },
+  {
+   "c": " ",
+   "start": 0.829,
+   "end": 0.89
+  },
+  {
+   "c": "h",
+   "start": 0.89,
+   "end": 0.91
+  },
+  {
+   "c": "e",
+   "start": 0.91,
+   "end": 0.951
+  },
+  {
+   "c": "'",
+   "start": 0.951,
+   "end": 0.991
+  },
+  {
+   "c": "s",
+   "start": 0.991,
+   "end": 1.011
+  },
+  {
+   "c": " ",
+   "start": 1.011,
+   "end": 1.052
+  },
+  {
+   "c": "g",
+   "start": 1.052,
+   "end": 1.113
+  },
+  {
+   "c": "o",
+   "start": 1.113,
+   "end": 1.194
+  },
+  {
+   "c": "t",
+   "start": 1.194,
+   "end": 1.214
+  },
+  {
+   "c": " ",
+   "start": 1.214,
+   "end": 1.274
+  },
+  {
+   "c": "a",
+   "start": 1.274,
+   "end": 1.295
+  },
+  {
+   "c": " ",
+   "start": 1.295,
+   "end": 1.355
+  },
+  {
+   "c": "n",
+   "start": 1.355,
+   "end": 1.457
+  },
+  {
+   "c": "a",
+   "start": 1.457,
+   "end": 1.517
+  },
+  {
+   "c": "m",
+   "start": 1.517,
+   "end": 1.537
+  },
+  {
+   "c": "e",
+   "start": 1.537,
+   "end": 1.639
+  },
+  {
+   "c": ".",
+   "start": 1.639,
+   "end": 1.639
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Sure",
+   "start": 0.587,
+   "end": 0.829
+  },
+  {
+   "w": "he's",
+   "start": 0.89,
+   "end": 1.011
+  },
+  {
+   "w": "got",
+   "start": 1.052,
+   "end": 1.214
+  },
+  {
+   "w": "a",
+   "start": 1.274,
+   "end": 1.295
+  },
+  {
+   "w": "name.",
+   "start": 1.355,
+   "end": 1.639
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "5de085012d2ac2dc",
+  "sound": {
+   "from": 0.03,
+   "to": 1.67
+  },
+  "firstWordAfterSound": 0.557,
+  "movedBy": {
+   "start": {
+    "w": "a",
+    "by": 0.604,
+    "timing": 0.67,
+    "tool": 1.274
+   },
+   "end": {
+    "w": "got",
+    "by": 0.624,
+    "timing": 0.59,
+    "tool": 1.214
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

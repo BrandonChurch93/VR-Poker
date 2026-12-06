@@ -1,0 +1,207 @@
+{
+ "id": "C3.08",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.C3.m02",
+ "take": "rest.C3.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[loud, just behind Sal] To the game!",
+ "scene": {
+  "file": "audio/voice/source/rest.C3.m02.take1.wav",
+  "start": 1.37,
+  "end": 2.51
+ },
+ "seconds": 1.14,
+ "words": {
+  "start": -0.17,
+  "end": 0.95
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.041,
+   "end": 0.041
+  },
+  {
+   "c": "T",
+   "start": 0.041,
+   "end": 0.102
+  },
+  {
+   "c": "o",
+   "start": 0.102,
+   "end": 0.122
+  },
+  {
+   "c": " ",
+   "start": 0.122,
+   "end": 0.224
+  },
+  {
+   "c": "t",
+   "start": 0.224,
+   "end": 0.244
+  },
+  {
+   "c": "h",
+   "start": 0.244,
+   "end": 0.285
+  },
+  {
+   "c": "e",
+   "start": 0.285,
+   "end": 0.305
+  },
+  {
+   "c": " ",
+   "start": 0.305,
+   "end": 0.346
+  },
+  {
+   "c": "g",
+   "start": 0.346,
+   "end": 0.59
+  },
+  {
+   "c": "a",
+   "start": 0.59,
+   "end": 0.712
+  },
+  {
+   "c": "m",
+   "start": 0.712,
+   "end": 0.753
+  },
+  {
+   "c": "e",
+   "start": 0.753,
+   "end": 0.875
+  },
+  {
+   "c": "!",
+   "start": 0.875,
+   "end": 0.875
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "To",
+   "start": 0.041,
+   "end": 0.122
+  },
+  {
+   "w": "the",
+   "start": 0.224,
+   "end": 0.305
+  },
+  {
+   "w": "game!",
+   "start": 0.346,
+   "end": 0.875
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f17bc63efd2d6129",
+  "sound": {
+   "from": 0.03,
+   "to": 1.02
+  },
+  "firstWordAfterSound": 0.011,
+  "movedBy": {
+   "start": {
+    "w": "the",
+    "by": 0.234,
+    "timing": -0.01,
+    "tool": 0.224
+   },
+   "end": {
+    "w": "the",
+    "by": 0.235,
+    "timing": 0.07,
+    "tool": 0.305
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "To",
+   "the"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.25,
+   "end": -0.17
+  },
+  {
+   "c": "T",
+   "start": -0.17,
+   "end": -0.13
+  },
+  {
+   "c": "o",
+   "start": -0.13,
+   "end": -0.09
+  },
+  {
+   "c": " ",
+   "start": -0.09,
+   "end": -0.01
+  },
+  {
+   "c": "t",
+   "start": -0.01,
+   "end": 0.017
+  },
+  {
+   "c": "h",
+   "start": 0.017,
+   "end": 0.043
+  },
+  {
+   "c": "e",
+   "start": 0.043,
+   "end": 0.07
+  },
+  {
+   "c": " ",
+   "start": 0.07,
+   "end": 0.47
+  },
+  {
+   "c": "g",
+   "start": 0.47,
+   "end": 0.57
+  },
+  {
+   "c": "a",
+   "start": 0.57,
+   "end": 0.67
+  },
+  {
+   "c": "m",
+   "start": 0.67,
+   "end": 0.77
+  },
+  {
+   "c": "e",
+   "start": 0.77,
+   "end": 0.87
+  },
+  {
+   "c": "!",
+   "start": 0.87,
+   "end": 0.95
+  }
+ ]
+}

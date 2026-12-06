@@ -1,0 +1,290 @@
+{
+ "id": "C11.15",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "C11.15",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C11.15.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[loud, appalled] Kid! Don't tell him!",
+ "scene": {
+  "file": "audio/voice/source/C11.15.take1.wav",
+  "start": 0,
+  "end": 1.86
+ },
+ "seconds": 1.86,
+ "words": {
+  "start": 0.36,
+  "end": 2
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.061,
+   "end": 0.061
+  },
+  {
+   "c": "K",
+   "start": 0.061,
+   "end": 0.243
+  },
+  {
+   "c": "i",
+   "start": 0.243,
+   "end": 0.344
+  },
+  {
+   "c": "d",
+   "start": 0.344,
+   "end": 0.384
+  },
+  {
+   "c": "!",
+   "start": 0.384,
+   "end": 0.384
+  },
+  {
+   "c": " ",
+   "start": 0.384,
+   "end": 0.788
+  },
+  {
+   "c": "D",
+   "start": 0.788,
+   "end": 0.849
+  },
+  {
+   "c": "o",
+   "start": 0.849,
+   "end": 0.91
+  },
+  {
+   "c": "n",
+   "start": 0.91,
+   "end": 0.95
+  },
+  {
+   "c": "'",
+   "start": 0.95,
+   "end": 0.991
+  },
+  {
+   "c": "t",
+   "start": 0.991,
+   "end": 1.011
+  },
+  {
+   "c": " ",
+   "start": 1.011,
+   "end": 1.112
+  },
+  {
+   "c": "t",
+   "start": 1.112,
+   "end": 1.274
+  },
+  {
+   "c": "e",
+   "start": 1.274,
+   "end": 1.294
+  },
+  {
+   "c": "l",
+   "start": 1.294,
+   "end": 1.375
+  },
+  {
+   "c": "l",
+   "start": 1.375,
+   "end": 1.395
+  },
+  {
+   "c": " ",
+   "start": 1.395,
+   "end": 1.496
+  },
+  {
+   "c": "h",
+   "start": 1.496,
+   "end": 1.557
+  },
+  {
+   "c": "i",
+   "start": 1.557,
+   "end": 1.617
+  },
+  {
+   "c": "m",
+   "start": 1.617,
+   "end": 1.678
+  },
+  {
+   "c": "!",
+   "start": 1.678,
+   "end": 1.678
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Kid!",
+   "start": 0.061,
+   "end": 0.384
+  },
+  {
+   "w": "Don't",
+   "start": 0.788,
+   "end": 1.011
+  },
+  {
+   "w": "tell",
+   "start": 1.112,
+   "end": 1.395
+  },
+  {
+   "w": "him!",
+   "start": 1.496,
+   "end": 1.678
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c7f9e6c61cbba390",
+  "sound": {
+   "from": 0.03,
+   "to": 1.74
+  },
+  "firstWordAfterSound": 0.031,
+  "movedBy": {
+   "start": {
+    "w": "Kid!",
+    "by": 0.299,
+    "timing": 0.36,
+    "tool": 0.061
+   },
+   "end": {
+    "w": "tell",
+    "by": 0.035,
+    "timing": 1.36,
+    "tool": 1.395
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "c": "K",
+   "start": 0.36,
+   "end": 0.373
+  },
+  {
+   "c": "i",
+   "start": 0.373,
+   "end": 0.387
+  },
+  {
+   "c": "d",
+   "start": 0.387,
+   "end": 0.4
+  },
+  {
+   "c": "!",
+   "start": 0.4,
+   "end": 0.6
+  },
+  {
+   "c": " ",
+   "start": 0.6,
+   "end": 0.8
+  },
+  {
+   "c": "D",
+   "start": 0.8,
+   "end": 0.827
+  },
+  {
+   "c": "o",
+   "start": 0.827,
+   "end": 0.853
+  },
+  {
+   "c": "n",
+   "start": 0.853,
+   "end": 0.88
+  },
+  {
+   "c": "'",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": "t",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "c": " ",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "c": "t",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "c": "e",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "c": "l",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "c": "l",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "c": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "c": "h",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "c": "i",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "c": "m",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "c": "!",
+   "start": 1.68,
+   "end": 2
+  }
+ ]
+}

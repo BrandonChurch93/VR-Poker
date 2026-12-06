@@ -11,6 +11,8 @@ import {
   mostFillAt, pastTheLine, pathEnd, pickUpRow, placeOf, potOf, pushToPot, qAxis, radiusOf, release, rowPlace, spotOf, stacksWorth, stepFreeThings, stepPaths, system,
   thingById, tiltOf, tipOver, undersideOf, lineFromPlayersEdgeM, PLACES, REACH_LINE, SEATS, VIEW_FROM_ABOVE, VIEW_FROM_SEAT,
 } from "../src/scenes/table";
+import { SAL_FLAT_TABLE_ACTIONS, SAL_TRANSITION_BLEND_STEPS, salActionLaysCardsDown, salLaysCardsDown } from "../src/scenes/table/cards";
+import salGlass from "../src/scenes/sal/built/glass.json";
 
 const clock = clockNumbers();
 const tol = config.seat.layoutToleranceM;
@@ -472,5 +474,36 @@ describe("glasses", () => {
     n.step(120);
     expect(other.asleep).toBe(true);
     expect(insideASolid(other.p, halfOf(other), radiusOf(other))).toBeNull();
+  });
+});
+
+describe("Sal's fan lies flat while his hands are at other work", () => {
+  it("through gathering the cards, sliding and taking stacks back and serving (Sal's scene, the lead's B726)", () => {
+    for (const action of ["gather the cards", "slide stacks back", "take stacks back", "serve"]) {
+      expect(SAL_FLAT_TABLE_ACTIONS.has(action), action).toBe(true);
+      expect(salActionLaysCardsDown(action, 0), action).toBe(true);
+    }
+    expect(salActionLaysCardsDown("idle", 0)).toBe(false);
+  });
+
+  it("after a sip cut with the glass in his hand, for the steps he carries it home and the blend after; not after a sip cut before he took it", () => {
+    const sip = salGlass.performances["sal.action.sip.1"];
+    const per = 4;
+    // The sip began at tick 0; the next action begins at `nextStart`, and the last step of the sip that played is
+    // floor((nextStart - per) / per).
+    const after = (cutStep: number) => {
+      const nextStart = (cutStep + 1) * per;
+      const sal = { action: "idle", variant: 0, actionSince: nextStart, actionUntil: nextStart + 4000, befores: [{ action: "sip", variant: 0, since: 0 }] };
+      let flatSteps = 0;
+      while (salLaysCardsDown(sal, nextStart + flatSteps * per, per)) flatSteps++;
+      return flatSteps;
+    };
+    const held = Math.floor((sip.grab + sip.back) / 2);
+    const carried = Math.min(held - sip.grab, sip.back - held);
+    console.log(`MEASURED sip.1 grab ${sip.grab}, back ${sip.back}: cut at step ${held}, the fan stays flat ${after(held)} steps (carried ${carried} + blend ${SAL_TRANSITION_BLEND_STEPS}); cut at step ${sip.grab - 2}: ${after(sip.grab - 2)} steps`);
+    expect(carried).toBeGreaterThan(0);
+    expect(after(held)).toBe(carried + SAL_TRANSITION_BLEND_STEPS);
+    expect(after(sip.grab - 2)).toBe(SAL_TRANSITION_BLEND_STEPS);
+    expect(after(sip.back + 2)).toBe(SAL_TRANSITION_BLEND_STEPS);
   });
 });

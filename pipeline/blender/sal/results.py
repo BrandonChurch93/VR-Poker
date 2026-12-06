@@ -227,6 +227,38 @@ if F and F.get('actions'):
                 cell = lambda k: f"{p['handInHeadM'][k]:.4f}, {p['handInHeadPoints'][k]}, {len(p['handInHeadSteps'][k])}"
                 w(f"| `{p['name']}` | {cell('L')} | {cell('R')} | {p['steps']} |")
         w('')
+    if ps and 'touch' in ps[0]:
+        w("### One part in another, in depth (the lead's rulings of Dec 2, 2026, 11:00 and 11:12 AM MT)")
+        w('')
+        w("MEASURED at every step of every performance: the points of one hand in the other hand; the points of the shirt (its")
+        w("collar), the tie, the waistcoat and the jacket in the mesh `head` of the head's file; the points of the trunk's cloth")
+        w("(pocket square, lapels, jacket, waistcoat, tie, shirt) in a hand; the stand-in cards of his left hand in the trunk and")
+        w("across the cloth. A point is inside as in the measure above; the depth is its distance to the nearest face. Crossing")
+        w("faces are pairs of faces of the two parts that cut each other, counted also where no point is inside. The limit the lead")
+        w("set is 0.002 m of depth. This count is not part of the Counts line above.")
+        w(f"The measure tried on cases whose answer is known (the build stops if one fails): {json.dumps(a.get('touchTried', {}))}.")
+        keys = {}
+        for p in ps:
+            for k, t in p['touch'].items():
+                r = keys.setdefault(k, [0.0, 0, 0, 0, ''])
+                if t[0] > r[0]:
+                    r[0], r[4] = t[0], p['name']
+                r[1], r[2], r[3] = max(r[1], t[1]), max(r[2], t[2]), r[3] + int(t[0] > 0.002)
+        w('')
+        w('| What in what | Deepest (m) | Most points deeper than 0.002 m at one step | Most crossing face pairs at one step | Performances over 0.002 m | Deepest in |')
+        w('| --- | --- | --- | --- | --- | --- |')
+        for k, r in sorted(keys.items(), key=lambda kv: -kv[1][0]):
+            w(f"| {k} | {r[0]:.4f} | {r[1]} | {r[2]} | {r[3]} of {len(ps)} | {('`' + r[4] + '`') if r[4] else ''} |")
+        if not keys:
+            w('| nothing in anything | 0 | 0 | 0 | 0 | |')
+        w('')
+        w("The wrist (no number is ruled; the lead, 11:12 AM MT): the record keeps for every performance `wristBendDeg` (the most the")
+        w("hand bends off the forearm's line) and `forearmTurnDeg` (the least and the most turn of the hand round that line, from the build pose).")
+        wb = max(ps, key=lambda p: max(p['wristBendDeg'].values()))
+        wt = max(ps, key=lambda p: max(abs(x) for sd in 'LR' for x in p['forearmTurnDeg'][sd]))
+        w(f"MEASURED: the largest bend is {max(wb['wristBendDeg'].values()):.1f} degrees (`{wb['name']}`), the largest turn "
+          f"{max(abs(x) for sd in 'LR' for x in wt['forearmTurnDeg'][sd]):.1f} degrees (`{wt['name']}`).")
+        w('')
     w("### A hand before his face: the rows' own words (the lead, B134, Dec 2, 2026, 9:01 AM MT)")
     w('')
     w("The ruling: a row whose own words ask a hand or a thing at his face keeps it; where the words do not ask it, the hand")
@@ -246,7 +278,7 @@ if F and F.get('actions'):
     idle_what = "`what` in actions.json; the row in parts/PARTS.json says \"Sal: idle at the table\"; kit/14-FACES.md: \"each man's idle business (Sal with his cigar and ashtray\" and \"puffs are a face and chest action\""
     B134 = [
         ('sal.action.idle-at-the-table.1', "\"idle: a puff on the cigar\" (" + idle_what + ")", 'No', '0.0000, 0; 0.2044, 26 (of 44)', 'the chest and shoulders rise and fall, both hands at home; same 44 steps'),
-        ('sal.action.idle-at-the-table.2', "\"idle: takes the cigar out, leans across, taps the ash twice towards the ashtray, puts it back\" (" + idle_what + ")", 'Yes: "takes the cigar out", "puts it back"', '0.0000, 0; 0.2044, 16 (of 68)', 'kept as it was'),
+        ('sal.action.idle-at-the-table.2', "\"idle: takes the cigar out, leans across, taps the ash twice towards the ashtray, puts it back\" (" + idle_what + ")", 'Yes: "takes the cigar out", "puts it back"', '0.0000, 0; 0.2044, 16 (of 68)', 'kept until Dec 2, 2026, 1:07 PM MT; then, at the reviewers\' finding A6, the right hand takes the cigar from under it, palm up, at the corner of his mouth, and comes away to his right (71 steps)'),
         ('sal.act.G5.04.1', words('G5.04'), 'Yes: "wiping his eyes"', '0.0000, 0; 0.2612, 17 (of 30)', 'kept as it was'),
         ('sal.act.G5.07.1', words('G5.07'), 'No: "the side of his head"', '0.0000, 0; 0.2603, 12 (of 26)', 'the hand goes up round the outside (pose act_head_side_out) and stands 0.03 m farther out; same 26 steps; the trunk rule moves no wrist now (was 0.0662 m)'),
         ('sal.act.G5.13.1', words('G5.13'), 'No: "up to it" is the hair on the top of his head', '0.2608, 3; 0.2608, 3 (of 32)', 'the hands go up and come down round the outside (pose act_hands_out); same 32 steps; the trunk rule moves no wrist now (was 0.0191 m)'),
@@ -258,7 +290,7 @@ if F and F.get('actions'):
     for name, wd, asks, before, done in B134:
         w(f"| `{name}` | {wd} | {asks} | {before} | {nowf(name)} | {done} |")
     w('')
-    w("Kept by the ruling's part (a), their numbers in the column above: the three sips (the glass at his mouth is the act) and the")
+    w("Kept by the ruling's part (a), their numbers in the column above: the three sips (the glass at his mouth is the act; changed Dec 2, 2026, 1:07 PM MT, see the table of the face's share below) and the")
     w("card rows whose finger tips stand 0.013 to 0.044 m over the chin's line (look-at-his-cards 1 and 3, ask-for-cards 1,")
     w("show-his-cards 1, swap-cards 1, A9.13). The frames of job 1 before and after are in `job1/sal-job1-before-after.jpg`.")
     w('')
@@ -322,6 +354,10 @@ if F and F.get('actions'):
     w("- 7 have beats of their own: hands.pat, hands.cash, hands.cutter, grab.glass, grab.cards, grab.money, temper.sal.2. Of")
     w("  these, hands.cutter and grab.cards hold the pose of grab.cigar (`lean_back`) for other lengths, and hands.pat and")
     w("  temper.sal.2 hold one pose (`toward_player`) for other lengths. So the poses that differ are fewer than the beats.")
+    w("CHANGED Dec 2, 2026, 1:07 PM MT, at the findings of four reviewers (the three lines above say how the answers were")
+    w("first made): hands.fist (with act H1.04, one move) has a pose of its own, `ans_fist_dodge`; hands.head ends 9 degrees")
+    w("to the side; hands.cash reaches for the money and draws it in (three poses of its own); temper.sal.2 has its own two")
+    w("poses, a raised finger and a finger pointed down; hairspray.fire and extinguisher.blast are held 14 steps and come back in 7.")
     ans = [q for q in A['performances'] if q['id'].startswith('sal.answer.')]
     w(f"MEASURED on `actions.json`: {len(ans)} answers, {len({json.dumps(q['beats']) for q in ans})} different lists of beats among them.")
     w('')
@@ -339,6 +375,49 @@ if F and F.get('actions'):
     for p in a['performances']:
         for c in p.get('handsMeetThePile', []):
             w(f"| `{p['name']}` | {c['step']} | {c['seconds']} | {', '.join('`' + x + '`' for x in c['nodes'])} | `{c['pose']}` |")
+    w('')
+    w('### The cigar in his hand (the key `cigar` of a performance)')
+    w('')
+    w("A performance in which his right hand takes the cigar from his mouth has the key `cigar`. `actions.py` writes it from")
+    w("the beats: the held poses whose right hand holds at `@cigar`. `close`: the fingers close on the cigar; it is the SECOND")
+    w("step of that held pose, so his trunk and head stand still from the step before (the scene's owner, Dec 2, 2026). `away`: the first")
+    w("step the hand is away with it. `back`: the hand is back at the mouth (the second step of that pose). `leaves`: the hand leaves again, the cigar stays.")
+    w("Between `close` and `back` the browser hangs the cigar on `node`. No other performance has the key.")
+    w('')
+    w('| Animation in the file | Node | close (step, seconds, pose) | away | back | leaves |')
+    w('| --- | --- | --- | --- | --- | --- |')
+    for p in a['performances']:
+        c = p.get('cigar')
+        if c:
+            w(f"| `{p['name']}` | `{c['node']}` | " + ' | '.join(f"{c[k]['step']}, {c[k]['seconds']}, `{c[k]['pose']}`" for k in ('close', 'away', 'back', 'leaves')) + ' |')
+    w('')
+    w("### A hand before his face: the share of its box, and how far over the line of his mouth")
+    w('')
+    w("MEASURED at every step, from the player's eye (the reviewers' A1 and A6, Dec 2, 2026). `handCoversFaceShare`: the share of the")
+    w("face's box (the head's width by chin to top) that lies inside the outline round ALL the hand's points, so it is the most it")
+    w("can be. `handOverMouthLineM`: how far the hand's highest point before his face stands over the line of his mouth (the middle")
+    w("of the cigar); his cheeks and eyes are over that line. Both are also given at the first step of each held pose")
+    w("(`handCoversFaceAtHeld`, `handOverMouthLineAtHeld`). The rows where a hand covers more than 0.02 of the box, the most first:")
+    w('')
+    w('| Animation in the file | Share: left, right | Over the mouth line, m: left, right | Share at each held pose: left; right |')
+    w('| --- | --- | --- | --- |')
+    for p in sorted(a['performances'], key=lambda q: -max(q.get('handCoversFaceShare', {'L': 0}).values())):
+        sh = p.get('handCoversFaceShare')
+        if sh and max(sh.values()) > 0.02:
+            om, hh = p['handOverMouthLineM'], p['handCoversFaceAtHeld']
+            w(f"| `{p['name']}` | {sh['L']}, {sh['R']} | {om['L']}, {om['R']} | {hh['L']}; {hh['R']} |")
+    w('')
+    w('### Which asked action a performance shows (the key `shows`)')
+    w('')
+    w("Every performance has the key `shows`: the words of the game's own lists (`src/scenes/sal/character.ts`, `business`; and the puppet's actions \"ante\" and \"match the keys\", asked at `ante_paid` and `keys_matched`) that it")
+    w("shows, or `[]`. The scene picks by the word, never by a number. The rows that show one:")
+    w('')
+    w('| Animation in the file | shows | Steps | Seconds | moveSha |')
+    w('| --- | --- | --- | --- | --- |')
+    for p in a['performances']:
+        if p.get('shows'):
+            w(f"| `{p['name']}` | {', '.join(p['shows'])} | {p['steps']} | {p['seconds']} | `{p['moveSha']}` |")
+    w(f"MEASURED: {sum(1 for p in a['performances'] if p.get('shows'))} of {len(a['performances'])} rows show an asked action; the others have `[]`.")
     w('')
     w('### SEEN on the action sheets, with the frames (no judgement)')
     w('')
@@ -428,7 +507,8 @@ if F and F.get('actions'):
     w('| --- | --- | --- |')
     at = [v for k, v in hm.items() if k.startswith('at ')]
     off = [v for k, v in hm.items() if k.startswith('axesOff')]
-    w(f"| (a) `sal_head_mount` under the bone `head`, at the head file's origin, with the head file's axes | under `{hm.get('under')}`, at {at[0] if at else '?'} in the file at rest; its axes differ from the file's (+x his left, +y up, +z the way he faces) by at most {off[0] if off else '?'}. The body is built round the head file's origin: the head's top, cut and collar are measured from it | MEASURED |")
+    hsc = [v for k, v in hm.items() if k.startswith('scale')]
+    w(f"| (a) `sal_head_mount` under the bone `head`, at the head file's origin, with the head file's axes | under `{hm.get('under')}`, at {at[0] if at else '?'} in the file at rest; its axes differ from the file's (+x his left, +y up, +z the way he faces) by at most {off[0] if off else '?'}; ITS SCALE in the file is {hsc[0] if hsc else '?'} (`body.json` `headMount.scale`, the lead's B258: the head hangs under it at scale 1 and is drawn that much larger; the head's files keep their bytes). The body is built round the head file's origin: the head's top, cut and collar are measured from it | MEASURED |")
     for sd in ('sal_hold_L', 'sal_hold_R'):
         h = nd.get(sd, {})
         at = [v for k, v in h.items() if k.startswith('at ')]

@@ -778,6 +778,33 @@ describe("the guard keeps count (the manager's call M37)", () => {
     expect(stats?.guardUnseenSeconds).toBe(0);
     expect(sound.statsLine()).toContain(`guard held 1 times, ${((3 / audio.sampleRate) * 1000).toFixed(1)} ms in all, deepest ${(20 * Math.log10(guardOut(1, threshold, ceiling))).toFixed(2)} dB`);
   });
+  it("M37: the stats take a reading of their own when they are asked for: what came since the last drawn frame is counted, or told as not seen", async () => {
+    const { audio, sound } = await page();
+    const player = sound.parts().player;
+    const watchers = audio.made.filter((n): n is FakeAnalyser => n instanceof FakeAnalyser);
+    const world = { tick: 1, hands: { head: { p: [0, 1.2, 0.9], q: [0, 0, 0, 1] } }, things: { list: [] }, sound: { events: [] } } as unknown as World;
+    audio.advance(0.05);
+    player?.sync(world);
+    expect(player?.stats()).toMatchObject({ guardHolds: 0, guardUnseenSeconds: 0 });
+    // One second goes by with no drawn frame (the last second of a render of the tools). Three samples over the
+    // threshold stand in the newest look-back. The stats are asked for and nothing else is called.
+    audio.advance(1);
+    const heard = new Float32Array(TUNING.guardWatchFrames);
+    heard.set([0.93, 1.0, 0.93], heard.length - 300);
+    watchers[0].heard = heard;
+    const stats = player?.stats();
+    expect(stats?.guardHolds).toBe(1);
+    expect(stats?.guardHeldSeconds).toBeCloseTo(3 / audio.sampleRate, 12);
+    expect(stats?.guardDeepestDb).toBeCloseTo(20 * Math.log10(guardOut(1, threshold, ceiling)), 9);
+    // Of that second, the look-back holds its last TUNING.guardWatchFrames frames: the rest was not seen, and the stats say so.
+    expect(stats?.guardUnseenSeconds).toBeCloseTo(1 - TUNING.guardWatchFrames / audio.sampleRate, 9);
+    // Asked again at the same moment: the same numbers, nothing counted twice.
+    expect(player?.stats()).toMatchObject({ guardHolds: 1, guardUnseenSeconds: stats?.guardUnseenSeconds });
+    // After the player has stood up nothing is read: the numbers stay.
+    player?.standUp();
+    audio.advance(1);
+    expect(player?.stats()).toMatchObject({ guardHolds: 1, guardUnseenSeconds: stats?.guardUnseenSeconds });
+  });
   it("keeps no count on a player made without the guard, and says so", async () => {
     const { createPlayer } = await import("../src/sound/player");
     const audio = new FakeAudio();

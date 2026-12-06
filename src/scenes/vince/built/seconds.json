@@ -1,0 +1,55 @@
+{
+  "about": "Made by `npx tsx src/scenes/men/clipsteps.tool.ts` from the body's file. Do not edit by hand. The puppet steps of every performance of the body file (the last key's time in steps, and one: what the scene's player counts), for the puppet, which makes an action last as long as the performance drawn for it (the lead's ruling B520 (2)). Seconds = steps / stepHz. `sips`: of each sip, the step his hand is at the glass (`grab`), the step the glass is back (`back`), the first step the rim is at the lips (`top`) and the last (`lowers`), read from the clip as posed (src/scenes/men/sip.ts; the lead's rulings B706 (1) and (3)). tests/men.clips.test.ts holds it equal to the file where the file is.",
+  "stepHz": 15,
+  "steps": {
+    "vince.action.idle-at-the-table.1": 9,
+    "vince.action.idle-at-the-table.2": 18,
+    "vince.action.idle-at-the-table.3": 18,
+    "vince.action.look-at-his-cards.1": 20,
+    "vince.action.push-a-bet.1": 22,
+    "vince.action.push-a-bet.2": 26,
+    "vince.action.push-a-bet.3": 31,
+    "vince.action.call.1": 22,
+    "vince.action.call.2": 26,
+    "vince.action.call.3": 24,
+    "vince.action.raise.1": 35,
+    "vince.action.raise.2": 28,
+    "vince.action.raise.3": 28,
+    "vince.action.check.1": 21,
+    "vince.action.check.2": 16,
+    "vince.action.fold.1": 17,
+    "vince.action.fold.2": 29,
+    "vince.action.ask-for-cards.1": 24,
+    "vince.action.ask-for-cards.2": 16,
+    "vince.action.swap-cards.1": 25,
+    "vince.action.show-his-cards.1": 20,
+    "vince.action.pull-in-the-pot.1": 26,
+    "vince.action.top-up-his-money.1": 26,
+    "vince.action.sip.1": 33,
+    "vince.action.sip.2": 42,
+    "vince.action.laugh.1": 28,
+    "vince.action.lean-back.1": 24,
+    "vince.action.look-at-the-player.1": 20,
+    "vince.action.look-at-another-man.1": 20,
+    "vince.action.his-tell.1": 21,
+    "vince.action.stand-up.1": 20,
+    "vince.act.C6.21.1": 25,
+    "vince.act.E1.06.1": 14
+  },
+  "sips": {
+    "vince.action.sip.1": {
+      "grab": 6,
+      "back": 23,
+      "steps": 33,
+      "top": 12,
+      "lowers": 18
+    },
+    "vince.action.sip.2": {
+      "grab": 6,
+      "back": 26,
+      "steps": 42,
+      "top": 12,
+      "lowers": 21
+    }
+  }
+}

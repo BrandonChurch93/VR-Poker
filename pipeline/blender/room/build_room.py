@@ -397,6 +397,28 @@ def build_kegs():
                     v.co -= pull
         at(t, p["at"], (r.uniform(-0.5, 0.5), 0, r.uniform(-0.5, 0.5)))
         thumbed(t, 0.003, 0.25, pid)
+        # M196 3(b): match main's keg rib (+8.5 mm), chime (+6 mm), and waist (-3 mm) relief in the built model itself.
+        cx, cy, cz = p["at"]
+        y_bot = cy - h / 2
+
+        def _smooth(e0, e1, val):
+            tt = max(0.0, min(1.0, (val - e0) / (e1 - e0)))
+            return tt * tt * (3.0 - 2.0 * tt)
+
+        for v in t.verts:
+            dx, dz = v.co.x - cx, v.co.z - cz
+            r_xz = math.hypot(dx, dz)
+            if r_xz > 0.04:
+                hv = max(0.0, min(1.0, (v.co.y - y_bot) / h))
+                rib1 = math.exp(-((hv - 0.333) / 0.028) ** 2)
+                rib2 = math.exp(-((hv - 0.667) / 0.028) ** 2)
+                chime_top = _smooth(0.89, 0.96, hv)
+                chime_bot = _smooth(0.11, 0.04, hv)
+                waist = math.exp(-((hv - 0.12) / 0.026) ** 2) + math.exp(-((hv - 0.88) / 0.026) ** 2)
+                dr = 0.0085 * (rib1 + rib2) + 0.006 * (chime_top + chime_bot) - 0.003 * waist
+                mul = (r_xz + dr) / r_xz
+                v.co.x = cx + dx * mul
+                v.co.z = cz + dz * mul
         into("room.kegs", t)
 
 
@@ -686,39 +708,38 @@ def build_dartboard():
         at(t, p["at"], lean)
         if i == 0:
             thumbed(t, 0.003, 0.3, "dartboard")
+    # M196 3(c): hold dartboard width exactly to its layout row (0.504 m across) after polygon chord & thumbing.
+    xs = [v.co.x for t in pieces for v in t.verts]
+    cur_w = max(xs) - min(xs)
+    if cur_w > 0:
+        sx = p["size"][0] / cur_w
+        cx, cy, _ = p["at"]
+        for t in pieces:
+            for v in t.verts:
+                v.co.x = cx + (v.co.x - cx) * sx
+                v.co.y = cy + (v.co.y - cy) * sx
+    for t in pieces:
         into("room.dartboard", t)
 
 
 def build_radio():
     p = PLACES["radio"]
     w, h, d = p["size"]
-    r = rng("radio")
-    yaw = r.uniform(8, 16)  # turned toward the table, as in V1
-    spin = Matrix.Translation(Vector(p["at"])) @ Euler((0, math.radians(yaw), 0)).to_matrix().to_4x4()
+    spin = Matrix.Translation(Vector(p["at"]))
 
     def add(t, name):
-        thumbed(t, 0.0015, 0.1, "radio" + name)
+        thumbed(t, 0.0012, 0.1, "radio" + name)
         bmesh.ops.transform(t, matrix=spin, verts=t.verts)
         into("room.radio", t)
 
-    add(box((w, h, d), (3, 1, 0), 0.01), ".case")
-    # The speaker's grille on the left of the face, the dial's window on the right, two knobs under it.
-    bars = 7 if FULL else 3
-    for i in range(bars):
-        add(at(box((w * 0.5, h * 0.5 / bars * 0.55, 0.006), (1, 0, 0)), (-w * 0.2, -h * 0.22 + h * 0.5 * (i + 0.5) / bars, d / 2 + 0.002)), ".grille")
-    add(at(box((w * 0.3, h * 0.26, 0.006), (0, 0, 0), 0.003), (w * 0.3, h * 0.18, d / 2 + 0.002)), ".dial")
-    for kx in (w * 0.22, w * 0.38):
-        add(at(lathe([(0, 0), (0.011, 0), (0.0095, 0.012), (0, 0.012)], Q["small"]), (kx, -h * 0.22, d / 2), (90, 0, 0)), ".knob")
-    # The handle over the top.
-    k = 8 if FULL else 4
-    add(tube([(-w * 0.36 + w * 0.72 * i / k, h / 2 + 0.03 * math.sin(math.pi * i / k), 0) for i in range(k + 1)], 0.004, 5 if FULL else 3), ".handle")
-    # The aerial, pulled out and leaning as in V1: three lengths, each thinner than the last.
-    a = PLACES["radio.aerial"]
-    long = a["size"][1] * 1.3
-    foot = Vector((-w / 2 + 0.02, h / 2, -d * 0.2))
-    lean = Vector((-0.42, 1, -0.12)).normalized()
+    # V1 approved form (M173 / M188): upright (yaw 0), clean flat front face, no top handle.
+    add(box((w, h, d), (3, 1, 0), 0.008), ".case")
+    # The aerial, pulled out from top-right and leaning up-left as main draws it (M196 3(a)): 0.391 m along (-0.7243, 0.6806, -0.11).
+    long = 0.391
+    foot = Vector((w / 2 - 0.016, h / 2, -0.012))
+    lean = Vector((-0.7243, 0.6806, -0.11)).normalized()
     pts = [foot + lean * long * s for s in (0, 0.34, 0.35, 0.68, 0.69, 1.0)]
-    add(tube(pts, [0.0032, 0.0032, 0.0024, 0.0024, 0.0016, 0.0016], 5 if FULL else 3), ".aerial")
+    add(tube(pts, [0.0030, 0.0030, 0.0022, 0.0022, 0.0015, 0.0015], 5 if FULL else 3), ".aerial")
 
 
 def build_phone():

@@ -1,0 +1,363 @@
+{
+ "id": "E4.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "E4.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "E4.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[warm, then mock stern] New guy, same time next week. That wasn't a question.",
+ "scene": {
+  "file": "audio/voice/source/E4.07.take1.wav",
+  "start": 0.05,
+  "end": 4.15
+ },
+ "seconds": 4.1,
+ "words": {
+  "start": 0.11,
+  "end": 4.19
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.098,
+   "end": 0.11
+  },
+  {
+   "c": "N",
+   "start": 0.11,
+   "end": 0.137
+  },
+  {
+   "c": "e",
+   "start": 0.137,
+   "end": 0.163
+  },
+  {
+   "c": "w",
+   "start": 0.163,
+   "end": 0.19
+  },
+  {
+   "c": " ",
+   "start": 0.19,
+   "end": 0.27
+  },
+  {
+   "c": "g",
+   "start": 0.27,
+   "end": 0.35
+  },
+  {
+   "c": "u",
+   "start": 0.35,
+   "end": 0.47
+  },
+  {
+   "c": "y",
+   "start": 0.47,
+   "end": 0.59
+  },
+  {
+   "c": ",",
+   "start": 0.59,
+   "end": 0.79
+  },
+  {
+   "c": " ",
+   "start": 0.79,
+   "end": 0.99
+  },
+  {
+   "c": "s",
+   "start": 0.99,
+   "end": 1.05
+  },
+  {
+   "c": "a",
+   "start": 1.05,
+   "end": 1.11
+  },
+  {
+   "c": "m",
+   "start": 1.11,
+   "end": 1.17
+  },
+  {
+   "c": "e",
+   "start": 1.17,
+   "end": 1.23
+  },
+  {
+   "c": " ",
+   "start": 1.23,
+   "end": 1.31
+  },
+  {
+   "c": "t",
+   "start": 1.31,
+   "end": 1.37
+  },
+  {
+   "c": "i",
+   "start": 1.37,
+   "end": 1.43
+  },
+  {
+   "c": "m",
+   "start": 1.43,
+   "end": 1.49
+  },
+  {
+   "c": "e",
+   "start": 1.49,
+   "end": 1.55
+  },
+  {
+   "c": " ",
+   "start": 1.55,
+   "end": 1.63
+  },
+  {
+   "c": "n",
+   "start": 1.63,
+   "end": 1.69
+  },
+  {
+   "c": "e",
+   "start": 1.69,
+   "end": 1.75
+  },
+  {
+   "c": "x",
+   "start": 1.75,
+   "end": 1.81
+  },
+  {
+   "c": "t",
+   "start": 1.81,
+   "end": 1.87
+  },
+  {
+   "c": " ",
+   "start": 1.87,
+   "end": 1.95
+  },
+  {
+   "c": "w",
+   "start": 1.95,
+   "end": 2.03
+  },
+  {
+   "c": "e",
+   "start": 2.03,
+   "end": 2.11
+  },
+  {
+   "c": "e",
+   "start": 2.11,
+   "end": 2.19
+  },
+  {
+   "c": "k",
+   "start": 2.19,
+   "end": 2.27
+  },
+  {
+   "c": ".",
+   "start": 2.27,
+   "end": 2.47
+  },
+  {
+   "c": " ",
+   "start": 2.47,
+   "end": 2.67
+  },
+  {
+   "c": "T",
+   "start": 2.67,
+   "end": 2.73
+  },
+  {
+   "c": "h",
+   "start": 2.73,
+   "end": 2.79
+  },
+  {
+   "c": "a",
+   "start": 2.79,
+   "end": 2.85
+  },
+  {
+   "c": "t",
+   "start": 2.85,
+   "end": 2.91
+  },
+  {
+   "c": " ",
+   "start": 2.91,
+   "end": 3.03
+  },
+  {
+   "c": "w",
+   "start": 3.03,
+   "end": 3.07
+  },
+  {
+   "c": "a",
+   "start": 3.07,
+   "end": 3.11
+  },
+  {
+   "c": "s",
+   "start": 3.11,
+   "end": 3.15
+  },
+  {
+   "c": "n",
+   "start": 3.15,
+   "end": 3.19
+  },
+  {
+   "c": "'",
+   "start": 3.19,
+   "end": 3.21
+  },
+  {
+   "c": "t",
+   "start": 3.21,
+   "end": 3.23
+  },
+  {
+   "c": " ",
+   "start": 3.23,
+   "end": 3.27
+  },
+  {
+   "c": "a",
+   "start": 3.27,
+   "end": 3.31
+  },
+  {
+   "c": " ",
+   "start": 3.31,
+   "end": 3.39
+  },
+  {
+   "c": "q",
+   "start": 3.39,
+   "end": 3.46
+  },
+  {
+   "c": "u",
+   "start": 3.46,
+   "end": 3.53
+  },
+  {
+   "c": "e",
+   "start": 3.53,
+   "end": 3.6
+  },
+  {
+   "c": "s",
+   "start": 3.6,
+   "end": 3.67
+  },
+  {
+   "c": "t",
+   "start": 3.67,
+   "end": 3.74
+  },
+  {
+   "c": "i",
+   "start": 3.74,
+   "end": 3.81
+  },
+  {
+   "c": "o",
+   "start": 3.81,
+   "end": 3.88
+  },
+  {
+   "c": "n",
+   "start": 3.88,
+   "end": 3.95
+  },
+  {
+   "c": ".",
+   "start": 3.95,
+   "end": 4.19
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.11,
+   "end": 0.19
+  },
+  {
+   "w": "guy,",
+   "start": 0.27,
+   "end": 0.59
+  },
+  {
+   "w": "same",
+   "start": 0.99,
+   "end": 1.23
+  },
+  {
+   "w": "time",
+   "start": 1.31,
+   "end": 1.55
+  },
+  {
+   "w": "next",
+   "start": 1.63,
+   "end": 1.87
+  },
+  {
+   "w": "week.",
+   "start": 1.95,
+   "end": 2.27
+  },
+  {
+   "w": "That",
+   "start": 2.67,
+   "end": 2.91
+  },
+  {
+   "w": "wasn't",
+   "start": 3.03,
+   "end": 3.23
+  },
+  {
+   "w": "a",
+   "start": 3.27,
+   "end": 3.31
+  },
+  {
+   "w": "question.",
+   "start": 3.39,
+   "end": 3.95
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e17dac1fdd7d311d",
+  "sound": {
+   "from": 0.03,
+   "to": 3.98
+  },
+  "firstWordAfterSound": 0.08
+ }
+}

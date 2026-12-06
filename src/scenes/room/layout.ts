@@ -96,7 +96,7 @@ export const door = {
   height: 2.04,
   /** The frame's boards at the sides are this wide; the board over the head is this high and lies across both. */
   frame: 0.1,
-  headHigh: 0.16,
+  headHigh: 0.112,
   /** The alcove behind the beads is this deep; things thrown through the beads stay in it. */
   alcoveDepth: 0.6,
   /** Behind the wall the alcove is wider than the door to the right by this much, and this high: the neon runs on behind the right of the frame (V1). */
@@ -193,7 +193,7 @@ export const places: Place[] = [
 
   box("door.jamb.left", "room.door", [doorLeft - door.frame / 2, door.height / 2, shell.zBack + 0.03], [door.frame, door.height, 0.06], null, woodDark, door.read),
   box("door.jamb.right", "room.door", [doorRight + door.frame / 2, door.height / 2, shell.zBack + 0.03], [door.frame, door.height, 0.06], null, woodDark, door.read),
-  box("door.head", "room.door", [door.x, door.height + door.headHigh / 2, shell.zBack + 0.03], [door.width + 2 * door.frame + 0.04, door.headHigh, 0.07], null, woodDark, door.read),
+  box("door.head", "room.door", [door.x, door.height + door.headHigh / 2, shell.zBack + 0.03], [door.width + 2 * door.frame, door.headHigh, 0.06], null, woodDark, door.read),
   // The beads hang in the opening. The strands are drawn from `beads` below; this row is their place and their solid.
   box("beads", "room.beads", [door.x, door.height / 2, shell.zBack - 0.02], [door.width, door.height, 0.04], "curtain", 0x7a3550, "The beads fill the door's opening (V1). See `door.read`."),
 

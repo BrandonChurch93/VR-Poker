@@ -1,0 +1,216 @@
+{
+ "piece": "A6.64",
+ "take": "A6.64.take1",
+ "when": "Dec 5, 2026, 1:19:01 AM MT",
+ "model_sent": "eleven_v4",
+ "model_named": [
+  {
+   "where": "the service's history item of the call (3qMxygBbViuAdCwUz4r7, found by the request id)",
+   "model": "eleven_v4"
+  }
+ ],
+ "output_format": "pcm_48000",
+ "inputs": [
+  {
+   "text": "[sour, short] Fold.",
+   "voice_id": "KYrdQDcRTyzpYpK3dMOX"
+  }
+ ],
+ "headers": {
+  "date": "Sat, 05 Dec 2026 08:18:57 GMT",
+  "request-id": "aBsUSHAkll4IfRvdKTd7",
+  "history-item-id": "3qMxygBbViuAdCwUz4r7",
+  "character-cost": "8",
+  "content-type": "application/json",
+  "content-length": "185414"
+ },
+ "history": {
+  "found": true,
+  "by": "the request id",
+  "history_item_id": "3qMxygBbViuAdCwUz4r7",
+  "request_id": "aBsUSHAkll4IfRvdKTd7",
+  "model_id": "eleven_v4",
+  "source": "TTS",
+  "charged": 8
+ },
+ "failedRows": [],
+ "joinRule": "M81",
+ "rest": {
+  "unit": "A6.64",
+  "how": "line",
+  "moment": "A6.m06",
+  "ids": [
+   "A6.64"
+  ],
+  "keep": [
+   "A6.64"
+  ],
+  "mostPlayed": "A6.64",
+  "place": 0.533425925925926,
+  "planned": 9,
+  "charged": 8,
+  "chargedBy": "the API's character-cost header",
+  "accountBefore": 83523,
+  "accountAfter": 83523,
+  "drop": 0,
+  "shape": "raw 16-bit PCM at 48000 Hz, read as 1 channel: 1.440 s that way, and the timing data's last moment is at 1.440 s (as two channels it would be 0.720 s); channel ratio 1.03 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1), which by itself says: UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it); the channel count of a scene is told from its timing data, not from the ratio",
+  "modelLine": "sent as `model_id` `eleven_v4`; named `eleven_v4` by the service's history item of the call (3qMxygBbViuAdCwUz4r7, found by the request id) (MEASURED)",
+  "measured": "Dec 5, 2026, 1:19:06 AM MT",
+  "passed": true,
+  "keptCuts": [
+   "A6.64"
+  ],
+  "cutsNotKept": []
+ },
+ "answer": {
+  "alignment": {
+   "characters": [
+    "[",
+    "s",
+    "o",
+    "u",
+    "r",
+    ",",
+    " ",
+    "s",
+    "h",
+    "o",
+    "r",
+    "t",
+    "]",
+    " ",
+    "F",
+    "o",
+    "l",
+    "d",
+    "."
+   ],
+   "character_start_times_seconds": [
+    0,
+    0.06,
+    0.08,
+    0.098,
+    0.116,
+    0.133,
+    0.187,
+    0.24,
+    0.288,
+    0.336,
+    0.384,
+    0.432,
+    0.48,
+    0.52,
+    0.56,
+    0.68,
+    0.8,
+    0.92,
+    1.04
+   ],
+   "character_end_times_seconds": [
+    0.06,
+    0.08,
+    0.098,
+    0.116,
+    0.133,
+    0.187,
+    0.24,
+    0.288,
+    0.336,
+    0.384,
+    0.432,
+    0.48,
+    0.52,
+    0.56,
+    0.68,
+    0.8,
+    0.92,
+    1.04,
+    1.44
+   ]
+  },
+  "normalized_alignment": {
+   "characters": [
+    "[",
+    "s",
+    "o",
+    "u",
+    "r",
+    ",",
+    " ",
+    "s",
+    "h",
+    "o",
+    "r",
+    "t",
+    "]",
+    " ",
+    "F",
+    "o",
+    "l",
+    "d",
+    "."
+   ],
+   "character_start_times_seconds": [
+    0,
+    0.06,
+    0.08,
+    0.098,
+    0.116,
+    0.133,
+    0.187,
+    0.24,
+    0.288,
+    0.336,
+    0.384,
+    0.432,
+    0.48,
+    0.52,
+    0.56,
+    0.68,
+    0.8,
+    0.92,
+    1.04
+   ],
+   "character_end_times_seconds": [
+    0.06,
+    0.08,
+    0.098,
+    0.116,
+    0.133,
+    0.187,
+    0.24,
+    0.288,
+    0.336,
+    0.384,
+    0.432,
+    0.48,
+    0.52,
+    0.56,
+    0.68,
+    0.8,
+    0.92,
+    1.04,
+    1.44
+   ]
+  },
+  "voice_segments": [
+   {
+    "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+    "start_time_seconds": 0,
+    "end_time_seconds": 1.44,
+    "character_start_index": 0,
+    "character_end_index": 19,
+    "dialogue_input_index": 0
+   }
+  ]
+ },
+ "cutBy": "the sound, and the words heard (kit/addenda/009, section 3)",
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "model": "small.en",
+  "scene": "Fold.",
+  "faults": [],
+  "listenFirst": [],
+  "remakeOfALineAlone": []
+ }
+}

@@ -1,0 +1,11 @@
+/tmp/b656/before_rough/boombox_seat_rough.png  13.8 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+/tmp/b656/before_rough/boombox_3x_rough.png  2.1 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+the bought things' middle at 0.3520, 0.1490, 0.8600; size 0.1642 x 0.2980 x 0.4500 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 12  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 308  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 468  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 160  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 12  castShadow true
+  meshes under shop.scene: 6, seen 6
+boombox EXIT 0

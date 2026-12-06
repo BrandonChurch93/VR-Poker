@@ -1,0 +1,219 @@
+{
+ "id": "B1.11",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B1.11",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B1.11.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[loud, enjoying it] Raise from the new guy!",
+ "scene": {
+  "file": "audio/voice/source/B1.11.take1.wav",
+  "start": 0.02,
+  "end": 2.27
+ },
+ "seconds": 2.25,
+ "words": {
+  "start": 0.22,
+  "end": 2.3
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "R",
+   "start": 0.03,
+   "end": 0.128
+  },
+  {
+   "c": "a",
+   "start": 0.128,
+   "end": 0.256
+  },
+  {
+   "c": "i",
+   "start": 0.256,
+   "end": 0.384
+  },
+  {
+   "c": "s",
+   "start": 0.384,
+   "end": 0.512
+  },
+  {
+   "c": "e",
+   "start": 0.512,
+   "end": 0.64
+  },
+  {
+   "c": " ",
+   "start": 0.64,
+   "end": 0.64
+  },
+  {
+   "c": "f",
+   "start": 0.64,
+   "end": 0.695
+  },
+  {
+   "c": "r",
+   "start": 0.695,
+   "end": 0.75
+  },
+  {
+   "c": "o",
+   "start": 0.75,
+   "end": 0.805
+  },
+  {
+   "c": "m",
+   "start": 0.805,
+   "end": 0.86
+  },
+  {
+   "c": " ",
+   "start": 0.86,
+   "end": 0.86
+  },
+  {
+   "c": "t",
+   "start": 0.86,
+   "end": 0.927
+  },
+  {
+   "c": "h",
+   "start": 0.927,
+   "end": 0.993
+  },
+  {
+   "c": "e",
+   "start": 0.993,
+   "end": 1.06
+  },
+  {
+   "c": " ",
+   "start": 1.06,
+   "end": 1.06
+  },
+  {
+   "c": "n",
+   "start": 1.06,
+   "end": 1.16
+  },
+  {
+   "c": "e",
+   "start": 1.16,
+   "end": 1.26
+  },
+  {
+   "c": "w",
+   "start": 1.26,
+   "end": 1.36
+  },
+  {
+   "c": " ",
+   "start": 1.36,
+   "end": 1.36
+  },
+  {
+   "c": "g",
+   "start": 1.36,
+   "end": 1.567
+  },
+  {
+   "c": "u",
+   "start": 1.567,
+   "end": 1.773
+  },
+  {
+   "c": "y",
+   "start": 1.773,
+   "end": 1.98
+  },
+  {
+   "c": "!",
+   "start": 1.98,
+   "end": 1.98
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Raise",
+   "start": 0.03,
+   "end": 0.64
+  },
+  {
+   "w": "from",
+   "start": 0.64,
+   "end": 0.86
+  },
+  {
+   "w": "the",
+   "start": 0.86,
+   "end": 1.06
+  },
+  {
+   "w": "new",
+   "start": 1.06,
+   "end": 1.36
+  },
+  {
+   "w": "guy!",
+   "start": 1.36,
+   "end": 1.98
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"guy!\" (score 0, at 1.989 to 2.049 s): its own score for the word is under 0.1; its 5 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "b0f2fc872f1ad032",
+  "sound": {
+   "from": 0.03,
+   "to": 2.13
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "Raise",
+    "by": 0.19,
+    "timing": 0.22,
+    "tool": 0.03
+   },
+   "end": {
+    "w": "the",
+    "by": 0.04,
+    "timing": 1.02,
+    "tool": 1.06
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "Raise",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

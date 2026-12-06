@@ -1,0 +1,428 @@
+// THE BUILT DONNIE, JOINED: his body GLB (with skeleton, seated/table actions, and Phase 4 clean clay
+// stand-in head mounted on `donnie_head_mount`), posed deterministically for any tick.
+// Three.js with no browser-only drawing so both the app and Node tests run it directly.
+import { makeReach, type Reach, type ThingsOf } from "../../men/reach";
+import * as THREE from "three";
+import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
+import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
+import { faceAt } from "../../../faces/face";
+import { applyFace, type Head } from "../../../faces/head";
+import type { Face, FaceWorld, Performance } from "../../../faces/types";
+import { DONNIE } from "../character";
+import { frameOf, poseOf } from "../../sal/puppet/pose";
+import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
+import { makePoser } from "../../men/mix";
+import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
+import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
+
+/** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
+export const BREATH_M = DONNIE.idle.breathM;
+/** The bone carrying both arms and the neck (receives shoulders yaw and chest breath). */
+export const CHEST = "chest";
+/** Name of the Phase 4 clean clay stand-in head mesh mounted on `donnie_head_mount`. */
+export const STANDIN_HEAD_NODE = "donnie_standin_head";
+
+interface Track {
+  node: THREE.Object3D;
+  to: "quaternion" | "position" | "scale";
+  times: ArrayLike<number>;
+  values: ArrayLike<number>;
+}
+
+export interface Clip {
+  name: string;
+  steps: number;
+  tracks: Track[];
+}
+
+export interface JoinDonnieOptions {
+  config: ShowcaseConfig;
+  body: THREE.Object3D;
+  animations: readonly THREE.AnimationClip[];
+  /** His built head. Left out (a test of the body alone), `donnie_standin_head` stays on `donnie_head_mount`. */
+  head?: Head;
+  lines?: { get(id: string | null | undefined): Performance | null };
+  stepped?: boolean;
+  /** True: his own glass is built (a bench with no table). Left out, as in the game: no glass of his; the table's is the one (B510). */
+  ownGlass?: boolean;
+  /** True: his own fan of five is built (a bench with no table). Left out, as in the game: no fan of his; the table's cards are his hand (B505). */
+  ownFan?: boolean;
+}
+
+export interface DrawDonnieOptions {
+  play?: { name: string; step: number };
+  face?: Face;
+}
+
+export interface ShownDonnie {
+  now: Now;
+  /** What he was posed as: `now`, or the same performance on another step of its clip where a push's first touch comes later (src/scenes/men/reach.ts, rule (a)). */
+  drawn: Now;
+  face: Face;
+  props: DonniePropState;
+  order: string[];
+  /** The breath's rise laid on the chest on this step, metres (eased off through a sip: src/scenes/men/sip.ts). */
+  breathM: number;
+  /** The share of the look's turn and of the breath's rise taken off on this step (0 outside a sip). */
+  sipOff: number;
+}
+
+export interface BuiltDonnie {
+  root: THREE.Group;
+  body: Body;
+  head: Head | null;
+  standInHead: THREE.Object3D | null;
+  props: DonnieProps;
+  names: ReadonlySet<string>;
+  /** His sips' rows by the clip's name: the step the hand is at the glass and the step the glass is back (src/scenes/men/sip.ts). */
+  sips: ReadonlyMap<string, SipRow>;
+  clips: ReadonlyMap<string, Clip>;
+  bones: readonly THREE.Object3D[];
+  stepped: boolean;
+  /** His right hand's reach to his stacks; null until `reachDonnie` has read his clips on his seat. */
+  reach: Reach | null;
+  drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawDonnieOptions): ShownDonnie;
+  pose(name: string, step: number): void;
+  /** Poses the bones for what `performanceAt` answers: a performance's step, or the going-over from the pose he was in (src/scenes/men/drawn.ts). The face and the breath are not laid on. */
+  showNow(now: Readonly<Now>): void;
+  dispose(): void;
+}
+
+const _man = new THREE.Quaternion();
+const _back = new THREE.Quaternion();
+const _about = new THREE.Quaternion();
+const _now = new THREE.Quaternion();
+const _parent = new THREE.Quaternion();
+const _want = new THREE.Quaternion();
+const _v = new THREE.Vector3();
+const _a = new THREE.Vector3();
+const _b = new THREE.Vector3();
+const UP = new THREE.Vector3(0, 1, 0);
+const _keepNeck = new THREE.Quaternion();
+const _keepHead = new THREE.Quaternion();
+const _keepChest = new THREE.Quaternion();
+const _turn = new THREE.Quaternion();
+const _euler = new THREE.Euler();
+
+const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
+  const clips = new Map<string, Clip>();
+  for (const a of animations) {
+    const tracks: Track[] = [];
+    let last = 0;
+    for (const t of a.tracks) {
+      const dot = t.name.lastIndexOf(".");
+      const node = root.getObjectByName(t.name.slice(0, dot));
+      const to = t.name.slice(dot + 1);
+      if (!node) throw new Error(`built Donnie: performance ${a.name} moves ${t.name}, not found in body file`);
+      if (to !== "quaternion" && to !== "position" && to !== "scale") {
+        throw new Error(`built Donnie: performance ${a.name} has unsupported channel ${t.name}`);
+      }
+      tracks.push({ node, to, times: t.times, values: t.values });
+      if (t.times.length > 0) last = Math.max(last, t.times[t.times.length - 1]!);
+    }
+    clips.set(a.name, { name: a.name, steps: Math.round(last * stepHz) + 1, tracks });
+  }
+  return clips;
+};
+
+const keyAt = (times: ArrayLike<number>, time: number): number => {
+  let lo = 0;
+  let hi = times.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (times[mid]! <= time) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo;
+};
+
+/** Joins Donnie's loaded body GLB (and optional Phase 5 head). Fails loudly if any contract bone/mount is missing. */
+export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
+  const c = options.config;
+  const clock = clockNumbers(c);
+  const k = clock.tickHz / clock.puppetStepHz;
+  const root = new THREE.Group();
+  root.name = "donnie.built";
+  root.add(options.body);
+
+  const body = bodyOf("Donnie", root, { config: c });
+  const chest = options.body.getObjectByName(CHEST);
+  if (!chest) throw new Error(`built Donnie: the body file holds no bone named ${CHEST}`);
+
+  const bones: THREE.Object3D[] = [];
+  options.body.traverse((o) => {
+    if ((o as THREE.Bone).isBone) bones.push(o);
+  });
+  const rest = bones.map((o) => ({ p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }));
+  const clips = clipsOf(options.body, options.animations, clock.puppetStepHz);
+  const names: ReadonlySet<string> = new Set(clips.keys());
+
+  const standInHead = options.body.getObjectByName(STANDIN_HEAD_NODE) ?? null;
+  const head = options.head ?? null;
+  if (head) {
+    // The built head takes the stand-in's place on the mount: the ovoid leaves the scene (B480), it is not hidden.
+    standInHead?.removeFromParent();
+    mountHead(body, head);
+  }
+
+  const holdL = options.body.getObjectByName("donnie_hold_L") ?? null;
+  const holdR = options.body.getObjectByName("donnie_hold_R") ?? null;
+  const props = attachDonnieProps(root, holdL, holdR, options.ownGlass === true, options.ownFan === true);
+
+  const headRest = new THREE.Quaternion();
+  root.updateMatrixWorld(true);
+  root.getWorldQuaternion(_man);
+  body.head.getWorldQuaternion(headRest).premultiply(_man.invert());
+
+  const pose = (name: string, step: number): void => {
+    for (let i = 0; i < bones.length; i++) {
+      const o = bones[i]!;
+      const r = rest[i]!;
+      o.position.copy(r.p);
+      o.quaternion.copy(r.q);
+      o.scale.copy(r.s);
+    }
+    const clip = clips.get(name);
+    if (!clip) return;
+    const time = (Math.min(Math.max(step, 0), clip.steps - 1) + 0.25) / clock.puppetStepHz;
+    for (const t of clip.tracks) {
+      const at = keyAt(t.times, time);
+      if (t.to === "quaternion") t.node.quaternion.fromArray(t.values as number[], at * 4);
+      else t.node[t.to].fromArray(t.values as number[], at * 3);
+    }
+  };
+
+  const yawOnTop = (bone: THREE.Object3D, yaw: number): void => {
+    root.getWorldQuaternion(_man);
+    _back.copy(_man).invert();
+    _about.setFromAxisAngle(UP, yaw);
+    bone.getWorldQuaternion(_now);
+    _want.copy(_man).multiply(_about).multiply(_back).multiply(_now);
+    if (bone.parent) bone.parent.getWorldQuaternion(_parent);
+    else _parent.identity();
+    bone.quaternion.copy(_parent.invert()).multiply(_want);
+  };
+
+  const riseOnTop = (bone: THREE.Object3D, m: number): void => {
+    root.getWorldQuaternion(_man);
+    _v.copy(UP).applyQuaternion(_man);
+    if (bone.parent) {
+      bone.parent.getWorldQuaternion(_parent);
+      _v.applyQuaternion(_parent.invert());
+      bone.parent.getWorldScale(_a);
+      _v.divide(_a);
+    }
+    bone.position.addScaledVector(_v, m);
+  };
+
+  // His sips' rows (the step the hand is at the glass, the step the glass is back), read from the clips as
+  // posed, and the look's turn taken off the head and the shoulders for those steps: src/scenes/men/sip.ts.
+  const sips = new Map<string, SipRow>();
+  for (const name of names) {
+    if (!name.startsWith("donnie.action.sip.")) continue;
+    const held: HoldPose[] = [];
+    for (let step = 0; step < clips.get(name)!.steps; step++) {
+      pose(name, step);
+      root.updateMatrixWorld(true);
+      body.holds.R.getWorldPosition(_v);
+      body.holds.R.getWorldQuaternion(_now);
+      held.push({ p: [_v.x, _v.y, _v.z], q: [_now.x, _now.y, _now.z, _now.w] });
+    }
+    const row = sipRowOf(held);
+    if (row) sips.set(name, row);
+  }
+  pose("", 0);
+  root.updateMatrixWorld(true);
+
+  const poseDrawn = makePoser(bones, pose);
+
+  const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
+    const s = world.men.Donnie;
+    const order: string[] = [];
+    const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
+
+    // 1. Action pose resets every bone and writes the STEP performance frame.
+    // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
+    // A push whose first touch comes later than its clip's (src/scenes/men/reach.ts, rule (a)): the clip's step for this step of the performance.
+    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world as ThingsOf, s, now) : now;
+    poseDrawn(drawn);
+    root.updateMatrixWorld(true);
+    // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
+    const off = lookOffAt(sips, now);
+    order.push("action");
+
+    // 2. Face / live look / breath calculation.
+    let face = o.face;
+    if (!face) {
+      if (head && head.eyes.left && head.eyes.right) {
+        _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
+      } else {
+        body.mount.getWorldPosition(_v);
+      }
+      if (head) {
+        // With his built head: the seat's frame is the mount's own, as the action left it (the head's file hangs
+        // on the mount with no turn, so its +z is where the face points before any look).
+        body.mount.getWorldQuaternion(_want);
+      } else {
+        body.head.getWorldQuaternion(_now);
+        root.getWorldQuaternion(_man);
+        _want.copy(_man).multiply(headRest).invert().premultiply(_now).multiply(_man);
+      }
+      const forward = _a.set(0, 0, 1).applyQuaternion(_want).toArray();
+      const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
+      const told = poseOf(s, tick, world.seed, DONNIE, c);
+      let eyeHalfM: number | undefined;
+      const read = (): Face =>
+        faceAt({
+          man: "Donnie",
+          world,
+          tick,
+          config: c,
+          performance: options.lines?.get(s.lineId) ?? null,
+          lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+          seat: { eyes: [_v.x, _v.y, _v.z], forward, up, eyeHalfM },
+          body: {
+            puff: told.puff,
+            smile: told.smile,
+            brow: told.brow,
+            laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined,
+          },
+          stepped: man.stepped,
+          head: head?.numbers,
+        });
+      face = lookEased(read(), off);
+      if (head && head.eyes.left && head.eyes.right) {
+        // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
+        // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
+        // they stood before it the eyeballs came to rest 2 to 4 degrees off the point (MEASURED). The bones are
+        // put back before the second reading is applied, so every turn is still made once.
+        _keepNeck.copy(body.neck.quaternion);
+        _keepHead.copy(body.head.quaternion);
+        _keepChest.copy(chest.quaternion);
+        applyBody(body, face);
+        yawOnTop(chest, face.shoulders.yaw);
+        root.updateMatrixWorld(true);
+        _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
+        eyeHalfM = _a.distanceTo(_b) / 2;
+        // The frame of the second reading: the one from which the reader's own turn of the head and the shoulders
+        // lands on the mount as the bones really left it. (The bones turn about the man's upright; the mount
+        // leans some degrees with the action's pose, and read from the leaning frame the eyes came out low.)
+        _turn.setFromEuler(_euler.set(face.head.pitch, face.head.yaw + face.shoulders.yaw, 0, "YXZ")).invert();
+        body.mount.getWorldQuaternion(_want).multiply(_turn);
+        _a.set(0, 0, 1).applyQuaternion(_want).toArray(forward);
+        _b.set(0, 1, 0).applyQuaternion(_want).toArray(up);
+        body.neck.quaternion.copy(_keepNeck);
+        body.head.quaternion.copy(_keepHead);
+        chest.quaternion.copy(_keepChest);
+        root.updateMatrixWorld(true);
+        face = lookEased(read(), off);
+      }
+    }
+    order.push("faceAt");
+
+    // 3. Apply face (when Phase 5 finished head is mounted) and body look (`neck` + `head`).
+    if (head) {
+      applyFace(head, face);
+      order.push("applyFace");
+    }
+    applyBody(body, face);
+    order.push("applyBody");
+
+    // 4. Shoulders turn and chest breath on top of the performance.
+    yawOnTop(chest, face.shoulders.yaw);
+    order.push("shoulders");
+    // The breath's rise lifts the arms and the head alike; through a sip it is eased off with the look's turn, so
+    // the hand is at the glass where the clip puts it and the glass is let go at its place (src/scenes/men/sip.ts).
+    const breathM = BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * (1 - Math.min(1, off));
+    riseOnTop(chest, breathM);
+    order.push("breath");
+
+    // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
+    // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
+    // Its way in is paced from where the hand was on the step before the action's first: that pose with this
+    // drawing's turn of the shoulders and its breath.
+    const reached =
+      man.reach && !o.play
+        ? man.reach.apply(
+            world as ThingsOf,
+            s,
+            now,
+            () => enteredOf(s, k, names),
+            (d) => {
+              poseDrawn(d);
+              yawOnTop(chest, face.shoulders.yaw);
+              riseOnTop(chest, breathM);
+            },
+          )
+        : null;
+    if (reached) order.push("reach");
+
+    // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
+    const propState = props.apply(drawn, clips);
+    order.push("props");
+    root.updateMatrixWorld(true);
+    return { now, drawn, face, props: propState, order, breathM, sipOff: off };
+  };
+
+  const dispose = (): void => {
+    props.dispose();
+    const mats = new Set<THREE.Material>();
+    root.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.geometry?.dispose();
+      if (Array.isArray(mesh.material)) {
+        for (const m of mesh.material) mats.add(m);
+      } else if (mesh.material) {
+        mats.add(mesh.material);
+      }
+    });
+    for (const m of mats) {
+      const rec = m as unknown as Record<string, unknown>;
+      for (const val of Object.values(rec)) {
+        if (val && typeof val === "object" && (val as THREE.Texture).isTexture) {
+          (val as THREE.Texture).dispose();
+        }
+      }
+      m.dispose();
+    }
+    root.parent?.remove(root);
+  };
+
+  const man: BuiltDonnie = {
+    root,
+    body,
+    head,
+    standInHead,
+    props,
+    names,
+    sips,
+    clips,
+    bones,
+    stepped: options.stepped !== false,
+    reach: null,
+    drawAt,
+    pose,
+    showNow: poseDrawn,
+    dispose,
+  };
+  return man;
+};
+
+/** Places Donnie on his seat in the room: hips over (0, 0), floor at y=0, facing +Z in GLB local space. */
+export const seatDonnie = (man: Pick<BuiltDonnie, "root">, c: ShowcaseConfig): void => {
+  const fr = frameOf("Donnie", c);
+  man.root.position.set(fr.seat[0], fr.seat[1], fr.seat[2]);
+  man.root.rotation.set(0, Math.atan2(fr.f[0], fr.f[2]), 0);
+  man.root.updateMatrixWorld(true);
+};
+
+/**
+ * Reads his push clips on his seat and makes the reach of his right hand to his stacks (src/scenes/men/reach.ts).
+ * Call it after `seatDonnie`. From then on `drawAt` solves his right arm through a push; register the reach's
+ * giver with the table (`registerReach`) so the stacks go with the hand.
+ */
+export const reachDonnie = (man: BuiltDonnie, c: ShowcaseConfig): Reach | null => {
+  man.reach = makeReach(man, "Donnie", c, (action, variant) => playedFor(action, variant, man.names).name, "", HOME_PERFORMANCE);
+  return man.reach;
+};

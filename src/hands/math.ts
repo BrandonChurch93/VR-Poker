@@ -12,11 +12,11 @@ export const len = (a: Vec3) => Math.hypot(a[0], a[1], a[2]);
 export const dist = (a: Vec3, b: Vec3) => len(sub(a, b));
 export const norm = (a: Vec3): Vec3 => {
   const l = len(a);
-  return l > 1e-12 ? scale(a, 1 / l) : [0, 0, 0];
+  return Number.isFinite(l) && l > 1e-12 ? scale(a, 1 / l) : [0, 0, 0];
 };
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const lerp3 = (a: Vec3, b: Vec3, t: number): Vec3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+export const clamp = (v: number, lo: number, hi: number) => (Number.isNaN(v) ? lo : Math.min(hi, Math.max(lo, v)));
 export const clamp01 = (v: number) => clamp(v, 0, 1);
 /** Slow at both ends, fastest in the middle. */
 export const smooth = (t: number) => {
@@ -25,8 +25,15 @@ export const smooth = (t: number) => {
 };
 
 export const qNorm = (q: Quat): Quat => {
-  const l = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
+  const l = Math.hypot(q[0], q[1], q[2], q[3]);
+  if (!Number.isFinite(l) || l < 1e-12) return [0, 0, 0, 1];
   return [q[0] / l, q[1] / l, q[2] / l, q[3] / l];
+};
+/** Normalizes `q` only when non-finite or off unit length (> 1e-6), preserving bit-exact unit quaternions. */
+export const qSafe = (q: Quat): Quat => {
+  const l = Math.hypot(q[0], q[1], q[2], q[3]);
+  if (!Number.isFinite(l) || l < 1e-12) return [0, 0, 0, 1];
+  return Math.abs(l - 1) > 1e-6 ? [q[0] / l, q[1] / l, q[2] / l, q[3] / l] : [q[0], q[1], q[2], q[3]];
 };
 export const qMul = (a: Quat, b: Quat): Quat => [
   a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],

@@ -1,13 +1,12 @@
 // The move reader (slot "moves"): reads the player's poker moves from what the things and the hands
 // really did, by where things end up, and pushes each onto world.hands.moves on the tick it commits.
 // A move counts when the hand has let go and nothing has changed for game.commitSeconds; a knock
-// commits on the strike. The reader never judges turn or legality: the game does (src/game/game.ts).
+// commits on the tick the hand comes up again from a strike on bare felt or rail. The reader never judges turn or legality: the game does (src/game/game.ts).
 // One exception, said in the report: a fan turned to the men is read as "show" only at the showdown
 // or after the pot is won, because in a betting round the same turn of the wrist is only "the men
 // saw his cards".
 import type { PlayerInput } from "../game/game";
 type ManName = "Donnie" | "Vince" | "Sal";
-import { standIn } from "../core/parts";
 import type { Ctx, System, World } from "../core/world";
 import { dist, dot, norm, sub, toRoom } from "./math";
 import { HAND_SIDES } from "../core/world";
@@ -17,19 +16,24 @@ import { emptyReader } from "./state";
 import { moreOf } from "./system";
 import { handsTuning as T } from "./tuning";
 
+const MAX_VALID_TICK = 1e9;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
 const MEN: readonly ManName[] = ["Donnie", "Vince", "Sal"];
 
-export const movesSystem = (port: TablePort): System => ({
+export const movesSystem = (port: TablePort): System => {
+  let lastValidTick = 0;
+  return {
   name: "moves",
   slot: "moves",
   init(world) {
-    standIn("hands.move-reading");
+    lastValidTick = 0;
     moreOf(world).reader = emptyReader();
     world.hands.reading = [];
     world.hands.moves = [];
   },
-  step(world: World, inputs, tick, ctx) {
+  step(world: World, inputs, rawTick, ctx) {
+    const tick = Number.isFinite(rawTick) && rawTick >= 0 && rawTick <= MAX_VALID_TICK ? rawTick : lastValidTick;
+    if (tick === rawTick) lastValidTick = tick;
     const more = moreOf(world);
     const r = more.reader;
     const out: PlayerInput[] = [];
@@ -48,8 +52,9 @@ export const movesSystem = (port: TablePort): System => ({
       }
     }
 
-    // A knock commits on the strike.
-    if (more.knocks.length > 0) out.push({ do: "knock" });
+    // A knock commits on the tick the hand comes up again from a strike on bare felt or rail (system.ts tells
+    // which strikes are the player's knock): a hand that stays down, closes, takes a thing or touches a card sent none.
+    if (more.knockMoves.length > 0) out.push({ do: "knock" });
 
     const past = port.pastTheLine(world);
     const cards = port.playerCards(world);
@@ -129,8 +134,14 @@ export const movesSystem = (port: TablePort): System => ({
           seenNow.push(man);
         }
       }
-      const told = seenNow.filter((man) => !r.seenByGiven[man] && tick - r.seenBySince[man] >= ticksOf(ctx.config.game.cardsSeenSeconds, ctx));
-      if (told.length > 0) {
+      const need = ticksOf(ctx.config.game.cardsSeenSeconds, ctx);
+      const told = seenNow.filter((man) => !r.seenByGiven[man] && tick - r.seenBySince[man] >= need);
+      // One turn of the fan is told once: while another man has the faces in view but not yet for the time, the telling
+      // waits for him, so the men who came to see them in the same turn are named together. It never waits longer
+      // than that time again.
+      const soon = seenNow.some((man) => !r.seenByGiven[man] && tick - r.seenBySince[man] < need);
+      const overdue = told.some((man) => tick - r.seenBySince[man] >= 2 * need);
+      if (told.length > 0 && (!soon || overdue)) {
         out.push({ do: "show_cards_to", men: told });
         for (const man of told) r.seenByGiven[man] = true;
       }
@@ -150,7 +161,7 @@ export const movesSystem = (port: TablePort): System => ({
       const turned = showing && held.length > 0 && cards.every((c) => c.heldBy !== null || !c.inFan) && seenNow.length >= 1;
       if (!laid && !turned) {
         r.showSince = -1;
-        r.showGiven = false;
+        if (!showing || cards.length === 0) r.showGiven = false;
       } else {
         if (r.showSince < 0) r.showSince = tick;
         // a show a script named this tick is the show: the reader does not tell it a second time
@@ -191,4 +202,5 @@ export const movesSystem = (port: TablePort): System => ({
     world.hands.moves = out;
     world.hands.reading = reading;
   },
-});
+};
+};

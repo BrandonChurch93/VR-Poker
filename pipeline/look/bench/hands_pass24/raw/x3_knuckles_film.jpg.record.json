@@ -1,0 +1,579 @@
+{
+  "made": "Dec 4, 2026, 2:55 PM MT",
+  "agent": "lead",
+  "commit": "70d77c0695a35eab97565731bf41b22e1d2174b8",
+  "configSha256": "750a2e1e2652662e1c975cb28768d3d79a6a9fdecdfd747fb312ec23ab7959b5",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the hands' fixed test view x3_knuckles",
+  "tier": "film",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "view": "x3_knuckles",
+  "page": "studio",
+  "camera": {
+    "place": [
+      -0.29565600000000003,
+      1.1106880000000001,
+      1.2999999999999998
+    ],
+    "aim": [
+      -0.29565600000000003,
+      1.1106880000000001,
+      -0.6
+    ],
+    "fov": 4.49065387681376
+  },
+  "mmPerPx": 0.09700000000000002,
+  "note": "3x, centred on pixel 360,800 of the approved sheet",
+  "hands": [
+    {
+      "side": "left",
+      "wrist": {
+        "p": [
+          -0.3383441491749574,
+          1.1487584775193327,
+          -0.6481874046815397
+        ],
+        "q": [
+          -0.08344525509268845,
+          -0.7958303271073058,
+          -0.23163914383696918,
+          0.5532036577077837
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.2,
+        0.22,
+        0.24,
+        0.27,
+        0.3
+      ],
+      "grip": "banded stack (pushed)",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "stack",
+          "deepestMm": 1.31,
+          "pointsOver1mm": 34,
+          "pointsWithin20mm": 5431
+        }
+      ],
+      "joints": {
+        "wrist": [
+          -0.33834,
+          1.14876,
+          -0.64819
+        ],
+        "thumb-tip": [
+          -0.30447,
+          1.08282,
+          -0.5844
+        ],
+        "index-finger-tip": [
+          -0.25463,
+          1.06263,
+          -0.5887
+        ],
+        "middle-finger-tip": [
+          -0.24103,
+          1.05571,
+          -0.6113
+        ],
+        "ring-finger-tip": [
+          -0.24116,
+          1.06621,
+          -0.63714
+        ],
+        "pinky-finger-tip": [
+          -0.24494,
+          1.08569,
+          -0.66054
+        ],
+        "middle-finger-phalanx-proximal": [
+          -0.2811,
+          1.11445,
+          -0.61971
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          -0.12105600000000001,
+          1.081588,
+          -0.6
+        ],
+        "q": [
+          0,
+          -0.7071067811865475,
+          0.7071067811865476,
+          0
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.48,
+        0.7,
+        0.565,
+        0.49,
+        0.63
+      ],
+      "grip": "roll",
+      "gripName": "fist",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "roll",
+          "deepestMm": 9.77,
+          "pointsOver1mm": 5362,
+          "pointsWithin20mm": 35879
+        }
+      ],
+      "joints": {
+        "wrist": [
+          -0.12106,
+          1.08159,
+          -0.6
+        ],
+        "thumb-tip": [
+          -0.08998,
+          1.15951,
+          -0.56575
+        ],
+        "index-finger-tip": [
+          -0.09136,
+          1.16518,
+          -0.54767
+        ],
+        "middle-finger-tip": [
+          -0.11285,
+          1.18014,
+          -0.54023
+        ],
+        "ring-finger-tip": [
+          -0.13634,
+          1.18379,
+          -0.55206
+        ],
+        "pinky-finger-tip": [
+          -0.15654,
+          1.16379,
+          -0.56625
+        ],
+        "middle-finger-phalanx-proximal": [
+          -0.11206,
+          1.15359,
+          -0.6
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          0.036084000000000005,
+          1.0830430000000002,
+          -0.6
+        ],
+        "q": [
+          0,
+          -0.7071067811865475,
+          0.7071067811865476,
+          0
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.49,
+        1,
+        0.69,
+        0.59,
+        1
+      ],
+      "grip": "lighter",
+      "gripName": "fist",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "lighter",
+          "deepestMm": 6.5,
+          "pointsOver1mm": 1054,
+          "pointsWithin20mm": 25163
+        }
+      ],
+      "joints": {
+        "wrist": [
+          0.03608,
+          1.08304,
+          -0.6
+        ],
+        "thumb-tip": [
+          0.06308,
+          1.16028,
+          -0.56404
+        ],
+        "index-finger-tip": [
+          0.06359,
+          1.13489,
+          -0.56267
+        ],
+        "middle-finger-tip": [
+          0.04351,
+          1.16512,
+          -0.53905
+        ],
+        "ring-finger-tip": [
+          0.02188,
+          1.17407,
+          -0.54891
+        ],
+        "pinky-finger-tip": [
+          0.00344,
+          1.14295,
+          -0.57498
+        ],
+        "middle-finger-phalanx-proximal": [
+          0.04508,
+          1.15504,
+          -0.6
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          0.172854,
+          1.081588,
+          -0.6
+        ],
+        "q": [
+          -0.4351621464935993,
+          -0.5573454101893038,
+          0.5573454101893037,
+          -0.4351621464935993
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.3648,
+        0.561,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "grip": "peanut",
+      "gripName": "pinch",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "peanut",
+          "deepestMm": 1.6,
+          "pointsOver1mm": 17,
+          "pointsWithin20mm": 9857
+        }
+      ],
+      "joints": {
+        "wrist": [
+          0.17285,
+          1.08159,
+          -0.6
+        ],
+        "thumb-tip": [
+          0.15434,
+          1.1608,
+          -0.55303
+        ],
+        "index-finger-tip": [
+          0.1316,
+          1.17862,
+          -0.55684
+        ],
+        "middle-finger-tip": [
+          0.12354,
+          1.13953,
+          -0.5808
+        ],
+        "ring-finger-tip": [
+          0.12743,
+          1.14096,
+          -0.60058
+        ],
+        "pinky-finger-tip": [
+          0.13675,
+          1.14617,
+          -0.62463
+        ],
+        "middle-finger-phalanx-proximal": [
+          0.17504,
+          1.15359,
+          -0.59127
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          0.324174,
+          1.077223,
+          -0.6
+        ],
+        "q": [
+          0,
+          -0.7071067811865475,
+          0.7071067811865476,
+          0
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.465,
+        0.645,
+        0.53,
+        0.46,
+        0.575
+      ],
+      "grip": "beer_bottle",
+      "gripName": "fist",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "beer_bottle",
+          "deepestMm": 29.65,
+          "pointsOver1mm": 12031,
+          "pointsWithin20mm": 45459
+        }
+      ],
+      "joints": {
+        "wrist": [
+          0.32417,
+          1.07722,
+          -0.6
+        ],
+        "thumb-tip": [
+          0.3575,
+          1.15605,
+          -0.56834
+        ],
+        "index-finger-tip": [
+          0.35457,
+          1.16514,
+          -0.54782
+        ],
+        "middle-finger-tip": [
+          0.33259,
+          1.18039,
+          -0.54148
+        ],
+        "ring-finger-tip": [
+          0.30863,
+          1.18265,
+          -0.55355
+        ],
+        "pinky-finger-tip": [
+          0.28782,
+          1.16346,
+          -0.56677
+        ],
+        "middle-finger-phalanx-proximal": [
+          0.33317,
+          1.14922,
+          -0.6
+        ]
+      }
+    }
+  ],
+  "things": [
+    {
+      "kind": "bench.slab",
+      "shape": "box",
+      "size": [
+        0.62,
+        0.02,
+        0.36
+      ],
+      "pose": {
+        "p": [
+          -0.307826,
+          1.0336680000000003,
+          -0.58
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "stack",
+      "shape": "box",
+      "size": [
+        0.134,
+        0.006,
+        0.063
+      ],
+      "pose": {
+        "p": [
+          -0.257826,
+          1.0466680000000002,
+          -0.6
+        ],
+        "q": [
+          0,
+          0.17410813759359595,
+          0,
+          0.9847265389049334
+        ]
+      }
+    },
+    {
+      "kind": "roll",
+      "shape": "disc",
+      "size": [
+        0.054,
+        0.066,
+        0.054
+      ],
+      "pose": {
+        "p": [
+          -0.12405600000000001,
+          1.149588,
+          -0.55715
+        ],
+        "q": [
+          0,
+          -0.7071067811865475,
+          0.7071067811865476,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "lighter",
+      "shape": "box",
+      "size": [
+        0.038,
+        0.013,
+        0.057
+      ],
+      "pose": {
+        "p": [
+          0.033084,
+          1.1510430000000003,
+          -0.56155
+        ],
+        "q": [
+          0,
+          -0.7071067811865475,
+          0.7071067811865476,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "peanut",
+      "shape": "disc",
+      "size": [
+        0.016,
+        0.012,
+        0.016
+      ],
+      "pose": {
+        "p": [
+          0.13823154217432904,
+          1.1626165199435115,
+          -0.5599767750562815
+        ],
+        "q": [
+          -0.4351621464935993,
+          -0.5573454101893038,
+          0.5573454101893037,
+          -0.4351621464935993
+        ]
+      }
+    },
+    {
+      "kind": "beer_bottle",
+      "shape": "disc",
+      "size": [
+        0.06,
+        0.23,
+        0.06
+      ],
+      "pose": {
+        "p": [
+          0.321174,
+          1.145223,
+          -0.5555
+        ],
+        "q": [
+          0,
+          -0.7071067811865475,
+          0.7071067811865476,
+          0
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "calls": 929,
+    "triangles": 26334018,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 54,
+    "textures": 67,
+    "programs": 35,
+    "perSample": {
+      "calls": 57,
+      "triangles": 1645874
+    }
+  },
+  "seconds": 133,
+  "keptAs": "JPEG quality 92 of the runner's PNG"
+}

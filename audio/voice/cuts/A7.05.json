@@ -1,0 +1,245 @@
+{
+ "id": "A7.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A7.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[slow, relishing it] Moment of truth.",
+ "scene": {
+  "file": "audio/voice/source/A7.05.take1.wav",
+  "start": 0.18,
+  "end": 2.32
+ },
+ "seconds": 2.14,
+ "words": {
+  "start": 0.22,
+  "end": 2.14
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.242,
+   "end": 0.242
+  },
+  {
+   "c": "M",
+   "start": 0.242,
+   "end": 0.384
+  },
+  {
+   "c": "o",
+   "start": 0.384,
+   "end": 0.505
+  },
+  {
+   "c": "m",
+   "start": 0.505,
+   "end": 0.585
+  },
+  {
+   "c": "e",
+   "start": 0.585,
+   "end": 0.606
+  },
+  {
+   "c": "n",
+   "start": 0.606,
+   "end": 0.686
+  },
+  {
+   "c": "t",
+   "start": 0.686,
+   "end": 0.707
+  },
+  {
+   "c": " ",
+   "start": 0.707,
+   "end": 0.868
+  },
+  {
+   "c": "o",
+   "start": 0.868,
+   "end": 0.888
+  },
+  {
+   "c": "f",
+   "start": 0.888,
+   "end": 0.908
+  },
+  {
+   "c": " ",
+   "start": 0.908,
+   "end": 1.131
+  },
+  {
+   "c": "t",
+   "start": 1.131,
+   "end": 1.211
+  },
+  {
+   "c": "r",
+   "start": 1.211,
+   "end": 1.413
+  },
+  {
+   "c": "u",
+   "start": 1.413,
+   "end": 1.494
+  },
+  {
+   "c": "t",
+   "start": 1.494,
+   "end": 1.534
+  },
+  {
+   "c": "h",
+   "start": 1.534,
+   "end": 1.575
+  },
+  {
+   "c": ".",
+   "start": 1.575,
+   "end": 1.575
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Moment",
+   "start": 0.242,
+   "end": 0.707
+  },
+  {
+   "w": "of",
+   "start": 0.868,
+   "end": 0.908
+  },
+  {
+   "w": "truth.",
+   "start": 1.131,
+   "end": 1.575
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "06df0a8eb7334f62",
+  "sound": {
+   "from": 0.03,
+   "to": 2.14
+  },
+  "firstWordAfterSound": 0.212,
+  "movedBy": {
+   "start": {
+    "w": "of",
+    "by": 0.088,
+    "timing": 0.78,
+    "tool": 0.868
+   },
+   "end": {
+    "w": "truth.",
+    "by": 0.245,
+    "timing": 1.82,
+    "tool": 1.575
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.209,
+   "end": 0.22
+  },
+  {
+   "c": "M",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": "o",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": "m",
+   "start": 0.38,
+   "end": 0.46
+  },
+  {
+   "c": "e",
+   "start": 0.46,
+   "end": 0.54
+  },
+  {
+   "c": "n",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": "t",
+   "start": 0.62,
+   "end": 0.7
+  },
+  {
+   "c": " ",
+   "start": 0.7,
+   "end": 0.78
+  },
+  {
+   "c": "o",
+   "start": 0.78,
+   "end": 0.86
+  },
+  {
+   "c": "f",
+   "start": 0.86,
+   "end": 0.94
+  },
+  {
+   "c": " ",
+   "start": 0.94,
+   "end": 1.1
+  },
+  {
+   "c": "t",
+   "start": 1.1,
+   "end": 1.244
+  },
+  {
+   "c": "r",
+   "start": 1.244,
+   "end": 1.388
+  },
+  {
+   "c": "u",
+   "start": 1.388,
+   "end": 1.532
+  },
+  {
+   "c": "t",
+   "start": 1.532,
+   "end": 1.676
+  },
+  {
+   "c": "h",
+   "start": 1.676,
+   "end": 1.82
+  },
+  {
+   "c": ".",
+   "start": 1.82,
+   "end": 2.14
+  }
+ ]
+}

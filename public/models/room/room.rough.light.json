@@ -9,7 +9,7 @@
   "blend": 0.7747,
   "grey": "bake.lamp.greys of config/look.json (the neon and the fill: 0.5)"
  },
- "unwrapSeconds": 0.4,
+ "unwrapSeconds": 0.2,
  "channels": {
   "lamp": "r",
   "neon": "g",
@@ -33,12 +33,12 @@
  "uv": "TEXCOORD_0",
  "groups": {
   "lamp": {
-   "seconds": 516.0,
+   "seconds": 636.0,
    "parts": {
-    "coneDirect": 97.0,
-    "coneBack": 139.5,
-    "wideDirect": 117.6,
-    "wideBack": 161.9
+    "coneDirect": 150.8,
+    "coneBack": 189.4,
+    "wideDirect": 133.4,
+    "wideBack": 162.4
    },
    "mix": {
     "cone": 1.0,
@@ -70,20 +70,20 @@
     "room.calendar": 0.3845,
     "bake.table": 0.1
    },
-   "top": 0.676903,
-   "mean": 0.068903
+   "top": 0.671754,
+   "mean": 0.069793
   },
   "neon": {
-   "seconds": 321.0,
-   "top": 4.757831,
-   "mean": 0.038185
+   "seconds": 221.3,
+   "top": 4.499004,
+   "mean": 0.036664
   },
   "fill": {
-   "seconds": 76.5,
+   "seconds": 76.9,
    "top": 1.0,
-   "mean": 0.428358
+   "mean": 0.428561
   }
  },
- "heldShare": 0.4552,
- "bytes": 1867957
+ "heldShare": 0.4618,
+ "bytes": 1884085
 }

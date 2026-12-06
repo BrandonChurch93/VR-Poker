@@ -1,0 +1,7 @@
+{
+  "tool": "npx tsx pipeline/look/bench/hands_tools/knock_grid.ts --out knock_grid_rule_before.json",
+  "commit": "b317238b038baa98c7315baba52ca5502d8e7da4",
+  "changes": 1,
+  "changesAre": "not a clean commit: a copy of the scratch merge b317238b (origin/agent/whole-game 9c2d162d with agent/blender-hands 06381f27, not pushed) with the tool added and src/hands/system.ts as that commit has it (the rule before the mend)",
+  "seed": 14
+}

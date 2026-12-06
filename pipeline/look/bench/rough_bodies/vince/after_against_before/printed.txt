@@ -1,0 +1,18 @@
+rest (idle), seat: outline rough against film mean 0.0 px, 99th 0.0 px, greatest 0.0 px = 0.0 mm at the man
+    felt beside hand L (740 px): rough 74.88, film 74.89, differ 0.01; with nothing of his casting rough 106.16, film 106.16; in film's shadow (601 px): rough 67.38, film 67.38, rough with none 105.85
+    felt beside hand R: no felt seen
+rest (idle), x3: outline rough against film mean 0.0 px, 99th 0.0 px, greatest 0.0 px = 0.0 mm at the man
+    felt beside hand L (5196 px): rough 74.24, film 74.24, differ 0.0; with nothing of his casting rough 104.94, film 104.94; in film's shadow (4129 px): rough 65.92, film 65.93, rough with none 104.54
+    felt beside hand R: no felt seen
+cards (look at his cards), seat: outline rough against film mean 0.0 px, 99th 0.0 px, greatest 0.0 px = 0.0 mm at the man
+    felt beside hand L (690 px): rough 72.59, film 72.62, differ 0.03; with nothing of his casting rough 105.36, film 105.36; in film's shadow (583 px): rough 67.11, film 67.14, rough with none 105.86
+    felt beside hand R: no felt seen
+cards (look at his cards), x3: outline rough against film mean 0.0 px, 99th 0.0 px, greatest 0.0 px = 0.0 mm at the man
+    felt beside hand L (4876 px): rough 71.9, film 71.92, differ 0.02; with nothing of his casting rough 104.19, film 104.19; in film's shadow (4070 px): rough 65.84, film 65.86, rough with none 104.51
+    felt beside hand R: no felt seen
+action (ante), seat: outline rough against film mean 0.0 px, 99th 0.0 px, greatest 0.0 px = 0.0 mm at the man
+    felt beside hand L (304 px): rough 105.47, film 104.81, differ 0.66; with nothing of his casting rough 116.76, film 116.76; in film's shadow (105 px): rough 87.1, film 85.19, rough with none 119.77
+    felt beside hand R (755 px): rough 85.45, film 85.14, differ 0.31; with nothing of his casting rough 114.43, film 114.43; in film's shadow (496 px): rough 75.08, film 74.62, rough with none 119.16
+action (ante), x3: outline rough against film mean 0.0 px, 99th 0.0 px, greatest 0.0 px = 0.0 mm at the man
+    felt beside hand L (2028 px): rough 104.02, film 103.33, differ 0.69; with nothing of his casting rough 116.12, film 116.12; in film's shadow (759 px): rough 85.83, film 84.04, rough with none 118.04
+    felt beside hand R (2915 px): rough 98.11, film 97.62, differ 0.49; with nothing of his casting rough 117.17, film 117.17; in film's shadow (1472 px): rough 83.18, film 82.23, rough with none 120.86

@@ -1,0 +1,109 @@
+{
+ "made": "Dec 5, 2026, 1:12 PM MT",
+ "agent": "shop_builder_thirtyone",
+ "commit": "e43bdec6571da6d5636512cfef52d55e15ff94da",
+ "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the plate's part of the drawn frame of the house card at 3x from the seat, pixel for pixel; the ground's RGB is read from the patch named, in this file's pixels",
+ "tier": "rough",
+ "format": {
+  "width": 1280,
+  "height": 720
+ },
+ "seed": 1987,
+ "preset": "shop.lighter",
+ "takeSha256": "bb357ea65bc493bbf3274d078c0f0f372643825991c10d13de136f4aee4b7410",
+ "script": "9 rows: buys glass, whiskey_bottle, peanuts, hairspray, beer, ball, whiskey_bottle every 330 ticks from 300, whiskey_bottle at 2610, the head -35 degrees down and still",
+ "file": "rough_on_c1830_plate.png",
+ "of": "rough_on_c1830.png",
+ "frameIndex": 2220,
+ "tick": 4440,
+ "ticksAfterTheNinthsPress": 1830,
+ "lamp": "on, as the take has it",
+ "shop": {
+  "tick": 4410,
+  "orders": [],
+  "full": [
+   {
+    "item": "whiskey_bottle",
+    "tick": 4410
+   }
+  ],
+  "cardDollars": 90,
+  "bought": [
+   "bought.1:lighter",
+   "bought.2:glass",
+   "bought.3:whiskey_bottle",
+   "bought.4:peanuts",
+   "bought.5:hairspray",
+   "bought.6:beer",
+   "bought.7:ball",
+   "bought.8:whiskey_bottle"
+  ],
+  "serve": null
+ },
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "aim": [
+   0,
+   0.766,
+   0.24
+  ],
+  "fov": 26.27556255681157
+ },
+ "ground": {
+  "frame": {
+   "width": 1280,
+   "height": 720
+  },
+  "partOfFrame": {
+   "x": 608,
+   "y": 350,
+   "w": 192,
+   "h": 50
+  },
+  "patchOfFrame": {
+   "x": 634,
+   "y": 367,
+   "w": 16,
+   "h": 15
+  },
+  "patchInThisFile": {
+   "x": 26,
+   "y": 17,
+   "w": 16,
+   "h": 15
+  },
+  "pixels": 240,
+  "rgbMean": [
+   98.4,
+   65.2,
+   48
+  ],
+  "rgbLeast": [
+   98,
+   65,
+   48
+  ],
+  "rgbMost": [
+   99,
+   66,
+   48
+  ]
+ },
+ "committedAs": "e43bdec6_rough_on_c1830_plate.png",
+ "sha256": "ef96112367407f285dcdc3d5839cbd8a3efd1d7f227ecaac59c710094d9abb4c"
+}

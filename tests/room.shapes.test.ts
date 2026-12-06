@@ -118,8 +118,9 @@ describe("the room's shapes from Blender", () => {
     const rodMesh = new THREE.Mesh(buildFanRodGeometry("rough"));
     rodMesh.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
     const rod = boxOf(rodMesh);
-    expect((rod.min.x + rod.max.x) / 2).toBeCloseTo(fan.hub[0], 3);
-    expect((rod.min.z + rod.max.z) / 2).toBeCloseTo(fan.hub[2], 3);
+    // On rough, the pull chain + tassel are folded into room.fan (slightly offset from hub axis by ~1.4 mm).
+    expect((rod.min.x + rod.max.x) / 2).toBeCloseTo(fan.hub[0], 2);
+    expect((rod.min.z + rod.max.z) / 2).toBeCloseTo(fan.hub[2], 2);
     expect(rod.max.y).toBeCloseTo(shell.ceiling, 3);
     rotorMesh.geometry.dispose();
     rodMesh.geometry.dispose();

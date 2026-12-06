@@ -1,0 +1,183 @@
+{
+ "id": "A7.21",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.21",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A7.21.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a ruling, surprised] Dead even, split it.",
+ "scene": {
+  "file": "audio/voice/source/A7.21.take1.wav",
+  "start": 0.02,
+  "end": 1.88
+ },
+ "seconds": 1.86,
+ "words": {
+  "start": 0.22,
+  "end": 2.06
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.202,
+   "end": 0.202
+  },
+  {
+   "c": "D",
+   "start": 0.202,
+   "end": 0.323
+  },
+  {
+   "c": "e",
+   "start": 0.323,
+   "end": 0.344
+  },
+  {
+   "c": "a",
+   "start": 0.344,
+   "end": 0.384
+  },
+  {
+   "c": "d",
+   "start": 0.384,
+   "end": 0.404
+  },
+  {
+   "c": " ",
+   "start": 0.404,
+   "end": 0.546
+  },
+  {
+   "c": "e",
+   "start": 0.546,
+   "end": 0.607
+  },
+  {
+   "c": "v",
+   "start": 0.607,
+   "end": 0.708
+  },
+  {
+   "c": "e",
+   "start": 0.708,
+   "end": 0.728
+  },
+  {
+   "c": "n",
+   "start": 0.728,
+   "end": 0.748
+  },
+  {
+   "c": ",",
+   "start": 0.748,
+   "end": 0.748
+  },
+  {
+   "c": " ",
+   "start": 0.748,
+   "end": 1.213
+  },
+  {
+   "c": "s",
+   "start": 1.213,
+   "end": 1.314
+  },
+  {
+   "c": "p",
+   "start": 1.314,
+   "end": 1.375
+  },
+  {
+   "c": "l",
+   "start": 1.375,
+   "end": 1.456
+  },
+  {
+   "c": "i",
+   "start": 1.456,
+   "end": 1.516
+  },
+  {
+   "c": "t",
+   "start": 1.516,
+   "end": 1.557
+  },
+  {
+   "c": " ",
+   "start": 1.557,
+   "end": 1.638
+  },
+  {
+   "c": "i",
+   "start": 1.638,
+   "end": 1.658
+  },
+  {
+   "c": "t",
+   "start": 1.658,
+   "end": 1.678
+  },
+  {
+   "c": ".",
+   "start": 1.678,
+   "end": 1.678
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Dead",
+   "start": 0.202,
+   "end": 0.404
+  },
+  {
+   "w": "even,",
+   "start": 0.546,
+   "end": 0.748
+  },
+  {
+   "w": "split",
+   "start": 1.213,
+   "end": 1.557
+  },
+  {
+   "w": "it.",
+   "start": 1.638,
+   "end": 1.678
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "548268774fc5ee62",
+  "sound": {
+   "from": 0.03,
+   "to": 1.74
+  },
+  "firstWordAfterSound": 0.172,
+  "movedBy": {
+   "start": {
+    "w": "even,",
+    "by": 0.086,
+    "timing": 0.46,
+    "tool": 0.546
+   },
+   "end": {
+    "w": "even,",
+    "by": 0.112,
+    "timing": 0.86,
+    "tool": 0.748
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

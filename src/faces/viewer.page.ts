@@ -52,8 +52,11 @@ if (renderer) {
     camera = c;
     render(s, c);
   };
-  // skin, upper teeth, lower teeth, tongue, gums, the mouth's inside: the head file's part numbers 0 to 5
-  const COLOURS = [[1, 0, 0], [0, 1, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0], [0, 0, 1]];
+  // 0 skin, 1 upper teeth, 2 lower teeth, 3 tongue, 4 gums, 5 mouth_interior; optional 6 hair, 7 fringe, 8 brow_L, 9 brow_R, 10 mustache
+  const COLOURS = [
+    [1, 0, 0], [0, 1, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0], [0, 0, 1],
+    [0.5, 0.25, 0], [0.75, 0.4, 0.1], [0.3, 0.6, 0.2], [0.2, 0.6, 0.4], [0.6, 0.3, 0.7],
+  ];
   const flat = new Map<THREE.Mesh, THREE.Material>();
   const partColours = new Map<THREE.Mesh, THREE.BufferAttribute>();
   const flatOf = (mesh: THREE.Mesh): THREE.Material => {

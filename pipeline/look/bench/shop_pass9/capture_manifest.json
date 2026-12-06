@@ -1,0 +1,329 @@
+{
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 33,
+  "width": 1280,
+  "height": 720,
+  "beforePass9Props": {
+    "lighter": {
+      "meshes": 7,
+      "drawCalls": 7,
+      "triangles": 140
+    },
+    "whiskey_bottle": {
+      "meshes": 7,
+      "drawCalls": 7,
+      "triangles": 272
+    },
+    "glass": {
+      "meshes": 6,
+      "drawCalls": 6,
+      "triangles": 664
+    },
+    "beer": {
+      "meshes": 6,
+      "drawCalls": 6,
+      "triangles": 376
+    },
+    "dice": {
+      "meshes": 2,
+      "drawCalls": 12,
+      "triangles": 24
+    },
+    "peanuts": {
+      "meshes": 13,
+      "drawCalls": 13,
+      "triangles": 2284
+    },
+    "tonic": {
+      "meshes": 6,
+      "drawCalls": 6,
+      "triangles": 232
+    },
+    "boombox": {
+      "meshes": 16,
+      "drawCalls": 16,
+      "triangles": 960
+    },
+    "extinguisher": {
+      "meshes": 8,
+      "drawCalls": 8,
+      "triangles": 698
+    },
+    "camera": {
+      "meshes": 10,
+      "drawCalls": 10,
+      "triangles": 248
+    },
+    "hairspray": {
+      "meshes": 5,
+      "drawCalls": 5,
+      "triangles": 632
+    },
+    "flare": {
+      "meshes": 3,
+      "drawCalls": 3,
+      "triangles": 216
+    },
+    "ball": {
+      "meshes": 1,
+      "drawCalls": 1,
+      "triangles": 816
+    },
+    "darts": {
+      "meshes": 15,
+      "drawCalls": 15,
+      "triangles": 396
+    },
+    "clippers": {
+      "meshes": 3,
+      "drawCalls": 3,
+      "triangles": 36
+    },
+    "quarters": {
+      "meshes": 5,
+      "drawCalls": 5,
+      "triangles": 368
+    },
+    "firecrackers": {
+      "meshes": 25,
+      "drawCalls": 25,
+      "triangles": 992
+    },
+    "bottle_rocket": {
+      "meshes": 4,
+      "drawCalls": 4,
+      "triangles": 192
+    }
+  },
+  "afterPass9Props": {
+    "extinguisher": {
+      "meshes": 4,
+      "drawCalls": 4,
+      "triangles": 698
+    },
+    "whiskey_bottle": {
+      "meshes": 4,
+      "drawCalls": 4,
+      "triangles": 272
+    },
+    "boombox": {
+      "meshes": 5,
+      "drawCalls": 5,
+      "triangles": 960
+    },
+    "beer": {
+      "meshes": 3,
+      "drawCalls": 3,
+      "triangles": 376
+    },
+    "tonic": {
+      "meshes": 4,
+      "drawCalls": 4,
+      "triangles": 232
+    },
+    "hairspray": {
+      "meshes": 4,
+      "drawCalls": 4,
+      "triangles": 632
+    },
+    "glass": {
+      "meshes": 4,
+      "drawCalls": 4,
+      "triangles": 664
+    },
+    "flare": {
+      "meshes": 3,
+      "drawCalls": 3,
+      "triangles": 216
+    },
+    "ball": {
+      "meshes": 1,
+      "drawCalls": 1,
+      "triangles": 816
+    },
+    "camera": {
+      "meshes": 7,
+      "drawCalls": 7,
+      "triangles": 248
+    },
+    "peanuts": {
+      "meshes": 4,
+      "drawCalls": 4,
+      "triangles": 2284
+    },
+    "firecrackers": {
+      "meshes": 3,
+      "drawCalls": 3,
+      "triangles": 992
+    },
+    "lighter": {
+      "meshes": 5,
+      "drawCalls": 5,
+      "triangles": 140
+    },
+    "bottle_rocket": {
+      "meshes": 3,
+      "drawCalls": 3,
+      "triangles": 192
+    },
+    "dice": {
+      "meshes": 1,
+      "drawCalls": 1,
+      "triangles": 24
+    },
+    "quarters": {
+      "meshes": 2,
+      "drawCalls": 2,
+      "triangles": 368
+    },
+    "clippers": {
+      "meshes": 3,
+      "drawCalls": 3,
+      "triangles": 36
+    },
+    "darts": {
+      "meshes": 3,
+      "drawCalls": 3,
+      "triangles": 396
+    }
+  },
+  "tiers": {
+    "rough": {
+      "tier": "rough",
+      "samples": 1,
+      "loadSeconds": 5.26,
+      "shots": [
+        {
+          "name": "pass9_all18_overview",
+          "label": "Pass 9 — All 18 Bespoke 3D PBR Props on Lit Felt Tray (Overview)",
+          "file": "raw/pass9_all18_overview_rough.png",
+          "drawSeconds": 3.01,
+          "stats": {
+            "calls": 329,
+            "triangles": 66790,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 141,
+            "textures": 23,
+            "programs": 22,
+            "perSample": {
+              "calls": 327,
+              "triangles": 66786
+            }
+          }
+        },
+        {
+          "name": "pass9_all18_low_angle",
+          "label": "Pass 9 — All 18 Bespoke 3D PBR Props on Lit Felt Tray (Low Hero Angle)",
+          "file": "raw/pass9_all18_low_angle_rough.png",
+          "drawSeconds": 0.97,
+          "stats": {
+            "calls": 341,
+            "triangles": 68726,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 142,
+            "textures": 23,
+            "programs": 22,
+            "perSample": {
+              "calls": 339,
+              "triangles": 68722
+            }
+          }
+        },
+        {
+          "name": "pass9_active_tabletop",
+          "label": "Pass 9 — 8 Merged Props Live on ACTIVE_PROP_SLOTS (Active Tabletop View)",
+          "file": "raw/pass9_active_tabletop_rough.png",
+          "drawSeconds": 0.84,
+          "stats": {
+            "calls": 290,
+            "triangles": 61498,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 184,
+            "textures": 25,
+            "programs": 23,
+            "perSample": {
+              "calls": 288,
+              "triangles": 61494
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    },
+    "film": {
+      "tier": "film",
+      "samples": 16,
+      "loadSeconds": 5.19,
+      "shots": [
+        {
+          "name": "pass9_all18_overview",
+          "label": "Pass 9 — All 18 Bespoke 3D PBR Props on Lit Felt Tray (Overview)",
+          "file": "raw/pass9_all18_overview_film.png",
+          "drawSeconds": 14.99,
+          "stats": {
+            "calls": 5249,
+            "triangles": 6270626,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 141,
+            "textures": 23,
+            "programs": 22,
+            "perSample": {
+              "calls": 327,
+              "triangles": 391912
+            }
+          }
+        },
+        {
+          "name": "pass9_all18_low_angle",
+          "label": "Pass 9 — All 18 Bespoke 3D PBR Props on Lit Felt Tray (Low Hero Angle)",
+          "file": "raw/pass9_all18_low_angle_film.png",
+          "drawSeconds": 13.66,
+          "stats": {
+            "calls": 5441,
+            "triangles": 6301602,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 142,
+            "textures": 23,
+            "programs": 22,
+            "perSample": {
+              "calls": 339,
+              "triangles": 393848
+            }
+          }
+        },
+        {
+          "name": "pass9_active_tabletop",
+          "label": "Pass 9 — 8 Merged Props Live on ACTIVE_PROP_SLOTS (Active Tabletop View)",
+          "file": "raw/pass9_active_tabletop_film.png",
+          "drawSeconds": 11.86,
+          "stats": {
+            "calls": 4617,
+            "triangles": 6258434,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 184,
+            "textures": 25,
+            "programs": 23,
+            "perSample": {
+              "calls": 287.5,
+              "triangles": 391150
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+ "id": "D5.08",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "D5.08",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D5.08.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a mild warning] [clears throat] Kid, you're humming.",
+ "scene": {
+  "file": "audio/voice/source/D5.08.take1.wav",
+  "start": 0.05,
+  "end": 2.5
+ },
+ "seconds": 2.45,
+ "words": {
+  "start": 0.83,
+  "end": 2.59
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.375,
+   "end": 0.424
+  },
+  {
+   "c": " ",
+   "start": 0.75,
+   "end": 0.83
+  },
+  {
+   "c": "K",
+   "start": 0.83,
+   "end": 0.91
+  },
+  {
+   "c": "i",
+   "start": 0.91,
+   "end": 0.99
+  },
+  {
+   "c": "d",
+   "start": 0.99,
+   "end": 1.07
+  },
+  {
+   "c": ",",
+   "start": 1.07,
+   "end": 1.35
+  },
+  {
+   "c": " ",
+   "start": 1.35,
+   "end": 1.63
+  },
+  {
+   "c": "y",
+   "start": 1.63,
+   "end": 1.657
+  },
+  {
+   "c": "o",
+   "start": 1.657,
+   "end": 1.683
+  },
+  {
+   "c": "u",
+   "start": 1.683,
+   "end": 1.71
+  },
+  {
+   "c": "'",
+   "start": 1.71,
+   "end": 1.737
+  },
+  {
+   "c": "r",
+   "start": 1.737,
+   "end": 1.763
+  },
+  {
+   "c": "e",
+   "start": 1.763,
+   "end": 1.79
+  },
+  {
+   "c": " ",
+   "start": 1.79,
+   "end": 1.87
+  },
+  {
+   "c": "h",
+   "start": 1.87,
+   "end": 1.897
+  },
+  {
+   "c": "u",
+   "start": 1.897,
+   "end": 1.923
+  },
+  {
+   "c": "m",
+   "start": 1.923,
+   "end": 1.95
+  },
+  {
+   "c": "m",
+   "start": 1.95,
+   "end": 2.01
+  },
+  {
+   "c": "i",
+   "start": 2.01,
+   "end": 2.07
+  },
+  {
+   "c": "n",
+   "start": 2.07,
+   "end": 2.13
+  },
+  {
+   "c": "g",
+   "start": 2.13,
+   "end": 2.19
+  },
+  {
+   "c": ".",
+   "start": 2.19,
+   "end": 2.59
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Kid,",
+   "start": 0.83,
+   "end": 1.07
+  },
+  {
+   "w": "you're",
+   "start": 1.63,
+   "end": 1.79
+  },
+  {
+   "w": "humming.",
+   "start": 1.87,
+   "end": 2.19
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "bfc72eaa1f050543",
+  "sound": {
+   "from": 0.03,
+   "to": 2.33
+  },
+  "firstWordAfterSound": 0.8
+ }
+}

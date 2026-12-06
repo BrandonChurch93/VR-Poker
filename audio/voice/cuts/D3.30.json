@@ -1,0 +1,608 @@
+{
+ "id": "D3.30",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D3.m06",
+ "take": "rest.D3.m06.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[breezy, deciding for you] He believes me, I can tell. He's got honest eyes.",
+ "scene": {
+  "file": "audio/voice/source/rest.D3.m06.take1.wav",
+  "start": 2.13,
+  "end": 5.25
+ },
+ "seconds": 3.12,
+ "words": {
+  "start": 0.179,
+  "end": 3.07
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.121
+  },
+  {
+   "c": "H",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": "e",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.242
+  },
+  {
+   "c": "b",
+   "start": 0.242,
+   "end": 0.282
+  },
+  {
+   "c": "e",
+   "start": 0.282,
+   "end": 0.342
+  },
+  {
+   "c": "l",
+   "start": 0.342,
+   "end": 0.403
+  },
+  {
+   "c": "i",
+   "start": 0.403,
+   "end": 0.423
+  },
+  {
+   "c": "e",
+   "start": 0.423,
+   "end": 0.463
+  },
+  {
+   "c": "v",
+   "start": 0.463,
+   "end": 0.503
+  },
+  {
+   "c": "e",
+   "start": 0.503,
+   "end": 0.543
+  },
+  {
+   "c": "s",
+   "start": 0.543,
+   "end": 0.564
+  },
+  {
+   "c": " ",
+   "start": 0.564,
+   "end": 0.644
+  },
+  {
+   "c": "m",
+   "start": 0.644,
+   "end": 0.684
+  },
+  {
+   "c": "e",
+   "start": 0.684,
+   "end": 0.705
+  },
+  {
+   "c": ",",
+   "start": 0.705,
+   "end": 0.705
+  },
+  {
+   "c": " ",
+   "start": 0.705,
+   "end": 1.006
+  },
+  {
+   "c": "I",
+   "start": 1.006,
+   "end": 1.027
+  },
+  {
+   "c": " ",
+   "start": 1.027,
+   "end": 1.107
+  },
+  {
+   "c": "c",
+   "start": 1.107,
+   "end": 1.167
+  },
+  {
+   "c": "a",
+   "start": 1.167,
+   "end": 1.188
+  },
+  {
+   "c": "n",
+   "start": 1.188,
+   "end": 1.208
+  },
+  {
+   "c": " ",
+   "start": 1.208,
+   "end": 1.308
+  },
+  {
+   "c": "t",
+   "start": 1.308,
+   "end": 1.389
+  },
+  {
+   "c": "e",
+   "start": 1.389,
+   "end": 1.409
+  },
+  {
+   "c": "l",
+   "start": 1.409,
+   "end": 1.49
+  },
+  {
+   "c": "l",
+   "start": 1.49,
+   "end": 1.51
+  },
+  {
+   "c": ".",
+   "start": 1.51,
+   "end": 1.51
+  },
+  {
+   "c": " ",
+   "start": 1.51,
+   "end": 1.852
+  },
+  {
+   "c": "H",
+   "start": 1.852,
+   "end": 1.892
+  },
+  {
+   "c": "e",
+   "start": 1.892,
+   "end": 1.953
+  },
+  {
+   "c": "'",
+   "start": 1.953,
+   "end": 1.973
+  },
+  {
+   "c": "s",
+   "start": 1.973,
+   "end": 2.013
+  },
+  {
+   "c": " ",
+   "start": 2.013,
+   "end": 2.053
+  },
+  {
+   "c": "g",
+   "start": 2.053,
+   "end": 2.114
+  },
+  {
+   "c": "o",
+   "start": 2.114,
+   "end": 2.174
+  },
+  {
+   "c": "t",
+   "start": 2.174,
+   "end": 2.194
+  },
+  {
+   "c": " ",
+   "start": 2.194,
+   "end": 2.254
+  },
+  {
+   "c": "h",
+   "start": 2.254,
+   "end": 2.315
+  },
+  {
+   "c": "o",
+   "start": 2.315,
+   "end": 2.355
+  },
+  {
+   "c": "n",
+   "start": 2.355,
+   "end": 2.415
+  },
+  {
+   "c": "e",
+   "start": 2.415,
+   "end": 2.436
+  },
+  {
+   "c": "s",
+   "start": 2.436,
+   "end": 2.496
+  },
+  {
+   "c": "t",
+   "start": 2.496,
+   "end": 2.536
+  },
+  {
+   "c": " ",
+   "start": 2.536,
+   "end": 2.738
+  },
+  {
+   "c": "e",
+   "start": 2.738,
+   "end": 2.758
+  },
+  {
+   "c": "y",
+   "start": 2.758,
+   "end": 2.798
+  },
+  {
+   "c": "e",
+   "start": 2.798,
+   "end": 2.878
+  },
+  {
+   "c": "s",
+   "start": 2.878,
+   "end": 2.899
+  },
+  {
+   "c": ".",
+   "start": 2.899,
+   "end": 2.899
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He",
+   "start": 0.121,
+   "end": 0.161
+  },
+  {
+   "w": "believes",
+   "start": 0.242,
+   "end": 0.564
+  },
+  {
+   "w": "me,",
+   "start": 0.644,
+   "end": 0.705
+  },
+  {
+   "w": "I",
+   "start": 1.006,
+   "end": 1.027
+  },
+  {
+   "w": "can",
+   "start": 1.107,
+   "end": 1.208
+  },
+  {
+   "w": "tell.",
+   "start": 1.308,
+   "end": 1.51
+  },
+  {
+   "w": "He's",
+   "start": 1.852,
+   "end": 2.013
+  },
+  {
+   "w": "got",
+   "start": 2.053,
+   "end": 2.194
+  },
+  {
+   "w": "honest",
+   "start": 2.254,
+   "end": 2.536
+  },
+  {
+   "w": "eyes.",
+   "start": 2.738,
+   "end": 2.899
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "88f3dc8fd5f042aa",
+  "sound": {
+   "from": 0.03,
+   "to": 3
+  },
+  "firstWordAfterSound": 0.091,
+  "movedBy": {
+   "start": {
+    "w": "eyes.",
+    "by": 0.148,
+    "timing": 2.59,
+    "tool": 2.738
+   },
+   "end": {
+    "w": "tell.",
+    "by": 0.28,
+    "timing": 1.79,
+    "tool": 1.51
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.167,
+   "end": 0.179
+  },
+  {
+   "c": "H",
+   "start": 0.179,
+   "end": 0.184
+  },
+  {
+   "c": "e",
+   "start": 0.184,
+   "end": 0.19
+  },
+  {
+   "c": " ",
+   "start": 0.19,
+   "end": 0.31
+  },
+  {
+   "c": "b",
+   "start": 0.31,
+   "end": 0.334
+  },
+  {
+   "c": "e",
+   "start": 0.334,
+   "end": 0.358
+  },
+  {
+   "c": "l",
+   "start": 0.358,
+   "end": 0.382
+  },
+  {
+   "c": "i",
+   "start": 0.382,
+   "end": 0.406
+  },
+  {
+   "c": "e",
+   "start": 0.406,
+   "end": 0.43
+  },
+  {
+   "c": "v",
+   "start": 0.43,
+   "end": 0.483
+  },
+  {
+   "c": "e",
+   "start": 0.483,
+   "end": 0.537
+  },
+  {
+   "c": "s",
+   "start": 0.537,
+   "end": 0.59
+  },
+  {
+   "c": " ",
+   "start": 0.59,
+   "end": 0.67
+  },
+  {
+   "c": "m",
+   "start": 0.67,
+   "end": 0.71
+  },
+  {
+   "c": "e",
+   "start": 0.71,
+   "end": 0.75
+  },
+  {
+   "c": ",",
+   "start": 0.75,
+   "end": 0.91
+  },
+  {
+   "c": " ",
+   "start": 0.91,
+   "end": 1.07
+  },
+  {
+   "c": "I",
+   "start": 1.07,
+   "end": 1.123
+  },
+  {
+   "c": " ",
+   "start": 1.123,
+   "end": 1.177
+  },
+  {
+   "c": "c",
+   "start": 1.177,
+   "end": 1.194
+  },
+  {
+   "c": "a",
+   "start": 1.194,
+   "end": 1.212
+  },
+  {
+   "c": "n",
+   "start": 1.212,
+   "end": 1.23
+  },
+  {
+   "c": " ",
+   "start": 1.23,
+   "end": 1.31
+  },
+  {
+   "c": "t",
+   "start": 1.31,
+   "end": 1.43
+  },
+  {
+   "c": "e",
+   "start": 1.43,
+   "end": 1.55
+  },
+  {
+   "c": "l",
+   "start": 1.55,
+   "end": 1.67
+  },
+  {
+   "c": "l",
+   "start": 1.67,
+   "end": 1.79
+  },
+  {
+   "c": ".",
+   "start": 1.79,
+   "end": 1.817
+  },
+  {
+   "c": " ",
+   "start": 1.817,
+   "end": 1.843
+  },
+  {
+   "c": "H",
+   "start": 1.843,
+   "end": 1.857
+  },
+  {
+   "c": "e",
+   "start": 1.857,
+   "end": 1.87
+  },
+  {
+   "c": "'",
+   "start": 1.87,
+   "end": 1.95
+  },
+  {
+   "c": "s",
+   "start": 1.95,
+   "end": 2.03
+  },
+  {
+   "c": " ",
+   "start": 2.03,
+   "end": 2.11
+  },
+  {
+   "c": "g",
+   "start": 2.11,
+   "end": 2.137
+  },
+  {
+   "c": "o",
+   "start": 2.137,
+   "end": 2.163
+  },
+  {
+   "c": "t",
+   "start": 2.163,
+   "end": 2.19
+  },
+  {
+   "c": " ",
+   "start": 2.19,
+   "end": 2.27
+  },
+  {
+   "c": "h",
+   "start": 2.27,
+   "end": 2.39
+  },
+  {
+   "c": "o",
+   "start": 2.39,
+   "end": 2.414
+  },
+  {
+   "c": "n",
+   "start": 2.414,
+   "end": 2.438
+  },
+  {
+   "c": "e",
+   "start": 2.438,
+   "end": 2.462
+  },
+  {
+   "c": "s",
+   "start": 2.462,
+   "end": 2.486
+  },
+  {
+   "c": "t",
+   "start": 2.486,
+   "end": 2.51
+  },
+  {
+   "c": " ",
+   "start": 2.51,
+   "end": 2.59
+  },
+  {
+   "c": "e",
+   "start": 2.59,
+   "end": 2.67
+  },
+  {
+   "c": "y",
+   "start": 2.67,
+   "end": 2.75
+  },
+  {
+   "c": "e",
+   "start": 2.75,
+   "end": 2.83
+  },
+  {
+   "c": "s",
+   "start": 2.83,
+   "end": 2.91
+  },
+  {
+   "c": ".",
+   "start": 2.91,
+   "end": 3.07
+  }
+ ]
+}

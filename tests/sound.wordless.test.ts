@@ -155,7 +155,7 @@ describe("the words heard in a cut sent with no word (kit/addenda/013, section 3
 });
 
 describe("the laugh's marks as kit/addenda/013 gives them", () => {
-  it("one unbroken run of at least 0.3 s, no silence of 0.3 s or more inside, no longer than 4 s", () => {
+  it("no silence of 0.3 s or more inside, no longer than 4 s; the run, 0.3 s in the addendum, is 0.8 s by Brandon's word of Dec 4, 2026, and the cut at least 1.2 s", () => {
     expect(NOTE_MARKS.laugh).toEqual({ runMinSeconds: 0.3, silenceMaxSeconds: 0.3, maxSeconds: 4 });
     expect(NOTE_MARKS).toMatchObject({ runSliceSeconds: 0.01, runWithinDb: 25, runJoinSeconds: 0.15 });
     // three beats with dips of 0.1 s: one run; passes all three
@@ -167,6 +167,11 @@ describe("the laugh's marks as kit/addenda/013 gives them", () => {
     // a long first run, then a silence of 0.3 s before a last small sound: the silence fails alone
     const tail = signal(2.4, [[0.1, 1.3], [1.6, 1.7]]);
     expect(marksLaugh(tail, rate).map((l: { pass: boolean }) => l.pass)).toEqual([true, false, true]);
+    // The take of Dec 2 (peanut.note.wordless): runs of 0.52 s at the longest. It passed the run of 0.3 s; it misses 0.8 s.
+    const dec2 = signal(2.4, [[0.1, 0.62], [0.8, 1.2], [1.4, 1.8]]);
+    expect(marksLaugh(dec2, rate).map((l: { pass: boolean }) => l.pass)).toEqual([false, true, true]);
+    // A cut under 1.2 s misses the length.
+    expect(marksLaugh(signal(1.1, [[0.05, 1.0]]), rate).map((l: { pass: boolean }) => l.pass)).toEqual([true, true, false]);
   });
   it("on the cuts the addendum names, by this machine's measure", () => {
     const read = (id: string) => {

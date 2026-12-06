@@ -1,0 +1,7 @@
+{
+  "tool": "npx tsx pipeline/look/bench/hands_tools/knock_grid.ts --out knock_grid_rule_mended.json",
+  "commit": "112738b7e016f2b989650b101d6d1230bb48ee67",
+  "changes": 0,
+  "commitIs": "a scratch merge, not pushed: origin/agent/whole-game eb692fe335ba355feb6623ae75192f12165e7411 with agent/blender-hands 911e1ee30fc7de9e2bacf29d2e3f1c815df004e1; one conflict, a comment in tests/table.hands.test.ts, the join's side taken",
+  "seed": 14
+}

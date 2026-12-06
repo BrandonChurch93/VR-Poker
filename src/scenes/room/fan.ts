@@ -90,6 +90,26 @@ export const buildFanRodGeometry = (tier: Tier): THREE.BufferGeometry => {
   rod.dispose();
   collar.dispose();
   if (!merged) throw new Error("room: failed to merge fan rod geometry");
+  if (tier === "rough") {
+    // B599 rough-tier draw budget: fold stationary pull chain + tassel into `room.fan` (-1 draw, 0 visual loss).
+    const rodNonIdx = merged.index ? merged.toNonIndexed() : merged.clone();
+    merged.dispose();
+    rodNonIdx.deleteAttribute("aRodPart");
+    const rodCount = rodNonIdx.getAttribute("position").count;
+    const rodPart = new Float32Array(rodCount);
+    rodPart.fill(-1);
+    rodNonIdx.setAttribute("aTasselPart", new THREE.BufferAttribute(rodPart, 1));
+    const tasselRaw = buildFanTasselGeometry(tier);
+    const tasselNonIdx = tasselRaw.index ? tasselRaw.toNonIndexed() : tasselRaw;
+    if (tasselNonIdx !== tasselRaw) tasselRaw.dispose();
+    const combined = mergeGeometries([rodNonIdx, tasselNonIdx], false);
+    rodNonIdx.dispose();
+    tasselNonIdx.dispose();
+    if (!combined) throw new Error("room: failed to merge rough fan rod + tassel geometry");
+    combined.computeBoundingBox();
+    combined.computeBoundingSphere();
+    return combined;
+  }
   merged.computeBoundingBox();
   merged.computeBoundingSphere();
   return merged;
@@ -573,6 +593,70 @@ export const fanRodMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
   material.onBeforeCompile = (shader, renderer) => {
     baseCompile(shader, renderer);
     Object.assign(shader.uniforms, extra);
+    if (tier === "rough") {
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", `#include <common>\nattribute float aTasselPart;\nvarying float vTasselPart;`)
+        .replace("#include <begin_vertex>", `#include <begin_vertex>\nvTasselPart = aTasselPart;`);
+      shader.fragmentShader = shader.fragmentShader
+        .replace("#include <common>", `#include <common>\nuniform float uFanLampLevel;\nvarying float vTasselPart;`)
+        .replace(
+          "#include <roughnessmap_fragment>",
+          `  if (vTasselPart > -0.5) {
+    float tId = floor(vTasselPart + 0.5);
+    if (tId < 0.5) {
+      diffuseColor.rgb = vec3(0.24, 0.16, 0.13);
+    } else {
+      diffuseColor.rgb = vec3(0.24, 0.115, 0.095);
+    }
+  }
+#include <roughnessmap_fragment>
+  if (vTasselPart > -0.5) {
+    roughnessFactor = floor(vTasselPart + 0.5) < 0.5 ? 0.34 : 0.50;
+  }`,
+        )
+        .replace(
+          "#include <metalnessmap_fragment>",
+          `#include <metalnessmap_fragment>
+  if (vTasselPart > -0.5) {
+    metalnessFactor = floor(vTasselPart + 0.5) < 0.5 ? 0.60 : 0.06;
+  }`,
+        )
+        .replace("#include <lights_fragment_begin>", FAN_LIGHTS_BEGIN_NO_NEON)
+        .replace(
+          "#include <lights_fragment_end>\n#endif",
+          `#include <lights_fragment_end>
+#endif
+  if (flagged < 0.5 && uFanLampLevel > 0.001) {
+    vec3 nV = normalize(normal);
+    if (!gl_FrontFacing) nV = -nV;
+    vec3 toEyeV = normalize(vViewPosition);
+    if (vTasselPart > -0.5) {
+      float tIdL = floor(vTasselPart + 0.5);
+      vec3 toLampV = normalize((viewMatrix * vec4(0.0, 1.58, 0.0, 1.0)).xyz + vViewPosition);
+      vec3 halfLamp = normalize(toLampV + toEyeV);
+      float wrap = 0.45 + 0.55 * max(dot(nV, toLampV), 0.0);
+      if (tIdL < 0.5) {
+        reflectedLight.indirectDiffuse += vec3(0.048, 0.032, 0.026) * wrap * uFanLampLevel;
+      } else {
+        float spec = pow(max(dot(nV, halfLamp), 0.0), 14.0) * 0.12;
+        reflectedLight.indirectDiffuse += vec3(0.088, 0.044, 0.036) * wrap * uFanLampLevel;
+        reflectedLight.directSpecular += vec3(0.45, 0.22, 0.18) * spec * uFanLampLevel;
+      }
+    } else {
+      vec3 toLampV = normalize((viewMatrix * vec4(0.0, 1.62, 0.0, 1.0)).xyz + vViewPosition);
+      vec3 toUpperV = normalize((viewMatrix * vec4(0.25, 2.30, -0.35, 1.0)).xyz + vViewPosition);
+      vec3 halfLamp = normalize(toLampV + toEyeV);
+      vec3 halfUpper = normalize(toUpperV + toEyeV);
+      float ndl = max(dot(nV, toLampV), 0.0);
+      float spec = pow(max(dot(nV, halfLamp), 0.0), 18.0) * 0.95 + pow(max(dot(nV, halfUpper), 0.0), 26.0) * 0.55;
+      float wrap = 0.38 + 0.62 * max(dot(nV, toLampV), 0.0);
+      reflectedLight.indirectDiffuse += vec3(0.11, 0.075, 0.062) * wrap * uFanLampLevel;
+      reflectedLight.directSpecular += vec3(1.15, 0.90, 0.76) * (spec + 0.16 * ndl) * uFanLampLevel;
+    }
+  }`,
+        );
+      return;
+    }
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>\nuniform float uFanLampLevel;`)
       .replace("#include <lights_fragment_begin>", FAN_LIGHTS_BEGIN_NO_NEON)
@@ -597,7 +681,7 @@ export const fanRodMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.fan.rod.v5";
+  material.customProgramCacheKey = () => (tier === "rough" ? "world.room.fan.rod.rough.v6" : "world.room.fan.rod.v5");
   return material;
 };
 

@@ -1,0 +1,138 @@
+{
+ "id": "B6.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B6.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B6.04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, patience thinning] Today, new guy.",
+ "scene": {
+  "file": "audio/voice/source/B6.04.take1.wav",
+  "start": 0.06,
+  "end": 1.92
+ },
+ "seconds": 1.86,
+ "words": {
+  "start": 0.02,
+  "end": 1.86
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.013,
+   "end": 0.02
+  },
+  {
+   "c": "T",
+   "start": 0.02,
+   "end": 0.116
+  },
+  {
+   "c": "o",
+   "start": 0.116,
+   "end": 0.212
+  },
+  {
+   "c": "d",
+   "start": 0.212,
+   "end": 0.308
+  },
+  {
+   "c": "a",
+   "start": 0.308,
+   "end": 0.404
+  },
+  {
+   "c": "y",
+   "start": 0.404,
+   "end": 0.5
+  },
+  {
+   "c": ",",
+   "start": 0.5,
+   "end": 0.74
+  },
+  {
+   "c": " ",
+   "start": 0.74,
+   "end": 0.98
+  },
+  {
+   "c": "n",
+   "start": 0.98,
+   "end": 1.033
+  },
+  {
+   "c": "e",
+   "start": 1.033,
+   "end": 1.087
+  },
+  {
+   "c": "w",
+   "start": 1.087,
+   "end": 1.14
+  },
+  {
+   "c": " ",
+   "start": 1.14,
+   "end": 1.22
+  },
+  {
+   "c": "g",
+   "start": 1.22,
+   "end": 1.38
+  },
+  {
+   "c": "u",
+   "start": 1.38,
+   "end": 1.46
+  },
+  {
+   "c": "y",
+   "start": 1.46,
+   "end": 1.54
+  },
+  {
+   "c": ".",
+   "start": 1.54,
+   "end": 1.86
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Today,",
+   "start": 0.02,
+   "end": 0.5
+  },
+  {
+   "w": "new",
+   "start": 0.98,
+   "end": 1.14
+  },
+  {
+   "w": "guy.",
+   "start": 1.22,
+   "end": 1.54
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"guy.\" (score 0, at 1.476 to 1.537 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a8865dc2c20b9a84",
+  "sound": {
+   "from": 0.03,
+   "to": 1.63
+  },
+  "firstWordAfterSound": -0.01
+ }
+}

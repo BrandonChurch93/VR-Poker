@@ -1,0 +1,935 @@
+{
+ "tier": "rough",
+ "preset": "hand.before-draw",
+ "takeSha256": "0530d12e600f11eb7171fdc4c60da9956d1f0c1540852589ac2352e6e3e75baa",
+ "seed": 1987,
+ "frame": 33,
+ "view": "room.v1",
+ "lamp": {
+  "at": [
+   0,
+   1.61,
+   0
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "coneDegrees": 38,
+  "shadowFocus": 0.95,
+  "shadowCamera": {
+   "fovDegrees": 72.2,
+   "halfDegrees": 36.1,
+   "cornerHalfDegrees": 45.9,
+   "aspect": 1,
+   "near": 0.05,
+   "far": 7,
+   "layersMask": 1
+  },
+  "castShadow": true,
+  "strength": 4.107
+ },
+ "men": {
+  "sal": {
+   "top": "sal.built",
+   "mount": "sal_head_mount",
+   "head": {
+    "shapes": 9,
+    "cast": 9,
+    "inBox": 1,
+    "drawnInShadowPass": 1
+   },
+   "body": {
+    "shapes": 10,
+    "cast": 10,
+    "inBox": 9,
+    "drawnInShadowPass": 10
+   },
+   "headShapes": [
+    {
+     "mesh": "head",
+     "skinned": false,
+     "triangles": 8081,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      -0.02,
+      1.229,
+      -0.804
+     ],
+     "ballRadiusM": 0.461,
+     "fromLampM": 0.89,
+     "offTheLampsAxisDegrees": 64.7,
+     "ballHalfWidthDegrees": 31.2
+    },
+    {
+     "mesh": "cigar_1",
+     "skinned": false,
+     "triangles": 414,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.151,
+      1.187,
+      -0.71
+     ],
+     "ballRadiusM": 0.091,
+     "fromLampM": 0.84,
+     "offTheLampsAxisDegrees": 59.8,
+     "ballHalfWidthDegrees": 6.2
+    },
+    {
+     "mesh": "cigar_2",
+     "skinned": false,
+     "triangles": 320,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.129,
+      1.189,
+      -0.71
+     ],
+     "ballRadiusM": 0.036,
+     "fromLampM": 0.835,
+     "offTheLampsAxisDegrees": 59.8,
+     "ballHalfWidthDegrees": 2.5
+    },
+    {
+     "mesh": "cigar_3",
+     "skinned": false,
+     "triangles": 224,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.229,
+      1.18,
+      -0.712
+     ],
+     "ballRadiusM": 0.026,
+     "fromLampM": 0.863,
+     "offTheLampsAxisDegrees": 60.1,
+     "ballHalfWidthDegrees": 1.7
+    },
+    {
+     "mesh": "cigar_4",
+     "skinned": false,
+     "triangles": 192,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.223,
+      1.181,
+      -0.712
+     ],
+     "ballRadiusM": 0.032,
+     "fromLampM": 0.861,
+     "offTheLampsAxisDegrees": 60.1,
+     "ballHalfWidthDegrees": 2.1
+    },
+    {
+     "mesh": "eyeball_L_1",
+     "skinned": false,
+     "triangles": 552,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.092,
+      1.304,
+      -0.742
+     ],
+     "ballRadiusM": 0.057,
+     "fromLampM": 0.808,
+     "offTheLampsAxisDegrees": 67.7,
+     "ballHalfWidthDegrees": 4.1
+    },
+    {
+     "mesh": "eyeball_L_2",
+     "skinned": false,
+     "triangles": 216,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.118,
+      1.302,
+      -0.721
+     ],
+     "ballRadiusM": 0.016,
+     "fromLampM": 0.792,
+     "offTheLampsAxisDegrees": 67.2,
+     "ballHalfWidthDegrees": 1.1
+    },
+    {
+     "mesh": "eyeball_R_1",
+     "skinned": false,
+     "triangles": 552,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.001,
+      1.299,
+      -0.678
+     ],
+     "ballRadiusM": 0.057,
+     "fromLampM": 0.745,
+     "offTheLampsAxisDegrees": 65.4,
+     "ballHalfWidthDegrees": 4.4
+    },
+    {
+     "mesh": "eyeball_R_2",
+     "skinned": false,
+     "triangles": 216,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.028,
+      1.298,
+      -0.658
+     ],
+     "ballRadiusM": 0.016,
+     "fromLampM": 0.729,
+     "offTheLampsAxisDegrees": 64.6,
+     "ballHalfWidthDegrees": 1.2
+    }
+   ],
+   "bodyShapes": [
+    {
+     "mesh": "sal_body",
+     "skinned": true,
+     "triangles": 1512,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      0.096,
+      0.825,
+      -0.587
+     ],
+     "ballRadiusM": 0.402,
+     "fromLampM": 0.985,
+     "offTheLampsAxisDegrees": 37.1,
+     "ballHalfWidthDegrees": 24.1
+    },
+    {
+     "mesh": "sal_buttons",
+     "skinned": true,
+     "triangles": 390,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      0.035,
+      0.742,
+      -0.593
+     ],
+     "ballRadiusM": 0.361,
+     "fromLampM": 1.052,
+     "offTheLampsAxisDegrees": 34.4,
+     "ballHalfWidthDegrees": 20.1
+    },
+    {
+     "mesh": "sal_jacket",
+     "skinned": true,
+     "triangles": 6132,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      0,
+      0.638,
+      -0.861
+     ],
+     "ballRadiusM": 0.582,
+     "fromLampM": 1.299,
+     "offTheLampsAxisDegrees": 41.5,
+     "ballHalfWidthDegrees": 26.6
+    },
+    {
+     "mesh": "sal_pocket_square",
+     "skinned": true,
+     "triangles": 284,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      0.309,
+      0.92,
+      -0.723
+     ],
+     "ballRadiusM": 0.05,
+     "fromLampM": 1.046,
+     "offTheLampsAxisDegrees": 48.7,
+     "ballHalfWidthDegrees": 2.7
+    },
+    {
+     "mesh": "sal_ring",
+     "skinned": true,
+     "triangles": 64,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      -0.167,
+      0.812,
+      -0.41
+     ],
+     "ballRadiusM": 0.03,
+     "fromLampM": 0.912,
+     "offTheLampsAxisDegrees": 29,
+     "ballHalfWidthDegrees": 1.9
+    },
+    {
+     "mesh": "sal_shirt",
+     "skinned": true,
+     "triangles": 6716,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      0.035,
+      0.866,
+      -0.69
+     ],
+     "ballRadiusM": 0.402,
+     "fromLampM": 1.015,
+     "offTheLampsAxisDegrees": 42.8,
+     "ballHalfWidthDegrees": 23.3
+    },
+    {
+     "mesh": "sal_shoes",
+     "skinned": true,
+     "triangles": 640,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      0.053,
+      0.208,
+      -0.556
+     ],
+     "ballRadiusM": 0.339,
+     "fromLampM": 1.51,
+     "offTheLampsAxisDegrees": 21.7,
+     "ballHalfWidthDegrees": 13
+    },
+    {
+     "mesh": "sal_tie",
+     "skinned": true,
+     "triangles": 1344,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      0.034,
+      0.949,
+      -0.652
+     ],
+     "ballRadiusM": 0.175,
+     "fromLampM": 0.929,
+     "offTheLampsAxisDegrees": 44.6,
+     "ballHalfWidthDegrees": 10.9
+    },
+    {
+     "mesh": "sal_trousers",
+     "skinned": true,
+     "triangles": 1144,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      0.04,
+      0.564,
+      -0.835
+     ],
+     "ballRadiusM": 0.503,
+     "fromLampM": 1.339,
+     "offTheLampsAxisDegrees": 38.6,
+     "ballHalfWidthDegrees": 22
+    },
+    {
+     "mesh": "sal_waistcoat",
+     "skinned": true,
+     "triangles": 928,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      0.087,
+      0.759,
+      -0.686
+     ],
+     "ballRadiusM": 0.471,
+     "fromLampM": 1.097,
+     "offTheLampsAxisDegrees": 39.1,
+     "ballHalfWidthDegrees": 25.5
+    }
+   ]
+  },
+  "vince": {
+   "top": "vince.built",
+   "mount": "vince_head_mount",
+   "head": {
+    "shapes": 4,
+    "cast": 1,
+    "inBox": 0,
+    "drawnInShadowPass": 0
+   },
+   "body": {
+    "shapes": 4,
+    "cast": 2,
+    "inBox": 4,
+    "drawnInShadowPass": 2
+   },
+   "headShapes": [
+    {
+     "mesh": "head",
+     "skinned": false,
+     "triangles": 12892,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      -0.807,
+      1.306,
+      0
+     ],
+     "ballRadiusM": 0.391,
+     "fromLampM": 0.863,
+     "offTheLampsAxisDegrees": 69.4,
+     "ballHalfWidthDegrees": 27
+    },
+    {
+     "mesh": "eyeball_L",
+     "skinned": false,
+     "triangles": 456,
+     "visible": true,
+     "layers": true,
+     "castShadow": false,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      -0.741,
+      1.336,
+      -0.049
+     ],
+     "ballRadiusM": 0.049,
+     "fromLampM": 0.792,
+     "offTheLampsAxisDegrees": 69.8,
+     "ballHalfWidthDegrees": 3.6
+    },
+    {
+     "mesh": "eyeball_R",
+     "skinned": false,
+     "triangles": 456,
+     "visible": true,
+     "layers": true,
+     "castShadow": false,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      -0.743,
+      1.336,
+      0.052
+     ],
+     "ballRadiusM": 0.049,
+     "fromLampM": 0.794,
+     "offTheLampsAxisDegrees": 69.8,
+     "ballHalfWidthDegrees": 3.6
+    },
+    {
+     "mesh": "toothpick",
+     "skinned": false,
+     "triangles": 60,
+     "visible": true,
+     "layers": true,
+     "castShadow": false,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      -0.676,
+      1.219,
+      -0.037
+     ],
+     "ballRadiusM": 0.033,
+     "fromLampM": 0.782,
+     "offTheLampsAxisDegrees": 60,
+     "ballHalfWidthDegrees": 2.4
+    }
+   ],
+   "bodyShapes": [
+    {
+     "mesh": "vince_body",
+     "skinned": true,
+     "triangles": 6420,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      -0.59,
+      0.662,
+      -0.038
+     ],
+     "ballRadiusM": 0.708,
+     "fromLampM": 1.118,
+     "offTheLampsAxisDegrees": 31.9,
+     "ballHalfWidthDegrees": 39.3
+    },
+    {
+     "mesh": "vince_jacket",
+     "skinned": true,
+     "triangles": 3508,
+     "visible": true,
+     "layers": true,
+     "castShadow": false,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      -0.838,
+      0.733,
+      -0.055
+     ],
+     "ballRadiusM": 0.457,
+     "fromLampM": 1.214,
+     "offTheLampsAxisDegrees": 43.8,
+     "ballHalfWidthDegrees": 22.1
+    },
+    {
+     "mesh": "vince.prop.cards",
+     "skinned": false,
+     "triangles": 60,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      -0.537,
+      0.861,
+      -0.118
+     ],
+     "ballRadiusM": 0.073,
+     "fromLampM": 0.929,
+     "offTheLampsAxisDegrees": 36.3,
+     "ballHalfWidthDegrees": 4.5
+    },
+    {
+     "mesh": "vince.prop.glassWall",
+     "skinned": false,
+     "triangles": 152,
+     "visible": true,
+     "layers": true,
+     "castShadow": false,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      -0.335,
+      0.783,
+      -0.158
+     ],
+     "ballRadiusM": 0.056,
+     "fromLampM": 0.906,
+     "offTheLampsAxisDegrees": 24.1,
+     "ballHalfWidthDegrees": 3.5
+    }
+   ]
+  },
+  "donnie": {
+   "top": "donnie.built",
+   "mount": "donnie_head_mount",
+   "head": {
+    "shapes": 11,
+    "cast": 11,
+    "inBox": 0,
+    "drawnInShadowPass": 0
+   },
+   "body": {
+    "shapes": 4,
+    "cast": 2,
+    "inBox": 4,
+    "drawnInShadowPass": 2
+   },
+   "headShapes": [
+    {
+     "mesh": "brow_L",
+     "skinned": false,
+     "triangles": 88,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.708,
+      1.258,
+      0.05
+     ],
+     "ballRadiusM": 0.066,
+     "fromLampM": 0.793,
+     "offTheLampsAxisDegrees": 63.6,
+     "ballHalfWidthDegrees": 4.8
+    },
+    {
+     "mesh": "brow_R",
+     "skinned": false,
+     "triangles": 88,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.708,
+      1.258,
+      -0.052
+     ],
+     "ballRadiusM": 0.066,
+     "fromLampM": 0.792,
+     "offTheLampsAxisDegrees": 63.6,
+     "ballHalfWidthDegrees": 4.8
+    },
+    {
+     "mesh": "eyeball_L",
+     "skinned": false,
+     "triangles": 216,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.732,
+      1.241,
+      0.045
+     ],
+     "ballRadiusM": 0.041,
+     "fromLampM": 0.821,
+     "offTheLampsAxisDegrees": 63.3,
+     "ballHalfWidthDegrees": 2.9
+    },
+    {
+     "mesh": "eyeball_R",
+     "skinned": false,
+     "triangles": 216,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.732,
+      1.241,
+      -0.047
+     ],
+     "ballRadiusM": 0.041,
+     "fromLampM": 0.821,
+     "offTheLampsAxisDegrees": 63.3,
+     "ballHalfWidthDegrees": 2.9
+    },
+    {
+     "mesh": "fringe",
+     "skinned": false,
+     "triangles": 240,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.678,
+      1.323,
+      0
+     ],
+     "ballRadiusM": 0.094,
+     "fromLampM": 0.736,
+     "offTheLampsAxisDegrees": 67.1,
+     "ballHalfWidthDegrees": 7.3
+    },
+    {
+     "mesh": "gums",
+     "skinned": false,
+     "triangles": 1200,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.759,
+      1.154,
+      -0.001
+     ],
+     "ballRadiusM": 0.12,
+     "fromLampM": 0.885,
+     "offTheLampsAxisDegrees": 59,
+     "ballHalfWidthDegrees": 7.8
+    },
+    {
+     "mesh": "hair",
+     "skinned": false,
+     "triangles": 2049,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.838,
+      1.296,
+      -0.001
+     ],
+     "ballRadiusM": 0.265,
+     "fromLampM": 0.895,
+     "offTheLampsAxisDegrees": 69.5,
+     "ballHalfWidthDegrees": 17.2
+    },
+    {
+     "mesh": "head",
+     "skinned": false,
+     "triangles": 9504,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.811,
+      1.242,
+      -0.002
+     ],
+     "ballRadiusM": 0.352,
+     "fromLampM": 0.89,
+     "offTheLampsAxisDegrees": 65.6,
+     "ballHalfWidthDegrees": 23.3
+    },
+    {
+     "mesh": "mustache",
+     "skinned": false,
+     "triangles": 240,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.727,
+      1.148,
+      -0.001
+     ],
+     "ballRadiusM": 0.093,
+     "fromLampM": 0.862,
+     "offTheLampsAxisDegrees": 57.6,
+     "ballHalfWidthDegrees": 6.2
+    },
+    {
+     "mesh": "teeth_lower",
+     "skinned": false,
+     "triangles": 520,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.762,
+      1.142,
+      -0.001
+     ],
+     "ballRadiusM": 0.107,
+     "fromLampM": 0.894,
+     "offTheLampsAxisDegrees": 58.4,
+     "ballHalfWidthDegrees": 6.9
+    },
+    {
+     "mesh": "teeth_upper",
+     "skinned": false,
+     "triangles": 522,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": false,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.75,
+      1.169,
+      -0.001
+     ],
+     "ballRadiusM": 0.059,
+     "fromLampM": 0.87,
+     "offTheLampsAxisDegrees": 59.5,
+     "ballHalfWidthDegrees": 3.9
+    }
+   ],
+   "bodyShapes": [
+    {
+     "mesh": "donnie_body",
+     "skinned": true,
+     "triangles": 8436,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      0.606,
+      0.631,
+      0.045
+     ],
+     "ballRadiusM": 0.75,
+     "fromLampM": 1.153,
+     "offTheLampsAxisDegrees": 31.8,
+     "ballHalfWidthDegrees": 40.6
+    },
+    {
+     "mesh": "donnie_sleeves",
+     "skinned": true,
+     "triangles": 1444,
+     "visible": true,
+     "layers": true,
+     "castShadow": false,
+     "frustumCulled": false,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.792,
+      0.974,
+      0.048
+     ],
+     "ballRadiusM": 0.48,
+     "fromLampM": 1.016,
+     "offTheLampsAxisDegrees": 51.3,
+     "ballHalfWidthDegrees": 28.2
+    },
+    {
+     "mesh": "donnie_cards",
+     "skinned": false,
+     "triangles": 80,
+     "visible": true,
+     "layers": true,
+     "castShadow": true,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": true,
+     "ballMiddle": [
+      0.455,
+      0.869,
+      0.182
+     ],
+     "ballRadiusM": 0.067,
+     "fromLampM": 0.888,
+     "offTheLampsAxisDegrees": 33.5,
+     "ballHalfWidthDegrees": 4.3
+    },
+    {
+     "mesh": "donnie_glass",
+     "skinned": false,
+     "triangles": 181,
+     "visible": true,
+     "layers": true,
+     "castShadow": false,
+     "frustumCulled": true,
+     "inTheShadowCamerasBox": true,
+     "drawnInShadowPass": false,
+     "ballMiddle": [
+      0.396,
+      0.781,
+      -0.144
+     ],
+     "ballRadiusM": 0.055,
+     "fromLampM": 0.93,
+     "offTheLampsAxisDegrees": 27,
+     "ballHalfWidthDegrees": 3.4
+    }
+   ]
+  }
+ }
+}

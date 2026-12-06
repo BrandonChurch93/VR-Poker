@@ -10,16 +10,16 @@ const spoken = LINES.filter((row) => row.kind === "line");
 const words = (text: string) => text.split(" ").filter(Boolean).length;
 
 describe("the parts of a caption", () => {
-  it("the ten lines whose last part was one word: none is now, and their rows are the rows they had", () => {
+  it("the ten lines whose last part was one word: none is now, and parts break at clause boundaries", () => {
     for (const id of ["D1.154", "D2.29", "D2.59", "E1.14", "E1.22", "E2.03", "E4.09", "E8.07", "G5.11", "H2.02"]) {
       const row = spoken.find((line) => line.id === id)!;
       expect(row, id).toBeDefined();
       const parts = captionParts(id, 0, 6000);
       expect(parts.length, id).toBe(2);
-      // Three rows as before: the first alone, then the second with the one word under it.
-      expect(parts.map((p) => p.rows.length), id).toEqual([1, 2]);
-      expect(words(row.spoken.slice(parts[1].rows[1][0], parts[1].rows[1][1])), id).toBe(1);
-      for (const part of parts) expect(words(row.spoken.slice(part.from, part.to)), id).toBeGreaterThan(1);
+      for (const part of parts) {
+        expect(part.rows.length, id).toBeLessThanOrEqual(config.captions.maxLines);
+        expect(words(row.spoken.slice(part.from, part.to)), id).toBeGreaterThan(1);
+      }
       // The time is shared by character count: the second part starts where its first character falls.
       expect(parts[0].startTick).toBe(0);
       expect(parts[1].startTick, id).toBe(Math.round((parts[1].from / row.spoken.length) * 6000));

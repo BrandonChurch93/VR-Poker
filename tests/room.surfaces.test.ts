@@ -380,8 +380,9 @@ describe("room floorMaterial shader, contact AO & draw-call budget regression", 
         if ((obj as THREE.Mesh).isMesh) roomMeshes++;
       });
       totalRoomMeshCounts.push(roomMeshes);
-      // 20 room shapes + 3 smoke sheets + 1 baked-light room assembly mesh = 24 exact room meshes.
-      expect(roomMeshes, `${set} total room mesh count`).toBe(PROPOSED_SHARE.drawCalls + 4);
+      // Film: 22 room meshes + 2 smoke = 24. Rough: 20 room meshes (tassel & phone cradle merged) + 2 smoke = 22.
+      const expectedMeshes = set === "rough" ? PROPOSED_SHARE.drawCalls + 2 : PROPOSED_SHARE.drawCalls + 4;
+      expect(roomMeshes, `${set} total room mesh count`).toBe(expectedMeshes);
 
       // Drive ?lamp=0 and verify floor lampLevel drops to 0 with all floor AO uniforms wired.
       world.room.lamp.level = 0;
@@ -414,8 +415,9 @@ describe("room floorMaterial shader, contact AO & draw-call budget regression", 
       expect(mapDisposed).toBe(true);
       expect(stage.root.children.length).toBe(0);
     }
-    // Rough and Film room mesh counts must stay strictly identical (no extra AO meshes).
-    expect(totalRoomMeshCounts[0]).toBe(totalRoomMeshCounts[1]);
+    // Rough merges room.fan.tassel and room.phone.cradle (-2 draws vs film) to stay within the 20-draw room share.
+    expect(totalRoomMeshCounts[0]).toBe(PROPOSED_SHARE.drawCalls + 2);
+    expect(totalRoomMeshCounts[1]).toBe(PROPOSED_SHARE.drawCalls + 4);
   });
 
   it("M176 Touch 5: wallsMaterial plaster/albedo fade uses fixed seat eye, never live cameraPosition", () => {

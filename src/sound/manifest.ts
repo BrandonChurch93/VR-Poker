@@ -38,6 +38,12 @@ export interface WordTime {
   start: number;
   end: number;
 }
+/** A wordless sound heard before the first timed word of a line (B856 (6)). */
+export interface WordlessStart {
+  start: number;
+  end: number;
+  heard: string;
+}
 /**
  * The timing of a voice line, as the list carries it (pipeline/sound writes it; nothing is worked out
  * here). `passed`: the list's own word that the times were checked and hold. `sound`: the checked
@@ -52,6 +58,8 @@ export interface LineTiming {
   sound: { from: number; to: number } | null;
   /** Seconds from the start of the sound to the first word, or null when the list has none. */
   firstWordAfterSound: number | null;
+  /** Optional wordless sound before the first word (e.g. a laugh heard over [start, end]). */
+  wordlessStart?: WordlessStart;
   /** The words in the order they are said. Empty when the line has none or they could not be placed. */
   words: WordTime[];
 }
@@ -87,7 +95,24 @@ const readTiming = (id: string, raw: unknown, problems: string[]): LineTiming | 
     if (isObject(w) && typeof w.w === "string" && isNumber(w.start) && isNumber(w.end) && w.end >= w.start) words.push({ w: w.w, start: w.start, end: w.end });
     else problems.push(`${id}: a word without its text or its times is left out`);
   }
-  return { passed: raw.passed, state: typeof raw.state === "string" ? raw.state : "", by: typeof raw.by === "string" ? raw.by : "", sound, firstWordAfterSound: isNumber(raw.firstWordAfterSound) ? raw.firstWordAfterSound : null, words };
+  let wordlessStart: WordlessStart | undefined;
+  if (raw.wordlessStart !== undefined && raw.wordlessStart !== null) {
+    const ws = raw.wordlessStart;
+    if (isObject(ws) && isNumber(ws.start) && isNumber(ws.end) && ws.end > ws.start && ws.start >= 0 && typeof ws.heard === "string") {
+      wordlessStart = { start: ws.start, end: ws.end, heard: ws.heard };
+    } else {
+      problems.push(`${id}: a wordlessStart without valid start, end and heard is left out`);
+    }
+  }
+  return {
+    passed: raw.passed,
+    state: typeof raw.state === "string" ? raw.state : "",
+    by: typeof raw.by === "string" ? raw.by : "",
+    sound,
+    firstWordAfterSound: isNumber(raw.firstWordAfterSound) ? raw.firstWordAfterSound : null,
+    ...(wordlessStart ? { wordlessStart } : {}),
+    words,
+  };
 };
 
 /**

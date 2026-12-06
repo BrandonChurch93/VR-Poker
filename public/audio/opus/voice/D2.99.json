@@ -1,0 +1,89 @@
+{
+ "id": "D2.99",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D2.m05",
+ "take": "rest.D2.m05.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, curt] Big.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+  "start": 3.44,
+  "end": 4.19
+ },
+ "seconds": 0.75,
+ "words": {
+  "start": -0.16,
+  "end": 0.575
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.162,
+   "end": 0.162
+  },
+  {
+   "c": "B",
+   "start": 0.162,
+   "end": 0.304
+  },
+  {
+   "c": "i",
+   "start": 0.304,
+   "end": 0.365
+  },
+  {
+   "c": "g",
+   "start": 0.365,
+   "end": 0.405
+  },
+  {
+   "c": ".",
+   "start": 0.405,
+   "end": 0.405
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Big.",
+   "start": 0.162,
+   "end": 0.405
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "35cd7b8696450db3",
+  "sound": {
+   "from": 0.03,
+   "to": 0.64
+  },
+  "firstWordAfterSound": 0.132,
+  "movedBy": {
+   "start": {
+    "w": "Big.",
+    "by": 0.322,
+    "timing": -0.16,
+    "tool": 0.162
+   },
+   "end": {
+    "w": "Big.",
+    "by": 0.155,
+    "timing": 0.56,
+    "tool": 0.405
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Big."
+  ]
+ }
+}

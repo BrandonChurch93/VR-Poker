@@ -12,6 +12,9 @@ import { LINE, LINES, MOMENT, SHOP_EVENTS } from "../src/talk/data";
 import { blankView, firstNightMemory, readMemory, writeMemory, type Happening, type Said, type TableView } from "../src/talk/facts";
 import { playPaperNight } from "../src/talk/paper-night";
 import { TUNING } from "../src/talk/tuning";
+// The drawn width of a caption's row is the words' (src/ui): the talk's rows are broken by it (src/talk/captions.ts).
+import { CAPTION_MAX_ROW_CAPS } from "../src/ui/cards";
+import { measureText } from "../src/ui/lettering/lettering";
 
 const hz = config.clock.tickHz;
 const T = config.talk;
@@ -57,6 +60,27 @@ describe("caption timing without sound (kit/11-TALK.md, section 6)", () => {
       // Nothing but the spaces at the row breaks is left out.
       expect(parts.flatMap((p) => p.rows.map(([a, b]) => row.spoken.slice(a, b))).join(" ")).toBe(row.spoken);
     }
+  });
+  test("no row of any spoken line is drawn wider than the caption's row, CAPTION_MAX_ROW_CAPS capital heights, unless one word alone is wider; no part has more rows than captions.maxLines (the lead's ruling B462)", () => {
+    // The width is the drawn one: the words' own measure of the row in the one lettering, in capital heights.
+    let widest = { caps: 0, id: "" };
+    let rows = 0;
+    for (const row of LINES.filter((r) => r.kind === "line")) {
+      for (const p of captionParts(row.id, 0, sec(silentSeconds(row.id)))) {
+        expect(p.rows.length, row.id).toBeLessThanOrEqual(config.captions.maxLines);
+        for (const [a, b] of p.rows) {
+          const words = row.spoken.slice(a, b);
+          const caps = measureText(words, 100) / 100;
+          rows++;
+          if (caps > widest.caps) widest = { caps, id: row.id };
+          if (words.includes(" ")) expect(caps, `${row.id}: "${words}"`).toBeLessThanOrEqual(CAPTION_MAX_ROW_CAPS);
+        }
+      }
+    }
+    // The measure is a real one: some row of the script comes near the limit.
+    expect(rows).toBeGreaterThan(LINES.filter((r) => r.kind === "line").length - 1);
+    expect(widest.caps, widest.id).toBeGreaterThan(CAPTION_MAX_ROW_CAPS / 2);
+    console.log(`MEASURED ${rows} rows of ${LINES.filter((r) => r.kind === "line").length} spoken lines; the widest is ${widest.caps.toFixed(2)} capital heights (${widest.id}), the limit ${CAPTION_MAX_ROW_CAPS}`);
   });
   test("a line that is cut off stops at the end of the word being said, and never after its own end", () => {
     const row = LINES.find((r) => r.kind === "line" && r.spoken.split(" ").length > 6) as (typeof LINES)[number];

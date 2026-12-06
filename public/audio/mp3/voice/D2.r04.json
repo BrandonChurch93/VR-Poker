@@ -38,5 +38,41 @@
    "to": 0.74
   },
   "firstWordAfterSound": null
+ },
+ "bursts": [
+  [
+   0.03,
+   0.6
+  ]
+ ],
+ "level30": [
+  -54,
+  -38.6,
+  -32.7,
+  -27.7,
+  -25.2,
+  -26.3,
+  -24.9,
+  -27,
+  -31.1,
+  -31.3,
+  -33.6,
+  -35.1,
+  -38.1,
+  -39.9,
+  -40.5,
+  -42.8,
+  -45.1,
+  -45.8,
+  -48.5,
+  -51.1,
+  -54,
+  -54.9
+ ],
+ "faceFieldsBy": {
+  "rule": "the lead's mails B612 (5) and B622 (5), Dec 5, 2026",
+  "bursts": "[start, end] in seconds from the file's start; slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined: the stop-start check's own count",
+  "level30": "number i is the mean level (RMS, dB against full scale) of the cut from i/30 s to (i+1)/30 s; pure silence reads -100",
+  "of": "the cut under audio/voice/cuts/, before the game's own gain for the row. MEASURED; UNKNOWN how it sounds"
  }
 }

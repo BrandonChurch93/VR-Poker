@@ -209,7 +209,7 @@ Read from the head as built by `pipeline/blender/look/rebuild_all.sh --only=ict_
 | One node named `head` with one mesh; its shape names in the mesh's `extras.targetNames` | `head`, one piece; film 68 names and 17,777 points; rough 53 names and 7,900 points | there |
 | Two nodes `eyeball_L`, `eyeball_R`, children of `head`, each placed at its eye's centre, looking down the head's +z | there; centres (0.0394, -0.0002, -0.0082) and mirrored, metres; the ball is 21.9 mm in radius | there |
 | A node for the man's own thing (`cigar`; later `toothpick`) | `cigar`, child of `head` | there |
-| Upper teeth, lower teeth, tongue | inside the one mesh `head`, moved by the shapes; told apart by the point attribute `_PART` (0 skin, 1 teeth_upper, 2 teeth_lower, 3 tongue, 4 gums, 5 mouth_interior; the names in `extras.partNumbers` of `head`), on every point of both heads | there |
+| Upper teeth, lower teeth, tongue | inside the one mesh `head`, moved by the shapes; told apart by the point attribute `_PART` (0 skin, 1 teeth_upper, 2 teeth_lower, 3 tongue, 4 gums, 5 mouth_interior, and optionally 6 hair, 7 fringe, 8 brow_L, 9 brow_R, 10 mustache on merged rough heads; the names in `extras.partNumbers` of `head`), on every point of both heads | there |
 | Lids | part of `head`, moved by `eyeBlink*`, `eyeSquint*`, `eyeWide*`, `eyeLook*` | there |
 | How far an eyeball turns at `eyeLook*` = 1 | `extras.eyeTurnDegrees` of `head`: in 30, out 32, up 22, down 26, on both heads. Read by `headNumbersOf` | there |
 | The value of `eyeBlink*` at which the lids meet | `extras.blinkShutAt` of `head`: left 1, right 1, on both heads. Read by `headNumbersOf`. At that value 0 of 240 front points of either eyeball show, on both heads | there |

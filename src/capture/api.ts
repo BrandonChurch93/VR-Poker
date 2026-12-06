@@ -12,11 +12,12 @@ import { buildPhase0Scene, type AssetSet, type Phase0Scene } from "../scenes/pha
 import { Phase0Sim, makeTake } from "../scenes/phase0/sim";
 import { scriptedSource, cleanScript, type ScriptRow } from "../core/inputs";
 import { browserStore, loadMemory, saveMemory } from "../core/storage";
-import { stillInputs, type InputSource, type Inputs, type Mode, type World } from "../core/world";
+import { stillInputs, type InputSource, type Inputs, type Mode, type World, type WristsAt } from "../core/world";
 import { headsetSource, type HeadsetSource } from "../core/headset";
 import { useHeadsetGrade } from "../core/headsetgrade";
 import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hands";
 import { startHeadsetSession, type HeadsetSession } from "./headset";
+import { lensForEyes } from "./focus";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
 import { assetsOf, builtUnits, manInfoOf, type ManInfo } from "./meninfo";
@@ -27,7 +28,7 @@ import { gradeNumbers } from "../world";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
-import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
+import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, wristsBeforeAt, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
 
 export type { Mode };
 /** The modes of kit/05. `probe` and `face` are stubs in Phase 2: they say so and show the game. */
@@ -56,6 +57,8 @@ export interface StageOptions {
   cards?: Card[] | null;
   /** A row of the script to say at the preset's start (the address's `line`). */
   line?: string | null;
+  /** A gag of the shop to play from the preset's start (the address's `gag`). */
+  gag?: string | null;
   /** Called after each frame drawn in live play, with the game's world (null on the Phase 0 test scene) and the frame's own time stamp. */
   onDrawn?: (world: World | null, stampMs: number) => void;
   /** Called when a headset session has ended, by the night's end, by the player leaving, or by the headset's own button. */
@@ -70,6 +73,8 @@ const note = (text: string) => console.warn(`VR Poker: ${text}`);
 
 export const createStage = (o: StageOptions) => {
   const clock = clockNumbers();
+  // B767 (2): the flat-screen canvas only receives the final graded fullscreen quad (samples are paid for once
+  // inside Sampler's msaaSample target, never twice on the default framebuffer).
   const gl = o.canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
   if (!gl) throw new Error("no-webgl2");
   const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, context: gl });
@@ -128,7 +133,7 @@ export const createStage = (o: StageOptions) => {
   const startGame = (name: string, useSeed: number | null) => {
     // In live play with no preset named, what is remembered comes from the browser's storage; never in capture.
     const memory = engineMode === "capture" || o.presetNamed ? undefined : loadMemory(engineMode, browserStore());
-    night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, captions, memory, byHands: liveByHands ? true : undefined });
+    night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, gag: o.gag ?? null, captions, memory, byHands: liveByHands ? true : undefined });
     for (const line of night.notes) console.warn(line);
     // The mouse hands see the picture the eyes' camera draws: the same angle, the same shape of frame.
     // Their eyes start on room.v1, the view straight ahead from the seat, so the seated picture at a desktop
@@ -214,15 +219,16 @@ export const createStage = (o: StageOptions) => {
   };
 
   /** Draws one frame of the game: every system's draw() for every sample, each at its place in the open shutter. */
-  const drawGame = (game: { world: World; sceneTick: number; next: World | null; frame: number }, viewName: string | null) => {
+  const drawGame = (game: { world: World; sceneTick: number; next: World | null; frame: number; wristsBefore?: readonly WristsAt[] }, viewName: string | null) => {
     const g = gameScene;
     if (!g) throw new Error("The game's scene is not built yet: wait for vrPoker.ready.");
     const world = game.world;
     const named: ViewNumbers | null = free ? { from: free.place, aim: free.aim, up: [0, 1, 0], fovDegrees: free.fieldOfView } : viewName && g.views[viewName] ? g.views[viewName] : null;
     g.aim(named, world, width / height);
-    const samples = config.tiers[tier].samples;
+    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+    const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
     const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
-    g.draw(world, info);
+    g.draw(world, { ...info, wristsBefore: game.wristsBefore });
     let unpaint = g.paint(diagnostic);
     const turn = Math.max(0, Math.floor(world.tick / ticksPerFrame(clock)));
     sampler.setSize(width, height);
@@ -231,14 +237,15 @@ export const createStage = (o: StageOptions) => {
       scene: g.scene,
       camera: g.camera,
       samples,
+      msaaSamples,
       grade: grade(),
-      lens: look.lens,
+      lens: named ? look.lens : lensForEyes(world, look.lens),
       rotate: [valueAt(world.seed, 31, turn), valueAt(world.seed, 32, turn), valueAt(world.seed, 33, turn)],
       beforeSample:
         samples > 1
           ? ({ shutter }) => {
               unpaint();
-              g.draw(world, { ...info, shutter });
+              g.draw(world, { ...info, shutter, wristsBefore: game.wristsBefore });
               unpaint = g.paint(diagnostic);
             }
           : undefined,
@@ -257,7 +264,7 @@ export const createStage = (o: StageOptions) => {
     const g = gameScene;
     if (!g) return;
     g.aim(null, world, width / height);
-    g.draw(world, { tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic, captions });
+    g.draw(world, { tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic, captions, wristsBefore: night?.wristsBefore() });
     const unpaint = g.paint(diagnostic);
     renderer.info.reset();
     renderer.render(g.scene, g.camera);
@@ -273,7 +280,9 @@ export const createStage = (o: StageOptions) => {
       // A capture's frame has a number; a live or autopilot frame has -1 (src/core/world.ts, FrameInfo).
       const frame = worldTake ? Math.floor(tick / ticksPerFrame(clock)) : o.mode === "capture" ? Math.floor(game.world.tick / ticksPerFrame(clock)) : -1;
       const next = worldTake && Math.floor(tick) + 1 <= worldTake.ticks ? worldAt(worldTake, Math.floor(tick) + 1) : null;
-      drawGame({ ...game, next, frame }, viewName);
+      // The wrists of the ticks before this one, for the hands' drawing: read from the take, or kept by the night as it steps.
+      const wristsBefore = worldTake ? wristsBeforeAt(worldTake, Math.floor(tick)) : night?.wristsBefore();
+      drawGame({ ...game, next, frame, wristsBefore }, viewName);
       return;
     }
     const s = stage;
@@ -296,7 +305,8 @@ export const createStage = (o: StageOptions) => {
       camera.position.copy(v.from);
       camera.lookAt(v.to);
     }
-    const samples = config.tiers[tier].samples;
+    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+    const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
     const open = look.shutterFraction * ticksPerFrame(clock);
     const frame = Math.floor(whole / ticksPerFrame(clock));
     sampler.setSize(width, height);
@@ -305,6 +315,7 @@ export const createStage = (o: StageOptions) => {
       scene: s.scene,
       camera,
       samples,
+      msaaSamples,
       grade: grade(),
       lens: look.lens,
       rotate: [valueAt(useSeed, 31, frame), valueAt(useSeed, 32, frame), valueAt(useSeed, 33, frame)],
@@ -635,6 +646,9 @@ export const createStage = (o: StageOptions) => {
         // Open item for the Look lock (Phase 3): the look in the headset, seen in a headset.
         const g = gradeNumbers();
         useHeadsetGrade(renderer, { exposure: g.exposure, toneCurve: g.toneCurve, gain: [g.gain[0], g.gain[1], g.gain[2]], lift: [g.lift[0], g.lift[1], g.lift[2]], saturation: g.saturation });
+        // B767 (2): release flat-screen sampler targets at headset session start (drawHeadset renders straight to XR);
+        // they are reallocated on demand when flat-screen drawing resumes after the session ends.
+        sampler.releaseTargets();
         headsetHands = headsetSource(() => started.latest(), night.engine.lastInputs ?? stillInputs(night.engine.world.tick, config));
         headset = started;
         return api.headset.state();
@@ -676,7 +690,7 @@ export const createStage = (o: StageOptions) => {
       const asked = inputs?.preset ?? preset;
       if (isGamePreset(asked) || (!presets[asked] && night)) {
         const gameName = isGamePreset(asked) ? asked : preset;
-        const made = makeWorldTake({ ...inputs, preset: gameName, seed: inputs?.seed ?? (gameName === preset ? seed : null), cards: inputs?.cards ?? o.cards ?? null, line: inputs?.line ?? o.line ?? null, captions: inputs?.captions ?? captions });
+        const made = makeWorldTake({ ...inputs, preset: gameName, seed: inputs?.seed ?? (gameName === preset ? seed : null), cards: inputs?.cards ?? o.cards ?? null, line: inputs?.line ?? o.line ?? null, gag: inputs?.gag ?? o.gag ?? null, captions: inputs?.captions ?? captions });
         const text = worldTakeText(made);
         return { text, sha256: await sha256Hex(text), ticks: made.ticks, bytes: text.length };
       }

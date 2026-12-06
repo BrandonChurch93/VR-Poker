@@ -1,0 +1,32 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/hands.sleeve-end.test.ts > the end of a sleeve from the seat > no point of a sleeve's cap is inside the frame at 4:3, 16:9 and 21:9, at rest, holding and at the farthest knock, both hands, both tiers
+[sleeve-end] the nearest a cap comes to the frame: -0.242 of the frame's half (film left, the watch raised to read, 21:9); 0 is the edge, above 0 shows
+[sleeve-end] by pose (the nearest of both hands, both tiers, three shapes of frame): at rest -Infinity; holding the fan up to look -0.579; holding the fan to the men -0.432; holding a glass over the felt -Infinity; the farthest knock, raised -0.377; the farthest knock, struck -0.734; a chip carried over the pot -0.628; the watch raised to read -0.242
+
+ ❯  unit  tests/hands.sleeve-end.test.ts (3 tests | 1 failed) 409ms
+     ✓ the built sleeves end where the library says, and their caps are no wider than it says 2ms
+     ✓ no point of a sleeve's cap is inside the frame at 4:3, 16:9 and 21:9, at rest, holding and at the farthest knock, both hands, both tiers 157ms
+     × the cap the library reckons is the cap the files have, to 3 mm, and a straight sleeve is told apart from an aimed one 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/hands.sleeve-end.test.ts > the end of a sleeve from the seat > the cap the library reckons is the cap the files have, to 3 mm, and a straight sleeve is told apart from an aimed one
+AssertionError: rough left: no forearm given is the aimed one: expected 0.15532119781655115 to be less than or equal to 0.000001
+ ❯ tests/hands.sleeve-end.test.ts:190:163
+    188|       poseClayHand(r.rig, side, wrist, pose.pinch, pose.curl, 0, sleev…
+    189|       r.rig.root.updateMatrixWorld(true);
+    190|       expect(got.distanceTo(r.cap.mesh.getVertexPosition(r.cap.index[0…
+       |                                                                                                                                                                   ^
+    191|     }
+    192|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  04:39:28
+   Duration  1.25s (transform 440ms, setup 0ms, import 625ms, tests 409ms, environment 0ms)
+

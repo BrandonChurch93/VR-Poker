@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
 import { parse, whole, safeName, UsageError, REVIEWER_EDGE, safeInput, safeOutput } from "../tools/lib/cli.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { sizeLines, absolutePaths, walk, soundRow } from "../tools/hostcheck.mjs";
+import { sizeLines, absolutePaths, walk, soundRow, loadSums, untilReadyLine } from "../tools/hostcheck.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { cropBoxes } from "../tools/crops.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -118,6 +118,67 @@ describe("hostcheck", () => {
     expect(soundRow(buyer, shipped.filter((f) => f.file !== "audio/mp3/sfx/fan.tick.1.mp3"))).toMatchObject({ pass: false, missing: ["audio/mp3/sfx/fan.tick.1.mp3"] });
     expect(soundRow({ ...buyer, decodeTest: {} }, shipped).detail).toContain("names no decode file");
   });
+  // The lead's ruling B356 (Dec 4, 2026), kit/02-SUBJECT.md, Progressive loading: "the page and its still first
+  // (`budgets.site.firstLoadMb`); the room, the men and the first night's lines while the player reads the button".
+  it("ends the first sum at the Sit down button, and keeps a second sum until the game is ready (the numbers alone)", () => {
+    const asked = [{ file: "index.html", bytes: 10, at: 1000 }, { file: "a.js", bytes: 20, at: 1100 }, { file: "room.glb", bytes: 300, at: 1500 }, { file: "men.glb", bytes: 4000, at: 9000 }];
+    const sums = loadSums(asked, { startedAt: 1000, buttonAt: 1400, readyAt: 9500, ready: true, why: "" });
+    expect(sums.first).toMatchObject({ files: 2, bytes: 30, until: "button", seconds: 0.4, ready: true });
+    expect(sums.first.list).toEqual([{ file: "index.html", bytes: 10 }, { file: "a.js", bytes: 20 }]);
+    expect(sums.untilReady).toMatchObject({ files: 4, bytes: 4330, seconds: 8.5, ready: true });
+    // A file asked for in the same millisecond as the button counts in the first sum; one a millisecond later does not.
+    expect(loadSums(asked, { startedAt: 1000, buttonAt: 1500, readyAt: 9500, ready: true, why: "" }).first.files).toBe(3);
+    expect(loadSums(asked, { startedAt: 1000, buttonAt: 1499, readyAt: 9500, ready: true, why: "" }).first.files).toBe(2);
+    // No button before the game was ready: the one sum for both, the larger, and the line says so.
+    const none = loadSums(asked, { startedAt: 1000, buttonAt: null, readyAt: 9500, ready: true, why: "" });
+    expect(none.first).toMatchObject({ files: 4, bytes: 4330, until: "no button" });
+    expect(sizeLines(files([["index.html", 1]]), cfg, none.first).find((x: { name: string }) => x.name === "the first load").detail).toContain("the page showed no Sit down button");
+    // The limit is held by the first sum, whatever the second is.
+    const big = cfg.budgets.site.firstLoadMb * 1e6;
+    const heavyAfter = loadSums([{ file: "index.html", bytes: 10, at: 1 }, { file: "men.glb", bytes: big + 1, at: 50 }], { startedAt: 0, buttonAt: 20, readyAt: 90, ready: true, why: "" });
+    const line = (first: unknown) => sizeLines(files([["index.html", 1]]), cfg, first).find((x: { name: string }) => x.name === "the first load");
+    expect(line(heavyAfter.first)).toMatchObject({ pass: true });
+    expect(line(heavyAfter.first).detail).toContain("asked for until the Sit down button was in the page with its still shown (0.0 s)");
+    const heavyBefore = loadSums([{ file: "index.html", bytes: 10, at: 1 }, { file: "men.glb", bytes: big + 1, at: 15 }], { startedAt: 0, buttonAt: 20, readyAt: 90, ready: true, why: "" });
+    expect(line(heavyBefore.first)).toMatchObject({ pass: false });
+    // Ready is still asked of the game: a first sum inside the limit does not pass a game that never got ready.
+    expect(line(loadSums(asked, { startedAt: 1000, buttonAt: 1400, readyAt: 9500, ready: false, why: "it threw" }).first)).toMatchObject({ pass: false });
+    expect(untilReadyLine(sums.untilReady)).toBe("NOTE  asked for until the game said it was ready: 4 files, 4330 bytes (0.00 MB), 8.5 s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.");
+  });
+  it("ends the first sum at the Sit down button on a page, and prints the second sum: a site that asks for 27 MB after its button passes, the same 27 MB before it fails", () => {
+    const each = 9_000_000;
+    expect(3 * each).toBeGreaterThan(cfg.budgets.site.firstLoadMb * 1e6);
+    expect(each).toBeLessThanOrEqual(cfg.repo.hostedFileMaxMb * 1e6);
+    const page = '<!doctype html><html><head><meta charset="utf-8"><script type="module" src="./assets/a.js"></script></head><body><div id="stage"></div></body></html>';
+    const button = 'const still = document.createElement("div"); still.id = "still"; still.innerHTML = "<svg></svg>"; document.body.append(still); const sit = document.createElement("button"); sit.id = "sit"; document.body.append(sit); document.body.dataset.picture = "still";';
+    const heavy = 'await Promise.all(["one", "two", "three"].map((n) => fetch(`./assets/${n}.bin`).then((r) => r.arrayBuffer())));';
+    const made = (name: string, code: string) => {
+      const dist = join(dir, name);
+      mkdirSync(join(dist, "assets"), { recursive: true });
+      writeFileSync(join(dist, "index.html"), page);
+      writeFileSync(join(dist, "assets", "a.js"), code);
+      for (const n of ["one", "two", "three"]) writeFileSync(join(dist, "assets", `${n}.bin`), Buffer.alloc(each));
+      const record = join(dir, `${name}.json`);
+      const r = tool("hostcheck", "--skip-build", "--dist", dist, "--record", record);
+      return { r, rec: JSON.parse(readFileSync(record, "utf8")), small: statSync(join(dist, "index.html")).size + statSync(join(dist, "assets", "a.js")).size };
+    };
+    // The button first, a wait, then the heavy files, then ready.
+    const after = made("button-first", `${button}\nwindow.vrPoker = { ready: (async () => { await new Promise((r) => setTimeout(r, 300)); ${heavy} })() };\n`);
+    expect(after.r.err).toBe("");
+    expect(after.r.code).toBe(0);
+    expect(after.rec.firstLoad).toMatchObject({ files: 2, bytes: after.small, until: "button", ready: true });
+    expect(after.rec.firstLoad.list.map((f: { file: string }) => f.file).sort()).toEqual(["assets/a.js", "index.html"]);
+    expect(after.rec.untilReady).toMatchObject({ files: 5, bytes: after.small + 3 * each, ready: true });
+    expect(after.rec.untilReady.seconds).toBeGreaterThan(after.rec.firstLoad.seconds);
+    expect(after.r.out).toMatch(/PASS {2}the first load: 2 files, .* asked for until the Sit down button was in the page with its still shown \(\d+\.\d s\)/);
+    expect(after.r.out).toContain(`NOTE  asked for until the game said it was ready: 5 files, ${after.small + 3 * each} bytes (`);
+    // The same heavy files asked for before the button is put in the page: over the limit, a failure.
+    const before = made("button-last", `window.vrPoker = { ready: (async () => { ${heavy}\n${button} })() };\n`);
+    expect(before.r.code).toBe(1);
+    expect(before.rec.firstLoad).toMatchObject({ files: 5, bytes: before.small + 3 * each, until: "button", ready: true });
+    expect(before.r.out).toMatch(/FAIL {2}the first load: 5 files/);
+    expect(before.r.out).toContain("NOTE  asked for until the game said it was ready: 5 files");
+  });
   it("checks a small site as it stands: sizes, the first load, no outside call, the headset permission, a record", () => {
     const dist = join(dir, "site");
     mkdirSync(join(dist, "assets"), { recursive: true });
@@ -134,6 +195,10 @@ describe("hostcheck", () => {
     expect(rec).toMatchObject({ what: "hostcheck", pass: true, cleanBuild: false, files: 3, budgets: cfg.budgets.site, hostedFileMaxMb: cfg.repo.hostedFileMaxMb });
     expect(rec.firstLoad.files).toBe(2);
     expect(rec.firstLoad.bytes).toBe(statSync(join(dist, "index.html")).size + statSync(join(dist, "assets", "a.js")).size);
+    // This small site has no Sit down button: the first sum runs on to ready, and the second sum is the same and is printed.
+    expect(rec.firstLoad.until).toBe("no button");
+    expect(rec.untilReady).toMatchObject({ files: 2, bytes: rec.firstLoad.bytes, ready: true });
+    expect(r.out).toContain(`NOTE  asked for until the game said it was ready: 2 files, ${rec.firstLoad.bytes} bytes (`);
     expect(rec.xrCheck.feature).toBe(cfg.host.xrCheck);
     expect(rec.xrCheck.servedAsItsOwnPage).toMatchObject({ feature: "allowed", top: true });
     expect(rec.xrCheck.liveAddress.asked).toBeNull();

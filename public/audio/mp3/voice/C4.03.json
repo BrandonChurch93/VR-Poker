@@ -1,0 +1,308 @@
+{
+ "id": "C4.03",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "C4.03",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C4.03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[stern, then soft] Those are for paying customers. [sighs] Go ahead.",
+ "scene": {
+  "file": "audio/voice/source/C4.03.take1.wav",
+  "start": 0.07,
+  "end": 4.27
+ },
+ "seconds": 4.2,
+ "words": {
+  "start": 0.09,
+  "end": 4.33
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "T",
+   "start": 0.08,
+   "end": 0.1
+  },
+  {
+   "c": "h",
+   "start": 0.1,
+   "end": 0.221
+  },
+  {
+   "c": "o",
+   "start": 0.221,
+   "end": 0.281
+  },
+  {
+   "c": "s",
+   "start": 0.281,
+   "end": 0.322
+  },
+  {
+   "c": "e",
+   "start": 0.322,
+   "end": 0.342
+  },
+  {
+   "c": " ",
+   "start": 0.342,
+   "end": 0.482
+  },
+  {
+   "c": "a",
+   "start": 0.482,
+   "end": 0.502
+  },
+  {
+   "c": "r",
+   "start": 0.502,
+   "end": 0.543
+  },
+  {
+   "c": "e",
+   "start": 0.543,
+   "end": 0.563
+  },
+  {
+   "c": " ",
+   "start": 0.563,
+   "end": 0.603
+  },
+  {
+   "c": "f",
+   "start": 0.603,
+   "end": 0.683
+  },
+  {
+   "c": "o",
+   "start": 0.683,
+   "end": 0.703
+  },
+  {
+   "c": "r",
+   "start": 0.703,
+   "end": 0.723
+  },
+  {
+   "c": " ",
+   "start": 0.723,
+   "end": 0.844
+  },
+  {
+   "c": "p",
+   "start": 0.844,
+   "end": 1.005
+  },
+  {
+   "c": "a",
+   "start": 1.005,
+   "end": 1.085
+  },
+  {
+   "c": "y",
+   "start": 1.085,
+   "end": 1.105
+  },
+  {
+   "c": "i",
+   "start": 1.105,
+   "end": 1.166
+  },
+  {
+   "c": "n",
+   "start": 1.166,
+   "end": 1.206
+  },
+  {
+   "c": "g",
+   "start": 1.206,
+   "end": 1.226
+  },
+  {
+   "c": " ",
+   "start": 1.226,
+   "end": 1.346
+  },
+  {
+   "c": "c",
+   "start": 1.346,
+   "end": 1.447
+  },
+  {
+   "c": "u",
+   "start": 1.447,
+   "end": 1.487
+  },
+  {
+   "c": "s",
+   "start": 1.487,
+   "end": 1.567
+  },
+  {
+   "c": "t",
+   "start": 1.567,
+   "end": 1.648
+  },
+  {
+   "c": "o",
+   "start": 1.648,
+   "end": 1.688
+  },
+  {
+   "c": "m",
+   "start": 1.688,
+   "end": 1.768
+  },
+  {
+   "c": "e",
+   "start": 1.768,
+   "end": 1.789
+  },
+  {
+   "c": "r",
+   "start": 1.789,
+   "end": 1.849
+  },
+  {
+   "c": "s",
+   "start": 1.849,
+   "end": 1.889
+  },
+  {
+   "c": ".",
+   "start": 1.889,
+   "end": 1.889
+  },
+  {
+   "c": " ",
+   "start": 1.889,
+   "end": 3.396
+  },
+  {
+   "c": " ",
+   "start": 1.889,
+   "end": 3.396
+  },
+  {
+   "c": "G",
+   "start": 3.396,
+   "end": 3.497
+  },
+  {
+   "c": "o",
+   "start": 3.497,
+   "end": 3.517
+  },
+  {
+   "c": " ",
+   "start": 3.517,
+   "end": 3.657
+  },
+  {
+   "c": "a",
+   "start": 3.657,
+   "end": 3.738
+  },
+  {
+   "c": "h",
+   "start": 3.738,
+   "end": 3.818
+  },
+  {
+   "c": "e",
+   "start": 3.818,
+   "end": 3.838
+  },
+  {
+   "c": "a",
+   "start": 3.838,
+   "end": 3.899
+  },
+  {
+   "c": "d",
+   "start": 3.899,
+   "end": 4.079
+  },
+  {
+   "c": ".",
+   "start": 4.079,
+   "end": 4.079
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Those",
+   "start": 0.08,
+   "end": 0.342
+  },
+  {
+   "w": "are",
+   "start": 0.482,
+   "end": 0.563
+  },
+  {
+   "w": "for",
+   "start": 0.603,
+   "end": 0.723
+  },
+  {
+   "w": "paying",
+   "start": 0.844,
+   "end": 1.226
+  },
+  {
+   "w": "customers.",
+   "start": 1.346,
+   "end": 1.889
+  },
+  {
+   "w": "Go",
+   "start": 3.396,
+   "end": 3.517
+  },
+  {
+   "w": "ahead.",
+   "start": 3.657,
+   "end": 4.079
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a4ad7cdb737fe2a5",
+  "sound": {
+   "from": 0.03,
+   "to": 4.08
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "for",
+    "by": 0.087,
+    "timing": 0.69,
+    "tool": 0.603
+   },
+   "end": {
+    "w": "customers.",
+    "by": 0.121,
+    "timing": 2.01,
+    "tool": 1.889
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

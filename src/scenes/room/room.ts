@@ -506,6 +506,16 @@ const stepRadio = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
   if (Number.isNaN(q.nextAt)) q.nextAt = tick;
   if (!Number.isFinite(q.index) || q.index < -1) q.index = -1;
   if (!Number.isFinite(r.since)) r.since = tick;
+  if (world.shop.boomboxPlaying) {
+    // kit/13-SHOP.md:69 ("While it plays the radio is down") & kit/12-SOUND.md:86:
+    // drop the current piece while Donnie's tape plays so the radio returns with its next piece when the tape stops or is ejected.
+    if (r.pieceId !== null) {
+      if (rows === "all") addSound(world, { action: "stop", id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3, source: RADIO_SOURCE, fadeTicks: ticksOf(timing.radio.stopFadeSeconds, hz) });
+      r.pieceId = null;
+    }
+    q.nextAt = tick;
+    return;
+  }
   if (r.pieceId !== null && tick >= q.endsAt) {
     // The piece is over: a short gap of static (bed.radio_static sounds only in this gap, never under a piece: M57), then the next.
     if (rows === "all") addSound(world, { action: "stop", id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3, source: RADIO_SOURCE, fadeTicks: ticksOf(timing.radio.stopFadeSeconds, hz) });

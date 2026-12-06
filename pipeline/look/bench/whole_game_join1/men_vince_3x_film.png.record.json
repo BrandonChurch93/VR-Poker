@@ -1,0 +1,93 @@
+{
+  "made": "Dec 4, 2026, 11:58 PM MT",
+  "agent": "whole_game_joiner",
+  "commit": "bb45dcf5105400685460fb909433ae58376d9f47",
+  "configSha256": "174dc43ee166c3f2dc4a3d2c2617d45a0bfb91fd1b5dc08609aa27d4c0255033",
+  "lookSha256": "b05e11984984d01eb8f7571b58652c89ecf7a291f8bc57b3c8572fe959e2fbf7",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "whole-game join: men_vince_3x",
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "2720x1530"
+  },
+  "seed": 1987,
+  "preset": "hand.before-draw",
+  "frame": 33,
+  "takeSha256": "1c0b888ca99461797e79e63ef851658923ac5a1f562b7f4368a6e304e18243c9",
+  "view": "free camera",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      -0.8615523754746935,
+      1.254008067838022,
+      -0.00038491595271330944
+    ],
+    "fov": 26.27556255681157
+  },
+  "times": 3,
+  "headMount": {
+    "at": [
+      -0.8615523754746935,
+      1.3340080678380222,
+      -0.00038491595271330944
+    ],
+    "meshes": []
+  },
+  "drawSeconds": 118.297281641,
+  "stats": {
+    "calls": 2689,
+    "triangles": 19329778,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 115,
+    "textures": 123,
+    "programs": 77,
+    "perSample": {
+      "calls": 167,
+      "triangles": 1208109
+    }
+  },
+  "drawn": {
+    "built": [
+      "sal"
+    ],
+    "standIns": 64
+  },
+  "men": {
+    "Sal": {
+      "drawn": "built",
+      "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+      "set": "film"
+    }
+  },
+  "headFiles": {
+    "sal": {
+      "file": "public/assets/men/sal-head.film.glb",
+      "lastCommit": "693dee37e452dada55a1e8859fe86997490377f3"
+    },
+    "vince": {
+      "file": "public/assets/men/vince-head.film.glb",
+      "lastCommit": null
+    },
+    "donnie": {
+      "file": "public/assets/men/donnie-head.film.glb",
+      "lastCommit": null
+    }
+  }
+}

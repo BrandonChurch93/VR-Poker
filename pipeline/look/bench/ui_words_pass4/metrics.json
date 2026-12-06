@@ -1,0 +1,67 @@
+{
+  "sceneSource": "origin/agent/whole-game (001a1987) + local merge of agent/ui-words-phase7",
+  "tier": "film",
+  "resolution": [
+    1280,
+    720
+  ],
+  "kit": {
+    "textHeightDegrees": 1.4,
+    "maxLines": 2,
+    "charactersPerLine": 38,
+    "citations": {
+      "captionFormatAndPlacement": "kit/11-TALK.md:166-167, 172; config/showcase.json:657-666 (no kit rule asks for three dots)",
+      "rankingCardPlacement": "kit/02-SUBJECT.md:136 ('The player can pick it up and read it, or leave it there. It covers nothing.')",
+      "watchAndHelpCard": "kit/02-SUBJECT.md:133-135 ('A 1980s watch on the left wrist... A small card folds out from the watch and stays on the wrist.')",
+      "handNameAndNoCover": "kit/02-SUBJECT.md:135, 235 ('never covers a man's face or the player's cards')",
+      "wordsInWorld": "kit/03-METHOD.md:136 ('three places show words, all inside the world and none floating free')"
+    }
+  },
+  "salSplitLine": {
+    "lineId": "E2.04",
+    "fullText": "Pinch the cards you don't want and slide 'em to me, up to three. Love 'em all, keep 'em all.",
+    "parts": [
+      "Pinch the cards you don't want and slide 'em to me, up to three.",
+      "Love 'em all, keep 'em all."
+    ]
+  },
+  "plates": {
+    "Sal_part1": {
+      "lineId": "E2.04",
+      "text": "Pinch the cards you don't want and\nslide 'em to me, up to three.",
+      "cornerCapDegrees": 1.4008,
+      "midCapDegrees": 1.4677,
+      "capPxAt1280x720": 13.48,
+      "baselineSlopeDegrees": 0,
+      "distanceM": 1.2177
+    },
+    "Sal_part2": {
+      "lineId": "E2.04",
+      "text": "Love 'em all, keep 'em all.",
+      "cornerCapDegrees": 1.4008,
+      "midCapDegrees": 1.4435,
+      "capPxAt1280x720": 13.25,
+      "baselineSlopeDegrees": 0,
+      "distanceM": 1.2133
+    },
+    "Vince": {
+      "lineId": "B7.02",
+      "text": "I can see your cards. I wouldn't\nworry, they're bad.",
+      "cornerCapDegrees": 1.4008,
+      "midCapDegrees": 1.4581,
+      "capPxAt1280x720": 15.28,
+      "baselineSlopeDegrees": 0,
+      "distanceM": 0.9085
+    },
+    "Donnie": {
+      "lineId": "A6.11",
+      "text": "Check, I'm setting a trap — forget I\nsaid that.",
+      "cornerCapDegrees": 1.4008,
+      "midCapDegrees": 1.4687,
+      "capPxAt1280x720": 15.53,
+      "baselineSlopeDegrees": 0,
+      "distanceM": 0.8798
+    }
+  },
+  "watchWristViewDistanceM": 0.303
+}

@@ -1,0 +1,384 @@
+{
+ "id": "B2.12",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.B2.m03",
+ "take": "rest.B2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[loud, accusing, half joking] Kid, who is this guy? You bring a shark to my table?",
+ "scene": {
+  "file": "audio/voice/source/rest.B2.m03.take1.wav",
+  "start": 0.01,
+  "end": 3.915
+ },
+ "seconds": 3.905,
+ "words": {
+  "start": 0.367,
+  "end": 3.997
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "K",
+   "start": 0.06,
+   "end": 0.2
+  },
+  {
+   "c": "i",
+   "start": 0.2,
+   "end": 0.28
+  },
+  {
+   "c": "d",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "c": ",",
+   "start": 0.32,
+   "end": 0.32
+  },
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.641
+  },
+  {
+   "c": "w",
+   "start": 0.641,
+   "end": 0.661
+  },
+  {
+   "c": "h",
+   "start": 0.661,
+   "end": 0.741
+  },
+  {
+   "c": "o",
+   "start": 0.741,
+   "end": 0.761
+  },
+  {
+   "c": " ",
+   "start": 0.761,
+   "end": 0.921
+  },
+  {
+   "c": "i",
+   "start": 0.921,
+   "end": 0.961
+  },
+  {
+   "c": "s",
+   "start": 0.961,
+   "end": 1.001
+  },
+  {
+   "c": " ",
+   "start": 1.001,
+   "end": 1.081
+  },
+  {
+   "c": "t",
+   "start": 1.081,
+   "end": 1.101
+  },
+  {
+   "c": "h",
+   "start": 1.101,
+   "end": 1.182
+  },
+  {
+   "c": "i",
+   "start": 1.182,
+   "end": 1.202
+  },
+  {
+   "c": "s",
+   "start": 1.202,
+   "end": 1.242
+  },
+  {
+   "c": " ",
+   "start": 1.242,
+   "end": 1.342
+  },
+  {
+   "c": "g",
+   "start": 1.342,
+   "end": 1.522
+  },
+  {
+   "c": "u",
+   "start": 1.522,
+   "end": 1.562
+  },
+  {
+   "c": "y",
+   "start": 1.562,
+   "end": 1.582
+  },
+  {
+   "c": "?",
+   "start": 1.582,
+   "end": 1.582
+  },
+  {
+   "c": " ",
+   "start": 1.582,
+   "end": 2.023
+  },
+  {
+   "c": "Y",
+   "start": 2.023,
+   "end": 2.063
+  },
+  {
+   "c": "o",
+   "start": 2.063,
+   "end": 2.083
+  },
+  {
+   "c": "u",
+   "start": 2.083,
+   "end": 2.103
+  },
+  {
+   "c": " ",
+   "start": 2.103,
+   "end": 2.183
+  },
+  {
+   "c": "b",
+   "start": 2.183,
+   "end": 2.223
+  },
+  {
+   "c": "r",
+   "start": 2.223,
+   "end": 2.263
+  },
+  {
+   "c": "i",
+   "start": 2.263,
+   "end": 2.283
+  },
+  {
+   "c": "n",
+   "start": 2.283,
+   "end": 2.303
+  },
+  {
+   "c": "g",
+   "start": 2.303,
+   "end": 2.343
+  },
+  {
+   "c": " ",
+   "start": 2.343,
+   "end": 2.403
+  },
+  {
+   "c": "a",
+   "start": 2.403,
+   "end": 2.423
+  },
+  {
+   "c": " ",
+   "start": 2.423,
+   "end": 2.623
+  },
+  {
+   "c": "s",
+   "start": 2.623,
+   "end": 2.663
+  },
+  {
+   "c": "h",
+   "start": 2.663,
+   "end": 2.824
+  },
+  {
+   "c": "a",
+   "start": 2.824,
+   "end": 2.844
+  },
+  {
+   "c": "r",
+   "start": 2.844,
+   "end": 2.884
+  },
+  {
+   "c": "k",
+   "start": 2.884,
+   "end": 2.904
+  },
+  {
+   "c": " ",
+   "start": 2.904,
+   "end": 2.984
+  },
+  {
+   "c": "t",
+   "start": 2.984,
+   "end": 3.064
+  },
+  {
+   "c": "o",
+   "start": 3.064,
+   "end": 3.084
+  },
+  {
+   "c": " ",
+   "start": 3.084,
+   "end": 3.144
+  },
+  {
+   "c": "m",
+   "start": 3.144,
+   "end": 3.224
+  },
+  {
+   "c": "y",
+   "start": 3.224,
+   "end": 3.244
+  },
+  {
+   "c": " ",
+   "start": 3.244,
+   "end": 3.364
+  },
+  {
+   "c": "t",
+   "start": 3.364,
+   "end": 3.484
+  },
+  {
+   "c": "a",
+   "start": 3.484,
+   "end": 3.565
+  },
+  {
+   "c": "b",
+   "start": 3.565,
+   "end": 3.625
+  },
+  {
+   "c": "l",
+   "start": 3.625,
+   "end": 3.665
+  },
+  {
+   "c": "e",
+   "start": 3.665,
+   "end": 3.805
+  },
+  {
+   "c": "?",
+   "start": 3.805,
+   "end": 3.805
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Kid,",
+   "start": 0.06,
+   "end": 0.32
+  },
+  {
+   "w": "who",
+   "start": 0.641,
+   "end": 0.761
+  },
+  {
+   "w": "is",
+   "start": 0.921,
+   "end": 1.001
+  },
+  {
+   "w": "this",
+   "start": 1.081,
+   "end": 1.242
+  },
+  {
+   "w": "guy?",
+   "start": 1.342,
+   "end": 1.582
+  },
+  {
+   "w": "You",
+   "start": 2.023,
+   "end": 2.103
+  },
+  {
+   "w": "bring",
+   "start": 2.183,
+   "end": 2.343
+  },
+  {
+   "w": "a",
+   "start": 2.403,
+   "end": 2.423
+  },
+  {
+   "w": "shark",
+   "start": 2.623,
+   "end": 2.904
+  },
+  {
+   "w": "to",
+   "start": 2.984,
+   "end": 3.084
+  },
+  {
+   "w": "my",
+   "start": 3.144,
+   "end": 3.244
+  },
+  {
+   "w": "table?",
+   "start": 3.364,
+   "end": 3.805
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "33d964acec946d73",
+  "sound": {
+   "from": 0.03,
+   "to": 3.81
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "Kid,",
+    "by": 0.307,
+    "timing": 0.367,
+    "tool": 0.06
+   },
+   "end": {
+    "w": "table?",
+    "by": 0.185,
+    "timing": 3.99,
+    "tool": 3.805
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "table?"
+  ]
+ }
+}

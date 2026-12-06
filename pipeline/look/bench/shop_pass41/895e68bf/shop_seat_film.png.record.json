@@ -1,0 +1,68 @@
+{
+  "made": "Dec 5, 2026, 4:26 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "895e68bf1985f42c1b116288fdce6882b91d93ed",
+  "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+  "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the shop from the seat: shop_seat",
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "2720x1530"
+  },
+  "seed": 1987,
+  "preset": "hand.before-draw",
+  "frame": 33,
+  "takeSha256": "d565a02517d498fe5d2267359462308bf61860184e0f0a53b1a2f5e32291cd14",
+  "view": "room.v1",
+  "drawSeconds": 444.73018839,
+  "stats": {
+    "calls": 5489,
+    "triangles": 35379202,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 131,
+    "textures": 140,
+    "programs": 90,
+    "perSample": {
+      "calls": 342,
+      "triangles": 2211198
+    }
+  },
+  "shop": {
+    "meshes": [
+      {
+        "mesh": "shop.house-card.lit",
+        "seen": true,
+        "castShadow": true,
+        "materials": 6,
+        "groups": 6,
+        "triangles": 12
+      }
+    ],
+    "card": {
+      "at": [
+        0.055,
+        0.7414,
+        0.29
+      ],
+      "size": [
+        0.1899999976158142,
+        0.0015999999595806003,
+        0.125
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "unit": "donnie_scene_pass1",
+  "tier": "film",
+  "git_rev": "c4bcf93f",
+  "dirty": false,
+  "generated_at": "2026-12-04T16:54:21.559Z",
+  "errors_count": 0,
+  "sheets": [
+    "sheet_v1_v2_in_room.png",
+    "sheet_in_seat_actions.png"
+  ]
+}

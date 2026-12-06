@@ -8,9 +8,61 @@
 //     engine, which says it down the same road as any line (src/talk/engine.ts, "one line on request").
 import type { ManName, NightHook } from "../game/events";
 import type { Ctx, SpokenLine, System, World } from "../core/world";
+import { sound as pageSound } from "../sound";
+import { lineSecondsFrom, readManifest } from "../sound/manifest";
 import { talkForANight, type NightTalk } from "./adapter";
+import { LINE } from "./data";
 import type { SirenRecord, TalkOptions, TalkPicks } from "./engine";
 import { isLineId } from "./ids";
+
+let nodeManifestLookup: ((lineId: string) => number | undefined) | null | undefined;
+const nodeManifestLineSeconds = (): ((lineId: string) => number | undefined) | null => {
+  if (nodeManifestLookup !== undefined) return nodeManifestLookup;
+  if (typeof process === "undefined" || !process.versions?.node) {
+    nodeManifestLookup = null;
+    return null;
+  }
+  try {
+    const getBuiltin = (process as unknown as { getBuiltinModule?: (id: string) => unknown }).getBuiltinModule;
+    const fs = getBuiltin?.("node:fs") as { readFileSync: (p: string, enc: string) => string } | undefined;
+    const path = getBuiltin?.("node:path") as { resolve: (...p: string[]) => string } | undefined;
+    if (!fs || !path) {
+      nodeManifestLookup = null;
+      return null;
+    }
+    const raw = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "public/audio/manifest.json"), "utf8"));
+    nodeManifestLookup = lineSecondsFrom(readManifest(raw).manifest);
+  } catch {
+    nodeManifestLookup = null;
+  }
+  return nodeManifestLookup;
+};
+
+const pageSoundHasManifest = (): boolean => {
+  const loaderManifest = pageSound.parts().loader?.manifest();
+  if (loaderManifest && Object.keys(loaderManifest.items).length > 0) return true;
+  for (const id of LINE.keys()) {
+    if (pageSound.lineSeconds(id) !== undefined) return true;
+  }
+  return false;
+};
+
+/**
+ * Resolves the shipped-list lookup for the B679 (2) wordless-row gate (B922 (1)).
+ * On the page and in list-read Node runs, `options.lineSeconds` already reads `public/audio/manifest.json`.
+ * In silent-length Node runs where `pageSound` has not loaded the list, reads `public/audio/manifest.json`
+ * from disk through the same `readManifest` + `lineSecondsFrom` function so shipped cue rows are kept and
+ * only truly unshipped wordless rows are skipped.
+ */
+const wordlessGateLineSeconds = (
+  lineSeconds: ((lineId: string) => number | undefined) | undefined,
+): ((lineId: string) => number | undefined) | undefined => {
+  if (!lineSeconds) return undefined;
+  if (lineSeconds === pageSound.lineSeconds && !pageSoundHasManifest()) {
+    return nodeManifestLineSeconds() ?? lineSeconds;
+  }
+  return lineSeconds;
+};
 
 /** What the sound gives the talk. Both may be left out: every line then lasts its silent length and is ready. */
 export interface TalkJoinOptions {
@@ -28,6 +80,10 @@ export interface TalkJoinOptions {
    * reads how long the siren sounds from it (kit/addenda/014, section 3.5). Left out: no siren starts.
    */
   soundingSpan?: TalkOptions["soundingSpan"];
+  /** Talk condition `sal=bald` from the live ShopEngine (Phase 6). */
+  salBald?: () => boolean;
+  /** Talk condition `donnie_mustache=whole` from the live ShopEngine (Phase 6). */
+  donnieMustacheWhole?: () => boolean;
 }
 
 export interface TalkJoin {
@@ -45,6 +101,8 @@ export interface TalkJoin {
   say(world: World, ctx: Ctx, lineId: string): boolean;
   /** A siren is due: see `sirenDue` below. */
   sirenDue(world: World): boolean;
+  /** True if `lineId` has a shipped voice file on this join (measured from `lineSeconds` when loaded). */
+  hasLineFile(lineId: string): boolean;
 }
 
 // The join of each world's night, so `sayLine(world, lineId)` can be called with the world alone.
@@ -55,6 +113,8 @@ const joins = new WeakMap<World, TalkJoin>();
  * False for an id that is no row of script/lines.json, or for a world no talk system has been started on.
  */
 export const sayLine = (world: World, lineId: string): boolean => joins.get(world)?.sayLine(world, lineId) ?? false;
+/** True if `lineId` has a shipped voice file on this world's join. */
+export const hasLineFile = (world: World, lineId: string): boolean => joins.get(world)?.hasLineFile(lineId) ?? false;
 
 // ---- THE DOOR BETWEEN THE ROOM AND THE TALK (kit/addenda/014, the manager's call M69) ----
 // The room's schedule says from when a siren is due; the talk says when it starts: on the first tick the
@@ -90,6 +150,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
     },
     say: (world, _ctx, lineId) => join.sayLine(world, lineId),
     sirenDue: () => talk?.sirenDue() ?? false,
+    hasLineFile: (lineId) => (options.lineSeconds ? options.lineSeconds(lineId) !== undefined : false),
     hook: (world, ctx) => {
       // The game is made before the talk's own init runs (it steps earlier), so the talk is made here, once a night.
       joins.set(world, join);
@@ -104,6 +165,8 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         // The picked rows of a review piece are for a take alone: a live night never has them.
         picks: world.mode === "capture" ? options.picks : undefined,
         soundingSpan: options.soundingSpan,
+        salBald: options.salBald,
+        donnieMustacheWhole: options.donnieMustacheWhole,
       });
       return talk;
     },
@@ -117,7 +180,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         world.talk.coming = [];
         world.talk.said = 0;
       },
-      step(world, _inputs, tick) {
+      step(world, _inputs, tick, ctx) {
         const t = world.talk;
         t.started = [];
         if (!talk) return;
@@ -130,7 +193,23 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
             continue;
           }
           if (said.what === "act" || said.lineId === null) continue;
-          const line: SpokenLine = { lineId: said.lineId, speaker: said.speaker as ManName, what: said.what, startTick: said.tick, endTick: said.endTick, cutTick: null, momentId: said.moment || null };
+          let playId = said.lineId;
+          let endTick = said.endTick;
+          if ((said.what === "cue" || said.what === "sound") && options.lineSeconds) {
+            const gateSeconds = wordlessGateLineSeconds(options.lineSeconds)!;
+            if (gateSeconds(playId) === undefined) {
+              const named = LINE.get(playId)?.sound_id;
+              const namedSec = named ? gateSeconds(named) : undefined;
+              if (named && namedSec !== undefined) {
+                playId = named;
+                endTick = said.tick + Math.max(1, Math.round(namedSec * ctx.clock.tickHz));
+              } else {
+                // B679 (2): A wordless cue/sound row with no shipped voice file emits nothing so no mouth or laugh moves in silence.
+                continue;
+              }
+            }
+          }
+          const line: SpokenLine = { lineId: playId, speaker: said.speaker as ManName, what: said.what, startTick: said.tick, endTick, cutTick: null, momentId: said.moment || null };
           t.coming.push(line);
         }
         // Lines whose tick has come start; lines that are over or cut are no longer being said.

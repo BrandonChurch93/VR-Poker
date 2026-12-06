@@ -2,6 +2,7 @@
 
   .tools/blender/blender --background --factory-startup --python pipeline/blender/look/pose_stills.py -- \
       <head.glb> <out folder> <tag>:<shape>=<value>,<shape>=<value> [<tag>:...] [--samples=16] [--size=560] [--height=0.2] [--views=front,three,left,player]
+      [--lamp-in-eyes=0]
 
 For each tag it writes <out folder>/<tag>_<view>.png. The head is read from the file; the cigar is moved by the
 file's own rideM (weight times the move, summed), as the game moves it; the eyes do not turn. Same light and backdrop as
@@ -12,6 +13,13 @@ crosses the lips. Views (the camera's place from that centre; -Y is his front, +
   left    the side, from his left
   player  from the front, 1.2 m away and 8 degrees above (a stand-in for the player's eye: the table is 1.2 m
           across and the player's eyes are 0.46 m over it; the angle is the builder's own number, STATED)
+--lamp-in-eyes=0 (off unless given; without it every pixel is as it was): the still's own lamp (one area lamp,
+1.6 m square, about 2.1 m away) is taken out of the eyeballs' mirror, and nothing is put in its place. Without the
+flag the lamp shows in each eyeball as a pale grey block on the iris (17 x 7 px = 7.9 x 3.3 mm in the front still
+at --size=860 --height=0.40). With it the eyeballs are lit by a twin of the lamp (same place, size and watts) that
+no mirror shows, and the head and the cigar by the lamp as before; the eyes then carry no point of light at all.
+The game draws its own point; no still of this tool shows it. What the flag moves outside the eyes is in
+trials/sheets/eye_lamp.table.md (MEASURED). A pair on one sheet is drawn with the same setting on both sides.
 It writes nothing but the stills and reads no file under references/approved/.
 """
 import json
@@ -71,6 +79,26 @@ lo = bpy.data.objects.new("key", L)
 lo.location = (-0.9, -1.7, 0.8)
 sc.collection.objects.link(lo)
 lo.rotation_euler = (Vector((0, 0, -0.03)) - lo.location).to_track_quat("-Z", "Y").to_euler()
+if FLAG.get("--lamp-in-eyes") == "0":
+    # the eyeballs alone: the key lamp no longer lights them; a twin of it that no mirror shows does
+    balls = [o for o in bpy.data.objects if o.name.startswith("eyeball")]
+
+    def group(name, state):
+        c = bpy.data.collections.new(name)
+        for o in balls:
+            c.objects.link(o)
+        for link in c.collection_objects:
+            link.light_linking.link_state = state
+        return c
+
+    lo.light_linking.receiver_collection = group("key_not_the_eyes", "EXCLUDE")
+    L2 = bpy.data.lights.new("key_eyes", "AREA")
+    L2.energy, L2.size = L.energy, L.size
+    l2 = bpy.data.objects.new("key_eyes", L2)
+    l2.location, l2.rotation_euler = lo.location, lo.rotation_euler
+    sc.collection.objects.link(l2)
+    l2.visible_glossy = False
+    l2.light_linking.receiver_collection = group("key_the_eyes", "INCLUDE")
 cam = bpy.data.cameras.new("cam")
 cam.sensor_fit, cam.sensor_height = "VERTICAL", 24
 co = bpy.data.objects.new("cam", cam)

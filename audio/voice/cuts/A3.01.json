@@ -1,0 +1,419 @@
+{
+ "id": "A3.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A3.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A3.01.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[plain, a prompt] On you, new guy. Knock or bet.",
+ "scene": {
+  "file": "audio/voice/source/A3.01.take1.remake.wav",
+  "start": 0.05,
+  "end": 2.56
+ },
+ "seconds": 2.51,
+ "words": {
+  "start": 0.03,
+  "end": 2.59
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "O",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": "n",
+   "start": 0.161,
+   "end": 0.201
+  },
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.261
+  },
+  {
+   "c": "y",
+   "start": 0.261,
+   "end": 0.361
+  },
+  {
+   "c": "o",
+   "start": 0.361,
+   "end": 0.382
+  },
+  {
+   "c": "u",
+   "start": 0.382,
+   "end": 0.402
+  },
+  {
+   "c": ",",
+   "start": 0.402,
+   "end": 0.402
+  },
+  {
+   "c": " ",
+   "start": 0.402,
+   "end": 0.522
+  },
+  {
+   "c": "n",
+   "start": 0.522,
+   "end": 0.602
+  },
+  {
+   "c": "e",
+   "start": 0.602,
+   "end": 0.622
+  },
+  {
+   "c": "w",
+   "start": 0.622,
+   "end": 0.643
+  },
+  {
+   "c": " ",
+   "start": 0.643,
+   "end": 0.703
+  },
+  {
+   "c": "g",
+   "start": 0.703,
+   "end": 0.823
+  },
+  {
+   "c": "u",
+   "start": 0.823,
+   "end": 0.843
+  },
+  {
+   "c": "y",
+   "start": 0.843,
+   "end": 0.863
+  },
+  {
+   "c": ".",
+   "start": 0.863,
+   "end": 0.863
+  },
+  {
+   "c": " ",
+   "start": 0.863,
+   "end": 1.386
+  },
+  {
+   "c": "K",
+   "start": 1.386,
+   "end": 1.406
+  },
+  {
+   "c": "n",
+   "start": 1.406,
+   "end": 1.526
+  },
+  {
+   "c": "o",
+   "start": 1.526,
+   "end": 1.546
+  },
+  {
+   "c": "c",
+   "start": 1.546,
+   "end": 1.606
+  },
+  {
+   "c": "k",
+   "start": 1.606,
+   "end": 1.626
+  },
+  {
+   "c": " ",
+   "start": 1.626,
+   "end": 1.948
+  },
+  {
+   "c": "o",
+   "start": 1.948,
+   "end": 1.968
+  },
+  {
+   "c": "r",
+   "start": 1.968,
+   "end": 1.988
+  },
+  {
+   "c": " ",
+   "start": 1.988,
+   "end": 2.068
+  },
+  {
+   "c": "b",
+   "start": 2.068,
+   "end": 2.189
+  },
+  {
+   "c": "e",
+   "start": 2.189,
+   "end": 2.289
+  },
+  {
+   "c": "t",
+   "start": 2.289,
+   "end": 2.309
+  },
+  {
+   "c": ".",
+   "start": 2.309,
+   "end": 2.309
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "madeWith": {
+  "rule": "the lead's mails B766 (1) and B777 (2), Dec 5, 2026",
+  "settings": {
+   "stability": 1
+  },
+  "readBack": {
+   "stability": 1,
+   "text_boost": false,
+   "focus": null,
+   "internal_sampling_config": null,
+   "similarity": 0.75
+  },
+  "same": true
+ },
+ "wordTimes": [
+  {
+   "w": "On",
+   "start": 0.141,
+   "end": 0.201
+  },
+  {
+   "w": "you,",
+   "start": 0.261,
+   "end": 0.402
+  },
+  {
+   "w": "new",
+   "start": 0.522,
+   "end": 0.643
+  },
+  {
+   "w": "guy.",
+   "start": 0.703,
+   "end": 0.863
+  },
+  {
+   "w": "Knock",
+   "start": 1.386,
+   "end": 1.626
+  },
+  {
+   "w": "or",
+   "start": 1.948,
+   "end": 1.988
+  },
+  {
+   "w": "bet.",
+   "start": 2.068,
+   "end": 2.309
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "1db379dd9c6417b6",
+  "sound": {
+   "from": 0.03,
+   "to": 2.39
+  },
+  "firstWordAfterSound": 0.111,
+  "movedBy": {
+   "start": {
+    "w": "On",
+    "by": 0.111,
+    "timing": 0.03,
+    "tool": 0.141
+   },
+   "end": {
+    "w": "new",
+    "by": 0.053,
+    "timing": 0.59,
+    "tool": 0.643
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.022,
+   "end": 0.03
+  },
+  {
+   "c": "O",
+   "start": 0.03,
+   "end": 0.11
+  },
+  {
+   "c": "n",
+   "start": 0.11,
+   "end": 0.19
+  },
+  {
+   "c": " ",
+   "start": 0.19,
+   "end": 0.27
+  },
+  {
+   "c": "y",
+   "start": 0.27,
+   "end": 0.323
+  },
+  {
+   "c": "o",
+   "start": 0.323,
+   "end": 0.377
+  },
+  {
+   "c": "u",
+   "start": 0.377,
+   "end": 0.43
+  },
+  {
+   "c": ",",
+   "start": 0.43,
+   "end": 0.47
+  },
+  {
+   "c": " ",
+   "start": 0.47,
+   "end": 0.51
+  },
+  {
+   "c": "n",
+   "start": 0.51,
+   "end": 0.537
+  },
+  {
+   "c": "e",
+   "start": 0.537,
+   "end": 0.563
+  },
+  {
+   "c": "w",
+   "start": 0.563,
+   "end": 0.59
+  },
+  {
+   "c": " ",
+   "start": 0.59,
+   "end": 0.67
+  },
+  {
+   "c": "g",
+   "start": 0.67,
+   "end": 0.75
+  },
+  {
+   "c": "u",
+   "start": 0.75,
+   "end": 0.83
+  },
+  {
+   "c": "y",
+   "start": 0.83,
+   "end": 0.91
+  },
+  {
+   "c": ".",
+   "start": 0.91,
+   "end": 1.15
+  },
+  {
+   "c": " ",
+   "start": 1.15,
+   "end": 1.39
+  },
+  {
+   "c": "K",
+   "start": 1.39,
+   "end": 1.43
+  },
+  {
+   "c": "n",
+   "start": 1.43,
+   "end": 1.47
+  },
+  {
+   "c": "o",
+   "start": 1.47,
+   "end": 1.523
+  },
+  {
+   "c": "c",
+   "start": 1.523,
+   "end": 1.577
+  },
+  {
+   "c": "k",
+   "start": 1.577,
+   "end": 1.63
+  },
+  {
+   "c": " ",
+   "start": 1.63,
+   "end": 1.87
+  },
+  {
+   "c": "o",
+   "start": 1.87,
+   "end": 1.91
+  },
+  {
+   "c": "r",
+   "start": 1.91,
+   "end": 1.95
+  },
+  {
+   "c": " ",
+   "start": 1.95,
+   "end": 2.03
+  },
+  {
+   "c": "b",
+   "start": 2.03,
+   "end": 2.137
+  },
+  {
+   "c": "e",
+   "start": 2.137,
+   "end": 2.243
+  },
+  {
+   "c": "t",
+   "start": 2.243,
+   "end": 2.35
+  },
+  {
+   "c": ".",
+   "start": 2.35,
+   "end": 2.59
+  }
+ ]
+}

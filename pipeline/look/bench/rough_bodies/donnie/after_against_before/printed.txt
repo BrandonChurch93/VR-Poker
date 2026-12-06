@@ -1,0 +1,18 @@
+rest (idle), seat: outline rough against film mean 0.067 px, 99th 1.414 px, greatest 4.243 px = 7.62 mm at the man
+    felt beside hand L (251 px): rough 76.88, film 79.52, differ 2.64; with nothing of his casting rough 104.89, film 104.89; in film's shadow (177 px): rough 66.58, film 67.77, rough with none 103.64
+    felt beside hand R: no felt seen
+rest (idle), x3: outline rough against film mean 0.014 px, 99th 1.0 px, greatest 1.414 px = 1.15 mm at the man
+    felt beside hand L (1008 px): rough 82.77, film 86.25, differ 3.48; with nothing of his casting rough 103.94, film 103.94; in film's shadow (531 px): rough 66.41, film 68.01, rough with none 101.47
+    felt beside hand R: no felt seen
+cards (look at his cards), seat: outline rough against film mean 0.066 px, 99th 1.414 px, greatest 4.243 px = 7.62 mm at the man
+    felt beside hand L (24 px): rough 86.55, film 86.55, differ 0.0; with nothing of his casting rough 86.55, film 86.55; in film's shadow (0 px): none
+    felt beside hand R: no felt seen
+cards (look at his cards), x3: outline rough against film mean 0.015 px, 99th 1.0 px, greatest 2.0 px = 1.62 mm at the man
+    felt beside hand L (157 px): rough 84.27, film 84.27, differ 0.0; with nothing of his casting rough 84.27, film 84.27; in film's shadow (0 px): none
+    felt beside hand R: no felt seen
+action (sip), seat: outline rough against film mean 0.06 px, 99th 1.414 px, greatest 4.243 px = 7.62 mm at the man
+    felt beside hand L (242 px): rough 68.41, film 68.69, differ 0.28; with nothing of his casting rough 102.71, film 102.71; in film's shadow (238 px): rough 68.2, film 68.29, rough with none 102.87
+    felt beside hand R: no felt seen
+action (sip), x3: outline rough against film mean 0.004 px, 99th 0.0 px, greatest 1.0 px = 0.81 mm at the man
+    felt beside hand L (139 px): rough 78.02, film 80.76, differ 2.74; with nothing of his casting rough 98.83, film 98.83; in film's shadow (85 px): rough 72.24, film 74.06, rough with none 103.39
+    felt beside hand R: no felt seen

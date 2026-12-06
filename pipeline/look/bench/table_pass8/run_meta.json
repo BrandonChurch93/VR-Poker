@@ -1,0 +1,1309 @@
+{
+  "renderer": {
+    "file": "src/scenes/table/draw.ts",
+    "function": "buildTable",
+    "sceneModule": "src/scenes/table/index.ts",
+    "diagnostic": "none",
+    "captions": false,
+    "lightSource": "config/look.json (main Join 37 e215785a — zero light/grade overrides)"
+  },
+  "mainConfigLook": {
+    "grade": {
+      "gain": [
+        1.13,
+        0.93,
+        0.93
+      ],
+      "lift": [
+        0,
+        0,
+        0
+      ],
+      "saturation": 1
+    },
+    "lampLiveAngleDegrees": 38,
+    "lampLiveSoftness": 0.22,
+    "lampLiveScale": 0.43,
+    "lampBounceStrength": 0.49,
+    "lampWideStrength": 0,
+    "neonBaked": 3
+  },
+  "plainBenchLight": {
+    "type": "SpotLight (decay=0) + HemisphereLight fill",
+    "dirColor": "#fff6e8",
+    "dirIntensity": 2.6,
+    "dirPosition": [
+      1.2,
+      2.2,
+      1.8
+    ],
+    "hemiSky": "#ffffff",
+    "hemiGround": "#666666",
+    "hemiIntensity": 0.65
+  },
+  "shots": {
+    "room_v1_film": {
+      "calls": 1153,
+      "triangles": 7834626,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 85,
+      "programs": 33,
+      "perSample": {
+        "calls": 71,
+        "triangles": 489662
+      }
+    },
+    "room_v1_film_neon_off": {
+      "calls": 1153,
+      "triangles": 7834626,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 85,
+      "programs": 33,
+      "perSample": {
+        "calls": 71,
+        "triangles": 489662
+      }
+    },
+    "room_v1_film_lamp_out": {
+      "calls": 753,
+      "triangles": 7000898,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 85,
+      "programs": 55,
+      "perSample": {
+        "calls": 46,
+        "triangles": 437554
+      }
+    },
+    "room_v1_rough": {
+      "calls": 73,
+      "triangles": 96251,
+      "points": 0,
+      "lines": 0,
+      "samples": 1,
+      "geometries": 105,
+      "textures": 167,
+      "programs": 33,
+      "perSample": {
+        "calls": 71,
+        "triangles": 96247
+      }
+    },
+    "room_v2_film": {
+      "calls": 1025,
+      "triangles": 7545122,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 88,
+      "programs": 33,
+      "perSample": {
+        "calls": 63,
+        "triangles": 471568
+      }
+    },
+    "room_v3_film": {
+      "calls": 1089,
+      "triangles": 7639298,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 67,
+        "triangles": 477454
+      }
+    },
+    "close_whiskey_glass": {
+      "calls": 993,
+      "triangles": 7529314,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 61,
+        "triangles": 470580
+      }
+    },
+    "close_glass_over_dark": {
+      "calls": 993,
+      "triangles": 7529314,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 61,
+        "triangles": 470580
+      }
+    },
+    "close_whiskey_bottle": {
+      "calls": 993,
+      "triangles": 7529314,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 61,
+        "triangles": 470580
+      }
+    },
+    "close_ashtray": {
+      "calls": 1025,
+      "triangles": 7582082,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 63,
+        "triangles": 473878
+      }
+    },
+    "close_lighter": {
+      "calls": 993,
+      "triangles": 7529314,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 61,
+        "triangles": 470580
+      }
+    },
+    "close_keys": {
+      "calls": 961,
+      "triangles": 7471746,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 59,
+        "triangles": 466982
+      }
+    },
+    "close_stack": {
+      "calls": 961,
+      "triangles": 7529090,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 59,
+        "triangles": 470566
+      }
+    },
+    "close_roll": {
+      "calls": 945,
+      "triangles": 7455362,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 58,
+        "triangles": 465958
+      }
+    },
+    "close_dice": {
+      "calls": 961,
+      "triangles": 7529090,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 59,
+        "triangles": 470566
+      }
+    },
+    "close_felt_burns_line": {
+      "calls": 961,
+      "triangles": 7529090,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 59,
+        "triangles": 470566
+      }
+    },
+    "close_rail_seam": {
+      "calls": 1009,
+      "triangles": 7532386,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 62,
+        "triangles": 470772
+      }
+    },
+    "close_rail_far": {
+      "calls": 977,
+      "triangles": 7545474,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 60,
+        "triangles": 471590
+      }
+    },
+    "close_tape": {
+      "calls": 977,
+      "triangles": 7477698,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 60,
+        "triangles": 467354
+      }
+    },
+    "close_side_table": {
+      "calls": 993,
+      "triangles": 7458658,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 61,
+        "triangles": 466164
+      }
+    },
+    "close_cigar_cutter": {
+      "calls": 961,
+      "triangles": 7458434,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 59,
+        "triangles": 466150
+      }
+    },
+    "close_peanut_bowl": {
+      "calls": 945,
+      "triangles": 7362178,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 58,
+        "triangles": 460134
+      }
+    },
+    "close_cigar_box": {
+      "calls": 961,
+      "triangles": 7458434,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 59,
+        "triangles": 466150
+      }
+    },
+    "close_matchbook": {
+      "calls": 961,
+      "triangles": 7458434,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 59,
+        "triangles": 466150
+      }
+    },
+    "close_crate_top": {
+      "calls": 1009,
+      "triangles": 7512066,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 62,
+        "triangles": 469502
+      }
+    },
+    "close_beer_carrier": {
+      "calls": 1009,
+      "triangles": 7512066,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 62,
+        "triangles": 469502
+      }
+    },
+    "close_card_faces": {
+      "calls": 977,
+      "triangles": 7545474,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 60,
+        "triangles": 471590
+      }
+    },
+    "close_card_backs": {
+      "calls": 977,
+      "triangles": 7545474,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 33,
+      "perSample": {
+        "calls": 60,
+        "triangles": 471590
+      }
+    },
+    "bench_cigar_cutter": {
+      "calls": 961,
+      "triangles": 7458434,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 51,
+      "perSample": {
+        "calls": 59,
+        "triangles": 466150
+      }
+    },
+    "bench_peanut_bowl": {
+      "calls": 945,
+      "triangles": 7362178,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 51,
+      "perSample": {
+        "calls": 58,
+        "triangles": 460134
+      }
+    },
+    "bench_cigar_box": {
+      "calls": 961,
+      "triangles": 7458434,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 51,
+      "perSample": {
+        "calls": 59,
+        "triangles": 466150
+      }
+    },
+    "bench_matchbook": {
+      "calls": 961,
+      "triangles": 7458434,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 51,
+      "perSample": {
+        "calls": 59,
+        "triangles": 466150
+      }
+    },
+    "bench_side_table": {
+      "calls": 993,
+      "triangles": 7458658,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 53,
+      "perSample": {
+        "calls": 61,
+        "triangles": 466164
+      }
+    },
+    "bench_beer_carrier": {
+      "calls": 1009,
+      "triangles": 7512066,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 53,
+      "perSample": {
+        "calls": 62,
+        "triangles": 469502
+      }
+    },
+    "bench_crate_caps_opener": {
+      "calls": 961,
+      "triangles": 7367170,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 53,
+      "perSample": {
+        "calls": 59,
+        "triangles": 460446
+      }
+    },
+    "bench_keys": {
+      "calls": 961,
+      "triangles": 7471746,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 96,
+      "programs": 53,
+      "perSample": {
+        "calls": 59,
+        "triangles": 466982
+      }
+    }
+  },
+  "mainLightFilm": {
+    "lampIntensity": 4.10736,
+    "lampAngleDeg": 38,
+    "lampPenumbra": 0.22,
+    "neonIntensity": 11.94,
+    "wideIntensity": null,
+    "bounceIntensity": 1.176,
+    "fillIntensity": 1.5,
+    "menSpotsCount": 6,
+    "lampOut": false,
+    "neonOff": false,
+    "plainBench": false
+  },
+  "mainLightNeonOff": {
+    "lampIntensity": 4.10736,
+    "lampAngleDeg": 38,
+    "lampPenumbra": 0.22,
+    "neonIntensity": 0,
+    "wideIntensity": null,
+    "bounceIntensity": 1.176,
+    "fillIntensity": 1.5,
+    "menSpotsCount": 6,
+    "lampOut": false,
+    "neonOff": true,
+    "plainBench": false
+  },
+  "mainLightLampOut": {
+    "lampIntensity": 0,
+    "lampAngleDeg": 38,
+    "lampPenumbra": 0.22,
+    "neonIntensity": 0,
+    "wideIntensity": null,
+    "bounceIntensity": 0,
+    "fillIntensity": 1.5,
+    "menSpotsCount": 6,
+    "lampOut": true,
+    "neonOff": false,
+    "plainBench": false
+  },
+  "mainLightRough": {
+    "lampIntensity": 4.10736,
+    "lampAngleDeg": 38,
+    "lampPenumbra": 0.22,
+    "neonIntensity": 11.94,
+    "wideIntensity": null,
+    "bounceIntensity": 1.176,
+    "fillIntensity": 1.5,
+    "menSpotsCount": 6,
+    "lampOut": false,
+    "neonOff": false,
+    "plainBench": false
+  },
+  "propPositions": {
+    "glass.You": [
+      0.238,
+      0.7825,
+      0.328
+    ],
+    "glass.Sal": [
+      0.219,
+      0.7825,
+      -0.38
+    ],
+    "glass.Vince": [
+      -0.39,
+      0.7825,
+      -0.112
+    ],
+    "glass.Donnie": [
+      0.398,
+      0.7825,
+      -0.143
+    ],
+    "glass.You liquid": [
+      0.238,
+      0.7689999999999999,
+      0.328
+    ],
+    "whiskey_bottle liquid": [
+      0.328,
+      0.802,
+      0.199
+    ],
+    "glass.Sal liquid": [
+      0.219,
+      0.7689999999999999,
+      -0.38
+    ],
+    "glass.Vince liquid": [
+      -0.39,
+      0.7689999999999999,
+      -0.112
+    ],
+    "glass.Donnie liquid": [
+      0.398,
+      0.7689999999999999,
+      -0.143
+    ],
+    "whiskey_bottle": [
+      0.328,
+      0.88,
+      0.199
+    ],
+    "keys": [
+      -0.39,
+      0.744,
+      0.2
+    ],
+    "ashtray": [
+      -0.15,
+      0.755,
+      0.188
+    ],
+    "lighter": [
+      0.428,
+      0.7746999999999999,
+      0.277
+    ],
+    "dice.0": [
+      0.088,
+      0.748,
+      0.158
+    ],
+    "dice.1": [
+      0.131,
+      0.748,
+      0.145
+    ],
+    "cigar_box": [
+      0.717,
+      0.765,
+      0.697
+    ],
+    "cigar_cutter": [
+      0.557,
+      0.743,
+      0.866
+    ],
+    "matchbook": [
+      0.667,
+      0.7424999999999999,
+      0.945
+    ],
+    "peanut_bowl": [
+      0.816,
+      0.765,
+      0.896
+    ],
+    "beer_case": [
+      -0.79,
+      0.5700000000000001,
+      0.786
+    ],
+    "bottle_opener": [
+      -0.559,
+      0.452,
+      0.916
+    ],
+    "caps.0": [
+      -0.576,
+      0.453,
+      0.726
+    ],
+    "caps.1": [
+      -0.531,
+      0.453,
+      0.706
+    ],
+    "caps.2": [
+      -0.538,
+      0.453,
+      0.756
+    ],
+    "house_card": [
+      0.055,
+      0.7404999999999999,
+      0.29
+    ],
+    "card.0": [
+      -0.027,
+      0.74015,
+      -0.367
+    ],
+    "card.1": [
+      0.145,
+      0.7416499999999998,
+      -0.2
+    ],
+    "card.2": [
+      0.165,
+      0.7410499999999999,
+      -0.24
+    ],
+    "card.3": [
+      0.165,
+      0.7428499999999997,
+      -0.24
+    ],
+    "card.4": [
+      -0.027,
+      0.7404499999999999,
+      -0.367
+    ],
+    "card.5": [
+      0.165,
+      0.7437499999999996,
+      -0.24
+    ],
+    "card.6": [
+      -0.027,
+      0.7407499999999999,
+      -0.367
+    ],
+    "card.7": [
+      0.46101966299824804,
+      0.9990183274015729,
+      -0.029206375673148797
+    ],
+    "card.8": [
+      -0.027,
+      0.7410499999999999,
+      -0.367
+    ],
+    "card.9": [
+      0.165,
+      0.7419499999999998,
+      -0.24
+    ],
+    "card.10": [
+      0.12,
+      0.7440499999999995,
+      -0.225
+    ],
+    "card.11": [
+      -0.027,
+      0.7413499999999998,
+      -0.367
+    ],
+    "card.12": [
+      -0.027,
+      0.7416499999999998,
+      -0.367
+    ],
+    "card.13": [
+      0.145,
+      0.7434499999999996,
+      -0.2
+    ],
+    "card.14": [
+      -0.027,
+      0.7419499999999998,
+      -0.367
+    ],
+    "card.15": [
+      -0.027,
+      0.7422499999999997,
+      -0.367
+    ],
+    "card.16": [
+      0.12,
+      0.7422499999999997,
+      -0.225
+    ],
+    "card.17": [
+      -0.029206375673148776,
+      1.0027447052117533,
+      -0.47000259342753076
+    ],
+    "card.18": [
+      0.145,
+      0.7404499999999999,
+      -0.2
+    ],
+    "card.19": [
+      0.45901506579163576,
+      0.9976986342405532,
+      0.029206375673148793
+    ],
+    "card.20": [
+      -0.027,
+      0.7425499999999997,
+      -0.367
+    ],
+    "card.21": [
+      0,
+      1.007488546281614,
+      -0.46626261890751786
+    ],
+    "card.22": [
+      -0.4605001917854209,
+      0.9974065535237879,
+      0.029206375673148776
+    ],
+    "card.23": [
+      0.145,
+      0.7425499999999997,
+      -0.2
+    ],
+    "card.24": [
+      -0.456061023535753,
+      1.0015035307946043,
+      0
+    ],
+    "card.25": [
+      0.4570828005478683,
+      1.001724883422586,
+      0.014900199809629595
+    ],
+    "card.26": [
+      -0.45855456163726116,
+      0.9960013761945614,
+      -0.029206375673148776
+    ],
+    "card.27": [
+      0.45808509915117446,
+      1.002384730003096,
+      -0.0149001998096296
+    ],
+    "card.28": [
+      -0.027,
+      0.7428499999999997,
+      -0.367
+    ],
+    "card.29": [
+      -0.027,
+      0.7431499999999996,
+      -0.367
+    ],
+    "card.30": [
+      0.014900199809629592,
+      1.0058835829742476,
+      -0.4664009579878714
+    ],
+    "card.31": [
+      -0.027,
+      0.7434499999999996,
+      -0.367
+    ],
+    "card.32": [
+      0.12,
+      0.7413499999999998,
+      -0.225
+    ],
+    "card.33": [
+      0.4567618873214391,
+      1.0033035092871432,
+      -4.163336342344337e-18
+    ],
+    "card.34": [
+      -0.027,
+      0.7437499999999996,
+      -0.367
+    ],
+    "card.35": [
+      -0.027,
+      0.7440499999999995,
+      -0.367
+    ],
+    "card.36": [
+      -0.027,
+      0.7443499999999995,
+      -0.367
+    ],
+    "card.37": [
+      0.12,
+      0.7431499999999996,
+      -0.225
+    ],
+    "card.38": [
+      -0.027,
+      0.7446499999999995,
+      -0.367
+    ],
+    "card.39": [
+      -0.027,
+      0.7449499999999994,
+      -0.367
+    ],
+    "card.40": [
+      -0.45644992827719394,
+      0.9999402656151702,
+      -0.014900199809629592
+    ],
+    "card.41": [
+      -0.027,
+      0.7452499999999994,
+      -0.367
+    ],
+    "card.42": [
+      -0.014900199809629592,
+      1.006424519659784,
+      -0.4674721197414086
+    ],
+    "card.43": [
+      0.029206375673148776,
+      1.0016628318406806,
+      -0.46786026992045626
+    ],
+    "card.44": [
+      -0.027,
+      0.7455499999999994,
+      -0.367
+    ],
+    "card.45": [
+      -0.027,
+      0.7458499999999993,
+      -0.367
+    ],
+    "card.46": [
+      0.165,
+      0.7407499999999999,
+      -0.24
+    ],
+    "card.47": [
+      -0.027,
+      0.7461499999999993,
+      -0.367
+    ],
+    "card.48": [
+      -0.027,
+      0.7464499999999993,
+      -0.367
+    ],
+    "card.49": [
+      0.12,
+      0.74015,
+      -0.225
+    ],
+    "card.50": [
+      -0.027,
+      0.7467499999999992,
+      -0.367
+    ],
+    "card.51": [
+      -0.4574227433512738,
+      1.0006428542797834,
+      0.014900199809629592
+    ],
+    "stack.Donnie.0": [
+      0.34043779629282656,
+      0.743,
+      0.009386933194473385
+    ],
+    "stack.Donnie.1": [
+      0.3888454290982336,
+      0.743,
+      0.07293604693375529
+    ],
+    "stack.Donnie.2": [
+      0.34652526629157365,
+      0.749,
+      0.009984219942241907
+    ],
+    "stack.Donnie.3": [
+      0.3846987471599132,
+      0.749,
+      0.06604922566190363
+    ],
+    "stack.Donnie.4": [
+      0.3431806472949684,
+      0.755,
+      0.004803523600101471
+    ],
+    "stack.Donnie.5": [
+      0.3849470108766109,
+      0.755,
+      0.0729436262883246
+    ],
+    "stack.Donnie.6": [
+      0.34306542665511375,
+      0.761,
+      0.007188334053382278
+    ],
+    "stack.Donnie.7": [
+      0.3872268067188561,
+      0.761,
+      0.06923467427492143
+    ],
+    "stack.Donnie.8": [
+      0.34279640807583933,
+      0.767,
+      0.006065858548507094
+    ],
+    "stack.Donnie.9": [
+      0.3889881971292198,
+      0.767,
+      0.06927134072408081
+    ],
+    "stack.Donnie.10": [
+      0.04653618988145565,
+      0.773,
+      0.020649044319704116
+    ],
+    "stack.Donnie.11": [
+      0.3876698195785284,
+      0.773,
+      0.07208503323048354
+    ],
+    "stack.Donnie.12": [
+      -0.03527148457158402,
+      0.767,
+      -0.0072057182928914046
+    ],
+    "stack.Donnie.13": [
+      -0.00911458503613506,
+      0.773,
+      -0.04674317425698712
+    ],
+    "stack.Donnie.14": [
+      0,
+      0.743,
+      0
+    ],
+    "stack.You.0": [
+      -0.3275622037071735,
+      0.743,
+      0.31738693319447336
+    ],
+    "stack.You.1": [
+      -0.27915457090176643,
+      0.743,
+      0.37993604693375527
+    ],
+    "stack.You.2": [
+      -0.3214747337084264,
+      0.749,
+      0.3179842199422419
+    ],
+    "stack.You.3": [
+      -0.28330125284008684,
+      0.749,
+      0.3730492256619036
+    ],
+    "stack.You.4": [
+      -0.32481935270503165,
+      0.755,
+      0.3128035236001015
+    ],
+    "stack.You.5": [
+      -0.28305298912338916,
+      0.755,
+      0.3799436262883246
+    ],
+    "stack.You.6": [
+      -0.3249345733448863,
+      0.761,
+      0.31518833405338226
+    ],
+    "stack.You.7": [
+      -0.2807731932811439,
+      0.761,
+      0.3762346742749214
+    ],
+    "stack.You.8": [
+      -0.3252035919241607,
+      0.767,
+      0.3140658585485071
+    ],
+    "stack.You.9": [
+      -0.27901180287078026,
+      0.767,
+      0.3762713407240808
+    ],
+    "stack.You.10": [
+      -0.32593173695355654,
+      0.773,
+      0.31690713900886475
+    ],
+    "stack.You.11": [
+      -0.2803301804214716,
+      0.773,
+      0.37908503323048354
+    ],
+    "stack.You.12": [
+      -0.3285861550401896,
+      0.779,
+      0.3114662873763591
+    ],
+    "stack.You.13": [
+      -0.28014106565341357,
+      0.779,
+      0.3792111223954707
+    ],
+    "stack.You.14": [
+      0.010717350662813652,
+      0.749,
+      0.029276925978836774
+    ],
+    "stack.Vince.0": [
+      -0.3975622037071735,
+      0.743,
+      0.028386933194473385
+    ],
+    "stack.Vince.1": [
+      -0.3491545709017664,
+      0.743,
+      0.09093604693375527
+    ],
+    "stack.Vince.2": [
+      -0.3914747337084264,
+      0.749,
+      0.028984219942241905
+    ],
+    "stack.Vince.3": [
+      -0.3533012528400868,
+      0.749,
+      0.08404922566190362
+    ],
+    "stack.Vince.4": [
+      -0.39481935270503166,
+      0.755,
+      0.02380352360010147
+    ],
+    "stack.Vince.5": [
+      -0.3530529891233891,
+      0.755,
+      0.09094362628832459
+    ],
+    "stack.Vince.6": [
+      -0.3949345733448863,
+      0.761,
+      0.026188334053382275
+    ],
+    "stack.Vince.7": [
+      -0.35077319328114387,
+      0.761,
+      0.08723467427492142
+    ],
+    "stack.Vince.8": [
+      -0.3952035919241607,
+      0.767,
+      0.025065858548507094
+    ],
+    "stack.Vince.9": [
+      -0.3490118028707802,
+      0.767,
+      0.0872713407240808
+    ],
+    "stack.Vince.10": [
+      0.04517192372561047,
+      0.779,
+      -0.03463375964182391
+    ],
+    "stack.Vince.11": [
+      -0.35033018042147157,
+      0.773,
+      0.09008503323048353
+    ],
+    "stack.Vince.12": [
+      0.035535333174479634,
+      0.767,
+      -0.018900796178434584
+    ],
+    "stack.Vince.13": [
+      -0.053973681357665906,
+      0.779,
+      -0.001685740401469498
+    ],
+    "stack.Vince.14": [
+      -0.015285975250468256,
+      0.755,
+      0.009504680985812827
+    ],
+    "stack.Sal.0": [
+      -0.2785622037071735,
+      0.743,
+      -0.32061306680552665
+    ],
+    "stack.Sal.1": [
+      -0.22915457090176644,
+      0.743,
+      -0.25706395306624474
+    ],
+    "stack.Sal.2": [
+      -0.2724747337084264,
+      0.749,
+      -0.3200157800577581
+    ],
+    "stack.Sal.3": [
+      -0.23330125284008682,
+      0.749,
+      -0.2639507743380964
+    ],
+    "stack.Sal.4": [
+      -0.27581935270503166,
+      0.755,
+      -0.3251964763998985
+    ],
+    "stack.Sal.5": [
+      -0.23305298912338915,
+      0.755,
+      -0.2570563737116754
+    ],
+    "stack.Sal.6": [
+      -0.2759345733448863,
+      0.761,
+      -0.32281166594661775
+    ],
+    "stack.Sal.7": [
+      -0.2307731932811439,
+      0.761,
+      -0.2607653257250786
+    ],
+    "stack.Sal.8": [
+      -0.2762035919241607,
+      0.767,
+      -0.3239341414514929
+    ],
+    "stack.Sal.9": [
+      -0.22901180287078024,
+      0.767,
+      -0.2607286592759192
+    ],
+    "stack.Sal.10": [
+      -0.030228239657733965,
+      0.779,
+      -0.05453671723888961
+    ],
+    "stack.Sal.11": [
+      -0.2303301804214716,
+      0.773,
+      -0.2579149667695165
+    ],
+    "stack.Sal.12": [
+      -0.03318923475846602,
+      0.773,
+      0.029025414659353807
+    ],
+    "stack.Sal.13": [
+      -0.013042364825569525,
+      0.779,
+      0.058257160244529135
+    ],
+    "stack.Sal.14": [
+      0.005317958396813648,
+      0.761,
+      -0.02489416233757945
+    ],
+    "roll.Donnie.0": [
+      0.462,
+      0.767,
+      -0.012
+    ],
+    "roll.You.0": [
+      -0.206,
+      0.767,
+      0.298
+    ],
+    "roll.Vince.0": [
+      -0.275,
+      0.767,
+      0.008
+    ],
+    "roll.Sal.0": [
+      -0.155,
+      0.767,
+      -0.34
+    ]
+  }
+}

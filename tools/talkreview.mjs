@@ -2,6 +2,7 @@
 // npm run talkreview -- --take FILE.take.json [--piece KEY | --all] [--no-deliver] [--replace] [--mark "WORDS"]
 // npm run talkreview -- --list [--piece KEY]
 // npm run talkreview -- --again --one-gain DB --take FILE.take.json [--piece KEY [--laugh short|whole]] [--out DIR] [--no-deliver] [--replace] [--mark "WORDS"]
+// npm run talkreview -- --again --one-gain DB --take FILE.take.json --piece peanut --number NN [--laugh-record audio/trials/.../record.json] [--out DIR] [--no-deliver] [--replace] [--mark "WORDS"]
 // Run it as: node tools/talkreview.mjs
 // The test talking Brandon receives at Review stop 2 (kit/11-TALK.md, section 8; kit/08-BUILD-ORDER.md,
 // Phase 5): the eight pieces of script/review_set.json, each DRY (no room, no beds, no place), on a plain card
@@ -46,6 +47,15 @@
 // (--take FILE), also for a dry piece. If the hand's own gain is more than AGAIN.mostUnderDb under the gain
 // given, or a dry piece's own gain is smaller than the gain shared, nothing is made and the message gives the
 // numbers. They are also in one-gain.NN.json and in the record.
+// THE NUMBER GIVEN (the lead's mail of Dec 5, 2026, 12:12 AM MT; the brief kit/notes/brief-sound-ninth-owner.md,
+// Job 1): --number NN makes a dry piece again under a number given on the command line, so a later remake needs
+// no number written into this file. NN is a whole number above every number this file writes (the nine's, AGAIN's
+// and LAUGH's: above 12 today); whoever runs it sees to it that NN has not gone out before (deliver/ refuses a
+// name that is there unless --replace is given). With --number alone the piece is made with the rows that ship,
+// as Test Talk 07 was (so the peanut with the laugh that ships today). With --laugh-record FILE the sound of row
+// C6.21 is taken from the cut that record names: a record.json under audio/trials/, laid out as
+// pipeline/sound/trialcuts.mjs and pipeline/sound/laughtrials9.mjs lay theirs out, with one field more, `says`
+// (what the cut is, in a few words, for the laugh's card). --laugh short|whole and Test Talk 11 and 12 are as before.
 // --out DIR (under out/work/): a trial. The video and its record go there and nothing goes to deliver/.
 // --mark "WORDS" puts words on the opening card of every file made and in its record (whoever runs it sets them).
 // Videos and records go to out/work/talk-review/ with copies in deliver/ (both git-ignored). Nobody in the
@@ -105,6 +115,31 @@ export const againFault = (pieces, again = AGAIN) => {
 export const followsOf = (pieces, key = null, again = AGAIN) => (key ? { nn: again.dry[key], follows: pieces.find((p) => p.key === key).nn } : { nn: again.inRoom, follows: pieces.length + 1 });
 
 /**
+ * THE NUMBER OF A FILE MADE AGAIN, GIVEN ON THE COMMAND LINE (--number NN). The numbers this file writes: the
+ * nine's own (1 to the count of pieces, and one more), AGAIN's and LAUGH's. Pure.
+ */
+export const numbersWritten = (pieces, again = AGAIN, laugh = LAUGH) => [...Array.from({ length: pieces.length + 1 }, (_, i) => i + 1), again.inRoom, ...Object.values(again.dry), ...Object.values(laugh.cuts).map((c) => c.nn)];
+/** What is wrong with a number given: "" when it is a whole number above every number written here. Pure. */
+export const numberFault = (given, pieces, again = AGAIN, laugh = LAUGH) => {
+  const top = Math.max(...numbersWritten(pieces, again, laugh));
+  const nn = Number(given);
+  return typeof given === "string" && /^\d+$/.test(given.trim()) && Number.isInteger(nn) && nn > top && nn <= 99 ? "" : `--number is a whole number from ${top + 1} to 99, not ${given}: 1 to ${top} are the numbers of files that have gone out or are written in tools/talkreview.mjs, and no name is used twice.`;
+};
+
+/**
+ * The laugh's cut from a record given by its path (--laugh-record FILE with --number NN): what laughSwapOf reads
+ * the record against. `file` is the record's path from the repo's root, with forward slashes: a record.json
+ * under audio/trials/. The record's `says` (what the cut is, a few words) stands on the laugh's card where
+ * LAUGH_SAYS stands for the two cuts of M75. Throws, naming the fault. Pure.
+ */
+export const laughGivenOf = (file, nn, rec, laugh = LAUGH) => {
+  const m = /^(audio\/trials\/[A-Za-z0-9._\-/]+)\/record\.json$/.exec(String(file));
+  if (!m || m[1].split("/").includes("..")) throw new UsageError(`--laugh-record is a record.json under audio/trials/ (a cut that does not ship), not ${file}.`);
+  if (typeof rec?.says !== "string" || rec.says.trim() === "" || rec.says.length > 90) throw new Error(`${file} cannot be read for the laugh's cut: \`says\` is not a few words on what the cut is (1 to 90 characters). Nothing was made.`);
+  return Object.freeze({ ...laugh, cuts: Object.freeze({ given: Object.freeze({ nn, dir: m[1], says: rec.says.trim() }) }) });
+};
+
+/**
  * VINCE'S LAUGH, TWO CUTS FOR BRANDON'S EAR (the manager's call M75, Dec 2, 2026, 3:38 PM MT): the piece
  * "peanut" whole, as Test Talk 07 played it, with the sound of one row (`id`) taken from a cut of the laugh's
  * new take that is NOT SHIPPED: a file outside public/audio, in a folder the sound's buyer laid out
@@ -140,7 +175,7 @@ export const laughSwapOf = (key, rec, laugh = LAUGH) => {
   if (!faults.length && rec.marksPass !== rec.marks.every((m) => m.pass)) faults.push("`marksPass` is not what `marks` say");
   if (faults.length) throw new Error(`${cut.dir}/record.json cannot be read for the laugh's ${key} cut: ${faults.join("; ")}. Nothing was made.`);
   const marks = rec.marks.map((m) => ({ name: m.name, pass: m.pass, value: m.value, detail: m.detail }));
-  return { key, nn: cut.nn, id: laugh.id, dir: cut.dir, record: `${cut.dir}/record.json`, file: f.file, sha256: f.sha256Whole, seconds: f.seconds, lufs: f.lufs, peakDb: f.peakDb, cutSeconds: rec.seconds, marks, marksPass: rec.marksPass, missed: marks.filter((m) => !m.pass), take: rec.take ?? null, takeSha256: rec.takeSha256 ?? null, start: rec.start ?? null, end: rec.end ?? null };
+  return { key, nn: cut.nn, ...(cut.says ? { says: cut.says } : {}), id: laugh.id, dir: cut.dir, record: `${cut.dir}/record.json`, file: f.file, sha256: f.sha256Whole, seconds: f.seconds, lufs: f.lufs, peakDb: f.peakDb, cutSeconds: rec.seconds, marks, marksPass: rec.marksPass, missed: marks.filter((m) => !m.pass), take: rec.take ?? null, takeSha256: rec.takeSha256 ?? null, start: rec.start ?? null, end: rec.end ?? null };
 };
 
 /** The piece with the laugh's row taken from the cut: its file, seconds and listed numbers are the cut's. Pure. */
@@ -162,7 +197,7 @@ const countWord = (n) => ["no", "one", "two", "three", "four", "five", "six"][n]
 export const laughLines = (swap) => {
   const all = swap.marks.length;
   return [
-    `Row ${swap.id}: ${LAUGH_SAYS[swap.key]}, ${swap.cutSeconds.toFixed(3)} s.`,
+    `Row ${swap.id}: ${swap.says ?? LAUGH_SAYS[swap.key]}, ${swap.cutSeconds.toFixed(3)} s.`,
     swap.marksPass
       ? `It passes the manager's ${countWord(all)} marks.`
       : `It misses ${countWord(swap.missed.length)} of the manager's ${countWord(all)} marks: ${swap.missed.map((m) => m.detail.split(";")[0].trim()).join("; ")}.`,
@@ -787,7 +822,7 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
 };
 
 export const run = async (argv) => {
-  const o = parse(argv, { valued: ["piece", "take", "mark", "one-gain", "out", "laugh"], switches: ["list", "all", "no-deliver", "replace", "again"] });
+  const o = parse(argv, { valued: ["piece", "take", "mark", "one-gain", "out", "laugh", "number", "laugh-record"], switches: ["list", "all", "no-deliver", "replace", "again"] });
   const mark = typeof o.mark === "string" ? o.mark.trim().replace(/\.$/, "") : "";
   if (o._.length) throw new UsageError("Nothing is given without a name.");
   if (o.all && o.piece) throw new UsageError("--all makes the nine; --piece makes one of the eight dry ones. Give one of the two.");
@@ -801,6 +836,9 @@ export const run = async (argv) => {
   if (o.again && o.piece && !(o.piece in AGAIN.dry)) throw new UsageError(`--again --piece is one of ${Object.keys(AGAIN.dry).join(", ")} (the dry pieces with a number to be made again under), not ${o.piece}.`);
   if (o.laugh !== undefined && !(o.again && o.piece === LAUGH.piece)) throw new UsageError(`--laugh goes with --again --piece ${LAUGH.piece} only: it takes the sound of row ${LAUGH.id} from a cut of the laugh's new take that is not shipped (the manager's call M75).`);
   if (o.laugh !== undefined && !(o.laugh in LAUGH.cuts)) throw new UsageError(`--laugh is one of ${Object.keys(LAUGH.cuts).join(", ")}, not ${o.laugh}.`);
+  if (o.number !== undefined && !(o.again && o.piece)) throw new UsageError("--number goes with --again --piece KEY only: it gives the number a dry piece is made again under.");
+  if (o.number !== undefined && o.laugh !== undefined) throw new UsageError("--laugh short and --laugh whole have their numbers written (Test Talk 11 and 12); --number gives another. Give one of the two.");
+  if (o["laugh-record"] !== undefined && !(o.number !== undefined && o.piece === LAUGH.piece)) throw new UsageError(`--laugh-record goes with --again --piece ${LAUGH.piece} --number NN only: it takes the sound of row ${LAUGH.id} from the cut a record under audio/trials/ names.`);
   if (!o.list && !o.take) throw new UsageError(o.again ? "--again needs --take FILE.take.json (npm run take -- --preset review.hand): the files made again share one gain, and the hand in the room's own gain is one of the two numbers it is the smaller of. Without --piece the hand in the room is made, with --piece KEY that dry piece." : "The nine files of test talking share one gain, so every run needs the take of the ninth: --take FILE.take.json (npm run take -- --preset review.hand). With it alone the ninth is made, with --piece KEY that dry piece, with --all the nine.");
   // --out: a trial. It stays under out/work/ and nothing of it goes to deliver/.
   const trial = typeof o.out === "string";
@@ -834,17 +872,28 @@ export const run = async (argv) => {
     if (fault) throw new Error(fault);
     // The laugh's cut (M75): Test Talk 11 is the peanut with the SHORT cut and Test Talk 12 with the WHOLE one.
     // The peanut with the row that ships is no longer a film of its own: no name is used twice.
-    if (o.piece === LAUGH.piece && o.laugh === undefined) throw new Error(`Test Talk ${String(AGAIN.dry[LAUGH.piece]).padStart(2, "0")}: NOT MADE. By the manager's call M75 the peanut is made again with the laugh's cut: give --laugh short (Test Talk ${LAUGH.cuts.short.nn}) or --laugh whole (Test Talk ${LAUGH.cuts.whole.nn}).`);
+    if (o.number !== undefined && numberFault(o.number, pieces)) throw new UsageError(numberFault(o.number, pieces));
+    const numberGiven = o.number !== undefined ? Number(o.number) : null;
+    if (o.piece === LAUGH.piece && o.laugh === undefined && numberGiven === null) throw new Error(`Test Talk ${String(AGAIN.dry[LAUGH.piece]).padStart(2, "0")}: NOT MADE. By the manager's call M75 the peanut is made again with the laugh's cut: give --laugh short (Test Talk ${LAUGH.cuts.short.nn}) or --laugh whole (Test Talk ${LAUGH.cuts.whole.nn}).`);
     let swap = null;
     if (o.laugh !== undefined) {
       const recFile = at(...LAUGH.cuts[o.laugh].dir.split("/"), "record.json");
       if (!existsSync(recFile)) throw new Error(`There is no ${LAUGH.cuts[o.laugh].dir}/record.json on this tree: the laugh's ${o.laugh} cut cannot be read. Nothing was made.`);
       swap = laughSwapOf(o.laugh, JSON.parse(readFileSync(recFile, "utf8")));
+    }
+    if (o["laugh-record"] !== undefined) {
+      const given = String(o["laugh-record"]).replace(/\\/g, "/").replace(/^\.\//, "");
+      const recFile = at(...given.split("/"));
+      if (!existsSync(recFile)) throw new Error(`There is no ${given} on this tree: the laugh's cut cannot be read. Nothing was made.`);
+      const rec = JSON.parse(readFileSync(recFile, "utf8"));
+      swap = laughSwapOf("given", rec, laughGivenOf(given, numberGiven, rec));
+    }
+    if (swap) {
       const cutFile = at(...swap.file.split("/"));
       if (!existsSync(cutFile)) throw new Error(`${swap.file}, named by ${swap.record}, is not on disk. Nothing was made.`);
       if (sha256Of(cutFile) !== swap.sha256) throw new Error(`${swap.file} is not the file ${swap.record} names: its sha256 is ${sha256Of(cutFile)}, the record's ${swap.sha256}. Nothing was made.`);
     }
-    const follows = swap ? { ...followsOf(pieces, o.piece), nn: swap.nn } : followsOf(pieces, o.piece ?? null);
+    const follows = swap ? { ...followsOf(pieces, o.piece), nn: swap.nn } : numberGiven !== null ? { ...followsOf(pieces, o.piece), nn: numberGiven } : followsOf(pieces, o.piece ?? null);
     const nn = String(follows.nn).padStart(2, "0");
     const piece = o.piece ? (swap ? withLaughOf(chosen[0], swap) : { ...chosen[0], nn: follows.nn }) : inRoom;
     // A piece with a row that does not ship is never filled with silence. For the hand in the room the take's own rows decide.

@@ -1,0 +1,41 @@
+{
+ "made": "Dec 5, 2026, 3:17 AM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "395922035664b5c5455c7cc81a9ec996842054e4",
+ "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+ "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "watch_raised_x3_film.png",
+ "tier": "film",
+ "preset": "hand.before-draw",
+ "raised": {
+  "took": true,
+  "ticks": 44,
+  "tick": 4864,
+  "watchUp": true,
+  "helpOpen": false,
+  "wrist": {
+   "p": [
+    -0.0800009,
+    1.0349968,
+    0.5599995
+   ],
+   "q": [
+    0.2756424,
+    -0.5563219,
+    -0.3480258,
+    0.7024281
+   ]
+  },
+  "head": null
+ },
+ "see": "watch_raised_film.json"
+}

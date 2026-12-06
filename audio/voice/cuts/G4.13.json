@@ -1,0 +1,441 @@
+{
+ "id": "G4.13",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.G4.m08",
+ "take": "rest.G4.m08.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[awed, hushed] Everybody looks so cool right now.",
+ "scene": {
+  "file": "audio/voice/source/rest.G4.m08.take1.wav",
+  "start": 3.77,
+  "end": 6.46
+ },
+ "seconds": 2.69,
+ "words": {
+  "start": -0.33,
+  "end": 2.47
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "c": "E",
+   "start": 0.12,
+   "end": 0.141
+  },
+  {
+   "c": "v",
+   "start": 0.141,
+   "end": 0.181
+  },
+  {
+   "c": "e",
+   "start": 0.181,
+   "end": 0.221
+  },
+  {
+   "c": "r",
+   "start": 0.221,
+   "end": 0.261
+  },
+  {
+   "c": "y",
+   "start": 0.261,
+   "end": 0.341
+  },
+  {
+   "c": "b",
+   "start": 0.341,
+   "end": 0.422
+  },
+  {
+   "c": "o",
+   "start": 0.422,
+   "end": 0.462
+  },
+  {
+   "c": "d",
+   "start": 0.462,
+   "end": 0.522
+  },
+  {
+   "c": "y",
+   "start": 0.522,
+   "end": 0.542
+  },
+  {
+   "c": " ",
+   "start": 0.542,
+   "end": 0.622
+  },
+  {
+   "c": "l",
+   "start": 0.622,
+   "end": 0.662
+  },
+  {
+   "c": "o",
+   "start": 0.662,
+   "end": 0.723
+  },
+  {
+   "c": "o",
+   "start": 0.723,
+   "end": 0.763
+  },
+  {
+   "c": "k",
+   "start": 0.763,
+   "end": 0.823
+  },
+  {
+   "c": "s",
+   "start": 0.823,
+   "end": 0.843
+  },
+  {
+   "c": " ",
+   "start": 0.843,
+   "end": 1.004
+  },
+  {
+   "c": "s",
+   "start": 1.004,
+   "end": 1.144
+  },
+  {
+   "c": "o",
+   "start": 1.144,
+   "end": 1.164
+  },
+  {
+   "c": " ",
+   "start": 1.164,
+   "end": 1.465
+  },
+  {
+   "c": "c",
+   "start": 1.465,
+   "end": 1.526
+  },
+  {
+   "c": "o",
+   "start": 1.526,
+   "end": 1.767
+  },
+  {
+   "c": "o",
+   "start": 1.767,
+   "end": 1.827
+  },
+  {
+   "c": "l",
+   "start": 1.827,
+   "end": 1.867
+  },
+  {
+   "c": " ",
+   "start": 1.867,
+   "end": 1.947
+  },
+  {
+   "c": "r",
+   "start": 1.947,
+   "end": 2.007
+  },
+  {
+   "c": "i",
+   "start": 2.007,
+   "end": 2.048
+  },
+  {
+   "c": "g",
+   "start": 2.048,
+   "end": 2.068
+  },
+  {
+   "c": "h",
+   "start": 2.068,
+   "end": 2.108
+  },
+  {
+   "c": "t",
+   "start": 2.108,
+   "end": 2.128
+  },
+  {
+   "c": " ",
+   "start": 2.128,
+   "end": 2.208
+  },
+  {
+   "c": "n",
+   "start": 2.208,
+   "end": 2.389
+  },
+  {
+   "c": "o",
+   "start": 2.389,
+   "end": 2.409
+  },
+  {
+   "c": "w",
+   "start": 2.409,
+   "end": 2.429
+  },
+  {
+   "c": ".",
+   "start": 2.429,
+   "end": 2.429
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Everybody",
+   "start": 0.12,
+   "end": 0.542
+  },
+  {
+   "w": "looks",
+   "start": 0.622,
+   "end": 0.843
+  },
+  {
+   "w": "so",
+   "start": 1.004,
+   "end": 1.164
+  },
+  {
+   "w": "cool",
+   "start": 1.465,
+   "end": 1.867
+  },
+  {
+   "w": "right",
+   "start": 1.947,
+   "end": 2.128
+  },
+  {
+   "w": "now.",
+   "start": 2.208,
+   "end": 2.429
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6020e19fde6ca159",
+  "sound": {
+   "from": 0.01,
+   "to": 2.59
+  },
+  "firstWordAfterSound": 0.11,
+  "movedBy": {
+   "start": {
+    "w": "Everybody",
+    "by": 0.45,
+    "timing": -0.33,
+    "tool": 0.12
+   },
+   "end": {
+    "w": "cool",
+    "by": 0.437,
+    "timing": 1.43,
+    "tool": 1.867
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Everybody"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.338,
+   "end": -0.33
+  },
+  {
+   "c": "E",
+   "start": -0.33,
+   "end": -0.277
+  },
+  {
+   "c": "v",
+   "start": -0.277,
+   "end": -0.223
+  },
+  {
+   "c": "e",
+   "start": -0.223,
+   "end": -0.17
+  },
+  {
+   "c": "r",
+   "start": -0.17,
+   "end": -0.117
+  },
+  {
+   "c": "y",
+   "start": -0.117,
+   "end": -0.063
+  },
+  {
+   "c": "b",
+   "start": -0.063,
+   "end": -0.01
+  },
+  {
+   "c": "o",
+   "start": -0.01,
+   "end": 0.043
+  },
+  {
+   "c": "d",
+   "start": 0.043,
+   "end": 0.097
+  },
+  {
+   "c": "y",
+   "start": 0.097,
+   "end": 0.15
+  },
+  {
+   "c": " ",
+   "start": 0.15,
+   "end": 0.23
+  },
+  {
+   "c": "l",
+   "start": 0.23,
+   "end": 0.294
+  },
+  {
+   "c": "o",
+   "start": 0.294,
+   "end": 0.358
+  },
+  {
+   "c": "o",
+   "start": 0.358,
+   "end": 0.422
+  },
+  {
+   "c": "k",
+   "start": 0.422,
+   "end": 0.486
+  },
+  {
+   "c": "s",
+   "start": 0.486,
+   "end": 0.55
+  },
+  {
+   "c": " ",
+   "start": 0.55,
+   "end": 0.63
+  },
+  {
+   "c": "s",
+   "start": 0.63,
+   "end": 0.79
+  },
+  {
+   "c": "o",
+   "start": 0.79,
+   "end": 0.95
+  },
+  {
+   "c": " ",
+   "start": 0.95,
+   "end": 1.03
+  },
+  {
+   "c": "c",
+   "start": 1.03,
+   "end": 1.13
+  },
+  {
+   "c": "o",
+   "start": 1.13,
+   "end": 1.23
+  },
+  {
+   "c": "o",
+   "start": 1.23,
+   "end": 1.33
+  },
+  {
+   "c": "l",
+   "start": 1.33,
+   "end": 1.43
+  },
+  {
+   "c": " ",
+   "start": 1.43,
+   "end": 1.51
+  },
+  {
+   "c": "r",
+   "start": 1.51,
+   "end": 1.558
+  },
+  {
+   "c": "i",
+   "start": 1.558,
+   "end": 1.606
+  },
+  {
+   "c": "g",
+   "start": 1.606,
+   "end": 1.654
+  },
+  {
+   "c": "h",
+   "start": 1.654,
+   "end": 1.702
+  },
+  {
+   "c": "t",
+   "start": 1.702,
+   "end": 1.75
+  },
+  {
+   "c": " ",
+   "start": 1.75,
+   "end": 1.83
+  },
+  {
+   "c": "n",
+   "start": 1.83,
+   "end": 1.91
+  },
+  {
+   "c": "o",
+   "start": 1.91,
+   "end": 1.99
+  },
+  {
+   "c": "w",
+   "start": 1.99,
+   "end": 2.07
+  },
+  {
+   "c": ".",
+   "start": 2.07,
+   "end": 2.47
+  }
+ ]
+}

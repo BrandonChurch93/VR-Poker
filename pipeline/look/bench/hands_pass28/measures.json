@@ -1,0 +1,650 @@
+{
+ "note": "MEASURED by the scripts named; nothing here says a look is good. Film masks are of a second run of the same view (the film tier's frames differ by noise between runs); a mask is measured against its own frame in mask/.",
+ "filmMasks": {
+  "tool": "pipeline/look/bench/hands_tools/mask_measure.py",
+  "seat (the bench's SEAT_CAM, 21.8 degrees below the level, 70 degrees high)": {
+   "frame": [
+    2720,
+    1530
+   ],
+   "left skin": {
+    "pixels": 75629,
+    "share of frame": 0.0182,
+    "box": [
+     461,
+     853,
+     902,
+     1163
+    ],
+    "centre of box / frame": [
+     0.251,
+     0.659
+    ],
+    "mean place / frame": [
+     0.243,
+     0.659
+    ],
+    "long axis degrees above level": 17.0,
+    "length along it / frame width": 0.134,
+    "median rgb": [
+     138,
+     75,
+     49
+    ],
+    "median brightness": 86.4
+   },
+   "right skin": {
+    "pixels": 20926,
+    "share of frame": 0.005,
+    "box": [
+     1500,
+     1068,
+     1738,
+     1221
+    ],
+    "centre of box / frame": [
+     0.595,
+     0.748
+    ],
+    "mean place / frame": [
+     0.597,
+     0.745
+    ],
+    "long axis degrees above level": 12.0,
+    "length along it / frame width": 0.08,
+    "median rgb": [
+     231,
+     167,
+     129
+    ],
+    "median brightness": 177.4
+   },
+   "cloth and watch": {
+    "pixels": 334321,
+    "share of frame": 0.0803,
+    "box": [
+     0,
+     946,
+     2663,
+     1529
+    ],
+    "centre of box / frame": [
+     0.49,
+     0.809
+    ],
+    "mean place / frame": [
+     0.438,
+     0.826
+    ],
+    "long axis degrees above level": -5.6,
+    "length along it / frame width": 1.398,
+    "median rgb": [
+     24,
+     27,
+     38
+    ],
+    "median brightness": 27.0
+   },
+   "left half cloth": {
+    "pixels": 163675,
+    "long axis degrees above level": 32.0,
+    "median rgb": [
+     20,
+     23,
+     33
+    ],
+    "touches frame edge": {
+     "left": true,
+     "right": false,
+     "bottom": false
+    }
+   },
+   "right half cloth": {
+    "pixels": 170646,
+    "long axis degrees above level": -26.2,
+    "median rgb": [
+     28,
+     29,
+     42
+    ],
+    "touches frame edge": {
+     "left": false,
+     "right": false,
+     "bottom": true
+    }
+   },
+   "left over right, median brightness": 0.487
+  },
+  "pack_rest (from the seat's place, 38.5 degrees below the level, 46.67 degrees high)": {
+   "frame": [
+    2720,
+    1530
+   ],
+   "left skin": {
+    "pixels": 57988,
+    "share of frame": 0.0139,
+    "box": [
+     773,
+     716,
+     1146,
+     969
+    ],
+    "centre of box / frame": [
+     0.353,
+     0.551
+    ],
+    "mean place / frame": [
+     0.358,
+     0.539
+    ],
+    "long axis degrees above level": -6.0,
+    "length along it / frame width": 0.137,
+    "median rgb": [
+     230,
+     162,
+     125
+    ],
+    "median brightness": 173.8
+   },
+   "right skin": {
+    "pixels": 61109,
+    "share of frame": 0.0147,
+    "box": [
+     1574,
+     715,
+     1946,
+     971
+    ],
+    "centre of box / frame": [
+     0.647,
+     0.551
+    ],
+    "mean place / frame": [
+     0.643,
+     0.541
+    ],
+    "long axis degrees above level": 5.2,
+    "length along it / frame width": 0.135,
+    "median rgb": [
+     229,
+     161,
+     123
+    ],
+    "median brightness": 172.5
+   },
+   "cloth and watch": {
+    "pixels": 561805,
+    "share of frame": 0.135,
+    "box": [
+     75,
+     869,
+     2632,
+     1529
+    ],
+    "centre of box / frame": [
+     0.498,
+     0.784
+    ],
+    "mean place / frame": [
+     0.494,
+     0.816
+    ],
+    "long axis degrees above level": 0.1,
+    "length along it / frame width": 1.126,
+    "median rgb": [
+     27,
+     30,
+     42
+    ],
+    "median brightness": 30.1
+   },
+   "left half cloth": {
+    "pixels": 285750,
+    "long axis degrees above level": 39.4,
+    "median rgb": [
+     28,
+     29,
+     42
+    ],
+    "touches frame edge": {
+     "left": false,
+     "right": false,
+     "bottom": true
+    }
+   },
+   "right half cloth": {
+    "pixels": 276055,
+    "long axis degrees above level": -40.0,
+    "median rgb": [
+     27,
+     30,
+     42
+    ],
+    "touches frame edge": {
+     "left": false,
+     "right": false,
+     "bottom": true
+    }
+   },
+   "left over right, median brightness": 1.008
+  },
+  "pack_play (36.0 degrees below the level, 46.67 degrees high)": {
+   "frame": [
+    2720,
+    1530
+   ],
+   "left skin": {
+    "pixels": 147851,
+    "share of frame": 0.0355,
+    "box": [
+     320,
+     397,
+     926,
+     832
+    ],
+    "centre of box / frame": [
+     0.229,
+     0.402
+    ],
+    "mean place / frame": [
+     0.218,
+     0.404
+    ],
+    "long axis degrees above level": -3.6,
+    "length along it / frame width": 0.18,
+    "median rgb": [
+     138,
+     75,
+     49
+    ],
+    "median brightness": 86.4
+   },
+   "right skin": {
+    "pixels": 43285,
+    "share of frame": 0.0104,
+    "box": [
+     1772,
+     836,
+     2100,
+     1039
+    ],
+    "centre of box / frame": [
+     0.712,
+     0.613
+    ],
+    "mean place / frame": [
+     0.704,
+     0.601
+    ],
+    "long axis degrees above level": 5.4,
+    "length along it / frame width": 0.127,
+    "median rgb": [
+     244,
+     184,
+     150
+    ],
+    "median brightness": 194.3
+   },
+   "cloth and watch": {
+    "pixels": 384513,
+    "share of frame": 0.0924,
+    "box": [
+     0,
+     502,
+     2607,
+     1529
+    ],
+    "centre of box / frame": [
+     0.479,
+     0.664
+    ],
+    "mean place / frame": [
+     0.482,
+     0.686
+    ],
+    "long axis degrees above level": -15.2,
+    "length along it / frame width": 1.522,
+    "median rgb": [
+     26,
+     28,
+     40
+    ],
+    "median brightness": 29.0
+   },
+   "left half cloth": {
+    "pixels": 168087,
+    "long axis degrees above level": 54.8,
+    "median rgb": [
+     20,
+     23,
+     32
+    ],
+    "touches frame edge": {
+     "left": true,
+     "right": false,
+     "bottom": false
+    }
+   },
+   "right half cloth": {
+    "pixels": 216426,
+    "long axis degrees above level": -42.8,
+    "median rgb": [
+     29,
+     31,
+     44
+    ],
+    "touches frame edge": {
+     "left": false,
+     "right": false,
+     "bottom": true
+    }
+   },
+   "left over right, median brightness": 0.445
+  },
+  "end_rest_wide (the page's own aim, 10.1 degrees below the level, 100 degrees high)": {
+   "frame": [
+    2720,
+    1530
+   ],
+   "left skin": {
+    "pixels": 8228,
+    "share of frame": 0.002,
+    "box": [
+     1151,
+     1035,
+     1284,
+     1139
+    ],
+    "centre of box / frame": [
+     0.448,
+     0.71
+    ],
+    "mean place / frame": [
+     0.45,
+     0.705
+    ],
+    "long axis degrees above level": -4.7,
+    "length along it / frame width": 0.047,
+    "median rgb": [
+     229,
+     161,
+     124
+    ],
+    "median brightness": 172.7
+   },
+   "right skin": {
+    "pixels": 8734,
+    "share of frame": 0.0021,
+    "box": [
+     1435,
+     1035,
+     1569,
+     1139
+    ],
+    "centre of box / frame": [
+     0.552,
+     0.71
+    ],
+    "mean place / frame": [
+     0.55,
+     0.706
+    ],
+    "long axis degrees above level": 2.8,
+    "length along it / frame width": 0.047,
+    "median rgb": [
+     228,
+     159,
+     122
+    ],
+    "median brightness": 171.0
+   },
+   "cloth and watch": {
+    "pixels": 175981,
+    "share of frame": 0.0423,
+    "box": [
+     712,
+     1096,
+     2032,
+     1529
+    ],
+    "centre of box / frame": [
+     0.504,
+     0.858
+    ],
+    "mean place / frame": [
+     0.5,
+     0.885
+    ],
+    "long axis degrees above level": -0.3,
+    "length along it / frame width": 0.56,
+    "median rgb": [
+     27,
+     30,
+     43
+    ],
+    "median brightness": 30.5
+   },
+   "left half cloth": {
+    "pixels": 88400,
+    "long axis degrees above level": 44.8,
+    "median rgb": [
+     28,
+     30,
+     43
+    ],
+    "touches frame edge": {
+     "left": false,
+     "right": false,
+     "bottom": true
+    }
+   },
+   "right half cloth": {
+    "pixels": 87581,
+    "long axis degrees above level": -44.1,
+    "median rgb": [
+     26,
+     30,
+     43
+    ],
+    "touches frame edge": {
+     "left": false,
+     "right": false,
+     "bottom": true
+    }
+   },
+   "left over right, median brightness": 1.01
+  }
+ },
+ "tiles1and4": {
+  "what": "the right hand's skin and cloth inside the boxes of tiles 1 and 4 of six/ (the lead's B424 B, 1)",
+  "values": {
+   "1 (at rest) right skin": {
+    "pixels": 61109,
+    "median rgb": [
+     229,
+     161,
+     123
+    ],
+    "mean rgb": [
+     215,
+     150,
+     116
+    ],
+    "share brighter than 60": 0.958,
+    "upper quartile rgb": [
+     239,
+     175,
+     140
+    ]
+   },
+   "1 (at rest) cloth": {
+    "pixels": 48722,
+    "median rgb": [
+     35,
+     37,
+     49
+    ],
+    "mean rgb": [
+     36,
+     38,
+     49
+    ],
+    "share brighter than 60": 0.061,
+    "upper quartile rgb": [
+     45,
+     46,
+     59
+    ]
+   },
+   "4 (fist) right skin": {
+    "pixels": 43285,
+    "median rgb": [
+     244,
+     184,
+     150
+    ],
+    "mean rgb": [
+     217,
+     158,
+     126
+    ],
+    "share brighter than 60": 0.916,
+    "upper quartile rgb": [
+     247,
+     188,
+     155
+    ]
+   },
+   "4 (fist) cloth": {
+    "pixels": 53713,
+    "median rgb": [
+     70,
+     75,
+     89
+    ],
+    "mean rgb": [
+     68,
+     72,
+     85
+    ],
+    "share brighter than 60": 0.728,
+    "upper quartile rgb": [
+     88,
+     93,
+     109
+    ]
+   }
+  },
+  "lamp": {
+   "bulb": [
+    0,
+    1.61,
+    0
+   ],
+   "liveConeHalfAngleDegrees": 38,
+   "liveSoftness": 0.22,
+   "fullInsideDegrees": 29.6,
+   "degreesOffTheLampsAxis": {
+    "the right wrist at rest": 34.5,
+    "the right wrist at the fist": 31.0,
+    "the left wrist holding the fan up to look": 45.4
+   },
+   "coneShareReckoned": {
+    "the right wrist at rest": 0.42,
+    "the right wrist at the fist": 0.94,
+    "the cuff at rest (40 mm behind the wrist)": 0.09,
+    "the cuff at the fist": 0.58,
+    "the left wrist holding the fan up": 0
+   },
+   "note": "angles MEASURED from config and the poses (/tmp script, src/scenes/room/room.ts lampPlaces); the cone's share is RECKONED with three.js's own smoothstep between the cone's edge and its soft start, not read from the renderer"
+  }
+ },
+ "b373": {
+  "command": "node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough",
+  "before": {
+   "commit": "6cfe8b1832746ecbfc134599c374c437b20abd4b",
+   "hands": {
+    "draws": 22,
+    "of": 6,
+    "triangles": 194448,
+    "ofTriangles": 30000
+   },
+   "wholeFrame": {
+    "draws": 141,
+    "triangles": 347791
+   }
+  },
+  "after": {
+   "commit": "83ab85073a1aa90b3a78e7e9739ea78c226e5d49",
+   "hands": {
+    "draws": 5,
+    "of": 6,
+    "triangles": 29826,
+    "ofTriangles": 30000
+   },
+   "wholeFrame": {
+    "draws": 124,
+    "triangles": 183169
+   }
+  },
+  "seatStills": {
+   "size": [
+    1280,
+    720
+   ],
+   "pixelsDifferingByMoreThan24Levels": 8226,
+   "ofThemAboveTheCuffs(y<650)": 87,
+   "specksAboveTheCuffs": 37,
+   "largestSpeck": {
+    "pixels": 44,
+    "x": [
+     463,
+     484
+    ],
+    "y": [
+     646,
+     650
+    ],
+    "where": "the left wrist at the watch and the cuff's rim"
+   },
+   "everyOtherSpeckPixels": "1 to 3",
+   "medianDifferenceOnTheSkin": 1,
+   "cuffAndSleeve": {
+    "pixels": 8139,
+    "thickestPx": 18.4,
+    "why": "the sleeve is the 520 mm one aimed at the elbow by the seat, not the straight 285 mm one"
+   }
+  }
+ },
+ "merge": {
+  "commit": "1495864da73a864b640240e0d0a0125d150f63b8",
+  "parents": [
+   "7aec749f6e7d78f1a8d7f5b0defb1fea5224e3c1",
+   "6cfe8b1832746ecbfc134599c374c437b20abd4b"
+  ],
+  "tsc": 0,
+  "handsTests": {
+   "files": "35 of 35",
+   "tests": "317 of 317",
+   "seconds": 266.0,
+   "load": "two film renders beside it"
+  },
+  "wholeNightFilesAlone": {
+   "on": "83ab85073a1aa90b3a78e7e9739ea78c226e5d49",
+   "tests/table.dealjoin.test.ts": "5 of 5, 92.1 s",
+   "tests/shop.economy-stress.test.ts": "4 of 4, 110.8 s",
+   "tests/hands.playthrough.test.ts": "5 of 5, 127.7 s (inside the 35 files)"
+  },
+  "wholeTest": "NOT run on this merge (UNKNOWN)",
+  "watchPoseWithTheWords12DegreeTilt": {
+   "elbow": [
+    -0.31,
+    0.941,
+    0.639
+   ],
+   "swivelDegrees": 63.3,
+   "sidewaysDegrees": 20.0,
+   "forearmFromLevelDegrees": 21.1
+  }
+ }
+}

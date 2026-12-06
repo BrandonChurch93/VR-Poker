@@ -1,0 +1,34 @@
+{
+ "renderedFrom": {
+  "commit": "741ee86a0d119913276d398a3f40fb58bd6f7aab",
+  "changes": 0,
+  "how": "both head files of this commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page; the right column is the same draw after castShadow was set false on every light of the scene"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2889276,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "the game's room.v1 with lamp=1, hand.before-draw",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "crop x 180 to 680, y 480 to 780 of 960 x 960"
+ },
+ "face": "laughPeakHeadBack",
+ "measured": {
+  "roughPixelsThatDifferWithShadowsOff": 0,
+  "filmPixelsOver8LevelsThatDifferWithShadowsOffInThisCrop": 16362
+ },
+ "caption": "top row rough, bottom row film; left as the game draws it, right with every light's shadow off. The streaks at the dark edge under the jaw are in all four.",
+ "picture": "741ee86a_neck_under_the_jaw_laughs_peak_seat_x3_top_rough_bottom_film_left_as_drawn_right_shadows_off.png",
+ "sha256": "76a2a935df190e1c84be8a7285e93c4e70e55a04f4f100e0720d8df50ea0c277"
+}

@@ -1,0 +1,123 @@
+{
+  "made": "Dec 4, 2026, 3:52 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the house card open on one tab, in the left hand, from the player's eyes",
+  "view": "eyes",
+  "frame": 60,
+  "take": {
+    "ticks": 120,
+    "sha256": "5d5640f1332148f8fd9ba7799c796a4761568b6f75db1d5628057ae5f2b589c3",
+    "script": [
+      {
+        "tick": 0,
+        "head": {
+          "p": [
+            0,
+            1.2,
+            0.8999999999999999
+          ],
+          "q": [
+            -0.224552,
+            0.113217,
+            0.026277,
+            0.967506
+          ]
+        },
+        "left": {
+          "wrist": {
+            "p": [
+              0.019999999999999997,
+              0.79,
+              0.39999999999999997
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "holds": "house_card"
+        }
+      },
+      {
+        "tick": 30,
+        "left": {
+          "wrist": {
+            "p": [
+              -0.17,
+              0.91,
+              0.52
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "holds": "house_card"
+        }
+      },
+      {
+        "tick": 40,
+        "presses": [
+          "shop.card.pick"
+        ]
+      },
+      {
+        "tick": 46,
+        "presses": [
+          "shop.category:Bad ideas"
+        ]
+      }
+    ]
+  },
+  "worldShop": {
+    "cardOpen": true,
+    "card": {
+      "view": "grid",
+      "category": "Bad ideas",
+      "selected": null,
+      "hovered": null,
+      "focus": null,
+      "dollars": 190
+    }
+  },
+  "cardHeldBy": "left",
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.11200000000000002,
+      0.9620000000000001,
+      0.425
+    ],
+    "scale": 0.88
+  },
+  "leftWrist": [
+    -0.17,
+    0.91,
+    0.52
+  ],
+  "loadSeconds": 5.77,
+  "drawSeconds": 2.86
+}

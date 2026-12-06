@@ -1,0 +1,20 @@
+/tmp/b693/film/beer_3x_film.png  123.6 s  commit e3560ba8ec9e3351e34127075e2c9ee2822c6b2b
+the bought things' middle at 0.2200, 0.8550, 0.1300; size 0.0705 x 0.2300 x 0.0716 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 224  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 120  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 32  castShadow true
+  meshes under shop.scene: 4, seen 4
+/tmp/b693/film/bottle_rocket_3x_film.png  103.7 s  commit e3560ba8ec9e3351e34127075e2c9ee2822c6b2b
+the bought things' middle at 0.1927, 0.7588, 0.1380; size 0.0942 x 0.0376 x 0.2763 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 32  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 96  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 64  castShadow true
+  meshes under shop.scene: 4, seen 4
+/tmp/b693/film/quarters_3x_film.png  103.5 s  commit e3560ba8ec9e3351e34127075e2c9ee2822c6b2b
+the bought things' middle at 0.2500, 0.7543, 0.1200; size 0.0700 x 0.0287 x 0.0287 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 80  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 144  castShadow true
+  meshes under shop.scene: 3, seen 3

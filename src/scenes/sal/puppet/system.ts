@@ -10,8 +10,11 @@ import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, t
 import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
+import { hasLineFile, sayLine } from "../../../talk/system";
 import { cardsOf, handOf } from "../../table/cards";
-import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
+import { serveWayOf } from "../../table/bought";
+import { servedThingOf } from "../built/serve";
+import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
@@ -19,6 +22,56 @@ import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
 import { respond, type Response } from "./respond";
 import { tidy3 } from "./vec";
+
+/** Reactive laugh rows a man may speak (one line per row so removing a row is a one-line change; B595). A row without a file on the join is never chosen. */
+export const REACTIVE_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> = {
+  Sal: [
+    "F1.01", // shipped via D1.r01
+    "F1.02", // shipped via D1.r03
+    "F1.03",
+    "F1.04",
+    "F1.05",
+  ],
+  Vince: [
+    "F1.17", // shipped via D2.r04
+  ],
+  Donnie: [
+    "F1.31",
+    "F1.32",
+    "F1.33",
+    "F1.34",
+    "F1.35",
+  ],
+};
+
+const CUES_FOR_LAUGH_SOUND = (() => {
+  const out = new Map<string, string[]>();
+  for (const [id, row] of LINE) {
+    const soundId = (row as { sound_id?: string }).sound_id;
+    if (!soundId || row.kind !== "cue") continue;
+    const key = `${row.speaker}:${soundId}`;
+    const list = out.get(key) ?? [];
+    list.push(id);
+    out.set(key, list);
+  }
+  return out;
+})();
+
+/** Laugh rows for `man` that have a shipped voice file on this join vs those only planned. */
+export const laughRowsFor = (world: World, man: ManName): { shipped: string[]; plannedOnly: string[] } => {
+  const shipped: string[] = [];
+  const plannedOnly: string[] = [];
+  for (const f1 of REACTIVE_LAUGH_ROWS[man]) {
+    if (hasLineFile(world, f1)) {
+      shipped.push(f1);
+      continue;
+    }
+    const cue = CUES_FOR_LAUGH_SOUND.get(`${man}:${f1}`)?.find((id) => hasLineFile(world, id));
+    if (cue) shipped.push(cue);
+    else plannedOnly.push(f1);
+  }
+  return { shipped, plannedOnly };
+};
 
 /** STAND-IN numbers of the men's own: how far the player's head or a hand goes in one puppet step before a man sees it move (metres), and how long that keeps his eyes (seconds). */
 const PLAYER_MOVES_M = 0.02;
@@ -60,7 +113,13 @@ export const hasHisCards = (world: Readonly<World>, me: ManName): boolean => {
   return wanted > 0 && mine.length >= wanted && mine.every((t) => !t.data.path);
 };
 
-const ticksOf = (seconds: number, ctx: Ctx): number => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
+const isFiniteV3 = (p: readonly number[] | null | undefined): p is Vec3 =>
+  !!p && p.length >= 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.call(ACTIONS, name);
+const ticksOf = (seconds: number, ctx: Ctx): number => {
+  if (!Number.isFinite(seconds) || seconds <= 0) return 1;
+  return Math.max(1, Math.min(1e9, Math.round(seconds * ctx.clock.tickHz)));
+};
 const isMan = (s: string): s is ManName => (MEN as readonly string[]).includes(s);
 
 /** The point a look target names, room space. The player's head is read from the world when the look begins and held. */
@@ -72,10 +131,18 @@ export const lookPointOf = (target: string | null, ch: Character, s: ManState, w
   if (target === null) return aheadOf(ch, c);
   if (target === "You") {
     const p = world.hands.head.p;
-    // A head that was never placed (a night with no player's body, as on paper) sits at the player's seat at eye height.
-    return p[0] === 0 && p[1] === 0 && p[2] === 0 ? tidy3([frameOf("You", c).seat[0], c.seat.eyeHeightM, frameOf("You", c).seat[2]]) : tidy3([p[0], p[1], p[2]]);
+    // A head that was never placed (a night with no player's body, as on paper) or has non-finite coordinates sits at the player's seat at eye height.
+    return !isFiniteV3(p) || (p[0] === 0 && p[1] === 0 && p[2] === 0)
+      ? tidy3([frameOf("You", c).seat[0], c.seat.eyeHeightM, frameOf("You", c).seat[2]])
+      : tidy3([p[0], p[1], p[2]]);
   }
   if (isMan(target)) return tidy3(seatedHead(target, c));
+  if (target === "serve_thing") {
+    const thing = servedThingOf(world.things.list, world.shop?.serve ?? null);
+    const way = thing ? serveWayOf(world.things.list, thing) : null;
+    if (way && !way.byFloor) return tidy3(way.down);
+    return aheadOf(ch, c);
+  }
   if (target === "cards") return tidy3(pointOf(s.cards === "held" ? "fan" : "cards", ch, fr, sz, tr));
   return tidy3(pointOf(target, ch, fr, sz, tr));
 };
@@ -111,11 +178,34 @@ export interface ManSystemOptions {
    * Draws the man in place of the stand-in's shapes (draw.ts). Left out: the stand-in, exactly as before.
    * The system still writes world.men.<man>; the drawer only draws from it (src/scenes/sal/built).
    */
-  drawer?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void } | Promise<{ draw(world: Readonly<World>, frame: FrameInfo): void }>;
+  drawer?: (
+    ch: Character,
+    stage: Stage,
+    ctx: Ctx,
+  ) =>
+    | { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void }
+    | Promise<{ draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void }>;
   /** For a test: the timer of the limit a given drawer has to come within (limit.ts, ruling B208), in place of the wall's clock. */
   filesTimer?: Timer;
   /** For a test: the stand-in's builder, in place of draw.ts. */
-  standIn?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void };
+  standIn?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void };
+  /**
+   * WHAT IS DRAWN DECIDES THE LENGTH (the lead's ruling B520 (2), Dec 5, 2026). Given by a man whose body file
+   * has a performance for each action: the puppet steps of the performance that is drawn for the action that
+   * has just been written on his slice (`action`, `variant`, `actionSince` and the line as it stands), read
+   * from the file's own table; null where nothing is drawn for it. The action then lasts as long as that
+   * performance (`actionUntil`). What the GAME waits for does not move: `busyUntil` stays on the engine's
+   * seconds, and an order of the game, a reaction and a queued action begin on the ticks they began on before
+   * (`orderedUntil`), so no tick of the night changes (config.game.orderedRowsWhole's note: Vince's and
+   * Donnie's rows gate nothing without the manager's word). Left out (Sal): nothing here runs.
+   */
+  clipSteps?: (s: Readonly<ManState>, k: number) => number | null;
+  /**
+   * Given with `clipSteps`: whether a business he picked himself may begin on puppet step T (the same ruling:
+   * "Business begins only if it can end before his next action that is already known"). False: it is not
+   * begun and he waits for his next one.
+   */
+  businessMayBegin?: (action: string, s: Readonly<ManState>, T: number, world: Readonly<World>, ctx: Ctx) => boolean;
 }
 
 export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): System => {
@@ -123,11 +213,21 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   const me = ch.name;
   /** His built rows gate the game while config.game.orderedRowsWhole is true (src/core/world.ts, ROWS_WHOLE_MEN). */
   const gatesByRows = ROWS_WHOLE_MEN.includes(me);
+  /**
+   * The tick the action he is doing ends for the GAME's orders. With `clipSteps` an action of the game is drawn
+   * to the end of its performance, and `busyUntil` keeps the engine's end (a look at his cards that waits moves
+   * `busyUntil` one step on only after that end has passed). Without it: `actionUntil`, as before.
+   */
+  const orderedUntil = (s: Readonly<ManState>): number =>
+    options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
 
   const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number): void => {
-    const point = lookPointOf(target, ch, s, world, ctx);
-    const same = s.lookAt === target && point[0] === s.lookPoint[0] && point[1] === s.lookPoint[1] && point[2] === s.lookPoint[2];
-    s.lookUntil = Math.max(s.lookUntil, T + holdTicks);
+    const safeHold = Number.isFinite(holdTicks) ? Math.max(0, Math.min(1e9, holdTicks)) : 0;
+    const ahead = aheadOf(ch, ctx.config);
+    const rawPoint = lookPointOf(target, ch, s, world, ctx);
+    const point: Vec3 = isFiniteV3(rawPoint) ? rawPoint : ahead;
+    const same = isFiniteV3(s.lookPoint) && s.lookAt === target && point[0] === s.lookPoint[0] && point[1] === s.lookPoint[1] && point[2] === s.lookPoint[2];
+    s.lookUntil = Number.isFinite(s.lookUntil) ? Math.max(s.lookUntil, T + safeHold) : T + safeHold;
     if (same) return;
     // Where the DRAWN eyes, head and shoulders aim on this tick (the faces' own eases), read before the new
     // look is written: each part of the new look starts from where it is, so a look begun inside the look
@@ -137,23 +237,24 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // 6:06 PM MT). The stand-in's head arrives in 3 to 6 puppet steps and the faces' head in 0.6 s, so the
     // faces' from-point is not where the stand-in's head is: begun from it, the drawn head went back toward
     // the look before in one step (MEASURED, CONTRACT.md section L). The stand-in goes on from where it is.
-    const stand = tidy3(headPointNow(s, T, k));
+    const rawStand = tidy3(headPointNow(s, T, k));
+    const stand: Vec3 = isFiniteV3(rawStand) ? rawStand : ahead;
     // The three from-points are written WHOLE, not rounded to a tenth of a millimetre as the poses are (asked
     // by the faces' fifth owner through the lead, Dec 2, 2026, 4:35 PM MT). A rounded from-point moved the part
     // by up to 0.087 mm on the tick a look begins, on top of the look's own step, and the faces' test of the
     // largest turn in one tick has less room than that (tests/faces.look.night.test.ts). `lookFromNow` is plus,
     // minus, times and one division on doubles, so the numbers are the same on every machine. `lookPoint`
     // stays as it was.
-    s.lookFromEyes = [from.eyes[0], from.eyes[1], from.eyes[2]];
-    s.lookFromPoint = [from.head[0], from.head[1], from.head[2]];
-    s.lookFromShoulders = [from.shoulders[0], from.shoulders[1], from.shoulders[2]];
+    s.lookFromEyes = isFiniteV3(from.eyes) ? [from.eyes[0], from.eyes[1], from.eyes[2]] : [ahead[0], ahead[1], ahead[2]];
+    s.lookFromPoint = isFiniteV3(from.head) ? [from.head[0], from.head[1], from.head[2]] : [ahead[0], ahead[1], ahead[2]];
+    s.lookFromShoulders = isFiniteV3(from.shoulders) ? [from.shoulders[0], from.shoulders[1], from.shoulders[2]] : [ahead[0], ahead[1], ahead[2]];
     s.lookFromStand = stand;
     s.lookPoint = point;
     s.lookAt = target;
     if (target === "You") ch.flags.look("player");
     else if (target !== null && isMan(target)) ch.flags.look("man");
     s.lookSince = T;
-    s.lookUntil = T + holdTicks;
+    s.lookUntil = T + safeHold;
     // Three ways of turning to look, never the same twice running.
     const stream = ctx.random.stream(`${ch.unit}.look`);
     let v = stream.int(LOOK_VARIANTS);
@@ -161,8 +262,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lookVariant = v;
   };
 
-  const start = (s: ManState, name: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
-    const def = actionOf(name);
+  const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
+    const name = hasAction(rawName) ? rawName : "idle";
+    const def = safeActionOf(name);
     // Every action starts from where his hands and trunk are now.
     const before = toldAt(s, T, ch, ctx.config);
     // A cut: this action is started over one that had not run out (by the game, by a reaction, by a line of his).
@@ -180,8 +282,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const stepBefore = T - k >= s.actionSince ? toldAt(s, T - k, ch, ctx.config) : null;
       const seenR = stepBefore !== null && stepBefore.holdR === pose.holdsR;
       const seenL = stepBefore !== null && stepBefore.holdL === pose.holdsL;
-      if (cut && pose.holdsR !== null && seenR) carried.push({ what: pose.holdsR, hand: "R", from: tidy3(pose.handR) });
-      if (cut && pose.holdsL !== null && !keepsFan && seenL) carried.push({ what: pose.holdsL, hand: "L", from: tidy3(pose.handL) });
+      const prevPose = cut && (seenR || seenL) ? poseOf(s, T - k, world.seed, ch, ctx.config) : null;
+      if (cut && pose.holdsR !== null && seenR) carried.push({ what: pose.holdsR, hand: "R", from: tidy3(prevPose!.handR) });
+      if (cut && pose.holdsL !== null && !keepsFan && seenL) carried.push({ what: pose.holdsL, hand: "L", from: tidy3(prevPose!.handL) });
     }
     s.from = fromOf(before);
     s.carried = carried;
@@ -214,6 +317,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       v = ctx.random.stream(`${ch.unit}.variant`).int(def.variants);
       if (v === s.lastVariant[name]) v = (v + 1) % def.variants;
     }
+    // B752: a push the run squeezed (`ticks` given) is drawn as a variant whose release can be drawn in those
+    // ticks. Only where the engine's ticks are the length of what is drawn: a man with `clipSteps` draws his
+    // performance at its own length and is left his pick.
+    if (ticks !== undefined && !options.clipSteps) v = pushVariantFor(name, v, Math.max(k, Math.floor(ticks / k) * k));
     if (name !== "idle") s.lastVariant[name] = v;
     // The action is a stand-in for a part (CONTRACT.md, F): his own folder flags it, the id written out.
     ch.flags.action(name, v);
@@ -231,7 +338,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // The caller says whose action it is and which variant was picked (the lead, B191): an action he picks on
     // his own then takes the seconds of the performance drawn for it (the scene's seconds.json), where he has one.
     const engineTicks = Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
-    s.actionUntil = T + engineTicks;
+    const variantSeconds = def.seconds(args, { unit: ch.unit, variant: v });
+    const baseSeconds = def.seconds(args);
+    const squeezed = ticks !== undefined && ticks < ticksOf(baseSeconds, ctx);
+    const holdTicks = !squeezed && variantSeconds > baseSeconds ? Math.max(engineTicks, Math.floor(ticksOf(variantSeconds, ctx) / k) * k) : engineTicks;
+    s.actionUntil = T + holdTicks;
+    let busyTicks = engineTicks;
     if (ctx.config.game.orderedRowsWhole === true) {
       // THE ROWS WHOLE (the lead's ruling of Dec 2, 2026, 3:38 PM MT, his item 116; the manager's M78): an
       // action the game orders of a man who has a built row lasts the row's own length where that is longer
@@ -241,9 +353,18 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.engineUntil = T + engineTicks;
       const draw = name === "deal the draw" || name === "dealer draws" ? (() => { const pc = placeAndCount(args, me); return drawRoundOf(world.game.view, pc.place, pc.count); })() : undefined;
       const built = def.kind === "game" && gatesByRows ? rowSeconds(ch.unit, name, v, args, me, draw) : null;
-      if (built !== null) s.actionUntil = T + Math.max(engineTicks, Math.max(k, Math.floor(ticksOf(built, ctx) / k) * k));
+      if (built !== null) {
+        const builtTicks = Math.max(engineTicks, Math.max(k, Math.floor(ticksOf(built, ctx) / k) * k));
+        busyTicks = builtTicks;
+        s.actionUntil = T + Math.max(holdTicks, builtTicks);
+      }
     }
-    s.busyUntil = def.kind === "game" ? s.actionUntil : null;
+    s.busyUntil = def.kind === "game" ? T + busyTicks : null;
+    if (options.clipSteps && name !== "idle") {
+      // B520 (2): the action lasts as long as the performance drawn for it. `busyUntil` (above) is not moved.
+      const steps = options.clipSteps(s, k);
+      if (steps !== null && Number.isFinite(steps) && steps >= 1) s.actionUntil = T + Math.floor(steps) * k;
+    }
     if (def.look) {
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
       look(s, target === me ? "cards" : target, T, s.actionUntil - T, world, ctx, k);
@@ -259,7 +380,19 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.handR = tidy3(pose.handR);
   };
 
+  const MAX_REACTIVE_LAUGHS_PER_NIGHT = 4;
+  type LaughMemory = { lastLaughRow: string | null; pendingLaugh: boolean; laughsThisNight: number; lastLaughRowAt: Map<string, number>; seenScriptedStarts: Set<number> };
+  const laughMem = new WeakMap<World, LaughMemory>();
+  const laughOf = (world: World): LaughMemory => {
+    let m = laughMem.get(world);
+    if (!m) {
+      m = { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() };
+      laughMem.set(world, m);
+    }
+    return m;
+  };
   const init = (world: World, ctx: Ctx): void => {
+    laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() });
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
@@ -276,20 +409,44 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   };
 
   const step = (world: World, _inputs: Inputs, tick: number, ctx: Ctx): void => {
+    if (!Number.isFinite(tick) || tick < 0 || tick > 1e12) return;
     const s = world.men[me];
     const view = world.game.view;
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     const T = tick + 1;
 
+    // Self-heal externally corrupted action or non-finite state fields so the next valid tick recovers cleanly.
+    if (!hasAction(s.action)) {
+      s.action = "idle";
+      s.actionSince = T;
+      s.actionUntil = T;
+    }
+    if (!Number.isFinite(s.actionSince)) s.actionSince = 0;
+    if (!Number.isFinite(s.actionUntil)) s.actionUntil = s.actionSince;
+    if (!Number.isFinite(s.lookSince)) s.lookSince = 0;
+    if (!Number.isFinite(s.lookUntil)) s.lookUntil = T;
+    if (!Number.isFinite(s.nextBusinessAt)) s.nextBusinessAt = T + ticksOf(ch.businessSeconds[0], ctx);
+    const ahead = aheadOf(ch, ctx.config);
+    if (!isFiniteV3(s.lookPoint)) s.lookPoint = [ahead[0], ahead[1], ahead[2]];
+    if (!isFiniteV3(s.lookFromPoint)) s.lookFromPoint = [ahead[0], ahead[1], ahead[2]];
+    if (s.lookFromEyes !== null && !isFiniteV3(s.lookFromEyes)) s.lookFromEyes = null;
+    if (s.lookFromStand !== null && !isFiniteV3(s.lookFromStand)) s.lookFromStand = null;
+    if (s.lookFromShoulders !== null && !isFiniteV3(s.lookFromShoulders)) s.lookFromShoulders = null;
+
     // What happened this tick waits in his inbox for the next puppet step.
     if (world.game.happenings.length > 0) {
       const inHand = view ? view.order.filter((seat) => view.seats[seat].inHand) : [];
       const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
-      for (const e of world.game.happenings) for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
+      for (const e of world.game.happenings) {
+        if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
+        for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
+      }
     }
     // A thing hit him this tick (the things step before the men; kit/13: "The man flinches at once").
     // The face player blinks on this tick. His pose does not read it, so it is written on the tick itself.
     for (const h of world.things.happened) if (h.what === "hit" && h.on === me) s.startledAt = tick;
+    // His temper from the shop (the shop steps after the men; CONTRACT.md:18 — each man's scene owns world.men.<man>).
+    if (world.shop.temper) s.temper = world.shop.temper[me];
     if (T % k !== 0) return;
 
     // ---- a puppet step ----
@@ -344,7 +501,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
     // His cards have landed and no action of the game of his is going (the dealer's deal): what waited for
     // them is his to do now, as an action of the game.
-    const midGame = musts.length > 0 || s.queue.length > 0 || (T < s.actionUntil && actionOf(s.action).kind === "game");
+    const midGame = musts.length > 0 || s.queue.length > 0 || (T < orderedUntil(s) && safeActionOf(s.action).kind === "game");
     if (s.awaits.length > 0 && !midGame && (hasHisCards(world, me) || T - s.awaits[0].since >= ticksOf(CARDS_WAIT_AT_MOST_SECONDS, ctx))) {
       for (const a of s.awaits) {
         musts.push({ action: a.action, args: a.args, must: true });
@@ -355,18 +512,31 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // The act that goes with the line he begins to say, when the game asks nothing of him on this step.
     const act = s.lineId !== null && s.lineId !== wasSaying ? ch.flags.acts[s.lineId] : undefined;
     if (act && !may) may = { action: act.action };
-    const free = s.queue.length === 0 && (s.action === "idle" || T >= s.actionUntil || actionOf(s.action).kind !== "game");
+    const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
+    const lm = laughOf(world);
+    if (mine && mine.momentId !== null && !lm.seenScriptedStarts.has(mine.startTick) && laughRowsFor(world, me).shipped.includes(mine.lineId)) {
+      lm.seenScriptedStarts.add(mine.startTick);
+      lm.laughsThisNight++;
+      lm.lastLaughRow = mine.lineId;
+      lm.lastLaughRowAt.set(mine.lineId, mine.startTick);
+    }
+    if (musts.length > 0 && may?.action === "laugh") lm.pendingLaugh = true;
+    if (musts.length === 0 && free && !may && lm.pendingLaugh) {
+      lm.pendingLaugh = false;
+      if (lm.laughsThisNight < MAX_REACTIVE_LAUGHS_PER_NIGHT) may = { action: "laugh" };
+    }
     if (musts.length > 0) {
       // An action of the game cuts what he is doing. Two of them on one step (he tops up, then he calls) are done one after the other.
-      const seconds = musts.map((r) => actionOf(r.action as string).seconds(r.args ?? []));
-      const squeeze = runMostSeconds(seconds) / seconds.reduce((a, b) => a + b, 0);
+      const seconds = musts.map((r) => safeActionOf(r.action as string).seconds(r.args ?? []));
+      const totalSeconds = seconds.reduce((a, b) => a + b, 0);
+      const squeeze = totalSeconds > 0 ? runMostSeconds(seconds) / totalSeconds : 1;
       const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
       // THE ROWS WHOLE: inside the built row of an action the game ordered, a new order does not cut it. It
       // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
       // And an order that waits there is never thrown away by a later one: what waited goes first.
       const keeps = ctx.config.game.orderedRowsWhole === true && gatesByRows;
       const curDraw = s.action === "deal the draw" || s.action === "dealer draws" ? (() => { const pc = placeAndCount(s.args, me); return drawRoundOf(world.game.view, pc.place, pc.count); })() : undefined;
-      const inRow = keeps && T < s.actionUntil && actionOf(s.action).kind === "game" && rowSeconds(ch.unit, s.action, s.variant, s.args, me, curDraw) !== null;
+      const inRow = keeps && T < s.actionUntil && safeActionOf(s.action).kind === "game" && rowSeconds(ch.unit, s.action, s.variant, s.args, me, curDraw) !== null;
       if (inRow) {
         s.queue = [...s.queue, ...run];
       } else {
@@ -375,20 +545,78 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks);
       }
       if (cards) s.cards = cards;
-    } else if (T >= s.actionUntil && s.queue.length > 0) {
+    } else if (T >= orderedUntil(s) && s.queue.length > 0) {
       const next = s.queue[0];
       s.queue = s.queue.slice(1);
       start(s, next.action, next.args, T, world, ctx, k, next.ticks);
       if (cards) s.cards = cards;
     } else if (free && may?.action) {
-      start(s, may.action, may.args ?? [], T, world, ctx, k);
-      if (act && may.action === act.action) act.flag();
+      const fromAct = Boolean(act && may.action === act.action);
+      if (may.action === "laugh" && !fromAct) {
+        const lockout = ticksOf(ctx.config.talk.betweenCausesSeconds, ctx);
+        const lineBusy =
+          world.talk.speaking.some((l) => l.cutTick === null && l.endTick > T) ||
+          world.talk.coming.some((l) => l.speaker === me && l.cutTick === null && l.startTick <= T + lockout);
+        const pool = laughRowsFor(world, me).shipped;
+        const offLockout = pool.filter((id) => {
+          const prev = lm.lastLaughRowAt.get(id);
+          return prev === undefined || T - prev >= lockout;
+        });
+        const choices = offLockout.length >= 2 && lm.lastLaughRow ? offLockout.filter((id) => id !== lm.lastLaughRow) : offLockout;
+        const rowId =
+          lm.laughsThisNight < MAX_REACTIVE_LAUGHS_PER_NIGHT && !lineBusy && choices.length > 0
+            ? choices[ctx.random.stream(`${ch.unit}.laugh`).int(choices.length)]
+            : null;
+        if (rowId && sayLine(world, rowId)) {
+          lm.lastLaughRow = rowId;
+          lm.lastLaughRowAt.set(rowId, T);
+          lm.laughsThisNight++;
+          start(s, "laugh", may.args ?? [], T, world, ctx, k);
+        } else {
+          start(s, "lean back", ["pleased"], T, world, ctx, k);
+        }
+      } else {
+        start(s, may.action, may.args ?? [], T, world, ctx, k);
+        if (fromAct && act) act.flag();
+      }
       if (cards) s.cards = cards;
       if (may.look) look(s, may.look, T, s.actionUntil - T, world, ctx, k);
     } else if (cards && cards !== s.cards) {
       // His cards came or went with no action of his own: his hands find their new rest.
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
       s.cards = cards;
+    }
+    // Sal's shop serve (B368): keyed on `world.shop.serve`. Game actions (`musts`) always take precedence
+    // and can cut `"serve"` at any tick; when Sal is free and a serve is active, he runs `"serve"` until
+    // `world.shop.serve` clears.
+    if (me === "Sal") {
+      const shopServe = world.shop?.serve ?? null;
+      if (shopServe) {
+        if (s.action === "serve") {
+          if (s.actionUntil <= T) s.actionUntil = T + k;
+          if (s.args[0] !== shopServe.uid || s.args[1] !== shopServe.phase) {
+            s.args = [shopServe.uid, shopServe.phase];
+          }
+          // B385 2(d) & B388 #5: during the last third of the slide up to set-down (`downTick`),
+          // Sal's eyes go to the served thing's place on the felt, then return to the player as his hand lets go.
+          if (shopServe.phase === "sliding") {
+            const thing = servedThingOf(world.things.list, shopServe);
+            const way = thing ? serveWayOf(world.things.list, thing) : null;
+            if (way && !way.byFloor) {
+              const lastThirdStart = way.fromTick + Math.floor((way.downTick - way.fromTick) * (2 / 3));
+              if (T >= lastThirdStart && T <= way.downTick) {
+                look(s, "serve_thing", T, k * 4, world, ctx, k);
+              } else if (T > way.downTick && s.lookAt === "serve_thing") {
+                look(s, "You", T, ticksOf(1.2, ctx), world, ctx, k);
+              }
+            }
+          }
+        } else if (musts.length === 0 && free) {
+          start(s, "serve", [shopServe.uid, shopServe.phase], T, world, ctx, k);
+        }
+      } else if (s.action === "serve") {
+        start(s, "idle", [], T, world, ctx, k);
+      }
     }
     // A man does not speak with the glass or his hand at his mouth (the lead's ruling B231, a trial, and his
     // word of Dec 2, 2026, 2:27 PM MT). On the puppet step a line of his own starts while a sip, a puff with
@@ -401,11 +629,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;
 
     // ---- the player moves: his head or a hand is somewhere else than a step ago ----
-    const body = [world.hands.head.p, world.hands.left.wrist.p, world.hands.right.wrist.p].flatMap((p) => tidy3([p[0], p[1], p[2]]));
-    if (s.playerAt.length === body.length) {
-      for (let i = 0; i < body.length; i += 3) if (Math.hypot(body[i] - s.playerAt[i], body[i + 1] - s.playerAt[i + 1], body[i + 2] - s.playerAt[i + 2]) > PLAYER_MOVES_M) s.playerMovedAt = T;
+    const handsFinite = isFiniteV3(world.hands.head.p) && isFiniteV3(world.hands.left.wrist.p) && isFiniteV3(world.hands.right.wrist.p);
+    if (handsFinite) {
+      const body = [world.hands.head.p, world.hands.left.wrist.p, world.hands.right.wrist.p].flatMap((p) => tidy3([p[0], p[1], p[2]]));
+      if (s.playerAt.length === body.length) {
+        for (let i = 0; i < body.length; i += 3) if (Math.hypot(body[i] - s.playerAt[i], body[i + 1] - s.playerAt[i + 1], body[i + 2] - s.playerAt[i + 2]) > PLAYER_MOVES_M) s.playerMovedAt = T;
+      }
+      s.playerAt = body;
     }
-    s.playerAt = body;
     // Eyes that are on the player follow him.
     if (s.playerMovedAt === T && s.lookAt === "You") look(s, "You", T, 0, world, ctx, k);
     const playerMoved = s.playerMovedAt !== null && T - s.playerMovedAt <= ticksOf(PLAYER_HOLDS_EYES_SECONDS, ctx);
@@ -414,7 +645,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const acting = T < s.actionUntil && s.action !== "idle";
     const lookStream = ctx.random.stream(`${ch.unit}.look`);
     const second = ctx.clock.tickHz;
-    if (lookTo !== undefined && !(acting && actionOf(s.action).look)) {
+    if (lookTo !== undefined && !(acting && safeActionOf(s.action).look)) {
       look(s, lookTo === me ? "cards" : lookTo, T, ticksOf(1.2 * ch.tempo, ctx), world, ctx, k);
     } else if (s.lineId !== null && s.lineId !== wasSaying && !acting) {
       // He looks at the one he speaks to.
@@ -457,7 +688,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           roll -= weights[i];
           if (roll < 0) break;
         }
-        if (pick) start(s, pick.action, [], T, world, ctx, k);
+        if (pick && (!options.businessMayBegin || options.businessMayBegin(pick.action, s, T, world, ctx))) start(s, pick.action, [], T, world, ctx, k);
       }
       const quick = s.tells.includes("sal_puffs_faster") && me === "Sal" ? 0.4 : 1;
       s.nextBusinessAt = Math.max(T, s.actionUntil) + ticksOf(stream.range(ch.businessSeconds[0], ch.businessSeconds[1]) * quick, ctx);
@@ -468,8 +699,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   };
 
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.
-  let drawer: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
+  let drawer: { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void } | null = null;
   const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
+    drawer?.dispose?.();
+    drawer = null;
     if (options.drawer) {
       // Ruling B208, 3a: the men's built files of one page have one limit (limit.ts). A drawer that has not
       // come when it ends is left: the stand-in is drawn, the reason is kept, and whatever that drawer adds
@@ -483,13 +716,15 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           return typeof value === "function" ? (value as (...a: unknown[]) => unknown).bind(to) : value;
         },
       });
-      const given = await within(Promise.resolve(options.drawer(ch, { ...stage, root }, ctx)), limit);
+      const pending = Promise.resolve(options.drawer(ch, { ...stage, root }, ctx));
+      const given = await within(pending, limit);
       if (given) {
         drawer = given.value;
         noteDrawn(me, { drawn: "given", why: "" });
         return;
       }
       gate.open = false;
+      void pending.then((late) => late.dispose?.()).catch(() => {});
       noteDrawn(me, { drawn: "stand-in", why: lateWhy(limit.seconds) });
     } else noteDrawn(me, { drawn: "stand-in", why: "no built man is given for him" });
     const buildMan = options.standIn ?? (await import("./draw")).buildMan;

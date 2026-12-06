@@ -1,0 +1,206 @@
+{
+ "id": "D3.27",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D3.m06",
+ "take": "rest.D3.m06.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[hopeful, needs a yes] You believe me, right, pal?",
+ "scene": {
+  "file": "audio/voice/source/rest.D3.m06.take1.wav",
+  "start": 0.01,
+  "end": 1.85
+ },
+ "seconds": 1.84,
+ "words": {
+  "start": 0.23,
+  "end": 2.15
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.215,
+   "end": 0.23
+  },
+  {
+   "c": "Y",
+   "start": 0.23,
+   "end": 0.257
+  },
+  {
+   "c": "o",
+   "start": 0.257,
+   "end": 0.283
+  },
+  {
+   "c": "u",
+   "start": 0.283,
+   "end": 0.31
+  },
+  {
+   "c": " ",
+   "start": 0.31,
+   "end": 0.39
+  },
+  {
+   "c": "b",
+   "start": 0.39,
+   "end": 0.443
+  },
+  {
+   "c": "e",
+   "start": 0.443,
+   "end": 0.497
+  },
+  {
+   "c": "l",
+   "start": 0.497,
+   "end": 0.55
+  },
+  {
+   "c": "i",
+   "start": 0.55,
+   "end": 0.59
+  },
+  {
+   "c": "e",
+   "start": 0.59,
+   "end": 0.63
+  },
+  {
+   "c": "v",
+   "start": 0.63,
+   "end": 0.67
+  },
+  {
+   "c": "e",
+   "start": 0.67,
+   "end": 0.71
+  },
+  {
+   "c": " ",
+   "start": 0.71,
+   "end": 0.79
+  },
+  {
+   "c": "m",
+   "start": 0.79,
+   "end": 0.87
+  },
+  {
+   "c": "e",
+   "start": 0.87,
+   "end": 0.95
+  },
+  {
+   "c": ",",
+   "start": 0.95,
+   "end": 1.03
+  },
+  {
+   "c": " ",
+   "start": 1.03,
+   "end": 1.11
+  },
+  {
+   "c": "r",
+   "start": 1.11,
+   "end": 1.142
+  },
+  {
+   "c": "i",
+   "start": 1.142,
+   "end": 1.174
+  },
+  {
+   "c": "g",
+   "start": 1.174,
+   "end": 1.206
+  },
+  {
+   "c": "h",
+   "start": 1.206,
+   "end": 1.238
+  },
+  {
+   "c": "t",
+   "start": 1.238,
+   "end": 1.27
+  },
+  {
+   "c": ",",
+   "start": 1.27,
+   "end": 1.31
+  },
+  {
+   "c": " ",
+   "start": 1.31,
+   "end": 1.35
+  },
+  {
+   "c": "p",
+   "start": 1.35,
+   "end": 1.43
+  },
+  {
+   "c": "a",
+   "start": 1.43,
+   "end": 1.51
+  },
+  {
+   "c": "l",
+   "start": 1.51,
+   "end": 1.59
+  },
+  {
+   "c": "?",
+   "start": 1.59,
+   "end": 2.15
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You",
+   "start": 0.23,
+   "end": 0.31
+  },
+  {
+   "w": "believe",
+   "start": 0.39,
+   "end": 0.71
+  },
+  {
+   "w": "me,",
+   "start": 0.79,
+   "end": 0.95
+  },
+  {
+   "w": "right,",
+   "start": 1.11,
+   "end": 1.27
+  },
+  {
+   "w": "pal?",
+   "start": 1.35,
+   "end": 1.59
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2a19f66f1f9cac94",
+  "sound": {
+   "from": 0.03,
+   "to": 1.74
+  },
+  "firstWordAfterSound": 0.2
+ }
+}

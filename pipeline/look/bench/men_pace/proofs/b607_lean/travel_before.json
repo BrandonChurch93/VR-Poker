@@ -1,0 +1,4929 @@
+{
+ "about": "The head's travel toward the table in every performance of Vince's and Donnie's body files, mm from the home pose. Made by src/scenes/men/headtravel.tool.ts; nothing here is a judgement.",
+ "tier": "rough",
+ "men": {
+  "vince": {
+   "man": "vince",
+   "file": "/home/user/workspace/VR-Poker/public/assets/men/vince-body.rough.glb",
+   "homeLeanDeg": 5,
+   "restToHomeMm": -57.5,
+   "betHandMm": 80.1,
+   "clips": {
+    "vince.action.idle-at-the-table.1": {
+     "steps": 9,
+     "extremeMm": 0,
+     "extremeStep": 0,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.idle-at-the-table.2": {
+     "steps": 18,
+     "extremeMm": 34.5,
+     "extremeStep": 4,
+     "keys": [
+      {
+       "step": 4,
+       "pose": "shoot_cuffs",
+       "leanFromHomeDeg": -3,
+       "travelMm": 34.5
+      },
+      {
+       "step": 15,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      3.6,
+      12.1,
+      22.4,
+      30.9,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      30.9,
+      22.4,
+      12.1,
+      3.6,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.idle-at-the-table.3": {
+     "steps": 18,
+     "extremeMm": 46,
+     "extremeStep": 4,
+     "keys": [
+      {
+       "step": 4,
+       "pose": "smooth_jacket",
+       "leanFromHomeDeg": -4,
+       "travelMm": 46
+      },
+      {
+       "step": 15,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      4.8,
+      16.2,
+      29.8,
+      41.2,
+      46,
+      46,
+      46,
+      46,
+      46,
+      46,
+      46,
+      41.2,
+      29.8,
+      16.2,
+      4.8,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.look-at-his-cards.1": {
+     "steps": 20,
+     "extremeMm": -34.5,
+     "extremeStep": 4,
+     "keys": [
+      {
+       "step": 4,
+       "pose": "look_cards",
+       "leanFromHomeDeg": 3,
+       "travelMm": -34.5
+      },
+      {
+       "step": 17,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -3.6,
+      -12.1,
+      -22.3,
+      -30.9,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -30.9,
+      -22.3,
+      -12.1,
+      -3.6,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.push-a-bet.1": {
+     "steps": 22,
+     "extremeMm": -103.2,
+     "extremeStep": 10,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "bet_grab",
+       "leanFromHomeDeg": 5,
+       "travelMm": -57.4
+      },
+      {
+       "step": 10,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 19,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -9,
+      -28.7,
+      -48.5,
+      -57.4,
+      -57.4,
+      -57.4,
+      -62.2,
+      -73.5,
+      -87.1,
+      -98.4,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -92.5,
+      -67,
+      -36.4,
+      -10.7,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.push-a-bet.2": {
+     "steps": 26,
+     "extremeMm": -103.2,
+     "extremeStep": 15,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "bet_grab",
+       "leanFromHomeDeg": 5,
+       "travelMm": -57.4
+      },
+      {
+       "step": 9,
+       "pose": "bet_toss_high",
+       "leanFromHomeDeg": 6,
+       "travelMm": -68.9
+      },
+      {
+       "step": 15,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 23,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -9,
+      -28.7,
+      -48.5,
+      -57.4,
+      -57.4,
+      -57.4,
+      -59.2,
+      -63.2,
+      -67.1,
+      -68.9,
+      -68.9,
+      -68.9,
+      -74.2,
+      -86,
+      -97.8,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -92.5,
+      -67,
+      -36.4,
+      -10.7,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.push-a-bet.3": {
+     "steps": 31,
+     "extremeMm": -103.2,
+     "extremeStep": 9,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "bet_grab",
+       "leanFromHomeDeg": 5,
+       "travelMm": -57.4
+      },
+      {
+       "step": 9,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 15,
+       "pose": "bet_grab",
+       "leanFromHomeDeg": 5,
+       "travelMm": -57.4
+      },
+      {
+       "step": 20,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 28,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -9,
+      -28.7,
+      -48.5,
+      -57.4,
+      -57.4,
+      -57.4,
+      -64.6,
+      -80.3,
+      -96,
+      -103.2,
+      -103.2,
+      -103.2,
+      -96,
+      -80.3,
+      -64.6,
+      -57.4,
+      -57.4,
+      -64.6,
+      -80.3,
+      -96,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -92.5,
+      -67,
+      -36.4,
+      -10.7,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.call.1": {
+     "steps": 22,
+     "extremeMm": -103.2,
+     "extremeStep": 10,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "bet_grab",
+       "leanFromHomeDeg": 5,
+       "travelMm": -57.4
+      },
+      {
+       "step": 10,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 19,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -9,
+      -28.7,
+      -48.5,
+      -57.4,
+      -57.4,
+      -57.4,
+      -62.2,
+      -73.5,
+      -87.1,
+      -98.4,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -92.5,
+      -67,
+      -36.4,
+      -10.7,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.call.2": {
+     "steps": 26,
+     "extremeMm": -103.2,
+     "extremeStep": 15,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "bet_grab",
+       "leanFromHomeDeg": 5,
+       "travelMm": -57.4
+      },
+      {
+       "step": 9,
+       "pose": "bet_toss_high",
+       "leanFromHomeDeg": 6,
+       "travelMm": -68.9
+      },
+      {
+       "step": 15,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 23,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -9,
+      -28.7,
+      -48.5,
+      -57.4,
+      -57.4,
+      -57.4,
+      -59.2,
+      -63.2,
+      -67.1,
+      -68.9,
+      -68.9,
+      -68.9,
+      -74.2,
+      -86,
+      -97.8,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -92.5,
+      -67,
+      -36.4,
+      -10.7,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.call.3": {
+     "steps": 24,
+     "extremeMm": -103.2,
+     "extremeStep": 12,
+     "keys": [
+      {
+       "step": 4,
+       "pose": "bet_grab",
+       "leanFromHomeDeg": 5,
+       "travelMm": -57.4
+      },
+      {
+       "step": 12,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 21,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -6,
+      -20.2,
+      -37.2,
+      -51.5,
+      -57.4,
+      -57.4,
+      -57.4,
+      -57.4,
+      -62.2,
+      -73.5,
+      -87.1,
+      -98.4,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -92.5,
+      -67,
+      -36.4,
+      -10.7,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.raise.1": {
+     "steps": 35,
+     "extremeMm": -103.2,
+     "extremeStep": 10,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "bet_grab",
+       "leanFromHomeDeg": 5,
+       "travelMm": -57.4
+      },
+      {
+       "step": 10,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 17,
+       "pose": "bet_grab",
+       "leanFromHomeDeg": 5,
+       "travelMm": -57.4
+      },
+      {
+       "step": 23,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 32,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -9,
+      -28.7,
+      -48.5,
+      -57.4,
+      -57.4,
+      -57.4,
+      -62.2,
+      -73.5,
+      -87.1,
+      -98.4,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -96,
+      -80.3,
+      -64.6,
+      -57.4,
+      -57.4,
+      -62.2,
+      -73.5,
+      -87.1,
+      -98.4,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -92.5,
+      -67,
+      -36.4,
+      -10.7,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.raise.2": {
+     "steps": 28,
+     "extremeMm": -103.2,
+     "extremeStep": 16,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "bet_grab",
+       "leanFromHomeDeg": 5,
+       "travelMm": -57.4
+      },
+      {
+       "step": 9,
+       "pose": "bet_toss_high",
+       "leanFromHomeDeg": 6,
+       "travelMm": -68.9
+      },
+      {
+       "step": 16,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 25,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -9,
+      -28.7,
+      -48.5,
+      -57.4,
+      -57.4,
+      -57.4,
+      -59.2,
+      -63.2,
+      -67.1,
+      -68.9,
+      -68.9,
+      -68.9,
+      -72.5,
+      -81,
+      -91.1,
+      -99.6,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -92.5,
+      -67,
+      -36.4,
+      -10.7,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.raise.3": {
+     "steps": 28,
+     "extremeMm": -103.2,
+     "extremeStep": 3,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "lean_in",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 9,
+       "pose": "bet_grab",
+       "leanFromHomeDeg": 5,
+       "travelMm": -57.4
+      },
+      {
+       "step": 16,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 25,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -16.1,
+      -51.7,
+      -87.1,
+      -103.2,
+      -103.2,
+      -103.2,
+      -96,
+      -80.3,
+      -64.6,
+      -57.4,
+      -57.4,
+      -57.4,
+      -62.2,
+      -73.5,
+      -87.1,
+      -98.4,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -92.5,
+      -67,
+      -36.4,
+      -10.7,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.check.1": {
+     "steps": 21,
+     "extremeMm": -34.5,
+     "extremeStep": 5,
+     "keys": [
+      {
+       "step": 2,
+       "pose": "knock_up",
+       "leanFromHomeDeg": 2,
+       "travelMm": -23
+      },
+      {
+       "step": 5,
+       "pose": "knock_down",
+       "leanFromHomeDeg": 3,
+       "travelMm": -34.5
+      },
+      {
+       "step": 9,
+       "pose": "knock_up",
+       "leanFromHomeDeg": 2,
+       "travelMm": -23
+      },
+      {
+       "step": 12,
+       "pose": "knock_down",
+       "leanFromHomeDeg": 3,
+       "travelMm": -34.5
+      },
+      {
+       "step": 18,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -6,
+      -17,
+      -23,
+      -23,
+      -28.7,
+      -34.5,
+      -34.5,
+      -34.5,
+      -28.7,
+      -23,
+      -23,
+      -28.7,
+      -34.5,
+      -34.5,
+      -34.5,
+      -29.1,
+      -17.2,
+      -5.4,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.check.2": {
+     "steps": 16,
+     "extremeMm": -34.5,
+     "extremeStep": 6,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "knock_up",
+       "leanFromHomeDeg": 2,
+       "travelMm": -23
+      },
+      {
+       "step": 6,
+       "pose": "knock_down",
+       "leanFromHomeDeg": 3,
+       "travelMm": -34.5
+      },
+      {
+       "step": 13,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -3.6,
+      -11.5,
+      -19.4,
+      -23,
+      -23,
+      -28.7,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -29.1,
+      -17.2,
+      -5.4,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.fold.1": {
+     "steps": 17,
+     "extremeMm": -80.3,
+     "extremeStep": 4,
+     "keys": [
+      {
+       "step": 4,
+       "pose": "fold_push",
+       "leanFromHomeDeg": 7,
+       "travelMm": -80.3
+      },
+      {
+       "step": 14,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -8.4,
+      -28.3,
+      -52.1,
+      -72,
+      -80.3,
+      -80.3,
+      -80.3,
+      -80.3,
+      -80.3,
+      -80.3,
+      -72,
+      -52.1,
+      -28.3,
+      -8.4,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.fold.2": {
+     "steps": 29,
+     "extremeMm": 159.6,
+     "extremeStep": 19,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "look_cards",
+       "leanFromHomeDeg": 3,
+       "travelMm": -34.5
+      },
+      {
+       "step": 10,
+       "pose": "fold_push",
+       "leanFromHomeDeg": 7,
+       "travelMm": -80.3
+      },
+      {
+       "step": 19,
+       "pose": "lean_back",
+       "leanFromHomeDeg": -14,
+       "travelMm": 159.6
+      },
+      {
+       "step": 26,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -5.4,
+      -17.2,
+      -29.1,
+      -34.5,
+      -34.5,
+      -34.5,
+      -39.2,
+      -50.6,
+      -64.2,
+      -75.6,
+      -80.3,
+      -80.3,
+      -80.3,
+      -80.3,
+      -80.3,
+      -80.3,
+      -42.8,
+      40.2,
+      122.6,
+      159.6,
+      159.6,
+      159.6,
+      159.6,
+      135,
+      80.3,
+      25.1,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.ask-for-cards.1": {
+     "steps": 24,
+     "extremeMm": -80.3,
+     "extremeStep": 13,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "ask_two",
+       "leanFromHomeDeg": 4,
+       "travelMm": -46
+      },
+      {
+       "step": 13,
+       "pose": "fold_push",
+       "leanFromHomeDeg": 7,
+       "travelMm": -80.3
+      },
+      {
+       "step": 21,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -7.2,
+      -23,
+      -38.8,
+      -46,
+      -46,
+      -46,
+      -46,
+      -46,
+      -46,
+      -46,
+      -51.3,
+      -63.2,
+      -75,
+      -80.3,
+      -80.3,
+      -80.3,
+      -80.3,
+      -72,
+      -52.1,
+      -28.3,
+      -8.4,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.ask-for-cards.2": {
+     "steps": 16,
+     "extremeMm": -46,
+     "extremeStep": 3,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "ask_two",
+       "leanFromHomeDeg": 4,
+       "travelMm": -46
+      },
+      {
+       "step": 13,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -7.2,
+      -23,
+      -38.8,
+      -46,
+      -46,
+      -46,
+      -46,
+      -46,
+      -46,
+      -41.2,
+      -29.8,
+      -16.2,
+      -4.8,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.swap-cards.1": {
+     "steps": 25,
+     "extremeMm": -80.3,
+     "extremeStep": 4,
+     "keys": [
+      {
+       "step": 4,
+       "pose": "fold_push",
+       "leanFromHomeDeg": 7,
+       "travelMm": -80.3
+      },
+      {
+       "step": 12,
+       "pose": "look_cards",
+       "leanFromHomeDeg": 3,
+       "travelMm": -34.5
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -8.4,
+      -28.3,
+      -52.1,
+      -72,
+      -80.3,
+      -80.3,
+      -80.3,
+      -80.3,
+      -75.6,
+      -64.2,
+      -50.6,
+      -39.2,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -30.9,
+      -22.3,
+      -12.1,
+      -3.6,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.show-his-cards.1": {
+     "steps": 20,
+     "extremeMm": -68.9,
+     "extremeStep": 4,
+     "keys": [
+      {
+       "step": 4,
+       "pose": "show_cards",
+       "leanFromHomeDeg": 6,
+       "travelMm": -68.9
+      },
+      {
+       "step": 17,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -7.2,
+      -24.3,
+      -44.7,
+      -61.7,
+      -68.9,
+      -68.9,
+      -68.9,
+      -68.9,
+      -68.9,
+      -68.9,
+      -68.9,
+      -68.9,
+      -68.9,
+      -61.7,
+      -44.7,
+      -24.3,
+      -7.2,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.pull-in-the-pot.1": {
+     "steps": 26,
+     "extremeMm": -148.4,
+     "extremeStep": 5,
+     "keys": [
+      {
+       "step": 5,
+       "pose": "pull_pot_reach",
+       "leanFromHomeDeg": 13,
+       "travelMm": -148.4
+      },
+      {
+       "step": 14,
+       "pose": "pull_pot_back",
+       "leanFromHomeDeg": 1,
+       "travelMm": -11.5
+      },
+      {
+       "step": 23,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -11.1,
+      -38.7,
+      -74.6,
+      -110.3,
+      -137.6,
+      -148.4,
+      -148.4,
+      -148.4,
+      -148.4,
+      -138.4,
+      -113.3,
+      -80.3,
+      -47.2,
+      -21.7,
+      -11.5,
+      -11.5,
+      -11.5,
+      -11.5,
+      -11.5,
+      -10.3,
+      -7.5,
+      -4,
+      -1.2,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.top-up-his-money.1": {
+     "steps": 26,
+     "extremeMm": -57.4,
+     "extremeStep": 14,
+     "keys": [
+      {
+       "step": 5,
+       "pose": "top_up_pocket",
+       "leanFromHomeDeg": -3,
+       "travelMm": 34.1
+      },
+      {
+       "step": 14,
+       "pose": "bet_grab",
+       "leanFromHomeDeg": 5,
+       "travelMm": -57.4
+      },
+      {
+       "step": 23,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      2.5,
+      8.9,
+      17.1,
+      25.3,
+      31.6,
+      34.1,
+      34.1,
+      34.1,
+      34.1,
+      34.1,
+      24.7,
+      2,
+      -25.2,
+      -47.9,
+      -57.4,
+      -57.4,
+      -57.4,
+      -57.4,
+      -57.4,
+      -51.5,
+      -37.2,
+      -20.2,
+      -6,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.sip.1": {
+     "steps": 33,
+     "extremeMm": -46,
+     "extremeStep": 4,
+     "keys": [
+      {
+       "step": 4,
+       "pose": "sip_grab",
+       "leanFromHomeDeg": 4,
+       "travelMm": -46
+      },
+      {
+       "step": 12,
+       "pose": "sip_mouth",
+       "leanFromHomeDeg": -3,
+       "travelMm": 34.5
+      },
+      {
+       "step": 23,
+       "pose": "sip_grab",
+       "leanFromHomeDeg": 4,
+       "travelMm": -46
+      },
+      {
+       "step": 30,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -4.8,
+      -16.2,
+      -29.9,
+      -41.3,
+      -46,
+      -46,
+      -46,
+      -40.1,
+      -25.2,
+      -5.8,
+      13.6,
+      28.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      26.1,
+      6.1,
+      -17.7,
+      -37.7,
+      -46,
+      -46,
+      -46,
+      -41.3,
+      -29.9,
+      -16.2,
+      -4.8,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.sip.2": {
+     "steps": 42,
+     "extremeMm": 159.6,
+     "extremeStep": 32,
+     "keys": [
+      {
+       "step": 4,
+       "pose": "sip_grab",
+       "leanFromHomeDeg": 4,
+       "travelMm": -46
+      },
+      {
+       "step": 12,
+       "pose": "sip_mouth",
+       "leanFromHomeDeg": -3,
+       "travelMm": 34.5
+      },
+      {
+       "step": 26,
+       "pose": "sip_grab",
+       "leanFromHomeDeg": 4,
+       "travelMm": -46
+      },
+      {
+       "step": 32,
+       "pose": "lean_back",
+       "leanFromHomeDeg": -14,
+       "travelMm": 159.6
+      },
+      {
+       "step": 39,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -4.8,
+      -16.2,
+      -29.9,
+      -41.3,
+      -46,
+      -46,
+      -46,
+      -40.1,
+      -25.2,
+      -5.8,
+      13.6,
+      28.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      34.5,
+      26.1,
+      6.1,
+      -17.7,
+      -37.7,
+      -46,
+      -46,
+      -46,
+      -13.8,
+      57.3,
+      127.9,
+      159.6,
+      159.6,
+      159.6,
+      159.6,
+      135,
+      80.3,
+      25.1,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.laugh.1": {
+     "steps": 28,
+     "extremeMm": 137.5,
+     "extremeStep": 3,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "laugh_peak",
+       "leanFromHomeDeg": -12,
+       "travelMm": 137.5
+      },
+      {
+       "step": 11,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 16,
+       "pose": "laugh_peak",
+       "leanFromHomeDeg": -12,
+       "travelMm": 137.5
+      },
+      {
+       "step": 25,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      21.6,
+      69,
+      116.2,
+      137.5,
+      137.5,
+      137.5,
+      137.5,
+      137.5,
+      137.5,
+      102.1,
+      35.8,
+      0,
+      0,
+      0,
+      35.8,
+      102.1,
+      137.5,
+      137.5,
+      137.5,
+      137.5,
+      137.5,
+      123.3,
+      89.4,
+      48.6,
+      14.3,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.lean-back.1": {
+     "steps": 24,
+     "extremeMm": 159.6,
+     "extremeStep": 5,
+     "keys": [
+      {
+       "step": 5,
+       "pose": "lean_back",
+       "leanFromHomeDeg": -14,
+       "travelMm": 159.6
+      },
+      {
+       "step": 21,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      11.9,
+      41.7,
+      80.3,
+      118.7,
+      147.9,
+      159.6,
+      159.6,
+      159.6,
+      159.6,
+      159.6,
+      159.6,
+      159.6,
+      159.6,
+      159.6,
+      159.6,
+      159.6,
+      147.9,
+      118.7,
+      80.3,
+      41.7,
+      11.9,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.look-at-the-player.1": {
+     "steps": 20,
+     "extremeMm": -103.2,
+     "extremeStep": 4,
+     "keys": [
+      {
+       "step": 4,
+       "pose": "lean_in",
+       "leanFromHomeDeg": 9,
+       "travelMm": -103.2
+      },
+      {
+       "step": 17,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -10.7,
+      -36.4,
+      -67,
+      -92.5,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -103.2,
+      -92.5,
+      -67,
+      -36.4,
+      -10.7,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.look-at-another-man.1": {
+     "steps": 20,
+     "extremeMm": 10.5,
+     "extremeStep": 4,
+     "keys": [
+      {
+       "step": 4,
+       "pose": "look_other",
+       "leanFromHomeDeg": -1,
+       "travelMm": 10.5
+      },
+      {
+       "step": 17,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      1.2,
+      3.9,
+      7,
+      9.5,
+      10.5,
+      10.5,
+      10.5,
+      10.5,
+      10.5,
+      10.5,
+      10.5,
+      10.5,
+      10.5,
+      9.5,
+      7,
+      3.9,
+      1.2,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.his-tell.1": {
+     "steps": 21,
+     "extremeMm": 23,
+     "extremeStep": 2,
+     "keys": [
+      {
+       "step": 2,
+       "pose": "his_tell",
+       "leanFromHomeDeg": -2,
+       "travelMm": 23
+      },
+      {
+       "step": 18,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      6,
+      17.1,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      19.5,
+      11.5,
+      3.6,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.action.stand-up.1": {
+     "steps": 20,
+     "extremeMm": -34.5,
+     "extremeStep": 5,
+     "keys": [
+      {
+       "step": 5,
+       "pose": "stand_up",
+       "leanFromHomeDeg": 3,
+       "travelMm": -34.5
+      },
+      {
+       "step": 17,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -2.6,
+      -8.9,
+      -17.2,
+      -25.5,
+      -31.9,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -31.9,
+      -25.5,
+      -17.2,
+      -8.9,
+      -2.6,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.act.C6.21.1": {
+     "steps": 25,
+     "extremeMm": 159.6,
+     "extremeStep": 13,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "laugh_peak",
+       "leanFromHomeDeg": -12,
+       "travelMm": 137.5
+      },
+      {
+       "step": 13,
+       "pose": "lean_back",
+       "leanFromHomeDeg": -14,
+       "travelMm": 159.6
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      21.6,
+      69,
+      116.2,
+      137.5,
+      137.5,
+      137.5,
+      137.5,
+      137.5,
+      137.5,
+      137.5,
+      141,
+      148.5,
+      156.1,
+      159.6,
+      159.6,
+      159.6,
+      159.6,
+      159.6,
+      143.2,
+      103.9,
+      56.6,
+      16.7,
+      0,
+      0,
+      0
+     ]
+    },
+    "vince.act.E1.06.1": {
+     "steps": 14,
+     "extremeMm": -34.5,
+     "extremeStep": 3,
+     "keys": [
+      {
+       "step": 3,
+       "pose": "nod_small",
+       "leanFromHomeDeg": 3,
+       "travelMm": -34.5
+      },
+      {
+       "step": 11,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      -5.4,
+      -17.2,
+      -29.1,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -34.5,
+      -29.1,
+      -17.2,
+      -5.4,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "donnie": {
+   "man": "donnie",
+   "file": "/home/user/workspace/VR-Poker/public/assets/men/donnie-body.rough.glb",
+   "homeLeanDeg": 3.44,
+   "restToHomeMm": -30.7,
+   "betHandMm": 101.7,
+   "clips": {
+    "donnie.action.idle-at-the-table.1": {
+     "steps": 17,
+     "extremeMm": 0,
+     "extremeStep": 0,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 8,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 16,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "donnie.action.idle-at-the-table.2": {
+     "steps": 21,
+     "extremeMm": 10,
+     "extremeStep": 6,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "chain_touch",
+       "leanFromHomeDeg": -1.15,
+       "travelMm": 10
+      },
+      {
+       "step": 14,
+       "pose": "chain_touch",
+       "leanFromHomeDeg": -1.15,
+       "travelMm": 10
+      },
+      {
+       "step": 20,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      0.8,
+      2.6,
+      5.1,
+      7.5,
+      9.3,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      9.3,
+      7.5,
+      5.1,
+      2.6,
+      0.8,
+      0
+     ]
+    },
+    "donnie.action.idle-at-the-table.3": {
+     "steps": 19,
+     "extremeMm": -10.4,
+     "extremeStep": 4,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 4,
+       "pose": "drum_up",
+       "leanFromHomeDeg": 1.15,
+       "travelMm": -10.4
+      },
+      {
+       "step": 7,
+       "pose": "drum_down",
+       "leanFromHomeDeg": 1.15,
+       "travelMm": -10.4
+      },
+      {
+       "step": 10,
+       "pose": "drum_up",
+       "leanFromHomeDeg": 1.15,
+       "travelMm": -10.4
+      },
+      {
+       "step": 13,
+       "pose": "drum_down",
+       "leanFromHomeDeg": 1.15,
+       "travelMm": -10.4
+      },
+      {
+       "step": 18,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -1.6,
+      -5.2,
+      -8.8,
+      -10.4,
+      -10.4,
+      -10.4,
+      -10.4,
+      -10.4,
+      -10.4,
+      -10.4,
+      -10.4,
+      -10.4,
+      -10.4,
+      -9.3,
+      -6.7,
+      -3.6,
+      -1.1,
+      0
+     ]
+    },
+    "donnie.action.look-at-his-cards.1": {
+     "steps": 25,
+     "extremeMm": -30.4,
+     "extremeStep": 6,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "cards_up",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -30.4
+      },
+      {
+       "step": 18,
+       "pose": "cards_up",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -30.4
+      },
+      {
+       "step": 24,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -2.3,
+      -7.9,
+      -15.3,
+      -22.6,
+      -28.1,
+      -30.4,
+      -30.4,
+      -30.4,
+      -30.4,
+      -30.4,
+      -30.4,
+      -30.4,
+      -30.4,
+      -30.4,
+      -30.4,
+      -30.4,
+      -30.4,
+      -30.4,
+      -28.1,
+      -22.6,
+      -15.3,
+      -7.9,
+      -2.3,
+      0
+     ]
+    },
+    "donnie.action.look-at-his-cards.2": {
+     "steps": 22,
+     "extremeMm": -51.5,
+     "extremeStep": 5,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "cards_peek",
+       "leanFromHomeDeg": 5.73,
+       "travelMm": -51.5
+      },
+      {
+       "step": 15,
+       "pose": "cards_peek",
+       "leanFromHomeDeg": 5.73,
+       "travelMm": -51.5
+      },
+      {
+       "step": 21,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -5.3,
+      -18.1,
+      -33.3,
+      -46.1,
+      -51.5,
+      -51.5,
+      -51.5,
+      -51.5,
+      -51.5,
+      -51.5,
+      -51.5,
+      -51.5,
+      -51.5,
+      -51.5,
+      -51.5,
+      -47.7,
+      -38.1,
+      -25.7,
+      -13.3,
+      -3.8,
+      0
+     ]
+    },
+    "donnie.action.look-at-his-cards.3": {
+     "steps": 25,
+     "extremeMm": -51.5,
+     "extremeStep": 12,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "cards_up",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -30.4
+      },
+      {
+       "step": 12,
+       "pose": "cards_peek",
+       "leanFromHomeDeg": 5.73,
+       "travelMm": -51.5
+      },
+      {
+       "step": 18,
+       "pose": "cards_up",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -30.4
+      },
+      {
+       "step": 24,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -2.3,
+      -7.9,
+      -15.3,
+      -22.6,
+      -28.1,
+      -30.4,
+      -31.9,
+      -35.8,
+      -40.9,
+      -46,
+      -49.9,
+      -51.5,
+      -49.9,
+      -46,
+      -40.9,
+      -35.8,
+      -31.9,
+      -30.4,
+      -28.1,
+      -22.6,
+      -15.3,
+      -7.9,
+      -2.3,
+      0
+     ]
+    },
+    "donnie.action.push-a-bet.1": {
+     "steps": 23,
+     "extremeMm": -82.1,
+     "extremeStep": 12,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "money_reach",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.5
+      },
+      {
+       "step": 12,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -82.1
+      },
+      {
+       "step": 16,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -82.1
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -4.3,
+      -14.5,
+      -26.8,
+      -37.1,
+      -41.5,
+      -43.7,
+      -49.6,
+      -57.5,
+      -66.2,
+      -74.1,
+      -79.9,
+      -82.1,
+      -82.1,
+      -82.1,
+      -82.1,
+      -82.1,
+      -76,
+      -60.9,
+      -41.1,
+      -21.3,
+      -6.1,
+      0
+     ]
+    },
+    "donnie.action.push-a-bet.2": {
+     "steps": 21,
+     "extremeMm": -82.1,
+     "extremeStep": 10,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 4,
+       "pose": "money_reach",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.5
+      },
+      {
+       "step": 10,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -82.1
+      },
+      {
+       "step": 14,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -82.1
+      },
+      {
+       "step": 20,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -6.4,
+      -20.6,
+      -34.9,
+      -41.5,
+      -44.5,
+      -52.1,
+      -61.9,
+      -71.6,
+      -79.1,
+      -82.1,
+      -82.1,
+      -82.1,
+      -82.1,
+      -82.1,
+      -76,
+      -60.9,
+      -41.1,
+      -21.3,
+      -6.1,
+      0
+     ]
+    },
+    "donnie.action.push-a-bet.3": {
+     "steps": 24,
+     "extremeMm": -113,
+     "extremeStep": 13,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "money_reach",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.5
+      },
+      {
+       "step": 13,
+       "pose": "raise_push",
+       "leanFromHomeDeg": 12.61,
+       "travelMm": -113
+      },
+      {
+       "step": 17,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -82.1
+      },
+      {
+       "step": 23,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -3,
+      -10.7,
+      -20.6,
+      -30.6,
+      -38.4,
+      -41.5,
+      -45.5,
+      -55.7,
+      -69.8,
+      -85,
+      -98.9,
+      -109,
+      -113,
+      -108.2,
+      -97.6,
+      -86.9,
+      -82.1,
+      -76,
+      -60.9,
+      -41.1,
+      -21.3,
+      -6.1,
+      0
+     ]
+    },
+    "donnie.action.call.1": {
+     "steps": 21,
+     "extremeMm": -82.1,
+     "extremeStep": 11,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "money_reach",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.5
+      },
+      {
+       "step": 11,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -82.1
+      },
+      {
+       "step": 15,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -82.1
+      },
+      {
+       "step": 20,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -4.3,
+      -14.5,
+      -26.8,
+      -37.1,
+      -41.5,
+      -44.5,
+      -52.1,
+      -61.9,
+      -71.6,
+      -79.1,
+      -82.1,
+      -82.1,
+      -82.1,
+      -82.1,
+      -82.1,
+      -73.6,
+      -53.2,
+      -28.9,
+      -8.5,
+      0
+     ]
+    },
+    "donnie.action.call.2": {
+     "steps": 19,
+     "extremeMm": -82.1,
+     "extremeStep": 10,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 4,
+       "pose": "money_reach",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.5
+      },
+      {
+       "step": 10,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -82.1
+      },
+      {
+       "step": 18,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -6.4,
+      -20.6,
+      -34.9,
+      -41.5,
+      -44.5,
+      -52.1,
+      -61.9,
+      -71.6,
+      -79.1,
+      -82.1,
+      -78.6,
+      -69.3,
+      -56.2,
+      -41.1,
+      -26,
+      -12.8,
+      -3.5,
+      0
+     ]
+    },
+    "donnie.action.call.3": {
+     "steps": 23,
+     "extremeMm": -82.1,
+     "extremeStep": 12,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "money_reach",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.5
+      },
+      {
+       "step": 12,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -82.1
+      },
+      {
+       "step": 16,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -82.1
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -3,
+      -10.7,
+      -20.6,
+      -30.6,
+      -38.4,
+      -41.5,
+      -44.5,
+      -52.1,
+      -61.9,
+      -71.6,
+      -79.1,
+      -82.1,
+      -82.1,
+      -82.1,
+      -82.1,
+      -82.1,
+      -76,
+      -60.9,
+      -41.1,
+      -21.3,
+      -6.1,
+      0
+     ]
+    },
+    "donnie.action.raise.1": {
+     "steps": 25,
+     "extremeMm": -113,
+     "extremeStep": 12,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "money_reach",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.5
+      },
+      {
+       "step": 12,
+       "pose": "raise_push",
+       "leanFromHomeDeg": 12.61,
+       "travelMm": -113
+      },
+      {
+       "step": 17,
+       "pose": "raise_push",
+       "leanFromHomeDeg": 12.61,
+       "travelMm": -113
+      },
+      {
+       "step": 24,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -4.3,
+      -14.5,
+      -26.8,
+      -37.1,
+      -41.5,
+      -45.5,
+      -55.7,
+      -69.8,
+      -85,
+      -98.9,
+      -109,
+      -113,
+      -113,
+      -113,
+      -113,
+      -113,
+      -113,
+      -106.8,
+      -90.7,
+      -68.6,
+      -44.5,
+      -22.4,
+      -6.3,
+      0
+     ]
+    },
+    "donnie.action.raise.2": {
+     "steps": 23,
+     "extremeMm": -113,
+     "extremeStep": 11,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "money_reach",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.5
+      },
+      {
+       "step": 11,
+       "pose": "raise_push",
+       "leanFromHomeDeg": 12.61,
+       "travelMm": -113
+      },
+      {
+       "step": 16,
+       "pose": "bet_push",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -82.1
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -4.3,
+      -14.5,
+      -26.8,
+      -37.1,
+      -41.5,
+      -46.8,
+      -60.1,
+      -77.4,
+      -94.6,
+      -107.7,
+      -113,
+      -109.8,
+      -102.1,
+      -93,
+      -85.3,
+      -82.1,
+      -76,
+      -60.9,
+      -41.1,
+      -21.3,
+      -6.1,
+      0
+     ]
+    },
+    "donnie.action.raise.3": {
+     "steps": 22,
+     "extremeMm": -113,
+     "extremeStep": 10,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 4,
+       "pose": "money_reach",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.5
+      },
+      {
+       "step": 10,
+       "pose": "raise_push",
+       "leanFromHomeDeg": 12.61,
+       "travelMm": -113
+      },
+      {
+       "step": 15,
+       "pose": "raise_push",
+       "leanFromHomeDeg": 12.61,
+       "travelMm": -113
+      },
+      {
+       "step": 21,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -6.4,
+      -20.6,
+      -34.9,
+      -41.5,
+      -46.8,
+      -60.1,
+      -77.4,
+      -94.6,
+      -107.7,
+      -113,
+      -113,
+      -113,
+      -113,
+      -113,
+      -113,
+      -104.7,
+      -83.8,
+      -56.6,
+      -29.3,
+      -8.4,
+      0
+     ]
+    },
+    "donnie.action.check.1": {
+     "steps": 20,
+     "extremeMm": -31,
+     "extremeStep": 7,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 4,
+       "pose": "knock_up",
+       "leanFromHomeDeg": 2.29,
+       "travelMm": -20.7
+      },
+      {
+       "step": 7,
+       "pose": "knock_hit",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -31
+      },
+      {
+       "step": 10,
+       "pose": "knock_up",
+       "leanFromHomeDeg": 2.29,
+       "travelMm": -20.7
+      },
+      {
+       "step": 13,
+       "pose": "knock_hit",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -31
+      },
+      {
+       "step": 19,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -3.2,
+      -10.3,
+      -17.4,
+      -20.7,
+      -23.3,
+      -28.3,
+      -31,
+      -28.3,
+      -23.3,
+      -20.7,
+      -23.3,
+      -28.3,
+      -31,
+      -28.7,
+      -22.9,
+      -15.4,
+      -8,
+      -2.3,
+      0
+     ]
+    },
+    "donnie.action.check.2": {
+     "steps": 21,
+     "extremeMm": -31,
+     "extremeStep": 7,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 4,
+       "pose": "knock_up",
+       "leanFromHomeDeg": 2.29,
+       "travelMm": -20.7
+      },
+      {
+       "step": 7,
+       "pose": "knock_hit",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -31
+      },
+      {
+       "step": 11,
+       "pose": "knock_up",
+       "leanFromHomeDeg": 2.29,
+       "travelMm": -20.7
+      },
+      {
+       "step": 14,
+       "pose": "knock_hit",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -31
+      },
+      {
+       "step": 20,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -3.2,
+      -10.3,
+      -17.4,
+      -20.7,
+      -23.3,
+      -28.3,
+      -31,
+      -29.4,
+      -25.8,
+      -22.3,
+      -20.7,
+      -23.3,
+      -28.3,
+      -31,
+      -28.7,
+      -22.9,
+      -15.4,
+      -8,
+      -2.3,
+      0
+     ]
+    },
+    "donnie.action.check.3": {
+     "steps": 15,
+     "extremeMm": -31,
+     "extremeStep": 8,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "knock_up",
+       "leanFromHomeDeg": 2.29,
+       "travelMm": -20.7
+      },
+      {
+       "step": 8,
+       "pose": "knock_hit",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -31
+      },
+      {
+       "step": 14,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -2.1,
+      -7.2,
+      -13.4,
+      -18.5,
+      -20.7,
+      -23.3,
+      -28.3,
+      -31,
+      -28.7,
+      -22.9,
+      -15.4,
+      -8,
+      -2.3,
+      0
+     ]
+    },
+    "donnie.action.fold.1": {
+     "steps": 21,
+     "extremeMm": 81.5,
+     "extremeStep": 12,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "fold_toss",
+       "leanFromHomeDeg": 5.73,
+       "travelMm": -52.1
+      },
+      {
+       "step": 12,
+       "pose": "fold_back",
+       "leanFromHomeDeg": -9.17,
+       "travelMm": 81.5
+      },
+      {
+       "step": 20,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -3.8,
+      -13.4,
+      -25.9,
+      -38.4,
+      -48.2,
+      -52.1,
+      -42.2,
+      -17.4,
+      14.8,
+      47,
+      71.7,
+      81.5,
+      78,
+      68.9,
+      55.9,
+      40.9,
+      25.9,
+      12.8,
+      3.5,
+      0
+     ]
+    },
+    "donnie.action.fold.2": {
+     "steps": 23,
+     "extremeMm": 81.5,
+     "extremeStep": 13,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "fold_toss",
+       "leanFromHomeDeg": 5.73,
+       "travelMm": -52.1
+      },
+      {
+       "step": 13,
+       "pose": "fold_back",
+       "leanFromHomeDeg": -9.17,
+       "travelMm": 81.5
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -5.3,
+      -18.2,
+      -33.6,
+      -46.6,
+      -52.1,
+      -46.4,
+      -31.2,
+      -9.8,
+      14.8,
+      39.4,
+      60.7,
+      75.8,
+      81.5,
+      78.7,
+      71.3,
+      60.5,
+      47.7,
+      34.1,
+      21.2,
+      10.3,
+      2.8,
+      0
+     ]
+    },
+    "donnie.action.fold.3": {
+     "steps": 23,
+     "extremeMm": 112.5,
+     "extremeStep": 14,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 7,
+       "pose": "fold_toss",
+       "leanFromHomeDeg": 5.73,
+       "travelMm": -52.1
+      },
+      {
+       "step": 14,
+       "pose": "lean_back",
+       "leanFromHomeDeg": -12.61,
+       "travelMm": 112.5
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -2.8,
+      -10.2,
+      -20.3,
+      -31.4,
+      -41.7,
+      -49.2,
+      -52.1,
+      -43,
+      -19.3,
+      13,
+      48.2,
+      80.3,
+      103.6,
+      112.5,
+      107.7,
+      95.1,
+      77.1,
+      56.4,
+      35.7,
+      17.6,
+      4.8,
+      0
+     ]
+    },
+    "donnie.action.ask-for-cards.1": {
+     "steps": 23,
+     "extremeMm": -29.2,
+     "extremeStep": 6,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "ask_gesture",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -29.2
+      },
+      {
+       "step": 15,
+       "pose": "ask_gesture",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -29.2
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -2.3,
+      -7.9,
+      -15,
+      -22,
+      -27.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -27.7,
+      -23.7,
+      -18.1,
+      -11.9,
+      -6,
+      -1.7,
+      0
+     ]
+    },
+    "donnie.action.ask-for-cards.2": {
+     "steps": 25,
+     "extremeMm": -52.1,
+     "extremeStep": 5,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "fold_toss",
+       "leanFromHomeDeg": 5.73,
+       "travelMm": -52.1
+      },
+      {
+       "step": 11,
+       "pose": "ask_gesture",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -29.2
+      },
+      {
+       "step": 18,
+       "pose": "ask_gesture",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -29.2
+      },
+      {
+       "step": 24,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -5.3,
+      -18.2,
+      -33.6,
+      -46.6,
+      -52.1,
+      -50.5,
+      -46.4,
+      -40.9,
+      -35.4,
+      -31,
+      -29.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -29.2,
+      -27.2,
+      -22,
+      -15,
+      -7.9,
+      -2.3,
+      0
+     ]
+    },
+    "donnie.action.ask-for-cards.3": {
+     "steps": 21,
+     "extremeMm": -71.8,
+     "extremeStep": 12,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "ask_gesture",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -29.2
+      },
+      {
+       "step": 12,
+       "pose": "swap_scoop",
+       "leanFromHomeDeg": 8.02,
+       "travelMm": -71.8
+      },
+      {
+       "step": 20,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -2.3,
+      -7.9,
+      -15,
+      -22,
+      -27.2,
+      -29.2,
+      -32.5,
+      -40.5,
+      -50.9,
+      -61.1,
+      -68.8,
+      -71.8,
+      -68.7,
+      -60.6,
+      -49.1,
+      -35.9,
+      -22.7,
+      -11.2,
+      -3.1,
+      0
+     ]
+    },
+    "donnie.action.swap-cards.1": {
+     "steps": 25,
+     "extremeMm": -71.8,
+     "extremeStep": 12,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "fold_toss",
+       "leanFromHomeDeg": 5.73,
+       "travelMm": -52.1
+      },
+      {
+       "step": 12,
+       "pose": "swap_scoop",
+       "leanFromHomeDeg": 8.02,
+       "travelMm": -71.8
+      },
+      {
+       "step": 18,
+       "pose": "cards_up",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -30.4
+      },
+      {
+       "step": 24,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -3.8,
+      -13.4,
+      -25.9,
+      -38.4,
+      -48.2,
+      -52.1,
+      -53.5,
+      -57.2,
+      -61.9,
+      -66.7,
+      -70.4,
+      -71.8,
+      -68.8,
+      -61.2,
+      -51.2,
+      -41.2,
+      -33.5,
+      -30.4,
+      -28.1,
+      -22.6,
+      -15.3,
+      -7.9,
+      -2.3,
+      0
+     ]
+    },
+    "donnie.action.show-his-cards.1": {
+     "steps": 25,
+     "extremeMm": -81.2,
+     "extremeStep": 7,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 7,
+       "pose": "show_lay",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -81.2
+      },
+      {
+       "step": 17,
+       "pose": "show_lay",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -81.2
+      },
+      {
+       "step": 24,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -4.5,
+      -16.2,
+      -32.2,
+      -49.5,
+      -65.3,
+      -76.8,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -76.8,
+      -65.3,
+      -49.5,
+      -32.2,
+      -16.2,
+      -4.5,
+      0
+     ]
+    },
+    "donnie.action.show-his-cards.2": {
+     "steps": 23,
+     "extremeMm": 112.5,
+     "extremeStep": 14,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "show_lay",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -81.2
+      },
+      {
+       "step": 14,
+       "pose": "lean_back",
+       "leanFromHomeDeg": -12.61,
+       "travelMm": 112.5
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -6.1,
+      -21.2,
+      -40.8,
+      -60.4,
+      -75.3,
+      -81.2,
+      -72.9,
+      -51,
+      -19.9,
+      15.9,
+      51.6,
+      82.5,
+      104.3,
+      112.5,
+      107.7,
+      95.1,
+      77.1,
+      56.4,
+      35.7,
+      17.6,
+      4.8,
+      0
+     ]
+    },
+    "donnie.action.show-his-cards.3": {
+     "steps": 25,
+     "extremeMm": -81.2,
+     "extremeStep": 11,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "cards_up",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -30.4
+      },
+      {
+       "step": 11,
+       "pose": "show_lay",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -81.2
+      },
+      {
+       "step": 18,
+       "pose": "show_lay",
+       "leanFromHomeDeg": 9.17,
+       "travelMm": -81.2
+      },
+      {
+       "step": 24,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -3.2,
+      -10.8,
+      -19.8,
+      -27.2,
+      -30.4,
+      -34.1,
+      -43.6,
+      -55.8,
+      -68.1,
+      -77.4,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -81.2,
+      -75.3,
+      -60.4,
+      -40.8,
+      -21.2,
+      -6.1,
+      0
+     ]
+    },
+    "donnie.action.pull-in-the-pot.1": {
+     "steps": 23,
+     "extremeMm": -122,
+     "extremeStep": 7,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 7,
+       "pose": "pot_reach",
+       "leanFromHomeDeg": 13.75,
+       "travelMm": -122
+      },
+      {
+       "step": 15,
+       "pose": "pot_pull",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -30.7
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -6.8,
+      -24.4,
+      -48.4,
+      -74.4,
+      -98.1,
+      -115.4,
+      -122,
+      -118.1,
+      -107.9,
+      -93.4,
+      -76.6,
+      -59.8,
+      -45.1,
+      -34.7,
+      -30.7,
+      -29,
+      -24.6,
+      -18.6,
+      -12.1,
+      -6.1,
+      -1.7,
+      0
+     ]
+    },
+    "donnie.action.pull-in-the-pot.2": {
+     "steps": 22,
+     "extremeMm": -122,
+     "extremeStep": 6,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "pot_reach",
+       "leanFromHomeDeg": 13.75,
+       "travelMm": -122
+      },
+      {
+       "step": 14,
+       "pose": "pot_pull",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -30.7
+      },
+      {
+       "step": 21,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -9.1,
+      -31.9,
+      -61.4,
+      -90.7,
+      -113.1,
+      -122,
+      -118.1,
+      -107.9,
+      -93.4,
+      -76.6,
+      -59.8,
+      -45.1,
+      -34.7,
+      -30.7,
+      -29,
+      -24.6,
+      -18.6,
+      -12.1,
+      -6.1,
+      -1.7,
+      0
+     ]
+    },
+    "donnie.action.pull-in-the-pot.3": {
+     "steps": 25,
+     "extremeMm": -122,
+     "extremeStep": 7,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 7,
+       "pose": "pot_reach",
+       "leanFromHomeDeg": 13.75,
+       "travelMm": -122
+      },
+      {
+       "step": 13,
+       "pose": "pot_pull",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -30.7
+      },
+      {
+       "step": 18,
+       "pose": "pot_pull",
+       "leanFromHomeDeg": 3.44,
+       "travelMm": -30.7
+      },
+      {
+       "step": 24,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -6.8,
+      -24.4,
+      -48.4,
+      -74.4,
+      -98.1,
+      -115.4,
+      -122,
+      -115.3,
+      -98.6,
+      -76.6,
+      -54.6,
+      -37.6,
+      -30.7,
+      -30.7,
+      -30.7,
+      -30.7,
+      -30.7,
+      -30.7,
+      -28.5,
+      -22.8,
+      -15.4,
+      -8,
+      -2.3,
+      0
+     ]
+    },
+    "donnie.action.top-up-his-money.1": {
+     "steps": 21,
+     "extremeMm": 57.6,
+     "extremeStep": 6,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "pocket_reach",
+       "leanFromHomeDeg": -6.3,
+       "travelMm": 57.6
+      },
+      {
+       "step": 13,
+       "pose": "money_reach",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.5
+      },
+      {
+       "step": 20,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      4.2,
+      14.7,
+      28.5,
+      42.5,
+      53.3,
+      57.6,
+      52.2,
+      38,
+      18.6,
+      -2.6,
+      -21.9,
+      -36,
+      -41.5,
+      -39.2,
+      -33.2,
+      -25.1,
+      -16.2,
+      -8.2,
+      -2.3,
+      0
+     ]
+    },
+    "donnie.action.sip.1": {
+     "steps": 36,
+     "extremeMm": 51.4,
+     "extremeStep": 14,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "glass_grab",
+       "leanFromHomeDeg": 2.29,
+       "travelMm": -19.3
+      },
+      {
+       "step": 14,
+       "pose": "glass_sip",
+       "leanFromHomeDeg": -5.73,
+       "travelMm": 51.4
+      },
+      {
+       "step": 22,
+       "pose": "glass_sip",
+       "leanFromHomeDeg": -5.73,
+       "travelMm": 51.4
+      },
+      {
+       "step": 29,
+       "pose": "glass_grab",
+       "leanFromHomeDeg": 2.29,
+       "travelMm": -19.3
+      },
+      {
+       "step": 35,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -1.5,
+      -5.2,
+      -9.9,
+      -14.5,
+      -17.9,
+      -19.3,
+      -16.2,
+      -8.3,
+      3,
+      16,
+      29,
+      40.3,
+      48.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      47.5,
+      37.4,
+      23.5,
+      8.5,
+      -5.3,
+      -15.4,
+      -19.3,
+      -17.9,
+      -14.5,
+      -9.9,
+      -5.2,
+      -1.5,
+      0
+     ]
+    },
+    "donnie.action.sip.2": {
+     "steps": 34,
+     "extremeMm": 51.4,
+     "extremeStep": 13,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "glass_grab",
+       "leanFromHomeDeg": 2.29,
+       "travelMm": -19.3
+      },
+      {
+       "step": 13,
+       "pose": "glass_sip",
+       "leanFromHomeDeg": -5.73,
+       "travelMm": 51.4
+      },
+      {
+       "step": 20,
+       "pose": "glass_sip",
+       "leanFromHomeDeg": -5.73,
+       "travelMm": 51.4
+      },
+      {
+       "step": 27,
+       "pose": "glass_grab",
+       "leanFromHomeDeg": 2.29,
+       "travelMm": -19.3
+      },
+      {
+       "step": 33,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -2.1,
+      -7.1,
+      -12.8,
+      -17.4,
+      -19.3,
+      -16.2,
+      -8.3,
+      3,
+      16,
+      29,
+      40.3,
+      48.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      47.5,
+      37.4,
+      23.5,
+      8.5,
+      -5.3,
+      -15.4,
+      -19.3,
+      -17.9,
+      -14.5,
+      -9.9,
+      -5.2,
+      -1.5,
+      0
+     ]
+    },
+    "donnie.action.sip.3": {
+     "steps": 38,
+     "extremeMm": 51.4,
+     "extremeStep": 15,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "glass_grab",
+       "leanFromHomeDeg": 2.29,
+       "travelMm": -19.3
+      },
+      {
+       "step": 15,
+       "pose": "glass_sip",
+       "leanFromHomeDeg": -5.73,
+       "travelMm": 51.4
+      },
+      {
+       "step": 24,
+       "pose": "glass_sip",
+       "leanFromHomeDeg": -5.73,
+       "travelMm": 51.4
+      },
+      {
+       "step": 31,
+       "pose": "glass_grab",
+       "leanFromHomeDeg": 2.29,
+       "travelMm": -19.3
+      },
+      {
+       "step": 37,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -1.5,
+      -5.2,
+      -9.9,
+      -14.5,
+      -17.9,
+      -19.3,
+      -16.8,
+      -10.4,
+      -1,
+      10.1,
+      21.9,
+      33,
+      42.5,
+      49,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      51.4,
+      47.5,
+      37.4,
+      23.5,
+      8.5,
+      -5.3,
+      -15.4,
+      -19.3,
+      -17.9,
+      -14.5,
+      -9.9,
+      -5.2,
+      -1.5,
+      0
+     ]
+    },
+    "donnie.action.lean-back.1": {
+     "steps": 29,
+     "extremeMm": 112.5,
+     "extremeStep": 8,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 8,
+       "pose": "lean_back",
+       "leanFromHomeDeg": -12.61,
+       "travelMm": 112.5
+      },
+      {
+       "step": 20,
+       "pose": "lean_back",
+       "leanFromHomeDeg": -12.61,
+       "travelMm": 112.5
+      },
+      {
+       "step": 28,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      4.8,
+      17.6,
+      35.7,
+      56.4,
+      77.1,
+      95.1,
+      107.7,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      107.7,
+      95.1,
+      77.1,
+      56.4,
+      35.7,
+      17.6,
+      4.8,
+      0
+     ]
+    },
+    "donnie.action.lean-back.2": {
+     "steps": 25,
+     "extremeMm": 112.5,
+     "extremeStep": 7,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 7,
+       "pose": "lean_back",
+       "leanFromHomeDeg": -12.61,
+       "travelMm": 112.5
+      },
+      {
+       "step": 16,
+       "pose": "chain_touch",
+       "leanFromHomeDeg": -1.15,
+       "travelMm": 10
+      },
+      {
+       "step": 24,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      6.2,
+      22.4,
+      44.4,
+      68.4,
+      90.4,
+      106.4,
+      112.5,
+      109.1,
+      99.7,
+      86.1,
+      70,
+      52.9,
+      36.7,
+      23,
+      13.5,
+      10,
+      9.6,
+      8.5,
+      6.9,
+      5.1,
+      3.2,
+      1.6,
+      0.4,
+      0
+     ]
+    },
+    "donnie.action.lean-back.3": {
+     "steps": 31,
+     "extremeMm": 112.5,
+     "extremeStep": 9,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 9,
+       "pose": "lean_back",
+       "leanFromHomeDeg": -12.61,
+       "travelMm": 112.5
+      },
+      {
+       "step": 22,
+       "pose": "lean_back",
+       "leanFromHomeDeg": -12.61,
+       "travelMm": 112.5
+      },
+      {
+       "step": 30,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      3.9,
+      14.2,
+      29.3,
+      47.1,
+      65.8,
+      83.5,
+      98.4,
+      108.7,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      112.5,
+      107.7,
+      95.1,
+      77.1,
+      56.4,
+      35.7,
+      17.6,
+      4.8,
+      0
+     ]
+    },
+    "donnie.action.laugh.1": {
+     "steps": 27,
+     "extremeMm": 101.2,
+     "extremeStep": 5,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "laugh_back",
+       "leanFromHomeDeg": -11.46,
+       "travelMm": 101.2
+      },
+      {
+       "step": 10,
+       "pose": "laugh_slap",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.3
+      },
+      {
+       "step": 15,
+       "pose": "laugh_back",
+       "leanFromHomeDeg": -11.46,
+       "travelMm": 101.2
+      },
+      {
+       "step": 20,
+       "pose": "laugh_slap",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.3
+      },
+      {
+       "step": 26,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      10.7,
+      36,
+      66,
+      90.8,
+      101.2,
+      86.7,
+      51.8,
+      9.5,
+      -26.3,
+      -41.3,
+      -26.3,
+      9.5,
+      51.8,
+      86.7,
+      101.2,
+      86.7,
+      51.8,
+      9.5,
+      -26.3,
+      -41.3,
+      -38.2,
+      -30.6,
+      -20.6,
+      -10.7,
+      -3,
+      0
+     ]
+    },
+    "donnie.action.laugh.2": {
+     "steps": 23,
+     "extremeMm": 101.2,
+     "extremeStep": 4,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 4,
+       "pose": "laugh_back",
+       "leanFromHomeDeg": -11.46,
+       "travelMm": 101.2
+      },
+      {
+       "step": 9,
+       "pose": "laugh_slap",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.3
+      },
+      {
+       "step": 15,
+       "pose": "laugh_back",
+       "leanFromHomeDeg": -11.46,
+       "travelMm": 101.2
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      16,
+      51,
+      85.6,
+      101.2,
+      86.7,
+      51.8,
+      9.5,
+      -26.3,
+      -41.3,
+      -30.6,
+      -3.8,
+      30.7,
+      64.9,
+      90.9,
+      101.2,
+      95.7,
+      81.4,
+      61.8,
+      40.2,
+      20.3,
+      5.7,
+      0
+     ]
+    },
+    "donnie.action.laugh.3": {
+     "steps": 25,
+     "extremeMm": 101.2,
+     "extremeStep": 6,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "laugh_back",
+       "leanFromHomeDeg": -11.46,
+       "travelMm": 101.2
+      },
+      {
+       "step": 12,
+       "pose": "laugh_slap",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.3
+      },
+      {
+       "step": 18,
+       "pose": "laugh_back",
+       "leanFromHomeDeg": -11.46,
+       "travelMm": 101.2
+      },
+      {
+       "step": 24,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      7.6,
+      26.5,
+      51,
+      75.3,
+      93.8,
+      101.2,
+      90.9,
+      64.9,
+      30.7,
+      -3.8,
+      -30.6,
+      -41.3,
+      -30.6,
+      -3.8,
+      30.7,
+      64.9,
+      90.9,
+      101.2,
+      93.8,
+      75.3,
+      51,
+      26.5,
+      7.6,
+      0
+     ]
+    },
+    "donnie.action.look-at-the-player.1": {
+     "steps": 23,
+     "extremeMm": -56.6,
+     "extremeStep": 6,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "lean_player",
+       "leanFromHomeDeg": 6.88,
+       "travelMm": -56.6
+      },
+      {
+       "step": 16,
+       "pose": "lean_player",
+       "leanFromHomeDeg": 6.88,
+       "travelMm": -56.6
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -4.5,
+      -15.6,
+      -29.6,
+      -43,
+      -52.8,
+      -56.6,
+      -56.6,
+      -56.6,
+      -56.6,
+      -56.6,
+      -56.6,
+      -56.6,
+      -56.6,
+      -56.6,
+      -56.6,
+      -56.6,
+      -52.8,
+      -43,
+      -29.6,
+      -15.6,
+      -4.5,
+      0
+     ]
+    },
+    "donnie.action.look-at-another-man.1": {
+     "steps": 22,
+     "extremeMm": -7.9,
+     "extremeStep": 6,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 6,
+       "pose": "look_man",
+       "leanFromHomeDeg": 1.15,
+       "travelMm": -7.9
+      },
+      {
+       "step": 15,
+       "pose": "look_man",
+       "leanFromHomeDeg": 1.15,
+       "travelMm": -7.9
+      },
+      {
+       "step": 21,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -0.7,
+      -2.5,
+      -4.5,
+      -6.3,
+      -7.4,
+      -7.9,
+      -7.9,
+      -7.9,
+      -7.9,
+      -7.9,
+      -7.9,
+      -7.9,
+      -7.9,
+      -7.9,
+      -7.9,
+      -7.4,
+      -6.3,
+      -4.5,
+      -2.5,
+      -0.7,
+      0
+     ]
+    },
+    "donnie.action.his-tell.1": {
+     "steps": 23,
+     "extremeMm": -71.2,
+     "extremeStep": 5,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "tell_eager",
+       "leanFromHomeDeg": 8.02,
+       "travelMm": -71.2
+      },
+      {
+       "step": 11,
+       "pose": "drum_up",
+       "leanFromHomeDeg": 1.15,
+       "travelMm": -10.4
+      },
+      {
+       "step": 15,
+       "pose": "tell_eager",
+       "leanFromHomeDeg": 8.02,
+       "travelMm": -71.2
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      -7.5,
+      -25.2,
+      -46.3,
+      -63.9,
+      -71.2,
+      -66.7,
+      -55.5,
+      -40.9,
+      -26.2,
+      -14.9,
+      -10.4,
+      -20,
+      -40.9,
+      -61.8,
+      -71.2,
+      -67.3,
+      -57.2,
+      -43.3,
+      -28.2,
+      -14.2,
+      -4,
+      0
+     ]
+    },
+    "donnie.act.B13.02.1": {
+     "steps": 23,
+     "extremeMm": 101.2,
+     "extremeStep": 5,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "laugh_back",
+       "leanFromHomeDeg": -11.46,
+       "travelMm": 101.2
+      },
+      {
+       "step": 10,
+       "pose": "laugh_slap",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.3
+      },
+      {
+       "step": 16,
+       "pose": "laugh_back",
+       "leanFromHomeDeg": -11.46,
+       "travelMm": 101.2
+      },
+      {
+       "step": 22,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      10.7,
+      36,
+      66,
+      90.8,
+      101.2,
+      86.7,
+      51.8,
+      9.5,
+      -26.3,
+      -41.3,
+      -30.6,
+      -3.8,
+      30.7,
+      64.9,
+      90.9,
+      101.2,
+      93.8,
+      75.3,
+      51,
+      26.5,
+      7.6,
+      0
+     ]
+    },
+    "donnie.act.C6.04.1": {
+     "steps": 24,
+     "extremeMm": 101.2,
+     "extremeStep": 5,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "laugh_back",
+       "leanFromHomeDeg": -11.46,
+       "travelMm": 101.2
+      },
+      {
+       "step": 11,
+       "pose": "laugh_slap",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.3
+      },
+      {
+       "step": 17,
+       "pose": "laugh_back",
+       "leanFromHomeDeg": -11.46,
+       "travelMm": 101.2
+      },
+      {
+       "step": 23,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      10.7,
+      36,
+      66,
+      90.8,
+      101.2,
+      90.9,
+      64.9,
+      30.7,
+      -3.8,
+      -30.6,
+      -41.3,
+      -30.6,
+      -3.8,
+      30.7,
+      64.9,
+      90.9,
+      101.2,
+      93.8,
+      75.3,
+      51,
+      26.5,
+      7.6,
+      0
+     ]
+    },
+    "donnie.act.D2.78.1": {
+     "steps": 28,
+     "extremeMm": 101.2,
+     "extremeStep": 5,
+     "keys": [
+      {
+       "step": 0,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      },
+      {
+       "step": 5,
+       "pose": "laugh_back",
+       "leanFromHomeDeg": -11.46,
+       "travelMm": 101.2
+      },
+      {
+       "step": 10,
+       "pose": "laugh_slap",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.3
+      },
+      {
+       "step": 15,
+       "pose": "laugh_back",
+       "leanFromHomeDeg": -11.46,
+       "travelMm": 101.2
+      },
+      {
+       "step": 21,
+       "pose": "laugh_slap",
+       "leanFromHomeDeg": 4.58,
+       "travelMm": -41.3
+      },
+      {
+       "step": 27,
+       "pose": "home",
+       "leanFromHomeDeg": 0,
+       "travelMm": 0
+      }
+     ],
+     "travelMm": [
+      0,
+      10.7,
+      36,
+      66,
+      90.8,
+      101.2,
+      86.7,
+      51.8,
+      9.5,
+      -26.3,
+      -41.3,
+      -26.3,
+      9.5,
+      51.8,
+      86.7,
+      101.2,
+      90.9,
+      64.9,
+      30.7,
+      -3.8,
+      -30.6,
+      -41.3,
+      -38.2,
+      -30.6,
+      -20.6,
+      -10.7,
+      -3,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "poses": {
+  "vince": [
+   {
+    "pose": "home",
+    "numberDeg": 5,
+    "drawnDeg": -5,
+    "clip": "vince.action.idle-at-the-table.1",
+    "step": 0
+   },
+   {
+    "pose": "shoot_cuffs",
+    "numberDeg": 2,
+    "drawnDeg": -2,
+    "clip": "vince.action.idle-at-the-table.2",
+    "step": 4
+   },
+   {
+    "pose": "smooth_jacket",
+    "numberDeg": 1,
+    "drawnDeg": -1,
+    "clip": "vince.action.idle-at-the-table.3",
+    "step": 4
+   },
+   {
+    "pose": "look_cards",
+    "numberDeg": 8,
+    "drawnDeg": -8,
+    "clip": "vince.action.look-at-his-cards.1",
+    "step": 4
+   },
+   {
+    "pose": "bet_grab",
+    "numberDeg": 10,
+    "drawnDeg": -10,
+    "clip": "vince.action.push-a-bet.1",
+    "step": 3
+   },
+   {
+    "pose": "bet_push",
+    "numberDeg": 14,
+    "drawnDeg": -14,
+    "clip": "vince.action.push-a-bet.1",
+    "step": 10
+   },
+   {
+    "pose": "bet_toss_high",
+    "numberDeg": 11,
+    "drawnDeg": -11,
+    "clip": "vince.action.push-a-bet.2",
+    "step": 9
+   },
+   {
+    "pose": "knock_up",
+    "numberDeg": 7,
+    "drawnDeg": -7,
+    "clip": "vince.action.check.1",
+    "step": 2
+   },
+   {
+    "pose": "knock_down",
+    "numberDeg": 8,
+    "drawnDeg": -8,
+    "clip": "vince.action.check.1",
+    "step": 5
+   },
+   {
+    "pose": "fold_push",
+    "numberDeg": 12,
+    "drawnDeg": -12,
+    "clip": "vince.action.fold.1",
+    "step": 4
+   },
+   {
+    "pose": "ask_two",
+    "numberDeg": 9,
+    "drawnDeg": -9,
+    "clip": "vince.action.ask-for-cards.1",
+    "step": 3
+   },
+   {
+    "pose": "show_cards",
+    "numberDeg": 11,
+    "drawnDeg": -11,
+    "clip": "vince.action.show-his-cards.1",
+    "step": 4
+   },
+   {
+    "pose": "pull_pot_reach",
+    "numberDeg": 18,
+    "drawnDeg": -18,
+    "clip": "vince.action.pull-in-the-pot.1",
+    "step": 5
+   },
+   {
+    "pose": "pull_pot_back",
+    "numberDeg": 6,
+    "drawnDeg": -6,
+    "clip": "vince.action.pull-in-the-pot.1",
+    "step": 14
+   },
+   {
+    "pose": "top_up_pocket",
+    "numberDeg": 2,
+    "drawnDeg": -2,
+    "clip": "vince.action.top-up-his-money.1",
+    "step": 5
+   },
+   {
+    "pose": "sip_grab",
+    "numberDeg": 9,
+    "drawnDeg": -9,
+    "clip": "vince.action.sip.1",
+    "step": 4
+   },
+   {
+    "pose": "sip_mouth",
+    "numberDeg": 2,
+    "drawnDeg": -2,
+    "clip": "vince.action.sip.1",
+    "step": 12
+   },
+   {
+    "pose": "laugh_peak",
+    "numberDeg": -7,
+    "drawnDeg": 7,
+    "clip": "vince.action.laugh.1",
+    "step": 3
+   },
+   {
+    "pose": "lean_back",
+    "numberDeg": -9,
+    "drawnDeg": 9,
+    "clip": "vince.action.fold.2",
+    "step": 19
+   },
+   {
+    "pose": "lean_in",
+    "numberDeg": 14,
+    "drawnDeg": -14,
+    "clip": "vince.action.raise.3",
+    "step": 3
+   },
+   {
+    "pose": "look_other",
+    "numberDeg": 4,
+    "drawnDeg": -4,
+    "clip": "vince.action.look-at-another-man.1",
+    "step": 4
+   },
+   {
+    "pose": "his_tell",
+    "numberDeg": 3,
+    "drawnDeg": -3,
+    "clip": "vince.action.his-tell.1",
+    "step": 2
+   },
+   {
+    "pose": "stand_up",
+    "numberDeg": 8,
+    "drawnDeg": -8,
+    "clip": "vince.action.stand-up.1",
+    "step": 5
+   },
+   {
+    "pose": "nod_small",
+    "numberDeg": 8,
+    "drawnDeg": -8,
+    "clip": "vince.act.E1.06.1",
+    "step": 3
+   }
+  ],
+  "donnie": [
+   {
+    "pose": "home",
+    "numberDeg": 3.4377,
+    "drawnDeg": -3.4377,
+    "clip": "donnie.action.idle-at-the-table.1",
+    "step": 0
+   },
+   {
+    "pose": "chain_touch",
+    "numberDeg": 2.2918,
+    "drawnDeg": -2.2918,
+    "clip": "donnie.action.idle-at-the-table.2",
+    "step": 6
+   },
+   {
+    "pose": "drum_up",
+    "numberDeg": 4.5837,
+    "drawnDeg": -4.5837,
+    "clip": "donnie.action.idle-at-the-table.3",
+    "step": 4
+   },
+   {
+    "pose": "drum_down",
+    "numberDeg": 4.5837,
+    "drawnDeg": -4.5837,
+    "clip": "donnie.action.idle-at-the-table.3",
+    "step": 7
+   },
+   {
+    "pose": "cards_up",
+    "numberDeg": 6.8755,
+    "drawnDeg": -6.8755,
+    "clip": "donnie.action.look-at-his-cards.1",
+    "step": 6
+   },
+   {
+    "pose": "cards_peek",
+    "numberDeg": 9.1673,
+    "drawnDeg": -9.1673,
+    "clip": "donnie.action.look-at-his-cards.2",
+    "step": 5
+   },
+   {
+    "pose": "money_reach",
+    "numberDeg": 8.0214,
+    "drawnDeg": -8.0214,
+    "clip": "donnie.action.push-a-bet.1",
+    "step": 5
+   },
+   {
+    "pose": "bet_push",
+    "numberDeg": 12.6051,
+    "drawnDeg": -12.6051,
+    "clip": "donnie.action.push-a-bet.1",
+    "step": 12
+   },
+   {
+    "pose": "raise_push",
+    "numberDeg": 16.0428,
+    "drawnDeg": -16.0428,
+    "clip": "donnie.action.push-a-bet.3",
+    "step": 13
+   },
+   {
+    "pose": "knock_up",
+    "numberDeg": 5.7296,
+    "drawnDeg": -5.7296,
+    "clip": "donnie.action.check.1",
+    "step": 4
+   },
+   {
+    "pose": "knock_hit",
+    "numberDeg": 6.8755,
+    "drawnDeg": -6.8755,
+    "clip": "donnie.action.check.1",
+    "step": 7
+   },
+   {
+    "pose": "fold_toss",
+    "numberDeg": 9.1673,
+    "drawnDeg": -9.1673,
+    "clip": "donnie.action.fold.1",
+    "step": 6
+   },
+   {
+    "pose": "fold_back",
+    "numberDeg": -5.7296,
+    "drawnDeg": 5.7296,
+    "clip": "donnie.action.fold.1",
+    "step": 12
+   },
+   {
+    "pose": "ask_gesture",
+    "numberDeg": 6.8755,
+    "drawnDeg": -6.8755,
+    "clip": "donnie.action.ask-for-cards.1",
+    "step": 6
+   },
+   {
+    "pose": "swap_scoop",
+    "numberDeg": 11.4592,
+    "drawnDeg": -11.4591,
+    "clip": "donnie.action.ask-for-cards.3",
+    "step": 12
+   },
+   {
+    "pose": "show_lay",
+    "numberDeg": 12.6051,
+    "drawnDeg": -12.6051,
+    "clip": "donnie.action.show-his-cards.1",
+    "step": 7
+   },
+   {
+    "pose": "pot_reach",
+    "numberDeg": 17.1887,
+    "drawnDeg": -17.1887,
+    "clip": "donnie.action.pull-in-the-pot.1",
+    "step": 7
+   },
+   {
+    "pose": "pot_pull",
+    "numberDeg": 6.8755,
+    "drawnDeg": -6.8755,
+    "clip": "donnie.action.pull-in-the-pot.1",
+    "step": 15
+   },
+   {
+    "pose": "pocket_reach",
+    "numberDeg": -2.8648,
+    "drawnDeg": 2.8648,
+    "clip": "donnie.action.top-up-his-money.1",
+    "step": 6
+   },
+   {
+    "pose": "glass_grab",
+    "numberDeg": 5.7296,
+    "drawnDeg": -5.7296,
+    "clip": "donnie.action.sip.1",
+    "step": 6
+   },
+   {
+    "pose": "glass_sip",
+    "numberDeg": -2.2918,
+    "drawnDeg": 2.2918,
+    "clip": "donnie.action.sip.1",
+    "step": 14
+   },
+   {
+    "pose": "lean_back",
+    "numberDeg": -9.1673,
+    "drawnDeg": 9.1673,
+    "clip": "donnie.action.fold.3",
+    "step": 14
+   },
+   {
+    "pose": "laugh_back",
+    "numberDeg": -8.0214,
+    "drawnDeg": 8.0214,
+    "clip": "donnie.action.laugh.1",
+    "step": 5
+   },
+   {
+    "pose": "laugh_slap",
+    "numberDeg": 8.0214,
+    "drawnDeg": -8.0214,
+    "clip": "donnie.action.laugh.1",
+    "step": 10
+   },
+   {
+    "pose": "lean_player",
+    "numberDeg": 10.3132,
+    "drawnDeg": -10.3132,
+    "clip": "donnie.action.look-at-the-player.1",
+    "step": 6
+   },
+   {
+    "pose": "look_man",
+    "numberDeg": 4.5837,
+    "drawnDeg": -4.5837,
+    "clip": "donnie.action.look-at-another-man.1",
+    "step": 6
+   },
+   {
+    "pose": "tell_eager",
+    "numberDeg": 11.4592,
+    "drawnDeg": -11.4591,
+    "clip": "donnie.action.his-tell.1",
+    "step": 5
+   }
+  ]
+ }
+}

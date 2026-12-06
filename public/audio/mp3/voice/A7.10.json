@@ -1,0 +1,153 @@
+{
+ "id": "A7.10",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.10",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A7.10.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] New guy takes it.",
+ "scene": {
+  "file": "audio/voice/source/A7.10.take1.wav",
+  "start": 0.16,
+  "end": 1.44
+ },
+ "seconds": 1.28,
+ "words": {
+  "start": 0.08,
+  "end": 1.52
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.064,
+   "end": 0.08
+  },
+  {
+   "c": "N",
+   "start": 0.08,
+   "end": 0.107
+  },
+  {
+   "c": "e",
+   "start": 0.107,
+   "end": 0.133
+  },
+  {
+   "c": "w",
+   "start": 0.133,
+   "end": 0.16
+  },
+  {
+   "c": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "c": "g",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "c": "u",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "y",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "c": "t",
+   "start": 0.56,
+   "end": 0.624
+  },
+  {
+   "c": "a",
+   "start": 0.624,
+   "end": 0.688
+  },
+  {
+   "c": "k",
+   "start": 0.688,
+   "end": 0.752
+  },
+  {
+   "c": "e",
+   "start": 0.752,
+   "end": 0.816
+  },
+  {
+   "c": "s",
+   "start": 0.816,
+   "end": 0.88
+  },
+  {
+   "c": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": "i",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "c": "t",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "c": ".",
+   "start": 1.04,
+   "end": 1.52
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "w": "guy",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "w": "takes",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "w": "it.",
+   "start": 0.96,
+   "end": 1.04
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6faf3e6bedaca18b",
+  "sound": {
+   "from": 0.03,
+   "to": 1.16
+  },
+  "firstWordAfterSound": 0.05
+ }
+}

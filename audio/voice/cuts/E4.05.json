@@ -1,0 +1,211 @@
+{
+ "id": "E4.05",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.E4.m01",
+ "take": "rest.E4.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, agreeing] He's alright.",
+ "scene": {
+  "file": "audio/voice/source/rest.E4.m01.take1.wav",
+  "start": 3.18,
+  "end": 4.44
+ },
+ "seconds": 1.26,
+ "words": {
+  "start": 0.02,
+  "end": 1.31
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.102,
+   "end": 0.102
+  },
+  {
+   "c": "H",
+   "start": 0.102,
+   "end": 0.163
+  },
+  {
+   "c": "e",
+   "start": 0.163,
+   "end": 0.244
+  },
+  {
+   "c": "'",
+   "start": 0.244,
+   "end": 0.285
+  },
+  {
+   "c": "s",
+   "start": 0.285,
+   "end": 0.325
+  },
+  {
+   "c": " ",
+   "start": 0.325,
+   "end": 0.488
+  },
+  {
+   "c": "a",
+   "start": 0.488,
+   "end": 0.508
+  },
+  {
+   "c": "l",
+   "start": 0.508,
+   "end": 0.711
+  },
+  {
+   "c": "r",
+   "start": 0.711,
+   "end": 0.874
+  },
+  {
+   "c": "i",
+   "start": 0.874,
+   "end": 0.915
+  },
+  {
+   "c": "g",
+   "start": 0.915,
+   "end": 0.955
+  },
+  {
+   "c": "h",
+   "start": 0.955,
+   "end": 0.975
+  },
+  {
+   "c": "t",
+   "start": 0.975,
+   "end": 1.097
+  },
+  {
+   "c": ".",
+   "start": 1.097,
+   "end": 1.097
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He's",
+   "start": 0.102,
+   "end": 0.325
+  },
+  {
+   "w": "alright.",
+   "start": 0.488,
+   "end": 1.097
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "946e4efe91fdf7b8",
+  "sound": {
+   "from": 0.03,
+   "to": 1.14
+  },
+  "firstWordAfterSound": 0.072,
+  "movedBy": {
+   "start": {
+    "w": "He's",
+    "by": 0.082,
+    "timing": 0.02,
+    "tool": 0.102
+   },
+   "end": {
+    "w": "alright.",
+    "by": 0.203,
+    "timing": 1.3,
+    "tool": 1.097
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "alright."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.011,
+   "end": 0.02
+  },
+  {
+   "c": "H",
+   "start": 0.02,
+   "end": 0.1
+  },
+  {
+   "c": "e",
+   "start": 0.1,
+   "end": 0.18
+  },
+  {
+   "c": "'",
+   "start": 0.18,
+   "end": 0.26
+  },
+  {
+   "c": "s",
+   "start": 0.26,
+   "end": 0.34
+  },
+  {
+   "c": " ",
+   "start": 0.34,
+   "end": 0.42
+  },
+  {
+   "c": "a",
+   "start": 0.42,
+   "end": 0.54
+  },
+  {
+   "c": "l",
+   "start": 0.54,
+   "end": 0.66
+  },
+  {
+   "c": "r",
+   "start": 0.66,
+   "end": 0.788
+  },
+  {
+   "c": "i",
+   "start": 0.788,
+   "end": 0.916
+  },
+  {
+   "c": "g",
+   "start": 0.916,
+   "end": 1.044
+  },
+  {
+   "c": "h",
+   "start": 1.044,
+   "end": 1.172
+  },
+  {
+   "c": "t",
+   "start": 1.172,
+   "end": 1.3
+  },
+  {
+   "c": ".",
+   "start": 1.3,
+   "end": 1.31
+  }
+ ]
+}

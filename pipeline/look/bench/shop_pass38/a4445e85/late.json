@@ -1,0 +1,4253 @@
+{
+  "what": "how late the answer to each event of the shop starts in its gag's night, and the lines that held the floor until then (no browser, nothing drawn)",
+  "tool": "pipeline/look/bench/shop_tools/late.ts",
+  "commit": "a4445e853762c6f2ab7b83a3a48870980cf26751",
+  "changes": 0,
+  "seed": 1987,
+  "tickHz": 60,
+  "summary": {
+    "eventsWithAMoment": 98,
+    "answered": 98,
+    "medianSeconds": 2,
+    "longestSeconds": 15.2,
+    "within2s": 61,
+    "within5s": 92,
+    "over10s": 2,
+    "answeredWithNothingElseOnTheFloor": 3,
+    "longestWithNothingElseOnTheFloor": 2.02
+  },
+  "apart": {
+    "firstAnswers": {
+      "events": 92,
+      "answered": 92,
+      "medianSeconds": 2,
+      "longestSeconds": 15.2,
+      "within2s": 58,
+      "within5s": 87,
+      "over10s": 2
+    },
+    "tempers": {
+      "events": 6,
+      "answered": 6,
+      "medianSeconds": 2.02,
+      "longestSeconds": 7.7,
+      "within2s": 3,
+      "within5s": 5,
+      "over10s": 0
+    },
+    "byKind": {
+      "buy": {
+        "events": 20,
+        "answered": 20,
+        "medianSeconds": 3.52,
+        "longestSeconds": 3.75,
+        "within2s": 2,
+        "within5s": 20,
+        "over10s": 0
+      },
+      "use": {
+        "events": 40,
+        "answered": 40,
+        "medianSeconds": 2,
+        "longestSeconds": 15.2,
+        "within2s": 31,
+        "within5s": 35,
+        "over10s": 2
+      },
+      "hands": {
+        "events": 32,
+        "answered": 32,
+        "medianSeconds": 0.7,
+        "longestSeconds": 3.5,
+        "within2s": 25,
+        "within5s": 32,
+        "over10s": 0
+      },
+      "temper": {
+        "events": 6,
+        "answered": 6,
+        "medianSeconds": 2.02,
+        "longestSeconds": 7.7,
+        "within2s": 3,
+        "within5s": 5,
+        "over10s": 0
+      }
+    },
+    "lateByTheWriting": [
+      {
+        "event": "use.hairspray.fire.sal",
+        "moment": "G4.m05",
+        "secondsToTheAnswer": 15.2
+      },
+      {
+        "event": "use.hairspray.fire.vince",
+        "moment": "G4.m06",
+        "secondsToTheAnswer": 15.2
+      }
+    ]
+  },
+  "shortNotBroke": {
+    "set": true,
+    "why": null,
+    "preset": "shop.lighter",
+    "priceOfTheThingPressed": 50,
+    "dollarsAtThePress": 40,
+    "anteDollars": 10,
+    "floorFreeAtThePress": true,
+    "raisedTick": 1752,
+    "moment": "G1.m02",
+    "firstLine": {
+      "id": "G1.02",
+      "speaker": "Sal",
+      "startTick": 1765
+    },
+    "secondsToTheAnswer": 0.22,
+    "heldTheFloor": [],
+    "theKeysWereOffered": false,
+    "steps": [
+      {
+        "did": "the lighter is served",
+        "tick": 260,
+        "bought": 1,
+        "dollars": 190
+      },
+      {
+        "did": "boombox 1 is served",
+        "tick": 490,
+        "bought": 2,
+        "dollars": 140
+      },
+      {
+        "did": "boombox 2 is served",
+        "tick": 720,
+        "bought": 3,
+        "dollars": 90
+      },
+      {
+        "did": "boombox 3 is served",
+        "tick": 950,
+        "bought": 4,
+        "dollars": 40
+      },
+      {
+        "did": "nothing has been said for 3 s",
+        "tick": 1752,
+        "bought": 4,
+        "dollars": 40
+      },
+      {
+        "did": "40 s after the press",
+        "tick": 4152,
+        "bought": 4,
+        "dollars": 40
+      }
+    ]
+  },
+  "rows": [
+    {
+      "event": "buy.card",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G1.m01",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.buy.card",
+      "raisedTick": 30,
+      "firstLine": {
+        "id": "G1.01",
+        "speaker": "Sal",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 1.2,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "buy.short",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G1.m02",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.buy.short",
+      "raisedTick": 1193,
+      "firstLine": {
+        "id": "G1.02",
+        "speaker": "Sal",
+        "startTick": 1268
+      },
+      "secondsToTheAnswer": 1.25,
+      "heldTheFloor": [
+        {
+          "id": "A1.10",
+          "moment": "A1.m02",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "One stack past the line, new guy.",
+          "startTick": 1136,
+          "endTick": 1268,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.boombox",
+          "tick": 259
+        },
+        {
+          "event": "buy.again",
+          "tick": 519
+        },
+        {
+          "event": "buy.again",
+          "tick": 820
+        },
+        {
+          "event": "buy.again",
+          "tick": 1121
+        }
+      ]
+    },
+    {
+      "event": "buy.again",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G1.m03",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.buy.again",
+      "raisedTick": 549,
+      "firstLine": {
+        "id": "G1.03",
+        "speaker": "Sal",
+        "startTick": 774
+      },
+      "secondsToTheAnswer": 3.75,
+      "heldTheFloor": [
+        {
+          "id": "G2.01",
+          "moment": "G2.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "Funny thing, I found one just like it on the floor. That's the finder's fee.",
+          "startTick": 470,
+          "endTick": 774,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.lighter",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "buy.lighter",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G2.m01",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.lighter",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G2.01",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.whiskey_bottle",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G2.m02",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.whiskey_bottle",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G2.02",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.glass",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G2.m03",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.glass",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G2.03",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.beer",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G2.m04",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.beer",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G2.04",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.dice",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G2.m05",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.dice",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G2.06",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.peanuts",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G2.m06",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.peanuts",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G2.07",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.darts",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m01",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.darts",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G3.01",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.ball",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m06",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.ball",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G3.07",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.quarters",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m10",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.quarters",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G3.11",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.camera",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m12",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.camera",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G3.13",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.boombox",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m16",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "shop.boombox",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G3.17",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.hairspray",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m01",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "shop.hairspray",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G4.01",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.firecrackers",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m09",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.firecrackers",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G4.15",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.bottle_rocket",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m09",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.bottle_rocket",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G4.15",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.extinguisher",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m13",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.extinguisher",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G4.21",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.clippers",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m01",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.clippers",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G5.01",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "buy.tonic",
+      "kind": "buy",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m08",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "shop.tonic",
+      "raisedTick": 259,
+      "firstLine": {
+        "id": "G5.10",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 3.52,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        }
+      ]
+    },
+    {
+      "event": "use.lighter.flame.sal",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "C9.m02",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.use.lighter.flame.sal",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "C9.03",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.lighter",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.lighter.flame.vince",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "C9.m03",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.use.lighter.flame.vince",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "C9.04",
+        "speaker": "Vince",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.lighter",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.darts.bull",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m02",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.use.darts.bull",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G3.02",
+        "speaker": "Vince",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.darts",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.darts.hit.sal",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m03",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.darts.hit.sal",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G3.04",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.darts",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.darts.hit.vince",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m04",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.use.darts.hit.vince",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G3.05",
+        "speaker": "Vince",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.darts",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.darts.hit.donnie",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m05",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.darts.hit.donnie",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G3.06",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.darts",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.ball.catch.donnie",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m07",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.use.ball.catch.donnie",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G3.08",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.ball",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.ball.catch.vince",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m09",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.use.ball.catch.vince",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G3.10",
+        "speaker": "Vince",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.ball",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.ball.head.sal",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m08",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.use.ball.head.sal",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G3.09",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.ball",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.quarters.hit.donnie",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m11",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.use.quarters.hit.donnie",
+      "raisedTick": 471,
+      "firstLine": {
+        "id": "G3.12",
+        "speaker": "Donnie",
+        "startTick": 626
+      },
+      "secondsToTheAnswer": 2.58,
+      "heldTheFloor": [
+        {
+          "id": "G3.11",
+          "moment": "G3.m10",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "Quarters, for the jukebox I don't have.",
+          "startTick": 470,
+          "endTick": 626,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.quarters",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.camera.shot.sal",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m13",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.use.camera.shot.sal",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G3.14",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.camera",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.camera.shot.vince",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m14",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.use.camera.shot.vince",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G3.15",
+        "speaker": "Vince",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.camera",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.camera.shot.donnie",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m15",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.use.camera.shot.donnie",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G3.16",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.camera",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.boombox.play",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m17",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.use.boombox.play",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G3.19",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.boombox",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.boombox.stop",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G3.m18",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.boombox.stop",
+      "raisedTick": 831,
+      "firstLine": {
+        "id": "G3.22",
+        "speaker": "Donnie",
+        "startTick": 838
+      },
+      "secondsToTheAnswer": 0.12,
+      "heldTheFloor": [],
+      "secondsAfterTheFloorWasFree": null,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.boombox",
+          "tick": 259
+        },
+        {
+          "event": "use.boombox.play",
+          "tick": 350
+        }
+      ]
+    },
+    {
+      "event": "use.hairspray.spray.sal",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m03",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.hairspray.spray.sal",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G4.04",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.hairspray",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.hairspray.spray.donnie",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m02",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.use.hairspray.spray.donnie",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G4.03",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.hairspray",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.hairspray.fire",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m04",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.hairspray.fire",
+      "raisedTick": 411,
+      "firstLine": {
+        "id": "G4.05",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 0.98,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.hairspray",
+          "tick": 259
+        },
+        {
+          "event": "use.hairspray.fire.vince",
+          "tick": 411
+        }
+      ]
+    },
+    {
+      "event": "use.hairspray.fire.sal",
+      "kind": "use",
+      "lateByTheWriting": true,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m05",
+      "level": 2,
+      "firstLineLands": "long pause",
+      "preset": "gag.use.hairspray.fire.sal",
+      "raisedTick": 411,
+      "firstLine": {
+        "id": "G4.08",
+        "speaker": "Sal",
+        "startTick": 1323
+      },
+      "secondsToTheAnswer": 15.2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "G4.05",
+          "moment": "G4.m04",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Whoa, whoa! That's super dangerous! What are you doing, man?",
+          "startTick": 470,
+          "endTick": 710,
+          "startedAfterTheUse": true
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 710,
+          "endTick": 782,
+          "startedAfterTheUse": true
+        },
+        {
+          "id": "G4.06",
+          "moment": "G4.m04",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "He made a flamethrower. At my table. Out of the kid's hairspray.",
+          "startTick": 800,
+          "endTick": 1056,
+          "startedAfterTheUse": true
+        },
+        {
+          "id": "G4.07",
+          "moment": "G4.m04",
+          "level": 2,
+          "speaker": "Vince",
+          "text": "It's a good one.",
+          "startTick": 1101,
+          "endTick": 1173,
+          "startedAfterTheUse": true
+        },
+        {
+          "id": "A1.10",
+          "moment": "A1.m02",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "One stack past the line, new guy.",
+          "startTick": 1191,
+          "endTick": 1323,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.hairspray",
+          "tick": 259
+        },
+        {
+          "event": "use.hairspray.fire",
+          "tick": 411
+        }
+      ]
+    },
+    {
+      "event": "use.hairspray.fire.vince",
+      "kind": "use",
+      "lateByTheWriting": true,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m06",
+      "level": 2,
+      "firstLineLands": "long pause",
+      "preset": "gag.use.hairspray.fire.vince",
+      "raisedTick": 411,
+      "firstLine": {
+        "id": "G4.09",
+        "speaker": "Vince",
+        "startTick": 1323
+      },
+      "secondsToTheAnswer": 15.2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "G4.05",
+          "moment": "G4.m04",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Whoa, whoa! That's super dangerous! What are you doing, man?",
+          "startTick": 470,
+          "endTick": 710,
+          "startedAfterTheUse": true
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 710,
+          "endTick": 782,
+          "startedAfterTheUse": true
+        },
+        {
+          "id": "G4.06",
+          "moment": "G4.m04",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "He made a flamethrower. At my table. Out of the kid's hairspray.",
+          "startTick": 800,
+          "endTick": 1056,
+          "startedAfterTheUse": true
+        },
+        {
+          "id": "G4.07",
+          "moment": "G4.m04",
+          "level": 2,
+          "speaker": "Vince",
+          "text": "It's a good one.",
+          "startTick": 1101,
+          "endTick": 1173,
+          "startedAfterTheUse": true
+        },
+        {
+          "id": "A1.10",
+          "moment": "A1.m02",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "One stack past the line, new guy.",
+          "startTick": 1191,
+          "endTick": 1323,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.hairspray",
+          "tick": 259
+        },
+        {
+          "event": "use.hairspray.fire",
+          "tick": 411
+        }
+      ]
+    },
+    {
+      "event": "use.hairspray.fire.donnie",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m07",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.hairspray.fire.donnie",
+      "raisedTick": 411,
+      "firstLine": {
+        "id": "G4.10",
+        "speaker": "Donnie",
+        "startTick": 800
+      },
+      "secondsToTheAnswer": 6.48,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "G4.05",
+          "moment": "G4.m04",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Whoa, whoa! That's super dangerous! What are you doing, man?",
+          "startTick": 470,
+          "endTick": 710,
+          "startedAfterTheUse": true
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 710,
+          "endTick": 782,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.3,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.hairspray",
+          "tick": 259
+        },
+        {
+          "event": "use.hairspray.fire",
+          "tick": 411
+        }
+      ]
+    },
+    {
+      "event": "use.flare.strike",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m08",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.flare.strike",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G4.12",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.flare",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.firecrackers.string",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m10",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.firecrackers.string",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G4.16",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.firecrackers",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.bottle_rocket.launch",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m11",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.bottle_rocket.launch",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "G4.18",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.bottle_rocket",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.bottle_rocket.spent",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m12",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.use.bottle_rocket.spent",
+      "raisedTick": 531,
+      "firstLine": {
+        "id": "G4.20",
+        "speaker": "Vince",
+        "startTick": 1012
+      },
+      "secondsToTheAnswer": 8.02,
+      "heldTheFloor": [
+        {
+          "id": "G4.18",
+          "moment": "G4.m11",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "It's chasing me! Uncle Sal, it's chasing me!",
+          "startTick": 470,
+          "endTick": 646,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 646,
+          "endTick": 718,
+          "startedAfterTheUse": true
+        },
+        {
+          "id": "G4.19",
+          "moment": "G4.m11",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "Not the bottles! Not the... it's fine. There's nothing good up there.",
+          "startTick": 736,
+          "endTick": 1012,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.bottle_rocket",
+          "tick": 259
+        },
+        {
+          "event": "use.bottle_rocket.launch",
+          "tick": 350
+        }
+      ]
+    },
+    {
+      "event": "use.extinguisher.blast.sal",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m14",
+      "level": 2,
+      "firstLineLands": "long pause",
+      "preset": "gag.use.extinguisher.blast.sal",
+      "raisedTick": 411,
+      "firstLine": {
+        "id": "G4.22",
+        "speaker": "Sal",
+        "startTick": 560
+      },
+      "secondsToTheAnswer": 2.48,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 470,
+          "endTick": 542,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.3,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.extinguisher",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.extinguisher.blast.vince",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m15",
+      "level": 2,
+      "firstLineLands": "long pause",
+      "preset": "gag.use.extinguisher.blast.vince",
+      "raisedTick": 411,
+      "firstLine": {
+        "id": "G4.23",
+        "speaker": "Vince",
+        "startTick": 560
+      },
+      "secondsToTheAnswer": 2.48,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 470,
+          "endTick": 542,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.3,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.extinguisher",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.extinguisher.blast.donnie",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G4.m16",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.extinguisher.blast.donnie",
+      "raisedTick": 411,
+      "firstLine": {
+        "id": "G4.24",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 0.98,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.extinguisher",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.clippers.mullet.donnie",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m02",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.clippers.mullet.donnie",
+      "raisedTick": 411,
+      "firstLine": {
+        "id": "G5.03",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 0.98,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.clippers",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.clippers.mustache.donnie",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m03",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.clippers.mustache.donnie",
+      "raisedTick": 411,
+      "firstLine": {
+        "id": "G5.05",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 0.98,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.clippers",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.clippers.hair.vince",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m04",
+      "level": 2,
+      "firstLineLands": "long pause",
+      "preset": "gag.use.clippers.hair.vince",
+      "raisedTick": 411,
+      "firstLine": {
+        "id": "G5.06",
+        "speaker": "Vince",
+        "startTick": 560
+      },
+      "secondsToTheAnswer": 2.48,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 470,
+          "endTick": 542,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.3,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.clippers",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.clippers.sides.sal",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m05",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.clippers.sides.sal",
+      "raisedTick": 411,
+      "firstLine": {
+        "id": "G5.07",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 0.98,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.clippers",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.clippers.bald.sal",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m06",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.clippers.bald.sal",
+      "raisedTick": 411,
+      "firstLine": {
+        "id": "G5.08",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 0.98,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.clippers",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.clippers.newhair.sal",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m07",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.clippers.newhair.sal",
+      "raisedTick": 1093,
+      "firstLine": {
+        "id": "G5.09",
+        "speaker": "Sal",
+        "startTick": 1110
+      },
+      "secondsToTheAnswer": 0.28,
+      "heldTheFloor": [],
+      "secondsAfterTheFloorWasFree": null,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.tonic",
+          "tick": 259
+        },
+        {
+          "event": "buy.clippers",
+          "tick": 519
+        },
+        {
+          "event": "use.tonic.grow.sal",
+          "tick": 671
+        }
+      ]
+    },
+    {
+      "event": "use.tonic.grow.sal",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m11",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.use.tonic.grow.sal",
+      "raisedTick": 381,
+      "firstLine": {
+        "id": "G5.13",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 1.48,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.tonic",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.tonic.grow.donnie",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m09",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.use.tonic.grow.donnie",
+      "raisedTick": 1214,
+      "firstLine": {
+        "id": "G5.11",
+        "speaker": "Donnie",
+        "startTick": 1532
+      },
+      "secondsToTheAnswer": 5.3,
+      "heldTheFloor": [
+        {
+          "id": "G5.10",
+          "moment": "G5.m08",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "Hair tonic, works every time... what? Don't look at me like that.",
+          "startTick": 1140,
+          "endTick": 1400,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.10",
+          "moment": "A1.m02",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "One stack past the line, new guy.",
+          "startTick": 1400,
+          "endTick": 1532,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.clippers",
+          "tick": 259
+        },
+        {
+          "event": "buy.tonic",
+          "tick": 519
+        },
+        {
+          "event": "use.clippers.mullet.donnie",
+          "tick": 671
+        }
+      ]
+    },
+    {
+      "event": "use.tonic.grow.vince",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m10",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.use.tonic.grow.vince",
+      "raisedTick": 1214,
+      "firstLine": {
+        "id": "G5.12",
+        "speaker": "Vince",
+        "startTick": 1274
+      },
+      "secondsToTheAnswer": 1,
+      "heldTheFloor": [
+        {
+          "id": "A1.10",
+          "moment": "A1.m02",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "One stack past the line, new guy.",
+          "startTick": 1142,
+          "endTick": 1274,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.clippers",
+          "tick": 259
+        },
+        {
+          "event": "buy.tonic",
+          "tick": 519
+        },
+        {
+          "event": "use.clippers.hair.vince",
+          "tick": 671
+        }
+      ]
+    },
+    {
+      "event": "use.tonic.nothing.donnie",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m13",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.use.tonic.nothing.donnie",
+      "raisedTick": 381,
+      "firstLine": {
+        "id": "G5.16",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 1.48,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.tonic",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.tonic.nothing.vince",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m14",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.use.tonic.nothing.vince",
+      "raisedTick": 381,
+      "firstLine": {
+        "id": "G5.17",
+        "speaker": "Vince",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 1.48,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.tonic",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "use.tonic.shuffle",
+      "kind": "use",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "G5.m12",
+      "level": 2,
+      "firstLineLands": "starts it",
+      "preset": "gag.use.tonic.shuffle",
+      "raisedTick": 1055,
+      "firstLine": {
+        "id": "G5.15",
+        "speaker": "Sal",
+        "startTick": 1171
+      },
+      "secondsToTheAnswer": 1.93,
+      "heldTheFloor": [
+        {
+          "id": "A2.01",
+          "moment": "A2.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Five-card draw, nothing wild.",
+          "startTick": 1055,
+          "endTick": 1171,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.tonic",
+          "tick": 259
+        },
+        {
+          "event": "use.tonic.grow.sal",
+          "tick": 381
+        }
+      ]
+    },
+    {
+      "event": "hands.slap.sal",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m01",
+      "level": 2,
+      "firstLineLands": "long pause",
+      "preset": "gag.hands.slap.sal",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.01",
+        "speaker": "Sal",
+        "startTick": 210
+      },
+      "secondsToTheAnswer": 2.5,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 120,
+          "endTick": 192,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.3,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.slap.vince",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m02",
+      "level": 2,
+      "firstLineLands": "long pause",
+      "preset": "gag.hands.slap.vince",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.02",
+        "speaker": "Vince",
+        "startTick": 210
+      },
+      "secondsToTheAnswer": 2.5,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 120,
+          "endTick": 192,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.3,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.slap.donnie",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m03",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.slap.donnie",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.03",
+        "speaker": "Donnie",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.fist.sal",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m04",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.fist.sal",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.04",
+        "speaker": "Sal",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.fist.vince",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m05",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.hands.fist.vince",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.05",
+        "speaker": "Vince",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.fist.donnie",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m06",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.fist.donnie",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.06",
+        "speaker": "Donnie",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.pat.sal",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m07",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.hands.pat.sal",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.07",
+        "speaker": "Sal",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.pat.vince",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m08",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.hands.pat.vince",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.08",
+        "speaker": "Vince",
+        "startTick": 106
+      },
+      "secondsToTheAnswer": 0.77,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.17,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.pat.donnie",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m09",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.hands.pat.donnie",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.09",
+        "speaker": "Donnie",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.drink.sal",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m10",
+      "level": 2,
+      "firstLineLands": "long pause",
+      "preset": "gag.hands.drink.sal",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "H1.10",
+        "speaker": "Sal",
+        "startTick": 560
+      },
+      "secondsToTheAnswer": 3.5,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 470,
+          "endTick": 542,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.3,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.glass",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "hands.drink.vince",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m11",
+      "level": 2,
+      "firstLineLands": "long pause",
+      "preset": "gag.hands.drink.vince",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "H1.11",
+        "speaker": "Vince",
+        "startTick": 560
+      },
+      "secondsToTheAnswer": 3.5,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 470,
+          "endTick": 542,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.3,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.beer",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "hands.drink.donnie",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m12",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.drink.donnie",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "H1.12",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.whiskey_bottle",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "hands.hair.donnie",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m13",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.hair.donnie",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.13",
+        "speaker": "Donnie",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.hair.vince",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m14",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.hands.hair.vince",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.14",
+        "speaker": "Vince",
+        "startTick": 106
+      },
+      "secondsToTheAnswer": 0.77,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.17,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.hair.sal",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m15",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.hands.hair.sal",
+      "raisedTick": 772,
+      "firstLine": {
+        "id": "H1.15",
+        "speaker": "Sal",
+        "startTick": 973
+      },
+      "secondsToTheAnswer": 3.35,
+      "heldTheFloor": [
+        {
+          "id": "G5.r02",
+          "moment": "G5.m11",
+          "level": 2,
+          "speaker": "Vince",
+          "text": "a low \"huh\", surprised",
+          "startTick": 760,
+          "endTick": 808,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "G5.14",
+          "moment": "G5.m11",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Uncle Sal... you're beautiful.",
+          "startTick": 853,
+          "endTick": 973,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.tonic",
+          "tick": 259
+        },
+        {
+          "event": "use.tonic.grow.sal",
+          "tick": 411
+        }
+      ]
+    },
+    {
+      "event": "hands.head.sal",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "C14.m01",
+      "level": 2,
+      "firstLineLands": "long pause",
+      "preset": "gag.hands.head.sal",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "C14.01",
+        "speaker": "Sal",
+        "startTick": 210
+      },
+      "secondsToTheAnswer": 2.5,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 120,
+          "endTick": 192,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.3,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.jacket.vince",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "C14.m02",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.hands.jacket.vince",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "C14.07",
+        "speaker": "Vince",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.peanut.sal",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "C6.m02",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.peanut.sal",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "C6.03",
+        "speaker": "Sal",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.peanuts",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "hands.peanut.vince",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "C6.m03",
+      "level": 2,
+      "firstLineLands": "long pause",
+      "preset": "gag.hands.peanut.vince",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "C6.07",
+        "speaker": "Vince",
+        "startTick": 560
+      },
+      "secondsToTheAnswer": 3.5,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 470,
+          "endTick": 542,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.3,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.peanuts",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "hands.peanut.donnie",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "C6.m04",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.peanut.donnie",
+      "raisedTick": 350,
+      "firstLine": {
+        "id": "C6.11",
+        "speaker": "Donnie",
+        "startTick": 470
+      },
+      "secondsToTheAnswer": 2,
+      "heldTheFloor": [
+        {
+          "id": "G1.01",
+          "moment": "G1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.peanuts",
+          "tick": 259
+        }
+      ]
+    },
+    {
+      "event": "hands.cards.sal",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "C10.m03",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.hands.cards.sal",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "C10.07",
+        "speaker": "Sal",
+        "startTick": 106
+      },
+      "secondsToTheAnswer": 0.77,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.17,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.cards.vince",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "C10.m03",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.hands.cards.vince",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "C10.07",
+        "speaker": "Sal",
+        "startTick": 106
+      },
+      "secondsToTheAnswer": 0.77,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.17,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.cards.donnie",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "C10.m03",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.hands.cards.donnie",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "C10.07",
+        "speaker": "Sal",
+        "startTick": 106
+      },
+      "secondsToTheAnswer": 0.77,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.17,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.cash.sal",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "C10.m01",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.hands.cash.sal",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "C10.01",
+        "speaker": "Sal",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.cash.vince",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "C10.m02",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.hands.cash.vince",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "C10.05",
+        "speaker": "Vince",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.grab.cigar.sal",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m16",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.grab.cigar.sal",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.16",
+        "speaker": "Sal",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.grab.chain.donnie",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H1.m17",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.grab.chain.donnie",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "H1.17",
+        "speaker": "Donnie",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.grab.cards.vince",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "B8.m01",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.grab.cards.vince",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "B8.01",
+        "speaker": "Vince",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.grab.cards.donnie",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "B8.m02",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.hands.grab.cards.donnie",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "B8.06",
+        "speaker": "Donnie",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.grab.money.sal",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "B9.m03",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.grab.money.sal",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "B9.09",
+        "speaker": "Sal",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.grab.money.vince",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "B9.m02",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.grab.money.vince",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "B9.07",
+        "speaker": "Vince",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "hands.grab.money.donnie",
+      "kind": "hands",
+      "lateByTheWriting": false,
+      "raisedBy": null,
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "B9.m04",
+      "level": 2,
+      "firstLineLands": "cuts in",
+      "preset": "gag.hands.grab.money.donnie",
+      "raisedTick": 60,
+      "firstLine": {
+        "id": "B9.11",
+        "speaker": "Donnie",
+        "startTick": 102
+      },
+      "secondsToTheAnswer": 0.7,
+      "heldTheFloor": [
+        {
+          "id": "E3.04",
+          "moment": "E3.m01",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Pal! Saved your seat.",
+          "startTick": 12,
+          "endTick": 96,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.1,
+      "raisedBefore": []
+    },
+    {
+      "event": "temper.sal.2",
+      "kind": "temper",
+      "lateByTheWriting": false,
+      "raisedBy": {
+        "event": "hands.slap.sal",
+        "moment": "H1.m01",
+        "tick": 301,
+        "answer": [
+          {
+            "id": "H1.01",
+            "startTick": 210,
+            "endTick": 330
+          }
+        ]
+      },
+      "secondsFromTheEndOfThatAnswer": 0.28,
+      "moment": "H2.m01",
+      "level": 2,
+      "firstLineLands": "a beat",
+      "preset": "gag.temper.sal.2",
+      "raisedTick": 301,
+      "firstLine": {
+        "id": "H2.01",
+        "speaker": "Sal",
+        "startTick": 347
+      },
+      "secondsToTheAnswer": 0.77,
+      "heldTheFloor": [
+        {
+          "id": "H1.01",
+          "moment": "H1.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "You get one. That was the one.",
+          "startTick": 210,
+          "endTick": 330,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.28,
+      "raisedBefore": [
+        {
+          "event": "hands.slap.sal",
+          "tick": 60
+        },
+        {
+          "event": "hands.slap.sal",
+          "tick": 301
+        }
+      ]
+    },
+    {
+      "event": "temper.vince.2",
+      "kind": "temper",
+      "lateByTheWriting": false,
+      "raisedBy": {
+        "event": "hands.slap.vince",
+        "moment": "H1.m02",
+        "tick": 301,
+        "answer": []
+      },
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H2.m03",
+      "level": 2,
+      "firstLineLands": "long pause",
+      "preset": "gag.temper.vince.2",
+      "raisedTick": 301,
+      "firstLine": {
+        "id": "H2.04",
+        "speaker": "Vince",
+        "startTick": 422
+      },
+      "secondsToTheAnswer": 2.02,
+      "heldTheFloor": [],
+      "secondsAfterTheFloorWasFree": null,
+      "raisedBefore": [
+        {
+          "event": "hands.slap.vince",
+          "tick": 60
+        },
+        {
+          "event": "hands.slap.vince",
+          "tick": 301
+        }
+      ]
+    },
+    {
+      "event": "temper.donnie.2",
+      "kind": "temper",
+      "lateByTheWriting": false,
+      "raisedBy": {
+        "event": "hands.slap.donnie",
+        "moment": "H1.m03",
+        "tick": 301,
+        "answer": []
+      },
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H2.m05",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.temper.donnie.2",
+      "raisedTick": 301,
+      "firstLine": {
+        "id": "H2.06",
+        "speaker": "Donnie",
+        "startTick": 372
+      },
+      "secondsToTheAnswer": 1.18,
+      "heldTheFloor": [
+        {
+          "id": "A1.01",
+          "moment": "A1.m01",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "Ante up.",
+          "startTick": 282,
+          "endTick": 354,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0.3,
+      "raisedBefore": [
+        {
+          "event": "hands.slap.donnie",
+          "tick": 60
+        },
+        {
+          "event": "hands.slap.donnie",
+          "tick": 301
+        }
+      ]
+    },
+    {
+      "event": "temper.sal.3",
+      "kind": "temper",
+      "lateByTheWriting": false,
+      "raisedBy": {
+        "event": "hands.slap.sal",
+        "moment": "H1.m01",
+        "tick": 542,
+        "answer": []
+      },
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H2.m02",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.temper.sal.3",
+      "raisedTick": 542,
+      "firstLine": {
+        "id": "H2.02",
+        "speaker": "Sal",
+        "startTick": 715
+      },
+      "secondsToTheAnswer": 2.88,
+      "heldTheFloor": [
+        {
+          "id": "H2.01",
+          "moment": "H2.m01",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "New guy, I'm a patient man. Ask anybody... don't ask Vince.",
+          "startTick": 347,
+          "endTick": 583,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.10",
+          "moment": "A1.m02",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "One stack past the line, new guy.",
+          "startTick": 583,
+          "endTick": 715,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "hands.slap.sal",
+          "tick": 60
+        },
+        {
+          "event": "hands.slap.sal",
+          "tick": 301
+        },
+        {
+          "event": "temper.sal.2",
+          "tick": 301
+        },
+        {
+          "event": "hands.slap.sal",
+          "tick": 542
+        }
+      ]
+    },
+    {
+      "event": "temper.vince.3",
+      "kind": "temper",
+      "lateByTheWriting": false,
+      "raisedBy": {
+        "event": "use.camera.shot.vince",
+        "moment": "G3.m14",
+        "tick": 802,
+        "answer": [
+          {
+            "id": "G3.15",
+            "startTick": 1180,
+            "endTick": 1264
+          }
+        ]
+      },
+      "secondsFromTheEndOfThatAnswer": 0,
+      "moment": "H2.m04",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.temper.vince.3",
+      "raisedTick": 802,
+      "firstLine": {
+        "id": "H2.05",
+        "speaker": "Vince",
+        "startTick": 1264
+      },
+      "secondsToTheAnswer": 7.7,
+      "heldTheFloor": [
+        {
+          "id": "G3.13",
+          "moment": "G3.m12",
+          "level": 2,
+          "speaker": "Sal",
+          "text": "No pictures of the back room, or of Vince. He's got a thing about it.",
+          "startTick": 772,
+          "endTick": 1048,
+          "startedAfterTheUse": false
+        },
+        {
+          "id": "A1.10",
+          "moment": "A1.m02",
+          "level": 1,
+          "speaker": "Sal",
+          "text": "One stack past the line, new guy.",
+          "startTick": 1048,
+          "endTick": 1180,
+          "startedAfterTheUse": true
+        },
+        {
+          "id": "G3.15",
+          "moment": "G3.m14",
+          "level": 2,
+          "speaker": "Vince",
+          "text": "I'll hold on to that.",
+          "startTick": 1180,
+          "endTick": 1264,
+          "startedAfterTheUse": true
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "buy.card",
+          "tick": 30
+        },
+        {
+          "event": "buy.camera",
+          "tick": 259
+        },
+        {
+          "event": "hands.slap.vince",
+          "tick": 320
+        },
+        {
+          "event": "hands.slap.vince",
+          "tick": 561
+        },
+        {
+          "event": "temper.vince.2",
+          "tick": 561
+        },
+        {
+          "event": "use.camera.shot.vince",
+          "tick": 802
+        }
+      ]
+    },
+    {
+      "event": "temper.donnie.3",
+      "kind": "temper",
+      "lateByTheWriting": false,
+      "raisedBy": {
+        "event": "hands.slap.donnie",
+        "moment": "H1.m03",
+        "tick": 542,
+        "answer": []
+      },
+      "secondsFromTheEndOfThatAnswer": null,
+      "moment": "H2.m06",
+      "level": 2,
+      "firstLineLands": "right away",
+      "preset": "gag.temper.donnie.3",
+      "raisedTick": 542,
+      "firstLine": {
+        "id": "H2.07",
+        "speaker": "Donnie",
+        "startTick": 648
+      },
+      "secondsToTheAnswer": 1.77,
+      "heldTheFloor": [
+        {
+          "id": "H2.06",
+          "moment": "H2.m05",
+          "level": 2,
+          "speaker": "Donnie",
+          "text": "Okay, pal, now I'm getting mad. I'm serious. This is my serious face.",
+          "startTick": 372,
+          "endTick": 648,
+          "startedAfterTheUse": false
+        }
+      ],
+      "secondsAfterTheFloorWasFree": 0,
+      "raisedBefore": [
+        {
+          "event": "hands.slap.donnie",
+          "tick": 60
+        },
+        {
+          "event": "hands.slap.donnie",
+          "tick": 301
+        },
+        {
+          "event": "temper.donnie.2",
+          "tick": 301
+        },
+        {
+          "event": "hands.slap.donnie",
+          "tick": 542
+        }
+      ]
+    }
+  ]
+}

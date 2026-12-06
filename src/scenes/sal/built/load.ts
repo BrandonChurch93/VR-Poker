@@ -37,12 +37,23 @@ export const loadBuiltSal = async (o: LoadOptions): Promise<BuiltSal> => {
   man.root.userData.set = headSetOf(o.tier);
   // He wears the look's materials (wear.ts): the body's suit and skin are changed for the world's wool and clay by name.
   man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);
-  // Every mesh throws and takes shadow as the
-  // stand-in's shapes do. A skinned mesh is never culled by its rest box: the bones move it out of it.
+  // A mesh casts unless its file says it casts none (`extras.castShadow: false` -> `userData.castShadow`), or
+  // on Sal's rough body `sal_body` stays off the shadow pass until the file itself carries `extras.castShadow: false` (B373 / B453).
+  // A mesh whose file carries a shadow set after its own triangles (`extras.shadowDraw`, in indices) draws its
+  // own in the main pass and the set in the lamp's shadow pass (B419 / B453).
+  // A skinned mesh is never culled by its rest box: the bones move it out of it.
   man.root.traverse((x) => {
     const mesh = x as THREE.Mesh;
     if (!mesh.isMesh) return;
-    mesh.castShadow = true;
+    const fileCasts = mesh.userData.castShadow !== false;
+    mesh.castShadow = o.tier === "rough" && (mesh as THREE.SkinnedMesh).isSkinnedMesh ? fileCasts && mesh.name !== "sal_body" : fileCasts;
+    const set = mesh.userData.shadowDraw as { start: number; count: number } | undefined;
+    if (set && mesh.geometry.index && set.start + set.count <= mesh.geometry.index.count) {
+      const geometry = mesh.geometry;
+      geometry.setDrawRange(0, set.start);
+      mesh.onBeforeShadow = () => geometry.setDrawRange(set.start, set.count);
+      mesh.onAfterShadow = () => geometry.setDrawRange(0, set.start);
+    }
     mesh.receiveShadow = true;
     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
   });

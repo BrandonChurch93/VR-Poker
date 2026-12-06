@@ -1,4 +1,6 @@
 // The engine, the takes, the storage and the address (kit/05-ARCHITECTURE.md). Every test steps ticks itself.
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText } from "../src/capture/worldtake";
 import { gamePresets } from "../src/capture/presets";
@@ -11,7 +13,9 @@ import { SYSTEM_ORDER } from "../src/core/world";
 import { runNight } from "../src/game/night";
 import { playerHands, tablePort } from "../src/hands";
 import { autoplayHands } from "../src/hands/player-script";
+import { lineSecondsFrom, readManifest } from "../src/sound/manifest";
 import { firstNightMemory, writeMemory } from "../src/talk";
+import { LINE } from "../src/talk/data";
 import { nightHook } from "../src/talk/hook";
 
 const text = (v: unknown) => JSON.stringify(v);
@@ -153,6 +157,7 @@ describe("the engine", () => {
   });
 
   it("plays the night on paper, happening for happening, with the real talk joined", () => {
+    const manifestSeconds = lineSecondsFrom(readManifest(JSON.parse(readFileSync(resolve(__dirname, "../public/audio/manifest.json"), "utf8"))).manifest);
     for (const seed of [2, 3]) {
       const { engine, set } = night(seed);
       let ticks = 0;
@@ -165,7 +170,15 @@ describe("the engine", () => {
           return rest;
         });
       expect(text(set.game.night()!.events)).toBe(text(paper));
-      expect(engine.world.talk.said).toBe(paper.filter((e) => e.kind === "line_said").length);
+      const paperSaid = paper.filter((e) => e.kind === "line_said");
+      // B679 (2) / B922 (1): wordless cue/sound rows with neither play id nor sound_id in the shipped list are not said.
+      const unshippedWordless = paperSaid.filter((e) => {
+        const id = (e as { line?: { lineId?: string } }).line?.lineId;
+        const row = id ? LINE.get(id) : undefined;
+        if (!row || (row.kind !== "cue" && row.kind !== "sound")) return false;
+        return manifestSeconds(row.id) === undefined && (!row.sound_id || manifestSeconds(row.sound_id) === undefined);
+      }).length;
+      expect(engine.world.talk.said).toBe(paperSaid.length - unshippedWordless);
     }
   }, LONG);
 });
