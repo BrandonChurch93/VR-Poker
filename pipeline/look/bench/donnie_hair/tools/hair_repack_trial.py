@@ -4,6 +4,7 @@ the hair no seat view sees. The output glb is a trial copy, not a bound file.
   python3 -B hair_repack_trial.py --head head.glb --rows rows.npz --scale 2 --out trial.glb --json out.json [--sheet uv.jpg] [--pad 2] [--unseenScales 0.7,0.6,…] [--unseenFirst] [--fit top|left|bottom|right|touch] [--leastRows 4]
 
 --rows: the npz of tools/hair_seen_texels.py --rows (row numbers `dense`: the roll and fringe; `unseen`: the hair rows that are the nearest row of no px in any view).
+WAY (ii), --shiftOpen N [--shiftNear d]: seen hair rows lying in slivers of the rows that stay (an opening of N texels takes over half their texels away), or whose middle lies within d texels of a usable texel, are moved too, by whole texels at their present size: their texels and a border of --pad are copied as they are, so the picture reads the same on them at its full size (checked at 20 places a row; the smaller copies of the picture the card makes are not checked).
 WHAT MOVES: the dense rows (to --scale times their present size in u and v) and the unseen rows (made smaller by one factor, the first of --unseenScales that packs). Every other row keeps its texels: no skin texel and no seen hair texel outside the dense rows is written.
 CHARTS: rows of one group that share a point form a chart. A chart that finds no place whole is cut in two across its longer side (by the middles of its rows) and each\nhalf is tried again, down to --leastRows rows.
 A chart is scaled about its own corner, never turned, and set down at whole texels.
@@ -47,19 +48,26 @@ def mask_of(uv, T, rows, pts, off, size):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--rows', required=True); ap.add_argument('--scale', type=float, required=True); ap.add_argument('--out'); ap.add_argument('--json'); ap.add_argument('--sheet')
-    ap.add_argument('--pad', type=int, default=2); ap.add_argument('--unseenScales', default='0.7,0.6,0.5,0.42,0.35,0.3,0.25,0.2'); ap.add_argument('--unseenFirst', action='store_true'); ap.add_argument('--fit', default='top', choices=['top', 'left', 'bottom', 'right', 'touch']); ap.add_argument('--leastRows', type=int, default=4); ap.add_argument('--sub', type=int, default=3); ap.add_argument('--near', type=int, default=16); ap.add_argument('--sigma', type=float, default=0.5)
+    ap.add_argument('--pad', type=int, default=2); ap.add_argument('--shiftOpen', type=int, default=0, help='way (ii): seen hair rows that lie in slivers (texels of the rows that stay which an opening of this many texels takes away) may move by whole texels, their texels copied as they are'); ap.add_argument('--shiftNear', type=float, default=0.0, help='also the seen hair rows whose middle lies within this many texels of a texel that may be used'); ap.add_argument('--unseenScales', default='0.7,0.6,0.5,0.42,0.35,0.3,0.25,0.2'); ap.add_argument('--unseenFirst', action='store_true'); ap.add_argument('--fit', default='top', choices=['top', 'left', 'bottom', 'right', 'touch']); ap.add_argument('--leastRows', type=int, default=4); ap.add_argument('--sub', type=int, default=3); ap.add_argument('--near', type=int, default=16); ap.add_argument('--sigma', type=float, default=0.5)
     ap.add_argument('--his', default='/tmp/tripo/donnie'); ap.add_argument('--hisColour', default='/tmp/tripo/donnie/image0.jpg'); ap.add_argument('--frames', default=os.path.join(HERE, '..', 'tripo', 'hair.on_head.frames.json')); ap.add_argument('--key', default='donnie.rough'); ap.add_argument('--kept', default=os.path.join(HERE, '..', 'tripo', 'donnie.hair.kept.npz')); ap.add_argument('--noHisColour', action='store_true')
     a = ap.parse_args(); J, B = g.load(a.head); mi, pr = g.mesh(J, B, 'head'); at = pr['attributes']; A = J['accessors']; M = g.read_mesh(J, B, 'head'); T = M['T'].copy(); n0 = len(M['P'])
-    R = np.load(a.rows); dense = R['dense']; unseen = R['unseen']; moved = np.zeros(len(T), bool); moved[dense] = True; moved[unseen] = True; assert (M['part'].ravel()[T[moved]] == 6).all(), 'a moved row is not all hair'
+    R = np.load(a.rows); dense = R['dense']; unseen = R['unseen']; moved = np.zeros(len(T), bool); moved[dense] = True; moved[unseen] = True; assert (M['part'].ravel()[T[moved]] == 6).all(), 'a moved row is not all hair'; shift = np.zeros(0, int)
     mat = J['materials'][pr['material']]; ci = J['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]['source']; ni = J['textures'][mat['normalTexture']['index']]['source']
     def pic(i): v = J['bufferViews'][J['images'][i]['bufferView']]; o = v.get('byteOffset', 0); raw = bytes(B[o:o + v['byteLength']]); return np.asarray(Image.open(io.BytesIO(raw)).convert('RGB')).copy(), len(raw)
     col, colB = pic(ci); nor, norB = pic(ni); S = col.shape[0]; assert nor.shape[0] == S; UV = M['UV'].astype(np.float64); uvpx = UV * S
     whoK, _ = hb.cover(UV, T, np.where(~moved)[0], S); whoM, _ = hb.cover(UV, T, np.where(moved)[0], S); free = (whoM >= 0) & ~(whoK >= 0); free0 = free.copy()
+    if a.shiftOpen or a.shiftNear:
+        allh = (M['part'].ravel()[T] == 6).all(1); cand = np.where(allh & ~moved)[0]; K = whoK >= 0; pick = np.zeros(len(T), bool)
+        if a.shiftOpen:
+            bulk = nd.binary_opening(K, structure=np.ones((3, 3), bool), iterations=a.shiftOpen); n_all = np.bincount(whoK[K], minlength=len(T)); n_bulk = np.bincount(whoK[K & bulk], minlength=len(T)); pick[cand] |= (n_bulk[cand] < 0.5 * np.maximum(n_all[cand], 1))
+        if a.shiftNear:
+            dist = nd.distance_transform_edt(~free); cen = uvpx[T[cand]].mean(1); pick[cand] |= dist[np.clip(cen[:, 1].astype(int), 0, S - 1), np.clip(cen[:, 0].astype(int), 0, S - 1)] <= a.shiftNear
+        shift = np.where(pick)[0]; moved[shift] = True; whoK, _ = hb.cover(UV, T, np.where(~moved)[0], S); whoM, _ = hb.cover(UV, T, np.where(moved)[0], S); free = (whoM >= 0) & ~(whoK >= 0); free0 = free.copy()
     ys, xs = np.where(free); by0, by1, bx0, bx1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     P = M['P']; area = 0.5 * np.linalg.norm(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1) * 1e6; u = uvpx[T]; tex = 0.5 * np.abs((u[:, 1, 0] - u[:, 0, 0]) * (u[:, 2, 1] - u[:, 0, 1]) - (u[:, 2, 0] - u[:, 0, 0]) * (u[:, 1, 1] - u[:, 0, 1]))
     def chart(ch, f):
         pts = np.unique(T[ch]); q = uvpx[pts] * f; lo = np.floor(q.min(0)) - a.pad; q = q - lo; w, h = [int(v) + a.pad + 1 for v in np.ceil(q.max(0))]; sz = max(w, h)
-        U = np.zeros((n0, 2)); U[pts] = q / sz; who, _ = hb.cover(U, T, ch, sz); core = who[:h, :w] >= 0; return {'rows': ch, 'pts': pts, 'q': q, 'mask': nd.binary_dilation(core, iterations=a.pad), 'core': core}
+        U = np.zeros((n0, 2)); U[pts] = q / sz; who, _ = hb.cover(U, T, ch, sz); core = who[:h, :w] >= 0; return {'rows': ch, 'pts': pts, 'q': q, 'mask': nd.binary_dilation(core, iterations=a.pad), 'core': core, 'lo': lo}
     def put(c, na, tk):
         """a chart's own texels must lie on allowed texels (na 0), and its texels with a --pad border must overlie nothing taken (tk)"""
         core = c['core'].astype(np.float64); m = c['mask'].astype(np.float64); h, w = m.shape
@@ -91,12 +99,18 @@ def main():
         else:
             D, cutsD, bad = lay(dense, a.scale, na0, tk)
             if D is None: break
+            if len(shift):
+                H_, cutsH, bad = lay(shift, 1.0, na0, tk)
+                if H_ is None: break
             L, cutsL, bad = lay(unseen, f, na0, tk)
             if L is None: continue
         best = (f, L, tk); break
     if best is None and a.sheet: Image.fromarray((np.stack([tk0 * 170 + (tk - tk0) * 60, tk0 * 170 + (tk - tk0) * 60 + (1 - na0) * (1 - tk) * 90, (tk - tk0) * 220 + (1 - na0) * (1 - tk) * 220], -1)).astype(np.uint8)).resize((na0.shape[1] * 2, na0.shape[0] * 2), Image.NEAREST).save(a.sheet)
     if best is None: print(json.dumps({'itDoesNotPack': True, 'scale': a.scale, 'unseenScalesTried': a.unseenScales, 'theChartThatFoundNoPlace_w_h_rows': [*bad['mask'].shape[::-1], int(len(bad['rows']))], 'texelsThatMayBeUsed': int(free.sum()), 'texelsSetDownWhenItStopped': int((tk - tk0).sum())})); sys.exit(2)
     fl, L, tk = best; fr2 = (None, tk); st0 = (na0, tk0)
+    if not len(shift): H_ = []; cutsH = 0
+    nD = len(D); D = [*D, *H_]   # the shifted charts go with the dense ones from here; told apart by c['shift']
+    for i_, c in enumerate(D): c['shift'] = i_ >= nD
     # the points: a chart's point that another row also uses is written a second time
     use = {}
     for ci_, c in enumerate([*D, *L]):
@@ -121,7 +135,7 @@ def main():
     def sample(img, x, y):
         x = np.clip(x - 0.5, 0, S - 1.001); y = np.clip(y - 0.5, 0, S - 1.001); x0 = x.astype(int); y0 = y.astype(int); fx = (x - x0)[:, None]; fy = (y - y0)[:, None]; im = img.astype(np.float64)
         return im[y0, x0] * (1 - fx) * (1 - fy) + im[y0, x0 + 1] * fx * (1 - fy) + im[y0 + 1, x0] * (1 - fx) * fy + im[y0 + 1, x0 + 1] * fx * fy
-    col2 = col.copy(); nor2 = nor.copy(); allrows = np.concatenate([c['rows'] for c in [*D, *L]]); who, W = hb.cover(newUV, T2, allrows, S); yy, xx = np.where(who >= 0); r = who[yy, xx]; isDense = np.zeros(len(T), bool); isDense[dense] = True
+    col2 = col.copy(); nor2 = nor.copy(); allrows = np.concatenate([c['rows'] for c in [*D, *L]]); who, W = hb.cover(newUV, T2, allrows, S); yy, xx = np.where(who >= 0); r = who[yy, xx]; isDense = np.zeros(len(T), bool); isDense[dense] = True; isShift = np.zeros(len(T), bool); isShift[shift] = True
     accC = np.zeros((len(r), 3)); accN = np.zeros((len(r), 3)); nu = newUV[T2[r]] * S; ou = uvpx[T[r]]; d = (nu[:, 1, 1] - nu[:, 2, 1]) * (nu[:, 0, 0] - nu[:, 2, 0]) + (nu[:, 2, 0] - nu[:, 1, 0]) * (nu[:, 0, 1] - nu[:, 2, 1])
     for sy in range(a.sub):
         for sx in range(a.sub):
@@ -130,7 +144,7 @@ def main():
             w = np.clip(np.stack([w0, w1, 1 - w0 - w1], -1), 0, None); w /= w.sum(1, keepdims=True); o = (ou * w[:, :, None]).sum(1); accC += sample(col, o[:, 0], o[:, 1]); accN += unit(sample(nor, o[:, 0], o[:, 1]) / 127.5 - 1)
     k2 = a.sub * a.sub; col2[yy, xx] = np.clip(np.round(accC / k2), 0, 255).astype(np.uint8); nor2[yy, xx] = np.clip(np.round((unit(accN) + 1) * 127.5), 0, 255).astype(np.uint8)
     out = {'tool': 'pipeline/look/bench/donnie_hair/tools/hair_repack_trial.py', 'head': os.path.basename(a.head), 'headSha256': hashlib.sha256(open(a.head, 'rb').read()).hexdigest(), 'headBytes': os.path.getsize(a.head), 'pictureSide': S, 'padTexels': a.pad, 'fit': a.fit, 'unseenFirst': a.unseenFirst, 'chartsCutInTwo_dense_unseen': [cutsD, cutsL],
-           'denseRows': int(len(dense)), 'denseScale': a.scale, 'denseCharts': len(D), 'unseenRows': int(len(unseen)), 'unseenScale_theLargestThatPacked': round(float(fl), 4), 'unseenCharts': len(L),
+           'denseRows': int(len(dense)), 'denseScale': a.scale, 'denseCharts': nD, 'unseenRows': int(len(unseen)), 'unseenScale_theLargestThatPacked': round(float(fl), 4), 'unseenCharts': len(L),
            'texelsThatMayBeUsed_underAMovedRowBefore_underNoRowThatStays': int(free0.sum()), 'ofThemUnderAMovedRowNow': int(((fr2[1] > 0.5) & (st0[1] < 0.5)).sum()), 'pointsWere': n0, 'pointsWrittenTwice': added, 'pointsWrittenTwiceThatMoveInAShape': moving}
     Wd = W[yy, xx]; Wd = np.clip(Wd, 0, None); Wd /= Wd.sum(1, keepdims=True)
     def dens(rows):
@@ -153,6 +167,18 @@ def main():
     sel = who >= 0; anyrow = hb.cover(newUV, T2, np.arange(len(T2)), S)[0] >= 0; ring = nd.binary_dilation(sel, iterations=a.pad) & ~anyrow
     if ring.any():
         idx = nd.distance_transform_edt(~sel, return_distances=False, return_indices=True); ry, rx = np.where(ring); col2[ry, rx] = col2[idx[0][ry, rx], idx[1][ry, rx]]; nor2[ry, rx] = nor2[idx[0][ry, rx], idx[1][ry, rx]]
+    if len(shift):
+        own = np.full((S, S), -1, int)
+        for c in [*D, *L]:
+            ox, oy = c['at']; h_, w_ = c['core'].shape; own[oy:oy + h_, ox:ox + w_][c['core']] = c['id']
+        idx = nd.distance_transform_edt(own < 0, return_distances=False, return_indices=True); near = own[idx[0], idx[1]]; dil = nd.binary_dilation(own >= 0, iterations=a.pad); exact = 0
+        for c in D:
+            if not c['shift']: continue
+            ox, oy = c['at']; dx = int(round(ox - c['lo'][0])); dy = int(round(oy - c['lo'][1])); ty, tx = np.where((near == c['id']) & dil & ~(whoK >= 0)); sy = ty - dy; sx = tx - dx; ok = (sy >= 0) & (sy < S) & (sx >= 0) & (sx < S)
+            col2[ty[ok], tx[ok]] = col[sy[ok], sx[ok]]; nor2[ty[ok], tx[ok]] = nor[sy[ok], sx[ok]]; exact += int(ok.sum())
+        rng = np.random.default_rng(1); rr_ = np.repeat(shift, 20); w_ = rng.dirichlet([1, 1, 1], len(rr_)); po = (uvpx[T[rr_]] * w_[:, :, None]).sum(1); pn = (newUV[T2[rr_]] * S * w_[:, :, None]).sum(1)
+        out['seenRowsMovedByWholeTexels'] = {'rule': 'openingOf_%d_texels%s' % (a.shiftOpen, ', or middle within %g texels of a usable texel' % a.shiftNear if a.shiftNear else ''), 'rows': int(len(shift)), 'areaMm2': round(float(area[shift].sum()), 1), 'charts': int(sum(c['shift'] for c in D)), 'cuts': int(cutsH), 'texelsCopiedAsTheyAre': exact,
+                                             'readAt_%d_placesOnThoseRows_oldPictureAtOldPlace_against_newAtNew_mostOff' % len(rr_): {'colour': round(float(np.abs(sample(col, po[:, 0], po[:, 1]) - sample(col2, pn[:, 0], pn[:, 1])).max()), 4), 'normal': round(float(np.abs(sample(nor, po[:, 0], po[:, 1]) - sample(nor2, pn[:, 0], pn[:, 1])).max()), 4)}}
     out['texelsWritten'] = int(sel.sum()); out['borderTexelsFilled'] = int(ring.sum()); chg = (col2 != col).any(2) | (nor2 != nor).any(2); out['texelsChangedUnderARowThatStays'] = int((chg & (whoK >= 0)).sum())
     # rows that now lie over one another in the picture (a moved row's texel middle under a row that stays): must be 0
     out['writtenTexelsUnderARowThatStays'] = int((sel & (whoK >= 0)).sum())
@@ -180,7 +206,7 @@ def main():
         k = 2; x0, y0, x1, y1 = bx0 - 6, by0 - 6, bx1 + 6, by1 + 6; im = Image.new('RGB', ((x1 - x0) * k * 2 + 8, (y1 - y0) * k + 22), (20, 20, 20)); dr = ImageDraw.Draw(im); hair = (M['part'].ravel()[T] == 6).all(1)
         for side_, (uvs, TT) in enumerate(((uvpx, T), (newUV * S, T2))):
             for t in np.where(hair)[0]:
-                c_ = (220, 60, 60) if isDense[t] else (70, 90, 220) if moved[t] else (60, 170, 60); dr.polygon([((uvs[TT[t, i], 0] - x0) * k + side_ * ((x1 - x0) * k + 8), (uvs[TT[t, i], 1] - y0) * k + 22) for i in range(3)], fill=c_, outline=(20, 20, 20))
-        dr.text((6, 5), 'the hair in the 1024 picture, before (left) and after (right), 2 times: red the roll and fringe (%.2f times), blue the unseen rows (%.3f times), green hair that keeps its texels' % (a.scale, fl), fill=(255, 255, 255)); im.save(a.sheet, quality=88)
+                c_ = (220, 60, 60) if isDense[t] else (235, 160, 40) if isShift[t] else (70, 90, 220) if moved[t] else (60, 170, 60); dr.polygon([((uvs[TT[t, i], 0] - x0) * k + side_ * ((x1 - x0) * k + 8), (uvs[TT[t, i], 1] - y0) * k + 22) for i in range(3)], fill=c_, outline=(20, 20, 20))
+        dr.text((6, 5), 'the hair in the 1024 picture, before (left) and after (right), 2 times: red the roll and fringe (%.2f times), blue the unseen rows (%.3f times), green hair that keeps its texels, orange seen hair moved by whole texels' % (a.scale, fl), fill=(255, 255, 255)); im.save(a.sheet, quality=88)
 
 if __name__ == '__main__': main()
