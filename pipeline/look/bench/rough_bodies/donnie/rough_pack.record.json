@@ -33,9 +33,9 @@
       "castShadow": true,
       "painted": true,
       "material": "donnie_painted",
-      "triangles": 7036,
+      "triangles": 6964,
       "shadowTriangles": 1400,
-      "corners": 5575,
+      "corners": 5486,
       "shadowParts": [
         {
           "name": "donnie_skin",
@@ -67,9 +67,16 @@
           "name": "donnie_skin",
           "from": 1032,
           "asked": 1032,
-          "triangles": 1032,
-          "corners": 1051,
+          "triangles": 960,
+          "corners": 962,
           "error": 0,
+          "leftOutOfTheMainDrawAsShadowOnly": 72,
+          "shadowOnlyRule": {
+            "bones": [
+              "chest",
+              "neck"
+            ]
+          },
           "colour": [
             0.64,
             0.307,
@@ -108,7 +115,7 @@
           "asked": 720,
           "triangles": 720,
           "corners": 368,
-          "error": 0.0172,
+          "error": 0.0169,
           "colour": [
             0.00800000037997961,
             0.00800000037997961,
@@ -221,18 +228,18 @@
   "picturesLeftOut": 1,
   "man": "Donnie",
   "plan": "pipeline/blender/donnie/rough_pack.json",
-  "planSha256": "f9a417f8ed88630bc63899c7430e09742afe782497c98f5df6b895870afe32fa",
+  "planSha256": "9b1f6531221868a953fe02a06a365bfbb05c2c99937dd6941a69178f332bfda1",
   "from": {
     "file": "out/work/donnie/donnie-body.rough.parts.glb",
     "bytes": 1926568,
-    "sha256": "fa06c0b650fae617fc2a66fbb02a955905af7a73254f00ead4f139e71503acbf",
+    "sha256": "96fe006af20fd12ee67e7de9cfdb529d4118e791501665efb4a7cb3d0040fc33",
     "meshes": 13,
     "materials": 11
   },
   "to": {
     "file": "out/work/donnie/donnie-body.rough.glb",
-    "bytes": 1669588,
-    "sha256": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c",
+    "bytes": 1663448,
+    "sha256": "2d7c51a2eeffa583a494a8d48a45c16aff77d7c14dfe9b0a61cb686cd27fa894",
     "meshes": 3,
     "materials": 3,
     "nodes": 58,
@@ -243,9 +250,9 @@
     "meshes": 2,
     "mainDraws": 2,
     "shadowDraws": 1,
-    "trianglesInMainPass": 8480,
+    "trianglesInMainPass": 8408,
     "trianglesInShadowPass": 1400,
-    "trianglesBothPasses": 9880,
+    "trianglesBothPasses": 9808,
     "limit": 10000,
     "under": true
   }
