@@ -1,0 +1,63 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/still_diff.py",
+ "pairs": [
+  {
+   "a": "before.film.rest.png",
+   "b": "after.film.rest.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 1973,
+    "40": 478
+   },
+   "boxOfThePxOverTheFirst": [
+    390,
+    368,
+    864,
+    618
+   ],
+   "most": 241
+  },
+  {
+   "a": "before.film.smile.png",
+   "b": "after.film.smile.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 1973,
+    "40": 464
+   },
+   "boxOfThePxOverTheFirst": [
+    390,
+    368,
+    864,
+    618
+   ],
+   "most": 239
+  },
+  {
+   "a": "before.film.laugh.png",
+   "b": "after.film.laugh.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 1761,
+    "40": 369
+   },
+   "boxOfThePxOverTheFirst": [
+    391,
+    370,
+    864,
+    618
+   ],
+   "most": 199
+  }
+ ],
+ "what": "px that differ between the heads' tip's own film head (e8d939c5) and this branch's (da26d966), stills of the merge 4d20f01f, from the seat at 3x (9.6 degrees upright); rows in the order rest, smile, laugh"
+}
