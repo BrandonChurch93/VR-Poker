@@ -2152,3 +2152,37 @@ The line alone (no 5e2c4150) reads 96,524 for seed 3. The pin is the joiner's; n
 Sent to the joiner 12:06 PM MT. Disk 5,066 MB free before and after.
 
 Next: B1722 (3), a row that no box of the buy card lies under the resting right hand as seen from the seat.
+
+## 12:19 PM MT, Dec 6 — the resting right hand over the lying house card (B1722, 3): first readings
+
+Two hands rest by the card. The picture the lead read (sheet g1, pair 1: STATED by the table's builder, take
+hand.before-draw, seed 1987, frame 33, view room.v1, his tree 6b0ae63e) has the capture's still hand
+(`src/core/world.ts` stillHand: wrist [0.18, 0.7758, 0.42], no turn, curl 0). A script's and the desktop's hands rest
+at `src/hands/poses.ts` restPose (wrist [0.14, 0.825, 0.52], CURLS.rest). In the headset the hand is the player's own.
+
+MEASURED from pixels, both on the clean scratch merge ec81406e (heads 4f4646b9), rough tier, 1280 by 720, from the
+eyes [0, 1.2, 0.9] through a 30 degree lens aimed at the card (0.53 mm of the card to a pixel at its lower edge);
+each skin-coloured pixel joined to the right hand sent along its ray to the card's face; the card lies shut at
+[0.055, 0.29]:
+
+| | still hand (hand.before-draw, frame 33, tick 66; tab "Buy it again" shown) | hands' rest (shop.card.in-hand, frame 347, tick 694; tab "Bad ideas" shown) |
+|---|---|---|
+| skin on the card's face | 2,422 of 44,281 px (5.5%) | 5,044 of 44,281 px (11.4%) |
+| where | right margin u 0.95 to 1 up to v 0.992; lower band u 0.75 to 0.95 up to v 0.254 | u 0.684 rightward, up to v 0.490 |
+| skin px in a box, tab "Buy it again" | 0; nearest box tile 6 peanuts, 3.3 mm | tile 6 peanuts: 1,287 of 3,093 px, 41.0 mm in from its right edge, 21.3 mm up from its lower edge |
+| tab "Fun and games" | 0; nearest quarters 4.1 mm | 0; nearest quarters 10.1 mm |
+| tab "Bad ideas" | 0; nearest bottle_rocket 4.1 mm | 0; nearest tonic 1.4 mm |
+| skin outside the joints' balls, on the card's face | 13.3 mm at most (99 in 100 within 11.9) | 11.1 mm at most (99 in 100 within 9.5) |
+
+The pictures are calibration readings in /tmp, not committed (the still hand's was drawn by a script outside the
+repo; sha256 of the two PNGs 70d1f166… and 73858238…).
+
+MEASURED by the bones (the 25 joints of jointsOf() joined, balls of the hands' radii, thrown from the eyes onto the
+face; no skin added): still hand 0 boxes; hands' rest: tile 6 peanuts 11.0 mm under the middle finger's end bone;
+left hand at either rest: nearest box 66 mm off; the card open on the felt: nearest 69 mm off either hand.
+
+The row: `tests/shop.card-rest.test.ts`, 4 rows, 3 pass and 1 expected failure (the right hand at the hands' rest).
+Least moves, computed from the numbers above and not drawn: the hands' rest about 20 mm toward the seat or about
+36 mm to the right; the card instead 23 mm away from the seat (the ranking card lies 5 mm off there) or 41 mm left.
+STATED by the hands' builder: a moved restPose changes the length of every reach from or to rest on seeds 1987, 2,
+5, 9, and the pins of tests/copy.seated; which lines, UNKNOWN until he reads it.
