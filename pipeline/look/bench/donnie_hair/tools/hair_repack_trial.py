@@ -48,7 +48,7 @@ def mask_of(uv, T, rows, pts, off, size):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--rows', required=True); ap.add_argument('--scale', type=float, required=True); ap.add_argument('--out'); ap.add_argument('--json'); ap.add_argument('--sheet')
-    ap.add_argument('--pad', type=int, default=2); ap.add_argument('--shiftOpen', type=int, default=0, help='way (ii): seen hair rows that lie in slivers (texels of the rows that stay which an opening of this many texels takes away) may move by whole texels, their texels copied as they are'); ap.add_argument('--shiftNear', type=float, default=0.0, help='also the seen hair rows whose middle lies within this many texels of a texel that may be used'); ap.add_argument('--unseenScales', default='0.7,0.6,0.5,0.42,0.35,0.3,0.25,0.2'); ap.add_argument('--unseenFirst', action='store_true'); ap.add_argument('--fit', default='top', choices=['top', 'left', 'bottom', 'right', 'touch']); ap.add_argument('--leastRows', type=int, default=4); ap.add_argument('--sub', type=int, default=3); ap.add_argument('--near', type=int, default=16); ap.add_argument('--sigma', type=float, default=0.5)
+    ap.add_argument('--pad', type=int, default=2); ap.add_argument('--shiftFirst', action='store_true', help='way (ii): the whole-texel copies are set down before the dense rows, not after'); ap.add_argument('--shiftOpen', type=int, default=0, help='way (ii): seen hair rows that lie in slivers (texels of the rows that stay which an opening of this many texels takes away) may move by whole texels, their texels copied as they are'); ap.add_argument('--shiftNear', type=float, default=0.0, help='also the seen hair rows whose middle lies within this many texels of a texel that may be used'); ap.add_argument('--unseenScales', default='0.7,0.6,0.5,0.42,0.35,0.3,0.25,0.2'); ap.add_argument('--unseenFirst', action='store_true'); ap.add_argument('--fit', default='top', choices=['top', 'left', 'bottom', 'right', 'touch']); ap.add_argument('--leastRows', type=int, default=4); ap.add_argument('--sub', type=int, default=3); ap.add_argument('--near', type=int, default=16); ap.add_argument('--sigma', type=float, default=0.5)
     ap.add_argument('--his', default='/tmp/tripo/donnie'); ap.add_argument('--hisColour', default='/tmp/tripo/donnie/image0.jpg'); ap.add_argument('--frames', default=os.path.join(HERE, '..', 'tripo', 'hair.on_head.frames.json')); ap.add_argument('--key', default='donnie.rough'); ap.add_argument('--kept', default=os.path.join(HERE, '..', 'tripo', 'donnie.hair.kept.npz')); ap.add_argument('--noHisColour', action='store_true')
     a = ap.parse_args(); J, B = g.load(a.head); mi, pr = g.mesh(J, B, 'head'); at = pr['attributes']; A = J['accessors']; M = g.read_mesh(J, B, 'head'); T = M['T'].copy(); n0 = len(M['P'])
     R = np.load(a.rows); dense = R['dense']; unseen = R['unseen']; moved = np.zeros(len(T), bool); moved[dense] = True; moved[unseen] = True; assert (M['part'].ravel()[T[moved]] == 6).all(), 'a moved row is not all hair'; shift = np.zeros(0, int)
@@ -97,9 +97,12 @@ def main():
             D, cutsD, bad = lay(dense, a.scale, na0, tk)
             if D is None: continue
         else:
+            if len(shift) and a.shiftFirst:
+                H_, cutsH, bad = lay(shift, 1.0, na0, tk)
+                if H_ is None: break
             D, cutsD, bad = lay(dense, a.scale, na0, tk)
             if D is None: break
-            if len(shift):
+            if len(shift) and not a.shiftFirst:
                 H_, cutsH, bad = lay(shift, 1.0, na0, tk)
                 if H_ is None: break
             L, cutsL, bad = lay(unseen, f, na0, tk)
