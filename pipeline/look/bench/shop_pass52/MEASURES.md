@@ -2205,3 +2205,37 @@ STATED by the hands' builder: a moved restPose changes the length of every reach
   the lists of three rows gain the one name `shop.things.still.labels` (tests/shop.disposal 1 row, tests/shop.tier-switch
   2 rows), tests/shop.onestill reads the entry. Read whole before any push.
 - Disk 5,055 MB free.
+
+## 12:59 PM MT, Dec 6 — the labels counted (bc4f141f); B1749: the lying card's two moves read, a table's row stops each
+
+- The labels: bc4f141f pushed (src/shop/roughthing.ts 4 lines, four of the shop's test files). MEASURED on scratch
+  659be97c (fa4e8da2 + bc4f141f, clean): tsc 0; the shop's 55 files 649 passed + 1 expected failure of 650, 245.64 s;
+  the three whole-night files 23 of 23, 125.68 s; tests/talk* 167 of 168, 294.42 s, the one being seed 3's standing
+  pin in tests/talk.siren (reads 96,388 against the pinned 96,524, as on fa4e8da2 without this commit; the joiner's).
+  The count that moved, by name: the shop's pictures on the rough tier with all bought 11 to 12, the new name
+  shop.things.still.labels. The page's count of that picture from a clean tree is not yet re-run: UNKNOWN.
+- B1749 (2), the card's place is the two "at" of house_card in src/scenes/table/layout.ts (a table's file; B742 bars
+  a commit of mine there). Every reading below is on scratch 659be97c with those two numbers changed and NOT
+  committed; the file is back as it was (clean tree after).
+  - 23 mm away from the seat, [0.055, 0.267]: tests/table.layout 3 of 11 fail: "ranking_card: covers house_card",
+    "the ranking card and house_card: expected 0 to be >= 4.999999" (they lie 5.0 mm apart today), and the row of
+    cases that must fail. The house card would lie 18 mm over the ranking card. Stopped there; nothing else run.
+  - 41 mm to the left, [0.014, 0.29]: tests/table.layout 11 of 11. Fourteen of the table's files that name the card
+    (layout, freeplace, restahead, restcast, letgo, rankingput, takeoff, rideover, far, hand-arrives, cards, sim,
+    physics, tier-and-engine): 195 of 196, 164.89 s; the one: tests/table.rankingput "seven kinds of thing put on
+    the free felt 50 mm from the card's far side and shoved at it, straight and 35 degrees aslant": "a keys ...
+    0 m along it, shoved 35 degrees aslant at 1.5 m/s: keys.shoved turned from its heading: a way along it is free
+    and keeps its side: expected true to be false". The shop's 55 files there: 648 passed + 1 expected failure of
+    650, 246.84 s; the one failed is the shop's own pin of the place ([0.014, 0.29] against [0.055, 0.29]), which
+    moves with the card.
+  - The same two files (rankingput, layout; 26 rows) at other steps to the left: x 0.045 and 0.035 (10 and 20 mm)
+    26 of 26; x 0.032, 0.030, 0.028, 0.025, 0.020 (23 to 35 mm) the same row fails with a glass in the keys' place;
+    0.014, 0.010, 0.007, 0.006 with the keys; 0.012 and 0.008 a second row as well ("the house card shoved toward
+    the ranking card at 0.4 m/s: the most a thing went back against the shove", 6.35 and 10.35 mm); 0.005 (50 mm)
+    tests/table.layout too: "house_card: too near ashtray".
+  - By the skin as read at the old place, 41 mm leaves nothing to spare: the skin reached 41.0 mm into tile 6
+    from its right side, and one pixel of that reading is 0.53 mm. 45 mm ([0.010, 0.29]) would leave 4 mm.
+  - 20 mm to the left, the farthest step read that the two files pass, clears nothing: the skin over tile 6 still
+    stands 21 mm up into it (v 0.451 against the tiles' lower side 0.28).
+- Not read: the hands' files and the whole-night counts at any moved place; no picture drawn at a moved place.
+- Disk 5,053 MB free.
