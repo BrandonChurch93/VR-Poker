@@ -523,7 +523,15 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const SAL_RIM_OFF = trialQuery?.get("salrim") === "0";
   const SAL_HAND_OFF = trialQuery?.get("salhand") === "0";
   const DONNIE_WRAP_OFF = trialQuery?.get("donniewrap") === "0";
-  const DONNIE_HAIR_OFF = trialQuery?.get("donniehair") === "0";
+  const DONNIE_HAIR_DEFAULT_GAIN = 0.25;
+  const donnieHairParam = trialQuery?.get("donniehair");
+  const DONNIE_HAIR_SCALE =
+    donnieHairParam === null || donnieHairParam === undefined
+      ? DONNIE_HAIR_DEFAULT_GAIN
+      : Number.isFinite(Number(donnieHairParam))
+        ? Math.max(0, Math.min(1, Number(donnieHairParam)))
+        : DONNIE_HAIR_DEFAULT_GAIN;
+  const DONNIE_HAIR_OFF = DONNIE_HAIR_SCALE <= 0;
   const MEN_HANDS_OFF = trialQuery?.get("menhands") === "0";
   const MEN_HAND_SPECS: Record<string, { scale: string; mask: string | null }> = {
     "vince.built.clay": { scale: "vec3(0.720, 0.525, 0.325)", mask: null },
@@ -1118,7 +1126,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       });
     }
     donnieHairScanCalls++;
-    uDonnieHairGain.value = !DONNIE_HAIR_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
+    uDonnieHairGain.value = !DONNIE_HAIR_OFF && now.lamp > 0 ? Math.min(1, now.lamp) * DONNIE_HAIR_SCALE : 0;
     if (!MEN_HANDS_OFF && menHandsTaggedCount < 4 && (menHandsScanCalls < 4 || menHandsScanCalls % 30 === 0)) {
       let rootObj: THREE.Object3D = parent;
       while (rootObj.parent) rootObj = rootObj.parent;
