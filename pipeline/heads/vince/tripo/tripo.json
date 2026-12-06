@@ -547,17 +547,24 @@
    "featherPxAt128": 3,
    "jpegQuality": 90,
    "relief": {
-    "note": "the disc's relief is his surface's own: the middle value of his painted eye's points' distance from the ball's middle, ring by ring of stepDeg about the disc's middle, read in the sector within sectorDeg of straight down from the disc's middle (no lid covers it there; a ring with under leastPoints points takes its neighbours' run), out to beyondDeg past the disc's rim. The groove is the lowest ring within grooveWithinDeg of the rim; his white beside the wall is the highest ring from the groove outward; the wall's top is the first ring from the groove outward within wallTopWithinM of that white. The ball lies under its own radius by what his surface lies under that white, from the disc's middle to the wall's top, and at its own radius from there on.",
+    "note": "the disc's relief is his surface's own. The wall: in each slice of wallSliceDeg about the axis, within sectorDeg of straight down from the disc's middle (no lid covers it there), among his painted eye's points within wallWithinDeg of the circle, the low and high levels are the 10th and 90th hundredths of their distance from the ball's middle, and the step is the angle that leaves the fewest points over the levels' middle before it and under it beyond it; a slice with under wallLeastPointsASide points on a side of the circle or a rise under wallLeastRiseM is not read; a circle through the slices' steps gives the wall's axis and half angle, wallPasses times over, starting from the painted disc's circle; under wallLeastSlices slices stops the build. The run: each slice's points slid along the angle so that its step lies on the circle, then the middle value of the distance in rings of stepDeg (a ring with under leastPoints points takes its neighbours' run) out to beyondDeg past the circle. The groove is the lowest ring within grooveWithinDeg inside the circle; his white beside the wall is the highest ring from the groove outward; the wall's foot is the last ring from the groove outward that has risen no more than footShare of the way to that white and its top the first that has risen all but footShare; a wall narrower than leastWallDeg is widened to it about its middle. The ball lies under its own radius by what his surface lies under that white, from the middle to the foot, runs straight from the foot to the top, and keeps its own radius from the top on.",
     "sectorDeg": 75,
-    "stepDeg": 1.0,
+    "wallSliceDeg": 15,
+    "wallWithinDeg": 5,
+    "wallLeastPointsASide": 8,
+    "wallLeastRiseM": 0.0015,
+    "wallPasses": 2,
+    "wallLeastSlices": 6,
+    "stepDeg": 0.25,
     "leastPoints": 4,
     "beyondDeg": 8,
-    "grooveWithinDeg": 4,
-    "wallTopWithinM": 0.0001
+    "grooveWithinDeg": 3,
+    "footShare": 0.15,
+    "leastWallDeg": 0.4
    },
    "tiers": {
-    "film": {"tilePx": 384, "discRingsOfTheGroove": [0.25, 0.5, 0.75], "wallMiddleRing": true, "whiteRingsDeg": [32, 42, 52, 62, 72, 88, 105], "segments": 32},
-    "rough": {"tilePx": 256, "discRingsOfTheGroove": [0.5], "wallMiddleRing": false, "whiteRingsDeg": [32, 44, 56, 70, 87.5, 105], "segments": 24}
+    "film": {"tilePx": 384, "discRingsOfTheFoot": [0.25, 0.5, 0.75], "whiteRingsDeg": [32, 42, 52, 62, 72, 88, 105], "segments": 32},
+    "rough": {"tilePx": 256, "discRingsOfTheFoot": [0.5], "whiteRingsDeg": [32, 44, 56, 70, 87.5, 105], "segments": 24}
    }
   },
   "ballsBackCutNote": "write(): a triangle of an eyeball whose three corners all lie more than this from the ball's front is not written (never seen: the lids' opening spans about 32 degrees either way of the front, the ball turns 32 at the most)",
