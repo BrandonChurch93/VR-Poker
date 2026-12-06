@@ -334,9 +334,9 @@ describe("body laugh on the face (B534 / B538)", () => {
       stepped: false,
       body: { laugh: { since, until, open: 0.18 } },
     });
-    // B1493 (4): Vince peak jawOpen cut 0.36 -> 0.25 (open: 0.18 -> ~0.189)
-    expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.17);
-    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.35);
+    // B1633 (3): Vince peak jawOpen raised to 0.50 (superseding B1493 (4) 0.25 and B1580 (7)(b) 0.324).
+    expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.25);
+    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.55);
   });
 
   it("B582 (2): without a spoken sound row, body laugh shows pleased smile with mouth shut and small shake; with a sound row, laugh face starts and ends with the sound row", () => {
