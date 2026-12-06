@@ -3,11 +3,15 @@
 #   python3 pipeline/look/bench/shop_tools/pairdiff.py <picture a> <picture b> [more pairs: a b ...]
 # Prints one JSON object, a key a pair (the second picture's folder and name). A pixel's step is the largest
 # difference among its red, green, blue and alpha, of 255. "over0" is every pixel that differs at all.
+# With --halves first, the left and the right half of each pair are counted apart too (a picture of two eyes).
 import sys, json
 from PIL import Image
 import numpy as np
 out = {}
 args = sys.argv[1:]
+halves = bool(args) and args[0] == '--halves'
+if halves:
+    args = args[1:]
 for i in range(0, len(args) - 1, 2):
     A, B = args[i], args[i + 1]
     a = np.asarray(Image.open(A).convert('RGBA')).astype(int)
@@ -20,5 +24,9 @@ for i in range(0, len(args) - 1, 2):
         ys, xs = np.nonzero(m)
         r['box'] = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
         r['meanStepWhereDiffer'] = round(float(m[m > 0].mean()), 2)
+    if halves:
+        w = a.shape[1] // 2
+        for name, part in (('leftHalf', m[:, :w]), ('rightHalf', m[:, w:])):
+            r[name] = {'pixels': int(part.size), 'over0': int((part > 0).sum()), 'largestStep': int(part.max())}
     out['/'.join(B.split('/')[-2:])] = r
 print(json.dumps(out, indent=1))

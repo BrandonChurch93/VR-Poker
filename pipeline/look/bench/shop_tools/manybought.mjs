@@ -49,6 +49,30 @@ const START = Number(a.flag("start", "300")); // the tick of the second thing's 
 // stands in it has no seen shape of its own: `thingsSeen` and `things` are the things drawn by a shape of their own.
 const ONE_STILL = a.flag("one-still", "");
 if (ONE_STILL && !["off", "own"].includes(ONE_STILL)) { console.error("manybought.mjs: --one-still is off or own"); process.exit(2); }
+// --two-eyes: a third picture, `<name>_twoeyes_<tier>.png`, of the same frame drawn through a pair of cameras as a
+// headset's session hands them to three.js: an ArrayCamera with two cameras, each with its own place (the seat's
+// camera moved 32 mm to its left and to its right), its own projection and its own half of the picture. The page's
+// own draw of the still is used (its samples, its grade); only the camera three.js is handed is the pair. For each
+// draw of the one still shape it is written which eye's camera it was drawn for, whether its table of matrices was
+// written anew for that draw, and how far the table is from the sums done here for that eye (0 is the same number).
+// This is not a headset's session: the pair is made by this tool. Drawn before the counting.
+// --stale-right-eye (with --two-eyes): the tool holds back the table's write for the right eye, so the right eye
+// is drawn with the left eye's table: what the picture would be if the table were written once for both eyes. A
+// check that the measure sees it; the picture is named `<name>_twoeyes_stale_<tier>.png`.
+// --time <draws>: the page's time for three.js's draw of the frame (`renderer.render` of the scene into the still's
+// own target; no picture read back), a mean of that many draws, taken three ways by layers as the counting does:
+// every shape, the shop's shapes alone, no shape. In rounds, the three ways in turn; the middle round is given.
+// For these draws the picture and the lamp's shadow picture are cut to ONE pixel (the targets' scissor), so that
+// what the card does to fill pixels is not waited for: on a machine with no graphics card (this bench's browser
+// draws in software) a whole picture is a second of the card's work and the page's own work could not be read
+// beside it. What is timed is then the page's script and the sending of the draws, not the filling. `--time-whole`
+// leaves the picture whole. And the time of the one still shape's write of its table alone. Written into the JSON
+// as `time`, with the card's name as the browser gives it. Before the counting.
+const TWO_EYES = a.has("two-eyes");
+const STALE_RIGHT = a.has("stale-right-eye");
+const TIME_DRAWS = Number(a.flag("time", "0"));
+const TIME_WHOLE = a.has("time-whole");
+const EYE_HALF_GAP_M = 0.032;
 const ONE_SHADOW = a.flag("one-shadow", "");
 if (ONE_SHADOW && !["off", "shape", "range"].includes(ONE_SHADOW)) { console.error("manybought.mjs: --one-shadow is off, shape or range"); process.exit(2); }
 const LAMP_OUT = a.has("lamp-out");
@@ -127,6 +151,174 @@ try {
     aimed = await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME });
     await page.evaluate(() => window.vrPoker.setCamera(null));
   }
+  const twoEyes = TWO_EYES ? await page.evaluate(({ FRAME, HALF, STALE }) => {
+    const v = window.vrPoker;
+    let scene = window.vrPokerWorld.lights.group;
+    while (scene.parent) scene = scene.parent;
+    // The page's renderer, read from one draw of the scene.
+    let renderer = null;
+    const keep = scene.onBeforeRender;
+    scene.onBeforeRender = function (r, ...rest) {
+      renderer = r;
+      return keep.call(this, r, ...rest);
+    };
+    v.still("room.v1", FRAME);
+    scene.onBeforeRender = keep;
+    if (!renderer) throw new Error("the page's renderer was not read");
+    const size = { width: renderer.domElement.width, height: renderer.domElement.height };
+    const eyeOf = (c, dx, x0, w, h) => {
+      const e = c.clone(false);
+      c.matrixWorld.decompose(e.position, e.quaternion, e.scale);
+      e.aspect = w / h;
+      e.updateProjectionMatrix();
+      e.translateX(dx);
+      e.updateMatrixWorld(true);
+      e.viewport = { x: x0, y: 0, z: w, w: h };
+      return e;
+    };
+    let pair = null;
+    let draws = 0;
+    const draw = renderer.render;
+    renderer.render = function (s, c) {
+      if (s !== scene) return draw.call(this, s, c);
+      const t = this.getRenderTarget();
+      const w = (t ? t.width : size.width) / 2;
+      const h = t ? t.height : size.height;
+      const both = c.clone(false);
+      c.matrixWorld.decompose(both.position, both.quaternion, both.scale);
+      both.fov = Math.min(c.fov + 12, 150); // wide enough to hold both eyes' views: what it sees is what is sent to both
+      both.updateProjectionMatrix();
+      both.updateMatrixWorld(true);
+      both.isArrayCamera = true;
+      pair = { left: eyeOf(c, -HALF, 0, w, h), right: eyeOf(c, HALF, w, w, h), half: [w, h] };
+      both.cameras = [pair.left, pair.right];
+      draws += 1;
+      return draw.call(this, s, both);
+    };
+    // The one still shape's own write, watched: which eye, written anew or not, and the table against sums done here.
+    const still = scene.getObjectByName("shop.things.still");
+    const eyes = [];
+    const mul = (a, b) => {
+      const o = new Array(16);
+      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      return o;
+    };
+    const own = still ? still.onBeforeRender : null;
+    if (still) {
+      still.onBeforeRender = function (r, s, c, ...rest) {
+        const tex = this.userData.matrices;
+        const held = this.userData.held;
+        const eye = pair && c === pair.left ? "left" : pair && c === pair.right ? "right" : "another camera";
+        const before = tex ? tex.version : null;
+        const held0 = STALE && eye === "right";
+        if (!held0) own.call(this, r, s, c, ...rest);
+        let worst = null;
+        if (tex && held) {
+          worst = 0;
+          const d = tex.image.data;
+          const per = tex.image.width * 4;
+          for (let row = 0; row < held.length; row++) {
+            const m = held[row].matrixWorld.elements;
+            const mv = mul(c.matrixWorldInverse.elements, m);
+            for (let i = 0; i < 16; i++) {
+              worst = Math.max(worst, Math.abs(Math.fround(mv[i]) - d[row * per + i]));
+              worst = Math.max(worst, Math.abs(Math.fround(m[i]) - d[row * per + 28 + i]));
+            }
+          }
+        }
+        eyes.push({ eye, writtenAnew: tex ? tex.version - before : null, rows: held ? held.length : null, texels: tex ? [tex.image.width, tex.image.height] : null, farthestFromThisEyesSums: worst, cameraAtX: Math.round(c.matrixWorld.elements[12] * 1e6) / 1e6 });
+      };
+    }
+    let dataUrl;
+    try {
+      dataUrl = v.still("room.v1", FRAME);
+    } finally {
+      renderer.render = draw;
+      if (still) still.onBeforeRender = own;
+    }
+    v.still("room.v1", FRAME);
+    return { dataUrl, eyes, drawsOfTheSceneInTheStill: draws, halfPicture: pair ? pair.half : null, oneStillShapeThere: !!still, visible: still ? still.visible : null };
+  }, { FRAME, HALF: EYE_HALF_GAP_M, STALE: STALE_RIGHT }) : null;
+  const timed = TIME_DRAWS > 0 ? await page.evaluate(({ FRAME, N, WHOLE }) => {
+    const v = window.vrPoker;
+    let scene = window.vrPokerWorld.lights.group;
+    while (scene.parent) scene = scene.parent;
+    let renderer = null;
+    let camera = null;
+    let target = null;
+    const keep = scene.onBeforeRender;
+    scene.onBeforeRender = function (r, s, c, t, ...rest) {
+      renderer = r;
+      camera = c;
+      target = t;
+      return keep.call(this, r, s, c, t, ...rest);
+    };
+    v.still("room.v1", FRAME);
+    scene.onBeforeRender = keep;
+    const game = scene.getObjectByName("the game");
+    const shapes = [];
+    const walk = (o, top) => {
+      if (o.isMesh || o.isPoints || o.isLine || o.isSprite) shapes.push({ o, mask: o.layers.mask, shop: top.startsWith("shop.") });
+      for (const c of o.children) walk(c, top);
+    };
+    for (const c of game.children) walk(c, c.name || "");
+    const gl = renderer.getContext();
+    const named = gl.getExtension("WEBGL_debug_renderer_info");
+    const card = named ? gl.getParameter(named.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+    const was = renderer.getRenderTarget();
+    // The pictures cut to one pixel: the still's own target and every lamp's shadow picture.
+    const cut = [];
+    if (!WHOLE) {
+      const targets = target ? [target] : [];
+      scene.traverse((o) => {
+        if (o.isLight && o.shadow && o.shadow.map) targets.push(o.shadow.map);
+      });
+      for (const t of targets) {
+        cut.push({ t, test: t.scissorTest, scissor: t.scissor.clone() });
+        t.scissorTest = true;
+        t.scissor.set(0, 0, 1, 1);
+      }
+    }
+    renderer.setRenderTarget(target);
+    const run = (keepShape, n) => {
+      for (const s of shapes) s.o.layers.mask = keepShape(s) ? s.mask : 0;
+      renderer.render(scene, camera);
+      gl.finish();
+      const t0 = performance.now();
+      for (let i = 0; i < n; i++) renderer.render(scene, camera);
+      const ms = (performance.now() - t0) / n;
+      gl.finish();
+      return ms;
+    };
+    const ways = { everyShape: () => true, shopAlone: (s) => s.shop, noShape: () => false };
+    for (const k of Object.keys(ways)) run(ways[k], WHOLE ? 2 : 30);
+    const rounds = 9;
+    const per = Math.max(1, Math.round(N / rounds));
+    const got = { everyShape: [], shopAlone: [], noShape: [] };
+    for (let r = 0; r < rounds; r++) for (const k of Object.keys(ways)) got[k].push(run(ways[k], per));
+    for (const s of shapes) s.o.layers.mask = s.mask;
+    for (const c of cut) {
+      c.t.scissorTest = c.test;
+      c.t.scissor.copy(c.scissor);
+    }
+    renderer.setRenderTarget(was);
+    const mid = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+    const r3 = (x) => Math.round(x * 1000) / 1000;
+    const still = scene.getObjectByName("shop.things.still");
+    let tableWrite = null;
+    if (still && still.visible && still.userData.matrices) {
+      const n = 20000;
+      for (let i = 0; i < 2000; i++) still.onBeforeRender(renderer, scene, camera);
+      const t0 = performance.now();
+      for (let i = 0; i < n; i++) still.onBeforeRender(renderer, scene, camera);
+      tableWrite = { calls: n, msACall: Math.round(((performance.now() - t0) / n) * 1e5) / 1e5, rows: still.userData.matrices.image.height };
+    }
+    v.still("room.v1", FRAME);
+    const out = { what: "ms of the page's main thread for one renderer.render of the scene, a mean of a round's draws; the middle round of the rounds, and the least", card, picturesCutToOnePixel: WHOLE ? 0 : cut.length, drawsARound: per, rounds, shapes: shapes.length, shapesOfTheShop: shapes.filter((s) => s.shop).length, tableWrite };
+    for (const k of Object.keys(got)) out[k] = { middle: r3(mid(got[k])), least: r3(Math.min(...got[k])), most: r3(Math.max(...got[k])) };
+    out.shopsPart = { middle: r3(mid(got.shopAlone) - mid(got.noShape)), least: r3(Math.min(...got.shopAlone) - Math.min(...got.noShape)) };
+    return out;
+  }, { FRAME, N: TIME_DRAWS, WHOLE: TIME_WHOLE }) : null;
   const counted = await page.evaluate(({ FRAME }) => {
     const v = window.vrPoker;
     let scene = window.vrPokerWorld.lights.group;
@@ -208,7 +400,16 @@ try {
   const png = join(outDir, `${NAME}_seat_${tier}.png`);
   writeFileSync(png, pngOf(dataUrl));
   const record = { commit: fullCommit(), what: "several bought things in the room at once, from the seat", tier, format, seed: cfg.seed, preset, script, frame: FRAME, tick: made.tick, takeSha256, asked: things, refused, oneShadowAsked: ONE_SHADOW || "(the flag of src/shop/roughthing.ts)", oneStillAsked: ONE_STILL || "(the flag of src/shop/roughthing.ts)", lamp: made.lamp, stoodByTheTool: made.stood, ...counted };
+  if (timed) record.time = timed;
   writeRecord(png, record);
+  if (twoEyes) {
+    const eyesPng = join(outDir, `${NAME}_twoeyes_${STALE_RIGHT ? "stale_" : ""}${tier}.png`);
+    writeFileSync(eyesPng, pngOf(twoEyes.dataUrl));
+    const { dataUrl: _, ...read } = twoEyes;
+    writeRecord(eyesPng, { commit: fullCommit(), what: "several bought things in the room at once, the seat's frame drawn through a pair of cameras (an ArrayCamera of two, made by the tool; not a headset's session): the left eye's picture is the left half", tier, format, seed: cfg.seed, preset, script, frame: FRAME, takeSha256, asked: things, oneStillAsked: ONE_STILL || "(the flag of src/shop/roughthing.ts)", eyeFromTheSeatsCameraM: EYE_HALF_GAP_M, rightEyesTableHeldBackByTheTool: STALE_RIGHT, ...read });
+    console.log(`${eyesPng}  draws of the one still shape: ${JSON.stringify(read.eyes)}`);
+  }
+  if (timed) console.log(`time ${JSON.stringify(timed)}`);
   if (AIM_AT) {
     const aimedPng = join(outDir, `${NAME}_aimed_${tier}.png`);
     writeFileSync(aimedPng, pngOf(aimed));
