@@ -12,6 +12,8 @@ import { DONNIE } from "../character";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
+import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
+import { ACT_OF_LINE, BOOK } from "./played";
 import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
@@ -52,9 +54,13 @@ export interface JoinDonnieOptions {
 export interface DrawDonnieOptions {
   play?: { name: string; step: number };
   face?: Face;
+  /** False: the laugh is not laid over the action (src/scenes/men/laughover.ts): the action alone, for the tests. */
+  laughOver?: false;
 }
 
 export interface ShownDonnie {
+  /** The size of the laugh laid over the action on this tick (the lead's B1581 (2), (3)); absent: none. */
+  laughOver?: number;
   now: Now;
   /** What he was posed as: `now`, or the same performance on another step of its clip where a push's first touch comes later (src/scenes/men/reach.ts, rule (a)). */
   drawn: Now;
@@ -237,6 +243,11 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   root.updateMatrixWorld(true);
 
   const poseDrawn = makePoser(bones, pose);
+  // The clips a laugh of his plays: the puppet's laughs and the acts of the lines whose act is the laugh (played.ts, ACT_OF_LINE).
+  const LAUGH_CLIPS = "donnie.action.laugh.";
+  const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `donnie.act.${line}.1`));
+  const isLaughClip = (name: string): boolean => name.startsWith(LAUGH_CLIPS) || LAUGH_ACTS.has(name);
+  let laughOverBody: LaughOverBody | null | undefined;
 
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
     const s = world.men.Donnie;
@@ -372,11 +383,30 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         : null;
     if (reached) order.push("reach");
 
+    // The laugh laid over the action he is in (the lead's B1581 (2), (3); src/scenes/men/laughover.ts): the trunk
+    // takes the laugh's turns and both arms are solved back to where this drawing has the hands.
+    let laughOver = 0;
+    if (!o.play && o.laughOver !== false) {
+      // The clip: the one the laugh he was in played (the line's act where it began with its line: played.ts, BOOK.nameOf), else the puppet's laugh.
+      const whole = laidOverOf(s, tick, k, (v, was) => (was && was.line !== undefined && was.lineSince !== undefined ? BOOK.nameOf({ action: was.action, variant: was.variant, since: was.since, line: was.line, lineSince: was.lineSince }, k, names) : null) ?? playedFor("laugh", v, names).name);
+      // Through a sip the trunk is the clip's, as the head is (src/scenes/men/sip.ts): the glass is at his mouth where the clip has both.
+      const laid = whole && off < 1 ? { ...whole, size: whole.size * (1 - Math.max(0, off)) } : null;
+      if (laid) {
+        // The laugh pose the drawn pose still holds a share of (a going-over out of the laugh: src/scenes/men/drawn.ts).
+        const was = (drawn as { from?: { name: string; step: number }; mix?: number });
+        const carried = was.from && was.mix !== undefined && was.mix < 1 && isLaughClip(was.from.name) ? [{ name: was.from.name, step: was.from.step, share: 1 - Math.max(0, was.mix) }] : [];
+        laughOverBody ??= makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
+        laughOver = laughOverBody ? laughOverBody.over(laid, carried) : 0;
+        if (laughOver > 0) order.push("laugh over");
+      }
+    }
+    noteLaid(root, laughOver);
+
     // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
     const propState = props.apply(drawn, clips);
     order.push("props");
     root.updateMatrixWorld(true);
-    return { now, drawn, face, props: propState, order, breathM, sipOff: off, reached };
+    return { ...(laughOver > 0 ? { laughOver } : {}), now, drawn, face, props: propState, order, breathM, sipOff: off, reached  };
   };
 
   const dispose = (): void => {
