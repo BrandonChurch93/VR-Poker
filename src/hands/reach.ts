@@ -54,6 +54,9 @@ export const REACH: {
  * in the source that bounds the hand and in the drawing, with nothing kept between ticks.
  * BEHIND A FLAG, OFF unless asked: `?handsBound=1` in a page's address, VRPOKER_HANDS_BOUND=1, or BOUND.on set by a
  * test. It goes on in the page when the lead says (B1319, 4).
+ * OWED BEFORE IT GOES ON (the lead's B1401, 4): no man's glass moves over 0.5 mm by the player's stroke. MEASURED
+ * with the flag on (real table, seed 2, the keys' two rows of the last stroke): Sal's glass moved 78.21 mm. Not a
+ * row of the game while the flag is off; it becomes one, with its test, in the commit that turns the flag on.
  */
 export const BOUND: { on: boolean; armM: number; leanMostM: number; reachM: number } = { on: asked("BOUND", "handsBound"), armM: 0.56, leanMostM: 0.08, reachM: 0.71 };
 /**

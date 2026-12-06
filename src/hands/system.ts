@@ -24,6 +24,11 @@ export interface TableRail {
   railRise: number;
 }
 
+/** A thing asked back by the table's slide is not asked again by the same hand before this many ticks after its way's end. */
+const SLIDE_AGAIN_TICKS = 30;
+/** The most the closing fingers put the solid hand up from the real one in one tick, metres (the lead's B1382, 7: the bar is 5 mm a tick). */
+const CLOSE_RISE_M = 0.004;
+
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
 export const keepOut = (
   wrist: Vec3,
@@ -356,6 +361,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) return false;
           if (otherHolds !== null && s.id === otherHolds) return false;
           if (wants !== "" && s.id !== wants) return false;
+          // a thing this hand asked back by the table's slide is taken where its way ends, not as it passes
+          if (m.slide && s.id === m.slide.id && tick <= m.slide.until) return false;
           const whole = gripOf(side, s).name === "fist";
           const from = whole ? palmAt : pinchAt;
           // A thing the whole hand takes is taken by the palm: it has to lie where the palm faces, not beside the
@@ -384,7 +391,18 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
             Number.isFinite(far.radius) &&
             Number.isFinite(far.halfHeight) &&
             port.playersLying?.(world, far.id) === true;
-          if (far !== null && own) {
+          if (far !== null && own && port.slideBack) {
+            // THE SLIDE PLAYED BACKWARD (the lead's B1366, 3): where the table has the call, the thing is not given
+            // from afar. It is asked back to the place under this hand's grip by the table's own slide, which
+            // passes through nothing and pushes nothing, and the hold is given at the slide's end as any hold is,
+            // to a hand that is then on it.
+            if (!m.slide || m.slide.id !== far.id || tick > m.slide.until + SLIDE_AGAIN_TICKS) {
+              const under = toRoom(clay, gripOf(side, far).thingInHand.p);
+              const r = port.slideBack(world, far.id, [under[0], under[2]]);
+              // (asked once: a thing that does not move, ticks 0, is not asked again each tick the source names it)
+              if (r) m.slide = { id: far.id, until: tick + r.ticks, ends: r.ends, arrives: r.arrives };
+            }
+          } else if (far !== null && own) {
             hit = far;
             byStroke = true;
           }
@@ -429,6 +447,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     }
 
     // ---- the fingers, and the thing in the grip ----
+    /** The fingers as they stood a tick ago, and how far the solid hand then stood over the real one (for closeRise, below). */
+    const curlWas = [...st.curl] as FiveFingers;
+    const liftWas = finiteBounded3(st.wrist?.p) ? Math.max(0, st.wrist.p[1] - before.p[1]) : 0;
     const shown = shownCurls(inPinch, inCurl);
     const heldShape: ThingShape | null = st.holds !== null ? port.shape(world, st.holds) : null;
     /** By the stroke in reverse, in the stroke's ticks: the curls the thing in its place stops the fingers at, and that place. */
@@ -501,13 +522,38 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       }
       st.curl = at(u);
     }
-    const offsets = handColliderOffsets(side, m.real.q, st.pinch, st.curl, st.holds !== null && !coming ? heldShape : null, m.thingInHand, m.around ?? 0);
+    const offsetsOf = (curl: FiveFingers) => handColliderOffsets(side, m.real.q, st.pinch, curl, st.holds !== null && !coming ? heldShape : null, m.thingInHand, m.around ?? 0);
+    let offsets = offsetsOf(st.curl);
     // toward the real hand, no faster than the catch-up speed once it has been held back
     const curWristP = finiteBounded3(st.wrist?.p) ? st.wrist.p : m.real.p;
     const gap = sub(m.real.p, curWristP);
     const most = T.catchUpMetresPerSecond / hz;
     const toward = m.blocked || m.lag > most ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
-    const kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
+    let kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
+    // THE FINGERS CLOSE ON A THING NO FASTER THAN KEEPS THE SOLID HAND'S RISE TO CLOSE_RISE_M A TICK (the lead's
+    // B1382, 7: 5 mm a tick on the hand that takes a stack it can reach). MEASURED before this, a stack on the felt
+    // taken by a hand that reaches it: the ring and little fingers, which the stack does not stop, closed under the
+    // low hand into the felt and the solid hand was put up 13.01 mm in one tick; and when the grip was whole the
+    // middle finger went from the stack's skin to its curl and the hand was put up 8.69 mm more in one tick. Now,
+    // where the closing would put the solid hand up from the real one by more than CLOSE_RISE_M over what it was a
+    // tick ago, the fingers close only as far this tick as keeps it to that; they end where they ended.
+    if (st.holds !== null && heldShape && !strokeTo && kept.p[1] - m.real.p[1] > liftWas + CLOSE_RISE_M + 1e-6 && st.curl.some((c, i) => c !== curlWas[i])) {
+      const to = st.curl;
+      const at = (u: number) => curlWas.map((c, i) => tidy(lerp(c, to[i], u))) as FiveFingers;
+      const lift = (u: number) => keepOut(toward, offsetsOf(at(u)), layout.feltY, layout.tableRadius, solids, rail).p[1] - m.real.p[1];
+      let lo = 0;
+      if (lift(0) <= liftWas + CLOSE_RISE_M + 1e-6) {
+        let hi = 1;
+        for (let i = 0; i < 10; i++) {
+          const mid = (lo + hi) / 2;
+          if (lift(mid) <= liftWas + CLOSE_RISE_M + 1e-6) lo = mid;
+          else hi = mid;
+        }
+      }
+      st.curl = at(lo);
+      offsets = offsetsOf(st.curl);
+      kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
+    }
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
     m.blocked = kept.moved;

@@ -40,6 +40,12 @@ const lyingRow = (world: Readonly<World>) => playersCards(world).filter((t) => s
 const heldFan = (world: Readonly<World>) => playersCards(world).filter((t) => spotOf(t) === "fan" && side(t) !== null);
 const flat = (p: Vec3): [number, number] => [p[0], p[2]];
 const lies = (t: Thing) => t.where === "table" && t.heldBy === null && !t.data.path;
+/** The table's slide played backward (letgo.ts, slideBack), where the table in this tree has it. */
+type SlideBackCall = (things: World["things"], t: Thing, to: [number, number], round?: boolean) => { ticks: number; ends: [number, number]; arrives: boolean; stoppedBy: string; shortM: number } | null;
+const tableSlideBack = (table as unknown as { slideBack?: SlideBackCall }).slideBack;
+/** The table's own play ahead of a let-go (src/scenes/table/ahead.ts, restOfLetGo), where the table in this tree has it (the lead's B1408, 3). */
+type RestOfLetGoCall = (things: World["things"], id: string, from: Vec3, v: Vec3, tick?: number) => { at: Vec3; flew: boolean; ticks: number; atRest: boolean; where: string } | null;
+const tableRestOfLetGo = (table as unknown as { restOfLetGo?: RestOfLetGoCall }).restOfLetGo;
 
 /** The table's hold of a fan or of a single card, from where the hands' grip has the thing. */
 const holdOf = (thing: Pose, up: number): Pose => ({ p: add(thing.p, rot(thing.q, [0, 0, up])), q: qMul(thing.q, TO_HOLD) });
@@ -180,9 +186,42 @@ export const realTablePort = (): TablePort => {
         return false;
       }),
     // the table's own steps on a copy of its things (things.ts, stepFreeThings; queries.ts, release): nothing of the world is written
+    // the table's own slide played backward: read first on a copy, straight and then round what stands between,
+    // and asked of the table the way that ends nearer the place
+    ...(typeof tableSlideBack === "function"
+      ? {
+          slideBack: (world: World, id: string, to: [number, number]) => {
+            const t = world.things.list.find((x) => x.id === id);
+            if (!t) return null;
+            const read = (round: boolean) => {
+              const copy = structuredClone(world.things);
+              return tableSlideBack(copy, copy.list.find((x) => x.id === id)!, to, round);
+            };
+            const straight = read(false);
+            if (!straight) return null;
+            const round = straight.arrives ? null : read(true);
+            const r = tableSlideBack(world.things, t, to, round !== null && round.ticks > 0 && round.shortM < straight.shortM - 1e-6);
+            return r ? { ticks: r.ticks, ends: [r.ends[0], r.ends[1]] as [number, number], arrives: r.arrives, stoppedBy: r.stoppedBy } : null;
+          },
+        }
+      : {}),
     playersLying: (world, id) =>
       world.things.list.some((t) => t.id === id && lies(t) && (t.kind === "keys" || (isMoney(t) && t.owner === "You") || (mine(t) && spotOf(t) !== "fan"))),
+    // the table's own play ahead where this tree's table has it (B1408, 3): none of the table's steps are kept here
+    ...(typeof tableRestOfLetGo === "function"
+      ? {
+          letGoAhead: (world: Readonly<World>, id: string, from: Vec3, v: Vec3) => {
+            const r = tableRestOfLetGo(world.things as World["things"], id, from, v, world.tick);
+            return r ? { at: [r.at[0], r.at[1], r.at[2]] as Vec3, flew: r.flew } : null;
+          },
+        }
+      : {}),
     restOf: (world, id, from, v) => {
+      if (typeof tableRestOfLetGo === "function") {
+        const r = tableRestOfLetGo(world.things as World["things"], id, from, v, world.tick);
+        return r ? [r.at[0], r.at[1], r.at[2]] : null;
+      }
+      // a tree whose table has no such call: the let-go's fall and slide by the free things' step alone
       if (!world.things.list.some((t) => t.id === id && t.heldBy !== null)) return null;
       const copy = structuredClone(world.things);
       const t = copy.list.find((x) => x.id === id)!;
