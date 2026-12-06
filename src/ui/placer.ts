@@ -5,6 +5,7 @@
 import { config, type ShowcaseConfig } from "../core/config";
 import { eyesFovDegrees, gameViews } from "../capture/views";
 import type { Quat, Vec3 } from "../core/world";
+import { TABLE } from "../scenes/table/layout";
 import { ui } from "./tuning";
 
 /** A box in room space with its sides along the room's axes. */
@@ -35,10 +36,20 @@ export interface PlacerInput {
   faces: Box[];
   /** Additional room boxes captions must not cover (men's hands, held fans). */
   obstacles?: Box[];
-  /** Lying table props (ranking_card, house_card, pot money, serve landings): cleared first, yielding to player hands/sleeves when crowded (B1309 4). */
+  /** Un-inflated men's hand boxes used only when testing whether a speaker's lastPlace stays free (B1710 3). */
+  exactObstacles?: Box[];
+  /** Un-inflated player cards-hand boxes used only when testing whether a speaker's lastPlace stays free (B1710 3). */
+  exactCardsHand?: Box[];
+  /** Lying table props (ranking_card, house_card, pot money, serve landings): cleared first, yielding to player hands when crowded (B1309 4). */
   tableObstacles?: Box[];
-  /** Secondary obstacles (player hands/sleeves): cleared whenever a free slot exists, yielding to faces/cards/obstacles only when crowded (B1255 2, B1318 3). */
+  /** Secondary obstacles (player bare hands at rest + watch at rest): cleared whenever a free slot exists (B1659 3c). */
   softObstacles?: Box[];
+  /** B1659 (3)(c) Tier 1: bare hand holding the player's cards. */
+  cardsHandObstacles?: Box[];
+  /** B1659 (3)(c) Tier 2: reaching or pressing player hand and its target thing. */
+  reachObstacles?: Box[];
+  /** B1659 (3)(a) optional type scale (e.g. 0.8), clamped so capital height >= 1.0 deg. */
+  textScale?: number;
   /** The player's cards, or null when he has none. */
   cards: Box | null;
   /** Captions already hanging (boxOfPlacement), when two men speak at once: this one keeps off them too. */
@@ -54,6 +65,8 @@ export interface PlacerInput {
   ignoreHeldMargin?: boolean;
   /** Optional: override obstacle standoff in degrees (e.g. 0.5 deg for refusal plate beside padded hand box, B912 6). */
   headRoomDegrees?: number;
+  /** B1677 (4) First way: optional last free place in room space to try (with its local ring) before sweeping. */
+  lastPlace?: Pick<Placement, "p"> | null;
 }
 export interface Placement {
   /** The middle of the card, in room space, and its turn: it faces the player's eyes, upright. */
@@ -283,6 +296,10 @@ const hang = (view: SeatView, x: number, y: number, distanceM: number, widthM: n
 interface ProjectedInput {
   faces: Rect[];
   facesBB: Rect | null;
+  cardsHandObstacles: Rect[];
+  cardsHandBB: Rect | null;
+  reachObstacles: Rect[];
+  reachBB: Rect | null;
   obstacles: Rect[];
   obstaclesBB: Rect | null;
   tableObstacles: Rect[];
@@ -313,6 +330,20 @@ const projectInput = (input: PlacerInput): ProjectedInput => {
   for (const f of input.faces) {
     const r = rectOfBox(view, f);
     if (r) faces.push(r);
+  }
+  const cardsHandObstacles: Rect[] = [];
+  if (input.cardsHandObstacles) {
+    for (const o of input.cardsHandObstacles) {
+      const r = rectOfBox(view, o);
+      if (r) cardsHandObstacles.push(r);
+    }
+  }
+  const reachObstacles: Rect[] = [];
+  if (input.reachObstacles) {
+    for (const o of input.reachObstacles) {
+      const r = rectOfBox(view, o);
+      if (r) reachObstacles.push(r);
+    }
   }
   const obstacles: Rect[] = [];
   if (input.obstacles) {
@@ -345,6 +376,10 @@ const projectInput = (input: PlacerInput): ProjectedInput => {
   return {
     faces,
     facesBB: unionRects(faces),
+    cardsHandObstacles,
+    cardsHandBB: unionRects(cardsHandObstacles),
+    reachObstacles,
+    reachBB: unionRects(reachObstacles),
     obstacles,
     obstaclesBB: unionRects(obstacles),
     tableObstacles,
@@ -380,14 +415,77 @@ export const rectOfPlacement = (view: SeatView, placed: Pick<Placement, "p" | "q
   return rectOfPoints(view, pts);
 };
 
+/**
+ * Earliest ray parameter t in (0, 1] where the line of sight from `eye` to any corner/midpoint/center
+ * of `placed` enters the solid table/rail cylinder (radius TABLE.radius + pad, top TABLE.feltY + TABLE.railRise + pad).
+ * Returns 1 when wholly clear in front of the table and rail.
+ */
+export const minTableRailHitT = (
+  eye: Vec3,
+  placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">,
+  pad = 0.02,
+): number => {
+  const topY = TABLE.feltY + TABLE.railRise + pad;
+  const R = TABLE.radius + pad;
+  const R2 = R * R;
+  const right = turn([1, 0, 0], placed.q);
+  const up = turn([0, 1, 0], placed.q);
+  const hw = placed.widthM / 2;
+  const hh = placed.heightM / 2;
+  let minT = 1;
+  for (let sx = -1; sx <= 1; sx++) {
+    for (let sy = -1; sy <= 1; sy++) {
+      const px = placed.p[0] + right[0] * sx * hw + up[0] * sy * hh;
+      const py = placed.p[1] + right[1] * sx * hw + up[1] * sy * hh;
+      const pz = placed.p[2] + right[2] * sx * hw + up[2] * sy * hh;
+      const dx = px - eye[0];
+      const dy = py - eye[1];
+      const dz = pz - eye[2];
+      // 1. Top plane y = topY
+      if (py < topY && Math.abs(dy) > 1e-6) {
+        const t = (topY - eye[1]) / dy;
+        if (t > 0 && t < minT) {
+          const ix = eye[0] + t * dx;
+          const iz = eye[2] + t * dz;
+          if (ix * ix + iz * iz <= R2) minT = t;
+        }
+      }
+      // 2. Side cylinder x^2 + z^2 = R^2 below topY
+      const a = dx * dx + dz * dz;
+      if (a > 1e-9) {
+        const b = 2 * (eye[0] * dx + eye[2] * dz);
+        const c = eye[0] * eye[0] + eye[2] * eye[2] - R2;
+        const disc = b * b - 4 * a * c;
+        if (disc >= 0) {
+          const s = Math.sqrt(disc);
+          const t0 = (-b - s) / (2 * a);
+          const t1 = (-b + s) / (2 * a);
+          if (t0 > 0 && t0 < minT && eye[1] + t0 * dy <= topY) minT = t0;
+          else if (t1 > 0 && t1 < minT && eye[1] + t1 * dy <= topY) minT = t1;
+        }
+      }
+    }
+  }
+  return minT;
+};
+
+export const plateHiddenByTableOrRail = (
+  eye: Vec3,
+  placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">,
+  pad = 0.015,
+): boolean => minTableRailHitT(eye, placed, pad) < 1;
+
 export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): boolean => {
   const rect = rectOfPlacement(input.view, placed);
   if (rect === null) return false;
+  if (input.distanceM === undefined && plateHiddenByTableOrRail(input.view.eye, placed)) return false;
   const edge = viewRect(input.view);
   const margin = Math.tan(rad(ui.caption.marginDegrees));
   if (!inside(rect, edge, margin)) return false;
   const proj = projectInput(input);
-  if (!clearOfProjected(edge, proj, rect, 0, true, 0)) return false;
+  // B1659 (3)(c): A hanging plate moves only if it hits Tier 0 (faces), Tier 1 (held cards + holding hand),
+  // Tier 2 (reaching/pressing hand + thing), another caption, or leaves the view.
+  if (!clearOfProjectedFast(edge, proj, rect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, false, 0, false, false)) return false;
   const br = rectOfBox(input.view, boxOfPlacement(placed));
   if (br) {
     for (let i = 0; i < proj.faces.length; i++) if (overlaps(br, proj.faces[i])) return false;
@@ -420,16 +518,29 @@ const clearOfProjectedFast = (
   checkSoft: boolean,
   sp: number,
   checkTable: boolean,
+  checkMenHands = true,
+  checkLegacyCards = true,
 ): boolean => {
   if (!inside(rect, edge, margin)) return false;
   if (proj.speaker && overlaps(rect, proj.speaker, off)) return false;
-  if (proj.cards && overlaps(rect, proj.cards, cardOff)) return false;
+  if (checkLegacyCards && proj.cards && overlaps(rect, proj.cards, cardOff)) return false;
   if (proj.facesBB && overlaps(rect, proj.facesBB, off)) {
     for (let i = 0; i < proj.faces.length; i++) {
       if (overlaps(rect, proj.faces[i], off)) return false;
     }
   }
-  if (proj.obstaclesBB && overlaps(rect, proj.obstaclesBB, off)) {
+  if (proj.cardsHandBB && overlaps(rect, proj.cardsHandBB, cardOff)) {
+    for (let i = 0; i < proj.cardsHandObstacles.length; i++) {
+      if (overlaps(rect, proj.cardsHandObstacles[i], cardOff)) return false;
+    }
+  }
+  const reachOff = cardOff > BASE_MARGIN ? cardOff + 0.06 : cardOff;
+  if (proj.reachBB && overlaps(rect, proj.reachBB, reachOff)) {
+    for (let i = 0; i < proj.reachObstacles.length; i++) {
+      if (overlaps(rect, proj.reachObstacles[i], reachOff)) return false;
+    }
+  }
+  if (checkMenHands && proj.obstaclesBB && overlaps(rect, proj.obstaclesBB, off)) {
     for (let i = 0; i < proj.obstacles.length; i++) {
       if (overlaps(rect, proj.obstacles[i], off)) return false;
     }
@@ -453,7 +564,7 @@ const clearOfProjectedFast = (
 const clearOfProjected = (edge: Rect, proj: ProjectedInput, rect: Rect, room = 0, checkSoft = true, softPad?: number, checkTable = true): boolean => {
   const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
   const cardOff = room >= ui.caption.headRoomDegrees ? Math.tan(rad(ui.caption.marginDegrees + 1)) : BASE_MARGIN;
-  return clearOfProjectedFast(edge, proj, rect, BASE_MARGIN, off, cardOff, checkSoft, softPad ?? BASE_MARGIN, checkTable);
+  return clearOfProjectedFast(edge, proj, rect, BASE_MARGIN, off, cardOff, checkSoft, softPad ?? BASE_MARGIN, checkTable, true);
 };
 
 // Reusable scratch buffers for placeCaption's grid memoization (zero per-call allocation).
@@ -523,8 +634,10 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   // Vertical foreshortening at (x, y) on an image-plane card is hypot(x, 1) / hypot(x, y, 1), so sizing
   // capM for each candidate (x, y) keeps center cards uninflated while guaranteeing >= textHeightDegrees
   // at every corner without growing post-search.
-  const baseCapM = 2 * distanceM * Math.tan(rad(c.captions.textHeightDegrees) / 2);
-  const wantRad = rad(c.captions.textHeightDegrees) * 1.026;
+  // B1659 (3)(a): optional 0.8x type scale, floored at 1.0 deg capital height at the seat.
+  const effTextDeg = input.textScale ? Math.max(1.0, c.captions.textHeightDegrees * input.textScale) : c.captions.textHeightDegrees;
+  const baseCapM = 2 * distanceM * Math.tan(rad(effTextDeg) / 2);
+  const wantRad = rad(effTextDeg) * 1.026;
   const halfWCaps = input.widthCaps * 0.5;
   const halfHCaps = input.heightCaps * 0.5;
   const capAt = (x: number, y: number): number => {
@@ -556,22 +669,6 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   const head = proj.speaker;
   const s = seen(view, mid);
   const inView = head !== null && s[2] > NEAR && overlaps(head, bounds);
-  let wantX: number;
-  let wantY: number;
-  if (inView && head) {
-    wantX = (head.x0 + head.x1) / 2;
-    wantY = head.y0 - Math.tan(rad(t.dropDegrees)) - halfH;
-  } else {
-    // Out of view: the edge of view on his side, at his height as far as the view reaches.
-    const side = s[0] >= 0 ? 1 : -1;
-    wantX = side * bounds.x1;
-    wantY = s[2] > NEAR ? Math.min(bounds.y1, Math.max(bounds.y0, s[1] / s[2])) : 0;
-  }
-
-  const step = Math.tan(rad(t.stepDegrees));
-  let best: { cost: number; x: number; y: number } | null = null;
-  // First with room for the heads to move and for the eyes to turn (the held place), then, if the view has
-  // no such place, with less: without the heads' room, then without the eyes', then right up to the plain margin.
   const heldDegrees = input.ignoreHeldMargin ? 0 : c.captions.heldDegrees;
   const heldBounds =
     heldDegrees > 0
@@ -582,9 +679,87 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         })
       : bounds;
   if (heldBounds.y0 < bounds.y0) heldBounds.y0 = bounds.y0;
+
+  let wantX: number;
+  let wantY: number;
+  if (inView && head) {
+    wantX = (head.x0 + head.x1) / 2;
+    wantY = Math.max(head.y0 - Math.tan(rad(t.dropDegrees)) - halfH, heldBounds.y0 + halfH);
+  } else {
+    // Out of view: when gazing steeply down and the speaker is horizontally within view, place at top edge toward him;
+    // otherwise place at the edge of view on his side.
+    if (view.q[0] < -0.35 && s[2] > NEAR && Math.abs(s[0] / s[2]) <= bounds.x1) {
+      wantX = s[0] / s[2];
+    } else {
+      const side = s[0] >= 0 ? 1 : -1;
+      wantX = side * bounds.x1;
+    }
+    wantY = s[2] > NEAR ? Math.min(bounds.y1, Math.max(bounds.y0, s[1] / s[2])) : 0;
+  }
+
+  const step = Math.tan(rad(t.stepDegrees));
+  let best: { cost: number; x: number; y: number } | null = null;
+  // First with room for the heads to move and for the eyes to turn (the held place), then, if the view has
+  // no such place, with less: without the heads' room, then without the eyes', then right up to the plain margin.
   const basis = makeViewBasis(view);
   const tmpRect: Rect = { x0: 0, y0: 0, x1: 0, y1: 0 };
   const tmpBoxRect: Rect = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  // Steep downward gaze head-turn safety: when looking sharply down at cards while an out-of-view speaker
+  // begins a line, also require the plate to stay clear of faces/men's hands/cards if the player turns +-46 deg
+  // left/right or raises gaze while turning. Lazily computed only when !inView && view.q[0] < -0.35.
+  let yawedCache: { v: SeatView; hard: Rect[] }[] | null = null;
+  const clearsSteepYaw = (x: number, y: number, cM: number): boolean => {
+    if (inView || view.q[0] >= -0.35) return true;
+    if (!yawedCache) {
+      yawedCache = [];
+      const rawObs: Box[] = [];
+      if (input.speaker) rawObs.push(input.speaker);
+      if (input.faces) {
+        const fStep = Math.max(1, Math.floor(input.faces.length / 12));
+        for (let i = 0; i < input.faces.length; i += fStep) rawObs.push(input.faces[i]);
+      }
+      const yawObs = input.exactObstacles ?? input.obstacles;
+      if (yawObs) {
+        const oStep = Math.max(1, Math.floor(yawObs.length / 24));
+        for (let i = 0; i < yawObs.length; i += oStep) rawObs.push(yawObs[i]);
+      }
+      if (input.cards) rawObs.push(input.cards);
+      if (rawObs.length > 0) {
+        const [qx, qy, qz, qw] = view.q;
+        const addView = (q: [number, number, number, number]) => {
+          const v: SeatView = { ...view, q };
+          const hard: Rect[] = [];
+          for (let i = 0; i < rawObs.length; i++) {
+            const r = rectOfBox(v, rawObs[i]);
+            if (r) hard.push(r);
+          }
+          yawedCache!.push({ v, hard });
+        };
+        for (const a of [-0.80, 0.80]) {
+          const sy = Math.sin(a / 2);
+          const cy = Math.cos(a / 2);
+          addView([cy * qx + sy * qz, cy * qy + sy * qw, cy * qz - sy * qx, cy * qw - sy * qy]);
+          const sp = -0.26;
+          const cp = 0.965608616;
+          addView([cy * sp, sy * cp, -sy * sp, cy * cp]);
+        }
+      }
+    }
+    if (yawedCache.length === 0) return true;
+    const wM = input.widthCaps * cM;
+    const hM = input.heightCaps * cM;
+    const h = hang(view, x, y, distanceM, wM, hM);
+    const cand = { p: h.p, q: h.q, widthM: wM, heightM: hM };
+    for (let k = 0; k < yawedCache.length; k++) {
+      const { v, hard } = yawedCache[k];
+      const pr = rectOfPlacement(v, cand);
+      if (!pr) continue;
+      for (let i = 0; i < hard.length; i++) {
+        if (overlaps(pr, hard[i], 0.004)) return false;
+      }
+    }
+    return true;
+  };
   const boxClearsFaces = (x: number, y: number, cM: number): boolean => {
     const hw = halfWCaps * cM;
     const hh = halfHCaps * cM;
@@ -617,7 +792,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     for (let i = 0; i < proj.faces.length; i++) if (overlaps(tmpBoxRect, proj.faces[i])) return false;
     if (proj.speaker && overlaps(tmpBoxRect, proj.speaker)) return false;
     for (let i = 0; i < proj.taken.length; i++) if (overlaps(tmpBoxRect, proj.taken[i])) return false;
-    return true;
+    return clearsSteepYaw(x, y, cM);
   };
   const headRoom = input.headRoomDegrees ?? t.headRoomDegrees;
   const minHalfW = ((widthM0 / 2) / distanceM) * 0.85;
@@ -640,8 +815,9 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   gridStateBuf.fill(0, 0, gridTotal);
   const gridState = gridStateBuf;
   const gridData = gridDataBuf;
-  // gridState bits: 1 = visited, 2 = hard-blocked at room=0 / outside bounds,
-  // 4 = softObstacles-blocked at sp=0, 8 = tableObstacles-blocked at room=0.
+  // gridState bits: 1 = visited, 2 = Tier 0/1/2 blocked at room=0 / outside bounds,
+  // 4 = softObstacles (rest hands) blocked at sp=0, 8 = tableObstacles blocked at room=0,
+  // 16 = obstacles (men's hands) blocked at room=0.
   const loadGridCell = (kx: number, ky: number, x: number, y: number, rejectMask: number): number => {
     const idx = ky * gridStride + kx;
     let st = gridState[idx];
@@ -656,11 +832,14 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     }
     const cM = capAt(x, y);
     hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect);
-    if (!clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, false, BASE_MARGIN, false)) {
+    if (!clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, false, BASE_MARGIN, false, false, false)) {
       gridState[idx] = 3;
       return -1;
     }
     st = 1;
+    if (proj.cards && overlaps(tmpRect, proj.cards, BASE_MARGIN)) {
+      st |= 32;
+    }
     if (proj.softBB && overlaps(tmpRect, proj.softBB, 0)) {
       for (let i = 0; i < proj.softObstacles.length; i++) {
         if (overlaps(tmpRect, proj.softObstacles[i], 0)) {
@@ -677,6 +856,14 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         }
       }
     }
+    if (proj.obstaclesBB && overlaps(tmpRect, proj.obstaclesBB, BASE_MARGIN)) {
+      for (let i = 0; i < proj.obstacles.length; i++) {
+        if (overlaps(tmpRect, proj.obstacles[i], BASE_MARGIN)) {
+          st |= 16;
+          break;
+        }
+      }
+    }
     gridState[idx] = st;
     const o = idx * 5;
     gridData[o] = tmpRect.x0;
@@ -686,108 +873,286 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     gridData[o + 4] = cM;
     return (st & rejectMask) !== 0 ? -1 : cM;
   };
-  // Outward-from-(wantX, wantY) 2D grid sweep: finds a low-cost candidate immediately and prunes rows/cols by best.cost.
+  // B1677 (4) First way: 2-level coarse (stride 3) -> refine (±2 cells) outward-from-(wantX, wantY) sweep.
+  // Deterministic fixed-stride budget; falls back to stride 1 only if coarse finds no candidate at all.
   const sweepGrid = (
     edge: Rect,
     visitCell: (kx: number, ky: number, x: number, y: number, distCost: number) => void,
+    coarseStride = 3,
   ): void => {
     const [ky0, ky1] = gridIndexRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step);
     const [kx0, kx1] = gridIndexRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step);
     if (ky0 > ky1 || kx0 > kx1) return;
     const cy = Math.max(ky0, Math.min(ky1, Math.round((wantY - bounds.y0) / step)));
     const cx = Math.max(kx0, Math.min(kx1, Math.round((wantX - bounds.x0) / step)));
-    const visitRow = (ky: number): boolean => {
-      const y = bounds.y0 + ky * step;
-      const dy = y - wantY;
-      const dyCost = dy > 0 ? dy * 2.5 : -dy;
-      if (best && dyCost >= best.cost) return false;
-      const xCenter = bounds.x0 + cx * step;
-      const dxCenter = Math.abs(xCenter - wantX) * 1.25;
-      if (!best || dyCost + dxCenter < best.cost) {
-        visitCell(cx, ky, xCenter, y, dyCost + dxCenter);
-      }
-      for (let d = 1; ; d++) {
-        let anyX = false;
-        const kl = cx - d;
-        if (kl >= kx0) {
-          const xl = bounds.x0 + kl * step;
-          const dc = dyCost + Math.abs(xl - wantX) * 1.25;
-          if (!best || dc < best.cost) {
-            anyX = true;
-            visitCell(kl, ky, xl, y, dc);
-          }
+    const runStride = (stride: number): void => {
+      const visitRow = (ky: number): boolean => {
+        const y = bounds.y0 + ky * step;
+        const dy = y - wantY;
+        const dyCost = dy > 0 ? dy * 1.4 : -dy;
+        if (best && dyCost >= best.cost) return false;
+        const xCenter = bounds.x0 + cx * step;
+        const dxCenter = Math.abs(xCenter - wantX) * 1.25;
+        if (!best || dyCost + dxCenter < best.cost) {
+          visitCell(cx, ky, xCenter, y, dyCost + dxCenter);
         }
-        const kr = cx + d;
-        if (kr <= kx1) {
-          const xr = bounds.x0 + kr * step;
-          const dc = dyCost + Math.abs(xr - wantX) * 1.25;
-          if (!best || dc < best.cost) {
-            anyX = true;
-            visitCell(kr, ky, xr, y, dc);
+        for (let d = stride; ; d += stride) {
+          let anyX = false;
+          const kl = cx - d;
+          if (kl >= kx0) {
+            const xl = bounds.x0 + kl * step;
+            const dc = dyCost + Math.abs(xl - wantX) * 1.25;
+            if (!best || dc < best.cost) {
+              anyX = true;
+              visitCell(kl, ky, xl, y, dc);
+            }
           }
+          const kr = cx + d;
+          if (kr <= kx1) {
+            const xr = bounds.x0 + kr * step;
+            const dc = dyCost + Math.abs(xr - wantX) * 1.25;
+            if (!best || dc < best.cost) {
+              anyX = true;
+              visitCell(kr, ky, xr, y, dc);
+            }
+          }
+          if (!anyX) break;
         }
-        if (!anyX) break;
+        return true;
+      };
+      visitRow(cy);
+      for (let d = stride; ; d += stride) {
+        let anyY = false;
+        const kd = cy - d;
+        if (kd >= ky0 && visitRow(kd)) anyY = true;
+        const ku = cy + d;
+        if (ku <= ky1 && visitRow(ku)) anyY = true;
+        if (!anyY) break;
       }
-      return true;
     };
-    visitRow(cy);
-    for (let d = 1; ; d++) {
-      let anyY = false;
-      // Downward first (cheaper per unit than upward).
-      const kd = cy - d;
-      if (kd >= ky0 && visitRow(kd)) anyY = true;
-      const ku = cy + d;
-      if (ku <= ky1 && visitRow(ku)) anyY = true;
-      if (!anyY) break;
+    const hadBest = best;
+    runStride(coarseStride);
+    if (best && best !== hadBest) {
+      // Refine in a ±2 cell ring around the coarse winner.
+      const bx = Math.max(kx0, Math.min(kx1, Math.round((best.x - bounds.x0) / step)));
+      const by = Math.max(ky0, Math.min(ky1, Math.round((best.y - bounds.y0) / step)));
+      const ry0 = Math.max(ky0, by - 2);
+      const ry1 = Math.min(ky1, by + 2);
+      const rx0 = Math.max(kx0, bx - 2);
+      const rx1 = Math.min(kx1, bx + 2);
+      for (let ky = ry0; ky <= ry1; ky++) {
+        const y = bounds.y0 + ky * step;
+        const dy = y - wantY;
+        const dyCost = dy > 0 ? dy * 1.4 : -dy;
+        if (best && dyCost >= best.cost) continue;
+        for (let kx = rx0; kx <= rx1; kx++) {
+          const x = bounds.x0 + kx * step;
+          const dc = dyCost + Math.abs(x - wantX) * 1.25;
+          if (!best || dc < best.cost) visitCell(kx, ky, x, y, dc);
+        }
+      }
     }
   };
+  // B1710 (3) + B1677 (4): try the speaker's last free place itself FIRST (no drift limit when still free
+  // of faces, hands, cards and inside view), then its small ±2 local ring before any full sweep.
+  if (input.lastPlace) {
+    const sv = seen(view, input.lastPlace.p);
+    if (sv[2] > NEAR) {
+      const px = sv[0] / sv[2];
+      const py = sv[1] / sv[2];
+      const off0 = headRoom === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + headRoom));
+      const cardOff0 = headRoom >= ui.caption.headRoomDegrees ? Math.tan(rad(ui.caption.marginDegrees + 1)) : BASE_MARGIN;
+      const tryExactAt = (
+        tx: number,
+        ty: number,
+        edge: Rect,
+        facePad: number,
+        obsPad: number,
+        cardPad: number,
+        useTable: boolean,
+        softPad: number,
+        checkBox = true,
+        useSoft = true,
+        checkLegacyCards = true,
+      ): boolean => {
+        const cM = capAt(tx, ty);
+        const wM = input.widthCaps * cM;
+        const hM = input.heightCaps * cM;
+        if (
+          clearOfProjectedFast(
+            edge,
+            proj,
+            hangRectInto(basis, tx, ty, distanceM, wM / 2, hM / 2, tmpRect),
+            facePad,
+            obsPad,
+            cardPad,
+            useSoft,
+            softPad,
+            useTable,
+            true,
+            checkLegacyCards,
+          ) &&
+          (!checkBox || boxClearsFaces(tx, ty, cM)) &&
+          clearsSteepYaw(tx, ty, cM)
+        ) {
+          best = { cost: 0, x: tx, y: ty };
+          return true;
+        }
+        return false;
+      };
+      const tryExact = (
+        edge: Rect,
+        facePad: number,
+        obsPad: number,
+        cardPad: number,
+        useTable: boolean,
+        softPad: number,
+        checkBox = true,
+        useSoft = true,
+        checkLegacyCards = true,
+      ): boolean => tryExactAt(px, py, edge, facePad, obsPad, cardPad, useTable, softPad, checkBox, useSoft, checkLegacyCards);
+      const fullView = viewRect(view);
+      const tryClampedExact = (): boolean => {
+        const cM = capAt(px, py);
+        const hw = (input.widthCaps * cM) / 2 / distanceM;
+        const hh = (input.heightCaps * cM) / 2 / distanceM;
+        const cx = Math.max(fullView.x0 + hw, Math.min(fullView.x1 - hw, px));
+        const cy = Math.max(fullView.y0 + hh, Math.min(fullView.y1 - hh, py));
+        const deg = (Math.hypot(Math.atan(cx) - Math.atan(px), Math.atan(cy) - Math.atan(py)) * 180) / Math.PI;
+        if (deg > 0.9) return false;
+        return tryExactAt(cx, cy, fullView, 0, 0, 0, false, 0, false, true, false);
+      };
+      const tryExactUnpadded = (): boolean => {
+        if (!input.exactObstacles) return false;
+        const exactObs: Rect[] = [];
+        for (let i = 0; i < input.exactObstacles.length; i++) {
+          const r = rectOfBox(view, input.exactObstacles[i]);
+          if (r) exactObs.push(r);
+        }
+        let exactCH = proj.cardsHandObstacles;
+        if (input.exactCardsHand) {
+          exactCH = [];
+          for (let i = 0; i < input.exactCardsHand.length; i++) {
+            const r = rectOfBox(view, input.exactCardsHand[i]);
+            if (r) exactCH.push(r);
+          }
+        }
+        const exactProj = { ...proj, obstacles: exactObs, cardsHandObstacles: exactCH };
+        const cM0 = capAt(px, py);
+        const hw0 = (input.widthCaps * cM0) / 2 / distanceM;
+        const hh0 = (input.heightCaps * cM0) / 2 / distanceM;
+        const clampX = Math.max(fullView.x0 + hw0, Math.min(fullView.x1 - hw0, px));
+        const clampY = Math.max(fullView.y0 + hh0, Math.min(fullView.y1 - hh0, py));
+        const offsets: readonly [number, number][] = [
+          [0, 0],
+          [clampX - px, clampY - py],
+          [0, 0.008],
+          [0, 0.015],
+          [-0.008, 0],
+          [0.008, 0],
+          [-0.015, 0],
+          [0.015, 0],
+          [0, -0.008],
+          [0, -0.015],
+          [-0.012, 0.008],
+          [0.012, 0.008],
+          [-0.012, -0.008],
+          [0.012, -0.008],
+        ];
+        for (let oi = 0; oi < offsets.length; oi++) {
+          const tx = px + offsets[oi][0];
+          const ty = py + offsets[oi][1];
+          const deg = (Math.hypot(Math.atan(tx) - Math.atan(px), Math.atan(ty) - Math.atan(py)) * 180) / Math.PI;
+          if (deg > 0.9) continue;
+          const cM = capAt(tx, ty);
+          const wM = input.widthCaps * cM;
+          const hM = input.heightCaps * cM;
+          const rTest = hangRectInto(basis, tx, ty, distanceM, wM / 2, hM / 2, tmpRect);
+          if (clearOfProjectedFast(fullView, exactProj, rTest, 0, 0, 0, true, 0, false, true, false) && clearsSteepYaw(tx, ty, cM)) {
+            best = { cost: 0, x: tx, y: ty };
+            return true;
+          }
+        }
+        return false;
+      };
+      if (
+        !tryExact(heldBounds, BASE_MARGIN, off0, cardOff0, true, BASE_MARGIN, true, true, true) &&
+        !tryExact(bounds, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, true, BASE_MARGIN, true, true, true) &&
+        !tryExact(bounds, BASE_MARGIN, 0, BASE_MARGIN, false, BASE_MARGIN, true, true, true) &&
+        !tryExact(bounds, 0, 0, 0, false, 0, false, true, false) &&
+        !tryExact(fullView, 0, 0, 0, false, 0, false, true, false) &&
+        !tryExactUnpadded() &&
+        !tryClampedExact()
+      ) {
+        const tryRing = (x: number, y: number, edge: Rect, off: number, cardOff: number) => {
+          const dx = Math.abs(x - wantX);
+          const dy = y - wantY;
+          const cost = dx * 1.25 + (dy > 0 ? dy * 1.4 : -dy);
+          if (cost > 0.35 || (best && cost >= best.cost)) return;
+          const cM = capAt(x, y);
+          if (
+            clearOfProjectedFast(edge, proj, hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect), BASE_MARGIN, off, cardOff, true, BASE_MARGIN, true) &&
+            boxClearsFaces(x, y, cM)
+          ) {
+            best = { cost, x, y };
+          }
+        };
+        for (const [edge, off, cardOff] of [
+          [heldBounds, off0, cardOff0] as const,
+          [bounds, BASE_MARGIN, BASE_MARGIN] as const,
+        ]) {
+          for (let r = 1; r <= 2 && !best; r++) {
+            for (let dy = -r; dy <= r; dy++) {
+              for (let dx = -r; dx <= r; dx++) {
+                if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
+                tryRing(px + dx * step, py + dy * step, edge, off, cardOff);
+              }
+            }
+          }
+          if (best) break;
+        }
+      }
+    }
+  }
   const halfSoftPad = Math.tan(rad(ui.caption.marginDegrees / 2));
-  const cardOffWithHeadRoom = Math.tan(rad(ui.caption.marginDegrees + 1));
-  for (const [room, edge, softPad] of [
-    [headRoom, heldBounds, undefined] as const,
-    [headRoom / 2, heldBounds, undefined] as const,
-    [0, heldBounds, undefined] as const,
-    [headRoom, bounds, undefined] as const,
-    [0, bounds, undefined] as const,
-    [0, bounds, halfSoftPad] as const,
+  const cardOffWithHeadRoom = Math.tan(rad(ui.caption.marginDegrees + 5));
+  const cardOffMid = Math.tan(rad(ui.caption.marginDegrees + 4));
+  if (!best) for (const [room, edge, softPad, cardOff, useSoft] of [
+    [headRoom, heldBounds, undefined, cardOffWithHeadRoom, true] as const,
+    [0, heldBounds, undefined, cardOffWithHeadRoom, true] as const,
+    [0, heldBounds, undefined, cardOffMid, true] as const,
+    [0, heldBounds, undefined, BASE_MARGIN, true] as const,
+    [0, bounds, undefined, cardOffWithHeadRoom, true] as const,
+    [0, bounds, undefined, cardOffMid, true] as const,
+    [0, bounds, undefined, BASE_MARGIN, true] as const,
   ]) {
-    if (softPad !== undefined && proj.softObstacles.length === 0) continue;
+    if (softPad !== undefined && softPad > 0 && proj.softObstacles.length === 0) continue;
     const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
-    const cardOff = room >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
     const sp = softPad ?? BASE_MARGIN;
     const tryAt = (x: number, y: number) => {
       const dx = Math.abs(x - wantX);
       const dy = y - wantY;
       // Lower is better than higher; sideways costs a little more than down.
-      const cost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
+      const cost = dx * 1.25 + (dy > 0 ? dy * 1.4 : -dy);
       if (best && cost >= best.cost) return;
       const cM = capAt(x, y);
       if (
-        clearOfProjectedFast(edge, proj, hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect), BASE_MARGIN, off, cardOff, true, sp, true) &&
+        clearOfProjectedFast(edge, proj, hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect), BASE_MARGIN, off, cardOff, useSoft, sp, true) &&
         boxClearsFaces(x, y, cM)
       ) {
         best = { cost, x, y };
       }
     };
-    tryAt(wantX, wantY - Math.tan(rad(room)));
+    tryAt(wantX, wantY);
     if (!best) {
       sweepGrid(edge, (kx, ky, x, y, cost) => {
         if (best && cost >= best.cost) return;
-        const cM = loadGridCell(kx, ky, x, y, 14);
+        const cM = loadGridCell(kx, ky, x, y, useSoft ? 62 : 58);
         if (cM < 0) return;
-        if (clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, true, sp, true) && boxClearsFaces(x, y, cM)) {
+        if (clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, useSoft, sp, true, true) && boxClearsFaces(x, y, cM)) {
           best = { cost, x, y };
         }
       });
-      // And the rows and columns through the first choice, so a place straight under or beside it is found exactly.
-      const [yStart2, yEnd2] = gridRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step / 2);
-      const [xStart2, xEnd2] = gridRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step / 2);
-      if (wantX >= edge.x0 + minHalfW && wantX <= edge.x1 - minHalfW) {
-        for (let y = yStart2; y <= yEnd2; y += step / 2) tryAt(wantX, y);
-      }
-      if (wantY >= edge.y0 + minHalfH && wantY <= edge.y1 - minHalfH) {
-        for (let x = xStart2; x <= xEnd2; x += step / 2) tryAt(x, wantY);
-      }
     }
     if (best) break;
   }
@@ -798,7 +1163,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   // men's hands/fans, player cards, taken captions, AND player hands/sleeves strictly clear (0 px overlap)
   // by relaxing only tableObstacles.
   let obstacleHit = false;
-  if (!best && proj.softObstacles.length > 0 && proj.tableObstacles.length > 0) {
+  if (!best && proj.tableObstacles.length > 0) {
     const obsMargin = BASE_MARGIN;
     for (const [room, edge, sp] of [
       [headRoom, heldBounds, undefined] as const,
@@ -809,13 +1174,13 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       [headRoom / 2, bounds, 0] as const,
     ]) {
       const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
-      const cardOff = room >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
+      const cardOff = room > 0 ? cardOffWithHeadRoom : BASE_MARGIN;
       const spVal = sp ?? BASE_MARGIN;
       sweepGrid(edge, (kx, ky, x, y, distCost) => {
         if (best && distCost >= best.cost) return;
-        const cM = loadGridCell(kx, ky, x, y, 6);
+        const cM = loadGridCell(kx, ky, x, y, 54);
         if (cM < 0) return;
-        if (!clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, true, spVal, false)) return;
+        if (!clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, true, spVal, false, true)) return;
         const edgePenalty = inside(tmpRect, heldBounds, obsMargin) ? 0 : 20;
         if (best && edgePenalty + distCost >= best.cost) return;
         const area = Math.max(1e-12, (tmpRect.x1 - tmpRect.x0) * (tmpRect.y1 - tmpRect.y0));
@@ -839,11 +1204,10 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     const softMargin = BASE_MARGIN;
     for (const [room, edge] of [
       [headRoom, heldBounds] as const,
-      [headRoom / 2, heldBounds] as const,
       [0, bounds] as const,
     ]) {
       const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
-      const cardOff = room >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
+      const cardOff = room > 0 ? cardOffWithHeadRoom : BASE_MARGIN;
       const evalSoft = (x: number, y: number, cM: number, distCost: number) => {
         if (!clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, false, BASE_MARGIN, true)) return;
         const edgePenalty = inside(tmpRect, heldBounds, softMargin) ? 0 : 20;
@@ -857,42 +1221,49 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       };
       sweepGrid(edge, (kx, ky, x, y, distCost) => {
         if (best && distCost >= best.cost) return;
-        const cM = loadGridCell(kx, ky, x, y, 10);
+        const cM = loadGridCell(kx, ky, x, y, 58);
         if (cM < 0) return;
         evalSoft(x, y, cM, distCost);
-      });
-      const trySoftDirect = (x: number, y: number) => {
-        const dx = Math.abs(x - wantX);
-        const dy = y - wantY;
-        const distCost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
-        if (best && distCost >= best.cost) return;
-        const cM = capAt(x, y);
-        hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect);
-        evalSoft(x, y, cM, distCost);
-      };
-      const [yStart2, yEnd2] = gridRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step / 2);
-      const [xStart2, xEnd2] = gridRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step / 2);
-      if (wantX >= edge.x0 + minHalfW && wantX <= edge.x1 - minHalfW) {
-        for (let y = yStart2; y <= yEnd2; y += step / 2) trySoftDirect(wantX, y);
-      }
-      if (wantY >= edge.y0 + minHalfH && wantY <= edge.y1 - minHalfH) {
-        for (let x = xStart2; x <= xEnd2; x += step / 2) trySoftDirect(x, wantY);
-      }
+      }, 4);
       if (best) break;
     }
   }
   if (!best) {
-    // Plain [0, bounds] pass when no softObstacles were supplied (or trySoft found nothing).
+    // Plain [0, bounds] pass keeping Tier 0 (faces), Tier 1 (cards+holding hand), Tier 2 (reach+thing), Tier 3 (men's hands) clear, relaxing table + rest hands.
     sweepGrid(bounds, (kx, ky, x, y, cost) => {
       if (best && cost >= best.cost) return;
-      const cM = loadGridCell(kx, ky, x, y, 10);
+      const cM = loadGridCell(kx, ky, x, y, 50);
       if (cM < 0) return;
-      if (clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, false, BASE_MARGIN, true) && boxClearsFaces(x, y, cM)) {
-        best = { cost, x, y };
+      if (clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, false, BASE_MARGIN, false, true) && boxClearsFaces(x, y, cM)) {
+        const area = Math.max(1e-12, (tmpRect.x1 - tmpRect.x0) * (tmpRect.y1 - tmpRect.y0));
+        let s = 0;
+        for (let i = 0; i < proj.softObstacles.length; i++) s += shared(tmpRect, proj.softObstacles[i]);
+        const cCost = (s / area) * 15 + cost;
+        if (!best || cCost < best.cost) best = { cost: cCost, x, y };
       }
-    });
+    }, 4);
   }
-  const forced = !best;
+  let menHandsHit = false;
+  if (!best) {
+    // B1659 (3)(c) Pass 4: relax Tier 3 (men's hands) while keeping Tier 0 (faces), Tier 1 (held cards + holding hand),
+    // and Tier 2 (reaching/pressing hand + thing) strictly clear!
+    sweepGrid(bounds, (kx, ky, x, y, distCost) => {
+      if (best && distCost >= best.cost) return;
+      const cM = loadGridCell(kx, ky, x, y, 2);
+      if (cM < 0) return;
+      if (clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, false, BASE_MARGIN, false, false, false) && boxClearsFaces(x, y, cM)) {
+        const area = Math.max(1e-12, (tmpRect.x1 - tmpRect.x0) * (tmpRect.y1 - tmpRect.y0));
+        let m = 0;
+        for (let i = 0; i < proj.obstacles.length; i++) m += shared(tmpRect, proj.obstacles[i]);
+        let s = 0;
+        for (let i = 0; i < proj.softObstacles.length; i++) s += shared(tmpRect, proj.softObstacles[i]);
+        const cCost = (m / area) * 30 + (s / area) * 10 + distCost;
+        if (!best || cCost < best.cost) best = { cost: cCost, x, y };
+      }
+    }, 4);
+    if (best) menHandsHit = true;
+  }
+  const forced = !best || menHandsHit;
   if (!best) {
     // No free place: the one that covers least. Every place of the same grid is weighed by what the card
     // would lie over, as a share of the card's own area on the view.
@@ -916,7 +1287,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     const weigh = (x: number, y: number) => {
       const dx = Math.abs(x - wantX);
       const dy = y - wantY;
-      const farCost = (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy)) * t.forced.far;
+      const farCost = (dx * 1.25 + (dy > 0 ? dy * 1.4 : -dy)) * t.forced.far;
       if (best && farCost >= best.cost) return;
       const cM = capAt(x, y);
       const r = hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect);
@@ -928,6 +1299,8 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       const faceBoxNear = over(r, area, allFaces, faceBoxPad);
       const cardsOver = over(r, area, cardsList);
       const cardsNear = over(r, area, cardsList, margin);
+      const cardsHandOver = sumOver(r, area, proj.cardsHandObstacles);
+      const reachOver = sumOver(r, area, proj.reachObstacles);
       const takenOver = over(r, area, proj.taken);
       let cost =
         (outside > 1e-6 ? 5000 : 0) +
@@ -942,6 +1315,10 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         cardsOver * t.forced.cards +
         (cardsNear > 0 ? 150 : 0) +
         cardsNear * t.forced.cards +
+        (cardsHandOver > 0 ? 250 : 0) +
+        cardsHandOver * 200 +
+        (reachOver > 0 ? 180 : 0) +
+        reachOver * 120 +
         (takenOver > 0 ? 800 : 0) +
         takenOver * 400 +
         sumOver(r, area, proj.obstacles) * 30 +
@@ -958,14 +1335,39 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     const x1 = Math.max(0, bounds.x1 - halfW - margin);
     const y0 = Math.min(0, bounds.y0 + halfH + margin);
     const y1 = Math.max(0, bounds.y1 - halfH - margin);
-    for (let y = y0; y <= y1 + 1e-9; y += step) for (let x = x0; x <= x1 + 1e-9; x += step) weigh(x, y);
+    const coarseStep = step * 3;
+    for (let y = y0; y <= y1 + 1e-9; y += coarseStep) for (let x = x0; x <= x1 + 1e-9; x += coarseStep) weigh(x, y);
     weigh(Math.min(x1, Math.max(x0, wantX)), Math.min(y1, Math.max(y0, wantY)));
+    if (best) {
+      const bx = (best as { x: number; y: number }).x;
+      const by = (best as { x: number; y: number }).y;
+      const rx0 = Math.max(x0, bx - step * 2);
+      const rx1 = Math.min(x1, bx + step * 2);
+      const ry0 = Math.max(y0, by - step * 2);
+      const ry1 = Math.min(y1, by + step * 2);
+      for (let y = ry0; y <= ry1 + 1e-9; y += step) for (let x = rx0; x <= rx1 + 1e-9; x += step) weigh(x, y);
+    }
   }
   const found = best as unknown as { cost: number; x: number; y: number };
-  const capM = capAt(found.x, found.y);
-  const widthM = input.widthCaps * capM;
-  const heightM = input.heightCaps * capM;
-  const hung = hang(view, found.x, found.y, distanceM, widthM, heightM);
+  let finalDist = distanceM;
+  let capM = capAt(found.x, found.y);
+  let widthM = input.widthCaps * capM;
+  let heightM = input.heightCaps * capM;
+  let hung = hang(view, found.x, found.y, finalDist, widthM, heightM);
+  // B1677 (3) depth mend: pull plate forward along the exact same view ray whenever any corner/edge
+  // would stand behind the table or rail solid. Preserves 2D view rect and angular capDegrees identically.
+  if (input.distanceM === undefined) {
+    const hitT = minTableRailHitT(view.eye, { p: hung.p, q: hung.q, widthM, heightM }, 0.02);
+    if (hitT < 1) {
+      const pulled = Math.max(0.28, finalDist * hitT * 0.94);
+      const scale = pulled / finalDist;
+      finalDist = pulled;
+      capM *= scale;
+      widthM = input.widthCaps * capM;
+      heightM = input.heightCaps * capM;
+      hung = hang(view, found.x, found.y, finalDist, widthM, heightM);
+    }
+  }
   const rAxis = turn([1, 0, 0], hung.q);
   const uAxis = turn([0, 1, 0], hung.q);
   let minDeg = Infinity;
@@ -987,7 +1389,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     heightM,
     capM,
     capDegrees: minDeg,
-    distanceM,
+    distanceM: finalDist,
     atEdge: !inView,
     forced,
     softHit,
@@ -1026,4 +1428,38 @@ export const turnedTo = (eye: Vec3, p: Vec3, upHint: Vec3 = [0, 1, 0]): Quat => 
   let right = cross(upHint, facing);
   right = len(right) > 1e-6 ? unit(right) : [1, 0, 0];
   return quatOfAxes(right, cross(facing, right), facing);
+};
+
+let placerWarmedUp = false;
+/**
+ * B1710 (7): Warm up JIT compilation of the placer on synthetic inputs once while loading, before tick 0,
+ * without firing test place-call observers or mutating any world state.
+ */
+export const warmupPlacer = (c: ShowcaseConfig = config): void => {
+  if (placerWarmedUp) return;
+  placerWarmedUp = true;
+  const view = eyesView({ p: [0, 1.15, 0.72], q: [0, 0, 0, 1] }, c);
+  const spk: Box = { min: [-0.1, 1.15, -0.75], max: [0.1, 1.38, -0.55] };
+  const base: PlacerInput = {
+    view,
+    speaker: spk,
+    faces: [spk, { min: [-0.7, 1.15, -0.25], max: [-0.5, 1.38, -0.05] }, { min: [0.5, 1.15, -0.25], max: [0.7, 1.38, -0.05] }],
+    cardsHandObstacles: [{ min: [-0.12, 0.85, 0.32], max: [0.12, 1.0, 0.48] }],
+    reachObstacles: [{ min: [0.15, 0.78, 0.25], max: [0.28, 0.9, 0.38] }],
+    obstacles: [{ min: [-0.2, 0.8, -0.4], max: [0.2, 0.95, -0.2] }],
+    tableObstacles: [{ min: [-0.1, 0.74, -0.1], max: [0.1, 0.8, 0.1] }],
+    softObstacles: [{ min: [-0.35, 0.75, 0.45], max: [-0.22, 0.88, 0.58] }],
+    cards: { min: [-0.1, 0.85, 0.35], max: [0.1, 0.98, 0.45] },
+    taken: [],
+    textScale: 0.8,
+    widthCaps: 14,
+    heightCaps: 2.4,
+  };
+  for (let i = 0; i < 25; i++) {
+    const p1 = placeCaption(base, c);
+    stillGood(base, p1);
+    const p2 = placeCaption({ ...base, lastPlace: { p: p1.p } }, c);
+    stillGood(base, p2);
+    if (i < 5) placeCaption({ ...base, faces: [{ min: [-2, 0, -2], max: [2, 2.5, 0.4] }] }, c);
+  }
 };
