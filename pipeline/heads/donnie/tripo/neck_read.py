@@ -168,6 +168,10 @@ def main():
         if up.sum() and lo_.sum():
             mu, ml = col[up].mean(0), col[lo_].mean(0); r.update(tubesUpper10mmMeanRGB=[round(float(v), 1) for v in mu], filesLowest10mmMeanRGB=[round(float(v), 1) for v in ml],
                                                                  labDifference=round(float(np.linalg.norm(lab(mu) - lab(ml))), 2), labTube=[round(float(v), 1) for v in lab(mu)], labFile=[round(float(v), 1) for v in lab(ml)])
+        an = np.degrees(np.arctan2(rest[:, 0], rest[:, 2] + 92.0)); r['byAngleRoundTheNeck'] = []      # 0 = his front, +90 = his left; the lit luminance each side of the line
+        for a0 in range(-120, 120, 20):
+            ka = (an >= a0) & (an < a0 + 20); ku = up & ka; kl = lo_ & ka
+            if ku.sum() >= 8 and kl.sum() >= 8: r['byAngleRoundTheNeck'].append(dict(deg=[a0, a0 + 20], tubePx=int(ku.sum()), filePx=int(kl.sum()), tubeLum=round(float(lm[ku].mean()), 1), fileLum=round(float(lm[kl].mean()), 1), fileOverTube=round(float(lm[kl].mean() / max(lm[ku].mean(), 1e-6)), 3)))
         # the outline of the man's head and neck in the box: all of the head file's draws
         hm = (ib >= 0); hm[hm] = ishead[ib[hm]]
         right = np.array([np.nonzero(hm[y])[0].max() if hm[y].any() else np.nan for y in range(shp[0])]); left = np.array([np.nonzero(hm[y])[0].min() if hm[y].any() else np.nan for y in range(shp[0])])
@@ -179,6 +183,14 @@ def main():
         tr_, tl_ = teeth(right), teeth(left)
         sdm = np.full(shp, np.nan); sdm[ys, xs] = sd
         line = np.array([np.nonzero((sdm[:-1, x] > 0) & (sdm[1:, x] <= 0))[0].min() if ((sdm[:-1, x] > 0) & (sdm[1:, x] <= 0)).any() else np.nan for x in range(shp[1])]); tn = teeth(line)   # the first row, from above, where paint turns to fill
+        # the seam as the seat sees it: per column on the line, the lit luminance's step between the two px above and the two px under it (all four on the head's own skin)
+        st = []
+        for x in range(shp[1]):
+            if np.isfinite(line[x]):
+                yl = int(line[x])
+                if yl - 1 >= 0 and yl + 3 < shp[0] and np.isfinite(sdm[yl - 1:yl + 4, x]).all(): st.append(abs(lum[yl - 1:yl + 1, x].mean() - lum[yl + 2:yl + 4, x].mean()))
+        st = np.array(st)
+        if len(st): r['stepAcrossTheLine'] = dict(columns=int(len(st)), median=round(float(np.median(st)), 1), q90=round(float(np.quantile(st, 0.9)), 1), most=round(float(st.max()), 1), columnsOver10Levels=int((st > 10).sum()), what='levels of 255, per column: the mean of the two px above the line less the mean of the two px under it')
         def worst(tt, axis0):
             i = int(np.argmax(tt)); return dict(px=round(float(tt[i]), 2), at=int(i + axis0), over1px=int((tt > 1).sum()))
         r.update(outlineAtTheViewersRight=dict(rows=int(np.isfinite(right).sum()), mostTooth=worst(tr_, y0)), outlineAtTheViewersLeft=dict(rows=int(np.isfinite(left).sum()), mostTooth=worst(tl_, y0)),
@@ -193,6 +205,7 @@ def main():
                 if np.isfinite(line[x]):
                     q = rp[int(line[x]), x]; tr['line'].append([x + x0, int(line[x]) + y0, round(float(tn[x]), 2)] + ([round(float(v), 1) for v in q] if np.isfinite(q[0]) else []))
             json.dump(tr, open(opt['--trace'] + '.' + pose + '.json', 'w'))
+            np.savez_compressed(opt['--trace'] + '.' + pose + '.npz', ys=ys + y0, xs=xs + x0, tx=tx, ty=ty, sd=sd, lum=lm, rest=rest, row=trow[k])   # every px of the head's own skin: its texel, its distance to the line, its rest place, its triangle's row
         rows.append(r)
         if maps:
             M = (still * 0.45).astype(np.uint8); mm = np.zeros(shp + (3,), np.uint8); has = np.zeros(shp, bool)
