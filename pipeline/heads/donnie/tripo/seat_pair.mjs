@@ -19,9 +19,9 @@
 // strength of nothing, in this tool's copy of the page only (no file of the checkout changes); the record says so. For the pair with and
 // without the point (B1230 (5) (v)). --mark-backs MATERIAL: a counting picture and no proof: every fragment of that material which the
 // page itself draws from its back (gl_FrontFacing false) comes out pure green; the record says so.
-// --eyes-at-rest: the turn the game's look gives the two eyeballs at that frame is dropped while the still is drawn (src/faces/head.ts sets
-// each ball to its rest turn times the look's; the look's part is left out), so the balls stand as the file has them, as his file's painted
-// eyes do. Each record carries the turn of each ball from its node's own axes as it was drawn, in degrees.
+// --eyes-at-rest: the turn the game's look gives the two eyeballs at that frame is dropped while the still is drawn: each ball is stood at
+// its node's own turn in the head file and what src/faces/head.ts writes to it while the still is drawn (the look's turn times the rest
+// turn) is dropped, so the balls stand as the file has them, as his file's painted eyes do. Each record carries the turn of each ball from its node's own axes as it was drawn, in degrees.
 // --also-without-balls: a second still of each face with the two eyeballs not drawn, NAME.noballs.png, for reading only: where the two
 // stills differ the ball is seen (eye_bar.py reads the opening and the rims from it). It is not a proof picture.
 // The page server is started with --bypass-lock so a film run and a rough run can stand in one checkout at the same time.
@@ -46,6 +46,8 @@ const fov = Number(flag("fov", "17"));
 const format = flag("format", null) ? flag("format", null).split(",").map(Number) : null;
 const noEyePoint = process.argv.includes("--no-eye-point");
 const eyesAtRest = process.argv.includes("--eyes-at-rest");
+// each named node's own turn in a head file (its rotation, or none): what --eyes-at-rest stands the balls at
+const restTurnsOf = (f) => { const b = fs.readFileSync(f); const j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString("utf8")); const o = {}; for (const nd of j.nodes ?? []) if (nd.name) o[nd.name] = nd.rotation ?? [0, 0, 0, 1]; return o; };
 const alsoNoBalls = process.argv.includes("--also-without-balls");
 const markBacks = flag("mark-backs", null);
 const wall = process.argv.includes("--wall"); // NOT A PROOF: every draw that is not under donnie_head_mount is hidden and the scene's background is pure magenta, so a px of the wall inside the head's outline is a px where the eye goes through the head's file
@@ -123,7 +125,7 @@ try {
       root.background = new T.Color(1, 0, 1); root.environment = root.environment; return { drawsHidden: hidden, background: "1,0,1 linear", rootIsScene: !!root.isScene };
     }) : null;
     for (const [fname, shapes] of Object.entries(faces)) {
-      const r = await page.evaluate(({ shapes, eyesAtRest, alsoNoBalls, markBacks }) => {
+      const r = await page.evaluate(({ shapes, eyesAtRest, alsoNoBalls, markBacks, ballRest }) => {
         const mount = window.__WORLD_ROOT.getObjectByName("donnie_head_mount"); if (!mount) throw new Error("no donnie_head_mount");
         const marked = [];
         if (markBacks) mount.traverse((o) => {
@@ -133,7 +135,7 @@ try {
           const key = o.material.customProgramCacheKey; o.material.customProgramCacheKey = function () { return (key ? key.call(this) : "") + "|backsMarked"; }; o.material.needsUpdate = true;
         });
         const balls = ["eyeball_L", "eyeball_R"].map((n) => mount.getObjectByName(n)).filter(Boolean);
-        if (eyesAtRest) for (const b of balls) b.quaternion.multiply = function () { return this; };
+        if (eyesAtRest) for (const b of balls) { const q = (ballRest && ballRest[b.name]) || [0, 0, 0, 1]; b.quaternion.set(q[0], q[1], q[2], q[3]); b.quaternion.copy = function () { return this; }; b.quaternion.multiply = function () { return this; }; }
         const meshes = []; mount.traverse((o) => { if (o.isMesh && o.visible) meshes.push(o); });
         const kept = meshes.map((m) => (m.morphTargetInfluences ? m.morphTargetInfluences.slice() : null)); const set = {}; const names = new Set();
         for (const m of meshes) if (m.morphTargetDictionary) for (const [k, i] of Object.entries(m.morphTargetDictionary)) { names.add(k); m.morphTargetInfluences[i] = shapes[k] ?? 0; if (shapes[k]) set[k] = (set[k] ?? 0) + 1; }
@@ -143,11 +145,11 @@ try {
         const T = window.__THREE_REF; const ballsTurnDeg = {};
         let urlNoBalls = null;
         if (alsoNoBalls) { for (const b of balls) b.visible = false; urlNoBalls = window.vrPoker.still("eyes", 33); for (const b of balls) b.visible = true; }
-        for (const b of balls) { const f = new T.Vector3(0, 0, 1).applyQuaternion(b.quaternion); ballsTurnDeg[b.name] = { toHisLeft: +((Math.atan2(f.x, f.z) * 180) / Math.PI).toFixed(2), up: +((Math.asin(f.y) * 180) / Math.PI).toFixed(2) }; if (eyesAtRest) delete b.quaternion.multiply; }
+        for (const b of balls) { const f = new T.Vector3(0, 0, 1).applyQuaternion(b.quaternion); ballsTurnDeg[b.name] = { toHisLeft: +((Math.atan2(f.x, f.z) * 180) / Math.PI).toFixed(2), up: +((Math.asin(f.y) * 180) / Math.PI).toFixed(2) }; if (eyesAtRest) { delete b.quaternion.multiply; delete b.quaternion.copy; } }
         meshes.forEach((m, i) => { m.morphTargetInfluences = real[i]; if (kept[i]) for (let k = 0; k < kept[i].length; k++) m.morphTargetInfluences[k] = kept[i][k]; });
         const cost = window.vrPoker.stats ? window.vrPoker.stats() : null;
         return { url, urlNoBalls, ballsTurnDeg, marked, materials: meshes.map((m) => ({ draw: m.name, material: m.material.name, kind: m.material.type, side: m.material.side, specularIntensity: m.material.specularIntensity ?? null })), programsAfterTheStill: cost ? cost.programs : null, callsOfTheStill: cost ? cost.calls : null, draws: meshes.map((m) => m.name), drawsThatTookEachShape: set, shapeNamesOnTheHead: names.size, askedAndNotOnTheHead: Object.keys(shapes).filter((k) => shapes[k] && !names.has(k)) };
-      }, { shapes, eyesAtRest, alsoNoBalls, markBacks });
+      }, { shapes, eyesAtRest, alsoNoBalls, markBacks, ballRest: eyesAtRest ? restTurnsOf(file) : null });
       const f = `${out}/${name}.${tier}.${fname}.png`; fs.writeFileSync(f, pngOf(r.url));
       if (r.urlNoBalls) fs.writeFileSync(`${out}/${name}.${tier}.${fname}.noballs.png`, pngOf(r.urlNoBalls));
       record(f, { head: { file, sha256: sha(file), bytes: fs.statSync(file).size, howItStands: "answered to the page's own request for /assets/men/donnie-head." + tier + ".glb", timesAsked: served }, face: { name: fname, shapes }, wall: walled ? { notAProof: "every draw that is not under donnie_head_mount is hidden and the background is magenta", ...walled } : null, eyeballs: { look: eyesAtRest ? "the game's look dropped for the still: the balls as the file has them" : "as the game's look turns them at that frame", turnFromTheNodesOwnAxesDeg: r.ballsTurnDeg }, draws: r.draws, materialsOfTheHeadsDraws: r.materials, programsOfThePageAfterTheStill: r.programsAfterTheStill, callsOfTheStill: r.callsOfTheStill, drawsThatTookEachShape: r.drawsThatTookEachShape, shapeNamesOnTheHead: r.shapeNamesOnTheHead, askedAndNotOnTheHead: r.askedAndNotOnTheHead, lights, pageErrors: errors });
