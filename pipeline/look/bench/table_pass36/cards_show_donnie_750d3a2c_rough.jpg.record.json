@@ -1,0 +1,426 @@
+{
+  "commit": "750d3a2ce49b421fda0730570b0df500b2c1a1e7",
+  "parents": [
+    "d892edf073af992f4e43d3ebb709c7b8446dfa20",
+    "7a1215c3e89f2af7ff35519ae25d1c8b4a700247"
+  ],
+  "caption": "Drawn on a scratch merge (never pushed) of the table's 7a1215c3e89f2af7ff35519ae25d1c8b4a700247 onto the heads' branch origin agent/tripo-heads-in-game at d892edf073af992f4e43d3ebb709c7b8446dfa20. The night of seed 5, the sound's list read. The two men who turn their cards over in their row at the show in the nights of seeds 2, 5 and 9 are Donnie and Vince; Sal has no such turn there, nor in the nights of seeds 1, 3, 4, 6, 7, 8 and 10 to 15.",
+  "what": "Donnie's cards turned face up where they lie in his row, from the seat at 3 times: one picture a tick, each cut to (340, 210, 940, 510) of the 1280x720 picture, tiled 5 to a row",
+  "tier": "rough",
+  "seed": 5,
+  "preset": "night.first",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      0.255,
+      0.7419499999999998,
+      -0.095
+    ],
+    "fov": 26.27556255681157
+  },
+  "ticks": [
+    52320,
+    52321,
+    52322,
+    52323,
+    52324,
+    52325,
+    52326,
+    52327,
+    52328,
+    52329,
+    52330
+  ],
+  "cards": {
+    "52320": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": false,
+        "showUp": null
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": false,
+        "showUp": null
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": false,
+        "showUp": null
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": false,
+        "showUp": null
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": false,
+        "showUp": null
+      }
+    ],
+    "52321": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 1
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 1
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 1
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 1
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 1
+      }
+    ],
+    "52322": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 2
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 2
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 2
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 2
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 2
+      }
+    ],
+    "52323": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 3
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 3
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 3
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 3
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 3
+      }
+    ],
+    "52324": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 4
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 4
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 4
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 4
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 4
+      }
+    ],
+    "52325": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 5
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 5
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 5
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 5
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 5
+      }
+    ],
+    "52326": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 6
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 6
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 6
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 6
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": 6
+      }
+    ],
+    "52327": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      }
+    ],
+    "52328": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      }
+    ],
+    "52329": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      }
+    ],
+    "52330": [
+      {
+        "id": "card.22",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.31",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.34",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.42",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      },
+      {
+        "id": "card.45",
+        "spot": "row",
+        "faceUp": true,
+        "showUp": null
+      }
+    ]
+  },
+  "renderer": null,
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "made": "Dec 5, 2026, 5:43 PM MT",
+  "jpegQuality": 90,
+  "size": [
+    3096,
+    1066
+  ],
+  "sha256": "af020fbde8ce72461fa17234675264037e31dd2491d6ebe40acce27051c5da4f",
+  "picturesSha256": {
+    "donnie_750d3a2c_tick52320_rough.png": "a5d1670fe3b460d9d89f1e6024a4bfa51d82f12ddabf22280e35fc5c931ae327",
+    "donnie_750d3a2c_tick52321_rough.png": "d29f02ba3bd948f2d80ec84e15af5ddb846b744fc9536722f75d6162e83664e3",
+    "donnie_750d3a2c_tick52322_rough.png": "6b9068c20ba93d0588c44f274171a9a4b4cd4b8e11f409c83a5272257510d27e",
+    "donnie_750d3a2c_tick52323_rough.png": "cdb41440fb20c53b149f8aaee7436f4fab39e96687cf248f96d2c448d90ec7d5",
+    "donnie_750d3a2c_tick52324_rough.png": "356534f34af7851bde75c80fde51cbecb2f8d91969bbd389ffddca1acb04f2b7",
+    "donnie_750d3a2c_tick52325_rough.png": "0c48170a5aad080fb5d745ed066fb3df15aa05d0487739ce93cfb451435303fe",
+    "donnie_750d3a2c_tick52326_rough.png": "b97c06ed6a9714691a1a10eafc6a64a76aa19b40ba8871e85789d0f11a181697",
+    "donnie_750d3a2c_tick52327_rough.png": "3b3c35eac2821fc595a3963dbd847fc5d151bcdf8373a0a27e5f865ec5269f3a",
+    "donnie_750d3a2c_tick52328_rough.png": "88c9c0c13c0d0251f27acc7474e03b5ad4694713c71c001b30db56fb0ebd75c3",
+    "donnie_750d3a2c_tick52329_rough.png": "88c9c0c13c0d0251f27acc7474e03b5ad4694713c71c001b30db56fb0ebd75c3",
+    "donnie_750d3a2c_tick52330_rough.png": "88c9c0c13c0d0251f27acc7474e03b5ad4694713c71c001b30db56fb0ebd75c3"
+  },
+  "tools": [
+    "pipeline/look/bench/table_pass36/showturn.mjs",
+    "pipeline/look/bench/table_pass36/sheets.py"
+  ]
+}
