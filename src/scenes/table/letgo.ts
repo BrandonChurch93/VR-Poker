@@ -410,24 +410,35 @@ const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat
   return null;
 };
 /**
+ * How clear of what stands, of the two cards of words and of the fan's row a thing is laid where the hand asks
+ * (the lead's B1603 (2), Dec 6, 2026: "the bar stands at 5 mm clear, as B1545 (3) says"). The number's one place.
+ */
+export const LAY_CLEAR_M = 0.005;
+/**
  * FOR THE HAND THAT LAYS A THING DOWN (the lead's B1545, 3, Dec 6, 2026): "A thing laid down where another
  * stands is laid at the nearest free place beside it, and the standing thing moves 0 mm."
  * `laidAt(at, asked)` gives the laid thing (or the cards of the row) as it would lie with its middle at `at`,
  * or null where nothing is laid. A place is free when, laid there,
- *   - each outline is REST_CLEAR_M (3.0 mm) clear of every STANDING thing on the table: a thing that is not
- *     flat, not held and not in `except`;
- *   - each is 3.0 mm clear of the ranking card and the house card, outline to outline as things.ts reads it
+ *   - each outline is LAY_CLEAR_M (5 mm) clear of every STANDING thing on the table: a thing that is not
+ *     flat, not held and not in `except`, and of every outline of `keptFree` (the fan's row, B1603, 4);
+ *   - each is 5 mm clear of the ranking card and the house card, outline to outline as things.ts reads it
  *     where a thing goes off a card (no thing ends at rest over either: a row of cards laid over the house
  *     card slides apart, each card its own way); one of those two cards laid is clear by its sides of EVERY
  *     thing (clearOfCard), as it is where it goes off a thing.
  * What else lies flat (a card, a bill, a stack) and the fixed places (the pot, the card places) do not bar it:
- * money is bet into the pot and a stack is laid on a stack. The asked place itself is the answer when it is
- * free. Else the nearest free place wholly on the felt: rings about the asked place, 1 mm apart, read at
+ * money is bet into the pot and a stack is laid on a stack. A free place is wholly on the felt, the asked place
+ * too (B1606, 3: a thing let go with its middle on the felt and a corner over the rail lay there, and one let
+ * go over the rail lay on the rail). The asked place itself is the answer when it is free. Else the nearest
+ * free place: rings about the asked place, 1 mm apart, read at
  * points no more than 1 mm apart along the ring from the heading +x on; the first free point is the answer.
  * null when no ring has one.
  */
-export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat): Flat | null => {
+export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat, keptFree: readonly Flat[][] = []): Flat | null => {
   const standing: Blocker[] = [];
+  for (const poly of keptFree) {
+    const c: Flat = [poly.reduce((s, p) => s + p[0], 0) / poly.length, poly.reduce((s, p) => s + p[1], 0) / poly.length];
+    standing.push({ what: "kept free", poly: [...poly], c, r: Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) });
+  }
   const low: { card: Thing; r: number }[] = [];
   const every: { g: Thing; kind: ReturnType<typeof kindOf>; r: number }[] = [];
   for (const g of list) {
@@ -451,18 +462,18 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       let r = 0;
       for (const p of poly) {
         r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
-        if (!asked && Math.hypot(p[0], p[1]) > TABLE.feltRadius - LET_GO.edgeM) return false;
+        if (Math.hypot(p[0], p[1]) > TABLE.feltRadius - (asked ? 0 : LET_GO.edgeM)) return false;
       }
-      if (leastGapTo(poly, c, r, standing, REST_CLEAR_M) < REST_CLEAR_M) return false;
+      if (leastGapTo(poly, c, r, standing, LAY_CLEAR_M) < LAY_CLEAR_M) return false;
       if (isLow(t.kind)) {
         for (const e of every) {
-          if (Math.hypot(e.g.p[0] - c[0], e.g.p[2] - c[1]) > r + e.r + 2 * REST_CLEAR_M) continue;
-          if (!clearOfCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2])) return false;
+          if (Math.hypot(e.g.p[0] - c[0], e.g.p[2] - c[1]) > r + e.r + 2 * LAY_CLEAR_M) continue;
+          if (!clearOfCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], LAY_CLEAR_M)) return false;
         }
       } else {
         for (const l of low) {
-          if (Math.hypot(l.card.p[0] - c[0], l.card.p[2] - c[1]) > r + l.r + 2 * REST_CLEAR_M) continue;
-          if (!clearOfCard(l.card, l.card.p[0], l.card.p[2], t, kind, c[0], c[1]) && gapToCard(l.card, t, kind, c[0], c[1]) < REST_CLEAR_M) return false;
+          if (Math.hypot(l.card.p[0] - c[0], l.card.p[2] - c[1]) > r + l.r + 2 * LAY_CLEAR_M) continue;
+          if (!clearOfCard(l.card, l.card.p[0], l.card.p[2], t, kind, c[0], c[1], LAY_CLEAR_M) && gapToCard(l.card, t, kind, c[0], c[1]) < LAY_CLEAR_M) return false;
         }
       }
     }

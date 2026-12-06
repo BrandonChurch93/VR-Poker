@@ -287,8 +287,10 @@ const fanPlaces = (cards: readonly Thing[], mid: Flat): Flat[] => {
 /**
  * FOR THE HAND THAT LAYS A THING DOWN (the lead's B1545, 3): where the thing `id`, asked for the place `at`
  * (x, z on the table), is to be laid so that no standing thing moves and the laid thing stays: `at` itself
- * when it is free, else the nearest free place beside what stands there (letgo.ts, freeBesideStanding: 3.0 mm
- * clear of every standing thing and of the two cards of words, wholly on the felt). FAN_ID stands for the
+ * when it is free, else the nearest free place beside what stands there (letgo.ts, freeBesideStanding:
+ * LAY_CLEAR_M, 5 mm, clear of every standing thing and of the two cards of words, wholly on the felt; an asked
+ * place not wholly on the felt is not free, B1606, 3). The fan's row (fanRowOutline) with 5 mm about it is
+ * kept free of every thing but the fan (B1603, 4: "The row is kept free instead"). FAN_ID stands for the
  * player's cards as one: `at` is the row's middle, the cards are counted where release lays them, and an
  * answer that is not `at` says the row asked for is not free. (No place is offered within FAN_ROW_EDGE_M of
  * the ring about his own row where release changes from his row's places to a row about the middle.)
@@ -296,6 +298,27 @@ const fanPlaces = (cards: readonly Thing[], mid: Flat): Flat[] => {
  * Nothing is remembered and nothing is moved by this. null: no such thing, or no free place on the felt.
  */
 const FAN_ROW_EDGE_M = 0.005;
+/**
+ * The fan's row seen from above (the lead's B1603, 4: "The row is kept free instead"): the one rectangle about
+ * the player's five card places, the cards lying as release lays them.
+ */
+export const fanRowOutline = (): Flat[] => {
+  const own = ROWS.You;
+  const len = Math.hypot(own.step[0], own.step[1]);
+  const u: Flat = [own.step[0] / len, own.step[1] / len];
+  const v: Flat = [-u[1], u[0]];
+  const card: Thing = { id: "", kind: "card", p: [0, TABLE.feltY, 0], q: qLying(own.yaw), v: [0, 0, 0], w: [0, 0, 0], where: "table", heldBy: null, asleep: true, data: {} } as Thing;
+  let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+  for (let slot = 0; slot < 5; slot++) {
+    const at = rowPlace("You", slot);
+    for (const p of footprintOf({ ...card, p: [at[0], TABLE.feltY, at[1]] })) {
+      const a = p[0] * u[0] + p[1] * u[1];
+      const b = p[0] * v[0] + p[1] * v[1];
+      u0 = Math.min(u0, a); u1 = Math.max(u1, a); v0 = Math.min(v0, b); v1 = Math.max(v1, b);
+    }
+  }
+  return [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([a, b]): Flat => [a! * u[0] + b! * v[0], a! * u[1] + b! * v[1]]);
+};
 export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [number, number]): [number, number] | null => {
   if (id === FAN_ID) {
     const held = playersFan(things);
@@ -312,7 +335,7 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
   if (!t) return null;
   const q = qLying(yawOf(t.q));
   const laid = (mid: Flat): Thing[] => [{ ...t, p: [mid[0], t.p[1], mid[1]], q, data: { ...t.data, tip: false } }];
-  return freeBesideStanding(things.list, new Set([t.id]), laid, [at[0], at[1]]);
+  return freeBesideStanding(things.list, new Set([t.id]), laid, [at[0], at[1]], [fanRowOutline()]);
 };
 
 /**

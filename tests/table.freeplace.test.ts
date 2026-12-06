@@ -3,8 +3,10 @@
  * is laid at the nearest free place beside it, and the standing thing moves 0 mm."
  *
  * The hand chooses the place; the table says where the laid thing is set: `freePlaceNear(things, id, [x, z])`
- * gives the asked place itself when it is free, else the nearest place where the thing's outline is 3.0 mm
- * clear of every standing thing and wholly on the felt. FAN_ID stands for the player's cards as one.
+ * gives the asked place itself when it is free, else the nearest place where the thing's outline is LAY_CLEAR_M
+ * (5 mm, the lead's B1603 (2): "the bar stands at 5 mm clear") clear of every standing thing and wholly on the
+ * felt. FAN_ID stands for the player's cards as one. The fan's row is kept free of every other thing (B1603, 4)
+ * and no answer lies partly off the felt (B1606, 3).
  * The rows lay the thing by the table's own hold, carry and release, in a world of the night's first tick,
  * and read how far each standing thing moved. Nothing is drawn. The numbers the rows print are read from the
  * run (MEASURED), in Node, not in a headset.
@@ -15,7 +17,7 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing, type ThingsSlice, type Vec3, type World } from "../src/core/world";
 import type { Card, SeatName } from "../src/game/events";
 import {
-  FAN_ID, HAND, REST_CLEAR_M, ROWS, SEAT_NAMES, TABLE, cardOfThing, carry, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, hasKind, hold, kindOf, moneyOf,
+  FAN_ID, HAND, LAY_CLEAR_M, ROWS, fanRowOutline, SEAT_NAMES, TABLE, cardOfThing, carry, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, hasKind, hold, kindOf, moneyOf,
   qLying, release, spotOf, system, thingById, yawOf,
 } from "../src/scenes/table";
 
@@ -68,10 +70,11 @@ const gapAt = (things: ThingsSlice, t: Thing, at: Flat, others: Flat[][] = barri
   const poly = footprintOf({ ...t, p: [at[0], t.p[1], at[1]], q: qLying(yawOf(t.q)) });
   return Math.min(...others.map((o) => gapBetween(poly, o))) * 1000;
 };
-/** The nearest free place by a reading of its own: 360 headings from `at`, each walked out in steps of 0.5 mm to its first free point. */
+/** The nearest free place by a reading of its own: 360 headings from `at`, each walked out in steps of 0.5 mm to its first free point (the fan's row is kept free: B1603, 4). */
 const nearestByRays = (things: ThingsSlice, t: Thing, at: Flat): number => {
   const reach = Math.hypot(...kindOf(t.kind).size) / 2 + 0.25;
   const others = barring(things).filter((g) => g !== t && Math.hypot(g.p[0] - at[0], g.p[2] - at[1]) < reach + 0.2).map((g) => footprintOf(g));
+  others.push(fanRowOutline());
   let least = 0.25;
   for (let h = 0; h < 360; h++) {
     const a = (h / 360) * 2 * Math.PI;
@@ -79,14 +82,16 @@ const nearestByRays = (things: ThingsSlice, t: Thing, at: Flat): number => {
       const p: Flat = [at[0] + d * Math.cos(a), at[1] + d * Math.sin(a)];
       const poly = footprintOf({ ...t, p: [p[0], t.p[1], p[1]], q: qLying(yawOf(t.q)) });
       if (poly.some((c) => Math.hypot(c[0], c[1]) > TABLE.feltRadius)) continue;
-      if (gapAt(things, t, p, others) >= REST_CLEAR_M * 1000) { least = d; break; }
+      if (gapAt(things, t, p, others) >= LAY_CLEAR_M * 1000) { least = d; break; }
     }
   }
   return least * 1000;
 };
 /** The left hand takes the thing, carries it over `at` 60 mm over the felt, lets go with no speed; `ticks` more are stepped. */
 const layAt = (n: ReturnType<typeof makeWorld>, id: string, at: Flat, ticks = 240): void => {
-  const grip = (y: number) => ({ p: [at[0], y, at[1]] as Vec3, q: FLAT_Q });
+  // The hand holds the thing turned as it lay (the call counts it "turned about the upright axis as it is now").
+  const turned: Quat = id === FAN_ID ? FLAT_Q : [...(thingById(n.things, id)?.q ?? FLAT_Q)] as Quat;
+  const grip = (y: number) => ({ p: [at[0], y, at[1]] as Vec3, q: turned });
   setHand(n.world, "left", grip(TABLE.feltY + 0.2).p, id);
   expect(hold(n.things, id, "left", grip(TABLE.feltY + 0.2)), `the left hand takes ${id}`).toBe(true);
   n.step(1);
@@ -119,7 +124,7 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
 
         const n = makeWorld(seed);
         const stack = moneyOf(n.things, "You").find((t) => t.kind === "stack")!;
-        expect(gapAt(n.things, stack, c.at), "the asked place is taken").toBeLessThan(REST_CLEAR_M * 1000);
+        expect(gapAt(n.things, stack, c.at), "the asked place is taken").toBeLessThan(LAY_CLEAR_M * 1000);
         const answer = freePlaceNear(n.things, stack.id, c.at)!;
         expect(answer, "an answer").not.toBeNull();
         const far = Math.hypot(answer[0] - c.at[0], answer[1] - c.at[1]) * 1000;
@@ -127,7 +132,7 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
         // The reading by rays is the same in each night (the things lie the same at the night's start): read once.
         rays ??= nearestByRays(n.things, stack, c.at);
         expect(far, "the answer is not the asked place").toBeGreaterThan(0);
-        expect(gap, "the answer is 3.0 mm clear of every standing thing and of the two cards of words").toBeGreaterThanOrEqual(REST_CLEAR_M * 1000 - 1e-6);
+        expect(gap, "the answer is 5 mm clear of every standing thing and of the two cards of words").toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
         expect(far, "and no farther from the asked place than the nearest free place read by rays, to 1 mm").toBeLessThanOrEqual(rays + 1);
         const again = freePlaceNear(n.things, stack.id, answer)!;
         expect(again, "asked again for the answer, the answer is itself").toEqual(answer);
@@ -146,22 +151,31 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
     });
   }
 
-  it("a free place asked for is the answer itself; what lies flat and the fixed places do not bar it (a stack into the pot, a stack onto his other stacks); the house card does", () => {
+  it("a free place asked for is the answer itself; what lies flat and the fixed places do not bar it (a stack into the pot, a stack onto his other stacks, beside the roll that stands there); the house card does", () => {
     const n = makeWorld(1987);
     const money = moneyOf(n.things, "You").filter((t) => t.kind === "stack");
     const stack = money[0]!;
     const other = money.find((t) => Math.hypot(t.p[0] - stack.p[0], t.p[2] - stack.p[2]) > 0.03)!;
     const house = n.things.list.find((t) => t.kind === "house_card")!;
-    const free: Flat[] = [[0, 0.02], [other.p[0], other.p[2]], [-0.02, 0.4]];
+    // His other stack's place, with this stack's own turn, is 4.96 mm from his roll, which stands: under 5 mm.
+    // The answer there is the nearest free place, no more than the search's 1 mm beside it, on his other stack.
+    const onOther: Flat = [other.p[0], other.p[2]];
+    const beside = freePlaceNear(n.things, stack.id, onOther)!;
+    const besideMm = Math.hypot(beside[0] - onOther[0], beside[1] - onOther[1]) * 1000;
+    console.log(`a stack asked onto his other stack's place: ${gapAt(n.things, stack, onOther).toFixed(2)} mm from what stands there; the answer is ${besideMm.toFixed(2)} mm beside it and ${gapAt(n.things, stack, beside).toFixed(2)} mm clear`);
+    expect(besideMm).toBeLessThanOrEqual(1 + 1e-6);
+    expect(gapAt(n.things, stack, beside)).toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
+    expect(gapBetween(footprintOf({ ...stack, p: [beside[0], stack.p[1], beside[1]], q: qLying(yawOf(stack.q)) }), footprintOf(other)), "it lies on his other stack").toBe(0);
+    const free: Flat[] = [[0, 0.02], [0.15, 0.02]];
     for (const at of free) {
-      expect(gapAt(n.things, stack, at), `(${at[0]}, ${at[1]}) is clear of what stands and of the two cards`).toBeGreaterThanOrEqual(REST_CLEAR_M * 1000);
+      expect(gapAt(n.things, stack, at), `(${at[0]}, ${at[1]}) is clear of what stands and of the two cards`).toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000);
       expect(freePlaceNear(n.things, stack.id, at), `(${at[0]}, ${at[1]})`).toEqual(at);
     }
     const on: Flat = [house.p[0], house.p[2]];
     const off = freePlaceNear(n.things, stack.id, on)!;
     const far = Math.hypot(off[0] - on[0], off[1] - on[1]) * 1000;
     const rays = nearestByRays(n.things, stack, on);
-    expect(gapAt(n.things, stack, off), "asked onto the house card: the answer is 3.0 mm clear of it").toBeGreaterThanOrEqual(REST_CLEAR_M * 1000 - 1e-6);
+    expect(gapAt(n.things, stack, off), "asked onto the house card: the answer is 5 mm clear of it").toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
     expect(far).toBeLessThanOrEqual(rays + 1);
     const before = placesOf(barring(n.things));
     layAt(n, stack.id, off);
@@ -187,7 +201,7 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
       const far = Math.hypot(answer[0] - at[0], answer[1] - at[1]) * 1000;
       const gap = gapAt(n.things, t, answer);
       const rays = nearestByRays(n.things, t, at);
-      expect(gap).toBeGreaterThanOrEqual(REST_CLEAR_M * 1000 - 1e-6);
+      expect(gap).toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
       expect(far).toBeLessThanOrEqual(rays + 1);
       lines.push(`${t.id} asked for the ${target}'s middle: answer ${far.toFixed(2)} mm from it (by rays ${rays.toFixed(2)}), ${gap.toFixed(2)} mm clear`);
     }
@@ -234,7 +248,98 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
     const off = Math.hypot(midNow[0] - answer[0], midNow[1] - answer[1]) * 1000;
     console.log(`the fan asked for its own row's middle with the glass standing there: answer (${answer[0].toFixed(4)}, ${answer[1].toFixed(4)}), ${far.toFixed(2)} mm from the row's middle; laid there the row's middle lies ${off.toFixed(2)} mm from the answer, the cards' least gap to a standing thing or a card of words ${gap.toFixed(2)} mm, the thing that moved the most moved ${moved.mm.toFixed(3)} mm`);
     expect(moved.mm, `${moved.id} moved`).toBe(0);
-    expect(gap).toBeGreaterThanOrEqual(REST_CLEAR_M * 1000 - 1e-6);
+    expect(gap).toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
     expect(off).toBeLessThanOrEqual(1);
+  });
+  it("the number is 5 mm and stands in one place (B1603, 2)", () => {
+    expect(LAY_CLEAR_M).toBe(0.005);
+  });
+
+  // One row for each kind of thing on the table (B1603, 4): asked for the row's middle, the answer lies outside the row.
+  const KINDS = [...new Set(makeWorld(1987).things.list.filter((t) => hasKind(t.kind) && t.where === "table" && t.heldBy === null).map((t) => t.kind))].sort();
+  it("the kinds of thing on the table are the 18 the rows below ask with", () => {
+    expect(KINDS.length).toBe(18);
+  });
+  for (const kind of KINDS) {
+    it(`the fan's row is kept free (B1603, 4): a ${kind} asked for the row's middle is answered outside the row with 5 mm about it`, () => {
+      const row = fanRowOutline();
+      const mid: Flat = [ROWS.You.at[0], ROWS.You.at[1]];
+      const n = makeWorld(1987);
+      const t = n.things.list.find((g) => g.kind === kind && g.where === "table" && g.heldBy === null)!;
+      const answer = freePlaceNear(n.things, t.id, mid);
+      expect(answer, "an answer").not.toBeNull();
+      const laid: Thing = { ...t, p: [answer![0], t.p[1], answer![1]], q: qLying(yawOf(t.q)), data: { ...t.data, tip: false } };
+      const gap = gapBetween(footprintOf(laid), row) * 1000;
+      console.log(`${kind} (${t.id}) asked for the row's middle: the answer lies ${(Math.hypot(answer![0] - mid[0], answer![1] - mid[1]) * 1000).toFixed(1)} mm from it, ${gap.toFixed(2)} mm outside the row`);
+      expect(gap).toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
+    });
+  }
+
+  it("the house card can still bar the row where the flat of the hand has shoved it: within 5 mm of the row the fan is answered another place (B1606, 2)", () => {
+    const n = makeWorld(1987, true);
+    const things = n.things;
+    const mid: Flat = [ROWS.You.at[0], ROWS.You.at[1]];
+    const row = fanRowOutline();
+    const house = things.list.find((t) => t.kind === "house_card")!;
+    const home: Vec3 = [...house.p];
+    const grip = { p: [0.05, TABLE.feltY + 0.3, 0.45] as Vec3, q: FLAT_Q };
+    setHand(n.world, "left", grip.p, FAN_ID);
+    expect(hold(things, FAN_ID, "left", grip)).toBe(true);
+    n.step(2);
+    const atHome = gapBetween(footprintOf(house), row) * 1000;
+    expect(freePlaceNear(things, FAN_ID, mid), "the fan is answered its own row; the house card at its place does not bar it").toEqual(mid);
+    let first = -1;
+    for (let mm = 0; mm <= 40 && first < 0; mm++) {
+      house.p = [home[0], home[1], home[2] + mm / 1000];
+      const a = freePlaceNear(things, FAN_ID, mid)!;
+      if (a[0] !== mid[0] || a[1] !== mid[1]) first = mm;
+    }
+    const gapThen = gapBetween(footprintOf(house), row) * 1000;
+    console.log(`the house card at its place is ${atHome.toFixed(2)} mm from the row; moved ${first} mm toward the player (${gapThen.toFixed(2)} mm from the row) the fan asked for its row's middle is answered another place`);
+    expect(first, "it bars the row once it is nearer than 5 mm").toBeGreaterThan(0);
+    expect(gapThen).toBeLessThan(LAY_CLEAR_M * 1000);
+    expect(gapThen + 1).toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000);
+    // The house card itself, asked for the row's middle, is answered outside the row (it is not the fan).
+    house.p = home;
+    const a = freePlaceNear(things, house.id, mid)!;
+    const laid: Thing = { ...house, p: [a[0], house.p[1], a[1]], q: qLying(yawOf(house.q)) };
+    expect(gapBetween(footprintOf(laid), row) * 1000).toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
+  });
+
+  it("a place not wholly on the felt is answered the nearest free place wholly on the felt (B1606, 3)", () => {
+    const n = makeWorld(1987);
+    const lines: string[] = [];
+    const stack = moneyOf(n.things, "You").find((t) => t.kind === "stack")!;
+    const die = n.things.list.find((t) => t.kind === "die" && t.where === "table")!;
+    for (const t of [stack, die]) {
+      for (const out of [0.47, 0.52, 0.56, 0.63, 0.9]) {
+        const at: Flat = [-out * Math.sin(0.6), out * Math.cos(0.6)];
+        const answer = freePlaceNear(n.things, t.id, at);
+        expect(answer, `${t.kind} asked ${out} m out: an answer`).not.toBeNull();
+        const laid: Thing = { ...t, p: [answer![0], t.p[1], answer![1]], q: qLying(yawOf(t.q)), data: { ...t.data, tip: false } };
+        const far = Math.max(...footprintOf(laid).map((p) => Math.hypot(p[0], p[1])));
+        expect(far, `${t.kind} asked ${out} m out: its farthest corner at the answer`).toBeLessThanOrEqual(TABLE.feltRadius);
+        const moved = Math.hypot(answer![0] - at[0], answer![1] - at[1]) * 1000;
+        // No free place wholly on the felt is nearer by more than 1 mm: read along the ray to the table's middle.
+        let nearer = false;
+        for (let d = 0; d < moved - 1 && !nearer; d += 0.5) {
+          const k = 1 - d / 1000 / out;
+          const p: Flat = [at[0] * k, at[1] * k];
+          const g: Thing = { ...laid, p: [p[0], t.p[1], p[1]] };
+          nearer = Math.max(...footprintOf(g).map((c) => Math.hypot(c[0], c[1]))) <= TABLE.feltRadius - 0.001 && gapAt(n.things, t, p) >= LAY_CLEAR_M * 1000;
+        }
+        expect(nearer, `${t.kind} asked ${out} m out: a place more than 1 mm nearer along the ray to the middle`).toBe(false);
+        lines.push(`${t.kind} ${(out * 1000).toFixed(0)} out: answer ${moved.toFixed(1)} mm off, farthest corner ${(far * 1000).toFixed(1)}`);
+      }
+    }
+    // Laid at the answer the stack lies there on the felt.
+    const at: Flat = [-0.52 * Math.sin(0.6), 0.52 * Math.cos(0.6)];
+    const answer = freePlaceNear(n.things, stack.id, at)!;
+    layAt(n, stack.id, answer);
+    const lies = Math.hypot(stack.p[0] - answer[0], stack.p[2] - answer[1]) * 1000;
+    const corner = Math.max(...footprintOf(stack).map((p) => Math.hypot(p[0], p[1])));
+    console.log(`${lines.join("; ")}; the stack laid at its answer for 520 out lies ${lies.toFixed(2)} mm from it, farthest corner ${(corner * 1000).toFixed(1)} mm out (felt ${(TABLE.feltRadius * 1000).toFixed(0)})`);
+    expect(lies).toBeLessThanOrEqual(1);
+    expect(corner).toBeLessThanOrEqual(TABLE.feltRadius);
   });
 });
