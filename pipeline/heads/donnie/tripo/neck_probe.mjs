@@ -153,7 +153,7 @@ try {
       const ix = d.geometry.index; const nT = (ix ? ix.count : pos.count) / 3; const tris = [];
       for (let t = 0; t < nT; t++) { const a = ix ? ix.getX(3 * t) : 3 * t, b = ix ? ix.getX(3 * t + 1) : 3 * t + 1, c = ix ? ix.getX(3 * t + 2) : 3 * t + 2; if (keep[a] >= 0 && keep[b] >= 0 && keep[c] >= 0) tris.push(t, keep[a], keep[b], keep[c]); }
       const restMm = di < nHead ? rows.map((i) => [+(pos.getX(i) * 1000).toFixed(3), +(pos.getY(i) * 1000).toFixed(3), +(pos.getZ(i) * 1000).toFixed(3)]) : null;
-      return { name: d.name, head: di < nHead, material: Array.isArray(d.material) ? d.material.map((x) => x.name).join("+") : d.material.name, side: Array.isArray(d.material) ? d.material[0].side : d.material.side, pointsInTheDraw: pos.count, trianglesInTheDraw: nT, pointRows: rows, trianglesRowAndCorners: tris, restMmInTheDrawsOwnFrame: restMm };
+      return { name: d.name, head: di < nHead, material: Array.isArray(d.material) ? d.material.map((x) => x.name).join("+") : d.material.name, side: Array.isArray(d.material) ? d.material[0].side : d.material.side, pointsInTheDraw: pos.count, trianglesInTheDraw: nT, trianglesDrawnInThePicture: [d.geometry.drawRange.start / 3, Number.isFinite(d.geometry.drawRange.count) ? (d.geometry.drawRange.start + d.geometry.drawRange.count) / 3 : nT], pointRows: rows, trianglesRowAndCorners: tris, restMmInTheDrawsOwnFrame: restMm };
     });
     NP.dump = () => {
       man.updateMatrixWorld(true); for (const d of bodyDraws) d.skeleton.update();
@@ -214,7 +214,7 @@ try {
     neckShare, looksDeg: { is: "yaw to his left, pitch down, shoulders' yaw", ...looks }, thePagesOwnLookAtFrame33Deg: { is: "yaw to his left, pitch down, roll: the head now against the head at the file's rest turns, in the man's axes", value: pageLook.map((x) => +x.toFixed(2)) },
     laughClips: Object.fromEntries(Object.entries(clips).map(([c, f]) => [`donnie.action.laugh.${c}`, { steps: f.length, bonesWritten: Object.keys(f[0]).length }])),
     notCarried: "the breath's rise of the chest and the eased start of a look are not laid on a pose made here",
-    draws: found.sel.map((s) => ({ name: s.name, head: s.head, material: s.material, side: s.side, pointsInTheDraw: s.pointsInTheDraw, trianglesInTheDraw: s.trianglesInTheDraw, pointsRead: s.pointRows.length })),
+    draws: found.sel.map((s) => ({ name: s.name, head: s.head, material: s.material, side: s.side, pointsInTheDraw: s.pointsInTheDraw, trianglesInTheDraw: s.trianglesInTheDraw, trianglesDrawnInThePicture: s.trianglesDrawnInThePicture, pointsRead: s.pointRows.length })),
     poses: listed, lights, pageErrors: errors,
   };
   for (const p of poses) if (p.still) fs.writeFileSync(`${base}.${p.name}.png.record.json`, JSON.stringify({ ...record, poses: undefined, pose: listed.find((q) => q.name === p.name), face: { name: p.name, shapes: p.shapes }, lights }, null, 1));

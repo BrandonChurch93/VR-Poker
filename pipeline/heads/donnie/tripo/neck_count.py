@@ -73,6 +73,7 @@ def main():
     off = 0; tri = []; tdraw = []; trow = []; rim = None
     for di, s in enumerate(meta['sel']):
         q = np.array(s['trianglesRowAndCorners'], dtype=np.int64).reshape(-1, 4)
+        lo, hi = s.get('trianglesDrawnInThePicture', [0, s['trianglesInTheDraw']]); q = q[(q[:, 0] >= lo) & (q[:, 0] < hi)]   # a shadow set after the draw's own triangles is not in the picture
         tri.append(q[:, 1:] + off); tdraw.append(np.full(len(q), di)); trow.append(q[:, 0])
         if s['head'] and s['name'] == 'head':
             R = np.array(s['restMmInTheDrawsOwnFrame']); u, inv = np.unique(np.round(R, 3), axis=0, return_inverse=True); inv = inv.ravel()
@@ -104,7 +105,7 @@ def main():
     di = next(i for i, s in enumerate(meta['sel']) if s['name'] == T['mesh'])
     taken = (tdraw == di) & np.isin(trow, np.array(T['takenTrianglesByTheBodyFilesOwnIndex']))
     assert meta['sel'][di]['trianglesInTheDraw'] == T['meshTriangles'], 'the page holds another count of triangles than the body file'
-    takenRead = int(taken.sum())
+    takenRead = int(taken.sum()); assert takenRead == T['trianglesTaken'], 'not every taken triangle is in the dump: %d of %d' % (takenRead, T['trianglesTaken'])
     files = sorted(glob.glob(os.path.join(dump, '*.f32'))); rows = []
     for f in files:
         name = os.path.basename(f)[:-4]

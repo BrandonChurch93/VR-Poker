@@ -6,7 +6,7 @@ path OUTSIDE the repo in which those triangles are left out of the index list.
 No point is moved, no point is taken out, no triangle is added: the mesh's index
 list is the old one with the taken triangles removed, in the old order.
 
-  python3 neck_trial.py BODY.glb MESH OUT.glb REPORT.json [--above Y]
+  python3 neck_trial.py BODY.glb MESH OUT.glb REPORT.json [--above Y] [--shadow-set-too]
 
 --above Y  take only the triangles whose three points all stand above Y (metres,
            the body file's own frame); without it the whole neck piece goes.
@@ -29,7 +29,8 @@ def pieces(T, n):
     return np.array([f(i) for i in range(n)])
 
 def main():
-    a = sys.argv[1:]; above = None
+    a = sys.argv[1:]; above = None; both = '--shadow-set-too' in a
+    if both: a.remove('--shadow-set-too')
     if '--above' in a:
         i = a.index('--above'); above = float(a[i + 1]); del a[i:i + 2]
     src, mesh, out, rep = a
@@ -53,6 +54,18 @@ def main():
     assert best is not None and share > 0.3, 'no neck piece'
     take = best.copy()
     if above is not None: take &= (P[T][:, :, 1] > above).all(1)
+    # A mesh whose node carries extras.shadowDraw {start, count} (in indices) draws its first `start` indices in the
+    # main pass and the set after them in the lamp's shadow pass only (src/scenes/donnie/built/load.ts). The neck's
+    # piece lies in both. Only the main pass's triangles are taken, so the neck's shadow stays as it is cast now (on
+    # rough the head casts none); `start` is moved down by the indices taken before it, or the page would no longer
+    # find the set and would draw the shadow's triangles in the picture. --shadow-set-too takes both.
+    node = next((n for n in J['nodes'] if n.get('mesh') == mi), {}); sd = (node.get('extras') or {}).get('shadowDraw'); shadow = None
+    if sd:
+        first = sd['start'] // 3; inMain = np.arange(len(T)) < first
+        shadow = dict(wasStartAndCount=[sd['start'], sd['count']], neckPieceInTheMainPass=int((best & inMain).sum()), neckPieceInTheShadowSet=int((best & ~inMain).sum()))
+        if not both: take &= inMain
+        sd['start'] -= 3 * int((take & inMain).sum()); sd['count'] -= 3 * int((take & ~inMain).sum())
+        shadow.update(nowStartAndCount=[sd['start'], sd['count']], shadowSetTaken=both)
     kept = T[~take]
     dt = np.dtype(glbio.CT[ia['componentType']]); v = J['bufferViews'][ia['bufferView']]
     off = v.get('byteOffset', 0) + ia.get('byteOffset', 0)
@@ -65,10 +78,10 @@ def main():
              trialCopy=dict(path=out, sha256=sha(out), bytes=os.path.getsize(out)), mesh=mesh, jointsRead=[names[j] for j in neck],
              meshTriangles=int(len(T)), meshPoints=int(len(P)), neckPiece=dict(triangles=int(best.sum()), points=int(len(pts)),
              boxM=[P[pts].min(0).round(4).tolist(), P[pts].max(0).round(4).tolist()], meanShareOfNeckAndHeadBones=round(float(w[pts].mean()), 3)),
-             aboveM=above, trianglesTaken=int(take.sum()), trianglesLeftInTheMesh=int(len(kept)), pointsMoved=0, pointsTakenOut=0, trianglesAdded=0,
+             aboveM=above, shadowDraw=shadow, trianglesTaken=int(take.sum()), trianglesLeftInTheMesh=int(len(kept)), pointsMoved=0, pointsTakenOut=0, trianglesAdded=0,
              neckPieceTrianglesLeft=int((best & ~take).sum()),
              takenTrianglesByTheBodyFilesOwnIndex=k.tolist(),
              takenTrianglesPoints=T[take].tolist())
     json.dump(R, open(rep, 'w'), indent=1)
-    print(json.dumps({x: R[x] for x in ('mesh', 'meshTriangles', 'neckPiece', 'aboveM', 'trianglesTaken', 'neckPieceTrianglesLeft')}), R['bodyFile']['sha256'][:12], '->', R['trialCopy']['sha256'][:12])
+    print(json.dumps({x: R[x] for x in ('mesh', 'meshTriangles', 'aboveM', 'shadowDraw', 'trianglesTaken', 'neckPieceTrianglesLeft')}), R['bodyFile']['sha256'][:12], '->', R['trialCopy']['sha256'][:12])
 main()
