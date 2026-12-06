@@ -379,7 +379,11 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
   const keptFree = [fanRowOutline()];
   const only = new Set([t.id]);
   // What the thing is read against, made once for every reading of this call (B1768, 2).
-  const ready = standingFor(things.list, only, keptFree, room);
+  // A thing that is not flat is read against the stacks and piles too (B1849, 2). Its own home is not: at its
+  // home a thing stays (stepLetGoRest), and the keys' home lies nearer his own stacks than the rest gap.
+  const ready = standingFor(things.list, only, keptFree, room, !isFlat(t));
+  let homeReady: typeof ready | null = isFlat(t) ? ready : null;
+  const readyAtHome = (): typeof ready => (homeReady ??= standingFor(things.list, only, keptFree, room));
   const rankingHome = room > 0 ? null : rankingHomeFrom(things, t, at[0], at[1]);
   if (rankingHome) {
     const there: Thing = { ...t, p: [rankingHome.at[0], t.p[1], rankingHome.at[1]], q: rankingHome.q };
@@ -390,7 +394,7 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
   const laid = (mid: Flat): Thing[] => [{ ...t, p: [mid[0], t.p[1], mid[1]], q, data: { ...t.data, tip: false } }];
   const home = homeOf(things, t);
   /** Its own home, when that is free for it (B1630, 5), else null. */
-  const ownHome = (): Flat | null => (home ? freeBesideStanding(things.list, only, laid, [home.at[0], home.at[1]], { keptFree, askedOnly: true, atItsHome, ready }) : null);
+  const ownHome = (): Flat | null => (home ? freeBesideStanding(things.list, only, laid, [home.at[0], home.at[1]], { keptFree, askedOnly: true, atItsHome, ready: readyAtHome() }) : null);
   const farFromHome = home ? Math.hypot(at[0] - home.at[0], at[1] - home.at[1]) : Infinity;
   if (!isLetGoThing(t)) {
     if (room === 0 && farFromHome <= OWN_PLACE_M) {
@@ -406,7 +410,7 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
     const atHome = ownHome();
     if (atHome) return atHome;
   }
-  const leaves = letGoShortAt(things.list, t, room);
+  const leaves = letGoShortAt(things.list, t, room, ready);
   // The ranking card let go gently nearer its place than RANKING_PLACE_NEAR_M is laid at its place (layRankingHome): it stays nowhere else that near.
   // With room asked for: nor at a place with such a place within `room` of it (read at the place and at 8 points about it).
   const laidHomeFrom = (x: number, z: number): boolean => {

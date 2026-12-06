@@ -18,7 +18,7 @@ import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing
 import type { Card, SeatName } from "../src/game/events";
 import {
   FAN_ID, HAND, LANDING, LAY_CLEAR_M, ROWS, blockersOf, fanRowOutline, SEAT_NAMES, TABLE, cardOfThing, carry, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, hasKind, hold, homeOf, kindOf, moneyOf,
-  halfOf, qLying, release, restOfLetGo, spotOf, system, thingById, yawOf,
+  LET_GO, halfOf, qLying, release, restOfLetGo, spotOf, system, thingById, yawOf,
 } from "../src/scenes/table";
 
 const clock = clockNumbers();
@@ -54,6 +54,8 @@ const standing = (things: ThingsSlice): Thing[] => things.list.filter((t) => has
 const LOW = ["ranking_card", "house_card"];
 /** What bars a laid thing: the standing things and the two cards of words. */
 const barring = (things: ThingsSlice): Thing[] => [...standing(things), ...things.list.filter((t) => LOW.includes(t.kind) && t.where === "table" && t.heldBy === null)];
+/** The stacks and the piles: flat things whose tops are LET_GO.pileM or more over the felt. They bar a laid thing that is not flat (B1849, 2). */
+const piles = (things: ThingsSlice): Thing[] => things.list.filter((t) => hasKind(t.kind) && kindOf(t.kind).flat && !LOW.includes(t.kind) && t.where === "table" && t.heldBy === null && t.p[1] + halfOf(t) - TABLE.feltY >= LET_GO.pileM);
 const placesOf = (list: readonly Thing[]): Map<string, Vec3> => new Map(list.map((t) => [t.id, [...t.p] as Vec3]));
 /** How far the one of `list` that moved the most has moved since `before`, in mm, and which. */
 const mostMoved = (list: readonly Thing[], before: Map<string, Vec3>): { mm: number; id: string } => {
@@ -333,12 +335,14 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
         expect(far, `${t.kind} asked ${out} m out: its farthest corner at the answer`).toBeLessThanOrEqual(TABLE.feltRadius);
         const moved = Math.hypot(answer![0] - at[0], answer![1] - at[1]) * 1000;
         // No free place wholly on the felt is nearer by more than 1 mm: read along the ray to the table's middle.
+        // (Free, for a thing that is not flat, is off the stacks and piles too: the lead's B1849, 2, Dec 6, 2026.)
+        const others = [...barring(n.things), ...(kindOf(t.kind).flat ? [] : piles(n.things))].filter((g) => g !== t).map((g) => footprintOf(g));
         let nearer = false;
         for (let d = 0; d < moved - 1 && !nearer; d += 0.5) {
           const k = 1 - d / 1000 / out;
           const p: Flat = [at[0] * k, at[1] * k];
           const g: Thing = { ...laid, p: [p[0], t.p[1], p[1]] };
-          nearer = Math.max(...footprintOf(g).map((c) => Math.hypot(c[0], c[1]))) <= TABLE.feltRadius - 0.001 && gapAt(n.things, t, p) >= LAY_CLEAR_M * 1000;
+          nearer = Math.max(...footprintOf(g).map((c) => Math.hypot(c[0], c[1]))) <= TABLE.feltRadius - 0.001 && gapAt(n.things, t, p, others) >= LAY_CLEAR_M * 1000;
         }
         expect(nearer, `${t.kind} asked ${out} m out: a place more than 1 mm nearer along the ray to the middle`).toBe(false);
         lines.push(`${t.kind} ${(out * 1000).toFixed(0)} out: answer ${moved.toFixed(1)} mm off, farthest corner ${(far * 1000).toFixed(1)}`);
@@ -644,8 +648,12 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
   // things that the square about a circle had barred. Before and after are in that commit's message.
   // 12 were read again on the commit that lays the house card at (0.010, 0.29) (B1768, 4; B1795, 4): the answers
   // about the card move with it. Before and after are in that commit's message.
+  // 5 were read again on the commit that reads stacks and piles as standing for a thing that is not flat (the
+  // lead's B1849, 2, Dec 6, 2026): the keys, the roll, the ashtray and the bottle asked (0.44, 0) and the bottle
+  // asked (-0.09, 0.34), each with no margin, had been answered places over a man's stacks or the player's own.
+  // Before and after are in that commit's message.
   const BEFORE: [string, Flat, number, Flat][] = [
-    ["keys", [0.44, 0], 0, [0.3790081655875167, -0.0009980656292156926]],
+    ["keys", [0.44, 0], 0, [0.3111032802226158, -0.11388430809655269]],
     ["keys", [0.44, 0], 0.01, [0.3005223227900363, -0.12305274300117505]],
     ["keys", [0.3, 0.2], 0, [0.22969946608974734, 0.22310486814360614]],
     ["keys", [0.3, 0.2], 0.01, [0.21968990938061567, 0.22462294346146064]],
@@ -653,7 +661,7 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["keys", [-0.09, 0.34], 0.01, [-0.10499148795045171, 0.06540893079156501]],
     ["keys", [0, 0.17], 0, [-0.010473405903434136, 0.06652871041307196]],
     ["keys", [0, 0.17], 0.01, [-0.011717521103193858, 0.05660379327686388]],
-    ["roll.You.0", [0.44, 0], 0, [0.39101019551872884, -0.000999528332178847]],
+    ["roll.You.0", [0.44, 0], 0, [0.4672489074422174, 0.06447865571803955]],
     ["roll.You.0", [0.44, 0], 0.01, [0.3150179854718012, -0.11226529314295289]],
     ["roll.You.0", [0.3, 0.2], 0, [0.24151466757801987, 0.2205782868939688]],
     ["roll.You.0", [0.3, 0.2], 0.01, [0.23179099399810066, 0.2230549669319405]],
@@ -693,7 +701,7 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["ranking_card", [-0.09, 0.34], 0.01, [0.21410618476528506, 0.09903645838529321]],
     ["ranking_card", [0, 0.17], 0, [0, 0.17]],
     ["ranking_card", [0, 0.17], 0.01, [0.2138948395346734, 0.10018597833933075]],
-    ["ashtray", [0.44, 0], 0, [0.37838587368120274, 0.05561204400101928]],
+    ["ashtray", [0.44, 0], 0, [0.28323472683457585, -0.13364373958165793]],
     ["ashtray", [0.44, 0], 0.01, [0.222330063857557, 0.01199161789521568]],
     ["ashtray", [0.3, 0.2], 0, [0.2088298482199462, 0.2183576530199798]],
     ["ashtray", [0.3, 0.2], 0.01, [0.2218659375309694, 0.12257217372232618]],
@@ -701,11 +709,11 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["ashtray", [-0.09, 0.34], 0.01, [-0.15890421547841832, 0.17479343509017647]],
     ["ashtray", [0, 0.17], 0, [-0.005742698284865937, 0.04212888748271165]],
     ["ashtray", [0, 0.17], 0.01, [-0.005991753422961371, 0.03213013784398544]],
-    ["whiskey_bottle", [0.44, 0], 0, [0.3964402704846121, 0.04126196753120543]],
+    ["whiskey_bottle", [0.44, 0], 0, [0.31055866238088903, -0.11477778580969131]],
     ["whiskey_bottle", [0.44, 0], 0.01, [0.2983662206572363, -0.12362796022375107]],
     ["whiskey_bottle", [0.3, 0.2], 0, [0.3, 0.2]],
     ["whiskey_bottle", [0.3, 0.2], 0.01, [0.3, 0.2]],
-    ["whiskey_bottle", [-0.09, 0.34], 0, [-0.22884537866302648, 0.357943266812953]],
+    ["whiskey_bottle", [-0.09, 0.34], 0, [-0.26901222370743394, 0.20870406037001873]],
     ["whiskey_bottle", [-0.09, 0.34], 0.01, [0.16715872142980562, 0.2544991696380221]],
     ["whiskey_bottle", [0, 0.17], 0, [-0.01097548864310361, 0.06557520098633123]],
     ["whiskey_bottle", [0, 0.17], 0.01, [-0.011225348902311359, 0.05554917413132664]],

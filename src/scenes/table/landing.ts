@@ -270,7 +270,7 @@ const fixedPlaceOf = (t: Thing, outline?: Poly): number => {
  * (a thing on a computed way counts where it will stop), the pot's disc, and each seat's five card places.
  * `withHands` adds the player's two resting hands: they bar a resting place, not the way.
  */
-export const blockersOf = (list: readonly Thing[], withHands: boolean, except: ReadonlySet<string> = new Set()): Blocker[] => {
+export const blockersOf = (list: readonly Thing[], withHands: boolean, except: ReadonlySet<string> = new Set(), made?: ReadonlyMap<Thing, Poly>): Blocker[] => {
   const out: Blocker[] = [];
   // Things piled on one another (a pile of stacks, the deck) count once: the outline around the pile, under
   // the name of the first of them in the list.
@@ -280,7 +280,9 @@ export const blockersOf = (list: readonly Thing[], withHands: boolean, except: R
     if (t.where === "away" || t.where === "man" || t.where === "hand" || t.where === "floor" || t.heldBy !== null) continue;
     const counted = asCounted(list, t);
     if (Math.hypot(counted.p[0], counted.p[2]) > TABLE.radius + 0.2) continue;
-    const outline = footprintOf(counted);
+    // `made`: the outlines of things as they lie that the caller has made already in this same call (B1849, 4:
+    // one call made the outline of each standing thing twice). Nothing is kept from one call to the next.
+    const outline = (counted === t ? made?.get(t) : undefined) ?? footprintOf(counted);
     if (fixedPlaceOf(counted, outline) >= 0) continue; // the place it lies in is kept clear below
     const b = blocker(t.id, outline);
     const pile = piles.find((p) => Math.abs(p.first.r - b.r) <= LANDING.pileM / 4 && Math.hypot(p.first.c[0] - b.c[0], p.first.c[1] - b.c[1]) <= LANDING.pileM);
