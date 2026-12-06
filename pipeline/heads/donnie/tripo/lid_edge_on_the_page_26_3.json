@@ -310,6 +310,63 @@
       }
      ]
     }
+   },
+   "blink": {
+    "named": {
+     "still": "named.film.blink.png",
+     "sha256": "3c2e2281fd416d48c3ab0ec3cfe9871a76325c74188b6109ae6c739baaca2713"
+    },
+    "marked": {
+     "still": "wb.film.blink.png",
+     "sha256": "3c2e2281fd416d48c3ab0ec3cfe9871a76325c74188b6109ae6c739baaca2713"
+    },
+    "checkout": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+    "faceShapes": {
+     "eyeBlinkLeft": 1,
+     "eyeBlinkRight": 1
+    },
+    "eyeballs": "the game's look dropped for the still: the balls as the file has them",
+    "eyeShapesTheStillWasDrawnWith": {
+     "eyeBlinkLeft": 1,
+     "eyeBlinkRight": 1
+    },
+    "counted": "pixels where the marked copy's still stands over 40 from the head file's still in a channel",
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       485,
+       372,
+       520,
+       407
+      ],
+      "ballPxShowing": 0,
+      "at": []
+     },
+     {
+      "boxPx": [
+       559,
+       375,
+       599,
+       407
+      ],
+      "ballPxShowing": 0,
+      "at": []
+     }
+    ]
    }
   },
   "rough": {
