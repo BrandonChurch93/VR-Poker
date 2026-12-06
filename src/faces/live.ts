@@ -339,6 +339,9 @@ export const turnTo = (seat: Seat, point: Vec3): Turn & { x: number; z: number }
   return { yaw: Math.atan2(x, z), pitch: Math.atan2(-y, Math.hypot(x, z)), x, z };
 };
 
+/** B1744 (7) u1 FIRM: the head takes half of the upward angle to the seat. */
+export const UPWARD_HEAD_SHARE = 0.5;
+
 const headShareOf = (g: number, comfort: number, max: number, share: number): number => {
   const mag = Math.abs(g);
   return Math.sign(g) * Math.min(max, Math.max(share * mag, mag - comfort));
@@ -429,7 +432,7 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
     const s = shouldersOf(g.yaw);
     return {
       yaw: headShareOf(g.yaw - s, L.eyeComfortDegrees.yaw * RAD, L.headMaxDegrees.yaw * RAD, L.headShare),
-      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, L.headMaxDegrees.down * RAD, L.headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, L.headShare),
+      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, L.headMaxDegrees.down * RAD, L.headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
     };
   };
   let shoulders: { yaw: number };
