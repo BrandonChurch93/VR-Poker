@@ -1,0 +1,50 @@
+Vince R: ticks with a wrist step over 60 mm 525 -> 540 (+15); longest 128.7 -> 128.7 mm
+    look-at-his-cards.1 (going over): 0 -> 37 (+37); longest 0.0 -> 60.3 mm
+    ask-for-cards.1 (going over): 0 -> 28 (+28); longest 0.0 -> 67.6 mm
+    pull-in-the-pot.1 (going over): 0 -> 12 (+12); longest 0.0 -> 62.6 mm
+    pull-in-the-pot.1: 0 -> 11 (+11); longest 0.0 -> 62.6 mm
+    sip.2 (going over): 28 -> 34 (+6); longest 84.3 -> 100.9 mm
+    sip.1 (going over): 55 -> 60 (+5); longest 84.3 -> 100.9 mm
+    sip.1: 177 -> 181 (+4); longest 128.7 -> 128.7 mm
+    idle-at-the-table.1 (going over): 0 -> 3 (+3); longest 0.0 -> 68.4 mm
+    idle-at-the-table.1: 0 -> 1 (+1); longest 0.0 -> 70.8 mm
+    call.1 (going over): 1 -> 0 (-1); longest 61.7 -> 0.0 mm
+    top-up-his-money.1: 1 -> 0 (-1); longest 65.5 -> 0.0 mm
+    top-up-his-money.1 (going over): 3 -> 2 (-1); longest 86.6 -> 71.6 mm
+    raise.2: 2 -> 0 (-2); longest 67.9 -> 0.0 mm
+    raise.3: 3 -> 0 (-3); longest 67.9 -> 0.0 mm
+    call.3 (going over): 4 -> 0 (-4); longest 64.6 -> 0.0 mm
+    raise.1: 4 -> 0 (-4); longest 67.9 -> 0.0 mm
+    fold.2 (going over): 14 -> 6 (-8); longest 65.1 -> 60.3 mm
+    push-a-bet.1: 20 -> 0 (-20); longest 68.2 -> 0.0 mm
+    call.3: 22 -> 0 (-22); longest 67.9 -> 0.0 mm
+    call.1: 26 -> 0 (-26); longest 67.9 -> 0.0 mm
+Vince L: ticks with a wrist step over 60 mm 110 -> 131 (+21); longest 97.2 -> 97.2 mm
+    fold.1: 13 -> 26 (+13); longest 60.9 -> 65.4 mm
+    show-his-cards.1: 0 -> 8 (+8); longest 0.0 -> 61.3 mm
+Donnie R: ticks with a wrist step over 60 mm 1670 -> 1070 (-600); longest 182.4 -> 179.0 mm
+    top-up-his-money.1: 0 -> 2 (+2); longest 0.0 -> 63.4 mm
+    top-up-his-money.1 (going over): 0 -> 2 (+2); longest 0.0 -> 63.4 mm
+    pull-in-the-pot.1: 0 -> 1 (+1); longest 0.0 -> 60.3 mm
+    push-a-bet.2 (going over): 16 -> 12 (-4); longest 68.6 -> 63.1 mm
+    raise.3 (going over): 4 -> 0 (-4); longest 62.9 -> 0.0 mm
+    raise.3: 9 -> 0 (-9); longest 65.2 -> 0.0 mm
+    call.1: 24 -> 12 (-12); longest 78.1 -> 62.1 mm
+    call.3: 16 -> 0 (-16); longest 73.1 -> 0.0 mm
+    push-a-bet.1: 41 -> 1 (-40); longest 75.5 -> 60.6 mm
+    push-a-bet.2: 45 -> 3 (-42); longest 73.1 -> 63.9 mm
+    lean-back.2: 44 -> 0 (-44); longest 62.9 -> 0.0 mm
+    idle-at-the-table.2 (going over): 228 -> 123 (-105); longest 84.8 -> 79.4 mm
+    idle-at-the-table.2: 678 -> 349 (-329); longest 84.3 -> 78.9 mm
+Donnie L: ticks with a wrist step over 60 mm 37 -> 142 (+105); longest 74.2 -> 79.3 mm
+    show-his-cards.3: 0 -> 34 (+34); longest 0.0 -> 61.1 mm
+    ask-for-cards.2 (going over): 19 -> 38 (+19); longest 68.8 -> 79.3 mm
+    show-his-cards.2: 0 -> 14 (+14); longest 0.0 -> 61.1 mm
+    show-his-cards.2 (going over): 0 -> 14 (+14); longest 0.0 -> 61.1 mm
+    pull-in-the-pot.1: 0 -> 7 (+7); longest 0.0 -> 63.9 mm
+    pull-in-the-pot.2: 0 -> 6 (+6); longest 0.0 -> 67.8 mm
+    pull-in-the-pot.3: 0 -> 4 (+4); longest 0.0 -> 63.8 mm
+    fold.2 (going over): 3 -> 6 (+3); longest 68.8 -> 79.3 mm
+    pull-in-the-pot.2 (going over): 4 -> 6 (+2); longest 61.5 -> 71.8 mm
+    fold.1: 2 -> 3 (+1); longest 74.2 -> 74.2 mm
+    fold.1 (going over): 0 -> 1 (+1); longest 0.0 -> 64.5 mm
