@@ -2268,3 +2268,21 @@ All MEASURED on `a06ad906f3f76394233b1aea113d2205bf2e9fb1`, alone on the joiner'
 - MEASURED on 44fddb4d: THE CARD 244.69 MB of 256 (textures 191.96, renderbuffers 45.7, canvas 7.03): table 70.54, room 23.29, Sal 21.24, Vince 20.24, Donnie 18.00 (26.45 before), hands 15.37, frame's own 8.00, not met by the walk 7.03, words 6.00, smoke 1.33, shop 0.91; read beside one unit row on the second work tree. tests/table.fansteps' row with the mend: passes, 0 such ticks, largest 4.7 mm at tick 42035.
 - A FAILED ROW on 44fddb4d, (884): tests/scene.sal.head-seat.test.ts, "skirt under local y -0.2055 has 0 first-hit rays outside collarOpeningOutline…": "rough rest seat skirt (< -0.2055) first-hit rays outside collarOpeningOutline: expected 18 to be +0". The lead's B1712 (3)-(5): Sal's scene's builder reads it and mends by 12:15; the tip is not named to the packer while it stands. Read here on faa6b1e4, d6a78f97, 796d47c6 and 5c4bb0b1 to say where it turns: running.
 - Named for the batch after (a), not merged: the shop's guard 54116eb6 and its ear commit 92ca8031 with the sound's join 4545fdd4 (one naming, 11:44); the men's c351c53b and da7f7d05 (agent/men-ownline-look; not asked to ride yet); the table's 2380c62a (53 of 53 files by its builder).
+
+## 12:20 PM MT, Dec 6: batch (a) side tip e171ecde, the movers by halves (clock read 12:20:32 before this was written)
+
+- MEASURED: Sal's scene 4e031563 laid over 1be57f07 gives e171ecde29e1fd0c56bb2d0b481194e0a31ca52a, pushed to `agent/whole-game-scratch-side-a` at 12:20. Not named to the packer (B1734 (2), B1736 (2)).
+- MEASURED: tests/scene.sal.head-seat row 553 reads 0 on e171ecde (2 of 2). It read 18 on d6a78f97 through 44fddb4d.
+- MEASURED: tests/table.fansteps passes since 44fddb4d (the heads' mend of 07542430 inside 3868d8ba).
+- MEASURED, card: 244.69 MB of 256 on 44fddb4d and 1be57f07 (table 70.54, room 23.29, Sal 21.24, Vince 20.24, Donnie 18.00, hands 15.37). Not read again on e171ecde yet.
+- MEASURED, on 1be57f07 with the pins laid and not committed, one file at a time: b707 14 of 14, men.headturn 2 of 2, men.cuts 5 of 5, men.rowswhole 3 of 3, men.lookstand 3 of 3 (37 / 32 / 48), scene.sal.handsteps 10 of 10, b931-gather 2 of 2. The pins are NOT committed: one commit on the batch's last tree (B1657 (1)).
+- MEASURED, rows that fail on e171ecde, unit project, each file alone, and where each turns over the first-parent line a06ad906..e171ecde (50 commits):
+  - tests/hands.twohand.test.ts line 183 ("loose_card has exactly one owner: expected +0 to be 1"): turns at d6fd5fc8, the table's 3b5b7123. Owner: the table's builder.
+  - tests/ui.captions.clear.test.ts line 80 (2 hits, ticks 10568 and 10569): turns at d6fd5fc8, the table's 3b5b7123.
+  - tests/ui.captions.nojump.test.ts line 45 ("expected 67.337… to be less than or equal to 1"): turns at d6fd5fc8, the table's 3b5b7123.
+  - tests/hands.mouse-hover.test.ts line 172, 2 rows ("expected 0.000002009975… to be less than 0.000001"): turns at 24e3e51b, the hands' 9d5f8a54. Owner: the hands' builder.
+  - tests/engine.captionparts.test.ts line 18 ("E1.22: expected 3 to be 2"): passes on 2326f2f3, fails on 5eb7fc82, the page's 341d0839. Owner: the page's builder.
+- MEASURED: none of 3b5b7123, 9d5f8a54, 4fc65bc2, 341d0839 is under main (6a7c040e) or under next15 (a06ad906).
+- STATED (the lead's B1734 (5), B1736 (5)): 341d0839 comes out by one revert commit at 12:40 PM MT unless its builder names a passing commit; any other mover not mended by 1:00 PM MT comes out by a revert commit, the joiner deciding alone.
+- The joiner's fault: the unit group was not read on the batch's tip on this machine between next15 and 796d47c6, so three movers sat in the batch for hours unread. The packer's unit group on 796d47c6 (started 11:37:26) found the rows.
+- UNKNOWN: whether the hands' 4fc65bc2 stands without the table's 3b5b7123 (named together); read by a trial revert next.
