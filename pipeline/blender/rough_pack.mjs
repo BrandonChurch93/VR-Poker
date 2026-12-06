@@ -26,6 +26,9 @@
 //     one draw in each pass, and what casts need not be what is seen. The shadow set is thinned from the parts
 //     named (arms, hands, trunk), keeps their joints and weights, and takes its corners' places from them, so a
 //     chord across a round sleeve lies inside the sleeve;
+//   - when a mesh of the plan has "shadowOnly": { "<part>": { "bones": [...] } }, leaves the triangles of that
+//     part that hang on those bones alone out of the mesh's own draw; the shadow set is thinned from the whole
+//     part, so the piece still casts (Donnie's neck piece, B1395 (1): his head brings its own neck);
 //   - keeps every bone, the skin, every animation and every mesh named in "keep" byte for byte in its numbers.
 // It exits 1 when the sum is not under the plan's limit, or when a part of the file is in no mesh of the plan.
 // The film file is not read and not written.
@@ -204,7 +207,30 @@ const dropHidden = (name, pos, nor, index, rule) => {
   return { kept: Uint32Array.from(kept), hiddenAtFirst: first, dropped: count - kept.length / 3 };
 };
 
-const thin = (name, asked, paint, hide, forShadow = false, ribs = undefined) => {
+/** The joints' names of the skin a part's node wears, by the joint's number in JOINTS_0. */
+const jointNamesOf = (name) => {
+  const node = gltf.nodes[nodeOfMesh.get(meshIndexByName.get(name))];
+  if (node.skin === undefined) throw new Error(`${name}: no skin, so no bones to tell a piece by`);
+  return gltf.skins[node.skin].joints.map((j) => gltf.nodes[j].name);
+};
+/**
+ * The plan's "shadowOnly" (B1395 (1), Dec 6, 2026): the triangles of a part every corner of which hangs on the
+ * named bones and no other are left out of the mesh's own draw. The shadow set is thinned from the whole part
+ * as before, so what the part casts does not change. Returns the kept index list and how many went.
+ */
+const leaveOut = (name, index, jnt, wgt, rule) => {
+  const names = jointNamesOf(name);
+  const only = new Set(rule.bones);
+  for (const b of only) if (!names.includes(b)) throw new Error(`${name}: "shadowOnly" names the bone ${b}, which its skin has not`);
+  const onNamed = (v) => { for (let k = 0; k < 4; k++) if (wgt[v * 4 + k] > 0 && !only.has(names[jnt[v * 4 + k]])) return false; return true; };
+  const kept = [];
+  for (let t = 0; t < index.length; t += 3) if (!(onNamed(index[t]) && onNamed(index[t + 1]) && onNamed(index[t + 2]))) kept.push(index[t], index[t + 1], index[t + 2]);
+  const left = (index.length - kept.length) / 3;
+  if (left === 0) throw new Error(`${name}: "shadowOnly" leaves no triangle out; the plan's rule meets nothing`);
+  return { kept: Uint32Array.from(kept), left };
+};
+
+const thin = (name, asked, paint, hide, forShadow = false, ribs = undefined, shadowOnly = undefined) => {
   // A part's number is the triangles asked; a part may instead give { triangles, lockBorder, greatestError, weld, permissive } where
   // the plan's own rule stops it short (a shoe of many loose shells, a zipper's two tapes).
   const target = typeof asked === "number" ? asked : asked.triangles;
@@ -221,6 +247,12 @@ const thin = (name, asked, paint, hide, forShadow = false, ribs = undefined) => 
   if (!(wgt instanceof Float32Array)) throw new Error(`${name}: weights are not floats`);
   let index = Uint32Array.from(read(p.indices));
   const from = index.length / 3;
+  let leftOut = 0;
+  if (shadowOnly && !forShadow) {
+    const r = leaveOut(name, index, jnt, wgt, shadowOnly);
+    index = r.kept;
+    leftOut = r.left;
+  }
   let hid = null;
   if (hide) {
     hid = dropHidden(name, pos, nor, index, hide);
@@ -269,7 +301,7 @@ const thin = (name, asked, paint, hide, forShadow = false, ribs = undefined) => 
   const map = new Int32Array(pos.length / 3).fill(-1);
   let n = 0;
   for (const v of kept) if (map[v] === -1) map[v] = n++;
-  const out = { name, from, hid, tris: kept.length / 3, error, n, material, pos: new Float32Array(n * 3), nor: new Float32Array(n * 3), uv: new Float32Array(n * 2), jnt: new Uint8Array(n * 4), wgt: new Float32Array(n * 4), col: new Float32Array(n * 3), idx: Uint32Array.from(kept, (v) => map[v]) };
+  const out = { name, from, hid, leftOut, tris: kept.length / 3, error, n, material, pos: new Float32Array(n * 3), nor: new Float32Array(n * 3), uv: new Float32Array(n * 2), jnt: new Uint8Array(n * 4), wgt: new Float32Array(n * 4), col: new Float32Array(n * 3), idx: Uint32Array.from(kept, (v) => map[v]) };
   if (paint === undefined && material.pbrMetallicRoughness?.baseColorTexture && plan.meshes.some((m) => m.painted && name in m.parts)) throw new Error(`${name}: its material has a picture; the plan must give the part a colour ("paint")`);
   const colour = paint ?? (material.pbrMetallicRoughness?.baseColorFactor ?? [1, 1, 1]).slice(0, 3);
   out.colour = colour;
@@ -315,7 +347,11 @@ for (const name of keep) {
 }
 
 for (const m of plan.meshes) {
-  const parts = Object.entries(m.parts).map(([name, target]) => thin(name, target, m.paint?.[name], m.hidden?.[name], false, m.ribs?.[name]));
+  const parts = Object.entries(m.parts).map(([name, target]) => thin(name, target, m.paint?.[name], m.hidden?.[name], false, m.ribs?.[name], m.shadowOnly?.[name]));
+  for (const name of Object.keys(m.shadowOnly ?? {})) {
+    if (!(name in m.parts)) throw new Error(`${m.name}: "shadowOnly" names ${name}, which is not a part of it`);
+    if (!m.shadow || !(name in m.shadow.parts)) throw new Error(`${m.name}: "shadowOnly" names ${name}, which its shadow set is not thinned from`);
+  }
   const shadowParts = m.shadow ? Object.entries(m.shadow.parts).map(([name, target]) => thin(name, target, undefined, undefined, true)) : [];
   if (m.shadow && m.castShadow === false) throw new Error(`${m.name}: a mesh with a shadow set casts`);
   const mainTris = parts.reduce((s, p) => s + p.tris, 0);
@@ -364,7 +400,7 @@ for (const m of plan.meshes) {
     if (at !== own) nodesGone.add(at);
   }
   nodeGets.set(own, { mesh: newMeshes.length - 1, name: m.name, castShadow: m.castShadow !== false, shadowDraw: m.shadow ? { start: mainTris * 3, count: shadowTris * 3 } : null });
-  report.meshes.push({ name: m.name, castShadow: m.castShadow !== false, painted: !!m.painted, material: material.name, triangles: mainTris, shadowTriangles: m.shadow ? shadowTris : null, corners: n, shadowParts: shadowParts.map((p) => ({ name: p.name, from: p.from, asked: m.shadow.parts[p.name], triangles: p.tris, corners: p.n, error: +p.error.toFixed(5) })), parts: parts.map((p) => ({ name: p.name, from: p.from, asked: m.parts[p.name].triangles ?? m.parts[p.name], ...(typeof m.parts[p.name] === "object" ? { ownRule: m.parts[p.name] } : {}), triangles: p.tris, corners: p.n, error: +p.error.toFixed(5), ...(p.hid ? { hiddenInTheFilesPose: p.hid.hiddenAtFirst, droppedAsHidden: p.hid.dropped } : {}), ...(m.painted ? { colour: p.colour } : {}) })) });
+  report.meshes.push({ name: m.name, castShadow: m.castShadow !== false, painted: !!m.painted, material: material.name, triangles: mainTris, shadowTriangles: m.shadow ? shadowTris : null, corners: n, shadowParts: shadowParts.map((p) => ({ name: p.name, from: p.from, asked: m.shadow.parts[p.name], triangles: p.tris, corners: p.n, error: +p.error.toFixed(5) })), parts: parts.map((p) => ({ name: p.name, from: p.from, asked: m.parts[p.name].triangles ?? m.parts[p.name], ...(typeof m.parts[p.name] === "object" ? { ownRule: m.parts[p.name] } : {}), triangles: p.tris, corners: p.n, error: +p.error.toFixed(5), ...(p.leftOut ? { leftOutOfTheMainDrawAsShadowOnly: p.leftOut, shadowOnlyRule: m.shadowOnly[p.name] } : {}), ...(p.hid ? { hiddenInTheFilesPose: p.hid.hiddenAtFirst, droppedAsHidden: p.hid.dropped } : {}), ...(m.painted ? { colour: p.colour } : {}) })) });
 }
 
 // ---- nodes, skins, animations ----
