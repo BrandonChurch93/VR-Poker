@@ -337,11 +337,11 @@ const measureDeformed = (head: GlbMesh, shapes: Record<string, number>) => {
 
 describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth on the three clips", () => {
   for (const clip of CLIPS) {
-    // B1232 (2): open sheet bars on Merge 4 —
-    // - Sal (B1230 (1)(b),(c) / B1231 (6)): ratio 0.901 > 0.736, lowerRiseFrac 0.108 < 0.21, dMouthOpenIod 0.0827 < 0.176; owed by Sal head builder.
-    // - Vince (B1231 (1)(a),(b),(c)): lowerRiseFrac L 0.377 / R 0.360 < 0.39, dCornerYIod 0.1196 < 0.190, mouthGapIod 0.2224 < 0.225; owed by Vince head builder.
-    // - Donnie (B1231 (3)(c)): dMouthOpenIod 0.2687 < 0.295, mouthGapIod 0.2722 < 0.326 (eyes pass: ratio 0.588, lower 0.313, upper 0.099); owed by Donnie head builder / faces weights.
-    it.fails(`${clip.man} (${clip.lineId}): peak lid opening in [${clip.minRatio}, ${clip.maxRatio}], brow direction, and lower-lid/cheek lift`, () => {
+    // B1232 (2) / B1300 (1) / B1303 (3): open sheet bar on Merge 7 —
+    // - Vince (B1231 (1)(a),(b),(c)): lowerRiseFrac < 0.39, opening's shape; owed by Vince head builder.
+    // (Sal closed in Merge 7 by 5a3e7e62; Donnie closed in Merge 7 by 3d07821d.)
+    const laughIt = clip.man === "Vince" ? it.fails : it;
+    laughIt(`${clip.man} (${clip.lineId}): peak lid opening in [${clip.minRatio}, ${clip.maxRatio}], brow direction, and lower-lid/cheek lift`, () => {
       const world = emptyWorld(config, 1987);
       const startTick = 120;
       const endTick = startTick + 180;
