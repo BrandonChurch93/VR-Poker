@@ -1,0 +1,43 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/island_mark_rows.py",
+ "still": "hairBlue.rough.x6.rest.rest.png",
+ "box": [
+  1220,
+  640,
+  1420,
+  780
+ ],
+ "px": 28000,
+ "magenta_allSkinRows": 4025,
+ "green_hairAndSkinRows": 0,
+ "yellow_paleTexelsOfAllHairRows": 0,
+ "blue_allHairRows": 17436,
+ "inTheUnmarkedStill": {
+  "still": "trial.rough.x6.rest.rest.png",
+  "palePx_meanOver": 110.0,
+  "pale": 11710,
+  "paleThatAreMagentaInTheMarked": 4025,
+  "paleThatAreGreen": 0,
+  "paleThatAreYellow": 0,
+  "paleThatAreBlue": 1146,
+  "paleThatAreNoMarker": 6539,
+  "paleInTheMarkedStillToo": 6539
+ },
+ "thePxPaleInThePlainStillAndBlueInTheMarked": {
+  "px": 1146,
+  "meanRgbInThePlainStill": [
+   177.5,
+   108.1,
+   99.4
+  ],
+  "also": "flatNormal.rough.x6.rest.rest.png",
+  "paleInItToo": 0,
+  "meanRgbInIt": [
+   56.8,
+   21.7,
+   20.9
+  ],
+  "brightestInThePlainStill_meanOfRgb": 156.7,
+  "brightestInIt": 57.0
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/island_mark_rows.py",
+ "patch": "vince.hairline_island_baked.rough.on_7f4bc93d.npz",
+ "texelsPainted": {
+  "allSkinRows_magenta": 2077,
+  "hairAndSkinRows_green": 1351,
+  "paleTexelsOfAllHairRows_yellow": 39
+ },
+ "rowsPainted": {
+  "allSkinRows_magenta": 48,
+  "hairAndSkinRows_green": 28,
+  "paleTexelsOfAllHairRows_yellow": 9
+ },
+ "out": "marked.rough.npz"
+}
