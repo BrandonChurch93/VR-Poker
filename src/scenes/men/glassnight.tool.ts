@@ -134,6 +134,12 @@ const CARRY_TICK_DEG = 10;
 /** The lead's ruling B1161 (3): at a cut no hand that holds a thing is more than this from that thing's hold in the next tick (mm). */
 const CUT_HAND_MM = 60;
 const HANDS_GLASS_NEAR_M = 0.25;
+/** The forearm and the cuff (the lead's B1328 (3)) are read where the hand's hold is within this of the glass's middle: a forearm's length more than the hand's. */
+const HANDS_GLASS_ARM_NEAR_M = 0.55;
+/** A hand, or that side's forearm and cuff: the two are counted apart. */
+type HgPart = "L" | "R" | "L ARM" | "R ARM";
+const HG_PARTS: readonly HgPart[] = ["L", "R", "L ARM", "R ARM"];
+const HG_ARM = " FOREARM AND CUFF";
 if (linesBy !== "list" && linesBy !== "silent") throw new Error("--lines is list or silent");
 /** The bar the lead proposes (B840, 2): no pad more than this far inside a stack, a bill or a roll. */
 export const REACH_INSIDE_MM = 2;
@@ -913,10 +919,12 @@ try {
   // his glass.json names (Sal: L), while the glass is off its place; those ticks are counted apart, for a hand
   // that carries a glass closes on it.
   interface HandPts { mesh: THREE.SkinnedMesh; verts: number[]; bones: string[] }
-  const handPtsOf = (m: Man, side: "L" | "R"): HandPts[] => {
+  const handPtsOf = (m: Man, side: "L" | "R", arm = false): HandPts[] => {
     const root = (scene.man[m] as unknown as { root?: THREE.Object3D }).root ?? scene.root.getObjectByName(`${m.toLowerCase()}.built`);
     const out: HandPts[] = [];
-    const is = new RegExp(`(thumb|index|middle|ring|little|pinky|hand|palm).*_${side}$`, "i");
+    // The forearm and the cuff (B1328 (3)): every point, of the skin and of the sleeve, whose heaviest bone is that
+    // side's forearm. (A sleeve's points on the hand's own bone are in the hand's count, as they were.)
+    const is = arm ? new RegExp(`^(forearm|lower_?arm).*_${side}$`, "i") : new RegExp(`(thumb|index|middle|ring|little|pinky|hand|palm).*_${side}$`, "i");
     root?.traverse((o) => {
       const mesh = o as THREE.SkinnedMesh;
       if (!mesh.isSkinnedMesh) return;
@@ -939,10 +947,10 @@ try {
     });
     return out;
   };
-  const handPts = handsGlass ? (Object.fromEntries(MEN.map((m) => [m, { L: handPtsOf(m, "L"), R: handPtsOf(m, "R") }])) as Record<Man, Record<"L" | "R", HandPts[]>>) : null;
+  const handPts = handsGlass ? (Object.fromEntries(MEN.map((m) => [m, { L: handPtsOf(m, "L"), R: handPtsOf(m, "R"), "L ARM": handPtsOf(m, "L", true), "R ARM": handPtsOf(m, "R", true) }])) as Record<Man, Record<HgPart, HandPts[]>>) : null;
   if (handPts)
     for (const m of MEN)
-      for (const side of ["L", "R"] as const) {
+      for (const side of HG_PARTS) {
         const bones = new Map<string, number>();
         for (const h of handPts[m][side]) for (const b of h.bones) bones.set(b, (bones.get(b) ?? 0) + 1);
         hgPoints.set(`${m} ${side}`, { points: [...bones.values()].reduce((a, n) => a + n, 0), bones: [...bones.keys()].sort() });
@@ -1009,19 +1017,23 @@ try {
       let inverted = false;
       const gSig = Array.from(hgM.elements, (v) => v.toFixed(5)).join(",");
       for (const m of men) {
-        for (const side of ["L", "R"] as const) {
-          const hands = handPts[m][side];
+        for (const pk of HG_PARTS) {
+          const side = pk[0] as "L" | "R";
+          const arm = pk.length > 1;
+          const hands = handPts[m][pk];
           if (hands.length === 0) continue;
           const holdOf = scene.man[m].body.holds[side];
           if (!holdOf) continue;
           holdOf.updateWorldMatrix(true, false);
           hgHold.setFromMatrixPosition(holdOf.matrixWorld);
-          if (hgHold.distanceTo(hgC) > HANDS_GLASS_NEAR_M) continue;
+          if (hgHold.distanceTo(hgC) > (arm ? HANDS_GLASS_ARM_NEAR_M : HANDS_GLASS_NEAR_M)) continue;
           const now = (nowOf[m] ??= scene.man[m].drawAt(world as never, world.tick).now);
           const carried = off && id === `glass.${m}` && side === GLASS[m].hand;
-          const key = `${m} ${side} against ${id}${carried ? ", CARRIED by that hand" : ""}`;
-          const lastKey = `${seed}:${m}:${side}:${id}`;
-          const sig = `${now.name}:${now.step}:${Array.from(holdOf.matrixWorld.elements, (v) => v.toFixed(5)).join(",")}|${gSig}`;
+          const key = `${m} ${side}${arm ? HG_ARM : ""} against ${id}${carried ? ", CARRIED by that hand" : ""}`;
+          const lastKey = `${seed}:${m}:${pk}:${id}`;
+          // A forearm stands by its own bone as well as by the hold: both are in what a read is kept by.
+          const armBone = arm ? (hands[0]!.mesh.skeleton.bones.find((b) => b.name === hands[0]!.bones[0]) ?? null) : null;
+          const sig = `${now.name}:${now.step}:${Array.from(holdOf.matrixWorld.elements, (v) => v.toFixed(5)).join(",")}${armBone ? `|${Array.from(armBone.matrixWorld.elements, (v) => v.toFixed(5)).join(",")}` : ""}|${gSig}`;
           let read = hgLast.get(lastKey);
           if (!read || read.sig !== sig) {
             if (!inverted) {
@@ -1415,17 +1427,17 @@ for (const m of men) {
   }
 }
 if (handsGlass) {
-  console.log(`HANDS AGAINST GLASSES (the bar, the lead's B1161 (2): 0 points of a hand more than ${HANDS_GLASS_MM} mm inside the glass as the page draws it, its wall or its hollow, at any tick the hand's hold is near it, read against the glass's OWN surface: its outer side, its underside and its rim's plane; the nights' lines: ${linesRead.timed}): every point of a hand against every glass as drawn, ${hgDrawn.said}; a point's depth is read against the rules' bar (the hollow counted as inside it), where it stands against the glass as the page draws it; read where the hand's hold is within ${HANDS_GLASS_NEAR_M * 1000} mm of the glass's middle`);
-  for (const m of men) for (const side of ["L", "R"] as const) console.log(`  ${m} ${side}: ${hgPoints.get(`${m} ${side}`)?.points ?? 0} points, of the bones ${(hgPoints.get(`${m} ${side}`)?.bones ?? []).join(", ") || "none"}`);
+  console.log(`HANDS AGAINST GLASSES (the bar, the lead's B1161 (2): 0 points of a hand more than ${HANDS_GLASS_MM} mm inside the glass as the page draws it, its wall or its hollow, at any tick the hand's hold is near it, read against the glass's OWN surface: its outer side, its underside and its rim's plane; the nights' lines: ${linesRead.timed}): every point of a hand against every glass as drawn, ${hgDrawn.said}; a point's depth is read against the rules' bar (the hollow counted as inside it), where it stands against the glass as the page draws it; read where the hand's hold is within ${HANDS_GLASS_NEAR_M * 1000} mm of the glass's middle; THE FOREARM AND THE CUFF (the lead's B1328 (3)) are counted apart from the hand, in rows of their own: every point of the skin and of the sleeve whose heaviest bone is that side's forearm, read where the hand's hold is within ${HANDS_GLASS_ARM_NEAR_M * 1000} mm of the glass's middle`);
+  for (const m of men) for (const side of HG_PARTS) console.log(`  ${m} ${side}: ${hgPoints.get(`${m} ${side}`)?.points ?? 0} points, of the bones ${(hgPoints.get(`${m} ${side}`)?.bones ?? []).join(", ") || "none"}`);
   // What a bone's points are: a finger's last bone carries its pad and nail, its first and second its knuckles, the hand's bone the palm and the back of the hand.
-  const part = (bone: string): string => (/_3_[LR]$/.test(bone) ? "pad or nail" : /_[12]_[LR]$/.test(bone) ? "knuckle" : /^(hand|palm)/i.test(bone) ? "palm or back of the hand" : "other");
+  const part = (bone: string): string => (/_3_[LR]$/.test(bone) ? "pad or nail" : /_[12]_[LR]$/.test(bone) ? "knuckle" : /^(hand|palm)/i.test(bone) ? "palm or back of the hand" : /^(forearm|lower_?arm)/i.test(bone) ? "forearm or cuff" : "other");
   const bonesOf = (x: HandGlassRead): string =>
     [...x.bones]
       .sort((a, b) => b[1].mm - a[1].mm)
       .map(([bone, v]) => `${bone} (${part(bone)}) ${v.points} points to ${v.mm.toFixed(1)} mm`)
       .join(", ");
   const said = (key: string, r: HandGlassRow): string =>
-    `${key}: ${r.ticks} ticks near; a point of the hand inside the rules' bar at ${r.inside}, more than ${HANDS_GLASS_MM} mm inside it at ${r.over} (such a point in the drawn glass's HOLLOW at ${r.overHollow} ticks, in the drawn glass ITSELF, wall or bottom, at ${r.overGlass}, none but between the bar and the drawn wall's outer side at ${r.overOutsideOnly})` +
+    `${key}: ${r.ticks} ticks near; a point of the ${key.includes(HG_ARM) ? "forearm or cuff" : "hand"} inside the rules' bar at ${r.inside}, more than ${HANDS_GLASS_MM} mm inside it at ${r.over} (such a point in the drawn glass's HOLLOW at ${r.overHollow} ticks, in the drawn glass ITSELF, wall or bottom, at ${r.overGlass}, none but between the bar and the drawn wall's outer side at ${r.overOutsideOnly})` +
     (r.worst
       ? `; deepest ${r.worst.read.mm.toFixed(1)} mm (${r.worst.read.bone}, ${part(r.worst.read.bone)}, seed ${r.worst.seed} tick ${r.worst.tick}, ${r.worst.name} step ${r.worst.step}, action "${r.worst.action}"; that point ${r.worst.read.radMm.toFixed(1)} mm from the glass's middle line, ${r.worst.read.underRimMm.toFixed(1)} mm under the rim's plane, ${r.worst.read.overBottomMm.toFixed(1)} mm over the bottom, ${r.worst.read.hollow ? "IN THE HOLLOW" : r.worst.read.outside ? "OUTSIDE THE DRAWN WALL" : "IN THE GLASS ITSELF"}; at that tick, of the points more than ${HANDS_GLASS_MM} mm inside the bar, ${r.worst.read.hollowOver} in the hollow, ${r.worst.read.glassOver} in the glass itself and ${r.worst.read.outsideOver} outside the drawn wall: ${bonesOf(r.worst.read)})`
       : "") +
@@ -1438,7 +1450,7 @@ if (handsGlass) {
   if (tops.length === 0) console.log("  no hand's hold came within that of a glass");
   for (const [key, r] of tops) {
     console.log(`  ${said(key, r)}`);
-    if (r.own > 0) failures.push(`${key}: a point of the hand more than ${HANDS_GLASS_MM} mm inside the glass's own surface at ${r.own} of ${r.ticks} ticks (wall or bottom ${r.ownWall}, hollow ${r.ownHollow})`);
+    if (r.own > 0) failures.push(`${key}: a point of the ${key.includes(HG_ARM) ? "forearm or cuff" : "hand"} more than ${HANDS_GLASS_MM} mm inside the glass's own surface at ${r.own} of ${r.ticks} ticks (wall or bottom ${r.ownWall}, hollow ${r.ownHollow})`);
     const by = [...hgRows].filter(([k, x]) => k.startsWith(`${key} | `) && x.inside > 0).sort((x, y) => (y[1].worst?.read.mm ?? 0) - (x[1].worst?.read.mm ?? 0) || y[1].over - x[1].over);
     for (const [k, x] of by.slice(0, listMost)) console.log(`      ${said(k.slice(key.length + 3), x)}`);
     if (by.length > listMost) console.log(`      and ${by.length - listMost} more performances with a point inside`);
