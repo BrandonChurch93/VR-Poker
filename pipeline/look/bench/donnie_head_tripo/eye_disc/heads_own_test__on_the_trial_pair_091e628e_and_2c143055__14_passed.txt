@@ -1,0 +1,46 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's film head made from Brandon's file (/tmp/jaw/e1dir/donnie-head.film.glb) > no point of any shape moves more than 1.5 times the old head's most for that shape
+donnie tripo head, film: 103 shapes over 8 parts read; the furthest against the old head is head mouthStretchLeft: old 14.19 mm, now 17.21 mm (1.21 times); over 1.5 times: none
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's film head made from Brandon's file (/tmp/jaw/e1dir/donnie-head.film.glb) > in a blink no point of the socket's lining moves further than the lid's own edge
+donnie tripo head, film: eyeBlinkLeft: the lid's edge (52 points) moves at most 11.96 mm, the socket's lining (544 points) at most 10.73 mm, 0 of them further than the edge; eyeBlinkRight: the lid's edge (50 points) moves at most 11.85 mm, the socket's lining (529 points) at most 11.64 mm, 0 of them further than the edge
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's rough head made from Brandon's file (/tmp/jaw/e1dir/donnie-head.rough.glb) > no point of any shape moves more than 1.5 times the old head's most for that shape
+donnie tripo head, rough: 72 shapes over 5 parts read; the furthest against the old head is head mouthStretchLeft: old 14.12 mm, now 17.13 mm (1.21 times); over 1.5 times: none
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's rough head made from Brandon's file (/tmp/jaw/e1dir/donnie-head.rough.glb) > in a blink no point of the socket's lining moves further than the lid's own edge
+donnie tripo head, rough: eyeBlinkLeft: the lid's edge (24 points) moves at most 10.12 mm, the socket's lining (225 points) at most 9.34 mm, 0 of them further than the edge; eyeBlinkRight: the lid's edge (19 points) moves at most 10.14 mm, the socket's lining (227 points) at most 9.26 mm, 0 of them further than the edge
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's two tiers made from Brandon's file > the place the holds' reader takes between the lips stands within 1 mm on rough and film
+donnie tripo head, between the lips: film [-1.38, -90.09, 39.78] mm (upper lip 1583 points, lower 363), rough [-1.33, -90.33, 39.92] mm (upper lip 221 points, lower 65), 0.28 mm apart
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's chin at the laugh's peak (B1587 (5) item 3) > film: the chin's underside drops within 10 percent of 1.15 times the teeth's gap
+donnie tripo head, film, the laugh's peak: the chin's underside drops 17.97 mm, the teeth's gap 15.62 mm, 1.151 of it (31 points of the middle's band)
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's chin at the laugh's peak (B1587 (5) item 3) > rough: the chin's underside drops within 10 percent of 1.15 times the teeth's gap
+donnie tripo head, rough, the laugh's peak: the chin's underside drops 18.55 mm, the teeth's gap 16.09 mm, 1.153 of it (8 points of the middle's band)
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's rough head's shapes (B1605 (4), B1646 (2)) > carry positions alone: no shape of any draw has a normal entry
+donnie tripo head, rough: 72 shape entries, 0 with a normal entry
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's eyes' discs: F3's colour and a pupil (B1646 (5)) > film eyeball_L: a dark pupil on the axis and an iris within 3 of F3's L, a and b
+donnie tripo head, film eyeball_L: pupil 25 points, most luma 0.0032; iris 24 points from 11.2 degrees, Lab 24.32, 12.55, 6.61 against F3's 24.34, 12.62, 6.56
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's eyes' discs: F3's colour and a pupil (B1646 (5)) > film eyeball_R: a dark pupil on the axis and an iris within 3 of F3's L, a and b
+donnie tripo head, film eyeball_R: pupil 25 points, most luma 0.0032; iris 24 points from 11.4 degrees, Lab 24.32, 12.55, 6.61 against F3's 24.34, 12.62, 6.56
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's eyes' discs: F3's colour and a pupil (B1646 (5)) > rough eyeball_L: a dark pupil on the axis and an iris within 3 of F3's L, a and b
+donnie tripo head, rough eyeball_L: pupil 1 points, most luma 0.0032; iris 12 points from 11.3 degrees, Lab 24.32, 12.55, 6.61 against F3's 24.34, 12.62, 6.56
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's eyes' discs: F3's colour and a pupil (B1646 (5)) > rough eyeball_R: a dark pupil on the axis and an iris within 3 of F3's L, a and b
+donnie tripo head, rough eyeball_R: pupil 1 points, most luma 0.0032; iris 12 points from 11.3 degrees, Lab 24.32, 12.55, 6.61 against F3's 24.34, 12.62, 6.56
+
+ ✓  unit  pipeline/heads/donnie/tripo/shapes.test.mjs (14 tests) 815ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  18:07:44
+   Duration  1.34s (transform 105ms, setup 0ms, import 140ms, tests 815ms, environment 0ms)
+

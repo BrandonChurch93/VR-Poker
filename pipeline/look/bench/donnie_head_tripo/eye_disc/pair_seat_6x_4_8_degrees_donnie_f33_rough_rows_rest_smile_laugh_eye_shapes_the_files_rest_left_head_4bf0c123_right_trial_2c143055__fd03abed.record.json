@@ -1,6 +1,6 @@
 {
  "file": "pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.png",
- "layout": "columns: left the head file 4bf0c123 (standing rough), right the trial file 2c143055 (eye_disc.py, not a head file of any commit); rows from the top: rest, smile, laugh; from the seat at 6x (upright angle 4.8 degrees); eye shapes and balls as the file has them at rest (the page's look dropped for the still); drawn on the scratch merge fd03abed = heads' tip 219d1e6a + this branch's 9ae8a10f; nothing drawn on the pictures",
+ "layout": "columns: left the head file 4bf0c123 (standing rough), right the trial file 2c143055 (eye_disc.py, not a head file of any commit); rows from the top: rest, smile, laugh; from the seat at 6x (upright angle 4.8 degrees); the lids' eye shapes are the file's rest (the page's eye shapes dropped for the still: none set), the balls are turned as the game's look turns them at that frame (down 23.4 degrees, in 10.3 and 11.7); drawn on the scratch merge fd03abed = heads' tip 219d1e6a + this branch's 9ae8a10f. This record replaces the one of commit 4288ecaf, whose words said the balls were as the file has them: they were not; the picture is the same; nothing drawn on the pictures",
  "cropOfTheStillPx": [
   0,
   0,
@@ -21,7 +21,7 @@
  },
  "laidBy": {
   "tool": "pipeline/heads/donnie/tripo/seat_row.py",
-  "commit": "d5219c8ee162f653c9bd517005f01c37fc3c127d",
+  "commit": "12e3c3404298dbde8979bf5c1cccd0a6110f1d4d",
   "changes": 0
  },
  "lightsOfTheScene": [
