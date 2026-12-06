@@ -933,3 +933,17 @@ picture of its own (a die) is left.
   The same take aimed at the ball (--aim-at 0.24,0.76,0.12 --fov 20): 0 of 921,600.
   Each pair has one sha256 (each21 0683b0c49f80c5cb, the ball from the seat d0477019389a1777, aimed
   149df84432514172).
+- The tests on 8b355b3359f4fe053ad526978121fa39af1f65be, read 04:47 to 04:58 UTC, trees clean (0, 0), expected
+  failures 0, skips 0: the shop's 47 files on the commit itself 561 of 561, 177.82 s; on the merge
+  1e20041e5337845e7c1a60af0fe1641eef34bf71 (parents 8b355b33 and fd6285a43d3bc3f9c0536b1be5f0667ab40278a9, never
+  pushed): tsc 0; the three whole-night files 22 of 22, 123.14 s; the nine tests/talk* files 160 of 160, 334.37 s.
+
+## B1305 (5): what stood in the card's lower 0.28 before the band, and what could stand there
+
+- Before 58d0eec5 the grid ran from 0.22 to 0.94 of the card's height in two rows: the lower 0.28 held the
+  second row of tiles from about a quarter of its height down (their pictures' lower parts and their price rows),
+  and in the big view the BACK plate. Today it is bare paper in the first view; in the big view the coffee ring is
+  drawn there (middle at 0.14 of the width, 0.80 of the height).
+- kit/13-SHOP.md, section 3: "There is no other text on it". So a name or a rule in words is against the kit as
+  it stands. Without words: the coffee ring of the first view (today at 0.84 of the width, 0.34 of the height,
+  under the tiles), a printed rule or border that closes the grid, the card stock's wear. Nothing built.
