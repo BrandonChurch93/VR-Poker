@@ -2419,3 +2419,13 @@ rocket, clippers: $190 of $200), and the whiskey at $20 is then short. MEASURED 
 (7a3d739b with f792fdfb, clean tree): tsc 0; tests/shop.* 55 files, 652 of 652, 0 expected failures, 247.63 s. Drawn from it, zero
 changes: 8 pictures, 0 errors; the two new ones kept as the tool's PNGs (card.plate.short.grid, card.plate.short.tile). NO MONEY and
 TABLE'S FULL stay undrawn: each shows for 3 s after an order leaves the line, which no press brings about in the held take.
+
+## 3:17 PM MT, Dec 6 — heartbeat: the print's mends are being built, not yet committed
+
+- Correction: the note above headed "2:49 PM MT" was written at 2:45 PM MT.
+- STATED by the lead (B1828, B1835, B1842): two more readers' readings; the list of mends grew (the zero open in both faces, the ball pink, six pictures drawn again, a name on every tile, a reason for the raised price, what parts OWNED from ORDERED, the black block in the stills' corner).
+- MEASURED on an uncommitted tree (scratch d79e80b6 plus edits to src/shop/draw3d.ts and three shop test files), by the rows of tests/shop.print.test.ts, px at 25 px a degree on the rough card: struck price in the grid 12.0 capital / 3.1 stroke (was 9.9 / 2.0); OWNED and SHORT in the grid 12.1 capital (was 5.0); name on a tile 12.0; price 12.0 / 3.0 typed with a capital O for the nought.
+- MEASURED from the pixels of a probe still (not a proof, drawn with --allow-changes): the O of $1O shows 3 px open in its middle rows, no mark in it; OWNED on the grid's tile shows capitals 12 px high with strokes 3 px.
+- MEASURED: the black block in the corner of the read stills is the caption's plate of Sal's line G1.01 with his portrait (captionCard in src/ui/cards.ts, placed by placeCaption in src/ui/placer.ts); in the wide still of the same take it stands at about x 14 to 488, y 455 to 573 of 1280 x 720. Not the shop's draw.
+- UNKNOWN: what a fresh reader reads from the mended card; what type the headset's browser draws the card with (the drawer asks for Courier New and Georgia; the proof machine draws Liberation Mono Bold and Noto Serif Bold Italic).
+- Free disk 4,844 MB.
