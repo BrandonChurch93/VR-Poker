@@ -785,6 +785,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the cards' middle in the wrist's frame, as the hand has them now
     const now = world.hands[side].wrist;
     const inHand = rot(qConj(now.q), sub(row.mid, now.p));
+    // PAST HIS LINE THE FAN IS LAID WHERE HE LETS IT GO: his fold, a move of the game (MEASURED without this:
+    // tests/hands.playthrough.test.ts 4 of 6, the fold at (0, 0.06) laid back in his row)
+    const plain = carry(world, side, h, true);
+    if (!plain) return null;
+    const lets = add(plain.p, rot(plain.q, inHand));
+    if (row.past(lets[0], lets[2])) return null;
     let at: Vec3 = [row.own[0], feltY, row.own[1]];
     let pose = carry(world, side, h, true, at);
     for (let i = 0; pose && i < 4; i++) {

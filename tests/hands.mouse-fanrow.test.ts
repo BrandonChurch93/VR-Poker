@@ -171,4 +171,73 @@ describe("the fan held by the mouse", () => {
       `where the five lie at tick 60: ${after.map((t) => `${t.id} (${t.p.map((n) => n.toFixed(3)).join(", ")})`).join("; ")}`,
     );
   }, 120_000);
+  // PAST HIS LINE THE FAN IS LAID WHERE HE LETS IT GO: that is his fold, a move of the game, and it stands (the
+  // lead's B1572, 3: "or to the nearest free place on the felt"). MEASURED on the hands' 31584621, which took every
+  // fan let go by a hand at rest back to his row: tests/hands.playthrough.test.ts 4 of 6, the fold at (0, 0.06)
+  // laid back in his row, "left hand did not grab stack.Vince.12" three hands later.
+  it("is laid past his line where he lets it go there: the five lie past the line, no card back in his row", async () => {
+    const read = await readTheList();
+    console.log(`list read: ${read.said}`);
+    const { systems } = makeSystems({ playerByHands: true });
+    const engine = createEngine({ seed: 2, systems });
+    const world = engine.world;
+    const mouse = mouseHands(config, tablePort);
+    const pressed: string[] = [];
+    engine.setSource({
+      name: mouse.name,
+      at: (tick, w) => {
+        const from = mouse.at(tick, w);
+        return pressed.length
+          ? { ...from, presses: [...from.presses, ...pressed.splice(0)] }
+          : from;
+      },
+    });
+    const until = (what: string) => {
+      for (
+        let i = 0;
+        i < 400 &&
+        !(
+          world.game.pending?.actor === "You" &&
+          world.game.pending.what === what
+        );
+        i++
+      )
+        engine.step(30);
+    };
+    until("ante");
+    pressed.push(
+      `move:${JSON.stringify({ do: "push_stacks", stacks: config.game.anteStacks })}`,
+    );
+    until("turn");
+    const row = cardsAt(world.things, "row", "You");
+    expect(row.length).toBe(5);
+    const s = mouse.screenOf(row[2].p as [number, number, number])!;
+    mouse.push(world.tick, { type: "move", x: s[0], y: s[1] });
+    engine.step(20);
+    mouse.push(world.tick, { type: "down" });
+    engine.step(60);
+    expect(world.hands.right.holds).toBe("fan.You");
+    const place: [number, number, number] = [0, config.seat.tableHeightM, 0.06];
+    const to = mouse.screenOf(place)!;
+    mouse.push(world.tick, { type: "move", x: to[0], y: to[1] });
+    engine.step(90);
+    mouse.push(world.tick, { type: "up" });
+    engine.step(60);
+    const cards = tablePort.playerCards(world);
+    const lying = cards.filter((k) => k.heldBy === null);
+    const mid = [0, 2].map(
+      (a) =>
+        lying.reduce((sum, k) => sum + tablePort.shape(world, k.id)!.p[a], 0) /
+        Math.max(1, lying.length),
+    );
+    console.log(
+      `the fan let go over (0, 0.06): ${lying.length} of his cards lie in no hand, ${lying.filter((k) => k.pastLine).length} past his line, their middle (${mid.map((n) => n.toFixed(3)).join(", ")}); in his row ${cardsAt(world.things, "row", "You").length}; pending ${JSON.stringify(world.game.pending)}`,
+    );
+    expect([world.hands.left.holds, world.hands.right.holds]).toEqual([
+      null,
+      null,
+    ]);
+    expect(lying.filter((k) => k.pastLine).length).toBe(5);
+    expect(Math.hypot(mid[0] - place[0], mid[1] - place[2])).toBeLessThan(0.05);
+  }, 120_000);
 });

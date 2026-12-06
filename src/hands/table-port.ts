@@ -223,7 +223,7 @@ export const realTablePort = (): TablePort => {
       if (held.length === 0) return null;
       const mid: Vec3 = [0, 0, 0];
       for (const t of held) for (let a = 0; a < 3; a++) mid[a] += t.p[a] / held.length;
-      return { own: [ROWS.You.at[0], ROWS.You.at[1]], mid };
+      return { own: [ROWS.You.at[0], ROWS.You.at[1]], mid, past: (x, z) => isPastLineOf("You", [x, z]) };
     },
     playersLying: (world, id) =>
       world.things.list.some((t) => t.id === id && lies(t) && (t.kind === "keys" || (isMoney(t) && t.owner === "You") || (mine(t) && spotOf(t) !== "fan"))),
