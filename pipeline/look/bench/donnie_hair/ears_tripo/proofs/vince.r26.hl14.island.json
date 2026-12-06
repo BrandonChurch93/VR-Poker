@@ -1,0 +1,119 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_island.py",
+ "head": "vince-head.rough.pair0299.glb",
+ "headSha256": "c9ea508bdde697a7e6864c2af7bbe421d3565b59c318beab33186ff4d2ad434d",
+ "headBytes": 3517764,
+ "picture": 1024,
+ "box": null,
+ "times": 4.0,
+ "leastTexelsAMm_middleOfAllRows": 0.419,
+ "rows": 39,
+ "rowsAreaMm2": 4833.0,
+ "groups": 2,
+ "pieces": 4,
+ "piecesAt": [
+  [
+   2,
+   2,
+   63,
+   31,
+   false
+  ],
+  [
+   306,
+   2,
+   66,
+   57,
+   false
+  ],
+  [
+   428,
+   2,
+   74,
+   56,
+   false
+  ],
+  [
+   349,
+   235,
+   74,
+   80,
+   false
+  ]
+ ],
+ "texelsAMmAsked": 1.4,
+ "ratioAsked": 0.0,
+ "softTexels": 0.0,
+ "timesAsked": 4.0,
+ "texelsAMmLaid": 1.4,
+ "marginTexels": 2,
+ "rowsLeastTexelsAMm_before_middle_least": [
+  0.163,
+  0.008
+ ],
+ "rowsLeastTexelsAMm_after_middle_least": [
+  1.389,
+  1.237
+ ],
+ "rowsMostTexelsAMm_after_middle_most": [
+  1.409,
+  1.638
+ ],
+ "texelsUnderTheRowsBefore": 1889,
+ "texelsUnderTheRowsAfter": 9457,
+ "texelsOfTheEdgesFilled": 6322,
+ "mmToHisNearestPoint_middle_p95": [
+  1.45,
+  4.8
+ ],
+ "points": 7405,
+ "pointsMore": 26,
+ "trianglesMore": 0,
+ "normalTexelsLaidFlat": 0,
+ "bake": {
+  "texels": 9457,
+  "sigmaTexels": 0.5,
+  "near": 16,
+  "frame": "the split points' tangents made anew, y not turned",
+  "texelsWhereNoneOfHisPointsFacesTheRow_laidFlat": 285,
+  "liftedTo0.1": 0,
+  "bakedAgainstHis_deg_mean_mid_p95": [
+   0.18,
+   0.18,
+   0.3
+  ],
+  "rowsReadingHis": {
+   "hair": 39,
+   "skin": 0,
+   "any": 0
+  },
+  "fairOver": 0.0,
+  "mixedRows": "any",
+  "mixedRowsTexelsReadingHis": {
+   "hair": 0,
+   "skin": 0
+  }
+ },
+ "bakeRuleCheck": {
+  "rows": 400,
+  "texels": 31221,
+  "asThePageDecodes": [
+   23.11,
+   17.68,
+   61.29
+  ],
+  "yTheOtherWay": [
+   24.07,
+   18.75,
+   62.13
+  ],
+  "aFlatPicture": [
+   1.26,
+   0.0,
+   0.0
+  ]
+ },
+ "normalTexelsVacatedFilled": 1890,
+ "normalTexelsVacatedChanged": 1887,
+ "patch": "hl14.patch.npz"
+}
