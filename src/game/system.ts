@@ -117,6 +117,10 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
     step(world) {
       if (!night) return;
       if (!night.over) {
+        // B1379 (1): what the shop wrote that it holds on the tick before is told to the game before its step, so
+        // that a night that ends in this step (a leave among the moves, or any other end) gives it back itself.
+        const held = Array.isArray(world.shop.held) ? world.shop.held : [];
+        night.game.shopHolds(held.reduce((sum, h) => sum + (Number.isInteger(h?.stacks) && h.stacks > 0 ? h.stacks : 0), 0));
         const spends = world.shop.spends.map((s) => ({
           do: "spend" as const,
           stacks: s.stacks,

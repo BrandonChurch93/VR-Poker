@@ -173,6 +173,7 @@ describe("Vince's and Donnie's sips over whole nights of seeds 2, 1987 and 3 (B7
     const drawn = {} as Record<Man, Built>, bare = {} as Record<Man, Built>;
     for (const m of MEN) { drawn[m] = await join(m); bare[m] = await join(m); }
     const problems: string[] = [];
+    const picksOf = Object.fromEntries(MEN.map((m) => [m, 0])) as Record<Man, number>;
     for (const seed of SEEDS) {
       const first = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true }).engine.world as World;
       for (const m of MEN) {
@@ -261,13 +262,25 @@ describe("Vince's and Donnie's sips over whole nights of seeds 2, 1987 and 3 (B7
             `drawn steps with his line on and the rim within 20 mm of his lips ${r.lineAtLips} (the most in one cut ${r.lineAtLipsMostACut}; bar 2); ` +
             `the breath's rise from the grab to the back at most ${r.breathHeldMm.toFixed(3)} mm; the chest's largest step with no share ${r.breathOwnMm.toFixed(2)} mm, through the eases ${r.breathEaseMm.toFixed(2)} mm (${r.breathEaseAt})`,
         );
-        expect(r.held, `seed ${seed} ${m}: drawn steps with the glass in the hand`).toBeGreaterThan(30);
-        expect(r.picks, `seed ${seed} ${m}: pick-ups`).toBeGreaterThanOrEqual(2);
+        // THE FLOORS (the lead's B1196 (3)): each seed over 20 drawn steps with the glass in the hand and 1 or more
+        // pick-ups; 6 or more pick-ups a man over the three seeds (read after the seeds' loop). Before, each seed
+        // over 30 and 2 or more. The reason is the re-timing of Vince's sips alone: sip.1 is 51 drawn steps where it
+        // was 36 and sip.2 54 where it was 40 (the way to the glass and back re-posed around his piles, the lips
+        // held 0.400 s), so the men's action starts fall on other ticks and other actions are drawn on them.
+        // MEASURED on these nights (silent lengths; this file reads no list), drawn steps held / pick-ups, the
+        // commit before this one (0e2de940 on fd6285a4) -> this commit:
+        //   Vince  seed 2: 120 / 6 -> 182 / 8;   seed 1987: 161 / 8 -> 312 / 12;    seed 3: 131 / 7 -> 26 / 1
+        //   Donnie seed 2: 180 / 9 -> 185 / 9;   seed 1987: 540 / 24 -> 548 / 24;   seed 3: 408 / 19 -> 416 / 19
+        // Vince's seed 3 has one sip begun where it had seven; over the three seeds his pick-ups are 21 where they were 21.
+        expect(r.held, `seed ${seed} ${m}: drawn steps with the glass in the hand`).toBeGreaterThan(20);
+        expect(r.picks, `seed ${seed} ${m}: pick-ups`).toBeGreaterThanOrEqual(1);
+        picksOf[m] += r.picks;
         expect(r.lineAtLipsMostACut, `seed ${seed} ${m}: drawn steps of his line with the rim at his lips in one cut`).toBeLessThanOrEqual(2);
         expect(r.breathHeldMm, `seed ${seed} ${m}: the breath's rise with the glass in the hand, mm`).toBeLessThan(0.001);
         expect(r.breathEaseMm, `seed ${seed} ${m}: the chest's largest step through the eases, mm (${r.breathEaseAt})`).toBeLessThanOrEqual(BREATH[m]);
       }
     }
+    for (const m of MEN) expect(picksOf[m], `${m}: pick-ups over the three seeds`).toBeGreaterThanOrEqual(6);
     expect(problems).toEqual([]);
   }, 900_000);
 });

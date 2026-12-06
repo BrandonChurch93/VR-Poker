@@ -1,0 +1,77 @@
+{
+  "merge": "28824772001585da9ccfcd07ccc12b7e8b6f14fe",
+  "parents": {
+    "heads agent/tripo-heads-in-game": "2972d7f641602dca21482c2c900432ae8994a143",
+    "shop agent/shop-unit": "58d0eec5c02ca24aeab0a15389a35721a1eac846"
+  },
+  "neverPushed": true,
+  "changesInTheTreeAfterTheDraws": 0,
+  "tools": [
+    "pipeline/look/bench/shop_tools/seat3x.mjs --tier rough --out <dir> --jpeg",
+    "pipeline/look/bench/shop_tools/cardhands.mjs --tier rough --out <dir> --plays in-hand --whats tag --lens both",
+    "pipeline/look/bench/shop_tools/cardhands.mjs --tier rough --out <dir> --plays in-hand --whats tile,buy,back --lens both"
+  ],
+  "pictures": [
+    "cardhands.in-hand.03.tag.eyes.rough.jpg",
+    "cardhands.in-hand.03.tag.read.rough.png",
+    "cardhands.in-hand.04.tile.eyes.rough.jpg",
+    "cardhands.in-hand.04.tile.read.rough.jpg",
+    "cardhands.in-hand.05.buy.eyes.rough.jpg",
+    "cardhands.in-hand.05.buy.read.rough.jpg",
+    "cardhands.in-hand.06.back.eyes.rough.jpg",
+    "cardhands.in-hand.06.back.read.rough.jpg",
+    "shop_card_3x_rough.jpg",
+    "shop_seat_rough.jpg"
+  ],
+  "jpegsMadeFromTheToolsPng": {
+    "how": "PIL 13.0.0, Image.save(quality=90), outside the tool; the record beside each is the tool's own for the PNG, bytes unchanged (B831)",
+    "files": [
+      {
+        "jpeg": "cardhands.in-hand.03.tag.eyes.rough.jpg",
+        "fromPng": "cardhands.in-hand.03.tag.eyes.rough.png",
+        "pngSha256": "61607842a3c0b390ef5b7ce34766b3c95018c1a33e7b23655111afe2728d0170",
+        "pngBytes": 1613240
+      },
+      {
+        "jpeg": "cardhands.in-hand.04.tile.read.rough.jpg",
+        "fromPng": "cardhands.in-hand.04.tile.read.rough.png",
+        "pngSha256": "4ccff42077ecf74af1320467c44cddda4a3bbe9730aa9ea8218bbfc23450de2b",
+        "pngBytes": 1520289
+      },
+      {
+        "jpeg": "cardhands.in-hand.04.tile.eyes.rough.jpg",
+        "fromPng": "cardhands.in-hand.04.tile.eyes.rough.png",
+        "pngSha256": "510f434adb393efebbc7a3c0d4bbedf135222fcc8a363f21615fd0eedc5c93a3",
+        "pngBytes": 1611195
+      },
+      {
+        "jpeg": "cardhands.in-hand.05.buy.read.rough.jpg",
+        "fromPng": "cardhands.in-hand.05.buy.read.rough.png",
+        "pngSha256": "23b23af9bf3f376417ce2b395e36547e9c2d734ac4465bb72bf4513c3bd32db4",
+        "pngBytes": 1361382
+      },
+      {
+        "jpeg": "cardhands.in-hand.05.buy.eyes.rough.jpg",
+        "fromPng": "cardhands.in-hand.05.buy.eyes.rough.png",
+        "pngSha256": "76163c0c9f632fc8eed6676ea8aad5fc41e72637b13a5e1542242ccdb3781eda",
+        "pngBytes": 1586273
+      },
+      {
+        "jpeg": "cardhands.in-hand.06.back.read.rough.jpg",
+        "fromPng": "cardhands.in-hand.06.back.read.rough.png",
+        "pngSha256": "20fbdba0d4a7ad73e1d45046271f948ae3374a9b247c164cd21ae1310e9057b1",
+        "pngBytes": 1353442
+      },
+      {
+        "jpeg": "cardhands.in-hand.06.back.eyes.rough.jpg",
+        "fromPng": "cardhands.in-hand.06.back.eyes.rough.png",
+        "pngSha256": "8af482db3fe94eca3aa54b8eda6240472cd9cb3efb9675dd66d02bdf2d2fd9bd",
+        "pngBytes": 1544797
+      }
+    ]
+  },
+  "pngKept": {
+    "file": "cardhands.in-hand.03.tag.read.rough.png",
+    "why": "the count of cells under a hand on each tile at the read lens (fingers.json) is read from this file's pixels (B831)"
+  }
+}

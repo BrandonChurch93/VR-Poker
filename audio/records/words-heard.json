@@ -1,5 +1,5 @@
 {
- "note": "What a free speech-to-text tool heard (kit/addenda/009, section 5, M24): faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; models small.en then medium.en. A tool's word, not a hearing by a person. `heard`: by the file's sha256 and the model. `rows`: the verdict of each cut file. Written by node pipeline/sound/hear.mjs.",
+ "note": "What a free speech-to-text tool heard (kit/addenda/009, section 5, M24): faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; models small.en then medium.en. A tool's word, not a hearing by a person. `heard`: by the file's sha256 and the model; a row that is not in English (pipeline/sound/row-languages.json, the lead's ruling B1368 (3)) is also kept by its sha256, the model small and the language handed to it, with `language` beside the model. `rows`: the verdict of each cut file. Written by node pipeline/sound/hear.mjs.",
  "heard": {
   "e2c0e093ddc48859bcf5989e30393994c3db29825cd03d30d29ed2293e393f55:small.en": {
    "text": "Handy up, gentlemen!",
@@ -70979,6 +70979,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:41 PM MT",
    "file": "out/work/sound/rest-cuts/C6.10.take1/C6.10.wav"
+  },
+  "0ba1c82b3cfd26fd19c5da54073e3baffa90b7e6df3cfecb346c3ce04ed48d22:small:sv": {
+   "text": "Jag älskar dig.",
+   "words": [
+    {
+     "w": "Jag",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.823
+    },
+    {
+     "w": "älskar",
+     "start": 0.44,
+     "end": 1.34,
+     "p": 0.904
+    },
+    {
+     "w": "dig.",
+     "start": 1.34,
+     "end": 1.52,
+     "p": 0.988
+    }
+   ],
+   "model": "small",
+   "language": "sv",
+   "languageBy": "handed to the tool by pipeline/sound/row-languages.json, not guessed by it",
+   "when": "Dec 6, 2026, 2:09 AM MT",
+   "file": "audio/voice/cuts/D1.157.wav"
   }
  },
  "rows": {

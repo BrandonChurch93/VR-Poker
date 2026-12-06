@@ -2,19 +2,19 @@
  "id": "C3.07",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.245,
+ "frames": 76,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C3.07.timing.passed",
+  "file": "public/audio/opus/voice/C3.07.json",
+  "sha": "ee8d7d17ca01b3dc"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "To",
    "sounds": "T UW1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.213
+   "start": 0.03,
+   "end": 0.19
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.28,
-   "end": 0.48
+   "start": 0.27,
+   "end": 0.37
   },
   {
    "word": "game",
    "sounds": "G EY1 M",
    "from": "dictionary",
-   "start": 0.547,
-   "end": 0.813
+   "start": 0.43,
+   "end": 0.91
   }
  ],
  "sounds": [
@@ -46,56 +46,56 @@
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.122
+   "start": 0,
+   "end": 0.081
   },
   {
    "word": 0,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.122,
-   "end": 0.213
+   "start": 0.081,
+   "end": 0.19
   },
   {
    "word": 1,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.28,
-   "end": 0.378
+   "start": 0.27,
+   "end": 0.319
   },
   {
    "word": 1,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.378,
-   "end": 0.48
+   "start": 0.319,
+   "end": 0.37
   },
   {
    "word": 2,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.547,
-   "end": 0.602
+   "start": 0.43,
+   "end": 0.529
   },
   {
    "word": 2,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.602,
-   "end": 0.751
+   "start": 0.529,
+   "end": 0.797
   },
   {
    "word": 2,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.751,
-   "end": 0.813
+   "start": 0.797,
+   "end": 0.91
   }
  ],
  "closures": 1,
@@ -114,5 +114,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C3.07.wav"
 }

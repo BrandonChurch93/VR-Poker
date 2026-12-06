@@ -1,0 +1,76 @@
+{
+  "merge": "8c5d2c0d400742a281bcc1f1f18dac291fa54ab5",
+  "parents": {
+    "heads agent/tripo-heads-in-game": "406cd30135cfc9b7e963c45c2cc7218e70e8c6f5",
+    "shop agent/shop-unit": "9830305491e96b91b68e967c6b5623c2147b06bf"
+  },
+  "neverPushed": true,
+  "changesInTheTreeAfterTheDraws": 0,
+  "tools": [
+    "pipeline/look/bench/shop_tools/cardhands.mjs --tier rough --out <dir> --plays in-hand --whats tag,tile,buy,back --lens both"
+  ],
+  "pictures": [
+    "cardhands.in-hand.04.tile.read.rough.jpg",
+    "cardhands.in-hand.04.tile.eyes.rough.jpg",
+    "cardhands.in-hand.05.buy.read.rough.jpg",
+    "cardhands.in-hand.05.buy.eyes.rough.jpg",
+    "cardhands.in-hand.06.back.read.rough.jpg",
+    "cardhands.in-hand.06.back.eyes.rough.jpg"
+  ],
+  "jpegsMadeFromTheToolsPng": {
+    "how": "PIL 13.0.0, Image.save(quality=90), outside the tool; the record beside each is the tool's own for the PNG, bytes unchanged (B831)",
+    "files": [
+      {
+        "jpeg": "cardhands.in-hand.04.tile.read.rough.jpg",
+        "fromPng": "cardhands.in-hand.04.tile.read.rough.png",
+        "pngSha256": "e39840ce979fc9b218248ca15840cdf717ab4c33e8d2ac01dce822b0487bed09",
+        "pngBytes": 1520294
+      },
+      {
+        "jpeg": "cardhands.in-hand.04.tile.eyes.rough.jpg",
+        "fromPng": "cardhands.in-hand.04.tile.eyes.rough.png",
+        "pngSha256": "7d7c7d90dbc7d0e06b3b28c108e0d0e2792ea1c6e34b4c2092103b4253581894",
+        "pngBytes": 1611428
+      },
+      {
+        "jpeg": "cardhands.in-hand.05.buy.read.rough.jpg",
+        "fromPng": "cardhands.in-hand.05.buy.read.rough.png",
+        "pngSha256": "1af0ef6051d4645002d71f75b9d5de2cb2d49c5a5387aee0ef307d3dc0b146d0",
+        "pngBytes": 1366562
+      },
+      {
+        "jpeg": "cardhands.in-hand.05.buy.eyes.rough.jpg",
+        "fromPng": "cardhands.in-hand.05.buy.eyes.rough.png",
+        "pngSha256": "ce62ad1ecd7a7c0bb927432ee5991d796e0506aa8e68e6e44f374ff95c5339f6",
+        "pngBytes": 1588518
+      },
+      {
+        "jpeg": "cardhands.in-hand.06.back.read.rough.jpg",
+        "fromPng": "cardhands.in-hand.06.back.read.rough.png",
+        "pngSha256": "76afff2a770dda91a8666de74f6866397e18e28b7c6b81ec75fb56dd3c042972",
+        "pngBytes": 1378760
+      },
+      {
+        "jpeg": "cardhands.in-hand.06.back.eyes.rough.jpg",
+        "fromPng": "cardhands.in-hand.06.back.eyes.rough.png",
+        "pngSha256": "319a7e9e697aeccf6626510110d0325de87bc9a8ec3f9d2db1fa56802c54772a",
+        "pngBytes": 1551455
+      }
+    ]
+  },
+  "drawnAndNotCommitted": {
+    "why": "the tag's frame shows the grid, which this change does not move; no number is quoted from these files",
+    "files": [
+      {
+        "png": "cardhands.in-hand.03.tag.read.rough.png",
+        "pngSha256": "f9c99ecd6a89e43a7847d79f09410937aeb13a76a0e364294fce2c4038ade653",
+        "pngBytes": 1389158
+      },
+      {
+        "png": "cardhands.in-hand.03.tag.eyes.rough.png",
+        "pngSha256": "4f2385f39796052bb07da9b551947ff74ed9b81eba9d51e00ff8fa3a2170f215",
+        "pngBytes": 1613437
+      }
+    ]
+  }
+}

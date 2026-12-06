@@ -3,7 +3,7 @@
 // action begins first, the scene goes over in a blend of 0.2 s or more, never a cut to the home pose."
 // No three.js here: Node tools and tests read it. Vince's and Donnie's played.ts give their own book.
 import type { ManState } from "../../core/world";
-import { longestWayHome, wayHomeOf, type SipRow } from "./sip";
+import { longestWayToRest, wayHomeOf, wayToRestOf, type SipRow } from "./sip";
 
 /**
  * Puppet steps a change of performance is mixed over. STARTING NUMBER: 4 steps at 15 a second. The step the
@@ -87,9 +87,22 @@ export const plainAt = (book: Book, start: Readonly<StartOf>, tick: number, k: n
  * mix, the glass is in the hand and goes down as the clip takes it), and the going-over starts from the step
  * the glass stands at its place again. What cut it (his line, his next action) begins on its own tick: its
  * sound and his face are on time, his body joins it that many steps in.
+ *
+ * A SIP CUT BY HIS REST (B1027 (4), B1134 (3)): the sip's own steps are drawn all the way to rest, from any
+ * step of it (`homeOf`). An action that begins while he is still on that way goes over from where he is, after
+ * the glass stands where one is in his hand.
  */
 export const drawnAt = (book: Book, s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Drawn =>
   goingOver(book, s, k, names).at(startOf(s), 0, tick, s.actionUntil);
+
+/**
+ * The clip's own steps a sip is drawn on after `start` cut it at `step`. His rest (a line of his own cut the
+ * sip): all the way to rest, `wayToRestOf`, so the hand goes home where a whole sip takes it and not straight
+ * through what stands between (B1027 (4), B1134 (3)). Any other action: to the glass's place only, `wayHomeOf`,
+ * so the game's order waits for the glass and no longer (B706 (3)).
+ */
+const homeOf = (row: Readonly<SipRow>, step: number, start: Readonly<StartOf>): number[] | null =>
+  start.action === "idle" ? wayToRestOf(row, step) : wayHomeOf(row, step);
 
 /** His starts before this one, and what is drawn of one of them (`i`: how many starts back) on a tick. */
 const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>) => {
@@ -102,7 +115,7 @@ const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: Readonly
     let from = at(prev, i + 1, start.since - k);
     let mixed = elapsed;
     const row = !from.from && from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
-    const home = row ? wayHomeOf(row, from.step) : null;
+    const home = row ? homeOf(row, from.step, start) : null;
     if (home && home.length > 0) {
       if (elapsed < home.length) return { name: from.name, step: home[elapsed]!, as: "PLAYS" };
       from = { name: from.name, step: home[home.length - 1]!, as: "PLAYS" };
@@ -129,7 +142,7 @@ export const enteredAt = (book: Book, s: Readonly<ManState>, k: number, names: R
   if (!prev) return null;
   const from = at(prev, 1, s.actionSince - k);
   const row = !from.from && from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
-  const home = row ? wayHomeOf(row, from.step) : null;
+  const home = row ? homeOf(row, from.step, startOf(s)) : null;
   if (home && home.length > 0) return { step: home.length, before: { name: from.name, step: home[home.length - 1]!, as: "PLAYS" } };
   return { step: 0, before: from };
 };
@@ -140,7 +153,7 @@ const MOST_HOME = (book: Book, names: ReadonlySet<string>): number => {
   let most = mostHome.get(book);
   if (most === undefined) {
     most = 0;
-    if (book.sipOf) for (const name of names) { const row = book.sipOf(name); if (row) most = Math.max(most, longestWayHome(row)); }
+    if (book.sipOf) for (const name of names) { const row = book.sipOf(name); if (row) most = Math.max(most, longestWayToRest(row)); }
     mostHome.set(book, most);
   }
   return most;

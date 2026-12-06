@@ -1,0 +1,75 @@
+{
+ "band": "B - R >= 18, B - G >= 8, G - R >= 5, rows 380 down; pieces of 300 px or more, 8 neighbours",
+ "stills": {
+  "keys_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 21224,
+     "box": [
+      157,
+      573,
+      422,
+      764
+     ],
+     "onTheBottom40Rows": 5934,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 7044,
+     "box": [
+      806,
+      697,
+      937,
+      764
+     ],
+     "onTheBottom40Rows": 4720,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    }
+   ],
+   "endInTheAir": 0
+  },
+  "stack_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 10804,
+     "box": [
+      225,
+      659,
+      394,
+      764
+     ],
+     "onTheBottom40Rows": 4828,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 7044,
+     "box": [
+      806,
+      697,
+      937,
+      764
+     ],
+     "onTheBottom40Rows": 4720,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    }
+   ],
+   "endInTheAir": 0
+  }
+ }
+}

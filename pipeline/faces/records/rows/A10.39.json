@@ -2,19 +2,19 @@
  "id": "A10.39",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 2.24,
+ "frames": 135,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A10.39.timing.passed",
+  "file": "public/audio/opus/voice/A10.39.json",
+  "sha": "0a480dba9db0d2f2"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "Well",
    "sounds": "W EH1 L",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.91,
+   "end": 1.15
   },
   {
    "word": "played",
    "sounds": "P L EY1 D",
    "from": "dictionary",
-   "start": 0.413,
-   "end": 0.813
+   "start": 1.31,
+   "end": 1.95
   }
  ],
  "sounds": [
@@ -39,64 +39,72 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.137
+   "start": 0.848,
+   "end": 0.961
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.137,
-   "end": 0.28
+   "start": 0.961,
+   "end": 1.09
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.28,
-   "end": 0.347
+   "start": 1.09,
+   "end": 1.15
   },
   {
    "word": 1,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.413,
-   "end": 0.483
+   "start": 1.248,
+   "end": 1.422
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.483,
-   "end": 0.553
+   "start": 1.422,
+   "end": 1.534
   },
   {
    "word": 1,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.553,
-   "end": 0.743
+   "start": 1.534,
+   "end": 1.838
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.743,
-   "end": 0.813
+   "start": 1.838,
+   "end": 1.95
   }
  ],
  "closures": 1,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sound",
+   "size": 0.297,
+   "from": 2,
+   "to": 52,
+   "pulses": 1
+  }
+ ],
  "leanedOn": [
-  "played"
+  "Well"
  ],
  "mood": [
   [
@@ -107,5 +115,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A10.39.wav"
 }

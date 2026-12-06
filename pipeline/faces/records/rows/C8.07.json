@@ -2,19 +2,19 @@
  "id": "C8.07",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.533,
- "frames": 93,
+ "silent": false,
+ "seconds": 2.84,
+ "frames": 171,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C8.07.timing.passed",
+  "file": "public/audio/opus/voice/C8.07.json",
+  "sha": "29858ab813589527"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,43 +22,43 @@
    "word": "It's",
    "sounds": "IH1 T S",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.289
+   "start": 0.697,
+   "end": 0.847
   },
   {
    "word": "a",
    "sounds": "AH0",
    "from": "dictionary",
-   "start": 0.342,
-   "end": 0.394
+   "start": 0.91,
+   "end": 0.99
   },
   {
    "word": "lamp",
    "sounds": "L AE1 M P",
    "from": "dictionary",
-   "start": 0.446,
-   "end": 0.656
+   "start": 1.07,
+   "end": 1.55
   },
   {
    "word": "not",
    "sounds": "N AA1 T",
    "from": "dictionary",
-   "start": 0.76,
-   "end": 0.917
+   "start": 1.87,
+   "end": 2.02
   },
   {
    "word": "a",
    "sounds": "AH0",
    "from": "dictionary",
-   "start": 0.969,
-   "end": 1.022
+   "start": 2.03,
+   "end": 2.11
   },
   {
    "word": "toy",
    "sounds": "T OY1",
    "from": "dictionary",
-   "start": 1.074,
-   "end": 1.231
+   "start": 2.19,
+   "end": 2.67
   }
  ],
  "sounds": [
@@ -67,121 +67,129 @@
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.178
+   "start": 0.635,
+   "end": 0.767
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.178,
-   "end": 0.224
+   "start": 0.767,
+   "end": 0.8
   },
   {
    "word": 0,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.224,
-   "end": 0.289
+   "start": 0.8,
+   "end": 0.847
   },
   {
    "word": 1,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.342,
-   "end": 0.394
+   "start": 0.91,
+   "end": 0.99
   },
   {
    "word": 2,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.446,
-   "end": 0.486
+   "start": 1.07,
+   "end": 1.161
   },
   {
    "word": 2,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.486,
-   "end": 0.571
+   "start": 1.161,
+   "end": 1.355
   },
   {
    "word": 2,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.571,
-   "end": 0.616
+   "start": 1.355,
+   "end": 1.459
   },
   {
    "word": 2,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.616,
-   "end": 0.656
+   "start": 1.459,
+   "end": 1.55
   },
   {
    "word": 3,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.76,
-   "end": 0.802
+   "start": 1.808,
+   "end": 1.91
   },
   {
    "word": 3,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.802,
-   "end": 0.88
+   "start": 1.91,
+   "end": 1.985
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.88,
-   "end": 0.917
+   "start": 1.985,
+   "end": 2.02
   },
   {
    "word": 4,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.969,
-   "end": 1.022
+   "start": 2.03,
+   "end": 2.11
   },
   {
    "word": 5,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.074,
-   "end": 1.116
+   "start": 2.19,
+   "end": 2.319
   },
   {
    "word": 5,
    "sound": "OY1",
    "closed": false,
    "teeth": false,
-   "start": 1.116,
-   "end": 1.231
+   "start": 2.319,
+   "end": 2.67
   }
  ],
- "closures": 1,
+ "closures": 2,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sigh",
+   "size": 0.75,
+   "from": 1,
+   "to": 39,
+   "pulses": 1
+  }
+ ],
  "leanedOn": [
   "lamp",
-  "not"
+  "toy"
  ],
  "mood": [
   [
@@ -192,5 +200,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C8.07.wav"
 }

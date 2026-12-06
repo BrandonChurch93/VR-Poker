@@ -108,19 +108,27 @@ describe("body laugh on the face (B534 / B538)", () => {
       if (man === "Sal") {
         expect(p2.shapes.eyeSquintLeft ?? 0).toBe(0);
         expect(p2.shapes.eyeSquintRight ?? 0).toBe(0);
-        expect(p2.shapes.cheekSquintLeft ?? 0).toBe(0);
-        expect(p2.shapes.cheekSquintRight ?? 0).toBe(0);
+        expect(p2.shapes.cheekSquintLeft ?? 0).toBeGreaterThan(rest.shapes.cheekSquintLeft ?? 0);
+        expect(p2.shapes.cheekSquintRight ?? 0).toBeGreaterThan(rest.shapes.cheekSquintRight ?? 0);
       } else {
         expect(eyeSqueezeL(p2.shapes)).toBeGreaterThan(eyeSqueezeL(rest.shapes) + 0.2);
         expect(eyeSqueezeR(p2.shapes)).toBeGreaterThan(eyeSqueezeR(rest.shapes) + 0.2);
         expect(p2.shapes.cheekSquintLeft).toBeGreaterThan(rest.shapes.cheekSquintLeft! + 0.15);
       }
       if (man === "Sal" || man === "Vince") {
-        expect(p2.shapes.browDownLeft ?? 0).toBeGreaterThan(rest.shapes.browDownLeft ?? 0);
-        expect(p2.shapes.browDownRight ?? 0).toBeGreaterThan(rest.shapes.browDownRight ?? 0);
-        expect(p2.shapes.browOuterUpLeft ?? 0).toBe(0);
-        expect(p2.shapes.browOuterUpRight ?? 0).toBe(0);
-        expect(p2.shapes.browInnerUp ?? 0).toBe(0);
+        // B1340 (3): browDown in the laugh is 0 for Sal and Vince.
+        expect(p2.shapes.browDownLeft ?? 0).toBeCloseTo(rest.shapes.browDownLeft ?? 0, 5);
+        expect(p2.shapes.browDownRight ?? 0).toBeCloseTo(rest.shapes.browDownRight ?? 0, 5);
+        if (man === "Vince") {
+          expect(p2.shapes.browOuterUpLeft ?? 0).toBe(0);
+          expect(p2.shapes.browOuterUpRight ?? 0).toBe(0);
+          expect(p2.shapes.browInnerUp ?? 0).toBe(0);
+        } else {
+          // B1438 (4): Sal's laugh lifts brows into F1's band (L +0.086 ± 0.02, R +0.024 ± 0.02).
+          expect(p2.shapes.browOuterUpLeft ?? 0).toBeCloseTo(0.52, 2);
+          expect(p2.shapes.browOuterUpRight ?? 0).toBeCloseTo(0.11, 2);
+          expect(p2.shapes.browInnerUp ?? 0).toBeCloseTo(0.12, 2);
+        }
       }
       expect(end.shapes.eyeSquintLeft).toBeCloseTo(rest.shapes.eyeSquintLeft!, 5);
       expect(end.shapes.cheekSquintLeft).toBeCloseTo(rest.shapes.cheekSquintLeft!, 5);
@@ -185,17 +193,18 @@ describe("body laugh on the face (B534 / B538)", () => {
       // B856 / B871 (3): Sal keeps eye/cheek squeeze at 0 and lowers brows the sheet's way; Vince & Donnie squeeze on beats.
       if (man === "Sal") {
         expect(beatFace.shapes.eyeSquintLeft ?? 0).toBe(0);
-        expect(beatFace.shapes.cheekSquintLeft ?? 0).toBeCloseTo(fileVals.cheekSquintLeft ?? 0, 4);
-        expect(beatFace.shapes.browDownLeft ?? 0).toBeGreaterThan(fileVals.browDownLeft ?? 0);
-        expect(beatFace.shapes.browOuterUpLeft ?? 0).toBeCloseTo(fileVals.browOuterUpLeft ?? 0, 4);
-        expect(beatFace.shapes.browInnerUp ?? 0).toBeCloseTo(fileVals.browInnerUp ?? 0, 4);
+        expect(beatFace.shapes.cheekSquintLeft ?? 0).toBeGreaterThan(fileVals.cheekSquintLeft ?? 0);
+        // B1340 (3): browDown in the laugh is 0 for Sal; B1438 (4): Sal's laugh lifts browOuterUpLeft/browInnerUp over rest.
+        expect(beatFace.shapes.browDownLeft ?? 0).toBeCloseTo(fileVals.browDownLeft ?? 0, 4);
+        expect(beatFace.shapes.browOuterUpLeft ?? 0).toBeGreaterThan(fileVals.browOuterUpLeft ?? 0);
+        expect(beatFace.shapes.browInnerUp ?? 0).toBeGreaterThan(fileVals.browInnerUp ?? 0);
       } else {
         expect(beatFace.shapes.cheekSquintLeft).toBeGreaterThan(quietFace.shapes.cheekSquintLeft!);
         if (beatFace.layers.lids !== "line-look" && man !== "Donnie") {
           expect(beatFace.shapes.eyeSquintLeft).toBeGreaterThan(quietFace.shapes.eyeSquintLeft!);
         }
         if (man === "Vince") {
-          expect(beatFace.shapes.browDownLeft ?? 0).toBeGreaterThan(fileVals.browDownLeft ?? 0);
+          expect(beatFace.shapes.browDownLeft ?? 0).toBeCloseTo(fileVals.browDownLeft ?? 0, 4);
           expect(beatFace.shapes.browOuterUpLeft ?? 0).toBeCloseTo(fileVals.browOuterUpLeft ?? 0, 4);
           expect(beatFace.shapes.browInnerUp ?? 0).toBeCloseTo(fileVals.browInnerUp ?? 0, 4);
         }

@@ -2,19 +2,19 @@
  "id": "D3.10",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.467,
- "frames": 89,
+ "silent": false,
+ "seconds": 1.86,
+ "frames": 113,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D3.10.timing.passed",
+  "file": "public/audio/opus/voice/D3.10.json",
+  "sha": "9976acc8b599b111"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "Kid",
    "sounds": "K IH1 D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.235
+   "start": 0.04,
+   "end": 0.263
   },
   {
    "word": "finish",
    "sounds": "F IH1 N IH0 SH",
    "from": "dictionary",
-   "start": 0.338,
-   "end": 0.648
+   "start": 0.768,
+   "end": 1.031
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.7,
-   "end": 0.855
+   "start": 1.112,
+   "end": 1.212
   },
   {
    "word": "story",
    "sounds": "S T AO1 R IY0",
    "from": "dictionary",
-   "start": 0.907,
-   "end": 1.165
+   "start": 1.274,
+   "end": 1.638
   }
  ],
  "sounds": [
@@ -53,120 +53,120 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.117
+   "start": 0,
+   "end": 0.094
   },
   {
    "word": 0,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.117,
-   "end": 0.198
+   "start": 0.094,
+   "end": 0.209
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.198,
-   "end": 0.235
+   "start": 0.209,
+   "end": 0.263
   },
   {
    "word": 1,
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.338,
-   "end": 0.396
+   "start": 0.706,
+   "end": 0.817
   },
   {
    "word": 1,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.396,
-   "end": 0.483
+   "start": 0.817,
+   "end": 0.891
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.483,
-   "end": 0.53
+   "start": 0.891,
+   "end": 0.93
   },
   {
    "word": 1,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 0.53,
-   "end": 0.59
+   "start": 0.93,
+   "end": 0.982
   },
   {
    "word": 1,
    "sound": "SH",
    "closed": false,
    "teeth": false,
-   "start": 0.59,
-   "end": 0.648
+   "start": 0.982,
+   "end": 1.031
   },
   {
    "word": 2,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.7,
-   "end": 0.776
+   "start": 1.112,
+   "end": 1.161
   },
   {
    "word": 2,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.776,
-   "end": 0.855
+   "start": 1.161,
+   "end": 1.212
   },
   {
    "word": 3,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.907,
-   "end": 0.959
+   "start": 1.274,
+   "end": 1.348
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.959,
-   "end": 0.995
+   "start": 1.348,
+   "end": 1.399
   },
   {
    "word": 3,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.995,
-   "end": 1.074
+   "start": 1.399,
+   "end": 1.509
   },
   {
    "word": 3,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 1.074,
-   "end": 1.11
+   "start": 1.509,
+   "end": 1.561
   },
   {
    "word": 3,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 1.11,
-   "end": 1.165
+   "start": 1.561,
+   "end": 1.638
   }
  ],
  "closures": 0,
@@ -186,5 +186,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D3.10.wav"
 }

@@ -1,0 +1,49 @@
+{
+ "made": "Dec 5, 2026, 7:29 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "4aab87d44369ba30a7d32640c1e167cb8e5d490d",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play, nothing held, no key pressed, the pointer never moved: one still from the eyes once the wrists stand still",
+ "tier": "film",
+ "preset": "hand.before-draw",
+ "format": "1360x765",
+ "handsHover": false,
+ "idle": {
+  "ticks": 61,
+  "tick": 5310,
+  "leftWrist": [
+   -0.14,
+   0.825,
+   0.52
+  ],
+  "rightWrist": [
+   0.0419809,
+   0.8495766,
+   -0.4245329
+  ],
+  "leftHolds": null,
+  "rightHolds": null,
+  "watchUp": false
+ },
+ "parents": [
+  "e2b9574675c1ec835ef5abf77014b68cf07c4e07",
+  "07603f2befbf8c03c5a1e061c73306cb91195017"
+ ],
+ "drawn_from": {
+  "what": "a scratch merge, never pushed",
+  "heads_branch_tip": "2a4d43b1e98d311618a218b6aa3582821b6976ff",
+  "lights_commit": "b60f5f46042a0a0feeea29b351ba875e88bbad19",
+  "hands_tip": "07603f2befbf8c03c5a1e061c73306cb91195017"
+ },
+ "png_sha256": "bc9c113dfb8a676d29f0a7565edc942fa6890363b9995035b635352ab2510fe9"
+}

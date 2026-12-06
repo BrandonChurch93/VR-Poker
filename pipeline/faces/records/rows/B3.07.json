@@ -2,19 +2,19 @@
  "id": "B3.07",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.267,
- "frames": 77,
+ "silent": false,
+ "seconds": 2.24,
+ "frames": 135,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B3.07.timing.passed",
+  "file": "public/audio/opus/voice/B3.07.json",
+  "sha": "da3babd9bc349b5f"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "Should",
    "sounds": "SH UH1 D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.376
+   "start": 1.24,
+   "end": 1.39
   },
   {
    "word": "have",
    "sounds": "HH AE1 V",
    "from": "dictionary",
-   "start": 0.425,
-   "end": 0.622
+   "start": 1.44,
+   "end": 1.59
   },
   {
    "word": "folded",
    "sounds": "F OW1 L D AH0 D",
    "from": "dictionary",
-   "start": 0.672,
-   "end": 0.967
+   "start": 1.68,
+   "end": 2.08
   }
  ],
  "sounds": [
@@ -46,104 +46,112 @@
    "sound": "SH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.172
+   "start": 1.178,
+   "end": 1.287
   },
   {
    "word": 0,
    "sound": "UH1",
    "closed": false,
    "teeth": false,
-   "start": 0.172,
-   "end": 0.311
+   "start": 1.287,
+   "end": 1.357
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.311,
-   "end": 0.376
+   "start": 1.357,
+   "end": 1.39
   },
   {
    "word": 1,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.425,
-   "end": 0.452
+   "start": 1.44,
+   "end": 1.461
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.452,
-   "end": 0.554
+   "start": 1.461,
+   "end": 1.538
   },
   {
    "word": 1,
    "sound": "V",
    "closed": false,
    "teeth": true,
-   "start": 0.554,
-   "end": 0.622
+   "start": 1.538,
+   "end": 1.59
   },
   {
    "word": 2,
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.672,
-   "end": 0.72
+   "start": 1.68,
+   "end": 1.746
   },
   {
    "word": 2,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.72,
-   "end": 0.813
+   "start": 1.746,
+   "end": 1.872
   },
   {
    "word": 2,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.813,
-   "end": 0.848
+   "start": 1.872,
+   "end": 1.918
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.848,
-   "end": 0.882
+   "start": 1.918,
+   "end": 1.964
   },
   {
    "word": 2,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.882,
-   "end": 0.933
+   "start": 1.964,
+   "end": 2.034
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.933,
-   "end": 0.967
+   "start": 2.034,
+   "end": 2.08
   }
  ],
  "closures": 0,
  "lipToTeeth": 2,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "scoff",
+   "size": 0.75,
+   "from": 1,
+   "to": 71,
+   "pulses": 2
+  }
+ ],
  "leanedOn": [
-  "Should"
+  "folded"
  ],
  "mood": [
   [
@@ -154,5 +162,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B3.07.wav"
 }

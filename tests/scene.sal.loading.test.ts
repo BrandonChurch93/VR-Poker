@@ -67,7 +67,7 @@ describe("loading the built Sal", () => {
       })(SAL, stage, ctx),
     ).rejects.toThrow(/404 sal-body\.film\.glb/);
     expect(asked).toHaveLength(1);
-    expect(asked[0]).toMatchObject({ files: { body: "/out/work/sal/sal-body", head: "/out/work/look/ict_facekit/sal-head" }, tier: "film", facesUrl: "/faces", stepped: true });
+    expect(asked[0]).toMatchObject({ files: { body: "/out/work/sal/sal-body", head: "/out/work/look/ict_facekit/sal-head" }, tier: "film", facesUrl: "/faces", stepped: false });
     expect(builtState().drawn).toBe("not built yet");
     expect(builtState().why).toContain("404 sal-body.film.glb");
     expect(builtState().man).toBeNull();

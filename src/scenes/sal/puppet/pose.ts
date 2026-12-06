@@ -660,3 +660,35 @@ export const aheadOf = (ch: Character, c: ShowcaseConfig = config): V3 => {
   const sz = sizesOf(ch, c);
   return [0, tidy(sz.hipY + sz.trunk + sz.neck - 0.15), 0];
 };
+
+/**
+ * B1298 (4): The four body-driven face scalars (`puff`, `smile`, `brow`, `mouthOpen`), eased between the two
+ * nearest `faces.stepHz` steps when `stepped` is false so the face moves at the page's own frame rate instead
+ * of holding for 67 ms.
+ */
+export const faceBodyOf = (
+  s: ManState,
+  tick: number,
+  seed: number,
+  ch: Character,
+  c: ShowcaseConfig = config,
+  stepped = false,
+): { puff: number; smile: number; brow: number; mouthOpen: number } => {
+  if (stepped) {
+    const p = poseOf(s, tick, seed, ch, c);
+    return { puff: p.puff, smile: p.smile, brow: p.brow, mouthOpen: p.mouthOpen };
+  }
+  const clock = clockNumbers(c);
+  const per = clock.tickHz / clock.faceStepHz;
+  const t0 = Math.floor(tick / per) * per;
+  const u = (tick - t0) / per;
+  const p0 = poseOf(s, t0, seed, ch, c);
+  if (u <= 0) return { puff: p0.puff, smile: p0.smile, brow: p0.brow, mouthOpen: p0.mouthOpen };
+  const p1 = poseOf(s, t0 + per, seed, ch, c);
+  return {
+    puff: lerp(p0.puff, p1.puff, u),
+    smile: lerp(p0.smile, p1.smile, u),
+    brow: lerp(p0.brow, p1.brow, u),
+    mouthOpen: lerp(p0.mouthOpen, p1.mouthOpen, u),
+  };
+};

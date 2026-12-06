@@ -144,14 +144,20 @@ const nightOf = (seed: number): Read => {
  *   (b) src/scenes/sal/puppet/respond.ts, B931 (2): Sal gathers the cards on hand_ended (Sal's f4ddd9d4).
  */
 const PINNED: Record<number, number> = {
-  // 15 -> 17. Cause (a) and (b). STATED by Sal's scene's builder: two more of Sal's own looks are counted, at ticks
-  // 23408 and 53712.
-  2: 17,
-  // 31 -> 30. Cause (a) and (b). STATED by Sal's scene's builder: 9 counted looks gone, 8 new ones, all Sal's own.
-  3: 30,
-  // 38 -> 34. Cause (a) and (b). STATED by Sal's scene's builder: the looks that go and come are all Sal's own; net
-  // down 4 (MEASURED by the joiner: 34).
-  1987: 34,
+  // Counted again by the joiner on the batch's last tree 67fb51c7 (B1334 (2)) with the men's builder's command of
+  // 11:15 PM MT Dec 5 (the test's own MEASURED lines; each count equals the old rule's count, headPointNow 0).
+  // Cause: the count is of the men's night; his 4682421d made Vince's two sips 51 and 54 puppet steps where 33 and
+  // 42 stood, and the heads' tree holds Sal's b5a45067, aec69cdb and f4ddd9d4 while its pin was counted without them.
+  // 17 -> 15.
+  2: 15,
+  // 30 -> 29.
+  3: 29,
+  // 34 -> 35. Counted again by the joiner on the next batch's last tree 6d0ad7bc (B1334 (2)), same command:
+  // 2 and 3 stand at 15 and 29, 1987 reads 33 (each count equals the old rule's count, headPointNow 0). Which
+  // commit of that batch moved it was not read; the batch holds neither the men's cb95bda2 nor the heads'
+  // merges 12 to 18, so the mover is among Sal's 4d6b1628 and 1f60350f, the hands' 011395db and the holds' 28117d83.
+  // 35 -> 33.
+  1987: 33,
 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {

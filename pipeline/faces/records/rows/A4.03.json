@@ -2,19 +2,19 @@
  "id": "A4.03",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.49,
+ "frames": 90,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A4.03.timing.passed",
+  "file": "public/audio/opus/voice/A4.03.json",
+  "sha": "90eac32032bb8960"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "Kid",
    "sounds": "K IH1 D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.06,
+   "end": 0.322
   },
   {
    "word": "today",
    "sounds": "T AH0 D EY1",
    "from": "dictionary",
-   "start": 0.413,
-   "end": 0.747
+   "start": 0.705,
+   "end": 1.329
   }
  ],
  "sounds": [
@@ -39,56 +39,56 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.128
+   "start": 0,
+   "end": 0.123
   },
   {
    "word": 0,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.128,
-   "end": 0.232
+   "start": 0.123,
+   "end": 0.259
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.232,
-   "end": 0.28
+   "start": 0.259,
+   "end": 0.322
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.413,
-   "end": 0.467
+   "start": 0.643,
+   "end": 0.805
   },
   {
    "word": 1,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.467,
-   "end": 0.547
+   "start": 0.805,
+   "end": 0.956
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.547,
-   "end": 0.601
+   "start": 0.956,
+   "end": 1.056
   },
   {
    "word": 1,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.601,
-   "end": 0.747
+   "start": 1.056,
+   "end": 1.329
   }
  ],
  "closures": 0,
@@ -108,5 +108,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A4.03.wav"
 }

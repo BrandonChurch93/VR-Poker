@@ -2,19 +2,19 @@
  "id": "D2.66",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.8,
- "frames": 109,
+ "silent": false,
+ "seconds": 2.855,
+ "frames": 172,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.66.timing.passed",
+  "file": "public/audio/opus/voice/D2.66.json",
+  "sha": "5457b3e301da85c3"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 3,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "Wait",
    "sounds": "W EY1 T",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.298
+   "start": 0.523,
+   "end": 0.784
   },
   {
    "word": "Grandma",
    "sounds": "G R AE1 N D M AA0",
    "from": "dictionary",
-   "start": 0.407,
-   "end": 0.788
+   "start": 1.186,
+   "end": 1.629
   },
   {
    "word": "owns",
    "sounds": "OW1 N Z",
    "from": "dictionary",
-   "start": 0.842,
-   "end": 1.06
+   "start": 1.87,
+   "end": 2.051
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 1.114,
-   "end": 1.278
+   "start": 2.151,
+   "end": 2.252
   },
   {
    "word": "bar",
    "sounds": "B AA1 R",
    "from": "dictionary",
-   "start": 1.332,
-   "end": 1.496
+   "start": 2.332,
+   "end": 2.754
   }
  ],
  "sounds": [
@@ -60,150 +60,158 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.121
+   "start": 0.461,
+   "end": 0.572
   },
   {
    "word": 0,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.121,
-   "end": 0.25
+   "start": 0.572,
+   "end": 0.727
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.25,
-   "end": 0.298
+   "start": 0.727,
+   "end": 0.784
   },
   {
    "word": 1,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.407,
-   "end": 0.449
+   "start": 1.124,
+   "end": 1.236
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.449,
-   "end": 0.492
+   "start": 1.236,
+   "end": 1.285
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.492,
-   "end": 0.584
+   "start": 1.285,
+   "end": 1.392
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.584,
-   "end": 0.632
+   "start": 1.392,
+   "end": 1.448
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.632,
-   "end": 0.675
+   "start": 1.448,
+   "end": 1.498
   },
   {
    "word": 1,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.675,
-   "end": 0.724
+   "start": 1.498,
+   "end": 1.555
   },
   {
    "word": 1,
    "sound": "AA0",
    "closed": false,
    "teeth": false,
-   "start": 0.724,
-   "end": 0.788
+   "start": 1.555,
+   "end": 1.629
   },
   {
    "word": 2,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.842,
-   "end": 0.954
+   "start": 1.808,
+   "end": 1.963
   },
   {
    "word": 2,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.954,
-   "end": 1.001
+   "start": 1.963,
+   "end": 2.002
   },
   {
    "word": 2,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 1.001,
-   "end": 1.06
+   "start": 2.002,
+   "end": 2.051
   },
   {
    "word": 3,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 1.114,
-   "end": 1.194
+   "start": 2.151,
+   "end": 2.2
   },
   {
    "word": 3,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 1.194,
-   "end": 1.278
+   "start": 2.2,
+   "end": 2.252
   },
   {
    "word": 4,
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 1.332,
-   "end": 1.372
+   "start": 2.332,
+   "end": 2.434
   },
   {
    "word": 4,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 1.372,
-   "end": 1.456
+   "start": 2.434,
+   "end": 2.652
   },
   {
    "word": 4,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 1.456,
-   "end": 1.496
+   "start": 2.652,
+   "end": 2.754
   }
  ],
  "closures": 2,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "gasp",
+   "size": 0.75,
+   "from": 1,
+   "to": 28,
+   "pulses": 1
+  }
+ ],
  "leanedOn": [
   "Wait",
   "Grandma",
@@ -218,5 +226,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.66.wav"
 }

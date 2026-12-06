@@ -2,19 +2,19 @@
  "id": "B7.03",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.28,
+ "frames": 78,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B7.03.timing.passed",
+  "file": "public/audio/opus/voice/B7.03.json",
+  "sha": "d7d48906869a7223"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -23,14 +23,14 @@
    "sounds": "N AY1 S",
    "from": "dictionary",
    "start": 0.08,
-   "end": 0.347
+   "end": 0.32
   },
   {
    "word": "pair",
    "sounds": "P EH1 R",
    "from": "dictionary",
-   "start": 0.413,
-   "end": 0.68
+   "start": 0.4,
+   "end": 0.8
   }
  ],
  "sounds": [
@@ -39,48 +39,48 @@
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.138
+   "start": 0.018,
+   "end": 0.132
   },
   {
    "word": 0,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.138,
-   "end": 0.275
+   "start": 0.132,
+   "end": 0.255
   },
   {
    "word": 0,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.275,
-   "end": 0.347
+   "start": 0.255,
+   "end": 0.32
   },
   {
    "word": 1,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.413,
-   "end": 0.478
+   "start": 0.4,
+   "end": 0.497
   },
   {
    "word": 1,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.478,
-   "end": 0.616
+   "start": 0.497,
+   "end": 0.703
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.616,
-   "end": 0.68
+   "start": 0.703,
+   "end": 0.8
   }
  ],
  "closures": 1,
@@ -88,7 +88,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "Nice"
+  "pair"
  ],
  "mood": [
   [
@@ -99,5 +99,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B7.03.wav"
 }

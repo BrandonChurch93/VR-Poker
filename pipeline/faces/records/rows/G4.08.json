@@ -2,19 +2,19 @@
  "id": "G4.08",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.467,
- "frames": 89,
+ "silent": false,
+ "seconds": 2.87,
+ "frames": 173,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.G4.08.timing.passed",
+  "file": "public/audio/opus/voice/G4.08.json",
+  "sha": "9bee4ea843389313"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.132
+   "start": 1.25,
+   "end": 1.33
   },
   {
    "word": "already",
    "sounds": "AO0 L R EH1 D IY0",
    "from": "dictionary",
-   "start": 0.183,
-   "end": 0.545
+   "start": 1.41,
+   "end": 1.81
   },
   {
    "word": "had",
    "sounds": "HH AE1 D",
    "from": "dictionary",
-   "start": 0.597,
-   "end": 0.752
+   "start": 1.97,
+   "end": 2.12
   },
   {
    "word": "a",
    "sounds": "AH0",
    "from": "dictionary",
-   "start": 0.803,
-   "end": 0.855
+   "start": 2.13,
+   "end": 2.21
   },
   {
    "word": "light",
    "sounds": "L AY1 T",
    "from": "dictionary",
-   "start": 0.907,
-   "end": 1.165
+   "start": 2.29,
+   "end": 2.61
   }
  ],
  "sounds": [
@@ -60,121 +60,129 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.132
+   "start": 1.188,
+   "end": 1.33
   },
   {
    "word": 1,
    "sound": "AO0",
    "closed": false,
    "teeth": false,
-   "start": 0.183,
-   "end": 0.25
+   "start": 1.41,
+   "end": 1.484
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.25,
-   "end": 0.294
+   "start": 1.484,
+   "end": 1.533
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.294,
-   "end": 0.339
+   "start": 1.533,
+   "end": 1.582
   },
   {
    "word": 1,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.339,
-   "end": 0.434
+   "start": 1.582,
+   "end": 1.687
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.434,
-   "end": 0.478
+   "start": 1.687,
+   "end": 1.736
   },
   {
    "word": 1,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 0.478,
-   "end": 0.545
+   "start": 1.736,
+   "end": 1.81
   },
   {
    "word": 2,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.597,
-   "end": 0.621
+   "start": 1.908,
+   "end": 1.993
   },
   {
    "word": 2,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.621,
-   "end": 0.71
+   "start": 1.993,
+   "end": 2.08
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.71,
-   "end": 0.752
+   "start": 2.08,
+   "end": 2.12
   },
   {
    "word": 3,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.803,
-   "end": 0.855
+   "start": 2.13,
+   "end": 2.21
   },
   {
    "word": 4,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.907,
-   "end": 0.961
+   "start": 2.29,
+   "end": 2.358
   },
   {
    "word": 4,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.961,
-   "end": 1.11
+   "start": 2.358,
+   "end": 2.542
   },
   {
    "word": 4,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.11,
-   "end": 1.165
+   "start": 2.542,
+   "end": 2.61
   }
  ],
  "closures": 0,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sigh",
+   "size": 0.75,
+   "from": 1,
+   "to": 72,
+   "pulses": 0
+  }
+ ],
  "leanedOn": [
   "already",
-  "light"
+  "had"
  ],
  "mood": [
   [
@@ -183,7 +191,10 @@
    0.9
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "no pulse was found in the wordless stretch \"exhales\" (frames 1 to 72)"
+ ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/G4.08.wav"
 }

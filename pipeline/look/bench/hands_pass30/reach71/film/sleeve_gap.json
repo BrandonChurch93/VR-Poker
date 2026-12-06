@@ -1,0 +1,168 @@
+{
+ "glass_far.jpg": [],
+ "house_far.jpg": [
+  {
+   "pixels": 515,
+   "box": [
+    830,
+    579,
+    886,
+    606
+   ],
+   "gapPx": 5.0,
+   "from": [
+    876,
+    588
+   ],
+   "to": [
+    876,
+    593
+   ],
+   "betweenRgb": [
+    144.8,
+    142.8,
+    156.8
+   ],
+   "betweenBlueOrGrey": "4 of 4",
+   "widerBandPieceReachesAnEdge": true,
+   "widerBandPiecePixels": 19547
+  }
+ ],
+ "keys_far.jpg": [
+  {
+   "pixels": 438,
+   "box": [
+    584,
+    564,
+    632,
+    592
+   ],
+   "gapPx": 7.0,
+   "from": [
+    590,
+    571
+   ],
+   "to": [
+    590,
+    578
+   ],
+   "betweenRgb": [
+    141.5,
+    141.5,
+    155.8
+   ],
+   "betweenBlueOrGrey": "6 of 6",
+   "widerBandPieceReachesAnEdge": true,
+   "widerBandPiecePixels": 23053
+  }
+ ],
+ "ranking_far.jpg": [
+  {
+   "pixels": 4205,
+   "box": [
+    825,
+    394,
+    923,
+    474
+   ],
+   "gapPx": 426.9,
+   "from": [
+    853,
+    473
+   ],
+   "to": [
+    536,
+    759
+   ],
+   "betweenRgb": [
+    144.1,
+    138.2,
+    98.7
+   ],
+   "betweenBlueOrGrey": "9 of 316",
+   "widerBandPieceReachesAnEdge": true,
+   "widerBandPiecePixels": 62592
+  },
+  {
+   "pixels": 2209,
+   "box": [
+    1024,
+    566,
+    1099,
+    623
+   ],
+   "gapPx": 509.5,
+   "from": [
+    1024,
+    607
+   ],
+   "to": [
+    539,
+    763
+   ],
+   "betweenRgb": [
+    112.0,
+    94.6,
+    71.2
+   ],
+   "betweenBlueOrGrey": "74 of 483",
+   "widerBandPieceReachesAnEdge": true,
+   "widerBandPiecePixels": 62592
+  },
+  {
+   "pixels": 512,
+   "box": [
+    1072,
+    624,
+    1103,
+    639
+   ],
+   "gapPx": 547.2,
+   "from": [
+    1072,
+    639
+   ],
+   "to": [
+    539,
+    763
+   ],
+   "betweenRgb": [
+    100.3,
+    85.2,
+    65.5
+   ],
+   "betweenBlueOrGrey": "97 of 532",
+   "widerBandPieceReachesAnEdge": true,
+   "widerBandPiecePixels": 62592
+  }
+ ],
+ "roll_far.jpg": [],
+ "stack_far.jpg": [
+  {
+   "pixels": 466,
+   "box": [
+    561,
+    563,
+    615,
+    595
+   ],
+   "gapPx": 9.0,
+   "from": [
+    566,
+    569
+   ],
+   "to": [
+    566,
+    578
+   ],
+   "betweenRgb": [
+    128.4,
+    128.1,
+    141.1
+   ],
+   "betweenBlueOrGrey": "8 of 8",
+   "widerBandPieceReachesAnEdge": true,
+   "widerBandPiecePixels": 23009
+  }
+ ]
+}

@@ -2,19 +2,19 @@
  "id": "A5.11",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.91,
+ "frames": 56,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A5.11.timing.passed",
+  "file": "public/audio/opus/voice/A5.11.json",
+  "sha": "6a72c8ebf84e37f9"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "I'm",
    "sounds": "AY1 M",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.09,
+   "end": 0.19
   },
   {
    "word": "good",
    "sounds": "G UH1 D",
    "from": "dictionary",
-   "start": 0.347,
-   "end": 0.613
+   "start": 0.25,
+   "end": 0.57
   }
  ],
  "sounds": [
@@ -39,40 +39,40 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.221
+   "start": 0.028,
+   "end": 0.16
   },
   {
    "word": 0,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.221,
-   "end": 0.28
+   "start": 0.16,
+   "end": 0.19
   },
   {
    "word": 1,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.347,
-   "end": 0.411
+   "start": 0.25,
+   "end": 0.327
   },
   {
    "word": 1,
    "sound": "UH1",
    "closed": false,
    "teeth": false,
-   "start": 0.411,
-   "end": 0.549
+   "start": 0.327,
+   "end": 0.493
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.549,
-   "end": 0.613
+   "start": 0.493,
+   "end": 0.57
   }
  ],
  "closures": 1,
@@ -91,5 +91,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A5.11.wav"
 }

@@ -2,19 +2,19 @@
  "id": "G3.05",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.03,
+ "frames": 63,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.G3.05.timing.passed",
+  "file": "public/audio/opus/voice/G3.05.json",
+  "sha": "e1cc17b1eec0c91f"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "Like",
    "sounds": "L AY1 K",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.101,
+   "end": 0.283
   },
   {
    "word": "that",
    "sounds": "DH AE1 T",
    "from": "dictionary",
-   "start": 0.413,
-   "end": 0.68
+   "start": 0.364,
+   "end": 0.727
   }
  ],
  "sounds": [
@@ -39,48 +39,48 @@
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.137
+   "start": 0.039,
+   "end": 0.14
   },
   {
    "word": 0,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.137,
-   "end": 0.29
+   "start": 0.14,
+   "end": 0.244
   },
   {
    "word": 0,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.29,
-   "end": 0.347
+   "start": 0.244,
+   "end": 0.283
   },
   {
    "word": 1,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.413,
-   "end": 0.497
+   "start": 0.364,
+   "end": 0.477
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.497,
-   "end": 0.622
+   "start": 0.477,
+   "end": 0.648
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.622,
-   "end": 0.68
+   "start": 0.648,
+   "end": 0.727
   }
  ],
  "closures": 0,
@@ -99,5 +99,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/G3.05.wav"
 }

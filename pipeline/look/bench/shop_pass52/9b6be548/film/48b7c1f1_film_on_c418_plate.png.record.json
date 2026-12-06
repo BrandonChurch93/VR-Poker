@@ -1,0 +1,129 @@
+{
+ "made": "Dec 5, 2026, 2:39 PM MT",
+ "agent": "shop_builder_thirtyone",
+ "commit": "48b7c1f1d0251a6f0139907ec9e639c0217265b0+changes",
+ "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the plate's part of the drawn frame of the house card at 3x from the seat, pixel for pixel; the ground's RGB is read from the patch named, in this file's pixels",
+ "tier": "film",
+ "format": {
+  "width": 2720,
+  "height": 1530
+ },
+ "seed": 1987,
+ "preset": "shop.lighter",
+ "takeSha256": "bb357ea65bc493bbf3274d078c0f0f372643825991c10d13de136f4aee4b7410",
+ "script": "9 rows: buys glass, whiskey_bottle, peanuts, hairspray, beer, ball, whiskey_bottle every 330 ticks from 300, whiskey_bottle at 2610, the head -35 degrees down and still",
+ "file": "film_on_c418_plate.png",
+ "of": "film_on_c418.png",
+ "frameIndex": 1514,
+ "tick": 3028,
+ "ticksAfterTheNinthsPress": 418,
+ "lamp": "on, as the take has it",
+ "shop": {
+  "tick": 2611,
+  "orders": [
+   {
+    "uid": "bought.9",
+    "item": "whiskey_bottle",
+    "tick": 2610
+   }
+  ],
+  "full": [],
+  "cardDollars": 70,
+  "bought": [
+   "bought.1:lighter",
+   "bought.2:glass",
+   "bought.3:whiskey_bottle",
+   "bought.4:peanuts",
+   "bought.5:hairspray",
+   "bought.6:beer",
+   "bought.7:ball",
+   "bought.8:whiskey_bottle"
+  ],
+  "serve": null
+ },
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "aim": [
+   0,
+   0.766,
+   0.24
+  ],
+  "fov": 26.27556255681157
+ },
+ "ground": {
+  "frame": {
+   "width": 2720,
+   "height": 1530
+  },
+  "partOfFrame": {
+   "x": 1292,
+   "y": 744,
+   "w": 408,
+   "h": 106
+  },
+  "patchOfFrame": {
+   "x": 1347,
+   "y": 780,
+   "w": 34,
+   "h": 32
+  },
+  "patchInThisFile": {
+   "x": 55,
+   "y": 36,
+   "w": 34,
+   "h": 32
+  },
+  "pixels": 1088,
+  "rgbMean": [
+   87.8,
+   64.3,
+   46.9
+  ],
+  "rgbLeast": [
+   87,
+   64,
+   46
+  ],
+  "rgbMost": [
+   88,
+   65,
+   47
+  ]
+ },
+ "committedAs": "48b7c1f1_film_on_c418_plate.png",
+ "sha256": "243d9c1a5809b4d463a191b553b6e1bc9713121461ef4b4b9eb7867cedeaac97",
+ "paper": {
+  "patchInThisFile": {
+   "x0": 4,
+   "x1": 28,
+   "y0": 2,
+   "y1": 13
+  },
+  "rule": "the brightest pixel of the patch by 0.2126 R + 0.7152 G + 0.0722 B; the patch is the rough tier's x 2 to 13, y 1 to 6 scaled by 2720 / 1280",
+  "brightestRgb": [
+   243,
+   207,
+   171
+  ],
+  "fileSize": [
+   408,
+   106
+  ]
+ },
+ "changes": "pipeline/look/bench/shop_tools/capstrip.mjs alone, copied from 9b6be5483ea9e1328d8a0b9ea71f19c1605bda99 (the lead's B1007, 2)"
+}

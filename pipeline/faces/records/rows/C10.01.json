@@ -2,19 +2,19 @@
  "id": "C10.01",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.867,
- "frames": 113,
+ "silent": false,
+ "seconds": 2.59,
+ "frames": 156,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C10.01.timing.passed",
+  "file": "public/audio/opus/voice/C10.01.json",
+  "sha": "f574aea24d4c4e3f"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "Finally",
    "sounds": "F AY1 N AH0 L IY0",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.464
+   "start": 0.21,
+   "end": 0.77
   },
   {
    "word": "somebody",
    "sounds": "S AH1 M B AA2 D IY0",
    "from": "dictionary",
-   "start": 0.574,
-   "end": 1.013
+   "start": 1.25,
+   "end": 1.73
   },
   {
    "word": "paying",
    "sounds": "P EY1 IH0 NG",
    "from": "dictionary",
-   "start": 1.068,
-   "end": 1.397
+   "start": 1.81,
+   "end": 2.21
   },
   {
    "word": "me",
    "sounds": "M IY1",
    "from": "dictionary",
-   "start": 1.452,
-   "end": 1.562
+   "start": 2.33,
+   "end": 2.45
   }
  ],
  "sounds": [
@@ -53,152 +53,152 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.08,
-   "end": 0.139
+   "start": 0.148,
+   "end": 0.296
   },
   {
    "word": 0,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.139,
-   "end": 0.251
+   "start": 0.296,
+   "end": 0.46
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.251,
-   "end": 0.299
+   "start": 0.46,
+   "end": 0.529
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.299,
-   "end": 0.361
+   "start": 0.529,
+   "end": 0.619
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.361,
-   "end": 0.402
+   "start": 0.619,
+   "end": 0.68
   },
   {
    "word": 0,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 0.402,
-   "end": 0.464
+   "start": 0.68,
+   "end": 0.77
   },
   {
    "word": 1,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.574,
-   "end": 0.634
+   "start": 1.188,
+   "end": 1.316
   },
   {
    "word": 1,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.634,
-   "end": 0.725
+   "start": 1.316,
+   "end": 1.416
   },
   {
    "word": 1,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.725,
-   "end": 0.774
+   "start": 1.416,
+   "end": 1.468
   },
   {
    "word": 1,
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 0.774,
-   "end": 0.816
+   "start": 1.468,
+   "end": 1.515
   },
   {
    "word": 1,
    "sound": "AA2",
    "closed": false,
    "teeth": false,
-   "start": 0.816,
-   "end": 0.907
+   "start": 1.515,
+   "end": 1.614
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.907,
-   "end": 0.949
+   "start": 1.614,
+   "end": 1.66
   },
   {
    "word": 1,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 0.949,
-   "end": 1.013
+   "start": 1.66,
+   "end": 1.73
   },
   {
    "word": 2,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 1.068,
-   "end": 1.12
+   "start": 1.81,
+   "end": 1.873
   },
   {
    "word": 2,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 1.12,
-   "end": 1.26
+   "start": 1.873,
+   "end": 2.044
   },
   {
    "word": 2,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 1.26,
-   "end": 1.338
+   "start": 2.044,
+   "end": 2.138
   },
   {
    "word": 2,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 1.338,
-   "end": 1.397
+   "start": 2.138,
+   "end": 2.21
   },
   {
    "word": 3,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.452,
-   "end": 1.49
+   "start": 2.33,
+   "end": 2.372
   },
   {
    "word": 3,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 1.49,
-   "end": 1.562
+   "start": 2.372,
+   "end": 2.45
   }
  ],
  "closures": 3,
@@ -207,7 +207,7 @@
  "wordless": [],
  "leanedOn": [
   "Finally",
-  "somebody"
+  "paying"
  ],
  "mood": [
   [
@@ -218,5 +218,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C10.01.wav"
 }

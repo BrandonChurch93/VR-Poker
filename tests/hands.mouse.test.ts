@@ -184,8 +184,9 @@ describe("the moves of kit/02, by mouse hands", () => {
     d.grab("stack.You.1");
     d.putAt(-0.03, 0.08);
     d.down(); // the pointer is still on it
-    for (let i = 0; i < 120 && d.world.hands.right.holds !== "stack.You.1"; i++) d.run(1 / hz);
-    expect(d.world.hands.right.holds).toBe("stack.You.1");
+    // by the hand the mouse is on: his stacks go to the hand nearer them (ruling B1286, 1)
+    for (let i = 0; i < 120 && d.world.hands[d.mouse.active()].holds !== "stack.You.1"; i++) d.run(1 / hz);
+    expect(d.world.hands[d.mouse.active()].holds).toBe("stack.You.1");
     d.putAt(-0.2, 0.35);
     d.settle();
     sane(d);

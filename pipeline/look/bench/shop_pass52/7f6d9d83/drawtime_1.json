@@ -1,0 +1,23 @@
+{
+ "commit": "7f6d9d83bdd8f1b4021b6043176808c2a82076ad",
+ "what": "ms of one drawer.draw() of the shop with 21 things at rest, the rough tier, in node (no picture drawn); a mean of a round's draws",
+ "node": "v20.20.2",
+ "drawsARound": 2000,
+ "rounds": 11,
+ "things": 21,
+ "oneStillShape": {
+  "things": 18,
+  "made": 1,
+  "madeWithOffIs": "not built"
+ },
+ "off": {
+  "middle": 0.01395,
+  "least": 0.01372,
+  "most": 0.01722
+ },
+ "own": {
+  "middle": 0.0153,
+  "least": 0.01516,
+  "most": 0.01615
+ }
+}

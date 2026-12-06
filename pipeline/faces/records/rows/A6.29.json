@@ -2,19 +2,19 @@
  "id": "A6.29",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.64,
+ "frames": 39,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.29.timing.passed",
+  "file": "public/audio/opus/voice/A6.29.json",
+  "sha": "fa51786f4b8e7378"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Call",
    "sounds": "K AO1 L",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.06,
+   "end": 0.46
   }
  ],
  "sounds": [
@@ -32,24 +32,24 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.144
+   "start": 0,
+   "end": 0.157
   },
   {
    "word": 0,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.144,
-   "end": 0.282
+   "start": 0.157,
+   "end": 0.363
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.282,
-   "end": 0.347
+   "start": 0.363,
+   "end": 0.46
   }
  ],
  "closures": 0,
@@ -68,5 +68,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.29.wav"
 }

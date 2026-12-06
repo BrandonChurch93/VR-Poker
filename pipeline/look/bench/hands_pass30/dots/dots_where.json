@@ -1,0 +1,90 @@
+{
+ "what": "the dots counted in each still's box, split by where they lie",
+ "dot": "a picture point whose r+g+b stands over 40 from the mean of its four neighbours, neighbours taken from the whole still",
+ "cloth": "blue more than 4 over red, and r+g+b under 200",
+ "rows": {
+  "tube_film": {
+   "still": "tube_film.png",
+   "still_sha256": "42b6f8157da64942cdbbeae26747cf313b2e7fbf06f3399dbcde46877c5a06a6",
+   "size": [
+    1785,
+    765
+   ],
+   "box": [
+    1030,
+    455,
+    1330,
+    755
+   ],
+   "cloth_px_in_the_box": 31477,
+   "dots_in_the_box": 251,
+   "dots_in_the_box_as_dots_measure_counts_them": 236,
+   "dots_inside_the_cloth_2_px_or_more_from_its_edge": 0,
+   "dots_on_the_cloth_or_within_2_px_of_it": 1,
+   "dots_more_than_2_px_from_any_cloth": 250,
+   "marked": "where_tube_film_x3.jpg"
+  },
+  "reach_film": {
+   "still": "reach_film.png",
+   "still_sha256": "3dfa8ace500cc4b00edab83e0f3ea2d8d7851a43208925c31cb11217e46c6e05",
+   "size": [
+    1360,
+    765
+   ],
+   "box": [
+    1060,
+    465,
+    1360,
+    765
+   ],
+   "cloth_px_in_the_box": 61604,
+   "dots_in_the_box": 0,
+   "dots_in_the_box_as_dots_measure_counts_them": 0,
+   "dots_inside_the_cloth_2_px_or_more_from_its_edge": 0,
+   "dots_on_the_cloth_or_within_2_px_of_it": 0,
+   "dots_more_than_2_px_from_any_cloth": 0
+  },
+  "heads_s1987_right_film": {
+   "still": "s1987_right_film.png",
+   "still_sha256": "3d62ba0088c9a201fa3de17569880f222185751d35c8e1b5bfcc37cd2fa4e658",
+   "size": [
+    1360,
+    765
+   ],
+   "box": [
+    836,
+    441,
+    1136,
+    741
+   ],
+   "cloth_px_in_the_box": 34243,
+   "dots_in_the_box": 615,
+   "dots_in_the_box_as_dots_measure_counts_them": 607,
+   "dots_inside_the_cloth_2_px_or_more_from_its_edge": 0,
+   "dots_on_the_cloth_or_within_2_px_of_it": 54,
+   "dots_more_than_2_px_from_any_cloth": 561,
+   "marked": "where_heads_s1987_right_film_x3.jpg"
+  },
+  "heads_s9_right_film": {
+   "still": "s9_right_film.png",
+   "still_sha256": "10cc06c44c4fa206839fde504d3117efe60e281dbd7470128e461367edc9f83a",
+   "size": [
+    1785,
+    765
+   ],
+   "box": [
+    1037,
+    465,
+    1337,
+    765
+   ],
+   "cloth_px_in_the_box": 21581,
+   "dots_in_the_box": 581,
+   "dots_in_the_box_as_dots_measure_counts_them": 575,
+   "dots_inside_the_cloth_2_px_or_more_from_its_edge": 0,
+   "dots_on_the_cloth_or_within_2_px_of_it": 0,
+   "dots_more_than_2_px_from_any_cloth": 581,
+   "marked": "where_heads_s9_right_film_x3.jpg"
+  }
+ }
+}
