@@ -1,0 +1,125 @@
+{
+ "made": "Dec 6, 2026, 12:11 AM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "ae48d625f9483a693fc79cab6c1e7567d8c328ea",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play: the pointer on one of the player's own things, the button pressed and held, then the pointer to a far thing's place with the button held; one still from the eyes at the tick a wrist is farthest from its shoulder at rest",
+ "tier": "rough",
+ "preset": "hand.before-draw",
+ "format": "1360x765",
+ "query": {
+  "mode": "live",
+  "preset": "hand.before-draw",
+  "handsBound": "1"
+ },
+ "thing": "glass.You",
+ "carryTo": "glass.Sal",
+ "mouseFirstPutOnTheOtherHand": false,
+ "shouldersAtRestM": {
+  "left": [
+   -0.2,
+   1.04,
+   0.9
+  ],
+  "right": [
+   0.2,
+   1.04,
+   0.9
+  ]
+ },
+ "reading": {
+  "thing": "glass.You",
+  "lay": [
+   0.238,
+   0.7825,
+   0.328
+  ],
+  "firstTickHolding": 31,
+  "takenBy": "right",
+  "farthest": {
+   "ticksAfterThePress": 113,
+   "leftM": 0.4407096549884062,
+   "rightM": 0.7899990617703923,
+   "heldBy": "right"
+  },
+  "mostOverAllTicks": {
+   "leftM": 0.4407096549884062,
+   "rightM": 0.7899990617703923
+  },
+  "ticksRead": 191
+ },
+ "onTheStillsPage": {
+  "tick": 5108,
+  "wrists": [
+   -0.14,
+   0.825,
+   0.52,
+   0.2554105,
+   0.8219948,
+   0.1427009
+  ],
+  "leftM": 0.4407096549884062,
+  "rightM": 0.7899990617703923,
+  "leftHolds": null,
+  "rightHolds": "glass.You",
+  "thingAt": [
+   0.2006009,
+   0.8124948,
+   0.0670642
+  ],
+  "glassMovedMm": null
+ },
+ "sameWristsAsTheReading": true,
+ "kept_as": "JPEG quality 90 of the PNG the page drew",
+ "png_sha256": "6dd52a9cc3efee56ca11d3fd49f8a873c5d1c8525641fee6710cdec2c0a0450e",
+ "drawn_from": {
+  "scratch_merge": "ae48d625f9483a693fc79cab6c1e7567d8c328ea",
+  "heads": "5a4a60019a262f3c39025ad6d54c6ad59392ae2e",
+  "hands": "d526c205c8de12620b38eb39c818baaaf521fb32"
+ },
+ "sleeveRead": {
+  "size": [
+   1360,
+   765
+  ],
+  "pieces": [
+   {
+    "pixels": 26518,
+    "box": [
+     831,
+     525,
+     1121,
+     764
+    ],
+    "onTheBottom40Rows": 6317,
+    "onTheLeft40Columns": 0,
+    "onTheRight40Columns": 0,
+    "reachesAnEdge": true
+   },
+   {
+    "pixels": 2745,
+    "box": [
+     445,
+     730,
+     556,
+     764
+    ],
+    "onTheBottom40Rows": 2745,
+    "onTheLeft40Columns": 0,
+    "onTheRight40Columns": 0,
+    "reachesAnEdge": true
+   }
+  ],
+  "endInTheAir": 0
+ }
+}

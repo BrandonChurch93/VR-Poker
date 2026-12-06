@@ -1,0 +1,145 @@
+{
+ "band": "B - R >= 18, B - G >= 8, G - R >= 5, rows 380 down; pieces of 300 px or more, 8 neighbours",
+ "stills": {
+  "glass_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 26518,
+     "box": [
+      831,
+      525,
+      1121,
+      764
+     ],
+     "onTheBottom40Rows": 6317,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 2745,
+     "box": [
+      445,
+      730,
+      556,
+      764
+     ],
+     "onTheBottom40Rows": 2745,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    }
+   ],
+   "endInTheAir": 0
+  },
+  "house_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 23955,
+     "box": [
+      814,
+      549,
+      1091,
+      764
+     ],
+     "onTheBottom40Rows": 6320,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 2745,
+     "box": [
+      445,
+      730,
+      556,
+      764
+     ],
+     "onTheBottom40Rows": 2745,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    }
+   ],
+   "endInTheAir": 0
+  },
+  "ranking_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 23816,
+     "box": [
+      814,
+      549,
+      1091,
+      764
+     ],
+     "onTheBottom40Rows": 6306,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 2745,
+     "box": [
+      445,
+      730,
+      556,
+      764
+     ],
+     "onTheBottom40Rows": 2745,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    }
+   ],
+   "endInTheAir": 0
+  },
+  "roll_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 26220,
+     "box": [
+      325,
+      519,
+      612,
+      764
+     ],
+     "onTheBottom40Rows": 6151,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 7044,
+     "box": [
+      806,
+      697,
+      937,
+      764
+     ],
+     "onTheBottom40Rows": 4720,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    }
+   ],
+   "endInTheAir": 0
+  }
+ }
+}
