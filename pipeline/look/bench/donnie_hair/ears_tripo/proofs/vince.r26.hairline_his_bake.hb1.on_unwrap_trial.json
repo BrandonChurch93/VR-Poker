@@ -1,0 +1,142 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_his_bake.py",
+ "head": "vince-head.rough.trial.glb",
+ "headSha256": "af588c882c9fd74e34145e3b5eec4e2ba05c72d41535b0cff9e5e2680d9740af",
+ "headBytes": 3518736,
+ "rows": [
+  1682,
+  1704,
+  1705,
+  1712,
+  1730,
+  1746,
+  1749,
+  1754,
+  1755,
+  1854,
+  1855,
+  1869,
+  4258,
+  4278,
+  4296,
+  4312,
+  4318,
+  4319,
+  4321,
+  4322,
+  4323,
+  4325,
+  4326,
+  4342,
+  4343,
+  4377,
+  4378,
+  4380,
+  4384,
+  4387,
+  4388,
+  4394,
+  4395,
+  4404,
+  4407,
+  4747,
+  4748,
+  4759,
+  4760,
+  4767
+ ],
+ "rowsOfHairAndSkinPointsAmongThem": 40,
+ "rowsOfHairAndSkinPointsInTheHead": 179,
+ "picture": 1024,
+ "texelsUnderTheRows": 11853,
+ "rowsThatTouchThem": {
+  "rows": 66,
+  "allHair": 5,
+  "allSkin": 52,
+  "hairAndSkin": 9,
+  "texels": 2883
+ },
+ "his": {
+  "points": 2531473,
+  "pointsNearTheRows": 214838,
+  "colourPicture": 4096,
+  "glb": "his.inframe.glb",
+  "glbSha256": "265cdf4902e60c48c7f23f724600c6b30797a43c7b62b051ea51ad6e9b94a54e",
+  "frame": "vince.rough"
+ },
+ "nearestPointOfHisMm_middle_90th_most": [
+  2.39,
+  5.72,
+  12.24
+ ],
+ "fitOnTheRowsThatTouch": {
+  "used": false,
+  "texels": 2837,
+  "r": {
+   "gain": 0.9482,
+   "offset": 10.54,
+   "leftOver_rootMeanSquare": 11.27,
+   "withoutFit_rootMeanSquare": 11.94
+  },
+  "g": {
+   "gain": 0.9805,
+   "offset": 2.67,
+   "leftOver_rootMeanSquare": 6.03,
+   "withoutFit_rootMeanSquare": 6.1
+  },
+  "b": {
+   "gain": 1.0129,
+   "offset": -1.18,
+   "leftOver_rootMeanSquare": 6.18,
+   "withoutFit_rootMeanSquare": 6.21
+  },
+  "hisMeanThere_rgb": [
+   194.3,
+   124.7,
+   115.3
+  ],
+  "headsMeanThere_rgb": [
+   194.8,
+   124.9,
+   115.6
+  ]
+ },
+ "texelsKept_hisFartherThanMm": {
+  "mm": 6.0,
+  "texels": 1101
+ },
+ "theRowsTexels_meanRgb_was_now": [
+  [
+   106.7,
+   67.4,
+   70.3
+  ],
+  [
+   106.6,
+   67.4,
+   70.2
+  ]
+ ],
+ "theRowsTexels_dark_meanUnder70_was_now": [
+  7453,
+  7508
+ ],
+ "paddingTexelsWritten": 1963,
+ "texelsChanged": 9421,
+ "texelsChangedUnderOtherRows": 0,
+ "colourPicture": {
+  "format": "JPEG, the picture's own tables",
+  "theRowsTexels_readBack_offWhatWasWritten_rootMeanSquare": 4.28,
+  "name": "his_colour",
+  "bytesWas": 114280,
+  "bytesNow": 112146
+ },
+ "out": "hb1.rough.glb",
+ "outSha256": "4a2e00c729756c93648f073094953584b7fdd9e6f2f12d4fd6b1cb1072f463dd",
+ "outBytes": 3516604,
+ "everyPointRowAndUnwrappingAsBefore": true,
+ "pointsAndRows": [
+  7405,
+  12646
+ ]
+}

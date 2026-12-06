@@ -9,6 +9,7 @@ measured are those that are hair BOTH in Brandon's still and in the named still,
 Lightness L of a px: (the greatest + the least of its 8-bit r, g, b) / 2, from 0 to 255 (the lead named no scale; this one is the hue-saturation-lightness L and is
 given beside CIE L* (D65, from 0 to 100) and the mean r, g, b). Mean L: over the measured px. Darkest tenth: the mean L of the px at or under the still's own 10th
 hundredth of L among the measured px.
+Mean grey: (r + g + b) / 3 over the measured px (for the row on the fringe and the roll above it, B1781 (3); the box is then the fringe's or the roll's, and the bars are given by --meanBar on L; the grey stands in the json and the record names its bar).
 THE ROW (B1762 (3)): |mean L - Brandon's| at most 1.5 and |darkest tenth - Brandon's| at most 3, in every frame given (at rest and toPlayer).
 """
 import sys, os, json, argparse, hashlib
@@ -25,16 +26,16 @@ def main():
     a = ap.parse_args(); x0, y0, x1, y1 = [int(v) for v in a.box.split(',')]
     def rd(p):
         im = np.asarray(Image.open(p).convert('RGB')).astype(np.float64)[y0:y1, x0:x1]; hair = ~((im[..., 0] > a.skinR) & (im[..., 0] - im[..., 2] > a.skinRB)); rec = p + '.record.json'; r = json.load(open(rec)) if os.path.exists(rec) else {}
-        return im, hair, {'still': os.path.basename(p), 'stillSha256': hashlib.sha256(open(p, 'rb').read()).hexdigest(), 'record': {k: r[k] for k in ('headSha256', 'head', 'tree', 'forward', 'view', 'cam') if k in r}}
+        return im, hair, {'still': os.path.basename(p), 'stillSha256': hashlib.sha256(open(p, 'rb').read()).hexdigest(), 'record': {k: r[k] for k in ('head', 'checkout', 'view', 'turn', 'cameraOfThisStill') if k in r}}
     def read(im, m):
-        px = im[m]; L = (px.max(1) + px.min(1)) / 2; q = np.percentile(L, 10); return {'meanL': round(float(L.mean()), 2), 'darkestTenth_meanL': round(float(L[L <= q].mean()), 2), 'tenthHundredthOfL': round(float(q), 2), 'meanRgb': [round(float(v), 2) for v in px.mean(0)], 'meanCieLstar': round(float(lstar(px).mean()), 2), 'pxUnder_L20': int((L < 20).sum())}
+        px = im[m]; L = (px.max(1) + px.min(1)) / 2; q = np.percentile(L, 10); return {'meanL': round(float(L.mean()), 2), 'darkestTenth_meanL': round(float(L[L <= q].mean()), 2), 'tenthHundredthOfL': round(float(q), 2), 'meanRgb': [round(float(v), 2) for v in px.mean(0)], 'meanGrey_rgbOver3': round(float(px.mean()), 2), 'meanCieLstar': round(float(lstar(px).mean()), 2), 'pxUnder_L20': int((L < 20).sum())}
     hi, hh, hrec = rd(a.his); out = {'tool': 'pipeline/look/bench/donnie_hair/tools/seat_hair_light.py', 'box_x0_y0_x1_y1': [x0, y0, x1, y1], 'hairPx': 'not (r over %g and r - b over %g)' % (a.skinR, a.skinRB), 'shrinkPx': a.shrink, 'L': '(greatest + least of 8-bit r, g, b) / 2, 0..255', 'bars': {'meanL_within': a.meanBar, 'darkestTenth_within': a.darkBar}, 'his': hrec, 'hisHairPxInTheBox': int(hh.sum()), 'kinds': {}}
     for kv in a.stills.split(','):
         n, p = kv.split('='); im, h, rec = rd(p); m = hh & h
         if a.shrink > 0: m = nd.binary_erosion(m, iterations=a.shrink)
         A = read(hi, m); Bk = read(im, m); dm = round(Bk['meanL'] - A['meanL'], 2); dd = round(Bk['darkestTenth_meanL'] - A['darkestTenth_meanL'], 2)
         out['kinds'][n] = {**rec, 'hairPxInTheBox': int(h.sum()), 'pxMeasured': int(m.sum()), 'his': A, 'this': Bk, 'meanL_minusHis': dm, 'darkestTenth_minusHis': dd, 'meanBarMet': bool(abs(dm) <= a.meanBar), 'darkBarMet': bool(abs(dd) <= a.darkBar)}
-        print(n, 'px', int(m.sum()), 'mean L his', A['meanL'], 'this', Bk['meanL'], 'diff', dm, '| darkest tenth his', A['darkestTenth_meanL'], 'this', Bk['darkestTenth_meanL'], 'diff', dd, '| L* his', A['meanCieLstar'], 'this', Bk['meanCieLstar'], '| met', abs(dm) <= a.meanBar, abs(dd) <= a.darkBar)
+        print(n, 'px', int(m.sum()), 'mean L his', A['meanL'], 'this', Bk['meanL'], 'diff', dm, '| darkest tenth his', A['darkestTenth_meanL'], 'this', Bk['darkestTenth_meanL'], 'diff', dd, '| grey his', A['meanGrey_rgbOver3'], 'this', Bk['meanGrey_rgbOver3'], '| met', abs(dm) <= a.meanBar, abs(dd) <= a.darkBar)
     if a.json: json.dump(out, open(a.json, 'w'), indent=1)
 
 if __name__ == '__main__': main()

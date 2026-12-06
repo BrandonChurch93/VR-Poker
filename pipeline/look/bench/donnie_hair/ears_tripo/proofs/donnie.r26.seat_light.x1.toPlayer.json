@@ -1,0 +1,200 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/seat_hair_light.py",
+ "box_x0_y0_x1_y1": [
+  1500,
+  385,
+  1770,
+  500
+ ],
+ "hairPx": "not (r over 110 and r - b over 30)",
+ "shrinkPx": 2,
+ "L": "(greatest + least of 8-bit r, g, b) / 2, 0..255",
+ "bars": {
+  "meanL_within": 1.5,
+  "darkestTenth_within": 3.0
+ },
+ "his": {
+  "still": "his.rough.x1.rest.toPlayer.png",
+  "stillSha256": "ee156c97a2d8d36bbb7e9513c3212307952468bc551f4bca87bac6463e018dd1",
+  "record": {
+   "head": {
+    "file": "/tmp/earp/g3/his.inframe.glb",
+    "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "bytes": 94761108,
+    "howItStands": "Brandon's file from its arrays, already in the head file's frame, under <man>_head with the built head's draws hidden; drawn by the built head's material as the page patched it, his colour and normal pictures put in",
+    "trianglesLoaded": 3088604,
+    "builtDrawsHidden": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "drawnByTheHeadsMaterial": {
+     "from": "donnie_clay_face",
+     "patchedOnBeforeCompile": true,
+     "patchedCacheKey": true,
+     "roughness": 0.72,
+     "metalness": 0,
+     "draws": [
+      {
+       "draw": "his_file_from_arrays",
+       "hisMaterial": "tripo_material_d80c96f8-d76e-4d0a-90ef-816611d148ee",
+       "hisRoughnessWas": 1,
+       "hisRoughnessPictureDropped": true,
+       "hisMetalnessWas": 1
+      }
+     ]
+    }
+   },
+   "view": {
+    "name": "toPlayer",
+    "yaw": 30.09,
+    "pitch": 0.55
+   }
+  }
+ },
+ "hisHairPxInTheBox": 17805,
+ "kinds": {
+  "bound": {
+   "still": "bound.rough.x1.rest.toPlayer.png",
+   "stillSha256": "c4e5fd55b1e18c9db0953f643867c56d247d2431959f841d0dd3754a6fa2f908",
+   "record": {
+    "head": {
+     "file": "/tmp/ears/d6/donnie-head.rough.glb",
+     "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+     "bytes": 3579932,
+     "timesAsked": 1
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    }
+   },
+   "hairPxInTheBox": 16663,
+   "pxMeasured": 13433,
+   "his": {
+    "meanL": 27.51,
+    "darkestTenth_meanL": 1.36,
+    "tenthHundredthOfL": 2.0,
+    "meanRgb": [
+     38.41,
+     16.73,
+     21.04
+    ],
+    "meanCieLstar": 8.98,
+    "pxUnder_L20": 6402
+   },
+   "this": {
+    "meanL": 26.38,
+    "darkestTenth_meanL": 1.42,
+    "tenthHundredthOfL": 2.0,
+    "meanRgb": [
+     36.68,
+     16.19,
+     19.95
+    ],
+    "meanCieLstar": 8.56,
+    "pxUnder_L20": 6754
+   },
+   "meanL_minusHis": -1.13,
+   "darkestTenth_minusHis": 0.06,
+   "meanBarMet": true,
+   "darkBarMet": true
+  },
+  "nm0": {
+   "still": "nm0.rough.x1.rest.toPlayer.png",
+   "stillSha256": "5ad1abe10eec03c6e7392ccad0437b44a1b8d53e1c70ab6d20972bceb9949fd0",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/bk9/nm0.glb",
+     "sha256": "ef7d3d5d3b23a0a699b0a5061c0f83c8571e2e71a64b50a95ce49793e54c6b41",
+     "bytes": 3579996,
+     "timesAsked": 1
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    }
+   },
+   "hairPxInTheBox": 16671,
+   "pxMeasured": 13229,
+   "his": {
+    "meanL": 27.13,
+    "darkestTenth_meanL": 1.36,
+    "tenthHundredthOfL": 2.0,
+    "meanRgb": [
+     37.92,
+     16.45,
+     20.73
+    ],
+    "meanCieLstar": 8.83,
+    "pxUnder_L20": 6383
+   },
+   "this": {
+    "meanL": 25.89,
+    "darkestTenth_meanL": 1.4,
+    "tenthHundredthOfL": 2.0,
+    "meanRgb": [
+     36.05,
+     15.84,
+     19.56
+    ],
+    "meanCieLstar": 8.39,
+    "pxUnder_L20": 6760
+   },
+   "meanL_minusHis": -1.24,
+   "darkestTenth_minusHis": 0.04,
+   "meanBarMet": true,
+   "darkBarMet": true
+  },
+  "nm1": {
+   "still": "nm1.rough.x1.rest.toPlayer.png",
+   "stillSha256": "2c7fefb6489857324e066ccd909d81e0e3a6a54d87240525f0285878522e9ec0",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/bk9/nm1.glb",
+     "sha256": "bbd97b96c30aaa11a4a98301d5b921c6475f676cbf2534a20bbbbde958d0f327",
+     "bytes": 3579996,
+     "timesAsked": 1
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    }
+   },
+   "hairPxInTheBox": 16655,
+   "pxMeasured": 13386,
+   "his": {
+    "meanL": 27.44,
+    "darkestTenth_meanL": 1.36,
+    "tenthHundredthOfL": 2.0,
+    "meanRgb": [
+     38.31,
+     16.68,
+     20.98
+    ],
+    "meanCieLstar": 8.96,
+    "pxUnder_L20": 6393
+   },
+   "this": {
+    "meanL": 26.15,
+    "darkestTenth_meanL": 1.41,
+    "tenthHundredthOfL": 2.0,
+    "meanRgb": [
+     36.4,
+     16.01,
+     19.78
+    ],
+    "meanCieLstar": 8.47,
+    "pxUnder_L20": 6793
+   },
+   "meanL_minusHis": -1.29,
+   "darkestTenth_minusHis": 0.05,
+   "meanBarMet": true,
+   "darkBarMet": true
+  }
+ }
+}

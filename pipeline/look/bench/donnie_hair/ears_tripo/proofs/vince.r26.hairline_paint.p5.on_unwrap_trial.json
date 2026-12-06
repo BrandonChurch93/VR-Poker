@@ -1,0 +1,134 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_paint.py",
+ "head": "vince-head.rough.trial.glb",
+ "headSha256": "af588c882c9fd74e34145e3b5eec4e2ba05c72d41535b0cff9e5e2680d9740af",
+ "headBytes": 3518736,
+ "rows": [
+  1682,
+  1704,
+  1705,
+  1712,
+  1730,
+  1746,
+  1749,
+  1754,
+  1755,
+  1854,
+  1855,
+  1869,
+  4258,
+  4278,
+  4296,
+  4312,
+  4318,
+  4319,
+  4321,
+  4322,
+  4323,
+  4325,
+  4326,
+  4342,
+  4343,
+  4377,
+  4378,
+  4380,
+  4384,
+  4387,
+  4388,
+  4394,
+  4395,
+  4404,
+  4407,
+  4747,
+  4748,
+  4759,
+  4760,
+  4767
+ ],
+ "picture": 1024,
+ "seed": 11,
+ "set": {
+  "lenMm": 3.5,
+  "varyMm": 1.0,
+  "waveMm": 1.5,
+  "widthMm": [
+   0.5,
+   1.0
+  ],
+  "taperMm": 1.2,
+  "skinGapMm": 0.6,
+  "lenFrac": 0.45,
+  "softMm": 1.6,
+  "lotUnder": 40.0,
+  "pad": 2
+ },
+ "texelsUnderTheRows": 11853,
+ "rowsThatTouch": {
+  "allSkin": 52,
+  "allHair": 5,
+  "hairAndSkin": 9,
+  "allSkinTexels": 2547,
+  "allHairTexels": 80
+ },
+ "bandWidthMm_least_middle_most": [
+  2.62,
+  12.62,
+  24.75
+ ],
+ "groups": [
+  {
+   "rows": 16,
+   "texels": 5850,
+   "lengthAlongMm": 57.7,
+   "strands": 81,
+   "spreadAcrossMm": 30.2
+  },
+  {
+   "rows": 15,
+   "texels": 5012,
+   "lengthAlongMm": 67.1,
+   "strands": 91,
+   "spreadAcrossMm": 21.6
+  },
+  {
+   "rows": 9,
+   "texels": 991,
+   "lengthAlongMm": 20.1,
+   "strands": 28,
+   "spreadAcrossMm": 13.2
+  }
+ ],
+ "strands": 200,
+ "texelMm_middle": 0.483,
+ "darkValuesToDrawFrom": 80,
+ "texels": {
+  "hair_overHalf": 3669,
+  "skin": 8184,
+  "onTheBorder_between": 1612,
+  "hairThatKeptThePicturesOwnDarkValue": 3094,
+  "darkBefore_meanUnder70": 7453
+ },
+ "strandLengthMm_least_middle_most": [
+  0.52,
+  5.35,
+  11.1
+ ],
+ "paddingTexelsWritten": 1963,
+ "texelsChanged": 10749,
+ "texelsChangedUnderOtherRows": 0,
+ "colourPicture": {
+  "format": "JPEG, the picture's own tables, sampling 2",
+  "theRowsTexels_readBack_offWhatWasWritten_rootMeanSquare": 4.14,
+  "otherRowsTexels_readBack_offWhatStood_rootMeanSquare": 0.38,
+  "bytesWas": 114280,
+  "bytesNow": 113049
+ },
+ "out": "p5.rough.glb",
+ "outSha256": "4ec867ff8869aad8b7d4339f2229a66a1126aa0cdcf36595a196564744499b00",
+ "outBytes": 3517508,
+ "everyPointRowAndUnwrappingAsBefore": true,
+ "pointsAndRows": [
+  7405,
+  12646
+ ]
+}

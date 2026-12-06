@@ -1,0 +1,26 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/normal_sampler_trial.py",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+ "headBytes": 3579932,
+ "material": "donnie_clay_face",
+ "samplerBefore": {
+  "magFilter": 9729,
+  "minFilter": 9987,
+  "wrapS": 33071,
+  "wrapT": 33071
+ },
+ "samplerNow": {
+  "magFilter": 9729,
+  "minFilter": 9985,
+  "wrapS": 33071,
+  "wrapT": 33071
+ },
+ "picturesPointedAtIt": [
+  "normal"
+ ],
+ "out": "nm1.glb",
+ "outSha256": "bbd97b96c30aaa11a4a98301d5b921c6475f676cbf2534a20bbbbde958d0f327",
+ "outBytes": 3579996,
+ "picturesBytesChanged": 0
+}
