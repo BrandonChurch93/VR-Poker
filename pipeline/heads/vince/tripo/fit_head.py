@@ -326,15 +326,18 @@ def to_new_column(Q):
     side = np.where(dist[0] <= dist[2], 0, 2); ar = np.arange(len(Q))
     d0, d1 = dist[1], dist[side, ar]; f = d0 / np.maximum(d0 + d1, 1e-12)
 
-    def at(jj, tt):
-        g = tt * (rows - 1); g = np.where(col_kind["out"][jj] & (g > 0), np.maximum(g, 1.0), g)   # a line with no way in: the edge, or the tube
+    def at(jj, tt, first=False):
+        # a line whose cut stands outside the wall's line: the edge (row 0), the crossing place (row 1), the tube (the rest)
+        ts = NCOL["edgeShare"]; cr = col_kind["cross"][jj]
+        g = np.where(cr, np.where(tt <= ts, 0.0, 1.0 if first else 1.0 + (tt - ts) / (1 - ts) * (rows - 2)), tt * (rows - 1))
         i0 = np.minimum(np.floor(g).astype(int), rows - 2); v = (g - i0)[:, None]
         return col_P[i0, jj] * (1 - v) + col_P[i0 + 1, jj] * v
     new = at(j[1], t_[1]) * (1 - f)[:, None] + at(j[side, ar], t_[side, ar]) * f[:, None]
-    # and of each: does its line stay on the cut's edge in front of the collar (no way in), and does it lie inside the collar under the top edge
+    new1 = at(j[1], t_[1], True) * (1 - f)[:, None] + at(j[side, ar], t_[side, ar], True) * f[:, None]
+    low = col_kind["cross"][j[1]] & (t_[1] > NCOL["edgeShare"])           # on the tube of such a line
     if os.environ.get("NECK_T"):
         np.savez(os.environ["NECK_T"], t=t_[1][on], j=j[1][on], Q=Q[on])
-    return on, new, col_kind["out"][j[1]], ~col_kind["out"][j[1]] & (new[:, 1] < col_kind["topHi"][j[1]])
+    return on, new, new1, low, t_[1] > NCOL["edgeShare"]
 
 
 A_P2 = np.vstack([H_, col_P.reshape(-1, 3)]); A_N2 = np.vstack([Nh, col_N.reshape(-1, 3)])
@@ -1294,7 +1297,7 @@ def put_ears(Hd, Y, out_kind, tg, name):
     H2 = dict(Hd)
     H2["P"] = np.vstack([Hd["P"][keep], co]); H2["N"] = np.vstack([N_in[keep], no]); H2["X"] = np.vstack([Hd["X"][keep], co])
     H2["tri"] = np.vstack([re[tri[~gone_t]], ptri[is_first] + n0]); H2["part"] = np.r_[part[keep], np.zeros(len(co), dtype=part.dtype)]; H2["st"] = np.r_[st[keep], np.zeros(len(co), dtype=st.dtype)]
-    H2["twinned"] = np.r_[np.zeros(int((~gone_t).sum()), dtype=bool), twinned_p[is_first]]
+    H2["twinned"] = np.r_[Hd["twinned"][~gone_t] if "twinned" in Hd else np.zeros(int((~gone_t).sum()), dtype=bool), twinned_p[is_first]]
     # the points' colour: the rim's from its head point, the rest from the nearest rim point
     near_hp = np.zeros(len(co), dtype=np.int64); near_hp[rim] = hp; near_hp[inner] = hp[ir[:, 0]]
     H2["col"] = np.vstack([Hd["col"][keep], Hd["col"][near_hp]])
@@ -1901,20 +1904,30 @@ for name, Hd in (("film", film), ("rough", rough)):
     _high = np.zeros(_lab.max() + 1, bool); _high[_lab[(Y[:, 1] >= K["ringStaysUnderYM"] + K["ringBlendM"]) | (Hd["part"] != 0)]] = True
     capp_ = ~_high[_lab]; cap_ = capp_[_t].all(1)
     on_col = np.where((Hd["part"] == 0) & (Y[:, 1] < top_d[:, 1].max() + 0.005) & ~capp_)[0]
-    on_, new_, edge_, in_ = to_new_column(Y[on_col]); on_col, new_ = on_col[on_], new_[on_]
+    on_, new_, new1_, low_, under_ = to_new_column(Y[on_col]); on_col, new_, new1_, low_, under_ = on_col[on_], new_[on_], new1_[on_], low_[on_], under_[on_]
     was_ = Y[on_col].copy(); Y[on_col] = new_
+    # the first ring: a point on the tube tied by a triangle to a point that is not under the cut (the cut's edge, his
+    # surface over it) sits on its line's crossing place, so no triangle runs from outside the wall to under its top edge
+    _tube = np.zeros(len(Y), bool); _tube[on_col[low_]] = True; _und = np.zeros(len(Y), bool); _und[on_col[under_]] = True
+    _ts = Hd["tri"][~cap_]; _mix = _tube[_ts].any(1) & ~_und[_ts].all(1)
+    _first = np.zeros(len(Y), bool); _first[_ts[_mix][_tube[_ts[_mix]]]] = True
+    Y[on_col[_first[on_col]]] = new1_[_first[on_col]]
     Hd["tri"] = Hd["tri"][~cap_]
     # where the column has no way into the collar its points stay on the cut's edge: their triangles of no area go too
     _t = Hd["tri"]; _oc = np.zeros(len(Y), bool); _oc[on_col] = True
     flat_ = _oc[_t].any(1) & (np.linalg.norm(np.cross(Y[_t[:, 1]] - Y[_t[:, 0]], Y[_t[:, 2]] - Y[_t[:, 0]]), axis=1) < 2 * NCOL["noAreaUnderM2"])
-    # and a triangle of the column that passes through the collar's wall (from the cut's edge in front of the collar to
-    # the tube inside it) is taken out: the edge and the tube are not tied there
+    # counted, not taken out: a triangle of the column that passes through the collar's wall
     thru_ = np.zeros(len(_t), bool); _c = np.where(~flat_ & _oc[_t].any(1))[0]
     thru_[_c] = neck_column.through_wall(Y[_t[_c]], BODY_NECK, give=NCOL["throughGiveM"])
-    Hd["tri"] = _t[~flat_ & ~thru_]
+    if os.environ.get("NECK_T"):
+        np.savez(os.environ["NECK_T"] + ".thru.npz", tris=Y[_t[thru_]], first=np.where(_first)[0], Y=Y, tri=_t[~flat_])
+    Hd["tri"] = _t[~flat_]
+    # the sheet from the cut's edge to the crossing places lies near level or rises inward, and is seen from either
+    # side as the head turns: its triangles are written wound both ways, on the same points
+    Hd["twinned"] = _first[Hd["tri"]].any(1)
     left_ = np.setdiff1d(np.where(capp_)[0], np.unique(Hd["tri"])); Y[left_] = col_P[-1].mean(0)   # the cap's own points, no triangle's now
     rec["column"] = {"pointsCarriedToTheNewColumn": int(len(on_col)), "movedMmMost": round(float(np.linalg.norm(Y[on_col] - was_, axis=1).max()) * 1e3, 2), "lowestYMm": round(float(Y[on_col][:, 1].min()) * 1e3, 2),
-                     "capTrianglesTakenOut": int(cap_.sum()), "capPointsLeftWithNoTriangle": int(len(left_)), "columnTrianglesOfNoAreaTakenOut": int(flat_.sum()), "columnTrianglesThroughTheCollarsWallTakenOut": int(thru_.sum())}
+                     "capTrianglesTakenOut": int(cap_.sum()), "capPointsLeftWithNoTriangle": int(len(left_)), "columnTrianglesOfNoAreaTakenOut": int(flat_.sum()), "columnPointsOnTheCrossingPlaces": int(_first.sum()), "columnTrianglesWrittenWoundBothWays": int(Hd["twinned"].sum()), "columnTrianglesThroughTheCollarsWall": int(thru_.sum())}
     lap(f"{name} column: " + json.dumps(rec["column"]))
     if CACHE:
         np.savez(os.path.join(CACHE, f"laid_{name}.npz"), X=Hd["X"], Y=Y, tri=Hd["tri"], part=Hd["part"], st=Hd["st"], P=Hd["P"])

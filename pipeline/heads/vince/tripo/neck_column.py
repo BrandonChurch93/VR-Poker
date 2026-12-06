@@ -4,15 +4,16 @@ The fit used to hang a straight column from his cut to the old head's ring at y 
 top edge, coloured by the angle round the neck alone. This lays the same column's places anew, in the head mesh's own
 frame about the upright line through the head bone, from what body_neck.json holds of the body:
 
-  where the cut stands over the collar's top edge or inside its wall, a place of the cut runs down a curve that leaves
-  along his own surface's line and ends `underTopM` under the collar's top edge, `stubClearM` outside the body's pale
-  stub and never nearer than `wallClearM` to the collar's wall;
-  where the cut stands UNDER the top edge and OUTSIDE the wall (his under-chin's rear edge, in front of the body's
-  collar), the column is only a level lip from the cut toward the wall that stops `lipClearM` short of it (where the cut itself stands nearer the
-  wall than that, `lipLeastM` of lip turned away from the wall): it never
-  enters the collar there, so nothing of it passes through the wall;
-  between the two, within `webM` along the cut of a place of the second kind, a column stops `rimOverM` over the top
-  edge: the sheet climbs out of the collar over its rim without touching it.
+  where the cut stands inside the wall's line (the wall's least radius less `wallClearM`), a place of the cut runs
+  down a curve that leaves along his own surface's line and ends `underTopM` under the collar's top edge, `stubClearM`
+  outside the body's pale stub and never nearer than `wallClearM` to the collar's wall;
+  where the cut stands OUTSIDE the wall's line (his under-chin's rear edge and the jaw's corners, in front of the
+  body's collar), the first row stays on the cut's edge, the second is the line's crossing place, inside the wall's
+  line and so high that the straight way to it from the edge passes `rimOverM` over the top edge at the wall's
+  outer face (level with the edge where the edge itself stands that high; `crossMostOverTopM` over the top edge at
+  most), and the rest is a tube from the crossing place down to the same foot. fit_head.py sets every point of the
+  tube that a triangle ties to a point at or over the cut on its line's crossing place, so no straight edge of a
+  triangle runs from outside the wall to under its top edge.
 
 Colours: his own skin's, from `colourFromM` to `colourToM` above the cut in the same sector, taken back and forth
 (mirrored about the cut) by the distance run down the column, so the neck carries his skin's own mottling in both
@@ -84,13 +85,16 @@ def column(top_d, H, Kh, above, Ch, body, cfg, rows):
     w_least0 = B.by_angle_level(B.w_least, B.wl, th, y0); w_most0 = B.by_angle_level(B.w_most, B.wl, th, y0)
     over = y0 >= top_hi + cfg["rimOverM"]
     out = ~over & (r0 > w_least0 - cfg["wallClearM"])                   # under the top edge and not inside the wall
-    # arc along the cut to the nearest place of that kind
-    seg = np.linalg.norm(np.roll(top_d, -1, axis=0) - top_d, axis=1); far = np.full(n, np.inf)
-    if out.any():
-        s = np.r_[0, np.cumsum(seg)[:-1]]; total = seg.sum(); so = s[out]
-        dd = np.abs(s[:, None] - so[None]); far = np.minimum(dd, total - dd).min(1)
     web = np.zeros(n, bool)
-    dive = ~out
+    # the crossing place of a line whose cut stands outside the wall's line
+    rim = top_hi + cfg["rimOverM"]; rc = B.by_angle_level(B.w_least, B.wl, th, top_hi) - cfg["wallClearM"]; w_out = B.by_angle_level(B.w_most, B.wl, th, top_hi)
+    cross = r0 > rc
+    yc = np.where(y0 >= rim, y0, y0 + (rim - y0) * (r0 - rc) / np.maximum(r0 - w_out - cfg["crossClearM"], 1e-4))
+    capped = cross & (yc > top_hi + cfg["crossMostOverTopM"]); yc = np.minimum(yc, top_hi + cfg["crossMostOverTopM"])
+    # no lower than any line's within crossEvenPlaces of it, and no further out
+    k_ = int(cfg["crossEvenPlaces"]); yc = ndimage.maximum_filter1d(np.where(cross, yc, -np.inf), 2 * k_ + 1, mode="wrap"); rc = ndimage.minimum_filter1d(rc, 2 * k_ + 1, mode="wrap")
+    yc = np.where(cross, np.maximum(yc, np.where(y0 >= rim, y0, rim)), y0)
+    dive = ~cross
     # his surface's own line at the cut, in each place's upright half plane: from his skin a little over the cut to the cut
     skin = np.where((Kh == 1) & (above > cfg["lineFromM"][0]) & (above < cfg["lineFromM"][1]))[0]
     _, nb = cKDTree(H[skin]).query(top_d, k=cfg["lineNearest"])
@@ -104,14 +108,15 @@ def column(top_d, H, Kh, above, Ch, body, cfg, rows):
     h00 = 2 * fine ** 3 - 3 * fine ** 2 + 1; h10 = fine ** 3 - 2 * fine ** 2 + fine; h01 = -2 * fine ** 3 + 3 * fine ** 2; h11 = fine ** 3 - fine ** 2
     tt = np.linspace(0, 1, rows)
     for j in range(n):
-        if out[j]:
-            # no way in from the cut here: the first row stays on the cut's edge, and the rest is the tube inside the
-            # collar, from a rim's clearance over the top edge inside the wall's line down to the foot; the two are not tied
-            ty = np.linspace(top_hi[j] + cfg["rimOverM"], yf[j], 4 * rows)
+        if cross[j]:
+            # the cut stands outside the wall's line here: the first row stays on the cut's edge, the second is the
+            # crossing place (inside the wall's line, so high that the straight way to it from the edge passes a rim's
+            # clearance over the top edge), and the rest is the tube from there down to the foot
+            ty = np.linspace(yc[j], yf[j], 4 * rows)
             wl_ = B.by_angle_level(B.w_least, B.wl, np.full(len(ty), th[j]), ty) - cfg["wallClearM"]
             st_ = B.by_angle_level(B.stub, B.sl, np.full(len(ty), th[j]), ty) + cfg["stubLeastM"]
             f_ = np.linspace(0, 1, len(ty)) ** 2
-            tr = np.maximum(wl_[0] * (1 - f_) + rf[j] * f_, np.minimum(st_, wl_)); tr = np.minimum(tr, wl_)
+            tr = np.maximum(rc[j] * (1 - f_) + rf[j] * f_, np.minimum(st_, wl_)); tr = np.minimum(tr, np.minimum(wl_, rc[j]))
             s = np.r_[0, np.cumsum(np.hypot(np.diff(tr), np.diff(ty)))]; t1 = np.linspace(0, 1, rows - 1)
             R[0, j] = r0[j]; Y[0, j] = y0[j]
             R[1:, j] = np.interp(t1 * s[-1], s, tr); Y[1:, j] = np.interp(t1 * s[-1], s, ty)
@@ -129,7 +134,7 @@ def column(top_d, H, Kh, above, Ch, body, cfg, rows):
         q[deep, 0] = np.maximum(q[deep, 0], np.minimum(st_[deep], wl_[deep]))
         s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
         if s[-1] < 1e-9:
-            q = np.stack([p0, p0 + np.array([-cfg["lipLeastM"], 0.0])]); s = np.array([0.0, cfg["lipLeastM"]])
+            q = np.stack([p0, p0 + np.array([-cfg["noRunM"], 0.0])]); s = np.array([0.0, cfg["noRunM"]])
         R[:, j] = np.interp(tt * s[-1], s, q[:, 0]); Y[:, j] = np.interp(tt * s[-1], s, q[:, 1])
     P = np.stack([ax[0] + R * u[None, :, 0], Y, ax[1] + R * u[None, :, 1]], axis=2)
     P[0] = top_d
@@ -154,11 +159,13 @@ def column(top_d, H, Kh, above, Ch, body, cfg, rows):
     _, nb = tree.query(np.c_[arm * np.sin(thr).ravel(), arm * np.cos(thr).ravel(), up.ravel()], k=cfg["colourNearest"])
     C = Ch[band][nb].mean(1).reshape(rows, n, 3)
     rec = {"places": int(rows * n), "placesRoundTheCut": int(n),
-           "cutPlacesUnderTheTopEdgeAndNotInsideTheWall": int(out.sum()), "cutPlacesRunInsideTheCollar": int(dive.sum()),
+           "cutPlacesUnderTheTopEdgeAndNotInsideTheWall": int(out.sum()), "cutPlacesOutsideTheWallsLine": int(cross.sum()), "cutPlacesRunStraightDown": int(dive.sum()),
+           "crossingPlaceOverTheTopEdgeMm": [round(float((yc - top_hi)[cross].min()) * 1e3, 2), round(float((yc - top_hi)[cross].max()) * 1e3, 2)] if cross.any() else None,
+           "crossingPlacesHeldAtTheMost": int(capped.sum()),
            "runMmLeastMost": [round(float(run[-1].min()) * 1e3, 2), round(float(run[-1].max()) * 1e3, 2)],
            "footYMm": [round(float(Y[-1][dive].min()) * 1e3, 1), round(float(Y[-1][dive].max()) * 1e3, 1)] if dive.any() else None,
            "footRadiusMm": [round(float(R[-1][dive].min()) * 1e3, 1), round(float(R[-1][dive].max()) * 1e3, 1)] if dive.any() else None}
-    return P, N, C, run, {"out": out, "web": web, "dive": dive, "topHi": top_hi}, rec
+    return P, N, C, run, {"out": out, "web": web, "dive": dive, "topHi": top_hi, "cross": cross}, rec
 
 
 def through_wall(tris, body, n=14, give=0.0):
