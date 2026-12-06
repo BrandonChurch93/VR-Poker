@@ -1525,3 +1525,33 @@ Free disk 2,940 MB. Nothing drawn; no picture added. The heads' hash is not draw
   one pixel's 7 is over it by 1. The other tier and the lamp out are not drawn: UNKNOWN.
 - B1421 (2): the line in src/shop/cap.ts is written (9aba6e0d on a branch of this machine, a comment only); it is
   pushed when tsc, the three whole-night files, the talk files and the shop's files are read on its merges.
+
+## 3:47 AM MT Dec 6: the two rows on three merges and named; B12.04 built on this machine only; the table's mayTakeOff named
+
+Free disk 3016 MB. Nothing drawn. The heads' hash read against: fbe81c7c (their tip at 3:33 AM MT).
+
+- MEASURED, 8644c869 on three scratch merges never pushed, each tree clean: with the join's batch d3d8166d
+  (f0e51429): tsc 0, three whole-night files 23 of 23, talk 11 files 166 of 166, shop 49 files 584 of 584. With
+  fd6285a4 (2c04d161): tsc 0, three files 22 of 22 (53.5, 104.1, 121.3 s; 123.14 s wall), talk 9 files 160 of 160
+  (336.84 s), shop 584 of 584 (187.46 s). With the heads' fbe81c7c (3428c718): tsc 0, three files 22 of 22 (54.5,
+  107.0, 124.6 s; 126.48 s wall), talk 11 files 168 of 168 (344.73 s), shop 584 of 584 (189.58 s). 0 skipped, 0
+  expected failures. 99017055 and 8644c869 named to the joiner at 3:47 AM MT.
+- The cap's line (B1421, 2) is b7175acc on a branch of this machine (the tip of 4dc30d69 plus the comment); its
+  three merges (36b1f43f with d3d8166d, a77c16b3 with fd6285a4, e3c067af with fbe81c7c) are running.
+- B1421 (4), B12.04, built on a branch of this machine, NOT pushed (it needs lines in three files of src/talk that
+  were not given besides the trigger's file): TableView gains playerDollars (facts.ts, 2 lines; adapter.ts, 1 line),
+  a Fire gains startIf, asked on the tick the moment's first line would begin (triggers.ts, 9 lines; engine.ts, 8
+  lines), and B12.m01's row carries it: not begun when his dollars are over 0. tsc 0.
+  MEASURED in the keys-kept row with one line added to it (no B12.m01 line begun on a tick he has dollars): before,
+  it fails with "3543 B12.04 Sal with 40 dollars"; after, it passes: B12.04 is not begun; on the same tick 3,543
+  B12.m05's B12.19 (Sal: "No keys? Then it's good night, new guy.") is begun, which before was never said, and
+  night_ended moves from 3,643 to 3,699 (the row's own pinned tick).
+  MEASURED with it, tests/talk* with men.rowswhole and men.cuts (12 files): 179 of 181; the two that fail are in
+  tests/talk.siren.test.ts: the chained hash of seed 2 moves (e2a102439332e890 to 3908ea50de4f0f16; the row stops
+  at the first seed that moves, so seeds 3 and 1987 are UNKNOWN). men.rowswhole 3 of 3, men.cuts 5 of 5.
+- Also MEASURED in the keys-kept row as built: B12.m01 is set off on 1,865 (out_of_money, keys_offered) and waits
+  behind seven lines on buys to 3,543; the keys are kept on 3,065 by the hold time. Sal's offer of the hand for the
+  keys (B12.05, the second line of B12.m01) is not begun before the keys are kept, nor after.
+- STATED by the table's builder, 3:40 AM MT: mayTakeOff is 2120da8d on agent/blender-table, tip 0e2b90f1; it
+  answers no to a thing not at rest, on its side, not wholly on the felt, with a thing on it or over its outline,
+  or over 0.7469 m from Sal's shoulder; an order of several things loses only the one thing named.
