@@ -1,13 +1,13 @@
 {
   "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the files named in `files` (sha256): what the table's one glass does in each man's right hand by the rows of his glass.json, carried as the table carries Sal's (`salSipGlassPose`: rigidly from its rest by the hold's turn and move since `grab`). Distances in mm, with breath (tick = step x 4). A pad: the skin's points that the last bone of a finger carries most of; its distance is from the wall of the glass's solid (radius 39 mm, 85 mm tall), under 0 inside it. The bar (B621): the nearest pad 0 to 3 mm from the wall and the hand nowhere more than 1 mm inside.",
   "files": {
-    "vince-body.rough.glb": "74bb3be21d80ab7409ace1a445de252746470b633d7f89412632b2fd6bb10b5b",
+    "vince-body.rough.glb": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
     "vince-head.rough.glb": "bed094db30f12557802aeee918d404dad8cedcb6548139c62dd1d1bcaf627032",
-    "vince-body.film.glb": "aa273116a0fd1ac9cc748e182a3425cfab1c26a4f610b5aa32a4d3f1183a2042",
+    "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
     "vince-head.film.glb": "6967f824cb68e59136efe0fab7e1dc9c545f077a02ca790f01f12168eca1a9f3",
-    "donnie-body.rough.glb": "2d7c51a2eeffa583a494a8d48a45c16aff77d7c14dfe9b0a61cb686cd27fa894",
+    "donnie-body.rough.glb": "47ab4a5033b1a1a0291fb26ff3f78133e035760707dcc3037089b7063d7813d2",
     "donnie-head.rough.glb": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
-    "donnie-body.film.glb": "38760b9fda9c3b3ae678d07741a00f80de0f8105b45b0609ce8201f43f1acd93",
+    "donnie-body.film.glb": "1d422629e2be4b2bf669ae265f755b2f690130e2cbfa20a3cbed12993ba7893c",
     "donnie-head.film.glb": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc"
   },
   "fans": {
@@ -29,19 +29,19 @@
         },
         "nearestPadLeastMm": 59.3,
         "nearestPadMostMm": 100.2,
-        "handDeepestMm": 2.9,
+        "handDeepestMm": 3.4,
         "heldStepsInBar": 0,
         "deepest": {
           "name": "vince.action.show-his-cards.1",
-          "step": 2,
-          "nearestPadMm": 84.7,
-          "handDeepestMm": 2.9
+          "step": 3,
+          "nearestPadMm": 79.4,
+          "handDeepestMm": 3.4
         },
         "farthest": {
           "name": "vince.action.fold.1",
           "step": 7,
           "nearestPadMm": 100.2,
-          "handDeepestMm": 4.6
+          "handDeepestMm": 4.8
         }
       },
       "film": {
@@ -61,19 +61,19 @@
         },
         "nearestPadLeastMm": 57.8,
         "nearestPadMostMm": 93.5,
-        "handDeepestMm": 2.9,
+        "handDeepestMm": 3.4,
         "heldStepsInBar": 0,
         "deepest": {
           "name": "vince.action.show-his-cards.1",
-          "step": 2,
-          "nearestPadMm": 79.6,
-          "handDeepestMm": 2.9
+          "step": 3,
+          "nearestPadMm": 74.9,
+          "handDeepestMm": 3.4
         },
         "farthest": {
           "name": "vince.action.fold.1",
           "step": 7,
           "nearestPadMm": 93.5,
-          "handDeepestMm": 4.6
+          "handDeepestMm": 4.8
         }
       }
     },

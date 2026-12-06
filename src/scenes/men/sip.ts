@@ -176,8 +176,69 @@ export const lookOffAt = (rows: ReadonlyMap<string, SipRow>, d: Readonly<Drawn>)
   return before > own ? before + (own - before) * d.mix : own;
 };
 
-/** The face with `off` of the look's turn of head, neck and shoulders taken away (0: the same object). Everything else is the reader's. */
-export const lookEased = (face: Face, off: number): Face => {
+/**
+ * A MAN'S OWN EASE BEFORE THE GRAB WHERE HIS SHOULDERS ARE TURNED TO THE PLUS SIDE (the lead's B1651 (5): "the
+ * ease for Vince alone, as a value by man; Donnie's value and rows stay as they are").
+ * `steps`: the drawn steps the look's turn is taken off over; `before`: how many steps before `grab` it is all off.
+ *
+ * Vince, MEASURED on his film body with the look's point handed through heldLookPoint: from +20.0 degrees of the
+ * shoulders at rest half the turn is still on at step 9 of a whole sip (grab at 12); the shoulders stand at 7.61
+ * degrees there and carry the hand 60.2 mm across the glass's mouth while the clip already has it coming down,
+ * and one point of the hand stood 9.8 mm inside the glass's hollow (8 reads over the cuts and the sips whole).
+ * With 8 steps that end 2 before the grab the shoulders stand at 0.66 degrees there and the row read 0, with no
+ * wrist step more over 60 mm at any of his 13 yaws on either tier. The minus side keeps the common ease: every
+ * sooner ending tried there put his right wrist over 60 mm at -16.2 (60.7 to 76.7 mm).
+ * Donnie has none: the same ease put his right wrist over 60 mm from +6.1 on (13 steps, 62.6 mm, to 146 steps,
+ * 98.1 mm at +20.0) where the common ease reads 0 up to +8.9.
+ */
+export interface SipEasePlus {
+  steps: number;
+  before: number;
+}
+export const SIP_EASE_PLUS: Readonly<Partial<Record<"Vince" | "Donnie", SipEasePlus>>> = { Vince: { steps: 8, before: 2 } };
+
+/** The shoulders' yaw of the look, radians, from which the plus side's share is taken whole (3 degrees); at 0 and under, none of it. */
+export const SIP_EASE_PLUS_FULL_RAD = (3 * Math.PI) / 180;
+
+/**
+ * The share taken off on the plus side at a step of a sip: before `grab` by the man's own value, from `grab` on
+ * the common share (the easing back in after `back` is not changed). No value, or a clip whose grab comes within
+ * `before` steps of its start: the common share.
+ */
+export const sipSharePlusAt = (row: Readonly<SipRow>, step: number, ease: Readonly<SipEasePlus> | undefined): number => {
+  if (!ease || step >= row.grab) return sipShareAt(row, step);
+  const end = row.grab - ease.before;
+  if (end <= 0) return sipShareAt(row, step);
+  const over = Math.min(ease.steps, end);
+  return smooth((step - (end - over)) / over);
+};
+
+/** The two shares for what is drawn: `off` is `lookOffAt`'s number, `plus` the same read with the plus side's share. */
+export interface LookOff {
+  off: number;
+  plus: number;
+}
+const plusOffAt = (rows: ReadonlyMap<string, SipRow>, d: Readonly<Drawn>, ease: Readonly<SipEasePlus>): number => {
+  const row = d.as === "PLAYS" ? rows.get(d.name) : undefined;
+  const own = row ? sipSharePlusAt(row, d.step, ease) : 0;
+  if (!d.from || d.mix === undefined) return own;
+  const before = plusOffAt(rows, d.from, ease);
+  return before > own ? before + (own - before) * d.mix : own;
+};
+export const lookOffsAt = (rows: ReadonlyMap<string, SipRow>, d: Readonly<Drawn>, ease: Readonly<SipEasePlus> | undefined): LookOff => {
+  const off = lookOffAt(rows, d);
+  return { off, plus: ease ? plusOffAt(rows, d, ease) : off };
+};
+
+/**
+ * The face with `off` of the look's turn of head, neck and shoulders taken away (0: the same object). Everything
+ * else is the reader's. Given the two shares, the one taken is `off` where the look's own shoulders' yaw is 0 or
+ * on the minus side, `plus` from 3 degrees on the plus side, and between them it rises smoothly with the yaw
+ * (no jump of the head where a look crosses the middle).
+ */
+export const lookEased = (face: Face, share: number | Readonly<LookOff>): Face => {
+  const off =
+    typeof share === "number" ? share : share.off + (share.plus - share.off) * smooth(face.shoulders.yaw / SIP_EASE_PLUS_FULL_RAD);
   if (off <= 0) return face;
   const keep = 1 - Math.min(1, off);
   return {
