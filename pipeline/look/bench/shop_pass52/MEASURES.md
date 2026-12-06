@@ -878,3 +878,33 @@ MEASURED, every tree clean, expected failures 0, skips 0 in each log:
 - The big view's left tile (its frame x 0.06 to 0.42, v 0.10 to 0.90) reaches into the band under a RIGHT hand's
   holding fingers (the mirror strips, u 0.20 to 0.55); its picture's square ends at v 0.287, above the band. Not in
   the order; a measure.
+
+## B1282 (2) and (4): the pictures, drawn 04:16 to 04:39 UTC from the heads' merge 6
+
+The heads' tip moved twice in this stretch: 2972d7f6 (merge 5) to 048b3f94 at 03:31 UTC (four faces test files
+only) and to 406cd30135cfc9b7e963c45c2cc7218e70e8c6f5 at 04:12 UTC (merge 6: Sal's and Donnie's heads). The commit
+was read on 048b3f94 (the section above); every picture committed in shop_pass55 is drawn from merge 6. Pictures
+drawn at 04:10 UTC from 048b3f94 were drawn again and are not committed; a look begun on 048b3f94 was stopped 8 s
+in when the tip was found moved.
+
+- Before: scratch 9d4526b83eed91021cca2cc4632f8406d6e9e9dd = 406cd301 + 7ebd58bc (the plates as they were).
+  After: scratch 8c5d2c0d400742a281bcc1f1f18dac291fa54ab5 = 406cd301 + 98303054 (e5196a5b and notes). Never pushed.
+  Trees clean after the draws (0 and 0). The tools' logs: 8 pictures each, 0 errors.
+- `shop_pass55/9d4526b8/` and `/8c5d2c0d/`: the card in the left hand, the big view opened (04.tile), BUY tapped
+  (05.buy), BACK tapped (06.back), each through the seat's own lens (eyes) and the narrow lens (read, 30 degrees),
+  rough tier, JPEG q90 made from the tool's PNG (merge.json names each PNG's sha256).
+- MEASURED on the hold's own frame (tick 230) drawn again from 8c5d2c0d: the mask of cells under a hand over the
+  card's face is the same in all 160,000 cells as the one read on merge 5, at both lenses; BACK as it was 3,282 of
+  13,056 (25.1%) read, 3,403 (26.1%) eyes; BACK as it is 0 of 10,368 at both; BUY 0 at both. The PNG those cells
+  were first read from is the one in shop_pass54/28824772 (read lens; the frame from 8c5d2c0d has the same sha256
+  f9c99ecd...; the same frame from 9d4526b8 differs from it in 2 of 921,600 pixels, both outside the card).
+- In the frames of the big view the pointing hand lies over the plates (it is tapping them); a count of cells
+  under "a hand" there does not tell the two hands apart and is not quoted.
+- `shop_pass55/8c5d2c0d/look/`: from the seat (the view room.v1) and from the same eye place at 3 times (26.28
+  degrees, aimed at the card's middle): `felt_*` the card on the felt (take hand.before-draw, frame 33),
+  `held_grid_*` the card in the left hand with the grid (take shop.card.in-hand, frame 290, after BACK, the
+  pointing hand drawn back), `held_big_*` the big view (frame 226, between BUY and BACK), `_rough` and `_film`.
+  No number is read from them. What is seen in them: on the felt the right hand of the take lies over the card's
+  right edge at 3 times; the lower part of the face is bare paper in all of them.
+- `look.sh` wrote the log of the second and third draw of a tier to one file name (the later replaced the
+  earlier); each picture has its own record.
