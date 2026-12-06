@@ -4,7 +4,7 @@
 // $0 bankroll boundary, buying all 18 catalog items, save/reload cycles, GPU disposal, and bit-exact
 // determinism across two independent runs of the same event stream.
 import * as THREE from "three";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
 import { createEngine, stillSource } from "../src/core/engine";
 import { loadMemory, saveMemory, STORAGE_KEY, type Store } from "../src/core/storage";
@@ -20,6 +20,7 @@ import {
   type World,
 } from "../src/core/world";
 import { restPose } from "../src/hands/poses";
+import { readTheList } from "../src/sound/testing/listread";
 import { TABLE } from "../src/scenes/table/layout";
 import {
   createShopEngine,
@@ -626,6 +627,13 @@ const startLiveSession = (opts: {
 // ---------------------------------------------------------------------------
 
 describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress", () => {
+  // The nights of this file are the page's nights: the sound's list is read before the first of them (the lead's
+  // rulings B813 and B1635 (2)), so a line with a voice file lasts its file's length and not its silent length.
+  beforeAll(async () => {
+    const read = await readTheList();
+    console.log(`list read: ${read.said}`);
+  });
+
   const originalDocument = (globalThis as { document?: unknown }).document;
 
   beforeEach(() => {
