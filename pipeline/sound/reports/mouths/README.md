@@ -111,3 +111,9 @@ Where this section differs from what is above, it wins.
 - `gaps/` holds the reading the lead asked for in B1375: `gaps.merge14.txt` (the heads' merge 14, `3c156fc5`),
   `gaps.main.txt` (main, `8dd2eaa3`) and the script as text, `gaps.mjs.txt`. Numbers only; nobody saw a mouth or heard
   a file for it.
+  Added Dec 6, 2026, 4:42 AM MT, for the bar of the lead's B1398 (4) and B1409 (2) (in no row with words does the
+  mouth stay shut and still, at 0.02, for over 0.5 s unbroken while the file sounds): `gaps.merge18.txt` (the heads'
+  merge 18, `8cc14861`: 1 row with words, A10.39 0.6 s) and `gaps.scratch-4bd5686b-with-afcac706.txt` (a scratch
+  merge, never pushed, of the mouths' `afcac706` into the heads' `4bd5686b`, the heads' side of the four made files
+  taken and the heads' maker, with its Patch B, run for H1.12 and C11.14: 0 rows with words). The line to read in each
+  is the one that starts "(2) jaw not more than 0.02 over its rest".
