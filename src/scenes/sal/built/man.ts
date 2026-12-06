@@ -578,7 +578,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   // B1197 (1): lazy cumulative arc length of `holds.L` across each sip clip so paced cut-sip carries
   // move at constant speed (<= 60 mm/tick) instead of spiking where the raw clip moves fastest.
   const sipArcCache = new Map<string, number[]>();
-  const sipArcOf = (name: string): number[] | null => {
+  const sipArcOf = (name: string, worldForSip: Parameters<typeof sipRig.apply>[0]): number[] | null => {
     const cached = sipArcCache.get(name);
     if (cached) return cached;
     const clip = clips.get(name);
@@ -592,6 +592,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     for (let i = 0; i < clip.steps; i++) {
       pose(name, i);
       root.updateMatrixWorld(true);
+      sipRig.apply(worldForSip, { name, step: i, as: "PLAYS" });
+      root.updateMatrixWorld(true);
       body.holds.L.getWorldPosition(p);
       body.holds.L.getWorldQuaternion(q);
       if (i > 0) arc[i] = arc[i - 1]! + p.distanceTo(prevP) + q.angleTo(prevQ) * 0.08;
@@ -601,10 +603,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     sipArcCache.set(name, arc);
     return arc;
   };
-  const arcStepBetween = (name: string, fromStep: number, endStep: number, frac: number): number => {
+  const arcStepBetween = (
+    name: string,
+    fromStep: number,
+    endStep: number,
+    frac: number,
+    worldForSip: Parameters<typeof sipRig.apply>[0],
+  ): number => {
     if (frac <= 0) return fromStep;
     if (frac >= 1) return endStep;
-    const arc = sipArcOf(name);
+    const arc = sipArcOf(name, worldForSip);
     if (!arc) return fromStep + frac * (endStep - fromStep);
     const lo = Math.max(0, Math.min(arc.length - 1, Math.min(fromStep, endStep)));
     const hi = Math.max(0, Math.min(arc.length - 1, Math.max(fromStep, endStep)));
@@ -927,9 +935,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               if (progress <= totalSteps) {
                 const frac = totalSteps > 0 ? progress / totalSteps : 1;
                 const fromStep = goBack ? prev.step : startFrom;
-                const carriedStep =
-                  totalSteps < dist
-                    ? arcStepBetween(prev.name, fromStep, endStep, frac)
+                // B1264 (5): when pacing a backward cut-sip carry across `cRow.out`, land on `cRow.out`
+                // on the penultimate tick before stepping to `cRow.out - 1`, so the cigar never skips
+                // over the mouth-contact handoff step (`holds.L` is stationary on the coaster there).
+                const landOnCigarOut =
+                  totalSteps < dist && goBack && cValid && endStep === cRow!.out - 1 && totalSteps >= 2;
+                const carriedStep = landOnCigarOut
+                  ? progress < totalSteps
+                    ? arcStepBetween(prev.name, fromStep, cRow!.out, progress / (totalSteps - 1), safeWorld)
+                    : endStep
+                  : totalSteps < dist
+                    ? arcStepBetween(prev.name, fromStep, endStep, frac, safeWorld)
                     : goBack
                       ? prev.step - progress
                       : startFrom + progress;

@@ -142,8 +142,9 @@ describe("the shape names a rough head may leave out (B1067 (4))", () => {
     expect(by.get("mouthLowerDownLeft")?.join(), "a mix drives mouthLowerDownLeft").toContain("config faces.live");
     expect(by.get("eyeLookUpLeft")?.join(), "the code alone drives the lids that follow the eye").toContain("src/faces/live.ts");
     expect(LEFT_OUT.filter((n) => by.has(n)).map((n) => `${n}: ${by.get(n)!.join(", ")}`), "names on the list that something drives").toEqual([]);
-    // The two that stay for the tools are driven by nothing but the tools that read them.
-    for (const n of ["mouthRollUpper", "mouthRollLower"]) expect(by.get(n)?.every((w) => w.endsWith(".tool.ts")), `${n} is named by the tools only`).toBe(true);
+    // B1267 (2): mouthRollUpper and mouthRollLower came off the tools-only assertion because
+    // src/scenes/sal/built/sip.ts drives both at runtime and Sal's built heads carry both on film and rough (68/68).
+    for (const n of ["mouthRollUpper", "mouthRollLower"]) expect(by.get(n)?.length ?? 0, `${n} is driven in src/`).toBeGreaterThan(0);
   });
 
   it("a rough head file lacks no name of its man but the names on the list", () => {

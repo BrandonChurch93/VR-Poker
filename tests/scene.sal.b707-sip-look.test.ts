@@ -1,8 +1,9 @@
 // B707 + B703 (2) + B1030 (2): Sal's sip look-ease (head/neck/shoulders eased out over grab-6..grab, nil
 // grab..back, eased in over back..back+6; eyes keep their share), cut-sip carry-home in hand, and <= 0.30
 // rad/step head-turn cap across three WHOLE nights (seeds 1987, 2, 3) with Sal and the table drawn.
-// Each seed runs in sequential 45,000-tick parts continuing the same live night so every part finishes well
-// inside the 60,000 ms limit with zero wasted world re-stepping and identical hold/cut counts to a straight run.
+// Each seed runs in sequential 22,500-tick parts continuing the same live night (B1251 (2)) so every part
+// finishes well under 30,000 ms alone (and inside 60,000 ms under whole-suite contention) with zero wasted
+// world re-stepping and identical hold/boundary/cut counts to a straight run.
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -44,23 +45,28 @@ const SEED_PARTS: ReadonlyArray<{ readonly seed: number; readonly parts: Readonl
   {
     seed: 1987,
     parts: [
-      { label: "ticks 0..45000", endTick: 45_000 },
-      { label: "ticks 45000..90000", endTick: 90_000 },
+      { label: "ticks 0..22500", endTick: 22_500 },
+      { label: "ticks 22500..45000", endTick: 45_000 },
+      { label: "ticks 45000..67500", endTick: 67_500 },
+      { label: "ticks 67500..90000", endTick: 90_000 },
       { label: "ticks 90000..end", endTick: null },
     ],
   },
   {
     seed: 2,
     parts: [
-      { label: "ticks 0..45000", endTick: 45_000 },
+      { label: "ticks 0..22500", endTick: 22_500 },
+      { label: "ticks 22500..45000", endTick: 45_000 },
       { label: "ticks 45000..end", endTick: null },
     ],
   },
   {
     seed: 3,
     parts: [
-      { label: "ticks 0..45000", endTick: 45_000 },
-      { label: "ticks 45000..90000", endTick: 90_000 },
+      { label: "ticks 0..22500", endTick: 22_500 },
+      { label: "ticks 22500..45000", endTick: 45_000 },
+      { label: "ticks 45000..67500", endTick: 67_500 },
+      { label: "ticks 67500..90000", endTick: 90_000 },
       { label: "ticks 90000..end", endTick: null },
     ],
   },
