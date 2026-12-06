@@ -256,13 +256,33 @@ const run = async () => {
           if (heldBy !== "left") summary.errors.push(`plate ${c.name}: the left hand does not hold the card at the take's end (heldBy ${heldBy})`);
           if (!shop.cardOpen) summary.errors.push(`plate ${c.name}: the card is not open at the take's end`);
           if (waiting !== c.orders || bought !== c.bought) summary.errors.push(`plate ${c.name}: ${waiting} order(s) of the ${it.id} wait and ${bought} are bought at the take's end, not ${c.orders} and ${c.bought}`);
+          if (c.dollarsUnder !== undefined && !(shop.card?.dollars < c.dollarsUnder)) summary.errors.push(`plate ${c.name}: the player has $${shop.card?.dollars} at the take's end, not under $${c.dollarsUnder}`);
+          // The words of a night short of money: once the first take says what the player has, other things are
+          // bought on the night's first ticks, dearest first, until less is left than a dearer thing of the same
+          // tab costs. Its box then carries SHORT and its opened tile a BUY that cannot be pressed.
+          if (c.name === "ordered" && shop.card) {
+            const dear = cfg.shop.items.filter((x) => x.category === it.category && x.id !== it.id).sort((p, q) => q.price - p.price)[0];
+            let left = shop.card.dollars + it.price * waiting;
+            const spent = [];
+            for (const x of [...cfg.shop.items].sort((p, q) => q.price - p.price)) {
+              if (!dear || left < dear.price) break;
+              if (x.id === dear.id || x.id === it.id || x.price > left) continue;
+              spent.push(x.id);
+              left -= x.price;
+            }
+            if (dear && left < dear.price) {
+              const buys = spent.map((id, i) => ({ tick: 4 + i * 4, presses: [`shop.buy:${id}`] }));
+              cases.push({ name: "short.grid", script: [...buys, tab], orders: 0, bought: 0, dollarsUnder: dear.price, short: dear.id, spent });
+              cases.push({ name: "short.tile", script: [...buys, tab, { tick: 230, presses: [`shop.tile:${dear.id}`] }], orders: 0, bought: 0, dollarsUnder: dear.price, short: dear.id, spent });
+            }
+          }
           await draw(page, "eyes", frame, null);
           const drawn = await page.evaluate(() => window.vrPokerShop.card());
           const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: READ_FOV };
           const d = await draw(page, "eyes", frame, camera);
           const name = `card.plate.${c.name}.read.${tier}.png`;
-          save(name, d.dataUrl, { what: "the house card in the left hand with the words an order puts on it, from the place of the player's eyes through a narrow lens, to read the card", thing: it.id, camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), cardFromTheEyesM: +len(sub(drawn.centre, EYES)).toFixed(4), frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script: c.script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null, ordersOfTheThingWaiting: waiting, boughtOfTheThing: bought }, cardHeldBy: heldBy, cardDrawnAt: drawn, loadSeconds: o.loadSeconds, drawSeconds: d.drawSeconds });
-          summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null, waiting, bought });
+          save(name, d.dataUrl, { what: "the house card in the left hand with the words an order puts on it, from the place of the player's eyes through a narrow lens, to read the card", thing: it.id, ...(c.short ? { shortOf: c.short, boughtFirst: c.spent } : {}), camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), cardFromTheEyesM: +len(sub(drawn.centre, EYES)).toFixed(4), frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script: c.script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null, ordersOfTheThingWaiting: waiting, boughtOfTheThing: bought }, cardHeldBy: heldBy, cardDrawnAt: drawn, loadSeconds: o.loadSeconds, drawSeconds: d.drawSeconds });
+          summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null, waiting, bought, ...(c.short ? { shortOf: c.short, boughtFirst: c.spent } : {}) });
         }
       }
 
