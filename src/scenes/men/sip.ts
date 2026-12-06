@@ -168,16 +168,32 @@ export const sipShareAt = (row: Readonly<SipRow>, step: number): number => {
  * in one drawn step, over the 0.30 bar of tests/men.headturn.test.ts). Out of a sip into another performance it
  * falls with the going-over as the pose does (src/scenes/men/drawn.ts).
  */
-export const lookOffAt = (rows: ReadonlyMap<string, SipRow>, d: Readonly<Drawn>): number => {
+// SCRATCH TRIAL (never pushed): on the PLUS side of the shoulders' yaw the look's turn is taken off over 8 steps that
+// end 2 steps before the grab (grab - 10 to grab - 2); the minus side and the easing-in after `back` as they are.
+const TRIAL_BEFORE = Number(process.env.TRIAL_BEFORE ?? 2), TRIAL_STEPS = Number(process.env.TRIAL_STEPS ?? 8);
+const sipSharePlusAt = (row: Readonly<SipRow>, step: number): number => {
+  if (step >= row.grab) return sipShareAt(row, step);
+  const end = Math.max(0, row.grab - TRIAL_BEFORE);
+  const over = Math.min(TRIAL_STEPS, end);
+  return over <= 0 ? 1 : smooth((step - (end - over)) / over);
+};
+const offOf = (rows: ReadonlyMap<string, SipRow>, d: Readonly<Drawn>, share: (row: Readonly<SipRow>, step: number) => number): number => {
   const row = d.as === "PLAYS" ? rows.get(d.name) : undefined;
-  const own = row ? sipShareAt(row, d.step) : 0;
+  const own = row ? share(row, d.step) : 0;
   if (!d.from || d.mix === undefined) return own;
-  const before = lookOffAt(rows, d.from);
+  const before = offOf(rows, d.from, share);
   return before > own ? before + (own - before) * d.mix : own;
+};
+let trialOff = -1, trialPlus = -1;
+export const lookOffAt = (rows: ReadonlyMap<string, SipRow>, d: Readonly<Drawn>): number => {
+  const off = offOf(rows, d, sipShareAt);
+  if (process.env.TRIAL_PLUS) { trialOff = off; trialPlus = offOf(rows, d, sipSharePlusAt); }
+  return off;
 };
 
 /** The face with `off` of the look's turn of head, neck and shoulders taken away (0: the same object). Everything else is the reader's. */
-export const lookEased = (face: Face, off: number): Face => {
+export const lookEased = (face: Face, off0: number): Face => {
+  const off = process.env.TRIAL_PLUS && off0 === trialOff && face.shoulders.yaw > 0 ? trialPlus : off0;
   if (off <= 0) return face;
   const keep = 1 - Math.min(1, off);
   return {
