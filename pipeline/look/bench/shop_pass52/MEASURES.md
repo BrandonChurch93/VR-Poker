@@ -2186,3 +2186,22 @@ Least moves, computed from the numbers above and not drawn: the hands' rest abou
 36 mm to the right; the card instead 23 mm away from the seat (the ranking card lies 5 mm off there) or 41 mm left.
 STATED by the hands' builder: a moved restPose changes the length of every reach from or to rest on seeds 1987, 2,
 5, 9, and the pins of tests/copy.seated; which lines, UNKNOWN until he reads it.
+
+## 12:35 PM MT, Dec 6 — the row of B1722 (3) read and pushed; Step B's two pictures by the page's measure
+
+- The row: 5a177f4f (tests/shop.card-rest.test.ts). MEASURED on scratch d09a6384 (fa4e8da2 + 5a177f4f, clean): tsc 0;
+  the shop's 55 files 649 passed + 1 expected failure of 650, 249.67 s; the three whole-night files 23 of 23, 126.07 s.
+  The expected failure by name: "no box of the lying card is under the right hand at the hands' rest".
+- Step B's pictures by the page's measure. MEASURED on the clean scratch d09a6384 with
+  `node pipeline/look/bench/whole_game_join1/pictures.mjs --tier rough --preset shop.card.in-hand --frame 470 --top 60`:
+  127 pictures, 180.61 MB of 256 (within); the shop 5 pictures, 1.41 MB: the house card's face 512 x 337 with its
+  smaller copies 920,235 bytes; `shop.things.still.faces` 384 x 256 with copies 524,288 bytes (0.50 MB, as the
+  arithmetic said); the flare's two 16,384 bytes each; `shop.rough-table` 4,096 bytes.
+  `shop.things.still.labels` is NOT in the tool's list: the tool reads a material's own entries and its `uniforms`,
+  and the labels are handed to the shader in onBeforeCompile. By arithmetic they are 4 layers of 256 x 160 x 4
+  bytes with copies, 873,813 bytes (0.83 MB); the page's count gives the shop that much too little. The shop's own
+  lists (tests/shop.things-helper.ts picturesOf) do not see them either, as their comment says.
+- In work, not pushed: the still shape's material names the labels as an entry of its own, so both counts see them;
+  the lists of three rows gain the one name `shop.things.still.labels` (tests/shop.disposal 1 row, tests/shop.tier-switch
+  2 rows), tests/shop.onestill reads the entry. Read whole before any push.
+- Disk 5,055 MB free.
