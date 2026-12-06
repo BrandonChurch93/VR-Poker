@@ -1,0 +1,55 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/picture_stretch.py",
+ "head": "rough.r4.glb",
+ "headSha256": "a1294892428eb085db90dec4ab9e76a6bd95cc50ecd4a877b300436780e71545",
+ "picture": [
+  "his_colour",
+  [
+   1024,
+   1024
+  ]
+ ],
+ "rows": 12646,
+ "leastTexelsAMm_middleOfAllRows": 0.447,
+ "mostTexelsAMm_middleOfAllRows": 1.431,
+ "times": 4.0,
+ "box": "-100,80,-40,100,160,100",
+ "rowsInTheBox": 326,
+ "areaInTheBoxMm2": 24455.3,
+ "streakedRows": 0,
+ "streakedAreaMm2": 0.0,
+ "byKind": {
+  "allHair": {
+   "rowsInTheBox": 115,
+   "areaMm2": 10479.9,
+   "streaked": 0,
+   "streakedAreaMm2": 0.0,
+   "streakMmATexel_middle_most": null,
+   "streakDirection_meanOfAbs_xyz": null
+  },
+  "allSkin": {
+   "rowsInTheBox": 171,
+   "areaMm2": 11202.9,
+   "streaked": 0,
+   "streakedAreaMm2": 0.0,
+   "streakMmATexel_middle_most": null,
+   "streakDirection_meanOfAbs_xyz": null
+  },
+  "hairAndSkin": {
+   "rowsInTheBox": 40,
+   "areaMm2": 2772.5,
+   "streaked": 0,
+   "streakedAreaMm2": 0.0,
+   "streakMmATexel_middle_most": null,
+   "streakDirection_meanOfAbs_xyz": null
+  },
+  "other": {
+   "rowsInTheBox": 0,
+   "areaMm2": 0.0,
+   "streaked": 0,
+   "streakedAreaMm2": 0.0,
+   "streakMmATexel_middle_most": null,
+   "streakDirection_meanOfAbs_xyz": null
+  }
+ }
+}

@@ -1004,3 +1004,37 @@ MEASURED (`tools/picture_stretch.py --box -100,80,-40,100,160,100`: the colour p
 `tools/streak_colour.py` (the picture's texels under the rows beside his colour at the same places on the head): the picture holds his colours there (film, streaked hair rows: picture mean RGB 65.7, 41.1, 48.9, his 64.2, 41.4, 49.9; his nearest point 1.36 mm off, middle). Pale texels (red over 110) under the streaked hair rows: film 756 of 4,963, rough 77 of 319. Dark texels under all-skin rows in the box: film 3,409 of 76,572, rough 529 of 15,205; his file is dark at those places too (3,453 / 567): the head's skin rows there lie where his file has hair.
 The colour picture is not his own picture made smaller (mean abs difference 66 to 77 of 255 in every turn of it): it is his colours laid into the head's own unwrapping. Texels under no row: film 6.0 in 100, rough 16.1 in 100; largest free rectangle after a margin (4 / 3 texels): film 35 x 1,150, rough 58 x 379.
 THE CAUSE, one line: the rows that climb the front wall of his hair have a strip of the colour picture only 5 (film) or 2 (rough) texels across for 24 to 26 mm of height, so each texel is drawn as a streak 4.4 mm (film) or 12.3 mm (rough) long, and the strip holds his hair's dark and his skin's pale side by side.
+
+
+### ROUND 21, third part: Vince's hairline, the mend as a patch (B1571 (4))
+
+Head commit 57d1c55d (`origin/agent/head-vince`), files `vince-head.film.glb` (sha256 09ce94e7..., 9,756,696 B) and `vince-head.rough.glb` (sha256 7f4bc93d..., 3,454,320 B). Tool `tools/hairline_island.py` (its own head says the rule). The trial glbs are bench copies (no shapes), not bound files; the patches (npz) and the trial glbs are not in git.
+
+MEASURED (jsons `proofs/vince.r21.hairline_island.<tier>.json`, `proofs/vince.r21.hairline_island.picture_stretch.<tier>.json`):
+
+| | film | rough |
+|---|---|---|
+| command | `--times 2 --texelsAMm 1.5 --margin 4 --soft 1` | `--times 2 --ratio 4 --texelsAMm 0.9 --margin 3 --soft 1` |
+| rows moved, their area mm2 | 241, 9,694.7 | 159, 12,640.3 |
+| groups, pieces | 15, 21 | 15, 17 |
+| least texels a mm of those rows before: middle, least | 0.342, 0.097 | 0.258, 0.009 |
+| the same after: middle, least | 1.497, 1.041 | 0.898, 0.685 |
+| most texels a mm after: middle, most | 1.5, 2.777 | 0.9, 1.062 |
+| texels under those rows before, after | 11,019, 21,789 | 7,716, 10,159 |
+| colour texels written (rows and edges) | 49,104 | 27,597 |
+| points more (split at piece borders), triangles more | 139, 0 | 122, 0 |
+| mm from a texel's place to his nearest point: middle, 95 in 100 | 1.44, 4.71 | 1.33, 4.53 |
+| streaked rows in the box by `picture_stretch.py --times 4`: bound, trial | 141, 0 | 18, 0 |
+| trial copy sha256 (first 8) | 87a64adc | a1294892 |
+| patch sha256 (first 8) | f88186b6 | 58277312 |
+
+Film asked at 3.0 texels a mm did not fit the free room and was laid at 1.5 (the tool steps down); rough asked at 1.8 was laid at 1.62 (not drawn in the sheets).
+Trials not chosen, drawn and SEEN: `--times 4` alone (film 141 rows, rough 18): streaked rows stay between the moved ones; without `--soft` the lower edge of the hair is a staircase of texel-sized steps; film with `--ratio 4` (290 rows): dark spikes on the skin under the hairline that the trial without it does not show (one row of it at 0.102 texels a mm after).
+
+SEEN on the sheets `proofs/vince.r21.hairline_island.<film|rough>.<front|seat>.jpg` (bench stills, 9 px to the mm = 5.5 degrees in a 1080 px frame, not the game's light; his file | bound | trial):
+- film: the upright dark and brown streaks of the lowest hair band are not there in the trial; the hair's lower edge is one soft line about 1.5 mm across where the bound file shows a jagged one; the wall above it is one plain grey with no strand on it (normals laid flat there, his relief not baked); the brown smear on the skin under the hairline stays (those are skin rows the patch does not move; their texels hold his dark there, 3,409 texels bound, 3,453 by his own colours); the hair's edge sits higher than his overhanging lip at the middle and a pale wedge of skin shows under it at the middle.
+- rough: the pale streaks across the hairline and onto the skin are not there in the trial; the hair's lower edge is a soft line; a few dim grey triangles stay on the forehead under it; the wall is one plain grey.
+- neither trial shows his overhanging lip: the head's surface has no lip there, and a picture cannot make one.
+
+UNKNOWN: how it reads in the game's light and at the seat's 1x and 3x; whether the plain grey wall reads as worse than the streaks to a reader; what the split points do to the shapes (the binder copies each point's shapes to its copies; not tried here).
+The binder's part (Vince's head's builder): lay row_uv on the rows named in the patch (by place, `row_places`, mm in the head's frame), give each (piece, point) pair its own point where the point also serves rows outside the piece and copy every value and shape to it, write `colour_rgb` at (`colour_row`, `colour_col`), lay the normal picture flat (128, 128, 255) at the same texels, make TANGENT anew for the split points (rough), and for the film's roughness picture (512, TEXCOORD_0) write the old mean at the same places scaled.

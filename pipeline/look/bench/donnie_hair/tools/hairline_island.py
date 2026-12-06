@@ -1,0 +1,205 @@
+"""A patch for a head whose rows on the hair's front wall hold too few texels (B1571 (4), Vince): those rows get a place of their own in the picture's free room,
+and its texels are filled from Brandon's file. No row or point of the head moves; no triangle more. A TRIAL: the output glb is a trial copy, not a bound file.
+
+  python3 -B hairline_island.py --head head.glb --his ARRAYS --frames frames.json --key vince.film --box x0,y0,z0,x1,y1,z1 [--times 4] [--texelsAMm 1.5]
+        [--margin 4] [--pieces 12] [--ratio 0] [--soft 0] [--out trial.glb] [--patch patch.npz] [--json out.json]
+
+The rows: those of picture_stretch.py (in --box, least texels a mm under the middle of all rows divided by --times), of any kind.
+With --ratio R the rows of the box whose most texels a mm are R times their least or more are taken too. With --soft W each piece, once filled, is smoothed by a
+bell W texels wide (the stepped line where his hair's points and his skin's points meet becomes a soft one about 2 W texels across).
+Their new places: the rows are flattened group by group (rows joined by a shared side; least squares conformal map, then scaled to hold the area the rows hold on the head), each
+group cut along its length into pieces of whole rows, and the pieces laid into texels that lie under no other row of the head and at least --margin texels from any
+(the first room found, scanning the picture row by row), at --texelsAMm or, if that does not fit, the largest of 0.9, 0.8 ... of it that does.
+The texels: each texel whose middle lies under a row at its new place takes Brandon's colour at the texel's place on the head: his 4 points nearest that place (his
+arrays taken into the head's frame by frames[key]: place x s + t), his colour picture read at each point's own unwrapping, weighted by 1 / (distance + 0.1 mm).
+This is the rule the head's picture already keeps (streak_colour.py: it holds his nearest colours). Texels within --margin of a piece take the nearest filled value.
+The normal picture's texels at the same places are laid flat (128, 128, 255): the wall's strand relief is NOT baked here. A roughness picture read by TEXCOORD_0
+takes, at the same places (scaled to its size), the mean of the texels the rows held before.
+The patch (--patch): rows (the head's row numbers), row_points (their three points), row_places (mm), row_uv (the three corners' new unwrapping, 0..1), row_piece;
+colour_row, colour_col, colour_rgb (texels of the colour picture); the binder gives every (piece, point) pair a point of its own where the point is also used by a row
+outside the piece (`pointsMore` in the json), copies that point's every other value and shape to it, and for a head with TANGENT makes the tangents of those points anew.
+--out: the head with the patch laid, the head mesh's shapes LEFT OUT (a bench copy for stills at rest), the old pictures' bytes still in it unused."""
+import sys, os, io, json, argparse, hashlib
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy.spatial import cKDTree
+import scipy.ndimage as nd
+import scipy.sparse as sp
+import scipy.sparse.linalg as spl
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'ears_tripo'))
+import ear_glbio as g
+
+def stretch(P, T, UV, S):
+    """least and most texels a mm of each row, and whether the row has an area"""
+    p0, p1, p2 = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]; e1 = p1 - p0; e2 = p2 - p0; n = np.cross(e1, e2); ok = 0.5 * np.linalg.norm(n, axis=1) > 1e-9
+    x = e1 / np.maximum(np.linalg.norm(e1, axis=1), 1e-12)[:, None]; nn = n / np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]; y = np.cross(nn, x)
+    Q = np.stack([np.stack([(e1 * x).sum(1), (e2 * x).sum(1)], 1), np.stack([(e1 * y).sum(1), (e2 * y).sum(1)], 1)], 1)
+    u = UV[T] * S; D = np.stack([u[:, 1] - u[:, 0], u[:, 2] - u[:, 0]], 2); Jm = np.zeros((len(T), 2, 2)); Jm[ok] = D[ok] @ np.linalg.inv(Q[ok]); sv = np.linalg.svd(Jm, compute_uv=False)
+    return sv[:, 1], sv[:, 0], ok
+
+def groups(T, rows):
+    """rows joined by a shared side -> a group number a row"""
+    par = {int(r): int(r) for r in rows}
+    def find(a):
+        while par[a] != a: par[a] = par[par[a]]; a = par[a]
+        return a
+    side = {}
+    for r in rows:
+        for i in range(3):
+            k = tuple(sorted((int(T[r, i]), int(T[r, (i + 1) % 3]))))
+            if k in side: par[find(int(r))] = find(side[k])
+            else: side[k] = int(r)
+    roots = sorted({find(int(r)) for r in rows}); return np.array([roots.index(find(int(r))) for r in rows])
+
+def flatten(P, tris):
+    """least squares conformal map of a group of rows (tris: [n,3] point numbers) -> {point: (x, y) mm}"""
+    pts = np.unique(tris); loc = {int(p): i for i, p in enumerate(pts)}; n = len(pts)
+    d = np.linalg.norm(P[pts][:, None] - P[pts][None], axis=2); a, b = np.unravel_index(d.argmax(), d.shape)
+    Ar = []; Ac = []; Av = []; k = 0
+    for t in tris:
+        p = P[t]; e1 = p[1] - p[0]; e2 = p[2] - p[0]; x = e1 / np.linalg.norm(e1); nn = np.cross(e1, e2); nn /= np.linalg.norm(nn); y = np.cross(nn, x)
+        q = np.array([[0, 0], [e1 @ x, 0], [e2 @ x, e2 @ y]]); W = [q[2] - q[1], q[0] - q[2], q[1] - q[0]]      # the row's sides opposite each corner, in its plane
+        for j in range(3):
+            c = loc[int(t[j])]; Ar += [k, k, k + 1, k + 1]; Ac += [c, n + c, c, n + c]; Av += [W[j][0], -W[j][1], W[j][1], W[j][0]]
+        k += 2
+    A = sp.csr_matrix((Av, (Ar, Ac)), shape=(k, 2 * n)); pin = [a, b, n + a, n + b]; val = np.array([0.0, d[a, b], 0.0, 0.0]); free = np.setdiff1d(np.arange(2 * n), pin)
+    sol = spl.lsqr(A[:, free], -A[:, pin] @ val, atol=1e-12, btol=1e-12, iter_lim=20000)[0]; z = np.zeros(2 * n); z[pin] = val; z[free] = sol; xy = np.stack([z[:n], z[n:]], 1)
+    t0 = tris[0]; q = xy[[loc[int(v)] for v in t0]]; e_ = q[1] - q[0]; f_ = q[2] - q[0]; turn = e_[0] * f_[1] - e_[1] * f_[0]
+    if turn < 0: xy[:, 1] = -xy[:, 1]                                                                         # the rows keep their winding in the picture as on the head
+    a3 = sum(0.5 * np.linalg.norm(np.cross(P[t[1]] - P[t[0]], P[t[2]] - P[t[0]])) for t in tris); a2 = 0.0
+    for t in tris: q = xy[[loc[int(v)] for v in t]]; e_ = q[1] - q[0]; f_ = q[2] - q[0]; a2 += 0.5 * abs(e_[0] * f_[1] - e_[1] * f_[0])
+    xy = xy * np.sqrt(a3 / max(a2, 1e-12))                                                                    # the flattened group holds the area the rows hold on the head
+    c = xy - xy.mean(0); w, v = np.linalg.eigh(c.T @ c); ax = v[:, 1]; R = np.array([[ax[0], ax[1]], [-ax[1], ax[0]]]); xy = c @ R.T      # the long way along x
+    return {int(p): xy[i] for i, p in enumerate(pts)}
+
+def raster(u):
+    """texel middles under a triangle u [3,2] (texels): xs, ys, weights"""
+    x0, y0 = np.floor(u.min(0)).astype(int); x1, y1 = np.ceil(u.max(0)).astype(int); xs, ys = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1)); xs = xs.ravel(); ys = ys.ravel()
+    A = np.array([[u[1, 0] - u[0, 0], u[2, 0] - u[0, 0]], [u[1, 1] - u[0, 1], u[2, 1] - u[0, 1]]])
+    if abs(np.linalg.det(A)) < 1e-12: return xs[:0], ys[:0], np.zeros((0, 3))
+    w1, w2 = np.linalg.solve(A, np.stack([xs + 0.5 - u[0, 0], ys + 0.5 - u[0, 1]])); w0 = 1 - w1 - w2; ins = (w0 >= -1e-9) & (w1 >= -1e-9) & (w2 >= -1e-9)
+    return xs[ins], ys[ins], np.stack([w0, w1, w2], 1)[ins]
+
+def image(J, B, idx):
+    bv = J['bufferViews'][J['images'][idx]['bufferView']]; o = bv.get('byteOffset', 0); return Image.open(io.BytesIO(bytes(B[o:o + bv['byteLength']]))).convert('RGB')
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--mesh', default='head'); ap.add_argument('--his', required=True); ap.add_argument('--frames', required=True); ap.add_argument('--key', required=True)
+    ap.add_argument('--box', required=True); ap.add_argument('--times', type=float, default=4.0); ap.add_argument('--texelsAMm', type=float, default=1.5); ap.add_argument('--margin', type=int, default=4); ap.add_argument('--pieces', type=int, default=12); ap.add_argument('--ratio', type=float, default=0.0, help='rows of the box whose most texels a mm are this many times their least are taken too (0 = not)'); ap.add_argument('--soft', type=float, default=0.0, help='texels: each piece is smoothed by a bell of this width after it is filled (0 = not)')
+    ap.add_argument('--out'); ap.add_argument('--patch'); ap.add_argument('--json')
+    a = ap.parse_args(); J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); at = pr['attributes']; M = g.read_mesh(J, B, a.mesh); P = M['P'].astype(float) * 1000; T = M['T']; UV = M['UV'].astype(float)
+    mat = J['materials'][pr['material']]; tex = lambda t: J['textures'][t['index']]['source']; ci = tex(mat['pbrMetallicRoughness']['baseColorTexture']); col = np.asarray(image(J, B, ci)).copy(); S = col.shape[0]
+    least, most, ok = stretch(P, T, UV, S); med = float(np.median(least[ok])); b = [float(v) for v in a.box.split(',')]; mid = P[T].mean(1); inb = (mid >= b[:3]).all(1) & (mid <= b[3:]).all(1)
+    rows = np.where(ok & inb & ((least < med / a.times) | ((a.ratio > 0) & (most >= a.ratio * np.maximum(least, 1e-9)))))[0]; grp = groups(T, rows); flat = [flatten(P, T[rows[grp == k]]) for k in range(grp.max() + 1)]
+    # the room: texels under no other row, --margin off any
+    cov = Image.new('L', (S, S), 0); d = ImageDraw.Draw(cov); isl = np.zeros(len(T), bool); isl[rows] = True
+    for r in np.where(~isl)[0]: d.polygon([tuple(v) for v in UV[T[r]] * S], fill=255, outline=255)
+    room = ~nd.binary_dilation(np.asarray(cov) > 0, iterations=a.margin); room[:a.margin] = False; room[-a.margin:] = False; room[:, :a.margin] = False; room[:, -a.margin:] = False
+    def pack(q, npieces):
+        """pieces of every group at q texels a mm into the room: [(group, rows of the group (local), x0, y0, turned, min xy)] or None"""
+        used = ~room.copy(); placed = []
+        for k, f in enumerate(flat):
+            gr = rows[grp == k]; cx = np.array([np.mean([f[int(p)][0] for p in T[r]]) for r in gr]); length = cx.max() - cx.min() + 1e-9; n = max(1, int(round(npieces * length / max(max(np.ptp([v[0] for v in ff.values()]) for ff in flat), 1e-9))))
+            cut = np.minimum(((cx - cx.min()) / length * n).astype(int), n - 1)
+            for c in range(n):
+                rr = gr[cut == c]
+                if not len(rr): continue
+                xy = np.array([f[int(p)] for r in rr for p in T[r]]) * q; lo = xy.min(0); w, h = np.ceil(xy.max(0) - lo).astype(int) + 2 * a.margin + 1; done = False
+                for turned in (False, True):
+                    ww, hh = (h, w) if turned else (w, h)
+                    if ww >= S or hh >= S: continue
+                    I = np.zeros((S + 1, S + 1), np.int64); I[1:, 1:] = used.cumsum(0).cumsum(1); tot = I[hh:, ww:] - I[:-hh, ww:] - I[hh:, :-ww] + I[:-hh, :-ww]; ys, xs = np.where(tot == 0)
+                    if len(ys): y0, x0 = int(ys[0]), int(xs[0]); used[y0:y0 + hh, x0:x0 + ww] = True; placed.append((k, rr, x0, y0, turned, lo, (int(ww), int(hh)))); done = True; break
+                if not done: return None
+        return placed
+    placed = None
+    for f_ in (1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3):
+        for npieces in range(1, a.pieces + 1):
+            placed = pack(a.texelsAMm * f_, npieces)
+            if placed: q = a.texelsAMm * f_; break
+        if placed: break
+    if not placed: raise SystemExit('no room found for the rows at 0.3 of --texelsAMm')
+    # the new unwrapping, a corner a row
+    row_uv = np.zeros((len(rows), 3, 2)); row_piece = np.zeros(len(rows), np.int32); where = {int(r): i for i, r in enumerate(rows)}
+    for pi, (k, rr, x0, y0, turned, lo, wh) in enumerate(placed):
+        for r in rr:
+            xy = np.array([flat[k][int(p)] for p in T[r]]) * q - lo + a.margin + 0.5
+            if turned: xy = np.stack([wh[0] - xy[:, 1], xy[:, 0]], 1)                                         # a quarter turn that keeps the winding
+            row_uv[where[int(r)]] = (xy + [x0, y0]) / S; row_piece[where[int(r)]] = pi
+    # Brandon's colours at the texels' places
+    F = json.load(open(a.frames))[a.key]; Ph = np.load(a.his + '/P.npy'); UVh = np.load(a.his + '/UV.npy'); H = (Ph * F['s'] + np.array(F['t'])) * 1000
+    lo3 = P[T[rows]].reshape(-1, 3).min(0) - 15; hi3 = P[T[rows]].reshape(-1, 3).max(0) + 15; near = np.where(((H >= lo3) & (H <= hi3)).all(1))[0]; tree = cKDTree(H[near])
+    hp = np.asarray(Image.open(a.his + '/image0.jpg').convert('RGB')).astype(float); Sh = hp.shape[0]
+    filled = np.zeros((S, S), bool); new = col.astype(float).copy(); dist_all = []; held = np.zeros((S, S), np.int32) - 1
+    for i, r in enumerate(rows):
+        xs, ys, w = raster(row_uv[i] * S)
+        if not len(xs): continue
+        place = w @ P[T[r]]; dd, ii = tree.query(place, k=4); wt = 1 / (dd + 0.1); uh = UVh[near[ii]]; c = hp[np.clip((uh[..., 1] * Sh).astype(int), 0, Sh - 1), np.clip((uh[..., 0] * Sh).astype(int), 0, Sh - 1)]
+        new[ys, xs] = (c * wt[..., None]).sum(1) / wt.sum(1)[:, None]; filled[ys, xs] = True; held[ys, xs] = i; dist_all.append(dd[:, 0])
+    edge = np.zeros((S, S), bool)
+    for (k, rr, x0, y0, turned, lo, wh) in placed:
+        sub = filled[y0:y0 + wh[1], x0:x0 + wh[0]]
+        if not sub.any(): continue
+        _, (iy, ix) = nd.distance_transform_edt(~sub, return_indices=True); blk = new[y0:y0 + wh[1], x0:x0 + wh[0]]; blk[:] = blk[iy, ix]; edge[y0:y0 + wh[1], x0:x0 + wh[0]] = ~sub
+        if a.soft > 0: blk[:] = nd.gaussian_filter(blk, (a.soft, a.soft, 0), mode='nearest')
+    new8 = np.clip(np.round(new), 0, 255).astype(np.uint8); ch = filled | edge
+    # how the rows stand after
+    P2 = P; l2, m2, ok2 = stretch(P2[T[rows]].reshape(-1, 3), np.arange(len(rows) * 3).reshape(-1, 3), row_uv.reshape(-1, 2), S)
+    use = {}                                                                                                    # (piece, point) pairs and whether the point is used elsewhere
+    for i, r in enumerate(rows):
+        for p in T[r]: use.setdefault((int(row_piece[i]), int(p)), 0)
+    cnt_isl = {}; 
+    for i, r in enumerate(rows):
+        for p in T[r]: cnt_isl.setdefault(int(p), set()).add(int(row_piece[i]))
+    outside = set(np.unique(T[~isl]).tolist()); more = sum(1 for (pc, p) in use if p in outside) + sum(len(s) - 1 for p, s in cnt_isl.items() if p not in outside)
+    out = {'tool': 'pipeline/look/bench/donnie_hair/tools/hairline_island.py', 'head': os.path.basename(a.head), 'headSha256': hashlib.sha256(open(a.head, 'rb').read()).hexdigest(), 'headBytes': os.path.getsize(a.head), 'picture': S, 'box': a.box, 'times': a.times,
+           'leastTexelsAMm_middleOfAllRows': round(med, 3), 'rows': int(len(rows)), 'rowsAreaMm2': round(float(0.5 * np.linalg.norm(np.cross(P[T[rows, 1]] - P[T[rows, 0]], P[T[rows, 2]] - P[T[rows, 0]]), axis=1).sum()), 1), 'groups': int(grp.max() + 1),
+           'pieces': len(placed), 'piecesAt': [[int(x0), int(y0), wh[0], wh[1], bool(turned)] for (k, rr, x0, y0, turned, lo, wh) in placed], 'texelsAMmAsked': a.texelsAMm, 'ratioAsked': a.ratio, 'softTexels': a.soft, 'timesAsked': a.times, 'texelsAMmLaid': round(q, 3), 'marginTexels': a.margin,
+           'rowsLeastTexelsAMm_before_middle_least': [round(float(np.median(least[rows])), 3), round(float(least[rows].min()), 3)], 'rowsLeastTexelsAMm_after_middle_least': [round(float(np.median(l2)), 3), round(float(l2.min()), 3)],
+           'rowsMostTexelsAMm_after_middle_most': [round(float(np.median(m2)), 3), round(float(m2.max()), 3)], 'texelsUnderTheRowsBefore': None, 'texelsUnderTheRowsAfter': int(filled.sum()), 'texelsOfTheEdgesFilled': int(edge.sum()),
+           'mmToHisNearestPoint_middle_p95': [round(float(np.median(np.concatenate(dist_all))), 2), round(float(np.percentile(np.concatenate(dist_all), 95)), 2)], 'points': int(len(P)), 'pointsMore': int(more), 'trianglesMore': 0}
+    old = np.zeros((S, S), bool)
+    for r in rows:
+        xs, ys, w = raster(UV[T[r]] * S); old[np.clip(ys, 0, S - 1), np.clip(xs, 0, S - 1)] = True
+    out['texelsUnderTheRowsBefore'] = int(old.sum())
+    if a.patch:
+        cy, cx = np.where(ch); np.savez_compressed(a.patch, rows=rows.astype(np.int32), row_points=T[rows].astype(np.int32), row_places=P[T[rows]].astype(np.float32), row_uv=row_uv.astype(np.float32), row_piece=row_piece,
+                                                    colour_row=cy.astype(np.int32), colour_col=cx.astype(np.int32), colour_rgb=new8[ch], colour_was=col[ch], picture=np.int32(S), margin=np.int32(a.margin))
+        out['patch'] = os.path.basename(a.patch)
+    if a.out:
+        # points: every (piece, point) pair gets a point of its own at the end; the rows of the pieces point to them
+        pair = {kp: len(P) + i for i, kp in enumerate(sorted(use))}; src = np.array([kp[1] for kp in sorted(use)], np.int64); T2 = T.copy()
+        for i, r in enumerate(rows): T2[r] = [pair[(int(row_piece[i]), int(p))] for p in T[r]]
+        UV2 = np.concatenate([UV, np.zeros((len(src), 2))])
+        for i, r in enumerate(rows): UV2[T2[r]] = row_uv[i]
+        B2 = bytearray(B) + b'\x00' * ((-len(B)) % 4)
+        def add_view(raw, target=None):
+            v = {'buffer': 0, 'byteOffset': len(B2), 'byteLength': len(raw)}
+            if target: v['target'] = target
+            B2.extend(raw + b'\x00' * ((-len(raw)) % 4)); J['bufferViews'].append(v); return len(J['bufferViews']) - 1
+        for name, ai in list(at.items()):
+            A = J['accessors'][ai]; arr = g.acc(J, B, ai); arr2 = np.concatenate([arr, arr[src]]) if name != 'TEXCOORD_0' else UV2.astype(arr.dtype)
+            A2 = {'bufferView': add_view(np.ascontiguousarray(arr2).tobytes(), 34962), 'componentType': A['componentType'], 'count': int(len(arr2)), 'type': A['type']}
+            if A.get('normalized'): A2['normalized'] = True
+            if name == 'POSITION': A2['min'] = arr2.min(0).tolist(); A2['max'] = arr2.max(0).tolist()
+            J['accessors'].append(A2); at[name] = len(J['accessors']) - 1
+        idx = T2.reshape(-1).astype('<u4'); J['accessors'].append({'bufferView': add_view(idx.tobytes(), 34963), 'componentType': 5125, 'count': int(len(idx)), 'type': 'SCALAR'}); pr['indices'] = len(J['accessors']) - 1
+        pr.pop('targets', None); J['meshes'][mi].get('extras', {}).pop('targetNames', None); J['meshes'][mi].pop('weights', None)
+        def put_image(ii, arr, like):
+            bio = io.BytesIO(); Image.fromarray(arr).save(bio, 'PNG'); J['images'][ii] = {'name': J['images'][ii].get('name'), 'mimeType': 'image/png', 'bufferView': add_view(bio.getvalue())}; return len(bio.getvalue())
+        out['trialColourPngBytes'] = put_image(ci, new8, None)
+        if 'normalTexture' in mat:
+            ni = tex(mat['normalTexture']); nrm = np.asarray(image(J, B, ni)).copy(); k = nrm.shape[0] / S
+            if k == 1: nrm[ch] = (128, 128, 255); put_image(ni, nrm, None); out['normalTexelsLaidFlat'] = int(ch.sum())
+            else: out['normalPictureOfAnotherSize_leftAsItWas'] = int(nrm.shape[0])
+        mr = mat['pbrMetallicRoughness'].get('metallicRoughnessTexture')
+        if mr and mr.get('texCoord', 0) == 0:
+            ri = tex(mr); rp = np.asarray(image(J, B, ri)).copy(); k = rp.shape[0] / S
+            if rp.shape[0] > 8:
+                oy, ox = np.where(old); mean = rp[np.clip((oy * k).astype(int), 0, rp.shape[0] - 1), np.clip((ox * k).astype(int), 0, rp.shape[0] - 1)].mean(0); cy, cx = np.where(ch)
+                rp[np.clip((cy * k).astype(int), 0, rp.shape[0] - 1), np.clip((cx * k).astype(int), 0, rp.shape[0] - 1)] = np.round(mean).astype(np.uint8); put_image(ri, rp, None); out['roughnessPictureMeanLaid'] = [round(float(v), 1) for v in mean]
+        g.save(a.out, J, B2); out['trial'] = os.path.basename(a.out); out['trialSha256'] = hashlib.sha256(open(a.out, 'rb').read()).hexdigest(); out['trialBytes'] = os.path.getsize(a.out); out['trialPoints'] = int(len(P) + len(src)); out['trialNote'] = 'a bench copy: the head mesh carries no shapes; every (piece, point) pair has its own point; the old pictures\' bytes are still in it unused'
+    print(json.dumps(out, indent=1))
+    if a.json: json.dump(out, open(a.json, 'w'), indent=1)
+
+if __name__ == '__main__': main()
