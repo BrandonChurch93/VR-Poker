@@ -71,3 +71,43 @@ MEASURED at the tip against `f37411b2`: 1,031 files; none under `src/`, none und
   978e91a7...3bcd, the same on `048b3f94` and on `f9299b35`), the rows A5.27, A5.07, A5.20, A5.33, A6.11, A6.22, A6.66,
   A6.79 whole; drawing since 10:43 PM MT on the heads' `f9299b35` with `9b87ea13`'s mouth files. Its numbers are in the
   hand-over when it has ended.
+
+## After that night: batch 5, the rows NOT MET, the clips 16 to 18 (written Dec 6, 2026, 1:13 AM MT)
+
+What is above was true at 10:45 PM MT, Dec 5. Where this section differs, it wins.
+
+- THE TIP of `agent/pipeline-sound-mouths` is `7a50055028873ee67898632687c850cf2daa3871`, one commit over `9b87ea13`:
+  A5.07's one word placed by the file's own envelope (the lead's B1337 (2), taken by B1356 (2)): `ENVELOPE` in
+  `pipeline/sound/lib/retime.mjs` (A5.07 alone; only the lead adds a row), handed through `pipeline/sound/timing.mjs`
+  (the `envelope` field of a row's timing) and `pipeline/sound/lib/ship.mjs` (`TIMING_ENVELOPE` on the listen-first
+  list). MEASURED: the file sounds 0.15 to 0.72 s and the word is put there (the service's 0.23 to 0.63 s); UNKNOWN
+  whether all of it is the word. Tests: `tests/sound.retime.test.ts` 35, `tests/sound.marknumbers.test.ts` 12,
+  `tests/talk.mouthtimes.test.ts` 5 of 5; the pins of `tests/talk.wordtimes.test.ts` by the tool (565 passed, 535 keep
+  word times, 3 not passed).
+- WHERE IT RIDES: `9b87ea13` in the heads' merge 9 (`28322425`), `7a500550` in merge 14
+  (`3c156fc53186b8a5b406e400af70e36584b54410`). Not on main at 12:58 AM MT, Dec 6 (`8dd2eaa3`).
+- THE SOURCE OF A ROW'S TIMING (the lead's B1343 (3)): the sound's timing alone, the cut's json and the list's
+  `timing.state` and `timing.by`. The mouth file's `timing.from` stays `checked` for A5.07; the faces' maker is not
+  edited for it.
+- NOT MET is 3 rows now, not 4: A3.16, A10.30, D1.157. The lead's B1356 (2): they ship as they are; nothing is
+  bought. What would mend each at no credits, with every dry run: `notmet/README.md`.
+- THE TAKE of the peanut clips 17 and 18: `peanut_take.mjs.txt`, the scratch script as it ran (never committed as
+  code). Sha256 of the take it made: `e9d379bfbee38de50e4dac1b23650e8845e6292222933818a7690871b64f0b63`.
+- THE CLIPS' NUMBERS are in `pipeline/sound/HANDOVER.md`, first section. Test Talk 16's record says `drawnAlone: true`
+  though three of this owner's test files ran beside it from 10:47 to 10:52 PM MT.
+
+## The three mends of B1368 and the reading of B1375 (written Dec 6, 2026, 2:28 AM MT)
+
+Where this section differs from what is above, it wins.
+
+- THE TIP of `agent/pipeline-sound-mouths` is `9752e565a7b09c54c31d058b79a0e6d366dec0ed`, one commit over `7a500550`:
+  A3.16, A10.30 and D1.157 are placed at no credits (the lead's B1368), no sound file changed; 568 of 568 rows pass.
+  What each is, with its numbers and its UNKNOWN: the first section of `pipeline/sound/HANDOVER.md`.
+- WHERE IT RIDES: in no merge of the heads yet; named to the faces' owner at 2:28 AM MT, Dec 6, proven in scratch on
+  his merge 16 (`27e6db8a`). Not on main (`8863ae34` at 2:25 AM MT).
+- `notmet/` holds the dry runs made BEFORE the mends were built. They are records, not the code: the code is
+  `pipeline/sound/lib/retime.mjs` (`afterSilence`, `HEARD_WORDS`), `pipeline/sound/timing.mjs`, `pipeline/sound/hear.mjs`
+  (`--languages`) and `pipeline/sound/row-languages.json` on the mouths' branch.
+- `gaps/` holds the reading the lead asked for in B1375: `gaps.merge14.txt` (the heads' merge 14, `3c156fc5`),
+  `gaps.main.txt` (main, `8dd2eaa3`) and the script as text, `gaps.mjs.txt`. Numbers only; nobody saw a mouth or heard
+  a file for it.
