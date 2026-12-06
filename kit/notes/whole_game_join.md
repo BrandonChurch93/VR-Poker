@@ -1799,3 +1799,18 @@ All MEASURED from its log (`/tmp/whole10.txt` on the joiner's machine) unless ma
 - The head files on it, bytes (MEASURED): film Donnie 9,977,908, Vince 9,946,836, Sal 9,465,324 (each under 10 MB); rough Sal 3,529,316, Vince 3,185,656, Donnie 3,068,752.
 - Running since 7:35 PM MT on `fcdcc76a`: `tests/men.*`, `scene.sal.*`, `scene.men.*`, `faces.*`, `ui.portraits*`, `table.loosesteps`, `table.handsteps`, `table.far`, `table.pbr-and-budget`, `talk.siren`, `livesound.loader`, `livesound.listread`.
 - Named for the batch after the heads (STATED by their builders): the shop's one tip `62b2bfdcc0de3273260fd40f516e15ff5ed584c7` (code `888998ea`; 37 commits, `src/shop` and `tests/shop.*` only; on his merge with merge 4 tsc 0, the three whole-night files 22 of 22 in 126.2 s); `agent/light-join` `4866b6680af5f3eb608664e0eff7e40a0d552cf7` (`src/world/lights.ts` and three test files; in form). Not in form: the words' `a0cff658` (no whole-night files): told.
+
+## Dec 5, 7:46 to 7:57 PM MT: the neighbour run on the scratch join of merge 4: 14 failed, six files hold the heads
+
+- **81 neighbour files on `fcdcc76a`** (batch `2c8815af` + merge 4 `2a4d43b1`), 7:35 to 7:52 PM MT (MEASURED): 996.98 s; files 8 failed, 71 passed, 2 skipped; tests 14 failed, 399 passed, 8 expected fail, 16 skipped.
+- The same 6 non-pin files on merge 4 ALONE (`2a4d43b1`), 7:53 to 7:56 PM MT (MEASURED): 26 tests, 10 failed, the same first lines, 177.32 s. So the 10 are in merge 4 itself and not made by the join.
+- The 14 by owner (MEASURED first lines):
+  - `men.lookstand` 3 (the joiner's pins): 17 against 15 (seed 2), 30 against 31 (seed 3), 34 against 38 (seed 1987): equal to Sal's scene's line of 7:23 PM MT (17, 30, 34). Re-pinned on the joined tree with his cause (B1243 (3), B1250 (1)).
+  - `scene.sal.transitions` 1: line 1084, 0.4486588 against 0.45: Sal's `ab204b85` (bar 0.40 m, the lead's B1250 (2)).
+  - `scene.sal.b707-sip-look` 3 of 9: cut glass step 84.278 (seed 1987), 83.441 (seed 2), 142.096 mm (seed 3) against 69.24 to 69.27 mm. STATED by Sal's builder: `58ab2ecd` mends it.
+  - `men.headturn` 1 (the men's pins): Donnie's 0.2469/0.2584/0.2626 read against 0.2461/0.2581/0.2619 pinned; the men's test-only `491293c2` (within 0.002 rad) is in the next batch.
+  - `faces.shapes-left-out` 1: "mouthRollUpper is named by the tools only: expected false to be true"; read: `src/scenes/sal/built/sip.ts` line 278 names both roll shapes (Sal's `34a1a5806`) and is not a `.tool.ts` file; the test is `193c53dec`. Owner of the mend UNKNOWN.
+  - `scene.sal.b1000-cigar-return` 1 (37.04 mm against 5 mm), `scene.sal.loading` 1 (`clay_cigar_atlas` in neither list), `scene.sal.pbr-and-budget` 3 (17 against 19, 16 against 18, 45,398 against 45,000): the lead's B1264 (2) to (5).
+- The lead's B1264 (7:55 PM MT): those three Sal files hold the heads off main; no whole test is started on a tree that carries them; the whole test starts when merge 5 is named. The joiner told the lead at 7:56 PM MT of the three MORE (b707, men.headturn, faces.shapes-left-out) and each owner in one line.
+- The packer (STATED, 7:58 PM MT by his word) on `fcdcc76a`: card 244.41 MB of 256 (rough, hand.before-draw 33, 1280x720); 138 pictures alive, 191.68 MB.
+- Scratch `wg-heads4b` = `fe24c03bfb5719ec16db58fa2f0c839d1c3ac528` (`fcdcc76a` + Sal's `ab204b85` + `58ab2ecd`): 0 conflicts, tsc 0 (MEASURED); 9 of Sal's and the men's step files running on it since 7:57 PM MT.
