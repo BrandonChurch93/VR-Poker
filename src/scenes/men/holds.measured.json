@@ -1,13 +1,13 @@
 {
   "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the files named in `files` (sha256): what the table's one glass does in each man's right hand by the rows of his glass.json, carried as the table carries Sal's (`salSipGlassPose`: rigidly from its rest by the hold's turn and move since `grab`). Distances in mm, with breath (tick = step x 4). A pad: the skin's points that the last bone of a finger carries most of; its distance is from the wall of the glass's solid (radius 39 mm, 85 mm tall), under 0 inside it. The bar (B621): the nearest pad 0 to 3 mm from the wall and the hand nowhere more than 1 mm inside.",
   "files": {
-    "vince-body.rough.glb": "42c07284b751103e78c2cd21b89345a607722392514e54dbdf90f8e944a87e13",
+    "vince-body.rough.glb": "53a36836ecad76facbf0eee3b0ed3a6f9d13bc1617b4085192b1cedb070e619f",
     "vince-head.rough.glb": "dbeba425921aeac388700c88304013c18a667974a5d19a23796da244ef4473c9",
-    "vince-body.film.glb": "67ead40f1e9459d7ee4e1e08b23bf9fc1f75f74f63f2aea185ad0d82259a2829",
+    "vince-body.film.glb": "0f3ba46274cf8bcddb83eb62d365b8e65c630d85270fd84bd461c2ba398da130",
     "vince-head.film.glb": "fabb442c8a7ed04098baf5f20c82dade6a4500d0e829527eed6766adb2385b98",
-    "donnie-body.rough.glb": "dfd32c83e4304fe9346a21921f49f92886c355359ead29e2206a0e4379de9547",
+    "donnie-body.rough.glb": "7b726818a73b81ca12676cb4e5a2930857e82caf6f2815a270760570d5a6c4bc",
     "donnie-head.rough.glb": "69c4ddda0df23aca2839c1dedd5edbc79fcfeeee7eadd7e2960f8a61f101befa",
-    "donnie-body.film.glb": "9f675e13c229a19d19c435d5064ba162b733c06db04d7d0e93c279a0f4f9f623",
+    "donnie-body.film.glb": "ce6aa05476a6728736a7827681e76e401018a456870bbe2588663fdf576e12f0",
     "donnie-head.film.glb": "a5f1cf28088139501921ff382e02489a8493f1cec64170b403566af5aa2692c1"
   },
   "fans": {
@@ -170,10 +170,10 @@
         "heldSteps": 26,
         "rimToLipsLeastMm": 3.2,
         "rimToLipsStep": 23,
-        "tiltAtLipsDeg": 58,
-        "tiltMostDeg": 58,
+        "tiltAtLipsDeg": 53.3,
+        "tiltMostDeg": 53.3,
         "tiltMostStep": 23,
-        "liftMostMm": 455
+        "liftMostMm": 450.3
       },
       "vince.action.sip.2": {
         "grab": 12,
@@ -199,10 +199,10 @@
         "heldSteps": 26,
         "rimToLipsLeastMm": 3.2,
         "rimToLipsStep": 23,
-        "tiltAtLipsDeg": 58,
-        "tiltMostDeg": 58,
+        "tiltAtLipsDeg": 53.3,
+        "tiltMostDeg": 53.3,
         "tiltMostStep": 23,
-        "liftMostMm": 455
+        "liftMostMm": 450.3
       }
     },
     "film": {
@@ -230,10 +230,10 @@
         "heldSteps": 26,
         "rimToLipsLeastMm": 3.3,
         "rimToLipsStep": 23,
-        "tiltAtLipsDeg": 58,
-        "tiltMostDeg": 58,
+        "tiltAtLipsDeg": 53.3,
+        "tiltMostDeg": 53.3,
         "tiltMostStep": 23,
-        "liftMostMm": 456.1
+        "liftMostMm": 451.4
       },
       "vince.action.sip.2": {
         "grab": 12,
@@ -259,10 +259,10 @@
         "heldSteps": 26,
         "rimToLipsLeastMm": 3.3,
         "rimToLipsStep": 23,
-        "tiltAtLipsDeg": 58,
-        "tiltMostDeg": 58,
+        "tiltAtLipsDeg": 53.3,
+        "tiltMostDeg": 53.3,
         "tiltMostStep": 23,
-        "liftMostMm": 456.1
+        "liftMostMm": 451.4
       }
     }
   },
@@ -291,11 +291,11 @@
         "heldStepsInBar": 22,
         "heldSteps": 22,
         "rimToLipsLeastMm": 11,
-        "rimToLipsStep": 15,
-        "tiltAtLipsDeg": 50,
-        "tiltMostDeg": 50,
-        "tiltMostStep": 19,
-        "liftMostMm": 414
+        "rimToLipsStep": 16,
+        "tiltAtLipsDeg": 53.3,
+        "tiltMostDeg": 53.3,
+        "tiltMostStep": 15,
+        "liftMostMm": 417.4
       },
       "donnie.action.sip.2": {
         "grab": 5,
@@ -320,11 +320,11 @@
         "heldStepsInBar": 22,
         "heldSteps": 22,
         "rimToLipsLeastMm": 11,
-        "rimToLipsStep": 14,
-        "tiltAtLipsDeg": 50,
-        "tiltMostDeg": 50,
-        "tiltMostStep": 18,
-        "liftMostMm": 414
+        "rimToLipsStep": 15,
+        "tiltAtLipsDeg": 53.3,
+        "tiltMostDeg": 53.3,
+        "tiltMostStep": 14,
+        "liftMostMm": 417.4
       },
       "donnie.action.sip.3": {
         "grab": 6,
@@ -349,11 +349,11 @@
         "heldStepsInBar": 24,
         "heldSteps": 24,
         "rimToLipsLeastMm": 11,
-        "rimToLipsStep": 15,
-        "tiltAtLipsDeg": 50,
-        "tiltMostDeg": 50,
+        "rimToLipsStep": 17,
+        "tiltAtLipsDeg": 53.3,
+        "tiltMostDeg": 53.3,
         "tiltMostStep": 18,
-        "liftMostMm": 414
+        "liftMostMm": 417.4
       }
     },
     "film": {
@@ -380,11 +380,11 @@
         "heldStepsInBar": 22,
         "heldSteps": 22,
         "rimToLipsLeastMm": 11.2,
-        "rimToLipsStep": 15,
-        "tiltAtLipsDeg": 50,
-        "tiltMostDeg": 50,
-        "tiltMostStep": 19,
-        "liftMostMm": 414.3
+        "rimToLipsStep": 16,
+        "tiltAtLipsDeg": 53.3,
+        "tiltMostDeg": 53.3,
+        "tiltMostStep": 15,
+        "liftMostMm": 417.7
       },
       "donnie.action.sip.2": {
         "grab": 5,
@@ -409,11 +409,11 @@
         "heldStepsInBar": 22,
         "heldSteps": 22,
         "rimToLipsLeastMm": 11.2,
-        "rimToLipsStep": 14,
-        "tiltAtLipsDeg": 50,
-        "tiltMostDeg": 50,
-        "tiltMostStep": 18,
-        "liftMostMm": 414.3
+        "rimToLipsStep": 15,
+        "tiltAtLipsDeg": 53.3,
+        "tiltMostDeg": 53.3,
+        "tiltMostStep": 14,
+        "liftMostMm": 417.7
       },
       "donnie.action.sip.3": {
         "grab": 6,
@@ -438,11 +438,11 @@
         "heldStepsInBar": 24,
         "heldSteps": 24,
         "rimToLipsLeastMm": 11.2,
-        "rimToLipsStep": 21,
-        "tiltAtLipsDeg": 50,
-        "tiltMostDeg": 50,
-        "tiltMostStep": 18,
-        "liftMostMm": 414.3
+        "rimToLipsStep": 17,
+        "tiltAtLipsDeg": 53.3,
+        "tiltMostDeg": 53.3,
+        "tiltMostStep": 17,
+        "liftMostMm": 417.7
       }
     }
   }

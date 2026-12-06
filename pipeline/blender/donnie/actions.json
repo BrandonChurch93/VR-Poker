@@ -129,7 +129,7 @@
     "glass_sip": {
       "lean": 0.04, "side": -0.02, "twist": -0.04,
       "L": {"at": [0.195, -0.284, 0.83], "grip": "cards", "roll": -0.35},
-      "R": {"rim": {"lips": "donnie.action.sip.1", "tiltDeg": 50, "spinDeg": 65, "grab": "glass_grab", "glassRestM": [-0.1422, -0.4572, 0.7825], "rimRadiusM": 0.039, "halfHeightM": 0.0425}, "grip": "glass", "roll": 0.45}
+      "R": {"rim": {"lips": "donnie.action.sip.1", "tiltDeg": 53.3, "spinDeg": 65, "grab": "glass_grab", "glassRestM": [-0.1422, -0.4572, 0.7825], "rimRadiusM": 0.039, "halfHeightM": 0.0425}, "grip": "glass", "roll": 0.45}
     },
     "rail_way": {
       "lean": -0.04, "side": 0.0, "twist": 0.0,

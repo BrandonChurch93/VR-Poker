@@ -560,7 +560,7 @@
         "grip": "cards"
       },
       "R": {
-        "rim": {"lips": "vince.action.sip.1", "tiltDeg": 58, "spinDeg": 19.1, "grab": "sip_grab", "glassRestM": [0.1112, -0.4688, 0.7825], "rimRadiusM": 0.039, "halfHeightM": 0.0425},
+        "rim": {"lips": "vince.action.sip.1", "tiltDeg": 53.3, "spinDeg": 19.1, "grab": "sip_grab", "glassRestM": [0.1112, -0.4688, 0.7825], "rimRadiusM": 0.039, "halfHeightM": 0.0425},
         "grip": "glass"
       }
     },
