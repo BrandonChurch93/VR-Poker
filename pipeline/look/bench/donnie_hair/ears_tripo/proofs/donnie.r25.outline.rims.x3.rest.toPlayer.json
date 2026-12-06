@@ -155,11 +155,11 @@
    "outlinePxAgainstHisFiles": 1.14,
    "longestRunAgainstHisFiles": 1.2
   },
-  "tf2": {
-   "still": "tf2.rough.x3.rest.toPlayer.png",
-   "sha256": "ee963e025f9384e848b399ee05f0ba8c492469b8e71b69553d7aeb36b6096b07",
+  "rimI": {
+   "still": "rimI.rough.x3.rest.toPlayer.png",
+   "sha256": "79b63998a2b75aba26f8702bdf30d4582e91a83a8a7b6f0a3456d7685a5e3968",
    "record": {
-    "headSha256": "42f0f3c212d3330f26af004250400b843460311093bc0d23b3709d80020f009a",
+    "headSha256": "21f933d8d9150c826b0cb095e050d167695645bcf77558f40dba52e344ed0d97",
     "camera": {
      "name": "x3",
      "placeM": [
@@ -187,22 +187,218 @@
     "roughnessMipsPutOn": false,
     "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
    },
-   "hairPxInTheBox": 187119,
-   "outlinePx": 1391,
-   "lines": 11,
-   "runs": 98,
-   "longestRunPx": 91.4,
+   "hairPxInTheBox": 181364,
+   "outlinePx": 1688,
+   "lines": 12,
+   "runs": 142,
+   "longestRunPx": 65.2,
    "runsLengthPx_middle_90th": [
-    7.1,
-    40.9
+    8.1,
+    32.7
    ],
-   "runsOfThatOrMore": 15,
-   "outlinePxInThemIn100": 54.2,
-   "corners": 1,
-   "points": 9,
-   "hairInOneAndNotInHisFilesPx": 7740,
-   "outlinePxAgainstHisFiles": 1.02,
-   "longestRunAgainstHisFiles": 1.47
+   "runsOfThatOrMore": 18,
+   "outlinePxInThemIn100": 39.5,
+   "corners": 0,
+   "points": 12,
+   "hairInOneAndNotInHisFilesPx": 6121,
+   "outlinePxAgainstHisFiles": 1.23,
+   "longestRunAgainstHisFiles": 1.05
+  },
+  "rimI4": {
+   "still": "rimI4.rough.x3.rest.toPlayer.png",
+   "sha256": "9475e7dc95e3854ea02f46f77f5379312377249539e7de40d114bace9a442495",
+   "record": {
+    "headSha256": "703b0e8e8a62cc22a56739c15d41bc6d34671cf261e5cb6f69e75000de6c707d",
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.698,
+      1.32,
+      0.041
+     ],
+     "fovDeg": 9.6
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "headsForwardInTheRoom": [
+     -0.8652,
+     -0.0096,
+     0.5014
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 181470,
+   "outlinePx": 1622,
+   "lines": 10,
+   "runs": 123,
+   "longestRunPx": 72.2,
+   "runsLengthPx_middle_90th": [
+    9.0,
+    33.3
+   ],
+   "runsOfThatOrMore": 18,
+   "outlinePxInThemIn100": 40.8,
+   "corners": 0,
+   "points": 11,
+   "hairInOneAndNotInHisFilesPx": 6113,
+   "outlinePxAgainstHisFiles": 1.18,
+   "longestRunAgainstHisFiles": 1.16
+  },
+  "rimJ": {
+   "still": "rimJ.rough.x3.rest.toPlayer.png",
+   "sha256": "df67e2d333837d06045993d014e2d0c402f1ae44fe7d337d62faa568eba4c6c6",
+   "record": {
+    "headSha256": "b298de78a57f8fbafc8a7462a354a1f707d9bc0fe1f62303686056753bd98cd2",
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.698,
+      1.32,
+      0.041
+     ],
+     "fovDeg": 9.6
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "headsForwardInTheRoom": [
+     -0.8652,
+     -0.0096,
+     0.5014
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 181384,
+   "outlinePx": 1687,
+   "lines": 12,
+   "runs": 141,
+   "longestRunPx": 65.2,
+   "runsLengthPx_middle_90th": [
+    8.2,
+    32.7
+   ],
+   "runsOfThatOrMore": 17,
+   "outlinePxInThemIn100": 38.8,
+   "corners": 0,
+   "points": 12,
+   "hairInOneAndNotInHisFilesPx": 6105,
+   "outlinePxAgainstHisFiles": 1.23,
+   "longestRunAgainstHisFiles": 1.05
+  },
+  "rimS": {
+   "still": "rimS.rough.x3.rest.toPlayer.png",
+   "sha256": "96e310aa921e620da731bc6b0e695e22c0eb1ed5372e5a97af4df0c6de4357dd",
+   "record": {
+    "headSha256": "4779e47cfe9550e5c4767fdef2074e52f3d8a575b655169b1c547a1d6f32eea5",
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.698,
+      1.32,
+      0.041
+     ],
+     "fovDeg": 9.6
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "headsForwardInTheRoom": [
+     -0.8652,
+     -0.0096,
+     0.5014
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 181251,
+   "outlinePx": 1557,
+   "lines": 10,
+   "runs": 112,
+   "longestRunPx": 72.4,
+   "runsLengthPx_middle_90th": [
+    10.5,
+    35.9
+   ],
+   "runsOfThatOrMore": 18,
+   "outlinePxInThemIn100": 43.5,
+   "corners": 0,
+   "points": 8,
+   "hairInOneAndNotInHisFilesPx": 6756,
+   "outlinePxAgainstHisFiles": 1.14,
+   "longestRunAgainstHisFiles": 1.16
+  },
+  "rimT": {
+   "still": "rimT.rough.x3.rest.toPlayer.png",
+   "sha256": "4d38fbe9cee9a039f4f7afd6ba20e82b8fb0423573dbe741bb09b4cab04648f7",
+   "record": {
+    "headSha256": "5fcee5bf349cd4a9d1d517c87d9cd8b0f8ba7100d5096508a601409b2e160bd8",
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.698,
+      1.32,
+      0.041
+     ],
+     "fovDeg": 9.6
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "headsForwardInTheRoom": [
+     -0.8652,
+     -0.0096,
+     0.5014
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 181377,
+   "outlinePx": 1579,
+   "lines": 10,
+   "runs": 131,
+   "longestRunPx": 65.2,
+   "runsLengthPx_middle_90th": [
+    10.2,
+    27.7
+   ],
+   "runsOfThatOrMore": 11,
+   "outlinePxInThemIn100": 25.6,
+   "corners": 0,
+   "points": 8,
+   "hairInOneAndNotInHisFilesPx": 6744,
+   "outlinePxAgainstHisFiles": 1.15,
+   "longestRunAgainstHisFiles": 1.05
   }
  },
  "marks": {
