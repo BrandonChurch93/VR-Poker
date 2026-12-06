@@ -1104,6 +1104,13 @@
      "rimPoints": 83,
      "headEdgePointsTheyStandOn": 79,
      "rimPointsMovedOntoTheirHeadPointAtMostMm": 0.0,
+     "rimPointsOnHisSurfaceOntoWhichTheHeadsEdgeMoved": 0,
+     "headEdgeMovedOntoThePiecesRim": {
+      "headPlaces": 0,
+      "headPoints": 0,
+      "meanMm": 0.0,
+      "mostMm": 0.0
+     },
      "shapeRowsOfTheGonePoints": 25646,
      "shapeRowsOfTheEars": 9258,
      "anEarPointMovesAtMostMm": 3.469,
@@ -1125,10 +1132,10 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3487204,
-    "sha256": "e134fb8cf093763b2bb5e35724099e47d2d72828267d69242481610d7bdadd8d",
-    "points": 7954,
-    "triangles": 13572,
+    "bytes": 3486188,
+    "sha256": "641d94ed75448abb274601072dc225db434b4bdd1b03e5ca85dc6cc7d4070147",
+    "points": 7885,
+    "triangles": 13442,
     "draws": 4,
     "shapes": 68,
     "ofTheBallsBacksNotWritten": {
@@ -1444,44 +1451,44 @@
     }
    },
    "drawn": {
-    "charts": 68,
-    "chartsMadeHere": 68,
+    "charts": 75,
+    "chartsMadeHere": 79,
     "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": 107,
-    "seamCopies": 557,
-    "headPoints": 7394,
-    "headTriangles": 12792,
+    "seamCopies": 548,
+    "headPoints": 7325,
+    "headTriangles": 12662,
     "colourPicture": 1024,
-    "colourBytes": 110376,
+    "colourBytes": 112622,
     "normalPicture": 1024,
-    "normalBytes": 1235868,
+    "normalBytes": 1264055,
     "roughnessPicture": 0,
     "roughnessBytes": 0,
     "drawnTimesAsWide": 3,
     "hairNormal": null,
-    "texelsDrawn": 4554150,
-    "texelsInTheEyeOpeningsOrBehindTheLips": 37101,
-    "texelsLeftFlat": 90336,
-    "texelsOfTheNeckUnderTheCut": 284673,
+    "texelsDrawn": 4794855,
+    "texelsInTheEyeOpeningsOrBehindTheLips": 39633,
+    "texelsLeftFlat": 88742,
+    "texelsOfTheNeckUnderTheCut": 299579,
     "showingSkinOnHisSkin": {
      "how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
      "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {
-      "middle": 6.79,
-      "p95": 32.61
+      "middle": 6.72,
+      "p95": 32.6
      },
      "turnFromThisNetsShadedFacingToHisShadedFacingDegrees": {
-      "middle": 0.47,
-      "p95": 5.28,
-      "most": 116.77,
-      "read": 400425
+      "middle": 0.46,
+      "p95": 5.04,
+      "most": 110.82,
+      "read": 420668
      },
-     "hisRoughnessMean": 0.3745,
-     "hisMetalMean": 0.0754
+     "hisRoughnessMean": 0.3741,
+     "hisMetalMean": 0.0757
     },
-    "farthestHisSurfaceFromATexelMm": 51.83,
+    "farthestHisSurfaceFromATexelMm": 51.81,
     "winding": {
-     "hairTrianglesWoundAgainstTheirFacingsRewound": 16,
-     "ofThoseWhollyOfTheHair": 13,
-     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 231
+     "hairTrianglesWoundAgainstTheirFacingsRewound": 25,
+     "ofThoseWhollyOfTheHair": 15,
+     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 204
     },
     "teethTuck": {
      "pointsThroughOver0.2MmAndDeepestMmBefore": {
@@ -1585,29 +1592,36 @@
     },
     "ears": {
      "file": "vince_ears.rough.his.npz",
-     "sha256": "faf7a67e293e1681a3ee928c0bea1abbfac9539bbb5ccd3f23b502cc0e65e7d4",
-     "points": 618,
-     "trianglesWithTwins": 1132,
-     "trianglesLaid": 989,
-     "twinsWrittenAgain": 143,
-     "headTrianglesThePieceNames": 1032,
-     "ofThemFoundByPlaceWithin0.01Mm": 1019,
-     "foundByTheNearestPointsWithin4Mm": 13,
+     "sha256": "755cebb88da9aaa40fe30e3bc435345feb5b9333059591df61a2f28ff1b83c09",
+     "points": 619,
+     "trianglesWithTwins": 1119,
+     "trianglesLaid": 1005,
+     "twinsWrittenAgain": 114,
+     "headTrianglesThePieceNames": 1149,
+     "ofThemFoundByPlaceWithin0.01Mm": 1137,
+     "foundByTheNearestPointsWithin4Mm": 12,
      "notFoundAndLeftInTheHead": 0,
-     "headTrianglesGone": 1032,
-     "headPointsGone": 458,
-     "rimPoints": 88,
-     "headEdgePointsTheyStandOn": 80,
-     "rimPointsMovedOntoTheirHeadPointAtMostMm": 5.1407,
-     "shapeRowsOfTheGonePoints": 9168,
-     "shapeRowsOfTheEars": 5099,
+     "headTrianglesGone": 1149,
+     "headPointsGone": 519,
+     "rimPoints": 68,
+     "headEdgePointsTheyStandOn": 65,
+     "rimPointsMovedOntoTheirHeadPointAtMostMm": 0.0,
+     "rimPointsOnHisSurfaceOntoWhichTheHeadsEdgeMoved": 68,
+     "headEdgeMovedOntoThePiecesRim": {
+      "headPlaces": 65,
+      "headPoints": 65,
+      "meanMm": 0.941,
+      "mostMm": 3.405
+     },
+     "shapeRowsOfTheGonePoints": 10032,
+     "shapeRowsOfTheEars": 4385,
      "anEarPointMovesAtMostMm": 4.831,
-     "pointsOfTheEarThatFollowAtAll": 424,
-     "pointsOfTheEarThatStayStill": 194,
-     "earEdges": 1604,
+     "pointsOfTheEarThatFollowAtAll": 342,
+     "pointsOfTheEarThatStayStill": 277,
+     "earEdges": 1620,
      "earEdgesTornByShape": {},
      "earEdgesTornOfAllShapes": 0,
-     "anEarEdgesEndsPartAtMostMm": 2.796,
+     "anEarEdgesEndsPartAtMostMm": 2.874,
      "pointsOfTheEarAtOnePlacePartAtMostMm": 0.0
     }
    },
