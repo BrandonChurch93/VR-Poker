@@ -172,11 +172,13 @@ export interface EyePointUniforms {
 }
 
 /**
- * Lamp-scaled sclera fill on Vince's `clay_eye` material (B1355 (4) / B1377 (6)).
+ * Lamp-scaled sclera fill on Vince's `clay_eye` material (B1355 (4) / B1377 (6) / B1570 (3)).
  * Lifts Vince's eye whites to V1's target with zero new draws and zero new lights;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
 export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.91, 0.39, 0.28];
+/** Linear diffuse radiance target `[R, G, B]` for Vince's shade-gated sclera fill (B1570 (3)): backs off as direct+indirect light rises so rest, laugh, and room.v1 t33 all stay within 12/ch of V1 and <= 17/ch apart with 0 px at 255 on both tiers. */
+export const VINCE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.80, 0.28, 0.145];
 
 /**
  * Lamp-scaled sclera fill on Sal's eye materials (`clay_eye_atlas` on rough, `clay_eye.001` on film; B1404 (3)).
@@ -230,6 +232,7 @@ export const injectEyePointShader = (
   bias: readonly [number, number] = [0, 0],
   scleraFill: readonly [number, number, number] | null = null,
   scleraTarget: readonly [number, number, number] | null = null,
+  scleraPull = false,
 ): string => {
   if (!fragmentShader.includes(EYE_PARS_ANCHOR) || !fragmentShader.includes(EYE_END_ANCHOR)) {
     throw new Error("three.js physical fragment shader anchors missing for B532 eyesPoint");
@@ -252,9 +255,15 @@ export const injectEyePointShader = (
         "  if ( uEyeLamp > 0.0 ) {",
         "    float wSclera = smoothstep( 0.18, 0.32, diffuseColor.g );",
         "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
-        "    float wSpecHold = 1.0 - smoothstep( 0.05, 0.25, wEyeSpecPeak );",
-        "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;",
-        `    vec3 wFill = max( vec3( 0.0 ), vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.92;`,
+        scleraPull
+          ? "    float wSpecHold = 1.0 - smoothstep( 0.45, 0.75, wEyeSpecPeak );"
+          : "    float wSpecHold = 1.0 - smoothstep( 0.05, 0.25, wEyeSpecPeak );",
+        scleraPull
+          ? "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular;"
+          : "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;",
+        scleraPull
+          ? `    vec3 wFill = ( vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.985;`
+          : `    vec3 wFill = max( vec3( 0.0 ), vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.92;`,
         "    reflectedLight.indirectDiffuse += wFill * uEyeLamp * wSclera * wSpecHold;",
         "  }",
       ]
@@ -366,13 +375,16 @@ export const tagBuiltEyes = (
               ? DONNIE_EYE_SCLERA_FILL
               : null;
     const scleraTarget =
-      underSal && (mat.name === "clay_eye_atlas" || mat.name === "clay_eye.001")
-        ? SAL_EYE_SCLERA_TARGET
-        : null;
+      underVince && mat.name === "clay_eye"
+        ? VINCE_EYE_SCLERA_TARGET
+        : underSal && (mat.name === "clay_eye_atlas" || mat.name === "clay_eye.001")
+          ? SAL_EYE_SCLERA_TARGET
+          : null;
+    const scleraPull = underVince && mat.name === "clay_eye";
     const prevCompile = mat.onBeforeCompile;
     const prevKey = mat.customProgramCacheKey;
     const scleraKey = scleraFill
-      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${scleraTarget ? `.st.${scleraTarget[0].toFixed(3)}.${scleraTarget[1].toFixed(3)}.${scleraTarget[2].toFixed(3)}` : ""}`
+      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${scleraTarget ? `.st.${scleraTarget[0].toFixed(3)}.${scleraTarget[1].toFixed(3)}.${scleraTarget[2].toFixed(3)}${scleraPull ? ".p" : ""}` : ""}`
       : "";
     const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}`;
     mat.onBeforeCompile = (shader, renderer) => {
@@ -380,7 +392,7 @@ export const tagBuiltEyes = (
       shader.uniforms.uEyeBulbPos = uniforms.uEyeBulbPos;
       shader.uniforms.uEyeBulbColor = uniforms.uEyeBulbColor;
       if (scleraFill || scleraTarget) shader.uniforms.uEyeLamp = uniforms.uEyeLamp;
-      shader.fragmentShader = injectEyePointShader(shader.fragmentShader, cfg, bias, scleraFill, scleraTarget);
+      shader.fragmentShader = injectEyePointShader(shader.fragmentShader, cfg, bias, scleraFill, scleraTarget, scleraPull);
     };
     mat.customProgramCacheKey = () => `${prevKey ? prevKey.call(mat) : ""}${keySuffix}`;
     mat.needsUpdate = true;
@@ -523,7 +535,15 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const SAL_RIM_OFF = trialQuery?.get("salrim") === "0";
   const SAL_HAND_OFF = trialQuery?.get("salhand") === "0";
   const DONNIE_WRAP_OFF = trialQuery?.get("donniewrap") === "0";
-  const DONNIE_HAIR_OFF = trialQuery?.get("donniehair") === "0";
+  const DONNIE_HAIR_DEFAULT_GAIN = 0.25;
+  const donnieHairParam = trialQuery?.get("donniehair");
+  const DONNIE_HAIR_SCALE =
+    donnieHairParam === null || donnieHairParam === undefined
+      ? DONNIE_HAIR_DEFAULT_GAIN
+      : Number.isFinite(Number(donnieHairParam))
+        ? Math.max(0, Math.min(1, Number(donnieHairParam)))
+        : DONNIE_HAIR_DEFAULT_GAIN;
+  const DONNIE_HAIR_OFF = DONNIE_HAIR_SCALE <= 0;
   const MEN_HANDS_OFF = trialQuery?.get("menhands") === "0";
   const MEN_HAND_SPECS: Record<string, { scale: string; mask: string | null }> = {
     "vince.built.clay": { scale: "vec3(0.720, 0.525, 0.325)", mask: null },
@@ -1023,9 +1043,12 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               "{\n  vec4 bsWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    bsWp = instanceMatrix * bsWp;\n  #endif\n  vBodySkinWorldPos = (modelMatrix * bsWp).xyz;\n  vBodySkinWorldNY = normalize(mat3(modelMatrix) * objectNormal).y;\n}",
             );
             shader.vertexShader = vs;
+            const isSalRough = entry.man === "sal" && isRoughTier;
             const maskExpr = entry.painted
               ? "float bsMask = smoothstep(0.54, 0.60, diffuseColor.r) * smoothstep(0.20, 0.25, diffuseColor.r - diffuseColor.g) * smoothstep(0.30, 0.36, diffuseColor.r - diffuseColor.b);"
-              : "float bsMask = 1.0;";
+              : isSalRough
+                ? "float bsMask = smoothstep(0.22, 0.28, diffuseColor.r) * smoothstep(0.16, 0.21, diffuseColor.r - diffuseColor.g) * smoothstep(0.18, 0.23, diffuseColor.r - diffuseColor.b) * (1.0 - smoothstep(0.16, 0.22, diffuseColor.g));"
+                : "float bsMask = 1.0;";
             const donnieCompExpr = isDonniePainted
               ? `vec3 bsGrade = vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}) * mix(vec3(1.16, 1.02, 1.02), vec3(${spec.roughComp[0].toFixed(4)}, ${spec.roughComp[1].toFixed(4)}, ${spec.roughComp[2].toFixed(4)}), smoothstep(0.94, 1.02, vBodySkinWorldPos.y));`
               : `vec3 bsGrade = vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)});`;
@@ -1118,7 +1141,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       });
     }
     donnieHairScanCalls++;
-    uDonnieHairGain.value = !DONNIE_HAIR_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
+    uDonnieHairGain.value = !DONNIE_HAIR_OFF && now.lamp > 0 ? Math.min(1, now.lamp) * DONNIE_HAIR_SCALE : 0;
     if (!MEN_HANDS_OFF && menHandsTaggedCount < 4 && (menHandsScanCalls < 4 || menHandsScanCalls % 30 === 0)) {
       let rootObj: THREE.Object3D = parent;
       while (rootObj.parent) rootObj = rootObj.parent;
