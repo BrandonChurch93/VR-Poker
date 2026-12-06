@@ -1,3 +1,7 @@
+// THE SHARED WALK of the six files tests/join.oneglass.<tier>.<seed>.test.ts (the lead's B1193 (2), Dec 5,
+// 2026: one night a file, every assertion word for word; before, the six nights were the six tests of one
+// file, tests/join.oneglass.test.ts, 1,063.91 s alone on a quiet machine). This file is no test file: each of
+// the six calls `oneGlassNights` with its one tier and its one seed.
 // ONE GLASS AT EACH PLACE, THE TABLE'S (the lead's rulings B510 and B621, Dec 5, 2026). Three whole nights
 // (seeds 2, 5 and 9, `night.first`, the made-up player playing the player's moves) are stepped tick by tick;
 // at every tick the three built men and the table are drawn into a scene of each tier (`rough`, the headset
@@ -354,11 +358,13 @@ const countNight = (scene: Scene, seed: number): NightCount => {
   return out;
 };
 
-describe("one glass is drawn at each of the four places, the table's (B510), and one fan in each man's hand, the table's (B505)", () => {
-  for (const tier of TIERS) {
+/** The tests of the nights of `seeds` on `tiers`: one test a night, as they stood in the one file. */
+export const oneGlassNights = (tiers: readonly Tier[] = TIERS, seeds: readonly number[] = SEEDS): void => {
+  describe("one glass is drawn at each of the four places, the table's (B510), and one fan in each man's hand, the table's (B505)", () => {
+  for (const tier of tiers) {
     // One test a night (the lead's B790, 3: a test near 480 s is split, no assertion lost; with the three nights in
     // one test film took 473.5 s on Dec 5, 2026). Each builds the tier's scene of its own and holds every bar.
-    for (const seed of SEEDS) {
+    for (const seed of seeds) {
       it(`${tier}, seed ${seed}: at every tick of the whole night, exactly one glass at Sal's, Vince's, Donnie's and the player's place`, async () => {
         const scene = await sceneOf(tier);
         try {
@@ -406,3 +412,4 @@ describe("one glass is drawn at each of the four places, the table's (B510), and
     }
   }
 });
+};
