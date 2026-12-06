@@ -1013,3 +1013,33 @@ picture of its own (a die) is left.
   tree clean: the whole frame 98 draws, 197,066 triangles (201,961 on the heads' e8f72fa8 at 04:45 UTC: 4,895
   fewer). Under the bar of 200,000 by 2,934. Of them the shop's own 14,678 in 10 draws (the bought things alone
   7,332 in 8 draws; the one still shape 15 things / 5,652 triangles; the one shadow shape 21 things / 7,334).
+
+## B1315 (6): the lower band, started 05:41 UTC (the lead's B1320 (3) at 10:42 PM MT: the band as built stands)
+
+- The test first, on the old drawing: tests/shop.card-layout.test.ts, the new row "the card's lower band carries the
+  coffee ring and, under the grid, one rule in the border's ink, and nothing else": 1 failed ("film (1024x674) Buy it
+  again $99999: the ring's top in the band: expected 110.32 to be greater than 485.28"; the ring's box with its
+  stroke began 110 px from the card's top, the band begins at 485.28).
+- The change (local commit 229e9a2e407de4deee09b327a5a66ea6894614f8 on a side branch, not yet pushed):
+  src/shop/card.ts gets four numbers in HOUSE_CARD_LAYOUT (bandRuleY 0.746 of the height = the grid's end 0.72 + a
+  row's gap 0.026; bandRingX 0.80 of the width, bandRingY 0.875 of the height, bandRingR 0.072 of the width);
+  src/shop/draw3d.ts draws the ring once after the border, at that place in both views (it stood at 0.84 w, 0.34 h,
+  r 0.11 w in the first view and at 0.14 w, 0.80 h, r 0.10 w in the big view), and in the first view one line in
+  the palette's crimson, max(1.5, 0.0024 w) wide (the inner border's weight), from 0.055 w to 0.945 w. On the film
+  canvas (1024 x 674): the band's top 485.3 px, the rule at 502.8, the ring's box 512.0 to 667.5 px (155.6 across
+  with its stroke), the card's edge 674; it lies over the border's two lines at the lower edge. No draw call, no
+  mesh and no texture is added: the same canvas is painted.
+- The row reads every arc, straight line, word and ground of the 3 tabs x 2 states and the 18 pages x 2 states at
+  both canvas sizes (12 first views, 72 pages): one ring in the palette's ring colour, its box under the band's top
+  and on the card, clear of every tile and tag, of BUY, BACK and the big view's picture frame; one line in the band
+  of the first view (ink, weight, level, ends, under the tiles, above the ring) and none in the big view; no word
+  in the band; no ground in the band but the big view's picture frame (B1305, 4); one place and size in all 84.
+- Eight changes made to the code one at a time, each failed the row and was put back (cmp to the kept copy, then
+  the row passes): the ring at 0.11 w ("the ring's top in the band: expected 470.9 to be greater than 485.28");
+  the ring at 0.20 w ("lighter: the ring clear of the picture's frame"); the ring's middle at 0.80 h (461.4 against
+  485.28); the rule not stroked ("one line in the band: expected 0 to be 1"); the rule in the black ink ("expected
+  '#0d0805' to be '#841715'"); a word printed in the band ("expected [ 'EST. 1974' ] to deeply equal []"); the old
+  ring left in the first view as well ("one coffee ring: expected 2 to be 1"); a rule in the big view too ("one
+  line in the band: expected 2 to be 1").
+- On the working tree before the commit: tsc 0; the shop's 47 files 564 of 564, 177.77 s (563 + the new row),
+  expected failures 0, skips 0. The runs on the commit and on the two merges follow.
