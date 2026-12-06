@@ -1685,3 +1685,28 @@ Free disk 2667 MB. Heads' hash drawn from: 75462fa5 (scratch 3b37028f, never pus
   Each setting gives both values; every other pixel of the five is the same. The pixel is the draw's and not the
   shape's; named to the light's builder with both values. On the things alone: 0 px on rough, lamp on and lamp out.
   Film's first case has run 30 minutes and is not done.
+
+## 5:02 AM MT, Dec 6: the take-off's rows on the table's own answer; B12.m01 ahead, the chains read; the touch's fingertip
+
+Free disk 2678 MB. Heads' hash drawn from: 75462fa5 (scratch 3b37028f, never pushed); no picture pushed this stretch.
+All of the below is local, not pushed, until its merges are read.
+
+- On 4df7c1f7 also MEASURED: men.rowswhole 3 of 3, men.cuts 5 of 5, the table's, the game's and eleven other files:
+  65 files 883 of 883 (1,160.81 s, beside two draws). The ten nights and the 13 nights are running.
+- Local 7b742622 over afa34036 over fc2833d2: tests/shop.takeoff-full.test.ts (new, 3 tests), MEASURED on bbbc3a08
+  (afa34036 + 0e2b90f1) 3 of 3 (40.28 s). The night of eight in the still head's view on the table's own answer: the
+  camera pressed on 2,610; from 3,260 Sal takes off the lighter, the glass and the ball (228 ticks each); its price
+  asked on 3,946, handed over by 4,175 (1,565 ticks after the press). For the flare behind it the one thing named
+  is the camera itself, on 4,776, 601 ticks after it was handed over; the flare handed over by 5,233. The
+  still-head night of seed 1: 34,293 ticks, 29 served, 0 dropped by the guard, 2 named and 2 taken off, the longest
+  first in line 1,096 ticks (with a table that gives no thing: 60,717 ticks, 20 dropped by the guard).
+- (2), local 449cadc2 over a83fd3d9. MEASURED by the scratch read to each night's end on c0e0f5b5 (the change + the
+  join's 1a2f2a5c) against the read before it: seed 2 e2a102439332e890 both (67,059; 385 lines; no line differs);
+  seed 3 661d1469c24b88b1 both (96,524; 524; none); seed 1987 17f7f3c7b2c59215 both (113,921; 658; none). The
+  pinned chains do not move. In those nights B12.05 is begun 156 ticks after the player is out (seeds 2 and 3);
+  in the three rows of shop.heldback 323; on the talk alone with four buys waiting 345.
+- B1449 (3), local 60915cd3: src/shop/touch.ts makes the index finger's chain alone (indexTipOf) where it asked
+  handPoints for the whole hand. tests/shop.touchtip.test.ts: 20,000 seeded poses of each hand, 0 differ bit for
+  bit from handPoints(...).tips[1]; 2 of 2; tsc 0. A night's list, the determinism check and the profile's seconds
+  before and after: not read yet.
+- Film, lamp on, own: drawn (41 minutes beside the tests). Film, lamp on, off: running.
