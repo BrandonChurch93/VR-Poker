@@ -64,8 +64,9 @@ def _smoothstep(t):
     return t * t * (3.0 - 2.0 * t)
 
 
-def _lerp_pose(p0, p1, t):
-    s = _smoothstep(t)
+def _lerp_pose(p0, p1, t, s=None):
+    if s is None:
+        s = _smoothstep(t)
     out = {
         "lean": p0["lean"] + (p1["lean"] - p0["lean"]) * s,
         "side": p0["side"] + (p1["side"] - p0["side"]) * s,
@@ -252,15 +253,26 @@ class Solver:
             step_qs = []
             for s in range(last_step + 1):
                 # Find segment containing s
-                k0, p0_name = keys[0]
-                k1, p1_name = keys[0]
+                k0, p0_name = keys[0][0], keys[0][1]
+                k1, p1_name = keys[0][0], keys[0][1]
+                ends = None
                 for a, b in zip(keys[:-1], keys[1:]):
                     if a[0] <= s <= b[0]:
-                        k0, p0_name = a
-                        k1, p1_name = b
+                        k0, p0_name = a[0], a[1]
+                        k1, p1_name = b[0], b[1]
+                        # A third entry of the key a move ends on paces it by equal steps (the sips and the top
+                        # up, B1091 (2)): the share of its first and of its last step against each step between
+                        # (1: every step the same; 0.5: half a step in and half a step out). With none the move
+                        # is the smooth step curve, as before.
+                        ends = float(b[2]) if len(b) > 2 else None
                         break
                 t = 0.0 if k1 == k0 else (s - k0) / float(k1 - k0)
-                pose = _lerp_pose(self.poses[p0_name], self.poses[p1_name], t)
+                paced = None
+                n = int(k1 - k0)
+                if ends is not None and n >= 3:
+                    i = int(s - k0)
+                    paced = 0.0 if i <= 0 else min(1.0, (ends + min(i - 1, n - 2) + (ends if i == n else 0.0)) / (2 * ends + n - 2))
+                pose = _lerp_pose(self.poses[p0_name], self.poses[p1_name], t, paced)
                 step_qs.append(self.solve_pose(pose))
             self.perfs.append({"id": spec["id"], "steps": last_step + 1, "qs": step_qs})
         return self.perfs
