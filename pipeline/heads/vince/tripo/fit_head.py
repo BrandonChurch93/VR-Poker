@@ -17,7 +17,7 @@ With --piece the old head's hair shell is left out and the hair builder's piece 
 never in git) stands in its place, inside the head's one primitive and one atlas (lead's B1018).
 System Python: numpy, scipy, Pillow, xatlas. No Blender, no paid call. The file is never in git.
 """
-import hashlib, json, os, struct, sys, time, io
+import copy, hashlib, json, os, struct, sys, time, io
 import numpy as np
 from PIL import Image
 from scipy.spatial import cKDTree
@@ -426,6 +426,138 @@ def his_lid_line(sgn, c0):
 LL_C0 = [np.array(eye_rec[n]["openingMiddleMm"]) * 1e-3 for n in ("left", "right")]
 LL_HIS = [his_lid_line(sgn, c0) for sgn, c0 in zip((1, -1), LL_C0)]
 lap("his painted lid line: radius from his opening's middle, mm, right / up / left / down: " + json.dumps([[round(float(r_[int(q * LL["angles"] / 4)] * 1e3), 2) for q in range(4)] for r_ in LL_HIS]))
+
+# ---- the ball's own picture (lead's B1265 (2) (a), B1185 (2)): the white and the disc are HIS texels. Each eye of his
+# painted eye is drawn into a tile looking down the ball's own +z from the ball's middle; the disc's rim (dark texels
+# beside light ones) lies on a circle of the ball whose middle is where the ball's +z is turned to at rest (the node's
+# rest turn, which the game keeps: the eye's own forward axis runs through the disc, as its catchlight wants). What his
+# upper lid hides of the disc, and the white under the lids, is filled from his own texels at the same distance from
+# the disc's middle. Nothing glows.
+BK = K["ball"]
+
+
+def _ball_raster(T, CO, dloc, N, S):
+    xy = dloc[..., :2] / S; px = (xy[..., 0] * 0.5 + 0.5) * N - 0.5; py = (0.5 - xy[..., 1] * 0.5) * N - 0.5
+    tile = np.zeros((N, N, 3), np.float32); cov = np.zeros((N, N), bool)
+    for k in range(len(T)):
+        if (dloc[k, :, 2] <= 0).any():
+            continue
+        x0 = max(int(np.floor(px[k].min())), 0); x1 = min(int(np.ceil(px[k].max())), N - 1); y0 = max(int(np.floor(py[k].min())), 0); y1 = min(int(np.ceil(py[k].max())), N - 1)
+        if x1 < x0 or y1 < y0:
+            continue
+        gx, gy = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1)); gx = gx.ravel(); gy = gy.ravel()
+        a, b, c = (px[k, 0], py[k, 0]), (px[k, 1], py[k, 1]), (px[k, 2], py[k, 2])
+        den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        if abs(den) < 1e-12:
+            continue
+        w0 = ((b[1] - c[1]) * (gx - c[0]) + (c[0] - b[0]) * (gy - c[1])) / den; w1 = ((c[1] - a[1]) * (gx - c[0]) + (a[0] - c[0]) * (gy - c[1])) / den; w2 = 1 - w0 - w1
+        ins = (w0 >= -1e-6) & (w1 >= -1e-6) & (w2 >= -1e-6)
+        if not ins.any():
+            continue
+        uv = HIS["uv"][CO[k, 0]] * w0[ins, None] + HIS["uv"][CO[k, 1]] * w1[ins, None] + HIS["uv"][CO[k, 2]] * w2[ins, None]
+        tile[gy[ins], gx[ins]] = his_picture(HIS["colour"], uv); cov[gy[ins], gx[ins]] = True
+    return tile, cov
+
+
+def _ball_dirs(N, S):
+    g = (np.arange(N) + 0.5) / N; x = np.broadcast_to((g[None, :] * 2 - 1) * S, (N, N)); y = np.broadcast_to((1 - g[:, None] * 2) * S, (N, N))
+    return np.dstack([x, y, np.sqrt(np.maximum(1 - x * x - y * y, 0))])
+
+
+BALL_S = float(np.sin(np.radians(BK["tileHalfAngleDeg"]))); BALL_EYES = []
+for name, sgn, c in (("left", 1, balls_new[0]), ("right", -1, balls_new[1])):
+    t_ = HIS["tri"]; ok_ = (Kh[t_] == 5).all(1) & (np.sign(H_[t_[:, 0], 0]) == sgn); T_ = t_[ok_]; CO_ = HIS["co"][ok_]
+    d_ = unit(H_[T_] - c)
+    tl0, c0 = _ball_raster(T_, CO_, d_, BK["findAtPx"], BALL_S); lum = tl0.mean(2)
+    wm = float(np.median(lum[c0 & (lum > BK["lightOver"])])); dm = float(np.median(lum[c0 & (lum < BK["darkUnder"])]))
+    dark = c0 & (lum < 0.5 * (wm + dm)); edge = dark & ndimage.binary_dilation(c0 & ~dark, iterations=1)
+    e_ = _ball_dirs(BK["findAtPx"], BALL_S)[edge]
+    n_ = np.linalg.lstsq(e_, np.ones(len(e_)), rcond=None)[0]; ax = unit(n_); alpha = float(np.degrees(np.arccos(1 / np.linalg.norm(n_))))
+    off_ = np.degrees(np.arccos(np.clip(e_ @ ax, -1, 1))) - alpha
+    z_ = np.array([0.0, 0.0, 1.0]); v_ = np.cross(z_, ax); vx = np.array([[0, -v_[2], v_[1]], [v_[2], 0, -v_[0]], [-v_[1], v_[0], 0]])
+    Q0 = np.eye(3) + vx + vx @ vx * ((1 - z_ @ ax) / (v_ @ v_))       # the least turn that takes +z onto the disc's middle
+    half = 0.5 * np.arccos(np.clip(z_ @ ax, -1, 1)); quat = np.r_[unit(v_) * np.sin(half), np.cos(half)]
+    # The disc's own relief (his surface, not a guess): his painted eye is no ball. About the disc's middle his surface
+    # is a low dome that falls to a groove just inside the disc's rim and then climbs a wall to the white (MEASURED, the
+    # middle value of his points' distance from the ball's middle, ring by ring, in the sector under the disc where no
+    # lid covers it). The wall is what shows as the pale rim beside the disc from the side. The ball takes that
+    # run, ring for ring, under its own radius: the white stays the ball's sphere (nothing rises over it, so no lid is
+    # touched), the wall and the disc lie under it by what his lie under his white beside the wall.
+    RL = BK["relief"]; ip_ = np.unique(T_); vv_ = H_[ip_] - c; rr_ = np.linalg.norm(vv_, axis=1); dl_ = (vv_ / rr_[:, None]) @ Q0
+    rho_ = np.degrees(np.arccos(np.clip(dl_[:, 2], -1, 1))); sec_ = np.abs(np.degrees(np.arctan2(dl_[:, 0], -dl_[:, 1]))) < RL["sectorDeg"]
+    bn_ = np.arange(0, alpha + RL["beyondDeg"], RL["stepDeg"]); md_ = np.full(len(bn_), np.nan)
+    for b_, b0_ in enumerate(bn_):
+        m_ = sec_ & (rho_ >= b0_) & (rho_ < b0_ + RL["stepDeg"])
+        if m_.sum() >= RL["leastPoints"]:
+            md_[b_] = np.median(rr_[m_])
+    ok_ = ~np.isnan(md_); md_ = np.interp(np.arange(len(bn_)), np.where(ok_)[0], md_[ok_]); bc_ = bn_ + 0.5 * RL["stepDeg"]
+    near_ = np.abs(bc_ - alpha) <= RL["grooveWithinDeg"]; ig_ = int(np.where(near_)[0][np.argmin(md_[near_])]); white_r = float(md_[ig_:].max())
+    it_ = ig_ + int(np.argmax(md_[ig_:] >= white_r - RL["wallTopWithinM"]))
+    under_ = np.minimum(md_ - white_r, 0.0); under_[it_:] = 0.0
+    relief = {"at": np.r_[0.0, bc_], "under": np.r_[under_[0], under_], "grooveDeg": float(bc_[ig_]), "wallTopDeg": float(bc_[it_])}
+    BALL_EYES.append({"T": T_, "CO": CO_, "d": d_ @ Q0, "alpha": alpha, "Q": Q0, "quat": [float(x) for x in quat], "relief": relief,
+                      "rec": {"discRimTexels": int(len(e_)), "discMiddleFromTheBallsFrontDeg": {"up": round(float(np.degrees(np.arcsin(ax[1]))), 2), "toHisLeft": round(float(np.degrees(np.arctan2(ax[0], ax[2]))), 2)},
+                              "discHalfAngleDeg": round(alpha, 2), "discRadiusMm": round(float(R_new * np.sin(np.radians(alpha)) * 1e3), 2), "rimOffTheCircleDeg": {"rms": round(float(np.sqrt((off_ ** 2).mean())), 2), "most": round(float(np.abs(off_).max()), 2)},
+                              "relief": {"hisPointsInTheSector": int(sec_.sum()), "grooveAtDeg": round(float(bc_[ig_]), 2), "wallTopAtDeg": round(float(bc_[it_]), 2), "hisWhiteBesideTheWallMm": round(white_r * 1e3, 2),
+                                         "discMiddleUnderTheWhiteMm": round(float(-under_[0] * 1e3), 2), "grooveUnderTheWhiteMm": round(float(-under_[ig_] * 1e3), 2)},
+                              "hisWhiteMiddleOf255": round(wm, 1), "hisDiscMiddleOf255": round(dm, 1), "restTurnQuaternionXYZW": [round(float(x), 6) for x in quat]}})
+REC["eyeballs"]["painted"] = {"how": BK["note"], "left": BALL_EYES[0]["rec"], "right": BALL_EYES[1]["rec"]}
+lap("the painted eye: " + json.dumps({"left": BALL_EYES[0]["rec"], "right": BALL_EYES[1]["rec"]}))
+
+
+def ball_picture(N):
+    """both eyes' tiles side by side (his left eye's first), N px each, as a JPEG; and what was filled"""
+    D = _ball_dirs(N, BALL_S); rho = np.degrees(np.arccos(np.clip(D[..., 2], -1, 1))); k_ = max(1, int(round(N / 128))); st = BK["profileStepDeg"]
+    sheet = np.zeros((N, 2 * N, 3), np.float32); rec = {}
+    for i, (E, nm) in enumerate(zip(BALL_EYES, ("left", "right"))):
+        t1, c1 = _ball_raster(E["T"], E["CO"], E["d"], N, BALL_S); a_ = E["alpha"]
+        inner = ndimage.binary_erosion(c1, iterations=BK["insetPxAt128"] * k_)   # his lid's skin bleeds into the eye's edge texels
+        bins = np.arange(0, a_ + BK["profileBeyondDeg"] + st, st); prof = np.zeros((len(bins), 3)); has = np.zeros(len(bins), bool)
+        for b, b0 in enumerate(bins):
+            m = inner & (rho >= b0) & (rho < b0 + st)
+            if m.sum() >= BK["profileLeastTexels"]:
+                prof[b] = np.median(t1[m], axis=0); has[b] = True
+        white = np.median(t1[inner & (rho > a_ + BK["whiteFromBeyondDeg"])], axis=0); got = np.where(has)[0]
+        for b in np.where(~has)[0]:                                    # a ring with too few of his texels takes the nearest ring's that has them
+            prof[b] = prof[got[np.argmin(np.abs(got - b))]]
+        prof[bins >= a_ + BK["profileBeyondDeg"]] = white
+        fi = np.clip(rho / st - 0.5, 0, len(bins) - 1); i0 = np.floor(fi).astype(int); i1 = np.minimum(i0 + 1, len(bins) - 1); f = (fi - i0)[..., None]
+        fill = prof[i0] * (1 - f) + prof[i1] * f
+        w = np.clip((ndimage.distance_transform_edt(c1) - BK["insetPxAt128"] * k_) / (BK["featherPxAt128"] * k_), 0, 1)[..., None]
+        sheet[:, i * N:(i + 1) * N] = fill * (1 - w) + t1 * w
+        rec[nm] = {"texelsOfHisPaintedEye": int(c1.sum()), "texelsTakenWhole": int((w[..., 0] >= 1).sum()), "whiteOfTheFill": [round(float(x), 1) for x in white], "discMiddleOfTheFill": [round(float(x), 1) for x in prof[0]]}
+    b_ = io.BytesIO(); Image.fromarray(np.clip(sheet + 0.5, 0, 255).astype(np.uint8)).save(b_, format="JPEG", quality=BK["jpegQuality"], subsampling=0)
+    return b_.getvalue(), rec
+
+
+def ball_cap(BT, segs, bi):
+    """the ball's front as one cap about its own +z: a point at the front, then rings (inside the disc at the tier's
+    shares of the groove's angle, at the groove, at the wall's middle where the tier asks, at the wall's top, then the
+    white's); each ring lies under the ball's radius by the disc's own relief; each point's place in the eyes' picture
+    is where it is seen from in front, drawn in towards the tile's rim where the tile ends"""
+    RV = BALL_EYES[bi]["relief"]; g_, t_ = RV["grooveDeg"], RV["wallTopDeg"]
+    rings = [f_ * g_ for f_ in BT["discRingsOfTheGroove"]] + [g_] + ([0.5 * (g_ + t_)] if BT["wallMiddleRing"] else []) + [t_] + list(BT["whiteRingsDeg"])
+    assert all(b_ > a_ for a_, b_ in zip(rings, rings[1:])) and rings[-1] == K["ballsBackCutBeyondDeg"]
+    th = np.radians(np.asarray(rings, dtype=np.float64)); ph = np.arange(segs) * (2 * np.pi / segs)
+    d = [np.array([[0.0, 0.0, 1.0]])] + [np.stack([np.sin(t) * np.cos(ph), np.sin(t) * np.sin(ph), np.full(segs, np.cos(t))], 1) for t in th]
+    d = np.vstack(d); tr = []
+    for s_ in range(segs):
+        tr.append([0, 1 + s_, 1 + (s_ + 1) % segs])
+    for r_ in range(len(th) - 1):
+        a = 1 + r_ * segs; b = a + segs
+        for s_ in range(segs):
+            s1 = (s_ + 1) % segs; tr.append([a + s_, b + s_, b + s1]); tr.append([a + s_, b + s1, a + s1])
+    tr = np.array(tr, dtype=np.int64)
+    rad = R_new + np.interp(np.degrees(np.arccos(np.clip(d[:, 2], -1, 1))), RV["at"], RV["under"]); P_ = d * rad[:, None]
+    fn = np.cross(P_[tr[:, 1]] - P_[tr[:, 0]], P_[tr[:, 2]] - P_[tr[:, 0]]); nr = np.zeros_like(P_)
+    for k_ in range(3):
+        np.add.at(nr, tr[:, k_], fn)
+    nr = unit(nr); assert ((nr * d).sum(1) > 0).all()
+    m = np.linalg.norm(d[:, :2], axis=1) / BALL_S; lim = BK["tileRim"]; over = (m > lim) | (d[:, 2] < 0)
+    xy = d[:, :2] / BALL_S; xy[over] *= (lim / np.maximum(m[over], 1e-12))[:, None]
+    uv = np.stack([(bi + 0.5 + 0.5 * xy[:, 0]) / 2, 0.5 - 0.5 * xy[:, 1]], 1)
+    return P_, nr, tr, uv, [round(float(x), 2) for x in rings], [round(float(x) * 1e3, 2) for x in rad[1::segs]]
+
 
 film = old_head(OLD_FILM); rough = old_head(OLD_ROUGH)
 balls_old = [np.array(film["node"]["eyeball_L"]["translation"]), np.array(film["node"]["eyeball_R"]["translation"])]
@@ -1566,31 +1698,22 @@ def write(Hd, G, name, toothpick_t, ride):
         b_ = io.BytesIO(); a_ = np.zeros((one_, one_, 3), dtype=np.uint8); a_[:, :, 1] = int(round(G["skinRoughness"] * 255)); Image.fromarray(a_).save(b_, format="PNG", optimize=True); one_png = b_.getvalue()
         head_m["pbrMetallicRoughness"] = {"baseColorTexture": {"index": 0}, "metallicFactor": 0, "roughnessFactor": 1, "metallicRoughnessTexture": {"index": 2, "texCoord": 1}}
     new_mats.append(head_m)
-    meshes, nodes = [], []; ball_cut = {"points": 0, "triangles": 0}
-    for nm, c in (("eyeball_L", balls_new[0]), ("eyeball_R", balls_new[1])):
+    meshes, nodes = [], []
+    # the eyeballs (lead's B1265 (2) (a)): a plain cap of the ball's radius about the ball's own +z, as far round as
+    # ballsBackCutBeyondDeg (the back is never seen), one draw, its colour the eyes' picture of his own texels; the old
+    # head's eye material with its colour factor taken out; the node carries the rest turn that sets +z on his disc
+    BT = BK["tiers"][name]; eyes_jpg, eyes_rec = ball_picture(BT["tilePx"])
+    eye_m = copy.deepcopy([m_ for m_ in mats if m_["name"] == "clay_eye"][0]); eye_m["pbrMetallicRoughness"].pop("baseColorFactor", None)
+    eye_tex = 3 if (G["roughness"] or one_png) else 2; eye_m["pbrMetallicRoughness"]["baseColorTexture"] = {"index": eye_tex}
+    new_mats.append(eye_m); eye_mi = len(new_mats) - 1; ball_rec = {"points": 0, "triangles": 0, "ringsDeg": {}, "ringsRadiusMm": {}, "segments": BT["segments"], "pictureBytes": len(eyes_jpg), "tilePx": BT["tilePx"], "filled": eyes_rec}
+    for bi, (nm, c) in enumerate((("eyeball_L", balls_new[0]), ("eyeball_R", balls_new[1]))):
         m = j["meshes"][Hd["node"][nm]["mesh"]]
-        prims = []
-        for p in m["primitives"]:
-            # the ball's back is never seen: the lids' opening spans some 32 degrees either way of the ball's front and
-            # the ball turns 32 at the most (eyeTurnDegrees), so a triangle whose three corners all lie more than
-            # ballsBackCutBeyondDeg from its front (+z of the ball's own node) is not written, nor a point only such use
-            Pb = acc(p["attributes"]["POSITION"]).astype(np.float64); Ib = acc(p["indices"]).reshape(-1, 3).astype(np.int64)
-            zc = Pb[:, 2] / np.maximum(np.linalg.norm(Pb, axis=1), 1e-12)
-            keep_t = ~(zc[Ib] < np.cos(np.radians(K["ballsBackCutBeyondDeg"]))).all(1); used_b = np.unique(Ib[keep_t])
-            reb = -np.ones(len(Pb), dtype=np.int64); reb[used_b] = np.arange(len(used_b))
-            ball_cut["points"] += int(len(Pb) - len(used_b)); ball_cut["triangles"] += int((~keep_t).sum())
-            q = {"attributes": {}, "material": mat(p["material"])}
-            for k_, v in p["attributes"].items():
-                a_ = j["accessors"][v]; arr = acc(v)
-                if k_ == "POSITION":
-                    arr = (arr * (R_new / R_old)).astype(arr.dtype)
-                if k_ == "COLOR_0" and arr.dtype == np.uint16 and K["coloursAt8Bits"]:
-                    arr = ((arr.astype(np.uint32) + 128) // 257).astype(np.uint8)
-                q["attributes"][k_] = put(arr[used_b], {np.dtype("uint16"): 5123, np.dtype("uint8"): 5121, np.dtype("float32"): 5126}[arr.dtype], a_["type"], 34962, a_.get("normalized", False), "min" in a_)
-            ai = j["accessors"][p["indices"]]; q["indices"] = put(reb[Ib[keep_t]].reshape(-1).astype(CT[ai["componentType"]]), ai["componentType"], "SCALAR", 34963)
-            prims.append(q)
-        meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": prims})
-        nodes.append({"name": nm, "mesh": len(meshes) - 1, "translation": [float(x) for x in c]})
+        d_, nr_, tr_, uv_, rg_, rm_ = ball_cap(BT, BT["segments"], bi); ball_rec["ringsDeg"][nm] = rg_; ball_rec["ringsRadiusMm"][nm] = rm_
+        q = {"attributes": {"POSITION": put(d_.astype("<f4"), 5126, "VEC3", minmax=True), "NORMAL": put(nr_.astype("<f4"), 5126, "VEC3"), "TEXCOORD_0": put(uv_.astype("<f4"), 5126, "VEC2")},
+             "indices": put(tr_.reshape(-1).astype("<u2"), 5123, "SCALAR", 34963), "material": eye_mi}
+        ball_rec["points"] += len(d_); ball_rec["triangles"] += len(tr_)
+        meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": [q]})
+        nodes.append({"name": nm, "mesh": len(meshes) - 1, "translation": [float(x) for x in c], "rotation": BALL_EYES[bi]["quat"]})
     m = j["meshes"][Hd["node"]["toothpick"]["mesh"]]
     meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": [{"attributes": {k_: copy_acc(v) for k_, v in p["attributes"].items()}, "indices": copy_acc(p["indices"]), "material": mat(p["material"])} for p in m["primitives"]]})
     tp = dict(Hd["node"]["toothpick"]); tp["mesh"] = len(meshes) - 1; tp["translation"] = [float(x) for x in toothpick_t]; tp["extras"] = dict(tp["extras"]); tp["extras"]["rideM"] = ride
@@ -1633,8 +1756,8 @@ def write(Hd, G, name, toothpick_t, ride):
     root = dict(Hd["node"]["vince_head"]); root["children"] = [3]
     nodes.append(root)
     g = {"asset": {"version": "2.0", "generator": "pipeline/heads/vince/tripo/fit_head.py"}, "scene": 0, "scenes": [{"nodes": [4]}], "nodes": nodes, "meshes": meshes, "materials": new_mats,
-         "textures": [{"source": 0, "sampler": 0}, {"source": 1, "sampler": 0}] + ([{"source": 2, "sampler": 0}] if G["roughness"] or one_png else []), "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
-         "images": [{"name": "his_colour", "bufferView": view(G["colour"]), "mimeType": "image/jpeg"}, {"name": "his_normal", "bufferView": view(G["normal"]), "mimeType": "image/jpeg" if G["normal"][:2] == b"\xff\xd8" else "image/png"}] + ([{"name": "his_roughness", "bufferView": view(G["roughness"]), "mimeType": "image/png"}] if G["roughness"] else ([{"name": "his_roughness_one_number", "bufferView": view(one_png), "mimeType": "image/png"}] if one_png else [])),
+         "textures": [{"source": 0, "sampler": 0}, {"source": 1, "sampler": 0}] + ([{"source": 2, "sampler": 0}] if G["roughness"] or one_png else []) + [{"source": eye_tex, "sampler": 0}], "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
+         "images": [{"name": "his_colour", "bufferView": view(G["colour"]), "mimeType": "image/jpeg"}, {"name": "his_normal", "bufferView": view(G["normal"]), "mimeType": "image/jpeg" if G["normal"][:2] == b"\xff\xd8" else "image/png"}] + ([{"name": "his_roughness", "bufferView": view(G["roughness"]), "mimeType": "image/png"}] if G["roughness"] else ([{"name": "his_roughness_one_number", "bufferView": view(one_png), "mimeType": "image/png"}] if one_png else [])) + [{"name": "his_eyes", "bufferView": view(eyes_jpg), "mimeType": "image/jpeg"}],
          "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": sum(len(x) for x in blobs)}]}
     for k_ in ("extensionsUsed", "extensionsRequired"):
         if k_ in j:
@@ -1649,7 +1772,7 @@ def write(Hd, G, name, toothpick_t, ride):
     others = [p for m_ in meshes[:3] for p in m_["primitives"]]                # the two balls and the pick; the head is the fourth
     other = sum(int(accs[p["attributes"]["POSITION"]]["count"]) for p in others)
     return {"file": os.path.basename(path), "bytes": os.path.getsize(path), "sha256": sha(path), "points": int(len(pos32)) + other, "triangles": int(len(idx)) + sum(int(accs[p["indices"]]["count"]) // 3 for p in others),
-            "draws": 1 + len(others), "shapes": len(targets), "ofTheBallsBacksNotWritten": ball_cut, "coloursBitsAChannel": int(G["col"].dtype.itemsize * 8)} | ({"shapesLeftOut": sorted(left_out)} if left_out else {})
+            "draws": 1 + len(others), "shapes": len(targets), "eyeballs": ball_rec, "coloursBitsAChannel": int(G["col"].dtype.itemsize * 8)} | ({"shapesLeftOut": sorted(left_out)} if left_out else {})
 
 REC["tiers"] = {}
 for name, Hd in (("film", film), ("rough", rough)):

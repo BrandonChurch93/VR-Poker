@@ -6,18 +6,18 @@
 # counts the pixels at which a ball is seen. And the laugh's peak and the scowl at 3x beside a copy of F2's panels
 # (faces_sheet.py; lead's B1254 (2)), from the seat as he sits and with the head bone turned toward the seat. The faces'
 # weights are tripo.json lidsProof.faces; the look is straight in all of them.
-#   bash pipeline/heads/vince/tripo/lids_proof.sh <his file, outside the tree> <scratch worktree of the game; holes.mjs is copied into its src/world/bench> <a folder with a copy of F2 as F2.png>
+#   bash pipeline/heads/vince/tripo/lids_proof.sh <his file, outside the tree> <scratch worktree of the game; holes.mjs is copied into its src/world/bench> <a folder with a copy of F2 as F2.png> [the folder of the hair builder's ear pieces, outside the tree]
 # Commit the code first: the records name the commit and its count of changes. The tiers are built here from this
 # commit. One page at a time, no Blender. His file never enters the tree.
 set -euo pipefail
 cd "$(dirname "$0")/../../../.."
-SRC="${1:?his file}"; GAME="${2:?the scratch worktree}"
+SRC="${1:?his file}"; GAME="${2:?the scratch worktree}"; EARS="${4:-}"
 export PYTHONDONTWRITEBYTECODE=1
 ROOT="$(pwd)"; NOW="$(git rev-parse HEAD)"; WORK="out/work/vince_tripo/${NOW:0:8}"
 BUILT=pipeline/heads/vince/tripo/built; OUT=pipeline/look/bench/vince_head_tripo; HERE=pipeline/heads/vince/tripo
 mkdir -p "$WORK/shell" "$WORK/cache" "$WORK/seat" "$OUT"
 if [ ! -f "$WORK/shell/fit_head.json" ]; then
-  python3 $HERE/fit_head.py "$SRC" public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb "$BUILT/vince-tripo-still.film.glb" "$WORK/shell" "$WORK/cache" > "$WORK/shell/build.log"
+  python3 $HERE/fit_head.py ${EARS:+--ears "$EARS"} "$SRC" public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb "$BUILT/vince-tripo-still.film.glb" "$WORK/shell" "$WORK/cache" > "$WORK/shell/build.log"
 fi
 python3 $HERE/rest_far.py "$SRC" "$WORK/shell/vince-head.film.glb" "$WORK/shell/vince-head.rough.glb" "$WORK/far.json" "$WORK/cache" > "$WORK/far.log"
 FACES="$(python3 -c "
