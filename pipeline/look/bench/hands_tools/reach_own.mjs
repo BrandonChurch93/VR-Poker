@@ -4,7 +4,8 @@
 // put on one of the player's own things, the button is pressed and held until a hand has it; with --carry the
 // pointer then goes to where a far thing stands and the button is held 120 ticks more. One still from the eyes,
 // nothing of the page changed, hidden or moved:
-//   <folder>/<name>.png  at the tick a wrist is farthest from its own shoulder at rest
+//   <folder>/<name>.png  at the tick a wrist is farthest from its own shoulder at rest (with --carry: the farthest
+//                        tick of the carry, the thing in a hand, from when the pointer went to the far place)
 // The farthest tick is found on a first page (stepped tick by tick, both wrists read at each); the still is drawn
 // on a second page given the same events at the same ticks, and the wrists there are checked against the first.
 // --switch 1: the mouse is first put on the other hand (the key the page has for it).
@@ -78,7 +79,7 @@ const play = async (page, stop) =>
         v.mouse({ type: "move", x: s[0], y: s[1] });
         carried = true;
       }
-      if (stop < 0) read.push({ after: i, left: far(w, "left"), right: far(w, "right"), by, wrists: [...w.hands.left.wrist.p, ...w.hands.right.wrist.p] });
+      if (stop < 0) read.push({ after: i, carried, left: far(w, "left"), right: far(w, "right"), by, wrists: [...w.hands.left.wrist.p, ...w.hands.right.wrist.p] });
       if (stop < 0 && heldAt > 0 && i >= heldAt + (carryTo ? 160 : 40)) break;
     }
     const t = w.things.list.find((x) => x.id === at.id);
@@ -93,8 +94,12 @@ try {
   try { first = await play(one.page, -1); } finally { await one.close(); }
   if (first.error) throw new Error(first.error);
   const m = (r) => Math.max(r.left, r.right);
-  let best = first.read[0];
-  for (const r of first.read) if (m(r) > m(best) + 1e-9) best = r;
+  // with --carry the still is of the carry: the farthest tick from when the pointer went to the far thing's place
+  // (a stack or the keys wait inside the bound for their stroke, nearer than the reach that took them)
+  const ofCarry = carryTo ? first.read.filter((r) => r.carried && r.by) : first.read;
+  if (ofCarry.length === 0) throw new Error("the thing was not in a hand after the pointer went to the far place");
+  let best = ofCarry[0];
+  for (const r of ofCarry) if (m(r) > m(best) + 1e-9) best = r;
   const two = await openPage({ width: 1360, height: 765, tier, query });
   try {
     const shown = await play(two.page, best.after);
