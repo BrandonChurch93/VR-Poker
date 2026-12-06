@@ -1,0 +1,92 @@
+{
+ "film": {
+  "file": "sal-head.film.glb of 2d1317672",
+  "bytes": 9440648,
+  "headPoints": 37534,
+  "headRows": 51778,
+  "headPointsOfaf597e9ef": 37534,
+  "headRowsOfaf597e9ef": 51778,
+  "trianglesInFile": 54528,
+  "draws": 7,
+  "piecePointsOffHandFile_over1um": 0,
+  "pointsOff": [],
+  "mostOff_mm": 0.0,
+  "pieceRowsEqualHandFile": 4748,
+  "pieceRows": 4748,
+  "rowsNotEqual": {},
+  "uvOffaf597e9ef_over1e6": 0,
+  "uvOffPoints": [],
+  "normalsOffHandFile_over1e3": 71,
+  "normalsOffPoints": [
+   1301,
+   1302,
+   1303,
+   1304,
+   1305,
+   1306,
+   1307,
+   1308,
+   1309,
+   1310,
+   1311,
+   1312,
+   1313,
+   1314,
+   1315,
+   1316,
+   1317,
+   1318,
+   1319,
+   1320,
+   1321,
+   1322,
+   1323,
+   1324,
+   1325,
+   1326,
+   1327,
+   2288,
+   2633,
+   2634
+  ],
+  "headRow13340": [
+   7057,
+   7057,
+   7057
+  ],
+  "headRow13340Idle": true,
+  "headRows13339_13341_13343": {
+   "13339": [
+    7057,
+    7069,
+    7079
+   ],
+   "13341": [
+    7057,
+    7070,
+    7056
+   ],
+   "13343": [
+    7071,
+    7056,
+    7070
+   ]
+  },
+  "headPointsMovedVsaf597e9ef_notPiece": 278,
+  "headPointsMovedMost_mm": 0.3788163885474205,
+  "headRowsChangedVsaf597e9ef_notPiece": 0,
+  "headRowsChanged": [],
+  "piecePointsMovedVsaf597e9ef": [],
+  "pieceRowsChangedVsaf597e9ef": []
+ },
+ "rough": {
+  "file": "sal-head.rough.glb of 2d1317672",
+  "bytes": 4043728,
+  "headPoints": 6975,
+  "headRows": 12366,
+  "piecePointsOffBound": 0,
+  "pieceRowsDiffering": 0,
+  "headPointsMovedVsaf597e9ef_notPiece": 319,
+  "headRowsChangedVsaf597e9ef": 0
+ }
+}

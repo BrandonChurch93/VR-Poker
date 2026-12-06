@@ -1,0 +1,102 @@
+{
+ "what": "stills of the game's page in its own shader, Sal's head file given by page.route, his look written into the state (tools/game_still_look.mjs)",
+ "made": "Dec 6, 2026, 4:45:22 AM MT",
+ "joinTree": {
+  "commit": "4bd5686b",
+  "changed": []
+ },
+ "headFile": {
+  "man": "Sal",
+  "tier": "rough",
+  "sha256": "be5a4571512ab83a003fc0d64b59e24b2e40a8a47fa386778cbc8877418bf890",
+  "timesServedByRoute": 1
+ },
+ "headAddressesAsked": [
+  "/assets/men/sal-head.rough.glb",
+  "/assets/men/vince-head.rough.glb",
+  "/assets/men/donnie-head.rough.glb"
+ ],
+ "asked": {
+  "preset": "night.open",
+  "seed": 1987,
+  "tier": "rough",
+  "format": {
+   "width": 1920,
+   "height": 1080
+  },
+  "place": [
+   0,
+   1.25,
+   0.898
+  ],
+  "steppedTicks": 60
+ },
+ "shots": [
+  {
+   "name": "toVince",
+   "look": [
+    -0.859,
+    1.23,
+    0
+   ],
+   "aim": [
+    0,
+    1.2,
+    -0.859
+   ],
+   "fov": 9.6,
+   "file": "/tmp/earp/gl/m19.sal20.rough.toVince.png",
+   "tick": 60
+  },
+  {
+   "name": "toDonnie",
+   "look": [
+    0.859,
+    1.23,
+    0
+   ],
+   "aim": [
+    0,
+    1.2,
+    -0.859
+   ],
+   "fov": 9.6,
+   "file": "/tmp/earp/gl/m19.sal20.rough.toDonnie.png",
+   "tick": 60
+  }
+ ],
+ "pageSaid": [
+  "warning: VR Poker: preset=night.open is not usable; using night.later.",
+  "warning: VR Poker: preset=night.open is not usable; using night.later."
+ ],
+ "notFoundLines": 0,
+ "samples": 4,
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "standIns": [
+  "code.made-up-player",
+  "donnie.action.idle-at-the-table",
+  "room.beads",
+  "room.calendar",
+  "room.crates",
+  "room.dartboard",
+  "room.door",
+  "room.fan",
+  "room.floor",
+  "room.kegs",
+  "room.lamp",
+  "room.lamp-chain",
+  "room.light-bake",
+  "room.neon-sign",
+  "room.phone",
+  "room.radio",
+  "room.shelf",
+  "room.smoke-in-the-room",
+  "room.walls",
+  "shop.house-card",
+  "shop.item.camera",
+  "shop.item.firecrackers",
+  "shop.item.quarters",
+  "table.thing.banded-stack",
+  "vince.action.idle-at-the-table"
+ ]
+}

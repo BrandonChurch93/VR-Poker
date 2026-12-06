@@ -510,7 +510,7 @@ The read-back of sal13 (not bound yet); my rows at R-A; my rows under the right 
 the straight-edged facets in the rough hair and the dark triangles above the ears (B1431 (2)); Donnie's rough lock tips and the film parting read in the game's
 own shader (B1431 (3)).
 
-## ROUND 12 (Dec 6, 4:15 to 4:31 AM MT): sal13 as bound (af597e9ef) read back; the game's own shader from the seat
+# ROUND 12 (Dec 6, 4:15 to 4:31 AM MT): sal13 as bound (af597e9ef) read back; the game's own shader from the seat
 
 Files read: `sal-head.film.glb` (9,435,760 B, sha256 400dfd88…827bbe) and `sal-head.rough.glb` (4,040,824 B, sha256 be5a4571…8bf890) of
 af597e9ef8bc41edaa4ab8ba3838d3909487e063 on agent/blender-look, as Sal's head's builder named them (both sha256 MEASURED equal to his words).
@@ -554,3 +554,61 @@ page.route, 60 ticks stepped, the man's look written into the state, free camera
   line and a dashed pale line along the forehead under the lock tips (the head's picture), a dark dimple under the parting; film lock tips cut
   square; rough locks with straight edges and a dark blot with a hole on the third lock from his left. Sheet
   `proofs/donnie.r12.game.parting.900b8e93.jpg`. Whether the old tree's light is the light of merge 20: UNKNOWN.
+
+# ROUND 13 (B1435 (4), B1442 (5); Dec 6, 4:31 to 4:58 AM MT): the band under the lobes, the disk, 2d1317672 read back, a trial at R-A
+
+Everything here is read on Sal's builder's head files of af597e9ef or 2d1317672 (agent/blender-look; film 9,440,648 B sha256 a01f73f7...6fb933, rough
+4,043,728 B sha256 bf2782d4...27b586), on Brandon's file, or on trial copies in /tmp that are named as trials. No file of this round is bound by me.
+
+## The black band on the lower edge of the lobes in the game's own shader (rough af597e9ef; rule: red + green + blue under 60)
+- MEASURED: the points of my rough ears whose normal looks down (y under -0.7; 17 on his left, 13 on his right) stand 2.5 / 2.4 degrees mean
+  (most 10 / 14) off Brandon's normals at the same places.
+- MEASURED: the rough head's material has metal 5 of 255 and rough 138 of 255 in my tile's box (the head's upper half means 189).
+- MEASURED on a trial copy with my tile of the normal picture made flat (128, 128, 255) (163,840 texels; the copy deleted): to Vince 610 px
+  (764 with the tile), to Donnie 655 px (732). Old tree a9ddf406.
+- MEASURED on the tree of agent/tripo-heads-in-game 4bd5686b (Merge 19 fade74a9 and two commits of the faces' owner over it), the same head, camera
+  and look: to Vince 764 px, to Donnie 732 px (`sal.r13.game.rough.af597e9ef.on_4bd5686b.record.json`).
+- STATED from that tree's code (src/world/lights.ts): spot lamps from above and two hemisphere lights. B1442 (4)(b) gives the band to the light's
+  builder; no normal of the ear is bent (B1442 (5)).
+
+## The disk (B1442 (5)), MEASURED with df on /
+46 MB free before; 3,873 MB after. Removed: my worktree /tmp/join of a9ddf406 (4,007 MB) and 36 folders of my own hair trials of Dec 5 under
+out/work/hair (822 MB, git-ignored). /tmp/join is now a clone of depth 1 without blobs, sparse (all but pipeline/look, audio's folders and out), of
+agent/tripo-heads-in-game at 4bd5686b: 1,009 MB. The page builds from it (audio/FORMAT.json is needed by src/sound/index.ts).
+
+## 2d1317672 read back (`sal.r13.readback.2d1317672.json`)
+- Film: 0 of 2,731 piece points off the hand file sal13; 4,748 of 4,748 rows equal; head row 13340 idle; piece normals and uv equal to af597e9ef;
+  all 7 pictures byte-equal to af597e9ef; 278 head points moved (most 0.38 mm), 0 of them within 5 mm of either ear's box.
+  L-A 502 / 341 / 522 (bars 551 / 359 / 565; Brandon's 501 / 327 / 514); R-D 0 / 4 / 0 (bar 5); R-A 359 / 301 / 251; R-B 389 / 183 / 388.
+  See-through 0 mm2 at 8 yaws both sides but his left at yaw 74: 6.51. To Brandon's surface: left 0.065 / 0.179 / 0.453, right 0.063 / 0.182 / 0.400.
+  `sal.r13.LA.film.2d1317672.*`, `sal.r13.right.film.2d1317672.trial_i1.*`, `sal.r13.film.2d1317672.{dist,slits.*}.json`.
+- Rough: 0 of 755 piece points off, 0 of 1,320 rows differing, all 7 pictures byte-equal; 319 head points moved (most 0.45 mm), 0 within 5 mm of
+  either ear's box; px beyond Brandon's outline 2 / 0 / 0 (head row 569); notch px 0 / 0; see-through 0 mm2 at all 16.
+  `sal.r13.rough.2d1317672.{wedge.*,slits.*}.json`.
+
+## R-A (film): trial i1, not bound
+- MEASURED on af597e9ef (on 2d1317672 no point of the piece and no head point within 5 mm of the ear's box differs): my rows 2971, 2973, 2975 lie between 0.69 mm over and 0.09 mm under the head's own live rows there (head over my row at
+  15, 33 and 28 of 45 samples a row): the two surfaces cross, and the head's rows draw through mine in patches.
+- Trial i1 (a copy of af597e9ef's film head): piece points 1654, 1640, 1634, 1618, 1675 moved out 0.15 mm along their normals. Then the head is over row 2971 at 1 of 45 samples and
+  over rows 2973 and 2975 at 0. Nothing else changed (0 rows, 0 uv, 0 normals, pictures as bound).
+- MEASURED on Cycles stills at 6x (rest / to Donnie / to Vince), box of 2.2 mm at R-A:
+
+| | Brandon's file | bound 2d1317672 | trial i1 |
+|---|---|---|---|
+| dark px (sum under 210) | 350 / 303 / 232 | 359 / 301 / 251 | 313 / 260 / 174 |
+| dark here and not in his | - | 97 / 74 / 98 | 32 / 32 / 29 |
+| dark in his and not here | - | 88 / 76 / 79 | 69 / 75 / 87 |
+| mean of abs difference to his, r + g + b | - | 12.8 / 13.7 / 11.7 | 12.7 / 14.3 / 10.4 |
+| px more than 30 off his | - | 171 / 221 / 124 | 237 / 307 / 139 |
+
+  The box of the trial is drawn by my rows but for 2 to 7 px (`sal.r13.RA.film.trial_i1.rows.json`). R-B 389 / 183 / 389 and R-D 0 / 4 / 0 as bound.
+  See-through and distance to Brandon's surface as bound (`sal.r13.film.trial_i1.{dist,slits.*}.json`).
+- SEEN on `sal.r13.right.film.2d1317672.trial_i1.jpg`: the reddish mark in the hair inside the box is in the bound column and not in the trial
+  column; the thin dark lines above the box (head rows) stand in both; along the helix's edge the trial's band differs from Brandon's dashed edge
+  much as the bound one does.
+- In the game's own shader (tree 4bd5686b, film, turned to Donnie, fov 4.8, camera aimed at -0.123, 1.25, -0.859): 79 px differ by more than 30
+  between the bound file and the trial, all in px (792, 0)-(822, 21), at the frame's top edge: a faint reddish smear in the hair in the bound
+  still, fainter in the trial. The place sits at the edge of that frame; a frame aimed higher was not made.
+- Hand file sal14 (`sal.r13.hand.sal14.film.json`; npz sha256 333262ff...53e348): sal13 with those 5 points moved. Not sent for binding before the
+  lead's word.
+

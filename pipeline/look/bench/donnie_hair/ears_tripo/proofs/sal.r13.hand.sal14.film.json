@@ -1,0 +1,39 @@
+{
+ "tool": "ear_hand_patch.py",
+ "name": "sal",
+ "tier": "film",
+ "firstHandFile": {
+  "sha256": "a14bbbc5f37d1d2178ba2acbab2875eb3917545025c82742cee57c905ad86baf",
+  "madeOnHead": null
+ },
+ "boundHeadFile": {
+  "name": "sal-head.film.glb",
+  "bytes": 9440648,
+  "sha256": "a01f73f7534f1c29d12a025bd1f9f7695dd7aa764cf201fd75fc6f9c476fb933",
+  "headMeshPoints": 37534,
+  "headMeshTriangles": 51778
+ },
+ "frame": {
+  "headMetres": "his x s + t, no turn",
+  "s": 0.5077899,
+  "t": [
+   0.00062,
+   -0.251687371,
+   -0.1004234995
+  ]
+ },
+ "points": 2731,
+ "triangles": 4748,
+ "pointsMoved": 5,
+ "mostMoveMm": 0.15,
+ "rowsChanged": {},
+ "headTrianglesThatGoAsWell": {},
+ "picturesChanged": false,
+ "uvChangedPoints": [],
+ "normalChangedPoints": [],
+ "file": {
+  "name": "sal_ears.film.his.npz",
+  "bytes": 518870,
+  "sha256": "333262ff8eb682166a119d8ea583a01d45bf38251326fd098fa012f36153e348"
+ }
+}
