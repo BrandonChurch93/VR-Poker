@@ -1287,3 +1287,25 @@ No code changed, no picture drawn.
   The adding now stands below the happenings; 7 of 7; with the adding removed 3 of 7 fail. Local commit
   eaf114449e77c3e284138f074e828c16cb519991, being read on the merges before it is pushed. The page makes a new
   engine when the player sits down again (init), so whether that tick is ever met on the page is UNKNOWN.
+
+## B1365 (the lead, 1:15 AM MT Dec 6): the row of (7a), and the reading for (2)
+
+- B1365 received: B1345 (2) is taken as built at 9ebc8b60; the game's own count is the shop's builder's by that
+  ruling, for these lines and no others: the field world.shop.givenBack in src/core/world.ts, src/game/game.ts
+  beside playerSpends, src/game/system.ts beside the line that takes world.shop.spends, and the one adding line
+  in src/shop/system.ts goes.
+- (7a), MEASURED on 9949d32b (scratch test, not committed; logs kept on the machine only):
+  | row | night | price taken | handed over | what follows | night's end | given back |
+  |---|---|---|---|---|---|---|
+  | A | live, seed 1, a still player; five things for $190 pressed at ticks 200 to 204, the lighter pressed at 1,598 | 1,600 (card 0, game 0) | 1,828 | hand_started, out_of_money and keys_offered at 1,865; keys_kept at 3,065 | night_ended kept_keys, playerDollars 0, at 3,315 | nothing |
+  | B | the same, a leave 60 ticks after the price | 1,600 | never | player_left dollars 0 at 1,661 | night_ended left, playerDollars 0, at 2,500 | the lighter, $10, on 1,661, in the reach; card 10, game 0 |
+  | C | the men's own night, seed 6 | 2,225 (firecrackers 20; all in by spending) | 2,453 | keys_offered 5,122, keys_staked 5,478, keys_lost 8,677 | night_ended lost_keys_hand at 9,214 | nothing |
+- READ for (2), in src/game (no edit yet): the game steps before the shop in a tick; player_left is said inside the
+  leave on the leave's own tick; the shop first sees the night's end on that tick after the game has stepped, so
+  a row written by the shop then reaches the game on the next tick. Inputs are tried before the pending step in
+  night.ts, so a giving back handed in on the next tick is taken before night_ended is said on every path.
+  player() refuses every input once the night is over; the taking back has to be let through until night_ended
+  is said. So with the ruled lines: the view and night_ended can carry the card's number from the tick after;
+  player_left cannot. Said to the lead with the way that would do it (a second field the shop writes each tick).
+- A CLOCK ERROR of mine: the mails I marked 1:31 AM and 1:44 AM MT were sent at about 1:16 and 1:29 AM MT by
+  the machine's clock (date -u read 08:29:39 after the second).
