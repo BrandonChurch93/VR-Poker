@@ -294,10 +294,10 @@ export const injectEyePointShader = (
     "      #else",
     "      vec3 wEyeSpec = reflectedLight.directSpecular;",
     "      #endif",
-    "      wEyeSpec *= 2.0;",
+    "      wEyeSpec *= 1.6;",
     "      float wSpecMax = max( wEyeSpec.r, max( wEyeSpec.g, wEyeSpec.b ) );",
     "      if ( wSpecMax > 0.0001 ) {",
-    "        float wKnee = ( wSpecMax * 0.85 ) / ( 0.85 + wSpecMax );",
+    "        float wKnee = ( wSpecMax * 0.55 ) / ( 0.55 + wSpecMax );",
     "        wEyeSpec *= ( wKnee / wSpecMax );",
     "      }",
     "      reflectedLight.directSpecular = wEyeSpec;",
@@ -342,6 +342,10 @@ export const tagBuiltEyes = (
     seen.add(mat);
     if (!(mat as THREE.MeshStandardMaterial).isMeshStandardMaterial) return;
     if (mat.defines && EYE_OWN_POINT in mat.defines) return;
+    const effCfg: EyesPointConfig =
+      underVince && cfg.vinceRoughness !== undefined
+        ? { ...cfg, roughness: cfg.vinceRoughness }
+        : cfg;
     const scleraFill =
       underVince && mat.name === "clay_eye"
         ? VINCE_EYE_SCLERA_FILL
@@ -361,13 +365,13 @@ export const tagBuiltEyes = (
     const scleraKey = scleraFill
       ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${scleraTarget ? `.st.${scleraTarget[0].toFixed(3)}.${scleraTarget[1].toFixed(3)}.${scleraTarget[2].toFixed(3)}` : ""}`
       : "";
-    const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}`;
+    const keySuffix = `|world.eye-point.${effCfg.cornea.toFixed(3)}.${effCfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}`;
     mat.onBeforeCompile = (shader, renderer) => {
       if (prevCompile) prevCompile.call(mat, shader, renderer);
       shader.uniforms.uEyeBulbPos = uniforms.uEyeBulbPos;
       shader.uniforms.uEyeBulbColor = uniforms.uEyeBulbColor;
       if (scleraFill || scleraTarget) shader.uniforms.uEyeLamp = uniforms.uEyeLamp;
-      shader.fragmentShader = injectEyePointShader(shader.fragmentShader, cfg, bias, scleraFill, scleraTarget);
+      shader.fragmentShader = injectEyePointShader(shader.fragmentShader, effCfg, bias, scleraFill, scleraTarget);
     };
     mat.customProgramCacheKey = () => `${prevKey ? prevKey.call(mat) : ""}${keySuffix}`;
     mat.needsUpdate = true;
@@ -390,9 +394,13 @@ export const tagBuiltEyes = (
   root.traverse((obj) => {
     if (!EYE_NODE_NAMES.has(obj.name) && !obj.name.startsWith("eyeball_L") && !obj.name.startsWith("eyeball_R")) return;
     const underSal = isUnder(obj, "sal.built");
-    const bias: readonly [number, number] = underSal ? cfg.salBias : [0, 0];
     const underVince = isUnder(obj, "vince.built");
     const underDonnie = isUnder(obj, "donnie.built");
+    const bias: readonly [number, number] = underSal
+      ? cfg.salBias
+      : underVince && cfg.vinceBias
+        ? cfg.vinceBias
+        : [0, 0];
     if ((obj as THREE.Mesh).isMesh) {
       tagMesh(obj as THREE.Mesh, bias, underVince, underSal, underDonnie);
     } else {

@@ -104,8 +104,12 @@ export interface EyesPointConfig {
   roughness: number;
   /** Specular intensity multiplier scaled by `now.lamp` and `lightGroups.lamp.colour` (0 when lamp is off). */
   strength: number;
-  /** Optional `[viewerRight, up]` eyeball-space bias for Sal (B539 allows up to 0.15 iris widths toward F1's side). */
+  /** Optional `[viewerRight, up]` eyeball-space bias for Sal (B539 / B1438 (9)(a) toward F1's upper-right side). */
   salBias: readonly [number, number];
+  /** Optional `[viewerRight, up]` eyeball-space bias for Vince (B1442 (4)(a) toward F2's upper iris edge). */
+  vinceBias?: readonly [number, number];
+  /** Optional tighter catchlight roughness for Vince's small upper-edge glint (B1442 (4)(a)). */
+  vinceRoughness?: number;
 }
 
 export const eyesPointConfig = (
@@ -119,7 +123,17 @@ export const eyesPointConfig = (
   if (!(cornea > 0 && cornea < 1 && strength > 0)) return null;
   const bx = Array.isArray(ep.salBias) && typeof ep.salBias[0] === "number" ? ep.salBias[0] : 0;
   const by = Array.isArray(ep.salBias) && typeof ep.salBias[1] === "number" ? ep.salBias[1] : 0;
-  return { cornea, roughness, strength, salBias: [bx, by] };
+  const vbx = Array.isArray(ep.vinceBias) && typeof ep.vinceBias[0] === "number" ? ep.vinceBias[0] : 0;
+  const vby = Array.isArray(ep.vinceBias) && typeof ep.vinceBias[1] === "number" ? ep.vinceBias[1] : 0;
+  const vinceRoughness = typeof ep.vinceRoughness === "number" ? Math.min(1, Math.max(0.01, ep.vinceRoughness)) : undefined;
+  return {
+    cornea,
+    roughness,
+    strength,
+    salBias: [bx, by],
+    ...(vbx !== 0 || vby !== 0 ? { vinceBias: [vbx, vby] as const } : {}),
+    ...(vinceRoughness !== undefined ? { vinceRoughness } : {}),
+  };
 };
 
 /**
