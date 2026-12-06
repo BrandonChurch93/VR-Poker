@@ -196,6 +196,8 @@ def over_the_rim(Y, tris, first, body, cfg):
     cut: the straight way between them passed through the wall 0.5 mm under its rim with the head turned 30 degrees
     to his left). The height is column()'s own rule, read from the edge point to the first ring's point, and held at
     `crossMostOverTopM` over the top edge like it. No point of the cut's edge moves.
+    A point rises `liftMostM` at most: MEASURED on rough, with no such bound one point rose 17.3 mm and one 10.5 mm and
+    the pocket under them drew as a dark notch at the cut's edge from the seat at rest and turned 30 degrees to his left.
     Returns the points lifted and their new heights."""
     B = Body(body); ax = B.ax
     q = np.concatenate([np.repeat(t[first[t]], (~first[t]).sum()) for t in tris] or [np.zeros(0, int)]).astype(int)
@@ -208,6 +210,7 @@ def over_the_rim(Y, tris, first, body, cfg):
     rc = B.by_angle_level(B.w_least, B.wl, th, top_hi) - cfg["wallClearM"]; w_out = B.by_angle_level(B.w_most, B.wl, th, top_hi)
     out = (yp < rim) & (rp > rc) & (rq < rp)                               # an edge point under the rim's line and not inside the wall's line
     need = np.minimum(yp + (rim - yp) * (rp - rq) / np.maximum(rp - w_out - cfg["crossClearM"], 1e-4), top_hi + cfg["crossMostOverTopM"])
+    need = np.minimum(need, Y[q, 1] + cfg["liftMostM"])
     y = Y[:, 1].copy(); np.maximum.at(y, q[out], need[out])
     up = np.where(y > Y[:, 1] + 1e-9)[0]
     return up, y[up]
