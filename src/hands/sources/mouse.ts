@@ -343,6 +343,72 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
 
   // ---- what each hand aims for when no line is being played ----
   const held = (world: Readonly<World>, h: Hand): ThingShape | null => (h.holds ? port.shape(world, h.holds) : null);
+  /**
+   * A HELD THING IS KEPT OUT OF A THING THAT STANDS (the lead's B1603, 3 and B1649, 2: "a held stack stands 49.48 mm
+   * inside the bottle's outline"). MEASURED before this, real table, seed 2 at his ante: a stack held at the
+   * pointer's place (0.3, 0.2) stood 49.48 mm inside the whiskey bottle's outline on 76 ticks of the carry and 6
+   * from the button's up. Seen from above, the held thing's circle (ThingShape.radius: a flat thing's half width)
+   * is kept HELD_CLEAR_M from the circle of every thing that stands (standsTall) whose top is over the held
+   * thing's underside: the place asked is put out along the line from that thing's axis. A hand lifted so that the
+   * thing's underside is over the top goes over.
+   */
+  const HELD_CLEAR_M = 0.002;
+  const stoodBy = (world: Readonly<World>, shape: ThingShape, underY: number): ThingShape[] =>
+    port.all(world).filter((o) => o.id !== shape.id && o.where === "table" && standsTall(o) && underY < o.p[1] + o.halfHeight - 1e-6);
+  const clearOfStanding = (world: Readonly<World>, shape: ThingShape, at: Vec3, underY: number): Vec3 => {
+    const by = stoodBy(world, shape, underY);
+    if (by.length === 0) return at;
+    let x = at[0];
+    let z = at[2];
+    for (let pass = 0; pass < 4; pass++) {
+      let moved = false;
+      for (const o of by) {
+        const need = o.radius + shape.radius + HELD_CLEAR_M;
+        const d = Math.hypot(x - o.p[0], z - o.p[2]);
+        if (d >= need) continue;
+        // on the axis itself: back toward the player
+        const ux = d > 1e-6 ? (x - o.p[0]) / d : 0;
+        const uz = d > 1e-6 ? (z - o.p[2]) / d : 1;
+        x = o.p[0] + ux * (need + 1e-6);
+        z = o.p[2] + uz * (need + 1e-6);
+        moved = true;
+      }
+      if (!moved) break;
+    }
+    return x === at[0] && z === at[2] ? at : [x, at[1], z];
+  };
+  /**
+   * THE WAY TOO: the wrist's place for this tick, `next` turned `q`, with the held thing kept out of what stands.
+   * A step that would put the thing inside goes round that thing's circle instead (roundTo), no longer than the
+   * step it was. A thing that is inside already (taken from beside the standing thing) is put no deeper.
+   */
+  const heldClear = (world: Readonly<World>, side: HandSide, h: Hand, next: Vec3, q: Quat): Vec3 => {
+    const shape = held(world, h);
+    if (!shape) return next;
+    const inHand = gripFor(side, shape).thingInHand.p;
+    const was = add(h.p, rot(h.q, inHand));
+    const now = add(next, rot(q, inHand));
+    const by = stoodBy(world, shape, now[1] - shape.halfHeight);
+    if (by.length === 0) return next;
+    const flat = (v: Vec3): Vec3 => [v[0], 0, v[2]];
+    const from = flat(was);
+    const most = dist(from, flat(now));
+    let to = flat(now);
+    for (const o of by) {
+      const need = o.radius + shape.radius + HELD_CLEAR_M;
+      const axis = flat(o.p);
+      if (dist(to, axis) >= need) continue;
+      const stood = dist(from, axis);
+      if (stood >= need - 1e-6) to = most > 1e-9 ? roundTo(from, to, axis, need + 1e-6, most) : from;
+      else if (dist(to, axis) < stood) to = dist(to, axis) > 1e-6 ? add(axis, scale(norm(sub(to, axis)), stood)) : from;
+    }
+    // round one and into another: it stays where it is across the felt
+    for (const o of by) {
+      const d = dist(to, flat(o.p));
+      if (d < o.radius + shape.radius + HELD_CLEAR_M - 1e-4 && d < dist(from, flat(o.p)) - 1e-6) to = from;
+    }
+    return [next[0] + to[0] - now[0], next[1], next[2] + to[2] - now[2]];
+  };
   const carry = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
     if (!shape) return null;
@@ -350,8 +416,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const turn = onFelt ? (TURNS[h.turn] === "up" ? "up" : "down") : TURNS[h.turn];
     if (turn === "you") return lookPose(side, c, grip, headAt, shape.kind);
     if (turn === "men") return showPose(side, c, grip);
-    const a = over ?? h.sendTo ?? aim();
     const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : 0.03 + h.lift + (turn === "up" ? 0.03 : 0));
+    const asked = over ?? h.sendTo ?? aim();
+    // (the pointer's own place, not the table's answer nor a place over the felt, is kept out of what stands)
+    const a = !onFelt && over === null && h.sendTo == null ? clearOfStanding(world, shape, asked, y - shape.halfHeight) : asked;
     const pose = carryPose(side, c, shape, [a[0], y, a[2]], turn);
     if (!onFelt || shape.kind !== "house_card" || turn !== "down") return pose;
     // THE HOUSE CARD IS LAID SQUARE TO HIS SEAT. The hand's turn is along the line from its shoulder to the place, and
@@ -680,6 +748,27 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!over && (standsTall(shape) || (!shape.flat && shape.where === "table" && shape.halfHeight >= FROM_OVER_M))) {
       down = pose;
       over = { ...pose, p: add(pose.p, [0, shape.halfHeight + OVER_STANDING_M, 0]) };
+    }
+    // A THING THAT LIES BESIDE ONE THAT IS NOT FLAT IS COME DOWN ON TOO (the lead's B1382, 6: 5 mm). MEASURED before
+    // this, real table, seed 2 at his ante: the left hand, empty, sent for the ranking card came in level, its flat
+    // within the table's push of the ashtray (top 0.030 m over the felt, 6.95 mm from the card), and moved the
+    // ashtray 35.14 mm onto the card's own place before it closed; the table's call then read that place not free.
+    // The table pushes with a circle of PUSH.radiusM about the grip point, from PUSH.belowM under it up, and only
+    // with a hand that moves across the felt: from straight over, high enough that the flat is over that thing's
+    // top, the hand comes down with no way across.
+    if (!over && shape.where === "table") {
+      const at = add(pose.p, rot(pose.q, PUSH.grip));
+      let rise = 0;
+      for (const o of port.all(world)) {
+        if (o.id === shape.id || o.flat || o.where !== "table") continue;
+        const top = o.p[1] + o.halfHeight;
+        if (top < at[1] - PUSH.belowM || Math.hypot(o.p[0] - at[0], o.p[2] - at[2]) >= o.radius + PUSH.radiusM + PUSH.clearM) continue;
+        rise = Math.max(rise, OVER_STANDING_M, top + PUSH.belowM + PUSH.overM - at[1]);
+      }
+      if (rise > 0) {
+        down = pose;
+        over = { ...pose, p: add(pose.p, [0, rise, 0]) };
+      }
     }
     // a thing that is sliding in (comesIn: the ticks its way still takes) is waited for over where it will lie
     if (!over && comesIn > 0) {
@@ -1476,6 +1565,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // not yet room for the stroke: the hand goes on to its waiting place, where there is
       }
     }
+    if (h.mode === "carry" && h.holds !== null) next = heldClear(world, side, h, next, qSlerp(h.q, to.q, 0.22));
     if (HOVER.onArm && BOUND.on && !hovering && (h.mode === "carry" || h.mode === "free") && dist(next, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {
       next = onArm(side, next, BOUND_FULL_M);
       const shape = h.mode === "carry" ? held(world, h) : null;
