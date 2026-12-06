@@ -190,9 +190,10 @@ describe("body laugh on the face (B534 / B538)", () => {
       expect(beatFace.layers.mouth).toBe("line");
       const fileVals = valuesAt(perf, beatFrame);
       expect(beatFace.shapes.jawOpen).toBeCloseTo(fileVals.jawOpen ?? 0, 4);
-      // B856 / B871 (3): Sal keeps eye/cheek squeeze at 0 and lowers brows the sheet's way; Vince & Donnie squeeze on beats.
+      // B1580 (1): Sal lifts lower lids (eyeSquintLeft 0.425, eyeSquintRight 0.350) at laugh beats; Vince & Donnie squeeze on beats.
       if (man === "Sal") {
-        expect(beatFace.shapes.eyeSquintLeft ?? 0).toBe(0);
+        expect(beatFace.shapes.eyeSquintLeft ?? 0).toBeGreaterThanOrEqual(0.35);
+        expect(beatFace.shapes.eyeSquintRight ?? 0).toBeGreaterThanOrEqual(0.28);
         expect(beatFace.shapes.cheekSquintLeft ?? 0).toBeGreaterThan(fileVals.cheekSquintLeft ?? 0);
         // B1340 (3): browDown in the laugh is 0 for Sal; B1438 (4): Sal's laugh lifts browOuterUpLeft/browInnerUp over rest.
         expect(beatFace.shapes.browDownLeft ?? 0).toBeCloseTo(fileVals.browDownLeft ?? 0, 4);
