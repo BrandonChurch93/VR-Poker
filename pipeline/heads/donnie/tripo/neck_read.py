@@ -163,7 +163,8 @@ def main():
         near = np.abs(sd) <= 3; fr = near & (lm < 0.5 * chinMed)
         up = (sd < 0) & (sd >= -10); lo_ = (sd > 0) & (sd <= 10)
         r = dict(pose=pose, skinPx=int(len(k)), unreadPx=int(np.isnan(sd).sum()), chinPx=int(chin.sum()), chinMedianLuminance=round(chinMed, 1),
-                 pxWithin3mmOfTheLine=int(near.sum()), fringePxDarkerThanHalfTheChin=int(fr.sum()),
+                 pxWithin3mmOfTheLine=int(near.sum()), fringePxDarkerThanHalfTheChin=int(fr.sum()), fringePxOnHisPaint=int((fr & (sd > 0)).sum()), fringePxOnTheFill=int((fr & (sd <= 0)).sum()),
+                 skinPxUnderTheJawWithRedGreenBlueSummedUnder60=int(((col.sum(1) < 60) & (rest[:, 1] < -135)).sum()),
                  tubesUpper10mmPx=int(up.sum()), filesLowest10mmPx=int(lo_.sum()))
         if up.sum() and lo_.sum():
             mu, ml = col[up].mean(0), col[lo_].mean(0); r.update(tubesUpper10mmMeanRGB=[round(float(v), 1) for v in mu], filesLowest10mmMeanRGB=[round(float(v), 1) for v in ml],
@@ -184,13 +185,15 @@ def main():
         sdm = np.full(shp, np.nan); sdm[ys, xs] = sd
         line = np.array([np.nonzero((sdm[:-1, x] > 0) & (sdm[1:, x] <= 0))[0].min() if ((sdm[:-1, x] > 0) & (sdm[1:, x] <= 0)).any() else np.nan for x in range(shp[1])]); tn = teeth(line)   # the first row, from above, where paint turns to fill
         # the seam as the seat sees it: per column on the line, the lit luminance's step between the two px above and the two px under it (all four on the head's own skin)
-        st = []
+        st = []; stx = []
         for x in range(shp[1]):
             if np.isfinite(line[x]):
                 yl = int(line[x])
-                if yl - 1 >= 0 and yl + 3 < shp[0] and np.isfinite(sdm[yl - 1:yl + 4, x]).all(): st.append(abs(lum[yl - 1:yl + 1, x].mean() - lum[yl + 2:yl + 4, x].mean()))
-        st = np.array(st)
-        if len(st): r['stepAcrossTheLine'] = dict(columns=int(len(st)), median=round(float(np.median(st)), 1), q90=round(float(np.quantile(st, 0.9)), 1), most=round(float(st.max()), 1), columnsOver10Levels=int((st > 10).sum()), what='levels of 255, per column: the mean of the two px above the line less the mean of the two px under it')
+                if yl - 1 >= 0 and yl + 3 < shp[0] and np.isfinite(sdm[yl - 1:yl + 4, x]).all(): st.append(abs(lum[yl - 1:yl + 1, x].mean() - lum[yl + 2:yl + 4, x].mean())); stx.append(x)
+        st = np.array(st); run = 0; best = 0; last = None
+        for x_, v_ in zip(stx, st):                               # B1453 (2)(v): the longest run of columns side by side whose step is over 10 levels
+            run = (run + 1 if last is not None and x_ == last + 1 else 1) if v_ > 10 else 0; last = x_; best = max(best, run)
+        if len(st): r['stepAcrossTheLine'] = dict(columns=int(len(st)), median=round(float(np.median(st)), 1), q90=round(float(np.quantile(st, 0.9)), 1), most=round(float(st.max()), 1), columnsOver10Levels=int((st > 10).sum()), longestRunSideBySideOver10Levels=int(best), what='levels of 255, per column: the mean of the two px above the line less the mean of the two px under it')
         def worst(tt, axis0):
             i = int(np.argmax(tt)); return dict(px=round(float(tt[i]), 2), at=int(i + axis0), over1px=int((tt > 1).sum()))
         r.update(outlineAtTheViewersRight=dict(rows=int(np.isfinite(right).sum()), mostTooth=worst(tr_, y0)), outlineAtTheViewersLeft=dict(rows=int(np.isfinite(left).sum()), mostTooth=worst(tl_, y0)),
