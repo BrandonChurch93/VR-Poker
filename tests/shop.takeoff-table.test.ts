@@ -441,8 +441,8 @@ describe("the five rows of a full room, on the table's own answer (B1454, 1)", (
   // 2,480: on the felt, in no hand), and on 2,480 the second boombox and the camera by the floor, the head turned
   // away all night (the cap's own rule: the oldest orders unseen and unheld). THE MONEY: six prices paid, each once
   // (200 dollars); six orders handed over, each once (200 dollars by the menu); nothing held at the night's end
-  // and nothing given back; night_ended on 6,971 says 0 dollars; the game's own count of stacks holds on every tick.
-  it("(5) the keys lost, the third order of darts paid for with his last two stacks: Sal takes one dart off, the floor two orders, the darts are handed over by 2,708; six prices paid once each, six orders handed over once each, nothing held at the night's end and nothing given back: night_ended on 6,971 with 0 dollars", () => {
+  // and nothing given back; night_ended on 7,099 says 0 dollars; the game's own count of stacks holds on every tick.
+  it("(5) the keys lost, the third order of darts paid for with his last two stacks: Sal takes one dart off, the floor two orders, the darts are handed over by 2,708; six prices paid once each, six orders handed over once each, nothing held at the night's end and nothing given back: night_ended on 7,099 with 0 dollars", () => {
     type Row = { id: string; p: number[]; where: string; heldBy: unknown; data?: { bought?: string } };
     const rows = (w: World): Row[] => w.things.list as unknown as Row[];
     const dartOf = (w: World, uid: string) => rows(w).find((t) => t.data?.bought === uid && t.where !== "away");
@@ -497,8 +497,8 @@ describe("the five rows of a full room, on the table's own answer (B1454, 1)", (
       "1865 out_of_money",
       "1865 keys_offered",
       "1866 keys_staked",
-      "6560 keys_lost",
-      "6971 night_ended lost_keys_hand playerDollars 0 givenBack undefined",
+      "6688 keys_lost",
+      "7099 night_ended lost_keys_hand playerDollars 0 givenBack undefined",
     ]);
     expect(took.map((x) => x.split(" ").slice(1).join(" "))).toEqual(["left bought.4", "right bought.5"]);
     expect(took[1]).toBe("1652 right bought.5");
@@ -536,7 +536,7 @@ describe("the five rows of a full room, on the table's own answer (B1454, 1)", (
     expect(k.w.shop.card.dollars).toBe(0);
     expect(k.w.game.view!.seats.You.dollars).toBe(0);
     expect(k.unconserved).toEqual([]);
-    expect(k.end()).toBe(6680);
+    expect(k.end()).toBe(6808);
   }, 60_000);
 });
 

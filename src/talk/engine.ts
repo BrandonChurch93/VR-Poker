@@ -131,6 +131,8 @@ interface Play {
   event?: string;
   /** Asked on the tick its first line would begin: false, and it is dropped unsaid (Fire.startIf; B1421, 4). */
   startIf?: (view: TableView) => boolean;
+  /** Asked of each line on the tick it would begin: false, and that line is passed over unsaid (Fire.lineIf; B1454, 5). */
+  lineIf?: (lineId: string, at: { keysIn: boolean }) => boolean;
   /**
    * A moment of level 2 whose first line lands "cuts in" (kit/11-TALK.md, section 4, the last line under
    * Interruption; the lead's ruling B394, point 3): it goes before every other waiting moment of its level, so
@@ -304,6 +306,8 @@ export const createTalk = (options: TalkOptions): Talk => {
   let lastCauseOfMan = new Map<string, number>();
   let lastTriedCalm = -1;
   let antePaid = false;
+  /** The player's keys are past the line (keys.in) and the hand for them is not yet decided (B1454, 5). */
+  let keysIn = false;
 
   const resetNight = () => {
     saidTonight = new Set();
@@ -599,6 +603,7 @@ export const createTalk = (options: TalkOptions): Talk => {
       ...(fire.thing ? { thing: fire.thing } : {}),
       ...(fire.event ? { event: fire.event } : {}),
       ...(fire.startIf ? { startIf: fire.startIf } : {}),
+      ...(fire.lineIf ? { lineIf: fire.lineIf } : {}),
     };
     queue.push(play);
     return play;
@@ -902,6 +907,14 @@ export const createTalk = (options: TalkOptions): Talk => {
         drop(head, "not said: what it says is no longer true on the tick its first line would begin");
         continue;
       }
+      // B1454 (5): a line that no longer makes sense on the tick it would begin is passed over unsaid and the moment
+      // goes on from its next line; a line being said is not cut. With no line left and none said it is dropped whole.
+      if (head.lineIf && !head.lineIf(item.lineId, { keysIn })) {
+        reserved.delete(item.lineId);
+        head.idx++;
+        if (head.idx >= head.items.length && !head.started) drop(head, "not said: no line of it still makes sense on the tick it would begin");
+        continue;
+      }
       const main = mainVoice();
       if (item.actOnly) {
         if (main && head.started) return;
@@ -1037,6 +1050,7 @@ export const createTalk = (options: TalkOptions): Talk => {
   const before = (h: Happening) => {
     switch (h.kind) {
       case "night.start":
+        keysIn = false;
         nightNumber = h.nightNumber ?? memoryIn.nightsPlayed + 1;
         lastNightBust = h.lastNightBust ?? memoryIn.lastNightBust;
         resetNight();
@@ -1155,15 +1169,22 @@ export const createTalk = (options: TalkOptions): Talk => {
         timer("keys", G.keysHoldSeconds, "talk.keys_hold");
         break;
       case "keys.in":
+        keysIn = true;
+        cancel("keys");
+        break;
       case "keys.kept":
         cancel("keys");
         break;
       case "keys.lost":
+        keysIn = false;
+        bust = true;
+        break;
       case "player.broke":
         // The night ends with the player out of money, unless he wins the hand for the keys.
         bust = true;
         break;
       case "keys.won":
+        keysIn = false;
         bust = false;
         break;
       case "cards.seen":

@@ -93,6 +93,12 @@ export interface Fire {
    * dropped unsaid. A row's own test is asked when the thing happens; this one is asked when the words begin.
    */
   startIf?(view: TableView): boolean;
+  /**
+   * Asked of each line of the moment on the tick it would begin (the lead's ruling B1454, 5): false, and that line is
+   * passed over unsaid; the moment goes on from its next line, and is dropped whole when none is left and none was
+   * said. `keysIn`: the player's keys are past the line.
+   */
+  lineIf?(lineId: string, at: { keysIn: boolean }): boolean;
 }
 
 export interface TriggerRow {
@@ -177,6 +183,9 @@ const TRY = ["talk.try.shuffle", "talk.try.turn"];
 const AMOUNT = (momentId: string) => Number(/\$(\d+)/.exec(MOMENT.get(momentId)?.when ?? "")?.[1] ?? -1);
 
 // ---- parts A to E -----------------------------------------------------------------------------
+/** The lines of B12.m01 that make sense only while the keys are still his to put in (B1454, 5): the lead-in, the offer, the answer to it. */
+const B12_BEFORE_THE_STAKE: ReadonlySet<string> = new Set(["B12.04", "B12.05", "B12.06"]);
+
 const TABLE: TriggerRow[] = [
   // The night starts.
   row("E1.m01", ["night.start"], "It is the first night on this device", (c) => c.firstNight),
@@ -321,7 +330,14 @@ const TABLE: TriggerRow[] = [
   // B1427 (2): it belongs to the hand itself (kit/11-TALK.md, section 4): it goes ahead of the waiting moments of its
   // level (the words on buys), so that Sal's offer for the keys (B12.05) is said while the keys can still be put in.
   // It cuts no line that is being said.
-  row("B12.m01", ["player.broke"], "The player cannot pay the ante. It goes ahead of the other waiting moments of its level. Not begun when his dollars are over 0 at its first tick", () => ({ ahead: true, startIf: (v) => !((v.playerDollars?.() ?? 0) > 0) })),
+  // B1454 (5): Sal does not offer what is already staked (kit/02-SUBJECT.md line 95). Once the keys are past the line,
+  // B12.04 ("That's it? You're tapped?", the lead-in), B12.05 (the offer) and B12.06 (Donnie's answer to the offer) are
+  // not begun; a line being said is not cut; the moment goes on from B12.07 ("What's he drive?") and B12.08.
+  row("B12.m01", ["player.broke"], "The player cannot pay the ante. It goes ahead of the other waiting moments of its level. Not begun when his dollars are over 0 at its first tick. Once his keys are past the line it goes on from B12.07", () => ({
+    ahead: true,
+    startIf: (v) => !((v.playerDollars?.() ?? 0) > 0),
+    lineIf: (lineId, at) => !(at.keysIn && B12_BEFORE_THE_STAKE.has(lineId)),
+  })),
   row("B12.m02", ["keys.in"], "The player puts the keys past the line"),
   row("B12.m03", ["keys.won"], "The player wins the hand played for the keys"),
   row("B12.m04", ["keys.lost"], "The player loses the hand played for the keys"),

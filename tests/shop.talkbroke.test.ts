@@ -11,9 +11,20 @@
 //       dropped unsaid. With 0 dollars it is said.
 //   (2) B12.m01 belongs to the hand itself: it goes ahead of every waiting line on a buy, and it cuts no line that
 //       is being said. With four buys waiting, B12.05 is begun before half of the keys' hold time is gone.
+//   (3) THE PLAYER'S TIME TO ANSWER (the lead's B1454, 4): from B12.05's last word at least 480 ticks of the keys'
+//       hold are left, with four buys waiting. No line is cut for it.
+//   (4) SAL DOES NOT OFFER WHAT IS ALREADY STAKED (the lead's B1454, 5; kit/02-SUBJECT.md line 95): once the keys are
+//       past the line no line of B12.m01 that offers the hand for them, leads into the offer or answers it is
+//       begun; a line being said is not cut; the moment goes on from its first line that still makes sense.
+//       By the script's own words: B12.04 "That's it? You're tapped?" (Sal to the player: the question his keys have
+//       answered, and the lead-in to the offer) and B12.05 "Tell you what, those keys — put 'em in the middle, I
+//       deal you one more." (the offer) are Sal's; B12.06 "Pal, don't... do it. No, don't." (Donnie to the player)
+//       answers the offer. B12.07 "What's he drive?" (Vince to Donnie) is about the car and still makes sense with
+//       the keys on the felt; B12.08 "It's nice! It's... it runs." answers B12.07. So after the stake the moment
+//       goes on from B12.07.
 import { describe, expect, test } from "vitest";
 import { config } from "../src/core/config";
-import { MOMENT } from "../src/talk/data";
+import { LINE, MOMENT } from "../src/talk/data";
 import { createTalk } from "../src/talk/engine";
 import { firstNightMemory, type Happening, type Said, type TableView } from "../src/talk/facts";
 
@@ -112,6 +123,78 @@ describe("the words on a player who is out of money and the words on his buys (B
     // the words on the buys are still said, after it
     const buys = after.filter((s) => /^G\d\./.test(s.moment)).map((s) => s.moment);
     expect(buys.length, `lines begun: ${b.lines().join("; ")}`).toBeGreaterThanOrEqual(3);
-    console.log(`MEASURED four buys waiting, the player out on tick ${broke}: B12.04 begun ${after[0].tick - broke} ticks after, B12.05 ${(offer as Said).tick - broke} ticks after (the hold ${HOLD}); lines begun: ${b.lines().join("; ")}`);
+    // B1454 (4): the player's time to answer: what is left of the hold when the offer's last word is said
+    const left = broke + HOLD - (offer as Said).endTick;
+    expect(left, `B12.05 ends on tick ${(offer as Said).endTick}, the hold runs out on ${broke + HOLD}: ${left} ticks left`).toBeGreaterThanOrEqual(480);
+    console.log(`MEASURED four buys waiting, the player out on tick ${broke}: B12.04 begun ${after[0].tick - broke} ticks after, B12.05 ${(offer as Said).tick - broke} ticks after, its last word ${(offer as Said).endTick - broke} ticks after: ${left} ticks of the hold's ${HOLD} left; lines begun: ${b.lines().join("; ")}`);
+  });
+
+  test("the script's own words (B1454, 5): B12.05 is the offer for the keys, B12.06 answers it, B12.07 and B12.08 are about the car", () => {
+    expect([LINE.get("B12.04")?.speaker, LINE.get("B12.04")?.text]).toEqual(["Sal", "That's it? You're tapped?"]);
+    expect([LINE.get("B12.05")?.speaker, LINE.get("B12.05")?.text]).toEqual(["Sal", "Tell you what, those keys — put 'em in the middle, I deal you one more."]);
+    expect([LINE.get("B12.06")?.speaker, LINE.get("B12.06")?.text]).toEqual(["Donnie", "Pal, don't... do it. No, don't."]);
+    expect([LINE.get("B12.07")?.speaker, LINE.get("B12.07")?.text]).toEqual(["Vince", "What's he drive?"]);
+    expect([LINE.get("B12.08")?.speaker, LINE.get("B12.08")?.text]).toEqual(["Donnie", "It's nice! It's... it runs."]);
+    expect(MOMENT.get("B12.m01")?.entries.map((e) => e.id)).toEqual(["B12.04", "B12.05", "B12.06", "B12.07", "B12.08"]);
+  });
+
+  test("the keys kept in his pocket: all five lines of B12.m01 are said in their order", () => {
+    const b = bench();
+    b.tell("player.broke");
+    b.tell("keys.offer");
+    b.run(HOLD);
+    b.settle();
+    expect(b.said.filter((s) => s.what === "line" && s.moment === "B12.m01").map((s) => s.lineId), `lines begun: ${b.lines().join("; ")}`).toEqual(["B12.04", "B12.05", "B12.06", "B12.07", "B12.08"]);
+  });
+
+  test("the keys put in on the tick after they are offered, four buys waiting (B1454, 5): B12.04, B12.05 and B12.06 are not begun; the moment goes on from B12.07 \"What's he drive?\" and B12.08, and no line is cut", () => {
+    const b = fourBuysWaiting();
+    const before = b.lines().length;
+    b.table.dollars = 0;
+    const broke = b.tick();
+    b.tell("player.broke");
+    b.tell("keys.offer");
+    b.run(1);
+    b.tell("keys.in");
+    b.run(HOLD);
+    b.settle();
+    const after = b.said.filter((s) => s.what === "line").slice(before);
+    console.log(`MEASURED the keys in on the tick after the offer (out on tick ${broke}): lines begun after it: ${after.map((s) => `${s.tick} ${s.moment} ${s.lineId}`).join("; ")}`);
+    expect(after.filter((s) => s.moment === "B12.m01").map((s) => s.lineId), "the lines of B12.m01 begun after the stake").toEqual(["B12.07", "B12.08"]);
+    expect(b.said.filter((s) => s.what === "stop").map((s) => `${s.lineId} ${s.tick}`), "lines cut").toEqual([]);
+    // the words on the keys going in are still said
+    expect(b.line("B12.09"), "B12.09, on the keys going in").toBeTruthy();
+  });
+
+  test("the keys put in while Sal's offer is being said (B1454, 5): B12.05 is said to its end, B12.06 is not begun, the moment goes on from B12.07", () => {
+    const b = bench();
+    b.tell("player.broke");
+    b.tell("keys.offer");
+    for (let i = 0; i < HOLD && !b.line("B12.05"); i++) b.run(1);
+    const offer = b.line("B12.05") as Said;
+    expect(offer, "B12.05 is begun").toBeTruthy();
+    b.run(10);
+    expect(offer.endTick, "B12.05 is being said").toBeGreaterThan(b.tick());
+    b.tell("keys.in");
+    b.run(HOLD);
+    b.settle();
+    expect(b.said.filter((s) => s.what === "line" && s.moment === "B12.m01").map((s) => s.lineId), `lines begun: ${b.lines().join("; ")}`).toEqual(["B12.04", "B12.05", "B12.07", "B12.08"]);
+    expect(b.said.filter((s) => s.what === "stop").map((s) => `${s.lineId} ${s.tick}`), "lines cut").toEqual([]);
+    const next = b.line("B12.07") as Said;
+    expect(next.tick, "B12.07 begins once the offer has ended").toBeGreaterThanOrEqual(offer.endTick);
+  });
+
+  test("the keys put in after Donnie's answer has begun: nothing of the moment is passed over", () => {
+    const b = bench();
+    b.tell("player.broke");
+    b.tell("keys.offer");
+    for (let i = 0; i < HOLD && !b.line("B12.06"); i++) b.run(1);
+    expect(b.line("B12.06"), "B12.06 is begun").toBeTruthy();
+    b.run(2);
+    b.tell("keys.in");
+    b.run(HOLD);
+    b.settle();
+    expect(b.said.filter((s) => s.what === "line" && s.moment === "B12.m01").map((s) => s.lineId), `lines begun: ${b.lines().join("; ")}`).toEqual(["B12.04", "B12.05", "B12.06", "B12.07", "B12.08"]);
+    expect(b.said.filter((s) => s.what === "stop").map((s) => `${s.lineId} ${s.tick}`), "lines cut").toEqual([]);
   });
 });
