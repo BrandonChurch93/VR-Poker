@@ -1,0 +1,262 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_strands.py",
+ "head": "vince-head.rough.glb",
+ "headSha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+ "headBytes": 3454320,
+ "box": "-100,80,-40,100,160,100",
+ "seed": 11,
+ "only": null,
+ "flatNormal": false,
+ "rowsInTheBox": {
+  "all": 326,
+  "allHair": 115,
+  "hairAndSkin": 40,
+  "allSkin": 171,
+  "stretched_allHair": 32,
+  "stretched_allSkin": 19
+ },
+ "texelsUnderThem": 23184,
+ "picture": 1024,
+ "hairsDarkColour": [
+  39.0,
+  26.0,
+  38.0
+ ],
+ "skinsMiddleColour": [
+  233.0,
+  152.0,
+  138.0
+ ],
+ "hairAndSkinRows": {
+  "n": 40,
+  "rowNumbersInTheHeadsDraw": [
+   1693,
+   1715,
+   1716,
+   1723,
+   1741,
+   1757,
+   1760,
+   1765,
+   1766,
+   1865,
+   1866,
+   1880,
+   4293,
+   4313,
+   4331,
+   4347,
+   4353,
+   4354,
+   4356,
+   4357,
+   4358,
+   4360,
+   4361,
+   4377,
+   4378,
+   4412,
+   4413,
+   4415,
+   4419,
+   4422,
+   4423,
+   4429,
+   4430,
+   4439,
+   4442,
+   4782,
+   4783,
+   4794,
+   4795,
+   4802
+  ],
+  "areaMm2_ofEach": [
+   64.6,
+   142.6,
+   105.4,
+   74.2,
+   24.0,
+   45.1,
+   110.8,
+   100.6,
+   19.3,
+   55.6,
+   54.8,
+   30.4,
+   19.0,
+   22.2,
+   124.1,
+   90.9,
+   36.0,
+   30.7,
+   61.3,
+   30.8,
+   46.9,
+   19.9,
+   23.4,
+   20.4,
+   23.1,
+   20.8,
+   131.0,
+   141.2,
+   115.2,
+   135.2,
+   138.8,
+   60.9,
+   59.8,
+   87.6,
+   56.2,
+   95.7,
+   135.5,
+   70.7,
+   42.2,
+   105.6
+  ],
+  "areaMm2_least_middle_most": [
+   19.0,
+   60.34,
+   142.59
+  ],
+  "areaMm2_sum": 2772.5,
+  "longestSideMm_least_middle_most": [
+   8.73,
+   17.46,
+   27.14
+  ],
+  "hairTexels": 581,
+  "skinSideTexels": 600,
+  "hairTexelsAMm2": 0.21,
+  "hairTexels_meanOfRgb_middle_spread": [
+   33.7,
+   6.1
+  ],
+  "angleOfItsFaceToTheNearestAllSkinRowsDeg_least_middle_most": [
+   0.54,
+   11.09,
+   46.67
+  ],
+  "angleOfItsFaceToTheNearestAllHairRowsDeg_least_middle_most": [
+   19.1,
+   36.51,
+   57.9
+  ],
+  "facesUpwardPart_least_middle_most": [
+   0.06,
+   0.47,
+   0.7
+  ],
+  "theSixLargest_areaMm2_angleToSkinDeg_angleToHairDeg": [
+   [
+    142.6,
+    1.1,
+    20.3
+   ],
+   [
+    141.2,
+    15.1,
+    43.7
+   ],
+   [
+    138.8,
+    6.7,
+    37.6
+   ],
+   [
+    135.5,
+    14.8,
+    37.4
+   ],
+   [
+    135.2,
+    6.5,
+    34.2
+   ],
+   [
+    131.0,
+    9.0,
+    40.6
+   ]
+  ]
+ },
+ "stretchedAllHairRows": {
+  "n": 32,
+  "areaMm2_least_middle_most": [
+   38.89,
+   117.61,
+   555.97
+  ],
+  "areaMm2_sum": 5015.7,
+  "texels": 1098,
+  "texels_meanOfRgb_middle_spread": [
+   36.3,
+   44.7
+  ],
+  "paleTexels": 291
+ },
+ "strands": {
+  "n": 181,
+  "over_s_mm": [
+   -131.6,
+   130.7
+  ],
+  "roundsMiddleDistanceMm": 100.7,
+  "lengthsMm_least_middle_most": [
+   0.8,
+   1.73,
+   4.47
+  ]
+ },
+ "normalPicture": {
+  "name": "his_normal",
+  "size": 1024,
+  "format": "PNG",
+  "bytesWas": 1116429,
+  "bytesNow": 1115816,
+  "texelsWritten": 581
+ },
+ "texels": {
+  "hairTexelsPaleMadeDark": 0,
+  "hairTexelsDarkGivenAStrandsTone": 0,
+  "skinSideTexelsGivenASkinColour": 0,
+  "wedge": "fade",
+  "hairTexelsOfHairAndSkinRows": 581,
+  "fade": {
+   "overMm_least_most": [
+    0.53,
+    1.49
+   ],
+   "aNewLengthEveryMmRoundTheHead": 2.5,
+   "texelsWhollyHair": 89,
+   "texelsBetween": 492,
+   "texelsWhollySkin": 0,
+   "distanceToTheSkinsTexelsMm_least_middle_most": [
+    0.48,
+    3.99,
+    22.71
+   ],
+   "newColours_meanOfRgb_middle_spread": [
+    77.0,
+    35.8
+   ]
+  },
+  "wedgeNormalTexels": "skinAll",
+  "skinSideTexelsUnderAStrandTip": 0
+ },
+ "texelsAMm_skinSideUnderTips_middle": null,
+ "colourPicture": {
+  "name": "his_colour",
+  "size": 1024,
+  "format": "JPEG, the picture's own tables",
+  "bytesWas": 109081,
+  "bytesNow": 107336,
+  "texelsWritten": 581
+ },
+ "out": "f1.rough.glb",
+ "outSha256": "b4c5080c4f7ca7d9da6d55b77d41301bfaf2b54198c03534b67f0b8c91dad4a5",
+ "outBytes": 3451956,
+ "everyOldPointRowAndUnwrappingAsBefore": true,
+ "shapesOfTheOldPointsAsBefore": true,
+ "pointsAfter": 7298,
+ "rowsAfter": 12646
+}
