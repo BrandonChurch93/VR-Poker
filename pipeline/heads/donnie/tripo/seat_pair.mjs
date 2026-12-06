@@ -4,7 +4,7 @@
 //
 //   node pipeline/heads/donnie/tripo/seat_pair.mjs --root CHECKOUT --tier film|rough --heads before=a.glb,after=b.glb [--his /tmp/copy.glb]
 //        [--his-cut cut.json] --faces '{"rest":{},"blink":{"eyeBlinkLeft":1,"eyeBlinkRight":1}}' --out DIR [--px 960] [--place x,y,z] [--aim x,y,z] [--fov 17]
-//        [--format W,H] [--no-eye-point]
+//        [--format W,H] [--no-eye-point] [--eyes-at-rest]
 //
 // The page is the checkout's own (vite, ?mode=capture&tier=T&preset=hand.before-draw, the take of the config's seed, frame 33). For each head
 // of --heads the page's own request for /assets/men/donnie-head.T.glb is answered with that file's bytes, so the game's own loader, materials
@@ -18,6 +18,10 @@
 // mirror point of the bulb on the built eyeballs (src/world/lights.ts, lightGroups.lamp.eyesPoint of config/look.json) is drawn with a
 // strength of nothing, in this tool's copy of the page only (no file of the checkout changes); the record says so. For the pair with and
 // without the point (B1230 (5) (v)).
+// --eyes-at-rest: the turn the game's look gives the two eyeballs at that frame is dropped while the still is drawn (src/faces/head.ts sets
+// each ball to its rest turn times the look's; the look's part is left out), so the balls stand as the file has them, as his file's painted
+// eyes do. Each record carries the turn of each ball from its node's own axes as it was drawn, in degrees.
+// The page server is started with --bypass-lock so a film run and a rough run can stand in one checkout at the same time.
 // The pictures carry no words. A .record.json beside each names the checkout's commit and how many files differ from it, the files' sha256,
 // the camera, the face, and the lights the scene holds (kind, strength, colour, place), read from the scene itself.
 import { spawn, execSync } from "node:child_process";
@@ -38,6 +42,7 @@ const aim = three(flag("aim", "0.827,1.260,0.0"));
 const fov = Number(flag("fov", "17"));
 const format = flag("format", null) ? flag("format", null).split(",").map(Number) : null;
 const noEyePoint = process.argv.includes("--no-eye-point");
+const eyesAtRest = process.argv.includes("--eyes-at-rest");
 const faces = JSON.parse(flag("faces", '{"rest":{}}'));
 const heads = Object.fromEntries((flag("heads", "") || "").split(",").filter(Boolean).map((s) => { const i = s.indexOf("="); return [s.slice(0, i), path.resolve(s.slice(i + 1))]; }));
 const his = flag("his", null);
@@ -60,7 +65,7 @@ const staticSrv = http.createServer((req, res) => {
   fs.createReadStream(his).pipe(res);
 });
 await new Promise((r) => staticSrv.listen(STATIC, "127.0.0.1", r));
-const srv = spawn("npx", ["vite", "--port", String(VITE), "--strictPort"], { cwd: root, stdio: "ignore", detached: true });
+const srv = spawn("npx", ["vite", "--port", String(VITE), "--strictPort", "--bypass-lock"], { cwd: root, stdio: "ignore", detached: true });
 const stop = () => { try { process.kill(-srv.pid); } catch { /* gone */ } staticSrv.close(); };
 for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${VITE}/`); break; } catch { await new Promise((r) => setTimeout(r, 500)); } }
 const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
@@ -107,19 +112,23 @@ try {
     const { ctx, page, errors, served } = await open(file);
     const lights = await lightsOf(page);
     for (const [fname, shapes] of Object.entries(faces)) {
-      const r = await page.evaluate(({ shapes }) => {
+      const r = await page.evaluate(({ shapes, eyesAtRest }) => {
         const mount = window.__WORLD_ROOT.getObjectByName("donnie_head_mount"); if (!mount) throw new Error("no donnie_head_mount");
+        const balls = ["eyeball_L", "eyeball_R"].map((n) => mount.getObjectByName(n)).filter(Boolean);
+        if (eyesAtRest) for (const b of balls) b.quaternion.multiply = function () { return this; };
         const meshes = []; mount.traverse((o) => { if (o.isMesh && o.visible) meshes.push(o); });
         const kept = meshes.map((m) => (m.morphTargetInfluences ? m.morphTargetInfluences.slice() : null)); const set = {}; const names = new Set();
         for (const m of meshes) if (m.morphTargetDictionary) for (const [k, i] of Object.entries(m.morphTargetDictionary)) { names.add(k); m.morphTargetInfluences[i] = shapes[k] ?? 0; if (shapes[k]) set[k] = (set[k] ?? 0) + 1; }
         const real = meshes.map((m) => m.morphTargetInfluences);
         meshes.forEach((m) => { if (m.morphTargetInfluences) m.morphTargetInfluences = new Proxy(m.morphTargetInfluences, { set: () => true }); });
         const url = window.vrPoker.still("eyes", 33);
+        const T = window.__THREE_REF; const ballsTurnDeg = {};
+        for (const b of balls) { const f = new T.Vector3(0, 0, 1).applyQuaternion(b.quaternion); ballsTurnDeg[b.name] = { toHisLeft: +((Math.atan2(f.x, f.z) * 180) / Math.PI).toFixed(2), up: +((Math.asin(f.y) * 180) / Math.PI).toFixed(2) }; if (eyesAtRest) delete b.quaternion.multiply; }
         meshes.forEach((m, i) => { m.morphTargetInfluences = real[i]; if (kept[i]) for (let k = 0; k < kept[i].length; k++) m.morphTargetInfluences[k] = kept[i][k]; });
-        return { url, draws: meshes.map((m) => m.name), drawsThatTookEachShape: set, shapeNamesOnTheHead: names.size, askedAndNotOnTheHead: Object.keys(shapes).filter((k) => shapes[k] && !names.has(k)) };
-      }, { shapes });
+        return { url, ballsTurnDeg, draws: meshes.map((m) => m.name), drawsThatTookEachShape: set, shapeNamesOnTheHead: names.size, askedAndNotOnTheHead: Object.keys(shapes).filter((k) => shapes[k] && !names.has(k)) };
+      }, { shapes, eyesAtRest });
       const f = `${out}/${name}.${tier}.${fname}.png`; fs.writeFileSync(f, pngOf(r.url));
-      record(f, { head: { file, sha256: sha(file), bytes: fs.statSync(file).size, howItStands: "answered to the page's own request for /assets/men/donnie-head." + tier + ".glb", timesAsked: served }, face: { name: fname, shapes }, draws: r.draws, drawsThatTookEachShape: r.drawsThatTookEachShape, shapeNamesOnTheHead: r.shapeNamesOnTheHead, askedAndNotOnTheHead: r.askedAndNotOnTheHead, lights, pageErrors: errors });
+      record(f, { head: { file, sha256: sha(file), bytes: fs.statSync(file).size, howItStands: "answered to the page's own request for /assets/men/donnie-head." + tier + ".glb", timesAsked: served }, face: { name: fname, shapes }, eyeballs: { look: eyesAtRest ? "the game's look dropped for the still: the balls as the file has them" : "as the game's look turns them at that frame", turnFromTheNodesOwnAxesDeg: r.ballsTurnDeg }, draws: r.draws, drawsThatTookEachShape: r.drawsThatTookEachShape, shapeNamesOnTheHead: r.shapeNamesOnTheHead, askedAndNotOnTheHead: r.askedAndNotOnTheHead, lights, pageErrors: errors });
       console.log(JSON.stringify({ wrote: f, shapes, took: r.drawsThatTookEachShape, lacks: r.askedAndNotOnTheHead, errors: errors.length }));
     }
     await ctx.close();
