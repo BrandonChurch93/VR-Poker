@@ -1,0 +1,338 @@
+{
+ "tool": "ear_in_head.py",
+ "tier": "rough",
+ "head": "sal-head.rough.glb",
+ "headSha256": "bfcd5528bb125a001853b35ec110ae4e92db2661955c1a27e2e597faa1730d0c",
+ "out": "sal-head.rough.ears.bound.glb",
+ "outSha256": "93dc851fa1c9422046906bd87b1dba7e46b576abf04e93895187234efc8b4fc4",
+ "bytes": {
+  "before": 3403252,
+  "after": 3673072,
+  "more": 269820
+ },
+ "draws": {
+  "what": "the file's primitives (a draw each), counted before and after",
+  "before": 5,
+  "after": 5,
+  "more": 0
+ },
+ "pictures": {
+  "before": 6,
+  "after": 6
+ },
+ "headMesh": {
+  "pointsBefore": 7899,
+  "trianglesBefore": 14746,
+  "trianglesTakenOut": 194,
+  "trianglesOfTheCutLeftInBecauseThePieceDoesNotCoverThem": 18,
+  "pointsTakenOut": 71,
+  "earPointsAdded": 739,
+  "earTrianglesAdded": 1303,
+  "pointsAfter": 8567,
+  "trianglesAfter": 15855,
+  "shapeRowsBefore": 115340,
+  "shapeRowsAfter": 120888
+ },
+ "tileAt": [
+  0,
+  1024
+ ],
+ "picturesMadeTallerForTheTile": true,
+ "everyPointsVTimes": 0.8,
+ "picturesOfTheHead": {
+  "colour": {
+   "kind": "image/jpeg",
+   "px": [
+    1024,
+    1024
+   ],
+   "pxAfter": [
+    1024,
+    1280
+   ],
+   "tileAtPx": [
+    0,
+    1024
+   ],
+   "tilePx": [
+    1024,
+    256
+   ],
+   "bytesBefore": 159068,
+   "bytesAfter": 176664,
+   "bytesOfTheSamePictureWrittenAgainUnchanged": 159122,
+   "texelsLaidIn": 100419,
+   "texelsThereThatWereNotTheFillBefore": 0,
+   "laidTexelsAfterTheWritingPartFromTheTile_mean_most": [
+    1.26,
+    37
+   ]
+  },
+  "normal": {
+   "kind": "image/png",
+   "px": [
+    1024,
+    1024
+   ],
+   "pxAfter": [
+    1024,
+    1280
+   ],
+   "tileAtPx": [
+    0,
+    1024
+   ],
+   "tilePx": [
+    1024,
+    256
+   ],
+   "bytesBefore": 768311,
+   "bytesAfter": 908608,
+   "bytesOfTheSamePictureWrittenAgainUnchanged": 768311,
+   "texelsLaidIn": 100419,
+   "texelsThereThatWereNotTheFillBefore": 0,
+   "laidTexelsAfterTheWritingPartFromTheTile_mean_most": [
+    0.0,
+    0
+   ]
+  }
+ },
+ "follow": {
+  "how": "bound",
+  "otherRowsOfTheHeadsPointsCarried": {},
+  "theHeadsWeldedPointsSetOnHisSurface": {
+   "pairs": 30,
+   "headPointsMoved": 15,
+   "ofThoseTwinsAtTheSamePlace": 4,
+   "theirMoveMm_mean_most": [
+    0.744,
+    5.333
+   ]
+  },
+  "leastMoveWrittenM": 2e-05,
+  "shapes": 68,
+  "welded": {
+   "earPointsWelded": 30,
+   "theHeadsEdgePointsTheyStandOn": 30,
+   "weldedEarPointsWhoseHeadPointWentWithTheTrianglesTakenOut": 1,
+   "readBackFromTheFileWritten": {
+    "mostApartAtRestM": 0.0,
+    "mostApartInAnyShapeM": 0.0,
+    "normalsMostApart": 0.0
+   }
+  },
+  "theHolesLoopPointsOnTheSkinNotWelded": 14,
+  "theHeadsPointsTakenOut": 71,
+  "still": {
+   "what": "the ears do not move; the skin at the seam does: the seam parts by the skin's move there",
+   "mostMoveOfALoopPointInOneShapeAtFullMm": 3.24,
+   "inTheShape": "jawForward",
+   "ofThatAcrossTheSkinMm": 2.934,
+   "shapesInWhichALoopPointMovesOver0_1Mm": 22,
+   "over0_3Mm": 21,
+   "theEightShapesThatMoveTheSeamMost": [
+    {
+     "shape": "jawForward",
+     "mostMm": 3.24,
+     "mostAcrossTheSkinMm": 2.934
+    },
+    {
+     "shape": "viseme_aa",
+     "mostMm": 1.545,
+     "mostAcrossTheSkinMm": 1.411
+    },
+    {
+     "shape": "jawLeft",
+     "mostMm": 1.419,
+     "mostAcrossTheSkinMm": 1.419
+    },
+    {
+     "shape": "mouthStretchRight",
+     "mostMm": 1.147,
+     "mostAcrossTheSkinMm": 0.321
+    },
+    {
+     "shape": "viseme_E",
+     "mostMm": 1.062,
+     "mostAcrossTheSkinMm": 0.742
+    },
+    {
+     "shape": "jawRight",
+     "mostMm": 1.06,
+     "mostAcrossTheSkinMm": 1.056
+    },
+    {
+     "shape": "viseme_O",
+     "mostMm": 0.959,
+     "mostAcrossTheSkinMm": 0.941
+    },
+    {
+     "shape": "viseme_I",
+     "mostMm": 0.822,
+     "mostAcrossTheSkinMm": 0.362
+    }
+   ],
+   "mostMoveOfAPointTakenOutMm": 4.76
+  },
+  "bound": {
+   "what": "each ear point takes the move of the nearest place on the skin of the head as it came (that triangle's three points, weighed by the place)",
+   "rowsWritten": 5897,
+   "bytesOfThoseRows": 82558,
+   "earPointsToThatSkinMm_mean_most": [
+    6.153,
+    31.967
+   ],
+   "mostMoveOfAnEarPointMm": 5.726,
+   "earPointsThatMoveInSomeShape": 428,
+   "ofEarPoints": 739
+  },
+  "theHolesEdgeToThePiece": {
+   "what": "each point of the hole's edge that lies on his skin and is NOT welded (the run's ends and short runs, at his hair), to the piece's surface under it, one shape at full: how much more than at rest (mm, the most over the points)",
+   "atRestMm_mean_most": [
+    0.242,
+    2.19
+   ],
+   "shapesRead": 22,
+   "boundMostMm": 0.733,
+   "boundInTheShape": "jawForward",
+   "stillMostMm": 2.78,
+   "stillInTheShape": "jawForward",
+   "shapesOver0_1Mm": {
+    "bound": 7,
+    "still": 18
+   },
+   "eachShape": [
+    {
+     "shape": "jawForward",
+     "boundMm": 0.733,
+     "stillMm": 2.78
+    },
+    {
+     "shape": "viseme_aa",
+     "boundMm": 0.23,
+     "stillMm": 1.545
+    },
+    {
+     "shape": "mouthStretchRight",
+     "boundMm": 0.0,
+     "stillMm": 1.147
+    },
+    {
+     "shape": "viseme_E",
+     "boundMm": 0.152,
+     "stillMm": 1.062
+    },
+    {
+     "shape": "viseme_O",
+     "boundMm": 0.178,
+     "stillMm": 0.837
+    },
+    {
+     "shape": "viseme_I",
+     "boundMm": 0.117,
+     "stillMm": 0.822
+    },
+    {
+     "shape": "viseme_kk",
+     "boundMm": 0.0,
+     "stillMm": 0.732
+    },
+    {
+     "shape": "viseme_SS",
+     "boundMm": 0.008,
+     "stillMm": 0.597
+    },
+    {
+     "shape": "mouthPucker",
+     "boundMm": 0.031,
+     "stillMm": 0.551
+    },
+    {
+     "shape": "jawLeft",
+     "boundMm": 0.218,
+     "stillMm": 0.511
+    },
+    {
+     "shape": "mouthFunnel",
+     "boundMm": 0.045,
+     "stillMm": 0.509
+    },
+    {
+     "shape": "viseme_TH",
+     "boundMm": 0.0,
+     "stillMm": 0.463
+    },
+    {
+     "shape": "viseme_FF",
+     "boundMm": 0.0,
+     "stillMm": 0.433
+    },
+    {
+     "shape": "viseme_U",
+     "boundMm": 0.009,
+     "stillMm": 0.419
+    },
+    {
+     "shape": "jawRight",
+     "boundMm": 0.262,
+     "stillMm": 0.368
+    },
+    {
+     "shape": "viseme_DD",
+     "boundMm": 0.0,
+     "stillMm": 0.36
+    },
+    {
+     "shape": "mouthLeft",
+     "boundMm": 0.082,
+     "stillMm": 0.319
+    },
+    {
+     "shape": "viseme_RR",
+     "boundMm": 0.017,
+     "stillMm": 0.215
+    },
+    {
+     "shape": "mouthRight",
+     "boundMm": 0.079,
+     "stillMm": 0.0
+    },
+    {
+     "shape": "mouthStretchLeft",
+     "boundMm": 0.041,
+     "stillMm": 0.0
+    },
+    {
+     "shape": "cheekPuff",
+     "boundMm": 0.0,
+     "stillMm": 0.0
+    },
+    {
+     "shape": "viseme_CH",
+     "boundMm": 0.017,
+     "stillMm": 0.0
+    }
+   ]
+  },
+  "theLaugh": {
+   "mix": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0
+   },
+   "mostMoveOfAPointTakenOutMm": 0.0,
+   "mostMoveOfAHolesEdgePointMm": 0.0,
+   "mostMoveOfAnEarPointBoundMm": 0.0,
+   "holesEdgeToThePieceAtRestMm_mean_most": [
+    0.242,
+    2.19
+   ],
+   "holesEdgeToThePieceMoreThanAtRest_bound_most_mm": 0.0,
+   "holesEdgeToThePieceMoreThanAtRest_still_most_mm": 0.0
+  }
+ }
+}

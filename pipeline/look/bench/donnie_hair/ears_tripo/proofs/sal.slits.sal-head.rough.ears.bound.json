@@ -1,0 +1,246 @@
+{
+ "file": "sal-head.rough.ears.bound.glb",
+ "box_zy_mm": [
+  -152.0,
+  -98.0,
+  -62.0,
+  14.0
+ ],
+ "dotsAMm": 10.0,
+ "sides": {
+  "hisLeft yaw 0": {
+   "shutInPlaces": 5,
+   "theirAreaMm2": 29.11,
+   "theLargest": [
+    {
+     "mm2": 21.69,
+     "y": -89.2,
+     "acrossMm": -15.1
+    },
+    {
+     "mm2": 3.37,
+     "y": -81.8,
+     "acrossMm": 28.4
+    },
+    {
+     "mm2": 2.86,
+     "y": 6.0,
+     "acrossMm": 26.6
+    },
+    {
+     "mm2": 0.89,
+     "y": -30.2,
+     "acrossMm": 37.1
+    },
+    {
+     "mm2": 0.3,
+     "y": 3.1,
+     "acrossMm": 28.9
+    }
+   ]
+  },
+  "hisLeft yaw -35": {
+   "shutInPlaces": 2,
+   "theirAreaMm2": 32.2,
+   "theLargest": [
+    {
+     "mm2": 23.53,
+     "y": -89.2,
+     "acrossMm": 35.1
+    },
+    {
+     "mm2": 8.67,
+     "y": -42.3,
+     "acrossMm": 0.2
+    }
+   ]
+  },
+  "hisLeft yaw 35": {
+   "shutInPlaces": 4,
+   "theirAreaMm2": 8.05,
+   "theLargest": [
+    {
+     "mm2": 5.51,
+     "y": 4.6,
+     "acrossMm": -31.1
+    },
+    {
+     "mm2": 1.7,
+     "y": -82.0,
+     "acrossMm": -28.5
+    },
+    {
+     "mm2": 0.78,
+     "y": -30.2,
+     "acrossMm": -22.3
+    },
+    {
+     "mm2": 0.06,
+     "y": -78.2,
+     "acrossMm": -28.1
+    }
+   ]
+  },
+  "hisLeft yaw 14": {
+   "shutInPlaces": 5,
+   "theirAreaMm2": 26.77,
+   "theLargest": [
+    {
+     "mm2": 18.64,
+     "y": -89.2,
+     "acrossMm": -34.6
+    },
+    {
+     "mm2": 4.23,
+     "y": 5.2,
+     "acrossMm": 3.8
+    },
+    {
+     "mm2": 2.97,
+     "y": -81.9,
+     "acrossMm": 5.7
+    },
+    {
+     "mm2": 0.89,
+     "y": -30.2,
+     "acrossMm": 13.8
+    },
+    {
+     "mm2": 0.04,
+     "y": -77.8,
+     "acrossMm": 6.6
+    }
+   ]
+  },
+  "hisLeft yaw 44": {
+   "shutInPlaces": 2,
+   "theirAreaMm2": 1.98,
+   "theLargest": [
+    {
+     "mm2": 1.32,
+     "y": -81.5,
+     "acrossMm": -42.2
+    },
+    {
+     "mm2": 0.66,
+     "y": -30.2,
+     "acrossMm": -37.0
+    }
+   ]
+  },
+  "hisLeft yaw 74": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  },
+  "hisRight yaw 0": {
+   "shutInPlaces": 5,
+   "theirAreaMm2": 53.75,
+   "theLargest": [
+    {
+     "mm2": 33.63,
+     "y": -89.9,
+     "acrossMm": 20.9
+    },
+    {
+     "mm2": 19.43,
+     "y": -89.7,
+     "acrossMm": -4.7
+    },
+    {
+     "mm2": 0.59,
+     "y": -9.9,
+     "acrossMm": 31.1
+    },
+    {
+     "mm2": 0.06,
+     "y": -76.2,
+     "acrossMm": 31.2
+    },
+    {
+     "mm2": 0.04,
+     "y": -76.0,
+     "acrossMm": 30.8
+    }
+   ]
+  },
+  "hisRight yaw -35": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  },
+  "hisRight yaw 35": {
+   "shutInPlaces": 3,
+   "theirAreaMm2": 25.16,
+   "theLargest": [
+    {
+     "mm2": 24.88,
+     "y": -90.0,
+     "acrossMm": -35.7
+    },
+    {
+     "mm2": 0.19,
+     "y": -10.0,
+     "acrossMm": -29.2
+    },
+    {
+     "mm2": 0.09,
+     "y": -76.2,
+     "acrossMm": -27.4
+    }
+   ]
+  },
+  "hisRight yaw 14": {
+   "shutInPlaces": 5,
+   "theirAreaMm2": 48.64,
+   "theLargest": [
+    {
+     "mm2": 31.59,
+     "y": -89.9,
+     "acrossMm": -2.0
+    },
+    {
+     "mm2": 16.57,
+     "y": -89.7,
+     "acrossMm": -24.5
+    },
+    {
+     "mm2": 0.38,
+     "y": -10.0,
+     "acrossMm": 7.2
+    },
+    {
+     "mm2": 0.06,
+     "y": -76.2,
+     "acrossMm": 8.0
+    },
+    {
+     "mm2": 0.04,
+     "y": -76.0,
+     "acrossMm": 7.6
+    }
+   ]
+  },
+  "hisRight yaw 44": {
+   "shutInPlaces": 2,
+   "theirAreaMm2": 0.1,
+   "theLargest": [
+    {
+     "mm2": 0.05,
+     "y": -10.0,
+     "acrossMm": -43.8
+    },
+    {
+     "mm2": 0.05,
+     "y": -76.2,
+     "acrossMm": -41.6
+    }
+   ]
+  },
+  "hisRight yaw 74": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  }
+ }
+}

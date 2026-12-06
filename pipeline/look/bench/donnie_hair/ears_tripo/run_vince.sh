@@ -44,3 +44,19 @@ if [ -n "$B1248" ]; then
   python3 -B $T/ear_hand.py --name vince --tier rough --work $W --ears $O/vince_ears.rough.npz --head $H/vince-head.rough.glb --frames $F --key vince.rough --out ${HAND:-/tmp/earp/hand/vince}
 fi
 
+# ---- B1272 (3) (after 8:14 PM MT, Dec 5): the FILM piece again, the same mend, on merge 4's film file. Run with B1272=1.
+if [ -n "$B1272" ]; then
+  HM="--his /tmp/tripo/vince --hairKept pipeline/look/bench/donnie_hair/tripo/vince.hair.kept.npz"; HF=$H/vince-head.film.glb
+  python3 -B $T/ear_shards.py --head $HF --tier film --work $W $HM --json $O/vince.ears.shards.film.before.json
+  python3 -c "import json,numpy as np; d=json.load(open('$T/proofs/vince.also_go.film.json')); np.savez('$W/also_go.film.npz', hisLeft=np.array(d['hisLeft']), hisRight=np.array(d['hisRight']))"
+  python3 -B $T/ear_cut.py $CUT --key vince.film --head $HF --tier film --onSkin 0.3 --margin 7 --alsoGo $W/also_go.film.npz
+  $B --cut $W/ear_cut.film.hisLeft.npz --side 1 --triangles 1400 --leastEdge 1.5 --splitY half --weldPast 5 --samePlace 1 --weldBridge 1 --twin 1 --head $HF --out $W/ear_low.film.hisLeft.npz
+  $B --cut $W/ear_cut.film.hisRight.npz --side -1 --triangles 1400 --leastEdge 1.5 --splitY half --weldPast 4 --samePlace 1 --weldBridge 1 --twin 1 --head $HF --out $W/ear_low.film.hisRight.npz
+  python3 -B $T/ear_cover.py --head $HF --tier film --work $W
+  python3 -B $T/ear_bake.py --work $W --his /tmp/tripo/vince --name vince --tier film --tile 2048,400 --density 4.15 --weldToHis 10 --under 0.2 --out $O
+  python3 -B $T/ear_shards.py --head $HF --tier film --work $W $HM --ears $O/vince_ears.film.npz --drop 1
+  python3 -B $T/ear_shards.py --head $HF --tier film --work $W $HM --ears $O/vince_ears.film.npz --json $O/vince.ears.shards.film.after.json
+  for f in bound still; do python3 -B $T/ear_in_head.py --head $HF --tier film --work $W --ears $O/vince_ears.film.npz --grow 1 --follow $f --out $O/vince-head.film.ears.$f.glb --json $O/vince.ears.in_head.film.$f.json; done
+  python3 -B $T/ear_slits.py $O/vince-head.film.ears.bound.glb --box -175,-90,-88,30 --yaws 0,-35,35,14,44,74 > $O/slits.vince-head.film.ears.bound.json
+  python3 -B $T/ear_hand.py --name vince --tier film --work $W --ears $O/vince_ears.film.npz --head $HF --frames $F --key vince.film --out ${HAND:-/tmp/earp/hand/vince}
+fi

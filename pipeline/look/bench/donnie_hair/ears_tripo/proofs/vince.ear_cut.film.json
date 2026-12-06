@@ -2,7 +2,7 @@
  "tool": "ear_cut.py",
  "key": "vince.film",
  "head": "vince-head.film.glb",
- "headSha256": "fefe6e5efe48905298357c77bd46fca75a4e89d0fdc6b7c5bcfb6305ae7e3d6e",
+ "headSha256": "c83cc874e0a6f65d373ed38909264ac64bb60fbd45b930745b02cf8e2f683e42",
  "tier": "film",
  "byPlace": {
   "zFront": -100.0,
@@ -12,98 +12,105 @@
   "kneeY": -62.0,
   "xLeast": 60.0,
   "zBack": -185.0,
-  "marginMm": 4.0
+  "marginMm": 7.0,
+  "aLoopPointIsOnHisSkinWithinMm": 0.3,
+  "orWithinMmOfAPlaceThatIsNotHisHair": 0.0
  },
  "headMesh": {
   "points": 27244,
-  "triangles": 50497
+  "triangles": 50497,
+  "pointsTakenAsHairByHisSurface": 0
  },
  "sides": {
   "hisLeft": {
-   "headTrianglesThatGo": 1375,
+   "headTrianglesThatGo": 1408,
+   "ofThoseNamedByAlsoGo": 33,
    "headPointsWhoseNearestPlaceIsTheCore": 802,
    "hisTriangles": {
     "coreByPlace": 83303,
-    "uncoveredByTheHoleBeyondIt": 1185,
-    "margin": 14851,
+    "uncoveredByTheHoleBeyondIt": 1200,
+    "margin": 28429,
+    "ofTheMarginHisHairUnderTheTrianglesNamedByAlsoGo": 4490,
     "ofTheMarginIslandsTakenIn": 0,
-    "piece": 99339
+    "piece": 112932
    },
-   "hisPoints": 50086,
+   "hisPoints": 56932,
    "areaMm2": {
     "coreByPlace": 10707.9,
-    "piece": 12525.7
+    "piece": 13848.0
    },
    "kindsInThePiece": {
-    "skin": 86221,
-    "hair": 12316,
+    "skin": 88203,
+    "hair": 23927,
     "notTold": 802
    },
-   "edgesOnThePiecesRim": 831,
+   "edgesOnThePiecesRim": 930,
    "edgesOfMoreThanTwo": 0,
    "eulerNumber": 1,
    "holesLoop": {
-    "edges": 82,
+    "edges": 85,
     "points": 89,
-    "pointsOnThePiece": 33,
-    "ofThoseLeastMmInsideThePiecesRim": 3.57,
-    "pointsNotOnThePiece": 56,
+    "pointsOnThePiece": 39,
+    "ofThoseLeastMmInsideThePiecesRim": 1.76,
+    "pointsNotOnThePiece": 50,
     "note": "the points not on the piece lie on the head's skin under his hair, behind and over the ear"
    },
    "boxMm": [
     [
-     75.9,
-     -91.1,
-     -164.8
+     74.8,
+     -93.6,
+     -165.2
     ],
     [
      136.9,
-     21.4,
-     -93.6
+     24.4,
+     -90.4
     ]
    ]
   },
   "hisRight": {
-   "headTrianglesThatGo": 1450,
+   "headTrianglesThatGo": 1488,
+   "ofThoseNamedByAlsoGo": 38,
    "headPointsWhoseNearestPlaceIsTheCore": 909,
    "hisTriangles": {
     "coreByPlace": 89239,
     "uncoveredByTheHoleBeyondIt": 1120,
-    "margin": 12436,
+    "margin": 24175,
+    "ofTheMarginHisHairUnderTheTrianglesNamedByAlsoGo": 2584,
     "ofTheMarginIslandsTakenIn": 0,
-    "piece": 102795
+    "piece": 114534
    },
-   "hisPoints": 51772,
+   "hisPoints": 57713,
    "areaMm2": {
     "coreByPlace": 11183.1,
-    "piece": 12954.9
+    "piece": 14194.9
    },
    "kindsInThePiece": {
-    "skin": 92213,
-    "hair": 10541,
+    "skin": 94153,
+    "hair": 20340,
     "notTold": 41
    },
-   "edgesOnThePiecesRim": 747,
+   "edgesOnThePiecesRim": 890,
    "edgesOfMoreThanTwo": 0,
    "eulerNumber": 1,
    "holesLoop": {
-    "edges": 81,
-    "points": 87,
-    "pointsOnThePiece": 40,
-    "ofThoseLeastMmInsideThePiecesRim": 2.57,
-    "pointsNotOnThePiece": 47,
+    "edges": 77,
+    "points": 83,
+    "pointsOnThePiece": 43,
+    "ofThoseLeastMmInsideThePiecesRim": 0.33,
+    "pointsNotOnThePiece": 40,
     "note": "the points not on the piece lie on the head's skin under his hair, behind and over the ear"
    },
    "boxMm": [
     [
      -137.0,
-     -90.4,
-     -167.9
+     -93.2,
+     -170.6
     ],
     [
-     -76.0,
-     19.9,
-     -94.2
+     -74.7,
+     24.3,
+     -91.2
     ]
    ]
   }

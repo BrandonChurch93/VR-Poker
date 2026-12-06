@@ -137,7 +137,7 @@ def main():
     C = np.r_[M['C'][keepP], np.ones((ne, M['C'].shape[1]))]; ca = J['accessors'][at['COLOR_0']]; cs = {5123: 65535.0, 5121: 255.0, 5126: 1.0}[ca['componentType']]
     at2 = dict(POSITION=add_acc(P, 5126, 'VEC3', 34962, True), NORMAL=add_acc(N, 5126, 'VEC3', 34962), TEXCOORD_0=add_acc(UV, 5126, 'VEC2', 34962),
                COLOR_0=add_acc(np.clip(np.round(C * cs), 0, cs) if cs > 1 else C, ca['componentType'], ca['type'], 34962, normalized=ca.get('normalized', False)))
-    if '_PART' in at: at2['_PART'] = add_acc(np.r_[M['part'].ravel()[keepP], np.zeros(ne)], 5126, 'SCALAR', 34962)
+    if '_PART' in at: at2['_PART'] = add_acc(np.r_[M.get('part', M.get('partBad')).ravel()[keepP], np.zeros(ne)], 5126, 'SCALAR', 34962)
     for k_ in sorted(set(at) - set(at2)):   # any other row of the head's points (a second unwrapping, as the rough head of merge 4 has): the head's rows kept, and each ear point takes the row of the kept head point nearest it
         ac_ = J['accessors'][at[k_]]; assert ac_['componentType'] == 5126 and 'sparse' not in ac_, (k_, ac_); nc_ = dict(SCALAR=1, VEC2=2, VEC3=3, VEC4=4)[ac_['type']]; bv_ = J['bufferViews'][ac_['bufferView']]; assert 'byteStride' not in bv_
         v_ = np.frombuffer(B, '<f4', ac_['count'] * nc_, bv_.get('byteOffset', 0) + ac_.get('byteOffset', 0)).reshape(-1, nc_).astype(np.float64)
@@ -199,6 +199,7 @@ def main():
         bytes=dict(before=bytes0, after=bytes1, more=bytes1 - bytes0), draws=dict(what='the file\'s primitives (a draw each), counted before and after', before=draws0, after=sum(len(m_['primitives']) for m_ in J['meshes']), more=sum(len(m_['primitives']) for m_ in J['meshes']) - draws0), pictures=dict(before=len(J['images']), after=len(J['images'])),
         headMesh=dict(pointsBefore=int(len(M['P'])), trianglesBefore=int(len(M['T'])), trianglesTakenOut=int(len(goes)), trianglesOfTheCutLeftInBecauseThePieceDoesNotCoverThem=int(len(stays)), pointsTakenOut=int((~keepP).sum()), earPointsAdded=int(ne), earTrianglesAdded=int(len(E['tri'])), pointsAfter=int(len(P)), trianglesAfter=int(len(Tn)),
                       shapeRowsBefore=int(old_rows), shapeRowsAfter=int(rows)), tileAt=[x0, y0], picturesMadeTallerForTheTile=bool(a.grow), everyPointsVTimes=vscale, picturesOfTheHead=pics, follow=follow)
+    if M.get('faults'): rec['theHeadFilesRowsNotAsLongAsItsPoints'] = M['faults']
     json.dump(rec, open(a.json, 'w'), indent=1); print(json.dumps(rec, indent=1))
 
 

@@ -1,0 +1,37 @@
+{
+ "tool": "ear_hand.py",
+ "name": "vince",
+ "tier": "film",
+ "headFile": {
+  "name": "vince-head.film.glb",
+  "bytes": 9947004,
+  "sha256": "c83cc874e0a6f65d373ed38909264ac64bb60fbd45b930745b02cf8e2f683e42",
+  "headMeshPoints": 27244,
+  "headMeshTriangles": 50497
+ },
+ "frame": {
+  "headMetres": "his x s + t, no turn",
+  "s": 0.477,
+  "t": [
+   -0.0,
+   -0.29015909999999995,
+   -0.07431819999999999
+  ]
+ },
+ "tilePx": [
+  2048,
+  400
+ ],
+ "points": 1767,
+ "triangles": 2990,
+ "pointsThatMustStandOnAHeadPoint": 104,
+ "headPointsTheyStandOn": 95,
+ "headTrianglesThatGo": 2872,
+ "headPointsUsedOnlyByThem": 1553,
+ "trianglesOfTheCutLeftIn": 24,
+ "file": {
+  "name": "vince_ears.film.his.npz",
+  "bytes": 148000,
+  "sha256": "d14501542a338526572dec5d6f453e8ec6657b9ec47d40315cbc4ef4314bdd7f"
+ }
+}

@@ -186,3 +186,26 @@ STATED: the lead's small dark slivers at the film ear's rim by the hair have the
 ### Handed again to Vince's builder
 
 `vince_ears.rough.his.npz`, 62,046 B, sha256 755cebb88da9aaa4...: as before, with `weldToHis` (true for the 68 welded points: the head point `weld` and every head point at its place must move to the piece point's `co` and take its `no`), `goes` 1,149 head triangles, `stays` 29. `proofs/vince_ears.rough.his.json`.
+
+## B1272 (3) (the lead, after 8:14 PM MT, Dec 5): the FILM piece cut again, on the head file of merge 4
+Head: `vince-head.film.glb` of agent/tripo-heads-in-game 2a4d43b1, 9,947,004 B, sha256 c83cc874... Handed to Vince's builder at 8:23 PM MT as an attachment: `vince_ears.film.his.npz`, 148,000 B, sha256 d14501542a338526572dec5d6f453e8ec6657b9ec47d40315cbc4ef4314bdd7f (it replaces ad0ad66d...). The lines: `run_vince.sh` with B1272=1.
+
+Made the same way as the rough piece of B1248: the head's triangles that stood over the ear's bare skin are named to go (`proofs/vince.also_go.film.json`, 40 / 49), the cut's margin is 7 mm, each welded pair is set on Brandon's surface (`--weldToHis 10`), the lap is 0.2 mm, `ear_shards.py --drop 1` once.
+
+MEASURED (all on merge 4):
+| | his left | his right |
+|---|---|---|
+| points of the piece file (twins at the unwrapping's seams counted) | 881 | 886 |
+| to Brandon's surface, mean / 95th / most (mm), read again at 8:47 PM MT | 0.094 / 0.238 / 0.399 | 0.096 / 0.242 / 0.419 |
+| the same by the bake's own count (805 / 812 points) | 0.095 / 0.239 / 0.399 | 0.097 / 0.246 / 0.419 |
+| the head's triangles over the ear: hair's edge join, before -> after | 31 -> 0 | 35 -> 0 |
+| the same: left in by my tool | 4 -> 0 | 10 -> 0 |
+| the same: the hair cap (Vince's builder's) | 44 (76.4 mm2) | 53 (155.8 mm2) |
+| the same: skin outside the cut | 0 | 23 (102.4 mm2) |
+| head triangles that go (named) | 1,408 (33) | 1,488 (38) |
+| see-through from the side (mm2) | 1.04 (yaw 0), 0.99 (yaw 14) | 1.31 (yaw 0), 1.63 (yaw 35), 1.70 (yaw 14) |
+
+Piece: 1,767 points, 2,990 triangles, alone 752,020 B, texels 3.257 a mm (4.15 asked: NOT MET). Hand file: goes 2,872, stays 24, welded 104 on 95 head points; 102 head points move, mean 0.316 / most 3.199 mm.
+My trial head: bound 10,071,248 B (124,244 more; 71,248 over the bound of 10,000,000, which Vince's builder carries in his bytes work by B1272 (3)), still 9,724,428 B; draws 8 -> 8; pictures 3 -> 3; points 27,244 -> 27,458; triangles 50,497 -> 50,615; read back 0.0.
+
+NOT MET: the see-through above (the bar is none seen at 3x; whether 1.04 to 1.70 mm2 shows at 3x or 6x: UNKNOWN, the film head with this piece was not drawn by me); texels. In `proofs/`: `vince_ears.film.json`, `vince.ear_cut.film.json`, `vince.ears.shards.film.{before,after}.json`, `vince.ears.in_head.film.{bound,still}.json`, `vince.slits.vince-head.film.ears.bound.json`, `vince.hand.film.his.json`.

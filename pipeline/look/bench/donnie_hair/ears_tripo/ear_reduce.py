@@ -161,10 +161,13 @@ def arc_run(ch):
             prev = es[0]; es_.append(prev); cur = prev.other_vert(cur); vs.append(cur)
             if len(nb_[cur]) != 2: break
         runs.append((vs, es_))
+    if not runs: return None      # no edge of the piece runs near this run of the head's edge: the run is left unwelded and counted
     vs, es_ = max(runs, key=lambda r: len(r[1])); u = [par[v.index] for v in vs]
     if u[-1] < u[0]: vs.reverse(); es_.reverse(); u.reverse()
     return vs, es_, u, len({e for es in nb_.values() for e in es}), cum
+NORIM = []
 for ci, ch in enumerate(chains):
+    if arc_run(ch) is None: NORIM.append(len(ch)); continue
     drawn = 0
     for _ in range(80):      # a step of the piece's edge that runs back along the run is drawn together, so the strip cannot fold
         vs, es_, u, newE, cum = arc_run(ch); back = [j for j in range(len(es_)) if u[j + 1] < u[j] - 1e-7]
@@ -302,5 +305,5 @@ if int(arg.get("--twin", 0)):   # a triangle turned against his surface under it
         if (n is not None and (p3[1] - p3[0]).cross(p3[2] - p3[0]).dot(n) < 0) or (int(arg["--twin"]) >= 2 and (wd[t[i]] >= 0).any()): tw.append(i)      # --twin 2: every triangle of the weld's strip as well (a coarse tier, whose edge stands off his surface)
     if tw: t = np.r_[t, t[tw][:, ::-1]]; uv = np.r_[uv, uv[tw][:, ::-1]]; labA = np.r_[labA, labA[tw]]; twins = len(tw)
     low["twinsAddedForTrianglesAgainstHisSurface"] = twins; low["trianglesWithTheTwins"] = int(len(t))
-said = dict(tool="ear_reduce.py", welded=welded, pointsWelded=int((wd >= 0).sum()), splitAtYMm=(round(SPLIT * 1000, 1) if SPLIT == SPLIT else None), his=hi, trianglesFillingTheRimsSmallLoops=filled, edgesOnTheRimBeforeAndAfterEvening=[n0, n1], leastEdgeMm=LEAST * 1000, asked=TARGET, unwrapping=how, low=low)
+said = dict(tool="ear_reduce.py", runsOfTheHeadsEdgeWithNoEdgeOfThePieceNearLeftUnwelded=NORIM, welded=welded, pointsWelded=int((wd >= 0).sum()), splitAtYMm=(round(SPLIT * 1000, 1) if SPLIT == SPLIT else None), his=hi, trianglesFillingTheRimsSmallLoops=filled, edgesOnTheRimBeforeAndAfterEvening=[n0, n1], leastEdgeMm=LEAST * 1000, asked=TARGET, unwrapping=how, low=low)
 np.savez(arg["--out"], co=np.c_[c[:, 0], c[:, 2], -c[:, 1]].astype(np.float64) * 1000.0, tri=t, uvc=uv, chart=labA, weld=wd, weldNo=wno, said=json.dumps(said)); print("SAID", json.dumps(said), flush=True)

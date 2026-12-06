@@ -49,6 +49,15 @@ def read_mesh(J, B, name):
     if 'COLOR_0' in at:
         a = J['accessors'][at['COLOR_0']]; c = acc(J, B, at['COLOR_0']).astype(np.float64)
         o['C'] = c / {5123: 65535.0, 5121: 255.0, 5126: 1.0}[a['componentType']]
+    # a file whose point rows are not all as long as its points (Sal's film head of 3bd9ca54: 44,750 points, _PART and COLOR_0 45,398 rows): named in o['faults'];
+    # a colour row that is one value everywhere is cut to length; a part row is taken out (o['partBad'] holds its first rows, NOT to be trusted)
+    n = len(o['P']); o['faults'] = {}
+    for k, key in (('part', '_PART'), ('C', 'COLOR_0'), ('N', 'NORMAL'), ('UV', 'TEXCOORD_0')):
+        if k in o and len(o[k]) != n:
+            o['faults'][key] = dict(rows=int(len(o[k])), points=n)
+            if k == 'C' and len(np.unique(o[k], axis=0)) == 1: o[k] = o[k][:n]
+            elif k == 'part': o['partBad'] = o.pop('part')[:n]
+            else: raise ValueError('%s has %d rows for %d points' % (key, len(o[k]), n))
     names = m.get('extras', {}).get('targetNames', [])
     o['names'] = names
     o['S'] = np.stack([acc(J, B, t['POSITION']).astype(np.float64) for t in pr.get('targets', [])]) if pr.get('targets') else np.zeros((0, len(o['P']), 3))

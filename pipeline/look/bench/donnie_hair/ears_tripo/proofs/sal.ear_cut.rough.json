@@ -1,0 +1,116 @@
+{
+ "tool": "ear_cut.py",
+ "key": "sal.rough",
+ "head": "sal-head.rough.glb",
+ "headSha256": "bfcd5528bb125a001853b35ec110ae4e92db2661955c1a27e2e597faa1730d0c",
+ "tier": "rough",
+ "byPlace": {
+  "zFront": -75.0,
+  "yLow": -80.0,
+  "yHigh": 15.0,
+  "slope": 0.6,
+  "kneeY": -62.0,
+  "xLeast": 60.0,
+  "zBack": -138.0,
+  "marginMm": 7.0,
+  "aLoopPointIsOnHisSkinWithinMm": 2.5,
+  "orWithinMmOfAPlaceThatIsNotHisHair": 6.0
+ },
+ "headMesh": {
+  "points": 7899,
+  "triangles": 14746,
+  "pointsTakenAsHairByHisSurface": 343
+ },
+ "sides": {
+  "hisLeft": {
+   "headTrianglesThatGo": 113,
+   "ofThoseNamedByAlsoGo": 49,
+   "headPointsWhoseNearestPlaceIsTheCore": 47,
+   "hisTriangles": {
+    "coreByPlace": 102023,
+    "uncoveredByTheHoleBeyondIt": 6784,
+    "margin": 79453,
+    "ofTheMarginHisHairUnderTheTrianglesNamedByAlsoGo": 59731,
+    "ofTheMarginIslandsTakenIn": 97,
+    "piece": 188260
+   },
+   "hisPoints": 95113,
+   "areaMm2": {
+    "coreByPlace": 6887.4,
+    "piece": 11436.0
+   },
+   "kindsInThePiece": {
+    "skin": 120036,
+    "hair": 68224
+   },
+   "edgesOnThePiecesRim": 1972,
+   "edgesOfMoreThanTwo": 0,
+   "eulerNumber": -3,
+   "holesLoop": {
+    "edges": 52,
+    "points": 51,
+    "pointsOnThePiece": 16,
+    "ofThoseLeastMmInsideThePiecesRim": 3.02,
+    "pointsNotOnThePiece": 35,
+    "note": "the points not on the piece lie on the head's skin under his hair, behind and over the ear"
+   },
+   "boxMm": [
+    [
+     56.1,
+     -94.7,
+     -153.3
+    ],
+    [
+     104.7,
+     19.3,
+     -56.0
+    ]
+   ]
+  },
+  "hisRight": {
+   "headTrianglesThatGo": 99,
+   "ofThoseNamedByAlsoGo": 43,
+   "headPointsWhoseNearestPlaceIsTheCore": 45,
+   "hisTriangles": {
+    "coreByPlace": 101904,
+    "uncoveredByTheHoleBeyondIt": 3651,
+    "margin": 72081,
+    "ofTheMarginHisHairUnderTheTrianglesNamedByAlsoGo": 52646,
+    "ofTheMarginIslandsTakenIn": 8,
+    "piece": 177636
+   },
+   "hisPoints": 89929,
+   "areaMm2": {
+    "coreByPlace": 6801.3,
+    "piece": 11314.8
+   },
+   "kindsInThePiece": {
+    "skin": 117728,
+    "hair": 59908
+   },
+   "edgesOnThePiecesRim": 2230,
+   "edgesOfMoreThanTwo": 0,
+   "eulerNumber": -4,
+   "holesLoop": {
+    "edges": 45,
+    "points": 50,
+    "pointsOnThePiece": 22,
+    "ofThoseLeastMmInsideThePiecesRim": 1.28,
+    "pointsNotOnThePiece": 28,
+    "note": "the points not on the piece lie on the head's skin under his hair, behind and over the ear"
+   },
+   "boxMm": [
+    [
+     -107.3,
+     -101.2,
+     -153.3
+    ],
+    [
+     -61.0,
+     26.8,
+     -57.4
+    ]
+   ]
+  }
+ }
+}
