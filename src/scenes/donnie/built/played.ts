@@ -2,7 +2,7 @@
 // No three.js here so Node tests can verify every mapping against src/scenes/donnie/parts.ts and the GLB.
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
-import { clipStepsOf, drawnAt, type Book, type Drawn } from "../../men/drawn";
+import { clipStepsOf, drawnAt, enteredAt, type Book, type Drawn } from "../../men/drawn";
 import type { SipRow } from "../../men/sip";
 import table from "./seconds.json";
 
@@ -139,6 +139,9 @@ export type Now = Drawn;
  * (src/scenes/men/drawn.ts; the lead's ruling B520 (2)): never a cut to the home pose.
  */
 export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => drawnAt(BOOK, s, tick, k, names);
+
+/** How he came into the performance he is in: the pose before it and its first drawn step (src/scenes/men/drawn.ts, `enteredAt`). */
+export const enteredOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { step: number; before: Drawn } | null => enteredAt(BOOK, s, k, names);
 
 /** The puppet steps of the performance drawn for the action just written on his slice (the puppet's `clipSteps`); null where none is. */
 export const clipSteps = (s: Readonly<ManState>, k: number): number | null => clipStepsOf(BOOK, s, k, CLIP_NAMES);

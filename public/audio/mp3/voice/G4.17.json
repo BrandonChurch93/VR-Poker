@@ -1,0 +1,155 @@
+{
+ "id": "G4.17",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.G4.m10",
+ "take": "rest.G4.m10.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, bored] Are we playing?",
+ "scene": {
+  "file": "audio/voice/source/rest.G4.m10.take1.wav",
+  "start": 3.76,
+  "end": 4.99
+ },
+ "seconds": 1.23,
+ "words": {
+  "start": -0.32,
+  "end": 0.96
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "A",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": "r",
+   "start": 0.161,
+   "end": 0.202
+  },
+  {
+   "c": "e",
+   "start": 0.202,
+   "end": 0.222
+  },
+  {
+   "c": " ",
+   "start": 0.222,
+   "end": 0.282
+  },
+  {
+   "c": "w",
+   "start": 0.282,
+   "end": 0.363
+  },
+  {
+   "c": "e",
+   "start": 0.363,
+   "end": 0.383
+  },
+  {
+   "c": " ",
+   "start": 0.383,
+   "end": 0.524
+  },
+  {
+   "c": "p",
+   "start": 0.524,
+   "end": 0.585
+  },
+  {
+   "c": "l",
+   "start": 0.585,
+   "end": 0.786
+  },
+  {
+   "c": "a",
+   "start": 0.786,
+   "end": 0.827
+  },
+  {
+   "c": "y",
+   "start": 0.827,
+   "end": 1.008
+  },
+  {
+   "c": "i",
+   "start": 1.008,
+   "end": 1.028
+  },
+  {
+   "c": "n",
+   "start": 1.028,
+   "end": 1.049
+  },
+  {
+   "c": "g",
+   "start": 1.049,
+   "end": 1.069
+  },
+  {
+   "c": "?",
+   "start": 1.069,
+   "end": 1.069
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Are",
+   "start": 0.141,
+   "end": 0.222
+  },
+  {
+   "w": "we",
+   "start": 0.282,
+   "end": 0.383
+  },
+  {
+   "w": "playing?",
+   "start": 0.524,
+   "end": 1.069
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "08d5aa3a98722327",
+  "sound": {
+   "from": 0.03,
+   "to": 1.11
+  },
+  "firstWordAfterSound": 0.111,
+  "movedBy": {
+   "start": {
+    "w": "Are",
+    "by": 0.461,
+    "timing": -0.32,
+    "tool": 0.141
+   },
+   "end": {
+    "w": "playing?",
+    "by": 0.429,
+    "timing": 0.64,
+    "tool": 1.069
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Are",
+   "we"
+  ]
+ }
+}

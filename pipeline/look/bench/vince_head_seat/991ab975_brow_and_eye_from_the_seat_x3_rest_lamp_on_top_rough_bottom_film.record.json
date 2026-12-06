@@ -1,0 +1,37 @@
+{
+ "renderedFrom": {
+  "commit": "991ab9752269ac1649b6825ab06339906dda5075",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb and vince-head.film.glb of this commit, byte for byte (the rough file is the one of 2a01806d, unchanged since), laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2899432,
+ "roughSha256": "92a05200ba92e691de620e1fd4e37f301d15d41828b51c6fe27b734711d45649",
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 frame"
+ },
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "face": "rest",
+ "layout": "top: rough; bottom: film; the same cut of the frame (cutOfTheFrame: x0, y0, x1, y1), not resized",
+ "cutOfTheFrame": [
+  250,
+  90,
+  850,
+  390
+ ],
+ "picture": "991ab975_brow_and_eye_from_the_seat_x3_rest_lamp_on_top_rough_bottom_film.png",
+ "sha256": "fb4874e71895f335ff2dc52c1bb7342772d07e155b6e8e47cc755a091870b1ff"
+}

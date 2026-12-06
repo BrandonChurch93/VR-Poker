@@ -1,0 +1,7 @@
+{
+ "made": "Dec 5, 2026, 2:39 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "3a63c64635441d0ebd2c3032c499270bd6cb7404",
+ "what": "the card's memory by the packer's count (his tool as it stands in agent/table-pack 4d74105a, pipeline/look/bench/table_pack/glmem.mjs --all, 1280x720, rough)",
+ "command": "node glmem.mjs --all --out glmem.before.json"
+}

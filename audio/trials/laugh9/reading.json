@@ -1,0 +1,899 @@
+{
+ "what": "The laughs read side by side: a description, not a gate. MEASURED from the files; nobody in the build has heard them, none is called a laugh here, and no file goes into the game or stays out of it on these numbers (the lead's mails B884 (1) and (4), Dec 5, 2026). Brandon's ear rules.",
+ "numbers": {
+  "syllables": {
+   "rule": "the lead's mails B874 (2) and B884 (1), Dec 5, 2026",
+   "joinSeconds": 0.16,
+   "firstSeconds": 2,
+   "quietDb": 12
+  },
+  "shape": {
+   "rule": "the lead's mail B884 (4), Dec 5, 2026",
+   "pitchNearSeconds": 0.05,
+   "silentDbUnderLoudest": 40
+  },
+  "whose": "joinSeconds 0.16 is the lead's; every other number is the sound owner's and no ear has ruled it"
+ },
+ "rows": [
+  {
+   "name": "Sal F1.03",
+   "file": "audio/voice/cuts/F1.03.wav",
+   "is": "a row in the game; Brandon has not faulted it",
+   "seconds": 8.89,
+   "syllables": {
+    "pulses": 30,
+    "syllables": 26,
+    "topsInEach": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "byFirstTop": {
+     "steps": [
+      0.52,
+      0.36,
+      0.37,
+      0.36,
+      0.43,
+      0.17,
+      0.27,
+      0.36,
+      0.34,
+      0.74,
+      0.35,
+      0.23,
+      0.35,
+      0.28,
+      0.52,
+      0.18,
+      0.58,
+      0.23,
+      0.25,
+      0.28,
+      0.28,
+      0.38,
+      0.2,
+      0.16,
+      0.16
+     ],
+     "median": 0.34,
+     "least": 0.16,
+     "most": 0.74,
+     "inFirst": 5,
+     "aSecondInFirst": 2.5,
+     "mostInFirst": 0.52
+    },
+    "byHighestTop": {
+     "steps": [
+      0.52,
+      0.36,
+      0.37,
+      0.36,
+      0.43,
+      0.17,
+      0.27,
+      0.36,
+      0.34,
+      0.74,
+      0.35,
+      0.23,
+      0.35,
+      0.28,
+      0.52,
+      0.45,
+      0.31,
+      0.23,
+      0.25,
+      0.28,
+      0.28,
+      0.38,
+      0.2,
+      0.16,
+      0.16
+     ],
+     "median": 0.34,
+     "least": 0.16,
+     "most": 0.74,
+     "inFirst": 5,
+     "aSecondInFirst": 2.5,
+     "mostInFirst": 0.52
+    },
+    "quietShare": 43,
+    "by": "the lead's mails B874 (2) and B884 (1), Dec 5, 2026",
+    "note": "MEASURED from the file; a description, not a gate: nothing here calls a sound a laugh or keeps a file in or out of the game."
+   },
+   "shape": {
+    "syllables": 26,
+    "pitched": 20,
+    "hz": [
+     336,
+     206,
+     null,
+     378,
+     206,
+     293,
+     242,
+     341,
+     181,
+     352,
+     200,
+     359,
+     null,
+     null,
+     null,
+     262,
+     313,
+     209,
+     328,
+     276,
+     null,
+     null,
+     258,
+     286,
+     347,
+     245
+    ],
+    "firstHz": 336,
+    "lastHz": 245,
+    "fallSemitones": -5.5,
+    "between": {
+     "seconds": 3.6,
+     "voiced": 26,
+     "breathed": 36,
+     "silent": 38
+    },
+    "spread": {
+     "byFirstTop": 4.62,
+     "byHighestTop": 4.62
+    },
+    "by": "the lead's mail B884 (4), Dec 5, 2026",
+    "note": "MEASURED from the file; numbers only. The silence floor and the 12 dB line are this owner's; Brandon's ear rules."
+   }
+  },
+  {
+   "name": "Donnie F1.33",
+   "file": "audio/voice/cuts/F1.33.wav",
+   "is": "a row in the game",
+   "seconds": 7.93,
+   "syllables": {
+    "pulses": 32,
+    "syllables": 30,
+    "topsInEach": [
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "byFirstTop": {
+     "steps": [
+      0.31,
+      0.25,
+      0.23,
+      0.31,
+      0.2,
+      0.2,
+      0.27,
+      0.27,
+      0.25,
+      0.4,
+      0.31,
+      0.26,
+      0.3,
+      0.21,
+      0.21,
+      0.25,
+      0.3,
+      0.29,
+      0.22,
+      0.21,
+      0.25,
+      0.3,
+      0.24,
+      0.25,
+      0.24,
+      0.26,
+      0.25,
+      0.23,
+      0.25
+     ],
+     "median": 0.25,
+     "least": 0.2,
+     "most": 0.4,
+     "inFirst": 8,
+     "aSecondInFirst": 4,
+     "mostInFirst": 0.31
+    },
+    "byHighestTop": {
+     "steps": [
+      0.18,
+      0.25,
+      0.23,
+      0.31,
+      0.2,
+      0.2,
+      0.27,
+      0.27,
+      0.4,
+      0.25,
+      0.31,
+      0.26,
+      0.3,
+      0.21,
+      0.21,
+      0.25,
+      0.3,
+      0.29,
+      0.22,
+      0.21,
+      0.25,
+      0.3,
+      0.24,
+      0.25,
+      0.24,
+      0.26,
+      0.25,
+      0.23,
+      0.25
+     ],
+     "median": 0.25,
+     "least": 0.18,
+     "most": 0.4,
+     "inFirst": 9,
+     "aSecondInFirst": 4.5,
+     "mostInFirst": 0.31
+    },
+    "quietShare": 46,
+    "by": "the lead's mails B874 (2) and B884 (1), Dec 5, 2026",
+    "note": "MEASURED from the file; a description, not a gate: nothing here calls a sound a laugh or keeps a file in or out of the game."
+   },
+   "shape": {
+    "syllables": 30,
+    "pitched": 30,
+    "hz": [
+     276,
+     297,
+     215,
+     369,
+     229,
+     290,
+     299,
+     302,
+     209,
+     272,
+     308,
+     233,
+     400,
+     368,
+     280,
+     253,
+     228,
+     379,
+     340,
+     277,
+     255,
+     240,
+     216,
+     201,
+     381,
+     349,
+     313,
+     283,
+     233,
+     189
+    ],
+    "firstHz": 276,
+    "lastHz": 189,
+    "fallSemitones": -6.6,
+    "between": {
+     "seconds": 3.39,
+     "voiced": 27,
+     "breathed": 50,
+     "silent": 22
+    },
+    "spread": {
+     "byFirstTop": 2,
+     "byHighestTop": 2.22
+    },
+    "by": "the lead's mail B884 (4), Dec 5, 2026",
+    "note": "MEASURED from the file; numbers only. The silence floor and the 12 dB line are this owner's; Brandon's ear rules."
+   }
+  },
+  {
+   "name": "Vince A",
+   "file": "audio/trials/laugh9/a-shipped/cuts/C6.21.wav",
+   "is": "in the game until Dec 5, 2026, 10:25 AM MT; heard and faulted by Brandon",
+   "seconds": 2.08,
+   "syllables": {
+    "pulses": 10,
+    "syllables": 5,
+    "topsInEach": [
+     3,
+     2,
+     1,
+     1,
+     3
+    ],
+    "byFirstTop": {
+     "steps": [
+      0.54,
+      0.34,
+      0.25,
+      0.27
+     ],
+     "median": 0.31,
+     "least": 0.25,
+     "most": 0.54,
+     "inFirst": 5,
+     "aSecondInFirst": 2.79,
+     "mostInFirst": 0.54
+    },
+    "byHighestTop": {
+     "steps": [
+      0.54,
+      0.34,
+      0.25,
+      0.27
+     ],
+     "median": 0.31,
+     "least": 0.25,
+     "most": 0.54,
+     "inFirst": 5,
+     "aSecondInFirst": 2.79,
+     "mostInFirst": 0.54
+    },
+    "quietShare": 36,
+    "by": "the lead's mails B874 (2) and B884 (1), Dec 5, 2026",
+    "note": "MEASURED from the file; a description, not a gate: nothing here calls a sound a laugh or keeps a file in or out of the game."
+   },
+   "shape": {
+    "syllables": 5,
+    "pitched": 5,
+    "hz": [
+     375,
+     322,
+     283,
+     213,
+     222
+    ],
+    "firstHz": 375,
+    "lastHz": 222,
+    "fallSemitones": -9.1,
+    "between": {
+     "seconds": 0.51,
+     "voiced": 73,
+     "breathed": 18,
+     "silent": 10
+    },
+    "spread": {
+     "byFirstTop": 2.16,
+     "byHighestTop": 2.16
+    },
+    "by": "the lead's mail B884 (4), Dec 5, 2026",
+    "note": "MEASURED from the file; numbers only. The silence floor and the 12 dB line are this owner's; Brandon's ear rules."
+   }
+  },
+  {
+   "name": "Vince B",
+   "file": "audio/trials/laugh9/b-take3-whole/cuts/C6.21.wav",
+   "is": "not in the game (the lead's mail B874 (4))",
+   "seconds": 4.13,
+   "syllables": {
+    "pulses": 17,
+    "syllables": 12,
+    "topsInEach": [
+     3,
+     2,
+     1,
+     1,
+     3,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "byFirstTop": {
+     "steps": [
+      0.54,
+      0.34,
+      0.25,
+      0.27,
+      0.59,
+      0.32,
+      0.26,
+      0.27,
+      0.31,
+      0.25,
+      0.28
+     ],
+     "median": 0.28,
+     "least": 0.25,
+     "most": 0.59,
+     "inFirst": 6,
+     "aSecondInFirst": 3,
+     "mostInFirst": 0.59
+    },
+    "byHighestTop": {
+     "steps": [
+      0.54,
+      0.34,
+      0.25,
+      0.27,
+      0.59,
+      0.32,
+      0.26,
+      0.27,
+      0.31,
+      0.25,
+      0.28
+     ],
+     "median": 0.28,
+     "least": 0.25,
+     "most": 0.59,
+     "inFirst": 6,
+     "aSecondInFirst": 3,
+     "mostInFirst": 0.59
+    },
+    "quietShare": 41,
+    "by": "the lead's mails B874 (2) and B884 (1), Dec 5, 2026",
+    "note": "MEASURED from the file; a description, not a gate: nothing here calls a sound a laugh or keeps a file in or out of the game."
+   },
+   "shape": {
+    "syllables": 12,
+    "pitched": 11,
+    "hz": [
+     375,
+     322,
+     283,
+     213,
+     222,
+     377,
+     null,
+     387,
+     356,
+     319,
+     293,
+     248
+    ],
+    "firstHz": 375,
+    "lastHz": 248,
+    "fallSemitones": -7.2,
+    "between": {
+     "seconds": 1.52,
+     "voiced": 48,
+     "breathed": 28,
+     "silent": 24
+    },
+    "spread": {
+     "byFirstTop": 2.36,
+     "byHighestTop": 2.36
+    },
+    "by": "the lead's mail B884 (4), Dec 5, 2026",
+    "note": "MEASURED from the file; numbers only. The silence floor and the 12 dB line are this owner's; Brandon's ear rules."
+   }
+  },
+  {
+   "name": "Vince C",
+   "file": "audio/trials/laugh9/c-take2-cut/cuts/C6.21.wav",
+   "is": "in the game since then (the lead's mail B884 (2)); not heard by anyone",
+   "seconds": 3.91,
+   "syllables": {
+    "pulses": 16,
+    "syllables": 14,
+    "topsInEach": [
+     3,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "byFirstTop": {
+     "steps": [
+      0.5,
+      0.3,
+      0.26,
+      0.22,
+      0.26,
+      0.22,
+      0.23,
+      0.27,
+      0.24,
+      0.25,
+      0.24,
+      0.26,
+      0.26
+     ],
+     "median": 0.26,
+     "least": 0.22,
+     "most": 0.5,
+     "inFirst": 8,
+     "aSecondInFirst": 4,
+     "mostInFirst": 0.5
+    },
+    "byHighestTop": {
+     "steps": [
+      0.25,
+      0.3,
+      0.26,
+      0.22,
+      0.26,
+      0.22,
+      0.23,
+      0.27,
+      0.24,
+      0.25,
+      0.24,
+      0.26,
+      0.26
+     ],
+     "median": 0.25,
+     "least": 0.22,
+     "most": 0.3,
+     "inFirst": 8,
+     "aSecondInFirst": 4,
+     "mostInFirst": 0.3
+    },
+    "quietShare": 50,
+    "by": "the lead's mails B874 (2) and B884 (1), Dec 5, 2026",
+    "note": "MEASURED from the file; a description, not a gate: nothing here calls a sound a laugh or keeps a file in or out of the game."
+   },
+   "shape": {
+    "syllables": 14,
+    "pitched": 13,
+    "hz": [
+     387,
+     374,
+     369,
+     384,
+     379,
+     343,
+     null,
+     396,
+     378,
+     369,
+     362,
+     312,
+     268,
+     240
+    ],
+    "firstHz": 387,
+    "lastHz": 240,
+    "fallSemitones": -8.3,
+    "between": {
+     "seconds": 1.63,
+     "voiced": 44,
+     "breathed": 34,
+     "silent": 22
+    },
+    "spread": {
+     "byFirstTop": 2.27,
+     "byHighestTop": 1.36
+    },
+    "by": "the lead's mail B884 (4), Dec 5, 2026",
+    "note": "MEASURED from the file; numbers only. The silence floor and the 12 dB line are this owner's; Brandon's ear rules."
+   }
+  },
+  {
+   "name": "Vince D",
+   "file": "audio/trials/laugh9/d-alone-call4/cuts/C6.21.wav",
+   "is": "for Brandon's ear only, never in the game (the lead's mail B884 (3))",
+   "seconds": 3.29,
+   "syllables": {
+    "pulses": 8,
+    "syllables": 8,
+    "topsInEach": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "byFirstTop": {
+     "steps": [
+      0.25,
+      0.35,
+      0.51,
+      0.3,
+      0.29,
+      0.3,
+      0.45
+     ],
+     "median": 0.3,
+     "least": 0.25,
+     "most": 0.51,
+     "inFirst": 7,
+     "aSecondInFirst": 3.5,
+     "mostInFirst": 0.51
+    },
+    "byHighestTop": {
+     "steps": [
+      0.25,
+      0.35,
+      0.51,
+      0.3,
+      0.29,
+      0.3,
+      0.45
+     ],
+     "median": 0.3,
+     "least": 0.25,
+     "most": 0.51,
+     "inFirst": 7,
+     "aSecondInFirst": 3.5,
+     "mostInFirst": 0.51
+    },
+    "quietShare": 50,
+    "by": "the lead's mails B874 (2) and B884 (1), Dec 5, 2026",
+    "note": "MEASURED from the file; a description, not a gate: nothing here calls a sound a laugh or keeps a file in or out of the game."
+   },
+   "shape": {
+    "syllables": 8,
+    "pitched": 8,
+    "hz": [
+     312,
+     328,
+     328,
+     271,
+     255,
+     282,
+     248,
+     190
+    ],
+    "firstHz": 312,
+    "lastHz": 190,
+    "fallSemitones": -8.6,
+    "between": {
+     "seconds": 1.23,
+     "voiced": 37,
+     "breathed": 24,
+     "silent": 40
+    },
+    "spread": {
+     "byFirstTop": 2.04,
+     "byHighestTop": 2.04
+    },
+    "by": "the lead's mail B884 (4), Dec 5, 2026",
+    "note": "MEASURED from the file; numbers only. The silence floor and the 12 dB line are this owner's; Brandon's ear rules."
+   }
+  },
+  {
+   "name": "Donnie F1.31",
+   "file": "audio/voice/cuts/F1.31.wav",
+   "is": "a row in the game",
+   "seconds": 2.07,
+   "syllables": {
+    "pulses": 10,
+    "syllables": 8,
+    "topsInEach": [
+     3,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "byFirstTop": {
+     "steps": [
+      0.42,
+      0.17,
+      0.37,
+      0.17,
+      0.19,
+      0.2,
+      0.22
+     ],
+     "median": 0.2,
+     "least": 0.17,
+     "most": 0.42,
+     "inFirst": 8,
+     "aSecondInFirst": 4.21,
+     "mostInFirst": 0.42
+    },
+    "byHighestTop": {
+     "steps": [
+      0.17,
+      0.17,
+      0.37,
+      0.17,
+      0.19,
+      0.2,
+      0.22
+     ],
+     "median": 0.19,
+     "least": 0.17,
+     "most": 0.37,
+     "inFirst": 8,
+     "aSecondInFirst": 4.85,
+     "mostInFirst": 0.37
+    },
+    "quietShare": 55,
+    "by": "the lead's mails B874 (2) and B884 (1), Dec 5, 2026",
+    "note": "MEASURED from the file; a description, not a gate: nothing here calls a sound a laugh or keeps a file in or out of the game."
+   },
+   "shape": {
+    "syllables": 8,
+    "pitched": 8,
+    "hz": [
+     356,
+     238,
+     341,
+     269,
+     246,
+     244,
+     285,
+     227
+    ],
+    "firstHz": 356,
+    "lastHz": 227,
+    "fallSemitones": -7.8,
+    "between": {
+     "seconds": 0.82,
+     "voiced": 45,
+     "breathed": 32,
+     "silent": 23
+    },
+    "spread": {
+     "byFirstTop": 2.47,
+     "byHighestTop": 2.18
+    },
+    "by": "the lead's mail B884 (4), Dec 5, 2026",
+    "note": "MEASURED from the file; numbers only. The silence floor and the 12 dB line are this owner's; Brandon's ear rules."
+   }
+  },
+  {
+   "name": "Sal D2.10",
+   "file": "audio/voice/cuts/D2.10.wav",
+   "is": "a row in the game",
+   "seconds": 3.54,
+   "syllables": {
+    "pulses": 9,
+    "syllables": 9,
+    "topsInEach": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "byFirstTop": {
+     "steps": [
+      0.91,
+      0.35,
+      0.23,
+      0.3,
+      0.41,
+      0.17,
+      0.36,
+      0.34
+     ],
+     "median": 0.35,
+     "least": 0.17,
+     "most": 0.91,
+     "inFirst": 5,
+     "aSecondInFirst": 2.5,
+     "mostInFirst": 0.91
+    },
+    "byHighestTop": {
+     "steps": [
+      0.91,
+      0.35,
+      0.23,
+      0.3,
+      0.41,
+      0.17,
+      0.36,
+      0.34
+     ],
+     "median": 0.35,
+     "least": 0.17,
+     "most": 0.91,
+     "inFirst": 5,
+     "aSecondInFirst": 2.5,
+     "mostInFirst": 0.91
+    },
+    "quietShare": 10,
+    "by": "the lead's mails B874 (2) and B884 (1), Dec 5, 2026",
+    "note": "MEASURED from the file; a description, not a gate: nothing here calls a sound a laugh or keeps a file in or out of the game."
+   },
+   "shape": {
+    "syllables": 9,
+    "pitched": 6,
+    "hz": [
+     271,
+     263,
+     327,
+     331,
+     null,
+     238,
+     350,
+     null,
+     null
+    ],
+    "firstHz": 271,
+    "lastHz": 350,
+    "fallSemitones": 4.4,
+    "between": {
+     "seconds": 0.32,
+     "voiced": 19,
+     "breathed": 50,
+     "silent": 31
+    },
+    "spread": {
+     "byFirstTop": 5.35,
+     "byHighestTop": 5.35
+    },
+    "by": "the lead's mail B884 (4), Dec 5, 2026",
+    "note": "MEASURED from the file; numbers only. The silence floor and the 12 dB line are this owner's; Brandon's ear rules."
+   }
+  }
+ ]
+}

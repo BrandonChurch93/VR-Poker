@@ -1,0 +1,167 @@
+{
+ "id": "A5.24",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A5.24",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.24.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] Dealer stands pat.",
+ "scene": {
+  "file": "audio/voice/source/A5.24.take1.remake.wav",
+  "start": 0.02,
+  "end": 1.76
+ },
+ "seconds": 1.74,
+ "words": {
+  "start": 0.22,
+  "end": 1.74
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.204,
+   "end": 0.22
+  },
+  {
+   "c": "D",
+   "start": 0.22,
+   "end": 0.273
+  },
+  {
+   "c": "e",
+   "start": 0.273,
+   "end": 0.327
+  },
+  {
+   "c": "a",
+   "start": 0.327,
+   "end": 0.38
+  },
+  {
+   "c": "l",
+   "start": 0.38,
+   "end": 0.433
+  },
+  {
+   "c": "e",
+   "start": 0.433,
+   "end": 0.487
+  },
+  {
+   "c": "r",
+   "start": 0.487,
+   "end": 0.54
+  },
+  {
+   "c": " ",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": "s",
+   "start": 0.62,
+   "end": 0.687
+  },
+  {
+   "c": "t",
+   "start": 0.687,
+   "end": 0.753
+  },
+  {
+   "c": "a",
+   "start": 0.753,
+   "end": 0.82
+  },
+  {
+   "c": "n",
+   "start": 0.82,
+   "end": 0.887
+  },
+  {
+   "c": "d",
+   "start": 0.887,
+   "end": 0.953
+  },
+  {
+   "c": "s",
+   "start": 0.953,
+   "end": 1.02
+  },
+  {
+   "c": " ",
+   "start": 1.02,
+   "end": 1.1
+  },
+  {
+   "c": "p",
+   "start": 1.1,
+   "end": 1.207
+  },
+  {
+   "c": "a",
+   "start": 1.207,
+   "end": 1.313
+  },
+  {
+   "c": "t",
+   "start": 1.313,
+   "end": 1.42
+  },
+  {
+   "c": ".",
+   "start": 1.42,
+   "end": 1.74
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "madeWith": {
+  "rule": "the lead's mails B766 (1) and B777 (2), Dec 5, 2026",
+  "settings": {
+   "stability": 1
+  },
+  "readBack": {
+   "text_boost": false,
+   "stability": 1,
+   "similarity": 0.75,
+   "focus": null,
+   "internal_sampling_config": null
+  },
+  "same": true
+ },
+ "wordTimes": [
+  {
+   "w": "Dealer",
+   "start": 0.22,
+   "end": 0.54
+  },
+  {
+   "w": "stands",
+   "start": 0.62,
+   "end": 1.02
+  },
+  {
+   "w": "pat.",
+   "start": 1.1,
+   "end": 1.42
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f85aa5ed2a144fba",
+  "sound": {
+   "from": 0.03,
+   "to": 1.49
+  },
+  "firstWordAfterSound": 0.19
+ }
+}

@@ -1,0 +1,274 @@
+{
+ "id": "C12.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.C12.m02",
+ "take": "rest.C12.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[too casual, quick] Don't worry about what's back there.",
+ "scene": {
+  "file": "audio/voice/source/rest.C12.m02.take1.wav",
+  "start": 0.04,
+  "end": 1.89
+ },
+ "seconds": 1.85,
+ "words": {
+  "start": 0.04,
+  "end": 1.969
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "D",
+   "start": 0.06,
+   "end": 0.121
+  },
+  {
+   "c": "o",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": "n",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": "'",
+   "start": 0.161,
+   "end": 0.221
+  },
+  {
+   "c": "t",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": " ",
+   "start": 0.241,
+   "end": 0.302
+  },
+  {
+   "c": "w",
+   "start": 0.302,
+   "end": 0.362
+  },
+  {
+   "c": "o",
+   "start": 0.362,
+   "end": 0.382
+  },
+  {
+   "c": "r",
+   "start": 0.382,
+   "end": 0.463
+  },
+  {
+   "c": "r",
+   "start": 0.463,
+   "end": 0.503
+  },
+  {
+   "c": "y",
+   "start": 0.503,
+   "end": 0.523
+  },
+  {
+   "c": " ",
+   "start": 0.523,
+   "end": 0.623
+  },
+  {
+   "c": "a",
+   "start": 0.623,
+   "end": 0.664
+  },
+  {
+   "c": "b",
+   "start": 0.664,
+   "end": 0.724
+  },
+  {
+   "c": "o",
+   "start": 0.724,
+   "end": 0.744
+  },
+  {
+   "c": "u",
+   "start": 0.744,
+   "end": 0.784
+  },
+  {
+   "c": "t",
+   "start": 0.784,
+   "end": 0.824
+  },
+  {
+   "c": " ",
+   "start": 0.824,
+   "end": 0.865
+  },
+  {
+   "c": "w",
+   "start": 0.865,
+   "end": 0.885
+  },
+  {
+   "c": "h",
+   "start": 0.885,
+   "end": 0.945
+  },
+  {
+   "c": "a",
+   "start": 0.945,
+   "end": 0.965
+  },
+  {
+   "c": "t",
+   "start": 0.965,
+   "end": 1.005
+  },
+  {
+   "c": "'",
+   "start": 1.005,
+   "end": 1.046
+  },
+  {
+   "c": "s",
+   "start": 1.046,
+   "end": 1.066
+  },
+  {
+   "c": " ",
+   "start": 1.066,
+   "end": 1.126
+  },
+  {
+   "c": "b",
+   "start": 1.126,
+   "end": 1.207
+  },
+  {
+   "c": "a",
+   "start": 1.207,
+   "end": 1.227
+  },
+  {
+   "c": "c",
+   "start": 1.227,
+   "end": 1.287
+  },
+  {
+   "c": "k",
+   "start": 1.287,
+   "end": 1.307
+  },
+  {
+   "c": " ",
+   "start": 1.307,
+   "end": 1.408
+  },
+  {
+   "c": "t",
+   "start": 1.408,
+   "end": 1.428
+  },
+  {
+   "c": "h",
+   "start": 1.428,
+   "end": 1.488
+  },
+  {
+   "c": "e",
+   "start": 1.488,
+   "end": 1.548
+  },
+  {
+   "c": "r",
+   "start": 1.548,
+   "end": 1.629
+  },
+  {
+   "c": "e",
+   "start": 1.629,
+   "end": 1.669
+  },
+  {
+   "c": ".",
+   "start": 1.669,
+   "end": 1.669
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Don't",
+   "start": 0.06,
+   "end": 0.241
+  },
+  {
+   "w": "worry",
+   "start": 0.302,
+   "end": 0.523
+  },
+  {
+   "w": "about",
+   "start": 0.623,
+   "end": 0.824
+  },
+  {
+   "w": "what's",
+   "start": 0.865,
+   "end": 1.066
+  },
+  {
+   "w": "back",
+   "start": 1.126,
+   "end": 1.307
+  },
+  {
+   "w": "there.",
+   "start": 1.408,
+   "end": 1.669
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "77010a7145e6f67b",
+  "sound": {
+   "from": 0.03,
+   "to": 1.73
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "back",
+    "by": 0.074,
+    "timing": 1.2,
+    "tool": 1.126
+   },
+   "end": {
+    "w": "there.",
+    "by": 0.291,
+    "timing": 1.96,
+    "tool": 1.669
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "there."
+  ]
+ }
+}

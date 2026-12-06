@@ -1,0 +1,24 @@
+{
+ "rough": {
+  "face_px": 40001,
+  "face_centre": [
+   1210,
+   764
+  ],
+  "face_radius_px": 112.8,
+  "cloth_px_within_1_25_radius": 0,
+  "cloth_edge_to_face_centre_px": 229,
+  "cloth_edge_to_face_rim_px": 116
+ },
+ "film": {
+  "face_px": 33003,
+  "face_centre": [
+   1209,
+   767
+  ],
+  "face_radius_px": 102.5,
+  "cloth_px_within_1_25_radius": 0,
+  "cloth_edge_to_face_centre_px": 235,
+  "cloth_edge_to_face_rim_px": 133
+ }
+}

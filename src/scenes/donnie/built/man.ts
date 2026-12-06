@@ -1,6 +1,7 @@
 // THE BUILT DONNIE, JOINED: his body GLB (with skeleton, seated/table actions, and Phase 4 clean clay
 // stand-in head mounted on `donnie_head_mount`), posed deterministically for any tick.
 // Three.js with no browser-only drawing so both the app and Node tests run it directly.
+import { makeReach, type Reach, type ThingsOf } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
@@ -9,7 +10,7 @@ import { applyFace, type Head } from "../../../faces/head";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
-import { performanceAt, type Now } from "./played";
+import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
@@ -55,6 +56,8 @@ export interface DrawDonnieOptions {
 
 export interface ShownDonnie {
   now: Now;
+  /** What he was posed as: `now`, or the same performance on another step of its clip where a push's first touch comes later (src/scenes/men/reach.ts, rule (a)). */
+  drawn: Now;
   face: Face;
   props: DonniePropState;
   order: string[];
@@ -76,6 +79,8 @@ export interface BuiltDonnie {
   clips: ReadonlyMap<string, Clip>;
   bones: readonly THREE.Object3D[];
   stepped: boolean;
+  /** His right hand's reach to his stacks; null until `reachDonnie` has read his clips on his seat. */
+  reach: Reach | null;
   drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawDonnieOptions): ShownDonnie;
   pose(name: string, step: number): void;
   /** Poses the bones for what `performanceAt` answers: a performance's step, or the going-over from the pose he was in (src/scenes/men/drawn.ts). The face and the breath are not laid on. */
@@ -238,7 +243,9 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
     // 1. Action pose resets every bone and writes the STEP performance frame.
     // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
-    poseDrawn(now);
+    // A push whose first touch comes later than its clip's (src/scenes/men/reach.ts, rule (a)): the clip's step for this step of the performance.
+    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world as ThingsOf, s, now) : now;
+    poseDrawn(drawn);
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
     const off = lookOffAt(sips, now);
@@ -330,11 +337,31 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     riseOnTop(chest, breathM);
     order.push("breath");
 
+    // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
+    // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
+    // Its way in is paced from where the hand was on the step before the action's first: that pose with this
+    // drawing's turn of the shoulders and its breath.
+    const reached =
+      man.reach && !o.play
+        ? man.reach.apply(
+            world as ThingsOf,
+            s,
+            now,
+            () => enteredOf(s, k, names),
+            (d) => {
+              poseDrawn(d);
+              yawOnTop(chest, face.shoulders.yaw);
+              riseOnTop(chest, breathM);
+            },
+          )
+        : null;
+    if (reached) order.push("reach");
+
     // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
-    const propState = props.apply(now, clips);
+    const propState = props.apply(drawn, clips);
     order.push("props");
     root.updateMatrixWorld(true);
-    return { now, face, props: propState, order, breathM, sipOff: off };
+    return { now, drawn, face, props: propState, order, breathM, sipOff: off };
   };
 
   const dispose = (): void => {
@@ -373,6 +400,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     clips,
     bones,
     stepped: options.stepped !== false,
+    reach: null,
     drawAt,
     pose,
     showNow: poseDrawn,
@@ -387,4 +415,14 @@ export const seatDonnie = (man: Pick<BuiltDonnie, "root">, c: ShowcaseConfig): v
   man.root.position.set(fr.seat[0], fr.seat[1], fr.seat[2]);
   man.root.rotation.set(0, Math.atan2(fr.f[0], fr.f[2]), 0);
   man.root.updateMatrixWorld(true);
+};
+
+/**
+ * Reads his push clips on his seat and makes the reach of his right hand to his stacks (src/scenes/men/reach.ts).
+ * Call it after `seatDonnie`. From then on `drawAt` solves his right arm through a push; register the reach's
+ * giver with the table (`registerReach`) so the stacks go with the hand.
+ */
+export const reachDonnie = (man: BuiltDonnie, c: ShowcaseConfig): Reach | null => {
+  man.reach = makeReach(man, "Donnie", c, (action, variant) => playedFor(action, variant, man.names).name, "", HOME_PERFORMANCE);
+  return man.reach;
 };

@@ -1,0 +1,219 @@
+{
+ "made": "Dec 5, 2026, 02:01 UTC",
+ "agent": "vince_head_builder",
+ "commit": "da36d9934c019835ed45f5f51586c9c4c7ce1c07",
+ "changes": "0",
+ "engine": "Cycles, CPU",
+ "ground": [
+  209,
+  205,
+  206
+ ],
+ "light": "one soft area light from his upper left front, a dim even fill from all round",
+ "layout": "each pair: Target on the left (a copy of the sheet's tile), the render on the right, both 1200 x 896, nothing between them, nothing written on them",
+ "filmSha256": "8c9e2d330b272fd45dd0eece68872ed70f601d923186e9f85d6bb4ca6e50c8db",
+ "pictures": {
+  "A.png": {
+   "face": "rest",
+   "view": "front",
+   "weights": {
+    "eyeLookDownLeft": 0.12,
+    "eyeLookDownRight": 0.12,
+    "mouthPressLeft": 0.3,
+    "mouthPressRight": 0.3,
+    "mouthFrownLeft": 0.25,
+    "mouthFrownRight": 0.3,
+    "browOuterUpLeft": 0.25,
+    "vince_toothpickBite": 0.5
+   },
+   "samples": 48,
+   "metresPerPixel": 0.00061203559731366,
+   "target": "F2",
+   "tile": "neutral",
+   "tileBoxOnSheet": [
+    0,
+    0,
+    1200,
+    896
+   ],
+   "tileEnlargedBy": 1.0,
+   "sheetCopySha256": "3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5",
+   "sheetCopyIsTheApprovedFile": true,
+   "leftHalfAgainstTheTile": {
+    "largestDifferenceOf255": 0,
+    "how": "the left half read back from the written file, less the tile cut afresh from the copy of the sheet"
+   },
+   "what": "left: a copy of F2's tile (neutral). right: the film head on his body with the face 'rest', framed as the tile is framed: same metres a pixel, eye line on the tile's own eye row",
+   "sha256": "9f7de9151ca4891f9625f2d76cf84ea758d609261e1b7c3eff6624ceadcf77a4"
+  },
+  "B.png": {
+   "face": "rest",
+   "view": "side",
+   "weights": {
+    "eyeLookDownLeft": 0.12,
+    "eyeLookDownRight": 0.12,
+    "mouthPressLeft": 0.3,
+    "mouthPressRight": 0.3,
+    "mouthFrownLeft": 0.25,
+    "mouthFrownRight": 0.3,
+    "browOuterUpLeft": 0.25,
+    "vince_toothpickBite": 0.5
+   },
+   "samples": 48,
+   "metresPerPixel": 0.00048684210526315786,
+   "target": "P2",
+   "tile": "left profile, head and shoulders",
+   "tileBoxOnSheet": [
+    900,
+    83,
+    1500,
+    531
+   ],
+   "tileEnlargedBy": 2.0,
+   "sheetCopySha256": "26c5a76cbcf3074c4bcd048eccad9ec96e2e3049592bc03da42f7d78dded2f2b",
+   "sheetCopyIsTheApprovedFile": true,
+   "leftHalfAgainstTheTile": {
+    "largestDifferenceOf255": 0,
+    "how": "the left half read back from the written file, less the tile cut afresh from the copy of the sheet"
+   },
+   "what": "left: a copy of P2's tile (left profile, head and shoulders). right: the film head on his body with the face 'rest', framed as the tile is framed: same metres a pixel, eye line on the tile's own eye row",
+   "sha256": "168f93bfca560c0301be0b6deb5f43b4c27e89d42b6081ffa4f9bb35250e9733"
+  },
+  "C.png": {
+   "face": "laugh",
+   "view": "front",
+   "weights": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "jawOpen": 0.3,
+    "mouthUpperUpLeft": 0.35,
+    "mouthUpperUpRight": 0.35,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "eyeSquintLeft": 0.9,
+    "eyeSquintRight": 0.9,
+    "eyeBlinkLeft": 0.15,
+    "eyeBlinkRight": 0.15,
+    "browInnerUp": 0.3,
+    "browOuterUpLeft": 0.3,
+    "browOuterUpRight": 0.3
+   },
+   "samples": 48,
+   "metresPerPixel": 0.00061203559731366,
+   "target": "F2",
+   "tile": "open laugh",
+   "tileBoxOnSheet": [
+    1200,
+    0,
+    2400,
+    896
+   ],
+   "tileEnlargedBy": 1.0,
+   "sheetCopySha256": "3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5",
+   "sheetCopyIsTheApprovedFile": true,
+   "leftHalfAgainstTheTile": {
+    "largestDifferenceOf255": 0,
+    "how": "the left half read back from the written file, less the tile cut afresh from the copy of the sheet"
+   },
+   "what": "left: a copy of F2's tile (open laugh). right: the film head on his body with the face 'laugh', framed as the tile is framed: same metres a pixel, eye line on the tile's own eye row",
+   "sha256": "83e40c887cdc959c1883fb06c8364954d26699c2edcedc92b2e3326585d9f748"
+  },
+  "D.png": {
+   "face": "scowl",
+   "view": "front",
+   "weights": {
+    "browDownLeft": 1.0,
+    "browDownRight": 1.0,
+    "mouthFrownLeft": 1.0,
+    "mouthFrownRight": 1.0,
+    "mouthShrugLower": 0.8,
+    "mouthShrugUpper": 0.3,
+    "mouthPressLeft": 0.3,
+    "mouthPressRight": 0.3,
+    "eyeSquintLeft": 0.35,
+    "eyeSquintRight": 0.35,
+    "noseSneerLeft": 0.6,
+    "noseSneerRight": 0.6,
+    "eyeLookDownLeft": 0.15,
+    "eyeLookDownRight": 0.15
+   },
+   "samples": 48,
+   "metresPerPixel": 0.00061203559731366,
+   "target": "F2",
+   "tile": "scowl",
+   "tileBoxOnSheet": [
+    0,
+    896,
+    1200,
+    1792
+   ],
+   "tileEnlargedBy": 1.0,
+   "sheetCopySha256": "3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5",
+   "sheetCopyIsTheApprovedFile": true,
+   "leftHalfAgainstTheTile": {
+    "largestDifferenceOf255": 0,
+    "how": "the left half read back from the written file, less the tile cut afresh from the copy of the sheet"
+   },
+   "what": "left: a copy of F2's tile (scowl). right: the film head on his body with the face 'scowl', framed as the tile is framed: same metres a pixel, eye line on the tile's own eye row",
+   "sha256": "143c8a1414c460131205281f254ffe2a8cc2774cbf00b779c9a705e555b13848"
+  },
+  "E.png": {
+   "face": "sideEye",
+   "view": "front",
+   "weights": {
+    "eyeLookOutLeft": 0.9,
+    "eyeLookInRight": 0.9,
+    "browOuterUpLeft": 1.0,
+    "browInnerUp": 0.1,
+    "browDownRight": 1.0,
+    "eyeWideRight": 0.4,
+    "eyeSquintLeft": 0.2,
+    "mouthDimpleLeft": 0.4,
+    "mouthPressLeft": 0.4,
+    "mouthSmileLeft": 0.2,
+    "mouthFrownRight": 0.35,
+    "mouthShrugLower": 0.25
+   },
+   "samples": 48,
+   "metresPerPixel": 0.00061203559731366,
+   "target": "F2",
+   "tile": "sceptical side-eye",
+   "tileBoxOnSheet": [
+    1200,
+    896,
+    2400,
+    1792
+   ],
+   "tileEnlargedBy": 1.0,
+   "sheetCopySha256": "3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5",
+   "sheetCopyIsTheApprovedFile": true,
+   "leftHalfAgainstTheTile": {
+    "largestDifferenceOf255": 0,
+    "how": "the left half read back from the written file, less the tile cut afresh from the copy of the sheet"
+   },
+   "what": "left: a copy of F2's tile (sceptical side-eye). right: the film head on his body with the face 'sideEye', framed as the tile is framed: same metres a pixel, eye line on the tile's own eye row",
+   "sha256": "f761217b6345ddaf4a81ac4076e594af92201bb15ec9162ab5a174314579c32d"
+  },
+  "F.png": {
+   "face": "rest",
+   "view": "threequarter",
+   "weights": {
+    "eyeLookDownLeft": 0.12,
+    "eyeLookDownRight": 0.12,
+    "mouthPressLeft": 0.3,
+    "mouthPressRight": 0.3,
+    "mouthFrownLeft": 0.25,
+    "mouthFrownRight": 0.3,
+    "browOuterUpLeft": 0.25,
+    "vince_toothpickBite": 0.5
+   },
+   "samples": 48,
+   "metresPerPixel": 0.00061203559731366,
+   "target": "none",
+   "what": "the render alone, three-quarter view",
+   "sha256": "5a5602b9b8958aeb847b32ca8befcdba6eff54f088e1f7249fc6784a9057edf8"
+  }
+ }
+}

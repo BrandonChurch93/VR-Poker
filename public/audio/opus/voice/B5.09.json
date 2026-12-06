@@ -1,0 +1,463 @@
+{
+ "id": "B5.09",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B5.09",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B5.09.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[outraged, grudging, threatening] You're raising me? In my bar? Good, I respect it. I'll remember it.",
+ "scene": {
+  "file": "audio/voice/source/B5.09.take1.wav",
+  "start": 0.06,
+  "end": 5.91
+ },
+ "seconds": 5.85,
+ "words": {
+  "start": 0.1,
+  "end": 5.94
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "Y",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "c": "o",
+   "start": 0.12,
+   "end": 0.14
+  },
+  {
+   "c": "u",
+   "start": 0.14,
+   "end": 0.24
+  },
+  {
+   "c": "'",
+   "start": 0.24,
+   "end": 0.26
+  },
+  {
+   "c": "r",
+   "start": 0.26,
+   "end": 0.301
+  },
+  {
+   "c": "e",
+   "start": 0.301,
+   "end": 0.321
+  },
+  {
+   "c": " ",
+   "start": 0.321,
+   "end": 0.461
+  },
+  {
+   "c": "r",
+   "start": 0.461,
+   "end": 0.601
+  },
+  {
+   "c": "a",
+   "start": 0.601,
+   "end": 0.621
+  },
+  {
+   "c": "i",
+   "start": 0.621,
+   "end": 0.681
+  },
+  {
+   "c": "s",
+   "start": 0.681,
+   "end": 0.801
+  },
+  {
+   "c": "i",
+   "start": 0.801,
+   "end": 0.821
+  },
+  {
+   "c": "n",
+   "start": 0.821,
+   "end": 0.861
+  },
+  {
+   "c": "g",
+   "start": 0.861,
+   "end": 0.902
+  },
+  {
+   "c": " ",
+   "start": 0.902,
+   "end": 0.962
+  },
+  {
+   "c": "m",
+   "start": 0.962,
+   "end": 1.042
+  },
+  {
+   "c": "e",
+   "start": 1.042,
+   "end": 1.062
+  },
+  {
+   "c": "?",
+   "start": 1.062,
+   "end": 1.062
+  },
+  {
+   "c": " ",
+   "start": 1.062,
+   "end": 1.623
+  },
+  {
+   "c": "I",
+   "start": 1.623,
+   "end": 1.643
+  },
+  {
+   "c": "n",
+   "start": 1.643,
+   "end": 1.663
+  },
+  {
+   "c": " ",
+   "start": 1.663,
+   "end": 1.783
+  },
+  {
+   "c": "m",
+   "start": 1.783,
+   "end": 1.923
+  },
+  {
+   "c": "y",
+   "start": 1.923,
+   "end": 1.943
+  },
+  {
+   "c": " ",
+   "start": 1.943,
+   "end": 2.104
+  },
+  {
+   "c": "b",
+   "start": 2.104,
+   "end": 2.324
+  },
+  {
+   "c": "a",
+   "start": 2.324,
+   "end": 2.344
+  },
+  {
+   "c": "r",
+   "start": 2.344,
+   "end": 2.384
+  },
+  {
+   "c": "?",
+   "start": 2.384,
+   "end": 2.384
+  },
+  {
+   "c": " ",
+   "start": 2.384,
+   "end": 2.925
+  },
+  {
+   "c": "G",
+   "start": 2.925,
+   "end": 2.965
+  },
+  {
+   "c": "o",
+   "start": 2.965,
+   "end": 3.125
+  },
+  {
+   "c": "o",
+   "start": 3.125,
+   "end": 3.165
+  },
+  {
+   "c": "d",
+   "start": 3.165,
+   "end": 3.205
+  },
+  {
+   "c": ",",
+   "start": 3.205,
+   "end": 3.205
+  },
+  {
+   "c": " ",
+   "start": 3.205,
+   "end": 3.646
+  },
+  {
+   "c": "I",
+   "start": 3.646,
+   "end": 3.666
+  },
+  {
+   "c": " ",
+   "start": 3.666,
+   "end": 3.746
+  },
+  {
+   "c": "r",
+   "start": 3.746,
+   "end": 3.807
+  },
+  {
+   "c": "e",
+   "start": 3.807,
+   "end": 3.867
+  },
+  {
+   "c": "s",
+   "start": 3.867,
+   "end": 4.007
+  },
+  {
+   "c": "p",
+   "start": 4.007,
+   "end": 4.107
+  },
+  {
+   "c": "e",
+   "start": 4.107,
+   "end": 4.147
+  },
+  {
+   "c": "c",
+   "start": 4.147,
+   "end": 4.187
+  },
+  {
+   "c": "t",
+   "start": 4.187,
+   "end": 4.207
+  },
+  {
+   "c": " ",
+   "start": 4.207,
+   "end": 4.327
+  },
+  {
+   "c": "i",
+   "start": 4.327,
+   "end": 4.347
+  },
+  {
+   "c": "t",
+   "start": 4.347,
+   "end": 4.367
+  },
+  {
+   "c": ".",
+   "start": 4.367,
+   "end": 4.367
+  },
+  {
+   "c": " ",
+   "start": 4.367,
+   "end": 4.848
+  },
+  {
+   "c": "I",
+   "start": 4.848,
+   "end": 4.888
+  },
+  {
+   "c": "'",
+   "start": 4.888,
+   "end": 4.908
+  },
+  {
+   "c": "l",
+   "start": 4.908,
+   "end": 4.968
+  },
+  {
+   "c": "l",
+   "start": 4.968,
+   "end": 4.989
+  },
+  {
+   "c": " ",
+   "start": 4.989,
+   "end": 5.029
+  },
+  {
+   "c": "r",
+   "start": 5.029,
+   "end": 5.089
+  },
+  {
+   "c": "e",
+   "start": 5.089,
+   "end": 5.189
+  },
+  {
+   "c": "m",
+   "start": 5.189,
+   "end": 5.289
+  },
+  {
+   "c": "e",
+   "start": 5.289,
+   "end": 5.309
+  },
+  {
+   "c": "m",
+   "start": 5.309,
+   "end": 5.369
+  },
+  {
+   "c": "b",
+   "start": 5.369,
+   "end": 5.449
+  },
+  {
+   "c": "e",
+   "start": 5.449,
+   "end": 5.469
+  },
+  {
+   "c": "r",
+   "start": 5.469,
+   "end": 5.509
+  },
+  {
+   "c": " ",
+   "start": 5.509,
+   "end": 5.61
+  },
+  {
+   "c": "i",
+   "start": 5.61,
+   "end": 5.63
+  },
+  {
+   "c": "t",
+   "start": 5.63,
+   "end": 5.67
+  },
+  {
+   "c": ".",
+   "start": 5.67,
+   "end": 5.67
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You're",
+   "start": 0.08,
+   "end": 0.321
+  },
+  {
+   "w": "raising",
+   "start": 0.461,
+   "end": 0.902
+  },
+  {
+   "w": "me?",
+   "start": 0.962,
+   "end": 1.062
+  },
+  {
+   "w": "In",
+   "start": 1.623,
+   "end": 1.663
+  },
+  {
+   "w": "my",
+   "start": 1.783,
+   "end": 1.943
+  },
+  {
+   "w": "bar?",
+   "start": 2.104,
+   "end": 2.384
+  },
+  {
+   "w": "Good,",
+   "start": 2.925,
+   "end": 3.205
+  },
+  {
+   "w": "I",
+   "start": 3.646,
+   "end": 3.666
+  },
+  {
+   "w": "respect",
+   "start": 3.746,
+   "end": 4.207
+  },
+  {
+   "w": "it.",
+   "start": 4.327,
+   "end": 4.367
+  },
+  {
+   "w": "I'll",
+   "start": 4.848,
+   "end": 4.989
+  },
+  {
+   "w": "remember",
+   "start": 5.029,
+   "end": 5.509
+  },
+  {
+   "w": "it.",
+   "start": 5.61,
+   "end": 5.67
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6d1d50b3f1897384",
+  "sound": {
+   "from": 0.03,
+   "to": 5.73
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "respect",
+    "by": 0.327,
+    "timing": 4.073,
+    "tool": 3.746
+   },
+   "end": {
+    "w": "I",
+    "by": 0.221,
+    "timing": 3.887,
+    "tool": 3.666
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

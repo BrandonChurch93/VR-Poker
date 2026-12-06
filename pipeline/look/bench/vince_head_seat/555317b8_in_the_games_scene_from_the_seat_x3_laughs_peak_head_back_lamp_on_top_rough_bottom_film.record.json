@@ -1,0 +1,34 @@
+{
+ "renderedFrom": {
+  "commit": "555317b804293251a47a83b4367ba934de1fa1fe",
+  "changes": 0,
+  "how": "both head files of that commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page at 16:06 to 16:12 UTC, the tree clean then"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2424284,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half"
+ },
+ "face": "laughPeakHeadBack",
+ "layout": "top: rough head; bottom: film head",
+ "meanLevels": {
+  "top": 82.45,
+  "bottom": 81.49
+ },
+ "picture": "555317b8_in_the_games_scene_from_the_seat_x3_laughs_peak_head_back_lamp_on_top_rough_bottom_film.png",
+ "sha256": "683e3583ae80461749f9821efd38dfd1115c4903589e0fbf09b80168ae04178c"
+}

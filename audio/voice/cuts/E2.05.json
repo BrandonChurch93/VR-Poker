@@ -1,0 +1,412 @@
+{
+ "id": "E2.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "E2.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "E2.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[plain, then relishing it] After the draw it's two stacks a bet. [chuckles] That's when it hurts.",
+ "scene": {
+  "file": "audio/voice/source/E2.05.take1.wav",
+  "start": 0.03,
+  "end": 5.28
+ },
+ "seconds": 5.25,
+ "words": {
+  "start": 0.13,
+  "end": 5.25
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.119,
+   "end": 0.13
+  },
+  {
+   "c": "A",
+   "start": 0.13,
+   "end": 0.178
+  },
+  {
+   "c": "f",
+   "start": 0.178,
+   "end": 0.226
+  },
+  {
+   "c": "t",
+   "start": 0.226,
+   "end": 0.274
+  },
+  {
+   "c": "e",
+   "start": 0.274,
+   "end": 0.322
+  },
+  {
+   "c": "r",
+   "start": 0.322,
+   "end": 0.37
+  },
+  {
+   "c": " ",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "c": "t",
+   "start": 0.45,
+   "end": 0.477
+  },
+  {
+   "c": "h",
+   "start": 0.477,
+   "end": 0.503
+  },
+  {
+   "c": "e",
+   "start": 0.503,
+   "end": 0.53
+  },
+  {
+   "c": " ",
+   "start": 0.53,
+   "end": 0.73
+  },
+  {
+   "c": "d",
+   "start": 0.73,
+   "end": 0.78
+  },
+  {
+   "c": "r",
+   "start": 0.78,
+   "end": 0.83
+  },
+  {
+   "c": "a",
+   "start": 0.83,
+   "end": 0.88
+  },
+  {
+   "c": "w",
+   "start": 0.88,
+   "end": 0.93
+  },
+  {
+   "c": " ",
+   "start": 0.93,
+   "end": 1.17
+  },
+  {
+   "c": "i",
+   "start": 1.17,
+   "end": 1.21
+  },
+  {
+   "c": "t",
+   "start": 1.21,
+   "end": 1.25
+  },
+  {
+   "c": "'",
+   "start": 1.25,
+   "end": 1.37
+  },
+  {
+   "c": "s",
+   "start": 1.37,
+   "end": 1.49
+  },
+  {
+   "c": " ",
+   "start": 1.49,
+   "end": 1.61
+  },
+  {
+   "c": "t",
+   "start": 1.61,
+   "end": 1.65
+  },
+  {
+   "c": "w",
+   "start": 1.65,
+   "end": 1.69
+  },
+  {
+   "c": "o",
+   "start": 1.69,
+   "end": 1.73
+  },
+  {
+   "c": " ",
+   "start": 1.73,
+   "end": 1.89
+  },
+  {
+   "c": "s",
+   "start": 1.89,
+   "end": 1.954
+  },
+  {
+   "c": "t",
+   "start": 1.954,
+   "end": 2.018
+  },
+  {
+   "c": "a",
+   "start": 2.018,
+   "end": 2.082
+  },
+  {
+   "c": "c",
+   "start": 2.082,
+   "end": 2.146
+  },
+  {
+   "c": "k",
+   "start": 2.146,
+   "end": 2.21
+  },
+  {
+   "c": "s",
+   "start": 2.21,
+   "end": 2.29
+  },
+  {
+   "c": " ",
+   "start": 2.29,
+   "end": 2.37
+  },
+  {
+   "c": "a",
+   "start": 2.37,
+   "end": 2.45
+  },
+  {
+   "c": " ",
+   "start": 2.45,
+   "end": 2.53
+  },
+  {
+   "c": "b",
+   "start": 2.53,
+   "end": 2.637
+  },
+  {
+   "c": "e",
+   "start": 2.637,
+   "end": 2.743
+  },
+  {
+   "c": "t",
+   "start": 2.743,
+   "end": 2.85
+  },
+  {
+   "c": ".",
+   "start": 2.85,
+   "end": 2.97
+  },
+  {
+   "c": " ",
+   "start": 2.97,
+   "end": 3.09
+  },
+  {
+   "c": " ",
+   "start": 3.81,
+   "end": 3.93
+  },
+  {
+   "c": "T",
+   "start": 3.93,
+   "end": 3.96
+  },
+  {
+   "c": "h",
+   "start": 3.96,
+   "end": 3.99
+  },
+  {
+   "c": "a",
+   "start": 3.99,
+   "end": 4.02
+  },
+  {
+   "c": "t",
+   "start": 4.02,
+   "end": 4.05
+  },
+  {
+   "c": "'",
+   "start": 4.05,
+   "end": 4.13
+  },
+  {
+   "c": "s",
+   "start": 4.13,
+   "end": 4.21
+  },
+  {
+   "c": " ",
+   "start": 4.21,
+   "end": 4.29
+  },
+  {
+   "c": "w",
+   "start": 4.29,
+   "end": 4.31
+  },
+  {
+   "c": "h",
+   "start": 4.31,
+   "end": 4.33
+  },
+  {
+   "c": "e",
+   "start": 4.33,
+   "end": 4.35
+  },
+  {
+   "c": "n",
+   "start": 4.35,
+   "end": 4.37
+  },
+  {
+   "c": " ",
+   "start": 4.37,
+   "end": 4.45
+  },
+  {
+   "c": "i",
+   "start": 4.45,
+   "end": 4.49
+  },
+  {
+   "c": "t",
+   "start": 4.49,
+   "end": 4.53
+  },
+  {
+   "c": " ",
+   "start": 4.53,
+   "end": 4.61
+  },
+  {
+   "c": "h",
+   "start": 4.61,
+   "end": 4.69
+  },
+  {
+   "c": "u",
+   "start": 4.69,
+   "end": 4.73
+  },
+  {
+   "c": "r",
+   "start": 4.73,
+   "end": 4.77
+  },
+  {
+   "c": "t",
+   "start": 4.77,
+   "end": 4.93
+  },
+  {
+   "c": "s",
+   "start": 4.93,
+   "end": 5.09
+  },
+  {
+   "c": ".",
+   "start": 5.09,
+   "end": 5.25
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "firstTakeShips": {
+  "rule": "kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026",
+  "heard": "E2.05: the row \"After the draw it's two stacks a bet. That's when it hurts.\"; small.en heard \"After the draw, it's two stacks of bet, that's when it hurts.\"; medium.en heard \"After the draw, it's two stacks of bet. Heh, that's when it hurts.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake)"
+ },
+ "wordTimes": [
+  {
+   "w": "After",
+   "start": 0.13,
+   "end": 0.37
+  },
+  {
+   "w": "the",
+   "start": 0.45,
+   "end": 0.53
+  },
+  {
+   "w": "draw",
+   "start": 0.73,
+   "end": 0.93
+  },
+  {
+   "w": "it's",
+   "start": 1.17,
+   "end": 1.49
+  },
+  {
+   "w": "two",
+   "start": 1.61,
+   "end": 1.73
+  },
+  {
+   "w": "stacks",
+   "start": 1.89,
+   "end": 2.29
+  },
+  {
+   "w": "a",
+   "start": 2.37,
+   "end": 2.45
+  },
+  {
+   "w": "bet.",
+   "start": 2.53,
+   "end": 2.85
+  },
+  {
+   "w": "That's",
+   "start": 3.93,
+   "end": 4.21
+  },
+  {
+   "w": "when",
+   "start": 4.29,
+   "end": 4.37
+  },
+  {
+   "w": "it",
+   "start": 4.45,
+   "end": 4.53
+  },
+  {
+   "w": "hurts.",
+   "start": 4.61,
+   "end": 5.09
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"a\" (score 0.099, at 2.385 to 2.405 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "b7c58d6edd16cebf",
+  "sound": {
+   "from": 0.03,
+   "to": 5.16
+  },
+  "firstWordAfterSound": 0.1
+ }
+}

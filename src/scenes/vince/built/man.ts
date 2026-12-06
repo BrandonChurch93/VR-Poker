@@ -2,6 +2,7 @@
 // head hung on `vince_head_mount` with the faces' reader driving its shapes, its eyes and the turn of `neck` and
 // `head` (the lead's ruling B480). Joined without a head (a test of the body alone), the body's stand-in ovoid stays.
 // three.js and no drawing: both browser and Node tests run it.
+import { makeReach, type Reach } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
 import type { World } from "../../../core/world";
@@ -12,7 +13,7 @@ import type { Face, Performance } from "../../../faces/types";
 import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
-import { performanceAt, type Now } from "./played";
+import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 
@@ -61,6 +62,8 @@ export interface DrawOptions {
 
 export interface Shown {
   now: Now;
+  /** What he was posed as: `now`, or the same performance on another step of its clip where a push's first touch comes later (src/scenes/men/reach.ts, rule (a)). */
+  drawn: Now;
   /** The face that was put on his head this tick; null when no head is mounted. */
   face: Face | null;
   /** What was done, in the order it was done: the tests read it. */
@@ -82,6 +85,8 @@ export interface BuiltVince {
   standinHead: THREE.Object3D;
   /** True: the face in steps of faces.stepHz. The body's pose is on the puppet step either way. */
   stepped: boolean;
+  /** His right hand's reach to his stacks; null until `reachVince` has read his clips on his seat. */
+  reach: Reach | null;
   /** Seat-side table props (card fan in left hand, whiskey glass on table / in right hand during sip). */
   props: VinceSeatProps;
   /** Every performance name of the body's file. */
@@ -251,7 +256,9 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
 
     // 1. Apply action pose cleanly from rest to every bone.
     // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
-    poseDrawn(now);
+    // A push whose first touch comes later than its clip's (src/scenes/men/reach.ts, rule (a)): the clip's step for this step of the performance.
+    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world, s, now) : now;
+    poseDrawn(drawn);
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
     const off = lookOffAt(sips, now);
@@ -343,13 +350,31 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     riseOnTop(chest, breathM);
     order.push("breath");
 
+    // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
+    // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
+    // Its way in is paced from where the hand was on the step before the action's first: that pose with this drawing's breath.
+    const reached =
+      man.reach && !o.play
+        ? man.reach.apply(
+            world,
+            s,
+            now,
+            () => enteredOf(s, k, names),
+            (d) => {
+              poseDrawn(d);
+              riseOnTop(chest, breathM);
+            },
+          )
+        : null;
+    if (reached) order.push("reach");
+
     // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
     const holdingCards = world.game?.view ? world.game.view.stillIn.includes("Vince") : true;
-    props.update(now.name, now.step, holdingCards);
+    props.update(drawn.name, drawn.step, holdingCards);
     order.push("props");
 
     root.updateMatrixWorld(true);
-    return { now, face, order, breathM, sipOff: off };
+    return { now, drawn, face, order, breathM, sipOff: off };
   };
 
   const dispose = (): void => {
@@ -368,7 +393,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     for (const m of mats) m.dispose();
   };
 
-  const man: BuiltVince = { root, body, head, standinHead, stepped: options.stepped !== false, props, names, sips, clips, bones, drawAt, pose, showNow: poseDrawn, dispose };
+  const man: BuiltVince = { root, body, head, standinHead, stepped: options.stepped !== false, reach: null, props, names, sips, clips, bones, drawAt, pose, showNow: poseDrawn, dispose };
   return man;
 };
 
@@ -378,4 +403,14 @@ export const seatVince = (man: Pick<BuiltVince, "root">, c: ShowcaseConfig): voi
   man.root.position.set(fr.seat[0], fr.seat[1], fr.seat[2]);
   man.root.rotation.set(0, Math.atan2(fr.f[0], fr.f[2]), 0);
   man.root.updateMatrixWorld(true);
+};
+
+/**
+ * Reads his push clips on his seat and makes the reach of his right hand to his stacks (src/scenes/men/reach.ts).
+ * Call it after `seatVince`. From then on `drawAt` solves his right arm through a push; register the reach's
+ * giver with the table (`registerReach`) so the stacks go with the hand.
+ */
+export const reachVince = (man: BuiltVince, c: ShowcaseConfig): Reach | null => {
+  man.reach = makeReach(man, "Vince", c, (action, variant) => playedFor(action, variant, man.names).name, "", HOME_PERFORMANCE);
+  return man.reach;
 };

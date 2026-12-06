@@ -1,0 +1,79 @@
+{
+ "renderedFrom": {
+  "commit": "6e894f19f20e25be843fc4d1992d62926ed40ab4",
+  "changes": 0,
+  "how": "both head files of this commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2897540,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "cut of 960 x 960",
+  "cutOfTheFrame": [
+   46,
+   0,
+   897,
+   330
+  ]
+ },
+ "face": "rest",
+ "layout": "top: rough; bottom: film; same camera, face and light",
+ "hairPixels": {
+  "rest": {
+   "hairPixels": 80725,
+   "inner": 70281,
+   "angleToFilmDeg": {
+    "median": 12.01,
+    "p90": 27.24
+   },
+   "rough": {
+    "levelMean": 16.3,
+    "brightest1In100": 66.7,
+    "levelRmsAgainst15PxMean": 4.74,
+    "normalRmsAgainst15PxMeanDeg": 3.77
+   },
+   "film": {
+    "levelMean": 15.4,
+    "brightest1In100": 87.0,
+    "levelRmsAgainst15PxMean": 10.43,
+    "normalRmsAgainst15PxMeanDeg": 12.76
+   }
+  },
+  "laughPeakHeadBack": {
+   "hairPixels": 60891,
+   "inner": 51935,
+   "angleToFilmDeg": {
+    "median": 12.36,
+    "p90": 28.21
+   },
+   "rough": {
+    "levelMean": 22.2,
+    "brightest1In100": 70.0,
+    "levelRmsAgainst15PxMean": 4.59,
+    "normalRmsAgainst15PxMeanDeg": 3.78
+   },
+   "film": {
+    "levelMean": 23.5,
+    "brightest1In100": 152.6,
+    "levelRmsAgainst15PxMean": 14.06,
+    "normalRmsAgainst15PxMeanDeg": 12.74
+   }
+  }
+ },
+ "barSaidBeforeTheHairsGroovesAreBaked": "on the hair's pixels from the seat at 3x: rough's normal against its own 15 px mean no less than 9.6 degrees rms (film 12.76), rough's lit level against its own 15 px mean no less than 7.8 at rest and 10.5 at the laugh's peak (three quarters of film's); outline 0 pixels differ; the skin's angle to film no more than 0.05 degrees over c9f636da's medians",
+ "picture": "6e894f19_hair_from_the_seat_x3_rest_lamp_on_top_rough_bottom_film.png",
+ "sha256": "0a335f6824f4b8306631e53df58afe797f89c1919d35822d9bafe53887c9e5b2"
+}

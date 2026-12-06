@@ -1,0 +1,233 @@
+{
+ "id": "E9.05",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.E9.m02",
+ "take": "rest.E9.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, and it's an invitation] Next week, pal.",
+ "scene": {
+  "file": "audio/voice/source/rest.E9.m02.take1.wav",
+  "start": 8.09,
+  "end": 9.41
+ },
+ "seconds": 1.32,
+ "words": {
+  "start": 0.369,
+  "end": 1.43
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.122,
+   "end": 0.122
+  },
+  {
+   "c": "N",
+   "start": 0.122,
+   "end": 0.223
+  },
+  {
+   "c": "e",
+   "start": 0.223,
+   "end": 0.244
+  },
+  {
+   "c": "x",
+   "start": 0.244,
+   "end": 0.345
+  },
+  {
+   "c": "t",
+   "start": 0.345,
+   "end": 0.366
+  },
+  {
+   "c": " ",
+   "start": 0.366,
+   "end": 0.467
+  },
+  {
+   "c": "w",
+   "start": 0.467,
+   "end": 0.548
+  },
+  {
+   "c": "e",
+   "start": 0.548,
+   "end": 0.65
+  },
+  {
+   "c": "e",
+   "start": 0.65,
+   "end": 0.69
+  },
+  {
+   "c": "k",
+   "start": 0.69,
+   "end": 0.711
+  },
+  {
+   "c": ",",
+   "start": 0.711,
+   "end": 0.711
+  },
+  {
+   "c": " ",
+   "start": 0.711,
+   "end": 0.853
+  },
+  {
+   "c": "p",
+   "start": 0.853,
+   "end": 0.995
+  },
+  {
+   "c": "a",
+   "start": 0.995,
+   "end": 1.097
+  },
+  {
+   "c": "l",
+   "start": 1.097,
+   "end": 1.117
+  },
+  {
+   "c": ".",
+   "start": 1.117,
+   "end": 1.117
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Next",
+   "start": 0.122,
+   "end": 0.366
+  },
+  {
+   "w": "week,",
+   "start": 0.467,
+   "end": 0.711
+  },
+  {
+   "w": "pal.",
+   "start": 0.853,
+   "end": 1.117
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0778a8df1a2afb75",
+  "sound": {
+   "from": 0.03,
+   "to": 1.22
+  },
+  "firstWordAfterSound": 0.092,
+  "movedBy": {
+   "start": {
+    "w": "Next",
+    "by": 0.247,
+    "timing": 0.369,
+    "tool": 0.122
+   },
+   "end": {
+    "w": "pal.",
+    "by": 0.073,
+    "timing": 1.19,
+    "tool": 1.117
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.347,
+   "end": 0.369
+  },
+  {
+   "c": "N",
+   "start": 0.369,
+   "end": 0.374
+  },
+  {
+   "c": "e",
+   "start": 0.374,
+   "end": 0.379
+  },
+  {
+   "c": "x",
+   "start": 0.379,
+   "end": 0.385
+  },
+  {
+   "c": "t",
+   "start": 0.385,
+   "end": 0.39
+  },
+  {
+   "c": " ",
+   "start": 0.39,
+   "end": 0.47
+  },
+  {
+   "c": "w",
+   "start": 0.47,
+   "end": 0.53
+  },
+  {
+   "c": "e",
+   "start": 0.53,
+   "end": 0.59
+  },
+  {
+   "c": "e",
+   "start": 0.59,
+   "end": 0.65
+  },
+  {
+   "c": "k",
+   "start": 0.65,
+   "end": 0.71
+  },
+  {
+   "c": ",",
+   "start": 0.71,
+   "end": 0.79
+  },
+  {
+   "c": " ",
+   "start": 0.79,
+   "end": 0.87
+  },
+  {
+   "c": "p",
+   "start": 0.87,
+   "end": 0.977
+  },
+  {
+   "c": "a",
+   "start": 0.977,
+   "end": 1.083
+  },
+  {
+   "c": "l",
+   "start": 1.083,
+   "end": 1.19
+  },
+  {
+   "c": ".",
+   "start": 1.19,
+   "end": 1.43
+  }
+ ]
+}

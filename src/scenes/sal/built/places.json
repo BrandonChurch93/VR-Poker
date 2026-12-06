@@ -2,30 +2,30 @@
  "about": "Made by `npm run sal:places` from the built files. Do not edit by hand. Where the built Sal's points are in the room at rest, for code that must know them on a machine that does not hold the files (the engine; the lead, B205). eyes: midway between the two eyeballs' own points. mouth: midway between the middle of the upper lip and of the lower (a lip: the skin's points that mouthRollUpper or mouthRollLower moves more than half its greatest move), moved along his forward to the lips' foremost point. head: the middle of the box round the head file's skin (the mesh that carries the shapes) and the distance from it to the skin's farthest point. grip: the body file's hold points sal_hold_L and sal_hold_R. cigarTip: the cigar's far end, in his mouth. mount: where the head hangs on the body. reach: the two shoulders at a 25 deg forward lean about spine_1 (matching push-a-bet.3), the palm reach (upper_arm -> forearm -> hand -> middle_1) and the fingertip reach (through middle_3; B368). tests/scene.sal.places.test.ts holds this file equal to the tool to 1 mm where the files are.",
  "pose": "step 0 of sal.action.idle-at-the-table.1 (the home pose), seated by config seat, the face player's face at tick 0 of an empty table with no turn of the head or the shoulders and no breath",
  "from": {
-  "body": "8acad91bfeece931832923c4757bd3484c5b4caf8587839f78ea881bcd1f382f",
-  "head": "b994b0240bfc24c50fb438c9ab33a2ab539752ff1846397fdd233917e9369e2c"
+  "body": "5c61a70a4d303e9ba81944a52444067e14eb89f8078eeeabe15842bdfe504038",
+  "head": "fbb85205485e726001e67c4e296b16837848af83aa34d444b49332c8179535ba"
  },
  "eyes": [
-  -0.0014,
-  1.2809,
-  -0.6562
+  -0.0013,
+  1.2779,
+  -0.6395
  ],
  "mouth": [
-  -0.0111,
-  1.1618,
-  -0.6161
+  -0.0066,
+  1.1395,
+  -0.5839
  ],
  "head": {
   "centre": [
-   -0.0049,
-   1.2157,
-   -0.7758
+   -0.0038,
+   1.2205,
+   -0.7518
   ],
-  "radiusM": 0.2746,
+  "radiusM": 0.3012,
   "halfSize": [
-   0.1724,
-   0.2462,
-   0.1988
+   0.1643,
+   0.2471,
+   0.2041
   ]
  },
  "grip": {
@@ -35,15 +35,15 @@
    -0.5196
   ],
   "R": [
-   -0.2172,
-   0.7918,
-   -0.4869
+   -0.2329,
+   0.8135,
+   -0.5038
   ]
  },
  "cigarTip": [
-  0.1536,
-  1.1572,
-  -0.6073
+  0.1557,
+  1.134,
+  -0.5971
  ],
  "mount": [
   -0.0013,

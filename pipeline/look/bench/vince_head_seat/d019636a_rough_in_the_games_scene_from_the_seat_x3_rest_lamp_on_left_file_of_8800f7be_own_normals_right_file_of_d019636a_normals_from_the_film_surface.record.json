@@ -1,0 +1,76 @@
+{
+ "renderedFrom": {
+  "commit": "d019636a8f19931cd82c7f7856b7010a9ea9c7dc",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte (sha256 starts 542023e7a336f94ce8bc), laid into a worktree of whole-game e6807c57feffa051b40fb7546dc18f705ad44f8d; drawn by the game's page. The other half: the rough file of 8800f7be (the same file as at b694007b), byte for byte, drawn the same way in the same run"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2424284,
+ "roughPointsTrianglesDraws": [
+  7522,
+  13952,
+  4
+ ],
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half",
+  "mmPerPixel": "about 0.36 at the head"
+ },
+ "face": "rest",
+ "tier": "rough",
+ "measured": {
+  "headPixelsMeanLinear": [
+   0.1213,
+   0.1213
+  ],
+  "pixelsOfTheHeadDarkerBy10PercentOrMore": "10.0 %",
+  "lighterBy10PercentOrMore": "7.1 %",
+  "cheekCutOffLine_fallOver4PixelsDownEachOf25Columns_x440to640_y380to520": {
+   "ownNormals": {
+    "median": -0.26,
+    "worst": -0.52
+   },
+   "normalsFromFilm": {
+    "median": -0.27,
+    "worst": -0.8
+   }
+  },
+  "litToShadeWidthMm_80to20Percent": {
+   "ownNormals": 6.1,
+   "normalsFromFilm": 6.5
+  },
+  "normalsOfNeighboursWithin6MmOnTheCheek_medianP90Most": {
+   "ownNormals": [
+    17.4,
+    39.7,
+    72.7
+   ],
+   "normalsFromFilm": [
+    17.3,
+    53.4,
+    69.6
+   ]
+  }
+ },
+ "seenStillDiffering": [
+  "the line across the cheek stands in both halves",
+  "with the film's normals a dark smear stands on the neck under the jaw that the other half does not have",
+  "the hair's flat planes show in both halves"
+ ],
+ "caution": "the builder's own eye read the right half of this pair as darker all over; the numbers say the two halves have the same mean (0.1213), and the same picture laid twice side by side read the same way, so that reading is the viewer's and not the picture's",
+ "picture": "d019636a_rough_in_the_games_scene_from_the_seat_x3_rest_lamp_on_left_file_of_8800f7be_own_normals_right_file_of_d019636a_normals_from_the_film_surface.png",
+ "sha256": "1e29d4ae662e63ae57e13d715d74692ff57979ee7c5090c01b73d3408a2ad4cd"
+}

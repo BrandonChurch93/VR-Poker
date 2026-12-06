@@ -36,7 +36,9 @@ export const KEPT: readonly string[] = [
   "clay_hair",
   "clay_eye",
   "clay_iris",
+  "clay_pupil",
   "clay_toothpick",
+  "clay_brow",
   // Seat-side procedural props (src/scenes/vince/puppet/props.ts)
   "vince.prop.cards",
   "vince.prop.glassWall",

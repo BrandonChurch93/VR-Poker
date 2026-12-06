@@ -1,0 +1,489 @@
+{
+  "commit": "c73e103110742ff8e3e247587b36eb10874d1068",
+  "tier": "rough",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "handsDir": "/home/user/workspace/VR-Poker/public/models/hands",
+  "smallShadows": false,
+  "sleeve": "as the shot says",
+  "studio": {
+    "mmPerPx": 0.29100000000000004,
+    "z": -0.6,
+    "y": 1.12,
+    "camBack": 1.9
+  },
+  "seatCam": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      0,
+      0.86,
+      0.05
+    ],
+    "fov": 70
+  },
+  "shots": {
+    "end_watch": {
+      "file": "end_watch_rough.png",
+      "seconds": 17.6,
+      "calls": 129,
+      "triangles": 209736,
+      "hands": [
+        {
+          "side": "left",
+          "grip": "the watch raised to read (watchPose)",
+          "tipErrs": {
+            "thumb-tip": 0,
+            "index-finger-tip": 0,
+            "middle-finger-tip": 0,
+            "ring-finger-tip": 0,
+            "pinky-finger-tip": 0
+          },
+          "inside": [],
+          "joints": {
+            "wrist": [
+              0.07,
+              1.06,
+              0.668
+            ],
+            "thumb-tip": [
+              0.15585,
+              1.02534,
+              0.67411
+            ],
+            "index-finger-tip": [
+              0.15517,
+              1.00459,
+              0.66961
+            ],
+            "middle-finger-tip": [
+              0.15989,
+              1.01673,
+              0.6498
+            ],
+            "ring-finger-tip": [
+              0.15934,
+              1.03857,
+              0.64444
+            ],
+            "pinky-finger-tip": [
+              0.15764,
+              1.06639,
+              0.64464
+            ],
+            "middle-finger-phalanx-proximal": [
+              0.13733,
+              1.05291,
+              0.6941
+            ]
+          }
+        },
+        {
+          "side": "right",
+          "grip": "at rest (restPose)",
+          "tipErrs": {
+            "thumb-tip": 0,
+            "index-finger-tip": 0,
+            "middle-finger-tip": 0,
+            "ring-finger-tip": 0,
+            "pinky-finger-tip": 0
+          },
+          "inside": [],
+          "joints": {
+            "wrist": [
+              0.14,
+              0.825,
+              0.52
+            ],
+            "thumb-tip": [
+              0.08017,
+              0.80615,
+              0.43647
+            ],
+            "index-finger-tip": [
+              0.09513,
+              0.80287,
+              0.3992
+            ],
+            "middle-finger-tip": [
+              0.11938,
+              0.79512,
+              0.38967
+            ],
+            "ring-finger-tip": [
+              0.14527,
+              0.79879,
+              0.3986
+            ],
+            "pinky-finger-tip": [
+              0.16923,
+              0.80931,
+              0.41403
+            ],
+            "middle-finger-phalanx-proximal": [
+              0.12469,
+              0.83219,
+              0.44944
+            ]
+          }
+        }
+      ]
+    },
+    "end_watch_x3": {
+      "file": "end_watch_x3_rough.png",
+      "seconds": 20,
+      "calls": 95,
+      "triangles": 158635,
+      "hands": [
+        {
+          "side": "left",
+          "grip": "the watch raised to read (watchPose)",
+          "tipErrs": {
+            "thumb-tip": 0,
+            "index-finger-tip": 0,
+            "middle-finger-tip": 0,
+            "ring-finger-tip": 0,
+            "pinky-finger-tip": 0
+          },
+          "inside": [],
+          "joints": {
+            "wrist": [
+              0.07,
+              1.06,
+              0.668
+            ],
+            "thumb-tip": [
+              0.15585,
+              1.02534,
+              0.67411
+            ],
+            "index-finger-tip": [
+              0.15517,
+              1.00459,
+              0.66961
+            ],
+            "middle-finger-tip": [
+              0.15989,
+              1.01673,
+              0.6498
+            ],
+            "ring-finger-tip": [
+              0.15934,
+              1.03857,
+              0.64444
+            ],
+            "pinky-finger-tip": [
+              0.15764,
+              1.06639,
+              0.64464
+            ],
+            "middle-finger-phalanx-proximal": [
+              0.13733,
+              1.05291,
+              0.6941
+            ]
+          }
+        },
+        {
+          "side": "right",
+          "grip": "at rest (restPose)",
+          "tipErrs": {
+            "thumb-tip": 0,
+            "index-finger-tip": 0,
+            "middle-finger-tip": 0,
+            "ring-finger-tip": 0,
+            "pinky-finger-tip": 0
+          },
+          "inside": [],
+          "joints": {
+            "wrist": [
+              0.14,
+              0.825,
+              0.52
+            ],
+            "thumb-tip": [
+              0.08017,
+              0.80615,
+              0.43647
+            ],
+            "index-finger-tip": [
+              0.09513,
+              0.80287,
+              0.3992
+            ],
+            "middle-finger-tip": [
+              0.11938,
+              0.79512,
+              0.38967
+            ],
+            "ring-finger-tip": [
+              0.14527,
+              0.79879,
+              0.3986
+            ],
+            "pinky-finger-tip": [
+              0.16923,
+              0.80931,
+              0.41403
+            ],
+            "middle-finger-phalanx-proximal": [
+              0.12469,
+              0.83219,
+              0.44944
+            ]
+          }
+        }
+      ]
+    },
+    "end_rank": {
+      "file": "end_rank_rough.png",
+      "seconds": 15,
+      "calls": 130,
+      "triangles": 209748,
+      "hands": [
+        {
+          "side": "left",
+          "grip": "at rest (restPose)",
+          "tipErrs": {
+            "thumb-tip": 0,
+            "index-finger-tip": 0,
+            "middle-finger-tip": 0,
+            "ring-finger-tip": 0,
+            "pinky-finger-tip": 0
+          },
+          "inside": [],
+          "joints": {
+            "wrist": [
+              -0.14,
+              0.825,
+              0.52
+            ],
+            "thumb-tip": [
+              -0.08017,
+              0.80615,
+              0.43647
+            ],
+            "index-finger-tip": [
+              -0.09513,
+              0.80287,
+              0.3992
+            ],
+            "middle-finger-tip": [
+              -0.11938,
+              0.79512,
+              0.38967
+            ],
+            "ring-finger-tip": [
+              -0.14527,
+              0.79879,
+              0.3986
+            ],
+            "pinky-finger-tip": [
+              -0.16923,
+              0.80931,
+              0.41403
+            ],
+            "middle-finger-phalanx-proximal": [
+              -0.12469,
+              0.83219,
+              0.44944
+            ]
+          }
+        },
+        {
+          "side": "right",
+          "grip": "ranking_card",
+          "tipErrs": {
+            "thumb-tip": 0,
+            "index-finger-tip": 0,
+            "middle-finger-tip": 0,
+            "ring-finger-tip": 0,
+            "pinky-finger-tip": 0
+          },
+          "inside": [
+            {
+              "thing": "ranking_card",
+              "deepestMm": 0.39,
+              "pointsOver1mm": 0,
+              "pointsWithin20mm": 1418
+            }
+          ],
+          "joints": {
+            "wrist": [
+              0.023,
+              0.971,
+              0.701
+            ],
+            "thumb-tip": [
+              0.05768,
+              1.05372,
+              0.66371
+            ],
+            "index-finger-tip": [
+              0.06455,
+              1.07868,
+              0.63764
+            ],
+            "middle-finger-tip": [
+              0.03037,
+              1.04891,
+              0.69524
+            ],
+            "ring-finger-tip": [
+              0.01305,
+              1.04362,
+              0.68629
+            ],
+            "pinky-finger-tip": [
+              -0.00628,
+              1.03629,
+              0.67002
+            ],
+            "middle-finger-phalanx-proximal": [
+              0.03799,
+              1.0201,
+              0.64972
+            ]
+          }
+        }
+      ]
+    },
+    "end_rank_x3": {
+      "file": "end_rank_x3_rough.png",
+      "seconds": 18.1,
+      "calls": 98,
+      "triangles": 170902,
+      "hands": [
+        {
+          "side": "left",
+          "grip": "at rest (restPose)",
+          "tipErrs": {
+            "thumb-tip": 0,
+            "index-finger-tip": 0,
+            "middle-finger-tip": 0,
+            "ring-finger-tip": 0,
+            "pinky-finger-tip": 0
+          },
+          "inside": [],
+          "joints": {
+            "wrist": [
+              -0.14,
+              0.825,
+              0.52
+            ],
+            "thumb-tip": [
+              -0.08017,
+              0.80615,
+              0.43647
+            ],
+            "index-finger-tip": [
+              -0.09513,
+              0.80287,
+              0.3992
+            ],
+            "middle-finger-tip": [
+              -0.11938,
+              0.79512,
+              0.38967
+            ],
+            "ring-finger-tip": [
+              -0.14527,
+              0.79879,
+              0.3986
+            ],
+            "pinky-finger-tip": [
+              -0.16923,
+              0.80931,
+              0.41403
+            ],
+            "middle-finger-phalanx-proximal": [
+              -0.12469,
+              0.83219,
+              0.44944
+            ]
+          }
+        },
+        {
+          "side": "right",
+          "grip": "ranking_card",
+          "tipErrs": {
+            "thumb-tip": 0,
+            "index-finger-tip": 0,
+            "middle-finger-tip": 0,
+            "ring-finger-tip": 0,
+            "pinky-finger-tip": 0
+          },
+          "inside": [
+            {
+              "thing": "ranking_card",
+              "deepestMm": 0.39,
+              "pointsOver1mm": 0,
+              "pointsWithin20mm": 1418
+            }
+          ],
+          "joints": {
+            "wrist": [
+              0.023,
+              0.971,
+              0.701
+            ],
+            "thumb-tip": [
+              0.05768,
+              1.05372,
+              0.66371
+            ],
+            "index-finger-tip": [
+              0.06455,
+              1.07868,
+              0.63764
+            ],
+            "middle-finger-tip": [
+              0.03037,
+              1.04891,
+              0.69524
+            ],
+            "ring-finger-tip": [
+              0.01305,
+              1.04362,
+              0.68629
+            ],
+            "pinky-finger-tip": [
+              -0.00628,
+              1.03629,
+              0.67002
+            ],
+            "middle-finger-phalanx-proximal": [
+              0.03799,
+              1.0201,
+              0.64972
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "seatLoaded": {
+    "left.0": {
+      "meshes": [
+        "left_hand",
+        "left_hand_shadow",
+        "left_watch_dial"
+      ],
+      "triangles": 15170,
+      "bones": 25
+    },
+    "right.0": {
+      "meshes": [
+        "right_hand",
+        "right_hand_shadow"
+      ],
+      "triangles": 14676,
+      "bones": 25
+    }
+  },
+  "madeSeconds": 108.1
+}

@@ -26,6 +26,7 @@ import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d
 import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, mergeThingForRough, oneShadowShapeAsked, type Casters, type OneShadowShape, type ShadowShape } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
+import { plateFromWorld, plateText, type ShopPlate } from "./plate";
 
 export {
   applyHouseCardHoverHit,
@@ -830,7 +831,38 @@ const drawPrice = (
 export interface HouseCardRenderContext {
   /** Count of each item currently owned/bought tonight (derived from world.shop.bought). */
   readonly ownedCounts?: Readonly<Partial<Record<ShopItemId, number>>>;
+  /** What the BUY plate of the thing's page says (src/shop/plate.ts; read from the world by `plateFromWorld`). With none, or BUY, the plate is drawn as before. */
+  readonly plate?: ShopPlate;
 }
+
+/**
+ * How the plate looks when it says ORDERED or TABLE'S FULL (the lead's B907, 3 and B930, 3). The numbers are
+ * the words' builder's (Dec 5, 2026), after `ui.backing.soft` in src/ui/tuning.ts: its ground and its ink.
+ * The border is 2 px on the card's 1024 px canvas and 1 px on its 512 px one. The type is the BUY plate's.
+ */
+export const PLATE_LOOK = {
+  orderedFill: "#1e1712",
+  fullFill: "#2a1814",
+  border: "#9c7b43",
+  /** ORDERED with the plate in focus, while one more order of it can be paid for. */
+  borderFocus: "#c8a564",
+  ink: "#f8efda",
+  borderPxAt1024: 2,
+  typeOfWidth: 0.040,
+} as const;
+
+/**
+ * How the OWNED badge looks (the lead's B980, 2a): of the plates' family. The numbers are the words' builder's
+ * (Dec 5, 2026): the ORDERED plate's ground and border, a quieter ink, the border 2 px on the card's 1024 px
+ * canvas and 1 px on its 512 px one. The badge keeps its own box and its own type (the plate's 0.040 type does
+ * not go into its 43 px box: STATED by the words' builder). It looks the same hovered, in focus or neither.
+ */
+export const OWNED_LOOK = {
+  fill: PLATE_LOOK.orderedFill,
+  border: PLATE_LOOK.border,
+  ink: "#d0c0a2",
+  borderPxAt1024: PLATE_LOOK.borderPxAt1024,
+} as const;
 
 const drawCornerBadge = (
   ctx: CanvasRenderingContext2D,
@@ -843,6 +875,7 @@ const drawCornerBadge = (
   badgeH: number,
   radius: number,
   maxWidth?: number,
+  look?: { readonly border: string; readonly borderPx: number; readonly ink: string },
 ): void => {
   ctx.save();
   ctx.font = `bold ${fontPx}px 'Courier New', monospace`;
@@ -855,7 +888,12 @@ const drawCornerBadge = (
   ctx.fillStyle = bgColor;
   roundRect(ctx, bx, y, badgeW, badgeH, radius);
   ctx.fill();
-  ctx.fillStyle = PALETTE.creamText;
+  if (look) {
+    ctx.strokeStyle = look.border;
+    ctx.lineWidth = look.borderPx;
+    ctx.stroke();
+  }
+  ctx.fillStyle = look ? look.ink : PALETTE.creamText;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   if (rawTextW > innerTextMaxW) {
@@ -878,6 +916,7 @@ export const renderHouseCardCanvas = (
   const h = canvas.height;
   const ctx = canvas.getContext("2d")!;
   const ownedCounts = renderCtx?.ownedCounts;
+  const ownedLook = { border: OWNED_LOOK.border, borderPx: Math.max(1, Math.round((w * OWNED_LOOK.borderPxAt1024) / 1024)), ink: OWNED_LOOK.ink };
 
   // Card stock background
   ctx.fillStyle = PALETTE.cardBg;
@@ -957,16 +996,32 @@ export const renderHouseCardCanvas = (
           rx + rw,
           h * 0.335,
           "right",
-          PALETTE.ownedBadgeBg,
+          OWNED_LOOK.fill,
           Math.round(w * 0.020),
           h * 0.064,
           w * 0.008,
           badgeMaxW,
+          ownedLook,
         );
       }
 
-      // BUY button (drawn from shared layout.buy.uv)
-      if (detail.canBuy) {
+      // BUY button (drawn from shared layout.buy.uv). While an order of the thing is in the queue or under way
+      // it reads ORDERED (with the count over one); for 3 s after the guard dropped one, TABLE'S FULL.
+      const plate = renderCtx?.plate && renderCtx.plate.word !== "BUY" ? renderCtx.plate : null;
+      if (plate) {
+        ctx.fillStyle = plate.word === "ORDERED" ? PLATE_LOOK.orderedFill : PLATE_LOOK.fullFill;
+        roundRect(ctx, buyRect.x, buyRect.y, buyRect.w, buyRect.h, w * 0.016);
+        ctx.fill();
+        // In focus the border is the lighter brass, and only while a press would be one more order he can pay for.
+        ctx.strokeStyle = plate.word === "ORDERED" && detail.canBuy && state.detailFocus === "buy" ? PLATE_LOOK.borderFocus : PLATE_LOOK.border;
+        ctx.lineWidth = Math.max(1, Math.round((w * PLATE_LOOK.borderPxAt1024) / 1024));
+        ctx.stroke();
+        ctx.fillStyle = PLATE_LOOK.ink;
+        ctx.font = `bold ${Math.round(w * PLATE_LOOK.typeOfWidth)}px 'Courier New', monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(plateText(plate), buyRect.x + buyRect.w / 2, buyRect.y + buyRect.h / 2);
+      } else if (detail.canBuy) {
         ctx.fillStyle = PALETTE.crimson;
         roundRect(ctx, buyRect.x, buyRect.y, buyRect.w, buyRect.h, w * 0.016);
         ctx.fill();
@@ -998,7 +1053,7 @@ export const renderHouseCardCanvas = (
         ctx.lineTo(buyRect.x + buyRect.w * 0.92, buyRect.y + buyRect.h * 0.46);
         ctx.stroke();
       }
-      if (state.detailFocus === "buy") {
+      if (!plate && state.detailFocus === "buy") {
         const inset = Math.max(4, w * 0.0052);
         ctx.strokeStyle = PALETTE.hoverInnerRing;
         ctx.lineWidth = Math.max(2.2, w * 0.0028);
@@ -1157,11 +1212,12 @@ export const renderHouseCardCanvas = (
         x + cellW - badgeInsetX,
         y + badgeInsetY,
         "right",
-        PALETTE.ownedBadgeBg,
+        OWNED_LOOK.fill,
         badgeFontPx,
         badgeH,
         w * 0.006,
         ownedMaxW,
+        ownedLook,
       );
     }
 
@@ -1211,6 +1267,7 @@ export const buildHouseCardRenderKey = (
   state: Readonly<HouseCardState>,
   playerNonPotDollars: number,
   ownedCounts: Readonly<Partial<Record<ShopItemId, number>>>,
+  plate?: ShopPlate,
 ): string => {
   const safeDollars = sanitizeNonNegFinite(playerNonPotDollars, 0);
   const ownedKey = Object.entries(ownedCounts)
@@ -1219,7 +1276,7 @@ export const buildHouseCardRenderKey = (
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([k, v]) => `${k}:${v}`)
     .join(",");
-  return `${state.open ? "open" : "closed"}|${state.view}|${state.category}|${state.selectedItemId ?? ""}|${state.hoveredItemId ?? ""}|${state.detailFocus ?? ""}|${safeDollars}|${ownedKey}`;
+  return `${state.open ? "open" : "closed"}|${state.view}|${state.category}|${state.selectedItemId ?? ""}|${state.hoveredItemId ?? ""}|${state.detailFocus ?? ""}|${safeDollars}|${ownedKey}${plate && plate.word !== "BUY" ? `|${plateText(plate)}` : ""}`;
 };
 
 export interface ShopSceneDrawer {
@@ -1536,7 +1593,7 @@ export const buildShopScene = (
   const buildThingModel = (t: Thing): THREE.Group | null => {
     const item = (SHOP_MODEL_OF_KIND[t.kind] as ShopItemId | undefined) ?? null;
     const row = KINDS[t.kind];
-    const model = buildShopKindMesh(t.kind, item, { shape: row.shape, size: row.size, colour: row.colour });
+    const model = buildShopKindMesh(t.kind, item, { shape: row.shape, size: row.size, colour: row.colour }, stage.tier === "rough");
     if (!model) return null;
     model.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(model);
@@ -1751,10 +1808,12 @@ export const buildShopScene = (
         const id = entry.item as ShopItemId;
         ownedCounts[id] = (ownedCounts[id] ?? 0) + 1;
       }
-      const key = buildHouseCardRenderKey(state, dollars, ownedCounts);
+      // What the plate of the page that is open says, read from the world alone (src/shop/plate.ts).
+      const plate = state.view === "detail" && state.selectedItemId && world.shop ? plateFromWorld(world.shop, state.selectedItemId) : undefined;
+      const key = buildHouseCardRenderKey(state, dollars, ownedCounts, plate);
       if (key !== lastKey) {
         if (canvas && canvas.getContext?.("2d")) {
-          renderHouseCardCanvas(canvas, state, dollars, cfg, { ownedCounts });
+          renderHouseCardCanvas(canvas, state, dollars, cfg, { ownedCounts, plate });
           if (tex) tex.needsUpdate = true;
           redrawCount += 1;
         }

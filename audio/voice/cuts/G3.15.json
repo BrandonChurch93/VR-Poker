@@ -1,0 +1,305 @@
+{
+ "id": "G3.15",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "G3.15",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G3.15.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, final] I'll hold on to that.",
+ "scene": {
+  "file": "audio/voice/source/G3.15.take1.wav",
+  "start": 0.08,
+  "end": 1.84
+ },
+ "seconds": 1.76,
+ "words": {
+  "start": 0.08,
+  "end": 1.76
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.243,
+   "end": 0.243
+  },
+  {
+   "c": "I",
+   "start": 0.243,
+   "end": 0.283
+  },
+  {
+   "c": "'",
+   "start": 0.283,
+   "end": 0.324
+  },
+  {
+   "c": "l",
+   "start": 0.324,
+   "end": 0.384
+  },
+  {
+   "c": "l",
+   "start": 0.384,
+   "end": 0.405
+  },
+  {
+   "c": " ",
+   "start": 0.405,
+   "end": 0.526
+  },
+  {
+   "c": "h",
+   "start": 0.526,
+   "end": 0.587
+  },
+  {
+   "c": "o",
+   "start": 0.587,
+   "end": 0.647
+  },
+  {
+   "c": "l",
+   "start": 0.647,
+   "end": 0.708
+  },
+  {
+   "c": "d",
+   "start": 0.708,
+   "end": 0.728
+  },
+  {
+   "c": " ",
+   "start": 0.728,
+   "end": 0.85
+  },
+  {
+   "c": "o",
+   "start": 0.85,
+   "end": 0.89
+  },
+  {
+   "c": "n",
+   "start": 0.89,
+   "end": 0.91
+  },
+  {
+   "c": " ",
+   "start": 0.91,
+   "end": 0.991
+  },
+  {
+   "c": "t",
+   "start": 0.991,
+   "end": 1.052
+  },
+  {
+   "c": "o",
+   "start": 1.052,
+   "end": 1.072
+  },
+  {
+   "c": " ",
+   "start": 1.072,
+   "end": 1.133
+  },
+  {
+   "c": "t",
+   "start": 1.133,
+   "end": 1.153
+  },
+  {
+   "c": "h",
+   "start": 1.153,
+   "end": 1.254
+  },
+  {
+   "c": "a",
+   "start": 1.254,
+   "end": 1.295
+  },
+  {
+   "c": "t",
+   "start": 1.295,
+   "end": 1.396
+  },
+  {
+   "c": ".",
+   "start": 1.396,
+   "end": 1.396
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'll",
+   "start": 0.243,
+   "end": 0.405
+  },
+  {
+   "w": "hold",
+   "start": 0.526,
+   "end": 0.728
+  },
+  {
+   "w": "on",
+   "start": 0.85,
+   "end": 0.91
+  },
+  {
+   "w": "to",
+   "start": 0.991,
+   "end": 1.072
+  },
+  {
+   "w": "that.",
+   "start": 1.133,
+   "end": 1.396
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "74e8db121f0db869",
+  "sound": {
+   "from": 0.03,
+   "to": 1.54
+  },
+  "firstWordAfterSound": 0.213,
+  "movedBy": {
+   "start": {
+    "w": "I'll",
+    "by": 0.163,
+    "timing": 0.08,
+    "tool": 0.243
+   },
+   "end": {
+    "w": "on",
+    "by": 0.05,
+    "timing": 0.96,
+    "tool": 0.91
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.08
+  },
+  {
+   "c": "I",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "c": "'",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "c": "l",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "c": "l",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": "h",
+   "start": 0.48,
+   "end": 0.54
+  },
+  {
+   "c": "o",
+   "start": 0.54,
+   "end": 0.6
+  },
+  {
+   "c": "l",
+   "start": 0.6,
+   "end": 0.66
+  },
+  {
+   "c": "d",
+   "start": 0.66,
+   "end": 0.72
+  },
+  {
+   "c": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "c": "o",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": "n",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": " ",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "c": "t",
+   "start": 1,
+   "end": 1.02
+  },
+  {
+   "c": "o",
+   "start": 1.02,
+   "end": 1.04
+  },
+  {
+   "c": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "c": "t",
+   "start": 1.12,
+   "end": 1.18
+  },
+  {
+   "c": "h",
+   "start": 1.18,
+   "end": 1.24
+  },
+  {
+   "c": "a",
+   "start": 1.24,
+   "end": 1.3
+  },
+  {
+   "c": "t",
+   "start": 1.3,
+   "end": 1.36
+  },
+  {
+   "c": ".",
+   "start": 1.36,
+   "end": 1.76
+  }
+ ]
+}

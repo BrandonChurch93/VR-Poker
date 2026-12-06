@@ -76,8 +76,13 @@ export const builtVince =
       console.error(why);
       return asBefore(why);
     }
-    const { seatVince } = await import("./man");
+    const { seatVince, reachVince } = await import("./man");
     seatVince(man, ctx.config);
+    // His right hand's reach to his stacks, and its steps given to the table (the lead's B795 (1)): a stack of
+    // his goes to the pot from the tick his hand is at it, with the hand.
+    const reach = reachVince(man, ctx.config);
+    const { registerReach } = await import("../../men/reach");
+    const unregister = reach ? registerReach(reach) : null;
     stage.root.add(man.root);
     state.drawn = "built";
     state.why = `body ${files.body}, head ${files.head}`;
@@ -88,6 +93,7 @@ export const builtVince =
         man.drawAt(world, frame.tick);
       },
       dispose() {
+        unregister?.();
         man.dispose();
       },
     };

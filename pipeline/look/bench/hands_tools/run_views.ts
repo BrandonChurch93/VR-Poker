@@ -363,6 +363,12 @@ const watchUp = (): { hands: DrawnHand[]; things: DrawnThing[]; wrist: Vec3; elb
   const w = watchPose(cfg, SEAT_CAM.place);
   return { hands: [asDrawn("left", w, "the watch raised to read (watchPose)"), restOf("right")], things: [], wrist: w.p, elbow: elbowFor("left", { p: w.p, q: w.q }).elbow };
 };
+/** The ranking card held up to read in the right hand (the game's lookPose for that kind); the left at rest. The card is a plain box here: its print is the table's. */
+const rankUp = (): { hands: DrawnHand[]; things: DrawnThing[]; card: Vec3 } => {
+  const look = lookPose("right", cfg, gripFor("right", shapeOfKind("ranking_card")), SEAT_CAM.place, "ranking_card");
+  const held = holding("right", { p: look.p, q: look.q }, "ranking_card");
+  return { hands: [restOf("left"), held.hand], things: held.things, card: held.things[0]!.pose.p };
+};
 /** The right arm stretched out, its hand carrying a chip over the pot; where a player who looks down at his own forearm looks. */
 const armOut = (): { hands: DrawnHand[]; things: DrawnThing[]; forearm: Vec3 } => {
   const chip: ThingShape = { id: "chip", kind: "chip", p: [0, TABLE.feltY, 0.3], q: [0, 0, 0, 1], radius: 0.0195, halfHeight: 0.0017, flat: true, where: "table" };
@@ -372,10 +378,39 @@ const armOut = (): { hands: DrawnHand[]; things: DrawnThing[]; forearm: Vec3 } =
   return { hands: [restOf("left"), asDrawn("right", h, "the arm stretched out over the pot (carryPose)")], things: [], forearm: add(h.p, scale(along, 0.3)) };
 };
 
+// ---------------------------------------------------------------- one hand alone in a grip, from the player's eyes (B1065, 2)
+/**
+ * The fan of five, a glass wrapped and a chip pinched, each hand alone, where the game's own poses have the hand
+ * (the fan held up to look: lookPose; a thing carried over the felt: carryPose), from the player's own eyes at 3x,
+ * aimed at the knuckles. stretch_marks.mts reads these frames' records and finds the edges the grip stretches most.
+ */
+const stretchShot = (side: HandSide, kind: "fan" | "glass" | "chip"): Shot => {
+  const s = side === "right" ? 1 : -1;
+  let made: { hand: DrawnHand; things: DrawnThing[] };
+  if (kind === "fan") {
+    const look = lookPose(side, cfg, gripFor(side, shapeOfKind("fan", 5)), GAME_CAM.place);
+    made = holding(side, { p: look.p, q: look.q }, "fan");
+  } else if (kind === "glass") {
+    const h = carryPose(side, cfg, shapeOfKind("glass"), [s * 0.16, TABLE.feltY + 0.14, 0.42]);
+    made = holding(side, { p: h.p, q: h.q }, "glass");
+  } else {
+    const chip: ThingShape = { id: "chip", kind: "chip", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.0195, halfHeight: 0.0017, flat: true, where: "hand" };
+    const grip = gripFor(side, chip);
+    const h = carryPose(side, cfg, chip, [s * 0.12, TABLE.feltY + 0.08, 0.36]);
+    const as = heldAs(grip, h.q);
+    made = {
+      hand: { side, wrist: { p: h.p, q: h.q }, pinch: grip.pinch, curl: as.curl, around: grip.around ?? 0, grip: "chip", gripName: grip.core ?? gripNameFor(chip) },
+      things: [{ shape: "disc", size: [0.039, 0.0034, 0.039], colour: 0xa8322c, pose: composePose({ p: h.p, q: h.q }, as.thingInHand), kind: "chip" }],
+    };
+  }
+  return { name: `stretch_${kind}_${side}`, page: "seat", cam: { place: GAME_CAM.place, aim: knucklesOf(made.hand), fov: GAME_CAM.fov / 3 }, hands: [made.hand], things: made.things, note: `the ${side} hand alone: ${kind === "fan" ? "the fan of five held up to look" : kind === "glass" ? "a glass wrapped, carried over the felt" : "a chip pinched, carried over the felt"}; the player's own eyes, 3x, aimed at the knuckles` };
+};
+const STRETCH: Shot[] = (["fan", "glass", "chip"] as const).flatMap((kind) => (["left", "right"] as HandSide[]).map((side) => stretchShot(side, kind)));
+
 // ---------------------------------------------------------------- the list
 const h3 = h3Hands(), h4 = h4Hands(), seat = seatHands(), fanShot = fanUp(), nearG = nearGlass(), nearR = nearRaised(), nearO = nearOpen();
 const packR = packRest(), packP = packPlay(), packS = packStudio();
-const farK = farKnock(), watchU = watchUp(), armO = armOut();
+const farK = farKnock(), watchU = watchUp(), armO = armOut(), rankU = rankUp();
 const zoom = (name: string, of: { hands: DrawnHand[]; things: DrawnThing[] }, px: number, py: number): Shot => ({ name, page: "studio", cam: studioCam(at(px, py), 3), ...of, mmPerPx: (MM * 1000) / 3, note: `3x, centred on pixel ${px},${py} of the approved sheet` });
 const SHOTS: Shot[] = [
   { name: "h3", page: "studio", cam: studioCam(), ...h3, mmPerPx: MM * 1000 },
@@ -404,12 +439,15 @@ const SHOTS: Shot[] = [
   { name: "end_pot", page: "seat", cam: GAME_CAM, hands: armO.hands, things: [], note: "the right hand carrying a chip over the pot; the player's own view" },
   { name: "end_watch", page: "seat", cam: GAME_CAM, hands: watchU.hands, things: [], note: "the left wrist raised to read the watch; the player's own view" },
   { name: "end_watch_x3", page: "seat", cam: { place: GAME_CAM.place, aim: watchU.wrist, fov: GAME_CAM.fov / 3 }, hands: watchU.hands, things: [], note: "3x, aimed at the left wrist" },
+  { name: "end_rank", page: "seat", cam: GAME_CAM, hands: rankU.hands, things: rankU.things, note: "the ranking card held up to read in the right hand; the player's own view" },
+  { name: "end_rank_x3", page: "seat", cam: { place: GAME_CAM.place, aim: rankU.card, fov: GAME_CAM.fov / 3 }, hands: rankU.hands, things: rankU.things, note: "3x, aimed at the ranking card's middle" },
   { name: "end_low_knock", page: "seat", cam: SEAT_CAM, ...farK, note: "the right fist down at the farthest knock; the bench's lower view" },
   { name: "end_low_pot", page: "seat", cam: SEAT_CAM, hands: armO.hands, things: [], note: "the right hand carrying a chip over the pot; the bench's lower view" },
   { name: "end_arm_out", page: "seat", cam: { place: SEAT_CAM.place, aim: armO.forearm, fov: 100 }, hands: armO.hands, things: [], note: "the right arm stretched out over the pot; from the eye's place, looking down at the forearm 0.3 m up from the wrist, 100 degrees high" },
   { name: "pack_rest", page: "seat", cam: packCam(packR.hands), hands: packR.hands, things: packR.things, marks: packMarks(packR.hands), note: `both hands where the game rests them; from the seat, ${PACK_ZOOM}x` },
   { name: "pack_play", page: "seat", cam: packCam(packP.hands), hands: packP.hands, things: packP.things, marks: packMarks(packP.hands), note: `the two cards held up; a fist down on the felt; from the seat, ${PACK_ZOOM}x` },
   { name: "pack_studio", page: "studio", cam: studioCam(), ...packS, mmPerPx: MM * 1000, note: "the open hand; a pinch with a bottle cap in it" },
+  ...STRETCH,
 ].filter((s) => only.length === 0 || only.some((o) => s.name === o || s.name.startsWith(o + "_") || (o === "grips" && s.name.startsWith("grips"))));
 
 // ---------------------------------------------------------------- the page's own helper (plain JS, no second three.js)

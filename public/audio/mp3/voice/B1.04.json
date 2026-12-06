@@ -1,0 +1,157 @@
+{
+ "id": "B1.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B1.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B1.04.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] New guy bets.",
+ "scene": {
+  "file": "audio/voice/source/B1.04.take1.remake.wav",
+  "start": 0.16,
+  "end": 1.52
+ },
+ "seconds": 1.36,
+ "words": {
+  "start": 0.08,
+  "end": 1.36
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "N",
+   "start": 0.101,
+   "end": 0.162
+  },
+  {
+   "c": "e",
+   "start": 0.162,
+   "end": 0.183
+  },
+  {
+   "c": "w",
+   "start": 0.183,
+   "end": 0.223
+  },
+  {
+   "c": " ",
+   "start": 0.223,
+   "end": 0.304
+  },
+  {
+   "c": "g",
+   "start": 0.304,
+   "end": 0.386
+  },
+  {
+   "c": "u",
+   "start": 0.386,
+   "end": 0.426
+  },
+  {
+   "c": "y",
+   "start": 0.426,
+   "end": 0.447
+  },
+  {
+   "c": " ",
+   "start": 0.447,
+   "end": 0.568
+  },
+  {
+   "c": "b",
+   "start": 0.568,
+   "end": 0.67
+  },
+  {
+   "c": "e",
+   "start": 0.67,
+   "end": 0.771
+  },
+  {
+   "c": "t",
+   "start": 0.771,
+   "end": 0.832
+  },
+  {
+   "c": "s",
+   "start": 0.832,
+   "end": 0.853
+  },
+  {
+   "c": ".",
+   "start": 0.853,
+   "end": 0.853
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "madeWith": {
+  "rule": "the lead's mails B766 (1) and B777 (2), Dec 5, 2026",
+  "settings": {
+   "stability": 1
+  },
+  "readBack": {
+   "internal_sampling_config": null,
+   "stability": 1,
+   "similarity": 0.75,
+   "text_boost": false,
+   "focus": null
+  },
+  "same": true
+ },
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.101,
+   "end": 0.223
+  },
+  {
+   "w": "guy",
+   "start": 0.304,
+   "end": 0.447
+  },
+  {
+   "w": "bets.",
+   "start": 0.568,
+   "end": 0.853
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d482be12946de681",
+  "sound": {
+   "from": 0.03,
+   "to": 1.36
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "guy",
+    "by": 0.064,
+    "timing": 0.24,
+    "tool": 0.304
+   },
+   "end": {
+    "w": "bets.",
+    "by": 0.107,
+    "timing": 0.96,
+    "tool": 0.853
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

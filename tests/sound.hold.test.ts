@@ -81,7 +81,10 @@ describe("a word that ends after the file has stopped sounding ends at that edge
     expect(cut.words).toBeNull();
     expect(cut.timing.endMovedToTheSound).toBeUndefined();
     expect(cut.charactersAsCame).toBeUndefined();
-    expect(cut.timing.sound.to).toBe(cut.seconds);
+    // Since Dec 5, 2026, 10:25 AM MT the cut is call 2's (the lead's mail B884 (2)): it ends in a measured silence
+    // inside the laugh, so its last sound lies a little before the file's end and never after it.
+    expect(cut.timing.sound.to).toBeLessThanOrEqual(cut.seconds);
+    expect(cut.seconds - cut.timing.sound.to).toBeLessThan(0.1);
     // The letters of the old cut, as they came, still do not pass against the sound it had.
     expect(timeRow({ kind: "line", characters: came }, null, { from: 0.03, to: 2.42, runs: [] }).passed).toBe(false);
   });

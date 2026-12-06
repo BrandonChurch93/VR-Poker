@@ -1,0 +1,51 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.fold.test.ts > at a fold the fan leaves the hand (B792) > Donnie, rough: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+MEASURED Donnie rough fold variant 0 (donnie.action.fold.1, 21 steps): said down from step 6; the fan's hold is 140.9 mm from his row's middle card there, 140.9 mm at its nearest (step 6)
+MEASURED Donnie rough fold variant 1 (donnie.action.fold.2, 23 steps): said down from step 6; the fan's hold is 146.8 mm from his row's middle card there, 140.9 mm at its nearest (step 5)
+MEASURED Donnie rough fold variant 2 (donnie.action.fold.3, 23 steps): said down from step 6; the fan's hold is 146.3 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+
+stdout | tests/men.fold.test.ts > at a fold the fan leaves the hand (B792) > Donnie, film: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+MEASURED Donnie film fold variant 0 (donnie.action.fold.1, 21 steps): said down from step 6; the fan's hold is 140.9 mm from his row's middle card there, 140.9 mm at its nearest (step 6)
+MEASURED Donnie film fold variant 1 (donnie.action.fold.2, 23 steps): said down from step 6; the fan's hold is 146.8 mm from his row's middle card there, 140.9 mm at its nearest (step 5)
+MEASURED Donnie film fold variant 2 (donnie.action.fold.3, 23 steps): said down from step 6; the fan's hold is 146.3 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+
+ ❯  unit  tests/men.fold.test.ts (4 tests | 2 failed) 374ms
+     × Vince, rough: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row 119ms
+     × Vince, film: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row 103ms
+     ✓ Donnie, rough: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row 57ms
+     ✓ Donnie, film: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row 94ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/men.fold.test.ts > at a fold the fan leaves the hand (B792) > Vince, rough: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+AssertionError: Vince rough fold variant 0 (vince.action.fold.1, 17 steps): the step from which the fan is said down: expected -1 to be greater than or equal to 0
+ ❯ tests/men.fold.test.ts:81:79
+     79|           const first = down.indexOf(true);
+     80|           const label = `${who} ${tier} fold variant ${v} (${name}, ${…
+     81|           expect(first, `${label}: the step from which the fan is said…
+       |                                                                               ^
+     82|           expect(first, `${label}: a step of the performance after it`…
+     83|           expect(down.slice(first).every((d) => d), `${label}: down fr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/men.fold.test.ts > at a fold the fan leaves the hand (B792) > Vince, film: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+AssertionError: Vince film fold variant 0 (vince.action.fold.1, 17 steps): the step from which the fan is said down: expected -1 to be greater than or equal to 0
+ ❯ tests/men.fold.test.ts:81:79
+     79|           const first = down.indexOf(true);
+     80|           const label = `${who} ${tier} fold variant ${v} (${name}, ${…
+     81|           expect(first, `${label}: the step from which the fan is said…
+       |                                                                               ^
+     82|           expect(first, `${label}: a step of the performance after it`…
+     83|           expect(down.slice(first).every((d) => d), `${label}: down fr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  15:25:22
+   Duration  1.38s (transform 626ms, setup 0ms, import 818ms, tests 374ms, environment 0ms)
+

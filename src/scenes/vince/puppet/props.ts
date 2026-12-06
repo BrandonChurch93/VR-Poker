@@ -48,6 +48,18 @@ export const SIP_ACTIONS = new Set<string>(["vince.action.sip"]);
 /** Step window [firstLiftedStep, lastLiftedStep] inside sip clips where the glass is held in hand_R. */
 export const SIP_HOLD_STEPS = { start: 6, end: 29 } as const;
 
+/**
+ * The step of each fold from which the fan is out of his hand (the lead's ruling B792 (2), Dec 5, 2026): the
+ * last step of the push's hold, where the fan's hold is nearest his row (MEASURED 82 mm on both, rough and
+ * film). It was "step 18 or later" for every fold: `fold.1` has 17 steps, so the two variants of the puppet's
+ * three that draw it never laid the fan down (MEASURED 0 of 14 folds on three whole nights), and `fold.2`
+ * laid it down with the hand 276 mm from the row, on its way home. tests/men.fold.test.ts holds a row for
+ * every fold the file has.
+ */
+export const FOLD_DOWN_STEP: Readonly<Record<string, number>> = { "vince.action.fold.1": 9, "vince.action.fold.2": 15 };
+/** A fold with no row above: as it was before B792. */
+const FOLD_DOWN_STEP_OTHER = 18;
+
 const stripVariant = (actionName: string): string => actionName.replace(/\.\d+$/, "");
 
 /**
@@ -70,8 +82,8 @@ export const propStateFor = (
   if (part === "vince.action.stand-up" || part === "vince.action.top-up-his-money") {
     showCards = false;
   } else if (part === "vince.action.fold") {
-    // Cards remain visible as he slides them forward, then release onto the felt after push peak (step >= 18).
-    showCards = step < 18;
+    // The cards stay in his hand as he slides them forward and leave it on the last step of the push's hold.
+    showCards = step < (FOLD_DOWN_STEP[actionName] ?? FOLD_DOWN_STEP_OTHER);
   } else if (CARD_ACTIONS.has(part)) {
     showCards = true;
   }

@@ -254,15 +254,24 @@ describe("a missing head file is said aloud: no built body with a plain ball", (
           if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh);
         });
         expect(meshes.length, `${man} ${tier}: draws`).toBe(draws);
-        expect(meshes.filter((m) => m.castShadow).length, `${man} ${tier}: cast`).toBe(cast);
-        for (const m of meshes) expect(m.castShadow, `${man} ${tier} ${m.name}`).toBe(m.userData.castShadow !== false);
+        // B1232 (3) / Place 2 (headcast.ts): the rough head casts no shadow (0); the film head casts per extras.castShadow.
+        const expectedCast = tier === "rough" ? 0 : cast;
+        expect(meshes.filter((m) => m.castShadow).length, `${man} ${tier}: cast`).toBe(expectedCast);
+        for (const m of meshes) {
+          expect(m.castShadow, `${man} ${tier} ${m.name}`).toBe(tier === "rough" ? false : m.userData.castShadow !== false);
+        }
         said[`${man} ${tier}`] = { draws, cast, carriesTheWord: cast < draws };
         built.dispose();
       }
     }
-    // Vince's files carry the word from 233d9335 (his builder's count: film 7 draws, 2 cast; rough 4 draws, 1 casts).
-    expect(said["Vince film"]).toEqual({ draws: 7, cast: 2, carriesTheWord: true });
-    expect(said["Vince rough"]).toEqual({ draws: 4, cast: 1, carriesTheWord: true });
+    // Vince's files carry the word from 233d9335 (his builder's count: film 7 draws, 2 cast; rough 4 draws, 1
+    // casts). His film head from 3b0d4952 is 10 draws, 3 casting (STATED by his builder and the joiner, B700).
+    // The counts are the head's file's own and move with it; what is held here is what does not: each of his
+    // files says of some draw that it casts none (fewer cast than are drawn). The loop above holds the counts
+    // themselves to each file.
+    expect(said["Vince film"]!.carriesTheWord, `Vince film: ${JSON.stringify(said["Vince film"])}`).toBe(true);
+    expect(said["Vince rough"]!.carriesTheWord, `Vince rough: ${JSON.stringify(said["Vince rough"])}`).toBe(true);
+    console.log(`Vince's heads: film ${JSON.stringify(said["Vince film"])}, rough ${JSON.stringify(said["Vince rough"])}`);
   });
 
   it("the drawers print the error and draw the stand-in whole, with the real loaders", async () => {

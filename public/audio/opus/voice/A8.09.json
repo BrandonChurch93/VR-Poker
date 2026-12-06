@@ -1,0 +1,293 @@
+{
+ "id": "A8.09",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A8.09",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A8.09.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[surprised, says it twice] That's a straight. He's got a straight.",
+ "scene": {
+  "file": "audio/voice/source/A8.09.take1.wav",
+  "start": 0.1,
+  "end": 2.57
+ },
+ "seconds": 2.47,
+ "words": {
+  "start": 0.06,
+  "end": 2.62
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "T",
+   "start": 0.08,
+   "end": 0.1
+  },
+  {
+   "c": "h",
+   "start": 0.1,
+   "end": 0.141
+  },
+  {
+   "c": "a",
+   "start": 0.141,
+   "end": 0.181
+  },
+  {
+   "c": "t",
+   "start": 0.181,
+   "end": 0.221
+  },
+  {
+   "c": "'",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": "s",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": " ",
+   "start": 0.261,
+   "end": 0.361
+  },
+  {
+   "c": "a",
+   "start": 0.361,
+   "end": 0.382
+  },
+  {
+   "c": " ",
+   "start": 0.382,
+   "end": 0.462
+  },
+  {
+   "c": "s",
+   "start": 0.462,
+   "end": 0.582
+  },
+  {
+   "c": "t",
+   "start": 0.582,
+   "end": 0.623
+  },
+  {
+   "c": "r",
+   "start": 0.623,
+   "end": 0.743
+  },
+  {
+   "c": "a",
+   "start": 0.743,
+   "end": 0.783
+  },
+  {
+   "c": "i",
+   "start": 0.783,
+   "end": 0.803
+  },
+  {
+   "c": "g",
+   "start": 0.803,
+   "end": 0.843
+  },
+  {
+   "c": "h",
+   "start": 0.843,
+   "end": 0.863
+  },
+  {
+   "c": "t",
+   "start": 0.863,
+   "end": 0.884
+  },
+  {
+   "c": ".",
+   "start": 0.884,
+   "end": 0.884
+  },
+  {
+   "c": " ",
+   "start": 0.884,
+   "end": 1.386
+  },
+  {
+   "c": "H",
+   "start": 1.386,
+   "end": 1.426
+  },
+  {
+   "c": "e",
+   "start": 1.426,
+   "end": 1.486
+  },
+  {
+   "c": "'",
+   "start": 1.486,
+   "end": 1.506
+  },
+  {
+   "c": "s",
+   "start": 1.506,
+   "end": 1.546
+  },
+  {
+   "c": " ",
+   "start": 1.546,
+   "end": 1.586
+  },
+  {
+   "c": "g",
+   "start": 1.586,
+   "end": 1.627
+  },
+  {
+   "c": "o",
+   "start": 1.627,
+   "end": 1.687
+  },
+  {
+   "c": "t",
+   "start": 1.687,
+   "end": 1.707
+  },
+  {
+   "c": " ",
+   "start": 1.707,
+   "end": 1.767
+  },
+  {
+   "c": "a",
+   "start": 1.767,
+   "end": 1.787
+  },
+  {
+   "c": " ",
+   "start": 1.787,
+   "end": 1.847
+  },
+  {
+   "c": "s",
+   "start": 1.847,
+   "end": 1.948
+  },
+  {
+   "c": "t",
+   "start": 1.948,
+   "end": 1.988
+  },
+  {
+   "c": "r",
+   "start": 1.988,
+   "end": 2.109
+  },
+  {
+   "c": "a",
+   "start": 2.109,
+   "end": 2.149
+  },
+  {
+   "c": "i",
+   "start": 2.149,
+   "end": 2.189
+  },
+  {
+   "c": "g",
+   "start": 2.189,
+   "end": 2.209
+  },
+  {
+   "c": "h",
+   "start": 2.209,
+   "end": 2.229
+  },
+  {
+   "c": "t",
+   "start": 2.229,
+   "end": 2.269
+  },
+  {
+   "c": ".",
+   "start": 2.269,
+   "end": 2.269
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "That's",
+   "start": 0.08,
+   "end": 0.261
+  },
+  {
+   "w": "a",
+   "start": 0.361,
+   "end": 0.382
+  },
+  {
+   "w": "straight.",
+   "start": 0.462,
+   "end": 0.884
+  },
+  {
+   "w": "He's",
+   "start": 1.386,
+   "end": 1.546
+  },
+  {
+   "w": "got",
+   "start": 1.586,
+   "end": 1.707
+  },
+  {
+   "w": "a",
+   "start": 1.767,
+   "end": 1.787
+  },
+  {
+   "w": "straight.",
+   "start": 1.847,
+   "end": 2.269
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "58b52158a959028c",
+  "sound": {
+   "from": 0.03,
+   "to": 2.35
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "straight.",
+    "by": 0.213,
+    "timing": 2.06,
+    "tool": 1.847
+   },
+   "end": {
+    "w": "straight.",
+    "by": 0.056,
+    "timing": 0.94,
+    "tool": 0.884
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

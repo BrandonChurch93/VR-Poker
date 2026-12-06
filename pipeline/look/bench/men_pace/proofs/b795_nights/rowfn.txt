@@ -1,0 +1,5 @@
+(w) => {
+  const men = Object.entries(w.men ?? {}).map(([n, m]) => `${n}:${m.action}/v${m.variant}@${m.actionSince}`).join(" ");
+  const g = w.game ?? {};
+  return `${men} | step=${g.stepNumber} before=${g.happeningsBefore} waiting=${g.waitingSince} over=${g.over} auto=${w.hands?.autoplay} | pending=${JSON.stringify(g.pending ?? null).slice(0, 160)} | happenings=${JSON.stringify(g.happenings ?? null).slice(0, 1500)}`;
+}

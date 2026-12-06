@@ -1,0 +1,16 @@
+{
+ "made": "Dec 5, 2026, 00:10 UTC",
+ "agent": "vince_head_builder",
+ "commit": "15354188db42ded044e806be7d5daaf4fe74deff",
+ "changes": "0",
+ "what": "left: the film head at rest on his body, his left profile. right: a copy of P2's profile, head and shoulders. Same metres a pixel, eye lines on one row",
+ "engine": "Cycles, CPU",
+ "light": "one soft area light from his upper left front (the side F2 is lit from), a dim even fill from all round (world 0.35), plain mid-grey behind",
+ "filmSha256": "6f7937e53357b82e0cadf941f723c4802a43a93dd6f258355a17265b34e5c673",
+ "roughSha256": "da41937a3246320b28e0804040d5f02ec6d3098435bd0bf1c7fb14558704e82b",
+ "sha256": "0a4ad7eb824135cdf3212bc2f02c5fd0cdce17dc4fbbaa47df14ed2663e06b55",
+ "metresPerPixel": 0.0006086956521739131,
+ "eyeLineRow": 392.64285714285717,
+ "weights": {},
+ "samples": 48
+}

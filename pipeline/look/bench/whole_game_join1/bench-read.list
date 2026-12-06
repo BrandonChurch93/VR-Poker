@@ -1,0 +1,27 @@
+# The folders under pipeline/look/bench/ that a test, a tool or a source reads, written by benchread.mjs (B908, 3a).
+# 25 of 191 folders; each with the first file that names it. Do not edit by hand.
+donnie_scene_pass1	src/scenes/donnie/built/bench.shots.mjs
+hands_pass1	pipeline/blender/hands/README.md
+hands_pass27	pipeline/blender/hands/build_hands.py
+hands_pass29	tests/hands.watch-under-cuff.test.ts
+hands_pass30	tests/hands.one-watch.test.ts
+hands_tools	pipeline/blender/hands/README.md
+m46	src/world/HANDOVER.md
+men_glass_holds	src/scenes/men/glassnight.tool.ts
+men_pace	pipeline/blender/donnie/actions.json
+shop_pass29	src/shop/AGAINST-KIT13.md
+shop_pass30	src/shop/AGAINST-KIT13.md
+shop_pass36	src/shop/AGAINST-KIT13.md
+shop_pass37	src/shop/LATE.md
+shop_pass38	src/shop/AGAINST-KIT13.md
+shop_pass40	src/shop/AGAINST-KIT13.md
+shop_pass41	src/shop/AGAINST-KIT13.md
+shop_pass44	src/shop/ROUGH-THINGS.md
+shop_tools	src/shop/LATE.md
+table_pass1	pipeline/blender/table/README.md
+table_pass2	pipeline/blender/table/README.md
+table_pass24	pipeline/look/bench/table_tools/make_blind_pack.py
+table_tools	src/scenes/table/draw.ts
+vince_head_blind	pipeline/heads/vince/blind_pack.sh
+vince_head_faces	pipeline/heads/vince/face_pair.sh
+whole_game_join1	config/showcase.json

@@ -1,0 +1,22 @@
+{
+ "made": "Dec 4, 2026, 21:28 UTC",
+ "agent": "vince_head_builder",
+ "commit": "607ff06dd5645127b5de667435865f86607098cc",
+ "changes": "0",
+ "what": "top: jawOpen at 1, front and three-quarter. bottom: eyeBlinkLeft and eyeBlinkRight at 1, front and left profile",
+ "engine": "Cycles, CPU",
+ "light": "one soft area light, plain mid-grey behind",
+ "filmSha256": "56b817a795700eed7be3060557a9cd1507cc7a9b0748fde536b916547e4afefe",
+ "roughSha256": "0ea37873e7223b8175ba27133c88db62a2a55d9b3743acbf835c1732ea416921",
+ "sha256": "b8b6855d7ee9e9a2466c00746c3704bba53f19d7e5f0a48213c29e6369f7ea70",
+ "weights": [
+  {
+   "jawOpen": 1.0
+  },
+  {
+   "eyeBlinkLeft": 1.0,
+   "eyeBlinkRight": 1.0
+  }
+ ],
+ "samples": 48
+}

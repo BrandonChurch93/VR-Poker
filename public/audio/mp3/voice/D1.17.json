@@ -1,0 +1,144 @@
+{
+ "id": "D1.17",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D1.m05",
+ "take": "rest.D1.m05.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[pushing his luck, grinning] Consulting who?",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m05.take1.wav",
+  "start": 4.5,
+  "end": 5.96
+ },
+ "seconds": 1.46,
+ "words": {
+  "start": 0.06,
+  "end": 1.586
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.054,
+   "end": 0.06
+  },
+  {
+   "c": "C",
+   "start": 0.06,
+   "end": 0.151
+  },
+  {
+   "c": "o",
+   "start": 0.151,
+   "end": 0.243
+  },
+  {
+   "c": "n",
+   "start": 0.243,
+   "end": 0.334
+  },
+  {
+   "c": "s",
+   "start": 0.334,
+   "end": 0.426
+  },
+  {
+   "c": "u",
+   "start": 0.426,
+   "end": 0.517
+  },
+  {
+   "c": "l",
+   "start": 0.517,
+   "end": 0.609
+  },
+  {
+   "c": "t",
+   "start": 0.609,
+   "end": 0.7
+  },
+  {
+   "c": "i",
+   "start": 0.7,
+   "end": 0.753
+  },
+  {
+   "c": "n",
+   "start": 0.753,
+   "end": 0.807
+  },
+  {
+   "c": "g",
+   "start": 0.807,
+   "end": 0.86
+  },
+  {
+   "c": " ",
+   "start": 0.86,
+   "end": 0.94
+  },
+  {
+   "c": "w",
+   "start": 0.94,
+   "end": 1.153
+  },
+  {
+   "c": "h",
+   "start": 1.153,
+   "end": 1.35
+  },
+  {
+   "c": "o",
+   "start": 1.35,
+   "end": 1.35
+  },
+  {
+   "c": "?",
+   "start": 1.35,
+   "end": 1.35
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Consulting",
+   "start": 0.06,
+   "end": 0.86
+  },
+  {
+   "w": "who?",
+   "start": 0.94,
+   "end": 1.35
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"who?\" (score 0.001, at 1.257 to 1.318 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d106cc2647f51174",
+  "sound": {
+   "from": 0.03,
+   "to": 1.35
+  },
+  "firstWordAfterSound": 0.03,
+  "outsideTheSoundAsItCame": [
+   "who?"
+  ],
+  "endMovedToTheSound": {
+   "words": [
+    {
+     "w": "who?",
+     "from": 1.58,
+     "to": 1.35
+    }
+   ],
+   "note": "the manager's call M33: the word as it came ended after the file's last sounding slice (slices of 0.01 s, within 40 dB of the file's peak); its end is moved to that edge, in seconds from the file's start. Nothing else of the row's timing is changed and the row stays not passed."
+  }
+ }
+}

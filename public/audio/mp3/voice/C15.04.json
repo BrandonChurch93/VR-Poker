@@ -1,0 +1,141 @@
+{
+ "id": "C15.04",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.C15.m01",
+ "take": "rest.C15.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[hopeful, resigned] Can I have one?",
+ "scene": {
+  "file": "audio/voice/source/rest.C15.m01.take1.wav",
+  "start": 4.18,
+  "end": 5.425
+ },
+ "seconds": 1.245,
+ "words": {
+  "start": 0.06,
+  "end": 1.06
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.052,
+   "end": 0.06
+  },
+  {
+   "c": "C",
+   "start": 0.06,
+   "end": 0.113
+  },
+  {
+   "c": "a",
+   "start": 0.113,
+   "end": 0.167
+  },
+  {
+   "c": "n",
+   "start": 0.167,
+   "end": 0.22
+  },
+  {
+   "c": " ",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": "I",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": " ",
+   "start": 0.38,
+   "end": 0.46
+  },
+  {
+   "c": "h",
+   "start": 0.46,
+   "end": 0.52
+  },
+  {
+   "c": "a",
+   "start": 0.52,
+   "end": 0.58
+  },
+  {
+   "c": "v",
+   "start": 0.58,
+   "end": 0.64
+  },
+  {
+   "c": "e",
+   "start": 0.64,
+   "end": 0.7
+  },
+  {
+   "c": " ",
+   "start": 0.7,
+   "end": 0.78
+  },
+  {
+   "c": "o",
+   "start": 0.78,
+   "end": 0.86
+  },
+  {
+   "c": "n",
+   "start": 0.86,
+   "end": 0.94
+  },
+  {
+   "c": "e",
+   "start": 0.94,
+   "end": 1.02
+  },
+  {
+   "c": "?",
+   "start": 1.02,
+   "end": 1.06
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Can",
+   "start": 0.06,
+   "end": 0.22
+  },
+  {
+   "w": "I",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "w": "have",
+   "start": 0.46,
+   "end": 0.7
+  },
+  {
+   "w": "one?",
+   "start": 0.78,
+   "end": 1.02
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "5c61d4b7f136ab98",
+  "sound": {
+   "from": 0.03,
+   "to": 1.17
+  },
+  "firstWordAfterSound": 0.03
+ }
+}
