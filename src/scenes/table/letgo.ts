@@ -849,10 +849,19 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
 //   - The way is the straight line over the felt from where the thing lies to the place asked for. It is not
 //     lifted, and it goes round nothing unless the caller asks (`round`: then, where a standing thing stops the
 //     straight way, it takes the way round over the felt that a let-go thing goes home by, slideWay).
-//   - WHAT STANDS BETWEEN STOPS IT (B357: "A sliding thing never pushes another thing"): every thing that is not
-//     flat, and every flat thing whose top is LET_GO.pileM over the felt or more (a stack, a pile). The thing's
-//     own outline, as it lies, comes no nearer one of them than LET_GO.standClearM; it slides to the last place
-//     of the line where that holds and lies there. Nothing is pushed.
+//   - WHAT STANDS BETWEEN STOPS THE WAY ON THE FELT (B357: "A sliding thing never pushes another thing"): every
+//     thing that is not flat, and every flat thing whose top is LET_GO.pileM over the felt or more (a stack, a
+//     pile). The thing's own outline, as it lies, comes no nearer one of them than LET_GO.standClearM. Nothing
+//     is pushed.
+//   - STOPPED SO, IT COMES BY THE LIFTED WAY (the lead's B1396 (4), Dec 6, 2026: "when the way on the felt is
+//     stopped by a standing thing, the thing comes home by the lifted way. Bars: 21 of 21 arrive for a stack, a
+//     card and the keys; nothing else moves over 0.5 mm; the least gap to a standing thing 2 mm on every tick;
+//     no step over 50 mm."): straight up where it lies, level LET_GO.liftClearM over the top of every standing
+//     thing its widest reach passes within LET_GO.standClearM of, and straight down on the place asked for
+//     (liftedWay, the way a let-go thing goes home by). Asked to go round, the way round on the felt is tried
+//     first. Only where the place asked for is one it may not be set down on (part of it off the felt, over
+//     the ranking card, or nearer a standing thing than LET_GO.standClearM) does it slide to the last place of
+//     the line that is clear and lie there, as it did before that ruling.
 //   - WHAT LIES LOW IS RIDDEN OVER, as on every slide of this file (a card, a bill, the two cards of words): the
 //     thing's height is read each tick from what lies under its middle (stepGoWays), and it comes down off it by
 //     LET_GO.downStepM a tick at the most.
@@ -877,6 +886,8 @@ export interface SlideBack {
   shortM: number;
   /** True when it goes round what stands between (only when asked to: `round`). */
   round: boolean;
+  /** True when it comes by the lifted way: up where it lies, level over what stands between, down on the place asked for (B1396 4). */
+  lifted: boolean;
 }
 /** True when `t` is a thing `slideBack` takes: the player's own money or card, or the keys, lying on the table in no hand and on no way. */
 export const maySlideBack = (t: Thing): boolean => {
@@ -890,16 +901,17 @@ export const maySlideBack = (t: Thing): boolean => {
  * THE SLIDE PLAYED BACKWARD: the thing `t` (maySlideBack) slides over the felt from where it lies straight to
  * `to`, the place the hand waits at, turned as it lies. From the next tick on it is on a way (`data.path`), and
  * on the way's last tick it lies at `ends`, at rest. Null when `t` is not such a thing or `to` is no place.
- * What stands between stops it short (see above): `arrives` is then false and `stoppedBy` names it; with
- * nowhere to go at all `ticks` is 0 and it is not touched. With `round` it goes round what stands between
- * where there is a way round.
+ * Where a standing thing stops the way on the felt it comes by the lifted way (`lifted`), and arrives. What
+ * stops it short (the felt's edge, the ranking card, a place asked for that it may not be set down on): `arrives`
+ * is then false and `stoppedBy` names it; with nowhere to go at all `ticks` is 0 and it is not touched. With
+ * `round` it goes round what stands between where there is a way round, before the lifted way is taken.
  */
 export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false): SlideBack | null => {
   if (!maySlideBack(t) || !Array.isArray(to) || !Number.isFinite(to[0]) || !Number.isFinite(to[1])) return null;
   const list = things.list;
   const from: Flat = [t.p[0], t.p[2]];
   const far = Math.hypot(to[0] - from[0], to[1] - from[1]);
-  const stay = (by: string): SlideBack => ({ ticks: 0, ends: from, arrives: far <= 1e-6, stoppedBy: far <= 1e-6 ? "" : by, shortM: far, round: false });
+  const stay = (by: string): SlideBack => ({ ticks: 0, ends: from, arrives: far <= 1e-6, stoppedBy: far <= 1e-6 ? "" : by, shortM: far, round: false, lifted: false });
   if (far <= 1e-6) return stay("");
   // A thing that lies on it holds it where it is.
   const top = t.p[1] + halfOf(t);
@@ -968,8 +980,20 @@ export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false
     if (way) {
       forget(t);
       const ticks = startGoWay(things, t, way.map((p): Pt => [p[0], supportY(list, t, p[0], p[1]) + halfOf(t), p[1], 1]), qUnit(t.q));
-      return { ticks, ends: [to[0], to[1]], arrives: true, stoppedBy: "", shortM: 0, round: true };
+      return { ticks, ends: [to[0], to[1]], arrives: true, stoppedBy: "", shortM: 0, round: true, lifted: false };
     }
+  }
+  // STOPPED BY A STANDING THING (B1396 4): it comes by the lifted way, where the place asked for is one it may
+  // be set down on: the whole of it on the felt, off the ranking card, LET_GO.standClearM clear of every
+  // standing thing as it will lie. Up where it lies, level LET_GO.liftClearM over the top of what stands
+  // between, down on the place; turned as it lies all the way. Else it stops short, as before.
+  if (ok < steps && by !== "" && by !== "the felt's edge" && outAt(to[0], to[1]) <= TABLE.feltRadius - LET_GO.edgeM && !overCardAt(to[0], to[1])
+    && gapsAt(to[0], to[1]).every((g) => g.gap >= LET_GO.standClearM - 1e-9)) {
+    const q = qUnit(t.q);
+    const over = liftedWay(list, t, st, to, q);
+    forget(t);
+    const ticks = startGoWay(things, t, over.pts, q, over.turnOn);
+    return { ticks, ends: [to[0], to[1]], arrives: true, stoppedBy: "", shortM: 0, round: false, lifted: true };
   }
   // Not left over the ranking card, stopped short or at the place asked for: back to the last place clear of it.
   const card = ok > 0 ? list.find((g) => g && g.kind === "ranking_card" && g.where === "table" && g.heldBy === null && !g.data?.path) : undefined;
@@ -989,5 +1013,5 @@ export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false
   const ends = at(ok);
   forget(t);
   const ticks = startGoWay(things, t, [[ends[0], supportY(list, t, ends[0], ends[1]) + halfOf(t), ends[1], 1]], qUnit(t.q));
-  return { ticks, ends, arrives: ok === steps, stoppedBy: ok === steps ? "" : by, shortM: Math.hypot(to[0] - ends[0], to[1] - ends[1]), round: false };
+  return { ticks, ends, arrives: ok === steps, stoppedBy: ok === steps ? "" : by, shortM: Math.hypot(to[0] - ends[0], to[1] - ends[1]), round: false, lifted: false };
 };
