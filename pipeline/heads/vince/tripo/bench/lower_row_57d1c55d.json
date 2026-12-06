@@ -1,0 +1,953 @@
+{
+ "what": "lower_row.py on the pair of 57d1c55d (as in the heads' merge 22 bf79c0dd5e70b9c3cbb453cc23544cdf26fdd19f) at merge 22's laugh peak, mouthLowerDown tried at 0.5, 0.75 and 1.0 on both sides (lead's B1568 (4))",
+ "weights": {
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "eyeSquintLeft": 0.28,
+  "eyeSquintRight": 0.28,
+  "cheekSquintLeft": 0.5,
+  "cheekSquintRight": 0.5,
+  "noseSneerLeft": 0.11,
+  "noseSneerRight": 0.11,
+  "jawOpen": 0.27,
+  "mouthLowerDownLeft": 0.5,
+  "mouthLowerDownRight": 0.5,
+  "mouthUpperUpLeft": 0.16,
+  "mouthUpperUpRight": 0.16
+ },
+ "tiers": {
+  "film": [
+   {
+    "mouthLowerDown": 0.5,
+    "jawOpen": 0.27,
+    "columns": [
+     {
+      "xMm": -24,
+      "upperRowsEdgeY": -110.9,
+      "lowerRowsTopY": -121.9,
+      "rowsGapMm": 10.9,
+      "lipsRimY": -118.6,
+      "rowsTopOverTheRimMm": -3.3,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.2,
+       "mouthSmileRight": 5.2,
+       "jawOpen": -13.3,
+       "mouthLowerDownLeft": -1.4,
+       "mouthLowerDownRight": -3.8
+      },
+      "backTeethOverTheFrontTopsMm": -1.5
+     },
+     {
+      "xMm": -16,
+      "upperRowsEdgeY": -111.2,
+      "lowerRowsTopY": -124.6,
+      "rowsGapMm": 13.4,
+      "lipsRimY": -121.9,
+      "rowsTopOverTheRimMm": -2.7,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.3,
+       "mouthSmileRight": 3.9,
+       "jawOpen": -14.1,
+       "mouthLowerDownLeft": -2.0,
+       "mouthLowerDownRight": -3.8
+      },
+      "backTeethOverTheFrontTopsMm": -3.6
+     },
+     {
+      "xMm": -8,
+      "upperRowsEdgeY": -109.5,
+      "lowerRowsTopY": -122.9,
+      "rowsGapMm": 13.3,
+      "lipsRimY": -122.2,
+      "rowsTopOverTheRimMm": -0.7,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.6,
+       "mouthSmileRight": 3.1,
+       "jawOpen": -14.6,
+       "mouthLowerDownLeft": -2.7,
+       "mouthLowerDownRight": -3.4
+      },
+      "backTeethOverTheFrontTopsMm": -5.5
+     },
+     {
+      "xMm": 0,
+      "upperRowsEdgeY": -109.8,
+      "lowerRowsTopY": -122.4,
+      "rowsGapMm": 12.6,
+      "lipsRimY": -121.2,
+      "rowsTopOverTheRimMm": -1.2,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.9,
+       "mouthSmileRight": 2.9,
+       "jawOpen": -14.6,
+       "mouthLowerDownLeft": -3.0,
+       "mouthLowerDownRight": -3.0
+      },
+      "backTeethOverTheFrontTopsMm": -8.1
+     },
+     {
+      "xMm": 8,
+      "upperRowsEdgeY": -110.2,
+      "lowerRowsTopY": -124.4,
+      "rowsGapMm": 14.1,
+      "lipsRimY": -122.3,
+      "rowsTopOverTheRimMm": -2.1,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 3.1,
+       "mouthSmileRight": 2.6,
+       "jawOpen": -14.7,
+       "mouthLowerDownLeft": -3.4,
+       "mouthLowerDownRight": -2.7
+      },
+      "backTeethOverTheFrontTopsMm": -7.1
+     },
+     {
+      "xMm": 16,
+      "upperRowsEdgeY": -111.3,
+      "lowerRowsTopY": -124.7,
+      "rowsGapMm": 13.4,
+      "lipsRimY": -120.9,
+      "rowsTopOverTheRimMm": -3.8,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 4.6,
+       "mouthSmileRight": 2.3,
+       "jawOpen": -13.9,
+       "mouthLowerDownLeft": -3.9,
+       "mouthLowerDownRight": -1.7
+      },
+      "backTeethOverTheFrontTopsMm": -3.6
+     },
+     {
+      "xMm": 24,
+      "upperRowsEdgeY": -110.9,
+      "lowerRowsTopY": -122.7,
+      "rowsGapMm": 11.7,
+      "lipsRimY": -116.0,
+      "rowsTopOverTheRimMm": -6.7,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 6.2,
+       "mouthSmileRight": 2.2,
+       "jawOpen": -13.0,
+       "mouthLowerDownLeft": -3.6,
+       "mouthLowerDownRight": -1.1
+      },
+      "backTeethOverTheFrontTopsMm": 2.4
+     },
+     {
+      "xMm": 32,
+      "upperRowsEdgeY": -108.4,
+      "lowerRowsTopY": -117.6,
+      "rowsGapMm": 9.2,
+      "lipsRimY": -110.4,
+      "rowsTopOverTheRimMm": -7.2,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 8.7,
+       "mouthSmileRight": 1.7,
+       "noseSneerLeft": 0.3,
+       "jawOpen": -11.6,
+       "mouthLowerDownLeft": -2.9,
+       "mouthLowerDownRight": -0.6
+      },
+      "backTeethOverTheFrontTopsMm": 9.7
+     },
+     {
+      "xMm": 40,
+      "upperRowsEdgeY": -106.2,
+      "lowerRowsTopY": -116.2,
+      "rowsGapMm": 10.1,
+      "lipsRimY": -105.4,
+      "rowsTopOverTheRimMm": -10.8,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 12.9,
+       "mouthSmileRight": 0.8,
+       "noseSneerLeft": 0.4,
+       "jawOpen": -10.4,
+       "mouthLowerDownLeft": -2.5,
+       "mouthUpperUpLeft": 0.4
+      },
+      "backTeethOverTheFrontTopsMm": 9.8
+     }
+    ]
+   },
+   {
+    "mouthLowerDown": 0.75,
+    "jawOpen": 0.27,
+    "columns": [
+     {
+      "xMm": -24,
+      "upperRowsEdgeY": -110.9,
+      "lowerRowsTopY": -121.9,
+      "rowsGapMm": 10.9,
+      "lipsRimY": -121.1,
+      "rowsTopOverTheRimMm": -0.7,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.2,
+       "mouthSmileRight": 5.2,
+       "jawOpen": -13.3,
+       "mouthLowerDownLeft": -2.0,
+       "mouthLowerDownRight": -5.7
+      },
+      "backTeethOverTheFrontTopsMm": -1.5
+     },
+     {
+      "xMm": -16,
+      "upperRowsEdgeY": -111.2,
+      "lowerRowsTopY": -124.6,
+      "rowsGapMm": 13.4,
+      "lipsRimY": -124.8,
+      "rowsTopOverTheRimMm": 0.2,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.3,
+       "mouthSmileRight": 3.9,
+       "jawOpen": -14.1,
+       "mouthLowerDownLeft": -3.0,
+       "mouthLowerDownRight": -5.8
+      },
+      "backTeethOverTheFrontTopsMm": -3.6
+     },
+     {
+      "xMm": -8,
+      "upperRowsEdgeY": -109.5,
+      "lowerRowsTopY": -122.9,
+      "rowsGapMm": 13.3,
+      "lipsRimY": -125.2,
+      "rowsTopOverTheRimMm": 2.3,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.6,
+       "mouthSmileRight": 3.1,
+       "jawOpen": -14.6,
+       "mouthLowerDownLeft": -4.0,
+       "mouthLowerDownRight": -5.1
+      },
+      "backTeethOverTheFrontTopsMm": -5.5
+     },
+     {
+      "xMm": 0,
+      "upperRowsEdgeY": -109.8,
+      "lowerRowsTopY": -122.4,
+      "rowsGapMm": 12.6,
+      "lipsRimY": -124.2,
+      "rowsTopOverTheRimMm": 1.8,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.9,
+       "mouthSmileRight": 2.9,
+       "jawOpen": -14.6,
+       "mouthLowerDownLeft": -4.5,
+       "mouthLowerDownRight": -4.5
+      },
+      "backTeethOverTheFrontTopsMm": -8.1
+     },
+     {
+      "xMm": 8,
+      "upperRowsEdgeY": -110.2,
+      "lowerRowsTopY": -124.4,
+      "rowsGapMm": 14.1,
+      "lipsRimY": -125.3,
+      "rowsTopOverTheRimMm": 1.0,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 3.1,
+       "mouthSmileRight": 2.6,
+       "jawOpen": -14.7,
+       "mouthLowerDownLeft": -5.1,
+       "mouthLowerDownRight": -4.0
+      },
+      "backTeethOverTheFrontTopsMm": -7.1
+     },
+     {
+      "xMm": 16,
+      "upperRowsEdgeY": -111.3,
+      "lowerRowsTopY": -124.7,
+      "rowsGapMm": 13.4,
+      "lipsRimY": -123.7,
+      "rowsTopOverTheRimMm": -1.1,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 4.6,
+       "mouthSmileRight": 2.3,
+       "jawOpen": -13.9,
+       "mouthLowerDownLeft": -5.8,
+       "mouthLowerDownRight": -2.5
+      },
+      "backTeethOverTheFrontTopsMm": -3.6
+     },
+     {
+      "xMm": 24,
+      "upperRowsEdgeY": -110.9,
+      "lowerRowsTopY": -122.7,
+      "rowsGapMm": 11.7,
+      "lipsRimY": -118.3,
+      "rowsTopOverTheRimMm": -4.3,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 6.2,
+       "mouthSmileRight": 2.2,
+       "jawOpen": -13.0,
+       "mouthLowerDownLeft": -5.4,
+       "mouthLowerDownRight": -1.6
+      },
+      "backTeethOverTheFrontTopsMm": 2.4
+     },
+     {
+      "xMm": 32,
+      "upperRowsEdgeY": -108.4,
+      "lowerRowsTopY": -117.6,
+      "rowsGapMm": 9.2,
+      "lipsRimY": -112.2,
+      "rowsTopOverTheRimMm": -5.4,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 8.7,
+       "mouthSmileRight": 1.7,
+       "noseSneerLeft": 0.3,
+       "jawOpen": -11.6,
+       "mouthLowerDownLeft": -4.4,
+       "mouthLowerDownRight": -0.9
+      },
+      "backTeethOverTheFrontTopsMm": 9.7
+     },
+     {
+      "xMm": 40,
+      "upperRowsEdgeY": -106.2,
+      "lowerRowsTopY": -116.2,
+      "rowsGapMm": 10.1,
+      "lipsRimY": -105.8,
+      "rowsTopOverTheRimMm": -10.4,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 12.8,
+       "mouthSmileRight": 0.9,
+       "noseSneerLeft": 0.4,
+       "jawOpen": -10.3,
+       "mouthLowerDownLeft": -3.7,
+       "mouthLowerDownRight": -0.3,
+       "mouthUpperUpLeft": 0.4
+      },
+      "backTeethOverTheFrontTopsMm": 9.8
+     }
+    ]
+   },
+   {
+    "mouthLowerDown": 1.0,
+    "jawOpen": 0.27,
+    "columns": [
+     {
+      "xMm": -24,
+      "upperRowsEdgeY": -110.9,
+      "lowerRowsTopY": -121.9,
+      "rowsGapMm": 10.9,
+      "lipsRimY": -123.7,
+      "rowsTopOverTheRimMm": 1.8,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.2,
+       "mouthSmileRight": 5.2,
+       "jawOpen": -13.3,
+       "mouthLowerDownLeft": -2.7,
+       "mouthLowerDownRight": -7.5
+      },
+      "backTeethOverTheFrontTopsMm": -1.5
+     },
+     {
+      "xMm": -16,
+      "upperRowsEdgeY": -111.2,
+      "lowerRowsTopY": -124.6,
+      "rowsGapMm": 13.4,
+      "lipsRimY": -127.7,
+      "rowsTopOverTheRimMm": 3.1,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.3,
+       "mouthSmileRight": 3.9,
+       "jawOpen": -14.1,
+       "mouthLowerDownLeft": -3.9,
+       "mouthLowerDownRight": -7.7
+      },
+      "backTeethOverTheFrontTopsMm": -3.6
+     },
+     {
+      "xMm": -8,
+      "upperRowsEdgeY": -109.5,
+      "lowerRowsTopY": -122.9,
+      "rowsGapMm": 13.3,
+      "lipsRimY": -128.2,
+      "rowsTopOverTheRimMm": 5.4,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.6,
+       "mouthSmileRight": 3.1,
+       "jawOpen": -14.6,
+       "mouthLowerDownLeft": -5.4,
+       "mouthLowerDownRight": -6.8
+      },
+      "backTeethOverTheFrontTopsMm": -5.5
+     },
+     {
+      "xMm": 0,
+      "upperRowsEdgeY": -109.8,
+      "lowerRowsTopY": -122.4,
+      "rowsGapMm": 12.6,
+      "lipsRimY": -127.2,
+      "rowsTopOverTheRimMm": 4.8,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.9,
+       "mouthSmileRight": 2.9,
+       "jawOpen": -14.6,
+       "mouthLowerDownLeft": -6.0,
+       "mouthLowerDownRight": -6.0
+      },
+      "backTeethOverTheFrontTopsMm": -8.1
+     },
+     {
+      "xMm": 8,
+      "upperRowsEdgeY": -110.2,
+      "lowerRowsTopY": -124.4,
+      "rowsGapMm": 14.1,
+      "lipsRimY": -128.4,
+      "rowsTopOverTheRimMm": 4.0,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 3.1,
+       "mouthSmileRight": 2.6,
+       "jawOpen": -14.7,
+       "mouthLowerDownLeft": -6.8,
+       "mouthLowerDownRight": -5.4
+      },
+      "backTeethOverTheFrontTopsMm": -7.1
+     },
+     {
+      "xMm": 16,
+      "upperRowsEdgeY": -111.3,
+      "lowerRowsTopY": -124.7,
+      "rowsGapMm": 13.4,
+      "lipsRimY": -126.4,
+      "rowsTopOverTheRimMm": 1.7,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 4.6,
+       "mouthSmileRight": 2.3,
+       "jawOpen": -13.9,
+       "mouthLowerDownLeft": -7.8,
+       "mouthLowerDownRight": -3.3
+      },
+      "backTeethOverTheFrontTopsMm": -3.6
+     },
+     {
+      "xMm": 24,
+      "upperRowsEdgeY": -110.9,
+      "lowerRowsTopY": -122.7,
+      "rowsGapMm": 11.7,
+      "lipsRimY": -120.7,
+      "rowsTopOverTheRimMm": -2.0,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 6.2,
+       "mouthSmileRight": 2.2,
+       "jawOpen": -13.0,
+       "mouthLowerDownLeft": -7.2,
+       "mouthLowerDownRight": -2.2
+      },
+      "backTeethOverTheFrontTopsMm": 2.4
+     },
+     {
+      "xMm": 32,
+      "upperRowsEdgeY": -108.4,
+      "lowerRowsTopY": -117.6,
+      "rowsGapMm": 9.2,
+      "lipsRimY": -113.9,
+      "rowsTopOverTheRimMm": -3.7,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 8.7,
+       "mouthSmileRight": 1.7,
+       "noseSneerLeft": 0.3,
+       "jawOpen": -11.6,
+       "mouthLowerDownLeft": -5.9,
+       "mouthLowerDownRight": -1.1
+      },
+      "backTeethOverTheFrontTopsMm": 9.7
+     },
+     {
+      "xMm": 40,
+      "upperRowsEdgeY": -106.2,
+      "lowerRowsTopY": -116.2,
+      "rowsGapMm": 10.1,
+      "lipsRimY": -107.2,
+      "rowsTopOverTheRimMm": -9.1,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 12.8,
+       "mouthSmileRight": 0.9,
+       "noseSneerLeft": 0.4,
+       "jawOpen": -10.3,
+       "mouthLowerDownLeft": -4.9,
+       "mouthLowerDownRight": -0.4,
+       "mouthUpperUpLeft": 0.4
+      },
+      "backTeethOverTheFrontTopsMm": 9.8
+     }
+    ]
+   }
+  ],
+  "rough": [
+   {
+    "mouthLowerDown": 0.5,
+    "jawOpen": 0.27,
+    "columns": [
+     {
+      "xMm": -24,
+      "upperRowsEdgeY": -107.6,
+      "lowerRowsTopY": -120.1,
+      "rowsGapMm": 12.5,
+      "lipsRimY": -117.3,
+      "rowsTopOverTheRimMm": -2.8,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.1,
+       "mouthSmileRight": 5.5,
+       "jawOpen": -13.1,
+       "mouthLowerDownLeft": -1.2,
+       "mouthLowerDownRight": -3.7
+      },
+      "backTeethOverTheFrontTopsMm": -3.8
+     },
+     {
+      "xMm": -16,
+      "upperRowsEdgeY": -109.8,
+      "lowerRowsTopY": -121.8,
+      "rowsGapMm": 12.1,
+      "lipsRimY": -121.7,
+      "rowsTopOverTheRimMm": -0.2,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.3,
+       "mouthSmileRight": 4.0,
+       "jawOpen": -14.0,
+       "mouthLowerDownLeft": -1.9,
+       "mouthLowerDownRight": -3.8
+      },
+      "backTeethOverTheFrontTopsMm": -7.7
+     },
+     {
+      "xMm": -8,
+      "upperRowsEdgeY": -100.2,
+      "lowerRowsTopY": -130.8,
+      "rowsGapMm": 30.6,
+      "lipsRimY": -123.1,
+      "rowsTopOverTheRimMm": -7.7,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.5,
+       "mouthSmileRight": 3.3,
+       "jawOpen": -14.5,
+       "mouthLowerDownLeft": -2.5,
+       "mouthLowerDownRight": -3.6
+      },
+      "backTeethOverTheFrontTopsMm": -5.2
+     },
+     {
+      "xMm": 0,
+      "upperRowsEdgeY": -110.8,
+      "lowerRowsTopY": -123.1,
+      "rowsGapMm": 12.3,
+      "lipsRimY": -121.5,
+      "rowsTopOverTheRimMm": -1.7,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.9,
+       "mouthSmileRight": 2.9,
+       "jawOpen": -14.5,
+       "mouthLowerDownLeft": -3.0,
+       "mouthLowerDownRight": -3.0
+      },
+      "backTeethOverTheFrontTopsMm": -4.5
+     },
+     {
+      "xMm": 8,
+      "upperRowsEdgeY": -110.2,
+      "lowerRowsTopY": -123.5,
+      "rowsGapMm": 13.3,
+      "lipsRimY": -123.4,
+      "rowsTopOverTheRimMm": -0.0,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 3.3,
+       "mouthSmileRight": 2.5,
+       "jawOpen": -14.6,
+       "mouthLowerDownLeft": -3.5,
+       "mouthLowerDownRight": -2.5
+      },
+      "backTeethOverTheFrontTopsMm": -7.3
+     },
+     {
+      "xMm": 16,
+      "upperRowsEdgeY": -109.6,
+      "lowerRowsTopY": -122.3,
+      "rowsGapMm": 12.7,
+      "lipsRimY": -121.1,
+      "rowsTopOverTheRimMm": -1.2,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 4.5,
+       "mouthSmileRight": 2.8,
+       "jawOpen": -14.2,
+       "mouthLowerDownLeft": -3.8,
+       "mouthLowerDownRight": -2.0
+      },
+      "backTeethOverTheFrontTopsMm": -7.7
+     },
+     {
+      "xMm": 24,
+      "upperRowsEdgeY": -108.4,
+      "lowerRowsTopY": -120.6,
+      "rowsGapMm": 12.1,
+      "lipsRimY": -117.1,
+      "rowsTopOverTheRimMm": -3.5,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 6.0,
+       "mouthSmileRight": 2.2,
+       "jawOpen": -13.0,
+       "mouthLowerDownLeft": -3.6,
+       "mouthLowerDownRight": -1.1
+      },
+      "backTeethOverTheFrontTopsMm": 2.6
+     },
+     {
+      "xMm": 32,
+      "upperRowsEdgeY": -107.2,
+      "lowerRowsTopY": -117.7,
+      "rowsGapMm": 10.5,
+      "lipsRimY": -110.1,
+      "rowsTopOverTheRimMm": -7.6,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 9.4,
+       "mouthSmileRight": 1.6,
+       "noseSneerLeft": 0.3,
+       "jawOpen": -11.3,
+       "mouthLowerDownLeft": -2.8,
+       "mouthLowerDownRight": -0.5,
+       "mouthUpperUpLeft": 0.3
+      },
+      "backTeethOverTheFrontTopsMm": 8.5
+     },
+     {
+      "xMm": 40,
+      "upperRowsEdgeY": -107.0,
+      "lowerRowsTopY": -115.7,
+      "rowsGapMm": 8.7,
+      "lipsRimY": -109.1,
+      "rowsTopOverTheRimMm": -6.7,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 12.5,
+       "mouthSmileRight": 1.3,
+       "noseSneerLeft": 0.4,
+       "jawOpen": -10.2,
+       "mouthLowerDownLeft": -2.2,
+       "mouthLowerDownRight": -0.3,
+       "mouthUpperUpLeft": 0.3
+      },
+      "backTeethOverTheFrontTopsMm": 9.3
+     }
+    ]
+   },
+   {
+    "mouthLowerDown": 0.75,
+    "jawOpen": 0.27,
+    "columns": [
+     {
+      "xMm": -24,
+      "upperRowsEdgeY": -107.6,
+      "lowerRowsTopY": -120.1,
+      "rowsGapMm": 12.5,
+      "lipsRimY": -119.8,
+      "rowsTopOverTheRimMm": -0.4,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.1,
+       "mouthSmileRight": 5.5,
+       "jawOpen": -13.1,
+       "mouthLowerDownLeft": -1.8,
+       "mouthLowerDownRight": -5.5
+      },
+      "backTeethOverTheFrontTopsMm": -3.8
+     },
+     {
+      "xMm": -16,
+      "upperRowsEdgeY": -109.8,
+      "lowerRowsTopY": -121.8,
+      "rowsGapMm": 12.1,
+      "lipsRimY": -124.5,
+      "rowsTopOverTheRimMm": 2.7,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.3,
+       "mouthSmileRight": 4.0,
+       "jawOpen": -14.0,
+       "mouthLowerDownLeft": -2.8,
+       "mouthLowerDownRight": -5.7
+      },
+      "backTeethOverTheFrontTopsMm": -7.7
+     },
+     {
+      "xMm": -8,
+      "upperRowsEdgeY": -100.2,
+      "lowerRowsTopY": -130.8,
+      "rowsGapMm": 30.6,
+      "lipsRimY": -126.1,
+      "rowsTopOverTheRimMm": -4.7,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.5,
+       "mouthSmileRight": 3.3,
+       "jawOpen": -14.5,
+       "mouthLowerDownLeft": -3.7,
+       "mouthLowerDownRight": -5.3
+      },
+      "backTeethOverTheFrontTopsMm": -5.2
+     },
+     {
+      "xMm": 0,
+      "upperRowsEdgeY": -110.8,
+      "lowerRowsTopY": -123.1,
+      "rowsGapMm": 12.3,
+      "lipsRimY": -124.5,
+      "rowsTopOverTheRimMm": 1.3,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.9,
+       "mouthSmileRight": 2.9,
+       "jawOpen": -14.5,
+       "mouthLowerDownLeft": -4.5,
+       "mouthLowerDownRight": -4.5
+      },
+      "backTeethOverTheFrontTopsMm": -4.5
+     },
+     {
+      "xMm": 8,
+      "upperRowsEdgeY": -110.2,
+      "lowerRowsTopY": -123.5,
+      "rowsGapMm": 13.3,
+      "lipsRimY": -126.5,
+      "rowsTopOverTheRimMm": 3.0,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 3.3,
+       "mouthSmileRight": 2.5,
+       "jawOpen": -14.6,
+       "mouthLowerDownLeft": -5.2,
+       "mouthLowerDownRight": -3.8
+      },
+      "backTeethOverTheFrontTopsMm": -7.3
+     },
+     {
+      "xMm": 16,
+      "upperRowsEdgeY": -109.6,
+      "lowerRowsTopY": -122.3,
+      "rowsGapMm": 12.7,
+      "lipsRimY": -123.9,
+      "rowsTopOverTheRimMm": 1.6,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 4.7,
+       "mouthSmileRight": 2.2,
+       "jawOpen": -13.8,
+       "mouthLowerDownLeft": -5.9,
+       "mouthLowerDownRight": -2.4
+      },
+      "backTeethOverTheFrontTopsMm": -7.7
+     },
+     {
+      "xMm": 24,
+      "upperRowsEdgeY": -108.4,
+      "lowerRowsTopY": -120.6,
+      "rowsGapMm": 12.1,
+      "lipsRimY": -119.4,
+      "rowsTopOverTheRimMm": -1.2,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 6.0,
+       "mouthSmileRight": 2.2,
+       "jawOpen": -13.0,
+       "mouthLowerDownLeft": -5.3,
+       "mouthLowerDownRight": -1.7
+      },
+      "backTeethOverTheFrontTopsMm": 2.6
+     },
+     {
+      "xMm": 32,
+      "upperRowsEdgeY": -107.2,
+      "lowerRowsTopY": -117.7,
+      "rowsGapMm": 10.5,
+      "lipsRimY": -113.9,
+      "rowsTopOverTheRimMm": -3.8,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 8.4,
+       "mouthSmileRight": 1.6,
+       "noseSneerLeft": 0.3,
+       "jawOpen": -11.9,
+       "mouthLowerDownLeft": -4.7,
+       "mouthLowerDownRight": -0.9
+      },
+      "backTeethOverTheFrontTopsMm": 8.5
+     },
+     {
+      "xMm": 40,
+      "upperRowsEdgeY": -107.0,
+      "lowerRowsTopY": -115.7,
+      "rowsGapMm": 8.7,
+      "lipsRimY": -110.3,
+      "rowsTopOverTheRimMm": -5.4,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 12.5,
+       "mouthSmileRight": 1.3,
+       "noseSneerLeft": 0.4,
+       "jawOpen": -10.2,
+       "mouthLowerDownLeft": -3.3,
+       "mouthLowerDownRight": -0.4,
+       "mouthUpperUpLeft": 0.3
+      },
+      "backTeethOverTheFrontTopsMm": 9.3
+     }
+    ]
+   },
+   {
+    "mouthLowerDown": 1.0,
+    "jawOpen": 0.27,
+    "columns": [
+     {
+      "xMm": -24,
+      "upperRowsEdgeY": -107.6,
+      "lowerRowsTopY": -120.1,
+      "rowsGapMm": 12.5,
+      "lipsRimY": -122.2,
+      "rowsTopOverTheRimMm": 2.1,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.1,
+       "mouthSmileRight": 5.5,
+       "jawOpen": -13.1,
+       "mouthLowerDownLeft": -2.5,
+       "mouthLowerDownRight": -7.3
+      },
+      "backTeethOverTheFrontTopsMm": -3.8
+     },
+     {
+      "xMm": -16,
+      "upperRowsEdgeY": -109.8,
+      "lowerRowsTopY": -121.8,
+      "rowsGapMm": 12.1,
+      "lipsRimY": -127.3,
+      "rowsTopOverTheRimMm": 5.5,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.3,
+       "mouthSmileRight": 4.0,
+       "jawOpen": -14.0,
+       "mouthLowerDownLeft": -3.8,
+       "mouthLowerDownRight": -7.5
+      },
+      "backTeethOverTheFrontTopsMm": -7.7
+     },
+     {
+      "xMm": -8,
+      "upperRowsEdgeY": -100.2,
+      "lowerRowsTopY": -130.8,
+      "rowsGapMm": 30.6,
+      "lipsRimY": -129.2,
+      "rowsTopOverTheRimMm": -1.7,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.5,
+       "mouthSmileRight": 3.3,
+       "jawOpen": -14.5,
+       "mouthLowerDownLeft": -5.0,
+       "mouthLowerDownRight": -7.1
+      },
+      "backTeethOverTheFrontTopsMm": -5.2
+     },
+     {
+      "xMm": 0,
+      "upperRowsEdgeY": -110.8,
+      "lowerRowsTopY": -123.1,
+      "rowsGapMm": 12.3,
+      "lipsRimY": -127.5,
+      "rowsTopOverTheRimMm": 4.3,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 2.9,
+       "mouthSmileRight": 2.9,
+       "jawOpen": -14.5,
+       "mouthLowerDownLeft": -6.0,
+       "mouthLowerDownRight": -6.0
+      },
+      "backTeethOverTheFrontTopsMm": -4.5
+     },
+     {
+      "xMm": 8,
+      "upperRowsEdgeY": -110.2,
+      "lowerRowsTopY": -123.5,
+      "rowsGapMm": 13.3,
+      "lipsRimY": -129.5,
+      "rowsTopOverTheRimMm": 6.0,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 3.3,
+       "mouthSmileRight": 2.5,
+       "jawOpen": -14.6,
+       "mouthLowerDownLeft": -7.0,
+       "mouthLowerDownRight": -5.1
+      },
+      "backTeethOverTheFrontTopsMm": -7.3
+     },
+     {
+      "xMm": 16,
+      "upperRowsEdgeY": -109.6,
+      "lowerRowsTopY": -122.3,
+      "rowsGapMm": 12.7,
+      "lipsRimY": -126.9,
+      "rowsTopOverTheRimMm": 4.6,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 4.5,
+       "mouthSmileRight": 2.8,
+       "jawOpen": -14.2,
+       "mouthLowerDownLeft": -7.6,
+       "mouthLowerDownRight": -4.0
+      },
+      "backTeethOverTheFrontTopsMm": -7.7
+     },
+     {
+      "xMm": 24,
+      "upperRowsEdgeY": -108.4,
+      "lowerRowsTopY": -120.6,
+      "rowsGapMm": 12.1,
+      "lipsRimY": -121.8,
+      "rowsTopOverTheRimMm": 1.2,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 6.0,
+       "mouthSmileRight": 2.2,
+       "jawOpen": -13.0,
+       "mouthLowerDownLeft": -7.1,
+       "mouthLowerDownRight": -2.3
+      },
+      "backTeethOverTheFrontTopsMm": 2.6
+     },
+     {
+      "xMm": 32,
+      "upperRowsEdgeY": -107.2,
+      "lowerRowsTopY": -117.7,
+      "rowsGapMm": 10.5,
+      "lipsRimY": -115.8,
+      "rowsTopOverTheRimMm": -1.9,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 8.4,
+       "mouthSmileRight": 1.6,
+       "noseSneerLeft": 0.3,
+       "jawOpen": -11.9,
+       "mouthLowerDownLeft": -6.3,
+       "mouthLowerDownRight": -1.2
+      },
+      "backTeethOverTheFrontTopsMm": 8.5
+     },
+     {
+      "xMm": 40,
+      "upperRowsEdgeY": -107.0,
+      "lowerRowsTopY": -115.7,
+      "rowsGapMm": 8.7,
+      "lipsRimY": -111.5,
+      "rowsTopOverTheRimMm": -4.2,
+      "rimsLiftByShapeMm": {
+       "mouthSmileLeft": 12.5,
+       "mouthSmileRight": 1.3,
+       "noseSneerLeft": 0.4,
+       "jawOpen": -10.2,
+       "mouthLowerDownLeft": -4.4,
+       "mouthLowerDownRight": -0.6,
+       "mouthUpperUpLeft": 0.3
+      },
+      "backTeethOverTheFrontTopsMm": 9.3
+     }
+    ]
+   }
+  ]
+ },
+ "f2ByMouthPartsPy": {
+  "lowerRowAsAStrip": {
+   "openingsWidthPx": 196,
+   "openingsHeightPx": 59,
+   "stripsWidthPx": 73,
+   "stripsHeightPx": 6.0,
+   "widthShare": 0.372,
+   "heightShare": 0.102
+  },
+  "readOn": "a copy of F2 in /tmp, never the approved file"
+ }
+}
