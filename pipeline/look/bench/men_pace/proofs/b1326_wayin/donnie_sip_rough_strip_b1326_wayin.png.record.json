@@ -1,0 +1,43 @@
+{
+  "made": "Dec 6, 2026, 12:06 AM MT",
+  "agent": "lead",
+  "commit": "0a74e85f4a6abbf891d5fa362ac853f9ddb96553",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "commitWhenWritten": "0a74e85f4a6abbf891d5fa362ac853f9ddb96553",
+  "what": "Donnie's \"sip\" from the seat, 35 steps, rough tier",
+  "tier": "rough",
+  "samples": 4,
+  "format": {
+    "width": 640,
+    "height": 720
+  },
+  "seed": 2,
+  "preset": "night.first",
+  "found": {
+    "tick": 12208,
+    "since": 12208,
+    "until": 12344,
+    "variant": 1,
+    "cards": 0,
+    "line": "A5.15"
+  },
+  "loadSeconds": 8.727688957,
+  "drawSeconds": 116.267267054,
+  "men": {
+    "Sal": {
+      "drawn": "built",
+      "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+      "set": "rough"
+    }
+  }
+}
