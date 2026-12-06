@@ -1,0 +1,925 @@
+{
+  "what": "a man's card's four corners and middle against the glasses, bottles, piles, bowls, the ashtray and the men's finger pads other than the holding hand's, as drawn, at every tick the card is on its way, in a hand, or on a path out of a hand (kit/notes/cards-reach.probe.ts)",
+  "tier": "rough",
+  "preset": "night.first",
+  "seeds": [
+    2,
+    5,
+    9
+  ],
+  "night": "the sound's list read (the page's night)",
+  "listRead": {
+    "timed": "the list read",
+    "items": 411,
+    "lines": 657,
+    "linesTimed": 276,
+    "wordRows": 276,
+    "wordKept": 256,
+    "wordTimes": true,
+    "said": "THE LIST READ (411 items, from public/audio/manifest.json on disk): 276 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 276 lines handed to the captions, 256 kept."
+  },
+  "insideMm": 2,
+  "mostDrawnAtOneTick": {
+    "glass": 4,
+    "whiskey_bottle": 1,
+    "beer_bottle": 0,
+    "stack": 155,
+    "roll": 4,
+    "peanut_bowl": 1,
+    "ashtray": 1
+  },
+  "pads": [
+    {
+      "man": "Sal",
+      "bone": "index_3_L",
+      "vertices": 29,
+      "radiusMm": 9.9
+    },
+    {
+      "man": "Sal",
+      "bone": "index_3_R",
+      "vertices": 27,
+      "radiusMm": 9.6
+    },
+    {
+      "man": "Sal",
+      "bone": "middle_3_L",
+      "vertices": 31,
+      "radiusMm": 10.3
+    },
+    {
+      "man": "Sal",
+      "bone": "middle_3_R",
+      "vertices": 30,
+      "radiusMm": 10.1
+    },
+    {
+      "man": "Sal",
+      "bone": "ring_3_L",
+      "vertices": 28,
+      "radiusMm": 9.6
+    },
+    {
+      "man": "Sal",
+      "bone": "ring_3_R",
+      "vertices": 27,
+      "radiusMm": 9.4
+    },
+    {
+      "man": "Sal",
+      "bone": "little_3_L",
+      "vertices": 27,
+      "radiusMm": 8.6
+    },
+    {
+      "man": "Sal",
+      "bone": "little_3_R",
+      "vertices": 27,
+      "radiusMm": 8.6
+    },
+    {
+      "man": "Sal",
+      "bone": "thumb_3_L",
+      "vertices": 29,
+      "radiusMm": 11.7
+    },
+    {
+      "man": "Sal",
+      "bone": "thumb_3_R",
+      "vertices": 31,
+      "radiusMm": 12
+    },
+    {
+      "man": "Vince",
+      "bone": "index_3_L",
+      "vertices": 46,
+      "radiusMm": 10.7
+    },
+    {
+      "man": "Vince",
+      "bone": "index_3_R",
+      "vertices": 46,
+      "radiusMm": 10.7
+    },
+    {
+      "man": "Vince",
+      "bone": "middle_3_L",
+      "vertices": 46,
+      "radiusMm": 11
+    },
+    {
+      "man": "Vince",
+      "bone": "middle_3_R",
+      "vertices": 46,
+      "radiusMm": 11
+    },
+    {
+      "man": "Vince",
+      "bone": "ring_3_L",
+      "vertices": 46,
+      "radiusMm": 10.5
+    },
+    {
+      "man": "Vince",
+      "bone": "ring_3_R",
+      "vertices": 46,
+      "radiusMm": 10.5
+    },
+    {
+      "man": "Vince",
+      "bone": "little_3_L",
+      "vertices": 45,
+      "radiusMm": 9.5
+    },
+    {
+      "man": "Vince",
+      "bone": "little_3_R",
+      "vertices": 45,
+      "radiusMm": 9.5
+    },
+    {
+      "man": "Vince",
+      "bone": "thumb_3_L",
+      "vertices": 46,
+      "radiusMm": 12.8
+    },
+    {
+      "man": "Vince",
+      "bone": "thumb_3_R",
+      "vertices": 46,
+      "radiusMm": 12.8
+    },
+    {
+      "man": "Donnie",
+      "bone": "thumb_3_L",
+      "vertices": 50,
+      "radiusMm": 10.1
+    },
+    {
+      "man": "Donnie",
+      "bone": "thumb_3_R",
+      "vertices": 50,
+      "radiusMm": 10.1
+    },
+    {
+      "man": "Donnie",
+      "bone": "index_3_L",
+      "vertices": 47,
+      "radiusMm": 8.8
+    },
+    {
+      "man": "Donnie",
+      "bone": "index_3_R",
+      "vertices": 47,
+      "radiusMm": 8.8
+    },
+    {
+      "man": "Donnie",
+      "bone": "middle_3_L",
+      "vertices": 50,
+      "radiusMm": 9
+    },
+    {
+      "man": "Donnie",
+      "bone": "middle_3_R",
+      "vertices": 50,
+      "radiusMm": 9
+    },
+    {
+      "man": "Donnie",
+      "bone": "ring_3_L",
+      "vertices": 49,
+      "radiusMm": 8.5
+    },
+    {
+      "man": "Donnie",
+      "bone": "ring_3_R",
+      "vertices": 48,
+      "radiusMm": 8.5
+    },
+    {
+      "man": "Donnie",
+      "bone": "pinky_3_L",
+      "vertices": 47,
+      "radiusMm": 7.7
+    },
+    {
+      "man": "Donnie",
+      "bone": "pinky_3_R",
+      "vertices": 47,
+      "radiusMm": 7.7
+    }
+  ],
+  "read": {
+    "2": {
+      "ticks": 70864,
+      "cardTicks": {
+        "Sal": {
+          "on its way": 5897,
+          "in the hand": 158025,
+          "on a path": 873
+        },
+        "Vince": {
+          "on its way": 1732,
+          "in the hand": 84865,
+          "on a path": 818
+        },
+        "Donnie": {
+          "on its way": 2394,
+          "in the hand": 149210,
+          "on a path": 738
+        }
+      }
+    },
+    "5": {
+      "ticks": 97889,
+      "cardTicks": {
+        "Sal": {
+          "on its way": 9251,
+          "in the hand": 223010,
+          "on a path": 887
+        },
+        "Vince": {
+          "on its way": 2786,
+          "in the hand": 138850,
+          "on a path": 1230
+        },
+        "Donnie": {
+          "on its way": 3613,
+          "in the hand": 212680,
+          "on a path": 753
+        }
+      }
+    },
+    "9": {
+      "ticks": 144057,
+      "cardTicks": {
+        "Sal": {
+          "on its way": 13607,
+          "in the hand": 383750,
+          "on a path": 1717
+        },
+        "Vince": {
+          "on its way": 4147,
+          "in the hand": 235710,
+          "on a path": 1530
+        },
+        "Donnie": {
+          "on its way": 4970,
+          "in the hand": 338250,
+          "on a path": 1092
+        }
+      }
+    }
+  },
+  "table": [
+    {
+      "man": "Sal",
+      "state": "on its way",
+      "thing": "glass",
+      "hits": 2533,
+      "touches": 2723,
+      "worst": {
+        "mm": 28.75,
+        "seed": 9,
+        "tick": 139433,
+        "card": "card.50",
+        "thing": "glass.Sal",
+        "action": "sip",
+        "state": "on its way",
+        "point": "corner +x +z"
+      }
+    },
+    {
+      "man": "Sal",
+      "state": "on its way",
+      "thing": "bottle",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on its way",
+      "thing": "pile",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on its way",
+      "thing": "roll",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on its way",
+      "thing": "bowl",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on its way",
+      "thing": "ashtray",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on its way",
+      "thing": "pad",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on its way",
+      "thing": "pad on the sheet",
+      "hits": 3,
+      "touches": 3,
+      "worst": {
+        "mm": 6.78,
+        "seed": 9,
+        "tick": 100164,
+        "card": "card.14",
+        "thing": "Sal index_3_R",
+        "action": "sip",
+        "state": "on its way",
+        "point": "sheet"
+      }
+    },
+    {
+      "man": "Sal",
+      "state": "in the hand",
+      "thing": "glass",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "in the hand",
+      "thing": "bottle",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "in the hand",
+      "thing": "pile",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "in the hand",
+      "thing": "roll",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "in the hand",
+      "thing": "bowl",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "in the hand",
+      "thing": "ashtray",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "in the hand",
+      "thing": "pad",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "in the hand",
+      "thing": "pad on the sheet",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on a path",
+      "thing": "glass",
+      "hits": 364,
+      "touches": 423,
+      "worst": {
+        "mm": 25.86,
+        "seed": 5,
+        "tick": 60594,
+        "card": "card.39",
+        "thing": "glass.Sal",
+        "action": "fold",
+        "state": "on a path",
+        "point": "corner +x +z"
+      }
+    },
+    {
+      "man": "Sal",
+      "state": "on a path",
+      "thing": "bottle",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on a path",
+      "thing": "pile",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on a path",
+      "thing": "roll",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on a path",
+      "thing": "bowl",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on a path",
+      "thing": "ashtray",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on a path",
+      "thing": "pad",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Sal",
+      "state": "on a path",
+      "thing": "pad on the sheet",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on its way",
+      "thing": "glass",
+      "hits": 4133,
+      "touches": 4262,
+      "worst": {
+        "mm": 32.44,
+        "seed": 9,
+        "tick": 139825,
+        "card": "card.34",
+        "thing": "glass.Vince",
+        "action": "idle",
+        "state": "on its way",
+        "point": "middle"
+      }
+    },
+    {
+      "man": "Vince",
+      "state": "on its way",
+      "thing": "bottle",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on its way",
+      "thing": "pile",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on its way",
+      "thing": "roll",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on its way",
+      "thing": "bowl",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on its way",
+      "thing": "ashtray",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on its way",
+      "thing": "pad",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on its way",
+      "thing": "pad on the sheet",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "in the hand",
+      "thing": "glass",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "in the hand",
+      "thing": "bottle",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "in the hand",
+      "thing": "pile",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "in the hand",
+      "thing": "roll",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "in the hand",
+      "thing": "bowl",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "in the hand",
+      "thing": "ashtray",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "in the hand",
+      "thing": "pad",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "in the hand",
+      "thing": "pad on the sheet",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on a path",
+      "thing": "glass",
+      "hits": 845,
+      "touches": 909,
+      "worst": {
+        "mm": 30.6,
+        "seed": 2,
+        "tick": 67278,
+        "card": "card.42",
+        "thing": "glass.Vince",
+        "action": "fold",
+        "state": "on a path",
+        "point": "middle"
+      }
+    },
+    {
+      "man": "Vince",
+      "state": "on a path",
+      "thing": "bottle",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on a path",
+      "thing": "pile",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on a path",
+      "thing": "roll",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on a path",
+      "thing": "bowl",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on a path",
+      "thing": "ashtray",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on a path",
+      "thing": "pad",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Vince",
+      "state": "on a path",
+      "thing": "pad on the sheet",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on its way",
+      "thing": "glass",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on its way",
+      "thing": "bottle",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on its way",
+      "thing": "pile",
+      "hits": 2642,
+      "touches": 5923,
+      "worst": {
+        "mm": 3,
+        "seed": 2,
+        "tick": 5965,
+        "card": "card.40",
+        "thing": "stack.Donnie.8",
+        "action": "ask for cards",
+        "state": "on its way",
+        "point": "corner -x -z"
+      }
+    },
+    {
+      "man": "Donnie",
+      "state": "on its way",
+      "thing": "roll",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on its way",
+      "thing": "bowl",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on its way",
+      "thing": "ashtray",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on its way",
+      "thing": "pad",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on its way",
+      "thing": "pad on the sheet",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "in the hand",
+      "thing": "glass",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "in the hand",
+      "thing": "bottle",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "in the hand",
+      "thing": "pile",
+      "hits": 2233,
+      "touches": 6813,
+      "worst": {
+        "mm": 2.96,
+        "seed": 9,
+        "tick": 134935,
+        "card": "card.33",
+        "thing": "stack.Sal.48",
+        "action": "idle",
+        "state": "in the hand",
+        "point": "corner +x -z"
+      }
+    },
+    {
+      "man": "Donnie",
+      "state": "in the hand",
+      "thing": "roll",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "in the hand",
+      "thing": "bowl",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "in the hand",
+      "thing": "ashtray",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "in the hand",
+      "thing": "pad",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "in the hand",
+      "thing": "pad on the sheet",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on a path",
+      "thing": "glass",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on a path",
+      "thing": "bottle",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on a path",
+      "thing": "pile",
+      "hits": 393,
+      "touches": 992,
+      "worst": {
+        "mm": 3,
+        "seed": 5,
+        "tick": 79259,
+        "card": "card.18",
+        "thing": "stack.Donnie.9",
+        "action": "ask for cards",
+        "state": "on a path",
+        "point": "corner -x -z"
+      }
+    },
+    {
+      "man": "Donnie",
+      "state": "on a path",
+      "thing": "roll",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on a path",
+      "thing": "bowl",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on a path",
+      "thing": "ashtray",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on a path",
+      "thing": "pad",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    },
+    {
+      "man": "Donnie",
+      "state": "on a path",
+      "thing": "pad on the sheet",
+      "hits": 0,
+      "touches": 0,
+      "worst": null
+    }
+  ]
+}
