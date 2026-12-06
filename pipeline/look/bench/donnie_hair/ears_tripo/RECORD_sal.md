@@ -449,8 +449,9 @@ px beyond the outline 2 (row 569), notch px 0 and 0, see-through 0 mm2 at 8 yaws
 Sheets at 6x of both ears at rest and both turns: `sal.r10.rough.607f3804.ears.6x.jpg`, `sal.r10.rough.72a46aac.ears.6x.jpg`.
 
 ## Donnie's hairline (B1415 (3)), built heads of 900b8e93
-`still_whose.py` on a 6x still from the player's seat with the head turned to the player, window (300,260)-(1500,560) px over the fringe: every dark pixel of the
-band along the fringe's edge is drawn by the HEAD mesh, none by the hair piece. Film: 4,717 dark head px, 1,184 of them dark in the head's own colour picture and
+`still_whose.py` on a 6x still from the player's seat with the head turned to the player, window (300,260)-(1500,560) px over the fringe: the px are split by the mesh that
+draws them (film: hair piece 247,697 px, head 112,303). The smudged band along the fringe's edge lies outside the piece's outline: head px (seen on the tinted
+half of the sheet). Film: 4,717 dark head px (rgb sum under 210), 1,184 of them dark in the head's own colour picture and
 3,533 dark in the still only (shade where the skin runs under the piece). Rough: 4,317; 2,394 and 1,923. `donnie.r10.hairline.900b8e93.6x.jpg`,
 `donnie.r10.hairline.whose.*.json`. On rough the piece's lock tips end short of the dark outline of Brandon's tips that the head's picture carries.
 
