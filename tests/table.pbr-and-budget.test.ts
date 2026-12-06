@@ -413,7 +413,8 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
             expect(caster?.castShadow === true && caster.visible === true, `[${tier}] ${obj.name} casts through ${through}, which must be in the scene, seen and casting`).toBe(true);
             expect(obj.castShadow, `[${tier}] ${obj.name} casts through ${through}: no second shadow of its own`).toBe(false);
             castsThroughCaster.push(obj.name);
-            castsThroughTriangles += trianglesOfGeometry(obj.geometry);
+            // A shape drawn in instances is in the caster once for each of its rows (B1295 (2), step b).
+            castsThroughTriangles += trianglesOfGeometry(obj.geometry) * (obj instanceof THREE.InstancedMesh ? obj.count : 1);
           } else expect(obj.castShadow, `[${tier}] opaque ${obj.name} ${casts ? "must cast shadow" : restsWithout ? "lies at rest: no shadow on the rough tier" : "lies flat on the table's top: no shadow of its own on the rough tier"}`).toBe(casts);
           expect(obj.receiveShadow, `[${tier}] opaque ${obj.name} must receive shadow`).toBe(true);
           if (casts) auditedOpaqueShadowCasters++;

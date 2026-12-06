@@ -103,8 +103,12 @@ describe("the table's lamp's pass on the rough tier (B886, B967)", () => {
     expect(draws.length).toBeLessThanOrEqual(6);
     expect(draws).toContain("table.caster");
     for (const kind of REST_KINDS) expect(draws, `every ${kind} at rest`).not.toContain(`every ${kind}`);
-    expect(draws, "the keys keep their shadow (B967, 2b)").toContain("every keys");
-    expect(draws, "the lighter keeps its shadow").toContain("every lighter");
+    // The keys and the lighter keep their shadow (B967, 2b). Since B1295 (2), step (b), it is drawn by the caster
+    // while they lie at rest (tests/table.restcast.test.ts); before, each was a draw of its own here.
+    for (const kind of ["keys", "lighter"]) {
+      const shape = t.root.getObjectByName(`every ${kind}`) as THREE.Mesh;
+      expect(shape.castShadow || shape.userData.castsThrough === "table.caster", `the ${kind} keep their shadow, their own or the caster's`).toBe(true);
+    }
     const caster = t.root.getObjectByName("table.caster") as THREE.Mesh;
     // Outside the lamp's pass the caster's draw range is past the end of its index: the main pass makes no draw of it.
     expect(caster.geometry.drawRange.start).toBeGreaterThan((caster.geometry.index as THREE.BufferAttribute).count);

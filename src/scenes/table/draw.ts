@@ -1629,7 +1629,17 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const farOn = stage.tier === "rough" && Boolean(glb);
   const oneCaster =
     farOn && FAR.oneCaster && glb
-      ? makeOneCaster(stage.root, [glb.tableScene, ...[...FAR.stillKinds].map((k) => glb.props.get(k)?.group).filter((g): g is THREE.Group => Boolean(g))], root)
+      ? makeOneCaster(
+          stage.root,
+          [glb.tableScene, ...[...FAR.stillKinds].map((k) => glb.props.get(k)?.group).filter((g): g is THREE.Group => Boolean(g))],
+          root,
+          // Room for the kinds drawn in instances that cast through it at rest (B1295 (2), step b): as many of each
+          // as its shape has room for from the start.
+          [...FAR.restInCaster].flatMap((k) => {
+            const geometry = glb.props.get(k)?.geometry;
+            return geometry ? [{ geometry, room: defaultRoomFor(k) }] : [];
+          }),
+        )
       : null;
   if (oneCaster) {
     trackGeometry(oneCaster.mesh.geometry);
@@ -1637,6 +1647,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   }
   const casterMembers: THREE.Object3D[] = [];
   const shapesUp = new Set<string>();
+  /** The shapes drawn in instances from which a thing not at rest is drawn this frame. */
+  const shapesAwake = new Set<string>();
 
   const MAX_DRAW_COORD = 1e4;
   const drawPos: [number, number, number] = [0, 0, 0];
@@ -1893,6 +1905,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     const shopDrawsBought = stage.root.userData.shopDrawsBought === true;
     casterMembers.length = 0;
     shapesUp.clear();
+    shapesAwake.clear();
     if (oneCaster && glb) casterMembers.push(glb.tableScene);
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
@@ -1910,6 +1923,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // A shape casts if ANY thing drawn from it does: one of a kind that keeps its shadow, or one not at rest
       // (two kinds may draw from one shape; the builder's condition 3).
       if (farOn && !isAlone(t.kind) && (!atRest || !FAR.restNoShadow.has(t.kind))) shapesUp.add(kindShape(t.kind));
+      if (oneCaster && !atRest && !isAlone(t.kind)) shapesAwake.add(kindShape(t.kind));
       if (isAlone(t.kind)) {
         const obj = shapeOf(t);
         obj.visible = true;
@@ -2050,7 +2064,17 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       frontAttr.needsUpdate = true;
     }
     for (const m of many.values()) m.mesh.visible = m.count() > 0;
-    if (oneCaster) oneCaster.set(casterMembers);
+    if (oneCaster) {
+      // B1295 (2), step (b): a kind drawn in instances casts through the caster while every thing drawn from its
+      // shape lies at rest; with one of them in a hand, in the air, with a man or moved, the shape casts by itself.
+      // They come after what never moves, so that the caster is written again from them on only.
+      for (const kind of FAR.restInCaster) {
+        const shape = kindShape(kind);
+        const m = many.get(shape);
+        if (m && m.count() > 0 && !shapesAwake.has(shape) && kind !== "liquid" && !CLEAR_GLASS_KINDS.has(kind) && castsOnTier(shape, stage.tier)) casterMembers.push(m.mesh);
+      }
+      oneCaster.set(casterMembers);
+    }
     if (farOn) {
       for (const kind of FAR.restNoShadow) {
         const shape = kindShape(kind);
