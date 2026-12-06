@@ -7,13 +7,13 @@ import { readingFocusTarget, stepReadingFocus, type FocusRamp } from "../capture
 import type { ManName } from "../game/events";
 import { look, type ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
-import { sleeveAim } from "../hands/sleeve";
+import { armAim, SLEEVE } from "../hands/sleeve";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
 import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize, handNameSize } from "./cards";
-import { boxOfPlacement, eyesView, placeCaption, stillGood, stillInView, turn, turnedTo, type Box, type Placement, type PlacerInput } from "./placer";
+import { boxOfPlacement, eyesView, overlaps, placeCaption, rectOfBox, stillGood, stillInView, turn, turnedTo, type Box, type Placement, type PlacerInput } from "./placer";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -30,10 +30,11 @@ const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => headBox(world, man, c);
 
 /** Extract both face boxes and hand/fan obstacle boxes from a single `manPose` pass per man (3 poses total instead of 9). */
-const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { faces: Box[]; menHands: Box[]; obstacles: Box[] } => {
+const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { faces: Box[]; menHands: Box[]; obstacles: Box[]; tableObstacles: Box[] } => {
   const faces: Box[] = [];
   const menHands: Box[] = [];
   const obstacles: Box[] = [];
+  const tableObstacles: Box[] = [];
   for (const man of MEN) {
     const p = manPose(world, man, c);
     faces.push(headBox(world, man, c));
@@ -89,18 +90,18 @@ const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { face
     const hx = Math.max(0.025, sz[0] * 0.5 + 0.008);
     const hy = Math.max(0.012, sz[1] * 0.5 + 0.008);
     const hz = Math.max(0.025, sz[2] * 0.5 + 0.008);
-    obstacles.push({
+    tableObstacles.push({
       min: [thing.p[0] - hx, thing.p[1] - hy, thing.p[2] - hz],
       max: [thing.p[0] + hx, thing.p[1] + hy, thing.p[2] + hz],
     });
   }
-  return { faces, menHands, obstacles };
+  return { faces, menHands, obstacles, tableObstacles };
 };
 
 /** Boxes around every man's two hands and every man's held card/fan (B401 1d, Fault 5). */
 export const menHandsAndFansBoxes = (world: Readonly<World>, c: ShowcaseConfig): Box[] => menFacesAndObstacles(world, c).obstacles;
 
-/** Boxes around the player's own left & right hands (wrist, palm/fingers, forearms) and any player-held card (B555 4c, B1255 2). */
+/** Boxes around the player's own left & right hands (wrist, palm/fingers, forearm and upper sleeve to SLEEVE.endM) and any player-held card (B555 4c, B1255 2, B1309 4). */
 export const playerHandObstacles = (
   world: Readonly<World>,
   r = 0.065,
@@ -116,17 +117,37 @@ export const playerHandObstacles = (
     if (!wristOnly) {
       const fwd = turn([0, 0, -0.09], h.wrist.q);
       pts.push([wp[0] + fwd[0], wp[1] + fwd[1], wp[2] + fwd[2]]);
-      const arm = sleeveAim(side, h.wrist, c);
-      for (const dist of [0.1, 0.2, 0.3]) {
-        const back = turn([0, 0, dist], arm.q);
-        pts.push([wp[0] + back[0], wp[1] + back[1], wp[2] + back[2]]);
-      }
     }
     for (const pt of pts) {
       out.push({
         min: [pt[0] - r, pt[1] - r, pt[2] - r],
         max: [pt[0] + r, pt[1] + r, pt[2] + r],
       });
+    }
+    if (!wristOnly) {
+      // armAim returns forearm/upper poses in hand-local frame; transform the sleeve's own cross-section
+      // (SLEEVE.endHalfWideM x SLEEVE.endHalfDeepM) through wrist.q into room space out to SLEEVE.endM (0.52 m).
+      const aim = armAim(side, h.wrist, c);
+      const pushRing = (pose: { p: Vec3; q: Quat }, z: number, hw: number, hd: number) => {
+        let x0 = Infinity, y0 = Infinity, z0 = Infinity;
+        let x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+        for (const [lx, ly] of [[-hw, -hd], [hw, -hd], [-hw, hd], [hw, hd]] as const) {
+          const inHand = turn([lx, ly, z], pose.q);
+          const inRoom = turn([inHand[0] + pose.p[0], inHand[1] + pose.p[1], inHand[2] + pose.p[2]], h.wrist.q);
+          const wx = inRoom[0] + wp[0], wy = inRoom[1] + wp[1], wz = inRoom[2] + wp[2];
+          if (wx < x0) x0 = wx; if (wx > x1) x1 = wx;
+          if (wy < y0) y0 = wy; if (wy > y1) y1 = wy;
+          if (wz < z0) z0 = wz; if (wz > z1) z1 = wz;
+        }
+        out.push({ min: [x0, y0, z0], max: [x1, y1, z1] });
+      };
+      for (const z of [SLEEVE.forearmM * 0.35, SLEEVE.forearmM * 0.7, SLEEVE.forearmM]) {
+        pushRing(aim.forearm, z, SLEEVE.endHalfWideM, SLEEVE.endHalfDeepM);
+      }
+      const upperLen = SLEEVE.endM - SLEEVE.forearmM;
+      for (const z of [SLEEVE.forearmM + upperLen * 0.35, SLEEVE.forearmM + upperLen * 0.7, SLEEVE.endM]) {
+        pushRing(aim.upper, z, SLEEVE.endHalfWideM, SLEEVE.endHalfDeepM);
+      }
     }
   }
   for (const thing of world.things.list) {
@@ -488,7 +509,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         // The men as they are drawn: this step's men, read at the tick the engine moves on to when the step ends
         // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
         const drawn = { ...world, tick: tick + 1 };
-        const { faces, obstacles } = menFacesAndObstacles(drawn, c);
+        const { faces, obstacles, tableObstacles } = menFacesAndObstacles(drawn, c);
         const softObstacles = playerHandObstacles(drawn, 0.065, false, c);
         // Two men may speak at once: a caption that already hangs keeps its place first, then each new
         // one is hung clear of the faces, the men's hands and held fans, the player's hands and forearms,
@@ -500,6 +521,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             speaker: faces[MEN.indexOf(a.caption.speaker)],
             faces,
             obstacles,
+            tableObstacles,
             softObstacles,
             cards,
             widthCaps: a.maxW,
@@ -518,10 +540,20 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         const kept = new Map<Caption, NonNullable<Caption["place"]>>();
         for (const d of due) {
           const old = d.caption.place;
-          const allowSoft = softBlocked.has(d.caption.lineId);
+          const blk = softBlocked.get(d.caption.lineId);
+          const allowSoft = blk === "soft";
+          const allowTable = blk === "obs";
           if (
             old &&
-            stillGood({ ...d.input, softObstacles: allowSoft ? [] : d.input.softObstacles, taken }, old)
+            stillGood(
+              {
+                ...d.input,
+                tableObstacles: allowTable ? [] : d.input.tableObstacles,
+                softObstacles: allowSoft ? [] : d.input.softObstacles,
+                taken,
+              },
+              old,
+            )
           ) {
             taken.push(boxOfPlacement(old));
             slideTargets.delete(d.caption.lineId);
@@ -541,24 +573,61 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             if (
               cached &&
               !cached.target.forced &&
-              stillGood({ ...d.input, softObstacles: cached.target.softHit ? [] : d.input.softObstacles, taken }, cached.target)
+              stillGood(
+                {
+                  ...d.input,
+                  tableObstacles: cached.target.obstacleHit ? [] : d.input.tableObstacles,
+                  softObstacles: cached.target.softHit ? [] : d.input.softObstacles,
+                  taken,
+                },
+                cached.target,
+              )
             ) {
               found = cached.target;
             } else {
               found = placeCaption({ ...d.input, taken }, c);
+              const foundBox = rectOfBox(d.input.view, boxOfPlacement(found));
+              if (foundBox && MEN.some((m) => { const hr = rectOfBox(d.input.view, headBox(world, m, c)); return hr !== null && overlaps(foundBox, hr); })) {
+                found = placeCaption({ ...d.input, faces: [...d.input.faces, ...MEN.map((m) => headBox(world, m, c))], taken }, c);
+              }
               if (!found.forced) slideTargets.set(d.caption.lineId, { target: found, startedTick: slideSince });
               else slideTargets.delete(d.caption.lineId);
             }
-            if (found.softHit) softBlocked.set(d.caption.lineId, "1");
+            if (found.softHit) softBlocked.set(d.caption.lineId, "soft");
+            else if (found.obstacleHit) softBlocked.set(d.caption.lineId, "obs");
             else softBlocked.delete(d.caption.lineId);
             if ((found.forced || found.softHit) && old && stillGood({ ...d.input, softObstacles: [], taken }, old)) {
+              slideTargets.delete(d.caption.lineId);
+              d.caption.place = old;
+            } else if (found.obstacleHit && old && stillGood({ ...d.input, tableObstacles: [], taken }, old)) {
               slideTargets.delete(d.caption.lineId);
               d.caption.place = old;
             } else if (old && stillInView(d.input.view, old)) {
               const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
               const arrived =
                 Math.hypot(stepped.p[0] - found.p[0], stepped.p[1] - found.p[1], stepped.p[2] - found.p[2]) < 1e-3;
-              if (arrived || !stillGood({ ...d.input, softObstacles: found.softHit ? [] : d.input.softObstacles, taken }, stepped)) {
+              const steppedClearOfSteppedHeads = (() => {
+                const br = rectOfBox(d.input.view, boxOfPlacement(stepped));
+                if (!br) return true;
+                for (const m of MEN) {
+                  const hr = rectOfBox(d.input.view, headBox(world, m, c));
+                  if (hr && overlaps(br, hr)) return false;
+                }
+                return true;
+              })();
+              if (
+                arrived ||
+                !steppedClearOfSteppedHeads ||
+                !stillGood(
+                  {
+                    ...d.input,
+                    tableObstacles: found.obstacleHit ? [] : d.input.tableObstacles,
+                    softObstacles: found.softHit ? [] : d.input.softObstacles,
+                    taken,
+                  },
+                  stepped,
+                )
+              ) {
                 d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
               } else {
                 d.caption.place = stepped;
