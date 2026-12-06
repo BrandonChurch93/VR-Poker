@@ -1710,3 +1710,22 @@ All of the below is local, not pushed, until its merges are read.
   bit from handPoints(...).tips[1]; 2 of 2; tsc 0. A night's list, the determinism check and the profile's seconds
   before and after: not read yet.
 - Film, lamp on, own: drawn (41 minutes beside the tests). Film, lamp on, off: running.
+
+## 5:05 AM MT, Dec 6: B1454 read; the ten nights on 4df7c1f7
+
+Free disk 2663 MB. Heads' hash drawn from: 75462fa5 (no picture drawn on an older head in this stretch).
+
+- B1454 (the lead, 5:03 AM MT) read: the five rows stay whole on a table that gives no thing, and the same five
+  cases are to stand on the table's own answer in tests/shop.takeoff-table.test.ts in the same push, numbers pinned
+  with one line each on why; the fifth shows the money. Being written now on the local branch; nothing pushed of it.
+- MEASURED, the ten nights on 4df7c1f7 (fc2833d2 + the table's 0e2b90f1 + the join's 1a2f2a5c), the tool without
+  --allow-changes, the list read (703 items; 568 of 657 lines timed from their voice files): orders 123, served 115,
+  in the queue and then gone with no serve 8 (all 8 with the player's dollars under the price on that tick), dropped
+  by the guard 0, the longest any order was queued or waiting 5,170 ticks (seed 2 ball), none over 5,400. Things
+  named for the take-off 9 (a night: 1, 5, 0, 1, 0, 0, 2, 0, 0, 0), taken off 9, taken by the player before the
+  touch 0, given up 0. Most standing at once 8, most by the floor 3. 0 skipped, 0 expected failures (a tool, no test).
+- MEASURED so far of the 13 nights on the same tree (9 of 13 read): all 9 over; seeds 18 and 93 each have 1 order
+  sent away by the guard (longest 4,523 and 4,515 ticks). The other four still running.
+- B1449 (3), the touch change 60915cd3, a scratch read on the branch before it (5878a050): a chain over game, talk,
+  shop, hands and things on every tick: hand.whole seed 2 6,840 ticks d6053413f789eb42; night.first seed 2 by the
+  hands 30,000 ticks ffca963c3ca0e5d7; shop.lighter 3,000 ticks 9ea3ded0cd5202b5. The same read after it: not yet.
