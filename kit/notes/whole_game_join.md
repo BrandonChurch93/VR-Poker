@@ -2286,3 +2286,13 @@ All MEASURED on `a06ad906f3f76394233b1aea113d2205bf2e9fb1`, alone on the joiner'
 - STATED (the lead's B1734 (5), B1736 (5)): 341d0839 comes out by one revert commit at 12:40 PM MT unless its builder names a passing commit; any other mover not mended by 1:00 PM MT comes out by a revert commit, the joiner deciding alone.
 - The joiner's fault: the unit group was not read on the batch's tip on this machine between next15 and 796d47c6, so three movers sat in the batch for hours unread. The packer's unit group on 796d47c6 (started 11:37:26) found the rows.
 - UNKNOWN: whether the hands' 4fc65bc2 stands without the table's 3b5b7123 (named together); read by a trial revert next.
+
+## 12:38 PM MT, Dec 6: batch (a) side tip 946b5092, two mends laid, a sixth failing file (clock read 12:37:56 before this was written)
+
+- MEASURED: 800873de = e171ecde + the page's aa1a428cd (src/talk/captions.ts, B1734 (5), in place of the revert of 341d0839). 946b50923ad3909959f3f758459d3efc5a109800 (tree 3e39b622) = 800873de + the hands' b7c9949c (agent/blender-hands-mend-a, B1743 (1), (3)). Pushed to `agent/whole-game-scratch-side-a`.
+- MEASURED on 946b5092: tsc 0; tests/engine.captionparts 2 of 2; tests/hands.mouse-hover 3 of 3; tests/hands.twohand 5 of 5; tests/hands.mouse-fanrow 2 of 2.
+- MEASURED on 800873de: tests/ui.captions.clear and tests/ui.captions.nojump still fail (their mover the table's 3b5b7123; the lead's B1745 (2): the mend is the page's, due 12:50 PM MT; else 3b5b7123 leaves batch (a) by a revert commit at 1:00 PM MT).
+- The packer's unit group on 796d47c6 ended 12:19:04 (2,497 s): 432 files, 421 passed, 8 failed, 3 skipped whole; 4,114 tests, 4,068 passed, 10 failed, 5 expected fail, 31 skipped (STATED by the packer). Files skipped whole are 3 on this batch (look.clay, look.lip, look.winding), not 5: tests/faces.body.sal and tests/faces.head are no longer in the tree.
+- MEASURED, a sixth failing file: tests/world.vince.eyewhite.test.ts. The rough row ("rough room.v1 t33 L sclera px: expected 19 to be greater than 20", line 150) passes on 18b03ffa and fails from f60485f0, the heads' cd63861b joined, to the tip. Owner of the mover: the faces' owner; owner of the row: the light's builder. The film row: UNKNOWN on this machine (ran past 180,000 ms beside another run on df50d831 and on the tip; not read alone).
+- A fault of the clock: two mails (to the faces' owner and the light's builder) carry "12:39 PM MT" written without a read; the clock read 12:37:25 just after.
+- STATED by the hands' builder: 4fc65bc2 does not stand if 9d5f8a54 comes out. UNKNOWN: whether 4fc65bc2 stands without 3b5b7123; a trial revert's read of tests/hands.* and tests/table.* is running (24 of 101 files ended, 1 failed: mouse-hover, known).
