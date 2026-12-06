@@ -1,0 +1,25 @@
+{
+ "what": "Vince, merge 4's film head: the hair cap's points (part 6) against the hair piece as I handed it (hair_film.npz, 5,578 points) and against Brandon's hair, mm; made by a one-off reading (not a tool in git)",
+ "lines": [
+  "merge 4 film head: points 27244 cap points 6028",
+  "every cap point of the built head to my handed piece (mm): mean 1.27 p95 6.34 most 13.70; points over 1 mm: 1509 of 6028",
+  "where the points over 1 mm lie: box [-125.0, -120.0, -242.0] [125.0, 184.0, 29.0]",
+  "L y -46..-38 built cap points 10 to my piece mean/most 4.74/6.43 | to his hair mean/most 4.83/6.57 | my piece points 6 to his hair mean/most 0.45/1.29",
+  "L y -38..-30 built cap points 9 to my piece mean/most 3.44/5.85 | to his hair mean/most 3.87/6.14 | my piece points 7 to his hair mean/most 0.26/0.83",
+  "L y -30..-22 built cap points 13 to my piece mean/most 3.45/5.61 | to his hair mean/most 3.84/5.93 | my piece points 9 to his hair mean/most 0.23/1.31",
+  "L y -22..-10 built cap points 27 to my piece mean/most 2.68/5.18 | to his hair mean/most 2.94/6.07 | my piece points 7 to his hair mean/most 0.30/1.28",
+  "R y -46..-38 built cap points 11 to my piece mean/most 4.72/6.39 | to his hair mean/most 4.29/5.74 | my piece points 18 to his hair mean/most 0.36/1.43",
+  "R y -38..-30 built cap points 13 to my piece mean/most 2.81/4.41 | to his hair mean/most 3.47/5.30 | my piece points 9 to his hair mean/most 0.26/1.30",
+  "R y -30..-22 built cap points 9 to my piece mean/most 1.38/2.86 | to his hair mean/most 1.37/2.93 | my piece points 9 to his hair mean/most 0.25/1.48",
+  "R y -22..-10 built cap points 14 to my piece mean/most 0.56/1.18 | to his hair mean/most 0.55/1.02 | my piece points 12 to his hair mean/most 0.13/0.26",
+  "---- band",
+  "cap boundary points 1142",
+  "cap points 0-2 mm from the cap's edge: 1262; from my handed piece mean 3.22, 95th 9.78; over 1 mm 658",
+  "cap points 2-5 mm from the cap's edge: 341; from my handed piece mean 1.99, 95th 5.85; over 1 mm 155",
+  "cap points 5-10 mm from the cap's edge: 693; from my handed piece mean 0.95, 95th 3.58; over 1 mm 181",
+  "cap points 10-15 mm from the cap's edge: 653; from my handed piece mean 0.89, 95th 3.63; over 1 mm 151",
+  "cap points 15-20 mm from the cap's edge: 591; from my handed piece mean 0.81, 95th 2.52; over 1 mm 113",
+  "cap points 20-30 mm from the cap's edge: 778; from my handed piece mean 0.51, 95th 1.38; over 1 mm 84",
+  "cap points 30-1e+09 mm from the cap's edge: 1710; from my handed piece mean 0.47, 95th 1.36; over 1 mm 167"
+ ]
+}

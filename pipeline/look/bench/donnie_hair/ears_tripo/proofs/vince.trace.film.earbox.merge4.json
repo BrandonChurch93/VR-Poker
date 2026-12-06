@@ -1,0 +1,260 @@
+{
+ "tool": "ear_pit_trace.py",
+ "file": "vince-head.film.ears.bound.glb",
+ "deepMm": 3.0,
+ "leastMm2": 10.0,
+ "capPart": 6,
+ "box_zy_mm": [
+  -175.0,
+  -80.0,
+  -88.0,
+  30.0
+ ],
+ "sides": {
+  "hisLeft": [
+   {
+    "mm2": 12.74,
+    "y": -35.8,
+    "z": -93.7,
+    "boxMm": {
+     "y": [
+      -39.6,
+      -31.1
+     ],
+     "z": [
+      -95.7,
+      -91.9
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 2.14,
+     "head's skin": 10.6
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.19,
+     "worst": 3.56,
+     "worstAt": {
+      "y": -38.9,
+      "z": -94.6
+     },
+     "worstIs": "head's skin"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 1274,
+     "ofThoseHisHair": 1274,
+     "kinds": {
+      "2": 1274
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 12.74,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.89,
+        5.51
+       ]
+      },
+      "anyFacing": {
+       "mm2": 12.74,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.89,
+        5.51
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 12.74,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.22,
+        3.59
+       ]
+      },
+      "anyFacing": {
+       "mm2": 12.74,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.22,
+        3.59
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 15.71,
+    "y": -39.2,
+    "z": -90.1,
+    "boxMm": {
+     "y": [
+      -41.9,
+      -36.4
+     ],
+     "z": [
+      -94.0,
+      -88.1
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 0.39,
+     "head's skin": 15.32
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.18,
+     "worst": 4.68,
+     "worstAt": {
+      "y": -39.7,
+      "z": -88.1
+     },
+     "worstIs": "head's skin"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 1571,
+     "ofThoseHisHair": 1571,
+     "kinds": {
+      "2": 1571
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 11.8,
+       "behindHisSurfaceMm_least_median_most": [
+        3.02,
+        5.61,
+        9.21
+       ]
+      },
+      "anyFacing": {
+       "mm2": 11.8,
+       "behindHisSurfaceMm_least_median_most": [
+        3.02,
+        5.61,
+        9.21
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 15.71,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.19,
+        4.68
+       ]
+      },
+      "anyFacing": {
+       "mm2": 15.71,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.19,
+        4.68
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "hisRight": [
+   {
+    "mm2": 63.13,
+    "y": -37.3,
+    "z": -91.8,
+    "boxMm": {
+     "y": [
+      -42.9,
+      -29.0
+     ],
+     "z": [
+      -95.3,
+      -88.1
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 11.58,
+     "cap and skin mixed": 10.7,
+     "head's skin": 40.85
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.78,
+     "worst": 6.56,
+     "worstAt": {
+      "y": -41.8,
+      "z": -88.1
+     },
+     "worstIs": "head's skin"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 6313,
+     "ofThoseHisHair": 6313,
+     "kinds": {
+      "2": 6313
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 47.02,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.62,
+        10.25
+       ]
+      },
+      "anyFacing": {
+       "mm2": 47.02,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.62,
+        10.25
+       ]
+      }
+     },
+     "cap and skin mixed": {
+      "facingTheEye": {
+       "mm2": 10.7,
+       "behindHisSurfaceMm_least_median_most": [
+        3.01,
+        4.52,
+        6.19
+       ]
+      },
+      "anyFacing": {
+       "mm2": 10.7,
+       "behindHisSurfaceMm_least_median_most": [
+        3.01,
+        4.52,
+        6.19
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 52.43,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.86,
+        6.56
+       ]
+      },
+      "anyFacing": {
+       "mm2": 52.43,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.86,
+        6.56
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

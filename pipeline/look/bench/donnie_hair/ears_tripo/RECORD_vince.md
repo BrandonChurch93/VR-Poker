@@ -241,3 +241,18 @@ MEASURED (trial join, bound; his left / his right, mm2):
 The second count's large places are in front of the ear at the sideburn (y -36 to -39: 15.71 and 12.74 left, 63.13 right) and in the hair above the left ear; not traced, UNKNOWN whether the hair cap lies deeper than his file's hair there.
 Trial head 10,071,248 -> 10,075,052 B bound, draws 8 -> 8, piece 1,780 points / 2,991 triangles.
 STATED from `proofs/vince_r2_film_mend_6x.jpg` (looked at 9:32 PM MT; side, rest, 6x): his right, two or three black marks in front of the ear above the tragus with the piece of 8:23 PM are not there with this one; dark hair slivers and a pale strip behind the helix's top in both. His left: no difference seen; a pale sliver at the helix's top front in both. No turned view, no laugh drawn.
+
+# B1302 (2): the trace of the three large places of the second count (10:31 PM MT; nothing built)
+
+Read on merge 4's film head (c83cc874...) with the piece c93db57b in my trial join (10,075,052 B), from the side at rest. Tool `ear_pit_trace.py`; json `proofs/vince.trace.film.earbox.merge4.json` (the ear's box), `proofs/vince.trace.film.sideburn.merge4.json` and `proofs/vince.pits.film.sideburn.merge4.json` (box z -110 to -55, y -60 to 0); picture `proofs/vince_film_sideburn_trace_6x_merge4.jpg`.
+
+MEASURED, each place (in the ear's box; all three are cut by the box's front edge at z -88):
+| place | where (mm) | Brandon's surface there | nearest thing shown | it lies behind his surface, median / worst | the hair cap there, median / most behind his surface | the piece there |
+|---|---|---|---|---|---|---|
+| his left 15.71 mm2 | y -41.9 to -36.4, z -94.0 to -88.1 | his hair, every dot | head's skin 15.32, hair cap 0.39 | 3.18 / 4.68 mm (skin) | 5.61 / 9.21 mm | none |
+| his left 12.74 mm2 | y -39.6 to -31.1, z -95.7 to -91.9 | his hair, every dot | head's skin 10.60, hair cap 2.14 | 3.19 / 3.56 mm (skin) | 3.89 / 5.51 mm | none |
+| his right 63.13 mm2 | y -42.9 to -29.0, z -95.3 to -88.1 | his hair, every dot | head's skin 40.85, hair cap 11.58, cap and skin mixed 10.70 | 3.78 / 6.56 mm (skin) | 4.62 / 10.25 mm | none |
+
+The deepest mesh at each is the hair cap; the head's skin lies over it. The places are the lower end of his sideburn, in front of the ear and outside the ear's cut. With the box carried forward to z -55 they are whole: his left 109.21 mm2 (y -42.5 to -33.4, z -94.0 to -75.7; worst 6.51 mm) beside the 12.74; his right 151.83 mm2 (y -43.0 to -29.0, z -95.3 to -77.3; worst 7.26 mm).
+MEASURED cause (`proofs/vince.trace.cap_against_handed_piece.merge4.json`): at the sideburn (y -46 to -10, z -100 to -80) the hair piece as I handed it lies 0.13 to 0.45 mm (mean; most 1.48) from Brandon's hair; the cap's points in the built head lie 0.55 to 4.83 mm (mean; most 6.57) from his hair and as far from my handed piece. Over the whole cap, its points within 2 mm of where the cap ends lie 3.22 mm (mean; 95th 9.78) from my handed piece, those more than 30 mm in 0.47 mm (95th 1.36). His hair stands 3.8 mm (left) and 5.3 mm (right) proud of his skin at y -40. Which step of the head's build moves the cap's edge: UNKNOWN to me (not read).
+Also in the forward box, his left only, two places where Brandon's surface is his SKIN (50.21 and 18.60 mm2 at y -29 to -12, z -72 to -65) and the head's skin lies 3.0 to 3.15 mm behind it; not part of this trace.

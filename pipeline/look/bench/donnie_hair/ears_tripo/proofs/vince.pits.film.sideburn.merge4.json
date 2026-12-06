@@ -1,0 +1,98 @@
+{
+ "file": "vince-head.film.ears.bound.glb",
+ "what": "pits: the nearest thing lies more than deepMm behind Brandon's surface, or nothing is there",
+ "deepMm": 3.0,
+ "box_zy_mm": [
+  -110.0,
+  -60.0,
+  -55.0,
+  0.0
+ ],
+ "dotsAMm": 10.0,
+ "sides": {
+  "hisLeft yaw 0": {
+   "shutInPlaces": 7,
+   "theirAreaMm2": 197.87,
+   "ofThatWithNothingThereMm2": 0.0,
+   "theLargest": [
+    {
+     "mm2": 109.21,
+     "y": -38.4,
+     "acrossMm": -0.7
+    },
+    {
+     "mm2": 50.21,
+     "y": -24.0,
+     "acrossMm": 13.4
+    },
+    {
+     "mm2": 18.6,
+     "y": -14.4,
+     "acrossMm": 14.8
+    },
+    {
+     "mm2": 12.74,
+     "y": -35.8,
+     "acrossMm": -11.2
+    },
+    {
+     "mm2": 5.65,
+     "y": -2.3,
+     "acrossMm": 10.6
+    },
+    {
+     "mm2": 1.14,
+     "y": -16.4,
+     "acrossMm": 11.6
+    },
+    {
+     "mm2": 0.32,
+     "y": -20.7,
+     "acrossMm": -10.9
+    }
+   ]
+  },
+  "hisRight yaw 0": {
+   "shutInPlaces": 7,
+   "theirAreaMm2": 154.04,
+   "ofThatWithNothingThereMm2": 0.0,
+   "theLargest": [
+    {
+     "mm2": 151.83,
+     "y": -38.0,
+     "acrossMm": -4.0
+    },
+    {
+     "mm2": 0.96,
+     "y": -41.8,
+     "acrossMm": -12.4
+    },
+    {
+     "mm2": 0.51,
+     "y": -2.4,
+     "acrossMm": 10.1
+    },
+    {
+     "mm2": 0.3,
+     "y": -39.4,
+     "acrossMm": -14.6
+    },
+    {
+     "mm2": 0.23,
+     "y": -6.4,
+     "acrossMm": 8.7
+    },
+    {
+     "mm2": 0.15,
+     "y": -21.8,
+     "acrossMm": 6.1
+    },
+    {
+     "mm2": 0.06,
+     "y": -0.1,
+     "acrossMm": 11.4
+    }
+   ]
+  }
+ }
+}
