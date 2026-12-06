@@ -444,12 +444,58 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const u = ll > 1e-12 ? clamp01((ax * tip[0] + az * tip[2]) / ll) : 0;
       const near = Math.hypot(ax - tip[0] * u, az - tip[2] * u);
       const need = shape.radius + PUSH.radiusM + PUSH.clearM;
+      if (shape.p[1] + shape.halfHeight - feltY > ROUND_TALL_M) continue;
       if (near >= need + PUSH.easeM) continue;
       const share = 1 - easeBoth(clamp01((near - need) / PUSH.easeM));
       const over = shape.p[1] + shape.halfHeight + PUSH.belowM + PUSH.overM - grip[1];
       y = Math.max(y, feltY + (over - feltY) * share);
     }
-    return y > p[1] ? [p[0], y, p[2]] : p;
+    // A THING THAT STANDS TALLER THAN A GLASS (the bottle) IS GONE ROUND, NOT OVER (ruling B1319, 4: an empty hand
+    // stays low). MEASURED before this: the empty right hand, free again beside the whiskey bottle after a put-down,
+    // was put over the bottle's top, the wrist from 0.805 m to 1.065 m in one tick (the shoulder is at 1.04 m), and
+    // stayed there. Now the hand, from the wrist to the fingers' ends, is kept `need` from the bottle's axis across
+    // the felt, by the nearest way out; its height is the hover's own.
+    let x = p[0];
+    let z = p[2];
+    for (const shape of port.all(world)) {
+      if (!standsTall(shape) || shape.where !== "table" || shape.p[1] + shape.halfHeight - feltY <= ROUND_TALL_M) continue;
+      if (shape.p[1] - shape.halfHeight > y + 0.05) continue;
+      const ax = shape.p[0] - x;
+      const az = shape.p[2] - z;
+      const ll = tip[0] * tip[0] + tip[2] * tip[2];
+      const u = ll > 1e-12 ? clamp01((ax * tip[0] + az * tip[2]) / ll) : 0;
+      const dx = tip[0] * u - ax;
+      const dz = tip[2] * u - az;
+      const near = Math.hypot(dx, dz);
+      const need = shape.radius + PUSH.radiusM + PUSH.clearM;
+      if (near >= need) continue;
+      // on the axis itself: back toward the player
+      const nx = near > 1e-6 ? dx / near : 0;
+      const nz = near > 1e-6 ? dz / near : 1;
+      x += nx * (need - near);
+      z += nz * (need - near);
+    }
+    return y > p[1] || x !== p[0] || z !== p[2] ? [x, y, z] : p;
+  };
+  /** A thing whose top stands more than this over the felt is gone round by an empty hand, not over (a glass is 0.085 m, the lighter 0.07 m, the bottle 0.28 m). */
+  const ROUND_TALL_M = 0.12;
+  /**
+   * The most an empty hand is moved in one tick where a standing thing is kept off: the reach's top speed, and UP
+   * FIRST. A hand that is free again beside a glass (it has just put a thing down there) was put over the glass's
+   * top in one tick (MEASURED: a step of 58.6 to 129.6 mm). Held to its top speed on a straight way it comes at the
+   * glass before it is over it and pushes it (MEASURED: Sal's glass sent 0.6 m). So it rises where it is, at its
+   * top speed, and goes on across the felt with what is left of the tick's way once the rise is within it: the
+   * table pushes only with a hand that moves across the felt (src/scenes/table/queries.ts, pushWith).
+   */
+  const offStep = (from: Vec3, to: Vec3): Vec3 => {
+    const most = 2.2 / hz;
+    if (dist(from, to) <= most) return to;
+    const up = to[1] - from[1];
+    if (up >= most) return [from[0], from[1] + most, from[2]];
+    const left = Math.sqrt(Math.max(0, most * most - up * up));
+    const across = Math.hypot(to[0] - from[0], to[2] - from[2]);
+    const k = across > 1e-9 ? Math.min(1, left / across) : 0;
+    return [from[0] + (to[0] - from[0]) * k, to[1], from[2] + (to[2] - from[2]) * k];
   };
   /** A thing that stands taller than the flat of a hand passing over the felt: a glass, a bottle. */
   const standsTall = (shape: ThingShape): boolean => !shape.flat && shape.where !== "hand" && shape.halfHeight >= 0.03;
@@ -905,7 +951,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     let next = add(h.p, far > top ? scale(step, top / far) : step);
     if (wasOnArm) {
       // the idle hover: on the arm and clear of the other hand at every tick, and over a thing that stands
-      next = hoverStep(side, hoverOver(world, hoverStep(side, next, clearOf), h.q), clearOf);
+      const on = hoverStep(side, next, clearOf);
+      const over = hoverOver(world, on, h.q);
+      next = hoverStep(side, over === on ? on : offStep(h.p, over), clearOf);
     } else if (h.mode !== "watch" && h.mode !== "latched" && h.mode !== "press" && dist(next, o.p) < apart) {
       // on its way past the other hand: over it, never through it
       const out = sub(next, o.p);
@@ -916,7 +964,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // hand comes to the bound, with the hand's speed, and goes on by the table's play; a thing with no way stays
     // in the hand, the wrist at the bound.
     // an empty hand on its way back to its arm or to its rest goes over a standing thing too (B1307, 4)
-    if (HOVER.onArm && !wasOnArm && h.mode === "free" && h.holds === null) next = hoverOver(world, next, h.q);
+    if (HOVER.onArm && !wasOnArm && h.mode === "free" && h.holds === null) {
+      const over = hoverOver(world, next, h.q);
+      if (over !== next) next = offStep(h.p, over);
+    }
     let opened = false;
     // THE LAST STROKE (above, STROKE): the button is up over a place past the bound, and the hand is where it waits
     if (wait && h.sendTo !== null) {
