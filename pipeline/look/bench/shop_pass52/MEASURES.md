@@ -1994,3 +1994,68 @@ MEASURED by the page's own count (the `.json` lists): on rough the bought things
 The pictures the shape reads, STATED by arithmetic from src/shop/roughthing.ts (STILL_SHEET), not read from a card: `shop.things.still.faces` 384 x 256 px, 4 bytes a px, 0.375 MB, 0.50 MB with its smaller copies; `shop.things.still.labels` four layers of 256 x 160 px, 0.625 MB, 0.83 MB with the copies. Both were brought into the rough scene by 9c8305fa. The things' own pictures stay in the scene for a thing that moves, so these are over and above them. By the page's measure of the card UNKNOWN.
 
 Still differs from the plan: no headset read; the read on the heads' merge 9223930e runs as this is written; not read on next14 or next15.
+
+## 10:02 AM MT, Dec 6 — the second read ended; named to the joiner; the house card's height
+
+- MEASURED, second read on 9223930e9de86819253eca0e14d8fbce61b39317 (a451678e + the heads' cd63861b, tree clean): tsc 0; three whole-night files 23 of 23, 135.23 s; tests/talk* 11 files 168 of 168, 335.62 s; tests/shop.* 53 files 629 of 629, 247.35 s; men.rowswhole, men.cuts, table.takeoff, table.tier-and-engine, scene.sal.serve, scene.sal.joined 83 of 83, 228.15 s. 0 skipped, 0 expected failures.
+- Step B named to the joiner at 10:03 AM MT with both merges. These reads are on the next12 line, not on next15.
+- READ: tests/table.dealjoin, tests/shop.economy-stress and tests/hands.playthrough do not call readTheList; their nights are with silent lengths. The words "list read" on those 23 rows in the 9:54 AM MT report were wrong. tests/shop.nomoney.test.ts calls it.
+- MEASURED on 6f5c0fba (tool 5de3a4fa + next15 a06ad906 + heads' cd63861b), in node, seeds 18 and 1 of night.later, 6,000 ticks each, no press: the house card's thing lies flat, its centre 0.5 mm over TABLE.feltY (0.74 m) on every tick, held on none. The drawn shape (src/shop/draw3d.ts: the thing's place + 0.9 mm, 1.6 mm thick) has its underside 0.6 mm and its printed face 2.2 mm over TABLE.feltY, the same at all four corners. With the card open on the felt (OPEN_CARD_FELT_POSE: centre 26 mm up, tilted 0.36 rad, 0.86 of its size) the underside lies 6.4 to 44.3 mm and the printed face 7.7 to 45.6 mm over TABLE.feltY, by arithmetic from the pose. The pose is the same on both tiers by the code. UNKNOWN: the height of the drawn felt's own surface on rough against TABLE.feltY (not read from the page).
+- The NO MONEY still redrawn on a merge holding next15's lights.ts (6f5c0fba): not committed yet; its tool's two commits wait for the shop's files on a merge holding them (running on 40161b9d = 5de3a4fa + d837af4e).
+- Free disk 1251 MB.
+
+## 10:06 AM MT, Dec 6 — a still of the buy card from the seat (B1593 (4), B1608 (6))
+
+- `6f5c0fba/nomoney_seed18_tick1212_3x_rough.jpg` (228,239 bytes, JPEG q90, 1280x720) and its record. No number in the record is read from the file's pixels.
+- Drawn by `pipeline/look/bench/shop_tools/nomoney.mjs` from the scratch merge 6f5c0fbab9dc4d94b716a483c1357749abe0030d = (the shop's 5de3a4fa + next15 a06ad906, 7eec0299) + the heads' cd63861b; tree clean, the record names it with no +changes. That tree holds next15's src/world/lights.ts. Never pushed; it is made again from the three named commits.
+- MEASURED (the record): night.later, seed 18, the head still, Buy pressed on ticks 30, 60, 90, 120, 150, 180 (boombox, camera, extinguisher, bottle_rocket, tonic, lighter) and one press more, shop.tile:lighter on tick 1183, which opens that thing's page and buys nothing; the shop's rows are the night's without that press. The lighter left on tick 1181 with 0 dollars against 10; world.shop.short holds it to tick 1360; drawn on tick 1212 (frame 606), free camera at the seat's eye, 3 times. The page's error lines on that draw: none.
+- Read by eye on the file: the card's words are Lighter, $10, NO MONEY, BACK. No man's head is in the view.
+- MEASURED before the tool's push (09108763): tests/shop.* 53 files 629 of 629, tsc 0, on 40161b9d (5de3a4fa + d837af4e).
+- This commit adds 0.22 MB. Free disk 1162 MB.
+
+## 10:18 AM MT, Dec 6 — the line of B1627 (5); the guard's row on main with G1.02 plain; the sound's commit
+
+- MEASURED on the scratch 2dede5225f4e58218c4e205bc42a30d66ec43b62 = next15 a06ad906 + the table's f9670000 + the hands' f033d29f + the heads' 4f4646b9 + the shop's 23135c60 (merged in that order, each clean; tree clean): tsc 0; tests/shop.* 53 files 629 of 629, 276.12 s; the three whole-night files 23 of 23, 138.79 s (silent lengths). 0 skipped, 0 expected failures. No row fails there. Not read there: tests/talk*, the six files.
+- The row of tests/shop.guard.test.ts that fails on the sound's tree (tick 15031, camera order_19, 1,801 against 1,800) is main's older row. MEASURED on e7ea8277 with the sound's two files laid over: it fails so; a probe that plays the night to its end reads 28,743 ticks, 26 orders, 2 taken off by the guard, and one order over 1,800: order_19, pressed on tick 13,230, queued or waiting 1,883 ticks, never "waiting", never paid; on each of its 83 ticks past 1,800 the gate's level1TalkActive was true. READ (src/shop/buying.ts there): the guard takes off only an order the table has no room for; one the table has room for waits for Sal's turn; on main the clock runs from the press.
+- MEASURED with the later rule (0cd74f2b, the clock counts the ticks first in line): next15 a06ad906 with the sound's two files, tests/shop.guard.test.ts 2 of 2, 27.95 s, longest first in line 1,800, longest queued or waiting 1,914 (dice, order_24); my scratch 3daaefaa with them, 2 of 2, 66.29 s.
+- Open in the rule, READ on the tip and seen in no night played: an order first in line 1,800 ticks that the table has room for on that tick, while a level-1 line is said or Sal deals, stays. Put to the lead; nothing changed.
+- The sound's commit is 77f493cb (parent e7ea8277). MEASURED by git merge-tree: it does not merge clean with next15 a06ad906 (pipeline/sound/lib/retime.mjs, tests/sound.retime.test.ts; both the sound's). Told to him, the joiner and the lead. The ear's rows are read on a scratch with six of its files laid over (54aba826, running): not a merge of his commit.
+- Free disk 1159 MB.
+
+## 10:36 AM MT, Dec 6 — the disk; the ear draft read on the line with G1.02 plain
+
+- The disk read 0 MB free at 10:19 AM MT (a checkout that wrote 1.5 GB of pipeline/ back; the clone's .git at 10.6 GB after a fetch of all branches). The read begun at 10:17 broke on it (exit 1 and 228; no count taken). The scratch worktree wt-shop removed, the verify tree put back clean, one stale test worker killed by its PID. 2,767 MB free after. Only named branches are fetched from now.
+- The ear draft: 155aecd2 (local, not pushed) = the tip 4f7ac0e7 with tests/shop.nomoney.test.ts changed (the three ticks, the rows for the ear). By the lead's B1650 (3) it stays a draft until the sound's join tip is named.
+- MEASURED on the scratch 54aba82684572b65615afbb5d8c199c17f1dfcd8 = next15 a06ad906 + the table's f9670000 + the hands' f033d29f + the heads' 4f4646b9 + 155aecd2, with six files of the sound's 77f493cb laid over as they are (script/make_moments.py, script/moments.json, script/lines.json, pipeline/sound/looks.mjs, tests/sound.looks.test.ts, tests/sound.rest.test.ts); tree clean; the run begun again at 10:19 AM MT: tsc 0; tests/shop.* 53 files 639 of 639, 247.63 s; the three whole-night files 23 of 23, 129.14 s (silent lengths); tests/talk* 11 files 167 of 168, 288.24 s. 0 skipped, 0 expected failures.
+- The one failing row: tests/talk.siren.test.ts, the standing chains, "seed 3, last tick: expected 96388 to be 96524". MEASURED on 0a267689 (the same scratch without the sound's six files): the same row fails with the same words, so G1.02 plain is not its mover. It is seed 3's pin as it reads with the shop's 5e2c4150 (B1454 (5), B1470 (2d)): 96,524 to 96,388, the move already named to the joiner, whose patch (tests/talk.siren.test.ts line 25, tests/men.rowswhole.test.ts line 40) next15 does not hold. UNKNOWN on this line until read with the patch laid on: the chain's hash, and seed 1987's row behind it.
+- Free disk 2776 MB.
+
+## 10:42 AM MT, Dec 6 — the guard's clock, way (a) of B1650 (4): the test first, and the first read
+
+Not pushed as code yet: the change stands in the work tree until the shop's files, the three whole-night files and tests/talk* are read on a scratch merge of the line.
+
+- MEASURED, the test written first: tests/shop.guard-salfree.test.ts (made-up nights on the shop's own serve, a gate set tick by tick) on the code of 12e4fc7f: 6 of 7 rows fail ("tick 11: the camera's clock while the line is said: expected 1 to be 0", and the like). With the change: 7 of 7.
+- The change (src/shop/buying.ts, one condition; src/shop/cap.ts, the comment): an order's clock does not run on a tick with gate.level1TalkActive or gate.salDealing, the two things on which no serve begins. The limit stays 1,800.
+- MEASURED on the work tree (the code of 12e4fc7f, the list read), tests/shop.guard.test.ts, the still-head night of seed 1, the whole menu round and round, no thing may be taken off by hand, 65,906 ticks, 220 presses:
+  - before the change: 47 orders, 17 served, 29 taken off by the guard; the longest first in line 1,800 ticks; the longest first in line with Sal free 1,617; the longest "queued" or "waiting" 8,999 ticks (149.98 s), peanuts (order_37), pressed on tick 39,031, taken off on tick 48,030; the longest from a press to a serve begun 241 ticks, boombox (order_10), pressed 2,731, begun 2,972.
+  - with the change: 34 orders, 17 served, 16 taken off by the guard; the longest first in line 4,152 ticks, extinguisher (order_31); the longest first in line with Sal free 1,800; the longest "queued" or "waiting" 16,368 ticks (272.80 s), lighter (order_26), pressed on tick 26,731, taken off on tick 43,099; the longest from a press to a serve begun 241 ticks, the same order.
+- UNKNOWN: the same on the line (next15 + the table's + the hands' + the heads' + the sound's); the other nights; which pinned ticks move.
+- Free disk 2,776 MB.
+
+## 10:58 AM MT, Dec 6 — way (a) read on the line's merge; the count for B1660 (2); B1668 (2) taken
+
+Scratch 2c742505 = the line 87d352c6 (next15 a06ad906 + the table's f9670000 + the hands' f033d29f + the heads' 4f4646b9) + the guard's draft 8fb9d147 (the tip + way (a)), tree clean. Not pushed.
+
+- MEASURED: tsc 0. The shop's files 633 of 636, 246.73 s (54 files, 0 skipped). The three whole-night files 23 of 23, 125.62 s. tests/talk* 167 of 168, 295.70 s: the one row is tests/talk.siren's seed 3 (96,388 against the pin 96,524), the mover named before (the shop's 5e2c4150), the joiner's pin.
+- MEASURED, the three shop rows that move, each read again with the new statement on the same tree:
+  - tests/shop.cap "the guard, an order not paid for": the camera pressed on 2,610 left the queue on tick 4,410; now 4,459 (49 ticks of a level-1 line or a deal not counted).
+  - tests/shop.cap "the guard, an order paid for": the reach began on tick 4,410; now 4,459 (the same 49).
+  - tests/shop.nomoney seed 93: the lighter pressed on 26,131 was taken off by the guard on 30,347; now 31,622.
+- MEASURED, the still-head night of seed 1 (tests/shop.guard.test.ts) on that merge: 65,009 ticks, 217 presses.
+  - before (scratch 2dede522): 43 orders, 15 served, 28 taken off by the guard; the longest "queued" or "waiting" 21,599 ticks, peanuts (order_36); most orders in the queue at once 12.
+  - with way (a): 33 orders, 15 served, 16 taken off; the longest first in line 4,226 ticks; first in line with Sal free 1,800; the longest stand of an order that left with no serve 28,558 ticks (475.97 s), lighter (order_28), pressed on 26,731, taken off on 55,289; the longest from a press to a serve begun 37 ticks; most orders in the queue at once 9.
+- MEASURED, the nights on the table's own answer (tests/shop.takeoff-table.test.ts) on that merge: the ten nights' counts as before (124 orders, 117 served, 0 by the guard; longest from the queue to its end 2,412, 4,395, 1,945, 2,663, 815, 758, 2,757, 1,166, 1,997, 754); the still-head night 30,906 ticks, 28 served, 0 by the guard, the longest stand from a press to a serve begun 4,312 ticks (71.87 s), quarters (order_19), pressed 12,931, begun 17,243. The three nights of tests/shop.economy-stress: the longest stand 287 or 288 ticks, none left unserved.
+- MEASURED on the work tree (not the merge), the count the lead asked: of the 16 orders the guard takes off with way (a) on the still-head night, 16 had 8 bought things standing and the cap's answer "waits" on the tick of the press; the most dollars set aside 110 on tick 24,931 with the player's 120.
+- STATED by the lead (B1668, 2): a press on a thing for which the cap answers waits is refused at the press; test first, in a commit of its own after way (a).
+- UNKNOWN: the same rows on a tree with the sound's commit; what the cap named on the 10 presses with eight standing.
+- Free disk 2774 MB.

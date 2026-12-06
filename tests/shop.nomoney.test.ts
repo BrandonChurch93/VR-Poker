@@ -8,6 +8,18 @@
 // The rows: the ten orders that left so in the ten nights (the head looking round) and in three of the thirteen
 // (the head still), each by its seed, the plate read on the tick the order leaves, on each tick of the 180, and
 // 180 ticks on; and the lighter of seed 93, which the guard takes off: its word stays TABLE'S FULL.
+//
+// BY EAR (the lead's rulings B1549, 3 and 4, and B1602, 2, Dec 6, 2026). G1.02, Sal's line for a Buy without the
+// money, is "plain" in script/moments.json: it is said again once its lockout (config.talk.lockoutSeconds, 9,000
+// ticks) is over. An order lost for dollars begins G1.02 when the last G1.02 began 9,000 ticks back or more, or
+// never; inside the lockout it begins no line. In the nights of the list each of the ten orders leaves inside the
+// lockout of a G1.02 that a press on a struck Buy began, so the rows read, by their ticks, that none begins a
+// line; the other case is read on a night made for it (one press, no G1.02 before the order leaves).
+//
+// G1.02's second saying in a night shifts the night's ticks from there on. Three ticks pinned here moved with it,
+// by the lead's B1602 (2a): seed 166, the ball left on 18,386, now 18,409; seed 2, the hairspray left on 17,501,
+// now 17,536; seed 93, the guard took the lighter off on 31,622 (the tick of the guard's commit, B1650 (4), without
+// the sound's commit), now 31,706 (B1675, 2).
 import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -16,6 +28,7 @@ import { SHOP_FULL_PLATE_SECONDS } from "../src/shop/cap";
 import { secondsToTicks, SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
 import { plateFromWorld, plateOf, plateText } from "../src/shop/plate";
 import { readTheList } from "../src/sound/testing/listread";
+import { readStands } from "./shop.stand-helper";
 
 const PLATE_TICKS = secondsToTicks(SHOP_FULL_PLATE_SECONDS, config);
 const EYE = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
@@ -55,10 +68,27 @@ interface Left {
   apart: number;
   /** The events the shop raised on the tick it left. */
   events: string[];
+  /** The tick the last G1.02 began before the tick it left, from the night's start; null when none had. */
+  lastG102: number | null;
+  /** Each line of the moment G1.m02 that began from the tick it left to 180 ticks on, as `id@tick`. */
+  earLines: string[];
+  /** On how many of those ticks world.talk.coming held a line of that moment. */
+  earComing: number;
+  /** How many buy.short the shop had raised in the night before the tick it left. */
+  shortsBefore: number;
 }
 
-/** An autoplay night with the whole menu pressed round, one press every 300 ticks from tick 30, played to `upTo`: every order that left unserved. */
-const playNight = (seed: number, sweep: boolean, upTo: number): Left[] => {
+/** The talk's lockout in ticks: a line said less than this long ago is not said again (src/talk/engine.ts). */
+const LOCKOUT_TICKS = secondsToTicks(config.talk.lockoutSeconds, config);
+const EAR_LINE = "G1.02";
+const EAR_MOMENT = "G1.m02";
+
+/**
+ * An autoplay night with the whole menu pressed round, one press every 300 ticks from tick 30, played to `upTo`:
+ * every order that left unserved. With `only`, those presses of Buy and no other. `earTicks`: for how many ticks
+ * from the tick an order left the lines of G1.m02 that begin are kept.
+ */
+const playNight = (seed: number, sweep: boolean, upTo: number, only?: readonly { tick: number; item: ShopItemId }[], earTicks = PLATE_TICKS): Left[] => {
   const items = SHOP_ITEMS.map((i) => i.id);
   const night = startNight({ preset: "night.later", seed, autoplay: true });
   const w = night.engine.world;
@@ -73,16 +103,22 @@ const playNight = (seed: number, sweep: boolean, upTo: number): Left[] => {
         inputs.head = { p: EYE, q: headQ(yaw, -35 * (1 - yaw / SWEEP.yaw)) } as typeof inputs.head;
       }
       const n = (now - 30) / 300;
-      if (n >= 0 && Number.isInteger(n)) inputs.presses.push(`shop.buy:${items[(n + seed) % items.length]}`);
+      if (only) {
+        for (const press of only) if (now === press.tick) inputs.presses.push(`shop.buy:${press.item}`);
+      } else if (n >= 0 && Number.isInteger(n)) inputs.presses.push(`shop.buy:${items[(n + seed) % items.length]}`);
       return inputs;
     },
   });
   const seen = new Map<string, { item: ShopItemId; pressed: number; phase: string }>();
   const out: Left[] = [];
   const open: Left[] = [];
+  const g102: number[] = [];
+  const stands = readStands(shop);
   while (w.tick - night.startTick < upTo && !w.game.over) {
     night.engine.step(1);
     const tick = w.tick - night.startTick;
+    stands.after(tick);
+    const begun = w.talk.started.filter((s) => s.lineId === EAR_LINE || s.momentId === EAR_MOMENT);
     for (const o of shop.buying.queue) {
       const row = seen.get(o.orderId) ?? { item: o.itemId, pressed: tick, phase: o.phase };
       row.phase = o.phase;
@@ -105,6 +141,10 @@ const playNight = (seed: number, sweep: boolean, upTo: number): Left[] => {
         after: "",
         apart: 0,
         events: shop.raisedEvents.filter((e) => e.tick === w.tick).map((e) => e.event),
+        lastG102: g102.filter((t) => t < tick).pop() ?? null,
+        earLines: [],
+        earComing: 0,
+        shortsBefore: shop.raisedEvents.filter((e) => e.event === "buy.short" && e.tick < w.tick).length,
       };
       // the engine's own lists name it once, on this tick
       const list = left.by === "guard" ? shop.fullOrders : shop.shortOrders;
@@ -113,6 +153,12 @@ const playNight = (seed: number, sweep: boolean, upTo: number): Left[] => {
       out.push(left);
       open.push(left);
     }
+    for (const row of out) {
+      if (tick - row.left > earTicks) continue;
+      for (const s of begun) row.earLines.push(`${s.lineId}@${s.startTick - night.startTick}`);
+      if (w.talk.coming.some((s) => s.lineId === EAR_LINE || s.momentId === EAR_MOMENT)) row.earComing += 1;
+    }
+    for (const s of begun) if (s.lineId === EAR_LINE) g102.push(s.startTick - night.startTick);
     for (const row of open) {
       if (row.after !== "") continue;
       const now = plateText(plateFromWorld(w.shop, row.item));
@@ -121,6 +167,7 @@ const playNight = (seed: number, sweep: boolean, upTo: number): Left[] => {
       else row.after = now;
     }
   }
+  console.log(stands.say(`seed ${seed}'s night to tick ${w.tick - night.startTick}, ${sweep ? "the head looking round" : "the head still"}${only ? ", the presses made up" : ""} (tests/shop.nomoney.test.ts)`));
   return out;
 };
 
@@ -155,17 +202,32 @@ describe("the plate's word by number (B1537, 3)", () => {
   });
 });
 
-/** The orders of the lead's list (B1521, 2; B1537, 3), as they were MEASURED on 9811a734: the night, then each order that leaves unserved in it up to the last of them. */
-const NIGHTS: { set: "ten" | "thirteen"; seed: number; left: { item: ShopItemId; pressed: number; left: number; dollars: number; price: number }[] }[] = [
-  { set: "thirteen", seed: 18, left: [{ item: "hairspray", pressed: 8731, left: 9164, dollars: 10, price: 20 }] },
-  { set: "thirteen", seed: 141, left: [{ item: "ball", pressed: 3031, left: 3939, dollars: 0, price: 10 }] },
-  { set: "thirteen", seed: 166, left: [{ item: "ball", pressed: 17131, left: 18386, dollars: 0, price: 10 }] },
-  { set: "ten", seed: 1, left: [{ item: "hairspray", pressed: 13831, left: 16093, dollars: 10, price: 20 }, { item: "glass", pressed: 16531, left: 16845, dollars: 0, price: 10 }] },
-  { set: "ten", seed: 2, left: [{ item: "hairspray", pressed: 13531, left: 17501, dollars: 10, price: 20 }] },
-  { set: "ten", seed: 6, left: [{ item: "firecrackers", pressed: 2131, left: 2722, dollars: 10, price: 20 }] },
-  { set: "ten", seed: 7, left: [{ item: "bottle_rocket", pressed: 2131, left: 4888, dollars: 0, price: 30 }] },
-  { set: "ten", seed: 9, left: [{ item: "darts", pressed: 15331, left: 16096, dollars: 10, price: 20 }, { item: "peanuts", pressed: 20431, left: 22428, dollars: 0, price: 10 }] },
+/**
+ * The orders of the lead's list (B1521, 2; B1537, 3), as they were MEASURED on 9811a734: the night, then each order
+ * that leaves unserved in it up to the last of them. With G1.02 plain (B1549, 3) two of the ticks moved (B1602, 2a):
+ * seed 166's ball left on 18,386 and now leaves on 18,409; seed 2's hairspray left on 17,501 and now leaves on
+ * 17,536. `g102` is the tick the last G1.02 began before the order left.
+ */
+const NIGHTS: { set: "ten" | "thirteen"; seed: number; left: { item: ShopItemId; pressed: number; left: number; dollars: number; price: number; g102: number }[] }[] = [
+  { set: "thirteen", seed: 18, left: [{ item: "hairspray", pressed: 8731, left: 9164, dollars: 10, price: 20, g102: 3613 }] },
+  { set: "thirteen", seed: 141, left: [{ item: "ball", pressed: 3031, left: 3939, dollars: 0, price: 10, g102: 3353 }] },
+  { set: "thirteen", seed: 166, left: [{ item: "ball", pressed: 17131, left: 18409, dollars: 0, price: 10, g102: 12738 }] },
+  { set: "ten", seed: 1, left: [{ item: "hairspray", pressed: 13831, left: 16093, dollars: 10, price: 20, g102: 13542 }, { item: "glass", pressed: 16531, left: 16845, dollars: 0, price: 10, g102: 13542 }] },
+  { set: "ten", seed: 2, left: [{ item: "hairspray", pressed: 13531, left: 17536, dollars: 10, price: 20, g102: 13109 }] },
+  { set: "ten", seed: 6, left: [{ item: "firecrackers", pressed: 2131, left: 2722, dollars: 10, price: 20, g102: 2484 }] },
+  { set: "ten", seed: 7, left: [{ item: "bottle_rocket", pressed: 2131, left: 4888, dollars: 0, price: 30, g102: 2442 }] },
+  { set: "ten", seed: 9, left: [{ item: "darts", pressed: 15331, left: 16096, dollars: 10, price: 20, g102: 12042 }, { item: "peanuts", pressed: 20431, left: 22428, dollars: 0, price: 10, g102: 21453 }] },
 ];
+
+/** A night of the list is played once for the file: the plate's row and the ear's row read the same play. */
+const played = new Map<number, Left[]>();
+const nightOf = (seed: number, sweep: boolean, upTo: number): Left[] => {
+  const known = played.get(seed);
+  if (known) return known;
+  const got = playNight(seed, sweep, upTo);
+  played.set(seed, got);
+  return got;
+};
 
 describe("the ten orders that left for want of dollars, by their seeds: the plate says NO MONEY (B1537, 3), the list read", () => {
   let said = "";
@@ -177,9 +239,9 @@ describe("the ten orders that left for want of dollars, by their seeds: the plat
     const last = night.left[night.left.length - 1];
     it(`seed ${night.seed} of the ${night.set} nights: ${night.left.map((o) => `the ${o.item} pressed on ${o.pressed} leaves on ${o.left} with ${o.dollars} dollars against ${o.price}`).join("; ")}: the plate says NO MONEY on that tick and for ${PLATE_TICKS} ticks, then BUY`, () => {
       expect(said, "list read").toMatch(/THE LIST READ/);
-      const got = playNight(night.seed, night.set === "ten", last.left + PLATE_TICKS + 2);
+      const got = nightOf(night.seed, night.set === "ten", last.left + PLATE_TICKS + 2);
       console.log(`MEASURED seed ${night.seed} of the ${night.set} nights, the orders that left unserved: ${got.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}, events ${o.events.join(",") || "none"}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}; the engine's plate apart on ${o.apart} ticks`).join(" | ")}`);
-      expect(got.map(({ item, pressed, left, dollars, price }) => ({ item, pressed, left, dollars, price }))).toEqual(night.left);
+      expect(got.map(({ item, pressed, left, dollars, price }) => ({ item, pressed, left, dollars, price }))).toEqual(night.left.map(({ item, pressed, left, dollars, price }) => ({ item, pressed, left, dollars, price })));
       for (const o of got) {
         expect(o.by, `${o.item}: how it left`).toBe("short");
         expect(o.events, `${o.item}: the shop's events on the tick it left`).toContain("buy.short");
@@ -190,13 +252,65 @@ describe("the ten orders that left for want of dollars, by their seeds: the plat
     }, 60_000);
   }
 
-  it(`seed 93 of the thirteen nights: the lighter pressed on 26,131 is taken off by the guard on 30,347: the plate says TABLE'S FULL on that tick and for ${PLATE_TICKS} ticks, then BUY, and never NO MONEY`, () => {
+  // Until the lead's ruling B1650 (4) the guard took it off on tick 30,347, 1,275 ticks sooner: an order's clock no
+  // longer runs on the ticks of a level-1 line or a deal, for it or for the orders before it. That made it 31,622;
+  // with G1.02 plain (B1549, 3) the night's second G1.02 shifts it 84 ticks more, to 31,706.
+  it(`seed 93 of the thirteen nights: the lighter pressed on 26,131 is taken off by the guard on 31,706: the plate says TABLE'S FULL on that tick and for ${PLATE_TICKS} ticks, then BUY, and never NO MONEY`, () => {
     expect(said, "list read").toMatch(/THE LIST READ/);
-    const got = playNight(93, false, 30347 + PLATE_TICKS + 2);
+    const got = playNight(93, false, 31706 + PLATE_TICKS + 2);
     console.log(`MEASURED seed 93 of the thirteen nights, the orders that left unserved: ${got.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}, events ${o.events.join(",") || "none"}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}; the engine's plate apart on ${o.apart} ticks`).join(" | ")}`);
-    expect(got.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by }))).toEqual([{ item: "lighter", pressed: 26131, left: 30347, dollars: 0, price: 10, by: "guard" }]);
+    expect(got.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by }))).toEqual([{ item: "lighter", pressed: 26131, left: 31706, dollars: 0, price: 10, by: "guard" }]);
     expect(got[0].events, "no event of the shop's on that tick").toEqual([]);
     expect([got[0].word, got[0].ticksSaid, got[0].after]).toEqual(["TABLE'S FULL", PLATE_TICKS, "BUY"]);
     expect(got[0].apart).toBe(0);
+  }, 60_000);
+});
+
+describe("by ear: an order lost for dollars inside G1.02's lockout begins no line (B1549, 4; B1602, 2b), the list read", () => {
+  let said = "";
+  beforeAll(async () => {
+    said = (await readTheList()).said;
+  });
+
+  it("the lockout is 9,000 ticks, and G1.02 is the one line of the moment G1.m02", () => {
+    expect(LOCKOUT_TICKS).toBe(9000);
+    expect([EAR_LINE, EAR_MOMENT]).toEqual(["G1.02", "G1.m02"]);
+  });
+
+  for (const night of NIGHTS) {
+    const last = night.left[night.left.length - 1];
+    it(`seed ${night.seed} of the ${night.set} nights: ${night.left.map((o) => `the ${o.item} leaves on ${o.left}, ${o.left - o.g102} ticks after the last G1.02 began (${o.g102})`).join("; ")}: inside the lockout, and no line of G1.m02 begins from that tick to ${PLATE_TICKS} ticks on, nor is one coming`, () => {
+      expect(said, "list read").toMatch(/THE LIST READ/);
+      const got = nightOf(night.seed, night.set === "ten", last.left + PLATE_TICKS + 2);
+      console.log(`MEASURED by ear, seed ${night.seed} of the ${night.set} nights: ${got.map((o) => `${o.item} left ${o.left}, the last G1.02 began ${o.lastG102 === null ? "never" : `on ${o.lastG102}, ${o.left - o.lastG102} ticks before`}; lines of G1.m02 begun from that tick to ${PLATE_TICKS} on: ${o.earLines.join(",") || "none"}; ticks one was coming: ${o.earComing}`).join(" | ")}`);
+      expect(got.map(({ item, left, lastG102 }) => ({ item, left, g102: lastG102 }))).toEqual(night.left.map(({ item, left, g102 }) => ({ item, left, g102 })));
+      for (const o of got) {
+        expect(o.lastG102, `${o.item}: a G1.02 began before it left`).not.toBe(null);
+        expect(o.left - (o.lastG102 ?? 0), `${o.item}: ticks since the last G1.02 began`).toBeLessThan(LOCKOUT_TICKS);
+        expect(o.events, `${o.item}: the shop raised buy.short on the tick it left`).toContain("buy.short");
+        expect(o.earLines, `${o.item}: lines of G1.m02 begun from the tick it left to ${PLATE_TICKS} ticks on`).toEqual([]);
+        expect(o.earComing, `${o.item}: ticks of those on which a line of G1.m02 was coming`).toBe(0);
+      }
+    }, 60_000);
+  }
+
+  // The other case, on a night made for it. No night of ONE press was found: the shop keeps the dollars of the
+  // orders in line aside, so an order leaves for dollars only when the cards take them while it waits, and one
+  // order alone is served before they do (MEASURED Dec 6: the eight nights of the list played 60,000 ticks with no
+  // press; a press before each loss that crossed a price, six in all, each served). Here six things are pressed in
+  // the night's first 180 ticks for the 200 dollars he sits down with, so no Buy is struck; 10 dollars go at cards
+  // on tick 576 while the orders wait, and the sixth, the lighter, leaves for want of them.
+  const MADE: readonly { tick: number; item: ShopItemId }[] = [{ tick: 30, item: "boombox" }, { tick: 60, item: "camera" }, { tick: 90, item: "extinguisher" }, { tick: 120, item: "bottle_rocket" }, { tick: 150, item: "tonic" }, { tick: 180, item: "lighter" }];
+  it("seed 18, the head still, six things pressed on ticks 30 to 180 for 200 dollars in all and no Buy struck: the lighter leaves on 1181 with 0 dollars against 10 and no G1.02 before it: G1.02 begins, on tick 1377, 196 ticks after, and no other line of G1.m02 in 1,200 ticks", () => {
+    expect(said, "list read").toMatch(/THE LIST READ/);
+    expect(MADE.map((p) => SHOP_ITEMS.find((i) => i.id === p.item)!.price).reduce((a, b) => a + b, 0), "the six prices").toBe(200);
+    const got = playNight(18, false, 1181 + 1200, MADE, 1200);
+    console.log(`MEASURED by ear, seed 18 with the six presses: ${got.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}, events ${o.events.join(",") || "none"}; buy.short raised before: ${o.shortsBefore}; the last G1.02 began ${o.lastG102 === null ? "never" : `on ${o.lastG102}`}; lines of G1.m02 begun from that tick to 1200 on: ${o.earLines.join(",") || "none"}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}`).join(" | ")}`);
+    expect(got.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by }))).toEqual([{ item: "lighter", pressed: 181, left: 1181, dollars: 0, price: 10, by: "short" }]);
+    expect(got[0].events, "the shop raised buy.short on the tick it left").toContain("buy.short");
+    expect(got[0].shortsBefore, "no Buy was struck and no order had left before").toBe(0);
+    expect(got[0].lastG102, "no G1.02 before it").toBe(null);
+    expect(got[0].earLines, "G1.02 begins, once").toEqual(["G1.02@1377"]);
+    expect([got[0].word, got[0].ticksSaid, got[0].after], "the plate").toEqual(["NO MONEY", PLATE_TICKS, "BUY"]);
   }, 60_000);
 });

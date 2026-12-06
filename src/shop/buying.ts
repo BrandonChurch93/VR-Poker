@@ -53,17 +53,18 @@ export interface PendingServe {
   phase: ServePhase;
   phaseSinceTick: number;
   /**
-   * THE GUARD'S CLOCK (the lead's ruling B993, 3). The ticks this order has stood in the queue, not begun, BEHIND:
-   * an earlier order was still in the queue (waiting, or being served), or Sal's hand was taking a thing off the
-   * table for another order. The guard's clock does not run on those ticks: it counts the ticks in which the order
-   * is itself first in line (`guardClockTicks`).
+   * THE GUARD'S CLOCK (the lead's rulings B993, 3 and B1650, 4). The ticks this order has stood in the queue, not
+   * begun, BEHIND: an earlier order was still in the queue (waiting, or being served), or Sal's hand was taking a
+   * thing off the table for another order, or Sal was not free to come to it (a level-1 line was being said, or he
+   * was dealing: he begins no serve then). The guard's clock does not run on those ticks: it counts the ticks in
+   * which the order is itself first in line and Sal is free to serve it (`guardClockTicks`).
    */
   behindTicks: number;
   /** The last tick counted into `behindTicks` or passed over as first in line. */
   clockTick: number;
 }
 
-/** The guard's clock of an order on a tick (B993, 3): the ticks since its press, less those it stood behind. */
+/** The guard's clock of an order on a tick (B993, 3; B1650, 4): the ticks since its press, less those it stood behind or Sal was kept from it. */
 export const guardClockTicks = (o: Pick<PendingServe, "orderedAtTick" | "behindTicks">, tick: number): number =>
   Math.max(0, tick - o.orderedAtTick - o.behindTicks);
 
@@ -500,11 +501,14 @@ export const stepServeQueue = (
   // The guard's clock (B993, 3): an order not yet begun that stands behind an earlier order still in the queue, or
   // behind a take-off that runs for another order, does not age on this tick. Asked before anything begins or
   // leaves on this tick, so an order is first in line from the tick after the one before it left or was delivered.
+  // Nor does it age on a tick Sal is kept from it (B1650, 4): a level-1 line is being said or he deals, the two
+  // things on which no serve begins. The guard does not take an order off the player for ticks Sal could not come.
+  const salKept = gate.level1TalkActive === true || gate.salDealing === true;
   let earlier = false;
   for (const o of buying.queue) {
     if (o.phase === "delivered") continue;
     if (o.phase === "queued" || o.phase === "waiting") {
-      const behind = earlier || (gate.takeOffRuns === true && typeof gate.takeOffFor === "string" && gate.takeOffFor !== o.orderId);
+      const behind = earlier || salKept || (gate.takeOffRuns === true && typeof gate.takeOffFor === "string" && gate.takeOffFor !== o.orderId);
       if (behind) o.behindTicks += Math.max(0, safeTick - o.clockTick);
       o.clockTick = Math.max(o.clockTick, safeTick);
     }
@@ -586,7 +590,8 @@ export const stepServeQueue = (
 
   // The guard on every tick, whatever Sal is doing (a line spoken, a deal, a serve under way): an order not paid
   // for, past the limit, for which the cap has no room on this tick, leaves the queue. An order past the limit
-  // that the cap has room for is not held by the table but by Sal's turn, and stays.
+  // that the cap has room for is not held by the table but by Sal's turn, and stays. (Its clock stands while a
+  // line is said or he deals, B1650, 4: no order comes to the limit on such a tick.)
   if (cap && !gate.nightOver) {
     for (let i = 0; i < buying.queue.length; ) {
       const o = buying.queue[i];
