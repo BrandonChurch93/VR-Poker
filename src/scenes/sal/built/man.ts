@@ -563,9 +563,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const SIP3_CLEAR_R = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.45, 0));
   const clearSip3HandCross = (name: string, step: number): void => {
     if (!restUpperArmR) return;
-    if (name === "sal.action.sip.1" && step === 1) {
-      // Soften sip.1 step 0->1 R-hand hold speed from 64.0 mm to <= 58 mm (B798 <= 60 mm/tick).
-      restUpperArmR.quaternion.slerp(idleRawUpperR, 0.24);
+    if (name === "sal.action.sip.1" && step >= 1 && step <= 9) {
+      // Spread sip.1 steps 0..10 R-hand departure from rest so step 0->1 and step 1->2 (e.g. tick 6688 on
+      // hand.whole seed 2) stay well <= 60 mm/tick while leaving cigar take (step 12) untouched (B798 & B1353 (3)).
+      const w = [0, 0.30, 0.25, 0.20, 0.16, 0.12, 0.09, 0.06, 0.03, 0.01][step]!;
+      restUpperArmR.quaternion.slerp(idleRawUpperR, w);
       wristGuard.apply();
       return;
     }
@@ -1385,6 +1387,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         sipRig.clearStandingGlass(safeWorld, towardGrip);
         liftBlendClearance("L");
       }
+    }
+    // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
+    if (!servePlan && sipRig.clearRightStandingProps(safeWorld)) {
+      wristGuard.apply();
+      sipRig.clearRightStandingProps(safeWorld);
+      liftBlendClearance("R");
     }
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     if (cigarGlide && own && own.heldBy === null) {

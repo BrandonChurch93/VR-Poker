@@ -116,6 +116,8 @@ export interface SipRig {
   clearStandingGlass(world: SipWorld, towardGrip?: boolean): boolean;
   /** B1038 (1): routes Sal's empty left hand over/around `glass.Sal` on the felt during cut-sip release into another action. */
   clearGlassOnRelease(world: SipWorld, weight: number): void;
+  /** B1344 (3): keeps Sal's right forearm, cuff, and hand clear of standing `roll.Sal.0` and `stack.Sal.*` on the felt. Returns true if moved. */
+  clearRightStandingProps(world: SipWorld): boolean;
 }
 
 const LEFT_HAND_BONES: ReadonlySet<string> = new Set([
@@ -131,6 +133,24 @@ const LEFT_ARM_GLASS_BONES: ReadonlySet<string> = new Set([
   "forearm_L",
   ...LEFT_HAND_BONES,
 ]);
+// B1344 (3): forearm_R and the sleeve cuff count with the 16 right-hand bones against roll.Sal.0 and stack.Sal.
+const RIGHT_ARM_PROP_BONES: ReadonlySet<string> = new Set([
+  "forearm_R",
+  "hand_R",
+  "index_1_R", "index_2_R", "index_3_R",
+  "little_1_R", "little_2_R", "little_3_R",
+  "middle_1_R", "middle_2_R", "middle_3_R",
+  "ring_1_R", "ring_2_R", "ring_3_R",
+  "thumb_1_R", "thumb_2_R", "thumb_3_R",
+]);
+const ROLL_KIND = kindOf("roll");
+const STACK_KIND = kindOf("stack");
+const ROLL_RAD = ROLL_KIND.size[0] / 2;
+const ROLL_HALF_H = ROLL_KIND.size[1] / 2;
+const STACK_HALF_X = STACK_KIND.size[0] / 2;
+const STACK_HALF_Y = STACK_KIND.size[1] / 2;
+const STACK_HALF_Z = STACK_KIND.size[2] / 2;
+const _vLocalProp = new THREE.Vector3();
 // Measured on film & rough sal-body at sip grab (B1288): lowering the grip on the glass and turning the
 // wrist (+35° yaw, +10° pitch, -10° roll) with folded thumb and curled fingers wraps the fingers outside
 // the 78 mm x 85 mm glass cylinder (0 pts > 2 mm inside on both tiers) while keeping both of Sal's eyes
@@ -177,6 +197,9 @@ export const makeSipRig = (
   const upper = root.getObjectByName("upper_arm_L") ?? null;
   const fore = root.getObjectByName("forearm_L") ?? null;
   const hand = root.getObjectByName("hand_L") ?? null;
+  const upperR = root.getObjectByName("upper_arm_R") ?? null;
+  const foreR = root.getObjectByName("forearm_R") ?? null;
+  const handR = root.getObjectByName("hand_R") ?? null;
   const holdL = body.holds.L;
   const fingerCurlBones: { bone: THREE.Object3D; rad: number }[] = [];
   for (const [bName, rad] of SIP_FINGER_CURLS) {
@@ -185,9 +208,12 @@ export const makeSipRig = (
   }
 
   // Pre-index all skinned vertices owned by Sal's left forearm, cuff, and hand (17 bones: forearm_L + 16 hand bones)
-  // for zero-alloc standing-glass clearance (B1288 (4), B1328 (2)).
+  // for zero-alloc standing-glass clearance (B1288 (4), B1328 (2)), and right arm (17 bones: forearm_R + 16 hand bones)
+  // for standing roll.Sal.0 / stack.Sal.* clearance (B1344 (3)).
   const handLMeshes: THREE.SkinnedMesh[] = [];
   const handLVerts: { mesh: THREE.SkinnedMesh; i: number }[] = [];
+  const handRMeshes: THREE.SkinnedMesh[] = [];
+  const handRVerts: { mesh: THREE.SkinnedMesh; i: number }[] = [];
   root.traverse((o) => {
     const m = o as THREE.SkinnedMesh;
     if (!m.isSkinnedMesh || !m.skeleton) return;
@@ -195,19 +221,28 @@ export const makeSipRig = (
     const wt = m.geometry.getAttribute("skinWeight");
     if (!idx || !wt) return;
     const bones = m.skeleton.bones;
-    let added = false;
+    let addedL = false;
+    let addedR = false;
     for (let i = 0; i < idx.count; i++) {
-      let armW = 0;
+      let armWL = 0;
+      let armWR = 0;
       for (let j = 0; j < 4; j++) {
         const bName = bones[idx.getComponent(i, j)]?.name ?? "";
-        if (LEFT_ARM_GLASS_BONES.has(bName)) armW += wt.getComponent(i, j);
+        const w = wt.getComponent(i, j);
+        if (LEFT_ARM_GLASS_BONES.has(bName)) armWL += w;
+        if (RIGHT_ARM_PROP_BONES.has(bName)) armWR += w;
       }
-      if (armW > 0.01) {
+      if (armWL > 0.01) {
         handLVerts.push({ mesh: m, i });
-        added = true;
+        addedL = true;
+      }
+      if (armWR > 0.01) {
+        handRVerts.push({ mesh: m, i });
+        addedR = true;
       }
     }
-    if (added) handLMeshes.push(m);
+    if (addedL) handLMeshes.push(m);
+    if (addedR) handRMeshes.push(m);
   });
 
   // Memoize grab-step hold pose, lift-start hold pose, and rigid hand_L -> sal_hold_L offset per sip clip.
@@ -308,6 +343,61 @@ export const makeSipRig = (
     fore.getWorldQuaternion(_qHand);
     fore.quaternion.copy(_qParent).invert().multiply(_qDelta).multiply(_qHand);
     fore.updateMatrixWorld(true);
+  };
+
+  /** Analytical 2-bone IK for Sal's right arm (mirror of `solveLeftArm`): rotates `upper_arm_R` and `forearm_R`
+   *  so `hand_R` stays at `targetHandP`, while `poleLift` in [0, 1] swivels the right elbow upward over `roll.Sal.0` / `stack.Sal.*` (B1344 (3)). */
+  const solveRightArm = (targetHandP: THREE.Vector3, poleLift = 0): void => {
+    if (!upperR || !foreR || !handR) return;
+    upperR.getWorldPosition(_pSh);
+    foreR.getWorldPosition(_pEl);
+    handR.getWorldPosition(_pWr);
+    const l1 = _pSh.distanceTo(_pEl);
+    const l2 = _pEl.distanceTo(_pWr);
+    if (l1 < 1e-4 || l2 < 1e-4) return;
+
+    _vA.subVectors(targetHandP, _pSh);
+    let dist = _vA.length();
+    const maxR = (l1 + l2) * 0.996;
+    const minR = Math.abs(l1 - l2) + 0.01;
+    if (dist > maxR) {
+      _vA.multiplyScalar(maxR / dist);
+      dist = maxR;
+    } else if (dist < minR && dist > 1e-6) {
+      _vA.multiplyScalar(minR / dist);
+      dist = minR;
+    }
+    const dir = _vA.clone().normalize();
+    const cosA = Math.max(-1, Math.min(1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)));
+    const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
+
+    // Pole vector: mirror of left arm (-X is Sal's right in Sal's world frame facing +Z);
+    // `poleLift > 0` swivels the right elbow upward toward +Y to arc forearm_R + cuff cleanly over roll.Sal.0 & stack.Sal.
+    const pl = Math.max(0, Math.min(1, poleLift));
+    _vPole.set(-0.55 + 0.10 * pl, -0.82 + 1.72 * pl, 0.15 - 0.10 * pl).normalize();
+    _vPole.addScaledVector(dir, -_vPole.dot(dir));
+    if (_vPole.lengthSq() < 1e-6) _vPole.set(-1, 0, 0).addScaledVector(dir, dir.x);
+    _vPole.normalize();
+
+    _vWantEl.copy(_pSh).addScaledVector(dir, l1 * cosA).addScaledVector(_vPole, l1 * sinA);
+
+    _vA.subVectors(_pEl, _pSh).normalize();
+    _vB.subVectors(_vWantEl, _pSh).normalize();
+    _qDelta.setFromUnitVectors(_vA, _vB);
+    upperR.parent!.getWorldQuaternion(_qParent);
+    upperR.getWorldQuaternion(_qHand);
+    upperR.quaternion.copy(_qParent).invert().multiply(_qDelta).multiply(_qHand);
+    upperR.updateMatrixWorld(true);
+
+    foreR.getWorldPosition(_pEl);
+    handR.getWorldPosition(_pWr);
+    _vA.subVectors(_pWr, _pEl).normalize();
+    _vB.subVectors(targetHandP, _pEl).normalize();
+    _qDelta.setFromUnitVectors(_vA, _vB);
+    foreR.parent!.getWorldQuaternion(_qParent);
+    foreR.getWorldQuaternion(_qHand);
+    foreR.quaternion.copy(_qParent).invert().multiply(_qDelta).multiply(_qHand);
+    foreR.updateMatrixWorld(true);
   };
 
   // B999 (3) + B1038 (2): Read Sal's lip contact point from the loaded head (not a hardcoded offset)
@@ -772,6 +862,174 @@ export const makeSipRig = (
       _vTargetHandP.y += liftY;
       solveLeftArm(_vTargetHandP);
       root.updateMatrixWorld(true);
+    },
+    clearRightStandingProps(world: SipWorld): boolean {
+      if (!upperR || !foreR || !handR || handRVerts.length === 0) return false;
+      const list = world.things?.list;
+      if (!list) return false;
+      let roll: Thing | undefined;
+      const stacks: Thing[] = [];
+      for (const t of list) {
+        if (t.where !== "table") continue;
+        if (t.id === "roll.Sal.0") roll = t;
+        else if (t.id.startsWith("stack.Sal.")) stacks.push(t);
+      }
+      if (!roll && stacks.length === 0) return false;
+
+      // Fast O(1) broad-phase cull: compute aggregate AABB of standing right-side props padded by 160 mm.
+      let minX = Infinity, maxX = -Infinity;
+      let minY = Infinity, maxY = -Infinity;
+      let minZ = Infinity, maxZ = -Infinity;
+      if (roll) {
+        minX = Math.min(minX, roll.p[0] - ROLL_RAD);
+        maxX = Math.max(maxX, roll.p[0] + ROLL_RAD);
+        minY = Math.min(minY, roll.p[1] - ROLL_HALF_H);
+        maxY = Math.max(maxY, roll.p[1] + ROLL_HALF_H);
+        minZ = Math.min(minZ, roll.p[2] - ROLL_RAD);
+        maxZ = Math.max(maxZ, roll.p[2] + ROLL_RAD);
+      }
+      for (const s of stacks) {
+        const r = Math.hypot(STACK_HALF_X, STACK_HALF_Z);
+        minX = Math.min(minX, s.p[0] - r);
+        maxX = Math.max(maxX, s.p[0] + r);
+        minY = Math.min(minY, s.p[1] - STACK_HALF_Y);
+        maxY = Math.max(maxY, s.p[1] + STACK_HALF_Y);
+        minZ = Math.min(minZ, s.p[2] - r);
+        maxZ = Math.max(maxZ, s.p[2] + r);
+      }
+      const pad = 0.16;
+      foreR.getWorldPosition(_pFore);
+      handR.getWorldPosition(_pHand);
+      const segMinX = Math.min(_pFore.x, _pHand.x);
+      const segMaxX = Math.max(_pFore.x, _pHand.x);
+      const segMinY = Math.min(_pFore.y, _pHand.y);
+      const segMaxY = Math.max(_pFore.y, _pHand.y);
+      const segMinZ = Math.min(_pFore.z, _pHand.z);
+      const segMaxZ = Math.max(_pFore.z, _pHand.z);
+      if (
+        segMaxX < minX - pad || segMinX > maxX + pad ||
+        segMaxY < minY - pad || segMinY > maxY + pad ||
+        segMaxZ < minZ - pad || segMinZ > maxZ + pad
+      ) {
+        return false;
+      }
+
+      const MARGIN = 0.0025; // 2.5 mm safety cushion outside physical prop bounds
+      const rollR = ROLL_RAD + MARGIN;
+      const rollHY = ROLL_HALF_H + MARGIN;
+      const stackHX = STACK_HALF_X + MARGIN;
+      const stackHY = STACK_HALF_Y + MARGIN;
+      const stackHZ = STACK_HALF_Z + MARGIN;
+
+      // Precompute inverse quaternions for each standing stack (stacks are few, <= 15).
+      const stackQuats: THREE.Quaternion[] = stacks.map((s) =>
+        new THREE.Quaternion(s.q[0], s.q[1], s.q[2], s.q[3]).invert(),
+      );
+      const rollInvQ = roll
+        ? new THREE.Quaternion(roll.q[0], roll.q[1], roll.q[2], roll.q[3]).invert()
+        : null;
+
+      const measurePen = (): number => {
+        for (const m of handRMeshes) m.skeleton.update();
+        let maxPen = 0;
+        for (let k = 0; k < handRVerts.length; k++) {
+          const { mesh, i } = handRVerts[k]!;
+          mesh.getVertexPosition(i, _vGlassVert).applyMatrix4(mesh.matrixWorld);
+          if (
+            _vGlassVert.x < minX - MARGIN || _vGlassVert.x > maxX + MARGIN ||
+            _vGlassVert.y < minY - MARGIN || _vGlassVert.y > maxY + MARGIN ||
+            _vGlassVert.z < minZ - MARGIN || _vGlassVert.z > maxZ + MARGIN
+          ) {
+            continue;
+          }
+          if (roll && rollInvQ) {
+            _vLocalProp.set(
+              _vGlassVert.x - roll.p[0],
+              _vGlassVert.y - roll.p[1],
+              _vGlassVert.z - roll.p[2],
+            ).applyQuaternion(rollInvQ);
+            const penY = rollHY - Math.abs(_vLocalProp.y);
+            if (penY > 0) {
+              const penR = rollR - Math.hypot(_vLocalProp.x, _vLocalProp.z);
+              if (penR > 0) {
+                const p = Math.min(penY, penR);
+                if (p > maxPen) maxPen = p;
+              }
+            }
+          }
+          for (let si = 0; si < stacks.length; si++) {
+            const s = stacks[si]!;
+            if (Math.abs(_vGlassVert.y - s.p[1]) >= stackHY) continue;
+            _vLocalProp.set(
+              _vGlassVert.x - s.p[0],
+              _vGlassVert.y - s.p[1],
+              _vGlassVert.z - s.p[2],
+            ).applyQuaternion(stackQuats[si]!);
+            const px = stackHX - Math.abs(_vLocalProp.x);
+            if (px <= 0) continue;
+            const py = stackHY - Math.abs(_vLocalProp.y);
+            if (py <= 0) continue;
+            const pz = stackHZ - Math.abs(_vLocalProp.z);
+            if (pz <= 0) continue;
+            const p = Math.min(px, py, pz);
+            if (p > maxPen) maxPen = p;
+          }
+        }
+        return maxPen;
+      };
+
+      const initPen = measurePen();
+      if (initPen <= 0) return false;
+
+      // Save original right-arm pose & exact hand_R world pose so Stage 1 keeps hand_R at 0.00 mm drift.
+      _qUpperOrig.copy(upperR.quaternion);
+      _qForeOrig.copy(foreR.quaternion);
+      _qHandLocalOrig.copy(handR.quaternion);
+      handR.getWorldPosition(_pHandOrig);
+      handR.getWorldQuaternion(_qHandOrig);
+
+      const applySwivel = (pl: number): number => {
+        upperR.quaternion.copy(_qUpperOrig);
+        foreR.quaternion.copy(_qForeOrig);
+        handR.quaternion.copy(_qHandLocalOrig);
+        root.updateMatrixWorld(true);
+        solveRightArm(_pHandOrig, pl);
+        handR.parent!.getWorldQuaternion(_qParent);
+        handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
+        root.updateMatrixWorld(true);
+        return measurePen();
+      };
+
+      // Stage 1: minimal elbow swivel keeping hand_R at exact original world pose (0.00 mm drift).
+      if (applySwivel(1.0) <= 0) {
+        let lo = 0;
+        let hi = 1.0;
+        for (let iter = 0; iter < 6; iter++) {
+          const mid = (lo + hi) * 0.5;
+          if (applySwivel(mid) <= 0) hi = mid;
+          else lo = mid;
+        }
+        applySwivel(hi);
+        return true;
+      }
+
+      // Stage 2 fallback (only if full elbow swivel still leaves penetration): lift hand_R minimally in +Y.
+      let lift = 0.006;
+      for (let iter = 0; iter < 8; iter++) {
+        upperR.quaternion.copy(_qUpperOrig);
+        foreR.quaternion.copy(_qForeOrig);
+        handR.quaternion.copy(_qHandLocalOrig);
+        root.updateMatrixWorld(true);
+        _vTargetHandP.copy(_pHandOrig);
+        _vTargetHandP.y += lift;
+        solveRightArm(_vTargetHandP, 1.0);
+        handR.parent!.getWorldQuaternion(_qParent);
+        handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
+        root.updateMatrixWorld(true);
+        if (measurePen() <= 0) break;
+        lift += 0.008;
+      }
+      return true;
     },
   };
 };
