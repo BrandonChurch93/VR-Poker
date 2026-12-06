@@ -1155,3 +1155,21 @@ world.ui.screen, which is "over" from view.nightOver.
 No take holds the card in the right hand: src/shop/cardhands.ts has two `take` steps (plays "in-hand" and "held"),
 both `hand: "left"`; "where-it-lies" takes nothing up. The step's type allows the right hand; no play uses it.
 No code changed, no picture drawn.
+
+## B1343 (5) and B1345 (received 07:02 and 07:04 UTC Dec 6)
+
+- B1343 (5), the two ragged fingertips and the flap on the held card: the hold's pose, the hands' builder's
+  (named to him). MEASURED on scratch 4df21247 from the hands' skeleton against the card's plane, play in-hand,
+  ticks 452 and 580, joint middles (u from the card's left edge, v up from its lower edge, off = mm in front of
+  the face): grip "pinch" (the generic stand-in, src/hands/grips.ts), curls 0.48 / 0.28 / 0.90 / 0.90 / 0.90;
+  middle u 0.61 v 0.23 off -12.7 -> u 0.62 v 0.12 off +3.6 -> tip v -0.01 off +9.8 (through the card);
+  ring u 0.72 v 0.11 off -4.1 -> tip v 0.00 off +1.2 (tip half through); thumb's last joint u 0.48 v 0.01
+  off -6.5, tip u 0.50 v 0.21 off -10.2 (behind; its skin comes through at the lower edge: the flap);
+  index tip off -10.1 and little tip off -13.6, wholly behind. No pad lies on the face.
+- B1345 (2), the road ruled: a price taken for a thing not yet in world.shop.bought at the night's end is given
+  back on that tick, once, and the serve's row cleared; the night's end is the first of view.nightOver and
+  world.game.over. In work: tests/shop.nightend.test.ts written first and red on 2d415362 (4 of 5 rows: the
+  card's dollars 190 where 200 is asked, in the reach, in the slide and for the unpaid order that today is
+  dropped only at world.game.over; the engine's own row keeps its paid order), then src/shop/buying.ts,
+  engine.ts and system.ts; the five rows pass; the shop's whole run and the merges are next. Not pushed yet.
+- B1345 (3): the right hand's hold closes as not in the game. (4): no limit touched, nothing made lighter.
