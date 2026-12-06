@@ -11,8 +11,8 @@
 //   - a label's picture stays the material's `map`. The parts without a picture read one texel of it whose
 //     neighbours are the same colour, and their corners' colour is divided by that texel's colour.
 // A see-through part (the wall of the glass) cannot share a material with the solid parts without changing how it
-// is drawn: it stays a shape of its own. A thing whose solid parts are one shape already (the ball, a die, a plain
-// piece) is left as it is.
+// is drawn: it stays a shape of its own. A thing whose one solid shape has a picture of its own (a die) is left as
+// it is; one solid shape without a picture (the ball) takes the same one material as a join of one.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -253,7 +253,10 @@ export const mergeThingForRough = (model: THREE.Group, table: RoughTable, cast: 
     const own = (m.material as THREE.MeshStandardMaterial).map;
     return !own || (own === map && !!m.geometry.attributes.uv);
   });
-  if (solid.length < 2) return leave();
+  // Nothing solid and plain to join, or one shape with a picture of its own (a die): left as it is. One shape
+  // without a picture (the ball) is joined all the same, a join of one: it takes the plain material, its colour
+  // in its corners and its roughness in the table, so that it can stand in the one still shape (stillPartOf).
+  if (solid.length < 1 || (solid.length < 2 && map !== null)) return leave();
 
   const parts: THREE.BufferGeometry[] = [];
   const fail = (): RoughThingResult => {
