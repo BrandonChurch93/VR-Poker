@@ -557,3 +557,29 @@ by sums over the layout (`src/shop/card.ts`), widths by a typewriter face's adva
   the thing's big view; "There is no other text on it". The lead's B1239 (7:01 PM MT): the kit stands, the name's
   block is taken out; the tabs' type and the level thin strike are kept, the price keeps its row and its size,
   the picture stands where it clears the badges (where it was: 0.41 and 0.64).
+
+## What is taken from that diff: commit 888998ea (B1239, 1)
+
+- Taken: the tabs' type 0.034 of the canvas's width (film canvas 1024x674: 26 px to 35 px; rough 512x337: 13 px to
+  17 px); the pen's line through a struck price level, at the price's middle, 2 px over at each end, its width
+  0.055 of the price's type with a floor of 1.2 px (it was 0.09 with a floor of 1.8 px, and rose 0.28 of the type
+  from left to right): on the film canvas, type 32 px, 2.88 px to 1.76 px wide; on the rough canvas 1.8 to 1.2.
+- Not taken: the name on a tile; the price held to 0.42 of the tile; the picture at 0.36 and 0.56. The picture's
+  two numbers are as they were (0.41, 0.64), now the named pair `TILE_ICON` in `src/shop/draw3d.ts`.
+- MEASURED, `tests/shop.card-layout.test.ts`, lines added to two existing tests (the file's count stays 9, the shop's
+  558): each tab's type is round(0.034 w); a struck price has one pen line, level, at the price's y, from the
+  price's left - 2 to its right + 2, and a tile with one price has none; no text on the grid equals a thing's
+  name; the price's type is [round(0.88 p), round(1.04 p)] for a struck pair and [p] alone, p = round(0.0315 w);
+  `TILE_ICON` equals { cy: 0.41, size: 0.64 }. Each line was seen to fail with its change put back one at a time
+  (the tabs at 0.025: "expected 26 to be 35"; the slanted strike: "expected 351.828 to be 346.708"; no strike:
+  "expected +0 to be 1"; a name drawn on the tile: "expected [ { text: 'Lighter' ... } ] to deeply equal []"; the
+  price held to 0.42: "expected [ 25, 30 ] to deeply equal [ 28, 33 ]"; the picture at 0.36 / 0.56), and the
+  tree was put back byte for byte after each.
+- MEASURED on the merge d1fe8e7104c9798d5ecd4305fe58a60f678a1588 (888998eacdd4ed239709159efa0c65902a94d71f with
+  fd6285a43d3bc3f9c0536b1be5f0667ab40278a9, clean, 02:04 to 02:15 UTC Dec 6): tsc 0; the three whole-night
+  files 22 of 22 in 124.44 s; the nine talk files 160 of 160 in 336.31 s; the shop's files on 888998ea alone 558
+  of 558 in 181.17 s. No expected failures and no skips in these files.
+- MEASURED on the scratch merge dc3aed09124a4753f7a96bb938ed70cd59908c03 (the heads'
+  5c11768fef888662819c470563567bbc99d0478d with 888998ea, clean, 02:15 to 02:26 UTC): tsc 0; 22 of 22 in
+  125.41 s; 160 of 160 in 341.95 s; the shop's files 558 of 558 in 177.70 s. The heads' branch moved to
+  2a4d43b1e98d311618a218b6aa3582821b6976ff (merge 4) while this ran; the read on it follows.
