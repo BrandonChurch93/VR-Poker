@@ -911,6 +911,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // the hand he chose, unless he has switched hands himself meanwhile.
       let by = side;
       const from = (x: HandSide, of: ThingShape) => dist(graspPose(x, c, of).p, shoulderOf(x, c));
+      /** A hand that could take a thing now: nothing in it, on no line, not showing the watch, no throw just made. */
+      const atEase = (x: HandSide) => !s.watchUp && s[x].holds === null && s[x].mode === "free" && s[x].line.length === 0 && s[x].follow === 0;
       if (shape && playersOwn(port, world, shape)) {
         const o = other(side);
         if (!s.watchUp && s[o].holds === null && s[o].mode === "free" && s[o].line.length === 0 && s[o].follow === 0 && from(o, shape) < from(side, shape) - 1e-9) by = o;
@@ -934,10 +936,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         else if (by === s.lent) s.lent = null;
         s.active = by;
         grab(world, by, shape);
-      } else if (BOUND.on && comesBack(world, shape) && from(other(by), shape) > BOUND_FULL_M) {
+      } else if (BOUND.on && comesBack(world, shape) && (from(other(by), shape) > BOUND_FULL_M || !atEase(other(by)))) {
         // his own stack, card or keys past the reach of both hands: taken by the stroke in reverse (the lead's
         // B1347, 1), the hand at its waiting place inside the bound. One that lies within the other hand's reach
-        // is that hand's to take; with that hand busy it is not reached for and does not move, as before.
+        // is that hand's to take when that hand is at ease (the rules above have given it the mouse by then).
+        // WITH THAT HAND BUSY THE FREE HAND TAKES IT, THE SAME WAY (the lead's B1548, 2: "a thing of his that he
+        // presses and that lies within the busy hand's reach is taken by the free hand whenever the free hand can
+        // reach it"). MEASURED before this, the table's 3b5b7123: the card at place 4 of the fan, stroked by the
+        // left hand to (0.065, 0.085) with the fan in the right, came to rest at z 0.0651, 0.8162 m from the left
+        // shoulder and 0.7879 m from the right, 2.1 mm inside the right hand's bound; pressed again it was not
+        // reached for, lay there, and the game took it when game.commitSeconds were over.
         if (by !== side && s.lent === null) s.lent = side;
         else if (by === s.lent) s.lent = null;
         s.active = by;
