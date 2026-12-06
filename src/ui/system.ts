@@ -30,14 +30,19 @@ const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => headBox(world, man, c);
 
 /** Extract both face boxes and hand/fan obstacle boxes from a single `manPose` pass per man (3 poses total instead of 9). */
-const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { faces: Box[]; menHands: Box[]; obstacles: Box[]; tableObstacles: Box[] } => {
-  const faces: Box[] = [];
+const menFacesAndObstacles = (
+  world: Readonly<World>,
+  c: ShowcaseConfig,
+  precomputedFaces?: Box[],
+): { faces: Box[]; menHands: Box[]; obstacles: Box[]; tableObstacles: Box[] } => {
+  const faces: Box[] = precomputedFaces ? precomputedFaces.slice() : [];
   const menHands: Box[] = [];
   const obstacles: Box[] = [];
   const tableObstacles: Box[] = [];
-  for (const man of MEN) {
+  for (let mi = 0; mi < MEN.length; mi++) {
+    const man = MEN[mi];
     const p = manPose(world, man, c);
-    faces.push(headBox(world, man, c));
+    if (!precomputedFaces) faces.push(headBox(world, man, c));
     const limb = 0.027 * (p.headRadius / CHARACTERS[man].build.headTop);
     const handRad = limb * 1.2;
     const hands: [Vec3, string | null][] = [
@@ -248,6 +253,7 @@ interface WorldUiCache {
   actionsKey: string;
   linesKey: string;
   cardsSig: string;
+  lastMinFaceGap: number;
   rankingOpenLinear: number;
   refusalTurnKey: string;
   refusalCount: number;
@@ -268,6 +274,7 @@ const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
       actionsKey: "",
       linesKey: "",
       cardsSig: "",
+      lastMinFaceGap: 0,
       rankingOpenLinear: 0,
       refusalTurnKey: "",
       refusalCount: 0,
@@ -296,6 +303,7 @@ const init = (world: World, ctx: Ctx): void => {
     actionsKey: "",
     linesKey: "",
     cardsSig: "",
+    lastMinFaceGap: 0,
     rankingOpenLinear: 0,
     refusalTurnKey: "",
     refusalCount: 0,
@@ -485,34 +493,40 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         ? `${Math.round(cards.min[0] * 100)},${Math.round(cards.min[1] * 100)},${Math.round(cards.min[2] * 100)},${Math.round(cards.max[0] * 100)},${Math.round(cards.max[1] * 100)},${Math.round(cards.max[2] * 100)}`
         : "";
       const checkInterval = anyActing ? 3 : 6;
-      let faceNeedsCheck = false;
-      if (allPlaced && slideTargets.size === 0 && !headMoved && linesKey === cache.linesKey && actionsKey === cache.actionsKey && cardsSig === cache.cardsSig && tick - cache.lastCheckTick < checkInterval) {
-        const eyesFast = eyesView(inputs.head, c);
-        const drawnFast = { ...world, tick: tick + 1 };
-        for (const a of active) {
-          const pl = a.caption.place;
-          if (!pl) continue;
-          const br = rectOfBox(eyesFast, boxOfPlacement(pl));
-          if (!br) continue;
-          for (let i = 0; i < MEN.length; i++) {
-            const hr = rectOfBox(eyesFast, headBox(drawnFast, MEN[i], c));
-            if (hr && overlaps(br, hr)) {
-              faceNeedsCheck = true;
-              break;
-            }
-          }
-          if (faceNeedsCheck) break;
-        }
-      }
-      const needCheck =
+      const cheapNeedCheck =
         !allPlaced ||
-        faceNeedsCheck ||
         slideTargets.size > 0 ||
         headMoved ||
         linesKey !== cache.linesKey ||
         actionsKey !== cache.actionsKey ||
         cardsSig !== cache.cardsSig ||
         tick - cache.lastCheckTick >= checkInterval;
+      let faceNeedsCheck = false;
+      let precomputedFaces: Box[] | undefined;
+      // Only run per-tick headBox checks on intermediate ticks when a caption was within ~7 deg (0.12 rad)
+      // of any man's face at lastCheckTick; a head cannot traverse > 0.12 tangent units in <= 6 ticks.
+      if (!cheapNeedCheck && cache.lastMinFaceGap <= 0.12) {
+        const eyesFast = eyesView(inputs.head, c);
+        const drawnFast = { ...world, tick: tick + 1 };
+        const fastFaces = MEN.map((m) => headBox(drawnFast, m, c));
+        const fastFaceRects = fastFaces.map((f) => rectOfBox(eyesFast, f));
+        for (const a of active) {
+          const pl = a.caption.place;
+          if (!pl) continue;
+          const br = rectOfBox(eyesFast, boxOfPlacement(pl));
+          if (!br) continue;
+          for (let i = 0; i < fastFaceRects.length; i++) {
+            const hr = fastFaceRects[i];
+            if (hr && overlaps(br, hr)) {
+              faceNeedsCheck = true;
+              precomputedFaces = fastFaces;
+              break;
+            }
+          }
+          if (faceNeedsCheck) break;
+        }
+      }
+      const needCheck = cheapNeedCheck || faceNeedsCheck;
 
       if (!needCheck) {
         for (const a of active) now.push(a.caption);
@@ -531,7 +545,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         // The men as they are drawn: this step's men, read at the tick the engine moves on to when the step ends
         // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
         const drawn = { ...world, tick: tick + 1 };
-        const { faces, obstacles, tableObstacles } = menFacesAndObstacles(drawn, c);
+        const { faces, obstacles, tableObstacles } = menFacesAndObstacles(drawn, c, precomputedFaces);
         const softObstacles = playerHandObstacles(drawn, 0.065, false, c);
         // B1418 (3): Look ahead 30 ticks for any acting man so a freshly-hung or relocated plate clears
         // incoming head movement and stays put for at least 30 ticks without a short intermediate stop.
@@ -773,6 +787,23 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           }
           now.push(d.caption);
         }
+        // Compute minimum 2D gap between any active caption and any man's face so intermediate ticks can skip headBox when far away.
+        let minFaceGap = Infinity;
+        const faceRects = faces.map((f) => rectOfBox(eyes, f));
+        for (const cap of now) {
+          if (!cap.place) continue;
+          const br = rectOfBox(eyes, boxOfPlacement(cap.place));
+          if (!br) continue;
+          for (let i = 0; i < faceRects.length; i++) {
+            const hr = faceRects[i];
+            if (!hr) continue;
+            const gx = Math.max(0, Math.max(br.x0 - hr.x1, hr.x0 - br.x1));
+            const gy = Math.max(0, Math.max(br.y0 - hr.y1, hr.y0 - br.y1));
+            const g = Math.max(gx, gy);
+            if (g < minFaceGap) minFaceGap = g;
+          }
+        }
+        cache.lastMinFaceGap = minFaceGap;
       }
     }
   }
