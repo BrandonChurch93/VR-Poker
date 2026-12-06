@@ -25,6 +25,7 @@ import type { Page, World } from "./core/world";
 import type { PlayerInput } from "./game/game";
 import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
 import { wordTimesList } from "./capture/wordtimes";
+import { useWordlessStarts } from "./faces/laugh-sound";
 import { useWordTimes } from "./talk/captions";
 import { LINE } from "./talk/data";
 import { mouseTakesKey } from "./hands/sources/mouse";
@@ -246,7 +247,9 @@ const makeStage = (): Api => {
  * sound has no timing for, and every line when the sound read no list, is shared out by characters.
  */
 const loadWordTimes = (): void => {
-  useWordTimes(wordTimesList(LINE.keys(), (lineId) => sound.lineTiming(lineId)));
+  const list = wordTimesList(LINE.keys(), (lineId) => sound.lineTiming(lineId));
+  useWordTimes(list);
+  useWordlessStarts(list);
 };
 
 /** The start. Resolves with the frame interface once the first view can be drawn; rejects when no game may run here. */

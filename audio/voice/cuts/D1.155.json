@@ -1,0 +1,186 @@
+{
+ "id": "D1.155",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D1.m14",
+ "take": "rest.D1.m14.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[calling his bluff] So say it.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m14.take1.wav",
+  "start": 4.58,
+  "end": 5.61
+ },
+ "seconds": 1.03,
+ "words": {
+  "start": 0.14,
+  "end": 1.28
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "S",
+   "start": 0.101,
+   "end": 0.222
+  },
+  {
+   "c": "o",
+   "start": 0.222,
+   "end": 0.242
+  },
+  {
+   "c": " ",
+   "start": 0.242,
+   "end": 0.444
+  },
+  {
+   "c": "s",
+   "start": 0.444,
+   "end": 0.586
+  },
+  {
+   "c": "a",
+   "start": 0.586,
+   "end": 0.646
+  },
+  {
+   "c": "y",
+   "start": 0.646,
+   "end": 0.666
+  },
+  {
+   "c": " ",
+   "start": 0.666,
+   "end": 0.767
+  },
+  {
+   "c": "i",
+   "start": 0.767,
+   "end": 0.788
+  },
+  {
+   "c": "t",
+   "start": 0.788,
+   "end": 0.828
+  },
+  {
+   "c": ".",
+   "start": 0.828,
+   "end": 0.828
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "So",
+   "start": 0.101,
+   "end": 0.242
+  },
+  {
+   "w": "say",
+   "start": 0.444,
+   "end": 0.666
+  },
+  {
+   "w": "it.",
+   "start": 0.767,
+   "end": 0.828
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c0698be9b162784f",
+  "sound": {
+   "from": 0.03,
+   "to": 0.91
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "it.",
+    "by": 0.067,
+    "timing": 0.7,
+    "tool": 0.767
+   },
+   "end": {
+    "w": "it.",
+    "by": 0.432,
+    "timing": 1.26,
+    "tool": 0.828
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "it."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.132,
+   "end": 0.14
+  },
+  {
+   "c": "S",
+   "start": 0.14,
+   "end": 0.22
+  },
+  {
+   "c": "o",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": " ",
+   "start": 0.3,
+   "end": 0.46
+  },
+  {
+   "c": "s",
+   "start": 0.46,
+   "end": 0.513
+  },
+  {
+   "c": "a",
+   "start": 0.513,
+   "end": 0.567
+  },
+  {
+   "c": "y",
+   "start": 0.567,
+   "end": 0.62
+  },
+  {
+   "c": " ",
+   "start": 0.62,
+   "end": 0.7
+  },
+  {
+   "c": "i",
+   "start": 0.7,
+   "end": 0.98
+  },
+  {
+   "c": "t",
+   "start": 0.98,
+   "end": 1.26
+  },
+  {
+   "c": ".",
+   "start": 1.26,
+   "end": 1.28
+  }
+ ]
+}

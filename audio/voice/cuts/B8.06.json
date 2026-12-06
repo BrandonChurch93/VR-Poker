@@ -1,0 +1,365 @@
+{
+ "id": "B8.06",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "B8.06",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B8.06.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[mock offended] No peeking! That's my move.",
+ "scene": {
+  "file": "audio/voice/source/B8.06.take1.wav",
+  "start": 0,
+  "end": 2.42
+ },
+ "seconds": 2.42,
+ "words": {
+  "start": 0.286,
+  "end": 2.56
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "N",
+   "start": 0.081,
+   "end": 0.161
+  },
+  {
+   "c": "o",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": " ",
+   "start": 0.181,
+   "end": 0.383
+  },
+  {
+   "c": "p",
+   "start": 0.383,
+   "end": 0.504
+  },
+  {
+   "c": "e",
+   "start": 0.504,
+   "end": 0.565
+  },
+  {
+   "c": "e",
+   "start": 0.565,
+   "end": 0.665
+  },
+  {
+   "c": "k",
+   "start": 0.665,
+   "end": 0.807
+  },
+  {
+   "c": "i",
+   "start": 0.807,
+   "end": 0.827
+  },
+  {
+   "c": "n",
+   "start": 0.827,
+   "end": 0.847
+  },
+  {
+   "c": "g",
+   "start": 0.847,
+   "end": 0.887
+  },
+  {
+   "c": "!",
+   "start": 0.887,
+   "end": 0.887
+  },
+  {
+   "c": " ",
+   "start": 0.887,
+   "end": 1.23
+  },
+  {
+   "c": "T",
+   "start": 1.23,
+   "end": 1.25
+  },
+  {
+   "c": "h",
+   "start": 1.25,
+   "end": 1.291
+  },
+  {
+   "c": "a",
+   "start": 1.291,
+   "end": 1.311
+  },
+  {
+   "c": "t",
+   "start": 1.311,
+   "end": 1.371
+  },
+  {
+   "c": "'",
+   "start": 1.371,
+   "end": 1.391
+  },
+  {
+   "c": "s",
+   "start": 1.391,
+   "end": 1.412
+  },
+  {
+   "c": " ",
+   "start": 1.412,
+   "end": 1.553
+  },
+  {
+   "c": "m",
+   "start": 1.553,
+   "end": 1.694
+  },
+  {
+   "c": "y",
+   "start": 1.694,
+   "end": 1.714
+  },
+  {
+   "c": " ",
+   "start": 1.714,
+   "end": 1.835
+  },
+  {
+   "c": "m",
+   "start": 1.835,
+   "end": 2.017
+  },
+  {
+   "c": "o",
+   "start": 2.017,
+   "end": 2.077
+  },
+  {
+   "c": "v",
+   "start": 2.077,
+   "end": 2.117
+  },
+  {
+   "c": "e",
+   "start": 2.117,
+   "end": 2.158
+  },
+  {
+   "c": ".",
+   "start": 2.158,
+   "end": 2.158
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "No",
+   "start": 0.081,
+   "end": 0.181
+  },
+  {
+   "w": "peeking!",
+   "start": 0.383,
+   "end": 0.887
+  },
+  {
+   "w": "That's",
+   "start": 1.23,
+   "end": 1.412
+  },
+  {
+   "w": "my",
+   "start": 1.553,
+   "end": 1.714
+  },
+  {
+   "w": "move.",
+   "start": 1.835,
+   "end": 2.158
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ca9e6efa5f039999",
+  "sound": {
+   "from": 0.02,
+   "to": 2.3
+  },
+  "firstWordAfterSound": 0.061,
+  "movedBy": {
+   "start": {
+    "w": "No",
+    "by": 0.205,
+    "timing": 0.286,
+    "tool": 0.081
+   },
+   "end": {
+    "w": "peeking!",
+    "by": 0.313,
+    "timing": 1.2,
+    "tool": 0.887
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.251,
+   "end": 0.286
+  },
+  {
+   "c": "N",
+   "start": 0.286,
+   "end": 0.303
+  },
+  {
+   "c": "o",
+   "start": 0.303,
+   "end": 0.32
+  },
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "p",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": "e",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "c": "e",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "c": "k",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "c": "i",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "c": "n",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "c": "g",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "c": "!",
+   "start": 1.2,
+   "end": 1.253
+  },
+  {
+   "c": " ",
+   "start": 1.253,
+   "end": 1.307
+  },
+  {
+   "c": "T",
+   "start": 1.307,
+   "end": 1.32
+  },
+  {
+   "c": "h",
+   "start": 1.32,
+   "end": 1.333
+  },
+  {
+   "c": "a",
+   "start": 1.333,
+   "end": 1.347
+  },
+  {
+   "c": "t",
+   "start": 1.347,
+   "end": 1.36
+  },
+  {
+   "c": "'",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "c": "s",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "c": " ",
+   "start": 1.52,
+   "end": 1.64
+  },
+  {
+   "c": "m",
+   "start": 1.64,
+   "end": 1.7
+  },
+  {
+   "c": "y",
+   "start": 1.7,
+   "end": 1.76
+  },
+  {
+   "c": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "c": "m",
+   "start": 1.84,
+   "end": 1.94
+  },
+  {
+   "c": "o",
+   "start": 1.94,
+   "end": 2.04
+  },
+  {
+   "c": "v",
+   "start": 2.04,
+   "end": 2.14
+  },
+  {
+   "c": "e",
+   "start": 2.14,
+   "end": 2.24
+  },
+  {
+   "c": ".",
+   "start": 2.24,
+   "end": 2.56
+  }
+ ]
+}

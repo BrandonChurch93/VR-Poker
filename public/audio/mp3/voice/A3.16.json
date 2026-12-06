@@ -22,73 +22,73 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.183,
-   "end": 0.19
+   "start": 0.03,
+   "end": 0.03
   },
   {
    "c": "F",
-   "start": 0.19,
-   "end": 0.27
+   "start": 0.03,
+   "end": 0.112
   },
   {
    "c": "o",
-   "start": 0.27,
-   "end": 0.35
+   "start": 0.112,
+   "end": 0.224
   },
   {
    "c": "r",
-   "start": 0.35,
-   "end": 0.43
+   "start": 0.224,
+   "end": 0.336
   },
   {
    "c": "t",
-   "start": 0.43,
-   "end": 0.51
+   "start": 0.336,
+   "end": 0.448
   },
   {
    "c": "y",
-   "start": 0.51,
-   "end": 0.67
+   "start": 0.448,
+   "end": 0.56
   },
   {
    "c": " ",
-   "start": 0.67,
-   "end": 0.99
+   "start": 0.56,
+   "end": 0.89
   },
   {
    "c": "t",
-   "start": 0.99,
-   "end": 1.03
+   "start": 0.89,
+   "end": 1.015
   },
   {
    "c": "o",
-   "start": 1.03,
-   "end": 1.07
+   "start": 1.015,
+   "end": 1.14
   },
   {
    "c": " ",
-   "start": 1.07,
-   "end": 1.23
+   "start": 1.14,
+   "end": 1.14
   },
   {
    "c": "y",
-   "start": 1.23,
-   "end": 1.337
+   "start": 1.14,
+   "end": 1.227
   },
   {
    "c": "o",
-   "start": 1.337,
-   "end": 1.443
+   "start": 1.227,
+   "end": 1.313
   },
   {
    "c": "u",
-   "start": 1.443,
-   "end": 1.55
+   "start": 1.313,
+   "end": 1.4
   },
   {
    "c": ".",
-   "start": 1.55,
-   "end": 1.79
+   "start": 1.4,
+   "end": 1.4
   }
  ],
  "matched": "letter for letter",
@@ -96,33 +96,76 @@
  "wordTimes": [
   {
    "w": "Forty",
-   "start": 0.19,
-   "end": 0.67
+   "start": 0.03,
+   "end": 0.56
   },
   {
    "w": "to",
-   "start": 0.99,
-   "end": 1.07
+   "start": 0.89,
+   "end": 1.14
   },
   {
    "w": "you.",
-   "start": 1.23,
-   "end": 1.55
+   "start": 1.14,
+   "end": 1.4
   }
  ],
  "timing": {
-  "passed": false,
-  "state": "not timed: the tool could not place the words",
-  "by": "the service's letter times as they came",
-  "why": "the tool is not sure of \"you.\" (score 0, at 1.489 to 1.549 s): its own score for the word is under 0.1",
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"you.\" (score 0, at 1.489 to 1.549 s): its own score for the word is under 0.1; its 3 words were placed by the word times of small.en, at no cost (the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT); \"to\" starts at the end of the silence of 0.13 s it held, 0.89 s and not 0.56 s (the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT: a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end)",
   "rule": "kit/addenda/009, section 4 (M23)",
   "toleranceSeconds": 0.1,
-  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "afterSilence": {
+    "rule": "the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT: a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end",
+    "words": [
+     {
+      "w": "to",
+      "from": 0.56,
+      "to": 0.89,
+      "silence": 0.13
+     }
+    ]
+   },
+   "unknown": "the lead's ruling B1368 (1): where the last word starts stays UNKNOWN between the tools (1.14 s by the hearing, 1.23 s by the service; the aligner's 1.489 s has a score of 0 and is not used). One hearing and not two is taken for this row, since the service's start of the middle word lies on the same side of the silence",
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
   "cut": "78dcb0ee95e6fa68",
   "sound": {
    "from": 0.03,
    "to": 1.63
   },
-  "firstWordAfterSound": 0.16
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "Forty",
+    "by": 0.16,
+    "timing": 0.19,
+    "tool": 0.03
+   },
+   "end": {
+    "w": "you.",
+    "by": 0.15,
+    "timing": 1.55,
+    "tool": 1.4
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "Forty",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
  }
 }

@@ -80,6 +80,19 @@
 //   Vince seed 1987: old pin 0.2341, new value 0.2415 rad at tick 87,092 (idle), bar 0.30 rad.
 //   Vince seed 3: old pin 0.2411, new value 0.2518 rad at tick 92,852 (idle), bar 0.30 rad.
 //   Donnie seed 3: old pin 0.2597, new value 0.2359 rad at tick 56,228 (idle, line D3.30), bar 0.30 rad.
+//
+// DONNIE'S PIN OF SEED 2, RE-PINNED ON THE MERGE OF THE HEADS' MERGE 27 (the lead's rulings B1774 (2) and B1775 (3)
+// and (4), Dec 6, 2026): 0.246 -> 0.2657 rad. MEASURED 1:22 to 1:25 PM MT on the merge of 83797695
+// (agent/tripo-heads-in-game) into agent/rough-bodies at 2e4cedee, silent lengths (this file reads no list), with
+// the heads of 80470bfa (Donnie's blobs ef5ea05b27 rough, 44f8e93c04 film). Two things move the six on that merge:
+//   the merge itself, the faces' line not yet carried: Vince 0.2518 / 0.2340 / 0.2487 and Donnie 0.2460 / 0.2332 /
+//     0.2503 on seeds 2 / 1987 / 3, of which Vince seed 1987 (pin 0.2415) and Donnie seed 3 (pin 0.2359) stood
+//     outside the width;
+//   the faces' owner's line carried into Sal's puppet (the look at a man's own line is held 1.2 s by his tempo at
+//     the least, 3868d8ba): Vince 0.2518 / 0.2420 / 0.2487 and Donnie 0.2657 / 0.2355 / 0.2354. Five of the six
+//     stand inside the width of their pins and are left as they are; Donnie's of seed 2 is now 0.2657 rad at tick
+//     48,356 (show his cards, line A9.11) where 0.2460 at tick 44,756 (lean back, a cut) stood.
+// The bar stays 0.30 rad and holds for each of the six.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -102,7 +115,7 @@ const PIN_WIDTH_RAD = 0.005;
 /** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
   Vince: { 2: 0.2518, 1987: 0.2415, 3: 0.2518 },
-  Donnie: { 2: 0.246, 1987: 0.2382, 3: 0.2359 },
+  Donnie: { 2: 0.2657, 1987: 0.2382, 3: 0.2359 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;

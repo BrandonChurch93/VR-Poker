@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Tier } from "../core/config";
 import type { ManName } from "../game/events";
+import { roughHeadCastsNone } from "./headcast";
 import { HEAD_NUMBERS_STATED } from "./live";
 import { OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
 import type { Face, HeadNumbers } from "./types";
@@ -82,6 +83,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
 /** Loads a man's head: `url` with ".film.glb" or ".rough.glb" added by the tier. */
 export const loadHead = async (options: { man: ManName; tier: Tier; url: string }): Promise<Head> => {
   const gltf = await new GLTFLoader().loadAsync(headFile(options.url, options.tier));
+  roughHeadCastsNone(gltf.scene, options.tier);
   return headOf(options.man, headSetOf(options.tier), gltf.scene);
 };
 
@@ -107,6 +109,6 @@ export const applyFace = (head: Head, face: Face): void => {
     const eye = head.eyes[side];
     if (!eye) continue;
     euler.set(face.eyes[side].pitch, face.eyes[side].yaw, 0, "YXZ");
-    eye.quaternion.copy(head.eyeRest[side]).multiply(turn.setFromEuler(euler));
+    eye.quaternion.copy(turn.setFromEuler(euler)).multiply(head.eyeRest[side]);
   }
 };

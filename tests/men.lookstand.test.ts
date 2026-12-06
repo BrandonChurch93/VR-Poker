@@ -1,9 +1,10 @@
 // THE STAND-IN'S HEAD GOES ON FROM WHERE IT IS WHEN A NEW LOOK BEGINS (the lead's ruling of Dec 2, 2026,
 // 6:06 PM MT; CONTRACT.md, section L).
 //
-// ON WHICH TREE THE PINS ARE READ (the lead's B1620 (4), Dec 6, 2026): the three pinned counts (38 / 58 / 71) are
-// read on the merge of the join's next15 a06ad906 with agent/rough-bodies; on agent/rough-bodies alone the rows
-// read 44 / 64 / 64 and fail by the pin. No pin moves for this line.
+// ON WHICH TREE THE PINS ARE READ (the lead's B1620 (4), B1774 (2) and B1775 (4), Dec 6, 2026): the three pinned
+// counts (27 / 35 / 37) are read on the merge of the heads' merge 27 (83797695) into agent/rough-bodies at
+// 2e4cedee, which is this branch from that merge on. Before that merge they were 38 / 58 / 71, read on a scratch
+// merge of the join's next15 a06ad906 with this branch, and this branch alone read 44 / 64 / 64.
 //
 // WHAT THIS GUARDS. A man's slice holds four from-points of a look. Three are the faces' (`lookFromEyes`,
 // `lookFromPoint` for the head, `lookFromShoulders`): the faces' head waits 0.1 s and takes 0.5 s. The
@@ -127,8 +128,17 @@ const nightOf = (seed: number): Read => {
  * before 235 -> 360. STATED why: a row's first step now always turns him to the one the row is said to, however
  * young the look before it is, and a row is never known before its first tick. ON THIS BRANCH ALONE the test
  * reads 44 / 64 / 64 and fails by this pin (the heads and the join's lines differ): the pin is the joined tree's.
+ * RE-PINNED A THIRD TIME (the lead's B1775 (3) and (4), Dec 6, 2026) on the merge of the heads' merge 27
+ * (83797695) into agent/rough-bodies at 2e4cedee, MEASURED 1:18 to 1:25 PM MT, silent lengths, Donnie's head
+ * blobs ef5ea05b27 (rough) and 44f8e93c04 (film): 27 / 35 / 37 on seeds 2 / 3 / 1987 where 38 / 58 / 71 stood;
+ * wrong=0 and big===bigOld on all three. Two things moved it. The merge itself, before the faces' line was
+ * carried, read 40 / 58 / 72 (seed 2 up 2, seed 1987 up 1). The faces' owner's line carried into Sal's puppet
+ * (3868d8ba: the look at a man's own line is held 1.2 s by his tempo at the least, or to the row's end where
+ * that is later) is the large one: 40 / 58 / 72 became 27 / 35 / 37, new looks 2,186 -> 2,096, 3,122 -> 2,966
+ * and 3,643 -> 3,576, and those begun under 0.6 s after the look before 374 -> 308, 545 -> 462 and 615 -> 514.
+ * STATED why: a look that is held longer is followed by fewer young looks. The two bars above are as they were.
  */
-const PINNED: Record<number, number> = { 2: 38, 3: 58, 1987: 71 };
+const PINNED: Record<number, number> = { 2: 27, 3: 35, 1987: 37 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {

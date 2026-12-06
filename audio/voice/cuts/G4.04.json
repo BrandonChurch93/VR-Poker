@@ -1,0 +1,410 @@
+{
+ "id": "G4.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G4.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G4.04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[outraged, baffled] I'm bald! What's it gonna hold?",
+ "scene": {
+  "file": "audio/voice/source/G4.04.take1.wav",
+  "start": 0.01,
+  "end": 2.51
+ },
+ "seconds": 2.5,
+ "words": {
+  "start": 0.07,
+  "end": 2.63
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "I",
+   "start": 0.101,
+   "end": 0.161
+  },
+  {
+   "c": "'",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": "m",
+   "start": 0.181,
+   "end": 0.202
+  },
+  {
+   "c": " ",
+   "start": 0.202,
+   "end": 0.403
+  },
+  {
+   "c": "b",
+   "start": 0.403,
+   "end": 0.645
+  },
+  {
+   "c": "a",
+   "start": 0.645,
+   "end": 0.766
+  },
+  {
+   "c": "l",
+   "start": 0.766,
+   "end": 0.847
+  },
+  {
+   "c": "d",
+   "start": 0.847,
+   "end": 0.887
+  },
+  {
+   "c": "!",
+   "start": 0.887,
+   "end": 0.887
+  },
+  {
+   "c": " ",
+   "start": 0.887,
+   "end": 1.27
+  },
+  {
+   "c": "W",
+   "start": 1.27,
+   "end": 1.31
+  },
+  {
+   "c": "h",
+   "start": 1.31,
+   "end": 1.351
+  },
+  {
+   "c": "a",
+   "start": 1.351,
+   "end": 1.371
+  },
+  {
+   "c": "t",
+   "start": 1.371,
+   "end": 1.411
+  },
+  {
+   "c": "'",
+   "start": 1.411,
+   "end": 1.431
+  },
+  {
+   "c": "s",
+   "start": 1.431,
+   "end": 1.452
+  },
+  {
+   "c": " ",
+   "start": 1.452,
+   "end": 1.512
+  },
+  {
+   "c": "i",
+   "start": 1.512,
+   "end": 1.532
+  },
+  {
+   "c": "t",
+   "start": 1.532,
+   "end": 1.552
+  },
+  {
+   "c": " ",
+   "start": 1.552,
+   "end": 1.593
+  },
+  {
+   "c": "g",
+   "start": 1.593,
+   "end": 1.653
+  },
+  {
+   "c": "o",
+   "start": 1.653,
+   "end": 1.673
+  },
+  {
+   "c": "n",
+   "start": 1.673,
+   "end": 1.754
+  },
+  {
+   "c": "n",
+   "start": 1.754,
+   "end": 1.774
+  },
+  {
+   "c": "a",
+   "start": 1.774,
+   "end": 1.794
+  },
+  {
+   "c": " ",
+   "start": 1.794,
+   "end": 1.875
+  },
+  {
+   "c": "h",
+   "start": 1.875,
+   "end": 2.056
+  },
+  {
+   "c": "o",
+   "start": 2.056,
+   "end": 2.137
+  },
+  {
+   "c": "l",
+   "start": 2.137,
+   "end": 2.218
+  },
+  {
+   "c": "d",
+   "start": 2.218,
+   "end": 2.258
+  },
+  {
+   "c": "?",
+   "start": 2.258,
+   "end": 2.258
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'm",
+   "start": 0.101,
+   "end": 0.202
+  },
+  {
+   "w": "bald!",
+   "start": 0.403,
+   "end": 0.887
+  },
+  {
+   "w": "What's",
+   "start": 1.27,
+   "end": 1.452
+  },
+  {
+   "w": "it",
+   "start": 1.512,
+   "end": 1.552
+  },
+  {
+   "w": "gonna",
+   "start": 1.593,
+   "end": 1.794
+  },
+  {
+   "w": "hold?",
+   "start": 1.875,
+   "end": 2.258
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "cd575121e69b7e1d",
+  "sound": {
+   "from": 0.03,
+   "to": 2.38
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "hold?",
+    "by": 0.195,
+    "timing": 2.07,
+    "tool": 1.875
+   },
+   "end": {
+    "w": "I'm",
+    "by": 0.108,
+    "timing": 0.31,
+    "tool": 0.202
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.063,
+   "end": 0.07
+  },
+  {
+   "c": "I",
+   "start": 0.07,
+   "end": 0.19
+  },
+  {
+   "c": "'",
+   "start": 0.19,
+   "end": 0.25
+  },
+  {
+   "c": "m",
+   "start": 0.25,
+   "end": 0.31
+  },
+  {
+   "c": " ",
+   "start": 0.31,
+   "end": 0.39
+  },
+  {
+   "c": "b",
+   "start": 0.39,
+   "end": 0.47
+  },
+  {
+   "c": "a",
+   "start": 0.47,
+   "end": 0.63
+  },
+  {
+   "c": "l",
+   "start": 0.63,
+   "end": 0.79
+  },
+  {
+   "c": "d",
+   "start": 0.79,
+   "end": 0.95
+  },
+  {
+   "c": "!",
+   "start": 0.95,
+   "end": 1.11
+  },
+  {
+   "c": " ",
+   "start": 1.11,
+   "end": 1.27
+  },
+  {
+   "c": "W",
+   "start": 1.27,
+   "end": 1.29
+  },
+  {
+   "c": "h",
+   "start": 1.29,
+   "end": 1.31
+  },
+  {
+   "c": "a",
+   "start": 1.31,
+   "end": 1.33
+  },
+  {
+   "c": "t",
+   "start": 1.33,
+   "end": 1.35
+  },
+  {
+   "c": "'",
+   "start": 1.35,
+   "end": 1.39
+  },
+  {
+   "c": "s",
+   "start": 1.39,
+   "end": 1.43
+  },
+  {
+   "c": " ",
+   "start": 1.43,
+   "end": 1.47
+  },
+  {
+   "c": "i",
+   "start": 1.47,
+   "end": 1.49
+  },
+  {
+   "c": "t",
+   "start": 1.49,
+   "end": 1.51
+  },
+  {
+   "c": " ",
+   "start": 1.51,
+   "end": 1.59
+  },
+  {
+   "c": "g",
+   "start": 1.59,
+   "end": 1.617
+  },
+  {
+   "c": "o",
+   "start": 1.617,
+   "end": 1.643
+  },
+  {
+   "c": "n",
+   "start": 1.643,
+   "end": 1.67
+  },
+  {
+   "c": "n",
+   "start": 1.67,
+   "end": 1.75
+  },
+  {
+   "c": "a",
+   "start": 1.75,
+   "end": 1.83
+  },
+  {
+   "c": " ",
+   "start": 1.83,
+   "end": 2.07
+  },
+  {
+   "c": "h",
+   "start": 2.07,
+   "end": 2.13
+  },
+  {
+   "c": "o",
+   "start": 2.13,
+   "end": 2.19
+  },
+  {
+   "c": "l",
+   "start": 2.19,
+   "end": 2.25
+  },
+  {
+   "c": "d",
+   "start": 2.25,
+   "end": 2.31
+  },
+  {
+   "c": "?",
+   "start": 2.31,
+   "end": 2.63
+  }
+ ]
+}

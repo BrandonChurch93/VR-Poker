@@ -1,0 +1,229 @@
+{
+ "id": "C10.12",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.C10.m04",
+ "take": "rest.C10.m04.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, quick] You're closest to the floor.",
+ "scene": {
+  "file": "audio/voice/source/rest.C10.m04.take1.remake.wav",
+  "start": 4.16,
+  "end": 5.64
+ },
+ "seconds": 1.48,
+ "words": {
+  "start": 0.071,
+  "end": 1.686
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.041,
+   "end": 0.041
+  },
+  {
+   "c": "Y",
+   "start": 0.041,
+   "end": 0.061
+  },
+  {
+   "c": "o",
+   "start": 0.061,
+   "end": 0.081
+  },
+  {
+   "c": "u",
+   "start": 0.081,
+   "end": 0.101
+  },
+  {
+   "c": "'",
+   "start": 0.101,
+   "end": 0.122
+  },
+  {
+   "c": "r",
+   "start": 0.122,
+   "end": 0.162
+  },
+  {
+   "c": "e",
+   "start": 0.162,
+   "end": 0.182
+  },
+  {
+   "c": " ",
+   "start": 0.182,
+   "end": 0.223
+  },
+  {
+   "c": "c",
+   "start": 0.223,
+   "end": 0.264
+  },
+  {
+   "c": "l",
+   "start": 0.264,
+   "end": 0.365
+  },
+  {
+   "c": "o",
+   "start": 0.365,
+   "end": 0.426
+  },
+  {
+   "c": "s",
+   "start": 0.426,
+   "end": 0.527
+  },
+  {
+   "c": "e",
+   "start": 0.527,
+   "end": 0.547
+  },
+  {
+   "c": "s",
+   "start": 0.547,
+   "end": 0.588
+  },
+  {
+   "c": "t",
+   "start": 0.588,
+   "end": 0.608
+  },
+  {
+   "c": " ",
+   "start": 0.608,
+   "end": 0.669
+  },
+  {
+   "c": "t",
+   "start": 0.669,
+   "end": 0.71
+  },
+  {
+   "c": "o",
+   "start": 0.71,
+   "end": 0.73
+  },
+  {
+   "c": " ",
+   "start": 0.73,
+   "end": 0.811
+  },
+  {
+   "c": "t",
+   "start": 0.811,
+   "end": 0.831
+  },
+  {
+   "c": "h",
+   "start": 0.831,
+   "end": 0.852
+  },
+  {
+   "c": "e",
+   "start": 0.852,
+   "end": 0.872
+  },
+  {
+   "c": " ",
+   "start": 0.872,
+   "end": 0.953
+  },
+  {
+   "c": "f",
+   "start": 0.953,
+   "end": 1.014
+  },
+  {
+   "c": "l",
+   "start": 1.014,
+   "end": 1.054
+  },
+  {
+   "c": "o",
+   "start": 1.054,
+   "end": 1.216
+  },
+  {
+   "c": "o",
+   "start": 1.216,
+   "end": 1.257
+  },
+  {
+   "c": "r",
+   "start": 1.257,
+   "end": 1.277
+  },
+  {
+   "c": ".",
+   "start": 1.277,
+   "end": 1.277
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You're",
+   "start": 0.041,
+   "end": 0.182
+  },
+  {
+   "w": "closest",
+   "start": 0.223,
+   "end": 0.608
+  },
+  {
+   "w": "to",
+   "start": 0.669,
+   "end": 0.73
+  },
+  {
+   "w": "the",
+   "start": 0.811,
+   "end": 0.872
+  },
+  {
+   "w": "floor.",
+   "start": 0.953,
+   "end": 1.277
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d84ddadeab5d3e28",
+  "sound": {
+   "from": 0.03,
+   "to": 1.36
+  },
+  "firstWordAfterSound": 0.011,
+  "movedBy": {
+   "start": {
+    "w": "You're",
+    "by": 0.03,
+    "timing": 0.071,
+    "tool": 0.041
+   },
+   "end": {
+    "w": "floor.",
+    "by": 0.403,
+    "timing": 1.68,
+    "tool": 1.277
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "floor."
+  ]
+ }
+}

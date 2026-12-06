@@ -3,12 +3,17 @@
 // twice; where a laugh that runs into words ends; what the speech-to-text mark passes and misses; the level mark;
 // the name of a kept take; and that the plan on paper needs no key and writes nothing.
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { LAUGH9, SENT_BEFORE, isLaugh9Row, laugh9Charged, laugh9Guard, laughWhy, roadRow, laughEnd, laughWords, laughLevel, isLaughToken } from "../pipeline/sound/lib/laugh.mjs";
+import { LAUGH9, SENT_BEFORE, isLaugh9Row, laugh9Charged, laugh9Guard, laughWhy, roadRow, laughEnd, laughWords, laughLevel, isLaughToken, isLaughTrial, laughSyllables, LAUGH_SYLLABLES, laughShape, LAUGH_SHAPE } from "../pipeline/sound/lib/laugh.mjs";
+// @ts-expect-error a plain module with no types
+import { FILES as READ_FILES, readSome } from "../pipeline/sound/laughread.mjs";
+// @ts-expect-error a plain module with no types
+import { decode } from "../pipeline/sound/lib/files.mjs";
 // @ts-expect-error a plain module with no types
 import { NOTE, isNoteRow, noteCharged } from "../pipeline/sound/lib/note.mjs";
 // @ts-expect-error a plain module with no types
@@ -232,5 +237,113 @@ describe("mark 5 and the name of a kept take", () => {
     expect(keptFileId("cigar.ash.piece1.note.remake.wav")).toBe("cigar.ash");
     expect(keptFileId("A5.16.take1.remake.json")).toBe("A5.16");
     expect(LAUGH9.stem(2)).toBe("peanut.note.laugh2");
+  });
+});
+
+describe("a trial take of Vince's laugh made alone, on the lead's word (B846 (1), B874 (5), B884 (3)); the syllables' table is a description", () => {
+  const trial = { n: 4, road: "a", trial: true, alone: true, v4: "[laughing hard] Ahahahaha!", spelled: "Ahahahaha!", why: "r" };
+  const ledger = readLedger(join(root, "audio/LEDGER.csv")) as { row_id: string; note: string; credits_charged: string; planned_credits: string }[];
+  const before = ledger.filter((r) => !r.note.includes(LAUGH9.trials.rule));
+
+  it("one trial, call 4, 12 credits: open after the take that passed; no other number, no word to cut away, nothing over 12, and it says both `trial` and `alone`", () => {
+    expect(LAUGH9.trials.calls).toEqual([4]);
+    expect(LAUGH9.trials.ceiling).toBe(12);
+    expect(isLaughTrial(trial)).toBe(true);
+    const g = laugh9Guard(before, trial, 12);
+    expect(g.ok, g.why).toBe(true);
+    expect(g.note).toContain("a trial take of the row made alone");
+    expect(g.note).toContain("not put in the game");
+    expect(g.note).toContain(LAUGH9.reason);
+    expect(laugh9Guard(before, trial, 13).why).toContain("would pass the 12 the lead gave");
+    expect(laugh9Guard(before, { ...trial, trial: false }, 12).ok).toBe(false);
+    expect(laugh9Guard(before, { ...trial, alone: false }, 12).ok).toBe(false);
+    expect(laugh9Guard(before, { ...trial, n: 5 }, 12).ok).toBe(false);
+    expect(laugh9Guard(before, { ...trial, v4: "[laughing hard] Ahaha, stop!", spelled: undefined, cutAway: "stop!" }, 12).ok).toBe(false);
+    // The same words are never sent twice, a trial too; and a call that is no trial is still closed after the pass.
+    for (const c of roads.calls.slice(0, 3)) expect(laugh9Guard(before, { ...trial, v4: c.v4, spelled: c.spelled ?? "Ha" }, 12).ok, c.v4).toBe(false);
+    expect(laugh9Guard(before, { n: 4, road: "a", v4: "[x] Hahaha!", spelled: "Hahaha!", why: "r" }, 12).ok).toBe(false);
+  });
+
+  it("the roads' call 4 is that trial, written before the call, and its folder is under audio/trials/laugh9/", () => {
+    const four = roads.calls.find((c: { n: number }) => c.n === 4);
+    expect(four).toMatchObject({ n: 4, road: "a", trial: true, alone: true, v4: "[laughing hard] Ahahahaha!", spelled: "Ahahahaha!" });
+    expect(LAUGH9.trials.folder(4)).toBe("audio/trials/laugh9/d-alone-call4");
+    // A trial is never in the game: where its record is written, the game's cut is not the trial's cut.
+    const rec = join(root, LAUGH9.trials.folder(4), "record.json");
+    if (existsSync(rec)) {
+      const r = JSON.parse(readFileSync(rec, "utf8")) as { cut: { sha256: string }; model: { byTheHistoryItem: boolean }; what: string };
+      expect(r.what).toContain("NOT SHIPPED");
+      expect(r.model.byTheHistoryItem).toBe(true);
+      expect(createHash("sha256").update(readFileSync(join(root, "audio/voice/cuts/C6.21.wav"))).digest("hex")).not.toBe(r.cut.sha256);
+    }
+  });
+
+  it("the syllables: tops nearer than the lead's 0.16 s are one syllable; numbers only, no verdict", () => {
+    expect(LAUGH_SYLLABLES.joinSeconds).toBe(0.16);
+    const read = (f: string) => { const d = decode(join(root, f)); return laughSyllables(d.mono, d.rate) as Record<string, any>; };
+    const a = read("audio/trials/laugh9/a-shipped/cuts/C6.21.wav");
+    const c = read("audio/trials/laugh9/c-take2-cut/cuts/C6.21.wav");
+    const sal = read("audio/voice/cuts/F1.03.wav");
+    // As sent to the lead, Dec 5, 2026, 10:08 AM MT (MEASURED): A 10 pulses in 5 syllables, C 16 in 14, F1.03 30 in 26.
+    expect([a.pulses, a.syllables, a.byFirstTop.steps]).toEqual([10, 5, [0.54, 0.34, 0.25, 0.27]]);
+    expect([c.pulses, c.syllables, c.byFirstTop.median, c.byFirstTop.mostInFirst, c.byHighestTop.mostInFirst, c.quietShare]).toEqual([16, 14, 0.26, 0.5, 0.3, 50]);
+    expect([sal.pulses, sal.syllables, sal.byFirstTop.median, sal.byFirstTop.mostInFirst]).toEqual([30, 26, 0.34, 0.52]);
+    // B884 (1): the range is withdrawn; the reader gives no "inside" and no pass.
+    for (const r of [a, c, sal]) expect(Object.keys(r).some((k) => /inside|pass/i.test(k))).toBe(false);
+  });
+
+});
+
+describe("three more rows of the description: the pitch's fall, what lies between syllables, the steps' spread (the lead's mail B884 (4))", () => {
+  it("the floor of silence, 40 dB under the file's loudest slice, is named in the code as the sound owner's; numbers only, no verdict", () => {
+    expect(LAUGH_SHAPE).toMatchObject({ pitchNearSeconds: 0.05, silentDbUnderLoudest: 40 });
+    expect(LAUGH_SHAPE.rule).toContain("B884 (4)");
+    const src = readFileSync(join(root, "pipeline/sound/lib/laugh.mjs"), "utf8");
+    expect(src).toContain("THIS OWNER'S FLOOR");
+    const d = decode(join(root, "audio/voice/cuts/F1.03.wav"));
+    const h = laughShape(d.mono, d.rate) as Record<string, unknown>;
+    expect(Object.keys(h).some((k) => /inside|pass|laugh/i.test(k))).toBe(false);
+    expect(String(h.note)).toContain("Brandon's ear rules");
+  });
+
+  // The eight files are read in two halves, each a test of its own: on an idle machine the eight in one test took
+  // 24.6 s (alone) and 25.3 s (among this owner's files) of the 30 s limit, over the 20 s the lead named, and the
+  // limit stands (the lead's mails B1301 (5) and B1311 (4), Dec 5, 2026). The numbers, the names, their order and the
+  // written reading are what they were: every one of the eight is still read and still held to its row.
+  type ReadRow = { name: string; file: string; shape: { syllables: number; pitched: number; firstHz: number; lastHz: number; fallSemitones: number; between: { seconds: number; voiced: number; breathed: number; silent: number }; spread: { byFirstTop: number; byHighestTop: number } } };
+  const line = (r: ReadRow) => [r.shape.syllables, r.shape.pitched, r.shape.firstHz, r.shape.lastHz, r.shape.fallSemitones, r.shape.between.seconds, r.shape.between.voiced, r.shape.between.breathed, r.shape.between.silent, r.shape.spread.byFirstTop, r.shape.spread.byHighestTop];
+  const READ_AS_SENT: Record<string, number[]> = {
+    "Sal F1.03": [26, 20, 336, 245, -5.5, 3.6, 26, 36, 38, 4.62, 4.62],
+    "Donnie F1.33": [30, 30, 276, 189, -6.6, 3.39, 27, 50, 22, 2, 2.22],
+    "Vince A": [5, 5, 375, 222, -9.1, 0.51, 73, 18, 10, 2.16, 2.16],
+    "Vince B": [12, 11, 375, 248, -7.2, 1.52, 48, 28, 24, 2.36, 2.36],
+    "Vince C": [14, 13, 387, 240, -8.3, 1.63, 44, 34, 22, 2.27, 1.36],
+    "Vince D": [8, 8, 312, 190, -8.6, 1.23, 37, 24, 40, 2.04, 2.04],
+    "Donnie F1.31": [8, 8, 356, 227, -7.8, 0.82, 45, 32, 23, 2.47, 2.18],
+    "Sal D2.10": [9, 6, 271, 350, 4.4, 0.32, 19, 50, 31, 5.35, 5.35],
+  };
+  const READ_ORDER = ["Sal F1.03", "Donnie F1.33", "Vince A", "Vince B", "Vince C", "Vince D", "Donnie F1.31", "Sal D2.10"];
+  const READ_HALVES: [number, number][] = [[0, 2], [2, 8]];
+  const readHalf = (from: number, to: number) => {
+    const rows = readSome(from, to) as ReadRow[];
+    expect(rows.map((r) => r.name)).toEqual(READ_ORDER.slice(from, to));
+    expect(Object.fromEntries(rows.map((r) => [r.name, line(r)]))).toEqual(Object.fromEntries(READ_ORDER.slice(from, to).map((n) => [n, READ_AS_SENT[n]])));
+    const written = JSON.parse(readFileSync(join(root, "audio/trials/laugh9/reading.json"), "utf8"));
+    expect(written.rows.slice(from, to).map((r: { name: string; shape: unknown; syllables: unknown }) => [r.name, r.shape, r.syllables])).toEqual(rows.map((r) => [r.name, JSON.parse(JSON.stringify(r.shape)), JSON.parse(JSON.stringify((r as unknown as { syllables: unknown }).syllables))]));
+    return written;
+  };
+
+  it("the eight files read as sent to the lead on Dec 5, 2026, 10:23 AM MT, the first two (the longest), and the written reading holds the same numbers", () => {
+    expect(READ_FILES.map((f: { name: string }) => f.name)).toEqual(READ_ORDER);
+    expect(Object.keys(READ_AS_SENT)).toEqual(READ_ORDER);
+    expect(READ_HALVES.flat()).toEqual([0, 2, 2, READ_ORDER.length]);
+    expect(READ_FILES.find((f: { name: string }) => f.name === "Vince C").file).toBe("audio/trials/laugh9/c-take2-cut/cuts/C6.21.wav");
+    const written = readHalf(...READ_HALVES[0]);
+    expect(written.rows.length).toBe(READ_ORDER.length);
+    expect(written.what).toContain("not a gate");
+  });
+
+  it("the eight files read as sent: the other six, by the same reading and held to the same written file", () => {
+    readHalf(...READ_HALVES[1]);
   });
 });

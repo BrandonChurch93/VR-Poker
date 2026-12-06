@@ -1,0 +1,248 @@
+{
+ "id": "A6.16",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A6.16",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.16.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[big, aimed at you] Twenty, let's lose the tourists.",
+ "scene": {
+  "file": "audio/voice/source/A6.16.take1.wav",
+  "start": 0.03,
+  "end": 2.6
+ },
+ "seconds": 2.57,
+ "words": {
+  "start": 0.417,
+  "end": 2.61
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "T",
+   "start": 0.04,
+   "end": 0.1
+  },
+  {
+   "c": "w",
+   "start": 0.1,
+   "end": 0.221
+  },
+  {
+   "c": "e",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": "n",
+   "start": 0.241,
+   "end": 0.321
+  },
+  {
+   "c": "t",
+   "start": 0.321,
+   "end": 0.381
+  },
+  {
+   "c": "y",
+   "start": 0.381,
+   "end": 0.402
+  },
+  {
+   "c": ",",
+   "start": 0.402,
+   "end": 0.402
+  },
+  {
+   "c": " ",
+   "start": 0.402,
+   "end": 0.843
+  },
+  {
+   "c": "l",
+   "start": 0.843,
+   "end": 0.924
+  },
+  {
+   "c": "e",
+   "start": 0.924,
+   "end": 0.964
+  },
+  {
+   "c": "t",
+   "start": 0.964,
+   "end": 1.024
+  },
+  {
+   "c": "'",
+   "start": 1.024,
+   "end": 1.044
+  },
+  {
+   "c": "s",
+   "start": 1.044,
+   "end": 1.084
+  },
+  {
+   "c": " ",
+   "start": 1.084,
+   "end": 1.185
+  },
+  {
+   "c": "l",
+   "start": 1.185,
+   "end": 1.345
+  },
+  {
+   "c": "o",
+   "start": 1.345,
+   "end": 1.405
+  },
+  {
+   "c": "s",
+   "start": 1.405,
+   "end": 1.426
+  },
+  {
+   "c": "e",
+   "start": 1.426,
+   "end": 1.466
+  },
+  {
+   "c": " ",
+   "start": 1.466,
+   "end": 1.546
+  },
+  {
+   "c": "t",
+   "start": 1.546,
+   "end": 1.566
+  },
+  {
+   "c": "h",
+   "start": 1.566,
+   "end": 1.606
+  },
+  {
+   "c": "e",
+   "start": 1.606,
+   "end": 1.626
+  },
+  {
+   "c": " ",
+   "start": 1.626,
+   "end": 1.727
+  },
+  {
+   "c": "t",
+   "start": 1.727,
+   "end": 1.887
+  },
+  {
+   "c": "o",
+   "start": 1.887,
+   "end": 1.907
+  },
+  {
+   "c": "u",
+   "start": 1.907,
+   "end": 1.968
+  },
+  {
+   "c": "r",
+   "start": 1.968,
+   "end": 2.088
+  },
+  {
+   "c": "i",
+   "start": 2.088,
+   "end": 2.128
+  },
+  {
+   "c": "s",
+   "start": 2.128,
+   "end": 2.189
+  },
+  {
+   "c": "t",
+   "start": 2.189,
+   "end": 2.269
+  },
+  {
+   "c": "s",
+   "start": 2.269,
+   "end": 2.289
+  },
+  {
+   "c": ".",
+   "start": 2.289,
+   "end": 2.289
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Twenty,",
+   "start": 0.04,
+   "end": 0.402
+  },
+  {
+   "w": "let's",
+   "start": 0.843,
+   "end": 1.084
+  },
+  {
+   "w": "lose",
+   "start": 1.185,
+   "end": 1.466
+  },
+  {
+   "w": "the",
+   "start": 1.546,
+   "end": 1.626
+  },
+  {
+   "w": "tourists.",
+   "start": 1.727,
+   "end": 2.289
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "1e72711569c442bf",
+  "sound": {
+   "from": 0.03,
+   "to": 2.45
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "Twenty,",
+    "by": 0.377,
+    "timing": 0.417,
+    "tool": 0.04
+   },
+   "end": {
+    "w": "let's",
+    "by": 0.086,
+    "timing": 1.17,
+    "tool": 1.084
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

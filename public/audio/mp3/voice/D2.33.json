@@ -1,0 +1,377 @@
+{
+ "id": "D2.33",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D2.m02",
+ "take": "rest.D2.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[matter-of-fact, tender on \"anniversary\"] I asked her to. It was our anniversary — two weeks.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m02.take1.wav",
+  "start": 12.7,
+  "end": 15.795
+ },
+ "seconds": 3.095,
+ "words": {
+  "start": 0.181,
+  "end": 3.621
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.161
+  },
+  {
+   "c": "I",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": " ",
+   "start": 0.181,
+   "end": 0.322
+  },
+  {
+   "c": "a",
+   "start": 0.322,
+   "end": 0.342
+  },
+  {
+   "c": "s",
+   "start": 0.342,
+   "end": 0.402
+  },
+  {
+   "c": "k",
+   "start": 0.402,
+   "end": 0.442
+  },
+  {
+   "c": "e",
+   "start": 0.442,
+   "end": 0.462
+  },
+  {
+   "c": "d",
+   "start": 0.462,
+   "end": 0.482
+  },
+  {
+   "c": " ",
+   "start": 0.482,
+   "end": 0.543
+  },
+  {
+   "c": "h",
+   "start": 0.543,
+   "end": 0.563
+  },
+  {
+   "c": "e",
+   "start": 0.563,
+   "end": 0.583
+  },
+  {
+   "c": "r",
+   "start": 0.583,
+   "end": 0.623
+  },
+  {
+   "c": " ",
+   "start": 0.623,
+   "end": 0.683
+  },
+  {
+   "c": "t",
+   "start": 0.683,
+   "end": 0.784
+  },
+  {
+   "c": "o",
+   "start": 0.784,
+   "end": 0.804
+  },
+  {
+   "c": ".",
+   "start": 0.804,
+   "end": 0.804
+  },
+  {
+   "c": " ",
+   "start": 0.804,
+   "end": 1.326
+  },
+  {
+   "c": "I",
+   "start": 1.326,
+   "end": 1.347
+  },
+  {
+   "c": "t",
+   "start": 1.347,
+   "end": 1.367
+  },
+  {
+   "c": " ",
+   "start": 1.367,
+   "end": 1.407
+  },
+  {
+   "c": "w",
+   "start": 1.407,
+   "end": 1.447
+  },
+  {
+   "c": "a",
+   "start": 1.447,
+   "end": 1.467
+  },
+  {
+   "c": "s",
+   "start": 1.467,
+   "end": 1.487
+  },
+  {
+   "c": " ",
+   "start": 1.487,
+   "end": 1.568
+  },
+  {
+   "c": "o",
+   "start": 1.568,
+   "end": 1.588
+  },
+  {
+   "c": "u",
+   "start": 1.588,
+   "end": 1.608
+  },
+  {
+   "c": "r",
+   "start": 1.608,
+   "end": 1.648
+  },
+  {
+   "c": " ",
+   "start": 1.648,
+   "end": 1.708
+  },
+  {
+   "c": "a",
+   "start": 1.708,
+   "end": 1.728
+  },
+  {
+   "c": "n",
+   "start": 1.728,
+   "end": 1.789
+  },
+  {
+   "c": "n",
+   "start": 1.789,
+   "end": 1.809
+  },
+  {
+   "c": "i",
+   "start": 1.809,
+   "end": 1.869
+  },
+  {
+   "c": "v",
+   "start": 1.869,
+   "end": 1.929
+  },
+  {
+   "c": "e",
+   "start": 1.929,
+   "end": 1.949
+  },
+  {
+   "c": "r",
+   "start": 1.949,
+   "end": 2.03
+  },
+  {
+   "c": "s",
+   "start": 2.03,
+   "end": 2.13
+  },
+  {
+   "c": "a",
+   "start": 2.13,
+   "end": 2.171
+  },
+  {
+   "c": "r",
+   "start": 2.171,
+   "end": 2.251
+  },
+  {
+   "c": "y",
+   "start": 2.251,
+   "end": 2.271
+  },
+  {
+   "c": " ",
+   "start": 2.271,
+   "end": 2.713
+  },
+  {
+   "c": "—",
+   "start": 2.271,
+   "end": 2.713
+  },
+  {
+   "c": " ",
+   "start": 2.271,
+   "end": 2.713
+  },
+  {
+   "c": "t",
+   "start": 2.713,
+   "end": 2.733
+  },
+  {
+   "c": "w",
+   "start": 2.733,
+   "end": 2.814
+  },
+  {
+   "c": "o",
+   "start": 2.814,
+   "end": 2.834
+  },
+  {
+   "c": " ",
+   "start": 2.834,
+   "end": 2.914
+  },
+  {
+   "c": "w",
+   "start": 2.914,
+   "end": 2.954
+  },
+  {
+   "c": "e",
+   "start": 2.954,
+   "end": 3.035
+  },
+  {
+   "c": "e",
+   "start": 3.035,
+   "end": 3.055
+  },
+  {
+   "c": "k",
+   "start": 3.055,
+   "end": 3.07
+  },
+  {
+   "c": "s",
+   "start": 3.07,
+   "end": 3.07
+  },
+  {
+   "c": ".",
+   "start": 3.07,
+   "end": 3.07
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "w": "asked",
+   "start": 0.322,
+   "end": 0.482
+  },
+  {
+   "w": "her",
+   "start": 0.543,
+   "end": 0.623
+  },
+  {
+   "w": "to.",
+   "start": 0.683,
+   "end": 0.804
+  },
+  {
+   "w": "It",
+   "start": 1.326,
+   "end": 1.367
+  },
+  {
+   "w": "was",
+   "start": 1.407,
+   "end": 1.487
+  },
+  {
+   "w": "our",
+   "start": 1.568,
+   "end": 1.648
+  },
+  {
+   "w": "anniversary",
+   "start": 1.708,
+   "end": 2.271
+  },
+  {
+   "w": "two",
+   "start": 2.713,
+   "end": 2.834
+  },
+  {
+   "w": "weeks.",
+   "start": 2.914,
+   "end": 3.07
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "8e676cd2daa2f342",
+  "sound": {
+   "from": 0.03,
+   "to": 3.07
+  },
+  "firstWordAfterSound": 0.131,
+  "movedBy": {
+   "start": {
+    "w": "to.",
+    "by": 0.098,
+    "timing": 0.781,
+    "tool": 0.683
+   },
+   "end": {
+    "w": "weeks.",
+    "by": 0.471,
+    "timing": 3.541,
+    "tool": 3.07
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "weeks."
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "weeks.",
+    "edge": "end",
+    "from": 3.095,
+    "to": 3.07
+   }
+  ]
+ }
+}

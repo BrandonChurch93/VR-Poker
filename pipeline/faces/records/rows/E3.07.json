@@ -2,19 +2,19 @@
  "id": "E3.07",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.267,
- "frames": 77,
+ "silent": false,
+ "seconds": 2.11,
+ "frames": 128,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.E3.07.timing.passed",
+  "file": "public/audio/opus/voice/E3.07.json",
+  "sha": "bfcb2b8e9df92570"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -23,28 +23,28 @@
    "sounds": "Y UW1",
    "from": "dictionary",
    "start": 0.08,
-   "end": 0.228
+   "end": 0.181
   },
   {
    "word": "came",
    "sounds": "K EY1 M",
    "from": "dictionary",
-   "start": 0.277,
-   "end": 0.474
+   "start": 0.281,
+   "end": 0.502
   },
   {
    "word": "back",
    "sounds": "B AE1 K",
    "from": "dictionary",
-   "start": 0.524,
-   "end": 0.721
+   "start": 0.603,
+   "end": 0.944
   },
   {
    "word": "Huh",
    "sounds": "HH AH1",
    "from": "dictionary",
-   "start": 0.819,
-   "end": 0.967
+   "start": 1.728,
+   "end": 1.949
   }
  ],
  "sounds": [
@@ -53,80 +53,80 @@
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.122
+   "start": 0.018,
+   "end": 0.109
   },
   {
    "word": 0,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.122,
-   "end": 0.228
+   "start": 0.109,
+   "end": 0.181
   },
   {
    "word": 1,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.277,
-   "end": 0.318
+   "start": 0.281,
+   "end": 0.327
   },
   {
    "word": 1,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.318,
-   "end": 0.428
+   "start": 0.327,
+   "end": 0.45
   },
   {
    "word": 1,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.428,
-   "end": 0.474
+   "start": 0.45,
+   "end": 0.502
   },
   {
    "word": 2,
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 0.524,
-   "end": 0.571
+   "start": 0.603,
+   "end": 0.685
   },
   {
    "word": 2,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.571,
-   "end": 0.673
+   "start": 0.685,
+   "end": 0.862
   },
   {
    "word": 2,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.673,
-   "end": 0.721
+   "start": 0.862,
+   "end": 0.944
   },
   {
    "word": 3,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.819,
-   "end": 0.851
+   "start": 1.666,
+   "end": 1.775
   },
   {
    "word": 3,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.851,
-   "end": 0.967
+   "start": 1.775,
+   "end": 1.949
   }
  ],
  "closures": 2,
@@ -134,7 +134,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "came",
+  "back",
   "Huh"
  ],
  "mood": [
@@ -146,5 +146,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/E3.07.wav"
 }

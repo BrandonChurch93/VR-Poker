@@ -2,19 +2,19 @@
  "id": "C10.06",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.6,
- "frames": 97,
+ "silent": false,
+ "seconds": 1.765,
+ "frames": 107,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C10.06.timing.passed",
+  "file": "public/audio/opus/voice/C10.06.json",
+  "sha": "f746aae157ccaf4c"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,43 +22,43 @@
    "word": "So",
    "sounds": "S OW1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.186
+   "start": 0.16,
+   "end": 0.261
   },
   {
    "word": "now",
    "sounds": "N AW1",
    "from": "dictionary",
-   "start": 0.239,
-   "end": 0.398
+   "start": 0.361,
+   "end": 0.481
   },
   {
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 0.45,
-   "end": 0.503
+   "start": 0.622,
+   "end": 0.672
   },
   {
    "word": "only",
    "sounds": "OW1 N L IY0",
    "from": "dictionary",
-   "start": 0.556,
-   "end": 0.768
+   "start": 0.742,
+   "end": 0.942
   },
   {
    "word": "owe",
    "sounds": "OW1",
    "from": "dictionary",
-   "start": 0.821,
-   "end": 0.98
+   "start": 0.983,
+   "end": 1.083
   },
   {
    "word": "fifty",
    "sounds": "F IH1 F T IY0",
    "from": "dictionary",
-   "start": 1.033,
-   "end": 1.297
+   "start": 1.163,
+   "end": 1.464
   }
  ],
  "sounds": [
@@ -67,120 +67,120 @@
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.116
+   "start": 0.098,
+   "end": 0.195
   },
   {
    "word": 0,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.116,
-   "end": 0.186
+   "start": 0.195,
+   "end": 0.261
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.239,
-   "end": 0.286
+   "start": 0.361,
+   "end": 0.397
   },
   {
    "word": 1,
    "sound": "AW1",
    "closed": false,
    "teeth": false,
-   "start": 0.286,
-   "end": 0.398
+   "start": 0.397,
+   "end": 0.481
   },
   {
    "word": 2,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.45,
-   "end": 0.503
+   "start": 0.622,
+   "end": 0.672
   },
   {
    "word": 3,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.556,
-   "end": 0.647
+   "start": 0.742,
+   "end": 0.827
   },
   {
    "word": 3,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.647,
-   "end": 0.685
+   "start": 0.827,
+   "end": 0.863
   },
   {
    "word": 3,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.685,
-   "end": 0.718
+   "start": 0.863,
+   "end": 0.895
   },
   {
    "word": 3,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 0.718,
-   "end": 0.768
+   "start": 0.895,
+   "end": 0.942
   },
   {
    "word": 4,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.821,
-   "end": 0.98
+   "start": 0.983,
+   "end": 1.083
   },
   {
    "word": 5,
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 1.033,
-   "end": 1.083
+   "start": 1.163,
+   "end": 1.22
   },
   {
    "word": 5,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 1.083,
-   "end": 1.158
+   "start": 1.22,
+   "end": 1.306
   },
   {
    "word": 5,
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 1.158,
-   "end": 1.209
+   "start": 1.306,
+   "end": 1.364
   },
   {
    "word": 5,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.209,
-   "end": 1.244
+   "start": 1.364,
+   "end": 1.404
   },
   {
    "word": 5,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 1.244,
-   "end": 1.297
+   "start": 1.404,
+   "end": 1.464
   }
  ],
  "closures": 0,
@@ -188,7 +188,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "only",
+  "owe",
   "fifty"
  ],
  "mood": [
@@ -198,7 +198,10 @@
    0.6
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+ ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C10.06.wav"
 }

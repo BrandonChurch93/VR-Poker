@@ -1,0 +1,39 @@
+{
+  "made": "Dec 5, 2026, 11:01 AM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "feb143b165af9ad7a6f7861172ea6811f997fbe6",
+  "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+  "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+  "what": "two stills from the eyes side by side (the head turned down the right arm), each cut to the box of 1785x765 and shown at 3x",
+  "left": {
+    "file": "tube_a_film.png",
+    "commit": "3d4c8d2a083bbd380875ed0b63c3161b4f019201"
+  },
+  "right": {
+    "file": "tube_b_film.png",
+    "commit": "feb143b165af9ad7a6f7861172ea6811f997fbe6"
+  },
+  "preset": "hand.whole",
+  "seed": 9,
+  "frame": 1758,
+  "tier": "film",
+  "view": "eyes",
+  "format": {
+    "width": 1785,
+    "height": 765,
+    "name": "1785x765"
+  },
+  "takeSha256": "aad55a930faea7f8e4f71f87af955f3b5955a21ee99ef160718bc3e948c8a033",
+  "box": [
+    1030,
+    455,
+    1330,
+    755
+  ],
+  "scale": 3,
+  "pixelsDifferingOver24": {
+    "whole": 26660,
+    "inTheBox": 26561,
+    "outsideTheBox": 99
+  }
+}

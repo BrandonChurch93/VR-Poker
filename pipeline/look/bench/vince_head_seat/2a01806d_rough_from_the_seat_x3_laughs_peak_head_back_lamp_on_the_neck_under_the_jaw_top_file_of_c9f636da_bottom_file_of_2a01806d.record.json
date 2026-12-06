@@ -1,0 +1,59 @@
+{
+ "renderedFrom": {
+  "commit": "2a01806db5f5df5f0c2d00ca11076ab402cafc81",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page; the top half is the rough file of c9f636dad680b3767288bb2cf0e23bfda5c0a630 drawn the same way from that clean commit"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2899432,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half"
+ },
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "face": "laughPeakHeadBack",
+ "layout": "top: before; bottom: after; the same cut of the frame (cutOfTheFrame: x0, y0, x1, y1), not resized",
+ "cutOfTheFrame": [
+  180,
+  480,
+  680,
+  780
+ ],
+ "raggednessInTheBoxX230To560Y640To760": {
+  "what": "lit level against its own 15 px mean (rms, p95, p99) and the level's step over 2 px along the rows (p99)",
+  "before": {
+   "rmsAgainstThe15PxMean": 4.94,
+   "p95": 9.47,
+   "p99": 23.22,
+   "stepOver2PxP99": 21.8
+  },
+  "after": {
+   "rmsAgainstThe15PxMean": 4.94,
+   "p95": 9.47,
+   "p99": 23.29,
+   "stepOver2PxP99": 21.7
+  },
+  "film": {
+   "rmsAgainstThe15PxMean": 5.76,
+   "p95": 9.87,
+   "p99": 30.12,
+   "stepOver2PxP99": 11.6
+  },
+  "barSaidBeforeTheBake": "laugh's peak: rms no more than 4.47 and step no more than 16.8 (the file of 555317b8's)"
+ },
+ "picture": "2a01806d_rough_from_the_seat_x3_laughs_peak_head_back_lamp_on_the_neck_under_the_jaw_top_file_of_c9f636da_bottom_file_of_2a01806d.png",
+ "sha256": "b3816eb1743d83d587cd879e45282e318d872ad0016440f553a5cb720b5c2c21"
+}

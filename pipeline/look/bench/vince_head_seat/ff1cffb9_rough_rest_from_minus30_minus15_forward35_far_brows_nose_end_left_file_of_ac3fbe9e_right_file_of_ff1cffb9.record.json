@@ -1,0 +1,48 @@
+{
+ "renderedFrom": {
+  "commit": "ff1cffb926980cc31bfd33a6dfa727ca7362d7ee",
+  "changes": 0,
+  "how": "left half: public/assets/men/vince-head.rough.glb of ac3fbe9e86c820b0f47eb9ad7ea371fa31d5c334; right half: the same file of ff1cffb926980cc31bfd33a6dfa727ca7362d7ee; each byte for byte, laid into; a sparse worktree of origin/agent/whole-game e6807c57feffa051b40fb7546dc18f705ad44f8d (never pushed), drawn by the game's own page; one added line in src/capture/api.ts hands the scene to the builder's measuring script (holes.mjs, kept outside the branch), which sets the camera, the face and the head's and neck's bones and reads the frame; preset hand.before-draw, frame 33, lamp 1"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2424284,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   -0.3,
+   1.05,
+   0.55
+  ],
+  "aim": "the middle of the head's box",
+  "pixels": "1536 x 1536 at 0.375 mm a pixel for the mask"
+ },
+ "face": {
+  "shapes": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  }
+ },
+ "layout": "in each half: top left the lit frame's crop round the place, top right the mask's crop (dark grey not head, green a front first, yellow a back first with a front of the head behind, red a back first with none), below them the whole frame and the whole mask",
+ "picture": "ff1cffb9_rough_rest_from_minus30_minus15_forward35_far_brows_nose_end_left_file_of_ac3fbe9e_right_file_of_ff1cffb9.png",
+ "sha256": "86c248fe2529bcdfc438275cfc84bb76aa67dea54273126bc76764ea9d6b0872",
+ "measured": {
+  "before": {
+   "backFirst": 21,
+   "ofThoseNothingOfTheHeadBehind": 19
+  },
+  "after": {
+   "backFirst": 2,
+   "ofThoseNothingOfTheHeadBehind": 0,
+   "backFirstWhenATieGoesToTheFront": 0
+  }
+ }
+}

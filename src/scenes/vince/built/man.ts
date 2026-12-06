@@ -12,7 +12,7 @@ import { applyFace, type Head } from "../../../faces/head";
 import type { Face, Performance } from "../../../faces/types";
 import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
-import { frameOf, poseOf } from "../../sal/puppet/pose";
+import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, lookOffsAt, SIP_EASE_PLUS, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
@@ -292,7 +292,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         body.mount.getWorldQuaternion(_want);
         const forward = _a.set(0, 0, 1).applyQuaternion(_want).toArray();
         const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
-        const told = poseOf(s, tick, world.seed, VINCE, c);
+        const told = faceBodyOf(s, tick, world.seed, VINCE, c, man.stepped);
         let eyeHalfM: number | undefined;
         // The body's laugh goes to the face (the lead's B552 (1); src/faces reads `body.laugh` from the faces'
         // commit 0179ee56 on, as Sal's and Donnie's man.ts pass it there). Laid in by a spread so that this file

@@ -1,10 +1,11 @@
 // B555 (4): Refusal plate placement, bottom clearance (>= 24 px above 720), no-hand/no-held-card cover
 // over the scripted night, and focus-plane depth (|distanceM - look.lens.focusM| <= 0.05 m).
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config, look } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { stillInputs, type Ctx, type World } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
 import { playerCardsBox, system as uiSystem } from "../src/ui/system";
 import {
   boxOfPlacement,
@@ -21,6 +22,10 @@ const H = 720;
 const MIN_BOTTOM_CLEAR_PX = 24;
 
 describe("B555 (4) refusal plate", () => {
+  beforeAll(async () => {
+    await readTheList();
+  });
+
   it("hangs at focusM, >= 24 px above 720 bottom, and covers no hand, held card, face, or caption over the scripted night", () => {
     const night = startNight({ preset: "hand.whole", seed: config.seed });
     const world = night.engine.world;

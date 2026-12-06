@@ -20,6 +20,8 @@ export interface EngineOptions {
   autoplay?: boolean;
   /** Changes the fresh world before any system's init: the memory of earlier nights, a preset's own starting values. */
   before?: (world: World) => void;
+  /** Called with the world after every tick stepped (and nothing of the world may be written there): what a page keeps for drawing (keepWrists). */
+  after?: (world: Readonly<World>) => void;
 }
 
 export interface Engine {
@@ -81,6 +83,7 @@ export const createEngine = (o: EngineOptions): Engine => {
     lastInputs = inputs;
     world.tick = tick + 1;
     clock.advance();
+    o.after?.(world);
   };
   return {
     world,

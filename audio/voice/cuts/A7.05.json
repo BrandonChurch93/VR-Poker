@@ -139,6 +139,21 @@
    "to": 2.14
   },
   "firstWordAfterSound": 0.212,
+  "soundOutsideWords": {
+   "after": {
+    "start": 1.575,
+    "end": 2.14,
+    "sounds": 0.475,
+    "loudest": {
+     "at": 1.59,
+     "dbUnderPeak": 11.5
+    }
+   },
+   "seconds": 0.5,
+   "rule": "the lead's ruling B1398 (4)(b), Dec 6, 2026, 2:41 AM MT: a field for a sound after the row's last word, and for a sound before the first word of a row whose script asks for no wordless sound there, so that a mouth made from it carries a pulse while the file sounds outside the row's words",
+   "unknown": "what the sound is stays UNKNOWN to the build (a breath, a word drawn out, a sound of the room): nobody heard it; no word time is moved by this field",
+   "note": "MEASURED: the file sounds and no word of the row is placed there. `after` runs from the end of the row's last word to the end of the file's last sounding slice; `before` from the start of the file's first sounding slice to the start of the row's first word, written only for a row whose script asks for no wordless sound at its start. A stretch is written when it is longer than `seconds`; `sounds` is how much of it sounds, in seconds (slices of 0.01 s within 40 dB of the file's peak); `loudest` is the stretch's loudest slice: `at` its start in seconds from the file's start, `dbUnderPeak` how far its loudest sample lies under the file's own peak."
+  },
   "movedBy": {
    "start": {
     "w": "of",

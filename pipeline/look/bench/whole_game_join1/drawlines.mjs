@@ -95,14 +95,23 @@ try {
       for (const c of o.children) walk(c, p, here);
     };
     for (const c of game.children) walk(c, [], game.visible);
-    const count = (keep) => {
+    // The renderer's own count of one drawing (vrPoker.stats().calls and .triangles, as renderer.info gives them),
+    // never stats().perSample: that takes off a fixed 2 draws and 4 triangles for the frame's own, and the rough
+    // frame has 1 draw and 2 triangles of its own, so every line drawn alone read 1 draw and 2 triangles low
+    // (the lead's B903, Dec 5, 2026, counted by the table's packer on 4a1e7ed3).
+    const raw = (keep) => {
       for (const s of shapes) s.o.layers.mask = keep(s) ? s.mask : 0;
       v.still(VIEW, FRAME);
       const st = v.stats();
-      return { triangles: Math.round(st.perSample.triangles), draws: Math.round(st.perSample.calls) };
+      if (st.samples !== 1) throw new Error(`drawlines: a still was drawn with ${st.samples} samples; it counts one`);
+      return { triangles: st.triangles, draws: st.calls };
     };
-    count(() => true);
-    const whole = count(() => true);
+    raw(() => true);
+    // The frame's own: what the renderer counts with no shape of the game seen. A line is its count less this.
+    const own = raw(() => false);
+    const count = (keep) => { const r = raw(keep); return { triangles: r.triangles - own.triangles, draws: r.draws - own.draws }; };
+    const rawWhole = raw(() => true);
+    const whole = { triangles: rawWhole.triangles - own.triangles, draws: rawWhole.draws - own.draws };
     const names = [...new Set(shapes.map((s) => s.line))];
     const lines = names.map((name) => {
       const mine = shapes.filter((s) => s.line === name);
@@ -116,22 +125,31 @@ try {
         trianglesInItsShapes: mine.reduce((n, s) => n + s.tris, 0), castsShadow: mine.some((s) => s.casts), seeThrough: mine.some((s) => s.seeThrough), bendsLight: mine.some((s) => s.bends),
       };
     });
-    const noBend = count((s) => !s.bends);
+    const rawNoBend = raw((s) => !s.bends);
+    const noBend = { triangles: rawNoBend.triangles - own.triangles, draws: rawNoBend.draws - own.draws };
     for (const s of shapes) s.o.layers.mask = s.mask;
     v.still(VIEW, FRAME);
-    return { whole, lines, sumOfLines: { draws: lines.reduce((n, l) => n + l.draws, 0), triangles: lines.reduce((n, l) => n + l.triangles, 0) }, withoutShapesThatBendLight: noBend, shapes: shapes.length, ui, info: { samples: v.info().samples, renderer: v.info().renderer } };
+    return { whole, lines, sumOfLines: { draws: lines.reduce((n, l) => n + l.draws, 0), triangles: lines.reduce((n, l) => n + l.triangles, 0) }, withoutShapesThatBendLight: noBend, theFramesOwn: own, renderersCount: { whole: rawWhole, withoutShapesThatBendLight: rawNoBend }, shapes: shapes.length, ui, info: { samples: v.info().samples, renderer: v.info().renderer } };
   }, { seed: cfg.seed, PRESET: preset, FRAME: frame, VIEW: "room.v1", HELP: helpOpen });
   out.lines.sort((x, y) => y.draws - x.draws || y.triangles - x.triangles);
   const owners = {};
   for (const l of out.lines) { const o = (owners[l.owner] ??= { draws: 0, triangles: 0, inShadowPass: 0 }); o.draws += l.draws; o.triangles += l.triangles; o.inShadowPass += l.inShadowPass; }
   out.owners = Object.entries(owners).map(([owner, n]) => ({ owner, ...n })).sort((x, y) => y.draws - x.draws);
+  // The sum held to the renderer's own count (B903): the lines that bend no light, each drawn alone, and the
+  // frame's own must add up to the renderer's count of the frame drawn without the shapes that bend light.
+  const plain = out.lines.filter((l) => !l.bendsLight).reduce((n, l) => ({ draws: n.draws + l.draws, triangles: n.triangles + l.triangles }), { ...out.theFramesOwn });
+  out.sumHeld = { linesThatBendNoLightAndTheFramesOwn: plain, renderersCountWithoutShapesThatBendLight: out.renderersCount.withoutShapesThatBendLight, holds: plain.draws === out.renderersCount.withoutShapesThatBendLight.draws && plain.triangles === out.renderersCount.withoutShapesThatBendLight.triangles };
   out.theBendingPass = { draws: out.whole.draws - out.sumOfLines.draws, triangles: out.whole.triangles - out.sumOfLines.triangles };
-  const file = join(outDir, `drawlines_${tier}${preset === "hand.before-draw" && frame === 33 ? "" : `_${preset}_${frame}`}${helpOpen ? "_help" : ""}.json`);
+  // A count at another size than 1280x720 is written under its own name (the browser test counts at 640x360: the
+  // draws and triangles of a frame do not move with its size, the seconds do), so it never overwrites the bench's file.
+  const file = join(outDir, `drawlines_${tier}${preset === "hand.before-draw" && frame === 33 ? "" : `_${preset}_${frame}`}${helpOpen ? "_help" : ""}${width === 1280 && height === 720 ? "" : `_${width}x${height}`}.json`);
   writeFileSync(file, JSON.stringify(out, null, 1) + "\n");
   writeRecord(file, { commit: fullCommit(), what: "whole-game join: the draws of one frame from the seat, line by line", tier, format: { width, height }, seed: cfg.seed, view: "room.v1", preset, frame, helpPressedAtTick1: helpOpen, ui: out.ui, samples: out.info.samples, renderer: out.info.renderer });
   const pad = (s, n) => String(s).padEnd(n);
   console.log(`at the frame drawn: ${out.ui.captionsUp} caption(s) up (${out.ui.captions.filter((c) => c.placed).length} placed), the help ${out.ui.helpOpen ? "open" : "shut"}.`);
   console.log(`${tier} ${width}x${height}, ${preset} frame ${frame}, one sample: the whole frame ${out.whole.draws} draws, ${out.whole.triangles} triangles; ${out.lines.length} lines of ${out.shapes} shapes sum to ${out.sumOfLines.draws} draws, ${out.sumOfLines.triangles} triangles; the rest (${out.theBendingPass.draws} draws, ${out.theBendingPass.triangles} triangles) is the whole frame's own (the pass for shapes that bend light: without them the frame is ${out.withoutShapesThatBendLight.draws} draws).`);
+  console.log(`the renderer's own count of that frame: ${out.renderersCount.whole.draws} draws, ${out.renderersCount.whole.triangles} triangles, of which ${out.theFramesOwn.draws} draw(s) and ${out.theFramesOwn.triangles} triangles are the frame's own with no shape of the game seen. The sum is held to it: the lines that bend no light and the frame's own make ${plain.draws} draws, ${plain.triangles} triangles; the renderer counts ${out.renderersCount.withoutShapesThatBendLight.draws} and ${out.renderersCount.withoutShapesThatBendLight.triangles} without the shapes that bend light: ${out.sumHeld.holds ? "HOLDS" : "DOES NOT HOLD"}.`);
+  if (!out.sumHeld.holds) process.exitCode = 1;
   console.log(`${pad("draws", 7)}${pad("main", 6)}${pad("shadow", 8)}${pad("tri", 9)}${pad("shapes", 8)}${pad("line", 62)}file`);
   for (const l of out.lines.slice(0, top)) console.log(`${pad(l.draws, 7)}${pad(l.inMainPass, 6)}${pad(l.inShadowPass, 8)}${pad(l.triangles, 9)}${pad(l.shapes, 8)}${pad(l.line, 62)}${l.file}`);
   console.log("by owner:");

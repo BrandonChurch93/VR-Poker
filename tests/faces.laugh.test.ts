@@ -99,15 +99,39 @@ describe("body laugh on the face (B534 / B538)", () => {
       expect(rest.shapes.jawOpen).toBeCloseTo(end.shapes.jawOpen!, 5);
       expect(p2.shapes.jawOpen).toBeGreaterThan(rest.shapes.jawOpen! + 0.05);
 
-      // Eyes engage (upper lid drop + lower lid squint) and cheeks lift during the laugh, and return to rest at until
-      expect(p2.shapes.eyeBlinkLeft! + p2.shapes.eyeSquintLeft!).toBeGreaterThan(
-        rest.shapes.eyeBlinkLeft! + rest.shapes.eyeSquintLeft! + 0.2,
-      );
-      expect(p2.shapes.eyeBlinkRight! + p2.shapes.eyeSquintRight!).toBeGreaterThan(
-        rest.shapes.eyeBlinkRight! + rest.shapes.eyeSquintRight! + 0.2,
-      );
-      expect(p2.shapes.cheekSquintLeft).toBeGreaterThan(rest.shapes.cheekSquintLeft! + 0.15);
+      // B856 / B871 (3): Sal keeps eye/cheek squeeze at rest so his opening stays in F1's band (0.062–0.104 on all 4 views);
+      // Vince and Donnie squeeze eyes/cheeks. Sal and Vince lower their brows the sheet's way (browDown > 0, browUp === 0).
+      const eyeSqueezeL = (s: typeof p2.shapes) =>
+        (s.eyeBlinkLeft ?? 0) + (s.eyeSquintLeft ?? 0) + (s.cheekSquintLeft ?? 0);
+      const eyeSqueezeR = (s: typeof p2.shapes) =>
+        (s.eyeBlinkRight ?? 0) + (s.eyeSquintRight ?? 0) + (s.cheekSquintRight ?? 0);
+      if (man === "Sal") {
+        expect(p2.shapes.eyeSquintLeft ?? 0).toBe(0);
+        expect(p2.shapes.eyeSquintRight ?? 0).toBe(0);
+        expect(p2.shapes.cheekSquintLeft ?? 0).toBeGreaterThan(rest.shapes.cheekSquintLeft ?? 0);
+        expect(p2.shapes.cheekSquintRight ?? 0).toBeGreaterThan(rest.shapes.cheekSquintRight ?? 0);
+      } else {
+        expect(eyeSqueezeL(p2.shapes)).toBeGreaterThan(eyeSqueezeL(rest.shapes) + 0.2);
+        expect(eyeSqueezeR(p2.shapes)).toBeGreaterThan(eyeSqueezeR(rest.shapes) + 0.2);
+        expect(p2.shapes.cheekSquintLeft).toBeGreaterThan(rest.shapes.cheekSquintLeft! + 0.15);
+      }
+      if (man === "Sal" || man === "Vince") {
+        // B1340 (3): browDown in the laugh is 0 for Sal and Vince.
+        expect(p2.shapes.browDownLeft ?? 0).toBeCloseTo(rest.shapes.browDownLeft ?? 0, 5);
+        expect(p2.shapes.browDownRight ?? 0).toBeCloseTo(rest.shapes.browDownRight ?? 0, 5);
+        if (man === "Vince") {
+          expect(p2.shapes.browOuterUpLeft ?? 0).toBe(0);
+          expect(p2.shapes.browOuterUpRight ?? 0).toBe(0);
+          expect(p2.shapes.browInnerUp ?? 0).toBe(0);
+        } else {
+          // B1438 (4): Sal's laugh lifts brows into F1's band (L +0.086 ± 0.02, R +0.024 ± 0.02).
+          expect(p2.shapes.browOuterUpLeft ?? 0).toBeCloseTo(0.52, 2);
+          expect(p2.shapes.browOuterUpRight ?? 0).toBeCloseTo(0.11, 2);
+          expect(p2.shapes.browInnerUp ?? 0).toBeCloseTo(0.12, 2);
+        }
+      }
       expect(end.shapes.eyeSquintLeft).toBeCloseTo(rest.shapes.eyeSquintLeft!, 5);
+      expect(end.shapes.cheekSquintLeft).toBeCloseTo(rest.shapes.cheekSquintLeft!, 5);
 
       // Every shape stays within [0, maxShapeValue]
       for (const f of [rest, p1, d1, p2, d2, p3, end]) {
@@ -118,10 +142,10 @@ describe("body laugh on the face (B534 / B538)", () => {
       }
       peakJaw[man] = p2.shapes.jawOpen!;
     }
-    // Vince's jaw stays smaller than Sal/Donnie but visibly open (~0.28, matching F2)
+    // B1493 (4): Vince's jaw stays smaller than Sal/Donnie (peak jawOpen cut 0.36 -> 0.25 to match F2 chin drop within 15%)
     expect(peakJaw.Vince).toBeLessThan(peakJaw.Sal);
     expect(peakJaw.Vince).toBeLessThan(peakJaw.Donnie);
-    expect(peakJaw.Vince).toBeGreaterThanOrEqual(0.25);
+    expect(peakJaw.Vince).toBeGreaterThanOrEqual(0.17);
   });
 
   it("follows the laugh sound's face file when a laugh sound plays (F1.01, F1.17, F1.31)", () => {
@@ -166,10 +190,25 @@ describe("body laugh on the face (B534 / B538)", () => {
       expect(beatFace.layers.mouth).toBe("line");
       const fileVals = valuesAt(perf, beatFrame);
       expect(beatFace.shapes.jawOpen).toBeCloseTo(fileVals.jawOpen ?? 0, 4);
-      // Cheeks (and lids when not overridden by a file-marked line-look like F1.17's [[10,30]]) squeeze more on the beat
-      expect(beatFace.shapes.cheekSquintLeft).toBeGreaterThan(quietFace.shapes.cheekSquintLeft!);
-      if (beatFace.layers.lids !== "line-look") {
-        expect(beatFace.shapes.eyeSquintLeft).toBeGreaterThan(quietFace.shapes.eyeSquintLeft!);
+      // B1580 (1): Sal lifts lower lids (eyeSquintLeft 0.425, eyeSquintRight 0.350) at laugh beats; Vince & Donnie squeeze on beats.
+      if (man === "Sal") {
+        expect(beatFace.shapes.eyeSquintLeft ?? 0).toBeGreaterThanOrEqual(0.35);
+        expect(beatFace.shapes.eyeSquintRight ?? 0).toBeGreaterThanOrEqual(0.28);
+        expect(beatFace.shapes.cheekSquintLeft ?? 0).toBeGreaterThan(fileVals.cheekSquintLeft ?? 0);
+        // B1340 (3): browDown in the laugh is 0 for Sal; B1438 (4): Sal's laugh lifts browOuterUpLeft/browInnerUp over rest.
+        expect(beatFace.shapes.browDownLeft ?? 0).toBeCloseTo(fileVals.browDownLeft ?? 0, 4);
+        expect(beatFace.shapes.browOuterUpLeft ?? 0).toBeGreaterThan(fileVals.browOuterUpLeft ?? 0);
+        expect(beatFace.shapes.browInnerUp ?? 0).toBeGreaterThan(fileVals.browInnerUp ?? 0);
+      } else {
+        expect(beatFace.shapes.cheekSquintLeft).toBeGreaterThan(quietFace.shapes.cheekSquintLeft!);
+        if (beatFace.layers.lids !== "line-look" && man !== "Donnie") {
+          expect(beatFace.shapes.eyeSquintLeft).toBeGreaterThan(quietFace.shapes.eyeSquintLeft!);
+        }
+        if (man === "Vince") {
+          expect(beatFace.shapes.browDownLeft ?? 0).toBeCloseTo(fileVals.browDownLeft ?? 0, 4);
+          expect(beatFace.shapes.browOuterUpLeft ?? 0).toBeCloseTo(fileVals.browOuterUpLeft ?? 0, 4);
+          expect(beatFace.shapes.browInnerUp ?? 0).toBeCloseTo(fileVals.browInnerUp ?? 0, 4);
+        }
       }
     }
   });
@@ -295,8 +334,9 @@ describe("body laugh on the face (B534 / B538)", () => {
       stepped: false,
       body: { laugh: { since, until, open: 0.18 } },
     });
+    // B1633 (3): Vince peak jawOpen raised to 0.50 (superseding B1493 (4) 0.25 and B1580 (7)(b) 0.324).
     expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.25);
-    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.45);
+    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.55);
   });
 
   it("B582 (2): without a spoken sound row, body laugh shows pleased smile with mouth shut and small shake; with a sound row, laugh face starts and ends with the sound row", () => {

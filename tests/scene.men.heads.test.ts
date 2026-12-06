@@ -166,9 +166,12 @@ describe("each man joined with his built head", () => {
       const away: number[] = [];
       const off = (): number[] => {
         m.root.updateMatrixWorld(true);
-        return [m.head!.eyes.left!, m.head!.eyes.right!].map((eye) => {
+        return (["left", "right"] as const).map((side) => {
+          const eye = m.head!.eyes[side]!;
           const at = eye.getWorldPosition(new THREE.Vector3());
-          const looks = new THREE.Vector3(0, 0, 1).applyQuaternion(eye.getWorldQuaternion(new THREE.Quaternion()));
+          // At rest the head's +z is the eyeball's forward; undo eyeRest in local space so a rest-rotated eyeball's dish direction is measured.
+          const restFwd = new THREE.Vector3(0, 0, 1).applyQuaternion(m.head!.eyeRest[side].clone().invert());
+          const looks = restFwd.applyQuaternion(eye.getWorldQuaternion(new THREE.Quaternion()));
           return (looks.angleTo(seat.clone().sub(at)) * 180) / Math.PI;
         });
       };
@@ -254,8 +257,12 @@ describe("a missing head file is said aloud: no built body with a plain ball", (
           if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh);
         });
         expect(meshes.length, `${man} ${tier}: draws`).toBe(draws);
-        expect(meshes.filter((m) => m.castShadow).length, `${man} ${tier}: cast`).toBe(cast);
-        for (const m of meshes) expect(m.castShadow, `${man} ${tier} ${m.name}`).toBe(m.userData.castShadow !== false);
+        // B1232 (3) / Place 2 (headcast.ts): the rough head casts no shadow (0); the film head casts per extras.castShadow.
+        const expectedCast = tier === "rough" ? 0 : cast;
+        expect(meshes.filter((m) => m.castShadow).length, `${man} ${tier}: cast`).toBe(expectedCast);
+        for (const m of meshes) {
+          expect(m.castShadow, `${man} ${tier} ${m.name}`).toBe(tier === "rough" ? false : m.userData.castShadow !== false);
+        }
         said[`${man} ${tier}`] = { draws, cast, carriesTheWord: cast < draws };
         built.dispose();
       }

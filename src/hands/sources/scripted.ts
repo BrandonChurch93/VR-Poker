@@ -8,10 +8,12 @@ import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
 import { gripFor } from "../grips";
-import { add, clamp01, cross, dist, lerp, lerp3, norm, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
+import { add, clamp01, cross, dist, lerp, lerp3, norm, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
+import { REACH, leanFor, rideShare } from "../reach";
 import { jointsOf, qFacing } from "../skeleton";
+import { shoulderOf } from "../sleeve";
 
 /** One line of a script. Places on the table are [x, z] in room metres. */
 export type ScriptStep =
@@ -62,6 +64,8 @@ interface State {
   gaze: Vec3;
   gazeTo: Vec3;
   stream: StreamState;
+  /** How far the head has leaned from its place over the seat, after the shoulder of the hand that reaches (../reach.ts). Kept only on that flag. */
+  lean?: Vec3;
 }
 export interface ScriptedHands extends InputSource {
   /** Adds lines to the end of the script. */
@@ -70,6 +74,8 @@ export interface ScriptedHands extends InputSource {
   idle(): boolean;
   /** What the script believes a hand holds (the hands system may have let it go: the thing was taken away). */
   holding(side: HandSide): string | null;
+  /** The line in play and the hand its phase moves, or null between lines (for tests that count by action). */
+  doing(): { do: ScriptStep["do"]; hand: HandSide } | null;
   /** Lines that could not be played (the thing was not there), for the report of a run. */
   skipped: string[];
   save(): unknown;
@@ -121,14 +127,24 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         if (!shape) return skip(step);
         // to the card's top edge from the hand's own side and from below the eyes, the forefinger on its face and
         // the thumb behind it (poses.ts, pullPose: ruling B650, 3)
-        const pull = pullPose(step.hand, shape);
         const hand = step.hand;
+        // the fan comes in along his line of sight while his eyes go to the card, and the pulling hand comes to it
+        // there: no wrist is asked farther than 0.50 m from its shoulder but in a reach over the felt (ruling B732, 2).
+        // The card is where the fan's hand will have carried it; the move takes the eyes' own ticks and nothing from
+        // the stream, so the lines the night speaks after a draw keep their ticks (ruling B643, 3)
+        const other: HandSide = hand === "left" ? "right" : "left";
+        const fan = heldShape(world, other);
+        const near = fan && fan.kind === "fan" ? lookPose(other, c, gripFor(other, fan), headAt, undefined, true) : null;
+        const turned = near ? qMul(near.q, qConj(s[other].q)) : null;
+        const there: ThingShape = near && turned ? { ...shape, p: add(near.p, rot(turned, sub(shape.p, s[other].p))), q: tidyQ(qMul(turned, shape.q)) } : shape;
+        const pull = pullPose(step.hand, there);
         const over: HandPose = { ...pull.pose, p: add(pull.pose.p, pull.away) };
         const out: HandPose = { ...over, ...pull.closed };
         // the same draws from the stream, in the same order, as any other take: the lines the night speaks after a
         // pull keep their ticks (ruling B643, 3)
         const give = stream.range(0.004, 0.008);
-        const look = eyesFirst(hand, shape.p);
+        const eyes = eyesFirst(hand, there.p);
+        const look: Phase = near ? { ...eyes, hand: other, to: near, lift: 0, bow: [0, 0, 0], ease: "both" } : eyes;
         const toOver = reach(hand, s[hand].p, over);
         const toCard = reach(hand, over.p, pull.pose, { lift: 0.002, bow: [0, 0, 0] });
         const hold = pause(hand, stream.range(c.hands.motion.holdBeforeGrabSeconds[0], c.hands.motion.holdBeforeGrabSeconds[1]));
@@ -301,17 +317,39 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     }
     // the eyes: they go to what the hand is about to do, quickly at first
     s.gaze = tidy3(lerp3(s.gaze, s.gazeTo, 0.16));
+    // the lean (../reach.ts, on its flag): the head follows the shoulder of the hand that is farther out, REACH.leanMostM
+    // at the most. No draw from the stream.
+    if (REACH.on) {
+      const needs = (["left", "right"] as const).map((side) => leanFor(shoulderOf(side, c), s[side].p));
+      let to = far(needs[0]!) >= far(needs[1]!) ? needs[0]! : needs[1]!;
+      if (far(to) > REACH.leanMostM) to = scale(to, REACH.leanMostM / far(to));
+      s.lean = tidy3(lerp3(s.lean ?? [0, 0, 0], to, REACH.headFollow));
+    }
     s.stream = stream.save();
+  };
+  const far = (v: Vec3) => Math.hypot(v[0], v[1], v[2]);
+  /** Where the head is: over the seat, and leaned after a reach (on the flag of ../reach.ts). */
+  const headNow = (): Vec3 => (REACH.on && s.lean ? add(headAt, s.lean) : headAt);
+  /**
+   * Where a hand's wrist is given: a hand held up goes with the body that leans for the other hand's reach
+   * (../reach.ts, rideShare); a hand on the table, and the hand that reaches, stay where the script has them.
+   */
+  const wristNow = (side: HandSide): Vec3 => {
+    const h = s[side];
+    if (!REACH.on || !s.lean) return h.p;
+    const own = Math.max(0, 1 - far(leanFor(shoulderOf(side, c), h.p)) / 0.05);
+    const share = rideShare(h.p[1] - feltY) * own;
+    return share > 0 ? tidy3(add(h.p, scale(s.lean, share))) : h.p;
   };
 
   const input = (side: HandSide): HandInput => {
     const h = s[side];
-    const wrist: Pose = { p: h.p, q: h.q };
+    const wrist: Pose = { p: wristNow(side), q: h.q };
     const out: HandInput = { tracked: true, wrist, pinch: h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl) };
     if (!options.fingersOnly) out.holds = h.holds;
     return out;
   };
-  const headTurn = (): Quat => qFacing(norm(sub(s.gaze, headAt)), [0, -1, 0.0001]);
+  const headTurn = (): Quat => qFacing(norm(sub(s.gaze, headNow())), [0, -1, 0.0001]);
 
   return {
     name: "scripted",
@@ -327,13 +365,14 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       }
       // the head looks along its own -z with its -y down: the same frame as a hand's wrist
       const q = headTurn();
-      return { tick: Math.max(0, s.tick), head: { p: headAt, q: tidyQ(q) }, hands: { left: input("left"), right: input("right") }, presses: [] };
+      return { tick: Math.max(0, s.tick), head: { p: headNow(), q: tidyQ(q) }, hands: { left: input("left"), right: input("right") }, presses: [] };
     },
     add(more) {
       steps.push(...more);
     },
     idle: () => s.phases.length === 0 && s.step >= steps.length,
     holding: (side) => s[side].holds,
+    doing: () => (s.phases.length > 0 && s.step > 0 && s.step <= steps.length ? { do: steps[s.step - 1].do, hand: s.phases[0].hand } : null),
     save: () => JSON.parse(JSON.stringify({ s, steps })),
     load(state) {
       const loaded = JSON.parse(JSON.stringify(state)) as { s: State; steps: ScriptStep[] };

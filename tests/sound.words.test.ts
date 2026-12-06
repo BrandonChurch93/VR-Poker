@@ -4,6 +4,8 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 // @ts-expect-error a plain module with no types
 import { wordsOf, hearing, twoHearings, rowsInScene, numberWords } from "../pipeline/sound/lib/words.mjs";
+// @ts-expect-error a plain module with no types
+import { readLanguages, languageOf, languageKey, LANGUAGE_MODEL, MODELS, readData } from "../pipeline/sound/hear.mjs";
 
 const same = JSON.parse(fs.readFileSync("config/showcase.json", "utf8")).elevenlabs.checks.sameWords;
 const hear = (spoken: string, heard: string, more: object = {}) => hearing({ spoken, heard, same: same.same, syllables: same.wordless.syllables, ...more });
@@ -100,5 +102,59 @@ describe("a breath syllable in the place of a word of the row is another word, n
     expect(h).toMatchObject({ pass: false, missing: ["oh"], other: ["ah"], syllablesLeftOut: [] });
     expect(twoHearings(h, h)).toMatchObject({ fault: false, remake: false, listenFirst: true });
     expect(hearing({ spoken: "Oh, here we go.", heard: "Heh, oh, here we go. Ha ha.", wordless: true }).pass).toBe(true);
+  });
+});
+
+// The lead's ruling B1368 (3), Dec 6, 2026, 1:15 AM MT: a row that is not in English is heard "with the model of
+// many languages, the language handed over and not guessed. ... The language comes from a small table of your own
+// under pipeline/sound that names the row and its language, with a test that every row in the table is a row of the
+// script; hear.py and hear.mjs take it. The hearing is kept in audio/records/words-heard.json with the model's name
+// and the language beside it. The model's licence is STATED by its page and is written so."
+describe("the table of the rows' languages (pipeline/sound/row-languages.json; the lead's ruling B1368 (3))", () => {
+  const table = readLanguages();
+  const script = JSON.parse(fs.readFileSync("script/lines.json", "utf8")) as { id: string; kind: string; spoken?: string; text?: string }[];
+
+  it("every row in the table is a row of the script, a line, with a language of two letters and the ruling that names it", () => {
+    const ids = Object.keys(table.rows);
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) {
+      const row = script.find((l) => l.id === id);
+      expect(row, id).toBeDefined();
+      expect(row!.kind, id).toBe("line");
+      expect(table.rows[id].language, id).toMatch(/^[a-z]{2}$/);
+      expect(table.rows[id].language, id).not.toBe("en");
+      expect(String(table.rows[id].rule), id).toMatch(/the lead's ruling B\d+/);
+    }
+    expect(ids).toEqual(["D1.157"]);
+    expect(languageOf("D1.157")).toBe("sv");
+    expect(languageOf("A3.16")).toBeNull();
+  });
+
+  it("the model is one of many languages and not one of the two English models; its licence is written as STATED by its page", () => {
+    expect(LANGUAGE_MODEL).toBe("small");
+    expect(table.model).toBe(LANGUAGE_MODEL);
+    expect(MODELS).not.toContain(LANGUAGE_MODEL);
+    expect(LANGUAGE_MODEL.endsWith(".en")).toBe(false);
+    expect(table.licence).toContain("STATED by the model's page");
+    expect(table.modelPage).toBe("https://huggingface.co/Systran/faster-whisper-small");
+  });
+
+  it("the hearing is kept by the file's sha256, the model and the language, with the model's name and the language beside it, and its words are the row's", () => {
+    expect(languageKey("abc", "sv")).toBe("abc:small:sv");
+    const heard = readData().heard as Record<string, { model: string; language?: string; languageBy?: string; file: string; text: string; words: { w: string }[] }>;
+    for (const [id, row] of Object.entries(table.rows) as [string, { language: string }][]) {
+      const kept = Object.entries(heard).filter(([key, h]) => key.endsWith(`:${LANGUAGE_MODEL}:${row.language}`) && h.file === `audio/voice/cuts/${id}.wav`);
+      expect(kept.length, id).toBe(1);
+      const h = kept[0]![1];
+      expect(h.model, id).toBe(LANGUAGE_MODEL);
+      expect(h.language, id).toBe(row.language);
+      expect(h.languageBy, id).toContain("not guessed");
+      const spoken = script.find((l) => l.id === id)!.spoken ?? script.find((l) => l.id === id)!.text ?? "";
+      // Letters of any alphabet, case aside (wordsOf() keeps a to z only, and the row is not in English).
+      const letters = (t: string) => t.toLowerCase().split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}]/gu, "")).filter(Boolean);
+      expect(letters(h.text), id).toEqual(letters(spoken));
+    }
+    // No hearing of an English model carries a language: the two ways are kept apart.
+    expect(Object.entries(heard).filter(([key, h]) => key.split(":").length === 2 && h.language).length).toBe(0);
   });
 });

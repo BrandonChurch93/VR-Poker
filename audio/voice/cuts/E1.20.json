@@ -1,0 +1,456 @@
+{
+ "id": "E1.20",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.E1.m02",
+ "take": "rest.E1.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[helpful, hushed] Yeah, the last guy touched the pot.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m02.take1.wav",
+  "start": 6.42,
+  "end": 8.72
+ },
+ "seconds": 2.3,
+ "words": {
+  "start": 0.141,
+  "end": 2.392
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "Y",
+   "start": 0.101,
+   "end": 0.262
+  },
+  {
+   "c": "e",
+   "start": 0.262,
+   "end": 0.282
+  },
+  {
+   "c": "a",
+   "start": 0.282,
+   "end": 0.323
+  },
+  {
+   "c": "h",
+   "start": 0.323,
+   "end": 0.343
+  },
+  {
+   "c": ",",
+   "start": 0.343,
+   "end": 0.343
+  },
+  {
+   "c": " ",
+   "start": 0.343,
+   "end": 0.706
+  },
+  {
+   "c": "t",
+   "start": 0.706,
+   "end": 0.726
+  },
+  {
+   "c": "h",
+   "start": 0.726,
+   "end": 0.767
+  },
+  {
+   "c": "e",
+   "start": 0.767,
+   "end": 0.787
+  },
+  {
+   "c": " ",
+   "start": 0.787,
+   "end": 0.868
+  },
+  {
+   "c": "l",
+   "start": 0.868,
+   "end": 0.968
+  },
+  {
+   "c": "a",
+   "start": 0.968,
+   "end": 1.009
+  },
+  {
+   "c": "s",
+   "start": 1.009,
+   "end": 1.069
+  },
+  {
+   "c": "t",
+   "start": 1.069,
+   "end": 1.089
+  },
+  {
+   "c": " ",
+   "start": 1.089,
+   "end": 1.17
+  },
+  {
+   "c": "g",
+   "start": 1.17,
+   "end": 1.231
+  },
+  {
+   "c": "u",
+   "start": 1.231,
+   "end": 1.251
+  },
+  {
+   "c": "y",
+   "start": 1.251,
+   "end": 1.271
+  },
+  {
+   "c": " ",
+   "start": 1.271,
+   "end": 1.392
+  },
+  {
+   "c": "t",
+   "start": 1.392,
+   "end": 1.453
+  },
+  {
+   "c": "o",
+   "start": 1.453,
+   "end": 1.473
+  },
+  {
+   "c": "u",
+   "start": 1.473,
+   "end": 1.513
+  },
+  {
+   "c": "c",
+   "start": 1.513,
+   "end": 1.554
+  },
+  {
+   "c": "h",
+   "start": 1.554,
+   "end": 1.574
+  },
+  {
+   "c": "e",
+   "start": 1.574,
+   "end": 1.594
+  },
+  {
+   "c": "d",
+   "start": 1.594,
+   "end": 1.614
+  },
+  {
+   "c": " ",
+   "start": 1.614,
+   "end": 1.675
+  },
+  {
+   "c": "t",
+   "start": 1.675,
+   "end": 1.695
+  },
+  {
+   "c": "h",
+   "start": 1.695,
+   "end": 1.715
+  },
+  {
+   "c": "e",
+   "start": 1.715,
+   "end": 1.735
+  },
+  {
+   "c": " ",
+   "start": 1.735,
+   "end": 1.796
+  },
+  {
+   "c": "p",
+   "start": 1.796,
+   "end": 1.957
+  },
+  {
+   "c": "o",
+   "start": 1.957,
+   "end": 2.058
+  },
+  {
+   "c": "t",
+   "start": 2.058,
+   "end": 2.078
+  },
+  {
+   "c": ".",
+   "start": 2.078,
+   "end": 2.078
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Yeah,",
+   "start": 0.101,
+   "end": 0.343
+  },
+  {
+   "w": "the",
+   "start": 0.706,
+   "end": 0.787
+  },
+  {
+   "w": "last",
+   "start": 0.868,
+   "end": 1.089
+  },
+  {
+   "w": "guy",
+   "start": 1.17,
+   "end": 1.271
+  },
+  {
+   "w": "touched",
+   "start": 1.392,
+   "end": 1.614
+  },
+  {
+   "w": "the",
+   "start": 1.675,
+   "end": 1.735
+  },
+  {
+   "w": "pot.",
+   "start": 1.796,
+   "end": 2.078
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f3978d798bcce44a",
+  "sound": {
+   "from": 0.03,
+   "to": 2.22
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "Yeah,",
+    "by": 0.04,
+    "timing": 0.141,
+    "tool": 0.101
+   },
+   "end": {
+    "w": "pot.",
+    "by": 0.303,
+    "timing": 2.381,
+    "tool": 2.078
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "pot."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.133,
+   "end": 0.141
+  },
+  {
+   "c": "Y",
+   "start": 0.141,
+   "end": 0.201
+  },
+  {
+   "c": "e",
+   "start": 0.201,
+   "end": 0.261
+  },
+  {
+   "c": "a",
+   "start": 0.261,
+   "end": 0.321
+  },
+  {
+   "c": "h",
+   "start": 0.321,
+   "end": 0.381
+  },
+  {
+   "c": ",",
+   "start": 0.381,
+   "end": 0.541
+  },
+  {
+   "c": " ",
+   "start": 0.541,
+   "end": 0.701
+  },
+  {
+   "c": "t",
+   "start": 0.701,
+   "end": 0.728
+  },
+  {
+   "c": "h",
+   "start": 0.728,
+   "end": 0.754
+  },
+  {
+   "c": "e",
+   "start": 0.754,
+   "end": 0.781
+  },
+  {
+   "c": " ",
+   "start": 0.781,
+   "end": 0.861
+  },
+  {
+   "c": "l",
+   "start": 0.861,
+   "end": 0.921
+  },
+  {
+   "c": "a",
+   "start": 0.921,
+   "end": 0.981
+  },
+  {
+   "c": "s",
+   "start": 0.981,
+   "end": 1.041
+  },
+  {
+   "c": "t",
+   "start": 1.041,
+   "end": 1.101
+  },
+  {
+   "c": " ",
+   "start": 1.101,
+   "end": 1.181
+  },
+  {
+   "c": "g",
+   "start": 1.181,
+   "end": 1.261
+  },
+  {
+   "c": "u",
+   "start": 1.261,
+   "end": 1.301
+  },
+  {
+   "c": "y",
+   "start": 1.301,
+   "end": 1.341
+  },
+  {
+   "c": " ",
+   "start": 1.341,
+   "end": 1.381
+  },
+  {
+   "c": "t",
+   "start": 1.381,
+   "end": 1.421
+  },
+  {
+   "c": "o",
+   "start": 1.421,
+   "end": 1.448
+  },
+  {
+   "c": "u",
+   "start": 1.448,
+   "end": 1.474
+  },
+  {
+   "c": "c",
+   "start": 1.474,
+   "end": 1.501
+  },
+  {
+   "c": "h",
+   "start": 1.501,
+   "end": 1.528
+  },
+  {
+   "c": "e",
+   "start": 1.528,
+   "end": 1.554
+  },
+  {
+   "c": "d",
+   "start": 1.554,
+   "end": 1.581
+  },
+  {
+   "c": " ",
+   "start": 1.581,
+   "end": 1.661
+  },
+  {
+   "c": "t",
+   "start": 1.661,
+   "end": 1.688
+  },
+  {
+   "c": "h",
+   "start": 1.688,
+   "end": 1.714
+  },
+  {
+   "c": "e",
+   "start": 1.714,
+   "end": 1.741
+  },
+  {
+   "c": " ",
+   "start": 1.741,
+   "end": 1.821
+  },
+  {
+   "c": "p",
+   "start": 1.821,
+   "end": 2.008
+  },
+  {
+   "c": "o",
+   "start": 2.008,
+   "end": 2.194
+  },
+  {
+   "c": "t",
+   "start": 2.194,
+   "end": 2.381
+  },
+  {
+   "c": ".",
+   "start": 2.381,
+   "end": 2.392
+  }
+ ]
+}

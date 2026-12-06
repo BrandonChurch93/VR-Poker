@@ -1,4 +1,6 @@
 # The free speech-to-text tool of kit/addenda/009, section 5 (M24). A tool of the build: nothing of it ships.
 # Pinned. Models: small.en (first hearing), medium.en (second hearing); CPU, int8; the audio one channel at 16 kHz.
+# A row that is not in English (pipeline/sound/row-languages.json; the lead's ruling B1368 (3), Dec 6, 2026): the model
+# `small` (Systran/faster-whisper-small, 99 languages and licence MIT as STATED by its page), its language handed over.
 faster-whisper==1.2.1
 ctranslate2==4.9.1

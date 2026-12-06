@@ -1,0 +1,20 @@
+{
+  "made": "Dec 5, 2026, 11:59 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "a07c8dc2bc442a44f062fec8a3b94cbbe52c06f5",
+  "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the house card at 3x, from the seat",
+  "tier": "rough",
+  "preset": "shop.lighter",
+  "takeSha256": "72aa9e8d8126ff06d3d75089f39eee72ef0d02a53eaaec51dbb59e07e48ad1f8"
+}

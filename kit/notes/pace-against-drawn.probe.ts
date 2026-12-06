@@ -144,7 +144,7 @@ it("the pace against what is drawn", async () => {
     // Each man on his seat, as his scene puts him (seatSal, seatVince, seatDonnie): till Dec 5, 6:55 AM MT this probe left
     // each man where his body's file has him (hips over 0, 0, facing +z), so every holdMm before that is from a hold point
     // in the file's frame, not the room's, and is not a distance a player sees. And Sal's giver of hand steps, as the page
-    // registers it (src/scenes/sal/built/index.ts), when the tree has one; none for Vince and Donnie on this tree.
+    // registers it (src/scenes/sal/built/index.ts), when the tree has one; Vince's and Donnie's below it.
     const cfg = n.engine.ctx.config;
     (await import("../src/scenes/sal/built/man")).seatSal(built.Sal as never, cfg);
     (await import("../src/scenes/vince/built/man")).seatVince(built.Vince as never, cfg);
@@ -153,6 +153,19 @@ it("the pace against what is drawn", async () => {
     if (process.env.GIVERS !== "none") {
       const salSteps = await import("../src/scenes/sal/built/handsteps").catch(() => null);
       if (salSteps) { unregister.push(salSteps.registerSalHandSteps(built.Sal as never, cfg)); if (!givers.includes("Sal")) givers.push("Sal"); }
+      // Vince's and Donnie's givers (their reach to their stacks and cards, the men's 4f81dcf1), as the page registers
+      // them (src/scenes/vince/built/index.ts, src/scenes/donnie/built/index.ts), when the tree has them. Till
+      // Dec 5, 10:45 AM MT this probe registered Sal's giver only, so every count of Vince's and Donnie's moves
+      // read on a tree with their giver before then was read with no giver of theirs.
+      const reachOf = await import("../src/scenes/men/reach").catch(() => null);
+      if (reachOf) {
+        const vince = (await import("../src/scenes/vince/built/man")) as unknown as { reachVince?: (man: never, c: typeof cfg) => Parameters<typeof reachOf.registerReach>[0] | null };
+        const donnie = (await import("../src/scenes/donnie/built/man")) as unknown as { reachDonnie?: (man: never, c: typeof cfg) => Parameters<typeof reachOf.registerReach>[0] | null };
+        const rv = vince.reachVince?.(built.Vince as never, cfg) ?? null;
+        if (rv) { unregister.push(reachOf.registerReach(rv)); if (!givers.includes("Vince")) givers.push("Vince"); }
+        const rd = donnie.reachDonnie?.(built.Donnie as never, cfg) ?? null;
+        if (rd) { unregister.push(reachOf.registerReach(rd)); if (!givers.includes("Donnie")) givers.push("Donnie"); }
+      }
     }
     const before: Partial<Record<Man, { key: string; action: string; performance: string; q: Float64Array }>> = {};
     let wait: Wait | null = null;

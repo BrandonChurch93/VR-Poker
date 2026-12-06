@@ -35,9 +35,9 @@ const LONG = 600_000;
 // 1,869, at ticks 4,066 F1.31 Donnie, 9,244 D1.r03 Sal, 55,576 D2.r04 Vince; nothing else). These three read so
 // only on a tree that holds cb7d7f69: on agent/rough-bodies alone, which does not, this test reads the old three.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
-  2: { chain: "ef3ac5353cd495b4", lastTick: 67059 },
-  1987: { chain: "717e881280732330", lastTick: 113921 },
-  3: { chain: "f94a8bc23542f4bf", lastTick: 96524 },
+  2: { chain: "e2a102439332e890", lastTick: 67059 },
+  1987: { chain: "17f7f3c7b2c59215", lastTick: 113921 },
+  3: { chain: "661d1469c24b88b1", lastTick: 96524 },
 };
 const ON = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
 // The key false is named too, so that the nights of "today" stay today's when the join turns the key in the config.
