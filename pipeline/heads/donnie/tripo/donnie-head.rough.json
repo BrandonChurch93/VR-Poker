@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3579776,
- "sha256": "41cea8e08ba3165458e14bf02a7bd87efee677f7b577827c7806d437ee1724d9",
+ "bytes": 3579640,
+ "sha256": "d7c1c074c33b903a3bfa5b601e97f2314010c5d31e3d5a1e3339b1c839b94b49",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -1634,7 +1634,8 @@
   "lipsPointAfterLipSplit",
   "hairTipsAndCornerA11",
   "swatchForTheMouthsFit",
-  "neckPaintFeather12"
+  "neckPaintFeather12",
+  "hairNormalsG4"
  ],
  "noseShut": {
   "tool": "nose_shut.py",
@@ -6624,6 +6625,104 @@
    "most": 0,
    "over2": 0
   },
+  "file": "donnie-head.rough.glb"
+ },
+ "hairNormalsG4": {
+  "tool": "pipeline/heads/donnie/tripo/hair_normals_in.py",
+  "glb": "donnie-head.rough.glb",
+  "sha256Before": "41cea8e08ba3165458e14bf02a7bd87efee677f7b577827c7806d437ee1724d9",
+  "sha256After": "d7c1c074c33b903a3bfa5b601e97f2314010c5d31e3d5a1e3339b1c839b94b49",
+  "bytesAfter": 3579640,
+  "normalsPatch": {
+   "file": "donnie_rough_normals.g2.on7b5cb475.patch.npz",
+   "sha256": "aec369fa96069d5e2d38a69678c3fc0a4cd0c57d7d1bb122526e0b780850c1d5",
+   "points": [
+    4314,
+    4329,
+    4371
+   ],
+   "was": [
+    [
+     0.4178,
+     0.4847,
+     0.7684
+    ],
+    [
+     0.4258,
+     0.1495,
+     0.8924
+    ],
+    [
+     0.4792,
+     -0.1712,
+     0.8608
+    ]
+   ],
+   "to": [
+    [
+     0.5468,
+     0.5778,
+     0.606
+    ],
+    [
+     0.4472,
+     0.2644,
+     0.8544
+    ],
+    [
+     0.5601,
+     0.5399,
+     0.6283
+    ]
+   ],
+   "rowsThatUseThem": [
+    10426,
+    10450,
+    10452,
+    10455,
+    10481,
+    10563,
+    10564,
+    10565,
+    10586,
+    10601,
+    10602,
+    10627,
+    10641,
+    10643,
+    11668,
+    11712,
+    11889,
+    11890
+   ],
+   "normalsThatDiffer": 3
+  },
+  "texelsPatch": {
+   "file": "donnie_rough_ntex.g4.on7b5cb475.patch.npz",
+   "sha256": "aa895887f1fae7804c1d600cb7b29076d202cf163e9cffe8545666b4db754e01",
+   "texels": 89,
+   "box": [
+    367,
+    838,
+    388,
+    846
+   ],
+   "normalPictureTexelsThatDiffer": 89,
+   "underATriangleThatIsNotHair": 0,
+   "pictureBytes": [
+    882611,
+    882473
+   ]
+  },
+  "theSameAsBefore": {
+   "P": true,
+   "T": true,
+   "UV": true,
+   "C": true,
+   "S": true,
+   "SN": true
+  },
+  "marks": "own:0,lining0:7519,laid:7549,lining:7632,bag:8721,hair:9163",
   "file": "donnie-head.rough.glb"
  }
 }
