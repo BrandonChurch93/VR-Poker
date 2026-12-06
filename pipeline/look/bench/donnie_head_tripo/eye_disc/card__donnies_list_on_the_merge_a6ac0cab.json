@@ -1,0 +1,303 @@
+{
+ "what": "the card read on the scratch merge a6ac0cab of the heads' tip 219d1e6a and Donnie's head's tip cde5065d (local only), the rough tier, the joiner's reader (glmem.mjs --all): Donnie's own pictures with name, size, levels and MB; the shapes' pictures; the owners' sums; the whole",
+ "tool": "pipeline/heads/donnie/tripo/card_list.py",
+ "mergeCommit": "a6ac0cabd4942a680ccac0d0699bd2fdc1fa7576",
+ "headFiles": {
+  "film": {
+   "sha256": "091e628e9d0c2a7183f78a72559ab5ae2fa5b83bb1a9d9ab4dcd0b6c57c13f92",
+   "bytes": 9884164
+  },
+  "rough": {
+   "sha256": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a",
+   "bytes": 3417676
+  }
+ },
+ "budgetMb": 256,
+ "wholeMb": 275.72,
+ "texturesMb": 222.99,
+ "renderbuffersMb": 45.7,
+ "hookError": null,
+ "unknownFormats": [],
+ "donniesPictures": [
+  {
+   "name": "",
+   "size": "6664x1x57",
+   "levels": 1,
+   "mb": 5.8,
+   "format": "0x8814",
+   "source": "",
+   "drawn": true,
+   "where": "morph-target texture of donnie.built/head: 6664 corners x 1 kinds of data, 57 targets (matched by its size)"
+  },
+  {
+   "name": "donnie_clay_face-colour.rough",
+   "size": "1024x1024",
+   "levels": 11,
+   "mb": 5.33,
+   "format": "0x8c43",
+   "source": "ImageBitmap",
+   "drawn": true,
+   "where": "/donnie.built/Scene/donnie_skeleton/root/hips/spine_1/spine_2/chest/neck/head/donnie_head_mount/Scene/donnie_head/head donnie_clay_face.map"
+  },
+  {
+   "name": "donnie_clay_face-normal.rough",
+   "size": "1024x1024",
+   "levels": 11,
+   "mb": 5.33,
+   "format": "0x8058",
+   "source": "ImageBitmap",
+   "drawn": true,
+   "where": "/donnie.built/Scene/donnie_skeleton/root/hips/spine_1/spine_2/chest/neck/head/donnie_head_mount/Scene/donnie_head/head donnie_clay_face.normalMap"
+  },
+  {
+   "name": "world.layer.satin.512",
+   "size": "512x512",
+   "levels": 10,
+   "mb": 1.33,
+   "format": "0x8058",
+   "source": "Uint8Array",
+   "drawn": true,
+   "where": "/donnie.built/Scene/donnie_skeleton/donnie_sleeves donnie.built.satin uniform wLayer"
+  },
+  {
+   "name": "",
+   "size": "868x1x15",
+   "levels": 1,
+   "mb": 0.2,
+   "format": "0x8814",
+   "source": "",
+   "drawn": true,
+   "where": "morph-target texture of donnie.built/mouth: 868 corners x 1 kinds of data, 15 targets (matched by its size)"
+  },
+  {
+   "name": "",
+   "size": "16x16",
+   "levels": 1,
+   "mb": 0,
+   "format": "0x8814",
+   "source": "Float32Array",
+   "drawn": true,
+   "where": "bone texture of the skeleton of donnie.built/donnie_body (51 bones)"
+  }
+ ],
+ "donniesSumMb": {
+  "owner": "Donnie",
+  "textures": 6,
+  "mb": 18
+ },
+ "byOwner": [
+  {
+   "owner": "table",
+   "textures": 85,
+   "mb": 70.54
+  },
+  {
+   "owner": "Sal",
+   "textures": 10,
+   "mb": 37.24
+  },
+  {
+   "owner": "hands",
+   "textures": 13,
+   "mb": 30.4
+  },
+  {
+   "owner": "room",
+   "textures": 9,
+   "mb": 23.29
+  },
+  {
+   "owner": "Vince",
+   "textures": 7,
+   "mb": 20.24
+  },
+  {
+   "owner": "Donnie",
+   "textures": 6,
+   "mb": 18
+  },
+  {
+   "owner": "the frame's own",
+   "textures": 2,
+   "mb": 8
+  },
+  {
+   "owner": "not met by the walk",
+   "textures": 6,
+   "mb": 7.03
+  },
+  {
+   "owner": "the page's words",
+   "textures": 3,
+   "mb": 6
+  },
+  {
+   "owner": "smoke",
+   "textures": 1,
+   "mb": 1.33
+  },
+  {
+   "owner": "shop",
+   "textures": 3,
+   "mb": 0.91
+  }
+ ],
+ "morphShapes": [
+  {
+   "owner": "Sal",
+   "shape": "sal.built/head",
+   "w": 6975,
+   "h": 1,
+   "d": 68,
+   "corners": 6975,
+   "kinds": 1,
+   "visible": true
+  },
+  {
+   "owner": "Vince",
+   "shape": "vince.built/head",
+   "w": 7298,
+   "h": 1,
+   "d": 68,
+   "corners": 7298,
+   "kinds": 1,
+   "visible": true
+  },
+  {
+   "owner": "Donnie",
+   "shape": "donnie.built/head",
+   "w": 6664,
+   "h": 1,
+   "d": 57,
+   "corners": 6664,
+   "kinds": 1,
+   "visible": true
+  },
+  {
+   "owner": "Donnie",
+   "shape": "donnie.built/mouth",
+   "w": 868,
+   "h": 1,
+   "d": 15,
+   "corners": 868,
+   "kinds": 1,
+   "visible": true
+  }
+ ],
+ "notMet": [
+  {
+   "mb": 7.03,
+   "size": "1280x720",
+   "format": "0x881a",
+   "levels": 1,
+   "target": true,
+   "attachment": "0x8ce0",
+   "source": "empty",
+   "madeAt": [
+    "at P.<computed> [as createTexture] (<anonymous>:9:140)",
+    "assets/index-v6JQ8k9E.js:4096:43025  CubeRenderTarget===!0,d=l.length>1;if(d||(c.__webglTexture===void 0&&(c.__webglTexture=e.createTexture()),c.__version=i.version,o.memory.textures++),u){s.__webglFramebuffer=[];for(let t=0;t<6;t++)if(i.mipmaps&&i.mipmaps.length>0){s.__webglF",
+    "assets/index-v6JQ8k9E.js:4120:48121  rt(L),U.scissor(ee),U.setScissorTest(te),F=-1;return}if(o.__webglFramebuffer===void 0)Ae.setupRenderTarget(e);else if(o.__hasExternalTextures)Ae.rebindTextures(e,ke.get(e.texture).__webglTexture,ke.get(e.depthTexture).__webglTexture);else i",
+    "assets/index-v6JQ8k9E.js:4163:2938  f(a)this.sum&&=(this.sum.dispose(),null),e.beforeSample?.({index:0,count:1,shutter:0}),t.setRenderTarget(o),t.autoClear=!0,t.render(r,n),v=o.texture;else{let a=this.sumTarget();t.setRenderTarget(a),t.setClearColor(0,0),t.clear(!0,!1,!1);for",
+    "assets/index-v6JQ8k9E.js:4428:4012  );let v=a.paint(p),y=Math.max(0,Math.floor(l.tick/D(t)));s.setSize(u,d),o.info.reset(),s.render({scene:a.scene,camera:a.camera,samples:h,msaaSamples:g,grade:fe(),lens:m?r.lens:RD(l,r.lens),rotate:[Zf(l.seed,31,y),Zf(l.seed,32,y),Zf(l.seed,3",
+    "assets/index-v6JQ8k9E.js:4428:4944  floor(i)+1<=x.ticks?SL(x,Math.floor(i)+1):null,o=x?_L(x,Math.floor(i)):b?.wristsBefore();me({...f,next:r,frame:n,wristsBefore:o},a);return}let p=g;if(!p)throw Error(`The scene is not loaded yet: wait for vrPoker.ready.`);let h=y??v.asTake(m",
+    "assets/index-v6JQ8k9E.js:4428:10041  [o]&&o!==`eyes`&&(DL(`view ${String(n)} does not exist; drew room.v1.`),o=`room.v1`),h=o,ge(_e(),o===`eyes`?null:o),e.canvas.toDataURL(`image/png`)},png:()=>e.canvas.toDataURL(`image/png`),setCamera:(t,r,i)=>(ie=t&&r?{place:[...t],aim:[...r",
+    "at eval (eval at evaluate (:370:30), <anonymous>:5:7)"
+   ]
+  },
+  {
+   "mb": 0,
+   "size": "16x16",
+   "format": "0x822f",
+   "levels": 1,
+   "target": false,
+   "attachment": null,
+   "source": "Uint16Array",
+   "madeAt": [
+    "at P.<computed> [as createTexture] (<anonymous>:9:140)",
+    "assets/index-v6JQ8k9E.js:4096:25652  oid 0&&(a={},m.set(i,a));let s=M(n);if(s!==t.__cacheKey){a[s]===void 0&&(a[s]={texture:e.createTexture(),usedTimes:0},o.memory.textures++,r=!0),a[s].usedTimes++;let i=a[t.__cacheKey];i!==void 0&&(a[t.__cacheKey].usedTimes--,i.usedTimes===0&",
+    "assets/index-v6JQ8k9E.js:4096:27152  ompressedArrayTexture)&&(c=e.TEXTURE_2D_ARRAY),o.isData3DTexture&&(c=e.TEXTURE_3D);let l=te(t,o),u=o.source;n.bindTexture(c,t.__webglTexture,e.TEXTURE0+s);let d=r.get(u);if(u.version!==d.__version||l===!0){if(n.activeTexture(e.TEXTURE0+s),!",
+    "assets/index-v6JQ8k9E.js:4096:23480  lete===!1)Vt(`WebGLRenderer: Texture marked for update but image is incomplete`);else if(re(a,t,i))return}else t.isExternalTexture&&(a.__webglTexture=t.sourceTexture?t.sourceTexture:null);n.bindTexture(e.TEXTURE_2D,a.__webglTexture,e.TEXTUR",
+    "assets/index-v6JQ8k9E.js:4009:4988  ==e.SAMPLER_2D_SHADOW?(vu.compareFunction=n.isReversedDepthBuffer()?518:515,a=vu):a=_u,n.setTexture2D(t||a,i)}function qu(e,t,n){let r=this.cache,i=n.allocateTextureUnit();r[0]!==i&&(e.uniform1i(this.addr,i),r[0]=i),n.setTexture3D(t||bu,i)}",
+    "assets/index-v6JQ8k9E.js:4009:9446  ad(e,t,n,r){for(let i=0,a=t.length;i!==a;++i){let a=t[i],o=n[a.id];o.needsUpdate!==!1&&a.setValue(e,o.value,r)}}static seqWithValue(e,t){let n=[];for(let r=0,i=e.length;r!==i;++r){let i=e[r];i.id in t&&n.push(i)}return n}};function wd(e,t,n",
+    "assets/index-v6JQ8k9E.js:4120:45841  A.probesMax.value.copy(e.boundingBox.max),A.probesResolution.value.copy(e.resolution)}Cd.upload(H,vt(y),A,Ae)}if(r.isShaderMaterial&&r.uniformsNeedUpdate===!0&&(Cd.upload(H,vt(y),A,Ae),r.uniformsNeedUpdate=!1),r.isSpriteMaterial&&k.setValue",
+    "assets/index-v6JQ8k9E.js:4120:29752  tion(e,t,n,r,i,a){t===null&&(t=ge);let o=i.isMesh&&i.matrixWorld.determinantAffine()<0,s=xt(e,t,n,r,i);U.setMaterial(r,o);let c=n.index,l=1;if(r.wireframe===!0){if(c=Ie.getWireframeAttribute(n),c===void 0)return;l=2}let u=n.drawRange,d=n.at"
+   ]
+  },
+  {
+   "mb": 0,
+   "size": "1x1 x6",
+   "format": "0x1908",
+   "levels": 1,
+   "target": false,
+   "attachment": null,
+   "source": "Uint8Array",
+   "madeAt": [
+    "at P.<computed> [as createTexture] (<anonymous>:9:140)",
+    "assets/index-v6JQ8k9E.js:4096:8839  fromArray(ee),ne=new Bn().fromArray(te);function re(t,n,r,i){let a=new Uint8Array(4),o=e.createTexture();e.bindTexture(t,o),e.texParameteri(t,e.TEXTURE_MIN_FILTER,e.NEAREST),e.texParameteri(t,e.TEXTURE_MAG_FILTER,e.NEAREST);for(let o=0;o<r;",
+    "assets/index-v6JQ8k9E.js:4096:9239  ;return o}let z={};z[e.TEXTURE_2D]=re(e.TEXTURE_2D,e.TEXTURE_2D,1),z[e.TEXTURE_CUBE_MAP]=re(e.TEXTURE_CUBE_MAP,e.TEXTURE_CUBE_MAP_POSITIVE_X,6),z[e.TEXTURE_2D_ARRAY]=re(e.TEXTURE_2D_ARRAY,e.TEXTURE_2D_ARRAY,1,1),z[e.TEXTURE_3D]=re(e.TEXTURE",
+    "assets/index-v6JQ8k9E.js:4120:25013  ,Je,Ye,Xe,Ze;function Qe(){Ee=new cu(H),Ee.init(),Ye=new Pf(H,Ee),De=new Rl(H,Ee,e,Ye),U=new Mf(H,Ee),De.reversedDepthBuffer&&d&&U.buffers.depth.setReversed(!0),k=H.createFramebuffer(),A=H.createFramebuffer(),j=H.createFramebuffer(),Oe=new ",
+    "assets/index-v6JQ8k9E.js:4120:25647  s=De,E.extensions=Ee,E.properties=ke,E.renderLists=Be,E.shadowMap=Ue,E.state=U,E.info=Oe}Qe(),h!==1009&&(T=new gu(h,t.width,t.height,o,r,i));let $e=new zf(E,H,Ee,p);this.xr=$e,this.getContext=function(){return H},this.getContextAttributes=f",
+    "assets/index-v6JQ8k9E.js:4428:1008  awingBuffer:!0,powerPreference:`high-performance`});if(!a)throw Error(`no-webgl2`);let o=new qf({canvas:e.canvas,context:a});o.setPixelRatio(1),o.setSize(e.width,e.height,!1),o.outputColorSpace=Et,o.shadowMap.enabled=!0,o.shadowMap.type=1,o",
+    "assets/index-v6JQ8k9E.js:4428:19529  take_keys`};default:return null}},pR=document.getElementById(`view`),mR=!1,hR=()=>{let t=OL({canvas:pR,mode:aR,tier:oR,seed:cR,seedNamed:iR.seed!==null,presetNamed:iR.presetNamed,cards:iR.cards,line:iR.line,gag:iR.gag,preset:sR,width:iR.wid",
+    "assets/index-v6JQ8k9E.js:4429:1884  );if(b2.mustFail(e))throw e.state===`cannot-decode`?WL():UL(),new g2(e);gR()}let t;try{t=hR()}catch(e){throw e instanceof Error&&e.message===`no-webgl2`&&HL(),e}return await t.ready,t},vR=t=>{let n=ZL(location.search,iR.line,e=>ch.get(e)?.s"
+   ]
+  },
+  {
+   "mb": 0,
+   "size": "1x1",
+   "format": "0x1908",
+   "levels": 1,
+   "target": false,
+   "attachment": null,
+   "source": "Uint8Array",
+   "madeAt": [
+    "at P.<computed> [as createTexture] (<anonymous>:9:140)",
+    "assets/index-v6JQ8k9E.js:4096:8839  fromArray(ee),ne=new Bn().fromArray(te);function re(t,n,r,i){let a=new Uint8Array(4),o=e.createTexture();e.bindTexture(t,o),e.texParameteri(t,e.TEXTURE_MIN_FILTER,e.NEAREST),e.texParameteri(t,e.TEXTURE_MAG_FILTER,e.NEAREST);for(let o=0;o<r;",
+    "assets/index-v6JQ8k9E.js:4096:9185  exImage2D(n+o,0,e.RGBA,1,1,0,e.RGBA,e.UNSIGNED_BYTE,a);return o}let z={};z[e.TEXTURE_2D]=re(e.TEXTURE_2D,e.TEXTURE_2D,1),z[e.TEXTURE_CUBE_MAP]=re(e.TEXTURE_CUBE_MAP,e.TEXTURE_CUBE_MAP_POSITIVE_X,6),z[e.TEXTURE_2D_ARRAY]=re(e.TEXTURE_2D_ARRA",
+    "assets/index-v6JQ8k9E.js:4120:25013  ,Je,Ye,Xe,Ze;function Qe(){Ee=new cu(H),Ee.init(),Ye=new Pf(H,Ee),De=new Rl(H,Ee,e,Ye),U=new Mf(H,Ee),De.reversedDepthBuffer&&d&&U.buffers.depth.setReversed(!0),k=H.createFramebuffer(),A=H.createFramebuffer(),j=H.createFramebuffer(),Oe=new ",
+    "assets/index-v6JQ8k9E.js:4120:25647  s=De,E.extensions=Ee,E.properties=ke,E.renderLists=Be,E.shadowMap=Ue,E.state=U,E.info=Oe}Qe(),h!==1009&&(T=new gu(h,t.width,t.height,o,r,i));let $e=new zf(E,H,Ee,p);this.xr=$e,this.getContext=function(){return H},this.getContextAttributes=f",
+    "assets/index-v6JQ8k9E.js:4428:1008  awingBuffer:!0,powerPreference:`high-performance`});if(!a)throw Error(`no-webgl2`);let o=new qf({canvas:e.canvas,context:a});o.setPixelRatio(1),o.setSize(e.width,e.height,!1),o.outputColorSpace=Et,o.shadowMap.enabled=!0,o.shadowMap.type=1,o",
+    "assets/index-v6JQ8k9E.js:4428:19529  take_keys`};default:return null}},pR=document.getElementById(`view`),mR=!1,hR=()=>{let t=OL({canvas:pR,mode:aR,tier:oR,seed:cR,seedNamed:iR.seed!==null,presetNamed:iR.presetNamed,cards:iR.cards,line:iR.line,gag:iR.gag,preset:sR,width:iR.wid",
+    "assets/index-v6JQ8k9E.js:4429:1884  );if(b2.mustFail(e))throw e.state===`cannot-decode`?WL():UL(),new g2(e);gR()}let t;try{t=hR()}catch(e){throw e instanceof Error&&e.message===`no-webgl2`&&HL(),e}return await t.ready,t},vR=t=>{let n=ZL(location.search,iR.line,e=>ch.get(e)?.s"
+   ]
+  },
+  {
+   "mb": 0,
+   "size": "1x1",
+   "format": "0x1908",
+   "levels": 1,
+   "target": false,
+   "attachment": null,
+   "source": "3d",
+   "madeAt": [
+    "at P.<computed> [as createTexture] (<anonymous>:9:140)",
+    "assets/index-v6JQ8k9E.js:4096:8839  fromArray(ee),ne=new Bn().fromArray(te);function re(t,n,r,i){let a=new Uint8Array(4),o=e.createTexture();e.bindTexture(t,o),e.texParameteri(t,e.TEXTURE_MIN_FILTER,e.NEAREST),e.texParameteri(t,e.TEXTURE_MAG_FILTER,e.NEAREST);for(let o=0;o<r;",
+    "assets/index-v6JQ8k9E.js:4096:9316  E_CUBE_MAP]=re(e.TEXTURE_CUBE_MAP,e.TEXTURE_CUBE_MAP_POSITIVE_X,6),z[e.TEXTURE_2D_ARRAY]=re(e.TEXTURE_2D_ARRAY,e.TEXTURE_2D_ARRAY,1,1),z[e.TEXTURE_3D]=re(e.TEXTURE_3D,e.TEXTURE_3D,1,1),a.setClear(0,0,0,1),o.setClear(1),s.setClear(0),B(e.DEP",
+    "assets/index-v6JQ8k9E.js:4120:25013  ,Je,Ye,Xe,Ze;function Qe(){Ee=new cu(H),Ee.init(),Ye=new Pf(H,Ee),De=new Rl(H,Ee,e,Ye),U=new Mf(H,Ee),De.reversedDepthBuffer&&d&&U.buffers.depth.setReversed(!0),k=H.createFramebuffer(),A=H.createFramebuffer(),j=H.createFramebuffer(),Oe=new ",
+    "assets/index-v6JQ8k9E.js:4120:25647  s=De,E.extensions=Ee,E.properties=ke,E.renderLists=Be,E.shadowMap=Ue,E.state=U,E.info=Oe}Qe(),h!==1009&&(T=new gu(h,t.width,t.height,o,r,i));let $e=new zf(E,H,Ee,p);this.xr=$e,this.getContext=function(){return H},this.getContextAttributes=f",
+    "assets/index-v6JQ8k9E.js:4428:1008  awingBuffer:!0,powerPreference:`high-performance`});if(!a)throw Error(`no-webgl2`);let o=new qf({canvas:e.canvas,context:a});o.setPixelRatio(1),o.setSize(e.width,e.height,!1),o.outputColorSpace=Et,o.shadowMap.enabled=!0,o.shadowMap.type=1,o",
+    "assets/index-v6JQ8k9E.js:4428:19529  take_keys`};default:return null}},pR=document.getElementById(`view`),mR=!1,hR=()=>{let t=OL({canvas:pR,mode:aR,tier:oR,seed:cR,seedNamed:iR.seed!==null,presetNamed:iR.presetNamed,cards:iR.cards,line:iR.line,gag:iR.gag,preset:sR,width:iR.wid",
+    "assets/index-v6JQ8k9E.js:4429:1884  );if(b2.mustFail(e))throw e.state===`cannot-decode`?WL():UL(),new g2(e);gR()}let t;try{t=hR()}catch(e){throw e instanceof Error&&e.message===`no-webgl2`&&HL(),e}return await t.ready,t},vR=t=>{let n=ZL(location.search,iR.line,e=>ch.get(e)?.s"
+   ]
+  },
+  {
+   "mb": 0,
+   "size": "1x1",
+   "format": "0x1908",
+   "levels": 1,
+   "target": false,
+   "attachment": null,
+   "source": "3d",
+   "madeAt": [
+    "at P.<computed> [as createTexture] (<anonymous>:9:140)",
+    "assets/index-v6JQ8k9E.js:4096:8839  fromArray(ee),ne=new Bn().fromArray(te);function re(t,n,r,i){let a=new Uint8Array(4),o=e.createTexture();e.bindTexture(t,o),e.texParameteri(t,e.TEXTURE_MIN_FILTER,e.NEAREST),e.texParameteri(t,e.TEXTURE_MAG_FILTER,e.NEAREST);for(let o=0;o<r;",
+    "assets/index-v6JQ8k9E.js:4096:9378  X,6),z[e.TEXTURE_2D_ARRAY]=re(e.TEXTURE_2D_ARRAY,e.TEXTURE_2D_ARRAY,1,1),z[e.TEXTURE_3D]=re(e.TEXTURE_3D,e.TEXTURE_3D,1,1),a.setClear(0,0,0,1),o.setClear(1),s.setClear(0),B(e.DEPTH_TEST),o.setFunc(3),de(!1),fe(1),B(e.CULL_FACE),le(0);functi",
+    "assets/index-v6JQ8k9E.js:4120:25013  ,Je,Ye,Xe,Ze;function Qe(){Ee=new cu(H),Ee.init(),Ye=new Pf(H,Ee),De=new Rl(H,Ee,e,Ye),U=new Mf(H,Ee),De.reversedDepthBuffer&&d&&U.buffers.depth.setReversed(!0),k=H.createFramebuffer(),A=H.createFramebuffer(),j=H.createFramebuffer(),Oe=new ",
+    "assets/index-v6JQ8k9E.js:4120:25647  s=De,E.extensions=Ee,E.properties=ke,E.renderLists=Be,E.shadowMap=Ue,E.state=U,E.info=Oe}Qe(),h!==1009&&(T=new gu(h,t.width,t.height,o,r,i));let $e=new zf(E,H,Ee,p);this.xr=$e,this.getContext=function(){return H},this.getContextAttributes=f",
+    "assets/index-v6JQ8k9E.js:4428:1008  awingBuffer:!0,powerPreference:`high-performance`});if(!a)throw Error(`no-webgl2`);let o=new qf({canvas:e.canvas,context:a});o.setPixelRatio(1),o.setSize(e.width,e.height,!1),o.outputColorSpace=Et,o.shadowMap.enabled=!0,o.shadowMap.type=1,o",
+    "assets/index-v6JQ8k9E.js:4428:19529  take_keys`};default:return null}},pR=document.getElementById(`view`),mR=!1,hR=()=>{let t=OL({canvas:pR,mode:aR,tier:oR,seed:cR,seedNamed:iR.seed!==null,presetNamed:iR.presetNamed,cards:iR.cards,line:iR.line,gag:iR.gag,preset:sR,width:iR.wid",
+    "assets/index-v6JQ8k9E.js:4429:1884  );if(b2.mustFail(e))throw e.state===`cannot-decode`?WL():UL(),new g2(e);gR()}let t;try{t=hR()}catch(e){throw e instanceof Error&&e.message===`no-webgl2`&&HL(),e}return await t.ready,t},vR=t=>{let n=ZL(location.search,iR.line,e=>ch.get(e)?.s"
+   ]
+  }
+ ]
+}
