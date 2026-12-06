@@ -1,0 +1,102 @@
+{
+  "task": "B1615 (5) Donnie neck step mend + neck vs chin Lab at rest/You/Sal on both tiers",
+  "sheet": "pipeline/look/bench/b1615_donnie_neckstep.jpg",
+  "baseCommit": "74bc8cb41",
+  "salHeadCommit": "2ee45f78f (Merge 20, Sal 3494c34b89)",
+  "donnieHeadCommit": "8e004e3f1 (Merge 15, Donnie 86a2d7839)",
+  "vinceHeadCommit": "b7c5a2abd tree",
+  "DONNIE_NECK_FILL_STRENGTH": 0.4,
+  "neckColourSource": "Body file's donnie_clay_skin material graded by MEN_BODY_SKIN_GRADE.donnie (matching MEN_SKIN_GRADE.donnie on head) plus lamp-scaled shadow fill bsDonnieNeck in lights.ts.",
+  "results": {
+    "rough_rest": {
+      "chinLab": [
+        63.7,
+        25.5,
+        30.1
+      ],
+      "neckLab": [
+        55.3,
+        22.5,
+        29.2
+      ],
+      "dL_neck_minus_chin": -8.4,
+      "chinPx": 13099,
+      "neckPx": 11893
+    },
+    "rough_You": {
+      "chinLab": [
+        65.1,
+        23.6,
+        29.2
+      ],
+      "neckLab": [
+        55.5,
+        23.1,
+        29.5
+      ],
+      "dL_neck_minus_chin": -9.6,
+      "chinPx": 11528,
+      "neckPx": 11716
+    },
+    "rough_Sal": {
+      "chinLab": [
+        64.3,
+        23.4,
+        29.8
+      ],
+      "neckLab": [
+        55.1,
+        24.6,
+        29.6
+      ],
+      "dL_neck_minus_chin": -9.2,
+      "chinPx": 15845,
+      "neckPx": 11529
+    },
+    "film_rest": {
+      "chinLab": [
+        63.7,
+        25.6,
+        30.1
+      ],
+      "neckLab": [
+        56.2,
+        22.7,
+        29.4
+      ],
+      "dL_neck_minus_chin": -7.5,
+      "chinPx": 13257,
+      "neckPx": 11785
+    },
+    "film_You": {
+      "chinLab": [
+        64.5,
+        23.6,
+        29.2
+      ],
+      "neckLab": [
+        55.5,
+        24.0,
+        29.7
+      ],
+      "dL_neck_minus_chin": -9.0,
+      "chinPx": 11702,
+      "neckPx": 11816
+    },
+    "film_Sal": {
+      "chinLab": [
+        64.3,
+        23.3,
+        29.8
+      ],
+      "neckLab": [
+        55.5,
+        24.9,
+        29.9
+      ],
+      "dL_neck_minus_chin": -8.8,
+      "chinPx": 15969,
+      "neckPx": 11571
+    }
+  }
+}
