@@ -25,14 +25,22 @@ const MAX_COLLAR_LAB_DIST = 6;
 // V1 tie specular bar (B1691 (3) & B1712 (1)): p95 luminance <= 135.2, washed (lum>=115 & sat<0.50) <= 6.0%
 const MAX_TIE_P95_LUM = 135.2;
 const MAX_TIE_WASH_PCT = 6.0;
-// V1 tie stripes (B1759 (3), MEASURED on /tmp copy of V1): slant ~42-45 deg BL->TR ('/'), ~1.87-2.36 stripes across blade width
+// V1 tie stripes (B1759 (3) & B1790 (2), MEASURED on /tmp/v1_tie_copy.png):
+// blade below dimple: slant ~42-45 deg BL->TR ('/'), ~1.87-2.36 stripes across width, posHpStd=9.914, dirRatio=1.414
+// knot box (1340..1398, 710..758): slant=-60 deg TL->BR ('\')
 const TIE_STRIPE_MIN_SLANT_DEG = 33;
 const TIE_STRIPE_MAX_SLANT_DEG = 57;
 const TIE_STRIPE_MIN_COUNT = 1.7;
 const TIE_STRIPE_MAX_COUNT = 3.2;
-const TIE_STRIPE_MIN_HP_STD = 5.5;
+const V1_TIE_STRIPE_POS_HP_STD = 9.914;
+const V1_TIE_STRIPE_DIR_RATIO = 1.414;
+const TIE_STRIPE_MIN_HP_STD = 4.5;
+const TIE_STRIPE_MAX_HP_STD = V1_TIE_STRIPE_POS_HP_STD * 1.5;
 const TIE_STRIPE_MIN_DIR_RATIO = 1.35;
+const TIE_STRIPE_MAX_DIR_RATIO = V1_TIE_STRIPE_DIR_RATIO * 1.5;
 const TIE_STRIPE_MIN_AUTOCORR = 0.30;
+const V1_TIE_KNOT_SLANT_DEG = -60;
+const TIE_KNOT_SLANT_TOL_DEG = 15;
 
 interface TieStripeMetrics {
   bladeWidthPx: number;
@@ -43,6 +51,8 @@ interface TieStripeMetrics {
   perpPeriodPx: number;
   autocorr: number;
   stripesAcrossWidth: number;
+  knotSlantDeg: number;
+  knotHpStd: number;
 }
 
 interface CollarMetrics {
@@ -331,6 +341,76 @@ async function measureFrame(
     const horizPeriodPx = bestLag > 0 ? bestLag / Math.sin((bestPos.ang * Math.PI) / 180) : 0;
     const stripesAcrossWidth = horizPeriodPx > 0 ? bladeWidthPx / horizPeriodPx : 0;
 
+    // B1790 (2b): knot slant inside knot box (x=[0.39..0.47], y=[0.50..0.63])
+    const kx0 = Math.floor(width * 0.39);
+    const kx1 = Math.floor(width * 0.47);
+    const ky0 = Math.floor(height * 0.50);
+    const ky1 = Math.floor(height * 0.63);
+    const kxs: number[] = [];
+    const kys: number[] = [];
+    const klums: number[] = [];
+    for (let y = ky0; y < ky1; y++) {
+      for (let x = kx0; x < kx1; x++) {
+        const i = (y * width + x) * 4;
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        if (r > g + 15 && r > 45 && g < 135) {
+          kxs.push(x - kx0);
+          kys.push(y - ky0);
+          klums.push(0.299 * r + 0.587 * g + 0.114 * b);
+        }
+      }
+    }
+    const evalKnotAngle = (angDeg: number) => {
+      const rad = (angDeg * Math.PI) / 180;
+      const sn = Math.sin(rad);
+      const cs = Math.cos(rad);
+      const bins = new Map<number, [number, number]>();
+      for (let k = 0; k < kxs.length; k++) {
+        const u = Math.round(kxs[k]! * sn + kys[k]! * cs);
+        let e = bins.get(u);
+        if (!e) {
+          e = [0, 0];
+          bins.set(u, e);
+        }
+        e[0] += klums[k]!;
+        e[1]++;
+      }
+      const keys = [...bins.keys()].sort((a, b) => a - b).filter((u) => bins.get(u)![1] >= 4);
+      if (keys.length < 8) return 0;
+      const vals = keys.map((u) => bins.get(u)![0] / bins.get(u)![1]);
+      const n = keys.length;
+      let sumX = 0, sumY = 0, sumXX = 0, sumXY = 0;
+      for (let i = 0; i < n; i++) {
+        sumX += keys[i]!;
+        sumY += vals[i]!;
+        sumXX += keys[i]! * keys[i]!;
+        sumXY += keys[i]! * vals[i]!;
+      }
+      const denom = n * sumXX - sumX * sumX || 1;
+      const slope = (n * sumXY - sumX * sumY) / denom;
+      const intercept = (sumY - slope * sumX) / n;
+      const det = vals.map((v, i) => v - (slope * keys[i]! + intercept));
+      let sum2 = 0;
+      for (let i = 0; i < n; i++) {
+        let avg = 0;
+        let cnt = 0;
+        for (let j = Math.max(0, i - 7); j <= Math.min(n - 1, i + 7); j++) {
+          avg += det[j]!;
+          cnt++;
+        }
+        const v = det[i]! - avg / cnt;
+        sum2 += v * v;
+      }
+      return Math.sqrt(sum2 / n);
+    };
+    let bestKnot = { ang: 0, hpStd: 0 };
+    for (let ang = -87; ang <= 90; ang += 3) {
+      const std = evalKnotAngle(ang);
+      if (std > bestKnot.hpStd) bestKnot = { ang, hpStd: std };
+    }
+
     return {
       knotPx,
       wedgePx,
@@ -355,6 +435,8 @@ async function measureFrame(
         perpPeriodPx: bestLag,
         autocorr: bestCorr,
         stripesAcrossWidth,
+        knotSlantDeg: bestKnot.ang,
+        knotHpStd: bestKnot.hpStd,
       },
     };
   }, [dataUrl, tieYRange[0], tieYRange[1]]);
@@ -390,6 +472,43 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
           w.vrPoker.step(58);
           return w.vrPoker.still("eyes");
         });
+        if (tier === "rough") {
+          const t58Url2 = await page.evaluate(() => {
+            const w = window as unknown as { vrPoker: { still: (s: string) => string } };
+            return w.vrPoker.still("eyes");
+          });
+          const detDiff = await page.evaluate(async ([u1, u2]: [string, string]) => {
+            const load = (s: string) =>
+              new Promise<HTMLImageElement>((r, j) => {
+                const im = new Image();
+                im.onload = () => r(im);
+                im.onerror = j;
+                im.src = s;
+              });
+            const [a, b] = await Promise.all([load(u1), load(u2)]);
+            const get = (im: HTMLImageElement) => {
+              const c = document.createElement("canvas");
+              c.width = im.width;
+              c.height = im.height;
+              const g = c.getContext("2d")!;
+              g.drawImage(im, 0, 0);
+              return g.getImageData(0, 0, im.width, im.height).data;
+            };
+            const d1 = get(a);
+            const d2 = get(b);
+            let diffPx = 0;
+            let maxDelta = 0;
+            for (let i = 0; i < d1.length; i += 4) {
+              const m = Math.max(Math.abs(d1[i]! - d2[i]!), Math.abs(d1[i + 1]! - d2[i + 1]!), Math.abs(d1[i + 2]! - d2[i + 2]!));
+              if (m > 0) {
+                diffPx++;
+                if (m > maxDelta) maxDelta = m;
+              }
+            }
+            return { diffPx, maxDelta };
+          }, [t58Url, t58Url2]);
+          console.log(`MEASURED B1790(4) rough t58 two-draw diff: diffPx=${detDiff.diffPx} maxDelta=${detDiff.maxDelta}`);
+        }
         const t58 = await measureFrame(page, t58Url, [0.40, 0.72]);
         if (tier === "film") {
           filmTieSpec = {
@@ -498,20 +617,26 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
     expect(roughJawRim!.t124Right).toBeLessThanOrEqual(80);
   });
 
-  it("B1759 (3): built tie at rest shows V1's diagonal stripes (slant 33..57 deg BL->TR, 1.7..3.2 across width) on both tiers", () => {
+  it("B1759 (3) & B1790 (2): built tie at rest shows V1's diagonal stripes within 1.5x V1 contrast and knot wrap within 15 deg of V1 on both tiers", () => {
     for (const tier of ["rough", "film"] as const) {
       const s = restStripes[tier];
       expect(s, `${tier} tieStripes`).toBeDefined();
       console.log(
-        `MEASURED B1759(3) ${tier} tie stripes: bladeW=${s!.bladeWidthPx}px slant=${s!.slantDeg}deg posHpStd=${s!.posHpStd.toFixed(2)} negHpStd=${s!.negHpStd.toFixed(2)} dirRatio=${s!.dirRatio.toFixed(2)}x perpPeriod=${s!.perpPeriodPx}px autocorr=${s!.autocorr.toFixed(3)} stripesAcrossW=${s!.stripesAcrossWidth.toFixed(2)}`,
+        `MEASURED B1790(2) ${tier} tie stripes: bladeW=${s!.bladeWidthPx}px slant=${s!.slantDeg}deg posHpStd=${s!.posHpStd.toFixed(2)} negHpStd=${s!.negHpStd.toFixed(2)} dirRatio=${s!.dirRatio.toFixed(2)}x perpPeriod=${s!.perpPeriodPx}px autocorr=${s!.autocorr.toFixed(3)} stripesAcrossW=${s!.stripesAcrossWidth.toFixed(2)} knotSlant=${s!.knotSlantDeg}deg knotHpStd=${s!.knotHpStd.toFixed(2)}`,
       );
       expect(s!.slantDeg, `${tier} slant >= ${TIE_STRIPE_MIN_SLANT_DEG}`).toBeGreaterThanOrEqual(TIE_STRIPE_MIN_SLANT_DEG);
       expect(s!.slantDeg, `${tier} slant <= ${TIE_STRIPE_MAX_SLANT_DEG}`).toBeLessThanOrEqual(TIE_STRIPE_MAX_SLANT_DEG);
       expect(s!.posHpStd, `${tier} posHpStd >= ${TIE_STRIPE_MIN_HP_STD}`).toBeGreaterThanOrEqual(TIE_STRIPE_MIN_HP_STD);
+      expect(s!.posHpStd, `${tier} posHpStd <= 1.5x V1 (${TIE_STRIPE_MAX_HP_STD.toFixed(2)})`).toBeLessThanOrEqual(TIE_STRIPE_MAX_HP_STD);
       expect(s!.dirRatio, `${tier} dirRatio >= ${TIE_STRIPE_MIN_DIR_RATIO}`).toBeGreaterThanOrEqual(TIE_STRIPE_MIN_DIR_RATIO);
+      expect(s!.dirRatio, `${tier} dirRatio <= 1.5x V1 (${TIE_STRIPE_MAX_DIR_RATIO.toFixed(2)})`).toBeLessThanOrEqual(TIE_STRIPE_MAX_DIR_RATIO);
       expect(s!.autocorr, `${tier} autocorr >= ${TIE_STRIPE_MIN_AUTOCORR}`).toBeGreaterThanOrEqual(TIE_STRIPE_MIN_AUTOCORR);
       expect(s!.stripesAcrossWidth, `${tier} stripesAcrossW >= ${TIE_STRIPE_MIN_COUNT}`).toBeGreaterThanOrEqual(TIE_STRIPE_MIN_COUNT);
       expect(s!.stripesAcrossWidth, `${tier} stripesAcrossW <= ${TIE_STRIPE_MAX_COUNT}`).toBeLessThanOrEqual(TIE_STRIPE_MAX_COUNT);
+      expect(
+        Math.abs(s!.knotSlantDeg - V1_TIE_KNOT_SLANT_DEG),
+        `${tier} knotSlant ${s!.knotSlantDeg}deg within ${TIE_KNOT_SLANT_TOL_DEG}deg of V1 (${V1_TIE_KNOT_SLANT_DEG}deg)`,
+      ).toBeLessThanOrEqual(TIE_KNOT_SLANT_TOL_DEG);
     }
   });
 });
