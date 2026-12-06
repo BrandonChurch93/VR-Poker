@@ -11,6 +11,7 @@ import { faceAt } from "../src/faces/face";
 import { readPerformance } from "../src/faces/performance";
 import type { LaughSound } from "../src/faces/laugh-sound";
 import type { Performance } from "../src/faces/types";
+import { deformMesh, loadHeadPictureReader, SPLIT_GIVE_OR_TAKE } from "./faces.sheet-reader";
 
 interface GlbMesh {
   pos: Float32Array;
@@ -374,9 +375,30 @@ describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth
       const head = loadHeadGlb(clip.man);
       const m = measureDeformed(head, face.shapes);
 
-      expect(m.ratio, `${clip.man} lid ratio ${m.ratio.toFixed(3)} outside [${clip.minRatio}, ${clip.maxRatio}]`).toBeGreaterThanOrEqual(clip.minRatio);
-      expect(m.ratio, `${clip.man} lid ratio ${m.ratio.toFixed(3)} outside [${clip.minRatio}, ${clip.maxRatio}]`).toBeLessThanOrEqual(clip.maxRatio);
-      expect(m.lowerRiseFrac, `${clip.man} lower-lid rise ${m.lowerRiseFrac.toFixed(3)} gap0 (${m.lowerRiseMm.toFixed(2)}mm) < ${clip.minLowerLidFrac}`).toBeGreaterThanOrEqual(clip.minLowerLidFrac);
+      // B1252 (1)-(4): single pupil-column z-buffer picture reader decides eye opening & lid split on BOTH eyes and BOTH tiers;
+      // the old vertex reading (m.ratio / m.lowerRiseFrac / m.upperDropFrac) is printed beside it and decides nothing.
+      const picByTier = (["film", "rough"] as const).map((tier) => {
+        const reader = loadHeadPictureReader(resolve(`public/assets/men/${clip.man.toLowerCase()}-head.${tier}.glb`));
+        const pos = deformMesh(reader.head, face.shapes);
+        const eyes = reader.measureBothEyes(pos);
+        const mouth = reader.measureMouth(pos);
+        console.log(
+          `MEASURED B1252 ${clip.man} (${clip.lineId}) ${tier} laugh | ` +
+            `L: pic rat=${eyes.L.ratio.toFixed(3)} low=${eyes.L.lowerRiseFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} up=${eyes.L.upperDropFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} maxH/pupil=${eyes.L.expr.shapeRatio.toFixed(2)}@${eyes.L.expr.maxOffsetD.toFixed(2)}D | ` +
+            `R: pic rat=${eyes.R.ratio.toFixed(3)} low=${eyes.R.lowerRiseFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} up=${eyes.R.upperDropFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} maxH/pupil=${eyes.R.expr.shapeRatio.toFixed(2)}@${eyes.R.expr.maxOffsetD.toFixed(2)}D | ` +
+            `oldVertex(film): L rat=${m.ratio.toFixed(3)} low=${m.lowerRiseFrac.toFixed(3)} up=${m.upperDropFrac.toFixed(3)}, R rat=${m.ratioR.toFixed(3)} low=${m.lowerRiseFracR.toFixed(3)} up=${m.upperDropFracR.toFixed(3)} | ` +
+            `mouth: dOpen=${mouth.dMouthOpenIod.toFixed(4)} IOD (${mouth.dMouthOpenMm.toFixed(2)}mm) gap=${mouth.mouthGapIod.toFixed(4)} IOD (${mouth.mouthGapMm.toFixed(2)}mm)`,
+        );
+        return { tier, eyes, mouth };
+      });
+
+      for (const { tier, eyes } of picByTier) {
+        for (const [side, e] of [["L", eyes.L], ["R", eyes.R]] as const) {
+          expect(e.ratio, `${clip.man} ${tier} ${side} lid ratio ${e.ratio.toFixed(3)} outside [${clip.minRatio}, ${clip.maxRatio}]`).toBeGreaterThanOrEqual(clip.minRatio);
+          expect(e.ratio, `${clip.man} ${tier} ${side} lid ratio ${e.ratio.toFixed(3)} outside [${clip.minRatio}, ${clip.maxRatio}]`).toBeLessThanOrEqual(clip.maxRatio);
+          expect(e.lowerRiseFrac, `${clip.man} ${tier} ${side} lower-lid rise ${e.lowerRiseFrac.toFixed(3)}±0.09 < ${clip.minLowerLidFrac}`).toBeGreaterThanOrEqual(clip.minLowerLidFrac);
+        }
+      }
       expect(m.cheekLiftIod, `${clip.man} cheek lift ${m.cheekLiftIod.toFixed(4)} IOD (${m.cheekLiftMm.toFixed(2)}mm) < ${clip.minCheekLiftIod}`).toBeGreaterThanOrEqual(clip.minCheekLiftIod);
       if (clip.man === "Sal" || clip.man === "Vince") {
         // B856: brows move the sheet's way (downward) at laugh peak, never raised.
@@ -392,13 +414,13 @@ describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth
       if (clip.man === "Sal") {
         // B1230 (1) & B1231 (6): Sal laugh peak is nowhere weaker than F1 smile on (a), (b), (c), with ratio >= 0.536.
         expect(m.dCornerRYIod, `Sal laugh right corner rise ${m.dCornerRYIod.toFixed(4)} IOD (${m.dCornerRYMm.toFixed(2)}mm) < 0.101`).toBeGreaterThanOrEqual(0.101);
-        expect(m.ratioR, `Sal laugh eye R ratio ${m.ratioR.toFixed(3)} outside [0.536, 0.736]`).toBeGreaterThanOrEqual(0.536);
-        expect(m.ratioR, `Sal laugh eye R ratio ${m.ratioR.toFixed(3)} outside [0.536, 0.736]`).toBeLessThanOrEqual(0.736);
-        expect(m.lowerRiseFracR, `Sal laugh eye R lower-lid rise ${m.lowerRiseFracR.toFixed(3)} < 0.21`).toBeGreaterThanOrEqual(0.21);
-        expect(m.upperDropFrac, `Sal laugh eye L upper-lid drop ${m.upperDropFrac.toFixed(3)} > 0.15`).toBeLessThanOrEqual(0.15);
-        expect(m.upperDropFracR, `Sal laugh eye R upper-lid drop ${m.upperDropFracR.toFixed(3)} > 0.15`).toBeLessThanOrEqual(0.15);
-        expect(m.dMouthOpenIod, `Sal laugh mouth opening delta ${m.dMouthOpenIod.toFixed(4)} IOD (${m.dMouthOpenMm.toFixed(2)}mm) < 0.176`).toBeGreaterThanOrEqual(0.176);
-        expect(m.mouthGapIod, `Sal laugh lip gap ${m.mouthGapIod.toFixed(4)} IOD (${m.mouthGapMm.toFixed(2)}mm) < 0.19`).toBeGreaterThanOrEqual(0.19);
+        for (const { tier, eyes, mouth } of picByTier) {
+          for (const [side, e] of [["L", eyes.L], ["R", eyes.R]] as const) {
+            expect(e.upperDropFrac, `Sal ${tier} laugh eye ${side} upper-lid drop ${e.upperDropFrac.toFixed(3)}±0.09 > 0.15`).toBeLessThanOrEqual(0.15);
+          }
+          expect(mouth.dMouthOpenIod, `Sal ${tier} laugh mouth opening delta ${mouth.dMouthOpenIod.toFixed(4)} IOD (${mouth.dMouthOpenMm.toFixed(2)}mm) < 0.176`).toBeGreaterThanOrEqual(0.176);
+          expect(mouth.mouthGapIod, `Sal ${tier} laugh lip gap ${mouth.mouthGapIod.toFixed(4)} IOD (${mouth.mouthGapMm.toFixed(2)}mm) < 0.19`).toBeGreaterThanOrEqual(0.19);
+        }
         // B797 (2): Sal lower lip stays up at the cigar
         expect(face.shapes.jawOpen ?? 0, "Sal jawOpen must stay inside B797 (2) narrow gap band").toBeLessThanOrEqual(0.50);
         expect(face.shapes.mouthLowerDownLeft ?? 0, "Sal lower lip must stay up at the cigar").toBeLessThanOrEqual(0.20);
@@ -406,22 +428,26 @@ describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth
       if (clip.man === "Vince") {
         // B1231 (1): Vince F2 laugh peak bars (a)-(d)
         expect(m.dCornerYIod, `Vince laugh corners rise ${m.dCornerYIod.toFixed(4)} IOD (${m.dCornerYMm.toFixed(2)}mm) < 0.190`).toBeGreaterThanOrEqual(0.190);
-        expect(m.ratioR, `Vince laugh eye R ratio ${m.ratioR.toFixed(3)} outside [0.382, 0.582]`).toBeGreaterThanOrEqual(0.382);
-        expect(m.ratioR, `Vince laugh eye R ratio ${m.ratioR.toFixed(3)} outside [0.382, 0.582]`).toBeLessThanOrEqual(0.582);
-        expect(m.lowerRiseFracR, `Vince laugh eye R lower-lid rise ${m.lowerRiseFracR.toFixed(3)} < 0.39`).toBeGreaterThanOrEqual(0.39);
-        expect(m.upperDropFrac, `Vince laugh eye L upper-lid drop ${m.upperDropFrac.toFixed(3)} > 0.20`).toBeLessThanOrEqual(0.20);
-        expect(m.upperDropFracR, `Vince laugh eye R upper-lid drop ${m.upperDropFracR.toFixed(3)} > 0.20`).toBeLessThanOrEqual(0.20);
-        expect(m.dMouthOpenIod, `Vince laugh mouth opening delta ${m.dMouthOpenIod.toFixed(4)} IOD (${m.dMouthOpenMm.toFixed(2)}mm) < 0.213`).toBeGreaterThanOrEqual(0.213);
-        expect(m.mouthGapIod, `Vince laugh lip gap ${m.mouthGapIod.toFixed(4)} IOD (${m.mouthGapMm.toFixed(2)}mm) < 0.225`).toBeGreaterThanOrEqual(0.225);
+        for (const { tier, eyes, mouth } of picByTier) {
+          for (const [side, e] of [["L", eyes.L], ["R", eyes.R]] as const) {
+            expect(e.upperDropFrac, `Vince ${tier} laugh eye ${side} upper-lid drop ${e.upperDropFrac.toFixed(3)}±0.09 > 0.20`).toBeLessThanOrEqual(0.20);
+          }
+          expect(mouth.dMouthOpenIod, `Vince ${tier} laugh mouth opening delta ${mouth.dMouthOpenIod.toFixed(4)} IOD (${mouth.dMouthOpenMm.toFixed(2)}mm) < 0.213`).toBeGreaterThanOrEqual(0.213);
+          expect(mouth.mouthGapIod, `Vince ${tier} laugh lip gap ${mouth.mouthGapIod.toFixed(4)} IOD (${mouth.mouthGapMm.toFixed(2)}mm) < 0.225`).toBeGreaterThanOrEqual(0.225);
+        }
         expect(m.dMouthWIod, `Vince laugh mouth widening ${m.dMouthWIod.toFixed(4)} IOD (${m.dMouthWMm.toFixed(2)}mm) < 0.114`).toBeGreaterThanOrEqual(0.114);
       }
       if (clip.man === "Donnie") {
         // B1231 (3): Donnie F3 laugh peak bars (a)-(e); replaces eyeBlink <= 0.05, upperDrop <= 0.090, lower > 3*upper.
         expect(m.dCornerYIod, `Donnie laugh corners rise ${m.dCornerYIod.toFixed(4)} IOD (${m.dCornerYMm.toFixed(2)}mm) < 0.056`).toBeGreaterThanOrEqual(0.056);
-        expect(m.upperDropFrac, `Donnie laugh upper-lid drop ${m.upperDropFrac.toFixed(3)} gap0 (${m.upperDropMm.toFixed(2)}mm) > 0.27`).toBeLessThanOrEqual(0.27);
-        expect(m.lowerRiseFrac, `Donnie laugh lower-lid rise ${m.lowerRiseFrac.toFixed(3)} < upper-lid drop ${m.upperDropFrac.toFixed(3)}`).toBeGreaterThanOrEqual(m.upperDropFrac);
-        expect(m.dMouthOpenIod, `Donnie laugh mouth opening delta ${m.dMouthOpenIod.toFixed(4)} IOD (${m.dMouthOpenMm.toFixed(2)}mm) < 0.295`).toBeGreaterThanOrEqual(0.295);
-        expect(m.mouthGapIod, `Donnie laugh lip gap ${m.mouthGapIod.toFixed(4)} IOD (${m.mouthGapMm.toFixed(2)}mm) < 0.326`).toBeGreaterThanOrEqual(0.326);
+        for (const { tier, eyes, mouth } of picByTier) {
+          for (const [side, e] of [["L", eyes.L], ["R", eyes.R]] as const) {
+            expect(e.upperDropFrac, `Donnie ${tier} laugh eye ${side} upper-lid drop ${e.upperDropFrac.toFixed(3)}±0.09 > 0.27`).toBeLessThanOrEqual(0.27);
+            expect(e.lowerRiseFrac, `Donnie ${tier} laugh eye ${side} lower-lid rise ${e.lowerRiseFrac.toFixed(3)} < upper-lid drop ${e.upperDropFrac.toFixed(3)}`).toBeGreaterThanOrEqual(e.upperDropFrac);
+          }
+          expect(mouth.dMouthOpenIod, `Donnie ${tier} laugh mouth opening delta ${mouth.dMouthOpenIod.toFixed(4)} IOD (${mouth.dMouthOpenMm.toFixed(2)}mm) < 0.295`).toBeGreaterThanOrEqual(0.295);
+          expect(mouth.mouthGapIod, `Donnie ${tier} laugh lip gap ${mouth.mouthGapIod.toFixed(4)} IOD (${mouth.mouthGapMm.toFixed(2)}mm) < 0.326`).toBeGreaterThanOrEqual(0.326);
+        }
         expect(m.dMouthWIod, `Donnie laugh mouth widening ${m.dMouthWIod.toFixed(4)} IOD (${m.dMouthWMm.toFixed(2)}mm) < 0.174`).toBeGreaterThanOrEqual(0.174);
         expect(face.shapes.browOuterUpLeft ?? 0, "Donnie outer brows not above rest").toBeLessThanOrEqual(0);
         expect(face.shapes.browOuterUpRight ?? 0, "Donnie outer brows not above rest").toBeLessThanOrEqual(0);

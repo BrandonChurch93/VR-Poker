@@ -1,0 +1,503 @@
+import { readFileSync } from "node:fs";
+
+// B1252: Single canonical picture-reader for eye opening, opening shape, lid split, and mouth rows.
+// Eye opening (B1252 (1)): straight from the front (+Z -> -Z orthographic z-buffer), eyes looking at
+// the viewer (look off), single column through each eyeball's own centre (x = ecx), from the topmost
+// to the lowest picture point on that column where the ball is the nearest surface.
+// Opening shape (B1252 (2)): greatest visible-ball height anywhere across the eye's columns, its
+// ratio to the pupil column's height (shapeRatio = maxH / pupilH), and horizontal offset in D
+// (ball diameter). Where shapeRatio > 1.15 in a laughing or smiling face, "the opening's shape" is OPEN.
+// Lid split (B1252 (3)): lowerRiseFrac and upperDropFrac measured on the pupil column; prints carry ±0.09.
+
+export interface GlbMesh {
+  name: string;
+  nodeName: string;
+  base: Float32Array;
+  indices: Uint32Array;
+  part: Uint16Array | null;
+  targets: Map<string, Float32Array>;
+}
+
+export const readHeadGlb = (filePath: string): Map<string, GlbMesh> => {
+  const buf = readFileSync(filePath);
+  const jsonLen = buf.readUInt32LE(12);
+  const gltf = JSON.parse(buf.subarray(20, 20 + jsonLen).toString("utf8"));
+  const binOff = 28 + jsonLen;
+
+  const readVec3 = (accIdx: number): Float32Array => {
+    const acc = gltf.accessors[accIdx];
+    const count = acc.count * 3;
+    const out = new Float32Array(count);
+    if (acc.bufferView !== undefined) {
+      const bv = gltf.bufferViews[acc.bufferView];
+      const start = binOff + (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+      const stride = bv.byteStride ?? 12;
+      if (stride === 12) {
+        for (let i = 0; i < count; i++) out[i] = buf.readFloatLE(start + i * 4);
+      } else {
+        for (let v = 0; v < acc.count; v++) {
+          const off = start + v * stride;
+          out[v * 3] = buf.readFloatLE(off);
+          out[v * 3 + 1] = buf.readFloatLE(off + 4);
+          out[v * 3 + 2] = buf.readFloatLE(off + 8);
+        }
+      }
+    }
+    if (acc.sparse) {
+      const sp = acc.sparse;
+      const idxBv = gltf.bufferViews[sp.indices.bufferView];
+      const idxStart = binOff + (idxBv.byteOffset ?? 0) + (sp.indices.byteOffset ?? 0);
+      const valBv = gltf.bufferViews[sp.values.bufferView];
+      const valStart = binOff + (valBv.byteOffset ?? 0) + (sp.values.byteOffset ?? 0);
+      const ctype = sp.indices.componentType;
+      for (let k = 0; k < sp.count; k++) {
+        const idx =
+          ctype === 5123
+            ? buf.readUInt16LE(idxStart + k * 2)
+            : ctype === 5125
+              ? buf.readUInt32LE(idxStart + k * 4)
+              : buf.readUInt8(idxStart + k);
+        const vo = valStart + k * 12;
+        out[idx * 3] = buf.readFloatLE(vo);
+        out[idx * 3 + 1] = buf.readFloatLE(vo + 4);
+        out[idx * 3 + 2] = buf.readFloatLE(vo + 8);
+      }
+    }
+    return out;
+  };
+
+  const readScalar = (accIdx: number): Uint16Array => {
+    const acc = gltf.accessors[accIdx];
+    const bv = gltf.bufferViews[acc.bufferView];
+    const start = binOff + (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+    const elemSize = acc.componentType === 5126 || acc.componentType === 5125 ? 4 : acc.componentType === 5123 ? 2 : 1;
+    const stride = bv.byteStride ?? elemSize;
+    const out = new Uint16Array(acc.count);
+    for (let i = 0; i < acc.count; i++) {
+      const off = start + i * stride;
+      out[i] =
+        acc.componentType === 5126
+          ? Math.round(buf.readFloatLE(off))
+          : acc.componentType === 5123
+            ? buf.readUInt16LE(off)
+            : acc.componentType === 5125
+              ? buf.readUInt32LE(off)
+              : buf.readUInt8(off);
+    }
+    return out;
+  };
+
+  const readIndices = (accIdx: number): Uint32Array => {
+    const acc = gltf.accessors[accIdx];
+    const bv = gltf.bufferViews[acc.bufferView];
+    const start = binOff + (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+    const out = new Uint32Array(acc.count);
+    for (let i = 0; i < acc.count; i++) {
+      out[i] =
+        acc.componentType === 5123
+          ? buf.readUInt16LE(start + i * 2)
+          : acc.componentType === 5125
+            ? buf.readUInt32LE(start + i * 4)
+            : buf.readUInt8(start + i);
+    }
+    return out;
+  };
+
+  const nodes: Array<{ name?: string; mesh?: number; children?: number[]; translation?: number[] }> = gltf.nodes ?? [];
+  const parent = new Map<number, number>();
+  for (let i = 0; i < nodes.length; i++) {
+    for (const ch of nodes[i]!.children ?? []) parent.set(ch, i);
+  }
+  const worldT = (ni: number): [number, number, number] => {
+    let tx = 0, ty = 0, tz = 0;
+    let cur: number | undefined = ni;
+    while (cur !== undefined) {
+      const tr = nodes[cur]?.translation;
+      if (tr) { tx += tr[0]!; ty += tr[1]!; tz += tr[2]!; }
+      cur = parent.get(cur);
+    }
+    return [tx, ty, tz];
+  };
+
+  const byName = new Map<string, GlbMesh>();
+  for (let ni = 0; ni < nodes.length; ni++) {
+    const nd = nodes[ni]!;
+    if (nd.mesh === undefined) continue;
+    const m = gltf.meshes[nd.mesh];
+    const nodeName: string = nd.name ?? m.name ?? "";
+    const name: string = m.name ?? nd.name ?? "";
+    const [tx, ty, tz] = worldT(ni);
+    const prims = m.primitives ?? [];
+    const baseParts: Float32Array[] = [];
+    const idxParts: Uint32Array[] = [];
+    const partParts: Array<Uint16Array | null> = [];
+    let hasPart = false;
+    let totalBase = 0;
+    let totalIdx = 0;
+    for (const prim of prims) {
+      const pBase = readVec3(prim.attributes.POSITION);
+      for (let i = 0; i < pBase.length; i += 3) {
+        pBase[i] = pBase[i]! + tx;
+        pBase[i + 1] = pBase[i + 1]! + ty;
+        pBase[i + 2] = pBase[i + 2]! + tz;
+      }
+      const pIdx = prim.indices !== undefined ? readIndices(prim.indices) : new Uint32Array(0);
+      const pPart = prim.attributes._PART !== undefined ? readScalar(prim.attributes._PART) : null;
+      if (pPart) hasPart = true;
+      baseParts.push(pBase);
+      idxParts.push(pIdx);
+      partParts.push(pPart);
+      totalBase += pBase.length;
+      totalIdx += pIdx.length;
+    }
+    const base = new Float32Array(totalBase);
+    const indices = new Uint32Array(totalIdx);
+    const part = hasPart ? new Uint16Array(totalBase / 3) : null;
+    let bOff = 0;
+    let iOff = 0;
+    for (let pi = 0; pi < baseParts.length; pi++) {
+      const pBase = baseParts[pi]!;
+      const pIdx = idxParts[pi]!;
+      const vBase = bOff / 3;
+      base.set(pBase, bOff);
+      if (part && partParts[pi]) part.set(partParts[pi]!.subarray(0, pBase.length / 3), vBase);
+      for (let k = 0; k < pIdx.length; k++) indices[iOff + k] = pIdx[k]! + vBase;
+      bOff += pBase.length;
+      iOff += pIdx.length;
+    }
+    const targetNames: string[] = m.extras?.targetNames ?? [];
+    const targets = new Map<string, Float32Array>();
+    for (let ti = 0; ti < targetNames.length; ti++) {
+      const tn = targetNames[ti];
+      if (!tn) continue;
+      let any = false;
+      const merged = new Float32Array(totalBase);
+      let mOff = 0;
+      for (let pi = 0; pi < prims.length; pi++) {
+        const posAcc = prims[pi]?.targets?.[ti]?.POSITION;
+        if (posAcc !== undefined) {
+          merged.set(readVec3(posAcc), mOff);
+          any = true;
+        }
+        mOff += baseParts[pi]!.length;
+      }
+      if (any) targets.set(tn, merged);
+    }
+    byName.set(nodeName || name, { name, nodeName, base, indices, part, targets });
+  }
+  return byName;
+};
+
+export const deformMesh = (mesh: GlbMesh, weights: Record<string, number>): Float32Array => {
+  const out = new Float32Array(mesh.base);
+  for (const [name, w] of Object.entries(weights)) {
+    if (!w) continue;
+    const d = mesh.targets.get(name);
+    if (!d) continue;
+    const n = Math.min(out.length, d.length);
+    for (let i = 0; i < n; i++) out[i] = out[i]! + d[i]! * w;
+  }
+  return out;
+};
+
+export const rasterizeZBuffer = (
+  pos: Float32Array,
+  indices: Uint32Array,
+  x0: number,
+  x1: number,
+  y0: number,
+  y1: number,
+  step: number,
+) => {
+  const nx = Math.ceil((x1 - x0) / step);
+  const ny = Math.ceil((y1 - y0) / step);
+  const zbuf = new Float32Array(nx * ny).fill(-1e9);
+  for (let t = 0; t < indices.length; t += 3) {
+    const i0 = indices[t]! * 3;
+    const i1 = indices[t + 1]! * 3;
+    const i2 = indices[t + 2]! * 3;
+    const ax = pos[i0]!, ay = pos[i0 + 1]!, az = pos[i0 + 2]!;
+    const bx = pos[i1]!, by = pos[i1 + 1]!, bz = pos[i1 + 2]!;
+    const cx = pos[i2]!, cy = pos[i2 + 1]!, cz = pos[i2 + 2]!;
+    const minX = Math.min(ax, bx, cx), maxX = Math.max(ax, bx, cx);
+    const minY = Math.min(ay, by, cy), maxY = Math.max(ay, by, cy);
+    if (maxX < x0 || minX > x1 || maxY < y0 || minY > y1) continue;
+    const ix0 = Math.max(0, Math.floor((minX - x0) / step));
+    const ix1 = Math.min(nx - 1, Math.ceil((maxX - x0) / step));
+    const iy0 = Math.max(0, Math.floor((minY - y0) / step));
+    const iy1 = Math.min(ny - 1, Math.ceil((maxY - y0) / step));
+    const denom = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+    if (Math.abs(denom) < 1e-12) continue;
+    const inv = 1 / denom;
+    for (let iy = iy0; iy <= iy1; iy++) {
+      const py = y0 + (iy + 0.5) * step;
+      for (let ix = ix0; ix <= ix1; ix++) {
+        const px = x0 + (ix + 0.5) * step;
+        const w0 = ((by - cy) * (px - cx) + (cx - bx) * (py - cy)) * inv;
+        if (w0 < -1e-4) continue;
+        const w1 = ((cy - ay) * (px - cx) + (ax - cx) * (py - cy)) * inv;
+        if (w1 < -1e-4) continue;
+        const w2 = 1 - w0 - w1;
+        if (w2 < -1e-4) continue;
+        const z = w0 * az + w1 * bz + w2 * cz;
+        const k = iy * nx + ix;
+        if (z > zbuf[k]!) zbuf[k] = z;
+      }
+    }
+  }
+  return { zbuf, nx, ny };
+};
+
+export interface EyeColumnReading {
+  /** Ball centre X/Y (m) and diameter D (m). */
+  ecx: number;
+  ecy: number;
+  eyeD: number;
+  /** Topmost and lowest visible-ball Y (m) on the pupil column (x = ecx). */
+  topY: number;
+  botY: number;
+  /** Pupil-column visible-ball height (mm). */
+  heightMm: number;
+  /** Greatest visible-ball height anywhere across the eye (mm). */
+  maxHeightMm: number;
+  /** maxHeightMm / heightMm (> 1.15 in smile/laugh => "the opening's shape" OPEN). */
+  shapeRatio: number;
+  /** Horizontal offset of the greatest-height column from the pupil column, in ball diameters D. */
+  maxOffsetD: number;
+  /** Iris visibility fraction on the front-facing orthographic projection. */
+  irisCovPct: number;
+}
+
+export interface EyeComparisonReading {
+  rest: EyeColumnReading;
+  expr: EyeColumnReading;
+  /** expr.heightMm / rest.heightMm (B1252 (1) deciding number). */
+  ratio: number;
+  /** (expr.botY - rest.botY) / (rest.topY - rest.botY), ±0.09 give-or-take (B1252 (3)). */
+  lowerRiseFrac: number;
+  /** (rest.topY - expr.topY) / (rest.topY - rest.botY), ±0.09 give-or-take (B1252 (3)). */
+  upperDropFrac: number;
+  /** (rest.topY - expr.topY) / irisD. */
+  upperDropIris: number;
+}
+
+export interface MouthColumnReading {
+  /** Inner lip-seam gap at rest (mm), skin vertices only (spanning across the teeth). */
+  mouthGapRestMm: number;
+  /** Inner lip-seam gap in expression (mm), skin vertices only (spanning across the teeth). */
+  mouthGapMm: number;
+  /** mouthGapMm / iodMm. */
+  mouthGapIod: number;
+  /** Outer lip-to-lip opening delta (mm), including lips' thickness (B1252 (4)). */
+  dMouthOpenMm: number;
+  /** dMouthOpenMm / iodMm (B1252 (4) deciding number). */
+  dMouthOpenIod: number;
+  /** Legacy inner-seam delta (mm) printed beside dMouthOpen for comparison. */
+  dMouthSeamMm: number;
+}
+
+export interface HeadPicturePair {
+  head: GlbMesh;
+  eyeL: GlbMesh;
+  eyeR: GlbMesh;
+  /** Inter-eyeball centre distance (mm). */
+  iodMm: number;
+  /** Head width (m). */
+  headW: number;
+  /** Pre-rasterized rest z-buffers for both eyes. */
+  measureBothEyes: (pos: Float32Array) => { L: EyeComparisonReading; R: EyeComparisonReading };
+  /** B1252 (4): mouth opening (with lips' thickness) and lip gap (with teeth) on middle column. */
+  measureMouth: (pos: Float32Array) => MouthColumnReading;
+}
+
+const IRIS_RAD = 0.38;
+export const SPLIT_GIVE_OR_TAKE = 0.09;
+export const OPENING_SHAPE_BAR = 1.15;
+
+export const loadHeadPictureReader = (glbPath: string): HeadPicturePair => {
+  const meshes = readHeadGlb(glbPath);
+  let head: GlbMesh | undefined;
+  let eyeL: GlbMesh | undefined;
+  let eyeR: GlbMesh | undefined;
+  for (const m of meshes.values()) {
+    if (!head || m.base.length > head.base.length) head = m;
+    if (/^(?:eyeball_l|eye_l|left_?eye)(?:\.\d+)?$/i.test(m.nodeName) || /^(?:eyeball_l|eye_l|left_?eye)(?:\.\d+)?$/i.test(m.name)) eyeL = m;
+    if (/^(?:eyeball_r|eye_r|right_?eye)(?:\.\d+)?$/i.test(m.nodeName) || /^(?:eyeball_r|eye_r|right_?eye)(?:\.\d+)?$/i.test(m.name)) eyeR = m;
+  }
+  if (!head || !eyeL || !eyeR) throw new Error(`Missing head or eyeballs in ${glbPath}`);
+
+  let minX = Infinity, maxX = -Infinity;
+  for (let i = 0; i < head.base.length; i += 3) {
+    const x = head.base[i]!;
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+  }
+  const headW = maxX - minX;
+
+  const prepEye = (eye: GlbMesh) => {
+    let eMinX = Infinity, eMaxX = -Infinity, eMinY = Infinity, eMaxY = -Infinity;
+    for (let i = 0; i < eye.base.length; i += 3) {
+      const x = eye.base[i]!, y = eye.base[i + 1]!;
+      if (x < eMinX) eMinX = x;
+      if (x > eMaxX) eMaxX = x;
+      if (y < eMinY) eMinY = y;
+      if (y > eMaxY) eMaxY = y;
+    }
+    const ecx = (eMinX + eMaxX) / 2;
+    const ecy = (eMinY + eMaxY) / 2;
+    const eyeD = Math.max(eMaxX - eMinX, eMaxY - eMinY);
+    const eyeR = eyeD / 2;
+    const irisR = eyeR * IRIS_RAD;
+    const irisD = 2 * irisR;
+    const step = 0.0005;
+    const x0 = ecx - eyeR * 1.4, x1 = ecx + eyeR * 1.4;
+    const y0 = ecy - eyeR * 1.1, y1 = ecy + eyeR * 1.1;
+    const zEye = rasterizeZBuffer(eye.base, eye.indices, x0, x1, y0, y1, step);
+    const zRest = rasterizeZBuffer(head!.base, head!.indices, x0, x1, y0, y1, step);
+
+    const readOnZ = (zHead: Float32Array): EyeColumnReading => {
+      const { nx, ny, zbuf: ze } = zEye;
+      const cxIdx = Math.max(0, Math.min(nx - 1, Math.round((ecx - x0) / step - 0.5)));
+      const colSpan = (ix: number) => {
+        let topY = -Infinity, botY = Infinity;
+        for (let iy = 0; iy < ny; iy++) {
+          const k = iy * nx + ix;
+          if (ze[k]! > -1e8 && ze[k]! >= zHead[k]! - 1e-4) {
+            const y = y0 + (iy + 0.5) * step;
+            if (y > topY) topY = y;
+            if (y < botY) botY = y;
+          }
+        }
+        return { topY, botY, h: topY > botY ? topY - botY : 0 };
+      };
+      const pupil = colSpan(cxIdx);
+      let maxH = 0;
+      let maxIx = cxIdx;
+      for (let ix = 0; ix < nx; ix++) {
+        const s = colSpan(ix);
+        if (s.h > maxH) {
+          maxH = s.h;
+          maxIx = ix;
+        }
+      }
+      const maxX = x0 + (maxIx + 0.5) * step;
+      const maxOffsetD = eyeD > 0 ? (maxX - ecx) / eyeD : 0;
+      const shapeRatio = pupil.h > 0 ? maxH / pupil.h : (maxH > 0 ? Infinity : 1);
+
+      let irisTot = 0, irisVis = 0;
+      for (let iy = 0; iy < ny; iy++) {
+        const py = y0 + (iy + 0.5) * step;
+        for (let ix = 0; ix < nx; ix++) {
+          const px = x0 + (ix + 0.5) * step;
+          const dx = px - ecx, dy = py - ecy;
+          if (dx * dx + dy * dy <= irisR * irisR) {
+            irisTot++;
+            const k = iy * nx + ix;
+            if (ze[k]! > -1e8 && ze[k]! >= zHead[k]! - 1e-4) irisVis++;
+          }
+        }
+      }
+      return {
+        ecx,
+        ecy,
+        eyeD,
+        topY: pupil.topY,
+        botY: pupil.botY,
+        heightMm: pupil.h * 1000,
+        maxHeightMm: maxH * 1000,
+        shapeRatio,
+        maxOffsetD,
+        irisCovPct: irisTot > 0 ? (1 - irisVis / irisTot) * 100 : 100,
+      };
+    };
+
+    const rest = readOnZ(zRest.zbuf);
+    const compare = (pos: Float32Array): EyeComparisonReading => {
+      const zExpr = rasterizeZBuffer(pos, head!.indices, x0, x1, y0, y1, step);
+      const expr = readOnZ(zExpr.zbuf);
+      const restOpen = rest.topY > rest.botY ? rest.topY - rest.botY : 0;
+      const exprOpen = expr.topY > expr.botY ? expr.topY - expr.botY : 0;
+      return {
+        rest,
+        expr,
+        ratio: restOpen > 0 ? exprOpen / restOpen : 0,
+        lowerRiseFrac: restOpen > 0 && exprOpen > 0 ? (expr.botY - rest.botY) / restOpen : 0,
+        upperDropFrac: restOpen > 0 && exprOpen > 0 ? (rest.topY - expr.topY) / restOpen : 0,
+        upperDropIris: irisD > 0 && exprOpen > 0 ? (rest.topY - expr.topY) / irisD : 0,
+      };
+    };
+    return { ecx, ecy, compare };
+  };
+
+  const pL = prepEye(eyeL);
+  const pR = prepEye(eyeR);
+  const iodMm = Math.hypot(pL.ecx - pR.ecx, pL.ecy - pR.ecy) * 1000;
+  const ecy = (pL.ecy + pR.ecy) / 2;
+
+  // Precompute middle-column skin lip sets for B1252 (4):
+  // - mouthGap: inner upper-lip bottom to inner lower-lip top (skin _PART === 0, spanning across the teeth).
+  // - dMouthOpen: outer upper-lip vermilion to outer lower-lip vermilion delta (includes lips' thickness).
+  let minZ = Infinity, maxZ = -Infinity;
+  for (let i = 0; i < head.base.length; i += 3) {
+    const z = head.base[i + 2]!;
+    if (z < minZ) minZ = z;
+    if (z > maxZ) maxZ = z;
+  }
+  const zMid = (minZ + maxZ) / 2;
+  const jawD = head.targets.get("jawOpen");
+  const upSkin: number[] = [];
+  const loSkin: number[] = [];
+  for (let i = 0; i < head.base.length; i += 3) {
+    const rx = head.base[i]!, ry = head.base[i + 1]!, rz = head.base[i + 2]!;
+    if (Math.abs(rx) >= 0.008 || ry >= ecy - 0.045 || ry <= ecy - 0.145 || rz <= zMid + 0.04) continue;
+    if (head.part && head.part[i / 3] !== 0) continue;
+    const jdy = jawD ? jawD[i + 1]! : 0;
+    if (jdy > -0.004) upSkin.push(i);
+    if (jdy < -0.008) loSkin.push(i);
+  }
+  const uSeam = upSkin.filter((i) => head!.base[i + 1]! < ecy - 0.060);
+  let lMaxZ = -Infinity;
+  for (const i of loSkin) if (head.base[i + 2]! > lMaxZ) lMaxZ = head.base[i + 2]!;
+  const lFront = loSkin.filter((i) => head!.base[i + 2]! > lMaxZ - 0.006);
+  const lRestY = lFront.length > 0 ? Math.max(...lFront.map((i) => head!.base[i + 1]!)) : -Infinity;
+  const uFront = uSeam.filter((i) => head!.base[i + 2]! > lMaxZ - 0.006 && head!.base[i + 1]! >= lRestY - 0.002);
+  const uRestY = uFront.length > 0 ? Math.min(...uFront.map((i) => head!.base[i + 1]!)) : Infinity;
+  const uOuter = uFront.filter((i) => head!.base[i + 1]! >= uRestY + 0.005 && head!.base[i + 1]! <= uRestY + 0.014);
+  const lOuter = loSkin.filter((i) => head!.base[i + 2]! > lMaxZ - 0.010 && head!.base[i + 1]! <= lRestY - 0.005 && head!.base[i + 1]! >= lRestY - 0.016);
+  const avgY = (arr: Float32Array, idx: number[], fallback: number) =>
+    idx.length > 0 ? idx.reduce((s, i) => s + arr[i + 1]!, 0) / idx.length : fallback;
+  const uOutRest = avgY(head.base, uOuter, uRestY);
+  const lOutRest = avgY(head.base, lOuter, lRestY);
+
+  const measureMouth = (pos: Float32Array): MouthColumnReading => {
+    if (uFront.length === 0 || lFront.length === 0) {
+      return { mouthGapRestMm: 0, mouthGapMm: 0, mouthGapIod: 0, dMouthOpenMm: 0, dMouthOpenIod: 0, dMouthSeamMm: 0 };
+    }
+    const uPeakY = Math.min(...uFront.map((i) => pos[i + 1]!));
+    const lPeakY = Math.max(...lFront.map((i) => pos[i + 1]!));
+    const mouthGapRestMm = Math.max(0, (uRestY - lRestY) * 1000);
+    const mouthGapMm = Math.max(0, (uPeakY - lPeakY) * 1000);
+    const dMouthSeamMm = mouthGapMm - mouthGapRestMm;
+    const uOutPeak = avgY(pos, uOuter, uPeakY);
+    const lOutPeak = avgY(pos, lOuter, lPeakY);
+    const dMouthOpenMm = ((uOutPeak - lOutPeak) - (uOutRest - lOutRest)) * 1000;
+    return {
+      mouthGapRestMm,
+      mouthGapMm,
+      mouthGapIod: iodMm > 0 ? mouthGapMm / iodMm : 0,
+      dMouthOpenMm,
+      dMouthOpenIod: iodMm > 0 ? dMouthOpenMm / iodMm : 0,
+      dMouthSeamMm,
+    };
+  };
+
+  return {
+    head,
+    eyeL,
+    eyeR,
+    iodMm,
+    headW,
+    measureBothEyes: (pos: Float32Array) => ({ L: pL.compare(pos), R: pR.compare(pos) }),
+    measureMouth,
+  };
+};
