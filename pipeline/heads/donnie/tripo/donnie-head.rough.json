@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3074932,
- "sha256": "35a71f65715ba9ef7b89c14d628773b04e6490017ca809ceabf290c5f71e2785",
+ "bytes": 3075348,
+ "sha256": "acbd09408966672db574d7dae4f0eaf062338b709a9874a4cdb3605be770ba4f",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -479,7 +479,7 @@
      2048,
      2048
     ],
-    "bytes": 2073551,
+    "bytes": 2075414,
     "format": "PNG",
     "wasBytes": 73,
     "onTheCardMB": 22.37,
@@ -487,7 +487,7 @@
    },
    "fileBytes": {
     "was": null,
-    "is": 4762832
+    "is": 4765088
    },
    "normalScaleOfTheMaterial": {
     "rough": 1.0,
@@ -506,21 +506,21 @@
    "texelsLeftFlat": {
     "noFilmSkinWithin6Mm": 598674,
     "frameWithoutArea": 0,
-    "over84DegreesOffTheRoughNormal": 1943
+    "over84DegreesOffTheRoughNormal": 1952
    },
    "found": {
-    "rayOutward": 994982,
-    "rayInward": 436026,
+    "rayOutward": 994135,
+    "rayInward": 436873,
     "nearestPlace": 112582
    },
    "turnFromRoughsOwnNormalDeg": {
     "median": 5.57,
-    "p90": 33.52,
-    "p99": 63.89
+    "p90": 33.56,
+    "p99": 63.93
    },
    "errorAfter8BitsDeg": {
     "median": 0.16,
-    "p99": 0.593
+    "p99": 0.594
    },
    "filmDetailPictureRead": true,
    "settings": {
@@ -554,12 +554,12 @@
      2048,
      2048
     ],
-    "bytesAsPng": 884760,
+    "bytesAsPng": 885150,
     "texelsDrawn": 1543590,
     "meanOfTheDrawn": [
-     0.7301,
-     0.4714,
-     0.4535
+     0.73,
+     0.4713,
+     0.4534
     ]
    }
   }
@@ -589,8 +589,8 @@
     ],
     "furthestFromItsSourceTexels": 24.8,
     "over8TexelsFromItsSource": 7615,
-    "pictureWasBytes": 884760,
-    "pictureBytes": 842252
+    "pictureWasBytes": 885150,
+    "pictureBytes": 842475
    },
    {
     "picture": "normal",
@@ -611,17 +611,17 @@
     ],
     "furthestFromItsSourceTexels": 24.8,
     "over8TexelsFromItsSource": 7615,
-    "pictureWasBytes": 2073551,
-    "pictureBytes": 1871994
+    "pictureWasBytes": 2075414,
+    "pictureBytes": 1873836
    }
   ],
   "file": "donnie-head.rough.sb.glb",
-  "bytes": 4518768
+  "bytes": 4520832
  },
  "pictures": {
   "tool": "pictures.py",
   "file": "rough.final.glb",
-  "bytes": 2759636,
+  "bytes": 2760164,
   "pictures": [
    {
     "material": "donnie_clay_face",
@@ -635,8 +635,8 @@
      1024
     ],
     "format": "png",
-    "wasBytes": 842252,
-    "bytes": 345471
+    "wasBytes": 842475,
+    "bytes": 345498
    },
    {
     "material": "donnie_clay_face",
@@ -650,8 +650,8 @@
      1024
     ],
     "format": "png",
-    "wasBytes": 1871994,
-    "bytes": 609644
+    "wasBytes": 1873836,
+    "bytes": 610144
    }
   ]
  },
@@ -680,8 +680,8 @@
     ],
     "furthestFromItsSourceTexels": 26.1,
     "over8TexelsFromItsSource": 1225,
-    "pictureWasBytes": 345471,
-    "pictureBytes": 343250
+    "pictureWasBytes": 345498,
+    "pictureBytes": 343291
    },
    {
     "picture": "normal",
@@ -702,17 +702,17 @@
     ],
     "furthestFromItsSourceTexels": 26.1,
     "over8TexelsFromItsSource": 1225,
-    "pictureWasBytes": 609644,
-    "pictureBytes": 607453
+    "pictureWasBytes": 610144,
+    "pictureBytes": 607534
    }
   ],
   "file": "rough.final.glb",
-  "bytes": 2755228
+  "bytes": 2755348
  },
  "hairLaidIn": {
   "tool": "hair_in.py",
   "file": "rough.final.glb",
-  "bytes": 3048040,
+  "bytes": 3048436,
   "squareSide": 0.384454,
   "squareCorner": [
    0.001724,
@@ -730,7 +730,7 @@
     "squareHerePx": 394,
     "texelsLaidIn": 118950,
     "ofThemUnderHairTriangles": 113953,
-    "bytes": 417333
+    "bytes": 417370
    },
    {
     "picture": "normal",
@@ -743,14 +743,14 @@
     "squareHerePx": 394,
     "texelsLaidIn": 118950,
     "ofThemUnderHairTriangles": 113953,
-    "bytes": 826184
+    "bytes": 826543
    }
   ]
  },
  "hairNormalPastedIn": {
   "tool": "paste_in.py",
   "file": "rough.final.glb",
-  "bytes": 3074932,
+  "bytes": 3075348,
   "material": "donnie_clay_face",
   "picture": "normal",
   "px": [
@@ -767,15 +767,76 @@
    393,
    994
   ],
-  "pictureWasBytes": 826184,
-  "pictureBytes": 853076
+  "pictureWasBytes": 826543,
+  "pictureBytes": 853456
+ },
+ "ridgeIn": {
+  "tool": "ridge_in.py",
+  "file": "donnie-head.rough.glb",
+  "sha256Before": "86583fa5e1ca903727bd076f631de4fb72e78d4eb0d911fc86f82d214d40f082",
+  "sha256": "018790f97f62d3191f4beffcb41ac72b51113815e7799cbf4279f2319b7074f3",
+  "boxMm": [
+   -20.0,
+   20.0,
+   -80.0,
+   -68.0
+  ],
+  "nearMm": 5.5,
+  "slideMm": 3.0,
+  "hisRidgesTopMm": [
+   5.330999851226807,
+   -76.2249984741211,
+   40.18299865722656
+  ],
+  "foremostInTheBoxMm": {
+   "his": 40.183,
+   "tierBefore": 38.79,
+   "tierAfter": 39.92
+  },
+  "moved": [
+   {
+    "points": [
+     920
+    ],
+    "wasMm": [
+     4.543,
+     -79.941,
+     37.966
+    ],
+    "isMm": [
+     5.334000110626221,
+     -77.69499969482422,
+     39.770999908447266
+    ],
+    "slidMm": 2.988,
+    "forwardMm": 1.806
+   },
+   {
+    "points": [
+     1025
+    ],
+    "wasMm": [
+     4.589,
+     -71.244,
+     38.745
+    ],
+    "isMm": [
+     6.644000053405762,
+     -73.06099700927734,
+     39.91999816894531
+    ],
+    "slidMm": 2.985,
+    "forwardMm": 1.176
+   }
+  ],
+  "leftWhereTheyWere": []
  },
  "eyesFromHis": {
   "tool": "eyes_from_his.py",
   "file": "donnie-head.rough.glb",
   "hisFile": "donnie_head_tripo_5b6fceb5.glb",
   "hisFileSha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
-  "sha256Before": "57f01d5e76873c51f94fe65571db270c80a38bf236ca766c9dd246f21be13d08",
+  "sha256Before": "037649e4b0c01fa2202257894bceb9474f79fa0df31182328a4bf03c08d370f0",
   "eyes": {
    "eyeball_L": {
     "ballsMiddleMm": [
@@ -1093,12 +1154,460 @@
    "clearCoatWas": 1,
    "clearCoatIs": 0.0
   },
-  "bytes": 3074932,
-  "bytesBefore": 3074932,
-  "sha256": "35a71f65715ba9ef7b89c14d628773b04e6490017ca809ceabf290c5f71e2785"
+  "bytes": 3075348,
+  "bytesBefore": 3075348,
+  "sha256": "c337764ed39157f0bd7b77884fc0709313856a21ee728c19f5487ff3bee02c71"
+ },
+ "lipsPoint": {
+  "tool": "lips_point.py",
+  "file": "donnie-head.rough.glb",
+  "sha256Before": "c337764ed39157f0bd7b77884fc0709313856a21ee728c19f5487ff3bee02c71",
+  "drawsThatCarryTheLipShapes": [
+   "head"
+  ],
+  "readingBeforeMm": [
+   0.419,
+   -92.339,
+   39.92
+  ],
+  "lipsBefore": {
+   "mouthRollUpper": {
+    "points": 128,
+    "mostMoveMm": 5.718,
+    "meanMm": [
+     0.924,
+     -82.677,
+     28.378
+    ],
+    "pointsWithin10In100OfTheMark": 26
+   },
+   "mouthRollLower": {
+    "points": 55,
+    "mostMoveMm": 3.532,
+    "meanMm": [
+     -0.086,
+     -102.001,
+     29.006
+    ],
+    "pointsWithin10In100OfTheMark": 27
+   }
+  },
+  "sha256": "acbd09408966672db574d7dae4f0eaf062338b709a9874a4cdb3605be770ba4f",
+  "atMm": [
+   -1.362,
+   -90.012
+  ],
+  "bandOfTheMark": 0.15,
+  "readingMm": [
+   -1.366,
+   -90.073,
+   39.92
+  ],
+  "offTheAskedPlaceMm": 0.061,
+  "lips": {
+   "mouthRollUpper": {
+    "points": 129,
+    "mostMoveMm": 5.718,
+    "meanMm": [
+     -1.16,
+     -81.25,
+     29.054
+    ],
+    "pointsWithin10In100OfTheMark": 26
+   },
+   "mouthRollLower": {
+    "points": 54,
+    "mostMoveMm": 3.532,
+    "meanMm": [
+     -1.573,
+     -98.896,
+     29.804
+    ],
+    "pointsWithin10In100OfTheMark": 29
+   }
+  },
+  "pointsChanged": 28,
+  "mostChangeOfAMoveMm": 0.3428,
+  "changed": [
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 641,
+    "atMm": [
+     34.42,
+     -90.87,
+     18.4
+    ],
+    "moveWasMm": 2.8734,
+    "moveIsMm": 2.802,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 3413,
+    "atMm": [
+     34.42,
+     -90.87,
+     18.4
+    ],
+    "moveWasMm": 2.8734,
+    "moveIsMm": 2.802,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 3434,
+    "atMm": [
+     34.42,
+     -90.87,
+     18.4
+    ],
+    "moveWasMm": 2.8734,
+    "moveIsMm": 2.802,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 3439,
+    "atMm": [
+     34.42,
+     -90.87,
+     18.4
+    ],
+    "moveWasMm": 2.8734,
+    "moveIsMm": 2.802,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 566,
+    "atMm": [
+     5.43,
+     -89.48,
+     31.5
+    ],
+    "moveWasMm": 1.7432,
+    "moveIsMm": 1.8013,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 3344,
+    "atMm": [
+     5.43,
+     -89.48,
+     31.5
+    ],
+    "moveWasMm": 1.7432,
+    "moveIsMm": 1.8013,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 613,
+    "atMm": [
+     -16.63,
+     -63.36,
+     33.38
+    ],
+    "moveWasMm": 2.8446,
+    "moveIsMm": 2.9163,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 231,
+    "atMm": [
+     23.73,
+     -106.64,
+     24.82
+    ],
+    "moveWasMm": 1.7977,
+    "moveIsMm": 1.7306,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 4124,
+    "atMm": [
+     -3.64,
+     -89.59,
+     30.88
+    ],
+    "moveWasMm": 1.6876,
+    "moveIsMm": 1.8013,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 4127,
+    "atMm": [
+     -3.64,
+     -89.59,
+     30.88
+    ],
+    "moveWasMm": 1.6876,
+    "moveIsMm": 1.8013,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 450,
+    "atMm": [
+     -13.95,
+     -90.6,
+     30.71
+    ],
+    "moveWasMm": 1.7208,
+    "moveIsMm": 1.8013,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 86,
+    "atMm": [
+     -1.31,
+     -114.04,
+     24.06
+    ],
+    "moveWasMm": 1.7939,
+    "moveIsMm": 1.7306,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 137,
+    "atMm": [
+     14.28,
+     -114.54,
+     23.8
+    ],
+    "moveWasMm": 1.8498,
+    "moveIsMm": 1.7306,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 99,
+    "atMm": [
+     4.29,
+     -114.16,
+     24.33
+    ],
+    "moveWasMm": 1.8231,
+    "moveIsMm": 1.7306,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 3367,
+    "atMm": [
+     -15.02,
+     -89.86,
+     27.19
+    ],
+    "moveWasMm": 1.6329,
+    "moveIsMm": 1.8013,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 835,
+    "atMm": [
+     7.11,
+     -63.09,
+     35.61
+    ],
+    "moveWasMm": 2.8183,
+    "moveIsMm": 2.9163,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 424,
+    "atMm": [
+     -42.7,
+     -68.97,
+     14.18
+    ],
+    "moveWasMm": 2.654,
+    "moveIsMm": 2.9163,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 868,
+    "atMm": [
+     -5.1,
+     -60.58,
+     35.53
+    ],
+    "moveWasMm": 2.5735,
+    "moveIsMm": 2.9163,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 3814,
+    "atMm": [
+     -5.1,
+     -60.58,
+     35.53
+    ],
+    "moveWasMm": 2.5735,
+    "moveIsMm": 2.9163,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 3419,
+    "atMm": [
+     36.24,
+     -89.35,
+     15.23
+    ],
+    "moveWasMm": 3.003,
+    "moveIsMm": 2.802,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 71,
+    "atMm": [
+     -6.47,
+     -113.69,
+     24.26
+    ],
+    "moveWasMm": 1.8725,
+    "moveIsMm": 1.7306,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 185,
+    "atMm": [
+     17.86,
+     -112.1,
+     24.0
+    ],
+    "moveWasMm": 2.0056,
+    "moveIsMm": 1.7306,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 780,
+    "atMm": [
+     10.58,
+     -62.8,
+     34.69
+    ],
+    "moveWasMm": 2.7642,
+    "moveIsMm": 2.9163,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 808,
+    "atMm": [
+     -7.72,
+     -62.25,
+     35.03
+    ],
+    "moveWasMm": 2.6679,
+    "moveIsMm": 2.9163,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 3366,
+    "atMm": [
+     -13.26,
+     -91.2,
+     26.53
+    ],
+    "moveWasMm": 1.595,
+    "moveIsMm": 1.8013,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 85,
+    "atMm": [
+     -13.5,
+     -114.39,
+     24.0
+    ],
+    "moveWasMm": 1.8916,
+    "moveIsMm": 1.7306,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 598,
+    "atMm": [
+     34.44,
+     -90.26,
+     19.51
+    ],
+    "moveWasMm": 3.0264,
+    "moveIsMm": 2.802,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 123,
+    "atMm": [
+     2.7,
+     -109.93,
+     25.84
+    ],
+    "moveWasMm": 2.0151,
+    "moveIsMm": 1.7306,
+    "what": "leaves the lip"
+   }
+  ]
  },
  "fitRunTwice": {
   "why": "fit.py clears the lids of the ball as eyes_from_his.py lays it (axis turned, rings out to his iris's width). The first run (without --balls-laid) gives the balls' middles; its file after eyes_from_his.py is the second run's --balls-laid, its report the --eyes-report. The second run stops if the balls do not stand at the same middles (0.02 mm).",
   "firstRunsFileSha256": "5ced5a185cb4eaa512e55a01fb79e792c19c011fad8720827d264d245cf8caf6"
- }
+ },
+ "order": [
+  "fit.py (twice)",
+  "ridge_in.py",
+  "bake_tier.py",
+  "skin_beside.py",
+  "pictures.py",
+  "hair_in.py",
+  "paste_in.py",
+  "eyes_from_his.py",
+  "lips_point.py"
+ ]
 }

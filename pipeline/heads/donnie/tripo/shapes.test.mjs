@@ -9,6 +9,12 @@
 //      the tier's json beside the file (fit.linings). The socket's lining is the points within 32 mm of the ball's middle (the eyeball's node) that
 //      are in a lining triangle and in no triangle that owns texels; the lid's edge is the points there that are in both kinds.
 //
+//   3. The place the holds' reader takes between the lips (src/scenes/men/holds.tool.ts, mouthOf: each lip is the points its shape, mouthRollUpper
+//      or mouthRollLower, moves more than half as far as the point it moves most, over every draw that carries the shape; midway between the two
+//      lips' means over points, pushed forward to the foremost point of either) stands within 1 mm on the two tiers (B1216 (3)). The rule is
+//      written out again here so that this test reads the files alone. lips_point.py and ridge_in.py beside this file say how the two were brought
+//      together and why they read 3.09 mm apart before (a mean over points, and a ridge the rough net stepped over).
+//
 // How it came about (MEASURED on commit 80c566f2): the fit copied each old move by a turn-and-stretch read from the rest points round it, and by the
 // left nostril's base, where the lining was taken back behind the skin, the stretch read up to 7.46: 16 points flew 19 mm in mouthRollUpper.
 // And the socket's lining took the closed lid's move whole: 38 to 43 mm where the lid's edge moves 12.
@@ -110,3 +116,39 @@ for (const tier of ["film", "rough"]) {
     });
   });
 }
+
+/** Between the lips as the holds' reader finds it, mm in the head's frame (the file's own, before its root step). */
+const lipsPoint = (glb) => {
+  const lip = (shape) => {
+    const all = [];
+    for (const part of glb.parts.values()) {
+      for (const prim of part.primitives) {
+        if (!prim.shapes.has(shape)) continue;
+        const m = moves(prim, shape);
+        for (let i = 0; i < m.length; i++) {
+          if (m[i] > 0) all.push({ far: m[i], at: [0, 1, 2].map((k) => (prim.positions[3 * i + k] + part.translation[k]) * 1000) });
+        }
+      }
+    }
+    const half = most(all.map((p) => p.far)) / 2;
+    return all.filter((p) => p.far > half).map((p) => p.at);
+  };
+  const mean = (ps) => [0, 1, 2].map((k) => ps.reduce((sum, p) => sum + p[k], 0) / ps.length);
+  const upper = lip("mouthRollUpper");
+  const lower = lip("mouthRollLower");
+  const u = mean(upper);
+  const l = mean(lower);
+  return { at: [(u[0] + l[0]) / 2, (u[1] + l[1]) / 2, most([...upper, ...lower].map((p) => p[2]))], upper: upper.length, lower: lower.length };
+};
+
+describe("Donnie's two tiers made from Brandon's file", () => {
+  it("the place the holds' reader takes between the lips stands within 1 mm on rough and film", () => {
+    const [film, rough] = ["film", "rough"].map((tier) => lipsPoint(readGlb(new Uint8Array(readFileSync(`${DIR}/donnie-head.${tier}.glb`)))));
+    const apart = Math.hypot(...[0, 1, 2].map((k) => film.at[k] - rough.at[k]));
+    const say = (p) => `[${p.at.map((v) => v.toFixed(2)).join(", ")}] mm (upper lip ${p.upper} points, lower ${p.lower})`;
+    console.log(`donnie tripo head, between the lips: film ${say(film)}, rough ${say(rough)}, ${apart.toFixed(2)} mm apart`);
+    expect(film.upper).toBeGreaterThan(20);
+    expect(rough.upper).toBeGreaterThan(20);
+    expect(apart).toBeLessThanOrEqual(1);
+  });
+});

@@ -1154,5 +1154,40 @@
  "fitRunTwice": {
   "why": "fit.py clears the lids of the ball as eyes_from_his.py lays it (axis turned, rings out to his iris's width). The first run (without --balls-laid) gives the balls' middles; its file after eyes_from_his.py is the second run's --balls-laid, its report the --eyes-report. The second run stops if the balls do not stand at the same middles (0.02 mm).",
   "firstRunsFileSha256": "51332d6871f9b778106540c44639015960d376085bf723e4625af8347b53857a"
+ },
+ "lipsPoint": {
+  "tool": "lips_point.py",
+  "file": "donnie-head.film.glb",
+  "sha256Before": "74ff3f3dd08d3d49c8d04a0f7a75e244fae08e8fc0e4c1a29dbdfc60b4f53ffa",
+  "drawsThatCarryTheLipShapes": [
+   "head"
+  ],
+  "readingBeforeMm": [
+   -1.362,
+   -90.012,
+   39.779
+  ],
+  "lipsBefore": {
+   "mouthRollUpper": {
+    "points": 1424,
+    "mostMoveMm": 6.234,
+    "meanMm": [
+     -2.177,
+     -76.062,
+     25.008
+    ],
+    "pointsWithin10In100OfTheMark": 459
+   },
+   "mouthRollLower": {
+    "points": 358,
+    "mostMoveMm": 3.622,
+    "meanMm": [
+     -0.547,
+     -103.963,
+     24.718
+    ],
+    "pointsWithin10In100OfTheMark": 154
+   }
+  }
  }
 }
