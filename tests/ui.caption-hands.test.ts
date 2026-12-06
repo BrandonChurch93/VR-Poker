@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { makeWorldTake, worldAt } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { Vec3 } from "../src/core/world";
-import { sleeveAim } from "../src/hands/sleeve";
+import { armAim, SLEEVE } from "../src/hands/sleeve";
 import { manPose } from "../src/scenes/sal/puppet/api";
 import { readTheList } from "../src/sound/testing/listread";
 import {
@@ -42,22 +42,32 @@ const handAndForearmBoxes = (world: ReturnType<typeof worldAt>): Box[] => {
     if (!h?.wrist) continue;
     const wp = h.wrist.p;
     const fwd = turn([0, 0, -0.09], h.wrist.q);
-    const arm = sleeveAim(side, h.wrist, config);
-    const back1 = turn([0, 0, 0.1], arm.q);
-    const back2 = turn([0, 0, 0.2], arm.q);
-    const back3 = turn([0, 0, 0.3], arm.q);
-    const pts: Vec3[] = [
-      wp,
-      [wp[0] + fwd[0], wp[1] + fwd[1], wp[2] + fwd[2]],
-      [wp[0] + back1[0], wp[1] + back1[1], wp[2] + back1[2]],
-      [wp[0] + back2[0], wp[1] + back2[1], wp[2] + back2[2]],
-      [wp[0] + back3[0], wp[1] + back3[1], wp[2] + back3[2]],
-    ];
-    for (const pt of pts) {
+    for (const pt of [wp, [wp[0] + fwd[0], wp[1] + fwd[1], wp[2] + fwd[2]] as Vec3]) {
       out.push({
         min: [pt[0] - r, pt[1] - r, pt[2] - r],
         max: [pt[0] + r, pt[1] + r, pt[2] + r],
       });
+    }
+    const aim = armAim(side, h.wrist, config);
+    const pushRing = (pose: { p: Vec3; q: [number, number, number, number] }, z: number, hw: number, hd: number) => {
+      let x0 = Infinity, y0 = Infinity, z0 = Infinity;
+      let x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+      for (const [lx, ly] of [[-hw, -hd], [hw, -hd], [-hw, hd], [hw, hd]] as const) {
+        const inHand = turn([lx, ly, z], pose.q);
+        const inRoom = turn([inHand[0] + pose.p[0], inHand[1] + pose.p[1], inHand[2] + pose.p[2]], h.wrist.q);
+        const wx = inRoom[0] + wp[0], wy = inRoom[1] + wp[1], wz = inRoom[2] + wp[2];
+        if (wx < x0) x0 = wx; if (wx > x1) x1 = wx;
+        if (wy < y0) y0 = wy; if (wy > y1) y1 = wy;
+        if (wz < z0) z0 = wz; if (wz > z1) z1 = wz;
+      }
+      out.push({ min: [x0, y0, z0], max: [x1, y1, z1] });
+    };
+    for (const z of [SLEEVE.forearmM * 0.35, SLEEVE.forearmM * 0.7, SLEEVE.forearmM]) {
+      pushRing(aim.forearm, z, SLEEVE.endHalfWideM, SLEEVE.endHalfDeepM);
+    }
+    const upperLen = SLEEVE.endM - SLEEVE.forearmM;
+    for (const z of [SLEEVE.forearmM + upperLen * 0.35, SLEEVE.forearmM + upperLen * 0.7, SLEEVE.endM]) {
+      pushRing(aim.upper, z, SLEEVE.endHalfWideM, SLEEVE.endHalfDeepM);
     }
   }
   return out;
