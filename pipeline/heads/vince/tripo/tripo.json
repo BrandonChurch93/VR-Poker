@@ -241,7 +241,14 @@
  },
  "earsProof": {
   "note": "ears_proof.sh, pair_ears.py: the ear the seat sees (his right) at 6x. before: the commit whose built pair stands in the column beside this commit's build. earAimInTheHeadsFrameM: the mean of the film piece's points on his right, in the head file's own frame; holes.mjs --aim2head takes it into the room. earFovDeg: the 6x eye picture's. cellBoxPx: the box of the 960 by 960 frame that is shown, pixel for pixel",
-  "before": "ab8e856e11531149473e7171bc648e15aa1995ca",
+  "before": "0b6be44abdf3b4f2d422170b883bec9ceec9ec82",
+  "turns": {
+   "note": "lead's B1272 (2): the rough tier from the seat at 3x at rest and in both of the game's turns, beside the same three views of the heads' branch's merge 4. ears_proof.sh, turns_sheet.py. The turn is holes.mjs's turnTo (the head bone alone about the room's upright toward the seat or toward Sal's head, no further than mostDeg) with the head tipped down by downDeg: the faces' owner's numbers of the game's own turn, as the hair's builder's record gives them (STATED there).",
+   "besideCommit": "2a4d43b1e98d311618a218b6aa3582821b6976ff",
+   "besideFile": "public/assets/men/vince-head.rough.glb",
+   "besideSha256": "e9b23ff13d1ccb82c52557c091149143390bc9ed79393b543b83afc4a32dd366",
+   "views": {"rest": {"label": "at rest"}, "turnSeat": {"label": "turned toward the seat", "turnTo": "player", "mostDeg": 30.04, "downDeg": 1.38}, "turnSal": {"label": "turned toward Sal", "turnTo": "sal", "mostDeg": 29.10, "downDeg": 1.70}}
+  },
   "earAimInTheHeadsFrameM": [-0.1128, -0.0328, -0.1354],
   "earFovDeg": 8.37,
   "cellBoxPx": [200, 130, 800, 830]
@@ -554,7 +561,7 @@
   "shapeFrameEvenings": 20,
   "shapeTornOverM": 0.004,
   "shapeTornOverOldM": 0.001,
-  "ears": {"note": "fit_head.py --ears <folder>: the hair builder's pieces of his own ears (agent/head-donnie-hair; the set he sent at 6:59 PM MT, Dec 5: film 1,753 points / 2,949 triangles with twins, rough 618 / 1,132), in the file's frame and units; never in git. tilePx: the piece's own tile, by which its uv are made square. byNearestWithinM: a triangle the piece names whose corner has moved since the piece was cut is found by the nearest points within this. followWithinM, rimPoints: see put_ears", "film": {"file": "vince_ears.film.his.npz", "sha256": "ad0ad66d3782b6c4348d7265a186f9231f4f6ab4004389f5360bce770221ca09", "tilePx": [2048, 400]}, "rough": {"file": "vince_ears.rough.his.npz", "sha256": "faf7a67e293e1681a3ee928c0bea1abbfac9539bbb5ccd3f23b502cc0e65e7d4", "tilePx": [1024, 256]}, "byNearestWithinM": 0.004, "followWithinM": 0.02, "rimPoints": 4},
+  "ears": {"note": "fit_head.py --ears <folder>: the hair builder's pieces of his own ears (agent/head-donnie-hair; the set he sent at 6:59 PM MT, Dec 5: film 1,753 points / 2,949 triangles with twins, rough 618 / 1,132), in the file's frame and units; never in git. tilePx: the piece's own tile, by which its uv are made square. byNearestWithinM: a triangle the piece names whose corner has moved since the piece was cut is found by the nearest points within this. followWithinM, rimPoints: see put_ears", "film": {"file": "vince_ears.film.his.npz", "sha256": "ad0ad66d3782b6c4348d7265a186f9231f4f6ab4004389f5360bce770221ca09", "tilePx": [2048, 400]}, "rough": {"file": "vince_ears.rough.his.npz", "sha256": "755cebb88da9aaa40fe30e3bc435345feb5b9333059591df61a2f28ff1b83c09", "tilePx": [1024, 256]}, "byNearestWithinM": 0.004, "followWithinM": 0.02, "rimPoints": 4},
   "teethTuck": {
    "note": "no point of the teeth or the tongue in the flesh in any face of presets.json (tests/faces.head.vince.test.ts): mix by mix the hidden flesh (the mouth's lining and the skin behind the lips) within reachM of a point that is through moves a step a round away from that tooth's own body (whole within fullM); what is still through is drawn onto the nearest point of its own part that is not. No showing point moves.",
    "passes": 3,

@@ -1003,7 +1003,26 @@ def put_ears(Hd, Y, out_kind, tg, name):
     # the rim: each of its points on the head's edge point it was cut to
     rim = np.where(z["weld"] >= 0)[0]; inner = np.where(z["weld"] < 0)[0]
     dw, iw = tree.query(to_m(z["weldPlaceHis"][rim])); assert dw.max() < 1e-5, "a rim point's head point is not where the piece says: %g m" % dw.max()
-    hp = skin[iw]; rim_off = float(np.linalg.norm(co[rim] - Y[hp], axis=1).max()); co[rim] = Y[hp]
+    hp = skin[iw]; Y = Y.copy(); N_in = Hd["N"].copy(); keep_n_head = np.zeros(len(Y), dtype=bool)
+    # weldToHis (the hair builder's second cut, B1248): such a rim point stands on Brandon's surface, and the head's
+    # edge point under it, with every head point at that point's place, moves THERE (a rest point may always move
+    # toward his surface, lead's B1185 (1)); the skin's points among them take the rim point's facing, his surface's,
+    # so that the light does not break at the join. A rim point without it moves onto its head point as before.
+    w2h = z["weldToHis"][rim].astype(bool) if "weldToHis" in z.files else np.zeros(len(rim), dtype=bool)
+    off = np.linalg.norm(co[rim] - Y[hp], axis=1)
+    rim_off = float(off[~w2h].max()) if (~w2h).any() else 0.0; co[rim[~w2h]] = Y[hp[~w2h]]
+    head_moved = {"headPlaces": 0, "headPoints": 0, "meanMm": 0.0, "mostMm": 0.0}
+    if w2h.any():
+        _, all_place = np.unique(np.round(Y, 6), axis=0, return_inverse=True); all_place = all_place.reshape(-1)
+        order = np.argsort(all_place, kind="stable"); starts = np.searchsorted(all_place[order], np.arange(all_place.max() + 2))
+        seen_pl = {}; n_pts = 0
+        for r_, h_ in zip(rim[w2h], hp[w2h]):
+            pl_ = int(all_place[h_])
+            if pl_ in seen_pl:                                          # two rim points on one head place: the first holds it
+                co[r_] = co[seen_pl[pl_]]; continue
+            seen_pl[pl_] = r_; at = order[starts[pl_]:starts[pl_ + 1]]; n_pts += len(at)
+            Y[at] = co[r_]; sk_ = at[part[at] == 0]; N_in[sk_] = no[r_]; keep_n_head[sk_] = True
+        mv = off[w2h]; head_moved = {"headPlaces": len(seen_pl), "headPoints": int(n_pts), "meanMm": round(float(mv.mean() * 1e3), 3), "mostMm": round(float(mv.max() * 1e3), 3)}
     # a triangle the piece carries wound both ways: laid once, written twice
     kt = np.sort(ptri, axis=1); _, first_t, inv_t = np.unique(kt, axis=0, return_index=True, return_inverse=True); inv_t = inv_t.reshape(-1)
     is_first = np.zeros(len(ptri), dtype=bool); is_first[first_t] = True; twinned_p = np.bincount(inv_t, minlength=len(first_t))[inv_t] > 1
@@ -1032,7 +1051,7 @@ def put_ears(Hd, Y, out_kind, tg, name):
         j = np.where(st_)[0]; rows_ears += len(j); most = max(most, float(np.linalg.norm(E[j], axis=1).max()) if len(j) else 0.0)
         tg2.append((np.r_[re[ix][m], n0 + j], np.vstack([d_[m], E[j]])))
     H2 = dict(Hd)
-    H2["P"] = np.vstack([Hd["P"][keep], co]); H2["N"] = np.vstack([Hd["N"][keep], no]); H2["X"] = np.vstack([Hd["X"][keep], co])
+    H2["P"] = np.vstack([Hd["P"][keep], co]); H2["N"] = np.vstack([N_in[keep], no]); H2["X"] = np.vstack([Hd["X"][keep], co])
     H2["tri"] = np.vstack([re[tri[~gone_t]], ptri[is_first] + n0]); H2["part"] = np.r_[part[keep], np.zeros(len(co), dtype=part.dtype)]; H2["st"] = np.r_[st[keep], np.zeros(len(co), dtype=st.dtype)]
     H2["twinned"] = np.r_[np.zeros(int((~gone_t).sum()), dtype=bool), twinned_p[is_first]]
     # the points' colour: the rim's from its head point, the rest from the nearest rim point
@@ -1041,10 +1060,10 @@ def put_ears(Hd, Y, out_kind, tg, name):
     pu0 = Hd.get("pieceUV"); pu0 = pu0[keep] if pu0 is not None else np.full((n0, 2), np.nan)
     H2["pieceUV"] = np.vstack([pu0, puv])
     H2["noWeld"] = np.r_[np.zeros(n0, dtype=np.int64), np.arange(1, len(co) + 1)]
-    H2["keepN"] = np.r_[np.zeros(n0, dtype=bool), np.ones(len(co), dtype=bool)]
+    H2["keepN"] = np.r_[keep_n_head[keep], np.ones(len(co), dtype=bool)]
     rec = {"file": EP[name]["file"], "sha256": EP[name]["sha256"], "points": int(len(co)), "trianglesWithTwins": int(len(ptri)), "trianglesLaid": int(is_first.sum()), "twinsWrittenAgain": int((~is_first).sum()),
            "headTrianglesThePieceNames": int(len(g)), "ofThemFoundByPlaceWithin0.01Mm": int((found & exact).sum()), "foundByTheNearestPointsWithin%gMm" % (EP["byNearestWithinM"] * 1e3): int((found & ~exact).sum()), "notFoundAndLeftInTheHead": int((~found).sum()),
-           "headTrianglesGone": int(gone_t.sum()), "headPointsGone": int((~keep).sum()), "rimPoints": int(len(rim)), "headEdgePointsTheyStandOn": int(len(np.unique(hp))), "rimPointsMovedOntoTheirHeadPointAtMostMm": round(rim_off * 1e3, 4),
+           "headTrianglesGone": int(gone_t.sum()), "headPointsGone": int((~keep).sum()), "rimPoints": int(len(rim)), "headEdgePointsTheyStandOn": int(len(np.unique(hp))), "rimPointsMovedOntoTheirHeadPointAtMostMm": round(rim_off * 1e3, 4), "rimPointsOnHisSurfaceOntoWhichTheHeadsEdgeMoved": int(w2h.sum()), "headEdgeMovedOntoThePiecesRim": head_moved,
            "shapeRowsOfTheGonePoints": rows_gone, "shapeRowsOfTheEars": rows_ears, "anEarPointMovesAtMostMm": round(most * 1e3, 3), "pointsOfTheEarThatFollowAtAll": int((fall > 0).sum() + len(rim)), "pointsOfTheEarThatStayStill": int((fall == 0).sum()),
            "earEdges": int(len(ee)), "earEdgesTornByShape": torn_e, "earEdgesTornOfAllShapes": int(sum(torn_e.values())), "anEarEdgesEndsPartAtMostMm": round(edge_most * 1e3, 3), "pointsOfTheEarAtOnePlacePartAtMostMm": round(part_most * 1e3, 4)}
     return H2, np.vstack([Y[keep], co]), np.r_[out_kind[keep], np.ones(len(co), dtype=out_kind.dtype)], tg2, rec
