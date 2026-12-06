@@ -823,8 +823,10 @@ describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrit
     expect(engine.wallet.potDollars).toBe(100);
 
     // 3. Edge case: money_spent confirmed on the exact same tick nightOver becomes true!
-    // Paid order must be honored (not silently forfeited after game took money), while a second
-    // unpaid queued order must be dropped without free delivery.
+    // The price is not silently forfeited after game took the money: by the lead's ruling B1345 (2) it is given
+    // back on that tick, once, and nothing is served after the night (until that ruling this row held the paid
+    // order to its reach, "shop.under" sounding, after the night's end). A second, unpaid queued order is dropped
+    // without free delivery and without a giving back.
     const edgeShop = createShopEngine({
       config,
       wallet: { looseStacks: 3, rolls: 0, potDollars: 0 },
@@ -843,11 +845,13 @@ describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrit
       nightOver: true,
       gameMoneySpent: [{ to: "house", stacks: 1, what: "beer" }],
     });
-    expect(settled.sounds.some((s) => s.id === "shop.under")).toBe(true);
-    expect(edgeShop.buying.queue).toHaveLength(1);
-    expect(edgeShop.buying.queue[0].itemId).toBe("beer");
-    expect(edgeShop.buying.queue[0].paid).toBe(true);
-    expect(edgeShop.buying.queue[0].phase).toBe("reaching_under");
+    expect(settled.sounds.some((s) => s.id === "shop.under")).toBe(false);
+    expect(edgeShop.buying.queue).toHaveLength(0);
+    expect(settled.givenBack?.map((g) => `${g.itemId} ${g.stacks} stack $${g.dollars} ${g.phase}`)).toEqual(["beer 1 stack $10 taking_payment"]);
+    expect(edgeShop.buying.purchaseHistory.map((b) => b.itemId)).not.toContain("beer");
+    // once: the same call again gives nothing back
+    const again = settleTakingPayment(edgeShop.buying, edgeShop.tick + 2, { level1TalkActive: false, salDealing: false, deferSpendToGame: true, nightOver: true, gameMoneySpent: [{ to: "house", stacks: 1, what: "beer" }] });
+    expect(again.givenBack).toBeUndefined();
 
     // 4. onNewNight tears down all 18 mounted 3D props and disposes 100% of prop GPU resources
     const mountedPropsSnap = collectResources(drawer.activePropsGroup);
