@@ -1007,8 +1007,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // how far the hand rises where it has laid the thing down: PUT_UP_M, or until it is over what stands there
     const upAt = add(down.p, [0, PUT_UP_M, 0]);
     const putUp = Math.max(PUT_UP_M, hoverOver(world, upAt, down.q)[1] - down.p[1], hoverOver(world, add(upAt, [0, 0, 0.03]), down.q)[1] - down.p[1]);
+    // TO A FREE PLACE THE HAND GOES ACROSS FIRST, THEN DOWN (the lead's B1603, 3: "on the way no tick puts the thing
+    // inside a standing thing"). MEASURED before this, the table of 5014ca3f, the keys held at (0.2, 0.3), 47 mm from
+    // his glass's axis, the answer 51.00 mm off: on the straight way down to it the keys were under the glass's top
+    // with their circle over the glass's on 3 ticks, 12.26 mm at the deepest.
+    const across: HandPose | null = freed && laid === freed && h.p[1] > down.p[1] + 1e-4 ? { ...down, p: [down.p[0], h.p[1], down.p[2]] } : null;
     play(h, [
-      { to: down, ticks: Math.max(ticks(0.15), reachTicks(h.p, down.p)) },
+      ...(across ? [{ to: across, ticks: Math.max(1, reachTicks(h.p, across.p)) }] : []),
+      { to: down, ticks: Math.max(ticks(0.15), reachTicks(across ? across.p : h.p, down.p)) },
       { ticks: ticks(0.05) },
       { to: { ...down, pinch: 0, curl: CURLS.open }, ticks: ticks(0.1), holds: null },
       // UP FIRST, THEN BACK (the lead's B1382, 6: a bet moves no other thing over 5 mm). MEASURED before this, real
