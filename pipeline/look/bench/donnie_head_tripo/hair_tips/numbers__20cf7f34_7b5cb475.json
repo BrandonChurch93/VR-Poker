@@ -1,0 +1,494 @@
+{
+ "what": "the hair's one patch ea447382 laid on the rough head of 20cf7f34 (head-file commit 7b5cb475a3460efab8360ff82835a48f105e0abb): px of the seat's stills that differ between the rough head of 20cf7f34 and of 7b5cb475, and the forehead's marks read on the rough head of 7b5cb475",
+ "drawnIn": {
+  "checkout": "ccf703ba227d4d874f289310f27ac24f121fbb4e",
+  "whatItIs": "the heads' merge 20 tip with agent/head-donnie 7b5cb475 merged in",
+  "filesThatDifferFromTheCommit": 0,
+  "merge21": "eb3f11d8948fa78fff912b23fde46160ad6f6c26 adds Sal's head's commit and the mouth's 1572045b; STATED by the mouth's builder (6:43 AM MT, git diff --name-only 3494c34b 1572045b): 1572045b changes nothing that Donnie's head draws; by B1511 (3) the pairs stand on merge 20"
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.335,
+   0
+  ],
+  "fovDeg": {
+   "3x": 17,
+   "6x": 8.55
+  },
+  "stillPx": [
+   1280,
+   720
+  ]
+ },
+ "heads": {
+  "film": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+  "roughOf20cf7f34": "f0e12456d1f9770df4bf4c57248534a372a380b4edbae21022327b6a690f6b63",
+  "roughOf7b5cb475": "562f9f84a4d01a73800e2bf5dd4450b366a671ad57b3d7f8e450df17ef56b4c3",
+  "hisFile": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03 (a copy in /tmp, never in git)"
+ },
+ "pxThatDiffer": {
+  "3x": {
+   "tool": "pipeline/heads/donnie/tripo/still_diff.py",
+   "pairs": [
+    {
+     "a": "h20cf7f34.rough.rest.png",
+     "b": "hA11.rough.rest.png",
+     "px": [
+      1280,
+      720
+     ],
+     "pxOver": {
+      "8": 666,
+      "40": 422
+     },
+     "boxOfThePxOverTheFirst": [
+      351,
+      339,
+      480,
+      425
+     ],
+     "most": 210
+    },
+    {
+     "a": "h20cf7f34.rough.you.png",
+     "b": "hA11.rough.you.png",
+     "px": [
+      1280,
+      720
+     ],
+     "pxOver": {
+      "8": 1248,
+      "40": 795
+     },
+     "boxOfThePxOverTheFirst": [
+      529,
+      229,
+      718,
+      302
+     ],
+     "most": 246
+    },
+    {
+     "a": "h20cf7f34.rough.sal.png",
+     "b": "hA11.rough.sal.png",
+     "px": [
+      1280,
+      720
+     ],
+     "pxOver": {
+      "8": 444,
+      "40": 267
+     },
+     "boxOfThePxOverTheFirst": [
+      494,
+      259,
+      564,
+      311
+     ],
+     "most": 242
+    }
+   ]
+  },
+  "6x": {
+   "tool": "pipeline/heads/donnie/tripo/still_diff.py",
+   "pairs": [
+    {
+     "a": "h20cf7f34.rough.rest.png",
+     "b": "hA11.rough.rest.png",
+     "px": [
+      1280,
+      720
+     ],
+     "pxOver": {
+      "8": 2338,
+      "40": 1600
+     },
+     "boxOfThePxOverTheFirst": [
+      63,
+      320,
+      321,
+      491
+     ],
+     "most": 240
+    },
+    {
+     "a": "h20cf7f34.rough.you.png",
+     "b": "hA11.rough.you.png",
+     "px": [
+      1280,
+      720
+     ],
+     "pxOver": {
+      "8": 4611,
+      "40": 2999
+     },
+     "boxOfThePxOverTheFirst": [
+      418,
+      96,
+      797,
+      244
+     ],
+     "most": 246
+    },
+    {
+     "a": "h20cf7f34.rough.sal.png",
+     "b": "hA11.rough.sal.png",
+     "px": [
+      1280,
+      720
+     ],
+     "pxOver": {
+      "8": 1567,
+      "40": 1026
+     },
+     "boxOfThePxOverTheFirst": [
+      348,
+      150,
+      488,
+      264
+     ],
+     "most": 249
+    }
+   ]
+  }
+ },
+ "foreheadAt6xRestRough": {
+  "tool": "pipeline/heads/donnie/tripo/forehead_read.py",
+  "still": "hA11.rough.rest.png",
+  "his": "his.rough.rest.png",
+  "box": [
+   60,
+   270,
+   640,
+   500
+  ],
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.335,
+    0
+   ],
+   "fovDeg": 8.55
+  },
+  "mmAPx": 0.229,
+  "px": {
+   "skin": 62368,
+   "hair": 66836
+  },
+  "skinsMiddleLuminance": 100.0,
+  "hisSkinsMiddleLuminance": 75.8,
+  "dark": {
+   "px": 2133,
+   "pieces": 20,
+   "piecesOf4PxOrMore": 4,
+   "widestPx": 21.5,
+   "widestMm": 4.93,
+   "luminanceOverTheSkins": 0.19,
+   "inHisFile": {
+    "hairDark": 1877,
+    "skin": 256,
+    "paleThere": 73
+   },
+   "thePieces": [
+    {
+     "px": 1426,
+     "box": [
+      460,
+      270,
+      593,
+      293
+     ],
+     "widthPx": 21.5,
+     "widthMm": 4.93,
+     "luminanceOverTheSkins": 0.16,
+     "inHisFile": {
+      "hairDark": 1313,
+      "skin": 113,
+      "luminanceOverHisSkins": 0.13
+     }
+    },
+    {
+     "px": 436,
+     "box": [
+      444,
+      371,
+      528,
+      397
+     ],
+     "widthPx": 10.0,
+     "widthMm": 2.29,
+     "luminanceOverTheSkins": 0.29,
+     "inHisFile": {
+      "hairDark": 386,
+      "skin": 50,
+      "luminanceOverHisSkins": 0.14
+     }
+    },
+    {
+     "px": 229,
+     "box": [
+      311,
+      433,
+      326,
+      457
+     ],
+     "widthPx": 11.3,
+     "widthMm": 2.59,
+     "luminanceOverTheSkins": 0.14,
+     "inHisFile": {
+      "hairDark": 152,
+      "skin": 77,
+      "luminanceOverHisSkins": 0.41
+     }
+    },
+    {
+     "px": 21,
+     "box": [
+      435,
+      407,
+      437,
+      415
+     ],
+     "widthPx": 4.0,
+     "widthMm": 0.91,
+     "luminanceOverTheSkins": 0.3,
+     "inHisFile": {
+      "hairDark": 21,
+      "skin": 0,
+      "luminanceOverHisSkins": 0.06
+     }
+    }
+   ]
+  },
+  "pale": {
+   "px": 1469,
+   "pieces": 50,
+   "piecesOf4PxOrMore": 28,
+   "widestPx": 8.2,
+   "widestMm": 1.89,
+   "luminanceOverTheSkins": 1.35,
+   "inHisFile": {
+    "hairDark": 155,
+    "skin": 1314,
+    "paleThere": 1009
+   },
+   "thePieces": [
+    {
+     "px": 252,
+     "box": [
+      283,
+      382,
+      322,
+      435
+     ],
+     "widthPx": 8.2,
+     "widthMm": 1.89,
+     "luminanceOverTheSkins": 1.28,
+     "inHisFile": {
+      "hairDark": 1,
+      "skin": 251,
+      "luminanceOverHisSkins": 1.42
+     }
+    },
+    {
+     "px": 216,
+     "box": [
+      168,
+      415,
+      203,
+      471
+     ],
+     "widthPx": 4.5,
+     "widthMm": 1.02,
+     "luminanceOverTheSkins": 1.29,
+     "inHisFile": {
+      "hairDark": 0,
+      "skin": 216,
+      "luminanceOverHisSkins": 1.21
+     }
+    },
+    {
+     "px": 212,
+     "box": [
+      463,
+      291,
+      503,
+      315
+     ],
+     "widthPx": 6.3,
+     "widthMm": 1.45,
+     "luminanceOverTheSkins": 1.38,
+     "inHisFile": {
+      "hairDark": 0,
+      "skin": 212,
+      "luminanceOverHisSkins": 1.82
+     }
+    },
+    {
+     "px": 156,
+     "box": [
+      394,
+      367,
+      418,
+      388
+     ],
+     "widthPx": 8.0,
+     "widthMm": 1.83,
+     "luminanceOverTheSkins": 1.47,
+     "inHisFile": {
+      "hairDark": 0,
+      "skin": 156,
+      "luminanceOverHisSkins": 1.96
+     }
+    },
+    {
+     "px": 98,
+     "box": [
+      580,
+      289,
+      607,
+      296
+     ],
+     "widthPx": 4.5,
+     "widthMm": 1.02,
+     "luminanceOverTheSkins": 1.28,
+     "inHisFile": {
+      "hairDark": 0,
+      "skin": 98,
+      "luminanceOverHisSkins": 1.68
+     }
+    },
+    {
+     "px": 75,
+     "box": [
+      431,
+      398,
+      443,
+      416
+     ],
+     "widthPx": 6.0,
+     "widthMm": 1.37,
+     "luminanceOverTheSkins": 1.56,
+     "inHisFile": {
+      "hairDark": 6,
+      "skin": 69,
+      "luminanceOverHisSkins": 1.73
+     }
+    },
+    {
+     "px": 67,
+     "box": [
+      325,
+      437,
+      332,
+      456
+     ],
+     "widthPx": 5.7,
+     "widthMm": 1.29,
+     "luminanceOverTheSkins": 1.5,
+     "inHisFile": {
+      "hairDark": 0,
+      "skin": 67,
+      "luminanceOverHisSkins": 2.16
+     }
+    },
+    {
+     "px": 62,
+     "box": [
+      525,
+      358,
+      534,
+      371
+     ],
+     "widthPx": 5.7,
+     "widthMm": 1.29,
+     "luminanceOverTheSkins": 1.54,
+     "inHisFile": {
+      "hairDark": 35,
+      "skin": 27,
+      "luminanceOverHisSkins": 0.41
+     }
+    },
+    {
+     "px": 41,
+     "box": [
+      105,
+      444,
+      111,
+      460
+     ],
+     "widthPx": 4.0,
+     "widthMm": 0.91,
+     "luminanceOverTheSkins": 1.43,
+     "inHisFile": {
+      "hairDark": 41,
+      "skin": 0,
+      "luminanceOverHisSkins": 0.14
+     }
+    },
+    {
+     "px": 35,
+     "box": [
+      528,
+      375,
+      534,
+      386
+     ],
+     "widthPx": 4.0,
+     "widthMm": 0.91,
+     "luminanceOverTheSkins": 1.5,
+     "inHisFile": {
+      "hairDark": 26,
+      "skin": 9,
+      "luminanceOverHisSkins": 0.34
+     }
+    },
+    {
+     "px": 23,
+     "box": [
+      272,
+      447,
+      282,
+      452
+     ],
+     "widthPx": 2.8,
+     "widthMm": 0.65,
+     "luminanceOverTheSkins": 1.23,
+     "inHisFile": {
+      "hairDark": 14,
+      "skin": 9,
+      "luminanceOverHisSkins": 0.49
+     }
+    },
+    {
+     "px": 23,
+     "box": [
+      292,
+      455,
+      303,
+      458
+     ],
+     "widthPx": 2.8,
+     "widthMm": 0.65,
+     "luminanceOverTheSkins": 1.2,
+     "inHisFile": {
+      "hairDark": 2,
+      "skin": 21,
+      "luminanceOverHisSkins": 1.24
+     }
+    }
+   ]
+  }
+ }
+}
