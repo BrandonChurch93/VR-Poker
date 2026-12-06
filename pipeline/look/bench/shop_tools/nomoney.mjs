@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // VRPOKER_AGENT=<name> node pipeline/look/bench/shop_tools/nomoney.mjs --out <folder outside the repo> [--tier rough]
-//     [--seed 141] [--item ball] [--after 31] [--ticks 4200] [--times 3] [--png]
+//     [--seed 141] [--item ball] [--after 31] [--ticks 4200] [--times 3] [--png] [--presses 30:boombox,60:camera,...]
 // THE BUY CARD READING NO MONEY, FROM THE SEAT (the lead's B1537 (3), B1593 (4); src/shop/plate.ts).
 // One take of a night of the lead's list as tests/shop.nomoney.test.ts plays it: the preset night.later, the seed
 // of --seed, the game playing itself, the whole menu pressed round, one press every 300 ticks from tick 30
@@ -9,6 +9,8 @@
 // second time with ONE press more: `shop.tile:<item>` two ticks after that tick, which opens that thing's page on
 // the card and buys nothing (a later press of the round has turned the card to another thing's page by then). It
 // says whether the second take's rows of the shop are the first's, tick for tick, card apart.
+// With --presses <tick:thing,...> those presses of Buy are the night's and the round is not pressed (the made
+// night of tests/shop.nomoney.test.ts: six things for the 200 dollars, no Buy struck).
 // Written, with its record: nomoney_seed<seed>_tick<tick>_<times>x_<tier>.jpg (or .png with --png): the house
 // card by the free camera at the seat's eye place, aimed at the card's middle, the field of view of 70 degrees
 // narrowed --times times, on the tick --after ticks after the order left (rounded down to a drawn frame; a drawn
@@ -46,8 +48,18 @@ const EYE = [0, cfg.seat.eyeHeightM, cfg.seat.tableDiameterM / 2 + 0.3];
 const PRESET = "night.later";
 const EVERY = 300;
 const FIRST = 30;
+const PRESSES = a.flag("presses", "");
 const round = [];
-for (let n = 0; FIRST + n * EVERY < TICKS; n++) round.push({ tick: FIRST + n * EVERY, presses: [`shop.buy:${items[(n + SEED) % items.length]}`] });
+if (PRESSES) {
+  for (const one of PRESSES.split(",")) {
+    const [at, thing] = one.split(":");
+    if (!Number.isInteger(Number(at)) || !items.includes(thing)) { console.error(`nomoney.mjs: --presses ${one} is not <tick>:<thing of the menu>`); process.exit(2); }
+    round.push({ tick: Number(at), presses: [`shop.buy:${thing}`] });
+  }
+  round.sort((x, y) => x.tick - y.tick);
+} else {
+  for (let n = 0; FIRST + n * EVERY < TICKS; n++) round.push({ tick: FIRST + n * EVERY, presses: [`shop.buy:${items[(n + SEED) % items.length]}`] });
+}
 
 const T0 = Date.now();
 const stage = (said) => console.error(`[${((Date.now() - T0) / 1000).toFixed(1)} s] ${said}`);
@@ -63,10 +75,13 @@ try {
     if (load) await v.loadTake(t.text);
     const info = v.info();
     // each row of the shop without the card's own state (which page lies open), as text: the same night has the same rows
-    const shopRows = (take.slices.shop ?? []).map(([at, part]) => {
+    // (a take writes a row when any of the slice changed, so a row on which the card's page alone changed is left out here)
+    const shopRows = [];
+    for (const [at, part] of take.slices.shop ?? []) {
       const { cardOpen, card, ...rest } = part ?? {};
-      return [at, JSON.stringify(rest)];
-    });
+      const text = JSON.stringify(rest);
+      if (shopRows.length === 0 || shopRows[shopRows.length - 1][1] !== text) shopRows.push([at, text]);
+    }
     const short = (take.slices.shop ?? []).map(([at, part]) => ({ tick: at, short: part?.short ?? null }));
     const game = (take.slices.game ?? []).map(([at, part]) => [at, part?.view?.seats?.You?.dollars ?? null]);
     const shopParts = (take.slices.shop ?? []).map(([at, part]) => [at, {
@@ -101,6 +116,11 @@ try {
   const sameNight = made.shopRows.length === plain.shopRows.length && made.shopRows.every(([at, text], i) => plain.shopRows[i][0] === at && plain.shopRows[i][1] === text);
   const leftAgain = leftOf(made);
   stage(`the take is made and loaded: ${made.ticks} ticks; the shop's rows without the card's page ${sameNight ? "are" : "are NOT"} the first take's`);
+  if (!sameNight) {
+    const i = made.shopRows.findIndex(([at, text], k) => !plain.shopRows[k] || plain.shopRows[k][0] !== at || plain.shopRows[k][1] !== text);
+    console.error(`nomoney.mjs: the shop's rows first differ at row ${i} of ${made.shopRows.length} against ${plain.shopRows.length}: with the press tick ${made.shopRows[i]?.[0]} ${String(made.shopRows[i]?.[1]).slice(0, 400)} | without, tick ${plain.shopRows[i]?.[0]} ${String(plain.shopRows[i]?.[1]).slice(0, 400)}`);
+    process.exit(1);
+  }
   if (leftAgain !== left) { console.error(`nomoney.mjs: with the press more the ${ITEM} left on ${leftAgain}, not ${left}`); process.exit(1); }
 
   const frame = drawTick / made.ticksPerFrame;
@@ -143,7 +163,7 @@ try {
     autoplay: made.autoplay,
     takeSha256: made.sha256,
     takeTicks: made.ticks,
-    script: `${script.length} rows: the whole menu pressed round, shop.buy:<thing number (n + ${SEED}) of the menu> on tick ${FIRST} + ${EVERY} n (the night of tests/shop.nomoney.test.ts), and ONE press more, shop.tile:${ITEM} on tick ${tileAt}: it opens that thing's page on the card and buys nothing`,
+    script: `${script.length} rows: ${PRESSES ? `the presses of Buy ${PRESSES} and no round` : `the whole menu pressed round, shop.buy:<thing number (n + ${SEED}) of the menu> on tick ${FIRST} + ${EVERY} n (the night of tests/shop.nomoney.test.ts)`}, and ONE press more, shop.tile:${ITEM} on tick ${tileAt}: it opens that thing's page on the card and buys nothing`,
     theShopsRowsAreTheNightsWithoutThatPress: sameNight,
     item: ITEM,
     price: cfg.shop.items.find((i) => i.id === ITEM).price,
@@ -160,6 +180,8 @@ try {
     times: TIMES,
     camera,
     file: name,
+    // what the page said of errors while it drew (a shader of the game's that did not compile is named here)
+    pageErrors: consoleLines.filter((l) => /^(error|pageerror)/.test(l)).map((l) => l.split("\n").filter((x) => /ERROR|Material Name|Shader Error/.test(x)).join(" | ").slice(0, 600)),
   };
   writeRecord(file, record);
   console.log(`${name}: seed ${SEED}, the ${ITEM} left for want of dollars on tick ${left} with ${record.dollarsOnThatTick} dollars against ${record.price}; drawn on tick ${drawTick} (${drawTick - left} after); the take's shop row there ${JSON.stringify(shopOnDraw)}`);
