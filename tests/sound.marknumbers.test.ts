@@ -15,7 +15,9 @@ const wordText = readFileSync(join(root, "tests/talk.wordtimes.test.ts"), "utf8"
 const listText = readFileSync(join(root, "tests/livesound.listread.test.ts"), "utf8");
 const pins = { rows: 901, passed: 892, kept: 887, notPassed: ["A5.07", "D1.13", "Z9.99"], passedWithNoWord: ["C6.21", "D1.r01", "D1.r03", "D2.r01", "D2.r04", "F1.33", "F1.35"], noWordKinds: ["C6.21 line", "D1.r01 cue", "D1.r03 cue", "D2.r01 cue", "D2.r04 cue", "F1.33 sound", "F1.35 sound"], late: 333, latePassed: 331, tick: 71234, soundRows: 2001 };
 // Every run of digits (with its commas) and every list of quoted ids becomes one mark: what is left is the text.
-const shape = (t: string) => t.replace(/( did not pass) \([^)]*\)/, "$1 (IDS)").replace(/\[(?:"[A-Z]\d+\.[\w.]+(?: (?:line|cue|sound))?"(?:, )?)+\]/g, "[IDS]").replace(/\d[\d,]*/g, "N");
+// A list with no id in it (`[]`) is a list of ids too: since Dec 6, 2026 (the lead's ruling B1368) no row of the
+// list of files is left not passed, and the word test's list of them stands empty.
+const shape = (t: string) => t.replace(/( did not pass) \([^)]*\)/, "$1 (IDS)").replace(/\[(?:"[A-Z]\d+\.[\w.]+(?: (?:line|cue|sound))?"(?:, )?)*\]/g, "[IDS]").replace(/\d[\d,]*/g, "N");
 
 describe("the pinned numbers of the list are written by a tool that changes numbers only (B544 (2a), B565 (4))", () => {
   it("writes every pinned number into the two tests as they stand, and nothing but numbers and ids changes", () => {
@@ -117,7 +119,10 @@ describe("the rows the word test names as shared out by characters (the loop sto
 
   it("reads the ids the test names now", () => {
     const named: string[] = sharedOutIn(wordText)!;
-    expect(named.length).toBeGreaterThanOrEqual(3);
+    // Until Dec 6, 2026, 2:19 AM MT this line read `toBeGreaterThanOrEqual(3)`. A3.16's words were placed (the lead's
+    // ruling B1368 (1)) and it left the list by the rule below; no row not passed is left to join in its place, so
+    // the list names two rows (A6.53, which has no timing in the list of files; C6.21, which has no word).
+    expect(named.length).toBeGreaterThanOrEqual(2);
     // Until Dec 6, 2026 this line read `toContain("A5.07")`. A5.07's one word was placed by the file's own envelope
     // (the lead's ruling B1337 (2)) and it left the list by the rule below. What the line held is kept without a
     // row's name: the list names a row of the list of files whose word times did not pass, while there is one.
