@@ -2059,3 +2059,35 @@ Scratch 2c742505 = the line 87d352c6 (next15 a06ad906 + the table's f9670000 + t
 - STATED by the lead (B1668, 2): a press on a thing for which the cap answers waits is refused at the press; test first, in a commit of its own after way (a).
 - UNKNOWN: the same rows on a tree with the sound's commit; what the cap named on the 10 presses with eight standing.
 - Free disk 2774 MB.
+
+## 11:21 AM MT, Dec 6 — the guard's commit read whole; the press and the table's answer; seed 93 with the sound's commit
+
+MEASURED on the scratch merge 5bdcf268af6cc011071948663dc0b9ded2017b2c (the line 87d352c6 = next15 a06ad906 + table
+f9670000 + hands f033d29f + heads 4f4646b9, with the guard's commit 54116eb6), a clean temp tree, the list read:
+tsc 0; the shop's 54 files 636 of 636 (260.92 s); the three whole-night files 23 of 23 (129.76 s); tests/talk* 167
+of 168 (294.60 s) and six files of other builders 82 of 83 (234.23 s), the one row in each being seed 3's last tick
+96,388 against the pin 96,524 (tests/talk.siren, tests/men.rowswhole; the joiner's pin, B1657 (2)). Expected
+failures 0. 54116eb6 pushed at 11:14 AM MT.
+
+MEASURED by a probe never committed, on 5bdcf268 (B1682 (2)): the set of things the table would let Sal take off
+(takeOffSet over the table's own mayTakeOff), read on the tick of the press and again on each tick the engine itself
+asks (the order first in line, waiting 600 ticks, the gate open).
+- The eleven nights on the table's own answer (the still-head night of seed 1 and seeds 1 to 10 with the head
+  looking round): 58 presses where the cap answered waits. A set at the press for 57 (52 served, 5 left for want of
+  dollars, 0 by the guard). No set for 1: seed 9, the boombox pressed on tick 11,130 with 7 things standing and the
+  table saying yes for 4; served on tick 11,394 with no thing taken off by hand (the head turned).
+- The engine came to ask for 9 of the 58: a set at the press and a set at the asking for 9 of 9. Its size or the
+  count the table said yes for differed in 3 (darts 3 to 2, glass 1 to 2, bottle_rocket yes for 3 to 2). For 49 the
+  order was served before the engine asked.
+- The made-up night (seed 1, the head still, no thing may be taken off): 18 presses with waits, no set at the press
+  for 18; the engine asked for 16, no set on any of 22,542 asking ticks; 16 off by the guard, 2 left for dollars.
+STATED by the lead (B1682): way (B), the press refused only when the cap answers waits and the table gives nothing.
+NOT BUILT: said to the lead at 11:18 that it would refuse seed 9's boombox, served today; his word awaited.
+
+MEASURED on a scratch of the line + 54116eb6 + the ear's draft + the sound's six files (a9e4ac0e, a probe): seed
+93's lighter, pressed on 26,131, is taken off by the guard on tick 31,706 (31,622 without the sound's files; 30,347
+before the guard's commit). The ear's draft (local, not pushed, B1650 (3)) pins 31,706, 18,409 and 17,536 and has
+tests/shop.economy-stress read the list: on f4cb8cdf those two files 33 of 33 (125.37 s). The whole read of the
+draft on a scratch is running. UNKNOWN until it ends: every other row there.
+
+Free disk 2,770 MB.
