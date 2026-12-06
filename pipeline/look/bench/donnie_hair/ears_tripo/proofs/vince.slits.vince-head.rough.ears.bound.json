@@ -9,13 +9,18 @@
  "dotsAMm": 10.0,
  "sides": {
   "hisLeft yaw 0": {
-   "shutInPlaces": 1,
-   "theirAreaMm2": 2.47,
+   "shutInPlaces": 2,
+   "theirAreaMm2": 3.24,
    "theLargest": [
     {
-     "mm2": 2.47,
-     "y": -1.6,
-     "acrossMm": 14.8
+     "mm2": 3.14,
+     "y": 12.7,
+     "acrossMm": 20.0
+    },
+    {
+     "mm2": 0.1,
+     "y": 10.2,
+     "acrossMm": 21.9
     }
    ]
   },
@@ -30,13 +35,18 @@
    "theLargest": []
   },
   "hisLeft yaw 14": {
-   "shutInPlaces": 1,
-   "theirAreaMm2": 3.93,
+   "shutInPlaces": 2,
+   "theirAreaMm2": 6.65,
    "theLargest": [
     {
-     "mm2": 3.93,
-     "y": -1.3,
-     "acrossMm": -15.2
+     "mm2": 6.15,
+     "y": 12.2,
+     "acrossMm": -8.3
+    },
+    {
+     "mm2": 0.5,
+     "y": 9.8,
+     "acrossMm": -6.7
     }
    ]
   },
@@ -56,15 +66,9 @@
    "theLargest": []
   },
   "hisRight yaw -35": {
-   "shutInPlaces": 1,
-   "theirAreaMm2": 0.07,
-   "theLargest": [
-    {
-     "mm2": 0.07,
-     "y": -48.4,
-     "acrossMm": 36.0
-    }
-   ]
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
   },
   "hisRight yaw 35": {
    "shutInPlaces": 0,

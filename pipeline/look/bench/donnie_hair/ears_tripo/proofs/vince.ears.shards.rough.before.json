@@ -1,0 +1,76 @@
+{
+ "tool": "ear_shards.py",
+ "head": "vince-head.rough.glb",
+ "tier": "rough",
+ "overMm": 0.3,
+ "sides": {
+  "hisLeft": {
+   "leftInByEarCover": {
+    "trianglesNearTheEar": 20,
+    "ofThoseWithAPlaceOverTheEar": 16,
+    "theirAreaMm2": 675.4,
+    "areaOverTheEarMm2": 204.1,
+    "ofThatWhereThePieceFacesOutwardMm2": 158.7,
+    "mostMmOver": 7.86
+   },
+   "mixedHairAndSkin": {
+    "trianglesNearTheEar": 54,
+    "ofThoseWithAPlaceOverTheEar": 18,
+    "theirAreaMm2": 1107.0,
+    "areaOverTheEarMm2": 215.2,
+    "ofThatWhereThePieceFacesOutwardMm2": 159.6,
+    "mostMmOver": 4.92
+   },
+   "hair": {
+    "trianglesNearTheEar": 118,
+    "ofThoseWithAPlaceOverTheEar": 9,
+    "theirAreaMm2": 433.5,
+    "areaOverTheEarMm2": 115.0,
+    "ofThatWhereThePieceFacesOutwardMm2": 9.3,
+    "mostMmOver": 17.84
+   },
+   "skinOutsideTheCut": {
+    "trianglesNearTheEar": 111,
+    "ofThoseWithAPlaceOverTheEar": 23,
+    "theirAreaMm2": 501.8,
+    "areaOverTheEarMm2": 161.3,
+    "ofThatWhereThePieceFacesOutwardMm2": 118.5,
+    "mostMmOver": 7.22
+   }
+  },
+  "hisRight": {
+   "leftInByEarCover": {
+    "trianglesNearTheEar": 32,
+    "ofThoseWithAPlaceOverTheEar": 17,
+    "theirAreaMm2": 916.6,
+    "areaOverTheEarMm2": 226.5,
+    "ofThatWhereThePieceFacesOutwardMm2": 92.9,
+    "mostMmOver": 2.51
+   },
+   "mixedHairAndSkin": {
+    "trianglesNearTheEar": 74,
+    "ofThoseWithAPlaceOverTheEar": 45,
+    "theirAreaMm2": 1530.9,
+    "areaOverTheEarMm2": 539.8,
+    "ofThatWhereThePieceFacesOutwardMm2": 359.7,
+    "mostMmOver": 7.19
+   },
+   "hair": {
+    "trianglesNearTheEar": 114,
+    "ofThoseWithAPlaceOverTheEar": 25,
+    "theirAreaMm2": 1331.9,
+    "areaOverTheEarMm2": 334.1,
+    "ofThatWhereThePieceFacesOutwardMm2": 138.5,
+    "mostMmOver": 6.3
+   },
+   "skinOutsideTheCut": {
+    "trianglesNearTheEar": 78,
+    "ofThoseWithAPlaceOverTheEar": 26,
+    "theirAreaMm2": 619.8,
+    "areaOverTheEarMm2": 225.5,
+    "ofThatWhereThePieceFacesOutwardMm2": 124.2,
+    "mostMmOver": 17.31
+   }
+  }
+ }
+}

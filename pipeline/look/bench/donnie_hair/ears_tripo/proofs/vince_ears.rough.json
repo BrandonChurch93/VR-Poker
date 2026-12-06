@@ -7,333 +7,328 @@
  ],
  "sides": {
   "hisLeft": {
-   "points": 279,
-   "triangles": 543,
-   "areaMm2": 13936.8,
-   "pointsOnTheRim": 74,
-   "pointsWeldedToTheHeadsEdge": 36,
-   "pointsTurnedUnder": 47,
-   "mostTurnedUnderMm": 0.3,
+   "points": 287,
+   "triangles": 570,
+   "areaMm2": 14498.6,
+   "pointsOnTheRim": 65,
+   "pointsWeldedToTheHeadsEdge": 34,
+   "pointsTurnedUnder": 68,
+   "mostTurnedUnderMm": 0.2,
    "toHisSurfaceAsReduced": {
-    "meanMm": 0.331,
-    "p95Mm": 1.269,
-    "mostMm": 5.344
+    "meanMm": 0.289,
+    "p95Mm": 0.73,
+    "mostMm": 3.139
    },
    "toHisSurfaceWithTheRimTurnedUnder": {
-    "meanMm": 0.346,
-    "p95Mm": 1.269,
-    "mostMm": 5.344
+    "meanMm": 0.193,
+    "p95Mm": 0.508,
+    "mostMm": 0.745
    },
    "toHisSurfacePointsNotTurnedUnder": {
-    "meanMm": 0.369,
-    "p95Mm": 1.389,
-    "mostMm": 5.344
+    "meanMm": 0.329,
+    "p95Mm": 1.269,
+    "mostMm": 3.139
+   },
+   "weldedPairsSetOnHisSurface": {
+    "pairs": 34,
+    "theHeadsPointMovesMm_mean_most": [
+     0.947,
+     3.139
+    ],
+    "weldedPointsLeftWhereTheHeadIs": 0
    },
    "reduce": {
     "tool": "ear_reduce.py",
     "welded": [
      {
-      "theHolesEdgePointsOnHisSkinInARun": 36,
-      "itsEdges": 35,
+      "theHolesEdgePointsOnHisSkinInARun": 34,
+      "itsEdges": 33,
       "itsEdgeMm_median_most": [
-       7.01,
-       31.09
+       6.54,
+       29.55
       ],
-      "hisTrianglesTakenOutOfThePiece": 11842,
-      "scrapsTakenOut": 219,
+      "hisTrianglesTakenOutOfThePiece": 15740,
+      "scrapsTakenOut": 214,
       "weldInMm": 1.5,
       "weldOutMm": 8.0,
       "weldNearMm": 5.0,
-      "itsEdgesThatAreThePiecesRimAfter": 35,
-      "rimEdgesNearTheRunAfterTheReducer": 35,
-      "ofThoseInTheRunJoined": 23,
-      "stepsOfThePiecesEdgeDrawnTogether": 0,
-      "pointsOfThePiecesEdgeSetInsideTheHeadsEdge": 3,
-      "trianglesOfTheStrip": 57,
-      "ofThoseTurnedAgainstHisSurface": 6,
+      "itsEdgesThatAreThePiecesRimAfter": 33,
+      "rimEdgesNearTheRunAfterTheReducer": 38,
+      "ofThoseInTheRunJoined": 26,
+      "stepsOfThePiecesEdgeDrawnTogether": 1,
+      "pointsOfThePiecesEdgeSetInsideTheHeadsEdge": 4,
+      "trianglesOfTheStrip": 58,
+      "ofThoseTurnedAgainstHisSurface": 7,
       "teethOfTheHoleTakenAsTheHeadsOwnTriangle": 1
      }
     ],
-    "pointsWelded": 36,
+    "pointsWelded": 34,
     "splitAtYMm": null,
     "his": {
-     "points": 51011,
-     "triangles": 101124,
-     "edgesOnTheRim": 898
+     "points": 57938,
+     "triangles": 114879,
+     "edgesOnTheRim": 1003
     },
     "trianglesFillingTheRimsSmallLoops": 3,
     "edgesOnTheRimBeforeAndAfterEvening": [
-     1075,
-     125
+     1089,
+     122
     ],
     "leastEdgeMm": 2.5,
-    "asked": 425,
+    "asked": 450,
     "unwrapping": "MINIMUM_STRETCH",
     "low": {
-     "points": 279,
-     "triangles": 483,
-     "edgesOnTheRim": 75,
+     "points": 287,
+     "triangles": 508,
+     "edgesOnTheRim": 66,
      "loopsOfTheRim": 1,
      "edgesOfMoreThanTwo": 0,
      "eulerNumber": 0,
-     "trianglesAgainstHisSurface": 8,
-     "seamEdges": 17,
-     "trianglesOfTheOuterChart": 349,
-     "trianglesOfTheBackChart": 134,
+     "trianglesAgainstHisSurface": 10,
+     "seamEdges": 16,
+     "trianglesOfTheOuterChart": 381,
+     "trianglesOfTheBackChart": 127,
      "trianglesOfTheOuterChartsLowerHalf": 0,
-     "twinsAddedForTrianglesAgainstHisSurface": 60,
-     "trianglesWithTheTwins": 543
+     "twinsAddedForTrianglesAgainstHisSurface": 62,
+     "trianglesWithTheTwins": 570
     }
    },
-   "placesRead": 155841,
+   "placesRead": 168831,
    "placesToHisSurfaceMm_mean_most": [
-    0.498,
-    7.287
+    0.396,
+    6.499
    ],
-   "hisRoughnessThere_mean": 0.385,
+   "hisRoughnessThere_mean": 0.386,
    "hisNormalPictureLeansFromHisSurface_deg_mean_p99": [
-    3.33,
-    51.97
+    3.44,
+    52.34
    ],
-   "pointsAfterTheSeams": 298
+   "pointsAfterTheSeams": 305
   },
   "hisRight": {
-   "points": 290,
-   "triangles": 589,
-   "areaMm2": 13980.6,
-   "pointsOnTheRim": 74,
-   "pointsWeldedToTheHeadsEdge": 49,
-   "pointsTurnedUnder": 31,
-   "mostTurnedUnderMm": 0.3,
+   "points": 285,
+   "triangles": 549,
+   "areaMm2": 14006.4,
+   "pointsOnTheRim": 71,
+   "pointsWeldedToTheHeadsEdge": 31,
+   "pointsTurnedUnder": 63,
+   "mostTurnedUnderMm": 0.2,
    "toHisSurfaceAsReduced": {
-    "meanMm": 0.353,
-    "p95Mm": 1.886,
-    "mostMm": 3.48
+    "meanMm": 0.291,
+    "p95Mm": 0.705,
+    "mostMm": 3.405
    },
    "toHisSurfaceWithTheRimTurnedUnder": {
-    "meanMm": 0.362,
-    "p95Mm": 1.886,
-    "mostMm": 3.48
+    "meanMm": 0.184,
+    "p95Mm": 0.457,
+    "mostMm": 0.642
    },
    "toHisSurfacePointsNotTurnedUnder": {
-    "meanMm": 0.366,
-    "p95Mm": 2.027,
-    "mostMm": 3.48
+    "meanMm": 0.321,
+    "p95Mm": 0.938,
+    "mostMm": 3.405
+   },
+   "weldedPairsSetOnHisSurface": {
+    "pairs": 31,
+    "theHeadsPointMovesMm_mean_most": [
+     1.026,
+     3.405
+    ],
+    "weldedPointsLeftWhereTheHeadIs": 0
    },
    "reduce": {
     "tool": "ear_reduce.py",
     "welded": [
      {
-      "theHolesEdgePointsOnHisSkinInARun": 26,
-      "itsEdges": 25,
+      "theHolesEdgePointsOnHisSkinInARun": 20,
+      "itsEdges": 19,
       "itsEdgeMm_median_most": [
-       6.75,
+       6.98,
        20.98
       ],
-      "hisTrianglesTakenOutOfThePiece": 8066,
-      "scrapsTakenOut": 441,
+      "hisTrianglesTakenOutOfThePiece": 9873,
+      "scrapsTakenOut": 953,
       "weldInMm": 1.5,
       "weldOutMm": 8.0,
       "weldNearMm": 5.0,
-      "itsEdgesThatAreThePiecesRimAfter": 25,
-      "rimEdgesNearTheRunAfterTheReducer": 18,
+      "itsEdgesThatAreThePiecesRimAfter": 19,
+      "rimEdgesNearTheRunAfterTheReducer": 19,
       "ofThoseInTheRunJoined": 17,
       "stepsOfThePiecesEdgeDrawnTogether": 0,
       "pointsOfThePiecesEdgeSetInsideTheHeadsEdge": 1,
-      "trianglesOfTheStrip": 42,
-      "ofThoseTurnedAgainstHisSurface": 0,
+      "trianglesOfTheStrip": 36,
+      "ofThoseTurnedAgainstHisSurface": 1,
       "teethOfTheHoleTakenAsTheHeadsOwnTriangle": 0
      },
      {
-      "theHolesEdgePointsOnHisSkinInARun": 19,
-      "itsEdges": 18,
+      "theHolesEdgePointsOnHisSkinInARun": 11,
+      "itsEdges": 10,
       "itsEdgeMm_median_most": [
-       6.24,
-       14.05
+       6.17,
+       14.95
       ],
-      "hisTrianglesTakenOutOfThePiece": 3437,
-      "scrapsTakenOut": 24,
+      "hisTrianglesTakenOutOfThePiece": 1404,
+      "scrapsTakenOut": 0,
       "weldInMm": 1.5,
       "weldOutMm": 8.0,
       "weldNearMm": 5.0,
-      "itsEdgesThatAreThePiecesRimAfter": 18,
-      "rimEdgesNearTheRunAfterTheReducer": 16,
-      "ofThoseInTheRunJoined": 15,
-      "stepsOfThePiecesEdgeDrawnTogether": 1,
-      "pointsOfThePiecesEdgeSetInsideTheHeadsEdge": 5,
-      "trianglesOfTheStrip": 32,
-      "ofThoseTurnedAgainstHisSurface": 8,
-      "teethOfTheHoleTakenAsTheHeadsOwnTriangle": 1
-     },
-     {
-      "theHolesEdgePointsOnHisSkinInARun": 6,
-      "itsEdges": 5,
-      "itsEdgeMm_median_most": [
-       16.21,
-       20.23
-      ],
-      "hisTrianglesTakenOutOfThePiece": 974,
-      "scrapsTakenOut": 8,
-      "weldInMm": 1.5,
-      "weldOutMm": 8.0,
-      "weldNearMm": 5.0,
-      "itsEdgesThatAreThePiecesRimAfter": 5,
-      "rimEdgesNearTheRunAfterTheReducer": 10,
-      "ofThoseInTheRunJoined": 4,
-      "stepsOfThePiecesEdgeDrawnTogether": 1,
-      "pointsOfThePiecesEdgeSetInsideTheHeadsEdge": 4,
-      "trianglesOfTheStrip": 9,
-      "ofThoseTurnedAgainstHisSurface": 1,
+      "itsEdgesThatAreThePiecesRimAfter": 10,
+      "rimEdgesNearTheRunAfterTheReducer": 5,
+      "ofThoseInTheRunJoined": 3,
+      "stepsOfThePiecesEdgeDrawnTogether": 0,
+      "pointsOfThePiecesEdgeSetInsideTheHeadsEdge": 0,
+      "trianglesOfTheStrip": 13,
+      "ofThoseTurnedAgainstHisSurface": 2,
       "teethOfTheHoleTakenAsTheHeadsOwnTriangle": 0
      }
     ],
-    "pointsWelded": 49,
+    "pointsWelded": 31,
     "splitAtYMm": null,
     "his": {
-     "points": 51892,
-     "triangles": 102994,
-     "edgesOnTheRim": 788
+     "points": 59186,
+     "triangles": 117297,
+     "edgesOnTheRim": 1085
     },
     "trianglesFillingTheRimsSmallLoops": 1,
     "edgesOnTheRimBeforeAndAfterEvening": [
-     970,
-     117
+     1110,
+     127
     ],
     "leastEdgeMm": 2.5,
-    "asked": 425,
+    "asked": 450,
     "unwrapping": "MINIMUM_STRETCH",
     "low": {
-     "points": 290,
-     "triangles": 506,
-     "edgesOnTheRim": 74,
-     "loopsOfTheRim": 2,
+     "points": 285,
+     "triangles": 497,
+     "edgesOnTheRim": 71,
+     "loopsOfTheRim": 1,
      "edgesOfMoreThanTwo": 0,
-     "eulerNumber": 0,
-     "trianglesAgainstHisSurface": 19,
-     "seamEdges": 29,
-     "trianglesOfTheOuterChart": 428,
-     "trianglesOfTheBackChart": 78,
+     "eulerNumber": 1,
+     "trianglesAgainstHisSurface": 6,
+     "seamEdges": 28,
+     "trianglesOfTheOuterChart": 430,
+     "trianglesOfTheBackChart": 67,
      "trianglesOfTheOuterChartsLowerHalf": 0,
-     "twinsAddedForTrianglesAgainstHisSurface": 83,
-     "trianglesWithTheTwins": 589
+     "twinsAddedForTrianglesAgainstHisSurface": 52,
+     "trianglesWithTheTwins": 549
     }
    },
-   "placesRead": 156290,
+   "placesRead": 163044,
    "placesToHisSurfaceMm_mean_most": [
-    0.404,
-    7.957
+    0.209,
+    2.933
    ],
-   "hisRoughnessThere_mean": 0.382,
+   "hisRoughnessThere_mean": 0.385,
    "hisNormalPictureLeansFromHisSurface_deg_mean_p99": [
-    1.48,
-    34.76
+    2.27,
+    49.05
    ],
-   "pointsAfterTheSeams": 320
+   "pointsAfterTheSeams": 314
   }
  },
- "texelsAMm": 1.672,
+ "texelsAMm": 1.706,
  "texelsAMmAsked": 4.15,
  "charts": [
   {
    "side": "hisRight",
    "chart": "outer",
-   "triangles": 504,
-   "turnedDeg": 116.0,
+   "triangles": 475,
+   "turnedDeg": 77.0,
    "boxMm": [
-    259.4,
-    140.4
+    269.4,
+    140.2
    ],
    "atPx": [
     8,
     8
    ],
    "sizePx": [
-    434,
-    235
+    460,
+    240
    ]
   },
   {
    "side": "hisLeft",
    "chart": "outer",
-   "triangles": 388,
+   "triangles": 423,
    "turnedDeg": 129.0,
    "boxMm": [
-    140.1,
-    143.2
+    118.9,
+    140.4
    ],
    "atPx": [
-    450,
+    476,
     8
    ],
    "sizePx": [
-    235,
+    203,
     240
    ]
   },
   {
    "side": "hisLeft",
    "chart": "back",
-   "triangles": 155,
-   "turnedDeg": 52.0,
+   "triangles": 147,
+   "turnedDeg": 51.0,
    "boxMm": [
-    156.2,
-    142.2
+    151.1,
+    140.5
    ],
    "atPx": [
-    693,
+    687,
     8
    ],
    "sizePx": [
-    262,
-    238
+    258,
+    240
    ]
   },
   {
    "side": "hisRight",
    "chart": "back",
-   "triangles": 85,
+   "triangles": 74,
    "turnedDeg": 0.0,
    "boxMm": [
-    22.7,
-    133.2
+    23.1,
+    132.2
    ],
    "atPx": [
-    963,
+    953,
     8
    ],
    "sizePx": [
-    38,
-    223
+    40,
+    226
    ]
   }
  ],
  "texels": {
-  "drawn": 71832,
-  "padded": 27261,
-  "placesRead": 312131,
-  "placesWhoseNormalStoodBehindThePiece": 1959,
+  "drawn": 78539,
+  "padded": 27327,
+  "placesRead": 331875,
+  "placesWhoseNormalStoodBehindThePiece": 915,
   "theWrittenNormalLeansFromThePiece_deg_mean_p99_most": [
-   17.13,
-   82.82,
+   16.88,
+   74.26,
    87.14
   ],
-  "hisRoughnessOnTheEars_mean": 0.383,
+  "hisRoughnessOnTheEars_mean": 0.385,
   "hisThirdPictureOnTheEars_meanOfEachChannel": [
    0.999,
-   0.383,
-   0.057
+   0.385,
+   0.055
   ],
   "theHeadsOwnRoughnessFactor": 0.72
  },
  "piece": {
-  "points": 618,
-  "triangles": 1132,
-  "glbBytes": 251560,
+  "points": 619,
+  "triangles": 1119,
+  "glbBytes": 271452,
   "picturesBytesInTheGlb": [
-   92494,
-   130912
+   98137,
+   145197
   ],
-  "pointsAndTrianglesBytes": 26568,
-  "sha256": "588c15f6cd0d04917fb52231149d6a20a58a03cc5249264cbb995961722eac06"
+  "pointsAndTrianglesBytes": 26522,
+  "sha256": "c1b7abd2e5293cb0c56bcfadd0acf003ea2343444067d595b5aaf376fc0589ca"
  }
 }

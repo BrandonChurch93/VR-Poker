@@ -1,7 +1,7 @@
 """An ear cut from Brandon's own surface (his Tripo file as it came), for one head file of one tier (B1184 (1)).
 
     python3 ear_cut.py --his <folder of his arrays P,N,UV,I,kinds .npy> --hairKept <name>.hair.kept.npz --frames frames.json --key donnie.film
-        --head <head>.glb --tier film --out <folder> [--zFront -90 --yLow -84 --yHigh 40 --slope 0.6 --kneeY -50 --margin 4 --onSkin 0.3 --onSkinFar 0]
+        --head <head>.glb --tier film --out <folder> [--zFront -90 --yLow -84 --yHigh 40 --slope 0.6 --kneeY -50 --margin 4 --onSkin 0.3 --onSkinFar 0 --hairByHis 0 --notNearHair 0 --alsoGo <npz: hisLeft, hisRight = head triangles> --alsoGoReach 8]
 
 Everything is in the head file's own frame, in mm (frames.json[key]: head = s R his + t, metres).
 1. the core by place: his triangles that are not in the hair piece (hairKept: the triangles of the hair as it was brought), not cloth and not chain, whose
@@ -27,7 +27,7 @@ def main():
     for k in ('his', 'hairKept', 'frames', 'key', 'head', 'tier', 'out'): ap.add_argument('--' + k, required=True)
     ap.add_argument('--zFront', type=float, default=-90.0); ap.add_argument('--yLow', type=float, default=-84.0); ap.add_argument('--yHigh', type=float, default=40.0)
     ap.add_argument('--slope', type=float, default=0.6); ap.add_argument('--kneeY', type=float, default=-50.0); ap.add_argument('--margin', type=float, default=4.0)
-    ap.add_argument('--onSkin', type=float, default=0.3); ap.add_argument('--onSkinFar', type=float, default=0.0); ap.add_argument('--island', type=int, default=400); ap.add_argument('--xLeast', type=float, default=60.0); ap.add_argument('--zBack', type=float, default=-185.0)
+    ap.add_argument('--onSkin', type=float, default=0.3); ap.add_argument('--onSkinFar', type=float, default=0.0); ap.add_argument('--hairByHis', type=int, default=0); ap.add_argument('--notNearHair', type=float, default=0.0); ap.add_argument('--island', type=int, default=400); ap.add_argument('--xLeast', type=float, default=60.0); ap.add_argument('--zBack', type=float, default=-185.0); ap.add_argument('--alsoGo', default=''); ap.add_argument('--alsoGoReach', type=float, default=8.0)
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     P0 = np.load(a.his + '/P.npy').astype(np.float64); I0 = np.load(a.his + '/I.npy').astype(np.int64); N0 = np.load(a.his + '/N.npy').astype(np.float64); UV0 = np.load(a.his + '/UV.npy')
     kind0 = np.load(a.his + '/kinds.npy'); kz = np.load(a.hairKept); kept0 = np.unpackbits(kz['kept'])[:len(I0)].astype(bool)
@@ -40,18 +40,28 @@ def main():
     notcloth = (kind != TK.K['cloth']) & (kind != TK.K['chain'])
     J, B = glbio.load(a.head); M = glbio.read_mesh(J, B, 'head'); Q = M['P'] * 1000.0; HT = M['T']; part = M.get('part'); skinpt = np.ones(len(Q), bool) if part is None else (part.ravel() == 0)
     near = (np.abs(Q[:, 0]) > a.xLeast - 5) & (Q[:, 1] > a.yLow - 41) & (Q[:, 1] < a.yHigh + 45) & (Q[:, 2] > a.zBack - 10) & (Q[:, 2] < a.zFront + 65); qi = np.nonzero(near)[0]
-    d, cp, tr = S.closest(Q[qi]); res = dict(tool='ear_cut.py', key=a.key, head=os.path.basename(a.head), headSha256=__import__('hashlib').sha256(open(a.head, 'rb').read()).hexdigest(), tier=a.tier,
-        byPlace=dict(zFront=a.zFront, yLow=a.yLow, yHigh=a.yHigh, slope=a.slope, kneeY=a.kneeY, xLeast=a.xLeast, zBack=a.zBack, marginMm=a.margin, aLoopPointIsOnHisSkinWithinMm=a.onSkin, orWithinMmOfAPlaceThatIsNotHisHair=a.onSkinFar), headMesh=dict(points=int(len(Q)), triangles=int(len(HT))), sides={})
+    d, cp, tr = S.closest(Q[qi]); hh = np.zeros(len(Q), bool)
+    if a.hairByHis:  # a head whose mesh does not say which points are hair (Sal: _PART 0 is skin and hair): a head point is hair where the nearest place on his surface is his hair as brought, his hair or his brow
+        hh[qi] = kept[tr] | (kind[tr] == TK.K['hair']) | (kind[tr] == TK.K['brow']); skinpt &= ~hh
+    res = dict(tool='ear_cut.py', key=a.key, head=os.path.basename(a.head), headSha256=__import__('hashlib').sha256(open(a.head, 'rb').read()).hexdigest(), tier=a.tier,
+        byPlace=dict(zFront=a.zFront, yLow=a.yLow, yHigh=a.yHigh, slope=a.slope, kneeY=a.kneeY, xLeast=a.xLeast, zBack=a.zBack, marginMm=a.margin, aLoopPointIsOnHisSkinWithinMm=a.onSkin, orWithinMmOfAPlaceThatIsNotHisHair=a.onSkinFar), headMesh=dict(points=int(len(Q)), triangles=int(len(HT)), pointsTakenAsHairByHisSurface=int(hh.sum())), sides={})
     for sg, nm in ((1, 'hisLeft'), (-1, 'hisRight')):
         z = mid[:, 2]; y = mid[:, 1]
         c = (~kept) & notcloth & (sg * mid[:, 0] > a.xLeast) & (y > a.yLow) & (y < a.yHigh) & (z < a.zFront) & (z > a.zBack) & ((y >= a.kneeY) | (z < a.zFront - a.slope * (a.kneeY - y)))
         pc = TK.pieces(W, c, nv); ids, iv = np.unique(pc[c], return_inverse=True); n = np.bincount(iv); core = c & (pc == ids[n.argmax()])
         pin = np.zeros(len(Q), bool); pin[qi] = core[tr] & (sg * Q[qi, 0] > 0); goes = pin[HT].any(1) & skinpt[HT].all(1)
+        also = np.zeros(len(HT), bool)
+        if a.alsoGo:  # ear_shards.py: the head's triangles at the hair's edge that stand over the ear go too (a hair point or not), and his surface under them joins the piece
+            also[np.load(a.alsoGo)[nm].astype(np.int64)] = True; also &= ~goes; goes |= also
         nearT = near[HT].all(1) & (sg * Q[HT][:, :, 0].min(1) > 0); Sk = ear_surf.Surf(Q, HT[nearT & ~goes]); Sd = ear_surf.Surf(Q, HT[goes])
         cand = (~kept) & notcloth & (sg * mid[:, 0] > a.xLeast - 5); ci = np.nonzero(cand)[0]; dk, _, _ = Sk.closest(mid[ci]); dd, _, _ = Sd.closest(mid[ci])
         unc = np.zeros(len(T), bool); unc[ci] = (dd <= dk + 0.02) & (dd < 1.0)
+        uncH = np.zeros(len(T), bool)
+        if also.any():
+            Sa = ear_surf.Surf(Q, HT[also]); da, _, _ = Sa.closest(mid[ci]); unc[ci] |= (da <= dk + 0.02) & (da < a.alsoGoReach)
+            ch_ = np.nonzero(kept & notcloth & (sg * mid[:, 0] > a.xLeast - 5))[0]; dkh, _, _ = Sk.closest(mid[ch_]); dah, _, _ = Sa.closest(mid[ch_]); uncH[ch_] = (dah <= dkh + 0.02) & (dah < a.alsoGoReach)  # his hair as brought under them: joins as margin
         c1 = core | unc; pc = TK.pieces(W, c1, nv); c1 &= pc == pc[np.nonzero(core)[0][0]]
-        tree = cKDTree(P[np.unique(T[c1])]); dm, _ = tree.query(mid, distance_upper_bound=a.margin); mar = (dm < a.margin) & ~c1 & notcloth & (sg * mid[:, 0] > a.xLeast - 5)
+        tree = cKDTree(P[np.unique(T[c1])]); dm, _ = tree.query(mid, distance_upper_bound=a.margin); mar = ((dm < a.margin) | uncH) & ~c1 & notcloth & (sg * mid[:, 0] > a.xLeast - 5)
         allp = c1 | mar; pc = TK.pieces(W, allp, nv); allp &= pc == pc[np.nonzero(core)[0][0]]; mar &= allp
         # small islands of his surface left inside the piece (a scrap of the hair piece, a triangle of another kind) are taken in: the piece has one rim
         rest = ~allp & (sg * mid[:, 0] > a.xLeast - 5); pr_ = TK.pieces(W, rest, nv); ids2, iv2, n2 = np.unique(pr_[rest], return_inverse=True, return_counts=True)
@@ -63,15 +73,18 @@ def main():
         ut, ti = np.unique(W[allp], return_inverse=True); tri = ti.reshape(-1, 3); Pw = np.zeros((nv, 3)); Pw[w] = P; Nw = np.zeros((nv, 3)); np.add.at(Nw, w, Nn); Nw /= np.maximum(np.linalg.norm(Nw, axis=1, keepdims=True), 1e-12)
         ed = np.sort(np.r_[tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]], axis=1); ue, cnt = np.unique(ed, axis=0, return_counts=True)
         Sp = ear_surf.Surf(Pw[ut], tri); dl, _, trl = Sp.closest(Q[lp]); on = (dl < a.onSkin) | ((dl < a.onSkinFar) & ~kept[allp][trl]); rt = cKDTree(Pw[ut][np.unique(ue[cnt == 1])]); dr, _ = rt.query(Q[lp])
-        res['sides'][nm] = dict(headTrianglesThatGo=int(goes.sum()), headPointsWhoseNearestPlaceIsTheCore=int(pin.sum()),
-            hisTriangles=dict(coreByPlace=int(core.sum()), uncoveredByTheHoleBeyondIt=int((c1 & ~core).sum()), margin=int(mar.sum()), ofTheMarginIslandsTakenIn=islands, piece=int(allp.sum())), hisPoints=int(len(ut)),
+        if a.hairByHis and a.notNearHair > 0 and hh.any():  # a loop point within --notNearHair mm of a head point that is hair is not welded: the hole's edge along the hair is a saw's, and a strip to it folds
+            dh_, _ = cKDTree(Q[hh]).query(Q[lp]); on &= dh_ > a.notNearHair
+        if a.hairByHis: on &= ~(kept[allp][trl] | (kind[allp][trl] == TK.K['hair']) | (kind[allp][trl] == TK.K['brow']))  # where the head's own net is his hair, the piece laps under it (not welded): the hole's edge there is a saw's
+        res['sides'][nm] = dict(headTrianglesThatGo=int(goes.sum()), ofThoseNamedByAlsoGo=int(also.sum()), headPointsWhoseNearestPlaceIsTheCore=int(pin.sum()),
+            hisTriangles=dict(coreByPlace=int(core.sum()), uncoveredByTheHoleBeyondIt=int((c1 & ~core).sum()), margin=int(mar.sum()), ofTheMarginHisHairUnderTheTrianglesNamedByAlsoGo=int((uncH & mar).sum()), ofTheMarginIslandsTakenIn=islands, piece=int(allp.sum())), hisPoints=int(len(ut)),
             areaMm2=dict(coreByPlace=round(float(area[core].sum()), 1), piece=round(float(area[allp].sum()), 1)), kindsInThePiece={k: int((kind[allp] == i).sum()) for k, i in TK.K.items() if (kind[allp] == i).any()},
             edgesOnThePiecesRim=int((cnt == 1).sum()), edgesOfMoreThanTwo=int((cnt > 2).sum()), eulerNumber=int(len(ut) - len(ue) + len(tri)),
             holesLoop=dict(edges=int(len(loop)), points=int(len(lp)), pointsOnThePiece=int(on.sum()), ofThoseLeastMmInsideThePiecesRim=round(float(dr[on].min()), 2) if on.any() else None,
                            pointsNotOnThePiece=int((~on).sum()), note='the points not on the piece lie on the head\'s skin under his hair, behind and over the ear'),
             boxMm=[Pw[ut].min(0).round(1).tolist(), Pw[ut].max(0).round(1).tolist()])
         np.savez_compressed(os.path.join(a.out, 'ear_cut.%s.%s.npz' % (a.tier, nm)), co=Pw[ut].astype(np.float32), no=Nw[ut].astype(np.float32), tri=tri.astype(np.int32), uvc=uvc[allp].astype(np.float32),
-                            core=c1[allp], goes=np.nonzero(goes)[0].astype(np.int32), loop=lp.astype(np.int32), loopOnSkin=on, hisTriangle=src[allp].astype(np.int32))
+                            core=c1[allp], goes=np.nonzero(goes)[0].astype(np.int32), loop=lp.astype(np.int32), loopOnSkin=on, headHair=np.nonzero(hh)[0].astype(np.int32), hisTriangle=src[allp].astype(np.int32))
         print(nm, json.dumps(res['sides'][nm]), flush=True)
     json.dump(res, open(os.path.join(a.out, 'ear_cut.%s.json' % a.tier), 'w'), indent=1)
 

@@ -1,0 +1,76 @@
+{
+ "tool": "ear_shards.py",
+ "head": "vince-head.film.glb",
+ "tier": "film",
+ "overMm": 0.3,
+ "sides": {
+  "hisLeft": {
+   "leftInByEarCover": {
+    "trianglesNearTheEar": 16,
+    "ofThoseWithAPlaceOverTheEar": 4,
+    "theirAreaMm2": 149.0,
+    "areaOverTheEarMm2": 38.6,
+    "ofThatWhereThePieceFacesOutwardMm2": 29.2,
+    "mostMmOver": 0.79
+   },
+   "mixedHairAndSkin": {
+    "trianglesNearTheEar": 89,
+    "ofThoseWithAPlaceOverTheEar": 31,
+    "theirAreaMm2": 713.4,
+    "areaOverTheEarMm2": 240.2,
+    "ofThatWhereThePieceFacesOutwardMm2": 175.5,
+    "mostMmOver": 3.63
+   },
+   "hair": {
+    "trianglesNearTheEar": 671,
+    "ofThoseWithAPlaceOverTheEar": 53,
+    "theirAreaMm2": 387.3,
+    "areaOverTheEarMm2": 166.1,
+    "ofThatWhereThePieceFacesOutwardMm2": 70.9,
+    "mostMmOver": 16.54
+   },
+   "skinOutsideTheCut": {
+    "trianglesNearTheEar": 327,
+    "ofThoseWithAPlaceOverTheEar": 0,
+    "theirAreaMm2": 0.0,
+    "areaOverTheEarMm2": 0.0,
+    "ofThatWhereThePieceFacesOutwardMm2": 0.0,
+    "mostMmOver": 0.0
+   }
+  },
+  "hisRight": {
+   "leftInByEarCover": {
+    "trianglesNearTheEar": 31,
+    "ofThoseWithAPlaceOverTheEar": 10,
+    "theirAreaMm2": 313.7,
+    "areaOverTheEarMm2": 95.4,
+    "ofThatWhereThePieceFacesOutwardMm2": 23.9,
+    "mostMmOver": 5.28
+   },
+   "mixedHairAndSkin": {
+    "trianglesNearTheEar": 91,
+    "ofThoseWithAPlaceOverTheEar": 35,
+    "theirAreaMm2": 621.9,
+    "areaOverTheEarMm2": 233.3,
+    "ofThatWhereThePieceFacesOutwardMm2": 193.8,
+    "mostMmOver": 5.44
+   },
+   "hair": {
+    "trianglesNearTheEar": 703,
+    "ofThoseWithAPlaceOverTheEar": 49,
+    "theirAreaMm2": 437.4,
+    "areaOverTheEarMm2": 150.3,
+    "ofThatWhereThePieceFacesOutwardMm2": 144.6,
+    "mostMmOver": 2.61
+   },
+   "skinOutsideTheCut": {
+    "trianglesNearTheEar": 235,
+    "ofThoseWithAPlaceOverTheEar": 20,
+    "theirAreaMm2": 307.4,
+    "areaOverTheEarMm2": 88.6,
+    "ofThatWhereThePieceFacesOutwardMm2": 17.5,
+    "mostMmOver": 17.47
+   }
+  }
+ }
+}

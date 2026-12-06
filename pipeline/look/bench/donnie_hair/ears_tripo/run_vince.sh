@@ -21,3 +21,26 @@ for t in film rough; do for f in bound still; do python3 -B $T/ear_in_head.py --
   sh $T/seat_man.sh vince $t.piece vince.$t --file $O/vince-head.$t.ears.bound.glb; sh $T/seat_man.sh vince $t.today vince.$t --file $H/vince-head.$t.glb; done
 sh $T/seat_man.sh vince his vince.film --hisArrays /tmp/tripo/vince --hisLeastY 0.05
 # then ear_slits.py on the head as it came and with the piece (yaws 0,-35,35,14,44,74) and ear_sheet.py (--name vince, with --turns for the second sheet): see RECORD_vince.md.
+
+# ---- B1248 (7:18 PM MT, Dec 5): the ROUGH piece again, on the head files of merge 4 (agent/tripo-heads-in-game 2a4d43b1: vince-head.rough.glb sha256 e9b23ff1...,
+# 3,534,024 B; film c83cc874..., 9,947,004 B; points, triangles, unwrapping and normals at rest the same as bfa6a7c2's, MEASURED). Run with B1248=1.
+if [ -n "$B1248" ]; then
+  HM="--his /tmp/tripo/vince --hairKept pipeline/look/bench/donnie_hair/tripo/vince.hair.kept.npz"
+  # the shards' cause, on the pieces as they were (the lines above): what of the head stands over the ear
+  python3 -B $T/ear_shards.py --head $H/vince-head.rough.glb --tier rough --work $W $HM --json $O/vince.ears.shards.rough.before.json
+  # the head's triangles named in three rounds of `ear_shards.py --drop 1` (left in by ear_cover.py, or with hair and skin points, standing over the ear's bare skin) go, and his surface under them joins the piece
+  python3 -c "import json,numpy as np; d=json.load(open('$T/proofs/vince.also_go.rough.json')); np.savez('$W/also_go.rough.npz', hisLeft=np.array(d['hisLeft']), hisRight=np.array(d['hisRight']))"
+  python3 -B $T/ear_cut.py $CUT --key vince.rough --head $H/vince-head.rough.glb --tier rough --onSkin 1.0 --onSkinFar 3.5 --margin 7 --alsoGo $W/also_go.rough.npz
+  for s in "hisLeft 1" "hisRight -1"; do set -- $s
+    $B --cut $W/ear_cut.rough.$1.npz --side $2 --triangles 450 --leastEdge 2.5 --weldIn 1.5 --weldLeast 1.0 --weldNear 5 --weldPast 4 --weldPastMm 6 --weldOver 4 --samePlace 1 --weldBridge 1 --twin 2 --head $H/vince-head.rough.glb --out $W/ear_low.rough.$1.npz | grep -a SAID
+  done
+  python3 -B $T/ear_cover.py --head $H/vince-head.rough.glb --tier rough --work $W
+  # each welded pair (the piece's rim point and the head's edge point under it) is set ON his surface; the lap is 0.2 mm
+  python3 -B $T/ear_bake.py --work $W --his /tmp/tripo/vince --name vince --tier rough --tile 1024,256 --density 4.15 --weldToHis 10 --under 0.2 --out $O
+  python3 -B $T/ear_shards.py --head $H/vince-head.rough.glb --tier rough --work $W $HM --ears $O/vince_ears.rough.npz --drop 1
+  python3 -B $T/ear_shards.py --head $H/vince-head.rough.glb --tier rough --work $W $HM --ears $O/vince_ears.rough.npz --json $O/vince.ears.shards.rough.after.json
+  for t in rough film; do for f in bound still; do python3 -B $T/ear_in_head.py --head $H/vince-head.$t.glb --tier $t --work $W --ears $O/vince_ears.$t.npz --grow 1 --follow $f --out $O/vince-head.$t.ears.$f.glb --json $O/vince.ears.in_head.$t.$f.json; done
+    python3 -B $T/ear_slits.py $O/vince-head.$t.ears.bound.glb --box -175,-90,-88,30 --yaws 0,-35,35,14,44,74 > $O/slits.vince-head.$t.ears.bound.json; done
+  python3 -B $T/ear_hand.py --name vince --tier rough --work $W --ears $O/vince_ears.rough.npz --head $H/vince-head.rough.glb --frames $F --key vince.rough --out ${HAND:-/tmp/earp/hand/vince}
+fi
+

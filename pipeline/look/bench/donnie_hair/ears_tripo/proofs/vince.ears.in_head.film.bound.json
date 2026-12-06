@@ -2,13 +2,13 @@
  "tool": "ear_in_head.py",
  "tier": "film",
  "head": "vince-head.film.glb",
- "headSha256": "fefe6e5efe48905298357c77bd46fca75a4e89d0fdc6b7c5bcfb6305ae7e3d6e",
+ "headSha256": "c83cc874e0a6f65d373ed38909264ac64bb60fbd45b930745b02cf8e2f683e42",
  "out": "vince-head.film.ears.bound.glb",
- "outSha256": "faa312dff1ec064610da41bf5cd04706407c7fcb05c4eb101e92ac1284a24b4e",
+ "outSha256": "0d01a9fa588fe6ae2851fd96f597eca50c146229033de724a6e1960c36fb722d",
  "bytes": {
-  "before": 9946836,
-  "after": 10080296,
-  "more": 133460
+  "before": 9947004,
+  "after": 10080460,
+  "more": 133456
  },
  "draws": {
   "what": "the file's primitives (a draw each), counted before and after",
@@ -30,8 +30,8 @@
   "earTrianglesAdded": 2949,
   "pointsAfter": 27494,
   "trianglesAfter": 50668,
-  "shapeRowsBefore": 485374,
-  "shapeRowsAfter": 484070
+  "shapeRowsBefore": 485386,
+  "shapeRowsAfter": 484082
  },
  "tileAt": [
   0,
@@ -127,6 +127,9 @@
  },
  "follow": {
   "how": "bound",
+  "theHeadsWeldedPointsSetOnHisSurface": {
+   "pairs": 0
+  },
   "leastMoveWrittenM": 2e-05,
   "shapes": 68,
   "welded": {

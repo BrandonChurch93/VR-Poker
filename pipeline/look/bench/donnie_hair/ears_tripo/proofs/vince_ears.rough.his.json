@@ -4,8 +4,8 @@
  "tier": "rough",
  "headFile": {
   "name": "vince-head.rough.glb",
-  "bytes": 3185656,
-  "sha256": "dd74a93b9639239643e02de3fd4ee37ecf9841be882dcc597a5559b4e8169b0a",
+  "bytes": 3534024,
+  "sha256": "e9b23ff13d1ccb82c52557c091149143390bc9ed79393b543b83afc4a32dd366",
   "headMeshPoints": 7211,
   "headMeshTriangles": 12692
  },
@@ -22,16 +22,16 @@
   1024,
   256
  ],
- "points": 618,
- "triangles": 1132,
- "pointsThatMustStandOnAHeadPoint": 88,
- "headPointsTheyStandOn": 80,
- "headTrianglesThatGo": 1032,
- "headPointsUsedOnlyByThem": 501,
- "trianglesOfTheCutLeftIn": 53,
+ "points": 619,
+ "triangles": 1119,
+ "pointsThatMustStandOnAHeadPoint": 68,
+ "headPointsTheyStandOn": 65,
+ "headTrianglesThatGo": 1149,
+ "headPointsUsedOnlyByThem": 577,
+ "trianglesOfTheCutLeftIn": 29,
  "file": {
   "name": "vince_ears.rough.his.npz",
-  "bytes": 58073,
-  "sha256": "faf7a67e293e1681a3ee928c0bea1abbfac9539bbb5ccd3f23b502cc0e65e7d4"
+  "bytes": 62046,
+  "sha256": "755cebb88da9aaa40fe30e3bc435345feb5b9333059591df61a2f28ff1b83c09"
  }
 }

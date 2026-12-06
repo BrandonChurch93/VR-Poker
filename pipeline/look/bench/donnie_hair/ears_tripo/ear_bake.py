@@ -45,7 +45,7 @@ def main():
     ap = argparse.ArgumentParser()
     for k in ('work', 'his', 'name', 'tier', 'tile', 'out'): ap.add_argument('--' + k, required=True)
     ap.add_argument('--density', type=float, default=4.15); ap.add_argument('--pad', type=int, default=8); ap.add_argument('--over', type=int, default=2)
-    ap.add_argument('--under', type=float, default=0.3); ap.add_argument('--ramp', type=float, default=2.5); ap.add_argument('--roughness', type=float, default=0.72)
+    ap.add_argument('--under', type=float, default=0.3); ap.add_argument('--weldToHis', type=float, default=0.0); ap.add_argument('--ramp', type=float, default=2.5); ap.add_argument('--roughness', type=float, default=0.72)
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); TW, TH = [int(v) for v in a.tile.split(',')]
     sides = []; said = dict(tool='ear_bake.py', tier=a.tier, tilePx=[TW, TH], sides={})
     for si, nm in enumerate(('hisLeft', 'hisRight')):
@@ -61,15 +61,19 @@ def main():
         core = C['core'].astype(bool); ct = cKDTree(hco[np.unique(htri[core])]); dc, _ = ct.query(co); x = np.clip(dc / a.ramp, 0, 1); depth = np.where(core[tr], 0.0, a.under * x * x * (3 - 2 * x))
         weld = L['weld'].astype(np.int64) if 'weld' in L.files else np.full(len(co), -1, np.int64)
         if (weld >= 0).any(): depth[weld >= 0] = 0.0; no[weld >= 0] = L['weldNo'][weld >= 0]    # a welded point is the head's own: its place and its normal
+        wmv = np.zeros(len(co), bool)
+        if a.weldToHis > 0:  # a welded pair (the piece's point and the head's edge point under it) is set ON his surface where the head's point stands within --weldToHis mm of it: its place and his normal there
+            hn0 = hno[htri[tr, 0]] * bu[:, None] + hno[htri[tr, 1]] * bv[:, None] + hno[htri[tr, 2]] * bw[:, None]; hn0 /= np.maximum(np.linalg.norm(hn0, axis=1, keepdims=True), 1e-12)
+            wmv = (weld >= 0) & (d0 < a.weldToHis); co = co.copy(); co[wmv] = cp[wmv]; no[wmv] = hn0[wmv]
         co1 = co - no * depth[:, None]; d1, _, _ = S.closest(co1)
         # the rim's points
         tu_ = tri[np.unique(np.sort(tri, 1), axis=0, return_index=True)[1]]; e = np.sort(np.r_[tu_[:, [0, 1]], tu_[:, [1, 2]], tu_[:, [2, 0]]], axis=1); ue, cnt = np.unique(e, axis=0, return_counts=True); rim = np.unique(ue[cnt == 1])
         ar = 0.5 * np.linalg.norm(np.cross(co1[tri[:, 1]] - co1[tri[:, 0]], co1[tri[:, 2]] - co1[tri[:, 0]]), axis=1)
         e1 = uvc[:, 1] - uvc[:, 0]; e2 = uvc[:, 2] - uvc[:, 0]; a2 = 0.5 * np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0])
-        sides.append(dict(nm=nm, S=S, hco=hco, htri=htri, hno=hno, huv=C['uvc'].astype(np.float64), co0=co, co=co1, no=no, tri=tri, uvc=uvc, chart=chart, depth=depth, rim=rim, area=ar, a2=a2, core=core, weld=weld))
+        sides.append(dict(nm=nm, S=S, hco=hco, htri=htri, hno=hno, huv=C['uvc'].astype(np.float64), co0=co, co=co1, no=no, tri=tri, uvc=uvc, chart=chart, depth=depth, rim=rim, area=ar, a2=a2, core=core, weld=weld, wmv=wmv, wmm=d0))
         st = lambda d: dict(meanMm=round(float(d.mean()), 3), p95Mm=round(float(np.percentile(d, 95)), 3), mostMm=round(float(d.max()), 3))
         said['sides'][nm] = dict(points=int(len(co)), triangles=int(len(tri)), areaMm2=round(float(ar.sum()), 1), pointsOnTheRim=int(len(rim)), pointsWeldedToTheHeadsEdge=int((weld >= 0).sum()), pointsTurnedUnder=int((depth > 0).sum()), mostTurnedUnderMm=round(float(depth.max()), 3),
-                                 toHisSurfaceAsReduced=st(d0), toHisSurfaceWithTheRimTurnedUnder=st(d1), toHisSurfacePointsNotTurnedUnder=st(d0[depth == 0]), reduce=json.loads(str(L['said'])))
+                                 toHisSurfaceAsReduced=st(d0), toHisSurfaceWithTheRimTurnedUnder=st(d1), toHisSurfacePointsNotTurnedUnder=st(d0[depth == 0]), weldedPairsSetOnHisSurface=dict(pairs=int(wmv.sum()), theHeadsPointMovesMm_mean_most=[round(float(d0[wmv].mean()), 3), round(float(d0[wmv].max()), 3)] if wmv.any() else None, weldedPointsLeftWhereTheHeadIs=int(((weld >= 0) & ~wmv).sum())), reduce=json.loads(str(L['said'])))
     # ---- the charts in mm, turned and packed
     charts = []
     for si, s in enumerate(sides):
@@ -134,14 +138,14 @@ def main():
     lean = np.concatenate(lean); said['texels'] = dict(drawn=int(drawn.sum()), padded=int(padm.sum() - drawn.sum()), placesRead=nsamp, placesWhoseNormalStoodBehindThePiece=behind, theWrittenNormalLeansFromThePiece_deg_mean_p99_most=[round(float(lean.mean()), 2), round(float(np.percentile(lean, 99)), 2), round(float(lean.max()), 2)],
                           hisRoughnessOnTheEars_mean=round(float(acc_r[drawn][:, 1].sum() / acc_w[drawn].sum()), 3), hisThirdPictureOnTheEars_meanOfEachChannel=[round(float(acc_r[drawn][:, k].sum() / acc_w[drawn].sum()), 3) for k in range(3)], theHeadsOwnRoughnessFactor=a.roughness)
     # ---- one point for each (place, unwrapping) pair, both ears in one list
-    Ps, Ns, UVs, Ts, side, ch, und, rims, wds = [], [], [], [], [], [], [], [], []; base = 0
+    Ps, Ns, UVs, Ts, side, ch, und, rims, wds, wmvs = [], [], [], [], [], [], [], [], [], []; base = 0
     for si, s in enumerate(sides):
         q = np.c_[s['tri'].ravel(), np.round(s['uv'].reshape(-1, 2) * 64).astype(np.int64)]; u, first, idx = np.unique(q, axis=0, return_index=True, return_inverse=True)
         Ps.append(s['co'][u[:, 0]] / 1000.0); Ns.append(s['no'][u[:, 0]]); UVs.append(s['uv'].reshape(-1, 2)[first] / [TW, TH]); Ts.append(idx.reshape(-1, 3) + base); side.append(np.full(len(u), si)); und.append(s['depth'][u[:, 0]])
-        rims.append(np.isin(u[:, 0], s['rim'])); wds.append(s['weld'][u[:, 0]]); cc = np.zeros(len(u), int); cc[idx] = np.repeat(s['chart'], 3); ch.append(cc); base += len(u)
+        rims.append(np.isin(u[:, 0], s['rim'])); wds.append(s['weld'][u[:, 0]]); wmvs.append(s['wmv'][u[:, 0]]); cc = np.zeros(len(u), int); cc[idx] = np.repeat(s['chart'], 3); ch.append(cc); base += len(u)
         said['sides'][s['nm']]['pointsAfterTheSeams'] = int(len(u))
     P = np.concatenate(Ps).astype(np.float32); N = np.concatenate(Ns).astype(np.float32); UV = np.concatenate(UVs).astype(np.float32); T = np.concatenate(Ts).astype(np.int32)
-    np.savez(stem + '.npz', co=P, no=N, uv=UV, tri=T, side=np.concatenate(side).astype(np.int8), chart=np.concatenate(ch).astype(np.int8), under=np.concatenate(und).astype(np.float32), rim=np.concatenate(rims), weld=np.concatenate(wds).astype(np.int32), said=json.dumps(said))
+    np.savez(stem + '.npz', co=P, no=N, uv=UV, tri=T, side=np.concatenate(side).astype(np.int8), chart=np.concatenate(ch).astype(np.int8), under=np.concatenate(und).astype(np.float32), rim=np.concatenate(rims), weld=np.concatenate(wds).astype(np.int32), weldToHis=np.concatenate(wmvs), said=json.dumps(said))
     Wr = glbio.Writer(); pr = Wr.prim(dict(P=P, N=N, UV=UV, T=T), 0); imgs = []
     for what in ('colour', 'normal'):
         b = io.BytesIO(); Image.open(stem + '.%s.png' % what).convert('RGB').save(b, 'PNG', optimize=True); imgs.append(dict(bufferView=Wr.view(b.getvalue()), mimeType='image/png', name='%s_clay_ear-%s.%s' % (a.name, what, a.tier)))

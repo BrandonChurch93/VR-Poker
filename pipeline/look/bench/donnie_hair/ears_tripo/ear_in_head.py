@@ -55,7 +55,16 @@ def main():
     goes = np.concatenate([np.load(os.path.join(a.work, 'ear_cut.%s.%s.npz' % (a.tier, s)))['goes'] for s in ('hisLeft', 'hisRight')]); keepT = np.ones(len(M['T']), bool); draws0 = sum(len(m_['primitives']) for m_ in J['meshes'])
     # ear_cover.py's `stays` (in ear_low.*.npz, if it was run): the head's triangles the reduced piece does not cover stay in the head
     stays = [np.load(f)['stays'] for f in (os.path.join(a.work, 'ear_low.%s.%s.npz' % (a.tier, s)) for s in ('hisLeft', 'hisRight')) if os.path.exists(f) and 'stays' in np.load(f).files]
-    stays = np.concatenate(stays) if stays else np.zeros(0, np.int64); goes = np.setdiff1d(goes, stays); keepT[goes] = False
+    stays = np.concatenate(stays) if stays else np.zeros(0, np.int64); goes = np.setdiff1d(goes, stays)
+    more = [np.load(f)['goesMore'] for f in (os.path.join(a.work, 'ear_low.%s.%s.npz' % (a.tier, s)) for s in ('hisLeft', 'hisRight')) if os.path.exists(f) and 'goesMore' in np.load(f).files]   # ear_shards.py --drop
+    goes = np.union1d(goes, np.concatenate(more).astype(np.int64)) if more else goes; keepT[goes] = False
+    moved = dict(pairs=0)
+    if 'weldToHis' in E.files and E['weldToHis'].any():   # ear_bake.py --weldToHis: the head's edge point under a welded point goes to the piece's point's place on his surface, with every head point at its place
+        wm_ = E['weldToHis']; hw_ = E['weld'].astype(np.int64)[wm_]; P0_ = M['P'].astype(np.float64).copy(); M['P'] = M['P'].astype(np.float64).copy(); M['N'] = M['N'].astype(np.float64).copy()
+        _, inv_ = np.unique(np.round(P0_ * 1e6).astype(np.int64), axis=0, return_inverse=True); inv_ = inv_.ravel(); tw_ = 0
+        for h_, c_, n_ in zip(hw_, E['co'].astype(np.float64)[wm_], E['no'].astype(np.float64)[wm_]):
+            same_ = np.nonzero(inv_ == inv_[h_])[0]; M['P'][same_] = c_; M['N'][same_] = n_; tw_ += len(same_) - 1
+        mv_ = np.linalg.norm(M['P'] - P0_, axis=1) * 1000; moved = dict(pairs=int(wm_.sum()), headPointsMoved=int((mv_ > 0).sum()), ofThoseTwinsAtTheSamePlace=int(tw_), theirMoveMm_mean_most=[round(float(mv_[mv_ > 0].mean()), 3), round(float(mv_.max()), 3)])
     T = M['T'][keepT]; usedp = np.zeros(len(M['P']), bool); usedp[T.ravel()] = True; was_used = np.zeros(len(M['P']), bool); was_used[M['T'].ravel()] = True
     keepP = usedp | ~was_used; newi = np.cumsum(keepP) - 1; T = newi[T]; n0 = int(keepP.sum()); ne = len(E['co'])
     # pictures: the colour picture's texels are the tile's measure; a picture of another size takes the tile resized by its own size over the colour's.
@@ -98,6 +107,9 @@ def main():
     S0 = M['S']; K = len(S0); Sn = np.zeros((K, len(P), 3)); Sn[:, :n0] = S0[:, keepP]; follow = dict(how=a.follow)
     skin = was_used.copy()
     if 'part' in M: skin &= M['part'].ravel() == 0
+    for s_ in ('hisLeft', 'hisRight'):  # ear_cut.py --hairByHis: the head points that are hair by his surface, where the mesh does not say
+        z_ = np.load(os.path.join(a.work, 'ear_cut.%s.%s.npz' % (a.tier, s_)))
+        if 'headHair' in z_.files: skin[z_['headHair']] = False
     Tsk = M['T'][skin[M['T']].all(1)]
     # the nearest-place search goes over the SKIN's points only: with hair inside the head mesh (Vince) the twelve nearest of all points can all be hair, and no skin triangle is then found
     sk_i = np.unique(Tsk); sk_n = np.full(len(M['P']), -1, np.int64); sk_n[sk_i] = np.arange(len(sk_i)); surf = Surf(M['P'][sk_i] * 1000.0, sk_n[Tsk], 12); d_b, cp_b, tr_b = surf.closest(E['co'].astype(np.float64) * 1000.0); assert np.isfinite(d_b).all()
@@ -120,11 +132,17 @@ def main():
         if not len(idx): idx = np.zeros(1, np.int64)
         small = len(d) < 65536; q['sparse'] = dict(count=int(len(idx)), indices=dict(bufferView=add_view(idx.astype('<u2' if small else '<u4').tobytes()), componentType=5123 if small else 5125), values=dict(bufferView=add_view(d[idx].astype('<f4').tobytes())))
         J['accessors'].append(q); return len(J['accessors']) - 1, int(len(idx))
+    otherRows = {}
     old_rows = sum(J['accessors'][t['POSITION']].get('sparse', {}).get('count', 0) for t in pr.get('targets', []))
     C = np.r_[M['C'][keepP], np.ones((ne, M['C'].shape[1]))]; ca = J['accessors'][at['COLOR_0']]; cs = {5123: 65535.0, 5121: 255.0, 5126: 1.0}[ca['componentType']]
     at2 = dict(POSITION=add_acc(P, 5126, 'VEC3', 34962, True), NORMAL=add_acc(N, 5126, 'VEC3', 34962), TEXCOORD_0=add_acc(UV, 5126, 'VEC2', 34962),
                COLOR_0=add_acc(np.clip(np.round(C * cs), 0, cs) if cs > 1 else C, ca['componentType'], ca['type'], 34962, normalized=ca.get('normalized', False)))
     if '_PART' in at: at2['_PART'] = add_acc(np.r_[M['part'].ravel()[keepP], np.zeros(ne)], 5126, 'SCALAR', 34962)
+    for k_ in sorted(set(at) - set(at2)):   # any other row of the head's points (a second unwrapping, as the rough head of merge 4 has): the head's rows kept, and each ear point takes the row of the kept head point nearest it
+        ac_ = J['accessors'][at[k_]]; assert ac_['componentType'] == 5126 and 'sparse' not in ac_, (k_, ac_); nc_ = dict(SCALAR=1, VEC2=2, VEC3=3, VEC4=4)[ac_['type']]; bv_ = J['bufferViews'][ac_['bufferView']]; assert 'byteStride' not in bv_
+        v_ = np.frombuffer(B, '<f4', ac_['count'] * nc_, bv_.get('byteOffset', 0) + ac_.get('byteOffset', 0)).reshape(-1, nc_).astype(np.float64)
+        from scipy.spatial import cKDTree as _K; kp_ = np.nonzero(keepP)[0]; nn_ = kp_[_K(M['P'][kp_]).query(E['co'].astype(np.float64))[1]]
+        at2[k_] = add_acc(np.r_[v_[keepP], v_[nn_]], 5126, ac_['type'], 34962); otherRows[k_] = dict(valuesAmongTheHeadsPoints=int(len(np.unique(v_, axis=0))), theEarsPointsTake='the row of the kept head point nearest each')
     assert set(at2) == set(at), (set(at), set(at2))
     pr['attributes'] = at2; pr['indices'] = add_acc(Tn.reshape(-1), 5123 if len(P) < 65536 else 5125, 'SCALAR', 34963); rows = 0; tg = []
     for k in range(K):
@@ -144,7 +162,7 @@ def main():
     # ---- (2): how the ears follow, by measure
     wl = np.unique(weld[wd]); welded = dict(earPointsWelded=int(wd.sum()), theHeadsEdgePointsTheyStandOn=int(len(wl)))
     if wd.any():
-        J2, B2_ = glbio.load(a.out); M2 = glbio.read_mesh(J2, B2_, 'head'); kept_at = newi[weld[wd]]; ear_at = n0 + np.nonzero(wd)[0]
+        J2, B2_ = glbio.load(a.out); M2 = glbio.read_mesh(J2, B2_, 'head'); kh_ = keepP[weld[wd]]; kept_at = newi[weld[wd]][kh_]; ear_at = (n0 + np.nonzero(wd)[0])[kh_]; welded.update(weldedEarPointsWhoseHeadPointWentWithTheTrianglesTakenOut=int((~kh_).sum()))
         welded.update(readBackFromTheFileWritten=dict(mostApartAtRestM=float(np.abs(M2['P'][ear_at] - M2['P'][kept_at]).max()), mostApartInAnyShapeM=float(np.abs(M2['S'][:, ear_at] - M2['S'][:, kept_at]).max()),
                                                       normalsMostApart=float(np.abs(M2['N'][ear_at] - M2['N'][kept_at]).max())))
     loop = np.setdiff1d(np.unique(np.concatenate([np.load(os.path.join(a.work, 'ear_cut.%s.%s.npz' % (a.tier, s)))['loop'][np.load(os.path.join(a.work, 'ear_cut.%s.%s.npz' % (a.tier, s)))['loopOnSkin']] for s in ('hisLeft', 'hisRight')])), wl)
@@ -165,7 +183,7 @@ def main():
                      holesEdgeToThePieceMoreThanAtRest_bound_most_mm=round(float((gap(dl, de) - g0).max()), 3), holesEdgeToThePieceMoreThanAtRest_still_most_mm=round(float((gap(dl, zero) - g0).max()), 3))
     nrm = M['N'][loop]; outw = np.abs((S0[:, loop] * nrm[None]).sum(2)) * 1000.0
     top = np.argsort(-mvl.max(1))[:8]
-    follow.update(leastMoveWrittenM=a.least, shapes=K, welded=welded, theHolesLoopPointsOnTheSkinNotWelded=int(len(loop)), theHeadsPointsTakenOut=int(len(gone)),
+    follow.update(otherRowsOfTheHeadsPointsCarried=otherRows, theHeadsWeldedPointsSetOnHisSurface=moved, leastMoveWrittenM=a.least, shapes=K, welded=welded, theHolesLoopPointsOnTheSkinNotWelded=int(len(loop)), theHeadsPointsTakenOut=int(len(gone)),
         still=dict(what='the ears do not move; the skin at the seam does: the seam parts by the skin\'s move there', mostMoveOfALoopPointInOneShapeAtFullMm=round(float(mvl.max()), 3), inTheShape=names[int(mvl.max(1).argmax())] if names else int(mvl.max(1).argmax()),
                    ofThatAcrossTheSkinMm=round(float(outw.max()), 3), shapesInWhichALoopPointMovesOver0_1Mm=int((mvl.max(1) > 0.1).sum()), over0_3Mm=int((mvl.max(1) > 0.3).sum()),
                    theEightShapesThatMoveTheSeamMost=[dict(shape=names[int(i)] if names else int(i), mostMm=round(float(mvl[i].max()), 3), mostAcrossTheSkinMm=round(float(outw[i].max()), 3)) for i in top],

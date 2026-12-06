@@ -89,3 +89,100 @@ His shapes: film 68, rough 58. MEASURED from `vince.ears.in_head.<tier>.<follow>
 5. Texels 3.257 a mm (film) and 1.672 (rough) against 4.15 asked.
 6. Folded triangles in the pieces (4 / 5 film, 8 / 19 rough before the strip's twins).
 7. Donnie's pieces were not re-run with the tools as changed here (new options default off; `ear_in_head.py`'s nearest-skin search now reads skin points only): whether his numbers of 3554488f come out the same is UNKNOWN.
+
+## B1248 (the lead, after 7:18 PM MT, Dec 5): the ROUGH piece again
+
+Everything in this section is read on the head files of merge 4 (`agent/tripo-heads-in-game` 2a4d43b1: `vince-head.rough.glb` 3,534,024 B sha256 e9b23ff1..., `vince-head.film.glb` 9,947,004 B sha256 c83cc874...). MEASURED: their points, triangles, unwrapping and normals at rest are the same as the merge-3 files'; the rough file now carries a second unwrapping row (TEXCOORD_1, every point 0.5, 0.5) reading a 4x4 roughness picture. Everything above this section was read on merge 3 and stands as it was on that day; the "Not met" list above is of e6e18fa8.
+
+Run: `B1248=1 sh run_vince.sh` (the block at its end). New tool `ear_shards.py`; new options, all off unless given: `ear_cut.py --alsoGo/--alsoGoReach`, `ear_bake.py --weldToHis/--under`; `ear_in_head.py` and `ear_hand.py` honour them.
+
+### The shards' cause (MEASURED, `proofs/vince.ears.shards.rough.before.json`, the pieces as of e6e18fa8)
+
+`ear_shards.py` reads every head triangle that stays at 7 places against the piece: a place is "over the ear" when it stands more than 0.3 mm on the outer side of the piece, off the piece's rim, where the piece is Brandon's bare skin.
+
+| what the head triangle is | his left: triangles / area over the ear mm2 (where the piece faces outward) / most mm | his right |
+|---|---|---|
+| left in by my `ear_cover.py` | 16 / 204.1 (158.7) / 7.86 | 17 / 226.5 (92.9) |
+| the hair's edge join (hair and skin points) | 18 / 215.2 (159.6) / 4.92 | 45 / 539.8 (359.7) / 7.19 |
+| the hair cap (all points hair) | 9 / 115.0 (9.3) / 17.84 | 25 / 334.1 (138.5) |
+| skin outside the cut | 23 / 161.3 (118.5) | 26 / 225.5 (124.2) |
+
+STATED: the shards across the ears' upper part are the HEAD's own triangles standing over the piece (the hair's edge join first, then the triangles my own tool left in, then the hair cap), not the piece's own triangles. A second cause of the distance bars missed: the piece's welded rim points stood where the game net's edge points are, up to 3.4 mm off his surface.
+
+### The mend
+
+1. The head triangles named over three rounds of `ear_shards.py --drop 1` (`proofs/vince.also_go.rough.json`: 51 his left, 72 his right; those under y -75 mm left out, because taking them opened a hole under the right lobe) go with the cut (`ear_cut.py --alsoGo`, margin 7 mm), and his surface under them joins the piece.
+2. `ear_bake.py --weldToHis 10 --under 0.2`: each welded pair (a rim point of the piece and the head's edge point under it) is set ON his surface with his normal; the head's edge point, and every head point at its place, must move there (key `weldToHis` in the handed file). The lap under the skin is 0.2 mm.
+3. A last `ear_shards.py --drop 1`.
+
+### MEASURED after (`proofs/vince_ears.rough.json`, `vince.ear_cut.rough.json`, `vince.ears.in_head.rough.*.json`, `vince.ears.shards.rough.after.json`)
+
+| | his left | his right | bar |
+|---|---|---|---|
+| every point of the piece as written (twins counted) to his surface: points | 305 | 314 | |
+| mean | 0.196 mm | 0.186 mm | 0.2: MET |
+| 95th | 0.508 mm | 0.461 mm | 0.6: MET |
+| most; points over 0.6 mm | 0.745 mm; 6 | 0.642 mm; 3 | |
+| the same over the points that are not welded: mean / 95th | 0.221 / 0.516 mm | 0.208 / 0.470 mm | the mean is over 0.2 without the welded points (they stand at 0.000) |
+| the piece's surface between its points (168,831 / 163,044 places): mean / most | 0.396 / 6.499 mm | 0.209 / 2.933 mm | no bar named |
+| welded pairs set on his surface; the head's edge point moves, mean / most | 34; 0.947 / 3.139 mm | 31; 1.026 / 3.405 mm | |
+| head triangles that go (by `--alsoGo`) / left in / more by the last drop | 560 (32) / 8 / 2 | 610 (53) / 21 / 6 | |
+| triangles against his surface in the piece | 10 | 6 | |
+
+The piece: 619 points, 1,119 triangles; alone 271,452 B (pictures 98,137 + 145,197; points and triangles 26,522); 1.706 texels a mm against 4.15 asked (NOT MET, the 1024x256 tile).
+
+Head triangles over the ear after:
+
+| | his left | his right |
+|---|---|---|
+| left in by `ear_cover.py` | 0 | 0 |
+| the hair's edge join | 0 | 0 |
+| the hair cap | 7 triangles, 41.6 mm2 (12.0 outward), most 4.23 mm | 14 triangles, 406.1 mm2, most 5.86 mm |
+| skin outside the cut | 14, 107.9 mm2 (70.3 outward) | 20, 247.8 mm2 (192.6 outward) |
+
+Where the rest stands (MEASURED, triangle centres in the head's frame, mm): his right hair cap: 12 of the 14 behind and under the lobe (y -69..-91, z -131..-162: the nape hair over the neck skin behind the ear), 2 at the helix's upper back (y -12, -18; z -158, -162); his left hair cap: 4 at the helix's front (y -18..-36, z -89..-99), 3 behind and under the lobe. Skin outside the cut: under and in front of the lobe on both sides (y -36..-92, z -87..-121). None of it is taken out by me: the hair cap is the head's, and under the lobe a hole opens when the skin triangles go. NOT MENDED.
+
+In the head (trial, `ear_in_head.py --grow 1`):
+
+| | rough (the mended piece) | film (the piece of e6e18fa8, unchanged) |
+|---|---|---|
+| bytes before -> bound / still | 3,534,024 -> 3,692,988 (+158,964) / 3,572,204 (+38,180) | 9,947,004 -> 10,080,460 (+133,456; over 10,000,000 by 80,460) / 9,719,200 |
+| draws / pictures | 4 -> 4 / 3 -> 3 | 8 -> 8 |
+| points | 7,211 -> 7,253 (+42; 133 were to spare under 8,000) | 27,244 -> 27,494 |
+| triangles | 12,692 -> 12,662 | |
+| head triangles out / left in / head points out | 1,149 / 29 / 577 | |
+| welded ear points / head edge points; read back from the file, most apart at rest and in any shape | 68 / 65; 0.0 | |
+| STILL: the most a point of the hole's edge moves in one shape | 2.639 mm (mouthSmileRight) | |
+| BOUND: rows / bytes; the most an ear point moves | 9,985 / 139,790 B; 4.831 mm | |
+| unwelded edge to the piece, more than at rest: bound / still; at the laugh | 0.223 / 1.395 mm; 0.162 / 0.773 mm | |
+
+The 4x4 roughness picture of the rough head is made 4x5 by `--grow` (2 texels laid in); the ear points take the TEXCOORD_1 row of the nearest kept head point.
+
+See-through from the side (`ear_slits.py --box -175,-90,-88,30`, yaws 0, -35, 35, 14, 44, 74): the heads as they came 0 everywhere. Rough with the piece: his left 3.24 mm2 at yaw 0 (2 places, y 12.7 mm, over the ear's top front in the hair) and 6.65 mm2 at yaw 14; none at the other yaws; his right (the ear the seat sees) none at any yaw. NOT MET on his left. Film with the piece: his left 0.11 mm2 at yaw -35.
+
+### The film piece, same measure (`proofs/vince.ears.shards.film.json`), NOT mended
+
+| | his left | his right |
+|---|---|---|
+| left in by `ear_cover.py` | 4 triangles, 38.6 mm2 (29.2 outward) | 10, 95.4 (23.9) |
+| the hair's edge join | 31, 240.2 (175.5) | 35, 233.3 (193.8) |
+| the hair cap | 53, 166.1 (70.9) | 49, 150.3 (144.6) |
+
+STATED: the lead's small dark slivers at the film ear's rim by the hair have the same cause. The same mend on film would change the film file his builder holds (sha256 ad0ad66d...); not done without the word.
+
+### Sheets (drawn again, merge 4)
+
+`proofs/vince_ears_sheet.jpg` and `proofs/vince_ears_turns.jpg`, as above (even light, the faces' owner's turns). STATED from my own look at the stills at full size: the picture holds the head in every cell. Rough with the piece, each ear at 6x: no shard across the upper part of either ear; the ear's outline against the hair is ragged (the hair cap's own triangles), with dark bits at the left ear's helix top front and a small dark triangle at the right ear's upper front rim; a skin-coloured flap of the head's own skin under the left lobe. From the seat at 3x (his right ear): the hair's edge beside the ear is ragged at rest and in both turns; at rest a faint step in the shading where the lobe meets the cheek. Whether that passes "not seen" is the lead's to say.
+
+### Not met after B1248, rough
+
+1. See-through on his LEFT ear from the side: 3.24 mm2 (yaw 0), 6.65 mm2 (yaw 14).
+2. The hair cap's and the outside skin's triangles still over the ear (table above).
+3. Texels 1.706 a mm against 4.15.
+4. Triangles against his surface in the piece: 10 / 6.
+5. Points over 0.6 mm from his surface: 6 / 3 (the bar is the 95th, which is met).
+6. The film piece is not mended the same way; film bound trial 10,080,460 B.
+
+### Handed again to Vince's builder
+
+`vince_ears.rough.his.npz`, 62,046 B, sha256 755cebb88da9aaa4...: as before, with `weldToHis` (true for the 68 welded points: the head point `weld` and every head point at its place must move to the piece point's `co` and take its `no`), `goes` 1,149 head triangles, `stays` 29. `proofs/vince_ears.rough.his.json`.
