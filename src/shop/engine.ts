@@ -866,6 +866,8 @@ export class ShopEngine {
       limitTicks: secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, this.config),
       list: this.roomThings,
       mayTakeOff: this.mayTakeOff,
+      // B1470 (2a): asked only while a thing is named for this order and Sal has not touched it.
+      roomWithoutIt: running !== null && next !== null && next.orderId === this.takeOff.forOrder && this.tick - running.since < TAKE_OFF.touchTicks && !this.capOf(next.itemId).waits,
     });
     if (did !== "none" && did !== "runs") this.takeOffLog.push({ tick: this.tick, did, thing: (running ?? this.takeOff.field)?.thing ?? null, orderId: next?.orderId ?? null });
   }
