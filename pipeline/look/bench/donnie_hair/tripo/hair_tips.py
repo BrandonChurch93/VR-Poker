@@ -15,7 +15,7 @@ Read in the head's front view (x to his left, y up, mm, flat, no perspective), i
     (not within 1 mm of a new point already made);
     every hair row on that edge is cut in two at it. Done --levels times. The new point's uv: the plane of the front-facing row's own uv carried out to
     it; its normal: the nearest of Brandon's hair points'; _PART 6, colour white, no shape moves it (no hair point of the file is moved by a shape).
-A step or a cut that would turn a hair row over in the front view is not made (counted). Nothing is taken away; no row outside the hair is touched. --out is a TRIAL COPY for stills (the new arrays are written after the old bytes, which stay
+A step or a cut that would turn a hair row over in the front view is not made (counted); a step that turns a row by more than 90 degrees in space is taken back too. Nothing is taken away; no row outside the hair is touched. --out is a TRIAL COPY for stills (the new arrays are written after the old bytes, which stay
 in the file unused); the patch is what the head's builder lands. The shell beyond his hair (the webs between two locks) is counted and not changed here.
 """
 import sys, os, json, argparse, hashlib, numpy as np
@@ -27,7 +27,7 @@ ap = argparse.ArgumentParser(); ap.add_argument('glb'); ap.add_argument('--his',
 ap.add_argument('--key', default='donnie.rough'); ap.add_argument('--kept', default=os.path.join(HERE, 'donnie.hair.kept.npz')); ap.add_argument('--win', default='-66,58,66,100'); ap.add_argument('--depth', type=float, default=-1.0)
 ap.add_argument('--zmin', type=float, default=-40.0); ap.add_argument('--k', type=int, default=8); ap.add_argument('--most', type=float, default=5.0); ap.add_argument('--split', type=float, default=0.6)
 ap.add_argument('--levels', type=int, default=2); ap.add_argument('--lift', type=float, default=0.3); ap.add_argument('--down', type=int, default=0); ap.add_argument('--hairPart', type=int, default=6); ap.add_argument('--cache', default='')
-ap.add_argument('--out', default=''); ap.add_argument('--patch', default=''); ap.add_argument('--json', default=''); ap.add_argument('--png', default='')
+ap.add_argument('--hairMesh', default=''); ap.add_argument('--out', default=''); ap.add_argument('--patch', default=''); ap.add_argument('--json', default=''); ap.add_argument('--png', default='')
 a = ap.parse_args(); K = a.k; X0, Y0, X1, Y1 = [float(v) for v in a.win.split(',')]; PAD = 8.0; X0 -= PAD; X1 += PAD; Y0 -= PAD; Y1 += PAD; W = int((X1 - X0) * K); H = int((Y1 - Y0) * K)
 def raster(P, T, zmin):
     m = np.zeros((H, W), bool); zb = np.full((H, W), -1e9)
@@ -44,7 +44,11 @@ def raster(P, T, zmin):
     return m, zb
 def px(p): return int(np.clip((Y1 - p[1]) * K, 0, H - 1)), int(np.clip((p[0] - X0) * K, 0, W - 1))
 def at(m, p): r, c = px(p); return m[r, c]
-J, B = g.load(a.glb); M = g.read_mesh(J, B, 'head'); P = M['P'] * 1000.0; T = M['T'].copy(); part = M['part'].ravel().copy(); NO = M['N'].copy(); UV = M['UV'].copy(); n0 = len(P); t0 = len(T)
+J, B = g.load(a.glb); M = g.read_mesh(J, B, 'head')
+if a.hairMesh:      # a file whose hair is a draw of its own (the film head): READ ONLY, the front view's two areas before any change, then stop
+    Mh = g.read_mesh(J, B, a.hairMesh); nh = len(M['P']); M = dict(P=np.vstack([M['P'], Mh['P']]), T=np.vstack([M['T'], Mh['T'] + nh]), N=np.vstack([M['N'], Mh['N']]), UV=np.vstack([M['UV'], Mh['UV']]),
+                                                                  part=np.concatenate([np.zeros(nh), np.full(len(Mh['P']), float(a.hairPart))]))
+P = M['P'] * 1000.0; T = M['T'].copy(); part = M['part'].ravel().copy(); NO = M['N'].copy(); UV = M['UV'].copy(); n0 = len(P); t0 = len(T)
 hr = np.nonzero((part[T] == a.hairPart).all(1))[0]
 fr = json.load(open(a.frames))[a.key]; s = fr['s']; R = np.array(fr['R']); t = np.array(fr['t'])
 # 1. Brandon's hair
@@ -60,6 +64,15 @@ def shell(): m, z = raster(P, T[(part[T] == a.hairPart).all(1)], a.zmin); return
 win = np.zeros((H, W), bool); win[int(PAD * K):H - int(PAD * K), int(PAD * K):W - int(PAD * K)] = True
 def counts(m): return dict(hisHairNotUnderTheShellMm2=round(float((mb & ~m & win).sum()) / K / K, 1), shellBeyondHisHairMm2=round(float((m & ~mb & win).sum()) / K / K, 1))
 m0 = shell(); before = counts(m0); print('before', before)
+if a.hairMesh:
+    lab_, nl_ = nd.label(mb & ~m0 & win); pieces = sorted([round(float(x) / K / K, 2) for x in nd.sum(np.ones_like(lab_), lab_, range(1, nl_ + 1))], reverse=True)[:8]
+    o_ = dict(file=a.glb, sha256=hashlib.sha256(open(a.glb, 'rb').read()).hexdigest(), key=a.key, hairMesh=a.hairMesh, window=a.win, pxAMm=K, readOnly=True, hairPoints=int((part == a.hairPart).sum()), hairRows=len(hr), before=before, hisHairNotUnderTheShellLargestPiecesMm2=pieces)
+    print(o_)
+    if a.json: json.dump(o_, open(a.json, 'w'), indent=1)
+    if a.png:
+        from PIL import Image
+        im = np.full((H, W, 3), 255, np.uint8); im[ms] = (240, 205, 190); im[mb] = (170, 170, 240); im[m0 & mb] = (120, 100, 100); im[m0 & ~mb] = (230, 90, 90); Image.fromarray(im).save(a.png)
+    sys.exit(0)
 def inwin(p): return X0 + PAD <= p[0] <= X1 - PAD and Y0 + PAD <= p[1] <= Y1 - PAD and p[2] > a.zmin
 def outline_edges(m):
     """(i, j, row, outward 2d) on the file's own point numbers, for the hair's front-facing rows"""
@@ -100,9 +113,10 @@ for v, ns in nrm_of.items():
     log.append(dict(point=int(v), mm=round(float(np.linalg.norm(step[:2])), 2), same=[int(x) for x in same], under=[int(x) for x in under]))
 for u, st in moved.items(): P[u] = P[u] + st
 def area2(Pq, tr): q = Pq[tr]; return (q[1, 0] - q[0, 0]) * (q[2, 1] - q[0, 1]) - (q[2, 0] - q[0, 0]) * (q[1, 1] - q[0, 1])
+def nrm3(Pq, tr): q = Pq[tr]; return np.cross(q[1] - q[0], q[2] - q[0])
 P0 = M['P'] * 1000.0; back = 0
 for _ in range(4):          # a step that turns a hair row over in the front view is taken back, with the steps of the points at its place
-    bad = [r for r in hr if area2(P0, T[r]) * area2(P, T[r]) < 0 and any(int(v) in moved for v in T[r])]
+    bad = [r for r in hr if (area2(P0, T[r]) * area2(P, T[r]) < 0 or nrm3(P0, T[r]) @ nrm3(P, T[r]) < 0) and any(int(v) in moved for v in T[r])]      # in the front view, or by more than 90 degrees in space
     if not bad: break
     for r in bad:
         for v in T[r]:
@@ -156,7 +170,8 @@ lab, nl = nd.label(m1 & ~m0 & ~mb & win); newBeyond = sorted([round(float(x) / K
 turned = 0; T0 = M['T']
 for r in hr:
     if (np.abs(P[T0[r]] - P0[T0[r]]).max() > 0 or r in rows_changed) and area2(P0, T0[r]) * area2(P, T[r]) < 0: turned += 1
-out = dict(file=a.glb, sha256=hashlib.sha256(open(a.glb, 'rb').read()).hexdigest(), window=a.win, pxAMm=K, before=before, after=after, placesMoved=len(log), pointsMoved=len(moved), largestStepMm=max([l['mm'] for l in log] or [0]),
+turned3 = sum(1 for r in hr if np.abs(P[T0[r]] - P0[T0[r]]).max() > 0 and (T[r] == T0[r]).all() and nrm3(P0, T0[r]) @ nrm3(P, T[r]) < 0)
+out = dict(file=a.glb, rowsTurnedOverInSpace=turned3, sha256=hashlib.sha256(open(a.glb, 'rb').read()).hexdigest(), window=a.win, pxAMm=K, before=before, after=after, placesMoved=len(log), pointsMoved=len(moved), largestStepMm=max([l['mm'] for l in log] or [0]),
            newPoints=len(newP), shellNewlyBeyondHisHairMm2=round(float((m1 & ~m0 & ~mb & win).sum()) / K / K, 1), shellNewlyBeyondLargestPiecesMm2=newBeyond, rowsChanged=len(rows_changed), rowsAdded=len(rows_added), rowsTurnedOverInTheFrontView=turned, hisHairOverTheHeadsOtherRowsAtThePlacesMm=[round(float(x), 2) for x in np.percentile(over, [5, 50, 95])] if over else [], stepsTakenBack=back, cutsNotMadeBecauseARowWouldTurn=notMade, hairPointsBefore=int((M['part'].ravel() == a.hairPart).sum()), hairPointsAfter=int((part == a.hairPart).sum()),
            hairRowsBefore=len(hr), hairRowsAfter=int((part[T] == a.hairPart).all(1).sum()), moved=log, splits=splits)
 print({k: v for k, v in out.items() if k not in ('moved', 'splits')})

@@ -1,0 +1,28 @@
+{
+ "file": "donnie-head.rough.glb",
+ "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+ "picture": "donnie_clay_face-normal.rough",
+ "size": 1024,
+ "mode": "RGB",
+ "texels_under_hair_rows": 113644,
+ "of_them_under_another_row_too": 0,
+ "hair_only": 113644,
+ "z_5_mid_95": [
+  0.536,
+  0.931,
+  0.997
+ ],
+ "z_under_0.5": 4759,
+ "z_under_0.2": 792,
+ "z_under_0": 0,
+ "zmax": 0.5,
+ "grow": 1,
+ "all": false,
+ "steep": 4759,
+ "laid_flat": 0,
+ "clamp": 0.85,
+ "tilted_back": 33284,
+ "trial": "t.n4.glb",
+ "trial_sha256": "3933e4e3f99b562acdc878b30b137bdb9e46908375e8cfc28fedaf9223ab0b8f",
+ "trial_bytes": 4270736
+}

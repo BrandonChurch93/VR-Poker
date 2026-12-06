@@ -1,0 +1,308 @@
+{
+ "rough": {
+  "paints": {
+   "nothing": [
+    0,
+    0,
+    0
+   ],
+   "earHisRight": [
+    255,
+    15,
+    19
+   ],
+   "earHisLeft": [
+    156,
+    221,
+    86
+   ],
+   "headOther": [
+    0,
+    0,
+    220
+   ],
+   "headFilesOtherDraws": [
+    255,
+    39,
+    221
+   ],
+   "body": [
+    162,
+    220,
+    219
+   ]
+  },
+  "px": 1080000,
+  "unclassedPx": 1268,
+  "classPx": {
+   "nothing": 746493,
+   "earHisRight": 2281,
+   "earHisLeft": 1676,
+   "headOther": 254858,
+   "headFilesOtherDraws": 16771,
+   "body": 56653
+  },
+  "earHisRight": {
+   "side": "picture left",
+   "seen": 2281,
+   "whole": 5141,
+   "covered": 2860,
+   "coveredBy": {
+    "headOther": 2719,
+    "headFilesOtherDraws": 45
+   },
+   "meanColourInTheShaderStill": [
+    129,
+    54,
+    37
+   ],
+   "darkInTheShaderStillPx": 1341,
+   "seenBox": [
+    350,
+    504,
+    372,
+    682
+   ],
+   "seenWidestRowPx": 21,
+   "beyondTheHead": 2281,
+   "beyondWidestRowPx": 21
+  },
+  "earHisLeft": {
+   "side": "picture right",
+   "seen": 1676,
+   "whole": 4999,
+   "covered": 3323,
+   "coveredBy": {
+    "headOther": 3037,
+    "headFilesOtherDraws": 157
+   },
+   "meanColourInTheShaderStill": [
+    126,
+    49,
+    33
+   ],
+   "darkInTheShaderStillPx": 1013,
+   "seenBox": [
+    825,
+    477,
+    843,
+    682
+   ],
+   "seenWidestRowPx": 17,
+   "beyondTheHead": 1676,
+   "beyondWidestRowPx": 17
+  },
+  "hairPxAll": 23120,
+  "templeHairHisRight": {
+   "px": 2687,
+   "box": [
+    362,
+    388,
+    399,
+    579
+   ],
+   "pieces": [
+    {
+     "px": 2687,
+     "box": [
+      362,
+      388,
+      399,
+      579
+     ]
+    }
+   ],
+   "meanColourInTheShaderStill": [
+    38,
+    16,
+    12
+   ],
+   "darkInTheShaderStillPx": 2495
+  },
+  "templeHairHisLeft": {
+   "px": 2640,
+   "box": [
+    795,
+    390,
+    830,
+    570
+   ],
+   "pieces": [
+    {
+     "px": 2640,
+     "box": [
+      795,
+      390,
+      830,
+      570
+     ]
+    }
+   ],
+   "meanColourInTheShaderStill": [
+    45,
+    18,
+    14
+   ],
+   "darkInTheShaderStillPx": 2346
+  },
+  "sheetCrop": [
+   289,
+   323,
+   903,
+   743
+  ]
+ },
+ "film": {
+  "paints": {
+   "nothing": [
+    0,
+    0,
+    0
+   ],
+   "earHisRight": [
+    255,
+    15,
+    19
+   ],
+   "earHisLeft": [
+    156,
+    221,
+    86
+   ],
+   "headOther": [
+    0,
+    0,
+    220
+   ],
+   "headFilesOtherDraws": [
+    255,
+    39,
+    221
+   ],
+   "body": [
+    162,
+    220,
+    219
+   ]
+  },
+  "px": 1080000,
+  "unclassedPx": 3442,
+  "classPx": {
+   "nothing": 742046,
+   "earHisRight": 2224,
+   "earHisLeft": 1562,
+   "headOther": 255687,
+   "headFilesOtherDraws": 17280,
+   "body": 57759
+  },
+  "earHisRight": {
+   "side": "picture left",
+   "seen": 2224,
+   "whole": 4582,
+   "covered": 2358,
+   "coveredBy": {
+    "headOther": 1947,
+    "headFilesOtherDraws": 109
+   },
+   "meanColourInTheShaderStill": [
+    131,
+    56,
+    38
+   ],
+   "darkInTheShaderStillPx": 1161,
+   "seenBox": [
+    349,
+    504,
+    371,
+    683
+   ],
+   "seenWidestRowPx": 20,
+   "beyondTheHead": 2224,
+   "beyondWidestRowPx": 20
+  },
+  "earHisLeft": {
+   "side": "picture right",
+   "seen": 1562,
+   "whole": 4743,
+   "covered": 3181,
+   "coveredBy": {
+    "headOther": 2876,
+    "body": 52
+   },
+   "meanColourInTheShaderStill": [
+    127,
+    50,
+    34
+   ],
+   "darkInTheShaderStillPx": 862,
+   "seenBox": [
+    826,
+    512,
+    843,
+    681
+   ],
+   "seenWidestRowPx": 16,
+   "beyondTheHead": 1562,
+   "beyondWidestRowPx": 16
+  },
+  "hairPxAll": 23691,
+  "templeHairHisRight": {
+   "px": 2903,
+   "box": [
+    361,
+    383,
+    401,
+    573
+   ],
+   "pieces": [
+    {
+     "px": 2903,
+     "box": [
+      361,
+      383,
+      401,
+      573
+     ]
+    }
+   ],
+   "meanColourInTheShaderStill": [
+    84,
+    37,
+    29
+   ],
+   "darkInTheShaderStillPx": 1991
+  },
+  "templeHairHisLeft": {
+   "px": 2887,
+   "box": [
+    796,
+    393,
+    830,
+    581
+   ],
+   "pieces": [
+    {
+     "px": 2887,
+     "box": [
+      796,
+      393,
+      830,
+      581
+     ]
+    }
+   ],
+   "meanColourInTheShaderStill": [
+    83,
+    34,
+    27
+   ],
+   "darkInTheShaderStillPx": 2106
+  },
+  "sheetCrop": [
+   289,
+   323,
+   903,
+   743
+  ]
+ }
+}

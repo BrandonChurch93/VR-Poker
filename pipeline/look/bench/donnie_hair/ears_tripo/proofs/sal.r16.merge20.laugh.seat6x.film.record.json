@@ -1,0 +1,88 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/game_sal_ear_px.mjs",
+ "checkout": {
+  "commit": "2ee45f78f47a92442d377d0ad5ef7b72c3d29219",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "tier": "film",
+ "format": [
+  1200,
+  900
+ ],
+ "zoom": 6,
+ "aimOverTheMountM": -0.03,
+ "line": "D2.10",
+ "tick": 70,
+ "frame": 33,
+ "hairSum": 330,
+ "head": {
+  "file": "/tmp/join20/public/assets/men/sal-head.film.glb",
+  "sha256": "52bf55baddd3e1fa1aaacbc6066e45784930424584b5e87a42a65f3fa1e47fbf"
+ },
+ "body": {
+  "file": "/tmp/join20/public/assets/men/sal-body.film.glb",
+  "sha256": "5c61a70a4d303e9ba81944a52444067e14eb89f8078eeeabe15842bdfe504038"
+ },
+ "earPiece": {
+  "rows": 4739,
+  "firstRow": 13337,
+  "lastRow": 44908,
+  "from": "/tmp/earp/sl/m20.film.earrows.json"
+ },
+ "stood": {
+  "shapes": {
+   "eyeBlinkLeft": 0.4,
+   "eyeBlinkRight": 0.4,
+   "jawOpen": 0.6078,
+   "mouthSmileLeft": 0.6784,
+   "mouthSmileRight": 0.6078,
+   "mouthFrownLeft": 0.1137,
+   "mouthFrownRight": 0.1137,
+   "mouthShrugLower": 0.1725,
+   "mouthLowerDownLeft": 0.0353,
+   "mouthLowerDownRight": 0.0353,
+   "mouthUpperUpLeft": 0.251,
+   "mouthUpperUpRight": 0.1765,
+   "browInnerUp": 0.3216,
+   "browOuterUpLeft": 0.3922,
+   "browOuterUpRight": 0.3922,
+   "cheekSquintLeft": 0.8118,
+   "cheekSquintRight": 0.8118,
+   "sal_cigarClench": 1
+  },
+  "rows": 49140,
+  "points": 26146,
+  "earRows": {
+   "hisRight": 2391,
+   "hisLeft": 2348
+  },
+  "hairTexels": 1719718,
+  "picture": [
+   2048,
+   2048
+  ],
+  "camera": {
+   "place": [
+    0,
+    1.32,
+    1.05
+   ],
+   "aim": [
+    -0.0015,
+    1.2764,
+    -0.7341
+   ],
+   "fov": 8.6667
+  },
+  "headMesh": "head",
+  "headMaterial": "clay_head",
+  "twoSided": false,
+  "seat": [
+   -0.001780415430267062,
+   0,
+   -0.8590504451038574
+  ],
+  "bodyYawDeg": 0.119
+ },
+ "pageErrors": []
+}

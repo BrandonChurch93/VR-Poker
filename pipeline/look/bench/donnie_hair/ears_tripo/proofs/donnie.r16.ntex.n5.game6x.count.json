@@ -1,0 +1,89 @@
+{
+ "off": 30,
+ "views": {
+  "rest": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 29274,
+   "window": [
+    464,
+    0,
+    1878,
+    744
+   ],
+   "windowPx": 1052016,
+   "bound": {
+    "offWholeFrame": 301873,
+    "offInTheWindow": 282113,
+    "meanOffInTheWindow": 25.853,
+    "hisDarkNotHere": 128294,
+    "darkHereNotHis": 82195
+   },
+   "n5": {
+    "offWholeFrame": 301506,
+    "offInTheWindow": 281037,
+    "meanOffInTheWindow": 25.765,
+    "hisDarkNotHere": 123728,
+    "darkHereNotHis": 85973
+   },
+   "secondAgainstFirstPercent": -0.122,
+   "secondNearer": true
+  },
+  "toPlayer": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 28127,
+   "window": [
+    125,
+    0,
+    1920,
+    719
+   ],
+   "windowPx": 1290605,
+   "bound": {
+    "offWholeFrame": 460629,
+    "offInTheWindow": 421343,
+    "meanOffInTheWindow": 31.274,
+    "hisDarkNotHere": 182412,
+    "darkHereNotHis": 148831
+   },
+   "n5": {
+    "offWholeFrame": 458121,
+    "offInTheWindow": 419042,
+    "meanOffInTheWindow": 30.806,
+    "hisDarkNotHere": 178480,
+    "darkHereNotHis": 148517
+   },
+   "secondAgainstFirstPercent": -0.544,
+   "secondNearer": true
+  },
+  "toSal": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 37154,
+   "window": [
+    639,
+    0,
+    1920,
+    873
+   ],
+   "windowPx": 1118313,
+   "bound": {
+    "offWholeFrame": 328108,
+    "offInTheWindow": 281320,
+    "meanOffInTheWindow": 23.992,
+    "hisDarkNotHere": 122359,
+    "darkHereNotHis": 91758
+   },
+   "n5": {
+    "offWholeFrame": 321110,
+    "offInTheWindow": 274372,
+    "meanOffInTheWindow": 23.85,
+    "hisDarkNotHere": 108496,
+    "darkHereNotHis": 98261
+   },
+   "secondAgainstFirstPercent": -2.133,
+   "secondNearer": true
+  }
+ },
+ "secondNearerInViews": 3,
+ "worstPercentFurther": -0.122,
+ "ruleB1466_6": true
+}

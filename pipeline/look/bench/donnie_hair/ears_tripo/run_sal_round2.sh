@@ -205,3 +205,14 @@ echo PAIRDONE
 # node ../tools/game_three_views.mjs ... the same with --aim 0.698,1.320,0.041 --fov 4.8 --out /tmp/earp/g3/x6
 # python3 -B ../tools/three_views_count.py --dir /tmp/earp/g3/x6 --names bound,a10 --json proofs/donnie.r15.tips.a10.game6x.count.json --sheet proofs/donnie.r15.tips.a10.game6x.cells.jpg --shrink 2
 # python3 -B ../tripo/hair_normal_texels.py /tmp/ears/d1/donnie-head.rough.glb --out /tmp/earp/dl/t.n1.glb   (and --all for n2)
+
+# ROUND 16 (Sal's ears from the seat at the laugh; Donnie's blot, flat texels, Lab). Not run by this script: command lines for the record.
+# python3 -B ../tools/sal_ear_rows.py ...   (merge 20's ear rows by place -> /tmp/earp/sl/m20.{rough,film}.earrows.json)
+# node ../tools/game_sal_ear_px.mjs --root /tmp/join20 --tier rough --head /tmp/join20/public/assets/men/sal-head.rough.glb --earRows /tmp/earp/sl/m20.rough.earrows.json --zoom 6 --aimUp -0.03 --out /tmp/earp/sl/m20x6   (and film)
+# python3 -B ../tools/sal_ear_px_count.py --dir /tmp/earp/sl/m20x6 --tiers rough,film --json proofs/sal.r16.merge20.laugh.seat6x.ear_px.json --sheet proofs/sal.r16.merge20.laugh.seat6x.ear_px.jpg
+# python3 -B ../tripo/hair_normal_texels.py /tmp/ears/d1/donnie-head.rough.glb --clamp 0.85 --out /tmp/earp/dl/t.n4.glb --patch /tmp/earp/dl/donnie_rough_ntex.n4.patch.npz --json proofs/donnie.r16.ntex.n4.json
+# python3 -B ../tripo/hair_normal_texels.py /tmp/ears/d1/donnie-head.film.glb --hairMesh hair --json proofs/donnie.r16.ntex.read.film.json
+# python3 -B ../tools/seat_hair_lab.py --his /tmp/earp/g3/x6/his.rough.rest.png --stills bound=/tmp/earp/g3/x6/bound.rough.rest.png,a10=...,n1=...,n3=...,n4=...,n2=... --box 637,338,1115,706 --sheetStills bound,n4,n2 --json proofs/donnie.r16.hair_lab.game6x.rest.json --sheet proofs/donnie.r16.hair_lab.game6x.rest.jpg
+# python3 -B ../tripo/hair_rows_under_his.py /tmp/ears/d1/donnie-head.rough.glb --rows 10148,9961,9962,10560,10537 --json proofs/donnie.r16.rows_under_his.bound.json
+# python3 -B ../tripo/hair_point_normals.py /tmp/earp/dl/t.a10.glb --ref normal --least 30 --out /tmp/earp/dl/t.a11.glb --json proofs/donnie.r16.hair_normals.a11.json
+# python3 -B ../tripo/hair_tips.py /tmp/ears/d1/donnie-head.film.glb --hairMesh hair --win -56,58,56,100 --json proofs/donnie.r16.film_tips.read.w56.json

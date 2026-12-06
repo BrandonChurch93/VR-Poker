@@ -1,0 +1,25 @@
+{
+ "file": "/tmp/ears/d1/donnie-head.film.glb",
+ "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+ "key": "donnie.film",
+ "hairMesh": "hair",
+ "window": "-82,58,82,100",
+ "pxAMm": 8,
+ "readOnly": true,
+ "hairPoints": 10542,
+ "hairRows": 20576,
+ "before": {
+  "hisHairNotUnderTheShellMm2": 52.5,
+  "shellBeyondHisHairMm2": 42.9
+ },
+ "hisHairNotUnderTheShellLargestPiecesMm2": [
+  6.25,
+  3.08,
+  2.89,
+  2.5,
+  2.33,
+  2.09,
+  1.92,
+  1.8
+ ]
+}
