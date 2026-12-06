@@ -1109,7 +1109,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.mode = "reach";
     // how far the hand rises where it has laid the thing down: PUT_UP_M, or until it is over what stands there
     const upAt = add(down.p, [0, PUT_UP_M, 0]);
-    const putUp = Math.max(PUT_UP_M, hoverOver(world, upAt, down.q)[1] - down.p[1], hoverOver(world, add(upAt, [0, 0, 0.03]), down.q)[1] - down.p[1]);
+    // AND OVER THE THING IT HAS LAID, WHERE THAT STANDS (the table's builder, 7:58 AM MT, Dec 6: "the hand does not
+    // come away across a standing thing"). MEASURED before this, a merge with the table's 2380c62a, his glass held
+    // by the right hand over the middle of his row and laid at the table's answer (-0.0905, 0.3233): the glass
+    // stood still there 29 ticks after the button's up; the hand rose 0.051 m, its flat still 0.02 m under the
+    // glass's top, went back 0.03 m toward the seat on ticks 42 to 46 and took the glass 48.8 mm with it, into
+    // his row. The held thing is in the hand at this tick and hoverOver does not read it: so its own top where
+    // it will stand is read here, by hoverOver's rule (the flat of the hand PUSH.overM over the top).
+    const laidThing = held(world, h);
+    const overOwn = laidThing && !laidThing.flat && laidThing.halfHeight >= 0.03 && 2 * laidThing.halfHeight <= ROUND_TALL_M ? feltY + 2 * laidThing.halfHeight + PUSH.belowM + PUSH.overM - rot(down.q, PUSH.grip)[1] - down.p[1] : 0;
+    const putUp = Math.max(PUT_UP_M, overOwn, hoverOver(world, upAt, down.q)[1] - down.p[1], hoverOver(world, add(upAt, [0, 0, 0.03]), down.q)[1] - down.p[1]);
     // TO A FREE PLACE THE HAND GOES ACROSS FIRST, THEN DOWN (the lead's B1603, 3: "on the way no tick puts the thing
     // inside a standing thing"). MEASURED before this, the table of 5014ca3f, the keys held at (0.2, 0.3), 47 mm from
     // his glass's axis, the answer 51.00 mm off: on the straight way down to it the keys were under the glass's top
