@@ -1,18 +1,18 @@
 {
  "man": "Donnie",
- "scale": 1.6,
+ "scale": 1.25,
  "origin": [
   0.0,
-  -0.09,
-  0.04
+  -0.0908,
+  0.0255
  ],
  "pitchDegrees": 0,
  "lowerShiftMm": [
   0,
-  0,
-  0
+  -2,
+  -4
  ],
- "lowerFollowsLip": 0.75,
+ "lowerFollowsLip": 0.0,
  "seat": {
   "yawDegrees": 46.27,
   "upM": 0.02,
@@ -58,5 +58,90 @@
    "viseme_aa": 1.0,
    "jawOpen": 0.749
   }
- }
+ },
+ "mouthBoxMm": [
+  -48,
+  -116,
+  -5,
+  48,
+  -66,
+  45
+ ],
+ "film": {
+  "liningRows": [
+   [
+    18675,
+    18945
+   ],
+   [
+    19251,
+    26531
+   ]
+  ],
+  "dropNodes": [
+   "gums",
+   "teeth_lower",
+   "teeth_upper"
+  ]
+ },
+ "rough": {
+  "liningRows": [
+   [
+    7519,
+    7549
+   ],
+   [
+    7632,
+    9163
+   ]
+  ],
+  "dropNodes": [
+   "mouth"
+  ],
+  "steepRays": true,
+  "origin": [
+   0.0,
+   -0.0903,
+   0.0255
+  ]
+ },
+ "liningNote": "Donnie's head marks no parts on its skin; its builder's rows by kind (pipeline/heads/donnie/tripo/donnie-head.<tier>.json, marks) are: film own 0, lining0 18675, laid 18945, lining 19251 to the end; rough own 0, lining0 7519, laid 7549, lining 7632, bag 8721, hair 9163. lining0, lining and bag go, inside the mouth's box; the laid rows (the lips' own skin) stay. His teeth, gums and tongue are draws of their own and go whole. Read on the pair of agent/head-donnie 4331d1cb0c770b43b005d264ec2e3d753bfcba96 (rough sha256 62dd2623..., film 1c5b7af0...).",
+ "keepInHead": true,
+ "oneSheet": true,
+ "neck": {
+  "read": "pipeline/mouth/neck_front.py on donnie-body.rough.glb (draw donnie_body, sha256 cb459396...) and donnie-body.film.glb (draw donnie_skin, sha256 d99db701...), mount donnie_head_mount; the forward one of the two at each step; the neck's top stands at y -75.1 mm",
+  "frontMm": [
+   [
+    0,
+    -22.3
+   ],
+   [
+    10,
+    -23.5
+   ],
+   [
+    20,
+    -25.2
+   ],
+   [
+    30,
+    -29.1
+   ],
+   [
+    40,
+    -34.1
+   ],
+   [
+    50,
+    -42.8
+   ]
+  ],
+  "marginMm": 3.0,
+  "bandMm": 4.0,
+  "archFrom": -10.0,
+  "archScale": 0.72,
+  "tongueScale": 0.42
+ },
+ "tuckSeenOutside": true,
+ "tuckTries": 6
 }

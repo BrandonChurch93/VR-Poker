@@ -2,7 +2,7 @@
 // Draws a man's mouth in the game's own page for the mouth's proof: rest, smile, the laugh's peak (the game's own
 // face code drives all three) from the front, the seat and both three-quarter views, on the tiers named.
 //   node pipeline/mouth/proof.mjs --man Sal --tiers film,rough --out /tmp/mouth-proof/sal [--size 1080]
-// --views adds seat1 (the seat at its own size, no zoom) and seat6 (the seat at 6x) to front, seat, left34, right34.
+// --views adds seat1 (the seat at its own size, no zoom), seat6 (the seat at 6x) and frontNear to front, seat, left34, right34.
 // --serve <file.glb> gives the page that file in place of the man's head on the one tier named (a head with a face
 // baked in by bake.py, with or without its green probe); --as <name> is the face's name in the stills' file names.
 // With --serve the game is left at rest, so that the baked face is the only face drawn.
@@ -20,6 +20,13 @@ const SIZE = Number(flag("size", "1080"));
 const VIEWS = flag("views", "front,seat").split(",");
 const SERVE = flag("serve");
 const AS = flag("as", "baked");
+// --body <file.glb> gives the page that file in place of the man's body on the one tier named (body_probe.py: the
+// body painted one unlit green, so that the green pixels inside the lips are the body drawn inside the mouth).
+// The faces are driven as without it.
+const BODY = flag("body");
+// --head <file.glb> gives the page that file in place of the man's head on the one tier named, with the faces driven
+// as without it (a head with some of its points painted, to say what a thing in a still is made of).
+const HEAD = flag("head");
 const FACES = SERVE ? ["rest"] : flag("faces", "rest,smile,laugh").split(",");
 mkdirSync(OUT, { recursive: true });
 
@@ -37,6 +44,9 @@ const along = (dir, d) => [MEN.mouth[0] + dir[0] * d, MEN.mouth[1], MEN.mouth[2]
 const dSeat = Math.hypot(SEAT_EYE[0] - MEN.mouth[0], SEAT_EYE[2] - MEN.mouth[2]);
 const CAMS = {
   front: { from: along(MEN.facing, dSeat), aim: MEN.mouth, fov: zoom(6) },
+  // the front from 0.6 m, the same size in the picture, for a man with a thing of the room standing in the front
+  // view's line (Vince: the lamp over the table)
+  frontNear: { from: along(MEN.facing, 0.6), aim: MEN.mouth, fov: zoom((6 * 0.6) / dSeat) },
   seat: { from: SEAT_EYE, aim: MEN.mouth, fov: zoom(3) },
   seat1: { from: SEAT_EYE, aim: MEN.mouth, fov: zoom(1) },
   seat6: { from: SEAT_EYE, aim: MEN.mouth, fov: zoom(6) },
@@ -52,6 +62,14 @@ for (const tier of TIERS) {
     if (SERVE) {
       const body = readFileSync(resolve(SERVE));
       await page.route(`**/${MAN.toLowerCase()}-head.${tier === "rough" ? "rough" : "film"}.glb*`, (route) => route.fulfill({ status: 200, contentType: "model/gltf-binary", body }));
+    }
+    if (HEAD) {
+      const body = readFileSync(resolve(HEAD));
+      await page.route(`**/${MAN.toLowerCase()}-head.${tier === "rough" ? "rough" : "film"}.glb*`, (route) => route.fulfill({ status: 200, contentType: "model/gltf-binary", body }));
+    }
+    if (BODY) {
+      const body = readFileSync(resolve(BODY));
+      await page.route(`**/${MAN.toLowerCase()}-body.${tier === "rough" ? "rough" : "film"}.glb*`, (route) => route.fulfill({ status: 200, contentType: "model/gltf-binary", body }));
     }
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), null, { timeout: 600000 });

@@ -97,6 +97,13 @@ def flesh_mask(P, soft, pts):
             if mk.any():
                 q = pts[idx[mk]]
                 out[idx[mk]] = odd_along(P, soft, q, (0.05 * sg, 0.07, 1)) | odd_along(P, soft, q, (-0.05 * sg, -0.07, 1))
+    if STEEP_RAYS and out.any():
+        # Lips that are one sheet thick and lie over each other where they touch (Donnie's rough head) give an odd
+        # count to every ray that leaves through that overlap, so a tooth standing 8 mm behind shut lips read as in
+        # the flesh. Where a fit says "steepRays", a point counts only if a ray 10 degrees up and one 10 degrees
+        # down are odd as well: a point in the flesh is odd whichever way it leaves, a point behind the seam is not.
+        idx = np.nonzero(out)[0]
+        out[idx] = odd_along(P, soft, pts[idx], (0, 0.176, 1)) & odd_along(P, soft, pts[idx], (0, -0.176, 1))
     return out
 
 
@@ -176,11 +183,27 @@ def make_room(newP, newF, new_part, new_shapes, names, fit, report):
     return new_shapes
 
 
+# A head may carry a sheet twice in one place (a triangle and its turned copy, so that it draws from both sides: on
+# Donnie's rough head 929 of 11,411). A ray to the side then counts that sheet twice and a point behind it reads as
+# outside the head. Where a fit says "oneSheet", triangles lying on the same three places are counted once.
+ONE_SHEET = False
+STEEP_RAYS = False
+
+
+def one_sheet(P, tris):
+    k = np.sort(np.round(P[tris] * 1e5).astype(np.int64).view([("x", np.int64), ("y", np.int64), ("z", np.int64)]).reshape(len(tris), 3), axis=1)
+    k = k.view(np.int64).reshape(len(tris), 9)
+    _, first = np.unique(k, axis=0, return_index=True)
+    return tris[np.sort(first)]
+
+
 def in_head(P, skin, pts):
     """Which of the points lie inside the head: a ray to each side crosses the skin an odd number of times (the
     mouth's own opening and the neck's are to the front and below, so neither ray leaves by them)."""
     if not len(pts):
         return np.zeros(0, bool)
+    if ONE_SHEET:
+        skin = one_sheet(P, skin)
     return odd_along(P, skin, pts, (1, 0, 0)) & odd_along(P, skin, pts, (-1, 0, 0))
 
 

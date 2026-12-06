@@ -1,0 +1,45 @@
+{
+ "man": "donnie",
+ "tier": "rough",
+ "facesTried": 72,
+ "facesWithAPointInTheFlesh": 2,
+ "worst": {
+  "points": 10,
+  "deeper": 10,
+  "deepestMm": 2.31
+ },
+ "byFace": {
+  "viseme_O": {
+   "points": 10,
+   "deeperThan0.2mm": 10,
+   "deepestMm": 2.31,
+   "byPart": {
+    "1": 7,
+    "2": 0,
+    "3": 0,
+    "4": 3
+   }
+  },
+  "face aaWidest": {
+   "points": 7,
+   "deeperThan0.2mm": 1,
+   "deepestMm": 0.27,
+   "byPart": {
+    "1": 6,
+    "2": 0,
+    "3": 0,
+    "4": 1
+   }
+  }
+ },
+ "hollowsWall": {
+  "note": "the hollow's triangles off the lip loop, 12 places a triangle: places outside the head's skin",
+  "facesWithAPlaceOutside": 0,
+  "places": 0,
+  "byFace": {}
+ },
+ "shapesTheGameDoesNotDrive": {
+  "note": "each at 1.0; outside bar 4, listed so that nobody is surprised",
+  "byShape": {}
+ }
+}

@@ -62,6 +62,7 @@ def read_draw(g, bin_, node_name):
          "names": list(mesh.get("extras", {}).get("targetNames", [])),
          "targets": [acc(g, bin_, t["POSITION"]).astype(np.float64) for t in prim.get("targets", [])],
          "targetKeys": sorted({k for t in prim.get("targets", []) for k in t}),
+         "targetNormals": [acc(g, bin_, t["NORMAL"]).astype(np.float64) if "NORMAL" in t else None for t in prim.get("targets", [])],
          "mesh": mesh, "prim": prim, "node": node}
     return d
 

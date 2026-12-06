@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import glbio  # noqa: E402
 from flesh import odd_along, make_room, keep_in_head, tuck_seen_outside  # noqa: E402
+import flesh as _flesh  # noqa: E402
 
 MOUTH_PARTS = (1, 2, 3, 4, 5)
 
@@ -301,6 +302,8 @@ def main():
     a = ap.parse_args()
     fit = json.load(open(a.fit or os.path.join(HERE, "fit", f"{a.man}.json")))
     fit = {**fit, **fit.get(a.tier, {})}
+    _flesh.ONE_SHEET = bool(fit.get("oneSheet"))
+    _flesh.STEEP_RAYS = bool(fit.get("steepRays"))
     piece = np.load(a.piece or os.path.join(HERE, "built", f"piece.{a.tier}.npz"))
     import hashlib
     report = {"man": a.man, "tier": a.tier, "in": os.path.basename(a.src), "inSha256": hashlib.sha256(open(a.src, "rb").read()).hexdigest(),
@@ -313,7 +316,10 @@ def main():
     if not had_part:   # a head that marks no parts gets the mark (0 skin) so that the piece can carry 1..5
         A["_PART"] = np.zeros((len(P), 1))
     part = np.round(A["_PART"][:, 0]).astype(int)
-    assert draw["targetKeys"] in (["POSITION"], []), draw["targetKeys"]
+    # a head whose shapes carry steps of the normals too (Donnie's rough, 900b8e93 on): the kept points keep theirs,
+    # the lip loop's copies take their loop point's, the piece's own points have none (their normals do not turn)
+    assert draw["targetKeys"] in (["POSITION"], [], ["NORMAL", "POSITION"]), draw["targetKeys"]
+    shape_normals = draw["targetNormals"] if "NORMAL" in draw["targetKeys"] else None
     rw = glbio.Rewriter(g, bin_)
 
     # 0. a head whose old inside is not marked by _PART: its lining is the named rows of triangles inside the
@@ -372,6 +378,30 @@ def main():
     pj = piece["jaw"].astype(float); pp = piece["part"].astype(int); ring = piece["ring"].astype(int); pturn = piece["turn"].astype(float)
     rides = np.isin(pp, (2, 3)) | ((pp == 4) & (pj > 0.5))
     V[rides] += lower
+    # A body whose neck runs up inside the head (neck_front.py reads where) is drawn there, lit, behind the teeth of
+    # the open mouth, unless the hollow closes in front of it. `neck.frontMm` is the neck's front in the head's frame
+    # at steps to the side ([|x|, z] in mm). The arches are first drawn in a little from `archFrom` (the piece's own
+    # z) by `archScale`, all parts alike but the tongue, which has `tongueScale`; then the tongue and the hollow behind the line `marginMm + bandMm` in front
+    # of the neck are pressed into that band, so that the hollow's back wall stands `marginMm` in front of the neck
+    # from side to side. Teeth and gums are not pressed: the fit's report says how near the neck they stand.
+    neck = fit.get("neck")
+    if neck:
+        z0 = float(neck.get("archFrom", -10.0)); k = float(neck.get("archScale", 1.0))
+        behind = V[:, 2] < z0
+        kk = np.where(pp == 3, float(neck.get("tongueScale", k)), k)      # the tongue may be drawn in further: its root stands clear of the wall
+        V[behind, 2] = z0 + (V[behind, 2] - z0) * kk[behind]
+        fr = np.array(neck["frontMm"], float)
+        x_mm = np.abs(O[0] * 1000.0 + s * V[:, 0])
+        wall = (np.interp(x_mm, fr[:, 0], fr[:, 1]) + float(neck.get("marginMm", 3.0)) - O[2] * 1000.0) / s
+        start = wall + float(neck.get("bandMm", 6.0)) / s
+        soft_parts = np.isin(pp, (3, 5))
+        deepest = float(V[soft_parts, 2].min())
+        press = soft_parts & (V[:, 2] < start)
+        V[press, 2] = wall[press] + (V[press, 2] - deepest) * (start[press] - wall[press]) / np.maximum(start[press] - deepest, 1e-9)
+        hard_parts = np.isin(pp, (1, 2, 4))
+        report["neck"] = {"archFrom": z0, "archScale": k, "pressedPoints": int(press.sum()),
+                          "hollowBackMm": round(float(O[2] * 1000.0 + s * V[pp == 5, 2].min()), 2),
+                          "nearestToothOrGumToNeckMm": round(float((s * (V[hard_parts, 2] - wall[hard_parts])).min() + float(neck.get("marginMm", 3.0))), 2)}
     to_head = lambda v: O + (v @ Rp.T) * (s * 0.001)
     X = to_head(V)
     m = int(piece["columns"])
@@ -398,6 +428,33 @@ def main():
             dX[i] += pj[:, None] * np.array(slide[nm])
         for k, wgt in tongue_by_shape.get(nm, {}).items():
             dX[i] += wgt * (piece["tongue_" + k].astype(float) @ Rp.T) * (s * 0.001)
+
+    # 4b. no shape carries a point of the piece back past the line in front of the body's neck. The jaw's turn carries
+    # the floor, the tongue's root and the lower row's back ends backward by more than the room there is (the neck is
+    # the body's and stays where it is). Shapes add, so each has a share of a point's room r to the line: jawOpen
+    # `jawShare` of it and any other shape `otherShare` (the widest mix the game makes is one speech shape at 1 with
+    # jawOpen at 0.749: 0.749 * 0.8 + 0.4 = 1.0 of the room). Within its share a step is whole; over the last
+    # `kneeMm` it is bent so that the point comes to rest short of its share's end, never past it, and two points one
+    # behind the other keep their order. Near the lips the room is large and no step is touched.
+    if neck:
+        fr = np.array(neck["frontMm"], float)
+        line = (np.interp(np.abs(X[:, 0]) * 1000.0, fr[:, 0], fr[:, 1]) + float(neck.get("marginMm", 3.0))) * 0.001
+        room_back = np.maximum(X[:, 2] - line, 1e-6)
+        knee_m = float(neck.get("kneeMm", 2.0)) * 0.001
+        bent = {}
+        for i, nm in enumerate(names):
+            share_i = float(neck.get("jawShare", 0.8)) if nm == "jawOpen" else float(neck.get("otherShare", 0.4))
+            have = share_i * room_back
+            knee = np.minimum(knee_m, have)
+            left = have + dX[i][:, 2]                        # what is left of the share after the step
+            over = (dX[i][:, 2] < -1e-7) & (left < knee)
+            if over.any():
+                got = knee[over] * np.exp((left[over] - knee[over]) / knee[over]) - have[over]
+                change = got - dX[i][over, 2]
+                if float(change.max()) > 5e-5:
+                    bent[nm] = [int((change > 5e-5).sum()), round(float(change.max()) * 1000, 2)]
+                dX[i][over, 2] = got
+        report["neck"]["backwardStepsBent"] = bent
 
     # 5. the hollow's first ring sewn to the lip loop
     L = len(loop_rows)
@@ -567,6 +624,12 @@ def main():
     prim["attributes"] = attrs
     prim["indices"] = rw.add(newF.reshape(-1, 1), "SCALAR", it, target=34963)
     prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
+    if shape_normals is not None:
+        zero = np.zeros((len(P), 3))
+        for t, nd in zip(prim["targets"], shape_normals):
+            nd = zero if nd is None else nd
+            t["NORMAL"] = rw.add_shape(np.concatenate([nd[used_rows], np.zeros((n_new, 3)), nd[loop_rows]]))
+        report["shapesNormalsKept"] = {"shapes": len(shape_normals), "pointsWithAStep": int((np.abs(np.array([zero if nd is None else nd for nd in shape_normals])).max((0, 2)) > 1e-9).sum())}
     # The mouth's pinned point (src/scenes/sal/built/places.tool.ts takes a node named "mouth" before it measures the
     # lips): the tool's own measure on the head as it came, before its old lining was taken out. The old lining's points
     # were in that measure; without them the measure falls on the lips and the chin. The node keeps the point.

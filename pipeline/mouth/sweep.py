@@ -19,6 +19,10 @@ def main():
     ap.add_argument("--man", required=True); ap.add_argument("--tier", required=True); ap.add_argument("--glb", required=True); ap.add_argument("--out", default=None)
     a = ap.parse_args()
     fit = json.load(open(os.path.join(HERE, "fit", f"{a.man}.json")))
+    fit = {**fit, **fit.get(a.tier, {})}      # a tier's own settings, as fit_mouth.py reads them
+    import flesh as _flesh
+    _flesh.ONE_SHEET = bool(fit.get("oneSheet"))
+    _flesh.STEEP_RAYS = bool(fit.get("steepRays"))
     g, b = glbio.load(a.glb); draw = glbio.read_draw(g, b, fit.get("headNode", "head"))
     P0 = draw["attrs"]["POSITION"].astype(float); F = draw["idx"].astype(np.int64); names = draw["names"]
     part = np.round(draw["attrs"]["_PART"][:, 0]).astype(int)

@@ -1,0 +1,110 @@
+{
+ "man": "donnie",
+ "tier": "film",
+ "facesTried": 73,
+ "facesWithAPointInTheFlesh": 6,
+ "worst": {
+  "points": 12,
+  "deeper": 8,
+  "deepestMm": 1.12
+ },
+ "byFace": {
+  "jawOpen": {
+   "points": 4,
+   "deeperThan0.2mm": 3,
+   "deepestMm": 0.99,
+   "byPart": {
+    "1": 4,
+    "2": 0,
+    "3": 0,
+    "4": 0
+   }
+  },
+  "viseme_aa": {
+   "points": 2,
+   "deeperThan0.2mm": 2,
+   "deepestMm": 0.92,
+   "byPart": {
+    "1": 2,
+    "2": 0,
+    "3": 0,
+    "4": 0
+   }
+  },
+  "noseSneer both": {
+   "points": 1,
+   "deeperThan0.2mm": 1,
+   "deepestMm": 0.66,
+   "byPart": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 1
+   }
+  },
+  "face jawOpen1": {
+   "points": 9,
+   "deeperThan0.2mm": 8,
+   "deepestMm": 1.12,
+   "byPart": {
+    "1": 9,
+    "2": 0,
+    "3": 0,
+    "4": 0
+   }
+  },
+  "face aa": {
+   "points": 2,
+   "deeperThan0.2mm": 2,
+   "deepestMm": 0.92,
+   "byPart": {
+    "1": 2,
+    "2": 0,
+    "3": 0,
+    "4": 0
+   }
+  },
+  "face aaWidest": {
+   "points": 12,
+   "deeperThan0.2mm": 7,
+   "deepestMm": 0.55,
+   "byPart": {
+    "1": 5,
+    "2": 7,
+    "3": 0,
+    "4": 0
+   }
+  }
+ },
+ "hollowsWall": {
+  "note": "the hollow's triangles off the lip loop, 12 places a triangle: places outside the head's skin",
+  "facesWithAPlaceOutside": 0,
+  "places": 0,
+  "byFace": {}
+ },
+ "shapesTheGameDoesNotDrive": {
+  "note": "each at 1.0; outside bar 4, listed so that nobody is surprised",
+  "byShape": {
+   "mouthClose": {
+    "points": 11,
+    "deepestMm": 3.42,
+    "byPart": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 11
+    }
+   },
+   "mouthRight": {
+    "points": 38,
+    "deepestMm": 3.53,
+    "byPart": {
+     "1": 10,
+     "2": 0,
+     "3": 0,
+     "4": 28
+    }
+   }
+  }
+ }
+}
