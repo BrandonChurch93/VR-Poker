@@ -149,3 +149,22 @@ Of the 18 triangles kept in round 2: 17 go again (left 17794, 35221, 35359, 4676
 ## The dark marks that stay (`ear_mark.py`; from the side at rest; `proofs/sal.r3.marks.film.ear{L,R}.json`, pictures `proofs/sal_r3_film_ear{L,R}_marks_49bc8ff0.jpg`, hair hidden `..._hair_hidden_...jpg`)
 MEASURED: the dark pixels of each mark traced along the still's own camera ray: none meets nothing (no hole in any mark). By mark: L-A helix top front, piece 44 / head 35 / strip 12, paint hair-coloured 73 %; L-B above the helix top, head 199 (13 from the back) / piece 59, hair 98 %; L-C under the lobe, 157 of 157 on the head's own triangles OUTSIDE the cut, paint skin (186,116,104), drawn 23-94, 12-23 % of the sky hidden: cause UNKNOWN, named to Sal's builder; L-F, L-G the line where the piece's hair meets the head's hair, hair 100 %; R-A helix top, head 63 (7 from the back) / piece 51, hair 98 %; R-B beside the helix's front edge, piece 47 / head 25, hair 100 %; R-D line in the hair, hair 100 %; R-F under the lobe, piece, skin; R-H head's own hair, hair 100 %.
 STATED from the two sheets (`proofs/sal_r3_film_ear{L,R}_6x_49bc8ff0.jpg`, looked at 10:12 PM MT): the band of torn slivers behind each helix is not there; B1299 (2)(ii) NOT MET (marks L-B, L-C, R-A, R-B, R-F, R-H are found at 6x); (iii) NOT MET at the helix's top front on both sides (L-A, R-A).
+
+# B1317 (2): my B1299 (2) measures on Sal's film file as his builder bound it at 046bbd52 (10:40 PM MT)
+
+File: `public/models/sal/sal-head.film.glb` of 046bbd526a1dea58e22e804cc40a0b0f1b98b15b on `agent/blender-look`, 9,085,372 B, sha256 00f25503d84771c9401fd286d63316aa032794157a3829644154310eda4ebd88. Head mesh 37,252 points, 51,442 triangles, 7 draws in the file (all MEASURED by me on the file). The last 4,748 triangles are my piece's, in my order. Against my trial join on 49bc8ff0: 26 points (13 welded pairs, head point and piece point alike) stand elsewhere, most 3.25 mm (his right, y -60.8, z -158.2), 2.76, 0.85 mm, the others under 0.8 mm; every other point is where the trial had it.
+
+| bar | his left | his right | |
+|---|---|---|---|
+| (i) see-through, nothing behind (`ear_slits.py`), mm2: side, -29.1, +29.05, -35, +35, 14, 44 | 0 at each | 0 at each | MET |
+| the same at 74 (not a game view) | 6.57 | 0 | as the trial |
+| (i) second count (`ear_pits.py`, more than 3 mm behind his surface, from the side), inside the cut, mm2 | 1.23 | 0.46 | MET (bar 2) |
+| the one place at the box's lower back corner, below the cut (not the piece's) | 2.41 | 5.21 | as the trial |
+| (ii) dark marks (`ear_mark.py`, dark pixels under 210 traced; trial -> 046bbd52) | L-A 91 -> 91, L-B 258 -> 246, L-C 157 -> 0, L-G 23 -> 19 | R-A 114 -> 111, R-B 72 -> 83, R-H 91 -> 102 | NOT MET |
+| (iii) torn sliver at the helix's top front | L-A: piece 49, head 30, strip 12 | R-A: head 56 (7 from the back), piece 48 | NOT MET |
+| strip seen, mm2: side / -29.1 / +29.05 | 3.72 / 10.39 / 0.55 | 33.84 / 32.88 / 4.42 (trial 26.63 / 24.62 / 4.42) | |
+| piece's points (strip apart) to his surface, mean / 95th / most, mm | 0.071 / 0.220 / 0.77 (1 point over 0.6) | 0.075 / 0.211 / 3.25 (4 points over 0.6) | trial 0.069 / 0.218 / 0.31 and 0.069 / 0.205 / 0.58 |
+
+No dark pixel of any mark meets nothing (0 holes). L-C (under the left lobe, the head's own triangles outside the cut, softened by Sal's builder): within 22 px of the mark 157 -> 0 pixels under 210; in the 45 px square 233 pixels still under 300 (least 184, median 406): lessened, a soft smudge is still found by my eye at 6x.
+STATED from the six stills at 6x (`proofs/sal_b046_film_ear{L,R}_6x_turns.jpg`; each looked at at its own size, each holds the head): the torn sliver at the helix's top front is there on both sides at rest and at both turns; a dark tick above the helix top on both sides; a sliver beside the front edge of the right helix; the band behind each helix has no torn slivers; flat-shaded pieces of the head's own skin below each lobe and a pale sliver at the left's lower back corner lie outside the cut.
+Json: `proofs/sal.b046.{slits,pits,strip_seen}.film.json`, `proofs/sal.b046.marks.film.ear{L,R}.json`.

@@ -1,0 +1,173 @@
+{
+ "file": "sal-head.film.glb",
+ "stripTriangles": 90,
+ "byMm": 0.02,
+ "sides": {
+  "hisLeft yaw 0": {
+   "stripSeenMm2": 3.72,
+   "places": 4,
+   "theLargest": [
+    {
+     "mm2": 2.56,
+     "y": -88.7,
+     "acrossMm": -43.1
+    },
+    {
+     "mm2": 0.84,
+     "y": -7.2,
+     "acrossMm": 27.3
+    },
+    {
+     "mm2": 0.26,
+     "y": -86.3,
+     "acrossMm": -21.1
+    },
+    {
+     "mm2": 0.06,
+     "y": -7.7,
+     "acrossMm": 26.1
+    }
+   ]
+  },
+  "hisLeft yaw -29.1": {
+   "stripSeenMm2": 10.39,
+   "places": 9,
+   "theLargest": [
+    {
+     "mm2": 5.12,
+     "y": -61.5,
+     "acrossMm": -17.1
+    },
+    {
+     "mm2": 4.74,
+     "y": -88.5,
+     "acrossMm": -6.8
+    },
+    {
+     "mm2": 0.3,
+     "y": -86.4,
+     "acrossMm": 19.1
+    },
+    {
+     "mm2": 0.12,
+     "y": -56.2,
+     "acrossMm": -16.2
+    },
+    {
+     "mm2": 0.04,
+     "y": -54.8,
+     "acrossMm": -16.0
+    },
+    {
+     "mm2": 0.03,
+     "y": -55.7,
+     "acrossMm": -16.0
+    }
+   ]
+  },
+  "hisLeft yaw 29.05": {
+   "stripSeenMm2": 0.55,
+   "places": 1,
+   "theLargest": [
+    {
+     "mm2": 0.55,
+     "y": -7.2,
+     "acrossMm": -21.0
+    }
+   ]
+  },
+  "hisRight yaw 0": {
+   "stripSeenMm2": 33.84,
+   "places": 14,
+   "theLargest": [
+    {
+     "mm2": 22.26,
+     "y": -82.5,
+     "acrossMm": -33.3
+    },
+    {
+     "mm2": 6.17,
+     "y": -80.9,
+     "acrossMm": -16.1
+    },
+    {
+     "mm2": 5.1,
+     "y": -79.4,
+     "acrossMm": 6.9
+    },
+    {
+     "mm2": 0.16,
+     "y": -16.4,
+     "acrossMm": -42.1
+    },
+    {
+     "mm2": 0.03,
+     "y": -80.1,
+     "acrossMm": -9.7
+    },
+    {
+     "mm2": 0.02,
+     "y": -15.0,
+     "acrossMm": -40.1
+    }
+   ]
+  },
+  "hisRight yaw -29.1": {
+   "stripSeenMm2": 32.88,
+   "places": 12,
+   "theLargest": [
+    {
+     "mm2": 24.61,
+     "y": -82.5,
+     "acrossMm": 5.9
+    },
+    {
+     "mm2": 6.23,
+     "y": -80.9,
+     "acrossMm": 23.9
+    },
+    {
+     "mm2": 1.07,
+     "y": -79.7,
+     "acrossMm": 43.1
+    },
+    {
+     "mm2": 0.43,
+     "y": -15.0,
+     "acrossMm": 4.1
+    },
+    {
+     "mm2": 0.26,
+     "y": -67.0,
+     "acrossMm": -15.6
+    },
+    {
+     "mm2": 0.16,
+     "y": -19.9,
+     "acrossMm": 2.5
+    }
+   ]
+  },
+  "hisRight yaw 29.05": {
+   "stripSeenMm2": 4.42,
+   "places": 3,
+   "theLargest": [
+    {
+     "mm2": 4.38,
+     "y": -79.4,
+     "acrossMm": -35.2
+    },
+    {
+     "mm2": 0.02,
+     "y": -80.2,
+     "acrossMm": -44.2
+    },
+    {
+     "mm2": 0.02,
+     "y": -80.2,
+     "acrossMm": -43.2
+    }
+   ]
+  }
+ }
+}
