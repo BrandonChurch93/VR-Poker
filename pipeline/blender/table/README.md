@@ -26,6 +26,24 @@ bash pipeline/blender/table/make_table.sh
 bash pipeline/blender/table/make_props.sh
 ```
 
+### After a rebuild of the rough files: the pictures cut small (the lead's B1685 (3), Dec 6, 2026)
+
+The two build scripts write every picture at its full size. Eight pictures of the rough files are then made
+smaller by `far_pictures.py` (the packer's tool, `pipeline/look/bench/table_pack/` on `agent/table-pack`; the
+mean of each block of points, the picture's own format), and the two stats files' `sizeBytes` and `sizeMb` are
+restated by `restate_stats.py` of the same place. A rebuild without this step fails `tests/table.pictures.test.ts`,
+which names every picture's size and the sum.
+
+```bash
+python3 far_pictures.py table.rough.glb out.glb --half "table.side-table.mat:mr;table.table.mat:mr;table.rail.tape.mat:mr;table.side-crate.mat:mr"
+python3 far_pictures.py table_props.rough.glb out.glb --half "prop.keys.mat@4;prop.glass.mat:mr@4"
+```
+
+MEASURED Dec 6, 2026, each run twice with the same bytes: `table.rough.glb` sha256 cb9d6beb... (1,615,008 bytes)
+to aae62fbf955e6b1e37ab8a04f0ced5a9633fb133b50927baab8f9c20426ffc3d (1,583,240 bytes); `table_props.rough.glb`
+sha256 2975c5a6... (2,389,724 bytes) to bdf2eba0ff4f2dd4455f4ac0a584a185c534f4cec77016b645bfaf305ee9e474
+(2,355,900 bytes). The film files are not touched.
+
 ## Render Comparison Sheets (Live L3)
 
 ```bash
