@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node pipeline/look/bench/hands_tools/reach_own.mjs --out <folder> --name <name> --thing <id> [--tier rough] [--carry <id of a far thing>] [--switch 1] [--preset hand.before-draw]
+// node pipeline/look/bench/hands_tools/reach_own.mjs --out <folder> --name <name> --thing <id> [--tier rough] [--carry <id of a far thing>] [--switch 1] [--bound 1] [--preset hand.before-draw]
 // The page's own code in live play (mouse hands), for the player's reach (rulings B1286, 4 and B1295): the pointer is
 // put on one of the player's own things, the button is pressed and held until a hand has it; with --carry the
 // pointer then goes to where a far thing stands and the button is held 120 ticks more. One still from the eyes,
@@ -8,6 +8,7 @@
 // The farthest tick is found on a first page (stepped tick by tick, both wrists read at each); the still is drawn
 // on a second page given the same events at the same ticks, and the wrists there are checked against the first.
 // --switch 1: the mouse is first put on the other hand (the key the page has for it).
+// --bound 1: the page is opened with ?handsBound=1 (the bound of 0.71 m, off in the page unless asked).
 import { execFileSync } from "node:child_process";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
@@ -25,7 +26,8 @@ const preset = a.flag("preset", "hand.before-draw");
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim();
 const made = { ...record({}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
 mkdirSync(out, { recursive: true });
-const query = { mode: "live", preset };
+const bound = a.flag("bound", "0") === "1";
+const query = { mode: "live", preset, ...(bound ? { handsBound: "1" } : {}) };
 const SHOULDERS = { left: [-0.2, 1.04, 0.9], right: [0.2, 1.04, 0.9] };
 
 /** In the page: sit, aim, press; read every tick (stop < 0) or stop `stop` ticks after the press. */
