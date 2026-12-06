@@ -1,0 +1,32 @@
+{
+ "commit": "40b9ee5bb689a0d16640fab3dd2ccc13c4ae706f",
+ "changes": 0,
+ "picture": "40b9ee5b_the_neck_from_the_seat_x3_both_tiers_bbf6e32b_40b9ee5b_chin_up_20_and_chin_down_28_degrees_by_the_games_bone_turn.jpg",
+ "sha256": "33a9e8b771d6b23b38f15480f33003a14e113aff86882242db8b843c9cedf539",
+ "jpegQuality": 90,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "what": "lead's B1185 (6): the head on Vince's body in the game's own scene from the seat at 3x (camera at 0, 1.2, 0.9 looking at -0.83, 1.285, 0.0, field of view 16.67 degrees), pitched by the game's own bone turn (the neck's share 0.4) to the game's limits; rows: the built pair of commit bbf6e32b62cfe139cbb602515cb4b4a53fd02f8b and this commit's build, film and rough; the reader's counts on these frames are in the two tier sheets' records under readerAtThePitchLimits",
+ "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
+ "game": {
+  "scratchWorktreeCommit": "8178149763bbb3e8d69c456c1b2534fc1375fbd2",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, copied there from pipeline/heads/vince/tripo/holes.mjs of this commit) and the head's two files replaced by the build drawn",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67
+ },
+ "light": "the game's own light at the scratch worktree's commit, the same in every cell"
+}
