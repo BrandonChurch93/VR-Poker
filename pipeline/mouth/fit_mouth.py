@@ -296,6 +296,8 @@ def order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck):
     new_shapes = [np.array(sh, dtype=float) for sh in new_shapes]
     Zr = np.stack([newP[r, 2].astype(float) for r in rows])
 
+    shut = bool(rk.get("shutWhereNoRoom", False)); shut_n = [0]
+
     def push(ws, lead, lead_w):
         Zp = Zr.copy()
         for i, w in ws:
@@ -309,6 +311,17 @@ def order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck):
                 new_shapes[lead][rows[r][hit], 2] -= need[hit] / lead_w
                 Zp[r][hit] -= need[hit]
                 most = max(most, float(need.max())); moved += int(hit.sum())
+            if shut:
+                # no room before the neck's line: the ring is laid on the ring in front of it (x, y and z), so that the
+                # wall there has no depth and no panel of it is turned with its back to the opening
+                still = Zp[r] > Zp[r - 1] - 1e-9
+                if still.any():
+                    a = np.stack([newP[rows[r - 1], k].astype(float) + sum(w * new_shapes[i][rows[r - 1], k] for i, w in ws) for k in range(3)], 1)
+                    b = np.stack([newP[rows[r], k].astype(float) + sum(w * new_shapes[i][rows[r], k] for i, w in ws) for k in range(3)], 1)
+                    d = a - b; d[:, 2] -= 0.0001
+                    new_shapes[lead][rows[r][still]] += d[still] / lead_w
+                    Zp[r][still] = a[still, 2] - 0.0001
+                    shut_n[0] += int(still.sum())
         return before, moved, most
 
     def left_wrong(ws):
@@ -336,6 +349,8 @@ def order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck):
             by_face[nm] = [names[lead], b, mv, round(most * 1000, 2)]
     out["facesPushed"] = by_face
     out["pairsLeftOutOfOrderForTheNecksSake"] = {nm: n for nm, n in ((nm, left_wrong([(names.index(k), float(w)) for k, w in f.items() if k in names and w > 0])) for nm, f in fit.get("faces", {}).items()) if n}
+    if shut:
+        out["pointsLaidOnTheRingInFront"] = shut_n[0]
     report["ringsInOrder"] = out
     return new_shapes
 

@@ -33,6 +33,11 @@ const FACES = SERVE ? ["rest"] : flag("faces", "rest,smile,laugh").split(",");
 // _t18, _t70). After each still the tick is read back from the page; a tick read back that is not the tick asked for
 // ends the run (the guard of tests/faces.blind-sheet-tick.test.ts), and <out>/ticks.jsonl keeps one line a still.
 const TICKS = flag("ticks") ? flag("ticks").split(",").map(Number) : [null];
+// --line D2.10 names the line whose laugh is drawn in place of the man's own line below.
+// --noshadow asks the page for no shadow maps (query noshadow=1). The game's page knows no such word: it is read only
+// by a scratch tree whose src/capture/api.ts is changed by one line for the measure (renderer.shadowMap.enabled).
+const LINE = flag("line");
+const NOSHADOW = argv.includes("--noshadow");
 mkdirSync(OUT, { recursive: true });
 
 // Where each man's mouth is in the room (metres) and which way he faces; the seat's eye is the player's.
@@ -42,6 +47,7 @@ const MEN = {
   Vince: { lineId: "D2.r04", mouth: [-0.859, 1.23, 0], facing: [1, 0, 0] },
   Donnie: { lineId: "F1.31", mouth: [0.859, 1.23, 0], facing: [-1, 0, 0] },
 }[MAN];
+if (LINE) MEN.lineId = LINE;
 const seatFov = 70;
 const zoom = (times) => (2 * Math.atan(Math.tan((seatFov * Math.PI) / 360) / times) * 180) / Math.PI;
 const turned = ([x, y, z], deg) => { const a = (deg * Math.PI) / 180; return [x * Math.cos(a) + z * Math.sin(a), y, -x * Math.sin(a) + z * Math.cos(a)]; };
@@ -64,7 +70,7 @@ const CAMS = {
 const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
 
 for (const tier of TIERS) {
-  const { page, close } = await openPage({ width: SIZE, height: SIZE, tier, seed: 1987, query: { preset: "night.open" } });
+  const { page, close } = await openPage({ width: SIZE, height: SIZE, tier, seed: 1987, query: NOSHADOW ? { preset: "night.open", noshadow: "1" } : { preset: "night.open" } });
   try {
     await page.route("**/audio/*/voice/*.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) }));
     if (SERVE) {
