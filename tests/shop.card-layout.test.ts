@@ -5,6 +5,7 @@ import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "..
 import { restPose } from "../src/hands/poses";
 import { TABLE } from "../src/scenes/table/layout";
 import {
+  CARD_PALETTE,
   getHouseCardLayout,
   HOUSE_CARD_LAYOUT,
   hitTestHouseCardUv,
@@ -714,6 +715,129 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
       expect(layout.buy!.uv[1], `${item.id}: the BUY plate's lower edge`).toBeGreaterThanOrEqual(L.heldFingersBand - 1e-9);
       expect(layout.back!.uv[1], `${item.id}: the BACK plate's lower edge`).toBeGreaterThanOrEqual(L.heldFingersBand - 1e-9);
     }
+  });
+
+  // B1315 (6): the card's lower band (the 0.28 of its height where the holding hand's fingers lie) carried nothing
+  // in the first view, and the coffee ring lay under the tiles there (and under the picture's frame in the big
+  // view, at another place). The ring is one stain at one place in both views, in the band and clear of every
+  // tile; one rule in the border's ink closes the grid; no word, no plate, no price and nothing else is there.
+  it("the card's lower band carries the coffee ring and, under the grid, one rule in the border's ink, and nothing else (B1315, 6): on the three tabs and the 18 pages, at both canvas sizes", () => {
+    const L = HOUSE_CARD_LAYOUT;
+    /** One drawing, with every arc and every straight line as it was stroked. */
+    const draw = (res: { w: number; h: number }, state: HouseCardState, dollars: number, owned: Partial<Record<string, number>>) => {
+      const cap = makeAuditCanvas(res.w, res.h);
+      const ctx2d = cap.canvas.getContext("2d") as unknown as { beginPath: () => void; arc: (x: number, y: number, r: number, a0: number, a1: number) => void; stroke: () => void; strokeStyle: string; lineWidth: number };
+      const arcs: { x: number; y: number; r: number; style: string; width: number }[] = [];
+      const lineWidths: number[] = [];
+      let inPath: { x: number; y: number; r: number }[] = [];
+      const beginPath = ctx2d.beginPath.bind(ctx2d);
+      ctx2d.beginPath = () => { inPath = []; beginPath(); };
+      ctx2d.arc = (x, y, r) => { inPath.push({ x, y, r }); };
+      const stroke = ctx2d.stroke.bind(ctx2d);
+      ctx2d.stroke = () => {
+        for (const a of inPath) arcs.push({ ...a, style: ctx2d.strokeStyle, width: ctx2d.lineWidth });
+        const before = cap.strokeSegments.length;
+        stroke();
+        for (let i = before; i < cap.strokeSegments.length; i++) lineWidths.push(ctx2d.lineWidth);
+      };
+      renderHouseCardCanvas(cap.canvas, state, dollars, config, { ownedCounts: owned });
+      expect(lineWidths.length).toBe(cap.strokeSegments.length);
+      return { cap, arcs, lines: cap.strokeSegments.map((sg, i) => ({ ...sg, width: lineWidths[i] })) };
+    };
+    const allOwned = Object.fromEntries(SHOP_ITEMS.map((it) => [it.id, 2]));
+    let grids = 0;
+    let pages = 0;
+    const ringsSeen = new Set<string>();
+    for (const res of RESOLUTIONS) {
+      const bandTop = (1 - L.heldFingersBand) * res.h;
+      const innerBorderPx = Math.max(1.5, res.w * 0.0024);
+      /** The ring as it was drawn, and its box with the stroke's own width. */
+      const ringOf = (arcs: { x: number; y: number; r: number; style: string; width: number }[], where: string) => {
+        const rings = arcs.filter((a) => a.style === CARD_PALETTE.coffeeRing);
+        expect(rings.length, `${where}: one coffee ring`).toBe(1);
+        const ring = rings[0];
+        const out = ring.r + ring.width / 2;
+        return { ring, box: { left: ring.x - out, right: ring.x + out, top: ring.y - out, bottom: ring.y + out } };
+      };
+      /** What is drawn in the band besides the ring: words, grounds and straight lines (the border's two frames and the paper's grain apart). */
+      const inBand = (cap: CanvasAuditCapture, lines: { x0: number; y0: number; x1: number; y1: number; strokeStyle: string; width: number }[]) => ({
+        words: cap.texts.filter((t) => t.bottom > bandTop + 0.5).map((t) => t.text),
+        grounds: cap.rects.filter((r) => r.y + r.h > bandTop + 0.5 && !(r.w <= 2 && r.h <= 2) && r.h < res.h * 0.9).map((r) => `${r.kind} ${r.x.toFixed(1)},${r.y.toFixed(1)} ${r.w.toFixed(1)}x${r.h.toFixed(1)}`),
+        lines: lines.filter((sg) => Math.max(sg.y0, sg.y1) > bandTop + 0.5),
+      });
+
+      // THE FIRST VIEW: every tab, with nothing owned and money for all, and with all owned and no money (the badges out)
+      for (const category of SHOP_CATEGORIES) {
+        for (const c of [{ dollars: 99_999, owned: {} }, { dollars: 0, owned: allOwned }]) {
+          const where = `${res.label} ${category} $${c.dollars}`;
+          const state: HouseCardState = { ...createHouseCardState(config), open: true, category, view: "grid", selectedItemId: null, hoveredItemId: null };
+          const { cap, arcs, lines } = draw(res, state, c.dollars, c.owned);
+          const layout = getHouseCardLayout(state, config);
+          const { ring, box } = ringOf(arcs, where);
+          ringsSeen.add(`${(ring.x / res.w).toFixed(4)},${(ring.y / res.h).toFixed(4)},${(ring.r / res.w).toFixed(4)}`);
+          // in the band, on the card, clear of every tile and tag
+          expect(box.top, `${where}: the ring's top in the band`).toBeGreaterThan(bandTop);
+          expect(box.bottom, `${where}: the ring on the card`).toBeLessThan(res.h);
+          expect(box.left, `${where}: the ring on the card`).toBeGreaterThan(0);
+          expect(box.right, `${where}: the ring on the card`).toBeLessThan(res.w);
+          for (const region of [...layout.tiles, ...layout.tabs]) {
+            const r = uvBoxToCanvasRect(region.uv, res.w, res.h);
+            expect(rectsOverlap2D(box, { left: r.x, right: r.x + r.w, top: r.y, bottom: r.y + r.h }), `${where}: the ring clear of ${region.press}`).toBe(false);
+          }
+          // one rule in the border's ink under the grid, the grid's own width, the inner border's weight, above the ring
+          const band = inBand(cap, lines);
+          expect(band.lines.length, `${where}: one line in the band`).toBe(1);
+          const rule = band.lines[0];
+          expect(rule.strokeStyle, `${where}: the rule's ink`).toBe(CARD_PALETTE.crimson);
+          expect(rule.width, `${where}: the rule's weight`).toBe(innerBorderPx);
+          expect(rule.y0, `${where}: the rule lies level`).toBe(rule.y1);
+          expect(Math.min(rule.x0, rule.x1), `${where}: the rule's left end`).toBeCloseTo(L.gridX * res.w, 6);
+          expect(Math.max(rule.x0, rule.x1), `${where}: the rule's right end`).toBeCloseTo((1 - L.gridX) * res.w, 6);
+          expect(rule.y0 - rule.width / 2, `${where}: the rule under the tiles`).toBeGreaterThan(bandTop);
+          expect(box.top, `${where}: the ring under the rule`).toBeGreaterThan(rule.y0 + rule.width / 2);
+          // nothing else: no word, no ground (no tile, no plate, no badge)
+          expect(band.words, `${where}: no word in the band`).toEqual([]);
+          expect(band.grounds, `${where}: no ground in the band`).toEqual([]);
+          // the layout's own numbers are what was drawn
+          expect(rule.y0, `${where}: bandRuleY`).toBeCloseTo(L.bandRuleY * res.h, 6);
+          expect(ring.x, `${where}: bandRingX`).toBeCloseTo(L.bandRingX * res.w, 6);
+          expect(ring.y, `${where}: bandRingY`).toBeCloseTo(L.bandRingY * res.h, 6);
+          expect(ring.r, `${where}: bandRingR`).toBeCloseTo(L.bandRingR * res.w, 6);
+          grids += 1;
+        }
+      }
+
+      // THE BIG VIEW: every thing's page; the same stain at the same place, clear of the picture's frame and of the plates; no rule (there is no grid)
+      for (const item of SHOP_ITEMS) {
+        for (const c of [{ dollars: 99_999, owned: {} }, { dollars: 0, owned: allOwned }]) {
+          const where = `${res.label} ${item.id} $${c.dollars}`;
+          const state: HouseCardState = { ...createHouseCardState(config), open: true, category: item.category, view: "detail", selectedItemId: item.id, detailFocus: "buy" };
+          const { cap, arcs, lines } = draw(res, state, c.dollars, c.owned);
+          const layout = getHouseCardLayout(state, config);
+          const { ring, box } = ringOf(arcs, where);
+          ringsSeen.add(`${(ring.x / res.w).toFixed(4)},${(ring.y / res.h).toFixed(4)},${(ring.r / res.w).toFixed(4)}`);
+          expect(box.top, `${where}: the ring's top in the band`).toBeGreaterThan(bandTop);
+          expect(box.bottom, `${where}: the ring on the card`).toBeLessThan(res.h);
+          for (const plate of [layout.buy!, layout.back!]) {
+            const r = uvBoxToCanvasRect(plate.uv, res.w, res.h);
+            expect(rectsOverlap2D(box, { left: r.x, right: r.x + r.w, top: r.y, bottom: r.y + r.h }), `${where}: the ring clear of ${plate.press}`).toBe(false);
+          }
+          // the picture's frame is the one ground that reaches into the band (taken as it stands, B1305, 4); the ring is clear of it
+          const band = inBand(cap, lines);
+          expect(band.grounds.length, `${where}: the picture's frame and no other ground`).toBe(1);
+          const frame = cap.rects.find((r) => r.kind === "roundRect" && r.y + r.h > bandTop + 0.5 && r.h < res.h * 0.9)!;
+          expect(frame.x + frame.w, `${where}: the frame is the left one`).toBeLessThan(res.w * 0.45);
+          expect(rectsOverlap2D(box, { left: frame.x, right: frame.x + frame.w, top: frame.y, bottom: frame.y + frame.h }), `${where}: the ring clear of the picture's frame`).toBe(false);
+          expect(band.words, `${where}: no word in the band`).toEqual([]);
+          expect(band.lines, `${where}: no line in the band`).toEqual([]);
+          pages += 1;
+        }
+      }
+    }
+    expect(grids).toBe(2 * 3 * 2);
+    expect(pages).toBe(2 * 18 * 2);
+    // one stain: the same place and size, as parts of the card, in every drawing
+    expect(ringsSeen.size).toBe(1);
   });
 
   it("verifies Detail View typography, repriced prices, OWNED badges, and BUY/BACK buttons across all 18 items, affordability states, and both film/rough tiers", () => {

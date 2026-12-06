@@ -89,6 +89,18 @@ export const HOUSE_CARD_LAYOUT = {
    * width. The grid ends where the band begins: gridY + gridH = 1 - heldFingersBand.
    */
   heldFingersBand: 0.28,
+  /**
+   * What is printed in that band (the lead's B1315, 6), and nothing else is: no word, no plate, no price.
+   * One rule in the border's ink closes the grid, a row's gap under the tiles (of the card's height); the big view
+   * has no grid and no rule. The coffee ring is one stain at one place in both views: its middle (x of the width,
+   * y of the height) and its radius (of the width), under the rule, right of the big view's picture frame, whole
+   * on the card. It lies over the border's two lines at the lower edge; the band is 0.28 of the height and the
+   * ring that stood under the tiles (radius 0.11 of the width) does not fit in it.
+   */
+  bandRuleY: 0.746,
+  bandRingX: 0.8,
+  bandRingY: 0.875,
+  bandRingR: 0.072,
   detailRightX: 0.46,
   detailRightW: 0.48,
   // The thing's big view: BUY over BACK, both above the band the holding hand's fingers lie in (the lead's
