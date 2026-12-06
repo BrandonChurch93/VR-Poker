@@ -2,19 +2,19 @@
  "id": "C6.10",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.91,
+ "frames": 56,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C6.10.timing.passed",
+  "file": "public/audio/opus/voice/C6.10.json",
+  "sha": "c25df36c5ac76401"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Thanks",
    "sounds": "TH AE1 NG K S",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.48
+   "start": 0.121,
+   "end": 0.465
   }
  ],
  "sounds": [
@@ -32,40 +32,40 @@
    "sound": "TH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.16
+   "start": 0.059,
+   "end": 0.19
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.16,
-   "end": 0.28
+   "start": 0.19,
+   "end": 0.293
   },
   {
    "word": 0,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 0.28,
-   "end": 0.344
+   "start": 0.293,
+   "end": 0.348
   },
   {
    "word": 0,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.344,
-   "end": 0.4
+   "start": 0.348,
+   "end": 0.396
   },
   {
    "word": 0,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.4,
-   "end": 0.48
+   "start": 0.396,
+   "end": 0.465
   }
  ],
  "closures": 0,
@@ -84,5 +84,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C6.10.wav"
 }

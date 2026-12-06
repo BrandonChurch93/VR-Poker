@@ -300,6 +300,26 @@ export const depthInHeld = (side: HandSide, curl: FiveFingers, held: Pose, shape
   return Math.max(...tips.map((tip) => depthInThing(tip, held.p, gripBody(shape))));
 };
 
+/**
+ * THE THREE FINGERS THAT DO NOT PINCH A CARD (ruling B696, 5).
+ * A single card is held by the thumb and the forefinger; the middle, ring and little fingers only have to stay out
+ * of the way, and when the card is drawn out of a fan the other hand holds, "the way" is that fan's other cards.
+ * `coming` is their curl as the hand comes in for a card of the fan (poses.ts, pullPose) and `held` is their curl
+ * in the card's grip, which the engine blends the fingers into from the tick the card is held. Between the two, and
+ * at both, the ball of each of the three fingertips is clear of every card of a fan of five, whichever card is
+ * pulled (tests/hands.pull.test.ts measures it).
+ * The two hands differ because the fan does not: its cards lap the same way whichever hand holds it, so the hand
+ * that comes from the left meets the fan's open side and the hand that comes from the right its stacked side.
+ * Measured on the held fan, mm clear at a curl of 0 / 0.3 / 0.4 / 0.5 / 0.6 / 0.9: the left hand (fan in the right)
+ * 54.0 / 20.8 / 9.3 / -0.7 / -9.5 / -5.8; the right hand (fan in the left) -3.5 / -6.4 / -3.3 / 6.7 / 15.6 / 28.6.
+ * The right hand's `coming` stays under the 0.7 at which the engine reads a hand as closed (tuning.ts, grabFist): a
+ * hand that comes in closed takes nothing.
+ */
+export const CARD_LOOSE: Record<HandSide, { coming: number; held: number }> = {
+  left: { coming: 0.3, held: 0.3 },
+  right: { coming: 0.6, held: 0.9 },
+};
+
 /** The grip of a thing for one hand: its whole-hand core grip where one is authored, else a generic grip. */
 export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
   if (isWrapped(shape)) {
@@ -340,6 +360,7 @@ export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
     if (shape.kind === "card") {
       // Single card held between opposing pads: thumb pad on front face (-y), index pad on back face (+y),
       // kept within 20 mm of pinchPointLocal so pull-from-fan reaches cleanly within grabReachM.
+      // The last three fingers take no part in it: CARD_LOOSE.
       const held: Vec3 = [t * 0.036, -0.0415, -0.103];
       const thumb = 0.24;
       const index = 0.64;
@@ -348,7 +369,7 @@ export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
         name,
         twoStage: true,
         thingInHand: { p: held, q: qAxis([0, 0, 1], Math.PI) },
-        curl: [thumb, index, 0.9, 0.9, 0.9],
+        curl: [thumb, index, CARD_LOOSE[side].held, CARD_LOOSE[side].held, CARD_LOOSE[side].held],
         pinch: 0,
         reach: "over",
         thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),

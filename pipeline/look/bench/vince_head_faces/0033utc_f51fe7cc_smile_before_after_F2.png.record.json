@@ -1,0 +1,48 @@
+{
+ "made": "Dec 5, 2026, 00:33 UTC",
+ "agent": "vince_head_builder",
+ "commit": "f51fe7ccbce86e6f2b57f97e1c48dd2d202d0b76",
+ "changes": "0",
+ "face": "smile",
+ "weights": {
+  "mouthSmileLeft": 0.7,
+  "mouthSmileRight": 0.7,
+  "cheekSquintLeft": 0.7,
+  "cheekSquintRight": 0.7,
+  "eyeSquintLeft": 0.35,
+  "eyeSquintRight": 0.35,
+  "mouthDimpleLeft": 0.2,
+  "mouthDimpleRight": 0.2,
+  "browOuterUpLeft": 0.2,
+  "browOuterUpRight": 0.2,
+  "vince_toothpickBite": 0.5
+ },
+ "samples": 32,
+ "engine": "Cycles, CPU",
+ "metresPerPixel": 0.0006086956521739131,
+ "eyeLineRow": 392.64285714285717,
+ "panel": "open laugh",
+ "panelNote": "F2 has no closed-mouth smile; its open laugh is the nearest panel and stands beside it: the cheeks, lids and the folds at the mouth are to be read against it, not the open jaw",
+ "light": "one soft area light from his upper left front, a dim even fill from all round, plain mid-grey behind",
+ "what": "left: the film head on his body with this face, from the commit before. middle: the same from this commit. right: a copy of F2's panel. Same metres a pixel, eye lines on one row",
+ "before": {
+  "commit": "0522cb31688a85855cd5da11aae87e7b4fa771ed",
+  "changes": "0",
+  "samples": 32,
+  "weights": {
+   "mouthSmileLeft": 0.7,
+   "mouthSmileRight": 0.7,
+   "cheekSquintLeft": 0.7,
+   "cheekSquintRight": 0.7,
+   "eyeSquintLeft": 0.35,
+   "eyeSquintRight": 0.35,
+   "mouthDimpleLeft": 0.2,
+   "mouthDimpleRight": 0.2,
+   "browOuterUpLeft": 0.2,
+   "browOuterUpRight": 0.2,
+   "vince_toothpickBite": 0.5
+  },
+  "sha256": "2f1dcf53dad1e1ba7c3d967cfaab41bf31c93abea7a846433c363d7e4e599483"
+ },
+ "sha256": "11414e484907ce4a538f87d45e42a5b4cf2e0f268d65d5b6f3c428c440be9e84"
+}

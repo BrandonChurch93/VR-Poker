@@ -221,3 +221,16 @@ Measured at `63a4a2d06d36145a9c1bfb9bf2324281abf65a95`; the tables and pictures 
 - "layer" (a layer the main camera does not draw) casts nothing: three's shadow pass tests a shape against the main camera's layers. 818 pixels differ at the seat at one thing, largest step 114.
 - The triangles do not fall (the shape has the corners the things cast with). With the lamp out no shadow pass is drawn and "range" costs nothing.
 - The one pixel at (254, 677) moves between two runs of one commit (MEASURED here: the 21's seat picture drawn twice at "off", 1 pixel, step 16). The line above that says two runs give the same value held for the lighter's picture only.
+
+### The three heaviest kinds cut on the rough tier only (MEASURED by the tests; the lead's B851, 2)
+
+The rows of the tables above are as they were measured at their commits and are not rewritten. From this pass the rough tier builds its own model of three kinds (`buildShopThingMesh(id, rough)` and `buildShopKindMesh(…, rough)` in `props3d.ts`; `draw3d.ts` hands them `stage.tier === "rough"`). The film tier's thing and the card's picture are the models as they were.
+
+| Kind | Film triangles | Rough triangles | What is left out or changed on the rough tier |
+| --- | --- | --- | --- |
+| firecrackers | 992 | 704 | each red tube's two ends are 8 triangles each where they were 10 (the same 10 corners, no corner in the middle); each gold band has no ends (an end was a ring 0.2 mm wide round the red tube) |
+| boombox | 960 | 716 | each chrome dome is its front half; each tape reel has no back end and a front end of 10 triangles where it had 12 |
+| ball | 816 | 720 | 16 rings from pole to pole where the model has 18; 24 sides round as before. The corners of the ball's outline are other corners than the film tier's |
+
+- Held by name: `tests/shop.roughthing.test.ts` ("triangle for triangle the rough shape carries the film shapes' colour, roughness and metalness, and its box is the film's box") holds the two counts of each of the three, the same looks on no more triangles each, the film's box (the boxes differ by 5.55e-14 mm at most), and the eighteen's sums: 7,294 on the rough tier, 7,922 on the film tier. `tests/shop.pbr-and-budget.test.ts` holds the same two counts a kind and "rough = film" for the other fifteen.
+- Not the same as the film tier's shape: the ball's outline (fewer rings); a gap 0.2 mm wide at each end of each gold band, where the band stands off the red tube; the back of each chrome dome and of each reel (inside other shapes on the model). Whether any of it shows from the seat is read on the pair of pictures of the pass's proofs, not here.

@@ -1,0 +1,116 @@
+{
+ "id": "A10.34",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A10.34",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A10.34.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[loud, furious] Damn it!",
+ "scene": {
+  "file": "audio/voice/source/A10.34.take1.wav",
+  "start": 0.18,
+  "end": 0.9
+ },
+ "seconds": 0.72,
+ "words": {
+  "start": -0.02,
+  "end": 0.86
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.041,
+   "end": 0.041
+  },
+  {
+   "c": "D",
+   "start": 0.041,
+   "end": 0.206
+  },
+  {
+   "c": "a",
+   "start": 0.206,
+   "end": 0.247
+  },
+  {
+   "c": "m",
+   "start": 0.247,
+   "end": 0.288
+  },
+  {
+   "c": "n",
+   "start": 0.288,
+   "end": 0.329
+  },
+  {
+   "c": " ",
+   "start": 0.329,
+   "end": 0.391
+  },
+  {
+   "c": "i",
+   "start": 0.391,
+   "end": 0.453
+  },
+  {
+   "c": "t",
+   "start": 0.453,
+   "end": 0.473
+  },
+  {
+   "c": "!",
+   "start": 0.473,
+   "end": 0.473
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Damn",
+   "start": 0.041,
+   "end": 0.329
+  },
+  {
+   "w": "it!",
+   "start": 0.391,
+   "end": 0.473
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "73e6735fc28e21c0",
+  "sound": {
+   "from": 0.03,
+   "to": 0.6
+  },
+  "firstWordAfterSound": 0.011,
+  "movedBy": {
+   "start": {
+    "w": "Damn",
+    "by": 0.061,
+    "timing": -0.02,
+    "tool": 0.041
+   },
+   "end": {
+    "w": "it!",
+    "by": 0.067,
+    "timing": 0.54,
+    "tool": 0.473
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Damn"
+  ]
+ }
+}

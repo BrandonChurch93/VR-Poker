@@ -1,0 +1,64 @@
+{
+ "renderedFrom": {
+  "left": {
+   "commit": "8553ac7aff7fdfd707e241fc05e7eef45e9b5347",
+   "changes": 0
+  },
+  "right": {
+   "commit": "ae6e1856780f94afe3db5ad470c0c6df8167fc41",
+   "changes": 0
+  },
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 16 samples; each a working render made just before its commit from a tree whose tracked files are byte for byte the commit's (0 changes against it)"
+ },
+ "filmBytes": {
+  "left": 9249740,
+  "right": 9249684
+ },
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image; a setting of the proof's light, nothing in the eye",
+ "tier": "film",
+ "kind": "a quick still with a heartbeat, not a proof",
+ "light": "the front setting of the proof lamp (rule 41bbe44c, lamp 5a4af028)",
+ "boxInTheThreeQuarterFrame": [
+  600,
+  450,
+  900,
+  650
+ ],
+ "scale": "3 picture pixels for each pixel of the frame",
+ "strokesLeftOut": [
+  17,
+  35
+ ],
+ "frame": {
+  "view": "threequarter",
+  "centreM": [
+   0.0,
+   0.02,
+   -0.045
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0.62,
+   -0.78,
+   0.06
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 374.4748789169633,
+  "samples": 16,
+  "lampWattsShare": 1.0
+ },
+ "picture": "1149utc_ae6e1856_low_left_cheek_three_quarters_8553ac7a_left_ae6e1856_right_x3.png"
+}

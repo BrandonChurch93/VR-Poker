@@ -98,6 +98,32 @@ const mergeByMaterial = (group: THREE.Group): THREE.Group => {
   return group;
 };
 
+/**
+ * The flat end of a round bar with the fewest triangles: the `sides` corners of a CylinderGeometry's end ring, at
+ * height `y`, facing up (`up` 1) or down (-1), in `sides - 2` triangles where the cylinder's own end has `sides`
+ * (it has a corner in the middle). The same corners, the same flat face, the same normal. For the rough tier's
+ * models of the heavy kinds (the lead's B851, 2).
+ */
+const flatEnd = (radius: number, sides: number, y: number, up: 1 | -1): THREE.BufferGeometry => {
+  const position = new Float32Array(sides * 3);
+  const normal = new Float32Array(sides * 3);
+  const uv = new Float32Array(sides * 2);
+  for (let i = 0; i < sides; i++) {
+    const theta = (i / sides) * Math.PI * 2;
+    position.set([radius * Math.sin(theta), y, radius * Math.cos(theta)], i * 3);
+    normal.set([0, up, 0], i * 3);
+    uv.set([Math.cos(theta) * 0.5 + 0.5, Math.sin(theta) * 0.5 * up + 0.5], i * 2);
+  }
+  const index: number[] = [];
+  for (let i = 1; i < sides - 1; i++) index.push(0, up === 1 ? i : i + 1, up === 1 ? i + 1 : i);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(position, 3));
+  geo.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
+  geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  geo.setIndex(index);
+  return geo;
+};
+
 const withVertexColor = (geo: THREE.BufferGeometry, hex: number): THREE.BufferGeometry => {
   const count = geo.attributes.position.count;
   const c = new THREE.Color(hex);
@@ -125,6 +151,64 @@ const addMesh = (
   return m;
 };
 
+/** What a label's picture is drawn from: kept on its texture (`userData.shopLabel`) so it can be drawn again. */
+interface LabelSpec {
+  readonly bg: string;
+  readonly border: string;
+  readonly lines: readonly string[];
+  readonly textColor: string;
+  readonly accent?: string;
+}
+
+/** The label's picture is this many texels across and high; its letters stay this far inside its edges. */
+const LABEL_PICTURE = { width: 256, height: 160, lettersInsideWidth: 216 } as const;
+
+/**
+ * Draws a label's picture. `lettersWide` draws the letters that many times as wide as they are made, about the
+ * label's middle, and as high as before: for a label on a face that was made narrower after it was modelled
+ * (fitAcross), so the letters on the thing are as wide for their height as on the model as it was made. The
+ * ground, the band and the border are not widened. Gives the width the letters were drawn at (1: as made).
+ */
+const drawLabel = (ctx: CanvasRenderingContext2D, spec: LabelSpec, lettersWide = 1): number => {
+  const { width, height, lettersInsideWidth } = LABEL_PICTURE;
+  ctx.fillStyle = spec.bg;
+  ctx.fillRect(0, 0, width, height);
+  if (spec.accent) {
+    ctx.fillStyle = spec.accent;
+    ctx.fillRect(10, 14, 236, 26);
+  }
+  ctx.strokeStyle = spec.border;
+  ctx.lineWidth = 8;
+  ctx.strokeRect(6, 6, 244, 148);
+  ctx.fillStyle = spec.textColor;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const fontOf = (i: number): string => (i === 0 ? "bold 32px 'Courier New', monospace" : "bold 24px 'Courier New', monospace");
+  // Never wider than the label holds: the widest line stays inside the border.
+  let wide = Number.isFinite(lettersWide) && lettersWide > 0 ? lettersWide : 1;
+  if (wide !== 1 && typeof ctx.measureText === "function") {
+    spec.lines.forEach((line, i) => {
+      ctx.font = fontOf(i);
+      const w = ctx.measureText(line)?.width;
+      if (typeof w === "number" && Number.isFinite(w) && w > 0 && w * wide > lettersInsideWidth) wide = lettersInsideWidth / w;
+    });
+  }
+  const startY = spec.accent ? 82 : 80 - ((spec.lines.length - 1) * 24) / 2;
+  spec.lines.forEach((line, i) => {
+    ctx.font = fontOf(i);
+    if (wide === 1) {
+      ctx.fillText(line, 128, startY + i * 32);
+      return;
+    }
+    ctx.save();
+    ctx.translate(128, startY + i * 32);
+    ctx.scale(wide, 1);
+    ctx.fillText(line, 0, 0);
+    ctx.restore();
+  });
+  return wide;
+};
+
 const labelTexture = (
   bg: string,
   border: string,
@@ -134,31 +218,45 @@ const labelTexture = (
 ): THREE.CanvasTexture | null => {
   if (typeof document === "undefined") return null;
   const canvas = document.createElement("canvas");
-  canvas.width = 256;
-  canvas.height = 160;
+  canvas.width = LABEL_PICTURE.width;
+  canvas.height = LABEL_PICTURE.height;
   const ctx = canvas.getContext?.("2d");
   if (!ctx) return null;
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 256, 160);
-  if (accent) {
-    ctx.fillStyle = accent;
-    ctx.fillRect(10, 14, 236, 26);
-  }
-  ctx.strokeStyle = border;
-  ctx.lineWidth = 8;
-  ctx.strokeRect(6, 6, 244, 148);
-  ctx.fillStyle = textColor;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  const startY = accent ? 82 : 80 - ((lines.length - 1) * 24) / 2;
-  lines.forEach((line, i) => {
-    ctx.font = i === 0 ? "bold 32px 'Courier New', monospace" : "bold 24px 'Courier New', monospace";
-    ctx.fillText(line, 128, startY + i * 32);
-  });
+  const spec: LabelSpec = { bg, border, lines: [...lines], textColor, accent };
+  drawLabel(ctx, spec);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
+  tex.userData.shopLabel = spec;
+  tex.userData.lettersWide = 1;
   return tex;
+};
+
+/**
+ * The labels of a model whose sides were made narrower by `by` (fitAcross): each label's letters are drawn again,
+ * wider by the share its face was narrowed along the side it is widest on, so they are as wide for their height
+ * as on the model as it was made (the lead's B831, 2). The face, the bottle and its box are not touched.
+ */
+const widenLabelLetters = (g: THREE.Group, by: readonly number[]): void => {
+  g.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      const map = (m as THREE.MeshStandardMaterial)?.map;
+      const spec = map?.userData?.shopLabel as LabelSpec | undefined;
+      if (!map || !spec) continue;
+      mesh.geometry.computeBoundingBox();
+      const size = mesh.geometry.boundingBox?.getSize(new THREE.Vector3()).applyMatrix4(new THREE.Matrix4().extractRotation(mesh.matrixWorld));
+      if (!size) continue;
+      // the side the label's face is widest along, of the two that lie flat
+      const share = Math.abs(size.x) >= Math.abs(size.z) ? by[0] : by[2];
+      if (!(share > 0) || Math.abs(share - 1) < 1e-6) continue;
+      const ctx = (map.image as HTMLCanvasElement | undefined)?.getContext?.("2d");
+      if (!ctx) continue;
+      map.userData.lettersWide = drawLabel(ctx, spec, 1 / share);
+      map.needsUpdate = true;
+    }
+  });
 };
 
 const dieAtlasTexture = (): THREE.CanvasTexture | null => {
@@ -304,7 +402,13 @@ const buildTonic = (): THREE.Group => {
 };
 
 /** Boombox with Donnie's tape (charcoal body, dual speakers, yellow cassette deck, silver handle). Base at y = 0. */
-const buildBoombox = (): THREE.Group => {
+/**
+ * `rough`: the thing as the rough tier draws it (the lead's B851, 2), 716 triangles where the model has 960. Only
+ * faces inside the solid are left out, and no corner that can be seen is moved: each chrome dome is its front half
+ * (the back half is inside the speaker's cone), and each tape reel has no back end (it is inside the tape) and a
+ * front end of 10 triangles where it had 12.
+ */
+const buildBoombox = (rough = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.boombox";
   const bodyMat = mat(0x4b4642, 0.72, 0.08);
@@ -325,13 +429,17 @@ const buildBoombox = (): THREE.Group => {
   for (const sx of [-0.044, 0.044]) {
     addMesh(g, new THREE.CylinderGeometry(0.023, 0.023, 0.005, 22), darkTrim, [sx, 0.032, 0.023], [Math.PI / 2, 0, 0]);
     addMesh(g, new THREE.CylinderGeometry(0.018, 0.018, 0.006, 20), speakerCone, [sx, 0.032, 0.024], [Math.PI / 2, 0, 0]);
-    addMesh(g, new THREE.SphereGeometry(0.006, 12, 10), chrome, [sx, 0.032, 0.025]);
+    addMesh(g, rough ? new THREE.SphereGeometry(0.006, 6, 10, 0, Math.PI) : new THREE.SphereGeometry(0.006, 12, 10), chrome, [sx, 0.032, 0.025]);
   }
   // Center cassette deck with Donnie's yellow tape
   addMesh(g, new THREE.BoxGeometry(0.036, 0.028, 0.006), darkTrim, [0, 0.028, 0.022]);
   addMesh(g, new THREE.BoxGeometry(0.028, 0.018, 0.006), tapeYellow, [0, 0.028, 0.0235]);
-  addMesh(g, new THREE.CylinderGeometry(0.0032, 0.0032, 0.007, 12), darkTrim, [-0.007, 0.028, 0.0245], [Math.PI / 2, 0, 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.0032, 0.0032, 0.007, 12), darkTrim, [0.007, 0.028, 0.0245], [Math.PI / 2, 0, 0]);
+  for (const rx of [-0.007, 0.007]) {
+    if (rough) {
+      addMesh(g, new THREE.CylinderGeometry(0.0032, 0.0032, 0.007, 12, 1, true), darkTrim, [rx, 0.028, 0.0245], [Math.PI / 2, 0, 0]);
+      addMesh(g, flatEnd(0.0032, 12, 0.0035, 1), darkTrim, [rx, 0.028, 0.0245], [Math.PI / 2, 0, 0]);
+    } else addMesh(g, new THREE.CylinderGeometry(0.0032, 0.0032, 0.007, 12), darkTrim, [rx, 0.028, 0.0245], [Math.PI / 2, 0, 0]);
+  }
   // Tuning dial strip above deck
   addMesh(g, new THREE.BoxGeometry(0.084, 0.010, 0.005), darkTrim, [0, 0.056, 0.022]);
   return mergeByMaterial(g);
@@ -414,12 +522,16 @@ const buildFlare = (): THREE.Group => {
   return mergeByMaterial(g);
 };
 
-/** Pink rubber ball (matte rubber sphere). Base at y = 0. */
-const buildBall = (): THREE.Group => {
+/**
+ * Pink rubber ball (matte rubber sphere). Base at y = 0.
+ * `rough`: the thing as the rough tier draws it (the lead's B851, 2), 720 triangles where the model has 816: 24
+ * sides round as before, 16 rings from pole to pole where the model has 18.
+ */
+const buildBall = (rough = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.ball";
   const pink = mat(0xb25a5e, 0.78, 0.0);
-  addMesh(g, new THREE.SphereGeometry(0.022, 24, 18), pink, [0, 0.022, 0]);
+  addMesh(g, new THREE.SphereGeometry(0.022, 24, rough ? 16 : 18), pink, [0, 0.022, 0]);
   return mergeByMaterial(g);
 };
 
@@ -530,8 +642,13 @@ const buildQuarters = (loose = true): THREE.Group => {
   return mergeByMaterial(g);
 };
 
-/** String of firecrackers (rows of red-and-gold firecrackers along a fuse). Base at y = 0. */
-const buildFirecrackers = (): THREE.Group => {
+/**
+ * String of firecrackers (rows of red-and-gold firecrackers along a fuse). Base at y = 0.
+ * `rough`: the thing as the rough tier draws it (the lead's B851, 2), 704 triangles where the model has 992. Each
+ * red tube keeps its 10 sides and both its ends, each end in 8 triangles where it had 10; each gold band keeps its
+ * 10 sides and has no ends (an end was a ring 0.0002 wide round the red tube, the rest of it inside the tube).
+ */
+const buildFirecrackers = (rough = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.firecrackers";
   const red = mat(0xbe241c, 0.78, 0.0);
@@ -542,8 +659,17 @@ const buildFirecrackers = (): THREE.Group => {
   for (let i = 0; i < 6; i++) {
     const z = -0.032 + i * 0.013;
     for (const side of [-1, 1]) {
-      addMesh(g, new THREE.CylinderGeometry(0.0042, 0.0042, 0.024, 10), red, [side * 0.014, 0.0045, z], [0, 0, Math.PI / 2]);
-      addMesh(g, new THREE.CylinderGeometry(0.0044, 0.0044, 0.006, 10), gold, [side * 0.014, 0.0045, z], [0, 0, Math.PI / 2]);
+      const at: [number, number, number] = [side * 0.014, 0.0045, z];
+      const turn: [number, number, number] = [0, 0, Math.PI / 2];
+      if (rough) {
+        addMesh(g, new THREE.CylinderGeometry(0.0042, 0.0042, 0.024, 10, 1, true), red, at, turn);
+        addMesh(g, flatEnd(0.0042, 10, 0.012, 1), red, at, turn);
+        addMesh(g, flatEnd(0.0042, 10, -0.012, -1), red, at, turn);
+        addMesh(g, new THREE.CylinderGeometry(0.0044, 0.0044, 0.006, 10, 1, true), gold, at, turn);
+      } else {
+        addMesh(g, new THREE.CylinderGeometry(0.0042, 0.0042, 0.024, 10), red, at, turn);
+        addMesh(g, new THREE.CylinderGeometry(0.0044, 0.0044, 0.006, 10), gold, at, turn);
+      }
     }
   }
   return mergeByMaterial(g);
@@ -716,10 +842,19 @@ const buildPeanuts = (asThing = false): THREE.Group => {
   const h = (card: number, thing: number): number => (asThing ? thing : card);
 
   // Bowl foot, flared body, rim lip, and roasted base mound
-  addMesh(g, new THREE.CylinderGeometry(0.022, 0.020, h(0.006, 0.004), 20), bowlWood, [0, h(0.003, 0.002), 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.038, 0.022, h(0.026, 0.017), 20), bowlWood, [0, h(0.019, 0.0125), 0]);
-  addMesh(g, new THREE.TorusGeometry(0.037, 0.0028, 10, 22), bowlWood, [0, h(0.032, 0.0212), 0], [Math.PI / 2, 0, 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.033, 0.024, 0.008, 16), moundBase, [0, h(0.027, 0.0165), 0]);
+  // The bowl that stands in the room is cut with fewer sides (the lead's B813: 2,284 triangles to 804), and its
+  // foot and body have no end faces: the foot stands on the cloth, the body's mouth is filled by the mound.
+  if (asThing) {
+    addMesh(g, new THREE.CylinderGeometry(0.022, 0.020, 0.004, 12, 1, true), bowlWood, [0, 0.002, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.038, 0.022, 0.017, 16, 1, true), bowlWood, [0, 0.0125, 0]);
+    addMesh(g, new THREE.TorusGeometry(0.037, 0.0028, 5, 16), bowlWood, [0, 0.0212, 0], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.033, 0.024, 0.008, 12), moundBase, [0, 0.0165, 0]);
+  } else {
+    addMesh(g, new THREE.CylinderGeometry(0.022, 0.020, 0.006, 20), bowlWood, [0, 0.003, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.038, 0.022, 0.026, 20), bowlWood, [0, 0.019, 0]);
+    addMesh(g, new THREE.TorusGeometry(0.037, 0.0028, 10, 22), bowlWood, [0, 0.032, 0], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.033, 0.024, 0.008, 16), moundBase, [0, 0.027, 0]);
+  }
 
   // Heaped peanut shells across the top of the bowl
   const shells: readonly { pos: [number, number, number]; rot: [number, number, number]; warm: boolean }[] = [
@@ -734,7 +869,7 @@ const buildPeanuts = (asThing = false): THREE.Group => {
     { pos: [0.023, h(0.032, 0.0222), -0.002], rot: [Math.PI / 2 - 0.16, -0.30, -0.25], warm: false },
   ];
   for (const s of shells) {
-    addMesh(g, new THREE.CapsuleGeometry(0.0056, 0.0095, 4, 10), s.warm ? shellWarm : shellLight, s.pos, s.rot);
+    addMesh(g, new THREE.CapsuleGeometry(0.0056, 0.0095, asThing ? 2 : 4, asThing ? 6 : 10), s.warm ? shellWarm : shellLight, s.pos, s.rot);
   }
   return mergeByMaterial(g);
 };
@@ -823,8 +958,11 @@ export const THING_TURN: Readonly<Partial<Record<ShopItemId, number>>> = {
  * and for the roll of quarters the roll alone, without the two loose coins of the card's picture. Since the
  * lead's B693 the lighter and the bowl of peanuts are built here to the sides of their kinds (`asThing`).
  */
-export const buildShopThingMesh = (id: ShopItemId): THREE.Group => {
-  const g = id === "quarters" ? buildQuarters(false) : id === "lighter" ? buildLighter(true) : id === "peanuts" ? buildPeanuts(true) : id === "extinguisher" ? buildExtinguisher(true) : buildShopPropMesh(id);
+export const buildShopThingMesh = (id: ShopItemId, rough = false): THREE.Group => {
+  // The rough tier's own models of the three heaviest kinds (the lead's B851, 2): 720 triangles or fewer each. The
+  // film tier's thing and the card's picture are the models as they were.
+  const cut = !rough ? null : id === "ball" ? buildBall(true) : id === "boombox" ? buildBoombox(true) : id === "firecrackers" ? buildFirecrackers(true) : null;
+  const g = cut ?? (id === "quarters" ? buildQuarters(false) : id === "lighter" ? buildLighter(true) : id === "peanuts" ? buildPeanuts(true) : id === "extinguisher" ? buildExtinguisher(true) : buildShopPropMesh(id));
   const turn = THING_TURN[id];
   if (turn) {
     const m = new THREE.Matrix4().makeRotationY(turn);
@@ -878,6 +1016,7 @@ const fitAcross = (g: THREE.Group, size: readonly [number, number, number]): voi
     mesh.geometry.computeBoundingSphere();
   });
   g.updateMatrixWorld(true);
+  if (axis === 1) widenLabelLetters(g, by);
 };
 
 /** One dart's flights across and up, in the model's units: 22 mm when the dart is drawn 140 long (0.097 units). */
@@ -889,7 +1028,7 @@ const DART_THING_FLIGHT = (0.022 * 0.097) / 0.14;
  * pair or the three of the card's picture. A kind with no model of the shop's yet (a loose quarter, one
  * firecracker, a print) is a plain piece of the kind's size and colour.
  */
-export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: { shape: "disc" | "box"; size: readonly [number, number, number]; colour: number }): THREE.Group => {
+export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: { shape: "disc" | "box"; size: readonly [number, number, number]; colour: number }, rough = false): THREE.Group => {
   if (kind === "die") {
     const g = new THREE.Group();
     g.name = "shop.thing.die";
@@ -916,7 +1055,7 @@ export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: 
     return mergeByMaterial(g);
   }
   if (item) {
-    const g = buildShopThingMesh(item);
+    const g = buildShopThingMesh(item, rough);
     // The table's lighter lies flat, 57 mm long along z and 13 mm high (src/scenes/table/kinds.ts); the model of
     // the card's picture stands. Laid on its back, its face up and its lid toward -z.
     if (kind === "lighter") {

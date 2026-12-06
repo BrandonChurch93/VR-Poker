@@ -32,7 +32,7 @@ import { SOUND_IS_SHIPPED, TUNING } from "./tuning";
 export { sounding, isSounding, quiet, resound, useBook, forceOfSpeed, gainOfForce, unknownSoundIds, type Sounding } from "./log";
 export { radioAt, radioRound } from "./radio";
 export { setPlaces, clearPlaces, placeOf } from "./places";
-export { bookFromManifest, lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest, type WordTime } from "./manifest";
+export { bookFromManifest, lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest, type WordTime, type WordlessStart } from "./manifest";
 export { createLoader, statsLine, MANIFEST_URL, type Loader, type SoundStart, type StartState } from "./loader";
 export { createPlayer, bandOf, busOf, checkBands, levelClassOf, liveLevelOf, type Player } from "./player";
 export { SoundListError, gainDbOf, classOf, isBedRow, bedIdsFrom, fallsWithDistance, turnedDownUnderVoice, targetLufsOf, plainDbOf, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";

@@ -1,0 +1,97 @@
+{
+ "renderedFrom": {
+  "commit": "058764165f096b344a9c5443a30605992d6c60f9",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 32 samples, film tier"
+ },
+ "middlePanel": "the same frame rendered from 7c707b95d5b68a7341ff65ad8d208109d8436022 with 0 changes (head and builder equal to 929f7b606a4ce9a07b5977414754c0383569508a), 16 samples, the front light setting",
+ "filmBytes": 9123748,
+ "light": "the accepted front proof light (rule 41bbe44c, lamp 5a4af028)",
+ "frontSharesOfPD": {
+  "openingWide": {
+   "tile": 0.4208,
+   "render": 0.4208,
+   "percent": 0.0
+  },
+  "openingHigh": {
+   "tile": 0.1522,
+   "render": 0.1537,
+   "percent": 1.0
+  },
+  "irisWide": {
+   "tile": 0.2062,
+   "render": 0.2094,
+   "percent": 1.6
+  },
+  "bagUnderEyeLine": {
+   "tile": 0.24,
+   "render": 0.2367,
+   "percent": -1.4
+  },
+  "whiteOutsideIris": {
+   "tile": 0.1365,
+   "render": 0.1342,
+   "percent": -1.7
+  },
+  "whiteInsideIris": {
+   "tile": 0.078,
+   "render": 0.0772,
+   "percent": -1.0
+  }
+ },
+ "whiteUnderIris": {
+  "tilePx": [
+   2.34,
+   2.62
+  ],
+  "renderPx": [
+   3.46,
+   3.27
+  ]
+ },
+ "foreheadRightOverLeft": {
+  "tile": 1.042,
+  "render": 1.18
+ },
+ "renderOverTile": {
+  "foreheadLeft": 0.929,
+  "foreheadMiddle": 1.08,
+  "foreheadRight": 1.051,
+  "cheekLeft": 1.049,
+  "cheekRight": 1.039,
+  "jawLeft": 1.045,
+  "jawRight": 0.964
+ },
+ "frame": {
+  "view": "front",
+  "centreM": [
+   0.0002,
+   -0.045,
+   -0.038666
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0,
+   -1,
+   0
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 384.8239481822956,
+  "samples": 32,
+  "lampWattsShare": 1.0
+ },
+ "picture": "0651utc_05876416_eyes_from_the_front_F2_left_929f7b60_middle_this_commit_right_x2.png"
+}

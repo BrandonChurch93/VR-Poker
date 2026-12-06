@@ -1,0 +1,580 @@
+{
+ "id": "A9.33",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A9.33",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.33.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[overjoyed, gushing] Full house! I love this game, I love you guys!",
+ "scene": {
+  "file": "audio/voice/source/A9.33.take1.wav",
+  "start": 0,
+  "end": 4.32
+ },
+ "seconds": 4.32,
+ "words": {
+  "start": 0.24,
+  "end": 4.4
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.241,
+   "end": 0.241
+  },
+  {
+   "c": "F",
+   "start": 0.241,
+   "end": 0.382
+  },
+  {
+   "c": "u",
+   "start": 0.382,
+   "end": 0.422
+  },
+  {
+   "c": "l",
+   "start": 0.422,
+   "end": 0.482
+  },
+  {
+   "c": "l",
+   "start": 0.482,
+   "end": 0.502
+  },
+  {
+   "c": " ",
+   "start": 0.502,
+   "end": 0.663
+  },
+  {
+   "c": "h",
+   "start": 0.663,
+   "end": 0.884
+  },
+  {
+   "c": "o",
+   "start": 0.884,
+   "end": 0.904
+  },
+  {
+   "c": "u",
+   "start": 0.904,
+   "end": 1.025
+  },
+  {
+   "c": "s",
+   "start": 1.025,
+   "end": 1.065
+  },
+  {
+   "c": "e",
+   "start": 1.065,
+   "end": 1.085
+  },
+  {
+   "c": "!",
+   "start": 1.085,
+   "end": 1.085
+  },
+  {
+   "c": " ",
+   "start": 1.085,
+   "end": 1.607
+  },
+  {
+   "c": "I",
+   "start": 1.607,
+   "end": 1.628
+  },
+  {
+   "c": " ",
+   "start": 1.628,
+   "end": 1.849
+  },
+  {
+   "c": "l",
+   "start": 1.849,
+   "end": 1.929
+  },
+  {
+   "c": "o",
+   "start": 1.929,
+   "end": 1.989
+  },
+  {
+   "c": "v",
+   "start": 1.989,
+   "end": 2.009
+  },
+  {
+   "c": "e",
+   "start": 2.009,
+   "end": 2.049
+  },
+  {
+   "c": " ",
+   "start": 2.049,
+   "end": 2.11
+  },
+  {
+   "c": "t",
+   "start": 2.11,
+   "end": 2.13
+  },
+  {
+   "c": "h",
+   "start": 2.13,
+   "end": 2.21
+  },
+  {
+   "c": "i",
+   "start": 2.21,
+   "end": 2.23
+  },
+  {
+   "c": "s",
+   "start": 2.23,
+   "end": 2.271
+  },
+  {
+   "c": " ",
+   "start": 2.271,
+   "end": 2.351
+  },
+  {
+   "c": "g",
+   "start": 2.351,
+   "end": 2.471
+  },
+  {
+   "c": "a",
+   "start": 2.471,
+   "end": 2.572
+  },
+  {
+   "c": "m",
+   "start": 2.572,
+   "end": 2.592
+  },
+  {
+   "c": "e",
+   "start": 2.592,
+   "end": 2.632
+  },
+  {
+   "c": ",",
+   "start": 2.632,
+   "end": 2.632
+  },
+  {
+   "c": " ",
+   "start": 2.632,
+   "end": 2.913
+  },
+  {
+   "c": "I",
+   "start": 2.913,
+   "end": 2.934
+  },
+  {
+   "c": " ",
+   "start": 2.934,
+   "end": 3.054
+  },
+  {
+   "c": "l",
+   "start": 3.054,
+   "end": 3.175
+  },
+  {
+   "c": "o",
+   "start": 3.175,
+   "end": 3.215
+  },
+  {
+   "c": "v",
+   "start": 3.215,
+   "end": 3.255
+  },
+  {
+   "c": "e",
+   "start": 3.255,
+   "end": 3.275
+  },
+  {
+   "c": " ",
+   "start": 3.275,
+   "end": 3.356
+  },
+  {
+   "c": "y",
+   "start": 3.356,
+   "end": 3.436
+  },
+  {
+   "c": "o",
+   "start": 3.436,
+   "end": 3.456
+  },
+  {
+   "c": "u",
+   "start": 3.456,
+   "end": 3.476
+  },
+  {
+   "c": " ",
+   "start": 3.476,
+   "end": 3.617
+  },
+  {
+   "c": "g",
+   "start": 3.617,
+   "end": 3.798
+  },
+  {
+   "c": "u",
+   "start": 3.798,
+   "end": 3.858
+  },
+  {
+   "c": "y",
+   "start": 3.858,
+   "end": 4.039
+  },
+  {
+   "c": "s",
+   "start": 4.039,
+   "end": 4.099
+  },
+  {
+   "c": "!",
+   "start": 4.099,
+   "end": 4.099
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Full",
+   "start": 0.241,
+   "end": 0.502
+  },
+  {
+   "w": "house!",
+   "start": 0.663,
+   "end": 1.085
+  },
+  {
+   "w": "I",
+   "start": 1.607,
+   "end": 1.628
+  },
+  {
+   "w": "love",
+   "start": 1.849,
+   "end": 2.049
+  },
+  {
+   "w": "this",
+   "start": 2.11,
+   "end": 2.271
+  },
+  {
+   "w": "game,",
+   "start": 2.351,
+   "end": 2.632
+  },
+  {
+   "w": "I",
+   "start": 2.913,
+   "end": 2.934
+  },
+  {
+   "w": "love",
+   "start": 3.054,
+   "end": 3.275
+  },
+  {
+   "w": "you",
+   "start": 3.356,
+   "end": 3.476
+  },
+  {
+   "w": "guys!",
+   "start": 3.617,
+   "end": 4.099
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "3c6638fb986173b1",
+  "sound": {
+   "from": 0.02,
+   "to": 4.2
+  },
+  "firstWordAfterSound": 0.221,
+  "movedBy": {
+   "start": {
+    "w": "love",
+    "by": 0.106,
+    "timing": 3.16,
+    "tool": 3.054
+   },
+   "end": {
+    "w": "house!",
+    "by": 0.115,
+    "timing": 1.2,
+    "tool": 1.085
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.222,
+   "end": 0.24
+  },
+  {
+   "c": "F",
+   "start": 0.24,
+   "end": 0.3
+  },
+  {
+   "c": "u",
+   "start": 0.3,
+   "end": 0.36
+  },
+  {
+   "c": "l",
+   "start": 0.36,
+   "end": 0.42
+  },
+  {
+   "c": "l",
+   "start": 0.42,
+   "end": 0.48
+  },
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "c": "h",
+   "start": 0.64,
+   "end": 0.752
+  },
+  {
+   "c": "o",
+   "start": 0.752,
+   "end": 0.864
+  },
+  {
+   "c": "u",
+   "start": 0.864,
+   "end": 0.976
+  },
+  {
+   "c": "s",
+   "start": 0.976,
+   "end": 1.088
+  },
+  {
+   "c": "e",
+   "start": 1.088,
+   "end": 1.2
+  },
+  {
+   "c": "!",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "c": " ",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "c": "I",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "c": " ",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "c": "l",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "c": "o",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "c": "v",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "c": "e",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "c": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "c": "t",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "c": "h",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "c": "i",
+   "start": 2.16,
+   "end": 2.2
+  },
+  {
+   "c": "s",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "c": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "c": "g",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "c": "a",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "c": "m",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "c": "e",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "c": ",",
+   "start": 2.64,
+   "end": 2.76
+  },
+  {
+   "c": " ",
+   "start": 2.76,
+   "end": 2.88
+  },
+  {
+   "c": "I",
+   "start": 2.88,
+   "end": 3.04
+  },
+  {
+   "c": " ",
+   "start": 3.04,
+   "end": 3.16
+  },
+  {
+   "c": "l",
+   "start": 3.16,
+   "end": 3.19
+  },
+  {
+   "c": "o",
+   "start": 3.19,
+   "end": 3.22
+  },
+  {
+   "c": "v",
+   "start": 3.22,
+   "end": 3.25
+  },
+  {
+   "c": "e",
+   "start": 3.25,
+   "end": 3.28
+  },
+  {
+   "c": " ",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "c": "y",
+   "start": 3.36,
+   "end": 3.413
+  },
+  {
+   "c": "o",
+   "start": 3.413,
+   "end": 3.467
+  },
+  {
+   "c": "u",
+   "start": 3.467,
+   "end": 3.52
+  },
+  {
+   "c": " ",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "c": "g",
+   "start": 3.6,
+   "end": 3.72
+  },
+  {
+   "c": "u",
+   "start": 3.72,
+   "end": 3.84
+  },
+  {
+   "c": "y",
+   "start": 3.84,
+   "end": 3.96
+  },
+  {
+   "c": "s",
+   "start": 3.96,
+   "end": 4.08
+  },
+  {
+   "c": "!",
+   "start": 4.08,
+   "end": 4.4
+  }
+ ]
+}

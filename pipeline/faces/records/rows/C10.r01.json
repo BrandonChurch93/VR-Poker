@@ -2,15 +2,15 @@
  "id": "C10.r01",
  "man": "Donnie",
  "route": "pulses",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 2.24,
+ "frames": 135,
  "timing": {
-  "from": "silent",
+  "from": "pulses",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/C10.r01.json",
+  "sha": "4201cdf26339e5c8"
  },
  "lead": {
   "seconds": 0,
@@ -27,8 +27,8 @@
    "sound": "laugh",
    "size": 1,
    "from": 1,
-   "to": 71,
-   "pulses": 4
+   "to": 133,
+   "pulses": 9
   }
  ],
  "leanedOn": [],
@@ -41,5 +41,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/C10.r01.wav"
 }

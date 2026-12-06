@@ -1,0 +1,143 @@
+// THE LETTERS OF A LABEL ON A BOTTLE MADE NARROWER (the lead's B831, 2; src/shop/props3d.ts).
+// The whiskey bottle and the beer bottle that stand in the room are made as wide as their kinds' boxes (B693):
+// narrower than they were modelled, and their labels with them. Their letters are drawn wider by the share the
+// face was narrowed, so on the thing they are as wide for their height as on the model as it was made.
+// Node has no canvas: the label's picture is drawn here on a stand-in that writes down what is drawn.
+import * as THREE from "three";
+import { afterEach, describe, expect, it } from "vitest";
+import { BOUGHT, KINDS } from "../src/scenes/table/kinds";
+import { buildShopKindMesh, buildShopPropMesh } from "../src/shop/props3d";
+import type { ShopItemId } from "../src/shop/catalog";
+
+interface Drawn { text: string; font: string; wide: number; at: [number, number] }
+interface Picture { drawn: Drawn[]; grounds: number }
+
+/** A canvas that writes down every line of letters with the width it is drawn at. Every letter is 0.6 of its font's size wide. */
+const standInDocument = (pictures: Picture[]) => ({
+  createElement: (tag: string) => {
+    if (tag !== "canvas") return null;
+    const picture: Picture = { drawn: [], grounds: 0 };
+    pictures.push(picture);
+    let wide = 1;
+    let at: [number, number] = [0, 0];
+    const kept: { wide: number; at: [number, number] }[] = [];
+    const ctx = {
+      fillStyle: "", strokeStyle: "", lineWidth: 1, font: "", textAlign: "left", textBaseline: "middle", lineJoin: "round", lineCap: "round", globalAlpha: 1,
+      fillRect: (x: number, y: number, w: number, h: number) => { if (x === 0 && y === 0 && w === 256 && h === 160) { picture.grounds += 1; picture.drawn = []; } },
+      strokeRect: () => {}, beginPath: () => {}, arc: () => {}, fill: () => {}, stroke: () => {}, moveTo: () => {}, lineTo: () => {}, closePath: () => {}, clearRect: () => {},
+      save: () => { kept.push({ wide, at: [...at] }); },
+      restore: () => { const k = kept.pop(); if (k) { wide = k.wide; at = k.at; } },
+      translate: (x: number, y: number) => { at = [at[0] + x * wide, at[1] + y]; },
+      scale: (x: number, y: number) => { expect(y, "the letters are as high as before").toBe(1); wide *= x; },
+      measureText: (text: string) => ({ width: text.length * 0.6 * Number(/(\d+)px/.exec(ctx.font)?.[1] ?? 0) }),
+      fillText: (text: string, x: number, y: number) => { picture.drawn.push({ text, font: ctx.font, wide, at: [at[0] + x * wide, at[1] + y] }); },
+    };
+    return { width: 256, height: 160, getContext: () => ctx };
+  },
+});
+
+const sizeOf = (g: THREE.Object3D): number[] => new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3()).toArray();
+const labelsOf = (g: THREE.Object3D): THREE.Texture[] => {
+  const maps: THREE.Texture[] = [];
+  g.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      const map = (m as THREE.MeshStandardMaterial).map;
+      if (map?.userData?.shopLabel && !maps.includes(map)) maps.push(map);
+    }
+  });
+  return maps;
+};
+const thingOf = (item: ShopItemId): THREE.Group => {
+  const kind = BOUGHT[item].kind;
+  const row = KINDS[kind];
+  return buildShopKindMesh(kind, item, { shape: row.shape, size: row.size, colour: row.colour });
+};
+
+const hadDocument = (globalThis as { document?: unknown }).document;
+const withDocument = (pictures: Picture[]): void => {
+  Object.defineProperty(globalThis, "document", { configurable: true, writable: true, value: standInDocument(pictures) });
+};
+afterEach(() => {
+  if (hadDocument === undefined) Reflect.deleteProperty(globalThis, "document");
+  else Object.defineProperty(globalThis, "document", { configurable: true, writable: true, value: hadDocument });
+});
+
+describe("the letters of a label on a bottle made narrower (B831, 2)", () => {
+  const cases: readonly { item: ShopItemId; lines: readonly string[]; narrowed: number }[] = [
+    // the shares as measured on the models (B803's line): 117.6 mm made 92, 70.5 mm made 60
+    { item: "whiskey_bottle", lines: ["OLD SAL", "BOURBON"], narrowed: 0.782 },
+    { item: "beer", lines: ["HOUSE", "LAGER"], narrowed: 0.851 },
+  ];
+  for (const c of cases) {
+    it(`${c.item}: on the thing the letters are drawn wider by the share its face was narrowed, as high as before, inside the border; on the card as made; the bottle's box is its kind's`, () => {
+      // the model as it was made, with no canvas: its sides
+      const made = sizeOf(buildShopPropMesh(c.item));
+      const bare = sizeOf(thingOf(c.item));
+      const pictures: Picture[] = [];
+      withDocument(pictures);
+      const card = buildShopPropMesh(c.item);
+      expect(pictures).toHaveLength(1);
+      expect(pictures[0].grounds).toBe(1);
+      expect(pictures[0].drawn.map((d) => d.text)).toEqual(c.lines);
+      for (const d of pictures[0].drawn) expect(d.wide, `${d.text} on the card`).toBe(1);
+      expect(labelsOf(card)).toHaveLength(1);
+      expect(labelsOf(card)[0].userData.lettersWide).toBe(1);
+
+      pictures.length = 0;
+      const thing = thingOf(c.item);
+      const size = sizeOf(thing);
+      // the box: the same with the label's picture as without, and the kind's own across and along when drawn at the kind's height
+      size.forEach((n, a) => expect(n, `side ${"xyz"[a]}`).toBeCloseTo(bare[a], 12));
+      const want = KINDS[BOUGHT[c.item].kind].size;
+      const scale = want[1] / size[1];
+      expect(size[0] * scale).toBeCloseTo(want[0], 6);
+      expect(size[2] * scale).toBeCloseTo(want[2], 6);
+      // the share the model was narrowed, read from the two models' sides: across over height, thing against made
+      const share = size[0] / size[1] / (made[0] / made[1]);
+      expect(share).toBeCloseTo(c.narrowed, 3);
+      // along, the share is the same within 2 in 100 (the beer's cap is not as far along as across); the label's face is widest across
+      const along = size[2] / size[1] / (made[2] / made[1]);
+      expect(Math.abs(along / share - 1)).toBeLessThan(0.02);
+      // one picture, drawn twice: as made, then again with the letters wider
+      expect(pictures).toHaveLength(1);
+      expect(pictures[0].grounds).toBe(2);
+      expect(pictures[0].drawn.map((d) => d.text)).toEqual(c.lines);
+      const map = labelsOf(thing)[0];
+      for (const [i, d] of pictures[0].drawn.entries()) {
+        // on the thing: letters' width over height, against the model as made, is 1
+        expect(d.wide * share, `${d.text}: width over height against the model as made`).toBeCloseTo(1, 6);
+        // at the label's middle, on the line it was on
+        expect(d.at[0]).toBeCloseTo(128, 9);
+        expect(d.at[1]).toBe(82 + i * 32);
+        // inside the border
+        const px = d.text.length * 0.6 * Number(/(\d+)px/.exec(d.font)![1]) * d.wide;
+        expect(px, `${d.text}: texels across`).toBeLessThanOrEqual(216);
+      }
+      expect(map.userData.lettersWide * share).toBeCloseTo(1, 6);
+      console.log(`MEASURED ${c.item}: the face narrowed to ${share.toFixed(4)} of the model as made; letters drawn ${pictures[0].drawn[0].wide.toFixed(4)} times as wide; width over height against the model as made ${(pictures[0].drawn[0].wide * share).toFixed(6)}; along it is narrowed to ${along.toFixed(4)}; widest line ${Math.max(...pictures[0].drawn.map((d) => d.text.length * 0.6 * Number(/(\d+)px/.exec(d.font)![1]) * d.wide)).toFixed(1)} of 256 texels`);
+    });
+  }
+
+  it("a label on a model that is not made narrower is drawn once, as made (the hair tonic)", () => {
+    const pictures: Picture[] = [];
+    withDocument(pictures);
+    const thing = thingOf("tonic" as ShopItemId);
+    expect(pictures).toHaveLength(1);
+    expect(pictures[0].grounds).toBe(1);
+    for (const d of pictures[0].drawn) expect(d.wide).toBe(1);
+    expect(labelsOf(thing)[0].userData.lettersWide).toBe(1);
+  });
+
+  it("letters that would cross the border are drawn only as wide as the label holds", () => {
+    const pictures: Picture[] = [];
+    withDocument(pictures);
+    // a whiskey bottle asked into a box a quarter as wide: the letters would be 4 times as wide
+    const row = KINDS[BOUGHT.whiskey_bottle.kind];
+    const thing = buildShopKindMesh(BOUGHT.whiskey_bottle.kind, "whiskey_bottle", { shape: row.shape, size: [row.size[0] / 4, row.size[1], row.size[2] / 4], colour: row.colour });
+    const widest = Math.max(...pictures[0].drawn.map((d) => d.text.length * 0.6 * Number(/(\d+)px/.exec(d.font)![1]) * d.wide));
+    expect(widest).toBeCloseTo(216, 9);
+    expect(labelsOf(thing)[0].userData.lettersWide).toBeCloseTo(216 / (7 * 0.6 * 32), 9);
+  });
+});

@@ -1,0 +1,342 @@
+{
+ "what": "each still before the trial against the still at the trial's commit, the stills' own pixels",
+ "cloth": "the sleeve's dark blue: blue more than 4 over red, and r+g+b under 200",
+ "rows": {
+  "reach_rough": {
+   "before": "../inside/reach_a_rough.png",
+   "after": "reach_rough.png",
+   "size": [
+    1360,
+    765
+   ],
+   "px_differing_over_24": 36967,
+   "px_differing_at_all": 37376,
+   "px_differing_outside_the_box_of_the_differing": 0,
+   "box_of_the_differing": [
+    1116,
+    508,
+    1360,
+    765
+   ],
+   "cloth_px": {
+    "before": 160982,
+    "after": 123850
+   },
+   "pair_box": [
+    1060,
+    465,
+    1360,
+    765
+   ],
+   "cloth_px_in_the_pair_box": {
+    "before": 68138,
+    "after": 31006,
+    "of": 90000
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 2886,
+    "after": 2988
+   },
+   "px_brighter_after_by_over_60": 4793,
+   "box_of_the_brighter": [
+    1116,
+    508,
+    1360,
+    765
+   ],
+   "strongest_step_over_10_px_after_smoothing": {
+    "at": [
+     1311,
+     608
+    ],
+    "r_plus_g_plus_b_left": 78.8,
+    "right": 250.1
+   },
+   "the_same_place_before": {
+    "r_plus_g_plus_b_left": 112.1,
+    "right": 111.9
+   },
+   "pair": "pair_reach_rough_x3.jpg"
+  },
+  "reach_film": {
+   "before": "../inside/reach_a_film.png",
+   "after": "reach_film.png",
+   "size": [
+    1360,
+    765
+   ],
+   "px_differing_over_24": 38732,
+   "px_differing_at_all": 40834,
+   "px_differing_outside_the_box_of_the_differing": 26,
+   "box_of_the_differing": [
+    1102,
+    504,
+    1360,
+    765
+   ],
+   "cloth_px": {
+    "before": 158699,
+    "after": 119732
+   },
+   "pair_box": [
+    1060,
+    465,
+    1360,
+    765
+   ],
+   "cloth_px_in_the_pair_box": {
+    "before": 70049,
+    "after": 31082,
+    "of": 90000
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 2912,
+    "after": 2914
+   },
+   "px_brighter_after_by_over_60": 5164,
+   "box_of_the_brighter": [
+    1102,
+    504,
+    1360,
+    765
+   ],
+   "strongest_step_over_10_px_after_smoothing": {
+    "at": [
+     1311,
+     608
+    ],
+    "r_plus_g_plus_b_left": 82.0,
+    "right": 253.3
+   },
+   "the_same_place_before": {
+    "r_plus_g_plus_b_left": 99.7,
+    "right": 96.6
+   },
+   "pair": "pair_reach_film_x3.jpg"
+  },
+  "tube_rough": {
+   "before": "../inside/tube_a_rough.png",
+   "after": "tube_rough.png",
+   "size": [
+    1785,
+    765
+   ],
+   "px_differing_over_24": 26815,
+   "px_differing_at_all": 32330,
+   "px_differing_outside_the_box_of_the_differing": 0,
+   "box_of_the_differing": [
+    1056,
+    457,
+    1349,
+    746
+   ],
+   "cloth_px": {
+    "before": 55704,
+    "after": 31824
+   },
+   "pair_box": [
+    1030,
+    455,
+    1330,
+    755
+   ],
+   "cloth_px_in_the_pair_box": {
+    "before": 36654,
+    "after": 12874,
+    "of": 90000
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 4596,
+    "after": 796
+   },
+   "px_brighter_after_by_over_60": 7311,
+   "box_of_the_brighter": [
+    1060,
+    457,
+    1349,
+    722
+   ],
+   "strongest_step_over_10_px_after_smoothing": {
+    "at": [
+     1351,
+     554
+    ],
+    "r_plus_g_plus_b_left": 328.8,
+    "right": 93.9
+   },
+   "the_same_place_before": {
+    "r_plus_g_plus_b_left": 328.8,
+    "right": 93.9
+   },
+   "pair": "pair_tube_rough_x3.jpg"
+  },
+  "tube_film": {
+   "before": "../inside/tube_a_film.png",
+   "after": "tube_film.png",
+   "size": [
+    1785,
+    765
+   ],
+   "px_differing_over_24": 32203,
+   "px_differing_at_all": 36731,
+   "px_differing_outside_the_box_of_the_differing": 56,
+   "box_of_the_differing": [
+    1046,
+    449,
+    1345,
+    760
+   ],
+   "cloth_px": {
+    "before": 59371,
+    "after": 28192
+   },
+   "pair_box": [
+    1030,
+    455,
+    1330,
+    755
+   ],
+   "cloth_px_in_the_pair_box": {
+    "before": 43194,
+    "after": 12080,
+    "of": 90000
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 8188,
+    "after": 3894
+   },
+   "px_brighter_after_by_over_60": 4834,
+   "box_of_the_brighter": [
+    1048,
+    453,
+    1313,
+    748
+   ],
+   "strongest_step_over_10_px_after_smoothing": {
+    "at": [
+     1297,
+     546
+    ],
+    "r_plus_g_plus_b_left": 88.7,
+    "right": 325.3
+   },
+   "the_same_place_before": {
+    "r_plus_g_plus_b_left": 83.0,
+    "right": 311.5
+   },
+   "pair": "pair_tube_film_x3.jpg"
+  },
+  "s2_rough": {
+   "before": "s2_before_rough.png",
+   "after": "s2_rough.png",
+   "size": [
+    1360,
+    765
+   ],
+   "px_differing_over_24": 3539,
+   "px_differing_at_all": 8415,
+   "px_differing_outside_the_box_of_the_differing": 1,
+   "box_of_the_differing": [
+    776,
+    637,
+    1145,
+    765
+   ],
+   "cloth_px": {
+    "before": 79088,
+    "after": 71902
+   },
+   "pair_box": [
+    776,
+    396,
+    1145,
+    765
+   ],
+   "cloth_px_in_the_pair_box": {
+    "before": 23515,
+    "after": 16329,
+    "of": 136161
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 3339,
+    "after": 241
+   },
+   "px_brighter_after_by_over_60": 721,
+   "box_of_the_brighter": [
+    824,
+    637,
+    1141,
+    765
+   ],
+   "strongest_step_over_10_px_after_smoothing": {
+    "at": [
+     1155,
+     689
+    ],
+    "r_plus_g_plus_b_left": 137.4,
+    "right": 26.3
+   },
+   "the_same_place_before": {
+    "r_plus_g_plus_b_left": 137.4,
+    "right": 26.3
+   },
+   "pair": "pair_s2_rough_x3.jpg"
+  },
+  "s5_rough": {
+   "before": "s5_before_rough.png",
+   "after": "s5_rough.png",
+   "size": [
+    1360,
+    765
+   ],
+   "px_differing_over_24": 7304,
+   "px_differing_at_all": 12611,
+   "px_differing_outside_the_box_of_the_differing": 0,
+   "box_of_the_differing": [
+    736,
+    573,
+    1085,
+    765
+   ],
+   "cloth_px": {
+    "before": 96757,
+    "after": 84764
+   },
+   "pair_box": [
+    736,
+    416,
+    1085,
+    765
+   ],
+   "cloth_px_in_the_pair_box": {
+    "before": 34519,
+    "after": 22526,
+    "of": 121801
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 3146,
+    "after": 239
+   },
+   "px_brighter_after_by_over_60": 775,
+   "box_of_the_brighter": [
+    838,
+    573,
+    1057,
+    765
+   ],
+   "strongest_step_over_10_px_after_smoothing": {
+    "at": [
+     956,
+     738
+    ],
+    "r_plus_g_plus_b_left": 47.8,
+    "right": 239.2
+   },
+   "the_same_place_before": {
+    "r_plus_g_plus_b_left": 59.3,
+    "right": 178.9
+   },
+   "pair": "pair_s5_rough_x3.jpg"
+  }
+ }
+}

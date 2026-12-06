@@ -1,0 +1,155 @@
+{
+ "renderedFrom": {
+  "commit": "233d93353a5b1f8c5153414472fdda4ed7168e12",
+  "changes": 0,
+  "how": "export_head.py render, Cycles on CPU, 32 samples; left panel the film head, right panel the rough head as the rough file is built (VINCE_STILL_OF=rough: the same reduction, one material on the head, one on each eyeball). Both panels are Cycles stills, not the page: how either tier draws in the page is UNKNOWN from these."
+ },
+ "filmBytes": 9131808,
+ "roughBytes": 2408644,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image, so the wet iris mirrors the small lamp only; a setting of the proof's light, nothing in the eye",
+ "light": "the front setting of the proof lamp (rule 41bbe44c, lamp 5a4af028)",
+ "filesReadBack": {
+  "film": {
+   "draws": 7,
+   "triangles": 49675,
+   "casting": [
+    "head"
+   ],
+   "sayCastShadowFalse": [
+    "eyeball_L",
+    "eyeball_R",
+    "toothpick"
+   ],
+   "byNode": {
+    "eyeball_L": [
+     528,
+     168
+    ],
+    "eyeball_R": [
+     528,
+     168
+    ],
+    "toothpick": [
+     60
+    ],
+    "head": [
+     38279,
+     9944
+    ]
+   }
+  },
+  "rough": {
+   "draws": 4,
+   "triangles": 13864,
+   "casting": [
+    "head"
+   ],
+   "sayCastShadowFalse": [
+    "eyeball_L",
+    "eyeball_R",
+    "toothpick"
+   ],
+   "byNode": {
+    "eyeball_L": [
+     456
+    ],
+    "eyeball_R": [
+     456
+    ],
+    "toothpick": [
+     60
+    ],
+    "head": [
+     12892
+    ]
+   }
+  }
+ },
+ "roughHairOnTheSkinsMargin": {
+  "uv": [
+   0.06641,
+   0.76953
+  ],
+  "squarePx": 136,
+  "pictureLinear": 0.87137
+ },
+ "points": {
+  "film": {
+   "file": "vince-head.film.glb",
+   "bytes": 9131808,
+   "mb": 9.132,
+   "points": {
+    "eyeball_L": 408,
+    "eyeball_R": 408,
+    "toothpick": 32,
+    "head": 24725
+   },
+   "points_all": 25573,
+   "shapes_in_file": 68,
+   "shapes_wanted": 68,
+   "missing": []
+  },
+  "rough": {
+   "file": "vince-head.rough.glb",
+   "bytes": 2408644,
+   "mb": 2.409,
+   "points": {
+    "eyeball_L": 288,
+    "eyeball_R": 288,
+    "toothpick": 32,
+    "head": 6778
+   },
+   "points_all": 7386,
+   "shapes_in_file": 68,
+   "shapes_wanted": 68,
+   "missing": []
+  }
+ },
+ "roughBefore": {
+  "commit": "c625b2689c269b4fbdf1fe046577181bfee76b6f",
+  "draws": 7,
+  "triangles": 14648,
+  "points": 7782,
+  "bytes": 2568224
+ },
+ "picture": "0728utc_233d9335_laugh_from_the_front_film_head_left_rough_head_right.png",
+ "frame": {
+  "view": "front",
+  "centreM": [
+   0.000304,
+   -0.045,
+   -0.040653
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0,
+   -1,
+   0
+  ],
+  "weights": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "jawOpen": 0.3,
+   "mouthUpperUpLeft": 0.35,
+   "mouthUpperUpRight": 0.35,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "eyeSquintLeft": 0.9,
+   "eyeSquintRight": 0.9,
+   "eyeBlinkLeft": 0.15,
+   "eyeBlinkRight": 0.15,
+   "browInnerUp": 0.3,
+   "browOuterUpLeft": 0.3,
+   "browOuterUpRight": 0.3
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 381.57740561358463,
+  "samples": 32,
+  "lampWattsShare": 1.0
+ }
+}

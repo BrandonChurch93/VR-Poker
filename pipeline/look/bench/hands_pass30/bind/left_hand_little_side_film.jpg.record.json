@@ -1,0 +1,28 @@
+{
+  "made": "Dec 5, 2026, 12:34 PM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "4d3d18e6cab6eba4c936639015a1160098b3689a",
+  "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+  "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the built left hand and cuff, the watch hidden in the file's bind pose: hand little side",
+  "tier": "film",
+  "file": "public/models/hands/left-hand.film.glb",
+  "size": 2048,
+  "mmPerPx": 0.1294,
+  "framedFromTheWristJointMm": [
+    -152.1,
+    60
+  ],
+  "light": "an even white light from every side (0.6) and one from the eye (0.5); no shadows; three's standard material, not the page's shaders",
+  "ground": "#808080",
+  "perspective": "none"
+}

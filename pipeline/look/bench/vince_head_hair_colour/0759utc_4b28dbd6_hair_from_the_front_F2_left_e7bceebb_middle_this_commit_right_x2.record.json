@@ -1,0 +1,170 @@
+{
+ "renderedFrom": {
+  "commit": "4b28dbd637f5bac659c403cfcac70fa0978edf6f",
+  "changes": 0,
+  "how": "export_head.py render, Cycles on CPU, 32 samples"
+ },
+ "filmBytes": 9135152,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image, so the wet iris mirrors the small lamp only; a setting of the proof's light, nothing in the eye",
+ "light": "the front setting of the proof lamp (rule 41bbe44c, lamp 5a4af028)",
+ "hairColourMeasure": {
+  "tool": "pipeline/heads/vince/hair_colour_measure.py",
+  "thisCommit": {
+   "sheet": {
+    "crown": [
+     60.8,
+     55.7,
+     58.1,
+     19211
+    ],
+    "side": [
+     67.3,
+     59.4,
+     61.6,
+     6606
+    ],
+    "brows": [
+     66.7,
+     54.8,
+     57.2,
+     2915
+    ],
+    "crownLum10_50_90": [
+     34.3,
+     56.0,
+     84.7
+    ],
+    "sideLum10_50_90": [
+     45.3,
+     60.3,
+     83.3
+    ]
+   },
+   "picture": {
+    "crown": [
+     64.3,
+     57.3,
+     59.8,
+     19271
+    ],
+    "side": [
+     63.7,
+     55.9,
+     58.5,
+     6374
+    ],
+    "brows": [
+     71.7,
+     68.5,
+     73.0,
+     5397
+    ],
+    "crownLum10_50_90": [
+     46.3,
+     58.0,
+     80.7
+    ],
+    "sideLum10_50_90": [
+     46.3,
+     55.7,
+     79.7
+    ]
+   }
+  },
+  "atE7bceebb": {
+   "sheet": {
+    "crown": [
+     60.8,
+     55.7,
+     58.1,
+     19211
+    ],
+    "side": [
+     67.3,
+     59.4,
+     61.6,
+     6606
+    ],
+    "brows": [
+     66.7,
+     54.8,
+     57.2,
+     2915
+    ],
+    "crownLum10_50_90": [
+     34.3,
+     56.0,
+     84.7
+    ],
+    "sideLum10_50_90": [
+     45.3,
+     60.3,
+     83.3
+    ]
+   },
+   "picture": {
+    "crown": [
+     72.0,
+     69.3,
+     71.9,
+     19263
+    ],
+    "side": [
+     71.9,
+     68.6,
+     71.0,
+     6356
+    ],
+    "brows": [
+     71.7,
+     68.5,
+     73.0,
+     5397
+    ],
+    "crownLum10_50_90": [
+     56.3,
+     69.0,
+     90.7
+    ],
+    "sideLum10_50_90": [
+     56.7,
+     68.0,
+     89.0
+    ]
+   }
+  }
+ },
+ "middlePanel": "the same frame rendered from e7bceebbbd6eaaf07286329befa12b067ef5193b with 0 changes, 32 samples",
+ "frame": {
+  "view": "front",
+  "centreM": [
+   0.0002,
+   -0.045,
+   -0.038666
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0,
+   -1,
+   0
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 384.8239481822956,
+  "samples": 32,
+  "lampWattsShare": 1.0
+ },
+ "picture": "0759utc_4b28dbd6_hair_from_the_front_F2_left_e7bceebb_middle_this_commit_right_x2.png"
+}

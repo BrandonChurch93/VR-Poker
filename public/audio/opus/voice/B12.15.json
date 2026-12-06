@@ -1,0 +1,476 @@
+{
+ "id": "B12.15",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.B12.m04",
+ "take": "rest.B12.m04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[gentle, final, kind] Well, that's the car. Long walk, new guy. Take a peanut for the road.",
+ "scene": {
+  "file": "audio/voice/source/rest.B12.m04.take1.wav",
+  "start": 0.09,
+  "end": 5.42
+ },
+ "seconds": 5.33,
+ "words": {
+  "start": 0.07,
+  "end": 5.197
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "W",
+   "start": 0.04,
+   "end": 0.14
+  },
+  {
+   "c": "e",
+   "start": 0.14,
+   "end": 0.18
+  },
+  {
+   "c": "l",
+   "start": 0.18,
+   "end": 0.26
+  },
+  {
+   "c": "l",
+   "start": 0.26,
+   "end": 0.281
+  },
+  {
+   "c": ",",
+   "start": 0.281,
+   "end": 0.281
+  },
+  {
+   "c": " ",
+   "start": 0.281,
+   "end": 0.701
+  },
+  {
+   "c": "t",
+   "start": 0.701,
+   "end": 0.721
+  },
+  {
+   "c": "h",
+   "start": 0.721,
+   "end": 0.781
+  },
+  {
+   "c": "a",
+   "start": 0.781,
+   "end": 0.822
+  },
+  {
+   "c": "t",
+   "start": 0.822,
+   "end": 0.862
+  },
+  {
+   "c": "'",
+   "start": 0.862,
+   "end": 0.902
+  },
+  {
+   "c": "s",
+   "start": 0.902,
+   "end": 0.922
+  },
+  {
+   "c": " ",
+   "start": 0.922,
+   "end": 1.002
+  },
+  {
+   "c": "t",
+   "start": 1.002,
+   "end": 1.022
+  },
+  {
+   "c": "h",
+   "start": 1.022,
+   "end": 1.042
+  },
+  {
+   "c": "e",
+   "start": 1.042,
+   "end": 1.062
+  },
+  {
+   "c": " ",
+   "start": 1.062,
+   "end": 1.122
+  },
+  {
+   "c": "c",
+   "start": 1.122,
+   "end": 1.322
+  },
+  {
+   "c": "a",
+   "start": 1.322,
+   "end": 1.343
+  },
+  {
+   "c": "r",
+   "start": 1.343,
+   "end": 1.403
+  },
+  {
+   "c": ".",
+   "start": 1.403,
+   "end": 1.403
+  },
+  {
+   "c": " ",
+   "start": 1.403,
+   "end": 2.144
+  },
+  {
+   "c": "L",
+   "start": 2.144,
+   "end": 2.304
+  },
+  {
+   "c": "o",
+   "start": 2.304,
+   "end": 2.344
+  },
+  {
+   "c": "n",
+   "start": 2.344,
+   "end": 2.384
+  },
+  {
+   "c": "g",
+   "start": 2.384,
+   "end": 2.405
+  },
+  {
+   "c": " ",
+   "start": 2.405,
+   "end": 2.485
+  },
+  {
+   "c": "w",
+   "start": 2.485,
+   "end": 2.605
+  },
+  {
+   "c": "a",
+   "start": 2.605,
+   "end": 2.625
+  },
+  {
+   "c": "l",
+   "start": 2.625,
+   "end": 2.685
+  },
+  {
+   "c": "k",
+   "start": 2.685,
+   "end": 2.705
+  },
+  {
+   "c": ",",
+   "start": 2.705,
+   "end": 2.705
+  },
+  {
+   "c": " ",
+   "start": 2.705,
+   "end": 2.825
+  },
+  {
+   "c": "n",
+   "start": 2.825,
+   "end": 2.905
+  },
+  {
+   "c": "e",
+   "start": 2.905,
+   "end": 2.925
+  },
+  {
+   "c": "w",
+   "start": 2.925,
+   "end": 2.946
+  },
+  {
+   "c": " ",
+   "start": 2.946,
+   "end": 3.006
+  },
+  {
+   "c": "g",
+   "start": 3.006,
+   "end": 3.106
+  },
+  {
+   "c": "u",
+   "start": 3.106,
+   "end": 3.166
+  },
+  {
+   "c": "y",
+   "start": 3.166,
+   "end": 3.186
+  },
+  {
+   "c": ".",
+   "start": 3.186,
+   "end": 3.186
+  },
+  {
+   "c": " ",
+   "start": 3.186,
+   "end": 3.907
+  },
+  {
+   "c": "T",
+   "start": 3.907,
+   "end": 3.987
+  },
+  {
+   "c": "a",
+   "start": 3.987,
+   "end": 4.028
+  },
+  {
+   "c": "k",
+   "start": 4.028,
+   "end": 4.048
+  },
+  {
+   "c": "e",
+   "start": 4.048,
+   "end": 4.088
+  },
+  {
+   "c": " ",
+   "start": 4.088,
+   "end": 4.148
+  },
+  {
+   "c": "a",
+   "start": 4.148,
+   "end": 4.168
+  },
+  {
+   "c": " ",
+   "start": 4.168,
+   "end": 4.228
+  },
+  {
+   "c": "p",
+   "start": 4.228,
+   "end": 4.288
+  },
+  {
+   "c": "e",
+   "start": 4.288,
+   "end": 4.328
+  },
+  {
+   "c": "a",
+   "start": 4.328,
+   "end": 4.408
+  },
+  {
+   "c": "n",
+   "start": 4.408,
+   "end": 4.468
+  },
+  {
+   "c": "u",
+   "start": 4.468,
+   "end": 4.528
+  },
+  {
+   "c": "t",
+   "start": 4.528,
+   "end": 4.549
+  },
+  {
+   "c": " ",
+   "start": 4.549,
+   "end": 4.609
+  },
+  {
+   "c": "f",
+   "start": 4.609,
+   "end": 4.649
+  },
+  {
+   "c": "o",
+   "start": 4.649,
+   "end": 4.669
+  },
+  {
+   "c": "r",
+   "start": 4.669,
+   "end": 4.689
+  },
+  {
+   "c": " ",
+   "start": 4.689,
+   "end": 4.749
+  },
+  {
+   "c": "t",
+   "start": 4.749,
+   "end": 4.769
+  },
+  {
+   "c": "h",
+   "start": 4.769,
+   "end": 4.789
+  },
+  {
+   "c": "e",
+   "start": 4.789,
+   "end": 4.809
+  },
+  {
+   "c": " ",
+   "start": 4.809,
+   "end": 4.869
+  },
+  {
+   "c": "r",
+   "start": 4.869,
+   "end": 4.989
+  },
+  {
+   "c": "o",
+   "start": 4.989,
+   "end": 5.029
+  },
+  {
+   "c": "a",
+   "start": 5.029,
+   "end": 5.09
+  },
+  {
+   "c": "d",
+   "start": 5.09,
+   "end": 5.11
+  },
+  {
+   "c": ".",
+   "start": 5.11,
+   "end": 5.11
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Well,",
+   "start": 0.04,
+   "end": 0.281
+  },
+  {
+   "w": "that's",
+   "start": 0.701,
+   "end": 0.922
+  },
+  {
+   "w": "the",
+   "start": 1.002,
+   "end": 1.062
+  },
+  {
+   "w": "car.",
+   "start": 1.122,
+   "end": 1.403
+  },
+  {
+   "w": "Long",
+   "start": 2.144,
+   "end": 2.405
+  },
+  {
+   "w": "walk,",
+   "start": 2.485,
+   "end": 2.705
+  },
+  {
+   "w": "new",
+   "start": 2.825,
+   "end": 2.946
+  },
+  {
+   "w": "guy.",
+   "start": 3.006,
+   "end": 3.186
+  },
+  {
+   "w": "Take",
+   "start": 3.907,
+   "end": 4.088
+  },
+  {
+   "w": "a",
+   "start": 4.148,
+   "end": 4.168
+  },
+  {
+   "w": "peanut",
+   "start": 4.228,
+   "end": 4.549
+  },
+  {
+   "w": "for",
+   "start": 4.609,
+   "end": 4.689
+  },
+  {
+   "w": "the",
+   "start": 4.749,
+   "end": 4.809
+  },
+  {
+   "w": "road.",
+   "start": 4.869,
+   "end": 5.11
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "400ceb732f4fe923",
+  "sound": {
+   "from": 0.03,
+   "to": 5.21
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "a",
+    "by": 0.078,
+    "timing": 4.07,
+    "tool": 4.148
+   },
+   "end": {
+    "w": "car.",
+    "by": 0.107,
+    "timing": 1.51,
+    "tool": 1.403
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

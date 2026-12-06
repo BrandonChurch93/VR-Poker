@@ -1,0 +1,384 @@
+{
+ "id": "A12.09",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.A12.m02",
+ "take": "rest.A12.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[hopeful, then backing off fast] Vince, can I borrow... no? Okay, I got it, I got it.",
+ "scene": {
+  "file": "audio/voice/source/rest.A12.m02.take1.wav",
+  "start": 0,
+  "end": 4.38
+ },
+ "seconds": 4.38,
+ "words": {
+  "start": 0.16,
+  "end": 4.566
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "V",
+   "start": 0.141,
+   "end": 0.241
+  },
+  {
+   "c": "i",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": "n",
+   "start": 0.261,
+   "end": 0.362
+  },
+  {
+   "c": "c",
+   "start": 0.362,
+   "end": 0.402
+  },
+  {
+   "c": "e",
+   "start": 0.402,
+   "end": 0.422
+  },
+  {
+   "c": ",",
+   "start": 0.422,
+   "end": 0.422
+  },
+  {
+   "c": " ",
+   "start": 0.422,
+   "end": 0.784
+  },
+  {
+   "c": "c",
+   "start": 0.784,
+   "end": 0.864
+  },
+  {
+   "c": "a",
+   "start": 0.864,
+   "end": 0.884
+  },
+  {
+   "c": "n",
+   "start": 0.884,
+   "end": 0.904
+  },
+  {
+   "c": " ",
+   "start": 0.904,
+   "end": 1.025
+  },
+  {
+   "c": "I",
+   "start": 1.025,
+   "end": 1.045
+  },
+  {
+   "c": " ",
+   "start": 1.045,
+   "end": 1.145
+  },
+  {
+   "c": "b",
+   "start": 1.145,
+   "end": 1.246
+  },
+  {
+   "c": "o",
+   "start": 1.246,
+   "end": 1.266
+  },
+  {
+   "c": "r",
+   "start": 1.266,
+   "end": 1.346
+  },
+  {
+   "c": "r",
+   "start": 1.346,
+   "end": 1.406
+  },
+  {
+   "c": "o",
+   "start": 1.406,
+   "end": 1.447
+  },
+  {
+   "c": "w",
+   "start": 1.447,
+   "end": 1.487
+  },
+  {
+   "c": ".",
+   "start": 1.487,
+   "end": 1.487
+  },
+  {
+   "c": ".",
+   "start": 1.487,
+   "end": 1.487
+  },
+  {
+   "c": ".",
+   "start": 1.487,
+   "end": 1.487
+  },
+  {
+   "c": " ",
+   "start": 1.487,
+   "end": 2.17
+  },
+  {
+   "c": "n",
+   "start": 2.17,
+   "end": 2.25
+  },
+  {
+   "c": "o",
+   "start": 2.25,
+   "end": 2.27
+  },
+  {
+   "c": "?",
+   "start": 2.27,
+   "end": 2.27
+  },
+  {
+   "c": " ",
+   "start": 2.27,
+   "end": 2.813
+  },
+  {
+   "c": "O",
+   "start": 2.813,
+   "end": 2.913
+  },
+  {
+   "c": "k",
+   "start": 2.913,
+   "end": 2.974
+  },
+  {
+   "c": "a",
+   "start": 2.974,
+   "end": 3.014
+  },
+  {
+   "c": "y",
+   "start": 3.014,
+   "end": 3.034
+  },
+  {
+   "c": ",",
+   "start": 3.034,
+   "end": 3.034
+  },
+  {
+   "c": " ",
+   "start": 3.034,
+   "end": 3.275
+  },
+  {
+   "c": "I",
+   "start": 3.275,
+   "end": 3.295
+  },
+  {
+   "c": " ",
+   "start": 3.295,
+   "end": 3.375
+  },
+  {
+   "c": "g",
+   "start": 3.375,
+   "end": 3.436
+  },
+  {
+   "c": "o",
+   "start": 3.436,
+   "end": 3.516
+  },
+  {
+   "c": "t",
+   "start": 3.516,
+   "end": 3.536
+  },
+  {
+   "c": " ",
+   "start": 3.536,
+   "end": 3.596
+  },
+  {
+   "c": "i",
+   "start": 3.596,
+   "end": 3.617
+  },
+  {
+   "c": "t",
+   "start": 3.617,
+   "end": 3.637
+  },
+  {
+   "c": ",",
+   "start": 3.637,
+   "end": 3.637
+  },
+  {
+   "c": " ",
+   "start": 3.637,
+   "end": 3.838
+  },
+  {
+   "c": "I",
+   "start": 3.838,
+   "end": 3.858
+  },
+  {
+   "c": " ",
+   "start": 3.858,
+   "end": 3.938
+  },
+  {
+   "c": "g",
+   "start": 3.938,
+   "end": 3.998
+  },
+  {
+   "c": "o",
+   "start": 3.998,
+   "end": 4.079
+  },
+  {
+   "c": "t",
+   "start": 4.079,
+   "end": 4.099
+  },
+  {
+   "c": " ",
+   "start": 4.099,
+   "end": 4.159
+  },
+  {
+   "c": "i",
+   "start": 4.159,
+   "end": 4.179
+  },
+  {
+   "c": "t",
+   "start": 4.179,
+   "end": 4.239
+  },
+  {
+   "c": ".",
+   "start": 4.239,
+   "end": 4.239
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Vince,",
+   "start": 0.141,
+   "end": 0.422
+  },
+  {
+   "w": "can",
+   "start": 0.784,
+   "end": 0.904
+  },
+  {
+   "w": "I",
+   "start": 1.025,
+   "end": 1.045
+  },
+  {
+   "w": "borrow...",
+   "start": 1.145,
+   "end": 1.487
+  },
+  {
+   "w": "no?",
+   "start": 2.17,
+   "end": 2.27
+  },
+  {
+   "w": "Okay,",
+   "start": 2.813,
+   "end": 3.034
+  },
+  {
+   "w": "I",
+   "start": 3.275,
+   "end": 3.295
+  },
+  {
+   "w": "got",
+   "start": 3.375,
+   "end": 3.536
+  },
+  {
+   "w": "it,",
+   "start": 3.596,
+   "end": 3.637
+  },
+  {
+   "w": "I",
+   "start": 3.838,
+   "end": 3.858
+  },
+  {
+   "w": "got",
+   "start": 3.938,
+   "end": 4.099
+  },
+  {
+   "w": "it.",
+   "start": 4.159,
+   "end": 4.239
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "990d969947028e28",
+  "sound": {
+   "from": 0.02,
+   "to": 4.26
+  },
+  "firstWordAfterSound": 0.121,
+  "movedBy": {
+   "start": {
+    "w": "borrow...",
+    "by": 0.215,
+    "timing": 1.36,
+    "tool": 1.145
+   },
+   "end": {
+    "w": "it.",
+    "by": 0.321,
+    "timing": 4.56,
+    "tool": 4.239
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "it."
+  ]
+ }
+}

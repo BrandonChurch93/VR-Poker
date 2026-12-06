@@ -1,0 +1,226 @@
+{
+ "id": "E3.02",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E3.m01",
+ "take": "rest.E3.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[gruff, warm under it] [chuckles] New guy — not so new anymore.",
+ "scene": {
+  "file": "audio/voice/source/rest.E3.m01.take1.wav",
+  "start": 0.01,
+  "end": 3.3
+ },
+ "seconds": 3.29,
+ "words": {
+  "start": 0.87,
+  "end": 3.116
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.19,
+   "end": 0.21
+  },
+  {
+   "c": " ",
+   "start": 0.79,
+   "end": 0.87
+  },
+  {
+   "c": "N",
+   "start": 0.87,
+   "end": 0.923
+  },
+  {
+   "c": "e",
+   "start": 0.923,
+   "end": 0.977
+  },
+  {
+   "c": "w",
+   "start": 0.977,
+   "end": 1.03
+  },
+  {
+   "c": " ",
+   "start": 1.03,
+   "end": 1.11
+  },
+  {
+   "c": "g",
+   "start": 1.11,
+   "end": 1.23
+  },
+  {
+   "c": "u",
+   "start": 1.23,
+   "end": 1.29
+  },
+  {
+   "c": "y",
+   "start": 1.29,
+   "end": 1.35
+  },
+  {
+   "c": " ",
+   "start": 1.35,
+   "end": 1.75
+  },
+  {
+   "c": "—",
+   "start": 1.75,
+   "end": 1.79
+  },
+  {
+   "c": " ",
+   "start": 1.79,
+   "end": 1.83
+  },
+  {
+   "c": "n",
+   "start": 1.83,
+   "end": 1.91
+  },
+  {
+   "c": "o",
+   "start": 1.91,
+   "end": 1.99
+  },
+  {
+   "c": "t",
+   "start": 1.99,
+   "end": 2.07
+  },
+  {
+   "c": " ",
+   "start": 2.07,
+   "end": 2.19
+  },
+  {
+   "c": "s",
+   "start": 2.19,
+   "end": 2.25
+  },
+  {
+   "c": "o",
+   "start": 2.25,
+   "end": 2.31
+  },
+  {
+   "c": " ",
+   "start": 2.31,
+   "end": 2.39
+  },
+  {
+   "c": "n",
+   "start": 2.39,
+   "end": 2.417
+  },
+  {
+   "c": "e",
+   "start": 2.417,
+   "end": 2.443
+  },
+  {
+   "c": "w",
+   "start": 2.443,
+   "end": 2.47
+  },
+  {
+   "c": " ",
+   "start": 2.47,
+   "end": 2.55
+  },
+  {
+   "c": "a",
+   "start": 2.55,
+   "end": 2.63
+  },
+  {
+   "c": "n",
+   "start": 2.63,
+   "end": 2.71
+  },
+  {
+   "c": "y",
+   "start": 2.71,
+   "end": 2.75
+  },
+  {
+   "c": "m",
+   "start": 2.75,
+   "end": 2.79
+  },
+  {
+   "c": "o",
+   "start": 2.79,
+   "end": 2.897
+  },
+  {
+   "c": "r",
+   "start": 2.897,
+   "end": 3.003
+  },
+  {
+   "c": "e",
+   "start": 3.003,
+   "end": 3.11
+  },
+  {
+   "c": ".",
+   "start": 3.11,
+   "end": 3.116
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.87,
+   "end": 1.03
+  },
+  {
+   "w": "guy",
+   "start": 1.11,
+   "end": 1.35
+  },
+  {
+   "w": "not",
+   "start": 1.83,
+   "end": 2.07
+  },
+  {
+   "w": "so",
+   "start": 2.19,
+   "end": 2.31
+  },
+  {
+   "w": "new",
+   "start": 2.39,
+   "end": 2.47
+  },
+  {
+   "w": "anymore.",
+   "start": 2.55,
+   "end": 3.11
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "42329f21eda1ee52",
+  "sound": {
+   "from": 0.03,
+   "to": 3.17
+  },
+  "firstWordAfterSound": 0.84
+ }
+}

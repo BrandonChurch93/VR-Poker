@@ -1,0 +1,449 @@
+{
+ "id": "E9.04",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.E9.m02",
+ "take": "rest.E9.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[bright, then works it out] Later, pal! Call me! ...You don't have my number. I'll call you.",
+ "scene": {
+  "file": "audio/voice/source/rest.E9.m02.take1.wav",
+  "start": 3.97,
+  "end": 7.92
+ },
+ "seconds": 3.95,
+ "words": {
+  "start": 0.11,
+  "end": 4.19
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "L",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "c": "a",
+   "start": 0.16,
+   "end": 0.221
+  },
+  {
+   "c": "t",
+   "start": 0.221,
+   "end": 0.301
+  },
+  {
+   "c": "e",
+   "start": 0.301,
+   "end": 0.321
+  },
+  {
+   "c": "r",
+   "start": 0.321,
+   "end": 0.361
+  },
+  {
+   "c": ",",
+   "start": 0.361,
+   "end": 0.361
+  },
+  {
+   "c": " ",
+   "start": 0.361,
+   "end": 0.401
+  },
+  {
+   "c": "p",
+   "start": 0.401,
+   "end": 0.521
+  },
+  {
+   "c": "a",
+   "start": 0.521,
+   "end": 0.602
+  },
+  {
+   "c": "l",
+   "start": 0.602,
+   "end": 0.642
+  },
+  {
+   "c": "!",
+   "start": 0.642,
+   "end": 0.642
+  },
+  {
+   "c": " ",
+   "start": 0.642,
+   "end": 0.962
+  },
+  {
+   "c": "C",
+   "start": 0.962,
+   "end": 1.043
+  },
+  {
+   "c": "a",
+   "start": 1.043,
+   "end": 1.063
+  },
+  {
+   "c": "l",
+   "start": 1.063,
+   "end": 1.143
+  },
+  {
+   "c": "l",
+   "start": 1.143,
+   "end": 1.163
+  },
+  {
+   "c": " ",
+   "start": 1.163,
+   "end": 1.223
+  },
+  {
+   "c": "m",
+   "start": 1.223,
+   "end": 1.283
+  },
+  {
+   "c": "e",
+   "start": 1.283,
+   "end": 1.303
+  },
+  {
+   "c": "!",
+   "start": 1.303,
+   "end": 1.303
+  },
+  {
+   "c": " ",
+   "start": 1.303,
+   "end": 2.085
+  },
+  {
+   "c": ".",
+   "start": 2.085,
+   "end": 2.085
+  },
+  {
+   "c": ".",
+   "start": 2.085,
+   "end": 2.085
+  },
+  {
+   "c": ".",
+   "start": 2.085,
+   "end": 2.085
+  },
+  {
+   "c": "Y",
+   "start": 2.085,
+   "end": 2.125
+  },
+  {
+   "c": "o",
+   "start": 2.125,
+   "end": 2.145
+  },
+  {
+   "c": "u",
+   "start": 2.145,
+   "end": 2.165
+  },
+  {
+   "c": " ",
+   "start": 2.165,
+   "end": 2.226
+  },
+  {
+   "c": "d",
+   "start": 2.226,
+   "end": 2.266
+  },
+  {
+   "c": "o",
+   "start": 2.266,
+   "end": 2.286
+  },
+  {
+   "c": "n",
+   "start": 2.286,
+   "end": 2.326
+  },
+  {
+   "c": "'",
+   "start": 2.326,
+   "end": 2.346
+  },
+  {
+   "c": "t",
+   "start": 2.346,
+   "end": 2.386
+  },
+  {
+   "c": " ",
+   "start": 2.386,
+   "end": 2.406
+  },
+  {
+   "c": "h",
+   "start": 2.406,
+   "end": 2.446
+  },
+  {
+   "c": "a",
+   "start": 2.446,
+   "end": 2.466
+  },
+  {
+   "c": "v",
+   "start": 2.466,
+   "end": 2.506
+  },
+  {
+   "c": "e",
+   "start": 2.506,
+   "end": 2.526
+  },
+  {
+   "c": " ",
+   "start": 2.526,
+   "end": 2.566
+  },
+  {
+   "c": "m",
+   "start": 2.566,
+   "end": 2.627
+  },
+  {
+   "c": "y",
+   "start": 2.627,
+   "end": 2.647
+  },
+  {
+   "c": " ",
+   "start": 2.647,
+   "end": 2.707
+  },
+  {
+   "c": "n",
+   "start": 2.707,
+   "end": 2.747
+  },
+  {
+   "c": "u",
+   "start": 2.747,
+   "end": 2.787
+  },
+  {
+   "c": "m",
+   "start": 2.787,
+   "end": 2.827
+  },
+  {
+   "c": "b",
+   "start": 2.827,
+   "end": 2.867
+  },
+  {
+   "c": "e",
+   "start": 2.867,
+   "end": 2.907
+  },
+  {
+   "c": "r",
+   "start": 2.907,
+   "end": 2.927
+  },
+  {
+   "c": ".",
+   "start": 2.927,
+   "end": 2.927
+  },
+  {
+   "c": " ",
+   "start": 2.927,
+   "end": 3.188
+  },
+  {
+   "c": "I",
+   "start": 3.188,
+   "end": 3.228
+  },
+  {
+   "c": "'",
+   "start": 3.228,
+   "end": 3.268
+  },
+  {
+   "c": "l",
+   "start": 3.268,
+   "end": 3.328
+  },
+  {
+   "c": "l",
+   "start": 3.328,
+   "end": 3.348
+  },
+  {
+   "c": " ",
+   "start": 3.348,
+   "end": 3.389
+  },
+  {
+   "c": "c",
+   "start": 3.389,
+   "end": 3.429
+  },
+  {
+   "c": "a",
+   "start": 3.429,
+   "end": 3.449
+  },
+  {
+   "c": "l",
+   "start": 3.449,
+   "end": 3.509
+  },
+  {
+   "c": "l",
+   "start": 3.509,
+   "end": 3.549
+  },
+  {
+   "c": " ",
+   "start": 3.549,
+   "end": 3.609
+  },
+  {
+   "c": "y",
+   "start": 3.609,
+   "end": 3.669
+  },
+  {
+   "c": "o",
+   "start": 3.669,
+   "end": 3.749
+  },
+  {
+   "c": "u",
+   "start": 3.749,
+   "end": 3.83
+  },
+  {
+   "c": ".",
+   "start": 3.83,
+   "end": 3.83
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Later,",
+   "start": 0.08,
+   "end": 0.361
+  },
+  {
+   "w": "pal!",
+   "start": 0.401,
+   "end": 0.642
+  },
+  {
+   "w": "Call",
+   "start": 0.962,
+   "end": 1.163
+  },
+  {
+   "w": "me!",
+   "start": 1.223,
+   "end": 1.303
+  },
+  {
+   "w": "...You",
+   "start": 2.085,
+   "end": 2.165
+  },
+  {
+   "w": "don't",
+   "start": 2.226,
+   "end": 2.386
+  },
+  {
+   "w": "have",
+   "start": 2.406,
+   "end": 2.526
+  },
+  {
+   "w": "my",
+   "start": 2.566,
+   "end": 2.647
+  },
+  {
+   "w": "number.",
+   "start": 2.707,
+   "end": 2.927
+  },
+  {
+   "w": "I'll",
+   "start": 3.188,
+   "end": 3.348
+  },
+  {
+   "w": "call",
+   "start": 3.389,
+   "end": 3.549
+  },
+  {
+   "w": "you.",
+   "start": 3.609,
+   "end": 3.83
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "b6d4d4251f8a557d",
+  "sound": {
+   "from": 0.03,
+   "to": 3.83
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "number.",
+    "by": 0.083,
+    "timing": 2.79,
+    "tool": 2.707
+   },
+   "end": {
+    "w": "pal!",
+    "by": 0.268,
+    "timing": 0.91,
+    "tool": 0.642
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "you.",
+    "edge": "end",
+    "from": 3.85,
+    "to": 3.83
+   }
+  ]
+ }
+}

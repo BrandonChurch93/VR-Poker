@@ -1,0 +1,276 @@
+{
+ "what": "Vince's laugh alone, a trial take made alone (call 4). For Brandon's ear (the lead's mails B846 (1), B874 (5) and B884 (3), Dec 5, 2026). NOT SHIPPED and not in the game. How it sounds is UNKNOWN until he has heard it; nothing here calls it a laugh.",
+ "written": "Dec 5, 2026, 10:18:51 AM MT",
+ "row": "C6.21",
+ "call": 4,
+ "sent": "[laughing hard] Ahahahaha!",
+ "why": "A trial take on the lead's word (his mails B846 (1), B874 (5) and B884 (3), Dec 5, 2026: \"D: YES at 12 credits, the string as you plan it, C6.21 alone, eleven_v4. No E. D is for Brandon's ear only and does not go into the game\"). Brandon faulted the shipped cut again; the lead orders one take of the row made ALONE, in the form of the row whose joined reading is nearest Donnie's F1.33 (MEASURED, no call: F1.33 steps 0.25 s from syllable to syllable at the median, 4.0 syllables a second in its first 2 s). F1.33 was sent as \"[laughing hard, breathless, cannot stop, cannot get a word out] Ahahahahahahahaha!\": this call keeps its first phrase and the shape of its written run (an A, then ha over and over, one exclamation mark), with five ha in place of eight because the row is short. One thing is new against calls 2 and 3, which sent a long direction of the same kind inside a scene of two rows: the row is alone and the direction is two words. What it gives is UNKNOWN before the call. The take is kept beside A, B and C under audio/trials/laugh9/ and is not put in the game by this tool.",
+ "model": {
+  "sent": "eleven_v4",
+  "named": [
+   {
+    "where": "the service's history item of the call (FngazpVt3kR3Q3Ya4uCt, found by the request id)",
+    "model": "eleven_v4"
+   }
+  ],
+  "byTheHistoryItem": true
+ },
+ "credits": {
+  "planned": 12,
+  "charged": 11,
+  "ledgerRowOf": "Dec 5, 2026, 10:18:25 AM MT"
+ },
+ "take": "audio/voice/source/peanut.note.laugh4.wav",
+ "takeSha256": "616a3921811278ca9bc5d448b87f4db9a27a9433b093463efc3e72a49e4f09d7",
+ "takeSeconds": 3.44,
+ "cut": {
+  "file": "audio/trials/laugh9/d-alone-call4/cuts/C6.21.wav",
+  "sha256": "5322958d15de0062aa75857d434effd3a8a12eef2f12a9eac694c6b3142a7e47",
+  "start": 0,
+  "seconds": 3.29,
+  "samplePeakDb": 0,
+  "truePeakDb": 0.1,
+  "lufs": -14
+ },
+ "checks": [
+  {
+   "name": "the scene's check, no clipping",
+   "pass": true,
+   "detail": "0 runs of 3 or more samples at full scale"
+  },
+  {
+   "name": "the scene's check, not silent",
+   "pass": true,
+   "detail": "the scene's loudest peak is -0.0 dB (not silent at or above -45 dB; kit/addenda/007, M13)"
+  },
+  {
+   "name": "the scene's check, every row has its own file with sound in it",
+   "pass": true,
+   "detail": "1 of 1 rows have a cut of 0.1 s or longer with sound in it (silent or empty: none)"
+  },
+  {
+   "name": "the scene's check, each cut is placed in silence",
+   "pass": true,
+   "detail": "0 of 0 cuts between two rows fall in a silence (more than 40 dB under the scene's own peak, in slices of 0.01 s); no silence was found: none; the shortest silence that was cut in is NaN s; a file that starts or ends on sound: none"
+  },
+  {
+   "name": "the scene's check, no word is clipped",
+   "pass": true,
+   "detail": "kit/addenda/009, section 3: every cut starts and ends in measured silence and what the cuts leave out is silence; the words heard in each cut file decide the rest, and the service's letters no longer pass or fail a cut. by the timing data every word of 1 of 1 rows lies inside the row's own cut, from the start of its first letter to the end of its last (a letter or digit more than 0.02 s outside its cut: none; punctuation marks are not counted, because the timing data hands the silence after a word to its full stop); each cut is the wider of the two measures, sound by level and words by the timing data, and stops in the silence between its words and those of the rows beside it (rows whose words touch the next row's by the timing data, so that the boundary was placed by level alone: none); the loudest sound the cuts leave out is 78.3 dB under the scene's loudest slice and must be more than 40 dB under it (rows with louder left out: none); and no file starts or ends on sound (none)"
+  },
+  {
+   "name": "the scene's check, the timing data covers the words that are said",
+   "pass": true,
+   "detail": "A FLAG, it fails nothing by itself (kit/addenda/009, sections 3 and 4): 0 of 0 spoken characters of the sent text carry a start and an end time (rows with one that has none: none); rows whose times run backwards: none; rows with a letter or digit timed outside the scene's 3.440 s: none; rows where only a punctuation mark is timed outside it, which is no failure because the timing data hands the silence after a word to its mark (Decision B30; kit/addenda/004, section 4): none; rows where the timing data holds characters that were not sent: none"
+  },
+  {
+   "name": "the scene's check, each row is in its own speaker's voice",
+   "pass": true,
+   "detail": "the answer's segments name the voice that was asked for on 1 of 1 rows (another voice named: none)"
+  },
+  {
+   "name": "the scene's check, each boundary lies in a measured silence found by the words heard",
+   "pass": true,
+   "detail": "0 of 0 boundaries lie in a measured silence between the last heard word of one row and the first heard word of the next (no measured silence there, a fault of the scene: none); placed without proof by words, both rows to listen to first: none"
+  },
+  {
+   "name": "the scene's check, no bracketed direction is spoken aloud, as far as timing can tell",
+   "pass": true,
+   "detail": "A FLAG, it fails nothing by itself (kit/addenda/009, section 4): the words heard in each cut file say whether a direction is spoken; before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (15): ; read aloud by this measure: none; cannot be told by timing (the line opens with a wordless sound): none. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears"
+  },
+  {
+   "name": "the scene's check, each file written holds its cut",
+   "pass": true,
+   "detail": "1 of 1 files, read back from disk, have their cut's length and a loudest sample within 1 dB of the scene's over the same stretch, and none is under the silence line (-40.0 dB: 40 dB under the scene's peak) where the scene is not (C6.21 -0.0 dB against -0.0 dB); files that do not: none"
+  },
+  {
+   "name": "the scene's check, the words heard in each cut file are the row's own words (speech-to-text, two hearings)",
+   "pass": true,
+   "detail": "STATED by a tool (faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; small.en then medium.en); the scene's words were placed by small.en, which heard 0 of the rows' 0 words in order. 1 of 1 cut files are heard as their row's words (or, a wordless row, with no word of a row beside it). A fault by both hearings: none. Not failed, to listen to first: none."
+  },
+  {
+   "name": "mark 1, laugh: one unbroken run",
+   "pass": false,
+   "detail": "the longest unbroken run is 0.62 s (at least 0.8 s asked); 6 runs: 0.13 to 0.74 s (0.61 s); 0.92 to 1.08 s (0.16 s); 1.24 to 1.86 s (0.62 s); 2.01 to 2.15 s (0.14 s); 2.31 to 2.45 s (0.14 s); 2.60 to 3.10 s (0.50 s); counted in slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined"
+  },
+  {
+   "name": "mark 2, laugh: no silence inside",
+   "pass": true,
+   "detail": "the widest silence between the first and the last sound is 0.18 s (under 0.3 s asked); the silences: 0.18, 0.16, 0.15, 0.16, 0.15 s"
+  },
+  {
+   "name": "mark 3, laugh: length",
+   "pass": true,
+   "detail": "the cut is 3.290 s long (at least 1.2 s and no longer than 4 s asked)"
+  },
+  {
+   "name": "mark 4, laugh: no word heard",
+   "pass": true,
+   "detail": "small.en heard \"HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA\"; medium.en heard \"Ha ha ha ha ha ha ha!\". No word of the direction, of the row before or of the words cut away is heard; only laugh syllables or nothing. STATED by a tool, not a hearing"
+  },
+  {
+   "name": "mark 5, laugh: peak and loudness",
+   "pass": true,
+   "detail": "true peak 0.1 dB, turned down by 1.1 dB to ship at or under -1 dB (the rule of every voice cut: `ship` holds mix.truePeakMaxDb); loudness -14.0 LUFS, which the game brings to mix.voiceLufs by the list's number; loudest sample -0.0 dB; 0 runs at full scale. The shipped files are measured again by `ship` and read back"
+  },
+  {
+   "name": "the stop-start check (the kit's burst counter; the lead's mail B612 (2))",
+   "pass": false,
+   "detail": "6 bursts of 0.61, 0.16, 0.62, 0.14, 0.14, 0.5 s with silences of 0.18, 0.16, 0.15, 0.16, 0.15 s between them; named by: d"
+  }
+ ],
+ "checksPass": false,
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "each": [
+   {
+    "model": "small.en",
+    "heard": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA"
+   },
+   {
+    "model": "medium.en",
+    "heard": "Ha ha ha ha ha ha ha!"
+   }
+  ],
+  "scene": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA",
+  "note": "STATED by a tool, not a hearing"
+ },
+ "bursts": {
+  "count": 6,
+  "lengths": [
+   0.61,
+   0.16,
+   0.62,
+   0.14,
+   0.14,
+   0.5
+  ],
+  "gaps": [
+   0.18,
+   0.16,
+   0.15,
+   0.16,
+   0.15
+  ],
+  "widest": 0.18,
+  "namedStopStart": true,
+  "by": [
+   "d"
+  ]
+ },
+ "syllables": {
+  "pulses": 8,
+  "syllables": 8,
+  "topsInEach": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "byFirstTop": {
+   "steps": [
+    0.25,
+    0.35,
+    0.51,
+    0.3,
+    0.29,
+    0.3,
+    0.45
+   ],
+   "median": 0.3,
+   "least": 0.25,
+   "most": 0.51,
+   "inFirst": 7,
+   "aSecondInFirst": 3.5,
+   "mostInFirst": 0.51
+  },
+  "byHighestTop": {
+   "steps": [
+    0.25,
+    0.35,
+    0.51,
+    0.3,
+    0.29,
+    0.3,
+    0.45
+   ],
+   "median": 0.3,
+   "least": 0.25,
+   "most": 0.51,
+   "inFirst": 7,
+   "aSecondInFirst": 3.5,
+   "mostInFirst": 0.51
+  },
+  "quietShare": 50,
+  "by": "the lead's mails B874 (2) and B884 (1), Dec 5, 2026",
+  "note": "MEASURED from the file; a description, not a gate: nothing here calls a sound a laugh or keeps a file in or out of the game."
+ },
+ "pulses": [
+  {
+   "start": 0.14,
+   "peak": 0.43,
+   "end": 0.47,
+   "level": -10.1,
+   "underLoudest": 2.2
+  },
+  {
+   "start": 0.47,
+   "peak": 0.68,
+   "end": 0.75,
+   "level": -10.2,
+   "underLoudest": 2.3
+  },
+  {
+   "start": 0.91,
+   "peak": 1.03,
+   "end": 1.08,
+   "level": -9,
+   "underLoudest": 1.1
+  },
+  {
+   "start": 1.23,
+   "peak": 1.54,
+   "end": 1.59,
+   "level": -7.9,
+   "underLoudest": 0
+  },
+  {
+   "start": 1.73,
+   "peak": 1.84,
+   "end": 1.87,
+   "level": -10.8,
+   "underLoudest": 2.9
+  },
+  {
+   "start": 2.01,
+   "peak": 2.13,
+   "end": 2.15,
+   "level": -11.7,
+   "underLoudest": 3.8
+  },
+  {
+   "start": 2.3,
+   "peak": 2.43,
+   "end": 2.46,
+   "level": -13.8,
+   "underLoudest": 5.9
+  },
+  {
+   "start": 2.59,
+   "peak": 2.88,
+   "end": 3.09,
+   "level": -18.4,
+   "underLoudest": 10.5
+  }
+ ],
+ "pulsesBy": {
+  "how": "slices of 10 ms by RMS, evened over 3 slices; a slice sounds within 25 dB of the loudest; two tops are two pulses where the level between them falls 6 dB or more under the lower top (pipeline/sound/lib/laugh.mjs, laughPulses)",
+  "times": "seconds from the start of this file, to 10 ms: where the pulse starts, where it is loudest (peak), where it ends",
+  "level": "the pulse's loudest evened slice, RMS, in dB against full scale, read on the cut before the ship's level (the shipped file is lower by the ship's gain, the same for every pulse); underLoudest is how far that is under the loudest pulse of this file, and holds at any gain",
+  "note": "MEASURED from the cut. The row has no word, so this is what a face can wear (the lead's mail B511, Dec 5, 2026). Whether each pulse is heard as a beat of the laugh is UNKNOWN: nobody has heard it."
+ }
+}

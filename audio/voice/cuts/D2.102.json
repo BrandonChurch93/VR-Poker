@@ -1,0 +1,301 @@
+{
+ "id": "D2.102",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D2.m05",
+ "take": "rest.D2.m05.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[curious in spite of himself] What happened to him?",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+  "start": 6.63,
+  "end": 7.74
+ },
+ "seconds": 1.11,
+ "words": {
+  "start": -0.23,
+  "end": 0.656
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.121
+  },
+  {
+   "c": "W",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": "h",
+   "start": 0.141,
+   "end": 0.202
+  },
+  {
+   "c": "a",
+   "start": 0.202,
+   "end": 0.242
+  },
+  {
+   "c": "t",
+   "start": 0.242,
+   "end": 0.262
+  },
+  {
+   "c": " ",
+   "start": 0.262,
+   "end": 0.323
+  },
+  {
+   "c": "h",
+   "start": 0.323,
+   "end": 0.404
+  },
+  {
+   "c": "a",
+   "start": 0.404,
+   "end": 0.424
+  },
+  {
+   "c": "p",
+   "start": 0.424,
+   "end": 0.505
+  },
+  {
+   "c": "p",
+   "start": 0.505,
+   "end": 0.545
+  },
+  {
+   "c": "e",
+   "start": 0.545,
+   "end": 0.565
+  },
+  {
+   "c": "n",
+   "start": 0.565,
+   "end": 0.605
+  },
+  {
+   "c": "e",
+   "start": 0.605,
+   "end": 0.626
+  },
+  {
+   "c": "d",
+   "start": 0.626,
+   "end": 0.646
+  },
+  {
+   "c": " ",
+   "start": 0.646,
+   "end": 0.706
+  },
+  {
+   "c": "t",
+   "start": 0.706,
+   "end": 0.747
+  },
+  {
+   "c": "o",
+   "start": 0.747,
+   "end": 0.787
+  },
+  {
+   "c": " ",
+   "start": 0.787,
+   "end": 0.868
+  },
+  {
+   "c": "h",
+   "start": 0.868,
+   "end": 0.908
+  },
+  {
+   "c": "i",
+   "start": 0.908,
+   "end": 0.928
+  },
+  {
+   "c": "m",
+   "start": 0.928,
+   "end": 0.949
+  },
+  {
+   "c": "?",
+   "start": 0.949,
+   "end": 0.949
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "What",
+   "start": 0.121,
+   "end": 0.262
+  },
+  {
+   "w": "happened",
+   "start": 0.323,
+   "end": 0.646
+  },
+  {
+   "w": "to",
+   "start": 0.706,
+   "end": 0.787
+  },
+  {
+   "w": "him?",
+   "start": 0.868,
+   "end": 0.949
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "aecbd606d0791ccc",
+  "sound": {
+   "from": 0.03,
+   "to": 0.99
+  },
+  "firstWordAfterSound": 0.091,
+  "movedBy": {
+   "start": {
+    "w": "What",
+    "by": 0.351,
+    "timing": -0.23,
+    "tool": 0.121
+   },
+   "end": {
+    "w": "What",
+    "by": 0.332,
+    "timing": -0.07,
+    "tool": 0.262
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "What"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.241,
+   "end": -0.23
+  },
+  {
+   "c": "W",
+   "start": -0.23,
+   "end": -0.19
+  },
+  {
+   "c": "h",
+   "start": -0.19,
+   "end": -0.15
+  },
+  {
+   "c": "a",
+   "start": -0.15,
+   "end": -0.11
+  },
+  {
+   "c": "t",
+   "start": -0.11,
+   "end": -0.07
+  },
+  {
+   "c": " ",
+   "start": -0.07,
+   "end": 0.01
+  },
+  {
+   "c": "h",
+   "start": 0.01,
+   "end": 0.09
+  },
+  {
+   "c": "a",
+   "start": 0.09,
+   "end": 0.117
+  },
+  {
+   "c": "p",
+   "start": 0.117,
+   "end": 0.143
+  },
+  {
+   "c": "p",
+   "start": 0.143,
+   "end": 0.17
+  },
+  {
+   "c": "e",
+   "start": 0.17,
+   "end": 0.21
+  },
+  {
+   "c": "n",
+   "start": 0.21,
+   "end": 0.25
+  },
+  {
+   "c": "e",
+   "start": 0.25,
+   "end": 0.29
+  },
+  {
+   "c": "d",
+   "start": 0.29,
+   "end": 0.33
+  },
+  {
+   "c": " ",
+   "start": 0.33,
+   "end": 0.41
+  },
+  {
+   "c": "t",
+   "start": 0.41,
+   "end": 0.45
+  },
+  {
+   "c": "o",
+   "start": 0.45,
+   "end": 0.49
+  },
+  {
+   "c": " ",
+   "start": 0.49,
+   "end": 0.57
+  },
+  {
+   "c": "h",
+   "start": 0.57,
+   "end": 0.597
+  },
+  {
+   "c": "i",
+   "start": 0.597,
+   "end": 0.623
+  },
+  {
+   "c": "m",
+   "start": 0.623,
+   "end": 0.65
+  },
+  {
+   "c": "?",
+   "start": 0.65,
+   "end": 0.656
+  }
+ ]
+}

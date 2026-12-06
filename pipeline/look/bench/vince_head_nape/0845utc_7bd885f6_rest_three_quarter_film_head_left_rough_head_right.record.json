@@ -1,0 +1,75 @@
+{
+ "renderedFrom": {
+  "commit": "7bd885f67fc9423797410f16c18aa132aed5da3a",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 32 samples"
+ },
+ "filmBytes": 9152616,
+ "roughBytes": 2407024,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image, so the wet iris mirrors the small lamp only; a setting of the proof's light, nothing in the eye",
+ "light": "the front setting of the proof lamp",
+ "tier": "film left, rough right",
+ "frame": {
+  "view": "threequarter",
+  "centreM": [
+   0.0,
+   0.02,
+   -0.045
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0.62,
+   -0.78,
+   0.06
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 374.4748789169633,
+  "samples": 32,
+  "lampWattsShare": 1.0
+ },
+ "frameRough": {
+  "view": "threequarter",
+  "centreM": [
+   0.0,
+   0.02,
+   -0.045
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0.62,
+   -0.78,
+   0.06
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 374.4748789169633,
+  "samples": 32,
+  "lampWattsShare": 1.0
+ },
+ "picture": "0845utc_7bd885f6_rest_three_quarter_film_head_left_rough_head_right.png"
+}

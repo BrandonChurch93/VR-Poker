@@ -9,7 +9,7 @@ import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
-import { frameOf, poseOf } from "../../sal/puppet/pose";
+import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
@@ -286,7 +286,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
       const forward = _a.set(0, 0, 1).applyQuaternion(_want).toArray();
       const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
-      const told = poseOf(s, tick, world.seed, DONNIE, c);
+      const told = faceBodyOf(s, tick, world.seed, DONNIE, c, man.stepped);
       let eyeHalfM: number | undefined;
       const read = (): Face =>
         faceAt({

@@ -1,0 +1,41 @@
+{
+ "renderedFrom": {
+  "commit": "85ebf8ebc0c9bf4dd2e2971996619727fa7a07c6",
+  "changes": 0,
+  "how": "export_head.py render, Cycles on CPU, 32 samples, six stills in two processes (A, C, E in one; B, D, F in the other), started after the commit from a tree with 0 changed tracked files; blind_pack.py pack wrote A to G, J and key.json. Both head files are those of 2a01806db5f5df5f0c2d00ca11076ab402cafc81, byte for byte; this commit changed blind_pack.py alone"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2899432,
+ "filmSha256": "1b53d4326aa5e68fb3bb9cd220327bb56af5b6a71bf05b794e197ff074781fb8",
+ "roughSha256": "92a05200ba92e691de620e1fd4e37f301d15d41828b51c6fe27b734711d45649",
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image; a setting of the proof's light, nothing in the eye and not a mend of it",
+ "bodyMirrored": "false (vince.json proofs.bodyMirrored, lead's B580 (2)): in the stills the body is left out of every mirror image",
+ "light": {
+  "A.png, C.png, D.png, E.png, F.jpg, G.jpg, J.jpg": "the front setting of the proof lamp (proofs.lamp), F2 the judge (B415)",
+  "B.png": "the side setting: the lamp at 0.55 of its watts (proofs.lampSide), for pairs against P2 only (B415)",
+  "H.jpg, I.jpg": "the game's room, lamp on"
+ },
+ "pictures": {
+  "A.png": "rest, front: F2's tile left, the film head right",
+  "B.png": "rest, side: P2's tile left, the film head right",
+  "C.png": "laugh, front: F2's tile left, the film head right",
+  "D.png": "scowl, front: F2's tile left, the film head right",
+  "E.png": "side-eye, front: F2's tile left, the film head right",
+  "F.jpg": "rest, three-quarter: the film head alone, no tile",
+  "G.jpg": "the eyes of A.png at 3x: tile above, head below",
+  "H.jpg": "the rough head on his body in the game's scene from the seat at 3x, rest (H.record.json)",
+  "I.jpg": "the same at the laugh's peak, head back (I.record.json)",
+  "J.jpg": "the mouth of C.png at 3x: tile above, head below"
+ },
+ "notMetAndSaidWithThePack": [
+  "B665: the brow's tail from the side. MEASURED at 3a617fdb: the tail lies 5.9 and 7.3 mm over P2's behind the peak; asked 6 to 7 mm lower; not attempted for this pack: lowering it takes the tail off F2's front line, and B415 gives everything measured from the front to F2. NOT MET.",
+  "B422: the forehead's right over left (1.180 against the tile's 1.042, MEASURED at 7aed5d20) by form: not done before this pack. NOT MET, not measured again at this commit: UNKNOWN now.",
+  "B808: with a depth tie going to the front, one pixel of the film head is still a back first: at rest from [-0.3, 1.35, 0.55], a front of the head behind it (MEASURED on the film file of ff1cffb9, whose points are this commit's). The film tier's views from the seat and the four corners at x +0.30 with the head-alone pass were still being drawn when this pack was written: UNKNOWN until they are in.",
+  "B468: the iris ring's box against F2's inside 3 %: not measured at this commit: UNKNOWN.",
+  "The body under the head is the men's builder's and is not the subject of this pack.",
+  "The normal picture's bar at the laugh's peak: 9 in 10 of the skin's angle to film 4.95 against 4.5. NOT MET.",
+  "Under the jaw at the laugh's peak on rough: rms 4.94 against 4.47, step 21.7 against 16.8. NOT MET.",
+  "The hair's brightest 1 in 100 on rough from the seat: 69.0 against film's 87.0 at rest, 72.7 against 152.6 at the laugh's peak (MEASURED at 2a01806d); V1's 187.6 STATED by the light's owner."
+ ],
+ "key": "key.json"
+}

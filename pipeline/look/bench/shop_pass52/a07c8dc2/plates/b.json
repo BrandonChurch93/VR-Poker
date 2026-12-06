@@ -1,0 +1,76 @@
+{
+ "commit": "a07c8dc2bc442a44f062fec8a3b94cbbe52c06f5",
+ "what": "the house card at 3x, from the seat",
+ "tier": "rough",
+ "preset": "shop.lighter",
+ "seed": 1987,
+ "takeSha256": "fe67452131d7140c404cc1bfb295555f5df9bb8b6ffe9e8601c2527912f58daa",
+ "bought": [
+  "lighter",
+  "glass",
+  "whiskey_bottle",
+  "peanuts",
+  "hairspray",
+  "beer",
+  "ball",
+  "quarters",
+  "camera"
+ ],
+ "ninthBoughtAtTick": 2610,
+ "againAtTick": 3110,
+ "lastTick": 3318,
+ "mostStandingOnAnyTick": 8,
+ "ticksPerFrame": 2,
+ "times": 3,
+ "fovDegrees": 26.27556255681157,
+ "pictures": [
+  {
+   "file": "b_c700.jpg",
+   "frame": 1655,
+   "tick": 3310,
+   "ticksAfterTheNinthsPress": 700,
+   "shop": {
+    "tick": 3111,
+    "orders": [
+     {
+      "uid": "bought.9",
+      "item": "camera",
+      "tick": 2610
+     },
+     {
+      "uid": "bought.10",
+      "item": "camera",
+      "tick": 3110
+     }
+    ],
+    "full": [],
+    "cardDollars": 20,
+    "bought": [
+     "bought.1:lighter",
+     "bought.2:glass",
+     "bought.3:whiskey_bottle",
+     "bought.4:peanuts",
+     "bought.5:hairspray",
+     "bought.6:beer",
+     "bought.7:ball",
+     "bought.8:quarters"
+    ],
+    "serve": null
+   },
+   "view": "free camera",
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     0,
+     0.766,
+     0.24
+    ],
+    "fov": 26.27556255681157
+   }
+  }
+ ]
+}

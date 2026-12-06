@@ -1,0 +1,38 @@
+{
+ "rough": {
+  "face_mean_luma_0_255": 91.6,
+  "face_median_luma_0_255": 100.0,
+  "face_mean_rgb": [
+   126.0,
+   86.0,
+   45.6
+  ],
+  "darkest_1pct_luma_where_the_hands_lie": 0.0,
+  "px_under_half_the_face_median_where_the_hands_lie": 1714,
+  "px_where_the_hands_lie": 15353,
+  "steepest_step_luma_a_px_99_9pct": 74.4,
+  "skin_ring_1_6_to_1_9_radii_median_luma": 81.2,
+  "hands_contrast_face_median_less_darkest_over_face_median": 1.0
+ },
+ "film": {
+  "face_mean_luma_0_255": 94.1,
+  "face_median_luma_0_255": 98.8,
+  "face_mean_rgb": [
+   129.5,
+   88.3,
+   47.0
+  ],
+  "darkest_1pct_luma_where_the_hands_lie": 51.6,
+  "px_under_half_the_face_median_where_the_hands_lie": 75,
+  "px_where_the_hands_lie": 12677,
+  "steepest_step_luma_a_px_99_9pct": 13.0,
+  "skin_ring_1_6_to_1_9_radii_median_luma": 77.8,
+  "hands_contrast_face_median_less_darkest_over_face_median": 0.478
+ },
+ "lens": {
+  "radiusM": 0.0015,
+  "focusM": 1.25,
+  "watch_from_the_eyes_m": 0.386,
+  "blur_disc_across_at_the_watch_mm": 2.07
+ }
+}

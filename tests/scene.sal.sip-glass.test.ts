@@ -11,12 +11,12 @@ import { emptyWorld, type Ctx, type FrameInfo, type Pose, type Stage } from "../
 import { faceAt } from "../src/faces/face";
 import { builtSal, builtState } from "../src/scenes/sal/built";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
+import { SIP_LIPS_WINDOWS, sipTiltForFill } from "../src/scenes/sal/built/sip";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
 import {
   SAL_SIP_GLASS_STEPS,
-  mostFillAt,
   salHoldsGlassAt,
   salSipGlassPose,
   salSipGlassRow,
@@ -24,6 +24,7 @@ import {
 } from "../src/scenes/table/glass";
 import { kindOf, qTurn } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
+import { levelLiquidOf } from "../src/scenes/table/level";
 import { START_FILL, setTable } from "../src/scenes/table/setup";
 
 const withPublicMen = async <T>(fn: () => Promise<T>): Promise<T> => {
@@ -101,6 +102,64 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
 
           let maxTiltRad = 0;
           let maxLiftY = 0;
+          let minRimToLipsMm = Infinity;
+          // B1071 / B1038 (2): measure rim-to-lips using the same lip-morph reader as holds.tool.ts.
+          const lipPairs: ReadonlyArray<{ upper: readonly string[]; lower: readonly string[] }> = [
+            { upper: ["mouthRollUpper"], lower: ["mouthRollLower"] },
+            { upper: ["mouthUpperUpLeft", "mouthUpperUpRight"], lower: ["mouthLowerDownLeft", "mouthLowerDownRight"] },
+          ];
+          const collectLipPts = (shapes: readonly string[]) => {
+            const all: { mesh: THREE.Mesh; i: number; far: number }[] = [];
+            const d = new THREE.Vector3();
+            for (const sk of man.head.skins) {
+              const mPos = sk.mesh.geometry.morphAttributes.position as THREE.BufferAttribute[] | undefined;
+              if (!mPos) continue;
+              const moves = shapes
+                .map((sh) => (sk.at[sh] === undefined ? undefined : mPos[sk.at[sh]!]))
+                .filter((m): m is THREE.BufferAttribute => m !== undefined);
+              if (moves.length === 0) continue;
+              for (let i = 0; i < moves[0]!.count; i++) {
+                let far = 0;
+                for (const m of moves) far = Math.max(far, d.fromBufferAttribute(m, i).length());
+                if (far > 0) all.push({ mesh: sk.mesh, i, far });
+              }
+            }
+            if (all.length === 0) return [];
+            const most = Math.max(...all.map((x) => x.far));
+            return all.filter((x) => x.far > most / 2);
+          };
+          let lipUpper: { mesh: THREE.Mesh; i: number }[] = [];
+          let lipLower: { mesh: THREE.Mesh; i: number }[] = [];
+          for (const pair of lipPairs) {
+            const u = collectLipPts(pair.upper);
+            const l = collectLipPts(pair.lower);
+            if (u.length > 0 && l.length > 0) {
+              lipUpper = u;
+              lipLower = l;
+              break;
+            }
+          }
+          const readLipsMouth = (): THREE.Vector3 => {
+            const fwd = new THREE.Vector3(0, 0, 1).transformDirection(man.head.root.matrixWorld).normalize();
+            const mean = (list: { mesh: THREE.Mesh; i: number }[]) => {
+              const sum = new THREE.Vector3();
+              const tmp = new THREE.Vector3();
+              for (const x of list) sum.add(x.mesh.getVertexPosition(x.i, tmp).applyMatrix4(x.mesh.matrixWorld));
+              return sum.multiplyScalar(1 / list.length);
+            };
+            const mouth = mean(lipUpper).add(mean(lipLower)).multiplyScalar(0.5);
+            let front = -Infinity;
+            const tmp = new THREE.Vector3();
+            for (const x of lipUpper) {
+              const f = x.mesh.getVertexPosition(x.i, tmp).applyMatrix4(x.mesh.matrixWorld).dot(fwd);
+              if (f > front) front = f;
+            }
+            for (const x of lipLower) {
+              const f = x.mesh.getVertexPosition(x.i, tmp).applyMatrix4(x.mesh.matrixWorld).dot(fwd);
+              if (f > front) front = f;
+            }
+            return mouth.addScaledVector(fwd, front - mouth.dot(fwd));
+          };
 
           for (let s = 0; s < clip.steps; s++) {
             const shown = man.drawAt(world, s * 4, { play: { name, step: s }, face: still });
@@ -123,12 +182,24 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
               expect(pose.q, `${tier} ${name}@${s} rest quaternion`).toEqual(rest.q);
             }
 
-            // Tilt and upright sanity (never spills past start fill, stays well upright)
+            // B893: tilt matches the fill-dependent sip angle without crossing the rim (`levelLiquidOf`)
             const tilt = tiltOf({ ...glassThing, p: pose.p, q: pose.q });
             maxTiltRad = Math.max(maxTiltRad, tilt);
             maxLiftY = Math.max(maxLiftY, pose.p[1] - rest.p[1]);
-            expect(tilt, `${tier} ${name}@${s} tilt < 45deg`).toBeLessThan((45 * Math.PI) / 180);
-            expect(mostFillAt(glassThing, tilt), `${tier} ${name}@${s} retains start fill`).toBeGreaterThan(START_FILL.glass);
+            const ll = levelLiquidOf(pose.p, pose.q, {
+              tall: gKind.size[1],
+              baseLift: 0.008,
+              radius: gRad * 0.78,
+              fill: START_FILL.glass,
+            });
+            expect(ll.crossesRim, `${tier} ${name}@${s} liquid does not cross rim`).toBe(false);
+            const win = SIP_LIPS_WINDOWS[name];
+            if (win && s >= win.holdStart && s <= win.holdEnd) {
+              expect(
+                Math.abs(ll.tilt - sipTiltForFill(START_FILL.glass)),
+                `${tier} ${name}@${s} B893 fill-angle tilt`,
+              ).toBeLessThan((1.5 * Math.PI) / 180);
+            }
 
             // Lowest point of glass cylinder never dips below the felt
             const axis = qTurn(pose.q, [0, 1, 0]);
@@ -142,10 +213,9 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
               expect(TABLE.feltRadius - outerR, `${tier} ${name}@${s} table rail clearance`).toBeGreaterThan(0.015);
             }
 
-            // Zero overlap with Sal's cigar
+            // Zero overlap with Sal's cigar (contact ~0.045 m; B893 rim-to-lips path keeps >= 60 mm center-to-tip)
             const tip = cigarTipNow(man.head, localTip);
-            // Pass 24 body + Pass 19 head cigarTip: min cigar-glass clearance during sip is 0.146 m (contact ~0.045 m).
-            expect(dist3(pose.p, tip), `${tier} ${name}@${s} cigar clearance`).toBeGreaterThan(0.13);
+            expect(dist3(pose.p, tip), `${tier} ${name}@${s} cigar clearance`).toBeGreaterThan(0.06);
 
             // Zero clipping through Sal's head/face/chin skin
             curM.compose(tp.set(pose.p[0], pose.p[1], pose.p[2]), tq.set(pose.q[0], pose.q[1], pose.q[2], pose.q[3]), ts);
@@ -158,8 +228,31 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
               const sdf = dr > 0 && dy > 0 ? Math.hypot(dr, dy) : Math.max(dr, dy);
               if (sdf < minHeadSDF) minHeadSDF = sdf;
             }
-            expect(minHeadSDF, `${tier} ${name}@${s} head skin clearance`).toBeGreaterThan(0.015);
+            // B893: rim reaches lips with zero penetration into head/face/nose/chin skin (minHeadSDF > +5 mm)
+            expect(minHeadSDF, `${tier} ${name}@${s} head skin clearance`).toBeGreaterThan(0.005);
+
+            // B1071 / B1038 (2): track nearest rim-to-lips distance at every carried step
+            if (lipUpper.length > 0 && lipLower.length > 0) {
+              const mouth = readLipsMouth();
+              const gq = new THREE.Quaternion(pose.q[0], pose.q[1], pose.q[2], pose.q[3]);
+              const gp = new THREE.Vector3(pose.p[0], pose.p[1], pose.p[2]);
+              for (let ri = 0; ri < 32; ri++) {
+                const ang = (ri / 32) * Math.PI * 2;
+                const rp = new THREE.Vector3(Math.cos(ang) * gRad, gHalfH, Math.sin(ang) * gRad)
+                  .applyQuaternion(gq)
+                  .add(gp);
+                const dMm = rp.distanceTo(mouth) * 1000;
+                if (dMm < minRimToLipsMm) minRimToLipsMm = dMm;
+              }
+            }
           }
+
+          // B1071 / B1038 (2): at the nearest tick of every whole sip, the rim is no farther from the
+          // point between Sal's lips than aec69cdb's 10.4 mm (fail-once on 71f1d5ba's 80.7-108.3 mm).
+          expect(
+            minRimToLipsMm,
+            `${tier} ${name} nearest rim-to-lips <= 10.4 mm (B1038 (2))`,
+          ).toBeLessThanOrEqual(10.4);
 
           // Confirms the glass genuinely lifts to Sal's mouth and tilts naturally to sip
           // Pass 24 body + Pass 19 head (mouth 4 cm lower): sip lifts the glass +0.243..0.255 m.
@@ -251,11 +344,11 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
       tableSystem.draw!(world, frame(tick));
       expect(dist3(readDrawnPos("every glass", "glass.Sal"), restP)).toBe(0);
 
-      // 2. Peak sip on sip.1@20, sip.2@32, sip.3@16: both glass and liquid lifted > 0.30 m above felt
+      // 2. Peak sip on sip.1@26, sip.2@40, sip.3@28: both glass and liquid lifted > 0.22 m above rest
       for (const [variant, step, totalSteps] of [
-        [0, 20, 60],
-        [1, 32, 72],
-        [2, 16, 42],
+        [0, 26, 63],
+        [1, 40, 75],
+        [2, 28, 58],
       ] as const) {
         world.men.Sal.action = "sip";
         world.men.Sal.variant = variant;
@@ -267,16 +360,16 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
         // (its top stays level in the room; src/scenes/table/level.ts), not a row of `every liquid`: its middle
         // is read there, and the row of `every liquid` is gone while the glass is carried.
         const liquidP = readCarriedLiquid("glass.Sal liquid");
-        // Pass 24 body + Pass 19 head (mouth 4 cm lower): sip lifts the glass +0.243..0.255 m.
+        // Pass 24 body + Pass 19 head + B893 rim-to-lips: sip lifts the glass well above rest.
         expect(glassP[1] - restP[1], `sip.${variant + 1}@${step} glass lifted`).toBeGreaterThan(0.22);
         expect(dist3(glassP, liquidP), `sip.${variant + 1}@${step} liquid inside glass`).toBeLessThan(0.03);
       }
 
-      // 3. Return to table on sip.1@42, sip.2@54, sip.3@25: glass back at exact table rest (0.00 mm)
+      // 3. Return to table on sip.1@45, sip.2@58, sip.3@44: glass back at exact table rest (0.00 mm)
       for (const [variant, backStep, totalSteps] of [
-        [0, 42, 60],
-        [1, 54, 72],
-        [2, 25, 42],
+        [0, 45, 63],
+        [1, 58, 75],
+        [2, 44, 58],
       ] as const) {
         world.men.Sal.action = "sip";
         world.men.Sal.variant = variant;

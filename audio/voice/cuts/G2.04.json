@@ -1,0 +1,551 @@
+{
+ "id": "G2.04",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.G2.m04",
+ "take": "rest.G2.m04.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[scandalized, loud] You're charging him for the beer? Uncle Sal!",
+ "scene": {
+  "file": "audio/voice/source/rest.G2.m04.take1.wav",
+  "start": 0,
+  "end": 3.275
+ },
+ "seconds": 3.275,
+ "words": {
+  "start": 0.151,
+  "end": 3.37
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "Y",
+   "start": 0.06,
+   "end": 0.1
+  },
+  {
+   "c": "o",
+   "start": 0.1,
+   "end": 0.121
+  },
+  {
+   "c": "u",
+   "start": 0.121,
+   "end": 0.181
+  },
+  {
+   "c": "'",
+   "start": 0.181,
+   "end": 0.221
+  },
+  {
+   "c": "r",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": "e",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": " ",
+   "start": 0.261,
+   "end": 0.382
+  },
+  {
+   "c": "c",
+   "start": 0.382,
+   "end": 0.402
+  },
+  {
+   "c": "h",
+   "start": 0.402,
+   "end": 0.563
+  },
+  {
+   "c": "a",
+   "start": 0.563,
+   "end": 0.583
+  },
+  {
+   "c": "r",
+   "start": 0.583,
+   "end": 0.643
+  },
+  {
+   "c": "g",
+   "start": 0.643,
+   "end": 0.723
+  },
+  {
+   "c": "i",
+   "start": 0.723,
+   "end": 0.743
+  },
+  {
+   "c": "n",
+   "start": 0.743,
+   "end": 0.784
+  },
+  {
+   "c": "g",
+   "start": 0.784,
+   "end": 0.804
+  },
+  {
+   "c": " ",
+   "start": 0.804,
+   "end": 0.864
+  },
+  {
+   "c": "h",
+   "start": 0.864,
+   "end": 0.904
+  },
+  {
+   "c": "i",
+   "start": 0.904,
+   "end": 0.924
+  },
+  {
+   "c": "m",
+   "start": 0.924,
+   "end": 0.964
+  },
+  {
+   "c": " ",
+   "start": 0.964,
+   "end": 1.025
+  },
+  {
+   "c": "f",
+   "start": 1.025,
+   "end": 1.085
+  },
+  {
+   "c": "o",
+   "start": 1.085,
+   "end": 1.105
+  },
+  {
+   "c": "r",
+   "start": 1.105,
+   "end": 1.125
+  },
+  {
+   "c": " ",
+   "start": 1.125,
+   "end": 1.185
+  },
+  {
+   "c": "t",
+   "start": 1.185,
+   "end": 1.206
+  },
+  {
+   "c": "h",
+   "start": 1.206,
+   "end": 1.246
+  },
+  {
+   "c": "e",
+   "start": 1.246,
+   "end": 1.266
+  },
+  {
+   "c": " ",
+   "start": 1.266,
+   "end": 1.386
+  },
+  {
+   "c": "b",
+   "start": 1.386,
+   "end": 1.527
+  },
+  {
+   "c": "e",
+   "start": 1.527,
+   "end": 1.627
+  },
+  {
+   "c": "e",
+   "start": 1.627,
+   "end": 1.648
+  },
+  {
+   "c": "r",
+   "start": 1.648,
+   "end": 1.688
+  },
+  {
+   "c": "?",
+   "start": 1.688,
+   "end": 1.688
+  },
+  {
+   "c": " ",
+   "start": 1.688,
+   "end": 2.23
+  },
+  {
+   "c": "U",
+   "start": 2.23,
+   "end": 2.25
+  },
+  {
+   "c": "n",
+   "start": 2.25,
+   "end": 2.311
+  },
+  {
+   "c": "c",
+   "start": 2.311,
+   "end": 2.411
+  },
+  {
+   "c": "l",
+   "start": 2.411,
+   "end": 2.451
+  },
+  {
+   "c": "e",
+   "start": 2.451,
+   "end": 2.471
+  },
+  {
+   "c": " ",
+   "start": 2.471,
+   "end": 2.592
+  },
+  {
+   "c": "S",
+   "start": 2.592,
+   "end": 3.074
+  },
+  {
+   "c": "a",
+   "start": 3.074,
+   "end": 3.134
+  },
+  {
+   "c": "l",
+   "start": 3.134,
+   "end": 3.154
+  },
+  {
+   "c": "!",
+   "start": 3.154,
+   "end": 3.154
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You're",
+   "start": 0.06,
+   "end": 0.261
+  },
+  {
+   "w": "charging",
+   "start": 0.382,
+   "end": 0.804
+  },
+  {
+   "w": "him",
+   "start": 0.864,
+   "end": 0.964
+  },
+  {
+   "w": "for",
+   "start": 1.025,
+   "end": 1.125
+  },
+  {
+   "w": "the",
+   "start": 1.185,
+   "end": 1.266
+  },
+  {
+   "w": "beer?",
+   "start": 1.386,
+   "end": 1.688
+  },
+  {
+   "w": "Uncle",
+   "start": 2.23,
+   "end": 2.471
+  },
+  {
+   "w": "Sal!",
+   "start": 2.592,
+   "end": 3.154
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "cf13c848962eb4b9",
+  "sound": {
+   "from": 0.03,
+   "to": 3.16
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "beer?",
+    "by": 0.174,
+    "timing": 1.56,
+    "tool": 1.386
+   },
+   "end": {
+    "w": "Sal!",
+    "by": 0.206,
+    "timing": 3.36,
+    "tool": 3.154
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Sal!"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.142,
+   "end": 0.151
+  },
+  {
+   "c": "Y",
+   "start": 0.151,
+   "end": 0.154
+  },
+  {
+   "c": "o",
+   "start": 0.154,
+   "end": 0.157
+  },
+  {
+   "c": "u",
+   "start": 0.157,
+   "end": 0.16
+  },
+  {
+   "c": "'",
+   "start": 0.16,
+   "end": 0.213
+  },
+  {
+   "c": "r",
+   "start": 0.213,
+   "end": 0.267
+  },
+  {
+   "c": "e",
+   "start": 0.267,
+   "end": 0.32
+  },
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "c",
+   "start": 0.4,
+   "end": 0.45
+  },
+  {
+   "c": "h",
+   "start": 0.45,
+   "end": 0.5
+  },
+  {
+   "c": "a",
+   "start": 0.5,
+   "end": 0.55
+  },
+  {
+   "c": "r",
+   "start": 0.55,
+   "end": 0.6
+  },
+  {
+   "c": "g",
+   "start": 0.6,
+   "end": 0.65
+  },
+  {
+   "c": "i",
+   "start": 0.65,
+   "end": 0.7
+  },
+  {
+   "c": "n",
+   "start": 0.7,
+   "end": 0.75
+  },
+  {
+   "c": "g",
+   "start": 0.75,
+   "end": 0.8
+  },
+  {
+   "c": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": "h",
+   "start": 0.88,
+   "end": 0.907
+  },
+  {
+   "c": "i",
+   "start": 0.907,
+   "end": 0.933
+  },
+  {
+   "c": "m",
+   "start": 0.933,
+   "end": 0.96
+  },
+  {
+   "c": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "c": "f",
+   "start": 1.04,
+   "end": 1.067
+  },
+  {
+   "c": "o",
+   "start": 1.067,
+   "end": 1.093
+  },
+  {
+   "c": "r",
+   "start": 1.093,
+   "end": 1.12
+  },
+  {
+   "c": " ",
+   "start": 1.12,
+   "end": 1.24
+  },
+  {
+   "c": "t",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "c": "h",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "c": "e",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "c": " ",
+   "start": 1.36,
+   "end": 1.56
+  },
+  {
+   "c": "b",
+   "start": 1.56,
+   "end": 1.61
+  },
+  {
+   "c": "e",
+   "start": 1.61,
+   "end": 1.66
+  },
+  {
+   "c": "e",
+   "start": 1.66,
+   "end": 1.71
+  },
+  {
+   "c": "r",
+   "start": 1.71,
+   "end": 1.76
+  },
+  {
+   "c": "?",
+   "start": 1.76,
+   "end": 1.96
+  },
+  {
+   "c": " ",
+   "start": 1.96,
+   "end": 2.16
+  },
+  {
+   "c": "U",
+   "start": 2.16,
+   "end": 2.213
+  },
+  {
+   "c": "n",
+   "start": 2.213,
+   "end": 2.267
+  },
+  {
+   "c": "c",
+   "start": 2.267,
+   "end": 2.32
+  },
+  {
+   "c": "l",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "c": "e",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "c": " ",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "c": "S",
+   "start": 2.56,
+   "end": 2.827
+  },
+  {
+   "c": "a",
+   "start": 2.827,
+   "end": 3.093
+  },
+  {
+   "c": "l",
+   "start": 3.093,
+   "end": 3.36
+  },
+  {
+   "c": "!",
+   "start": 3.36,
+   "end": 3.37
+  }
+ ]
+}

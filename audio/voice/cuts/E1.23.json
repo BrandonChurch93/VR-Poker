@@ -1,0 +1,253 @@
+{
+ "id": "E1.23",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E1.m02",
+ "take": "rest.E1.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[loud, opening the night] Alright, ante up!",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m02.take1.wav",
+  "start": 15.69,
+  "end": 17.02
+ },
+ "seconds": 1.33,
+ "words": {
+  "start": 0.436,
+  "end": 1.432
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "A",
+   "start": 0.081,
+   "end": 0.181
+  },
+  {
+   "c": "l",
+   "start": 0.181,
+   "end": 0.262
+  },
+  {
+   "c": "r",
+   "start": 0.262,
+   "end": 0.322
+  },
+  {
+   "c": "i",
+   "start": 0.322,
+   "end": 0.363
+  },
+  {
+   "c": "g",
+   "start": 0.363,
+   "end": 0.383
+  },
+  {
+   "c": "h",
+   "start": 0.383,
+   "end": 0.403
+  },
+  {
+   "c": "t",
+   "start": 0.403,
+   "end": 0.443
+  },
+  {
+   "c": ",",
+   "start": 0.443,
+   "end": 0.443
+  },
+  {
+   "c": " ",
+   "start": 0.443,
+   "end": 0.725
+  },
+  {
+   "c": "a",
+   "start": 0.725,
+   "end": 0.746
+  },
+  {
+   "c": "n",
+   "start": 0.746,
+   "end": 0.826
+  },
+  {
+   "c": "t",
+   "start": 0.826,
+   "end": 0.887
+  },
+  {
+   "c": "e",
+   "start": 0.887,
+   "end": 0.907
+  },
+  {
+   "c": " ",
+   "start": 0.907,
+   "end": 1.048
+  },
+  {
+   "c": "u",
+   "start": 1.048,
+   "end": 1.108
+  },
+  {
+   "c": "p",
+   "start": 1.108,
+   "end": 1.128
+  },
+  {
+   "c": "!",
+   "start": 1.128,
+   "end": 1.128
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Alright,",
+   "start": 0.081,
+   "end": 0.443
+  },
+  {
+   "w": "ante",
+   "start": 0.725,
+   "end": 0.907
+  },
+  {
+   "w": "up!",
+   "start": 1.048,
+   "end": 1.128
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f7c8e8248395284d",
+  "sound": {
+   "from": 0.03,
+   "to": 1.22
+  },
+  "firstWordAfterSound": 0.051,
+  "movedBy": {
+   "start": {
+    "w": "Alright,",
+    "by": 0.355,
+    "timing": 0.436,
+    "tool": 0.081
+   },
+   "end": {
+    "w": "up!",
+    "by": 0.064,
+    "timing": 1.192,
+    "tool": 1.128
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.399,
+   "end": 0.436
+  },
+  {
+   "c": "A",
+   "start": 0.436,
+   "end": 0.441
+  },
+  {
+   "c": "l",
+   "start": 0.441,
+   "end": 0.446
+  },
+  {
+   "c": "r",
+   "start": 0.446,
+   "end": 0.451
+  },
+  {
+   "c": "i",
+   "start": 0.451,
+   "end": 0.456
+  },
+  {
+   "c": "g",
+   "start": 0.456,
+   "end": 0.462
+  },
+  {
+   "c": "h",
+   "start": 0.462,
+   "end": 0.467
+  },
+  {
+   "c": "t",
+   "start": 0.467,
+   "end": 0.472
+  },
+  {
+   "c": ",",
+   "start": 0.472,
+   "end": 0.592
+  },
+  {
+   "c": " ",
+   "start": 0.592,
+   "end": 0.712
+  },
+  {
+   "c": "a",
+   "start": 0.712,
+   "end": 0.772
+  },
+  {
+   "c": "n",
+   "start": 0.772,
+   "end": 0.832
+  },
+  {
+   "c": "t",
+   "start": 0.832,
+   "end": 0.892
+  },
+  {
+   "c": "e",
+   "start": 0.892,
+   "end": 0.952
+  },
+  {
+   "c": " ",
+   "start": 0.952,
+   "end": 1.032
+  },
+  {
+   "c": "u",
+   "start": 1.032,
+   "end": 1.112
+  },
+  {
+   "c": "p",
+   "start": 1.112,
+   "end": 1.192
+  },
+  {
+   "c": "!",
+   "start": 1.192,
+   "end": 1.432
+  }
+ ]
+}

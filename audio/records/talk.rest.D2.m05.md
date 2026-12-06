@@ -70,3 +70,71 @@
   - D2.98: the row "Yeah? What kind?"; small.en heard "Yeah? What kind? That's the whole answer."; medium.en heard "Yeah? What kind? That's the whole answer." (both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended)
 - The timing that ships: checked against each file's own sound when the row is shipped (`kit/addenda/009`, section 4; `audio/records/TIMING.md`)
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Take 1, the second take (bought Dec 5, 2026, 8:27:20 AM MT; measured Dec 5, 2026, 8:27:55 AM MT)
+
+- Why this call: remake of take 1 of 1: failed check, the words heard in each cut file are the row's own words (speech-to-text, two hearings). The second take (the lead's mail B778, Dec 5, 2026): the kit's one remake of a scene with a fault, the whole scene (kit/11-TALK.md, section 7, B778 (1)) -- what is changed in what is sent: D2.99's tag was '[flat, that's the whole answer]' and is '[flat, curt]', D2.101's was '[flat, that was the name]' and is '[flat, matter-of-fact]', the lead's decision in the manager's place, the spoken words unchanged by a letter -- why it answers the miss: both hearings heard the clause of each tag spoken aloud, and the clause is no longer sent
+- Its place in the order when it was bought: 0.0271 plays in a night for each credit, by its most played row D2.97 (`pipeline/sound/rest/voice-plays-by-line.json`, the mean of the three kinds of night)
+- Tool: ElevenLabs Text to Dialogue with timestamps, `POST /v1/text-to-dialogue/with-timestamps`; settings: none sent (the service's own), output_format pcm_48000
+- Model: sent as `model_id` `eleven_v4`; named `eleven_v4` by the service's history item of the call (Eowol7KVKkgm65G6TRgI, found by the request id) (MEASURED)
+- Text as sent, one input a row:
+  - D2.97 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, out of nowhere] I had a dog once."
+  - D2.98 (Donnie, `WnFy9dfFzwMz87nythQR`, line): "[thrilled, careful not to scare him] Yeah? What kind?"
+  - D2.99 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, curt] Big."
+  - D2.100 (Donnie, `WnFy9dfFzwMz87nythQR`, line): "[gentle, coaxing] What was his name?"
+  - D2.101 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, matter-of-fact] Dog."
+  - D2.102 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[curious in spite of himself] What happened to him?"
+  - D2.103 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, a little quieter] He left."
+  - D2.104 (Donnie, `WnFy9dfFzwMz87nythQR`, line): "[confused, protesting] He left? Dogs don't leave."
+  - D2.105 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[dry, dead level] This one packed."
+  - D2.106 (Sal, `KYrdQDcRTyzpYpK3dMOX`, sound): "[a short surprised laugh] ..."
+  - D2.107 (Donnie, `WnFy9dfFzwMz87nythQR`, line): "[amazed, appealing to the others] Wait, was that a joke? Did Vince make a joke?"
+  - D2.108 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, instant] No."
+- Credits: planned 206, charged 205 by the API's character-cost header (the ledger's row of Dec 5, 2026, 8:27:20 AM MT); running total 18402 of 25000; this job 7233 of 7500. The account read 76584 before and 76584 after (a drop of 0).
+- Answer headers kept: date: Sat, 05 Dec 2026 15:27:19 GMT; request-id: 6G0yaWtZ5forIA09HPIK; history-item-id: Eowol7KVKkgm65G6TRgI; character-cost: 205; content-type: application/json; content-length: 2303862
+- Scene kept: `audio/voice/source/rest.D2.m05.take1.remake.wav` (1712684 bytes, sha256 662ad8b0703424b8); raw 16-bit PCM at 48000 Hz, read as 1 channel: 17.840 s that way, and the timing data's last moment is at 17.202 s (as two channels it would be 8.920 s); channel ratio 1.01 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1), which by itself says: UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it); the channel count of a scene is told from its timing data, not from the ratio. Timing data kept: `audio/voice/source/rest.D2.m05.take1.remake.json`
+- Measured: 17.840 s, 48000 Hz, 1 channel; loudest sample -0.5 dB; true peak -0.4 dB; loudness -20.2 LUFS
+- Rows matched to the timing data by the answer's voice_segments over its alignment; each row's characters: letter for letter
+- The cuts (seconds in the scene): 
+  - D2.97 (Vince): cut 0.080 to 1.550 (1.470 s); words 0.080 to 1.684; then a silence of 0.250 s, cut at 1.555; file `audio/voice/cuts/D2.97.wav`
+  - D2.98 (Donnie): cut 1.650 to 3.300 (1.650 s); words 1.760 to 3.138; then a silence of 0.290 s, cut at 3.325; file `audio/voice/cuts/D2.98.wav`
+  - D2.99 (Vince): cut 3.440 to 4.190 (0.750 s); words 3.280 to 4.015; then a silence of 0.360 s, cut at 4.250; file `audio/voice/cuts/D2.99.wav`
+  - D2.100 (Donnie): cut 4.400 to 5.530 (1.130 s); words 4.160 to 5.367; then a silence of 0.280 s, cut at 5.550; file `audio/voice/cuts/D2.100.wav`
+  - D2.101 (Vince): cut 5.660 to 6.430 (0.770 s); words 5.440 to 6.251; then a silence of 0.350 s, cut at 6.485; file `audio/voice/cuts/D2.101.wav`
+  - D2.102 (Sal): cut 6.630 to 7.740 (1.110 s); words 6.400 to 7.286; then a silence of 0.340 s, cut at 7.790; file `audio/voice/cuts/D2.102.wav`
+  - D2.103 (Vince): cut 7.930 to 8.785 (0.855 s); words 7.360 to 8.320; then a silence of 0.190 s, cut at 8.785; file `audio/voice/cuts/D2.103.wav`
+  - D2.104 (Donnie): cut 8.850 to 11.460 (2.610 s); words 8.536 to 10.968; then a silence of 0.260 s, cut at 11.470; file `audio/voice/cuts/D2.104.wav`
+  - D2.105 (Vince): cut 11.570 to 12.890 (1.320 s); words 11.040 to 12.360; then a silence of 0.180 s, cut at 12.890; file `audio/voice/cuts/D2.105.wav`
+  - D2.106 (Sal): cut 12.950 to 13.480 (0.530 s); no words (a wordless sound); then a silence of 0.340 s, cut at 13.530; file `audio/voice/cuts/D2.106.wav`
+  - D2.107 (Donnie): cut 13.670 to 17.070 (3.400 s); words 13.122 to 16.582; then a silence of 0.240 s, cut at 17.070; file `audio/voice/cuts/D2.107.wav`
+  - D2.108 (Vince): cut 17.160 to 17.760 (0.600 s); words 16.722 to 17.202; file `audio/voice/cuts/D2.108.wav`
+- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6):
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale
+  - PASS: not silent: the scene's loudest peak is -0.5 dB (not silent at or above -45 dB; kit/addenda/007, M13)
+  - PASS: every row has its own file with sound in it: 12 of 12 rows have a cut of 0.1 s or longer with sound in it (silent or empty: none)
+  - PASS: each cut is placed in silence: 11 of 11 cuts between two rows fall in a silence (more than 40 dB under the scene's own peak, in slices of 0.01 s); no silence was found: none; the shortest silence that was cut in is 0.180 s; a file that starts or ends on sound: none
+  - PASS: no word is clipped: kit/addenda/009, section 3: every cut starts and ends in measured silence and what the cuts leave out is silence; the words heard in each cut file decide the rest, and the service's letters no longer pass or fail a cut. by the timing data every word of 12 of 12 rows lies inside the row's own cut, from the start of its first letter to the end of its last (a letter or digit more than 0.02 s outside its cut: none; punctuation marks are not counted, because the timing data hands the silence after a word to its full stop); each cut is the wider of the two measures, sound by level and words by the timing data, and stops in the silence between its words and those of the rows beside it (rows whose words touch the next row's by the timing data, so that the boundary was placed by level alone: none); the loudest sound the cuts leave out is 51.9 dB under the scene's loudest slice and must be more than 40 dB under it (rows with louder left out: none); and no file starts or ends on sound (none)
+  - PASS: the timing data covers the words that are said: 150 of 150 spoken characters of the sent text carry a start and an end time (rows with one that has none: none); rows whose times run backwards: none; rows with a letter or digit timed outside the scene's 17.840 s: none; rows where only a punctuation mark is timed outside it, which is no failure because the timing data hands the silence after a word to its mark (Decision B30; kit/addenda/004, section 4): none; rows where the timing data holds characters that were not sent: none
+  - PASS: each row is in its own speaker's voice: the answer's segments name the voice that was asked for on 12 of 12 rows (another voice named: none)
+  - PASS: each boundary lies in a measured silence found by the words heard: 11 of 11 boundaries lie in a measured silence between the last heard word of one row and the first heard word of the next (no measured silence there, a fault of the scene: none); placed without proof by words, both rows to listen to first: none
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: A FLAG, it fails nothing by itself (kit/addenda/009, section 4): the words heard in each cut file say whether a direction is spoken; before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (15): D2.97 0.00 s against 1.47 s; D2.98 0.08 s against 2.40 s; D2.99 0.00 s against 0.80 s; D2.100 0.00 s against 1.13 s; D2.101 0.00 s against 1.47 s; D2.102 0.00 s against 1.93 s; D2.103 0.00 s against 1.60 s; D2.104 0.00 s against 1.47 s; D2.105 0.00 s against 1.13 s; D2.107 0.00 s against 2.20 s; D2.108 0.00 s against 1.00 s; read aloud by this measure: none; cannot be told by timing (the line opens with a wordless sound): none. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears
+  - PASS: each file written holds its cut: 12 of 12 files, read back from disk, have their cut's length and a loudest sample within 1 dB of the scene's over the same stretch, and none is under the silence line (-40.5 dB: 40 dB under the scene's peak) where the scene is not (D2.97 -2.2 dB against -2.2 dB; D2.98 -4.7 dB against -4.7 dB; D2.99 -2.0 dB against -2.0 dB; D2.100 -7.3 dB against -7.3 dB; D2.101 -4.3 dB against -4.3 dB; D2.102 -0.5 dB against -0.5 dB; D2.103 -3.6 dB against -3.6 dB; D2.104 -2.0 dB against -2.0 dB; D2.105 -2.8 dB against -2.8 dB; D2.106 -1.2 dB against -1.2 dB; D2.107 -0.7 dB against -0.7 dB; D2.108 -3.1 dB against -3.1 dB); files that do not: none
+  - PASS: the words heard in each cut file are the row's own words (speech-to-text, two hearings): STATED by a tool (faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; small.en then medium.en); the scene's words were placed by small.en, which heard 39 of the rows' 39 words in order. 12 of 12 cut files are heard as their row's words (or, a wordless row, with no word of a row beside it). A fault by both hearings: none. Not failed, to listen to first: none.
+  - PASS: a row with no word inside a scene is not stop-start (the lead's mails B597 and B612 (2), Dec 5, 2026): A FLAG for that row alone, it fails no other row of the scene: MEASURED on each cut: D2.106 (0.53 s) 1 burst of 0.18 s, no gap: not named, kept. A first sort and not a judgement of how a take sounds. UNKNOWN how any sounds
+- Rows that failed a check: none
+- KEPT under `audio/voice/cuts/` (16-bit WAV at the scene's own rate, a 5 ms fade at both ends placed in the silence): D2.97 (sha256 e3b0208c67897fbd), D2.98 (sha256 e67859998bf4eb25), D2.99 (sha256 35cd7b8696450db3), D2.100 (sha256 6fc311b9f3f5cd83), D2.101 (sha256 ed58e27d3b93fb73), D2.102 (sha256 aecbd606d0791ccc), D2.103 (sha256 4d5fa15adb3dbcb8), D2.104 (sha256 8c0355a2f85dbf19), D2.105 (sha256 e41e4b391cd78602), D2.106 (sha256 303a76bdce6130df), D2.107 (sha256 bc5df1c8501a05a1), D2.108 (sha256 b5077b1c910040e6)
+- How the cuts were placed: by the scene's measured silences, found by the words small.en heard on the scene (`kit/addenda/009`, section 3, M22), with no hand; the join before a wordless sound by the rule M81. The scene as heard (STATED by a tool): "I had a dog once. Yeah? What kind? Big. What was his name? Dog. What happened to him? He left. He left? Dogs don't leave? This one packed. Wait, was that a joke? Did Vince make a joke? No."
+  - after D2.97: the last measured silence before the next row's first word; silence 1.430 to 1.680
+  - after D2.98: the last measured silence before the next row's first word; silence 3.180 to 3.470
+  - after D2.99: the last measured silence before the next row's first word; silence 4.070 to 4.430
+  - after D2.100: the last measured silence before the next row's first word; silence 5.410 to 5.690
+  - after D2.101: the last measured silence before the next row's first word; silence 6.310 to 6.660
+  - after D2.102: the last measured silence before the next row's first word; silence 7.620 to 7.960
+  - after D2.103: the last measured silence before the next row's first word; silence 8.690 to 8.880
+  - after D2.104: the last measured silence before the next row's first word; silence 11.340 to 11.600
+  - after D2.105: the first measured silence after the last word of the row before (the next row opens with a wordless sound); silence 12.800 to 12.980
+  - after D2.106: the last measured silence of 0.2 s or more before the next row's first sound, by level (the row before is wordless; Decision B68); silence 13.360 to 13.700
+  - after D2.107: the last measured silence before the next row's first word; silence 16.950 to 17.190
+- Wrong words by a speech-to-text check (`kit/addenda/009`, section 5, M24; faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; small.en then medium.en; a tool's word, not a hearing): no fault; a line voiced alone that both hearings hear with the same other word: none; to listen to first: none
+- The timing that ships: checked against each file's own sound when the row is shipped (`kit/addenda/009`, section 4; `audio/records/TIMING.md`)
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)

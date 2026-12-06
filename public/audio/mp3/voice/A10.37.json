@@ -1,0 +1,243 @@
+{
+ "id": "A10.37",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A10.37",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A10.37.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[low, sulking] [grunts] Nobody talk to me for one hand.",
+ "scene": {
+  "file": "audio/voice/source/A10.37.take1.wav",
+  "start": 0.01,
+  "end": 3.59
+ },
+ "seconds": 3.58,
+ "words": {
+  "start": 1.43,
+  "end": 3.83
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.678,
+   "end": 0.806
+  },
+  {
+   "c": " ",
+   "start": 1.31,
+   "end": 1.43
+  },
+  {
+   "c": "N",
+   "start": 1.43,
+   "end": 1.497
+  },
+  {
+   "c": "o",
+   "start": 1.497,
+   "end": 1.563
+  },
+  {
+   "c": "b",
+   "start": 1.563,
+   "end": 1.63
+  },
+  {
+   "c": "o",
+   "start": 1.63,
+   "end": 1.697
+  },
+  {
+   "c": "d",
+   "start": 1.697,
+   "end": 1.763
+  },
+  {
+   "c": "y",
+   "start": 1.763,
+   "end": 1.83
+  },
+  {
+   "c": " ",
+   "start": 1.83,
+   "end": 1.91
+  },
+  {
+   "c": "t",
+   "start": 1.91,
+   "end": 1.97
+  },
+  {
+   "c": "a",
+   "start": 1.97,
+   "end": 2.03
+  },
+  {
+   "c": "l",
+   "start": 2.03,
+   "end": 2.09
+  },
+  {
+   "c": "k",
+   "start": 2.09,
+   "end": 2.15
+  },
+  {
+   "c": " ",
+   "start": 2.15,
+   "end": 2.23
+  },
+  {
+   "c": "t",
+   "start": 2.23,
+   "end": 2.27
+  },
+  {
+   "c": "o",
+   "start": 2.27,
+   "end": 2.31
+  },
+  {
+   "c": " ",
+   "start": 2.31,
+   "end": 2.39
+  },
+  {
+   "c": "m",
+   "start": 2.39,
+   "end": 2.43
+  },
+  {
+   "c": "e",
+   "start": 2.43,
+   "end": 2.47
+  },
+  {
+   "c": " ",
+   "start": 2.47,
+   "end": 2.59
+  },
+  {
+   "c": "f",
+   "start": 2.59,
+   "end": 2.63
+  },
+  {
+   "c": "o",
+   "start": 2.63,
+   "end": 2.67
+  },
+  {
+   "c": "r",
+   "start": 2.67,
+   "end": 2.71
+  },
+  {
+   "c": " ",
+   "start": 2.71,
+   "end": 2.79
+  },
+  {
+   "c": "o",
+   "start": 2.79,
+   "end": 2.843
+  },
+  {
+   "c": "n",
+   "start": 2.843,
+   "end": 2.897
+  },
+  {
+   "c": "e",
+   "start": 2.897,
+   "end": 2.95
+  },
+  {
+   "c": " ",
+   "start": 2.95,
+   "end": 3.03
+  },
+  {
+   "c": "h",
+   "start": 3.03,
+   "end": 3.13
+  },
+  {
+   "c": "a",
+   "start": 3.13,
+   "end": 3.23
+  },
+  {
+   "c": "n",
+   "start": 3.23,
+   "end": 3.33
+  },
+  {
+   "c": "d",
+   "start": 3.33,
+   "end": 3.43
+  },
+  {
+   "c": ".",
+   "start": 3.43,
+   "end": 3.83
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Nobody",
+   "start": 1.43,
+   "end": 1.83
+  },
+  {
+   "w": "talk",
+   "start": 1.91,
+   "end": 2.15
+  },
+  {
+   "w": "to",
+   "start": 2.23,
+   "end": 2.31
+  },
+  {
+   "w": "me",
+   "start": 2.39,
+   "end": 2.47
+  },
+  {
+   "w": "for",
+   "start": 2.59,
+   "end": 2.71
+  },
+  {
+   "w": "one",
+   "start": 2.79,
+   "end": 2.95
+  },
+  {
+   "w": "hand.",
+   "start": 3.03,
+   "end": 3.43
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2e222aad72ffc2e1",
+  "sound": {
+   "from": 0.03,
+   "to": 3.46
+  },
+  "firstWordAfterSound": 1.4
+ }
+}

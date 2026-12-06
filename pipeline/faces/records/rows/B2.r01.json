@@ -2,15 +2,15 @@
  "id": "B2.r01",
  "man": "Sal",
  "route": "pulses",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.37,
+ "frames": 83,
  "timing": {
-  "from": "silent",
+  "from": "pulses",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/B2.r01.json",
+  "sha": "d68316dc100f1eb1"
  },
  "lead": {
   "seconds": 0,
@@ -27,7 +27,7 @@
    "sound": "laugh",
    "size": 0.5,
    "from": 1,
-   "to": 71,
+   "to": 81,
    "pulses": 4
   }
  ],
@@ -41,5 +41,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B2.r01.wav"
 }

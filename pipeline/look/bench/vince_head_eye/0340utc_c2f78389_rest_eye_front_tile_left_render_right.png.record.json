@@ -1,0 +1,265 @@
+{
+ "made": "Dec 5, 2026, 03:40 UTC",
+ "agent": "vince_head_builder",
+ "commit": "c2f78389c759fb22ba818ac4e8c537cb24c56927",
+ "changes": "0",
+ "what": "columns 400 to 800, rows 300 to 480 of a 1200 x 896 frame, twice the size, nothing painted on: left F2's rest tile, right the rest preset of the head at this commit, 24 samples. The numbers are pipeline/heads/vince/eye_measure.py's on the two whole frames",
+ "light": "the proof's one wide lamp and even sky (vince.json proofs.lamp). For the wet eyeballs alone that lamp is split in two (export_head.py studio): one that lights them and is not mirrored, a small one that is only mirrored. Still open against F2's rest tile: forehead right over left 1.180 against the tile's 1.042; cheeks 1.09 and right jaw 0.91 of the tile's",
+ "tile": {
+  "box": [
+   "0",
+   "0",
+   "1200",
+   "896"
+  ],
+  "pupilsApartPx": 166.64,
+  "eyes": [
+   {
+    "openingWide": 0.4186,
+    "openingHigh": 0.147,
+    "irisWide": 0.2085,
+    "bagUnderEyeLine": 0.258,
+    "rimMeanSrgb": [
+     180.3,
+     128.7,
+     111.6
+    ],
+    "px": {
+     "opening": [
+      474.5,
+      377.0,
+      544.25,
+      403.0
+     ],
+     "iris": [
+      499.25,
+      377.0,
+      534.0,
+      399.0
+     ],
+     "high": 24.5,
+     "bagRow": 433.0,
+     "rimPixels": 6041
+    },
+    "whiteOutsideIris": 0.1485,
+    "whiteInsideIris": 0.0615,
+    "whiteMeanSrgb": [
+     189.3,
+     168.1,
+     155.7
+    ],
+    "irisMeanSrgb": [
+     36.8,
+     22.7,
+     20.3
+    ]
+   },
+   {
+    "openingWide": 0.4231,
+    "openingHigh": 0.1575,
+    "irisWide": 0.204,
+    "bagUnderEyeLine": 0.222,
+    "rimMeanSrgb": [
+     198.3,
+     141.6,
+     120.3
+    ],
+    "px": {
+     "opening": [
+      650.5,
+      374.75,
+      721.0,
+      406.25
+     ],
+     "iris": [
+      666.25,
+      374.75,
+      700.25,
+      397.5
+     ],
+     "high": 26.25,
+     "bagRow": 427.5,
+     "rimPixels": 6190
+    },
+    "whiteOutsideIris": 0.1245,
+    "whiteInsideIris": 0.0945,
+    "whiteMeanSrgb": [
+     207.4,
+     186.3,
+     171.6
+    ],
+    "irisMeanSrgb": [
+     53.6,
+     37.4,
+     34.3
+    ]
+   }
+  ],
+  "foreheadMeanSrgb": [
+   223.5,
+   180.4,
+   159.4
+  ],
+  "mean": {
+   "openingWide": 0.4208,
+   "openingHigh": 0.1522,
+   "irisWide": 0.2062,
+   "bagUnderEyeLine": 0.24,
+   "whiteOutsideIris": 0.1365,
+   "whiteInsideIris": 0.078,
+   "rimMeanSrgb": [
+    189.3,
+    135.1,
+    115.9
+   ],
+   "whiteMeanSrgb": [
+    198.4,
+    177.2,
+    163.6
+   ],
+   "irisMeanSrgb": [
+    45.2,
+    30.0,
+    27.3
+   ],
+   "rimOverForehead": [
+    0.847,
+    0.7489,
+    0.7271
+   ]
+  }
+ },
+ "render": {
+  "box": [
+   "1200",
+   "0",
+   "2400",
+   "896"
+  ],
+  "pupilsApartPx": 166.63,
+  "eyes": [
+   {
+    "openingWide": 0.4156,
+    "openingHigh": 0.1515,
+    "irisWide": 0.2056,
+    "bagUnderEyeLine": 0.2386,
+    "rimMeanSrgb": [
+     191.1,
+     130.0,
+     110.8
+    ],
+    "px": {
+     "opening": [
+      477.0,
+      377.5,
+      546.25,
+      403.5
+     ],
+     "iris": [
+      499.25,
+      377.5,
+      533.5,
+      403.25
+     ],
+     "high": 25.25,
+     "bagRow": 430.25,
+     "rimPixels": 6551
+    },
+    "whiteOutsideIris": 0.1335,
+    "whiteInsideIris": 0.0765,
+    "whiteMeanSrgb": [
+     186.7,
+     167.3,
+     154.4
+    ],
+    "irisMeanSrgb": [
+     35.1,
+     24.9,
+     22.7
+    ]
+   },
+   {
+    "openingWide": 0.4246,
+    "openingHigh": 0.15,
+    "irisWide": 0.2041,
+    "bagUnderEyeLine": 0.2371,
+    "rimMeanSrgb": [
+     225.6,
+     154.3,
+     131.9
+    ],
+    "px": {
+     "opening": [
+      652.75,
+      377.25,
+      723.5,
+      403.25
+     ],
+     "iris": [
+      666.0,
+      377.25,
+      700.0,
+      403.0
+     ],
+     "high": 25.0,
+     "bagRow": 429.75,
+     "rimPixels": 6534
+    },
+    "whiteOutsideIris": 0.141,
+    "whiteInsideIris": 0.0795,
+    "whiteMeanSrgb": [
+     211.0,
+     189.2,
+     174.5
+    ],
+    "irisMeanSrgb": [
+     38.6,
+     27.8,
+     25.5
+    ]
+   }
+  ],
+  "foreheadMeanSrgb": [
+   250.8,
+   192.4,
+   167.8
+  ],
+  "mean": {
+   "openingWide": 0.4201,
+   "openingHigh": 0.1507,
+   "irisWide": 0.2048,
+   "bagUnderEyeLine": 0.2378,
+   "whiteOutsideIris": 0.1372,
+   "whiteInsideIris": 0.078,
+   "rimMeanSrgb": [
+    208.3,
+    142.2,
+    121.3
+   ],
+   "whiteMeanSrgb": [
+    198.8,
+    178.2,
+    164.4
+   ],
+   "irisMeanSrgb": [
+    36.9,
+    26.4,
+    24.1
+   ],
+   "rimOverForehead": [
+    0.8305,
+    0.7391,
+    0.7229
+   ]
+  }
+ },
+ "sha256": "86dd0520282829a57500e19d3013ca1abecf80163ab79ace7fb3d494aaaca638",
+ "renderOverTilePercent": {
+  "openingWide": -0.2,
+  "openingHigh": -1.0,
+  "irisWide": -0.7,
+  "bagUnderEyeLine": -0.9,
+  "whiteOutsideIris": 0.5,
+  "whiteInsideIris": 0.0
+ }
+}

@@ -1,6 +1,8 @@
 // FETCHING PERFORMANCE FILES (browser). public/faces/<row id>.json and public/faces/index.json are
 // the pipeline's (pipeline/faces/FORMAT.md). A row with no file, or with a file this player cannot
 // read, is kept as null: it then plays with a resting mouth (CONTRACT, section 5).
+import { sound } from "../sound";
+import { readManifest, setFolder, type Manifest, type SetName } from "../sound/manifest";
 import { readLaughSound } from "./laugh-sound";
 import { readPerformance } from "./performance";
 import type { Performance } from "./types";
@@ -19,7 +21,69 @@ export interface Performances {
   missing: string[];
 }
 
+export interface LoadPerformanceOptions {
+  /** Shipped sound manifest; defaults to the page sound's loaded manifest or one cached fetch of `<base>/audio/manifest.json`. */
+  manifest?: Manifest | null;
+  /** Active sound set played by the page (`"first"` or `"second"`); defaults to `sound.started()?.set` then the manifest's first available set. */
+  set?: SetName | null;
+}
+
 const join = (url: string, file: string) => `${url.replace(/\/$/, "")}/${file}`;
+
+const manifestUrlFor = (facesUrl: string): string => {
+  const base = facesUrl.replace(/\/?faces\/?$/, "");
+  if (base) return `${base.replace(/\/$/, "")}/audio/manifest.json`;
+  return facesUrl.startsWith("/") ? "/audio/manifest.json" : "audio/manifest.json";
+};
+
+const manifestCache = new Map<string, Promise<Manifest | null>>();
+
+const fetchManifestOnce = (manifestUrl: string): Promise<Manifest | null> => {
+  const hit = manifestCache.get(manifestUrl);
+  if (hit) return hit;
+  const p = (async () => {
+    try {
+      const res = await fetch(manifestUrl);
+      if (!res.ok) return null;
+      return readManifest(await res.json()).manifest;
+    } catch {
+      return null;
+    }
+  })();
+  manifestCache.set(manifestUrl, p);
+  return p;
+};
+
+/** Clears the cached manifest fetch map (for tests). */
+export const clearManifestCache = (): void => {
+  manifestCache.clear();
+};
+
+const resolveManifestAndSet = async (
+  facesUrl: string,
+  options?: LoadPerformanceOptions,
+): Promise<{ manifest: Manifest | null; setName: SetName | null; manifestUrl: string }> => {
+  const manifestUrl = manifestUrlFor(facesUrl);
+  let manifest: Manifest | null = options && "manifest" in options ? (options.manifest ?? null) : null;
+  if (!(options && "manifest" in options)) {
+    const loaderManifest = sound.parts().loader?.manifest();
+    if (loaderManifest && Object.keys(loaderManifest.items).length > 0) {
+      manifest = loaderManifest;
+    } else {
+      manifest = await fetchManifestOnce(manifestUrl);
+    }
+  }
+  const requestedSet = options && "set" in options ? (options.set ?? null) : sound.started()?.set ?? null;
+  const setName: SetName | null =
+    requestedSet && manifest?.sets[requestedSet]
+      ? requestedSet
+      : manifest?.sets.first
+        ? "first"
+        : manifest?.sets.second
+          ? "second"
+          : null;
+  return { manifest, setName, manifestUrl };
+};
 
 /** The index of all rows, or null when it is not there yet. */
 export const loadFaceIndex = async (url: string): Promise<FaceIndex | null> => {
@@ -32,24 +96,28 @@ export const loadFaceIndex = async (url: string): Promise<FaceIndex | null> => {
   }
 };
 
-/** One row's performance, or null. For wordless rows, attaches `bursts` + `level30` when shipped beside the voice file (B613, B622). */
-export const loadPerformance = async (url: string, id: string): Promise<Performance | null> => {
+/**
+ * One row's performance, or null. For wordless rows, attaches `bursts` + `level30` when shipped
+ * beside the voice file (B613, B622) — asking only for ids held by `manifest.items` and only in
+ * the single set the page plays (B920 (2)).
+ */
+export const loadPerformance = async (url: string, id: string, options?: LoadPerformanceOptions): Promise<Performance | null> => {
   try {
     const answer = await fetch(join(url, `${id}.json`));
     if (!answer.ok) return null;
     const perf = readPerformance(await answer.json());
     if (!perf) return null;
     if (perf.words.length === 0 || id.startsWith("F1.") || id.includes(".r") || id === "C6.21") {
-      const base = url.replace(/\/?faces\/?$/, "");
-      for (const fmt of ["opus", "mp3"]) {
+      const { manifest, setName, manifestUrl } = await resolveManifestAndSet(url, options);
+      const item = manifest?.items[id];
+      const set = setName && manifest ? manifest.sets[setName] : undefined;
+      const file = item?.pieces[0]?.file;
+      if (item && set && file) {
         try {
-          const sa = await fetch(`${base}/audio/${fmt}/voice/${id}.json`);
+          const sa = await fetch(`${setFolder(set, manifestUrl)}/${file}.json`);
           if (sa.ok) {
             const ls = readLaughSound(await sa.json());
-            if (ls) {
-              perf.sound = ls;
-              break;
-            }
+            if (ls) perf.sound = ls;
           }
         } catch {
           // optional sidecar
@@ -63,9 +131,17 @@ export const loadPerformance = async (url: string, id: string): Promise<Performa
 };
 
 /** Fetches the performances of the rows a scene may say (`url` is the folder: "<base>faces"). */
-export const loadPerformances = async (options: { url: string; ids: readonly string[] }): Promise<Performances> => {
+export const loadPerformances = async (options: {
+  url: string;
+  ids: readonly string[];
+  manifest?: Manifest | null;
+  set?: SetName | null;
+}): Promise<Performances> => {
   const held = new Map<string, Performance | null>();
-  await Promise.all([...new Set(options.ids)].map(async (id) => held.set(id, await loadPerformance(options.url, id))));
+  const perfOpts: LoadPerformanceOptions = {};
+  if ("manifest" in options) perfOpts.manifest = options.manifest;
+  if ("set" in options) perfOpts.set = options.set;
+  await Promise.all([...new Set(options.ids)].map(async (id) => held.set(id, await loadPerformance(options.url, id, perfOpts))));
   return {
     get: (id) => (id ? (held.get(id) ?? null) : null),
     missing: [...held.entries()].filter(([, p]) => p === null).map(([id]) => id),

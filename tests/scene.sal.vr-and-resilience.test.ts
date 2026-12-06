@@ -220,8 +220,39 @@ describe("Call 261: 360-Degree VR Skinned-Mesh Frustum-Culling & NaN/Infinity In
 
         expect(skinnedCount, `${tier} skinned mesh count`).toBeGreaterThanOrEqual(tier === "rough" ? 2 : 10);
         expect(morphCount, `${tier} morph-target head mesh count`).toBeGreaterThanOrEqual(1);
-        // Ruling (c): Pass 19 Step 1 head (efec0f75) has 8 rigid eye+cigar mesh primitives.
-        expect(rigidCount, `${tier} rigid eye+cigar mesh count`).toBeGreaterThanOrEqual(8);
+        // B1220 (2): each eyeball is its own node that gaze turns, and the cigar is its own node carried by jaw clench.
+        expect(rigidCount, `${tier} rigid eye+cigar mesh count`).toBeGreaterThanOrEqual(3);
+        const eyeL = man.head.eyes.left;
+        const eyeR = man.head.eyes.right;
+        const cigarNode = man.head.own?.node ?? null;
+        expect(eyeL, `${tier} left eyeball node`).toBeTruthy();
+        expect(eyeR, `${tier} right eyeball node`).toBeTruthy();
+        expect(cigarNode, `${tier} cigar node`).toBeTruthy();
+        expect(eyeL, `${tier} distinct eyeballs`).not.toBe(eyeR);
+        expect(cigarNode, `${tier} cigar distinct from eyes`).not.toBe(eyeL);
+        expect(cigarNode, `${tier} cigar distinct from eyes`).not.toBe(eyeR);
+        const baseFace = structuredClone(man.drawAt(world, 0).face);
+        baseFace.head = { yaw: 0, pitch: 0, roll: 0 };
+        baseFace.eyes = { left: { yaw: 0, pitch: 0 }, right: { yaw: 0, pitch: 0 } };
+        baseFace.shapes = {};
+        man.drawAt(world, 0, { face: baseFace });
+        man.root.updateMatrixWorld(true);
+        const qL0 = eyeL!.quaternion.clone();
+        const qR0 = eyeR!.quaternion.clone();
+        const pC0 = new THREE.Vector3();
+        cigarNode!.getWorldPosition(pC0);
+        const gazeFace = structuredClone(baseFace);
+        gazeFace.eyes = { left: { yaw: 0.25, pitch: 0.1 }, right: { yaw: 0.25, pitch: 0.1 } };
+        man.drawAt(world, 0, { face: gazeFace });
+        expect(qL0.angleTo(eyeL!.quaternion), `${tier} gaze turns left eyeball`).toBeGreaterThan(0.1);
+        expect(qR0.angleTo(eyeR!.quaternion), `${tier} gaze turns right eyeball`).toBeGreaterThan(0.1);
+        const clenchFace = structuredClone(baseFace);
+        clenchFace.shapes = { jawOpen: 0.6, mouthClose: 0.5 };
+        man.drawAt(world, 0, { face: clenchFace });
+        man.root.updateMatrixWorld(true);
+        const pC1 = new THREE.Vector3();
+        cigarNode!.getWorldPosition(pC1);
+        expect(pC0.distanceTo(pC1), `${tier} jaw clench carries cigar node`).toBeGreaterThan(0.001);
 
         const smokeSheets = smoke.group.getObjectByName("world.smoke.sheets") as THREE.Mesh;
         const smokeThreads = smoke.group.getObjectByName("world.smoke.threads") as THREE.Mesh;

@@ -33,9 +33,7 @@
   "source": "TTS",
   "charged": 11
  },
- "failedRows": [
-  "A10.34"
- ],
+ "failedRows": [],
  "joinRule": "M81",
  "rest": {
   "unit": "A10.34",
@@ -57,9 +55,11 @@
   "drop": 0,
   "shape": "raw 16-bit PCM at 48000 Hz, read as 1 channel: 1.040 s that way, and the timing data's last moment is at 1.040 s (as two channels it would be 0.520 s); channel ratio 1.01 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1), which by itself says: UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it); the channel count of a scene is told from its timing data, not from the ratio",
   "modelLine": "sent as `model_id` `eleven_v4`; named `eleven_v4` by the service's history item of the call (hYVmfEPzfKdgwCSlorct, found by the request id) (MEASURED)",
-  "measured": "Dec 5, 2026, 5:41:49 AM MT",
-  "passed": false,
-  "keptCuts": [],
+  "measured": "Dec 5, 2026, 8:25:38 AM MT",
+  "passed": true,
+  "keptCuts": [
+   "A10.34"
+  ],
   "cutsNotKept": []
  },
  "answer": {
@@ -237,11 +237,9 @@
  "cutBy": "the sound, and the words heard (kit/addenda/009, section 3)",
  "wordsHeard": {
   "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
-  "model": "medium.en",
-  "scene": "DAMN IT!",
-  "faults": [
-   "A10.34"
-  ],
+  "model": "small.en",
+  "scene": "DAMMIT!",
+  "faults": [],
   "listenFirst": [],
   "remakeOfALineAlone": []
  }

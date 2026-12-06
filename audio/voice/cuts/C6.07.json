@@ -1,0 +1,88 @@
+{
+ "id": "C6.07",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "C6.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C6.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[quiet, flat] [clears throat] Don't.",
+ "scene": {
+  "file": "audio/voice/source/C6.07.take1.wav",
+  "start": 0.07,
+  "end": 2.66
+ },
+ "seconds": 2.59,
+ "words": {
+  "start": 2.01,
+  "end": 2.73
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.61,
+   "end": 0.81
+  },
+  {
+   "c": " ",
+   "start": 1.97,
+   "end": 2.01
+  },
+  {
+   "c": "D",
+   "start": 2.01,
+   "end": 2.063
+  },
+  {
+   "c": "o",
+   "start": 2.063,
+   "end": 2.117
+  },
+  {
+   "c": "n",
+   "start": 2.117,
+   "end": 2.17
+  },
+  {
+   "c": "'",
+   "start": 2.17,
+   "end": 2.25
+  },
+  {
+   "c": "t",
+   "start": 2.25,
+   "end": 2.33
+  },
+  {
+   "c": ".",
+   "start": 2.33,
+   "end": 2.73
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Don't.",
+   "start": 2.01,
+   "end": 2.33
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "aee8c141187b21f0",
+  "sound": {
+   "from": 0.03,
+   "to": 2.47
+  },
+  "firstWordAfterSound": 1.98
+ }
+}

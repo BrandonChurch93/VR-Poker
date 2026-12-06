@@ -1,0 +1,40 @@
+{
+  "made": "Dec 5, 2026, 10:49 AM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "db2ac1ce12ab04893a72aeb1a084bed7178c7910",
+  "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+  "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+  "what": "two stills from the seat side by side (seed 9, 7,430 ticks into hand.whole, a take of 7,500 ticks), each cut to the box of 1360x765 and shown at 3x",
+  "left": {
+    "file": "seat_a_rough.png",
+    "commit": "3d4c8d2a083bbd380875ed0b63c3161b4f019201"
+  },
+  "right": {
+    "file": "seat_b_rough.png",
+    "commit": "db2ac1ce12ab04893a72aeb1a084bed7178c7910"
+  },
+  "preset": "hand.whole",
+  "seed": 9,
+  "frame": 3715,
+  "tier": "rough",
+  "view": "eyes",
+  "format": {
+    "width": 1360,
+    "height": 765,
+    "name": "1360x765"
+  },
+  "takeSha256": "73e393af19054e45248ee89611665be170a3ee3198049faa7483db24bf1b846e",
+  "box": [
+    640,
+    285,
+    1120,
+    765
+  ],
+  "scale": 3,
+  "pixelsDifferingOver24": {
+    "whole": 28464,
+    "inTheBox": 28464,
+    "outsideTheBox": 0
+  },
+  "takeTicks": 7500
+}

@@ -2,19 +2,19 @@
  "id": "C15.04",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.245,
+ "frames": 76,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C15.04.timing.passed",
+  "file": "public/audio/opus/voice/C15.04.json",
+  "sha": "f20868c6a5daa9ca"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "Can",
    "sounds": "K AE1 N",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.254
+   "start": 0.06,
+   "end": 0.22
   },
   {
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 0.312,
-   "end": 0.37
+   "start": 0.3,
+   "end": 0.38
   },
   {
    "word": "have",
    "sounds": "HH AE1 V",
    "from": "dictionary",
-   "start": 0.428,
-   "end": 0.66
+   "start": 0.46,
+   "end": 0.7
   },
   {
    "word": "one",
    "sounds": "W AH1 N",
    "from": "dictionary",
-   "start": 0.718,
-   "end": 0.892
+   "start": 0.78,
+   "end": 1.02
   }
  ],
  "sounds": [
@@ -53,80 +53,80 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.121
+   "start": 0,
+   "end": 0.097
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.121,
-   "end": 0.208
+   "start": 0.097,
+   "end": 0.177
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.208,
-   "end": 0.254
+   "start": 0.177,
+   "end": 0.22
   },
   {
    "word": 1,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.312,
-   "end": 0.37
+   "start": 0.3,
+   "end": 0.38
   },
   {
    "word": 2,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.428,
-   "end": 0.46
+   "start": 0.46,
+   "end": 0.493
   },
   {
    "word": 2,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.46,
-   "end": 0.58
+   "start": 0.493,
+   "end": 0.617
   },
   {
    "word": 2,
    "sound": "V",
    "closed": false,
    "teeth": true,
-   "start": 0.58,
-   "end": 0.66
+   "start": 0.617,
+   "end": 0.7
   },
   {
    "word": 3,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.718,
-   "end": 0.754
+   "start": 0.78,
+   "end": 0.83
   },
   {
    "word": 3,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.754,
-   "end": 0.844
+   "start": 0.83,
+   "end": 0.954
   },
   {
    "word": 3,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.844,
-   "end": 0.892
+   "start": 0.954,
+   "end": 1.02
   }
  ],
  "closures": 0,
@@ -134,8 +134,8 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "Can",
-  "have"
+  "have",
+  "one"
  ],
  "mood": [
   [
@@ -146,5 +146,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C15.04.wav"
 }

@@ -1,0 +1,59 @@
+{
+ "renderedFrom": {
+  "commit": "ff1cffb926980cc31bfd33a6dfa727ca7362d7ee",
+  "changes": 0,
+  "how": "left half: public/assets/men/vince-head.rough.glb of ac3fbe9e86c820b0f47eb9ad7ea371fa31d5c334; right half: the same file of ff1cffb926980cc31bfd33a6dfa727ca7362d7ee; each byte for byte, laid into; a sparse worktree of origin/agent/whole-game e6807c57feffa051b40fb7546dc18f705ad44f8d (never pushed), drawn by the game's own page; one added line in src/capture/api.ts hands the scene to the builder's measuring script (holes.mjs, kept outside the branch), which sets the camera, the face and the head's and neck's bones and reads the frame; preset hand.before-draw, frame 33, lamp 1"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2424284,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   -0.3,
+   1.05,
+   1.0
+  ],
+  "aim": "the middle of the head's box",
+  "pixels": "1536 x 1536 at 0.375 mm a pixel for the mask"
+ },
+ "face": {
+  "headBackDeg": 14,
+  "neckBackDeg": 8,
+  "shapes": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "jawOpen": 0.3,
+   "mouthUpperUpLeft": 0.35,
+   "mouthUpperUpRight": 0.35,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "eyeSquintLeft": 0.9,
+   "eyeSquintRight": 0.9,
+   "eyeBlinkLeft": 0.15,
+   "eyeBlinkRight": 0.15,
+   "browInnerUp": 0.3,
+   "browOuterUpLeft": 0.3,
+   "browOuterUpRight": 0.3
+  }
+ },
+ "layout": "in each half: top left the lit frame's crop round the place, top right the mask's crop (dark grey not head, green a front first, yellow a back first with a front of the head behind, red a back first with none), below them the whole frame and the whole mask",
+ "measured": {
+  "before": {
+   "backFirst": 50,
+   "ofThoseNothingOfTheHeadBehind": 45
+  },
+  "after": {
+   "backFirst": 5,
+   "ofThoseNothingOfTheHeadBehind": 0,
+   "backFirstWhenATieGoesToTheFront": 0
+  },
+  "note": "see the table: 8800f7be_hole_check_table.json"
+ },
+ "picture": "ff1cffb9_rough_laughs_peak_head_back_from_minus30_minus15_back10_neck_ring_left_file_of_ac3fbe9e_right_file_of_ff1cffb9.png",
+ "sha256": "88dc9a4d8ad600ce8ce66d998b2842a3076d4115451c16d060b49110042543a6"
+}

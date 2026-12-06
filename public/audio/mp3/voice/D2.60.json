@@ -1,0 +1,174 @@
+{
+ "id": "D2.60",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D2.m03",
+ "take": "rest.D2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[happy whisper] I love this story.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m03.take1.wav",
+  "start": 14.4,
+  "end": 16.11
+ },
+ "seconds": 1.71,
+ "words": {
+  "start": 0.29,
+  "end": 1.848
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.221,
+   "end": 0.221
+  },
+  {
+   "c": "I",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": " ",
+   "start": 0.241,
+   "end": 0.463
+  },
+  {
+   "c": "l",
+   "start": 0.463,
+   "end": 0.563
+  },
+  {
+   "c": "o",
+   "start": 0.563,
+   "end": 0.604
+  },
+  {
+   "c": "v",
+   "start": 0.604,
+   "end": 0.664
+  },
+  {
+   "c": "e",
+   "start": 0.664,
+   "end": 0.684
+  },
+  {
+   "c": " ",
+   "start": 0.684,
+   "end": 0.785
+  },
+  {
+   "c": "t",
+   "start": 0.785,
+   "end": 0.805
+  },
+  {
+   "c": "h",
+   "start": 0.805,
+   "end": 0.865
+  },
+  {
+   "c": "i",
+   "start": 0.865,
+   "end": 0.885
+  },
+  {
+   "c": "s",
+   "start": 0.885,
+   "end": 0.905
+  },
+  {
+   "c": " ",
+   "start": 0.905,
+   "end": 1.006
+  },
+  {
+   "c": "s",
+   "start": 1.006,
+   "end": 1.086
+  },
+  {
+   "c": "t",
+   "start": 1.086,
+   "end": 1.227
+  },
+  {
+   "c": "o",
+   "start": 1.227,
+   "end": 1.288
+  },
+  {
+   "c": "r",
+   "start": 1.288,
+   "end": 1.448
+  },
+  {
+   "c": "y",
+   "start": 1.448,
+   "end": 1.569
+  },
+  {
+   "c": ".",
+   "start": 1.569,
+   "end": 1.569
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "w": "love",
+   "start": 0.463,
+   "end": 0.684
+  },
+  {
+   "w": "this",
+   "start": 0.785,
+   "end": 0.905
+  },
+  {
+   "w": "story.",
+   "start": 1.006,
+   "end": 1.569
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6a292b871330a074",
+  "sound": {
+   "from": 0.02,
+   "to": 1.6
+  },
+  "firstWordAfterSound": 0.201,
+  "movedBy": {
+   "start": {
+    "w": "I",
+    "by": 0.069,
+    "timing": 0.29,
+    "tool": 0.221
+   },
+   "end": {
+    "w": "story.",
+    "by": 0.271,
+    "timing": 1.84,
+    "tool": 1.569
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "story."
+  ]
+ }
+}

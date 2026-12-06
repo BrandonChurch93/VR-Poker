@@ -1,0 +1,223 @@
+{
+ "id": "G3.20",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.G3.m17",
+ "take": "rest.G3.m17.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[flat, pained] [groans] Turn it down.",
+ "scene": {
+  "file": "audio/voice/source/rest.G3.m17.take1.wav",
+  "start": 3.43,
+  "end": 5.5
+ },
+ "seconds": 2.07,
+ "words": {
+  "start": 0.57,
+  "end": 1.62
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.824,
+   "end": 0.824
+  },
+  {
+   "c": " ",
+   "start": 0.824,
+   "end": 0.824
+  },
+  {
+   "c": "T",
+   "start": 0.824,
+   "end": 0.945
+  },
+  {
+   "c": "u",
+   "start": 0.945,
+   "end": 0.965
+  },
+  {
+   "c": "r",
+   "start": 0.965,
+   "end": 1.025
+  },
+  {
+   "c": "n",
+   "start": 1.025,
+   "end": 1.065
+  },
+  {
+   "c": " ",
+   "start": 1.065,
+   "end": 1.166
+  },
+  {
+   "c": "i",
+   "start": 1.166,
+   "end": 1.186
+  },
+  {
+   "c": "t",
+   "start": 1.186,
+   "end": 1.206
+  },
+  {
+   "c": " ",
+   "start": 1.206,
+   "end": 1.326
+  },
+  {
+   "c": "d",
+   "start": 1.326,
+   "end": 1.648
+  },
+  {
+   "c": "o",
+   "start": 1.648,
+   "end": 1.668
+  },
+  {
+   "c": "w",
+   "start": 1.668,
+   "end": 1.809
+  },
+  {
+   "c": "n",
+   "start": 1.809,
+   "end": 1.909
+  },
+  {
+   "c": ".",
+   "start": 1.909,
+   "end": 1.909
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Turn",
+   "start": 0.824,
+   "end": 1.065
+  },
+  {
+   "w": "it",
+   "start": 1.166,
+   "end": 1.206
+  },
+  {
+   "w": "down.",
+   "start": 1.326,
+   "end": 1.909
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c28e43ddbefa16d8",
+  "sound": {
+   "from": 0.03,
+   "to": 1.95
+  },
+  "firstWordAfterSound": 0.794,
+  "movedBy": {
+   "start": {
+    "w": "it",
+    "by": 0.276,
+    "timing": 0.89,
+    "tool": 1.166
+   },
+   "end": {
+    "w": "down.",
+    "by": 0.299,
+    "timing": 1.61,
+    "tool": 1.909
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.021,
+   "end": 0.056
+  },
+  {
+   "c": " ",
+   "start": 0.53,
+   "end": 0.57
+  },
+  {
+   "c": "T",
+   "start": 0.57,
+   "end": 0.63
+  },
+  {
+   "c": "u",
+   "start": 0.63,
+   "end": 0.69
+  },
+  {
+   "c": "r",
+   "start": 0.69,
+   "end": 0.75
+  },
+  {
+   "c": "n",
+   "start": 0.75,
+   "end": 0.81
+  },
+  {
+   "c": " ",
+   "start": 0.81,
+   "end": 0.89
+  },
+  {
+   "c": "i",
+   "start": 0.89,
+   "end": 0.97
+  },
+  {
+   "c": "t",
+   "start": 0.97,
+   "end": 1.05
+  },
+  {
+   "c": " ",
+   "start": 1.05,
+   "end": 1.13
+  },
+  {
+   "c": "d",
+   "start": 1.13,
+   "end": 1.25
+  },
+  {
+   "c": "o",
+   "start": 1.25,
+   "end": 1.37
+  },
+  {
+   "c": "w",
+   "start": 1.37,
+   "end": 1.49
+  },
+  {
+   "c": "n",
+   "start": 1.49,
+   "end": 1.61
+  },
+  {
+   "c": ".",
+   "start": 1.61,
+   "end": 1.62
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "made": "Dec 5, 2026, 00:19 UTC",
+ "agent": "vince_head_builder",
+ "commit": "0522cb31688a85855cd5da11aae87e7b4fa771ed",
+ "changes": "0",
+ "face": "scowl",
+ "weights": {
+  "browDownLeft": 1.0,
+  "browDownRight": 1.0,
+  "mouthFrownLeft": 1.0,
+  "mouthFrownRight": 1.0,
+  "mouthShrugLower": 0.8,
+  "mouthShrugUpper": 0.3,
+  "mouthPressLeft": 0.3,
+  "mouthPressRight": 0.3,
+  "eyeSquintLeft": 0.35,
+  "eyeSquintRight": 0.35,
+  "noseSneerLeft": 0.6,
+  "noseSneerRight": 0.6,
+  "eyeLookDownLeft": 0.15,
+  "eyeLookDownRight": 0.15
+ },
+ "samples": 32,
+ "engine": "Cycles, CPU",
+ "metresPerPixel": 0.0006086956521739131,
+ "eyeLineRow": 392.64285714285717,
+ "panel": "scowl",
+ "panelNote": null,
+ "light": "one soft area light from his upper left front, a dim even fill from all round, plain mid-grey behind",
+ "what": "left: the film head on his body with this face. right: a copy of F2's panel. Same metres a pixel, eye lines on one row",
+ "sha256": "77388295a2b0fc10d26e0c14b3be8174b1fca95cc212679e1f0c889a3aebd358"
+}
