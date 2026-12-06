@@ -481,8 +481,8 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9782440,
-    "sha256": "51a5f218f7f630fca8fbfbdb2b1dc602983f5e184233d46f0c523395eb437cc9",
+    "bytes": 9756696,
+    "sha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
     "points": 28536,
     "triangles": 52132,
     "draws": 4,
@@ -1162,94 +1162,552 @@
       ]
      }
     },
+    "lidOnBall": {
+     "shapes": {
+      "eyeLookDownLeft": {
+       "pointsRidden": 1280,
+       "mostMm": 4.18,
+       "easedSoNoEdgeTears_points_rounds": [
+        6,
+        1
+       ]
+      },
+      "eyeLookInLeft": {
+       "pointsRidden": 1307,
+       "mostMm": 2.85,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeLookOutLeft": {
+       "pointsRidden": 1329,
+       "mostMm": 2.02,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeLookUpLeft": {
+       "pointsRidden": 1251,
+       "mostMm": 2.34,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeSquintLeft": {
+       "pointsRidden": 1273,
+       "mostMm": 4.05,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeWideLeft": {
+       "pointsRidden": 1240,
+       "mostMm": 2.47,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeLookDownRight": {
+       "pointsRidden": 1233,
+       "mostMm": 4.73,
+       "easedSoNoEdgeTears_points_rounds": [
+        3,
+        1
+       ]
+      },
+      "eyeLookInRight": {
+       "pointsRidden": 1328,
+       "mostMm": 3.01,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeLookOutRight": {
+       "pointsRidden": 1342,
+       "mostMm": 2.91,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeLookUpRight": {
+       "pointsRidden": 1199,
+       "mostMm": 2.24,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeSquintRight": {
+       "pointsRidden": 1256,
+       "mostMm": 4.15,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeWideRight": {
+       "pointsRidden": 1162,
+       "mostMm": 2.29,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "jawForward": {
+       "pointsRidden": 381,
+       "mostMm": 0.08,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "jawLeft": {
+       "pointsRidden": 382,
+       "mostMm": 0.07,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "jawRight": {
+       "pointsRidden": 374,
+       "mostMm": 0.07,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "jawOpen": {
+       "pointsRidden": 1724,
+       "mostMm": 0.62,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthFunnel": {
+       "pointsRidden": 700,
+       "mostMm": 0.23,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthPucker": {
+       "pointsRidden": 1296,
+       "mostMm": 0.16,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthLeft": {
+       "pointsRidden": 625,
+       "mostMm": 0.59,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthRight": {
+       "pointsRidden": 652,
+       "mostMm": 0.54,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthSmileLeft": {
+       "pointsRidden": 957,
+       "mostMm": 1.6,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthSmileRight": {
+       "pointsRidden": 866,
+       "mostMm": 1.33,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthFrownLeft": {
+       "pointsRidden": 308,
+       "mostMm": 0.1,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthFrownRight": {
+       "pointsRidden": 221,
+       "mostMm": 0.11,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthDimpleLeft": {
+       "pointsRidden": 242,
+       "mostMm": 0.16,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthDimpleRight": {
+       "pointsRidden": 160,
+       "mostMm": 0.16,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthStretchLeft": {
+       "pointsRidden": 525,
+       "mostMm": 0.43,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthStretchRight": {
+       "pointsRidden": 725,
+       "mostMm": 0.27,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthRollUpper": {
+       "pointsRidden": 12,
+       "mostMm": 0.0,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthShrugUpper": {
+       "pointsRidden": 693,
+       "mostMm": 0.47,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthPressLeft": {
+       "pointsRidden": 911,
+       "mostMm": 0.72,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthPressRight": {
+       "pointsRidden": 688,
+       "mostMm": 1.31,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthUpperUpLeft": {
+       "pointsRidden": 953,
+       "mostMm": 1.03,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthUpperUpRight": {
+       "pointsRidden": 878,
+       "mostMm": 1.01,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "cheekPuff": {
+       "pointsRidden": 1724,
+       "mostMm": 1.3,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "cheekSquintLeft": {
+       "pointsRidden": 967,
+       "mostMm": 2.84,
+       "easedSoNoEdgeTears_points_rounds": [
+        1,
+        1
+       ]
+      },
+      "cheekSquintRight": {
+       "pointsRidden": 900,
+       "mostMm": 3.25,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "noseSneerLeft": {
+       "pointsRidden": 973,
+       "mostMm": 2.65,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "noseSneerRight": {
+       "pointsRidden": 924,
+       "mostMm": 2.18,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "tongueOut": {
+       "pointsRidden": 507,
+       "mostMm": 0.07,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_PP": {
+       "pointsRidden": 1543,
+       "mostMm": 0.72,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_FF": {
+       "pointsRidden": 1724,
+       "mostMm": 0.32,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_TH": {
+       "pointsRidden": 1370,
+       "mostMm": 0.14,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_DD": {
+       "pointsRidden": 1657,
+       "mostMm": 0.18,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_kk": {
+       "pointsRidden": 1287,
+       "mostMm": 0.07,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_CH": {
+       "pointsRidden": 1606,
+       "mostMm": 0.28,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_SS": {
+       "pointsRidden": 1724,
+       "mostMm": 0.65,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_nn": {
+       "pointsRidden": 967,
+       "mostMm": 0.07,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_RR": {
+       "pointsRidden": 1453,
+       "mostMm": 0.09,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_aa": {
+       "pointsRidden": 1691,
+       "mostMm": 0.24,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_E": {
+       "pointsRidden": 1724,
+       "mostMm": 0.39,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_I": {
+       "pointsRidden": 1724,
+       "mostMm": 0.66,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_O": {
+       "pointsRidden": 1710,
+       "mostMm": 0.2,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_U": {
+       "pointsRidden": 1658,
+       "mostMm": 0.17,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "vince_toothpickBite": {
+       "pointsRidden": 933,
+       "mostMm": 0.5,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      }
+     },
+     "Left": {
+      "pointsInTheBand": 873,
+      "ofThemWhole": 209,
+      "edgePoints": 51,
+      "columnsWithEdgePoints": 41,
+      "ofColumns": 63
+     },
+     "Right": {
+      "pointsInTheBand": 730,
+      "ofThemWhole": 154,
+      "edgePoints": 55,
+      "columnsWithEdgePoints": 36,
+      "ofColumns": 61
+     }
+    },
     "openingShape": {
      "Left": {
-      "rounds": 12,
+      "rounds": 13,
       "poses": {
        "laugh": {
         "before": {
-         "atTheBallsMiddleMm": 6.15,
-         "greatestMm": 8.2,
-         "greatestOverTheMiddles": 1.333,
-         "greatestAtMmFromTheMiddle": 8.0
+         "atTheBallsMiddleMm": 6.4,
+         "greatestMm": 8.3,
+         "greatestOverTheMiddles": 1.297,
+         "greatestAtMmFromTheMiddle": 10.0
         },
         "after": {
-         "atTheBallsMiddleMm": 6.3,
-         "greatestMm": 6.3,
-         "greatestOverTheMiddles": 1.0,
-         "greatestAtMmFromTheMiddle": 0.0
+         "atTheBallsMiddleMm": 6.55,
+         "greatestMm": 6.6,
+         "greatestOverTheMiddles": 1.008,
+         "greatestAtMmFromTheMiddle": 15.0
         }
        },
        "smile": {
         "before": {
-         "atTheBallsMiddleMm": 9.15,
+         "atTheBallsMiddleMm": 9.3,
          "greatestMm": 10.95,
-         "greatestOverTheMiddles": 1.197,
+         "greatestOverTheMiddles": 1.177,
          "greatestAtMmFromTheMiddle": 8.0
         },
         "after": {
-         "atTheBallsMiddleMm": 9.35,
-         "greatestMm": 9.4,
-         "greatestOverTheMiddles": 1.005,
+         "atTheBallsMiddleMm": 9.5,
+         "greatestMm": 9.6,
+         "greatestOverTheMiddles": 1.011,
          "greatestAtMmFromTheMiddle": 1.0
         }
        }
       },
       "edgesEasedAtMost": 1,
-      "easings": 34,
+      "easings": 520,
       "edgesStillTorn": 0,
-      "trianglesTurnedOverInAPoseBefore": 61,
-      "trianglesTheMoreTurnTurnedOverEasedAtMost": 3,
-      "trianglesTheMoreTurnStillTurnsOver": 0,
-      "pointsTurnedUpMore": 115,
-      "mostMoreInTheFirstPoseMm": 2.44,
-      "mostLessInTheFirstPoseMm": 0.68,
+      "trianglesTurnedOverInAPoseBefore": 48,
+      "trianglesTheMoreTurnTurnedOverEasedAtMost": 1,
+      "trianglesTheMoreTurnStillTurnsOver": 1,
+      "pointsTurnedUpMore": 111,
+      "mostMoreInTheFirstPoseMm": 2.38,
+      "mostLessInTheFirstPoseMm": 1.04,
       "ofItToEyeSquintAndCheekSquintAt1": [
        1.029,
        1.3
       ]
      },
      "Right": {
-      "rounds": 11,
+      "rounds": 12,
       "poses": {
        "laugh": {
         "before": {
-         "atTheBallsMiddleMm": 6.1,
-         "greatestMm": 7.05,
-         "greatestOverTheMiddles": 1.156,
+         "atTheBallsMiddleMm": 6.0,
+         "greatestMm": 6.85,
+         "greatestOverTheMiddles": 1.142,
          "greatestAtMmFromTheMiddle": -17.0
         },
         "after": {
-         "atTheBallsMiddleMm": 6.25,
-         "greatestMm": 6.3,
-         "greatestOverTheMiddles": 1.008,
+         "atTheBallsMiddleMm": 6.2,
+         "greatestMm": 6.2,
+         "greatestOverTheMiddles": 1.0,
          "greatestAtMmFromTheMiddle": -17.0
         }
        },
        "smile": {
         "before": {
-         "atTheBallsMiddleMm": 9.35,
-         "greatestMm": 9.6,
-         "greatestOverTheMiddles": 1.027,
+         "atTheBallsMiddleMm": 9.3,
+         "greatestMm": 9.5,
+         "greatestOverTheMiddles": 1.022,
          "greatestAtMmFromTheMiddle": -5.0
         },
         "after": {
-         "atTheBallsMiddleMm": 9.5,
-         "greatestMm": 9.6,
+         "atTheBallsMiddleMm": 9.45,
+         "greatestMm": 9.55,
          "greatestOverTheMiddles": 1.011,
          "greatestAtMmFromTheMiddle": -3.0
         }
        }
       },
       "edgesEasedAtMost": 0,
-      "easings": 0,
+      "easings": 520,
       "edgesStillTorn": 0,
-      "trianglesTurnedOverInAPoseBefore": 45,
-      "trianglesTheMoreTurnTurnedOverEasedAtMost": 0,
-      "trianglesTheMoreTurnStillTurnsOver": 0,
-      "pointsTurnedUpMore": 73,
-      "mostMoreInTheFirstPoseMm": 1.12,
-      "mostLessInTheFirstPoseMm": 0.39,
+      "trianglesTurnedOverInAPoseBefore": 27,
+      "trianglesTheMoreTurnTurnedOverEasedAtMost": 1,
+      "trianglesTheMoreTurnStillTurnsOver": 1,
+      "pointsTurnedUpMore": 59,
+      "mostMoreInTheFirstPoseMm": 1.01,
+      "mostLessInTheFirstPoseMm": 0.36,
       "ofItToEyeSquintAndCheekSquintAt1": [
        1.029,
        1.3
@@ -1266,8 +1724,8 @@
      ],
      "movesOfTheHairsShellStilled": 0,
      "largestStilledMoveMm": 0.0,
-     "movesStored": 454616,
-     "movesUnder0.1MmLeftOut": 92628
+     "movesStored": 452908,
+     "movesUnder0.1MmLeftOut": 107389
     },
     "column": {
      "pointsCarriedToTheNewColumn": 539,
@@ -1820,8 +2278,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3529588,
-    "sha256": "4f85a9f90bb623bc8e37eb2da9436d03cc16a54be7fd12a4a546b616ad2b6fbc",
+    "bytes": 3523008,
+    "sha256": "f4e105161082d3adabbed3e3fbc2845066b72c42cb6cb7c16bb6d9539404be5b",
     "points": 7812,
     "triangles": 13522,
     "draws": 4,
@@ -2209,48 +2667,506 @@
       ]
      }
     },
+    "lidOnBall": {
+     "shapes": {
+      "eyeLookDownLeft": {
+       "pointsRidden": 258,
+       "mostMm": 3.41,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeLookInLeft": {
+       "pointsRidden": 262,
+       "mostMm": 2.49,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeLookOutLeft": {
+       "pointsRidden": 263,
+       "mostMm": 1.77,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeLookUpLeft": {
+       "pointsRidden": 256,
+       "mostMm": 1.93,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeSquintLeft": {
+       "pointsRidden": 257,
+       "mostMm": 3.85,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeWideLeft": {
+       "pointsRidden": 254,
+       "mostMm": 1.8,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeLookDownRight": {
+       "pointsRidden": 240,
+       "mostMm": 3.97,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeLookInRight": {
+       "pointsRidden": 250,
+       "mostMm": 2.9,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeLookOutRight": {
+       "pointsRidden": 252,
+       "mostMm": 2.62,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeLookUpRight": {
+       "pointsRidden": 239,
+       "mostMm": 2.04,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "eyeSquintRight": {
+       "pointsRidden": 222,
+       "mostMm": 3.65,
+       "easedSoNoEdgeTears_points_rounds": [
+        5,
+        1
+       ]
+      },
+      "eyeWideRight": {
+       "pointsRidden": 210,
+       "mostMm": 1.96,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "jawForward": {
+       "pointsRidden": 84,
+       "mostMm": 0.08,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "jawLeft": {
+       "pointsRidden": 84,
+       "mostMm": 0.08,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "jawRight": {
+       "pointsRidden": 80,
+       "mostMm": 0.07,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "jawOpen": {
+       "pointsRidden": 307,
+       "mostMm": 0.62,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthFunnel": {
+       "pointsRidden": 166,
+       "mostMm": 0.22,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthPucker": {
+       "pointsRidden": 246,
+       "mostMm": 0.16,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthLeft": {
+       "pointsRidden": 129,
+       "mostMm": 0.6,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthRight": {
+       "pointsRidden": 138,
+       "mostMm": 0.59,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthSmileLeft": {
+       "pointsRidden": 175,
+       "mostMm": 1.67,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthSmileRight": {
+       "pointsRidden": 147,
+       "mostMm": 1.42,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthFrownLeft": {
+       "pointsRidden": 59,
+       "mostMm": 0.1,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthFrownRight": {
+       "pointsRidden": 47,
+       "mostMm": 0.12,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthDimpleLeft": {
+       "pointsRidden": 45,
+       "mostMm": 0.15,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthDimpleRight": {
+       "pointsRidden": 35,
+       "mostMm": 0.15,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthStretchLeft": {
+       "pointsRidden": 120,
+       "mostMm": 0.2,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthStretchRight": {
+       "pointsRidden": 74,
+       "mostMm": 0.39,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthRollUpper": {
+       "pointsRidden": 3,
+       "mostMm": 0.0,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthShrugUpper": {
+       "pointsRidden": 114,
+       "mostMm": 0.29,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthPressLeft": {
+       "pointsRidden": 158,
+       "mostMm": 0.52,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthPressRight": {
+       "pointsRidden": 128,
+       "mostMm": 0.93,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthUpperUpLeft": {
+       "pointsRidden": 174,
+       "mostMm": 1.06,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "mouthUpperUpRight": {
+       "pointsRidden": 150,
+       "mostMm": 1.0,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "cheekPuff": {
+       "pointsRidden": 302,
+       "mostMm": 1.27,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "cheekSquintLeft": {
+       "pointsRidden": 176,
+       "mostMm": 2.89,
+       "easedSoNoEdgeTears_points_rounds": [
+        1,
+        1
+       ]
+      },
+      "cheekSquintRight": {
+       "pointsRidden": 151,
+       "mostMm": 3.61,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "noseSneerLeft": {
+       "pointsRidden": 176,
+       "mostMm": 2.76,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "noseSneerRight": {
+       "pointsRidden": 153,
+       "mostMm": 2.04,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "tongueOut": {
+       "pointsRidden": 95,
+       "mostMm": 0.04,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_PP": {
+       "pointsRidden": 264,
+       "mostMm": 0.51,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_FF": {
+       "pointsRidden": 307,
+       "mostMm": 0.33,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_TH": {
+       "pointsRidden": 259,
+       "mostMm": 0.12,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_DD": {
+       "pointsRidden": 292,
+       "mostMm": 0.18,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_kk": {
+       "pointsRidden": 226,
+       "mostMm": 0.06,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_CH": {
+       "pointsRidden": 294,
+       "mostMm": 0.27,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_SS": {
+       "pointsRidden": 307,
+       "mostMm": 0.64,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_nn": {
+       "pointsRidden": 193,
+       "mostMm": 0.07,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_RR": {
+       "pointsRidden": 248,
+       "mostMm": 0.09,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_aa": {
+       "pointsRidden": 292,
+       "mostMm": 0.22,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_E": {
+       "pointsRidden": 307,
+       "mostMm": 0.38,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_I": {
+       "pointsRidden": 307,
+       "mostMm": 0.65,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_O": {
+       "pointsRidden": 298,
+       "mostMm": 0.2,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "viseme_U": {
+       "pointsRidden": 301,
+       "mostMm": 0.18,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      },
+      "vince_toothpickBite": {
+       "pointsRidden": 162,
+       "mostMm": 0.37,
+       "easedSoNoEdgeTears_points_rounds": [
+        0,
+        0
+       ]
+      }
+     },
+     "Left": {
+      "pointsInTheBand": 159,
+      "ofThemWhole": 42,
+      "edgePoints": 14,
+      "columnsWithEdgePoints": 29,
+      "ofColumns": 63
+     },
+     "Right": {
+      "pointsInTheBand": 129,
+      "ofThemWhole": 33,
+      "edgePoints": 13,
+      "columnsWithEdgePoints": 25,
+      "ofColumns": 61
+     }
+    },
     "openingShape": {
      "Left": {
       "rounds": 13,
       "poses": {
        "laugh": {
         "before": {
-         "atTheBallsMiddleMm": 6.15,
-         "greatestMm": 7.9,
-         "greatestOverTheMiddles": 1.285,
+         "atTheBallsMiddleMm": 6.0,
+         "greatestMm": 8.05,
+         "greatestOverTheMiddles": 1.342,
          "greatestAtMmFromTheMiddle": 8.0
         },
         "after": {
-         "atTheBallsMiddleMm": 6.3,
-         "greatestMm": 6.3,
-         "greatestOverTheMiddles": 1.0,
+         "atTheBallsMiddleMm": 6.15,
+         "greatestMm": 6.2,
+         "greatestOverTheMiddles": 1.008,
          "greatestAtMmFromTheMiddle": -1.0
         }
        },
        "smile": {
         "before": {
-         "atTheBallsMiddleMm": 9.15,
-         "greatestMm": 10.75,
-         "greatestOverTheMiddles": 1.175,
+         "atTheBallsMiddleMm": 9.05,
+         "greatestMm": 10.8,
+         "greatestOverTheMiddles": 1.193,
          "greatestAtMmFromTheMiddle": 9.0
         },
         "after": {
-         "atTheBallsMiddleMm": 9.35,
-         "greatestMm": 9.35,
+         "atTheBallsMiddleMm": 9.25,
+         "greatestMm": 9.25,
          "greatestOverTheMiddles": 1.0,
          "greatestAtMmFromTheMiddle": 0.0
         }
        }
       },
-      "edgesEasedAtMost": 1,
-      "easings": 1,
+      "edgesEasedAtMost": 0,
+      "easings": 0,
       "edgesStillTorn": 0,
-      "trianglesTurnedOverInAPoseBefore": 7,
+      "trianglesTurnedOverInAPoseBefore": 2,
       "trianglesTheMoreTurnTurnedOverEasedAtMost": 0,
       "trianglesTheMoreTurnStillTurnsOver": 0,
-      "pointsTurnedUpMore": 40,
-      "mostMoreInTheFirstPoseMm": 2.14,
-      "mostLessInTheFirstPoseMm": 0.62,
+      "pointsTurnedUpMore": 41,
+      "mostMoreInTheFirstPoseMm": 2.87,
+      "mostLessInTheFirstPoseMm": 0.76,
       "ofItToEyeSquintAndCheekSquintAt1": [
        1.029,
        1.3
@@ -2262,41 +3178,41 @@
        "laugh": {
         "before": {
          "atTheBallsMiddleMm": 6.1,
-         "greatestMm": 7.15,
-         "greatestOverTheMiddles": 1.172,
-         "greatestAtMmFromTheMiddle": -17.0
+         "greatestMm": 6.9,
+         "greatestOverTheMiddles": 1.131,
+         "greatestAtMmFromTheMiddle": -18.0
         },
         "after": {
-         "atTheBallsMiddleMm": 6.3,
-         "greatestMm": 6.85,
-         "greatestOverTheMiddles": 1.087,
-         "greatestAtMmFromTheMiddle": -7.0
+         "atTheBallsMiddleMm": 6.15,
+         "greatestMm": 6.35,
+         "greatestOverTheMiddles": 1.033,
+         "greatestAtMmFromTheMiddle": -18.0
         }
        },
        "smile": {
         "before": {
-         "atTheBallsMiddleMm": 9.5,
-         "greatestMm": 10.15,
-         "greatestOverTheMiddles": 1.068,
-         "greatestAtMmFromTheMiddle": -8.0
+         "atTheBallsMiddleMm": 9.35,
+         "greatestMm": 9.95,
+         "greatestOverTheMiddles": 1.064,
+         "greatestAtMmFromTheMiddle": -9.0
         },
         "after": {
-         "atTheBallsMiddleMm": 9.55,
-         "greatestMm": 10.15,
-         "greatestOverTheMiddles": 1.063,
-         "greatestAtMmFromTheMiddle": -8.0
+         "atTheBallsMiddleMm": 9.45,
+         "greatestMm": 9.65,
+         "greatestOverTheMiddles": 1.021,
+         "greatestAtMmFromTheMiddle": -7.0
         }
        }
       },
-      "edgesEasedAtMost": 2,
-      "easings": 16,
-      "edgesStillTorn": 0,
-      "trianglesTurnedOverInAPoseBefore": 4,
-      "trianglesTheMoreTurnTurnedOverEasedAtMost": 2,
+      "edgesEasedAtMost": 3,
+      "easings": 600,
+      "edgesStillTorn": 1,
+      "trianglesTurnedOverInAPoseBefore": 0,
+      "trianglesTheMoreTurnTurnedOverEasedAtMost": 0,
       "trianglesTheMoreTurnStillTurnsOver": 0,
       "pointsTurnedUpMore": 35,
-      "mostMoreInTheFirstPoseMm": 1.45,
-      "mostLessInTheFirstPoseMm": 1.79,
+      "mostMoreInTheFirstPoseMm": 0.91,
+      "mostLessInTheFirstPoseMm": 2.44,
       "ofItToEyeSquintAndCheekSquintAt1": [
        1.029,
        1.3
@@ -2313,8 +3229,8 @@
      ],
      "movesOfTheHairsShellStilled": 0,
      "largestStilledMoveMm": 0.0,
-     "movesStored": 112648,
-     "movesUnder0.1MmLeftOut": 22146
+     "movesStored": 112242,
+     "movesUnder0.1MmLeftOut": 24902
     },
     "column": {
      "pointsCarriedToTheNewColumn": 197,
