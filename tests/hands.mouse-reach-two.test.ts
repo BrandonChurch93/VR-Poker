@@ -81,6 +81,17 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             big.mm,
             `${say}: the largest step of a wrist, mm (the ${big.side} wrist at tick ${big.tick}, in it ${big.holds})`,
           ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+          // THE STANDING THING MOVES 0 MM (the lead's B1545, 3). MEASURED before the hand rose over what stands
+          // where it has laid a thing down (mouse.ts, release): the keys let go at (0.2, 0.3), 47 mm from his
+          // glass's axis, and the empty hand, coming away, took the glass 48.8 mm with it.
+          if (process.env.REACH_ROWS)
+            console.log(
+              `${say}: his glass moved ${b.glassPushedMm().toFixed(2)} mm with no hand closed on it`,
+            );
+          expect(
+            b.glassPushedMm(),
+            `${say}: his glass moved with no hand closed on it, mm`,
+          ).toBe(0);
           emptyTop = Math.max(emptyTop, b.emptyTop());
         }
       }

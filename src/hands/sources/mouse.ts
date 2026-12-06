@@ -805,6 +805,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // laid no farther out than the bound (B1286, 2): drawn in across the felt, its height kept
     const down = HOVER.onArm && BOUND.on ? { ...laid, p: onArm(side, laid.p, BOUND_FULL_M) } : laid;
     h.mode = "reach";
+    // how far the hand rises where it has laid the thing down: PUT_UP_M, or until it is over what stands there
+    const upAt = add(down.p, [0, PUT_UP_M, 0]);
+    const putUp = Math.max(PUT_UP_M, hoverOver(world, upAt, down.q)[1] - down.p[1], hoverOver(world, add(upAt, [0, 0, 0.03]), down.q)[1] - down.p[1]);
     play(h, [
       { to: down, ticks: Math.max(ticks(0.15), reachTicks(h.p, down.p)) },
       { ticks: ticks(0.05) },
@@ -814,8 +817,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // middle, came away up 0.04 m and back 0.03 m at once and pushed the ashtray 12.5 mm. The table pushes only
       // with an empty hand that moves across the felt (src/scenes/table/queries.ts, pushWith): so the hand rises
       // where it is, PUT_UP_M, and goes back only then.
-      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, PUT_UP_M, 0]) }, ticks: ticks(0.12) },
-      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, PUT_UP_M, 0.03]) }, ticks: ticks(0.08), lift: 0.006, then: "free" },
+      // AND OVER A THING THAT STANDS BESIDE IT (the lead's B1545, 3: "the standing thing moves 0 mm"). MEASURED before
+      // this, the table of 3b5b7123, the bound on: the keys carried by the left hand to (0.2, 0.3), 47 mm from his
+      // glass's axis, and let go: the table sent the keys home from the let-go, and the empty hand, its wrist at
+      // (0.161, 0.836, 0.366), 85 mm from the glass's axis and 11 mm over its top, went back 28 mm toward the seat
+      // and took the glass 48.8 mm with it. So the hand rises where it is until its flat is over what stands
+      // within its reach there and where it goes back to (hoverOver, the idle hover's own rule), at the same
+      // speed as before, and goes back only then.
+      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, putUp, 0]) }, ticks: Math.max(ticks(0.12), Math.ceil((putUp / PUT_UP_M) * ticks(0.12))) },
+      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, putUp, 0.03]) }, ticks: ticks(0.08), lift: 0.006, then: "free" },
     ]);
   };
   /** The ticks over which a carry that a line has just begun comes up to its lag (0.2 s). */
