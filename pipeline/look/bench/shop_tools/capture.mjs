@@ -17,6 +17,9 @@
 //          captions.readingPixelsPerDegree in config/showcase.json, 25). Without it the lens is 26 degrees high.
 //   tile   (only when asked: --only tile) the card in the left hand with one thing's tile opened, through the
 //          reading lens: the thing's name, its price, Buy and Back. One picture a thing (--things a,b for fewer).
+//   plate  (only when asked: --only plate) the card in the left hand through the reading lens with the words an
+//          order puts on it: ORDERED and ORDERED x2 in place of BUY, and OWNED and OWNED x2 on the grid and on the
+//          opened tile once Sal has served the thing. The thing is the first of --things (the lighter without it).
 //   close  each bought thing alone, close, where Sal's slide leaves it
 //   seat   the same take, from the seat (the view room.v1 and the player's eyes looking down at the felt)
 //   lamp   the room from the seat after one pull of the lamp's chain, with three bought things on the felt
@@ -59,6 +62,8 @@ const things = flag("things", ITEMS.join(",")).split(",").filter((id) => ITEMS.i
 const CATEGORIES = cfg.shop.categories;
 // --read-ppd N: pixels to a degree at the middle of the card set's reading picture (a pinhole lens holds more toward its edges).
 const READ_PPD = Number(flag("read-ppd", 0));
+// The plate set's take: as long as the preset's hold lasts (--plate-ticks to try another).
+const PLATE_TICKS = Number(flag("plate-ticks", 470));
 const READ_FOV = READ_PPD > 0 ? +((2 * Math.atan(HEIGHT / 2 / ((READ_PPD * 180) / Math.PI)) * 180) / Math.PI).toFixed(4) : 26;
 const HZ = cfg.clock.tickHz;
 const TICKS_PER_FRAME = HZ / cfg.clock.captureFps;
@@ -164,7 +169,7 @@ const ext = tier === "film" ? "jpg" : "jpg";
 const run = async () => {
   const summary = { commit: fullCommit, changes: changes.length, tier, format: { width: WIDTH, height: HEIGHT }, preset: PRESET, seed: SEED, shots: [], errors: [] };
 
-  if (only.some((s) => ["card", "tile", "close", "seat"].includes(s))) {
+  if (only.some((s) => ["card", "tile", "plate", "close", "seat"].includes(s))) {
     const o = await open();
     const { page } = o;
     try {
@@ -222,6 +227,42 @@ const run = async () => {
           const name = `card.tile.${it.id.replace(/[^a-z0-9]+/g, "-")}.read.${tier}.png`;
           save(name, d.dataUrl, { what: "the house card with one thing's tile opened, in the left hand, from the place of the player's eyes through a narrow lens, to read the card", camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), cardFromTheEyesM: +len(sub(drawn.centre, EYES)).toFixed(4), frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, cardHeldBy: heldBy, cardDrawnAt: drawn, loadSeconds: o.loadSeconds, drawSeconds: d.drawSeconds });
           summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null });
+        }
+      }
+
+      // ---- the card, in the left hand, with the words an order puts on it ----
+      if (only.includes("plate")) {
+        const it = cfg.shop.items.find((x) => x.id === things[0]) ?? cfg.shop.items[0];
+        const tab = { tick: 200, presses: [`shop.category:${it.category}`] };
+        const tile = { tick: 230, presses: [`shop.tile:${it.id}`] };
+        // A press of Buy on the opened tile is an order; the plate says so until Sal has served it. A thing ordered
+        // on the night's first ticks is served before the card is up, and is OWNED on the card from then on.
+        const cases = [
+          { name: "ordered", script: [tab, tile, { tick: 260, presses: ["shop.buy"] }], orders: 1, bought: 0 },
+          { name: "ordered-x2", script: [tab, tile, { tick: 260, presses: ["shop.buy"] }, { tick: 290, presses: ["shop.buy"] }], orders: 2, bought: 0 },
+          { name: "owned.grid", script: [{ tick: 4, presses: [`shop.buy:${it.id}`] }, tab], orders: 0, bought: 1 },
+          { name: "owned.tile", script: [{ tick: 4, presses: [`shop.buy:${it.id}`] }, tab, tile], orders: 0, bought: 1 },
+          { name: "owned-x2.grid", script: [{ tick: 4, presses: [`shop.buy:${it.id}`] }, { tick: 8, presses: [`shop.buy:${it.id}`] }, tab], orders: 0, bought: 2 },
+          { name: "owned-x2.tile", script: [{ tick: 4, presses: [`shop.buy:${it.id}`] }, { tick: 8, presses: [`shop.buy:${it.id}`] }, tab, tile], orders: 0, bought: 2 },
+        ];
+        for (const c of cases) {
+          const made = await takeOf(page, c.script, PLATE_TICKS, "shop.card.held");
+          const frame = Math.floor(made.ticks / TICKS_PER_FRAME);
+          const shop = shopAt(made.take, made.ticks);
+          const held = made.take.slices.things.at(-1)[1].list.find((t) => t.kind === "house_card");
+          const heldBy = held?.heldBy ?? null;
+          const waiting = shop.orders.filter((o) => o.item === it.id).length + (shop.serve && shop.serve.item === it.id ? 1 : 0);
+          const bought = shop.bought.filter((b) => b.item === it.id).length;
+          if (heldBy !== "left") summary.errors.push(`plate ${c.name}: the left hand does not hold the card at the take's end (heldBy ${heldBy})`);
+          if (!shop.cardOpen) summary.errors.push(`plate ${c.name}: the card is not open at the take's end`);
+          if (waiting !== c.orders || bought !== c.bought) summary.errors.push(`plate ${c.name}: ${waiting} order(s) of the ${it.id} wait and ${bought} are bought at the take's end, not ${c.orders} and ${c.bought}`);
+          await draw(page, "eyes", frame, null);
+          const drawn = await page.evaluate(() => window.vrPokerShop.card());
+          const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: READ_FOV };
+          const d = await draw(page, "eyes", frame, camera);
+          const name = `card.plate.${c.name}.read.${tier}.png`;
+          save(name, d.dataUrl, { what: "the house card in the left hand with the words an order puts on it, from the place of the player's eyes through a narrow lens, to read the card", thing: it.id, camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), cardFromTheEyesM: +len(sub(drawn.centre, EYES)).toFixed(4), frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script: c.script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null, ordersOfTheThingWaiting: waiting, boughtOfTheThing: bought }, cardHeldBy: heldBy, cardDrawnAt: drawn, loadSeconds: o.loadSeconds, drawSeconds: d.drawSeconds });
+          summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null, waiting, bought });
         }
       }
 
