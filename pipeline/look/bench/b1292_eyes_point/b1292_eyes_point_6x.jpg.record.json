@@ -1,0 +1,32 @@
+{
+  "made": "Dec 5, 2026, 10:29 PM MT",
+  "agent": "world_light_m193",
+  "parentCommit": "efdde810ee5d03e34001854bd159ae78f5ed141e",
+  "lookSha256": "ff913f2af547e6d2be132edc1192acc486e2b8635d79194a68d85ab911461544",
+  "imageSha256": "d12b9cc40d37493f53d6b3d139ed68ae5aab6963e76666347372b4f378063c35",
+  "what": "B1292 (3) eyes' point 6x sheet on rough and film: Sal & Vince at t33 before/after + Donnie at open-eyed t200 beside F1-F3 copies",
+  "tiers": ["rough", "film"],
+  "view": "room.v1",
+  "viewport": "1280x720",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frames": { "sal_vince": 33, "donnie_open": 200 },
+  "peaksMeasured": {
+    "sal_L_rough": [219, 187, 168],
+    "sal_L_film": [211, 179, 158],
+    "sal_L_maxAbsDiff": 10,
+    "sal_R_rough": [232, 202, 186],
+    "sal_R_film": [214, 182, 162],
+    "sal_R_maxAbsDiff": 24,
+    "vince_R_rough": [229, 200, 182],
+    "vince_R_film": [221, 192, 173],
+    "vince_R_maxAbsDiff": 9,
+    "donnie_L_t200_rough": [228, 199, 182],
+    "donnie_L_t200_film": [216, 185, 165],
+    "donnie_L_maxAbsDiff": 17,
+    "donnie_R_t200_rough": [177, 139, 115],
+    "donnie_R_t200_film": [170, 132, 108],
+    "donnie_R_maxAbsDiff": 7
+  },
+  "referenceCopiesUsed": ["/tmp/b1269_F1.png", "/tmp/b1269_F2.png", "/tmp/b1269_F3.png"]
+}
