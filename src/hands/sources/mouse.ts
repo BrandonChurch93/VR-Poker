@@ -117,6 +117,28 @@ const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left")
  * asked otherwise. The way back to the hands going where they always went: `?handsHover=0` in a page's address,
  * VRPOKER_HANDS_HOVER=0 for a test or a probe, or HOVER.onArm set false by a test.
  */
+/**
+ * A PRESS DOES NOT LEAVE THE ARM EITHER (ruling B1275, 1 and 3). MEASURED before it: a press on Sal's glass sent the
+ * right wrist 1.2327 m from its shoulder, where the arm as drawn is 0.56 m; the sleeve lay across mid-table with no
+ * arm behind it, and the glass was pushed 87 mm and never taken. Now a press on a thing whose grasp lies past the
+ * arm's length sends the hand nowhere: it stays on its arm, toward the pointer, and the thing is taken only from
+ * inside the arm's length. By the same flag as the idle hover (HOVER.onArm; off, a press is what it was).
+ * NOT YET RULED, and so as they were (B1275, 3: "that one thing reaches as now until the lead has ruled"): the things
+ * the game means for the player, which lie past 0.56 m from one shoulder or both where the table lays them. His
+ * money (0.51 to 0.74 m), his cards, the keys (0.70 and 0.88 m), the house's card (0.57 and 0.60 m: the shop's door),
+ * the ranking card (0.68 m) and his own glass. tests/hands.mouse-press.test.ts holds the list by name.
+ */
+export const pressReachesAsNow = (port: TablePort, world: Readonly<World>, shape: ThingShape, side: HandSide): boolean =>
+  shape.kind === "fan" ||
+  // his own glass by the hand of its side (0.56 to 0.60 m; tests/hands.knock-or-take.test.ts takes it so). The
+  // other hand reaches 0.70 m for it across the seat and stays on its arm.
+  (shape.id === "glass.You" && shape.p[0] * (side === "right" ? 1 : -1) > 0) ||
+  shape.kind === "keys" ||
+  shape.kind === "house_card" ||
+  shape.kind === "ranking_card" ||
+  port.playerMoney(world).some((m) => m.id === shape.id) ||
+  port.playerCards(world).some((k) => k.id === shape.id);
+
 export const HOVER: { onArm: boolean } = {
   onArm: (() => {
     try {
@@ -445,8 +467,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         return;
       }
       const shape = pointed(world, side);
-      if (shape) grab(world, side, shape);
-      else s.looking = true;
+      if (!shape) s.looking = true;
+      // past the arm's length the hand is not sent (B1275, 1): it stays on its arm, toward the pointer
+      else if (!HOVER.onArm || pressReachesAsNow(port, world, shape, side) || dist(graspPose(side, c, shape).p, shoulderOf(side, c)) <= ARM_FULL_M) grab(world, side, shape);
     } else if (event.type === "up") {
       s.button = false;
       s.looking = false;
