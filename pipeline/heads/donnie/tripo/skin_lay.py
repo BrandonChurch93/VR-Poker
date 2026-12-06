@@ -79,6 +79,7 @@ ap.add_argument('--off', type=float, default=0.3); ap.add_argument('--on', type=
 ap.add_argument('--chord', type=float, default=0.4); ap.add_argument('--least', type=float, default=1.2); ap.add_argument('--rounds', type=int, default=3); ap.add_argument('--points', type=int, default=300)
 ap.add_argument('--relax', type=int, default=0); ap.add_argument('--lam', type=float, default=0.5); ap.add_argument('--cap', type=float, default=2.5); ap.add_argument('--flips', type=int, default=0)
 ap.add_argument('--linings', default=''); ap.add_argument('--under', type=float, default=1.5); ap.add_argument('--bake', action='store_true'); ap.add_argument('--moves', type=int, default=0); ap.add_argument('--folds', default='wind', choices=['wind', 'cut', 'keep']); ap.add_argument('--paint', action='store_true'); ap.add_argument('--laid-edge', type=float, default=0.0); ap.add_argument('--keep-picture', action='store_true'); ap.add_argument('--both-sides', action='store_true')
+ap.add_argument('--moves-floor', type=float, default=0.0); ap.add_argument('--field-hair-rows', default=''); ap.add_argument('--field-hair-under', type=float, default=1.5); ap.add_argument('--field-hair-front', type=float, default=0.5)
 ap.add_argument('--field', default=''); ap.add_argument('--field-linings', default=''); ap.add_argument('--field-under', type=float, default=2.0); ap.add_argument('--field-stiff', type=float, default=60.0); ap.add_argument('--field-grid', type=float, default=0.2); ap.add_argument('--field-back', default='lay', choices=['lay', 'hold']); ap.add_argument('--field-chart', type=float, default=0.0); ap.add_argument('--field-window', default=''); ap.add_argument('--field-even', type=int, default=0); ap.add_argument('--field-hair', type=float, default=0.3)
 a = ap.parse_args()
 box = np.array([float(v) for v in a.box.split(',')])
@@ -154,6 +155,17 @@ field_rep = None; field_pts = np.zeros(len(P), bool); chart_rows = np.zeros(len(
 def atlas_size():
     mat_ = J['materials'][[p_ for me in J['meshes'] if me['name'] == 'head' for p_ in me['primitives']][0]['material']]; im = J['images'][J['textures'][mat_['pbrMetallicRoughness']['baseColorTexture']['index']]['source']]
     v_ = J['bufferViews'][im['bufferView']]; o_ = v_.get('byteOffset', 0); return Image.open(io.BytesIO(bytes(B[o_:o_ + v_['byteLength']]))).size
+old_uv = []
+def left_texels(Wp, Hp):
+    """the texels the charted triangles lay in before and no triangle of the draw lies in or within 4 texels of now: they are set flat, which gives their bytes back"""
+    from PIL import ImageDraw
+    from scipy.ndimage import binary_dilation
+    if not old_uv: return np.zeros((Hp, Wp), bool)
+    mo = Image.new('L', (Wp, Hp), 0); dr = ImageDraw.Draw(mo)
+    for q_ in np.concatenate(old_uv): dr.polygon([(float(x_ * Wp - 0.5), float(y_ * Hp - 0.5)) for x_, y_ in q_], fill=255, outline=255)
+    mn = Image.new('L', (Wp, Hp), 0); dr = ImageDraw.Draw(mn)
+    for t_ in T: dr.polygon([(float(UV[i_, 0] * Wp - 0.5), float(UV[i_, 1] * Hp - 0.5)) for i_ in t_], fill=255, outline=255)
+    return (np.asarray(mo) > 0) & ~binary_dilation(np.asarray(mn) > 0, iterations=4)
 def free_place(cw, ch, Wp, Hp):
     """a rectangle of the pictures that no triangle of the draw lies in or within 4 texels of (the first found, rows first); it is then taken"""
     from PIL import ImageDraw
@@ -243,25 +255,45 @@ def field_lay():
             top_ = max(float(Wab[~only_l].max()), float(Wba[~only_l].max())); Wab = np.where(only_l, a.field_stiff * top_, Wab); Wba = np.where(only_l, a.field_stiff * top_, Wba)
             xy[fi] = solve(Wab, Wba); ar3 = areas(xy); even.append(dict(turned=int((ar3 <= 0).sum()), skinAreaMm2Least=round(float(ar3[skR].min()), 3), most=round(float(ar3[skR].max()), 2)))
         # 1g'. a triangle the map still turns over (the points round the window do not stand in a rounded line): each free point of one goes,
-        # of 60 places among its neighbours, to the one where the smallest of its triangles is largest; 30 sweeps at most
-        rng = np.random.default_rng(7); inc_ = {}
+        # to the place farthest inside all its triangles' far edges; 90 sweeps at most
+        from scipy.optimize import linprog
+        inc_ = {}
         for q_, tt in enumerate(trR):
             for p_ in tt: inc_.setdefault(int(p_), []).append(q_)
         nb_ = {}
         for x_, y_ in zip(ea, eb): nb_.setdefault(int(x_), []).append(int(y_)); nb_.setdefault(int(y_), []).append(int(x_))
         turned0 = int((areas(xy) <= 0).sum()); sweeps = 0
-        for sweeps in range(30):
-            bad = areas(xy) <= 1e-4
+        best_xy = xy.copy(); best_n = turned0
+        for sweeps in range(90):                             # sweeps 30..59 never raise the count; 0..29 and 60..89 may (the worst gets less bad), each run from the best so far, and the best stands
+            bad = areas(xy) <= 1e-4; nb_bad = int((areas(xy) <= 0).sum()); loose = not (30 <= sweeps < 60)
+            if nb_bad < best_n: best_n = nb_bad; best_xy = xy.copy()
             if not bad.any(): break
-            for p_ in np.unique(trR[bad]):
+            if sweeps in (30, 60) or (loose and nb_bad > 3 * best_n + 10): xy = best_xy.copy(); bad = areas(xy) <= 1e-4
+            pb_ = np.unique(trR[bad]); pb_ = np.unique(np.r_[pb_, [q_ for p_ in pb_ for q_ in nb_.get(int(p_), [])]]) if sweeps % 2 else pb_   # every other sweep their neighbours too make room
+            for p_ in pb_:
                 if not free[p_]: continue
-                tl = trR[inc_[int(p_)]]; nbp = xy[nb_[int(p_)]]; cand = np.r_[xy[p_][None], nbp.mean(0)[None], (rng.dirichlet(np.ones(len(nbp)), 58) @ nbp)]
-                best = None
-                for c_ in cand:
-                    q = xy.copy() if False else None; xs = np.where((tl == p_)[..., None], c_, xy[tl]); ar_c = 0.5 * ((xs[:, 1, 0] - xs[:, 0, 0]) * (xs[:, 2, 1] - xs[:, 0, 1]) - (xs[:, 1, 1] - xs[:, 0, 1]) * (xs[:, 2, 0] - xs[:, 0, 0])).min()
-                    if best is None or ar_c > best[0]: best = (ar_c, c_)
-                xy[p_] = best[1]
+                tl = trR[inc_[int(p_)]]; nbp = xy[nb_[int(p_)]]
+                # the place farthest inside every one of its triangles' far edges (a small linear programme; the middle of the star's kernel)
+                k_ = np.argmax(tl == p_, 1); A_ = xy[tl[np.arange(len(tl)), (k_ + 1) % 3]]; B_ = xy[tl[np.arange(len(tl)), (k_ + 2) % 3]]
+                e_ = B_ - A_; ln_ = np.maximum(np.linalg.norm(e_, axis=1), 1e-9); nx_ = -e_[:, 1] / ln_; ny_ = e_[:, 0] / ln_   # the inward side of edge A->B for a triangle that turns the right way
+                dn0 = nx_ * (xy[p_, 0] - A_[:, 0]) + ny_ * (xy[p_, 1] - A_[:, 1]); k = len(tl); bnd = [(nbp[:, 0].min(), nbp[:, 0].max()), (nbp[:, 1].min(), nbp[:, 1].max())]
+                res = linprog([0, 0, -1], A_ub=np.c_[-nx_, -ny_, np.ones(k)], b_ub=-(nx_ * A_[:, 0] + ny_ * A_[:, 1]), bounds=bnd + [(None, None)], method='highs')
+                if res.status == 0 and res.x[2] > 1e-6: xy[p_] = res.x[:2]; continue        # a place where all its triangles turn the right way
+                if loose:
+                    if res.status == 0 and res.x[2] > dn0.min() + 1e-9: xy[p_] = res.x[:2]
+                    continue
+                # none such: the place where the least is missing, summed over its triangles, for each to stand eps inside its far edge; taken
+                # when no more of its triangles are turned over than before (so the count never rises)
+                eps_ = 0.05; res = linprog(np.r_[0, 0, np.ones(k)], A_ub=np.c_[-nx_, -ny_, -np.eye(k)], b_ub=-(eps_ + nx_ * A_[:, 0] + ny_ * A_[:, 1]), bounds=bnd + [(0, None)] * k, method='highs')
+                if res.status == 0:
+                    dn1 = nx_ * (res.x[0] - A_[:, 0]) + ny_ * (res.x[1] - A_[:, 1]); c0 = int((dn0 <= 0).sum()); c1 = int((dn1 <= 0).sum())
+                    if c1 < c0 or (c1 == c0 and np.clip(eps_ - dn1, 0, None).sum() < np.clip(eps_ - dn0, 0, None).sum() - 1e-9): xy[p_] = res.x[:2]
+        if int((areas(xy) <= 0).sum()) > best_n: xy = best_xy          # the sweep with the fewest turned over stands
         untangle = dict(turnedBefore=turned0, sweeps=int(sweeps), turnedAfter=int((areas(xy) <= 0).sum()))
+        if os.environ.get('FIELD_DRY'):                      # only the flat map is tried (for choosing a window): what stays turned over, and where
+            bq = areas(xy) <= 0; print('DRY', 'L' if sgn > 0 else 'R', untangle, [[round(float(x_), 0) for x_ in xy[t_].mean(0)] for t_ in trR[bq]][:12])
+            if sgn < 0 or not a.both_sides: raise SystemExit(0)
+            continue
         if os.environ.get('FIELD_DBG'): np.savez(os.environ['FIELD_DBG'] + ('L' if sgn > 0 else 'R') + '.npz', xy=xy, Tw=Tw[R], lin=lin_t[R], fixed=fixed, free=free, xy0=np.c_[Pw @ e1, Pw @ e2])
         qx = (xy[fi, 0] - lo[0]) / g; qy = (xy[fi, 1] - lo[1]) / g; x0 = np.clip(np.floor(qx).astype(int), 0, W_ - 2); y0 = np.clip(np.floor(qy).astype(int), 0, H_ - 2); fx = np.clip(qx - x0, 0, 1); fy = np.clip(qy - y0, 0, 1)
         d4 = np.stack([depth[y0, x0], depth[y0, x0 + 1], depth[y0 + 1, x0], depth[y0 + 1, x0 + 1]], 1); nx = np.clip(np.round(qx).astype(int), 0, W_ - 1); ny = np.clip(np.round(qy).astype(int), 0, H_ - 1)
@@ -269,6 +301,22 @@ def field_lay():
         new = xy[fi, 0:1] * e1 + xy[fi, 1:2] * e2 + (dq - np.where(hairy, a.field_under, 0.0))[:, None] * v
         cq, _, dd_, _ = closest(new[~hairy]); sn = dd_ <= 1.0; tmp = new[~hairy]; tmp[sn] = cq[sn]; new[~hairy] = tmp
         moved = np.linalg.norm(new - Pw[fi], axis=1); Pw[fi] = new; rows_ = np.isin(w, fi); P[rows_] = Pw[w[rows_]]; field_pts |= rows_
+        # 1g''. THE HAIR OF THE DRAW IN THE WINDOW (--field-hair-rows a:b, the hair's old rows). A hair point that stands, along the direction, in
+        # front of where the direction first sees HIS SKIN goes --field-hair-under mm under that skin (his ear is not behind hair there);
+        # one that stands more than --field-hair-front mm in front of where it first sees his hair goes onto his hair. No point moves away from his surface.
+        hair_rep = None
+        if a.field_hair_rows:
+            ha_, hb_ = [int(x) for x in a.field_hair_rows.split(':')]; hp_ = np.unique(T[(orig >= ha_) & (orig < hb_)]); hx = np.c_[P[hp_] @ e1, P[hp_] @ e2]; hd = P[hp_] @ v
+            if a.field_window: hin = (hx[:, 0] * sgn >= wa0) & (hx[:, 0] * sgn <= wa1) & (hx[:, 1] >= wb0) & (hx[:, 1] <= wb1)
+            else: hin = np.ones(len(hp_), bool)
+            cx_h = np.round((hx[:, 0] - lo[0]) / g).astype(int); cy_h = np.round((hx[:, 1] - lo[1]) / g).astype(int); hin &= (cx_h >= 1) & (cx_h < W_ - 1) & (cy_h >= 1) & (cy_h < H_ - 1)
+            cx_h = np.clip(cx_h, 0, W_ - 1); cy_h = np.clip(cy_h, 0, H_ - 1); Dh = depth[cy_h, cx_h]; Kh = kd_[cy_h, cx_h]; onskin = np.isin(Kh, [1, 3, 4, 6])
+            m1 = hin & onskin & (hd > Dh - a.field_hair_under); m2 = hin & ~onskin & (hd > Dh + a.field_hair_front)
+            nd = np.where(m1, Dh - a.field_hair_under, np.where(m2, Dh, hd)); P[hp_] += (nd - hd)[:, None] * v
+            ht_ = T[(orig >= ha_) & (orig < hb_)]; fnh = np.cross(P[ht_[:, 1]] - P[ht_[:, 0]], P[ht_[:, 2]] - P[ht_[:, 0]]); acc = np.zeros((nw, 3))
+            for c_ in range(3): np.add.at(acc, w[ht_[:, c_]], fnh)
+            mvh = hp_[m2]; nn_ = acc[w[mvh]]; ln_h = np.linalg.norm(nn_, axis=1); okh = ln_h > 1e-12; N[mvh[okh]] = nn_[okh] / ln_h[okh, None]   # a hair point put onto his hair takes its triangles' own normal; one put under his skin keeps its normal (what is seen of its triangles is lit as before)
+            hair_rep = dict(hairPointsInTheWindow=int(hin.sum()), putUnderHisSkin=int(m1.sum()), putOntoHisHair=int(m2.sum()), moveMm=dict(mean=round(float(np.abs(nd - hd)[m1 | m2].mean()), 3) if (m1 | m2).any() else 0, most=round(float(np.abs(nd - hd).max()), 3)))
         chart_rep = None
         if a.field_chart > 0:
             # 1h. THE CHART (--field-chart texels a mm). The laid net takes an unwrapping of its own: the flat map itself, set into a free
@@ -279,13 +327,14 @@ def field_lay():
             ox, oy = free_place(cw + 2 * pad, ch + 2 * pad, Wp, Hp); uvn = np.c_[(ox + pad + (xy[pts, 0] - cmin[0]) * tex + 0.5) / Wp, (oy + pad + (xy[pts, 1] - cmin[1]) * tex + 0.5) / Hp]
             Cn = C[rep_].copy(); Cn[:, :3] = 1.0; P = np.r_[P, Pw[pts]]; N = np.r_[N, N[rep_]]; UV = np.r_[UV, uvn]; C = np.r_[C, Cn]; S = np.concatenate([S, S[:, rep_]], 1)
             if part is not None: part = np.r_[part, part[rep_]]
+            old_uv.append(UV[T[R]].copy())
             his_n = np.r_[his_n, np.zeros(len(pts), bool)]; went = np.r_[went, np.ones(len(pts), bool)]; field_pts = np.r_[field_pts, free[pts]]; T[R] = new_row[Tw[R]]; kind[R & lin_t] = 1; chart_rows[R] = True
             chart_rects.append((ox, oy, cw + 2 * pad, ch + 2 * pad)); chart_rep = dict(texelsAMm=tex, place=[int(ox), int(oy)], size=[cw + 2 * pad, ch + 2 * pad], pointRows=int(len(pts)), ofThemDoublesOfThePointsRoundTheWindow=int(fixed[pts].sum()), liningsThatNowOwnTexels=int((R & lin_t).sum()))
         # what the direction now sees: triangles of the box's net that it sees from the back, or edge on
         tr3 = Pw[Tw[R]]; fnv = np.cross(tr3[:, 1] - tr3[:, 0], tr3[:, 2] - tr3[:, 0]) @ v; ar_ = 0.5 * np.linalg.norm(np.cross(tr3[:, 1] - tr3[:, 0], tr3[:, 2] - tr3[:, 0]), axis=1)
         sides.append(dict(side='hisLeft' if sgn > 0 else 'hisRight', direction=[round(float(x), 4) for x in v], netTriangles=int(Rall.sum()), ofThemTheBackThatStays=back_n, laidTriangles=int(R.sum()), ofThemLinings=int((R & lin_t).sum()), pointsThatHold=int((inR & fixed).sum()), ofThemRoundTheBox=ring_n, pointsLaid=int(nf),
                           ofThemUnderHisHair=int(hairy.sum()), moveMm=dict(mean=round(float(moved.mean()), 3), most=round(float(moved.max()), 3)), gridCells=[W_, H_], cellsNoSampleFellIn=empty0, hisTrianglesRead=int(len(Tq)),
-                          seenFromTheBack=dict(skin=int(((fnv <= 0) & ~lin_t[R]).sum()), linings=int(((fnv <= 0) & lin_t[R]).sum())), trianglesWhoseThreePointsHoldLeftOut=allheld, evened=even[-1] if even else None, turnedOverPutRight=untangle, chart=chart_rep, liningsAreaMm2=round(float(ar_[lin_t[R]].sum()), 2), skinAreaMm2=round(float(ar_[~lin_t[R]].sum()), 1)))
+                          seenFromTheBack=dict(skin=int(((fnv <= 0) & ~lin_t[R]).sum()), linings=int(((fnv <= 0) & lin_t[R]).sum())), trianglesWhoseThreePointsHoldLeftOut=allheld, evened=even[-1] if even else None, turnedOverPutRight=untangle, hairOfTheDraw=hair_rep, chart=chart_rep, liningsAreaMm2=round(float(ar_[lin_t[R]].sum()), 2), skinAreaMm2=round(float(ar_[~lin_t[R]].sum()), 1)))
     field_rep = dict(direction=a.field, underHisHairMm=a.field_under, liningsPullTimes=a.field_stiff, gridMm=a.field_grid, liningRows=a.field_linings, sides=sides)
 if a.field:
     field_lay(); his_n |= field_pts; went |= field_pts
@@ -406,7 +455,7 @@ rel2 = relax(a.relax); flipped = flips(a.flips)
 # the mean of its neighbours' moves along the skin's edges (points at one place go as one); the points that stayed keep theirs and hold
 # the field. (Reading the moves again from the old net at the point's new place was tried: the old net lies in leaves over one another
 # there with unlike moves, and more triangles turned over, 62 against 30 in the smile on rough.)
-moves_d = np.zeros(0); moves_n = 0
+moves_d = np.zeros(0); moves_n = 0; moves_floor_n = 0
 if a.moves:
     _sp = np.zeros(len(P), bool); _sp[T[kind > 0].ravel()] = True; _go = np.ones(len(P), bool); _go[:n0] = np.linalg.norm(P[:n0] - P0, axis=1) > 1e-6
     w_ = weld(P); nw_ = int(w_.max()) + 1; free_w = np.zeros(nw_, bool); free_w[w_[_sp & _go & inbox(P)]] = True; hold_w = np.zeros(nw_, bool); hold_w[w_[~(_sp & _go & inbox(P))]] = True; free_w &= ~hold_w
@@ -417,6 +466,8 @@ if a.moves:
         acc = np.zeros_like(Sw); np.add.at(acc, (slice(None), E_[:, 0]), Sw[:, E_[:, 1]]); np.add.at(acc, (slice(None), E_[:, 1]), Sw[:, E_[:, 0]])
         Sw[:, free_w] = 0.5 * Sw[:, free_w] + 0.5 * acc[:, free_w] / np.maximum(deg[free_w], 1)[None, :, None]
     fp = free_w[w_]; moves_d = np.linalg.norm(Sw[:, w_[fp]] - S[:, fp], axis=2).max(0); S[:, fp] = Sw[:, w_[fp]]; moves_n = int(fp.sum())
+    if a.moves_floor > 0:                                 # an eased move smaller than --moves-floor mm is no move (each costs bytes in every shape)
+        sm_ = np.zeros(S.shape[:2], bool); nrm_ = np.linalg.norm(S[:, fp], axis=2); sm_[:, fp] = (nrm_ > 1e-6) & (nrm_ < a.moves_floor); moves_floor_n = int(sm_.sum()); S[sm_] = 0.0
 # 2f. THE LININGS UNDER (--linings a:b, old rows; --under mm). A point of a lining in the box that is no point of the skin (nor of a row that
 # is neither) and stands less than --under mm inside his surface, or outside it, goes to --under mm inside his surface at the nearest place.
 # On film the mouth's lining runs up behind the cheek into the wing's groove and stood up to 3.3 mm outside his surface under the pleat.
@@ -467,7 +518,7 @@ def texels_of(t, W_, H_):
     w1 = ((g[:, 0] - q[0, 0]) * (q[2, 1] - q[0, 1]) - (g[:, 1] - q[0, 1]) * (q[2, 0] - q[0, 0])) / ar; w2 = ((q[1, 0] - q[0, 0]) * (g[:, 1] - q[0, 1]) - (q[1, 1] - q[0, 1]) * (g[:, 0] - q[0, 0])) / ar
     bw = np.clip(np.c_[1 - w1 - w2, w1, w2], 0, 1); bw /= bw.sum(1, keepdims=True); return g.astype(int), bw, inside
 chart_t = chart_rows[orig]
-paint_t = np.nonzero((kind == 1) & ((went[T].any(1) & on[T].all(1)) | chart_t))[0] if a.paint else np.zeros(0, int); paint_n = 0; paint_blob = None; paint_d = np.zeros(0)
+paint_t = np.nonzero((kind == 1) & ((went[T].any(1) & on[T].all(1)) | chart_t))[0] if a.paint else np.zeros(0, int); paint_n = 0; paint_blob = None; paint_d = np.zeros(0); left_n = 0
 if len(paint_t):
     cbv, cim0 = image_of(mat['pbrMetallicRoughness']['baseColorTexture']); cfmt = cim0.format; cpx = np.array(cim0.convert('RGB')); H_, W_ = cpx.shape[:2]; seen_ = np.zeros((H_, W_), bool); diffs = []
     for t in paint_t:
@@ -479,6 +530,8 @@ if len(paint_t):
         from scipy.ndimage import distance_transform_edt
         sub = seen_[oy_:oy_ + ch_, ox_:ox_ + cw_]
         if sub.any() and not sub.all(): ix_ = distance_transform_edt(~sub, return_distances=False, return_indices=True); cpx[oy_:oy_ + ch_, ox_:ox_ + cw_] = cpx[oy_:oy_ + ch_, ox_:ox_ + cw_][ix_[0], ix_[1]]
+    lt_ = left_texels(W_, H_); left_n = int(lt_.sum())
+    if left_n: cpx[lt_] = np.round(cpx[lt_].mean(0)).astype(np.uint8)
     paint_n = int(seen_.sum()); paint_d = np.concatenate(diffs) if diffs else paint_d; buf = io.BytesIO(); oim = Image.fromarray(cpx)
     if cfmt == 'JPEG':
         from PIL import JpegImagePlugin
@@ -534,6 +587,8 @@ if 'normalTexture' in mat and len(flat_t) and not a.keep_picture:
         from scipy.ndimage import distance_transform_edt
         sub = mark[oy_:oy_ + ch_, ox_:ox_ + cw_]
         if sub.any() and not sub.all(): ix_ = distance_transform_edt(~sub, return_distances=False, return_indices=True); px[oy_:oy_ + ch_, ox_:ox_ + cw_] = px[oy_:oy_ + ch_, ox_:ox_ + cw_][ix_[0], ix_[1]]
+    lt_ = left_texels(px.shape[1], px.shape[0])
+    if lt_.any(): px[lt_] = (128, 128, 255) if px.shape[2] == 3 else (128, 128, 255, 255)
     buf = io.BytesIO(); out_im = Image.fromarray(px)
     if fmt == 'JPEG':
         from PIL import JpegImagePlugin
@@ -562,14 +617,14 @@ rep = dict(tool='skin_lay.py', file=os.path.basename(a.out), sha256Before=hashli
            laid=dict(points=(side(mv) if not a.field else dict(hisLeft=0, hisRight=0)), moveMm=dict(mean=round(float(lay_d.mean()), 3) if len(lay_d) else 0, most=round(float(lay_d.max()), 3) if len(lay_d) else 0), outsideFartherThanMostLeft=int(far.sum())),
            relax=dict(rounds=a.relax, lam=a.lam, capMm=a.cap, beforeTheSplit=dict(points=int(len(rel1)), moveMm=dict(mean=round(float(rel1.mean()), 3) if len(rel1) else 0, most=round(float(rel1.max()), 3) if len(rel1) else 0)),
                       afterTheSplit=dict(points=int(len(rel2)), moveMm=dict(mean=round(float(rel2.mean()), 3) if len(rel2) else 0, most=round(float(rel2.max()), 3) if len(rel2) else 0))),
-           edgesFlipped=int(flipped), liningsUnder=dict(rows=a.linings, underMm=a.under, points=int(len(under_d)), moveMm=dict(mean=round(float(under_d.mean()), 3), most=round(float(under_d.max()), 3)) if len(under_d) else None), movesEased=dict(rounds=a.moves, points=moves_n, changeMm=dict(mean=round(float(moves_d.mean()), 3), most=round(float(moves_d.max()), 3)) if len(moves_d) else None), trianglesWithNoAreaGone=int(gone.sum()),
+           edgesFlipped=int(flipped), liningsUnder=dict(rows=a.linings, underMm=a.under, points=int(len(under_d)), moveMm=dict(mean=round(float(under_d.mean()), 3), most=round(float(under_d.max()), 3)) if len(under_d) else None), movesEased=dict(rounds=a.moves, points=moves_n, floorMm=a.moves_floor, movesUnderTheFloorSetToNone=moves_floor_n, changeMm=dict(mean=round(float(moves_d.mean()), 3), most=round(float(moves_d.max()), 3)) if len(moves_d) else None), trianglesWithNoAreaGone=int(gone.sum()),
            split=dict(rounds=rounds, newPoints=int(sum(r_['newPoints'] for r_ in rounds)), newTriangles=int(len(T) - t0)),
            skinInTheBoxAfter=dict(points=int((skin_p & ib).sum()), pointsOffHisSurfaceMm=dict(mean=round(float(dA.mean()), 3), p95=round(float(np.percentile(dA, 95)), 3), most=round(float(dA.max()), 3)),
                                   triangles=int(len(ceA)), middlesOffHisSurfaceMm=dict(mean=round(float(dC.mean()), 3), p95=round(float(np.percentile(dC, 95)), 3), most=round(float(dC.max()), 3))),
            normalsSetToHis=dict(points=int(his_n.sum()), ofTheOldPointsAgainstHisBefore=against_before, laidSkinPoints=int(len(lp))),
            trianglesAgainstHisSurface=turned,
            field=field_rep,
-           colourPicture=dict(trianglesReadAgain=int(len(paint_t)), texelsReadAgain=paint_n, changeOf255=dict(mean=round(float(paint_d.mean()), 2), p95=round(float(np.percentile(paint_d, 95)), 1), most=int(paint_d.max())) if len(paint_d) else None, written=(paint_blob[2] if paint_blob else None)),
+           colourPicture=dict(trianglesReadAgain=int(len(paint_t)), texelsReadAgain=paint_n, texelsOfTheOldPlacesSetFlat=left_n, changeOf255=dict(mean=round(float(paint_d.mean()), 2), p95=round(float(np.percentile(paint_d, 95)), 1), most=int(paint_d.max())) if len(paint_d) else None, written=(paint_blob[2] if paint_blob else None)),
            normalPicture=dict(how='baked from his surface' if a.bake else 'flat', triangles=int(len(flat_t)), texels=texels, changeOf255=dict(mean=round(float(bake_d.mean()), 2), p95=round(float(np.percentile(bake_d, 95)), 1), most=int(bake_d.max())) if len(bake_d) else None, written=(blobs[2] if blobs else None)),
            bytes=os.path.getsize(a.out), sha256=hashlib.sha256(open(a.out, 'rb').read()).hexdigest())
 if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
