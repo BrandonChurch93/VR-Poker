@@ -570,9 +570,12 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           b.mark();
           b.step(8);
           const home12 = b.bigStep();
+          b.mark();
+          b.step(8);
+          const later = b.bigStep();
           if (process.env.REACH_ROWS)
             console.log(
-              `${say}: the wrist's largest step in one tick, out to the hold ${out.mm.toFixed(2)} mm (${out.side}, tick ${out.tick - pressedAt} of ${heldAt - pressedAt}); in the stroke's 4 ticks after the hold ${came.mm.toFixed(2)} mm (${came.side}); in the 8 ticks after those ${home12.mm.toFixed(2)} mm (${home12.side}, tick ${home12.tick - heldAt})`,
+              `${say}: the wrist's largest step in one tick, out to the hold ${out.mm.toFixed(2)} mm (${out.side}, tick ${out.tick - pressedAt} of ${heldAt - pressedAt}); in the stroke's 4 ticks after the hold ${came.mm.toFixed(2)} mm (${came.side}); in the 8 ticks after those ${home12.mm.toFixed(2)} mm (${home12.side}, tick ${home12.tick - heldAt}); in the 8 after those ${later.mm.toFixed(2)} mm (${later.side}, tick ${later.tick - heldAt})`,
             );
           expect(
             back,
@@ -580,11 +583,18 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           ).not.toBeNull();
           // by the stroke the hand comes up evenly as the thing comes (the lead's B1366, 4): MEASURED 3.59 mm a tick
           // where it was put up 20.23 mm in one
-          if (past)
-            expect(
-              came.mm,
-              `${say}: the wrist's largest step in one tick in the stroke's ticks, mm`,
-            ).toBeLessThanOrEqual(5);
+          expect(
+            came.mm,
+            `${say}: the wrist's largest step in one tick in the 4 ticks after the hold, mm`,
+          ).toBeLessThanOrEqual(5);
+          // and the hand that takes a thing it can reach (the lead's B1382, 7): MEASURED 13.01 mm in one tick 2 ticks
+          // after the hold and 8.69 mm 14 ticks after it, before the fingers' closing was kept to the hand's rise
+          // (the keys are carried up by the hand itself from 13 ticks after the hold, the solid hand on the real one:
+          // MEASURED 5.18 mm in one tick, 19 ticks after; that is the carry's own rise and is not held to this bar)
+          expect(
+            Math.max(home12.mm, id.startsWith("stack.") ? later.mm : 0),
+            `${say}: the wrist's largest step in one tick in the ${id.startsWith("stack.") ? 16 : 8} ticks after those, mm`,
+          ).toBeLessThanOrEqual(5);
           // the pointer home, the thing laid where it was taken from
           expect(b.to([lay[0], feltY, lay[2]], 0.6)).toBe(true);
           b.step(20);
