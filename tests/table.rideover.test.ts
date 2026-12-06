@@ -6,7 +6,10 @@
  * it or under it. B1342 (3)'s stop at the ranking card's edge is withdrawn." "One rule for both cards: no
  * thing ends over or under either, the clear place is clear of both by 5.0 mm, and the house card rises onto
  * no thing." The bars, with the two cards at home:
- *   (a) the stroke rows (3 speeds, the player's three places of money: two of stacks and the roll): the
+ *   (a) the stroke rows (3 speeds, the player's three places of money: two of stacks and the roll; and, since
+ *       a flat thing goes about a standing thing (B1497, 1; B1506, 3) and the strokes through those three
+ *       places meet the ashtray and the roll before the cards, a fourth place: one of his stacks laid alone
+ *       before the house card with no standing thing between it and the two cards): the
  *       count of the place's money past the line the same as with no card, and each thing's end place the
  *       same as with no card, to 1 mm;
  *   (b) where an end place would lie on a card, the thing ends 5.0 mm clear of both cards on the side of the
@@ -35,6 +38,8 @@ const SEEDS = [1987, 2, 5, 9];
 const SPEEDS = [0.6, 1.2, 2.4];
 const CARDS = ["ranking_card", "house_card"];
 const HEAD_MM = OFF_THE_CARD.headClearM * 1000;
+/** Where the fourth place's stack is laid: on the free felt 16 mm before the house card's near edge; from there toward the table's middle no standing thing is in its way. */
+const ALONE: Flat = [-0.02, 0.4];
 /** The gap seen from above between an outline and the nearer of the cards' outlines; 0 when it is over one. */
 const gapTo = (poly: Flat[], cards: Flat[][]): number => Math.min(...cards.map((c) => gapBetween(poly, c)));
 
@@ -121,6 +126,54 @@ const placeAlong = (o: Thing, cards: Flat[][], from: Flat, head: Flat, clearMm: 
   return [from[0] + head[0] * hi, from[1] + head[1] * hi];
 };
 
+/** How far two outlines (each convex) lie in one another, metres: the least way that parts them; 0 when they do not overlap. */
+const overlapOf = (a: Flat[], b: Flat[]): number => {
+  let least = Infinity;
+  for (const poly of [a, b]) {
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i]!;
+      const q = poly[(i + 1) % poly.length]!;
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (len < 1e-12) continue;
+      const n: Flat = [(q[1] - p[1]) / len, -(q[0] - p[0]) / len];
+      const span = (pts: Flat[]): [number, number] => {
+        let lo = Infinity;
+        let hi = -Infinity;
+        for (const c of pts) { const d = c[0] * n[0] + c[1] * n[1]; lo = Math.min(lo, d); hi = Math.max(hi, d); }
+        return [lo, hi];
+      };
+      const [alo, ahi] = span(a);
+      const [blo, bhi] = span(b);
+      const over = Math.min(ahi, bhi) - Math.max(alo, blo);
+      if (over <= 0) return 0;
+      least = Math.min(least, over);
+    }
+  }
+  return least === Infinity ? 0 : least;
+};
+/**
+ * The lead's B1497 (1), Dec 6, 2026: "bar 0 things at rest inside another's outline unless lying on it". The
+ * pairs of things at rest on the table of which one stands (it is not flat) and whose outlines seen from above
+ * lie over 0.01 mm in one another while their heights share over 0.1 mm (a thing that lies on another shares
+ * no height with it).
+ */
+const inAStandingOne = (things: ThingsSlice): string[] => {
+  const out: string[] = [];
+  const list = things.list.filter((g) => hasKind(g.kind) && g.where === "table" && g.heldBy === null && !g.data.path && Math.hypot(g.p[0], g.p[2]) < TABLE.radius);
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    const a = list[i]!;
+    const b = list[j]!;
+    if (kindOf(a.kind).flat === kindOf(b.kind).flat) continue;
+    if (Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]) > 0.4) continue;
+    const shared = Math.min(a.p[1] + halfOf(a), b.p[1] + halfOf(b)) - Math.max(a.p[1] - halfOf(a), b.p[1] - halfOf(b));
+    if (shared <= 1e-4) continue;
+    const deep = overlapOf(footprintOf(a) as Flat[], footprintOf(b) as Flat[]);
+    if (deep <= 1e-5) continue;
+    out.push(`${a.id} in ${b.id} by ${(deep * 1000).toFixed(2)} mm`);
+  }
+  return out;
+};
+
 /** One stroke at `speed` through the player's place `at` toward the table's middle, in the two worlds. */
 const stroke = (seed: number, speed: number, at: number) => {
   const A = makeWorld(seed); // with the two cards
@@ -129,8 +182,17 @@ const stroke = (seed: number, speed: number, at: number) => {
   for (const id of CARDS) B.things.list.splice(B.things.list.indexOf(thingById(B.things, id)!), 1);
   const cardsWas = JSON.stringify(cards.map((c) => [c.p, c.q]));
   const polys = cards.map((c) => footprintOf(c));
-  const placeA = moneyPlaces(A.things)[at]!;
-  const placeB = moneyPlaces(B.things)[at]!;
+  // The fourth place: the top stack of his first place laid alone at ALONE, in both worlds.
+  const alone = (things: ThingsSlice): { at: Flat; pile: Thing[] } => {
+    const pile = moneyPlaces(things)[0]!.pile;
+    const top = pile.reduce((a, t) => (t.p[1] > a.p[1] ? t : a));
+    top.p = [ALONE[0], TABLE.feltY + halfOf(top), ALONE[1]];
+    top.v = [0, 0, 0];
+    wake(top);
+    return { at: [ALONE[0], ALONE[1]], pile: [top] };
+  };
+  const placeA = at === 3 ? alone(A.things) : moneyPlaces(A.things)[at]!;
+  const placeB = at === 3 ? alone(B.things) : moneyPlaces(B.things)[at]!;
   const far = Math.hypot(placeA.at[0], placeA.at[1]);
   const ux = -placeA.at[0] / far;
   const uz = -placeA.at[1] / far;
@@ -180,13 +242,13 @@ const stroke = (seed: number, speed: number, at: number) => {
 };
 
 describe("what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5)", () => {
-  it(`${SEEDS.length * SPEEDS.length * 3} strokes (seeds ${SEEDS.join(", ")}; ${SPEEDS.join(", ")} m/s; the player's two places of stacks and his roll), each beside the same stroke with neither card`, () => {
+  it(`${SEEDS.length * SPEEDS.length * 4} strokes (seeds ${SEEDS.join(", ")}; ${SPEEDS.join(", ")} m/s; the player's two places of stacks, his roll, and one stack laid alone before the house card), each beside the same stroke with neither card`, () => {
     const rows: string[] = [];
     const sum = { strokes: 0, over: 0, wentOn: 0, ahead: 0, goneBack: 0, turned: 0, apartMm: 0, sinkMm: 0, raisedMm: 0 };
     for (const seed of SEEDS) {
       const places = moneyPlaces(makeWorld(seed).things).length;
       expect(places, `seed ${seed}: the player's places of money`).toBe(3);
-      for (const speed of SPEEDS) for (let at = 0; at < places; at++) {
+      for (const speed of SPEEDS) for (let at = 0; at < places + 1; at++) {
         const label = `seed ${seed}, ${speed} m/s, place ${at}`;
         const r = stroke(seed, speed, at);
         expect(r.ticks, `${label}: both worlds at rest within 900 ticks of the stroke's end`).toBeLessThan(900);
@@ -258,7 +320,7 @@ describe("what slides over the ranking card or the house card rides over it and 
         rows.push(`${label}: past the line ${pastA} with the cards, ${pastB} with none; ${wentOn} would end on a card's place: ${ahead} went on along the heading, ${goneBack} back along it, ${turned} to the nearest free place on their side; the others at most ${apartMm.toFixed(3)} mm from their place with no card; over a card ${r.over} thing-ticks, under its top ${r.sinkMm.toFixed(3)} mm, raised ${r.raisedMm.toFixed(2)} mm`);
       }
     }
-    expect(sum.strokes).toBe(SEEDS.length * SPEEDS.length * 3);
+    expect(sum.strokes).toBe(SEEDS.length * SPEEDS.length * 4);
     expect(sum.over, "thing-ticks over a card in all the strokes").toBeGreaterThan(100);
     expect(sum.wentOn, "things that would end on a card's place, in all the strokes").toBeGreaterThan(0);
     console.log(`MEASURED ${sum.strokes} strokes, each beside the same stroke with neither card:\n${rows.join("\n")}\nIn all: ${sum.over} thing-ticks over a card; ${sum.wentOn} things would end on a card's place: ${sum.ahead} went on along their heading to ${HEAD_MM} mm clear, ${sum.goneBack} back along it, ${sum.turned} to the nearest free place on their side; every other thing within ${sum.apartMm.toFixed(3)} mm of its place with no card; the count past the line the same as with no card in ${sum.strokes} of ${sum.strokes}; the most under a card's top ${sum.sinkMm.toFixed(3)} mm, the most raised ${sum.raisedMm.toFixed(2)} mm.`);
@@ -411,6 +473,92 @@ describe("what slides over the ranking card or the house card rides over it and 
     expect(sinkMm, "deepest in the card on any tick, mm").toBeLessThanOrEqual(1e-6);
     expect(highMm, "B1396 (3)(d): no jump over 1 mm").toBeLessThanOrEqual(1 + 1e-6);
     expect(JSON.stringify(cards.map((c) => [c.p, c.q])), "neither card moved").toBe(cardsWas);
+  });
+
+  // The lead's B1480 (5): "add the stack against the bottle to the rideover's row (bar: no thing at rest inside
+  // another's outline from above)", and B1497 (1): "bar 0 things at rest inside another's outline unless lying
+  // on it". The stack that lies nearest the whiskey bottle, driven by a hand at the bottle's middle; the hand
+  // stops 0.12 m short of it. (A stack passing through a standing thing under the pushing hand is carried
+  // NOT MET by name until B1506, 3; this row reads what lies at rest.)
+  it(`the stack nearest the whiskey bottle driven at it (seeds ${SEEDS.join(", ")}; ${SPEEDS.join(", ")} m/s): at rest no flat thing lies inside a standing thing's outline unless it lies on it`, () => {
+    const rows: string[] = [];
+    const inside: string[] = [];
+    const shoved: string[] = [];
+    const raised: string[] = [];
+    let strokes = 0;
+    let most = 0;
+    let slidOut = 0;
+    for (const seed of SEEDS) for (const speed of SPEEDS) {
+      const w = makeWorld(seed);
+      const bottle = thingById(w.things, "whiskey_bottle")!;
+      const home: Flat = [bottle.p[0], bottle.p[2]];
+      const standing = w.things.list.filter((t) => hasKind(t.kind) && !kindOf(t.kind).flat && t.where === "table");
+      const stoodAt = new Map(standing.map((t) => [t.id, [t.p[0], t.p[1], t.p[2]]]));
+      const gapToBottle = (t: Thing): number => gapBetween(footprintOf(t), footprintOf(bottle));
+      const near = w.things.list.filter((t) => t.kind === "stack" && t.where === "table").sort((a, b) => gapToBottle(a) - gapToBottle(b))[0]!;
+      const start: Flat = [near.p[0], near.p[2]];
+      const far = Math.hypot(home[0] - start[0], home[1] - start[1]);
+      const ux = (home[0] - start[0]) / far;
+      const uz = (home[1] - start[1]) / far;
+      const y = TABLE.feltY + HAND.palmBelowM + 0.002;
+      const end = far - 0.12;
+      const label = `seed ${seed}, ${speed} m/s, from ${near.id}`;
+      expect(inAStandingOne(w.things), `${label}: before the stroke`).toEqual([]);
+      const was0 = new Map(w.things.list.map((t) => [t.id, [t.p[0], t.p[2]] as Flat]));
+      const sideWas = new Map(w.things.list.filter((t) => t.kind === "stack").map((t) => [t.id, isPastLineOf(t.owner as SeatName ?? "You", [t.p[0], t.p[2]])]));
+      let inTicks = 0;
+      let deepest = 0;
+      const read = () => {
+        for (const t of w.things.list) {
+          if (t.kind !== "stack" || t.where !== "table" || t.heldBy !== null) continue;
+          if (Math.abs(t.p[0] - bottle.p[0]) > 0.2 || Math.abs(t.p[2] - bottle.p[2]) > 0.2) continue;
+          if (t.p[1] - halfOf(t) >= bottle.p[1] + halfOf(bottle) - 1e-4) continue;
+          const deep = overlapOf(footprintOf(t) as Flat[], footprintOf(bottle) as Flat[]);
+          if (deep > 1e-5) { inTicks++; deepest = Math.max(deepest, deep); }
+        }
+      };
+      let m = -0.11;
+      let was: [number, number, number] = [start[0] + ux * m, y, start[1] + uz * m];
+      while (m < end - 1e-9) {
+        m = Math.min(end, m + speed / clock.tickHz);
+        const now: [number, number, number] = [start[0] + ux * m, y, start[1] + uz * m];
+        pushWith(w.things, was, now, null, clock.tickHz);
+        w.step();
+        read();
+        was = now;
+      }
+      let ticks = 0;
+      for (; ticks < 900; ticks++) {
+        w.step();
+        read();
+        if (w.things.list.every((t) => t.asleep || t.heldBy !== null || t.where !== "table")) break;
+      }
+      expect(ticks, `${label}: at rest within 900 ticks of the stroke's end`).toBeLessThan(900);
+      strokes++;
+      for (const pair of inAStandingOne(w.things)) inside.push(`${label}: ${pair}`);
+      // Neither is pushed (the lead's B357): every standing thing over the place where it stood. (One that a
+      // stack came to lie under stands on the stack, higher by what lies under it: counted, and carried by name
+      // with the stack's way through the outline until B1506, 3.)
+      for (const t of standing) {
+        const was = stoodAt.get(t.id)!;
+        const along = Math.hypot(t.p[0] - was[0]!, t.p[2] - was[2]!) * 1000;
+        const up = (t.p[1] - was[1]!) * 1000;
+        if (along > 1e-6) shoved.push(`${label}: ${t.id} ${along.toFixed(3)} mm along the table`);
+        if (Math.abs(up) > 1e-6) raised.push(`${label}: ${t.id} ${up.toFixed(2)} mm up`);
+      }
+      const moved = w.things.list.filter((t) => t.kind === "stack" && t.where === "table" && Math.hypot(t.p[0] - was0.get(t.id)![0], t.p[2] - was0.get(t.id)![1]) > 1e-4);
+      const nearestMm = moved.length ? Math.min(...moved.map((t) => gapToBottle(t) * 1000)) : NaN;
+      const crossed = moved.filter((t) => isPastLineOf(t.owner as SeatName ?? "You", [t.p[0], t.p[2]]) !== sideWas.get(t.id)).length;
+      most = Math.max(most, deepest);
+      if (inTicks > 0) slidOut++;
+      rows.push(`${label}: ${moved.length} stacks moved; ${inTicks} stack-ticks inside the bottle's outline on the way, deepest ${(deepest * 1000).toFixed(2)} mm; at rest the nearest of them ${Number.isNaN(nearestMm) ? "none" : nearestMm.toFixed(2) + " mm"} from the bottle's outline, ${crossed} on the other side of their line than before; rest ${ticks} ticks after the stroke's end`);
+    }
+    console.log(`MEASURED ${strokes} strokes at the whiskey bottle: ${inside.length} flat things at rest inside a standing thing's outline and not on it${inside.length ? " (" + inside.join("; ") + ")" : ""}; ${shoved.length} standing things moved along the table; ${raised.length} standing things stand higher than before, on stacks that came to lie under them${raised.length ? " (" + raised.join("; ") + ")" : ""}; ${slidOut} strokes brought a stack inside the bottle's outline on the way (deepest ${(most * 1000).toFixed(2)} mm, under the pushing hand: NOT MET by name until B1506, 3):\n${rows.join("\n")}`);
+    expect(strokes).toBe(SEEDS.length * SPEEDS.length);
+    expect(slidOut, "strokes that brought a stack inside the bottle's outline on the way").toBe(0);
+    expect(raised, "standing things that stand higher than before").toEqual([]);
+    expect(inside, "flat things at rest inside a standing thing's outline and not on it").toEqual([]);
+    expect(shoved, "standing things moved along the table").toEqual([]);
   });
 
   // (c) Whole nights of the engine, the player's hands played for him, read on every tick. A thing lies on a

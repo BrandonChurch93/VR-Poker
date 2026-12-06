@@ -714,6 +714,78 @@ const gapToCard = (card: Thing, g: Thing, kind: Kind, x: number, z: number): num
   }
   return least;
 };
+/** How far two outlines (each convex) lie in one another, seen from above: the least way that parts them; 0 when they do not overlap. */
+const deepIn = (a: readonly Flat2[], b: readonly Flat2[]): number => {
+  let least = Infinity;
+  for (const poly of [a, b]) {
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i]!;
+      const q = poly[(i + 1) % poly.length]!;
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (len < 1e-12) continue;
+      const nx = (q[1] - p[1]) / len;
+      const nz = -(q[0] - p[0]) / len;
+      let alo = Infinity;
+      let ahi = -Infinity;
+      let blo = Infinity;
+      let bhi = -Infinity;
+      for (const c of a) { const d = c[0] * nx + c[1] * nz; if (d < alo) alo = d; if (d > ahi) ahi = d; }
+      for (const c of b) { const d = c[0] * nx + c[1] * nz; if (d < blo) blo = d; if (d > bhi) bhi = d; }
+      const over = Math.min(ahi, bhi) - Math.max(alo, blo);
+      if (over <= 0) return 0;
+      if (over < least) least = over;
+    }
+  }
+  return least === Infinity ? 0 : least;
+};
+/**
+ * WHAT LIES FLAT COMES TO REST IN NO STANDING THING'S OUTLINE (the lead's B1480, 5, and B1497, 1, Dec 6, 2026:
+ * "bar 0 things at rest inside another's outline unless lying on it").
+ *
+ * MEASURED before this: a stack driven by a hand at the whiskey bottle came to rest with the bottle's outline
+ * 45.05 mm inside its own (44 such pairs at rest over 12 strokes), and stacks pushed under the bottle's or a
+ * glass's middle lifted it 42.00 mm; `pushApart` reads only the things that are not flat. Now a flat thing
+ * sliding on the table, by itself or under a hand's push, goes about a thing that stands at its own height
+ * (`stopAtStanding`), `REST_CLEAR_M` clear of its outline, or stops there when no turn of a quarter or less
+ * is free. Neither is pushed (the lead's B357: "A sliding thing never pushes another thing"). The two cards
+ * that lie low are not read: the thing goes as it would with no card. What is nearer than that to a standing
+ * thing already (a thing that fell into its outline: NOT MET by name, B1439, 4) may go any way that brings
+ * it no nearer. The hand's own line is not bent here: a straight stroke goes on past a stack that has turned
+ * aside (the second half of B1506, 3, NOT MET by name).
+ *
+ * How deep the flat thing `t`, were its middle at (x, z), lies in the outline of a thing that stands at its
+ * own height; with `clear`, how deep in that outline grown by `clear`. 0 when it is in none.
+ */
+const deepInStanding = (list: readonly Thing[], t: Thing, kind: Kind, x: number, z: number, clear = 0): number => {
+  inWhich = null;
+  const h = halfOf(t);
+  let own: Flat2[] | null = null;
+  let most = 0;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (!g || g === t || !hasKind(g.kind) || !lies(g) || isFlat(g)) continue;
+    const dx = g.p[0] - x;
+    const dz = g.p[2] - z;
+    if (dx > 0.3 || dx < -0.3 || dz > 0.3 || dz < -0.3) continue;
+    const hg = halfOf(g);
+    if (t.p[1] - h >= g.p[1] + hg - 1e-4 || g.p[1] - hg >= t.p[1] + h - 1e-4) continue;
+    own ??= outlineAt(t, kind, x, z);
+    const theirs = outlineAt(g, kindOf(g.kind), g.p[0], g.p[2]);
+    let deep = deepIn(own, theirs);
+    if (clear > 0 && deep === 0) {
+      // Apart: nearer than `clear`, it is in the grown outline by what is short of it.
+      let gap = Infinity;
+      for (let a = 0; a < own.length; a++) for (let b = 0; b < theirs.length; b++) {
+        gap = Math.min(gap, toEdge(own[a]!, theirs[b]!, theirs[(b + 1) % theirs.length]!), toEdge(theirs[b]!, own[a]!, own[(a + 1) % own.length]!));
+      }
+      deep = Math.max(0, clear - gap);
+    } else if (clear > 0) deep += clear;
+    if (deep > most) { most = deep; inWhich = g; }
+  }
+  return most;
+};
+/** The standing thing the last call of `deepInStanding` found the flat thing deepest in; null when in none. */
+let inWhich: Thing | null = null;
 /** Is the thing `g`, were its middle at (x, z), over the card where it lies: outline over outline, seen from above? */
 const overCard = (card: Thing, g: Thing, kind: Kind, x: number, z: number): boolean =>
   !clearOfCard(card, card.p[0], card.p[2], g, kind, x, z, 0) && gapToCard(card, g, kind, x, z) === 0;
@@ -1054,6 +1126,61 @@ const stopAtCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number): void 
   t.v[2] *= lo;
 };
 
+/**
+ * A FLAT THING SLIDING GOES ABOUT A STANDING THING (B1497, 1 and B1506, 3; see `deepInStanding`). Called with
+ * the thing's speed for this step already set; it changes `t.v` only. The step is read in pieces of
+ * `OFF_THE_CARD.stepM` (so that no standing thing is stepped over); the first piece that ends nearer than
+ * `REST_CLEAR_M` to a standing thing is halved 12 times to the last place clear of it, and the rest of the
+ * step is turned by the least of sixteenths of a half turn (to a quarter turn at most, first to the side on
+ * which the thing's middle lies off the standing thing's) that keeps it clear. With no such turn it stops
+ * there. A thing that is nearer than that already may go any way that brings it no nearer.
+ */
+const stopAtStanding = (things: ThingsSlice, t: Thing, kind: Kind, h: number): void => {
+  if (!kind.flat || isLow(t.kind) || (t.v[0] === 0 && t.v[2] === 0)) return;
+  const list = things.list;
+  const dx = t.v[0] * h;
+  const dz = t.v[2] * h;
+  const far = Math.hypot(dx, dz);
+  const now = deepInStanding(list, t, kind, t.p[0], t.p[2], REST_CLEAR_M);
+  const clear = (x: number, z: number): boolean => deepInStanding(list, t, kind, x, z, REST_CLEAR_M) <= now + 1e-9;
+  const n = Math.max(1, Math.ceil(far / OFF_THE_CARD.stepM));
+  for (let i = 1; i <= n; i++) {
+    if (clear(t.p[0] + (dx * i) / n, t.p[2] + (dz * i) / n)) continue;
+    const at = inWhich;
+    let lo = (i - 1) / n;
+    let hi = i / n;
+    for (let k = 0; k < 12; k++) {
+      const mid = (lo + hi) / 2;
+      if (clear(t.p[0] + dx * mid, t.p[2] + dz * mid)) lo = mid;
+      else hi = mid;
+    }
+    const x0 = t.p[0] + dx * lo;
+    const z0 = t.p[2] + dz * lo;
+    const rest = far * (1 - lo);
+    const ux = dx / far;
+    const uz = dz / far;
+    // The side on which its middle lies off the standing thing's middle, seen along its way.
+    const first = at && -uz * (t.p[0] - at.p[0]) + ux * (t.p[2] - at.p[2]) < 0 ? -1 : 1;
+    for (let k = 1; k <= 8; k++) {
+      for (const side of [first, -first]) {
+        const a = (side * k * Math.PI) / 16;
+        const wx = ux * Math.cos(a) - uz * Math.sin(a);
+        const wz = ux * Math.sin(a) + uz * Math.cos(a);
+        let free = true;
+        const m = Math.max(1, Math.ceil(rest / OFF_THE_CARD.stepM));
+        for (let j = 1; j <= m && free; j++) free = clear(x0 + (wx * rest * j) / m, z0 + (wz * rest * j) / m);
+        if (!free) continue;
+        t.v[0] = (dx * lo + wx * rest) / h;
+        t.v[2] = (dz * lo + wz * rest) / h;
+        return;
+      }
+    }
+    t.v[0] *= lo;
+    t.v[2] *= lo;
+    return;
+  }
+};
+
 const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
   // What the card raised it by after its last step comes off first (liftOverCard): the step is the same with no card.
   dropUp(t);
@@ -1105,7 +1232,10 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
       if (off) {
         t.v[0] = off[0];
         t.v[2] = off[1];
-      } else stopAtCard(things, t, kind, h);
+      } else {
+        stopAtCard(things, t, kind, h);
+        stopAtStanding(things, t, kind, h);
+      }
     }
   } else {
     // On its way off the ranking card, or the ranking card on its way off a pile's top: it goes level to the
