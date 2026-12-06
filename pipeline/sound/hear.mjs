@@ -6,6 +6,9 @@
 //   node pipeline/sound/hear.mjs --cuts [--piece <key>]   hears the cut files (all, or one piece's), writes
 //        audio/records/words-heard.json and audio/records/WORDS-HEARD.md, exit 0 when no row is a fault, 3 otherwise
 //   node pipeline/sound/hear.mjs --scene <take stem>      prints the words heard on a kept scene, with their times
+//   node pipeline/sound/hear.mjs --languages              hears each row of pipeline/sound/row-languages.json with the
+//        model of many languages, the row's language handed over and not guessed (the lead's ruling B1368 (3)), and
+//        keeps the hearing in audio/records/words-heard.json with the model's name and the language beside it
 //
 // The tool (pinned, pipeline/sound/stt/requirements.txt): faster-whisper 1.2.1 on CTranslate2 4.9.1, models small.en
 // then medium.en, CPU, int8, the audio one channel at 16 kHz. Set up once, outside what ships:
@@ -23,6 +26,18 @@ import { isLaughToken } from "./lib/laugh.mjs";
 export const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 export const MODELS = ["small.en", "medium.en"];
 export const TOOL = "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz";
+// The lead's ruling B1368 (3), Dec 6, 2026, 1:15 AM MT: a row that is not in English is heard "with the model of many
+// languages, the language handed over and not guessed. ... The language comes from a small table of your own under
+// pipeline/sound that names the row and its language". The table names the model too. The English models above
+// hear such a row as English words (D1.157: "I love you" for "Jag älskar dig."), so their times are no times of
+// the row's words. Section 5's verdicts (hearCuts) are not touched by it.
+const languagesFile = path.join(root, "pipeline/sound/row-languages.json");
+export const readLanguages = (file = languagesFile) => JSON.parse(fs.readFileSync(file, "utf8"));
+export const LANGUAGE_MODEL = readLanguages().model;
+/** The language the table hands over for a row, or null (an English row). */
+export const languageOf = (id, table = readLanguages()) => table.rows[id]?.language ?? null;
+/** The key a hearing told its language is kept by: the file's sha256, the model and the language. Pure. */
+export const languageKey = (sha, language, model = LANGUAGE_MODEL) => `${sha}:${model}:${language}`;
 const dataFile = path.join(root, "audio/records/words-heard.json");
 const listFile = path.join(root, "audio/records/WORDS-HEARD.md");
 // Decision B39: the list lives in config/showcase.json under elevenlabs.checks.sameWords.
@@ -36,25 +51,44 @@ const shaOf = (file) => createHash("sha256").update(fs.readFileSync(file)).diges
 const mtNow = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/Boise", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date()) + " MT";
 export const readData = () => (fs.existsSync(dataFile) ? JSON.parse(fs.readFileSync(dataFile, "utf8")) : { note: "", heard: {}, rows: {} });
 
-/** Hears files with one model; what was heard before (same sha256, same model) is not heard again. Returns file -> { text, words }. */
-export const hearFiles = (files, model, data = readData()) => {
+/**
+ * Hears files with one model; what was heard before (same sha256, same model, same language handed over) is not
+ * heard again. `language`: handed to the tool and never guessed by it (B1368 (3)); none means the English models'
+ * own English. Returns file -> { text, words }.
+ */
+export const hearFiles = (files, model, data = readData(), language = null) => {
   const out = new Map();
   const need = [];
   for (const f of files) {
-    const key = `${shaOf(f)}:${model}`;
+    const key = language ? languageKey(shaOf(f), language, model) : `${shaOf(f)}:${model}`;
     if (data.heard[key]) out.set(f, data.heard[key]);
     else need.push({ f, key });
   }
   for (let i = 0; i < need.length; i += 40) {
     const part = need.slice(i, i + 40);
-    const r = spawnSync(python(), [path.join(root, "pipeline/sound/stt/hear.py"), model, ...part.map((x) => x.f)], { encoding: "utf8", maxBuffer: 1 << 28 });
+    const r = spawnSync(python(), [path.join(root, "pipeline/sound/stt/hear.py"), ...(language ? ["--language", language] : []), model, ...part.map((x) => x.f)], { encoding: "utf8", maxBuffer: 1 << 28 });
     if (r.status !== 0) throw new Error(`The speech-to-text tool did not run (${python()}): ${String(r.stderr || r.error).slice(-400)}`);
     const j = JSON.parse(r.stdout.slice(r.stdout.indexOf("{")));
     for (const x of part) {
-      const got = { ...j.files[x.f], model, when: mtNow(), file: path.relative(root, x.f) };
+      const got = { ...j.files[x.f], model, ...(language ? { language, languageBy: "handed to the tool by pipeline/sound/row-languages.json, not guessed by it" } : {}), when: mtNow(), file: path.relative(root, x.f) };
       data.heard[x.key] = got;
       out.set(x.f, got);
     }
+  }
+  return out;
+};
+
+/**
+ * Hears each row of the table of languages (its cut file) with the table's model, the language handed over.
+ * A file heard so before is not heard again. Returns [{ id, language, model, text, words }].
+ */
+export const hearLanguages = ({ cutsDir = path.join(root, "audio/voice/cuts"), data = readData(), table = readLanguages() } = {}) => {
+  const out = [];
+  for (const [id, row] of Object.entries(table.rows)) {
+    const f = path.join(cutsDir, `${id}.wav`);
+    if (!fs.existsSync(f)) throw new Error(`The table of languages names ${id}, and ${path.relative(root, f)} is not there.`);
+    const h = hearFiles([f], table.model, data, row.language).get(f);
+    out.push({ id, language: row.language, model: table.model, text: h.text, words: h.words });
   }
   return out;
 };
@@ -127,7 +161,15 @@ if (isMain) {
   const args = process.argv.slice(2);
   const flag = (name) => (args.indexOf(`--${name}`) >= 0 ? args[args.indexOf(`--${name}`) + 1] ?? true : null);
   const data = readData();
-  data.note = `What a free speech-to-text tool heard (kit/addenda/009, section 5, M24): ${TOOL}; models ${MODELS.join(" then ")}. A tool's word, not a hearing by a person. \`heard\`: by the file's sha256 and the model. \`rows\`: the verdict of each cut file. Written by node pipeline/sound/hear.mjs.`;
+  data.note = `What a free speech-to-text tool heard (kit/addenda/009, section 5, M24): ${TOOL}; models ${MODELS.join(" then ")}. A tool's word, not a hearing by a person. \`heard\`: by the file's sha256 and the model; a row that is not in English (pipeline/sound/row-languages.json, the lead's ruling B1368 (3)) is also kept by its sha256, the model ${LANGUAGE_MODEL} and the language handed to it, with \`language\` beside the model. \`rows\`: the verdict of each cut file. Written by node pipeline/sound/hear.mjs.`;
+  if (flag("languages")) {
+    for (const h of hearLanguages({ data })) {
+      console.log(`${h.id} (${h.model}, told ${h.language}; STATED by a tool): ${h.text}`);
+      console.log(h.words.map((w) => `  ${w.start.toFixed(2)} ${w.end.toFixed(2)} ${w.w} (${w.p})`).join("\n"));
+    }
+    writeData(data);
+    process.exit(0);
+  }
   if (flag("scene")) {
     const f = path.join(root, "audio/voice/source", `${flag("scene")}.wav`);
     for (const model of MODELS) {
@@ -176,6 +218,6 @@ if (isMain) {
     console.log(`${rows.length} cut files on the record; this run: ${cuts.length} heard, ${again.length} heard twice. Faults: ${faults.map((r) => r.id).join(", ") || "none"}. A line's remake: ${remakes.map((r) => r.id).join(", ") || "none"}. To listen to first: ${listen.map((r) => r.id).join(", ") || "none"}.`);
     process.exit(faults.length ? 3 : 0);
   }
-  console.error("Needs --cuts [--piece <key>] or --scene <take stem>.");
+  console.error("Needs --cuts [--piece <key>], --scene <take stem> or --languages.");
   process.exit(1);
 }
