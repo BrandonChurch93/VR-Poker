@@ -615,6 +615,17 @@ describe("Donnie's lids from the seat at 26.3 degrees upright: the edges at both
         }
       });
     }
+    for (const [look, says] of [["held", "the look held on the player"], ["cards", "the look at his cards (frame 33)"]]) {
+      // B1787 (3) (c), the pale specks: the head's builder's own bar until the lead rules another; it binds no one else.
+      it(`${tier}, ${says}: 0 px of the ball are seen away from the opening (a speck through or past the lid's skin), read on this head file`, () => {
+        const r = page.tiers[tier];
+        expect(r?.[look]?.ballSeenAwayFromTheOpening, `no reading of the ${tier} head's specks at ${says} in lid_edge_on_the_page_26_3.json`).toBeTruthy();
+        const s = r[look].ballSeenAwayFromTheOpening;
+        console.log(`donnie tripo head, ${tier}, ball seen away from the opening at ${says} from the seat at 26.3 degrees upright: ${s.px} px${s.at.map((q) => `, at ${q.px.join(",")} luma ${q.lumaInTheHeadFilesStill}`).join("")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
+        expect(r.headSha256).toBe(own());
+        expect(s.px).toBe(0);
+      });
+    }
     it(`${tier}, eyeBlink 1: 0 px of the ball show from the seat, read on this head file`, () => {
       const r = page.tiers[tier];
       expect(r?.blink, `no reading of the ${tier} head at eyeBlink 1 in lid_edge_on_the_page_26_3.json`).toBeTruthy();

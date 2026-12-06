@@ -12,6 +12,10 @@ carries its record and must have been drawn with the number 26.3 handed to the p
           33, no other eye shape): the pixels of the ball's marks (one channel under 0.08 of the greatest, the greatest over 24) inside
           the two eyes' boxes of the cards reading grown by 12 px on every side. A marked pixel there is ball showing through or past a
           shut lid. Needs the cards reading first (same frame, same camera, same pose).
+  specks  at each of the two looks (B1787 (3) (c)): pixels inside the two eyes' box grown by 14 px that are not the opening's (the
+          ball's joined pixels of lid_edge.py) nor next to it (8 neighbours), where the marked copy's still stands over 40 from the head
+          file's still in a channel and is over 40 redder (red less the greater of green and blue): ball seen away from the opening,
+          through or past the lid's skin. Said: the count, each place and the head file's still's luma there (a pale speck reads high).
 The head's test (shapes.test.mjs) holds the bars the lead gave in B1824 (2) and asks that every reading is of the head file as it
 stands. It does not say how the eye looks.
 """
@@ -28,7 +32,15 @@ def edge(pair):
     named, marked = pair.split(','); tmp = '/tmp/lid_page_rows.%d.json' % os.getpid()
     p = subprocess.run([sys.executable, os.path.join(here, 'lid_edge.py'), named, marked, '--mark-report', a.mark_report, '--step', '1.3', '--report', tmp], capture_output=True, text=True)
     assert p.returncode == 0, p.stderr[-600:]; r = json.load(open(tmp)); os.remove(tmp)
-    assert abs(r['camera']['fovDeg'] - 26.3) < 1e-6, 'the still was not drawn at 26.3'; return r
+    assert abs(r['camera']['fovDeg'] - 26.3) < 1e-6, 'the still was not drawn at 26.3'
+    from scipy import ndimage
+    K = np.asarray(Image.open(marked).convert('RGB'), float); N = np.asarray(Image.open(named).convert('RGB'), float); mx, mn = K.max(2), K.min(2); raw = (mx > 24) & (mn < 0.08 * mx)
+    R_, G_, B_ = K[..., 0], K[..., 1], K[..., 2]; marks = ((G_ > 40) & (G_ > 2 * R_) & (G_ > 2 * B_)) | ((B_ > 40) & (B_ > 2 * R_) & (B_ > 2 * G_))
+    lab, _ = ndimage.label(raw, structure=np.ones((3, 3))); keep = np.unique(lab[marks]); ball = np.isin(lab, keep[keep > 0]); ys, xs = np.nonzero(ball)
+    box = [int(xs.min()) - 14, int(ys.min()) - 14, int(xs.max()) + 14, int(ys.max()) + 14]; red = lambda Q: Q[..., 0] - np.maximum(Q[..., 1], Q[..., 2])
+    sp = (np.abs(K - N).max(2) > 40) & (red(K) > red(N) + 40) & ~ndimage.binary_dilation(ball, structure=np.ones((3, 3))); m = np.zeros_like(sp); m[box[1]:box[3] + 1, box[0]:box[2] + 1] = True; sp &= m
+    ys, xs = np.nonzero(sp); r['ballSeenAwayFromTheOpening'] = dict(boxPx=box, px=int(sp.sum()), at=[dict(px=[int(x), int(y)], lumaInTheHeadFilesStill=int(round(float(N[y, x] @ np.array([0.2126, 0.7152, 0.0722]))))) for x, y in zip(xs, ys)][:40])
+    return r
 if a.held: row['held'] = edge(a.held)
 if a.cards: row['cards'] = edge(a.cards)
 if a.blink:
@@ -43,5 +55,5 @@ if a.blink:
     row['blink'] = dict(marked=dict(still=os.path.basename(a.blink), sha256=sha(a.blink)), checkout=rec['checkout']['commit'], camera=rec['camera'], page=rec.get('page'), faceShapes=face,
                         eyeballs=rec.get('eyeballs', {}).get('look'), eyeShapesTheStillWasDrawnWith=sh, eyesFromThePicturesLeft=eyes)
 doc['tiers'][a.tier] = row; json.dump(doc, open(a.out, 'w'), indent=1)
-say = lambda r: [(e['lowerEdge']['greatestStepPx'], e['upperEdge']['greatestStepPx'], e['crossed']['px']) for e in r['eyesFromThePicturesLeft']]
+say = lambda r: [(e['lowerEdge']['greatestStepPx'], e['upperEdge']['greatestStepPx'], e['crossed']['px']) for e in r['eyesFromThePicturesLeft']] + [dict(specks=r['ballSeenAwayFromTheOpening']['px'])]
 print(json.dumps(dict(tier=a.tier, head=row['headSha256'][:8], held=say(row['held']) if 'held' in row else None, cards=say(row['cards']) if 'cards' in row else None, blink=[e['ballPxShowing'] for e in row['blink']['eyesFromThePicturesLeft']] if 'blink' in row else None)))

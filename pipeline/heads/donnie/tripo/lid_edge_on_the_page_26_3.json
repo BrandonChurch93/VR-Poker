@@ -145,7 +145,17 @@
        ]
       }
      }
-    ]
+    ],
+    "ballSeenAwayFromTheOpening": {
+     "boxPx": [
+      552,
+      294,
+      736,
+      341
+     ],
+     "px": 0,
+     "at": []
+    }
    },
    "cards": {
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
@@ -281,7 +291,25 @@
        ]
       }
      }
-    ]
+    ],
+    "ballSeenAwayFromTheOpening": {
+     "boxPx": [
+      483,
+      370,
+      605,
+      409
+     ],
+     "px": 1,
+     "at": [
+      {
+       "px": [
+        598,
+        385
+       ],
+       "lumaInTheHeadFilesStill": 47
+      }
+     ]
+    }
    }
   },
   "rough": {
@@ -427,7 +455,17 @@
        ]
       }
      }
-    ]
+    ],
+    "ballSeenAwayFromTheOpening": {
+     "boxPx": [
+      553,
+      295,
+      735,
+      340
+     ],
+     "px": 0,
+     "at": []
+    }
    },
    "cards": {
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
@@ -560,7 +598,39 @@
        "boxPx": null
       }
      }
-    ]
+    ],
+    "ballSeenAwayFromTheOpening": {
+     "boxPx": [
+      483,
+      367,
+      611,
+      408
+     ],
+     "px": 3,
+     "at": [
+      {
+       "px": [
+        568,
+        385
+       ],
+       "lumaInTheHeadFilesStill": 166
+      },
+      {
+       "px": [
+        508,
+        396
+       ],
+       "lumaInTheHeadFilesStill": 187
+      },
+      {
+       "px": [
+        587,
+        398
+       ],
+       "lumaInTheHeadFilesStill": 186
+      }
+     ]
+    }
    },
    "blink": {
     "marked": {
