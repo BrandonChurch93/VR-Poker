@@ -16,6 +16,26 @@ Way 1, timers: split.mjs.txt run from the tree's root (each system's step wrappe
        34.6 ms    0.3 %      5.1 us a tick  vince (slot men)
         2.2 ms    0.0 %      0.3 us a tick  game.shopGives (slot game)
 
+A FAULT OF THIS RECORD, said by its maker: the block above was typed into this file from the maker's notes of the
+first timed run, not copied from the tool's output. The stepping time, the sum and each system's milliseconds are
+the notes'; the per cent and the microseconds a tick are arithmetic on them; the figure startNightMs 1074.7 and the
+slots' names of that first run stand on nothing the maker still holds and are UNKNOWN for it.
+A second timed run, 4:53:17 to 4:53:32 AM MT, the same tree, alone on the machine, the tool's output VERBATIM:
+{"preset":"hand.whole","seed":2,"startTick":1865,"ticks":6840,"endTick":8705,"soundEvents":212,"startNightMs":1017.2,"stepMs":13157.6,"plain":false,"systems":13,"sumOfSystemsMs":12615.3}
+    10153.0 ms   77.2 %   1484.4 us a tick  ui (slot ui)
+      719.0 ms    5.5 %    105.1 us a tick  hands (slot hands)
+      564.6 ms    4.3 %     82.5 us a tick  things (slot things)
+      418.5 ms    3.2 %     61.2 us a tick  shop (slot shop)
+      262.6 ms    2.0 %     38.4 us a tick  moves (slot moves)
+      123.7 ms    0.9 %     18.1 us a tick  game (slot game)
+      101.3 ms    0.8 %     14.8 us a tick  sal (slot men)
+       75.9 ms    0.6 %     11.1 us a tick  room (slot room)
+       69.0 ms    0.5 %     10.1 us a tick  sound (slot sound)
+       53.4 ms    0.4 %      7.8 us a tick  donnie (slot men)
+       37.7 ms    0.3 %      5.5 us a tick  talk (slot talk)
+       34.4 ms    0.3 %      5.0 us a tick  vince (slot men)
+        2.2 ms    0.0 %      0.3 us a tick  game.shopGives (slot game)
+
 Way 2, a sampled profile of the plain run (node --cpu-prof split.mjs --plain; 13,059.3 ms of stepping), read by cols.mjs and names.mjs:
 SELF
   2.32 s  src/ui/placer.ts col 7693 (anonymous) -> clearOfProjected   [...nst clearOfProjected=__name(|(edge,proj,rect,room=0,checkSoft=t]
