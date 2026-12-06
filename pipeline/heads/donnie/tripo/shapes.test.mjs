@@ -415,3 +415,52 @@ describe("Donnie's upper lids at the look down: the ball shows in one stretch, w
     }
   }
 });
+
+/**
+ * B1731 (6): the black line beside the mouth at the look at the player with the widest speech shape (film, from the seat at 3x). Read by
+ * skin_part.py and dark_line.py: no edge-joined points of the skin part there (most 0.088 mm on film, 0.124 mm on rough), and at 551 of
+ * the line's 1,153 dark pixels a triangle of the head's own skin stands in front, seen from its back, which the page does not draw. So the
+ * row reads the skin's folding: a skin triangle (the hair, _PART 6, left out) of the chin and the fold under the lower lip (its middle at
+ * rest within 60 mm of x 0, between 180 and 75 mm under the head's origin, in front of 40 mm behind it) is TURNED OVER in a face when its
+ * own normal in the face points more than 90 degrees away from its normal at rest. The bar is 0 at the two widest faces of the page's
+ * speech: jawOpen 0.678 alone (Donnie's line E1.10, frame 17, the largest jawOpen in his lines) and viseme_aa 1 with jawOpen 0.749.
+ */
+const turnedUnderTheLip = (glb, face) => {
+  const part = glb.parts.get("head");
+  const head = part.primitives[0];
+  const n = head.positions.length / 3;
+  const P = new Float64Array(3 * n), Q = new Float64Array(3 * n);
+  for (let i = 0; i < 3 * n; i++) { P[i] = (head.positions[i] + part.translation[i % 3]) * 1000; Q[i] = P[i]; }
+  for (const [name, w] of Object.entries(face)) {
+    const s = head.shapes.get(name);
+    if (!s) throw new Error(`the head has no shape ${name}`);
+    for (let i = 0; i < 3 * n; i++) Q[i] += w * s[i] * 1000;
+  }
+  const skin = (i) => !head.partOfPoint || head.partOfPoint[i] !== 6;
+  const normal = (X, a, b, c) => {
+    const u = [X[3 * b] - X[3 * a], X[3 * b + 1] - X[3 * a + 1], X[3 * b + 2] - X[3 * a + 2]], v = [X[3 * c] - X[3 * a], X[3 * c + 1] - X[3 * a + 1], X[3 * c + 2] - X[3 * a + 2]];
+    return [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  };
+  let turned = 0, area = 0;
+  for (let t = 0; t < head.indices.length; t += 3) {
+    const [a, b, c] = [head.indices[t], head.indices[t + 1], head.indices[t + 2]];
+    if (!skin(a) || !skin(b) || !skin(c)) continue;
+    const mid = [0, 1, 2].map((k) => (P[3 * a + k] + P[3 * b + k] + P[3 * c + k]) / 3);
+    if (Math.abs(mid[0]) > 60 || mid[1] < -180 || mid[1] >= -75 || mid[2] <= -40) continue;
+    const n0 = normal(P, a, b, c), n1 = normal(Q, a, b, c);
+    if (n0[0] * n1[0] + n0[1] * n1[1] + n0[2] * n1[2] < 0) { turned++; area += Math.hypot(...n0) / 2; }
+  }
+  return { turned, area };
+};
+
+describe("Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6))", () => {
+  for (const tier of ["film", "rough"]) {
+    for (const [name, face] of [["jawOpen 0.678 alone", { jawOpen: 0.678 }], ["viseme_aa 1 with jawOpen 0.749", { viseme_aa: 1, jawOpen: 0.749 }]]) {
+      it(`${tier}, ${name}: no skin triangle of the chin and the fold under the lower lip is turned over`, () => {
+        const r = turnedUnderTheLip(readGlb(new Uint8Array(readFileSync(`${DIR}/donnie-head.${tier}.glb`))), face);
+        console.log(`donnie tripo head, ${tier}, ${name}: ${r.turned} skin triangles under the lower lip turned over, ${r.area.toFixed(1)} mm2 at rest`);
+        expect(r.turned).toBe(0);
+      });
+    }
+  }
+});
