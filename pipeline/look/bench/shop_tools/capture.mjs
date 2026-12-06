@@ -3,7 +3,7 @@
 // every picture is the world of a scripted take at one frame, with no bench override, so what is
 // drawn is what the shop's code does with the presses a script (or, later, a hand) gives it.
 //
-//   node pipeline/look/bench/shop_tools/capture.mjs --out /tmp/shop_passNN --tier film|rough [--only card,close,seat,lamp] [--things a,b] [--allow-changes]
+//   node pipeline/look/bench/shop_tools/capture.mjs --out /tmp/shop_passNN --tier film|rough [--only card,close,seat,lamp] [--things a,b] [--read-ppd 25] [--allow-changes]
 //
 // The pictures are written OUTSIDE the tree (kit/addenda/015): --out must not be inside the repo. Each
 // picture gets a .record.json that names the full commit; with anything changed or untracked in the
@@ -11,7 +11,10 @@
 // is not a proof).
 //
 // Sets:
-//   card   the house card open on each tab, in the left hand, from the player's eyes
+//   card   the house card open on each tab, in the left hand, from the player's eyes; and the same frame through
+//          a narrow lens to read it. With --read-ppd N that lens is set so the picture's middle holds N pixels to
+//          a degree of view: the size of a frame of the kit's reading test (kit/07-QUALITY-BAR.md, Reading;
+//          captions.readingPixelsPerDegree in config/showcase.json, 25). Without it the lens is 26 degrees high.
 //   close  each bought thing alone, close, where Sal's slide leaves it
 //   seat   the same take, from the seat (the view room.v1 and the player's eyes looking down at the felt)
 //   lamp   the room from the seat after one pull of the lamp's chain, with three bought things on the felt
@@ -52,6 +55,9 @@ const PRESET = flag("preset", "hand.before-draw");
 const ITEMS = cfg.shop.items.map((it) => it.id);
 const things = flag("things", ITEMS.join(",")).split(",").filter((id) => ITEMS.includes(id));
 const CATEGORIES = cfg.shop.categories;
+// --read-ppd N: pixels to a degree at the middle of the card set's reading picture (a pinhole lens holds more toward its edges).
+const READ_PPD = Number(flag("read-ppd", 0));
+const READ_FOV = READ_PPD > 0 ? +((2 * Math.atan(HEIGHT / 2 / ((READ_PPD * 180) / Math.PI)) * 180) / Math.PI).toFixed(4) : 26;
 const HZ = cfg.clock.tickHz;
 const TICKS_PER_FRAME = HZ / cfg.clock.captureFps;
 
@@ -185,9 +191,10 @@ const run = async () => {
           const common = { frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, cardHeldBy: heldBy, cardDrawnAt: drawn, leftWrist: wrist, loadSeconds: o.loadSeconds };
           save(name, d.dataUrl, { what: "the house card open on one tab, in the left hand, from the player's eyes", view: "eyes", ...common, drawSeconds: d.drawSeconds });
           // The same frame from the same eyes through a narrow lens, to read the card's words and prices.
-          const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: 26 };
+          const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: READ_FOV };
           const d2 = await draw(page, "eyes", frame, camera);
-          save(name.replace(`.${tier}.png`, `.read.${tier}.png`), d2.dataUrl, { what: "the same frame from the place of the player's eyes through a narrow lens, to read the card", camera, ...common, drawSeconds: d2.drawSeconds });
+          const fromEyes = +len(sub(drawn.centre, EYES)).toFixed(4);
+          save(name.replace(`.${tier}.png`, `.read.${tier}.png`), d2.dataUrl, { what: "the same frame from the place of the player's eyes through a narrow lens, to read the card", camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), cardFromTheEyesM: fromEyes, ...common, drawSeconds: d2.drawSeconds });
           summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null });
         }
       }
