@@ -2,8 +2,8 @@
  "man": "sal",
  "tier": "rough",
  "in": "sal-head.rough.glb",
- "inSha256": "5d59e64e5feffdc7dcfbc7ba5dcd0b14d2af93fb9096cd1dc2862dcc334df2dc",
- "inFromCommit": "7c95c5da02036a795caf959f4986671162ccb6a3",
+ "inSha256": "5fa137472c2d329df62fa44ee82612dc6cb381ae98bf78e11f4e676c263989d8",
+ "inFromCommit": "4f4646b9a376c560af22628c0aa10d77237d09f3",
  "before": {
   "triangles": 12366,
   "points": 6975,
@@ -152,11 +152,11 @@
  },
  "jawSharesSeen": {
   "eyeSquintLeft": [
-   -0.0015,
+   -0.0012,
    0.993
   ],
   "eyeSquintRight": [
-   -0.0015,
+   -0.0012,
    0.993
   ],
   "mouthClose": [
@@ -248,11 +248,11 @@
    0.942
   ],
   "cheekSquintLeft": [
-   -0.0053,
+   -0.0047,
    0.958
   ],
   "cheekSquintRight": [
-   -0.0027,
+   -0.0023,
    0.98
   ],
   "viseme_PP": [
@@ -318,7 +318,7 @@
  },
  "jaw": {
   "pointsRiding": 182,
-  "turnDegreesAtJawOpen1": 1.92,
+  "turnDegreesAtJawOpen1": 1.93,
   "fitRmsMm": 4.811,
   "chinStepMm": [
    0.0,
@@ -360,8 +360,26 @@
    ]
   }
  },
+ "rings": {
+  "firstRingPointsOnTheLipsEdge": 6,
+  "farthestMoveMm": 33.73,
+  "firstRingHalfWidthMm": {
+   "before": [
+    44.5,
+    44.5
+   ],
+   "after": [
+    39.9,
+    39.1
+   ]
+  },
+  "deeperRingsWidenedBy": {
+   "hisLeft": 1.0,
+   "hisRight": 1.0
+  }
+ },
  "hollowFacesInward": {
-  "band": 0.887,
+  "band": 0.875,
   "ringsAsAuthored": 0.0
  },
  "hollowsWallKeptInTheHeadByItsTriangles": {
@@ -374,10 +392,34 @@
   }
  },
  "hollowKeptInTheHead": {
+  "viseme_SS": {
+   "into": "viseme_SS",
+   "points": 1,
+   "farthestMm": 4.0,
+   "notBroughtIn": 0
+  },
+  "viseme_RR": {
+   "into": "viseme_RR",
+   "points": 1,
+   "farthestMm": 4.0,
+   "notBroughtIn": 0
+  },
   "viseme_aa": {
    "into": "viseme_aa",
    "points": 1,
    "farthestMm": 2.5,
+   "notBroughtIn": 0
+  },
+  "viseme_I": {
+   "into": "viseme_I",
+   "points": 1,
+   "farthestMm": 6.5,
+   "notBroughtIn": 0
+  },
+  "viseme_O": {
+   "into": "viseme_O",
+   "points": 1,
+   "farthestMm": 2.0,
    "notBroughtIn": 0
   }
  },
@@ -385,7 +427,7 @@
  "roomMade": {
   "rest": {
    "into": "the piece's place at rest",
-   "points": 27,
+   "points": 29,
    "farthestMm": 7.35,
    "notCleared": 0
   },
@@ -415,40 +457,69 @@
   },
   "viseme_RR": {
    "into": "viseme_RR",
-   "points": 5,
-   "farthestMm": 1.1,
+   "points": 8,
+   "farthestMm": 1.35,
    "notCleared": 0
   },
   "viseme_aa": {
    "into": "viseme_aa",
-   "points": 38,
-   "farthestMm": 4.1,
+   "points": 40,
+   "farthestMm": 4.35,
    "notCleared": 0
   },
   "viseme_O": {
    "into": "viseme_O",
-   "points": 6,
-   "farthestMm": 1.6,
+   "points": 8,
+   "farthestMm": 1.85,
    "notCleared": 0
   },
   "viseme_U": {
    "into": "viseme_U",
-   "points": 5,
-   "farthestMm": 0.85,
+   "points": 8,
+   "farthestMm": 1.85,
    "notCleared": 0
   },
   "mouthDimple both": {
    "into": "mouthDimpleRight",
-   "points": 2,
+   "points": 4,
    "farthestMm": 1.1,
    "notCleared": 0
   },
   "face aaWidest": {
    "into": "viseme_aa",
-   "points": 1,
+   "points": 5,
    "farthestMm": 1.6,
    "notCleared": 0
   }
+ },
+ "ringsInOrder": {
+  "rings": 3,
+  "columns": 14,
+  "gapMm": 1.5,
+  "gapInAFaceMm": 0.5,
+  "rest": {
+   "pairsOutOfOrderBefore": 0,
+   "pointsMoved": 0,
+   "farthestMm": 0.0,
+   "columnsWithNoRoomBeforeTheNeck": 0,
+   "pairsOutOfOrderAfter": 0
+  },
+  "shapesPushed": {},
+  "facesPushed": {},
+  "pairsLeftOutOfOrderForTheNecksSake": {},
+  "pointsLaidOnTheRingInFront": 0
+ },
+ "oneLight": {
+  "toward": [
+   0.0,
+   -0.371,
+   0.928
+  ],
+  "parts": {
+   "5": 1.0,
+   "4": 0.5
+  },
+  "pointsTurned": 147
  },
  "texel": {
   "hint": [
@@ -477,6 +548,15 @@
    0.8148
   ]
  },
+ "hollowGain": 1.6,
+ "hollowFloor": {
+  "linear": [
+   0.07,
+   0.0175,
+   0.015
+  ],
+  "pointsRaised": 15
+ },
  "colourOverOneBefore": {
   "points": 24,
   "greatest": 1.2418
@@ -491,7 +571,7 @@
  "colourOverOne": 0,
  "mouthNode": {
   "atMm": [
-   -2.62,
+   -2.61,
    -81.03,
    58.05
   ],
@@ -505,16 +585,16 @@
   "lowerPoints": 192
  },
  "after": {
-  "triangles": 11676,
-  "points": 6505,
-  "bytes": 2941752,
-  "pieceTriangles": 842,
-  "piecePoints": 563,
+  "triangles": 11716,
+  "points": 6525,
+  "bytes": 3054428,
+  "pieceTriangles": 882,
+  "piecePoints": 583,
   "bandTriangles": 80,
   "byPart": {
    "1": 230,
    "2": 230,
-   "3": 80,
+   "3": 120,
    "4": 152,
    "5": 150
   }
@@ -532,7 +612,8 @@
    -8.696,
    0
   ],
-  "lowerFollowsLip": 0.0
+  "lowerFollowsLip": 0.0,
+  "lowerRowUpAtJawOpenMm": 3.0
  },
  "lowerRowGoesWithTheLipMm": {},
  "throughTheFlesh": {

@@ -257,7 +257,7 @@ TONGUE_ST = [(-9.0, -3.2, 9.0, 3.0), (-11.5, -2.6, 15.0, 6.0), (-16.0, -1.6, 20.
 
 def tongue(mesh, tier):
     st = TONGUE_ST if tier == "film" else [TONGUE_ST[i] for i in (0, 2, 4, 6, 9)]
-    n = 12 if tier == "film" else 8  # eight puts a point on the rough tongue's top, so that it is not a flat slab
+    n = 12  # both tiers: with eight round, rough's top read from the seat as a flat plate with a creased edge (B1567 (5))
     rows = []
     for i, (z, y, w, th) in enumerate(st):
         q = (TONGUE_ST[0][0] - z) / (TONGUE_ST[0][0] - TONGUE_ST[-1][0])
@@ -273,7 +273,7 @@ def tongue(mesh, tier):
             c = TONGUE + (TONGUE_ROOT - TONGUE) * smooth(0.45, 1.0, q)
             c = c * (1.0 if sa > -0.2 else 0.6)
             if tier == "rough":
-                c = c * (0.58 + 0.42 * max(sa, 0.0)) * 1.12  # rough has too few points to be lit round: the sides are drawn darker
+                c = c * (0.34 + 0.66 * max(sa, 0.0) ** 1.6) * 1.12  # rough has too few points to be lit round: the top's fall to the sides is drawn
             cols.append(c * shade_depth(z + LO["z0"]) ** 0.6)
         rows.append(mesh.add(pts, 3, np.array(cols), 1.0, q=q))
     for a, b in zip(rows[:-1], rows[1:]):

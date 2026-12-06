@@ -518,6 +518,10 @@ def main():
                 beyond[nm] = [round(float(x) * 1000, 2) for x in step]
         if nm in share:
             dX[i] += pj[:, None] * share[nm] * jaw_step
+        if nm == "jawOpen" and "lowerRowUpAtJawOpenMm" in fit:
+            # the lower row and its gum drop less than the jaw's fit by this much at jawOpen 1 (the fit follows the chin,
+            # whose skin drops further than the lip's crest does): the row's tops stand over the lip in the open laugh
+            dX[i][(pp == 2) | ((pp == 4) & (pj > 0.5))] += np.array([0.0, float(fit["lowerRowUpAtJawOpenMm"]) * 0.001, 0.0])
         if nm in slide:
             dX[i] += pj[:, None] * np.array(slide[nm])
         for k, wgt in tongue_by_shape.get(nm, {}).items():
@@ -775,6 +779,11 @@ def main():
         own5 = np.concatenate([pp == 5, np.zeros(L, bool)])
         pc[own5] *= hg
         report["hollowGain"] = hg
+    # hollowTint: the hollow's own colours times this, a channel each (a hollow that reads brown beside the sheet's red)
+    if "hollowTint" in fit:
+        ht = fit["hollowTint"]; ht = ht.get(a.tier, ht) if isinstance(ht, dict) else ht
+        pc[np.concatenate([pp == 5, np.zeros(L, bool)])] *= np.array(ht, float)
+        report["hollowTint"] = [float(x) for x in ht]
     # hollowFloor: no point of the hollow is darker than this (linear, before the texel), so that the throat reads as
     # a dark red-brown shade and not as a black hole (the readers of B1587 beside F3).
     if "hollowFloor" in fit:
@@ -874,7 +883,7 @@ def main():
     report["after"] = {"triangles": int(len(newF)), "points": int(len(newP)), "bytes": int(size),
                        "pieceTriangles": int(len(PF) + len(band)), "piecePoints": int(n_add), "bandTriangles": int(len(band)),
                        "byPart": {str(p): int((tp2 == p).sum()) for p in MOUTH_PARTS}}
-    report["fit"] = {k: fit[k] for k in ("scale", "origin", "pitchDegrees", "lowerShiftMm", "upperShiftMm", "lowerFollowsLip", "ringFollowsLips") if k in fit}
+    report["fit"] = {k: fit[k] for k in ("scale", "origin", "pitchDegrees", "lowerShiftMm", "upperShiftMm", "lowerFollowsLip", "lowerRowUpAtJawOpenMm", "ringFollowsLips") if k in fit}
     report["lowerRowGoesWithTheLipMm"] = beyond
 
     # ---- the count of points through the flesh, as tests/faces.head.vince.test.ts counts it, on this file ----

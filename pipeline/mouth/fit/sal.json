@@ -119,7 +119,8 @@
       0
     ],
     "teethLight": 1.0,
-    "teethLift": 2.5
+    "teethLift": 2.5,
+    "lowerRowUpAtJawOpenMm": 3.0
   },
   "facesFrom": {
     "speechWidest": "public/faces/B12.12.json frame 207: of Sal's 272 lines the frame whose weights open the lip loop's middle the most (brows and eyes left out)"
@@ -135,5 +136,33 @@
   "film": {
     "teethLight": 1.0
   },
-  "teethLightNote": "On Sal's pale tooth swatch (249, 245, 233; his fd5e185a on): the teeth's point colours times teethLight, then their middle tones brought up by teethLift (fit_mouth.py), a tier each. The bar (B1471 (4)): the upper row's middle Y over the lit skin's middle Y by the nose's fold, the game's own laugh from the seat at 3x, within 15 percent of F1's 1.67 (1.42 to 1.92). MEASURED on trial stills: at 1.00 and no lift film reads 1.153 and rough 0.996; with every tooth point at 1 (the ceiling of a point colour) film reads 1.233 and rough 1.262: the band is out of the point colours' reach on this swatch under this light. Film stands at 1.00; rough is lifted to read as film does. 0f36c73d held 0.24 and 0.325 by the cheek's dark box and was ruled out (grey teeth)."
+  "teethLightNote": "On Sal's pale tooth swatch (249, 245, 233; his fd5e185a on): the teeth's point colours times teethLight, then their middle tones brought up by teethLift (fit_mouth.py), a tier each. The bar (B1471 (4)): the upper row's middle Y over the lit skin's middle Y by the nose's fold, the game's own laugh from the seat at 3x, within 15 percent of F1's 1.67 (1.42 to 1.92). MEASURED on trial stills: at 1.00 and no lift film reads 1.153 and rough 0.996; with every tooth point at 1 (the ceiling of a point colour) film reads 1.233 and rough 1.262: the band is out of the point colours' reach on this swatch under this light. Film stands at 1.00; rough is lifted to read as film does. 0f36c73d held 0.24 and 0.325 by the cheek's dark box and was ruled out (grey teeth).",
+  "rings": {
+    "cornerTurns": 0.1,
+    "backMm": 2.0,
+    "inMm": 0.5,
+    "gapMm": 1.5,
+    "gapInAFaceMm": 0.5,
+    "widen": true,
+    "shutWhereNoRoom": true
+  },
+  "oneLight": {
+    "toward": [
+      0.0,
+      -0.4,
+      1.0
+    ],
+    "parts": {
+      "5": 1.0,
+      "4": 0.5
+    }
+  },
+  "hollowGain": 1.6,
+  "hollowFloor": [
+    0.07,
+    0.0175,
+    0.015
+  ],
+  "hollowNote": "Trial on merge 24's pair (4f4646b9), B1567 (5) and B1647: the hollow's normals turned toward [0, -0.4, 1] (oneLight). Toward [0, 0.5, 1] (Donnie's) the hollow read grey-brown from the seat whatever its own colour (rough, the laugh of D2.10: (73, 48, 35) at gain 0.3 and at 0.15, and (33, 19, 12) with its green and blue halved): the lamp's shine off the wall. Turned down the shine is gone and the colour is the point colours': (23, 3, 2) at tick 18 and (39, 8, 4) at tick 70 on rough beside F1's copy (median (26, 4, 3), mean (33.5, 9.8, 7.6) of the px darker than Y 70 in the mouth). MEASURED on scratch stills of the game, not on a committed proof.",
+  "lowerRowNote": "rough.lowerRowUpAtJawOpenMm 3.0: on merge 24's rough head the lower row's tops stood 1.3 mm over the lower lip's crest in the laugh (0 px of it from the seat); with 3.0 they stand 2.7 mm over it. Film's row shows without it."
 }

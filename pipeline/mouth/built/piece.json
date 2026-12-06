@@ -61,12 +61,12 @@
    }
   },
   "rough": {
-   "points": 497,
-   "triangles": 762,
+   "points": 517,
+   "triangles": 802,
    "trianglesByPart": {
     "teeth_upper": 230,
     "teeth_lower": 230,
-    "tongue": 80,
+    "tongue": 120,
     "gums": 152,
     "hollow": 70
    }
