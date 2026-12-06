@@ -545,9 +545,10 @@ export const loadHeadPictureReader = (glbPath: string): HeadPicturePair => {
   };
 };
 
-// B1429 (5): ONE rule for all three heads — set each side's vertical brow window from that
-// head's own brow hair at rest (darkest 2mm bin above the eye expanded across contiguous bins
-// below min(0.80 * skin, 0.55 * (min + skin)) in the front-facing [12, 54] mm band).
+// B1429 (5) / B1438 (1): ONE rule for all three heads — set each side's vertical brow window from that
+// head's own brow hair at rest (10 barycentric samples per front-facing triangle so film and rough
+// agree within <= 4 mm; darkest 2mm bin in [12, 56] mm expanded across contiguous bins below
+// min(0.80 * skin, 0.55 * (min + skin))).
 const browWindowCache = new Map<string, { L: [number, number]; R: [number, number] }>();
 
 const browHairWindowForGlb = (glbPath: string): { L: [number, number]; R: [number, number] } => {
@@ -584,22 +585,34 @@ for n in gltf['nodes']:
 prim = head['primitives'][0]
 pos = read_acc(prim['attributes']['POSITION']).astype(np.float64)
 uv = read_acc(prim['attributes']['TEXCOORD_0']).astype(np.float64)
+idx = read_acc(prim['indices']).reshape(-1, 3)
 mat = gltf['materials'][prim['material']]
 img_idx = gltf['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]['source']
 bv = gltf['bufferViews'][gltf['images'][img_idx]['bufferView']]
 tex = np.array(Image.open(io.BytesIO(buf[bv.get('byteOffset',0):bv.get('byteOffset',0)+bv['byteLength']])).convert('RGB'), dtype=np.float32)/255.0
 H, W, _ = tex.shape
-rgb = tex[np.clip((uv[:,1]%1)*(H-1),0,H-1).astype(int), np.clip((uv[:,0]%1)*(W-1),0,W-1).astype(int)]
-lum = 0.2126*rgb[:,0] + 0.7152*rgb[:,1] + 0.0722*rgb[:,2]
+tri_p = pos[idx]
+tri_uv = uv[idx]
+bary = np.array([
+    [1,0,0],[0,1,0],[0,0,1],
+    [0.5,0.5,0],[0.5,0,0.5],[0,0.5,0.5],
+    [1/3,1/3,1/3],[0.6,0.2,0.2],[0.2,0.6,0.2],[0.2,0.2,0.6]
+], dtype=np.float64)
 out = {}
 for side in ('L', 'R'):
     e = ec['eyeball_' + side]
     sgn = 1 if side == 'L' else -1
-    mask = (pos[:,2] > e[2] - 0.010) & (pos[:,0]*sgn > 0.010) & (pos[:,0]*sgn < 0.068) & (pos[:,1] > e[1]+0.012) & (pos[:,1] < e[1]+0.060)
-    dy_mm = (pos[mask, 1] - e[1]) * 1000.0
-    ll = lum[mask]
+    c = tri_p.mean(axis=1)
+    tmask = (c[:,2] > e[2]-0.020) & (c[:,0]*sgn > 0.002) & (c[:,0]*sgn < 0.078) & (c[:,1] > e[1]+0.004) & (c[:,1] < e[1]+0.068)
+    pts = np.einsum('bk,tkd->tbd', bary, tri_p[tmask]).reshape(-1, 3)
+    puv = np.einsum('bk,tkd->tbd', bary, tri_uv[tmask]).reshape(-1, 2)
+    pmask = (pts[:,2] > e[2]-0.010) & (pts[:,0]*sgn > 0.010) & (pts[:,0]*sgn < 0.068) & (pts[:,1] > e[1]+0.012) & (pts[:,1] < e[1]+0.058)
+    pts, puv = pts[pmask], puv[pmask]
+    rgb = tex[np.clip((puv[:,1]%1)*(H-1),0,H-1).astype(int), np.clip((puv[:,0]%1)*(W-1),0,W-1).astype(int)]
+    ll = 0.2126*rgb[:,0] + 0.7152*rgb[:,1] + 0.0722*rgb[:,2]
+    dy_mm = (pts[:, 1] - e[1]) * 1000.0
     skin = float(np.percentile(ll, 85))
-    bin_ys = list(range(12, 54, 2))
+    bin_ys = list(range(12, 56, 2))
     bin_lums = [float(ll[(dy_mm>=y)&(dy_mm<y+2)].mean()) if ((dy_mm>=y)&(dy_mm<y+2)).any() else skin for y in bin_ys]
     min_i = int(np.argmin(bin_lums))
     thr = min(skin * 0.80, (bin_lums[min_i] + skin) * 0.55)

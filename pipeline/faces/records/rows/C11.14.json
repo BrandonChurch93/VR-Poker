@@ -10,7 +10,7 @@
   "checked": true,
   "field": "items.C11.14.timing.passed",
   "file": "public/audio/opus/voice/C11.14.json",
-  "sha": "3351ec751a89adb0"
+  "sha": "9172cd8ed030981d"
  },
  "lead": {
   "seconds": 0.062,
@@ -22,7 +22,7 @@
    "word": "Okay",
    "sounds": "OW2 K EY1",
    "from": "dictionary",
-   "start": 0.582,
+   "start": 0.03,
    "end": 0.942
   },
   {
@@ -74,23 +74,23 @@
    "sound": "OW2",
    "closed": false,
    "teeth": false,
-   "start": 0.52,
-   "end": 0.734
+   "start": 0,
+   "end": 0.415
   },
   {
    "word": 0,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.734,
-   "end": 0.79
+   "start": 0.415,
+   "end": 0.557
   },
   {
    "word": 0,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.79,
+   "start": 0.557,
    "end": 0.942
   },
   {
@@ -241,15 +241,7 @@
  "closures": 1,
  "lipToTeeth": 1,
  "pastTop": 0,
- "wordless": [
-  {
-   "sound": "sound",
-   "size": 0.604,
-   "from": 2,
-   "to": 32,
-   "pulses": 2
-  }
- ],
+ "wordless": [],
  "leanedOn": [
   "Okay",
   "fine",
