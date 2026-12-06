@@ -1,0 +1,232 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_step.py",
+ "head": "vince-head.rough.a291090d.glb",
+ "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+ "headBytes": 3517756,
+ "rowsFile": "vince.hairline.rows39.json",
+ "rows": 39,
+ "rowsLargestGapMm": 0.0001,
+ "texelsAMm": 1.4,
+ "margin": 2,
+ "patchSha256": "ea82051a813da680b8555f7dcaecbd0b58e81fbaafe9f50224ead676f8066158",
+ "out": "hs1.glb",
+ "outSha256": "6d149badb389bbe06fd9721d23dc4a332f47657488153e90c6fb1ca986c8cd59",
+ "outBytes": 3530376,
+ "pointsBefore": 7405,
+ "pointsMore": 26,
+ "pointsAfter": 7431,
+ "triangles": 12646,
+ "bytesMore": 12620,
+ "island": {
+  "tool": "pipeline/look/bench/donnie_hair/tools/hairline_island.py",
+  "head": "vince-head.rough.a291090d.glb",
+  "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+  "headBytes": 3517756,
+  "picture": 1024,
+  "box": null,
+  "times": 4.0,
+  "leastTexelsAMm_middleOfAllRows": 0.419,
+  "rows": 39,
+  "rowsAreaMm2": 4833.0,
+  "groups": 2,
+  "pieces": 4,
+  "piecesAt": [
+   [
+    2,
+    2,
+    63,
+    31,
+    false
+   ],
+   [
+    306,
+    2,
+    66,
+    57,
+    false
+   ],
+   [
+    428,
+    2,
+    74,
+    56,
+    false
+   ],
+   [
+    349,
+    235,
+    74,
+    80,
+    false
+   ]
+  ],
+  "texelsAMmAsked": 1.4,
+  "ratioAsked": 0.0,
+  "softTexels": 0.0,
+  "timesAsked": 4.0,
+  "texelsAMmLaid": 1.4,
+  "marginTexels": 2,
+  "rowsLeastTexelsAMm_before_middle_least": [
+   0.163,
+   0.008
+  ],
+  "rowsLeastTexelsAMm_after_middle_least": [
+   1.389,
+   1.237
+  ],
+  "rowsMostTexelsAMm_after_middle_most": [
+   1.409,
+   1.638
+  ],
+  "texelsUnderTheRowsBefore": 1889,
+  "texelsUnderTheRowsAfter": 9457,
+  "texelsOfTheEdgesFilled": 6322,
+  "mmToHisNearestPoint_middle_p95": [
+   1.45,
+   4.8
+  ],
+  "points": 7405,
+  "pointsMore": 26,
+  "trianglesMore": 0,
+  "normalTexelsLaidFlat": 0,
+  "bake": {
+   "texels": 9457,
+   "sigmaTexels": 0.5,
+   "near": 16,
+   "frame": "the split points' tangents made anew, y not turned",
+   "texelsWhereNoneOfHisPointsFacesTheRow_laidFlat": 285,
+   "liftedTo0.1": 0,
+   "bakedAgainstHis_deg_mean_mid_p95": [
+    0.18,
+    0.18,
+    0.3
+   ],
+   "rowsReadingHis": {
+    "hair": 39,
+    "skin": 0,
+    "any": 0
+   },
+   "fairOver": 0.0,
+   "mixedRows": "any",
+   "mixedRowsTexelsReadingHis": {
+    "hair": 0,
+    "skin": 0
+   }
+  },
+  "bakeRuleCheck": {
+   "rows": 400,
+   "texels": 31221,
+   "asThePageDecodes": [
+    23.11,
+    17.68,
+    61.29
+   ],
+   "yTheOtherWay": [
+    24.07,
+    18.75,
+    62.13
+   ],
+   "aFlatPicture": [
+    1.26,
+    0.0,
+    0.0
+   ]
+  },
+  "normalTexelsVacatedFilled": 1890,
+  "normalTexelsVacatedChanged": 1887,
+  "patch": "patch.npz"
+ },
+ "bind": {
+  "tool": "pipeline/look/bench/donnie_hair/tools/hairline_bind.py",
+  "head": "vince-head.rough.a291090d.glb",
+  "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+  "headBytes": 3517756,
+  "patch": "patch.npz",
+  "patchSha256": "ea82051a813da680b8555f7dcaecbd0b58e81fbaafe9f50224ead676f8066158",
+  "rows": 39,
+  "pieces": 4,
+  "pointsBefore": 7405,
+  "triangles": 12646,
+  "shapesBefore": {
+   "jawOpen": {
+    "largestMoveMm": 63.114,
+    "pointsMoved": 3469,
+    "listed": 3469
+   },
+   "eyeBlinkLeft": {
+    "largestMoveMm": 20.865,
+    "pointsMoved": 803,
+    "listed": 803
+   },
+   "mouthSmileLeft": {
+    "largestMoveMm": 37.679,
+    "pointsMoved": 1947,
+    "listed": 1947
+   }
+  },
+  "pointsMore": 26,
+  "pointsAfter": 7431,
+  "pointsOfTheRowsNowUsedByNoRow": 0,
+  "shapes": 68,
+  "shapeEntriesAdded": 0,
+  "colourWasAsThePatchSays": true,
+  "colourPicture": {
+   "name": "his_colour",
+   "format": "JPEG, the picture's own tables",
+   "bytesWas": 114280,
+   "bytesNow": 113903,
+   "texelsWritten": 15779,
+   "jpegStoredAnew_otherTexelsMoved_mean_p99_most": [
+    0.168,
+    3,
+    35
+   ],
+   "writtenTexelsOffTheirValue_mean_most": [
+    1.903,
+    37
+   ]
+  },
+  "normalWasAsThePatchSays": true,
+  "normalPicture": {
+   "name": "his_normal",
+   "format": "PNG",
+   "bytesWas": 1140401,
+   "bytesNow": 1151734,
+   "texelsWritten": 17669,
+   "writtenTexelsOffTheirValue_mean_most": [
+    0.0,
+    0
+   ]
+  },
+  "out": "hs1.glb",
+  "outSha256": "6d149badb389bbe06fd9721d23dc4a332f47657488153e90c6fb1ca986c8cd59",
+  "outBytes": 3530376,
+  "bytesMore": 12620,
+  "shapesAfter": {
+   "jawOpen": {
+    "largestMoveMm": 63.114,
+    "pointsMoved": 3469,
+    "listed": 3469
+   },
+   "eyeBlinkLeft": {
+    "largestMoveMm": 20.865,
+    "pointsMoved": 803,
+    "listed": 803
+   },
+   "mouthSmileLeft": {
+    "largestMoveMm": 37.679,
+    "pointsMoved": 1947,
+    "listed": 1947
+   }
+  },
+  "everyRowStandsWhereItStood": true,
+  "everyShapeMovesEveryRowCornerAsBefore_mostOffM": 0.0,
+  "tangents": {
+   "lengthOffOne_most": 4.5752559740819265e-08,
+   "dotWithNormal_most": 7.204856150577754e-08,
+   "fourthNumbers": [
+    1.0
+   ]
+  }
+ }
+}

@@ -22,13 +22,13 @@ def rows_of(path, head, mesh='head'):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--out', required=True); ap.add_argument('--rows', required=True); ap.add_argument('--his', required=True); ap.add_argument('--frames', required=True); ap.add_argument('--key', required=True)
-    ap.add_argument('--kinds', required=True); ap.add_argument('--hisNormal', required=True); ap.add_argument('--json'); ap.add_argument('--texelsAMm', default='1.4'); ap.add_argument('--margin', default='2'); ap.add_argument('--mesh', default='head'); a = ap.parse_args()
+    ap.add_argument('--kinds', required=True); ap.add_argument('--hisNormal', required=True); ap.add_argument('--json'); ap.add_argument('--texelsAMm', default='1.4'); ap.add_argument('--margin', default='2'); ap.add_argument('--mesh', default='head'); ap.add_argument('--hairNotSkin', action='store_true', help='his hair points whose own colour is skin colour are left out (hairline_island.py --hairNotSkin)'); a = ap.parse_args()
     rows, off, M = rows_of(a.rows, a.head, a.mesh)
     if off > 1e-2: print('STOP: the rows of %s do not lie on this head (largest gap %.3f mm): find the rows anew' % (a.rows, off)); sys.exit(2)
     tmp = tempfile.mkdtemp(prefix='hairline_step_'); py = [sys.executable, '-B']
     try:
         r1 = subprocess.run(py + [os.path.join(HERE, 'hairline_island.py'), '--head', a.head, '--mesh', a.mesh, '--his', a.his, '--frames', a.frames, '--key', a.key, '--rows', ','.join(str(int(r)) for r in rows), '--colour', 'his', '--kinds', a.kinds,
-                                  '--bake', '--hisNormal', a.hisNormal, '--texelsAMm', a.texelsAMm, '--margin', a.margin, '--vacated', '--patch', os.path.join(tmp, 'patch.npz'), '--json', os.path.join(tmp, 'island.json')], capture_output=True, text=True)
+                                  '--bake', '--hisNormal', a.hisNormal, '--texelsAMm', a.texelsAMm, '--margin', a.margin, '--vacated'] + (['--hairNotSkin'] if a.hairNotSkin else []) + ['--patch', os.path.join(tmp, 'patch.npz'), '--json', os.path.join(tmp, 'island.json')], capture_output=True, text=True)
         if r1.returncode: print(r1.stdout[-2000:], r1.stderr[-2000:]); sys.exit(3)
         r2 = subprocess.run(py + [os.path.join(HERE, 'hairline_bind.py'), '--head', a.head, '--mesh', a.mesh, '--patch', os.path.join(tmp, 'patch.npz'), '--out', a.out, '--json', os.path.join(tmp, 'bind.json')], capture_output=True, text=True)
         if r2.returncode: print(r2.stdout[-2000:], r2.stderr[-2000:]); sys.exit(4)
@@ -37,7 +37,7 @@ def main():
         shutil.rmtree(tmp, ignore_errors=True)
     sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
     out = {'tool': 'pipeline/look/bench/donnie_hair/tools/hairline_step.py', 'head': os.path.basename(a.head), 'headSha256': sha(a.head), 'headBytes': os.path.getsize(a.head), 'rowsFile': os.path.basename(a.rows), 'rows': int(len(rows)),
-           'rowsLargestGapMm': round(off, 4), 'texelsAMm': float(a.texelsAMm), 'margin': int(a.margin), 'patchSha256': psha, 'out': os.path.basename(a.out), 'outSha256': sha(a.out), 'outBytes': os.path.getsize(a.out),
+           'rowsLargestGapMm': round(off, 4), 'texelsAMm': float(a.texelsAMm), 'margin': int(a.margin), 'hairNotSkin': bool(a.hairNotSkin), 'patchSha256': psha, 'out': os.path.basename(a.out), 'outSha256': sha(a.out), 'outBytes': os.path.getsize(a.out),
            'pointsBefore': bind.get('pointsBefore'), 'pointsMore': bind.get('pointsMore'), 'pointsAfter': bind.get('pointsAfter'), 'triangles': bind.get('triangles'), 'bytesMore': bind.get('bytesMore'), 'island': isl, 'bind': bind}
     if a.json: json.dump(out, open(a.json, 'w'), indent=1)
     print(json.dumps({k: out[k] for k in ('headSha256', 'rows', 'patchSha256', 'outSha256', 'outBytes', 'pointsBefore', 'pointsMore', 'pointsAfter', 'triangles', 'bytesMore')}, indent=1))

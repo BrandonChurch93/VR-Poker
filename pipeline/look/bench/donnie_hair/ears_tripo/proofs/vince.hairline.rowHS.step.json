@@ -1,0 +1,34 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_step_row.py",
+ "head": "hs1.glb",
+ "headSha256": "6d149badb389bbe06fd9721d23dc4a332f47657488153e90c6fb1ca986c8cd59",
+ "headBytes": 3530376,
+ "points": 7431,
+ "triangles": 12646,
+ "rowsFile": "vince.hairline.rows39.json",
+ "rows": 39,
+ "rowsAllHair": 39,
+ "rowsLargestGapMm": 0.0001,
+ "colourPictureSide": 1024,
+ "HS1": {
+  "asks": "every row at 1.20 texels a mm or more the worse way",
+  "rowsUnder": 0,
+  "least": 1.237,
+  "middle": 1.389,
+  "most": 1.41,
+  "met": true
+ },
+ "HS2": {
+  "asks": "0 skin texels under the rows (lum over 105 and red over 150)",
+  "texelsUnderTheRows": 9457,
+  "skinTexels": 196,
+  "darkTexels_lumUnder40": 8755,
+  "meanColour": [
+   44.6,
+   29.8,
+   41.0
+  ],
+  "met": false
+ },
+ "met": false
+}
