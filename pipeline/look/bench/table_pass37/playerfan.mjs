@@ -80,7 +80,7 @@ try {
         const moved = was && was.length === 5 ? Math.max(...now.map((p, k) => Math.hypot(p[0] - was[k][0], p[1] - was[k][1], p[2] - was[k][2]))) : Infinity;
         stood = moved < 1e-4 ? stood + 1 : 0;
         was = now;
-        if (stood >= still) return { tick: w.tick, side, head: w.head, cards: cards.map((t) => ({ id: t.id, slot: Number(t.data.slot), p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] })) };
+        if (stood >= still) return { tick: w.tick, side, head: w.hands.head, cards: cards.map((t) => ({ id: t.id, slot: Number(t.data.slot), p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] })) };
       }
       return null;
     }, still);
@@ -96,7 +96,7 @@ try {
   await page.evaluate((n) => void window.vrPoker.step(n), found.tick - startTick);
   const at = await page.evaluate(() => {
     const w = window.vrPoker.state();
-    return { tick: w.tick, head: w.head, cards: w.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && t.data.spot === "fan" && t.where === "hand").sort((a, b) => Number(a.data.slot) - Number(b.data.slot)).map((t) => [t.p[0], t.p[1], t.p[2]]) };
+    return { tick: w.tick, head: w.hands.head, cards: w.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && t.data.spot === "fan" && t.where === "hand").sort((a, b) => Number(a.data.slot) - Number(b.data.slot)).map((t) => [t.p[0], t.p[1], t.p[2]]) };
   });
   if (at.tick !== found.tick) throw new Error(`the second pass is at tick ${at.tick}, not ${found.tick}`);
   const off = Math.max(...at.cards.map((p, k) => Math.hypot(p[0] - found.cards[k].p[0], p[1] - found.cards[k].p[1], p[2] - found.cards[k].p[2])));
