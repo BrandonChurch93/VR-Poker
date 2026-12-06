@@ -168,6 +168,19 @@ export const injectEyePointShader = (
     "      vec3 wGiven = reflectedLight.directDiffuse;",
     "      RE_Direct( wEyeLight, geometryPosition, wCornea, geometryViewDir, wCornea, wWet, reflectedLight );",
     "      reflectedLight.directDiffuse = wGiven;",
+    "      #ifdef USE_CLEARCOAT",
+    "      vec3 wEyeSpec = ( reflectedLight.directSpecular + clearcoatSpecularDirect * material.clearcoat ) / ( 1.0 + 0.65 * material.clearcoat );",
+    "      clearcoatSpecularDirect = vec3( 0.0 );",
+    "      #else",
+    "      vec3 wEyeSpec = reflectedLight.directSpecular;",
+    "      #endif",
+    "      wEyeSpec *= 2.0;",
+    "      float wSpecMax = max( wEyeSpec.r, max( wEyeSpec.g, wEyeSpec.b ) );",
+    "      if ( wSpecMax > 0.0001 ) {",
+    "        float wKnee = ( wSpecMax * 0.85 ) / ( 0.85 + wSpecMax );",
+    "        wEyeSpec *= ( wKnee / wSpecMax );",
+    "      }",
+    "      reflectedLight.directSpecular = wEyeSpec;",
     "    }",
     "  }",
     "}",
@@ -223,7 +236,7 @@ export const tagBuiltEyes = (
     }
   };
   root.traverse((obj) => {
-    if (!EYE_NODE_NAMES.has(obj.name)) return;
+    if (!EYE_NODE_NAMES.has(obj.name) && !obj.name.startsWith("eyeball_L") && !obj.name.startsWith("eyeball_R")) return;
     const bias: readonly [number, number] = isUnderSal(obj) ? cfg.salBias : [0, 0];
     if ((obj as THREE.Mesh).isMesh) {
       tagMesh(obj as THREE.Mesh, bias);
