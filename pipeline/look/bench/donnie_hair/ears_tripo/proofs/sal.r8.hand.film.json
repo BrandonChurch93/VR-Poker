@@ -1,0 +1,87 @@
+{
+ "tool": "ear_hand_patch.py",
+ "name": "sal",
+ "tier": "film",
+ "firstHandFile": {
+  "sha256": "5288af7d085623f30c61014496301f46c66bf866f7cca669bd2d50897f3109b8",
+  "madeOnHead": {
+   "name": "sal-head.film.glb",
+   "bytes": 9292112,
+   "sha256": "86669b4387092e5a47bb5b8d51ed18fe673442691fc4ade4953e343452f6a82d",
+   "headMeshPoints": 44750,
+   "headMeshTriangles": 67393
+  }
+ },
+ "boundHeadFile": {
+  "name": "sal-head.film.glb",
+  "bytes": 9372356,
+  "sha256": "ded4e4d62b7a765179d81fb80c5b6a7ec62358442c150de723f6d06616f2b71f",
+  "headMeshPoints": 37459,
+  "headMeshTriangles": 51630
+ },
+ "frame": {
+  "headMetres": "his x s + t, no turn",
+  "s": 0.5077899,
+  "t": [
+   0.00062,
+   -0.251687371,
+   -0.1004234995
+  ]
+ },
+ "points": 2731,
+ "triangles": 4748,
+ "pointsMoved": 287,
+ "mostMoveMm": 0.553,
+ "rowsChanged": {
+  "2249": {
+   "was": [
+    1302,
+    1303,
+    874
+   ],
+   "now": [
+    874,
+    1301,
+    1303
+   ]
+  }
+ },
+ "headTrianglesThatGoAsWell": {
+  "13334": [
+   7063,
+   7073,
+   7078
+  ],
+  "13333": [
+   7062,
+   7072,
+   7073
+  ],
+  "13337": [
+   7079,
+   7074,
+   7078
+  ],
+  "31875": [
+   24678,
+   24809,
+   24808
+  ],
+  "28908": [
+   23160,
+   23260,
+   23259
+  ],
+  "13845": [
+   7238,
+   7362,
+   7361
+  ]
+ },
+ "picturesChanged": false,
+ "file": {
+  "name": "sal_ears.film.his.npz",
+  "bytes": 519050,
+  "sha256": "bed95ae2dff36452f257cd2bb6b4fef97c712caeff7a9e4ad99816c098c97d09"
+ }
+}

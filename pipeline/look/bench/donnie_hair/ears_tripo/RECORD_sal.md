@@ -286,3 +286,62 @@ The same bytes: the piece's rows of POSITION, NORMAL, TEXCOORD_0, COLOR_0, _PART
 
 ## UNKNOWN
 How this piece reads once Sal's builder binds it himself; whether he keeps head point 3778 and the panes under the left lobe where 6514a388 has them (the five rim points are set to those panes).
+
+# B1384 (6): the film places L-A, R-A, R-B, L-G and R-D on the film file of e0e8ec72 (handed 2:26 AM MT, 6 December 2026; replaces the film hand file 5288af7d)
+
+Every number below is read either on Sal's film file as his builder bound it at e0e8ec72 (9,372,356 B, sha ded4e4d6…; my piece at points 34,521.. and rows 46,546.. of the head mesh: 2,731 points, 4,748 rows) or on a TRIAL COPY of it made by me (`t9.glb`, 9,372,356 B, sha 72559a36…: six head rows made idle with `ear_trial_goes.py`, the piece's moved points and one row written in place with `ear_trial_copy.py`). The trial copy is not a bound file. Stills are Cycles under sky light at about 10 px a mm; UNKNOWN whether the game's renderer draws these steps the same way.
+
+## What each place is (MEASURED by probe on e0e8ec72; `ear_mark.py --pieceAt`, `ear_wire.py`, `ear_step.py`)
+| place (head mm) | what stands there in the bound file | whose |
+|---|---|---|
+| L-A, helix front, his left (91.7, -7.2, -80.3) | head rows 13334 (7063, 7073, 7078), 13333 (7062, 7072, 7073), 13337 (7079, 7074, 7078) lie over the piece; head rows 13335 (7073, 7070, 7079), 13336 (7073, 7079, 7078), 13321 (7072, 7070, 7073) are coarse panes painted hair-dark that cut under the helix band's crest; the piece's rim points 853 and 912, on Brandon's surface, stood 0.44 mm before those panes (a star with a black notch) | the head's rows; the piece's rim |
+| L-G, hair behind the left ear (84.9, 3.4, -136.3) | the piece's turned-under rim stood up to 0.28 mm behind the head's cut edge (13 of 20 edge points over 0.1 mm): a dark zigzag along the cut; beside it a pale sliver = HEAD row 25055 (21158, 21157, 21159), one texel of uv | the piece's rim; the sliver is the head's |
+| R-A, helix top, his right (-96.8, 5.6, -94.5) | head row 31875 (24678, 24809, 24808), a pale triangle over the piece | the head's row |
+| R-B, helix front, his right (-94.3, -11.8, -78.2) | head rows 28908 (23160, 23260, 23259) and 13845 (7238, 7362, 7361), a pale flap over the piece | the head's rows |
+| R-D, hair behind the right ear (-86.0, 1.4, -135.3) | the same step as L-G (6 of 14 edge points over 0.1 mm) | the piece's rim |
+
+## Taken (0 triangles more, 0 points more; uv, normals and the pictures not changed)
+1. Six head rows named to Sal's builder to go idle: 13334, 13333, 13337, 31875, 28908, 13845 (`proofs/sal.r8.goes.film.json`; in the hand file as `goesMore`, with their corner places in his units as `goesMorePlacesHis`). Row 13337 goes only together with (3).
+2. `ear_rim_to_head.py --gap 0.04 --reach 0.6 --flush 1.5 --raiseOnly 1` (`proofs/sal.r8.rim.pass1.film.json`): of 603 turned-under points that are not welded, 246 raised to 0.04 mm under the head's pane (the head stood 0.257 mm before them in the mean; move mean 0.217, 95th 0.481, most 0.553 mm); 37 with no head pane over them set level with the head's nearest place (mean 0.163 mm). Raise only: sinking rim points opened 0.05 to 0.21 mm2 behind the right ear in an earlier try.
+3. `ear_refan.py --twin 1302,1303,874 --one 1 --as "874,1301,1303"` (`proofs/sal.r8.refan.film.json`): the piece's row 2249 re-pointed, so that head row 13337 can go with 0 see-through.
+4. `ear_rim_to_head.py --box -84,-12,-75,-2 --side 0` at L-A only, no raise-only (`proofs/sal.r8.rim.pass2.film.json`): points 853 (0.44 mm), 877 (0.48), 912 (0.40), 2688 (0.05) sunk under the head's panes, 2690 raised 0.04.
+In all 287 points moved, none of them welded, most 0.553 mm; 1 row changed. Hand file `sal_ears.film.his.npz`, 519,050 B, sha256 bed95ae2dff36452f257cd2bb6b4fef97c712caeff7a9e4ad99816c098c97d09 (`ear_hand_patch.py`, `proofs/sal.r8.hand.film.json`): the first film hand file with `co` at 287 points and `tri` row 2249 changed and four keys added; read back, its `co` and `tri` equal the trial's piece (most 0.00001 mm).
+
+Tried and dropped: head rows 13335, 13336, 13321 idle (opens 2.12 mm2 at the side: 13335 alone 1.78, 13336 0.15, 13321 0.11); 13336 idle with strip points 2688 / 2689 moved (hole shut, nothing seen changed); raise-only at L-A (the black notch stays); sinking everywhere (holes behind the right ear, larger steps on the left).
+
+## MEASURED: bound e0e8ec72 against the trial copy
+| | bound e0e8ec72 | trial copy | bar |
+|---|---|---|---|
+| see-through (`ear_slits.py`, boxes to y -98 and to y -128), mm2, each side at yaws 0, ±35, 14, 44, -29.1, 29.05 | 0 at each | 0 at each | 2 a side: MET by this measure on both |
+| the same, his left at yaw 74 (not a game view) | 6.57 | 6.57 | none set |
+| the piece's points to Brandon's surface (`ear_dist.py`), left: mean / 95th / most, mm | 0.073 / 0.223 / 0.400 | 0.066 / 0.181 / 0.453 (point 877) | 0.2 / 0.6: MET on both |
+| the same, right | 0.076 / 0.226 / 0.400 | 0.063 / 0.182 / 0.400 | MET on both |
+| head cut-edge points standing over 0.1 mm before the piece (`ear_step.py`), left / right | 83 of 212 / 76 of 278 | 59 of 212 / 36 of 277 | none set |
+| the same over 0.2 mm | 29 / 31 | 17 / 5 | none set |
+| the same over 0.1 mm at L-G / R-A / R-B / R-D / L-A | 13 / 16 / 7 / 6 / 5 | 1 / 3 / 4 / 2 / 6 (L-A mean 0.235 -> 0.534 mm: the idle rows lay bare new edges of rows 13335 / 13336, and three rim points were sunk) | none set |
+| the file: bytes / triangles more | 9,372,356 / 0 | 9,372,356 / 0 | 9,500,000 / 0: MET |
+
+Dark pixels within 22 px (about 2.2 mm) of each place on the 6x stills, red + green + blue under 210 (and under 150), at rest / to Donnie +29.05 / to Vince -29.10 (`proofs/sal.r8.places.dark.film.json`):
+| place | Brandon's file | bound e0e8ec72 | trial copy |
+|---|---|---|---|
+| L-A | 501 (9) / 327 (2) / 514 (1) | 786 (114) / 581 (84) / 743 (194) | 673 (140) / 464 (16) / 709 (256) |
+| L-G | 0 / 0 / 0 | 93 (7) / 100 (41) / 35 (0) | 0 / 0 / 0 |
+| R-A | 350 (0) / 303 (0) / 232 (0) | 398 (0) / 338 (0) / 302 (1) | 361 (0) / 291 (0) / 244 (0) |
+| R-B | 419 (51) / 253 (1) / 440 (60) | 533 (25) / 199 (7) / 578 (20) | 385 (11) / 182 (1) / 393 (4) |
+| R-D | 0 / 0 / 0 | 57 (2) / 74 (34) / 14 (0) | 4 (0) / 13 (0) / 1 (0) |
+The places' boxes hold hair and shadow in Brandon's file too (L-A, R-A, R-B), so the count is a measure of change, not of a fault.
+
+## STATED from the stills (`proofs/sal_r8_film_places_ear{L,R}_e0e8ec72.jpg`, crops 8 mm wide; `proofs/sal_r8_film_ear{L,R}_6x_e0e8ec72.jpg`, the whole ear with the head round it; every cell looked at)
+- L-G, trial column: the dark zigzag is not seen at rest or at either turn. The pale sliver of head row 25055 is shorter (a pale dot) and still seen at all three.
+- R-D, trial column: the zigzag's long strokes are not seen; one short dark tick stays inside the box and a dark line stays below the box at all three; to Donnie a dark triangle at the picture's left edge is in the bound and trial columns alike.
+- R-A, trial column: the pale triangle is not seen. Thin dark lines in the hair above the helix are in the bound and trial columns and not in Brandon's file.
+- R-B, trial column: the pale flap is not seen. Jagged hair-coloured facets along the groove stay; Brandon's file has a smooth dark groove there.
+- L-A, trial column: the black notch is not seen at rest or to Donnie. One flat pale triangle stays (the piece's rows (874, 1302, 1301) and (874, 1301, 1303)) with the head's dark panes above it; to Vince a dark wedge of those panes cuts across the helix band (dark pixels under 150: 256 against 194 bound and 1 in Brandon's file). The helix band's edge there is not Brandon's smooth edge in any column but his own.
+
+## Against the bars (on the TRIAL copy; UNKNOWN on a bound file until Sal's builder binds this piece and takes the six rows)
+- B1299 (2) (ii), no dark mark inside the cut or within 5 mm at 6x at rest and both turns: NOT MET at L-A (the head's dark wedge to Vince, the pale facet), NOT MET at R-D (the tick), by sight; L-G, R-A and R-B: no dark mark seen that Brandon's file lacks, other than the facets and thin hair lines named above.
+- B1299 (2) (iii), no torn sliver between the helix and the hair: the pale triangle (R-A) and flap (R-B) are not seen in the trial; at L-A the pale facet stays: NOT MET at L-A.
+- See-through, distance, bytes, triangles: MET by the measures above.
+
+## Named to Sal's builder (his rows, not the piece's)
+Head rows 13335, 13336, 13321 (hair-dark panes under the helix band's crest at L-A; they cannot go idle, see above; they need Brandon's surface followed more finely there or the piece's cut widened over them); head row 25055 (the pale sliver at L-G, one texel of uv). The piece's rim is set against the panes of e0e8ec72: on a re-cut head the pass of (2) and (4) must be run again.

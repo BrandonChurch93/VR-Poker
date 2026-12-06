@@ -1,0 +1,80 @@
+{
+ "tool": "ear_step.py",
+ "file": "sal-head.film.glb",
+ "withinMm": 1.0,
+ "sides": {
+  "hisLeft": {
+   "edgePoints": 212,
+   "noPieceUnderThem": 59,
+   "headBeforeThePieceOver0p1mm": 83,
+   "over0p2mm": 29,
+   "meanOfThoseBeforeMm": 0.155,
+   "p95Mm": 0.319,
+   "mostMm": 0.858,
+   "pieceBeforeTheHeadOver0p1mm": 6
+  },
+  "hisRight": {
+   "edgePoints": 278,
+   "noPieceUnderThem": 91,
+   "headBeforeThePieceOver0p1mm": 76,
+   "over0p2mm": 31,
+   "meanOfThoseBeforeMm": 0.137,
+   "p95Mm": 0.277,
+   "mostMm": 0.854,
+   "pieceBeforeTheHeadOver0p1mm": 8
+  }
+ },
+ "places": {
+  "L-A": {
+   "edgePoints": 9,
+   "noPieceUnderThem": 0,
+   "headBeforeThePieceOver0p1mm": 5,
+   "over0p2mm": 4,
+   "meanOfThoseBeforeMm": 0.235,
+   "p95Mm": 0.401,
+   "mostMm": 0.46,
+   "pieceBeforeTheHeadOver0p1mm": 0
+  },
+  "L-G": {
+   "edgePoints": 20,
+   "noPieceUnderThem": 3,
+   "headBeforeThePieceOver0p1mm": 13,
+   "over0p2mm": 4,
+   "meanOfThoseBeforeMm": 0.148,
+   "p95Mm": 0.277,
+   "mostMm": 0.282,
+   "pieceBeforeTheHeadOver0p1mm": 0
+  },
+  "R-A": {
+   "edgePoints": 98,
+   "noPieceUnderThem": 45,
+   "headBeforeThePieceOver0p1mm": 16,
+   "over0p2mm": 2,
+   "meanOfThoseBeforeMm": 0.108,
+   "p95Mm": 0.193,
+   "mostMm": 0.277,
+   "pieceBeforeTheHeadOver0p1mm": 3
+  },
+  "R-B": {
+   "edgePoints": 18,
+   "noPieceUnderThem": 0,
+   "headBeforeThePieceOver0p1mm": 7,
+   "over0p2mm": 3,
+   "meanOfThoseBeforeMm": 0.118,
+   "p95Mm": 0.222,
+   "mostMm": 0.264,
+   "pieceBeforeTheHeadOver0p1mm": 1
+  },
+  "R-D": {
+   "edgePoints": 14,
+   "noPieceUnderThem": 2,
+   "headBeforeThePieceOver0p1mm": 6,
+   "over0p2mm": 3,
+   "meanOfThoseBeforeMm": 0.143,
+   "p95Mm": 0.264,
+   "mostMm": 0.293,
+   "pieceBeforeTheHeadOver0p1mm": 1
+  }
+ },
+ "placeRadiusMm": 9.0
+}

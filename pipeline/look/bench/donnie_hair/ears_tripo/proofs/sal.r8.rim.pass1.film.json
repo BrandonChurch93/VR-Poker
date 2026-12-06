@@ -1,0 +1,29 @@
+{
+ "tool": "ear_rim_to_head.py",
+ "head": "t1.glb",
+ "gapMm": 0.04,
+ "reachMm": 0.6,
+ "pointsTurnedUnderNotWelded": 603,
+ "pointsSet": 246,
+ "theHeadStoodBeforeThemMm_mean_median_least_most": [
+  0.257,
+  0.231,
+  0.041,
+  0.593
+ ],
+ "ofThemTheHeadBehindThePoint": 0,
+ "movedMm_mean_p95_most": [
+  0.217,
+  0.481,
+  0.553
+ ],
+ "raiseOnly": true,
+ "pointsLeftByName": [],
+ "flushMm": 1.5,
+ "pointsWithNoPaneOverThemSetLevel": 37,
+ "theirMoveMm_mean_least_most": [
+  0.163,
+  0.005,
+  0.402
+ ]
+}

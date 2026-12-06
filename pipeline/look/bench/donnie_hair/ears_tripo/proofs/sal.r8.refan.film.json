@@ -1,0 +1,35 @@
+{
+ "tool": "ear_refan.py",
+ "side": "hisLeft",
+ "thePair": [
+  874,
+  1302,
+  1303
+ ],
+ "itsAreaMm2Each": 2.5,
+ "nowTheTriangles": [
+  {
+   "row": 2249,
+   "points": [
+    874,
+    1301,
+    1303
+   ],
+   "areaMm2": 2.6,
+   "facingAtYaws": {
+    "0.0": -0.71,
+    "-35.0": -0.9,
+    "35.0": -0.26,
+    "14.0": -0.55,
+    "44.0": -0.12,
+    "74.0": 0.34,
+    "-29.1": -0.89,
+    "29.05": -0.35
+   },
+   "drawnAtEveryYaw": false
+  }
+ ],
+ "pointsMoved": [],
+ "points": 2731,
+ "triangles": 4748
+}

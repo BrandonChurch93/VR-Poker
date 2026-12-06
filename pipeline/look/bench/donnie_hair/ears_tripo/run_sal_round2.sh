@@ -122,3 +122,18 @@ echo PAIRDONE
 # python3 -B $T/ear_hand.py --name sal --tier rough --work /tmp/earp/sr --ears <E with weldToHis[369] set> --head /tmp/ears/s8/sal-head.rough.glb --frames $F --key sal.rough --out /tmp/earp/hand/sal8
 # the stills: SAL_EL=55,-135,-150,112,-45,-60 EARVIEWS=side:0:0,toDonnie:29.05:-0.85,toVince:-29.10:-1.70 ONLY=earL sh $T/seat_man.sh sal lobe.v0u sal.rough --file $W/t.v0u.glb (lobe.bound: s13; lobe.b651: s14; lobe.his --hisArrays)
 # python3 -B $T/ear_turn_sheet.py /tmp/earp/st/sal earL $T/proofs/sal_r7_rough_earL_under_lobe_6x_6514a388.jpg "<2 short lines>" "side:rest,toDonnie:to Donnie +29.05/-0.85,toVince:to Vince -29.10/-1.70" lobe.his,lobe.bound,lobe.b651,lobe.v0u "Brandon's file|bound 2853673f|bound 6514a388|trial (this)"
+# --- ROUND 8 (B1384 (6)): the film places L-A, R-A, R-B, L-G, R-D on the film file of e0e8ec72 (/tmp/ears/s12); W=/tmp/earp/fp. As run 1:42 to 2:26 AM MT, Dec 6.
+# b12.npz = the film piece with its points and rows read back from the bound file (points 34521.., rows 46546..)
+# python3 -B $T/ear_mark.py /tmp/ears/s12/sal-head.film.glb --pieceAt 34521,46546 ...   (which rows stand at each place); python3 -B $T/ear_wire.py <still> ... (a crop with the mesh's edges)
+# python3 -B $T/ear_trial_goes.py /tmp/ears/s12/sal-head.film.glb 13334,13333,31875,28908,13845 $W/t1.glb
+# python3 -B $T/ear_rim_to_head.py --ears $W/f7.npz --head $W/t1.glb --bound $W/b12.npz --gap 0.04 --reach 0.6 --flush 1.5 --raiseOnly 1 --json $W/f7.rim.json
+# python3 -B $T/ear_refan.py --ears $W/f7.npz --twin 1302,1303,874 --one 1 --as "874,1301,1303" --json $W/f7.refan.json
+# cp $W/f7.npz $W/f8.npz; python3 -B $T/ear_rim_to_head.py --ears $W/f8.npz --head $W/t1.glb --bound $W/b12.npz --gap 0.04 --reach 0.6 --box -84,-12,-75,-2 --side 0 --json $W/f8.rim2.json
+# python3 -B $T/ear_trial_goes.py /tmp/ears/s12/sal-head.film.glb 13334,13333,13337,31875,28908,13845 $W/tg.glb; python3 -B $T/ear_trial_copy.py $W/tg.glb $W/b12.npz $W/f8.npz $W/t9.glb
+# python3 -B $T/ear_slits.py $W/t9.glb --box -152,-98,-62,14 --yaws 0,-35,35,14,44,74,-29.1,29.05   (and --box -152,-128,-62,14; the same on the bound file)
+# python3 -B $T/ear_dist.py --his /tmp/tripo/sal --frames /tmp/earp/sal_frames.json --key sal.film --json $W/dist.json $W/b12.npz $W/f8.npz
+# python3 -B $T/ear_step.py $W/t9.glb --pieceAt 34521,46546 --pieceRows 4748 --box 55,-98,-152,112,14,-62 --places "L-A:91.7:-7.2:-80.3,L-G:84.9:3.4:-136.3,R-A:-96.8:5.6:-94.5,R-B:-94.3:-11.8:-78.2,R-D:-86.0:1.4:-135.3" --json $W/t9.step.json   (the same on the bound file)
+# python3 -B $T/ear_hand_patch.py ... (the first film hand file /tmp/earp/hand/sal5 with f8's co and tri and the six rows) -> /tmp/earp/hand/sal9
+# the stills: EARVIEWS=side:0:0,toDonnie:29.05:-0.85,toVince:-29.10:-1.70 ONLY=earL sh $T/seat_man.sh sal film.t9 sal.film --file $W/t9.glb  (and ONLY=earR; film.s12 --file /tmp/ears/s12/sal-head.film.glb; his --hisArrays /tmp/tripo/sal --hisLeastY 0.05)
+# python3 -B $T/ear_place_sheet.py /tmp/earp/st/sal earL --places "L-A:91.7:-7.2:-80.3,L-G:84.9:3.4:-136.3" --tags his,film.s12,film.t9 --views side:rest,toDonnie:to_Donnie,toVince:to_Vince --frames /tmp/earp/sal_frames.json --key sal.film --eye -0.00121,0.49560,0.21145 --zoom 4 --labels "Brandon's file|bound e0e8ec72|trial (this)" --heading "<2 lines>" --out $T/proofs/sal_r8_film_places_earL_e0e8ec72.jpg --json $W/places.earL.json   (earR: --places "R-A:-96.8:5.6:-94.5,R-B:-94.3:-11.8:-78.2,R-D:-86.0:1.4:-135.3")
+# python3 -B $T/ear_turn_sheet.py /tmp/earp/st/sal earL $T/proofs/sal_r8_film_earL_6x_e0e8ec72.jpg "<2 short lines>" "side:rest,toDonnie:to Donnie +29.05/-0.85,toVince:to Vince -29.10/-1.70" his,film.s12,film.t9 "Brandon's file|bound e0e8ec72|trial (this)"
