@@ -110,3 +110,15 @@ echo PAIRDONE
 # python3 -B $T/ear_hand.py --name sal --tier rough --work $W --ears $E --head /tmp/ears/s8/sal-head.rough.glb --frames $F --key sal.rough --out /tmp/earp/hand/sal7
 # the stills: EARVIEWS=side:0:0,toDonnie:29.05:-0.85,toVince:-29.10:-1.70 ONLY=earR sh $T/seat_man.sh sal rough.s622 sal.rough --file /tmp/ears/s10/sal-head.rough.glb (rough.x621 --file $W/still.bound.glb; his --hisArrays /tmp/tripo/sal --hisLeastY 0.05)
 # python3 -B $T/ear_turn_sheet.py /tmp/earp/st/sal earR $T/proofs/sal_r6_rough_earR_6x_turns_622d6839.jpg "<2 short lines>" "side:rest,toDonnie:to Donnie +29.05/-0.85,toVince:to Vince -29.10/-1.70" his,rough.s622,rough.x621 "Brandon's file|bound 622d6839|strip re-pointed (this)"
+# --- ROUND 7 (B1372 (3)): the LEFT ear's fan under the lobe; W=/tmp/earp/sr/lf; heads: 2853673f in /tmp/ears/s13, 6514a388 in /tmp/ears/s14. As run 1:21 to 1:39 AM MT, Dec 6.
+# b651.npz = the piece of round 6 with its points read back from 6514a388's file (points 6060..6814: the builder moved 369); E=$W/v0u.npz starts as a copy of it
+# python3 -B $T/ear_refan.py --ears $E --twin 149,369,370 --as "368,149,143" --json $W/v0s.refan1.json   (and --twin 149,369,368 --as "368,149,143")
+# python3 -B $T/ear_rim_under.py --ears $E --head /tmp/ears/s14/sal-head.rough.glb --bound $W/b651.npz --points "65:0.3,75:0.3,86:0.3,98:0.8,101:0.8"
+# python3 -B $T/ear_trial_copy.py /tmp/ears/s14/sal-head.rough.glb $W/b651.npz $E $W/t.v0u.glb
+# python3 -B $T/ear_weld_before.py --ears $E --yaws 0,-29.1,29.05 --json $W/v0u.wb.json
+# python3 -B $T/ear_slits.py $W/t.v0u.glb --box -152,-98,-62,14 --yaws 0,-35,35,14,44,74,-29.1,29.05   (and --box -152,-128,-62,14: the first box stops above the lobe's foot)
+# python3 -B $T/ear_tile_rows.py /tmp/ears/s14/sal-head.rough.glb $W/b651.npz --tile 0,1024,1024,1664
+# python3 -B $T/hair_stretch.py $T <d134498e's sal-head.rough.glb> /tmp/tripo/sal /tmp/earp/sal_frames.json sal.rough
+# python3 -B $T/ear_hand.py --name sal --tier rough --work /tmp/earp/sr --ears <E with weldToHis[369] set> --head /tmp/ears/s8/sal-head.rough.glb --frames $F --key sal.rough --out /tmp/earp/hand/sal8
+# the stills: SAL_EL=55,-135,-150,112,-45,-60 EARVIEWS=side:0:0,toDonnie:29.05:-0.85,toVince:-29.10:-1.70 ONLY=earL sh $T/seat_man.sh sal lobe.v0u sal.rough --file $W/t.v0u.glb (lobe.bound: s13; lobe.b651: s14; lobe.his --hisArrays)
+# python3 -B $T/ear_turn_sheet.py /tmp/earp/st/sal earL $T/proofs/sal_r7_rough_earL_under_lobe_6x_6514a388.jpg "<2 short lines>" "side:rest,toDonnie:to Donnie +29.05/-0.85,toVince:to Vince -29.10/-1.70" lobe.his,lobe.bound,lobe.b651,lobe.v0u "Brandon's file|bound 2853673f|bound 6514a388|trial (this)"

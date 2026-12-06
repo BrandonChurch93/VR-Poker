@@ -1,0 +1,125 @@
+{
+ "what": "stills at 6x under his left lobe (seat_man.sh, box 55,-135,-150,112,-45,-60): pixels below row 300; dark = every channel under 110; pale = G over 175 and B over 160",
+ "tags": {
+  "bound": "2853673f",
+  "b651": "6514a388",
+  "v0s": "trial: fan off 369 only",
+  "v0u": "trial: fan off 369 and rim sunk (handed)"
+ },
+ "views": {
+  "side": {
+   "bound": {
+    "dark": 7519,
+    "pale": 77,
+    "paleLeftOfX600": 0,
+    "px": [
+     883,
+     883
+    ]
+   },
+   "b651": {
+    "dark": 7509,
+    "pale": 259,
+    "paleLeftOfX600": 182,
+    "px": [
+     883,
+     883
+    ]
+   },
+   "v0s": {
+    "dark": 7481,
+    "pale": 259,
+    "paleLeftOfX600": 182,
+    "px": [
+     883,
+     883
+    ]
+   },
+   "v0u": {
+    "dark": 7477,
+    "pale": 77,
+    "paleLeftOfX600": 0,
+    "px": [
+     883,
+     883
+    ]
+   }
+  },
+  "toDonnie": {
+   "bound": {
+    "dark": 905,
+    "pale": 108,
+    "paleLeftOfX600": 0,
+    "px": [
+     876,
+     1000
+    ]
+   },
+   "b651": {
+    "dark": 899,
+    "pale": 272,
+    "paleLeftOfX600": 164,
+    "px": [
+     876,
+     1000
+    ]
+   },
+   "v0s": {
+    "dark": 899,
+    "pale": 272,
+    "paleLeftOfX600": 164,
+    "px": [
+     876,
+     1000
+    ]
+   },
+   "v0u": {
+    "dark": 909,
+    "pale": 108,
+    "paleLeftOfX600": 0,
+    "px": [
+     876,
+     1000
+    ]
+   }
+  },
+  "toVince": {
+   "bound": {
+    "dark": 9033,
+    "pale": 97,
+    "paleLeftOfX600": 0,
+    "px": [
+     928,
+     1026
+    ]
+   },
+   "b651": {
+    "dark": 8192,
+    "pale": 259,
+    "paleLeftOfX600": 162,
+    "px": [
+     928,
+     1026
+    ]
+   },
+   "v0s": {
+    "dark": 8401,
+    "pale": 259,
+    "paleLeftOfX600": 162,
+    "px": [
+     928,
+     1026
+    ]
+   },
+   "v0u": {
+    "dark": 8398,
+    "pale": 97,
+    "paleLeftOfX600": 0,
+    "px": [
+     928,
+     1026
+    ]
+   }
+  }
+ }
+}

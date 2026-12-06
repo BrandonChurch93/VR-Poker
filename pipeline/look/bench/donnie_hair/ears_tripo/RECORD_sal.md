@@ -244,3 +244,45 @@ My own trial join on b1cb722c's head (not his file): see-through his right 0 at 
 ## Known and not changed
 - His LEFT ear has the same kind of fan: weld triangle (369, 370, 149) and its twin, 353.8 mm2 each, from the lobe's foot (149) to behind the ear (370) and down to 369 on the neck. 369 is the one welded point left where the head's point is (10.18 mm off Brandon's surface). MEASURED (`ear_weld_before.py`): it stands before the piece's own skin over 265.31 mm2 from the side (288.00 mm2 for all the left's weld triangles; most 10.52 mm). This is a pane under the left lobe. Not changed in this hand-over.
 - UNKNOWN: how the trial copy reads once Sal's builder binds this piece himself (his route may move welded pairs).
+
+# B1372 (3): the LEFT ear's fan under the lobe (handed 1:39 AM MT, 6 December 2026; replaces 5f5b36da)
+
+Handed to Sal's builder as `sal_ears.rough.his.npz`, 46,870 B, sha256 d3ee7406a857b22bfa6c19e30f8a1d67c91a74b34c62bedd2ade94b6f6783cbe (`proofs/sal.r7.hand.json`). The tile's three pictures are not changed (no uv changed). Every number below is read on a TRIAL COPY of the builder's own rough file of 6514a388 (sha 5a4eabcd…, 3,774,196 B; `ear_trial_copy.py`: the piece's four changed index rows and five moved points written in place; the copy is 3,774,192 B, sha e2b71b9a…), not on a file he bound with this piece.
+
+## What the fan was (MEASURED)
+Piece point 369 is welded on a head point on the neck (head point 3778 of his file). Weld triangles (368, 369, 149) and (369, 370, 149) and their twins (piece rows 619, 620, 643, 644) ran from the lobe's foot (149) and from behind the ear (370) down to it: 63.9 and 353.8 mm2 each as handed at 1:17 AM, standing up to 10.52 mm before the piece's own skin. At 6514a388 the builder moved head point 3778 onto Brandon's surface ([84.94, -108.05, -91.61] mm, head frame); the fan then read 23.1 and 278.8 mm2 and up to 4.59 mm before.
+
+## Taken (`ear_refan.py` twice, `proofs/sal.r7.refan{1,2}.json`; then `ear_rim_under.py`, `proofs/sal.r7.rim_under.json`)
+1. The four rows pointed off 369: each now holds (368, 149, 143), a triangle the piece already has (8.1 mm2). They are idle copies; 0 triangles more, 0 points more (755 / 1,320). No triangle of the piece uses 369 any more; its place in the hand file is the builder's new place and `weldToHis` is 1 for it.
+2. Found on 6514a388 with and without (1): a pale streak under the left lobe. MEASURED by probe: the piece's lowest rim triangle (113, 101, 98), standing 1.8 to 1.9 mm before the builder's lowered panes (3778, 3799, 3806) / (3806, 3779, 3778); its pale texels are Brandon's collar, baked at the tongue's rim. Five free rim points were set under his panes along x: 65 by 0.50 mm (0.3 under), 75 by 2.29 (0.3), 86 by 2.85 (0.3), 98 by 2.91 (0.8), 101 by 1.90 (0.8). With all five 0.3 under, a 34 px speck stayed on (113, 101, 98): hence 0.8 for 98 and 101.
+Tried and dropped: ramps from the fan to points 120 / 112 / 105 (`ear_refan.py --as`), read on the old stand-off head 43 to 256 mm2 before the piece's skin; no use once 3778 was moved.
+
+## MEASURED (his left; side / to Vince -29.1 / to Donnie +29.05)
+| | 2853673f as bound (piece 5f5b36da) | 6514a388 as bound | trial copy of 6514a388 with this piece | bar |
+|---|---|---|---|---|
+| weld triangles before the piece's own skin (`ear_weld_before.py`), mm2 (most mm) | 288.00 (10.52) / 278.81 (12.66) / 233.88 (12.91) | 115.62 (4.59) / 111.25 (4.86) / 92.12 (5.91) | 5.38 (0.64) / 5.19 (0.74) / 4.12 (0.70); all of it (358, 359, 226) | none set |
+| the same, his right | 26.31 (3.20) / 21.19 (4.02) / 24.88 (3.44) | the same | the same | none set |
+| see-through (`ear_slits.py`, boxes down to y -98 and to y -128), mm2, left | 0 / 0 / 0 (0.05 at -35, 0.04 at 35, 0.35 at 44) | the same | the same | 2 a side: MET by this measure |
+| see-through, right, 8 views | 0 at each | 0 at each | 0 at each | MET by this measure |
+| the piece's points to Brandon's surface, left: mean / 95th / most, mm | 0.176 / 0.360 / 10.18 (369) | 0.149 / 0.355 / 0.807 | 0.176 / 0.374 / 2.959 (the five sunk rim points) | 0.2 / 0.6: MET |
+| the same, right | 0.143 / 0.338 / 0.697 | the same | the same | MET |
+| 6x stills under the lobe (`proofs/sal.r7.px_under_lobe.json`): pale pixels of the streak (left of x 600, below row 300) | 0 / 0 / 0 | 182 / 162 / 164 | 0 / 0 / 0 | none set |
+| the same stills: dark pixels (every channel under 110) below row 300 | 7,519 / 9,033 / 905 | 7,509 / 8,192 / 899 | 7,477 / 8,398 / 909 | none set |
+| the file: triangles / draws | 14,000 / 5 | 14,000 / 5 | 14,000 / 5 | MET; 0 triangles more |
+
+## STATED from the still (`proofs/sal_r7_rough_earL_under_lobe_6x_6514a388.jpg`: Brandon's file | 2853673f | 6514a388 | trial; a crop under the lobe, every cell looked at)
+- In the trial column the fan's dark triangle under the lobe is not seen and the pale streak is not seen, at rest and at both turns.
+- What is seen in the trial column and not in Brandon's file: the tongue's lower edge ends in a V notch where it dips under the builder's panes; a colour step stands between the piece's skin and his paler pane beside it; a short dark smudge stays under the lobe's foot. The pale shape at the picture's right edge (the head's own collar panes, 77 / 97 / 108 pale px) is in all three bound and trial columns.
+
+## B1372 (1): the right concha's sliver read again on the first pair that holds the piece (2853673f; MEASURED)
+The piece's points in his file equal the handed piece (755 of 755, 0.0 mm); all 1,320 rows stand at the handed places; see-through his right 0 at 8 views; 14,000 triangles, 5 draws. STATED from `proofs/sal_r7_rough_earR_6x_turns_2853673f.jpg` (Brandon's file | bound 2853673f; each cell holds the ear and the head round it): the flap and the hard-edged dark sliver beside the tragus are not seen at rest, to Donnie or to Vince. Seen in that column and not in Brandon's file: a ragged pale fringe at the hair's edge over the helix top, dark slivers in the head's hair behind the helix, panes under the lobe.
+
+## The builder's re-chart of d134498e and the piece's tile (MEASURED, `ear_tile_rows.py`, `proofs/sal.r7.tile_rows.{622d6839,6514a388}.json`)
+`hair_stretch.py` on d134498e's rough (`proofs/sal.r7.hair_stretch.d134498e.json`): rough hair's area stretched over 3 to 1: 1.2 % (bar 25); triangles spanning hair and skin, least way, median by area 2.25 texels a mm (bar 1.0), 0.1 % of their area under 1.0; 12,336 head triangles, 14,000 in the file, 5 draws.
+His re-chart took rows of the EAR piece off its 1024 x 640 tile (at 0, 1024 in his 2048 x 2048 picture): left 250 of 660 rows, 23.6 % of the left's area; right 261 of 663, 26.4 % (rows counted by place: 3 of them are head rows wholly on welded points). Least way, median by area, texels a mm: rows off the tile 2.07 / 2.02 (about 90 % of their area under 2.5); rows on the tile 2.88 / 2.72; the whole piece 2.73 / 2.62, against 2.85 / 2.84 in 622d6839. B1331's bar is 2.5.
+
+## The film ears of 622d6839 and e0e8ec72 (MEASURED)
+The same bytes: the piece's rows of POSITION, NORMAL, TEXCOORD_0, COLOR_0, _PART, its 4,748 index rows, the 68 shapes and all 7 pictures hash equal (film file of e0e8ec72 = d134498e = 6514a388: 9,372,356 B, sha ded4e4d6…; 622d6839's is 9,395,344 B).
+
+## UNKNOWN
+How this piece reads once Sal's builder binds it himself; whether he keeps head point 3778 and the panes under the left lobe where 6514a388 has them (the five rim points are set to those panes).

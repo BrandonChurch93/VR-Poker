@@ -1,0 +1,68 @@
+{
+ "tool": "ear_tile_rows.py",
+ "file": "sal-head.rough.glb",
+ "picture": [
+  1024,
+  1664
+ ],
+ "tilePx": [
+  0.0,
+  0.0,
+  4096.0,
+  4096.0
+ ],
+ "pieceRows": 1323,
+ "barTexelsAMm": 2.5,
+ "sides": {
+  "hisLeft": {
+   "rows": 660,
+   "onTheTile": {
+    "rows": 660,
+    "areaMm2": 13244.3,
+    "leastTexelsAMm_medianByArea": 2.85,
+    "mostTexelsAMm_medianByArea": 3.17,
+    "shareOfAreaUnderTheBarPct": 9.4
+   },
+   "offTheTile": {
+    "rows": 0,
+    "areaMm2": 0.0,
+    "leastTexelsAMm_medianByArea": null,
+    "mostTexelsAMm_medianByArea": null,
+    "shareOfAreaUnderTheBarPct": 0.0
+   },
+   "offShareOfAreaPct": 0.0,
+   "all": {
+    "rows": 660,
+    "areaMm2": 13244.3,
+    "leastTexelsAMm_medianByArea": 2.85,
+    "mostTexelsAMm_medianByArea": 3.17,
+    "shareOfAreaUnderTheBarPct": 9.4
+   }
+  },
+  "hisRight": {
+   "rows": 663,
+   "onTheTile": {
+    "rows": 663,
+    "areaMm2": 15419.0,
+    "leastTexelsAMm_medianByArea": 2.84,
+    "mostTexelsAMm_medianByArea": 3.36,
+    "shareOfAreaUnderTheBarPct": 11.2
+   },
+   "offTheTile": {
+    "rows": 0,
+    "areaMm2": 0.0,
+    "leastTexelsAMm_medianByArea": null,
+    "mostTexelsAMm_medianByArea": null,
+    "shareOfAreaUnderTheBarPct": 0.0
+   },
+   "offShareOfAreaPct": 0.0,
+   "all": {
+    "rows": 663,
+    "areaMm2": 15419.0,
+    "leastTexelsAMm_medianByArea": 2.84,
+    "mostTexelsAMm_medianByArea": 3.36,
+    "shareOfAreaUnderTheBarPct": 11.2
+   }
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"tool": "dist_sal.py (the piece's points to his surface, mm; strip counted)", "pieces": {"v0u.npz": {"hisLeft": {"points": 381, "triangles": 659, "mean": 0.176, "p95": 0.374, "most": 2.959, "named": {"369": 0.0}}, "hisRight": {"points": 374, "triangles": 661, "mean": 0.143, "p95": 0.338, "most": 0.697, "named": {"647": 0.48, "680": 0.29}}}}}
