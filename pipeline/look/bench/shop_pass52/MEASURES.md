@@ -1087,3 +1087,24 @@ picture of its own (a die) is left.
   of delivery (src/shop/buying.ts, the `delivered` branch), so such an order is in neither.
 - UNKNOWN still: the count of frames the page steps between the night's end and its standing up, on a desktop and
   in a headset (not run in a browser here; the ask was a reading). Nothing is built or changed for this.
+
+## The band: two corrections to what I wrote of the pictures, and where a ring is clear of what (06:50 UTC; nothing built)
+
+- CORRECTION 1. In the take shop.card.in-hand it is the LEFT hand that holds the card (the right one points); I
+  wrote "right hand holding" above. The strips the layout's test holds (tests/shop.card-layout.test.ts,
+  LEFT_HAND_FINGERS, MEASURED earlier on the take's tick 230) put the left hand's skin at 0.45 to 0.80 of the
+  width, up to 0.263 of the height; the right hand's is its mirror, 0.20 to 0.55. The hand not drawn is the right.
+- CORRECTION 2. On the felt (film), read again at the picture's own size (2,720 x 1,530; I had read it shrunk):
+  the ring's left arc does show, faint, left of the right thumb's tip; the rest of it is under the thumb.
+- Where a ring of this size (its box 0.152 of the width by 0.231 of the height) is clear of what, from those
+  strips, the big view's picture frame (0.06 to 0.42 of the width, down to 0.10 of the height from the lower
+  edge) and the resting right thumb on the felt (by eye on the film picture: right of about 0.78 of the width):
+  - at 0.80 (as built): its left half's lower part is under the left hand's last two strips (0.70 to 0.80, up
+    to 0.188 and 0.163); clear of the right hand's; clear of the frame; on the felt its right three quarters
+    are under the resting thumb;
+  - at 0.885 (the furthest right inside the inner border): clear of both holding hands' strips (its box 0.809
+    to 0.961) and of the frame; on the felt wholly under the resting right hand;
+  - at 0.125 (the furthest left): clear of both holding hands' strips (its box 0.049 to 0.201) and seen whole
+    on the felt; in the big view it lies over the picture frame's lower left corner;
+  - between 0.20 and 0.80 a holding hand of one side or the other lies over it.
+  So no place in the band is clear of all four at this size. UNKNOWN: the thumb's edge as a count (read by eye).
