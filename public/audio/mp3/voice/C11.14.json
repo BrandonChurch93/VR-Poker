@@ -22,12 +22,12 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.582,
-   "end": 0.582
+   "start": 0.03,
+   "end": 0.03
   },
   {
    "c": "O",
-   "start": 0.582,
+   "start": 0.03,
    "end": 0.722
   },
   {
@@ -211,7 +211,7 @@
  "wordTimes": [
   {
    "w": "Okay,",
-   "start": 0.582,
+   "start": 0.03,
    "end": 0.942
   },
   {
@@ -258,7 +258,15 @@
    "from": 0.03,
    "to": 3.73
   },
-  "firstWordAfterSound": 0.552,
+  "firstWordAfterSound": 0,
+  "firstWordStart": {
+   "from": 0.582,
+   "to": 0.03,
+   "asked": 0,
+   "rule": "the lead's ruling B1420 (3), Dec 6, 2026, 3:23 AM MT: both tools write 0 to 0.942 s as one word, so the stretch is taken as the first sound of Okay drawn out: the word's start moves to 0 s, for the mouth and the caption alike",
+   "unknown": "how the row sounds stays UNKNOWN to the build: the tools' writings are STATED by tools and heard by nobody",
+   "note": "the first word starts at `to` and not at `from`, where the row's timing had placed it: only the word's first letter moves, it ends where it ended, and no other word moves. `asked` is the start the ruling names; a word never starts before the file's first sounding slice (MEASURED)."
+  },
   "movedBy": {
    "start": {
     "w": "Happy?",

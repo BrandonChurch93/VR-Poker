@@ -6,11 +6,11 @@
  "seconds": 1.57,
  "frames": 95,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.A10.30.timing.passed",
   "file": "public/audio/opus/voice/A10.30.json",
-  "sha": "3d29ab5f7716e7c8"
+  "sha": "c20b793998a0b477"
  },
  "lead": {
   "seconds": 0.062,
@@ -22,15 +22,15 @@
    "word": "Aw",
    "sounds": "AO1",
    "from": "dictionary",
-   "start": 0.13,
-   "end": 0.45
+   "start": 0.03,
+   "end": 0.483
   },
   {
    "word": "man",
    "sounds": "M AE1 N",
    "from": "dictionary",
-   "start": 0.77,
-   "end": 1.25
+   "start": 0.725,
+   "end": 1.268
   }
  ],
  "sounds": [
@@ -39,32 +39,32 @@
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.068,
-   "end": 0.45
+   "start": 0,
+   "end": 0.483
   },
   {
    "word": 1,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.708,
-   "end": 0.894
+   "start": 0.663,
+   "end": 0.865
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.894,
-   "end": 1.126
+   "start": 0.865,
+   "end": 1.128
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.126,
-   "end": 1.25
+   "start": 1.128,
+   "end": 1.268
   }
  ],
  "closures": 1,

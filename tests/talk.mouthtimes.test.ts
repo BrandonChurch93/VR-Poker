@@ -27,17 +27,37 @@ const LENGTH_SECONDS = 0.02;
  * faces' own check, `npm run faces -- check` in tests/pipeline-faces.test.ts, fails on a file the maker does not
  * make, so they stand as the maker writes them: the lead's ruling B1315 (5).)
  */
-const NOT_MET: Record<string, string> = {
-  "A3.16": "Sal, 1.75 s, \"Forty to you.\": the aligner's own score for \"you.\" is 0 (under 0.1); the hearing (small.en) wrote \"40 to you.\", not the row's words",
-  "A10.30": "Donnie, 1.57 s, \"Aw, man.\": the aligner's own scores for \"Aw,\" and \"man.\" are 0.011 and 0.001 (under 0.1); both hearings (small.en, medium.en) wrote \"Oh, man.\"",
-  "D1.157": "Vince, 1.76 s, \"Jag älskar dig.\": the aligner's own score for \"dig.\" is 0.088 (under 0.1); the hearings, English models, wrote \"Yogelskade\" and \"Jörg Elsgårdet\"",
-  "A5.07": "Vince, 0.85 s, \"One.\": not timed since before Dec 5, 2026 (the aligner could not place it); both hearings (small.en, medium.en) wrote \"1\", not the row's word (the lead's ruling B1315 (5): it stays NOT MET)",
+const NOT_MET: Record<string, string> = {};
+const NOT_MET_ROWS = 0;
+/**
+ * The three rows that stood NOT MET until Dec 6, 2026 left the list on the lead's ruling B1368, Dec 6, 2026,
+ * 1:15 AM MT, each mended at no credits and with no sound file changed (pipeline/sound/lib/retime.mjs):
+ * A3.16 (Sal, 1.75 s, "Forty to you."), by (1): named for the second way; the hearing's middle word held a measured
+ *   silence and starts at that silence's end. Where the last word starts stays UNKNOWN between the tools.
+ * A10.30 (Donnie, 1.57 s, "Aw, man."), by (2): the forced aligner given the words both hearings wrote ("Oh, man."),
+ *   its two times on the row's two words by their place; the first word starts at the file's first sounding slice
+ *   by ruling, not by a tool's reading. The caption stays (B1165).
+ * D1.157 (Vince, 1.76 s, "Jag älskar dig."), by (3): named for the second way; heard by the model of many languages
+ *   told the row's language (pipeline/sound/row-languages.json), with the line of (1).
+ * `state` is what the sound's timing must say of each, so that a row cannot change its way unseen.
+ */
+const BY_B1368: Record<string, { state: string; by: string }> = {
+  "A3.16": { state: "placed by a second way: the word times of a hearing", by: "small.en" },
+  "A10.30": { state: "placed by the forced aligner on the words the hearings wrote", by: "the forced aligner, given the words the hearings wrote" },
+  "D1.157": { state: "placed by a second way: the word times of a hearing", by: "small, told the language sv" },
 };
-const NOT_MET_ROWS = 4;
+/**
+ * A5.07 (Vince, 0.85 s, "One.") left the list on the lead's ruling B1337 (2), Dec 5, 2026, 11:41 PM MT: "a line of
+ * one word needs no aligner; read the word's start and end off the file's own envelope (name your threshold), make
+ * its mouth file from those and write the row's source as the envelope; no paid call." Its one word runs from the
+ * file's first sounding slice to its last (slices of 0.01 s; a slice sounds within 40 dB of the file's own peak:
+ * pipeline/sound/lib/retime.mjs, ENVELOPE). No tool placed the word and nobody heard it.
+ */
+const BY_ENVELOPE = ["A5.07"];
 
 interface Piece { file: string; seconds: number }
 interface SoundWord { w: string; start: number; end: number }
-interface Item { pieces?: Piece[]; timing?: { passed?: boolean; words?: SoundWord[] } }
+interface Item { pieces?: Piece[]; timing?: { passed?: boolean; state?: string; by?: string; sound?: { from: number; to: number }; words?: SoundWord[] } }
 interface MouthFile { seconds: number; hz: number; words?: [number, number, string][]; timing?: { from?: string } }
 
 const manifest = JSON.parse(readFileSync(resolve("public/audio/manifest.json"), "utf8")) as { items: Record<string, Item> };
@@ -92,7 +112,49 @@ describe("the mouth files as made, against the sounds (B1298 (2))", () => {
       if (r.mouth.timing?.from !== "service") faults.push(`${id}: its mouth file is made from ${r.mouth.timing?.from}, not from the service's times`);
     }
     expect(faults).toEqual([]);
+    // No row is on both lists.
+    expect(BY_ENVELOPE.filter((id) => id in NOT_MET)).toEqual([]);
+    expect(Object.keys(BY_B1368).filter((id) => id in NOT_MET)).toEqual([]);
     // Every row not on the list stands on word times that passed, or has no word (pulses read from the sound).
     expect(rows.filter((r) => !(r.id in NOT_MET) && !["checked", "pulses"].includes(r.mouth.timing?.from ?? "?")).map((r) => `${r.id}: ${r.mouth.timing?.from}`)).toEqual([]);
+  });
+
+  it("the rows placed by the file's own envelope (B1337 (2)) are the one the lead named: one word, from the sound's first slice to its last, and the sound's timing says the envelope is its source", () => {
+    const placed = rows.filter((r) => (r.item.timing?.state ?? "").includes("envelope") || (r.item.timing?.by ?? "").includes("envelope")).map((r) => r.id);
+    expect([...placed].sort()).toEqual([...BY_ENVELOPE].sort());
+    for (const id of BY_ENVELOPE) {
+      const r = rows.find((x) => x.id === id)!;
+      const t = r.item.timing!;
+      expect(t.passed).toBe(true);
+      expect(t.by).toBe("the file's own envelope");
+      expect(t.words!.length).toBe(1);
+      expect(t.words![0]!.start).toBe(t.sound!.from);
+      expect(t.words![0]!.end).toBe(t.sound!.to);
+      expect(r.mouth.words!.length).toBe(1);
+      expect(outside(id, r.item, r.mouth)).toEqual([]);
+    }
+  });
+
+  it("the three rows mended on the lead's ruling B1368 pass, each by the way he named, with its mouth file made from the checked times and inside the bar", () => {
+    for (const [id, want] of Object.entries(BY_B1368)) {
+      const r = rows.find((x) => x.id === id)!;
+      expect(r, id).toBeDefined();
+      const t = r.item.timing!;
+      expect(t.passed, id).toBe(true);
+      expect(t.state ?? "", id).toContain(want.state);
+      expect(t.by ?? "", id).toContain(want.by);
+      expect(r.mouth.timing?.from, id).toBe("checked");
+      expect(outside(id, r.item, r.mouth), id).toEqual([]);
+    }
+    // A10.30: its first word starts at the file's first sounding slice (the ruling), its last ends inside the sound.
+    const d = rows.find((x) => x.id === "A10.30")!.item.timing!;
+    expect(d.words!.length).toBe(2);
+    expect(d.words![0]!.start).toBe(d.sound!.from);
+    // A3.16 and D1.157: three words each, none starting before the file's first sound.
+    for (const id of ["A3.16", "D1.157"]) {
+      const t = rows.find((x) => x.id === id)!.item.timing!;
+      expect(t.words!.length, id).toBe(3);
+      expect(t.words![0]!.start, id).toBeGreaterThanOrEqual(t.sound!.from);
+    }
   });
 });

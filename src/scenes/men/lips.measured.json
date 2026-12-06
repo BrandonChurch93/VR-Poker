@@ -2,7 +2,7 @@
   "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the head and body files named in src/scenes/men/holds.measured.json `files` (each set's `head` here is its head file's sha256): for each sip, at the held step where the rim's lowest point comes nearest the point between the lips of the BUILT head (as the table draws it, tick = step x 4, with breath), that point, the rim's lowest point and the right hold in the man's build frame (x as his body file has it, y = -(the file's z), z up; metres) and `moveM` = `lipsM` less `rimLowestM`: the move that carries the rim's lowest point to the lips with the tilt as it is. For whoever poses the sips (the lead's B1257 (2) and B1266): the lips' step is aimed at `lipsM`, read from this file at build, so a new head never asks a new number. Bars (B1195, B1266): `rimLowestToLipsMm` at most 6, `tiltDeg` at most 60, `nearestPadMm` 0 to 3 with `handDeepestMm` not under -1. `handDeepestMm` reads the hand's surface (B1276 (4): its points and the triangles between them), `handDeepestPointMm` its points alone.",
   "Vince": {
     "rough": {
-      "head": "9cfba062ae62cb82d716f3a351b4dd86fb32f77e87c8cfa84b4658c537c6906e",
+      "head": "4f85a9f90bb623bc8e37eb2da9436d03cc16a54be7fd12a4a546b616ad2b6fbc",
       "lipsInHeadMm": [
         -0.4,
         -110.7,
@@ -85,7 +85,7 @@
       }
     },
     "film": {
-      "head": "1bb455b9a543f282ee7b562102774550ada7ba2dda2bd46dbd63da4a3545bb33",
+      "head": "51a5f218f7f630fca8fbfbdb2b1dc602983f5e184233d46f0c523395eb437cc9",
       "lipsInHeadMm": [
         -1.3,
         -109.6,
@@ -170,7 +170,7 @@
   },
   "Donnie": {
     "rough": {
-      "head": "e766b0048bbb2bb0707970732cbb1484895833065bf677f1fbdcb27a18d787a1",
+      "head": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
       "lipsInHeadMm": [
         -1.1,
         -90.2,
@@ -282,7 +282,7 @@
       }
     },
     "film": {
-      "head": "cb13d4f3f0d3a411a74eb7e963e5dc79d6c347f23090c38063a4c572db481cc9",
+      "head": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
       "lipsInHeadMm": [
         -1.4,
         -90.1,

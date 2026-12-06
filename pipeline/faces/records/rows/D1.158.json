@@ -10,7 +10,7 @@
   "checked": true,
   "field": "items.D1.158.timing.passed",
   "file": "public/audio/opus/voice/D1.158.json",
-  "sha": "8fdca301dee42f9a"
+  "sha": "afa2e22d5a91eb72"
  },
  "lead": {
   "seconds": 0.062,
@@ -147,7 +147,15 @@
  "closures": 0,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sound",
+   "size": 0.472,
+   "from": 70,
+   "to": 104,
+   "pulses": 1
+  }
+ ],
  "leanedOn": [
   "do",
   "know"

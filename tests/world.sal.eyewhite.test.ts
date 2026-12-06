@@ -9,6 +9,7 @@ import {
   injectEyePointShader,
   SAL_EYE_SCLERA_FILL_FILM,
   SAL_EYE_SCLERA_FILL_ROUGH,
+  SAL_EYE_SCLERA_TARGET,
   type LightsNow,
 } from "../src/world/lights";
 
@@ -33,15 +34,16 @@ const lightsNow = (lamp: number): LightsNow => ({
 const DUMMY_FRAG = `#include <lights_pars_begin>\n#include <lights_fragment_end>\n`;
 
 describe("B1404 (3) Sal eye sclera fill (both tiers)", () => {
-  it("injects uEyeLamp sclera fill with specular catchlight hold (wSpecHold) and lamp gate", () => {
+  it("injects uEyeLamp shade-gated sclera target with specular catchlight hold (wSpecHold) and lamp gate", () => {
     const cfg = { cornea: 0.45, roughness: 0.14, strength: 1.5, salBias: [0, 0] as const };
-    const roughShader = injectEyePointShader(DUMMY_FRAG, cfg, [0, 0], SAL_EYE_SCLERA_FILL_ROUGH);
-    const filmShader = injectEyePointShader(DUMMY_FRAG, cfg, [0, 0], SAL_EYE_SCLERA_FILL_FILM);
+    const roughShader = injectEyePointShader(DUMMY_FRAG, cfg, [0, 0], SAL_EYE_SCLERA_FILL_ROUGH, SAL_EYE_SCLERA_TARGET);
+    const filmShader = injectEyePointShader(DUMMY_FRAG, cfg, [0, 0], SAL_EYE_SCLERA_FILL_FILM, SAL_EYE_SCLERA_TARGET);
     for (const src of [roughShader, filmShader]) {
       expect(src).toContain("uniform float uEyeLamp;");
       expect(src).toContain("if ( uEyeLamp > 0.0 )");
       expect(src).toContain("wSpecHold");
-      expect(src).toContain("smoothstep( 0.24, 0.38, diffuseColor.g )");
+      expect(src).toContain("vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;");
+      expect(src).toContain("smoothstep( 0.18, 0.32, diffuseColor.g )");
     }
   });
 

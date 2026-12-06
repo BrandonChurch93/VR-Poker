@@ -20,83 +20,83 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.072,
-   "end": 0.08
+   "start": 0.01,
+   "end": 0.01
   },
   {
    "c": "J",
-   "start": 0.08,
-   "end": 0.16
+   "start": 0.01,
+   "end": 0.147
   },
   {
    "c": "a",
-   "start": 0.16,
-   "end": 0.32
+   "start": 0.147,
+   "end": 0.293
   },
   {
    "c": "g",
-   "start": 0.32,
-   "end": 0.48
+   "start": 0.293,
+   "end": 0.44
   },
   {
    "c": " ",
-   "start": 0.48,
-   "end": 0.8
+   "start": 0.44,
+   "end": 0.75
   },
   {
    "c": "ä",
-   "start": 0.8,
-   "end": 0.88
+   "start": 0.75,
+   "end": 0.848
   },
   {
    "c": "l",
-   "start": 0.88,
-   "end": 1
+   "start": 0.848,
+   "end": 0.947
   },
   {
    "c": "s",
-   "start": 1,
-   "end": 1.12
+   "start": 0.947,
+   "end": 1.045
   },
   {
    "c": "k",
-   "start": 1.12,
-   "end": 1.173
+   "start": 1.045,
+   "end": 1.143
   },
   {
    "c": "a",
-   "start": 1.173,
-   "end": 1.227
+   "start": 1.143,
+   "end": 1.242
   },
   {
    "c": "r",
-   "start": 1.227,
-   "end": 1.28
+   "start": 1.242,
+   "end": 1.34
   },
   {
    "c": " ",
-   "start": 1.28,
-   "end": 1.36
+   "start": 1.34,
+   "end": 1.34
   },
   {
    "c": "d",
-   "start": 1.36,
-   "end": 1.573
+   "start": 1.34,
+   "end": 1.4
   },
   {
    "c": "i",
-   "start": 1.573,
-   "end": 1.72
+   "start": 1.4,
+   "end": 1.46
   },
   {
    "c": "g",
-   "start": 1.72,
-   "end": 1.72
+   "start": 1.46,
+   "end": 1.52
   },
   {
    "c": ".",
-   "start": 1.72,
-   "end": 1.72
+   "start": 1.52,
+   "end": 1.52
   }
  ],
  "matched": "letter for letter",
@@ -104,47 +104,82 @@
  "wordTimes": [
   {
    "w": "Jag",
-   "start": 0.08,
-   "end": 0.48
+   "start": 0.01,
+   "end": 0.44
   },
   {
    "w": "älskar",
-   "start": 0.8,
-   "end": 1.28
+   "start": 0.75,
+   "end": 1.34
   },
   {
    "w": "dig.",
-   "start": 1.36,
-   "end": 1.72
+   "start": 1.34,
+   "end": 1.52
   }
  ],
  "timing": {
-  "passed": false,
-  "state": "not timed: the tool could not place the words",
-  "by": "the service's letter times as they came",
-  "why": "the tool is not sure of \"dig.\" (score 0.088, at 1.376 to 1.639 s): its own score for the word is under 0.1",
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small, told the language sv)",
+  "why": "the tool is not sure of \"dig.\" (score 0.088, at 1.376 to 1.639 s): its own score for the word is under 0.1; its 3 words were placed by the word times of small, told the language sv, at no cost (the lead's ruling B1368 (3), Dec 6, 2026, 1:15 AM MT); \"älskar\" starts at the end of the silence of 0.17 s it held, 0.75 s and not 0.44 s (the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT: a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end)",
   "rule": "kit/addenda/009, section 4 (M23)",
   "toleranceSeconds": 0.1,
-  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small, told the language sv (pipeline/sound/row-languages.json) and not left to guess it; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small",
+   "language": "sv",
+   "rule": "the lead's ruling B1368 (3), Dec 6, 2026, 1:15 AM MT",
+   "tried": [
+    "small",
+    "small.en",
+    "medium.en"
+   ],
+   "afterSilence": {
+    "rule": "the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT: a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end",
+    "words": [
+     {
+      "w": "älskar",
+      "from": 0.44,
+      "to": 0.75,
+      "silence": 0.17
+     }
+    ]
+   },
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
   "cut": "0ba1c82b3cfd26fd",
   "sound": {
    "from": 0.01,
    "to": 1.72
   },
-  "firstWordAfterSound": 0.07,
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "Jag",
+    "by": 0.07,
+    "timing": 0.08,
+    "tool": 0.01
+   },
+   "end": {
+    "w": "dig.",
+    "by": 0.48,
+    "timing": 2,
+    "tool": 1.52
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
   "outsideTheSoundAsItCame": [
    "dig."
   ],
-  "endMovedToTheSound": {
-   "words": [
-    {
-     "w": "dig.",
-     "from": 2,
-     "to": 1.72
-    }
-   ],
-   "note": "the manager's call M33: the word as it came ended after the file's last sounding slice (slices of 0.01 s, within 40 dB of the file's peak); its end is moved to that edge, in seconds from the file's start. Nothing else of the row's timing is changed and the row stays not passed."
-  }
+  "trimmedToTheSound": [
+   {
+    "w": "Jag",
+    "edge": "start",
+    "from": 0,
+    "to": 0.01
+   }
+  ]
  },
  "charactersAsCame": [
   {

@@ -20,7 +20,7 @@ import { startHeadsetSession, type HeadsetSession } from "./headset";
 import { lensForEyes } from "./focus";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
-import { assetsOf, builtUnits, manInfoOf, type ManInfo } from "./meninfo";
+import { assetsOf, builtUnits, manInfoOf, standInUnitsOf, type ManInfo } from "./meninfo";
 import { tierScenes } from "./tierscenes";
 import { builtState } from "../scenes/sal/built";
 import { menDrawn } from "../scenes/sal/puppet/limit";
@@ -519,6 +519,14 @@ export const createStage = (o: StageOptions) => {
       versions: { three: THREE.REVISION, sdk: facts.sdk },
       hashes: { commit: facts.commit, config: facts.configSha256, look: facts.lookSha256 },
       standIns: (night || worldTake) && gameScene ? gameScene.standIns() : (stage?.standIns ?? Object.keys(config.units)),
+      /** Units of config.units drawn as stand-ins at this moment; empty list when all 7 are built (B1333 (4)). */
+      standInUnits: standInUnitsOf({
+        units: Object.keys(config.units),
+        hasGameScene: Boolean((night || worldTake) && gameScene),
+        stageStandIns: stage?.standIns ?? null,
+        men: gameMen,
+        standInSystems: night ? night.set.standIns : (worldTake?.standIns ?? null),
+      }),
       views: (night || worldTake) && gameScene ? Object.keys(gameScene.views) : stage ? Object.keys(stage.views) : [],
       headFile: stage?.headFile,
       shapes: stage?.shapes,

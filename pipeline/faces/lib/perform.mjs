@@ -8,6 +8,8 @@ import { loudness, relativeLoudness } from "./wav.mjs";
 
 /** The version of these rules. It goes up when the bake writes something else for the same input. */
 export const RULES = 1;
+/** Minimum jawOpen pulse size for a soundOutsideWords stretch (B1409 (3): named floor > 0.02). */
+export const OUTSIDE_WORDS_FLOOR = 0.04;
 
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const bump = (f, peak, rise, fall) => (f <= peak ? smooth((f - (peak - rise)) / Math.max(1, rise)) : smooth((peak + fall - f) / Math.max(1, fall)));
@@ -219,12 +221,24 @@ export function perform(inp) {
   const stretches = [];
   if (wordless) stretches.push({ from: 1, to: last - 1, text: row.text || row.tag || "" });
   else if (voice && row.sound_lead) stretches.push({ from: 1, to: frameOf(times[0].start - 0.05), text: row.sound_lead });
+  // a sound outside the row's words, as the sound's timing names it (items.<row>.timing.soundOutsideWords,
+  // B1398 (4)(b) + B1409 (3)): read against its own loudest frame, pulse size scaled by stretch level vs row loud level with floor > 0.02
+  const outside = !wordless && voice && voice.timing ? voice.timing.soundOutsideWords : null;
+  if (outside && outside.before && !row.sound_lead) stretches.push({ from: Math.max(1, frameOf(outside.before.start)), to: frameOf(times[0].start - 0.05), text: "", own: true });
+  if (outside && outside.after) stretches.push({ from: frameOf(times[times.length - 1].end + 0.05), to: Math.min(last - 1, frameOf(outside.after.end)), text: "", own: true });
   for (const st of stretches) {
     const { kind, size } = wordlessKind(data.wordless, st.text);
     let pulses;
-    if (voice) pulses = pulsesOf(loud, st.from, st.to);
+    let pulseSize = size;
+    if (voice && st.own) {
+      let m = 0; for (let f = st.from; f <= st.to; f++) m = Math.max(m, loud[f]);
+      pulses = m > 0 ? pulsesOf(Float64Array.from(loud, (v) => Math.min(1, v / m)), st.from, st.to) : [];
+      const baseJaw = size * (kind.pulse.jawOpen || 0);
+      const scale = baseJaw > 0 ? Math.max(OUTSIDE_WORDS_FLOOR / baseJaw, m) : m;
+      pulseSize = size * scale;
+    } else if (voice) pulses = pulsesOf(loud, st.from, st.to);
     else { pulses = []; const n = kind.silentPulses, a = Math.round(0.2 * hz), b = last - Math.round(0.45 * hz); for (let i = 0; i < n; i++) pulses.push({ frame: Math.round(n === 1 ? a + 4 : a + ((b - a) * i) / (n - 1)), level: 1 - 0.15 * i }); }
-    pulseNotes.push({ sound: kind.kind, size, from: st.from, to: st.to, pulses: pulses.length });
+    pulseNotes.push({ sound: kind.kind, size: Math.round(pulseSize * 1000) / 1000, from: st.from, to: st.to, pulses: pulses.length });
     if (!pulses.length) { warnings.push(`no pulse was found in the wordless stretch "${st.text}" (frames ${st.from} to ${st.to})`); continue; }
     const top = Math.max(...pulses.map((p) => p.level));
     const first = Math.max(1, pulses[0].frame - 6), end = Math.min(last - 1, pulses[pulses.length - 1].frame + 14);
@@ -234,8 +248,8 @@ export function perform(inp) {
       for (const p of pulses) beat[f] = Math.max(beat[f], (p.level / top) * bump(f, p.frame, 3, 7));
       beat[f] *= edge[f];
     }
-    for (const [name, v] of Object.entries(kind.pulse)) { const c = curve(add, name); for (let f = 0; f < frames; f++) c[f] += size * v * beat[f]; }
-    for (const [name, v] of Object.entries(kind.hold)) { const c = curve(add, name); for (let f = 0; f < frames; f++) c[f] += size * v * worn[f]; }
+    for (const [name, v] of Object.entries(kind.pulse)) { const c = curve(add, name); for (let f = 0; f < frames; f++) c[f] += pulseSize * v * beat[f]; }
+    for (const [name, v] of Object.entries(kind.hold)) { const c = curve(add, name); for (let f = 0; f < frames; f++) c[f] += pulseSize * v * worn[f]; }
     if (kind.sheet) {
       // a laugh: the sheet face is the peak of the biggest pulse, not the start of every one
       const sheet = presets[kind.sheet];

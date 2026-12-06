@@ -1,0 +1,610 @@
+{
+ "note": "What the hearing tool (pipeline/sound/stt/hear.py; faster-whisper 1.2.1, CPU, int8) wrote for pieces of five voice files cut out with ffmpeg (-ss/-to, pcm_s16le), the lead's ruling B1409 (4), Dec 6, 2026. A tool's writing, heard by nobody. Nothing here is kept in audio/records/words-heard.json and no word time is changed by it. Times are seconds from the piece's own start.",
+ "pieces": {
+  "A12.04.stretch": [
+   0,
+   0.43
+  ],
+  "C11.14.stretch": [
+   0,
+   0.582
+  ],
+  "D1.15.stretch": [
+   2.2,
+   3.04
+  ],
+  "H1.12.stretch": [
+   0,
+   1.202
+  ],
+  "D1.158.stretch": [
+   1.111,
+   1.74
+  ],
+  "C11.14.first": [
+   0.582,
+   0.942
+  ],
+  "C11.14.through": [
+   0,
+   0.942
+  ],
+  "D1.15.last": [
+   1.72,
+   2.2
+  ],
+  "D1.15.through": [
+   1.72,
+   3.04
+  ],
+  "A12.04.through": [
+   0,
+   1.086
+  ],
+  "H1.12.through": [
+   0,
+   1.302
+  ],
+  "control.silence": "0.629 s of digital silence (ffmpeg anullsrc)",
+  "control.noise": "0.629 s of pink noise (ffmpeg anoisesrc a=0.01 seed=7)"
+ },
+ "heard": {
+  "A12.04.stretch": {
+   "small.en": {
+    "text": "Thanks for watching!",
+    "words": [
+     {
+      "w": "Thanks",
+      "start": 0,
+      "end": 0.32,
+      "p": 0.004
+     },
+     {
+      "w": "for",
+      "start": 0.32,
+      "end": 0.4,
+      "p": 0.791
+     },
+     {
+      "w": "watching!",
+      "start": 0.4,
+      "end": 0.4,
+      "p": 0.948
+     }
+    ]
+   },
+   "medium.en": {
+    "text": "You",
+    "words": [
+     {
+      "w": "You",
+      "start": 0,
+      "end": 0.12,
+      "p": 0.014
+     }
+    ]
+   }
+  },
+  "C11.14.stretch": {
+   "small.en": {
+    "text": "Oh!",
+    "words": [
+     {
+      "w": "Oh!",
+      "start": 0,
+      "end": 0.32,
+      "p": 0.277
+     }
+    ]
+   },
+   "medium.en": {
+    "text": "O-",
+    "words": [
+     {
+      "w": "O",
+      "start": 0,
+      "end": 0.2,
+      "p": 0.17
+     },
+     {
+      "w": "-",
+      "start": 0.2,
+      "end": 0.52,
+      "p": 0.289
+     }
+    ]
+   }
+  },
+  "D1.15.stretch": {
+   "small.en": {
+    "text": "2",
+    "words": [
+     {
+      "w": "2",
+      "start": 0,
+      "end": 0.12,
+      "p": 0.016
+     }
+    ]
+   },
+   "medium.en": {
+    "text": "you.",
+    "words": [
+     {
+      "w": "you.",
+      "start": 0,
+      "end": 0.04,
+      "p": 0.02
+     }
+    ]
+   }
+  },
+  "H1.12.stretch": {
+   "small.en": {
+    "text": "BOOF! AHHH!",
+    "words": [
+     {
+      "w": "BOOF!",
+      "start": 0,
+      "end": 0.6,
+      "p": 0.49
+     },
+     {
+      "w": "AHHH!",
+      "start": 0.76,
+      "end": 1.02,
+      "p": 0.468
+     }
+    ]
+   },
+   "medium.en": {
+    "text": "PFFT! AAAAAA-",
+    "words": [
+     {
+      "w": "PFFT!",
+      "start": 0,
+      "end": 0.66,
+      "p": 0.41
+     },
+     {
+      "w": "AAAAAA",
+      "start": 0.86,
+      "end": 1.04,
+      "p": 0.268
+     },
+     {
+      "w": "-",
+      "start": 1.04,
+      "end": 1.04,
+      "p": 0.479
+     }
+    ]
+   }
+  },
+  "D1.158.stretch": {
+   "small.en": {
+    "text": "If you enjoyed this video, please like and subscribe! Thanks for watching! I'll see you next time!",
+    "words": [
+     {
+      "w": "If",
+      "start": 0,
+      "end": 0,
+      "p": 0.056
+     },
+     {
+      "w": "you",
+      "start": 0,
+      "end": 0,
+      "p": 0.951
+     },
+     {
+      "w": "enjoyed",
+      "start": 0,
+      "end": 0,
+      "p": 0.457
+     },
+     {
+      "w": "this",
+      "start": 0,
+      "end": 0,
+      "p": 0.602
+     },
+     {
+      "w": "video,",
+      "start": 0,
+      "end": 0,
+      "p": 0.712
+     },
+     {
+      "w": "please",
+      "start": 0.22,
+      "end": 0.24,
+      "p": 0.44
+     },
+     {
+      "w": "like",
+      "start": 0.24,
+      "end": 0.24,
+      "p": 0.249
+     },
+     {
+      "w": "and",
+      "start": 0.24,
+      "end": 0.24,
+      "p": 0.483
+     },
+     {
+      "w": "subscribe!",
+      "start": 0.24,
+      "end": 0.24,
+      "p": 0.817
+     },
+     {
+      "w": "Thanks",
+      "start": 0.34,
+      "end": 0.46,
+      "p": 0.303
+     },
+     {
+      "w": "for",
+      "start": 0.46,
+      "end": 0.46,
+      "p": 0.721
+     },
+     {
+      "w": "watching!",
+      "start": 0.46,
+      "end": 0.54,
+      "p": 0.981
+     },
+     {
+      "w": "I'll",
+      "start": 0.54,
+      "end": 0.56,
+      "p": 0.181
+     },
+     {
+      "w": "see",
+      "start": 0.56,
+      "end": 0.6,
+      "p": 0.838
+     },
+     {
+      "w": "you",
+      "start": 0.6,
+      "end": 0.6,
+      "p": 0.948
+     },
+     {
+      "w": "next",
+      "start": 0.6,
+      "end": 0.6,
+      "p": 0.434
+     },
+     {
+      "w": "time!",
+      "start": 0.6,
+      "end": 0.6,
+      "p": 0.904
+     }
+    ]
+   },
+   "medium.en": {
+    "text": "I'll see you next week.",
+    "words": [
+     {
+      "w": "I'll",
+      "start": 0,
+      "end": 0,
+      "p": 0.092
+     },
+     {
+      "w": "see",
+      "start": 0,
+      "end": 0,
+      "p": 0.673
+     },
+     {
+      "w": "you",
+      "start": 0,
+      "end": 0.04,
+      "p": 0.938
+     },
+     {
+      "w": "next",
+      "start": 0.04,
+      "end": 0.04,
+      "p": 0.341
+     },
+     {
+      "w": "week.",
+      "start": 0.04,
+      "end": 0.14,
+      "p": 0.453
+     }
+    ]
+   }
+  },
+  "C11.14.first": {
+   "small.en": {
+    "text": "Okay",
+    "words": [
+     {
+      "w": "Okay",
+      "start": 0,
+      "end": 0.24,
+      "p": 0.366
+     }
+    ]
+   },
+   "medium.en": {
+    "text": "OKAY",
+    "words": [
+     {
+      "w": "OKAY",
+      "start": 0,
+      "end": 0.32,
+      "p": 0.377
+     }
+    ]
+   }
+  },
+  "C11.14.through": {
+   "small.en": {
+    "text": "Okay!",
+    "words": [
+     {
+      "w": "Okay!",
+      "start": 0,
+      "end": 0.68,
+      "p": 0.381
+     }
+    ]
+   },
+   "medium.en": {
+    "text": "O K A Y",
+    "words": [
+     {
+      "w": "O",
+      "start": 0,
+      "end": 0.6,
+      "p": 0.043
+     },
+     {
+      "w": "K",
+      "start": 0.6,
+      "end": 0.84,
+      "p": 0.786
+     },
+     {
+      "w": "A",
+      "start": 0.84,
+      "end": 0.92,
+      "p": 0.776
+     },
+     {
+      "w": "Y",
+      "start": 0.92,
+      "end": 0.92,
+      "p": 0.937
+     }
+    ]
+   }
+  },
+  "D1.15.last": {
+   "small.en": {
+    "text": "We do.",
+    "words": [
+     {
+      "w": "We",
+      "start": 0,
+      "end": 0.12,
+      "p": 0.139
+     },
+     {
+      "w": "do.",
+      "start": 0.12,
+      "end": 0.36,
+      "p": 0.958
+     }
+    ]
+   },
+   "medium.en": {
+    "text": "we do.",
+    "words": [
+     {
+      "w": "we",
+      "start": 0,
+      "end": 0.14,
+      "p": 0.087
+     },
+     {
+      "w": "do.",
+      "start": 0.14,
+      "end": 0.4,
+      "p": 0.918
+     }
+    ]
+   }
+  },
+  "D1.15.through": {
+   "small.en": {
+    "text": "We do.",
+    "words": [
+     {
+      "w": "We",
+      "start": 0,
+      "end": 0.12,
+      "p": 0.192
+     },
+     {
+      "w": "do.",
+      "start": 0.12,
+      "end": 0.46,
+      "p": 0.984
+     }
+    ]
+   },
+   "medium.en": {
+    "text": "I really do.",
+    "words": [
+     {
+      "w": "I",
+      "start": 0,
+      "end": 0.12,
+      "p": 0.071
+     },
+     {
+      "w": "really",
+      "start": 0.12,
+      "end": 0.12,
+      "p": 0.892
+     },
+     {
+      "w": "do.",
+      "start": 0.12,
+      "end": 0.48,
+      "p": 0.995
+     }
+    ]
+   }
+  },
+  "A12.04.through": {
+   "small.en": {
+    "text": "Don't.",
+    "words": [
+     {
+      "w": "Don't.",
+      "start": 0,
+      "end": 1.02,
+      "p": 0.755
+     }
+    ]
+   },
+   "medium.en": {
+    "text": "don't",
+    "words": [
+     {
+      "w": "don't",
+      "start": 0,
+      "end": 0.56,
+      "p": 0.24
+     }
+    ]
+   }
+  },
+  "H1.12.through": {
+   "small.en": {
+    "text": "BOOF! AHHH!",
+    "words": [
+     {
+      "w": "BOOF!",
+      "start": 0,
+      "end": 0.58,
+      "p": 0.472
+     },
+     {
+      "w": "AHHH!",
+      "start": 0.74,
+      "end": 1.28,
+      "p": 0.443
+     }
+    ]
+   },
+   "medium.en": {
+    "text": "PFFT- AHHH-",
+    "words": [
+     {
+      "w": "PFFT",
+      "start": 0,
+      "end": 0.64,
+      "p": 0.42
+     },
+     {
+      "w": "-",
+      "start": 0.64,
+      "end": 0.86,
+      "p": 0.104
+     },
+     {
+      "w": "AHHH",
+      "start": 0.86,
+      "end": 1.08,
+      "p": 0.44
+     },
+     {
+      "w": "-",
+      "start": 1.08,
+      "end": 1.08,
+      "p": 0.319
+     }
+    ]
+   }
+  },
+  "control.silence": {
+   "small.en": {
+    "text": "You",
+    "words": [
+     {
+      "w": "You",
+      "start": 0,
+      "end": 0.6,
+      "p": 0.08
+     }
+    ]
+   },
+   "medium.en": {
+    "text": "Thank you.",
+    "words": [
+     {
+      "w": "Thank",
+      "start": 0,
+      "end": 0.52,
+      "p": 0.007
+     },
+     {
+      "w": "you.",
+      "start": 0.52,
+      "end": 0.54,
+      "p": 0.969
+     }
+    ]
+   }
+  },
+  "control.noise": {
+   "small.en": {
+    "text": "",
+    "words": []
+   },
+   "medium.en": {
+    "text": "Thank you very much.",
+    "words": [
+     {
+      "w": "Thank",
+      "start": 0,
+      "end": 0.6,
+      "p": 0.013
+     },
+     {
+      "w": "you",
+      "start": 0.6,
+      "end": 0.6,
+      "p": 0.983
+     },
+     {
+      "w": "very",
+      "start": 0.6,
+      "end": 0.6,
+      "p": 0.196
+     },
+     {
+      "w": "much.",
+      "start": 0.6,
+      "end": 0.6,
+      "p": 0.987
+     }
+    ]
+   }
+  }
+ }
+}

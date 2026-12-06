@@ -75,6 +75,14 @@ export const whereOf = ({ estimateSeconds, stepMinutes, attached = false, detach
 /** What must be the same for a finished chunk to be used again. */
 export const signatureOf = (parts) => sha256(JSON.stringify(parts));
 
+/** Union of units drawn as stand-ins at the clip's first and last frames, in canonical unit order (B1333 (4)). Pure. */
+export const mergeStandInUnits = (first, last, order = []) => {
+  const seen = new Set([...(first ?? []), ...(last ?? [])]);
+  const ordered = order.filter((u) => seen.has(u));
+  for (const u of seen) if (!ordered.includes(u)) ordered.push(u);
+  return ordered;
+};
+
 const frameName = (i) => `f${String(i).padStart(6, "0")}.png`;
 const chunkName = (c) => `chunk-${String(c.index).padStart(4, "0")}`;
 let clipsAt = at("out", "work", "clips");
@@ -292,7 +300,22 @@ const run = async (argv) => {
       const t0 = now();
       for (let k = 0; k < c.count; k++) {
         const f0 = now();
-        writeFileSync(join(frames, frameName(k)), await draw(c.from + k));
+        const frameIdx = c.from + k;
+        const bytes = await draw(frameIdx);
+        writeFileSync(join(frames, frameName(k)), bytes);
+        if (frameIdx === plan.from) {
+          state.firstFrameSha256 = sha256(bytes);
+          state.standInsFirst = await page.evaluate(() => {
+            const i = window.vrPoker.info();
+            return i.standInUnits ?? i.standIns;
+          });
+        }
+        if (frameIdx === plan.from + plan.frames - 1) {
+          state.standInsLast = await page.evaluate(() => {
+            const i = window.vrPoker.info();
+            return i.standInUnits ?? i.standIns;
+          });
+        }
         state.now = { chunk: c.index, frames: k + 1, of: c.count };
         save();
         if (where === null && k === Math.min(1, c.count - 1)) {
@@ -324,6 +347,23 @@ const run = async (argv) => {
       console.log(`  chunk ${c.index + 1} of ${plan.chunks.length}: frames ${c.from} to ${c.from + c.count - 1}, ${seconds(t0).toFixed(1)} s`);
     }
     const stats = await page.evaluate(() => window.vrPoker.stats()).catch(() => null);
+    const endInfo = await page.evaluate(() => window.vrPoker.info()).catch(() => info);
+    // Measure drawnAlone (B1337 (4)): re-draw the clip's first frame after its last frame via window.vrPoker.still and compare PNG sha256 byte-for-byte.
+    const firstFrameSha256 = state.firstFrameSha256 ?? sha256(await draw(plan.from));
+    const recheckSha256 = sha256(await draw(plan.from));
+    const drawnAlone = recheckSha256 === firstFrameSha256;
+    const drawnAloneMeasured = {
+      what: "MEASURED by the recorder: re-drew the clip's first frame after its last frame via window.vrPoker.still(view, from) and compared PNG sha256 byte-for-byte",
+      frame: plan.from,
+      afterFrame: plan.from + plan.frames - 1,
+      firstSha256: firstFrameSha256,
+      recheckSha256,
+    };
+    const standIns = mergeStandInUnits(
+      state.standInsFirst ?? endInfo.standInUnits ?? endInfo.standIns,
+      state.standInsLast ?? endInfo.standInUnits ?? endInfo.standIns,
+      Object.keys(cfg.units ?? {}),
+    );
     await close();
 
     // The sound: the mix of the same stretch of the same take.
@@ -354,8 +394,8 @@ const run = async (argv) => {
       ...base, what: "clip", name,
       take: { preset: take.preset, seed: take.seed, sha256: takeSha256, file: o.take ? resolve(o.take) : null, kept: shown(join(dir, "take.json")), ticks: take.ticks, tickHz: take.clock.tickHz },
       view, tier, samples: info.samples, format, captions: !!o.captions, from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
-      drawnAlone: true, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
-      renderer: info.renderer, standIns: info.standIns, stats,
+      drawnAlone, drawnAloneMeasured, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
+      renderer: endInfo.renderer, standIns, stats,
       sound: { mixCode, mix: cfg.mix, stats: m.stats, levelRule: m.rule,
         finished: { what: "MEASURED on the sound read back out of the AAC coder at 192 kb/s, the coder of this clip (Decision B49); trimDb is what the one gain of the whole clip was lowered by to hold mix.truePeakMaxDb; stats above are of the mix before the coder and before the trim", truePeakMaxDb: cfg.mix.truePeakMaxDb, trimDb: held.trimDb, marginDb: held.marginDb, tries: held.tries, readBack: { lufs: Number(held.readBack.lufs.toFixed(2)), truePeakDb: Number(held.readBack.truePeakDb.toFixed(3)) } }, used: m.used, played: m.played.length, skipped: m.skipped, notes: m.notes, heard: "UNKNOWN: nobody in the build can hear (mix.note)" },
       output: { path: shown(out), bytes: statSync(out).size, sha256: outSha256, probe: p },

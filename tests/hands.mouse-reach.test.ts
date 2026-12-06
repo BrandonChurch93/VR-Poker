@@ -36,6 +36,7 @@ import {
   mouseHands,
   mouseKeys,
 } from "../src/hands/sources/mouse";
+import { isPastLineOf } from "../src/scenes/table";
 import { HAND } from "../src/scenes/table/queries";
 import { tablePort } from "../src/hands/table-port";
 
@@ -78,6 +79,8 @@ const bench = (side: HandSide) => {
   let big: { mm: number; tick: number; side: HandSide; holds: string | null } =
     { mm: 0, tick: 0, side: "left", holds: null };
   const wristWas: Record<HandSide, Vec3 | null> = { left: null, right: null };
+  // the highest an empty hand's wrist has stood since mark() (the lead's B1382, 7)
+  let emptyTopM = 0;
   // HIS GLASS MOVES 0 MM UNLESS A HAND HAS CLOSED ON IT (ruling B1307, 4). Where it stands with no hand on it is
   // kept; once a hand has held it and put it down, where it then comes to rest is kept instead.
   const glassAt = (): Vec3 =>
@@ -117,6 +120,8 @@ const bench = (side: HandSide) => {
             };
         }
         wristWas[x] = [...w.p] as Vec3;
+        if (world.hands[x].holds === null)
+          emptyTopM = Math.max(emptyTopM, w.p[1]);
         const S = shoulderNow(x, w);
         farthestM = Math.max(farthestM, dist(w.p, S));
         leanMostM = Math.max(leanMostM, dist(S, shoulderOf(x, config)));
@@ -197,8 +202,10 @@ const bench = (side: HandSide) => {
     fastest: () => fastestMs,
     mark: () => {
       big = { mm: 0, tick: world.tick, side: "left", holds: null };
+      emptyTopM = 0;
     },
     bigStep: () => big,
+    emptyTop: () => emptyTopM,
     glassPushedMm: () => glassPushedMm,
   };
 };
@@ -459,6 +466,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
       HOVER.onArm = true;
       BOUND.on = true;
       const feltY = config.seat.tableHeightM;
+      const commitTicks = Math.round(config.game.commitSeconds * hz);
       for (const side of HAND_SIDES) {
         for (const [what, px, pz] of STROKE_PLACES) {
           const b = bench(side);
@@ -476,10 +484,29 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           b.step(30);
           // while the button is held the thing stays in the hand, inside the bound
           expect(b.holder(id), `${say}: in the hand, the button held`).toBe(by);
-          b.up();
-          b.step(90);
+          // THE TWO READINGS (the lead's B1408, 2). The first at the first tick the thing lies at rest after the
+          // button is up, which must come before game.commitSeconds have passed: there it lies within 10 mm of
+          // the pointer's place. The second 160 ticks after the button is up, below.
+          const upAt = b.world.tick;
+          b.mouse.push(b.world.tick, { type: "up" });
+          const lies = () => [...tablePort.shape(b.world, id)!.p] as Vec3;
+          let was = lies();
+          let still = 0;
+          for (let i = 0; i < commitTicks + 2 && still < 3; i++) {
+            b.step(1);
+            const now = lies();
+            still =
+              b.holder(id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
+            was = now;
+          }
+          const restTick = b.world.tick - upAt - 3;
           expect(b.holder(id), `${say}: let go`).toBeNull();
-          const rest = tablePort.shape(b.world, id)!.p;
+          expect(still, `${say}: lies at rest`).toBe(3);
+          expect(
+            restTick,
+            `${say}: the first tick at rest after the button is up`,
+          ).toBeLessThan(commitTicks);
+          const rest = lies();
           const offMm = Math.hypot(rest[0] - px, rest[2] - pz) * 1000;
           if (process.env.REACH_ROWS)
             console.log(
@@ -489,6 +516,31 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             offMm,
             `${say}: from the pointer's place at rest, mm`,
           ).toBeLessThanOrEqual(10);
+          // THE SECOND READING, 160 ticks after the button is up. A stack lies where it lay. The keys: the game
+          // has refused them by then (his ante is owed) and a table that sends refused keys home (the lead's
+          // B1370, 1; tests/table.refusedhome.test.ts) has them at their home, on his side of his line; a table
+          // that does not leaves them where they lay.
+          b.step(Math.max(0, upAt + 160 - b.world.tick));
+          const late = lies();
+          const lateMm = Math.hypot(late[0] - px, late[2] - pz) * 1000;
+          const data = b.world.things.list.find((t) => t.id === id)!.data;
+          const homeMm =
+            Math.hypot(
+              late[0] - Number(data.homeX),
+              late[2] - Number(data.homeZ),
+            ) * 1000;
+          const home =
+            what === "keys" &&
+            homeMm <= 0.001 &&
+            !isPastLineOf("You", [late[0], late[2]]);
+          if (process.env.REACH_ROWS)
+            console.log(
+              `${say}: at rest ${restTick} ticks after the button is up, ${offMm.toFixed(2)} mm off; 160 ticks after: ${lateMm.toFixed(2)} mm off, ${homeMm.toFixed(3)} mm from its home, at home ${home}`,
+            );
+          expect(
+            home || lateMm <= 10,
+            `${say}: 160 ticks after the button is up it lies ${lateMm.toFixed(2)} mm from the pointer's place and ${homeMm.toFixed(3)} mm from its home`,
+          ).toBe(true);
           expect(
             b.farthest(),
             `${say}: the farthest a wrist stood from its shoulder, metres`,
@@ -515,6 +567,11 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
       const feltY = config.seat.tableHeightM;
       const commitTicks = Math.round(config.game.commitSeconds * hz);
       let pastBoth = 0;
+      /** Whether the table in this tree has the slide played backward (src/hands/port.ts, slideBack). */
+      const slides = typeof tablePort.slideBack === "function";
+      const slid: string[] = [];
+      let short = 0;
+      let near = 0;
       for (const side of HAND_SIDES) {
         for (const [what, px, pz] of STROKE_PLACES) {
           const b = bench(side);
@@ -548,7 +605,9 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             (hand) => b.from(hand, id) > BOUND_M + LEAN_M,
           );
           if (past) pastBoth++;
-          // the button down on it again, the pointer where it was: inside game.commitSeconds
+          // the button down on it again, the pointer on it (where it was, or where the table's own way left the
+          // thing): inside game.commitSeconds
+          if (Math.hypot(rest[0] - px, rest[2] - pz) > 0.01) b.to(rest, 0.2);
           b.mark();
           const pressedAt = b.world.tick;
           b.mouse.push(b.world.tick, { type: "down" });
@@ -564,21 +623,74 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           b.mark();
           b.step(8);
           const home12 = b.bigStep();
+          b.mark();
+          b.step(8);
+          const later = b.bigStep();
           if (process.env.REACH_ROWS)
             console.log(
-              `${say}: the wrist's largest step in one tick, out to the hold ${out.mm.toFixed(2)} mm (${out.side}, tick ${out.tick - pressedAt} of ${heldAt - pressedAt}); in the stroke's 4 ticks after the hold ${came.mm.toFixed(2)} mm (${came.side}); in the 8 ticks after those ${home12.mm.toFixed(2)} mm (${home12.side}, tick ${home12.tick - heldAt})`,
+              `${say}: the wrist's largest step in one tick, out to the hold ${out.mm.toFixed(2)} mm (${out.side}, tick ${out.tick - pressedAt} of ${heldAt - pressedAt}); in the stroke's 4 ticks after the hold ${came.mm.toFixed(2)} mm (${came.side}); in the 8 ticks after those ${home12.mm.toFixed(2)} mm (${home12.side}, tick ${home12.tick - heldAt}); in the 8 after those ${later.mm.toFixed(2)} mm (${later.side}, tick ${later.tick - heldAt})`,
             );
+          // THE SLIDE PLAYED BACKWARD (the lead's B1366, 3), on a tree whose table has the call: the hands ask the
+          // table, and the hold is given at the slide's end. Where something stands between, the table's slide
+          // ends short and passes through nothing: the thing then lies where the table left it, in no hand, and
+          // the row is named with what stopped it.
+          if (past && slides) {
+            const asked =
+              HAND_SIDES.map((x) => b.world.hands.more[x].slide).find(
+                (sl) => sl && sl.id === id,
+              ) ?? null;
+            // A thing that lies within the waiting hand's own catch is taken as any thing is, and no slide is
+            // asked (MEASURED on a merge with the table's let-go: the keys, stroked slowly from near the bound,
+            // lay 64 mm from where the hand stood and were in it 13 ticks after the press).
+            if (asked === null) {
+              near++;
+              expect(
+                back,
+                `${say}: neither asked back of the table nor in a hand`,
+              ).not.toBeNull();
+            }
+            if (asked !== null) {
+              const now = lies();
+              const line = `${say}: the table's slide ${asked!.arrives ? "arrives" : "ends short"} at (${asked!.ends[0].toFixed(3)}, ${asked!.ends[1].toFixed(3)}), ${(Math.hypot(asked!.ends[0] - rest[0], asked!.ends[1] - rest[2]) * 1000).toFixed(1)} mm from where it lay; ${back === null ? "in no hand" : `in the ${back} hand ${after} ticks after the press`}`;
+              slid.push(line);
+              if (process.env.REACH_ROWS) console.log(line);
+              if (back === null) {
+                expect(
+                  Math.hypot(now[0] - asked!.ends[0], now[2] - asked!.ends[1]),
+                  `${say}: lies where the table's slide ended, metres`,
+                ).toBeLessThanOrEqual(0.001);
+                expect(
+                  b.farthest(),
+                  `${say}: the farthest a wrist stood from its shoulder, metres`,
+                ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+                expect(
+                  b.glassPushedMm(),
+                  `${say}: his glass moved with no hand closed on it, mm`,
+                ).toBe(0);
+                b.up();
+                short++;
+                continue;
+              }
+            }
+          }
           expect(
             back,
             `${say}: back in a hand inside game.commitSeconds of its rest (${after + 3} of ${commitTicks} ticks)`,
           ).not.toBeNull();
           // by the stroke the hand comes up evenly as the thing comes (the lead's B1366, 4): MEASURED 3.59 mm a tick
           // where it was put up 20.23 mm in one
-          if (past)
-            expect(
-              came.mm,
-              `${say}: the wrist's largest step in one tick in the stroke's ticks, mm`,
-            ).toBeLessThanOrEqual(5);
+          expect(
+            came.mm,
+            `${say}: the wrist's largest step in one tick in the 4 ticks after the hold, mm`,
+          ).toBeLessThanOrEqual(5);
+          // and the hand that takes a thing it can reach (the lead's B1382, 7): MEASURED 13.01 mm in one tick 2 ticks
+          // after the hold and 8.69 mm 14 ticks after it, before the fingers' closing was kept to the hand's rise
+          // (the keys' carry began with a step of 5.18 mm 19 ticks after the hold; the carry now begins evenly,
+          // src/hands/sources/mouse.ts, CARRY_EASE_TICKS, and the keys are held to the same bar: the lead's B1417, 3)
+          expect(
+            Math.max(home12.mm, later.mm),
+            `${say}: the wrist's largest step in one tick in the 16 ticks after those, mm`,
+          ).toBeLessThanOrEqual(5);
           // the pointer home, the thing laid where it was taken from
           expect(b.to([lay[0], feltY, lay[2]], 0.6)).toBe(true);
           b.step(20);
@@ -617,6 +729,73 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         pastBoth,
         "rows whose thing lay past both hands' reach",
       ).toBeGreaterThanOrEqual(6);
+      if (slides)
+        console.log(
+          `the slide played backward, MEASURED on this tree's table: ${slid.length} rows asked of the table, ${slid.length - short} ended in a hand, ${short} ended short and in no hand; ${near} rows past both hands' reach were taken by the waiting hand's own catch, no slide asked\n${slid.join("\n")}`,
+        );
+    },
+    LONG,
+  );
+
+  it(
+    "a carry across the other hand (the lead's B1382, 7): a stack and the keys carried by the left hand to a place on the right hand's side, held there, let go and the hand back: no wrist steps over 36.67 mm in any tick",
+    () => {
+      HOVER.onArm = true;
+      BOUND.on = true;
+      const feltY = config.seat.tableHeightM;
+      // MEASURED before the round way (src/hands/sources/mouse.ts, roundTo), the largest step of a wrist in these
+      // rows, in this order: 169.0, 169.5, 166.9, 322.7 and 122.7 mm
+      const places: [string, number, number][] = [
+        ["stack", 0.44, 0],
+        ["keys", 0.44, 0],
+        ["stack", 0.3, 0.2],
+        ["keys", 0.2, 0.3],
+        ["stack", 0.15, 0.45],
+      ];
+      let emptyTop = 0;
+      let nearest = Infinity;
+      for (const side of HAND_SIDES) {
+        for (const [what, px, pz] of places) {
+          const b = bench(side);
+          const id =
+            what === "keys"
+              ? tablePort.all(b.world).find((s) => s.kind === "keys")!.id
+              : ownThings(b)[0];
+          const by = b.take(id);
+          const say = `mouse on the ${side} hand, ${id} in the ${by} hand, across to (${px}, ${pz})`;
+          expect(by, `${say}: taken`).toBe("left");
+          b.mark();
+          const apart = () => {
+            nearest = Math.min(
+              nearest,
+              dist(b.world.hands.left.wrist.p, b.world.hands.right.wrist.p),
+            );
+          };
+          expect(
+            b.to([px, feltY, pz], 0.0001),
+            `${say}: the place is in the frame`,
+          ).toBe(true);
+          for (let i = 0; i < 90; i++) {
+            b.step(1);
+            apart();
+          }
+          b.mouse.push(b.world.tick, { type: "up" });
+          for (let i = 0; i < 200; i++) {
+            b.step(1);
+            apart();
+          }
+          expect(b.holder(id), `${say}: let go`).toBeNull();
+          const big = b.bigStep();
+          expect(
+            big.mm,
+            `${say}: the largest step of a wrist, mm (the ${big.side} wrist at tick ${big.tick}, in it ${big.holds})`,
+          ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+          emptyTop = Math.max(emptyTop, b.emptyTop());
+        }
+      }
+      console.log(
+        `a carry across the other hand, MEASURED: ${HAND_SIDES.length * places.length} rows, no wrist step over ${REACH_STEP_MM.toFixed(2)} mm; NOT HELD here: an empty wrist stood as high as ${emptyTop.toFixed(4)} m and the wrists came as near as ${nearest.toFixed(4)} m`,
+      );
     },
     LONG,
   );
@@ -751,6 +930,145 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
     LONG,
   );
 
+  it(
+    "a card's take-back (the lead's B1382, 8; B1347, 1): a card of his fan stroked to a place past the bound and pressed again inside game.commitSeconds comes back to a hand that waits inside the bound; the game has not taken it, and no wrist goes past the bound",
+    () => {
+      HOVER.onArm = true;
+      BOUND.on = true;
+      const feltY = config.seat.tableHeightM;
+      const commitTicks = Math.round(config.game.commitSeconds * hz);
+      const slides = typeof tablePort.slideBack === "function";
+      const key = (b: ReturnType<typeof bench>, what: "turn" | "switch") => {
+        const code = mouseKeys.keys.find((k) => k.do === what)!.codes[0];
+        b.mouse.push(b.world.tick, { type: "key", code, down: true });
+        b.step(3);
+        b.mouse.push(b.world.tick, { type: "key", code, down: false });
+        b.step(18);
+      };
+      const rows: string[] = [];
+      let inHand = 0;
+      let busy = 0;
+      for (const [place, px, pz] of CARD_PLACES) {
+        const b = bench("right");
+        const stack = ownThings(b)[0];
+        expect(b.take(stack), "the ante's stack: taken").not.toBeNull();
+        expect(b.to([0, feltY, 0.09], 0.7)).toBe(true);
+        b.step(30);
+        b.up();
+        for (
+          let i = 0;
+          i < hz * 90 &&
+          !(
+            tablePort.shape(b.world, "fan.You") &&
+            tablePort.playerCards(b.world).length === 5 &&
+            b.world.game.pending?.actor === "You"
+          );
+          i++
+        )
+          b.step(1);
+        expect(
+          tablePort.playerCards(b.world).length,
+          "his five cards are dealt",
+        ).toBe(5);
+        if (b.mouse.active() !== "right") key(b, "switch");
+        expect(b.take("fan.You"), "the fan: taken").toBe("right");
+        key(b, "turn");
+        b.step(Math.round(0.8 * hz));
+        key(b, "switch");
+        b.up();
+        const card = tablePort
+          .playerCards(b.world)
+          .find((k) => k.place === place)!;
+        const by = b.take(card.id);
+        const say = `the card at place ${place} of the fan (${card.id}), to (${px}, ${pz})`;
+        expect(by, `${say}: taken by the left hand`).toBe("left");
+        expect(b.to([px, feltY, pz], 0.7)).toBe(true);
+        b.step(30);
+        b.mouse.push(b.world.tick, { type: "up" });
+        const lies = () =>
+          [...(tablePort.shape(b.world, card.id)?.p ?? [9, 9, 9])] as Vec3;
+        let was = lies();
+        let still = 0;
+        let stroke = 0;
+        for (; stroke < 150 && still < 3; stroke++) {
+          b.step(1);
+          const now = lies();
+          still =
+            b.holder(card.id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
+          was = now;
+        }
+        expect(still, `${say}: lies still`).toBe(3);
+        const rest = lies();
+        const past = HAND_SIDES.map((hand) => b.from(hand, card.id));
+        // the button down on it again, inside game.commitSeconds of its rest
+        if (Math.hypot(rest[0] - px, rest[2] - pz) > 0.01) b.to(rest, 0.2);
+        b.mark();
+        b.mouse.push(b.world.tick, { type: "down" });
+        let after = 0;
+        for (; after < commitTicks - 3 && b.holder(card.id) === null; after++)
+          b.step(1);
+        const back = b.holder(card.id);
+        const out = b.bigStep();
+        b.mark();
+        b.step(4);
+        const came = b.bigStep();
+        b.mark();
+        b.step(16);
+        const later = b.bigStep();
+        const asked =
+          HAND_SIDES.map((x) => b.world.hands.more[x].slide).find(
+            (sl) => sl && sl.id === card.id,
+          ) ?? null;
+        const now = lies();
+        const still1 = tablePort
+          .playerCards(b.world)
+          .some((k) => k.id === card.id);
+        const line = `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")}, from the shoulders ${past.map((v) => v.toFixed(4)).join(" and ")} m; at rest ${stroke} ticks after the button is up; ${back === null ? "in no hand" : `in the ${back} hand ${after} ticks after the press`}; the table ${slides ? (asked ? `asked, its slide ${asked.arrives ? "arrives" : "ends short"} at (${asked.ends[0].toFixed(3)}, ${asked.ends[1].toFixed(3)})` : "not asked") : "has no slide"}; lies ${now.map((v) => v.toFixed(4)).join(" ")}; largest wrist step to the hold ${out.mm.toFixed(2)} mm, in the 4 ticks after ${came.mm.toFixed(2)} mm, in the 16 after those ${later.mm.toFixed(2)} mm; farthest wrist ${b.farthest().toFixed(4)} m; still one of his cards ${still1}; pending ${JSON.stringify(b.world.game.pending)}`;
+        rows.push(line);
+        if (process.env.REACH_ROWS) console.log(line);
+        expect(
+          b.farthest(),
+          `${say}: the farthest a wrist stood from its shoulder, metres`,
+        ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+        expect(still1, `${say}: still a card of his`).toBe(true);
+        expect(
+          b.glassPushedMm(),
+          `${say}: his glass moved with no hand closed on it, mm`,
+        ).toBe(0);
+        if (back !== null) {
+          inHand++;
+          expect(
+            Math.max(came.mm, later.mm),
+            `${say}: the wrist's largest step in one tick in the 20 ticks after the hold, mm`,
+          ).toBeLessThanOrEqual(5);
+        } else if (asked)
+          expect(
+            Math.hypot(now[0] - asked.ends[0], now[2] - asked.ends[1]),
+            `${say}: lies where the table's slide ended, metres`,
+          ).toBeLessThanOrEqual(0.001);
+        else if (
+          past[0] > BOUND_M + LEAN_M &&
+          past[1] <= BOUND_M + LEAN_M &&
+          b.world.hands.right.holds === "fan.You"
+        ) {
+          // within the reach of the hand that holds the fan and past the other's: not reached for, and it does
+          // not move (the bar's row 2, above)
+          busy++;
+          expect(dist(now, rest) * 1000, `${say}: moved, mm`).toBe(0);
+        } else
+          expect(
+            back,
+            `${say}: neither in a hand nor asked back of the table`,
+          ).not.toBeNull();
+        b.up();
+      }
+      console.log(
+        `a card's take-back, MEASURED on this tree's table: ${CARD_PLACES.length} rows, ${inHand} back in a hand, ${busy} within the reach of the hand that holds the fan and not reached for, ${CARD_PLACES.length - inHand - busy} asked back of the table and ended short in no hand`,
+      );
+    },
+    LONG,
+  );
+
   it.each([false, true])(
     "his own glass is not pushed (B1286, 5): 0 mm by the idle hand that follows the pointer onto it, and 0 mm by the take, with the mouse on either hand (the bound's flag on: %s)",
     (bound) => {
@@ -859,4 +1177,71 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
     },
     LONG,
   );
+  // DIFFERENCE 3 (the lead's B1382, 7). MEASURED before the mend: the empty right hand, free again beside the whiskey
+  // bottle after a put-down at the far place, was put over the bottle's top, the wrist from 0.805 m to 1.065 m in
+  // one tick (the shoulder is at 1.04 m), and stood there; and a hand free again beside a glass was put over it in
+  // one tick, 58.6 to 129.6 mm. Now a thing taller than a glass is gone round, and the hand rises where it is.
+  // THE BARS, on each of his six things carried to the far place by the mouse on each hand, held there 2 s, let go,
+  // and 200 ticks more: no wrist steps farther in one tick than the reach's own largest (2.2 m/s: 36.67 mm), and an
+  // empty hand's wrist stands no higher than 0.90 m. With the bound's flag on a stack and the keys leave by the
+  // last stroke (B1319, 2 c and d): MEASURED before the lead's B1401 (3) its five steps were 75.0 mm (a stack) and
+  // 53.5 mm (the keys), four of them with the thing in the hand; the stroke's most is now the reach's own speed
+  // (src/hands/sources/mouse.ts, STROKE) and those rows are held to the same bar.
+  const REACH_STEP_MM = (2.2 / hz) * 1000;
+  const EMPTY_TOP_M = 0.9;
+  // Each case walks three nights to the first ante (a row is a night of its own), so that a slow machine keeps it
+  // inside the limit: 24 rows in 8 cases.
+  for (const on of [true, false])
+    for (const side of HAND_SIDES)
+      for (const group of [0, 1])
+        it(
+          `an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag ${on ? "on" : "off"}, the mouse on the ${side} hand, ${group === 0 ? "his stack, roll and keys" : "the house card, the ranking card and his glass"}`,
+          () => {
+            HOVER.onArm = true;
+            BOUND.on = on;
+            let first: ReturnType<typeof bench> | null = bench(side);
+            const ids = ownThings(first).slice(group * 3, group * 3 + 3);
+            for (const id of ids) {
+              const b = first ?? bench(side);
+              first = null;
+              const bottle = [
+                ...tablePort.shape(b.world, "whiskey_bottle")!.p,
+              ] as Vec3;
+              const by = b.take(id);
+              const say = `the flag ${on ? "on" : "off"}, mouse on the ${side} hand, ${id} in the ${by} hand`;
+              expect(by, `${say}: taken`).not.toBeNull();
+              b.mark();
+              expect(
+                b.to(farPlace(b), 1.4),
+                `${say}: the far place is in the frame`,
+              ).toBe(true);
+              b.step(2 * hz);
+              b.mouse.push(b.world.tick, { type: "up" });
+              b.step(200);
+              const big = b.bigStep();
+              if (process.env.REACH_ROWS)
+                console.log(
+                  `${say}: largest step ${big.mm.toFixed(2)} mm (${big.side}, holds ${big.holds}, tick ${big.tick}), an empty wrist's highest ${b.emptyTop().toFixed(4)} m, the bottle moved ${(dist(tablePort.shape(b.world, "whiskey_bottle")!.p, bottle) * 1000).toFixed(2)} mm, his glass pushed ${b.glassPushedMm().toFixed(2)} mm`,
+                );
+              expect(
+                big.mm,
+                `${say}: the largest step of a wrist in one tick, mm (the ${big.side} wrist, holding ${big.holds})`,
+              ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+              expect(
+                b.emptyTop(),
+                `${say}: the highest an empty hand's wrist stood, metres`,
+              ).toBeLessThanOrEqual(EMPTY_TOP_M);
+              expect(
+                dist(tablePort.shape(b.world, "whiskey_bottle")!.p, bottle) *
+                  1000,
+                `${say}: the bottle moved, mm`,
+              ).toBe(0);
+              expect(
+                b.glassPushedMm(),
+                `${say}: his glass moved with no hand closed on it, mm`,
+              ).toBe(0);
+            }
+          },
+          LONG,
+        );
 });
