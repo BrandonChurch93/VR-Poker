@@ -1,7 +1,7 @@
 // B1374 (2): the neck from the seat, in the game's own page, at rest, at the laugh's frames and at the head's turns.
 //
 //   node pipeline/heads/donnie/tripo/neck_probe.mjs --root . --tier rough --head HEAD.glb --out DIR
-//        [--body TRIAL_BODY.glb] [--stills rest,laugh,you,sal] [--dumps] [--dumps-of-stills-only] [--flat] [--port N]
+//        [--body TRIAL_BODY.glb] [--stills rest,laugh,you,sal] [--faces JSON] [--dumps] [--dumps-of-stills-only] [--flat] [--port N]
 //        [--place 0,1.25,0.898] [--aim 0.827,1.205,0.0] [--fov 17]
 //
 // The page is the game's own (?mode=capture&tier=..&preset=hand.before-draw, the take of the config's seed, frame 33, as
@@ -50,7 +50,7 @@ const near = Number(flag("near", "0.3"));
 // yaw to his left, pitch down, shoulders' yaw, degrees
 const looks = JSON.parse(flag("looks", '{"you":[24.39,2.66,5.7],"sal":[-20.64,0.6,0],"cards":[0,28,0]}'));
 const LAUGH = { jawOpen: 0.5, mouthSmileLeft: 1, mouthSmileRight: 1, mouthLowerDownLeft: 1, mouthLowerDownRight: 1, cheekSquintLeft: 0.75, cheekSquintRight: 0.75 };
-const faces = { rest: {}, laugh: LAUGH };
+const faces = { rest: {}, laugh: LAUGH, ...JSON.parse(flag("faces", "{}")) };   // --faces JSON: more named faces a still may ask for
 fs.mkdirSync(out, { recursive: true });
 const sha = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const git = (c) => execSync(`git ${c}`, { cwd: root }).toString().trim();
@@ -189,7 +189,7 @@ try {
   const frame33 = { ...pageBones, neck: rest.neck, head: rest.head };   // the page's frame 33 with neck and head back at the file's rest turns
   const poses = [];
   for (const n of stills) {
-    if (n === "rest" || n === "laugh") poses.push({ name: n, still: true, shapes: faces[n], hold: null });
+    if (n in faces) poses.push({ name: n, still: true, shapes: faces[n], hold: null });
     else poses.push({ name: n, still: true, shapes: {}, hold: { keys: frame33, look: looks[n] } });
   }
   if (dumps && !stillsOnly) {
