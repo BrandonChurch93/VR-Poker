@@ -150,43 +150,57 @@ describe("the house card in the hand", () => {
           step(1);
         }
       };
-      for (const seconds of [0.3, 0.15, 0.1]) {
-        to(tablePort.shape(world, id)!.p, seconds);
-        step(12);
-      }
-      mouse.push(world.tick, { type: "down" });
-      for (
-        let i = 0;
-        i < 300 &&
-        world.hands.left.holds !== id &&
-        world.hands.right.holds !== id;
-        i++
-      )
-        step(1);
-      step(40); // the grip blends in and the hand comes up
-      // the carry: out over the felt's middle, across it, and back to where it lay
       const feltY = lay[1];
-      for (const at of [
+      /** The card taken where it lies and carried by the places given; laid at the last of them. */
+      const carry = (by: Vec3[]) => {
+        for (const seconds of [0.3, 0.15, 0.1]) {
+          to(tablePort.shape(world, id)!.p, seconds);
+          step(12);
+        }
+        mouse.push(world.tick, { type: "down" });
+        for (
+          let i = 0;
+          i < 300 &&
+          world.hands.left.holds !== id &&
+          world.hands.right.holds !== id;
+          i++
+        )
+          step(1);
+        step(40); // the grip blends in and the hand comes up
+        for (const at of by) {
+          to(at, 0.8);
+          step(30);
+        }
+        mouse.push(world.tick, { type: "up" });
+        for (
+          let i = 0;
+          i < 400 &&
+          (i < 30 ||
+            world.hands.left.holds !== null ||
+            world.hands.right.holds !== null);
+          i++
+        )
+          step(1);
+      };
+      // the first carry: out over the felt's middle, across it, and down on the side away from where it lay
+      const away: Vec3 = [lay[0] > 0 ? -0.22 : 0.22, feltY, 0.24];
+      carry([
         [0, feltY, 0.05],
         [side === "left" ? 0.2 : -0.2, feltY, 0.2],
-        lay,
-      ] as Vec3[]) {
-        to(at, 0.8);
-        step(30);
-      }
-      mouse.push(world.tick, { type: "up" });
-      for (
-        let i = 0;
-        i < 400 &&
-        (i < 30 ||
-          world.hands.left.holds !== null ||
-          world.hands.right.holds !== null);
-        i++
-      )
-        step(1);
-      expect([...by].length, `${side}: a hand took the card`).toBeGreaterThan(
-        0,
-      );
+        away,
+      ]);
+      const first = [...by];
+      // the second: taken there, where the other hand is the nearer (the lead's B1286, 1), and back to where it lay
+      carry([[0, feltY, 0.1], lay]);
+      expect(
+        dist(tablePort.shape(world, id)!.p, lay),
+        `${side}: the card is back where it lay, metres`,
+      ).toBeLessThanOrEqual(0.03);
+      // the lead's B1382 (5): a carry by the left hand as well as by the right
+      expect(
+        [...by].sort(),
+        `${side}: the first carry by ${first.join(" and ")}, then the other hand's`,
+      ).toEqual(["left", "right"]);
       expect(heldTicks).toBeGreaterThan(hz * 2);
       expect(carriedM).toBeGreaterThan(0.2);
       let most = 0;
