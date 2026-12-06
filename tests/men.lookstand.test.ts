@@ -113,8 +113,18 @@ const nightOf = (seed: number): Read => {
  * on seeds 2 / 3 / 1987 where 17 / 33 / 33 stood (seed 2 up 2, seed 3 down 3, seed 1987 up 3); wrong=0 and
  * big<=bigOld on all three. The faces' owner MEASURED 27 / 27 on seeds 3 / 1987 on its own merge, which has not
  * the leans; the joiner 28 / 28 on 191904fc. The count moves with any change that moves the men's night.
+ * RE-PINNED A SECOND TIME (the lead's B1581 (1), Dec 6, 2026) to what reads on a scratch merge, never pushed, of
+ * the join's next15 a06ad906 with agent/rough-bodies at e099d8e3, MEASURED 9:01 to 9:04 AM MT, silent lengths:
+ * 38 / 58 / 71 on seeds 2 / 3 / 1987 where 19 / 30 / 36 stood; wrong=0 and big===bigOld on all three. Three
+ * commits moved it. 4f81dcf1 (the join's lines of B720 in Sal's puppet) and 4682421d (Vince's longer sips) moved
+ * the men's night (named by going back commit by commit, reported 8:14 AM MT); at 220c8373 this branch read
+ * 19 / 28 / 34. e099d8e3 (while a man's own row sounds his look is on the one it is said to) is the large one:
+ * on this branch 19 / 28 / 34 became 44 / 64 / 64, new looks on seed 2 1,993 -> 2,159 and those begun under 0.6 s after the look
+ * before 235 -> 360. STATED why: a row's first step now always turns him to the one the row is said to, however
+ * young the look before it is, and a row is never known before its first tick. ON THIS BRANCH ALONE the test
+ * reads 44 / 64 / 64 and fails by this pin (the heads and the join's lines differ): the pin is the joined tree's.
  */
-const PINNED: Record<number, number> = { 2: 19, 3: 30, 1987: 36 };
+const PINNED: Record<number, number> = { 2: 38, 3: 58, 1987: 71 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {
