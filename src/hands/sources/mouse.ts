@@ -1039,6 +1039,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    */
   /** A thing let go this near the place it was taken from, across the felt, is let go over its own place, metres. */
   const OWN_PLACE_M = 0.05;
+  /**
+   * ONE CALL OF THE TABLE'S FREE PLACE A TICK (the lead's B1849, 3: "2.0 ms binds EACH CALL ... The hands' builder
+   * brings the hand to ONE such call a tick (tick 3796 makes two)"). MEASURED before this, a scratch merge with the
+   * table's 0e33b7f5: a stack or the keys let go over a place past the bound made two calls on the tick of the
+   * button's up, the laying's here and the last stroke's in release, both for the same thing and the same place
+   * (the thing's middle with the hand over the pointer's place, and the pointer's place). What the laying asked
+   * and was answered is kept to the end of the release that asked, and the last stroke takes that answer.
+   */
+  let askedNow: { id: string; gave: [number, number] | null } | null = null;
   const laidAtFree = (world: Readonly<World>, side: HandSide, h: Hand): HandPose | null => {
     if (!port.freePlace) return null;
     const shape = held(world, h);
@@ -1062,6 +1071,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // answered 32 mm off.)
     if ((shape.kind === "house_card" || shape.kind === "roll") && h.tookAt && Math.hypot(lets[0] - h.tookAt[0], lets[2] - h.tookAt[2]) < OWN_PLACE_M) return null;
     const free = port.freePlace(world, shape.id, [lets[0], lets[2]]);
+    askedNow = { id: shape.id, gave: free };
     if (!free || Math.hypot(free[0] - lets[0], free[1] - lets[2]) < 1e-4) return null;
     // The pose is read anew for the free place, as for a pointer that stood there (its height too: MEASURED with
     // the pose only moved across, the table of 5014ca3f, the keys laid at (0.3, 0.2), 28 mm from the whiskey
@@ -1081,6 +1091,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (h.holds === null) return;
     if (h.stroke || h.sendTo) return;
     // the pose over the table's free place, where that is another than the pointer's (laidAtFree, above)
+    askedNow = null;
     const freed = laidAtFree(world, side, h);
     // a stack, a card or the keys let go over a place past the bound: the hand goes on to its stroke and sends the thing there
     // (the place being the free one where the table gives another: MEASURED with the pointer's own place read here, the
@@ -1093,7 +1104,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (put && dist(put.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {
         // (to the table's free place nearest the pointer's, where the table says one: laidAtFree, above)
         const a = aim();
-        const free = port.freePlace?.(world, h.holds, [a[0], a[2]]);
+        // (one call a tick: the laying's answer where the laying asked on this tick, askedNow above)
+        const told = askedNow as { id: string; gave: [number, number] | null } | null;
+        const free = told && told.id === h.holds ? told.gave : port.freePlace?.(world, h.holds, [a[0], a[2]]);
         h.sendTo = free ? [free[0], a[1], free[1]] : a;
         return;
       }
