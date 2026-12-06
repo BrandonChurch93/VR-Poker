@@ -20,6 +20,14 @@
 // count agreed with Sal's scene, B706 (4); fewer where the clip grabs sooner): from the shoulders' bound of 20
 // degrees that is up to 4.50 (Vince) and 5.92 (Donnie) degrees a step, MEASURED here, before and after the
 // mend alike. Those steps are counted and printed, not failed, until the lead rules on them (asked Dec 6).
+// THE TAKING-OFF IS READ BY BOTH SHARES (the lead's B1786 (2), Dec 6, 2026; this change is the holds' builder's,
+// on the lead's word). A man may have his own ease on the plus side of the shoulders' yaw (src/scenes/men/sip.ts,
+// `SIP_EASE_PLUS`, read by `sipSharePlusAt`): Vince's is 8 drawn steps ending 2 before his grab, so with his grab
+// on step 12 his turn comes off over steps 3 to 10 on that side, where the common share moves on steps 7 to 12.
+// Read by the common share alone, steps 5 and 6 of his sip.1 and sip.2 stood outside the taking-off and failed
+// at 3.56 and 3.64 degrees (MEASURED on ca0245d3, 20 lines a tier). A step is now inside the taking-off when
+// either share differs from the step before. The 3 degrees outside it and the count inside it stand as they
+// were. The last row pins each man's plus ease as numbers, so a wider one fails here and is not a quiet pass.
 // The one night it starts is stepped 4 ticks, for a world to draw in; the sound's list is read first (B810).
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
@@ -30,7 +38,7 @@ import type { ManName } from "../src/game/events";
 import { headOf } from "../src/faces/head";
 import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
 import { heldLookPoint, LOOK_BOUND_DEGREES, roundOf } from "../src/scenes/men/lookbound";
-import { sipShareAt, type SipRow } from "../src/scenes/men/sip";
+import { SIP_EASE_PLUS, sipShareAt, sipSharePlusAt, type SipRow } from "../src/scenes/men/sip";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { CHARACTERS } from "../src/scenes/sal/puppet/api";
 import { frameOf } from "../src/scenes/sal/puppet/pose";
@@ -189,9 +197,11 @@ const readMan = async (who: Man, tier: Tier): Promise<Read> => {
         else write({ action: "idle", variant: 0, actionSince: T0 + row.steps * k, actionUntil: T0 + (row.steps + 4) * k, before: sip, befores: [sip, rest], cut: false, cutOf: null });
         const now = yawAt(T0 + st * k);
         const step = Math.abs(now - was);
-        // Inside the sip's own taking-off of the look's turn: the share differs from the step before.
+        // Inside the sip's own taking-off of the look's turn: the common share, or the man's own share on the
+        // plus side (the constant his drawer calls), differs from the step before (the lead's B1786 (2)).
         const share = (x: number): number => (x < 0 || x >= row.steps ? 0 : sipShareAt(row, x));
-        const inEase = share(st) !== share(st - 1);
+        const plus = (x: number): number => (x < 0 || x >= row.steps ? 0 : sipSharePlusAt(row, x, SIP_EASE_PLUS[who]));
+        const inEase = share(st) !== share(st - 1) || plus(st) !== plus(st - 1);
         lo = Math.min(lo, now); hi = Math.max(hi, now);
         const where = `${who} ${tier}, ${name}, ${short} step ${st}: ${was.toFixed(2)} to ${now.toFixed(2)} degrees`;
         if (Math.abs(was) > 1 && Math.abs(now) > 1 && Math.sign(was) !== Math.sign(now)) out.flips.push(where);
@@ -221,4 +231,16 @@ describe("the row of the holds' builder's reader: a look at a point behind him, 
       expect(got.over).toEqual([]);
     });
   }
+});
+
+describe("each man's own ease on the plus side, pinned (the lead's B1786 (2))", () => {
+  it("Vince: 8 drawn steps ending 2 before the grab; Donnie: no value of his own, the common share", () => {
+    expect(SIP_EASE_PLUS.Vince).toEqual({ steps: 8, before: 2 });
+    expect(SIP_EASE_PLUS.Donnie).toBeUndefined();
+    // The steps of a sip with its grab on step 12 (Vince's two) on which each share differs from the step before.
+    const row = { grab: 12, back: 39, steps: 51 } as unknown as SipRow;
+    const moving = (f: (x: number) => number): number[] => Array.from({ length: 13 }, (_, x) => x).filter((x) => f(x) !== (x === 0 ? 0 : f(x - 1)));
+    expect(moving((x) => sipShareAt(row, x))).toEqual([7, 8, 9, 10, 11, 12]);
+    expect(moving((x) => sipSharePlusAt(row, x, SIP_EASE_PLUS.Vince))).toEqual([3, 4, 5, 6, 7, 8, 9, 10]);
+  });
 });
