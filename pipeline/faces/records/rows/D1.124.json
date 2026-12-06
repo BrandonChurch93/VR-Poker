@@ -209,6 +209,13 @@
    "from": 1,
    "to": 40,
    "pulses": 1
+  },
+  {
+   "sound": "sound",
+   "size": 0.2,
+   "from": 169,
+   "to": 239,
+   "pulses": 1
   }
  ],
  "leanedOn": [

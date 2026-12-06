@@ -335,7 +335,15 @@
  "closures": 3,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sound",
+   "size": 0.75,
+   "from": 1,
+   "to": 69,
+   "pulses": 5
+  }
+ ],
  "leanedOn": [
   "Ahh",
   "Cold",
