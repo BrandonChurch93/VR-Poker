@@ -138,9 +138,9 @@ const broad = (c: ShowcaseConfig, seeds: number[], ticks: number, modes: boolean
 
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 
-// Re-pinned for B1580 (1), (3), (7)(b): Sal laugh beat lower lids, between-beat floor, and Vince laugh (b) jawOpen 0.324 / eyeSquint 0.57.
-// Previous pin (B1429 (5)): { faces: 32400, bytes: 62648281, sha256: "a937fbbb69570a46973c04e964a78f3d277db9fd987ab3dcd9e2391d9b9cf194" }.
-const BEFORE = { faces: 32400, bytes: 62648283, sha256: "3630541a1c2b0f5b27cf10efc27c086a968c1651882e9e00957c186ad5121881" };
+// Re-pinned for B1667 (2): Sal high-arc laugh brows (browInnerUp 0.90, browOuterUp L/R 0.65) across performance laugh floor.
+// Previous pin (B1580): { faces: 32400, bytes: 62648283, sha256: "3630541a1c2b0f5b27cf10efc27c086a968c1651882e9e00957c186ad5121881" }.
+const BEFORE = { faces: 32400, bytes: 62652655, sha256: "7b242f410164d7960a5015fd8ba68a56d23c089a4cbb85c5b17c66e3235c84c3" };
 
 describe("the live layer's numbers come from config.faces.live", () => {
   it("the same seed and input give the same faces as before the move, tick for tick, byte for byte", () => {

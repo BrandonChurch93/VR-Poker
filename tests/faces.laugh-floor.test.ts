@@ -1,11 +1,13 @@
 // B1580 (1), (3), (7)(b): Laugh floor between beats, closed-lip smile ease-out after last beat,
 // word-own mouth from 10 ticks before first letter, Sal lower-lid lift at beats, and Vince B1580 (7)(b).
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { faceAt, readPerformance, valuesAt } from "../src/faces";
 import { LAUGH_MIX_BY_MAN } from "../src/faces/live";
 import { worldWith } from "./faces.helpers";
+import { deformMesh, loadHeadPictureReader, measureBrowRidgeMeans } from "./faces.sheet-reader";
 
 const d210Raw = JSON.parse(readFileSync("public/faces/D2.10.json", "utf8")) as unknown;
 const d210 = readPerformance(d210Raw)!;
@@ -60,5 +62,37 @@ describe("B1580 (1), (3), (7)(b): laugh beat lower lids, between-beat floor, and
     expect(v.pulse.jawOpen).toBeCloseTo(0.50, 3);
     expect((v.hold.eyeSquintLeft ?? 0) + (v.pulse.eyeSquintLeft ?? 0)).toBeCloseTo(0.57, 3);
     expect((v.hold.eyeSquintRight ?? 0) + (v.pulse.eyeSquintRight ?? 0)).toBeCloseTo(0.57, 3);
+  });
+
+  // B1667 (2): Sal's D2.10 laugh brows land in the high-arc band (browInnerUp 0.90, browOuterUp L/R 0.65)
+  // on both tiers at ticks 18 and 70, with both brows' middles level within 0.015 IOD.
+  it("B1667 (2): Sal D2.10 ticks 18 and 70 high-arc brows rise in band and stay level on both tiers", () => {
+    const w = worldWith(1987, "Sal", d210, 0);
+    const innerBands = {
+      film: [0.145, 0.175] as const,
+      rough: [0.170, 0.200] as const,
+    };
+    const midBands = {
+      film: [0.160, 0.185] as const,
+      rough: [0.170, 0.195] as const,
+    };
+    for (const tier of ["film", "rough"] as const) {
+      const reader = loadHeadPictureReader(resolve(`public/assets/men/sal-head.${tier}.glb`));
+      const [inLo, inHi] = innerBands[tier];
+      const [midLo, midHi] = midBands[tier];
+      for (const tick of [18, 70] as const) {
+        const f = faceAt({ man: "Sal", world: w, tick, performance: d210, stepped: true, config });
+        const b = measureBrowRidgeMeans(reader, deformMesh(reader.head, f.shapes));
+        expect(b.L.inner, `Sal ${tier} t=${tick} L.inner ${b.L.inner.toFixed(4)}`).toBeGreaterThanOrEqual(inLo);
+        expect(b.L.inner, `Sal ${tier} t=${tick} L.inner ${b.L.inner.toFixed(4)}`).toBeLessThanOrEqual(inHi);
+        expect(b.R.inner, `Sal ${tier} t=${tick} R.inner ${b.R.inner.toFixed(4)}`).toBeGreaterThanOrEqual(inLo);
+        expect(b.R.inner, `Sal ${tier} t=${tick} R.inner ${b.R.inner.toFixed(4)}`).toBeLessThanOrEqual(inHi);
+        expect(b.L.mid, `Sal ${tier} t=${tick} L.mid ${b.L.mid.toFixed(4)}`).toBeGreaterThanOrEqual(midLo);
+        expect(b.L.mid, `Sal ${tier} t=${tick} L.mid ${b.L.mid.toFixed(4)}`).toBeLessThanOrEqual(midHi);
+        expect(b.R.mid, `Sal ${tier} t=${tick} R.mid ${b.R.mid.toFixed(4)}`).toBeGreaterThanOrEqual(midLo);
+        expect(b.R.mid, `Sal ${tier} t=${tick} R.mid ${b.R.mid.toFixed(4)}`).toBeLessThanOrEqual(midHi);
+        expect(Math.abs(b.L.mid - b.R.mid), `Sal ${tier} t=${tick} |L.mid - R.mid|`).toBeLessThanOrEqual(0.015);
+      }
+    }
   });
 });

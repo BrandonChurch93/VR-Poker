@@ -68,12 +68,15 @@ export const faceAt = (input: FaceInput): Face => {
             const chK = `cheekSquint${side}`;
             v[chK] = Math.max(v[chK] ?? 0, kSmile * (nb[chK] ?? 0));
             const boK = `browOuterUp${side}`;
-            if ((nb[boK] ?? 0) > 0) v[boK] = Math.max(v[boK] ?? 0, kSmile * (nb[boK] ?? 0));
+            const outerFloor = man === "Sal" ? 0.65 : (nb[boK] ?? 0);
+            if (outerFloor > 0) v[boK] = Math.max(v[boK] ?? 0, kSmile * outerFloor);
           }
           const curShrug = v.mouthShrugLower ?? 0;
           v.mouthShrugLower = Math.min(curShrug, 0.05 + fade * Math.max(0, curShrug - 0.05));
           if (kJaw > 0) v.jawOpen = Math.max(v.jawOpen ?? 0, kJaw * 0.35 * (nb.jawOpen ?? 0));
-          v.browInnerUp = Math.max(v.browInnerUp ?? 0, kSmile * (nb.browInnerUp ?? 0));
+          // B1667 (2): Sal high-arc laugh brows (browInnerUp 0.90, browOuterUp L/R 0.65, eased out with kSmile).
+          const innerFloor = man === "Sal" ? 0.90 : (nb.browInnerUp ?? 0);
+          v.browInnerUp = Math.max(v.browInnerUp ?? 0, kSmile * innerFloor);
         }
       }
       // (1) Lower-lid lift at beats (eyeSquint)
