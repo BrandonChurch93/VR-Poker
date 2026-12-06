@@ -74,14 +74,18 @@ function extractPngFromGlb(glbPath: string, imageName: string): { width: number;
   return { width, height, rgb };
 }
 
-function srgbToLabL(r: number, g: number, b: number): number {
+function srgbToLab(r: number, g: number, b: number): [number, number, number] {
   const lin = (u: number) => {
     const c = u / 255;
     return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   };
-  const Y = 0.2126729 * lin(r) + 0.7151522 * lin(g) + 0.0721750 * lin(b);
-  const fy = Y > 0.008856 ? Math.cbrt(Y) : 7.787 * Y + 16 / 116;
-  return 116 * fy - 16;
+  const lr = lin(r), lg = lin(g), lb = lin(b);
+  const X = 0.4124564 * lr + 0.3575761 * lg + 0.1804375 * lb;
+  const Y = 0.2126729 * lr + 0.7151522 * lg + 0.0721750 * lb;
+  const Z = 0.0193339 * lr + 0.1191920 * lg + 0.9503041 * lb;
+  const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const fx = f(X / 0.95047), fy = f(Y / 1.0), fz = f(Z / 1.08883);
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
 }
 
 function measureEyeL(glbPath: string, imageName: string) {
@@ -89,21 +93,25 @@ function measureEyeL(glbPath: string, imageName: string) {
   const cx = width / 2, cy = height / 2;
   let coreSum = 0, coreN = 0;
   let discSum = 0, discN = 0;
-  let ringSum = 0, ringN = 0;
+  let ringL = 0, ringA = 0, ringB = 0, ringN = 0;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const r = Math.hypot(x - cx, y - cy);
       const i = (y * width + x) * 3;
-      const L = srgbToLabL(rgb[i], rgb[i + 1], rgb[i + 2]);
+      const [L, a, b] = srgbToLab(rgb[i], rgb[i + 1], rgb[i + 2]);
       if (r < 12) { coreSum += L; coreN++; }
       if (r < 14) { discSum += L; discN++; }
-      if (r >= 20 && r < 34) { ringSum += L; ringN++; }
+      if (r >= 20 && r < 34) { ringL += L; ringA += a; ringB += b; ringN++; }
     }
   }
+  const ma = ringA / ringN, mb = ringB / ringN;
   return {
     pupilCoreL: Number((coreSum / coreN).toFixed(2)),
     pupilDiscL: Number((discSum / discN).toFixed(2)),
-    irisRingL: Number((ringSum / ringN).toFixed(2)),
+    irisRingL: Number((ringL / ringN).toFixed(2)),
+    irisRingA: Number(ma.toFixed(2)),
+    irisRingB: Number(mb.toFixed(2)),
+    irisRingChroma: Number(Math.hypot(ma, mb).toFixed(2)),
   };
 }
 
@@ -124,6 +132,29 @@ describe("B1721 (5): Sal pupil darkened by 2 to 6 L on film and rough while iris
     console.log("MEASURED B1721 (5) rough:", m);
     expect(m.pupilCoreL).toBeLessThanOrEqual(0.5);
     expect(m.pupilDiscL).toBeLessThanOrEqual(1.5);
+    expect(m.irisRingL).toBeGreaterThanOrEqual(43.5);
+    expect(m.irisRingL).toBeLessThanOrEqual(46.0);
+  });
+});
+
+
+describe("B1714 (6): Sal iris ring hue set to halfway chroma on both tiers while ring L* holds", () => {
+  const root = path.resolve(process.cwd(), "public/assets/men");
+
+  it("film: iris ring chroma within [11.0, 17.5] (halfway down from 31.0) and irisRingL holds within 48.0..50.5", () => {
+    const m = measureEyeL(path.join(root, "sal-head.film.glb"), "eye_film");
+    console.log("MEASURED B1714 (6) film:", m);
+    expect(m.irisRingChroma).toBeGreaterThanOrEqual(11.0);
+    expect(m.irisRingChroma).toBeLessThanOrEqual(17.5);
+    expect(m.irisRingL).toBeGreaterThanOrEqual(48.0);
+    expect(m.irisRingL).toBeLessThanOrEqual(50.5);
+  });
+
+  it("rough: iris ring chroma within [9.0, 15.0] (halfway down from 24.4) and irisRingL holds within 43.5..46.0", () => {
+    const m = measureEyeL(path.join(root, "sal-head.rough.glb"), "eye_rough");
+    console.log("MEASURED B1714 (6) rough:", m);
+    expect(m.irisRingChroma).toBeGreaterThanOrEqual(9.0);
+    expect(m.irisRingChroma).toBeLessThanOrEqual(15.0);
     expect(m.irisRingL).toBeGreaterThanOrEqual(43.5);
     expect(m.irisRingL).toBeLessThanOrEqual(46.0);
   });
