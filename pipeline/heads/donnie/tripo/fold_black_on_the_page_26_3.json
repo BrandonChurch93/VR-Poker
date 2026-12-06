@@ -1,0 +1,98 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/dark_line.py",
+ "what": "B1880 (1): the black arc under the lower lip at the widest speech shape (viseme_aa 1 + jawOpen 0.749), the look at the player, from the seat, 26.3 handed to the page's camera (3.0 times); px under lum 30 in the box under the lower lip, on the pair of 20fb5d52 (merge 30's pair); a reading, no row: the row is the fold's own (shapes.test.mjs, B1731 (6)). On rough the dark px of the box all stand inside the mouth's opening (rows y 492 to 505), none under the lip.",
+ "tiers": {
+  "film": {
+   "tool": "pipeline/heads/donnie/tripo/dark_line.py",
+   "dump": "Z26film/dump.film",
+   "pose": "you+widestSpeech",
+   "still": "Z26film/before.film.you+widestSpeech.png",
+   "boxPx": [
+    584,
+    492,
+    664,
+    556
+   ],
+   "darkUnder": 30.0,
+   "darkPx": 206,
+   "firstDrawn": {
+    "head": 206
+   },
+   "turnedInFront": 205,
+   "turnedInFrontMedianMm": 6.0,
+   "backTriangles": {
+    "base": "you",
+    "backTrianglesMet": 48,
+    "ofThemTurnedOver90": 5,
+    "byDraw": {
+     "head": 48
+    }
+   },
+   "nothing": 0,
+   "head": {
+    "file": "/tmp/turn/before.film.glb",
+    "sha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+    "bytes": 9884164,
+    "timesAsked": 1
+   },
+   "body": {
+    "file": "/tmp/w/j2/public/assets/men/donnie-body.film.glb",
+    "sha256": "d99db701b803bbaa37424e26e8acff7692049f818f96cea64936fa6d54ef5386",
+    "is": "the men's own file as the page asks for it"
+   },
+   "checkout": {
+    "commit": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
+    "parents": [
+     "cd4c894d173bfb42b798d559d29b52b348d6e5d4"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   }
+  },
+  "rough": {
+   "tool": "pipeline/heads/donnie/tripo/dark_line.py",
+   "dump": "Z26rough/dump.rough",
+   "pose": "you+widestSpeech",
+   "still": "Z26rough/before.rough.you+widestSpeech.png",
+   "boxPx": [
+    584,
+    492,
+    664,
+    556
+   ],
+   "darkUnder": 30.0,
+   "darkPx": 148,
+   "firstDrawn": {
+    "head": 148
+   },
+   "turnedInFront": 22,
+   "turnedInFrontMedianMm": 0.0,
+   "backTriangles": {
+    "base": "you",
+    "backTrianglesMet": 6,
+    "ofThemTurnedOver90": 3,
+    "byDraw": {
+     "head": 6
+    }
+   },
+   "nothing": 0,
+   "head": {
+    "file": "/tmp/turn/before.rough.glb",
+    "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+    "bytes": 3417676,
+    "timesAsked": 1
+   },
+   "body": {
+    "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
+    "sha256": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c",
+    "is": "the men's own file as the page asks for it"
+   },
+   "checkout": {
+    "commit": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
+    "parents": [
+     "cd4c894d173bfb42b798d559d29b52b348d6e5d4"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   }
+  }
+ }
+}
