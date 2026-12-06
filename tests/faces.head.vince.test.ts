@@ -273,6 +273,41 @@ for (const tier of ["film", "rough"] as const) {
         expect(json.bufferViews[picture.bufferView]!.byteLength).toBeLessThan(4096);
       });
 
+    // The rough head's skin moves by shapes that carry no normals, and its one material reads a normal picture. Without a
+    // frame in the file three.js makes one for every drawn px from the moved triangle it lies on, so beside the mouth's
+    // corner in the laugh the picture's relief stood as flat three-cornered patches (lead's B1468 (5), B1507 (6)). A head
+    // built by fit_head.py therefore carries the picture's frame at every point of the rough tier.
+    if (tier === "rough")
+      it.skipIf(!there)("a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand +1", async () => {
+        const bytes = readFileSync(file);
+        const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+        const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string } };
+        const built = (json.asset.generator ?? "").endsWith("fit_head.py");
+        const heads = (await loaded(file)).filter((m) => nodeOf(m) === "head");
+        let points = 0;
+        let worstLength = 0;
+        let worstDot = 0;
+        let otherHand = 0;
+        for (const m of heads) {
+          const t = m.geometry.getAttribute("tangent");
+          const n = m.geometry.getAttribute("normal");
+          if (built) expect(t, "the head's tangents").toBeDefined();
+          if (!t) continue;
+          expect(t.count).toBe(n.count);
+          for (let i = 0; i < t.count; i++) {
+            const [tx, ty, tz, tw] = [t.getX(i), t.getY(i), t.getZ(i), t.getW(i)];
+            worstLength = Math.max(worstLength, Math.abs(Math.hypot(tx, ty, tz) - 1));
+            worstDot = Math.max(worstDot, Math.abs(tx * n.getX(i) + ty * n.getY(i) + tz * n.getZ(i)));
+            if (tw !== 1) otherHand += 1;
+            points += 1;
+          }
+        }
+        console.log(`faces: Vince's rough head (${built ? "built by fit_head.py" : "not built by fit_head.py"}): ${points} points with a tangent; furthest from unit length ${worstLength.toExponential(2)}, furthest from square to the normal ${worstDot.toExponential(2)}, of the other hand ${otherHand}`);
+        expect(worstLength).toBeLessThan(1e-3);
+        expect(worstDot).toBeLessThan(1e-3);
+        expect(otherHand).toBe(0);
+      });
+
     if (tier === "rough")
       it.skipIf(!there)("the rough file is 4 draws, 1 of them casting, and under 14,000 triangles", async () => {
         const meshes = await loaded(file);

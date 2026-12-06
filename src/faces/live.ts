@@ -586,10 +586,11 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       // B1438 (2) / B1460 (2): mouthSmile 1.00 keeps film C6.21 corner rise >= 0.190 with mouthLowerDown 0.50.
       mouthSmileLeft: 1.00,
       mouthSmileRight: 1.00,
-      eyeBlinkLeft: 0.06,
-      eyeBlinkRight: 0.06,
-      eyeSquintLeft: 0.22,
-      eyeSquintRight: 0.22,
+      // B1527 (6): Vince laugh eyes >= 0.80 of F2's opening on both tiers with cheeks still raised (cheekSquint 0.50).
+      eyeBlinkLeft: 0.0,
+      eyeBlinkRight: 0.0,
+      eyeSquintLeft: 0.18,
+      eyeSquintRight: 0.18,
       cheekSquintLeft: 0.32,
       cheekSquintRight: 0.32,
       browOuterUpLeft: 0.0,
@@ -602,16 +603,17 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerRight: 0.11,
     },
     pulse: {
-      jawOpen: 0.36,
+      // B1493 (4): Vince laugh peak jawOpen cut 0.36 -> 0.27 so chin drop stands within 15% of F2's (0.0948 IOD -> [0.0806, 0.1091] IOD) on both tiers.
+      jawOpen: 0.27,
       // B1460 (2): Vince laugh mouthLowerDown raised to 0.50 (from 0.20; 0.80 not taken).
       mouthLowerDownLeft: 0.50,
       mouthLowerDownRight: 0.50,
       mouthUpperUpLeft: 0.16,
       mouthUpperUpRight: 0.16,
-      eyeBlinkLeft: 0.04,
-      eyeBlinkRight: 0.04,
-      eyeSquintLeft: 0.12,
-      eyeSquintRight: 0.12,
+      eyeBlinkLeft: 0.0,
+      eyeBlinkRight: 0.0,
+      eyeSquintLeft: 0.10,
+      eyeSquintRight: 0.10,
       cheekSquintLeft: 0.18,
       cheekSquintRight: 0.18,
     },
