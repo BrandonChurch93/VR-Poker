@@ -10,7 +10,7 @@
     "pinch":  {"thumb": 0.65, "index": 0.72, "middle": 0.48, "ring": 0.56, "pinky": 0.62},
     "push":   {"thumb": 0.30, "index": 0.38, "middle": 0.44, "ring": 0.50, "pinky": 0.54},
     "knock":  {"thumb": 0.68, "index": 0.90, "middle": 0.92, "ring": 0.94, "pinky": 0.94},
-    "glass":  {"thumb": 0.62, "index": 0.78, "middle": 0.80, "ring": 0.80, "pinky": 0.78},
+    "glass":  {"thumb": 1.039, "index": 0.278, "middle": 0.385, "ring": 0.463, "pinky": 0.593},
     "open":   {"thumb": 0.16, "index": 0.20, "middle": 0.24, "ring": 0.28, "pinky": 0.32},
     "two":    {"thumb": 0.75, "index": 0.12, "middle": 0.14, "ring": 0.88, "pinky": 0.90},
     "sweep":  {"thumb": 0.35, "index": 0.44, "middle": 0.48, "ring": 0.52, "pinky": 0.56}
@@ -114,12 +114,12 @@
     "glass_grab": {
       "lean": -0.02, "side": -0.05, "twist": -0.08,
       "L": {"at": [0.195, -0.294, 0.835], "grip": "cards", "roll": -0.35},
-      "R": {"at": [-0.1860, -0.4570, 0.8690], "dir": [0.2161, -0.9200, -0.3271], "palm": [0.5819, 0.3903, -0.7135], "grip": "glass", "roll": 0.25}
+      "R": {"at": [-0.2206, -0.3377, 0.8087], "dir": [-0.0204, -0.9962, -0.0842], "palm": [0.9890, -0.0325, 0.1444], "grip": "glass", "roll": 0.25}
     },
     "glass_sip": {
       "lean": 0.04, "side": -0.02, "twist": -0.04,
       "L": {"at": [0.195, -0.284, 0.83], "grip": "cards", "roll": -0.35},
-      "R": {"at": [-0.1098, -0.2162, 1.2373], "dir": [0.8590, -0.0255, 0.5114], "palm": [0.5085, -0.0745, -0.8578], "grip": "glass", "roll": 0.45}
+      "R": {"rim": {"lips": "donnie.action.sip.1", "tiltDeg": 50, "spinDeg": 65, "grab": "glass_grab", "glassRestM": [-0.1422, -0.4572, 0.7825], "rimRadiusM": 0.039, "halfHeightM": 0.0425}, "grip": "glass", "roll": 0.45}
     },
     "rail_way": {
       "lean": -0.04, "side": 0.0, "twist": 0.0,
@@ -129,7 +129,7 @@
     "glass_way": {
       "lean": -0.03, "side": -0.03, "twist": -0.05,
       "L": {"at": [0.195, -0.294, 0.835], "grip": "cards", "roll": -0.35},
-      "R": {"at": [-0.168, -0.305, 0.910], "dir": [0.2237, -0.9524, 0.2070], "palm": [0.7262, 0.0213, -0.6871], "grip": "open", "roll": 0.25}
+      "R": {"at": [-0.262, -0.272, 0.826], "dir": [-0.34, -0.94, -0.05], "palm": [0.94, -0.34, 0.10], "grip": "open", "roll": 0.25}
     },
     "lean_back": {
       "lean": -0.16, "side": 0.03, "twist": 0.06,
@@ -207,9 +207,9 @@
 
     {"id": "donnie.action.top-up-his-money.1", "keys": [[0, "home"], [6, "pocket_reach", 0.5], [14, "money_reach", 0.5], [20, "home", 0.5]]},
 
-    {"id": "donnie.action.sip.1", "keys": [[0, "home"], [2, "glass_way", 1], [6, "glass_grab", 1], [15, "glass_sip", 1], [20, "glass_sip"], [29, "glass_grab", 1], [33, "glass_way", 1], [35, "home", 1]]},
-    {"id": "donnie.action.sip.2", "keys": [[0, "home"], [2, "glass_way", 1], [5, "glass_grab", 1], [14, "glass_sip", 1], [19, "glass_sip"], [28, "glass_grab", 1], [31, "glass_way", 1], [33, "home", 1]]},
-    {"id": "donnie.action.sip.3", "keys": [[0, "home"], [2, "glass_way", 1], [6, "glass_grab", 1], [15, "glass_sip", 1], [22, "glass_sip"], [31, "glass_grab", 1], [35, "glass_way", 1], [37, "home", 1]]},
+    {"id": "donnie.action.sip.1", "keys": [[0, "home"], [3, "glass_way", 1], [6, "glass_grab", 1], [15, "glass_sip", 1], [20, "glass_sip"], [29, "glass_grab", 1], [32, "glass_way", 1], [35, "home", 1]]},
+    {"id": "donnie.action.sip.2", "keys": [[0, "home"], [3, "glass_way", 1], [5, "glass_grab", 1], [14, "glass_sip", 1], [19, "glass_sip"], [28, "glass_grab", 1], [30, "glass_way", 1], [33, "home", 1]]},
+    {"id": "donnie.action.sip.3", "keys": [[0, "home"], [3, "glass_way", 1], [6, "glass_grab", 1], [15, "glass_sip", 1], [22, "glass_sip"], [31, "glass_grab", 1], [34, "glass_way", 1], [37, "home", 1]]},
 
     {"id": "donnie.action.lean-back.1", "keys": [[0, "home"], [8, "lean_back"], [20, "lean_back"], [28, "home"]]},
     {"id": "donnie.action.lean-back.2", "keys": [[0, "home"], [7, "lean_back"], [16, "chain_touch"], [24, "home"]]},
