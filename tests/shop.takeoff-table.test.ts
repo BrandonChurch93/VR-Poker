@@ -552,6 +552,123 @@ describe("the five rows of a full room, on the table's own answer (B1454, 1)", (
     expect(k.unconserved).toEqual([]);
     expect(k.end()).toBe(6808);
   }, 60_000);
+
+  it("(6) a piece of an order in his hand when Sal names a thing (B1470, 2c; B1521, 4), by presses: the left hand takes a dart of the first order on 480 and holds it to the night's end; ten orders, the head on the table; Sal names four things, on 2,479, 3,965, 5,129 and 6,187, the hand holding the dart at each, and none is a dart; ten prices paid once each, ten orders handed over, none dropped by the guard; the keys lost: night_ended on 9,800 with 0 dollars", () => {
+    type Row = { id: string; p: number[]; where: string; heldBy: unknown; data?: { bought?: string } };
+    const rows = (w: World): Row[] => w.things.list as unknown as Row[];
+    const dartOf = (w: World, uid: string) => rows(w).find((t) => t.data?.bought === uid && t.where !== "away");
+    /** A wrist that lays the palm on a point, unturned. */
+    const wristAt = (side: "left" | "right", p: number[]) => {
+      const palm = palmPointLocal(side);
+      return { p: [p[0] - palm[0], p[1] - palm[1], p[2] - palm[2]], q: [0, 0, 0, 1] };
+    };
+    let has: string | null = null;
+    const took: string[] = [];
+    /** At each naming, read before the next tick's step: the tick, the thing, what the left hand holds, and where each dart of the first order is. */
+    const atNaming: string[] = [];
+    let namedBefore: string | null = null;
+    const hands: HandsWant = ({ w, shop }) => {
+      const out: Partial<Record<"left" | "right", Partial<HandInput>>> = {};
+      // the left hand takes a dart of the first order (bought.1) once it is handed over, and never lets go
+      const first = dartOf(w, "bought.1");
+      if (has === null && first && shop.buying.queue.every((o) => o.uid !== "bought.1" || o.phase === "delivered")) has = first.id;
+      if (has) {
+        const t = rows(w).find((x) => x.id === has);
+        const closed = { pinch: 1, curl: [1, 1, 1, 1, 1], holds: has };
+        out.left = (t && w.hands.left.holds !== has ? { ...closed, wrist: wristAt("left", t.p) } : closed) as Partial<HandInput>;
+        if (w.hands.left.holds === has && took.length === 0) took.push(`${w.tick} left ${has}`);
+      }
+      const named = w.shop.takeOff?.thing ?? null;
+      if (named !== null && named !== namedBefore) {
+        const darts = rows(w).filter((t) => t.data?.bought === "bought.1" && t.where !== "away").map((t) => `${t.id} ${t.where}`);
+        atNaming.push(`${w.tick} ${named}; left holds ${w.hands.left.holds}; ${darts.join(", ")}`);
+      }
+      namedBefore = named;
+      return out;
+    };
+    // the head on the table all night: nothing goes by the floor, what goes is taken off by Sal's hand
+    const head: HeadWants = () => 0;
+    // his moves: the keys staked when they are offered, a knock at his draw (he keeps all five), his cards shown
+    const moves: string[] = [];
+    const press = (w: World): string | null => {
+      const pending = w.game.pending as { actor?: string; what?: string } | null;
+      if (pending?.actor !== "You") return null;
+      const move = pending.what === "stake_keys" ? 'move:{"do":"stake_keys"}' : pending.what === "draw" ? 'move:{"do":"knock"}' : pending.what === "show" ? 'move:{"do":"show"}' : null;
+      if (move) moves.push(`${w.tick} ${move}`);
+      return move;
+    };
+    const order = ["darts", "lighter", "glass", "beer", "peanuts", "ball", "hairspray", "tonic", "bottle_rocket", "boombox"];
+    const k = play(Object.fromEntries(order.map((item, i) => [30 + i, `shop.buy:${item}`])), 20000, head, { hands, press });
+    console.log(`MEASURED (6) a dart of the first order in his hand at each naming, the table's own mayTakeOff: ${k.seen.join("; ")}; the hand ${took.join("; ")}; his moves ${moves.join("; ")}; the take-off: ${k.shop.takeOffLog.map((l) => `${l.tick} ${l.did} ${l.thing}`).join("; ")}; at each naming: ${atNaming.join(" | ")}; named by the floor: ${k.goneLog.join(", ")}; dropped by the guard: ${k.shop.fullOrders.map((d) => d.itemId).join(", ")}; handed over: ${k.w.shop.bought.map((x) => `${x.uid} ${x.item} ${x.tick}`).join(", ")}; at the end: left holds ${k.w.hands.left.holds}, the darts ${rows(k.w).filter((t) => t.data?.bought === "bought.1").map((t) => `${t.id} ${t.where}`).join(", ")}; the night over on ${k.end()}, last tick ${k.w.tick}`);
+    expect(k.seen).toEqual([
+      "243 money_spent darts 20",
+      "512 money_spent lighter 10",
+      "776 money_spent glass 10",
+      "1129 money_spent beer 10",
+      "1370 money_spent peanuts 10",
+      "1600 money_spent ball 10",
+      "2981 money_spent hairspray 20",
+      "4194 money_spent tonic 30",
+      "5358 money_spent bottle_rocket 30",
+      "6416 money_spent boombox 50",
+      "6416 out_of_money",
+      "6416 keys_offered",
+      "6417 keys_staked",
+      "9194 keys_lost",
+      "9800 night_ended lost_keys_hand playerDollars 0 givenBack undefined",
+    ]);
+    // the hand: a dart of the first order from 480 to the night's end
+    expect(took).toEqual(["480 left bought.1"]);
+    expect(k.w.hands.left.holds).toBe("bought.1");
+    // WHAT SAL NAMES: four things, the oldest on the table each time that is not a dart of the order in his hand.
+    // Before (2c), on 8e39b748 with this same night (MEASURED Dec 6, 2026): "2479 named bought.1.2",
+    // "3965 named bought.1.3", then the glass and the beer, and the boombox dropped by the guard.
+    expect(k.shop.takeOffLog.map((l) => `${l.tick} ${l.did} ${l.thing}`)).toEqual([
+      "2479 named bought.2",
+      "2707 done bought.2",
+      "3965 named bought.3",
+      "4193 done bought.3",
+      "5129 named bought.4",
+      "5357 done bought.4",
+      "6187 named bought.7",
+      "6415 done bought.7",
+    ]);
+    // at each naming the hand holds the dart, and the other two darts of its order lie on the table and may go
+    expect(atNaming).toEqual([
+      "2479 bought.2; left holds bought.1; bought.1 hand, bought.1.2 table, bought.1.3 table",
+      "3965 bought.3; left holds bought.1; bought.1 hand, bought.1.2 table, bought.1.3 table",
+      "5129 bought.4; left holds bought.1; bought.1 hand, bought.1.2 table, bought.1.3 table",
+      "6187 bought.7; left holds bought.1; bought.1 hand, bought.1.2 table, bought.1.3 table",
+    ]);
+    const itemOf = (thing: string | null): string => k.w.shop.bought.find((b) => b.uid === thing)?.item ?? "?";
+    expect(k.shop.takeOffLog.filter((l) => l.did === "named").map((l) => itemOf(l.thing))).toEqual(["lighter", "glass", "beer", "hairspray"]);
+    expect(k.goneLog, "named by the floor").toEqual([]);
+    expect(k.shop.fullOrders.map((d) => d.itemId), "dropped by the guard").toEqual([]);
+    // the three darts are in the room at the night's end: one in the hand, two on the table
+    expect(rows(k.w).filter((t) => t.data?.bought === "bought.1").map((t) => `${t.id} ${t.where}`)).toEqual(["bought.1 hand", "bought.1.2 table", "bought.1.3 table"]);
+    // THE MONEY: each price paid once, each order handed over once, nothing given back, and the three add up
+    const paid = k.seen.filter((s) => s.split(" ")[1] === "money_spent").map((s) => ({ what: s.split(" ")[2], dollars: Number(s.split(" ")[3]) }));
+    const handed = k.w.shop.bought.map((b) => ({ uid: b.uid, item: b.item as string }));
+    expect(k.spendsAsked(), "spends the shop asked of the game").toBe(10);
+    expect(paid.map((p) => p.what), "prices the game took, in their order").toEqual(order);
+    expect(handed.map((h) => `${h.uid} ${h.item}`), "orders handed over").toEqual(order.map((item, i) => `bought.${i + 1} ${item}`));
+    expect(paid.map((p) => p.dollars), "each price paid is the menu's price of the order handed over").toEqual(handed.map((h) => priceOf(h.item)));
+    const paidDollars = paid.reduce((a, p) => a + p.dollars, 0);
+    const handedDollars = handed.reduce((a, h) => a + priceOf(h.item), 0);
+    const backDollars = k.shop.givenBack.reduce((a, g) => a + g.dollars, 0);
+    expect(k.shop.givenBack, "given back by the shop").toEqual([]);
+    expect([paidDollars, handedDollars, backDollars]).toEqual([200, 200, 0]);
+    // nothing waits; the card and the game one number on every tick, 0 at the end; the night's stacks add up on every tick
+    expect(k.w.shop.serve).toBeNull();
+    expect(k.w.shop.orders).toEqual([]);
+    expect(k.shop.buying.queue).toEqual([]);
+    expect(k.apart).toEqual([]);
+    expect(k.w.shop.card.dollars).toBe(0);
+    expect(k.w.game.view!.seats.You.dollars).toBe(0);
+    expect(k.unconserved).toEqual([]);
+    expect(k.w.game.over).toBe(true);
+    expect(k.end()).toBe(9560);
+  }, 60_000);
 });
 
 // (4) tests/shop.guard.test.ts, the still-head night of seed 1. On a table that gives no thing the guard drops

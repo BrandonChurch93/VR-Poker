@@ -1802,3 +1802,56 @@ Free disk 2643 MB. Heads' hash drawn from: no picture drawn in this stretch; the
 - Sent to the lead 6:30: one line a night for the 13 (the event that ends each is the game's own keys hand; with no answer five end and eight are not over at 70,000) and the ten nights before and after (2a): orders 124 and 124, served 117 and 117, unserved 7 and 7, by the guard 0 and 0, longest 3,703 and 4,395 ticks, named 6 and 6, called off 0 and 1, taken off 6 and 5; seed 2's last tick 24,357 to 24,955, the other nine the same.
 - The read of (2a), (2b), (2c) is on 28886476 = the shop's 8c5ac168 + next12 (9811a734) + seed 3's pin: tsc 0; the three whole-night files 23 of 23 in 143.71 s (MEASURED); talk and the shop's files to come. Said plainly: the 13 nights' rereads ran beside the three files; they are to be done before the shop's files begin, or the shop's files are read again alone.
 - UNKNOWN: the 13's served column; the nights after (2c) and the count of what (2b) and (2c) change; film with the lamp out; the profile's seconds.
+
+## 6:49 AM MT, Dec 6: (2a), (2b), (2c) pushed after their read; the nights after each; the profile's seconds; the four still cases
+
+- Free disk 1451 MB (MEASURED). Heads: the reads are on next12 (the heads' 2ee45f78, merge 20); the heads' tip eb3f11d8 (merge 21) merges with no conflict (MEASURED, git merge-tree); the same read on that merge (d8429e5f) is running. No picture of a man drawn.
+- MEASURED on 28886476 = 8c5ac168 + the join's 1448b445 + seed 3's pin, tree clean: tsc 0; the three whole-night files 23 of 23 in 143.71 s; tests/talk* 168 of 168 in 354.55 s; the shop's 52 files 615 of 615 in 253.49 s; tests/men.rowswhole, men.cuts, table.takeoff 57 of 57 in 226.19 s; 0 skipped, 0 expected failures. 612 to 615: three rows new ((2a), (2b), (2c)), two renamed with (2a), none removed. Pushed as a0692411 and named to the joiner 6:47.
+- The ten nights before / after (a) / after (c), MEASURED on cf74f61b, 9b0836cd, 9811a734 (list read; tool without --allow-changes): orders 124 in each; served 117; unserved 7; by the guard 0; longest 3,703 / 4,395 / 4,395; named 6; called off 0 / 1 / 1; taken off 6 / 5 / 5; seed 2's last tick 24,357 / 24,955 / 24,955, the other nine the same. After (c) the sheet is (a)'s bytes but for its commit line. (b) is a test only.
+- The 13 nights, the same in each: orders 281, served 277, unserved 4 (seeds 18, 93, 141, 166), by the guard 1 (93's lighter), longest 4,515 (seed 93), named 36, taken off 36.
+- Over the 23 nights on 9811a734: 42 namings, each the first by age of its set; under 1,800 ticks old 0; changed by (2b) 0; with a piece in a hand 0; changed by (2c) 0. No night holds (2c): its unit row and case (5) do.
+- The profile, MEASURED alone on the machine, twice a tree (2d6de176 before, cf74f61b after): the shop's step 3.49 and 3.59 s to 1.86 and 1.86 s; the touch read 3.04 and 3.13 s to 1.36 and 1.38 s; the night sampled 27.44 and 26.80 s to 25.10 and 24.92 s; the take the same bytes in all four (sha256 51f55deb92a39f331470625d4faa3e32620ba7873ac4ef6eb3c65db8923a4069). Not built: the read only within reach of a thing.
+- The still shapes from the seat, MEASURED: rough lamp on 1 px by 16 levels at (254, 677), outside the bar; rough lamp out 0 px; film lamp on 0 px; film lamp out 1 px by 2 levels at (1372, 616). Step B waits.
+- UNKNOWN: the read on the heads' merge 21; why three orders of the 13 nights are unserved at the end; the cause of the pixel at (254, 677); the headset.
+
+## 7:05 AM MT, Dec 6: the read on the heads' merge 21; B1521 read; the orders not served, first numbers
+
+- Free disk 1452 MB (MEASURED). Heads: eb3f11d8 (merge 21) is now in the read; no picture of a man drawn.
+- MEASURED on d8429e5f = 28886476 (the shop's 8c5ac168 + next12 + seed 3's pin) + the heads' eb3f11d8, a temp commit, tree clean: tsc 0; the three whole-night files 23 of 23 in 127.59 s; tests/talk* 168 of 168 in 333.88 s; the shop's 52 files 615 of 615 in 230.15 s; tests/men.rowswhole, men.cuts, table.takeoff 57 of 57 in 232.18 s; 0 skipped, 0 expected failures. Said plainly: one tsc and one two-second test file of mine ran beside the talk step, and the read below beside the men's step; nothing beside the shop's files.
+- STATED by the lead (B1521): the report of 6:49 taken; next the orders not served, one line each with its cause and what is heard and seen; a played row for (2c) with a bought thing in a hand at the naming; B1449 (3) met, the read within reach not built; Step B goes on, the pixel at (254, 677) carried as NOT MET with the light's builder.
+- The 11 orders not served, MEASURED on 9811a734 (list read; a scratch read, not committed): ten leave with buy.short, the player's dollars under the price on the tick Sal comes to them ($10 against $20 five times, $0 against $10 four times, $0 against $30 once); one (seed 93, the lighter) is sent away by the guard after 4,216 ticks with TABLE'S FULL on its plate. For none of the 11 is a line of the event's moment (G1.m02, Sal's G1.02, said once a night) begun in the 1,800 ticks after. Whether G1.02 was said earlier in each night is being read.
+- A memo of the index's chain by its three numbers was tried locally and not committed (the lead: the read within reach is not built). The lead's 0.05 ms a tick is reckoned over 25,000 ticks; the take is 71,508 ticks (MEASURED, the tool's own line), so 1.36 s is about 0.019 ms a tick.
+- UNKNOWN: whether G1.02 was said before each of the ten; the played row for (2c); Step B.
+
+## 7:14 AM MT, Dec 6: the played row for (2c) written and in its read; B1537 read
+
+- Free disk 1441 MB (MEASURED). Heads: the read is on next12 (the heads' 2ee45f78) and then on the heads' eb3f11d8; no picture of a man drawn.
+- The played row (B1521 (4)), local commit b3b9472f, test only (tests/shop.takeoff-table.test.ts, row (6), 117 lines added, none removed): seed 1's live night by hands, the head on the table, ten orders pressed on ticks 30 to 39 (darts, lighter, glass, beer, peanuts, ball, hairspray, tonic, bottle rocket, boombox; 200 dollars). The left hand takes a dart of the first order on 480 and holds it to the end.
+- MEASURED on 9811a734 (8c5ac168 + next12): Sal names bought.2 (lighter) on 2,479, bought.3 (glass) on 3,965, bought.4 (beer) on 5,129, bought.7 (hairspray) on 6,187, each done 228 ticks on; at each naming the left hand holds bought.1 and bought.1.2 and bought.1.3 lie on the table; no dart named; nothing named by the floor; none dropped by the guard; ten prices paid once each, ten orders handed over; out_of_money 6,416, keys staked 6,417, keys lost 9,194, night_ended 9,800 with 0 dollars; the three darts in the room at the end.
+- MEASURED with src/shop/takeoff.ts of 8e39b748 (before 2c) and the same row: it fails; Sal names bought.1.2 on 2,479 and bought.1.3 on 3,965, then the glass and the beer; the boombox is dropped by the guard; nine prices paid.
+- Said plainly: my first local commit of the row cut seven lines of an older comment out of the file (my script's slip); it was never pushed; the commit was made again with the lines in place (b3b9472f adds 117 lines and removes none, MEASURED by git diff --stat).
+- The read runs on 7b2faa9f = b3b9472f + next12 1448b445 + seed 3's pin, then tsc, the three and the take-off files on e04fce36 = that + the heads' eb3f11d8.
+- STATED by the lead (B1537): the 11 orders stay NOT MET until the plate says NO MONEY for 180 ticks on buy.short (3) and G1.m02 answers again after 3,600 ticks if the moments' reader knows such a form (4); order: the played row, (3), (4), Step B.
+- UNKNOWN: the read's numbers; which forms of repeat the moments' reader knows.
+
+## 7:27 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+- Free disk: 1431 MB (MEASURED, df).
+- Heads: no picture and no number of this section is drawn from a head; the reads below merge the heads' eb3f11d8 (merge 21).
+- CORRECTION of the notes of 7:14 AM: they name a local commit b3b9472f for the played row of B1521 (4). That commit no
+  longer stands. It was remade twice before any push: my script had cut seven comment lines of the test file, and the
+  second form had a type slip (`string | null`) that tsc refused. The row is local commit
+  f400174b569db27f340d8adad47a2cb7f29b9ba0 (test only, tests/shop.takeoff-table.test.ts, row (6)). NOT PUSHED.
+- Its read, RUNNING since 14:17:03 UTC on scratch merge e2c475eab43017f1a8cbe6a02812304549021399 (f400174b + the join's
+  next12 1448b445 + seed 3's pin patch): MEASURED so far tsc 0; the three whole-night files exit 0 (14:17:06 to
+  14:19:19 UTC); tests/talk* exit 0 (to 14:25:11 UTC). The shop's files, the men's three files and the read on the
+  merge with the heads' eb3f11d8 (5a9bbcbb45eaf9c558f1ab0888caa607939e494f) are UNKNOWN until they end.
+- B1537 (3), the plate's NO MONEY: local commit 1c20e30c2a21675845dd85e04c3ded42aab0b96e over f400174b. MEASURED on the
+  dev tree only: tests/shop.nomoney.test.ts 11 of 11 in 53.55 s; guard + card-layout + cap 24 of 24 in 86.96 s; tsc 0.
+  Its whole read on the merge is NOT RUN YET (it goes after the row's read ends). NOT PUSHED. One edit outside the
+  shop's files: src/core/world.ts, two lines (taken by B1549 (3)).
+- B1537 (4): the reader's lines were sent 7:22 AM; B1549 (3) rules G1.02 becomes plain, made by the sound's owner in
+  script/. I changed nothing in script/ or src/talk/. Mine after his commit: the rows for the ear, and one line on
+  whether a moment landing right away at level 2 is held back while Sal says another line (UNKNOWN now).
+- Step B (the sheet for the labels and the die): being written on a local branch, nothing run, nothing measured.
+- The 11 unserved orders stay NOT MET.
