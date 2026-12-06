@@ -56,6 +56,13 @@ export const REACH: {
  * test. It goes on in the page when the lead says (B1319, 4).
  */
 export const BOUND: { on: boolean; armM: number; leanMostM: number; reachM: number } = { on: asked("BOUND", "handsBound"), armM: 0.56, leanMostM: 0.08, reachM: 0.71 };
+/**
+ * THE STROKE IN REVERSE (the lead's B1347, 1). A stack, a card or the keys of the player's own that lies past the
+ * leaned reach is not taken by a hand going out to it: the hand goes to its waiting place inside the bound and the
+ * thing comes to it in the stroke's ticks. The hands' system gives the hold from that far (src/hands/system.ts) only
+ * with the bound's flag on, only to a source that names the thing, and only for these kinds.
+ */
+export const STROKE_BACK = { ticks: 4, kinds: ["stack", "card", "keys"] as readonly string[] };
 /** How far and which way the shoulder at `seat` (its place over the seat) leans for a wrist at `p`. Off the flag: nothing. */
 export const boundLean = (seat: Vec3, p: Vec3): Vec3 => {
   if (!BOUND.on) return [0, 0, 0];

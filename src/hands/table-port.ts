@@ -180,6 +180,8 @@ export const realTablePort = (): TablePort => {
         return false;
       }),
     // the table's own steps on a copy of its things (things.ts, stepFreeThings; queries.ts, release): nothing of the world is written
+    playersLying: (world, id) =>
+      world.things.list.some((t) => t.id === id && lies(t) && (t.kind === "keys" || (isMoney(t) && t.owner === "You") || (mine(t) && spotOf(t) !== "fan"))),
     restOf: (world, id, from, v) => {
       if (!world.things.list.some((t) => t.id === id && t.heldBy !== null)) return null;
       const copy = structuredClone(world.things);

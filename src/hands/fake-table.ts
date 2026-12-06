@@ -185,6 +185,8 @@ export const fakeTable = (c: ShowcaseConfig): FakeTable => {
     playerThingsBusy: (world, what) =>
       world.things.list.some((t) => t.owner === "You" && (what === "money" ? isMoney(t) : what === "cards" ? t.kind === "card" || t.kind === "fan" : t.kind === "keys") && (t.heldBy !== null || t.where === "air")),
     // this table's own rule for a thing let go (the system's step below), played ahead: laid where it is, or thrown and landed
+    playersLying: (world, id) =>
+      world.things.list.some((t) => t.id === id && t.where === "table" && t.heldBy === null && (t.kind === "keys" || isMoney(t) || (t.kind === "card" && t.owner === "You" && t.data.fan !== true))),
     restOf: (world, id, from, v) => {
       const t = world.things.list.find((x) => x.id === id);
       if (!t) return null;

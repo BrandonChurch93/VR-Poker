@@ -14,6 +14,7 @@ import { emptyHandsMore, type HandMore, type HandsMore } from "./state";
 import { touchedSpot } from "./watch";
 import { landPad, lyingCards, overThing, struckThing } from "./bare";
 import { handsTuning as T } from "./tuning";
+import { BOUND, REACH, STROKE_BACK } from "./reach";
 
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
@@ -218,6 +219,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     m.thingInHand = null;
     m.thingFrom = null;
     m.twoStage = false;
+    if (m.byStroke !== undefined) delete m.byStroke;
   };
 
   /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */
@@ -365,16 +367,38 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           const reach = s.flat ? Math.max(Math.hypot(off[0], off[2]) - s.radius, Math.abs(off[1]) - s.halfHeight) : dist(from, s.p) - Math.max(s.radius, s.halfHeight);
           return reach <= T.grabReachM;
         });
-        const hit = cands[0];
+        let hit: ThingShape | undefined = cands[0];
+        // THE STROKE IN REVERSE (the lead's B1347, 1; reach.ts, STROKE_BACK): with the bound on, a source that names
+        // a stack, a card or the keys of the player's own lying at rest on the table past the hand's reach is given
+        // the hold from where the hand waits; the thing then comes into the grip in the stroke's ticks.
+        let byStroke = false;
+        if (!hit && BOUND.on && !REACH.on && wants !== "") {
+          const far = port.shape(world, wants);
+          const own =
+            far !== null &&
+            far.where === "table" &&
+            STROKE_BACK.kinds.includes(far.kind) &&
+            far.id !== otherHolds &&
+            finiteBounded3(far.p) &&
+            Number.isFinite(far.radius) &&
+            Number.isFinite(far.halfHeight) &&
+            port.playersLying?.(world, far.id) === true;
+          if (far !== null && own) {
+            hit = far;
+            byStroke = true;
+          }
+        }
         if (hit) {
           const grip = gripOf(side, hit);
           st.holds = hit.id;
           st.grip = grip.name;
           st.gripBlend = 0;
           m.grabbedAt = tick;
-          m.twoStage = grip.twoStage && hit.where === "table";
+          m.twoStage = !byStroke && grip.twoStage && hit.where === "table";
+          if (byStroke) m.byStroke = true;
           m.stage = m.twoStage ? 1 : 2;
-          m.stageSince = tick;
+          // (by the stroke in reverse the fingers begin to close when the thing has come: the stroke's ticks later)
+          m.stageSince = byStroke ? tick + STROKE_BACK.ticks : tick;
           // where the thing is in the hand at the moment of the grab; it then moves into the grip
           m.thingFrom = { p: toLocal(clay, hit.p), q: qMul(qConj(clay.q), qSafe(hit.q)) };
           m.thingInHand = copyPose(m.thingFrom);
@@ -423,7 +447,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const as = heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
       const turn = heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : from.q;
-      m.thingInHand = { p: tidy3(lerp3(from.p, as.thingInHand.p, k)), q: tidyQ(turn) };
+      // (by the stroke in reverse the thing is in its place in the stroke's ticks; the fingers close on it as on any other)
+      const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : k;
+      m.thingInHand = { p: tidy3(lerp3(from.p, as.thingInHand.p, kThing)), q: tidyQ(turn) };
       // the thumb goes on round the thing from wherever it had got ready
       m.around = wrap ? tidy(Math.max(m.around ?? 0, k)) : 0;
       // the fingers go from where the real ones are into the grip, and never further than the thing's skin
@@ -435,7 +461,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       st.pinch = tidy(inPinch);
     }
     // ---- the clay hand: solid, and catching up ----
-    const offsets = handColliderOffsets(side, m.real.q, st.pinch, st.curl, st.holds !== null ? heldShape : null, m.thingInHand, m.around ?? 0);
+    // (a thing on its way to the hand by the stroke in reverse is not yet in it: the hand is not kept out of the table by it)
+    const coming = m.byStroke === true && tick + 1 - m.grabbedAt < STROKE_BACK.ticks;
+    const offsets = handColliderOffsets(side, m.real.q, st.pinch, st.curl, st.holds !== null && !coming ? heldShape : null, m.thingInHand, m.around ?? 0);
     // toward the real hand, no faster than the catch-up speed once it has been held back
     const curWristP = finiteBounded3(st.wrist?.p) ? st.wrist.p : m.real.p;
     const gap = sub(m.real.p, curWristP);

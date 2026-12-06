@@ -15,7 +15,7 @@ import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
-import { BOUND } from "../reach";
+import { BOUND, STROKE_BACK } from "../reach";
 import { jointsOf, pinchPointLocal, qFacing } from "../skeleton";
 import { SLEEVE, shoulderOf } from "../sleeve";
 import { handsTuning as T } from "../tuning";
@@ -180,6 +180,8 @@ export const hasWay = (shape: ThingShape, tookAt: Vec3 | null): boolean =>
  * tick of it is past the bound. No stroke is faster than STROKE.mostSpeed: a place farther than that carries is
  * fallen short of.
  */
+/** How far inside the bound the hand waits for a thing that comes back by the stroke in reverse, metres. */
+const BACK_INSIDE_M = 0.002;
 export const STROKE = { ticks: 4, mostSpeed: 4.5, nearM: 0.03, speeds: [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5] };
 export const goesByStroke = (shape: ThingShape): boolean => shape.kind === "stack" || shape.kind === "card" || shape.kind === "keys";
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
@@ -456,13 +458,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const OVER_LIFT_M = 0.05;
 
   // ---- what the events do ----
-  const grab = (world: Readonly<World>, side: HandSide, lies: ThingShape) => {
+  const grab = (world: Readonly<World>, side: HandSide, lies: ThingShape, back = false) => {
     const h = s[side];
     let shape = lies;
     const grip = gripFor(side, shape);
     const closed = closedFor(grip);
     const inFan = port.playerCards(world).find((k) => k.id === shape.id)?.inFan === true;
     let pose = graspPose(side, c, shape);
+    // THE STROKE IN REVERSE (the lead's B1347, 1): the thing lies past the reach, so the hand goes to its waiting
+    // place, the grasp brought back onto the bound on its own line from the shoulder, and closes there; the hands'
+    // system gives it the hold from that far and the thing comes into the grip in the stroke's ticks (reach.ts,
+    // STROKE_BACK). No tick of it is past the bound.
+    if (back) pose = { ...pose, p: tidy3(onArm(side, pose.p, BOUND_FULL_M - BACK_INSIDE_M)) };
     let over: HandPose | null = null;
     /** Out of a held fan: from over it, on the card's far edge, the palm to its face. */
     const fromFan = () => {
@@ -520,6 +527,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       ...(over && !down ? [{ to: { ...over, ...closed }, ticks: ticks(0.25), then: "carry" as Mode }] : [{ to: { ...pose, ...closed, p: add(pose.p, [0, 0.012, 0]) }, ticks: ticks(0.1), then: "carry" as Mode }]),
     ]);
   };
+  /** A thing of his own that lies at rest on the table and comes back by the stroke in reverse when it lies past the reach (the lead's B1347, 1). */
+  const comesBack = (world: Readonly<World>, shape: ThingShape): boolean =>
+    shape.where === "table" && STROKE_BACK.kinds.includes(shape.kind) && port.playersLying?.(world, shape.id) === true;
   /** The thing in a carrying hand, if it is one the last stroke sends on (the bound's flag on, and a table that can say where it would rest). */
   const strokes = (world: Readonly<World>, h: Hand): ThingShape | null => {
     if (!HOVER.onArm || !BOUND.on || !port.restOf || h.mode !== "carry") return null;
@@ -732,6 +742,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         else if (by === s.lent) s.lent = null;
         s.active = by;
         grab(world, by, shape);
+      } else if (BOUND.on && comesBack(world, shape)) {
+        // his own stack, card or keys past the reach of the hand that would take it: taken by the stroke in
+        // reverse (the lead's B1347, 1), the hand at its waiting place inside the bound
+        if (by !== side && s.lent === null) s.lent = side;
+        else if (by === s.lent) s.lent = null;
+        s.active = by;
+        grab(world, by, shape, true);
       }
     } else if (event.type === "up") {
       s.button = false;

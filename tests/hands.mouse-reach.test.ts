@@ -492,6 +492,100 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
   );
 
   it(
+    "the stroke in reverse (the lead's B1347, 1): a stack or the keys stroked to a place past the reach and pressed again inside game.commitSeconds comes back to the hand, which waits inside the bound; nothing is committed, and no wrist goes past the bound",
+    () => {
+      HOVER.onArm = true;
+      BOUND.on = true;
+      const feltY = config.seat.tableHeightM;
+      const commitTicks = Math.round(config.game.commitSeconds * hz);
+      let pastBoth = 0;
+      for (const side of HAND_SIDES) {
+        for (const [what, px, pz] of STROKE_PLACES) {
+          const b = bench(side);
+          const id =
+            what === "keys"
+              ? tablePort.all(b.world).find((s) => s.kind === "keys")!.id
+              : ownThings(b)[0];
+          const lay = [...tablePort.shape(b.world, id)!.p] as Vec3;
+          const by = b.take(id);
+          const say = `mouse on the ${side} hand, ${id} in the ${by} hand, to (${px}, ${pz})`;
+          expect(by, `${say}: taken`).not.toBeNull();
+          expect(b.to([px, feltY, pz], 0.7)).toBe(true);
+          b.step(30);
+          b.mouse.push(b.world.tick, { type: "up" });
+          // to where it lies still past the reach
+          const lies = () => [...tablePort.shape(b.world, id)!.p] as Vec3;
+          let was = lies();
+          let still = 0;
+          for (let i = 0; i < 200 && still < 3; i++) {
+            b.step(1);
+            const now = lies();
+            still =
+              b.holder(id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
+            was = now;
+          }
+          expect(still, `${say}: lies still`).toBe(3);
+          const rest = lies();
+          // past both hands' reach it comes back by the stroke in reverse; within one hand's reach that hand
+          // goes out to it as before
+          const past = HAND_SIDES.every(
+            (hand) => b.from(hand, id) > BOUND_M + LEAN_M,
+          );
+          if (past) pastBoth++;
+          // the button down on it again, the pointer where it was: inside game.commitSeconds
+          b.mouse.push(b.world.tick, { type: "down" });
+          let after = 0;
+          for (; after < commitTicks - 3 && b.holder(id) === null; after++)
+            b.step(1);
+          const back = b.holder(id);
+          expect(
+            back,
+            `${say}: back in a hand inside game.commitSeconds of its rest (${after + 3} of ${commitTicks} ticks)`,
+          ).not.toBeNull();
+          // the pointer home, the thing laid where it was taken from
+          b.step(12);
+          expect(b.to([lay[0], feltY, lay[2]], 0.6)).toBe(true);
+          b.step(20);
+          b.up();
+          b.step(commitTicks + 30);
+          const home = lies();
+          if (process.env.REACH_ROWS)
+            console.log(
+              `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")} (past both hands' reach: ${past}), back in the ${back} hand ${after} ticks after the press, laid ${(Math.hypot(home[0] - lay[0], home[2] - lay[2]) * 1000).toFixed(1)} mm from where it was taken, farthest wrist ${b.farthest().toFixed(4)}, lean ${b.leanMost().toFixed(4)}, pending ${JSON.stringify(b.world.game.pending)}`,
+            );
+          expect(b.holder(id), `${say}: laid down again`).toBeNull();
+          expect(
+            Math.hypot(home[0] - lay[0], home[2] - lay[2]),
+            `${say}: laid this far from where it was first taken, metres`,
+          ).toBeLessThanOrEqual(0.05);
+          // nothing is committed: the ante is still asked of him
+          expect(b.world.game.pending, `${say}: no bet`).toEqual({
+            actor: "You",
+            what: "ante",
+          });
+          expect(
+            b.farthest(),
+            `${say}: the farthest a wrist stood from its shoulder, metres`,
+          ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+          expect(
+            b.leanMost(),
+            "the farthest a shoulder leaned, metres",
+          ).toBeLessThanOrEqual(LEAN_M + 1e-6);
+          expect(
+            b.glassPushedMm(),
+            `${say}: his glass moved with no hand closed on it, mm`,
+          ).toBe(0);
+        }
+      }
+      expect(
+        pastBoth,
+        "rows whose thing lay past both hands' reach",
+      ).toBeGreaterThanOrEqual(6);
+    },
+    LONG,
+  );
+
+  it(
     "the last stroke, a card (B1319, 2 c): a card of his held fan, taken by the other hand and let go over a place past the bound, comes to rest within 10 mm of the pointer's place; the fan's hand brings the card within the taking hand's reach, and no wrist goes past the bound",
     () => {
       HOVER.onArm = true;

@@ -93,4 +93,10 @@ export interface TablePort {
    * at its reach's bound toward a place past it (src/hands/sources/mouse.ts, the last stroke; ruling B1319, 2 c).
    */
   restOf?(world: Readonly<World>, id: string, from: Vec3, v: Vec3): Vec3 | null;
+  /**
+   * Whether the thing is a stack or a roll of the player's money, a card of his not in a fan, or the keys, lying on
+   * the table in nobody's hand, at rest or still sliding (playerMoney lists only what is asleep). For the stroke in
+   * reverse (src/hands/reach.ts, STROKE_BACK; the lead's B1347, 1).
+   */
+  playersLying?(world: Readonly<World>, id: string): boolean;
 }
