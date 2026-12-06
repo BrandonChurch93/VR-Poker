@@ -564,6 +564,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     wristGuard.apply();
   };
 
+  let applySipGrip: ((name: string, step: number) => void) | null = null;
   const pose = (name: string, step: number): void => {
     if (disposed) return;
     poseRaw(name, step);
@@ -571,9 +572,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     headFit.apply(name, step);
     restRightHandOnRail(name, step);
     clearSip3HandCross(name, step);
+    applySipGrip?.(name, step);
+    wristGuard.apply();
     liftBlendClearance(undefined, 0, restRightWeightAt(name, step));
   };
   const sipRig = makeSipRig(root, body, head, clips, pose);
+  applySipGrip = (name, step) => sipRig.applySipGrip(name, step);
 
   // B1197 (1): lazy cumulative arc length of `holds.L` across each sip clip so paced cut-sip carries
   // move at constant speed (<= 60 mm/tick) instead of spiking where the raw clip moves fastest.
@@ -1064,6 +1068,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       headFit.apply(blendBase.name, blendBase.step);
       restRightHandOnRail(blendBase.name, blendBase.step);
       clearSip3HandCross(blendBase.name, blendBase.step);
+      sipRig.applySipGrip(blendBase.name, blendBase.step);
+      wristGuard.apply();
       root.updateMatrixWorld(true);
       sipRig.apply(safeWorld, blendBase);
       for (let bi = blendChain.length - 1; bi >= 0; bi--) {
@@ -1078,6 +1084,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         headFit.apply(seg.pose.name, seg.pose.step);
         restRightHandOnRail(seg.pose.name, seg.pose.step);
         clearSip3HandCross(seg.pose.name, seg.pose.step);
+        sipRig.applySipGrip(seg.pose.name, seg.pose.step);
+        wristGuard.apply();
         root.updateMatrixWorld(true);
         sipRig.apply(safeWorld, seg.pose);
         const w = seg.weight;
@@ -1320,6 +1328,19 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       ) {
         sipRig.clearGlassOnRelease(safeWorld, 0);
       }
+    }
+    // B1162 (5)(a): whenever glass.Sal is standing on the felt (not currently carried by carryGlass),
+    // keep every vertex of Sal's left hand clear of the glass (wall and hollow).
+    const sipRowNow = now.as === "PLAYS" ? SIP_GLASS_WINDOWS[now.name] : undefined;
+    const glassCarriedNow =
+      !!sipRowNow &&
+      clips.get(now.name)?.steps === sipRowNow.steps &&
+      now.step > sipRowNow.grab &&
+      now.step < sipRowNow.back &&
+      (s.action === "sip" || carryingCutSip || (s.cut === true && s.cutOf?.action === "sip"));
+    if (!servePlan && !glassCarriedNow && !!sipRowNow && (now.step < sipRowNow.grab || now.step > sipRowNow.back)) {
+      sipRig.clearStandingGlass(safeWorld);
+      wristGuard.apply();
     }
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     if (cigarGlide && own && own.heldBy === null) {
