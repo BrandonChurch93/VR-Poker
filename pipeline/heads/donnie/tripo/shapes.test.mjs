@@ -23,7 +23,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { readGlb } from "../../../../src/faces/glb";
 
-const DIR = "pipeline/heads/donnie/tripo";
+const DIR = process.env.DONNIE_HEAD_DIR ?? "pipeline/heads/donnie/tripo"; // the env is for reading this test on a pair of another commit, copied outside the tree
 const TIMES = 1.5;
 const NEAR_BALL_MM = 32;
 const OLD = JSON.parse(readFileSync(`${DIR}/old_head_moves.json`, "utf8"));
@@ -150,5 +150,109 @@ describe("Donnie's two tiers made from Brandon's file", () => {
     expect(film.upper).toBeGreaterThan(20);
     expect(rough.upper).toBeGreaterThan(20);
     expect(apart).toBeLessThanOrEqual(1);
+  });
+});
+
+/** The laugh's peak as the faces' tests set it. */
+const LAUGH = { jawOpen: 0.5, mouthSmileLeft: 1, mouthSmileRight: 1, mouthLowerDownLeft: 1, mouthLowerDownRight: 1, cheekSquintLeft: 0.75, cheekSquintRight: 0.75 };
+const F3_CHIN_OVER_GAP = 1.15;
+
+/**
+ * The chin's underside's drop over the teeth's gap at the laugh's peak, read as chin_read.py reads its row "patch": on the face's middle
+ * (6 mm either side, in front of 35 mm behind the head's origin) the skin that at rest lies 152 to 168 mm under the origin is followed at
+ * every 2 mm of its rest height, by straight lines between the band's points; the gap is the upper row's lowest point to the lower row's
+ * highest in the same band. mm in the head's frame.
+ */
+const chinOverGap = (glb) => {
+  const moved = (part, prim) => {
+    const P = new Float64Array(prim.positions.length);
+    const D = new Float64Array(prim.positions.length);
+    for (let i = 0; i < P.length; i++) P[i] = (prim.positions[i] + part.translation[i % 3]) * 1000;
+    for (const [name, w] of Object.entries(LAUGH)) {
+      const s = prim.shapes.get(name);
+      if (s) for (let i = 0; i < D.length; i++) D[i] += w * s[i] * 1000;
+    }
+    return { P, D };
+  };
+  const headPart = glb.parts.get("head");
+  const head = headPart.primitives[0];
+  const { P, D } = moved(headPart, head);
+  const n = P.length / 3;
+  const skin = (i) => !head.partOfPoint || head.partOfPoint[i] !== 6;
+  const nz = new Float64Array(n);
+  for (let t = 0; t < head.indices.length; t += 3) {
+    const [a, b, c] = [head.indices[t], head.indices[t + 1], head.indices[t + 2]];
+    if (!skin(a) || !skin(b) || !skin(c)) continue;
+    const z = (P[3 * b] - P[3 * a]) * (P[3 * c + 1] - P[3 * a + 1]) - (P[3 * b + 1] - P[3 * a + 1]) * (P[3 * c] - P[3 * a]);
+    nz[a] += z;
+    nz[b] += z;
+    nz[c] += z;
+  }
+  const band = [];
+  for (let i = 0; i < n; i++) if (skin(i) && Math.abs(P[3 * i]) <= 6 && P[3 * i + 2] > -35) band.push(i);
+  const front = band.filter((i) => P[3 * i + 1] <= -110 && P[3 * i + 1] >= -150).reduce((m, i) => (P[3 * i + 2] > P[3 * m + 2] ? i : m));
+  const fy = P[3 * front + 1];
+  const pts = band.filter((i) => P[3 * i + 1] < fy && P[3 * i + 1] > fy - 75 && nz[i] > 0).sort((a, b) => P[3 * a + 1] - P[3 * b + 1]);
+  const dyAt = (h) => {
+    if (h <= P[3 * pts[0] + 1]) return D[3 * pts[0] + 1];
+    for (let k = 1; k < pts.length; k++) {
+      const [y0, y1] = [P[3 * pts[k - 1] + 1], P[3 * pts[k] + 1]];
+      if (h <= y1) return y1 === y0 ? D[3 * pts[k] + 1] : D[3 * pts[k - 1] + 1] + ((h - y0) / (y1 - y0)) * (D[3 * pts[k] + 1] - D[3 * pts[k - 1] + 1]);
+    }
+    return D[3 * pts[pts.length - 1] + 1];
+  };
+  let drop = 0;
+  let count = 0;
+  for (let h = -152; h >= -168; h -= 2, count++) drop -= dyAt(h);
+  drop /= count;
+  const row = (name, partNumber) => {
+    const part = glb.parts.get(name);
+    const prim = part.primitives[0];
+    const m = moved(part, prim);
+    const ys = [];
+    for (let i = 0; i < m.P.length / 3; i++) {
+      if (partNumber !== null && prim.partOfPoint[i] !== partNumber) continue;
+      if (Math.abs(m.P[3 * i]) <= 6) ys.push(m.P[3 * i + 1] + m.D[3 * i + 1]);
+    }
+    return ys;
+  };
+  const two = glb.parts.has("teeth_upper");
+  const upper = two ? row("teeth_upper", null) : row("mouth", 1);
+  const lower = two ? row("teeth_lower", null) : row("mouth", 2);
+  const gap = Math.min(...upper) - Math.max(...lower);
+  return { drop, gap, over: drop / gap, bandPoints: pts.length };
+};
+
+/** The file's own json part. */
+const gltfOf = (bytes) => JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true))));
+
+describe("Donnie's chin at the laugh's peak (B1587 (5) item 3)", () => {
+  for (const tier of ["film", "rough"]) {
+    it(`${tier}: the chin's underside drops within 10 percent of ${F3_CHIN_OVER_GAP} times the teeth's gap`, () => {
+      const r = chinOverGap(readGlb(new Uint8Array(readFileSync(`${DIR}/donnie-head.${tier}.glb`))));
+      console.log(`donnie tripo head, ${tier}, the laugh's peak: the chin's underside drops ${r.drop.toFixed(2)} mm, the teeth's gap ${r.gap.toFixed(2)} mm, ${r.over.toFixed(3)} of it (${r.bandPoints} points of the middle's band)`);
+      expect(r.gap).toBeGreaterThan(5);
+      expect(r.over).toBeGreaterThanOrEqual(F3_CHIN_OVER_GAP * 0.9);
+      expect(r.over).toBeLessThanOrEqual(F3_CHIN_OVER_GAP * 1.1);
+    });
+  }
+});
+
+describe("Donnie's rough head's shapes (B1605 (4), B1646 (2))", () => {
+  it("carry positions alone: no shape of any draw has a normal entry", () => {
+    const j = gltfOf(new Uint8Array(readFileSync(`${DIR}/donnie-head.rough.glb`)));
+    const withNormals = [];
+    let shapes = 0;
+    for (const mesh of j.meshes) {
+      for (const prim of mesh.primitives) {
+        (prim.targets ?? []).forEach((t, k) => {
+          shapes++;
+          if ("NORMAL" in t) withNormals.push(`${mesh.name} ${mesh.extras?.targetNames?.[k] ?? k}`);
+        });
+      }
+    }
+    console.log(`donnie tripo head, rough: ${shapes} shape entries, ${withNormals.length} with a normal entry`);
+    expect(shapes).toBeGreaterThan(50);
+    expect(withNormals).toEqual([]);
   });
 });
