@@ -1,0 +1,154 @@
+{
+ "picture": "pipeline/look/bench/vince_head_tripo/vince_tripo_behind_lips_at26p3_at13p3.jpg",
+ "commit": "265f84c1b12f8a1477dff6b2af60809ce7c37db3",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "cells": {
+  "1": {
+   "tier": "film",
+   "uprightDeg": 26.3,
+   "build": "the pair of a291090d6d1d0217106253d2d574cb394bd8d70d"
+  },
+  "2": {
+   "tier": "film",
+   "uprightDeg": 26.3,
+   "build": "this commit's build"
+  },
+  "3": {
+   "tier": "film",
+   "uprightDeg": 13.3,
+   "build": "the pair of a291090d6d1d0217106253d2d574cb394bd8d70d"
+  },
+  "4": {
+   "tier": "film",
+   "uprightDeg": 13.3,
+   "build": "this commit's build"
+  },
+  "5": {
+   "tier": "rough",
+   "uprightDeg": 26.3,
+   "build": "the pair of a291090d6d1d0217106253d2d574cb394bd8d70d"
+  },
+  "6": {
+   "tier": "rough",
+   "uprightDeg": 26.3,
+   "build": "this commit's build"
+  },
+  "7": {
+   "tier": "rough",
+   "uprightDeg": 13.3,
+   "build": "the pair of a291090d6d1d0217106253d2d574cb394bd8d70d"
+  },
+  "8": {
+   "tier": "rough",
+   "uprightDeg": 13.3,
+   "build": "this commit's build"
+  }
+ },
+ "face": {
+  "name": "the laugh at jawOpen 0.50",
+  "shapes": {
+   "jawOpen": 0.5,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5,
+   "mouthUpperUpLeft": 0.16,
+   "mouthUpperUpRight": 0.16,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "noseSneerLeft": 0.11,
+   "noseSneerRight": 0.11,
+   "eyeSquintLeft": 0.57,
+   "eyeSquintRight": 0.57
+  },
+  "gameTurn": {
+   "yawDeg": -30,
+   "pitchDeg": 0,
+   "neckShare": 0.4
+  }
+ },
+ "laugh": {
+  "startTick": null,
+  "noTickRuns": true,
+  "weights": "fixed, set on the head as given",
+  "blinkStandsInIt": false,
+  "dart": 0
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimInHeadM": [
+   0.0,
+   -0.105,
+   0.05
+  ],
+  "follows": true,
+  "uprightDeg": [
+   26.3,
+   13.3
+  ],
+  "pxDrawn": 1920,
+  "pxOfACell": 960
+ },
+ "theToothpicksRide": "holes.mjs --ride file: laid at its rest plus the sum of weight x extras.rideM of the head's own file in both builds",
+ "theSkinBehindTheLipsPx": {
+  "how": "the skin behind the lips as the seat sees it (lead's B1855 (4)(b)): the px of the skin the head's file names in extras.skinBehindTheLips, drawn pure green by its points with the rest of the head's draw black and every other thing of the room drawn as it is; counted as green over 127 with red and blue under 8. behind_px.sh draws and counts; the bar is no more px than the pair before in any still.",
+  "thePairBefore": {
+   "film.laughPeak": {
+    "px": 3036,
+    "thePairBefore": 3036,
+    "more": false
+   },
+   "film.speechAa": {
+    "px": 7632,
+    "thePairBefore": 7632,
+    "more": false
+   },
+   "rough.laughPeak": {
+    "px": 2855,
+    "thePairBefore": 2855,
+    "more": false
+   },
+   "rough.speechAa": {
+    "px": 8439,
+    "thePairBefore": 8439,
+    "more": false
+   }
+  },
+  "thisCommitsBuild": {
+   "film.laughPeak": {
+    "px": 2728,
+    "thePairBefore": 3036,
+    "more": false
+   },
+   "film.speechAa": {
+    "px": 7632,
+    "thePairBefore": 7632,
+    "more": false
+   },
+   "rough.laughPeak": {
+    "px": 2727,
+    "thePairBefore": 2855,
+    "more": false
+   },
+   "rough.speechAa": {
+    "px": 8439,
+    "thePairBefore": 8439,
+    "more": false
+   }
+  }
+ },
+ "theHeadsCommitDrawnOn": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+ "game": {
+  "scratchWorktreeCommit": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ]
+ }
+}
