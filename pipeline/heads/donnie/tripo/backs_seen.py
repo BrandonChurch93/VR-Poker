@@ -1,7 +1,7 @@
 """backs_seen.py: what a one-sided skin would open, read from several places round the head on the processor (numpy).
 
     python3 backs_seen.py --glb TIER.glb --marks own:0,laid:6651,lining:6714,bag:7785,hair:8002 [--face '{"jawOpen":0.5}']
-                          [--views seat,front,...] [--mm 0.3] [--near-mm 1.0] [--also eyeball_L,eyeball_R,teeth_upper,...]
+                          [--views seat,front,...] [--mm 0.3] [--near-mm 1.0] [--near-kinds hair:8,own:64,...] [--also eyeball_L,eyeball_R,teeth_upper,...]
                           [--json out.json] [--png-dir DIR] [--rows-out rows.json]
 
 WHY: the face's material is two-sided. The page draws fragments of it from the back (seat_pair.mjs --mark-backs counts them); a one-sided
@@ -12,7 +12,8 @@ THE READING: the head's draw (--draw, default head), its points moved by --face 
 picture from each view: a pinhole at the view's place looking at --aim, --mm millimetres a picture point at the aim's distance. Each picture
 point takes the nearest triangle. Where that triangle is turned away from the pinhole the point is a BACK point. For each back point the
 nearest triangle behind it that faces the pinhole is found: if it lies within --near-mm behind, a one-sided material shows that triangle
-there (a leaf of a fold over the skin: no hole to the eye); otherwise it is counted OPEN. --also names other draws of the file that are
+there (a leaf of a fold over the skin: no hole to the eye); otherwise it is counted OPEN. --near-kinds gives a kind of rows its own
+millimetres (skin and linings lie over skin or lining however far behind; hair lies over hair only close behind). --also names other draws of the file that are
 drawn too (teeth, eyeballs, hair): they hide what lies behind them and are never counted themselves. The neck's open end, which the body
 covers in the game, is shut by a lid --neck-mm above the draw's lowest point, as wide as the draw's lowest 5 mm (-1: no lid).
 
@@ -34,7 +35,7 @@ VIEWS = dict(seat=[896, 309.5, 663.5], seatR=[-896, 309.5, 663.5], front=[0, 0, 
              left45=[780, 0, 780], right45=[-780, 0, 780], back=[0, 0, -1100], backL=[780, 0, -780], backR=[-780, 0, -780], lowL=[650, -600, 650], lowR=[-650, -600, 650],
              lowBack=[0, -700, -850], top=[0, 1100, 60])
 ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--draw', default='head'); ap.add_argument('--marks', required=True); ap.add_argument('--face', default='{}')
-ap.add_argument('--views', default=','.join(VIEWS)); ap.add_argument('--mm', type=float, default=0.3); ap.add_argument('--near-mm', type=float, default=1.0); ap.add_argument('--aim', default='0,-40,-50')
+ap.add_argument('--views', default=','.join(VIEWS)); ap.add_argument('--mm', type=float, default=0.3); ap.add_argument('--near-mm', type=float, default=1.0); ap.add_argument('--near-kinds', default=''); ap.add_argument('--aim', default='0,-40,-50')
 ap.add_argument('--half', default='170,200'); ap.add_argument('--also', default=''); ap.add_argument('--neck-mm', type=float, default=1.0); ap.add_argument('--json'); ap.add_argument('--png-dir'); ap.add_argument('--rows-out')
 a = ap.parse_args()
 J, B = glbedit.load(a.glb); face = json.loads(a.face)
@@ -77,7 +78,8 @@ def draw_into(zb, ib, Q, Tr, ids, want):
         if ib is not None: ib[i0:i1, j0:j1][win] = ids[t]
 
 
-out = dict(tool='backs_seen.py', file=os.path.basename(a.glb), face=face, draw=a.draw, rows=dict(marks), mmAPoint=a.mm, nearMm=a.near_mm, alsoDrawn=[n for n in a.also.split(',') if n], views={})
+near_by = {x.split(':')[0]: float(x.split(':')[1]) for x in a.near_kinds.split(',') if x}; near_of = np.array([near_by.get(k, a.near_mm) for k in kinds])
+out = dict(tool='backs_seen.py', file=os.path.basename(a.glb), face=face, draw=a.draw, rows=dict(marks), mmAPoint=a.mm, nearMm=a.near_mm, nearMmByKind={k: float(near_of[i]) for i, k in enumerate(kinds)}, alsoDrawn=[n for n in a.also.split(',') if n], views={})
 rows_open = {}; rows_front = {}
 for v in a.views.split(','):
     C = np.array(VIEWS[v], float); fwd = aim - C; D0 = float(np.linalg.norm(fwd)); fwd /= D0; right = np.cross(fwd, [0, 1, 0] if abs(fwd[1]) < 0.95 else [0, 0, -1]); right /= np.linalg.norm(right); down = np.cross(fwd, right)
@@ -89,8 +91,9 @@ for v in a.views.split(','):
     for Po, To in others: draw_into(zo, None, (Po - C) @ R.T, To, None, np.ones(len(To), bool))
     hit = (ib >= 0) & (zb >= zo); tb = np.where(hit, ib, 0); bk = hit & back[tb]
     gap = np.where(zf > 0, 1.0 / np.maximum(zf, 1e-12) - 1.0 / np.maximum(zb, 1e-12), np.inf)   # mm from the back point to the facing triangle behind it
-    opn = bk & ~(gap <= a.near_mm)
+    opn = bk & ~(gap <= near_of[kind[tb]])
     res = dict(placeMm=VIEWS[v], pointsOnTheDraw=int(hit.sum()), backPoints=int(bk.sum()), ofThemOpen=int(opn.sum()), byKind={})
+    edges = [1, 2, 4, 8, 16, 32, 64]; res['backPointsByMmToTheFacingTriangleBehind'] = {k: {('<=%d' % e): int((bk & (kind[tb] == i) & (gap <= e)).sum()) for e in edges} | {'none': int((bk & (kind[tb] == i) & ~np.isfinite(gap)).sum())} for i, k in enumerate(kinds) if (bk & (kind[tb] == i)).any()}
     for i, k in enumerate(kinds):
         res['byKind'][k] = dict(points=int((hit & (kind[tb] == i)).sum()), back=int((bk & (kind[tb] == i)).sum()), open=int((opn & (kind[tb] == i)).sum()), triangles=int(len(np.unique(ib[opn & (kind[tb] == i)]))))
     out['views'][v] = res
