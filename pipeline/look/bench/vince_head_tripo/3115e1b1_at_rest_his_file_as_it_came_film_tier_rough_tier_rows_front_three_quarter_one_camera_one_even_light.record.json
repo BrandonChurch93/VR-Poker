@@ -1,0 +1,512 @@
+{
+ "commit": "3115e1b18410a8c0dbc335199d94a34655791b48",
+ "changes": 0,
+ "picture": "3115e1b1_at_rest_his_file_as_it_came_film_tier_rough_tier_rows_front_three_quarter_one_camera_one_even_light.jpg",
+ "sha256": "aad8c37049b255c43b243b8505721de06bcc6e0a498a11a1e0d17590330bc411",
+ "jpegQuality": 90,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "what": "three heads at rest through one camera under one light; columns: his file as it came, the film tier, the rough tier; rows: front, three-quarter (the camera turned 40 degrees toward his left about the head's middle); each frame 832 by 1024 px",
+ "light": "an even white sky from every side at strength 1.00 and nothing else: no lamp, no neon; Cycles on the CPU; the ground the camera sees is the proofs' (vince.json proofs.groundRgb)",
+ "camera": {
+  "lensMm": 110,
+  "sensorMm": 24,
+  "heightM": 0.56,
+  "centreM": [
+   0,
+   0.06,
+   -0.045
+  ],
+  "yawsDeg": {
+   "front": 0,
+   "threeQuarter": 40
+  },
+  "size": [
+   832,
+   1024
+  ]
+ },
+ "hisFile": "loaded as it came with its own one material and three pictures; nothing in it changed; the object is scaled by tripo.json frame.metresAUnit and stepped so the origin lies between the eyes, the frame the tiers are built in",
+ "tiers": {
+  "builtByCommit": "3115e1b18410a8c0dbc335199d94a34655791b48",
+  "note": "fit_head.py and tripo.json of this commit are the build commit's, byte for byte (git diff of the two is empty); the files' sha256 are below",
+  "theirRootStepLeftOff": true,
+  "eyeballsTurned": false,
+  "shapesWorn": {}
+ },
+ "shots": {
+  "his": {
+   "samples": 64,
+   "kind": "his",
+   "views": {
+    "front": {
+     "yawToHisLeftDeg": 0
+    },
+    "threeQuarter": {
+     "yawToHisLeftDeg": 40
+    }
+   },
+   "points": 2531473,
+   "triangles": 4999726
+  },
+  "film": {
+   "samples": 64,
+   "kind": "tier",
+   "views": {
+    "front": {
+     "yawToHisLeftDeg": 0
+    },
+    "threeQuarter": {
+     "yawToHisLeftDeg": 40
+    }
+   },
+   "points": 28066,
+   "triangles": 51949
+  },
+  "rough": {
+   "samples": 64,
+   "kind": "tier",
+   "views": {
+    "front": {
+     "yawToHisLeftDeg": 0
+    },
+    "threeQuarter": {
+     "yawToHisLeftDeg": 40
+    }
+   },
+   "points": 7801,
+   "triangles": 13664
+  }
+ },
+ "howFar": {
+  "hisFile": {
+   "file": "vince_head_tripo_e754451b.glb",
+   "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+   "bytes": 146987832,
+   "points": 2531473,
+   "triangles": 4999726,
+   "placesOfThosePoints": 2499863,
+   "material": [
+    {
+     "name": "tripo_material_7c7742e0-6c09-436e-be8b-89d18c54d8ab",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     },
+     "normalTexture": {
+      "index": 2
+     }
+    }
+   ],
+   "pictures": [
+    {
+     "mimeType": "image/jpeg",
+     "bytes": 1632032
+    },
+    {
+     "mimeType": "image/jpeg",
+     "bytes": 1443782
+    },
+    {
+     "mimeType": "image/png",
+     "bytes": 2906116
+    }
+   ]
+  },
+  "how": "from every point of a tier's rest shape to the nearest place on his triangles (his whole file, in the game head's frame): mean, 95th of 100 and most, in mm",
+  "tiers": {
+   "film": {
+    "file": "vince-head.film.glb",
+    "sha256": "fefe6e5efe48905298357c77bd46fca75a4e89d0fdc6b7c5bcfb6305ae7e3d6e",
+    "bytes": 9946836,
+    "points": 28140,
+    "triangles": 51949,
+    "draws": 8,
+    "rootStepLeftOffM": [
+     [
+      0,
+      0,
+      0.10773000121116638
+     ]
+    ],
+    "skinLotsFromTheCache": {
+     "cacheOffMostM": 1.0259688991257661e-08,
+     "taken": true
+    },
+    "all": {
+     "points": 28140,
+     "meanMm": 7.749,
+     "p95Mm": 37.388,
+     "mostMm": 88.841,
+     "mostAtMm": [
+      -1.6,
+      -72.8,
+      -53.5
+     ]
+    },
+    "byKind": {
+     "brow": {
+      "points": 206,
+      "meanMm": 0.199,
+      "p95Mm": 0.828,
+      "mostMm": 1.678,
+      "mostAtMm": [
+       -26.2,
+       40.1,
+       47.1
+      ]
+     },
+     "gums": {
+      "points": 1117,
+      "meanMm": 33.553,
+      "p95Mm": 62.863,
+      "mostMm": 83.937,
+      "mostAtMm": [
+       -0.7,
+       -90.4,
+       -53.3
+      ]
+     },
+     "hair": {
+      "points": 6028,
+      "meanMm": 0.865,
+      "p95Mm": 4.032,
+      "mostMm": 13.509,
+      "mostAtMm": [
+       110.4,
+       72.2,
+       -46.8
+      ]
+     },
+     "lower teeth": {
+      "points": 1263,
+      "meanMm": 27.448,
+      "p95Mm": 41.802,
+      "mostMm": 45.712,
+      "mostAtMm": [
+       -33.8,
+       -106.9,
+       -33.1
+      ]
+     },
+     "skin behind the lips": {
+      "points": 725,
+      "meanMm": 3.249,
+      "p95Mm": 5.989,
+      "mostMm": 7.447,
+      "mostAtMm": [
+       -1.7,
+       -107.3,
+       54.0
+      ]
+     },
+     "skin inside the eye openings": {
+      "points": 2349,
+      "meanMm": 11.237,
+      "p95Mm": 27.889,
+      "mostMm": 46.933,
+      "mostAtMm": [
+       -41.7,
+       -7.3,
+       -24.4
+      ]
+     },
+     "skin that shows, above the neck line": {
+      "points": 9276,
+      "meanMm": 0.348,
+      "p95Mm": 1.782,
+      "mostMm": 25.163,
+      "mostAtMm": [
+       -46.4,
+       24.9,
+       -2.3
+      ]
+     },
+     "skin that shows, under the neck line": {
+      "points": 1791,
+      "meanMm": 9.008,
+      "p95Mm": 44.448,
+      "mostMm": 57.108,
+      "mostAtMm": [
+       63.0,
+       -231.0,
+       -129.2
+      ]
+     },
+     "skin under the hair": {
+      "points": 944,
+      "meanMm": 2.945,
+      "p95Mm": 8.169,
+      "mostMm": 19.047,
+      "mostAtMm": [
+       80.0,
+       128.0,
+       -82.1
+      ]
+     },
+     "the eyeballs": {
+      "points": 864,
+      "meanMm": 14.368,
+      "p95Mm": 42.004,
+      "mostMm": 45.958,
+      "mostAtMm": [
+       -42.4,
+       4.5,
+       -23.6
+      ]
+     },
+     "the mouth's inside": {
+      "points": 2052,
+      "meanMm": 19.524,
+      "p95Mm": 48.774,
+      "mostMm": 88.841,
+      "mostAtMm": [
+       -1.6,
+       -72.8,
+       -53.5
+      ]
+     },
+     "tongue": {
+      "points": 230,
+      "meanMm": 23.407,
+      "p95Mm": 42.532,
+      "mostMm": 50.703,
+      "mostAtMm": [
+       -30.5,
+       -112.6,
+       -44.9
+      ]
+     },
+     "toothpick": {
+      "points": 32,
+      "meanMm": 25.454,
+      "p95Mm": 50.35,
+      "mostMm": 50.355,
+      "mostAtMm": [
+       61.8,
+       -124.4,
+       91.2
+      ]
+     },
+     "upper teeth": {
+      "points": 1263,
+      "meanMm": 24.622,
+      "p95Mm": 42.397,
+      "mostMm": 48.535,
+      "mostAtMm": [
+       -38.5,
+       -80.4,
+       -31.7
+      ]
+     }
+    },
+    "pointsOverMm": {
+     "0.1": 19852,
+     "0.5": 14749,
+     "1": 13043,
+     "2": 11415,
+     "5": 8957,
+     "10": 7195
+    }
+   },
+   "rough": {
+    "file": "vince-head.rough.glb",
+    "sha256": "dd74a93b9639239643e02de3fd4ee37ecf9841be882dcc597a5559b4e8169b0a",
+    "bytes": 3185656,
+    "points": 7867,
+    "triangles": 13664,
+    "draws": 4,
+    "rootStepLeftOffM": [
+     [
+      0,
+      0,
+      0.10773000121116638
+     ]
+    ],
+    "skinLotsFromTheCache": {
+     "cacheOffMostM": 1.0332648712156593e-08,
+     "taken": true
+    },
+    "all": {
+     "points": 7867,
+     "meanMm": 9.52,
+     "p95Mm": 40.341,
+     "mostMm": 85.093,
+     "mostAtMm": [
+      2.8,
+      -72.0,
+      -51.8
+     ]
+    },
+    "byKind": {
+     "brow": {
+      "points": 60,
+      "meanMm": 0.782,
+      "p95Mm": 2.463,
+      "mostMm": 3.406,
+      "mostAtMm": [
+       22.6,
+       41.0,
+       48.6
+      ]
+     },
+     "gums": {
+      "points": 322,
+      "meanMm": 33.721,
+      "p95Mm": 63.656,
+      "mostMm": 82.668,
+      "mostAtMm": [
+       -2.0,
+       -91.6,
+       -57.1
+      ]
+     },
+     "hair": {
+      "points": 1453,
+      "meanMm": 1.065,
+      "p95Mm": 4.317,
+      "mostMm": 11.034,
+      "mostAtMm": [
+       110.2,
+       72.2,
+       -49.8
+      ]
+     },
+     "lower teeth": {
+      "points": 441,
+      "meanMm": 27.982,
+      "p95Mm": 42.416,
+      "mostMm": 45.461,
+      "mostAtMm": [
+       -33.8,
+       -106.8,
+       -31.2
+      ]
+     },
+     "skin behind the lips": {
+      "points": 121,
+      "meanMm": 4.176,
+      "p95Mm": 7.477,
+      "mostMm": 8.78,
+      "mostAtMm": [
+       -1.1,
+       -108.5,
+       52.8
+      ]
+     },
+     "skin inside the eye openings": {
+      "points": 522,
+      "meanMm": 14.326,
+      "p95Mm": 38.061,
+      "mostMm": 46.712,
+      "mostAtMm": [
+       -41.3,
+       -7.0,
+       -24.3
+      ]
+     },
+     "skin that shows, above the neck line": {
+      "points": 2235,
+      "meanMm": 0.894,
+      "p95Mm": 3.33,
+      "mostMm": 25.787,
+      "mostAtMm": [
+       -52.4,
+       25.3,
+       -3.5
+      ]
+     },
+     "skin that shows, under the neck line": {
+      "points": 785,
+      "meanMm": 10.584,
+      "p95Mm": 46.481,
+      "mostMm": 57.245,
+      "mostAtMm": [
+       63.1,
+       -230.8,
+       -129.4
+      ]
+     },
+     "skin under the hair": {
+      "points": 349,
+      "meanMm": 4.167,
+      "p95Mm": 10.564,
+      "mostMm": 19.233,
+      "mostAtMm": [
+       -77.6,
+       129.7,
+       -74.4
+      ]
+     },
+     "the eyeballs": {
+      "points": 624,
+      "meanMm": 11.363,
+      "p95Mm": 40.367,
+      "mostMm": 45.958,
+      "mostAtMm": [
+       -42.4,
+       4.5,
+       -23.6
+      ]
+     },
+     "the mouth's inside": {
+      "points": 425,
+      "meanMm": 23.64,
+      "p95Mm": 54.022,
+      "mostMm": 85.093,
+      "mostAtMm": [
+       2.8,
+       -72.0,
+       -51.8
+      ]
+     },
+     "tongue": {
+      "points": 57,
+      "meanMm": 22.321,
+      "p95Mm": 38.896,
+      "mostMm": 46.391,
+      "mostAtMm": [
+       20.6,
+       -127.1,
+       -18.5
+      ]
+     },
+     "toothpick": {
+      "points": 32,
+      "meanMm": 25.491,
+      "p95Mm": 49.629,
+      "mostMm": 49.634,
+      "mostAtMm": [
+       61.7,
+       -124.6,
+       90.3
+      ]
+     },
+     "upper teeth": {
+      "points": 441,
+      "meanMm": 25.252,
+      "p95Mm": 42.629,
+      "mostMm": 48.119,
+      "mostAtMm": [
+       -39.0,
+       -80.1,
+       -32.2
+      ]
+     }
+    },
+    "pointsOverMm": {
+     "0.1": 6440,
+     "0.5": 5053,
+     "1": 4455,
+     "2": 3775,
+     "5": 2878,
+     "10": 2337
+    }
+   }
+  }
+ }
+}
