@@ -655,16 +655,15 @@
   "shapeTornOverOldM": 0.001,
   "ears": {"note": "fit_head.py --ears <folder>: the hair builder's pieces of his own ears (agent/head-donnie-hair; the set he sent at 6:59 PM MT, Dec 5: film 1,753 points / 2,949 triangles with twins, rough 618 / 1,132), in the file's frame and units; never in git. tilePx: the piece's own tile, by which its uv are made square. byNearestWithinM: a triangle the piece names whose corner has moved since the piece was cut is found by the nearest points within this. followWithinM, rimPoints: see put_ears", "film": {"file": "vince_ears.film.his.npz", "sha256": "d14501542a338526572dec5d6f453e8ec6657b9ec47d40315cbc4ef4314bdd7f", "tilePx": [2048, 400]}, "rough": {"file": "vince_ears.rough.his.npz", "sha256": "755cebb88da9aaa40fe30e3bc435345feb5b9333059591df61a2f28ff1b83c09", "tilePx": [1024, 256]}, "byNearestWithinM": 0.004, "followWithinM": 0.02, "rimPoints": 4},
   "lipFold": {
-   "note": "the upper lip's hidden fold out of the teeth's way once the lips part (fit_head.py lip_fold; lead's B1351 (3)): the skin behind the upper lip tucks behind the lower lip at rest and hung before the upper teeth with the lips parted. Each fold point's need is how far it lies under the height of the lip's showing edge above it, less underTheEdgeM. flatAt is the mix at which the fold is to lie flat: the lips-parting shapes of the laugh's peak with their weights there (the faces' owner's mix as of the merge 8178149763bbb3e8d69c456c1b2534fc1375fbd2, read by laugh_faces.ts); mouthSmile is not among them because it alone does not part the lips. Each shape carries the need by its weight's share, then what the others could not carry, as far as no edge is torn by the head's own rule (shapeTornOverM, shapeTornOverOldM, against the shape as it was). No showing point moves; nothing moves at rest.",
+   "note": "the upper lip's hidden fold out of the teeth's way once the lips part (fit_head.py lip_fold; lead's B1351 (3), B1394 (3)): the skin behind the upper lip tucks behind the lower lip at rest and hung before the upper teeth with the lips parted. Each fold point's need is how far it lies under the lip's rim at its own x in the pose (the laugh's peak whole, the faces' owner's mix as of the merge 8178149763bbb3e8d69c456c1b2534fc1375fbd2, read by laugh_faces.ts; the eyes' and brows' weights move no point here and are left out), less underTheEdgeM, plus riseBehindTheEdge for each unit it stands behind the rim up to riseOverM. flatAt is the pose's lips-parting shapes with their weights there, which carry the lift; mouthSmile is not among them because it alone does not part the lips. Each shape carries the need by its weight's share, then what the others could not carry, as far as no edge is torn by the head's own rule (shapeTornOverM, shapeTornOverOldM, against the shape as it was laid). pastTheNeedM: a point's neighbours may rise this far past their own need at the pose where an edge at its allowance holds the point short. passes: the fold and the teeth's tuck run this many times, because the tuck moves the hidden fold again in mouthSmile and cheekSquint. No showing point moves; nothing moves at rest.",
    "underTheEdgeM": 0.0003,
+   "riseBehindTheEdge": 0.0,
+   "riseOverM": 0.008,
+   "pastTheNeedM": 0.004,
    "rounds": 6,
-   "flatAt": {
-    "jawOpen": 0.3583,
-    "mouthLowerDownLeft": 0.199,
-    "mouthLowerDownRight": 0.199,
-    "mouthUpperUpLeft": 0.1592,
-    "mouthUpperUpRight": 0.1592
-   }
+   "passes": 3,
+   "pose": {"jawOpen": 0.3583, "mouthSmileLeft": 0.68, "mouthSmileRight": 0.68, "mouthLowerDownLeft": 0.199, "mouthLowerDownRight": 0.199, "mouthUpperUpLeft": 0.1592, "mouthUpperUpRight": 0.1592, "cheekSquintLeft": 0.4991, "cheekSquintRight": 0.4991, "noseSneerLeft": 0.11, "noseSneerRight": 0.11},
+   "flatAt": {"jawOpen": 0.3583, "mouthLowerDownLeft": 0.199, "mouthLowerDownRight": 0.199, "mouthUpperUpLeft": 0.1592, "mouthUpperUpRight": 0.1592}
   },
   "teethTuck": {
    "note": "no point of the teeth or the tongue in the flesh in any face of presets.json (tests/faces.head.vince.test.ts): mix by mix the hidden flesh (the mouth's lining and the skin behind the lips) within reachM of a point that is through moves a step a round away from that tooth's own body (whole within fullM); what is still through is drawn onto the nearest point of its own part that is not. No showing point moves.",

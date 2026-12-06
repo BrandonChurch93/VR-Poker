@@ -2,8 +2,9 @@
 # The lips' fold out of the teeth's way (fit_head.py lip_fold; lead's B1351 (3), B1383 (5)): the mouth from the seat at
 # 6x on both tiers at the laugh's peak as the faces' player holds it (laugh_faces.ts), with the head as the bone leaves
 # it and turned toward the seat by the game's own bone turn, and in the smile of presets.json: F2's laughing mouth | the
-# pair before (built files of the commit given) | this commit's build. And mouth_read.py's numbers on both builds, the
-# head's own test on this build, and fit_head.json's record of the lift.
+# pair before (built files of the commit given) | this commit's build. And mouth_read.py's numbers on both builds,
+# fold_px.py's px between the upper lip's edge and the upper row's top in each picture of the sheets, the head's own
+# test on this build, and fit_head.json's record of the lift.
 #   bash pipeline/heads/vince/tripo/mouth_proof.sh <his file, outside the tree> <scratch worktree of the game> <the commit whose built pair stands before> [the folder of the hair builder's ear pieces, outside the tree] [a folder holding fit_head.py's his.npz and his_net.npz of his file, to save sampling it again]
 # Commit the code first: the records name the commit and its count of changes. The tiers are built here from this
 # commit. One page at a time, no Blender. His file never enters the tree.
@@ -28,9 +29,9 @@ import json, sys
 sys.path.insert(0, 'pipeline/heads/vince/tripo'); import eye_turn
 M = json.load(open('pipeline/heads/vince/tripo/tripo.json'))['mouthProof']
 p = json.load(open(sys.argv[1]))['picks']['laughPeak']['shapes']; s = json.load(open('pipeline/heads/vince/presets.json'))['more']['smile']
-f = {'laughPeak': {'shapes': p, 'eyes': eye_turn.turns(p)},
-     'laughPeakTurnedToTheSeat': {'shapes': p, 'eyes': eye_turn.turns(p), 'gameTurn': {'yawDeg': M['turnDeg'], 'pitchDeg': 0, 'neckShare': M['neckShare']}},
-     'smile': {'shapes': s, 'eyes': eye_turn.turns(s)}}
+f = {'laughPeak': {'shapes': p, 'eyes': eye_turn.turns(p), 'dump': True},
+     'laughPeakTurnedToTheSeat': {'shapes': p, 'eyes': eye_turn.turns(p), 'gameTurn': {'yawDeg': M['turnDeg'], 'pitchDeg': 0, 'neckShare': M['neckShare']}, 'dump': True},
+     'smile': {'shapes': s, 'eyes': eye_turn.turns(s), 'dump': True}}
 json.dump(f, open(sys.argv[2], 'w')); json.dump({k: v['shapes'] for k, v in f.items() if k != 'laughPeakTurnedToTheSeat'}, open(sys.argv[3], 'w'))
 P
 SHOT="$(python3 -c "
@@ -44,10 +45,15 @@ cp $HERE/holes.mjs "$GAME/src/world/bench/holes.mjs"
     for t in film rough; do
       mkdir -p "$ROOT/$WORK/$b/mouth/$t"
       node src/world/bench/holes.mjs --tier $t $SHOT --out "$ROOT/$WORK/$b/mouth/$t" --faces "$(cat "$ROOT/$WORK/faces.json")" > "$ROOT/$WORK/$b/mouth/$t.log" 2>&1
+      rm -f "$ROOT/$WORK/$b/mouth/$t"/*.seat3x.dump.json
     done
   done )
 for b in before shell; do for t in film rough; do
   python3 -B $HERE/mouth_read.py "$WORK/$b/vince-head.$t.glb" "$WORK/cache/laid_$t.npz" "$WORK/weights.json" "$WORK/$b/mouth_read.$t.json" > "$WORK/$b/mouth_read.$t.log"
+  # fold_px.py: what each px between the upper lip's edge and the upper row's top is, in the very pictures of the sheets
+  for f in laughPeak laughPeakTurnedToTheSeat smile; do
+    python3 -B $HERE/fold_px.py "$WORK/$b/vince-head.$t.glb" "$WORK/cache/laid_$t.npz" "$WORK/$b/mouth/$t/$t.$f.mouth6x.dump.json" "$WORK/$b/mouth/$t/$t.seat3x.rows.json" $f mouth6x - "$WORK/$b/mouth/$t/$t.$f.mouth6x.lit.png" > "$WORK/$b/fold_px.$t.$f.json"
+  done
 done; done
 ( VINCE_HEAD_DIR="$ROOT/$WORK/shell" npx vitest run tests/faces.head.vince.test.ts > "$WORK/test.log" 2>&1 ) || true
 python3 - "$GAME" "$WORK/game.json" <<'P'

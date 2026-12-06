@@ -34,6 +34,8 @@ f2 = Image.open(os.path.join(SHEETS, "F2.png")).convert("RGB"); w2, h2 = f2.size
 f2 = f2.crop((FP["at"][0] * w2 + q[0], FP["at"][1] * h2 + q[1], FP["at"][0] * w2 + q[2], FP["at"][1] * h2 + q[3]))
 f2 = f2.resize(((q[2] - q[0]) * M["f2Times"], (q[3] - q[1]) * M["f2Times"]), Image.LANCZOS)
 w, h = c[2] - c[0], c[3] - c[1]
+PX = lambda b, t, f: json.load(open(os.path.join(WORK, b, f"fold_px.{t}.{f}.json")))
+px = lambda b, t, f: {k: PX(b, t, f)[k] for k in ("columnsBetweenTheCanines", "pxOfAFoldBetweenTheLipsEdgeAndTheRowsTop", "pxOfTheHollowThere", "pxOfTheGumsThere", "mostInOneColumn", "unlit")}
 past = lambda b, t, f: {k: READ[b][t]["faces"][f][k] for k in ("upperFoldPastTheEdge", "lowerFoldPastTheEdge")}
 base = {"commit": COMMIT, "changes": CHANGES, "jpegQuality": 90, "headMirrored": False, "bodyMirrored": False,
         "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
@@ -42,10 +44,11 @@ base = {"commit": COMMIT, "changes": CHANGES, "jpegQuality": 90, "headMirrored":
         "game": G, "leftBuild": {"commit": BEFORE, "tiers": {t: OLD["tiers"][t]["written"] for t in ("film", "rough")}},
         "rightBuild": {"commit": COMMIT, "tiers": {t: NEW["tiers"][t]["written"] for t in ("film", "rough")}},
         "theLiftOnTheRightBuild": {t: NEW["tiers"][t]["drawn"]["lipFold"] for t in ("film", "rough")},
-        "tornEdgesOnTheRightBuild": {t: {"ofAllShapesAsLaid": NEW["tiers"][t]["laid"]["shapes"]["tornEdgesOfAllShapes"], "byTheLift": sum(v["edgesTornByTheLift"] for v in NEW["tiers"][t]["drawn"]["lipFold"]["shapes"].values()),
+        "tornEdgesOnTheRightBuild": {t: {"ofAllShapesAsLaid": NEW["tiers"][t]["laid"]["shapes"]["tornEdgesOfAllShapes"], "byAllTheLifts": sum(NEW["tiers"][t]["drawn"]["lipFold"]["readLast"]["edgesTornByAllTheLifts"].values()),
                                          "byTheTeethsTuck": NEW["tiers"][t]["drawn"]["teethTuck"].get("edgesTheTuckPartedTheirMostMmAndThoseWithAShowingEnd")} for t in ("film", "rough")},
         "teethAndTongueInTheFleshByTheTestsRuleOnTheRightBuild": {t: NEW["tiers"][t]["drawn"]["teethTuck"].get("pointsThroughOver0.2MmAndDeepestMmAfter") for t in ("film", "rough")},
         "headsOwnTestOnTheRightBuild": dict(tests, file="tests/faces.head.vince.test.ts"),
+        "pxReadersNote": "fold_px.py: in each px column between the canines, the px from the upper lip's lowest showing px down to the upper row's top px, by the kind of the head's nearest triangle there (a triangle with a corner in a fold counts as fold, so the lip's own turn-in at its rim is counted with it); unlit by the reader's own rule, which is written in each count",
         "readersNote": "mouth_read.py: the folds are the skin behind the lips; past the edge is how far a fold point lies under the upper lip's showing edge (over the lower lip's) at its place across the face"}
 os.makedirs(OUT, exist_ok=True)
 
@@ -65,6 +68,7 @@ for t in ("film", "rough"):
          {"what": f"the {t} tier of the fitted head on Vince's body in the game's own scene, drawn by the game's page from the seat at 6x at the mouth, wearing the laugh's peak as the faces' player holds it (laugh_faces.ts, the pick laughPeak). upper row: the head as the bone leaves it. lower row: the head turned {abs(M['turnDeg'])} degrees toward the seat by the game's own bone turn. left: F2's laughing panel's mouth (a copy of the approved sheet; the panel's pixels {q}, drawn {M['f2Times']} times as large; one picture, seen from the front, so the lower row has none). middle: the build of the commit {BEFORE}. right: the build of this commit. The files stood in for public/assets/men/vince-head.*.glb in a scratch worktree only.",
           "faces": {f: FACES[f] for f in ("laughPeak", "laughPeakTurnedToTheSeat")},
           "foldsPastTheirEdgesAtTheLaughsPeak": {"middleBuild": past("before", t, "laughPeak"), "rightBuild": past("shell", t, "laughPeak")},
+          "pxBetweenTheUpperLipsEdgeAndTheUpperRowsTopBetweenTheCanines": {r_: {"middleBuild": px("before", t, f_), "rightBuild": px("shell", t, f_)} for r_, f_ in (("upperRow", "laughPeak"), ("lowerRow", "laughPeakTurnedToTheSeat"))},
           "slicesAtTheLaughsPeakOnTheRightBuild": READ["shell"][t]["faces"]["laughPeak"]["slices"]})
 s = Image.new("RGB", (2 * w, 2 * h), (255, 255, 255))
 for r, t in enumerate(("film", "rough")):
@@ -74,4 +78,5 @@ same = {t: {n: OLD_ == NEW_ for n, OLD_, NEW_ in ((f, past("before", t, f), past
 save(f"{P8}_mouth_in_the_smile_from_the_seat_x6_rows_film_rough_left_{B8}_right_{P8}.jpg", s,
      {"what": f"the fitted head on Vince's body in the game's own scene, drawn by the game's page from the seat at 6x at the mouth, wearing the smile of pipeline/heads/vince/presets.json (more.smile), the head as the bone leaves it. rows: the film tier, the rough tier. left: the build of the commit {BEFORE}. right: the build of this commit. The files stood in for public/assets/men/vince-head.*.glb in a scratch worktree only.",
       "faces": {"smile": FACES["smile"]}, "foldsPastTheirEdgesInTheSmile": {t: {"leftBuild": past("before", t, "smile"), "rightBuild": past("shell", t, "smile")} for t in ("film", "rough")},
+      "pxBetweenTheUpperLipsEdgeAndTheUpperRowsTopBetweenTheCanines": {t: {"leftBuild": px("before", t, "smile"), "rightBuild": px("shell", t, "smile")} for t in ("film", "rough")},
       "theReadersNumbersTheSameOnBothBuilds": same})

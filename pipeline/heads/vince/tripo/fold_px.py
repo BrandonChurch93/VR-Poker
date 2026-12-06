@@ -1,6 +1,6 @@
 """What each px of the mouth is, in a picture holes.mjs drew (pipeline/heads/vince/tripo; it reads, it changes no file).
 
-  python3 fold_px.py <vince-head.TIER.glb> <fit_head.py's cache/laid_TIER.npz> <holes.mjs's FACE.PLACE.dump.json> <its rows.json> <face> <place> [out.png]
+  python3 fold_px.py <vince-head.TIER.glb> <fit_head.py's cache/laid_TIER.npz> <holes.mjs's FACE.PLACE.dump.json> <its rows.json> <face> <place> [out.png or -] [the page's own lit picture of that face and place]
 
 The dump holds the head's points where the face and the game's pose put them in the room; the rows file the camera (place, aim, upright
 field of view; the picture is square, 960 px). A place that follows the head (every place but seat3x; holes.mjs --aim2follows) aims at
@@ -10,7 +10,11 @@ skin behind the lips), lower fold, upper teeth, lower teeth, tongue, gums, the h
 
 The bar read here is the mouth's builder's (lead's B1383): between the canines, in each px column, the px from the upper lip's lowest
 showing px down to the upper row's top px that are the hollow or a fold. "Between the canines" is the columns whose upper teeth px lie
-within canineHalfWidthMm of the head's middle in the head's own frame (the place the px's triangle has at rest).
+within canineHalfWidthMm of the head's middle in the head's own frame (the place the px's triangle has at rest). A triangle with one
+corner in a fold counts as fold, so the lip's own turn-in at its rim is counted with it. With the page's lit picture given, each such px
+is also read for whether it is UNLIT: its brightness (the mean of its three channels) under UNLIT_SHARE of the middle brightness of the
+upper lip's showing px in the LIP_PX px over the lip's edge in the same columns. That share is this reader's own reading of the bar's
+word "unlit", not the lead's number.
 """
 import base64, json, sys
 import numpy as np
@@ -36,6 +40,9 @@ def kinds(glb, laid):
     k[sk & (st != 2) & lipbox & up] = 1; k[sk & (st != 2) & lipbox & ~up] = 2
     k[part == 1] = 6; k[part == 2] = 7; k[part == 3] = 8; k[part == 4] = 9; k[part == 5] = 10; k[part >= 6] = 11
     return h, k
+
+
+UNLIT_SHARE = 0.5; LIP_PX = 12
 
 
 def draw(Pw, T, cam, size=960):
@@ -66,7 +73,7 @@ def place_follows(place):
     return place != "seat3x"                                           # mouth_proof.sh's pages: the second place follows the head, the seat's does not
 
 
-def read(glb, laid, dumpf, rowsf, face, place, png=None, canine=18.0, aim_head=None):
+def read(glb, laid, dumpf, rowsf, face, place, png=None, canine=18.0, aim_head=None, lit=None):
     h, k = kinds(glb, laid); T = h["T"]; dump = json.load(open(dumpf))
     hd = [m for m in dump["head"] if m["name"] == "head"][0]; Pw = np.frombuffer(base64.b64decode(hd["points"]), "<f4").reshape(-1, 3).astype(float)
     assert len(Pw) == len(h["P"]), (len(Pw), len(h["P"]))
@@ -81,7 +88,7 @@ def read(glb, laid, dumpf, rowsf, face, place, png=None, canine=18.0, aim_head=N
     for kk in (4, 5):
         tk[(k[T[Ts]] == kk).any(1)] = kk
     kind = np.where(tb >= 0, tk[np.clip(tb, 0, None)], 0); x0t = np.where(tb >= 0, P0[T[Ts[np.clip(tb, 0, None)], 0], 0], np.nan)
-    cols = {}; n_fold = n_hollow = n_gum = 0; ncol = 0; worst = 0
+    n_fold = n_hollow = n_gum = 0; ncol = 0; worst = 0; strip = np.zeros(kind.shape, dtype=bool); lip = np.zeros(kind.shape, dtype=bool)
     for cx in range(kind.shape[1]):
         col = kind[:, cx]; ut = np.where(col == 6)[0]; ul = np.where(col == 1)[0]
         if not len(ut) or not len(ul):
@@ -93,10 +100,20 @@ def read(glb, laid, dumpf, rowsf, face, place, png=None, canine=18.0, aim_head=N
             continue
         a, b = top.max() + 1, ut.min(); seg = col[a:b]; ncol += 1
         f_ = int(np.isin(seg, (4, 5)).sum()); h_ = int((seg == 10).sum()); g_ = int((seg == 9).sum()); n_fold += f_; n_hollow += h_; n_gum += g_; worst = max(worst, f_ + h_)
+        strip[a:b, cx] = True; lip[max(a - LIP_PX, 0):a, cx] = col[max(a - LIP_PX, 0):a] == 1
     out = {"face": face, "place": place, "camera": {k_: cam[k_] for k_ in ("placeM", "aimM", "fovDeg")}, "gameTurn": cam.get("gameTurn"), "canineHalfWidthMm": canine,
            "columnsBetweenTheCanines": ncol, "pxOfAFoldBetweenTheLipsEdgeAndTheRowsTop": n_fold, "pxOfTheHollowThere": n_hollow, "pxOfTheGumsThere": n_gum, "mostInOneColumn": worst,
            "pxOfEachKindInThePicture": {KINDS[i]: int((kind == i).sum()) for i in range(1, len(KINDS)) if (kind == i).any()}}
-    if png:
+    if lit:
+        from PIL import Image
+        L = np.asarray(Image.open(lit).convert("RGB"), dtype=float); assert L.shape[:2] == kind.shape, L.shape
+        br = L.mean(2); mid = float(np.median(br[lip])) if lip.any() else 0.0; dark = strip & (br < UNLIT_SHARE * mid)
+        cnt = lambda ks: int((dark & np.isin(kind, ks)).sum())
+        out["unlit"] = {"rule": "brightness under %.2f of the middle brightness of the upper lip's showing px in the %d px over its edge in the same columns" % (UNLIT_SHARE, LIP_PX),
+                        "theLipsMiddleBrightnessOf255": round(mid, 1), "pxOfAnUnlitFoldThere": cnt((4, 5)), "pxOfTheHollowThereUnlit": cnt((10,)), "pxOfTheGumsThereUnlit": cnt((9,)),
+                        "pxOfAnythingElseThereUnlit": int((dark & ~np.isin(kind, (4, 5, 9, 10))).sum()),
+                        "aFoldsPxThereMiddleAndDarkestBrightness": [round(float(np.median(br[strip & np.isin(kind, (4, 5))])), 1), round(float(br[strip & np.isin(kind, (4, 5))].min()), 1)] if (strip & np.isin(kind, (4, 5))).any() else None}
+    if png and png != "-":
         from PIL import Image
         Image.fromarray(COL[kind]).save(png)
     return out
@@ -105,4 +122,4 @@ def read(glb, laid, dumpf, rowsf, face, place, png=None, canine=18.0, aim_head=N
 if __name__ == "__main__":
     a = sys.argv[1:]
     K = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tripo.json")))["mouthProof"]
-    print(json.dumps(read(a[0], a[1], a[2], a[3], a[4], a[5], a[6] if len(a) > 6 else None, aim_head=K["aimHeadM"] if place_follows(a[5]) else None)))
+    print(json.dumps(read(a[0], a[1], a[2], a[3], a[4], a[5], a[6] if len(a) > 6 else None, aim_head=K["aimHeadM"] if place_follows(a[5]) else None, lit=a[7] if len(a) > 7 else None)))
