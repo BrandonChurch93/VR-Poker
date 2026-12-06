@@ -1,9 +1,9 @@
 // UNDER A BLINK THE LIDS LET GO OF THE LOOK (lead's ruling B1583 (2), (3)).
 // The page keeps a look's four shapes (eyeLookUp, Down, In, Out of each eye) on the skin while a blink passes. On the
 // three men's heads those shapes carry the lids after the eyeball, and a lid that has gone up with the eye is not met
-// by the other at eyeBlink 1: MEASURED from the seat at frame 0 of hand.before-draw (eyeLookUp 0.4666 and eyeLookIn /
-// eyeLookOut 0.9 on Vince, the head pitched 14.96 degrees down), Vince's eyes stood 103 and 162 px open on rough and
-// 134 and 149 on film at a full blink.
+// by the other at eyeBlink 1: MEASURED from the seat with eyeLookUp 0.4666 and eyeLookIn / eyeLookOut 0.9 on Vince
+// (what the page laid on him at frame 0 of hand.before-draw at the heads' merge 22, the head pitched 14.96 degrees
+// down), Vince's eyes stood 103 and 162 px open on rough and 134 and 149 on film at a full blink.
 // The rule, one for the three men, where the look's weights are laid on a head (applyFace, src/faces/head.ts): on the
 // skin a look's shape weighs (1 minus that eye's blink), the blink counted as a share of the weight at which the
 // head's lids meet (extras.blinkShutAt, 1 where the file names none). So at a full blink the lids stand where eyeBlink
@@ -29,14 +29,33 @@ interface Look {
   eyes: { left: { yaw: number; pitch: number }; right: { yaw: number; pitch: number } };
 }
 const both = (yaw: number, pitch: number): Look["eyes"] => ({ left: { yaw, pitch }, right: { yaw, pitch } });
+/** A look from its shapes alone, each eyeball turned as far as Vince's file says a whole shape turns it (30 in, 32 out, 22 up, 26 down). */
+const lookOf = (shapes: Record<string, number>): Look => {
+  const eye = (side: "Left" | "Right"): { yaw: number; pitch: number } => {
+    const v = (n: string): number => shapes[`eyeLook${n}${side}`] ?? 0;
+    const toHisLeft = side === "Left" ? v("Out") * 32 - v("In") * 30 : v("In") * 30 - v("Out") * 32;
+    return { yaw: toHisLeft * RAD, pitch: (v("Down") * 26 - v("Up") * 22) * RAD };
+  };
+  return { shapes, eyes: { left: eye("Left"), right: eye("Right") } };
+};
 const LOOKS: Record<string, Look> = {
   "up 1": { shapes: { eyeLookUpLeft: 1, eyeLookUpRight: 1 }, eyes: both(0, -22 * RAD) },
   "down 1": { shapes: { eyeLookDownLeft: 1, eyeLookDownRight: 1 }, eyes: both(0, 26 * RAD) },
   "in 1": { shapes: { eyeLookInLeft: 1, eyeLookInRight: 1 }, eyes: { left: { yaw: -30 * RAD, pitch: 0 }, right: { yaw: 30 * RAD, pitch: 0 } } },
   "out 1": { shapes: { eyeLookOutLeft: 1, eyeLookOutRight: 1 }, eyes: { left: { yaw: 32 * RAD, pitch: 0 }, right: { yaw: -32 * RAD, pitch: 0 } } },
-  // what the page laid on Vince's skin at frame 0 of hand.before-draw (read off the page's own meshes)
-  "frame 0 of hand.before-draw": { shapes: { eyeLookInLeft: 0.9, eyeLookOutRight: 0.9, eyeLookUpLeft: 0.4666, eyeLookUpRight: 0.4666 }, eyes: both(-27 * RAD, -10.27 * RAD) },
+  // up and aside at once: what the page laid on Vince's skin at frame 0 of hand.before-draw at the heads' merge 22
+  "up 0.4666 and aside 0.9": lookOf({ eyeLookInLeft: 0.9, eyeLookOutRight: 0.9, eyeLookUpLeft: 0.4666, eyeLookUpRight: 0.4666 }),
 };
+/**
+ * Frame 0's look of hand.before-draw: what the page laid on each man's skin there at 075424306d57 (the take of the
+ * config's seed, rough; read off the page's own meshes by pipeline/heads/vince/tripo/seat_blink.mjs of agent/head-vince).
+ */
+const FRAME_0: Record<string, Look> = {
+  Donnie: lookOf({ eyeLookInLeft: 0.9, eyeLookOutRight: 0.3008, eyeLookUpLeft: 0.2708, eyeLookUpRight: 0.2708 }),
+  Sal: lookOf({ eyeLookDownLeft: 0.4235, eyeLookDownRight: 0.4235, eyeLookInLeft: 0.0122, eyeLookInRight: 0.1244 }),
+  Vince: lookOf({ eyeLookDownLeft: 0.6522, eyeLookDownRight: 0.6522, eyeLookInLeft: 0.1739, eyeLookOutRight: 0.046 }),
+};
+const looksOf = (man: string): Record<string, Look> => ({ ...LOOKS, "frame 0 of hand.before-draw": FRAME_0[man]! });
 /** Shapes that are not a look and not a blink, so "every weight as today" asks more than the eyes. */
 const OTHER: Record<string, number> = { jawOpen: 0.3, eyeSquintLeft: 0.5, eyeSquintRight: 0.25, mouthSmileLeft: 1, browDownRight: 0.4 };
 
@@ -118,7 +137,7 @@ for (const man of ["Sal", "Vince", "Donnie"] as ManName[]) {
 
       it.skipIf(!there)("at eyeBlink 1 the skin's look weights read 0 and the blink 1 at every look, and the eyeballs' turn is whole", async () => {
         const head = headOf(man, tier, await loaded(file));
-        for (const [name, look] of Object.entries(LOOKS)) {
+        for (const [name, look] of Object.entries(looksOf(man))) {
           applyFace(head, faceOf(look, 0, 0));
           const open = turnsOf(head);
           applyFace(head, faceOf(look, 1, 1));
@@ -133,7 +152,7 @@ for (const man of ["Sal", "Vince", "Donnie"] as ManName[]) {
 
       it.skipIf(!there)("at eyeBlink 0 every weight is as the face gives it", async () => {
         const head = headOf(man, tier, await loaded(file));
-        for (const [name, look] of Object.entries(LOOKS)) {
+        for (const [name, look] of Object.entries(looksOf(man))) {
           const face = faceOf(look, 0, 0);
           applyFace(head, face);
           const on = laid(head);
@@ -143,7 +162,7 @@ for (const man of ["Sal", "Vince", "Donnie"] as ManName[]) {
 
       it.skipIf(!there)("between, a look weighs (1 minus the blink); each eye by its own blink; and by the share of the weight at which the head's lids meet", async () => {
         const head = headOf(man, tier, await loaded(file));
-        const look = LOOKS["frame 0 of hand.before-draw"]!;
+        const look = looksOf(man)["frame 0 of hand.before-draw"]!;
         applyFace(head, faceOf(look, 0.5, 0.5));
         let on = laid(head);
         for (const n of LOOK_NAMES) expect(on[n], n).toBeCloseTo((look.shapes[n] ?? 0) * 0.5, 12);
