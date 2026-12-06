@@ -97,8 +97,8 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
     expect(shapes.browInnerUp ?? 0).toBe(0);
   });
 
-  // B1232 (2): open B1231 (3)(b),(c) sheet bar on Merge 5 (B1252 picture reader film L 0.808 / R 0.846, rough L 0.760 / R 0.800 > 0.695; lowerRiseFrac film 0.154 < 0.17; mouthGapIod 0.3115 < 0.326; owed by Donnie head builder / faces weights).
-  it.fails("Donnie hits B1231 (3) F3 eye band (0.495..0.695, lower >= 0.17, upper <= 0.27, lower >= upper) and open mouth", () => {
+  // B1300 (1): Donnie closed in Merge 7 by 3d07821d.
+  it("Donnie hits B1231 (3) F3 eye band (0.495..0.695, lower >= 0.17, upper <= 0.27, lower >= upper) and open mouth", () => {
     const shapes = peakLaughShapes("Donnie");
     const byTier = TIERS.map((tier) => {
       const m = measureTier("Donnie", tier, shapes);
@@ -118,8 +118,8 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
     }
   });
 
-  // B1232 (2): open B1230 (1)(b),(c) / B1231 (6) sheet bar on Merge 5 (B1252 picture reader film L 0.857 / R 0.826, rough L 0.810 / R 0.826 > 0.736; lowerRiseFrac 0.095..0.143 < 0.21; dMouthOpenIod 0.1436 < 0.176; mouthGapIod 0.0000 < 0.19; owed by Sal head builder).
-  it.fails("Sal hits B1230 (1) / B1231 (6) F1 lower-lid squeeze (ratio 0.536..0.736, lower >= 0.21, upper <= 0.15) and open mouth", () => {
+  // B1303 (3): Sal closed in Merge 7 by 5a3e7e62.
+  it("Sal hits B1230 (1) / B1231 (6) F1 lower-lid squeeze (ratio 0.536..0.736, lower >= 0.21, upper <= 0.15) and open mouth", () => {
     const shapes = peakLaughShapes("Sal");
     const byTier = TIERS.map((tier) => {
       const m = measureTier("Sal", tier, shapes);
