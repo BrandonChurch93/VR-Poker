@@ -15,7 +15,7 @@ import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
-import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookOffsAt, SIP_EASE_PLUS, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -264,6 +264,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
     const off = lookOffAt(sips, now);
+    // His own ease on the plus side of the shoulders' yaw (src/scenes/men/sip.ts, SIP_EASE_PLUS): the two shares.
+    const offs = lookOffsAt(sips, now, SIP_EASE_PLUS.Vince);
     order.push("action");
 
     // 2. With his built head: the faces' reader gives the face of this tick (his line's shapes, the blink, where
@@ -277,7 +279,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       // The faces' reading of tick `at` from the bones as they stand now, with `offNow` of the look's turn taken
       // off. The bones are left as they were. Read for this drawing, and by the reach for the step before the
       // action's first (below).
-      const faceOf = (at: number, offNow: number): Face => {
+      const faceOf = (at: number, offNow: number | LookOff): Face => {
         let face: Face;
         if (head.eyes.left && head.eyes.right) {
           _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
@@ -338,11 +340,11 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         }
         return face;
       };
-      face = o.face ?? faceOf(tick, off);
+      face = o.face ?? faceOf(tick, offs);
       if (!o.face) {
         yawBefore = (d) => {
           root.updateMatrixWorld(true);
-          return faceOf(lookTickBefore(s), lookOffAt(sips, d)).shoulders.yaw;
+          return faceOf(lookTickBefore(s), lookOffsAt(sips, d, SIP_EASE_PLUS.Vince)).shoulders.yaw;
         };
       }
       order.push("faceAt");
