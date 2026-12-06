@@ -1,0 +1,151 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_overrun.py",
+ "lookDown": 0.9,
+ "bandMm": 3.0,
+ "files": {
+  "donnie-head.rough.glb": {
+   "Left": {
+    "bandMiddleXMm": 40.91,
+    "upperRimPoints": 3,
+    "lowerRimPoints": 1,
+    "blinksGreatestMoveDownMm": 9.11,
+    "blinksGreatestMoveUpMm": 3.263,
+    "lookDownsMeanMoveOfTheUpperRimMm": -6.257,
+    "lookDownsMeanMoveOfTheLowerRimMm": -3.782,
+    "gapMm": {
+     "eyeBlink 0, eyeLookDown 0": 15.444,
+     "eyeBlink 1, eyeLookDown 0": 3.505,
+     "eyeBlink 0, eyeLookDown 0.9": 13.217,
+     "eyeBlink 1, eyeLookDown 0.9": 1.278
+    },
+    "upperRimPassesFurtherByMm": 2.227,
+    "eyeBlinkThatLeavesTheGapOfBlink1AloneAtThatLookDown": 0.8135
+   },
+   "Right": {
+    "bandMiddleXMm": -38.58,
+    "upperRimPoints": 9,
+    "lowerRimPoints": 3,
+    "blinksGreatestMoveDownMm": 8.521,
+    "blinksGreatestMoveUpMm": 2.374,
+    "lookDownsMeanMoveOfTheUpperRimMm": -2.825,
+    "lookDownsMeanMoveOfTheLowerRimMm": -2.597,
+    "gapMm": {
+     "eyeBlink 0, eyeLookDown 0": 13.346,
+     "eyeBlink 1, eyeLookDown 0": 3.409,
+     "eyeBlink 0, eyeLookDown 0.9": 13.141,
+     "eyeBlink 1, eyeLookDown 0.9": 3.204
+    },
+    "upperRimPassesFurtherByMm": 0.205,
+    "eyeBlinkThatLeavesTheGapOfBlink1AloneAtThatLookDown": 0.9794
+   }
+  },
+  "donnie-head.film.glb": {
+   "Left": {
+    "bandMiddleXMm": 47.99,
+    "upperRimPoints": 18,
+    "lowerRimPoints": 9,
+    "blinksGreatestMoveDownMm": 11.901,
+    "blinksGreatestMoveUpMm": 5.401,
+    "lookDownsMeanMoveOfTheUpperRimMm": -6.982,
+    "lookDownsMeanMoveOfTheLowerRimMm": -3.782,
+    "gapMm": {
+     "eyeBlink 0, eyeLookDown 0": 14.848,
+     "eyeBlink 1, eyeLookDown 0": -1.388,
+     "eyeBlink 0, eyeLookDown 0.9": 11.967,
+     "eyeBlink 1, eyeLookDown 0.9": -4.269
+    },
+    "upperRimPassesFurtherByMm": 2.88,
+    "eyeBlinkThatLeavesTheGapOfBlink1AloneAtThatLookDown": 0.8226
+   },
+   "Right": {
+    "bandMiddleXMm": -45.63,
+    "upperRimPoints": 16,
+    "lowerRimPoints": 7,
+    "blinksGreatestMoveDownMm": 12.551,
+    "blinksGreatestMoveUpMm": 6.036,
+    "lookDownsMeanMoveOfTheUpperRimMm": -5.986,
+    "lookDownsMeanMoveOfTheLowerRimMm": -3.934,
+    "gapMm": {
+     "eyeBlink 0, eyeLookDown 0": 14.865,
+     "eyeBlink 1, eyeLookDown 0": -2.056,
+     "eyeBlink 0, eyeLookDown 0.9": 13.018,
+     "eyeBlink 1, eyeLookDown 0.9": -3.903
+    },
+    "upperRimPassesFurtherByMm": 1.847,
+    "eyeBlinkThatLeavesTheGapOfBlink1AloneAtThatLookDown": 0.8908
+   }
+  },
+  "/tmp/lid/head_4331d1cb.rough.glb": {
+   "Left": {
+    "bandMiddleXMm": 40.91,
+    "upperRimPoints": 3,
+    "lowerRimPoints": 1,
+    "blinksGreatestMoveDownMm": 9.11,
+    "blinksGreatestMoveUpMm": 3.263,
+    "lookDownsMeanMoveOfTheUpperRimMm": -8.368,
+    "lookDownsMeanMoveOfTheLowerRimMm": -1.311,
+    "gapMm": {
+     "eyeBlink 0, eyeLookDown 0": 15.444,
+     "eyeBlink 1, eyeLookDown 0": 3.505,
+     "eyeBlink 0, eyeLookDown 0.9": 9.092,
+     "eyeBlink 1, eyeLookDown 0.9": -2.847
+    },
+    "upperRimPassesFurtherByMm": 6.352,
+    "eyeBlinkThatLeavesTheGapOfBlink1AloneAtThatLookDown": 0.468
+   },
+   "Right": {
+    "bandMiddleXMm": -38.58,
+    "upperRimPoints": 9,
+    "lowerRimPoints": 3,
+    "blinksGreatestMoveDownMm": 8.521,
+    "blinksGreatestMoveUpMm": 2.374,
+    "lookDownsMeanMoveOfTheUpperRimMm": -8.453,
+    "lookDownsMeanMoveOfTheLowerRimMm": -0.851,
+    "gapMm": {
+     "eyeBlink 0, eyeLookDown 0": 13.346,
+     "eyeBlink 1, eyeLookDown 0": 3.409,
+     "eyeBlink 0, eyeLookDown 0.9": 6.504,
+     "eyeBlink 1, eyeLookDown 0.9": -3.433
+    },
+    "upperRimPassesFurtherByMm": 6.842,
+    "eyeBlinkThatLeavesTheGapOfBlink1AloneAtThatLookDown": 0.3114
+   }
+  },
+  "/tmp/lid/head_4331d1cb.film.glb": {
+   "Left": {
+    "bandMiddleXMm": 47.99,
+    "upperRimPoints": 18,
+    "lowerRimPoints": 9,
+    "blinksGreatestMoveDownMm": 11.901,
+    "blinksGreatestMoveUpMm": 5.401,
+    "lookDownsMeanMoveOfTheUpperRimMm": -6.982,
+    "lookDownsMeanMoveOfTheLowerRimMm": -1.118,
+    "gapMm": {
+     "eyeBlink 0, eyeLookDown 0": 14.848,
+     "eyeBlink 1, eyeLookDown 0": -1.388,
+     "eyeBlink 0, eyeLookDown 0.9": 9.57,
+     "eyeBlink 1, eyeLookDown 0.9": -6.666
+    },
+    "upperRimPassesFurtherByMm": 5.278,
+    "eyeBlinkThatLeavesTheGapOfBlink1AloneAtThatLookDown": 0.6749
+   },
+   "Right": {
+    "bandMiddleXMm": -45.63,
+    "upperRimPoints": 16,
+    "lowerRimPoints": 7,
+    "blinksGreatestMoveDownMm": 12.551,
+    "blinksGreatestMoveUpMm": 6.036,
+    "lookDownsMeanMoveOfTheUpperRimMm": -5.986,
+    "lookDownsMeanMoveOfTheLowerRimMm": -1.147,
+    "gapMm": {
+     "eyeBlink 0, eyeLookDown 0": 14.865,
+     "eyeBlink 1, eyeLookDown 0": -2.056,
+     "eyeBlink 0, eyeLookDown 0.9": 10.509,
+     "eyeBlink 1, eyeLookDown 0.9": -6.411
+    },
+    "upperRimPassesFurtherByMm": 4.355,
+    "eyeBlinkThatLeavesTheGapOfBlink1AloneAtThatLookDown": 0.7426
+   }
+  }
+ }
+}
