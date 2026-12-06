@@ -10,6 +10,8 @@ record) and the tool says, in the still's px:
     chin     the head's skin's point of least x with y inside --chin-band (the chin's front below the lower lip; the band is given by eye)
     collar   the body's points with x under the box's first number and y under its second, parted into the near and the far side of the
              body's middle; of each side the highest point (the top of that end of the open collar); collar = the middle of the two.
+    neck     the head's skin's frontmost px among its points that stand under the collar's y (the neck's skirt inside or in front of
+             the collar): more than 0 forward of the collar = the skin's points stand in front of the collar's front in the picture.
 What it does not say: the chin's lowest px (the outline's turn into the neck is no point of the file); that mark stays a hand's.
 """
 import argparse, json, numpy as np
@@ -26,7 +28,8 @@ for name, side in (('near', depth[b][kb] < mid), ('far', depth[b][kb] >= mid)):
     kk = kb[side]
     if len(kk): j = kk[np.argmin(Y[b][kk])]; ends[name] = [round(float(X[b][j]), 1), round(float(Y[b][j]), 1)]
 col = [round(float(np.mean([e[0] for e in ends.values()])), 1), round(float(np.mean([e[1] for e in ends.values()])), 1)]
+kn = np.where(Y[h] > col[1])[0]; neck = round(float(X[h][kn].min()), 1) if len(kn) else None   # the head's skin under the collar's top: its frontmost px
 out = dict(tool='pipeline/heads/donnie/tripo/side_points.py', dump=a.dump, pose=a.pose, tier=m['tier'], head=m['head'], body=m['body'], checkout=m['checkout'], camera=cam, px=m['px'], crownY=round(float(Y[h].min()), 1), chin=chin, chinBandPx=[y0, y1],
-           collarEnds=ends, collar=col, collarBoxPx=[bx, by], mmPerPxAtTheMansMiddle=round(float(2 * np.median(depth[h]) * t / H * 1000), 3))
+           collarEnds=ends, collar=col, neckSkinFrontUnderTheCollarsTopX=neck, neckSkinForwardOfTheCollarPx=(round(col[0] - neck, 1) if neck is not None else None), collarBoxPx=[bx, by], mmPerPxAtTheMansMiddle=round(float(2 * np.median(depth[h]) * t / H * 1000), 3))
 if a.out: json.dump(out, open(a.out, 'w'), indent=1)
-print(json.dumps({k: out[k] for k in ('tier', 'crownY', 'chin', 'collarEnds', 'collar', 'mmPerPxAtTheMansMiddle')}))
+print(json.dumps({k: out[k] for k in ('tier', 'crownY', 'chin', 'collarEnds', 'collar', 'neckSkinFrontUnderTheCollarsTopX', 'neckSkinForwardOfTheCollarPx', 'mmPerPxAtTheMansMiddle')}))
