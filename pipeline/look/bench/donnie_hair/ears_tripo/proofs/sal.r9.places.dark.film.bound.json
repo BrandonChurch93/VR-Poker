@@ -1,0 +1,215 @@
+{
+ "what": "dark pixels within 22 px (about 2.2 mm) of each place on the 6x stills: red+green+blue under 210 and under 150. his = Brandon's file; film.s12 = the film file of e0e8ec72 (sha ded4e4d6); film.s15 = the film file of 7af5785a as bound (sha 26fce160)",
+ "counts": {
+  "L-A side": {
+   "his": {
+    "under210": 501,
+    "under150": 9
+   },
+   "film.s12": {
+    "under210": 786,
+    "under150": 114
+   },
+   "film.s15": {
+    "under210": 673,
+    "under150": 140
+   }
+  },
+  "L-A toDonnie": {
+   "his": {
+    "under210": 327,
+    "under150": 2
+   },
+   "film.s12": {
+    "under210": 581,
+    "under150": 84
+   },
+   "film.s15": {
+    "under210": 464,
+    "under150": 16
+   }
+  },
+  "L-A toVince": {
+   "his": {
+    "under210": 514,
+    "under150": 1
+   },
+   "film.s12": {
+    "under210": 743,
+    "under150": 194
+   },
+   "film.s15": {
+    "under210": 709,
+    "under150": 256
+   }
+  },
+  "L-G side": {
+   "his": {
+    "under210": 0,
+    "under150": 0
+   },
+   "film.s12": {
+    "under210": 93,
+    "under150": 7
+   },
+   "film.s15": {
+    "under210": 0,
+    "under150": 0
+   }
+  },
+  "L-G toDonnie": {
+   "his": {
+    "under210": 0,
+    "under150": 0
+   },
+   "film.s12": {
+    "under210": 100,
+    "under150": 41
+   },
+   "film.s15": {
+    "under210": 0,
+    "under150": 0
+   }
+  },
+  "L-G toVince": {
+   "his": {
+    "under210": 0,
+    "under150": 0
+   },
+   "film.s12": {
+    "under210": 35,
+    "under150": 0
+   },
+   "film.s15": {
+    "under210": 0,
+    "under150": 0
+   }
+  },
+  "R-A side": {
+   "his": {
+    "under210": 350,
+    "under150": 0
+   },
+   "film.s12": {
+    "under210": 398,
+    "under150": 0
+   },
+   "film.s15": {
+    "under210": 361,
+    "under150": 0
+   }
+  },
+  "R-A toDonnie": {
+   "his": {
+    "under210": 303,
+    "under150": 0
+   },
+   "film.s12": {
+    "under210": 338,
+    "under150": 0
+   },
+   "film.s15": {
+    "under210": 291,
+    "under150": 0
+   }
+  },
+  "R-A toVince": {
+   "his": {
+    "under210": 232,
+    "under150": 0
+   },
+   "film.s12": {
+    "under210": 302,
+    "under150": 1
+   },
+   "film.s15": {
+    "under210": 244,
+    "under150": 0
+   }
+  },
+  "R-B side": {
+   "his": {
+    "under210": 419,
+    "under150": 51
+   },
+   "film.s12": {
+    "under210": 533,
+    "under150": 25
+   },
+   "film.s15": {
+    "under210": 385,
+    "under150": 11
+   }
+  },
+  "R-B toDonnie": {
+   "his": {
+    "under210": 253,
+    "under150": 1
+   },
+   "film.s12": {
+    "under210": 199,
+    "under150": 7
+   },
+   "film.s15": {
+    "under210": 182,
+    "under150": 1
+   }
+  },
+  "R-B toVince": {
+   "his": {
+    "under210": 440,
+    "under150": 60
+   },
+   "film.s12": {
+    "under210": 578,
+    "under150": 20
+   },
+   "film.s15": {
+    "under210": 393,
+    "under150": 4
+   }
+  },
+  "R-D side": {
+   "his": {
+    "under210": 0,
+    "under150": 0
+   },
+   "film.s12": {
+    "under210": 57,
+    "under150": 2
+   },
+   "film.s15": {
+    "under210": 4,
+    "under150": 0
+   }
+  },
+  "R-D toDonnie": {
+   "his": {
+    "under210": 0,
+    "under150": 0
+   },
+   "film.s12": {
+    "under210": 74,
+    "under150": 34
+   },
+   "film.s15": {
+    "under210": 13,
+    "under150": 0
+   }
+  },
+  "R-D toVince": {
+   "his": {
+    "under210": 0,
+    "under150": 0
+   },
+   "film.s12": {
+    "under210": 14,
+    "under150": 0
+   },
+   "film.s15": {
+    "under210": 1,
+    "under150": 0
+   }
+  }
+ }
+}

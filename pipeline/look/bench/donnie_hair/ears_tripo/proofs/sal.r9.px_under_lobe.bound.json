@@ -1,0 +1,69 @@
+{
+ "what": "stills at 6x under his left lobe (seat_man.sh, box 55,-135,-150,112,-45,-60): pixels below row 300; dark = every channel under 110; pale = G over 175 and B over 160",
+ "tags": {
+  "his": "Brandon's file",
+  "s15": "bound rough 7af5785a (sha 0742f464)"
+ },
+ "views": {
+  "side": {
+   "his": {
+    "dark": 138505,
+    "pale": 22498,
+    "paleLeftOfX600": 16529,
+    "px": [
+     883,
+     883
+    ]
+   },
+   "s15": {
+    "dark": 130,
+    "pale": 0,
+    "paleLeftOfX600": 0,
+    "px": [
+     883,
+     883
+    ]
+   }
+  },
+  "toDonnie": {
+   "his": {
+    "dark": 183684,
+    "pale": 21313,
+    "paleLeftOfX600": 11896,
+    "px": [
+     1000,
+     876
+    ]
+   },
+   "s15": {
+    "dark": 176922,
+    "pale": 20,
+    "paleLeftOfX600": 0,
+    "px": [
+     1000,
+     876
+    ]
+   }
+  },
+  "toVince": {
+   "his": {
+    "dark": 198099,
+    "pale": 20785,
+    "paleLeftOfX600": 13290,
+    "px": [
+     1026,
+     928
+    ]
+   },
+   "s15": {
+    "dark": 978,
+    "pale": 0,
+    "paleLeftOfX600": 0,
+    "px": [
+     1026,
+     928
+    ]
+   }
+  }
+ }
+}

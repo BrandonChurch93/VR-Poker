@@ -345,3 +345,60 @@ The places' boxes hold hair and shadow in Brandon's file too (L-A, R-A, R-B), so
 
 ## Named to Sal's builder (his rows, not the piece's)
 Head rows 13335, 13336, 13321 (hair-dark panes under the helix band's crest at L-A; they cannot go idle, see above; they need Brandon's surface followed more finely there or the piece's cut widened over them); head row 25055 (the pale sliver at L-G, one texel of uv). The piece's rim is set against the panes of e0e8ec72: on a re-cut head the pass of (2) and (4) must be run again.
+
+# B1397 (6), (7), (5): the bound pair of 7af5785a read back; the rough right lobe's wedge (TRIAL r2, not bound). Written 2:55 AM MT, Dec 6
+
+Files read: `sal-head.film.glb` 9,443,456 B sha256 26fce160…65109c1 and `sal-head.rough.glb` 3,969,016 B sha256 0742f464…2166638, both of `7af5785a` (branch `agent/blender-look`). Proofs `proofs/sal.r9.*` and `proofs/sal_r9_*`. Every number below is MEASURED on the file named; a TRIAL copy is not a bound file.
+
+## (7) MEASURED on the bound FILM file
+| what | value | bar |
+|---|---|---|
+| piece as handed (`sal.r9.readback.bound.json`) | 0 of 2,731 points off the handed places (most 0.00001 mm); 4,748 of 4,748 rows equal; rows 13334, 13333, 13337, 31875, 28908, 13845 idle | none set |
+| triangles / draws / bytes | 54,380 / 7 / 9,443,456 | 9,500,000 B |
+| see-through, mm2 a side, yaws 0, -35, 35, 14, 44, -29.1, 29.05, both boxes | 0 each (his left at yaw 74: 6.57) | 2 (L-A: 0 at the game's yaws) |
+| piece to Brandon's surface, mean / 95th / most mm | left 0.066 / 0.181 / 0.453; right 0.063 / 0.182 / 0.400 | 0.2 / 0.6 |
+| head's cut edge before the piece over 0.1 mm (over 0.2) | left 59 of 212 (17); right 36 of 277 (5) | none set |
+| dark px within 2.2 mm, rest / to Donnie / to Vince (Brandon's file) | L-A 673 / 464 / 709 (501 / 327 / 514); L-G 0 / 0 / 0 (0 / 0 / 0); R-A 361 / 291 / 244 (350 / 303 / 232); R-B 385 / 182 / 393 (419 / 253 / 440); R-D 4 / 13 / 1 (0 / 0 / 0) | L-A 551 / 359 / 565: NOT MET; R-D 5 a view: NOT MET to Donnie |
+Head row 28906 (23159, 23160, 23259) stands at the three places of old row 13845. No shape (smiles, jawOpen) moves a piece point. Stills of the bound file against my trial t9: no pixel differing by over 30.
+STATED from the sheets (`sal_r9_film_ear{L,R}_6x_7af5785a.jpg`, `sal_r9_film_places_ear{L,R}_7af5785a.jpg`, every cell looked at): as the trial of round 8: L-A pale facet and the dark wedge to Vince; L-G pale dot; R-D short tick; R-B facets; R-A thin lines.
+
+## (7) MEASURED on the bound ROUGH file
+| what | value | bar |
+|---|---|---|
+| piece as handed | 0 of 755 points off; 1,320 of 1,320 rows equal to the hand file of c4e02eef | none set |
+| triangles / draws / bytes | 14,000 / 5 / 3,969,016 | none set here |
+| my rows reading the piece's own tile (0, 1024 to 1024, 1664 px) | 1,320 of 1,320 | all |
+| texels a mm, least way, median by area | left 2.87, right 2.81 (area under 2.5: 10 % / 15 %) | 2.5 (B1331) |
+| see-through, mm2 a side, 8 yaws, both boxes | 0 each | 2 |
+| piece to Brandon's surface, mean / 95th / most mm | left 0.176 / 0.374 / 2.959 (point 98, the sunk rim); right 0.143 / 0.338 / 0.697 | 0.2 / 0.6 |
+| weld triangles before the piece's skin, mm2, side / to Vince / to Donnie | left 5.38 / 5.19 / 4.12; right 26.31 / 21.19 / 24.88 | none set |
+| `hair_stretch.py`: hair area over 3 to 1; mixed rows least median; corners on pale texels mixed / hair | 1.2 %; 2.25 texels a mm; 155 / 1 | 25 % (B1359) |
+| under the left lobe at 6x (`sal.r9.px_under_lobe.bound.json`), pale streak px left of x 600, side / to Donnie / to Vince | 0 / 0 / 0 | none set |
+STATED from the sheets (`sal_r9_rough_under_lobeL_7af5785a.jpg`, `sal_r9_rough_earL_6x_7af5785a.jpg`, `sal_r9_rough_earR_6x_7af5785a_trial.jpg`, every cell looked at): under the left lobe the pale streak is not seen; a dark V of two long pane edges runs under the lobe at all three views (Brandon's file has a soft fold there); a pale plate with straight edges lies behind the lobe. Right ear: a pale bar lies across the neck under the lobe at rest and to Vince, in the bound and trial columns alike, and not in Brandon's file. The hair round both ears is the rough head's own coarse panes.
+
+## (6) The rough right lobe's wedge
+MEASURED, what the named rows are: piece rows 1193 (689, 646, 670), 1194 (689, 670, 697), 1195 (689, 697, 708), 1233 (696, 705, 712) lie on the neck BEHIND the right ear (x -72 to -80, y -80 to -101, z -119 to -143 mm), on free rim points. From the camera `lobeR_f34` (position -0.14, -0.05, 0.25 m, aim -0.078, -0.052, -0.075, 16 degrees, 512 px) they face away and lie behind the cheek (head rows 2285, 2499 at 295 to 301 mm on the same rays; the named rows at 381 to 390 mm, their backs to the camera): 0 px of them is drawn there, with or without back faces. A ray cast without regard to cover and facing meets them last; that is how they came to be named.
+MEASURED, what stands out in that view instead: at 6x (32.5 px a mm, aim on the lobe's lower end) the file draws 644 px beyond Brandon's outline, 642 of them the piece's (rows 802: 193, 811: 165, 801: 125, 800: 80, 807: 79): points 422, 428, 429, 461, 481, 485, 489, 496, 525 stood 0.11 to 0.34 mm before his surface on the lobe's lower outline.
+MEASURED, where the four rows ARE seen: from the seat with the head turned to Donnie (+29.05 / -0.85) they make the neck's outline under the right lobe (401, 201, 36, 236 px at 8.0 px a mm). The rim points 646, 670, 689, 697, 708 stood 1.47 to 4.44 mm before the head's own pane (3760, 3891, 3734) under them, so the outline stepped: 173 notch px in the window (150, 150 to 300, 330) against 0 in Brandon's file. To Vince the right lobe's under side is not in the seat's view (0 px of anything in the window).
+TRIAL r2 (`ear_rim_under.py` on 689, 697, 708, 646, 670 at 0.3 mm under the head's pane: moved 1.77 to 4.74 mm; `ear_under_his.py` at head mm (-92.5, -69.0, -84.5) within 14 mm: 10 points moved 0.06 to 0.37 mm to 0.03 mm under his surface; nothing but `co` changes, 15 points):
+| measure (`ear_view_px.py`) | bound 7af5785a | TRIAL r2 | Brandon's file |
+|---|---|---|---|
+| lobeR_f34 at 6x: px drawn beyond his outline (the piece's) | 644 (642) | 2 (0; both of head row 569) | 0 by definition |
+| lobeR_f34 at 6x: notch px | 0 | 0 | 0 |
+| seat, to Donnie, window under the lobe: notch px | 173 | 0 | 0 |
+| seat, to Donnie: px of rows 1193 / 1194 / 1195 / 1233 drawn | 401 / 201 / 36 / 236 | 0 / 1 / 0 / 236 | - |
+| seat, to Vince: notch px / px beyond | 0 / 0 | 0 / 0 | 0 |
+| see-through, 8 yaws, both boxes, both sides, mm2 | 0 | 0 | bar 2 |
+| right piece to Brandon's surface, mean / 95th / most mm | 0.143 / 0.338 / 0.697 | 0.179 / 0.352 / 4.522 (point 646, sunk to the head's pane) | bar 0.2 / 0.6 |
+| right weld triangles before the piece's skin, side / to Vince / to Donnie mm2 | 26.31 / 21.19 / 24.88 | 30.81 / 23.88 / 30.00 | none set |
+"Notch px" = background pixels with a drawn pixel straight above and straight below within 16 px; "wedge px" is not defined in the order, so both counts are given.
+STATED from the stills (`sal_r9_rough_wedge_lobeR.jpg`, line drawings; `sal_r9_rough_seat_toDonnie_lobeR.jpg`, Cycles from the seat, back faces drawn; looked at): in the trial the black notch in the neck's outline is not seen; a small dark sliver stays just inside the outline and a dark slit about 8 mm inside the neck stays as in the bound file. Whose rows the slit is: UNKNOWN (not probed).
+Hand file (not in git): `sal_ears.rough.his.npz` 47,875 B sha256 750f428b55ac657a47b6700ffe23fb4f75bef2f3a339a65ac78f543570ac4988 (`proofs/sal.r9.hand.rough.json`): `co` at 15 `movedPoints`, no row, uv or picture changed.
+
+## (5) R-A and R-B by probe (`ear_mark.py` on the bound film still from the side, `sal.r9.mark.film.bound.earR.json`)
+- R-A: of 98 dark px traced, 82 meet the piece's face (piece rows 2971 (1654, 1640, 1675): 54; 2973 (1640, 1654, 1634): 21; 2975 (1618, 1640, 1634): 7) and 16 the head's (head rows 15784 (8598, 8599, 8600): 4; 17760 (9455, 9454, 7374): 3; 31127 (24293, 24421, 24420): 2). Paint there hair-coloured: share 1.0.
+- R-B: of 95, 68 meet the piece's face (piece rows 3470: 24; 3588: 15; 3310: 10; 3469: 8; 3338: 8) and 27 the head's (head row 13691 (7362, 7359, 7360): 16).
+The probe says whose rows hold the dark pixels at the place, not which row draws each thin line or facet edge: that is UNKNOWN until read with `ear_wire.py`. Not mended in this round.
+
+## Not done in this round
+B1397 (1)/(2) the film cut widened over head rows 13335, 13336, 13321 (its cost in bytes and triangles: UNKNOWN, not cut yet); (3) the R-D tick (4 / 13 / 1 dark px on the bound file; bar 5); (5) the mend of the piece's own rows at R-A and R-B.

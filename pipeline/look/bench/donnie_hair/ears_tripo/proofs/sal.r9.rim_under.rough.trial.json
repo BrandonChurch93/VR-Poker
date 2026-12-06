@@ -1,0 +1,38 @@
+{
+ "tool": "ear_rim_under.py",
+ "head": "sal-head.rough.glb",
+ "pieceFirstPoint": 6060,
+ "headPanes": 11014,
+ "points": [
+  {
+   "point": 689,
+   "stoodBeforeHisPaneMm": 3.92,
+   "movedMm": 4.22,
+   "nowUnderMm": 0.3
+  },
+  {
+   "point": 697,
+   "stoodBeforeHisPaneMm": 2.81,
+   "movedMm": 3.11,
+   "nowUnderMm": 0.3
+  },
+  {
+   "point": 708,
+   "stoodBeforeHisPaneMm": 2.31,
+   "movedMm": 2.61,
+   "nowUnderMm": 0.3
+  },
+  {
+   "point": 646,
+   "stoodBeforeHisPaneMm": 4.44,
+   "movedMm": 4.74,
+   "nowUnderMm": 0.3
+  },
+  {
+   "point": 670,
+   "stoodBeforeHisPaneMm": 1.47,
+   "movedMm": 1.77,
+   "nowUnderMm": 0.3
+  }
+ ]
+}

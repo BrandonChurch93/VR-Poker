@@ -1,0 +1,48 @@
+{
+ "tool": "ear_view_px.py",
+ "file": "t.r2.glb",
+ "cam": [
+  1e-05,
+  0.00997,
+  1.76395
+ ],
+ "at": [
+  -0.05749,
+  -0.09591,
+  -0.13838
+ ],
+ "fovDeg": 2.0,
+ "px": 512,
+ "yawDeg": -29.1,
+ "pitchDeg": -1.7,
+ "win": [
+  0,
+  0,
+  512,
+  512
+ ],
+ "pxAMmAtTheAim": 7.69,
+ "fileDrawsHisDoesNot": {
+  "all": 0,
+  "piece": 0,
+  "head": 0,
+  "byRow": []
+ },
+ "hisDrawsFileDoesNot": 0,
+ "namedRowsDrawnPx": {
+  "1193": 0,
+  "1194": 0,
+  "1195": 0,
+  "1233": 0
+ },
+ "notchPx": {
+  "note": "background px with a drawn px straight above and straight below within 16 px",
+  "file": 0,
+  "his": 0,
+  "fileWhereHisDraws": 0
+ },
+ "fileBeforeHisBy": {
+  "note": "where both draw: the file nearer the camera than his file, mm",
+  "p95": 2.09
+ }
+}

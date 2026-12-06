@@ -1,0 +1,65 @@
+{
+ "tool": "ear_under_his.py",
+ "atHeadMm": [
+  -92.5,
+  -69.0,
+  -84.5
+ ],
+ "withinMm": 14.0,
+ "side": 1,
+ "setUnderMm": 0.03,
+ "hisTrianglesRead": 16239,
+ "pointsLookedAt": 19,
+ "points": [
+  {
+   "point": 422,
+   "stoodBeforeHisSurfaceMm": 0.311,
+   "movedMm": 0.341
+  },
+  {
+   "point": 428,
+   "stoodBeforeHisSurfaceMm": 0.318,
+   "movedMm": 0.348
+  },
+  {
+   "point": 429,
+   "stoodBeforeHisSurfaceMm": 0.34,
+   "movedMm": 0.37
+  },
+  {
+   "point": 461,
+   "stoodBeforeHisSurfaceMm": 0.187,
+   "movedMm": 0.217
+  },
+  {
+   "point": 481,
+   "stoodBeforeHisSurfaceMm": 0.191,
+   "movedMm": 0.221
+  },
+  {
+   "point": 482,
+   "stoodBeforeHisSurfaceMm": 0.029,
+   "movedMm": 0.059
+  },
+  {
+   "point": 485,
+   "stoodBeforeHisSurfaceMm": 0.113,
+   "movedMm": 0.143
+  },
+  {
+   "point": 489,
+   "stoodBeforeHisSurfaceMm": 0.117,
+   "movedMm": 0.147
+  },
+  {
+   "point": 496,
+   "stoodBeforeHisSurfaceMm": 0.257,
+   "movedMm": 0.287
+  },
+  {
+   "point": 525,
+   "stoodBeforeHisSurfaceMm": 0.248,
+   "movedMm": 0.278
+  }
+ ]
+}

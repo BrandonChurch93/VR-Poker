@@ -1,0 +1,160 @@
+{
+ "tool": "ear_weld_before.py",
+ "ears": "/tmp/earp/b15/r2.npz",
+ "points": 755,
+ "triangles": 1320,
+ "byMm": 0.05,
+ "cellMm": 0.25,
+ "sides": {
+  "hisLeft": {
+   "yaw 0": {
+    "mm2": 5.38,
+    "mostMmBefore": 0.64,
+    "theLargest": [
+     {
+      "points": [
+       358,
+       359,
+       226
+      ],
+      "mm2": 5.38,
+      "itsAreaMm2": 5.9
+     }
+    ]
+   },
+   "yaw -29.1": {
+    "mm2": 5.19,
+    "mostMmBefore": 0.74,
+    "theLargest": [
+     {
+      "points": [
+       358,
+       359,
+       226
+      ],
+      "mm2": 5.19,
+      "itsAreaMm2": 5.9
+     }
+    ]
+   },
+   "yaw 29.05": {
+    "mm2": 4.12,
+    "mostMmBefore": 0.7,
+    "theLargest": [
+     {
+      "points": [
+       358,
+       359,
+       226
+      ],
+      "mm2": 4.12,
+      "itsAreaMm2": 5.9
+     }
+    ]
+   },
+   "weldTriangles": 42
+  },
+  "hisRight": {
+   "yaw 0": {
+    "mm2": 30.81,
+    "mostMmBefore": 3.2,
+    "theLargest": [
+     {
+      "points": [
+       738,
+       621,
+       739
+      ],
+      "mm2": 22.5,
+      "itsAreaMm2": 66.7
+     },
+     {
+      "points": [
+       739,
+       678,
+       740
+      ],
+      "mm2": 6.38,
+      "itsAreaMm2": 30.6
+     },
+     {
+      "points": [
+       737,
+       572,
+       738
+      ],
+      "mm2": 0.81,
+      "itsAreaMm2": 25.0
+     }
+    ]
+   },
+   "yaw -29.1": {
+    "mm2": 23.88,
+    "mostMmBefore": 4.02,
+    "theLargest": [
+     {
+      "points": [
+       738,
+       621,
+       739
+      ],
+      "mm2": 18.31,
+      "itsAreaMm2": 66.7
+     },
+     {
+      "points": [
+       739,
+       678,
+       740
+      ],
+      "mm2": 4.06,
+      "itsAreaMm2": 30.6
+     },
+     {
+      "points": [
+       737,
+       572,
+       738
+      ],
+      "mm2": 0.81,
+      "itsAreaMm2": 25.0
+     }
+    ]
+   },
+   "yaw 29.05": {
+    "mm2": 30.0,
+    "mostMmBefore": 3.44,
+    "theLargest": [
+     {
+      "points": [
+       738,
+       621,
+       739
+      ],
+      "mm2": 21.25,
+      "itsAreaMm2": 66.7
+     },
+     {
+      "points": [
+       739,
+       678,
+       740
+      ],
+      "mm2": 7.12,
+      "itsAreaMm2": 30.6
+     },
+     {
+      "points": [
+       723,
+       512,
+       724
+      ],
+      "mm2": 0.62,
+      "itsAreaMm2": 8.6
+     }
+    ]
+   },
+   "weldTriangles": 60
+  }
+ }
+}

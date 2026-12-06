@@ -1,0 +1,139 @@
+{
+ "film": {
+  "headMeshPoints": 37459,
+  "headMeshRows": 51630,
+  "meshes": [
+   [
+    "cigar"
+   ],
+   [
+    "eyeball_L"
+   ],
+   [
+    "eyeball_R"
+   ],
+   [
+    "head"
+   ]
+  ],
+  "draws": 7,
+  "trianglesInFile": 54380,
+  "runs": [
+   [
+    34521,
+    1.4901161221603232e-05,
+    0
+   ]
+  ],
+  "pieceFirstPoint": 34521,
+  "pointsOffByOver0.001mm": [],
+  "theirMm": [],
+  "rowsWhollyOnThePiece": 4748,
+  "firstRow": 46546,
+  "lastRow": 51293,
+  "rowsAtTheHandedPlacesEqual": 4748,
+  "rowsNotEqual": [],
+  "thoseNow": [],
+  "thoseHanded": [],
+  "goesMore": [
+   {
+    "row": 13334,
+    "stillATriangleAtItsPlaces": null
+   },
+   {
+    "row": 13333,
+    "stillATriangleAtItsPlaces": null
+   },
+   {
+    "row": 13337,
+    "stillATriangleAtItsPlaces": null
+   },
+   {
+    "row": 31875,
+    "stillATriangleAtItsPlaces": null
+   },
+   {
+    "row": 28908,
+    "stillATriangleAtItsPlaces": null
+   },
+   {
+    "row": 13845,
+    "stillATriangleAtItsPlaces": 28906
+   }
+  ],
+  "rowsAtOldNumbers": [
+   [
+    7063,
+    7063,
+    7063
+   ],
+   [
+    7062,
+    7062,
+    7062
+   ],
+   [
+    7079,
+    7079,
+    7079
+   ],
+   [
+    24678,
+    24678,
+    24678
+   ],
+   [
+    23160,
+    23160,
+    23160
+   ],
+   [
+    7238,
+    7238,
+    7238
+   ]
+  ],
+  "headRowsOfNoArea": 42
+ },
+ "rough": {
+  "headMeshPoints": 6954,
+  "headMeshRows": 12336,
+  "meshes": [
+   [
+    "cigar.001"
+   ],
+   [
+    "eyeball_L.001"
+   ],
+   [
+    "eyeball_R.001"
+   ],
+   [
+    "head.001"
+   ],
+   [
+    "cigar_3"
+   ]
+  ],
+  "draws": 5,
+  "trianglesInFile": 14000,
+  "runs": [
+   [
+    6060,
+    5.551115123125783e-14,
+    0
+   ]
+  ],
+  "pieceFirstPoint": 6060,
+  "pointsOffByOver0.001mm": [],
+  "theirMm": [],
+  "rowsWhollyOnThePiece": 1320,
+  "firstRow": 11009,
+  "lastRow": 12328,
+  "rowsAtTheHandedPlacesEqual": 1320,
+  "rowsNotEqual": [],
+  "thoseNow": [],
+  "thoseHanded": [],
+  "headRowsOfNoArea": 44
+ }
+}

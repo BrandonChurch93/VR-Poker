@@ -137,3 +137,17 @@ echo PAIRDONE
 # the stills: EARVIEWS=side:0:0,toDonnie:29.05:-0.85,toVince:-29.10:-1.70 ONLY=earL sh $T/seat_man.sh sal film.t9 sal.film --file $W/t9.glb  (and ONLY=earR; film.s12 --file /tmp/ears/s12/sal-head.film.glb; his --hisArrays /tmp/tripo/sal --hisLeastY 0.05)
 # python3 -B $T/ear_place_sheet.py /tmp/earp/st/sal earL --places "L-A:91.7:-7.2:-80.3,L-G:84.9:3.4:-136.3" --tags his,film.s12,film.t9 --views side:rest,toDonnie:to_Donnie,toVince:to_Vince --frames /tmp/earp/sal_frames.json --key sal.film --eye -0.00121,0.49560,0.21145 --zoom 4 --labels "Brandon's file|bound e0e8ec72|trial (this)" --heading "<2 lines>" --out $T/proofs/sal_r8_film_places_earL_e0e8ec72.jpg --json $W/places.earL.json   (earR: --places "R-A:-96.8:5.6:-94.5,R-B:-94.3:-11.8:-78.2,R-D:-86.0:1.4:-135.3")
 # python3 -B $T/ear_turn_sheet.py /tmp/earp/st/sal earL $T/proofs/sal_r8_film_earL_6x_e0e8ec72.jpg "<2 short lines>" "side:rest,toDonnie:to Donnie +29.05/-0.85,toVince:to Vince -29.10/-1.70" his,film.s12,film.t9 "Brandon's file|bound e0e8ec72|trial (this)"
+
+# ROUND 9 (B1397): the bound pair of 7af5785a read back; the rough right lobe's wedge (W=/tmp/earp/b15; R=/tmp/ears/s15/sal-head.rough.glb; F=/tmp/earp/sal_frames.json)
+# the measures of rounds 7 and 8 again on /tmp/ears/s15/sal-head.{film,rough}.glb (ear_slits, ear_step, ear_dist, ear_tile_rows, ear_weld_before, hair_stretch, seat_man.sh stills, ear_place_sheet, ear_turn_sheet)
+# C="--his /tmp/tripo/sal --frames $F --key sal.rough --pieceAt 6060,11009 --pieceRows 1320 --names 1193,1194,1195,1233 --px 512"
+# python3 -B $T/ear_view_px.py $R $C --cam -0.14,-0.05,0.25 --fov 2.667 --at -0.0925,-0.0690,-0.0845 --json $W/wedge.s15.f34.json --out $W/wedge.s15.f34.png     (lobeR_f34 at 6x; --fov 16 --at -0.078,-0.052,-0.075 is his own view)
+# S="--cam 0.00001,0.00997,1.76395 --pivot 0.00001,-0.00003,-0.07305 --fov 2.0"   (the seat; pivot 80 mm behind the eyes)
+# python3 -B $T/ear_view_px.py $R $C $S --yaw 29.05 --pitch -0.85 --at -0.08651,-0.09546,-0.05993 --win 150,150,300,330 --json $W/wedge.s15.toDonnie.json
+# python3 -B $T/ear_view_px.py $R $C $S --yaw -29.10 --pitch -1.70 --at -0.05749,-0.09591,-0.13838 --json $W/wedge.s15.toVince.json
+# cp $W/rough.rb.npz $W/r2.npz   (rough.rb.npz = the piece read back from the bound file)
+# python3 -B $T/ear_rim_under.py --ears $W/r2.npz --head $R --bound $W/rough.rb.npz --points "689:0.3,697:0.3,708:0.3,646:0.3,670:0.3" --json $W/r1.under.json
+# python3 -B $T/ear_under_his.py --ears $W/r2.npz --his /tmp/tripo/sal --frames $F --key sal.rough --at -92.5,-69.0,-84.5 --r 14 --side 1 --json $W/r2.lobe.json
+# python3 -B $T/ear_trial_copy.py $R $W/rough.rb.npz $W/r2.npz $W/t.r2.glb   (then the three ear_view_px lines, ear_slits both boxes, ear_dist, ear_weld_before on the trial)
+# python3 -B $T/ear_hand_patch.py --hand /tmp/earp/hand/sal8/sal_ears.rough.his.npz --ears $W/r2.npz --bound $W/rough.rb.npz --head $R --goesMore "" --frames $F --key sal.rough --out /tmp/earp/hand/sal10
+# python3 -B $T/ear_mark.py /tmp/ears/s15/sal-head.film.glb --pieceAt 34521,46546 --ears $W/film.rb.npz --still film.s15.earR.side.png --json film.s15.earR.seat.json --view side --marks "R-A:559:81,R-B:715:246,R-D:181:120" --frames $F --key sal.film --eye -0.00121,0.49560,0.21145 --r 22
