@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.film.glb",
- "bytes": 9912836,
- "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+ "bytes": 9883676,
+ "sha256": "1c5b7af09e82f50cf2d40f7312614650077b76c165d8cef0812d73a5e553e6eb",
  "fit": {
   "tool": "fit.py",
   "tier": "film",
@@ -1457,7 +1457,8 @@
   "skinLay",
   "lipsPointAfterSkinLay",
   "earLay",
-  "turnOut"
+  "turnOut",
+  "neckPaintFeather12"
  ],
  "unfold": {
   "tool": "unfold.py",
@@ -4383,5 +4384,128 @@
    "lining": 19251
   },
   "sha256": "cb13d4f3f0d3a411a74eb7e963e5dc79d6c347f23090c38063a4c572db481cc9"
+ },
+ "neckPaintFeather12": {
+  "tool": "pipeline/heads/donnie/tripo/neck_paint.py",
+  "glb": "donnie-head.film.glb",
+  "sha256Before": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+  "sha256After": "1c5b7af09e82f50cf2d40f7312614650077b76c165d8cef0812d73a5e553e6eb",
+  "bytesAfter": 9883676,
+  "picture": {
+   "format": "JPEG",
+   "px": [
+    2048,
+    2048
+   ],
+   "bytesBefore": 498643,
+   "bytesAfter": 469482
+  },
+  "own": 18675,
+  "neck": true,
+  "swatch": {
+   "uvTopLeft": [
+    0.6875,
+    0.921875
+   ],
+   "uvSide": 0.015625,
+   "texels": [
+    1408,
+    1888,
+    32,
+    32
+   ],
+   "colour": [
+    249,
+    245,
+    233
+   ],
+   "colourBefore": [
+    [
+     199,
+     128,
+     122
+    ],
+    [
+     199,
+     128,
+     122
+    ]
+   ],
+   "texelsToTheNearestTriangleOfTheHeadsDraw": 143,
+   "normalPictureThere": {
+    "image": "donnie_clay_face-normal.film",
+    "min": [
+     128,
+     127,
+     254
+    ],
+    "max": [
+     128,
+     127,
+     254
+    ],
+    "written": false
+   },
+   "readBack": {
+    "min": [
+     249,
+     245,
+     233
+    ],
+    "max": [
+     249,
+     245,
+     233
+    ]
+   }
+  },
+  "clean": [
+   12.0,
+   20.0
+  ],
+  "fadeMm": 12.0,
+  "shade": [
+   1.0,
+   0.0
+  ],
+  "texels": {
+   "fillTakingTheCarry": 257656,
+   "paintNearTheLineFaded": 202159,
+   "ofThemDarkTakingTheCarry": 903,
+   "border": 14107,
+   "cleanPaintRead": 63689
+  },
+  "carry": {
+   "nearestCleanPaintMmMedian": 46.37,
+   "most": 133.38,
+   "meanRGB": [
+    206.9,
+    138.9,
+    132.1
+   ],
+   "rgbQuantiles10_50_90": [
+    [
+     205.1,
+     134.4,
+     128.1
+    ],
+    [
+     206.4,
+     136.0,
+     130.0
+    ],
+    [
+     209.4,
+     146.3,
+     139.2
+    ]
+   ]
+  },
+  "texelsOutsideTheChangeThatDifferAfterEncoding": {
+   "count": 12118,
+   "most": 13,
+   "over2": 1787
+  },
+  "file": "donnie-head.film.glb"
  }
 }

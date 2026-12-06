@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3578976,
- "sha256": "e52c5d67105471a6ae490c1bbf2affdbad5a343e893310172b3337d40991dba9",
+ "bytes": 3579776,
+ "sha256": "41cea8e08ba3165458e14bf02a7bd87efee677f7b577827c7806d437ee1724d9",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -1633,7 +1633,8 @@
   "farCornerSliverNotDrawn",
   "lipsPointAfterLipSplit",
   "hairTipsAndCornerA11",
-  "swatchForTheMouthsFit"
+  "swatchForTheMouthsFit",
+  "neckPaintFeather12"
  ],
  "noseShut": {
   "tool": "nose_shut.py",
@@ -6548,6 +6549,73 @@
      0.0,
      0.0,
      0.0
+    ]
+   ]
+  },
+  "texelsOutsideTheChangeThatDifferAfterEncoding": {
+   "count": 0,
+   "most": 0,
+   "over2": 0
+  },
+  "file": "donnie-head.rough.glb"
+ },
+ "neckPaintFeather12": {
+  "tool": "pipeline/heads/donnie/tripo/neck_paint.py",
+  "glb": "donnie-head.rough.glb",
+  "sha256Before": "e52c5d67105471a6ae490c1bbf2affdbad5a343e893310172b3337d40991dba9",
+  "sha256After": "41cea8e08ba3165458e14bf02a7bd87efee677f7b577827c7806d437ee1724d9",
+  "bytesAfter": 3579776,
+  "picture": {
+   "format": "PNG",
+   "px": [
+    1024,
+    1024
+   ],
+   "bytesBefore": 444952,
+   "bytesAfter": 445752
+  },
+  "own": 7519,
+  "neck": true,
+  "swatch": null,
+  "clean": [
+   12.0,
+   20.0
+  ],
+  "fadeMm": 12.0,
+  "shade": [
+   1.0,
+   0.0
+  ],
+  "texels": {
+   "fillTakingTheCarry": 42592,
+   "paintNearTheLineFaded": 28053,
+   "ofThemDarkTakingTheCarry": 195,
+   "border": 3559,
+   "cleanPaintRead": 9038
+  },
+  "carry": {
+   "nearestCleanPaintMmMedian": 42.97,
+   "most": 116.7,
+   "meanRGB": [
+    205.4,
+    136.0,
+    129.1
+   ],
+   "rgbQuantiles10_50_90": [
+    [
+     198.1,
+     126.6,
+     120.0
+    ],
+    [
+     206.7,
+     135.7,
+     129.7
+    ],
+    [
+     212.2,
+     145.9,
+     138.8
     ]
    ]
   },
