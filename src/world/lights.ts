@@ -168,7 +168,15 @@ const manKeyOfHead = (obj: THREE.Object3D): "sal" | "vince" | "donnie" | null =>
 export interface EyePointUniforms {
   uEyeBulbPos: { value: THREE.Vector3 };
   uEyeBulbColor: { value: THREE.Vector3 };
+  uEyeLamp: { value: number };
 }
+
+/**
+ * Lamp-scaled sclera fill on Vince's `clay_eye` material (B1355 (4) / B1377 (6)).
+ * Lifts Vince's eye whites to V1's target with zero new draws and zero new lights;
+ * scales with `now.lamp` and drops to 0 when the lamp is out.
+ */
+export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.91, 0.39, 0.28];
 
 const EYE_PARS_ANCHOR = "#include <lights_pars_begin>";
 const EYE_END_ANCHOR = "#include <lights_fragment_end>";
@@ -179,11 +187,15 @@ const EYE_END_ANCHOR = "#include <lights_fragment_end>";
  * evaluated on a virtual cornea dome (`cornea` of ball radius) centered on the eyeball node's local `+Z`
  * (`normalMatrix * vec3(0,0,1)`). Runs solely on tagged `eyeball_L` / `eyeball_R` materials; outputs zero
  * when `uEyeBulbColor` is black (lamp off).
+ * When `scleraFill` is provided (Vince's `clay_eye` only, B1355 (4)), also adds a lamp-scaled indirect
+ * diffuse fill masked to bright sclera pixels (`smoothstep(0.18, 0.35, diffuseColor.g)`), leaving iris,
+ * pupil, and specular catchlight untouched and outputting zero when `uEyeLamp <= 0`.
  */
 export const injectEyePointShader = (
   fragmentShader: string,
   cfg: EyesPointConfig,
   bias: readonly [number, number] = [0, 0],
+  scleraFill: readonly [number, number, number] | null = null,
 ): string => {
   if (!fragmentShader.includes(EYE_PARS_ANCHOR) || !fragmentShader.includes(EYE_END_ANCHOR)) {
     throw new Error("three.js physical fragment shader anchors missing for B532 eyesPoint");
@@ -193,13 +205,23 @@ export const injectEyePointShader = (
   const rough = cfg.roughness;
   const bx = bias[0];
   const by = bias[1];
-  const pars = [
+  const parsLines = [
     EYE_PARS_ANCHOR,
     "uniform vec3 uEyeBulbPos;",
     "uniform vec3 uEyeBulbColor;",
     "uniform mat3 normalMatrix;",
     "uniform mat4 modelViewMatrix;",
-  ].join("\n");
+  ];
+  if (scleraFill) parsLines.push("uniform float uEyeLamp;");
+  const pars = parsLines.join("\n");
+  const scleraLines = scleraFill
+    ? [
+        "  if ( uEyeLamp > 0.0 ) {",
+        "    float wSclera = smoothstep( 0.18, 0.35, diffuseColor.g );",
+        `    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3( ${scleraFill[0].toFixed(4)}, ${scleraFill[1].toFixed(4)}, ${scleraFill[2].toFixed(4)} ) * uEyeLamp * wSclera;`,
+        "  }",
+      ]
+    : [];
   const mirror = [
     EYE_END_ANCHOR,
     "#ifdef STANDARD",
@@ -247,6 +269,7 @@ export const injectEyePointShader = (
     "      reflectedLight.directSpecular = wEyeSpec;",
     "    }",
     "  }",
+    ...scleraLines,
     "}",
     "#endif",
   ].join("\n");
@@ -254,7 +277,8 @@ export const injectEyePointShader = (
 };
 
 /**
- * Tags all built `eyeball_L` / `eyeball_R` mesh materials under `root` once with the B532 catchlight hook.
+ * Tags all built `eyeball_L` / `eyeball_R` mesh materials under `root` once with the B532 catchlight hook
+ * (and, on Vince's `clay_eye`, the B1355 (4) lamp-scaled sclera fill).
  * Returns the number of newly tagged materials. Skips non-PBR materials and materials declaring `W_EYE_OWN_POINT`.
  */
 export const tagBuiltEyes = (
@@ -265,48 +289,54 @@ export const tagBuiltEyes = (
 ): number => {
   if (!cfg) return 0;
   let added = 0;
-  const isUnderSal = (obj: THREE.Object3D): boolean => {
+  const isUnder = (obj: THREE.Object3D, ancestorName: string): boolean => {
     let cur: THREE.Object3D | null = obj;
     while (cur) {
-      if (cur.name === "sal.built") return true;
+      if (cur.name === ancestorName) return true;
       cur = cur.parent;
     }
     return false;
   };
-  const tagOne = (mat: THREE.Material, bias: readonly [number, number]): void => {
+  const tagOne = (mat: THREE.Material, bias: readonly [number, number], underVince: boolean): void => {
     if (seen.has(mat)) return;
     seen.add(mat);
     if (!(mat as THREE.MeshStandardMaterial).isMeshStandardMaterial) return;
     if (mat.defines && EYE_OWN_POINT in mat.defines) return;
+    const scleraFill = underVince && mat.name === "clay_eye" ? VINCE_EYE_SCLERA_FILL : null;
     const prevCompile = mat.onBeforeCompile;
     const prevKey = mat.customProgramCacheKey;
-    const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}`;
+    const scleraKey = scleraFill
+      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}`
+      : "";
+    const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}`;
     mat.onBeforeCompile = (shader, renderer) => {
       if (prevCompile) prevCompile.call(mat, shader, renderer);
       shader.uniforms.uEyeBulbPos = uniforms.uEyeBulbPos;
       shader.uniforms.uEyeBulbColor = uniforms.uEyeBulbColor;
-      shader.fragmentShader = injectEyePointShader(shader.fragmentShader, cfg, bias);
+      if (scleraFill) shader.uniforms.uEyeLamp = uniforms.uEyeLamp;
+      shader.fragmentShader = injectEyePointShader(shader.fragmentShader, cfg, bias, scleraFill);
     };
     mat.customProgramCacheKey = () => `${prevKey ? prevKey.call(mat) : ""}${keySuffix}`;
     mat.needsUpdate = true;
     added++;
   };
-  const tagMesh = (mesh: THREE.Mesh, bias: readonly [number, number]): void => {
+  const tagMesh = (mesh: THREE.Mesh, bias: readonly [number, number], underVince: boolean): void => {
     if (!mesh.isMesh || !mesh.material) return;
     if (Array.isArray(mesh.material)) {
-      for (const m of mesh.material) tagOne(m, bias);
+      for (const m of mesh.material) tagOne(m, bias, underVince);
     } else {
-      tagOne(mesh.material, bias);
+      tagOne(mesh.material, bias, underVince);
     }
   };
   root.traverse((obj) => {
     if (!EYE_NODE_NAMES.has(obj.name) && !obj.name.startsWith("eyeball_L") && !obj.name.startsWith("eyeball_R")) return;
-    const bias: readonly [number, number] = isUnderSal(obj) ? cfg.salBias : [0, 0];
+    const bias: readonly [number, number] = isUnder(obj, "sal.built") ? cfg.salBias : [0, 0];
+    const underVince = isUnder(obj, "vince.built");
     if ((obj as THREE.Mesh).isMesh) {
-      tagMesh(obj as THREE.Mesh, bias);
+      tagMesh(obj as THREE.Mesh, bias, underVince);
     } else {
       obj.traverse((child) => {
-        if ((child as THREE.Mesh).isMesh) tagMesh(child as THREE.Mesh, bias);
+        if ((child as THREE.Mesh).isMesh) tagMesh(child as THREE.Mesh, bias, underVince);
       });
     }
   });
@@ -396,6 +426,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const eyePoint: EyePointUniforms = {
     uEyeBulbPos: { value: new THREE.Vector3() },
     uEyeBulbColor: { value: new THREE.Vector3() },
+    uEyeLamp: { value: 0 },
   };
   const eyeSeen = new WeakSet<THREE.Material>();
   let eyeTaggedCount = 0;
@@ -592,7 +623,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     eyePoint.uEyeBulbPos.value.set(now.bulb[0], now.bulb[1], now.bulb[2]);
     if (eyeCfg) {
       // Tag built eyeballs even at lamp=0 so neon never leaves a hard specular point on the inner eye (B588 (3)).
-      if (eyeTaggedCount < 6 && (eyeScanCalls < 4 || eyeScanCalls % 30 === 0)) {
+      if (eyeTaggedCount < 12 && (eyeScanCalls < 4 || eyeScanCalls % 30 === 0)) {
         eyeTaggedCount += tagBuiltEyes(parent, eyePoint, eyeCfg, eyeSeen);
       }
       eyeScanCalls++;
@@ -600,8 +631,10 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     if (eyeCfg && now.lamp > 0) {
       const s = now.lamp * eyeCfg.strength;
       eyePoint.uEyeBulbColor.value.set(lampColour.r * s, lampColour.g * s, lampColour.b * s);
+      eyePoint.uEyeLamp.value = now.lamp;
     } else {
       eyePoint.uEyeBulbColor.value.set(0, 0, 0);
+      eyePoint.uEyeLamp.value = 0;
     }
     const targetHandMeshes = frame.tier === "film" ? 10 : 2;
     if (handTaggedCount < targetHandMeshes && (handScanCalls < 4 || handScanCalls % 30 === 0)) {
