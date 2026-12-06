@@ -1,0 +1,107 @@
+{
+ "shoulders_m": {
+  "left": [
+   -0.2,
+   1.04,
+   0.8999999999999999
+  ],
+  "right": [
+   0.2,
+   1.04,
+   0.8999999999999999
+  ],
+  "reachM_of_the_seat": 0.6
+ },
+ "drawn_from": {
+  "what": "a scratch merge, never pushed",
+  "heads_branch_tip": "2a4d43b1e98d311618a218b6aa3582821b6976ff",
+  "lights_commit": "b60f5f46042a0a0feeea29b351ba875e88bbad19",
+  "hands_tip": "07603f2befbf8c03c5a1e061c73306cb91195017"
+ },
+ "stills": {
+  "rough_a.jpg": {
+   "handsHover": false,
+   "commit": "4aab87d44369ba30a7d32640c1e167cb8e5d490d",
+   "ticks": 61,
+   "left": {
+    "wrist": [
+     -0.14,
+     0.825,
+     0.52
+    ],
+    "from_shoulder_m": 0.4407
+   },
+   "right": {
+    "wrist": [
+     0.042,
+     0.8496,
+     -0.4245
+    ],
+    "from_shoulder_m": 1.3474
+   }
+  },
+  "rough_b.jpg": {
+   "handsHover": true,
+   "commit": "4aab87d44369ba30a7d32640c1e167cb8e5d490d",
+   "ticks": 61,
+   "left": {
+    "wrist": [
+     -0.14,
+     0.825,
+     0.52
+    ],
+    "from_shoulder_m": 0.4407
+   },
+   "right": {
+    "wrist": [
+     0.1376,
+     0.8496,
+     0.3771
+    ],
+    "from_shoulder_m": 0.56
+   }
+  },
+  "film_a.jpg": {
+   "handsHover": false,
+   "commit": "4aab87d44369ba30a7d32640c1e167cb8e5d490d",
+   "ticks": 61,
+   "left": {
+    "wrist": [
+     -0.14,
+     0.825,
+     0.52
+    ],
+    "from_shoulder_m": 0.4407
+   },
+   "right": {
+    "wrist": [
+     0.042,
+     0.8496,
+     -0.4245
+    ],
+    "from_shoulder_m": 1.3474
+   }
+  },
+  "film_b.jpg": {
+   "handsHover": true,
+   "commit": "4aab87d44369ba30a7d32640c1e167cb8e5d490d",
+   "ticks": 61,
+   "left": {
+    "wrist": [
+     -0.14,
+     0.825,
+     0.52
+    ],
+    "from_shoulder_m": 0.4407
+   },
+   "right": {
+    "wrist": [
+     0.1376,
+     0.8496,
+     0.3771
+    ],
+    "from_shoulder_m": 0.56
+   }
+  }
+ }
+}
