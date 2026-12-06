@@ -12,6 +12,8 @@ import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
 import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
+import { heldLookPoint } from "../../men/lookbound";
+import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf } from "../../table/cards";
 import { serveWayOf } from "../../table/bought";
 import { servedThingOf } from "../built/serve";
@@ -125,6 +127,12 @@ const isMan = (s: string): s is ManName => (MEN as readonly string[]).includes(s
 
 /** The point a look target names, room space. The player's head is read from the world when the look begins and held. */
 export const lookPointOf = (target: string | null, ch: Character, s: ManState, world: Readonly<World>, ctx: Pick<Ctx, "config">): Vec3 => {
+  const raw = rawLookPointOf(target, ch, s, world, ctx);
+  // A point more than 90 degrees round from his front at rest is held at his bound (src/scenes/men/lookbound.ts).
+  if (!isFiniteV3(raw) || !isMan(ch.name)) return raw;
+  return tidy3(heldLookPoint(raw, seatedHead(ch.name, ctx.config), frameOf(ch.name, ctx.config).f, s.lookPoint));
+};
+const rawLookPointOf = (target: string | null, ch: Character, s: ManState, world: Readonly<World>, ctx: Pick<Ctx, "config">): Vec3 => {
   const c = ctx.config;
   const fr = frameOf(ch.name, c);
   const sz = sizesOf(ch, c);
@@ -452,6 +460,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     for (const h of world.things.happened) if (h.what === "hit" && h.on === me) s.startledAt = tick;
     // His temper from the shop (the shop steps after the men; CONTRACT.md:18 — each man's scene owns world.men.<man>).
     if (world.shop.temper) s.temper = world.shop.temper[me];
+    // Who began to speak when (src/scenes/men/saidto.ts): read on every tick, kept outside the world.
+    noteTalk(world);
     if (T % k !== 0) return;
 
     // ---- a puppet step ----
@@ -645,7 +655,26 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const acting = T < s.actionUntil && s.action !== "idle";
     const lookStream = ctx.random.stream(`${ch.unit}.look`);
     const second = ctx.clock.tickHz;
-    if (lookTo !== undefined && !(acting && safeActionOf(s.action).look)) {
+    // WHILE HIS OWN ROW SOUNDS his look is on the one the row is said to, from its first tick to its last (the
+    // lead's B1512 (3), B1520 (2), B1524 (3); src/scenes/men/saidto.ts). Nothing the game does and no wandering
+    // takes it to a thing. An action of his own that has a look keeps it; under one that takes the hands and
+    // not the head he glances at that one and goes back.
+    const saidTo = s.lineId !== null ? saidToOf(world, me, s.lineId, s.lineSince) : null;
+    if (saidTo !== null) {
+      const own = safeActionOf(s.action).look;
+      if (acting && HANDS_ACTIONS.includes(s.action)) {
+        const glance = saidTo === "table" ? null : glanceOf(T - s.lineSince, s.lineUntil - T, s.lookAt === saidTo, T - s.lookSince, s.lookSince > s.lineSince && s.lookSince > s.actionSince);
+        if (glance === "glance") look(s, saidTo, T, GLANCE_TICKS, world, ctx, k);
+        else if (glance === "back" && own) {
+          const target = own === "arg0" ? String(s.args.find((a) => typeof a === "string") ?? "pot") : own;
+          look(s, target === me ? "cards" : target, T, s.actionUntil - T, world, ctx, k);
+        }
+      } else if (!(acting && own)) {
+        const one = saidTo === "table" ? tableLookOf(world, me, s.lineSince, T - s.lineSince, s.lineUntil - s.lineSince) : saidTo;
+        if (s.lookAt !== one) look(s, one, T, s.lineUntil - T, world, ctx, k);
+        else if (s.lookUntil < s.lineUntil) s.lookUntil = s.lineUntil;
+      }
+    } else if (lookTo !== undefined && !(acting && safeActionOf(s.action).look)) {
       look(s, lookTo === me ? "cards" : lookTo, T, ticksOf(1.2 * ch.tempo, ctx), world, ctx, k);
     } else if (s.lineId !== null && s.lineId !== wasSaying && !acting) {
       // He looks at the one he speaks to.
