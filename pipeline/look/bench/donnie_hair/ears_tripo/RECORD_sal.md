@@ -117,3 +117,35 @@ With the piece each ear is one whole ear near Brandon's file. NOT MET to my eye 
 
 ## The rough piece, recut wider (sent 9:06 PM MT, before B1287 (4); NOT TAKEN, to be cut again on the thinned head)
 MEASURED on 30a2f2c9's rough (7,899 points, 14,746 triangles; 49bc8ff0's rough is another file: 8,076 / 15,100): `--goesReach 30 --onSkinFar 12`, the piece carries its own skin under the lobe. Piece 743 points / 1,304 triangles; head 7,899 -> 8,566 points, 14,746 -> 15,853 triangles, draws 5 -> 5, 3,398,036 -> 3,668,704 B. See-through from the side left 4.05 (8.70 at -35, 6.29 at 35), right 0.28; under the lobe 0 (was 29.11 / 53.75). To his surface left 0.182 / 0.350 / 10.36 (one point), right 0.144 / 0.340 / 0.697. Texels 1.672 a mm (4.15 asked: NOT MET). Picture `proofs/sal_r2_rough_with_piece_6x_30a2f2c9.jpg`, STATED: whole ears, no dark hole under either lobe; flat facets with grey smeared streaks under and behind the right lobe; dark hair slivers above and behind.
+
+# Third round (B1299 (3)): the film cut widened behind the helix (handed 10:23 PM MT; replaces 8b9b3546)
+
+Head: Sal's film of 49bc8ff0 (`sal-head.film.glb`, 9,292,112 B, sha256 86669b43...). Piece `sal_ears.film.his.npz`, 517,098 B, sha256 5288af7d085623f30c61014496301f46c66bf866f7cca669bd2d50897f3109b8; tile 2048x512 at 4.15 texels a mm.
+
+## How the width was read (MEASURED)
+Torn triangles of the built head (mixed hair and skin, or hair over his skin) by distance behind the old cut's core: his left 14-16 mm 307 of 735, 16-18 mm 148 of 463, 18-20 mm 10 of 155, then 8 of 145 or fewer a band; his right 430 of 737, 52 of 210, 11 of 149. Width taken: 18 mm on each side (`ear_cut.py --hairBack 18`, behind z -105 mm).
+
+## The road (`run_sal_round2.sh`, round 3)
+- `ear_cut.py ... --hairBack 18 --alsoGo also_go.film.s3.npz`: his surface added behind the helix 2,413.5 mm2 left (54,720 of his triangles, 48,634 his hair), 2,465.8 mm2 right (50,163 / 44,183); the cut's list 6,788 -> 10,372 head triangles left, 6,998 -> 10,345 right.
+- A MISTAKE OF MINE, found and mended before anything was handed: the second cut read `--alsoGo` from the list of an older head file; 37 / 12 of its triangles lie on the other side of this head, were written as `stays` and stayed in the head (one drew a pale spike in the left concha). `ear_cut.py` now refuses an `--alsoGo` list with a triangle on the other side; the third cut uses the list made on this head (`proofs/sal.r3.also_go.film.json`).
+- `ear_putback.py --reach 0.5 --fromCut 2`: three large nape triangles of the cut's own list (20-40 mm2 each) had no part of the piece before them from behind at the game's turn (see-through 14.04 left / 41.91 right mm2 at -29.1); a place of 2 mm2 or more now tries the cut's own triangles too. Left in: `proofs/sal.r3.putback.film.json`.
+- then as round 2: reduce 2,250 a side, cover, bake, shards drop, untwin, strip (45 rim edges, 55 points, 90 triangles).
+
+## MEASURED (trial join on 49bc8ff0's film, bound)
+| | his left | his right |
+|---|---|---|
+| see-through, nothing behind, mm2: from the side, -29.1, +29.05, -35, +35, 14, 44 | 0 at each | 0 at each |
+| the same at 74 (from behind; not a game view) | 6.57 (at y -5.1) | 0 |
+| drawn more than 3 mm deeper than his surface, from the side, inside the cut | 1.23 | 0.46 |
+| the same, the one place at the box's lower back corner below the cut | 2.41 | 5.21 |
+| strip seen, mm2: from the side / -29.1 / +29.05 | 3.75 / 10.38 / 0.55 | 26.63 / 24.62 / 4.42 |
+| every point to his surface, mean / 95th / most (mm) | 0.073 / 0.223 / 0.4 | 0.076 / 0.226 / 0.4 |
+| shards after: mixed hair and skin over the ear (triangles, mm2); were 5, 5.9 / 13, 56.4 | 1, 0.9 | 0, 0 |
+| head triangles left in standing over the piece's skin (triangles, mm2, most mm over) | 2, 22.0, 1.68 | 7, 73.5, 1.17 |
+
+Piece 2,731 points / 4,748 triangles (8b9b3546: 2,277 / 3,892); 71 points on 69 head points, read back 0.0 apart; 20,699 head triangles go, 45 of the cut stay. Head 44,750 -> 37,252 points, 67,393 -> 51,442 triangles, draws 7 -> 7, 9,292,112 -> 8,931,204 B bound (8b9b3546 gave 9,087,020), 8,850,384 B still (bar 9,500,000).
+Of the 18 triangles kept in round 2: 17 go again (left 17794, 35221, 35359, 46765; all 13 right); 13982 (left, 3.1 mm2, helix top front) is kept again. New kept from the cut's own list: left 20842, 20888, 20889, 20891 (nape, 103.9 mm2); right 17462, 17463, 17468, 17469 (under and behind the lobe) and 20687, 20704, 20705, 20722, 20723 (nape) (272.7 mm2).
+
+## The dark marks that stay (`ear_mark.py`; from the side at rest; `proofs/sal.r3.marks.film.ear{L,R}.json`, pictures `proofs/sal_r3_film_ear{L,R}_marks_49bc8ff0.jpg`, hair hidden `..._hair_hidden_...jpg`)
+MEASURED: the dark pixels of each mark traced along the still's own camera ray: none meets nothing (no hole in any mark). By mark: L-A helix top front, piece 44 / head 35 / strip 12, paint hair-coloured 73 %; L-B above the helix top, head 199 (13 from the back) / piece 59, hair 98 %; L-C under the lobe, 157 of 157 on the head's own triangles OUTSIDE the cut, paint skin (186,116,104), drawn 23-94, 12-23 % of the sky hidden: cause UNKNOWN, named to Sal's builder; L-F, L-G the line where the piece's hair meets the head's hair, hair 100 %; R-A helix top, head 63 (7 from the back) / piece 51, hair 98 %; R-B beside the helix's front edge, piece 47 / head 25, hair 100 %; R-D line in the hair, hair 100 %; R-F under the lobe, piece, skin; R-H head's own hair, hair 100 %.
+STATED from the two sheets (`proofs/sal_r3_film_ear{L,R}_6x_49bc8ff0.jpg`, looked at 10:12 PM MT): the band of torn slivers behind each helix is not there; B1299 (2)(ii) NOT MET (marks L-B, L-C, R-A, R-B, R-F, R-H are found at 6x); (iii) NOT MET at the helix's top front on both sides (L-A, R-A).

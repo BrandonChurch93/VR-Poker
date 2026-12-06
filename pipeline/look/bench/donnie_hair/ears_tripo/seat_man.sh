@@ -1,6 +1,7 @@
 #!/bin/sh
 # Stills of one file of one man for the sheets of B1184 (3): the head from the seat at 3x (at rest and by the game's own turns), each ear from the side at 6x.
 #   sh seat_man.sh <man: donnie|vince|sal> <tag> <frames key> <--file head.glb | --hisArrays folder --hisLeastY y>
+# EARVIEWS=side:0:0,toDonnie:29.05:-0.85,... gives the ear stills with the head turned as well (B1299 (2)(ii): at rest and at the game's two turns).
 # The seat (the player's eye from the man's head, in the man's own axes, m), the turns (the faces' owner's numbers, total yaw to his left and pitch down, deg),
 # the point between his eyes (his file's units) and the boxes (mm, the head mesh's frame) are each man's own. Stills go to ${ST:-/tmp/earp/st/<man>}.
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"; T=pipeline/look/bench/donnie_hair/ears_tripo; man=$1; tag=$2; key=$3; shift 3
@@ -11,5 +12,5 @@ case $man in
 esac
 OUT=${ST:-/tmp/earp/st/$man}; B=".tools/blender/blender -b --python $T/ear_seat.py --"; C="--frames ${FRAMES:-/tmp/tripo/hair/b1111/frames.json} --key $key --eye $EYE --root $ROOT --out $OUT"
 [ "${ONLY:-seat}" = seat ] && $B "$@" $C --tag $tag.seat --times 3 --seat $SEAT --views $VIEWS --box $HEAD 2>&1 | grep -a 'DONE\|Error\|rror:' | cut -c1-200
-[ "${ONLY:-earL}" = earL ] && $B "$@" $C --tag $tag.earL --times 6 --seat $SIDE --views side:0:0 --box $EL 2>&1 | grep -a 'DONE\|Error\|rror:' | cut -c1-200
-[ "${ONLY:-earR}" = earR ] && $B "$@" $C --tag $tag.earR --times 6 --seat $SIDE --mirror 1 --views side:0:0 --box $ER 2>&1 | grep -a 'DONE\|Error\|rror:' | cut -c1-200
+[ "${ONLY:-earL}" = earL ] && $B "$@" $C --tag $tag.earL --times 6 --seat $SIDE --views ${EARVIEWS:-side:0:0} --box $EL 2>&1 | grep -a 'DONE\|Error\|rror:' | cut -c1-200
+[ "${ONLY:-earR}" = earR ] && $B "$@" $C --tag $tag.earR --times 6 --seat $SIDE --mirror 1 --views ${EARVIEWS:-side:0:0} --box $ER 2>&1 | grep -a 'DONE\|Error\|rror:' | cut -c1-200

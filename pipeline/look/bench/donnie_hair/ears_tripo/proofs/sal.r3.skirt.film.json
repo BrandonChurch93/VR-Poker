@@ -1,0 +1,43 @@
+{
+ "tool": "ear_skirt.py",
+ "outMm": 1.2,
+ "downMm": 0.4,
+ "rimEdges": 294,
+ "ofThoseNotWeldedAtBothEnds": 228,
+ "seeThroughPlacesNamed": 58,
+ "edgesGivenTheStrip": 45,
+ "pointsAdded": 55,
+ "trianglesAdded": 90,
+ "pointsAfter": 2731,
+ "trianglesAfter": 4748,
+ "sides": {
+  "hisLeft": {
+   "stripPoints": 18,
+   "stripToHisSurfaceMm_mean_p95_most": [
+    0.38,
+    0.4,
+    0.4
+   ],
+   "everyPointWithTheStrip": 1346,
+   "everyPointToHisSurfaceMm_mean_p95_most": [
+    0.073,
+    0.223,
+    0.4
+   ]
+  },
+  "hisRight": {
+   "stripPoints": 37,
+   "stripToHisSurfaceMm_mean_p95_most": [
+    0.383,
+    0.4,
+    0.4
+   ],
+   "everyPointWithTheStrip": 1385,
+   "everyPointToHisSurfaceMm_mean_p95_most": [
+    0.076,
+    0.226,
+    0.4
+   ]
+  }
+ }
+}

@@ -72,3 +72,12 @@ for e in earL earR; do
   [ -n "$HIS" ] && ONLY=$e sh $T/seat_man.sh sal his sal.film --hisArrays /tmp/tripo/sal --hisLeastY ${HISY:-0.05}
 done
 echo PAIRDONE
+
+# --- ROUND 3 (B1299 (3)): the film cut widened 18 mm behind the helix; W=/tmp/earp/sal2, O=/tmp/earp/out2, H=/tmp/ears/s4 (film of 49bc8ff0)
+# python3 -B $T/ear_cut.py --his /tmp/tripo/sal --hairKept pipeline/look/bench/donnie_hair/tripo/sal.hair.kept.npz --frames /tmp/earp/sal_frames.json --out $W --zFront -75 --yLow -80 --yHigh 15 --kneeY -62 --zBack -138 --hairByHis 1 --notNearHair 3 --margin 7 --key sal.film --head $H/sal-head.film.glb --tier film --onSkin 0.3 --alsoGo $W/also_go.film.s3.npz --hairBack 18
+#   (also_go.film.s3.npz = proofs/sal.r3.also_go.film.json as arrays hisLeft, hisRight)
+# then the film lines above with: ear_reduce --triangles 2250; ear_bake --tile 2048,512; ear_putback --reach 0.5 --fromCut 2; ear_skirt --near 2.5 --out 1.2 --down 0.4;
+#   ear_slits / ear_strip_seen --yaws 0,-35,35,14,44,74,-29.1,29.05; ear_hand --out /tmp/earp/hand/sal5
+# the stills, three views an ear (rest and the game's two turns):
+#   EARVIEWS=side:0:0,toDonnie:29.05:-0.85,toVince:-29.10:-1.70 ONLY=earL sh $T/seat_man.sh sal film.piece sal.film --file $O/sal-head.film.ears.bound.glb   (and film.today --file $H/sal-head.film.glb; his --hisArrays /tmp/tripo/sal)
+#   python3 -B $T/ear_nohair.py ... ; python3 -B $T/ear_turn_sheet.py ... ; python3 -B $T/ear_mark.py <head with the piece>.glb --ears <piece>.npz --still <still>.png --json <seat json> --marks name:x:y,... --frames ... --key sal.film --eye -0.00121,0.49560,0.21145
