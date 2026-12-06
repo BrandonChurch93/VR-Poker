@@ -84,32 +84,33 @@ describe("captions by the checked word times", () => {
     console.log(seen.join("\n"));
   });
 
-  it("the two timed rows shown in two parts change part on the second part's first word", () => {
+  it("the two timed rows shown in multiple parts change part on each next part's first word", () => {
     const seen: string[] = [];
-    for (const id of ["D2.03", "D2.79"]) {
+    for (const [id, expectedParts] of [["D2.03", 3], ["D2.79", 2]] as const) {
       const t = list.items[id].timing!;
       const text = LINE.get(id)!.spoken;
       const start = 500;
       const end = start + lineTicks(id);
       const parts = captionParts(id, start, end);
       const before = captionParts(id, start, end, config, null);
-      expect(parts.length, id).toBe(2);
+      expect(parts.length, id).toBe(expectedParts);
       // The same rows and the same words in each part: only the ticks follow the file.
       expect(parts.map((p) => p.rows), id).toEqual(before.map((p) => p.rows));
-      // The timed word that opens the second part.
       let at = 0;
       const places = t.words.map((word) => {
         const i = text.indexOf(word.w, at);
         at = i + word.w.length;
         return i;
       });
-      const word = t.words[places.findIndex((i) => i >= parts[1].from)];
-      expect(text.slice(parts[1].from).startsWith(word.w), id).toBe(true);
       expect(parts[0].startTick, id).toBe(start + tickOf(t.words[0].start));
-      expect(parts[0].endTick, id).toBe(start + tickOf(word.start));
-      expect(parts[1].startTick, id).toBe(start + tickOf(word.start));
-      expect(parts[1].endTick, id).toBe(end);
-      seen.push(`${id}: part 2 opens with "${word.w}" at ${word.start} s: tick ${parts[1].startTick - start} of ${end - start} by the word, ${before[1].startTick - start} by characters`);
+      expect(parts[parts.length - 1].endTick, id).toBe(end);
+      for (let pi = 1; pi < parts.length; pi++) {
+        const word = t.words[places.findIndex((i) => i >= parts[pi].from)];
+        expect(text.slice(parts[pi].from).startsWith(word.w), `${id} part ${pi + 1}`).toBe(true);
+        expect(parts[pi - 1].endTick, `${id} part ${pi}`).toBe(start + tickOf(word.start));
+        expect(parts[pi].startTick, `${id} part ${pi + 1}`).toBe(start + tickOf(word.start));
+        seen.push(`${id}: part ${pi + 1} opens with "${word.w}" at ${word.start} s: tick ${parts[pi].startTick - start} of ${end - start} by the word, ${before[pi].startTick - start} by characters`);
+      }
     }
     console.log(seen.join("\n"));
   });
