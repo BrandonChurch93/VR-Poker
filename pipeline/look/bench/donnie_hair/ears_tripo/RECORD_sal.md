@@ -897,3 +897,26 @@ B1525 (3), triangles (`tools/fringe_reduce.py`, `donnie.r18.fringe_reduce.json`)
 (samples on each surface stand about 0.10 to 0.12 mm apart, so distances under that are not told from nought.) Budget: 35d755ed's rough file holds 13,951 triangles (head 11,891, mouth 1,628, eyeballs 216 + 216) against the cap 14,000: 49 free. The fringe in place of its 147 rows: 1,000 triangles = 853 more = 804 over the cap; 2,000 = 1,853 more = 1,804 over. Not drawn in the game; no reduced surface was bound or lit.
 
 The one step, as proposed (not made): lay the fringe's 147 rows again into a free block of the rough's pictures at 0.4 mm a texel (4 texels a groove of 1.6 mm) and bake his surface's normals and colour there: 0 triangles; about 35,500 texels (18.8 times the 1,888 there now) out of the 389,725 that no row uses; points on the block's border doubled (count not measured). What it would not bring: place. The outline, the depth at the tips and what stands in front of what (row 10144) stay as built.
+
+## ROUND 19 (B1536 (4): colour or grooves on the crown and sides at 1x; a reckoning on two stills, nothing drawn), 7:13 to 7:16 AM MT, Dec 6
+
+Head builder, 7:10 AM (STATED by him): g4 laid as head commit 30477b035e605e7acf2e0e0ade49e85deb81f723 (rough sha256 d7c1c074…); SEEN by him at 6x rest: a pale band with a stepped inner edge still stands on the blade, in another place. B1536 (2): no patch for the tips' marks; place stays as built and is named open against his file.
+
+`tools/hair_gain_reckon.py` on the stills of round 18 (bound rough of 35d755ed, e52c5d67; his file; tree 4bd5686b), `donnie.r19.hair_gain_reckon.game{1x,3x}.json`. Crown and sides = px where one of the 2,581 hair rows outside the fringe window is nearest the camera. MEASURED, px over 30 off his file there:
+
+| | 1x rest | 1x toPlayer | 3x rest | 3x toPlayer |
+|---|---|---|---|---|
+| px of the crown and sides | 37,217 | 21,279 | 595,153 | 507,397 |
+| rough mean rgb | 44.4, 23.7, 26.0 | 53.4, 28.2, 27.2 | 46.7, 23.8, 26.8 | 42.6, 21.1, 24.2 |
+| his mean rgb | 52.2, 23.5, 19.4 | 65.9, 30.8, 23.6 | 55.9, 25.0, 20.3 | 57.9, 25.6, 20.8 |
+| over 30 as drawn | 13,190 | 7,372 | 281,939 | 220,065 |
+| after one gain for the three channels, stored values (the gain) | 13,360 (1.011) | 7,571 (1.106) | 284,352 (1.039) | 227,463 (1.187) |
+| after one gain a channel, stored values (this makes the mean his) | 13,397 | 8,393 | 263,944 | 213,070 |
+| after one gain for the three channels, linear light | 13,422 | 7,549 | 286,676 | 230,673 |
+| after one gain a channel, linear light | 12,342 | 6,747 | 263,843 | 207,782 |
+| both stills averaged over 3.2 mm (two grooves), as drawn | 10,363 | 6,180 | 218,137 | 177,094 |
+| the same after one gain a channel | 10,711 | 6,774 | 201,226 | 160,957 |
+
+So at 1x the mean colour takes off between none and 8 in 100 of the count (four ways of reckoning; two of them raise it), and 79 (rest) and 84 (toPlayer) in 100 of the px over 30 stay when both stills are averaged over two grooves: most of the count at 1x is light and dark broader than the grooves. px a mm at the head's centre: 0.858 (1x rest), 1.041 (1x toPlayer), 5.625 / 5.64 (3x). One groove of his (1.6 mm) is 1.4 to 1.7 px at 1x.
+OWN ERROR, round 18 and Report 60: I wrote as SEEN that his crown and sides "show grooves" at 1x. At 1.4 to 1.7 px a groove a single groove cannot be told at 1x; what the sheet shows there are strands several grooves wide. The line should read "strands".
+Texels the crown's and sides' rows would need at 0.8 mm a texel: 224,524.7 mm2 / 0.64 = 350,820, against 389,725 under no row (they hold 111,570 now, at about 1.42 mm a texel). With the fringe's 35,509 at 0.4 mm: 386,329 of 389,725, which leaves 3,396 and no room for borders between blocks, unless the 113,458 texels the hair holds now are given back. At 1x a texel of 0.8 mm is 0.69 to 0.83 px, and of 0.4 mm 0.34 to 0.42 px.

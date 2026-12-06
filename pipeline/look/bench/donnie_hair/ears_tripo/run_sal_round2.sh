@@ -261,3 +261,5 @@ echo PAIRDONE
 # python3 -B ../tools/tip_radius.py --head /tmp/ears/d4/donnie-head.rough.glb --json proofs/donnie.r18.tip_radius.json --sheet proofs/donnie.r18.tip_radius.jpg
 # python3 -B ../tools/fringe_reduce.py cut --out /tmp/earp/fr/fringe_his.npz ; .tools/blender/blender -b --python pipeline/look/bench/donnie_hair/tools/fringe_reduce.py -- reduce --cut /tmp/earp/fr/fringe_his.npz --counts 250,500,1000,2000,4000,8000 --out /tmp/earp/fr/fringe_low
 # python3 -B ../tools/fringe_reduce.py read --cut /tmp/earp/fr/fringe_his.npz --low /tmp/earp/fr/fringe_low --counts 250,500,1000,2000,4000,8000 --rough /tmp/ears/d4/donnie-head.rough.glb --json proofs/donnie.r18.fringe_reduce.json
+# ROUND 19
+# python3 -B ../tools/hair_gain_reckon.py --dir /tmp/earp/g3/x1 --name bound --head /tmp/ears/d4/donnie-head.rough.glb --json proofs/donnie.r19.hair_gain_reckon.game1x.json ; the same on x3 -> game3x.json
