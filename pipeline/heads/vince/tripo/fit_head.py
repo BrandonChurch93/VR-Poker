@@ -26,6 +26,8 @@ from scipy.sparse.csgraph import connected_components
 from scipy import ndimage
 from scipy.interpolate import RBFInterpolator
 import xatlas
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import neck_column
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = json.load(open(os.path.join(HERE, "tripo.json")))
@@ -289,9 +291,46 @@ SKIN_RGB = np.median(col_ring, axis=0)
 REC["neck"] = {"how": "the neck's colour is taken from the file's own skin %g to %g mm above the cut, by the angle round the neck (middle colour of the %d nearest places, evened over %g points of the ring); the band under %g mm over the cut is drawn toward it too"
                % (K["neckColourFromM"][0] * 1e3, K["neckColourFromM"][1] * 1e3, K["neckColourNearest"], K["neckColourEvenPoints"], K["neckColourFromM"][0] * 1e3),
                "ringRgbLowestHighest": [[round(float(x)) for x in col_ring.min(0)], [round(float(x)) for x in col_ring.max(0)]], "stillHeadNeckRgb": [203, 120, 111]}
+# the same column laid anew, ended inside the body's collar (lead's B1296 (2)): the press still takes the head onto the
+# old column, so no point over the cut moves; the points it laid on the column are then carried to the new one by their
+# place on the old (row and place round the ring), and the pictures are drawn from the new one's places
+NCOL = T["neck"]["column"]; BODY_NECK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "body_neck.json")))
+ring_o = neck_column.ring_order(low_r, T["neck"]["ringMiddleXZM"], T["neck"]["ringHalfXZM"])
+top_d, low_d = neck_column.dense_ring(top_r, low_r, ring_o, NCOL["between"])
+col_P, col_N, col_C, col_run, _, col_rec = neck_column.column(top_d, H_, Kh, above, Ch, BODY_NECK, NCOL, rows)
+ring_d, _ = neck_column.dense_ring(col_ring, col_ring, ring_o, NCOL["between"])
+_w = np.clip(col_run / NCOL["colourBlendM"], 0, 1)[:, :, None] ** 2
+col_C = ring_d[None] * (1 - _w) + col_C * _w
+REC["neck"]["column"] = col_rec | {"body": BODY_NECK["body"], "bodyFromCommit": BODY_NECK["bodyFromCommit"]}
+lap("the neck's column laid anew: " + json.dumps(col_rec))
+
+
+def to_new_column(Q):
+    """which points lie on the old column, and where each goes on the new: by its share of the way down its own line of the old
+    column and of the next line round the ring"""
+    n_ = len(top_d); _, j0 = cKDTree(np.vstack([(top_d * (1 - t_) + low_d * t_) for t_ in np.linspace(0, 1, 2 * rows)])).query(Q); j0 = j0 % n_
+    best = None
+    for dj in (-1, 0, 1):
+        j = (j0 + dj) % n_; ab = low_d[j] - top_d[j]; t_ = np.clip(((Q - top_d[j]) * ab).sum(1) / (ab * ab).sum(1), 0, 1)
+        dist = np.linalg.norm(Q - (top_d[j] + ab * t_[:, None]), axis=1)
+        best = (dist[None], t_[None], j[None]) if best is None else tuple(np.r_[a_, b_[None]] for a_, b_ in zip(best, (dist, t_, j)))
+    dist, t_, j = best                                                  # the line it is nearest, and the nearer of that line's two neighbours
+    # on the column: under the cut on its line (not at the line's top end), and no nearer his surface than the line
+    on = (t_[1] > 0) & (dist[1] < NCOL["onColumnWithinM"]) & (dist[1] < tree_all.query(Q)[0] + NCOL["onColumnOverHisM"])
+    side = np.where(dist[0] <= dist[2], 0, 2); ar = np.arange(len(Q))
+    d0, d1 = dist[1], dist[side, ar]; f = d0 / np.maximum(d0 + d1, 1e-12)
+
+    def at(jj, tt):
+        g = tt * (rows - 1); i0 = np.minimum(np.floor(g).astype(int), rows - 2); v = (g - i0)[:, None]
+        return col_P[i0, jj] * (1 - v) + col_P[i0 + 1, jj] * v
+    return on, at(j[1], t_[1]) * (1 - f)[:, None] + at(j[side, ar], t_[side, ar]) * f[:, None]
+
+
+A_P2 = np.vstack([H_, col_P.reshape(-1, 3)]); A_N2 = np.vstack([Nh, col_N.reshape(-1, 3)])
 # everything his: the surface and the neck
 A_P = np.vstack([H_, neck_P]); A_N = np.vstack([Nh, neck_N]); A_C = np.vstack([C_all, neck_C]); A_K = np.r_[Kh, np.ones(len(neck_P), dtype=np.int8)]
 tree_A = cKDTree(A_P)
+A_C2 = np.vstack([C_all, col_C.reshape(-1, 3)]); tree_A2 = cKDTree(A_P2)   # for the pictures: his surface and the new column
 not_eye = np.where(A_K != 5)[0]; tree_ne = cKDTree(A_P[not_eye])
 # his skin's places that are not his painted lashes' dark: no darker than eyeOpeningSeen.notDarkerThanShareOfSkin of the neck ring's middle colour
 fair_skin = np.where((A_K == 1) & (A_C @ np.array([0.2126, 0.7152, 0.0722]) > K["eyeOpeningSeen"]["notDarkerThanShareOfSkin"] * float(SKIN_RGB @ np.array([0.2126, 0.7152, 0.0722]))))[0]; tree_fair = cKDTree(A_P[fair_skin])
@@ -1575,8 +1614,8 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         tv = slot[ind[t_]]                                              # the three points of each texel's triangle
         place = (pos[tv] * wc[:, :, None]).sum(1); n_ = len(place)
         stv = st[src_of[tv]]; hidden = np.isin(stv, (1, 2)).any(1)      # texels in the eye openings or behind the lips
-        _, near = tree_A.query(place, workers=-1)
-        cls = np.zeros(n_, dtype=np.int8); cls[(A_K[near] == 5) | hidden] = 1
+        _, near = tree_A2.query(place, workers=-1)
+        cls = np.zeros(n_, dtype=np.int8); cls[(near < nH) & (A_K[np.minimum(near, nH - 1)] == 5) | hidden] = 1
         # skin in an eye opening that keeps room takes his skin's places that are not his painted lashes' dark (MEASURED:
         # from all his skin's places it took that dark, a near black patch of 3 by 4 mm at each inner corner)
         cls[(stv == 1).any(1)] = 2
@@ -1590,8 +1629,8 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
                 near[i_] = trees[c_][1][trees[c_][0].query(place[i_], workers=-1)[1]]
             nk_ = near[i_] >= nH                                        # the neck under the cut: places with no triangle of his
             if nk_.any():
-                j_ = i_[nk_]; d3, n3 = tree_A.query(place[j_], k=3, workers=-1); w3 = 1.0 / np.maximum(d3, 1e-7); w3 /= w3.sum(1, keepdims=True)
-                col[j_] = (A_C[n3] * w3[:, :, None]).sum(1); want[j_] = unit((A_N[n3] * w3[:, :, None]).sum(1)); rgh[j_] = HIS_SKIN_ROUGH; met[j_] = HIS_SKIN_METAL; dist[j_] = d3[:, 0]; n_neck += len(j_)
+                j_ = i_[nk_]; d3, n3 = tree_A2.query(place[j_], k=3, workers=-1); w3 = 1.0 / np.maximum(d3, 1e-7); w3 /= w3.sum(1, keepdims=True)
+                col[j_] = (A_C2[n3] * w3[:, :, None]).sum(1); want[j_] = unit((A_N2[n3] * w3[:, :, None]).sum(1)); rgh[j_] = HIS_SKIN_ROUGH; met[j_] = HIS_SKIN_METAL; dist[j_] = d3[:, 0]; n_neck += len(j_)
                 i_ = i_[~nk_]
             if not len(i_):
                 continue
@@ -1838,6 +1877,12 @@ for name, Hd in (("film", film), ("rough", rough)):
     if os.environ.get("ONLY_TIER", name) != name:                       # a trial, never a proof
         continue
     Y, J, out_kind, tg, rec = lay(Hd, name)
+    # the points the press laid on the old column go to the new one (no point over the cut is among them)
+    on_col = np.where((Hd["part"] == 0) & (Y[:, 1] < top_d[:, 1].max() + 0.005))[0]
+    on_, new_ = to_new_column(Y[on_col]); on_col, new_ = on_col[on_], new_[on_]
+    was_ = Y[on_col].copy(); Y[on_col] = new_
+    rec["column"] = {"pointsCarriedToTheNewColumn": int(len(on_col)), "movedMmMost": round(float(np.linalg.norm(Y[on_col] - was_, axis=1).max()) * 1e3, 2), "lowestYMm": round(float(Y[on_col][:, 1].min()) * 1e3, 2)}
+    lap(f"{name} column: " + json.dumps(rec["column"]))
     if CACHE:
         np.savez(os.path.join(CACHE, f"laid_{name}.npz"), X=Hd["X"], Y=Y, tri=Hd["tri"], part=Hd["part"], st=Hd["st"], P=Hd["P"])
     if os.environ.get("ONLY_LAY"):

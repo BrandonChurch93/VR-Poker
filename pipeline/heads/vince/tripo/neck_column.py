@@ -1,0 +1,161 @@
+"""The head's own neck under his cut, ended inside the body's collar (lead's B1296 (2)).
+
+The fit used to hang a straight column from his cut to the old head's ring at y -0.244, 62 to 68 mm under the collar's
+top edge, coloured by the angle round the neck alone. This lays the same column's places anew, in the head mesh's own
+frame about the upright line through the head bone, from what body_neck.json holds of the body:
+
+  where the cut stands over the collar's top edge or inside its wall, a place of the cut runs down a curve that leaves
+  along his own surface's line and ends `underTopM` under the collar's top edge, `stubClearM` outside the body's pale
+  stub and never nearer than `wallClearM` to the collar's wall;
+  where the cut stands UNDER the top edge and OUTSIDE the wall (his under-chin's rear edge, in front of the body's
+  collar), the column is only a level lip from the cut toward the wall that stops `lipClearM` short of it (where the cut itself stands nearer the
+  wall than that, `lipLeastM` of lip turned away from the wall): it never
+  enters the collar there, so nothing of it passes through the wall;
+  between the two, within `webM` along the cut of a place of the second kind, a column stops `rimOverM` over the top
+  edge: the sheet climbs out of the collar over its rim without touching it.
+
+Colours: his own skin's, from `colourFromM` to `colourToM` above the cut in the same sector, taken back and forth
+(mirrored about the cut) by the distance run down the column, so the neck carries his skin's own mottling in both
+directions and not one colour a sector.
+"""
+import numpy as np
+from scipy import ndimage
+from scipy.spatial import cKDTree
+
+
+def _unit(v):
+    return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-12)
+
+
+class Body:
+    def __init__(self, t):
+        self.ax = np.array(t["axisXZM"], dtype=np.float64); self.ang = np.array(t["angleDeg"], dtype=np.float64)
+        self.step = float(self.ang[1] - self.ang[0])
+        self.top_hi = np.array(t["collarTopYHighestM"]); self.top_lo = np.array(t["collarTopYLowestM"])
+        f = lambda A: np.array([[np.nan if v is None else v for v in row] for row in A], dtype=np.float64)
+        self.wl = np.array(t["wallLevelsYM"]); self.w_least = self._fill(f(t["wallRadiusLeastM"])); self.w_most = self._fill(f(t["wallRadiusMostM"]))
+        self.sl = np.array(t["stubLevelsYM"]); self.stub = self._fill(f(t["stubRadiusMostM"]))
+
+    @staticmethod
+    def _fill(A):
+        """a level over the top edge takes the first level's number under it (the wall leans outward going down)"""
+        A = A.copy()
+        for r in A:
+            ok = np.where(np.isfinite(r))[0]
+            r[:ok[0]] = r[ok[0]]; r[ok[-1] + 1:] = r[ok[-1]]
+            bad = ~np.isfinite(r)
+            if bad.any():
+                r[bad] = np.interp(np.where(bad)[0], np.where(~bad)[0], r[~bad])
+        return A
+
+    def _at(self, th):
+        f = ((np.asarray(th) - self.ang[0]) / self.step) % len(self.ang); i0 = np.floor(f).astype(int) % len(self.ang); return i0, (i0 + 1) % len(self.ang), f - np.floor(f)
+
+    def by_angle(self, A, th):
+        i0, i1, w = self._at(th); return A[i0] * (1 - w) + A[i1] * w
+
+    def by_angle_level(self, A, levels, th, y):
+        i0, i1, w = self._at(th)
+        g = np.clip((levels[0] - np.asarray(y)) / (levels[0] - levels[-1]) * (len(levels) - 1), 0, len(levels) - 1)
+        j0 = np.floor(g).astype(int); j1 = np.minimum(j0 + 1, len(levels) - 1); v = g - j0
+        return (A[i0, j0] * (1 - v) + A[i0, j1] * v) * (1 - w) + (A[i1, j0] * (1 - v) + A[i1, j1] * v) * w
+
+
+def ring_order(low_r, middle, half):
+    """the cut's places in the order round the ring: by the angle still_head.py gave each on the old head's ring"""
+    a = np.arctan2((low_r[:, 0] - middle[0]) / half[0], (low_r[:, 2] - middle[1]) / half[1])
+    return np.argsort(a, kind="stable")
+
+
+def dense_ring(top_r, low_r, order, between):
+    """`between` places for every one of the ring, straight between neighbours: the cut's line and the old ring's"""
+    t, l = top_r[order], low_r[order]; f = (np.arange(between) / between)[None, :, None]
+    td = (t[:, None] * (1 - f) + np.roll(t, -1, axis=0)[:, None] * f).reshape(-1, 3)
+    ld = (l[:, None] * (1 - f) + np.roll(l, -1, axis=0)[:, None] * f).reshape(-1, 3)
+    return td, ld
+
+
+def column(top_d, H, Kh, above, Ch, body, cfg, rows):
+    """places (rows, n, 3), facings, colours of the new column hung from the dense cut line top_d; and what was done"""
+    B = Body(body); n = len(top_d); ax = B.ax
+    d = np.c_[top_d[:, 0] - ax[0], top_d[:, 2] - ax[1]]; r0 = np.linalg.norm(d, axis=1); u = d / r0[:, None]; y0 = top_d[:, 1]
+    th = np.degrees(np.arctan2(d[:, 0], d[:, 1]))
+    top_hi, top_lo = B.by_angle(B.top_hi, th), B.by_angle(B.top_lo, th)
+    w_least0 = B.by_angle_level(B.w_least, B.wl, th, y0); w_most0 = B.by_angle_level(B.w_most, B.wl, th, y0)
+    over = y0 >= top_hi + cfg["rimOverM"]
+    out = ~over & (r0 > w_least0 - cfg["wallClearM"])                   # under the top edge and not inside the wall
+    # arc along the cut to the nearest place of that kind
+    seg = np.linalg.norm(np.roll(top_d, -1, axis=0) - top_d, axis=1); far = np.full(n, np.inf)
+    if out.any():
+        s = np.r_[0, np.cumsum(seg)[:-1]]; total = seg.sum(); so = s[out]
+        dd = np.abs(s[:, None] - so[None]); far = np.minimum(dd, total - dd).min(1)
+    web = ~out & (far < cfg["webM"])
+    dive = ~out & ~web
+    # his surface's own line at the cut, in each place's upright half plane: from his skin a little over the cut to the cut
+    skin = np.where((Kh == 1) & (above > cfg["lineFromM"][0]) & (above < cfg["lineFromM"][1]))[0]
+    _, nb = cKDTree(H[skin]).query(top_d, k=cfg["lineNearest"])
+    c = H[skin][nb].mean(1); cr = ((c[:, [0, 2]] - ax[None]) * u).sum(1)
+    t0 = np.c_[r0 - cr, y0 - c[:, 1]]
+    t0 = ndimage.gaussian_filter1d(t0, cfg["lineEvenPlaces"], axis=0, mode="wrap"); t0 = _unit(t0)
+    t0[:, 1] = np.minimum(t0[:, 1], -cfg["lineLeastDown"]); t0 = _unit(t0)
+    yf = top_lo - cfg["underTopM"]; rf = B.by_angle_level(B.stub, B.sl, th, yf) + cfg["stubClearM"]
+    rf = ndimage.gaussian_filter1d(rf, cfg["footEvenPlaces"], mode="wrap"); yf = ndimage.gaussian_filter1d(yf, cfg["footEvenPlaces"], mode="wrap")
+    R = np.zeros((rows, n)); Y = np.zeros((rows, n)); fine = np.linspace(0, 1, 4 * rows)
+    h00 = 2 * fine ** 3 - 3 * fine ** 2 + 1; h10 = fine ** 3 - 2 * fine ** 2 + fine; h01 = -2 * fine ** 3 + 3 * fine ** 2; h11 = fine ** 3 - fine ** 2
+    tt = np.linspace(0, 1, rows)
+    for j in range(n):
+        if out[j]:
+            near = w_most0[j] + cfg["lipClearM"]                           # no nearer the wall than this
+            # room for a lip: toward the wall, lipMostM at most; none: lipLeastM AWAY from the wall, under his own surface
+            end = max(near, r0[j] - cfg["lipMostM"]) if r0[j] - cfg["lipLeastM"] > near else r0[j] + cfg["lipLeastM"]
+            R[:, j] = r0[j] + (end - r0[j]) * tt; Y[:, j] = y0[j]
+            continue
+        p0 = np.array([r0[j], y0[j]]); p1 = np.array([rf[j], yf[j]]); L = np.linalg.norm(p1 - p0)
+        d1 = _unit(_unit(p1 - p0) + np.array([0.0, -1.0]) * cfg["footDown"])
+        q = h00[:, None] * p0 + h10[:, None] * t0[j] * L * cfg["lineReach"] + h01[:, None] * p1 + h11[:, None] * d1 * L * cfg["lineReach"]
+        q[:, 1] = np.minimum.accumulate(q[:, 1])                            # never back up
+        # under the level a rim's clearance over the top edge: inside the wall by wallClearM; and outside the stub
+        low = q[:, 1] < top_hi[j] + cfg["rimOverM"]
+        wl_ = B.by_angle_level(B.w_least, B.wl, np.full(len(q), th[j]), q[:, 1]) - cfg["wallClearM"]
+        q[low, 0] = np.minimum(q[low, 0], wl_[low])
+        st_ = B.by_angle_level(B.stub, B.sl, np.full(len(q), th[j]), q[:, 1]) + cfg["stubLeastM"]
+        deep = q[:, 1] < y0[j] - cfg["stubFromUnderCutM"]
+        q[deep, 0] = np.maximum(q[deep, 0], np.minimum(st_[deep], wl_[deep]))
+        if web[j]:                                                          # stops a rim's clearance over the top edge
+            stop = max(top_hi[j] + cfg["rimOverM"], yf[j]); keep = q[:, 1] >= stop
+            if keep.sum() < 2:
+                q = np.stack([p0, p0 + np.array([-cfg["lipLeastM"], 0.0])])
+            else:
+                q = q[keep]
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
+        if s[-1] < 1e-9:
+            q = np.stack([p0, p0 + np.array([-cfg["lipLeastM"], 0.0])]); s = np.array([0.0, cfg["lipLeastM"]])
+        R[:, j] = np.interp(tt * s[-1], s, q[:, 0]); Y[:, j] = np.interp(tt * s[-1], s, q[:, 1])
+    P = np.stack([ax[0] + R * u[None, :, 0], Y, ax[1] + R * u[None, :, 1]], axis=2)
+    P[0] = top_d
+    # how far each place has run down its column
+    run = np.r_[np.zeros((1, n)), np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=2), axis=0)]
+    # facings: across the sheet, outward (away from the upright line; a level lip faces down)
+    di = np.gradient(P, axis=0); dj = (np.roll(P, -1, axis=1) - np.roll(P, 1, axis=1))
+    N = np.cross(dj, di); rad3 = np.stack([np.broadcast_to(u[None, :, 0], R.shape), np.zeros_like(R), np.broadcast_to(u[None, :, 1], R.shape)], axis=2)
+    side = np.sign((_unit(N) * rad3).sum(2)[:, dive].mean()) if dive.any() else 1.0
+    N = _unit(N * side); bad = ~np.isfinite(N).all(2) | (np.linalg.norm(N, axis=2) < 0.5)
+    N[bad] = rad3[bad]
+    for _ in range(cfg["facingEvenings"]):
+        N = _unit(N + 0.25 * (np.roll(N, 1, axis=1) + np.roll(N, -1, axis=1) + np.r_[N[:1], N[:-1]] + np.r_[N[1:], N[-1:]]))
+    # colours: his skin's over the cut in the same sector, mirrored about the cut by the run
+    cf, ct = cfg["colourFromM"], cfg["colourToM"]
+    band = np.where((Kh == 1) & (above > cf - 0.001) & (above < ct + 0.001))[0]
+    hb = H[band]; hd = np.c_[hb[:, 0] - ax[0], hb[:, 2] - ax[1]]; hth = np.arctan2(hd[:, 0], hd[:, 1]); arm = cfg["colourArmM"]
+    # a place of his skin by its sector (as a point on a circle of colourArmM, so the ring closes) and its height over the cut
+    tree = cKDTree(np.c_[arm * np.sin(hth), arm * np.cos(hth), above[band]])
+    span = ct - cf; ph = (run / span) % 2.0; up = cf + span * np.where(ph > 1, 2 - ph, ph)
+    thr = np.radians(th)[None, :].repeat(rows, 0)
+    _, nb = tree.query(np.c_[arm * np.sin(thr).ravel(), arm * np.cos(thr).ravel(), up.ravel()], k=cfg["colourNearest"])
+    C = Ch[band][nb].mean(1).reshape(rows, n, 3)
+    rec = {"places": int(rows * n), "placesRoundTheCut": int(n),
+           "cutPlacesUnderTheTopEdgeAndNotInsideTheWall": int(out.sum()), "cutPlacesStoppedOverTheRim": int(web.sum()), "cutPlacesRunInsideTheCollar": int(dive.sum()),
+           "runMmLeastMost": [round(float(run[-1].min()) * 1e3, 2), round(float(run[-1].max()) * 1e3, 2)],
+           "footYMm": [round(float(Y[-1][dive].min()) * 1e3, 1), round(float(Y[-1][dive].max()) * 1e3, 1)] if dive.any() else None,
+           "footRadiusMm": [round(float(R[-1][dive].min()) * 1e3, 1), round(float(R[-1][dive].max()) * 1e3, 1)] if dive.any() else None}
+    return P, N, C, run, {"out": out, "web": web, "dive": dive}, rec
