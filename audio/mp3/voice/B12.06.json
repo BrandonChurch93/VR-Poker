@@ -1,0 +1,262 @@
+{
+ "id": "B12.06",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.B12.m01",
+ "take": "rest.B12.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[torn, changing every word] Pal, don't... do it. No, don't.",
+ "scene": {
+  "file": "audio/voice/source/rest.B12.m01.take1.wav",
+  "start": 6.91,
+  "end": 11.04
+ },
+ "seconds": 4.13,
+ "words": {
+  "start": 0.131,
+  "end": 4.291
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "P",
+   "start": 0.03,
+   "end": 0.133
+  },
+  {
+   "c": "a",
+   "start": 0.133,
+   "end": 0.267
+  },
+  {
+   "c": "l",
+   "start": 0.267,
+   "end": 0.4
+  },
+  {
+   "c": ",",
+   "start": 0.4,
+   "end": 0.4
+  },
+  {
+   "c": " ",
+   "start": 0.4,
+   "end": 1.02
+  },
+  {
+   "c": "d",
+   "start": 1.02,
+   "end": 1.11
+  },
+  {
+   "c": "o",
+   "start": 1.11,
+   "end": 1.2
+  },
+  {
+   "c": "n",
+   "start": 1.2,
+   "end": 1.29
+  },
+  {
+   "c": "'",
+   "start": 1.29,
+   "end": 1.29
+  },
+  {
+   "c": "t",
+   "start": 1.29,
+   "end": 1.38
+  },
+  {
+   "c": ".",
+   "start": 1.38,
+   "end": 1.38
+  },
+  {
+   "c": ".",
+   "start": 1.38,
+   "end": 1.38
+  },
+  {
+   "c": ".",
+   "start": 1.38,
+   "end": 1.38
+  },
+  {
+   "c": " ",
+   "start": 1.38,
+   "end": 1.38
+  },
+  {
+   "c": "d",
+   "start": 1.38,
+   "end": 1.74
+  },
+  {
+   "c": "o",
+   "start": 1.74,
+   "end": 2.1
+  },
+  {
+   "c": " ",
+   "start": 2.1,
+   "end": 2.1
+  },
+  {
+   "c": "i",
+   "start": 2.1,
+   "end": 2.24
+  },
+  {
+   "c": "t",
+   "start": 2.24,
+   "end": 2.38
+  },
+  {
+   "c": ".",
+   "start": 2.38,
+   "end": 2.38
+  },
+  {
+   "c": " ",
+   "start": 2.38,
+   "end": 2.82
+  },
+  {
+   "c": "N",
+   "start": 2.82,
+   "end": 2.96
+  },
+  {
+   "c": "o",
+   "start": 2.96,
+   "end": 3.1
+  },
+  {
+   "c": ",",
+   "start": 3.1,
+   "end": 3.1
+  },
+  {
+   "c": " ",
+   "start": 3.1,
+   "end": 3.44
+  },
+  {
+   "c": "d",
+   "start": 3.44,
+   "end": 3.555
+  },
+  {
+   "c": "o",
+   "start": 3.555,
+   "end": 3.67
+  },
+  {
+   "c": "n",
+   "start": 3.67,
+   "end": 3.785
+  },
+  {
+   "c": "'",
+   "start": 3.785,
+   "end": 3.785
+  },
+  {
+   "c": "t",
+   "start": 3.785,
+   "end": 3.9
+  },
+  {
+   "c": ".",
+   "start": 3.9,
+   "end": 3.9
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pal,",
+   "start": 0.03,
+   "end": 0.4
+  },
+  {
+   "w": "don't...",
+   "start": 1.02,
+   "end": 1.38
+  },
+  {
+   "w": "do",
+   "start": 1.38,
+   "end": 2.1
+  },
+  {
+   "w": "it.",
+   "start": 2.1,
+   "end": 2.38
+  },
+  {
+   "w": "No,",
+   "start": 2.82,
+   "end": 3.1
+  },
+  {
+   "w": "don't.",
+   "start": 3.44,
+   "end": 3.9
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"Pal,\" (score 0.021, at 0.1 to 0.381 s): its own score for the word is under 0.1; its 6 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "6ede3bb599e4c309",
+  "sound": {
+   "from": 0.03,
+   "to": 4.01
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "do",
+    "by": 0.591,
+    "timing": 1.971,
+    "tool": 1.38
+   },
+   "end": {
+    "w": "No,",
+    "by": 0.071,
+    "timing": 3.171,
+    "tool": 3.1
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "Pal,",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

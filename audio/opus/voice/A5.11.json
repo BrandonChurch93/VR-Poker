@@ -1,0 +1,103 @@
+{
+ "id": "A5.11",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A5.11",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.11.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, gives nothing away] I'm good.",
+ "scene": {
+  "file": "audio/voice/source/A5.11.take1.wav",
+  "start": 0.15,
+  "end": 1.06
+ },
+ "seconds": 0.91,
+ "words": {
+  "start": 0.09,
+  "end": 0.97
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.09
+  },
+  {
+   "c": "I",
+   "start": 0.09,
+   "end": 0.13
+  },
+  {
+   "c": "'",
+   "start": 0.13,
+   "end": 0.15
+  },
+  {
+   "c": "m",
+   "start": 0.15,
+   "end": 0.17
+  },
+  {
+   "c": " ",
+   "start": 0.17,
+   "end": 0.25
+  },
+  {
+   "c": "g",
+   "start": 0.25,
+   "end": 0.33
+  },
+  {
+   "c": "o",
+   "start": 0.33,
+   "end": 0.41
+  },
+  {
+   "c": "o",
+   "start": 0.41,
+   "end": 0.49
+  },
+  {
+   "c": "d",
+   "start": 0.49,
+   "end": 0.57
+  },
+  {
+   "c": ".",
+   "start": 0.57,
+   "end": 0.97
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'm",
+   "start": 0.09,
+   "end": 0.17
+  },
+  {
+   "w": "good.",
+   "start": 0.25,
+   "end": 0.57
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "86303d1736839454",
+  "sound": {
+   "from": 0.03,
+   "to": 0.79
+  },
+  "firstWordAfterSound": 0.06
+ }
+}

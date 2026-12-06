@@ -1,0 +1,282 @@
+{
+ "id": "B11.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B11.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B11.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[needling, friendly] You got somewhere to be, new guy?",
+ "scene": {
+  "file": "audio/voice/source/B11.05.take1.wav",
+  "start": 0.08,
+  "end": 2.12
+ },
+ "seconds": 2.04,
+ "words": {
+  "start": 0,
+  "end": 2.08
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "Y",
+   "start": 0.03,
+   "end": 0.06
+  },
+  {
+   "c": "o",
+   "start": 0.06,
+   "end": 0.12
+  },
+  {
+   "c": "u",
+   "start": 0.12,
+   "end": 0.18
+  },
+  {
+   "c": " ",
+   "start": 0.18,
+   "end": 0.18
+  },
+  {
+   "c": "g",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "c": "o",
+   "start": 0.24,
+   "end": 0.3
+  },
+  {
+   "c": "t",
+   "start": 0.3,
+   "end": 0.36
+  },
+  {
+   "c": " ",
+   "start": 0.36,
+   "end": 0.36
+  },
+  {
+   "c": "s",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "c": "o",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "c": "m",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "c": "e",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "c": "w",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "c": "h",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "c": "e",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "c": "r",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "c": "e",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "c": " ",
+   "start": 0.72,
+   "end": 0.72
+  },
+  {
+   "c": "t",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "c": "o",
+   "start": 0.84,
+   "end": 0.96
+  },
+  {
+   "c": " ",
+   "start": 0.96,
+   "end": 0.96
+  },
+  {
+   "c": "b",
+   "start": 0.96,
+   "end": 1.09
+  },
+  {
+   "c": "e",
+   "start": 1.09,
+   "end": 1.22
+  },
+  {
+   "c": ",",
+   "start": 1.22,
+   "end": 1.22
+  },
+  {
+   "c": " ",
+   "start": 1.22,
+   "end": 1.36
+  },
+  {
+   "c": "n",
+   "start": 1.36,
+   "end": 1.38
+  },
+  {
+   "c": "e",
+   "start": 1.38,
+   "end": 1.4
+  },
+  {
+   "c": "w",
+   "start": 1.4,
+   "end": 1.42
+  },
+  {
+   "c": " ",
+   "start": 1.42,
+   "end": 1.42
+  },
+  {
+   "c": "g",
+   "start": 1.42,
+   "end": 1.513
+  },
+  {
+   "c": "u",
+   "start": 1.513,
+   "end": 1.607
+  },
+  {
+   "c": "y",
+   "start": 1.607,
+   "end": 1.7
+  },
+  {
+   "c": "?",
+   "start": 1.7,
+   "end": 1.7
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You",
+   "start": 0.03,
+   "end": 0.18
+  },
+  {
+   "w": "got",
+   "start": 0.18,
+   "end": 0.36
+  },
+  {
+   "w": "somewhere",
+   "start": 0.36,
+   "end": 0.72
+  },
+  {
+   "w": "to",
+   "start": 0.72,
+   "end": 0.96
+  },
+  {
+   "w": "be,",
+   "start": 0.96,
+   "end": 1.22
+  },
+  {
+   "w": "new",
+   "start": 1.36,
+   "end": 1.42
+  },
+  {
+   "w": "guy?",
+   "start": 1.42,
+   "end": 1.7
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"guy?\" (score 0.001, at 1.818 to 1.878 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "c366b64f6c12c399",
+  "sound": {
+   "from": 0.03,
+   "to": 1.92
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "to",
+    "by": 0.16,
+    "timing": 0.88,
+    "tool": 0.72
+   },
+   "end": {
+    "w": "guy?",
+    "by": 0.14,
+    "timing": 1.84,
+    "tool": 1.7
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "You"
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "You",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

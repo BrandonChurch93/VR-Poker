@@ -1,0 +1,221 @@
+{
+ "id": "A13.08b",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.A13.m03",
+ "take": "rest.A13.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[dry, playing along] Go ahead. He never listens.",
+ "scene": {
+  "file": "audio/voice/source/rest.A13.m03.take1.wav",
+  "start": 2.09,
+  "end": 4.56
+ },
+ "seconds": 2.47,
+ "words": {
+  "start": 0.152,
+  "end": 2.552
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "c": "G",
+   "start": 0.12,
+   "end": 0.221
+  },
+  {
+   "c": "o",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": " ",
+   "start": 0.241,
+   "end": 0.382
+  },
+  {
+   "c": "a",
+   "start": 0.382,
+   "end": 0.442
+  },
+  {
+   "c": "h",
+   "start": 0.442,
+   "end": 0.562
+  },
+  {
+   "c": "e",
+   "start": 0.562,
+   "end": 0.582
+  },
+  {
+   "c": "a",
+   "start": 0.582,
+   "end": 0.643
+  },
+  {
+   "c": "d",
+   "start": 0.643,
+   "end": 0.683
+  },
+  {
+   "c": ".",
+   "start": 0.683,
+   "end": 0.683
+  },
+  {
+   "c": " ",
+   "start": 0.683,
+   "end": 1.225
+  },
+  {
+   "c": "H",
+   "start": 1.225,
+   "end": 1.285
+  },
+  {
+   "c": "e",
+   "start": 1.285,
+   "end": 1.325
+  },
+  {
+   "c": " ",
+   "start": 1.325,
+   "end": 1.446
+  },
+  {
+   "c": "n",
+   "start": 1.446,
+   "end": 1.526
+  },
+  {
+   "c": "e",
+   "start": 1.526,
+   "end": 1.586
+  },
+  {
+   "c": "v",
+   "start": 1.586,
+   "end": 1.647
+  },
+  {
+   "c": "e",
+   "start": 1.647,
+   "end": 1.667
+  },
+  {
+   "c": "r",
+   "start": 1.667,
+   "end": 1.687
+  },
+  {
+   "c": " ",
+   "start": 1.687,
+   "end": 1.787
+  },
+  {
+   "c": "l",
+   "start": 1.787,
+   "end": 1.888
+  },
+  {
+   "c": "i",
+   "start": 1.888,
+   "end": 1.908
+  },
+  {
+   "c": "s",
+   "start": 1.908,
+   "end": 1.968
+  },
+  {
+   "c": "t",
+   "start": 1.968,
+   "end": 2.048
+  },
+  {
+   "c": "e",
+   "start": 2.048,
+   "end": 2.068
+  },
+  {
+   "c": "n",
+   "start": 2.068,
+   "end": 2.169
+  },
+  {
+   "c": "s",
+   "start": 2.169,
+   "end": 2.209
+  },
+  {
+   "c": ".",
+   "start": 2.209,
+   "end": 2.209
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Go",
+   "start": 0.12,
+   "end": 0.241
+  },
+  {
+   "w": "ahead.",
+   "start": 0.382,
+   "end": 0.683
+  },
+  {
+   "w": "He",
+   "start": 1.225,
+   "end": 1.325
+  },
+  {
+   "w": "never",
+   "start": 1.446,
+   "end": 1.687
+  },
+  {
+   "w": "listens.",
+   "start": 1.787,
+   "end": 2.209
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "79a90b09f199f586",
+  "sound": {
+   "from": 0.03,
+   "to": 2.36
+  },
+  "firstWordAfterSound": 0.09,
+  "movedBy": {
+   "start": {
+    "w": "never",
+    "by": 0.146,
+    "timing": 1.592,
+    "tool": 1.446
+   },
+   "end": {
+    "w": "ahead.",
+    "by": 0.109,
+    "timing": 0.792,
+    "tool": 0.683
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "id": "B10.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B10.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B10.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[plain, quick] Not your turn, new guy.",
+ "scene": {
+  "file": "audio/voice/source/B10.01.take1.wav",
+  "start": 0.02,
+  "end": 1.52
+ },
+ "seconds": 1.5,
+ "words": {
+  "start": 0.06,
+  "end": 1.66
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "N",
+   "start": 0.081,
+   "end": 0.142
+  },
+  {
+   "c": "o",
+   "start": 0.142,
+   "end": 0.203
+  },
+  {
+   "c": "t",
+   "start": 0.203,
+   "end": 0.223
+  },
+  {
+   "c": " ",
+   "start": 0.223,
+   "end": 0.264
+  },
+  {
+   "c": "y",
+   "start": 0.264,
+   "end": 0.324
+  },
+  {
+   "c": "o",
+   "start": 0.324,
+   "end": 0.345
+  },
+  {
+   "c": "u",
+   "start": 0.345,
+   "end": 0.385
+  },
+  {
+   "c": "r",
+   "start": 0.385,
+   "end": 0.405
+  },
+  {
+   "c": " ",
+   "start": 0.405,
+   "end": 0.507
+  },
+  {
+   "c": "t",
+   "start": 0.507,
+   "end": 0.649
+  },
+  {
+   "c": "u",
+   "start": 0.649,
+   "end": 0.669
+  },
+  {
+   "c": "r",
+   "start": 0.669,
+   "end": 0.75
+  },
+  {
+   "c": "n",
+   "start": 0.75,
+   "end": 0.77
+  },
+  {
+   "c": ",",
+   "start": 0.77,
+   "end": 0.77
+  },
+  {
+   "c": " ",
+   "start": 0.77,
+   "end": 0.892
+  },
+  {
+   "c": "n",
+   "start": 0.892,
+   "end": 0.953
+  },
+  {
+   "c": "e",
+   "start": 0.953,
+   "end": 0.993
+  },
+  {
+   "c": "w",
+   "start": 0.993,
+   "end": 1.014
+  },
+  {
+   "c": " ",
+   "start": 1.014,
+   "end": 1.074
+  },
+  {
+   "c": "g",
+   "start": 1.074,
+   "end": 1.176
+  },
+  {
+   "c": "u",
+   "start": 1.176,
+   "end": 1.277
+  },
+  {
+   "c": "y",
+   "start": 1.277,
+   "end": 1.338
+  },
+  {
+   "c": ".",
+   "start": 1.338,
+   "end": 1.338
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Not",
+   "start": 0.081,
+   "end": 0.223
+  },
+  {
+   "w": "your",
+   "start": 0.264,
+   "end": 0.405
+  },
+  {
+   "w": "turn,",
+   "start": 0.507,
+   "end": 0.77
+  },
+  {
+   "w": "new",
+   "start": 0.892,
+   "end": 1.014
+  },
+  {
+   "w": "guy.",
+   "start": 1.074,
+   "end": 1.338
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e7441e38ad893629",
+  "sound": {
+   "from": 0.03,
+   "to": 1.38
+  },
+  "firstWordAfterSound": 0.051,
+  "movedBy": {
+   "start": {
+    "w": "turn,",
+    "by": 0.113,
+    "timing": 0.62,
+    "tool": 0.507
+   },
+   "end": {
+    "w": "guy.",
+    "by": 0.078,
+    "timing": 1.26,
+    "tool": 1.338
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

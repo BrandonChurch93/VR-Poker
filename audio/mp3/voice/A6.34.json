@@ -1,0 +1,78 @@
+{
+ "id": "A6.34",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A6.34",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.34.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, even] Call.",
+ "scene": {
+  "file": "audio/voice/source/A6.34.take1.wav",
+  "start": 0.1,
+  "end": 0.96
+ },
+ "seconds": 0.86,
+ "words": {
+  "start": 0.06,
+  "end": 0.86
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.033,
+   "end": 0.06
+  },
+  {
+   "c": "C",
+   "start": 0.06,
+   "end": 0.16
+  },
+  {
+   "c": "a",
+   "start": 0.16,
+   "end": 0.26
+  },
+  {
+   "c": "l",
+   "start": 0.26,
+   "end": 0.36
+  },
+  {
+   "c": "l",
+   "start": 0.36,
+   "end": 0.46
+  },
+  {
+   "c": ".",
+   "start": 0.46,
+   "end": 0.86
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Call.",
+   "start": 0.06,
+   "end": 0.46
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "41085d511ce2a68b",
+  "sound": {
+   "from": 0.03,
+   "to": 0.58
+  },
+  "firstWordAfterSound": 0.03
+ }
+}

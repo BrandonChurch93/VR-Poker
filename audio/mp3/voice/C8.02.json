@@ -1,0 +1,319 @@
+{
+ "id": "C8.02",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.C8.m01",
+ "take": "rest.C8.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[shouting, real panic] Nobody touch the pot! Nobody touch the pot!",
+ "scene": {
+  "file": "audio/voice/source/rest.C8.m01.take1.wav",
+  "start": 2.36,
+  "end": 5.73
+ },
+ "seconds": 3.37,
+ "words": {
+  "start": 0.12,
+  "end": 3.498
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "c": "N",
+   "start": 0.12,
+   "end": 0.201
+  },
+  {
+   "c": "o",
+   "start": 0.201,
+   "end": 0.281
+  },
+  {
+   "c": "b",
+   "start": 0.281,
+   "end": 0.361
+  },
+  {
+   "c": "o",
+   "start": 0.361,
+   "end": 0.381
+  },
+  {
+   "c": "d",
+   "start": 0.381,
+   "end": 0.421
+  },
+  {
+   "c": "y",
+   "start": 0.421,
+   "end": 0.461
+  },
+  {
+   "c": " ",
+   "start": 0.461,
+   "end": 0.542
+  },
+  {
+   "c": "t",
+   "start": 0.542,
+   "end": 0.602
+  },
+  {
+   "c": "o",
+   "start": 0.602,
+   "end": 0.622
+  },
+  {
+   "c": "u",
+   "start": 0.622,
+   "end": 0.682
+  },
+  {
+   "c": "c",
+   "start": 0.682,
+   "end": 0.702
+  },
+  {
+   "c": "h",
+   "start": 0.702,
+   "end": 0.722
+  },
+  {
+   "c": " ",
+   "start": 0.722,
+   "end": 0.822
+  },
+  {
+   "c": "t",
+   "start": 0.822,
+   "end": 0.843
+  },
+  {
+   "c": "h",
+   "start": 0.843,
+   "end": 0.883
+  },
+  {
+   "c": "e",
+   "start": 0.883,
+   "end": 0.903
+  },
+  {
+   "c": " ",
+   "start": 0.903,
+   "end": 0.963
+  },
+  {
+   "c": "p",
+   "start": 0.963,
+   "end": 1.103
+  },
+  {
+   "c": "o",
+   "start": 1.103,
+   "end": 1.184
+  },
+  {
+   "c": "t",
+   "start": 1.184,
+   "end": 1.204
+  },
+  {
+   "c": "!",
+   "start": 1.204,
+   "end": 1.204
+  },
+  {
+   "c": " ",
+   "start": 1.204,
+   "end": 1.665
+  },
+  {
+   "c": "N",
+   "start": 1.665,
+   "end": 1.785
+  },
+  {
+   "c": "o",
+   "start": 1.785,
+   "end": 1.886
+  },
+  {
+   "c": "b",
+   "start": 1.886,
+   "end": 1.986
+  },
+  {
+   "c": "o",
+   "start": 1.986,
+   "end": 2.026
+  },
+  {
+   "c": "d",
+   "start": 2.026,
+   "end": 2.106
+  },
+  {
+   "c": "y",
+   "start": 2.106,
+   "end": 2.126
+  },
+  {
+   "c": " ",
+   "start": 2.126,
+   "end": 2.267
+  },
+  {
+   "c": "t",
+   "start": 2.267,
+   "end": 2.347
+  },
+  {
+   "c": "o",
+   "start": 2.347,
+   "end": 2.367
+  },
+  {
+   "c": "u",
+   "start": 2.367,
+   "end": 2.427
+  },
+  {
+   "c": "c",
+   "start": 2.427,
+   "end": 2.467
+  },
+  {
+   "c": "h",
+   "start": 2.467,
+   "end": 2.487
+  },
+  {
+   "c": " ",
+   "start": 2.487,
+   "end": 2.608
+  },
+  {
+   "c": "t",
+   "start": 2.608,
+   "end": 2.628
+  },
+  {
+   "c": "h",
+   "start": 2.628,
+   "end": 2.688
+  },
+  {
+   "c": "e",
+   "start": 2.688,
+   "end": 2.708
+  },
+  {
+   "c": " ",
+   "start": 2.708,
+   "end": 2.788
+  },
+  {
+   "c": "p",
+   "start": 2.788,
+   "end": 3.009
+  },
+  {
+   "c": "o",
+   "start": 3.009,
+   "end": 3.129
+  },
+  {
+   "c": "t",
+   "start": 3.129,
+   "end": 3.149
+  },
+  {
+   "c": "!",
+   "start": 3.149,
+   "end": 3.149
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Nobody",
+   "start": 0.12,
+   "end": 0.461
+  },
+  {
+   "w": "touch",
+   "start": 0.542,
+   "end": 0.722
+  },
+  {
+   "w": "the",
+   "start": 0.822,
+   "end": 0.903
+  },
+  {
+   "w": "pot!",
+   "start": 0.963,
+   "end": 1.204
+  },
+  {
+   "w": "Nobody",
+   "start": 1.665,
+   "end": 2.126
+  },
+  {
+   "w": "touch",
+   "start": 2.267,
+   "end": 2.487
+  },
+  {
+   "w": "the",
+   "start": 2.608,
+   "end": 2.708
+  },
+  {
+   "w": "pot!",
+   "start": 2.788,
+   "end": 3.149
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "4f3ef982aa199c45",
+  "sound": {
+   "from": 0.03,
+   "to": 3.25
+  },
+  "firstWordAfterSound": 0.09,
+  "movedBy": {
+   "start": {
+    "w": "pot!",
+    "by": 0.332,
+    "timing": 3.12,
+    "tool": 2.788
+   },
+   "end": {
+    "w": "pot!",
+    "by": 0.331,
+    "timing": 3.48,
+    "tool": 3.149
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "pot!"
+  ]
+ }
+}

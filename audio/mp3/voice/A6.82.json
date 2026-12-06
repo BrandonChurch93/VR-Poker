@@ -1,0 +1,203 @@
+{
+ "id": "A6.82",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A6.82",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.82.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[announcing it, mock proud] Folding, mark the calendar.",
+ "scene": {
+  "file": "audio/voice/source/A6.82.take1.wav",
+  "start": 0.01,
+  "end": 2.36
+ },
+ "seconds": 2.35,
+ "words": {
+  "start": 0.151,
+  "end": 2.391
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.144,
+   "end": 0.151
+  },
+  {
+   "c": "F",
+   "start": 0.151,
+   "end": 0.231
+  },
+  {
+   "c": "o",
+   "start": 0.231,
+   "end": 0.311
+  },
+  {
+   "c": "l",
+   "start": 0.311,
+   "end": 0.391
+  },
+  {
+   "c": "d",
+   "start": 0.391,
+   "end": 0.471
+  },
+  {
+   "c": "i",
+   "start": 0.471,
+   "end": 0.551
+  },
+  {
+   "c": "n",
+   "start": 0.551,
+   "end": 0.631
+  },
+  {
+   "c": "g",
+   "start": 0.631,
+   "end": 0.711
+  },
+  {
+   "c": ",",
+   "start": 0.711,
+   "end": 0.911
+  },
+  {
+   "c": " ",
+   "start": 0.911,
+   "end": 1.111
+  },
+  {
+   "c": "m",
+   "start": 1.111,
+   "end": 1.171
+  },
+  {
+   "c": "a",
+   "start": 1.171,
+   "end": 1.231
+  },
+  {
+   "c": "r",
+   "start": 1.231,
+   "end": 1.291
+  },
+  {
+   "c": "k",
+   "start": 1.291,
+   "end": 1.351
+  },
+  {
+   "c": " ",
+   "start": 1.351,
+   "end": 1.431
+  },
+  {
+   "c": "t",
+   "start": 1.431,
+   "end": 1.458
+  },
+  {
+   "c": "h",
+   "start": 1.458,
+   "end": 1.484
+  },
+  {
+   "c": "e",
+   "start": 1.484,
+   "end": 1.511
+  },
+  {
+   "c": " ",
+   "start": 1.511,
+   "end": 1.591
+  },
+  {
+   "c": "c",
+   "start": 1.591,
+   "end": 1.661
+  },
+  {
+   "c": "a",
+   "start": 1.661,
+   "end": 1.731
+  },
+  {
+   "c": "l",
+   "start": 1.731,
+   "end": 1.801
+  },
+  {
+   "c": "e",
+   "start": 1.801,
+   "end": 1.871
+  },
+  {
+   "c": "n",
+   "start": 1.871,
+   "end": 1.941
+  },
+  {
+   "c": "d",
+   "start": 1.941,
+   "end": 2.011
+  },
+  {
+   "c": "a",
+   "start": 2.011,
+   "end": 2.081
+  },
+  {
+   "c": "r",
+   "start": 2.081,
+   "end": 2.151
+  },
+  {
+   "c": ".",
+   "start": 2.151,
+   "end": 2.391
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Folding,",
+   "start": 0.151,
+   "end": 0.711
+  },
+  {
+   "w": "mark",
+   "start": 1.111,
+   "end": 1.351
+  },
+  {
+   "w": "the",
+   "start": 1.431,
+   "end": 1.511
+  },
+  {
+   "w": "calendar.",
+   "start": 1.591,
+   "end": 2.151
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d81c0544f017c8e0",
+  "sound": {
+   "from": 0.03,
+   "to": 2.23
+  },
+  "firstWordAfterSound": 0.121
+ }
+}

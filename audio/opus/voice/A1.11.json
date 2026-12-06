@@ -1,0 +1,301 @@
+{
+ "id": "A1.11",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A1.11",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A1.11.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, a little louder] We're all waiting on your ten, new guy.",
+ "scene": {
+  "file": "audio/voice/source/A1.11.take1.wav",
+  "start": 0.08,
+  "end": 2.38
+ },
+ "seconds": 2.3,
+ "words": {
+  "start": 0,
+  "end": 2.4
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "W",
+   "start": 0.04,
+   "end": 0.081
+  },
+  {
+   "c": "e",
+   "start": 0.081,
+   "end": 0.121
+  },
+  {
+   "c": "'",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": "r",
+   "start": 0.141,
+   "end": 0.182
+  },
+  {
+   "c": "e",
+   "start": 0.182,
+   "end": 0.202
+  },
+  {
+   "c": " ",
+   "start": 0.202,
+   "end": 0.262
+  },
+  {
+   "c": "a",
+   "start": 0.262,
+   "end": 0.282
+  },
+  {
+   "c": "l",
+   "start": 0.282,
+   "end": 0.363
+  },
+  {
+   "c": "l",
+   "start": 0.363,
+   "end": 0.383
+  },
+  {
+   "c": " ",
+   "start": 0.383,
+   "end": 0.444
+  },
+  {
+   "c": "w",
+   "start": 0.444,
+   "end": 0.525
+  },
+  {
+   "c": "a",
+   "start": 0.525,
+   "end": 0.545
+  },
+  {
+   "c": "i",
+   "start": 0.545,
+   "end": 0.605
+  },
+  {
+   "c": "t",
+   "start": 0.605,
+   "end": 0.666
+  },
+  {
+   "c": "i",
+   "start": 0.666,
+   "end": 0.686
+  },
+  {
+   "c": "n",
+   "start": 0.686,
+   "end": 0.706
+  },
+  {
+   "c": "g",
+   "start": 0.706,
+   "end": 0.746
+  },
+  {
+   "c": " ",
+   "start": 0.746,
+   "end": 0.827
+  },
+  {
+   "c": "o",
+   "start": 0.827,
+   "end": 0.847
+  },
+  {
+   "c": "n",
+   "start": 0.847,
+   "end": 0.868
+  },
+  {
+   "c": " ",
+   "start": 0.868,
+   "end": 0.928
+  },
+  {
+   "c": "y",
+   "start": 0.928,
+   "end": 0.968
+  },
+  {
+   "c": "o",
+   "start": 0.968,
+   "end": 0.989
+  },
+  {
+   "c": "u",
+   "start": 0.989,
+   "end": 1.009
+  },
+  {
+   "c": "r",
+   "start": 1.009,
+   "end": 1.049
+  },
+  {
+   "c": " ",
+   "start": 1.049,
+   "end": 1.15
+  },
+  {
+   "c": "t",
+   "start": 1.15,
+   "end": 1.311
+  },
+  {
+   "c": "e",
+   "start": 1.311,
+   "end": 1.372
+  },
+  {
+   "c": "n",
+   "start": 1.372,
+   "end": 1.412
+  },
+  {
+   "c": ",",
+   "start": 1.412,
+   "end": 1.412
+  },
+  {
+   "c": " ",
+   "start": 1.412,
+   "end": 1.554
+  },
+  {
+   "c": "n",
+   "start": 1.554,
+   "end": 1.634
+  },
+  {
+   "c": "e",
+   "start": 1.634,
+   "end": 1.654
+  },
+  {
+   "c": "w",
+   "start": 1.654,
+   "end": 1.675
+  },
+  {
+   "c": " ",
+   "start": 1.675,
+   "end": 1.775
+  },
+  {
+   "c": "g",
+   "start": 1.775,
+   "end": 1.917
+  },
+  {
+   "c": "u",
+   "start": 1.917,
+   "end": 2.058
+  },
+  {
+   "c": "y",
+   "start": 2.058,
+   "end": 2.139
+  },
+  {
+   "c": ".",
+   "start": 2.139,
+   "end": 2.139
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "We're",
+   "start": 0.04,
+   "end": 0.202
+  },
+  {
+   "w": "all",
+   "start": 0.262,
+   "end": 0.383
+  },
+  {
+   "w": "waiting",
+   "start": 0.444,
+   "end": 0.746
+  },
+  {
+   "w": "on",
+   "start": 0.827,
+   "end": 0.868
+  },
+  {
+   "w": "your",
+   "start": 0.928,
+   "end": 1.049
+  },
+  {
+   "w": "ten,",
+   "start": 1.15,
+   "end": 1.412
+  },
+  {
+   "w": "new",
+   "start": 1.554,
+   "end": 1.675
+  },
+  {
+   "w": "guy.",
+   "start": 1.775,
+   "end": 2.139
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "10cd1e51c8d4160f",
+  "sound": {
+   "from": 0.03,
+   "to": 2.18
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "ten,",
+    "by": 0.13,
+    "timing": 1.28,
+    "tool": 1.15
+   },
+   "end": {
+    "w": "your",
+    "by": 0.071,
+    "timing": 1.12,
+    "tool": 1.049
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "We're"
+  ]
+ }
+}

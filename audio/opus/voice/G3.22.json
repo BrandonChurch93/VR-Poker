@@ -1,0 +1,319 @@
+{
+ "id": "G3.22",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.G3.m18",
+ "take": "rest.G3.m18.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[wounded, loud] Hey! It was just getting to the good part!",
+ "scene": {
+  "file": "audio/voice/source/rest.G3.m18.take1.wav",
+  "start": 0.02,
+  "end": 3.1
+ },
+ "seconds": 3.08,
+ "words": {
+  "start": 0.14,
+  "end": 3.187
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "H",
+   "start": 0.141,
+   "end": 0.382
+  },
+  {
+   "c": "e",
+   "start": 0.382,
+   "end": 0.423
+  },
+  {
+   "c": "y",
+   "start": 0.423,
+   "end": 0.443
+  },
+  {
+   "c": "!",
+   "start": 0.443,
+   "end": 0.443
+  },
+  {
+   "c": " ",
+   "start": 0.443,
+   "end": 1.007
+  },
+  {
+   "c": "I",
+   "start": 1.007,
+   "end": 1.027
+  },
+  {
+   "c": "t",
+   "start": 1.027,
+   "end": 1.047
+  },
+  {
+   "c": " ",
+   "start": 1.047,
+   "end": 1.087
+  },
+  {
+   "c": "w",
+   "start": 1.087,
+   "end": 1.147
+  },
+  {
+   "c": "a",
+   "start": 1.147,
+   "end": 1.168
+  },
+  {
+   "c": "s",
+   "start": 1.168,
+   "end": 1.188
+  },
+  {
+   "c": " ",
+   "start": 1.188,
+   "end": 1.288
+  },
+  {
+   "c": "j",
+   "start": 1.288,
+   "end": 1.369
+  },
+  {
+   "c": "u",
+   "start": 1.369,
+   "end": 1.389
+  },
+  {
+   "c": "s",
+   "start": 1.389,
+   "end": 1.449
+  },
+  {
+   "c": "t",
+   "start": 1.449,
+   "end": 1.47
+  },
+  {
+   "c": " ",
+   "start": 1.47,
+   "end": 1.53
+  },
+  {
+   "c": "g",
+   "start": 1.53,
+   "end": 1.59
+  },
+  {
+   "c": "e",
+   "start": 1.59,
+   "end": 1.61
+  },
+  {
+   "c": "t",
+   "start": 1.61,
+   "end": 1.651
+  },
+  {
+   "c": "t",
+   "start": 1.651,
+   "end": 1.691
+  },
+  {
+   "c": "i",
+   "start": 1.691,
+   "end": 1.711
+  },
+  {
+   "c": "n",
+   "start": 1.711,
+   "end": 1.731
+  },
+  {
+   "c": "g",
+   "start": 1.731,
+   "end": 1.751
+  },
+  {
+   "c": " ",
+   "start": 1.751,
+   "end": 1.812
+  },
+  {
+   "c": "t",
+   "start": 1.812,
+   "end": 1.852
+  },
+  {
+   "c": "o",
+   "start": 1.852,
+   "end": 1.872
+  },
+  {
+   "c": " ",
+   "start": 1.872,
+   "end": 1.933
+  },
+  {
+   "c": "t",
+   "start": 1.933,
+   "end": 1.953
+  },
+  {
+   "c": "h",
+   "start": 1.953,
+   "end": 1.973
+  },
+  {
+   "c": "e",
+   "start": 1.973,
+   "end": 1.993
+  },
+  {
+   "c": " ",
+   "start": 1.993,
+   "end": 2.134
+  },
+  {
+   "c": "g",
+   "start": 2.134,
+   "end": 2.174
+  },
+  {
+   "c": "o",
+   "start": 2.174,
+   "end": 2.255
+  },
+  {
+   "c": "o",
+   "start": 2.255,
+   "end": 2.295
+  },
+  {
+   "c": "d",
+   "start": 2.295,
+   "end": 2.315
+  },
+  {
+   "c": " ",
+   "start": 2.315,
+   "end": 2.436
+  },
+  {
+   "c": "p",
+   "start": 2.436,
+   "end": 2.637
+  },
+  {
+   "c": "a",
+   "start": 2.637,
+   "end": 2.677
+  },
+  {
+   "c": "r",
+   "start": 2.677,
+   "end": 2.758
+  },
+  {
+   "c": "t",
+   "start": 2.758,
+   "end": 2.778
+  },
+  {
+   "c": "!",
+   "start": 2.778,
+   "end": 2.778
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Hey!",
+   "start": 0.141,
+   "end": 0.443
+  },
+  {
+   "w": "It",
+   "start": 1.007,
+   "end": 1.047
+  },
+  {
+   "w": "was",
+   "start": 1.087,
+   "end": 1.188
+  },
+  {
+   "w": "just",
+   "start": 1.288,
+   "end": 1.47
+  },
+  {
+   "w": "getting",
+   "start": 1.53,
+   "end": 1.751
+  },
+  {
+   "w": "to",
+   "start": 1.812,
+   "end": 1.872
+  },
+  {
+   "w": "the",
+   "start": 1.933,
+   "end": 1.993
+  },
+  {
+   "w": "good",
+   "start": 2.134,
+   "end": 2.315
+  },
+  {
+   "w": "part!",
+   "start": 2.436,
+   "end": 2.778
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "24ff7c9ee5c798aa",
+  "sound": {
+   "from": 0.03,
+   "to": 2.96
+  },
+  "firstWordAfterSound": 0.111,
+  "movedBy": {
+   "start": {
+    "w": "part!",
+    "by": 0.344,
+    "timing": 2.78,
+    "tool": 2.436
+   },
+   "end": {
+    "w": "part!",
+    "by": 0.402,
+    "timing": 3.18,
+    "tool": 2.778
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "part!"
+  ]
+ }
+}

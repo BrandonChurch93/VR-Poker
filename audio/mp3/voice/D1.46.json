@@ -1,0 +1,130 @@
+{
+ "id": "D1.46",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D1.m07",
+ "take": "rest.D1.m07.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[bright, too loud] What thing?",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m07.take1.wav",
+  "start": 6.17,
+  "end": 7.23
+ },
+ "seconds": 1.06,
+ "words": {
+  "start": -0.65,
+  "end": 0.41
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.163,
+   "end": 0.163
+  },
+  {
+   "c": "W",
+   "start": 0.163,
+   "end": 0.183
+  },
+  {
+   "c": "h",
+   "start": 0.183,
+   "end": 0.265
+  },
+  {
+   "c": "a",
+   "start": 0.265,
+   "end": 0.306
+  },
+  {
+   "c": "t",
+   "start": 0.306,
+   "end": 0.326
+  },
+  {
+   "c": " ",
+   "start": 0.326,
+   "end": 0.469
+  },
+  {
+   "c": "t",
+   "start": 0.469,
+   "end": 0.489
+  },
+  {
+   "c": "h",
+   "start": 0.489,
+   "end": 0.652
+  },
+  {
+   "c": "i",
+   "start": 0.652,
+   "end": 0.673
+  },
+  {
+   "c": "n",
+   "start": 0.673,
+   "end": 0.815
+  },
+  {
+   "c": "g",
+   "start": 0.815,
+   "end": 0.897
+  },
+  {
+   "c": "?",
+   "start": 0.897,
+   "end": 0.897
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "What",
+   "start": 0.163,
+   "end": 0.326
+  },
+  {
+   "w": "thing?",
+   "start": 0.469,
+   "end": 0.897
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d787373621f873ab",
+  "sound": {
+   "from": 0.03,
+   "to": 0.94
+  },
+  "firstWordAfterSound": 0.133,
+  "movedBy": {
+   "start": {
+    "w": "What",
+    "by": 0.813,
+    "timing": -0.65,
+    "tool": 0.163
+   },
+   "end": {
+    "w": "What",
+    "by": 0.736,
+    "timing": -0.41,
+    "tool": 0.326
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "What",
+   "thing?"
+  ]
+ }
+}

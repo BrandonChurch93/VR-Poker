@@ -1,0 +1,303 @@
+{
+ "id": "A5.32",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A5.32",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.32.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[firm, not unkind] Three's the limit, new guy. Take some back.",
+ "scene": {
+  "file": "audio/voice/source/A5.32.take1.wav",
+  "start": 0.02,
+  "end": 2.88
+ },
+ "seconds": 2.86,
+ "words": {
+  "start": 0.06,
+  "end": 2.94
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.053,
+   "end": 0.06
+  },
+  {
+   "c": "T",
+   "start": 0.06,
+   "end": 0.092
+  },
+  {
+   "c": "h",
+   "start": 0.092,
+   "end": 0.124
+  },
+  {
+   "c": "r",
+   "start": 0.124,
+   "end": 0.156
+  },
+  {
+   "c": "e",
+   "start": 0.156,
+   "end": 0.188
+  },
+  {
+   "c": "e",
+   "start": 0.188,
+   "end": 0.22
+  },
+  {
+   "c": "'",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": "s",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": " ",
+   "start": 0.38,
+   "end": 0.46
+  },
+  {
+   "c": "t",
+   "start": 0.46,
+   "end": 0.487
+  },
+  {
+   "c": "h",
+   "start": 0.487,
+   "end": 0.513
+  },
+  {
+   "c": "e",
+   "start": 0.513,
+   "end": 0.54
+  },
+  {
+   "c": " ",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": "l",
+   "start": 0.62,
+   "end": 0.684
+  },
+  {
+   "c": "i",
+   "start": 0.684,
+   "end": 0.748
+  },
+  {
+   "c": "m",
+   "start": 0.748,
+   "end": 0.812
+  },
+  {
+   "c": "i",
+   "start": 0.812,
+   "end": 0.876
+  },
+  {
+   "c": "t",
+   "start": 0.876,
+   "end": 0.94
+  },
+  {
+   "c": ",",
+   "start": 0.94,
+   "end": 0.98
+  },
+  {
+   "c": " ",
+   "start": 0.98,
+   "end": 1.02
+  },
+  {
+   "c": "n",
+   "start": 1.02,
+   "end": 1.047
+  },
+  {
+   "c": "e",
+   "start": 1.047,
+   "end": 1.073
+  },
+  {
+   "c": "w",
+   "start": 1.073,
+   "end": 1.1
+  },
+  {
+   "c": " ",
+   "start": 1.1,
+   "end": 1.18
+  },
+  {
+   "c": "g",
+   "start": 1.18,
+   "end": 1.26
+  },
+  {
+   "c": "u",
+   "start": 1.26,
+   "end": 1.38
+  },
+  {
+   "c": "y",
+   "start": 1.38,
+   "end": 1.5
+  },
+  {
+   "c": ".",
+   "start": 1.5,
+   "end": 1.7
+  },
+  {
+   "c": " ",
+   "start": 1.7,
+   "end": 1.9
+  },
+  {
+   "c": "T",
+   "start": 1.9,
+   "end": 1.94
+  },
+  {
+   "c": "a",
+   "start": 1.94,
+   "end": 1.98
+  },
+  {
+   "c": "k",
+   "start": 1.98,
+   "end": 2.02
+  },
+  {
+   "c": "e",
+   "start": 2.02,
+   "end": 2.06
+  },
+  {
+   "c": " ",
+   "start": 2.06,
+   "end": 2.14
+  },
+  {
+   "c": "s",
+   "start": 2.14,
+   "end": 2.18
+  },
+  {
+   "c": "o",
+   "start": 2.18,
+   "end": 2.22
+  },
+  {
+   "c": "m",
+   "start": 2.22,
+   "end": 2.26
+  },
+  {
+   "c": "e",
+   "start": 2.26,
+   "end": 2.3
+  },
+  {
+   "c": " ",
+   "start": 2.3,
+   "end": 2.38
+  },
+  {
+   "c": "b",
+   "start": 2.38,
+   "end": 2.46
+  },
+  {
+   "c": "a",
+   "start": 2.46,
+   "end": 2.54
+  },
+  {
+   "c": "c",
+   "start": 2.54,
+   "end": 2.62
+  },
+  {
+   "c": "k",
+   "start": 2.62,
+   "end": 2.7
+  },
+  {
+   "c": ".",
+   "start": 2.7,
+   "end": 2.94
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Three's",
+   "start": 0.06,
+   "end": 0.38
+  },
+  {
+   "w": "the",
+   "start": 0.46,
+   "end": 0.54
+  },
+  {
+   "w": "limit,",
+   "start": 0.62,
+   "end": 0.94
+  },
+  {
+   "w": "new",
+   "start": 1.02,
+   "end": 1.1
+  },
+  {
+   "w": "guy.",
+   "start": 1.18,
+   "end": 1.5
+  },
+  {
+   "w": "Take",
+   "start": 1.9,
+   "end": 2.06
+  },
+  {
+   "w": "some",
+   "start": 2.14,
+   "end": 2.3
+  },
+  {
+   "w": "back.",
+   "start": 2.38,
+   "end": 2.7
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ced89273556c0d03",
+  "sound": {
+   "from": 0.03,
+   "to": 2.75
+  },
+  "firstWordAfterSound": 0.03
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "id": "A10.22a",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.A10.m03",
+ "take": "rest.A10.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, not a joke] Now is good.",
+ "scene": {
+  "file": "audio/voice/source/rest.A10.m03.take1.wav",
+  "start": 3.14,
+  "end": 4.23
+ },
+ "seconds": 1.09,
+ "words": {
+  "start": 0.14,
+  "end": 1.26
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.133,
+   "end": 0.14
+  },
+  {
+   "c": "N",
+   "start": 0.14,
+   "end": 0.193
+  },
+  {
+   "c": "o",
+   "start": 0.193,
+   "end": 0.247
+  },
+  {
+   "c": "w",
+   "start": 0.247,
+   "end": 0.3
+  },
+  {
+   "c": " ",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": "i",
+   "start": 0.38,
+   "end": 0.46
+  },
+  {
+   "c": "s",
+   "start": 0.46,
+   "end": 0.54
+  },
+  {
+   "c": " ",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": "g",
+   "start": 0.62,
+   "end": 0.68
+  },
+  {
+   "c": "o",
+   "start": 0.68,
+   "end": 0.74
+  },
+  {
+   "c": "o",
+   "start": 0.74,
+   "end": 0.8
+  },
+  {
+   "c": "d",
+   "start": 0.8,
+   "end": 0.86
+  },
+  {
+   "c": ".",
+   "start": 0.86,
+   "end": 1.26
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Now",
+   "start": 0.14,
+   "end": 0.3
+  },
+  {
+   "w": "is",
+   "start": 0.38,
+   "end": 0.54
+  },
+  {
+   "w": "good.",
+   "start": 0.62,
+   "end": 0.86
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "fc0aea0bd398a985",
+  "sound": {
+   "from": 0.03,
+   "to": 0.97
+  },
+  "firstWordAfterSound": 0.11
+ }
+}

@@ -1,0 +1,281 @@
+{
+ "id": "D1.56",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D1.m08",
+ "take": "rest.D1.m08.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[complaining, blames him for it] Kid, your mother's got me on a diet.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m08.take1.wav",
+  "start": 0.15,
+  "end": 2.73
+ },
+ "seconds": 2.58,
+ "words": {
+  "start": 0.011,
+  "end": 2.731
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "K",
+   "start": 0.06,
+   "end": 0.202
+  },
+  {
+   "c": "i",
+   "start": 0.202,
+   "end": 0.282
+  },
+  {
+   "c": "d",
+   "start": 0.282,
+   "end": 0.302
+  },
+  {
+   "c": ",",
+   "start": 0.302,
+   "end": 0.302
+  },
+  {
+   "c": " ",
+   "start": 0.302,
+   "end": 0.746
+  },
+  {
+   "c": "y",
+   "start": 0.746,
+   "end": 0.806
+  },
+  {
+   "c": "o",
+   "start": 0.806,
+   "end": 0.826
+  },
+  {
+   "c": "u",
+   "start": 0.826,
+   "end": 0.867
+  },
+  {
+   "c": "r",
+   "start": 0.867,
+   "end": 0.887
+  },
+  {
+   "c": " ",
+   "start": 0.887,
+   "end": 0.947
+  },
+  {
+   "c": "m",
+   "start": 0.947,
+   "end": 1.028
+  },
+  {
+   "c": "o",
+   "start": 1.028,
+   "end": 1.068
+  },
+  {
+   "c": "t",
+   "start": 1.068,
+   "end": 1.088
+  },
+  {
+   "c": "h",
+   "start": 1.088,
+   "end": 1.129
+  },
+  {
+   "c": "e",
+   "start": 1.129,
+   "end": 1.149
+  },
+  {
+   "c": "r",
+   "start": 1.149,
+   "end": 1.189
+  },
+  {
+   "c": "'",
+   "start": 1.189,
+   "end": 1.23
+  },
+  {
+   "c": "s",
+   "start": 1.23,
+   "end": 1.25
+  },
+  {
+   "c": " ",
+   "start": 1.25,
+   "end": 1.31
+  },
+  {
+   "c": "g",
+   "start": 1.31,
+   "end": 1.391
+  },
+  {
+   "c": "o",
+   "start": 1.391,
+   "end": 1.471
+  },
+  {
+   "c": "t",
+   "start": 1.471,
+   "end": 1.492
+  },
+  {
+   "c": " ",
+   "start": 1.492,
+   "end": 1.552
+  },
+  {
+   "c": "m",
+   "start": 1.552,
+   "end": 1.592
+  },
+  {
+   "c": "e",
+   "start": 1.592,
+   "end": 1.613
+  },
+  {
+   "c": " ",
+   "start": 1.613,
+   "end": 1.693
+  },
+  {
+   "c": "o",
+   "start": 1.693,
+   "end": 1.713
+  },
+  {
+   "c": "n",
+   "start": 1.713,
+   "end": 1.733
+  },
+  {
+   "c": " ",
+   "start": 1.733,
+   "end": 1.814
+  },
+  {
+   "c": "a",
+   "start": 1.814,
+   "end": 1.834
+  },
+  {
+   "c": " ",
+   "start": 1.834,
+   "end": 1.995
+  },
+  {
+   "c": "d",
+   "start": 1.995,
+   "end": 2.177
+  },
+  {
+   "c": "i",
+   "start": 2.177,
+   "end": 2.318
+  },
+  {
+   "c": "e",
+   "start": 2.318,
+   "end": 2.358
+  },
+  {
+   "c": "t",
+   "start": 2.358,
+   "end": 2.378
+  },
+  {
+   "c": ".",
+   "start": 2.378,
+   "end": 2.378
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Kid,",
+   "start": 0.06,
+   "end": 0.302
+  },
+  {
+   "w": "your",
+   "start": 0.746,
+   "end": 0.887
+  },
+  {
+   "w": "mother's",
+   "start": 0.947,
+   "end": 1.25
+  },
+  {
+   "w": "got",
+   "start": 1.31,
+   "end": 1.492
+  },
+  {
+   "w": "me",
+   "start": 1.552,
+   "end": 1.613
+  },
+  {
+   "w": "on",
+   "start": 1.693,
+   "end": 1.733
+  },
+  {
+   "w": "a",
+   "start": 1.814,
+   "end": 1.834
+  },
+  {
+   "w": "diet.",
+   "start": 1.995,
+   "end": 2.378
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "65cea78c453f0123",
+  "sound": {
+   "from": 0.03,
+   "to": 2.46
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "diet.",
+    "by": 0.176,
+    "timing": 2.171,
+    "tool": 1.995
+   },
+   "end": {
+    "w": "a",
+    "by": 0.097,
+    "timing": 1.931,
+    "tool": 1.834
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}
