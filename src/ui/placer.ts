@@ -525,13 +525,23 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         }
         return m / area;
       };
+      const sumOver = (list: Rect[]) => {
+        let s = 0;
+        for (let i = 0; i < list.length; i++) s += shared(r, list[i]);
+        return s / area;
+      };
       const outside = 1 - shared(r, bounds) / area;
       const dx = Math.abs(x - wantX);
       const dy = y - wantY;
+      // Faces strictly win over hands/obstacles when no place clear of both exists (B1255 2):
+      // any face overlap carries a strict tier penalty above obstacle coverage, while sumOver
+      // minimizes total coverage of the hand and forearm among face-clear slots.
+      const faceOver = over(allFaces);
       const cost =
         outside * t.forced.outside +
-        over(allFaces) * t.forced.face +
-        over(proj.obstacles) * 25 +
+        (faceOver > 0 ? 1000 : 0) +
+        faceOver * t.forced.face * 10 +
+        sumOver(proj.obstacles) * 15 +
         over(cardsList) * t.forced.cards +
         over(proj.taken) * t.forced.taken +
         (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy)) * t.forced.far;
