@@ -32,21 +32,19 @@ describe("B931 (2): Sal gathers the cards with his hand on them (list-read hand.
   });
 
   for (const tier of ["film", "rough"] as const) {
-    it(`hand.whole ${tier} seeds 2, 5, 9: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)`, () => {
-      unregister.push(registerSalHandSteps(tier === "film" ? filmMan : roughMan, config));
-      let totalMoves = 0;
-      let leftEarly = 0;
-      let over60 = 0;
-      let longestMm = 0;
-      let idleAtGather = 0;
-      const perSeed: string[] = [];
+    for (const seed of [2, 5, 9]) {
+      it(`hand.whole ${tier} seed ${seed}: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)`, () => {
+        unregister.push(registerSalHandSteps(tier === "film" ? filmMan : roughMan, config));
+        let totalMoves = 0;
+        let leftEarly = 0;
+        let over60 = 0;
+        let longestMm = 0;
+        let idleAtGather = 0;
 
-      for (const seed of [2, 5, 9]) {
         const night = startNight({ preset: "hand.whole", seed, mode: "capture", autoplay: true });
         const world = night.engine.world;
         const maxTicks = 20000;
         const seen = new Map<string, { first: number; at: Vec3 | null; landed: boolean }>();
-        let seedMoves = 0;
         let potTick = -1;
         let gatherTick = -1;
         let salActionAtGather = "";
@@ -81,7 +79,6 @@ describe("B931 (2): Sal gathers the cards with his hand on them (list-read hand.
               s = { first, at: null, landed: false };
               seen.set(key, s);
               totalMoves++;
-              seedMoves++;
             }
             if (on && !s.landed) {
               const releaseTick = on.move.cutAt !== null ? Math.min(on.steps.touch, on.move.cutAt) : on.steps.touch;
@@ -97,20 +94,17 @@ describe("B931 (2): Sal gathers the cards with his hand on them (list-read hand.
           }
           if (gatherTick >= 0 && tick >= gatherTick + 180) break;
         }
-        perSeed.push(
-          `seed ${seed}: pot=${potTick} hand_ended=${gatherTick} (+${gatherTick - potTick}) sal="${salActionAtGather}" [${salSinceAtGather}..${salUntilAtGather}] moves=${seedMoves}`,
-        );
-      }
 
-      const noStepsGather = noSteps.get("Sal gather") ?? 0;
-      console.log(
-        `MEASURED B931(2) gather (${tier}): moves=${totalMoves}, idleAtGather=${idleAtGather}, noSteps=${noStepsGather}, leftEarly=${leftEarly}, over60=${over60}, longest=${longestMm.toFixed(1)}mm | ${perSeed.join(" ; ")}`,
-      );
-      expect(totalMoves).toBeGreaterThan(0);
-      expect(idleAtGather).toBe(0);
-      expect(noStepsGather).toBe(0);
-      expect(leftEarly).toBe(0);
-      expect(over60).toBe(0);
-    });
+        const noStepsGather = noSteps.get("Sal gather") ?? 0;
+        console.log(
+          `MEASURED B931(2) gather (${tier}, seed ${seed}): pot=${potTick} hand_ended=${gatherTick} (+${gatherTick - potTick}) sal="${salActionAtGather}" [${salSinceAtGather}..${salUntilAtGather}] moves=${totalMoves}, idleAtGather=${idleAtGather}, noSteps=${noStepsGather}, leftEarly=${leftEarly}, over60=${over60}, longest=${longestMm.toFixed(1)}mm`,
+        );
+        expect(totalMoves).toBeGreaterThan(0);
+        expect(idleAtGather).toBe(0);
+        expect(noStepsGather).toBe(0);
+        expect(leftEarly).toBe(0);
+        expect(over60).toBe(0);
+      });
+    }
   }
 });

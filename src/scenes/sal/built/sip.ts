@@ -29,7 +29,7 @@ interface SipWindow {
 
 export const SIP_LIPS_WINDOWS: Readonly<Record<string, SipWindow>> = {
   "sal.action.sip.1": { liftStart: 12, holdStart: 26, holdEnd: 30, lowerEnd: 45 },
-  "sal.action.sip.2": { liftStart: 16, holdStart: 38, holdEnd: 38, lowerEnd: 60 },
+  "sal.action.sip.2": { liftStart: 14, holdStart: 38, holdEnd: 38, lowerEnd: 60 },
   "sal.action.sip.3": { liftStart: 13, holdStart: 28, holdEnd: 28, lowerEnd: 44 },
 };
 
@@ -574,8 +574,29 @@ export const makeSipRig = (
       // Sal's left hand rests on the (-X, -Z) inner/lap side of glass.Sal, so pushing along (-X, -Z)
       // clears the glass without ever crossing through its center.
       const gripNorm = Math.hypot(SIP_GRIP_SHIFT_X, SIP_GRIP_SHIFT_Z);
-      const pushDirX = towardGrip ? SIP_GRIP_SHIFT_X / gripNorm : -Math.SQRT1_2;
-      const pushDirZ = towardGrip ? SIP_GRIP_SHIFT_Z / gripNorm : -Math.SQRT1_2;
+      const gripDirX = SIP_GRIP_SHIFT_X / gripNorm;
+      const gripDirZ = SIP_GRIP_SHIFT_Z / gripNorm;
+      // Continuous push direction: on non-sip clips push along (-X, -Z) (inner/lap side);
+      // on sip clips smoothly blend from up-and-back (0, +0.85, -0.53) on the inner/crossing side
+      // to (+gripDirX, 0, +gripDirZ) on the outer/grip side so crossing the glass during blend-in
+      // lifts over/behind the rim instead of snapping ~95-145 mm across the glass diameter.
+      let pushDirX: number;
+      let pushDirY: number;
+      let pushDirZ: number;
+      if (towardGrip) {
+        const u = Math.max(0, Math.min(1, (nearDx + 0.04) / 0.12));
+        const bx = gripDirX * u;
+        const by = 0.85 * (1 - u);
+        const bz = gripDirZ * u + -0.53 * (1 - u);
+        const bn = Math.hypot(bx, by, bz) || 1;
+        pushDirX = bx / bn;
+        pushDirY = by / bn;
+        pushDirZ = bz / bn;
+      } else {
+        pushDirX = -Math.SQRT1_2;
+        pushDirY = 0;
+        pushDirZ = -Math.SQRT1_2;
+      }
 
       let moved = false;
       for (let iter = 0; iter < 8; iter++) {
@@ -602,6 +623,7 @@ export const makeSipRig = (
         _vTargetHandP.copy(_pHand);
         const push = maxIn + 0.001;
         _vTargetHandP.x += pushDirX * push;
+        _vTargetHandP.y += pushDirY * push;
         _vTargetHandP.z += pushDirZ * push;
         solveLeftArm(_vTargetHandP);
         hand.parent!.getWorldQuaternion(_qParent);

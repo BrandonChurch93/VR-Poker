@@ -122,108 +122,104 @@ describe("B572 (2): Sal HandSteps giver (deal, gather, pot)", () => {
     });
   }
 
-  for (const tier of ["film", "rough"] as const) {
-    for (const seed of [2, 5, 9]) {
-      it(`hand.whole ${tier} seed ${seed}: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60`, () => {
-        unregister.push(registerSalHandSteps(tier === "film" ? filmMan : roughMan, config));
-        const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
-        const world = night.engine.world;
-        const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
-        let dealMoves = 0;
-        let leftEarly = 0;
-        let over30AtTouch = 0;
-        let over60 = 0;
-        let longestMm = 0;
-        let maxTouchMm = 0;
-        const seen = new Map<string, { first: number; at: Vec3 | null; landed: boolean; touchChecked: boolean }>();
+  const PLAY_KINDS = new Set(["ante", "bet", "call", "raise", "fold", "top_up"]);
+  interface HandWholeWalk {
+    dealMoves: number;
+    dealNoSteps: number;
+    dealLeftEarly: number;
+    dealOver30AtTouch: number;
+    dealOver60: number;
+    dealLongestMm: number;
+    dealMaxTouchMm: number;
+    playMoves: number;
+    playNoSteps: number;
+    playLeftEarly: number;
+    playOver60: number;
+    playLongestMm: number;
+    playByKind: Map<string, number>;
+  }
+  const walkCache = new Map<string, HandWholeWalk>();
+  function walkHandWhole(tier: "film" | "rough", seed: number): HandWholeWalk {
+    const cacheKey = `${tier}:${seed}`;
+    const hit = walkCache.get(cacheKey);
+    if (hit) return hit;
 
-        for (let n = 0; n < ticks; n++) {
-          night.engine.step(1);
-          const tick = world.tick;
-          for (const t of world.things.list as Thing[]) {
-            if (t.data.mvSeat !== "Sal" || t.data.mvKind !== "deal" || t.where === "away") continue;
+    const unreg = registerSalHandSteps(tier === "film" ? filmMan : roughMan, config);
+    forgetNoSteps();
+    try {
+      const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
+      const world = night.engine.world;
+      const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
+
+      let dealMoves = 0;
+      let dealLeftEarly = 0;
+      let dealOver30AtTouch = 0;
+      let dealOver60 = 0;
+      let dealLongestMm = 0;
+      let dealMaxTouchMm = 0;
+      const dealSeen = new Map<string, { first: number; at: Vec3 | null; landed: boolean; touchChecked: boolean }>();
+
+      let playMoves = 0;
+      let playLeftEarly = 0;
+      let playOver60 = 0;
+      let playLongestMm = 0;
+      const playByKind = new Map<string, number>();
+      const playSeen = new Map<string, { first: number; at: Vec3 | null; landed: boolean }>();
+
+      for (let n = 0; n < ticks; n++) {
+        night.engine.step(1);
+        const tick = world.tick;
+        for (const t of world.things.list as Thing[]) {
+          if (t.data.mvSeat !== "Sal" || t.where === "away") continue;
+          const kind = String(t.data.mvKind);
+          if (kind === "deal") {
             const on = stepsOnMove(world.things.list, t);
             const drawn = drawnOnMove(world, t, tick);
             const at: Vec3 | null = drawn ? (drawn.hidden ? null : drawn.p) : [t.p[0], t.p[1], t.p[2]];
             const first = Number(t.data.mvFirst);
-            let s = seen.get(t.id);
+            let s = dealSeen.get(t.id);
             if (!s || s.first !== first) {
               s = { first, at: null, landed: false, touchChecked: false };
-              seen.set(t.id, s);
+              dealSeen.set(t.id, s);
               dealMoves++;
             }
             if (on && !s.landed) {
-              if (tick < on.steps.touch && at && far(at, on.move.from) > 1e-9) leftEarly++;
+              if (tick < on.steps.touch && at && far(at, on.move.from) > 1e-9) dealLeftEarly++;
               if (!s.touchChecked && tick >= on.steps.touch) {
                 s.touchChecked = true;
                 const tdMm = far(on.move.from, on.steps.holdAt(on.steps.touch)) * 1000;
-                if (tdMm > maxTouchMm) maxTouchMm = tdMm;
-                if (tdMm > 30 + 1e-6) over30AtTouch++;
+                if (tdMm > dealMaxTouchMm) dealMaxTouchMm = tdMm;
+                if (tdMm > 30 + 1e-6) dealOver30AtTouch++;
               }
             }
             if (s.at && at && !s.landed) {
               const stepMm = far(s.at, at) * 1000;
-              if (stepMm > longestMm) longestMm = stepMm;
-              if (stepMm > STEPS.stepMostM * 1000 + 1e-6) over60++;
+              if (stepMm > dealLongestMm) dealLongestMm = stepMm;
+              if (stepMm > STEPS.stepMostM * 1000 + 1e-6) dealOver60++;
             }
             if (!drawn && !t.data.path) s.landed = true;
             s.at = at;
-          }
-        }
-        console.log(
-          `MEASURED Sal deal (hand.whole ${tier} seed ${seed}): moves=${dealMoves}, noSteps=${noSteps.get("Sal deal") ?? 0}, leftEarly=${leftEarly}, over30AtTouch=${over30AtTouch}, over60=${over60}, longest=${longestMm.toFixed(1)}mm, maxTouch=${maxTouchMm.toFixed(1)}mm`,
-        );
-        expect(dealMoves).toBeGreaterThan(20);
-        expect(noSteps.get("Sal deal") ?? 0).toBe(0);
-        expect(leftEarly).toBe(0);
-        expect(over30AtTouch).toBe(0);
-        expect(over60).toBe(0);
-      });
-    }
-  }
-
-  for (const tier of ["film", "rough"] as const) {
-    it(`hand.whole ${tier} seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60`, () => {
-      unregister.push(registerSalHandSteps(tier === "film" ? filmMan : roughMan, config));
-      const kinds = new Set(["ante", "bet", "call", "raise", "fold", "top_up"]);
-      let totalMoves = 0;
-      let leftEarly = 0;
-      let over60 = 0;
-      let longestMm = 0;
-      const byKind = new Map<string, number>();
-
-      for (const seed of [2, 5, 9]) {
-        const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
-        const world = night.engine.world;
-        const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
-        const seen = new Map<string, { first: number; at: Vec3 | null; landed: boolean }>();
-
-        for (let n = 0; n < ticks; n++) {
-          night.engine.step(1);
-          const tick = world.tick;
-          for (const t of world.things.list as Thing[]) {
-            if (t.data.mvSeat !== "Sal" || !kinds.has(String(t.data.mvKind)) || t.where === "away") continue;
-            const kind = String(t.data.mvKind);
+          } else if (PLAY_KINDS.has(kind)) {
             const on = stepsOnMove(world.things.list, t);
             const drawn = drawnOnMove(world, t, tick);
             const at: Vec3 | null = drawn ? (drawn.hidden ? null : drawn.p) : [t.p[0], t.p[1], t.p[2]];
             const first = Number(t.data.mvFirst);
             const key = `${t.id}:${kind}`;
-            let s = seen.get(key);
+            let s = playSeen.get(key);
             if (!s || s.first !== first) {
               s = { first, at: null, landed: false };
-              seen.set(key, s);
-              totalMoves++;
-              byKind.set(kind, (byKind.get(kind) ?? 0) + 1);
+              playSeen.set(key, s);
+              playMoves++;
+              playByKind.set(kind, (playByKind.get(kind) ?? 0) + 1);
             }
             if (on && !s.landed) {
               const releaseTick = on.move.cutAt !== null ? Math.min(on.steps.touch, on.move.cutAt) : on.steps.touch;
-              if (tick < releaseTick && at && far(at, on.move.from) > 1e-9) leftEarly++;
+              if (tick < releaseTick && at && far(at, on.move.from) > 1e-9) playLeftEarly++;
             }
             if (s.at && at && !s.landed) {
               const stepMm = far(s.at, at) * 1000;
-              if (stepMm > longestMm) longestMm = stepMm;
-              if (stepMm > STEPS.stepMostM * 1000 + 1e-6) over60++;
+              if (stepMm > playLongestMm) playLongestMm = stepMm;
+              if (stepMm > STEPS.stepMostM * 1000 + 1e-6) playOver60++;
             }
             if (!drawn && !t.data.path) s.landed = true;
             s.at = at;
@@ -231,14 +227,57 @@ describe("B572 (2): Sal HandSteps giver (deal, gather, pot)", () => {
         }
       }
 
-      const noStepsTotal = [...kinds].reduce((sum, k) => sum + (noSteps.get(`Sal ${k}`) ?? 0), 0);
-      console.log(
-        `MEASURED Sal play moves (hand.whole ${tier} seeds 2,5,9): moves=${totalMoves} (${[...byKind.entries()].map(([k, v]) => `${k}=${v}`).join(", ")}), noSteps=${noStepsTotal}, leftEarly=${leftEarly}, over60=${over60}, longest=${longestMm.toFixed(1)}mm`,
-      );
-      expect(totalMoves).toBeGreaterThan(0);
-      expect(noStepsTotal).toBe(0);
-      expect(leftEarly).toBe(0);
-      expect(over60).toBe(0);
-    });
+      const result: HandWholeWalk = {
+        dealMoves,
+        dealNoSteps: noSteps.get("Sal deal") ?? 0,
+        dealLeftEarly,
+        dealOver30AtTouch,
+        dealOver60,
+        dealLongestMm,
+        dealMaxTouchMm,
+        playMoves,
+        playNoSteps: [...PLAY_KINDS].reduce((sum, k) => sum + (noSteps.get(`Sal ${k}`) ?? 0), 0),
+        playLeftEarly,
+        playOver60,
+        playLongestMm,
+        playByKind,
+      };
+      walkCache.set(cacheKey, result);
+      return result;
+    } finally {
+      unreg();
+      forgetNoSteps();
+    }
+  }
+
+  for (const tier of ["film", "rough"] as const) {
+    for (const seed of [2, 5, 9]) {
+      it(`hand.whole ${tier} seed ${seed}: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60`, () => {
+        const m = walkHandWhole(tier, seed);
+        console.log(
+          `MEASURED Sal deal (hand.whole ${tier} seed ${seed}): moves=${m.dealMoves}, noSteps=${m.dealNoSteps}, leftEarly=${m.dealLeftEarly}, over30AtTouch=${m.dealOver30AtTouch}, over60=${m.dealOver60}, longest=${m.dealLongestMm.toFixed(1)}mm, maxTouch=${m.dealMaxTouchMm.toFixed(1)}mm`,
+        );
+        expect(m.dealMoves).toBeGreaterThan(20);
+        expect(m.dealNoSteps).toBe(0);
+        expect(m.dealLeftEarly).toBe(0);
+        expect(m.dealOver30AtTouch).toBe(0);
+        expect(m.dealOver60).toBe(0);
+      });
+    }
+  }
+
+  for (const tier of ["film", "rough"] as const) {
+    for (const seed of [2, 5, 9]) {
+      it(`hand.whole ${tier} seed ${seed}: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60`, () => {
+        const m = walkHandWhole(tier, seed);
+        console.log(
+          `MEASURED Sal play moves (hand.whole ${tier} seed ${seed}): moves=${m.playMoves} (${[...m.playByKind.entries()].map(([k, v]) => `${k}=${v}`).join(", ")}), noSteps=${m.playNoSteps}, leftEarly=${m.playLeftEarly}, over60=${m.playOver60}, longest=${m.playLongestMm.toFixed(1)}mm`,
+        );
+        expect(m.playMoves).toBeGreaterThan(0);
+        expect(m.playNoSteps).toBe(0);
+        expect(m.playLeftEarly).toBe(0);
+        expect(m.playOver60).toBe(0);
+      });
+    }
   }
 });
