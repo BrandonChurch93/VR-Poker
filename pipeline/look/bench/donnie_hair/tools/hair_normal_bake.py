@@ -1,7 +1,7 @@
 """Bake the normal picture's texels under the crown's and sides' hair rows of a rough head anew from Brandon's file (B1571 (3)). A trial: the output is a
 trial copy, not a bound file.
 
-  python3 -B hair_normal_bake.py --head rough.glb [--times 1|2] [--nearest] [--sigma 0.5] [--out trial.glb] [--patch texels.npz] [--json out.json]
+  python3 -B hair_normal_bake.py --head rough.glb [--times 1|2] [--nearest] [--sigma 0.5 | --lockMm 3 --near 400] [--out trial.glb] [--patch texels.npz] [--json out.json]
 
 The head's draw has no TANGENT, so the game (three.js) makes the frame of each px from the row itself: with Pu, Pv the row's change of place for one step of
 u, v, N the px' own normal and d the sign of (Pu x Pv) . (the row's face normal): T = d Pv x N, B = d N x Pu, both divided by the longer of the two, and the
@@ -61,7 +61,7 @@ def cover(UV, T, rows, S, slack=0.02):
     return who, W
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--times', type=int, default=1); ap.add_argument('--sigma', type=float, default=0.5); ap.add_argument('--near', type=int, default=16); ap.add_argument('--nearest', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--times', type=int, default=1); ap.add_argument('--sigma', type=float, default=0.5); ap.add_argument('--near', type=int, default=16); ap.add_argument('--nearest', action='store_true'); ap.add_argument('--lockMm', type=float, help='only his relief that is this far apart or more: his normals within 3 sigma of the line are averaged with a bell of sigma 0.187 x this (half the height of a wave of this length stays, 0.06 of one half as long, 0.84 of one twice as long); give --near large enough to hold them all')
     ap.add_argument('--win', default='-56,58,56,100'); ap.add_argument('--zmin', type=float, default=-40.0); ap.add_argument('--out'); ap.add_argument('--patch'); ap.add_argument('--json')
     ap.add_argument('--his', default='/tmp/tripo/donnie'); ap.add_argument('--hisNormal', default='/tmp/tripo/donnie/image2.png'); ap.add_argument('--frames', default=os.path.join(HERE, '..', 'tripo', 'hair.on_head.frames.json')); ap.add_argument('--key', default='donnie.rough'); ap.add_argument('--kept', default=os.path.join(HERE, '..', 'tripo', 'donnie.hair.kept.npz'))
     a = ap.parse_args(); x0, y0, x1, y1 = [float(v) for v in a.win.split(',')]
@@ -75,13 +75,16 @@ def main():
     Pu, Pv, d, ok = row_frames(P, UV, T); Tn, Bn = frame(Pu[r], Pv[r], d[r], n0)
     area = 0.5 * np.linalg.norm(np.cross(P[T[cs, 1]] - P[T[cs, 0]], P[T[cs, 2]] - P[T[cs, 0]]), axis=1).sum() * 1e6; mmTexel = float(np.sqrt(area / max(len(r), 1)))
     HP, HS, HN, hinfo = his_normals(a); tree = cKDTree(HP); d0, i0 = tree.query(p, k=1, workers=-1); foot = p + ((HP[i0] - p) * n0).sum(1, keepdims=True) * n0
-    dk, ik = tree.query(foot, k=a.near, workers=-1); q = HP[ik] - p[:, None, :]; lat = q - (q * n0[:, None, :]).sum(2, keepdims=True) * n0[:, None, :]; sg = a.sigma * mmTexel / 1000
-    facing = np.clip(((HS[ik] * n0[:, None, :]).sum(2) - 0.1) / 0.2, 0, 1)        # his points whose normal is turned away from the row's (an under side, an inner layer) are left out
-    wt = (np.exp(-(lat * lat).sum(2) / (2 * sg * sg)) + 1e-12) * facing; none = wt.sum(1) < 1e-9; wt[none] = 1e-12; tgt = unit((HS[ik] * wt[:, :, None]).sum(1)); tgtPlain = unit((HN[ik] * wt[:, :, None]).sum(1)); tgt[none] = n0[none]; tgtPlain[none] = n0[none]
+    sg = (a.sigma * mmTexel if not a.lockMm else 0.187 * a.lockMm) / 1000; reach = np.inf if not a.lockMm else 3 * sg; tgt = np.zeros_like(p); tgtPlain = np.zeros_like(p); none = np.zeros(len(p), bool); used = np.zeros(len(p)); HPx = np.vstack([HP, [[1e9, 1e9, 1e9]]]); HSx = np.vstack([HS, [[0, 0, 0]]]); HNx = np.vstack([HN, [[0, 0, 0]]])
+    for c0 in range(0, len(p), 8000):
+        sl = slice(c0, c0 + 8000); dk, ik = tree.query(foot[sl], k=a.near, distance_upper_bound=reach, workers=-1); got = np.isfinite(dk); q = HPx[ik] - p[sl][:, None, :]; lat = q - (q * n0[sl][:, None, :]).sum(2, keepdims=True) * n0[sl][:, None, :]
+        facing = np.clip(((HSx[ik] * n0[sl][:, None, :]).sum(2) - 0.1) / 0.2, 0, 1) * got        # his points whose normal is turned away from the row's (an under side, an inner layer) are left out
+        wt = (np.exp(-np.where(got, (lat * lat).sum(2), 0) / (2 * sg * sg)) + 1e-12) * facing; nn_ = wt.sum(1) < 1e-9; wt[nn_] = 1e-12; tg = unit((HSx[ik] * wt[:, :, None]).sum(1)); tp = unit((HNx[ik] * wt[:, :, None]).sum(1)); tg[nn_] = n0[sl][nn_]; tp[nn_] = n0[sl][nn_]
+        tgt[sl] = tg; tgtPlain[sl] = tp; none[sl] = nn_; used[sl] = got.sum(1)
     ang = lambda u, w_: np.degrees(np.arccos(np.clip((u * w_).sum(1), -1, 1))); st = lambda x: [round(float(x.mean()), 2), round(float(np.percentile(x, 50)), 2), round(float(np.percentile(x, 95)), 2)]
     dec = lambda m, ysign: unit(Tn * m[:, 0:1] + ysign * Bn * m[:, 1:2] + n0 * m[:, 2:3]); now = unit(pic[yy, xx].astype(np.float64) / 127.5 - 1)
     out = {'tool': 'pipeline/look/bench/donnie_hair/tools/hair_normal_bake.py', 'head': os.path.basename(a.head), 'headSha256': hashlib.sha256(open(a.head, 'rb').read()).hexdigest(), 'pictureWas': S0, 'pictureNow': S, 'times': a.times, 'madeLargerBy': None if a.times == 1 else ('each texel four times' if a.nearest else 'bicubic'), 'sigmaTexels': a.sigma,
-           'crownAndSidesRows': int(cs.sum()), 'texelsBaked': int(len(r)), 'mmATexel': round(mmTexel, 3), 'his': hinfo, 'hisNearestPointMm_mean_p95': [round(float(d0.mean() * 1000), 3), round(float(np.percentile(d0, 95) * 1000), 3)],
+           'crownAndSidesRows': int(cs.sum()), 'lockMm': a.lockMm, 'bellSigmaMm': round(sg * 1000, 3), 'hisPointsAskedForATexel': a.near, 'hisPointsUsedForATexel_least_middle_most': [int(used.min()), float(np.median(used)), int(used.max())], 'texelsWhoseHisPointsFilledTheAsk': int((used >= a.near).sum()), 'texelsBaked': int(len(r)), 'mmATexel': round(mmTexel, 3), 'his': hinfo, 'hisNearestPointMm_mean_p95': [round(float(d0.mean() * 1000), 3), round(float(np.percentile(d0, 95) * 1000), 3)],
            'texelsWhereNoneOfHisPointsFacesTheRow_laidFlat': int(none.sum()), 'presentAgainstHis_deg_mean_mid_p95': {'asTheGameDecodes': st(ang(dec(now, -1.0), tgt)), 'yNotTurned': st(ang(dec(now, 1.0), tgt)), 'aFlatPicture': st(ang(n0, tgt))}}
     Minv = np.linalg.inv(np.stack([Tn, Bn, n0], -1)); c = (Minv @ tgt[:, :, None])[:, :, 0]; lo = np.sin(np.radians(3.0)); c = unit(c); low = c[:, 2] < lo
     c[low, 2] = lo; c[low, :2] = unit(c[low, :2]) * np.sqrt(1 - lo * lo); m = np.stack([c[:, 0], -c[:, 1], c[:, 2]], -1); px = np.clip(np.round((m + 1) * 127.5), 0, 255).astype(np.uint8)

@@ -63,6 +63,7 @@ def main():
     def picture(ii): im = Image.open(io.BytesIO(raws[J['images'][ii]['bufferView']])); return im, np.asarray(im.convert('RGB')).copy()
     def store(ii, im0, arr, was, changed):
         bio = io.BytesIO(); jpg = J['images'][ii]['mimeType'] == 'image/jpeg'
+        if not changed.any(): return {'name': J['images'][ii].get('name'), 'size': int(arr.shape[0]), 'format': 'the picture\'s own bytes kept, not encoded anew (no texel written)', 'bytesWas': len(raws[J['images'][ii]['bufferView']]), 'bytesNow': len(raws[J['images'][ii]['bufferView']]), 'texelsWritten': 0}
         if jpg: Image.fromarray(arr).save(bio, 'JPEG', qtables=im0.quantization, subsampling=JpegImagePlugin.get_sampling(im0), optimize=True)
         else: Image.fromarray(arr).save(bio, 'PNG', optimize=True)
         r = {'name': J['images'][ii].get('name'), 'size': int(arr.shape[0]), 'format': 'JPEG, the picture\'s own tables' if jpg else 'PNG', 'bytesWas': len(raws[J['images'][ii]['bufferView']]), 'bytesNow': len(bio.getvalue()), 'texelsWritten': int(changed.sum())}
@@ -100,7 +101,7 @@ def main():
         skin = ~hair; ref = (K == 0) & (LE >= a.stretched); skinC = np.median(own[ref], 0); hairC = np.median(own[(K == 2) & dark], 0); out['hairsDarkColour'] = [round(float(v), 1) for v in hairC]; out['skinsMiddleColour'] = [round(float(v), 1) for v in skinC]
         mr = [r for r in rows if kind[r] == 1]; ar = np.array([0.5 * np.linalg.norm(np.cross(P[T[r][1]] - P[T[r][0]], P[T[r][2]] - P[T[r][0]])) for r in mr]); ls = np.array([max(np.linalg.norm(P[T[r][i]] - P[T[r][(i + 1) % 3]]) for i in range(3)) for r in mr]); lmh = lambda v: [round(float(q), 2) for q in (np.min(v), np.median(v), np.max(v))]
         ah = [r for r in rows if kind[r] == 2 and least[r] < a.stretched]; aa = np.array([0.5 * np.linalg.norm(np.cross(P[T[r][1]] - P[T[r][0]], P[T[r][2]] - P[T[r][0]])) for r in ah]); mh = (K == 1) & hair; sh = (K == 2) & (LE < a.stretched)
-        out['hairAndSkinRows'] = {'n': len(mr), 'areaMm2_least_middle_most': lmh(ar), 'areaMm2_sum': round(float(ar.sum()), 1), 'longestSideMm_least_middle_most': lmh(ls), 'hairTexels': int(mh.sum()), 'skinSideTexels': int(((K == 1) & skin).sum()), 'hairTexelsAMm2': round(float(mh.sum() / max(ar.sum(), 1e-9)), 3),
+        out['hairAndSkinRows'] = {'n': len(mr), 'rowNumbersInTheHeadsDraw': [int(r) for r in mr], 'areaMm2_ofEach': [round(float(x), 1) for x in ar], 'areaMm2_least_middle_most': lmh(ar), 'areaMm2_sum': round(float(ar.sum()), 1), 'longestSideMm_least_middle_most': lmh(ls), 'hairTexels': int(mh.sum()), 'skinSideTexels': int(((K == 1) & skin).sum()), 'hairTexelsAMm2': round(float(mh.sum() / max(ar.sum(), 1e-9)), 3),
                                   'hairTexels_meanOfRgb_middle_spread': [round(float(np.median(mean[mh])), 1), round(float(mean[mh].std()), 1)] if mh.any() else None}
         fnr = lambda r: (lambda v: v / (np.linalg.norm(v) + 1e-12))(np.cross(P[T[r][1]] - P[T[r][0]], P[T[r][2]] - P[T[r][0]])); cen = lambda rr: np.array([P[T[r]].mean(0) for r in rr]); sk = [r for r in rows if kind[r] == 0]; hr = [r for r in rows if kind[r] == 2]
         if len(mr) and len(sk) and len(hr):
