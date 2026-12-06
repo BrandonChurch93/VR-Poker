@@ -77,6 +77,8 @@ interface Hand extends HandPose {
   stroke: { step: Vec3; left: number } | null;
   /** The pointer's place when the button came up over a place past the bound: the thing is sent there by the stroke. */
   sendTo: Vec3 | null;
+  /** The thing this hand has asked back by the table's slide and waits for at its waiting place (the lead's B1366, 3), and the height it lay at. */
+  calls: { id: string; y: number } | null;
   /** How far a thing let go at each of STROKE.speeds goes on, metres: read once for the thing in the hand. */
   ways: { id: string; y: number; u: Vec3; ds: number[] } | null;
   /** Ticks the wrist has stood still at the bound with a thing whose way is home. */
@@ -237,7 +239,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const MAX_VALID_TICK = 1e9;
   const isValidTick = (tick: number): boolean => Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK;
   const queue: { tick: number; event: MouseEvent }[] = [];
-  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false, tookAt: null, follow: 0, stroke: null, sendTo: null, ways: null, still: 0 });
+  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false, tookAt: null, follow: 0, stroke: null, sendTo: null, ways: null, still: 0, calls: null });
   // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
   // start turned up from that line to it; the drag's limits stay about the line to the table.
   const toTable = norm(sub([0, feltY, 0.12], headAt));
@@ -502,9 +504,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   /** How far over a standing thing's grasp the hand comes before it comes down, above the thing's half height, and the arc of its way there, metres. */
   const OVER_STANDING_M = 0.08;
   const OVER_LIFT_M = 0.05;
+  /** How far over the top of a thing that is sliding in the hand waits for it, metres. */
+  const OVER_SLIDING_M = 0.03;
+  /** How many ticks the waiting hand names the thing it asks back (the hands' system asks the table on the first). */
+  const CALL_TICKS = 3;
 
   // ---- what the events do ----
-  const grab = (world: Readonly<World>, side: HandSide, lies: ThingShape, back = false) => {
+  const grab = (world: Readonly<World>, side: HandSide, lies: ThingShape, back = false, comesIn = 0) => {
     const h = s[side];
     let shape = lies;
     const grip = gripFor(side, shape);
@@ -516,6 +522,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // system gives it the hold from that far and the thing comes into the grip in the stroke's ticks (reach.ts,
     // STROKE_BACK). No tick of it is past the bound.
     if (back) pose = { ...pose, p: tidy3(onArm(side, pose.p, BOUND_FULL_M - BACK_INSIDE_M)) };
+    // THE SLIDE PLAYED BACKWARD (the lead's B1366, 3): where the table has the call the hand goes to that waiting
+    // place open, names the thing there for CALL_TICKS, and the hands' system asks the table to slide it to the
+    // place under the grip. The hand closes on nothing: callBack, below, sends it for the thing where the slide
+    // ends, and with no slide the hand comes back as it went.
+    if (back && port.slideBack) {
+      h.lift = 0;
+      h.turn = 0;
+      h.upWaiting = false;
+      h.mode = "reach";
+      h.calls = { id: shape.id, y: shape.p[1] };
+      const wait = { ...pose, pinch: 0, curl: CURLS.open };
+      play(h, [{ to: wait, ticks: reachTicks(h.p, wait.p), lift: 0.03 }, { to: wait, ticks: CALL_TICKS, holds: shape.id }, { ticks: 1, holds: null }]);
+      return;
+    }
     let over: HandPose | null = null;
     /** Out of a held fan: from over it, on the card's far edge, the palm to its face. */
     const fromFan = () => {
@@ -560,13 +580,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       down = pose;
       over = { ...pose, p: add(pose.p, [0, shape.halfHeight + OVER_STANDING_M, 0]) };
     }
+    // a thing that is sliding in (comesIn: the ticks its way still takes) is waited for over where it will lie
+    if (!over && comesIn > 0) {
+      down = pose;
+      over = { ...pose, p: add(pose.p, [0, 2 * shape.halfHeight + OVER_SLIDING_M, 0]) };
+    }
     h.lift = 0;
     h.turn = 0;
     h.upWaiting = false;
     h.tookAt = [shape.p[0], shape.p[1], shape.p[2]];
     h.mode = "reach";
     play(h, [
-      ...(over ? [{ to: over, ticks: reachTicks(h.p, over.p), lift: down ? OVER_LIFT_M : 0.03 }, { to: pose, ticks: ticks(0.25) }] : [{ to: pose, ticks: reachTicks(h.p, pose.p), lift: 0.03 }]),
+      ...(over ? [{ to: over, ticks: Math.max(reachTicks(h.p, over.p), comesIn), lift: comesIn > 0 ? 0 : down ? OVER_LIFT_M : 0.03 }, { to: pose, ticks: ticks(0.25) }] : [{ to: pose, ticks: reachTicks(h.p, pose.p), lift: 0.03 }]),
       { ticks: ticks(c.hands.motion.holdBeforeGrabSeconds[0]) },
       { to: { ...pose, ...closed }, ticks: ticks(0.1), holds: shape.id },
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
@@ -1038,9 +1063,40 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
     }
   };
+  /**
+   * The hand that asked its thing back (grab, above): once the table has it on its way the hand is sent for it
+   * where the way ends, over that place while it comes and down on it when it lies; the hold is then given as any
+   * hold is. Where the way ends past this hand's reach the hand goes no farther than its bound and comes back
+   * (ruling B1319, 4), and the thing lies nearer for the next press.
+   */
+  const callBack = (world: Readonly<World>, side: HandSide) => {
+    const h = s[side];
+    if (!h.calls) return;
+    const slide = world.hands.more[side].slide;
+    if (!slide || slide.id !== h.calls.id || slide.until < s.tick) {
+      if (h.line.length === 0) h.calls = null;
+      return;
+    }
+    const shape = port.shape(world, h.calls.id);
+    const y = h.calls.y;
+    h.calls = null;
+    h.holds = null; // (the closing names it again)
+    if (!shape) return;
+    const lies: ThingShape = { ...shape, p: [slide.ends[0], y, slide.ends[1]], where: "table" };
+    const comesIn = slide.until - s.tick + 2;
+    if (dist(graspPose(side, c, lies).p, shoulderOf(side, c)) <= BOUND_FULL_M) grab(world, side, lies, false, comesIn);
+    else {
+      const wait = { ...graspPose(side, c, lies), pinch: 0, curl: CURLS.open };
+      wait.p = tidy3(onArm(side, wait.p, BOUND_FULL_M - BACK_INSIDE_M));
+      h.mode = "reach";
+      play(h, [{ to: wait, ticks: Math.max(reachTicks(h.p, wait.p), comesIn) }]);
+    }
+  };
   const stepOnce = (world: Readonly<World>) => {
     clearStaleHold(world, "left");
     clearStaleHold(world, "right");
+    callBack(world, "left");
+    callBack(world, "right");
     while (queue.length > 0 && queue[0].tick <= s.tick) take(world, queue.shift()!.event);
     move(world, "left");
     move(world, "right");

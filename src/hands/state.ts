@@ -25,6 +25,11 @@ export interface HandMore {
   wrapped?: boolean;
   /** This hold was given from the hand's waiting place to a thing past the reach (reach.ts, STROKE_BACK): the thing comes into the grip in the stroke's ticks. Absent on every other hold. */
   byStroke?: boolean;
+  /**
+   * The thing this hand asked back by the table's slide (port.slideBack; the lead's B1366, 3): its id, the tick its
+   * way ends, and where it then lies [x, z]. The hold is not given before that tick. Absent before any.
+   */
+  slide?: { id: string; until: number; ends: [number, number]; arrives: boolean };
   /** The fingers' curls at the tick the stroke in reverse gave the hold: they close from these as the thing comes (the lead's B1366, 4). */
   curlFrom?: FiveFingers;
   /** The tick the fingers last closed (a pinch or a fist began), -1 before any. */

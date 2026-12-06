@@ -40,6 +40,9 @@ const lyingRow = (world: Readonly<World>) => playersCards(world).filter((t) => s
 const heldFan = (world: Readonly<World>) => playersCards(world).filter((t) => spotOf(t) === "fan" && side(t) !== null);
 const flat = (p: Vec3): [number, number] => [p[0], p[2]];
 const lies = (t: Thing) => t.where === "table" && t.heldBy === null && !t.data.path;
+/** The table's slide played backward (letgo.ts, slideBack), where the table in this tree has it. */
+type SlideBackCall = (things: World["things"], t: Thing, to: [number, number], round?: boolean) => { ticks: number; ends: [number, number]; arrives: boolean; stoppedBy: string; shortM: number } | null;
+const tableSlideBack = (table as unknown as { slideBack?: SlideBackCall }).slideBack;
 
 /** The table's hold of a fan or of a single card, from where the hands' grip has the thing. */
 const holdOf = (thing: Pose, up: number): Pose => ({ p: add(thing.p, rot(thing.q, [0, 0, up])), q: qMul(thing.q, TO_HOLD) });
@@ -180,6 +183,25 @@ export const realTablePort = (): TablePort => {
         return false;
       }),
     // the table's own steps on a copy of its things (things.ts, stepFreeThings; queries.ts, release): nothing of the world is written
+    // the table's own slide played backward: read first on a copy, straight and then round what stands between,
+    // and asked of the table the way that ends nearer the place
+    ...(typeof tableSlideBack === "function"
+      ? {
+          slideBack: (world: World, id: string, to: [number, number]) => {
+            const t = world.things.list.find((x) => x.id === id);
+            if (!t) return null;
+            const read = (round: boolean) => {
+              const copy = structuredClone(world.things);
+              return tableSlideBack(copy, copy.list.find((x) => x.id === id)!, to, round);
+            };
+            const straight = read(false);
+            if (!straight) return null;
+            const round = straight.arrives ? null : read(true);
+            const r = tableSlideBack(world.things, t, to, round !== null && round.ticks > 0 && round.shortM < straight.shortM - 1e-6);
+            return r ? { ticks: r.ticks, ends: [r.ends[0], r.ends[1]] as [number, number], arrives: r.arrives, stoppedBy: r.stoppedBy } : null;
+          },
+        }
+      : {}),
     playersLying: (world, id) =>
       world.things.list.some((t) => t.id === id && lies(t) && (t.kind === "keys" || (isMoney(t) && t.owner === "You") || (mine(t) && spotOf(t) !== "fan"))),
     restOf: (world, id, from, v) => {

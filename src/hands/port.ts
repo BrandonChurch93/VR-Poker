@@ -99,4 +99,14 @@ export interface TablePort {
    * reverse (src/hands/reach.ts, STROKE_BACK; the lead's B1347, 1).
    */
   playersLying?(world: Readonly<World>, id: string): boolean;
+  /**
+   * THE SLIDE PLAYED BACKWARD (the table's own call, src/scenes/table/letgo.ts slideBack; the lead's B1366, 2 and 3):
+   * the player's own stack, roll, bill or card, or the keys, lying at rest on the table, slides over the felt to
+   * `to` [x, z], straight where that arrives and round what stands between where it does not. The one thing the
+   * hands ask the table to move: from the call on the thing is on a way of the table's, and `ticks` steps of the
+   * table later it lies at `ends`, at rest (`arrives` false: something stood between and it lies short). Null when
+   * it is no such thing; ticks 0 when it does not move. Absent on a table that has no such call: the hands then
+   * give the hold from where the hand waits, as before (reach.ts, STROKE_BACK).
+   */
+  slideBack?(world: World, id: string, to: [number, number]): { ticks: number; ends: [number, number]; arrives: boolean; stoppedBy: string } | null;
 }

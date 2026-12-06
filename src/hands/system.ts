@@ -24,6 +24,8 @@ export interface TableRail {
   railRise: number;
 }
 
+/** A thing asked back by the table's slide is not asked again by the same hand before this many ticks after its way's end. */
+const SLIDE_AGAIN_TICKS = 30;
 /** The most the closing fingers put the solid hand up from the real one in one tick, metres (the lead's B1382, 7: the bar is 5 mm a tick). */
 const CLOSE_RISE_M = 0.004;
 
@@ -359,6 +361,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) return false;
           if (otherHolds !== null && s.id === otherHolds) return false;
           if (wants !== "" && s.id !== wants) return false;
+          // a thing this hand asked back by the table's slide is taken where its way ends, not as it passes
+          if (m.slide && s.id === m.slide.id && tick <= m.slide.until) return false;
           const whole = gripOf(side, s).name === "fist";
           const from = whole ? palmAt : pinchAt;
           // A thing the whole hand takes is taken by the palm: it has to lie where the palm faces, not beside the
@@ -387,7 +391,18 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
             Number.isFinite(far.radius) &&
             Number.isFinite(far.halfHeight) &&
             port.playersLying?.(world, far.id) === true;
-          if (far !== null && own) {
+          if (far !== null && own && port.slideBack) {
+            // THE SLIDE PLAYED BACKWARD (the lead's B1366, 3): where the table has the call, the thing is not given
+            // from afar. It is asked back to the place under this hand's grip by the table's own slide, which
+            // passes through nothing and pushes nothing, and the hold is given at the slide's end as any hold is,
+            // to a hand that is then on it.
+            if (!m.slide || m.slide.id !== far.id || tick > m.slide.until + SLIDE_AGAIN_TICKS) {
+              const under = toRoom(clay, gripOf(side, far).thingInHand.p);
+              const r = port.slideBack(world, far.id, [under[0], under[2]]);
+              // (asked once: a thing that does not move, ticks 0, is not asked again each tick the source names it)
+              if (r) m.slide = { id: far.id, until: tick + r.ticks, ends: r.ends, arrives: r.arrives };
+            }
+          } else if (far !== null && own) {
             hit = far;
             byStroke = true;
           }

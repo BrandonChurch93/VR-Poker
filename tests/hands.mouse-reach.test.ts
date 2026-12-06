@@ -521,6 +521,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
       const feltY = config.seat.tableHeightM;
       const commitTicks = Math.round(config.game.commitSeconds * hz);
       let pastBoth = 0;
+      /** Whether the table in this tree has the slide played backward (src/hands/port.ts, slideBack). */
+      const slides = typeof tablePort.slideBack === "function";
+      const slid: string[] = [];
+      let short = 0;
       for (const side of HAND_SIDES) {
         for (const [what, px, pz] of STROKE_PLACES) {
           const b = bench(side);
@@ -554,7 +558,9 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             (hand) => b.from(hand, id) > BOUND_M + LEAN_M,
           );
           if (past) pastBoth++;
-          // the button down on it again, the pointer where it was: inside game.commitSeconds
+          // the button down on it again, the pointer on it (where it was, or where the table's own way left the
+          // thing): inside game.commitSeconds
+          if (Math.hypot(rest[0] - px, rest[2] - pz) > 0.01) b.to(rest, 0.2);
           b.mark();
           const pressedAt = b.world.tick;
           b.mouse.push(b.world.tick, { type: "down" });
@@ -577,6 +583,38 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             console.log(
               `${say}: the wrist's largest step in one tick, out to the hold ${out.mm.toFixed(2)} mm (${out.side}, tick ${out.tick - pressedAt} of ${heldAt - pressedAt}); in the stroke's 4 ticks after the hold ${came.mm.toFixed(2)} mm (${came.side}); in the 8 ticks after those ${home12.mm.toFixed(2)} mm (${home12.side}, tick ${home12.tick - heldAt}); in the 8 after those ${later.mm.toFixed(2)} mm (${later.side}, tick ${later.tick - heldAt})`,
             );
+          // THE SLIDE PLAYED BACKWARD (the lead's B1366, 3), on a tree whose table has the call: the hands ask the
+          // table, and the hold is given at the slide's end. Where something stands between, the table's slide
+          // ends short and passes through nothing: the thing then lies where the table left it, in no hand, and
+          // the row is named with what stopped it.
+          if (past && slides) {
+            const asked =
+              HAND_SIDES.map((x) => b.world.hands.more[x].slide).find(
+                (sl) => sl && sl.id === id,
+              ) ?? null;
+            expect(asked, `${say}: asked back of the table`).not.toBeNull();
+            const now = lies();
+            const line = `${say}: the table's slide ${asked!.arrives ? "arrives" : "ends short"} at (${asked!.ends[0].toFixed(3)}, ${asked!.ends[1].toFixed(3)}), ${(Math.hypot(asked!.ends[0] - rest[0], asked!.ends[1] - rest[2]) * 1000).toFixed(1)} mm from where it lay; ${back === null ? "in no hand" : `in the ${back} hand ${after} ticks after the press`}`;
+            slid.push(line);
+            if (process.env.REACH_ROWS) console.log(line);
+            if (back === null) {
+              expect(
+                Math.hypot(now[0] - asked!.ends[0], now[2] - asked!.ends[1]),
+                `${say}: lies where the table's slide ended, metres`,
+              ).toBeLessThanOrEqual(0.001);
+              expect(
+                b.farthest(),
+                `${say}: the farthest a wrist stood from its shoulder, metres`,
+              ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+              expect(
+                b.glassPushedMm(),
+                `${say}: his glass moved with no hand closed on it, mm`,
+              ).toBe(0);
+              b.up();
+              short++;
+              continue;
+            }
+          }
           expect(
             back,
             `${say}: back in a hand inside game.commitSeconds of its rest (${after + 3} of ${commitTicks} ticks)`,
@@ -633,6 +671,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         pastBoth,
         "rows whose thing lay past both hands' reach",
       ).toBeGreaterThanOrEqual(6);
+      if (slides)
+        console.log(
+          `the slide played backward, MEASURED on this tree's table: ${slid.length} rows asked of the table, ${slid.length - short} ended in a hand, ${short} ended short and in no hand\n${slid.join("\n")}`,
+        );
     },
     LONG,
   );
