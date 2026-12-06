@@ -6,16 +6,16 @@
       "side": "left",
       "level": "rough",
       "file": "public/models/hands/left-hand.rough.glb",
-      "bytes": 1949932,
-      "kb": 1904.2,
-      "totalTris": 15170,
+      "bytes": 1963832,
+      "kb": 1917.8,
+      "totalTris": 14792,
       "meshCount": 3,
       "boneCount": 25,
       "skinningWarnings": 0,
       "perMesh": {
         "left_hand": {
-          "verts": 5300,
-          "tris": 10498
+          "verts": 5111,
+          "tris": 10120
         },
         "left_hand_shadow": {
           "verts": 2344,
@@ -27,7 +27,7 @@
         }
       },
       "parts": {
-        "clay": 7212,
+        "clay": 6834,
         "nails": 820,
         "cuff": 1650,
         "button": 332,
@@ -43,16 +43,16 @@
       "side": "right",
       "level": "rough",
       "file": "public/models/hands/right-hand.rough.glb",
-      "bytes": 1904452,
-      "kb": 1859.8,
-      "totalTris": 14676,
+      "bytes": 1921112,
+      "kb": 1876.1,
+      "totalTris": 14300,
       "meshCount": 2,
       "boneCount": 25,
       "skinningWarnings": 0,
       "perMesh": {
         "right_hand": {
-          "verts": 5043,
-          "tris": 10020
+          "verts": 4855,
+          "tris": 9644
         },
         "right_hand_shadow": {
           "verts": 2345,
@@ -60,7 +60,7 @@
         }
       },
       "parts": {
-        "clay": 7218,
+        "clay": 6842,
         "nails": 820,
         "cuff": 1650,
         "button": 332,

@@ -1,0 +1,25 @@
+{
+ "what": "the tool's right clay beside its left clay with x negated, point by point, as the bones lie in the file (the outputs of the stand-ins 'bind' and 'other')",
+ "rows": {
+  "bind_film": {
+   "leftClayPoints": 70694,
+   "rightClayPoints": 70694,
+   "mostRightOffTheLeftsMirrorMm": 0.0
+  },
+  "bind_rough": {
+   "leftClayPoints": 5376,
+   "rightClayPoints": 5371,
+   "mostRightOffTheLeftsMirrorMm": null
+  },
+  "other_film": {
+   "leftClayPoints": 33244,
+   "rightClayPoints": 33244,
+   "mostRightOffTheLeftsMirrorMm": 0.0
+  },
+  "other_rough": {
+   "leftClayPoints": 5329,
+   "rightClayPoints": 5349,
+   "mostRightOffTheLeftsMirrorMm": null
+  }
+ }
+}
