@@ -601,3 +601,36 @@ by sums over the layout (`src/shop/card.ts`), widths by a typewriter face's adva
   word nor price can be read at that size, before or after; at 3x the tabs' words are larger and each struck
   price's line is level; the lower row's right tile is under the right hand in both. What still differs from the
   blind reading's ask: the tiles carry no names (the kit), and the struck price's type is the size it was.
+
+## Read for B930 (4)'s last step: the referee and the sounds for money moving after the player leaves
+
+Nothing was changed for this: B1077 (3) allows no edit in `src/game/`, and the give-back of B1077 (2) is not built.
+What is here is what the files say (STATED by the code, read on 62b2bfdc) and one run.
+
+- `src/game/game.ts`, `playerLeaves()`: a pot he has won that Sal has not pushed is pushed first (`pot_pushed`,
+  before `player_left`); in the middle of a hand his cards are folded and what is in the middle stays there;
+  `player_left` carries his dollars; `finishNight("left")` sets the night over and the next step `end_night`.
+  `player()` returns false for every input once the night is over, before any `move_refused`; the one step left,
+  `end_night`, emits `night_ended` and nothing else. So `game` moves no money after `player_left`: no
+  `money_spent`, no `pot_pushed`, no `stacks_returned`. No happening gives money back to the player from the
+  house at any time (`money_spent` goes to the house or to a man, never from them).
+- `src/game/referee.ts`: `player_left` checks that its dollars are the stacks the referee counts, takes him out
+  of the hand if he was in it and closes the hand; `night_ended` checks the same dollars again and that no hand is
+  open; any happening after `night_ended` is "something happened after the night ended"; after every happening
+  the whole money is counted ("money was made or lost"). Between `player_left` and `night_ended` the referee has
+  no rule of its own against money moving; the sum is the only guard there.
+- MEASURED: `npx vitest run tests/game.rules.test.ts --project unit -t leav` on 62b2bfdc: 4 of 4 passed (71 not
+  chosen by the filter), 0.72 s. That file (not the shop's; not edited) holds that he leaves from every stage,
+  that `night_ended` is the last happening, that its dollars equal `player_left`'s, that the referee has no
+  problem and that a move after it is not taken.
+- The sounds, `src/sound/system.ts` `soundOfHappening`: money sounds are `money.push` for `ante_paid` and a
+  betting `move`, `money.rake` for `pot_pushed`, `keys.drop` for `keys_staked`. `money_spent`, `player_left` and
+  `night_ended` have no sound there. The one money sound that can come with a leaving is the `money.rake` of the
+  pot pushed to him first, on the same step and before `player_left`.
+- The shop's side, `src/shop/buying.ts`: once the night is over, orders not paid for (`queued`, and
+  `taking_payment` with no `money_spent` on that tick) are dropped with no `buy.short` and nothing served; a
+  spend confirmed on the very tick the night ends is counted as paid first; an order paid for and held (`waiting`)
+  is still owed and is served after the night is over (`shop.under`, `shop.slide` are the shop's two sounds
+  there; neither is a money sound). The shop sends no spend once the night is over (`src/game/system.ts` reads
+  `world.shop.spends` only while the night is not over).
+- UNKNOWN: whether a paid order held at the leaving is served before the page leaves the room; not run here.
