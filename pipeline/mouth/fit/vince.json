@@ -1,0 +1,73 @@
+{
+ "man": "Vince",
+ "scale": 1.42,
+ "origin": [
+  0.0,
+  -0.11,
+  0.046
+ ],
+ "pitchDegrees": 0,
+ "lowerShiftMm": [
+  0,
+  0,
+  0
+ ],
+ "lowerFollowsLip": 0.75,
+ "seat": {
+  "yawDegrees": -46.27,
+  "upM": 0.02,
+  "distanceM": 1.2427,
+  "note": "the player's eye [0,1.25,0.898] from Vince's mouth [-0.859,1.23,0]; he faces +x, so the eye is 46 degrees to his right"
+ },
+ "faces": {
+  "laugh": {
+   "mouthSmileLeft": 0.68,
+   "mouthSmileRight": 0.68,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "eyeSquintLeft": 0.34,
+   "eyeSquintRight": 0.34,
+   "eyeBlinkLeft": 0.1,
+   "eyeBlinkRight": 0.1,
+   "noseSneerLeft": 0.11,
+   "noseSneerRight": 0.11,
+   "jawOpen": 0.36,
+   "mouthLowerDownLeft": 0.2,
+   "mouthLowerDownRight": 0.2,
+   "mouthUpperUpLeft": 0.16,
+   "mouthUpperUpRight": 0.16
+  },
+  "smile": {
+   "mouthSmileLeft": 0.65,
+   "mouthSmileRight": 0.65,
+   "cheekSquintLeft": 0.42,
+   "cheekSquintRight": 0.42,
+   "eyeSquintLeft": 0.2,
+   "eyeSquintRight": 0.2,
+   "browOuterUpLeft": 0.1,
+   "browOuterUpRight": 0.1,
+   "browInnerUp": 0.08
+  },
+  "jawOpen1": {
+   "jawOpen": 1.0
+  },
+  "aa": {
+   "viseme_aa": 1.0
+  },
+  "PP": {
+   "viseme_PP": 1.0
+  },
+  "pucker": {
+   "mouthPucker": 0.5
+  },
+  "frown": {
+   "mouthFrownLeft": 0.86,
+   "mouthFrownRight": 0.86
+  },
+  "aaWidest": {
+   "viseme_aa": 1.0,
+   "jawOpen": 0.749
+  }
+ },
+ "keepInHead": true
+}

@@ -101,7 +101,7 @@ def look(draw, face, view, part, loop_rows, png=None, colour=None):
     # the upper row as the eye has it: the teeth told apart, and the line their lower edges make
     up = opening & (seen == 1) & front
     colsum = up.sum(0); has = np.nonzero(colsum > 0)[0]
-    if len(has):
+    if len(has) >= 5:
         span = colsum[has.min():has.max() + 1]
         runs = np.diff(np.concatenate([[0], (span > 0).astype(int), [0]]))
         low = np.array([np.nonzero(up[:, x])[0].max() for x in has], float)
@@ -110,6 +110,31 @@ def look(draw, face, view, part, loop_rows, png=None, colour=None):
         out["upperRow"] = {"widthPx": int(has.max() - has.min() + 1), "piecesCutApart": int((runs == 1).sum()),
                            "lowerEdgeSpanPx": round(float(low.max() - low.min()), 1), "lowerEdgeSpanMm": round(float((low.max() - low.min()) / mm), 2),
                            "notchesInTheLowerEdge": int(np.count_nonzero(np.diff(np.concatenate([[0], (low < np.convolve(low, np.ones(5) / 5, mode="same") - 0.6).astype(int), [0]])) == 1))}
+    # between the canines, from the lip's lit edge down to the upper row's top: what stands there (B1383 (2) (i)).
+    # The fold is skin whose face looks down by more than 30 degrees (it is lit from above, so it reads dark).
+    ut = np.nonzero(part == 1)[0]
+    if len(ut) and up.any():
+        xm = P[ut, 0] - np.median(P[ut, 0]); half = 0.62 * np.abs(xm).max()        # the canines' middles
+        near = ut[np.abs(np.abs(xm) - half) < 0.0015]
+        c0, c1 = (int(np.floor(sx[near].min())), int(np.ceil(sx[near].max()))) if len(near) else (0, W - 1)
+        nrm = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]); nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-12)
+        down = np.where(ids >= 0, nrm[np.clip(ids, 0, None), 1] < -0.5, False)
+        cnt = {"hollow": 0, "gums": 0, "tongue": 0, "lowerTeeth": 0, "skinFacingDown": 0}; cols = 0; deepest = 0
+        for x in range(max(c0, 0), min(c1, W - 1) + 1):
+            rows = np.nonzero(up[:, x])[0]
+            if not len(rows):
+                continue
+            cols += 1; top = rows.min(); run = 0
+            for y in range(top - 1, -1, -1):
+                s_ = seen[y, x]
+                if s_ == 0 and not down[y, x]:
+                    break                                   # the lip's lit face
+                key = {0: "skinFacingDown", 2: "lowerTeeth", 3: "tongue", 4: "gums", 5: "hollow"}.get(int(s_))
+                if key is None:
+                    break
+                cnt[key] += 1; run += 1
+            deepest = max(deepest, run)
+        out["betweenLipAndUpperRow"] = {"columnsBetweenTheCanines": cols, **cnt, "deepestMm": round(deepest / mm, 2)}
     if png:
         from PIL import Image
         col = colour if colour is not None else np.ones((len(P), 3))
@@ -119,6 +144,7 @@ def look(draw, face, view, part, loop_rows, png=None, colour=None):
         hit = ids >= 0
         img[hit] = col[F[ids[hit], 0]] * lit[ids[hit], None]
         img[hit & ~front] = (1.0, 0.0, 1.0)
+        img[outside] = (0.0, 1.0, 1.0)                    # the piece seen outside the lips' outline
         img = np.clip(img, 0, 1) ** (1 / 2.2)
         Image.fromarray((img * 255).astype(np.uint8)).resize((W * 2, H * 2), Image.LANCZOS).save(png)
     return out
@@ -131,6 +157,9 @@ def main():
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     fit = json.load(open(os.path.join(HERE, "fit", f"{a.man}.json")))
+    if "seat" in fit:   # where the player's eye is from this man's mouth (Sal's stands above; the others sit to the sides)
+        global DIST
+        DIST = fit["seat"]["distanceM"]; VIEWS["seat"] = (fit["seat"]["yawDegrees"], fit["seat"]["upM"], 3.0)
     g, b = glbio.load(a.glb); draw = glbio.read_draw(g, b, fit.get("headNode", "head"))
     part = np.round(draw["attrs"]["_PART"][:, 0]).astype(int)
     F = draw["idx"]

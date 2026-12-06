@@ -72,6 +72,47 @@ def image_bytes(g, bin_, image_index):
     return bin_[o:o + bv["byteLength"]]
 
 
+def drop_nodes(g, rw, names):
+    """Takes whole draws out of the file: the named nodes, their meshes where no other node uses them, and the
+    materials nothing uses after that. Returns {node's name: triangles}."""
+    out = {}
+    if not names:
+        return out
+    gone = [i for i, n in enumerate(g["nodes"]) if n.get("name") in names]
+    meshes = set()
+    for i in gone:
+        n = g["nodes"][i]
+        assert not n.get("children"), f"{n.get('name')} has children"
+        if "mesh" in n:
+            meshes.add(n["mesh"])
+            out[n["name"]] = sum(g["accessors"][p["indices"]]["count"] // 3 for p in g["meshes"][n["mesh"]]["primitives"])
+    assert not g.get("skins") and not g.get("animations"), "a file with skins or animations is not handled"
+    keep = [i for i in range(len(g["nodes"])) if i not in gone]; nmap = {o: k for k, o in enumerate(keep)}
+    g["nodes"] = [g["nodes"][i] for i in keep]
+    for n in g["nodes"]:
+        if "children" in n:
+            n["children"] = [nmap[c] for c in n["children"] if c in nmap]
+    for sc in g.get("scenes", []):
+        sc["nodes"] = [nmap[c] for c in sc["nodes"] if c in nmap]
+    meshes -= {n["mesh"] for n in g["nodes"] if "mesh" in n}
+    for mi in meshes:
+        for p in g["meshes"][mi]["primitives"]:
+            rw.drop_prim(p)
+    keepm = [i for i in range(len(g["meshes"])) if i not in meshes]; mmap = {o: k for k, o in enumerate(keepm)}
+    g["meshes"] = [g["meshes"][i] for i in keepm]
+    for n in g["nodes"]:
+        if "mesh" in n:
+            n["mesh"] = mmap[n["mesh"]]
+    used = {p["material"] for m in g["meshes"] for p in m["primitives"] if "material" in p}
+    keepmat = [i for i in range(len(g.get("materials", []))) if i in used]; matmap = {o: k for k, o in enumerate(keepmat)}
+    g["materials"] = [g["materials"][i] for i in keepmat]
+    for m in g["meshes"]:
+        for p in m["primitives"]:
+            if "material" in p:
+                p["material"] = matmap[p["material"]]
+    return out
+
+
 class Rewriter:
     """Takes accessors out of a file and puts new ones in, then writes the .glb with its buffer packed again."""
 
@@ -116,8 +157,8 @@ class Rewriter:
         a = {"componentType": 5126, "count": int(n), "type": "VEC3", "min": [float(x) for x in delta.min(0)], "max": [float(x) for x in delta.max(0)]}
         if len(nz) == 0:
             nz = np.array([0])
-        if len(nz) < 0.5 * n:
-            it = 5123 if n <= 65535 else 5125
+        it = 5123 if n <= 65535 else 5125
+        if len(nz) * (12 + (2 if it == 5123 else 4)) < n * 12:   # sparse wherever it is the smaller in bytes
             a["sparse"] = {"count": int(len(nz)), "indices": {"bufferView": self._view(nz.astype(CT[it]).tobytes()), "componentType": it},
                            "values": {"bufferView": self._view(delta[nz].tobytes())}}
         else:

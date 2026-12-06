@@ -35,6 +35,36 @@
    ]
   ]
  },
+ "restLipsClosed": {
+  "passes": [
+   {
+    "read": "the skin alone, level from the front, 10.5 px a millimetre",
+    "columnsRead": 791,
+    "columnsWithASlit": 388,
+    "slitMm": {
+     "median": 1.04,
+     "largest": 2.09
+    },
+    "skinPointsMoved": 198,
+    "largestMoveMm": 1.342
+   },
+   {
+    "read": "the skin alone, level from the front, 10.5 px a millimetre",
+    "columnsRead": 791,
+    "columnsWithASlit": 0,
+    "slitMm": {
+     "median": 0.0,
+     "largest": 0.0
+    },
+    "skinPointsMoved": 0,
+    "largestMoveMm": 0.0
+   }
+  ],
+  "skinPointsMoved": 198,
+  "largestMoveMm": 1.342,
+  "movedOverHalfAMillimetre": 104,
+  "columnsWithASlitLeft": 0
+ },
  "jawSharesSeen": {
   "eyeSquintLeft": [
    -0.0015,
@@ -203,8 +233,8 @@
  },
  "jaw": {
   "pointsRiding": 180,
-  "turnDegreesAtJawOpen1": 2.24,
-  "fitRmsMm": 3.949,
+  "turnDegreesAtJawOpen1": 2.17,
+  "fitRmsMm": 3.952,
   "chinStepMm": [
    0.0,
    -22.31,
@@ -253,12 +283,12 @@
   "viseme_aa": {
    "into": "viseme_aa",
    "points": 5,
-   "farthestMm": 5.35,
+   "farthestMm": 5.6,
    "notCleared": 0
   },
   "viseme_O": {
    "into": "viseme_O",
-   "points": 3,
+   "points": 2,
    "farthestMm": 1.1,
    "notCleared": 0
   }
@@ -290,11 +320,11 @@
    0.3864
   ]
  },
- "colourOverOne": 112,
+ "colourOverOne": 160,
  "after": {
   "triangles": 11566,
   "points": 6358,
-  "bytes": 3068704,
+  "bytes": 2845924,
   "pieceTriangles": 762,
   "piecePoints": 517,
   "bandTriangles": 80,
@@ -449,7 +479,7 @@
   ],
   "viseme_TH": [
    0.0,
-   -1.07,
+   -1.06,
    -0.34
   ],
   "viseme_DD": [
@@ -460,12 +490,12 @@
   "viseme_kk": [
    0.0,
    -0.85,
-   -0.55
+   -0.54
   ],
   "viseme_CH": [
    0.0,
-   -1.0,
-   1.4
+   -0.99,
+   1.41
   ],
   "viseme_SS": [
    0.0,
@@ -484,8 +514,8 @@
   ],
   "viseme_aa": [
    0.0,
-   -2.85,
-   -1.5
+   -2.84,
+   -1.49
   ],
   "viseme_E": [
    0.0,
@@ -500,7 +530,7 @@
   "viseme_O": [
    0.0,
    -1.33,
-   0.7
+   0.71
   ],
   "viseme_U": [
    0.0,

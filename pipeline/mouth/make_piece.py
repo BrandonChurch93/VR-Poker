@@ -33,10 +33,10 @@ LO_TEETH = [("central", 5.4, 9.0, 5.8, "incisor", 1.6), ("lateral", 5.9, 9.4, 6.
 GAP = 0.35  # between neighbours along the row
 
 # colours, linear
-TOOTH = np.array([0.86, 0.79, 0.66]); TOOTH_NECK = np.array([0.60, 0.48, 0.33]); TOOTH_BETWEEN = 0.62
+TOOTH = np.array([0.86, 0.90, 0.99]); TOOTH_NECK = np.array([0.60, 0.55, 0.50]); TOOTH_BETWEEN = 0.62
 GUM = np.array([0.42, 0.115, 0.105]); GUM_EDGE = np.array([0.30, 0.07, 0.065])
-TONGUE = np.array([0.50, 0.135, 0.125]); TONGUE_ROOT = np.array([0.16, 0.03, 0.03])
-HOLLOW_LIP = np.array([0.22, 0.045, 0.04]); HOLLOW_MID = np.array([0.10, 0.018, 0.016]); HOLLOW_THROAT = np.array([0.012, 0.002, 0.002])
+TONGUE = np.array([0.36, 0.085, 0.085]); TONGUE_ROOT = np.array([0.16, 0.03, 0.03])
+HOLLOW_LIP = np.array([0.30, 0.055, 0.05]); HOLLOW_MID = np.array([0.17, 0.028, 0.025]); HOLLOW_THROAT = np.array([0.012, 0.002, 0.002])
 
 
 def smooth(a, b, x):
@@ -214,7 +214,9 @@ def gum(mesh, arch, teeth, upper, tier):
     for run, spec, between in both:
         name, w, h, d, kind, edge_y = spec
         p0, tan, nor = arch.at(run)
-        neck = edge_y + up * (h - (2.3 if between else 0.2))   # the gum comes down between the teeth
+        # the gum comes down between the teeth on film; rough has too few stations to hold that line, and a gum drawn
+        # down over the crowns there stood as a band between the lip and the row (B1383 (2) (i))
+        neck = edge_y + up * (h - ((1.6 if between else 0.2) if tier == "film" else 0.2))
         top = edge_y + up * (h + 5.0)
         sect = [(2.2, top + up * 1.5), (2.5, top - up * 3.5), (0.9, neck), (-d - 0.9, neck + up * 0.6), (-d - 3.2, top - up * 3.0), (-d - 5.5, top + up * 2.0)]
         if tier == "rough":
@@ -287,6 +289,7 @@ def tongue_shapes(v, part, q):
         d = z3.copy(); d[:, 1] = dy; d[:, 2] = dz
         if dx_scale is not None:
             d[:, 0] = v[:, 0] * dx_scale
+        d[~t] = 0.0   # the tongue's shapes move the tongue only
         return d
     # the tip raised to the ridge behind the upper front teeth (L, T, D, N)
     out["tipUp"] = mk(10.5 * tip + 2.0 * mid, 1.5 * tip, -0.12 * tip)

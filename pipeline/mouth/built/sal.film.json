@@ -38,6 +38,58 @@
    ]
   ]
  },
+ "restLipsClosed": {
+  "passes": [
+   {
+    "read": "the skin alone, level from the front, 10.5 px a millimetre",
+    "columnsRead": 789,
+    "columnsWithASlit": 487,
+    "slitMm": {
+     "median": 0.85,
+     "largest": 1.9
+    },
+    "skinPointsMoved": 287,
+    "largestMoveMm": 1.241
+   },
+   {
+    "read": "the skin alone, level from the front, 10.5 px a millimetre",
+    "columnsRead": 789,
+    "columnsWithASlit": 8,
+    "slitMm": {
+     "median": 0.09,
+     "largest": 0.19
+    },
+    "skinPointsMoved": 9,
+    "largestMoveMm": 0.283
+   },
+   {
+    "read": "the skin alone, level from the front, 10.5 px a millimetre",
+    "columnsRead": 789,
+    "columnsWithASlit": 6,
+    "slitMm": {
+     "median": 0.09,
+     "largest": 0.19
+    },
+    "skinPointsMoved": 7,
+    "largestMoveMm": 0.331
+   },
+   {
+    "read": "the skin alone, level from the front, 10.5 px a millimetre",
+    "columnsRead": 789,
+    "columnsWithASlit": 0,
+    "slitMm": {
+     "median": 0.0,
+     "largest": 0.0
+    },
+    "skinPointsMoved": 0,
+    "largestMoveMm": 0.0
+   }
+  ],
+  "skinPointsMoved": 287,
+  "largestMoveMm": 1.241,
+  "movedOverHalfAMillimetre": 126,
+  "columnsWithASlitLeft": 0
+ },
  "jawSharesSeen": {
   "eyeSquintLeft": [
    0.0002,
@@ -214,8 +266,8 @@
  },
  "jaw": {
   "pointsRiding": 396,
-  "turnDegreesAtJawOpen1": 2.21,
-  "fitRmsMm": 4.643,
+  "turnDegreesAtJawOpen1": 2.18,
+  "fitRmsMm": 4.644,
   "chinStepMm": [
    -0.0,
    -18.13,
@@ -262,14 +314,20 @@
  "roomMade": {
   "viseme_O": {
    "into": "viseme_O",
-   "points": 3,
+   "points": 4,
    "farthestMm": 2.35,
    "notCleared": 0
   },
   "viseme_U": {
    "into": "viseme_U",
    "points": 1,
-   "farthestMm": 0.85,
+   "farthestMm": 1.1,
+   "notCleared": 0
+  },
+  "face aaWidest": {
+   "into": "viseme_aa",
+   "points": 2,
+   "farthestMm": 1.1,
    "notCleared": 0
   }
  },
@@ -300,11 +358,11 @@
    0.3864
   ]
  },
- "colourOverOne": 929,
+ "colourOverOne": 1157,
  "after": {
   "triangles": 49140,
   "points": 26152,
-  "bytes": 5781024,
+  "bytes": 5705820,
   "pieceTriangles": 4231,
   "piecePoints": 2366,
   "bandTriangles": 119,
@@ -450,7 +508,7 @@
   "viseme_FF": [
    0.0,
    -0.77,
-   -1.11
+   -1.1
   ],
   "viseme_TH": [
    0.0,
@@ -489,7 +547,7 @@
   ],
   "viseme_aa": [
    0.0,
-   -5.06,
+   -5.07,
    -1.99
   ],
   "viseme_E": [
@@ -504,8 +562,8 @@
   ],
   "viseme_O": [
    0.0,
-   -5.07,
-   0.06
+   -5.08,
+   0.07
   ],
   "viseme_U": [
    0.0,

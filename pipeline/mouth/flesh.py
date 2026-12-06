@@ -127,9 +127,10 @@ def make_room(newP, newF, new_part, new_shapes, names, fit, report):
     step_m, margin_m, far = 0.00025, fit.get("roomMarginMm", 0.6) * 0.001, 64
     for nm, f in sweep_faces(names, fit).items():
         ws = [(names.index(k), w) for k, w in f.items() if k in names and w > 0]
-        if not ws:
+        if nm != "rest" and not ws:
             continue
-        lead, lead_w = max(ws, key=lambda iw: iw[1] * float(np.abs(new_shapes[iw[0]]).max()))
+        # at rest the step goes into the piece's own place; in a face, into the delta of the face's leading shape
+        lead, lead_w = max(ws, key=lambda iw: iw[1] * float(np.abs(new_shapes[iw[0]]).max())) if ws else (None, 1.0)
         for _ in range(3):
             P = newP.copy()
             for i, w in ws:
@@ -153,8 +154,70 @@ def make_room(newP, newF, new_part, new_shapes, names, fit, report):
             for lp in np.unique(lump[off[is_tooth[off]]]):
                 o = off[(lump[off] == lp) & is_tooth[off]]
                 move[(lump == lp) & is_tooth] = move[o[np.argmax(np.linalg.norm(move[o], axis=1))]]
-            new_shapes[lead] = new_shapes[lead] + move / lead_w
-            m = made.setdefault(nm, {"into": names[lead], "points": 0, "farthestMm": 0.0, "notCleared": 0})
+            if lead is None:
+                newP += move
+            else:
+                new_shapes[lead] = new_shapes[lead] + move / lead_w
+            m = made.setdefault(nm, {"into": "the piece's place at rest" if lead is None else names[lead], "points": 0, "farthestMm": 0.0, "notCleared": 0})
             m["points"] += int(len(off)); m["farthestMm"] = max(m["farthestMm"], round(float(need.max()) * 1000, 2)); m["notCleared"] = int(left.sum())
     report["roomMade"] = made
+    return new_shapes
+
+
+def in_head(P, skin, pts):
+    """Which of the points lie inside the head: a ray to each side crosses the skin an odd number of times (the
+    mouth's own opening and the neck's are to the front and below, so neither ray leaves by them)."""
+    if not len(pts):
+        return np.zeros(0, bool)
+    return odd_along(P, skin, pts, (1, 0, 0)) & odd_along(P, skin, pts, (-1, 0, 0))
+
+
+def keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, n_loop):
+    """The hollow is authored once and the three heads are not one shape: where a point of the hollow lies outside a
+    head's skin (past the mouth's corner, under the chin), at rest or in a face, it steps toward the hollow's middle
+    until it is inside by a margin. At rest the step goes into its place; in a face, into the leading shape's delta."""
+    tri_part = new_part[newF]
+    skin = newF[~np.isin(tri_part, (1, 2, 3, 4, 5)).any(1)]
+    bag = np.nonzero(new_part == 5)[0]
+    bag = bag[bag < len(newP) - n_loop]                 # the loop's copies lie on the skin itself
+    # the mouth's opening is shut for the count by a fan over the lip loop (its copies are the last rows), so that a
+    # ray to the side cannot leave by a wide mouth's corner; the fan's middle is one more row, used here only
+    loop = np.arange(len(newP) - n_loop, len(newP)); mid = len(newP)
+    fan = np.stack([loop, np.roll(loop, -1), np.full(n_loop, mid)], 1)
+    skin = np.concatenate([skin, fan])
+    with_mid = lambda P: np.concatenate([P, P[loop].mean(0)[None]])
+    made = {}
+    step_m, margin_m, far = 0.0005, fit.get("headMarginMm", 1.5) * 0.001, 80
+    for nm, f in sweep_faces(names, fit).items():
+        ws = [(names.index(k), w) for k, w in f.items() if k in names and w > 0]
+        if nm != "rest" and not ws:
+            continue
+        lead, lead_w = max(ws, key=lambda iw: iw[1] * float(np.abs(new_shapes[iw[0]]).max())) if ws else (None, 1.0)
+        P = newP.copy()
+        for i, w in ws:
+            P = P + w * new_shapes[i]
+        P = with_mid(P)
+        off = bag[~in_head(P, skin, P[bag])]
+        if not len(off):
+            continue
+        cen = P[bag].mean(0)
+        d = cen - P[off]; dist = np.linalg.norm(d, axis=1); d /= dist[:, None]
+        need = np.zeros(len(off)); left = np.ones(len(off), bool)
+        for k in range(1, far + 1):
+            ids = np.nonzero(left)[0]
+            ok = in_head(P, skin, P[off[ids]] + d[ids] * (k * step_m))
+            need[ids[ok]] = k * step_m + margin_m
+            left[ids[ok]] = False
+            if not left.any():
+                break
+        need[left] = far * step_m
+        need = np.minimum(need, 0.9 * dist)
+        move = np.zeros((len(newP), 3)); move[off] = d * need[:, None]
+        if lead is None:
+            newP += move
+        else:
+            new_shapes[lead] = new_shapes[lead] + move / lead_w
+        made[nm] = {"into": "the hollow's place at rest" if lead is None else names[lead], "points": int(len(off)),
+                    "farthestMm": round(float(need.max()) * 1000, 2), "notBroughtIn": int(left.sum())}
+    report["hollowKeptInTheHead"] = made
     return new_shapes

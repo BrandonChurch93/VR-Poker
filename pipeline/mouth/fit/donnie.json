@@ -1,0 +1,62 @@
+{
+ "man": "Donnie",
+ "scale": 1.6,
+ "origin": [
+  0.0,
+  -0.09,
+  0.04
+ ],
+ "pitchDegrees": 0,
+ "lowerShiftMm": [
+  0,
+  0,
+  0
+ ],
+ "lowerFollowsLip": 0.75,
+ "seat": {
+  "yawDegrees": 46.27,
+  "upM": 0.02,
+  "distanceM": 1.2427,
+  "note": "the player's eye [0,1.25,0.898] from Donnie's mouth [0.859,1.23,0]; he faces -x, so the eye is 46 degrees to his left"
+ },
+ "faces": {
+  "laugh": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "jawOpen": 0.5,
+   "browOuterUpLeft": 0.4,
+   "browOuterUpRight": 0.4,
+   "browInnerUp": 0.4
+  },
+  "smile": {
+   "mouthSmileLeft": 0.74,
+   "mouthSmileRight": 0.74,
+   "cheekSquintLeft": 0.48,
+   "cheekSquintRight": 0.48
+  },
+  "jawOpen1": {
+   "jawOpen": 1.0
+  },
+  "aa": {
+   "viseme_aa": 1.0
+  },
+  "PP": {
+   "viseme_PP": 1.0
+  },
+  "pucker": {
+   "mouthPucker": 0.5
+  },
+  "frown": {
+   "mouthFrownLeft": 0.86,
+   "mouthFrownRight": 0.86
+  },
+  "aaWidest": {
+   "viseme_aa": 1.0,
+   "jawOpen": 0.749
+  }
+ }
+}

@@ -18,7 +18,7 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import glbio  # noqa: E402
-from flesh import odd_along, make_room  # noqa: E402
+from flesh import odd_along, make_room, keep_in_head  # noqa: E402
 
 MOUTH_PARTS = (1, 2, 3, 4, 5)
 
@@ -53,7 +53,7 @@ def weld_ids(P):
     return inv.reshape(-1)
 
 
-def pick_texel(g, bin_, mat, uv, moved=True, window=0.06):
+def pick_texel(g, bin_, mat, uv, moved=True, window=0.06, palest=False):
     """The one texel the whole piece is painted over. The game bends the light by the head's
     normal picture too, and where every point of a piece has the same uv the bend's direction
     is noise (the uv's slope across a pixel is 0 over 0): a texel whose normal is not flat
@@ -69,7 +69,23 @@ def pick_texel(g, bin_, mat, uv, moved=True, window=0.06):
     at = lambda a, u, v: a[min(a.shape[0] - 1, int(v * a.shape[0])), min(a.shape[1] - 1, int(u * a.shape[1]))]
     px = at(al, uv[0], uv[1])
     out = {"hint": [round(float(x), 4) for x in uv], "hintSrgb": [int(x) for x in px]}
-    if moved and "normalTexture" in mat:
+    if palest:
+        # anywhere in the picture: even over 9 texels, the normal flat, and of those the palest
+        spread = ndimage.maximum_filter(al, size=(9, 9, 1)) - ndimage.minimum_filter(al, size=(9, 9, 1))
+        ok = spread.max(-1) <= 6
+        if "normalTexture" in mat:
+            nm = pic(mat["normalTexture"]["index"])
+            bend = ndimage.maximum_filter(np.hypot(nm[..., 0] - 128, nm[..., 1] - 128) / 127.0, size=5)
+            ys, xs = np.nonzero(ok)
+            b = bend[np.minimum(nm.shape[0] - 1, ys * nm.shape[0] // H), np.minimum(nm.shape[1] - 1, xs * nm.shape[1] // W)]
+            ok[ys[b > 0.08], xs[b > 0.08]] = False
+        ok[:6] = ok[-6:] = False; ok[:, :6] = ok[:, -6:] = False
+        if ok.any():
+            pale = np.where(ok, al.min(-1), -1.0)
+            y, x = np.unravel_index(int(pale.argmax()), pale.shape)
+            uv = np.array([(x + 0.5) / W, (y + 0.5) / H]); px = al[y, x]
+            out["palestEvenTexel"] = True
+    elif moved and "normalTexture" in mat:
         nm = pic(mat["normalTexture"]["index"])
         bend = np.hypot(nm[..., 0] - 128, nm[..., 1] - 128) / 127.0
         bend = ndimage.maximum_filter(bend, size=5)                      # the worst within 2 texels
@@ -97,12 +113,14 @@ def pick_texel(g, bin_, mat, uv, moved=True, window=0.06):
 
 
 
-def split_and_loop(P, F, part):
+def split_and_loop(P, F, part, also=None):
     """What stays, what goes, and the open edge the skin is left with round the mouth (point rows in order, running
     as the skin's own triangles run). Small shells of part 0 that hang on the old inside go with it."""
     import scipy.sparse as sp, scipy.sparse.csgraph as cg
     w = weld_ids(P); n = int(w.max()) + 1
     mouth = np.isin(part[F], MOUTH_PARTS).any(1)
+    if also is not None:
+        mouth |= also
     rest = F[~mouth]; wf = w[rest]
     G = sp.coo_matrix((np.ones(len(wf) * 3), (np.concatenate([wf[:, 0], wf[:, 1], wf[:, 2]]), np.concatenate([wf[:, 1], wf[:, 2], wf[:, 0]]))), shape=(n, n))
     _, lab = cg.connected_components(G, directed=False)
@@ -173,6 +191,65 @@ def loop_turns(Q):
     return turn, rising
 
 
+def close_rest_lips(P, kept, skin_rows, loop_rows, turn, fit, report):
+    """At rest the lips must leave no slit for the row behind to show through (B1383 (2) (iii)). The skin alone is
+    drawn level from the front (look.py's own drawing, 24 times the seat's picture); column by column the slit's
+    upper and lower edge are read; where they stand apart by less than `closeRestLipsUnderMm`, each lip's skin about
+    its edge goes half the way and `overlap` more, falling to nothing `reach` away from the edge. No shape's
+    delta is touched. The skin is the head's builder's: every move is counted here and named to him."""
+    from scipy.spatial import cKDTree
+    import look
+    lim = fit.get("closeRestLipsUnderMm", 2.5) * 0.001; over = 0.0003; reach = 0.004
+    Q = P[loop_rows].astype(float); centre = Q.mean(0)
+    look.VIEWS["close"] = (0.0, 0.0, 24.0)
+    P0 = P.copy(); passes = []
+    for _ in range(8):
+        one = _close_once(P, kept, skin_rows, Q, centre, turn, lim, over, reach, look)
+        passes.append(one)
+        if one["columnsWithASlit"] == 0 or one["skinPointsMoved"] == 0:
+            break
+    mv = np.linalg.norm(P.astype(float) - P0.astype(float), axis=1)
+    report["restLipsClosed"] = {"passes": passes, "skinPointsMoved": int((mv > 1e-7).sum()), "largestMoveMm": round(float(mv.max()) * 1000, 3),
+                                "movedOverHalfAMillimetre": int((mv > 0.0005).sum()), "columnsWithASlitLeft": passes[-1]["columnsWithASlit"] if passes[-1]["skinPointsMoved"] == 0 else None}
+
+
+def _close_once(P, kept, skin_rows, Q, centre, turn, lim, over, reach, look):
+    from scipy.spatial import cKDTree
+    ids, depth, front, (sx, sy, zc, mm) = look.raster(P.astype(float), kept.astype(np.int64), centre, "close", half_mm=(50, 14))
+    H, W = ids.shape
+    x_of = lambda c: centre[0] + (c + 0.5 - W / 2) / (mm * 1000); y_of = lambda r: centre[1] - (r - H / 2) / (mm * 1000)
+    cols = np.arange(W); xs = x_of(cols)
+    yu = np.full(W, np.nan); yl = np.full(W, np.nan)
+    inside = (xs > Q[:, 0].min() + 0.002) & (xs < Q[:, 0].max() - 0.002)
+    for c in cols[inside]:
+        e = np.nonzero(ids[:, c] < 0)[0]
+        if len(e) and e.min() > 0 and e.max() < H - 1:      # an empty run with skin over and under it
+            yu[c] = y_of(e.min()); yl[c] = y_of(e.max() + 1)
+    gap = yu - yl
+    has = np.isfinite(gap)
+    out = {"read": "the skin alone, level from the front, %.1f px a millimetre" % mm, "columnsRead": int(inside.sum()), "columnsWithASlit": int(has.sum()),
+           "slitMm": {"median": round(float(np.median(gap[has])) * 1000, 2) if has.any() else 0.0, "largest": round(float(gap[has].max()) * 1000, 2) if has.any() else 0.0},
+           "skinPointsMoved": 0, "largestMoveMm": 0.0}
+    if has.any():
+        S = P[skin_rows].astype(float)
+        d, j = cKDTree(Q).query(S)
+        near = d < 0.02
+        want = np.where(has & (gap < lim), gap / 2 + over, 0.0)
+        # a column with no slit takes its edges from the nearest column that has one, and no move of its own
+        hx = xs[has]
+        w = np.interp(S[:, 0], xs, want); eu = np.interp(S[:, 0], hx, yu[has]); el = np.interp(S[:, 0], hx, yl[has])
+        fu = np.clip(1 - np.abs(S[:, 1] - eu) / reach, 0, 1) ** 2; fl = np.clip(1 - np.abs(el - S[:, 1]) / reach, 0, 1) ** 2
+        # which lip a point of skin belongs to: over or under the slit's own middle (the loop lies deep inside and
+        # its halves do not tell the lips apart where one lip hangs behind the other)
+        is_up = near & (S[:, 1] >= (eu + el) / 2); is_lo = near & ~is_up
+        step = np.zeros(len(S))
+        step[is_up] = -(w * fu)[is_up]; step[is_lo] = (w * fl)[is_lo]
+        hit = np.abs(step) > 1e-7
+        P[skin_rows[hit], 1] = P[skin_rows[hit], 1] + step[hit].astype(P.dtype)
+        out["skinPointsMoved"] = int(hit.sum()); out["largestMoveMm"] = round(float(np.abs(step).max()) * 1000, 3)
+    return out
+
+
 def jaw_model(P, skin_rows, shapes, names, report):
     """How the jaw moves: one turn and step for jawOpen from the skin that rides it, and each other shape's share of it."""
     D = shapes[names.index("jawOpen")][skin_rows]
@@ -219,11 +296,28 @@ def main():
     g, bin_ = glbio.load(a.src)
     draw = glbio.read_draw(g, bin_, fit.get("headNode", "head"))
     A = draw["attrs"]; P = A["POSITION"]; F = draw["idx"]; names = draw["names"]; shapes = draw["targets"]
+    had_part = "_PART" in A
+    if not had_part:   # a head that marks no parts gets the mark (0 skin) so that the piece can carry 1..5
+        A["_PART"] = np.zeros((len(P), 1))
     part = np.round(A["_PART"][:, 0]).astype(int)
     assert draw["targetKeys"] in (["POSITION"], []), draw["targetKeys"]
+    rw = glbio.Rewriter(g, bin_)
+
+    # 0. a head whose old inside is not marked by _PART: its lining is the named rows of triangles inside the
+    #    mouth's box, and its teeth, tongue and gums are draws of their own, which go
+    lining = np.zeros(len(F), bool)
+    if "liningRows" in fit:
+        for lo, hi in fit["liningRows"]:
+            lining[lo:hi] = True
+        box = np.array(fit["mouthBoxMm"], float); cen = P[F].mean(1) * 1000
+        lining &= (cen >= box[:3]).all(1) & (cen <= box[3:]).all(1)
+        report["liningByRows"] = {"rows": fit["liningRows"], "boxMm": fit["mouthBoxMm"], "triangles": int(lining.sum())}
+    draws_out = glbio.drop_nodes(g, rw, fit.get("dropNodes", []))
+    if draws_out:
+        report["drawsTakenOut"] = draws_out
 
     # 1. out with the old inside
-    kept, removed, loop_rows, closed, info = split_and_loop(P, F, part)
+    kept, removed, loop_rows, closed, info = split_and_loop(P, F, part, lining)
     tp = part[F].max(1)
     report["before"] = {"triangles": int(len(F)), "points": int(len(P)), "trianglesTakenOut": int(len(removed)),
                         "byPart": {str(p): int((tp == p).sum()) for p in MOUTH_PARTS}}
@@ -234,9 +328,12 @@ def main():
     turn, rising = loop_turns(Q)
     report["lipLoop"]["boxMm"] = [[round(float(x) * 1000, 1) for x in Q.min(0)], [round(float(x) * 1000, 1) for x in Q.max(0)]]
 
-    # 3. the jaw
     used = np.zeros(len(P), bool); used[kept.reshape(-1)] = True
     skin_rows = np.nonzero(used & (part == 0))[0]
+    if fit.get("closeRestLips", True):
+        close_rest_lips(P, kept, skin_rows, np.array(loop_rows), turn, fit, report)
+        Q = P[loop_rows]
+    # 3. the jaw
     R, t, share, slide = jaw_model(P, skin_rows, shapes, names, report)
 
     # 4. the piece in the head's space
@@ -337,7 +434,14 @@ def main():
     newF = np.concatenate([remap[kept], PF + n_old, band + n_old])
     newP = np.concatenate([P[used_rows], X, Q])
     new_part = np.concatenate([part[used_rows], pp, np.full(L, 5)])
+    # a step of the piece's smaller than 0.05 mm is not carried (the shapes are stored sparsely; a head near its
+    # cap in bytes cannot pay for thousands of steps nobody can see)
+    small = fit.get("dropStepsUnderMm", 0.05) * 0.001
+    for i in range(len(names)):
+        dX[i][np.abs(dX[i]).max(1) < small] = 0.0
     new_shapes = [np.concatenate([shapes[i][used_rows], dX[i], shapes[i][loop_rows]]) for i in range(len(names))]
+    if fit.get("keepInHead", False):
+        new_shapes = keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, L)
     if fit.get("makeRoom", True):
         new_shapes = make_room(newP, newF, new_part, new_shapes, names, fit, report)
     # normals: the piece's own from its triangles; the loop's copies keep the skin's
@@ -346,12 +450,13 @@ def main():
     # colour: the head's own colour picture at one texel, times the point's colour
     old_teeth = np.nonzero(part == 1)[0]
     like = int(old_teeth[0]) if len(old_teeth) else int(loop_rows[0])
+    palest = not len(old_teeth) and "uv" not in fit      # no old teeth's swatch to stand on: the palest even texel of the picture
     uv = np.array(fit["uv"], float) if "uv" in fit else A["TEXCOORD_0"][like]
     texel = np.array(fit.get("texelLinear", [1, 1, 1]), float)
     if "texelLinear" not in fit:
         try:
             mat = g["materials"][draw["prim"]["material"]]
-            uv, texel, report["texel"] = pick_texel(g, bin_, mat, uv, moved="uv" not in fit)
+            uv, texel, report["texel"] = pick_texel(g, bin_, mat, uv, moved="uv" not in fit, palest=palest)
         except Exception as e:  # no colour picture: the point colours stand alone
             report["texel"] = {"note": f"no colour picture read ({e}); point colours are written as they are"}
     gain = fit.get("colourGain", 1.0)
@@ -374,9 +479,14 @@ def main():
         else:
             new_attrs[k] = np.concatenate([arr[used_rows], np.tile(arr[like], (n_add, 1))])
 
-    rw = glbio.Rewriter(g, bin_)
     prim = draw["prim"]
     old_types = {k: g["accessors"][v] for k, v in prim["attributes"].items()}
+    if not had_part:
+        old_types["_PART"] = {"type": "SCALAR", "componentType": 5126}
+    if old_types.get("COLOR_0", {}).get("normalized") and report["colourOverOne"]:
+        # a colour over one cannot be written in a whole-number colour: the draw's colours go to floats
+        old_types["COLOR_0"] = {"type": old_types["COLOR_0"]["type"], "componentType": 5126}
+        report["coloursWrittenAsFloats"] = True
     rw.drop_prim(prim)
     attrs = {}
     for k, arr in new_attrs.items():
