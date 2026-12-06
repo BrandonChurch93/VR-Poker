@@ -1,0 +1,12 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/clip_flicker.py",
+ "head": "vince-head.film.glb",
+ "headSha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+ "allHairRows": 10779,
+ "rows": 50600,
+ "picture": 2048,
+ "texelsMagenta": 18229,
+ "note": "a texel is magenta when an all-hair row covers it (half a texel of slack) and no other row does; every other texel black. The copy is for drawing a mask only.",
+ "maskCopy": "mask.film.glb",
+ "maskCopySha256": "8fcb7239b9a22e5db753478bef189f10797ef65aa0c366413defd8b284c08545"
+}

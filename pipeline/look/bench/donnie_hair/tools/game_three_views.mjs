@@ -113,7 +113,10 @@ const open = async (file) => {
     const parent = head.parent; const pivot = new T.Group(); pivot.name = "hair_views_pivot";
     const c = new T.Vector3(centre[0], centre[1], centre[2]).applyMatrix4(head.matrix); pivot.position.copy(c); parent.add(pivot); pivot.updateMatrixWorld(true); pivot.attach(head);
     window.__HV = { pivot, head };
-    return { headsParent: parent.name, headStepM: head.position.toArray().map((v) => +v.toFixed(5)), pivotInTheParentM: c.toArray().map((v) => +v.toFixed(5)) };
+    // how the page reads the head's pictures (B1713 (4)): each picture of each draw's material, its size, its filters as three.js holds them, whether mips are made
+    const pictures = []; const F = { 1003: "nearest", 1004: "nearest, nearest mip", 1005: "nearest, between mips", 1006: "linear", 1007: "linear, nearest mip", 1008: "linear, between mips" };   // three.js' own numbers
+    head.traverse((o) => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) for (const k of ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap"]) { const t = m && m[k]; if (t) pictures.push({ draw: o.name, material: m.name, slot: k, size: t.image ? [t.image.width, t.image.height] : null, whenSmaller: F[t.minFilter] ?? t.minFilter, whenLarger: F[t.magFilter] ?? t.magFilter, mipsMade: t.generateMipmaps, anisotropy: t.anisotropy, colourSpace: t.colorSpace }); } });
+    return { picturesAsThePageHoldsThem: pictures, headsParent: parent.name, headStepM: head.position.toArray().map((v) => +v.toFixed(5)), pivotInTheParentM: c.toArray().map((v) => +v.toFixed(5)) };
   }, { centre, man });
   return { ctx, page, errors, served, stood };
 };

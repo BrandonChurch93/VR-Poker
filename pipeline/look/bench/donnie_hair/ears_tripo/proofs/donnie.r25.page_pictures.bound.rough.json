@@ -1,0 +1,45 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/game_three_views.mjs",
+ "what": "the head's pictures as the game's page holds them after loading (three.js textures of the head's draws); read in the page at tree 4bd5686b, rough tier; the filter names are three.js' numbers 1008 and 1006 written out",
+ "head": {
+  "file": "/tmp/ears/d6/donnie-head.rough.glb",
+  "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+  "bytes": 3579932,
+  "timesAsked": 1
+ },
+ "picturesAsThePageHoldsThem": [
+  {
+   "draw": "head",
+   "material": "donnie_clay_face",
+   "slot": "map",
+   "size": [
+    1024,
+    1024
+   ],
+   "whenSmaller": "linear, between mips",
+   "whenLarger": "linear",
+   "mipsMade": true,
+   "anisotropy": 1,
+   "colourSpace": "srgb"
+  },
+  {
+   "draw": "head",
+   "material": "donnie_clay_face",
+   "slot": "normalMap",
+   "size": [
+    1024,
+    1024
+   ],
+   "whenSmaller": "linear, between mips",
+   "whenLarger": "linear",
+   "mipsMade": true,
+   "anisotropy": 1,
+   "colourSpace": ""
+  }
+ ],
+ "mmAPxAtTheHeadsCentre": {
+  "1x_70deg": 1.4903,
+  "3x_9.6deg": 0.1787,
+  "how": "2 x distance x tan(fov / 2) / 1080; distance 1.149 m from the camera place 0, 1.25, 0.898 to the centre the record gives (0.7159, 1.2391, -0.0011)"
+ }
+}
