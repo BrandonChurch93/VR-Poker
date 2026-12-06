@@ -1,6 +1,7 @@
 """The rows (triangles) of a head's draw "head" that the hair's dark-to-light line crosses, read by the colour picture (B1804 (5)), with their texels a mm2.
 
-  python3 -B hairline_crossed_rows.py --head head.glb --json out.json [--share 0.03] [--earX 0.88] [--pxPerDeg 25] [--distanceM 1.157] [--zone front|all]
+  python3 -B hairline_crossed_rows.py --head head.glb --json out.json [--share 0.03] [--earX 0.88] [--pxPerDeg 25] [--distanceM 1.164] [--zone front|all]
+        [--rowsOut crossed.txt] [--underOut crossedUnderTheBar.txt] [--named rows.txt]
 
 THE LINE: a texel is dark if its (r + g + b) / 3 is under the middle between the median under the all-hair rows (all points _PART 6) and the median under
 the all-skin rows (all points _PART 0); else light.
@@ -23,7 +24,7 @@ import ear_glbio as g
 from hairline_island import raster
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--json'); ap.add_argument('--share', type=float, default=0.03); ap.add_argument('--earX', type=float, default=0.88); ap.add_argument('--pxPerDeg', type=float, default=25.0); ap.add_argument('--distanceM', type=float, default=1.3); ap.add_argument('--zone', default='front'); ap.add_argument('--rowsOut'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--json'); ap.add_argument('--share', type=float, default=0.03); ap.add_argument('--earX', type=float, default=0.88); ap.add_argument('--pxPerDeg', type=float, default=25.0); ap.add_argument('--distanceM', type=float, default=1.3); ap.add_argument('--zone', default='front'); ap.add_argument('--rowsOut'); ap.add_argument('--underOut'); ap.add_argument('--named', help='a file of row numbers r,r,..: these rows are told too (texels a mm2, how many hold the bar), whatever the picture now shows under them'); a = ap.parse_args()
     J, B = g.load(a.head); mi, pr = g.mesh(J, B, 'head'); M = g.read_mesh(J, B, 'head'); P = M['P'] * 1000; T = M['T']; UV = M['UV']; part = M['part'].ravel().round().astype(int)
     mat = J['materials'][pr['material']]; ci = J['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]['source']; v = J['bufferViews'][J['images'][ci]['bufferView']]; o = v.get('byteOffset', 0)
     lum = np.asarray(Image.open(io.BytesIO(bytes(B[o:o + v['byteLength']]))).convert('RGB')).astype(float).mean(-1); S = lum.shape[0]
@@ -64,6 +65,9 @@ def main():
            'rowsWithADarkTexel': int(has.sum()), 'rowsOfTheHairsDarkMass': int(seen.sum()), 'crossedAnywhere_everyDarkToLightLine': int(crossed.sum()), 'crossedByTheHairsLine_all': told(np.where(line)[0]), 'crossedByTheHairsLine_inTheZone': told(rows),
            'crossedButNotOfTheHairsMass': told(np.where(crossed & ~seen)[0]), 'byShare_inTheZone': {str(s): int((line_s & zone).sum()) for s in (0.01, 0.03, 0.05, 0.15) for line_s in [(tot > 0) & (dk >= np.maximum(s * tot, 1)) & (lt >= np.maximum(s * tot, 1)) & seen]},
            'rows': [{'triangle': int(r), 'points': ['allSkin', 'hairAndSkin', 'allHair'][kind[r]], 'middleMm': [round(float(x), 2) for x in mid[r]], 'areaMm2': round(float(ar[r]), 2), 'texels': int(n[r]), 'dark': int(dk[r]), 'light': int(lt[r]), 'texelsAMm2': round(float(dens[r]), 3), 'holdsTheBar': bool(dens[r] >= bar), 'inTheZone': bool(zone[r])} for r in np.where(line)[0]]}
+    if a.named:
+        nm = np.array([int(x) for x in open(a.named).read().split(',') if x.strip()], np.int64); out['namedRows'] = dict(told(nm), file=os.path.basename(a.named), leastTexelsAMm2Row=int(nm[np.argmin(dens[nm])]))
+    if a.underOut: open(a.underOut, 'w').write(','.join(str(int(r)) for r in rows if dens[r] < bar))
     if a.json: open(a.json, 'w').write(json.dumps(out, indent=1))
     if a.rowsOut: open(a.rowsOut, 'w').write(','.join(str(int(r)) for r in rows))
     print(json.dumps({k: out[k] for k in out if k != 'rows'}))
