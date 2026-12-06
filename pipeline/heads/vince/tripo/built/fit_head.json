@@ -481,8 +481,8 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9983084,
-    "sha256": "932f9443783b37251024a1a2443d0574398ba7b8bd565f4d71ab2531d9f8eda1",
+    "bytes": 9983420,
+    "sha256": "991f756a77b04c19f5657715fb2d984a13a9049f8b62a8f13545c27bdb69358d",
     "points": 29167,
     "triangles": 52188,
     "draws": 4,
@@ -1812,51 +1812,51 @@
      "first": {
       "placesWithCopies": 2008,
       "copiesReadWithTheirPoint": 2331,
-      "foldPoints": 460,
-      "edgePoints": 77,
-      "pointsUnderTheEdge": 295,
-      "deepestUnderTheEdgeMm": 6.71,
+      "foldPoints": 528,
+      "edgePoints": 92,
+      "pointsUnderTheEdge": 264,
+      "deepestUnderTheEdgeMm": 9.8,
       "atTheMix": {
-       "needCarried": 1.008,
-       "pointsLeftOver0.5MmUnder": 6,
-       "deepestLeftMm": 2.49,
-       "pointsLiftedPastTheirNeed": 41,
-       "mostPastItsNeedMm": 2.25
+       "needCarried": 1.019,
+       "pointsLeftOver0.5MmUnder": 12,
+       "deepestLeftMm": 7.04,
+       "pointsLiftedPastTheirNeed": 64,
+       "mostPastItsNeedMm": 3.26
       },
       "shapes": {
        "jawOpen": {
         "weightAtTheMix": 0.3583,
-        "pointsLifted": 301,
+        "pointsLifted": 287,
         "mostLiftAt1Mm": 12.35,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
-         4.91,
-         9.41
+         12.47,
+         17.15
         ]
        },
        "mouthLowerDownLeft": {
         "weightAtTheMix": 0.199,
-        "pointsLifted": 88,
-        "mostLiftAt1Mm": 5.84,
+        "pointsLifted": 61,
+        "mostLiftAt1Mm": 3.61,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
-         0.7,
+         0.83,
          3.99
         ]
        },
        "mouthLowerDownRight": {
         "weightAtTheMix": 0.199,
-        "pointsLifted": 76,
-        "mostLiftAt1Mm": 3.93,
+        "pointsLifted": 73,
+        "mostLiftAt1Mm": 4.21,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
-         0.69,
+         0.83,
          3.99
         ]
        },
        "mouthUpperUpLeft": {
         "weightAtTheMix": 0.1592,
-        "pointsLifted": 276,
+        "pointsLifted": 281,
         "mostLiftAt1Mm": 10.0,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
@@ -1866,7 +1866,7 @@
        },
        "mouthUpperUpRight": {
         "weightAtTheMix": 0.1592,
-        "pointsLifted": 271,
+        "pointsLifted": 267,
         "mostLiftAt1Mm": 10.87,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
@@ -1881,15 +1881,15 @@
        "fold": {
         "placesWithCopies": 2008,
         "copiesReadWithTheirPoint": 2331,
-        "foldPoints": 460,
-        "edgePoints": 77,
-        "pointsUnderTheEdge": 114,
-        "deepestUnderTheEdgeMm": 2.49,
+        "foldPoints": 528,
+        "edgePoints": 92,
+        "pointsUnderTheEdge": 104,
+        "deepestUnderTheEdgeMm": 7.04,
         "atTheMix": {
-         "needCarried": 0.834,
-         "pointsLeftOver0.5MmUnder": 5,
-         "deepestLeftMm": 2.49,
-         "pointsLiftedPastTheirNeed": 32,
+         "needCarried": 0.571,
+         "pointsLeftOver0.5MmUnder": 8,
+         "deepestLeftMm": 6.88,
+         "pointsLiftedPastTheirNeed": 33,
          "mostPastItsNeedMm": 0.34
         },
         "shapes": {
@@ -1899,33 +1899,33 @@
           "mostLiftAt1Mm": 2.1,
           "edgesTornByTheLift": 9,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           4.91,
-           9.41
+           12.47,
+           17.15
           ]
          },
          "mouthLowerDownLeft": {
           "weightAtTheMix": 0.199,
-          "pointsLifted": 13,
-          "mostLiftAt1Mm": 0.72,
+          "pointsLifted": 4,
+          "mostLiftAt1Mm": 0.02,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           0.7,
+           0.83,
            3.99
           ]
          },
          "mouthLowerDownRight": {
           "weightAtTheMix": 0.199,
-          "pointsLifted": 8,
-          "mostLiftAt1Mm": 0.07,
+          "pointsLifted": 7,
+          "mostLiftAt1Mm": 1.0,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           0.69,
+           0.83,
            3.99
           ]
          },
          "mouthUpperUpLeft": {
           "weightAtTheMix": 0.1592,
-          "pointsLifted": 76,
+          "pointsLifted": 81,
           "mostLiftAt1Mm": 1.38,
           "edgesTornByTheLift": 4,
           "anEdgesPartingMostMmBeforeAndAfter": [
@@ -1935,7 +1935,7 @@
          },
          "mouthUpperUpRight": {
           "weightAtTheMix": 0.1592,
-          "pointsLifted": 77,
+          "pointsLifted": 78,
           "mostLiftAt1Mm": 1.63,
           "edgesTornByTheLift": 4,
           "anEdgesPartingMostMmBeforeAndAfter": [
@@ -2005,16 +2005,16 @@
        "fold": {
         "placesWithCopies": 2008,
         "copiesReadWithTheirPoint": 2331,
-        "foldPoints": 460,
-        "edgePoints": 77,
-        "pointsUnderTheEdge": 45,
-        "deepestUnderTheEdgeMm": 2.49,
+        "foldPoints": 528,
+        "edgePoints": 92,
+        "pointsUnderTheEdge": 39,
+        "deepestUnderTheEdgeMm": 6.88,
         "atTheMix": {
-         "needCarried": 0.025,
-         "pointsLeftOver0.5MmUnder": 5,
-         "deepestLeftMm": 2.49,
-         "pointsLiftedPastTheirNeed": 3,
-         "mostPastItsNeedMm": 0.05
+         "needCarried": 0.023,
+         "pointsLeftOver0.5MmUnder": 8,
+         "deepestLeftMm": 6.88,
+         "pointsLiftedPastTheirNeed": 1,
+         "mostPastItsNeedMm": 0.0
         },
         "shapes": {
          "jawOpen": {
@@ -2023,34 +2023,34 @@
           "mostLiftAt1Mm": 0.0,
           "edgesTornByTheLift": 9,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           4.91,
-           9.41
+           12.47,
+           17.15
           ]
          },
          "mouthLowerDownLeft": {
           "weightAtTheMix": 0.199,
-          "pointsLifted": 7,
-          "mostLiftAt1Mm": 0.24,
+          "pointsLifted": 1,
+          "mostLiftAt1Mm": 0.01,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           0.7,
+           0.83,
            3.99
           ]
          },
          "mouthLowerDownRight": {
           "weightAtTheMix": 0.199,
-          "pointsLifted": 4,
-          "mostLiftAt1Mm": 0.0,
+          "pointsLifted": 3,
+          "mostLiftAt1Mm": 0.31,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           0.69,
+           0.83,
            3.99
           ]
          },
          "mouthUpperUpLeft": {
           "weightAtTheMix": 0.1592,
-          "pointsLifted": 6,
-          "mostLiftAt1Mm": 0.13,
+          "pointsLifted": 14,
+          "mostLiftAt1Mm": 0.55,
           "edgesTornByTheLift": 4,
           "anEdgesPartingMostMmBeforeAndAfter": [
            1.66,
@@ -2059,8 +2059,8 @@
          },
          "mouthUpperUpRight": {
           "weightAtTheMix": 0.1592,
-          "pointsLifted": 7,
-          "mostLiftAt1Mm": 0.01,
+          "pointsLifted": 5,
+          "mostLiftAt1Mm": 0.84,
           "edgesTornByTheLift": 4,
           "anEdgesPartingMostMmBeforeAndAfter": [
            1.62,
@@ -2127,10 +2127,10 @@
       }
      ],
      "readLast": {
-      "pointsUnderTheEdge": 26,
-      "deepestUnderTheEdgeMm": 2.49,
-      "pointsLeftOver0.5MmUnder": 5,
-      "deepestLeftMm": 2.49,
+      "pointsUnderTheEdge": 22,
+      "deepestUnderTheEdgeMm": 6.88,
+      "pointsLeftOver0.5MmUnder": 8,
+      "deepestLeftMm": 6.88,
       "edgesTornByAllTheLifts": {
        "jawOpen": 9,
        "mouthLowerDownLeft": 0,
@@ -2140,15 +2140,15 @@
       },
       "anEdgesPartingMostMmAsLaidAndNow": {
        "jawOpen": [
-        4.91,
-        9.41
+        12.47,
+        17.15
        ],
        "mouthLowerDownLeft": [
-        0.7,
+        0.83,
         3.99
        ],
        "mouthLowerDownRight": [
-        0.69,
+        0.83,
         3.99
        ],
        "mouthUpperUpLeft": [
@@ -2166,32 +2166,32 @@
      "first": {
       "placesWithCopies": 2008,
       "copiesReadWithTheirPoint": 2331,
-      "foldPoints": 213,
-      "edgePoints": 63,
-      "pointsUnderTheEdge": 159,
-      "deepestUnderTheEdgeMm": 11.94,
+      "foldPoints": 145,
+      "edgePoints": 47,
+      "pointsUnderTheEdge": 104,
+      "deepestUnderTheEdgeMm": 7.15,
       "atTheMix": {
-       "needCarried": 0.703,
-       "pointsLeftOver0.5MmUnder": 54,
-       "deepestLeftMm": 10.54,
-       "pointsLiftedPastTheirNeed": 42,
-       "mostPastItsNeedMm": 4.71
+       "needCarried": 1.045,
+       "pointsLeftOver0.5MmUnder": 9,
+       "deepestLeftMm": 4.72,
+       "pointsLiftedPastTheirNeed": 24,
+       "mostPastItsNeedMm": 4.03
       },
       "shapes": {
        "mouthLowerDownLeft": {
         "weightAtTheMix": 0.5,
-        "pointsLifted": 138,
-        "mostLiftAt1Mm": 8.54,
+        "pointsLifted": 103,
+        "mostLiftAt1Mm": 6.16,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
          3.99,
-         8.97
+         8.35
         ]
        },
        "mouthLowerDownRight": {
         "weightAtTheMix": 0.5,
-        "pointsLifted": 148,
-        "mostLiftAt1Mm": 9.41,
+        "pointsLifted": 114,
+        "mostLiftAt1Mm": 8.07,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
          3.99,
@@ -2260,14 +2260,14 @@
        "fold": {
         "placesWithCopies": 2008,
         "copiesReadWithTheirPoint": 2331,
-        "foldPoints": 213,
-        "edgePoints": 63,
-        "pointsUnderTheEdge": 73,
-        "deepestUnderTheEdgeMm": 10.54,
+        "foldPoints": 145,
+        "edgePoints": 47,
+        "pointsUnderTheEdge": 27,
+        "deepestUnderTheEdgeMm": 4.72,
         "atTheMix": {
-         "needCarried": 0.005,
-         "pointsLeftOver0.5MmUnder": 54,
-         "deepestLeftMm": 10.54,
+         "needCarried": 0.088,
+         "pointsLeftOver0.5MmUnder": 8,
+         "deepestLeftMm": 4.72,
          "pointsLiftedPastTheirNeed": 0,
          "mostPastItsNeedMm": 0.0
         },
@@ -2279,13 +2279,13 @@
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
            3.99,
-           8.97
+           8.35
           ]
          },
          "mouthLowerDownRight": {
           "weightAtTheMix": 0.5,
-          "pointsLifted": 4,
-          "mostLiftAt1Mm": 1.07,
+          "pointsLifted": 6,
+          "mostLiftAt1Mm": 1.23,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
            3.99,
@@ -2354,14 +2354,14 @@
        "fold": {
         "placesWithCopies": 2008,
         "copiesReadWithTheirPoint": 2331,
-        "foldPoints": 213,
-        "edgePoints": 63,
-        "pointsUnderTheEdge": 57,
-        "deepestUnderTheEdgeMm": 10.54,
+        "foldPoints": 145,
+        "edgePoints": 47,
+        "pointsUnderTheEdge": 10,
+        "deepestUnderTheEdgeMm": 4.72,
         "atTheMix": {
-         "needCarried": 0.003,
-         "pointsLeftOver0.5MmUnder": 54,
-         "deepestLeftMm": 10.54,
+         "needCarried": 0.024,
+         "pointsLeftOver0.5MmUnder": 8,
+         "deepestLeftMm": 4.72,
          "pointsLiftedPastTheirNeed": 0,
          "mostPastItsNeedMm": 0.0
         },
@@ -2373,13 +2373,13 @@
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
            3.99,
-           8.97
+           8.35
           ]
          },
          "mouthLowerDownRight": {
           "weightAtTheMix": 0.5,
-          "pointsLifted": 4,
-          "mostLiftAt1Mm": 0.67,
+          "pointsLifted": 2,
+          "mostLiftAt1Mm": 0.83,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
            3.99,
@@ -2391,10 +2391,10 @@
       }
      ],
      "readLast": {
-      "pointsOverTheRim": 57,
-      "highestOverTheRimMm": 10.54,
-      "pointsLeftOver0.5MmOver": 54,
-      "highestLeftMm": 10.54,
+      "pointsOverTheRim": 10,
+      "highestOverTheRimMm": 4.72,
+      "pointsLeftOver0.5MmOver": 8,
+      "highestLeftMm": 4.72,
       "edgesTornByAllTheMoves": {
        "mouthLowerDownLeft": 0,
        "mouthLowerDownRight": 0
@@ -2402,7 +2402,7 @@
       "anEdgesPartingMostMmAsLaidAndNow": {
        "mouthLowerDownLeft": [
         3.99,
-        8.97
+        8.35
        ],
        "mouthLowerDownRight": [
         3.99,
@@ -2438,9 +2438,9 @@
       }
      },
      "theUpperFoldReadAfterIt": {
-      "pointsUnderTheEdge": 26,
-      "deepestUnderTheEdgeMm": 2.49,
-      "pointsLeftOver0.5MmUnder": 5
+      "pointsUnderTheEdge": 22,
+      "deepestUnderTheEdgeMm": 6.88,
+      "pointsLeftOver0.5MmUnder": 8
      }
     },
     "teethTuck": {
@@ -2556,6 +2556,57 @@
      "theRowsHighestPointOverItsFrontTopsMmAfter": 0.9,
      "theBackTeethsTopsOverTheFrontTopsMmAfter": -9.17,
      "largestMoveMm": 17.09
+    },
+    "cornerFollow": {
+     "reachMm": 24.0,
+     "power": 1.0,
+     "lowerOverMm": 2.0,
+     "rimPoints": 196,
+     "shapes": {
+      "jawOpen": {
+       "corners": {
+        "Left": {
+         "cornerAtMm": [
+          45.51,
+          -107.19,
+          29.06
+         ],
+         "theCornersMoveMm": [
+          -4.26,
+          -17.56,
+          -13.11
+         ],
+         "skinPointsWithinReach": 495,
+         "ofThemChanged": 306,
+         "ofThemBehindTheLips": 153
+        },
+        "Right": {
+         "cornerAtMm": [
+          -48.72,
+          -110.0,
+          27.62
+         ],
+         "theCornersMoveMm": [
+          5.32,
+          -19.17,
+          -14.9
+         ],
+         "skinPointsWithinReach": 473,
+         "ofThemChanged": 255,
+         "ofThemBehindTheLips": 117
+        }
+       },
+       "aPointsMoveChangedAtMostMm": 13.28,
+       "edgesThatWouldHaveTornAsAsked": 44,
+       "roundsOfDrawingTogether": 2999,
+       "aPointKeptShortOfTheAskedMoveByAtMostMm": 1.76,
+       "edgesTornByIt": 0,
+       "anEdgesPartingMostMmBeforeAndAfter": [
+        6.89,
+        8.61
+       ]
+      }
+     }
     },
     "ears": {
      "file": "vince_ears.film.his.npz",
@@ -2875,8 +2926,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3517756,
-    "sha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+    "bytes": 3517764,
+    "sha256": "c9ea508bdde697a7e6864c2af7bbe421d3565b59c318beab33186ff4d2ad434d",
     "points": 7947,
     "triangles": 13578,
     "draws": 4,
@@ -3965,61 +4016,61 @@
      "first": {
       "placesWithCopies": 649,
       "copiesReadWithTheirPoint": 763,
-      "foldPoints": 70,
-      "edgePoints": 20,
-      "pointsUnderTheEdge": 61,
-      "deepestUnderTheEdgeMm": 6.16,
+      "foldPoints": 75,
+      "edgePoints": 23,
+      "pointsUnderTheEdge": 55,
+      "deepestUnderTheEdgeMm": 9.65,
       "atTheMix": {
-       "needCarried": 0.917,
-       "pointsLeftOver0.5MmUnder": 18,
-       "deepestLeftMm": 2.96,
-       "pointsLiftedPastTheirNeed": 26,
-       "mostPastItsNeedMm": 1.12
+       "needCarried": 0.938,
+       "pointsLeftOver0.5MmUnder": 21,
+       "deepestLeftMm": 7.17,
+       "pointsLiftedPastTheirNeed": 35,
+       "mostPastItsNeedMm": 2.87
       },
       "shapes": {
        "jawOpen": {
         "weightAtTheMix": 0.3583,
-        "pointsLifted": 66,
-        "mostLiftAt1Mm": 12.08,
+        "pointsLifted": 69,
+        "mostLiftAt1Mm": 12.18,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
-         10.7,
-         19.39
+         19.68,
+         23.31
         ]
        },
        "mouthLowerDownLeft": {
         "weightAtTheMix": 0.199,
-        "pointsLifted": 15,
-        "mostLiftAt1Mm": 3.91,
+        "pointsLifted": 13,
+        "mostLiftAt1Mm": 3.25,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
-         1.42,
-         3.99
+         2.26,
+         4.68
         ]
        },
        "mouthLowerDownRight": {
         "weightAtTheMix": 0.199,
-        "pointsLifted": 19,
-        "mostLiftAt1Mm": 3.51,
+        "pointsLifted": 16,
+        "mostLiftAt1Mm": 2.53,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
-         1.49,
-         3.99
+         2.97,
+         4.05
         ]
        },
        "mouthUpperUpLeft": {
         "weightAtTheMix": 0.1592,
-        "pointsLifted": 61,
+        "pointsLifted": 64,
         "mostLiftAt1Mm": 7.58,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
          4.2,
-         5.67
+         5.44
         ]
        },
        "mouthUpperUpRight": {
         "weightAtTheMix": 0.1592,
-        "pointsLifted": 60,
+        "pointsLifted": 61,
         "mostLiftAt1Mm": 8.24,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
@@ -4034,16 +4085,16 @@
        "fold": {
         "placesWithCopies": 649,
         "copiesReadWithTheirPoint": 763,
-        "foldPoints": 70,
-        "edgePoints": 20,
-        "pointsUnderTheEdge": 25,
-        "deepestUnderTheEdgeMm": 2.06,
+        "foldPoints": 75,
+        "edgePoints": 23,
+        "pointsUnderTheEdge": 24,
+        "deepestUnderTheEdgeMm": 7.17,
         "atTheMix": {
-         "needCarried": 0.101,
-         "pointsLeftOver0.5MmUnder": 14,
-         "deepestLeftMm": 2.0,
-         "pointsLiftedPastTheirNeed": 2,
-         "mostPastItsNeedMm": 0.12
+         "needCarried": 0.076,
+         "pointsLeftOver0.5MmUnder": 16,
+         "deepestLeftMm": 6.93,
+         "pointsLiftedPastTheirNeed": 3,
+         "mostPastItsNeedMm": 0.09
         },
         "shapes": {
          "jawOpen": {
@@ -4052,44 +4103,44 @@
           "mostLiftAt1Mm": 0.0,
           "edgesTornByTheLift": 2,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           10.7,
-           19.39
+           19.68,
+           23.31
           ]
          },
          "mouthLowerDownLeft": {
           "weightAtTheMix": 0.199,
-          "pointsLifted": 3,
-          "mostLiftAt1Mm": 1.28,
+          "pointsLifted": 4,
+          "mostLiftAt1Mm": 0.97,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           1.42,
-           3.99
+           2.26,
+           4.68
           ]
          },
          "mouthLowerDownRight": {
           "weightAtTheMix": 0.199,
-          "pointsLifted": 6,
-          "mostLiftAt1Mm": 0.91,
+          "pointsLifted": 8,
+          "mostLiftAt1Mm": 1.11,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           1.49,
-           3.99
+           2.97,
+           4.05
           ]
          },
          "mouthUpperUpLeft": {
           "weightAtTheMix": 0.1592,
           "pointsLifted": 7,
-          "mostLiftAt1Mm": 0.99,
+          "mostLiftAt1Mm": 0.94,
           "edgesTornByTheLift": 2,
           "anEdgesPartingMostMmBeforeAndAfter": [
            4.2,
-           5.67
+           5.43
           ]
          },
          "mouthUpperUpRight": {
           "weightAtTheMix": 0.1592,
-          "pointsLifted": 3,
-          "mostLiftAt1Mm": 0.53,
+          "pointsLifted": 6,
+          "mostLiftAt1Mm": 1.54,
           "edgesTornByTheLift": 3,
           "anEdgesPartingMostMmBeforeAndAfter": [
            4.24,
@@ -4158,14 +4209,14 @@
        "fold": {
         "placesWithCopies": 649,
         "copiesReadWithTheirPoint": 763,
-        "foldPoints": 70,
-        "edgePoints": 20,
-        "pointsUnderTheEdge": 22,
-        "deepestUnderTheEdgeMm": 2.0,
+        "foldPoints": 75,
+        "edgePoints": 23,
+        "pointsUnderTheEdge": 23,
+        "deepestUnderTheEdgeMm": 6.93,
         "atTheMix": {
-         "needCarried": 0.034,
-         "pointsLeftOver0.5MmUnder": 13,
-         "deepestLeftMm": 1.95,
+         "needCarried": 0.032,
+         "pointsLeftOver0.5MmUnder": 16,
+         "deepestLeftMm": 6.93,
          "pointsLiftedPastTheirNeed": 0,
          "mostPastItsNeedMm": 0.0
         },
@@ -4176,44 +4227,44 @@
           "mostLiftAt1Mm": 0.0,
           "edgesTornByTheLift": 2,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           10.7,
-           19.39
+           19.68,
+           23.31
           ]
          },
          "mouthLowerDownLeft": {
           "weightAtTheMix": 0.199,
           "pointsLifted": 3,
-          "mostLiftAt1Mm": 0.31,
+          "mostLiftAt1Mm": 0.84,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           1.42,
-           3.99
+           2.26,
+           4.68
           ]
          },
          "mouthLowerDownRight": {
           "weightAtTheMix": 0.199,
-          "pointsLifted": 5,
-          "mostLiftAt1Mm": 0.47,
+          "pointsLifted": 7,
+          "mostLiftAt1Mm": 0.98,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           1.49,
-           3.99
+           2.97,
+           4.05
           ]
          },
          "mouthUpperUpLeft": {
           "weightAtTheMix": 0.1592,
           "pointsLifted": 2,
-          "mostLiftAt1Mm": 0.01,
+          "mostLiftAt1Mm": 0.04,
           "edgesTornByTheLift": 2,
           "anEdgesPartingMostMmBeforeAndAfter": [
            4.2,
-           5.67
+           5.43
           ]
          },
          "mouthUpperUpRight": {
           "weightAtTheMix": 0.1592,
           "pointsLifted": 3,
-          "mostLiftAt1Mm": 0.5,
+          "mostLiftAt1Mm": 0.51,
           "edgesTornByTheLift": 3,
           "anEdgesPartingMostMmBeforeAndAfter": [
            4.24,
@@ -4280,10 +4331,10 @@
       }
      ],
      "readLast": {
-      "pointsUnderTheEdge": 22,
-      "deepestUnderTheEdgeMm": 1.95,
-      "pointsLeftOver0.5MmUnder": 13,
-      "deepestLeftMm": 1.95,
+      "pointsUnderTheEdge": 23,
+      "deepestUnderTheEdgeMm": 6.93,
+      "pointsLeftOver0.5MmUnder": 16,
+      "deepestLeftMm": 6.93,
       "edgesTornByAllTheLifts": {
        "jawOpen": 2,
        "mouthLowerDownLeft": 0,
@@ -4293,20 +4344,20 @@
       },
       "anEdgesPartingMostMmAsLaidAndNow": {
        "jawOpen": [
-        10.7,
-        19.39
+        19.68,
+        23.31
        ],
        "mouthLowerDownLeft": [
-        1.42,
-        3.99
+        2.26,
+        4.68
        ],
        "mouthLowerDownRight": [
-        1.49,
-        3.99
+        2.97,
+        4.05
        ],
        "mouthUpperUpLeft": [
         4.2,
-        5.67
+        5.43
        ],
        "mouthUpperUpRight": [
         4.24,
@@ -4319,36 +4370,36 @@
      "first": {
       "placesWithCopies": 649,
       "copiesReadWithTheirPoint": 763,
-      "foldPoints": 36,
-      "edgePoints": 14,
-      "pointsUnderTheEdge": 36,
-      "deepestUnderTheEdgeMm": 8.11,
+      "foldPoints": 31,
+      "edgePoints": 12,
+      "pointsUnderTheEdge": 31,
+      "deepestUnderTheEdgeMm": 5.53,
       "atTheMix": {
-       "needCarried": 0.739,
-       "pointsLeftOver0.5MmUnder": 9,
-       "deepestLeftMm": 6.52,
+       "needCarried": 0.912,
+       "pointsLeftOver0.5MmUnder": 6,
+       "deepestLeftMm": 2.83,
        "pointsLiftedPastTheirNeed": 5,
        "mostPastItsNeedMm": 0.47
       },
       "shapes": {
        "mouthLowerDownLeft": {
         "weightAtTheMix": 0.5,
-        "pointsLifted": 35,
-        "mostLiftAt1Mm": 5.9,
+        "pointsLifted": 31,
+        "mostLiftAt1Mm": 5.32,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
-         3.17,
-         6.05
+         4.68,
+         9.0
         ]
        },
        "mouthLowerDownRight": {
         "weightAtTheMix": 0.5,
-        "pointsLifted": 35,
+        "pointsLifted": 31,
         "mostLiftAt1Mm": 5.7,
         "edgesTornByTheLift": 0,
         "anEdgesPartingMostMmBeforeAndAfter": [
-         3.99,
-         6.92
+         4.05,
+         8.92
         ]
        }
       }
@@ -4413,36 +4464,36 @@
        "fold": {
         "placesWithCopies": 649,
         "copiesReadWithTheirPoint": 763,
-        "foldPoints": 36,
-        "edgePoints": 14,
-        "pointsUnderTheEdge": 22,
-        "deepestUnderTheEdgeMm": 6.52,
+        "foldPoints": 31,
+        "edgePoints": 12,
+        "pointsUnderTheEdge": 17,
+        "deepestUnderTheEdgeMm": 2.83,
         "atTheMix": {
-         "needCarried": 0.102,
-         "pointsLeftOver0.5MmUnder": 7,
-         "deepestLeftMm": 6.52,
+         "needCarried": 0.393,
+         "pointsLeftOver0.5MmUnder": 4,
+         "deepestLeftMm": 2.11,
          "pointsLiftedPastTheirNeed": 2,
          "mostPastItsNeedMm": 0.06
         },
         "shapes": {
          "mouthLowerDownLeft": {
           "weightAtTheMix": 0.5,
-          "pointsLifted": 8,
-          "mostLiftAt1Mm": 0.7,
+          "pointsLifted": 7,
+          "mostLiftAt1Mm": 0.96,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           3.17,
-           6.05
+           4.68,
+           9.0
           ]
          },
          "mouthLowerDownRight": {
           "weightAtTheMix": 0.5,
-          "pointsLifted": 10,
-          "mostLiftAt1Mm": 1.18,
+          "pointsLifted": 8,
+          "mostLiftAt1Mm": 1.44,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           3.99,
-           6.92
+           4.05,
+           8.92
           ]
          }
         }
@@ -4507,36 +4558,36 @@
        "fold": {
         "placesWithCopies": 649,
         "copiesReadWithTheirPoint": 763,
-        "foldPoints": 36,
-        "edgePoints": 14,
-        "pointsUnderTheEdge": 19,
-        "deepestUnderTheEdgeMm": 6.52,
+        "foldPoints": 31,
+        "edgePoints": 12,
+        "pointsUnderTheEdge": 14,
+        "deepestUnderTheEdgeMm": 2.11,
         "atTheMix": {
-         "needCarried": 0.063,
-         "pointsLeftOver0.5MmUnder": 7,
-         "deepestLeftMm": 6.52,
+         "needCarried": 0.179,
+         "pointsLeftOver0.5MmUnder": 3,
+         "deepestLeftMm": 2.02,
          "pointsLiftedPastTheirNeed": 2,
          "mostPastItsNeedMm": 0.0
         },
         "shapes": {
          "mouthLowerDownLeft": {
           "weightAtTheMix": 0.5,
-          "pointsLifted": 8,
-          "mostLiftAt1Mm": 0.37,
+          "pointsLifted": 6,
+          "mostLiftAt1Mm": 0.5,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           3.17,
-           6.05
+           4.68,
+           9.0
           ]
          },
          "mouthLowerDownRight": {
           "weightAtTheMix": 0.5,
-          "pointsLifted": 10,
-          "mostLiftAt1Mm": 0.81,
+          "pointsLifted": 8,
+          "mostLiftAt1Mm": 0.2,
           "edgesTornByTheLift": 0,
           "anEdgesPartingMostMmBeforeAndAfter": [
-           3.99,
-           6.92
+           4.05,
+           8.92
           ]
          }
         }
@@ -4544,22 +4595,22 @@
       }
      ],
      "readLast": {
-      "pointsOverTheRim": 19,
-      "highestOverTheRimMm": 6.52,
-      "pointsLeftOver0.5MmOver": 7,
-      "highestLeftMm": 6.52,
+      "pointsOverTheRim": 14,
+      "highestOverTheRimMm": 2.02,
+      "pointsLeftOver0.5MmOver": 3,
+      "highestLeftMm": 2.02,
       "edgesTornByAllTheMoves": {
        "mouthLowerDownLeft": 0,
        "mouthLowerDownRight": 0
       },
       "anEdgesPartingMostMmAsLaidAndNow": {
        "mouthLowerDownLeft": [
-        3.17,
-        6.05
+        4.68,
+        9.0
        ],
        "mouthLowerDownRight": [
-        3.99,
-        6.92
+        4.05,
+        8.92
        ]
       },
       "teethThroughAtTheLastTuck": {
@@ -4591,9 +4642,9 @@
       }
      },
      "theUpperFoldReadAfterIt": {
-      "pointsUnderTheEdge": 22,
-      "deepestUnderTheEdgeMm": 1.95,
-      "pointsLeftOver0.5MmUnder": 13
+      "pointsUnderTheEdge": 23,
+      "deepestUnderTheEdgeMm": 6.93,
+      "pointsLeftOver0.5MmUnder": 16
      }
     },
     "teethTuck": {
@@ -4709,6 +4760,57 @@
      "theRowsHighestPointOverItsFrontTopsMmAfter": 0.93,
      "theBackTeethsTopsOverTheFrontTopsMmAfter": -9.1,
      "largestMoveMm": 17.59
+    },
+    "cornerFollow": {
+     "reachMm": 24.0,
+     "power": 1.0,
+     "lowerOverMm": 2.0,
+     "rimPoints": 38,
+     "shapes": {
+      "jawOpen": {
+       "corners": {
+        "Left": {
+         "cornerAtMm": [
+          44.48,
+          -107.23,
+          30.67
+         ],
+         "theCornersMoveMm": [
+          -3.91,
+          -16.66,
+          -12.06
+         ],
+         "skinPointsWithinReach": 83,
+         "ofThemChanged": 55,
+         "ofThemBehindTheLips": 19
+        },
+        "Right": {
+         "cornerAtMm": [
+          -45.39,
+          -107.32,
+          31.37
+         ],
+         "theCornersMoveMm": [
+          3.99,
+          -16.13,
+          -12.31
+         ],
+         "skinPointsWithinReach": 87,
+         "ofThemChanged": 60,
+         "ofThemBehindTheLips": 24
+        }
+       },
+       "aPointsMoveChangedAtMostMm": 14.05,
+       "edgesThatWouldHaveTornAsAsked": 26,
+       "roundsOfDrawingTogether": 2999,
+       "aPointKeptShortOfTheAskedMoveByAtMostMm": 4.62,
+       "edgesTornByIt": 0,
+       "anEdgesPartingMostMmBeforeAndAfter": [
+        35.18,
+        35.18
+       ]
+      }
+     }
     },
     "ears": {
      "file": "vince_ears.rough.his.npz",

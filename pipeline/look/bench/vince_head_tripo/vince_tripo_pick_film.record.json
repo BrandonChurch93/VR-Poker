@@ -1,11 +1,11 @@
 {
  "picture": "pipeline/look/bench/vince_head_tripo/vince_tripo_pick_film.jpg",
- "commit": "900bb6f76abcf87c885651fdfe3a3539edb7ab4e",
+ "commit": "d561c55af31211131eb0b890ee81c28c3da0052c",
  "changes": "zero +changes",
  "tier": "film",
  "headMirrored": false,
  "columns": [
-  "the build of 6b10815d23da6450f8be179ca958d9f2f399fb79",
+  "the build of a291090d6d1d0217106253d2d574cb394bd8d70d",
   "the build of this commit",
   "F2's cell, scaled by the eyes' distance (0.6064 mm a pixel)"
  ],
@@ -82,9 +82,9 @@
      "thePageNamesVinceInOwnThing": false,
      "laid": true,
      "movedFromItsRestMm": [
-      2.74,
-      8.51,
-      6.21
+      2.94,
+      8.98,
+      6.41
      ]
     },
     "sideEye": {
@@ -93,7 +93,7 @@
      "laid": true,
      "movedFromItsRestMm": [
       2.66,
-      5.5,
+      5.51,
       0.16
      ]
     }

@@ -1,11 +1,11 @@
 {
  "picture": "pipeline/look/bench/vince_head_tripo/vince_tripo_pick_rough.jpg",
- "commit": "900bb6f76abcf87c885651fdfe3a3539edb7ab4e",
+ "commit": "d561c55af31211131eb0b890ee81c28c3da0052c",
  "changes": "zero +changes",
  "tier": "rough",
  "headMirrored": false,
  "columns": [
-  "the build of 6b10815d23da6450f8be179ca958d9f2f399fb79",
+  "the build of a291090d6d1d0217106253d2d574cb394bd8d70d",
   "the build of this commit",
   "F2's cell, scaled by the eyes' distance (0.6064 mm a pixel)"
  ],
@@ -73,7 +73,7 @@
      "laid": true,
      "movedFromItsRestMm": [
       0.62,
-      1.77,
+      1.78,
       -0.91
      ]
     },
@@ -82,9 +82,9 @@
      "thePageNamesVinceInOwnThing": false,
      "laid": true,
      "movedFromItsRestMm": [
-      2.27,
-      8.22,
-      6.34
+      1.75,
+      9.42,
+      5.82
      ]
     },
     "sideEye": {
@@ -92,8 +92,8 @@
      "thePageNamesVinceInOwnThing": false,
      "laid": true,
      "movedFromItsRestMm": [
-      2.29,
-      5.06,
+      2.3,
+      5.07,
       0.33
      ]
     }
