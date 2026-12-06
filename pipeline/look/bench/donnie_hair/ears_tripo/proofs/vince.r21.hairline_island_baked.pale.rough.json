@@ -1,0 +1,72 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/island_pale_texels.py",
+ "head": "vince-head.rough.glb",
+ "paleOver": 110.0,
+ "patches": {
+  "flat": {
+   "allHairRows": {
+    "texels": 6800,
+    "pale": 822,
+    "rowsMoreThanHalfSo": 3,
+    "thoseRowsMiddlesMm_x_y_z_least_most": [
+     [
+      -14.7,
+      107.3,
+      23.6
+     ],
+     [
+      2.5,
+      108.7,
+      24.2
+     ]
+    ],
+    "thoseRowsAreaMm2": 219.9
+   },
+   "allSkinRows": {
+    "texels": 2077,
+    "dark": 848,
+    "rowsMoreThanHalfSo": 20,
+    "thoseRowsMiddlesMm_x_y_z_least_most": [
+     [
+      -35.4,
+      111.0,
+      -34.0
+     ],
+     [
+      63.6,
+      133.6,
+      21.8
+     ]
+    ],
+    "thoseRowsAreaMm2": 998.7
+   }
+  },
+  "baked": {
+   "allHairRows": {
+    "texels": 6800,
+    "pale": 39,
+    "rowsMoreThanHalfSo": 0,
+    "thoseRowsMiddlesMm_x_y_z_least_most": null,
+    "thoseRowsAreaMm2": 0.0
+   },
+   "allSkinRows": {
+    "texels": 2077,
+    "dark": 628,
+    "rowsMoreThanHalfSo": 15,
+    "thoseRowsMiddlesMm_x_y_z_least_most": [
+     [
+      -35.4,
+      113.6,
+      -34.0
+     ],
+     [
+      63.6,
+      133.6,
+      21.8
+     ]
+    ],
+    "thoseRowsAreaMm2": 666.5
+   }
+  }
+ }
+}

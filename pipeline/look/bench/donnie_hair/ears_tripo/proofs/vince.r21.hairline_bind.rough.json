@@ -1,0 +1,93 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_bind.py",
+ "head": "vince-head.rough.glb",
+ "headSha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+ "headBytes": 3454320,
+ "patch": "vince.hairline_island_baked.rough.on_7f4bc93d.npz",
+ "patchSha256": "0d9af7ae63bfea2f94711986b5c3918bc065df187bc98e2a910153de184a7d1e",
+ "rows": 159,
+ "pieces": 17,
+ "pointsBefore": 7298,
+ "triangles": 12646,
+ "shapesBefore": {
+  "jawOpen": {
+   "largestMoveMm": 63.114,
+   "pointsMoved": 3435,
+   "listed": 3435
+  },
+  "eyeBlinkLeft": {
+   "largestMoveMm": 20.865,
+   "pointsMoved": 767,
+   "listed": 767
+  },
+  "mouthSmileLeft": {
+   "largestMoveMm": 37.679,
+   "pointsMoved": 1916,
+   "listed": 1916
+  }
+ },
+ "pointsMore": 122,
+ "pointsAfter": 7420,
+ "pointsOfTheRowsNowUsedByNoRow": 0,
+ "shapes": 68,
+ "shapeEntriesAdded": 488,
+ "colourWasAsThePatchSays": true,
+ "colourPicture": {
+  "name": "his_colour",
+  "format": "JPEG, the picture's own tables",
+  "bytesWas": 109081,
+  "bytesNow": 110230,
+  "texelsWritten": 27597,
+  "jpegStoredAnew_otherTexelsMoved_mean_p99_most": [
+   0.167,
+   3,
+   33
+  ],
+  "writtenTexelsOffTheirValue_mean_most": [
+   1.866,
+   53
+  ]
+ },
+ "normalWasAsThePatchSays": true,
+ "normalPicture": {
+  "name": "his_normal",
+  "format": "PNG",
+  "bytesWas": 1116429,
+  "bytesNow": 1141114,
+  "texelsWritten": 27597,
+  "writtenTexelsOffTheirValue_mean_most": [
+   0.0,
+   0
+  ]
+ },
+ "out": "vince-head.rough.glb",
+ "outSha256": "7564d431474041e6ebde2a8836e116aa16baa0046beb9f7f87609ee596a05384",
+ "outBytes": 3494796,
+ "bytesMore": 40476,
+ "shapesAfter": {
+  "jawOpen": {
+   "largestMoveMm": 63.114,
+   "pointsMoved": 3435,
+   "listed": 3435
+  },
+  "eyeBlinkLeft": {
+   "largestMoveMm": 20.865,
+   "pointsMoved": 792,
+   "listed": 792
+  },
+  "mouthSmileLeft": {
+   "largestMoveMm": 37.679,
+   "pointsMoved": 1916,
+   "listed": 1916
+  }
+ },
+ "everyRowStandsWhereItStood": true,
+ "everyShapeMovesEveryRowCornerAsBefore_mostOffM": 0.0,
+ "tangents": {
+  "lengthOffOne_most": 4.39272040964056e-08,
+  "dotWithNormal_most": 7.204856150577754e-08,
+  "fourthNumbers": [
+   1.0
+  ]
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_bind.py",
+ "head": "vince-head.film.glb",
+ "headSha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+ "headBytes": 9756696,
+ "patch": "vince.hairline_island_baked.film.on_09ce94e7.npz",
+ "patchSha256": "92c2f77675fe09dedf79c2b02beca0a44d241a0fe71d1f242d768981c1c380b6",
+ "rows": 241,
+ "pieces": 21,
+ "pointsBefore": 27670,
+ "triangles": 50600,
+ "shapesBefore": {
+  "jawOpen": {
+   "largestMoveMm": 63.63,
+   "pointsMoved": 12748,
+   "listed": 12748
+  },
+  "eyeBlinkLeft": {
+   "largestMoveMm": 18.66,
+   "pointsMoved": 3519,
+   "listed": 3519
+  },
+  "mouthSmileLeft": {
+   "largestMoveMm": 40.134,
+   "pointsMoved": 7931,
+   "listed": 7931
+  }
+ },
+ "pointsMore": 139,
+ "pointsAfter": 27809,
+ "pointsOfTheRowsNowUsedByNoRow": 0,
+ "shapes": 68,
+ "shapeEntriesAdded": 435,
+ "colourWasAsThePatchSays": true,
+ "colourPicture": {
+  "name": "his_colour",
+  "format": "JPEG, the picture's own tables",
+  "bytesWas": 366710,
+  "bytesNow": 363605,
+  "texelsWritten": 49104,
+  "jpegStoredAnew_otherTexelsMoved_mean_p99_most": [
+   0.116,
+   2,
+   42
+  ],
+  "writtenTexelsOffTheirValue_mean_most": [
+   1.63,
+   48
+  ]
+ },
+ "normalWasAsThePatchSays": true,
+ "normalPicture": {
+  "name": "his_normal",
+  "format": "JPEG, the picture's own tables",
+  "bytesWas": 1203813,
+  "bytesNow": 1203812,
+  "texelsWritten": 49104,
+  "jpegStoredAnew_otherTexelsMoved_mean_p99_most": [
+   0.113,
+   2,
+   47
+  ],
+  "writtenTexelsOffTheirValue_mean_most": [
+   4.298,
+   62
+  ]
+ },
+ "roughnessPicture": {
+  "name": "his_roughness",
+  "format": "PNG",
+  "bytesWas": 161814,
+  "bytesNow": 161128,
+  "texelsWritten": 3324,
+  "writtenTexelsOffTheirValue_mean_most": [
+   0.0,
+   0
+  ],
+  "meanLaid": [
+   255.0,
+   103.3,
+   4.6
+  ]
+ },
+ "out": "vince-head.film.glb",
+ "outSha256": "2abe48141304b970b0e1bd302f909baceb45d30b3e3bbe021569388048cd3dad",
+ "outBytes": 9764548,
+ "bytesMore": 7852,
+ "shapesAfter": {
+  "jawOpen": {
+   "largestMoveMm": 63.63,
+   "pointsMoved": 12748,
+   "listed": 12748
+  },
+  "eyeBlinkLeft": {
+   "largestMoveMm": 18.66,
+   "pointsMoved": 3532,
+   "listed": 3532
+  },
+  "mouthSmileLeft": {
+   "largestMoveMm": 40.134,
+   "pointsMoved": 7931,
+   "listed": 7931
+  }
+ },
+ "everyRowStandsWhereItStood": true,
+ "everyShapeMovesEveryRowCornerAsBefore_mostOffM": 0.0
+}

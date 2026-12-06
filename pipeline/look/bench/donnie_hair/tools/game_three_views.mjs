@@ -38,6 +38,14 @@ const centre = three(flag("centre", "0,0,0.01198"));
 const views = flag("views", "rest:0:0,toPlayer:30.09:0.55,toSal:-29.15:0.85").split(",").map((v) => { const [name, yaw, pitch] = v.split(":"); return { name, yaw: Number(yaw), pitch: Number(pitch) }; });
 const heads = Object.fromEntries((flag("heads", "") || "").split(",").filter(Boolean).map((s) => { const i = s.indexOf("="); return [s.slice(0, i), path.resolve(s.slice(i + 1))]; }));
 const his = flag("his", null);
+const man = flag("man", "donnie");   // whose head: the page's request for <man>-head.<tier>.glb is answered, the nodes <man>_head_mount and <man>_head are used
+// --cams name:fov:ax:ay:az,..: several cameras from --place in one opening of the page (the stills are then named <head>.<tier>.<cam>.<pose>.<view>.png). Without it: --aim, --fov.
+const cams = (flag("cams", "") || "").split(",").filter(Boolean).map((c) => { const [name, f, x, y, z] = c.split(":"); return { name, fov: Number(f), aim: [Number(x), Number(y), Number(z)] }; });
+// --face name=file.json[:pick]: a face held on the head for a second set of stills (pose <name>; the first pose is "rest": what the page gives at frame 33). The json is {shape: weight}
+// or the faces' player's laugh.json with its picks (pipeline/heads/vince/tripo/laugh_faces.ts). The weights are HELD: every morph weight of the head's draws reads the face's value
+// (0 for a shape the face does not name) whatever the page writes at the still; the eyeballs' turn stays the page's own.
+const faceArg = flag("face", null); let face = null;
+if (faceArg) { const i = faceArg.indexOf("="); const [file, pick] = faceArg.slice(i + 1).split(":"); const j = JSON.parse(fs.readFileSync(file, "utf8")); face = { name: faceArg.slice(0, i), file, pick: pick || null, shapes: pick ? j.picks[pick].shapes : j }; }
 const query = flag("query", "");   // more of the page's own switches, as written in the address: donniehair=0 (the hair grade of src/world/lights.ts off), headsCast=1 (the rough heads cast)
 const castRows = (flag("castRows", "") || "").split(",").filter(Boolean).map(Number);   // rows of the head's draw: after each still, from 28 points of each toward the lamp, what stands in the way (in the record)
 const noShadow = process.argv.includes("--noShadow");   // every light that casts a shadow has its shadow turned off before the still (to tell a cast shadow from a shaded row); the record says how many
@@ -81,24 +89,30 @@ const open = async (file) => {
     return route.fulfill({ response: resp, body });
   });
   let served = 0;
-  if (file) await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route) => { served++; return route.fulfill({ status: 200, contentType: "model/gltf-binary", body: fs.readFileSync(file) }); });
+  if (file) await page.route(`**/assets/men/${man}-head.${tier}.glb*`, (route) => { served++; return route.fulfill({ status: 200, contentType: "model/gltf-binary", body: fs.readFileSync(file) }); });
   await page.goto(`http://127.0.0.1:${VITE}/?mode=capture&tier=${tier}&preset=hand.before-draw${query ? "&" + query : ""}`, { waitUntil: "domcontentloaded", timeout: 300000 });
   await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), { timeout: 300000 });
   await page.evaluate(() => window.vrPoker.ready);
   await page.evaluate(async ({ seed }) => { const t = await window.vrPoker.makeTake({ preset: "hand.before-draw", seed }); await window.vrPoker.loadTake(t.text); window.vrPoker.still("room.v1", 33); }, { seed });
   await page.evaluate(({ format }) => window.vrPoker.setFormat(format[0], format[1]), { format });
   await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim, fov });
-  if (file && !served) throw new Error(`the page did not ask for donnie-head.${tier}.glb`);
+  if (file && !served) throw new Error(`the page did not ask for ${man}-head.${tier}.glb`);
   // the group between the mount and the head, at the centre
-  const stood = await page.evaluate(({ centre }) => {
-    const T = window.__THREE_REF; const mount = window.__WORLD_ROOT.getObjectByName("donnie_head_mount"); if (!mount) throw new Error("no donnie_head_mount");
-    const head = mount.getObjectByName("donnie_head"); if (!head) throw new Error("no donnie_head under the mount");
+  const stood = await page.evaluate(({ centre, man }) => {
+    const T = window.__THREE_REF; const mount = window.__WORLD_ROOT.getObjectByName(man + "_head_mount"); if (!mount) throw new Error("no " + man + "_head_mount");
+    const head = mount.getObjectByName(man + "_head"); if (!head) throw new Error("no " + man + "_head under the mount");
+    // the weights of the head's draws can be held at a face: window.__FACE = {shape: weight} holds them, null gives the page's own back
+    window.__FACE = null; const held = [];
+    head.traverse((o) => { if (!o.isMesh || !o.morphTargetDictionary || !o.morphTargetInfluences) return; const back = o.morphTargetInfluences.slice();
+      for (const [k, i] of Object.entries(o.morphTargetDictionary)) Object.defineProperty(o.morphTargetInfluences, i, { get: () => (window.__FACE ? (window.__FACE[k] ?? 0) : back[i]), set: (v) => { back[i] = v; }, enumerable: true, configurable: true });
+      held.push(o.name); });
+    window.__HELD = held;
     window.__WORLD_ROOT.updateMatrixWorld(true);
     const parent = head.parent; const pivot = new T.Group(); pivot.name = "hair_views_pivot";
     const c = new T.Vector3(centre[0], centre[1], centre[2]).applyMatrix4(head.matrix); pivot.position.copy(c); parent.add(pivot); pivot.updateMatrixWorld(true); pivot.attach(head);
     window.__HV = { pivot, head };
     return { headsParent: parent.name, headStepM: head.position.toArray().map((v) => +v.toFixed(5)), pivotInTheParentM: c.toArray().map((v) => +v.toFixed(5)) };
-  }, { centre });
+  }, { centre, man });
   return { ctx, page, errors, served, stood };
 };
 const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows, paint, grey }) => {
@@ -178,10 +192,14 @@ let code = 0;
 try {
   for (const [name, file] of Object.entries(heads)) {
     const { ctx, page, errors, served, stood } = await open(file);
-    for (const v of views) {
-      const r = await drawView(page, v); const f = `${out}/${name}.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
-      record(f, { head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
-      console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, under: r.headUnderThePivot, errors: errors.length }));
+    for (const cam of (cams.length ? cams : [null])) for (const pose of (face ? ["rest", face.name] : ["rest"])) {
+      if (cam) await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim: cam.aim, fov: cam.fov });
+      const heldOn = await page.evaluate(({ shapes }) => { window.__FACE = shapes; return window.__HELD; }, { shapes: pose === "rest" ? null : face.shapes });
+      for (const v of views) {
+        const r = await drawView(page, v); const f = cam ? `${out}/${name}.${tier}.${cam.name}.${pose}.${v.name}.png` : `${out}/${name}.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
+        record(f, { man, head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, cameraOfThisStill: cam, pose, faceHeld: pose === "rest" ? null : { ...face, onDraws: heldOn }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
+        console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, under: r.headUnderThePivot, errors: errors.length }));
+      }
     }
     await ctx.close();
   }
@@ -203,9 +221,10 @@ try {
       head.add(raw); head.visible = true;
       return { trianglesLoaded: tris, builtDrawsHidden: hidden, drawnByTheHeadsMaterial: shader };
     }, { port: STATIC, hisShader });
-    for (const v of views) {
-      const r = await drawView(page, v); const f = `${out}/his.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
-      record(f, { head: { file: his, sha256: sha(his), bytes: fs.statSync(his).size, howItStands: "Brandon's file from its arrays, already in the head file's frame, under donnie_head with the built head's draws hidden; " + (hisShader ? "drawn by the built head's material as the page patched it, his colour and normal pictures put in" : "its own material"), ...info }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
+    for (const cam of (cams.length ? cams : [null])) for (const v of views) {
+      if (cam) await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim: cam.aim, fov: cam.fov });
+      const r = await drawView(page, v); const f = cam ? `${out}/his.${tier}.${cam.name}.rest.${v.name}.png` : `${out}/his.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
+      record(f, { head: { file: his, sha256: sha(his), bytes: fs.statSync(his).size, howItStands: "Brandon's file from its arrays, already in the head file's frame, under <man>_head with the built head's draws hidden; " + (hisShader ? "drawn by the built head's material as the page patched it, his colour and normal pictures put in" : "its own material"), ...info }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
       console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, info, errors: errors.length }));
     }
     await ctx.close();
