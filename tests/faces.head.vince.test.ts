@@ -395,9 +395,64 @@ for (const tier of ["film", "rough"] as const) {
         if (low && shows) kinds.lowerShowing!.push(...c);
         if (up && shows) kinds.upperShowing!.push(...c);
       }
-      return { glb, prim, kinds };
+      // the lips' rim: the showing skin that shares a triangle with the skin behind the lips; its two ends are the mouth's corners
+      const onRim = new Uint8Array(n);
+      for (let t = 0; t < kinds.skin!.length; t += 3) {
+        const c = [kinds.skin![t]!, kinds.skin![t + 1]!, kinds.skin![t + 2]!];
+        if (c.some((i) => behind[i] === 1)) for (const i of c) if (behind[i] === 0) onRim[i] = 1;
+      }
+      const rim: number[] = [];
+      for (let i = 0; i < n; i++) if (onRim[i]) rim.push(i);
+      return { glb, prim, kinds, rim };
     };
     const mm = (m: number) => (m * 1000).toFixed(2);
+
+    // The stick beside F2's, cell by cell (lead's B1696 (2)): its thickness and its length outside the lips as shares of the
+    // mouth's width, and its slope, all as the seat sees them (the picture's across is (0.947, 0, 0.322) and its up
+    // (-0.011, 0.999, 0.034) in the head's space, the head turned as the proofs turn it). The mouth's width is between the two
+    // ends of the lips' rim. Outside the lips: from the place on the stick's middle line nearest a lip's showing skin (the
+    // further of the two lips in a shut face, the lower lip in the laugh) to its outer end.
+    // F2's own, read off its four panels on a 10 px grid at 8x (give or take 2 px): the mouth 185 / 159 / 135 / 162.5 px wide
+    // (laugh / neutral / scowl / side-eye); the stick 10 / 10.2 / 9 / 9.9 px thick; 56.4 / 66 / 63.2 / 70 px outside the
+    // lips; sloping 30.2 / 32.0 / 34.7 / 31.0 degrees. Give or take here: 0.015 of the mouth's width on the thickness, 0.06 on
+    // the length, 5 degrees on the slope.
+    const F2S_STICK: Record<string, { face: Readonly<Record<string, number>>; thick: number; outside: number; slopeDeg: number }> = {
+      laugh: { face: LAUGH_AT_JAW_050, thick: 10 / 185, outside: 56.4 / 185, slopeDeg: 30.2 },
+      rest: { face: FACES.rest!, thick: 10.2 / 159, outside: 66 / 159, slopeDeg: 32.0 },
+      scowl: { face: FACES.scowl!, thick: 9 / 135, outside: 63.2 / 135, slopeDeg: 34.7 },
+      sideEye: { face: FACES.sideEye!, thick: 9.9 / 162.5, outside: 70 / 162.5, slopeDeg: 31.0 },
+    };
+    const ACROSS = [0.947, 0, 0.322];
+    const UP = [-0.011, 0.999, 0.034];
+    const seen = (v: readonly number[]) => [v[0]! * ACROSS[0]! + v[1]! * ACROSS[1]! + v[2]! * ACROSS[2]!, v[0]! * UP[0]! + v[1]! * UP[1]! + v[2]! * UP[2]!];
+
+    it.skipIf(!there)("the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them", () => {
+      const seat = seatOfTheStick();
+      if (!seat) return;
+      const rows: Record<string, { thick: boolean; outside: boolean; slope: boolean }> = {};
+      for (const [name, f2] of Object.entries(F2S_STICK)) {
+        const stick = stickOf(seat.glb, f2.face);
+        const P = posed(seat.prim, f2.face);
+        let left = seat.rim[0]!;
+        let right = seat.rim[0]!;
+        for (const i of seat.rim) {
+          if (P[i * 3]! > P[left * 3]!) left = i;
+          if (P[i * 3]! < P[right * 3]!) right = i;
+        }
+        const w = seen([P[left * 3]! - P[right * 3]!, P[left * 3 + 1]! - P[right * 3 + 1]!, P[left * 3 + 2]! - P[right * 3 + 2]!]);
+        const width = Math.hypot(w[0]!, w[1]!);
+        const upper = nearestTo(stick.along, P, seat.kinds.upperShowing!);
+        const lower = nearestTo(stick.along, P, seat.kinds.lowerShowing!);
+        const from = (name === "laugh" ? lower.at : Math.max(upper.at, lower.at)) * 0.0005;
+        const d = seen(stick.dir);
+        const thick = (2 * stick.radius) / width;
+        const outside = ((stick.length - from) * Math.hypot(d[0]!, d[1]!)) / width;
+        const slopeDeg = (Math.atan2(-d[1]!, d[0]!) * 180) / Math.PI;
+        console.log(`faces: Vince's ${tier} head, ${name}: the mouth ${mm(width)} mm wide as the seat sees it; the toothpick's thickness ${thick.toFixed(3)} of it (F2 ${f2.thick.toFixed(3)}), its length outside the lips ${outside.toFixed(3)} (F2 ${f2.outside.toFixed(3)}), its slope ${slopeDeg.toFixed(1)} degrees (F2 ${f2.slopeDeg.toFixed(1)})`);
+        rows[name] = { thick: Math.abs(thick - f2.thick) <= 0.015, outside: Math.abs(outside - f2.outside) <= 0.06, slope: Math.abs(slopeDeg - f2.slopeDeg) <= 5 };
+      }
+      expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k) => [k, { thick: true, outside: true, slope: true }])));
+    });
 
     it.skipIf(!there)("in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it", () => {
       const seat = seatOfTheStick();
