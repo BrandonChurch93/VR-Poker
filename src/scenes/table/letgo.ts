@@ -23,6 +23,10 @@
 //     moves it no faster than SIM.letGoSpeed (things.ts), and on the tick it lies `stepLetGoRest` looks at
 //     where: at its home, or wholly on the felt and LANDING.clearM clear of every thing, of the pot's disc
 //     and of the twenty card places, it stays; else it lies there LET_GO.restTicks ticks and then goes on.
+//   - ITS HOME TAKEN (a thing the hand shoved stands on it): it goes to the free place nearest its home, no
+//     farther from its home than LET_GO.nearHomeM; with none that near, to the free place nearest where it
+//     is, no farther than that from where it is and no farther from its home than it is; with none of either
+//     it falls where it was let go, as before this file, and is left where it lies.
 //   - NOT SENT HOME: the roll and the keys at rest past the player's line (money.ts, isPastLineOf). They are
 //     his bet and his stake: the hands' reader reads them where they lie (src/hands/moves.ts) and the game
 //     takes them from there.
@@ -78,6 +82,17 @@ export const LET_GO = {
   homeLapM: 0.01,
   /** A way through the air comes no nearer a man's solid than this. */
   manClearM: 0.02,
+  /**
+   * With its home taken a thing goes to the free place nearest its home, and no farther from its home than
+   * this: the five things' homes are all at the player's side, and a place this near one is within his reach.
+   * With no free place that near it goes to the free place nearest where it is, no farther than this from
+   * where it is (where his hand was) and no farther from its home than it is. With none of either it falls
+   * where it was let go, as before letgo.ts, and is left where it lies.
+   * (MEASURED Dec 6, 2026, on tests/hands.playthrough.test.ts as the heads' branch 5a4a6001 has it: the player's
+   * glass, shoved by his hand, stood on the house card's home, and the house card, let go 29 mm over its home,
+   * went to the nearest free place of all, (0.16, -0.25), 0.55 m off at Sal's side.)
+   */
+  nearHomeM: 0.25,
   /** Within this far of where a slide starts and of where it ends it may pass as near a thing as that end lies to it. */
   nearM: 0.03,
 } as const;
@@ -361,7 +376,7 @@ export const liesFree = (list: readonly Thing[], t: Thing): boolean => {
   return leastGapTo(poly, [t.p[0], t.p[2]], reachOf(t), blockersOf(list, false, new Set([t.id])), LANDING.clearM - 1e-6) >= LANDING.clearM - 1e-6;
 };
 /** The free place nearest `near` for `t` turned `q`: on the grid, the whole of it on the felt, LANDING.clearM (and a little) clear of everything. */
-const freePlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat): Flat | null => {
+const freePlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mostM = Infinity, may?: (x: number, z: number) => boolean): Flat | null => {
   const blockers = blockersOf(list, false, new Set([t.id]));
   const base = footprintOf(ghostAt(t, [0, 0], q));
   let r = 0;
@@ -378,6 +393,8 @@ const freePlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat): F
   }
   cells.sort((a, b) => a.d - b.d || a.x - b.x || a.z - b.z);
   for (const c of cells) {
+    if (c.d > mostM) break;
+    if (may && !may(c.x, c.z)) continue;
     const poly = base.map((p): Flat => [p[0] + c.x, p[1] + c.z]);
     if (leastGapTo(poly, [c.x, c.z], r, blockers, want) >= want) return [c.x, c.z];
   }
@@ -631,11 +648,22 @@ const liftedWay = (list: readonly Thing[], t: Thing, st: readonly Standing[], to
   return { pts, turnOn };
 };
 
-/** Where a thing that cannot stay goes: its home if it is free, else the free place nearest its home; with no home, the free place nearest where it is. */
+/**
+ * Where a thing that cannot stay goes: its home if it is free; else the free place nearest its home and within
+ * LET_GO.nearHomeM of it; else the free place nearest where it is, within LET_GO.nearHomeM of that and no
+ * farther from its home than it is now (null with none: the caller lets it fall, or leaves it, where it is).
+ * With no home, the free place nearest where it is.
+ */
 const goalOf = (list: readonly Thing[], t: Thing, home: Home): { at: Flat; q: Quat } | null => {
   const q = home ? qUnit(home.q) : qLying(yawOf(t.q));
   if (home && groundAt(home.at[0], home.at[1]).name === "felt" && placeFree(list, t, home.at, q)) return { at: home.at, q };
-  const at = freePlaceNear(list, t, q, home ? home.at : [t.p[0], t.p[2]]);
+  if (!home) {
+    const at = freePlaceNear(list, t, q, [t.p[0], t.p[2]]);
+    return at ? { at, q } : null;
+  }
+  const now = Math.hypot(t.p[0] - home.at[0], t.p[2] - home.at[1]);
+  const nearer = (x: number, z: number): boolean => Math.hypot(x - home.at[0], z - home.at[1]) <= now;
+  const at = freePlaceNear(list, t, q, home.at, LET_GO.nearHomeM) ?? freePlaceNear(list, t, q, [t.p[0], t.p[2]], LET_GO.nearHomeM, nearer);
   return at ? { at, q } : null;
 };
 
