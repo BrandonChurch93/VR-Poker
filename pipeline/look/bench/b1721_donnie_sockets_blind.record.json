@@ -1,0 +1,10 @@
+{
+  "id": "b1721_donnie_sockets_blind",
+  "task": "B1721 (4)(c)",
+  "man": "Donnie",
+  "head_commit": "12e3c340/9e58ce90 (Merge 26 360658b30)",
+  "camera": "seat [0, 1.32, 0.85] -> [0.999, 1.255, -0.205], fov=14.0, 640x640, hand.before-draw tick 1260",
+  "cells": 4,
+  "blind": true,
+  "sha256": "e67a31b6a68de054ba0b70fee5f936253f940e560a987e9deeb5e4503b38a3a9"
+}
