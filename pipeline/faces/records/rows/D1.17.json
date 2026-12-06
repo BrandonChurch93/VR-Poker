@@ -6,11 +6,11 @@
  "seconds": 1.46,
  "frames": 89,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.17.timing.passed",
   "file": "public/audio/opus/voice/D1.17.json",
-  "sha": "172dbc85a0daf695"
+  "sha": "18d0b1e2160de999"
  },
  "lead": {
   "seconds": 0.062,
@@ -22,15 +22,15 @@
    "word": "Consulting",
    "sounds": "K AH0 N S AH1 L T IH0 NG",
    "from": "dictionary",
-   "start": 0.06,
-   "end": 0.86
+   "start": 0.03,
+   "end": 0.7
   },
   {
    "word": "who",
    "sounds": "HH UW1",
    "from": "dictionary",
-   "start": 0.94,
-   "end": 1.35
+   "start": 0.7,
+   "end": 1.18
   }
  ],
  "sounds": [
@@ -40,87 +40,87 @@
    "closed": false,
    "teeth": false,
    "start": 0,
-   "end": 0.127
+   "end": 0.087
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.127,
-   "end": 0.229
+   "start": 0.087,
+   "end": 0.171
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.229,
-   "end": 0.306
+   "start": 0.171,
+   "end": 0.236
   },
   {
    "word": 0,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.306,
-   "end": 0.402
+   "start": 0.236,
+   "end": 0.317
   },
   {
    "word": 0,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.402,
-   "end": 0.547
+   "start": 0.317,
+   "end": 0.438
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.547,
-   "end": 0.614
+   "start": 0.438,
+   "end": 0.494
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.614,
-   "end": 0.682
+   "start": 0.494,
+   "end": 0.551
   },
   {
    "word": 0,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 0.682,
-   "end": 0.783
+   "start": 0.551,
+   "end": 0.635
   },
   {
    "word": 0,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 0.783,
-   "end": 0.86
+   "start": 0.635,
+   "end": 0.7
   },
   {
    "word": 1,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.94,
-   "end": 1.026
+   "start": 0.7,
+   "end": 0.801
   },
   {
    "word": 1,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 1.026,
-   "end": 1.35
+   "start": 0.801,
+   "end": 1.18
   }
  ],
  "closures": 0,
@@ -128,7 +128,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "Consulting"
+  "who"
  ],
  "mood": [
   [

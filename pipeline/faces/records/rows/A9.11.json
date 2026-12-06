@@ -6,11 +6,11 @@
  "seconds": 0.94,
  "frames": 57,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.A9.11.timing.passed",
   "file": "public/audio/opus/voice/A9.11.json",
-  "sha": "9efbfa12353dbfd6"
+  "sha": "e56b4abe02b2034d"
  },
  "lead": {
   "seconds": 0.062,
@@ -22,8 +22,8 @@
    "word": "Pair",
    "sounds": "P EH1 R",
    "from": "dictionary",
-   "start": 0.15,
-   "end": 0.71
+   "start": 0.03,
+   "end": 0.6
   }
  ],
  "sounds": [
@@ -32,24 +32,24 @@
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.088,
-   "end": 0.285
+   "start": 0,
+   "end": 0.168
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.285,
-   "end": 0.575
+   "start": 0.168,
+   "end": 0.462
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.575,
-   "end": 0.71
+   "start": 0.462,
+   "end": 0.6
   }
  ],
  "closures": 1,

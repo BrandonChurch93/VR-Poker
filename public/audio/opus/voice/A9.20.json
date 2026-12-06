@@ -22,98 +22,98 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.097,
-   "end": 0.11
+   "start": 0.03,
+   "end": 0.03
   },
   {
    "c": "T",
-   "start": 0.11,
-   "end": 0.243
+   "start": 0.03,
+   "end": 0.188
   },
   {
    "c": "r",
-   "start": 0.243,
-   "end": 0.377
+   "start": 0.188,
+   "end": 0.376
   },
   {
    "c": "i",
-   "start": 0.377,
-   "end": 0.51
+   "start": 0.376,
+   "end": 0.564
   },
   {
    "c": "p",
-   "start": 0.51,
-   "end": 0.71
+   "start": 0.564,
+   "end": 0.752
   },
   {
    "c": "s",
-   "start": 0.71,
-   "end": 0.91
+   "start": 0.752,
+   "end": 0.94
   },
   {
    "c": " ",
-   "start": 0.91,
-   "end": 1.39
+   "start": 0.94,
+   "end": 1.6
   },
   {
    "c": "—",
-   "start": 1.39,
-   "end": 1.43
+   "start": 0.94,
+   "end": 1.6
   },
   {
    "c": " ",
-   "start": 1.43,
-   "end": 1.47
+   "start": 0.94,
+   "end": 1.6
   },
   {
    "c": "c",
-   "start": 1.47,
-   "end": 1.55
+   "start": 1.6,
+   "end": 1.636
   },
   {
    "c": "o",
-   "start": 1.55,
-   "end": 1.63
+   "start": 1.636,
+   "end": 1.672
   },
   {
    "c": "u",
-   "start": 1.63,
-   "end": 1.71
+   "start": 1.672,
+   "end": 1.708
   },
   {
    "c": "n",
-   "start": 1.71,
-   "end": 1.79
+   "start": 1.708,
+   "end": 1.744
   },
   {
    "c": "t",
-   "start": 1.79,
-   "end": 1.87
+   "start": 1.744,
+   "end": 1.78
   },
   {
    "c": " ",
-   "start": 1.87,
-   "end": 2.03
+   "start": 1.78,
+   "end": 1.78
   },
   {
    "c": "'",
-   "start": 2.03,
-   "end": 2.083
+   "start": 1.78,
+   "end": 1.78
   },
   {
    "c": "e",
-   "start": 2.083,
-   "end": 2.137
+   "start": 1.78,
+   "end": 1.92
   },
   {
    "c": "m",
-   "start": 2.137,
-   "end": 2.19
+   "start": 1.92,
+   "end": 2.06
   },
   {
    "c": ".",
-   "start": 2.19,
-   "end": 2.51
+   "start": 2.06,
+   "end": 2.06
   }
  ],
  "matched": "letter for letter",
@@ -121,33 +121,64 @@
  "wordTimes": [
   {
    "w": "Trips",
-   "start": 0.11,
-   "end": 0.91
+   "start": 0.03,
+   "end": 0.94
   },
   {
    "w": "count",
-   "start": 1.47,
-   "end": 1.87
+   "start": 1.6,
+   "end": 1.78
   },
   {
    "w": "'em.",
-   "start": 2.083,
-   "end": 2.19
+   "start": 1.78,
+   "end": 2.06
   }
  ],
  "timing": {
-  "passed": false,
-  "state": "not timed: the tool could not place the words",
-  "by": "the service's letter times as they came",
-  "why": "the tool is not sure of \"'em.\" (score 0, at 2.178 to 2.218 s): its own score for the word is under 0.1",
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"'em.\" (score 0, at 2.178 to 2.218 s): its own score for the word is under 0.1; its 3 words were placed by the word times of small.en, at no cost (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT)",
   "rule": "kit/addenda/009, section 4 (M23)",
   "toleranceSeconds": 0.1,
-  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
   "cut": "2b0a60ecdcffba85",
   "sound": {
    "from": 0.03,
    "to": 2.28
   },
-  "firstWordAfterSound": 0.08
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "'em.",
+    "by": 0.303,
+    "timing": 2.083,
+    "tool": 1.78
+   },
+   "end": {
+    "w": "'em.",
+    "by": 0.13,
+    "timing": 2.19,
+    "tool": 2.06
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "Trips",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
  }
 }

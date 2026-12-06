@@ -6,11 +6,11 @@
  "seconds": 1.86,
  "frames": 113,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.B6.04.timing.passed",
   "file": "public/audio/opus/voice/B6.04.json",
-  "sha": "52ecbc7b2545f54a"
+  "sha": "25f392a6657816af"
  },
  "lead": {
   "seconds": 0.062,
@@ -22,22 +22,22 @@
    "word": "Today",
    "sounds": "T AH0 D EY1",
    "from": "dictionary",
-   "start": 0.02,
-   "end": 0.5
+   "start": 0.03,
+   "end": 0.44
   },
   {
    "word": "new",
    "sounds": "N UW1",
    "from": "dictionary",
-   "start": 0.98,
-   "end": 1.14
+   "start": 1,
+   "end": 1.1
   },
   {
    "word": "guy",
    "sounds": "G AY1",
    "from": "dictionary",
-   "start": 1.22,
-   "end": 1.54
+   "start": 1.1,
+   "end": 1.42
   }
  ],
  "sounds": [
@@ -47,63 +47,63 @@
    "closed": false,
    "teeth": false,
    "start": 0,
-   "end": 0.097
+   "end": 0.096
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.097,
-   "end": 0.213
+   "start": 0.096,
+   "end": 0.195
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.213,
-   "end": 0.29
+   "start": 0.195,
+   "end": 0.261
   },
   {
    "word": 0,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.29,
-   "end": 0.5
+   "start": 0.261,
+   "end": 0.44
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.918,
-   "end": 1.036
+   "start": 0.938,
+   "end": 1.035
   },
   {
    "word": 1,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 1.036,
-   "end": 1.14
+   "start": 1.035,
+   "end": 1.1
   },
   {
    "word": 2,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 1.22,
-   "end": 1.306
+   "start": 1.1,
+   "end": 1.186
   },
   {
    "word": 2,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 1.306,
-   "end": 1.54
+   "start": 1.186,
+   "end": 1.42
   }
  ],
  "closures": 0,

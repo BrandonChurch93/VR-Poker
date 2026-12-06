@@ -14,9 +14,31 @@ const WORD_SECONDS = 0.1;
 /** Seconds the mouth file's length may differ from the sound's. */
 const LENGTH_SECONDS = 0.02;
 
+/**
+ * NOT MET, by name (the lead's rulings B1301 (2) and B1311 (2), (3), Dec 5, 2026). No free tool could place these
+ * rows' words on their sound: the forced aligner is not sure of a word, and no hearing wrote the row's words one
+ * for one. Their word times in the list of sounds are the service's letter times as they came (`timing.passed`
+ * false), and their mouth files are made from those same times: so the comparison below is of a thing with itself
+ * and proves nothing for them. They stand against the bar until their words are placed. Nothing is bought for them.
+ * The list cannot grow unseen: its length is asserted; it must be, row for row, the rows with a voice file whose
+ * word times did not pass; each mouth file on it is made from `service`. A row whose words are placed leaves the
+ * list, and then it is read by the bar like every other row.
+ * (The three first rows were to go back to their files of f37411b2, made from letters with no sound read. The
+ * faces' own check, `npm run faces -- check` in tests/pipeline-faces.test.ts, fails on a file the maker does not
+ * make, so they stand as the maker writes them.)
+ */
+const NOT_MET: Record<string, string> = {
+  "A3.16": "Sal, 1.75 s, \"Forty to you.\": the aligner's own score for \"you.\" is 0 (under 0.1); the hearing (small.en) wrote \"40 to you.\", not the row's words",
+  "A10.30": "Donnie, 1.57 s, \"Aw, man.\": the aligner's own scores for \"Aw,\" and \"man.\" are 0.011 and 0.001 (under 0.1); both hearings (small.en, medium.en) wrote \"Oh, man.\"",
+  "D1.157": "Vince, 1.76 s, \"Jag älskar dig.\": the aligner's own score for \"dig.\" is 0.088 (under 0.1); the hearings, English models, wrote \"Yogelskade\" and \"Jörg Elsgårdet\"",
+  "A5.07": "Vince, 0.85 s, \"One.\": not timed since before Dec 5, 2026 (the aligner could not place it); both hearings wrote \"1\"; not one of the nine rows of B1301 (2), so it was not put to the second way",
+  "D1.13": "Donnie, 2.185 s, \"It took me eight months!\": not timed since before Dec 5, 2026 (the aligner could not place it); not one of the nine rows of B1301 (2), so it was not put to the second way (a trial, written nowhere: the hearing of medium.en writes its five words one for one)",
+};
+const NOT_MET_ROWS = 5;
+
 interface Piece { file: string; seconds: number }
 interface SoundWord { w: string; start: number; end: number }
-interface Item { pieces?: Piece[]; timing?: { words?: SoundWord[] } }
+interface Item { pieces?: Piece[]; timing?: { passed?: boolean; words?: SoundWord[] } }
 interface MouthFile { seconds: number; hz: number; words?: [number, number, string][]; timing?: { from?: string } }
 
 const manifest = JSON.parse(readFileSync(resolve("public/audio/manifest.json"), "utf8")) as { items: Record<string, Item> };
@@ -51,11 +73,27 @@ describe("the mouth files as made, against the sounds (B1298 (2))", () => {
   it(`every word of every mouth file is within ${WORD_SECONDS} s of the sound's, and the lengths within ${LENGTH_SECONDS} s`, () => {
     const bad = rows.map((r) => ({ id: r.id, from: r.mouth.timing?.from ?? "?", why: outside(r.id, r.item, r.mouth) })).filter((r) => r.why.length > 0);
     const words = rows.reduce((n, r) => n + (r.item.timing?.words?.length ?? 0), 0);
-    console.log(`MEASURED mouth files as made: ${rows.length} rows with a voice file and a mouth file, ${words} words in their sounds, ${bad.length} rows outside.`);
+    console.log(`MEASURED mouth files as made: ${rows.length} rows with a voice file and a mouth file, ${words} words in their sounds, ${bad.length} rows outside, ${Object.keys(NOT_MET).length} named NOT MET (${Object.keys(NOT_MET).join(", ")}). Those rows are compared with their own source and prove nothing.`);
     expect(bad.map((r) => `${r.id} (mouth file made from: ${r.from}): ${r.why[0]}${r.why.length > 1 ? `, and ${r.why.length - 1} more` : ""}`)).toEqual([]);
   });
 
   it("no mouth file of a row with a voice file is made silent, from letters with no sound read", () => {
     expect(rows.filter((r) => r.mouth.timing?.from === "silent").map((r) => r.id)).toEqual([]);
+  });
+
+  it(`the rows named NOT MET are ${NOT_MET_ROWS}: row for row the rows whose word times did not pass, each with its reason; a row that is placed leaves the list and must pass`, () => {
+    expect(Object.keys(NOT_MET).length).toBe(NOT_MET_ROWS);
+    const unplaced = rows.filter((r) => (r.item.timing?.words?.length ?? 0) > 0 && r.item.timing?.passed !== true).map((r) => r.id);
+    expect([...unplaced].sort()).toEqual(Object.keys(NOT_MET).sort());
+    const faults: string[] = [];
+    for (const [id, why] of Object.entries(NOT_MET)) {
+      const r = rows.find((x) => x.id === id);
+      if (why.length < 20) faults.push(`${id}: no reason stands beside it`);
+      if (!r) { faults.push(`${id}: no row with a voice file and a mouth file`); continue; }
+      if (r.mouth.timing?.from !== "service") faults.push(`${id}: its mouth file is made from ${r.mouth.timing?.from}, not from the service's times`);
+    }
+    expect(faults).toEqual([]);
+    // Every row not on the list stands on word times that passed, or has no word (pulses read from the sound).
+    expect(rows.filter((r) => !(r.id in NOT_MET) && !["checked", "pulses"].includes(r.mouth.timing?.from ?? "?")).map((r) => `${r.id}: ${r.mouth.timing?.from}`)).toEqual([]);
   });
 });

@@ -6,15 +6,15 @@
  "seconds": 1.33,
  "frames": 81,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.A13.06.timing.passed",
   "file": "public/audio/opus/voice/A13.06.json",
-  "sha": "a6fe27f385fa34cd"
+  "sha": "27366a5481d63074"
  },
  "lead": {
   "seconds": 0.062,
-  "wordsLed": 2,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "Still",
    "sounds": "S T IH1 L",
    "from": "dictionary",
-   "start": 0.241,
-   "end": 0.641
+   "start": 0.01,
+   "end": 0.56
   },
   {
    "word": "you",
    "sounds": "Y UW1",
    "from": "dictionary",
-   "start": 0.801,
-   "end": 1.201
+   "start": 0.56,
+   "end": 0.96
   }
  ],
  "sounds": [
@@ -39,48 +39,48 @@
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.179,
-   "end": 0.344
+   "start": 0,
+   "end": 0.151
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.344,
-   "end": 0.415
+   "start": 0.151,
+   "end": 0.25
   },
   {
    "word": 0,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.415,
-   "end": 0.569
+   "start": 0.25,
+   "end": 0.461
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.569,
-   "end": 0.641
+   "start": 0.461,
+   "end": 0.56
   },
   {
    "word": 1,
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.739,
-   "end": 0.915
+   "start": 0.56,
+   "end": 0.674
   },
   {
    "word": 1,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.915,
-   "end": 1.201
+   "start": 0.674,
+   "end": 0.96
   }
  ],
  "closures": 0,
