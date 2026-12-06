@@ -6,7 +6,7 @@ say which cell is which (numpy, PIL). For a sheet the readers judge blind: the k
 
 Each still has its seat_pair.mjs record beside it (STILL.png.record.json). The sheet's record (SHEET.record.json) says: the commit every
 still was drawn in and that no file differed from it, the camera, the face, the box and the enlargement, the lights of the scene by tier (one for
-every cell of a tier or it stops), the head files drawn as a SORTED list of sha256 (so the list is no key), and the sha256 of the key file.
+every cell of a tier or it stops), the eye shapes and the balls' turn each still's own record says were drawn (one entry if all cells agree), the head files drawn as a SORTED list of sha256 (so the list is no key), and the sha256 of the key file.
 The key file (written outside the repo until the readers have read) says for each cell, row by row, its still and its head file.
 No word and no mark is drawn in the picture; cells are parted by a 6 px grey line.
 """
@@ -28,13 +28,17 @@ cams = [json.dumps(pick(r, 'camera'), sort_keys=True) for r in recs]; assert len
 cells = [Image.open(s).convert('RGB').crop(bx) for s in stills]; w, h = cells[0].size[0] * a.times, cells[0].size[1] * a.times; rows = -(-len(cells) // a.columns); g = 6
 sheet = Image.new('RGB', (a.columns * w + (a.columns - 1) * g, rows * h + (rows - 1) * g), (128, 128, 128))
 for i, c in enumerate(cells): sheet.paste(c.resize((w, h), Image.LANCZOS), ((i % a.columns) * (w + g), (i // a.columns) * (h + g)))
+here = os.path.dirname(os.path.abspath(__file__)); git = lambda c: subprocess.run(['git'] + c, cwd=here, capture_output=True, text=True).stdout.strip()
+laid = dict(tool='pipeline/heads/donnie/tripo/blind_cells.py', commit=git(['rev-parse', 'HEAD']), changes=len([l for l in git(['status', '--porcelain']).split('\n') if l]))  # read before the sheet is written
+uniq = lambda f: [json.loads(v) for v in sorted({json.dumps(f(r), sort_keys=True) for r in recs})]
+eyes = dict(eyeShapesDrawnOnTheHead=uniq(lambda r: pick(r, 'eyeShapesThePageHadSetAtTheStill') if 'eyeShapesThePageHadSetAtTheStill' in r else (r.get('eyeballs') or {}).get('eyeShapesTheStillWasDrawnWith')),
+            ballsTurnDeg=uniq(lambda r: pick(r, 'ballsTurnAtTheStillDeg') if 'ballsTurnAtTheStillDeg' in r else (r.get('eyeballs') or {}).get('thePagesOwnTurnAtThatFrameDeg')), state=uniq(lambda r: r.get('state')))
 sheet.save(a.out)
 key = dict(sheet=os.path.basename(a.out), sheetSha256=sha(a.out), cellsRowByRow=[dict(cell=i + 1, row=i // a.columns + 1, column=i % a.columns + 1, still=os.path.basename(s), stillSha256=sha(s), tier=r.get('tier'), head=r.get('head')) for i, (s, r) in enumerate(zip(stills, recs))])
 json.dump(key, open(a.key, 'w'), indent=1)
-here = os.path.dirname(os.path.abspath(__file__)); git = lambda c: subprocess.run(['git'] + c, cwd=here, capture_output=True, text=True).stdout.strip()
 rec = dict(file=os.path.basename(a.out), says=a.says, blind='the cells stand in an order this record does not say; the key (which still and head file each cell is) was written to a file outside the repo and sent to the lead alone',
            keySha256=sha(a.key), cells=len(cells), columns=a.columns, cropOfTheStillPx=bx, enlarged=a.times, drawnInTheCheckoutOf=dict(commit=co[0]['commit'], parents=co[0].get('parents'), filesThatDifferedFromIt=0),
            camera=json.loads(cams[0]), faces=sorted({json.dumps(pick(r, 'face', 'shapes'), sort_keys=True) for r in recs}), page=sorted({str(r.get('page')) for r in recs}), tiersDrawn=sorted({str(r.get('tier')) for r in recs}),
            headFilesDrawnSortedSha256=sorted({(r.get('head') or {}).get('sha256', '') for r in recs}), lightsOfTheSceneByTier={t: json.loads(next(iter(v))) for t, v in lights.items()}, oneLightForEveryCellOfATier=True,
-           laidBy=dict(tool='pipeline/heads/donnie/tripo/blind_cells.py', commit=git(['rev-parse', 'HEAD']), changes=len([l for l in git(['status', '--porcelain']).split('\n') if l])))
+           theEyesAsDrawnOneEntryIfAllCellsAgree=eyes, laidBy=laid)
 json.dump(rec, open(os.path.splitext(a.out)[0] + '.record.json', 'w'), indent=1); print(a.out, sheet.size, 'commit', co[0]['commit'][:8], 'laid by', rec['laidBy']['commit'][:8], 'changes', rec['laidBy']['changes'])
