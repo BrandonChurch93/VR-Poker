@@ -1586,3 +1586,25 @@ Free disk 2766 MB. Nothing drawn. The heads' hash is not in this count's tree (t
   talk, the three whole-night files, the table's files and the pinned chains; then the cap's line with fd6285a4
   (a77c16b3) and the heads' fbe81c7c (e3c067af); then the wiring with the join's batch (129dd75a) and the heads'
   (91035d5d).
+
+## 3:59 AM MT, Dec 6 — the 13 nights again with the table's own mayTakeOff; the cap's line with the join's batch
+
+Free disk 2,768 MB. No picture drawn. Heads' hash: none drawn from.
+
+- MEASURED, the cap's line b7175acc merged with the join's batch d3d8166d (36b1f43f, a temp tree, clean): tsc 0;
+  the three whole-night files 23 of 23 (hands.playthrough 66.3 s, table.dealjoin 114.9 s, shop.economy-stress
+  137.1 s; 139.00 s in all); the talk files 11 files 166 of 166 (372.47 s); the shop's 49 files 584 of 584
+  (212.30 s). 0 skipped, 0 expected failures. Its merges with fd6285a4 and the heads' tip are not read yet.
+- MEASURED, the 13 nights of B1421 (6) (a buy every 300 ticks through the menu, the head still, to tick 70,000 or
+  the night's end; list read) on the scratch tree 60d724bb (b5ff3706 + the table's 0e2b90f1, which carries main
+  3cef1fe7, + the wiring), twice:
+  - asking the table's own mayTakeOff: 13 of 13 nights over (8,556 to 48,646 ticks), 0 orders in the line at the
+    end, the card $0 and the game's seat $0 on all 13; things taken off 50 (a night: 0, 9, 3, 4, 10, 6, 1, 4, 3,
+    3, 3, 3, 1), given up 0; orders the guard sent away 2 (seeds 18 and 93, one each).
+  - the same tree with mayTakeOff set to null in the test: 5 of 13 over (seeds 17, 18, 48, 71 off 30; 51 off 180),
+    8 not over at 70,000 with 1 to 18 orders in the line and 27 to 32 orders sent away by the guard a night.
+- What differs: on agent/shop-unit alone (B1421, 6 as reported) all 13 were not over at 70,000; on this tree 5 end
+  with no take-off at all (seed 17: keys lost on tick 19,338, no thing named). Why those 5 differ between the two
+  trees is UNKNOWN (the tree carries main 3cef1fe7 and the table's branch; not read). Neither is on the join's tip.
+- capnights.ts (a6f5d440, the tool alone) now writes which answer the engine asked: the table's own, none, or the
+  tool's stand-in.
