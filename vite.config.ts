@@ -39,6 +39,14 @@ const BROWSER_TESTS = [
   "tests/tools.page.test.ts",
   "tests/ui.words.pass5.browser.test.ts",
   "tests/ui.words3d.test.ts",
+  "tests/world.donnie.eyewhite.test.ts",
+  "tests/world.donnie.sockets.test.ts",
+  "tests/world.sal.bodymask.test.ts",
+  "tests/world.sal.catchlight.test.ts",
+  "tests/world.sal.eyewhite.test.ts",
+  "tests/world.sal.sockets.test.ts",
+  "tests/world.vince.eyewhite.test.ts",
+  "tests/world.vince.sockets.test.ts",
 ];
 
 // Whole-night files and the rows that have fallen on their TIME, not on their value, when they ran beside
