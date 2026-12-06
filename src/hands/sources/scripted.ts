@@ -21,7 +21,7 @@ export type ScriptStep =
   /** Reach for a thing and take it. */
   | { do: "take"; hand: HandSide; thing: string }
   /** Carry what the hand holds to a place on the felt and lay it down; `face` "up" turns the palm up first. */
-  | { do: "put"; hand: HandSide; at: [number, number]; face?: "down" | "up" }
+  | { do: "put"; hand: HandSide; at: [number, number]; face?: "down" | "up"; on?: string }
   /** Throw what the hand holds toward a place on the felt. */
   | { do: "toss"; hand: HandSide; toward: [number, number] }
   /** Let go at once, wherever the hand is (a fumble). */
@@ -182,7 +182,12 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const shape = heldShape(world, step.hand);
         if (!shape) return skip(step);
         const up = step.face === "up";
-        const at: Vec3 = [step.at[0], feltY + shape.halfHeight + (up ? 0.03 : 0.002), step.at[1]];
+        // LAID ON THE THING `on` WHERE IT STANDS (the lead's B1747, 3: "the second and later stacks are laid on the
+        // pile where it stands, not at the asked place"): read when the put begins, the asked place when that
+        // thing is not on the table.
+        const base = step.on ? port.shape(world, step.on) : null;
+        const over = base && base.where === "table" ? [base.p[0], base.p[2]] : step.at;
+        const at: Vec3 = [over[0]!, feltY + shape.halfHeight + (up ? 0.03 : 0.002), over[1]!];
         const pose = carryPose(step.hand, c, shape, at, up ? "up" : "down");
         const sent = strokeTo(world, step.hand, shape, at, up ? "up" : "down", pose);
         if (sent && "near" in sent) return [eyesFirst(step.hand, at), reach(step.hand, s[step.hand].p, sent.near), pause(step.hand, stream.range(0.04, 0.1)), ...letGo(step.hand, sent.near)];
