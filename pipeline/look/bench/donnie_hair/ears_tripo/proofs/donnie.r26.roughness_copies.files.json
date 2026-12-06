@@ -1,0 +1,26 @@
+{
+ "r086": {
+  "file": "r086.glb",
+  "sha256": "3b0028d8474d5a2bf4d0a006734d5ad374015c1efac414e0e10639494b66536b",
+  "bytes": 3579932,
+  "material": "donnie_clay_face",
+  "roughnessWas": 0.72,
+  "roughnessNow": 0.86,
+  "binSha256": "3d942ba81a1db635fbe217a4d98c3895ca90cb39afa626cfb21dc7746a8f51a3",
+  "binEqual": true,
+  "jsonEqualButForThatNumber": true,
+  "standing": "a measuring copy, not a candidate (B1800 (2))"
+ },
+ "r100": {
+  "file": "r100.glb",
+  "sha256": "3e7e344e93c1c043d6bec9ee82e9dd2d24ae9741a95c43bb600e72b1513b1f95",
+  "bytes": 3579932,
+  "material": "donnie_clay_face",
+  "roughnessWas": 0.72,
+  "roughnessNow": 1.0,
+  "binSha256": "3d942ba81a1db635fbe217a4d98c3895ca90cb39afa626cfb21dc7746a8f51a3",
+  "binEqual": true,
+  "jsonEqualButForThatNumber": true,
+  "standing": "a measuring copy, not a candidate (B1800 (2))"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rough_copy.py",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+ "headBytes": 3579932,
+ "binSha256": "3d942ba81a1db635fbe217a4d98c3895ca90cb39afa626cfb21dc7746a8f51a3",
+ "materials": [
+  {
+   "name": "donnie_clay_eye",
+   "roughnessFactor": 0.05000000074505806,
+   "metallicFactor": 0,
+   "colourPicture": false,
+   "roughnessPicture": false,
+   "normalPicture": false
+  },
+  {
+   "name": "donnie_clay_face",
+   "roughnessFactor": 0.72,
+   "metallicFactor": 0,
+   "colourPicture": true,
+   "roughnessPicture": false,
+   "normalPicture": true
+  },
+  {
+   "name": "donnie_clay_mouth",
+   "roughnessFactor": 0.5,
+   "metallicFactor": 0,
+   "colourPicture": false,
+   "roughnessPicture": false,
+   "normalPicture": false
+  }
+ ],
+ "draws": [
+  {
+   "mesh": "eyeball_L",
+   "primitive": 0,
+   "material": "donnie_clay_eye",
+   "triangles": 216
+  },
+  {
+   "mesh": "eyeball_R",
+   "primitive": 0,
+   "material": "donnie_clay_eye",
+   "triangles": 216
+  },
+  {
+   "mesh": "head",
+   "primitive": 0,
+   "material": "donnie_clay_face",
+   "triangles": 11891
+  },
+  {
+   "mesh": "mouth",
+   "primitive": 0,
+   "material": "donnie_clay_mouth",
+   "triangles": 1628
+  }
+ ],
+ "drawsInTheFile": 4,
+ "pictures": [
+  {
+   "name": "donnie_clay_face-colour.rough",
+   "bytes": 445752
+  },
+  {
+   "name": "donnie_clay_face-normal.rough",
+   "bytes": 882473
+  }
+ ],
+ "hairInTheDrawHead": {
+  "primitive": 0,
+  "material": "donnie_clay_face",
+  "triangles": 11891,
+  "allPointsHair": 2728,
+  "hairAndOtherPoints": 0,
+  "noHairPoint": 9163,
+  "primitivesOfTheDrawHead": 1
+ }
+}

@@ -295,3 +295,23 @@ Vince: his head's builder named the pair agent/head-vince a291090d (rough 96aeab
 - THE READER: `tools/seat_hair_light.py`, unchanged. Read twice: (a) against Brandon's still as the rows have used it (his file drawn by the head's material at the bound roughness); (b) against Brandon's file drawn in the copy's own page, that is by the copy's material at the copy's roughness.
 - WHAT WOULD SHOW IT, stated before the numbers: if the surplus of mean L and of mean grey in the roll's box at rest falls by more than half between the bound value and 1 in reading (a), the grey part goes with the roughness. If it falls by less than a quarter, it does not. Between: said as it is. Reading (b) tells whether a roughness common to both closes it or only a roughness of the hair's own.
 - No bar is moved by this (B1800 (5)); the rows stay NOT MET until a kind meets them.
+- THE BOUND FILE (62dd2623; `proofs/donnie.r26.bound_draws_and_materials.json`), MEASURED: 4 draws in the file (eyeball_L and eyeball_R on `donnie_clay_eye`, head on `donnie_clay_face`, mouth on `donnie_clay_mouth`), one primitive each. The roughness factor of `donnie_clay_face` is 0.72; it has a colour and a normal picture and no roughness picture. The hair's triangles are NOT a primitive of their own: the draw "head" is one primitive of 11,891 triangles, of which 2,728 have all three points _PART 6, 0 have hair and other points, 9,163 have no hair point.
+- THE COPIES (`proofs/donnie.r26.roughness_copies.files.json`): r086 (roughness 0.86, sha256 3b0028d8…) and r100 (1.0, sha256 3e7e344e…), each 3,579,932 B as the bound file; binary chunk equal byte for byte (sha256 3d942ba8…), JSON equal but for that number. Stills in /tmp/earp/rg (not in git).
+- READ (a), MEASURED (`proofs/donnie.r26.roughness_copies.{whole,roll}.x1.{rest,toPlayer}.json`; this minus Brandon's, his still as the rows use it, drawn at 0.72):
+
+  | box, frame | what | 0.72 (bound) | 0.86 | 1.0 | bar |
+  |---|---|---|---|---|---|
+  | whole, rest | mean L | +8.09 | +3.97 | +1.42 | 1.5 |
+  | whole, rest | mean grey | +7.43 | +3.73 | +1.47 | |
+  | whole, toPlayer | mean L | +2.83 | -0.20 | -1.78 | 1.5 |
+  | whole, toPlayer | mean grey | +2.56 | -0.17 | -1.56 | |
+  | roll, rest | mean L | +15.94 | +10.01 | +6.95 | 4 |
+  | roll, rest | mean grey | +14.75 | +9.43 | +6.73 | |
+  | roll, toPlayer | mean L | +4.93 | +0.00 | -2.72 | 4 |
+  | roll, toPlayer | mean grey | +4.48 | +0.03 | -2.38 | |
+
+  Darkest tenth minus his, the same at all three: whole +0.75 / -0.27, roll +2.65 / +0.09 (within 3).
+- BY THE TEST AS WRITTEN ABOVE: the roll's surplus at rest falls from 0.72 to 1 by 56 in 100 on mean L (15.94 to 6.95) and 54 in 100 on mean grey (14.75 to 6.73): more than half. The grey part goes with the roughness.
+- WHAT IS LEFT AT 1, from the mean r, g, b of the same jsons (a straight line through three numbers, ad hoc, not a reader): roll at rest, this = his x 1.287 + 6.85 at 0.72, x 1.251 + 2.50 at 0.86, x 1.233 + 0.31 at 1.0; roll toPlayer x 1.024 + 3.68, x 0.998 + 0.09, x 0.983 - 1.82. So the added grey goes to about nothing at 1, and the factor at rest (1.23 to 1.29) stays: that is the coloured part.
+- NO ONE VALUE MEETS THE ROWS, MEASURED at the three values: 0.72 meets none of the four mean bars; 0.86 meets whole toPlayer and roll toPlayer, not whole rest (+3.97) nor roll rest (+10.01); 1.0 meets whole rest (+1.42) and roll toPlayer (-2.72), not whole toPlayer (-1.78) nor roll rest (+6.95). RECKONED by straight lines between the measured values: whole rest comes under 1.5 only above about 0.995, whole toPlayer falls under -1.5 above about 0.975; the roll at rest is over 4 at every value up to 1. The rows stay NOT MET.
+- READ (b) NOT DONE AS WRITTEN: the tool draws Brandon's file in a page of the tree's own head, not of the copy; his stills in the three pages are the same file (sha256 91f9b657…, 0 px differ) and their record says roughness 0.72. So his file was not drawn at 0.86 or 1.0. What (b) asked is UNKNOWN.
