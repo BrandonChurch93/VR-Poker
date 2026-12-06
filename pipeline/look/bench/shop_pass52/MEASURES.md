@@ -634,3 +634,32 @@ What is here is what the files say (STATED by the code, read on 62b2bfdc) and on
   there; neither is a money sound). The shop sends no spend once the night is over (`src/game/system.ts` reads
   `world.shop.spends` only while the night is not over).
 - UNKNOWN: whether a paid order held at the leaving is served before the page leaves the room; not run here.
+
+## The one still shape's later steps (B930, 7): what is left out today and what each step would take. A proposal; nothing built.
+
+Today, one of each thing bought (21 things at rest, the rough tier, "own"): 9 shapes of bought things are drawn
+(MEASURED, `tests/shop.onestill.test.ts` and the page): the one still shape (14 things), and by themselves the
+whiskey, the beer, the tonic, the extinguisher, the glass's see-through wall, two dice, the ball. The shop alone
+is 11 draws of the frame's 98 on the heads' 668fee15 (MEASURED, reported under B1191).
+
+- Step A, the ball in. STATED from `src/shop/roughthing.ts`: `mergeThingForRough` leaves a thing whose solid
+  parts are fewer than two as it is (`if (solid.length < 2) return leave()`), so the ball keeps its own material
+  and `stillPartOf` refuses it. The ball has no picture. Given the plain material as a join of one part, it would
+  stand in the one shape: 9 shapes to 8, one draw. UNKNOWN: whether its picture stays the same to the pixel (its
+  colour would come from the corners and its roughness from the table's texel, as the 14's do; the 14 were read
+  at 0 pixels against their own materials, the ball never, since it was never changed).
+- Step B, the labels and the die's faces on one sheet. STATED from `src/shop/props3d.ts`: four labels, each a
+  canvas of 256x160, and the die's faces 384x256 (3x2 cells of 128), all sRGB, anisotropy 4, mipmapped, no repeat
+  or offset set. MEASURED by the test with no canvas (no pictures at all): the four labelled things then join as
+  plain ones, 22 shapes to 5 (18 as 1; 8,040 corners, 6,510 triangles). With the dice and the ball in as well it
+  would be 2: the one shape and the glass's wall. Reckoned, not measured: the frame 98 to 91 draws.
+- What step B costs, reckoned: the one shape's material would carry a picture where it has none (every plain
+  corner then reads one flat texel of the sheet, as the labelled things' plain parts do today); the sheet needs
+  each picture's edge repeated around it so that the smaller copies of the sheet do not mix neighbours: with 32 px
+  around each, about 640x768 (2.0 MB of texels, 2.6 MB with the smaller copies, where the five pictures are
+  1.4 MB today). UNKNOWN and the likely miss of the 0 pixel bar: at a label's own edge and where a label is
+  drawn smaller than about 8 px across, the smaller copies of a 256x160 picture alone and of the same picture
+  inside a sheet are not made the same way; pixels on the labels' outlines may differ by a step.
+- What I propose: step A first as its own commit, read at 0 pixels on the ball's own take and the one-of-each
+  take or not pushed; step B only if the lead wants 6 more draws for a bar other than 0 pixels on the labels'
+  outlines, and then with the bar's number ruled first. Neither is begun.
