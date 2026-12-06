@@ -32,8 +32,12 @@ export interface PlayerHands extends ScriptedHands {
   notScripted: string[];
 }
 
-/** The lines that make one move with the hands, from where the things are now. Null: no script for it. */
-export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<World>, input: PlayerInput, fanInRight: boolean): ScriptStep[] | null => {
+/**
+ * The lines that make one move with the hands, from where the things are now. Null: no script for it.
+ * `laid`: the ids of the stacks his hands have been sent past his line in this hand, kept by the caller and added
+ * to here (see WHOSE PILE below). Left out: any lying stack named stack.You.* inside the ring is taken as his.
+ */
+export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<World>, input: PlayerInput, fanInRight: boolean, laid?: string[]): ScriptStep[] | null => {
   const layout = port.layout(world);
   const all = port.playerCards(world);
   // New cards dealt to his row while his hand holds the rest: the fan goes down on the row and all of it is taken up again.
@@ -61,9 +65,14 @@ export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<Wo
   // where none lies, at the place nearest BET_AT where the stack's own rectangle, turned each way of BET_TURNS
   // about how the first stack lies, is BET_CLEAR_M from the outline of every thing on the table. Found once,
   // when the bet is planned; no call of the table's is made for it.
+  // WHOSE PILE (the lead's B1806, 2, Dec 6, 2026: no man's stack into the player's pile). A stack's name outlives
+  // its owner: the pot goes to its winner and stack.You.12 is Sal's from then on, anted by the table into the heap
+  // at the centre. MEASURED, hand.whole seed 2, tick 7570: read by the name alone, his ante was laid at
+  // (0.005, -0.025) three levels up on Sal's ante, 63.0 mm into two more stacks of the heap. So his pile is the
+  // stacks his own hands were sent past his line in THIS hand (`laid`, the caller's), where they still lie.
   const pastHisLine = port
     .all(world)
-    .filter((o) => o.kind === "stack" && o.where === "table" && o.id.startsWith("stack.You.") && Math.hypot(o.p[0], o.p[2]) < layout.lineRadius - BET_INSIDE_M + 1e-6)
+    .filter((o) => o.kind === "stack" && o.where === "table" && (laid ? laid.includes(o.id) : o.id.startsWith("stack.You.")) && Math.hypot(o.p[0], o.p[2]) < layout.lineRadius - BET_INSIDE_M + 1e-6)
     // the top of the nearest pile to the bet's place
     .sort((a, b) => Math.hypot(a.p[0] - BET_AT[0]!, a.p[2] - BET_AT[1]!) - Math.hypot(b.p[0] - BET_AT[0]!, b.p[2] - BET_AT[1]!) || b.p[1] - a.p[1]);
   let pile: string | null = pastHisLine[0]?.id ?? null;
@@ -72,6 +81,7 @@ export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<Wo
     place ??= betPlace(world, port, layout.lineRadius, but, port.shape(world, id));
     const on = pile;
     pile = id;
+    if (laid && !laid.includes(id)) laid.push(id);
     return on ? { at: place, on } : { at: place };
   };
   switch (input.do) {
@@ -244,7 +254,7 @@ export const playerHands = (c: ShowcaseConfig, port: TablePort, random: Random, 
   const commitTicks = ticksOf(n, n.commitSeconds);
   const plans: PlayerHands["plans"] = [];
   const notScripted: string[] = [];
-  let s = { tick: -1, step: -1, tries: 0, input: null as PlayerInput | "keep_keys" | null, startTick: 0, given: false, idleSince: -1, lookedHand: -1 };
+  let s = { tick: -1, step: -1, tries: 0, input: null as PlayerInput | "keep_keys" | null, startTick: 0, given: false, idleSince: -1, lookedHand: -1, pile: { hand: -1, ids: [] as string[] } };
 
   const think = (world: Readonly<World>, tick: number) => {
     const game = world.game;
@@ -274,7 +284,9 @@ export const playerHands = (c: ShowcaseConfig, port: TablePort, random: Random, 
     if (s.input === null || s.input === "keep_keys") return;
     if (!s.given) {
       if (tick < s.startTick || !inner.idle()) return;
-      const lines = scriptFor(c, port, world, s.input, inner.holding("right") === FAN);
+      // his pile is of one hand: a new hand starts with none
+      if (s.pile.hand !== view.handNumber) s.pile = { hand: view.handNumber, ids: [] };
+      const lines = scriptFor(c, port, world, s.input, inner.holding("right") === FAN, s.pile.ids);
       if (!lines) notScripted.push(`${tick}: ${JSON.stringify(s.input)}`);
       else {
         // he looks at his cards before his first move with them in front of him
@@ -315,7 +327,7 @@ export const playerHands = (c: ShowcaseConfig, port: TablePort, random: Random, 
     save: () => JSON.parse(JSON.stringify({ s, inner: inner.save() })),
     load(state: unknown) {
       const copy = JSON.parse(JSON.stringify(state)) as { s: typeof s; inner: unknown };
-      s = copy.s;
+      s = { ...copy.s, pile: copy.s.pile ?? { hand: -1, ids: [] } };
       inner.load(copy.inner);
     },
   };
