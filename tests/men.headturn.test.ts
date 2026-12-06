@@ -82,7 +82,9 @@ const HELD: readonly Man[] = ["Vince", "Donnie"];
 const PIN_WIDTH_RAD = 0.005;
 /** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2518, 1987: 0.2341, 3: 0.2411 },
+  // 1987: 0.2341 -> 0.2392 on agent/men-glass-holds-arms (the holds' builder, Dec 6, 2026): tick 27896, in a sip.
+  // Vince's sips are the clips that branch changed (row 3 of B1402 (2): the hand comes down on the glass from above).
+  Vince: { 2: 0.2518, 1987: 0.2392, 3: 0.2411 },
   Donnie: { 2: 0.246, 1987: 0.2557, 3: 0.2597 },
 };
 
