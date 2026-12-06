@@ -454,7 +454,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const ax = p[0] - o[0];
     const az = p[2] - o[2];
     const across = Math.hypot(ax, az);
-    if (across >= r) return p;
+    // (a place already APART_M from the wrist is left where it is. MEASURED before this, tests/hands.mouse-hover:
+    // the other hand's hover stands 0.200002 m from the rest, inside the 4e-6 m this adds across the felt, and the
+    // resting hand was put 2.01e-6 m from its place, over the row's 1e-6.)
+    if (across >= r || Math.hypot(across, dy) >= APART_M) return p;
     return across > 1e-6 ? [o[0] + (ax / across) * r, p[1], o[2] + (az / across) * r] : [o[0] + (side === "left" ? -r : r), p[1], o[2]];
   };
   /** A hair outside that (tidy3 again): a kept place is not put out again, and the other hand, which keeps off this one in its turn, is not pushed from where it rests. */
