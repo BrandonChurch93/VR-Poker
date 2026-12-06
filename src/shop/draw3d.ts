@@ -1931,7 +1931,15 @@ export const buildShopScene = (
       model: thingModels.has(t.id),
     };
   };
+  // A fixture for a still: the words the open page's plate shows in place of the world's, until it is set to null.
+  // NO MONEY and TABLE'S FULL stand for seconds only, many seconds after a press, and no short take reaches them
+  // (src/shop/plate.ts). It changes no world and play never calls it.
+  let plateForStill: ShopPlate | null = null;
   const toolHandle = {
+    plateForStill: (plate: ShopPlate | null) => {
+      plateForStill = plate && typeof plate.word === "string" ? { word: plate.word, orders: Number.isFinite(plate.orders) ? plate.orders : 0 } : null;
+      lastKey = "";
+    },
     info: () => ({ models: thingModels.size, feltY: TABLE.feltY }),
     /** Where the card was drawn on the last frame: its middle in the room, and whether it was shown. */
     card: () => ({ shown: cardMesh.visible, centre: [cardMesh.position.x, cardMesh.position.y, cardMesh.position.z] as [number, number, number], scale: cardMesh.scale.x }),
@@ -2250,7 +2258,7 @@ export const buildShopScene = (
         ownedCounts[id] = (ownedCounts[id] ?? 0) + 1;
       }
       // What the plate of the page that is open says, read from the world alone (src/shop/plate.ts).
-      const plate = state.view === "detail" && state.selectedItemId && world.shop ? plateFromWorld(world.shop, state.selectedItemId) : undefined;
+      const plate = state.view === "detail" && state.selectedItemId ? plateForStill ?? (world.shop ? plateFromWorld(world.shop, state.selectedItemId) : undefined) : undefined;
       const key = buildHouseCardRenderKey(state, dollars, ownedCounts, plate);
       // The card's first draw waits for its two faces (src/shop/type.ts): until they are in, nothing is drawn and
       // no key is kept, so the first tick after them draws the card.

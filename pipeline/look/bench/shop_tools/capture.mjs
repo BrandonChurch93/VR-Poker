@@ -173,6 +173,27 @@ const waitOut = async (page, summary) => {
   summary.waitedTicks = waited;
   return waited;
 };
+// The plate's stills are of nights with a buy on their first ticks, whose lines fall elsewhere than the pressless
+// night's: each such take is asked for its own quiet tick, the middle of its last half second with no caption at
+// or after `from` (the take's end if none hangs there), or -1 if it has none.
+const quietTick = (take, ticks, from) => {
+  if (captionsAt(take, ticks) === 0) return ticks;
+  let end = -1;
+  for (let t = ticks; t >= from; t--) {
+    if (captionsAt(take, t) > 0) { end = -1; continue; }
+    if (end < 0) end = t;
+    if (end - t >= HZ / 2) return t + Math.floor((end - t) / 2);
+  }
+  return -1;
+};
+const thingsAt = (take, t) => {
+  let last = take.slices.things[0][1];
+  for (const [at, slice] of take.slices.things) {
+    if (at > t) break;
+    last = slice;
+  }
+  return last;
+};
 const later = (script, wait) => script.map((s) => (s.tick >= 100 ? { ...s, tick: s.tick + wait } : s));
 const shopAt = (take, t) => {
   let last = take.slices.shop[0][1];
@@ -293,14 +314,29 @@ const run = async () => {
           { name: "owned.tile", script: [{ tick: 4, presses: [`shop.buy:${it.id}`] }, tab, tile], orders: 0, bought: 1 },
           { name: "owned-x2.grid", script: [{ tick: 4, presses: [`shop.buy:${it.id}`] }, { tick: 8, presses: [`shop.buy:${it.id}`] }, tab], orders: 0, bought: 2 },
           { name: "owned-x2.tile", script: [{ tick: 4, presses: [`shop.buy:${it.id}`] }, { tick: 8, presses: [`shop.buy:${it.id}`] }, tab, tile], orders: 0, bought: 2 },
+          // NO MONEY and TABLE'S FULL stand on the plate for seconds only, many seconds after a press (an order
+          // that waited out its turn), and no short take reaches them. Their stills are FIXTURES: the take has the
+          // tile opened and no order, and the tool gives the drawer the plate's words (window.vrPokerShop.plateForStill).
+          { name: "no-money.fixture", script: [tab, tile], orders: 0, bought: 0, fixture: { word: "NO MONEY", orders: 0 } },
+          { name: "tables-full.fixture", script: [tab, tile], orders: 0, bought: 0, fixture: { word: "TABLE'S FULL", orders: 0 } },
         ];
         for (const c of cases) {
           const wait = await waitOut(page, summary);
-          const made = await takeOf(page, later(c.script, wait), PLATE_TICKS + wait, "shop.card.held");
-          if (captionsAt(made.take, made.ticks) > 0) summary.captionsUp.push(`plate ${c.name}`);
-          const frame = Math.floor(made.ticks / TICKS_PER_FRAME);
-          const shop = shopAt(made.take, made.ticks);
-          const held = made.take.slices.things.at(-1)[1].list.find((t) => t.kind === "house_card");
+          const script = later(c.script, wait);
+          // The still is drawn once the last press has had a second to show and no caption hangs; a take with no
+          // such tick is made ten seconds longer, up to nine times (a night with many buys has many lines).
+          const settled = Math.max(...script.map((s) => s.tick)) + HZ;
+          let made = await takeOf(page, script, PLATE_TICKS + wait, "shop.card.held");
+          let quiet = quietTick(made.take, made.ticks, settled);
+          for (let more = 1; quiet < 0 && more <= 9; more++) {
+            made = await takeOf(page, script, PLATE_TICKS + wait + more * 10 * HZ, "shop.card.held");
+            quiet = quietTick(made.take, made.ticks, settled);
+          }
+          const frame = Math.floor((quiet < 0 ? made.ticks : quiet) / TICKS_PER_FRAME);
+          const stillAtTick = frame * TICKS_PER_FRAME;
+          if (captionsAt(made.take, stillAtTick) > 0) summary.captionsUp.push(`plate ${c.name}`);
+          const shop = shopAt(made.take, stillAtTick);
+          const held = thingsAt(made.take, stillAtTick).list.find((t) => t.kind === "house_card");
           const heldBy = held?.heldBy ?? null;
           const waiting = shop.orders.filter((o) => o.item === it.id).length + (shop.serve && shop.serve.item === it.id ? 1 : 0);
           const bought = shop.bought.filter((b) => b.item === it.id).length;
@@ -327,12 +363,14 @@ const run = async () => {
               cases.push({ name: "short.tile", script: [...buys, tab, { tick: 230, presses: [`shop.tile:${dear.id}`] }], orders: 0, bought: 0, dollarsUnder: dear.price, short: dear.id, spent });
             }
           }
+          await page.evaluate((plate) => window.vrPokerShop.plateForStill(plate), c.fixture ?? null);
           await draw(page, "eyes", frame, null);
           const drawn = await page.evaluate(() => window.vrPokerShop.card());
           const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: READ_FOV };
           const d = await draw(page, "eyes", frame, camera);
+          await page.evaluate(() => window.vrPokerShop.plateForStill(null));
           const name = `card.plate.${c.name}.read.${tier}.png`;
-          save(name, d.dataUrl, { what: "the house card in the left hand with the words an order puts on it, from the place of the player's eyes through a narrow lens, to read the card", thing: it.id, ...(c.short ? { shortOf: c.short, boughtFirst: c.spent } : {}), camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), cardFromTheEyesM: +len(sub(drawn.centre, EYES)).toFixed(4), frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script: c.script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null, ordersOfTheThingWaiting: waiting, boughtOfTheThing: bought }, cardHeldBy: heldBy, cardDrawnAt: drawn, loadSeconds: o.loadSeconds, drawSeconds: d.drawSeconds });
+          save(name, d.dataUrl, { what: "the house card in the left hand with the words an order puts on it, from the place of the player's eyes through a narrow lens, to read the card", thing: it.id, ...(c.fixture ? { fixture: { plate: c.fixture, setBy: "the still tool, through window.vrPokerShop.plateForStill, for this one draw", why: "the take's world has no such order, and no press of a short take reaches these words: they stand for seconds only, many seconds after a press" } } : {}), ...(c.short ? { shortOf: c.short, boughtFirst: c.spent } : {}), camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), cardFromTheEyesM: +len(sub(drawn.centre, EYES)).toFixed(4), frame, stillAtTick, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null, ordersOfTheThingWaiting: waiting, boughtOfTheThing: bought }, cardHeldBy: heldBy, cardDrawnAt: drawn, loadSeconds: o.loadSeconds, drawSeconds: d.drawSeconds });
           summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null, waiting, bought, ...(c.short ? { shortOf: c.short, boughtFirst: c.spent } : {}) });
         }
       }
