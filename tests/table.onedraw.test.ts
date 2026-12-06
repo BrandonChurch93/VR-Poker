@@ -173,7 +173,14 @@ describe("on the rough tier a see-through thing and the ranking card are one dra
       material.onBeforeCompile(shader as never, null as never);
       expect(shader.vertexShader, `${name}: the mark is handed on`).toContain(`vTableOneDrawSide = ${ONE_DRAW_ATTR};`);
       expect(shader.fragmentShader, `${name}: the first copy keeps its back faces, the second its front faces`).toContain("if ( ( vTableOneDrawSide < 0.5 ) == gl_FrontFacing ) discard;");
-      expect(material.customProgramCacheKey().endsWith("/both-sides-in-one-draw"), `${name}: a program of its own`).toBe(true);
+      // The back faces are lit as three.js lights them in its own back draw (FLIP_SIDED): the corner's normal and
+      // bitangent turned over for the first copy, and no turning at each dot.
+      expect(shader.vertexShader, `${name}: the first copy's normal is turned over`).toContain(`#include <defaultnormal_vertex>\n\tif ( ${ONE_DRAW_ATTR} < 0.5 ) transformedNormal = - transformedNormal;`);
+      expect(shader.vertexShader, `${name}: the first copy's bitangent is turned over`).toContain(`if ( ${ONE_DRAW_ATTR} < 0.5 ) vBitangent = - vBitangent;`);
+      expect(shader.fragmentShader, `${name}: no turning at each dot`).toContain("float faceDirection = 1.0;");
+      expect(shader.fragmentShader, `${name}: three.js's own turning is gone`).not.toContain("float faceDirection = gl_FrontFacing");
+      expect(shader.fragmentShader, `${name}: three.js's own lines are written out`).not.toContain("#include <normal_fragment_begin>");
+      expect(material.customProgramCacheKey().endsWith("/both-sides-in-one-draw-2"), `${name}: a program of its own`).toBe(true);
       said.push(`${name} ${trianglesOf(from)} triangles in the file, ${trianglesOf(g)} in the one draw`);
     }
     console.log(`MEASURED rough: ${said.join("; ")}`);

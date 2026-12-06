@@ -818,20 +818,44 @@ export const bothSidesInOneShape = (g: THREE.BufferGeometry): THREE.BufferGeomet
   Object.assign(out.userData, g.userData);
   return out;
 };
-/** The material's program reads the mark: the first copy keeps its back faces, the second its front faces. */
+/** three.js's own line of a program's fragment part that says which way a face is turned (normal_fragment_begin). */
+const FACE_WAY_LINE = "float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;";
+/**
+ * The material's program reads the mark: the first copy keeps its back faces, the second its front faces.
+ *
+ * AND THE BACK FACES ARE LIT AS three.js LIGHTS THEM IN ITS OWN BACK DRAW. In the two draws the back faces have a
+ * program of their own (FLIP_SIDED): the corner's normal is turned over before it is handed on, so the lamp's
+ * shadow is looked up from the inner side of the wall, and the bitangent is turned with it, so the wall's normal
+ * picture is read as on the front. A two-sided program in one pass turns the normal over at each dot instead,
+ * with both the tangent and the bitangent, and leaves the shadow's look-up on the outer side. MEASURED on the
+ * first writing of this (e8a3b8e7, which did not do this), rough, 1280x720, lamp on: 634, 275 and 674 pixels of
+ * 921,600 differed in room.v1, v2 and v3, the largest by 88 of 255, on the ashtray's and the glasses' lit walls;
+ * with the lamp out 102, the largest 4. So here the first copy's corners are turned as FLIP_SIDED turns them
+ * and the program's own turning at each dot is switched off: both copies are lit as in the two draws.
+ */
 export const bothSidesInOneDraw = <M extends THREE.Material>(mat: M): M => {
   const before = mat.onBeforeCompile;
   const key = mat.customProgramCacheKey;
   mat.forceSinglePass = true;
   mat.onBeforeCompile = (shader, renderer) => {
     before.call(mat, shader, renderer);
-    const vertex = shader.vertexShader.replace("void main() {", `attribute float ${ONE_DRAW_ATTR};\nvarying float vTableOneDrawSide;\nvoid main() {\n\tvTableOneDrawSide = ${ONE_DRAW_ATTR};`);
-    const fragment = shader.fragmentShader.replace("void main() {", "varying float vTableOneDrawSide;\nvoid main() {\n\tif ( ( vTableOneDrawSide < 0.5 ) == gl_FrontFacing ) discard;");
-    if (vertex === shader.vertexShader || fragment === shader.fragmentShader) throw new Error(`The table's one draw of a see-through thing: the program of "${mat.name}" has no "void main() {" to write the mark's line into.`);
+    const named = `The table's one draw of a see-through thing: the program of "${mat.name}"`;
+    const put = (text: string, at: string, to: string): string => {
+      const out = text.replace(at, to);
+      if (out === text) throw new Error(`${named} has no "${at}" to write the mark's lines by.`);
+      return out;
+    };
+    let vertex = put(shader.vertexShader, "void main() {", `attribute float ${ONE_DRAW_ATTR};\nvarying float vTableOneDrawSide;\nvoid main() {\n\tvTableOneDrawSide = ${ONE_DRAW_ATTR};`);
+    vertex = put(vertex, "#include <defaultnormal_vertex>", `#include <defaultnormal_vertex>\n\tif ( ${ONE_DRAW_ATTR} < 0.5 ) transformedNormal = - transformedNormal;`);
+    vertex = put(vertex, "#include <normal_vertex>", `#include <normal_vertex>\n\t#if ! defined( FLAT_SHADED ) && defined( USE_TANGENT )\n\t\tif ( ${ONE_DRAW_ATTR} < 0.5 ) vBitangent = - vBitangent;\n\t#endif`);
+    let fragment = put(shader.fragmentShader, "void main() {", "varying float vTableOneDrawSide;\nvoid main() {\n\tif ( ( vTableOneDrawSide < 0.5 ) == gl_FrontFacing ) discard;");
+    const begin = THREE.ShaderChunk.normal_fragment_begin;
+    if (!begin.includes(FACE_WAY_LINE)) throw new Error(`${named}: three.js's normal_fragment_begin has no "${FACE_WAY_LINE}".`);
+    fragment = put(fragment, "#include <normal_fragment_begin>", begin.replace(FACE_WAY_LINE, "float faceDirection = 1.0;"));
     shader.vertexShader = vertex;
     shader.fragmentShader = fragment;
   };
-  mat.customProgramCacheKey = () => `${key.call(mat)}/both-sides-in-one-draw`;
+  mat.customProgramCacheKey = () => `${key.call(mat)}/both-sides-in-one-draw-2`;
   return mat;
 };
 /** On the rough tier: the shape and the material of a see-through two-sided thing made for one draw; any other as given. */
