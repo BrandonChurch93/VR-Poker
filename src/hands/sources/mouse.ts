@@ -16,7 +16,7 @@ import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, q
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { BOUND, STROKE_BACK } from "../reach";
-import { jointsOf, pinchPointLocal, qFacing } from "../skeleton";
+import { jointsOf, palmPointLocal, pinchPointLocal, qFacing } from "../skeleton";
 import { SLEEVE, elbowFor, shoulderOf } from "../sleeve";
 import { handsTuning as T } from "../tuning";
 
@@ -911,6 +911,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // the hand he chose, unless he has switched hands himself meanwhile.
       let by = side;
       const from = (x: HandSide, of: ThingShape) => dist(graspPose(x, c, of).p, shoulderOf(x, c));
+      /** Whether the table's slide, asked now for this hand, would bring the thing to lie within this hand's reach. */
+      const slidesIn = (x: HandSide, of: ThingShape): boolean => {
+        if (!port.slideBackAhead) return true;
+        const wait = { ...graspPose(x, c, of), p: tidy3(onArm(x, graspPose(x, c, of).p, BOUND_FULL_M - BACK_INSIDE_M)) };
+        // (a thing that lies in the waiting hand's own catch is given to it by the hands' system with no slide
+        // asked: system.ts, T.grabReachM from the grip's point, the palm's for a thing the whole hand takes)
+        const whole = gripFor(x, of).name === "fist";
+        const off = rot(qConj(of.q), sub(add(wait.p, rot(wait.q, whole ? palmPointLocal(x) : pinchPointLocal(x))), of.p));
+        const catchM = of.flat ? Math.max(Math.hypot(off[0], off[2]) - of.radius, Math.abs(off[1]) - of.halfHeight) : len(off) - Math.max(of.radius, of.halfHeight);
+        if (catchM <= T.grabReachM) return true;
+        const under = add(wait.p, rot(wait.q, gripFor(x, of).thingInHand.p));
+        const ahead = port.slideBackAhead(world, of.id, [under[0], under[2]]);
+        if (!ahead) return false;
+        return from(x, { ...of, p: [ahead.ends[0], of.p[1], ahead.ends[1]], where: "table" }) <= BOUND_FULL_M;
+      };
       /** A hand that could take a thing now: nothing in it, on no line, not showing the watch, no throw just made. */
       const atEase = (x: HandSide) => !s.watchUp && s[x].holds === null && s[x].mode === "free" && s[x].line.length === 0 && s[x].follow === 0;
       if (shape && playersOwn(port, world, shape)) {
@@ -936,7 +951,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         else if (by === s.lent) s.lent = null;
         s.active = by;
         grab(world, by, shape);
-      } else if (BOUND.on && comesBack(world, shape) && (from(other(by), shape) > BOUND_FULL_M || !atEase(other(by)))) {
+      } else if (BOUND.on && comesBack(world, shape) && (from(other(by), shape) > BOUND_FULL_M || (!atEase(other(by)) && slidesIn(by, shape)))) {
         // his own stack, card or keys past the reach of both hands: taken by the stroke in reverse (the lead's
         // B1347, 1), the hand at its waiting place inside the bound. One that lies within the other hand's reach
         // is that hand's to take when that hand is at ease (the rules above have given it the mouse by then).
@@ -946,6 +961,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // left hand to (0.065, 0.085) with the fan in the right, came to rest at z 0.0651, 0.8162 m from the left
         // shoulder and 0.7879 m from the right, 2.1 mm inside the right hand's bound; pressed again it was not
         // reached for, lay there, and the game took it when game.commitSeconds were over.
+        // "WHENEVER THE FREE HAND CAN REACH IT": the table's slide is read ahead (the port's slideBackAhead, nothing
+        // written), and the thing is asked back only where that slide ends within the free hand's reach, by the
+        // rule callBack has for taking it there, or where the thing lies in the waiting hand's own catch (the card
+        // at place 4 does: no slide is asked for it). Where it would end short the thing is not reached for and does
+        // not move, as before. MEASURED without this reading, tests/hands.mouse-reach.test.ts on a merge with
+        // 3b5b7123: his keys at their own place, the stack in the left hand, pressed with the right: the slide
+        // was asked, ended short, the keys lay 19.15 mm from where they had lain and in no hand.
         if (by !== side && s.lent === null) s.lent = side;
         else if (by === s.lent) s.lent = null;
         s.active = by;

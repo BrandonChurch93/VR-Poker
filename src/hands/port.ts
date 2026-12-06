@@ -116,4 +116,11 @@ export interface TablePort {
    * give the hold from where the hand waits, as before (reach.ts, STROKE_BACK).
    */
   slideBack?(world: World, id: string, to: [number, number]): { ticks: number; ends: [number, number]; arrives: boolean; stoppedBy: string } | null;
+  /**
+   * THE SAME SLIDE READ AHEAD, nothing of the world written: where the slide that slideBack would ask now for `id` to
+   * `to` would end, and whether it arrives. For a hand that asks a thing back only where the slide brings it within
+   * its reach (src/hands/sources/mouse.ts, the press with the other hand busy; the lead's B1548, 2). Null when it is
+   * no such thing. Absent on a table that has no slide.
+   */
+  slideBackAhead?(world: Readonly<World>, id: string, to: [number, number]): { ticks: number; ends: [number, number]; arrives: boolean } | null;
 }

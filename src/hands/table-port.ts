@@ -203,6 +203,19 @@ export const realTablePort = (): TablePort => {
             const r = tableSlideBack(world.things, t, to, round !== null && round.ticks > 0 && round.shortM < straight.shortM - 1e-6);
             return r ? { ticks: r.ticks, ends: [r.ends[0], r.ends[1]] as [number, number], arrives: r.arrives, stoppedBy: r.stoppedBy } : null;
           },
+          // the same two reads on a copy and the same choice between them, and the world left as it is
+          slideBackAhead: (world: Readonly<World>, id: string, to: [number, number]) => {
+            if (!world.things.list.some((x) => x.id === id)) return null;
+            const read = (round: boolean) => {
+              const copy = structuredClone(world.things);
+              return tableSlideBack(copy, copy.list.find((x) => x.id === id)!, to, round);
+            };
+            const straight = read(false);
+            if (!straight) return null;
+            const round = straight.arrives ? null : read(true);
+            const r = round !== null && round.ticks > 0 && round.shortM < straight.shortM - 1e-6 ? round : straight;
+            return { ticks: r.ticks, ends: [r.ends[0], r.ends[1]] as [number, number], arrives: r.arrives };
+          },
         }
       : {}),
     playersLying: (world, id) =>
