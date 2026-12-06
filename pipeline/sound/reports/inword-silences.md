@@ -64,6 +64,21 @@ The cuts that do not ship: B3.05 "stung." 0.12 s (s | t, 3.03 to 3.15 s) is the 
    the check's own doing.
 
 So by the lead's own words the measure does not show both, and the row went back to him with these numbers.
-His rule, if he rules it applies, would give 0.11 + 0.02 = 0.13 s for a silence inside one word
-directly before a stop's letter, and the 0.1 s at a word's edges and between words would not move. Until his word
-the tolerance is 0.1 s everywhere and B3.05 stays held out.
+
+## The lead's answer (his mail B1214 (1), Dec 5, 2026; added 5:57 PM MT)
+
+"NO NUMBER MOVES. Condition 2 is not met (the group's largest is 0.11 s, B3.05's is 0.12 s), and the lead does not
+move a number by one slice to pass one file." The tolerance is 0.1 s everywhere. B3.05 was then put on the road
+D1.07 took (B1214 (2)); the result is in `pipeline/sound/reports/placing/README.md`.
+
+One thing about D1.07, MEASURED: its silence is 1.86 to 1.97 s (0.11 s). It lies inside "doctor." by the aligner's
+letters (1.647 to 2.169 s). The word that ships is the hearing's, 1.56 to 1.90 s: it holds 0.04 s of that silence,
+and the file's last sounding run (1.97 to 2.21 s) lies after the row's last word. So by the times that ship, no
+shipped word holds a silence over 0.1 s.
+
+## The builder's own fault
+
+The first reading of this measure counted a mark's length into its word: a word's span ran to the end of its
+closing mark ("stung." to the end of the full stop), so a silence under the mark was counted as inside the word.
+It was caught before a number was sent: the spans now run from the word's first letter to its last letter, and
+marks are not letters. The numbers above are the second reading's.
