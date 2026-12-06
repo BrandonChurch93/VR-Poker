@@ -2391,3 +2391,22 @@ inside the 470 ticks the held take lasts.
 The machine: a fetch without gc.auto=0 started git's own gc, which wrote a 5.18 GB temp pack and left 6 MB free; one plate render died of
 it (ENOSPC). With no git process alive the temp pack was removed (nothing else lost, pictures and records checked), gc.auto is now 0 in
 the repo's config, and the six plates were drawn again whole. Free now 4,946 MB.
+
+## 2:36 PM MT, Dec 6 — what room a box of the grid has for a larger OWNED or SHORT badge (numbers only, nothing built)
+
+The badge is the smallest print on the card: read from pixels, its letters are 5 px high at 25 px a degree in the hand. Computed from the
+card's own layout numbers on d01b71e6 (a probe file run once and removed; Courier New bold taken as 0.6 of its em a character) and checked
+against the pictures: the badge OWNED is 33 px wide in the picture (33.7 computed), OWNED x2 49 px (49.5).
+- The type: 16 px of the 1024 px canvas in the tabs of 3 (8.8 px em, capital 5.0 px in the still); 14 px in Bad ideas, the tab of 4
+  (7.7 px em, capital 4.4 px). No picture of a badge in Bad ideas is drawn.
+- Up: the badge's box is 31 px of the canvas high (17 px in the still) and ends 2.1 px above the place the layout test keeps for the
+  picture; with that rule kept the box can grow 1.07 times and no more. The lighter's own drawing begins 5 px under the badge in the still.
+- Inside the box as it is: the 16 px type stands in a 31 px box. A type of 24 px (1.5 times; capital 7.5 px in the still, 6.6 px in Bad
+  ideas at 21 px) still lies inside the box with about 3 px above and below its em.
+- Across at 1.5 times: OWNED alone has room to 4.4 times (3.7 in Bad ideas); with SHORT beside it OWNED has room to 2.5 (2.1), OWNED x2
+  to 1.7 (1.4), OWNED x12 to 1.55 (1.29: in Bad ideas a two-figure count with SHORT beside it would be pressed narrower by the drawer).
+- To stand as high as a tab's capital (12 px in the still) the type must be 2.4 times what it is and the box about 50 px of the canvas:
+  19 px (10 px in the still, of a box 90 px high) into the picture's place, so the picture must be made smaller or the badge laid
+  beside it. Beside the picture there are 85.7 px of the canvas (49.1 in Bad ideas): OWNED at 1.4 times fits there, OWNED x2 does not at
+  the size it is now (0.95; 0.62 in Bad ideas).
+What still differs from the plan: whether a reader reads the badge at 5 px is UNKNOWN (the lead's reader's); a larger type is his to rule.
