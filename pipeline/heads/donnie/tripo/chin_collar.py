@@ -4,7 +4,8 @@
     python3 chin_collar.py NAME=PICTURE:chinX,chinY:collarX,collarY:crownY:chinLowY[:left|right] .. [--mark DIR] [--out R.json]
 
 For B1748 (4). The four marks of a picture are SET BY HAND on the picture (a person's or my eye on an enlarged cut), in the picture's
-own px; this tool only does the sum, draws the marks on a copy (--mark) and writes them down, so another eye can set them again:
+own px (for a still with a dump, side_points.py gives the crown, the chin's front and the collar from the file's points, and
+only the chin's lowest px stays a hand's); this tool only does the sum, draws the marks on a copy (--mark) and writes them down, so another eye can set them again:
     chin      the frontmost px of the chin's outline below the lower lip
     collar    the frontmost px of the collar's upper edge (where the collar's front stands at the neck)
     crownY    the top of the head's outline (the hair's top)
@@ -30,5 +31,5 @@ for spec in a.pictures:
         for (x, y), c in ((chin, (255, 255, 0)), (collar, (0, 255, 0))): d.line([(x, y - 14), (x, y + 14)], fill=c, width=1); d.line([(x - 14, y), (x + 14, y)], fill=c, width=1)
         cut = im.crop((max(0, x0), max(0, int(crown - height * 0.12)), min(W, x1), min(im.size[1], int(max(low, collar[1]) + height * 0.3)))); f = os.path.join(a.mark, name + '.marks.png'); cut.save(f); row['marked'] = os.path.basename(f)
     print(name, 'chin forward of the collar', fwd, 'px of', height, 'px =', row['share'])
-out = dict(tool='pipeline/heads/donnie/tripo/chin_collar.py', is="share = the chin's front minus the collar's front, forward positive, over the head's height (hair's top to the chin's lowest px); marks set by hand on the picture", rows=rows)
+out = dict(tool='pipeline/heads/donnie/tripo/chin_collar.py', what="share = the chin's front minus the collar's front, forward positive, over the head's height (hair's top to the chin's lowest px); marks set by hand on the picture", rows=rows)
 if a.out: json.dump(out, open(a.out, 'w'), indent=1)
