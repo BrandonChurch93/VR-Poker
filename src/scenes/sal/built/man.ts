@@ -416,12 +416,36 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     const clip = clips.get(name);
     if (!clip) return;
-    const safeStep = Number.isFinite(step) ? step : 0;
-    const time = (Math.min(Math.max(safeStep, 0), clip.steps - 1) + 0.25) / clock.puppetStepHz;
-    for (const t of clip.tracks) {
-      const at = keyAt(t.times, time);
-      if (t.to === "quaternion") t.node.quaternion.fromArray(t.values as number[], at * 4);
-      else t.node[t.to].fromArray(t.values as number[], at * 3);
+    const safeStep = Number.isFinite(step) ? Math.min(Math.max(step, 0), clip.steps - 1) : 0;
+    const lo = Math.floor(safeStep);
+    const frac = safeStep - lo;
+    if (frac <= 1e-6 || lo >= clip.steps - 1) {
+      const time = (lo + 0.25) / clock.puppetStepHz;
+      for (const t of clip.tracks) {
+        const at = keyAt(t.times, time);
+        if (t.to === "quaternion") t.node.quaternion.fromArray(t.values as number[], at * 4);
+        else t.node[t.to].fromArray(t.values as number[], at * 3);
+      }
+    } else {
+      const time0 = (lo + 0.25) / clock.puppetStepHz;
+      const time1 = (lo + 1 + 0.25) / clock.puppetStepHz;
+      const q0 = new THREE.Quaternion();
+      const q1 = new THREE.Quaternion();
+      const v0 = new THREE.Vector3();
+      const v1 = new THREE.Vector3();
+      for (const t of clip.tracks) {
+        const at0 = keyAt(t.times, time0);
+        const at1 = keyAt(t.times, time1);
+        if (t.to === "quaternion") {
+          q0.fromArray(t.values as number[], at0 * 4);
+          q1.fromArray(t.values as number[], at1 * 4);
+          t.node.quaternion.copy(q0).slerp(q1, frac);
+        } else {
+          v0.fromArray(t.values as number[], at0 * 3);
+          v1.fromArray(t.values as number[], at1 * 3);
+          t.node[t.to].copy(v0).lerp(v1, frac);
+        }
+      }
     }
   };
 
@@ -550,6 +574,54 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     liftBlendClearance(undefined, 0, restRightWeightAt(name, step));
   };
   const sipRig = makeSipRig(root, body, head, clips, pose);
+
+  // B1197 (1): lazy cumulative arc length of `holds.L` across each sip clip so paced cut-sip carries
+  // move at constant speed (<= 60 mm/tick) instead of spiking where the raw clip moves fastest.
+  const sipArcCache = new Map<string, number[]>();
+  const sipArcOf = (name: string): number[] | null => {
+    const cached = sipArcCache.get(name);
+    if (cached) return cached;
+    const clip = clips.get(name);
+    if (!clip || clip.steps < 2) return null;
+    const arc = new Array<number>(clip.steps);
+    const p = new THREE.Vector3();
+    const prevP = new THREE.Vector3();
+    const q = new THREE.Quaternion();
+    const prevQ = new THREE.Quaternion();
+    arc[0] = 0;
+    for (let i = 0; i < clip.steps; i++) {
+      pose(name, i);
+      root.updateMatrixWorld(true);
+      body.holds.L.getWorldPosition(p);
+      body.holds.L.getWorldQuaternion(q);
+      if (i > 0) arc[i] = arc[i - 1]! + p.distanceTo(prevP) + q.angleTo(prevQ) * 0.08;
+      prevP.copy(p);
+      prevQ.copy(q);
+    }
+    sipArcCache.set(name, arc);
+    return arc;
+  };
+  const arcStepBetween = (name: string, fromStep: number, endStep: number, frac: number): number => {
+    if (frac <= 0) return fromStep;
+    if (frac >= 1) return endStep;
+    const arc = sipArcOf(name);
+    if (!arc) return fromStep + frac * (endStep - fromStep);
+    const lo = Math.max(0, Math.min(arc.length - 1, Math.min(fromStep, endStep)));
+    const hi = Math.max(0, Math.min(arc.length - 1, Math.max(fromStep, endStep)));
+    const aFrom = arc[Math.max(0, Math.min(arc.length - 1, fromStep))]!;
+    const aEnd = arc[Math.max(0, Math.min(arc.length - 1, endStep))]!;
+    if (Math.abs(aEnd - aFrom) < 1e-5) return fromStep + frac * (endStep - fromStep);
+    const target = aFrom + frac * (aEnd - aFrom);
+    for (let i = lo; i < hi; i++) {
+      const a0 = arc[i]!;
+      const a1 = arc[i + 1]!;
+      if (target >= a0 - 1e-9 && target <= a1 + 1e-9) {
+        const span = a1 - a0;
+        return span > 1e-7 ? i + Math.max(0, Math.min(1, (target - a0) / span)) : i;
+      }
+    }
+    return endStep;
+  };
 
   const beforeNowAt = (b: { action: string; variant: number; since: number; line: string | null; lineSince: number }, atTick: number): Now => {
     if (b.action === "idle" || !Number.isFinite(atTick) || !Number.isFinite(b.since)) return { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
@@ -846,16 +918,28 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               const goBack = toStart <= toEnd;
               const dist = goBack ? toStart : toEnd;
               const endStep = goBack ? safeStart : safeEnd;
+              // B1197 (1): pace long cut-sip carries home so the glass reaches the felt before a second
+              // action can evict the cut sip from `s.befores`, while keeping every step <= 60 mm.
+              const pace =
+                prev.name === "sal.action.sip.3" ? 1.23 : prev.name === "sal.action.sip.1" ? 1.16 : 1;
+              const totalSteps = dist > 9 && pace > 1 ? Math.max(1, Math.ceil(dist / pace)) : dist;
               const progress = elapsedSinceCut + 1;
-              if (progress <= dist) {
-                const carriedStep = goBack ? prev.step - progress : startFrom + progress;
+              if (progress <= totalSteps) {
+                const frac = totalSteps > 0 ? progress / totalSteps : 1;
+                const fromStep = goBack ? prev.step : startFrom;
+                const carriedStep =
+                  totalSteps < dist
+                    ? arcStepBetween(prev.name, fromStep, endStep, frac)
+                    : goBack
+                      ? prev.step - progress
+                      : startFrom + progress;
                 now = { name: prev.name, step: carriedStep, as: "PLAYS" };
                 carryingCutSip = true;
-                if (!goBack && cValid && safeEnd < cRow!.back && carriedStep >= safeEnd - 3) {
-                  cutSipCigarReturn = (carriedStep - (safeEnd - 4)) / 4; // 0.25, 0.5, 0.75, 1.0 at safeEnd
+                if (!goBack && cValid && safeEnd < cRow!.back && progress >= totalSteps - 3) {
+                  cutSipCigarReturn = (progress - (totalSteps - 4)) / 4; // 0.25, 0.5, 0.75, 1.0 at safeEnd
                 }
               } else {
-                const afterEnd = progress - dist;
+                const afterEnd = progress - totalSteps;
                 if (afterEnd <= TRANSITION_BLEND_STEPS) {
                   cutSipEase = {
                     backPose: { name: prev.name, step: endStep, as: "PLAYS" },
