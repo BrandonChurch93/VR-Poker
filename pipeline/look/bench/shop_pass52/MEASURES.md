@@ -2091,3 +2091,26 @@ tests/shop.economy-stress read the list: on f4cb8cdf those two files 33 of 33 (1
 draft on a scratch is running. UNKNOWN until it ends: every other row there.
 
 Free disk 2,770 MB.
+
+## 11:33 AM MT, Dec 6 — what the player has when the guard takes an order off; the ear's draft on the sound's join tip
+
+STATED by the lead (B1693 (2)): way (B) is not built, neither form; the guard of way (a) stands alone; the made-up
+night's 28,558 ticks stays written beside it as that night's number.
+
+What the player has when the guard takes an order off (B1693 (3)), each MEASURED by a row passing on 5bdcf268:
+the order was never paid for (0 spends asked, 0 dollars taken), its price is back in the card's dollars on that
+tick, its plate says TABLE'S FULL for 180 ticks and then BUY, nothing is named to go, no thing comes, the shop
+raises no event; an order already paid for is not taken off, its reach begins. Rows: tests/shop.cap.test.ts lines
+607 and 677, tests/shop.guard.test.ts line 30, tests/shop.nomoney.test.ts seed 93. UNKNOWN by ear and in the
+headset: no sound marks it, the plate alone says it (B1706 (1)).
+
+The ear's draft 92ca80313c4e8f8bf101f63dccf3006f2408fc99 (local, over 54116eb6; tests/shop.nomoney.test.ts and
+tests/shop.economy-stress.test.ts alone). STATED by the sound's owner at 11:24: his join tip is
+agent/pipeline-sound-join 4545fdd4 = next15 a06ad906 + 77f493cb. MEASURED so far on the merge
+fa4e8da2f2870a7b5b6d1b4f16d6f6716b9ba5af = the line 87d352c6 + 4545fdd4 + 92ca8031 (both merges without a
+conflict), a clean temp tree, the list read: tsc 0; the shop's 54 files 646 of 646 (249.48 s), expected failures 0.
+Running: the three whole-night files, tests/talk*, six files of other builders, tests/sound.looks and
+tests/sound.rest. UNKNOWN until they end.
+
+Disk (B1706 (3)): a leftover temp pack of an interrupted fetch (1,159 MB, .git/objects/pack/tmp_pack_LHwpfb, from
+17:18 UTC) and the scratch tree wt-old (1,245 MB) taken away; free 5,066 MB after, 2,671 MB before.
