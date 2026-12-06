@@ -943,27 +943,57 @@ const clearAt = (list: readonly Thing[], t: Thing, kind: Kind, card: Thing, x: n
   return clearOfCard(card, card.p[0], card.p[2], t, kind, x, z);
 };
 /**
+ * The standing things another thing on its way off a card may stand in, each with the place it is read at:
+ * where it stands, or, while it is still on its way over the table, where it comes to lie by itself, slowed by
+ * the felt as stepOne slows it (the same sum by which slipOffCard reads the mover's own place). The lead's
+ * B1768 (4), Dec 6, 2026. MEASURED on f107110d with the house card at (0.010, 0.29): the keys shoved 35
+ * degrees aslant at 1.5 m/s knock dice.0 on along their own heading; on the tick the keys chose their way off
+ * the card the die was 52.7 mm ahead of them at (0.1400, 0.2560), going on at 0.825 m/s, and barred the way on
+ * where it was on that tick; it came to lie at (0.1848, 0.3407), 36.05 mm clear of the keys' outline at the
+ * place on along their heading, and the keys had turned from a way that was free.
+ */
+interface Stander { g: Thing; x: number; z: number; r: number; hg: number }
+const standersFor = (list: readonly Thing[], t: Thing, h: number): Stander[] => {
+  const out: Stander[] = [];
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (!g || g === t || !isFree(g) || isFlat(g)) continue;
+    let x = g.p[0];
+    let z = g.p[2];
+    const speed = g.asleep ? 0 : Math.hypot(g.v[0], g.v[2]);
+    if (speed > 1e-6 && hasKind(g.kind)) {
+      const slow = (tipped(g) ? 0.08 : kindOf(g.kind).drag) * SIM.gravity * h;
+      let far = 0;
+      if (slow > 0) for (let v = speed; v > 0; v -= slow) far += v * h;
+      x += (g.v[0] / speed) * far;
+      z += (g.v[2] / speed) * far;
+    }
+    out.push({ g, x, z, r: radiusOf(g), hg: halfOf(g) });
+  }
+  return out;
+};
+/**
  * The standing mover `t`, were its middle at (x, z), having come from (px, pz): 0 when it would push no other
  * standing thing; 1 when it stands in one that it is going away from; 2 when it stands in one and is not going
  * away from it. "Stands in": as `pushApart` reads two things that are not flat, their plain radii and their
  * heights, with `clearM` between them, so that a thing on its way off the card pushes nothing (the lead's
- * B357: "A sliding thing never pushes another thing").
+ * B357: "A sliding thing never pushes another thing"). Each other thing is read at the place `standersFor`
+ * gives it.
  */
-const inAStandingThing = (list: readonly Thing[], t: Thing, x: number, z: number, px: number, pz: number): 0 | 1 | 2 => {
+const inAStandingThing = (standers: readonly Stander[], t: Thing, x: number, z: number, px: number, pz: number): 0 | 1 | 2 => {
   const r = radiusOf(t) + OFF_THE_CARD.clearM;
   const h = halfOf(t);
   let out: 0 | 1 | 2 = 0;
-  for (let i = 0; i < list.length; i++) {
-    const g = list[i];
-    if (!g || g === t || !isFree(g) || isFlat(g)) continue;
-    const dx = g.p[0] - x;
-    const dz = g.p[2] - z;
+  for (let i = 0; i < standers.length; i++) {
+    const s = standers[i]!;
+    const g = s.g;
+    const dx = s.x - x;
+    const dz = s.z - z;
     if (dx > 0.3 || dx < -0.3 || dz > 0.3 || dz < -0.3) continue;
-    const hg = halfOf(g);
-    if (t.p[1] - h >= g.p[1] + hg || g.p[1] - hg >= t.p[1] + h) continue;
+    if (t.p[1] - h >= g.p[1] + s.hg || g.p[1] - s.hg >= t.p[1] + h) continue;
     const far = Math.hypot(dx, dz);
-    if (far >= r + radiusOf(g)) continue;
-    if (far <= Math.hypot(g.p[0] - px, g.p[2] - pz)) return 2;
+    if (far >= r + s.r) continue;
+    if (far <= Math.hypot(s.x - px, s.z - pz)) return 2;
     out = 1;
   }
   return out;
@@ -1047,6 +1077,8 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
   const ax = qTurn(card.q, [1, 0, 0]);
   const az = qTurn(card.q, [0, 0, 1]);
   const stands = !self && !isFlat(t);
+  let read: Stander[] | null = null;
+  const standers = (): Stander[] => (read ??= standersFor(list, t, h));
   // SLID OR PUSHED OVER THE CARD (B1396, 3 a and b): where it would come to lie by itself, slowed by the felt
   // as stepOne slows it. Clear of the card there: it goes on as it goes, and lies where it would with no
   // card. On the card there: it goes on along its own heading (the way it slides, or the way it last
@@ -1076,10 +1108,10 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
         const x = t.p[0] + wx * m;
         const z = t.p[2] + wz * m;
         if (onFelt && Math.hypot(x, z) + reach > TABLE.feltRadius) break;
-        if (stands && inAStandingThing(list, t, x, z, t.p[0] + wx * last, t.p[2] + wz * last) === 2) break;
+        if (stands && inAStandingThing(standers(), t, x, z, t.p[0] + wx * last, t.p[2] + wz * last) === 2) break;
         last = m;
         if (gapAt(x, z) < O.headClearM) continue;
-        if (stands && inAStandingThing(list, t, x, z, t.p[0] + wx * (m - O.headStepM), t.p[2] + wz * (m - O.headStepM)) !== 0) continue;
+        if (stands && inAStandingThing(standers(), t, x, z, t.p[0] + wx * (m - O.headStepM), t.p[2] + wz * (m - O.headStepM)) !== 0) continue;
         // The first place: between the last step that was not clear and this one, by halving.
         let lo = m - O.headStepM;
         let hi = m;
@@ -1117,7 +1149,7 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
       if (onFelt && far > 1e-9 && far + reachOf(t, kind, x / far, z / far) > TABLE.feltRadius) { shut[w] = true; continue; }
       if (stands) {
         const k = n - 1;
-        const inOne = inAStandingThing(list, t, x, z, t.p[0] + wx * k * O.stepM, t.p[2] + wz * k * O.stepM);
+        const inOne = inAStandingThing(standers(), t, x, z, t.p[0] + wx * k * O.stepM, t.p[2] + wz * k * O.stepM);
         if (inOne === 2) shut[w] = true;
         if (inOne) continue;
       }
@@ -1131,7 +1163,7 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
         if (clearAll(t.p[0] + wx * mid, t.p[2] + wz * mid)) hi = mid;
         else lo = mid;
       }
-      const near = !stands || inAStandingThing(list, t, t.p[0] + wx * hi, t.p[2] + wz * hi, t.p[0] + wx * lo, t.p[2] + wz * lo) === 0;
+      const near = !stands || inAStandingThing(standers(), t, t.p[0] + wx * hi, t.p[2] + wz * hi, t.p[0] + wx * lo, t.p[2] + wz * lo) === 0;
       // The nearest free place on its side of the line (B1461, 3 and 4).
       if (side !== null && pastLine(t, near ? t.p[0] + wx * hi : x, near ? t.p[2] + wz * hi : z) !== side) continue;
       d.offX = near ? t.p[0] + wx * hi : x;

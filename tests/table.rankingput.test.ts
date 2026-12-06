@@ -739,6 +739,37 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
     console.log(`MEASURED ${cases} shoves at the ranking card from the free felt, each against the same shove with no card: in ${rodeOver} a thing rode over the card; ${wentOn} thing(s) would have ended on a card's place: ${wentOn - goneBack - turned} went on along their heading to ${OFF_THE_CARD.headClearM * 1000} mm clear of both cards, ${goneBack} back along it (on would not keep their side of the line, or a thing stands there), ${turned} turned from it (the nearest free way on their side, ${CLEAR_MM} mm or more clear); every other thing lies within ${worst.apartMm.toFixed(3)} mm of its place with no card (${worst.what}); the most under the card's top ${worst.sinkMm.toFixed(3)} mm, the most raised ${worst.jumpMm.toFixed(2)} mm`);
   });
 
+  // The lead's B1768 (4), Dec 6, 2026: the house card goes 45 mm left, to (0.010, 0.29), and with it there this
+  // shove stopped the row above: "keys.shoved turned from its heading: a way along it is free and keeps its
+  // side". MEASURED on f107110d with the card there: the keys knock dice.0 on along their own heading; on the
+  // tick the keys choose their way off the card (their speed 0.2846 m/s, 8.7 mm short of where they would come to
+  // lie) the die is 52.7 mm ahead of them at (0.1400, 0.2560), going on at 0.825 m/s, and the way on was read as
+  // barred by the die where it was on that tick. The die comes to lie at (0.1848, 0.3407), 36.05 mm clear of the
+  // keys' outline at the place on along their heading. The rule: a standing thing still on its way is read
+  // where it comes to lie by itself (things.ts, inAStandingThing), as the rule reads the mover itself.
+  it("a standing thing still on its way bars a way off the card where it comes to lie, not where it is: the keys knock a die on along their heading and go on after it (B1768, 4)", () => {
+    const kind = "keys";
+    const dir: [number, number] = [Math.sin(deg(35)), Math.cos(deg(35))];
+    const label = "the house card at (0.010, 0.29); a keys 50 mm from the ranking card's far side, shoved 35 degrees aslant at 1.5 m/s";
+    const read = two((made) => {
+      const { things } = made;
+      const house = thingById(things, "house_card");
+      if (house) {
+        house.p[0] = 0.01;
+        expect(house.asleep, "the house card lies at rest at its new place").toBe(true);
+      }
+      const t = makeThing(things, kind, [0, 0, 0], { id: `${kind}.shoved` });
+      layAt(things, t, HOME[0], 0, [0, 0, 0, 1]);
+      const reach = Math.max(...footprintOf(t).map((p) => p[1] - t.p[2]));
+      layAt(things, t, HOME[0], HOME[1] - kindOf("ranking_card").size[0] / 2 - reach - 0.05, [0, 0, 0, 1]);
+      return t;
+    }, dir, 1.5, label);
+    expect(read.wentOn, `${label}: things that with no card end on a card's place`).toBeGreaterThanOrEqual(1);
+    expect(read.turned, `${label}: things turned from their heading`).toBe(0);
+    expect(read.goneBack, `${label}: things gone back along their heading`).toBe(0);
+    console.log(`MEASURED ${label}: ${read.wentOn} thing(s) would have ended on a card's place, ${read.wentOn - read.goneBack - read.turned} went on along the heading, ${read.goneBack} back, ${read.turned} turned; the keys lie ${read.wentMm.toFixed(1)} mm from their place with no card; at rest in ${read.ticks} ticks`);
+  });
+
   it("the ranking card itself shoved at what lies beside it: toward the dice, the ashtray, the house card and the free felt; the house card shoved at the ranking card", () => {
     const rows: string[] = [];
     for (const [toward, dir] of [["the dice", [1, 0]], ["the ashtray", [-1, 0]], ["the house card", [0, 1]], ["the free felt", [0, -1]]] as [string, [number, number]][]) {
