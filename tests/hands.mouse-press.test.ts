@@ -11,6 +11,10 @@
 //      card, his own glass by the hand of its side) reach as they did until the lead has ruled (B1275, 3): each is still taken, and the
 //      list of them is held here by name, so it cannot grow unseen.
 // With the page's flag off (?handsHover=0, HOVER.onArm false) the hands go where they went: one case holds that.
+// 2, 3 and the keys' case say how a press reaches with the bound's flag off (BOUND.on false, as the page runs): they
+// set it so, and hold when the run asks the bound on (VRPOKER_HANDS_BOUND=1). With the bound on the rule is another
+// (rulings B1286 and B1319: a press reaches what lies within 0.71 m of the leaned shoulder, and his cards), and its
+// bars are in tests/hands.mouse-reach.test.ts.
 import { afterEach, describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
@@ -22,6 +26,7 @@ import { graspPose } from "../src/hands/poses";
 import type { ThingShape } from "../src/hands/port";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
 import {
+  BOUND,
   HOVER,
   mouseHands,
   mouseKeys,
@@ -143,8 +148,10 @@ const onePerPlace = (shapes: ThingShape[]): ThingShape[] => {
 
 describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
   const was = HOVER.onArm;
+  const wasBound = BOUND.on;
   afterEach(() => {
     HOVER.onArm = was;
+    BOUND.on = wasBound;
   });
 
   it(
@@ -175,6 +182,7 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
     "every thing the mouse can take: one past the arm's length that the game does not mean for the player is not reached for and does not move",
     () => {
       HOVER.onArm = true;
+      BOUND.on = false;
       for (const side of HAND_SIDES) {
         const b = bench(side);
         const all = tablePort.all(b.world);
@@ -226,6 +234,7 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
     "the things the game means for the player reach as they did: each is taken, on a table nothing else has touched",
     () => {
       HOVER.onArm = true;
+      BOUND.on = false;
       for (const side of HAND_SIDES) {
         const first = bench(side);
         const own = onePerPlace(
@@ -256,6 +265,7 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
     "the keys go to the hand nearer them when it is free, and to the hand the mouse is on when it is not (ruling B1275, 5)",
     () => {
       HOVER.onArm = true;
+      BOUND.on = false;
       // the mouse on the right hand, the left free: the left is the nearer, becomes the mouse's hand and takes them
       const free = bench("right");
       const keysOf = (w: typeof free.world) =>

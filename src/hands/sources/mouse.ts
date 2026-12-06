@@ -173,13 +173,14 @@ export const hasWay = (shape: ThingShape, tookAt: Vec3 | null): boolean =>
  * THE LAST STROKE (ruling B1319, 2 c and d). A stack, a card or the keys carried toward a place past the bound is
  * not held back at the bound and is not dropped there: the hand's last stroke is as fast as carries the thing to
  * the pointer's place by the table's own way for a thing let go (its fall and its slide; TablePort.restOf plays it
- * ahead on a copy). The stroke is STROKE.ticks ticks at one speed along the flat line to the place, the wrist's
+ * ahead on a copy). While the button is held the hand waits with the thing inside the bound; the stroke is made when
+ * the button comes up, so the place is where the pointer is then. The stroke is STROKE.ticks ticks at one speed along the flat line to the place, the wrist's
  * turn and height kept, the thing let go on the tick after (the table lets a thing go with the mean of the hand's
  * last four ticks: src/scenes/table/queries.ts, throwOf); it begins as far inside the bound as it is long, so no
  * tick of it is past the bound. No stroke is faster than STROKE.mostSpeed: a place farther than that carries is
  * fallen short of.
  */
-export const STROKE = { ticks: 4, mostSpeed: 4.5, speeds: [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5] };
+export const STROKE = { ticks: 4, mostSpeed: 4.5, nearM: 0.03, speeds: [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5] };
 export const goesByStroke = (shape: ThingShape): boolean => shape.kind === "stack" || shape.kind === "card" || shape.kind === "keys";
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
 // test. Off, the things the game means for the player reach and are carried as they were (below), and only the
@@ -806,6 +807,31 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // pushes the resting hand from its place, and the two never chase each other); else where the other hand is
     const clearOf = hovering && o.mode === "free" && o.line.length === 0 ? target(world, other(side)).p : o.p;
     if (hovering) goal = hoverGoal(side, to.p, clearOf);
+    // A STACK, A CARD OR THE KEYS OVER A PLACE PAST THE BOUND (ruling B1319, 2 c and d): the hand waits with the thing
+    // inside the bound, as far inside as the last stroke is long, while the button is held; when the button comes
+    // up (h.sendTo) the stroke sends the thing to the pointer's place. (Let go as the hand came to the bound, the
+    // thing went to where the pointer was on its way, not to where the button came up.)
+    let wait: { id: string; from: Vec3; at: Vec3; u: Vec3 | null; D: number } | null = null;
+    const sent = strokes(world, h);
+    if (sent && (h.sendTo !== null || dist(to.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7)) {
+      const a = h.sendTo ?? aim();
+      const D = Math.hypot(a[0] - sent.p[0], a[2] - sent.p[2]);
+      if (D > 1e-6) {
+        const u: Vec3 = [(a[0] - sent.p[0]) / D, 0, (a[2] - sent.p[2]) / D];
+        const needs = ((STROKE.ticks + 1) * strokeSpeedAbout(world, h, sent.id, sent.p, u, D)) / hz;
+        // the place to wait: back along the line from the bound until the stroke has its room there (the line
+        // seldom runs straight out from the shoulder, so the room is read, not taken as the way back)
+        const wants = needs * 1.05 + 0.004;
+        const edge = onArm(side, to.p, BOUND_FULL_M);
+        let back = wants;
+        goal = add(edge, scale(u, -back));
+        for (let i = 0; i < 8 && roomTo(side, goal, u) < wants; i++) {
+          back += wants - roomTo(side, goal, u) + 0.002;
+          goal = add(edge, scale(u, -back));
+        }
+        wait = { id: sent.id, from: sent.p, at: goal, u, D };
+      } else wait = { id: sent.id, from: sent.p, at: h.p, u: null, D: 0 };
+    }
     const step = scale(sub(goal, h.p), 0.22);
     const top = 2.2 / hz;
     const far = len(step);
@@ -825,25 +851,26 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // an empty hand on its way back to its arm or to its rest goes over a standing thing too (B1307, 4)
     if (HOVER.onArm && !wasOnArm && h.mode === "free" && h.holds === null) next = hoverOver(world, next, h.q);
     let opened = false;
-    // THE LAST STROKE (above, STROKE): toward a place past the bound, begun as far inside the bound as it is long
-    const sent = strokes(world, h);
-    if (sent && dist(to.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {
-      const a = h.sendTo ?? aim();
-      const D = Math.hypot(a[0] - sent.p[0], a[2] - sent.p[2]);
-      if (D > 1e-6) {
-        const u: Vec3 = [(a[0] - sent.p[0]) / D, 0, (a[2] - sent.p[2]) / D];
-        const room = roomTo(side, h.p, u);
-        const needs = (v: number) => ((STROKE.ticks + 1) * v) / hz;
-        if (room - Math.max(0, dot(sub(next, h.p), u)) < needs(strokeSpeedAbout(world, h, sent.id, sent.p, u, D)) * 1.03 + 0.002) {
-          const v = strokeSpeed(world, sent.id, sent.p, u, D);
-          if (needs(v) <= room) {
-            h.stroke = { step: tidy3([(u[0] * v) / hz, 0, (u[2] * v) / hz]), left: STROKE.ticks };
-            strokeOn(h);
-            return;
-          }
-          // too near the bound for the stroke: the hand draws back along the line first
-          next = add(h.p, scale(u, -Math.min(top, needs(v) - room + 0.002)));
+    // THE LAST STROKE (above, STROKE): the button is up over a place past the bound, and the hand is where it waits
+    if (wait && h.sendTo !== null) {
+      if (!wait.u) {
+        h.stroke = { step: [0, 0, 0], left: STROKE.ticks };
+        strokeOn(h);
+        return;
+      }
+      const stood = dist(next, h.p) < 1e-4;
+      if (dist(h.p, wait.at) < STROKE.nearM || stood) {
+        const room = roomTo(side, h.p, wait.u);
+        const full = strokeSpeed(world, wait.id, wait.from, wait.u, wait.D);
+        // a hand that can come no nearer its waiting place makes the stroke its room allows: the thing falls short
+        const v = stood ? Math.min(full, (room * hz) / (STROKE.ticks + 1)) : full;
+        const needs = ((STROKE.ticks + 1) * v) / hz;
+        if (needs <= room + 1e-9) {
+          h.stroke = { step: tidy3([(wait.u[0] * v) / hz, 0, (wait.u[2] * v) / hz]), left: STROKE.ticks };
+          strokeOn(h);
+          return;
         }
+        // not yet room for the stroke: the hand goes on to its waiting place, where there is
       }
     }
     if (HOVER.onArm && BOUND.on && !hovering && (h.mode === "carry" || h.mode === "free") && dist(next, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {

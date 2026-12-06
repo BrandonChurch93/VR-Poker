@@ -189,7 +189,7 @@ export const realTablePort = (): TablePort => {
       const clock = clockNumbers();
       let still = 0;
       for (let i = 0; i < REST_MOST_TICKS && still < 3; i++) {
-        const was = t.p;
+        const was = [t.p[0], t.p[1], t.p[2]];
         table.stepFreeThings(copy, clock, world.tick + i);
         still = t.asleep || (t.p[0] === was[0] && t.p[1] === was[1] && t.p[2] === was[2]) ? still + 1 : 0;
       }

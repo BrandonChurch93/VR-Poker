@@ -73,6 +73,8 @@ const bench = (side: HandSide) => {
   expect(mouse.active()).toBe(side);
   let farthestM = 0;
   let leanMostM = 0;
+  let fastestMs = 0;
+  const wristWas: Record<HandSide, Vec3 | null> = { left: null, right: null };
   // HIS GLASS MOVES 0 MM UNLESS A HAND HAS CLOSED ON IT (ruling B1307, 4). Where it stands with no hand on it is
   // kept; once a hand has held it and put it down, where it then comes to rest is kept instead.
   const glassAt = (): Vec3 =>
@@ -100,6 +102,9 @@ const bench = (side: HandSide) => {
       glassWas = now;
       for (const x of HAND_SIDES) {
         const w = world.hands[x].wrist;
+        if (wristWas[x])
+          fastestMs = Math.max(fastestMs, dist(w.p, wristWas[x]!) * hz);
+        wristWas[x] = [...w.p] as Vec3;
         const S = shoulderNow(x, w);
         farthestM = Math.max(farthestM, dist(w.p, S));
         leanMostM = Math.max(leanMostM, dist(S, shoulderOf(x, config)));
@@ -177,6 +182,7 @@ const bench = (side: HandSide) => {
     switchHands,
     farthest: () => farthestM,
     leanMost: () => leanMostM,
+    fastest: () => fastestMs,
     glassPushedMm: () => glassPushedMm,
   };
 };
@@ -207,6 +213,15 @@ const ownThings = (b: ReturnType<typeof bench>): string[] => {
 /** A place far across the table, in the frame from the seat: where Sal's glass stands. */
 const farPlace = (b: ReturnType<typeof bench>): Vec3 =>
   [...tablePort.shape(b.world, "glass.Sal")!.p] as Vec3;
+
+/** Places past the bound for the last stroke: just over the line, the middle of the far half, far to each side. */
+const STROKE_PLACES: [string, number, number][] = [
+  ["stack", -0.05, 0.08],
+  ["stack", 0.1, -0.05],
+  ["stack", -0.2, -0.2],
+  ["keys", 0.0, 0.06],
+  ["keys", 0.15, -0.1],
+];
 
 describe("the player's reach by the mouse: the nearer hand, and the bound of 0.71 m (rulings B1286, B1295)", () => {
   const was = HOVER.onArm;
@@ -318,7 +333,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
   );
 
   it(
-    "carried far across the table: a thing with no way of its own stays in the hand at the bound; a stack is let go there",
+    "carried far across the table: a thing with no way of its own stays in the hand at the bound; a stack and the keys wait in the hand and leave by the stroke when the button comes up",
     () => {
       HOVER.onArm = true;
       BOUND.on = true;
@@ -340,7 +355,9 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             b.world.hands[by!].wrist.p,
             shoulderNow(by!, b.world.hands[by!].wrist),
           );
-          const hasWay = id.startsWith("stack.");
+          // a stack and the keys go by the last stroke when the button comes up (B1319, 2 c and d): while it is
+          // held they wait in the hand, inside the bound
+          const waits = id.startsWith("stack.") || id === "keys";
           if (process.env.REACH_ROWS)
             console.log(
               `${say}: farthest ${b.farthest().toFixed(4)} wrist now ${wristM.toFixed(4)} holds ${b.holder(id)} thing moved ${(dist(tablePort.shape(b.world, id)!.p, lay) * 1000).toFixed(0)} mm`,
@@ -357,11 +374,11 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             b.glassPushedMm(),
             "his glass moved with no hand closed on it, mm",
           ).toBe(0);
-          if (hasWay) {
+          if (waits) {
             expect(
               b.holder(id),
-              `${say}: a stack is let go at the bound`,
-            ).toBeNull();
+              `${say}: in the hand while the button is held`,
+            ).toBe(by);
           } else if (id === "ranking_card" && b.holder(id) === null) {
             // the ranking card has a way home from no farther than 0.15 m from its place (B1295, 3): let go at
             // the bound, it was let go that near where it lay
@@ -380,8 +397,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
               `${say}: the wrist at the bound, metres`,
             ).toBeGreaterThan(BOUND_M - 0.005);
           }
-          // put down from there: laid no farther than the bound allows, the hand empty
+          // put down from there: laid no farther than the bound allows, the hand empty (a stack and the keys
+          // leave by the stroke, which takes its ticks)
           b.up();
+          if (waits) b.step(hz);
           expect(b.holder(id), `${say}: put down`).toBeNull();
           expect(
             b.world.hands.left.holds ?? b.world.hands.right.holds,
@@ -390,6 +409,60 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           expect(
             b.farthest(),
             `${say}: the farthest a wrist stood from its shoulder after the put-down, metres`,
+          ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+          expect(
+            b.leanMost(),
+            "the farthest a shoulder leaned, metres",
+          ).toBeLessThanOrEqual(LEAN_M + 1e-6);
+          expect(
+            b.glassPushedMm(),
+            `${say}: his glass moved with no hand closed on it, mm`,
+          ).toBe(0);
+        }
+      }
+    },
+    LONG,
+  );
+
+  it(
+    "the last stroke (B1319, 2 c and d): a stack and the keys let go over a place past the bound come to rest within 10 mm of the pointer's place, and no wrist goes past the bound",
+    () => {
+      HOVER.onArm = true;
+      BOUND.on = true;
+      const feltY = config.seat.tableHeightM;
+      for (const side of HAND_SIDES) {
+        for (const [what, px, pz] of STROKE_PLACES) {
+          const b = bench(side);
+          const id =
+            what === "keys"
+              ? tablePort.all(b.world).find((s) => s.kind === "keys")!.id
+              : ownThings(b)[0];
+          const by = b.take(id);
+          const say = `mouse on the ${side} hand, ${id} in the ${by} hand, to (${px}, ${pz})`;
+          expect(by, `${say}: taken`).not.toBeNull();
+          expect(
+            b.to([px, feltY, pz], 0.7),
+            `${say}: the place is in the frame`,
+          ).toBe(true);
+          b.step(30);
+          // while the button is held the thing stays in the hand, inside the bound
+          expect(b.holder(id), `${say}: in the hand, the button held`).toBe(by);
+          b.up();
+          b.step(90);
+          expect(b.holder(id), `${say}: let go`).toBeNull();
+          const rest = tablePort.shape(b.world, id)!.p;
+          const offMm = Math.hypot(rest[0] - px, rest[2] - pz) * 1000;
+          if (process.env.REACH_ROWS)
+            console.log(
+              `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")} off ${offMm.toFixed(2)} mm, farthest wrist ${b.farthest().toFixed(4)}, lean ${b.leanMost().toFixed(4)}, fastest wrist ${b.fastest().toFixed(3)} m/s`,
+            );
+          expect(
+            offMm,
+            `${say}: from the pointer's place at rest, mm`,
+          ).toBeLessThanOrEqual(10);
+          expect(
+            b.farthest(),
+            `${say}: the farthest a wrist stood from its shoulder, metres`,
           ).toBeLessThanOrEqual(BOUND_M + 1e-6);
           expect(
             b.leanMost(),
