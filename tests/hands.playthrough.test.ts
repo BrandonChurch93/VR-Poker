@@ -24,6 +24,7 @@ import { madeUpNightPlayer } from "../src/game/player";
 import { add, dist, lerp3, qSlerp, rot } from "../src/hands/math";
 import { scriptFor } from "../src/hands/player-script";
 import { CURLS, carryPose, graspPose, pressPose, restPose, watchPose, type HandPose } from "../src/hands/poses";
+import { shoulderOf } from "../src/hands/sleeve";
 import { HAND, handPoints, jointsOf } from "../src/hands/skeleton";
 import { mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { scriptedHands } from "../src/hands/sources/scripted";
@@ -856,17 +857,21 @@ describe("Pass 17: end-to-end multi-hand desktop (mouseHands) + WebXR (trackedHa
         run(0.2);
         mouse.push(world.tick, { type: "down" });
         tick();
+        // The hand nearer the keys takes them when it is free (ruling B1275, 5), whichever the mouse was on: they
+        // lie at the player's left, and the left hand becomes the hand the mouse moves.
         const side = mouse.active();
-        expect(side).toBe(want);
+        const fromShoulder = (x: HandSide) => dist(graspPose(x, config, keys).p, shoulderOf(x, config));
+        expect(fromShoulder("left")).toBeLessThan(fromShoulder("right"));
+        expect(side, `the mouse on the ${want} hand: the hand that goes for the keys`).toBe("left");
         for (let i = 0; i < 300 && world.hands[side].holds !== keys.id; i++) tick();
-        expect(world.hands[side].holds, `the ${want} mouse hand took the keys up`).toBe(keys.id);
+        expect(world.hands[side].holds, `the mouse on the ${want} hand: the left hand took the keys up`).toBe(keys.id);
         run(0.45);
         to([0, feltY, 0.1], 0.65);
         run(0.45);
         mouse.push(world.tick, { type: "up" });
         tick();
         for (let i = 0; i < 300 && world.hands[side].holds !== null; i++) tick();
-        expect(world.hands[side].holds, `the ${want} mouse hand let the keys go`).toBeNull();
+        expect(world.hands[side].holds, `the mouse on the ${want} hand: the left hand let the keys go`).toBeNull();
         const letGoTick = world.tick;
         for (let i = 0; i < (config.game.commitSeconds + 2.5) * hz && !kindsOf().includes("keys_staked"); i++) tick();
 

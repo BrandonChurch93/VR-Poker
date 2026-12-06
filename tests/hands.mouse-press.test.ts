@@ -71,15 +71,22 @@ const bench = (side: HandSide) => {
     return true;
   };
   const fromShoulder = () => dist(world.hands[side].wrist.p, S);
-  /** The pointer to the thing, the button held `ticks` ticks on it, let go, the hand left to come away. */
-  const press = (id: string, ticks = 150) => {
-    // the pointer comes to the thing, and again to where it then lies: an idle hand that follows the pointer may
-    // nudge a thing near the seat on its way in (MEASURED: the player's own glass, with the flag on or off)
+  /** The pointer to the thing, and again to where it then lies; false when it is not in the frame from the seat. */
+  const aim = (id: string): boolean => {
+    // an idle hand that follows the pointer may nudge a thing near the seat on its way in (MEASURED: the player's
+    // own glass, with the flag on or off), so the pointer is put on the thing three times
     let aimed = true;
     for (const seconds of [0.3, 0.15, 0.1]) {
       aimed = to(tablePort.shape(world, id)!.p, seconds) && aimed;
       engine.step(12);
     }
+    return aimed;
+  };
+  /** The pointer to the thing, the button held `ticks` ticks on it, let go, the hand left to come away. */
+  const press = (id: string, ticks = 150) => {
+    // the pointer comes to the thing, and again to where it then lies: an idle hand that follows the pointer may
+    // nudge a thing near the seat on its way in (MEASURED: the player's own glass, with the flag on or off)
+    const aimed = aim(id);
     const lay = [...tablePort.shape(world, id)!.p] as Vec3;
     const graspM = dist(
       graspPose(side, config, tablePort.shape(world, id)!).p,
@@ -91,12 +98,17 @@ const bench = (side: HandSide) => {
     for (let i = 0; i < ticks; i++) {
       engine.step(1);
       farthestM = Math.max(farthestM, fromShoulder());
-      if (world.hands[side].holds === id) took = true;
+      // the keys may go to the other hand
+      if (world.hands.left.holds === id || world.hands.right.holds === id)
+        took = true;
     }
     mouse.push(world.tick, { type: "up" });
     for (
       let i = 0;
-      i < 400 && (i < 30 || world.hands[side].holds !== null);
+      i < 400 &&
+      (i < 30 ||
+        world.hands.left.holds !== null ||
+        world.hands.right.holds !== null);
       i++
     ) {
       engine.step(1);
@@ -111,10 +123,10 @@ const bench = (side: HandSide) => {
       farthestM,
       took,
       movedMm: after ? dist(after.p, lay) * 1000 : Number.NaN,
-      holdsAfter: world.hands[side].holds,
+      holdsAfter: world.hands.left.holds ?? world.hands.right.holds,
     };
   };
-  return { engine, world, mouse, press, S };
+  return { engine, world, mouse, press, aim, S };
 };
 
 /** One of each kind of thing at each place: the 52 cards of the deck lie on one spot, a pile's stacks on two. */
@@ -235,6 +247,60 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
           expect(r.holdsAfter, `${say}: the hand is empty after`).toBeNull();
         }
       }
+    },
+    LONG,
+  );
+
+  it(
+    "the keys go to the hand nearer them when it is free, and to the hand the mouse is on when it is not (ruling B1275, 5)",
+    () => {
+      HOVER.onArm = true;
+      // the mouse on the right hand, the left free: the left is the nearer, becomes the mouse's hand and takes them
+      const free = bench("right");
+      const keysOf = (w: typeof free.world) =>
+        tablePort.all(w).find((s) => s.kind === "keys")!;
+      const from = (side: HandSide, w: typeof free.world) =>
+        dist(graspPose(side, config, keysOf(w)).p, shoulderOf(side, config));
+      expect(from("left", free.world)).toBeLessThan(from("right", free.world));
+      const keysId = keysOf(free.world).id;
+      free.aim(keysId);
+      free.mouse.push(free.world.tick, { type: "down" });
+      for (let i = 0; i < 300 && free.world.hands.left.holds !== keysId; i++)
+        free.engine.step(1);
+      expect(free.mouse.active()).toBe("left");
+      expect(free.world.hands.left.holds).toBe(keysId);
+      expect(free.world.hands.right.holds).toBeNull();
+
+      // the left hand holding one of the player's stacks, the mouse back on the right: the right takes them as before
+      const busy = bench("left");
+      const stack = tablePort.playerMoney(busy.world)[0].id;
+      busy.aim(stack);
+      busy.mouse.push(busy.world.tick, { type: "down" });
+      for (let i = 0; i < 300 && busy.world.hands.left.holds !== stack; i++)
+        busy.engine.step(1);
+      expect(busy.world.hands.left.holds).toBe(stack);
+      busy.mouse.push(busy.world.tick, {
+        type: "key",
+        code: switchCode,
+        down: true,
+      });
+      busy.engine.step(3);
+      busy.mouse.push(busy.world.tick, {
+        type: "key",
+        code: switchCode,
+        down: false,
+      });
+      busy.mouse.push(busy.world.tick, { type: "up" });
+      busy.engine.step(30);
+      expect(busy.mouse.active()).toBe("right");
+      expect(busy.world.hands.left.holds).toBe(stack);
+      busy.aim(keysOf(busy.world).id);
+      busy.mouse.push(busy.world.tick, { type: "down" });
+      for (let i = 0; i < 300 && busy.world.hands.right.holds !== keysId; i++)
+        busy.engine.step(1);
+      expect(busy.mouse.active()).toBe("right");
+      expect(busy.world.hands.right.holds).toBe(keysId);
+      expect(busy.world.hands.left.holds).toBe(stack);
     },
     LONG,
   );

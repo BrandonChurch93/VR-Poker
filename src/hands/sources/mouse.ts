@@ -467,6 +467,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         return;
       }
       const shape = pointed(world, side);
+      // THE KEYS GO TO THE HAND NEARER THEM (ruling B1275, 5): they lie at the player's left (x -0.39), 0.70 m from
+      // the left shoulder and 0.88 m from the right. When the other hand is the nearer and is free, it becomes the
+      // hand the mouse moves and takes them; when it holds a thing, shows the watch or is on a line, the hand the
+      // mouse is on takes them as before.
+      if (shape?.kind === "keys") {
+        const o = other(side);
+        const from = (x: HandSide) => dist(graspPose(x, c, shape).p, shoulderOf(x, c));
+        if (!s.watchUp && s[o].holds === null && s[o].mode === "free" && s[o].line.length === 0 && s[o].follow === 0 && from(o) < from(side)) {
+          s.active = o;
+          grab(world, o, shape);
+          return;
+        }
+      }
       if (!shape) s.looking = true;
       // past the arm's length the hand is not sent (B1275, 1): it stays on its arm, toward the pointer
       else if (!HOVER.onArm || pressReachesAsNow(port, world, shape, side) || dist(graspPose(side, c, shape).p, shoulderOf(side, c)) <= ARM_FULL_M) grab(world, side, shape);
