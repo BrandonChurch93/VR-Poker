@@ -1,0 +1,136 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/eye_disc.py",
+ "read": "donnie-head.rough.glb",
+ "readSha256": "4bf0c123beb99ac41a54bb2127552e96a7508a2d772dbeb8949c35d18893d622",
+ "wrote": "/tmp/jaw/e1.rough.glb",
+ "sha256": "2c1430555d6caf3097a04b486ed987d763c908005464dd4b9c7f58373d83d7b2",
+ "bytes": 3417644,
+ "pupilShareOfTheRim": 0.5,
+ "edgeDeg": 0.8,
+ "eyes": {
+  "eyeball_L": {
+   "points": [
+    110,
+    110
+   ],
+   "triangles": [
+    216,
+    216
+   ],
+   "ringsDegWere": [
+    0.0,
+    19.6,
+    20.8,
+    21.4,
+    22.9,
+    23.6,
+    24.9,
+    36.0
+   ],
+   "ringsTakenOutDeg": [
+    21.4,
+    150.0
+   ],
+   "theirCost": [
+    0.00755,
+    0.01
+   ],
+   "rimDeg": 22.28,
+   "pupilEdgeDeg": 10.93,
+   "newRingsDeg": [
+    10.53,
+    11.33
+   ],
+   "segments": 12,
+   "discWasLinear": [
+    0.0482,
+    0.0116,
+    0.0231
+   ],
+   "discWasLab": [
+    15.6,
+    18.57,
+    -1.83
+   ],
+   "irisLinear": [
+    0.078,
+    0.0325,
+    0.03
+   ],
+   "irisLabOfThePlainColour": [
+    24.32,
+    12.55,
+    6.61
+   ],
+   "pupilLinear": [
+    0.004,
+    0.003,
+    0.003
+   ],
+   "trianglesTurnedToFaceOut": 12,
+   "pointsRecoloured": 49
+  },
+  "eyeball_R": {
+   "points": [
+    110,
+    110
+   ],
+   "triangles": [
+    216,
+    216
+   ],
+   "ringsDegWere": [
+    0.0,
+    18.7,
+    20.1,
+    21.2,
+    22.6,
+    23.8,
+    25.7,
+    36.0
+   ],
+   "ringsTakenOutDeg": [
+    21.2,
+    150.0
+   ],
+   "theirCost": [
+    0.01,
+    0.02062
+   ],
+   "rimDeg": 22.32,
+   "pupilEdgeDeg": 10.95,
+   "newRingsDeg": [
+    10.55,
+    11.35
+   ],
+   "segments": 12,
+   "discWasLinear": [
+    0.0545,
+    0.013,
+    0.0252
+   ],
+   "discWasLab": [
+    16.84,
+    19.32,
+    -1.37
+   ],
+   "irisLinear": [
+    0.078,
+    0.0325,
+    0.03
+   ],
+   "irisLabOfThePlainColour": [
+    24.32,
+    12.55,
+    6.61
+   ],
+   "pupilLinear": [
+    0.004,
+    0.003,
+    0.003
+   ],
+   "trianglesTurnedToFaceOut": 12,
+   "pointsRecoloured": 49
+  }
+ }
+}

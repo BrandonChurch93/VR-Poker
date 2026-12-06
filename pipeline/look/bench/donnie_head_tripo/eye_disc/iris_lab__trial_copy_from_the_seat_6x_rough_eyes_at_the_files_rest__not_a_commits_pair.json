@@ -1,0 +1,150 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/iris_lab.py",
+ "rows": [
+  {
+   "name": "before_disc",
+   "picture": "/tmp/jaw/E2/before.rough.eyesAtRest.png",
+   "discPx": [
+    430.0,
+    438.0,
+    6.0
+   ],
+   "sharesOfTheRadiusRead": [
+    0.0,
+    1.0
+   ],
+   "pxRead": 112,
+   "medianRgb255": [
+    11.5,
+    5.0,
+    3.0
+   ],
+   "labOfTheMedianColour": [
+    1.71,
+    1.44,
+    1.36
+   ],
+   "medianOfEachOfLab": [
+    1.71,
+    1.58,
+    1.31
+   ]
+  },
+  {
+   "name": "after_disc",
+   "picture": "/tmp/jaw/E2/after.rough.eyesAtRest.png",
+   "discPx": [
+    430.0,
+    438.0,
+    6.0
+   ],
+   "sharesOfTheRadiusRead": [
+    0.0,
+    1.0
+   ],
+   "pxRead": 112,
+   "medianRgb255": [
+    15.0,
+    7.0,
+    4.0
+   ],
+   "labOfTheMedianColour": [
+    2.37,
+    1.87,
+    1.94
+   ],
+   "medianOfEachOfLab": [
+    2.37,
+    1.95,
+    1.94
+   ]
+  },
+  {
+   "name": "before_white",
+   "picture": "/tmp/jaw/E2/before.rough.eyesAtRest.png",
+   "discPx": [
+    475.0,
+    415.0,
+    6.0
+   ],
+   "sharesOfTheRadiusRead": [
+    0.0,
+    1.0
+   ],
+   "pxRead": 112,
+   "medianRgb255": [
+    104.5,
+    73.0,
+    55.0
+   ],
+   "labOfTheMedianColour": [
+    34.01,
+    10.96,
+    16.1
+   ],
+   "medianOfEachOfLab": [
+    34.08,
+    10.91,
+    16.1
+   ]
+  },
+  {
+   "name": "after_white",
+   "picture": "/tmp/jaw/E2/after.rough.eyesAtRest.png",
+   "discPx": [
+    475.0,
+    415.0,
+    6.0
+   ],
+   "sharesOfTheRadiusRead": [
+    0.0,
+    1.0
+   ],
+   "pxRead": 112,
+   "medianRgb255": [
+    104.5,
+    73.0,
+    55.0
+   ],
+   "labOfTheMedianColour": [
+    34.01,
+    10.96,
+    16.1
+   ],
+   "medianOfEachOfLab": [
+    34.08,
+    10.91,
+    16.1
+   ]
+  },
+  {
+   "name": "F3_white_left",
+   "picture": "/tmp/ref/F3.png",
+   "discPx": [
+    497.0,
+    366.0,
+    3.0
+   ],
+   "sharesOfTheRadiusRead": [
+    0.0,
+    1.0
+   ],
+   "pxRead": 32,
+   "medianRgb255": [
+    207.5,
+    187.5,
+    175.0
+   ],
+   "labOfTheMedianColour": [
+    77.39,
+    5.03,
+    8.9
+   ],
+   "medianOfEachOfLab": [
+    77.39,
+    5.03,
+    8.8
+   ]
+  }
+ ]
+}
