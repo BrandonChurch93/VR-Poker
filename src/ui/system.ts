@@ -546,7 +546,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             (mSal.action === "deal" && mSal.actionUntil - tick <= 15);
           for (const m of MEN) {
             const st = world.men[m];
-            if (st.action !== "idle") {
+            if (st.action !== "idle" && st.action !== "play with his chain") {
               const limit = tick + MIN_HOLD_TICKS;
               for (let ft = tick + 3; ft <= limit; ft += 3) {
                 extra.push(headBox({ ...world, tick: ft }, m, c));
