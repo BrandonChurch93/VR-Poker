@@ -40,7 +40,7 @@ const makeFakeMan = (): BuiltDonnie => {
     sips: new Map(),
     clips: new Map(),
     bones: [],
-    stepped: true,
+    stepped: false,
     drawAt,
     pose: vi.fn(),
     showNow: vi.fn(),

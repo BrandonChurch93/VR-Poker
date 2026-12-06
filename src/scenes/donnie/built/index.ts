@@ -38,7 +38,7 @@ export interface BuiltDonnieState {
 const state: BuiltDonnieState = { drawn: "not built yet", why: "", man: null };
 export const builtDonnieState = (): Readonly<BuiltDonnieState> => state;
 
-let stepped = true;
+let stepped = false;
 export const setDonnieStepped = (on: boolean): void => {
   stepped = on;
 };
