@@ -103,12 +103,18 @@ describe("the seated frame on the rough tier: the table's lamp's pass and the fr
     expect(r.frame).toBeLessThanOrEqual(100);
   }, 180000);
 
-  it("with both asked off the lamp's pass is over 8 and the frame over 100: what the change takes away", async () => {
+  // What the change takes away is held as a difference, not as a total: the frame's total moves with every
+  // builder's shapes. MEASURED with the heads of the join 4a1e7ed3: 92 draws as it stands and 105 with both asked
+  // off; with Brandon's heads (agent/tripo-heads-in-game ac647ab8, which draw 5 fewer): 87 and 100. The table's
+  // lamp's pass 6 and 19 on both: 13 draws.
+  it("with both asked off the lamp's pass is over 8 and the frame draws that many more: what the change takes away", async () => {
+    const now = await asItStands();
     const r = await counted({ tableOneCaster: "0", tableRestNoShadow: "none" });
-    console.log(`MEASURED rough, both asked off: the frame ${r.frame} draws; the table ${r.tableMain} in the main pass and ${r.tableLamp} in the lamp's pass`);
+    console.log(`MEASURED rough, both asked off: the frame ${r.frame} draws (as it stands ${now.frame}); the table ${r.tableMain} in the main pass and ${r.tableLamp} in the lamp's pass (as it stands ${now.tableLamp})`);
     expect(r.caster).toBe(false);
     expect(r.tableLamp).toBeGreaterThan(8);
-    expect(r.frame).toBeGreaterThan(100);
+    expect(r.tableMain).toBe(now.tableMain);
+    expect(r.frame - now.frame).toBe(r.tableLamp - now.tableLamp);
   }, 180000);
 });
 
