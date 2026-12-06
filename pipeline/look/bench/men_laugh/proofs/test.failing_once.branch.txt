@@ -1,0 +1,8 @@
+MEASURED laughbeats.json (the faces of the heads' merge 22, bf79c0dd (agent/tripo-heads-in-game), Dec 6, 2026): 8 rows the same as this tree's face files, 14 passed over:
+MEASURED the rule alone: 18 rows with a sound, 576 cases (8 lengths of a run x 4 places of the step), 0 off their bar; from the first to the last tick of the laugh 25 to 507 ticks
+MEASURED in the puppet: 4 rows said (D1.r01 Sal null-null; D1.r03 Sal null-null; D2.10 Sal 5-100; D2.78 Donnie 5-116), 3 off their bar; 18 passed over, this tree has no sound of theirs: F1.01, F1.02, F1.03, F1.04, F1.05, F1.31, F1.32, F1.33, F1.34, F1.35, D2.106, B2.r01, D2.r02, G5.r01, B6.r01, D1.r02, C10.r01, D2.38
+     ✓ the table of beats is what this tree's face files give 5ms
+     ✓ by the rule alone every row with a sound meets its bar, on every place of the step and every length of a run 9ms
+     × in the puppet every row this tree has the sound of meets its bar, said to an idle man 4747ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 2 passed (3)
