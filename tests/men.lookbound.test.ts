@@ -38,7 +38,7 @@ import type { ManName } from "../src/game/events";
 import { headOf } from "../src/faces/head";
 import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
 import { heldLookPoint, LOOK_BOUND_DEGREES, roundOf } from "../src/scenes/men/lookbound";
-import { SIP_EASE_PLUS, sipShareAt, sipSharePlusAt, type SipRow } from "../src/scenes/men/sip";
+import { SIP_EASE_PLUS, SIP_EASE_STEPS, SIP_EASE_STEPS_OF, sipShareAt, sipSharePlusAt, type SipRow } from "../src/scenes/men/sip";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { CHARACTERS } from "../src/scenes/sal/puppet/api";
 import { frameOf } from "../src/scenes/sal/puppet/pose";
@@ -199,8 +199,10 @@ const readMan = async (who: Man, tier: Tier): Promise<Read> => {
         const step = Math.abs(now - was);
         // Inside the sip's own taking-off of the look's turn: the common share, or the man's own share on the
         // plus side (the constant his drawer calls), differs from the step before (the lead's B1786 (2)).
-        const share = (x: number): number => (x < 0 || x >= row.steps ? 0 : sipShareAt(row, x));
-        const plus = (x: number): number => (x < 0 || x >= row.steps ? 0 : sipSharePlusAt(row, x, SIP_EASE_PLUS[who]));
+        // Each share with the man's own count of steps where he has one (SIP_EASE_STEPS_OF, the lead's B1750 (1)).
+        const n = SIP_EASE_STEPS_OF[who] ?? SIP_EASE_STEPS;
+        const share = (x: number): number => (x < 0 || x >= row.steps ? 0 : sipShareAt(row, x, n));
+        const plus = (x: number): number => (x < 0 || x >= row.steps ? 0 : sipSharePlusAt(row, x, SIP_EASE_PLUS[who], n));
         const inEase = share(st) !== share(st - 1) || plus(st) !== plus(st - 1);
         lo = Math.min(lo, now); hi = Math.max(hi, now);
         const where = `${who} ${tier}, ${name}, ${short} step ${st}: ${was.toFixed(2)} to ${now.toFixed(2)} degrees`;
@@ -234,13 +236,23 @@ describe("the row of the holds' builder's reader: a look at a point behind him, 
 });
 
 describe("each man's own ease on the plus side, pinned (the lead's B1786 (2))", () => {
-  it("Vince: 8 drawn steps ending 2 before the grab; Donnie: no value of his own, the common share", () => {
+  // DONNIE'S PIN MOVED, Dec 6, 2026 (the lead's B1750 (1), B1780 (2)): he had no value of his own; on his longer
+  // sips (the reach on 11 steps) he has 8 steps that end 3 before the grab and the same after the back, and his
+  // own count of 16 for the minus side (each clip eases over the steps it has). The bar of 3 degrees does not move.
+  it("Vince: 8 drawn steps ending 2 before the grab; Donnie: 8 ending 3 before it and 3 after the back, his minus side over the steps the reach has", () => {
     expect(SIP_EASE_PLUS.Vince).toEqual({ steps: 8, before: 2 });
-    expect(SIP_EASE_PLUS.Donnie).toBeUndefined();
+    expect(SIP_EASE_PLUS.Donnie).toEqual({ steps: 8, before: 3, after: 3 });
+    expect(SIP_EASE_STEPS_OF.Donnie).toBe(16);
+    expect(SIP_EASE_STEPS_OF.Vince).toBeUndefined();
     // The steps of a sip with its grab on step 12 (Vince's two) on which each share differs from the step before.
     const row = { grab: 12, back: 39, steps: 51 } as unknown as SipRow;
     const moving = (f: (x: number) => number): number[] => Array.from({ length: 13 }, (_, x) => x).filter((x) => f(x) !== (x === 0 ? 0 : f(x - 1)));
     expect(moving((x) => sipShareAt(row, x))).toEqual([7, 8, 9, 10, 11, 12]);
     expect(moving((x) => sipSharePlusAt(row, x, SIP_EASE_PLUS.Vince))).toEqual([3, 4, 5, 6, 7, 8, 9, 10]);
+    // Donnie's sips grab on step 11: the minus side moves on every step of the reach, the plus side on its first 8.
+    const his = { grab: 11, back: 34, steps: 46 } as unknown as SipRow;
+    const upTo11 = (f: (x: number) => number): number[] => Array.from({ length: 12 }, (_, x) => x).filter((x) => f(x) !== (x === 0 ? 0 : f(x - 1)));
+    expect(upTo11((x) => sipShareAt(his, x, SIP_EASE_STEPS_OF.Donnie))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    expect(upTo11((x) => sipSharePlusAt(his, x, SIP_EASE_PLUS.Donnie, SIP_EASE_STEPS_OF.Donnie))).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
   });
 });

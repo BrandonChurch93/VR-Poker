@@ -5,9 +5,9 @@
     "vince-head.rough.glb": "dcc424bed8f3aa3afce9a5342a4240ca7639b05c3f5edef233e0bdb392a16b88",
     "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
     "vince-head.film.glb": "3f25a38ef8e7ee458b1388b3aa4286f8407e25265fc40137ea7131d002f15648",
-    "donnie-body.rough.glb": "310a80cf95e98a658ccc23af4207eb84416aecfe446a11cb2615e99fe8de175e",
+    "donnie-body.rough.glb": "2d119e354f45ed203e169546ea6303e182a5160699b36765d77dce736b93f962",
     "donnie-head.rough.glb": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a",
-    "donnie-body.film.glb": "dd016221868c4318afe73c55bb82407c913e8b3cc6885c4882cfdbaee887d98c",
+    "donnie-body.film.glb": "3be8d4b58de9e3f8ca0c567d95bcf613477838d0c9f7d7503c8b76f2364f691f",
     "donnie-head.film.glb": "091e628e9d0c2a7183f78a72559ab5ae2fa5b83bb1a9d9ab4dcd0b6c57c13f92"
   },
   "fans": {
@@ -80,7 +80,7 @@
     "Donnie": {
       "rough": {
         "performances": 47,
-        "heldSteps": 975,
+        "heldSteps": 1007,
         "downSteps": 147,
         "at": {
           "name": "donnie.action.idle-at-the-table.1",
@@ -112,7 +112,7 @@
       },
       "film": {
         "performances": 47,
-        "heldSteps": 975,
+        "heldSteps": 1007,
         "downSteps": 147,
         "at": {
           "name": "donnie.action.idle-at-the-table.1",
@@ -269,9 +269,9 @@
   "Donnie": {
     "rough": {
       "donnie.action.sip.1": {
-        "grab": 6,
-        "back": 29,
-        "steps": 36,
+        "grab": 11,
+        "back": 34,
+        "steps": 46,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,
@@ -291,16 +291,16 @@
         "heldStepsInBar": 22,
         "heldSteps": 22,
         "rimToLipsLeastMm": 0,
-        "rimToLipsStep": 16,
+        "rimToLipsStep": 21,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
-        "tiltMostStep": 15,
+        "tiltMostStep": 20,
         "liftMostMm": 417.4
       },
       "donnie.action.sip.2": {
-        "grab": 5,
-        "back": 28,
-        "steps": 34,
+        "grab": 11,
+        "back": 34,
+        "steps": 46,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,
@@ -320,16 +320,16 @@
         "heldStepsInBar": 22,
         "heldSteps": 22,
         "rimToLipsLeastMm": 0,
-        "rimToLipsStep": 15,
+        "rimToLipsStep": 21,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
-        "tiltMostStep": 14,
+        "tiltMostStep": 20,
         "liftMostMm": 417.4
       },
       "donnie.action.sip.3": {
-        "grab": 6,
-        "back": 31,
-        "steps": 38,
+        "grab": 11,
+        "back": 36,
+        "steps": 48,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,
@@ -349,18 +349,18 @@
         "heldStepsInBar": 24,
         "heldSteps": 24,
         "rimToLipsLeastMm": 0,
-        "rimToLipsStep": 17,
+        "rimToLipsStep": 22,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
-        "tiltMostStep": 18,
+        "tiltMostStep": 23,
         "liftMostMm": 417.4
       }
     },
     "film": {
       "donnie.action.sip.1": {
-        "grab": 6,
-        "back": 29,
-        "steps": 36,
+        "grab": 11,
+        "back": 34,
+        "steps": 46,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,
@@ -380,16 +380,16 @@
         "heldStepsInBar": 22,
         "heldSteps": 22,
         "rimToLipsLeastMm": 0.1,
-        "rimToLipsStep": 15,
+        "rimToLipsStep": 20,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
-        "tiltMostStep": 15,
+        "tiltMostStep": 20,
         "liftMostMm": 417.7
       },
       "donnie.action.sip.2": {
-        "grab": 5,
-        "back": 28,
-        "steps": 34,
+        "grab": 11,
+        "back": 34,
+        "steps": 46,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,
@@ -409,16 +409,16 @@
         "heldStepsInBar": 22,
         "heldSteps": 22,
         "rimToLipsLeastMm": 0.1,
-        "rimToLipsStep": 14,
+        "rimToLipsStep": 20,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
-        "tiltMostStep": 14,
+        "tiltMostStep": 20,
         "liftMostMm": 417.7
       },
       "donnie.action.sip.3": {
-        "grab": 6,
-        "back": 31,
-        "steps": 38,
+        "grab": 11,
+        "back": 36,
+        "steps": 48,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,
@@ -438,10 +438,10 @@
         "heldStepsInBar": 24,
         "heldSteps": 24,
         "rimToLipsLeastMm": 0.1,
-        "rimToLipsStep": 17,
+        "rimToLipsStep": 22,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
-        "tiltMostStep": 17,
+        "tiltMostStep": 22,
         "liftMostMm": 417.7
       }
     }
