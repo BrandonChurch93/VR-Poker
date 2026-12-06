@@ -1309,3 +1309,12 @@ No code changed, no picture drawn.
   player_left cannot. Said to the lead with the way that would do it (a second field the shop writes each tick).
 - A CLOCK ERROR of mine: the mails I marked 1:31 AM and 1:44 AM MT were sent at about 1:16 and 1:29 AM MT by
   the machine's clock (date -u read 08:29:39 after the second).
+- B1378 (1:29 AM MT) and B1379 (1:31 AM MT) received. B1379 changes the way: the shop writes world.shop.held on
+  every tick (uid, item, stacks); the game gives back itself, inside the leave before player_left is said and
+  inside every other end before night_ended is said; no new kind of happening; one added field on player_left and
+  on night_ended; the field world.shop.givenBack is not made.
+- THE FAILING TEST, written first (tests/shop.heldback.test.ts, on a local branch, not pushed until its code
+  passes): MEASURED red on the tree of 416f9a20 with that file alone added: 9 failed, 1 passed of 10. The rows:
+  row B (player_left 10, night_ended 10, card and game 10 from the leave's tick, the held list, Sal's line),
+  the page's night (player_left 200), row A unchanged, five rows of the game alone told by hand, and a storm of
+  10,000 hands with a made-up shop that holds prices.
