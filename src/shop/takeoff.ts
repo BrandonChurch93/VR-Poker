@@ -39,6 +39,11 @@
 //   + touchTicks  Sal's hand is on the thing. Before this tick the player's hands may take the thing: on the tick
 //                 it is held, or is no longer on the table, the field goes to null and no thing is named again
 //                 for againAfterTicks. From this tick on the thing is Sal's.
+//                 CALLED OFF (the lead's B1470, 2a): before this tick, on the first tick the cap has room for the
+//                 order with the named thing still standing (the head turned and the floor can send an order
+//                 away), the field goes to null and the order may begin on that tick: a thing does not leave for
+//                 nothing. MEASURED before the rule on the night of eight: the lighter named on the tick the head
+//                 began to turn, the floor then sent the whiskey bottle away, and the lighter left all the same.
 //   + liftTicks   the thing does not move before this.
 //   + awayTicks   the thing is out of the room (the table's row says "away").
 //   + restTicks   Sal's hand is at rest. The field goes to null on this tick if the thing is away, and the order
@@ -117,6 +122,11 @@ export interface TakeOffAsk<T extends TakeOffThing = TakeOffThing> {
   readonly list: readonly T[] | null;
   /** The table's function, or null while there is none: then nothing is ever named. */
   readonly mayTakeOff: MayTakeOff<T> | null;
+  /**
+   * While a thing is named and Sal has not touched it: the cap, asked on this tick for the first order with the
+   * named thing still standing, no longer waits (B1470, 2a). True: the naming is called off. Not given: false.
+   */
+  readonly roomWithoutIt?: boolean;
 }
 
 const orderNumber = (uid: unknown): number => {
@@ -179,7 +189,7 @@ export const takeOffsNeeded = <T extends TakeOffThing>(things: readonly T[], cap
   takeOffSet(things, cap, capWithout).length;
 
 /** What a tick's step did, for the tests and the counts. */
-export type TakeOffStep = "none" | "named" | "runs" | "taken_by_player" | "order_left" | "done" | "gave_up";
+export type TakeOffStep = "none" | "named" | "runs" | "taken_by_player" | "order_left" | "called_off" | "done" | "gave_up";
 
 /**
  * One tick of the take-off. Called before the serve's step of the same tick: on the tick the field goes to null
@@ -205,6 +215,11 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
       if (!ask.first || ask.first.orderId !== state.forOrder) {
         end();
         return "order_left";
+      }
+      // The cap has room for the order without this thing (B1470, 2a): it stands, and the order may begin now.
+      if (ask.roomWithoutIt === true) {
+        end();
+        return "called_off";
       }
       return "runs";
     }

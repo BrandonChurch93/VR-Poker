@@ -316,7 +316,7 @@ for (const seed of NIGHTS.seeds) {
     if (row && row.servedTick !== null) continue;
     line.takenOffForUnserved.push(`seed ${seed} ${l.thing} taken off by tick ${l.tick} for ${row ? `${row.item} (in the queue from tick ${row.pressedTick})` : `order ${l.orderId}`}: ${!row ? "no such order seen" : row.left === null ? `still in the queue ("${row.lastPhase}") on the night's last tick ${tick}` : row.byGuard ? `dropped by the guard on tick ${row.left.tick}` : `gone from "${row.left.from}" on tick ${row.left.tick}${row.left.nightOver ? ", the night over" : ""}${row.left.events.length ? ` with ${row.left.events.join(", ")}` : ""}, the player's dollars ${row.left.playerDollars} against ${row.left.priceDollars}`}${row && row.afterTakeOff ? `; first in line and not begun from tick ${row.afterTakeOff.fromTick} for ${row.afterTakeOff.ticks} ticks (Sal dealing ${row.afterTakeOff.dealing}, a level-1 line ${row.afterTakeOff.talk}, neither ${row.afterTakeOff.none}), the player's dollars ${row.afterTakeOff.dollarsFirst} at first and ${row.afterTakeOff.dollarsLeast} at least (tick ${row.afterTakeOff.dollarsLeastTick})` : ""}${row && row.namings.length ? `; named ${row.namings.map((n) => `${n.thing} on tick ${n.tick} with the player's dollars ${n.dollars} (stage ${n.stage})`).join(", ")}` : ""}`);
   }
-  const takeOff = { named: log.filter((l) => l.did === "named").length, done: log.filter((l) => l.did === "done").length, takenByPlayer: log.filter((l) => l.did === "taken_by_player").length, gaveUp: log.filter((l) => l.did === "gave_up").length, orderLeft: log.filter((l) => l.did === "order_left").length, each: log.map((l) => `seed ${seed} ${l.did} ${l.thing} on tick ${l.tick - night.startTick} for ${l.orderId}`) };
+  const takeOff = { named: log.filter((l) => l.did === "named").length, done: log.filter((l) => l.did === "done").length, takenByPlayer: log.filter((l) => l.did === "taken_by_player").length, calledOff: log.filter((l) => l.did === "called_off").length, gaveUp: log.filter((l) => l.did === "gave_up").length, orderLeft: log.filter((l) => l.did === "order_left").length, each: log.map((l) => `seed ${seed} ${l.did} ${l.thing} on tick ${l.tick - night.startTick} for ${l.orderId}`) };
   nights.push({ leaving: [...leaving.values()], line, leftInPicture, leftInCapView, cameWithNoServe, takeOff, seed, ticks: tick, over: world.game.over, presses, orders: [...orders.values()], mostStanding, mostByFloor, headYawMoved: +headYawMoved.toFixed(1), refusedSpends, named, namedThings, nearestNamedDegrees: nearestNamed === null ? null : +(nearestNamed as number).toFixed(1) });
 }
 
@@ -337,7 +337,7 @@ const summary = {
   },
   takeOffs: {
     named: nights.reduce((a, n) => a + n.takeOff.named, 0), done: nights.reduce((a, n) => a + n.takeOff.done, 0), takenByPlayer: nights.reduce((a, n) => a + n.takeOff.takenByPlayer, 0),
-    gaveUp: nights.reduce((a, n) => a + n.takeOff.gaveUp, 0), orderLeft: nights.reduce((a, n) => a + n.takeOff.orderLeft, 0), aNight: nights.map((n) => n.takeOff.named),
+    calledOff: nights.reduce((a, n) => a + n.takeOff.calledOff, 0), gaveUp: nights.reduce((a, n) => a + n.takeOff.gaveUp, 0), orderLeft: nights.reduce((a, n) => a + n.takeOff.orderLeft, 0), aNight: nights.map((n) => n.takeOff.named),
   },
   leaving: ((rows: LeavingRow[]) => ({
     what: "every thing of an order named to go, its angle from straight ahead of the head read on every tick from the naming to the tick it stands in the room no more (B993, 2)",

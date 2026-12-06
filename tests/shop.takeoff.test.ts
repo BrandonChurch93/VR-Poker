@@ -219,7 +219,7 @@ describe("the take-off (B930, 2): the rule", () => {
     }
   });
 
-  it(`it runs its own length: the gate shutting, a serve's flag or the cap's answer changes nothing once a thing is named; the field is null on the first tick from ${REST} on which the thing is away, not at ${AWAY}; an order that left the queue before the touch ends it`, () => {
+  it(`it runs its own length: the gate shutting, a serve's flag or the cap's answer when no room is said changes nothing once a thing is named; the field is null on the first tick from ${REST} on which the thing is away, not at ${AWAY}; an order that left the queue before the touch ends it`, () => {
     const s = createTakeOffState();
     stepTakeOff(s, ask(700));
     const awayList = eightRows().map((r) => (r.id === "bought.1" ? { ...r, where: "away" } : r));
@@ -248,6 +248,38 @@ describe("the take-off (B930, 2): the rule", () => {
     stepTakeOff(p, ask(700));
     expect(stepTakeOff(p, ask(700 + TOUCH, { first: null }))).toBe("runs");
     expect(p.field).toEqual({ thing: "bought.1", since: 700 });
+  });
+
+  // B1470 (2a): a thing does not leave for nothing. MEASURED before this rule on the night of eight (tests/
+  // shop.takeoff-table.test.ts, case 1): the lighter was named on the tick the head began to turn away, the cap then
+  // had room by the floor with the lighter still standing, and the lighter left all the same: 7 things stood.
+  it(`before the touch the naming is called off on the tick the cap makes room without the thing: the field is null, the order may begin on that tick, nothing is held back; from the touch (${TOUCH}) on the thing is Sal's and the cap changes nothing`, () => {
+    for (const age of [1, 20, TOUCH - 1]) {
+      const s = createTakeOffState();
+      expect(stepTakeOff(s, ask(700))).toBe("named");
+      for (let t = 701; t < 700 + age; t++) expect(stepTakeOff(s, ask(t, { roomWithoutIt: false })), `tick ${t}`).toBe("runs");
+      expect(stepTakeOff(s, ask(700 + age, { roomWithoutIt: true })), `age ${age}`).toBe("called_off");
+      expect(s.field).toBeNull();
+      expect(s.forOrder).toBeNull();
+      expect(s.notBefore).toBe(0);
+      expect(s.gaveUpFor).toBeNull();
+      // the room gone again and the order still first and waiting: a thing is named again, the same oldest one
+      expect(stepTakeOff(s, ask(700 + age + 1))).toBe("named");
+      expect(s.field).toEqual({ thing: "bought.1", since: 700 + age + 1 });
+    }
+    for (const age of [TOUCH, TOUCH + 1, LIFT, AWAY - 1]) {
+      const s = createTakeOffState();
+      stepTakeOff(s, ask(700));
+      expect(stepTakeOff(s, ask(700 + age, { roomWithoutIt: true })), `age ${age}`).toBe("runs");
+      expect(s.field).toEqual({ thing: "bought.1", since: 700 });
+    }
+    // the player's hand on it and the order's leaving are read before the cap, as they were
+    const h = createTakeOffState();
+    stepTakeOff(h, ask(700));
+    expect(stepTakeOff(h, ask(710, { roomWithoutIt: true, list: eightRows().map((r) => (r.id === "bought.1" ? { ...r, heldBy: "R" } : r)) }))).toBe("taken_by_player");
+    const o = createTakeOffState();
+    stepTakeOff(o, ask(700));
+    expect(stepTakeOff(o, ask(710, { roomWithoutIt: true, first: null }))).toBe("order_left");
   });
 
   it(`a thing that still stands at ${GIVE_UP} ticks: the field is null on that tick, nothing more is named for that order, and a later order is served the rule again`, () => {
