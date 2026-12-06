@@ -1877,3 +1877,97 @@ Free disk 2643 MB. Heads' hash drawn from: no picture drawn in this stretch; the
   bought things' shapes drawn 22 without the shape, 2 with it (8,513 corners, 7,254 triangles in the one shape; it was
   8 with it). Every pixel UNKNOWN: the draws wait for the read to leave the machine.
 - B1549 (3): the one-line trace waits for the read's end, as ordered.
+
+## 8:18 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+- Free disk: 1617 MB (MEASURED, df).
+- Heads: the draws below come from scratch merges holding the heads' bf79c0dd (merge 22); no man's head is in any of them
+  (the seat's view of the table's top, no man in the room).
+- NO MONEY (B1537 (3)) is on this branch as merge c54bb925 (pushed 15:10:02 UTC), named to the joiner. MEASURED, tree
+  clean, 0 skipped, 0 expected failures: on d837af4e (1c20e30c + next12 1448b445 + seed 3's pin patch) tsc 0; three
+  whole-night files 23 of 23, 127.31 s; tests/talk* 168 of 168, 329.17 s; the shop's 53 files 627 of 627, 277.71 s;
+  men.rowswhole, men.cuts, table.takeoff, table.tier-and-engine, scene.sal.serve, scene.sal.joined 83 of 83, 228.02 s.
+  On df204993 (+ the heads' bf79c0dd): tsc 0; 23 of 23, 126.54 s; 168 of 168, 329.37 s; 627 of 627, 246.45 s; 83 of 83,
+  226.89 s. NOT read on the join's next13.
+- Step B, first form (one sheet of 640 x 768, the pictures side by side, each edge repeated 32 texels; local commit
+  91cc8fff, never pushed). Drawn from scratch b0ff8e9d (91cc8fff + next12 + pin + heads' bf79c0dd), rough tier, from the
+  seat, 21 things at rest, the one shape against the things drawn by themselves. MEASURED, the bar of B1427 (3) NOT MET:
+  lamp on 428 pixels differ, largest 24 levels, 306 over 6; lamp out 419 pixels differ, largest 4 levels, 0 over 6. All
+  lie on a one-pixel line around the three labels seen (box 357..654 x 409..547). Cause, READ: at a label's edge pixel
+  the uv run outside 0..1; a picture alone repeats each smaller copy's own edge texel, the sheet's margin repeats the
+  full-size edge column, so the smaller copies differ there. MEASURED beside it: the die's join of one changes 0 pixels
+  in both lamps ("off" with Step B against "off" before it, drawn from df204993).
+- Step B, second form (local commit 9c8305fa, NOT PUSHED): no sheet; the labels in one array of pictures (4 layers of
+  256 x 160), the die's faces a picture of 384 x 256, each a copy of the picture's own texels with its own edges; the
+  thing's uv untouched; a number at each corner says which picture its thing reads. MEASURED on the dev tree alone, no
+  page: tsc 0; tests/shop.onestill 20 of 20, tests/shop.roughthing 10 of 10; shapes 22 to 2 with 21 things at rest
+  (8,513 corners, 7,254 triangles; 2,090 corners of 6 things read a picture). Every pixel UNKNOWN: its rough draws are
+  running from scratch 00bc9bbb (9c8305fa + next12 + pin + heads' bf79c0dd).
+- The one-line trace (B1549 (3)) was sent at 8:10 AM MT. The rows for the ear wait for the sound's commit of G1.02.
+- The 11 unserved orders: by sight MEASURED in tests/shop.nomoney.test.ts (11 of 11); by ear UNKNOWN.
+
+## 8:34 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+- Free disk: 1560 MB (MEASURED, df).
+- Heads: the draws below come from scratch 00bc9bbb, which holds the heads' bf79c0dd (merge 22); no man is in any of them.
+- Step B, second form (local 9c8305fa81b3671a93a1a359962a24fd4c3ab38f, NOT PUSHED). Drawn from scratch
+  00bc9bbb028ae9aff92330fd86aa6ef160536ae8 (9c8305fa + next12 1448b445 + seed 3's pin patch + heads' bf79c0dd), tree
+  clean, the records name the commit with no +changes; rough tier, from the seat, 21 things at rest. MEASURED: the one
+  shape against the things drawn by themselves, lamp on 0 pixels differ, lamp out 0 pixels differ (the two PNGs of each
+  pair have the same sha256: on 2c8343aa…, out 2f4dbf7b…); against the draws from df204993 (before Step B) 0 pixels in
+  both lamps, with the shape and without. The bar of B1427 (3) MET on the rough tier. The page's own count in that
+  draw: the bought things alone 2 draws (the one shape with 21 things, 8,513 corners, 7,254 triangles; the glass's
+  see-through wall).
+- Film tier: UNKNOWN. Its 4 draws were started at 15:21 UTC, two at a time; none has ended.
+- Then: the whole read on 3daaefaa (9c8305fa + next12 + pin) and on 6f7cef88 (+ the heads' tip 511f3457), with nothing
+  beside it; push; naming; proofs in a second commit.
+- The rows for the ear wait for the sound's commit of G1.02; none has come. The 11 orders by ear: UNKNOWN.
+
+## 8:52 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+- Free disk: 1551 MB (MEASURED, df).
+- Heads: the draws come from scratch 00bc9bbb, which holds the heads' bf79c0dd (merge 22); no man is in any of them.
+- Step B, second form (local 9c8305fa, NOT PUSHED): the film tier's draws with the shape asked for ended, lamp on at
+  15:48:28 UTC and lamp out at 15:44:30 UTC (27 and 23 minutes, two at a time); the two without it are running. The
+  film tier's pairs: UNKNOWN until they end. The rough tier's pairs stand as written above (0 pixels in both lamps).
+- Nothing else has run since the last heading. The whole read starts when the draws have left the machine.
+
+## 9:11 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+- Free disk: 1557 MB (MEASURED, df).
+- Heads: the draws come from scratch 00bc9bbb, which holds the heads' bf79c0dd (merge 22); no man is in any of them.
+- Step B, second form (local 9c8305fa, NOT PUSHED): the film tier's pair with the lamp out ended at 16:08:22 UTC; the
+  pair with the lamp on has one draw still running. The numbers of both pairs go under the next heading, read from the
+  files when both are there.
+
+## 9:23 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+Newest whole-read-clean code commit: c54bb9254c1e9600ace3a84157da5318f917f0e6. Free disk MEASURED 1,277 MB (the mail of 9:23 AM MT said 1,540 MB: that number was not read at that minute; a scratch tree for the ear's rows was made since the read of 1,561 MB).
+
+Step B, second form (9c8305fa, not pushed):
+- MEASURED from scratch 00bc9bbb028ae9aff92330fd86aa6ef160536ae8 (9c8305fa + next12 1448b445 + seed 3's pin + the heads' bf79c0dd; tree clean): the one shape against the things drawn by themselves, 21 things at rest, from the seat: rough lamp on 0 px differ, rough lamp out 0 px, film lamp on 0 px, film lamp out 0 px. The two PNGs of each pair have the same sha256. The bar of B1427 (3) (no more than 16 px, none by more than 6 levels) is met on both tiers.
+- MEASURED on rough: the bought things alone 2 draws with the shape, 22 without. Film: the shape is never built (555 draws both ways).
+- Whole read RUNNING on scratch 3daaefaa4f6ed25561e54d7a08eedf326a0dcfce (9c8305fa + next12 + seed 3's pin): tsc 0; the three whole-night files exit 0; tests/talk* exit 0; the shop's files running. Then the same on 2f36d1a7dae9a2818bf5427cf4d76326cf5e5a6b (+ the heads' cd63861b). Counts and times UNKNOWN until read from the logs.
+
+G1.02 plain (the sound's two files as sent at 9:15 AM MT, not yet pushed; in a scratch tree only):
+- MEASURED: tests/shop.nomoney.test.ts 8 of 11 pass, 3 fail, 0 skipped, 0 expected failures. Seed 166: the ball leaves on 18,409, pinned 18,386. Seed 2: the hairspray leaves on 17,536, pinned 17,501. Seed 93: the guard takes the lighter off on 30,431, pinned 30,347. Cause MEASURED by a probe: Sal says G1.02 again 9,000 ticks or more after the first, and the night's ticks shift from there.
+- MEASURED: of the 10 orders lost for dollars, G1.02 begins on none; each lies inside the lockout of a G1.02 begun by a press on a struck Buy.
+- UNKNOWN: which pinned chains of other builders move. Sent to the lead at 9:23 AM MT.
+
+The NO MONEY still: tool written (pipeline/look/bench/shop_tools/nomoney.mjs), not committed, not drawn.
+
+Heads: the draws are from a tree with the heads' bf79c0dd; no man's head is in them. The read's second merge holds cd63861b.
+
+## 9:40 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+Newest whole-read-clean code commit: c54bb9254c1e9600ace3a84157da5318f917f0e6. Free disk MEASURED 1261 MB.
+
+Step B's first whole read did NOT pass, MEASURED on scratch 3daaefaa (9c8305fa + next12 1448b445 + seed 3's pin): tsc 0; the three whole-night files exit 0; tests/talk* exit 0; the shop's files 53 files, 626 of 629 passed, 3 failed, 0 skipped, 0 expected failures, 261.98 s. The three: tests/shop.disposal.test.ts "releases 100% of GPU resources across consecutive rough <-> film rebuilds"; tests/shop.tier-switch.test.ts "disposes 100% of geometries, materials, and canvas textures ..." and "rebuilds cleanly through shopSystem ...". One cause: with all bought the rough scene holds one picture more than the pinned list, shop.things.still.faces (the one shape's picture of the dice's faces). Nothing was pushed. The read on the heads' merge 2f36d1a7 was stopped unread.
+
+Mend, local, not pushed: e7a2f3a1 (tests only: the rough list names that picture; a row added that both of the shape's pictures are let go; reasons in the message). On the dev tree: tsc 0; tests/shop.disposal, shop.tier-switch, shop.onestill, shop.roughthing 40 of 40. The whole read runs again since 9:28 AM MT on scratch a451678e7e82c0f39f9e4a5537faa25172663ab6 (e7a2f3a1 + c54bb925 + next12 + pin), then 9223930e9de86819253eca0e14d8fbce61b39317 (+ the heads' cd63861b): so far tsc 0, three exit 0, talk exit 0.
+
+The NO MONEY still: drawn from scratch 79628b5c (tool 3b61abb3 + next12 + pin + the heads' cd63861b; clean), rough, seed 141, tick 3,970, 3x: the buy card reads "Pink rubber ball, $10, NO MONEY, BACK" (read by eye from the file). The page said on that draw that the fragment shader of prop.cards.mat does not compile (uHeldCardFillYou and uHeldCardFillYouFrom declared twice: src/scenes/table/draw.ts line 386 and src/world/lights.ts line 1114, both next12's files). By the lead's B1608 (6) that still is no proof of the table and is drawn again on a merge that holds next15's lights.ts; it is not committed.
+
+By ear (scratch tree with the sound's two files, not pushed): the 10 orders of the list each leave inside the lockout of a G1.02 (238 to 5,671 ticks after it began) and no line of G1.m02 begins in the 180 ticks after or is coming: MEASURED, 9 rows pass. The other case: no night of one press found (8 seeds, 60,000 ticks each); a night of six presses with no Buy struck (seed 18) has the lighter leave on tick 1,181 with 0 dollars against 10 and no G1.02 before; when G1.02 begins after it is being read with the list read (UNKNOWN at this minute).
+
+Heads: nothing here shows a man's head. The read's second merge holds cd63861b.
