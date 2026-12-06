@@ -61,6 +61,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           what === "keys"
             ? tablePort.all(b.world).find((s) => s.kind === "keys")!.id
             : ownThings(b)[0];
+        const lay = [...tablePort.shape(b.world, id)!.p] as Vec3;
         const by = b.take(id);
         const say = `${id} in the ${by} hand, sent to (${px}, ${pz})`;
         expect(by, `${say}: taken`).not.toBeNull();
@@ -71,10 +72,33 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         ).toBe(true);
         b.step(90);
         b.mouse.push(b.world.tick, { type: "up" });
-        b.step(240);
+        // WHERE IT FIRST LIES STILL (the lead's B1572, 4). The table's 9f6e5ece (B1370, 1) sends his keys that lie
+        // past his line home when game.commitSeconds are over, so 240 ticks after the button's up the keys are
+        // no longer where the stroke sent them. The place is read on the first of three ticks on which the thing
+        // lies still in no hand; the bar of 10 mm is as it was. Where it lies at the end is read after.
+        let rest: Vec3 | null = null;
+        let restAfter = -1;
+        let was = [...tablePort.shape(b.world, id)!.p] as Vec3;
+        let still = 0;
+        for (let i = 1; i <= 240; i++) {
+          b.step(1);
+          const now = [...tablePort.shape(b.world, id)!.p] as Vec3;
+          still =
+            b.holder(id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
+          was = now;
+          if (rest === null && still === 3) {
+            rest = now;
+            restAfter = i - 2;
+          }
+        }
         expect(b.holder(id), `${say}: let go`).toBeNull();
+        expect(rest, `${say}: lies still inside 240 ticks`).not.toBeNull();
         const shape = tablePort.shape(b.world, id)!;
-        const off = Math.hypot(shape.p[0] - px, shape.p[2] - pz) * 1000;
+        const off = Math.hypot(rest![0] - px, rest![2] - pz) * 1000;
+        if (process.env.REACH_ROWS)
+          console.log(
+            `${say}: first still ${restAfter} ticks after the button's up at (${rest!.map((v) => v.toFixed(4)).join(", ")}); 240 ticks after it ${(dist(shape.p, rest!) * 1000).toFixed(1)} mm from there and ${(dist(shape.p, lay) * 1000).toFixed(1)} mm from where it lay before he took it`,
+          );
         offMost = Math.max(offMost, off);
         strokeMost = Math.max(strokeMost, b.strokeStep());
         if (process.env.REACH_ROWS)
@@ -168,9 +192,18 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             apart();
           }
           b.mouse.push(b.world.tick, { type: "up" });
+          // where the thing first lies still in no hand (as in the far place's rows, above)
+          let rest: Vec3 | null = null;
+          let was = [...tablePort.shape(b.world, id)!.p] as Vec3;
+          let still = 0;
           for (let i = 0; i < 200; i++) {
             b.step(1);
             apart();
+            const now = [...tablePort.shape(b.world, id)!.p] as Vec3;
+            still =
+              b.holder(id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
+            was = now;
+            if (rest === null && still === 3) rest = now;
           }
           expect(b.holder(id), `${say}: let go`).toBeNull();
           const big = b.bigStep();
@@ -220,8 +253,16 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             ).toBeLessThanOrEqual(2);
           }
           if (ends) {
-            const at = tablePort.shape(b.world, id)!.p;
+            expect(rest, `${say}: lies still inside 200 ticks`).not.toBeNull();
+            const at = rest!;
             const off = Math.hypot(at[0] - px, at[2] - pz) * 1000;
+            if (process.env.REACH_ROWS)
+              console.log(
+                `${say}: first still at (${at.map((v) => v.toFixed(4)).join(", ")}), ${off.toFixed(1)} mm from the place; 200 ticks after the button's up it lies (${tablePort
+                  .shape(b.world, id)!
+                  .p.map((v) => v.toFixed(4))
+                  .join(", ")})`,
+              );
             offMost = Math.max(offMost, off);
             expect(
               off,
