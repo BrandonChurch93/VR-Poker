@@ -422,6 +422,14 @@ def main():
         box = np.array(fit["mouthBoxMm"], float); cen = P[F].mean(1) * 1000
         lining &= (cen >= box[:3]).all(1) & (cen <= box[3:]).all(1)
         report["liningByRows"] = {"rows": fit["liningRows"], "boxMm": fit["mouthBoxMm"], "triangles": int(lining.sum())}
+    # `oldInsideRows`: triangles of the head's skin that its builder drew for his own inside and painted that
+    # inside's near black (Donnie's rows 2918 to 2920, the far corner's sliver, corner_shade.py). They are 0.3 to
+    # 0.6 mm2 at rest and stretch to 110 mm2 in the widest speech, where they stood as a black patch beside this
+    # piece's lighter hollow. They go with the old inside, whatever box they lie in.
+    if "oldInsideRows" in fit:
+        rows = np.array(fit["oldInsideRows"], int); lining[rows] = True
+        report["oldInsideRows"] = {"rows": [int(x) for x in rows], "restAreaMm2": [round(float(np.linalg.norm(np.cross(P[F[r, 1]] - P[F[r, 0]], P[F[r, 2]] - P[F[r, 0]])) / 2 * 1e6), 2) for r in rows],
+                                   "colourOfTheirPoints": [[round(float(x), 3) for x in A["COLOR_0"][i][:3]] for i in np.unique(F[rows])] if "COLOR_0" in A else None}
     draws_out = glbio.drop_nodes(g, rw, fit.get("dropNodes", []))
     if draws_out:
         report["drawsTakenOut"] = draws_out
@@ -490,6 +498,27 @@ def main():
         t_ = np.clip((V[hard_, 2] - float(abn["from"])) / (float(abn["to"]) - float(abn["from"])), 0.0, 1.0); t_ = t_ * t_ * (3 - 2 * t_)
         V[hard_, 0] *= 1.0 - float(abn["by"]) * t_
         report["archBackNarrow"] = {**abn, "pointsDrawnIn": int((t_ > 0).sum())}
+    # lowerBackSink (B1738 (4), B1798 (1); off unless a fit names it, and a fit without it is left byte for byte as
+    # it was). Vince's lower row seen from the seat, 46 degrees to his right and from above: the row bends back at
+    # his left, and its first molar and premolars are seen over its canine with the lip hiding their foot, a pale
+    # block standing apart from the row (MEASURED by painting each lower tooth its own colour, rough, C6.21 tick 92:
+    # of the block's 208 px 76 were the first molar's, 37 the first premolar's, 35 the canine's). `lowerBackSink`
+    # {"fromZ": z, "toZ": z, "mm": d} (the piece's own mm, the front teeth at 0, the back at -35) lowers each lower
+    # tooth whole, by nothing in front of `fromZ` and by `mm` behind `toZ`, by its middle's z; no tooth is bent.
+    lbs = fit.get("lowerBackSink")
+    if lbs:
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.csgraph import connected_components
+        pf = piece["f"].astype(int)
+        nc_, lab_ = connected_components(coo_matrix((np.ones(len(pf) * 3), (np.r_[pf[:, 0], pf[:, 1], pf[:, 2]], np.r_[pf[:, 1], pf[:, 2], pf[:, 0]])), shape=(len(V), len(V))), directed=False)
+        sunk = {}
+        for c_ in np.unique(lab_[pp == 2]):
+            m_ = lab_ == c_
+            t_ = float(np.clip((V[m_, 2].mean() - float(lbs["fromZ"])) / (float(lbs["toZ"]) - float(lbs["fromZ"])), 0.0, 1.0)); t_ = t_ * t_ * (3 - 2 * t_)
+            if t_ > 0:
+                V[m_, 1] -= float(lbs["mm"]) * t_
+                sunk[f"x {V[m_, 0].mean():+.1f} z {V[m_, 2].mean():.1f}"] = round(float(lbs["mm"]) * t_, 2)
+        report["lowerBackSink"] = {**lbs, "teethLoweredMm": sunk}
     V[rides] += lower
     upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
     if "upperShiftMm" in fit:                                # a fit without the knob is left byte for byte as it was
@@ -990,7 +1019,13 @@ def main():
                 dist, _ = tree.query(Pp[thr])
                 by = {int(p): int((new_part[thr] == p).sum()) for p in (1, 2, 3)}
                 inpiece = piece["v"][thr - n_old].astype(float)
-                through[nm] = {"points": int(cnt), "byPart": by, "farthestFromASoftPointMm": round(float(dist.max()) * 1000, 2),
+                steep = {}
+                if _flesh.STEEP_RAYS:
+                    # a head whose lips are one sheet thick (the fit's `steepRays`): the count above is odd for every
+                    # ray that leaves through the overlap of the shut lips. Beside it, the count the room was made by:
+                    # a point counts only if rays 10 degrees up and 10 degrees down are odd as well.
+                    steep = {"pointsBySteepRays": int(_flesh.flesh_mask(Pp, soft, Pp[hard]).sum())}
+                through[nm] = {"points": int(cnt), **steep, "byPart": by, "farthestFromASoftPointMm": round(float(dist.max()) * 1000, 2),
                                "boxInThePieceMm": [[round(float(x), 1) for x in inpiece.min(0)], [round(float(x), 1) for x in inpiece.max(0)]]}
                 continue
         through[nm] = {"points": 0}

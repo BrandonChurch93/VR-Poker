@@ -72,6 +72,10 @@ const CAMS = {
   // both three-quarter views from 0.6 m, the same size in the picture, where a thing of the room stands in the far view's line
   left34Near: { from: along(turned(MEN.facing, 40), 0.6), aim: MEN.mouth, fov: zoom((6 * 0.6) / dSeat) },
   right34Near: { from: along(turned(MEN.facing, -40), 0.6), aim: MEN.mouth, fov: zoom((6 * 0.6) / dSeat) },
+  // the same two at half the size in the picture, for a man whose mouth does not stand in the middle of the near
+  // views (Vince: from 40 degrees to his left at 0.6 m his mouth is cut by the picture's edge, his ear in the middle)
+  left34Wide: { from: along(turned(MEN.facing, 40), 0.6), aim: MEN.mouth, fov: zoom((3 * 0.6) / dSeat) },
+  right34Wide: { from: along(turned(MEN.facing, -40), 0.6), aim: MEN.mouth, fov: zoom((3 * 0.6) / dSeat) },
 };
 const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
 
