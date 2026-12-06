@@ -96,6 +96,67 @@ describe("the take-off (B930, 2): the rule", () => {
     takeOffChoice(whole, (l, t) => { expect(l).toBe(whole); expect(whole).toContain(t); return false; });
   });
 
+  it("B1470 (2b): the oldest thing that can go goes first, and a thing handed over later goes only when the older ones gone do not make the room: over every room one need makes, every room any one thing of some makes, and every room a count makes, of five things", () => {
+    const things = [1, 2, 5, 6, 9].map((n) => row(n));
+    const ids = (set: readonly TakeOffThing[]): string => set.map((t) => t.id).join(",");
+    type Cap = NonNullable<TakeOffAsk["capWithout"]>;
+    const caps: { name: string; cap: Cap }[] = [];
+    for (let mask = 1; mask < 32; mask++) {
+      const some = things.filter((_t, i) => (mask >> i) & 1);
+      caps.push({ name: `room when ${ids(some)} are all gone`, cap: (gone) => ({ waits: !some.every((t) => gone.includes(t)) }) });
+      caps.push({ name: `room when any one of ${ids(some)} is gone`, cap: (gone) => ({ waits: !some.some((t) => gone.includes(t)) }) });
+    }
+    for (let k = 1; k <= 5; k++) caps.push({ name: `room when ${k} are gone`, cap: (gone) => ({ waits: gone.length < k }) });
+    expect(caps).toHaveLength(67);
+    for (const { name, cap } of caps) {
+      const set = takeOffSet(things, { waits: true }, cap);
+      expect(set.length, `${name}: a set is found`).toBeGreaterThan(0);
+      expect(cap(set).waits, `${name}: the set ${ids(set)} makes the room`).toBe(false);
+      // each thing of the set: with every older thing gone the order would still wait
+      for (const t of set) expect(cap(things.slice(0, things.indexOf(t))).waits, `${name}: ${t.id} is in the set ${ids(set)}; the things older than it, all gone`).toBe(true);
+      // no thing of the set can be put back
+      for (const t of set) expect(cap(set.filter((x) => x !== t)).waits, `${name}: the set ${ids(set)} without ${t.id}`).toBe(true);
+      // the oldest of the set is the one named
+      const s = createTakeOffState();
+      expect(stepTakeOff(s, ask(700, { list: things, capWithout: cap })), name).toBe("named");
+      expect(s.field?.thing, `${name}: named first of ${ids(set)}`).toBe(set[0].id);
+    }
+    // the row of the camera and the flare (tests/shop.takeoff-table.test.ts, case (2), tick 4,776): the hairspray and
+    // the beer, handed over long before, and the camera, handed over 601 ticks before. Only the camera gone makes
+    // the room: the camera is named. Were either of the older ones enough, it would be named and the camera stand.
+    const three = [row(5), row(6), row(9)];
+    expect(ids(takeOffSet(three, { waits: true }, (gone) => ({ waits: !gone.includes(three[2]) })))).toBe("bought.9");
+    expect(ids(takeOffSet(three, { waits: true }, (gone) => ({ waits: gone.length === 0 })))).toBe("bought.5");
+    expect(ids(takeOffSet(three, { waits: true }, (gone) => ({ waits: !gone.includes(three[1]) && !gone.includes(three[2]) })))).toBe("bought.6");
+  });
+
+  it("B1470 (2c): a thing of an order of which a piece is in a hand does not go while another thing can: it stands behind every other thing the table says yes for, whatever its age, and is named only when the others gone do not make the room", () => {
+    const yes = (): boolean => true;
+    // the darts are the oldest order: one dart in the right hand, two on the felt; a glass and a ball came later
+    const darts = (): TakeOffThing[] => [row(1, { where: "hand", heldBy: "right" }), row(1, { id: "bought.1.2" }), row(1, { id: "bought.1.3" }), row(2), row(3)];
+    expect(takeOffChoices(darts(), yes).map((t) => t.id)).toEqual(["bought.2", "bought.3", "bought.1.2", "bought.1.3"]);
+    expect(takeOffChoice(darts(), yes)?.id).toBe("bought.2");
+    // a piece held on the table (heldBy alone) or in a hand (where alone) counts the same; a piece with a man too
+    for (const more of [{ heldBy: "left" }, { where: "hand" }, { where: "man" }]) expect(takeOffChoices([row(1, more), row(1, { id: "bought.1.2" }), row(2)], yes).map((t) => t.id), JSON.stringify(more)).toEqual(["bought.2", "bought.1.2"]);
+    // no piece in a hand: by age, as before
+    expect(takeOffChoices([row(1), row(1, { id: "bought.1.2" }), row(1, { id: "bought.1.3" }), row(2), row(3)], yes).map((t) => t.id)).toEqual(["bought.1", "bought.1.2", "bought.1.3", "bought.2", "bought.3"]);
+    // two orders with a piece in a hand: the oldest of them first, behind every other thing
+    expect(takeOffChoices([row(1, { where: "hand", heldBy: "left" }), row(1, { id: "bought.1.2" }), row(2), row(3, { where: "hand", heldBy: "right" }), row(3, { id: "bought.3.2" }), row(4)], yes).map((t) => t.id)).toEqual(["bought.2", "bought.4", "bought.1.2", "bought.3.2"]);
+    // the table says yes for the darts alone: a dart is the choice
+    expect(takeOffChoice(darts(), (_l, t) => t.id.startsWith("bought.1."))?.id).toBe("bought.1.2");
+    // any one thing gone makes the room: the glass is named, not the older dart
+    const any = createTakeOffState();
+    expect(stepTakeOff(any, ask(700, { list: darts(), capWithout: (gone) => ({ waits: gone.length === 0 }) }))).toBe("named");
+    expect(any.field?.thing).toBe("bought.2");
+    // two things gone make the room: the glass, then the ball; no dart
+    const two = darts();
+    expect(takeOffSet(takeOffChoices(two, yes), { waits: true }, (gone) => ({ waits: gone.length < 2 })).map((t) => t.id)).toEqual(["bought.2", "bought.3"]);
+    // only a dart gone makes the room (case (5) of tests/shop.takeoff-table.test.ts: the camera gone, the darts still wait): the dart is named
+    const only = createTakeOffState();
+    expect(stepTakeOff(only, ask(700, { list: darts(), capWithout: (gone) => ({ waits: !gone.some((t) => t.id.startsWith("bought.1.")) }) }))).toBe("named");
+    expect(only.field?.thing).toBe("bought.1.2");
+  });
+
   it(`when: on the first tick the first order has waited ${WAIT} ticks, and not a tick sooner; never while the cap has room, the room cannot be made by take-offs (B1029, 3), a serve runs, the gate is shut, no thing passes, or the thing could not be away before the guard's limit`, () => {
     // waiting since tick 100: not on tick 699, on tick 700
     const s = createTakeOffState();
@@ -219,7 +280,7 @@ describe("the take-off (B930, 2): the rule", () => {
     }
   });
 
-  it(`it runs its own length: the gate shutting, a serve's flag or the cap's answer changes nothing once a thing is named; the field is null on the first tick from ${REST} on which the thing is away, not at ${AWAY}; an order that left the queue before the touch ends it`, () => {
+  it(`it runs its own length: the gate shutting, a serve's flag or the cap's answer when no room is said changes nothing once a thing is named; the field is null on the first tick from ${REST} on which the thing is away, not at ${AWAY}; an order that left the queue before the touch ends it`, () => {
     const s = createTakeOffState();
     stepTakeOff(s, ask(700));
     const awayList = eightRows().map((r) => (r.id === "bought.1" ? { ...r, where: "away" } : r));
@@ -248,6 +309,38 @@ describe("the take-off (B930, 2): the rule", () => {
     stepTakeOff(p, ask(700));
     expect(stepTakeOff(p, ask(700 + TOUCH, { first: null }))).toBe("runs");
     expect(p.field).toEqual({ thing: "bought.1", since: 700 });
+  });
+
+  // B1470 (2a): a thing does not leave for nothing. MEASURED before this rule on the night of eight (tests/
+  // shop.takeoff-table.test.ts, case 1): the lighter was named on the tick the head began to turn away, the cap then
+  // had room by the floor with the lighter still standing, and the lighter left all the same: 7 things stood.
+  it(`before the touch the naming is called off on the tick the cap makes room without the thing: the field is null, the order may begin on that tick, nothing is held back; from the touch (${TOUCH}) on the thing is Sal's and the cap changes nothing`, () => {
+    for (const age of [1, 20, TOUCH - 1]) {
+      const s = createTakeOffState();
+      expect(stepTakeOff(s, ask(700))).toBe("named");
+      for (let t = 701; t < 700 + age; t++) expect(stepTakeOff(s, ask(t, { roomWithoutIt: false })), `tick ${t}`).toBe("runs");
+      expect(stepTakeOff(s, ask(700 + age, { roomWithoutIt: true })), `age ${age}`).toBe("called_off");
+      expect(s.field).toBeNull();
+      expect(s.forOrder).toBeNull();
+      expect(s.notBefore).toBe(0);
+      expect(s.gaveUpFor).toBeNull();
+      // the room gone again and the order still first and waiting: a thing is named again, the same oldest one
+      expect(stepTakeOff(s, ask(700 + age + 1))).toBe("named");
+      expect(s.field).toEqual({ thing: "bought.1", since: 700 + age + 1 });
+    }
+    for (const age of [TOUCH, TOUCH + 1, LIFT, AWAY - 1]) {
+      const s = createTakeOffState();
+      stepTakeOff(s, ask(700));
+      expect(stepTakeOff(s, ask(700 + age, { roomWithoutIt: true })), `age ${age}`).toBe("runs");
+      expect(s.field).toEqual({ thing: "bought.1", since: 700 });
+    }
+    // the player's hand on it and the order's leaving are read before the cap, as they were
+    const h = createTakeOffState();
+    stepTakeOff(h, ask(700));
+    expect(stepTakeOff(h, ask(710, { roomWithoutIt: true, list: eightRows().map((r) => (r.id === "bought.1" ? { ...r, heldBy: "R" } : r)) }))).toBe("taken_by_player");
+    const o = createTakeOffState();
+    stepTakeOff(o, ask(700));
+    expect(stepTakeOff(o, ask(710, { roomWithoutIt: true, first: null }))).toBe("order_left");
   });
 
   it(`a thing that still stands at ${GIVE_UP} ticks: the field is null on that tick, nothing more is named for that order, and a later order is served the rule again`, () => {

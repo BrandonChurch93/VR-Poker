@@ -290,15 +290,15 @@ describe("the five rows of a full room, on the table's own answer (B1454, 1)", (
   });
 
   // (1) tests/shop.cap.test.ts, "a wait through the game's own spend (B877, e)". WHAT HOLDS, and why it is what the
-  // game should do: he is asked the price once, the game takes it once, and the camera is handed over inside the
-  // guard's limit from its press. NOT PINNED, sent to the lead (B1454, 1: "a case whose number you cannot say is
-  // right for the player comes to the lead and is not pinned"): how many things are left. MEASURED on fc2833d2 +
-  // the table's 0e2b90f1 + the heads' 75462fa5 (Dec 6, 2026): the camera waits from 2,660; on 3,260, the tick this
-  // row's head begins to turn away, the lighter is named for Sal's hand and is off by 3,488; the price is asked on
-  // 3,488 and on 3,489 the floor sends the whiskey bottle away unseen and the reach begins; 7 things stand at the
-  // end. The lighter alone made no room (the camera finds none on the felt with one thing gone) and the whiskey
-  // bottle alone would have (the same row on a table that gives no thing: one order goes and 8 stand): a thing
-  // left for nothing. This row prints those numbers and holds none of them.
+  // game should do: he is asked the price once, the game takes it once, the camera is handed over inside the
+  // guard's limit from its press, and no thing of his goes for nothing (B1470, 2a). The camera waits from 2,660; on
+  // 3,260, the tick this row's head begins to turn away, the lighter is named for Sal's hand; on 3,274, before
+  // Sal's touch (3,308), the head has turned far enough that the cap has room by the floor without the lighter:
+  // the naming is called off, the price is asked on that tick, on 3,275 the floor sends one order away unseen and
+  // the reach begins, the camera is handed over on 3,503 and 8 things stand at the end, the lighter among them.
+  // Before B1470 (2a), MEASURED on fc2833d2 + the table's 0e2b90f1: the lighter was off by 3,488, the floor sent
+  // the whiskey bottle away on 3,489 all the same, the camera came on 3,717 and 7 stood: the lighter alone made no
+  // room, so it went for nothing and the camera came 214 ticks later. Pinned by the lead's ruling B1470 (2a).
   it("(1) the wait through the game's own spend: the ninth order waits unpaid 600 ticks with the head still, the head turns away: the price is asked once, the money taken once, the camera handed over inside the guard's limit, never more than eight things, none dropped by the guard (the things left: printed, not pinned)", () => {
     const { night, world, shop, step, at, turn } = liveNightOfEight();
     let ran = 0;
@@ -333,7 +333,18 @@ describe("the five rows of a full room, on the table's own answer (B1454, 1)", (
     expect(at.moneySpent).toBe(1);
     expect(at.refused).toBe(0);
     expect(shop.fullOrders.map((d) => d.itemId), "dropped by the guard").toEqual([]);
-    expect(shop.takeOffLog.filter((l) => l.did !== "named" && l.did !== "done").map((l) => `${l.did} ${l.thing}`), "take-offs that ended any way but done").toEqual([]);
+    // B1470 (2a): the lighter does not go for nothing. It is named on the tick the head begins to turn; before Sal's
+    // touch the cap has room by the floor without it, the naming is called off, and the lighter stands.
+    const log = shop.takeOffLog.map((l) => `${l.did} ${l.thing}`);
+    expect(log.map((l) => l.split(" ")[0]), "what the take-off did").toEqual(["named", "called_off"]);
+    expect(shop.takeOffLog[1].thing, "the thing called off is the thing named").toBe(shop.takeOffLog[0].thing);
+    expect(shop.takeOffLog[1].tick - shop.takeOffLog[0].tick, "called off before Sal's touch").toBeLessThan(TAKE_OFF.touchTicks);
+    expect(tookOff(night.startTick, world, shop), "the naming and its calling off").toEqual(["3260 named bought.1 lighter", "3274 called_off bought.1 lighter"]);
+    expect(askedAt, "the camera's price is asked on the tick the naming is called off").toBe(3274);
+    expect(reachAt, "the reach under the bar").toBe(3275);
+    expect(servedAt, "the camera is handed over").toBe(3503);
+    expect(new Set(floor.map((f) => f.split(" ")[1])).size, "orders sent away by the floor").toBe(1);
+    expect(world.things.list.filter(isBought).length, "bought things standing at the end").toBe(8);
     expect(at.mostStanding).toBe(8);
   }, 60_000);
 
@@ -439,10 +450,13 @@ describe("the five rows of a full room, on the table's own answer (B1454, 1)", (
   // ticks after their press) while the night is still his to play, in place of a price held 5,028 ticks and given
   // back when it is over. What goes for them: one dart of the second order by Sal's hand (named on 2,252, off by
   // 2,480: on the felt, in no hand), and on 2,480 the second boombox and the camera by the floor, the head turned
-  // away all night (the cap's own rule: the oldest orders unseen and unheld). THE MONEY: six prices paid, each once
+  // away all night (the cap's own rule: the oldest orders unseen and unheld). B1470 (2c): of that second order one
+  // dart is in his right hand, and such a dart goes only when no other thing can. MEASURED on tick 2,252: the
+  // table says yes for two things, the camera and this dart; with the camera gone the darts still wait, with the
+  // dart gone there is room (the floor then sends the boombox and the camera): the dart goes. THE MONEY: six prices paid, each once
   // (200 dollars); six orders handed over, each once (200 dollars by the menu); nothing held at the night's end
-  // and nothing given back; night_ended on 6,971 says 0 dollars; the game's own count of stacks holds on every tick.
-  it("(5) the keys lost, the third order of darts paid for with his last two stacks: Sal takes one dart off, the floor two orders, the darts are handed over by 2,708; six prices paid once each, six orders handed over once each, nothing held at the night's end and nothing given back: night_ended on 6,971 with 0 dollars", () => {
+  // and nothing given back; night_ended on 7,099 says 0 dollars; the game's own count of stacks holds on every tick.
+  it("(5) the keys lost, the third order of darts paid for with his last two stacks: Sal takes one dart off, the floor two orders, the darts are handed over by 2,708; six prices paid once each, six orders handed over once each, nothing held at the night's end and nothing given back: night_ended on 7,099 with 0 dollars", () => {
     type Row = { id: string; p: number[]; where: string; heldBy: unknown; data?: { bought?: string } };
     const rows = (w: World): Row[] => w.things.list as unknown as Row[];
     const dartOf = (w: World, uid: string) => rows(w).find((t) => t.data?.bought === uid && t.where !== "away");
@@ -497,8 +511,8 @@ describe("the five rows of a full room, on the table's own answer (B1454, 1)", (
       "1865 out_of_money",
       "1865 keys_offered",
       "1866 keys_staked",
-      "6560 keys_lost",
-      "6971 night_ended lost_keys_hand playerDollars 0 givenBack undefined",
+      "6688 keys_lost",
+      "7099 night_ended lost_keys_hand playerDollars 0 givenBack undefined",
     ]);
     expect(took.map((x) => x.split(" ").slice(1).join(" "))).toEqual(["left bought.4", "right bought.5"]);
     expect(took[1]).toBe("1652 right bought.5");
@@ -536,7 +550,7 @@ describe("the five rows of a full room, on the table's own answer (B1454, 1)", (
     expect(k.w.shop.card.dollars).toBe(0);
     expect(k.w.game.view!.seats.You.dollars).toBe(0);
     expect(k.unconserved).toEqual([]);
-    expect(k.end()).toBe(6680);
+    expect(k.end()).toBe(6808);
   }, 60_000);
 });
 
@@ -598,7 +612,7 @@ describe("the still-head night of seed 1 on the table's own answer (B1454, 1), t
 
 // ---- the ten nights ----
 
-const tenNights: { seed: number; ticks: number; orders: number; served: number; unserved: number; byGuard: number; named: number; done: number; longest: number }[] = [];
+const tenNights: { seed: number; ticks: number; orders: number; served: number; unserved: number; byGuard: number; named: number; calledOff: number; done: number; longest: number }[] = [];
 
 describe("the ten nights, the head looking round, the table's own mayTakeOff (B1070 as kept by B1421)", () => {
   let said = "";
@@ -627,22 +641,28 @@ describe("the ten nights, the head looking round, the table's own mayTakeOff (B1
         expect(o !== undefined && !(o.left !== null && !o.served), `${l.thing}, taken off by tick ${l.tick - startTick} for ${l.orderId} (${o?.item}), which left the queue on tick ${o?.left} served ${o?.served}`).toBe(true);
       }
       // (e)
+      // B1470 (2a): a naming may also be called off, before Sal's touch, when the cap makes room without it.
       const named = log.filter((l) => l.did === "named");
-      const gaveUp = log.filter((l) => l.did !== "named" && l.did !== "done");
-      expect(gaveUp.map((l) => `${l.did} ${l.thing} tick ${l.tick - startTick}`), "take-offs that ended any way but done").toEqual([]);
-      expect(done.length, "things taken off against things named").toBe(named.length);
+      const calledOff = log.filter((l) => l.did === "called_off");
+      for (const l of calledOff) {
+        const was = [...named].reverse().find((n) => n.thing === l.thing && n.tick <= l.tick);
+        expect(was !== undefined && l.tick - was.tick < TAKE_OFF.touchTicks, `${l.thing}: called off on tick ${l.tick - startTick}, named on tick ${was ? was.tick - startTick : "never"}; called off only before the touch`).toBe(true);
+      }
+      const gaveUp = log.filter((l) => l.did !== "named" && l.did !== "done" && l.did !== "called_off");
+      expect(gaveUp.map((l) => `${l.did} ${l.thing} tick ${l.tick - startTick}`), "take-offs that ended any way but done or called off before the touch").toEqual([]);
+      expect(done.length + calledOff.length, "things taken off and namings called off against things named").toBe(named.length);
       const longest = orders.reduce((a, o) => (took(o) > took(a) ? o : a), orders[0]);
-      const row = { seed, ticks: tick, orders: orders.length, served: orders.filter((o) => o.served).length, unserved: orders.filter((o) => !o.served).length, byGuard: orders.filter((o) => o.byGuard).length, named: named.length, done: done.length, longest: longest ? took(longest) : 0 };
+      const row = { seed, ticks: tick, orders: orders.length, served: orders.filter((o) => o.served).length, unserved: orders.filter((o) => !o.served).length, byGuard: orders.filter((o) => o.byGuard).length, named: named.length, calledOff: calledOff.length, done: done.length, longest: longest ? took(longest) : 0 };
       tenNights.push(row);
-      console.log(`MEASURED seed ${seed}, ${tick} ticks, the table's own mayTakeOff: ${row.orders} orders, served ${row.served}, not served ${row.unserved} (by the guard ${row.byGuard}); things named to go ${row.named}, taken off ${row.done}; the longest from the queue to its end ${row.longest} ticks (${longest ? `${longest.item}, from tick ${longest.from}, ${how(longest)}` : "no order"}).`);
+      console.log(`MEASURED seed ${seed}, ${tick} ticks, the table's own mayTakeOff: ${row.orders} orders, served ${row.served}, not served ${row.unserved} (by the guard ${row.byGuard}); things named to go ${row.named}, called off before the touch ${row.calledOff}, taken off ${row.done}; the longest from the queue to its end ${row.longest} ticks (${longest ? `${longest.item}, from tick ${longest.from}, ${how(longest)}` : "no order"}).`);
     }, 60_000);
   }
 
-  it(`over the nights played above: no order over ${WAIT_BOUND} ticks, and every thing named was taken off`, () => {
+  it(`over the nights played above: no order over ${WAIT_BOUND} ticks, and every thing named was taken off or its naming called off before the touch`, () => {
     expect(tenNights.length, "nights played in this run of the file").toBeGreaterThan(0);
     const sum = (pick: (r: (typeof tenNights)[number]) => number): number => tenNights.reduce((a, r) => a + pick(r), 0);
     expect(Math.max(...tenNights.map((r) => r.longest))).toBeLessThanOrEqual(WAIT_BOUND);
-    expect(sum((r) => r.done)).toBe(sum((r) => r.named));
-    console.log(`MEASURED over ${tenNights.length} nights (seeds ${tenNights.map((r) => r.seed).join(", ")}), the table's own mayTakeOff: orders ${sum((r) => r.orders)}, served ${sum((r) => r.served)}, not served ${sum((r) => r.unserved)} (by the guard ${sum((r) => r.byGuard)}); things named to go ${sum((r) => r.named)} (a night: ${tenNights.map((r) => r.named).join(", ")}), taken off ${sum((r) => r.done)}; the longest from the queue to its end, a night: ${tenNights.map((r) => r.longest).join(", ")} ticks.`);
+    expect(sum((r) => r.done) + sum((r) => r.calledOff)).toBe(sum((r) => r.named));
+    console.log(`MEASURED over ${tenNights.length} nights (seeds ${tenNights.map((r) => r.seed).join(", ")}), the table's own mayTakeOff: orders ${sum((r) => r.orders)}, served ${sum((r) => r.served)}, not served ${sum((r) => r.unserved)} (by the guard ${sum((r) => r.byGuard)}); things named to go ${sum((r) => r.named)} (a night: ${tenNights.map((r) => r.named).join(", ")}), called off before the touch ${sum((r) => r.calledOff)} (a night: ${tenNights.map((r) => r.calledOff).join(", ")}), taken off ${sum((r) => r.done)}; the longest from the queue to its end, a night: ${tenNights.map((r) => r.longest).join(", ")} ticks.`);
   });
 });
