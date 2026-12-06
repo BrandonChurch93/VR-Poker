@@ -98,6 +98,8 @@ rep = dict(tool='turn_out.py', file=os.path.basename(a.out), sha256Before=before
            turnedTriangles=dict(cornersWhoseNormalIsKept=kept_normal, pointsWhoseNormalIsTurnedOverInPlace=int(in_place.sum()), pointsDoubledWithTheNormalTurnedOver=int(n_split)),
            pointsMadeForTheDoubles=int(len(src) - n_split), points=dict(before=int(n0), after=int(len(P2))), triangles=dict(before=int(len(T)), after=int(len(T2))),
            rowsBefore=dict(marks), rowsNow=dict(new_marks), material={a.material: dict(was='two-sided' if was else 'one-sided', now='one-sided')},
+           toUndo=dict(note='rows and points as they stood in the file before: the turned triangles, the doubled ones, the points whose normal was turned over in place, and for every made point the point it copies (the first %d are the turned triangles\' own, the rest the doubles\')' % n_split,
+                       turnedRows=[int(t) for t in np.nonzero(turn)[0]], doubledRows=[int(t) for t in np.nonzero(dbl)[0]], normalTurnedInPlace=[int(p) for p in np.nonzero(in_place)[0]], madePointCopies=[int(p) for p in src]),
            bytes=os.path.getsize(a.out), sha256=hashlib.sha256(open(a.out, 'rb').read()).hexdigest())
 if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
 print(json.dumps(rep))
