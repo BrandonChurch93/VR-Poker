@@ -13,7 +13,7 @@ import { emptyWorld, type ManState } from "../src/core/world";
 import { performanceAt as donniePerformanceAt } from "../src/scenes/donnie/built/played";
 import { FAN_FLIP_TICKS_MOST, fanDownAt, fanFlipTicksAt, glassRowOf, holdsGlassAt, mayCarryGlass, sipHomeTicks } from "../src/scenes/men/holds";
 import { performanceAt as vincePerformanceAt } from "../src/scenes/vince/built/played";
-import { glassFileOf, HELD_MEN, holdFileOf, joinHeld, MEASURED_FILE, measureMan, type FileSet } from "../src/scenes/men/holds.tool";
+import { glassFileOf, HELD_MEN, holdFileOf, joinHeld, LIPS_FILE, MEASURED_FILE, measureLips, measureMan, triangleDeepest, type FileSet } from "../src/scenes/men/holds.tool";
 
 const SETS: readonly FileSet[] = ["rough", "film"];
 
@@ -47,7 +47,88 @@ describe("each man's glass.json and the measures stand on his body files as they
         }
       }
     }, 120000);
+
+    // The lead's B1257 (2) and B1266: where each sip's lips' step is aimed, against the lips of the BUILT head,
+    // in the man's build frame. The file is what the tool reads from the head and body files now; a new head
+    // or a new pose fails here until `npm run men:holds` is run again, and the rows then move with it.
+    it(`${who}: lips.measured.json is what is read from his head and body files now`, async () => {
+      const onDisk = JSON.parse(readFileSync(LIPS_FILE, "utf8"));
+      const rows = JSON.parse(readFileSync(glassFileOf(who), "utf8")).performances;
+      for (const set of SETS) {
+        const now = await measureLips(who, set, rows);
+        expect(onDisk[who][set], `${who} ${set}`).toEqual(JSON.parse(JSON.stringify(now)));
+        expect(now.head, `${who} ${set}: the head's sha256`).toBe(JSON.parse(readFileSync(MEASURED_FILE, "utf8")).files[`${who.toLowerCase()}-head.${set}.glb`]);
+        for (const [name, a] of Object.entries(now.sips)) {
+          // `moveM` is the lips' point less the rim's lowest point: its length is the distance printed (each number rounded to 0.1 mm).
+          for (const k of [0, 1, 2]) expect(a.moveM[k], `${name} moveM[${k}]`).toBeCloseTo(a.lipsM[k]! - a.rimLowestM[k]!, 4);
+          expect(Math.abs(Math.hypot(...a.moveM) * 1000 - a.rimLowestToLipsMm), `${name}: the move's length against the distance, mm`).toBeLessThan(0.3);
+          expect(a.rimNearestToLipsMm, `${name}: the rim's nearest point is no farther than its lowest`).toBeLessThanOrEqual(a.rimLowestToLipsMm);
+          console.log(
+            `MEASURED ${who} ${set} ${name} (head ${now.head.slice(0, 12)}): lips' step ${a.step}; the rim's lowest point ${a.rimLowestToLipsMm} mm from the lips' point, its nearest ${a.rimNearestToLipsMm} mm; tilt ${a.tiltDeg} degrees; nearest pad ${a.nearestPadMm} mm, the hand's deepest ${a.handDeepestMm} mm; build frame, m: lips ${JSON.stringify(a.lipsM)}, rim's lowest ${JSON.stringify(a.rimLowestM)}, move ${JSON.stringify(a.moveM)}`,
+          );
+        }
+      }
+    }, 120000);
   }
+});
+
+// The lead's B1276 (4): the inside measure reads the hand's SURFACE, each triangle against the glass directly.
+describe("a triangle against the glass's solid is read directly, not by its corners", () => {
+  const RADIUS = 0.039;
+  const HALF_H = 0.0425;
+  const outside = (p: readonly number[]): number => {
+    const dr = Math.hypot(p[0]!, p[2]!) - RADIUS;
+    const dy = Math.abs(p[1]!) - HALF_H;
+    return dr > 0 && dy > 0 ? Math.hypot(dr, dy) : Math.max(dr, dy);
+  };
+
+  it("a triangle whose three corners are outside and whose face crosses the glass reads inside by its deepest point", () => {
+    // Corners 11.0, 11.0 and 17.5 mm outside; the middle of the first edge stands 9.0 mm inside the wall.
+    const a = [0.03, 0, -0.04] as const;
+    const b = [0.03, 0, 0.04] as const;
+    const c = [0.03, 0.06, 0] as const;
+    expect(outside(a) * 1000).toBeCloseTo(11, 6);
+    expect(outside(b) * 1000).toBeCloseTo(11, 6);
+    expect(outside(c) * 1000).toBeCloseTo(17.5, 6);
+    expect(triangleDeepest(a, b, c, RADIUS, HALF_H) * 1000).toBeCloseTo(-9, 3);
+    // A triangle that is all outside reads its nearest point: a face 5 mm off the wall.
+    expect(triangleDeepest([0.044, -0.01, -0.01], [0.044, -0.01, 0.01], [0.044, 0.02, 0], RADIUS, HALF_H) * 1000).toBeCloseTo(5, 3);
+  });
+
+  it("on 400 triangles about the glass it is never above the least of 1,326 points across each, and under it by less than 0.6 mm (what the points' spacing leaves)", () => {
+    // A fixed row of numbers (no clock, no Math.random): the same triangles on every run.
+    let seed = 20261205;
+    const next = (): number => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    let worst = 0;
+    let inside = 0;
+    for (let t = 0; t < 400; t++) {
+      const centre = [(next() - 0.5) * 0.12, (next() - 0.5) * 0.12, (next() - 0.5) * 0.12];
+      const corner = (): [number, number, number] => [centre[0]! + (next() - 0.5) * 0.04, centre[1]! + (next() - 0.5) * 0.04, centre[2]! + (next() - 0.5) * 0.04];
+      const a = corner();
+      const b = corner();
+      const c = corner();
+      const found = triangleDeepest(a, b, c, RADIUS, HALF_H);
+      let sampled = Infinity;
+      const n = 50;
+      for (let i = 0; i <= n; i++) {
+        for (let j = 0; j <= n - i; j++) {
+          const s = i / n;
+          const r = j / n;
+          sampled = Math.min(sampled, outside([a[0] + s * (b[0] - a[0]) + r * (c[0] - a[0]), a[1] + s * (b[1] - a[1]) + r * (c[1] - a[1]), a[2] + s * (b[2] - a[2]) + r * (c[2] - a[2])]));
+        }
+      }
+      // The search is never above the sampled least (it reads the whole triangle), and is under it by no more than the points' spacing leaves.
+      expect(found, `triangle ${t}`).toBeLessThanOrEqual(sampled + 1e-7);
+      expect(sampled - found, `triangle ${t}`).toBeLessThan(0.0006);
+      worst = Math.max(worst, (sampled - found) * 1000);
+      if (found < 0) inside += 1;
+    }
+    expect(inside, "triangles that stand in the glass").toBeGreaterThan(40);
+    console.log(`MEASURED 400 triangles: ${inside} stand in the glass; the search under the least of 1,326 sampled points by at the most ${worst.toFixed(4)} mm`);
+  });
 });
 
 describe("the rows are read as Sal's are: carried while grab < step < back of a sip that plays", () => {
