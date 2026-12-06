@@ -26,6 +26,7 @@ import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
 import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
+import { stepTakenOff } from "./takeoff";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -40,6 +41,7 @@ export * from "./landing";
 export * from "./bought";
 export * from "./letgo";
 export * from "./ahead";
+export * from "./takeoff";
 
 type Clock = Ctx["clock"];
 
@@ -283,6 +285,8 @@ export const system: System = {
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
     stepBought(world, safeTick, clock);
+    // The thing the shop named for Sal to take off the table by hand (takeoff.ts; B930, 2): his from the touch, before the hands of this tick.
+    stepTakenOff(things, world.shop?.takeOff, safeTick);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
 

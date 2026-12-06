@@ -357,8 +357,8 @@ export const stepPaths = (things: ThingsSlice, tick: number) => {
       stepHomeWay(things, t);
       continue;
     }
-    // A way of letgo.ts is stepped there (stepGoWays), by its own count.
-    if (typeof t.data.goN === "number") continue;
+    // A way of letgo.ts is stepped there (stepGoWays), by its own count; a way off the table in Sal's hand in takeoff.ts (stepTakenOff).
+    if (typeof t.data.goN === "number" || typeof t.data.takeSince === "number") continue;
     const at = pathAt(things.list, t, tick);
     if (at.done) {
       layAt(things, t, at.p[0], at.p[2], at.q);

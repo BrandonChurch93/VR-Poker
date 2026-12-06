@@ -144,6 +144,8 @@ export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAN
   for (const t of things.list) {
     const inPlayersFan = isCard(t) && spotOf(t) === "fan" && t.data.seat === "You";
     if (!inPlayersFan && !(isFree(t) || (t.data.path && t.where === "air"))) continue;
+    // A thing Sal is taking off the table is his from the touch (takeoff.ts; B930, 2): no hand takes it.
+    if (typeof t.data.takeSince === "number") continue;
     const distance = reachTo(t, point);
     if (distance > radius) continue;
     // His row, lying or on its way down from his hand to lie (B1271, 2), is taken as one fan. A card dealt to it, still flying, is not.
@@ -175,7 +177,7 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
     return poseFan(things, "You", grip, side).length > 0;
   }
   const t = thingById(things, id);
-  if (!t || t.where === "away" || t.where === "man") return false;
+  if (!t || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number") return false;
   if (isCard(t)) {
     if (spotOf(t) === "fan") pinchOut(things, id);
     else if (spotOf(t) === "row" || spotOf(t) === "flying") t.data.spot = "loose";
