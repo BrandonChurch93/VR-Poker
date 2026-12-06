@@ -15,6 +15,9 @@ the widest empty gap of columns. For each eye, from the picture's left:
                          count, the greatest step in px and its column.
   crossed                columns where pixels that are not the ball's lie between the highest and the lowest ball pixel (the lid or
                          something else crossing the ball), and how many such pixels.
+  twoPxInsideTheEnds     the same eye read only in the columns 2 px or more inside each end of its opening: how many such columns, each
+                         edge's greatest distance in px from the straight line through its two neighbour columns (a slope from the
+                         eye's turn is then no step), and the crossing pixels in those columns. For a narrow, turned eye (B1844 (7)).
   darkBeside             pixels of NAMED that are not the ball's, lie within --near px (4) of a ball pixel and have L (CIE) under
                          --dark-L (12): black beside the opening (a gap between lid and ball, or a black line on the lid's edge), with
                          the part of them that lies under the ball's lowest pixel of its column.
@@ -60,7 +63,10 @@ for s, e in ((0, cut), (cut, W)):
     band = np.zeros_like(ball)
     for x, b in zip(cs, bot): band[b + 3:b + 15, x] = True
     band &= ~ball; lum = N @ np.array([0.2126, 0.7152, 0.0722]); med = float(np.median(lum[band])); dl = band & (lum < 0.8 * ndimage.median_filter(lum, size=9)); ly, lx = np.where(dl)
-    eyes.append(dict(boxPx=[x0, y0, x1, y1], columns=len(cs), ballPx=int(ball[:, s:e].sum()), lowerEdge=edge(bot, cs), upperEdge=edge(top, cs), crossed=dict(columns=len(crossed), px=int(sum(c[1] for c in crossed)), atColumns=[c[0] for c in crossed]),
+    ins = [i for i in range(1, len(cs) - 1) if cs[i] - cs[0] >= 2 and cs[-1] - cs[i] >= 2 and cs[i + 1] - cs[i - 1] == 2]
+    def off(v): d = [abs(float(v[i]) - (float(v[i - 1]) + float(v[i + 1])) / 2) for i in ins]; return dict(greatestPx=round(max(d), 1), atColumn=int(cs[ins[int(np.argmax(d))]])) if d else None
+    inside = dict(columnsRead=len(ins), lowerEdgeFromTheLineThroughItsTwoNeighbours=off(bot), upperEdgeFromTheLineThroughItsTwoNeighbours=off(top), crossedPx=int(sum(n_ for x, n_ in crossed if any(cs[i] == x for i in ins))))
+    eyes.append(dict(boxPx=[x0, y0, x1, y1], columns=len(cs), ballPx=int(ball[:, s:e].sum()), lowerEdge=edge(bot, cs), upperEdge=edge(top, cs), crossed=dict(columns=len(crossed), px=int(sum(c[1] for c in crossed)), atColumns=[c[0] for c in crossed]), twoPxInsideTheEnds=inside,
                      darkBeside=dict(px=int(dark.sum()), underTheBallsLowestPx=under, boxPx=[int(dx_.min()), int(dy_.min()), int(dx_.max()), int(dy_.max())] if len(dx_) else None),
                      darkOnTheLowerLid=dict(px=int(dl.sum()), bandsMedianLuma=round(med, 1), boxPx=[int(lx.min()), int(ly.min()), int(lx.max()), int(ly.max())] if len(lx) else None)))
 out = dict(tool='pipeline/heads/donnie/tripo/lid_edge.py', named=dict(still=os.path.basename(a.named), sha256=sha(a.named)), marked=dict(still=os.path.basename(a.marked), sha256=sha(a.marked)), tier=rn.get('tier'), headSha256=M['readSha256'], markedCopySha256=M['sha256'],
