@@ -1,0 +1,124 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_rows_skin_px.py",
+ "box": [
+  820,
+  515,
+  1070,
+  660
+ ],
+ "skinPx": "lum over 105 and red over 150",
+ "stills": {
+  "hs1": {
+   "still": "hs1.rough.x3.rest.rest.png",
+   "stillSha256": "3c2b354afee0731e9123f34d5d6cce4d13cfe5fcfd3431bb5f494f8e68128e74",
+   "head": "hs1.glb",
+   "headSha256": "6d149badb389bbe06fd9721d23dc4a332f47657488153e90c6fb1ca986c8cd59",
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "fovDeg": 26.3,
+   "pxOfAllHairRows": 6479,
+   "ofThemDark_lumUnder12": 5849,
+   "THE_ROW_skinPxOnAllHairRows": 175,
+   "rowMet": false,
+   "skinPxOnAllHairRows_onePxInsideTheEdge": 136,
+   "columnsWithSuchPx": 67,
+   "mostInOneColumn": 9,
+   "theirColumns_first_last": [
+    820,
+    1069
+   ],
+   "theirRows_first_last": [
+    520,
+    573
+   ],
+   "theCountedPx_meanColourInTheStill": [
+    214.1,
+    170.6,
+    155.0
+   ],
+   "theTexelsUnderThem_meanColour": [
+    54.9,
+    37.1,
+    48.2
+   ],
+   "theTexelsUnderThem_thatAreSkinByTheSameRule": 5,
+   "theTexelsUnderThem_darkUnderLum40": 144,
+   "byThirdsOfTheBoxAcross_countedPx_texelsSkin_texelsDark": [
+    [
+     122,
+     0,
+     122
+    ],
+    [
+     8,
+     0,
+     8
+    ],
+    [
+     45,
+     5,
+     14
+    ]
+   ]
+  },
+  "hs2": {
+   "still": "hs2.rough.x3.rest.rest.png",
+   "stillSha256": "19db36e7fa2bcdfd9d6b45b38a74af19cf82a6d97841574c4fe57f22c53e2ee8",
+   "head": "hs2.glb",
+   "headSha256": "5d62cfee45e6d85ab3fd6434a3ff09161c6a7d777df69b9fc013699c0f8eab51",
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "fovDeg": 26.3,
+   "pxOfAllHairRows": 6479,
+   "ofThemDark_lumUnder12": 5851,
+   "THE_ROW_skinPxOnAllHairRows": 163,
+   "rowMet": false,
+   "skinPxOnAllHairRows_onePxInsideTheEdge": 127,
+   "columnsWithSuchPx": 63,
+   "mostInOneColumn": 9,
+   "theirColumns_first_last": [
+    820,
+    1069
+   ],
+   "theirRows_first_last": [
+    520,
+    573
+   ],
+   "theCountedPx_meanColourInTheStill": [
+    213.0,
+    171.0,
+    155.3
+   ],
+   "theTexelsUnderThem_meanColour": [
+    44.9,
+    30.2,
+    42.5
+   ],
+   "theTexelsUnderThem_thatAreSkinByTheSameRule": 0,
+   "theTexelsUnderThem_darkUnderLum40": 145,
+   "byThirdsOfTheBoxAcross_countedPx_texelsSkin_texelsDark": [
+    [
+     122,
+     0,
+     122
+    ],
+    [
+     8,
+     0,
+     8
+    ],
+    [
+     33,
+     0,
+     15
+    ]
+   ]
+  }
+ }
+}
