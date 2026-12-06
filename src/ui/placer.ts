@@ -54,6 +54,10 @@ export interface PlacerInput {
   ignoreHeldMargin?: boolean;
   /** Optional: override obstacle standoff in degrees (e.g. 0.5 deg for refusal plate beside padded hand box, B912 6). */
   headRoomDegrees?: number;
+  /** Optional: skip the expensive `forced` fallback when the caller will keep its existing placement on `forced`. */
+  skipForced?: boolean;
+  /** Optional: skip `trySoft`, `plain`, and `forced` when the caller will keep its existing placement on `softHit`/`forced`. */
+  skipSoft?: boolean;
 }
 export interface Placement {
   /** The middle of the card, in room space, and its turn: it faces the player's eyes, upright. */
@@ -240,6 +244,16 @@ const makeViewBasis = (view: SeatView): ViewBasis => {
 const hangRectInto = (b: ViewBasis, x: number, y: number, distanceM: number, halfW: number, halfH: number, out: Rect): Rect => {
   // R^T is orthonormal, so |R^T * [x, y, -1]| = sqrt(x*x + y*y + 1).
   const s = distanceM / Math.sqrt(x * x + y * y + 1);
+  if (Math.abs(b.vrz) < 1e-12 && Math.abs(b.vuz) < 1e-12 && s > NEAR) {
+    const invS = 1 / s;
+    const rx = (Math.abs(b.vrx * halfW) + Math.abs(b.vux * halfH)) * invS;
+    const ry = (Math.abs(b.vry * halfW) + Math.abs(b.vuy * halfH)) * invS;
+    out.x0 = x - rx;
+    out.x1 = x + rx;
+    out.y0 = y - ry;
+    out.y1 = y + ry;
+    return out;
+  }
   const px = x * s, py = y * s, pz = -s;
   const hwx = b.vrx * halfW, hwy = b.vry * halfW, hwz = b.vrz * halfW;
   const hhx = b.vux * halfH, hhy = b.vuy * halfH, hhz = b.vuz * halfH;
@@ -511,7 +525,13 @@ export const resetPlaceCaptionCalls = (): void => {
  * face spared before the player's cards, the cards before another caption, and as much of the card inside
  * the view as can be. A line that is spoken is never left unshown.
  */
-export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Placement => {
+/** Resumable 3-stage placement job (B1457 4 / B1473 6): deterministic, bit-identical to `placeCaption`. */
+export interface PlaceJob {
+  /** Advances one deterministic stage (0: primary, 1: table/soft/plain, 2: forced). Returns Placement when done, or null to resume next tick. */
+  step(): Placement | null;
+}
+
+export const startPlaceCaption = (input: PlacerInput, c: ShowcaseConfig = config): PlaceJob => {
   placeCaptionCallCount++;
   const { view } = input;
   const t = ui.caption;
@@ -638,15 +658,67 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   const gridTotal = gridStride * (maxKy + 1);
   ensureGridBuf(gridTotal);
   gridStateBuf.fill(0, 0, gridTotal);
-  const gridState = gridStateBuf;
-  const gridData = gridDataBuf;
-  // gridState bits: 1 = visited, 2 = hard-blocked at room=0 / outside bounds,
-  // 4 = softObstacles-blocked at sp=0, 8 = tableObstacles-blocked at room=0.
+  let gridState = gridStateBuf;
+  let gridData = gridDataBuf;
+  let detached = false;
+  const detachBuffers = () => {
+    if (!detached) {
+      gridState = gridStateBuf.slice(0, gridTotal);
+      gridData = gridDataBuf.slice(0, gridTotal * 5);
+      detached = true;
+    }
+  };
+  // Exact conservative obstacle pre-marking valid for any camera pitch/yaw/roll:
+  // for every (x, y) in bounds, tmpRect.x0 <= x - lbX, tmpRect.x1 >= x + lbX, tmpRect.y0 <= y - lbY, tmpRect.y1 >= y + lbY.
+  {
+    const maxX = Math.max(Math.abs(bounds.x0), Math.abs(bounds.x1));
+    const maxY = Math.max(Math.abs(bounds.y0), Math.abs(bounds.y1));
+    const hw0 = widthM0 * 0.5;
+    const hh0 = heightM0 * 0.5;
+    const maxCz = distanceM + hw0 * Math.abs(basis.vrz) + hh0 * Math.abs(basis.vuz);
+    const lbX = (Math.max(0, Math.abs(basis.vrx) - maxX * Math.abs(basis.vrz)) * hw0 / maxCz) * (1 - 1e-6);
+    const lbY = (Math.max(0, Math.abs(basis.vuy) - maxY * Math.abs(basis.vuz)) * hh0 / maxCz) * (1 - 1e-6);
+    const markBit = (r: Rect, pad: number, bit: number) => {
+      const ix0 = Math.max(0, Math.floor((r.x0 - pad - lbX - bounds.x0) / step) + 1);
+      const ix1 = Math.min(maxKx, Math.ceil((r.x1 + pad + lbX - bounds.x0) / step) - 1);
+      const iy0 = Math.max(0, Math.floor((r.y0 - pad - lbY - bounds.y0) / step) + 1);
+      const iy1 = Math.min(maxKy, Math.ceil((r.y1 + pad + lbY - bounds.y0) / step) - 1);
+      if (ix0 > ix1 || iy0 > iy1) return;
+      if (bit === 3) {
+        for (let ky = iy0; ky <= iy1; ky++) {
+          const rowOff = ky * gridStride;
+          gridState.fill(3, rowOff + ix0, rowOff + ix1 + 1);
+        }
+      } else {
+        for (let ky = iy0; ky <= iy1; ky++) {
+          const rowOff = ky * gridStride;
+          for (let kx = ix0; kx <= ix1; kx++) gridState[rowOff + kx] |= bit;
+        }
+      }
+    };
+    for (let i = 0; i < proj.faces.length; i++) markBit(proj.faces[i], BASE_MARGIN, 3);
+    if (proj.speaker) markBit(proj.speaker, BASE_MARGIN, 3);
+    for (let i = 0; i < proj.obstacles.length; i++) markBit(proj.obstacles[i], BASE_MARGIN, 3);
+    if (proj.cards) markBit(proj.cards, BASE_MARGIN, 3);
+    for (let i = 0; i < proj.taken.length; i++) markBit(proj.taken[i], BASE_MARGIN, 3);
+    for (let i = 0; i < proj.softObstacles.length; i++) markBit(proj.softObstacles[i], 0, 4);
+    for (let i = 0; i < proj.tableObstacles.length; i++) markBit(proj.tableObstacles[i], BASE_MARGIN, 8);
+  }
+  // gridState bits: 1 = visited (gridData populated), 2 = hard-blocked at room=0 / outside bounds,
+  // 4 = softObstacles-blocked at sp=0, 8 = tableObstacles-blocked at room=0,
+  // 16 = boxClearsFaces checked, 32 = boxClearsFaces passed.
+  const boxClearsFacesCached = (idx: number, x: number, y: number, cM: number): boolean => {
+    const st = gridState[idx];
+    if ((st & 16) !== 0) return (st & 32) !== 0;
+    const ok = boxClearsFaces(x, y, cM);
+    gridState[idx] = st | 16 | (ok ? 32 : 0);
+    return ok;
+  };
   const loadGridCell = (kx: number, ky: number, x: number, y: number, rejectMask: number): number => {
     const idx = ky * gridStride + kx;
     let st = gridState[idx];
-    if (st !== 0) {
-      if ((st & rejectMask) !== 0) return -1;
+    if ((st & rejectMask) !== 0) return -1;
+    if ((st & 1) !== 0) {
       const o = idx * 5;
       tmpRect.x0 = gridData[o];
       tmpRect.y0 = gridData[o + 1];
@@ -660,8 +732,8 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       gridState[idx] = 3;
       return -1;
     }
-    st = 1;
-    if (proj.softBB && overlaps(tmpRect, proj.softBB, 0)) {
+    st |= 1;
+    if ((st & 4) === 0 && proj.softBB && overlaps(tmpRect, proj.softBB, 0)) {
       for (let i = 0; i < proj.softObstacles.length; i++) {
         if (overlaps(tmpRect, proj.softObstacles[i], 0)) {
           st |= 4;
@@ -669,7 +741,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         }
       }
     }
-    if (proj.tableBB && overlaps(tmpRect, proj.tableBB, BASE_MARGIN)) {
+    if ((st & 8) === 0 && proj.tableBB && overlaps(tmpRect, proj.tableBB, BASE_MARGIN)) {
       for (let i = 0; i < proj.tableObstacles.length; i++) {
         if (overlaps(tmpRect, proj.tableObstacles[i], BASE_MARGIN)) {
           st |= 8;
@@ -733,7 +805,6 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     visitRow(cy);
     for (let d = 1; ; d++) {
       let anyY = false;
-      // Downward first (cheaper per unit than upward).
       const kd = cy - d;
       if (kd >= ky0 && visitRow(kd)) anyY = true;
       const ku = cy + d;
@@ -743,95 +814,285 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   };
   const halfSoftPad = Math.tan(rad(ui.caption.marginDegrees / 2));
   const cardOffWithHeadRoom = Math.tan(rad(ui.caption.marginDegrees + 1));
-  for (const [room, edge, softPad] of [
-    [headRoom, heldBounds, undefined] as const,
-    [headRoom / 2, heldBounds, undefined] as const,
-    [0, heldBounds, undefined] as const,
-    [headRoom, bounds, undefined] as const,
-    [0, bounds, undefined] as const,
-    [0, bounds, halfSoftPad] as const,
-  ]) {
-    if (softPad !== undefined && proj.softObstacles.length === 0) continue;
-    const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
-    const cardOff = room >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
-    const sp = softPad ?? BASE_MARGIN;
+  const offFull = headRoom === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + headRoom));
+  const offHalf = headRoom === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + headRoom / 2));
+  const cardOffFull = headRoom >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
+  const cardOffHalf = headRoom / 2 >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
+  const runCross = (edge: Rect, off: number, cardOff: number, sp: number, cur: { cost: number; x: number; y: number } | null) => {
+    let b = cur;
     const tryAt = (x: number, y: number) => {
       const dx = Math.abs(x - wantX);
       const dy = y - wantY;
-      // Lower is better than higher; sideways costs a little more than down.
       const cost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
-      if (best && cost >= best.cost) return;
+      if (b && cost >= b.cost) return;
       const cM = capAt(x, y);
       if (
         clearOfProjectedFast(edge, proj, hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect), BASE_MARGIN, off, cardOff, true, sp, true) &&
         boxClearsFaces(x, y, cM)
       ) {
-        best = { cost, x, y };
+        b = { cost, x, y };
       }
     };
-    tryAt(wantX, wantY - Math.tan(rad(room)));
-    if (!best) {
-      sweepGrid(edge, (kx, ky, x, y, cost) => {
-        if (best && cost >= best.cost) return;
-        const cM = loadGridCell(kx, ky, x, y, 14);
-        if (cM < 0) return;
-        if (clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, true, sp, true) && boxClearsFaces(x, y, cM)) {
-          best = { cost, x, y };
-        }
-      });
-      // And the rows and columns through the first choice, so a place straight under or beside it is found exactly.
-      const [yStart2, yEnd2] = gridRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step / 2);
-      const [xStart2, xEnd2] = gridRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step / 2);
-      if (wantX >= edge.x0 + minHalfW && wantX <= edge.x1 - minHalfW) {
-        for (let y = yStart2; y <= yEnd2; y += step / 2) tryAt(wantX, y);
-      }
-      if (wantY >= edge.y0 + minHalfH && wantY <= edge.y1 - minHalfH) {
-        for (let x = xStart2; x <= xEnd2; x += step / 2) tryAt(x, wantY);
+    const [yStart2, yEnd2] = gridRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step / 2);
+    const [xStart2, xEnd2] = gridRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step / 2);
+    if (wantX >= edge.x0 + minHalfW && wantX <= edge.x1 - minHalfW) {
+      for (let y = yStart2; y <= yEnd2; y += step / 2) tryAt(wantX, y);
+    }
+    if (wantY >= edge.y0 + minHalfH && wantY <= edge.y1 - minHalfH) {
+      for (let x = xStart2; x <= xEnd2; x += step / 2) tryAt(x, wantY);
+    }
+    return b;
+  };
+  const tryDirect = (edge: Rect, room: number, off: number, cardOff: number, sp: number) => {
+    const x = wantX;
+    const y = wantY - Math.tan(rad(room));
+    const dx = Math.abs(x - wantX);
+    const dy = y - wantY;
+    const cost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
+    const cM = capAt(x, y);
+    if (
+      clearOfProjectedFast(edge, proj, hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect), BASE_MARGIN, off, cardOff, true, sp, true) &&
+      boxClearsFaces(x, y, cM)
+    ) {
+      return { cost, x, y };
+    }
+    return null;
+  };
+  let obstacleHit = false;
+  let softHit = false;
+  let stage = 0;
+  let donePlacement: Placement | null = null;
+  const finalize = (forcedFlag: boolean): Placement => {
+    const found = best as unknown as { cost: number; x: number; y: number };
+    const capM = capAt(found.x, found.y);
+    const widthM = input.widthCaps * capM;
+    const heightM = input.heightCaps * capM;
+    const hung = hang(view, found.x, found.y, distanceM, widthM, heightM);
+    const rAxis = turn([1, 0, 0], hung.q);
+    const uAxis = turn([0, 1, 0], hung.q);
+    let minDeg = Infinity;
+    for (const sx of [-1, 1]) {
+      for (const sy of [-1, 1]) {
+        const corner = add(add(hung.p, mul(rAxis, (sx * widthM) / 2)), mul(uAxis, (sy * heightM) / 2));
+        const inward = add(corner, mul(uAxis, -sy * capM));
+        const v1 = sub(corner, view.eye);
+        const v2 = sub(inward, view.eye);
+        const dp = v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2];
+        const d = (Math.acos(Math.min(1, Math.max(-1, dp / (len(v1) * len(v2))))) * 180) / Math.PI;
+        if (d < minDeg) minDeg = d;
       }
     }
-    if (best) break;
-  }
+    return {
+      p: hung.p,
+      q: hung.q,
+      widthM,
+      heightM,
+      capM,
+      capDegrees: minDeg,
+      distanceM,
+      atEdge: !inView,
+      forced: forcedFlag,
+      softHit,
+      obstacleHit,
+      rect: hung.rect,
+    };
+  };
   const shared = (a: Rect, b: Rect, pad = 0) =>
     Math.max(0, Math.min(a.x1, b.x1 + pad) - Math.max(a.x0, b.x0 - pad)) *
     Math.max(0, Math.min(a.y1, b.y1 + pad) - Math.max(a.y0, b.y0 - pad));
+
+  const runStage0 = (): Placement | null => {
+  // Group 1 (heldBounds): passes [headRoom, headRoom/2, 0] in ONE single grid scan.
+  best = tryDirect(heldBounds, headRoom, offFull, cardOffFull, BASE_MARGIN);
+  if (!best) {
+    let b0: { cost: number; x: number; y: number } | null = null;
+    let b1: { cost: number; x: number; y: number } | null = tryDirect(heldBounds, headRoom / 2, offHalf, cardOffHalf, BASE_MARGIN);
+    let b2: { cost: number; x: number; y: number } | null = tryDirect(heldBounds, 0, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN);
+    sweepGrid(heldBounds, (kx, ky, x, y, cost) => {
+      if (b0 && cost >= b0.cost) return;
+      const cM = loadGridCell(kx, ky, x, y, 14);
+      if (cM < 0) return;
+      const idx = ky * gridStride + kx;
+      if (clearOfProjectedFast(heldBounds, proj, tmpRect, BASE_MARGIN, offFull, cardOffFull, true, BASE_MARGIN, true) && boxClearsFacesCached(idx, x, y, cM)) {
+        b0 = { cost, x, y };
+        best = b0;
+        return;
+      }
+      if (!b0 && (!b1 || cost < b1.cost)) {
+        if (clearOfProjectedFast(heldBounds, proj, tmpRect, BASE_MARGIN, offHalf, cardOffHalf, true, BASE_MARGIN, true) && boxClearsFacesCached(idx, x, y, cM)) {
+          b1 = { cost, x, y };
+        }
+      }
+      if (!b0 && !b1 && (!b2 || cost < b2.cost)) {
+        if (clearOfProjectedFast(heldBounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, true, BASE_MARGIN, true) && boxClearsFacesCached(idx, x, y, cM)) {
+          b2 = { cost, x, y };
+        }
+      }
+    });
+    best = runCross(heldBounds, offFull, cardOffFull, BASE_MARGIN, b0)
+      ?? runCross(heldBounds, offHalf, cardOffHalf, BASE_MARGIN, b1)
+      ?? runCross(heldBounds, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, b2);
+  }
+  // Group 2 (bounds): passes [headRoom, 0, halfSoftPad] in ONE single grid scan.
+  if (!best) {
+    best = tryDirect(bounds, headRoom, offFull, cardOffFull, BASE_MARGIN);
+    if (!best) {
+      let b3: { cost: number; x: number; y: number } | null = null;
+      let b4: { cost: number; x: number; y: number } | null = tryDirect(bounds, 0, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN);
+      let b5: { cost: number; x: number; y: number } | null =
+        proj.softObstacles.length > 0 ? tryDirect(bounds, 0, BASE_MARGIN, BASE_MARGIN, halfSoftPad) : null;
+      sweepGrid(bounds, (kx, ky, x, y, cost) => {
+        if (b3 && cost >= b3.cost) return;
+        const cM = loadGridCell(kx, ky, x, y, 14);
+        if (cM < 0) return;
+        const idx = ky * gridStride + kx;
+        if (clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, offFull, cardOffFull, true, BASE_MARGIN, true) && boxClearsFacesCached(idx, x, y, cM)) {
+          b3 = { cost, x, y };
+          best = b3;
+          return;
+        }
+        if (!b3 && (!b4 || cost < b4.cost)) {
+          if (clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, true, BASE_MARGIN, true) && boxClearsFacesCached(idx, x, y, cM)) {
+            b4 = { cost, x, y };
+          }
+        }
+        if (!b3 && !b4 && proj.softObstacles.length > 0 && (!b5 || cost < b5.cost)) {
+          if (clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, true, halfSoftPad, true) && boxClearsFacesCached(idx, x, y, cM)) {
+            b5 = { cost, x, y };
+          }
+        }
+      });
+      best = runCross(bounds, offFull, cardOffFull, BASE_MARGIN, b3)
+        ?? runCross(bounds, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, b4)
+        ?? (proj.softObstacles.length > 0 ? runCross(bounds, BASE_MARGIN, BASE_MARGIN, halfSoftPad, b5) : null);
+    }
+  }
+    if (best) return finalize(false);
+    return null;
+  };
+  const runStage1 = (): Placement | null => {
   // B1309 (4): If no slot clears both lying table props and player hands/sleeves, keep faces,
   // men's hands/fans, player cards, taken captions, AND player hands/sleeves strictly clear (0 px overlap)
   // by relaxing only tableObstacles.
-  let obstacleHit = false;
   if (!best && proj.softObstacles.length > 0 && proj.tableObstacles.length > 0) {
     const obsMargin = BASE_MARGIN;
-    for (const [room, edge, sp] of [
-      [headRoom, heldBounds, undefined] as const,
-      [headRoom / 2, heldBounds, undefined] as const,
-      [headRoom, bounds, undefined] as const,
-      [headRoom / 2, bounds, undefined] as const,
-      [headRoom / 2, bounds, halfSoftPad] as const,
-      [headRoom / 2, bounds, 0] as const,
-    ]) {
-      const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
-      const cardOff = room >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
-      const spVal = sp ?? BASE_MARGIN;
-      sweepGrid(edge, (kx, ky, x, y, distCost) => {
-        if (best && distCost >= best.cost) return;
+    const tableCost = (distCost: number, cur: { cost: number; x: number; y: number } | null): number => {
+      const edgePenalty = inside(tmpRect, heldBounds, obsMargin) ? 0 : 20;
+      if (cur && edgePenalty + distCost >= cur.cost) return Infinity;
+      let o = 0;
+      if (proj.tableBB && overlaps(tmpRect, proj.tableBB, 0)) {
+        for (let i = 0; i < proj.tableObstacles.length; i++) o += shared(tmpRect, proj.tableObstacles[i]);
+      }
+      const area = Math.max(1e-12, (tmpRect.x1 - tmpRect.x0) * (tmpRect.y1 - tmpRect.y0));
+      return edgePenalty + (o / area) * 15 + distCost;
+    };
+    // tryTable Group 1 (heldBounds): [headRoom, headRoom/2] in ONE scan.
+    let t0: { cost: number; x: number; y: number } | null = null;
+    let t1: { cost: number; x: number; y: number } | null = null;
+    sweepGrid(heldBounds, (kx, ky, x, y, distCost) => {
+      if (t0 && distCost >= t0.cost) return;
+      const cM = loadGridCell(kx, ky, x, y, 6);
+      if (cM < 0) return;
+      const idx = ky * gridStride + kx;
+      if (clearOfProjectedFast(heldBounds, proj, tmpRect, BASE_MARGIN, offFull, cardOffFull, true, BASE_MARGIN, false)) {
+        const cost = tableCost(distCost, t0);
+        if ((!t0 || cost < t0.cost) && boxClearsFacesCached(idx, x, y, cM)) {
+          t0 = { cost, x, y };
+          best = t0;
+          return;
+        }
+      }
+      if (!t0 && (!t1 || distCost < t1.cost)) {
+        if (clearOfProjectedFast(heldBounds, proj, tmpRect, BASE_MARGIN, offHalf, cardOffHalf, true, BASE_MARGIN, false)) {
+          const cost = tableCost(distCost, t1);
+          if ((!t1 || cost < t1.cost) && boxClearsFacesCached(idx, x, y, cM)) {
+            t1 = { cost, x, y };
+          }
+        }
+      }
+    });
+    best = t0 ?? t1;
+    // tryTable Group 2 (bounds): [headRoom/BASE, headRoom/2/BASE, headRoom/2/halfSoftPad, headRoom/2/0] in ONE scan.
+    if (!best) {
+      let t2: { cost: number; x: number; y: number } | null = null;
+      let t3: { cost: number; x: number; y: number } | null = null;
+      let t4: { cost: number; x: number; y: number } | null = null;
+      let t5: { cost: number; x: number; y: number } | null = null;
+      sweepGrid(bounds, (kx, ky, x, y, distCost) => {
+        if (t2 && distCost >= t2.cost) return;
         const cM = loadGridCell(kx, ky, x, y, 6);
         if (cM < 0) return;
-        if (!clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, true, spVal, false)) return;
-        const edgePenalty = inside(tmpRect, heldBounds, obsMargin) ? 0 : 20;
-        if (best && edgePenalty + distCost >= best.cost) return;
-        const area = Math.max(1e-12, (tmpRect.x1 - tmpRect.x0) * (tmpRect.y1 - tmpRect.y0));
-        let o = 0;
-        for (let i = 0; i < proj.tableObstacles.length; i++) o += shared(tmpRect, proj.tableObstacles[i]);
-        const cost = edgePenalty + (o / area) * 15 + distCost;
-        if (best && cost >= best.cost) return;
-        if (boxClearsFaces(x, y, cM)) best = { cost, x, y };
+        const idx = ky * gridStride + kx;
+        if (clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, offFull, cardOffFull, true, BASE_MARGIN, false)) {
+          const cost = tableCost(distCost, t2);
+          if ((!t2 || cost < t2.cost) && boxClearsFacesCached(idx, x, y, cM)) {
+            t2 = { cost, x, y };
+            best = t2;
+            return;
+          }
+        }
+        if (t2) return;
+        // All three remaining tiers share offHalf & cardOffHalf; check hard+cards+taken+soft(0) once.
+        if (!clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, offHalf, cardOffHalf, true, 0, false)) return;
+        // Check softObstacles clearance at BASE_MARGIN and halfSoftPad:
+        let clearFull = true;
+        let clearHalf = true;
+        if (proj.softBB && overlaps(tmpRect, proj.softBB, BASE_MARGIN)) {
+          for (let i = 0; i < proj.softObstacles.length; i++) {
+            const s = proj.softObstacles[i];
+            if (overlaps(tmpRect, s, BASE_MARGIN)) {
+              clearFull = false;
+              if (overlaps(tmpRect, s, halfSoftPad)) {
+                clearHalf = false;
+                break;
+              }
+            }
+          }
+        }
+        if (clearFull) {
+          if (!t3 || distCost < t3.cost) {
+            const cost = tableCost(distCost, t3);
+            if ((!t3 || cost < t3.cost) && boxClearsFacesCached(idx, x, y, cM)) {
+              t3 = { cost, x, y };
+            }
+          }
+        } else if (!t3 && clearHalf) {
+          if (!t4 || distCost < t4.cost) {
+            const cost = tableCost(distCost, t4);
+            if ((!t4 || cost < t4.cost) && boxClearsFacesCached(idx, x, y, cM)) {
+              t4 = { cost, x, y };
+            }
+          }
+        } else if (!t3 && !t4) {
+          if (!t5 || distCost < t5.cost) {
+            const cost = tableCost(distCost, t5);
+            if ((!t5 || cost < t5.cost) && boxClearsFacesCached(idx, x, y, cM)) {
+              t5 = { cost, x, y };
+            }
+          }
+        }
       });
-      if (best) {
-        obstacleHit = true;
-        break;
-      }
+      best = t2 ?? t3 ?? t4 ?? t5;
     }
+    if (best) obstacleHit = true;
   }
-  const softHit = !best && proj.softObstacles.length > 0;
+  softHit = !best && proj.softObstacles.length > 0;
+  if (!best && input.skipSoft) {
+    return {
+      p: [0, 0, 0],
+      q: [0, 0, 0, 1],
+      widthM: widthM0,
+      heightM: heightM0,
+      capM: capM0,
+      capDegrees: c.captions.textHeightDegrees,
+      distanceM,
+      atEdge: !inView,
+      forced: true,
+      softHit,
+      obstacleHit: false,
+      rect: { x0: 0, y0: 0, x1: 0, y1: 0 },
+    };
+  }
   // If no slot clears both hard obstacles (with headRoom/heldBounds) and softObstacles (player hands/sleeves),
   // keep faces, men's hands/fans, cards, taken, and heldBounds strictly clear with headRoom before falling back
   // to the 0-room / 0-edge pass (B1255 2, B1318 3, B1339 4).
@@ -844,7 +1105,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     ]) {
       const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
       const cardOff = room >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
-      const evalSoft = (x: number, y: number, cM: number, distCost: number) => {
+      const evalSoft = (idx: number, x: number, y: number, cM: number, distCost: number) => {
         if (!clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, false, BASE_MARGIN, true)) return;
         const edgePenalty = inside(tmpRect, heldBounds, softMargin) ? 0 : 20;
         if (best && edgePenalty + distCost >= best.cost) return;
@@ -853,13 +1114,13 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         for (let i = 0; i < proj.softObstacles.length; i++) s += shared(tmpRect, proj.softObstacles[i]);
         const cost = edgePenalty + (s / area) * 15 + distCost;
         if (best && cost >= best.cost) return;
-        if (boxClearsFaces(x, y, cM)) best = { cost, x, y };
+        if (idx >= 0 ? boxClearsFacesCached(idx, x, y, cM) : boxClearsFaces(x, y, cM)) best = { cost, x, y };
       };
       sweepGrid(edge, (kx, ky, x, y, distCost) => {
         if (best && distCost >= best.cost) return;
         const cM = loadGridCell(kx, ky, x, y, 10);
         if (cM < 0) return;
-        evalSoft(x, y, cM, distCost);
+        evalSoft(ky * gridStride + kx, x, y, cM, distCost);
       });
       const trySoftDirect = (x: number, y: number) => {
         const dx = Math.abs(x - wantX);
@@ -868,7 +1129,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         if (best && distCost >= best.cost) return;
         const cM = capAt(x, y);
         hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect);
-        evalSoft(x, y, cM, distCost);
+        evalSoft(-1, x, y, cM, distCost);
       };
       const [yStart2, yEnd2] = gridRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step / 2);
       const [xStart2, xEnd2] = gridRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step / 2);
@@ -887,69 +1148,166 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       if (best && cost >= best.cost) return;
       const cM = loadGridCell(kx, ky, x, y, 10);
       if (cM < 0) return;
-      if (clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, false, BASE_MARGIN, true) && boxClearsFaces(x, y, cM)) {
+      if (clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, false, BASE_MARGIN, true) && boxClearsFacesCached(ky * gridStride + kx, x, y, cM)) {
         best = { cost, x, y };
       }
     });
   }
-  const forced = !best;
-  if (!best) {
+  if (best) return finalize(false);
+  if (input.skipForced) {
+    return {
+      p: [0, 0, 0],
+      q: [0, 0, 0, 1],
+      widthM: widthM0,
+      heightM: heightM0,
+      capM: capM0,
+      capDegrees: c.captions.textHeightDegrees,
+      distanceM,
+      atEdge: !inView,
+      forced: true,
+      softHit,
+      obstacleHit: false,
+      rect: { x0: 0, y0: 0, x1: 0, y1: 0 },
+    };
+  }
+  return null;
+  };
+  let forcedRunner: (() => Placement | null) | null = null;
+  const initForced = (): (() => Placement | null) => {
+    if (best) return () => finalize(true);
     // No free place: the one that covers least. Every place of the same grid is weighed by what the card
     // would lie over, as a share of the card's own area on the view.
     const allFaces = proj.speaker ? [...proj.faces, proj.speaker] : proj.faces;
-    const cardsList = proj.cards ? [proj.cards] : [];
+    const allFacesBB = allFaces.length > 0 ? unionRects(allFaces) : null;
     const margin = BASE_MARGIN;
     const faceBoxPad = Math.max(margin, 0.08);
-    const over = (r: Rect, area: number, list: Rect[], pad = 0) => {
-      let m = 0;
-      for (let i = 0; i < list.length; i++) {
-        const sArea = shared(r, list[i], pad);
-        if (sArea > m) m = sArea;
-      }
-      return m / area;
-    };
-    const sumOver = (r: Rect, area: number, list: Rect[]) => {
-      let s = 0;
-      for (let i = 0; i < list.length; i++) s += shared(r, list[i]);
-      return s / area;
-    };
-    const weigh = (x: number, y: number) => {
+    const fOutside = t.forced.outside * 100;
+    const fFace10 = t.forced.face * 10;
+    const fFace5 = t.forced.face * 5;
+    const fFace2 = t.forced.face * 2;
+    const fCards = t.forced.cards;
+    const fFar = t.forced.far;
+    const maxX = Math.max(Math.abs(bounds.x0), Math.abs(bounds.x1));
+    const maxY = Math.max(Math.abs(bounds.y0), Math.abs(bounds.y1));
+    const hw0 = widthM0 * 0.5;
+    const hh0 = heightM0 * 0.5;
+    const maxCz = distanceM + hw0 * Math.abs(basis.vrz) + hh0 * Math.abs(basis.vuz);
+    const fLbX = Math.max(0, (Math.max(0, Math.abs(basis.vrx) - maxX * Math.abs(basis.vrz)) * hw0 / maxCz) * (1 - 1e-6) - 2e-3);
+    const fLbY = Math.max(0, (Math.max(0, Math.abs(basis.vuy) - maxY * Math.abs(basis.vuz)) * hh0 / maxCz) * (1 - 1e-6) - 2e-3);
+    // Conservative upper bound on half-height ry across bounds for exact row-level obstacle pre-filtering.
+    const capMax = capAt(maxX, maxY);
+    const hwMax = (input.widthCaps * capMax) * 0.5;
+    const hhMax = (input.heightCaps * capMax) * 0.5;
+    const minInv = distanceM / Math.sqrt(maxX * maxX + maxY * maxY + 1);
+    const minCz = Math.max(NEAR, minInv - hwMax * Math.abs(basis.vrz) - hhMax * Math.abs(basis.vuz));
+    const fUbY = ((Math.abs(basis.vry) + maxY * Math.abs(basis.vrz)) * hwMax + (Math.abs(basis.vuy) + maxY * Math.abs(basis.vuz)) * hhMax) / minCz + 1e-4;
+    let curRowObs: Rect[] = proj.obstacles;
+    let curRowSoft: Rect[] = proj.softObstacles;
+    let bestCost = Infinity;
+    let bestX = 0;
+    let bestY = 0;
+    const weigh = (x: number, y: number, allowTie = false) => {
       const dx = Math.abs(x - wantX);
       const dy = y - wantY;
-      const farCost = (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy)) * t.forced.far;
-      if (best && farCost >= best.cost) return;
+      const farCost = (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy)) * fFar;
+      if (farCost > bestCost) return;
+      if (bestCost <= 250 && allFacesBB) {
+        const px = faceBoxPad + fLbX, py = faceBoxPad + fLbY;
+        if (x > allFacesBB.x0 - px && x < allFacesBB.x1 + px && y > allFacesBB.y0 - py && y < allFacesBB.y1 + py) {
+          for (let i = 0; i < allFaces.length; i++) {
+            const f = allFaces[i];
+            if (x > f.x0 - px && x < f.x1 + px && y > f.y0 - py && y < f.y1 + py) return;
+          }
+        }
+      }
+      if (bestCost <= 150 && proj.cards) {
+        const cRect = proj.cards;
+        if (x > cRect.x0 - margin - fLbX && x < cRect.x1 + margin + fLbX && y > cRect.y0 - margin - fLbY && y < cRect.y1 + margin + fLbY) return;
+      }
+      if (bestCost <= 800 && proj.taken.length > 0) {
+        for (let i = 0; i < proj.taken.length; i++) {
+          const tk = proj.taken[i];
+          if (x > tk.x0 - fLbX && x < tk.x1 + fLbX && y > tk.y0 - fLbY && y < tk.y1 + fLbY) return;
+        }
+      }
       const cM = capAt(x, y);
       const r = hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect);
       const area = Math.max(1e-12, (r.x1 - r.x0) * (r.y1 - r.y0));
-      const outside = 1 - shared(r, bounds) / area;
-      // View bounds strictly win first, then faces (with margin and 3D AABB clearance), then cards, then taken captions, then hard obstacles, then soft obstacles.
-      const faceOver = over(r, area, allFaces);
-      const faceNear = over(r, area, allFaces, margin);
-      const faceBoxNear = over(r, area, allFaces, faceBoxPad);
-      const cardsOver = over(r, area, cardsList);
-      const cardsNear = over(r, area, cardsList, margin);
-      const takenOver = over(r, area, proj.taken);
-      let cost =
-        (outside > 1e-6 ? 5000 : 0) +
-        outside * t.forced.outside * 100 +
-        (faceOver > 0 ? 1000 : 0) +
-        faceOver * t.forced.face * 10 +
-        (faceNear > 0 ? 500 : 0) +
-        faceNear * t.forced.face * 5 +
-        (faceBoxNear > 0 ? 250 : 0) +
-        faceBoxNear * t.forced.face * 2 +
-        (cardsOver > 0 ? 300 : 0) +
-        cardsOver * t.forced.cards +
-        (cardsNear > 0 ? 150 : 0) +
-        cardsNear * t.forced.cards +
-        (takenOver > 0 ? 800 : 0) +
-        takenOver * 400 +
-        sumOver(r, area, proj.obstacles) * 30 +
-        sumOver(r, area, proj.softObstacles) * 10 +
-        farCost;
-      if (!best || cost < best.cost) {
+      const invArea = 1 / area;
+      let cost = farCost;
+      if (r.x0 < bounds.x0 || r.x1 > bounds.x1 || r.y0 < bounds.y0 || r.y1 > bounds.y1) {
+        const outside = 1 - shared(r, bounds) * invArea;
+        cost += (outside > 1e-6 ? 5000 : 0) + outside * fOutside;
+        if (cost > bestCost) return;
+      }
+      let faceOver = 0;
+      if (allFacesBB && overlaps(r, allFacesBB, faceBoxPad)) {
+        let m0 = 0, m1 = 0, m2 = 0;
+        for (let i = 0; i < allFaces.length; i++) {
+          const f = allFaces[i];
+          const s2 = shared(r, f, faceBoxPad);
+          if (s2 > 0) {
+            if (s2 > m2) m2 = s2;
+            const s1 = shared(r, f, margin);
+            if (s1 > 0) {
+              if (s1 > m1) m1 = s1;
+              const s0 = shared(r, f, 0);
+              if (s0 > m0) m0 = s0;
+            }
+          }
+        }
+        faceOver = m0 * invArea;
+        const faceNear = m1 * invArea;
+        const faceBoxNear = m2 * invArea;
+        cost +=
+          (faceOver > 0 ? 1000 : 0) + faceOver * fFace10 +
+          (faceNear > 0 ? 500 : 0) + faceNear * fFace5 +
+          (faceBoxNear > 0 ? 250 : 0) + faceBoxNear * fFace2;
+        if (cost > bestCost) return;
+      }
+      if (proj.cards) {
+        const s1 = shared(r, proj.cards, margin);
+        if (s1 > 0) {
+          const cardsNear = s1 * invArea;
+          const cardsOver = shared(r, proj.cards, 0) * invArea;
+          cost +=
+            (cardsOver > 0 ? 300 : 0) + cardsOver * fCards +
+            150 + cardsNear * fCards;
+          if (cost > bestCost) return;
+        }
+      }
+      let takenOver = 0;
+      if (proj.taken.length > 0) {
+        let mt = 0;
+        for (let i = 0; i < proj.taken.length; i++) {
+          const st = shared(r, proj.taken[i], 0);
+          if (st > mt) mt = st;
+        }
+        takenOver = mt * invArea;
+        if (takenOver > 0) {
+          cost += 800 + takenOver * 400;
+          if (cost > bestCost) return;
+        }
+      }
+      if (curRowObs.length > 0) {
+        let s = 0;
+        for (let i = 0; i < curRowObs.length; i++) s += shared(r, curRowObs[i], 0);
+        cost += s * invArea * 30;
+        if (cost > bestCost) return;
+      }
+      if (curRowSoft.length > 0) {
+        let s = 0;
+        for (let i = 0; i < curRowSoft.length; i++) s += shared(r, curRowSoft[i], 0);
+        cost += s * invArea * 10;
+        if (cost > bestCost) return;
+      }
+      if (cost < bestCost || (allowTie && cost === bestCost && (y < bestY || (y === bestY && x < bestX)))) {
         if ((faceOver === 0 || takenOver === 0) && !boxClearsFaces(x, y, cM)) cost += 2000;
-        if (!best || cost < best.cost) best = { cost, x, y };
+        if (cost < bestCost || (allowTie && cost === bestCost && (y < bestY || (y === bestY && x < bestX)))) {
+          bestCost = cost;
+          bestX = x;
+          bestY = y;
+        }
       }
     };
     // The card's middle is kept far enough inside the view for the whole card to be in it, where the view is big enough.
@@ -958,42 +1316,145 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     const x1 = Math.max(0, bounds.x1 - halfW - margin);
     const y0 = Math.min(0, bounds.y0 + halfH + margin);
     const y1 = Math.max(0, bounds.y1 - halfH - margin);
-    for (let y = y0; y <= y1 + 1e-9; y += step) for (let x = x0; x <= x1 + 1e-9; x += step) weigh(x, y);
-    weigh(Math.min(x1, Math.max(x0, wantX)), Math.min(y1, Math.max(y0, wantY)));
-  }
-  const found = best as unknown as { cost: number; x: number; y: number };
-  const capM = capAt(found.x, found.y);
-  const widthM = input.widthCaps * capM;
-  const heightM = input.heightCaps * capM;
-  const hung = hang(view, found.x, found.y, distanceM, widthM, heightM);
-  const rAxis = turn([1, 0, 0], hung.q);
-  const uAxis = turn([0, 1, 0], hung.q);
-  let minDeg = Infinity;
-  for (const sx of [-1, 1]) {
-    for (const sy of [-1, 1]) {
-      const corner = add(add(hung.p, mul(rAxis, (sx * widthM) / 2)), mul(uAxis, (sy * heightM) / 2));
-      const inward = add(corner, mul(uAxis, -sy * capM));
-      const v1 = sub(corner, view.eye);
-      const v2 = sub(inward, view.eye);
-      const dp = v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2];
-      const d = (Math.acos(Math.min(1, Math.max(-1, dp / (len(v1) * len(v2))))) * 180) / Math.PI;
-      if (d < minDeg) minDeg = d;
-    }
-  }
-  return {
-    p: hung.p,
-    q: hung.q,
-    widthM,
-    heightM,
-    capM,
-    capDegrees: minDeg,
-    distanceM,
-    atEdge: !inView,
-    forced,
-    softHit,
-    obstacleHit,
-    rect: hung.rect,
+    const xs: number[] = [];
+    for (let x = x0; x <= x1 + 1e-9; x += step) xs.push(x);
+    const ys: number[] = [];
+    for (let y = y0; y <= y1 + 1e-9; y += step) ys.push(y);
+    const cx = Math.max(0, Math.min(xs.length - 1, Math.round((wantX - x0) / step)));
+    const cy = Math.max(0, Math.min(ys.length - 1, Math.round((wantY - y0) / step)));
+    const rowObsBuf: Rect[] = [];
+    const rowSoftBuf: Rect[] = [];
+    const sweepForcedRow = (iy: number): boolean => {
+      const y = ys[iy];
+      const dy = y - wantY;
+      const dyFar = (dy > 0 ? dy * 2.5 : -dy) * fFar;
+      if (dyFar > bestCost) return false;
+      rowObsBuf.length = 0;
+      if (proj.obstaclesBB && y + fUbY > proj.obstaclesBB.y0 && y - fUbY < proj.obstaclesBB.y1) {
+        for (let i = 0; i < proj.obstacles.length; i++) {
+          const o = proj.obstacles[i];
+          if (y + fUbY > o.y0 && y - fUbY < o.y1) rowObsBuf.push(o);
+        }
+      }
+      curRowObs = rowObsBuf;
+      rowSoftBuf.length = 0;
+      if (proj.softBB && y + fUbY > proj.softBB.y0 && y - fUbY < proj.softBB.y1) {
+        for (let i = 0; i < proj.softObstacles.length; i++) {
+          const s = proj.softObstacles[i];
+          if (y + fUbY > s.y0 && y - fUbY < s.y1) rowSoftBuf.push(s);
+        }
+      }
+      curRowSoft = rowSoftBuf;
+      weigh(xs[cx], y, true);
+      for (let d = 1; ; d++) {
+        let anyX = false;
+        const il = cx - d;
+        if (il >= 0) {
+          const xl = xs[il];
+          if (dyFar + Math.abs(xl - wantX) * 1.25 * fFar <= bestCost) {
+            anyX = true;
+            weigh(xl, y, true);
+          }
+        }
+        const ir = cx + d;
+        if (ir < xs.length) {
+          const xr = xs[ir];
+          if (dyFar + Math.abs(xr - wantX) * 1.25 * fFar <= bestCost) {
+            anyX = true;
+            weigh(xr, y, true);
+          }
+        }
+        if (!anyX) break;
+      }
+      return true;
+    };
+    const maxD = Math.max(cy, ys.length - 1 - cy);
+    const ROWS_PER_SLICE = 18;
+    let curD = 0;
+    let seeded = false;
+    return (): Placement | null => {
+      if (ys.length > 0 && xs.length > 0) {
+        if (!seeded) {
+          seeded = true;
+          const nx1 = xs.length - 1;
+          const ny1 = ys.length - 1;
+          const seedPts: [number, number][] = [
+            [cx, cy],
+            [cx, ny1],
+            [0, ny1],
+            [nx1, ny1],
+            [0, 0],
+            [nx1, 0],
+          ];
+          for (let k = 0; k < seedPts.length; k++) {
+            const [six, siy] = seedPts[k];
+            weigh(xs[six], ys[siy], true);
+          }
+          sweepForcedRow(cy);
+          curD = 1;
+        }
+        let rowsDone = 0;
+        while (curD <= maxD && rowsDone < ROWS_PER_SLICE) {
+          let anyY = false;
+          const id = cy - curD;
+          if (id >= 0 && sweepForcedRow(id)) anyY = true;
+          const iu = cy + curD;
+          if (iu < ys.length && sweepForcedRow(iu)) anyY = true;
+          curD++;
+          rowsDone += 2;
+          if (!anyY) {
+            curD = maxD + 1;
+            break;
+          }
+        }
+        if (curD <= maxD) return null;
+      }
+      curRowObs = proj.obstacles;
+      curRowSoft = proj.softObstacles;
+      weigh(Math.min(x1, Math.max(x0, wantX)), Math.min(y1, Math.max(y0, wantY)), false);
+      if (bestCost < Infinity) best = { cost: bestCost, x: bestX, y: bestY };
+      return finalize(true);
+    };
   };
+  return {
+    step(): Placement | null {
+      if (donePlacement) return donePlacement;
+      if (stage === 0) {
+        const res = runStage0();
+        if (res) {
+          donePlacement = res;
+          return res;
+        }
+        detachBuffers();
+        stage = 1;
+        return null;
+      }
+      if (stage === 1) {
+        const res = runStage1();
+        if (res) {
+          donePlacement = res;
+          return res;
+        }
+        stage = 2;
+        return null;
+      }
+      if (!forcedRunner) forcedRunner = initForced();
+      const res = forcedRunner();
+      if (res) {
+        donePlacement = res;
+        return res;
+      }
+      return null;
+    },
+  };
+};
+
+export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Placement => {
+  const job = startPlaceCaption(input, c);
+  for (;;) {
+    const res = job.step();
+    if (res) return res;
+  }
 };
 
 /**

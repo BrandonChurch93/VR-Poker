@@ -13,7 +13,7 @@ import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize, handNameSize } from "./cards";
-import { boxOfPlacement, eyesView, overlaps, placeCaption, rectOfBox, stillGood, stillInView, turn, turnedTo, type Box, type Placement, type PlacerInput } from "./placer";
+import { boxOfPlacement, eyesView, overlaps, placeCaption, rectOfBox, startPlaceCaption, stillGood, stillInView, turn, turnedTo, type Box, type PlaceJob, type Placement, type PlacerInput } from "./placer";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -243,10 +243,23 @@ const getLineInfo = (lineId: string, startTick: number, endTick: number, c: Show
   return info;
 };
 
+interface PendingPlaceJob {
+  job: PlaceJob;
+  phase: "primary" | "noLookahead" | "steppedLa" | "steppedBase";
+  startedTick: number;
+  slideSince: number;
+  input: PlacerInput;
+  taken: Box[];
+  laFaces: Box[];
+  steppedFaces: Box[] | null;
+  old: Caption["place"] | undefined;
+  canKeepOldOnSoft: boolean;
+}
 /** Per-world caption placement state: active slide targets and last full pose-check signature so steady captions don't re-solve poses every tick. */
 interface WorldUiCache {
   slideTargets: Map<string, { target: Placement; startedTick: number }>;
   softBlocked: Map<string, string>;
+  pendingJobs: Map<string, PendingPlaceJob>;
   lastCheckTick: number;
   headP: Vec3;
   headQ: Quat;
@@ -268,6 +281,7 @@ const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
     c = {
       slideTargets: new Map(),
       softBlocked: new Map(),
+      pendingJobs: new Map(),
       lastCheckTick: -999,
       headP: [0, 0, 0],
       headQ: [0, 0, 0, 1],
@@ -297,6 +311,7 @@ const init = (world: World, ctx: Ctx): void => {
   uiCacheMap.set(world, {
     slideTargets: new Map(),
     softBlocked: new Map(),
+    pendingJobs: new Map(),
     lastCheckTick: -999,
     headP: [0, 0, 0],
     headQ: [0, 0, 0, 1],
@@ -496,6 +511,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       const cheapNeedCheck =
         !allPlaced ||
         slideTargets.size > 0 ||
+        cache.pendingJobs.size > 0 ||
         headMoved ||
         linesKey !== cache.linesKey ||
         actionsKey !== cache.actionsKey ||
@@ -531,7 +547,17 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       if (!needCheck) {
         for (const a of active) now.push(a.caption);
       } else {
-        cache.lastCheckTick = tick;
+        const hadPendingOnly =
+          cache.pendingJobs.size > 0 &&
+          allPlaced &&
+          slideTargets.size === 0 &&
+          !headMoved &&
+          linesKey === cache.linesKey &&
+          actionsKey === cache.actionsKey &&
+          cardsSig === cache.cardsSig &&
+          tick - cache.lastCheckTick < checkInterval &&
+          !faceNeedsCheck;
+        if (!hadPendingOnly) cache.lastCheckTick = tick;
         cache.headP = [hp[0], hp[1], hp[2]];
         cache.headQ = [hq[0], hq[1], hq[2], hq[3]];
         cache.actionsKey = actionsKey;
@@ -647,6 +673,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           const allowTable = blk === "obs";
           const heldAge = old ? tick - old.sinceTick : MIN_HOLD_TICKS;
           if (
+            !cache.pendingJobs.has(d.caption.lineId) &&
             old &&
             clearOfSteppedAndDrawnFaces(old) &&
             (stillGood(
@@ -664,9 +691,17 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             taken.push(box);
             takenMeta.push({ box, effEndTick: d.effEndTick });
             slideTargets.delete(d.caption.lineId);
+            cache.pendingJobs.delete(d.caption.lineId);
           } else {
             if (old) kept.set(d.caption, old);
             d.caption.place = null;
+          }
+        }
+        // Drop any pending placement job whose line is no longer active.
+        if (cache.pendingJobs.size > 0) {
+          const activeIds = new Set(due.map((d) => d.caption.lineId));
+          for (const k of cache.pendingJobs.keys()) {
+            if (!activeIds.has(k)) cache.pendingJobs.delete(k);
           }
         }
         for (const d of due) {
@@ -675,7 +710,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             // B1418 (3): A plate is first drawn in the place it will hold. If an already-hanging plate
             // occupying this speaker's preferred slot frees within WAIT_TOP_SLOT_TICKS (e.g. next tick),
             // wait for that slot instead of briefly flashing in a fallback spot.
-            if (!old && takenMeta.length > 0) {
+            if (!old && takenMeta.length > 0 && !cache.pendingJobs.has(d.caption.lineId)) {
               const expiring = takenMeta.filter((tm) => {
                 const rem = tm.effEndTick - tick;
                 return rem >= 1 && rem <= WAIT_TOP_SLOT_TICKS && d.effEndTick - tick > rem + 15;
@@ -698,9 +733,15 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             const cached = old ? slideTargets.get(d.caption.lineId) : undefined;
             // Reuse an in-flight slide target if it is still clear of all faces/obstacles/taken boxes;
             // only re-run `placeCaption` when the caption first comes up or its target is no longer clear.
-            let found: Placement;
+            let found: Placement | null = null;
             let slideSince = cached ? cached.startedTick : tick;
+            let applyInput = d.input;
+            let applyTaken = taken;
+            let applyOld = old;
+            let usedPending = false;
+            const existingPending = cache.pendingJobs.get(d.caption.lineId);
             if (
+              !existingPending &&
               cached &&
               !cached.target.forced &&
               stillGood(
@@ -715,29 +756,128 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             ) {
               found = cached.target;
             } else {
-              const laFaces = getLookaheadFaces();
-              found = placeCaption({ ...d.input, faces: laFaces, taken }, c);
+              let pj = existingPending;
+              if (!pj) {
+                const laFaces = getLookaheadFaces();
+                const canKeepOldOnSoft =
+                  old !== undefined &&
+                  clearOfSteppedAndDrawnFaces(old) &&
+                  stillGood({ ...d.input, softObstacles: [], taken }, old);
+                pj = {
+                  job: startPlaceCaption({ ...d.input, faces: laFaces, taken: [...taken], skipSoft: canKeepOldOnSoft, skipForced: canKeepOldOnSoft }, c),
+                  phase: "primary",
+                  startedTick: tick,
+                  slideSince,
+                  input: d.input,
+                  taken: [...taken],
+                  laFaces,
+                  steppedFaces: null,
+                  old,
+                  canKeepOldOnSoft,
+                };
+                cache.pendingJobs.set(d.caption.lineId, pj);
+              }
               const clearsAllFaces = (pl: Placement, faceList: Box[]): boolean => {
-                const br = rectOfBox(d.input.view, boxOfPlacement(pl));
+                const br = rectOfBox(pj!.input.view, boxOfPlacement(pl));
                 if (!br) return true;
                 for (let i = 0; i < faceList.length; i++) {
-                  const hr = rectOfBox(d.input.view, faceList[i]);
+                  const hr = rectOfBox(pj!.input.view, faceList[i]);
                   if (hr && overlaps(br, hr)) return false;
                 }
                 return true;
               };
-              if (laFaces !== d.input.faces && (!stillInView(d.input.view, found) || !clearsAllFaces(found, d.input.faces))) {
-                found = placeCaption({ ...d.input, taken }, c);
-              }
-              const steppedFaces = MEN.map((m) => headBox(world, m, c));
-              if (!clearsAllFaces(found, steppedFaces)) {
-                const retry = placeCaption({ ...d.input, faces: [...laFaces, ...steppedFaces], taken }, c);
-                if (stillInView(d.input.view, retry) && clearsAllFaces(retry, d.input.faces) && clearsAllFaces(retry, steppedFaces)) {
-                  found = retry;
+              const oldSafeToHold =
+                pj.old != null &&
+                stillInView(eyes, pj.old) &&
+                clearOfSteppedAndDrawnFaces(pj.old);
+              const mustFinishNow = pj.old ? !oldSafeToHold : true;
+              const runOneStep = (): Placement | null => {
+                if (mustFinishNow) {
+                  for (;;) {
+                    const r = pj!.job.step();
+                    if (r) return r;
+                  }
+                }
+                const r = pj!.job.step();
+                if (r) return r;
+                // For a brand-new plate on its first tick, run Stage 1 (soft/table/plain) synchronously
+                // so a second simultaneous speaker still appears on tick 0; only yield if it falls into `forced`.
+                if (!pj!.old && tick === pj!.startedTick && pj!.phase === "primary") {
+                  return pj!.job.step();
+                }
+                return null;
+              };
+              let stepRes = runOneStep();
+              // Advance through retry phases (synchronously if mustFinishNow, otherwise yield across ticks <= 2).
+              while (stepRes) {
+                if (pj.phase === "primary") {
+                  if (
+                    pj.laFaces !== pj.input.faces &&
+                    !(pj.canKeepOldOnSoft && (stepRes.forced || stepRes.softHit)) &&
+                    (!stillInView(pj.input.view, stepRes) || !clearsAllFaces(stepRes, pj.input.faces))
+                  ) {
+                    pj.phase = "noLookahead";
+                    pj.job = startPlaceCaption({ ...pj.input, taken: pj.taken, skipSoft: pj.canKeepOldOnSoft, skipForced: pj.canKeepOldOnSoft }, c);
+                    stepRes = mustFinishNow ? runOneStep() : null;
+                    continue;
+                  }
+                  if (!(pj.canKeepOldOnSoft && (stepRes.forced || stepRes.softHit))) {
+                    const steppedFaces = pj.steppedFaces ?? MEN.map((m) => headBox(world, m, c));
+                    pj.steppedFaces = steppedFaces;
+                    if (!clearsAllFaces(stepRes, steppedFaces)) {
+                      pj.phase = "steppedLa";
+                      pj.job = startPlaceCaption({ ...pj.input, faces: [...pj.laFaces, ...steppedFaces], taken: pj.taken }, c);
+                      stepRes = mustFinishNow ? runOneStep() : null;
+                      continue;
+                    }
+                  }
+                  found = stepRes;
+                  break;
+                } else if (pj.phase === "noLookahead") {
+                  if (!(pj.canKeepOldOnSoft && (stepRes.forced || stepRes.softHit))) {
+                    const steppedFaces = pj.steppedFaces ?? MEN.map((m) => headBox(world, m, c));
+                    pj.steppedFaces = steppedFaces;
+                    if (!clearsAllFaces(stepRes, steppedFaces)) {
+                      pj.phase = "steppedLa";
+                      pj.job = startPlaceCaption({ ...pj.input, faces: [...pj.laFaces, ...steppedFaces], taken: pj.taken }, c);
+                      stepRes = mustFinishNow ? runOneStep() : null;
+                      continue;
+                    }
+                  }
+                  found = stepRes;
+                  break;
+                } else if (pj.phase === "steppedLa") {
+                  const steppedFaces = pj.steppedFaces!;
+                  if (stillInView(pj.input.view, stepRes) && clearsAllFaces(stepRes, pj.input.faces) && clearsAllFaces(stepRes, steppedFaces)) {
+                    found = stepRes;
+                    break;
+                  }
+                  pj.phase = "steppedBase";
+                  pj.job = startPlaceCaption({ ...pj.input, faces: [...pj.input.faces, ...steppedFaces], taken: pj.taken, skipSoft: pj.canKeepOldOnSoft, skipForced: pj.canKeepOldOnSoft }, c);
+                  stepRes = mustFinishNow ? runOneStep() : null;
+                  continue;
                 } else {
-                  found = placeCaption({ ...d.input, faces: [...d.input.faces, ...steppedFaces], taken }, c);
+                  found = stepRes;
+                  break;
                 }
               }
+              if (!found) {
+                // Still slicing: keep existing plate in place if it was already hung; otherwise wait <= 2 ticks.
+                if (pj.old) {
+                  d.caption.place = pj.old;
+                  const box = boxOfPlacement(pj.old);
+                  taken.push(box);
+                  takenMeta.push({ box, effEndTick: d.effEndTick });
+                  now.push(d.caption);
+                }
+                continue;
+              }
+              cache.pendingJobs.delete(d.caption.lineId);
+              applyInput = pj.input;
+              applyTaken = pj.taken;
+              applyOld = pj.old ?? undefined;
+              slideSince = cached ? cached.startedTick : tick;
+              usedPending = true;
               if (!found.forced) slideTargets.set(d.caption.lineId, { target: found, startedTick: slideSince });
               else slideTargets.delete(d.caption.lineId);
             }
@@ -745,31 +885,41 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             else if (found.obstacleHit) softBlocked.set(d.caption.lineId, "obs");
             else softBlocked.delete(d.caption.lineId);
             const sameSpot =
-              old !== undefined &&
-              Math.hypot(found.p[0] - old.p[0], found.p[1] - old.p[1], found.p[2] - old.p[2]) < 1e-3;
-            if (sameSpot && old && clearOfSteppedAndDrawnFaces(old) && stillInView(d.input.view, old)) {
+              applyOld !== undefined &&
+              Math.hypot(found.p[0] - applyOld.p[0], found.p[1] - applyOld.p[1], found.p[2] - applyOld.p[2]) < 1e-3;
+            const oldClearsFaces = (pl: NonNullable<Caption["place"]>): boolean => {
+              if (!usedPending) return clearOfSteppedAndDrawnFaces(pl);
+              const br = rectOfBox(applyInput.view, boxOfPlacement(pl));
+              if (!br) return true;
+              for (let i = 0; i < applyInput.faces.length; i++) {
+                const hr = rectOfBox(applyInput.view, applyInput.faces[i]);
+                if (hr && overlaps(br, hr)) return false;
+              }
+              return clearOfSteppedAndDrawnFaces(pl);
+            };
+            if (sameSpot && applyOld && oldClearsFaces(applyOld) && stillInView(applyInput.view, applyOld)) {
               slideTargets.delete(d.caption.lineId);
-              d.caption.place = old;
-            } else if ((found.forced || found.softHit) && old && clearOfSteppedAndDrawnFaces(old) && stillGood({ ...d.input, softObstacles: [], taken }, old)) {
+              d.caption.place = applyOld;
+            } else if ((found.forced || found.softHit) && applyOld && oldClearsFaces(applyOld) && stillGood({ ...applyInput, softObstacles: [], taken: applyTaken }, applyOld)) {
               slideTargets.delete(d.caption.lineId);
-              d.caption.place = old;
-            } else if (found.obstacleHit && old && clearOfSteppedAndDrawnFaces(old) && stillGood({ ...d.input, tableObstacles: [], taken }, old)) {
+              d.caption.place = applyOld;
+            } else if (found.obstacleHit && applyOld && oldClearsFaces(applyOld) && stillGood({ ...applyInput, tableObstacles: [], taken: applyTaken }, applyOld)) {
               slideTargets.delete(d.caption.lineId);
-              d.caption.place = old;
-            } else if (old && stillInView(d.input.view, old)) {
-              const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
+              d.caption.place = applyOld;
+            } else if (applyOld && stillInView(applyInput.view, applyOld)) {
+              const stepped = slidePlacement(applyInput.view.eye, applyOld, found, slideSince);
               const arrived =
                 Math.hypot(stepped.p[0] - found.p[0], stepped.p[1] - found.p[1], stepped.p[2] - found.p[2]) < 1e-3;
-              const steppedClearOfSteppedHeads = clearOfSteppedAndDrawnFaces(stepped);
+              const steppedClearOfSteppedHeads = oldClearsFaces(stepped);
               if (
                 arrived ||
                 !steppedClearOfSteppedHeads ||
                 !stillGood(
                   {
-                    ...d.input,
-                    tableObstacles: found.obstacleHit ? [] : d.input.tableObstacles,
-                    softObstacles: found.softHit ? [] : d.input.softObstacles,
-                    taken,
+                    ...applyInput,
+                    tableObstacles: found.obstacleHit ? [] : applyInput.tableObstacles,
+                    softObstacles: found.softHit ? [] : applyInput.softObstacles,
+                    taken: applyTaken,
                   },
                   stepped,
                 )
