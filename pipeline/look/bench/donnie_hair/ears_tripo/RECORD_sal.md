@@ -726,3 +726,36 @@ Every number MEASURED on the file and tree named unless marked. Trial copies are
 - Film tips (`hair_tips.py --hairMesh hair`, read only, film head of 900b8e93): his hair not under the shell 19.2 mm2 in x -56..56 (52.5 in -82..82), the shell beyond his hair 20.7 (42.9); rough bound 177.2 / 195.7, rough a10 22.4 / 214.1. `hair_tips.py` now takes back a step that turns a row by more than 90 degrees in space; a10 with it is byte-equal.
 
 Proofs: `sal.r16.merge20.laugh.seat6x.ear_px.{json,jpg}`, `sal.r16.a681145b.laugh.seat3x.ear_px.{json,jpg}` (rows rough, film; columns shader, classes, hair, ears on top), `donnie.r16.hair_lab.game6x.rest.{json,jpg}` (rows his, bound, n4, n2; left the still, right the hair mask's edge in cyan and the blot's px in red), `donnie.r16.ntex.*`, `donnie.r16.rows_under_his.*`, `donnie.r16.hair_normals.a11.json`, `donnie.r16.film_tips.read.*`.
+
+## ROUND 16, second part (a11, B1478 (2) / B1500 (2); written 6:24 AM MT, Dec 6)
+
+Head read: Donnie's rough of 900b8e93 (sha256 b6b751c7..., 6,473 points) for every still; tree /tmp/join 4bd5686b, game's shader, seat, 6x
+(aim 0.698,1.320,0.041, fov 4.8), 1920x1080. At 6:23 AM MT the head's builder named 20cf7f34 (rough sha256 f0e12456..., 6,653 points, hair rows from 9163):
+MEASURED the hair's 1,575 points and 2,701 rows stand at the same places in both files (0.0 mm; row middles equal), so a10 and a11 were made again on it by the tools.
+
+Trials (trial copies, not bound files):
+- a10 on 20cf7f34: hair_tips.py as before; patch donnie_rough_tips.a10.on20cf7f34.patch.npz sha256 d90fc8ba..., 21 points moved, 11 new, 20 rows changed, 27 added; proofs/donnie.r16.tips.a10.on20cf7f34.json.
+- a11 (the corner piece): a10 with 8 points put back at the bound file's places (4190, 6362, 4955, 6466, 4954, 4957, 4191, 6359); hair_lift_rows.py --putBack ... --budget 0.
+  Patch on top of a10: donnie_rough_corner.a11.on20cf7f34.patch.npz sha256 b6ff4ee3... (8 moves). The same file as one patch on 20cf7f34's rough:
+  donnie_rough_tips.a11.on20cf7f34.patch.npz sha256 ea447382... (13 moved, 11 new, 20 rows changed, 27 added); MEASURED points, rows, normals, uv of patch-on-rough against the trial: 0.0.
+- a11s (the fringe's sunk rows split and lifted, on a10 without the corner): hair_lift_rows.py defaults; 10 splits, 9 refused for a turned row; row 10148 split twice (lift 2.53, 2.14 mm). proofs/donnie.r16.lift.a11s.splits.json.
+
+MEASURED, 6x (proofs/donnie.r16.lift.a11.game6x.count.json, cells jpg; proofs/donnie.r16.hair_lab.a11.game6x.rest.json, jpg):
+| | rest off his | toPlayer | toSal | hair px lost against the bound | won | blot px (dark here, his hair not dark) | row 10148's dark piece |
+| bound | 301,873 | 460,629 | 328,108 | - | - | 74,512 | 4,678 |
+| a10 | 297,634 | 453,138 | 327,630 | 1,433 | 11,853 | 74,530 | 4,678 |
+| a11 (corner) | 297,316 | 453,399 | 327,336 | 162 | 11,688 | 74,828 | 4,678 |
+| a11s (splits) | 297,948 | 452,827 | 325,347 | 1,433 | 11,853 | 74,822 | 5,086 |
+Rows facing against the mean of their normals: bound 56, a10 67, a11 66.
+The splits do not make the blot smaller: row 10148's dark piece grows by 408 px, the blot's total by 292; rest is 314 px farther than a10, toSal 2,283 nearer.
+SEEN on the cells (not counted): in a11s a lit three-cornered piece stands in the middle lock where the new point was lifted, the dark around it stays.
+
+What draws the dark piece on row 10148, MEASURED: its colour texels are not dark (75.5, 39.7, 46.1; the still there 11.3, 1.5, 4.8; his still 107.3, 54.0, 44.4);
+the row faces as its normals (dot 0.81); flat normal texels make it larger (n2: 7,010 px); the lift leaves it. A still with every casting light's shadow turned off
+(game_three_views.mjs --noShadow; 1 light) differs from the plain still in 0 px of 2,073,600: either the switch does not reach the game's shader or no shadow
+is drawn; UNKNOWN which. config/look.json names a lamp with a shadow map of 2048 px and shadowNormalBias 0.012. STATED: the piece's stepped outline has the look of a
+shadow map's texels (seen, not measured). Not done: the lamp's place read from the page and a cast from the row toward it to name the rows in the way.
+
+Limits of the reader, MEASURED: Brandon's hair mask has 963,190 px, of which 94,214 go in a 2 px opening (specks over the forehead and thin edges); they are outside the
+Lab mean (mask eroded 4 px) but inside every "of them his hair" count. seat_hair_lab.py now refuses a still whose head file's sha256 is not the record's
+(a renamed trial was read with the wrong file once at 6:21 and counted again). a11 was not drawn at 3x, and not drawn on 20cf7f34's file (the hair is equal by place).

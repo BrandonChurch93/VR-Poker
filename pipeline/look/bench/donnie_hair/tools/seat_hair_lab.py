@@ -9,7 +9,8 @@ row's three points are _PART 6. Brandon's hair px: his points (arrays in --array
 picture (his points stand about 3 px apart at 6x: smaller dots let the back of the head show through); a px is hair when the nearest point is a point of a kept hair triangle (--kept). Both masks are drawn by this tool, not by the game.
 Lab: CIE Lab (D65) of the still's own 8-bit sRGB values, the mean over a mask shrunk by --shrink px; the distance is between two means.
 Blot: the px of the built hair mask whose r+g+b is under --dark where Brandon's still has hair that is NOT under --dark, as pieces (4-joined); for the largest pieces, the rows under them, the z
-of the normal picture's texels and the colour picture's values there. The crop of the sheet is cut where the first still's hair stands."""
+of the normal picture's texels and the colour picture's values there. --against NAME (a still named before): the hair px of NAME's
+mask that this still's mask has lost, and won, with how many of them are his hair (his dots stand up to 3 px beyond his hair's edge); whatStandsThereNow lists row, px and the row's _PART. The crop of the sheet is cut where the first still's hair stands."""
 import sys, io, json, argparse, os, hashlib
 import numpy as np
 from PIL import Image
@@ -18,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import ear_glbio as g
 ap = argparse.ArgumentParser(); ap.add_argument('--his', required=True); ap.add_argument('--stills', required=True); ap.add_argument('--json'); ap.add_argument('--sheet')
 ap.add_argument('--arrays', default='/tmp/tripo/donnie'); ap.add_argument('--frames', default=os.path.join(HERE, '..', 'tripo', 'hair.on_head.frames.json')); ap.add_argument('--key', default='donnie.rough')
-ap.add_argument('--kept', default=os.path.join(HERE, '..', 'tripo', 'donnie.hair.kept.npz')); ap.add_argument('--dark', type=int, default=60); ap.add_argument('--shrink', type=int, default=4); ap.add_argument('--dot', type=int, default=3); ap.add_argument('--box', default=''); ap.add_argument('--sheetStills', default='')        # --box x0,y0,x1,y1: the hair's dark px inside that box of the still, each still
+ap.add_argument('--kept', default=os.path.join(HERE, '..', 'tripo', 'donnie.hair.kept.npz')); ap.add_argument('--dark', type=int, default=60); ap.add_argument('--shrink', type=int, default=4); ap.add_argument('--dot', type=int, default=3); ap.add_argument('--box', default=''); ap.add_argument('--against', default=''); ap.add_argument('--sheetStills', default='')        # --box x0,y0,x1,y1: the hair's dark px inside that box of the still, each still
 a = ap.parse_args()
 
 def cam(rec):
@@ -68,12 +69,13 @@ def hpic(ti):
 def hat(Pc, uv): return Pc[np.clip((uv[:, 1] * Pc.shape[0]).astype(int), 0, Pc.shape[0] - 1), np.clip((uv[:, 0] * Pc.shape[1]).astype(int), 0, Pc.shape[1] - 1)]
 hn = hat(hpic(hm['normalTexture']['index']), UVb[hpts]).astype(float) / 127.5 - 1; hzz = hn[:, 2] / np.maximum(np.linalg.norm(hn, axis=1), 1e-9); hc = hat(hpic(hm['pbrMetallicRoughness']['baseColorTexture']['index']), UVb[hpts])
 out = {'tool': 'pipeline/look/bench/donnie_hair/tools/seat_hair_lab.py', 'darkRule': 'r+g+b under %d' % a.dark, 'shrinkPx': a.shrink, 'view': rec['view'], 'camera': rec['camera'], 'tree': rec['checkout'],
-       'his': {'still': os.path.basename(a.his), 'hairPx': int(his_hair.sum()), 'headPx': int(his_any.sum()), 'hairMeanLab': mean_lab(HIS, shrink(his_hair, a.shrink)), 'hairPxInTheMean': int(shrink(his_hair, a.shrink).sum()),
+       'his': {'still': os.path.basename(a.his), 'hairPx': int(his_hair.sum()), 'hairPxInSpecksThatA2pxOpeningRemoves': int(his_hair.sum() - nd.binary_opening(his_hair, iterations=2).sum()), 'headPx': int(his_any.sum()), 'hairMeanLab': mean_lab(HIS, shrink(his_hair, a.shrink)), 'hairPxInTheMean': int(shrink(his_hair, a.shrink).sum()),
                'hairDarkPx': int((his_hair & (HIS.astype(int).sum(2) < a.dark)).sum()), 'hairMeanRgb': [round(float(v), 1) for v in HIS[shrink(his_hair, a.shrink)].mean(0)],
                'atHisHairPoints': {'points': int(len(hpts)), 'normalZ_5_mid_95': [round(float(v), 3) for v in np.percentile(hzz, [5, 50, 95])], 'shareNormalZOver0.98': round(float((hzz > 0.98).mean()), 4), 'shareNormalZUnder0.85': round(float((hzz < 0.85).mean()), 4), 'colourMeanRgb': [round(float(v), 1) for v in hc.mean(0)], 'colourMeanLab': [round(float(v), 2) for v in lab(hc).mean(0)]}}, 'stills': {}}
-cells = []; cache = {}
+cells = []; cache = {}; masks = {}; whos = {}
 for item in a.stills.split(','):
     name, path = item.split('='); rec = json.load(open(path + '.record.json')); W, H, proj = cam(rec); IM = np.asarray(Image.open(path).convert('RGB')); glb = rec['head']['file']
+    assert hashlib.sha256(open(glb, 'rb').read()).hexdigest() == rec['head']['sha256'], 'the head file at %s is not the one the still was drawn on' % glb
     J, B = g.load(glb); M = g.read_mesh(J, B, 'head'); T = M['T']; part = M['part'].ravel(); key = hashlib.sha256(M['P'].tobytes() + T.tobytes()).hexdigest()
     if key not in cache: cache[key] = raster_rows(proj(M['P'].astype(np.float64)), T, W, H)
     who, bw = cache[key]; ishair = (part[T] == 6).all(1); hair = (who >= 0) & ishair[np.maximum(who, 0)]; s = IM.astype(int).sum(2); dark = hair & (s < a.dark); blot = dark & his_hair & (HIS.astype(int).sum(2) >= a.dark)
@@ -96,13 +98,19 @@ for item in a.stills.split(','):
                      'hairMeanRgb': [round(float(v), 1) for v in IM[hair & bm].mean(0)], 'hisHairMeanRgb': [round(float(v), 1) for v in HIS[his_hair & bm].mean(0)], 'hairPxWithTexelZUnder0.5': int((zb_ < 0.5).sum()), 'hairPxWithTexelZUnder0.85': int((zb_ < 0.85).sum())}
     labp, n = nd.label(blot); sizes = nd.sum(np.ones_like(labp), labp, range(1, n + 1)) if n else []
     o_['blotPiecesCount'] = int(n)
-    for i in np.argsort(sizes)[::-1][:10]:
+    for i in np.argsort(sizes)[::-1][:40]:
         m = labp == i + 1; yy, xx = np.where(m); z, c = texels(m); rows, cnt = np.unique(who[m], return_counts=True); P3 = M['P'][T[rows]].astype(np.float64); gn = np.cross(P3[:, 1] - P3[:, 0], P3[:, 2] - P3[:, 0]); gn /= np.maximum(np.linalg.norm(gn, axis=1, keepdims=True), 1e-12)
         o_['blotPieces'].append({'px': int(m.sum()), 'box': [int(xx.min()), int(yy.min()), int(xx.max()), int(yy.max())], 'rows': int(len(rows)), 'rowsWithMostPx': [[int(r), int(k)] for r, k in sorted(zip(rows, cnt), key=lambda t: -t[1])[:6]],
                                 'texelNormalZ_5_mid_95': [round(float(v), 3) for v in np.percentile(z, [5, 50, 95])], 'pxWithTexelZUnder0.5': int((z < 0.5).sum()), 'pxWithTexelZUnder0.85': int((z < 0.85).sum()),
                                 'colourTexelMeanRgb': [round(float(v), 1) for v in c.mean(0)], 'stillMeanRgb': [round(float(v), 1) for v in IM[m].mean(0)], 'hisStillMeanRgbThere': [round(float(v), 1) for v in HIS[m].mean(0)], 'hisHairPxThere': int((m & his_hair).sum()),
                                 'placeInTheHeadFileMm': [round(float(v) * 1000, 1) for v in M['P'][T[rows]].reshape(-1, 3).mean(0)], 'rowsMeanNormalInTheHeadFile': [round(float(v), 2) for v in gn.mean(0)]})
-    out['stills'][name] = o_
+    out['stills'][name] = o_; masks[name] = hair; whos[name] = (who, M['P'], T)
+    if a.against and a.against in masks and name != a.against:      # the mask's px lost and won against another still's, and what Brandon's file has there
+        lost = masks[a.against] & ~hair; won = hair & ~masks[a.against]; ll, ln = nd.label(lost); ls = nd.sum(np.ones_like(ll), ll, range(1, ln + 1)) if ln else np.zeros(0); pieces = []
+        for i in np.argsort(ls)[::-1][:5]:
+            m = ll == i + 1; yy, xx = np.where(m); w_, P_, T_ = whos[a.against]; rr, cc = np.unique(w_[m], return_counts=True); pieces.append({'rowsOfTheOtherStillThere': [[int(r), int(k)] for r, k in sorted(zip(rr, cc), key=lambda t: -t[1])[:6]], 'placeInTheOtherFileMm': [round(float(v) * 1000, 1) for v in P_[T_[rr]].reshape(-1, 3).mean(0)], 'whatStandsThereNow': [[int(r), int(k), int(part[T[r]].max()) if r >= 0 else -1] for r, k in sorted(zip(*np.unique(who[m], return_counts=True)), key=lambda t: -t[1])[:4]], 'px': int(m.sum()), 'box': [int(xx.min()), int(yy.min()), int(xx.max()), int(yy.max())], 'hisHairPxThere': int((m & his_hair).sum()), 'stillMeanRgb': [round(float(v), 1) for v in IM[m].mean(0)], 'hisStillMeanRgbThere': [round(float(v), 1) for v in HIS[m].mean(0)]})
+        o_['against'] = {'still': a.against, 'hairPxLost': int(lost.sum()), 'ofThemHisHair': int((lost & his_hair).sum()), 'hairPxWon': int(won.sum()), 'ofThemHisHair_': int((won & his_hair).sum()), 'largestLostPieces': pieces,
+                         'hisHairNotUnderTheBuiltHairPx': int((his_hair & ~hair).sum()), 'builtHairBeyondHisHairPx': int((hair & ~his_hair).sum())}
     if a.sheet and (not a.sheetStills or name in a.sheetStills.split(',')):
         ys, xs = np.where(hair | his_hair); bx = (max(xs.min() - 20, 0), max(ys.min() - 20, 0), min(xs.max() + 20, W), min(ys.max() + 20, H))
         def edge(im, m, col): e = m & ~nd.binary_erosion(m, iterations=2); im = im.copy(); im[e] = col; return im

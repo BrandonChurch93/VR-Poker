@@ -216,3 +216,13 @@ echo PAIRDONE
 # python3 -B ../tripo/hair_rows_under_his.py /tmp/ears/d1/donnie-head.rough.glb --rows 10148,9961,9962,10560,10537 --json proofs/donnie.r16.rows_under_his.bound.json
 # python3 -B ../tripo/hair_point_normals.py /tmp/earp/dl/t.a10.glb --ref normal --least 30 --out /tmp/earp/dl/t.a11.glb --json proofs/donnie.r16.hair_normals.a11.json
 # python3 -B ../tripo/hair_tips.py /tmp/ears/d1/donnie-head.film.glb --hairMesh hair --win -56,58,56,100 --json proofs/donnie.r16.film_tips.read.w56.json
+# ROUND 16, second part (a11)
+# python3 -B ../tripo/hair_lift_rows.py /tmp/earp/dl/t.a10.glb --out /tmp/earp/dl/t.a11s.glb --json proofs/donnie.r16.lift.a11s.splits.json
+# python3 -B ../tripo/hair_lift_rows.py /tmp/earp/dl/t.a10.glb --putBack /tmp/ears/d1/donnie-head.rough.glb:4190,6362,4955,6466,4954,4957,4191,6359 --budget 0 --out /tmp/earp/dl/t.a11.glb --patch /tmp/earp/dl/donnie_rough_corner.a11.patch.npz --json proofs/donnie.r16.lift.a11.json
+# node ../tools/game_three_views.mjs --root /tmp/join --tier rough --heads a11=/tmp/earp/dl/t.a11.glb,a11s=/tmp/earp/dl/t.a11s.glb --aim 0.698,1.320,0.041 --fov 4.8 --out /tmp/earp/g3/x6   (drawn under the names c2 and a11, then renamed with their records)
+# node ../tools/game_three_views.mjs --root /tmp/join --tier rough --heads bound=/tmp/ears/d1/donnie-head.rough.glb --noShadow --aim 0.698,1.320,0.041 --fov 4.8 --out /tmp/earp/g3/ns
+# python3 -B ../tools/three_views_count.py --dir /tmp/earp/g3/x6 --names bound,a10,a11,a11s --json proofs/donnie.r16.lift.a11.game6x.count.json --sheet proofs/donnie.r16.lift.a11.game6x.cells.jpg --shrink 2
+# python3 -B ../tools/seat_hair_lab.py --his /tmp/earp/g3/x6/his.rough.rest.png --stills bound=...,a10=...,a11=...,a11s=... --against bound --sheetStills bound,a11 --box 637,338,1115,706 --json proofs/donnie.r16.hair_lab.a11.game6x.rest.json --sheet proofs/donnie.r16.hair_lab.a11.game6x.rest.jpg
+# git show 20cf7f34:public/assets/men/donnie-head.rough.glb > /tmp/ears/d2/donnie-head.rough.glb
+# python3 -B ../tripo/hair_tips.py /tmp/ears/d2/donnie-head.rough.glb --win -56,58,56,100 --levels 3 --depth 1.5 --cache /tmp/earp/dl/his.k8n.npz --out /tmp/earp/d2/t.a10.glb --patch /tmp/earp/d2/donnie_rough_tips.a10.on20cf7f34.patch.npz --json proofs/donnie.r16.tips.a10.on20cf7f34.json
+# python3 -B ../tripo/hair_lift_rows.py /tmp/earp/d2/t.a10.glb --putBack /tmp/ears/d2/donnie-head.rough.glb:4190,6362,4955,6466,4954,4957,4191,6359 --budget 0 --out /tmp/earp/d2/t.a11.glb --patch /tmp/earp/d2/donnie_rough_corner.a11.on20cf7f34.patch.npz --json proofs/donnie.r16.corner.a11.on20cf7f34.json

@@ -1,0 +1,133 @@
+{
+ "file": "t.a10.glb",
+ "sha256": "7b5b13c1d4146bbf2f053b3f57a51e8bf0592e647170da8134b89f5221bc7e58",
+ "window": "-56,58,56,100",
+ "areaOverMm2": 50.0,
+ "lackOverMm": 2.0,
+ "lackAtMostMm": 8.0,
+ "radiusMm": 0.6,
+ "levels": 2,
+ "budget": 0,
+ "splits": 0,
+ "splitsRefusedForATurnedRow": 0,
+ "newPoints": 0,
+ "rowsChanged": 0,
+ "rowsAdded": 0,
+ "pointsBefore": 6664,
+ "pointsAfter": 6664,
+ "rowsBefore": 11891,
+ "rowsAfter": 11891,
+ "liftMm_mid_most": null,
+ "liftedAreaMm2": 0.0,
+ "pointsPutBack": [
+  {
+   "point": 4190,
+   "fromMm": [
+    -17.0,
+    68.55,
+    18.34
+   ],
+   "toMm": [
+    -16.7,
+    69.09,
+    19.65
+   ]
+  },
+  {
+   "point": 6362,
+   "fromMm": [
+    -17.0,
+    68.55,
+    18.34
+   ],
+   "toMm": [
+    -16.7,
+    69.09,
+    19.65
+   ]
+  },
+  {
+   "point": 4955,
+   "fromMm": [
+    -17.13,
+    68.92,
+    16.8
+   ],
+   "toMm": [
+    -16.83,
+    69.46,
+    18.11
+   ]
+  },
+  {
+   "point": 6466,
+   "fromMm": [
+    -17.13,
+    68.92,
+    16.8
+   ],
+   "toMm": [
+    -16.83,
+    69.46,
+    18.11
+   ]
+  },
+  {
+   "point": 4954,
+   "fromMm": [
+    -23.91,
+    79.76,
+    14.57
+   ],
+   "toMm": [
+    -24.15,
+    79.95,
+    13.07
+   ]
+  },
+  {
+   "point": 4957,
+   "fromMm": [
+    -10.44,
+    82.93,
+    13.7
+   ],
+   "toMm": [
+    -10.09,
+    82.9,
+    12.2
+   ]
+  },
+  {
+   "point": 4191,
+   "fromMm": [
+    -10.86,
+    69.68,
+    17.57
+   ],
+   "toMm": [
+    -11.36,
+    70.75,
+    16.07
+   ]
+  },
+  {
+   "point": 6359,
+   "fromMm": [
+    -10.86,
+    69.68,
+    17.57
+   ],
+   "toMm": [
+    -11.36,
+    70.75,
+    16.07
+   ]
+  }
+ ],
+ "putBackFrom": "donnie-head.rough.glb",
+ "log": [],
+ "trial": "t.a11.glb",
+ "trial_sha256": "2bcc0d524dd0b1f93e74c12ea2ee86490a9b50b7897a385892bcf6905d580436",
+ "trial_bytes": 4308236
+}

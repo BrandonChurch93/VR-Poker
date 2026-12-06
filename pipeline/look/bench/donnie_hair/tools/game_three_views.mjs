@@ -38,6 +38,7 @@ const centre = three(flag("centre", "0,0,0.01198"));
 const views = flag("views", "rest:0:0,toPlayer:30.09:0.55,toSal:-29.15:0.85").split(",").map((v) => { const [name, yaw, pitch] = v.split(":"); return { name, yaw: Number(yaw), pitch: Number(pitch) }; });
 const heads = Object.fromEntries((flag("heads", "") || "").split(",").filter(Boolean).map((s) => { const i = s.indexOf("="); return [s.slice(0, i), path.resolve(s.slice(i + 1))]; }));
 const his = flag("his", null);
+const noShadow = process.argv.includes("--noShadow");   // every light that casts a shadow has its shadow turned off before the still (to tell a cast shadow from a shaded row); the record says how many
 const onTop = process.argv.includes("--on-top");   // the turn put on top of what the page gives the head at that frame, in place of the head's whole turn in the room
 if (his && /references\/approved|VR-Poker\//.test(path.resolve(his))) throw new Error("--his must be a copy outside the repo");
 fs.mkdirSync(out, { recursive: true });
@@ -94,8 +95,10 @@ const open = async (file) => {
   }, { centre });
   return { ctx, page, errors, served, stood };
 };
-const drawView = (page, v) => page.evaluate(({ v, onTop }) => {
+const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow }) => {
   const T = window.__THREE_REF; const { pivot, head } = window.__HV;
+  let lightsThatCast = null;
+  if (noShadow) { let top = window.__WORLD_ROOT; while (top.parent) top = top.parent; lightsThatCast = 0; top.traverse((o) => { if (o.isLight && o.castShadow) { o.castShadow = false; lightsThatCast++; } }); window.__NOSH = (window.__NOSH || 0) + lightsThatCast; }
   const turn = new T.Quaternion().setFromEuler(new T.Euler((v.pitch * Math.PI) / 180, (v.yaw * Math.PI) / 180, 0, "YXZ"));
   if (onTop) pivot.quaternion.copy(turn);
   else {      // the head's whole turn in the room: at 0:0 it faces [-1, 0, 0] level, his left to +z (the faces' owner's numbers for Donnie's seat)
@@ -106,8 +109,8 @@ const drawView = (page, v) => page.evaluate(({ v, onTop }) => {
   const url = window.vrPoker.still("eyes", 33);
   window.__WORLD_ROOT.updateMatrixWorld(true);
   const q = head.getWorldQuaternion(new T.Quaternion()); const f = new T.Vector3(0, 0, 1).applyQuaternion(q); const p = pivot.getWorldPosition(new T.Vector3());
-  return { url, headsForwardInTheRoom: f.toArray().map((x) => +x.toFixed(4)), centreInTheRoomM: p.toArray().map((x) => +x.toFixed(4)), headUnderThePivot: head.parent === pivot, headLocal: { position: head.position.toArray().map((x) => +x.toFixed(5)), quaternion: head.quaternion.toArray().map((x) => +x.toFixed(5)) } };
-}, { v, onTop });
+  return { url, lightsWhoseShadowWasTurnedOff: noShadow ? window.__NOSH : null, headsForwardInTheRoom: f.toArray().map((x) => +x.toFixed(4)), centreInTheRoomM: p.toArray().map((x) => +x.toFixed(4)), headUnderThePivot: head.parent === pivot, headLocal: { position: head.position.toArray().map((x) => +x.toFixed(5)), quaternion: head.quaternion.toArray().map((x) => +x.toFixed(5)) } };
+}, { v, onTop, noShadow });
 const record = (file, extra) => fs.writeFileSync(file + ".record.json", JSON.stringify({ tool: "pipeline/look/bench/donnie_hair/tools/game_three_views.mjs", checkout: { commit, filesThatDifferFromTheCommit: changes },
   page: `?mode=capture&tier=${tier}&preset=hand.before-draw, take of seed ${seed}, frame 33, view eyes`, tier, format, camera: { placeM: place, aimM: aim, fovDeg: fov }, centreInTheHeadFileM: centre, lookJsonSha256: sha(path.join(root, "config/look.json")), ...extra }, null, 1) + "\n");
 let code = 0;

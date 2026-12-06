@@ -1,0 +1,152 @@
+{
+ "file": "t.a10.glb",
+ "sha256": "9e97f299832480cdc8656caf51345174672c214620b3734a3c590860ab842b3f",
+ "window": "-56,58,56,100",
+ "areaOverMm2": 50.0,
+ "lackOverMm": 2.0,
+ "lackAtMostMm": 8.0,
+ "radiusMm": 0.6,
+ "levels": 2,
+ "budget": 150,
+ "splits": 10,
+ "splitsRefusedForATurnedRow": 9,
+ "newPoints": 10,
+ "rowsChanged": 7,
+ "rowsAdded": 20,
+ "pointsBefore": 6484,
+ "pointsAfter": 6494,
+ "rowsBefore": 11587,
+ "rowsAfter": 11607,
+ "liftMm_mid_most": [
+  2.42,
+  3.52
+ ],
+ "liftedAreaMm2": 808.5,
+ "pointsPutBack": [],
+ "putBackFrom": null,
+ "log": [
+  {
+   "level": 1,
+   "row": 10148,
+   "areaMm2": 238.2,
+   "middleMm": [
+    28.1,
+    88.1,
+    6.7
+   ],
+   "liftMm": 2.53,
+   "newPoint": 6484
+  },
+  {
+   "level": 1,
+   "row": 9630,
+   "areaMm2": 144.5,
+   "middleMm": [
+    -42.3,
+    99.3,
+    -5.9
+   ],
+   "liftMm": 2.15,
+   "newPoint": 6485
+  },
+  {
+   "level": 1,
+   "row": 10146,
+   "areaMm2": 114.4,
+   "middleMm": [
+    18.6,
+    98.9,
+    4.9
+   ],
+   "liftMm": 2.75,
+   "newPoint": 6486
+  },
+  {
+   "level": 1,
+   "row": 10533,
+   "areaMm2": 89.0,
+   "middleMm": [
+    53.0,
+    77.2,
+    -1.1
+   ],
+   "liftMm": 2.16,
+   "newPoint": 6487
+  },
+  {
+   "level": 1,
+   "row": 10015,
+   "areaMm2": 84.1,
+   "middleMm": [
+    4.7,
+    94.0,
+    9.8
+   ],
+   "liftMm": 3.52,
+   "newPoint": 6488
+  },
+  {
+   "level": 1,
+   "row": 9823,
+   "areaMm2": 83.3,
+   "middleMm": [
+    -36.9,
+    75.3,
+    14.6
+   ],
+   "liftMm": 2.49,
+   "newPoint": 6489
+  },
+  {
+   "level": 1,
+   "row": 10064,
+   "areaMm2": 55.0,
+   "middleMm": [
+    2.4,
+    91.9,
+    12.3
+   ],
+   "liftMm": 2.48,
+   "newPoint": 6490
+  },
+  {
+   "level": 2,
+   "row": 10148,
+   "areaMm2": 69.2,
+   "middleMm": [
+    23.9,
+    93.3,
+    6.6
+   ],
+   "liftMm": 2.14,
+   "newPoint": 6491
+  },
+  {
+   "level": 2,
+   "row": 9823,
+   "areaMm2": 66.4,
+   "middleMm": [
+    -38.2,
+    74.2,
+    14.3
+   ],
+   "liftMm": 2.25,
+   "newPoint": 6492
+  },
+  {
+   "level": 2,
+   "row": 11591,
+   "areaMm2": 50.9,
+   "middleMm": [
+    20.8,
+    96.9,
+    6.1
+   ],
+   "liftMm": 2.35,
+   "newPoint": 6493
+  }
+ ],
+ "trial": "t.a11s.glb",
+ "trial_sha256": "1e08adcab8e8d8d27458158a574a64e145da059ff1ce0c95043bed2264c24072",
+ "trial_bytes": 4116932
+}
