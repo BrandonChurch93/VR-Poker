@@ -21,15 +21,23 @@
  *   (3 levels), leaned 0 px (1 level). Each alone on the four frames of hand.whole: 0 px for all but the table's
  *   wood (2 px on one frame, 3 levels the most) and the glass (2 px on two frames, 3 levels the most). The same
  *   frame drawn twice with nothing changed: 0 px, each time.
+ * CUT 1, THE FELT'S ROUGHNESS PICTURE, 1024 TO 256 (the lead's B1722 (1), Dec 6, 2026: "cut 1 (the felt's
+ * roughness at 256, 5.00 MB) lands with cut 3. Commit it on your branch with its row (the picture's size, and
+ * the card's reading before and after as MEASURED)"). It did not land by the bar of 4 px: MEASURED on the two
+ * frames with the hands on the felt, the seat 11 px that differ by more than 2 levels, none by more than 4, 4
+ * levels the most; the look down 7 px, none by more than 4, 4 levels the most. It landed by the lead's ruling
+ * after two readers read four pairs blind (STATED by the lead: "not told from 1024 in any of the four pairs").
+ *   MEASURED, the sum before this cut: 67,370,896 bytes (64.25 MB; 67.54 MB with the ranking card's face).
+ *   The picture alone: 5,592,404 bytes on the card at 1024, 349,524 at 256.
  * LEFT OUT, because they show (px that differ by more than 2 levels of 255, and the most levels, the page's own
  * picture on the rough tier at 2560x1440 with the small picture put in place of the file's):
  *   the rail's roughness picture at half size (1024 by 256 to 512 by 128): 2,408 px on the look down with the
  *   fan held, 13 levels the most; 149 px leaned, 8 levels; 17 px from the seat;
  *   the glass's roughness picture at 16 and at 4: 5 and 6 levels the most on the look down and leaned;
  *   the ashtray's roughness picture: not read (the page's picture of it was not found by name), so not cut.
- * MEASURED before: 84 pictures, 70,516,624 bytes (67.25 MB). After: 67,370,896 bytes (64.25 MB).
+ * MEASURED before: 84 pictures, 70,516,624 bytes (67.25 MB). After: 62,128,016 bytes (59.25 MB).
  * The ranking card's face is not in a file (the page draws it, 684 by 947: 3.29 MB more); with it the table's
- * pictures on the rough tier are 67.54 MB, 70.54 MB before.
+ * pictures on the rough tier are 62.54 MB, 70.54 MB before.
  *
  * No film file is read here: the film tier's pictures are not changed.
  */
@@ -42,7 +50,7 @@ const SIZES: Readonly<Record<string, Readonly<Record<string, readonly [number, n
   "public/models/table/table.rough.glb": {
     "table.felt.mat_albedo": [1024, 1024],
     "table.felt.mat_normal": [1024, 1024],
-    "table.felt.mat_roughness": [1024, 1024],
+    "table.felt.mat_roughness": [256, 256], // was 1024 by 1024
     "table.rail.mat_albedo": [1024, 256],
     "table.rail.mat_normal": [1024, 256],
     "table.rail.mat_roughness": [1024, 256],
@@ -129,7 +137,7 @@ const SIZES: Readonly<Record<string, Readonly<Record<string, readonly [number, n
   },
 };
 /** The bytes of all of them on the card, every level counted. */
-const SUM_BYTES = 67370896;
+const SUM_BYTES = 62128016;
 
 /** Width and height of a PNG or a JPEG, from its own bytes. */
 const sizeOf = (b: Buffer, what: string): [number, number] => {
@@ -170,7 +178,7 @@ const picturesOf = (file: string): { name: string; w: number; h: number }[] => {
 };
 
 describe("the table's pictures on the rough tier (B1685, 3)", () => {
-  it("each picture of the two rough files has the size named here, and their sum on the card is 64.25 MB", () => {
+  it("each picture of the two rough files has the size named here, and their sum on the card is 59.25 MB", () => {
     let sum = 0;
     let count = 0;
     const wrong: string[] = [];
