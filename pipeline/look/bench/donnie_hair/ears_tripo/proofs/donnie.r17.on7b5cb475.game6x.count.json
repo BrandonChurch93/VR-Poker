@@ -1,0 +1,130 @@
+{
+ "off": 30,
+ "views": {
+  "rest": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 11058,
+   "window": [
+    980,
+    284,
+    1176,
+    685
+   ],
+   "windowPx": 78596,
+   "b7": {
+    "offWholeFrame": 297316,
+    "offInTheWindow": 39109,
+    "meanOffInTheWindow": 43.068,
+    "hisDarkNotHere": 122506,
+    "darkHereNotHis": 83247
+   },
+   "p4": {
+    "offWholeFrame": 294084,
+    "offInTheWindow": 35539,
+    "meanOffInTheWindow": 38.363,
+    "hisDarkNotHere": 122920,
+    "darkHereNotHis": 77631
+   },
+   "p4e": {
+    "offWholeFrame": 293935,
+    "offInTheWindow": 35677,
+    "meanOffInTheWindow": 37.989,
+    "hisDarkNotHere": 122561,
+    "darkHereNotHis": 77674
+   },
+   "secondAgainstFirstPercent": -1.087,
+   "secondNearer": true
+  },
+  "toPlayer": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 8353,
+   "window": [
+    1060,
+    292,
+    1276,
+    607
+   ],
+   "windowPx": 68040,
+   "b7": {
+    "offWholeFrame": 453399,
+    "offInTheWindow": 37766,
+    "meanOffInTheWindow": 50.711,
+    "hisDarkNotHere": 175949,
+    "darkHereNotHis": 149303
+   },
+   "p4": {
+    "offWholeFrame": 448192,
+    "offInTheWindow": 32447,
+    "meanOffInTheWindow": 44.753,
+    "hisDarkNotHere": 176409,
+    "darkHereNotHis": 144441
+   },
+   "p4e": {
+    "offWholeFrame": 447765,
+    "offInTheWindow": 32874,
+    "meanOffInTheWindow": 44.599,
+    "hisDarkNotHere": 175793,
+    "darkHereNotHis": 144429
+   },
+   "secondAgainstFirstPercent": -1.148,
+   "secondNearer": true
+  },
+  "toSal": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 14252,
+   "window": [
+    762,
+    274,
+    999,
+    684
+   ],
+   "windowPx": 97170,
+   "b7": {
+    "offWholeFrame": 327336,
+    "offInTheWindow": 51128,
+    "meanOffInTheWindow": 47.955,
+    "hisDarkNotHere": 121127,
+    "darkHereNotHis": 92037
+   },
+   "p4": {
+    "offWholeFrame": 327195,
+    "offInTheWindow": 50987,
+    "meanOffInTheWindow": 46.916,
+    "hisDarkNotHere": 121220,
+    "darkHereNotHis": 87322
+   },
+   "p4e": {
+    "offWholeFrame": 326529,
+    "offInTheWindow": 50321,
+    "meanOffInTheWindow": 46.683,
+    "hisDarkNotHere": 121114,
+    "darkHereNotHis": 87127
+   },
+   "secondAgainstFirstPercent": -0.043,
+   "secondNearer": true
+  }
+ },
+ "secondNearerInViews": 3,
+ "worstPercentFurther": -0.043,
+ "ruleB1466_6": true,
+ "sheetCells": {
+  "rest": [
+   959,
+   279,
+   1196,
+   689
+  ],
+  "toPlayer": [
+   1049,
+   244,
+   1286,
+   654
+  ],
+  "toSal": [
+   762,
+   274,
+   999,
+   684
+  ]
+ }
+}

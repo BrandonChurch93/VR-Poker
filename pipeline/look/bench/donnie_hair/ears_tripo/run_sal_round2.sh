@@ -243,3 +243,12 @@ echo PAIRDONE
 # git show 7b5cb475:public/assets/men/donnie-head.rough.glb > /tmp/ears/d3/donnie-head.rough.glb
 # python3 -B ../tripo/hair_point_normals.py /tmp/ears/d3/donnie-head.rough.glb --to facing --points 4329,4314,4371 --out /tmp/earp/d3/t.g2.glb --patch /tmp/earp/d3/donnie_rough_normals.g2.on7b5cb475.patch.npz --json proofs/donnie.r17.normals.g2.on7b5cb475.json
 # python3 -B ../tripo/hair_normal_texels.py /tmp/earp/d3/t.g2.glb --all --rows 10452 --out /tmp/earp/d3/t.g4.glb --patch /tmp/earp/d3/donnie_rough_ntex.g4.on7b5cb475.patch.npz --json proofs/donnie.r17.ntex.g4.on7b5cb475.json
+# ROUND 17, third part
+# python3 -B ../tripo/hair_point_normals.py /tmp/earp/dl/t.g4.glb --to his --points 4339,4298,4293 --out /tmp/earp/dl/t.h1.glb --json proofs/donnie.r17.normals.h1.json
+# python3 -B ../tripo/hair_normal_texels.py /tmp/earp/dl/t.h1.glb --all --rows 10144 --out /tmp/earp/dl/t.h2.glb --json proofs/donnie.r17.ntex.h2.json
+# node ../tools/game_three_views.mjs ... --heads h1=/tmp/earp/dl/t.h1.glb,h2=/tmp/earp/dl/t.h2.glb --castRows 10144 ... --out /tmp/earp/g3/x6 ; python3 -B ../tools/row_light.py proofs/donnie.r17.row_light.json
+# git show 35d755ed:public/assets/men/donnie-head.rough.glb > /tmp/ears/d4/donnie-head.rough.glb
+# python3 -B ../tripo/hair_normal_texels.py /tmp/earp/d3/t.g2.glb --all --rows 10452 --ease 2 --out /tmp/earp/d3/t.g4e.glb --patch /tmp/earp/d3/donnie_rough_ntex.g4e.on7b5cb475.patch.npz --json proofs/donnie.r17.ntex.g4e.on7b5cb475.json
+# node ../tools/game_three_views.mjs ... --heads b7=/tmp/ears/d3/donnie-head.rough.glb,p4=/tmp/earp/d3/t.g4.glb,p4e=/tmp/earp/d3/t.g4e.glb --castRows 10452 ... --out /tmp/earp/g3/x6
+# python3 -B ../tools/three_views_count.py --dir /tmp/earp/g3/x6 --names b7,p4,p4e --json proofs/donnie.r17.on7b5cb475.game6x.count.json --sheet proofs/donnie.r17.on7b5cb475.game6x.cells.jpg --shrink 2        (pairs b7,p4  b7,p4e  p4,p4e)
+# python3 -B ../tools/seat_hair_lab.py --his .../his.rough.rest.png --stills b7=...,p4=...,p4e=... --against b7 --sheetStills p4,p4e --box 637,338,1115,706 --json proofs/donnie.r17.hair_lab.on7b5cb475.game6x.rest.json --sheet proofs/donnie.r17.hair_lab.on7b5cb475.game6x.rest.jpg

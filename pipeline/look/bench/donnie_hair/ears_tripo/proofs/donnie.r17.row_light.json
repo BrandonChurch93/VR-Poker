@@ -1,0 +1,159 @@
+{
+ "10144": {
+  "lightInTheHeadFile": [
+   -0.016,
+   0.999,
+   -0.038
+  ],
+  "facingDotChecked": -0.224,
+  "facingDotInTheRecord": -0.224,
+  "his_within_1.5mm": {
+   "points": 27,
+   "dotToTheTopLight_5_mid_95": [
+    -0.44,
+    -0.288,
+    -0.088
+   ],
+   "shareLit": 0.0,
+   "overTheRowsPlaneMm_5_mid_95": [
+    0.82,
+    0.9,
+    1.24
+   ],
+   "shareLitAmongThoseOverTheRow": 0.0,
+   "shareOverTheRowBy0.2mm": 1.0
+  },
+  "his_within_3mm": {
+   "points": 364,
+   "dotToTheTopLight_5_mid_95": [
+    -0.674,
+    -0.272,
+    0.486
+   ],
+   "shareLit": 0.212,
+   "overTheRowsPlaneMm_5_mid_95": [
+    -0.45,
+    0.78,
+    1.23
+   ],
+   "shareLitAmongThoseOverTheRow": 0.213,
+   "shareOverTheRowBy0.2mm": 0.89
+  },
+  "his_within_6mm": {
+   "points": 1550,
+   "dotToTheTopLight_5_mid_95": [
+    -0.683,
+    -0.097,
+    0.571
+   ],
+   "shareLit": 0.367,
+   "overTheRowsPlaneMm_5_mid_95": [
+    -2.22,
+    0.18,
+    1.04
+   ],
+   "shareLitAmongThoseOverTheRow": 0.262,
+   "shareOverTheRowBy0.2mm": 0.492
+  }
+ },
+ "10148": {
+  "lightInTheHeadFile": [
+   -0.027,
+   0.999,
+   -0.031
+  ],
+  "facingDotChecked": 0.566,
+  "facingDotInTheRecord": 0.568,
+  "his_within_1.5mm": {
+   "points": 24,
+   "dotToTheTopLight_5_mid_95": [
+    0.519,
+    0.557,
+    0.571
+   ],
+   "shareLit": 1.0,
+   "overTheRowsPlaneMm_5_mid_95": [
+    -0.08,
+    0.42,
+    0.83
+   ],
+   "shareLitAmongThoseOverTheRow": 1.0,
+   "shareOverTheRowBy0.2mm": 0.792
+  },
+  "his_within_3mm": {
+   "points": 131,
+   "dotToTheTopLight_5_mid_95": [
+    0.374,
+    0.526,
+    0.573
+   ],
+   "shareLit": 1.0,
+   "overTheRowsPlaneMm_5_mid_95": [
+    -0.88,
+    0.77,
+    1.11
+   ],
+   "shareLitAmongThoseOverTheRow": 1.0,
+   "shareOverTheRowBy0.2mm": 0.763
+  },
+  "his_within_6mm": {
+   "points": 651,
+   "dotToTheTopLight_5_mid_95": [
+    -0.183,
+    0.478,
+    0.59
+   ],
+   "shareLit": 0.891,
+   "overTheRowsPlaneMm_5_mid_95": [
+    -3.21,
+    0.67,
+    1.17
+   ],
+   "shareLitAmongThoseOverTheRow": 1.0,
+   "shareOverTheRowBy0.2mm": 0.682
+  }
+ },
+ "alongTheSeatsLineAtRest": {
+  "10144": {
+   "samples": 23,
+   "withHisHairOnTheLine": 23,
+   "rowFacesTheSeat_dot": 0.478,
+   "rowFacingDotToTheTopLight": -0.223,
+   "hisNearestTheSeat_mmInFrontOfTheRow_5_mid_95": [
+    0.7,
+    2.18,
+    2.9
+   ],
+   "hisThere_dotToTheTopLight_5_mid_95": [
+    -0.515,
+    -0.068,
+    0.47
+   ],
+   "hisThere_litShare_dotOver0.1": 0.478,
+   "hisThere_standsOver1mmInFront_share": 0.87
+  },
+  "10148": {
+   "samples": 23,
+   "withHisHairOnTheLine": 17,
+   "rowFacesTheSeat_dot": 0.757,
+   "rowFacingDotToTheTopLight": 0.566,
+   "hisNearestTheSeat_mmInFrontOfTheRow_5_mid_95": [
+    -0.28,
+    0.87,
+    1.26
+   ],
+   "hisThere_dotToTheTopLight_5_mid_95": [
+    0.294,
+    0.515,
+    0.584
+   ],
+   "hisThere_litShare_dotOver0.1": 0.941,
+   "hisThere_standsOver1mmInFront_share": 0.353
+  }
+ },
+ "viewInTheHeadFile": [
+  0.768,
+  -0.068,
+  0.636
+ ]
+}

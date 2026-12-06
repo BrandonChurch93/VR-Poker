@@ -1,0 +1,30 @@
+{
+ "file": "t.h1.glb",
+ "sha256": "fff932a8e26644d417c6f1287372a2360a57baa89e8f9db9205eed7d0ecd99e9",
+ "picture": "donnie_clay_face-normal.rough",
+ "size": 1024,
+ "mode": "RGB",
+ "texels_under_hair_rows": 113660,
+ "of_them_under_another_row_too": 0,
+ "hair_only": 17,
+ "z_5_mid_95": [
+  0.915,
+  0.977,
+  0.999
+ ],
+ "z_over_0.98": 8,
+ "share_z_over_0.98": 0.4706,
+ "share_z_under_0.85": 0.0,
+ "z_under_0.5": 0,
+ "z_under_0.2": 0,
+ "z_under_0": 0,
+ "rowsNamed": "10144",
+ "zmax": 0.5,
+ "grow": 1,
+ "all": true,
+ "steep": 0,
+ "laid_flat": 17,
+ "trial": "t.h2.glb",
+ "trial_sha256": "f5f3de55f75de422e6d6a678f2d33d7e01bac83ee8709261fe3e86486a6276de",
+ "trial_bytes": 5881432
+}

@@ -1,0 +1,109 @@
+{
+ "off": 30,
+ "views": {
+  "rest": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 2073,
+   "window": [
+    946,
+    293,
+    1190,
+    702
+   ],
+   "windowPx": 99796,
+   "p4": {
+    "offWholeFrame": 294084,
+    "offInTheWindow": 43156,
+    "meanOffInTheWindow": 36.551,
+    "hisDarkNotHere": 122920,
+    "darkHereNotHis": 77631
+   },
+   "p4e": {
+    "offWholeFrame": 293935,
+    "offInTheWindow": 42986,
+    "meanOffInTheWindow": 36.185,
+    "hisDarkNotHere": 122561,
+    "darkHereNotHis": 77674
+   },
+   "secondAgainstFirstPercent": -0.051,
+   "secondNearer": true
+  },
+  "toPlayer": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 785,
+   "window": [
+    1058,
+    299,
+    1336,
+    709
+   ],
+   "windowPx": 113980,
+   "p4": {
+    "offWholeFrame": 448192,
+    "offInTheWindow": 46160,
+    "meanOffInTheWindow": 39.005,
+    "hisDarkNotHere": 176409,
+    "darkHereNotHis": 144441
+   },
+   "p4e": {
+    "offWholeFrame": 447765,
+    "offInTheWindow": 45790,
+    "meanOffInTheWindow": 38.43,
+    "hisDarkNotHere": 175793,
+    "darkHereNotHis": 144429
+   },
+   "secondAgainstFirstPercent": -0.095,
+   "secondNearer": true
+  },
+  "toSal": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 2286,
+   "window": [
+    754,
+    451,
+    946,
+    702
+   ],
+   "windowPx": 48192,
+   "p4": {
+    "offWholeFrame": 327195,
+    "offInTheWindow": 24769,
+    "meanOffInTheWindow": 49.023,
+    "hisDarkNotHere": 121220,
+    "darkHereNotHis": 87322
+   },
+   "p4e": {
+    "offWholeFrame": 326529,
+    "offInTheWindow": 23533,
+    "meanOffInTheWindow": 47.971,
+    "hisDarkNotHere": 121114,
+    "darkHereNotHis": 87127
+   },
+   "secondAgainstFirstPercent": -0.204,
+   "secondNearer": true
+  }
+ },
+ "secondNearerInViews": 3,
+ "worstPercentFurther": -0.051,
+ "ruleB1466_6": true,
+ "sheetCells": {
+  "rest": [
+   929,
+   292,
+   1207,
+   702
+  ],
+  "toPlayer": [
+   1058,
+   299,
+   1336,
+   709
+  ],
+  "toSal": [
+   711,
+   371,
+   989,
+   781
+  ]
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "off": 30,
+ "views": {
+  "rest": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 12144,
+   "window": [
+    978,
+    284,
+    1190,
+    702
+   ],
+   "windowPx": 88616,
+   "b7": {
+    "offWholeFrame": 297316,
+    "offInTheWindow": 41595,
+    "meanOffInTheWindow": 41.094,
+    "hisDarkNotHere": 122506,
+    "darkHereNotHis": 83247
+   },
+   "p4e": {
+    "offWholeFrame": 293935,
+    "offInTheWindow": 38133,
+    "meanOffInTheWindow": 36.571,
+    "hisDarkNotHere": 122561,
+    "darkHereNotHis": 77674
+   },
+   "secondAgainstFirstPercent": -1.137,
+   "secondNearer": true
+  },
+  "toPlayer": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 9080,
+   "window": [
+    1055,
+    290,
+    1335,
+    709
+   ],
+   "windowPx": 117320,
+   "b7": {
+    "offWholeFrame": 453399,
+    "offInTheWindow": 51739,
+    "meanOffInTheWindow": 41.677,
+    "hisDarkNotHere": 175949,
+    "darkHereNotHis": 149303
+   },
+   "p4e": {
+    "offWholeFrame": 447765,
+    "offInTheWindow": 46165,
+    "meanOffInTheWindow": 37.702,
+    "hisDarkNotHere": 175793,
+    "darkHereNotHis": 144429
+   },
+   "secondAgainstFirstPercent": -1.243,
+   "secondNearer": true
+  },
+  "toSal": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 16189,
+   "window": [
+    762,
+    278,
+    995,
+    702
+   ],
+   "windowPx": 98792,
+   "b7": {
+    "offWholeFrame": 327336,
+    "offInTheWindow": 50460,
+    "meanOffInTheWindow": 46.839,
+    "hisDarkNotHere": 121127,
+    "darkHereNotHis": 92037
+   },
+   "p4e": {
+    "offWholeFrame": 326529,
+    "offInTheWindow": 49653,
+    "meanOffInTheWindow": 45.587,
+    "hisDarkNotHere": 121114,
+    "darkHereNotHis": 87127
+   },
+   "secondAgainstFirstPercent": -0.247,
+   "secondNearer": true
+  }
+ },
+ "secondNearerInViews": 3,
+ "worstPercentFurther": -0.247,
+ "ruleB1466_6": true,
+ "sheetCells": {
+  "rest": [
+   944,
+   281,
+   1224,
+   705
+  ],
+  "toPlayer": [
+   1055,
+   287,
+   1335,
+   711
+  ],
+  "toSal": [
+   738,
+   278,
+   1018,
+   702
+  ]
+ }
+}

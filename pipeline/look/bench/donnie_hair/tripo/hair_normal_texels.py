@@ -1,6 +1,6 @@
 """Read the normal picture's texels under the hair rows of a head file, and write a trial copy with the steep ones laid flat.
 
-  python3 -B hair_normal_texels.py <head glb> [--zmax 0.5] [--grow 1] [--all] [--clamp Z] [--out trial.glb] [--patch texels.npz] [--json counts.json] [--png map.png]
+  python3 -B hair_normal_texels.py <head glb> [--zmax 0.5] [--grow 1] [--all] [--clamp Z] [--rows r,..] [--ease N] [--out trial.glb] [--patch texels.npz] [--json counts.json] [--png map.png]
 
 The head's material has one colour and one normal picture; the hair is the rows whose three points are all _PART 6.
 A texel is "steep" when the z of its decoded normal (rgb / 127.5 - 1, made unit) is under --zmax: the row's own normal
@@ -38,7 +38,7 @@ def grow(m, n):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('glb'); ap.add_argument('--zmax', type=float, default=0.5); ap.add_argument('--grow', type=int, default=1)
     ap.add_argument('--all', action='store_true'); ap.add_argument('--clamp', type=float, default=0.0); ap.add_argument('--hairPart', type=int, default=6); ap.add_argument('--hairMesh', default='')        # --hairMesh hair: a file whose hair is a draw of its own with its own pictures (the film head): every row of it is hair
-    ap.add_argument('--rows', default='')        # only the texels under these rows of the draw (and under no row that is not hair) are counted and changed
+    ap.add_argument('--ease', type=int, default=0); ap.add_argument('--rows', default='')        # only the texels under these rows of the draw (and under no row that is not hair) are counted and changed
     ap.add_argument('--out'); ap.add_argument('--patch'); ap.add_argument('--json'); ap.add_argument('--png')
     a = ap.parse_args()
     J, B = g.load(a.glb); M = g.read_mesh(J, B, a.hairMesh or 'head'); T = M['T']; UV = M['UV']; part = np.full(len(M['P']), a.hairPart) if a.hairMesh else M['part'].ravel()
@@ -47,6 +47,7 @@ def main():
     im = Image.open(io.BytesIO(raw)); mode = im.mode; N = np.asarray(im.convert('RGB')).copy(); S = N.shape[0]
     hair = np.where((part[T] == a.hairPart).all(1))[0]; other = np.where(~(part[T] == a.hairPart).all(1))[0]
     mh = cover(UV, T, hair, S); mo = cover(UV, T, other, S); own = mh & ~mo
+    own_all = own.copy()
     if a.rows: own &= cover(UV, T, [int(v) for v in a.rows.split(',')], S)
     n = N.astype(float) / 127.5 - 1; z = n[..., 2] / np.maximum(np.linalg.norm(n, axis=2), 1e-9)
     steep = own & (z < a.zmax); sel = own.copy() if a.all else (grow(steep, a.grow) & own)
@@ -63,6 +64,13 @@ def main():
             xy = u[..., :2]; l = np.maximum(np.linalg.norm(xy, axis=2, keepdims=True), 1e-9); c = np.concatenate([xy / l * np.sqrt(1 - a.clamp ** 2), np.full(l.shape, a.clamp)], axis=2)
             N2[sel] = np.clip(np.round((c[sel] + 1) * 127.5), 0, 255).astype(np.uint8); out['clamp'] = a.clamp; out['laid_flat'] = 0; out['tilted_back'] = int(sel.sum())
         else: N2[sel] = (128, 128, 255)
+        if a.ease > 0 and not a.clamp:        # the border eased: hair-only texels up to --ease texels outside the laid set are turned part of the way to flat (nearest ring most)
+            ring_prev = sel.copy(); eased = np.zeros_like(sel); u = n / np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-9)
+            for k in range(1, a.ease + 1):
+                ring = grow(ring_prev, 1) & ~ring_prev & own_all; w = 1 - k / (a.ease + 1.0)
+                c = u[ring] * (1 - w) + np.array([0, 0, 1.0]) * w; c /= np.maximum(np.linalg.norm(c, axis=1, keepdims=True), 1e-9)
+                N2[ring] = np.clip(np.round((c + 1) * 127.5), 0, 255).astype(np.uint8); eased |= ring; ring_prev = grow(ring_prev, 1)
+            out['ease'] = a.ease; out['eased_texels'] = int(eased.sum()); sel = sel | eased
         yy, xx = np.where(sel)
         if a.patch: np.savez_compressed(a.patch, texel_row=yy.astype(np.int32), texel_col=xx.astype(np.int32), was=N[sel], to=N2[sel], size=np.int32(S))
         if a.out:

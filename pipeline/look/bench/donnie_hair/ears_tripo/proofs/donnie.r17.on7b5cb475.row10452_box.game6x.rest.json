@@ -1,0 +1,75 @@
+{
+ "box": [
+  1038,
+  463,
+  1117,
+  559
+ ],
+ "darkRule": "r+g+b under 60",
+ "view": "rest",
+ "stills": {
+  "b7": {
+   "head": {
+    "file": "/tmp/ears/d3/donnie-head.rough.glb",
+    "sha256": "562f9f84a4d01a73800e2bf5dd4450b366a671ad57b3d7f8e450df17ef56b4c3",
+    "bytes": 3578932,
+    "timesAsked": 1
+   },
+   "darkPxInBox": 5109,
+   "boxMeanRgb": [
+    38.4,
+    18.6,
+    22.2
+   ],
+   "hisBoxMeanRgb": [
+    101.7,
+    51.9,
+    42.7
+   ],
+   "boxPx": 7760,
+   "pxOver30OffHisInBox": 6763
+  },
+  "p4": {
+   "head": {
+    "file": "/tmp/earp/d3/t.g4.glb",
+    "sha256": "7e3b0a4944b494cf3e397092fa1211d39cd46a1fc73ecf333831d14b5f28f37e",
+    "bytes": 4461464,
+    "timesAsked": 1
+   },
+   "darkPxInBox": 17,
+   "boxMeanRgb": [
+    89.8,
+    53.8,
+    55.1
+   ],
+   "hisBoxMeanRgb": [
+    101.7,
+    51.9,
+    42.7
+   ],
+   "boxPx": 7760,
+   "pxOver30OffHisInBox": 3088
+  },
+  "p4e": {
+   "head": {
+    "file": "/tmp/earp/d3/t.g4e.glb",
+    "sha256": "3a37eb447d9770470c60c1cb3b63de3f7b588353575412039a6df58b8dab2851",
+    "bytes": 4461436,
+    "timesAsked": 1
+   },
+   "darkPxInBox": 17,
+   "boxMeanRgb": [
+    88.9,
+    53.1,
+    54.5
+   ],
+   "hisBoxMeanRgb": [
+    101.7,
+    51.9,
+    42.7
+   ],
+   "boxPx": 7760,
+   "pxOver30OffHisInBox": 3119
+  }
+ }
+}
