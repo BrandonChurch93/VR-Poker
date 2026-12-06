@@ -192,6 +192,113 @@
     -2.72,
     1.31
    ]
+  },
+  "painted": {
+   "how": "lead's B1265 (2) (a): the ball's white and disc are his file's own texels. His painted eye (the eye kind's patch of his surface) is drawn into a tile for each eye, looking down the ball's own +z from the ball's middle, as far out as tileHalfAngleDeg from the front. The disc's rim is found at findAtPx: the dark texels (under the middle between his white's and his disc's middle values) that touch a light one; the circle of the ball through them gives the disc's middle and half angle. The eyeball's node is turned at rest so that its +z runs through that middle (the game keeps a ball's rest turn and turns the eye on top of it). What his lids hide is filled with his own texels' middle value at the same angle from the disc's middle (steps of profileStepDeg, out to profileBeyondDeg past the rim; beyond it his white's middle value from whiteFromBeyondDeg past the rim on); his texels are taken whole from insetPxAt128 + featherPxAt128 texels inside his painted eye's edge (at a 128 px tile, more in proportion) and faded into the fill from insetPxAt128 on, because his lid's skin bleeds into the edge. The ball is a plain cap of rings about +z (ringsDeg, segments), one draw, no bulge (his painted eye has none: MEASURED 28.5 mm from the ball's middle at the disc's middle against 28.2 in the white on his left eye, 28.1 against 28.3 on his right); a cap point beyond the tile is drawn in to tileRim of the tile's half width, where the fill is white. The material is the old head's clay_eye with its colour factor taken out; nothing glows.",
+   "left": {
+    "discRimTexels": 155,
+    "paintedDiscMiddleFromTheBallsFrontDeg": {
+     "up": 14.19,
+     "toHisLeft": 5.9
+    },
+    "paintedDiscHalfAngleDeg": 23.17,
+    "paintedDiscRadiusMm": 11.02,
+    "paintedRimOffTheCircleDeg": {
+     "rms": 0.24,
+     "most": 1.1
+    },
+    "wall": {
+     "middleFromTheBallsFrontDeg": {
+      "up": 14.18,
+      "toHisLeft": 7.17
+     },
+     "halfAngleDeg": 23.11,
+     "slicesRead": 10,
+     "slicesFromDegToDeg": [
+      -75.0,
+      75.0
+     ],
+     "stepOffTheCircleDeg": {
+      "rms": 0.03,
+      "most": 0.05
+     },
+     "middleOffThePaintedDiscsDeg": 1.24,
+     "ofThatToHisLeftAndUpDeg": [
+      1.23,
+      0.0
+     ]
+    },
+    "relief": {
+     "hisPointsRead": 2242,
+     "footAtDeg": 22.88,
+     "topAtDeg": 23.62,
+     "hisWhiteBesideTheWallMm": 29.09,
+     "wallsRoomInThePictureDeg": 5.64,
+     "discMiddleUnderTheWhiteMm": 1.35,
+     "grooveUnderTheWhiteMm": 3.04,
+     "footUnderTheWhiteMm": 2.76
+    },
+    "hisWhiteMiddleOf255": 233.2,
+    "hisDiscMiddleOf255": 16.0,
+    "restTurnQuaternionXYZW": [
+     -0.12371,
+     0.061118,
+     0.0,
+     0.990434
+    ]
+   },
+   "right": {
+    "discRimTexels": 150,
+    "paintedDiscMiddleFromTheBallsFrontDeg": {
+     "up": 12.75,
+     "toHisLeft": -5.42
+    },
+    "paintedDiscHalfAngleDeg": 21.15,
+    "paintedDiscRadiusMm": 10.1,
+    "paintedRimOffTheCircleDeg": {
+     "rms": 0.31,
+     "most": 0.85
+    },
+    "wall": {
+     "middleFromTheBallsFrontDeg": {
+      "up": 13.43,
+      "toHisLeft": -3.72
+     },
+     "halfAngleDeg": 21.74,
+     "slicesRead": 10,
+     "slicesFromDegToDeg": [
+      -75.0,
+      75.0
+     ],
+     "stepOffTheCircleDeg": {
+      "rms": 0.17,
+      "most": 0.26
+     },
+     "middleOffThePaintedDiscsDeg": 1.79,
+     "ofThatToHisLeftAndUpDeg": [
+      1.66,
+      0.67
+     ]
+    },
+    "relief": {
+     "hisPointsRead": 2056,
+     "footAtDeg": 21.38,
+     "topAtDeg": 22.12,
+     "hisWhiteBesideTheWallMm": 28.94,
+     "wallsRoomInThePictureDeg": 6.06,
+     "discMiddleUnderTheWhiteMm": 1.29,
+     "grooveUnderTheWhiteMm": 3.01,
+     "footUnderTheWhiteMm": 2.96
+    },
+    "hisWhiteMiddleOf255": 231.6,
+    "hisDiscMiddleOf255": 16.3,
+    "restTurnQuaternionXYZW": [
+     -0.117012,
+     -0.031763,
+     0.0,
+     0.992622
+    ]
+   }
   }
  },
  "landmarks": {
@@ -345,15 +452,112 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9672524,
-    "sha256": "41e3430f453c68a079666c7be73a6b641117b8faa34053f8e43939ba162006b4",
-    "points": 28382,
-    "triangles": 51645,
-    "draws": 8,
+    "bytes": 9704968,
+    "sha256": "1bb455b9a543f282ee7b562102774550ada7ba2dda2bd46dbd63da4a3545bb33",
+    "points": 28562,
+    "triangles": 52147,
+    "draws": 4,
     "shapes": 68,
-    "ofTheBallsBacksNotWritten": {
-     "points": 210,
-     "triangles": 422
+    "eyeballs": {
+     "points": 834,
+     "triangles": 1472,
+     "ringsDeg": {
+      "eyeball_L": [
+       5.72,
+       11.44,
+       17.16,
+       22.88,
+       23.62,
+       23.62,
+       32.0,
+       42.0,
+       52.0,
+       62.0,
+       72.0,
+       88.0,
+       105.0
+      ],
+      "eyeball_R": [
+       5.34,
+       10.69,
+       16.03,
+       21.38,
+       22.12,
+       22.12,
+       32.0,
+       42.0,
+       52.0,
+       62.0,
+       72.0,
+       88.0,
+       105.0
+      ]
+     },
+     "ringsRadiusMm": {
+      "eyeball_L": [
+       26.58,
+       26.14,
+       25.61,
+       25.24,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ],
+      "eyeball_R": [
+       26.57,
+       26.16,
+       25.75,
+       25.04,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ]
+     },
+     "segments": 32,
+     "pictureBytes": 20896,
+     "tilePx": 384,
+     "filled": {
+      "left": {
+       "texelsOfHisPaintedEye": 31182,
+       "texelsTakenWhole": 19718,
+       "whiteOfTheFill": [
+        246.0,
+        227.9,
+        227.0
+       ],
+       "discMiddleOfTheFill": [
+        11.0,
+        11.0,
+        19.0
+       ]
+      },
+      "right": {
+       "texelsOfHisPaintedEye": 31022,
+       "texelsTakenWhole": 20175,
+       "whiteOfTheFill": [
+        249.0,
+        228.3,
+        228.1
+       ],
+       "discMiddleOfTheFill": [
+        15.4,
+        14.6,
+        23.6
+       ]
+      }
+     }
     },
     "coloursBitsAChannel": 8
    },
@@ -1132,15 +1336,100 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3486188,
-    "sha256": "641d94ed75448abb274601072dc225db434b4bdd1b03e5ca85dc6cc7d4070147",
-    "points": 7885,
-    "triangles": 13442,
+    "bytes": 3499440,
+    "sha256": "9cfba062ae62cb82d716f3a351b4dd86fb32f77e87c8cfa84b4658c537c6906e",
+    "points": 7839,
+    "triangles": 13538,
     "draws": 4,
     "shapes": 68,
-    "ofTheBallsBacksNotWritten": {
-     "points": 96,
-     "triangles": 192
+    "eyeballs": {
+     "points": 482,
+     "triangles": 816,
+     "ringsDeg": {
+      "eyeball_L": [
+       11.44,
+       22.88,
+       23.62,
+       23.62,
+       32.0,
+       44.0,
+       56.0,
+       70.0,
+       87.5,
+       105.0
+      ],
+      "eyeball_R": [
+       10.69,
+       21.38,
+       22.12,
+       22.12,
+       32.0,
+       44.0,
+       56.0,
+       70.0,
+       87.5,
+       105.0
+      ]
+     },
+     "ringsRadiusMm": {
+      "eyeball_L": [
+       26.14,
+       25.24,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ],
+      "eyeball_R": [
+       26.16,
+       25.04,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ]
+     },
+     "segments": 24,
+     "pictureBytes": 11737,
+     "tilePx": 256,
+     "filled": {
+      "left": {
+       "texelsOfHisPaintedEye": 13849,
+       "texelsTakenWhole": 8870,
+       "whiteOfTheFill": [
+        246.0,
+        227.9,
+        227.0
+       ],
+       "discMiddleOfTheFill": [
+        11.5,
+        11.3,
+        19.3
+       ]
+      },
+      "right": {
+       "texelsOfHisPaintedEye": 13790,
+       "texelsTakenWhole": 9068,
+       "whiteOfTheFill": [
+        249.0,
+        228.3,
+        228.1
+       ],
+       "discMiddleOfTheFill": [
+        14.8,
+        13.6,
+        21.8
+       ]
+      }
+     }
     },
     "coloursBitsAChannel": 8
    },
