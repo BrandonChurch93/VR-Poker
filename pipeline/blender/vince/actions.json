@@ -23,10 +23,7 @@
       "all": [78, 88, 65],
       "thumb": [35, 45, 32]
     },
-    "glass": {
-      "all": [48, 55, 35],
-      "thumb": [30, 36, 22]
-    },
+    "glass": {"all": [48, 55, 35], "index": [59.2, 67.8, 43.2], "middle": [54.8, 62.8, 39.9], "ring": [60.0, 68.8, 43.8], "little": [59.9, 68.6, 43.7], "thumb": [36.8, 44.2, 27.0], "thumbTurn": [-42, 51.4]},
     "pinch": {
       "all": [52, 60, 40],
       "index": [34, 42, 28],
@@ -283,6 +280,7 @@
         "grip": "cards"
       }
     },
+    "sip_in": {"lean": -1.75, "between": ["sip_way_2", "sip_grab", 0.5], "liftRightM": 0.004},
     "sip_grab": {
       "base": "home",
       "lean": -1.0,
@@ -294,10 +292,9 @@
         "grip": "cards"
       },
       "R": {
-        "at": "@glass",
-        "off": [-0.0828, 0.0401, 0.0607],
-        "dir": [0.35, -0.90, 0.10],
-        "palm": [0.85, 0.35, -0.25],
+        "at": [0.0223, -0.4478, 0.8057],
+        "dir": [0.3039, -0.9496, 0.0765],
+        "palm": [0.9404, 0.2862, -0.1837],
         "grip": "glass"
       }
     },
@@ -312,10 +309,7 @@
         "grip": "cards"
       },
       "R": {
-        "at": "@glass",
-        "off": [-0.1288, 0.2138, 0.2607],
-        "dir": [0.2275, -0.8095, 0.5413],
-        "palm": [0.9302, -0.1007, -0.3531],
+        "rim": {"middleM": [0.0556, -0.3135, 1.0146], "tiltDeg": 30, "spinDeg": 10, "grab": "sip_grab", "glassRestM": [0.1112, -0.4688, 0.7825], "rimRadiusM": 0.039, "halfHeightM": 0.0425},
         "grip": "glass"
       }
     },
@@ -330,10 +324,7 @@
         "grip": "cards"
       },
       "R": {
-        "at": "@mouth",
-        "off": [-0.0834, -0.0317, -0.0124],
-        "dir": [0.0436, -0.5109, 0.8586],
-        "palm": [0.7553, -0.5457, -0.3630],
+        "rim": {"lips": "vince.action.sip.1", "tiltDeg": 58, "spinDeg": 19.1, "grab": "sip_grab", "glassRestM": [0.1112, -0.4688, 0.7825], "rimRadiusM": 0.039, "halfHeightM": 0.0425},
         "grip": "glass"
       }
     },
@@ -446,8 +437,8 @@
     {"name": "vince.action.show-his-cards.1", "beats": [["show_cards", 6, 5], ["home", 7, 2]]},
     {"name": "vince.action.pull-in-the-pot.1", "beats": [["pull_pot_reach", 9, 1], ["pull_pot_back", 6, 3], ["home", 5, 2]]},
     {"name": "vince.action.top-up-his-money.1", "beats": [["top_up_pocket", 7, 3, 0.5], ["bet_grab", 7, 3, 0.5], ["home", 6, 0, 0.5]]},
-    {"name": "vince.action.sip.1", "beats": [["home", 1, 0], ["sip_way_1", 5, 0, 1], ["sip_way_2", 2, 0, 1], ["sip_grab", 4, 1, 1], ["sip_lift", 6, 0, 1], ["sip_mouth", 5, 5, 1], ["sip_lift", 5, 0, 1], ["sip_grab", 6, 0, 1], ["sip_way_2", 4, 0, 1], ["sip_way_1", 2, 0, 1], ["home", 5, 0, 1]]},
-    {"name": "vince.action.sip.2", "beats": [["home", 1, 0], ["sip_way_1", 5, 0, 1], ["sip_way_2", 2, 0, 1], ["sip_grab", 4, 1, 1], ["sip_lift", 6, 0, 1], ["sip_mouth", 5, 5, 1], ["sip_lift", 5, 0, 1], ["sip_grab", 6, 0, 1], ["sip_way_2", 4, 0, 1], ["sip_way_1", 2, 0, 1], ["sip_lean_back", 5, 0, 1], ["home", 3, 0]]},
+    {"name": "vince.action.sip.1", "beats": [["home", 1, 0], ["sip_way_1", 5, 0, 1], ["sip_way_2", 2, 0, 1], ["sip_in", 2, 0, 1], ["sip_grab", 2, 1, 1], ["sip_lift", 6, 0, 1], ["sip_mouth", 5, 5, 1], ["sip_lift", 5, 0, 1], ["sip_grab", 6, 0, 1], ["sip_in", 2, 0, 1], ["sip_way_2", 2, 0, 1], ["sip_way_1", 2, 0, 1], ["home", 5, 0, 1]]},
+    {"name": "vince.action.sip.2", "beats": [["home", 1, 0], ["sip_way_1", 5, 0, 1], ["sip_way_2", 2, 0, 1], ["sip_in", 2, 0, 1], ["sip_grab", 2, 1, 1], ["sip_lift", 6, 0, 1], ["sip_mouth", 5, 5, 1], ["sip_lift", 5, 0, 1], ["sip_grab", 6, 0, 1], ["sip_in", 2, 0, 1], ["sip_way_2", 2, 0, 1], ["sip_way_1", 2, 0, 1], ["sip_lean_back", 5, 0, 1], ["home", 3, 0]]},
     {"name": "vince.action.laugh.1", "beats": [["laugh_peak", 4, 5], ["home", 3, 2], ["laugh_peak", 3, 4], ["home", 5, 2]]},
     {"name": "vince.action.lean-back.1", "beats": [["lean_back", 6, 10], ["home", 6, 2]]},
     {"name": "vince.action.look-at-the-player.1", "beats": [["lean_in", 5, 8], ["home", 5, 2]]},

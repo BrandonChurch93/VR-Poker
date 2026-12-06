@@ -1,4 +1,7 @@
-// DONNIE'S SIP IS AIMED AT THE LIPS' POINT AT BUILD (the lead's rulings B1266 and B1270 (2), B1289 (2), Dec 5, 2026:
+// DONNIE'S AND VINCE'S SIPS ARE AIMED AT THE LIPS' POINT AT BUILD (the lead's rulings B1266 and B1270 (2), B1289 (2),
+// Dec 5, 2026, for Donnie; B1344 (2), B1356 (4), B1360 (4), Dec 6, 2026, for Vince: "Mend it by the way Donnie's was
+// mended". Vince's pose at the lips is `sip_mouth`, built at tilt 58; his files before (a3449807's) stood the rim's
+// lowest point 6.8 mm (rough) and 6.3 mm (film) from the lips' point by the holds' reader, against 6. For Donnie:
 // "ONE commit that aims ... glass_sip's 'at' (Donnie) at the point in the holds' file at build, in place of a written
 // number"; "the new sip pose turns the glass about its own axis and the wrist until the rim's lowest point is the
 // point at the lips, and brings the tilt to 60 or under").
@@ -35,6 +38,7 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld } from "../src/core/world";
 import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { joinVince, seatVince } from "../src/scenes/vince/built/man";
 import type { SipRow } from "../src/scenes/men/sip";
 import { parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { kindOf } from "../src/scenes/table/kinds";
@@ -57,66 +61,78 @@ interface Built {
   body: { holds: { R: THREE.Object3D } };
 }
 
-const actions = JSON.parse(readFileSync(repoPath("pipeline", "blender", "donnie", "actions.json"), "utf8")) as { poses: Record<string, { R: Hand }> };
+type Man = "Donnie" | "Vince";
+/** Each man: his build's folder, the pose at the lips, how many sips his file holds, and the game's own join and seat. */
+const MEN: Record<Man, { folder: string; pose: string; sips: number; join: (a: never) => unknown; seat: (m: never, c: typeof config) => void }> = {
+  Donnie: { folder: "donnie", pose: "glass_sip", sips: 3, join: joinDonnie as never, seat: seatDonnie as never },
+  Vince: { folder: "vince", pose: "sip_mouth", sips: 2, join: joinVince as never, seat: seatVince as never },
+};
+const actionsOf = (who: Man) => JSON.parse(readFileSync(repoPath("pipeline", "blender", MEN[who].folder, "actions.json"), "utf8")) as { poses: Record<string, { R: Hand }> };
 const LIPS_FILE = repoPath("src", "scenes", "men", "lips.measured.json");
 type Aim = [number, number, number];
 interface Record_ { lipsFile: { path: string; sha256: string; from: string }; levels: Record<Tier, { bodySha256: string; headOfTheLipsFile: string; poses: Record<string, { lipsM: Aim; tiltDeg: number }> }> }
-const RECORD_FILE = repoPath("pipeline", "blender", "donnie", "sip_aim.record.json");
-const record = existsSync(RECORD_FILE) ? (JSON.parse(readFileSync(RECORD_FILE, "utf8")) as Record_) : null;
+const recordOf = (who: Man): Record_ | null => {
+  const f = repoPath("pipeline", "blender", MEN[who].folder, "sip_aim.record.json");
+  return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Record_) : null;
+};
 
-const built = async (tier: Tier) => {
-  const b = await parseGlb(repoPath("public", "assets", "men", `donnie-body.${tier}.glb`));
-  const man = joinDonnie({ config, body: b.scene, animations: b.animations, tier } as never) as unknown as Built;
-  seatDonnie(man as never, config);
+const built = async (who: Man, tier: Tier) => {
+  const b = await parseGlb(repoPath("public", "assets", "men", `${MEN[who].folder}-body.${tier}.glb`));
+  const man = MEN[who].join({ config, body: b.scene, animations: b.animations, tier } as never) as unknown as Built;
+  MEN[who].seat(man as never, config);
   man.root.updateMatrixWorld(true);
   const world = emptyWorld(config, 2);
   setTable(world.things);
-  const glass = world.things.list.find((t) => t.id === "glass.Donnie");
-  if (!glass) throw new Error("The table stands no glass.Donnie.");
+  const glass = world.things.list.find((t) => t.id === `glass.${who}`);
+  if (!glass) throw new Error(`The table stands no glass.${who}.`);
   return { man, glass };
 };
 
-describe("Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2))", () => {
-  it("the right hand of glass_sip is told by the rim and carries no written place or turn", () => {
-    const hand = actions.poses.glass_sip!.R;
-    expect(hand.rim, "glass_sip R.rim").toBeDefined();
-    expect(hand.at, "glass_sip R.at").toBeUndefined();
-    expect(hand.dir, "glass_sip R.dir").toBeUndefined();
-    expect(hand.palm, "glass_sip R.palm").toBeUndefined();
+for (const who of ["Donnie", "Vince"] as const) describe(`${who}'s sip is aimed at the lips' point at build (${who === "Donnie" ? "B1266, B1270 (2)" : "B1344 (2), B1356 (4)"})`, () => {
+  const POSE = MEN[who].pose;
+  const actions = actionsOf(who);
+  const record = recordOf(who);
+  it(`the right hand of ${POSE} is told by the rim and carries no written place or turn`, () => {
+    const hand = actions.poses[POSE]!.R;
+    expect(hand.rim, `${POSE} R.rim`).toBeDefined();
+    expect(hand.rim!.lips, `${POSE} R.rim.lips: the sip whose lips' point it is aimed at`).toBeDefined();
+    expect(hand.at, `${POSE} R.at`).toBeUndefined();
+    expect(hand.dir, `${POSE} R.dir`).toBeUndefined();
+    expect(hand.palm, `${POSE} R.palm`).toBeUndefined();
     expect(hand.rim!.tiltDeg).toBeLessThanOrEqual(TILT_DEG);
     expect(actions.poses[hand.rim!.grab]!.R.at, "the grab's own place is written").toBeDefined();
   });
 
   it(`the build's standing glass is the game's, ${SAME_MM} mm or nearer`, async () => {
-    const rim = actions.poses.glass_sip!.R.rim;
+    const rim = actions.poses[POSE]!.R.rim;
     expect(rim).toBeDefined();
-    const { man, glass } = await built("rough");
+    const { man, glass } = await built(who, "rough");
     const l = man.root.worldToLocal(new THREE.Vector3(...(glass.p as [number, number, number])));
     const inBuild = [l.x, -l.z, l.y];
     const off = Math.hypot(...inBuild.map((x, k) => x - rim!.glassRestM[k]!)) * 1000;
     const size = kindOf("glass").size;
-    console.log(`MEASURED: the game's glass.Donnie in his build frame [${inBuild.map((x) => x.toFixed(4)).join(", ")}], the build's [${rim!.glassRestM.join(", ")}]: ${off.toFixed(2)} mm apart; the kind's radius ${size[0] / 2}, half height ${size[1] / 2}`);
+    console.log(`MEASURED: the game's glass.${who} in his build frame [${inBuild.map((x) => x.toFixed(4)).join(", ")}], the build's [${rim!.glassRestM.join(", ")}]: ${off.toFixed(2)} mm apart; the kind's radius ${size[0] / 2}, half height ${size[1] / 2}`);
     expect(off).toBeLessThanOrEqual(SAME_MM);
     expect(Math.abs(size[0] / 2 - rim!.rimRadiusM) * 1000).toBeLessThanOrEqual(SAME_MM);
     expect(Math.abs(size[1] / 2 - rim!.halfHeightM) * 1000).toBeLessThanOrEqual(SAME_MM);
   });
 
   for (const tier of ["rough", "film"] as const) {
-    it(`Donnie, ${tier}: the rim's lowest point comes within ${LIPS_MM} mm of the lips' point of the holds' file, at a tilt of ${TILT_DEG} degrees or under`, async () => {
-      const file = existsSync(LIPS_FILE) ? (JSON.parse(readFileSync(LIPS_FILE, "utf8")) as { Donnie: Record<Tier, { head: string; sips: Record<string, { lipsM: Aim }> }> }) : null;
+    it(`${who}, ${tier}: the rim's lowest point comes within ${LIPS_MM} mm of the lips' point of the holds' file, at a tilt of ${TILT_DEG} degrees or under`, async () => {
+      const file = existsSync(LIPS_FILE) ? (JSON.parse(readFileSync(LIPS_FILE, "utf8")) as Record<Man, Record<Tier, { head: string; sips: Record<string, { lipsM: Aim }> }>>) : null;
       const level = record?.levels[tier];
-      const aimed = level?.poses.glass_sip;
+      const aimed = level?.poses[POSE];
       expect(file !== null || record !== null, "a lips' point to read: the build's record or the tree's lips.measured.json").toBe(true);
-      const { man, glass } = await built(tier);
+      const { man, glass } = await built(who, tier);
       const size = kindOf("glass").size;
       const radius = size[0] / 2, half = size[1] / 2;
       const rest = new THREE.Matrix4().compose(new THREE.Vector3(...(glass.p as [number, number, number])), new THREE.Quaternion(...(glass.q as [number, number, number, number])), new THREE.Vector3(1, 1, 1));
       const mat = (o: THREE.Object3D) => { o.updateWorldMatrix(true, false); return o.matrixWorld.clone(); };
-      expect(man.sips.size).toBe(3);
+      expect(man.sips.size).toBe(MEN[who].sips);
       for (const [name, row] of man.sips) {
         const inRoom = (a: Aim) => man.root.localToWorld(new THREE.Vector3(a[0], a[2], -a[1]));
         const lips = aimed ? inRoom(aimed.lipsM) : null;
-        const ofFile = file ? file.Donnie[tier].sips[name] : undefined;
+        const ofFile = file ? file[who][tier].sips[name] : undefined;
         if (file) expect(ofFile, `${name} in lips.measured.json`).toBeDefined();
         const lipsOfFile = ofFile ? inRoom(ofFile.lipsM) : null;
         man.pose(name, row.grab);
@@ -138,13 +154,13 @@ describe("Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2))",
           if (d < least) { least = d; tiltThere = tilt; stepThere = s; }
           if (lipsOfFile) leastOfFile = Math.min(leastOfFile, low.distanceTo(lipsOfFile) * 1000);
         }
-        console.log(`MEASURED Donnie ${tier} ${name} (the file's own steps): the rim's lowest point at its nearest ${least.toFixed(1)} mm from ${record && level ? `the lips' point the build's record names (lips' file sha256 ${record.lipsFile.sha256.slice(0, 12)}, of the head ${level.headOfTheLipsFile.slice(0, 12)}` : "the lips' point of this tree's lips.measured.json (NO RECORD of the build"}; step ${stepThere}), tilt there ${tiltThere.toFixed(1)} degrees, the most over the held steps ${mostTilt.toFixed(1)}; ${file ? `${leastOfFile.toFixed(1)} mm from the lips' point of this tree's lips.measured.json (head ${file.Donnie[tier].head.slice(0, 12)})` : "this tree has no lips.measured.json"}`);
+        console.log(`MEASURED ${who} ${tier} ${name} (the file's own steps): the rim's lowest point at its nearest ${least.toFixed(1)} mm from ${record && level ? `the lips' point the build's record names (lips' file sha256 ${record.lipsFile.sha256.slice(0, 12)}, of the head ${level.headOfTheLipsFile.slice(0, 12)}` : "the lips' point of this tree's lips.measured.json (NO RECORD of the build"}; step ${stepThere}), tilt there ${tiltThere.toFixed(1)} degrees, the most over the held steps ${mostTilt.toFixed(1)}; ${file ? `${leastOfFile.toFixed(1)} mm from the lips' point of this tree's lips.measured.json (head ${file.Donnie[tier].head.slice(0, 12)})` : "this tree has no lips.measured.json"}`);
         expect(least, `${name}: the rim's lowest point from the lips' point${aimed ? " of the build's record" : ""}, mm`).toBeLessThanOrEqual(LIPS_MM);
         if (file) expect(leastOfFile, `${name}: the rim's lowest point from the lips' point of this tree's lips.measured.json, mm`).toBeLessThanOrEqual(LIPS_MM);
         expect(mostTilt, `${name}: the glass's tilt, degrees`).toBeLessThanOrEqual(TILT_DEG);
       }
-      expect(aimed, "pipeline/blender/donnie/sip_aim.record.json names what glass_sip was aimed at").toBeDefined();
-      expect(createHash("sha256").update(readFileSync(repoPath("public", "assets", "men", `donnie-body.${tier}.glb`))).digest("hex"), "the record is of this body file").toBe(level!.bodySha256);
+      expect(aimed, `pipeline/blender/${MEN[who].folder}/sip_aim.record.json names what ${POSE} was aimed at`).toBeDefined();
+      expect(createHash("sha256").update(readFileSync(repoPath("public", "assets", "men", `${MEN[who].folder}-body.${tier}.glb`))).digest("hex"), "the record is of this body file").toBe(level!.bodySha256);
     });
   }
 });
