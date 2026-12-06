@@ -1,0 +1,66 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_rows_skin_px.py",
+ "box": [
+  820,
+  515,
+  1070,
+  660
+ ],
+ "skinPx": "lum over 105 and red over 150",
+ "stills": {
+  "pair": {
+   "still": "pair0299.rough.x3.rest.rest.png",
+   "stillSha256": "223b748ad82fc6b270527c1a493abcf12d5f4b9471cd4afbd1c573f4a702172c",
+   "head": "vince-head.rough.pair0299.glb",
+   "headSha256": "c9ea508bdde697a7e6864c2af7bbe421d3565b59c318beab33186ff4d2ad434d",
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "fovDeg": 26.3,
+   "pxOfAllHairRows": 6479,
+   "ofThemDark_lumUnder12": 3113,
+   "THE_ROW_skinPxOnAllHairRows": 505,
+   "rowMet": false,
+   "skinPxOnAllHairRows_onePxInsideTheEdge": 377,
+   "columnsWithSuchPx": 100,
+   "mostInOneColumn": 13,
+   "theirColumns_first_last": [
+    820,
+    1069
+   ],
+   "theirRows_first_last": [
+    521,
+    573
+   ]
+  },
+  "hl14": {
+   "still": "hl14.rough.x3.rest.rest.png",
+   "stillSha256": "3c2b354afee0731e9123f34d5d6cce4d13cfe5fcfd3431bb5f494f8e68128e74",
+   "head": "hl14.glb",
+   "headSha256": "ab05197c2c3a33fe75ce0054881a3f7fd320f224638fec1d700103fb16a2425b",
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "fovDeg": 26.3,
+   "pxOfAllHairRows": 6479,
+   "ofThemDark_lumUnder12": 5849,
+   "THE_ROW_skinPxOnAllHairRows": 175,
+   "rowMet": false,
+   "skinPxOnAllHairRows_onePxInsideTheEdge": 136,
+   "columnsWithSuchPx": 67,
+   "mostInOneColumn": 9,
+   "theirColumns_first_last": [
+    820,
+    1069
+   ],
+   "theirRows_first_last": [
+    520,
+    573
+   ]
+  }
+ }
+}

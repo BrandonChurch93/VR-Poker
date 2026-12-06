@@ -1,0 +1,337 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_edge_gap.py",
+ "his": "his.rough.x3.rest.rest.png",
+ "still": "hl14.rough.x3.rest.rest.png",
+ "stillSha256": "3c2b354afee0731e9123f34d5d6cce4d13cfe5fcfd3431bb5f494f8e68128e74",
+ "head": "hl14.glb",
+ "headSha256": "ab05197c2c3a33fe75ce0054881a3f7fd320f224638fec1d700103fb16a2425b",
+ "box": [
+  820,
+  515,
+  1070,
+  660
+ ],
+ "fovDeg": 26.3,
+ "forward": [
+  0.9996,
+  0.0215,
+  0.0195
+ ],
+ "gap": "the head's skin's top minus his, px; positive = the head's skin begins lower in the still (hair where his file shows skin)",
+ "columnsWithBothTops": 250,
+ "wholeBox": {
+  "columns": [
+   820,
+   1069
+  ],
+  "gapPx_mean_middle_least_most": [
+   -3.62,
+   -4.0,
+   -32.0,
+   6.0
+  ],
+  "pxAMm": 2.003,
+  "gapMm_mean_least_most": [
+   -1.81,
+   -15.97,
+   2.99
+  ],
+  "placeOnTheHeadMm_from_to": [
+   [
+    -86.3,
+    127.2,
+    -57.3
+   ],
+   [
+    2.5,
+    107.9,
+    24.2
+   ]
+  ]
+ },
+ "spans": [
+  {
+   "columns": [
+    820,
+    869
+   ],
+   "gapPx_mean_middle_least_most": [
+    -4.5,
+    -2.0,
+    -32.0,
+    2.0
+   ],
+   "pxAMm": 1.998,
+   "gapMm_mean_least_most": [
+    -2.25,
+    -16.02,
+    1.0
+   ],
+   "placeOnTheHeadMm_from_to": [
+    [
+     -86.3,
+     127.2,
+     -57.3
+    ],
+    [
+     -69.5,
+     131.6,
+     -30.5
+    ]
+   ]
+  },
+  {
+   "columns": [
+    870,
+    919
+   ],
+   "gapPx_mean_middle_least_most": [
+    -5.42,
+    -5.0,
+    -7.0,
+    -4.0
+   ],
+   "pxAMm": 2.008,
+   "gapMm_mean_least_most": [
+    -2.7,
+    -3.49,
+    -1.99
+   ],
+   "placeOnTheHeadMm_from_to": [
+    [
+     -69.5,
+     131.6,
+     -30.5
+    ],
+    [
+     -63.5,
+     125.0,
+     -18.8
+    ]
+   ]
+  },
+  {
+   "columns": [
+    920,
+    969
+   ],
+   "gapPx_mean_middle_least_most": [
+    -5.06,
+    -4.0,
+    -9.0,
+    -2.0
+   ],
+   "pxAMm": 2.01,
+   "gapMm_mean_least_most": [
+    -2.52,
+    -4.48,
+    -0.99
+   ],
+   "placeOnTheHeadMm_from_to": [
+    [
+     -63.5,
+     125.0,
+     -18.8
+    ],
+    [
+     -45.4,
+     119.2,
+     3.4
+    ]
+   ]
+  },
+  {
+   "columns": [
+    970,
+    1019
+   ],
+   "gapPx_mean_middle_least_most": [
+    -6.28,
+    -6.0,
+    -9.0,
+    -1.0
+   ],
+   "pxAMm": 2.006,
+   "gapMm_mean_least_most": [
+    -3.13,
+    -4.49,
+    -0.5
+   ],
+   "placeOnTheHeadMm_from_to": [
+    [
+     -45.4,
+     119.2,
+     3.4
+    ],
+    [
+     -21.6,
+     113.2,
+     21.1
+    ]
+   ]
+  },
+  {
+   "columns": [
+    1020,
+    1069
+   ],
+   "gapPx_mean_middle_least_most": [
+    3.16,
+    4.0,
+    -1.0,
+    6.0
+   ],
+   "pxAMm": 1.995,
+   "gapMm_mean_least_most": [
+    1.58,
+    -0.5,
+    3.01
+   ],
+   "placeOnTheHeadMm_from_to": [
+    [
+     -21.6,
+     113.2,
+     21.1
+    ],
+    [
+     2.5,
+     107.9,
+     24.2
+    ]
+   ]
+  }
+ ],
+ "theHeadsJumps": [
+  {
+   "betweenColumns": [
+    838,
+    839
+   ],
+   "px": 26,
+   "placeOnTheHeadMm": [
+    -85.5,
+    135.6,
+    -54.8
+   ]
+  },
+  {
+   "betweenColumns": [
+    992,
+    993
+   ],
+   "px": 2,
+   "placeOnTheHeadMm": [
+    -33.2,
+    117.3,
+    10.7
+   ]
+  },
+  {
+   "betweenColumns": [
+    994,
+    995
+   ],
+   "px": 2,
+   "placeOnTheHeadMm": [
+    -33.2,
+    117.3,
+    10.7
+   ]
+  },
+  {
+   "betweenColumns": [
+    1012,
+    1013
+   ],
+   "px": 2,
+   "placeOnTheHeadMm": [
+    -29.7,
+    119.9,
+    15.2
+   ]
+  },
+  {
+   "betweenColumns": [
+    1017,
+    1018
+   ],
+   "px": 2,
+   "placeOnTheHeadMm": [
+    -24.7,
+    125.9,
+    21.5
+   ]
+  },
+  {
+   "betweenColumns": [
+    1036,
+    1037
+   ],
+   "px": 4,
+   "placeOnTheHeadMm": [
+    -14.7,
+    108.7,
+    23.6
+   ]
+  },
+  {
+   "betweenColumns": [
+    1039,
+    1040
+   ],
+   "px": 6,
+   "placeOnTheHeadMm": [
+    -14.7,
+    108.7,
+    23.6
+   ]
+  },
+  {
+   "betweenColumns": [
+    1055,
+    1056
+   ],
+   "px": 2,
+   "placeOnTheHeadMm": [
+    -4.2,
+    113.6,
+    21.8
+   ]
+  },
+  {
+   "betweenColumns": [
+    1056,
+    1057
+   ],
+   "px": 2,
+   "placeOnTheHeadMm": [
+    -3.2,
+    107.3,
+    24.2
+   ]
+  }
+ ],
+ "hisJumps": [
+  {
+   "betweenColumns": [
+    820,
+    821
+   ],
+   "px": 22
+  },
+  {
+   "betweenColumns": [
+    833,
+    834
+   ],
+   "px": 32
+  },
+  {
+   "betweenColumns": [
+    1063,
+    1064
+   ],
+   "px": 2
+  }
+ ]
+}

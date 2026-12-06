@@ -1,0 +1,3036 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_seen_texels.py",
+ "head": "n05p10.glb",
+ "headSha256": "feaf704f682ac7f3e17d5e2eedef441ceac7fd6e1f40b4a6a52796a6e0ea2659",
+ "colourPictureSide": 1024,
+ "frame": [
+  1380,
+  300,
+  1920,
+  760
+ ],
+ "rollBoxes": [
+  "cb12.rough.x1.rest.rest.png:1565,402,1680,452",
+  "cb12.rough.x1.rest.toPlayer.png:1550,412,1725,455"
+ ],
+ "fringeBoxes": [
+  "cb12.rough.x1.rest.rest.png:1540,462,1672,498",
+  "cb12.rough.x1.rest.toPlayer.png:1505,465,1682,500"
+ ],
+ "leastPx": 4,
+ "views": [
+  {
+   "name": "cb12.rough.x1.rest.rest.png",
+   "how": "drawn",
+   "forward": [
+    -1,
+    0,
+    -0.0003
+   ],
+   "fov": 70
+  },
+  {
+   "name": "cb12.rough.x1.rest.toPlayer.png",
+   "how": "drawn",
+   "forward": [
+    -0.8652,
+    -0.0096,
+    0.5014
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-30.6p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8587,
+    0.061,
+    -0.5088
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-30.6p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8602,
+    -0.0122,
+    -0.5098
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-30.6p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8578,
+    -0.0758,
+    -0.5083
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-26.2p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8956,
+    0.061,
+    -0.4407
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-26.2p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8972,
+    -0.0122,
+    -0.4415
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-26.2p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8946,
+    -0.0758,
+    -0.4403
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-21.8p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.927,
+    0.061,
+    -0.37
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-21.8p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9287,
+    -0.0122,
+    -0.3707
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-21.8p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9261,
+    -0.0758,
+    -0.3696
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-17.3p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9529,
+    0.061,
+    -0.297
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-17.3p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9546,
+    -0.0122,
+    -0.2976
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-17.3p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9519,
+    -0.0758,
+    -0.2967
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-12.9p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9731,
+    0.061,
+    -0.2223
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-12.9p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9748,
+    -0.0122,
+    -0.2227
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-12.9p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9721,
+    -0.0758,
+    -0.222
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-8.4p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9874,
+    0.061,
+    -0.1462
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-8.4p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9891,
+    -0.0122,
+    -0.1464
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-8.4p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9864,
+    -0.0758,
+    -0.146
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-4.0p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9957,
+    0.061,
+    -0.0692
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-4.0p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9975,
+    -0.0122,
+    -0.0693
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y-4.0p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9947,
+    -0.0758,
+    -0.0691
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+0.5p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9981,
+    0.061,
+    0.0082
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+0.5p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9999,
+    -0.0122,
+    0.0082
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+0.5p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9971,
+    -0.0758,
+    0.0082
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+4.9p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9945,
+    0.061,
+    0.0855
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+4.9p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9962,
+    -0.0122,
+    0.0857
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+4.9p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9935,
+    -0.0758,
+    0.0854
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+9.4p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9848,
+    0.061,
+    0.1624
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+9.4p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9866,
+    -0.0122,
+    0.1626
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+9.4p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9838,
+    -0.0758,
+    0.1622
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+13.8p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9693,
+    0.061,
+    0.2382
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+13.8p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.971,
+    -0.0122,
+    0.2386
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+13.8p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9683,
+    -0.0758,
+    0.238
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+18.3p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9479,
+    0.061,
+    0.3126
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+18.3p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9496,
+    -0.0122,
+    0.3132
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+18.3p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9469,
+    -0.0758,
+    0.3123
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+22.7p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9208,
+    0.061,
+    0.3852
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+22.7p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9225,
+    -0.0122,
+    0.3859
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+22.7p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9199,
+    -0.0758,
+    0.3848
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+27.1p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8882,
+    0.061,
+    0.4554
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+27.1p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8898,
+    -0.0122,
+    0.4562
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+27.1p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8873,
+    -0.0758,
+    0.4549
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+31.6p-3.50",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8502,
+    0.061,
+    0.5229
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+31.6p+0.70",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8518,
+    -0.0122,
+    0.5238
+   ],
+   "fov": 70
+  },
+  {
+   "name": "y+31.6p+4.35",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8494,
+    -0.0758,
+    0.5223
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-60.0p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4698,
+    0.342,
+    -0.8138
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-60.0p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4891,
+    0.2079,
+    -0.8471
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-60.0p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4988,
+    0.0698,
+    -0.8639
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-60.0p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4988,
+    -0.0698,
+    -0.8639
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-60.0p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4891,
+    -0.2079,
+    -0.8471
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-60.0p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4698,
+    -0.342,
+    -0.8138
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-60.0p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4415,
+    -0.4695,
+    -0.7647
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-52.5p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.572,
+    0.342,
+    -0.7455
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-52.5p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.5955,
+    0.2079,
+    -0.776
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-52.5p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6073,
+    0.0698,
+    -0.7914
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-52.5p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6073,
+    -0.0698,
+    -0.7914
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-52.5p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.5955,
+    -0.2079,
+    -0.776
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-52.5p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.572,
+    -0.342,
+    -0.7455
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-52.5p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.5375,
+    -0.4695,
+    -0.7005
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-45.0p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6645,
+    0.342,
+    -0.6645
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-45.0p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6917,
+    0.2079,
+    -0.6917
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-45.0p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7054,
+    0.0698,
+    -0.7054
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-45.0p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7054,
+    -0.0698,
+    -0.7054
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-45.0p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6917,
+    -0.2079,
+    -0.6917
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-45.0p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6645,
+    -0.342,
+    -0.6645
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-45.0p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6243,
+    -0.4695,
+    -0.6243
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-37.5p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7455,
+    0.342,
+    -0.572
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-37.5p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.776,
+    0.2079,
+    -0.5955
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-37.5p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7914,
+    0.0698,
+    -0.6073
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-37.5p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7914,
+    -0.0698,
+    -0.6073
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-37.5p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.776,
+    -0.2079,
+    -0.5955
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-37.5p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7455,
+    -0.342,
+    -0.572
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-37.5p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7005,
+    -0.4695,
+    -0.5375
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-30.0p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8138,
+    0.342,
+    -0.4698
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-30.0p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8471,
+    0.2079,
+    -0.4891
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-30.0p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8639,
+    0.0698,
+    -0.4988
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-30.0p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8639,
+    -0.0698,
+    -0.4988
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-30.0p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8471,
+    -0.2079,
+    -0.4891
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-30.0p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8138,
+    -0.342,
+    -0.4698
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-30.0p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7647,
+    -0.4695,
+    -0.4415
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-22.5p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8682,
+    0.342,
+    -0.3596
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-22.5p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9037,
+    0.2079,
+    -0.3743
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-22.5p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9216,
+    0.0698,
+    -0.3818
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-22.5p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9216,
+    -0.0698,
+    -0.3818
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-22.5p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9037,
+    -0.2079,
+    -0.3743
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-22.5p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8682,
+    -0.342,
+    -0.3596
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-22.5p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8157,
+    -0.4695,
+    -0.3379
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-15.0p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9077,
+    0.342,
+    -0.2432
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-15.0p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9448,
+    0.2079,
+    -0.2532
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-15.0p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9636,
+    0.0698,
+    -0.2582
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-15.0p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9636,
+    -0.0698,
+    -0.2582
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-15.0p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9448,
+    -0.2079,
+    -0.2532
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-15.0p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9077,
+    -0.342,
+    -0.2432
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-15.0p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8529,
+    -0.4695,
+    -0.2285
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-07.5p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9317,
+    0.342,
+    -0.1227
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-07.5p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9698,
+    0.2079,
+    -0.1277
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-07.5p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.989,
+    0.0698,
+    -0.1302
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-07.5p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.989,
+    -0.0698,
+    -0.1302
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-07.5p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9698,
+    -0.2079,
+    -0.1277
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-07.5p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9317,
+    -0.342,
+    -0.1227
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w-07.5p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8754,
+    -0.4695,
+    -0.1152
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+00.0p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9397,
+    0.342,
+    0.0
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+00.0p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9781,
+    0.2079,
+    0.0
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+00.0p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9976,
+    0.0698,
+    0.0
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+00.0p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9976,
+    -0.0698,
+    0.0
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+00.0p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9781,
+    -0.2079,
+    0.0
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+00.0p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9397,
+    -0.342,
+    0.0
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+00.0p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8829,
+    -0.4695,
+    0.0
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+07.5p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9317,
+    0.342,
+    0.1227
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+07.5p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9698,
+    0.2079,
+    0.1277
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+07.5p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.989,
+    0.0698,
+    0.1302
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+07.5p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.989,
+    -0.0698,
+    0.1302
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+07.5p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9698,
+    -0.2079,
+    0.1277
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+07.5p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9317,
+    -0.342,
+    0.1227
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+07.5p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8754,
+    -0.4695,
+    0.1152
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+15.0p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9077,
+    0.342,
+    0.2432
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+15.0p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9448,
+    0.2079,
+    0.2532
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+15.0p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9636,
+    0.0698,
+    0.2582
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+15.0p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9636,
+    -0.0698,
+    0.2582
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+15.0p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9448,
+    -0.2079,
+    0.2532
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+15.0p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9077,
+    -0.342,
+    0.2432
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+15.0p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8529,
+    -0.4695,
+    0.2285
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+22.5p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8682,
+    0.342,
+    0.3596
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+22.5p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9037,
+    0.2079,
+    0.3743
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+22.5p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9216,
+    0.0698,
+    0.3818
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+22.5p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9216,
+    -0.0698,
+    0.3818
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+22.5p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.9037,
+    -0.2079,
+    0.3743
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+22.5p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8682,
+    -0.342,
+    0.3596
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+22.5p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8157,
+    -0.4695,
+    0.3379
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+30.0p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8138,
+    0.342,
+    0.4698
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+30.0p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8471,
+    0.2079,
+    0.4891
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+30.0p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8639,
+    0.0698,
+    0.4988
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+30.0p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8639,
+    -0.0698,
+    0.4988
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+30.0p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8471,
+    -0.2079,
+    0.4891
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+30.0p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8138,
+    -0.342,
+    0.4698
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+30.0p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7647,
+    -0.4695,
+    0.4415
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+37.5p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7455,
+    0.342,
+    0.572
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+37.5p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.776,
+    0.2079,
+    0.5955
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+37.5p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7914,
+    0.0698,
+    0.6073
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+37.5p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7914,
+    -0.0698,
+    0.6073
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+37.5p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.776,
+    -0.2079,
+    0.5955
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+37.5p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7455,
+    -0.342,
+    0.572
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+37.5p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7005,
+    -0.4695,
+    0.5375
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+45.0p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6645,
+    0.342,
+    0.6645
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+45.0p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6917,
+    0.2079,
+    0.6917
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+45.0p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7054,
+    0.0698,
+    0.7054
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+45.0p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.7054,
+    -0.0698,
+    0.7054
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+45.0p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6917,
+    -0.2079,
+    0.6917
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+45.0p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6645,
+    -0.342,
+    0.6645
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+45.0p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6243,
+    -0.4695,
+    0.6243
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+52.5p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.572,
+    0.342,
+    0.7455
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+52.5p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.5955,
+    0.2079,
+    0.776
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+52.5p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6073,
+    0.0698,
+    0.7914
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+52.5p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.6073,
+    -0.0698,
+    0.7914
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+52.5p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.5955,
+    -0.2079,
+    0.776
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+52.5p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.572,
+    -0.342,
+    0.7455
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+52.5p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.5375,
+    -0.4695,
+    0.7005
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+60.0p-20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4698,
+    0.342,
+    0.8138
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+60.0p-12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4891,
+    0.2079,
+    0.8471
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+60.0p-04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4988,
+    0.0698,
+    0.8639
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+60.0p+04",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4988,
+    -0.0698,
+    0.8639
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+60.0p+12",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4891,
+    -0.2079,
+    0.8471
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+60.0p+20",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4698,
+    -0.342,
+    0.8138
+   ],
+   "fov": 70
+  },
+  {
+   "name": "w+60.0p+28",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.4415,
+    -0.4695,
+    0.7647
+   ],
+   "fov": 70
+  }
+ ],
+ "groups": {
+  "allHair": {
+   "rows": 2728,
+   "areaMm2": 230206.1,
+   "texels": 120342.8,
+   "texelsAMm": 0.723,
+   "pxInEachView": [
+    38778,
+    24301,
+    62048,
+    62092,
+    61384,
+    58746,
+    58990,
+    58488,
+    55311,
+    55647,
+    55595,
+    51514,
+    51964,
+    52239,
+    47748,
+    48275,
+    48721,
+    44360,
+    44941,
+    45435,
+    40877,
+    41562,
+    42149,
+    37943,
+    38594,
+    39178,
+    35378,
+    36079,
+    36690,
+    32717,
+    33454,
+    34169,
+    30151,
+    30992,
+    31740,
+    27809,
+    28731,
+    29525,
+    25845,
+    26727,
+    27620,
+    24154,
+    25143,
+    26032,
+    22591,
+    23530,
+    24460,
+    83905,
+    86871,
+    88820,
+    84641,
+    80032,
+    75614,
+    71018,
+    76859,
+    79631,
+    81167,
+    77607,
+    74007,
+    70577,
+    66925,
+    70494,
+    72860,
+    74107,
+    71398,
+    68577,
+    65881,
+    63043,
+    64523,
+    66517,
+    67454,
+    65955,
+    63549,
+    61688,
+    59628,
+    58897,
+    60669,
+    61536,
+    61043,
+    59291,
+    57731,
+    56450,
+    53367,
+    55114,
+    55905,
+    56185,
+    54989,
+    54054,
+    53568,
+    47145,
+    48595,
+    49478,
+    50355,
+    50543,
+    50412,
+    50606,
+    41331,
+    42576,
+    43555,
+    44701,
+    45890,
+    46844,
+    47743,
+    36152,
+    37116,
+    38189,
+    39422,
+    40997,
+    42633,
+    44296,
+    31647,
+    32645,
+    33737,
+    35170,
+    36867,
+    38738,
+    40767,
+    26864,
+    27965,
+    29379,
+    31033,
+    33059,
+    35297,
+    37644,
+    22953,
+    24309,
+    25818,
+    27610,
+    29734,
+    32187,
+    34825,
+    20070,
+    21461,
+    23061,
+    24936,
+    27142,
+    29751,
+    32601,
+    18163,
+    19295,
+    20513,
+    22335,
+    24805,
+    27607,
+    30602,
+    16780,
+    17803,
+    18955,
+    20434,
+    22897,
+    25794,
+    28906,
+    15963,
+    17026,
+    18120,
+    19257,
+    21610,
+    24547,
+    27707,
+    14985,
+    16024,
+    17147,
+    18635,
+    20968,
+    23905,
+    27140
+   ],
+   "leastTexelsAMmOfARow_least_middle": [
+    0.0,
+    0.493
+   ],
+   "rowsWhoseLeastTexelsAMmIsUnder": {
+    "0.567": {
+     "rows": 1904,
+     "areaMm2": 154511.4
+    },
+    "1.2": {
+     "rows": 2717,
+     "areaMm2": 230146.4
+    }
+   }
+  },
+  "theRoll": {
+   "rows": 250,
+   "areaMm2": 19937.9,
+   "texels": 6867.2,
+   "texelsAMm": 0.587,
+   "pxInEachView": [
+    10797,
+    9290,
+    9628,
+    9534,
+    9472,
+    9923,
+    9928,
+    9903,
+    10151,
+    10243,
+    10291,
+    10308,
+    10519,
+    10637,
+    10421,
+    10684,
+    10889,
+    10478,
+    10798,
+    11074,
+    10458,
+    10859,
+    11178,
+    10376,
+    10844,
+    11230,
+    10239,
+    10755,
+    11215,
+    10050,
+    10619,
+    11117,
+    9806,
+    10429,
+    10972,
+    9518,
+    10185,
+    10750,
+    9175,
+    9855,
+    10460,
+    8791,
+    9500,
+    10084,
+    8371,
+    9071,
+    9682,
+    8138,
+    7120,
+    6201,
+    5395,
+    4727,
+    4162,
+    3726,
+    8858,
+    8057,
+    7289,
+    6584,
+    5961,
+    5428,
+    4960,
+    9374,
+    8821,
+    8234,
+    7689,
+    7179,
+    6704,
+    6272,
+    9731,
+    9395,
+    9048,
+    8678,
+    8320,
+    7949,
+    7590,
+    9819,
+    9787,
+    9688,
+    9529,
+    9346,
+    9122,
+    8892,
+    9709,
+    9944,
+    10132,
+    10246,
+    10275,
+    10269,
+    10184,
+    9432,
+    9914,
+    10355,
+    10766,
+    11045,
+    11232,
+    11310,
+    9053,
+    9727,
+    10420,
+    11067,
+    11603,
+    12013,
+    12301,
+    8605,
+    9438,
+    10329,
+    11205,
+    11951,
+    12590,
+    13045,
+    8081,
+    9012,
+    10056,
+    11124,
+    12087,
+    12893,
+    13501,
+    7510,
+    8509,
+    9661,
+    10864,
+    11971,
+    12900,
+    13660,
+    6902,
+    7900,
+    9109,
+    10421,
+    11602,
+    12654,
+    13538,
+    6326,
+    7252,
+    8451,
+    9772,
+    11014,
+    12143,
+    13148,
+    5755,
+    6669,
+    7718,
+    8995,
+    10250,
+    11445,
+    12507,
+    5196,
+    6046,
+    7031,
+    8151,
+    9394,
+    10591,
+    11685,
+    4654,
+    5409,
+    6331,
+    7299,
+    8424,
+    9591,
+    10673,
+    4125,
+    4813,
+    5617,
+    6497,
+    7413,
+    8470,
+    9503
+   ],
+   "leastTexelsAMmOfARow_least_middle": [
+    0.337,
+    0.489
+   ],
+   "rowsWhoseLeastTexelsAMmIsUnder": {
+    "0.567": {
+     "rows": 224,
+     "areaMm2": 18160.3
+    },
+    "1.2": {
+     "rows": 250,
+     "areaMm2": 19937.9
+    }
+   }
+  },
+  "theFringe": {
+   "rows": 166,
+   "areaMm2": 8700.9,
+   "texels": 3645.5,
+   "texelsAMm": 0.647,
+   "pxInEachView": [
+    2563,
+    3949,
+    1445,
+    1438,
+    1433,
+    1607,
+    1605,
+    1604,
+    1792,
+    1788,
+    1786,
+    1942,
+    1965,
+    1962,
+    2100,
+    2120,
+    2130,
+    2239,
+    2263,
+    2285,
+    2372,
+    2423,
+    2458,
+    2513,
+    2586,
+    2624,
+    2660,
+    2742,
+    2793,
+    2798,
+    2902,
+    2975,
+    2952,
+    3071,
+    3151,
+    3103,
+    3226,
+    3330,
+    3316,
+    3469,
+    3573,
+    3587,
+    3748,
+    3862,
+    3820,
+    3974,
+    4096,
+    660,
+    576,
+    530,
+    492,
+    460,
+    431,
+    422,
+    859,
+    787,
+    726,
+    678,
+    641,
+    611,
+    597,
+    1045,
+    993,
+    954,
+    910,
+    875,
+    843,
+    834,
+    1258,
+    1226,
+    1198,
+    1171,
+    1128,
+    1102,
+    1069,
+    1467,
+    1472,
+    1477,
+    1456,
+    1445,
+    1406,
+    1376,
+    1709,
+    1740,
+    1759,
+    1765,
+    1746,
+    1727,
+    1692,
+    1918,
+    1982,
+    2026,
+    2055,
+    2050,
+    2036,
+    1988,
+    2086,
+    2197,
+    2261,
+    2318,
+    2355,
+    2374,
+    2345,
+    2214,
+    2347,
+    2496,
+    2604,
+    2684,
+    2705,
+    2717,
+    2302,
+    2525,
+    2732,
+    2892,
+    3021,
+    3066,
+    3073,
+    2411,
+    2701,
+    2972,
+    3193,
+    3349,
+    3433,
+    3432,
+    2563,
+    2948,
+    3290,
+    3553,
+    3723,
+    3820,
+    3808,
+    2891,
+    3345,
+    3714,
+    3999,
+    4183,
+    4290,
+    4286,
+    3215,
+    3630,
+    4021,
+    4335,
+    4545,
+    4628,
+    4624,
+    3400,
+    3859,
+    4245,
+    4534,
+    4760,
+    4859,
+    4857,
+    3534,
+    3998,
+    4361,
+    4654,
+    4859,
+    5002,
+    5031,
+    3598,
+    4051,
+    4416,
+    4724,
+    4933,
+    5067,
+    5116
+   ],
+   "leastTexelsAMmOfARow_least_middle": [
+    0.0,
+    0.474
+   ],
+   "rowsWhoseLeastTexelsAMmIsUnder": {
+    "0.567": {
+     "rows": 131,
+     "areaMm2": 7062.3
+    },
+    "1.2": {
+     "rows": 166,
+     "areaMm2": 8700.9
+    }
+   }
+  },
+  "theRollAndFringe": {
+   "rows": 416,
+   "areaMm2": 28638.8,
+   "texels": 10512.7,
+   "texelsAMm": 0.606,
+   "pxInEachView": [
+    13360,
+    13239,
+    11073,
+    10972,
+    10905,
+    11530,
+    11533,
+    11507,
+    11943,
+    12031,
+    12077,
+    12250,
+    12484,
+    12599,
+    12521,
+    12804,
+    13019,
+    12717,
+    13061,
+    13359,
+    12830,
+    13282,
+    13636,
+    12889,
+    13430,
+    13854,
+    12899,
+    13497,
+    14008,
+    12848,
+    13521,
+    14092,
+    12758,
+    13500,
+    14123,
+    12621,
+    13411,
+    14080,
+    12491,
+    13324,
+    14033,
+    12378,
+    13248,
+    13946,
+    12191,
+    13045,
+    13778,
+    8798,
+    7696,
+    6731,
+    5887,
+    5187,
+    4593,
+    4148,
+    9717,
+    8844,
+    8015,
+    7262,
+    6602,
+    6039,
+    5557,
+    10419,
+    9814,
+    9188,
+    8599,
+    8054,
+    7547,
+    7106,
+    10989,
+    10621,
+    10246,
+    9849,
+    9448,
+    9051,
+    8659,
+    11286,
+    11259,
+    11165,
+    10985,
+    10791,
+    10528,
+    10268,
+    11418,
+    11684,
+    11891,
+    12011,
+    12021,
+    11996,
+    11876,
+    11350,
+    11896,
+    12381,
+    12821,
+    13095,
+    13268,
+    13298,
+    11139,
+    11924,
+    12681,
+    13385,
+    13958,
+    14387,
+    14646,
+    10819,
+    11785,
+    12825,
+    13809,
+    14635,
+    15295,
+    15762,
+    10383,
+    11537,
+    12788,
+    14016,
+    15108,
+    15959,
+    16574,
+    9921,
+    11210,
+    12633,
+    14057,
+    15320,
+    16333,
+    17092,
+    9465,
+    10848,
+    12399,
+    13974,
+    15325,
+    16474,
+    17346,
+    9217,
+    10597,
+    12165,
+    13771,
+    15197,
+    16433,
+    17434,
+    8970,
+    10299,
+    11739,
+    13330,
+    14795,
+    16073,
+    17131,
+    8596,
+    9905,
+    11276,
+    12685,
+    14154,
+    15450,
+    16542,
+    8188,
+    9407,
+    10692,
+    11953,
+    13283,
+    14593,
+    15704,
+    7723,
+    8864,
+    10033,
+    11221,
+    12346,
+    13537,
+    14619
+   ],
+   "leastTexelsAMmOfARow_least_middle": [
+    0.0,
+    0.487
+   ],
+   "rowsWhoseLeastTexelsAMmIsUnder": {
+    "0.567": {
+     "rows": 355,
+     "areaMm2": 25222.6
+    },
+    "1.2": {
+     "rows": 416,
+     "areaMm2": 28638.8
+    }
+   }
+  },
+  "seenOutsideTheRoll": {
+   "rows": 1353,
+   "areaMm2": 129120.2,
+   "texels": 74475.8,
+   "texelsAMm": 0.759,
+   "pxInEachView": [
+    25414,
+    11057,
+    50973,
+    51117,
+    50474,
+    47214,
+    47456,
+    46979,
+    43366,
+    43615,
+    43515,
+    39258,
+    39480,
+    39640,
+    35227,
+    35471,
+    35701,
+    31635,
+    31874,
+    32072,
+    28045,
+    28280,
+    28513,
+    25050,
+    25163,
+    25324,
+    22478,
+    22578,
+    22678,
+    19868,
+    19930,
+    20076,
+    17390,
+    17491,
+    17614,
+    15188,
+    15319,
+    15441,
+    13349,
+    13401,
+    13584,
+    11767,
+    11890,
+    12079,
+    10396,
+    10483,
+    10674,
+    75096,
+    79164,
+    82075,
+    78743,
+    74836,
+    71004,
+    66851,
+    67141,
+    70786,
+    73145,
+    70342,
+    67400,
+    64530,
+    61358,
+    60075,
+    63040,
+    64915,
+    62794,
+    60521,
+    58334,
+    55932,
+    53531,
+    55891,
+    57203,
+    56100,
+    54098,
+    52633,
+    50964,
+    47606,
+    49407,
+    50367,
+    50054,
+    48497,
+    47200,
+    46180,
+    41944,
+    43426,
+    44010,
+    44173,
+    42968,
+    42057,
+    41689,
+    35792,
+    36696,
+    37095,
+    37534,
+    37448,
+    37144,
+    37308,
+    30182,
+    30646,
+    30868,
+    31312,
+    31932,
+    32457,
+    33097,
+    25319,
+    25324,
+    25361,
+    25613,
+    26362,
+    27338,
+    28534,
+    21250,
+    21103,
+    20946,
+    21153,
+    21759,
+    22779,
+    24193,
+    16935,
+    16747,
+    16746,
+    16974,
+    17736,
+    18963,
+    20552,
+    13473,
+    13455,
+    13415,
+    13629,
+    14408,
+    15713,
+    17478,
+    10832,
+    10848,
+    10889,
+    11160,
+    11944,
+    13317,
+    15166,
+    9168,
+    8974,
+    8759,
+    8999,
+    10004,
+    11533,
+    13468,
+    8138,
+    7871,
+    7657,
+    7732,
+    8728,
+    10334,
+    12359,
+    7728,
+    7587,
+    7399,
+    7290,
+    8317,
+    9946,
+    11993,
+    7204,
+    7132,
+    7091,
+    7397,
+    8607,
+    10355,
+    12499
+   ],
+   "leastTexelsAMmOfARow_least_middle": [
+    0.0,
+    0.506
+   ],
+   "rowsWhoseLeastTexelsAMmIsUnder": {
+    "0.567": {
+     "rows": 896,
+     "areaMm2": 84289.5
+    },
+    "1.2": {
+     "rows": 1353,
+     "areaMm2": 129120.2
+    }
+   }
+  },
+  "seenByUnderLeastPx": {
+   "rows": 153,
+   "areaMm2": 5403.2,
+   "texels": 2709.4,
+   "texelsAMm": 0.708,
+   "pxInEachView": [
+    4,
+    5,
+    2,
+    3,
+    5,
+    2,
+    1,
+    2,
+    2,
+    1,
+    3,
+    6,
+    0,
+    0,
+    0,
+    0,
+    1,
+    8,
+    6,
+    4,
+    2,
+    0,
+    0,
+    4,
+    1,
+    0,
+    1,
+    4,
+    4,
+    1,
+    3,
+    1,
+    3,
+    1,
+    3,
+    0,
+    1,
+    4,
+    5,
+    2,
+    3,
+    9,
+    5,
+    7,
+    4,
+    2,
+    8,
+    11,
+    11,
+    14,
+    11,
+    9,
+    17,
+    19,
+    1,
+    1,
+    7,
+    3,
+    5,
+    8,
+    10,
+    0,
+    6,
+    4,
+    5,
+    2,
+    0,
+    5,
+    3,
+    5,
+    5,
+    6,
+    3,
+    4,
+    5,
+    5,
+    3,
+    4,
+    4,
+    3,
+    3,
+    2,
+    5,
+    4,
+    4,
+    1,
+    0,
+    1,
+    3,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    10,
+    6,
+    6,
+    4,
+    0,
+    0,
+    0,
+    14,
+    7,
+    3,
+    0,
+    0,
+    0,
+    0,
+    14,
+    5,
+    3,
+    1,
+    0,
+    0,
+    0,
+    8,
+    8,
+    0,
+    2,
+    3,
+    1,
+    0,
+    15,
+    6,
+    4,
+    7,
+    1,
+    0,
+    1,
+    21,
+    16,
+    7,
+    5,
+    1,
+    1,
+    1,
+    25,
+    22,
+    15,
+    6,
+    6,
+    1,
+    3,
+    46,
+    27,
+    22,
+    17,
+    15,
+    10,
+    5,
+    47,
+    32,
+    29,
+    14,
+    10,
+    8,
+    10,
+    58,
+    28,
+    23,
+    17,
+    15,
+    13,
+    22
+   ],
+   "leastTexelsAMmOfARow_least_middle": [
+    0.0,
+    0.411
+   ],
+   "rowsWhoseLeastTexelsAMmIsUnder": {
+    "0.567": {
+     "rows": 114,
+     "areaMm2": 3791.8
+    },
+    "1.2": {
+     "rows": 149,
+     "areaMm2": 5389.6
+    }
+   }
+  },
+  "unseen": {
+   "rows": 806,
+   "areaMm2": 67043.9,
+   "texels": 32644.9,
+   "texelsAMm": 0.698,
+   "pxInEachView": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "leastTexelsAMmOfARow_least_middle": [
+    0.0,
+    0.487
+   ],
+   "rowsWhoseLeastTexelsAMmIsUnder": {
+    "0.567": {
+     "rows": 539,
+     "areaMm2": 41207.6
+    },
+    "1.2": {
+     "rows": 799,
+     "areaMm2": 66997.7
+    }
+   }
+  }
+ },
+ "theUnseenHairsBox_mm": [
+  [
+   -127.2,
+   -164.5,
+   -256.6
+  ],
+  [
+   127.4,
+   175.9,
+   19.6
+  ]
+ ],
+ "reckoned": [
+  {
+   "rollAndFringeTexelsAMm": 1.13,
+   "rollAndFringeWantTexels": 36569.0,
+   "moreThanNow": 26056.0,
+   "ifTheUnseenAlonePays_itsTexelsAMm": 0.313,
+   "ifAllOtherHairPaysAlike_itsTexelsAMm": 0.645
+  },
+  {
+   "rollAndFringeTexelsAMm": 2.15,
+   "rollAndFringeWantTexels": 132383.0,
+   "moreThanNow": 121870.0,
+   "ifTheUnseenAlonePays_itsTexelsAMm": null,
+   "ifAllOtherHairPaysAlike_itsTexelsAMm": null
+  },
+  {
+   "rollAndFringeTexelsAMm": 4.3,
+   "rollAndFringeWantTexels": 529531.0,
+   "moreThanNow": 519019.0,
+   "ifTheUnseenAlonePays_itsTexelsAMm": null,
+   "ifAllOtherHairPaysAlike_itsTexelsAMm": null
+  }
+ ]
+}
