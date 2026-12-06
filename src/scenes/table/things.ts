@@ -1231,7 +1231,13 @@ interface Seen {
 }
 const seen = new WeakMap<ThingsSlice, Seen>();
 const WHERE_CODE: Record<string, number> = { table: 1, floor: 2, hand: 3, man: 4, air: 5, away: 6 };
-const flagsOf = (t: Thing): number => (t.asleep ? 1 : 0) + (t.heldBy !== null ? 2 : 0) + (t.data?.path ? 4 : 0) + (t.data?.tip === true ? 8 : 0) + 16 * (WHERE_CODE[t.where] ?? 7);
+// The last flag: is the thing held up by the ranking card now (`upOf`)? A card laid on the ranking card lies on
+// it as on a pile; the step after, it lies at the felt's height and the card holds it up by the same 0.8 mm:
+// its place and its turn are the same numbers, and what it holds up is not. Without this flag a sleeper whose
+// middle is over such a card was not looked at again and slept 0.2 mm inside it (tests/table.sim.test.ts, B1206).
+const flagsOf = (t: Thing): number =>
+  (t.asleep ? 1 : 0) + (t.heldBy !== null ? 2 : 0) + (t.data?.path ? 4 : 0) + (t.data?.tip === true ? 8 : 0) + 16 * (WHERE_CODE[t.where] ?? 7) + (upOf(t) > 0 ? 128 : 0);
+const whereOf = (flags: number): number => Math.floor(flags / 16) % 8;
 const remember = (things: ThingsSlice) => {
   const list = things.list;
   let s = seen.get(things);
@@ -1287,12 +1293,12 @@ const changedSince = (things: ThingsSlice): number[] | null => {
 let anyChange = false;
 /** By its flags (flagsOf): held, on a path, or anywhere but on the table or the floor. pileUnder's own three reasons. */
 const holdsNothingUp = (flags: number): boolean => {
-  const where = Math.floor(flags / 16);
+  const where = whereOf(flags);
   return (flags & 2) !== 0 || (flags & 4) !== 0 || (where !== WHERE_CODE.table && where !== WHERE_CODE.floor);
 };
 /** By its flags: asleep and one the solver moves (isFree: not held, not on a path, on the table, on the floor or in the air). */
 const isFreeSleeper = (flags: number): boolean => {
-  const where = Math.floor(flags / 16);
+  const where = whereOf(flags);
   return (flags & 1) !== 0 && (flags & 2) === 0 && (flags & 4) === 0 && (where === WHERE_CODE.table || where === WHERE_CODE.floor || where === WHERE_CODE.air);
 };
 
