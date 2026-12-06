@@ -275,7 +275,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
       const forward = _a.set(0, 0, 1).applyQuaternion(_want).toArray();
       const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
-      const told = poseOf(s, at, world.seed, DONNIE, c);
+      const told = poseOf(s, tick, world.seed, DONNIE, c);
       let eyeHalfM: number | undefined;
       const read = (): Face =>
         faceAt({
