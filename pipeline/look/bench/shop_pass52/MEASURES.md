@@ -358,3 +358,36 @@ The page's draws (`*_rough.json`, the renderer's own count for one sample, the j
 - The pixel counts are of bought things, but the pictures they are counted on show heads: they are drawn again.
 - Being drawn again now: the same six takes on scratch merges, never pushed, of `26f54d59` and of `9f00c282` onto
   origin agent/tripo-heads-in-game at `9969ad3d0397af56b2a0dd2e630be93eae7037af`.
+
+## The same six takes drawn again with the new heads in (B1181)
+
+Drawn from two scratch merges, never pushed, each committed in a temp worktree so the tree is clean, onto origin
+agent/tripo-heads-in-game at `9969ad3d0397af56b2a0dd2e630be93eae7037af`:
+`bb8391063bcdd5bdb982225614f9f74e4f18cffe` (that tip with `26f54d59`, before the one shape; today's tool as an
+ignored copy) in `bb839106/still/`, and `858e0318eaae2207149507b49ed299f2fd5c1aa5` (that tip with `9f00c282`) in
+`858e0318/still/`. `merge.json` in each names the two parents. `tsc` 0 on the second merge. Same takes, same
+arguments, 1280x720, the rough tier, PNG.
+
+| | Old head (the section above) | New heads |
+| --- | --- | --- |
+| 21 things from the seat, the one shape on, pixels that differ from before | 10 | 10, the same ten places |
+| nine ordered from the seat, on | 1 | 1, the same place |
+| nine ordered from above, on | 4 | 4, the same four |
+| the three with `--one-still off` | 1, 1, 0 | 0, 0, 0 (each file the same as before's, byte for byte) |
+| 21 things: the whole frame, off to on | 130 to 117 draws; 211,760 triangles | 114 to 101 draws; 221,161 triangles |
+| nine ordered: the whole frame, off to on | 109 to 107 draws; 200,442 to 200,666 triangles | 93 to 91 draws; 209,843 to 210,067 triangles |
+| the shop alone, 21 things and nine | 24 to 11; 4 to 2 | 24 to 11; 4 to 2 |
+| in the one shape | 14 things, 5,998 corners, 4,932 triangles; 4 things | the same |
+
+- The bar of 0 pixels from the seat is not met with the new heads either: 10 and 1.
+- With the new heads the whole frame is 16 draws fewer and 9,401 triangles more than with the old, with the one
+  shape and without it alike. That is the heads' and not the shop's.
+- Where-pictures: `858e0318/still/each21_seat_where.png`, `nine_seat_where.png`, `nine_aimed_where.png`.
+
+A way that reads 0, tried on a scratch commit that is not on this branch (`1b6ab3c07e17c000d4dad4cd4987aa3addbfe9da`,
+on top of the second merge; `?shopOneStill=own`): the one shape is sent each thing's own corners and, at every draw
+and for that draw's camera, each thing's own three matrices in a small table the vertex shader reads. Against the
+same before pictures: 21 things from the seat 0 pixels, nine from the seat 0, nine from above 0; the whole frame
+101 draws and 91, as with the one shape today. So the last bit of the corners kept where the things stand is the
+cause of the 10, the 1 and the 4. Its pictures are not committed here; they are to be drawn from a commit of this
+branch once the way is on it with its tests.
