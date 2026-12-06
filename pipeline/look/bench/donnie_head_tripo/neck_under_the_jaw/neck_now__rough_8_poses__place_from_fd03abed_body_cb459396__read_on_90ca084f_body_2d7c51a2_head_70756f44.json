@@ -1,0 +1,269 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/neck_now.py",
+ "placeFrom": {
+  "checkout": {
+   "commit": "fd03abeda1c2e6d500adac96bd46e6180edd66a1",
+   "parents": [
+    "219d1e6a6b835260377af4b50bfacf0501b19f73",
+    "9ae8a10fe86d0b844e459afbc4d6aafde6053b5b"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "head": {
+   "file": "/tmp/jaw/l1.rough.glb",
+   "sha256": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a",
+   "bytes": 3417676,
+   "timesAsked": 1
+  },
+  "body": {
+   "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
+   "sha256": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c",
+   "is": "the men's own file as the page asks for it"
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.205,
+    0
+   ],
+   "fovDeg": 17
+  },
+  "px": [
+   1280,
+   720
+  ],
+  "draws": [
+   "eyeball_L",
+   "eyeball_R",
+   "head",
+   "mouth",
+   "donnie_body",
+   "donnie_sleeves"
+  ]
+ },
+ "trial": {
+  "mesh": "donnie_body",
+  "trianglesTaken": 72,
+  "bodyFile": {
+   "path": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
+   "sha256": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c",
+   "bytes": 1669588
+  }
+ },
+ "read": {
+  "checkout": {
+   "commit": "90ca084feeb1c2b03afb5c87e6c0c54c756c7cc0",
+   "parents": [
+    "da7f7d050b6a7fc8b0959b648b66de66259de7cc",
+    "80470bfa1237ec8deac1939831c3ec656a0dbf34"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "head": {
+   "file": "/tmp/jaw/l1.rough.glb",
+   "sha256": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a",
+   "bytes": 3417676,
+   "timesAsked": 1
+  },
+  "body": {
+   "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
+   "sha256": "2d7c51a2eeffa583a494a8d48a45c16aff77d7c14dfe9b0a61cb686cd27fa894",
+   "is": "the men's own file as the page asks for it"
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.205,
+    0
+   ],
+   "fovDeg": 17
+  },
+  "px": [
+   1280,
+   720
+  ],
+  "draws": [
+   "eyeball_L",
+   "eyeball_R",
+   "head",
+   "mouth",
+   "donnie_body",
+   "donnie_sleeves"
+  ]
+ },
+ "rows": [
+  {
+   "pose": "laugh",
+   "boxPx": [
+    533,
+    314,
+    829,
+    648
+   ],
+   "placePx": 588,
+   "head": 385,
+   "bodyFront": 203,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareEnclosed": 0,
+   "metFirstByDraw": {
+    "donnie_body": 203,
+    "head": 385
+   },
+   "placePointsOutsideThePicture": 0
+  },
+  {
+   "pose": "lineE1_10_frame17",
+   "boxPx": [
+    533,
+    314,
+    829,
+    648
+   ],
+   "placePx": 1493,
+   "head": 1192,
+   "bodyFront": 301,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareEnclosed": 0,
+   "metFirstByDraw": {
+    "head": 1192,
+    "donnie_body": 301
+   },
+   "placePointsOutsideThePicture": 0
+  },
+  {
+   "pose": "rest",
+   "boxPx": [
+    533,
+    314,
+    829,
+    648
+   ],
+   "placePx": 3730,
+   "head": 1162,
+   "bodyFront": 2568,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareEnclosed": 0,
+   "metFirstByDraw": {
+    "head": 1162,
+    "donnie_body": 2568
+   },
+   "placePointsOutsideThePicture": 0
+  },
+  {
+   "pose": "sal",
+   "boxPx": [
+    533,
+    329,
+    838,
+    648
+   ],
+   "placePx": 10010,
+   "head": 7799,
+   "bodyFront": 2211,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareEnclosed": 0,
+   "metFirstByDraw": {
+    "donnie_body": 2211,
+    "head": 7799
+   },
+   "placePointsOutsideThePicture": 0
+  },
+  {
+   "pose": "sal+widestSpeech",
+   "boxPx": [
+    533,
+    329,
+    838,
+    648
+   ],
+   "placePx": 3920,
+   "head": 3408,
+   "bodyFront": 512,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareEnclosed": 0,
+   "metFirstByDraw": {
+    "head": 3408,
+    "donnie_body": 512
+   },
+   "placePointsOutsideThePicture": 0
+  },
+  {
+   "pose": "widestSpeech",
+   "boxPx": [
+    533,
+    314,
+    829,
+    648
+   ],
+   "placePx": 7485,
+   "head": 5056,
+   "bodyFront": 2429,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareEnclosed": 0,
+   "metFirstByDraw": {
+    "head": 4157,
+    "mouth": 899,
+    "donnie_body": 2429
+   },
+   "placePointsOutsideThePicture": 0
+  },
+  {
+   "pose": "you",
+   "boxPx": [
+    533,
+    331,
+    832,
+    646
+   ],
+   "placePx": 9304,
+   "head": 5349,
+   "bodyFront": 3955,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareEnclosed": 0,
+   "metFirstByDraw": {
+    "head": 5349,
+    "donnie_body": 3951,
+    "donnie_sleeves": 4
+   },
+   "placePointsOutsideThePicture": 0
+  },
+  {
+   "pose": "you+widestSpeech",
+   "boxPx": [
+    533,
+    331,
+    832,
+    646
+   ],
+   "placePx": 9041,
+   "head": 7932,
+   "bodyFront": 1109,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareEnclosed": 0,
+   "metFirstByDraw": {
+    "head": 4910,
+    "mouth": 3022,
+    "donnie_body": 1109
+   },
+   "placePointsOutsideThePicture": 0
+  }
+ ]
+}
