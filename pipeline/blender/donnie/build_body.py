@@ -446,6 +446,13 @@ def build_trunk_clothes():
         P_t.append(row)
         C_t.append([0.0, float(TOR(z)[3]), z + DZ])
     grid(p_tee, P_t, wgrid(P_t), closed=True, caps=(True, True), centre=C_t)
+    # The tee's lid gives the jaw room (the lead's B1717 (6), B1731 (3), Dec 6, 2026): the lid that closes the tee at the
+    # top is a fan from its rim to one middle point, and the head's chin at the widest speech shape with the head 28
+    # degrees down came 28 mm below it. The middle point is sunk by tee.lidSinkM, so the lid is a funnel under the
+    # chin; no triangle more, no shape key. tests/men.neckseen.test.ts reads the jaw's set against it.
+    if T.get("lidSinkM"):
+        x, y, z = p_tee.v[-1]
+        p_tee.v[-1] = (x, y, z - float(T["lidSinkM"]))
 
     # B. Black satin bomber jacket body (open front, rounded blouson with sculpted diagonal chest/waist satin folds)
     p_jac = part("donnie_jacket_body", "donnie_cloth_satin_black")
