@@ -251,19 +251,19 @@ try {
         const on = [];
         window.__HV.head.traverse((o) => {
           if (!o.isMesh || !o.geometry.attributes._flow) return;
-          const ms = Array.isArray(o.material) ? o.material : [o.material];
+          const ms = Array.isArray(o.material) ? o.material : [o.material]; const lean = Boolean(o.geometry.attributes._flowlean) && !tile.noLean;   // a second point row _FLOWLEAN (0 to 1) weakens the tile's lean where it is small; "noLean": true in the tile leaves it unread
           for (const m of ms) {
             if (!m || m.__tiled) continue; m.__tiled = true; const old = m.onBeforeCompile; const oldKey = m.customProgramCacheKey;
             m.onBeforeCompile = function (sh, r) {
               if (old) old.call(this, sh, r);
               if (!sh.fragmentShader.includes("#include <normal_fragment_maps>") || !sh.vertexShader.includes("#include <begin_vertex>")) throw new Error("the head's material has no place to lean the normal");
               sh.uniforms.uStrandTile = { value: tex }; sh.uniforms.uStrandTileM = { value: tile.tileM }; sh.uniforms.uStrandSlope = { value: tile.maxSlope };
-              sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute float _flow;\nvarying float vStrandFlow;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvStrandFlow = _flow;");
-              sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vStrandFlow;\nuniform sampler2D uStrandTile;\nuniform float uStrandTileM;\nuniform float uStrandSlope;")
-                .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n{\n  vec3 sp_ = -vViewPosition; vec3 dpx_ = dFdx(sp_); vec3 dpy_ = dFdy(sp_); vec3 r1_ = cross(dpy_, normal); vec3 r2_ = cross(normal, dpx_); float det_ = dot(dpx_, r1_);\n  if (abs(det_) > 1e-14) {\n    vec3 gc_ = (dFdx(vStrandFlow) * r1_ + dFdy(vStrandFlow) * r2_) / det_;\n    float s_ = (texture2D(uStrandTile, vec2(vStrandFlow / uStrandTileM, 0.5)).r * 2.0 - 1.0) * uStrandSlope;\n    normal = normalize(normal - s_ * gc_);\n  }\n}");
+              sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute float _flow;\nvarying float vStrandFlow;\nvarying float vStrandLean;" + (lean ? "\nattribute float _flowlean;" : "")).replace("#include <begin_vertex>", "#include <begin_vertex>\nvStrandFlow = _flow;\nvStrandLean = " + (lean ? "_flowlean" : "1.0") + ";");
+              sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vStrandFlow;\nvarying float vStrandLean;\nuniform sampler2D uStrandTile;\nuniform float uStrandTileM;\nuniform float uStrandSlope;")
+                .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n{\n  vec3 sp_ = -vViewPosition; vec3 dpx_ = dFdx(sp_); vec3 dpy_ = dFdy(sp_); vec3 r1_ = cross(dpy_, normal); vec3 r2_ = cross(normal, dpx_); float det_ = dot(dpx_, r1_);\n  if (abs(det_) > 1e-14) {\n    vec3 gc_ = (dFdx(vStrandFlow) * r1_ + dFdy(vStrandFlow) * r2_) / det_;\n    float s_ = (texture2D(uStrandTile, vec2(vStrandFlow / uStrandTileM, 0.5)).r * 2.0 - 1.0) * uStrandSlope * vStrandLean;\n    normal = normalize(normal - s_ * gc_);\n  }\n}");
             };
-            m.customProgramCacheKey = function () { return (oldKey ? oldKey.call(this) : "") + "|strandTile"; };
-            m.needsUpdate = true; on.push({ draw: o.name, material: m.name, hadItsOwnPatch: Boolean(old), flowLeastMost: [o.geometry.attributes._flow.array.reduce((p, q) => Math.min(p, q), 1e9), o.geometry.attributes._flow.array.reduce((p, q) => Math.max(p, q), -1e9)] });
+            m.customProgramCacheKey = function () { return (oldKey ? oldKey.call(this) : "") + "|strandTile" + (lean ? "|lean" : ""); };
+            m.needsUpdate = true; on.push({ draw: o.name, material: m.name, hadItsOwnPatch: Boolean(old), leanRowRead: lean, flowLeastMost: [o.geometry.attributes._flow.array.reduce((p, q) => Math.min(p, q), 1e9), o.geometry.attributes._flow.array.reduce((p, q) => Math.max(p, q), -1e9)] });
           }
         });
         return { tileM: tile.tileM, maxSlope: tile.maxSlope, texels: n, on };
