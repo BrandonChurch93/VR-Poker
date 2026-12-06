@@ -1,0 +1,72 @@
+{
+ "what": "The fan from the player's eye, the whole still at half size: the left half is one tree, the right half the other",
+ "tier": "film",
+ "heads": "f9299b355ec62d55d51a4058715d5d5f56a42c8a (merge 8), in the base 6c3b8f9286100cef5fe706edf88a1b87c060a9e4 = the joiner's 5610ccaaf4aad3bc3dbddbbb0ada4c14f8712aa1 + the heads",
+ "box": null,
+ "left": {
+  "is": "the pushed tip 76272e987166ace8f96dafa361d047ae250c3532 (no shade)",
+  "commit": "2c7226e5ee59f014c7527e6e4c3872c0346ce4eb",
+  "parents": [
+   "6c3b8f9286100cef5fe706edf88a1b87c060a9e4",
+   "76272e987166ace8f96dafa361d047ae250c3532"
+  ],
+  "changes": 0,
+  "draws": 357,
+  "triangles": 2903084,
+  "pngSha256": "fa0bd09f837b60cc2e2e3ea992cffd587c77cd43a429e4cbd226985bd9d8dcee"
+ },
+ "right": {
+  "is": "a5054a1761c77039169e421cb70440dc764062ce (the shade of the card in front)",
+  "commit": "0503983a5f66b71283c7a7c1fe74758268bfb014",
+  "parents": [
+   "6c3b8f9286100cef5fe706edf88a1b87c060a9e4",
+   "a5054a1761c77039169e421cb70440dc764062ce"
+  ],
+  "changes": 0,
+  "draws": 357,
+  "triangles": 2903084,
+  "pngSha256": "b534225115cab4aacf4e005056cbc0f6b59960c8c0790d3b5c2145a3b12de713"
+ },
+ "seed": 1987,
+ "preset": "hand.whole",
+ "tick": 5009,
+ "hand": "right",
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aim": [
+   0.2500565540662779,
+   1.006730219797555,
+   0.487477011120402
+  ],
+  "fov": 26.27556255681157
+ },
+ "head": {
+  "p": [
+   0,
+   1.2,
+   0.9
+  ],
+  "q": [
+   -0.3380941,
+   0.1008317,
+   0.0364497,
+   0.9349849
+  ]
+ },
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "made": "Dec 5, 2026, 10:51 PM MT",
+ "jpeg": "quality 90; no number in a record is read from this file's pixels"
+}
