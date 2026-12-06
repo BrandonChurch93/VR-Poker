@@ -464,3 +464,25 @@ describe("Donnie's skin under the lower lip does not turn over at the page's wid
     }
   }
 });
+
+/**
+ * B1721: the iris ring on the page, by the light's builder's reader (pipeline/look/read_eye_ring.py of ff7d6d88a) on his closeup (640 x 640,
+ * the upright angle 6.0 degrees, the page's own eye shapes), drawn by ring_still.mjs and written down by ring_row.py into
+ * eye_ring_on_the_page.json. The lead's bars for Donnie, each tier: the ring's L inside the band between V1's 16.7 and F3's 22.2 widened by
+ * 2.5 each way (14.2 to 24.7); the step from pupil to ring no smaller than the smaller of V1's +9.5 and F3's +12.3, less 1.0 (8.5). The
+ * reading must be of this very head file (its sha256), so a head file that changes without a new still fails here.
+ */
+describe("Donnie's iris ring on the page, by the light's reader (B1721)", () => {
+  const page = JSON.parse(readFileSync(`${DIR}/eye_ring_on_the_page.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    it(`${tier}: the ring's L is within 14.2 to 24.7 and the step from the pupil is at least 8.5, read on this head file`, () => {
+      const r = page.tiers[tier];
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      console.log(`donnie tripo head, ${tier}: the ring's L ${r.ringL}, the pupil's ${r.pupilL}, the step ${r.step}, ${r.ringPx} ring pixels counted; read on ${r.headSha256.slice(0, 8)}, the file is ${own.slice(0, 8)}`);
+      expect(r.headSha256).toBe(own);
+      expect(r.ringL).toBeGreaterThanOrEqual(14.2);
+      expect(r.ringL).toBeLessThanOrEqual(24.7);
+      expect(r.step).toBeGreaterThanOrEqual(8.5);
+    });
+  }
+});
