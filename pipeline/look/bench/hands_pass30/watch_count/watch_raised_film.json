@@ -1,0 +1,175 @@
+{
+ "made": "Dec 5, 2026, 6:53 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "3de70eb48bdaef2b56aa5c912d2504bcb49ec5ab",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the watches the page draws with the watch raised, and where each stands in the left wrist's frame",
+ "tier": "film",
+ "preset": "hand.before-draw",
+ "size": {
+  "width": 1360,
+  "height": 765
+ },
+ "how": "live play, mouse hands, the key W; the frame drawn by the page; nothing hidden or moved",
+ "raised": {
+  "took": true,
+  "ticks": 48,
+  "tick": 4575,
+  "watchUp": true,
+  "helpOpen": false,
+  "wrist": {
+   "p": [
+    0.0699982,
+    1.059998,
+    0.6679988
+   ],
+   "q": [
+    0.3518068,
+    -0.721567,
+    -0.261323,
+    0.5359881
+   ]
+  },
+  "head": null
+ },
+ "wordsWatchPlacedBy": "watchSeat(wrist), src/hands/watch-seat.ts",
+ "wordsWatchLocalPosM": [
+  0.004140365287403096,
+  0.018127750760331376,
+  0.015190191303562526
+ ],
+ "wordsWatchLocalPosMm": [
+  4.140365287403096,
+  18.127750760331377,
+  15.190191303562527
+ ],
+ "eyeOfTheCloseFrame": [
+  0,
+  1.2,
+  0.9
+ ],
+ "watchesDrawn": 1,
+ "drawnBy": [
+  "words"
+ ],
+ "found": [
+  {
+   "whose": "hands",
+   "mesh": "left_watch_case",
+   "shown": false,
+   "drawsColour": true,
+   "case": {
+    "vertices": 260,
+    "lowMm": [
+     -18.8,
+     -29.9,
+     -4
+    ],
+    "highMm": [
+     26.9,
+     23.3,
+     31
+    ],
+    "middleMm": [
+     4.1,
+     -3.3,
+     13.5
+    ]
+   }
+  },
+  {
+   "whose": "hands",
+   "mesh": "left_watch_dial",
+   "shown": false,
+   "drawsColour": true,
+   "case": {
+    "vertices": 33,
+    "lowMm": [
+     -9.3,
+     17.7,
+     2.2
+    ],
+    "highMm": [
+     17.7,
+     22.3,
+     28.8
+    ],
+    "middleMm": [
+     4.2,
+     20,
+     15.5
+    ]
+   }
+  },
+  {
+   "whose": "hands",
+   "mesh": "left_watch_strap",
+   "shown": true,
+   "drawsColour": true,
+   "strap": {
+    "vertices": 185,
+    "lowMm": [
+     -34.8,
+     -27.7,
+     -8.3
+    ],
+    "highMm": [
+     42,
+     19.6,
+     31.2
+    ],
+    "middleMm": [
+     3.6,
+     -4.1,
+     11.4
+    ]
+   }
+  },
+  {
+   "whose": "words",
+   "mesh": "ui.watch",
+   "shown": true,
+   "drawsColour": true,
+   "groupAtMm": [
+    4.1,
+    18.1,
+    15.2
+   ],
+   "all": {
+    "vertices": 1748,
+    "lowMm": [
+     -19.1,
+     15.5,
+     -3.1
+    ],
+    "highMm": [
+     27.4,
+     23.8,
+     32.4
+    ],
+    "middleMm": [
+     4.2,
+     19.6,
+     14.7
+    ]
+   }
+  }
+ ],
+ "othersNamedWatch": [],
+ "error": null,
+ "scratchMerge": {
+  "never pushed": true,
+  "the heads' branch (origin agent/tripo-heads-in-game)": "5c11768fef888662819c470563567bbc99d0478d",
+  "the hands' commit": "1c9474c6fc623f3625718cd90ad4e1c8c24c5a5e"
+ }
+}

@@ -256,14 +256,19 @@ def denim_uvs(m, cuff, mid):
         if sign == 1.0 or res < best[0]:
             best = (res, sign, off)
     res, sign, off = best
-    # v by the height: the built outer side's middle value in steps of 2.5 mm, as far as it runs one way
-    edges = np.arange(cz.min(), 0.26, 0.0025)
+    # v by the height. The built cuff is rings of points, each ring one v, and a ring is not level (the cuff's edge
+    # waves by millimetres): so each ring gives one height, its middle one, and v runs straight between the rings.
+    # (Before: the middle v of 2.5 mm steps of height. Rings crossing a step made v's slope jump from step to step and
+    # the twill lay in waves.) A ring that would turn v back is left out.
+    ring_v = np.round(cuv[:, 1], 4)
+    pairs = sorted((float(np.median(cz[out & (ring_v == v)])), float(v)) for v in np.unique(ring_v[out]) if (out & (ring_v == v)).sum() >= 8)
     zs, vs = [], []
-    for a, b in zip(edges[:-1], edges[1:]):
-        s = out & (cz >= a) & (cz < b)
-        if s.sum() >= 3:
-            zs.append((a + b) / 2); vs.append(float(np.median(cuv[s, 1])))
-    zs, vs = np.array(zs), np.minimum.accumulate(np.array(vs))
+    for z_, v_ in pairs:
+        if z_ > 0.26:
+            break
+        if not vs or (v_ < vs[-1] and z_ > zs[-1] + 1e-5):
+            zs.append(z_); vs.append(v_)
+    zs, vs = np.array(zs), np.array(vs)
     th_seam = sign * (1.0 - off) * 2 * np.pi if sign > 0 else (off - 1.0) * 2 * np.pi   # where u is 1 (and 0)
     th_seam = float(np.angle(np.exp(1j * th_seam)))
     d = np.sin(angle(m["P"], mid) - th_seam)
@@ -279,7 +284,8 @@ def denim_uvs(m, cuff, mid):
         half["UV"] = np.c_[u, np.interp(half["P"][:, 2], zs, vs)]
         outm.append(half)
     rep = {"uRoundTheArm": "with the angle" if sign > 0 else "against the angle", "uOffset": round(float(off), 4), "builtSleeveOffThatLine": round(float(res), 4),
-           "seamAtDeg": round(float(np.degrees(th_seam)), 1), "vAtTheRim": round(float(vs[0]), 3), "vAt100Mm": round(float(np.interp(0.1, zs, vs)), 3)}
+           "seamAtDeg": round(float(np.degrees(th_seam)), 1), "vAtTheRim": round(float(vs[0]), 3), "vAt100Mm": round(float(np.interp(0.1, zs, vs)), 3),
+           "ringsOfTheBuiltCuffUsed": int(len(zs)), "vForAMmOfHeight": {"least": round(float(np.min(-np.diff(vs) / np.diff(zs)) / 1000), 5), "most": round(float(np.max(-np.diff(vs) / np.diff(zs)) / 1000), 5)}}
     return join(*outm), rep
 
 

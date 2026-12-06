@@ -16,6 +16,7 @@ import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, q
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { jointsOf, pinchPointLocal, qFacing } from "../skeleton";
+import { SLEEVE, shoulderOf } from "../sleeve";
 import { handsTuning as T } from "../tuning";
 
 export const mouseKeys = keys;
@@ -67,6 +68,8 @@ interface Hand extends HandPose {
   turn: number;
   /** The button came up while the hand was still taking the thing. */
   upWaiting: boolean;
+  /** Ticks left of a throw's follow-through: the hand goes on after the pointer before the idle hover brings it back onto the arm. */
+  follow: number;
 }
 interface State {
   tick: number;
@@ -109,6 +112,46 @@ const easeBoth = (u: number) => u * u * u * (u * (u * 6 - 15) + 10);
 const easeOf = (kind: Phase["ease"], u: number) => (kind === "in" ? u * u : kind === "out" ? 1 - (1 - u) * (1 - u) : easeBoth(u));
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
 
+/**
+ * THE IDLE HOVER ON THE ARM (rulings B1237, 2 and B1256, 1 and 3): an idle hand does not leave its arm. ON unless
+ * asked otherwise. The way back to the hands going where they always went: `?handsHover=0` in a page's address,
+ * VRPOKER_HANDS_HOVER=0 for a test or a probe, or HOVER.onArm set false by a test.
+ */
+/**
+ * A PRESS DOES NOT LEAVE THE ARM EITHER (ruling B1275, 1 and 3). MEASURED before it: a press on Sal's glass sent the
+ * right wrist 1.2327 m from its shoulder, where the arm as drawn is 0.56 m; the sleeve lay across mid-table with no
+ * arm behind it, and the glass was pushed 87 mm and never taken. Now a press on a thing whose grasp lies past the
+ * arm's length sends the hand nowhere: it stays on its arm, toward the pointer, and the thing is taken only from
+ * inside the arm's length. By the same flag as the idle hover (HOVER.onArm; off, a press is what it was).
+ * NOT YET RULED, and so as they were (B1275, 3: "that one thing reaches as now until the lead has ruled"): the things
+ * the game means for the player, which lie past 0.56 m from one shoulder or both where the table lays them. His
+ * money (0.51 to 0.74 m), his cards, the keys (0.70 and 0.88 m), the house's card (0.57 and 0.60 m: the shop's door),
+ * the ranking card (0.68 m) and his own glass. tests/hands.mouse-press.test.ts holds the list by name.
+ */
+export const pressReachesAsNow = (port: TablePort, world: Readonly<World>, shape: ThingShape, side: HandSide): boolean =>
+  shape.kind === "fan" ||
+  // his own glass by the hand of its side (0.56 to 0.60 m; tests/hands.knock-or-take.test.ts takes it so). The
+  // other hand reaches 0.70 m for it across the seat and stays on its arm.
+  (shape.id === "glass.You" && shape.p[0] * (side === "right" ? 1 : -1) > 0) ||
+  shape.kind === "keys" ||
+  shape.kind === "house_card" ||
+  shape.kind === "ranking_card" ||
+  port.playerMoney(world).some((m) => m.id === shape.id) ||
+  port.playerCards(world).some((k) => k.id === shape.id);
+
+export const HOVER: { onArm: boolean } = {
+  onArm: (() => {
+    try {
+      const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
+      if (env?.VRPOKER_HANDS_HOVER === "0") return false;
+      const search = (globalThis as { location?: { search?: string } }).location?.search;
+      return !(typeof search === "string" && new URLSearchParams(search).get("handsHover") === "0");
+    } catch {
+      return true;
+    }
+  })(),
+};
+
 export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOptions = {}): MouseHands => {
   const hz = c.clock.tickHz;
   const ticks = (seconds: number) => Math.max(1, Math.round(seconds * hz));
@@ -127,7 +170,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const MAX_VALID_TICK = 1e9;
   const isValidTick = (tick: number): boolean => Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK;
   const queue: { tick: number; event: MouseEvent }[] = [];
-  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false });
+  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false, follow: 0 });
   // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
   // start turned up from that line to it; the drag's limits stay about the line to the table.
   const toTable = norm(sub([0, feltY, 0.12], headAt));
@@ -230,6 +273,66 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const q = reachTurn(side, c, a);
     return { p: wristFor(q, pinchPointLocal(side), [a[0], a[1] + 0.08, a[2]]), q, pinch: 0, curl: CURLS.rest };
   };
+  /**
+   * THE IDLE HOVER STAYS ON THE ARM (ruling B1237, 2). The pointer can be anywhere over the table, 1.35 m from the
+   * shoulder and more; a hand that only follows it, holding nothing and playing no line, is asked no farther from
+   * its shoulder over the seat than the arm's two bones. A place farther out is drawn in across the felt, toward the
+   * shoulder, its height kept: the hand goes toward the pointer as far as the arm goes. Nothing else is held back: a
+   * press on a thing still sends the hand to the thing, and a carry, a put, a knock and the watch are as they were.
+   * By HOVER.onArm, on unless asked otherwise (B1256, 3): off, nothing here does anything and the hands go where they went.
+   */
+  const ARM_FULL_M = SLEEVE.upperArmM + SLEEVE.forearmM;
+  /** Where a place off the arm is put: a hair inside (the poses are kept to 1e-7 m, tidy3), so the kept place is never over. */
+  const ARM_M = ARM_FULL_M - 1e-6;
+  const onArm = (side: HandSide, p: Vec3): Vec3 => {
+    const S = shoulderOf(side, c);
+    if (dist(p, S) <= ARM_FULL_M - 5e-7) return p;
+    const dy = clamp(p[1] - S[1], -ARM_M, ARM_M);
+    const flat = Math.sqrt(Math.max(0, ARM_M * ARM_M - dy * dy));
+    const across = Math.hypot(p[0] - S[0], p[2] - S[2]);
+    if (across < 1e-9) return [S[0], S[1] + dy, S[2]];
+    return [S[0] + ((p[0] - S[0]) * flat) / across, S[1] + dy, S[2] + ((p[2] - S[2]) * flat) / across];
+  };
+  /** The wrists are kept this far apart, metres. */
+  const APART_M = 0.2;
+  /** A hair outside that (tidy3 again): a kept place is not put out again, and the other hand, which keeps off this one in its turn, is not pushed from where it rests. */
+  const KEEP_M = APART_M + 4e-6;
+  const clearOfIt = (p: Vec3, o: Vec3) => dist(p, o) >= APART_M + 2e-6;
+  /**
+   * From a place on the arm but within the other wrist's keep-off, back across the felt toward over where this hand
+   * rests, its height kept, as far as the keep-off's edge: the hand stops short of the other hand, on its own side of
+   * it. The way back stays on the arm (both ends are on it). One answer for a place, and it moves evenly with the place, so a settled hand stands.
+   */
+  const shortOf = (side: HandSide, g: Vec3, o: Vec3): Vec3 => {
+    const rest = restPose(side, c).p;
+    const home: Vec3 = [rest[0], Math.min(g[1], shoulderOf(side, c)[1]), rest[2]];
+    const along = sub(home, g);
+    const from = sub(g, o);
+    const A = along[0] * along[0] + along[1] * along[1] + along[2] * along[2];
+    const B = 2 * (along[0] * from[0] + along[1] * from[1] + along[2] * from[2]);
+    const C = from[0] * from[0] + from[1] * from[1] + from[2] * from[2] - KEEP_M * KEEP_M;
+    const root = B * B - 4 * A * C;
+    if (A < 1e-12 || root < 0) return g;
+    const u = (-B + Math.sqrt(root)) / (2 * A);
+    return u >= 0 && u <= 1 ? add(g, scale(along, u)) : g;
+  };
+  /** Where the idle hover is asked to be: the aim's place put on the arm, and short of the other hand where that lies in its keep-off. */
+  const hoverGoal = (side: HandSide, p: Vec3, o: Vec3): Vec3 => {
+    const g = onArm(side, p);
+    return clearOfIt(g, o) ? g : shortOf(side, g, o);
+  };
+  /** A step of the idle hover on its way: on the arm; round the other hand by the nearest way out of its keep-off; short of it where that is off the arm. */
+  const hoverStep = (side: HandSide, p: Vec3, o: Vec3): Vec3 => {
+    const g = onArm(side, p);
+    if (clearOfIt(g, o)) return g;
+    const away = sub(g, o);
+    const out = onArm(side, add(o, scale(len(away) > 1e-6 ? norm(away) : ([0, 1, 0] as Vec3), KEEP_M)));
+    return clearOfIt(out, o) ? out : shortOf(side, g, o);
+  };
+  /** A throw's follow-through, seconds: the hand that let go at speed goes on after the pointer this long, as it always did, so the throw is the same throw. */
+  const FOLLOW_S = 0.25;
+  /** Whether a hand only follows the pointer: the active one, nothing in it, no line, no throw just made, not looking around. */
+  const idle = (side: HandSide): boolean => HOVER.onArm && s[side].mode === "free" && s[side].holds === null && s[side].line.length === 0 && s[side].follow === 0 && side === s.active && !s.looking;
   const target = (world: Readonly<World>, side: HandSide): HandPose => {
     const h = s[side];
     if (h.mode === "watch") return watchPose(c, headAt);
@@ -285,6 +388,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       h.mode = "free";
       h.pinch = 0;
       h.curl = CURLS.open;
+      h.follow = ticks(FOLLOW_S);
       return;
     }
     const down = carry(world, side, h, true) ?? open;
@@ -363,8 +467,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         return;
       }
       const shape = pointed(world, side);
-      if (shape) grab(world, side, shape);
-      else s.looking = true;
+      // THE KEYS GO TO THE HAND NEARER THEM (ruling B1275, 5): they lie at the player's left (x -0.39), 0.70 m from
+      // the left shoulder and 0.88 m from the right. When the other hand is the nearer and is free, it becomes the
+      // hand the mouse moves and takes them; when it holds a thing, shows the watch or is on a line, the hand the
+      // mouse is on takes them as before.
+      if (shape?.kind === "keys") {
+        const o = other(side);
+        const from = (x: HandSide) => dist(graspPose(x, c, shape).p, shoulderOf(x, c));
+        if (!s.watchUp && s[o].holds === null && s[o].mode === "free" && s[o].line.length === 0 && s[o].follow === 0 && from(o) < from(side)) {
+          s.active = o;
+          grab(world, o, shape);
+          return;
+        }
+      }
+      if (!shape) s.looking = true;
+      // past the arm's length the hand is not sent (B1275, 1): it stays on its arm, toward the pointer
+      else if (!HOVER.onArm || pressReachesAsNow(port, world, shape, side) || dist(graspPose(side, c, shape).p, shoulderOf(side, c)) <= ARM_FULL_M) grab(world, side, shape);
     } else if (event.type === "up") {
       s.button = false;
       s.looking = false;
@@ -468,17 +586,28 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const o = s[other(side)];
     let goal = to.p;
     // keep the wrists apart: the hand the mouse moves goes round the other one
-    const apart = 0.2;
+    const apart = APART_M;
     if (h.mode !== "watch" && h.mode !== "latched" && h.mode !== "press" && dist(goal, o.p) < apart) {
       const away = sub(goal, o.p);
       const dir = len(away) > 1e-6 ? norm([away[0], Math.max(away[1], 0) + 0.02, away[2]]) : ([0, 1, 0] as Vec3);
       goal = add(o.p, scale(dir, apart));
     }
+    // the idle hover stays on the arm (B1237, 2), also where going round the other hand would take it off
+    const hovering = idle(side);
+    if (h.follow > 0) h.follow--;
+    const wasOnArm = hovering && dist(h.p, shoulderOf(side, c)) <= ARM_FULL_M;
+    // what it keeps clear of: where the other hand rests, when the other hand only rests (so the idle hover never
+    // pushes the resting hand from its place, and the two never chase each other); else where the other hand is
+    const clearOf = hovering && o.mode === "free" && o.line.length === 0 ? target(world, other(side)).p : o.p;
+    if (hovering) goal = hoverGoal(side, to.p, clearOf);
     const step = scale(sub(goal, h.p), 0.22);
     const top = 2.2 / hz;
     const far = len(step);
     let next = add(h.p, far > top ? scale(step, top / far) : step);
-    if (h.mode !== "watch" && h.mode !== "latched" && h.mode !== "press" && dist(next, o.p) < apart) {
+    if (wasOnArm) {
+      // the idle hover: on the arm and clear of the other hand at every tick
+      next = hoverStep(side, next, clearOf);
+    } else if (h.mode !== "watch" && h.mode !== "latched" && h.mode !== "press" && dist(next, o.p) < apart) {
       // on its way past the other hand: over it, never through it
       const out = sub(next, o.p);
       next = add(o.p, scale(norm([out[0], Math.abs(out[1]) + 0.03, out[2]]), apart));
