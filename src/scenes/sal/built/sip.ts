@@ -172,9 +172,11 @@ interface FastVertPack {
   usedBoneIdx: Uint16Array;
   /** Corresponding Bone objects for fast world-position AABB broadphase. */
   usedBones: THREE.Bone[];
-  /** Exact conservative radius around each used bone origin (+15 mm joint-bend slack). */
-  usedBoneR: Float32Array;
-  /** Scratch buffer holding (mesh.matrixWorld * boneMatrices[b]) for each used bone (16 floats each). */
+  /** Corresponding boneInverses matrices for fast per-pack bone matrix updates (no full skeleton.update()). */
+  usedBoneInvs: THREE.Matrix4[];
+  /** Exact per-bone local AABB in bone-local space: [cx, cy, cz, ex, ey, ez] per used bone (+5 mm slack). */
+  usedBoneBox: Float32Array;
+  /** Scratch buffer holding (mesh.matrixWorld * bindMatrixInverse * bone.matrixWorld * boneInverse) per used bone. */
   worldBoneMats: Float32Array;
 }
 
@@ -192,7 +194,10 @@ const buildFastVertPack = (
   const boneMap = new Map<number, number>();
   const usedBoneIdxList: number[] = [];
   const usedBones: THREE.Bone[] = [];
-  const usedBoneRList: number[] = [];
+  const usedBoneInvs: THREE.Matrix4[] = [];
+  const bMinX: number[] = [], bMaxX: number[] = [];
+  const bMinY: number[] = [], bMaxY: number[] = [];
+  const bMinZ: number[] = [], bMaxZ: number[] = [];
   const bones = mesh.skeleton.bones;
   const boneInverses = mesh.skeleton.boneInverses;
   const bindMatrix = mesh.bindMatrix;
@@ -204,7 +209,10 @@ const buildFastVertPack = (
       boneMap.set(skelBoneIdx, li);
       usedBoneIdxList.push(skelBoneIdx);
       usedBones.push(bones[skelBoneIdx]!);
-      usedBoneRList.push(0);
+      usedBoneInvs.push(boneInverses[skelBoneIdx]!);
+      bMinX.push(Infinity); bMaxX.push(-Infinity);
+      bMinY.push(Infinity); bMaxY.push(-Infinity);
+      bMinZ.push(Infinity); bMaxZ.push(-Infinity);
     }
     return li;
   };
@@ -225,18 +233,30 @@ const buildFastVertPack = (
         const inv = boneInverses[bi];
         if (inv) {
           _tmpBoneV.copy(_tmpBindV).applyMatrix4(inv);
-          const r = _tmpBoneV.length();
-          if (r > usedBoneRList[li]!) usedBoneRList[li] = r;
+          if (_tmpBoneV.x < bMinX[li]!) bMinX[li] = _tmpBoneV.x;
+          if (_tmpBoneV.x > bMaxX[li]!) bMaxX[li] = _tmpBoneV.x;
+          if (_tmpBoneV.y < bMinY[li]!) bMinY[li] = _tmpBoneV.y;
+          if (_tmpBoneV.y > bMaxY[li]!) bMaxY[li] = _tmpBoneV.y;
+          if (_tmpBoneV.z < bMinZ[li]!) bMinZ[li] = _tmpBoneV.z;
+          if (_tmpBoneV.z > bMaxZ[li]!) bMaxZ[li] = _tmpBoneV.z;
         }
       } else {
         jOff[k * 4 + j] = 0;
       }
     }
   }
-  const usedBoneR = new Float32Array(usedBoneRList.length);
-  for (let i = 0; i < usedBoneRList.length; i++) {
-    // +15 mm conservative slack covers any bone-scale/joint-blend envelope; convex AABB guarantees 0 false negatives.
-    usedBoneR[i] = usedBoneRList[i]! + 0.015;
+  const usedBoneBox = new Float32Array(usedBoneIdxList.length * 6);
+  const SLACK = 0.005; // 5 mm safety slack; Arvo AABB of convex bone-local boxes guarantees 0 false negatives
+  for (let i = 0; i < usedBoneIdxList.length; i++) {
+    const o = i * 6;
+    if (bMinX[i]! <= bMaxX[i]!) {
+      usedBoneBox[o] = (bMinX[i]! + bMaxX[i]!) * 0.5;
+      usedBoneBox[o + 1] = (bMinY[i]! + bMaxY[i]!) * 0.5;
+      usedBoneBox[o + 2] = (bMinZ[i]! + bMaxZ[i]!) * 0.5;
+      usedBoneBox[o + 3] = (bMaxX[i]! - bMinX[i]!) * 0.5 + SLACK;
+      usedBoneBox[o + 4] = (bMaxY[i]! - bMinY[i]!) * 0.5 + SLACK;
+      usedBoneBox[o + 5] = (bMaxZ[i]! - bMinZ[i]!) * 0.5 + SLACK;
+    }
   }
   return {
     mesh,
@@ -246,9 +266,42 @@ const buildFastVertPack = (
     wts,
     usedBoneIdx: Uint16Array.from(usedBoneIdxList),
     usedBones,
-    usedBoneR,
+    usedBoneInvs,
+    usedBoneBox,
     worldBoneMats: new Float32Array(usedBoneIdxList.length * 16),
   };
+};
+
+const computePackAABB = (p: FastVertPack, out: Float64Array): void => {
+  let minX = Infinity, maxX = -Infinity;
+  let minY = Infinity, maxY = -Infinity;
+  let minZ = Infinity, maxZ = -Infinity;
+  const bones = p.usedBones;
+  const box = p.usedBoneBox;
+  for (let bi = 0; bi < bones.length; bi++) {
+    const e = bones[bi]!.matrixWorld.elements;
+    const o = bi * 6;
+    const cx = box[o]!, cy = box[o + 1]!, cz = box[o + 2]!;
+    const ex = box[o + 3]!, ey = box[o + 4]!, ez = box[o + 5]!;
+    const e0 = e[0]!, e1 = e[1]!, e2 = e[2]!;
+    const e4 = e[4]!, e5 = e[5]!, e6 = e[6]!;
+    const e8 = e[8]!, e9 = e[9]!, e10 = e[10]!;
+    const wcx = e0 * cx + e4 * cy + e8 * cz + e[12]!;
+    const wcy = e1 * cx + e5 * cy + e9 * cz + e[13]!;
+    const wcz = e2 * cx + e6 * cy + e10 * cz + e[14]!;
+    const wex = (e0 < 0 ? -e0 : e0) * ex + (e4 < 0 ? -e4 : e4) * ey + (e8 < 0 ? -e8 : e8) * ez;
+    const wey = (e1 < 0 ? -e1 : e1) * ex + (e5 < 0 ? -e5 : e5) * ey + (e9 < 0 ? -e9 : e9) * ez;
+    const wez = (e2 < 0 ? -e2 : e2) * ex + (e6 < 0 ? -e6 : e6) * ey + (e10 < 0 ? -e10 : e10) * ez;
+    if (wcx - wex < minX) minX = wcx - wex;
+    if (wcx + wex > maxX) maxX = wcx + wex;
+    if (wcy - wey < minY) minY = wcy - wey;
+    if (wcy + wey > maxY) maxY = wcy + wey;
+    if (wcz - wez < minZ) minZ = wcz - wez;
+    if (wcz + wez > maxZ) maxZ = wcz + wez;
+  }
+  out[0] = minX; out[1] = maxX;
+  out[2] = minY; out[3] = maxY;
+  out[4] = minZ; out[5] = maxZ;
 };
 
 const computePacksAABB = (
@@ -259,20 +312,13 @@ const computePacksAABB = (
   let minY = Infinity, maxY = -Infinity;
   let minZ = Infinity, maxZ = -Infinity;
   for (let pi = 0; pi < packs.length; pi++) {
-    const p = packs[pi]!;
-    const bones = p.usedBones;
-    const radii = p.usedBoneR;
-    for (let bi = 0; bi < bones.length; bi++) {
-      const e = bones[bi]!.matrixWorld.elements;
-      const bx = e[12]!, by = e[13]!, bz = e[14]!;
-      const r = radii[bi]!;
-      if (bx - r < minX) minX = bx - r;
-      if (bx + r > maxX) maxX = bx + r;
-      if (by - r < minY) minY = by - r;
-      if (by + r > maxY) maxY = by + r;
-      if (bz - r < minZ) minZ = bz - r;
-      if (bz + r > maxZ) maxZ = bz + r;
-    }
+    computePackAABB(packs[pi]!, _packAabbScratch);
+    if (_packAabbScratch[0]! < minX) minX = _packAabbScratch[0]!;
+    if (_packAabbScratch[1]! > maxX) maxX = _packAabbScratch[1]!;
+    if (_packAabbScratch[2]! < minY) minY = _packAabbScratch[2]!;
+    if (_packAabbScratch[3]! > maxY) maxY = _packAabbScratch[3]!;
+    if (_packAabbScratch[4]! < minZ) minZ = _packAabbScratch[4]!;
+    if (_packAabbScratch[5]! > maxZ) maxZ = _packAabbScratch[5]!;
   }
   out[0] = minX; out[1] = maxX;
   out[2] = minY; out[3] = maxY;
@@ -281,19 +327,18 @@ const computePacksAABB = (
 
 const updatePackWorldBoneMats = (p: FastVertPack): void => {
   const m = p.mesh;
-  m.skeleton.update();
-  const bm = m.skeleton.boneMatrices;
-  if (!bm) return;
   _tmpMeshWorldBindInv.multiplyMatrices(m.matrixWorld, m.bindMatrixInverse);
-  const idx = p.usedBoneIdx;
+  const bones = p.usedBones;
+  const invs = p.usedBoneInvs;
   const out = p.worldBoneMats;
-  for (let i = 0; i < idx.length; i++) {
-    _tmpMat4.fromArray(bm, idx[i]! * 16);
+  for (let i = 0; i < bones.length; i++) {
+    _tmpMat4.multiplyMatrices(bones[i]!.matrixWorld, invs[i]!);
     _tmpWorldBoneMat.multiplyMatrices(_tmpMeshWorldBindInv, _tmpMat4);
     _tmpWorldBoneMat.toArray(out, i * 16);
   }
 };
 const _aabbScratch = new Float64Array(6);
+const _packAabbScratch = new Float64Array(6);
 // Measured on film & rough sal-body at sip grab (B1288): lowering the grip on the glass and turning the
 // wrist (+35° yaw, +10° pitch, -10° roll) with folded thumb and curled fingers wraps the fingers outside
 // the 78 mm x 85 mm glass cylinder (0 pts > 2 mm inside on both tiers) while keeping both of Sal's eyes
@@ -361,22 +406,34 @@ export const makeSipRig = (
     const wt = m.geometry.getAttribute("skinWeight");
     if (!idx || !wt) return;
     const bones = m.skeleton.bones;
-    const vertsL: number[] = [];
-    const vertsR: number[] = [];
+    const vertsLFore: number[] = [];
+    const vertsLHand: number[] = [];
+    const vertsRFore: number[] = [];
+    const vertsRHand: number[] = [];
     for (let i = 0; i < idx.count; i++) {
       let armWL = 0;
+      let foreWL = 0;
       let armWR = 0;
+      let foreWR = 0;
       for (let j = 0; j < 4; j++) {
         const bName = bones[idx.getComponent(i, j)]?.name ?? "";
         const w = wt.getComponent(i, j);
-        if (LEFT_ARM_GLASS_BONES.has(bName)) armWL += w;
-        if (RIGHT_ARM_PROP_BONES.has(bName)) armWR += w;
+        if (LEFT_ARM_GLASS_BONES.has(bName)) {
+          armWL += w;
+          if (bName === "forearm_L") foreWL += w;
+        }
+        if (RIGHT_ARM_PROP_BONES.has(bName)) {
+          armWR += w;
+          if (bName === "forearm_R") foreWR += w;
+        }
       }
-      if (armWL > 0.01) vertsL.push(i);
-      if (armWR > 0.01) vertsR.push(i);
+      if (armWL > 0.01) (foreWL > 0.01 ? vertsLFore : vertsLHand).push(i);
+      if (armWR > 0.01) (foreWR > 0.01 ? vertsRFore : vertsRHand).push(i);
     }
-    if (vertsL.length > 0) handLPacks.push(buildFastVertPack(m, vertsL));
-    if (vertsR.length > 0) handRPacks.push(buildFastVertPack(m, vertsR));
+    if (vertsLFore.length > 0) handLPacks.push(buildFastVertPack(m, vertsLFore));
+    if (vertsLHand.length > 0) handLPacks.push(buildFastVertPack(m, vertsLHand));
+    if (vertsRFore.length > 0) handRPacks.push(buildFastVertPack(m, vertsRFore));
+    if (vertsRHand.length > 0) handRPacks.push(buildFastVertPack(m, vertsRHand));
   });
   const nearStacksScratch: Thing[] = [];
 
@@ -843,6 +900,12 @@ export const makeSipRig = (
         maxTopInY = 0;
         for (let pi = 0; pi < handLPacks.length; pi++) {
           const p = handLPacks[pi]!;
+          computePackAABB(p, _packAabbScratch);
+          if (
+            _packAabbScratch[1]! < gx - safeR || _packAabbScratch[0]! > gx + safeR ||
+            _packAabbScratch[3]! < gy - safeHalfY || _packAabbScratch[2]! > gy + safeHalfY ||
+            _packAabbScratch[5]! < gz - safeR || _packAabbScratch[4]! > gz + safeR
+          ) continue;
           updatePackWorldBoneMats(p);
           const count = p.count;
           const bp = p.bindPos;
@@ -916,11 +979,11 @@ export const makeSipRig = (
           upper.quaternion.copy(_qUpperOrig);
           fore.quaternion.copy(_qForeOrig);
           hand.quaternion.copy(_qHandLocalOrig);
-          root.updateMatrixWorld(true);
+          upper.updateMatrixWorld(true);
           solveLeftArm(_pHandOrig, lift);
           hand.parent!.getWorldQuaternion(_qParent);
           hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
-          root.updateMatrixWorld(true);
+          upper.updateMatrixWorld(true);
           measure();
           if (maxIn <= 1e-4) {
             clearedLift = lift;
@@ -936,11 +999,11 @@ export const makeSipRig = (
             upper.quaternion.copy(_qUpperOrig);
             fore.quaternion.copy(_qForeOrig);
             hand.quaternion.copy(_qHandLocalOrig);
-            root.updateMatrixWorld(true);
+            upper.updateMatrixWorld(true);
             solveLeftArm(_pHandOrig, mid);
             hand.parent!.getWorldQuaternion(_qParent);
             hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
-            root.updateMatrixWorld(true);
+            upper.updateMatrixWorld(true);
             measure();
             if (maxIn <= 1e-4) hi = mid;
             else lo = mid;
@@ -948,18 +1011,18 @@ export const makeSipRig = (
           upper.quaternion.copy(_qUpperOrig);
           fore.quaternion.copy(_qForeOrig);
           hand.quaternion.copy(_qHandLocalOrig);
-          root.updateMatrixWorld(true);
+          upper.updateMatrixWorld(true);
           solveLeftArm(_pHandOrig, hi);
           hand.parent!.getWorldQuaternion(_qParent);
           hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
-          root.updateMatrixWorld(true);
+          upper.updateMatrixWorld(true);
           return true;
         }
         // Restore before Stage 2.
         upper.quaternion.copy(_qUpperOrig);
         fore.quaternion.copy(_qForeOrig);
         hand.quaternion.copy(_qHandLocalOrig);
-        root.updateMatrixWorld(true);
+        upper.updateMatrixWorld(true);
         measure();
       }
 
@@ -1010,7 +1073,7 @@ export const makeSipRig = (
         solveLeftArm(_vTargetHandP, stage2Pole);
         hand.parent!.getWorldQuaternion(_qParent);
         hand.quaternion.copy(_qParent).invert().multiply(_qBone);
-        root.updateMatrixWorld(true);
+        upper.updateMatrixWorld(true);
       }
       return true;
     },
@@ -1018,7 +1081,7 @@ export const makeSipRig = (
       if (!upper || !fore || !hand) return;
       const glass = world.things?.list?.find((t) => t && t.id === "glass.Sal");
       if (!glass || glass.where !== "table" || glass.data.on !== "felt") return;
-      root.updateMatrixWorld(true);
+      upper.updateMatrixWorld(true);
       hand.getWorldPosition(_pHand);
       holdL.getWorldPosition(_pHold);
       const gx = glass.p[0];
@@ -1048,7 +1111,7 @@ export const makeSipRig = (
       }
       _vTargetHandP.y += liftY;
       solveLeftArm(_vTargetHandP);
-      root.updateMatrixWorld(true);
+      upper.updateMatrixWorld(true);
     },
     clearRightStandingProps(world: SipWorld): boolean {
       if (!upperR || !foreR || !handR || handRPacks.length === 0) return false;
@@ -1122,6 +1185,12 @@ export const makeSipRig = (
         let maxPen = 0;
         for (let pi = 0; pi < handRPacks.length; pi++) {
           const p = handRPacks[pi]!;
+          computePackAABB(p, _packAabbScratch);
+          if (
+            _packAabbScratch[1]! < minX || _packAabbScratch[0]! > maxX ||
+            _packAabbScratch[3]! < minY || _packAabbScratch[2]! > maxY ||
+            _packAabbScratch[5]! < minZ || _packAabbScratch[4]! > maxZ
+          ) continue;
           updatePackWorldBoneMats(p);
           const count = p.count;
           const bp = p.bindPos;
@@ -1205,11 +1274,11 @@ export const makeSipRig = (
         upperR.quaternion.copy(_qUpperOrig);
         foreR.quaternion.copy(_qForeOrig);
         handR.quaternion.copy(_qHandLocalOrig);
-        root.updateMatrixWorld(true);
+        upperR.updateMatrixWorld(true);
         solveRightArm(_pHandOrig, pl);
         handR.parent!.getWorldQuaternion(_qParent);
         handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
-        root.updateMatrixWorld(true);
+        upperR.updateMatrixWorld(true);
         return measurePen();
       };
 
@@ -1232,13 +1301,13 @@ export const makeSipRig = (
         upperR.quaternion.copy(_qUpperOrig);
         foreR.quaternion.copy(_qForeOrig);
         handR.quaternion.copy(_qHandLocalOrig);
-        root.updateMatrixWorld(true);
+        upperR.updateMatrixWorld(true);
         _vTargetHandP.copy(_pHandOrig);
         _vTargetHandP.y += lift;
         solveRightArm(_vTargetHandP, 1.0);
         handR.parent!.getWorldQuaternion(_qParent);
         handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
-        root.updateMatrixWorld(true);
+        upperR.updateMatrixWorld(true);
         if (measurePen() <= 0) break;
         lift += 0.008;
       }
