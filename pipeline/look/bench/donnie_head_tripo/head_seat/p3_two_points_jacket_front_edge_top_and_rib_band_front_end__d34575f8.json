@@ -1,0 +1,75 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/chin_collar.py",
+ "what": "share = the chin's front minus the collar's front, forward positive, over the head's height (hair's top to the chin's lowest px); marks set by hand on the picture",
+ "rows": [
+  {
+   "name": "P3_jacket_front_edge_top",
+   "picture": "P3.png",
+   "sha256": "c88eacf0a391995f82546d8a373b283b765ff91efa0211a217b599cb2c074772",
+   "faceLooks": "left",
+   "marksSetByHandPx": {
+    "chin": [
+     1086.0,
+     398.0
+    ],
+    "collar": [
+     1153.0,
+     437.0
+    ],
+    "crownY": 96.0,
+    "chinLowY": 438.0
+   },
+   "chinForwardOfCollarPx": 67.0,
+   "headHeightPx": 342.0,
+   "share": 0.1959,
+   "onePxIs": 0.0029,
+   "marked": "P3_jacket_front_edge_top.marks.png"
+  },
+  {
+   "name": "P3_rib_band_front_end",
+   "picture": "P3.png",
+   "sha256": "c88eacf0a391995f82546d8a373b283b765ff91efa0211a217b599cb2c074772",
+   "faceLooks": "left",
+   "marksSetByHandPx": {
+    "chin": [
+     1086.0,
+     398.0
+    ],
+    "collar": [
+     1159.0,
+     443.0
+    ],
+    "crownY": 96.0,
+    "chinLowY": 438.0
+   },
+   "chinForwardOfCollarPx": 73.0,
+   "headHeightPx": 342.0,
+   "share": 0.2135,
+   "onePxIs": 0.0029,
+   "marked": "P3_rib_band_front_end.marks.png"
+  },
+  {
+   "name": "P3_mark_of_the_1_10_report",
+   "picture": "P3.png",
+   "sha256": "c88eacf0a391995f82546d8a373b283b765ff91efa0211a217b599cb2c074772",
+   "faceLooks": "left",
+   "marksSetByHandPx": {
+    "chin": [
+     1086.0,
+     398.0
+    ],
+    "collar": [
+     1143.0,
+     447.0
+    ],
+    "crownY": 96.0,
+    "chinLowY": 438.0
+   },
+   "chinForwardOfCollarPx": 57.0,
+   "headHeightPx": 342.0,
+   "share": 0.1667,
+   "onePxIs": 0.0029,
+   "marked": "P3_mark_of_the_1_10_report.marks.png"
+  }
+ ]
+}
