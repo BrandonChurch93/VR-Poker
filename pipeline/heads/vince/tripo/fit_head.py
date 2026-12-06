@@ -1632,7 +1632,11 @@ def corner_follow(pos, tris, st_, part_, tg2, names, C):
         for side, sgn in (("Left", 1.0), ("Right", -1.0)):
             c = int(rim[np.argmax(sgn * pos[rim, 0])]); r = np.linalg.norm(pos - pos[c], axis=1); m = np.where(sk & (r < C["reachM"]))[0]
             Ev = was[m] - was[c]; F = 1 - np.clip(-Ev[:, 1] / C["lowerOverM"], 0.0, 1.0) * (1 - np.clip(r[m] / C["reachM"], 0.0, 1.0) ** C["power"])
-            D[m] = was[c] + F[:, None] * Ev; assert np.abs(D[c] - was[c]).max() == 0
+            # C["showing"], C["behind"] (1 where not given): the share of that change a place takes where its skin shows and where
+            # it is behind the lips (lead's B1886 (3): the showing part cut back, by the px of skin over the pair before's opening)
+            shows_ = np.zeros(int(pl_.max()) + 1, dtype=bool); shows_[pl_[showing]] = True
+            S = np.where(shows_[pl_[m]], C.get("showing", 1.0), C.get("behind", 1.0))
+            D[m] = was[m] + S[:, None] * (was[c] + F[:, None] * Ev - was[m]); assert np.abs(D[c] - was[c]).max() == 0
             srec["corners"][side] = {"cornerAtMm": [round(float(v) * 1e3, 2) for v in pos[c]], "theCornersMoveMm": [round(float(v) * 1e3, 2) for v in was[c]], "skinPointsWithinReach": int(len(m)),
                                      "ofThemChanged": int((np.abs(D[m] - was[m]).max(1) > 0).sum()), "ofThemBehindTheLips": int((hidden[m] & (np.abs(D[m] - was[m]).max(1) > 0)).sum())}
         D = D[rep]; asked = D.copy(); still = np.abs(D - was).max(1) == 0

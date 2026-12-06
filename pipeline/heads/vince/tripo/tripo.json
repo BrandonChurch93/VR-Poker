@@ -784,7 +784,10 @@
    "power": 1.0,
    "lowerOverM": 0.002,
    "rounds": 3000,
-   "shapes": ["jawOpen"]
+   "shapes": ["jawOpen"],
+   "showingNote": "showing, behind: the share of the step's change a place takes where its skin shows and where it is behind the lips (lead's B1886 (2), (3)). Both blind readers read the step's showing part on sheet o8 as a skin-coloured slab over the teeth and the dark at the mouth's corners; the row of corner_px.json allows 50 px of skin over the pair of a291090d's opening at the corners in each view (13.3 degrees upright, 1920 px). MEASURED on rough, both corners together, seat and front: showing 1 behind 1 (the pair of 2b2d2e73) 6,289 and 5,241 px; showing 0 behind 1: 4,706 and 4,065 px, 4,398 and 3,978 of them the skin behind the lips itself, and that skin from the seat at 26.3 degrees 3,895 px against a291090d's 2,855, so what the step gained behind the lips (2,727) it gained under the showing lip and does not hold without it; showing 0 behind 0: the rough file of a291090d byte for byte (sha256 96aeaba8). So both stand at 0 and the step changes nothing until a row asks otherwise.",
+   "showing": 0.0,
+   "behind": 0.0
   },
   "lowerRowLevel": {
    "note": "the lower row made level at rest (lead's B1568 (4): the pale lump low in the mouth beside the toothpick, which is the row's back teeth showing through the mouth's near corner at the laugh; F2 shows a level strip of front tops and no tooth at a corner): what of the row stands over a line keeps the share keep of that height. The line is the front tops' (the highest point of the row's front frontDepthM within middleHalfM of its middle) plus overFrontM; it falls by dropBackM between backFromM and backToM behind the row's front. Only the lower row's points move, only in y, only at rest.",
