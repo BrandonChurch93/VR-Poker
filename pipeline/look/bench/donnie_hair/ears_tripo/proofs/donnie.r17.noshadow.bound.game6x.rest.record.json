@@ -1,0 +1,221 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/game_three_views.mjs",
+ "checkout": {
+  "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "shadowsPinnedOff": true,
+ "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+ "tier": "rough",
+ "format": [
+  1920,
+  1080
+ ],
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.698,
+   1.32,
+   0.041
+  ],
+  "fovDeg": 4.8
+ },
+ "centreInTheHeadFileM": [
+  0,
+  0,
+  0.01198
+ ],
+ "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "head": {
+  "file": "/tmp/ears/d1/donnie-head.rough.glb",
+  "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+  "bytes": 3405912,
+  "timesAsked": 1
+ },
+ "view": {
+  "name": "rest",
+  "yaw": 0,
+  "pitch": 0
+ },
+ "turn": "the head's whole turn in the room",
+ "stood": {
+  "headsParent": "Scene",
+  "headStepM": [
+   0,
+   0,
+   -0.01198
+  ],
+  "pivotInTheParentM": [
+   0,
+   0,
+   0.08398
+  ]
+ },
+ "asDrawn": {
+  "lightsWhoseShadowWasPinnedOff": [
+   "world.light.lamp"
+  ],
+  "cast": {
+   "lampPlaceInTheRoomM": [
+    0,
+    1.61,
+    0
+   ],
+   "lampCastsNow": false,
+   "lampShadow": {
+    "mapPx": 1024,
+    "bias": -0.0002,
+    "normalBiasM": 0.012,
+    "radius": 1.5
+   },
+   "headDrawCasts": false,
+   "headDrawTakesShadow": true,
+   "meshesThatCast": 13,
+   "meshesSeen": 76,
+   "samplesARow": 28,
+   "rows": {
+    "10144": {
+     "middleInTheRoomM": [
+      0.7138,
+      1.3224,
+      0.02
+     ],
+     "lampAwayM": 0.7699,
+     "facingDotToLamp": 0.916,
+     "pointNormalsDotToLamp": [
+      0.733,
+      0.972,
+      0.305
+     ],
+     "samplesWithACasterInTheWay": 0,
+     "samplesWithTheHeadsOwnDrawInTheWay": 0,
+     "casters": {},
+     "headRows": {},
+     "otherMeshesThatDoNotCast": {
+      "room.lamp": {
+       "samples": 28,
+       "alongTheRayMm": [
+        561.65,
+        563.68
+       ],
+       "overTheRowsPlaneMm": [
+        514.81,
+        516.15
+       ],
+       "under": "room.lamp.swinging"
+      },
+      "room.lamp.inside": {
+       "samples": 28,
+       "alongTheRayMm": [
+        566.99,
+        569.3
+       ],
+       "overTheRowsPlaneMm": [
+        519.94,
+        521.06
+       ],
+       "under": "room.lamp.swinging"
+      },
+      "room.lamp.bulb": {
+       "samples": 28,
+       "alongTheRayMm": [
+        725.12,
+        729.96
+       ],
+       "overTheRowsPlaneMm": [
+        666.38,
+        666.66
+       ],
+       "under": "room.lamp.swinging"
+      }
+     }
+    },
+    "10148": {
+     "middleInTheRoomM": [
+      0.7212,
+      1.3272,
+      0.027
+     ],
+     "lampAwayM": 0.7751,
+     "facingDotToLamp": 0.641,
+     "pointNormalsDotToLamp": [
+      0.87,
+      0.877,
+      0.722
+     ],
+     "samplesWithACasterInTheWay": 0,
+     "samplesWithTheHeadsOwnDrawInTheWay": 0,
+     "casters": {},
+     "headRows": {},
+     "otherMeshesThatDoNotCast": {
+      "room.lamp": {
+       "samples": 28,
+       "alongTheRayMm": [
+        563.13,
+        577.45
+       ],
+       "overTheRowsPlaneMm": [
+        363.35,
+        368.41
+       ],
+       "under": "room.lamp.swinging"
+      },
+      "room.lamp.inside": {
+       "samples": 28,
+       "alongTheRayMm": [
+        568.49,
+        583.31
+       ],
+       "overTheRowsPlaneMm": [
+        366.93,
+        372.15
+       ],
+       "under": "room.lamp.swinging"
+      },
+      "room.lamp.bulb": {
+       "samples": 28,
+       "alongTheRayMm": [
+        726.47,
+        736.75
+       ],
+       "overTheRowsPlaneMm": [
+        469.28,
+        469.7
+       ],
+       "under": "room.lamp.swinging"
+      }
+     }
+    }
+   }
+  },
+  "headsForwardInTheRoom": [
+   -1,
+   0,
+   -0.0003
+  ],
+  "centreInTheRoomM": [
+   0.7159,
+   1.2391,
+   -0.0011
+  ],
+  "headUnderThePivot": true,
+  "headLocal": {
+   "position": [
+    0,
+    0,
+    -0.01198
+   ],
+   "quaternion": [
+    0,
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "pageErrors": []
+}

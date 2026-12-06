@@ -1,0 +1,978 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/game_three_views.mjs",
+ "checkout": {
+  "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "shadowsPinnedOff": false,
+ "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+ "tier": "rough",
+ "format": [
+  1920,
+  1080
+ ],
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.698,
+   1.32,
+   0.041
+  ],
+  "fovDeg": 4.8
+ },
+ "centreInTheHeadFileM": [
+  0,
+  0,
+  0.01198
+ ],
+ "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "head": {
+  "file": "/tmp/ears/d1/donnie-head.rough.glb",
+  "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+  "bytes": 3405912,
+  "timesAsked": 1
+ },
+ "view": {
+  "name": "rest",
+  "yaw": 0,
+  "pitch": 0
+ },
+ "turn": "the head's whole turn in the room",
+ "stood": {
+  "headsParent": "Scene",
+  "headStepM": [
+   0,
+   0,
+   -0.01198
+  ],
+  "pivotInTheParentM": [
+   0,
+   0,
+   0.08398
+  ]
+ },
+ "asDrawn": {
+  "lightsWhoseShadowWasPinnedOff": null,
+  "cast": {
+   "lampPlaceInTheRoomM": [
+    0,
+    1.61,
+    0
+   ],
+   "lampCastsNow": true,
+   "lampShadow": {
+    "mapPx": 1024,
+    "bias": -0.0002,
+    "normalBiasM": 0.012,
+    "radius": 1.5
+   },
+   "headDrawCasts": false,
+   "headDrawTakesShadow": true,
+   "meshesThatCast": 13,
+   "meshesSeen": 76,
+   "samplesARow": 28,
+   "rows": {
+    "9961": {
+     "middleInTheRoomM": [
+      0.7194,
+      1.3654,
+      -0.0098
+     ],
+     "lampAwayM": 0.7599,
+     "facingDotToLamp": 0.828,
+     "pointNormalsDotToLamp": [
+      0.758,
+      0.967,
+      0.997
+     ],
+     "samplesWithACasterInTheWay": 0,
+     "samplesWithTheHeadsOwnDrawInTheWay": 0,
+     "casters": {},
+     "headRows": {},
+     "otherMeshesThatDoNotCast": {
+      "room.lamp": {
+       "samples": 28,
+       "alongTheRayMm": [
+        562.79,
+        567.47
+       ],
+       "overTheRowsPlaneMm": [
+        464.98,
+        469.7
+       ],
+       "under": "room.lamp.swinging"
+      },
+      "room.lamp.inside": {
+       "samples": 28,
+       "alongTheRayMm": [
+        568.52,
+        573.32
+       ],
+       "overTheRowsPlaneMm": [
+        469.71,
+        474.54
+       ],
+       "under": "room.lamp.swinging"
+      },
+      "room.lamp.bulb": {
+       "samples": 28,
+       "alongTheRayMm": [
+        715.54,
+        719.91
+       ],
+       "overTheRowsPlaneMm": [
+        594.77,
+        594.93
+       ],
+       "under": "room.lamp.swinging"
+      }
+     },
+     "toEachLitLight": {
+      "world.light.man-top-sal": {
+       "strength": 6.2,
+       "awayM": 1.5462,
+       "facingDot": 0.275,
+       "pointNormalsDot": [
+        0.027,
+        0.545,
+        0.677
+       ],
+       "angleOffTheSpotsAxisDeg": 45.68,
+       "coneHalfAngleDeg": 16,
+       "insideTheCone": false
+      },
+      "world.light.man-fill-sal": {
+       "strength": 1.88,
+       "awayM": 0.7708,
+       "facingDot": 0.89,
+       "pointNormalsDot": [
+        0.987,
+        0.887,
+        0.843
+       ],
+       "angleOffTheSpotsAxisDeg": 73.3,
+       "coneHalfAngleDeg": 14,
+       "insideTheCone": false
+      },
+      "world.light.man-top-vince": {
+       "strength": 6.2,
+       "awayM": 1.8706,
+       "facingDot": 0.776,
+       "pointNormalsDot": [
+        0.56,
+        0.924,
+        0.928
+       ],
+       "angleOffTheSpotsAxisDeg": 56.91,
+       "coneHalfAngleDeg": 16,
+       "insideTheCone": false
+      },
+      "world.light.man-fill-vince": {
+       "strength": 1.88,
+       "awayM": 0.4791,
+       "facingDot": 0.726,
+       "pointNormalsDot": [
+        0.898,
+        0.819,
+        0.883
+       ],
+       "angleOffTheSpotsAxisDeg": 174.7,
+       "coneHalfAngleDeg": 14,
+       "insideTheCone": false
+      },
+      "world.light.man-top-donnie": {
+       "strength": 6.2,
+       "awayM": 1.1454,
+       "facingDot": 0.232,
+       "pointNormalsDot": [
+        -0.233,
+        0.314,
+        0.243
+       ],
+       "angleOffTheSpotsAxisDeg": 6.68,
+       "coneHalfAngleDeg": 16,
+       "insideTheCone": true
+      },
+      "world.light.man-fill-donnie": {
+       "strength": 1.88,
+       "awayM": 0.9742,
+       "facingDot": 0.758,
+       "pointNormalsDot": [
+        0.885,
+        0.865,
+        0.927
+       ],
+       "angleOffTheSpotsAxisDeg": 22.28,
+       "coneHalfAngleDeg": 14,
+       "insideTheCone": false
+      },
+      "world.light.lamp": {
+       "strength": 4.1074,
+       "awayM": 0.7599,
+       "facingDot": 0.828,
+       "pointNormalsDot": [
+        0.758,
+        0.967,
+        0.997
+       ],
+       "angleOffTheSpotsAxisDeg": 71.22,
+       "coneHalfAngleDeg": 38,
+       "insideTheCone": false
+      },
+      "world.light.neon": {
+       "strength": 11.94,
+       "awayM": 2.8527,
+       "facingDot": -0.661,
+       "pointNormalsDot": [
+        -0.644,
+        -0.375,
+        -0.089
+       ]
+      }
+     }
+    },
+    "10010": {
+     "middleInTheRoomM": [
+      0.7089,
+      1.3163,
+      -0.0093
+     ],
+     "lampAwayM": 0.7674,
+     "facingDotToLamp": 0.974,
+     "pointNormalsDotToLamp": [
+      0.804,
+      0.722,
+      0.961
+     ],
+     "samplesWithACasterInTheWay": 0,
+     "samplesWithTheHeadsOwnDrawInTheWay": 0,
+     "casters": {},
+     "headRows": {},
+     "otherMeshesThatDoNotCast": {
+      "room.lamp": {
+       "samples": 28,
+       "alongTheRayMm": [
+        557.1,
+        559.03
+       ],
+       "overTheRowsPlaneMm": [
+        542.56,
+        544.49
+       ],
+       "under": "room.lamp.swinging"
+      },
+      "room.lamp.inside": {
+       "samples": 28,
+       "alongTheRayMm": [
+        562.53,
+        564.33
+       ],
+       "overTheRowsPlaneMm": [
+        547.69,
+        549.83
+       ],
+       "under": "room.lamp.swinging"
+      },
+      "room.lamp.bulb": {
+       "samples": 28,
+       "alongTheRayMm": [
+        723.57,
+        727.82
+       ],
+       "overTheRowsPlaneMm": [
+        706.1,
+        706.36
+       ],
+       "under": "room.lamp.swinging"
+      }
+     },
+     "toEachLitLight": {
+      "world.light.man-top-sal": {
+       "strength": 6.2,
+       "awayM": 1.5783,
+       "facingDot": 0.663,
+       "pointNormalsDot": [
+        0.215,
+        0.019,
+        0.825
+       ],
+       "angleOffTheSpotsAxisDeg": 44.32,
+       "coneHalfAngleDeg": 16,
+       "insideTheCone": false
+      },
+      "world.light.man-fill-sal": {
+       "strength": 1.88,
+       "awayM": 0.7562,
+       "facingDot": 0.845,
+       "pointNormalsDot": [
+        0.95,
+        0.977,
+        0.705
+       ],
+       "angleOffTheSpotsAxisDeg": 71.88,
+       "coneHalfAngleDeg": 14,
+       "insideTheCone": false
+      },
+      "world.light.man-top-vince": {
+       "strength": 6.2,
+       "awayM": 1.8928,
+       "facingDot": 0.886,
+       "pointNormalsDot": [
+        0.601,
+        0.522,
+        0.934
+       ],
+       "angleOffTheSpotsAxisDeg": 55.54,
+       "coneHalfAngleDeg": 16,
+       "insideTheCone": false
+      },
+      "world.light.man-fill-vince": {
+       "strength": 1.88,
+       "awayM": 0.4613,
+       "facingDot": 0.937,
+       "pointNormalsDot": [
+        0.988,
+        0.918,
+        0.824
+       ],
+       "angleOffTheSpotsAxisDeg": 169.05,
+       "coneHalfAngleDeg": 14,
+       "insideTheCone": false
+      },
+      "world.light.man-top-donnie": {
+       "strength": 6.2,
+       "awayM": 1.1948,
+       "facingDot": 0.174,
+       "pointNormalsDot": [
+        -0.278,
+        -0.304,
+        0.366
+       ],
+       "angleOffTheSpotsAxisDeg": 7.1,
+       "coneHalfAngleDeg": 16,
+       "insideTheCone": true
+      },
+      "world.light.man-fill-donnie": {
+       "strength": 1.88,
+       "awayM": 0.96,
+       "facingDot": 0.954,
+       "pointNormalsDot": [
+        0.979,
+        0.904,
+        0.852
+       ],
+       "angleOffTheSpotsAxisDeg": 19.42,
+       "coneHalfAngleDeg": 14,
+       "insideTheCone": false
+      },
+      "world.light.lamp": {
+       "strength": 4.1074,
+       "awayM": 0.7674,
+       "facingDot": 0.974,
+       "pointNormalsDot": [
+        0.804,
+        0.722,
+        0.961
+       ],
+       "angleOffTheSpotsAxisDeg": 67.5,
+       "coneHalfAngleDeg": 38,
+       "insideTheCone": false
+      },
+      "world.light.neon": {
+       "strength": 11.94,
+       "awayM": 2.8636,
+       "facingDot": -0.017,
+       "pointNormalsDot": [
+        -0.313,
+        -0.581,
+        0.155
+       ]
+      }
+     }
+    },
+    "10144": {
+     "middleInTheRoomM": [
+      0.7138,
+      1.3224,
+      0.02
+     ],
+     "lampAwayM": 0.7699,
+     "facingDotToLamp": 0.916,
+     "pointNormalsDotToLamp": [
+      0.733,
+      0.972,
+      0.305
+     ],
+     "samplesWithACasterInTheWay": 0,
+     "samplesWithTheHeadsOwnDrawInTheWay": 0,
+     "casters": {},
+     "headRows": {},
+     "otherMeshesThatDoNotCast": {
+      "room.lamp": {
+       "samples": 28,
+       "alongTheRayMm": [
+        561.65,
+        563.68
+       ],
+       "overTheRowsPlaneMm": [
+        514.81,
+        516.15
+       ],
+       "under": "room.lamp.swinging"
+      },
+      "room.lamp.inside": {
+       "samples": 28,
+       "alongTheRayMm": [
+        566.99,
+        569.3
+       ],
+       "overTheRowsPlaneMm": [
+        519.94,
+        521.06
+       ],
+       "under": "room.lamp.swinging"
+      },
+      "room.lamp.bulb": {
+       "samples": 28,
+       "alongTheRayMm": [
+        725.12,
+        729.96
+       ],
+       "overTheRowsPlaneMm": [
+        666.38,
+        666.66
+       ],
+       "under": "room.lamp.swinging"
+      }
+     },
+     "toEachLitLight": {
+      "world.light.man-top-sal": {
+       "strength": 6.2,
+       "awayM": 1.5901,
+       "facingDot": 0.441,
+       "pointNormalsDot": [
+        0.108,
+        0.723,
+        0.103
+       ],
+       "angleOffTheSpotsAxisDeg": 45.19,
+       "coneHalfAngleDeg": 16,
+       "insideTheCone": false
+      },
+      "world.light.man-fill-sal": {
+       "strength": 1.88,
+       "awayM": 0.7518,
+       "facingDot": 0.941,
+       "pointNormalsDot": [
+        0.943,
+        0.804,
+        0.378
+       ],
+       "angleOffTheSpotsAxisDeg": 74.15,
+       "coneHalfAngleDeg": 14,
+       "insideTheCone": false
+      },
+      "world.light.man-top-vince": {
+       "strength": 6.2,
+       "awayM": 1.8929,
+       "facingDot": 0.759,
+       "pointNormalsDot": [
+        0.509,
+        0.892,
+        0.066
+       ],
+       "angleOffTheSpotsAxisDeg": 55.77,
+       "coneHalfAngleDeg": 16,
+       "insideTheCone": false
+      },
+      "world.light.man-fill-vince": {
+       "strength": 1.88,
+       "awayM": 0.4672,
+       "facingDot": 0.997,
+       "pointNormalsDot": [
+        0.96,
+        0.915,
+        0.635
+       ],
+       "angleOffTheSpotsAxisDeg": 169.5,
+       "coneHalfAngleDeg": 14,
+       "insideTheCone": false
+      },
+      "world.light.man-top-donnie": {
+       "strength": 6.2,
+       "awayM": 1.1887,
+       "facingDot": -0.068,
+       "pointNormalsDot": [
+        -0.382,
+        0.219,
+        -0.595
+       ],
+       "angleOffTheSpotsAxisDeg": 6.93,
+       "coneHalfAngleDeg": 16,
+       "insideTheCone": true
+      },
+      "world.light.man-fill-donnie": {
+       "strength": 1.88,
+       "awayM": 0.9655,
+       "facingDot": 1,
+       "pointNormalsDot": [
+        0.947,
+        0.929,
+        0.591
+       ],
+       "angleOffTheSpotsAxisDeg": 19.79,
+       "coneHalfAngleDeg": 14,
+       "insideTheCone": false
+      },
+      "world.light.lamp": {
+       "strength": 4.1074,
+       "awayM": 0.7699,
+       "facingDot": 0.916,
+       "pointNormalsDot": [
+        0.733,
+        0.972,
+        0.305
+       ],
+       "angleOffTheSpotsAxisDeg": 68.06,
+       "coneHalfAngleDeg": 38,
+       "insideTheCone": false
+      },
+      "world.light.neon": {
+       "strength": 11.94,
+       "awayM": 2.8898,
+       "facingDot": -0.168,
+       "pointNormalsDot": [
+        -0.346,
+        0.086,
+        0.37
+       ]
+      }
+     }
+    },
+    "10148": {
+     "middleInTheRoomM": [
+      0.7212,
+      1.3272,
+      0.027
+     ],
+     "lampAwayM": 0.7751,
+     "facingDotToLamp": 0.641,
+     "pointNormalsDotToLamp": [
+      0.87,
+      0.877,
+      0.722
+     ],
+     "samplesWithACasterInTheWay": 0,
+     "samplesWithTheHeadsOwnDrawInTheWay": 0,
+     "casters": {},
+     "headRows": {},
+     "otherMeshesThatDoNotCast": {
+      "room.lamp": {
+       "samples": 28,
+       "alongTheRayMm": [
+        563.13,
+        577.45
+       ],
+       "overTheRowsPlaneMm": [
+        363.35,
+        368.41
+       ],
+       "under": "room.lamp.swinging"
+      },
+      "room.lamp.inside": {
+       "samples": 28,
+       "alongTheRayMm": [
+        568.49,
+        583.31
+       ],
+       "overTheRowsPlaneMm": [
+        366.93,
+        372.15
+       ],
+       "under": "room.lamp.swinging"
+      },
+      "room.lamp.bulb": {
+       "samples": 28,
+       "alongTheRayMm": [
+        726.47,
+        736.75
+       ],
+       "overTheRowsPlaneMm": [
+        469.28,
+        469.7
+       ],
+       "under": "room.lamp.swinging"
+      }
+     },
+     "toEachLitLight": {
+      "world.light.man-top-sal": {
+       "strength": 6.2,
+       "awayM": 1.5933,
+       "facingDot": 0.343,
+       "pointNormalsDot": [
+        0.305,
+        0.502,
+        0.026
+       ],
+       "angleOffTheSpotsAxisDeg": 45.57,
+       "coneHalfAngleDeg": 16,
+       "insideTheCone": false
+      },
+      "world.light.man-fill-sal": {
+       "strength": 1.88,
+       "awayM": 0.7571,
+       "facingDot": 0.599,
+       "pointNormalsDot": [
+        0.964,
+        0.819,
+        0.974
+       ],
+       "angleOffTheSpotsAxisDeg": 74.9,
+       "coneHalfAngleDeg": 14,
+       "insideTheCone": false
+      },
+      "world.light.man-top-vince": {
+       "strength": 6.2,
+       "awayM": 1.8957,
+       "facingDot": 0.738,
+       "pointNormalsDot": [
+        0.785,
+        0.897,
+        0.559
+       ],
+       "angleOffTheSpotsAxisDeg": 56.03,
+       "coneHalfAngleDeg": 16,
+       "insideTheCone": false
+      },
+      "world.light.man-fill-vince": {
+       "strength": 1.88,
+       "awayM": 0.4754,
+       "facingDot": 0.365,
+       "pointNormalsDot": [
+        0.842,
+        0.68,
+        0.847
+       ],
+       "angleOffTheSpotsAxisDeg": 169.75,
+       "coneHalfAngleDeg": 14,
+       "insideTheCone": false
+      },
+      "world.light.man-top-donnie": {
+       "strength": 6.2,
+       "awayM": 1.1837,
+       "facingDot": 0.568,
+       "pointNormalsDot": [
+        0.11,
+        0.45,
+        -0.21
+       ],
+       "angleOffTheSpotsAxisDeg": 6.64,
+       "coneHalfAngleDeg": 16,
+       "insideTheCone": true
+      },
+      "world.light.man-fill-donnie": {
+       "strength": 1.88,
+       "awayM": 0.9733,
+       "facingDot": 0.424,
+       "pointNormalsDot": [
+        0.87,
+        0.727,
+        0.856
+       ],
+       "angleOffTheSpotsAxisDeg": 20.08,
+       "coneHalfAngleDeg": 14,
+       "insideTheCone": false
+      },
+      "world.light.lamp": {
+       "strength": 4.1074,
+       "awayM": 0.7751,
+       "facingDot": 0.641,
+       "pointNormalsDot": [
+        0.87,
+        0.877,
+        0.722
+       ],
+       "angleOffTheSpotsAxisDeg": 68.6,
+       "coneHalfAngleDeg": 38,
+       "insideTheCone": false
+      },
+      "world.light.neon": {
+       "strength": 11.94,
+       "awayM": 2.8943,
+       "facingDot": -0.608,
+       "pointNormalsDot": [
+        -0.554,
+        -0.465,
+        -0.656
+       ]
+      }
+     }
+    }
+   },
+   "lights": [
+    {
+     "name": "world.light.man-top-sal",
+     "type": "SpotLight",
+     "strength": 6.2,
+     "colour": [
+      1,
+      0.791,
+      0.539
+     ],
+     "casts": false,
+     "placeM": [
+      0,
+      2.51,
+      -0.76
+     ],
+     "aimM": [
+      0,
+      1.03,
+      -0.88
+     ],
+     "coneHalfAngleDeg": 16,
+     "penumbra": 0.35,
+     "reachM": 0,
+     "decay": 0
+    },
+    {
+     "name": "world.light.man-fill-sal",
+     "type": "SpotLight",
+     "strength": 1.88,
+     "colour": [
+      1,
+      0.791,
+      0.539
+     ],
+     "casts": false,
+     "placeM": [
+      0,
+      1.27,
+      0.25
+     ],
+     "aimM": [
+      0,
+      0.95,
+      -0.82
+     ],
+     "coneHalfAngleDeg": 14,
+     "penumbra": 0.45,
+     "reachM": 0,
+     "decay": 0
+    },
+    {
+     "name": "world.light.man-top-vince",
+     "type": "SpotLight",
+     "strength": 6.2,
+     "colour": [
+      1,
+      0.791,
+      0.539
+     ],
+     "casts": false,
+     "placeM": [
+      -0.76,
+      2.51,
+      0
+     ],
+     "aimM": [
+      -0.88,
+      1.03,
+      0
+     ],
+     "coneHalfAngleDeg": 16,
+     "penumbra": 0.35,
+     "reachM": 0,
+     "decay": 0
+    },
+    {
+     "name": "world.light.man-fill-vince",
+     "type": "SpotLight",
+     "strength": 1.88,
+     "colour": [
+      1,
+      0.791,
+      0.539
+     ],
+     "casts": false,
+     "placeM": [
+      0.25,
+      1.27,
+      0
+     ],
+     "aimM": [
+      -0.82,
+      0.95,
+      0
+     ],
+     "coneHalfAngleDeg": 14,
+     "penumbra": 0.45,
+     "reachM": 0,
+     "decay": 0
+    },
+    {
+     "name": "world.light.man-top-donnie",
+     "type": "SpotLight",
+     "strength": 6.2,
+     "colour": [
+      1,
+      0.791,
+      0.539
+     ],
+     "casts": false,
+     "placeM": [
+      0.76,
+      2.51,
+      0
+     ],
+     "aimM": [
+      0.88,
+      1.03,
+      0
+     ],
+     "coneHalfAngleDeg": 16,
+     "penumbra": 0.35,
+     "reachM": 0,
+     "decay": 0
+    },
+    {
+     "name": "world.light.man-fill-donnie",
+     "type": "SpotLight",
+     "strength": 1.88,
+     "colour": [
+      1,
+      0.791,
+      0.539
+     ],
+     "casts": false,
+     "placeM": [
+      -0.25,
+      1.27,
+      0
+     ],
+     "aimM": [
+      0.82,
+      0.95,
+      0
+     ],
+     "coneHalfAngleDeg": 14,
+     "penumbra": 0.45,
+     "reachM": 0,
+     "decay": 0
+    },
+    {
+     "name": "world.light.lamp",
+     "type": "SpotLight",
+     "strength": 4.1074,
+     "colour": [
+      1,
+      0.791,
+      0.539
+     ],
+     "casts": true,
+     "placeM": [
+      0,
+      1.61,
+      0
+     ],
+     "aimM": [
+      0,
+      0.61,
+      0
+     ],
+     "coneHalfAngleDeg": 38,
+     "penumbra": 0.22,
+     "reachM": 7,
+     "decay": 2
+    },
+    {
+     "name": "world.light.neon",
+     "type": "PointLight",
+     "strength": 11.94,
+     "colour": [
+      1,
+      0.047,
+      0.262
+     ],
+     "casts": false,
+     "placeM": [
+      1.27,
+      1.83,
+      -2.77
+     ]
+    },
+    {
+     "name": "world.light.fill",
+     "type": "HemisphereLight",
+     "strength": 1.5,
+     "colour": [
+      0.144,
+      0.102,
+      0.068
+     ],
+     "casts": false,
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "groundColour": [
+      0.006,
+      0.004,
+      0.002
+     ]
+    },
+    {
+     "name": "world.light.lamp-bounce",
+     "type": "HemisphereLight",
+     "strength": 1.176,
+     "colour": [
+      1,
+      0.791,
+      0.539
+     ],
+     "casts": false,
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "groundColour": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "headsForwardInTheRoom": [
+   -1,
+   0,
+   -0.0003
+  ],
+  "centreInTheRoomM": [
+   0.7159,
+   1.2391,
+   -0.0011
+  ],
+  "headUnderThePivot": true,
+  "headLocal": {
+   "position": [
+    0,
+    0,
+    -0.01198
+   ],
+   "quaternion": [
+    0,
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "pageErrors": []
+}

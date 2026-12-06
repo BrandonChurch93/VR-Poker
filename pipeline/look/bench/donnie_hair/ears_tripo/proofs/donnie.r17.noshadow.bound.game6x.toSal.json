@@ -1,0 +1,86 @@
+{
+ "a": {
+  "still": "bound.rough.toSal.png",
+  "head": {
+   "file": "/tmp/ears/d1/donnie-head.rough.glb",
+   "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+   "bytes": 3405912,
+   "timesAsked": 1
+  },
+  "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "shadowsPinnedOff": null,
+  "lightsWhoseShadowWasPinnedOff": null,
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.698,
+    1.32,
+    0.041
+   ],
+   "fovDeg": 4.8
+  },
+  "view": {
+   "name": "toSal",
+   "yaw": -29.15,
+   "pitch": 0.85
+  }
+ },
+ "b": {
+  "still": "bound.rough.toSal.png",
+  "head": {
+   "file": "/tmp/ears/d1/donnie-head.rough.glb",
+   "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+   "bytes": 3405912,
+   "timesAsked": 1
+  },
+  "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "shadowsPinnedOff": true,
+  "lightsWhoseShadowWasPinnedOff": [
+   "world.light.lamp"
+  ],
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.698,
+    1.32,
+    0.041
+   ],
+   "fovDeg": 4.8
+  },
+  "view": {
+   "name": "toSal",
+   "yaw": -29.15,
+   "pitch": 0.85
+  }
+ },
+ "frame": [
+  1920,
+  1080
+ ],
+ "whole": {
+  "px": 2073600,
+  "pxThatDifferAtAll": 0,
+  "pxWithAStepOver8": 0,
+  "pxWithAStepOver30": 0,
+  "largestStep": 0,
+  "boxRoundThePxThatDiffer": null,
+  "meanRgbOverThePxThatDiffer": null
+ },
+ "boxes": {}
+}

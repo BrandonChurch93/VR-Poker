@@ -38,6 +38,8 @@ const centre = three(flag("centre", "0,0,0.01198"));
 const views = flag("views", "rest:0:0,toPlayer:30.09:0.55,toSal:-29.15:0.85").split(",").map((v) => { const [name, yaw, pitch] = v.split(":"); return { name, yaw: Number(yaw), pitch: Number(pitch) }; });
 const heads = Object.fromEntries((flag("heads", "") || "").split(",").filter(Boolean).map((s) => { const i = s.indexOf("="); return [s.slice(0, i), path.resolve(s.slice(i + 1))]; }));
 const his = flag("his", null);
+const query = flag("query", "");   // more of the page's own switches, as written in the address: donniehair=0 (the hair grade of src/world/lights.ts off), headsCast=1 (the rough heads cast)
+const castRows = (flag("castRows", "") || "").split(",").filter(Boolean).map(Number);   // rows of the head's draw: after each still, from 28 points of each toward the lamp, what stands in the way (in the record)
 const noShadow = process.argv.includes("--noShadow");   // every light that casts a shadow has its shadow turned off before the still (to tell a cast shadow from a shaded row); the record says how many
 const onTop = process.argv.includes("--on-top");   // the turn put on top of what the page gives the head at that frame, in place of the head's whole turn in the room
 if (his && /references\/approved|VR-Poker\//.test(path.resolve(his))) throw new Error("--his must be a copy outside the repo");
@@ -76,7 +78,7 @@ const open = async (file) => {
   });
   let served = 0;
   if (file) await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route) => { served++; return route.fulfill({ status: 200, contentType: "model/gltf-binary", body: fs.readFileSync(file) }); });
-  await page.goto(`http://127.0.0.1:${VITE}/?mode=capture&tier=${tier}&preset=hand.before-draw`, { waitUntil: "domcontentloaded", timeout: 300000 });
+  await page.goto(`http://127.0.0.1:${VITE}/?mode=capture&tier=${tier}&preset=hand.before-draw${query ? "&" + query : ""}`, { waitUntil: "domcontentloaded", timeout: 300000 });
   await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), { timeout: 300000 });
   await page.evaluate(() => window.vrPoker.ready);
   await page.evaluate(async ({ seed }) => { const t = await window.vrPoker.makeTake({ preset: "hand.before-draw", seed }); await window.vrPoker.loadTake(t.text); window.vrPoker.still("room.v1", 33); }, { seed });
@@ -95,10 +97,11 @@ const open = async (file) => {
   }, { centre });
   return { ctx, page, errors, served, stood };
 };
-const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow }) => {
+const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows }) => {
   const T = window.__THREE_REF; const { pivot, head } = window.__HV;
-  let lightsThatCast = null;
-  if (noShadow) { let top = window.__WORLD_ROOT; while (top.parent) top = top.parent; lightsThatCast = 0; top.traverse((o) => { if (o.isLight && o.castShadow) { o.castShadow = false; lightsThatCast++; } }); window.__NOSH = (window.__NOSH || 0) + lightsThatCast; }
+  // The game sets the lamp's castShadow again on every frame it draws (src/world/lights.ts, `lamp.castShadow = live.lamp > 0`), so a plain
+  // `castShadow = false` before the still is undone by the still itself (MEASURED: 0 px changed). The property is PINNED on the light's own object.
+  if (noShadow && !window.__NOSH) { let top = window.__WORLD_ROOT; while (top.parent) top = top.parent; const names = []; top.traverse((o) => { if (o.isLight && o.shadow) { if (o.castShadow) names.push(o.name); Object.defineProperty(o, "castShadow", { get: () => false, set: () => {}, configurable: true }); } }); window.__NOSH = names; }
   const turn = new T.Quaternion().setFromEuler(new T.Euler((v.pitch * Math.PI) / 180, (v.yaw * Math.PI) / 180, 0, "YXZ"));
   if (onTop) pivot.quaternion.copy(turn);
   else {      // the head's whole turn in the room: at 0:0 it faces [-1, 0, 0] level, his left to +z (the faces' owner's numbers for Donnie's seat)
@@ -108,11 +111,56 @@ const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow }) => {
   }
   const url = window.vrPoker.still("eyes", 33);
   window.__WORLD_ROOT.updateMatrixWorld(true);
+  let cast = null;
+  if (castRows.length) {      // from points of the named rows of the head's draw toward the lamp's place as the page has it after the still
+    let top = window.__WORLD_ROOT; while (top.parent) top = top.parent;
+    const lamp = top.getObjectByName("world.light.lamp"); const L = lamp.getWorldPosition(new T.Vector3());
+    let mesh = null; head.traverse((o) => { if (o.isMesh && o.name === "head") mesh = o; });
+    const idx = mesh.geometry.index.array; const at = (i) => mesh.getVertexPosition(i, new T.Vector3()).applyMatrix4(mesh.matrixWorld);
+    const nat = (i) => new T.Vector3().fromBufferAttribute(mesh.geometry.attributes.normal, i).transformDirection(mesh.matrixWorld);
+    const casters = []; const all = []; top.traverse((o) => { if (o.isMesh && o.visible) { let v = true; for (let p = o.parent; p; p = p.parent) if (!p.visible) v = false; if (!v) return; all.push(o); if (o.castShadow) casters.push(o); } });
+    const mats = new Map(); for (const o of all) for (const m of (Array.isArray(o.material) ? o.material : [o.material])) if (m && !mats.has(m)) { mats.set(m, m.side); m.side = T.DoubleSide; }
+    const rc = new T.Raycaster(); const r3 = (x) => +x.toFixed(2);
+    const bary = []; const n = 6; for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) { const a = (i + 0.02) / (n + 0.06), b = (j + 0.02) / (n + 0.06); bary.push([a, b, 1 - a - b]); }
+    cast = { lampPlaceInTheRoomM: L.toArray().map((x) => +x.toFixed(4)), lampCastsNow: lamp.castShadow, lampShadow: { mapPx: lamp.shadow.mapSize.x, bias: lamp.shadow.bias, normalBiasM: lamp.shadow.normalBias, radius: lamp.shadow.radius }, headDrawCasts: mesh.castShadow, headDrawTakesShadow: mesh.receiveShadow,
+      meshesThatCast: casters.length, meshesSeen: all.length, samplesARow: bary.length, rows: {} };
+    const lights = []; top.traverse((o) => { if (!o.isLight) return; const e = { name: o.name, type: o.type, strength: +o.intensity.toFixed(4), colour: o.color ? o.color.toArray().map((x) => +x.toFixed(3)) : null, casts: o.castShadow, placeM: o.getWorldPosition(new T.Vector3()).toArray().map((x) => +x.toFixed(4)) };
+      if (o.isSpotLight) { e.aimM = o.target.getWorldPosition(new T.Vector3()).toArray().map((x) => +x.toFixed(4)); e.coneHalfAngleDeg = +(o.angle * 180 / Math.PI).toFixed(2); e.penumbra = o.penumbra; e.reachM = o.distance; e.decay = o.decay; }
+      if (o.isHemisphereLight) e.groundColour = o.groundColor.toArray().map((x) => +x.toFixed(3));
+      lights.push(e); }); cast.lights = lights;
+    for (const row of castRows) {
+      const [A, B, C] = [0, 1, 2].map((k) => at(idx[3 * row + k])); const [NA, NB, NC] = [0, 1, 2].map((k) => nat(idx[3 * row + k]));
+      const fn = new T.Vector3().crossVectors(B.clone().sub(A), C.clone().sub(A)).normalize(); const mid = A.clone().add(B).add(C).multiplyScalar(1 / 3); const toL = L.clone().sub(mid); const far = toL.length(); toL.normalize();
+      const o_ = { middleInTheRoomM: mid.toArray().map((x) => +x.toFixed(4)), lampAwayM: +far.toFixed(4), facingDotToLamp: +fn.dot(toL).toFixed(3), pointNormalsDotToLamp: [NA, NB, NC].map((v) => +v.dot(toL).toFixed(3)), samplesWithACasterInTheWay: 0, samplesWithTheHeadsOwnDrawInTheWay: 0, casters: {}, headRows: {}, otherMeshesThatDoNotCast: {} };
+      o_.toEachLitLight = {};      // for every spot, point or directional light with strength over 0: is the row's middle inside its cone, and the dot of the row's facing and of its three points' normals with the way to the light
+      top.traverse((o) => { if (!o.isLight || !(o.intensity > 0) || o.isAmbientLight || o.isHemisphereLight) return; const lp = o.getWorldPosition(new T.Vector3());
+        const way = o.isDirectionalLight ? lp.clone().sub(o.target.getWorldPosition(new T.Vector3())).normalize() : lp.clone().sub(mid).normalize(); const e = { strength: +o.intensity.toFixed(4), awayM: +lp.distanceTo(mid).toFixed(4), facingDot: +fn.dot(way).toFixed(3), pointNormalsDot: [NA, NB, NC].map((v) => +v.dot(way).toFixed(3)) };
+        if (o.isSpotLight) { const ax = o.target.getWorldPosition(new T.Vector3()).sub(lp).normalize(); const ang = Math.acos(Math.max(-1, Math.min(1, ax.dot(way.clone().negate())))) * 180 / Math.PI; e.angleOffTheSpotsAxisDeg = +ang.toFixed(2); e.coneHalfAngleDeg = +(o.angle * 180 / Math.PI).toFixed(2); e.insideTheCone = ang < o.angle * 180 / Math.PI; }
+        o_.toEachLitLight[o.name || o.type] = e; });
+      for (const [a, b, c] of bary) {
+        const P0 = A.clone().multiplyScalar(a).addScaledVector(B, b).addScaledVector(C, c); const d = L.clone().sub(P0); const len = d.length(); d.normalize();
+        rc.set(P0.clone().addScaledVector(d, 1e-5), d); rc.near = 0; rc.far = len;
+        let anyCaster = false, anyHead = false;
+        for (const h of rc.intersectObjects(all, false)) {
+          if (h.object === mesh && h.faceIndex === row) continue;
+          const mm = h.distance * 1000; const over = mm * Math.abs(d.dot(fn));
+          const put = (bag, key, extra) => { const e = bag[key] || (bag[key] = { samples: 0, alongTheRayMm: [1e9, 0], overTheRowsPlaneMm: [1e9, 0], ...extra }); if (e._last !== P0) { e.samples++; e._last = P0; } e.alongTheRayMm = [Math.min(e.alongTheRayMm[0], r3(mm)), Math.max(e.alongTheRayMm[1], r3(mm))]; e.overTheRowsPlaneMm = [Math.min(e.overTheRowsPlaneMm[0], r3(over)), Math.max(e.overTheRowsPlaneMm[1], r3(over))]; };
+          if (h.object === mesh) { anyHead = true; put(o_.headRows, String(h.faceIndex), {}); }
+          else if (h.object.castShadow) { anyCaster = true; put(o_.casters, h.object.name || "(no name)", { under: h.object.parent ? h.object.parent.name : null }); }
+          else put(o_.otherMeshesThatDoNotCast, h.object.name || "(no name)", { under: h.object.parent ? h.object.parent.name : null });
+        }
+        if (anyCaster) o_.samplesWithACasterInTheWay++; if (anyHead) o_.samplesWithTheHeadsOwnDrawInTheWay++;
+      }
+      for (const bag of [o_.casters, o_.headRows, o_.otherMeshesThatDoNotCast]) for (const e of Object.values(bag)) delete e._last;
+      cast.rows[row] = o_;
+    }
+    for (const [m, sd] of mats) m.side = sd;
+  }
   const q = head.getWorldQuaternion(new T.Quaternion()); const f = new T.Vector3(0, 0, 1).applyQuaternion(q); const p = pivot.getWorldPosition(new T.Vector3());
-  return { url, lightsWhoseShadowWasTurnedOff: noShadow ? window.__NOSH : null, headsForwardInTheRoom: f.toArray().map((x) => +x.toFixed(4)), centreInTheRoomM: p.toArray().map((x) => +x.toFixed(4)), headUnderThePivot: head.parent === pivot, headLocal: { position: head.position.toArray().map((x) => +x.toFixed(5)), quaternion: head.quaternion.toArray().map((x) => +x.toFixed(5)) } };
-}, { v, onTop, noShadow });
+  return { url, lightsWhoseShadowWasPinnedOff: noShadow ? window.__NOSH : null, cast, headsForwardInTheRoom: f.toArray().map((x) => +x.toFixed(4)), centreInTheRoomM: p.toArray().map((x) => +x.toFixed(4)), headUnderThePivot: head.parent === pivot, headLocal: { position: head.position.toArray().map((x) => +x.toFixed(5)), quaternion: head.quaternion.toArray().map((x) => +x.toFixed(5)) } };
+}, { v, onTop, noShadow, castRows });
 const record = (file, extra) => fs.writeFileSync(file + ".record.json", JSON.stringify({ tool: "pipeline/look/bench/donnie_hair/tools/game_three_views.mjs", checkout: { commit, filesThatDifferFromTheCommit: changes },
-  page: `?mode=capture&tier=${tier}&preset=hand.before-draw, take of seed ${seed}, frame 33, view eyes`, tier, format, camera: { placeM: place, aimM: aim, fovDeg: fov }, centreInTheHeadFileM: centre, lookJsonSha256: sha(path.join(root, "config/look.json")), ...extra }, null, 1) + "\n");
+  shadowsPinnedOff: noShadow, page: `?mode=capture&tier=${tier}&preset=hand.before-draw${query ? "&" + query : ""}, take of seed ${seed}, frame 33, view eyes`, tier, format, camera: { placeM: place, aimM: aim, fovDeg: fov }, centreInTheHeadFileM: centre, lookJsonSha256: sha(path.join(root, "config/look.json")), ...extra }, null, 1) + "\n");
 let code = 0;
 try {
   for (const [name, file] of Object.entries(heads)) {

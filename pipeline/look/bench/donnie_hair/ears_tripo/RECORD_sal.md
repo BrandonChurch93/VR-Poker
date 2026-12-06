@@ -759,3 +759,30 @@ shadow map's texels (seen, not measured). Not done: the lamp's place read from t
 Limits of the reader, MEASURED: Brandon's hair mask has 963,190 px, of which 94,214 go in a 2 px opening (specks over the forehead and thin edges); they are outside the
 Lab mean (mask eroded 4 px) but inside every "of them his hair" count. seat_hair_lab.py now refuses a still whose head file's sha256 is not the record's
 (a renamed trial was read with the wrong file once at 6:21 and counted again). a11 was not drawn at 3x, and not drawn on 20cf7f34's file (the hair is equal by place).
+
+# ROUND 17 (B1503 (3): the switch settled, the cast from row 10148, the hair's grade; written 6:36 AM MT, Dec 6)
+
+Head: Donnie's rough of 900b8e93 (sha256 b6b751c7...), tree /tmp/join 4bd5686b, three 0.185.0, game's shader, seat, 6x (aim 0.698,1.320,0.041, fov 4.8), 1920x1080,
+page ?mode=capture&tier=rough&preset=hand.before-draw, frame 33. Readers: tools/game_three_views.mjs (--noShadow now PINNED, --castRows, --query), tools/stills_differ.py.
+
+1. The switch. src/world/lights.ts sets `lamp.castShadow = live.lamp > 0` on every frame drawn, so my switch of 6:19 was undone by the still itself.
+   Now the property is pinned on the light's object (world.light.lamp, the one light that casts on rough; the record after the still: lampCastsNow false).
+   MEASURED plain against pinned-off, whole frame, rest / toPlayer / toSal: 0 / 0 / 0 px of 2,073,600 differ at all. In the box of row 10148: 5,109 dark px in both.
+   So no shadow of the lamp is drawn on the head in these frames.
+2. Why, MEASURED from the page after the still (proofs/donnie.r17.cast.bound.game6x.rest.record.json): the lamp stands at 0, 1.61, 0 aimed straight down with a cone of
+   38 degrees half angle; row 10148's middle (0.7212, 1.3272, 0.027 in the room) is 68.6 degrees off its axis: outside the cone. On rough the head's own draw casts nothing
+   (src/faces/headcast.ts; headDrawCasts false). The cast, 28 points of the row toward the lamp: 0 with a caster in the way, 0 with the head's own draw in the way
+   (only the lamp's own shade, inside and bulb at 563 to 737 mm, none of which casts). Rows 10144, 10010, 9961 the same: 0 and 0.
+3. What lights the row: the one spot whose cone holds it is world.light.man-top-donnie (strength 6.2, at 0.76, 2.51, 0, the row 6.64 degrees off its axis, cone 16;
+   it casts nothing on rough). The dot of the way to that light with the row's FACING is 0.568; with the NORMALS of its three points 0.11, 0.45, -0.21.
+   Row 10144: facing -0.068; normals -0.382, 0.219, -0.595. Row 9961: 0.232; -0.233, 0.314, 0.243. Row 10010: 0.174; -0.278, -0.304, 0.366.
+   The fill spot of his seat does not hold the row (20.08 degrees off, cone 14); the neon stands behind it (facing -0.608).
+   STATED from these numbers: the dark piece is where the top light's dot with the row's shading normal falls to 0 and under (the row faces the light, its points'
+   normals lean forward of its facing; his surface's normal there is 0.58, 0.52, 0.62 in the head's frame against the points' mean 0.46, 0.16, 0.87).
+   Not shown yet by a still: a trial with those points' normals turned is the next step. My 6:11 line "cast shadow on a sunk row" is WITHDRAWN.
+4. The plum. src/world/lights.ts (lines 518 and 616 at 4bd5686b) scales the light on Donnie's hair by vec3(0.560, 0.715, 1.640) x uDonnieHairGain where the head's
+   local y is over 0.050..0.062 m or z under -0.035..-0.055 m and the colour texel is dark; the page's switch is donniehair=0.
+   MEASURED with it off (rest): 749,756 px change (664,409 by over 8; largest step 39). Hair mean Lab: his 10.27, 9.89, 6.57; with the grade 9.29, 9.23, 1.67
+   (distance 5.04); without 12.03, 14.07, 8.40 (distance 4.89). b: -4.90 with, +1.83 without; a: -0.66 with, +4.18 without; L: -0.98 with, +1.76 without.
+   Blot 74,512 -> 64,535 px. So the blue is this grade, not the skin's grade laid on hair; neither end is within 3 of his.
+   proofs/donnie.r17.hairgrade_off.bound.game6x.rest.json, donnie.r17.hair_lab.hairgrade_off.game6x.rest.json and jpg (his, with, without).
