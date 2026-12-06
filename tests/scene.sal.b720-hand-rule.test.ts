@@ -83,36 +83,10 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     sal?.dispose?.();
   });
 
-  const auditRun = (preset: string, seed: number, maxTicks: number): void => {
-    forgetNoSteps();
-    const n = startNight({ preset, seed, mode: "capture", autoplay: true });
-    const world = n.engine.world;
-
-    const seen = new Map<string, { mv: HandMove; steps: HandSteps | null }>();
-    const lastSig = new Map<string, string>();
-    for (let t = 0; t < maxTicks; t++) {
-      n.engine.step(1);
-      for (const thing of world.things.list) {
-        const d = thing.data;
-        if (!d || d.mvSeat !== "Sal" || typeof d.mvSince !== "number") continue;
-        const sig = `${d.mvKind}|${d.mvSince}|${d.mvActionSince ?? ""}|${d.mvCutAt ?? ""}`;
-        if (lastSig.get(thing.id) === sig) continue;
-        lastSig.set(thing.id, sig);
-        const to: Vec3 = [
-          typeof d.toX === "number" ? d.toX : thing.p[0],
-          typeof d.toY === "number" ? d.toY : thing.p[1],
-          typeof d.toZ === "number" ? d.toZ : thing.p[2],
-        ];
-        const mv = moveOf(thing, to);
-        if (!mv) continue;
-        const key = `${mv.kind}|${mv.thing}|${mv.first}|${mv.actionSince}`;
-        const prev = seen.get(key);
-        if (prev && prev.mv.cutAt === mv.cutAt) continue;
-        seen.set(key, { mv, steps: handStepsOf(mv) });
-      }
-      if ((world.game.view as { nightOver?: boolean }).nightOver) break;
-    }
-
+  const auditMoves = (
+    label: string,
+    seen: ReadonlyMap<string, { mv: HandMove; steps: HandSteps | null }>,
+  ): void => {
     let touchAfterCut = 0;
     let discardNoSteps = 0;
     let unhandedFlightTicks = 0;
@@ -149,11 +123,50 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
       }
     }
 
-    const label = `${preset} seed=${seed}`;
     expect(touchAfterCut, `${label}: touch > cutAt overruns`).toBe(0);
     expect(discardNoSteps, `${label}: discard noSteps`).toBe(0);
     expect(unhandedFlightTicks, `${label}: ticks moving without hand or named toss clip`).toBe(0);
     expect(overStepBarTicks, `${label}: flight ticks > 60 mm`).toBe(0);
+  };
+
+  const stepRange = (
+    n: ReturnType<typeof startNight>,
+    lastSig: Map<string, string>,
+    startTick: number,
+    endTick: number,
+  ): Map<string, { mv: HandMove; steps: HandSteps | null }> => {
+    const world = n.engine.world;
+    const seen = new Map<string, { mv: HandMove; steps: HandSteps | null }>();
+    for (let t = startTick; t < endTick; t++) {
+      n.engine.step(1);
+      for (const thing of world.things.list) {
+        const d = thing.data;
+        if (!d || d.mvSeat !== "Sal" || typeof d.mvSince !== "number") continue;
+        const sig = `${d.mvKind}|${d.mvSince}|${d.mvActionSince ?? ""}|${d.mvCutAt ?? ""}`;
+        if (lastSig.get(thing.id) === sig) continue;
+        lastSig.set(thing.id, sig);
+        const to: Vec3 = [
+          typeof d.toX === "number" ? d.toX : thing.p[0],
+          typeof d.toY === "number" ? d.toY : thing.p[1],
+          typeof d.toZ === "number" ? d.toZ : thing.p[2],
+        ];
+        const mv = moveOf(thing, to);
+        if (!mv) continue;
+        const key = `${mv.kind}|${mv.thing}|${mv.first}|${mv.actionSince}`;
+        const prev = seen.get(key);
+        if (prev && prev.mv.cutAt === mv.cutAt) continue;
+        seen.set(key, { mv, steps: handStepsOf(mv) });
+      }
+      if ((world.game.view as { nightOver?: boolean }).nightOver) break;
+    }
+    return seen;
+  };
+
+  const auditRun = (preset: string, seed: number, maxTicks: number): void => {
+    forgetNoSteps();
+    const n = startNight({ preset, seed, mode: "capture", autoplay: true });
+    const seen = stepRange(n, new Map<string, string>(), 0, maxTicks);
+    auditMoves(`${preset} seed=${seed}`, seen);
   };
 
   it("hand.whole seed 2: 0 touch > cutAt, 0 discard noSteps, 0 unhanded/over-60mm ticks", () => {
@@ -168,9 +181,33 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     auditRun("hand.whole", 9, 10000);
   });
 
-  it("night.first seed 2 (first 35,000 ticks — all 9 move kinds / 10 Sal actions): 0 touch > cutAt, 0 discard noSteps, 0 unhanded/over-60mm ticks", () => {
-    // B1369 (4): cap night.first seed 2 at 35,000 ticks (410 Sal moves covering every kind/action of the full
-    // 66,819-tick night; no longer walks ticks 35,000..66,818) so the test stays <= 20,000 ms alone under the 30 s limit.
-    auditRun("night.first", 2, 35000);
+  // B1378 (3): split night.first seed 2 across two sequential rows (ticks 0..34,999 and 35,000..nightOver)
+  // sharing one engine instance so every tick of the full 66,819-tick night is audited while each row stays
+  // well under 20,000 ms alone under the unchanged 30,000 ms limit.
+  const NIGHT_SPLIT = 35000;
+  let nightFirst2: ReturnType<typeof startNight> | null = null;
+  let nightFirst2Sig = new Map<string, string>();
+  let nightFirst2Ticks = 0;
+
+  it("night.first seed 2 (ticks 0..34,999): 0 touch > cutAt, 0 discard noSteps, 0 unhanded/over-60mm ticks", () => {
+    forgetNoSteps();
+    nightFirst2 = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    nightFirst2Sig = new Map<string, string>();
+    const seen = stepRange(nightFirst2, nightFirst2Sig, 0, NIGHT_SPLIT);
+    nightFirst2Ticks = NIGHT_SPLIT;
+    auditMoves("night.first seed=2 [0..34999]", seen);
+  });
+
+  it("night.first seed 2 (ticks 35,000..nightOver): 0 touch > cutAt, 0 discard noSteps, 0 unhanded/over-60mm ticks", () => {
+    if (!nightFirst2 || nightFirst2Ticks < NIGHT_SPLIT) {
+      forgetNoSteps();
+      nightFirst2 = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+      nightFirst2Sig = new Map<string, string>();
+      for (let t = 0; t < NIGHT_SPLIT; t++) nightFirst2.engine.step(1);
+      nightFirst2Ticks = NIGHT_SPLIT;
+    }
+    const seen = stepRange(nightFirst2, nightFirst2Sig, NIGHT_SPLIT, 70000);
+    expect(seen.size, "night.first seed=2 [35000..nightOver]: moves audited").toBeGreaterThan(0);
+    auditMoves("night.first seed=2 [35000..nightOver]", seen);
   });
 });
