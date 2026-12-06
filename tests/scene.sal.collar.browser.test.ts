@@ -20,6 +20,9 @@ const KNOT_FLOOR_PX: Record<"rough" | "film", number> = {
 // V1 collar median CIELAB at rest (D65): MEASURED in B1626 (5), ceiling in B1656 (5)
 const V1_COLLAR_LAB: readonly [number, number, number] = [82.78, 16.11, 26.12];
 const MAX_COLLAR_LAB_DIST = 6;
+// V1 tie specular bar (B1691 (3) & B1712 (1)): p95 luminance <= 135.2, washed (lum>=115 & sat<0.50) <= 6.0%
+const MAX_TIE_P95_LUM = 135.2;
+const MAX_TIE_WASH_PCT = 6.0;
 
 interface CollarMetrics {
   knotPx: number;
@@ -27,16 +30,24 @@ interface CollarMetrics {
   stripPx: number;
   collarPx: number;
   collarLab: [number, number, number];
+  tieBladePx: number;
+  tieP95Lum: number;
+  tieWashPct: number;
 }
 
 function labDist(a: readonly [number, number, number], b: readonly [number, number, number]): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 }
 
-async function measureFrame(page: { evaluate: <T>(fn: (...args: unknown[]) => T, ...args: unknown[]) => Promise<T> }, dataUrl: string): Promise<CollarMetrics> {
-  return page.evaluate(async (url: unknown) => {
+async function measureFrame(
+  page: { evaluate: <T>(fn: (...args: unknown[]) => T, ...args: unknown[]) => Promise<T> },
+  dataUrl: string,
+  tieYRange: readonly [number, number] = [0.58, 0.83],
+): Promise<CollarMetrics> {
+  return page.evaluate(async (arg: unknown) => {
+    const [url, y0, y1] = arg as [string, number, number];
     const img = new Image();
-    img.src = url as string;
+    img.src = url;
     await new Promise<void>((res, rej) => {
       img.onload = () => res();
       img.onerror = () => rej(new Error("still decode failed"));
@@ -112,12 +123,35 @@ async function measureFrame(page: { evaluate: <T>(fn: (...args: unknown[]) => T,
     const a = 500 * (f(X) - f(Y));
     const bLab = 200 * (f(Y) - f(Z));
 
-    return { knotPx, wedgePx, stripPx, collarPx: rs.length, collarLab: [L, a, bLab] };
-  }, dataUrl);
+    // Tie knot + blade specular box: x=[0.39..0.47], y=[y0..y1] per pose, excluding cream collar and dark vest/jacket
+    const lums: number[] = [];
+    let washN = 0;
+    for (let y = Math.floor(height * y0); y < Math.floor(height * y1); y++) {
+      for (let x = Math.floor(width * 0.39); x < Math.floor(width * 0.47); x++) {
+        const i = (y * width + x) * 4;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const isCream = g >= 135 && g - b >= 25;
+        const isDark = r < 38 && g < 32 && b < 38;
+        if (isCream || isDark || r <= g + 25) continue;
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        const mx = Math.max(r, g, b);
+        const mn = Math.min(r, g, b);
+        const sat = mx > 0 ? (mx - mn) / mx : 0;
+        lums.push(lum);
+        if (lum >= 115 && sat < 0.50) washN++;
+      }
+    }
+    lums.sort((u, v) => u - v);
+    const tieP95Lum = lums.length > 0 ? lums[Math.min(lums.length - 1, Math.floor(lums.length * 0.95))]! : 0;
+    const tieWashPct = lums.length > 0 ? (100 * washN) / lums.length : 0;
+
+    return { knotPx, wedgePx, stripPx, collarPx: rs.length, collarLab: [L, a, bLab], tieBladePx: lums.length, tieP95Lum, tieWashPct };
+  }, [dataUrl, tieYRange[0], tieYRange[1]]);
 }
 
-describe("B1626 (3) & B1656 (5): Sal collar rendered pixels and CIELAB colour at rest and tick 124 on both tiers", () => {
+describe("B1626 (3), B1656 (5) & B1712 (1): Sal collar pixels, CIELAB colour, and film tie specular bar", () => {
   const restLab: Partial<Record<"rough" | "film", [number, number, number]>> = {};
+  let filmTieSpec: { rest: { p95Lum: number; washPct: number }; t58: { p95Lum: number; washPct: number } } | undefined;
 
   for (const tier of ["rough", "film"] as const) {
     it(`${tier}: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124`, async () => {
@@ -134,18 +168,31 @@ describe("B1626 (3) & B1656 (5): Sal collar rendered pixels and CIELAB colour at
           w.vrPoker.setCamera(eye, aim, fov);
           return w.vrPoker.still("eyes");
         }, [EYE, AIM, FOV]);
-        const rest = await measureFrame(page, restUrl);
+        const rest = await measureFrame(page, restUrl, [0.58, 0.83]);
         restLab[tier] = rest.collarLab;
+
+        const t58Url = await page.evaluate(() => {
+          const w = window as unknown as { vrPoker: { step: (n: number) => void; still: (s: string) => string } };
+          w.vrPoker.step(58);
+          return w.vrPoker.still("eyes");
+        });
+        const t58 = await measureFrame(page, t58Url, [0.40, 0.72]);
+        if (tier === "film") {
+          filmTieSpec = {
+            rest: { p95Lum: rest.tieP95Lum, washPct: rest.tieWashPct },
+            t58: { p95Lum: t58.tieP95Lum, washPct: t58.tieWashPct },
+          };
+        }
 
         const t124Url = await page.evaluate(() => {
           const w = window as unknown as { vrPoker: { step: (n: number) => void; still: (s: string) => string } };
-          w.vrPoker.step(124);
+          w.vrPoker.step(66);
           return w.vrPoker.still("eyes");
         });
         const t124 = await measureFrame(page, t124Url);
 
         console.log(
-          `MEASURED B1626 ${tier} pixels: rest(knot=${rest.knotPx}, wedge=${rest.wedgePx}, strip=${rest.stripPx}, collarPx=${rest.collarPx}, Lab=[${rest.collarLab.map((v) => v.toFixed(2)).join(", ")}]) t124(knot=${t124.knotPx}, wedge=${t124.wedgePx}, strip=${t124.stripPx})`,
+          `MEASURED B1626 ${tier} pixels: rest(knot=${rest.knotPx}, wedge=${rest.wedgePx}, strip=${rest.stripPx}, collarPx=${rest.collarPx}, Lab=[${rest.collarLab.map((v) => v.toFixed(2)).join(", ")}]) t58(tieP95=${t58.tieP95Lum.toFixed(1)}, wash=${t58.tieWashPct.toFixed(1)}%) t124(knot=${t124.knotPx}, wedge=${t124.wedgePx}, strip=${t124.stripPx})`,
         );
 
         expect(rest.knotPx).toBeGreaterThanOrEqual(KNOT_FLOOR_PX[tier]);
@@ -173,5 +220,16 @@ describe("B1626 (3) & B1656 (5): Sal collar rendered pixels and CIELAB colour at
     expect(dRoughV1).toBeLessThanOrEqual(MAX_COLLAR_LAB_DIST);
     expect(dFilmV1).toBeLessThanOrEqual(MAX_COLLAR_LAB_DIST);
     expect(dTiers).toBeLessThanOrEqual(MAX_COLLAR_LAB_DIST);
+  });
+
+  it("B1712 (1): film tie blade lies within V1 specular bar (p95Lum <= 135.2, washPct <= 6.0%) at rest and tick 58", () => {
+    expect(filmTieSpec).toBeDefined();
+    console.log(
+      `MEASURED B1712(1) film tie specular: rest(p95Lum=${filmTieSpec!.rest.p95Lum.toFixed(1)}, wash=${filmTieSpec!.rest.washPct.toFixed(1)}%) t58(p95Lum=${filmTieSpec!.t58.p95Lum.toFixed(1)}, wash=${filmTieSpec!.t58.washPct.toFixed(1)}%)`,
+    );
+    expect(filmTieSpec!.rest.p95Lum).toBeLessThanOrEqual(MAX_TIE_P95_LUM);
+    expect(filmTieSpec!.rest.washPct).toBeLessThanOrEqual(MAX_TIE_WASH_PCT);
+    expect(filmTieSpec!.t58.p95Lum).toBeLessThanOrEqual(MAX_TIE_P95_LUM);
+    expect(filmTieSpec!.t58.washPct).toBeLessThanOrEqual(MAX_TIE_WASH_PCT);
   });
 });
