@@ -158,4 +158,4 @@ def main():
     json.dump(R, open(out, 'w'), indent=1)
     print(json.dumps(dict(tier=meta['tier'], above=T['aboveM'], taken=T['trianglesTaken'], read=takenRead, loop=R['lowerLoop'], laugh=R['totals']['laughFrames'], stills=R['totals']['stillsPoses'])))
     for r in other: print('  ', r)
-main()
+if __name__ == '__main__': main()
