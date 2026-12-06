@@ -196,6 +196,45 @@ export const loudestIn = (samples, rate, a, b, n = TIMING) => {
   return { at: best.at, dbUnderPeak: Math.round(20 * Math.log10(top / best.m) * 10) / 10 };
 };
 
+/**
+ * The start of a row's first word, set by the lead's ruling for the rows he named and for no other (B1082 (2): a
+ * row joins a named list by his word alone). The lead's ruling B1420 (2) and (3), Dec 6, 2026, 3:23 AM MT:
+ * "H1.12: the first word's start moves from 1.202 s to 0.96 s, where the service's letter times and medium.en on
+ * the whole file agree; the sound before it (0 to about 0.76 s) stays a sound outside the words with its own
+ * shape." "C11.14: both tools write 0 to 0.942 s as one word, so the stretch is taken as the first sound of Okay
+ * drawn out: the word's start moves to 0 s, for the mouth and the caption alike."
+ * `at` is the start he ruled, in seconds from the file's start. A word never starts before the file's first
+ * sounding slice (MEASURED), so C11.14's start is that slice, 0.03 s, and not 0 s. Only the first letter of the
+ * first word moves: it starts earlier and ends where it ended; no other letter and no other word moves.
+ * What the tools wrote is STATED by tools and heard by nobody: pipeline/sound/reports/outside-words.md.
+ */
+export const FIRST_WORD_START = {
+  rows: {
+    "H1.12": { at: 0.96, rule: "the lead's ruling B1420 (2), Dec 6, 2026, 3:23 AM MT: the first word's start moves from 1.202 s to 0.96 s, where the service's letter times and medium.en on the whole file agree; the sound before it stays a sound outside the words" },
+    "C11.14": { at: 0, rule: "the lead's ruling B1420 (3), Dec 6, 2026, 3:23 AM MT: both tools write 0 to 0.942 s as one word, so the stretch is taken as the first sound of Okay drawn out: the word's start moves to 0 s, for the mouth and the caption alike" },
+  },
+  unknown: "how the row sounds stays UNKNOWN to the build: the tools' writings are STATED by tools and heard by nobody",
+};
+
+/** The start the lead ruled for this row's first word, or null. Pure. */
+export const ruledFirstWordStart = (id) => FIRST_WORD_START.rows[id] ?? null;
+
+/**
+ * A row's letters with the first word starting where the lead ruled (`ruled.at`, never before `sound.from`).
+ * Pure. Returns { characters, firstWordStart: { from, to, asked, rule } }, or null when there is nothing to move
+ * (no letter, the first word starts there already, or the ruled start is not before the first letter's end).
+ */
+export const withFirstWordStart = (characters, sound, ruled) => {
+  if (!ruled || !characters?.length) return null;
+  const i = characters.findIndex((ch) => /[\p{L}\p{N}]/u.test(ch.c));
+  if (i < 0) return null;
+  const from = characters[i].start;
+  const to = r3(Math.max(ruled.at, sound?.from ?? 0));
+  if (Math.abs(to - from) < EPS || !(to < characters[i].end)) return null;
+  const moved = characters.map((ch, k) => (k < i ? { ...ch, start: Math.min(ch.start, to), end: to } : k === i ? { ...ch, start: to } : ch));
+  return { characters: moved, firstWordStart: { from: r3(from), to, asked: ruled.at, rule: ruled.rule } };
+};
+
 /** The words of a file's timing data: each run of characters between spaces that holds a letter, from its first letter to its last. Pure. */
 export const wordsOfTiming = (characters) => {
   const out = [];
