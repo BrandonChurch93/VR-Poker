@@ -81,6 +81,12 @@ export interface NightEnded extends Base {
   readonly reason: NightEndReason;
   readonly handsPlayed: number;
   readonly playerDollars: number;
+  /**
+   * B1379 (2). The dollars given back to the player at this night's end, all of them: the prices the shop held for
+   * things not yet handed over (Game.shopHolds). `playerDollars` has them in it. On a leave it is the amount
+   * `player_left` said. Left out where nothing was given back.
+   */
+  readonly givenBack?: number;
 }
 
 export interface PlayerLeft extends Base {
@@ -88,6 +94,11 @@ export interface PlayerLeft extends Base {
   readonly dollars: number;
   /** True when he left in the middle of a hand: his cards were folded and the pot stays in the middle. */
   readonly midHand: boolean;
+  /**
+   * B1379 (2). The dollars given back to him inside the leave, before this was said: the prices the shop held for
+   * things not yet handed over (Game.shopHolds). `dollars` has them in it. Left out where nothing was given back.
+   */
+  readonly givenBack?: number;
 }
 
 // ---- a hand: ante and deal ----

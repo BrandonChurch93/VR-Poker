@@ -555,11 +555,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         }
       }
 
-      // What the shop gave back at the night's end (B1345, 2) is not in the game's count: it is added to the wallet
-      // just read from the view. After the happenings, so that a night begun on this tick has emptied the list first.
-      if (world.game.view) {
-        engine.wallet.looseStacks = sanitizeWalletCount(engine.wallet.looseStacks + engine.givenBackStacks(), 0);
-      }
+      // What the shop held at the night's end is given back by the game itself (B1379, 1: world.shop.held,
+      // Game.shopHolds): it is in the view's count just read, and nothing is added here.
 
       // Settle any pending `taking_payment` order against this tick's `game.happenings` BEFORE
       // processing new shop presses so `netAvailableDollars` never double-deducts an order

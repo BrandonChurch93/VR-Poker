@@ -181,6 +181,12 @@ export class Game {
   private deals = 0;
   private pot = 0;
   private house = 0;
+  /** B1379 (1). The stacks the shop holds for things paid for and not yet handed over, as last told (shopHolds) and what the house took since. */
+  private held = 0;
+  /** True once a shop has told what it holds. A game played with no shop gives nothing back. */
+  private heldTold = false;
+  /** The stacks given back at this night's end. */
+  private givenBackStacks = 0;
   private topUpStacksTonight = 0;
   private deck: Card[] = [];
   private round: Round | null = null;
@@ -332,6 +338,29 @@ export class Game {
     const counted = this.playerDoes(input);
     this.afterStep();
     return counted;
+  }
+
+  /**
+   * B1379 (1). What the shop holds: the prices taken for things not yet handed over, in stacks (world.shop.held,
+   * told by src/game/system.ts before every step). When the night ends, by a leave or any other way, the game
+   * gives these stacks back to the player's seat out of the house (giveBackHeld). A number that is no count of
+   * stacks is taken as nothing held. Told after the night's end, it moves nothing: the giving back is only inside
+   * the leave and inside the night's end, and neither comes twice.
+   */
+  shopHolds(stacks: number): void {
+    this.heldTold = true;
+    this.held = Number.isInteger(stacks) && stacks > 0 ? stacks : 0;
+  }
+
+  /** The night ends: what the shop holds is the player's again, once. Never more than the house took. */
+  private giveBackHeld(): number {
+    const back = Math.min(this.held, this.house);
+    this.held = 0;
+    if (back <= 0) return 0;
+    this.seats.You.stacks += back;
+    this.house -= back;
+    this.givenBackStacks += back;
+    return back;
   }
 
   /** The player kept the keys for the whole of game.keysHoldSeconds: Sal says good night. The driver times it. */
@@ -899,6 +928,8 @@ export class Game {
   }
 
   private finishNight(reason: NightEndReason): void {
+    // B1379 (1): inside every end of the night, before night_ended is said. After a leave nothing is left to give.
+    this.giveBackHeld();
     this.nightOver = true;
     this.endReason = reason;
     this.turn = null;
@@ -912,7 +943,13 @@ export class Game {
     this.stage = "over";
     this.nightEndedSaid = true;
     this.next = null;
-    this.emit({ kind: "night_ended", reason: this.endReason!, handsPlayed: this.handsPlayed, playerDollars: this.dollars(this.seats.You.stacks) });
+    this.emit({
+      kind: "night_ended",
+      reason: this.endReason!,
+      handsPlayed: this.handsPlayed,
+      playerDollars: this.dollars(this.seats.You.stacks),
+      ...(this.givenBackStacks > 0 ? { givenBack: this.dollars(this.givenBackStacks) } : {}),
+    });
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -1110,7 +1147,9 @@ export class Game {
       you.bluffing = false;
     }
     this.pastLine = 0;
-    this.emit({ kind: "player_left", dollars: this.dollars(you.stacks), midHand });
+    // B1379 (1): inside the leave, before player_left is said, so that the money he leaves with has it.
+    const back = this.giveBackHeld();
+    this.emit({ kind: "player_left", dollars: this.dollars(you.stacks), midHand, ...(back > 0 ? { givenBack: this.dollars(back) } : {}) });
     this.updateTells();
     this.finishNight("left");
   }
@@ -1121,8 +1160,11 @@ export class Game {
     // A roll is broken first, while the money is still his, so that every happening leaves the count whole.
     this.breakRolls(input.stacks);
     you.stacks -= input.stacks;
-    if (input.to === "house") this.house += input.stacks;
-    else this.seats[input.to].stacks += input.stacks;
+    if (input.to === "house") {
+      this.house += input.stacks;
+      // A price the house takes after the shop last told is held too: its thing cannot have been handed over yet.
+      if (this.heldTold) this.held += input.stacks;
+    } else this.seats[input.to].stacks += input.stacks;
     this.emit({ kind: "money_spent", to: input.to, stacks: input.stacks, dollars: this.dollars(input.stacks), what: input.what });
     if (you.stacks > 0) return true;
     // Money that runs out by spending is the same as money lost at cards (kit/13-SHOP.md, section 2).
