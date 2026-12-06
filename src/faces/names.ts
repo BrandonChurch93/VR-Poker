@@ -30,6 +30,20 @@ export const isMouthShape = (name: string, man?: string, c: ShowcaseConfig = def
 export const isEyeLook = (name: string): boolean => name.startsWith("eyeLook");
 export const isBlink = (name: string): boolean => name === "eyeBlinkLeft" || name === "eyeBlinkRight";
 
+/**
+ * A shape's weight as it is laid on a head's skin (lead's ruling B1583 (2)): under a blink the lids let go of the
+ * look. A look's shape (eyeLookUp, Down, In, Out of an eye) weighs (1 minus that eye's blink), the blink counted as a
+ * share of the weight at which the head's lids meet (`shutAt`), so at a full blink the lids stand where eyeBlink
+ * alone puts them, for any look. With no blink, and for every other shape, the weight is the face's own.
+ */
+export const lookUnderBlink = (name: string, shapes: Readonly<Record<string, number>>, shutAt: { left: number; right: number }): number => {
+  const v = shapes[name] ?? 0;
+  if (v === 0 || !isEyeLook(name)) return v;
+  const left = name.endsWith("Left");
+  const blink = (shapes[left ? "eyeBlinkLeft" : "eyeBlinkRight"] ?? 0) / (left ? shutAt.left : shutAt.right);
+  return blink <= 0 ? v : blink >= 1 ? 0 : v * (1 - blink);
+};
+
 /** Every shape of a man at 0. */
 export const emptyShapes = (man: string, c: ShowcaseConfig = defaultConfig): Record<string, number> => {
   const out: Record<string, number> = {};

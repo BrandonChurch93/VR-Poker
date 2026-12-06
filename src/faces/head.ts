@@ -7,7 +7,7 @@ import type { Tier } from "../core/config";
 import type { ManName } from "../game/events";
 import { roughHeadCastsNone } from "./headcast";
 import { HEAD_NUMBERS_STATED } from "./live";
-import { OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
+import { OWN_THING, PARTS, headNumbersOf, lookUnderBlink, rideMOf, rideOf } from "./names";
 import type { Face, HeadNumbers } from "./types";
 
 export interface Head {
@@ -90,11 +90,23 @@ export const loadHead = async (options: { man: ManName; tier: Tier; url: string 
 const turn = new THREE.Quaternion();
 const euler = new THREE.Euler(0, 0, 0, "YXZ");
 
-/** Puts a Face on a Head: sets every shape the head carries and turns the two eyeballs. Changes nothing else. */
+/** True when `o` is `under` or hangs below it. */
+const hangsUnder = (o: THREE.Object3D, under: THREE.Object3D | null): boolean => {
+  for (let p: THREE.Object3D | null = o; under && p; p = p.parent) if (p === under) return true;
+  return false;
+};
+
+/**
+ * Puts a Face on a Head: sets every shape the head carries and turns the two eyeballs. Changes nothing else.
+ * Under a blink the skin's lids let go of the look (`lookUnderBlink`, B1583 (2)): a mesh with shapes that is not an
+ * eyeball is skin. An eyeball that is a piece of its own keeps its look whole: its turn below, and any shape on it.
+ * Where the eyeballs are not a piece of their own they are skin, and the whole look weighs the same.
+ */
 export const applyFace = (head: Head, face: Face): void => {
   for (const { mesh, at } of head.skins) {
     const values = mesh.morphTargetInfluences!;
-    for (const name in at) values[at[name]!] = face.shapes[name] ?? 0;
+    const ball = hangsUnder(mesh, head.eyes.left) || hangsUnder(mesh, head.eyes.right);
+    for (const name in at) values[at[name]!] = ball ? (face.shapes[name] ?? 0) : lookUnderBlink(name, face.shapes, head.numbers.blinkShutAt);
   }
   if (head.missing.length === 0) {
     for (const name in face.shapes) if (face.shapes[name]! > 0 && !head.names.includes(name) && !head.missing.includes(name)) head.missing.push(name);
