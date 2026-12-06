@@ -37,24 +37,35 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 960, height: 960 } }); const page = await ctx.newPage();
   const errors = []; page.on("pageerror", (e) => errors.push(String(e).slice(0, 300))); let served = 0;
   if (head) await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route) => { served++; return route.fulfill({ status: 200, contentType: "model/gltf-binary", body: fs.readFileSync(head) }); });
+  // only with the seat's flags: the page's own src/world/lights.ts is served with one line added that names the scene's root on window, so the
+  // eye shapes and the balls' turn the page had set can be READ after the still (nothing is set; the light's closeup is served untouched)
+  if (!hisOwn) await page.route("**/src/world/lights.ts*", async (route) => {
+    const resp = await route.fetch();
+    const body = (await resp.text()).replace("while (rootObj.parent) rootObj = rootObj.parent;", "while (rootObj.parent) rootObj = rootObj.parent; window.__WORLD_ROOT = rootObj; window.__THREE_REF = THREE;");
+    return route.fulfill({ response: resp, body });
+  });
   const url = `?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=${PX[0]}&h=${PX[1]}`;
   await page.goto(`http://127.0.0.1:${VITE}/${url}`, { waitUntil: "domcontentloaded", timeout: 300000 });
   await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: 600000 });
   await page.evaluate(() => window.vrPoker.ready);
-  const { data, eyeShapes } = await page.evaluate(({ PLACE, AIM, FOV, LOOK }) => {
+  const { data, eyeShapes, ballsTurnDeg, lights } = await page.evaluate(({ PLACE, AIM, FOV, LOOK }) => {
     const api = window.vrPoker, w = api.state(); w.tick = 1260; w.talk.speaking.length = 0; const m = w.men.Donnie; m.lineId = m.lastLineId = null; m.lineSince = m.lineUntil = 0;
     m.action = "idle"; m.actionSince = m.actionUntil = 0; m.temper = 0; m.tells = [];
     m.lookPoint = m.lookFromPoint = m.lookFromEyes = m.lookFromShoulders = m.lookFromStand = LOOK; m.lookSince = 1080;
     api.setCamera(PLACE, AIM, FOV); const data = api.still("eyes"); const eyeShapes = {};
     const mount = window.__WORLD_ROOT && window.__WORLD_ROOT.getObjectByName("donnie_head_mount");
     if (mount) mount.traverse((o) => { if (o.isMesh && o.morphTargetDictionary) for (const [k, i] of Object.entries(o.morphTargetDictionary)) if (k.startsWith("eye") && o.morphTargetInfluences[i]) eyeShapes[k] = +o.morphTargetInfluences[i].toFixed(4); });
-    return { data, eyeShapes: mount ? eyeShapes : null };
+    const ballsTurnDeg = {}; const T = window.__THREE_REF;
+    if (mount && T) for (const n of ["eyeball_L", "eyeball_R"]) { const b = mount.getObjectByName(n); if (b) { const e = new T.Euler().setFromQuaternion(b.quaternion, "YXZ"); ballsTurnDeg[n] = { downInTheNodesOwnAxes: +((e.x * 180) / Math.PI).toFixed(2), toHisLeft: +((e.y * 180) / Math.PI).toFixed(2) }; } }
+    const lights = []; const root = window.__WORLD_ROOT;
+    if (root && T) { root.updateMatrixWorld(true); root.traverse((o) => { if (o.isLight) { const p = o.getWorldPosition(new T.Vector3()); lights.push({ kind: o.type, name: o.name, strength: +o.intensity.toFixed(4), colour: "#" + o.color.getHexString(), placeM: p.toArray().map((v) => +v.toFixed(3)), castsShadow: !!o.castShadow, seen: o.visible }); } }); }
+    return { data, eyeShapes: mount ? eyeShapes : null, ballsTurnDeg: mount ? ballsTurnDeg : null, lights: root ? lights : null };
   }, { PLACE, AIM, FOV, LOOK });
   fs.writeFileSync(out, Buffer.from(data.split(",")[1], "base64"));
   const own = path.join(root, `public/assets/men/donnie-head.${tier}.glb`);
-  fs.writeFileSync(out + ".record.json", JSON.stringify({ tool: "pipeline/heads/donnie/tripo/ring_still.mjs", checkout: { commit: git("rev-parse HEAD"), filesThatDifferFromTheCommit: git("status --porcelain").split("\n").filter(Boolean).length },
+  fs.writeFileSync(out + ".record.json", JSON.stringify({ tool: "pipeline/heads/donnie/tripo/ring_still.mjs", checkout: { commit: git("rev-parse HEAD"), parents: git("rev-list --parents -n 1 HEAD").split(" ").slice(1), filesThatDifferFromTheCommit: git("status --porcelain").split("\n").filter(Boolean).length },
     page: url, tier, head: head ? { file: head, sha256: sha(head), timesAsked: served } : { file: own, sha256: sha(own), is: "the checkout's own" },
     lookJsonSha256: sha(path.join(root, "config/look.json")), camera: { placeM: PLACE, aimM: AIM, fovDeg: FOV }, px: PX, state: `tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [${LOOK}] since 1080; still of view eyes`,
-    angle: hisOwn ? "the upright angle 6.0 degrees from the light's builder's place (not the seat's 3x or 6x)" : `the upright angle ${FOV} degrees from the place given`, eyeShapes: "the page's own at that state", eyeShapesThePageHadSetAtTheStill: eyeShapes, pageErrors: errors, pngSha256: sha(out) }, null, 1));
+    angle: hisOwn ? "the upright angle 6.0 degrees from the light's builder's place (not the seat's 3x or 6x)" : `the upright angle ${FOV} degrees from the place given`, eyeShapes: "the page's own at that state", eyeShapesThePageHadSetAtTheStill: eyeShapes, ballsTurnAtTheStillDeg: ballsTurnDeg, lights: lights ?? undefined, face: hisOwn ? undefined : { name: "rest, the look held on the place given", shapes: {} }, pageErrors: errors, pngSha256: sha(out) }, null, 1));
   console.log(JSON.stringify({ out, errors: errors.length, served }));
 } finally { await browser.close(); stop(); }
