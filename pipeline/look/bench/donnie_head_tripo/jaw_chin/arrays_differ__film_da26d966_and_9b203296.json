@@ -1,0 +1,50 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/arrays_differ.py",
+ "a": {
+  "file": "/tmp/jaw/old.film.glb",
+  "sha256": "da26d9667f9d7163d0bee290e094123285136450aa6f758efb6580b1d579d694"
+ },
+ "b": {
+  "file": "donnie-head.film.glb",
+  "sha256": "9b2032968b366fe55f4a36a2275ccd22049baa1923c74b3d030df2fbaf4427fb"
+ },
+ "draws": {
+  "eyeball_L": {
+   "arraysRead": 4,
+   "arraysThatDiffer": []
+  },
+  "eyeball_R": {
+   "arraysRead": 4,
+   "arraysThatDiffer": []
+  },
+  "gums": {
+   "arraysRead": 22,
+   "arraysThatDiffer": []
+  },
+  "hair": {
+   "arraysRead": 5,
+   "arraysThatDiffer": []
+  },
+  "head": {
+   "arraysRead": 72,
+   "arraysThatDiffer": [
+    "jawOpen.POSITION"
+   ]
+  },
+  "teeth_lower": {
+   "arraysRead": 22,
+   "arraysThatDiffer": []
+  },
+  "teeth_upper": {
+   "arraysRead": 4,
+   "arraysThatDiffer": []
+  }
+ },
+ "picturesThatDiffer": [],
+ "picturesRead": [
+  "donnie_clay_face-colour.film",
+  "donnie_clay_face-normal.film",
+  "donnie_clay_hair-colour.film",
+  "donnie_clay_hair-normal.film"
+ ]
+}
