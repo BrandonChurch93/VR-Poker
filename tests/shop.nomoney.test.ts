@@ -190,11 +190,13 @@ describe("the ten orders that left for want of dollars, by their seeds: the plat
     }, 60_000);
   }
 
-  it(`seed 93 of the thirteen nights: the lighter pressed on 26,131 is taken off by the guard on 30,347: the plate says TABLE'S FULL on that tick and for ${PLATE_TICKS} ticks, then BUY, and never NO MONEY`, () => {
+  // Until the lead's ruling B1650 (4) the guard took it off on tick 30,347, 1,275 ticks sooner: an order's clock no
+  // longer runs on the ticks of a level-1 line or a deal, for it or for the orders before it.
+  it(`seed 93 of the thirteen nights: the lighter pressed on 26,131 is taken off by the guard on 31,622: the plate says TABLE'S FULL on that tick and for ${PLATE_TICKS} ticks, then BUY, and never NO MONEY`, () => {
     expect(said, "list read").toMatch(/THE LIST READ/);
-    const got = playNight(93, false, 30347 + PLATE_TICKS + 2);
+    const got = playNight(93, false, 31622 + PLATE_TICKS + 2);
     console.log(`MEASURED seed 93 of the thirteen nights, the orders that left unserved: ${got.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}, events ${o.events.join(",") || "none"}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}; the engine's plate apart on ${o.apart} ticks`).join(" | ")}`);
-    expect(got.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by }))).toEqual([{ item: "lighter", pressed: 26131, left: 30347, dollars: 0, price: 10, by: "guard" }]);
+    expect(got.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by }))).toEqual([{ item: "lighter", pressed: 26131, left: 31622, dollars: 0, price: 10, by: "guard" }]);
     expect(got[0].events, "no event of the shop's on that tick").toEqual([]);
     expect([got[0].word, got[0].ticksSaid, got[0].after]).toEqual(["TABLE'S FULL", PLATE_TICKS, "BUY"]);
     expect(got[0].apart).toBe(0);

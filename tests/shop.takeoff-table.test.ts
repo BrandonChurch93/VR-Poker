@@ -43,6 +43,7 @@ import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
 import type { ShopEngine } from "../src/shop/engine";
 import { TAKE_OFF } from "../src/shop/takeoff";
 import { readTheList } from "../src/sound/testing/listread";
+import { readStands } from "./shop.stand-helper";
 
 const EVERY = 300;
 const FIRST = 30;
@@ -86,10 +87,12 @@ const playNight = (seed: number) => {
     },
   });
   const orders = new Map<string, Row>();
+  const stands = readStands(shop);
   let tick = 0;
   while (tick < NIGHT_BOUND && !world.game.over) {
     night.engine.step(1);
     tick = world.tick - night.startTick;
+    stands.after(tick);
     for (const o of shop.buying.queue) {
       let row = orders.get(o.orderId);
       if (!row) { row = { orderId: o.orderId, item: o.itemId, from: tick, lastPhase: o.phase, left: null, served: false, byGuard: false }; orders.set(o.orderId, row); }
@@ -104,7 +107,7 @@ const playNight = (seed: number) => {
   }
   const byGuard = new Set(shop.fullOrders.map((f) => String(f.orderId)));
   for (const row of orders.values()) row.byGuard = byGuard.has(row.orderId);
-  return { tick, over: world.game.over, orders: [...orders.values()], asked, askedStill: shop.mayTakeOff, log: shop.takeOffLog, startTick: night.startTick };
+  return { tick, over: world.game.over, orders: [...orders.values()], asked, askedStill: shop.mayTakeOff, log: shop.takeOffLog, startTick: night.startTick, stand: stands.say(`seed ${seed}'s night, the head looking round, the table's own mayTakeOff (tests/shop.takeoff-table.test.ts)`) };
 };
 
 // ---- the five rows of a full room, on the table's own answer (B1454, 1) ----
@@ -700,9 +703,11 @@ describe("the still-head night of seed 1 on the table's own answer (B1454, 1), t
     const first = new Map<string, number>();
     const served = new Set<string>();
     let longestFirst = 0; let longestWas = ""; let most = 0;
+    const stands = readStands(shop);
     while (!world.game.over && world.tick - night.startTick < 400_000) {
       night.engine.step(1);
       const tick = world.tick - night.startTick;
+      stands.after(tick);
       const standing = world.things.list.filter(isBought).length;
       most = Math.max(most, standing);
       expect(standing, `tick ${tick}: bought things in the room`).toBeLessThanOrEqual(SHOP_CAP.things);
@@ -716,6 +721,7 @@ describe("the still-head night of seed 1 on the table's own answer (B1454, 1), t
       for (const b of world.shop.bought) served.add(b.uid);
     }
     const ticks = world.tick - night.startTick;
+    console.log(stands.say("the still-head night of seed 1, the whole menu round and round, the table's own mayTakeOff (tests/shop.takeoff-table.test.ts)"));
     const named = shop.takeOffLog.filter((l) => l.did === "named").length;
     const done = shop.takeOffLog.filter((l) => l.did === "done").length;
     const other = shop.takeOffLog.filter((l) => l.did !== "named" && l.did !== "done").map((l) => `${l.did} ${l.thing} tick ${l.tick - night.startTick}`);
@@ -742,7 +748,8 @@ describe("the ten nights, the head looking round, the table's own mayTakeOff (B1
       expect(said, "list read").toMatch(/THE LIST READ/);
       const own = (tableScene as { mayTakeOff?: unknown }).mayTakeOff;
       expect(typeof own, "src/scenes/table exports mayTakeOff").toBe("function");
-      const { tick, over, orders, asked, askedStill, log, startTick } = playNight(seed);
+      const { tick, over, orders, asked, askedStill, log, startTick, stand } = playNight(seed);
+      console.log(stand);
       // (a)
       expect(asked === own && askedStill === own, "the engine asks the table's own mayTakeOff, at the night's start and at its end").toBe(true);
       // (b)

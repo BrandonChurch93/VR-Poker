@@ -14,6 +14,7 @@ import { SHOP_CAP, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS } from "../s
 import { SHOP_ITEMS, secondsToTicks, type ShopItemId } from "../src/shop/catalog";
 import { plateFromWorld } from "../src/shop/plate";
 import { readTheList } from "../src/sound/testing/listread";
+import { readStands } from "./shop.stand-helper";
 
 /** 30 s of ticks: written out, so that this file fails by its counts on a commit that has no guard. */
 const LIMIT = 1_800;
@@ -26,7 +27,7 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
     expect(secondsToTicks(SHOP_FULL_PLATE_SECONDS, config)).toBe(FULL);
   });
 
-  it(`the still-head night of seed 1, the whole menu round and round, through the game's own spend: no order is first in line, "queued" or "waiting", over ${LIMIT} ticks (B993, 3: an order's clock does not run while it stands behind an earlier one), the card's dollars are the game's less the orders not yet paid for on every tick, and every thing's plate says what its order does on every tick`, async () => {
+  it(`the still-head night of seed 1, the whole menu round and round, through the game's own spend: no order is first in line with Sal free to serve it, "queued" or "waiting", over ${LIMIT} ticks (B993, 3: an order's clock does not run while it stands behind an earlier one; B1650, 4: nor while a level-1 line is said or Sal deals), the card's dollars are the game's less the orders not yet paid for on every tick, and every thing's plate says what its order does on every tick`, async () => {
     const read = await readTheList();
     console.log(`list read: ${read.said}`);
     const seed = 1;
@@ -49,7 +50,13 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
       },
     });
     // Counted by this test, an order by its orderId (its uid goes to a later order once it is dropped).
-    const held = new Map<string, { item: string; ticks: number; first: number; phase: string; paid: boolean }>();
+    const held = new Map<string, { item: string; ticks: number; first: number; free: number; phase: string; paid: boolean }>();
+    // The gate of each tick, as the shop was stepped with it: is a level-1 line said, does Sal deal (B1650, 4).
+    let salKept = false;
+    const stepWas = shop.step.bind(shop);
+    shop.step = (gate) => { salKept = gate?.level1TalkActive === true || gate?.salDealing === true; return stepWas(gate); };
+    const stands = readStands(shop);
+    let longestFree = 0; let longestFreeWas = "";
     const served = new Set<string>();
     let longest = 0; let longestWas = ""; let longestFirst = 0; let longestFirstWas = ""; let mostInLine = 0; let mostStanding = 0; let orders = 0;
     // The guard's drops as the world alone shows them: an order in world.shop.orders on the tick before, in
@@ -66,12 +73,14 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
       const standing = world.things.list.filter((t) => t.where !== "away" && typeof t.data?.bought === "string").length;
       mostStanding = Math.max(mostStanding, standing);
       expect(standing, `tick ${tick}: bought things in the room`).toBeLessThanOrEqual(SHOP_CAP.things);
-      // (1) no order first in line, queued or waiting, over the limit (B993, 3). Counted by this test from the
-      // queue alone: an order is first in line on a tick when no order stands before it in the queue.
+      // (1) no order first in line with Sal free, queued or waiting, over the limit (B993, 3; B1650, 4). Counted by
+      // this test from the queue and the tick's gate alone: an order is first in line on a tick when no order
+      // stands before it in the queue; Sal is free on a tick when no level-1 line is said and he does not deal.
+      stands.after(tick);
       mostInLine = Math.max(mostInLine, shop.buying.queue.length);
       for (const [at, o] of shop.buying.queue.entries()) {
         let row = held.get(o.orderId);
-        if (!row) { row = { item: o.itemId, ticks: 0, first: 0, phase: o.phase, paid: o.paid }; held.set(o.orderId, row); orders += 1; }
+        if (!row) { row = { item: o.itemId, ticks: 0, first: 0, free: 0, phase: o.phase, paid: o.paid }; held.set(o.orderId, row); orders += 1; }
         row.phase = o.phase; row.paid = o.paid;
         if (o.phase === "queued" || o.phase === "waiting") {
           row.ticks += 1;
@@ -79,7 +88,9 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
           if (at === 0) {
             row.first += 1;
             if (row.first > longestFirst) { longestFirst = row.first; longestFirstWas = `${o.itemId} (${o.orderId})`; }
-            expect(row.first, `tick ${tick}: ${o.itemId} (${o.orderId}) has been first in line, "queued" or "waiting", this many ticks`).toBeLessThanOrEqual(LIMIT);
+            if (!salKept) row.free += 1;
+            if (row.free > longestFree) { longestFree = row.free; longestFreeWas = `${o.itemId} (${o.orderId})`; }
+            expect(row.free, `tick ${tick}: ${o.itemId} (${o.orderId}) has been first in line with Sal free, "queued" or "waiting", this many ticks (first in line ${row.first}, in the queue ${row.ticks})`).toBeLessThanOrEqual(LIMIT);
           }
         }
       }
@@ -121,6 +132,7 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
     expect(worldDrops.map((d) => d.item)).toEqual(shop.fullOrders.map((d) => d.itemId));
     expect(shop.fullOrders.length, "orders the guard dropped").toBeGreaterThan(0);
     const ticks = world.tick - night.startTick;
-    console.log(`MEASURED the still-head night of seed 1 with the guard: ${ticks} ticks, ${presses} presses, ${orders} orders, ${served.size} served, ${shop.fullOrders.length} dropped by the guard (${shop.fullOrders.map((d) => `${d.itemId} on tick ${d.tick - night.startTick}`).join(", ")}); the longest an order was "queued" or "waiting": ${longest} ticks, ${longestWas}; the longest first in line: ${longestFirst} ticks, ${longestFirstWas}; most orders in the queue at once ${mostInLine}; most standing ${mostStanding}; plate ticks over the ${items.length} things: BUY ${plateTicks.BUY}, ORDERED ${plateTicks.ORDERED}, TABLE'S FULL ${plateTicks["TABLE'S FULL"]}; most orders of one thing at once ${mostOrdersOfOne}.`);
+    console.log(`MEASURED the still-head night of seed 1 with the guard: ${ticks} ticks, ${presses} presses, ${orders} orders, ${served.size} served, ${shop.fullOrders.length} dropped by the guard (${shop.fullOrders.map((d) => `${d.itemId} on tick ${d.tick - night.startTick}`).join(", ")}); the longest an order was "queued" or "waiting": ${longest} ticks, ${longestWas}; the longest first in line: ${longestFirst} ticks, ${longestFirstWas}; the longest first in line with Sal free: ${longestFree} ticks, ${longestFreeWas}; most orders in the queue at once ${mostInLine}; most standing ${mostStanding}; plate ticks over the ${items.length} things: BUY ${plateTicks.BUY}, ORDERED ${plateTicks.ORDERED}, TABLE'S FULL ${plateTicks["TABLE'S FULL"]}; most orders of one thing at once ${mostOrdersOfOne}.`);
+    console.log(stands.say("the still-head night of seed 1, the whole menu round and round (tests/shop.guard.test.ts)"));
   }, 120_000);
 });
