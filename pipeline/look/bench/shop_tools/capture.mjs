@@ -141,6 +141,39 @@ const takeOf = async (page, script, ticks, preset = PRESET) => {
   }, { preset, seed: SEED, script, ticks });
   return { take: JSON.parse(made.text), sha256: made.sha256, ticks: made.ticks };
 };
+// The caption's plate of a line said while the card comes up stood in the reading pictures' lower left corner
+// (the lead's B1842 and B1845, 8: Sal's line on the first taking up of the card). The card sets wait the line out:
+// one take without a press says on which tick after the hold no caption hangs any more, and every press of the
+// card and the take's end are put that many ticks later. A buy on the night's first ticks stays where it is.
+const captionsAt = (take, t) => {
+  let last = take.slices.ui[0][1];
+  for (const [at, slice] of take.slices.ui) {
+    if (at > t) break;
+    last = slice;
+  }
+  return (last.captions ?? []).length;
+};
+let waited = null;
+const waitOut = async (page, summary) => {
+  if (waited !== null) return waited;
+  const probe = await takeOf(page, [], 330 + 30 * HZ, "shop.card.held");
+  // The quiet stretches after the hold: [first tick, last tick] with no caption hanging.
+  const stretches = [];
+  for (let t = 330; t <= probe.ticks; t++) {
+    if (captionsAt(probe.take, t) > 0) continue;
+    const last = stretches.at(-1);
+    if (last && last[1] === t - 1) last[1] = t;
+    else stretches.push([t, t]);
+  }
+  // The first stretch half a second long or longer; the still is drawn at its middle, a second in at most.
+  const stretch = stretches.find(([from, to]) => to - from >= HZ / 2);
+  if (!stretch) summary.errors.push(`card sets: no half second without a caption in the 30 s after the hold (${JSON.stringify(stretches)}); the stills are not waited out`);
+  waited = stretch ? stretch[0] + Math.min(Math.floor((stretch[1] - stretch[0]) / 2), HZ) - 330 : 0;
+  summary.quietStretches = stretches;
+  summary.waitedTicks = waited;
+  return waited;
+};
+const later = (script, wait) => script.map((s) => (s.tick >= 100 ? { ...s, tick: s.tick + wait } : s));
 const shopAt = (take, t) => {
   let last = take.slices.shop[0][1];
   for (const [at, slice] of take.slices.shop) {
@@ -154,7 +187,19 @@ const firstTick = (take, test) => {
   for (const [at, slice] of take.slices.shop) if (test(slice)) return at;
   return -1;
 };
+// The card's two faces (src/shop/type.ts): the card's first draw waits for them in the page; a still is drawn
+// only once the page says both are in, and the summary carries what the page says of them.
+let faces = null;
+const facesIn = async (page) => page.evaluate(async () => {
+  await document.fonts.ready;
+  return {
+    typewriter: document.fonts.check("bold 16px 'Shop Typewriter'"),
+    pen: document.fonts.check("bold italic 16px 'Shop Pen'"),
+    set: [...document.fonts].map((f) => `${f.family} ${f.weight} ${f.style} ${f.status}`),
+  };
+});
 const draw = async (page, view, frame, camera) => {
+  faces = await facesIn(page);
   await page.evaluate((c) => window.vrPoker.setCamera(c ? c.place : null, c ? c.aim : undefined, c ? c.fov : undefined), camera ?? null);
   const t0 = now();
   const dataUrl = await page.evaluate(({ view, frame }) => window.vrPoker.still(view, frame), { view, frame });
@@ -167,7 +212,7 @@ const FELT_Y = cfg.seat.tableHeightM;
 const ext = tier === "film" ? "jpg" : "jpg";
 
 const run = async () => {
-  const summary = { commit: fullCommit, changes: changes.length, tier, format: { width: WIDTH, height: HEIGHT }, preset: PRESET, seed: SEED, shots: [], errors: [] };
+  const summary = { commit: fullCommit, changes: changes.length, tier, format: { width: WIDTH, height: HEIGHT }, preset: PRESET, seed: SEED, shots: [], captionsUp: [], errors: [] };
 
   if (only.some((s) => ["card", "tile", "plate", "close", "seat"].includes(s))) {
     const o = await open();
@@ -182,8 +227,10 @@ const run = async () => {
           // The preset shop.card.held: the left hand goes to the card where it lies, takes it into the grip and
           // holds it to the eyes, and the head looks at it (src/shop/cardhands.ts; taking it up opens it). The
           // script gives one press alone, the tab.
-          const script = [{ tick: 200, presses: [`shop.category:${category}`] }];
-          const made = await takeOf(page, script, 330, "shop.card.held");
+          const wait = await waitOut(page, summary);
+          const script = later([{ tick: 200, presses: [`shop.category:${category}`] }], wait);
+          const made = await takeOf(page, script, 330 + wait, "shop.card.held");
+          if (captionsAt(made.take, made.ticks) > 0) summary.captionsUp.push(`card tab ${category}`);
           const frame = Math.floor(made.ticks / TICKS_PER_FRAME);
           const shop = shopAt(made.take, made.ticks);
           const held = made.take.slices.things.at(-1)[1].list.find((t) => t.kind === "house_card");
@@ -210,8 +257,10 @@ const run = async () => {
       if (only.includes("tile")) {
         for (const it of cfg.shop.items.filter((x) => things.includes(x.id))) {
           // Two presses alone: the thing's tab, then its tile. The hold is the preset's, as in the card set.
-          const script = [{ tick: 200, presses: [`shop.category:${it.category}`] }, { tick: 230, presses: [`shop.tile:${it.id}`] }];
-          const made = await takeOf(page, script, 330, "shop.card.held");
+          const wait = await waitOut(page, summary);
+          const script = later([{ tick: 200, presses: [`shop.category:${it.category}`] }, { tick: 230, presses: [`shop.tile:${it.id}`] }], wait);
+          const made = await takeOf(page, script, 330 + wait, "shop.card.held");
+          if (captionsAt(made.take, made.ticks) > 0) summary.captionsUp.push(`tile ${it.id}`);
           const frame = Math.floor(made.ticks / TICKS_PER_FRAME);
           const shop = shopAt(made.take, made.ticks);
           const held = made.take.slices.things.at(-1)[1].list.find((t) => t.kind === "house_card");
@@ -246,7 +295,9 @@ const run = async () => {
           { name: "owned-x2.tile", script: [{ tick: 4, presses: [`shop.buy:${it.id}`] }, { tick: 8, presses: [`shop.buy:${it.id}`] }, tab, tile], orders: 0, bought: 2 },
         ];
         for (const c of cases) {
-          const made = await takeOf(page, c.script, PLATE_TICKS, "shop.card.held");
+          const wait = await waitOut(page, summary);
+          const made = await takeOf(page, later(c.script, wait), PLATE_TICKS + wait, "shop.card.held");
+          if (captionsAt(made.take, made.ticks) > 0) summary.captionsUp.push(`plate ${c.name}`);
           const frame = Math.floor(made.ticks / TICKS_PER_FRAME);
           const shop = shopAt(made.take, made.ticks);
           const held = made.take.slices.things.at(-1)[1].list.find((t) => t.kind === "house_card");
@@ -386,6 +437,8 @@ const run = async () => {
   }
 
   summary.files = written;
+  summary.faces = faces;
+  if (faces && !(faces.typewriter && faces.pen)) summary.errors.push(`the card's faces are not both in the page: ${JSON.stringify(faces)}`);
   writeFileSync(join(outDir, `capture.${tier}.${only.join("-")}.json`), JSON.stringify(summary, null, 2) + "\n");
   console.log(`[${tier}] ${written.length} pictures in ${outDir}; ${summary.errors.length} error(s)`);
   if (summary.errors.length) console.error(summary.errors.join("\n"));

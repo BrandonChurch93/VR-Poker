@@ -1,6 +1,7 @@
 // Live 3D house card & bench prop renderer for Phase 6 shop (browser-only, loaded by shopSystem.build).
 // Uses MeshStandardMaterial so the laminated house card and 3D miniature props receive Join 37's live
 // tungsten lamp, bounce, neon, fill (src/world/lights.ts) and G3 grade (src/world/look.ts).
+import { loadShopFaces, PEN, SHOP_FACES, shopFacesIn, TYPEWRITER } from "./type";
 import * as THREE from "three";
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import type { Ctx, FrameInfo, Stage, Thing, World } from "../core/world";
@@ -175,14 +176,107 @@ export const raycastHouseCard = (
 export const GRID_PRICE_FONT_RATIO = 0.0315;
 
 /**
- * A grid tile's picture: its middle as a part of the tile's height and its size as a part of the tile's shorter
- * side. It stands clear of the SHORT and OWNED badges above it and of the price under it. A tile carries the
- * picture and the price and no name (kit/13-SHOP.md section 3; the lead's B1239): the name is on the thing's
- * big view. The numbers are for the tile as it is with the band under the grid left free for the holding hand's
- * fingers (card.ts, `heldFingersBand`; the lead's B1260): the tile is lower than it was, the badges and the price
- * are the size they were, and the picture has what is left between them.
+ * The type of the card's small print, as a part of the canvas' width: the tabs' size. The first fresh reading of
+ * the card in the hand (fr1, Dec 6 2026) read the tabs right at the stills' own size and guessed at every print
+ * smaller than they are, and the lead's bar from it (B1820, 3) is a capital 12 px high and strokes of 3 px at
+ * 25 px a degree. The badges OWNED and SHORT are drawn at this size.
  */
-export const TILE_ICON = { cy: 0.462, size: 0.6 } as const;
+export const BAR_TYPE_RATIO = 0.034;
+
+/**
+ * How a grid tile is laid out, as parts of the canvas (`W` its width, `H` its height). A tile carries a small
+ * picture of the thing and its price, and no other text (kit/13-SHOP.md, section 3; the lead's B1239 and B1845,
+ * 2): the name stands on the big view. From the tile's lower edge up: the price, and the picture in the whole of
+ * what is left above it. The badges OWNED and SHORT lie over the picture's upper part (the lead's B1820, 4b: "the
+ * box may reach into the picture's place"); SHORT goes under OWNED where the two do not go side by side.
+ */
+export const TILE_PRINT = {
+  /** The price's middle above the tile's lower edge, of H (it was 0.042: the room under it goes to the picture). */
+  priceUp: 0.030,
+  /** The picture's box begins this far under the tile's upper edge, of H. */
+  pictureTop: 0.009,
+  /** The picture's box ends this far over the price's middle, of W (the dollar sign's upper half and a gap). */
+  pictureOverPrice: 0.018,
+  /** The badge's height, of W; its inset from the tile's side, of W; the gap between two badges, of W. */
+  badgeH: 0.0275,
+  badgeInsetX: 0.008,
+  badgeGap: 0.004,
+} as const;
+
+/** How far a drawn picture reaches over and under its middle, as parts of its size (the ground's shadow is the lowest of it). */
+export const PICTURE_REACH = { over: 0.34, under: 0.41 } as const;
+
+/**
+ * A grid tile's picture: its middle and its size on the canvas, for a tile at `rect`. It fills the room between
+ * the tile's upper edge and its price (TILE_PRINT): the pictures carry the naming alone (the lead's B1845, 3).
+ */
+export const tilePicture = (
+  rect: { x: number; y: number; w: number; h: number },
+  canvasW: number,
+  canvasH: number,
+): { cx: number; cy: number; size: number } => {
+  const top = rect.y + canvasH * TILE_PRINT.pictureTop;
+  const bottom = rect.y + rect.h - canvasH * TILE_PRINT.priceUp - canvasW * TILE_PRINT.pictureOverPrice;
+  const size = Math.min(Math.max(1, bottom - top) / (PICTURE_REACH.over + PICTURE_REACH.under), rect.w * 0.9);
+  return { cx: rect.x + rect.w / 2, cy: top + size * PICTURE_REACH.over, size };
+};
+
+/**
+ * The weight given to the typewriter's words, of the type's size: each is drawn with an outline this wide in its
+ * own ink. The bundled face's upright stem is 0.104 of its size (the 1's 0.094), which at the card's sizes shows
+ * 1.9 to 2.4 px wide in the hand at 25 px a degree; the bar asks for 3 (B1820, 3). With the outline the stem is
+ * 0.144 of the size (the 1's 0.134).
+ */
+export const TYPEWRITER_WEIGHT = 0.04;
+
+/** The size a canvas' font is set to, in its pixels. */
+const typeSizeOf = (font: string): number => Number(/(\d+(?:\.\d+)?)px/.exec(font)?.[1] ?? 0);
+
+/**
+ * Sets the room between the characters for the font just set. The typewriter's face gives every character half
+ * its size, and its widest capitals (W, A, Y) fill that whole: with the weight's outline they would touch their
+ * neighbours. So the typewriter's words are spaced by the outline's width; the pen's are not spaced.
+ */
+const spaceType = (ctx: CanvasRenderingContext2D, weight: number = TYPEWRITER_WEIGHT): void => {
+  const font = ctx.font;
+  (ctx as unknown as { letterSpacing: string }).letterSpacing = font.includes(SHOP_FACES.pen.family) ? "0px" : `${(typeSizeOf(font) * weight).toFixed(2)}px`;
+};
+
+/**
+ * The weight of a badge's pale words on its dark box, of the type's size: their outline, and the room between
+ * their characters. Pale strokes on the dark show thinner than dark ones on the paper: with an outline of 0.045
+ * the stems of OWNED showed 2 px in a still of the card in the hand, the bar asks for 3 (B1820, 3).
+ */
+const BADGE_WEIGHT = 0.045 + TYPEWRITER_WEIGHT;
+
+/** Draws a word of the typewriter's print in the fill's ink, with the weight's outline under it. */
+const typeWord = (ctx: CanvasRenderingContext2D, text: string, x: number, y: number, maxWidth?: number): void => {
+  const px = typeSizeOf(ctx.font);
+  const kept = { stroke: ctx.strokeStyle, width: ctx.lineWidth, join: ctx.lineJoin };
+  ctx.strokeStyle = ctx.fillStyle;
+  ctx.lineWidth = px * TYPEWRITER_WEIGHT;
+  ctx.lineJoin = "round";
+  if (maxWidth !== undefined) {
+    ctx.strokeText(text, x, y, maxWidth);
+    ctx.fillText(text, x, y, maxWidth);
+  } else {
+    ctx.strokeText(text, x, y);
+    ctx.fillText(text, x, y);
+  }
+  ctx.strokeStyle = kept.stroke;
+  ctx.lineWidth = kept.width;
+  ctx.lineJoin = kept.join;
+};
+
+/** Where a digit's head and foot lie from the middle its type is set by, as parts of the type's size, where the canvas cannot say (the typewriter's face's: its line lies 0.25 under the middle, its lowest digit stands 0.635 high). */
+const DIGIT_REACH = { head: 0.385, foot: 0.25 } as const;
+
+/**
+ * The pen's strike of a struck price (the lead's B1845, 4): ONE line across the whole old figure, from its lower
+ * left to its upper right, in the pen's ink, no thicker than half a digit's stroke. `width` is the line's, as a
+ * part of the struck type's size (a digit's stroke is 0.135 of it in the type the proof machine draws).
+ */
+export const STRIKE = { width: 0.067 } as const;
 
 /**
  * Ergonomic open-on-felt pose for the house card when the buy menu is open and not held in hand.
@@ -494,7 +588,8 @@ const drawItemIcon = (
       ctx.fillStyle = "#c98b2c";
       ctx.fillRect(-s * 0.12, -s * 0.01, s * 0.24, s * 0.06);
       ctx.fillStyle = stroke;
-      ctx.font = `bold ${Math.round(s * 0.085)}px 'Courier New', monospace`;
+      ctx.font = `bold ${Math.round(s * 0.085)}px ${TYPEWRITER}`;
+      spaceType(ctx);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("CROWN", 0, s * 0.11);
@@ -539,17 +634,60 @@ const drawItemIcon = (
       break;
     }
     case "extinguisher": {
+      // Drawn again after the fresh readings of Dec 6, 2026 (it read as a red bottle: no hose, handle or gauge).
+      // The tank, round-shouldered
       ctx.fillStyle = "#b8221e";
-      roundRect(ctx, -s * 0.14, -s * 0.16, s * 0.28, s * 0.48, s * 0.08);
+      roundRect(ctx, -s * 0.10, -s * 0.10, s * 0.30, s * 0.48, s * 0.09);
       ctx.fill();
       ctx.strokeStyle = stroke;
       ctx.stroke();
-      ctx.fillStyle = "#c49535";
-      ctx.fillRect(-s * 0.04, -s * 0.28, s * 0.08, s * 0.12);
-      ctx.strokeRect(-s * 0.04, -s * 0.28, s * 0.08, s * 0.12);
-      ctx.fillStyle = "#e8dcc2";
-      ctx.fillRect(-s * 0.10, -s * 0.02, s * 0.20, s * 0.22);
-      ctx.strokeRect(-s * 0.10, -s * 0.02, s * 0.20, s * 0.22);
+      // The pale label with its dark bar: a second tone on the red
+      ctx.fillStyle = "#efe6d0";
+      ctx.fillRect(-s * 0.06, s * 0.06, s * 0.22, s * 0.16);
+      ctx.strokeRect(-s * 0.06, s * 0.06, s * 0.22, s * 0.16);
+      ctx.fillStyle = "#1c1816";
+      ctx.fillRect(-s * 0.03, s * 0.12, s * 0.16, s * 0.04);
+      // The valve's neck
+      ctx.fillStyle = "#8f8a80";
+      ctx.fillRect(s * 0.01, -s * 0.17, s * 0.08, s * 0.08);
+      ctx.strokeRect(s * 0.01, -s * 0.17, s * 0.08, s * 0.08);
+      // The two levers of the handle, the upper one lifted
+      ctx.fillStyle = "#1c1816";
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.01, -s * 0.17);
+      ctx.lineTo(s * 0.30, -s * 0.20);
+      ctx.lineTo(s * 0.30, -s * 0.15);
+      ctx.lineTo(-s * 0.01, -s * 0.12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.01, -s * 0.20);
+      ctx.lineTo(s * 0.32, -s * 0.32);
+      ctx.lineTo(s * 0.34, -s * 0.27);
+      ctx.lineTo(s * 0.02, -s * 0.16);
+      ctx.closePath();
+      ctx.fill();
+      // The gauge
+      ctx.fillStyle = "#efe6d0";
+      ctx.beginPath();
+      ctx.arc(-s * 0.03, -s * 0.215, s * 0.05, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // The hose, out of the valve and down the tank's side, with its horn
+      ctx.strokeStyle = "#1c1816";
+      ctx.lineWidth = Math.max(2.5, s * 0.06);
+      ctx.beginPath();
+      ctx.moveTo(s * 0.01, -s * 0.13);
+      ctx.quadraticCurveTo((-s * 0.26 + -s * 0.24) / 2, (-s * 0.16 + s * 0.02) / 2, -s * 0.22, s * 0.16);
+      ctx.stroke();
+      ctx.fillStyle = "#1c1816";
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.25, s * 0.14);
+      ctx.lineTo(-s * 0.19, s * 0.14);
+      ctx.lineTo(-s * 0.14, s * 0.34);
+      ctx.lineTo(-s * 0.32, s * 0.34);
+      ctx.closePath();
+      ctx.fill();
       break;
     }
     case "camera": {
@@ -573,49 +711,124 @@ const drawItemIcon = (
       break;
     }
     case "ball": {
-      ctx.fillStyle = "#d97378";
+      // Pink (fr2, Dec 6 2026: it was seen brick red, 1.4 to 1 on the card). The card's light takes most of the
+      // blue and green of a colour, so the fill is paler than the ball; a dark rim and a shade inside it carry it.
+      ctx.fillStyle = "#1c1816";
       ctx.beginPath();
-      ctx.arc(0, s * 0.02, s * 0.24, 0, Math.PI * 2);
+      ctx.arc(0, s * 0.04, s * 0.27, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = stroke;
-      ctx.stroke();
+      ctx.fillStyle = "#ffa6cf";
+      ctx.beginPath();
+      ctx.arc(0, s * 0.04, s * 0.23, 0, Math.PI * 2);
+      ctx.fill();
+      // The shade at its lower right and the shine at its upper left
+      ctx.fillStyle = "#d9588f";
+      ctx.beginPath();
+      ctx.arc(0, s * 0.04, s * 0.23, -0.35, Math.PI * 0.85);
+      ctx.quadraticCurveTo((-s * 0.02 + s * 0.16) / 2, (s * 0.20 + s * 0.12) / 2, s * 0.216, -s * 0.04);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#fff4f8";
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.09, -s * 0.06, s * 0.065, s * 0.04, -0.6, 0, Math.PI * 2);
+      ctx.fill();
       break;
     }
     case "darts": {
-      for (const dx of [-0.14, 0, 0.14]) {
-        ctx.strokeStyle = stroke;
+      // Drawn again after the fresh readings of Dec 6, 2026 (they read as matches or flags): each dart with its
+      // steel point, its barrel, its shaft and its flight of four fins, the three fanned with their points down.
+      for (const [dx, turn] of [[-0.2, -0.3], [0, 0], [0.2, 0.3]] as const) {
+        ctx.save();
+        ctx.translate(dx * s, s * 0.03);
+        ctx.rotate(turn);
+        // The point
+        ctx.strokeStyle = "#1c1816";
+        ctx.lineWidth = Math.max(1.2, s * 0.022);
         ctx.beginPath();
-        ctx.moveTo(dx * s, -s * 0.22);
-        ctx.lineTo(dx * s + s * 0.04, s * 0.28);
+        ctx.moveTo(0, s * 0.33);
+        ctx.lineTo(0, s * 0.17);
         ctx.stroke();
-        ctx.fillStyle = "#b82420";
-        ctx.fillRect(dx * s - s * 0.05, -s * 0.26, s * 0.10, s * 0.12);
-        ctx.strokeRect(dx * s - s * 0.05, -s * 0.26, s * 0.10, s * 0.12);
+        // The shaft
+        ctx.lineWidth = Math.max(1.5, s * 0.03);
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.02);
+        ctx.lineTo(0, -s * 0.16);
+        ctx.stroke();
+        // The barrel, brass, with its grip's rings
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = Math.max(1.2, s * 0.02);
+        ctx.fillStyle = "#e0b040";
+        roundRect(ctx, -s * 0.042, -s * 0.03, s * 0.084, s * 0.21, s * 0.03);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#1c1816";
+        ctx.fillRect(-s * 0.042, s * 0.03, s * 0.084, s * 0.02);
+        ctx.fillRect(-s * 0.042, s * 0.09, s * 0.084, s * 0.02);
+        // The flight: two fins wide, red and pale
+        ctx.fillStyle = "#c4281c";
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.12);
+        ctx.lineTo(-s * 0.1, -s * 0.24);
+        ctx.lineTo(-s * 0.1, -s * 0.36);
+        ctx.lineTo(0, -s * 0.29);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#efe6d0";
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.12);
+        ctx.lineTo(s * 0.1, -s * 0.24);
+        ctx.lineTo(s * 0.1, -s * 0.36);
+        ctx.lineTo(0, -s * 0.29);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
       }
       break;
     }
     case "quarters": {
-      // Kraft-paper coin roll
-      ctx.fillStyle = "#c28a46";
-      roundRect(ctx, -s * 0.26, -s * 0.12, s * 0.52, s * 0.20, s * 0.04);
-      ctx.fill();
+      // Drawn again after the fresh readings of Dec 6, 2026 (not named even enlarged; the coins' fill stood 1.08
+      // to 1 on the card): the roll lying, its paper torn back at the right end to the stack of coins' rims and
+      // the last coin's face; two loose coins before it, each pale with a dark ring inside its rim.
+      const coin = "#f2eee4";
+      const rim = "#1c1816";
+      // The paper, with its two printed bands
+      ctx.fillStyle = "#d9742c";
+      ctx.fillRect(-s * 0.3, -s * 0.2, s * 0.34, s * 0.3);
       ctx.strokeStyle = stroke;
+      ctx.strokeRect(-s * 0.3, -s * 0.2, s * 0.34, s * 0.3);
+      ctx.fillStyle = "#efe6d0";
+      ctx.fillRect(-s * 0.24, -s * 0.2, s * 0.06, s * 0.3);
+      ctx.fillRect(-s * 0.1, -s * 0.2, s * 0.06, s * 0.3);
+      // The folded end at the left
+      ctx.fillStyle = "#9c4a16";
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.3, -s * 0.05, s * 0.05, s * 0.15, 0, 0, Math.PI * 2);
+      ctx.fill();
       ctx.stroke();
-      // Silver coin end-caps
-      ctx.fillStyle = "#a8a49c";
-      ctx.fillRect(-s * 0.28, -s * 0.11, s * 0.06, s * 0.18);
-      ctx.strokeRect(-s * 0.28, -s * 0.11, s * 0.06, s * 0.18);
-      ctx.fillRect(s * 0.22, -s * 0.11, s * 0.06, s * 0.18);
-      ctx.strokeRect(s * 0.22, -s * 0.11, s * 0.06, s * 0.18);
-      // Wrapper stripe
-      ctx.fillStyle = "#7a3b18";
-      ctx.fillRect(-s * 0.14, -s * 0.04, s * 0.28, s * 0.04);
-      // Two loose silver quarters in front
-      ctx.fillStyle = "#b4b0a8";
-      for (const [cxOff, cyOff] of [[-0.12, 0.20], [0.11, 0.22]]) {
+      // The bare coins at the right: three rims, then the last coin's face
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = coin;
         ctx.beginPath();
-        ctx.ellipse(cxOff * s, cyOff * s, s * 0.10, s * 0.06, 0, 0, Math.PI * 2);
+        ctx.ellipse(s * (0.06 + i * 0.055), -s * 0.05, s * 0.06, s * 0.15, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = rim;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.ellipse(s * 0.225, -s * 0.05, s * 0.032, s * 0.09, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      // Two loose coins lying before the roll
+      for (const [ox, oy] of [[-0.14, 0.25], [0.12, 0.27]] as const) {
+        ctx.fillStyle = coin;
+        ctx.beginPath();
+        ctx.ellipse(ox * s, oy * s, s * 0.13, s * 0.075, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = rim;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(ox * s, oy * s, s * 0.075, s * 0.038, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
       break;
@@ -641,52 +854,96 @@ const drawItemIcon = (
       break;
     }
     case "flare": {
+      // Drawn again after the fresh readings of Dec 6, 2026 (it read as a stick of something): the red tube
+      // standing aslant, its cap at the foot, its pale band, and the flame it burns with at the head.
       ctx.save();
-      ctx.rotate(-0.42);
+      ctx.rotate(-0.5);
       // Red waxed tube
       ctx.fillStyle = "#c4281c";
-      roundRect(ctx, -s * 0.30, -s * 0.09, s * 0.56, s * 0.18, s * 0.04);
-      ctx.fill();
+      ctx.fillRect(-s * 0.26, -s * 0.07, s * 0.4, s * 0.14);
       ctx.strokeStyle = stroke;
-      ctx.stroke();
-      // Yellow caution band
-      ctx.fillStyle = "#dca936";
-      ctx.fillRect(-s * 0.06, -s * 0.085, s * 0.16, s * 0.17);
-      ctx.strokeRect(-s * 0.06, -s * 0.085, s * 0.16, s * 0.17);
-      // Dark striking cap
-      ctx.fillStyle = "#28211d";
-      ctx.fillRect(-s * 0.34, -s * 0.095, s * 0.10, s * 0.19);
-      ctx.strokeRect(-s * 0.34, -s * 0.095, s * 0.10, s * 0.19);
-      // Small orange ignition tip
-      ctx.fillStyle = "#e67e22";
+      ctx.strokeRect(-s * 0.26, -s * 0.07, s * 0.4, s * 0.14);
+      // Pale band
+      ctx.fillStyle = "#efe6d0";
+      ctx.fillRect(-s * 0.1, -s * 0.07, s * 0.1, s * 0.14);
+      ctx.strokeRect(-s * 0.1, -s * 0.07, s * 0.1, s * 0.14);
+      // The cap at the foot, wider than the tube
+      ctx.fillStyle = "#1c1816";
+      roundRect(ctx, -s * 0.36, -s * 0.095, s * 0.12, s * 0.19, s * 0.02);
+      ctx.fill();
+      // The flame: a red tongue, an orange one inside it and a pale core, and three sparks
+      ctx.fillStyle = "#d9742c";
       ctx.beginPath();
-      ctx.arc(s * 0.30, 0, s * 0.06, 0, Math.PI * 2);
+      ctx.moveTo(s * 0.14, -s * 0.085);
+      ctx.quadraticCurveTo((s * 0.22 + s * 0.34) / 2, (-s * 0.2 + -s * 0.1) / 2, s * 0.46, -s * 0.02);
+      ctx.quadraticCurveTo((s * 0.34 + s * 0.24) / 2, (s * 0.06 + s * 0.2) / 2, s * 0.14, s * 0.085);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#fff0b0";
+      ctx.beginPath();
+      ctx.moveTo(s * 0.15, -s * 0.045);
+      ctx.quadraticCurveTo((s * 0.2 + s * 0.27) / 2, (-s * 0.09 + -s * 0.05) / 2, s * 0.33, -s * 0.01);
+      ctx.quadraticCurveTo((s * 0.27 + s * 0.2) / 2, (s * 0.04 + s * 0.09) / 2, s * 0.15, s * 0.045);
+      ctx.closePath();
       ctx.fill();
       ctx.restore();
+      ctx.fillStyle = "#fff0b0";
+      for (const [ox, oy] of [[0.2, -0.34], [0.36, -0.12], [0.33, -0.3]] as const) {
+        ctx.fillRect(ox * s - s * 0.018, oy * s - s * 0.018, s * 0.036, s * 0.036);
+      }
       break;
     }
     case "firecrackers": {
-      // Braided center fuse
-      ctx.strokeStyle = "#4a3c2c";
-      ctx.lineWidth = Math.max(2, s * 0.035);
+      // Drawn again after the fresh readings of Dec 6, 2026 (they read as a ladder of capsules): the crackers hang
+      // from one fuse, each by its own short wick, aslant like leaves on a stem, and the fuse burns at its head.
+      const fuse = "#1c1816";
+      ctx.strokeStyle = fuse;
+      ctx.lineWidth = Math.max(1.5, s * 0.03);
       ctx.beginPath();
-      ctx.moveTo(0, -s * 0.30);
-      ctx.lineTo(0, s * 0.26);
+      ctx.moveTo(s * 0.05, -s * 0.27);
+      ctx.quadraticCurveTo((-s * 0.06 + s * 0.06) / 2, (-s * 0.12 + s * 0.02) / 2, 0, s * 0.16);
       ctx.stroke();
-      ctx.lineWidth = Math.max(1.5, s * 0.024);
-      ctx.strokeStyle = stroke;
-      // 4 pairs of red-and-gold firecrackers
-      for (let i = 0; i < 4; i++) {
-        const py = -s * 0.18 + i * s * 0.13;
-        for (const side of [-1, 1]) {
-          const rx = side < 0 ? -s * 0.24 : s * 0.04;
-          ctx.fillStyle = "#be241c";
-          roundRect(ctx, rx, py, s * 0.20, s * 0.085, s * 0.02);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = "#d09e30";
-          ctx.fillRect(rx + s * 0.07, py + 1, s * 0.05, s * 0.085 - 2);
-        }
+      // The spark at the fuse's head
+      ctx.fillStyle = "#fff0b0";
+      ctx.strokeStyle = "#d9742c";
+      ctx.lineWidth = Math.max(1, s * 0.02);
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = s * (i % 2 === 0 ? 0.085 : 0.035);
+        const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
+        const px = s * 0.07 + Math.cos(a) * r;
+        const py = -s * 0.275 + Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Six crackers, three to a side
+      ctx.lineWidth = Math.max(1.2, s * 0.02);
+      for (let i = 0; i < 6; i++) {
+        const side = i % 2 === 0 ? -1 : 1;
+        const hangY = -s * 0.15 + i * s * 0.055;
+        ctx.save();
+        ctx.translate(side * s * 0.01, hangY);
+        ctx.rotate(side * -0.95);
+        // its wick
+        ctx.strokeStyle = fuse;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, s * 0.06);
+        ctx.stroke();
+        // its red tube, the pale band round it and the dark plug at its end
+        ctx.fillStyle = "#c4281c";
+        ctx.fillRect(-s * 0.04, s * 0.06, s * 0.08, s * 0.24);
+        ctx.fillStyle = "#efe6d0";
+        ctx.fillRect(-s * 0.04, s * 0.1, s * 0.08, s * 0.04);
+        ctx.fillStyle = fuse;
+        ctx.fillRect(-s * 0.04, s * 0.27, s * 0.08, s * 0.03);
+        ctx.strokeStyle = stroke;
+        ctx.strokeRect(-s * 0.04, s * 0.06, s * 0.08, s * 0.24);
+        ctx.restore();
       }
       break;
     }
@@ -718,27 +975,43 @@ const drawItemIcon = (
       break;
     }
     case "clippers": {
-      // Dark toothed metal blade at top
-      ctx.fillStyle = "#3a3735";
-      ctx.fillRect(-s * 0.15, -s * 0.28, s * 0.30, s * 0.11);
-      ctx.strokeStyle = stroke;
-      ctx.strokeRect(-s * 0.15, -s * 0.28, s * 0.30, s * 0.11);
-      // Cream tapered body
-      ctx.fillStyle = "#c8ba9e";
-      roundRect(ctx, -s * 0.13, -s * 0.17, s * 0.26, s * 0.42, s * 0.05);
-      ctx.fill();
-      ctx.stroke();
-      // Red side power switch
-      ctx.fillStyle = "#b82420";
-      ctx.fillRect(s * 0.10, -s * 0.05, s * 0.06, s * 0.11);
-      ctx.strokeRect(s * 0.10, -s * 0.05, s * 0.06, s * 0.11);
-      // Short cord stub
-      ctx.strokeStyle = "#28211d";
-      ctx.lineWidth = Math.max(2, s * 0.035);
+      // Drawn again after the fresh readings of Dec 6, 2026 (they read as a jar or a gadget: no teeth or blade
+      // drawn, and the body's fill stood 1.09 to 1 on the card): a black body with its pale grip, the steel head
+      // with its row of teeth, the switch and the cord.
+      // The cord, behind the body
+      ctx.strokeStyle = "#1c1816";
+      ctx.lineWidth = Math.max(2, s * 0.04);
       ctx.beginPath();
-      ctx.moveTo(0, s * 0.25);
-      ctx.quadraticCurveTo(s * 0.02, s * 0.34, -s * 0.10, s * 0.34);
+      ctx.moveTo(0, s * 0.3);
+      ctx.quadraticCurveTo((s * 0.02 + s * 0.26) / 2, (s * 0.42 + s * 0.4) / 2, s * 0.3, s * 0.22);
       ctx.stroke();
+      // The body, narrower toward the cord
+      ctx.fillStyle = "#1c1816";
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.15, -s * 0.14);
+      ctx.lineTo(s * 0.15, -s * 0.14);
+      ctx.lineTo(s * 0.1, s * 0.32);
+      ctx.lineTo(-s * 0.1, s * 0.32);
+      ctx.closePath();
+      ctx.fill();
+      // The pale grip on it, and the red switch
+      ctx.fillStyle = "#efe6d0";
+      roundRect(ctx, -s * 0.07, s * 0.04, s * 0.14, s * 0.22, s * 0.03);
+      ctx.fill();
+      ctx.fillStyle = "#c4281c";
+      ctx.fillRect(-s * 0.04, -s * 0.09, s * 0.08, s * 0.08);
+      // The steel head
+      ctx.lineWidth = Math.max(1.2, s * 0.02);
+      ctx.strokeStyle = "#1c1816";
+      ctx.fillStyle = "#f2eee4";
+      ctx.fillRect(-s * 0.18, -s * 0.22, s * 0.36, s * 0.08);
+      ctx.strokeRect(-s * 0.18, -s * 0.22, s * 0.36, s * 0.08);
+      // The teeth: five, with the gaps between them as wide as they are
+      for (let i = 0; i < 5; i++) {
+        const tx = -s * 0.18 + i * s * 0.08;
+        ctx.fillRect(tx, -s * 0.34, s * 0.04, s * 0.12);
+        ctx.strokeRect(tx, -s * 0.34, s * 0.04, s * 0.12);
+      }
       break;
     }
     default: {
@@ -763,6 +1036,16 @@ export const formatShopDollars = (amount: number): string => {
   return `$${grouped}`;
 };
 
+/**
+ * A thing's price. Where Sal has put a price up, the typewriter's old price stands struck beside the pen's new one.
+ *
+ * The struck price after the fresh readings of Dec 6, 2026 (fr1 guessed four struck digits of the grid; fr2 could
+ * not rule a 6 out of a struck 5; the lead's B1820, 4b): in the grid it is the size and weight of a price that
+ * stands alone (`struckOfPrice` 1; on the big view 0.88 of it, as it was, which is above the bar there), in the
+ * price's own ink, and the pen's strike is one thin line across the whole old figure from its lower left to its
+ * upper right, no thicker than half a digit's stroke (the lead's B1845, 4; a short slash between two figures was
+ * tried first and did not read as a strike).
+ */
 const drawPrice = (
   ctx: CanvasRenderingContext2D,
   itemId: ShopItemId,
@@ -772,6 +1055,7 @@ const drawPrice = (
   fontPx: number,
   align: CanvasTextAlign = "right",
   maxWidth?: number,
+  struckOfPrice = 0.88,
 ): void => {
   const oldP =
     typeof itemId === "string" && Object.prototype.hasOwnProperty.call(OLD_PRICE, itemId)
@@ -779,60 +1063,82 @@ const drawPrice = (
       : undefined;
   ctx.save();
   ctx.textBaseline = "middle";
-  const newText = formatShopDollars(price);
   if (oldP !== undefined) {
+    const newText = formatShopDollars(price);
     const oldText = formatShopDollars(oldP);
     let effFontPx = fontPx;
-    ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px Georgia, serif`;
+    ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px ${PEN}`;
+    spaceType(ctx);
     let newW = ctx.measureText(newText).width;
-    ctx.font = `bold ${Math.round(effFontPx * 0.88)}px 'Courier New', monospace`;
+    ctx.font = `bold ${Math.round(effFontPx * struckOfPrice)}px ${TYPEWRITER}`;
+    spaceType(ctx);
     let oldW = ctx.measureText(oldText).width;
     let gap = effFontPx * 0.32;
     const totalW = oldW + gap + newW;
     if (maxWidth !== undefined && maxWidth > 0 && totalW > maxWidth) {
       const scale = maxWidth / totalW;
       effFontPx = Math.max(8, effFontPx * scale);
-      ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px Georgia, serif`;
+      ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px ${PEN}`;
+      spaceType(ctx);
       newW = ctx.measureText(newText).width;
-      ctx.font = `bold ${Math.round(effFontPx * 0.88)}px 'Courier New', monospace`;
+      ctx.font = `bold ${Math.round(effFontPx * struckOfPrice)}px ${TYPEWRITER}`;
+      spaceType(ctx);
       oldW = ctx.measureText(oldText).width;
       gap = effFontPx * 0.32;
     }
+    const struckPx = Math.round(effFontPx * struckOfPrice);
 
     const oldX = align === "right" ? x - newW - gap : x;
     const newX = align === "right" ? x : x + oldW + gap;
 
     ctx.textAlign = align === "right" ? "right" : "left";
-    ctx.fillStyle = PALETTE.inkMuted;
-    ctx.fillText(oldText, oldX, y);
-    // Clean thin horizontal blue pen strike so the old digit ($8, $15) stays legible
-    const strikeX0 = align === "right" ? oldX - oldW - 2 : oldX - 2;
-    const strikeX1 = align === "right" ? oldX + 2 : oldX + oldW + 2;
-    ctx.strokeStyle = PALETTE.penBlue;
-    ctx.lineWidth = Math.max(1.2, effFontPx * 0.055);
-    ctx.beginPath();
-    ctx.moveTo(strikeX0, y);
-    ctx.lineTo(strikeX1, y);
-    ctx.stroke();
-
-    ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px Georgia, serif`;
-    ctx.fillStyle = PALETTE.penBlue;
-    ctx.strokeStyle = PALETTE.penBlue;
-    ctx.lineWidth = Math.max(0.8, effFontPx * 0.032);
-    ctx.textAlign = align === "right" ? "right" : "left";
-    ctx.strokeText(newText, newX, y - effFontPx * 0.03);
-    ctx.fillText(newText, newX, y - effFontPx * 0.03);
-  } else {
-    ctx.font = `bold ${fontPx}px 'Courier New', monospace`;
     ctx.fillStyle = PALETTE.ink;
     ctx.strokeStyle = PALETTE.ink;
-    ctx.lineWidth = Math.max(0.7, fontPx * 0.025);
+    ctx.lineWidth = Math.max(0.7, struckPx * (0.025 + TYPEWRITER_WEIGHT));
+    ctx.lineJoin = "round";
+    ctx.strokeText(oldText, oldX, y);
+    ctx.fillText(oldText, oldX, y);
+
+    // The pen's strike: one thin line across the whole old figure, from its lower left to its upper right.
+    const oldLeft = align === "right" ? oldX - oldW : oldX;
+    const digits = ctx.measureText(oldText.slice(1));
+    const over = (digits as Partial<TextMetrics>).actualBoundingBoxAscent;
+    const under = (digits as Partial<TextMetrics>).actualBoundingBoxDescent;
+    const head = y - (typeof over === "number" && Number.isFinite(over) && over > 0 ? over : struckPx * DIGIT_REACH.head);
+    const foot = y + (typeof under === "number" && Number.isFinite(under) && under > 0 ? under : struckPx * DIGIT_REACH.foot);
+    ctx.strokeStyle = PALETTE.penBlue;
+    ctx.lineWidth = struckPx * STRIKE.width;
+    ctx.beginPath();
+    ctx.moveTo(oldLeft, foot);
+    ctx.lineTo(oldLeft + oldW, head);
+    ctx.stroke();
+
+    ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px ${PEN}`;
+
+    spaceType(ctx);
+    ctx.fillStyle = PALETTE.penBlue;
+    // The pen's figures are drawn as the pen's face has them, with no outline: its 1's stem is 0.155 of its size
+    // and its other strokes are wider, and an outline would close its nought (B1845, 6: 3 px open or more).
+    ctx.textAlign = align === "right" ? "right" : "left";
+    ctx.fillText(newText, newX, y - effFontPx * 0.03);
+  } else {
+    const newText = formatShopDollars(price);
+    ctx.font = `bold ${fontPx}px ${TYPEWRITER}`;
+    spaceType(ctx);
+    ctx.fillStyle = PALETTE.ink;
+    ctx.strokeStyle = PALETTE.ink;
+    ctx.lineWidth = Math.max(0.7, fontPx * (0.025 + TYPEWRITER_WEIGHT));
+    ctx.lineJoin = "round";
     ctx.textAlign = align;
+    // The outline that gives the figures their weight is left off the nought, whose inside it would close (the
+    // typewriter's face gives every character the same room, so a space stands in for it): the bar asks for an
+    // inside 3 px open (B1820, 4a).
+    const outlined = newText.replace(/0/g, " ");
     if (maxWidth !== undefined && maxWidth > 0) {
-      ctx.strokeText(newText, x, y, maxWidth);
+      ctx.strokeText(outlined, x, y, maxWidth);
       ctx.fillText(newText, x, y, maxWidth);
     } else {
-      ctx.strokeText(newText, x, y);
+      ctx.strokeText(outlined, x, y);
       ctx.fillText(newText, x, y);
     }
   }
@@ -875,6 +1181,9 @@ export const OWNED_LOOK = {
   borderPxAt1024: PLATE_LOOK.borderPxAt1024,
 } as const;
 
+/** The room at each side of a badge's words inside its box, in px of the canvas. */
+const BADGE_PAD_X = 3;
+
 const drawCornerBadge = (
   ctx: CanvasRenderingContext2D,
   label: string,
@@ -889,9 +1198,10 @@ const drawCornerBadge = (
   look?: { readonly border: string; readonly borderPx: number; readonly ink: string },
 ): void => {
   ctx.save();
-  ctx.font = `bold ${fontPx}px 'Courier New', monospace`;
+  ctx.font = `bold ${fontPx}px ${TYPEWRITER}`;
+  spaceType(ctx, BADGE_WEIGHT);
   const rawTextW = ctx.measureText(label).width;
-  const padX = Math.max(3, fontPx * 0.42);
+  const padX = BADGE_PAD_X;
   const uncappedW = rawTextW + padX * 2;
   const badgeW = maxWidth !== undefined && maxWidth > 0 ? Math.min(uncappedW, maxWidth) : uncappedW;
   const innerTextMaxW = Math.max(1, badgeW - padX * 2);
@@ -907,9 +1217,16 @@ const drawCornerBadge = (
   ctx.fillStyle = look ? look.ink : PALETTE.creamText;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
+  // The pale words on the dark box are drawn with an outline in their own ink: without it their strokes showed
+  // 2 px in a still of the card in the hand, the bar asks for 3 (B1820, 3).
+  ctx.strokeStyle = look ? look.ink : PALETTE.creamText;
+  ctx.lineWidth = Math.max(0.8, fontPx * BADGE_WEIGHT);
+  ctx.lineJoin = "round";
   if (rawTextW > innerTextMaxW) {
+    ctx.strokeText(label, bx + badgeW / 2, y + badgeH / 2 + 0.5, innerTextMaxW);
     ctx.fillText(label, bx + badgeW / 2, y + badgeH / 2 + 0.5, innerTextMaxW);
   } else {
+    ctx.strokeText(label, bx + badgeW / 2, y + badgeH / 2 + 0.5);
     ctx.fillText(label, bx + badgeW / 2, y + badgeH / 2 + 0.5);
   }
   ctx.restore();
@@ -979,10 +1296,22 @@ export const renderHouseCardCanvas = (
       const rx = buyRect.x;
       const rw = buyRect.w;
       ctx.fillStyle = PALETTE.ink;
-      ctx.font = `bold ${Math.round(w * 0.038)}px 'Courier New', monospace`;
+      ctx.font = `bold ${Math.round(w * 0.038)}px ${TYPEWRITER}`;
+      spaceType(ctx);
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillText(detail.name, rx, h * 0.20, rw);
+      // A name that does not go into the column at its own width goes on two lines, broken at the space nearest
+      // its middle (the first fresh reading's bar, B1820: no word pressed narrower; one name is so long).
+      const nameLinesOf = (name: string): string[] => {
+        if (ctx.measureText(name).width <= rw) return [name];
+        const spaces = [...name].map((ch, i) => (ch === " " ? i : -1)).filter((i) => i > 0);
+        if (spaces.length === 0) return [name];
+        const at = spaces.reduce((best, i) => (Math.abs(i - name.length / 2) < Math.abs(best - name.length / 2) ? i : best));
+        return [name.slice(0, at), name.slice(at + 1)];
+      };
+      const detailName = nameLinesOf(detail.name);
+      if (detailName.length === 1) typeWord(ctx, detail.name, rx, h * 0.20, rw);
+      else detailName.forEach((line, n) => typeWord(ctx, line, rx, h * (n === 0 ? 0.155 : 0.225), rw));
 
       // Thin divider
       ctx.strokeStyle = PALETTE.tileBorder;
@@ -1009,7 +1338,7 @@ export const renderHouseCardCanvas = (
           h * 0.335,
           "right",
           OWNED_LOOK.fill,
-          Math.round(w * 0.020),
+          Math.round(w * BAR_TYPE_RATIO),
           h * 0.064,
           w * 0.008,
           badgeMaxW,
@@ -1030,10 +1359,11 @@ export const renderHouseCardCanvas = (
         ctx.lineWidth = Math.max(1, Math.round((w * PLATE_LOOK.borderPxAt1024) / 1024));
         ctx.stroke();
         ctx.fillStyle = PLATE_LOOK.ink;
-        ctx.font = `bold ${Math.round(w * PLATE_LOOK.typeOfWidth)}px 'Courier New', monospace`;
+        ctx.font = `bold ${Math.round(w * PLATE_LOOK.typeOfWidth)}px ${TYPEWRITER}`;
+        spaceType(ctx);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(plateText(plate), buyRect.x + buyRect.w / 2, buyRect.y + buyRect.h / 2);
+        typeWord(ctx, plateText(plate), buyRect.x + buyRect.w / 2, buyRect.y + buyRect.h / 2);
       } else if (detail.canBuy) {
         ctx.fillStyle = PALETTE.crimson;
         roundRect(ctx, buyRect.x, buyRect.y, buyRect.w, buyRect.h, w * 0.016);
@@ -1042,10 +1372,11 @@ export const renderHouseCardCanvas = (
         ctx.lineWidth = Math.max(2, w * 0.003);
         ctx.stroke();
         ctx.fillStyle = PALETTE.creamText;
-        ctx.font = `bold ${Math.round(w * 0.040)}px 'Courier New', monospace`;
+        ctx.font = `bold ${Math.round(w * 0.040)}px ${TYPEWRITER}`;
+        spaceType(ctx);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("BUY", buyRect.x + buyRect.w / 2, buyRect.y + buyRect.h / 2);
+        typeWord(ctx, "BUY", buyRect.x + buyRect.w / 2, buyRect.y + buyRect.h / 2);
       } else {
         ctx.fillStyle = PALETTE.struckFill;
         roundRect(ctx, buyRect.x, buyRect.y, buyRect.w, buyRect.h, w * 0.016);
@@ -1054,10 +1385,11 @@ export const renderHouseCardCanvas = (
         ctx.lineWidth = Math.max(2, w * 0.003);
         ctx.stroke();
         ctx.fillStyle = PALETTE.struckText;
-        ctx.font = `bold ${Math.round(w * 0.038)}px 'Courier New', monospace`;
+        ctx.font = `bold ${Math.round(w * 0.038)}px ${TYPEWRITER}`;
+        spaceType(ctx);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("BUY", buyRect.x + buyRect.w / 2, buyRect.y + buyRect.h / 2);
+        typeWord(ctx, "BUY", buyRect.x + buyRect.w / 2, buyRect.y + buyRect.h / 2);
         // Clear crimson strikethrough across BUY button
         ctx.strokeStyle = PALETTE.crimson;
         ctx.lineWidth = Math.max(3, w * 0.006);
@@ -1107,10 +1439,11 @@ export const renderHouseCardCanvas = (
         ctx.stroke();
       }
       ctx.fillStyle = PALETTE.ink;
-      ctx.font = `bold ${Math.round(w * 0.038)}px 'Courier New', monospace`;
+      ctx.font = `bold ${Math.round(w * 0.038)}px ${TYPEWRITER}`;
+      spaceType(ctx);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("BACK", backRect.x + backRect.w / 2, backRect.y + backRect.h / 2);
+      typeWord(ctx, "BACK", backRect.x + backRect.w / 2, backRect.y + backRect.h / 2);
       return;
     }
   }
@@ -1148,24 +1481,29 @@ export const renderHouseCardCanvas = (
     }
 
     ctx.fillStyle = active ? PALETTE.creamText : PALETTE.ink;
-    ctx.font = `bold ${Math.round(w * 0.034)}px 'Courier New', monospace`;
+    ctx.font = `bold ${Math.round(w * 0.034)}px ${TYPEWRITER}`;
+    spaceType(ctx);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(tabRegion.id, rect.x + rect.w / 2, rect.y + rect.h * (active ? 0.45 : 0.50), rect.w * 0.92);
+    typeWord(ctx, tabRegion.id, rect.x + rect.w / 2, rect.y + rect.h * (active ? 0.45 : 0.50), rect.w * 0.92);
   }
 
   const tilesById = new Map(getVisibleTiles(state, playerNonPotDollars, cfg).map((t) => [t.id, t]));
   const cols = layout.cols;
 
-  const badgeFontPx = Math.round(w * (cols === 4 ? 0.0135 : 0.0155));
-  const badgeH = Math.round(h * 0.046);
-  const badgeInsetX = w * 0.009;
-  const badgeInsetY = h * 0.014;
+  // The badges in the bar's type, and the pictures' place (TILE_PRINT, BAR_TYPE_RATIO).
+  const barFontPx = Math.round(w * BAR_TYPE_RATIO);
+  const badgeH = Math.round(w * TILE_PRINT.badgeH);
+  const badgeInsetX = w * TILE_PRINT.badgeInsetX;
+  const badgeInsetY = h * TILE_PRINT.pictureTop;
+  const badgeGap = w * TILE_PRINT.badgeGap;
+  void cols;
 
   for (const tileRegion of layout.tiles) {
     const tile = tilesById.get(tileRegion.id);
     if (!tile) continue;
-    const { x, y, w: cellW, h: cellH } = uvBoxToCanvasRect(tileRegion.uv, w, h);
+    const rect = uvBoxToCanvasRect(tileRegion.uv, w, h);
+    const { x, y, w: cellW, h: cellH } = rect;
     const affordable = tile.affordable;
     const hovered = state.hoveredItemId === tile.id;
     const ownedCount = sanitizeNonNegInt(ownedCounts?.[tile.id], 0);
@@ -1198,33 +1536,27 @@ export const renderHouseCardCanvas = (
       ctx.stroke();
     }
 
+    const picture = tilePicture(rect, w, h);
     ctx.save();
     if (!affordable) ctx.globalAlpha = 0.45;
-    drawItemIcon(ctx, tile.id, x + cellW / 2, y + cellH * TILE_ICON.cy, Math.min(cellW, cellH) * TILE_ICON.size);
+    drawItemIcon(ctx, tile.id, picture.cx, picture.cy, picture.size);
     ctx.restore();
 
+    // The badges, over the picture's upper part: OWNED at the right; SHORT at the left on OWNED's line where the
+    // two go side by side at their own width, under it where they do not. Neither is pressed narrower than its
+    // words while it goes into the tile's width.
     const innerBadgeSpan = Math.max(1, cellW - badgeInsetX * 2);
-    const badgeGap = Math.max(4, w * 0.004);
-    const shortMaxW = ownedCount > 0 ? Math.max(1, innerBadgeSpan * 0.42 - badgeGap * 0.5) : innerBadgeSpan;
-    const ownedMaxW = !affordable ? Math.max(1, innerBadgeSpan * 0.58 - badgeGap * 0.5) : innerBadgeSpan;
-
-    if (!affordable) {
-      drawCornerBadge(
-        ctx,
-        "SHORT",
-        x + badgeInsetX,
-        y + badgeInsetY,
-        "left",
-        PALETTE.shortBadgeBg,
-        badgeFontPx,
-        badgeH,
-        w * 0.006,
-        shortMaxW,
-      );
-    }
+    ctx.save();
+    ctx.font = `bold ${barFontPx}px ${TYPEWRITER}`;
+    spaceType(ctx, BADGE_WEIGHT);
+    const badgeWidthOf = (label: string): number => ctx.measureText(label).width + BADGE_PAD_X * 2;
+    const ownedLabel = ownedCount > 1 ? `OWNED x${ownedCount}` : "OWNED";
+    const ownedW = ownedCount > 0 ? badgeWidthOf(ownedLabel) : 0;
+    const shortW = !affordable ? badgeWidthOf("SHORT") : 0;
+    ctx.restore();
+    const sideBySide = ownedCount === 0 || affordable || ownedW + badgeGap + shortW <= innerBadgeSpan;
 
     if (ownedCount > 0) {
-      const ownedLabel = ownedCount > 1 ? `OWNED x${ownedCount}` : "OWNED";
       drawCornerBadge(
         ctx,
         ownedLabel,
@@ -1232,13 +1564,30 @@ export const renderHouseCardCanvas = (
         y + badgeInsetY,
         "right",
         OWNED_LOOK.fill,
-        badgeFontPx,
+        barFontPx,
         badgeH,
         w * 0.006,
-        ownedMaxW,
+        innerBadgeSpan,
         ownedLook,
       );
     }
+
+    if (!affordable) {
+      drawCornerBadge(
+        ctx,
+        "SHORT",
+        x + badgeInsetX,
+        y + badgeInsetY + (sideBySide ? 0 : badgeH + badgeGap),
+        "left",
+        PALETTE.shortBadgeBg,
+        barFontPx,
+        badgeH,
+        w * 0.006,
+        innerBadgeSpan,
+      );
+    }
+
+    const priceY = y + cellH - h * TILE_PRINT.priceUp;
 
     const priceInsetX = w * 0.015;
     drawPrice(
@@ -1246,10 +1595,11 @@ export const renderHouseCardCanvas = (
       tile.id,
       tile.price,
       x + cellW - priceInsetX,
-      y + cellH - h * 0.042,
+      priceY,
       Math.round(w * GRID_PRICE_FONT_RATIO),
       "right",
       Math.max(1, cellW - priceInsetX * 2),
+      1,
     );
   }
 };
@@ -1559,6 +1909,8 @@ export const buildShopScene = (
 
   let lastKey = "";
   let redrawCount = 0;
+  // The card's two faces are asked for as the shop is built; the card's first draw waits for them (see draw).
+  void loadShopFaces();
   let hiddenStandIn: THREE.Object3D | null = null;
   let disposed = false;
 
@@ -1900,7 +2252,9 @@ export const buildShopScene = (
       // What the plate of the page that is open says, read from the world alone (src/shop/plate.ts).
       const plate = state.view === "detail" && state.selectedItemId && world.shop ? plateFromWorld(world.shop, state.selectedItemId) : undefined;
       const key = buildHouseCardRenderKey(state, dollars, ownedCounts, plate);
-      if (key !== lastKey) {
+      // The card's first draw waits for its two faces (src/shop/type.ts): until they are in, nothing is drawn and
+      // no key is kept, so the first tick after them draws the card.
+      if (key !== lastKey && shopFacesIn()) {
         if (canvas && canvas.getContext?.("2d")) {
           renderHouseCardCanvas(canvas, state, dollars, cfg, { ownedCounts, plate });
           if (tex) tex.needsUpdate = true;
