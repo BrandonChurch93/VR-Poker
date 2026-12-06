@@ -128,3 +128,50 @@ More pieces, cut to place the words beside the stretches:
 
 Read by the ruling's own rule: H1.12's first word is late by measure, behind a sound that is no word at 0 to about
 0.6 s; A12.04, D1.15 and D1.158 stay sounds outside the words; C11.14 stays one as written, with the open point above.
+
+## Two first words moved by the lead's ruling (B1420 (2) and (3); Dec 6, 2026, 3:23 AM MT)
+
+The ruling: "H1.12: the first word's start moves from 1.202 s to 0.96 s, where the service's letter times and medium.en
+on the whole file agree; the sound before it (0 to about 0.76 s) stays a sound outside the words with its own shape."
+"C11.14: both tools write 0 to 0.942 s as one word, so the stretch is taken as the first sound of Okay drawn out: the
+word's start moves to 0 s, for the mouth and the caption alike." A12.04, D1.15 and D1.158 stay sounds outside the words.
+
+What was built, at no credits and with no sound file changed:
+
+- `FIRST_WORD_START`, `ruledFirstWordStart`, `withFirstWordStart` in `pipeline/sound/lib/retime.mjs`: a list of the two
+  rows, each with the start the lead ruled. Only the first letter of the first word moves: it starts at the ruled start
+  and ends where it ended; no other letter and no other word moves. A word never starts before the file's first sounding
+  slice, so C11.14's start is 0.03 s (MEASURED: where the file first sounds) for the ruling's 0 s.
+- `pipeline/sound/timing.mjs` applies it to a row whose timing passed, before the field for a sound outside the words is
+  read, and writes `timing.firstWordStart` (`from`, `to`, `asked`, the rule) into the cut's own JSON.
+- Shipped by `node pipeline/sound/sound.mjs ship --piece H1.12` and `--piece C11.14`; the two mouth files made again by
+  the faces' unedited maker, `node pipeline/faces/faces.mjs --row H1.12,C11.14`.
+
+MEASURED, before and after:
+
+| row | first word before | first word after | the field before | the field after |
+|---|---|---|---|---|
+| H1.12 | Ahh! 1.202 to 1.302 s | Ahh! 0.96 to 1.302 s | before the words: 0.02 to 1.202 s, sounds 1.042 s, loudest slice at 1.18 s | before the words: 0.02 to 0.96 s, sounds 0.8 s, loudest slice at 0.19 s (4.6 dB under the file's peak) |
+| C11.14 | Okay, 0.582 to 0.942 s | Okay, 0.03 to 0.942 s | before the words: 0.03 to 0.582 s | none: the row has no sound before its words |
+
+Every other word of both rows stands where it stood (pinned in the two test rows of `tests/sound.retime.test.ts`). The
+field's rows are nine now: four before the first word (A10.39, A12.04, D2.34, H1.12), five after the last.
+
+The mouth's shapes, read from `public/faces/<row>.json` before and after (the jaw's curve, 0 shut to 1; the maker as it
+stands, which has not yet the second reading of B1409 (2)):
+
+- H1.12, the word in the mouth file: Ahh 1.200 to 1.300 s before, 0.967 to 1.300 s after. The mark "open": 1.200 to
+  1.233 s before, 1.083 to 1.117 s after. The jaw each 0.1 s from 0 to 1.5 s, before:
+  0.00 0.26 0.27 0.20 0.21 0.01 0.02 0.13 0.00 0.05 0.25 0.25 0.01 0.11 0.01 0.02; after:
+  0.00 0.26 0.27 0.20 0.21 0.01 0.02 0.13 0.00 0.05 0.10 0.00 0.09 0.15 0.01 0.02. The same to 0.9 s; from 1.0 s the
+  jaw's values differ: 0.25 and 0.25 before at 1.0 and 1.1 s, 0.10 and 0.00 after. The jaw's top in 0 to 1.5 s: 0.341 at
+  1.033 s before, 0.275 at 0.200 s after. Whether the mouth lies on the word is UNKNOWN: nobody saw it against the sound.
+- C11.14, the word in the mouth file: Okay 0.583 to 0.950 s before, 0.033 to 0.950 s after. The marks "open": 0.583 and
+  0.833 s before, 0.133 and 0.683 s after. The jaw each 0.1 s from 0 to 1.1 s, before:
+  0.00 0.12 0.10 0.03 0.00 0.09 0.06 0.07 0.17 0.09 0.09 0.02; after:
+  0.00 0.08 0.05 0.02 0.00 0.11 0.09 0.05 0.07 0.10 0.09 0.02. The jaw's top in 0 to 1.1 s: 0.169 at 0.800 s before,
+  0.271 at 0.550 s after.
+
+A pinned number moved, rewritten by `node pipeline/sound/marknumbers.mjs --before HEAD --write` in the same commit
+(B565 (4)): the rows whose first word comes more than 0.1 s after the first sound, 214 before, 213 now (C11.14 left;
+H1.12 stays among them, its word 0.94 s after the file's first sound). No line changed length: 0 lines, 0.000 s.

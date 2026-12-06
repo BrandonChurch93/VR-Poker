@@ -55,11 +55,11 @@ describe("captions by the checked word times", () => {
         at = i + word.w.length;
       }
     }
-    // The first word comes more than 0.1 s after the first sound on 214 of the 568 rows, 214 of them among the 568 that passed.
+    // The first word comes more than 0.1 s after the first sound on 213 of the 568 rows, 213 of them among the 568 that passed.
     // Before the ninth owner's Job 3: 30 of the 76 rows, all 30 among the 74.
     // (It was 31 while C6.21 shipped as a word 2.14 s after its first sound; it has no word now.)
-    expect(timed.filter(([, item]) => lateBy(item.timing!) > 0.1).length).toBe(214);
-    expect(timed.filter(([, item]) => item.timing!.passed && lateBy(item.timing!) > 0.1).length).toBe(214);
+    expect(timed.filter(([, item]) => lateBy(item.timing!) > 0.1).length).toBe(213);
+    expect(timed.filter(([, item]) => item.timing!.passed && lateBy(item.timing!) > 0.1).length).toBe(213);
   });
 
   it("three rows with a late first word: the caption starts on the first word's own tick, not with the file", () => {
