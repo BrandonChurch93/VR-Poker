@@ -621,6 +621,8 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
   for (let i = 0; i < pieces; i++) movePiece(things, t, t.v[0] * h / pieces, t.v[1] * h / pieces, t.v[2] * h / pieces, kind, tick);
 };
 
+/** Two things nearer than this to touching are apart: a millionth of a millimetre. */
+const TOUCHING_M = 1e-9;
 /** Things that are not flat push each other apart, seen from above, and the tall ones may go over. */
 const pushApart = (things: ThingsSlice, tick?: number) => {
   // The free things that are not flat, in the order of the list: nothing in here makes a thing free or not
@@ -639,7 +641,10 @@ const pushApart = (things: ThingsSlice, tick?: number) => {
       let nx = b.p[0] - a.p[0];
       let nz = b.p[2] - a.p[2];
       const d = Math.hypot(nx, nz);
-      if (d >= ra + rb) continue;
+      // Touching counts as apart: two things pushed apart come to lie at their radii's sum less a rounding
+      // (MEASURED: 0.046999999999999986 for 0.047), and a push of that length moves neither. Without this
+      // they woke each other on every tick and never slept.
+      if (d >= ra + rb - TOUCHING_M) continue;
       if (d > 1e-9) { nx /= d; nz /= d; } else { nx = 1; nz = 0; }
       const ma = kindOf(a.kind).mass;
       const mb = kindOf(b.kind).mass;
