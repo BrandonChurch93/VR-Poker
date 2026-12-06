@@ -2286,3 +2286,14 @@ STATED by the hands' builder: a moved restPose changes the length of every reach
 - On scratch 3a62cdf2 (6de7af1c + that row; clean): tsc 0; the shop's 55 files 651 of 651, no expected failure,
   249.68 s.
 - Disk 5,041 MB free.
+
+## 1:48 PM MT, Dec 6 — B1792 (3): the two hands' mouse files on the line alone
+
+MEASURED on fa4e8da2f2870a7b5b6d1b4f16d6f6716b9ba5af (the line alone, without bc4f141f, clean tree): tests/hands.mouse-reach.test.ts and
+tests/hands.mouse-reach-two.test.ts, 19 of 22, 3 failed, 433.59 s. The three by name are the same three that fail on 659be97c (the line with
+bc4f141f): "each of his own things is taken by the hand nearer it, and no wrist goes past the bound (the bound's flag on: false)" (house_card,
+grasp left 0.603 m, right 0.574 m, a wrist at 0.7641 m against 0.710001); "the last stroke (B1319, 2 c and d)" (stack.You.0 in the left hand
+to (-0.05, 0.08), 11.0 mm against 10); "a carry across the other hand (the lead's B1382, 7)" (keys across to (0.44, 0), 190.07 mm against 10).
+So the labels' commit bc4f141f does not move them; they stand on the line.
+
+Next: the card in the hand at 25 px a degree, each of the three tabs (B1792 (5)); the reading lens of capture.mjs gets a flag for it.
