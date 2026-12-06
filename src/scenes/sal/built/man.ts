@@ -1388,6 +1388,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         liftBlendClearance("L");
       }
     }
+    // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
+    if (!servePlan && sipRig.clearRightStandingProps(safeWorld)) {
+      wristGuard.apply();
+      sipRig.clearRightStandingProps(safeWorld);
+      liftBlendClearance("R");
+    }
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     if (cigarGlide && own && own.heldBy === null) {
       _m1.copy(body.holds[cigarGlide.hand].matrixWorld).multiply(cigarGlide.mat);
