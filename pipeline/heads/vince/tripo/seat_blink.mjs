@@ -17,6 +17,8 @@
 //   --look NAME:eyeLookUpLeft=0.4666,eyeLookUpRight=0.4666,...: the --blinks cells wear this look in place of the page's own of that frame
 //   (its eight look shapes cleared, these set, each eyeball turned to it by the head's own eyeTurnDegrees); the stills are named
 //   MAN.TIER.lookNAMEBlinkLaidB.png. While such a cell is drawn the page's own applyFace is held, so the eyeballs stay turned.
+//   --lean: the two stills that only set the page to the frame (and are thrown away) are drawn at 64 x 36 px; the two stills that are
+//   kept are drawn at the format as before. For the film tier, whose stills take minutes each on a machine that draws without a card.
 //   --fov: degrees upright; 17 is his reader's own (the "3x" of his bench). More than one, parted by commas: the stills of the first
 //   go into DIR, those of each further one into DIR_fovN (8.5 is the "6x").
 //
@@ -43,6 +45,7 @@ const blinks = flag("blinks", "").split(",").filter(Boolean).map(Number);
 const lookArg = flag("look", null);
 const look = lookArg ? { name: lookArg.split(":")[0], shapes: Object.fromEntries(lookArg.split(":")[1].split(",").map((kv) => { const [k, v] = kv.split("="); if (!k.startsWith("eyeLook")) throw new Error("--look takes eyeLook shapes only"); return [k, Number(v)]; })) } : null;
 const blinkToo = process.argv.includes("--blink-too");
+const lean = process.argv.includes("--lean");
 const scan = flag("scan", null) ? flag("scan", null).split(",").map(Number) : null;
 fs.mkdirSync(out, { recursive: true });
 const sha = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex");
@@ -101,12 +104,14 @@ try {
       if (blinkToo) cells.push({ name: "fullBlink", cap: null, full: true });
       for (const b of blinks) cells.push({ name: (look ? "look" + look.name + "BlinkLaid" : "blinkLaid") + String(b).replace(".", "_"), cap: null, laid: b, look: look ? look.shapes : null });
       for (const cell of cells) {
-        const r = await page.evaluate(({ man, frame, place, fov, cell, format }) => {
+        const r = await page.evaluate(({ man, frame, place, fov, cell, format, lean }) => {
           const T = window.__THREE_REF; const root = window.__WORLD_ROOT; const mount = root.getObjectByName(man + "_head_mount"); if (!mount) throw new Error("no " + man + "_head_mount");
+          if (lean) window.vrPoker.setFormat(64, 36);
           window.vrPoker.setCamera(null); window.vrPoker.still("room.v1", frame); root.updateMatrixWorld(true);
           const balls = ["eyeball_L", "eyeball_R"].map((n) => mount.getObjectByName(n)); if (balls.some((b) => !b)) throw new Error(man + " has no eyeball_L / eyeball_R");
           const pos = balls.map((b) => b.getWorldPosition(new T.Vector3())); const aim = pos[0].clone().add(pos[1]).multiplyScalar(0.5).toArray();
           window.vrPoker.setCamera(place, aim, fov); window.vrPoker.still("eyes", frame); root.updateMatrixWorld(true);
+          if (lean) window.vrPoker.setFormat(format[0], format[1]);
           // where each ball's middle falls in the picture and how far it is from the seat
           const cam = new T.PerspectiveCamera(fov, format[0] / format[1], 0.05, 50); cam.position.fromArray(place); cam.lookAt(new T.Vector3().fromArray(aim)); cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
           const ballsSeen = {}; balls.forEach((b) => { const p = b.getWorldPosition(new T.Vector3()); const d = p.distanceTo(cam.position); const s = p.clone().project(cam); ballsSeen[b.name] = { px: [+(((s.x + 1) / 2) * format[0]).toFixed(1), +(((1 - s.y) / 2) * format[1]).toFixed(1)], fromTheSeatM: +d.toFixed(4) }; });
@@ -138,7 +143,7 @@ try {
           window.__HOLD_FACES = false;
           meshes.forEach((m, i) => { m.morphTargetInfluences = real[i]; for (let k = 0; k < kept[i].length; k++) m.morphTargetInfluences[k] = kept[i][k]; });
           return { url, urlNoBalls, aim, ballsSeen, pageEyeShapes, drawn, onSkin, ballTurns, mountPitchDownDeg: +((e.x * 180) / Math.PI).toFixed(2) };
-        }, { man, frame, place, fov, cell, format });
+        }, { man, frame, place, fov, cell, format, lean });
         const f = `${outF}/${man}.${tier}.${cell.name}.png`; fs.writeFileSync(f, pngOf(r.url)); fs.writeFileSync(f.replace(/\.png$/, ".noballs.png"), pngOf(r.urlNoBalls));
         fs.writeFileSync(f + ".record.json", JSON.stringify({ tool: "pipeline/heads/vince/tripo/seat_blink.mjs", checkout: { commit, parents, filesThatDifferFromTheCommit: changes, theyAre: changed }, commitLabel: `${commit}${changes ? `+${changes}changes` : ""}`,
           page: `?mode=capture&tier=${tier}&preset=hand.before-draw, take of seed ${seed}, frame ${frame}, view eyes`, take, tier, px: format, man, frame,
