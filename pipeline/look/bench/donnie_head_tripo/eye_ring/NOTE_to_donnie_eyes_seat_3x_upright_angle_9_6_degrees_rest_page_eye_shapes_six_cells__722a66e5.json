@@ -1,0 +1,157 @@
+{
+ "noteTo": "donnie_eyes_seat_3x_upright_angle_9_6_degrees_rest_page_eye_shapes_six_cells__722a66e5.png",
+ "sheetSha256": "f428bf07ca444023985d90c0de3a584f22ccde5c126a717d5123fde8c196855f",
+ "by": "Donnie's head's builder, by the lead's order B1803 (3); the sheet and its record keep their names and bytes",
+ "whatTheSheetsNameAndRecordDoNotSay": "The sheet's name says 'page eye shapes'. That is wrong. The six stills were drawn by seat_pair.mjs WITHOUT --page-eye-look: every shape of the head stood at 0 (the lids at the file's rest) while the balls were turned as the page turns them at frame 33 (the look at the cards). The page never shows that state: at that frame it also sets the eye shapes listed below, and the head is pitched 28 degrees down.",
+ "whatFollows": "The readers' ranking of the factors 1, 3 and 6 (B1787, B1789) and the faults they named on this sheet were read on cells no player sees. The lead's B1803: factor 6 stays in 20fb5d52 until a new blind sheet (the look held on the player, the page's own eye shapes) is read.",
+ "theHeadsPitchAtThatFrameDeg": {
+  "value": 28,
+  "readBy": "neck_probe.mjs record field thePagesOwnLookAtFrame33Deg, yaw 0.18, pitch down 28, roll 0"
+ },
+ "theSixStillsOwnRecords": [
+  {
+   "still": "x1.film.rest.png",
+   "stillSha256": "0d7dabfece5caad55b42a373e436479c1e38ae63d9cbaa318a9bb4412acd2354",
+   "eyeShapesTheStillWasDrawnWith": {},
+   "pageEyeLookKept": false,
+   "eyeShapesThePageHadSetAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookInLeft": 0.3442,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.9,
+    "eyeLookInRight": 0.3899
+   },
+   "thePagesOwnTurnOfTheBallsAtThatFrameDeg": {
+    "eyeball_L": {
+     "down": 23.4,
+     "toHisLeft": -10.33
+    },
+    "eyeball_R": {
+     "down": 23.4,
+     "toHisLeft": 11.7
+    }
+   }
+  },
+  {
+   "still": "x3.film.rest.png",
+   "stillSha256": "c6388491537957bb83be6419998b0c06d25b1e98957a0a9c0574025cb9622166",
+   "eyeShapesTheStillWasDrawnWith": {},
+   "pageEyeLookKept": false,
+   "eyeShapesThePageHadSetAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookInLeft": 0.3442,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.9,
+    "eyeLookInRight": 0.3899
+   },
+   "thePagesOwnTurnOfTheBallsAtThatFrameDeg": {
+    "eyeball_L": {
+     "down": 23.4,
+     "toHisLeft": -10.33
+    },
+    "eyeball_R": {
+     "down": 23.4,
+     "toHisLeft": 11.7
+    }
+   }
+  },
+  {
+   "still": "x6.film.rest.png",
+   "stillSha256": "5acdc5bf47e9ad9d2aa7a9ff814e457abe8cc2451e4c83119357177c1d24e1ed",
+   "eyeShapesTheStillWasDrawnWith": {},
+   "pageEyeLookKept": false,
+   "eyeShapesThePageHadSetAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookInLeft": 0.3442,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.9,
+    "eyeLookInRight": 0.3899
+   },
+   "thePagesOwnTurnOfTheBallsAtThatFrameDeg": {
+    "eyeball_L": {
+     "down": 23.4,
+     "toHisLeft": -10.33
+    },
+    "eyeball_R": {
+     "down": 23.4,
+     "toHisLeft": 11.7
+    }
+   }
+  },
+  {
+   "still": "x1.rough.rest.png",
+   "stillSha256": "7f9f6e67ec4fc6912559583c946f28dd5d7536e5e86419cb23cdca9ecae9ad5a",
+   "eyeShapesTheStillWasDrawnWith": {},
+   "pageEyeLookKept": false,
+   "eyeShapesThePageHadSetAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookInLeft": 0.3442,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.9,
+    "eyeLookInRight": 0.3899
+   },
+   "thePagesOwnTurnOfTheBallsAtThatFrameDeg": {
+    "eyeball_L": {
+     "down": 23.4,
+     "toHisLeft": -10.33
+    },
+    "eyeball_R": {
+     "down": 23.4,
+     "toHisLeft": 11.7
+    }
+   }
+  },
+  {
+   "still": "x3.rough.rest.png",
+   "stillSha256": "0337aed9fac045e8a1f7edd34bea7dadaad0cc9c63da82cca353c77dba8d94dd",
+   "eyeShapesTheStillWasDrawnWith": {},
+   "pageEyeLookKept": false,
+   "eyeShapesThePageHadSetAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookInLeft": 0.3442,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.9,
+    "eyeLookInRight": 0.3899
+   },
+   "thePagesOwnTurnOfTheBallsAtThatFrameDeg": {
+    "eyeball_L": {
+     "down": 23.4,
+     "toHisLeft": -10.33
+    },
+    "eyeball_R": {
+     "down": 23.4,
+     "toHisLeft": 11.7
+    }
+   }
+  },
+  {
+   "still": "x6.rough.rest.png",
+   "stillSha256": "0863fa2e3c0c653f8505e79110760cb9982dd1b8932b8a845e4f4189945885f9",
+   "eyeShapesTheStillWasDrawnWith": {},
+   "pageEyeLookKept": false,
+   "eyeShapesThePageHadSetAtThatFrame": {
+    "eyeBlinkLeft": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookInLeft": 0.3442,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownRight": 0.9,
+    "eyeLookInRight": 0.3899
+   },
+   "thePagesOwnTurnOfTheBallsAtThatFrameDeg": {
+    "eyeball_L": {
+     "down": 23.4,
+     "toHisLeft": -10.33
+    },
+    "eyeball_R": {
+     "down": 23.4,
+     "toHisLeft": 11.7
+    }
+   }
+  }
+ ]
+}
