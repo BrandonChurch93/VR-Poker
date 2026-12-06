@@ -36,11 +36,7 @@ const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { face
   const obstacles: Box[] = [];
   for (const man of MEN) {
     const p = manPose(world, man, c);
-    const hr = p.headRadius * 1.2;
-    faces.push({
-      min: [p.head[0] - hr, p.head[1] - hr, p.head[2] - hr],
-      max: [p.head[0] + hr, p.head[1] + hr, p.head[2] + hr],
-    });
+    faces.push(headBox(world, man, c));
     const limb = 0.027 * (p.headRadius / CHARACTERS[man].build.headTop);
     const handRad = limb * 1.2;
     const hands: [Vec3, string | null][] = [
