@@ -694,9 +694,17 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
         });
         expect(roughBodyMeshes, "B373 rough body skinned meshes <= 2").toBeLessThanOrEqual(2);
         expect(roughBodyTris, "B373 rough body triangles <= 10,000").toBeLessThanOrEqual(10_000);
-        // Every rough mesh name and material exists in film; skeleton and animation clips match identically.
-        for (const name of roughWorn.meshNames) expect(filmWorn.meshNames).toContain(name);
-        for (const mat of roughWorn.plainMaterialNames) expect(filmWorn.plainMaterialNames).toContain(mat);
+        // Every rough mesh name and material exists in film — except the rough-only merged cigar mesh
+        // (`cigar` <- film `cigar_1`/`cigar_2`/`cigar_4`) and its two rough-only painted atlases
+        // (`clay_cigar_atlas`, `clay_eye_atlas`, B1264 (2)+(3) / B1267 (4)+(5)); skeleton and clips match identically.
+        const ROUGH_MERGED_MESHES = new Set(["cigar"]);
+        const ROUGH_MERGED_ATLAS_MATS = new Set(["clay_cigar_atlas", "clay_eye_atlas"]);
+        for (const name of roughWorn.meshNames) {
+          if (!ROUGH_MERGED_MESHES.has(name)) expect(filmWorn.meshNames).toContain(name);
+        }
+        for (const mat of roughWorn.plainMaterialNames) {
+          if (!ROUGH_MERGED_ATLAS_MATS.has(mat)) expect(filmWorn.plainMaterialNames).toContain(mat);
+        }
         expect(roughMan.bones.length).toBe(filmMan.bones.length);
         expect([...roughMan.names].sort()).toEqual([...filmMan.names].sort());
 
