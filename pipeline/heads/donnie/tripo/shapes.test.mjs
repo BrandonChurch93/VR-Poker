@@ -626,6 +626,22 @@ describe("Donnie's lids from the seat at 26.3 degrees upright: the edges at both
         expect(s.px).toBe(0);
       });
     }
+    // B1844 (7), B1860 (1): the picture's left eye at the look at his cards is some 12 px wide and half behind the nose's bridge. The two edge
+    // rows above stay written as they are. This row is what a seat's camera can read there, the head's builder's own default until the lead
+    // rules another: the columns 2 px or more inside each end of that eye's opening, each edge against the line through its two neighbours
+    // (lid_edge.py's twoPxInsideTheEnds), under the same bars: under 1.3 px, and 0 px of an edge crossing the ball.
+    it(`${tier}, the look at his cards (frame 33), the picture's left eye 2 px inside its ends: each edge under 1.3 px from the line through its two neighbours and nothing crosses the ball, read on this head file`, () => {
+      const r = page.tiers[tier];
+      const e = r?.cards?.eyesFromThePicturesLeft?.[0]?.twoPxInsideTheEnds;
+      expect(e, `no reading of the ${tier} head's left eye 2 px inside its ends at the look at his cards in lid_edge_on_the_page_26_3.json`).toBeTruthy();
+      console.log(`donnie tripo head, ${tier}, the picture's left eye at the look at his cards from the seat at 26.3 degrees upright, 2 px inside its ends: ${e.columnsRead} columns, lower edge ${e.lowerEdgeFromTheLineThroughItsTwoNeighbours.greatestPx} px at column ${e.lowerEdgeFromTheLineThroughItsTwoNeighbours.atColumn}, upper edge ${e.upperEdgeFromTheLineThroughItsTwoNeighbours.greatestPx} px at column ${e.upperEdgeFromTheLineThroughItsTwoNeighbours.atColumn}, crossed ${e.crossedPx} px (bars under 1.3, under 1.3, 0); read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
+      expect(r.headSha256).toBe(own());
+      expect(r.cards.camera.fovDeg).toBe(26.3);
+      expect(e.columnsRead).toBeGreaterThanOrEqual(4);
+      expect(e.lowerEdgeFromTheLineThroughItsTwoNeighbours.greatestPx).toBeLessThan(1.3);
+      expect(e.upperEdgeFromTheLineThroughItsTwoNeighbours.greatestPx).toBeLessThan(1.3);
+      expect(e.crossedPx).toBe(0);
+    });
     it(`${tier}, eyeBlink 1: 0 px of the ball show from the seat, read on this head file`, () => {
       const r = page.tiers[tier];
       expect(r?.blink, `no reading of the ${tier} head at eyeBlink 1 in lid_edge_on_the_page_26_3.json`).toBeTruthy();

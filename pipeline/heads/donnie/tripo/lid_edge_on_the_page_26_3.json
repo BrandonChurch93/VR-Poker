@@ -223,6 +223,18 @@
        "px": 0,
        "atColumns": []
       },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 8,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 499
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 504
+       },
+       "crossedPx": 0
+      },
       "darkBeside": {
        "px": 41,
        "underTheBallsLowestPx": 1,
@@ -269,6 +281,18 @@
        "columns": 0,
        "px": 0,
        "atColumns": []
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 13,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 581
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 574
+       },
+       "crossedPx": 0
       },
       "darkBeside": {
        "px": 28,
@@ -592,6 +616,18 @@
         505
        ]
       },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 6,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 502
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 3.5,
+        "atColumn": 505
+       },
+       "crossedPx": 4
+      },
       "darkBeside": {
        "px": 4,
        "underTheBallsLowestPx": 2,
@@ -638,6 +674,18 @@
        "columns": 0,
        "px": 0,
        "atColumns": []
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 15,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 572
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 573
+       },
+       "crossedPx": 0
       },
       "darkBeside": {
        "px": 9,
