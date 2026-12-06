@@ -29,7 +29,7 @@
   0.10773
  ],
  "neck": {
-  "note": "under the cut a plain neck runs down to the old head's ring (8d815493: y -0.244, middle z -0.1281, half width 0.0639, half depth 0.0530), where the body's collar was built round the old neck.",
+  "note": "the old head's ring (8d815493: y -0.244, middle z -0.1281, half width 0.0639, half depth 0.0530), where the body's collar was built round the old neck. The still head (still_head.py) runs its plain neck down to it. The fitted head no longer does (lead's B1296 (2)): fit_head.py takes from the ring only the order of the cut's places round the neck; its column is neck.column's and ends under the collar's top edge.",
   "ringYM": -0.244,
   "ringMiddleXZM": [
    0.0,
