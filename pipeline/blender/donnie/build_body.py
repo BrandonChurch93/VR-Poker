@@ -1021,6 +1021,13 @@ def build_arms_and_hands():
 
 # ---------------------------------------------------------------- 4. Clay neck & clean clay stand-in head
 def build_neck():
+    # B1395 (1), Dec 6, 2026: the body's neck piece is out of Donnie's body files; his head brings its own neck
+    # (the heads' pair 86a2d783). The seated film file gets none. The rough parts file still gets it, as the
+    # last triangles of donnie_skin: the rough pack's shadow set is thinned from the whole of donnie_skin, so the
+    # body casts the neck's shadow as before, and the pack leaves the piece out of the main draw by the plan's
+    # "shadowOnly" (pipeline/blender/donnie/rough_pack.json). The standing stills keep it.
+    if POSE == "seated" and LEVEL == "film":
+        return
     ST = B["standing"]
     p_skin = part("donnie_skin", "donnie_clay_skin")
     z0 = ST["neckBaseZ"] - 0.025 + DZ

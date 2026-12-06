@@ -8,7 +8,7 @@
   "levels": {
     "rough": {
       "body": "donnie-body.rough.glb",
-      "bodySha256": "09a64309ae9f005389a84912c84d325ccadcf1b66e61997aae3078eae495b772",
+      "bodySha256": "dc02a4185ed50d968c1161c7c66679ca38ead8ec81477b60b8f6033de4e8f40a",
       "headOfTheLipsFile": "e794dacc52a3e6b4784f066ed030c6fcc488f3edc3566003a0b885b9f7c921e7",
       "poses": {
         "glass_sip": {
@@ -46,7 +46,7 @@
     },
     "film": {
       "body": "donnie-body.film.glb",
-      "bodySha256": "3c6ac257772df6b200045e82e4426511580515a51e01a7943733b6bb232cdc41",
+      "bodySha256": "0ba2b2ef68d002a48fc5ef11ce3a643e3061ff97a51b0de3dc1c1dbc50adf556",
       "headOfTheLipsFile": "717511d4505ec056528cfe9789b74b2b0d94910aa71d8e9328cda9f57a9dce2f",
       "poses": {
         "glass_sip": {
