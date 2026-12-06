@@ -484,7 +484,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       const cardsSig = cards
         ? `${Math.round(cards.min[0] * 100)},${Math.round(cards.min[1] * 100)},${Math.round(cards.min[2] * 100)},${Math.round(cards.max[0] * 100)},${Math.round(cards.max[1] * 100)},${Math.round(cards.max[2] * 100)}`
         : "";
-      const checkInterval = anyActing ? 1 : 6;
+      const checkInterval = anyActing ? 3 : 6;
       let faceNeedsCheck = false;
       if (allPlaced && slideTargets.size === 0 && !headMoved && linesKey === cache.linesKey && actionsKey === cache.actionsKey && cardsSig === cache.cardsSig && tick - cache.lastCheckTick < checkInterval) {
         const eyesFast = eyesView(inputs.head, c);
