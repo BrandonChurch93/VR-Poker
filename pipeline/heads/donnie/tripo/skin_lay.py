@@ -79,7 +79,7 @@ ap.add_argument('--off', type=float, default=0.3); ap.add_argument('--on', type=
 ap.add_argument('--chord', type=float, default=0.4); ap.add_argument('--least', type=float, default=1.2); ap.add_argument('--rounds', type=int, default=3); ap.add_argument('--points', type=int, default=300)
 ap.add_argument('--relax', type=int, default=0); ap.add_argument('--lam', type=float, default=0.5); ap.add_argument('--cap', type=float, default=2.5); ap.add_argument('--flips', type=int, default=0)
 ap.add_argument('--linings', default=''); ap.add_argument('--under', type=float, default=1.5); ap.add_argument('--bake', action='store_true'); ap.add_argument('--moves', type=int, default=0); ap.add_argument('--folds', default='wind', choices=['wind', 'cut', 'keep']); ap.add_argument('--paint', action='store_true'); ap.add_argument('--laid-edge', type=float, default=0.0); ap.add_argument('--keep-picture', action='store_true'); ap.add_argument('--both-sides', action='store_true')
-ap.add_argument('--moves-floor', type=float, default=0.0); ap.add_argument('--field-hair-rows', default=''); ap.add_argument('--field-hair-under', type=float, default=1.5); ap.add_argument('--field-hair-front', type=float, default=0.5)
+ap.add_argument('--moves-floor', type=float, default=0.0); ap.add_argument('--field-cliff', type=float, default=0.0); ap.add_argument('--field-cliff-margin', type=float, default=0.3); ap.add_argument('--field-steep', type=float, default=0.35); ap.add_argument('--field-hair-rows', default=''); ap.add_argument('--field-hair-under', type=float, default=1.5); ap.add_argument('--field-hair-front', type=float, default=0.5)
 ap.add_argument('--field', default=''); ap.add_argument('--field-linings', default=''); ap.add_argument('--field-under', type=float, default=2.0); ap.add_argument('--field-stiff', type=float, default=60.0); ap.add_argument('--field-grid', type=float, default=0.2); ap.add_argument('--field-back', default='lay', choices=['lay', 'hold']); ap.add_argument('--field-chart', type=float, default=0.0); ap.add_argument('--field-window', default=''); ap.add_argument('--field-even', type=int, default=0); ap.add_argument('--field-hair', type=float, default=0.3)
 a = ap.parse_args()
 box = np.array([float(v) for v in a.box.split(',')])
@@ -295,6 +295,32 @@ def field_lay():
             if sgn < 0 or not a.both_sides: raise SystemExit(0)
             continue
         if os.environ.get('FIELD_DBG'): np.savez(os.environ['FIELD_DBG'] + ('L' if sgn > 0 else 'R') + '.npz', xy=xy, Tw=Tw[R], lin=lin_t[R], fixed=fixed, free=free, xy0=np.c_[Pw @ e1, Pw @ e2])
+        # 1g+. THE CLIFFS (--field-cliff mm, 0 = off). Where the direction sees his ear's rim in front of what lies behind it, the depth jumps, and
+        # an edge of the net that crosses the jump makes a sloping face that his head does not have (from the seat it catches the light as a
+        # thin bright line along the ear). Each free point with such an edge goes, in the flat map, to --field-cliff-margin mm before the
+        # nearest jump on its edges, on its own side: the face then stands along the direction, on his rim. A move that would turn one of
+        # the point's triangles over is halved, four times at most, then left.
+        cliff_rep = None
+        if a.field_cliff > 0:
+            def nd_(pts):
+                cx_ = np.clip(np.round((pts[:, 0] - lo[0]) / g).astype(int), 0, W_ - 1); cy_ = np.clip(np.round((pts[:, 1] - lo[1]) / g).astype(int), 0, H_ - 1)
+                return depth[cy_, cx_] - np.where(np.isin(kd_[cy_, cx_], [1, 3, 4, 6]), 0.0, a.field_under)
+            went_c = 0; tried_c = 0
+            for round_ in range(2):
+                for p_ in fi:
+                    best = None
+                    for q_ in nb_.get(int(p_), []):
+                        ln_e = float(np.linalg.norm(xy[q_] - xy[p_])); n_s = int(ln_e / g) + 2
+                        if ln_e < 2 * a.field_cliff_margin: continue
+                        tt_ = np.linspace(0, 1, n_s); dl = nd_(xy[p_][None] + tt_[:, None] * (xy[q_] - xy[p_])[None]); jm = np.nonzero(np.abs(np.diff(dl)) > a.field_cliff)[0]
+                        if len(jm) and (best is None or tt_[jm[0]] * ln_e < best[0]): best = (tt_[jm[0]] * ln_e, q_, ln_e)
+                    if best is None or best[0] <= a.field_cliff_margin + 1e-6: continue
+                    tried_c += 1; step_ = (best[0] - a.field_cliff_margin) / best[2] * (xy[best[1]] - xy[p_]); tl = trR[inc_[int(p_)]]
+                    for _h in range(5):
+                        c_ = xy[p_] + step_; xs = np.where((tl == p_)[..., None], c_, xy[tl]); ar_c = 0.5 * ((xs[:, 1, 0] - xs[:, 0, 0]) * (xs[:, 2, 1] - xs[:, 0, 1]) - (xs[:, 1, 1] - xs[:, 0, 1]) * (xs[:, 2, 0] - xs[:, 0, 0]))
+                        if ar_c.min() > 1e-3: xy[p_] = c_; went_c += 1; break
+                        step_ = step_ * 0.5
+            cliff_rep = dict(jumpMm=a.field_cliff, marginMm=a.field_cliff_margin, pointMovesTried=tried_c, taken=went_c, turnedOverAfter=int((areas(xy) <= 0).sum()))
         qx = (xy[fi, 0] - lo[0]) / g; qy = (xy[fi, 1] - lo[1]) / g; x0 = np.clip(np.floor(qx).astype(int), 0, W_ - 2); y0 = np.clip(np.floor(qy).astype(int), 0, H_ - 2); fx = np.clip(qx - x0, 0, 1); fy = np.clip(qy - y0, 0, 1)
         d4 = np.stack([depth[y0, x0], depth[y0, x0 + 1], depth[y0 + 1, x0], depth[y0 + 1, x0 + 1]], 1); nx = np.clip(np.round(qx).astype(int), 0, W_ - 1); ny = np.clip(np.round(qy).astype(int), 0, H_ - 1)
         bil = d4[:, 0] * (1 - fx) * (1 - fy) + d4[:, 1] * fx * (1 - fy) + d4[:, 2] * (1 - fx) * fy + d4[:, 3] * fx * fy; dq = np.where(np.ptp(d4, 1) < 1.0, bil, depth[ny, nx]); kq = kd_[ny, nx]; hairy = ~np.isin(kq, [1, 3, 4, 6])
@@ -334,7 +360,7 @@ def field_lay():
         tr3 = Pw[Tw[R]]; fnv = np.cross(tr3[:, 1] - tr3[:, 0], tr3[:, 2] - tr3[:, 0]) @ v; ar_ = 0.5 * np.linalg.norm(np.cross(tr3[:, 1] - tr3[:, 0], tr3[:, 2] - tr3[:, 0]), axis=1)
         sides.append(dict(side='hisLeft' if sgn > 0 else 'hisRight', direction=[round(float(x), 4) for x in v], netTriangles=int(Rall.sum()), ofThemTheBackThatStays=back_n, laidTriangles=int(R.sum()), ofThemLinings=int((R & lin_t).sum()), pointsThatHold=int((inR & fixed).sum()), ofThemRoundTheBox=ring_n, pointsLaid=int(nf),
                           ofThemUnderHisHair=int(hairy.sum()), moveMm=dict(mean=round(float(moved.mean()), 3), most=round(float(moved.max()), 3)), gridCells=[W_, H_], cellsNoSampleFellIn=empty0, hisTrianglesRead=int(len(Tq)),
-                          seenFromTheBack=dict(skin=int(((fnv <= 0) & ~lin_t[R]).sum()), linings=int(((fnv <= 0) & lin_t[R]).sum())), trianglesWhoseThreePointsHoldLeftOut=allheld, evened=even[-1] if even else None, turnedOverPutRight=untangle, hairOfTheDraw=hair_rep, chart=chart_rep, liningsAreaMm2=round(float(ar_[lin_t[R]].sum()), 2), skinAreaMm2=round(float(ar_[~lin_t[R]].sum()), 1)))
+                          seenFromTheBack=dict(skin=int(((fnv <= 0) & ~lin_t[R]).sum()), linings=int(((fnv <= 0) & lin_t[R]).sum())), trianglesWhoseThreePointsHoldLeftOut=allheld, evened=even[-1] if even else None, turnedOverPutRight=untangle, cliffs=cliff_rep, hairOfTheDraw=hair_rep, chart=chart_rep, liningsAreaMm2=round(float(ar_[lin_t[R]].sum()), 2), skinAreaMm2=round(float(ar_[~lin_t[R]].sum()), 1)))
     field_rep = dict(direction=a.field, underHisHairMm=a.field_under, liningsPullTimes=a.field_stiff, gridMm=a.field_grid, liningRows=a.field_linings, sides=sides)
 if a.field:
     field_lay(); his_n |= field_pts; went |= field_pts
@@ -564,7 +590,7 @@ elif a.folds == 'cut':
 
 # 6. THE NORMAL PICTURE
 chart_t = chart_rows[orig]
-flat_t = np.nonzero((kind == 1) & (((his_n[T].any(1) if a.bake else his_n[T].all(1)) & (on[T].all(1) if a.bake else True)) | chart_t))[0]; texels = 0; blobs = None; bake_d = np.zeros(0)
+flat_t = np.nonzero((kind == 1) & (((his_n[T].any(1) if a.bake else his_n[T].all(1)) & (on[T].all(1) if a.bake else True)) | chart_t))[0]; texels = 0; blobs = None; bake_d = np.zeros(0); steep_s = set()
 if 'normalTexture' in mat and len(flat_t) and not a.keep_picture:
     bv, nim = image_of(mat['normalTexture']); fmt = nim.format; px = np.array(nim.convert('RGB')); H_, W_ = px.shape[:2]; mark = np.zeros((H_, W_), bool); px0 = px.copy()
     for inner_pass in (False, True):                       # a texel inside a triangle is that triangle's: the rim texels are written first
@@ -576,6 +602,10 @@ if 'normalTexture' in mat and len(flat_t) and not a.keep_picture:
             # the texel that, read by the page (three.js: the frame from the place's and the unwrapping's slopes round the point's normal, the
             # picture's y turned over as the loader does without tangents), gives his normal at the nearest place on his surface
             i0_, i1_, i2_ = T[t]; e1 = P[i1_] - P[i0_]; e2 = P[i2_] - P[i0_]; d1 = UV[i1_] - UV[i0_]; d2 = UV[i2_] - UV[i0_]
+            # a charted triangle that stands steep to the chart's direction (its texels cover under --field-steep of its own area) has no
+            # frame the page can read a normal through: its texels are flat, the page lights it by its points' normals alone
+            if chart_t[t] and abs(d1[0] * d2[1] - d1[1] * d2[0]) * W_ * H_ / a.field_chart ** 2 < a.field_steep * np.linalg.norm(np.cross(e1, e2)):
+                px[g[:, 1], g[:, 0]] = (128, 128, 255); steep_s.add(int(t)); continue
             nv = bw @ N[T[t]]; nv /= np.maximum(np.linalg.norm(nv, axis=1, keepdims=True), 1e-12); nh = closest(bw @ P[T[t]])[1]
             q1p = np.cross(e2, nv); q0p = np.cross(nv, e1); Tg = q1p * d1[0] + q0p * d2[0]; Bg = q1p * d1[1] + q0p * d2[1]
             sc = 1.0 / np.sqrt(np.maximum(np.maximum((Tg * Tg).sum(1), (Bg * Bg).sum(1)), 1e-30)); Mx = np.stack([Tg * sc[:, None], -Bg * sc[:, None], nv], -1)
@@ -625,7 +655,7 @@ rep = dict(tool='skin_lay.py', file=os.path.basename(a.out), sha256Before=hashli
            trianglesAgainstHisSurface=turned,
            field=field_rep,
            colourPicture=dict(trianglesReadAgain=int(len(paint_t)), texelsReadAgain=paint_n, texelsOfTheOldPlacesSetFlat=left_n, changeOf255=dict(mean=round(float(paint_d.mean()), 2), p95=round(float(np.percentile(paint_d, 95)), 1), most=int(paint_d.max())) if len(paint_d) else None, written=(paint_blob[2] if paint_blob else None)),
-           normalPicture=dict(how='baked from his surface' if a.bake else 'flat', triangles=int(len(flat_t)), texels=texels, changeOf255=dict(mean=round(float(bake_d.mean()), 2), p95=round(float(np.percentile(bake_d, 95)), 1), most=int(bake_d.max())) if len(bake_d) else None, written=(blobs[2] if blobs else None)),
+           normalPicture=dict(how='baked from his surface' if a.bake else 'flat', chartedTrianglesTooSteepLeftFlat=len(steep_s), triangles=int(len(flat_t)), texels=texels, changeOf255=dict(mean=round(float(bake_d.mean()), 2), p95=round(float(np.percentile(bake_d, 95)), 1), most=int(bake_d.max())) if len(bake_d) else None, written=(blobs[2] if blobs else None)),
            bytes=os.path.getsize(a.out), sha256=hashlib.sha256(open(a.out, 'rb').read()).hexdigest())
 if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
 print(json.dumps(rep))
