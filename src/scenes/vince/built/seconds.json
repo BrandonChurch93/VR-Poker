@@ -25,8 +25,8 @@
     "vince.action.show-his-cards.1": 20,
     "vince.action.pull-in-the-pot.1": 26,
     "vince.action.top-up-his-money.1": 26,
-    "vince.action.sip.1": 33,
-    "vince.action.sip.2": 42,
+    "vince.action.sip.1": 51,
+    "vince.action.sip.2": 54,
     "vince.action.laugh.1": 28,
     "vince.action.lean-back.1": 24,
     "vince.action.look-at-the-player.1": 20,
@@ -38,18 +38,18 @@
   },
   "sips": {
     "vince.action.sip.1": {
-      "grab": 6,
-      "back": 23,
-      "steps": 33,
-      "top": 12,
-      "lowers": 18
+      "grab": 12,
+      "back": 39,
+      "steps": 51,
+      "top": 23,
+      "lowers": 28
     },
     "vince.action.sip.2": {
-      "grab": 6,
-      "back": 26,
-      "steps": 42,
-      "top": 12,
-      "lowers": 21
+      "grab": 12,
+      "back": 39,
+      "steps": 54,
+      "top": 23,
+      "lowers": 28
     }
   }
 }
