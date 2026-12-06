@@ -1,17 +1,82 @@
 {
  "man": "Sal",
  "scale": 1.35,
- "origin": [0.0008, -0.0835, 0.0435],
+ "origin": [
+  0.0008,
+  -0.089,
+  0.0415
+ ],
  "pitchDegrees": 0,
- "lowerShiftMm": [0, 0, 0],
+ "lowerShiftMm": [
+  0,
+  0,
+  0
+ ],
  "faces": {
-  "laugh": {"jawOpen": 0.58, "mouthSmileLeft": 0.9, "mouthSmileRight": 0.9, "mouthUpperUpLeft": 0.35, "mouthUpperUpRight": 0.35, "cheekSquintLeft": 0.6, "cheekSquintRight": 0.6, "browInnerUp": 0.4},
-  "smile": {"mouthSmileLeft": 0.68, "mouthSmileRight": 0.68, "cheekSquintLeft": 0.35, "cheekSquintRight": 0.35},
-  "jawOpen1": {"jawOpen": 1.0},
-  "aa": {"viseme_aa": 1.0},
-  "PP": {"viseme_PP": 1.0},
-  "pucker": {"mouthPucker": 0.5},
-  "frown": {"mouthFrownLeft": 0.86, "mouthFrownRight": 0.86},
-  "clench": {"sal_cigarClench": 1.0}
+  "laugh": {
+   "mouthSmileLeft": 0.78,
+   "mouthSmileRight": 0.78,
+   "cheekSquintLeft": 0.6,
+   "cheekSquintRight": 0.6,
+   "noseSneerLeft": 0.14,
+   "noseSneerRight": 0.14,
+   "jawOpen": 0.45,
+   "mouthLowerDownLeft": 0.16,
+   "mouthLowerDownRight": 0.16,
+   "mouthUpperUpLeft": 0.12,
+   "mouthUpperUpRight": 0.12
+  },
+  "laughBuilder": {
+   "jawOpen": 0.58,
+   "mouthSmileLeft": 0.9,
+   "mouthSmileRight": 0.9,
+   "mouthUpperUpLeft": 0.35,
+   "mouthUpperUpRight": 0.35,
+   "cheekSquintLeft": 0.6,
+   "cheekSquintRight": 0.6,
+   "browInnerUp": 0.4
+  },
+  "smile": {
+   "mouthSmileLeft": 0.68,
+   "mouthSmileRight": 0.68,
+   "cheekSquintLeft": 0.35,
+   "cheekSquintRight": 0.35,
+   "eyeSquintLeft": 0.1,
+   "eyeSquintRight": 0.1,
+   "browOuterUpLeft": 0.12,
+   "browOuterUpRight": 0.12,
+   "browInnerUp": 0.08
+  },
+  "jawOpen1": {
+   "jawOpen": 1.0
+  },
+  "aa": {
+   "viseme_aa": 1.0
+  },
+  "PP": {
+   "viseme_PP": 1.0
+  },
+  "pucker": {
+   "mouthPucker": 0.5
+  },
+  "frown": {
+   "mouthFrownLeft": 0.86,
+   "mouthFrownRight": 0.86
+  },
+  "clench": {
+   "sal_cigarClench": 1.0
+  },
+  "aaWidest": {
+   "viseme_aa": 1.0,
+   "jawOpen": 0.749
+  }
+ },
+ "lowerFollowsLip": 0.75,
+ "rough": {
+  "origin": [
+   0.0008,
+   -0.092,
+   0.04
+  ]
  }
 }

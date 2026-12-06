@@ -236,7 +236,19 @@ def main():
     dX = np.zeros((len(names), n_new, 3))
     jaw_step = (X @ R.T + t) - X
     tongue_by_shape = json.load(open(os.path.join(os.path.dirname(a.piece) if a.piece else os.path.join(HERE, "built"), "piece.json")))["tongueByShape"]
+    # the lower lip's middle: where it goes beyond the jaw in a shape, the lower row, the tongue and the floor go a share of the way
+    lower_mid = np.array(loop_rows)[(turn > 0.66) & (turn < 0.84)]
+    lip_follow = fit.get("lowerFollowsLip", 0.0)
+    lip_mid_rest = P[lower_mid].mean(0)
+    jaw_at_lip = (lip_mid_rest @ R.T + t) - lip_mid_rest
+    beyond = {}
     for i, nm in enumerate(names):
+        if lip_follow > 0 and not nm.startswith("jaw"):
+            ex = shapes[i][lower_mid].mean(0) - share.get(nm, 0.0) * jaw_at_lip
+            if np.linalg.norm(ex) > 2e-4:
+                step = np.array([0.0, ex[1], 0.35 * ex[2]]) * lip_follow
+                dX[i] += pj[:, None] * step
+                beyond[nm] = [round(float(x) * 1000, 2) for x in step]
         if nm in share:
             dX[i] += pj[:, None] * share[nm] * jaw_step
         if nm in slide:
@@ -361,14 +373,16 @@ def main():
     prim["attributes"] = attrs
     prim["indices"] = rw.add(newF.reshape(-1, 1), "SCALAR", it, target=34963)
     prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
-    draw["mesh"].setdefault("extras", {})["mouthInside"] = {"by": "pipeline/mouth/fit_mouth.py", "triangles": int(len(PF) + len(band)), "points": int(n_add)}
+    draw["mesh"].setdefault("extras", {})["mouthInside"] = {"by": "pipeline/mouth/fit_mouth.py", "triangles": int(len(PF) + len(band)), "points": int(n_add), "loopPoints": int(L),
+                                                       "texelLinear": [float(x) for x in texel]}
     size = rw.write(a.out)
 
     tp2 = new_part[newF].max(1)
     report["after"] = {"triangles": int(len(newF)), "points": int(len(newP)), "bytes": int(size),
                        "pieceTriangles": int(len(PF) + len(band)), "piecePoints": int(n_add), "bandTriangles": int(len(band)),
                        "byPart": {str(p): int((tp2 == p).sum()) for p in MOUTH_PARTS}}
-    report["fit"] = {k: fit[k] for k in ("scale", "origin") if k in fit}
+    report["fit"] = {k: fit[k] for k in ("scale", "origin", "pitchDegrees", "lowerShiftMm", "lowerFollowsLip", "ringFollowsLips") if k in fit}
+    report["lowerRowGoesWithTheLipMm"] = beyond
 
     # ---- the count of points through the flesh, as tests/faces.head.vince.test.ts counts it, on this file ----
     faces = fit.get("faces", {})
@@ -395,7 +409,9 @@ def main():
                 tree = cKDTree(Pp[np.unique(soft)])
                 dist, _ = tree.query(Pp[thr])
                 by = {int(p): int((new_part[thr] == p).sum()) for p in (1, 2, 3)}
-                through[nm] = {"points": int(cnt), "byPart": by, "farthestFromASoftPointMm": round(float(dist.max()) * 1000, 2)}
+                inpiece = piece["v"][thr - n_old].astype(float)
+                through[nm] = {"points": int(cnt), "byPart": by, "farthestFromASoftPointMm": round(float(dist.max()) * 1000, 2),
+                               "boxInThePieceMm": [[round(float(x), 1) for x in inpiece.min(0)], [round(float(x), 1) for x in inpiece.max(0)]]}
                 continue
         through[nm] = {"points": 0}
     report["throughTheFlesh"] = through

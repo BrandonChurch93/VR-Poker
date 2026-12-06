@@ -313,13 +313,13 @@ TONGUE_BY_SHAPE = {
 # Rings from just behind the lips to the throat. Ring 1 wraps round the front of the two rows (the back of the lips
 # and cheeks); the rest are flat. z, half width, height above the origin, depth below it, squareness.
 HOLLOW_RINGS = [  # ring 0 is the head's own lip loop, made by fit_mouth.py
-    dict(z=4.2, a=29.0, up=19.5, dn=17.5, e=2.6, wrap=True),
+    dict(z=4.2, a=33.0, up=19.5, dn=17.5, e=2.6, wrap=True),
     dict(z=-24.0, a=33.0, up=22.5, dn=20.0, e=2.8, wrap=False),
     dict(z=-37.0, a=33.5, up=23.5, dn=20.5, e=2.8, wrap=False),
-    dict(z=-50.0, a=29.0, up=21.5, dn=18.5, e=2.4, wrap=False),
-    dict(z=-60.0, a=18.0, up=15.0, dn=12.0, e=2.0, wrap=False),
+    dict(z=-52.0, a=30.0, up=21.5, dn=21.0, e=2.6, wrap=False),
+    dict(z=-66.0, a=22.0, up=16.0, dn=19.0, e=2.2, wrap=False),
 ]
-THROAT = (0.0, 1.0, -68.0)
+THROAT = (0.0, -2.0, -76.0)
 
 
 def hollow(mesh, tier):
@@ -341,7 +341,7 @@ def hollow(mesh, tier):
                 xx = min(abs(x), A * 0.985)
                 z = R["z"] - B * (1 - math.sqrt(1 - (xx / A) ** 2))
             pts.append([x, y, z]); turns.append(u)
-            depth = smooth(0.0, 1.0, (4.0 - z) / 72.0)
+            depth = smooth(0.0, 1.0, (4.0 - z) / 80.0)
             c = HOLLOW_LIP + (HOLLOW_MID - HOLLOW_LIP) * smooth(0.0, 0.45, depth)
             c = c + (HOLLOW_THROAT - c) * smooth(0.4, 1.0, depth)
             cols.append(c)
@@ -355,6 +355,29 @@ def hollow(mesh, tier):
     c = mesh.add([THROAT], 5, HOLLOW_THROAT, 0.5, ring=len(rings) + 1, turn=0.0)
     mesh.fan(rows[-1], m, c, flip=True)
     return m
+
+
+def outward(v, f, part):
+    """Every closed lump of teeth and tongue shows its outside: a lump whose triangles enclose a negative volume is turned."""
+    parent = list(range(len(v)))
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]; a = parent[a]
+        return a
+    solid = np.isin(part[f], (1, 2, 3)).all(1)
+    for a, b, c in f[solid]:
+        ra, rb, rc = find(a), find(b), find(c)
+        parent[rb] = ra; parent[rc] = ra
+    lump = np.array([find(int(t[0])) for t in f])
+    f = f.copy()
+    for L in np.unique(lump[solid]):
+        sel = solid & (lump == L)
+        t = v[f[sel]]
+        cen = t.reshape(-1, 3).mean(0)
+        vol = np.einsum("ij,ij->i", t[:, 0] - cen, np.cross(t[:, 1] - cen, t[:, 2] - cen)).sum()
+        if vol < 0:
+            f[sel] = f[sel][:, ::-1]
+    return f
 
 
 def build(tier):
@@ -371,6 +394,7 @@ def build(tier):
     m = hollow(mesh, tier)
     v = np.array(mesh.v); f = np.array(mesh.f, dtype=np.int32)
     part = np.array(mesh.part, dtype=np.int32); q = np.array(mesh.q)
+    f = outward(v, f, part)
     shapes = tongue_shapes(v, part, q)
     out = dict(v=v.astype(np.float32), f=f, part=part, col=np.array(mesh.col, dtype=np.float32), jaw=np.array(mesh.jaw, dtype=np.float32),
                ring=np.array(mesh.ring, dtype=np.int32), turn=np.array(mesh.turn, dtype=np.float32), columns=np.int32(m))
