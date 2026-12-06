@@ -522,6 +522,13 @@ def main():
         assert 0.0 < tl <= 1.0, "teethLight is within 0 to 1: a point's colour is never over 1"
         pc[tooth] *= tl
         report["teethLight"] = tl
+        # teethLift: the teeth's middle tones brought up toward their palest point, c -> 1 - (1 - c) ** teethLift, a number
+        # of 1 or more a tier (1: nothing). 0 stays 0 and 1 stays 1, the order of the shading is kept, nothing passes 1.
+        lift = fit.get("teethLift", 1.0)
+        lift = float(lift.get(a.tier, 1.0)) if isinstance(lift, dict) else float(lift)
+        assert lift >= 1.0, "teethLift is 1 or more: it never darkens"
+        pc[tooth] = 1.0 - (1.0 - np.clip(pc[tooth], 0.0, 1.0)) ** lift
+        report["teethLift"] = lift
     pc = np.clip(pc, 0.0, 1.0)
     report["colourOverOne"] = int((pc > 1.0).any(1).sum())
     new_attrs = {}

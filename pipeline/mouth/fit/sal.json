@@ -118,7 +118,8 @@
       -8.696,
       0
     ],
-    "teethLight": 0.325
+    "teethLight": 1.0,
+    "teethLift": 2.5
   },
   "facesFrom": {
     "speechWidest": "public/faces/B12.12.json frame 207: of Sal's 272 lines the frame whose weights open the lip loop's middle the most (brows and eyes left out)"
@@ -132,7 +133,7 @@
     "sal_cigarClench": 1
   },
   "film": {
-    "teethLight": 0.24
+    "teethLight": 1.0
   },
-  "teethLightNote": "On Sal's pale tooth swatch (249, 245, 233; his fd5e185a on): the teeth's point colours times this, set so that the upper row's middle Y over the cheek's middle Y beside the mouth, from the seat at 3x at the laugh's peak, stands within 15 percent of F1's 1.67 (B1448 (4), B1451 (3)). On the old swatch (186, 182, 173) the number was 1."
+  "teethLightNote": "On Sal's pale tooth swatch (249, 245, 233; his fd5e185a on): the teeth's point colours times teethLight, then their middle tones brought up by teethLift (fit_mouth.py), a tier each. The bar (B1471 (4)): the upper row's middle Y over the lit skin's middle Y by the nose's fold, the game's own laugh from the seat at 3x, within 15 percent of F1's 1.67 (1.42 to 1.92). MEASURED on trial stills: at 1.00 and no lift film reads 1.153 and rough 0.996; with every tooth point at 1 (the ceiling of a point colour) film reads 1.233 and rough 1.262: the band is out of the point colours' reach on this swatch under this light. Film stands at 1.00; rough is lifted to read as film does. 0f36c73d held 0.24 and 0.325 by the cheek's dark box and was ruled out (grey teeth)."
 }
