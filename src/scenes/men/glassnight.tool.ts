@@ -222,10 +222,14 @@ const sceneOf = async (): Promise<{ root: THREE.Group; draw(world: Readonly<Worl
  * rim's circle to that point, as `rimToLipsLeastMm` of holds.tool.ts; `throughMm`: the rim's farthest point through
  * the lips (over 0: through; under 0: in front; null: no rim point within the lips' width and height).
  */
-interface SipNear { mm: number; throughMm: number | null; tick: number; step: number; tilt: number; gapMm: number | null; none: boolean; fill: number }
+interface SipNear { mm: number; throughMm: number | null; tick: number; step: number; tilt: number; gapMm: number | null; none: boolean; fill: number; lowMm: number }
+/** The tick of a sip at which the rim's LOWEST point stood nearest the point between his lips (the lead's B1290 (3); as `rimLowestToLipsMm` of holds.tool.ts). */
+interface SipLow { mm: number; tick: number; step: number; tilt: number }
 interface Sip {
   /** Where the rim stood nearest the lips in this sip; null where no reader of his lips was made or the glass was not carried. */
   near: SipNear | null;
+  /** Where the rim's lowest point stood nearest the lips in this sip; null as `near`. */
+  low: SipLow | null;
   name: string;
   since: number;
   lifted: boolean;
@@ -561,6 +565,8 @@ try {
   const GI = new THREE.Matrix4();
   const ONE = new THREE.Vector3(1, 1, 1);
   const mouthV = new THREE.Vector3();
+  const rimV = new THREE.Vector3();
+  const lowV = new THREE.Vector3();
   const everyCard = scene.root.getObjectByName("every card") as THREE.InstancedMesh | undefined;
   if (!everyCard) throw new Error("the table drew no mesh named `every card`");
   const C = new THREE.Matrix4();
@@ -1145,7 +1151,7 @@ try {
         if (sipping || heldNow || s.held) now = scene.man[m].drawAt(world as never, world.tick).now;
         if (sipping && (!s.cur || s.cur.since !== a.actionSince)) {
           if (s.cur && s.cur.end === "") s.cur.end = "ended";
-          s.cur = { name: now!.name, since: a.actionSince, lifted: false, tiltMost: 0, tiltAtLips: null, cross: 0, overMm: 0, fastest: 0, end: "", near: null, gapAtLips: null, noneAtLips: false, fillBegun: Number(thing.data.fill), fillAtLips: null, fillDown: null };
+          s.cur = { name: now!.name, since: a.actionSince, lifted: false, tiltMost: 0, tiltAtLips: null, cross: 0, overMm: 0, fastest: 0, end: "", near: null, low: null, gapAtLips: null, noneAtLips: false, fillBegun: Number(thing.data.fill), fillAtLips: null, fillDown: null };
           s.sips.push(s.cur);
           s.begun += 1;
         }
@@ -1194,8 +1200,19 @@ try {
             const lips = nl.read();
             mouthV.copy(lips.mouth).applyMatrix4(GI);
             const rim = Math.hypot(Math.hypot(mouthV.x, mouthV.z) - rimR, mouthV.y - rimH) * 1000;
+            // The rim's lowest point as the page stands it (the least world y of its circle), from the lips' point.
+            let lowY = Infinity;
+            for (const v of rimPts) {
+              rimV.copy(v).applyMatrix4(GM);
+              if (rimV.y < lowY) {
+                lowY = rimV.y;
+                lowV.copy(rimV);
+              }
+            }
+            const lowMm = lowV.distanceTo(lips.mouth) * 1000;
+            if (!s.cur.low || lowMm < s.cur.low.mm) s.cur.low = { mm: lowMm, tick: world.tick, step: now.step, tilt };
             if (!s.cur.near || rim < s.cur.near.mm) {
-              s.cur.near = { mm: rim, throughMm: throughLipsMm(lips, rimPts.map((v) => v.clone().applyMatrix4(GM))), tick: world.tick, step: now.step, tilt, gapMm: lv ? (lv.rimLowY - lv.nominalTopY) * 1000 : null, none: lv === null, fill: Number(thing.data.fill) };
+              s.cur.near = { lowMm, mm: rim, throughMm: throughLipsMm(lips, rimPts.map((v) => v.clone().applyMatrix4(GM))), tick: world.tick, step: now.step, tilt, gapMm: lv ? (lv.rimLowY - lv.nominalTopY) * 1000 : null, none: lv === null, fill: Number(thing.data.fill) };
             }
           }
           if (row && row.lips !== null && now.step === row.lips) {
@@ -1242,6 +1259,7 @@ try {
             console.log(
               `      the rim nearest the point between his lips, read in the night, ${what} sips (${near.length}): ${range(near.map((x) => x.mm), 1)} mm at step ${range(near.map((x) => x.step), 0)}; tilt there ${range(near.map((x) => x.tilt), 1)} deg; ` +
                 `the rim's farthest point through the lips ${range(through, 1)} mm (under 0: in front of them) in ${through.length}, no rim point within the lips' width and height in ${near.length - through.length}; ` +
+                `the rim's LOWEST point from that point there ${range(near.map((x) => x.lowMm), 1)} mm, and at its own nearest tick of each sip ${range(some.filter((x) => x.low).map((x) => x.low!.mm), 1)} mm at step ${range(some.filter((x) => x.low).map((x) => x.low!.step), 0)}, tilt there ${range(some.filter((x) => x.low).map((x) => x.low!.tilt), 1)} deg; ` +
                 `the level top there ${range(near.filter((x) => x.gapMm !== null).map((x) => x.gapMm!), 1)} mm under the rim's lowest point (under 0: over it) in ${near.filter((x) => x.gapMm !== null).length}, nothing of the whiskey drawn in ${near.filter((x) => x.none).length}, no level read in ${near.filter((x) => x.gapMm === null && !x.none).length}; the fill there ${range(near.map((x) => x.fill), 3)}`,
             );
           }
@@ -1316,10 +1334,17 @@ for (const m of men) {
     const offNear = whole.filter((x) => x.gapMm === null || x.gapMm < -1e-6 || x.gapMm > LIPS_UNDER_MM + 1e-6);
     const through = whole.filter((x) => x.throughMm !== null).map((x) => x.throughMm!);
     const worst = [...whole].sort((x, y) => y.mm - x.mm)[0];
+    const lows = a.sips.filter((x) => x.lifted && x.end === "whole" && x.low).map((x) => x.low!);
+    const worstLow = [...lows].sort((x, y) => y.mm - x.mm)[0];
     console.log(
       `    at the tick of each whole sip with the rim nearest the point between his lips (${whole.length} whole sips of ${a.sips.filter((x) => x.lifted).length} lifted; no step of his file; his lips: ${nl.points} points by ${nl.by}): the rim ${range(whole.map((x) => x.mm), 1)} mm from that point` +
         `${worst ? ` (the farthest at tick ${worst.tick} of its night, step ${worst.step})` : ""}; the rim's farthest point through the lips ${range(through, 1)} mm (under 0: in front) in ${through.length}; tilt ${range(whole.map((x) => x.tilt), 1)} deg; ` +
         `the level top ${range(whole.filter((x) => x.gapMm !== null).map((x) => x.gapMm!), 1)} mm under the rim's lowest point (under 0: over it) in ${whole.filter((x) => x.gapMm !== null).length}, nothing of the whiskey drawn in ${whole.filter((x) => x.none).length}, no level read in ${whole.filter((x) => x.gapMm === null && !x.none).length}; outside 0 to ${LIPS_UNDER_MM} mm under it: ${offNear.length}`,
+    );
+    console.log(
+      `    the rim's LOWEST point from the point between his lips (the lead's B1290 (3); read, no bar is ruled for him): at the tick the rim is nearest ${range(whole.map((x) => x.lowMm), 1)} mm; ` +
+        `at the tick of each whole sip it is itself nearest ${range(lows.map((x) => x.mm), 1)} mm at step ${range(lows.map((x) => x.step), 0)}, tilt there ${range(lows.map((x) => x.tilt), 1)} deg` +
+        `${worstLow ? ` (the farthest at tick ${worstLow.tick} of its night, step ${worstLow.step})` : ""}; over 6 mm in ${lows.filter((x) => x.mm > 6).length} of ${lows.length}, tilt over 60 deg in ${lows.filter((x) => x.tilt > 60).length} of ${lows.length}`,
     );
     if (offNear.length > 0) failures.push(`${m}: at the tick the rim is nearest his lips the level top is not within 0 to ${LIPS_UNDER_MM} mm under the rim's lowest point in ${offNear.length} of ${whole.length} whole sips`);
   }
