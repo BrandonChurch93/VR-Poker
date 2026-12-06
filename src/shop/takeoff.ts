@@ -20,6 +20,11 @@
 // as for any order. The price is not set aside: dollars that go between the naming and the reach are not held.
 // WHICH THING: the oldest bought thing on the table for which the table's `mayTakeOff(list, thing)` is true (the
 // table's own function says no for a thing with a card or a stack on it). None passes: nothing is named.
+// A PIECE IN A HAND (the lead's B1470, 2c): a thing of an order of which one piece is in a hand (a dart of three,
+// one of them held) does not go while another thing can: it stands behind every other thing in the order they
+// are asked about, whatever its age, and goes only when the others gone do not make the room.
+// A THING HANDED OVER LATER (B1470, 2b) goes only when the older ones gone do not make the room: that is the
+// order below, oldest first until there is room; tests/shop.takeoff.test.ts holds it over 67 rooms.
 //
 // THE ROOM CAN BE MADE (B930's point i, as restated by the lead's ruling B1029, 3). An order of several things may
 // need several things off the felt, and with only one of them gone the cap may still answer "waits, floor": three
@@ -147,17 +152,39 @@ const oldestFirst = <T extends TakeOffThing>(list: readonly T[] | null | undefin
   return rows;
 };
 
-/** The thing to name: the oldest bought thing on the table the table says yes for, or null. Reads only. */
+/** The orders of which a piece is in a hand (B1470, 2c): the player's or a man's, as `held` reads it. */
+const ordersInAHand = (list: readonly TakeOffThing[]): Set<string> => {
+  const orders = new Set<string>();
+  for (const t of list) if (t && typeof t === "object" && held(t) && t.data && typeof t.data === "object" && typeof t.data.bought === "string") orders.add(t.data.bought);
+  return orders;
+};
+
+/**
+ * The things in the order they may go (B1470, 2c): the oldest first; a thing of an order of which a piece is in a
+ * hand stands behind every other thing, the oldest of those first. With no piece of any order in a hand: by age.
+ */
+const inOrderToGo = <T extends TakeOffThing>(list: readonly T[]): T[] => {
+  const rows = oldestFirst(list);
+  const inHand = ordersInAHand(list);
+  if (inHand.size === 0) return rows;
+  const piece = (t: T): boolean => inHand.has(t.data?.bought as string);
+  return [...rows.filter((t) => !piece(t)), ...rows.filter(piece)];
+};
+
+/** The thing to name: the first, in the order they may go, the table says yes for, or null. Reads only. */
 export const takeOffChoice = <T extends TakeOffThing>(list: readonly T[] | null | undefined, mayTakeOff: MayTakeOff<T> | null): T | null => {
   if (!Array.isArray(list) || !mayTakeOff) return null;
-  for (const t of oldestFirst(list)) if (mayTakeOff(list as readonly T[], t) === true) return t;
+  for (const t of inOrderToGo(list as readonly T[])) if (mayTakeOff(list as readonly T[], t) === true) return t;
   return null;
 };
 
-/** Every bought thing on the table the table says yes for, the oldest first. Reads only. */
+/**
+ * Every bought thing on the table the table says yes for, the oldest first; the things of an order of which a
+ * piece is in a hand last (B1470, 2c). Reads only.
+ */
 export const takeOffChoices = <T extends TakeOffThing>(list: readonly T[] | null | undefined, mayTakeOff: MayTakeOff<T> | null): T[] => {
   if (!Array.isArray(list) || !mayTakeOff) return [];
-  return oldestFirst(list).filter((t) => mayTakeOff(list as readonly T[], t) === true);
+  return inOrderToGo(list as readonly T[]).filter((t) => mayTakeOff(list as readonly T[], t) === true);
 };
 
 /**

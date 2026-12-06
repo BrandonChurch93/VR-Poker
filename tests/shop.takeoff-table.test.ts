@@ -450,7 +450,10 @@ describe("the five rows of a full room, on the table's own answer (B1454, 1)", (
   // ticks after their press) while the night is still his to play, in place of a price held 5,028 ticks and given
   // back when it is over. What goes for them: one dart of the second order by Sal's hand (named on 2,252, off by
   // 2,480: on the felt, in no hand), and on 2,480 the second boombox and the camera by the floor, the head turned
-  // away all night (the cap's own rule: the oldest orders unseen and unheld). THE MONEY: six prices paid, each once
+  // away all night (the cap's own rule: the oldest orders unseen and unheld). B1470 (2c): of that second order one
+  // dart is in his right hand, and such a dart goes only when no other thing can. MEASURED on tick 2,252: the
+  // table says yes for two things, the camera and this dart; with the camera gone the darts still wait, with the
+  // dart gone there is room (the floor then sends the boombox and the camera): the dart goes. THE MONEY: six prices paid, each once
   // (200 dollars); six orders handed over, each once (200 dollars by the menu); nothing held at the night's end
   // and nothing given back; night_ended on 7,099 says 0 dollars; the game's own count of stacks holds on every tick.
   it("(5) the keys lost, the third order of darts paid for with his last two stacks: Sal takes one dart off, the floor two orders, the darts are handed over by 2,708; six prices paid once each, six orders handed over once each, nothing held at the night's end and nothing given back: night_ended on 7,099 with 0 dollars", () => {

@@ -130,6 +130,33 @@ describe("the take-off (B930, 2): the rule", () => {
     expect(ids(takeOffSet(three, { waits: true }, (gone) => ({ waits: !gone.includes(three[1]) && !gone.includes(three[2]) })))).toBe("bought.6");
   });
 
+  it("B1470 (2c): a thing of an order of which a piece is in a hand does not go while another thing can: it stands behind every other thing the table says yes for, whatever its age, and is named only when the others gone do not make the room", () => {
+    const yes = (): boolean => true;
+    // the darts are the oldest order: one dart in the right hand, two on the felt; a glass and a ball came later
+    const darts = (): TakeOffThing[] => [row(1, { where: "hand", heldBy: "right" }), row(1, { id: "bought.1.2" }), row(1, { id: "bought.1.3" }), row(2), row(3)];
+    expect(takeOffChoices(darts(), yes).map((t) => t.id)).toEqual(["bought.2", "bought.3", "bought.1.2", "bought.1.3"]);
+    expect(takeOffChoice(darts(), yes)?.id).toBe("bought.2");
+    // a piece held on the table (heldBy alone) or in a hand (where alone) counts the same; a piece with a man too
+    for (const more of [{ heldBy: "left" }, { where: "hand" }, { where: "man" }]) expect(takeOffChoices([row(1, more), row(1, { id: "bought.1.2" }), row(2)], yes).map((t) => t.id), JSON.stringify(more)).toEqual(["bought.2", "bought.1.2"]);
+    // no piece in a hand: by age, as before
+    expect(takeOffChoices([row(1), row(1, { id: "bought.1.2" }), row(1, { id: "bought.1.3" }), row(2), row(3)], yes).map((t) => t.id)).toEqual(["bought.1", "bought.1.2", "bought.1.3", "bought.2", "bought.3"]);
+    // two orders with a piece in a hand: the oldest of them first, behind every other thing
+    expect(takeOffChoices([row(1, { where: "hand", heldBy: "left" }), row(1, { id: "bought.1.2" }), row(2), row(3, { where: "hand", heldBy: "right" }), row(3, { id: "bought.3.2" }), row(4)], yes).map((t) => t.id)).toEqual(["bought.2", "bought.4", "bought.1.2", "bought.3.2"]);
+    // the table says yes for the darts alone: a dart is the choice
+    expect(takeOffChoice(darts(), (_l, t) => t.id.startsWith("bought.1."))?.id).toBe("bought.1.2");
+    // any one thing gone makes the room: the glass is named, not the older dart
+    const any = createTakeOffState();
+    expect(stepTakeOff(any, ask(700, { list: darts(), capWithout: (gone) => ({ waits: gone.length === 0 }) }))).toBe("named");
+    expect(any.field?.thing).toBe("bought.2");
+    // two things gone make the room: the glass, then the ball; no dart
+    const two = darts();
+    expect(takeOffSet(takeOffChoices(two, yes), { waits: true }, (gone) => ({ waits: gone.length < 2 })).map((t) => t.id)).toEqual(["bought.2", "bought.3"]);
+    // only a dart gone makes the room (case (5) of tests/shop.takeoff-table.test.ts: the camera gone, the darts still wait): the dart is named
+    const only = createTakeOffState();
+    expect(stepTakeOff(only, ask(700, { list: darts(), capWithout: (gone) => ({ waits: !gone.some((t) => t.id.startsWith("bought.1.")) }) }))).toBe("named");
+    expect(only.field?.thing).toBe("bought.1.2");
+  });
+
   it(`when: on the first tick the first order has waited ${WAIT} ticks, and not a tick sooner; never while the cap has room, the room cannot be made by take-offs (B1029, 3), a serve runs, the gate is shut, no thing passes, or the thing could not be away before the guard's limit`, () => {
     // waiting since tick 100: not on tick 699, on tick 700
     const s = createTakeOffState();
