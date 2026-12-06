@@ -1,0 +1,64 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 2: last tick 67059; 2011 new looks, 253 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 15 (by the old rule 15); the largest such first step 1.0445 rad (Donnie at tick 15396, 4 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 3: last tick 96524; 2907 new looks, 392 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 29 (by the old rule 29); the largest such first step 1.3043 rad (Donnie at tick 74728, 16 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 1987: last tick 113921; 3488 new looks, 492 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 35 (by the old rule 35); the largest such first step 1.2882 rad (Vince at tick 35308, 4 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+ ❯  unit  tests/men.lookstand.test.ts (3 tests | 2 failed) 127507ms
+     ✓ seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  31018ms
+     × seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives 42679ms
+     × seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives 53808ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+AssertionError: expected 29 to be 31 // Object.is equality
+
+- Expected
++ Received
+
+- 31
++ 29
+
+ ❯ tests/men.lookstand.test.ts:150:21
+    148|       expect(r.wrong.length).toBe(0);
+    149|       expect(r.big).toBeLessThanOrEqual(r.bigOld);
+    150|       expect(r.big).toBe(PINNED[seed]);
+       |                     ^
+    151|     }, 240_000);
+    152|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+AssertionError: expected 35 to be 38 // Object.is equality
+
+- Expected
++ Received
+
+- 38
++ 35
+
+ ❯ tests/men.lookstand.test.ts:150:21
+    148|       expect(r.wrong.length).toBe(0);
+    149|       expect(r.big).toBeLessThanOrEqual(r.bigOld);
+    150|       expect(r.big).toBe(PINNED[seed]);
+       |                     ^
+    151|     }, 240_000);
+    152|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  05:43:28
+   Duration  129.60s (transform 1.45s, setup 0ms, import 1.88s, tests 127.51s, environment 0ms)
+
+EXIT 1

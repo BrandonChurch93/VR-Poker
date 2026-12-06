@@ -7,6 +7,7 @@ Follows Sal's proven actions.py contract:
 """
 import json
 import math
+import os
 import struct
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
@@ -64,8 +65,18 @@ def _smoothstep(t):
     return t * t * (3.0 - 2.0 * t)
 
 
-def _lerp_pose(p0, p1, t):
-    s = _smoothstep(t)
+def _aim_of(direction, palm):
+    """The hand bone's turn in the armature's space from where its +Y (wrist to knuckles) and its +Z (out of the palm) point."""
+    y = Vector(_unit(direction))
+    z = Vector(_unit(palm))
+    z = (z - y * z.dot(y)).normalized()
+    x = y.cross(z)
+    return Matrix(((x.x, y.x, z.x), (x.y, y.y, z.y), (x.z, y.z, z.z))).to_quaternion()
+
+
+def _lerp_pose(p0, p1, t, s=None):
+    if s is None:
+        s = _smoothstep(t)
     out = {
         "lean": p0["lean"] + (p1["lean"] - p0["lean"]) * s,
         "side": p0["side"] + (p1["side"] - p0["side"]) * s,
@@ -78,6 +89,18 @@ def _lerp_pose(p0, p1, t):
         g0, g1 = a0["grip_vals"], a1["grip_vals"]
         gv = {f: g0[f] + (g1[f] - g0[f]) * s for f in g0}
         out[sd] = {"at": at, "roll": roll, "grip_vals": gv}
+        # The hand's own turn (`dir`, `palm`), where a pose gives one: between two poses that give it the turn is
+        # slerped; between one that does and one that does not, its share goes from all to none.
+        q0, q1 = a0.get("aim"), a1.get("aim")
+        if q0 is not None and q1 is not None:
+            out[sd]["aim"] = q0.slerp(q1, s)
+            out[sd]["aim_w"] = 1.0
+        elif q0 is not None:
+            out[sd]["aim"] = q0
+            out[sd]["aim_w"] = 1.0 - s
+        elif q1 is not None:
+            out[sd]["aim"] = q1
+            out[sd]["aim_w"] = s
     return out
 
 
@@ -113,6 +136,14 @@ class Solver:
                 for i in (1, 2, 3):
                     self.posed.append(f"{f}_{i}{sd}")
 
+        # A hand told by the carried glass's rim (B1266): its place and turn are solved here from the lips' point
+        # the holds' reader measured on the built head, never from a written number.
+        self.rim = {}
+        for name, spec in self.A["poses"].items():
+            for sd in ("L", "R"):
+                if "rim" in spec[sd]:
+                    spec[sd].update(self._hand_by_rim(name, sd, spec[sd].pop("rim")))
+
         # Expand grips on each pose
         grips = self.A["grips"]
         self.poses = {}
@@ -129,7 +160,47 @@ class Solver:
                     "roll": float(hs.get("roll", 0.0)),
                     "grip_vals": dict(grips[hs["grip"]]),
                 }
+                if "dir" in hs and "palm" in hs:
+                    p[sd]["aim"] = _aim_of(hs["dir"], hs["palm"])
+                    p[sd]["aim_w"] = 1.0
             self.poses[name] = p
+
+    def _hand_by_rim(self, name, sd, rim):
+        """The hand's `at`, `dir`, `palm` that carry the glass's rim's lowest point to the lips.
+
+        The glass goes stiff with the hand from the pose `grab`, where it stands upright with its middle at
+        `glassRestM` (his build frame: x his left, -y forward, z up). At the lips it is turned about its own axis by
+        `spinDeg` (counter-clockwise seen from above) and then tipped toward him by `tiltDeg`; the rim's lowest point
+        is then set on `lipsM` of the sip `lips`, read for this build's level from the file `--lips` names
+        (src/scenes/men/lips.measured.json, made by `npm run men:holds`).
+        """
+        path = self.G["OPT"].get("lips")
+        if not path or not os.path.exists(path):
+            raise RuntimeError(f"pose {name}: its hand is told by the rim and needs --lips=<src/scenes/men/lips.measured.json>; make it with `npm run men:holds`")
+        level = self.G["LEVEL"]
+        row = json.load(open(path))["Donnie"][level]["sips"][rim["lips"]]
+        lips = np.array(row["lipsM"], float)
+        grab = self.A["poses"][rim["grab"]][sd]
+        rest = np.array(rim["glassRestM"], float)
+        radius, half = float(rim["rimRadiusM"]), float(rim["halfHeightM"])
+        t, sp = math.radians(float(rim["tiltDeg"])), math.radians(float(rim["spinDeg"]))
+        turn = Matrix.Rotation(-t, 3, "X") @ Matrix.Rotation(sp, 3, "Z")
+        axis = np.array([0.0, math.sin(t), math.cos(t)])
+        low = radius * np.array([0.0, math.cos(t), -math.sin(t)])  # from the rim's middle to its lowest point
+        middle = lips - low - axis * half
+        rot = lambda v: np.array(turn @ Vector([float(x) for x in v]), float)
+        y = _unit(grab["dir"])
+        z = np.asarray(grab["palm"], float)
+        z = _unit(z - y * float(np.dot(z, y)))
+        at = middle + rot(np.asarray(grab["at"], float) - rest)
+        out = {
+            "at": [round(float(x), 5) for x in at],
+            "dir": [round(float(x), 5) for x in rot(y)],
+            "palm": [round(float(x), 5) for x in rot(z)],
+        }
+        self.rim[name] = {"hand": sd, "level": level, "lipsM": [float(x) for x in lips], "tiltDeg": float(rim["tiltDeg"]),
+                          "spinDeg": float(rim["spinDeg"]), "glassMiddleM": [round(float(x), 5) for x in middle], **out}
+        return out
 
     def solve_pose(self, p):
         """Return dict bone_name -> local basis Quaternion (relative to rest pose)."""
@@ -217,6 +288,12 @@ class Solver:
             fa_dir = _unit(T_eff - E_pos)
             hand_dir = _unit(fa_dir * 0.75 + np.array([-sx * 0.15, -0.55, -0.10]) * 0.25)
             aim_bone_world(ha_name, hand_dir, twist_rad=p[sd]["roll"] * 0.55)
+            aim = p[sd].get("aim")
+            if aim is not None and p[sd].get("aim_w", 0.0) > 0.0:
+                # A pose that gives the hand's own turn: the bone stands as told, whatever the forearm does.
+                M_pre = W[fa_name] @ (self.rest[fa_name]["mat"].inverted() @ self.rest[ha_name]["mat"])
+                told = M_pre.to_3x3().to_quaternion().inverted() @ aim
+                set_local_delta(ha_name, Q[ha_name].slerp(told, p[sd]["aim_w"]))
 
             # 3. Fingers: curl around bone-local +X axis (rotates +Y toward +Z = inward palm normal on both hands)
             gv = p[sd]["grip_vals"]
@@ -252,15 +329,26 @@ class Solver:
             step_qs = []
             for s in range(last_step + 1):
                 # Find segment containing s
-                k0, p0_name = keys[0]
-                k1, p1_name = keys[0]
+                k0, p0_name = keys[0][0], keys[0][1]
+                k1, p1_name = keys[0][0], keys[0][1]
+                ends = None
                 for a, b in zip(keys[:-1], keys[1:]):
                     if a[0] <= s <= b[0]:
-                        k0, p0_name = a
-                        k1, p1_name = b
+                        k0, p0_name = a[0], a[1]
+                        k1, p1_name = b[0], b[1]
+                        # A third entry of the key a move ends on paces it by equal steps (the sips and the top
+                        # up, B1091 (2)): the share of its first and of its last step against each step between
+                        # (1: every step the same; 0.5: half a step in and half a step out). With none the move
+                        # is the smooth step curve, as before.
+                        ends = float(b[2]) if len(b) > 2 else None
                         break
                 t = 0.0 if k1 == k0 else (s - k0) / float(k1 - k0)
-                pose = _lerp_pose(self.poses[p0_name], self.poses[p1_name], t)
+                paced = None
+                n = int(k1 - k0)
+                if ends is not None and n >= 3:
+                    i = int(s - k0)
+                    paced = 0.0 if i <= 0 else min(1.0, (ends + min(i - 1, n - 2) + (ends if i == n else 0.0)) / (2 * ends + n - 2))
+                pose = _lerp_pose(self.poses[p0_name], self.poses[p1_name], t, paced)
                 step_qs.append(self.solve_pose(pose))
             self.perfs.append({"id": spec["id"], "steps": last_step + 1, "qs": step_qs})
         return self.perfs
@@ -345,6 +433,8 @@ def run(G, actions_path):
         "names": [p["id"] for p in perfs],
         "posedBones": len(solver.posed),
     }
+    if solver.rim:
+        G["REC"]["actions"]["byRim"] = solver.rim
     return solver
 
 
