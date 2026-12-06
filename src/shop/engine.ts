@@ -22,6 +22,7 @@ import {
   settleTakingPayment,
   stepServeQueue,
   type BuyingState,
+  type GivenBack,
   type ServeCap,
   type PaymentResult,
   type PendingServe,
@@ -147,6 +148,14 @@ export class ShopEngine {
   mayTakeOff: MayTakeOff<Thing> | null = null;
   /** The ids of the things sent away since the world was last written (syncWorld empties it). */
   private readonly gone: string[] = [];
+  /**
+   * THE PRICES GIVEN BACK AT THE NIGHT'S END (the lead's ruling B1345, 2), in order: a price taken for a thing that
+   * was not yet in `buying.purchaseHistory` (world.shop.bought) when the night ended. Each on the tick the night
+   * ended, once: its order has left the queue. Emptied by a new night. The stacks are the wallet's again from that
+   * tick (`availableDollars`, world.shop.card.dollars); where the wallet is read from the game's view on every tick
+   * (src/shop/system.ts) they are added to what the view says, since the game's own count is not the shop's to write.
+   */
+  readonly givenBack: { readonly uid: string; readonly item: ShopItemId; readonly stacks: number; readonly dollars: number; readonly tick: number; readonly phase: string }[] = [];
   /** What uses made since the world was last written (syncWorld empties it), and the number the next one is named by. */
   private readonly made: ShopMade[] = [];
   private nextMadeSeq = 1;
@@ -332,9 +341,23 @@ export class ShopEngine {
     }
     const settled = settleTakingPayment(this.buying, tick + 1, gate, this.capOf);
     if (settled.evictedUids) this.gone.push(...settled.evictedUids);
+    this.giveBack(settled.givenBack, tick + 1);
     for (const s of settled.sounds) this.sounds.push(s);
     // An order that leaves here leaves with its event whatever was raised just before (B1094, 2).
     for (const eventName of settled.events) this.recordShopEvent(eventName, true);
+  }
+
+  /** The stacks given back tonight (B1345, 2), for the wallet that is read from the game's view on every tick. */
+  givenBackStacks(): number {
+    return this.givenBack.reduce((n, g) => n + g.stacks, 0);
+  }
+
+  /** The night's end: each price given back is written down once and its stacks are the wallet's again. */
+  private giveBack(rows: readonly GivenBack[] | undefined, tick: number): void {
+    for (const g of rows ?? []) {
+      this.givenBack.push({ uid: g.uid, item: g.itemId, stacks: g.stacks, dollars: g.dollars, tick, phase: g.phase });
+      this.wallet.looseStacks = sanitizeWalletCount(this.wallet.looseStacks + g.stacks, 0);
+    }
   }
 
   // ---- Simulation stepping ----
@@ -354,6 +377,7 @@ export class ShopEngine {
     // What the rule of shop.maxLooseOfAKind sent away on this tick: told to the table in world.shop.gone.
     for (const d of serve.delivered) this.gone.push(...d.evictedUids);
     this.gone.push(...serve.evictedUids);
+    this.giveBack(serve.givenBack, this.tick);
     // The guard's drops of this tick: each thing's plate says TABLE'S FULL from now.
     for (const f of serve.full ?? []) {
       this.fullAt.set(f.itemId, this.tick);
@@ -573,6 +597,7 @@ export class ShopEngine {
     this.buying.looseItems = [];
     this.buying.boughtThisNight.clear();
     this.buying.purchaseHistory = [];
+    this.givenBack.length = 0;
     this.pendingSpends.length = 0;
     this.gone.length = 0;
     this.made.length = 0;
@@ -680,6 +705,7 @@ export class ShopEngine {
     }
 
     this.pendingSpends.length = 0;
+    this.givenBack.length = 0;
     this.lastBuyShortTick = null;
     this.fullAt.clear();
     this.fullOrders.length = 0;
