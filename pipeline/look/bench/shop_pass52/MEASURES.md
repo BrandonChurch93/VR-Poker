@@ -415,4 +415,93 @@ MEASURED on `f4c4d1a8`, 00:19 to 00:30 UTC Dec 6:
 - origin has no branch `agent/whole-game-scratch-fd6285a4` any more (`git ls-remote`, 00:21 UTC); the commit is in
   this clone and was merged by its hash.
 
-The two eyes, the cost, and the pictures on the heads' merge follow in the next commit.
+### Drawn on the heads' merge (B1181; B1191, 1 and 4)
+
+The heads' branch drawn from: origin agent/tripo-heads-in-game at `bfece1cb1b495a4251294e5c9fce2776265a4a9b` (newer
+than the section above's; since `ac647ab8` it changed `src/scenes/men/holds.measured.json` and added pictures).
+Two scratch merges onto it, never pushed, each committed in a temp worktree so the tree is clean:
+`9023d432a2439e09ee10581e6eba005fea9c3bfa` (with `26f54d59`, before the one shape; today's tool as an ignored
+copy) in `9023d432/still/`, and `c1dbdceccd8dfe7eed2f6719d2fe3ecd731316c8` (with `94506566`) in `c1dbdcec/still/`.
+1280x720, the rough tier, PNG. Every picture here has the new heads; none is from an old head.
+
+On `c1dbdcec` itself, MEASURED 01:12 to 01:23 UTC: `tsc` 0; the three whole-night files 22 of 22, 129.16 s; the
+nine `tests/talk*` files 160 of 160, 342.49 s; the shop's 47 files 558 of 558, 182.68 s.
+
+**Two eyes** (`manybought.mjs --two-eyes`; the 21 things; the seat's frame handed to three.js as an `ArrayCamera`
+of two cameras, 32 mm to the left and to the right of the seat's camera, each with its own projection and its own
+half of the picture, 640x720; the page's own draw of the still otherwise). The pair is made by the tool; it is not
+a headset's session and not the WebXR emulator's. `c1dbdcec/still/pairs_two_eyes.json`:
+
+| against before (`9023d432`, the things drawn by their own shapes) | left eye, of 460,800 | right eye, of 460,800 |
+| --- | --- | --- |
+| "own" (the setting) | 0 | 0 |
+| `--one-still off` | 0 | 0 |
+| "own" with the right eye's write of the table held back by the tool (`--stale-right-eye`) | 0 | 35,028 (largest step 246; box (706, 345) to (1227, 574) of the whole picture) |
+
+- The three first files are the same file, byte for byte.
+- The table is written for each eye's draw: the one still shape's `onBeforeRender` was called twice in the still,
+  once with the left eye's camera (at x -0.032) and once with the right's (at x 0.032); each call raised the
+  table's version by 1 (so it is sent again), 14 rows of 11 texels; and after each call every number of the table
+  was the 32-bit number of that eye's own sum (the eye's inverse matrix times the thing's matrix, done again by
+  the tool, and the thing's matrix): farthest 0. In `each21_eyes_twoeyes_rough.png.record.json`.
+- The third row is the check that the measure sees a table written once for both eyes: it does.
+
+**From the seat, one camera** (`c1dbdcec/still/pairs.json`; against `9023d432`):
+
+| | "own" | `--one-still off` |
+| --- | --- | --- |
+| 21 things from the seat | 0 pixels (the same file) | 0 (the same file) |
+| nine ordered from the seat, four runs each | 2, 1, 0, 0 | 0, 0, 1, 1 |
+| the same nine from above, four runs each | 2, 2, 0, 0 | 2, 0, 0, 0 |
+
+- The nine's pictures are NOT the same in every run of one commit. Four pixels move between runs, with the one
+  shape and with it off alike: from the seat (254, 677) by 16 and (782, 450) by 8; from above (520, 35) and
+  (536, 71) by 35, always the two together. Two of the four "own" runs and two of the four "off" runs gave both
+  pictures the same as before's, byte for byte. The four runs of before gave the same two files each time.
+- Read on crops at 6x: (254, 677) is on a man's white sleeve (the pixel ROUGH-THINGS.md already writes of);
+  (782, 450) is on the edge of the felt at the rail, 15 pixels left of the glass; the two from above are on the
+  felt's ring of beads. None is on a thing that stands in the one shape.
+- (782, 450) came in one run, an "own" run; in no "off" run of four. UNKNOWN whether it can come with "off": four
+  runs are too few to say. What moves these pixels between runs is UNKNOWN and is not looked for here.
+- So: the 10, 1 and 4 pixels of "on" are gone (0 in the 21 things twice, 0 in each eye, 0 in two runs of the
+  nine); what is left is these run-to-run pixels, which before's four runs did not show and "off" on the same
+  commit does.
+
+**Draws, old head and new side by side** (the whole frame reads the heads; one sample):
+
+| | Old head (`26f54d59` / `53919cfa`, the section "as proofs") | New heads, `9969ad3d` | New heads, `bfece1cb` (here) |
+| --- | --- | --- | --- |
+| 21 things: the whole frame, off to the one shape | 130 to 117 draws; 211,760 triangles | 114 to 101; 221,161 | 114 to 101; 221,161 |
+| nine ordered: the whole frame | 109 to 107; 200,442 to 200,666 | 93 to 91; 209,843 to 210,067 | 93 to 91; 209,843 to 210,067 |
+| the shop alone (reads no head) | 24 to 11; 4 to 2 | the same | the same |
+| in the one shape | 14 things, 5,998 corners, 4,932 triangles; nine: 4 things, 1,651 corners | the same | the same |
+
+### The cost (B1191, 2)
+
+All of it on this bench's machine (4 cores of a Xeon at 2.9 GHz, Chrome for Testing 159, no graphics card: the
+browser draws in software, "SwiftShader"). What a Quest 3 does is UNKNOWN.
+
+**In the page** (`manybought.mjs --time 900` on `c1dbdcec`, the 21 things, the rough tier): ms of the page's main
+thread for one `renderer.render` of the scene into the still's own target, with the picture and the lamp's shadow
+picture cut to one pixel so the software card's filling of pixels is not waited for. 900 draws a way in 9 rounds
+of 100, the three ways in turn; the middle round's mean, and (the least round's). Two runs of each, a fresh page each.
+
+| ms a draw of the scene | "own", run 1 | "own", run 2 | off, run 1 | off, run 2 |
+| --- | --- | --- | --- | --- |
+| the shop's shapes alone | 0.473 (0.336) | 0.530 (0.420) | 1.050 (0.692) | 1.031 (0.544) |
+| no shape | 0.117 (0.107) | 0.110 (0.102) | 0.198 (0.104) | 0.103 (0.098) |
+| the shop's part: alone less none | 0.356 (0.229) | 0.420 (0.318) | 0.852 (0.588) | 0.928 (0.446) |
+| every shape of the game | 3.897 (2.121) | 3.723 (2.558) | 3.621 (2.912) | 3.632 (3.056) |
+| the one shape's write of its table, 14 things, a call (20,000 calls) | 0.00165 | 0.00131 | none | none |
+
+- The shop's part of a draw is 0.36 to 0.42 ms with "own" and 0.85 to 0.93 ms with off: less with "own", by the
+  13 draws it does not make. For two eyes the table is written twice: 0.003 ms.
+- In the whole frame's time the two cannot be told apart here: the middle is 3.7 to 3.9 ms with "own" and 3.6
+  with off, the least 2.1 to 2.6 against 2.9 to 3.1, and single rounds ran to 240 ms (the card's work catching
+  up). The whole frame's numbers are given, not claimed.
+- Not timed here: the sending of the table to a real card, and the vertex shader's five reads of a texture a
+  corner (5,998 corners). UNKNOWN on a Quest.
+
+**The shop's own draw** (`drawtime.ts`, node 20, no picture; `drawer.draw()` with 21 things at rest, 22,000 draws
+a way in 11 rounds; three runs on `7f6d9d83`, `7f6d9d83/drawtime_1.json` to `_3`): off 0.0137 to 0.0140 ms a draw,
+"own" 0.0145 to 0.0153 ms: 0.001 ms more.
