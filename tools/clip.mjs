@@ -122,6 +122,33 @@ export const captionsRecordOf = ({ asked = null, pageFirst, pageLast, take = nul
 };
 
 /**
+ * The jaw of the drawn mesh in one frame (the lead's B1856 (4)). `read` is window.vrPoker.info().mouths just
+ * after the frame was drawn: each seen head's jawOpen, 0 to 1, as its mesh held it (src/capture/mouths.ts).
+ * Null: the page gives no such reading, so the frame was not read (never an empty row for that). Pure.
+ */
+export const mouthsRowOf = (frame, read) =>
+  Array.isArray(read) ? { frame, jaw: Object.fromEntries(read.map((m) => [m.man, Math.round(m.jawOpen * 1e4) / 1e4])) } : null;
+
+/**
+ * The record's field `mouths`: every man's drawn jaw, frame by frame over all chunks in frame order, for the
+ * sound's check of the mouth against the sound (pipeline/sound/mouthsound.mjs). A frame in which a man's head
+ * was not seen holds null for him, not 0. NOT MEASURED, with no numbers, when any chunk carries no rows. Pure.
+ */
+export const mouthsRecordOf = (done) => {
+  if (!done.length || done.some((d) => !Array.isArray(d.mouths)))
+    return { what: "NOT MEASURED: this page gives no window.vrPoker.info().mouths, or a chunk was drawn before the tool read it, so the jaw of the drawn mesh is not in this record (B1856 (4)).", frames: null, first: null, last: null, jaw: null };
+  const rows = done.flatMap((d) => d.mouths).sort((a, b) => a.frame - b.frame);
+  const men = [...new Set(rows.flatMap((r) => Object.keys(r.jaw)))];
+  return {
+    what: "MEASURED by the recorder: window.vrPoker.info().mouths just after each frame was drawn: each seen head's jawOpen (0 at rest, to 1) as the mesh of that frame held it (src/capture/mouths.ts); null where a man's head was not seen. One number a frame, from frame first to frame last.",
+    frames: rows.length,
+    first: rows.length ? rows[0].frame : null,
+    last: rows.length ? rows[rows.length - 1].frame : null,
+    jaw: Object.fromEntries(men.map((man) => [man, rows.map((r) => r.jaw[man] ?? null)])),
+  };
+};
+
+/**
  * The clip's frames that hold a plate of the page's words, over every chunk: how many, the first and the last.
  * A chunk's `plates` is the list of its frames drawn with one or more plates (window.vrPoker.info().plates after
  * each frame). Null: a chunk was drawn by a page that does not give the field, so it was not read. Pure.
@@ -399,6 +426,8 @@ const run = async (argv) => {
       // The chunk's frames drawn with a plate of the page's words (B1730 (1)); null once the page gives no count.
       let withPlate = [];
       let wordsRows = [];
+      // B1856 (4): the jaw of the drawn mesh in each frame; null once the page gives no reading.
+      let mouthRows = [];
       for (let k = 0; k < c.count; k++) {
         const f0 = now();
         const frameIdx = c.from + k;
@@ -409,8 +438,11 @@ const run = async (argv) => {
           const world = window.vrPoker.state?.();
           const speaking = world?.talk?.speaking;
           const said = world?.ui?.captions;
-          return { plates: i.plates, boxes: i.plateBoxes, speaking: Array.isArray(speaking) ? speaking.length : null, speakers: Array.isArray(said) ? said.filter((c) => c.place).map((c) => c.speaker) : null };
+          return { mouths: i.mouths, plates: i.plates, boxes: i.plateBoxes, speaking: Array.isArray(speaking) ? speaking.length : null, speakers: Array.isArray(said) ? said.filter((c) => c.place).map((c) => c.speaker) : null };
         });
+        const mouthRow = mouthsRowOf(frameIdx, seenNow.mouths);
+        if (mouthRow === null) mouthRows = null;
+        else if (mouthRows) mouthRows.push(mouthRow);
         const plates = seenNow.plates;
         if (typeof plates !== "number") withPlate = null;
         else if (withPlate && plates > 0) withPlate.push(frameIdx);
@@ -460,7 +492,7 @@ const run = async (argv) => {
       if (!got || got.frames !== c.count) throw new Error(`Chunk ${c.index} was encoded with ${got?.frames ?? 0} frames, not ${c.count}; its frames are kept in ${shown(frames)}.`);
       rmSync(frames, { recursive: true, force: true });
       state.now = null;
-      state.done.push({ index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)), plates: withPlate, words: wordsRows });
+      state.done.push({ index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)), plates: withPlate, words: wordsRows, mouths: mouthRows });
       state.done.sort((a, b) => a.index - b.index);
       state.drawSeconds = Number((state.drawSeconds + seconds(t0)).toFixed(2));
       save();
@@ -515,7 +547,7 @@ const run = async (argv) => {
       take: { preset: take.preset, seed: take.seed, sha256: takeSha256, file: o.take ? resolve(o.take) : null, kept: shown(join(dir, "take.json")), ticks: take.ticks, tickHz: take.clock.tickHz },
       view, tier, samples: info.samples, format, ...captionsRecordOf({ asked: captionsAskedOf(o), pageFirst: state.captionsFirst ?? endInfo.captions, pageLast: state.captionsLast ?? endInfo.captions, take: typeof take.captions === "boolean" ? take.captions : null, plates: platesOfChunks(state.done), words: wordsSeenOf(state.done) }), from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
       drawnAlone, drawnAloneMeasured, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
-      renderer: endInfo.renderer, standIns, stats,
+      renderer: endInfo.renderer, standIns, stats, mouths: mouthsRecordOf(state.done),
       sound: { mixCode, mix: cfg.mix, stats: m.stats, levelRule: m.rule,
         finished: { what: "MEASURED on the sound read back out of the AAC coder at 192 kb/s, the coder of this clip (Decision B49); trimDb is what the one gain of the whole clip was lowered by to hold mix.truePeakMaxDb; stats above are of the mix before the coder and before the trim", truePeakMaxDb: cfg.mix.truePeakMaxDb, trimDb: held.trimDb, marginDb: held.marginDb, tries: held.tries, readBack: { lufs: Number(held.readBack.lufs.toFixed(2)), truePeakDb: Number(held.readBack.truePeakDb.toFixed(3)) } }, used: m.used, played: m.played.length, skipped: m.skipped, notes: m.notes, heard: "UNKNOWN: nobody in the build can hear (mix.note)" },
       output: { path: shown(out), bytes: statSync(out).size, sha256: outSha256, probe: p },
