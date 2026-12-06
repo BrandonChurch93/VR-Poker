@@ -688,9 +688,21 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         const lies = () => [...tablePort.shape(b.world, card.id)!.p] as Vec3;
         let was = lies();
         let still = 0;
+        // THE TABLE'S OWN ANSWER (the lead's B1347, 2): where the table's own steps, played on a copy
+        // (TablePort.restOf), bring this card to rest from where the hand has it and as fast as it is going, read
+        // at each tick of the stroke; the last one before the hand lets go is kept. Where nothing is in the way
+        // that is the pointer's place; where the table lets no thing lie it is short of it or beside it.
+        let told: Vec3 | null = null;
         for (let i = 0; i < 150 && still < 6; i++) {
           b.step(1);
           const now = lies();
+          if (b.holder(card.id) !== null)
+            told = tablePort.restOf!(
+              b.world,
+              card.id,
+              now,
+              now.map((v, k) => (v - was[k]) * hz) as Vec3,
+            );
           still =
             b.holder(card.id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
           was = now;
@@ -703,9 +715,24 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           console.log(
             `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")} off ${offMm.toFixed(2)} mm, farthest wrist ${b.farthest().toFixed(4)}, lean ${b.leanMost().toFixed(4)}, fastest wrist ${b.fastest().toFixed(3)} m/s`,
           );
+        // within 10 mm of the pointer's place; where the table's own slide ends farther from it than that, within
+        // 10 mm of the place the table gives
+        const toldOffMm = told
+          ? Math.hypot(told[0] - px, told[2] - pz) * 1000
+          : 0;
+        const fromToldMm =
+          told && toldOffMm > 10
+            ? Math.hypot(rest[0] - told[0], rest[2] - told[2]) * 1000
+            : offMm;
+        if (process.env.REACH_ROWS)
+          console.log(
+            `${say}: the table's own answer at the let-go ${told ? told.map((v) => v.toFixed(4)).join(" ") : "none"} (${toldOffMm.toFixed(2)} mm from the pointer's place); the rest from it ${fromToldMm.toFixed(2)} mm`,
+          );
         expect(
-          offMm,
-          `${say}: from the pointer's place at rest, mm`,
+          fromToldMm,
+          toldOffMm > 10
+            ? `${say}: from the place the table gives (its slide ends ${toldOffMm.toFixed(1)} mm from the pointer's place), mm`
+            : `${say}: from the pointer's place at rest, mm`,
         ).toBeLessThanOrEqual(10);
         expect(
           b.farthest(),
