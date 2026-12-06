@@ -79,13 +79,13 @@ function readHeadMesh(filePath: string) {
   const ebL = nodes.find((n) => n.name === "eyeball_L")?.translation ?? [0.04, 0, 0];
   const ebR = nodes.find((n) => n.name === "eyeball_R")?.translation ?? [-ebL[0], ebL[1], ebL[2]];
   const iodMm = Math.hypot(ebL[0] - ebR[0], ebL[1] - ebR[1], ebL[2] - ebR[2]) * 1000;
-  return { ...best, eyeCenterL: ebL, iodMm };
+  return { ...best, eyeCenterL: ebL, eyeCenterR: ebR, iodMm };
 }
 
-// B1217 (2): mm bars pinned on the old head (fd6285a4) expressed as fractions of each head's own
-// rest inter-eyeball distance (iodMm: Sal 72.0000, Vince 101.6643, Donnie 92.1600) to 4 decimals,
-// and Donnie's upper lid drop over his rest eye opening by the laugh-squeeze eye-center reader
-// (13.39 mm on fd6285a4 -> 0.5 / 13.39 = 0.037). Ratio bars (lidOpenPct) are untouched.
+// B1217 (2) & B1230 (1)-(2): head-relative IOD / gap0 bars.
+// Sal's bars come from blind sheet F1 (B1230): smile widening falls to 0.034 IOD, plus
+// open-mouth smile & lower-lid squeeze rows (a)-(d) and scowl brows drop >= 0.050 IOD.
+// Vince & Donnie bars remain B1217 (2) head-relative conversions of fd6285a4.
 const BARS_BY_MAN: Record<
   ManName,
   {
@@ -99,11 +99,11 @@ const BARS_BY_MAN: Record<
   }
 > = {
   Sal: {
-    minMouthWIod: 0.1944, // 14 / 72.0000
-    minCornerYIod: 0.1944, // 14 / 72.0000
+    minMouthWIod: 0.034, // B1230 (1)(e): falls from 0.1944 to 0.034 IOD
+    minCornerYIod: 0.101, // B1230 (1)(a): right corner rise >= 0.101 IOD (sheet +0.126)
     minCheekYIod: 0.1111, // 8 / 72.0000
-    maxScowlCornerYIod: -0.0625, // -4.5 / 72.0000
-    maxScowlBrowYIod: -0.1319, // -9.5 / 72.0000
+    maxScowlCornerYIod: -0.0625, // B1230 (2): stays -0.0625 IOD or lower (sheet -0.074)
+    maxScowlBrowYIod: -0.050, // B1230 (2): brows drop >= 0.050 IOD (sheet -0.062)
   },
   Vince: {
     minMouthWIod: 0.1377, // 14 / 101.6643
@@ -125,7 +125,7 @@ const BARS_BY_MAN: Record<
 
 function measurePose(man: ManName, weights: Record<string, number>) {
   const file = resolve(`public/assets/men/${man.toLowerCase()}-head.film.glb`);
-  const { base, targets, eyeCenterL: ec, iodMm } = readHeadMesh(file);
+  const { base, targets, eyeCenterL: ecL, eyeCenterR: ecR, iodMm } = readHeadMesh(file);
   const n = base.length / 3;
   const topVerts = (shape: string, axis: 0 | 1 | 2, sign: 1 | -1, k = 10, xFilter?: (x: number) => boolean) => {
     const t = targets[shape];
@@ -146,32 +146,9 @@ function measurePose(man: ManName, weights: Record<string, number>) {
   const lowerLidL = topVerts("eyeSquintLeft", 1, 1, 12, (x) => x > 0.01);
   const cheekL = topVerts("cheekSquintLeft", 1, 1, 15, (x) => x > 0.02);
   const browDownL = topVerts("browDownLeft", 1, -1, 15, (x) => x > 0.005);
+  const browDownR = topVerts("browDownRight", 1, -1, 15, (x) => x < -0.005);
   const cornerL = topVerts("mouthSmileLeft", 1, 1, 8, (x) => x > 0.015);
   const cornerR = topVerts("mouthSmileRight", 1, 1, 8, (x) => x < -0.015);
-
-  // Rest eye opening (gap0Mm) by the same eye-center reader as faces.laugh-squeeze.test.ts (13.39 mm on old Donnie).
-  const bl = targets.eyeBlinkLeft!;
-  const sq = targets.eyeSquintLeft!;
-  let minBlY = 0;
-  let maxSqY = 0;
-  for (let i = 0; i < n; i++) {
-    const nearX = Math.abs(base[i * 3]! - ec[0]) < 0.008;
-    const front = base[i * 3 + 2]! > ec[2] - 0.015;
-    if (nearX && front) {
-      if (bl[i * 3 + 1]! < minBlY) minBlY = bl[i * 3 + 1]!;
-      if (sq[i * 3 + 1]! > maxSqY) maxSqY = sq[i * 3 + 1]!;
-    }
-  }
-  let u0 = Infinity;
-  let l0 = -Infinity;
-  for (let i = 0; i < n; i++) {
-    const nearX = Math.abs(base[i * 3]! - ec[0]) < 0.008;
-    const front = base[i * 3 + 2]! > ec[2] - 0.015;
-    const y = base[i * 3 + 1]!;
-    if (nearX && front && bl[i * 3 + 1]! < minBlY * 0.65 && y < u0) u0 = y;
-    if (nearX && front && y < ec[1] && sq[i * 3 + 1]! > maxSqY * 0.55 && y > l0) l0 = y;
-  }
-  const gap0Mm = (u0 - l0) * 1000;
 
   const pos = new Float32Array(base);
   for (const [k, w] of Object.entries(weights)) {
@@ -180,21 +157,106 @@ function measurePose(man: ManName, weights: Record<string, number>) {
     for (let i = 0; i < pos.length; i++) pos[i] += t[i] * w;
   }
 
+  // Eye-center lid reader (same rule as faces.laugh-squeeze.test.ts) for both eyes.
+  const measureEye = (ec: [number, number, number], blinkName: string, squintName: string) => {
+    const bl = targets[blinkName]!;
+    const sq = targets[squintName]!;
+    let minBlY = 0;
+    let maxSqY = 0;
+    for (let i = 0; i < n; i++) {
+      const nearX = Math.abs(base[i * 3]! - ec[0]) < 0.008;
+      const front = base[i * 3 + 2]! > ec[2] - 0.015;
+      if (nearX && front) {
+        if (bl[i * 3 + 1]! < minBlY) minBlY = bl[i * 3 + 1]!;
+        if (sq[i * 3 + 1]! > maxSqY) maxSqY = sq[i * 3 + 1]!;
+      }
+    }
+    const upIdx: number[] = [];
+    const loIdx: number[] = [];
+    for (let i = 0; i < n; i++) {
+      const nearX = Math.abs(base[i * 3]! - ec[0]) < 0.008;
+      const front = base[i * 3 + 2]! > ec[2] - 0.015;
+      const y = base[i * 3 + 1]!;
+      if (nearX && front && bl[i * 3 + 1]! < minBlY * 0.65) upIdx.push(i);
+      if (nearX && front && y < ec[1] && sq[i * 3 + 1]! > maxSqY * 0.55) loIdx.push(i);
+    }
+    const u0 = Math.min(...upIdx.map((i) => base[i * 3 + 1]!));
+    const l0 = Math.max(...loIdx.map((i) => base[i * 3 + 1]!));
+    const u = Math.min(...upIdx.map((i) => pos[i * 3 + 1]!));
+    const l = Math.max(...loIdx.map((i) => pos[i * 3 + 1]!));
+    const gap0Mm = (u0 - l0) * 1000;
+    const gapMm = (u - l) * 1000;
+    return {
+      gap0Mm,
+      ratio: gapMm / gap0Mm,
+      upperDropFrac: ((u0 - u) * 1000) / gap0Mm,
+      lowerRiseFrac: ((l - l0) * 1000) / gap0Mm,
+    };
+  };
+  const eyeL = measureEye(ecL, "eyeBlinkLeft", "eyeSquintLeft");
+  const eyeR = measureEye(ecR, "eyeBlinkRight", "eyeSquintRight");
+  const gap0Mm = eyeL.gap0Mm;
+
+  // Lip opening (lip top to lip bottom) & lip gap on centerline (B1230 (1)(c)).
+  let minZ = Infinity, maxZ = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const z = base[i * 3 + 2]!;
+    if (z < minZ) minZ = z;
+    if (z > maxZ) maxZ = z;
+  }
+  const zMid = (minZ + maxZ) / 2;
+  const ecy = 0.5 * (ecL[1] + ecR[1]);
+  const jawD = targets.jawOpen;
+  const upperLipIdx: number[] = [];
+  const lowerLipIdx: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const rx = base[i * 3]!, ry = base[i * 3 + 1]!, rz = base[i * 3 + 2]!;
+    if (Math.abs(rx) >= 0.012 || ry >= ecy - 0.060 || ry <= ecy - 0.145 || rz <= zMid + 0.04) continue;
+    const jdy = jawD ? jawD[i * 3 + 1]! : 0;
+    if (jdy > -0.004) upperLipIdx.push(i);
+    if (jdy < -0.008) lowerLipIdx.push(i);
+  }
+  let mouthGapRestMm = 0;
+  let mouthGapMm = 0;
+  if (upperLipIdx.length > 0 && lowerLipIdx.length > 0) {
+    let lMaxZ = -Infinity;
+    for (const i of lowerLipIdx) if (base[i * 3 + 2]! > lMaxZ) lMaxZ = base[i * 3 + 2]!;
+    const lFront = lowerLipIdx.filter((i) => base[i * 3 + 2]! > lMaxZ - 0.006);
+    const lRestY = Math.max(...lFront.map((i) => base[i * 3 + 1]!));
+    const uFront = upperLipIdx.filter(
+      (i) => base[i * 3 + 2]! > lMaxZ - 0.006 && base[i * 3 + 1]! >= lRestY - 0.002
+    );
+    if (uFront.length > 0 && lFront.length > 0) {
+      const uRestY = Math.min(...uFront.map((i) => base[i * 3 + 1]!));
+      const uDefY = Math.min(...uFront.map((i) => pos[i * 3 + 1]!));
+      const lDefY = Math.max(...lFront.map((i) => pos[i * 3 + 1]!));
+      mouthGapRestMm = Math.max(0, (uRestY - lRestY) * 1000);
+      mouthGapMm = Math.max(0, (uDefY - lDefY) * 1000);
+    }
+  }
+  const dMouthOpenMm = mouthGapMm - mouthGapRestMm;
+
   const restOpenMm = (avg(base, upperLidL, 1) - avg(base, lowerLidL, 1)) * 1000;
   const openMm = (avg(pos, upperLidL, 1) - avg(pos, lowerLidL, 1)) * 1000;
   const dMouthWMm = ((avg(pos, cornerL, 0) - avg(pos, cornerR, 0)) - (avg(base, cornerL, 0) - avg(base, cornerR, 0))) * 1000;
   const dCornerYMm =
     0.5 * ((avg(pos, cornerL, 1) + avg(pos, cornerR, 1)) - (avg(base, cornerL, 1) + avg(base, cornerR, 1))) * 1000;
+  const dCornerRYMm = (avg(pos, cornerR, 1) - avg(base, cornerR, 1)) * 1000;
   const dCheekYMm = (avg(pos, cheekL, 1) - avg(base, cheekL, 1)) * 1000;
   const upperDropMm = (avg(base, upperLidL, 1) - avg(pos, upperLidL, 1)) * 1000;
   const dBrowYMm = (avg(pos, browDownL, 1) - avg(base, browDownL, 1)) * 1000;
+  const dBrowRYMm = (avg(pos, browDownR, 1) - avg(base, browDownR, 1)) * 1000;
   return {
     iodMm,
     gap0Mm,
+    eyeL,
+    eyeR,
     dMouthWMm,
     dMouthWIod: dMouthWMm / iodMm,
     dCornerYMm,
     dCornerYIod: dCornerYMm / iodMm,
+    dCornerRYMm,
+    dCornerRYIod: dCornerRYMm / iodMm,
     dCheekYMm,
     dCheekYIod: dCheekYMm / iodMm,
     lidOpenPct: (openMm / restOpenMm) * 100,
@@ -202,6 +264,12 @@ function measurePose(man: ManName, weights: Record<string, number>) {
     upperDropGap0: upperDropMm / gap0Mm,
     dBrowYMm,
     dBrowYIod: dBrowYMm / iodMm,
+    dBrowRYMm,
+    dBrowRYIod: dBrowRYMm / iodMm,
+    mouthGapMm,
+    mouthGapIod: mouthGapMm / iodMm,
+    dMouthOpenMm,
+    dMouthOpenIod: dMouthOpenMm / iodMm,
   };
 }
 
@@ -237,17 +305,33 @@ describe("B718 (d) / B1217 (2): per-man smile and scowl weights on the built fil
     const bars = BARS_BY_MAN[man];
     it(`${man} smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed`, () => {
       const shapes = sampleSmile(man);
-      expect(shapes.jawOpen ?? 0).toBeLessThanOrEqual(0.02);
       const m = measurePose(man, shapes);
-      expect(m.dMouthWIod, `${man} dMouthW ${m.dMouthWIod.toFixed(4)} IOD (${m.dMouthWMm.toFixed(2)}mm) < ${bars.minMouthWIod}`).toBeGreaterThanOrEqual(bars.minMouthWIod);
-      expect(m.dCornerYIod, `${man} dCornerY ${m.dCornerYIod.toFixed(4)} IOD (${m.dCornerYMm.toFixed(2)}mm) < ${bars.minCornerYIod}`).toBeGreaterThanOrEqual(bars.minCornerYIod);
-      expect(m.dCheekYIod, `${man} dCheekY ${m.dCheekYIod.toFixed(4)} IOD (${m.dCheekYMm.toFixed(2)}mm) < ${bars.minCheekYIod}`).toBeGreaterThanOrEqual(bars.minCheekYIod);
-      expect(m.lidOpenPct).toBeLessThanOrEqual(83);
-      expect(m.lidOpenPct).toBeGreaterThanOrEqual(65);
-      if (man === "Donnie") {
-        // B771 / F3 / B1217 (2): Donnie's upper lid stays at rest (<= 0.037 gap0) and brows do not lift above rest
-        expect(m.upperDropGap0, `Donnie upperDrop ${m.upperDropGap0.toFixed(3)} gap0 (${m.upperDropMm.toFixed(2)}mm) > ${bars.maxSmileUpperDropGap0}`).toBeLessThanOrEqual(bars.maxSmileUpperDropGap0!);
-        expect(m.dBrowYIod, `Donnie dBrowY ${m.dBrowYIod.toFixed(4)} IOD (${m.dBrowYMm.toFixed(2)}mm) > ${bars.maxSmileBrowYIod}`).toBeLessThanOrEqual(bars.maxSmileBrowYIod!);
+      if (man === "Sal") {
+        // B1230 (1): Sal's F1 smile is open-mouthed with teeth showing, lower-lid squeeze, raised brows,
+        // and widening bar fallen to 0.034 IOD.
+        expect(m.dMouthWIod, `Sal smile dMouthW ${m.dMouthWIod.toFixed(4)} IOD (${m.dMouthWMm.toFixed(2)}mm) < 0.034`).toBeGreaterThanOrEqual(0.034);
+        expect(m.dCornerRYIod, `Sal smile right corner rise ${m.dCornerRYIod.toFixed(4)} IOD (${m.dCornerRYMm.toFixed(2)}mm) < 0.101`).toBeGreaterThanOrEqual(0.101);
+        expect(m.eyeL.ratio, `Sal smile eye L ratio ${m.eyeL.ratio.toFixed(3)} > 0.736`).toBeLessThanOrEqual(0.736);
+        expect(m.eyeR.ratio, `Sal smile eye R ratio ${m.eyeR.ratio.toFixed(3)} > 0.736`).toBeLessThanOrEqual(0.736);
+        expect(m.eyeL.lowerRiseFrac, `Sal smile eye L lower-lid rise ${m.eyeL.lowerRiseFrac.toFixed(3)} < 0.21`).toBeGreaterThanOrEqual(0.21);
+        expect(m.eyeR.lowerRiseFrac, `Sal smile eye R lower-lid rise ${m.eyeR.lowerRiseFrac.toFixed(3)} < 0.21`).toBeGreaterThanOrEqual(0.21);
+        expect(m.eyeL.upperDropFrac, `Sal smile eye L upper-lid drop ${m.eyeL.upperDropFrac.toFixed(3)} > 0.15`).toBeLessThanOrEqual(0.15);
+        expect(m.eyeR.upperDropFrac, `Sal smile eye R upper-lid drop ${m.eyeR.upperDropFrac.toFixed(3)} > 0.15`).toBeLessThanOrEqual(0.15);
+        expect(m.dMouthOpenIod, `Sal smile mouth opening delta ${m.dMouthOpenIod.toFixed(4)} IOD (${m.dMouthOpenMm.toFixed(2)}mm) < 0.176`).toBeGreaterThanOrEqual(0.176);
+        expect(m.mouthGapIod, `Sal smile lip gap ${m.mouthGapIod.toFixed(4)} IOD (${m.mouthGapMm.toFixed(2)}mm) < 0.19`).toBeGreaterThanOrEqual(0.19);
+        expect(m.dBrowRYIod, `Sal smile right brow rise ${m.dBrowRYIod.toFixed(4)} IOD (${m.dBrowRYMm.toFixed(2)}mm) < 0.055`).toBeGreaterThanOrEqual(0.055);
+      } else {
+        expect(shapes.jawOpen ?? 0).toBeLessThanOrEqual(0.02);
+        expect(m.dMouthWIod, `${man} dMouthW ${m.dMouthWIod.toFixed(4)} IOD (${m.dMouthWMm.toFixed(2)}mm) < ${bars.minMouthWIod}`).toBeGreaterThanOrEqual(bars.minMouthWIod);
+        expect(m.dCornerYIod, `${man} dCornerY ${m.dCornerYIod.toFixed(4)} IOD (${m.dCornerYMm.toFixed(2)}mm) < ${bars.minCornerYIod}`).toBeGreaterThanOrEqual(bars.minCornerYIod);
+        expect(m.dCheekYIod, `${man} dCheekY ${m.dCheekYIod.toFixed(4)} IOD (${m.dCheekYMm.toFixed(2)}mm) < ${bars.minCheekYIod}`).toBeGreaterThanOrEqual(bars.minCheekYIod);
+        expect(m.lidOpenPct).toBeLessThanOrEqual(83);
+        expect(m.lidOpenPct).toBeGreaterThanOrEqual(65);
+        if (man === "Donnie") {
+          // B771 / F3 / B1217 (2): Donnie's upper lid stays at rest (<= 0.037 gap0) and brows do not lift above rest
+          expect(m.upperDropGap0, `Donnie upperDrop ${m.upperDropGap0.toFixed(3)} gap0 (${m.upperDropMm.toFixed(2)}mm) > ${bars.maxSmileUpperDropGap0}`).toBeLessThanOrEqual(bars.maxSmileUpperDropGap0!);
+          expect(m.dBrowYIod, `Donnie dBrowY ${m.dBrowYIod.toFixed(4)} IOD (${m.dBrowYMm.toFixed(2)}mm) > ${bars.maxSmileBrowYIod}`).toBeLessThanOrEqual(bars.maxSmileBrowYIod!);
+        }
       }
     });
 
@@ -256,6 +340,9 @@ describe("B718 (d) / B1217 (2): per-man smile and scowl weights on the built fil
       const m = measurePose(man, shapes);
       expect(m.dCornerYIod, `${man} scowl dCornerY ${m.dCornerYIod.toFixed(4)} IOD (${m.dCornerYMm.toFixed(2)}mm) > ${bars.maxScowlCornerYIod}`).toBeLessThanOrEqual(bars.maxScowlCornerYIod);
       expect(m.dBrowYIod, `${man} scowl dBrowY ${m.dBrowYIod.toFixed(4)} IOD (${m.dBrowYMm.toFixed(2)}mm) > ${bars.maxScowlBrowYIod}`).toBeLessThanOrEqual(bars.maxScowlBrowYIod);
+      if (man === "Sal") {
+        expect(m.dBrowRYIod, `Sal scowl right brow drop ${(-m.dBrowRYIod).toFixed(4)} IOD (${(-m.dBrowRYMm).toFixed(2)}mm) < 0.050`).toBeLessThanOrEqual(-0.050);
+      }
       expect(m.lidOpenPct).toBeLessThanOrEqual(92);
       expect(m.lidOpenPct).toBeGreaterThanOrEqual(75);
     });

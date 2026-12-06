@@ -289,8 +289,13 @@ const measureHead = (glbPath: string, weights: Record<string, number>) => {
   const restM = eyeMetrics(zRest.zbuf);
   const peakM = eyeMetrics(zPeak.zbuf);
   const upperDropIris = (restM.topY - peakM.topY) / irisD;
+  const restOpen = restM.topY - restM.botY;
+  const eyeRatio = restOpen > 0 ? (peakM.topY - peakM.botY) / restOpen : 0;
+  const lowerRiseFrac = restOpen > 0 ? (peakM.botY - restM.botY) / restOpen : 0;
+  const upperDropFrac = restOpen > 0 ? (restM.topY - peakM.topY) / restOpen : 0;
 
   // Mouth opening height at center (upper lip inner bottom - lower lip inner top) / W
+  // (Original B856 reader preserved untouched for Vince & Donnie.)
   let minZ = Infinity, maxZ = -Infinity;
   for (let i = 0; i < head.base.length; i += 3) {
     const z = head.base[i + 2]!;
@@ -319,7 +324,41 @@ const measureHead = (glbPath: string, weights: Record<string, number>) => {
     mouthH = Math.max(0, uLipY - lLipY) / W;
   }
 
-  return { W, irisD, openIris: peakM.openIris, upperDropIris, irisCovPct: peakM.irisCovPct, mouthH };
+  // B1230 (1)(c) lip-seam reader (below nose y < ecy - 0.060, using lower-lip Z reference) for IOD mouth opening & lip gap.
+  let mouthGapIod = 0;
+  let dMouthOpenIod = 0;
+  const iod = 2 * Math.abs(ecx);
+  const uSeam = upperIdx.filter((i) => head.base[i + 1]! < ecy - 0.060);
+  if (uSeam.length > 0 && lowerIdx.length > 0) {
+    let lMaxZ = -Infinity;
+    for (const i of lowerIdx) if (head.base[i + 2]! > lMaxZ) lMaxZ = head.base[i + 2]!;
+    const lFront = lowerIdx.filter((i) => head.base[i + 2]! > lMaxZ - 0.006);
+    const lRestY = lFront.length > 0 ? Math.max(...lFront.map((i) => head.base[i + 1]!)) : -Infinity;
+    const uFront = uSeam.filter((i) => head.base[i + 2]! > lMaxZ - 0.006 && head.base[i + 1]! >= lRestY - 0.002);
+    if (uFront.length > 0 && lFront.length > 0) {
+      const uRestY = Math.min(...uFront.map((i) => head.base[i + 1]!));
+      const uLipY = Math.min(...uFront.map((i) => peakPos[i + 1]!));
+      const lLipY = Math.max(...lFront.map((i) => peakPos[i + 1]!));
+      const gap = Math.max(0, uLipY - lLipY);
+      const gapRest = Math.max(0, uRestY - lRestY);
+      mouthGapIod = iod > 0 ? gap / iod : 0;
+      dMouthOpenIod = iod > 0 ? (gap - gapRest) / iod : 0;
+    }
+  }
+
+  return {
+    W,
+    irisD,
+    openIris: peakM.openIris,
+    upperDropIris,
+    eyeRatio,
+    lowerRiseFrac,
+    upperDropFrac,
+    irisCovPct: peakM.irisCovPct,
+    mouthH,
+    mouthGapIod,
+    dMouthOpenIod,
+  };
 };
 
 const peakLaughShapes = (man: ManName): Record<string, number> => {
@@ -372,17 +411,15 @@ describe("B686 (3): per-man laugh weights against built film heads", () => {
     expect(m.mouthH).toBeGreaterThanOrEqual(0.16);
   });
 
-  it("Sal keeps F1 open-eye opening (>= 0.60 iris, no old squeeze) and lowers brows the sheet's way (B856)", () => {
+  it("Sal hits B1230 (1) F1 lower-lid squeeze (ratio <= 0.736, lower rise >= 0.21, upper drop <= 0.15) and open mouth", () => {
     const shapes = peakLaughShapes("Sal");
     const m = measureHead(resolve("public/assets/men/sal-head.film.glb"), shapes);
-    expect(m.openIris).toBeGreaterThanOrEqual(0.60);
-    expect(m.openIris).toBeLessThanOrEqual(0.75);
-    expect(shapes.eyeSquintLeft ?? 0).toBe(0);
-    expect(shapes.cheekSquintLeft ?? 0).toBe(0);
-    expect(shapes.browDownLeft ?? 0).toBeGreaterThan(0);
-    expect(shapes.browDownRight ?? 0).toBeGreaterThan(0);
-    expect(shapes.browOuterUpLeft ?? 0).toBe(0);
-    expect(shapes.browOuterUpRight ?? 0).toBe(0);
-    expect(shapes.browInnerUp ?? 0).toBe(0);
+    // B1230 (1)(b): eye opening over rest <= 0.736, closing from below (replaces old no-squeeze assumption).
+    expect(m.eyeRatio, `Sal laugh z-buffer eye ratio ${m.eyeRatio.toFixed(3)} > 0.736`).toBeLessThanOrEqual(0.736);
+    expect(m.lowerRiseFrac, `Sal laugh z-buffer lower-lid rise ${m.lowerRiseFrac.toFixed(3)} < 0.21`).toBeGreaterThanOrEqual(0.21);
+    expect(m.upperDropFrac, `Sal laugh z-buffer upper-lid drop ${m.upperDropFrac.toFixed(3)} > 0.15`).toBeLessThanOrEqual(0.15);
+    // B1230 (1)(c): mouth opening delta >= 0.176 IOD and lip gap >= 0.19 IOD.
+    expect(m.dMouthOpenIod, `Sal laugh mouth opening delta ${m.dMouthOpenIod.toFixed(4)} IOD < 0.176`).toBeGreaterThanOrEqual(0.176);
+    expect(m.mouthGapIod, `Sal laugh lip gap ${m.mouthGapIod.toFixed(4)} IOD < 0.19`).toBeGreaterThanOrEqual(0.19);
   });
 });

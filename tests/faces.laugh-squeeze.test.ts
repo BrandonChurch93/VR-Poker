@@ -16,6 +16,7 @@ interface GlbMesh {
   pos: Float32Array;
   targets: Record<string, Float32Array>;
   eyeCenterL: [number, number, number];
+  eyeCenterR: [number, number, number];
   iodMm: number;
 }
 
@@ -78,7 +79,7 @@ const loadHeadGlb = (man: ManName): GlbMesh => {
   const ecL: [number, number, number] = ebNode?.translation ?? [0.04, 0, 0];
   const ecR: [number, number, number] = ebRNode?.translation ?? [-ecL[0], ecL[1], ecL[2]];
   const iodMm = Math.hypot(ecL[0] - ecR[0], ecL[1] - ecR[1], ecL[2] - ecR[2]) * 1000;
-  return { pos, targets, eyeCenterL: ecL, iodMm };
+  return { pos, targets, eyeCenterL: ecL, eyeCenterR: ecR, iodMm };
 };
 
 // Sheet targets measured from copies of approved R4 sheets (/tmp/b673_sheets/VR Poker - R4 F{1,2,3} - 2400x1792.png):
@@ -95,8 +96,10 @@ const CLIPS: ReadonlyArray<{
   minCheekLiftIod: number;
   minJawOpen?: number;
 }> = [
-  // B856 / B871 (3) / B1217 (2): Sal 0.5 / 9.74 = 0.0513 gap0, 1.0 / 72.0000 = 0.0139 IOD.
-  { man: "Sal", lineId: "F1.03", minRatio: 0.82, maxRatio: 0.95, minLowerLidFrac: 0.0513, minCheekLiftIod: 0.0139, minJawOpen: 0.40 },
+  // B1230 (1): Sal laugh peak is nowhere weaker than F1 smile on (a) right corner rise >= 0.101 IOD,
+  // (b) eye ratio <= 0.736 (in place of 0.95), lower lid rise >= 0.21 gap0 each eye, upper drop <= 0.15 gap0 each eye,
+  // (c) mouth opening delta >= 0.176 IOD & lip gap >= 0.19 IOD.
+  { man: "Sal", lineId: "F1.03", minRatio: 0.40, maxRatio: 0.736, minLowerLidFrac: 0.21, minCheekLiftIod: 0.0139, minJawOpen: 0.40 },
   // B871 (3) / B1217 (2): Vince 3.1 / 13.53 = 0.2291 gap0, 7.5 / 101.6643 = 0.0738 IOD.
   { man: "Vince", lineId: "C6.21", minRatio: 0.48, maxRatio: 0.72, minLowerLidFrac: 0.2291, minCheekLiftIod: 0.0738 },
   // B741 / B771 / B1217 (2): Donnie 3.2 / 13.39 = 0.239 gap0, 7.5 / 92.1600 = 0.0814 IOD.
@@ -176,16 +179,111 @@ const measureDeformed = (head: GlbMesh, shapes: Record<string, number>) => {
   const lowerRiseMm = (l - l0) * 1000;
   const cheekLiftMm = (ch - ch0) * 1000;
 
+  // B1230 (1): right eye, right mouth corner rise, and mouth opening / lip gap (for Sal).
+  const ecR = head.eyeCenterR;
+  const blR = targets.eyeBlinkRight!;
+  const sqR = targets.eyeSquintRight!;
+  let minBlRY = 0;
+  let maxSqRY = 0;
+  for (let i = 0; i < n; i++) {
+    const nearX = Math.abs(pos[i * 3]! - ecR[0]) < 0.008;
+    const front = pos[i * 3 + 2]! > ecR[2] - 0.015;
+    if (nearX && front) {
+      if (blR[i * 3 + 1]! < minBlRY) minBlRY = blR[i * 3 + 1]!;
+      if (sqR[i * 3 + 1]! > maxSqRY) maxSqRY = sqR[i * 3 + 1]!;
+    }
+  }
+  const upRIdx: number[] = [];
+  const loRIdx: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const nearX = Math.abs(pos[i * 3]! - ecR[0]) < 0.008;
+    const front = pos[i * 3 + 2]! > ecR[2] - 0.015;
+    const y = pos[i * 3 + 1]!;
+    if (nearX && front && blR[i * 3 + 1]! < minBlRY * 0.65) upRIdx.push(i);
+    if (nearX && front && y < ecR[1] && sqR[i * 3 + 1]! > maxSqRY * 0.55) loRIdx.push(i);
+  }
+  const uR0 = Math.min(...upRIdx.map((i) => pos[i * 3 + 1]!));
+  const lR0 = Math.max(...loRIdx.map((i) => pos[i * 3 + 1]!));
+  const uR = Math.min(...upRIdx.map((i) => yAt(i, shapes)));
+  const lR = Math.max(...loRIdx.map((i) => yAt(i, shapes)));
+  const gapR0 = (uR0 - lR0) * 1000;
+  const gapR = (uR - lR) * 1000;
+
+  // Right mouth corner rise (x < -0.015, man's right side)
+  const smR = targets.mouthSmileRight;
+  const cornerRArr: { idx: number; val: number }[] = [];
+  if (smR) {
+    for (let i = 0; i < n; i++) {
+      if (pos[i * 3]! >= -0.015) continue;
+      const v = smR[i * 3 + 1]!;
+      if (v > 1e-4) cornerRArr.push({ idx: i, val: v });
+    }
+    cornerRArr.sort((a, b) => b.val - a.val);
+  }
+  const cornerRIdx = cornerRArr.slice(0, 8).map((a) => a.idx);
+  const dCornerRYMm =
+    cornerRIdx.length > 0
+      ? (cornerRIdx.reduce((s, i) => s + (yAt(i, shapes) - pos[i * 3 + 1]!), 0) / cornerRIdx.length) * 1000
+      : 0;
+
+  // Lip opening & lip gap on centerline
+  let minZ = Infinity, maxZ = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const z = pos[i * 3 + 2]!;
+    if (z < minZ) minZ = z;
+    if (z > maxZ) maxZ = z;
+  }
+  const zMid = (minZ + maxZ) / 2;
+  const ecy = 0.5 * (ec[1] + ecR[1]);
+  const jawD = targets.jawOpen;
+  const upperLipIdx: number[] = [];
+  const lowerLipIdx: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const rx = pos[i * 3]!, ry = pos[i * 3 + 1]!, rz = pos[i * 3 + 2]!;
+    if (Math.abs(rx) >= 0.012 || ry >= ecy - 0.060 || ry <= ecy - 0.145 || rz <= zMid + 0.04) continue;
+    const jdy = jawD ? jawD[i * 3 + 1]! : 0;
+    if (jdy > -0.004) upperLipIdx.push(i);
+    if (jdy < -0.008) lowerLipIdx.push(i);
+  }
+  let mouthGapRestMm = 0;
+  let mouthGapMm = 0;
+  if (upperLipIdx.length > 0 && lowerLipIdx.length > 0) {
+    let lMaxZ = -Infinity;
+    for (const i of lowerLipIdx) if (pos[i * 3 + 2]! > lMaxZ) lMaxZ = pos[i * 3 + 2]!;
+    const lFront = lowerLipIdx.filter((i) => pos[i * 3 + 2]! > lMaxZ - 0.006);
+    const lRestY = Math.max(...lFront.map((i) => pos[i * 3 + 1]!));
+    const uFront = upperLipIdx.filter(
+      (i) => pos[i * 3 + 2]! > lMaxZ - 0.006 && pos[i * 3 + 1]! >= lRestY - 0.002
+    );
+    if (uFront.length > 0 && lFront.length > 0) {
+      const uRestY = Math.min(...uFront.map((i) => pos[i * 3 + 1]!));
+      const uDefY = Math.min(...uFront.map((i) => yAt(i, shapes)));
+      const lDefY = Math.max(...lFront.map((i) => yAt(i, shapes)));
+      mouthGapRestMm = Math.max(0, (uRestY - lRestY) * 1000);
+      mouthGapMm = Math.max(0, (uDefY - lDefY) * 1000);
+    }
+  }
+  const dMouthOpenMm = mouthGapMm - mouthGapRestMm;
+
   return {
     gap0Mm: gap0,
     gapMm: gap,
     ratio: gap / gap0,
+    ratioR: gapR / gapR0,
     upperDropMm,
     upperDropFrac: upperDropMm / gap0,
+    upperDropFracR: ((uR0 - uR) * 1000) / gapR0,
     lowerRiseMm,
     lowerRiseFrac: lowerRiseMm / gap0,
+    lowerRiseFracR: ((lR - lR0) * 1000) / gapR0,
     cheekLiftMm,
     cheekLiftIod: cheekLiftMm / head.iodMm,
+    dCornerRYMm,
+    dCornerRYIod: dCornerRYMm / head.iodMm,
+    mouthGapMm,
+    mouthGapIod: mouthGapMm / head.iodMm,
+    dMouthOpenMm,
+    dMouthOpenIod: dMouthOpenMm / head.iodMm,
   };
 };
 
@@ -241,8 +339,15 @@ describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth
         expect(face.shapes.jawOpen ?? 0, `${clip.man} jawOpen too small (shut clench)`).toBeGreaterThanOrEqual(clip.minJawOpen);
       }
       if (clip.man === "Sal") {
-        // B797 (2): Sal peak laugh mouth gap 0.21-0.27 IOD on both film and rough tiers with cigar clenched
-        // (measured 0.248 IOD film, 0.247 IOD rough at jawOpen=0.45, mouthLowerDown=0.16 vs F1 0.258).
+        // B1230 (1): Sal laugh peak is nowhere weaker than F1 smile on (a), (b), (c).
+        expect(m.dCornerRYIod, `Sal laugh right corner rise ${m.dCornerRYIod.toFixed(4)} IOD (${m.dCornerRYMm.toFixed(2)}mm) < 0.101`).toBeGreaterThanOrEqual(0.101);
+        expect(m.ratioR, `Sal laugh eye R ratio ${m.ratioR.toFixed(3)} > 0.736`).toBeLessThanOrEqual(0.736);
+        expect(m.lowerRiseFracR, `Sal laugh eye R lower-lid rise ${m.lowerRiseFracR.toFixed(3)} < 0.21`).toBeGreaterThanOrEqual(0.21);
+        expect(m.upperDropFrac, `Sal laugh eye L upper-lid drop ${m.upperDropFrac.toFixed(3)} > 0.15`).toBeLessThanOrEqual(0.15);
+        expect(m.upperDropFracR, `Sal laugh eye R upper-lid drop ${m.upperDropFracR.toFixed(3)} > 0.15`).toBeLessThanOrEqual(0.15);
+        expect(m.dMouthOpenIod, `Sal laugh mouth opening delta ${m.dMouthOpenIod.toFixed(4)} IOD (${m.dMouthOpenMm.toFixed(2)}mm) < 0.176`).toBeGreaterThanOrEqual(0.176);
+        expect(m.mouthGapIod, `Sal laugh lip gap ${m.mouthGapIod.toFixed(4)} IOD (${m.mouthGapMm.toFixed(2)}mm) < 0.19`).toBeGreaterThanOrEqual(0.19);
+        // B797 (2): Sal lower lip stays up at the cigar
         expect(face.shapes.jawOpen ?? 0, "Sal jawOpen must stay inside B797 (2) narrow gap band").toBeLessThanOrEqual(0.50);
         expect(face.shapes.mouthLowerDownLeft ?? 0, "Sal lower lip must stay up at the cigar").toBeLessThanOrEqual(0.20);
       }
