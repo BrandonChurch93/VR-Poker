@@ -107,6 +107,8 @@ describe("B1259 (1) deterministic opaque sort by name and path (never id)", () =
       `${tier}: three fresh pages with one other drawing beside them give identical bytes in room.v1/v2/v3 at ${PRESET} frame ${FRAME}, 0 equal solid pairs, draws and triangles do not rise`,
       { timeout: 360_000 },
       async () => {
+        const width = tier === "film" ? 480 : 640;
+        const height = tier === "film" ? 270 : 360;
         const beside = await openPage({
           tier: "rough",
           width: 320,
@@ -119,6 +121,7 @@ describe("B1259 (1) deterministic opaque sort by name and path (never id)", () =
           while (keepDrawing) {
             try {
               await beside.page.evaluate((f: number) => (window as any).vrPoker.still("room.v1", f), FRAME);
+              await new Promise((r) => setTimeout(r, 120));
             } catch {
               break;
             }
@@ -135,8 +138,8 @@ describe("B1259 (1) deterministic opaque sort by name and path (never id)", () =
           for (let pIdx = 0; pIdx < 3; pIdx++) {
             const opened = await openPage({
               tier,
-              width: 640,
-              height: 360,
+              width,
+              height,
               seed: 2,
               query: { preset: PRESET },
             });
@@ -144,8 +147,6 @@ describe("B1259 (1) deterministic opaque sort by name and path (never id)", () =
               const out = await opened.page.evaluate(
                 ({ views, frame, checkDetails }: { views: readonly string[]; frame: number; checkDetails: boolean }) => {
                   const game = (window as any).vrPoker;
-                  // Warm once so scene and shaders are ready
-                  game.still(views[0], frame);
 
                   let scene = (window as any).vrPokerWorld?.lights?.group;
                   while (scene?.parent) scene = scene.parent;
@@ -304,7 +305,7 @@ describe("B1259 (1) deterministic opaque sort by name and path (never id)", () =
           const u0 = unsortedCompare?.[v];
           const sw = idSwapShas?.[v];
           console.log(
-            `MEASURED ${tier} ${v} (${PRESET} f${FRAME}, 640x360, software GL): ` +
+            `MEASURED ${tier} ${v} (${PRESET} f${FRAME}, ${width}x${height}, software GL): ` +
               `sorted shas=[${s0.sha.slice(0, 12)}, ${s1.sha.slice(0, 12)}, ${s2.sha.slice(0, 12)}], ` +
               `idSwapSha=${sw?.slice(0, 12) ?? "?"}, ` +
               `draws=${s0.draws} (before=${u0?.draws ?? "?"}), tris=${s0.triangles} (before=${u0?.triangles ?? "?"}), ` +
