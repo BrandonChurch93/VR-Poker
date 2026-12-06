@@ -85,3 +85,82 @@ export const laughWaits = (lineId: string, t: number): boolean => {
   const span = laughSpanOf(lineId);
   return span !== null && t < span.startAt;
 };
+
+// THE LAUGH LAID OVER AN ACTION, AND THE LAUGH'S END (the lead's B1581 (2) and (3), Dec 6, 2026).
+//
+// (2) "The laugh becomes an overlay: the spine, the shoulders and the head take the laugh's beats while the
+//     hands and arms keep the action they are in (the shuffle, the deal)." Where a row of the table sounds and
+//     his action is not the laugh (an action of the game holds him, or anything else does), the laugh's clip is
+//     laid over what he does from the same step the action "laugh" would have begun on, at its whole size.
+// (3) "The overlay eases out to the row's last sounding tick, its size falling evenly to 0 there." After the
+//     step the laugh stops on (the first at or after `stopAt`) the size falls evenly: on a row that is a sound
+//     to the row's `end`; on a row with words over EASE_LINE_TICKS and never past its last letter (a STATED
+//     choice of the men's builder: the lead's line names the sound rows; 40 ticks is what the face's smile
+//     eases over, B1580).
+//
+// While his action IS the laugh nothing is laid over it: the clip itself is drawn. Like the rest of this file
+// it is a function of the row, its first tick and the tick: nothing is kept.
+
+/** Ticks the overlay of a row with words falls to nothing over, after the step the laugh stops on. */
+export const EASE_LINE_TICKS = 40;
+
+export interface LaughOver {
+  /** Puppet steps since the step the laugh begins on: the clip's step is this, by the clip's steps. */
+  step: number;
+  /** 1: the laugh whole. Under 1: its end, falling evenly to 0. */
+  size: number;
+}
+
+/** What the overlay reads of a man's slice. */
+export interface LaughSlice {
+  lineId: string | null;
+  lineSince: number;
+  /** The tick the line he is saying ends on (the talk's own; with the list read it is the row's, in a night walked with other lengths it is not). */
+  lineUntil?: number;
+  action: string;
+  actionUntil: number;
+}
+
+/**
+ * The ticks of a row's overlay, for a row begun on `lineSince`: the step it begins on, the step it stops on, the
+ * tick its size is 0 on. Null: the row's laugh is not led by beats. `lineUntil`, where given: the tick the line
+ * as it is said ends on. With the list read that is the row's own end and nothing moves; in a night walked
+ * with other lengths (the tests' silent lengths) the line ends sooner than the row, and the size is 0 on the
+ * line's last tick, not a step after it (MEASURED before this: Sal's head 0.33 rad in one step, seed 1987 tick
+ * 51752, D2.38, over the 0.30 of tests/scene.sal.b707-sip-look.test.ts). A line CUT part way is not known
+ * ahead and has no tick in his slice after it: the laugh laid over is then taken off in one step (STATED).
+ */
+export const laughOverTicks = (lineId: string | null | undefined, lineSince: number, k: number, lineUntil?: number): { from: number; stop: number; end: number } | null => {
+  if (!lineId) return null;
+  const row = ROWS[lineId];
+  const span = row ? spanOf(row) : null;
+  if (!row || !span) return null;
+  const step = (t: number): number => Math.ceil(t / k) * k;
+  const from = step(lineSince + span.startAt);
+  let stop = Math.max(from, step(lineSince + span.stopAt));
+  const rows = lineSince + (row.letters !== null ? Math.min(row.letters, row.end) : row.end);
+  const limit = lineUntil !== undefined && Number.isFinite(lineUntil) && lineUntil > lineSince ? Math.min(rows, lineUntil) : rows;
+  const end = row.letters !== null ? Math.min(stop + EASE_LINE_TICKS, limit) : limit;
+  // The line ends on the laugh's last beat or before it: the fall is laid before that end, over the line rows' 40 ticks.
+  if (end < stop + k) stop = Math.max(from, Math.floor((end - EASE_LINE_TICKS) / k) * k);
+  return { from, stop, end: Math.max(stop, end) };
+};
+
+/**
+ * The laugh laid over what he does on `tick`; null: none (no row of the table sounds, the tick is outside its
+ * laugh, or his action is the laugh itself). The size is read on the puppet's step the tick lies in, as the
+ * body is drawn in steps.
+ */
+export const laughOverOf = (s: Readonly<LaughSlice>, tick: number, k: number): LaughOver | null => {
+  const at = laughOverTicks(s.lineId, s.lineSince, k, s.lineUntil);
+  if (!at) return null;
+  if (s.action === "laugh" && tick < s.actionUntil) return null;
+  const T = Math.floor(tick / k) * k;
+  if (T < at.from || T >= at.end) return null;
+  const size = T < at.stop ? 1 : 1 - (T - at.stop) / (at.end - at.stop);
+  return size > 0 ? { step: (T - at.from) / k, size } : null;
+};
+
+/** True on a tick the body laughs at its whole size: his action is the laugh, or the laugh is laid over his action whole. (What a reader of "the body's laugh" counts; the falling end is not counted.) */
+export const laughWholeAt = (s: Readonly<LaughSlice>, tick: number, k: number): boolean =>
+  (s.action === "laugh" && tick < s.actionUntil) || laughOverOf(s, tick, k)?.size === 1;

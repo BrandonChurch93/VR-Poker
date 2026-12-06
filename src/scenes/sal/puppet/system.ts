@@ -294,7 +294,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // Every action starts from where his hands and trunk are now.
     const before = toldAt(s, T, ch, ctx.config);
     // A cut: this action is started over one that had not run out (by the game, by a reaction, by a line of his).
-    const cut = cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
+    // A start over an action that began on this very tick: that one was never drawn, so what this start says of
+    // the cut is what that start said (as `before` stays the one before it, below). MEASURED on the join's tree
+    // with the laugh by beats, silent lengths, seed 1987 tick 13648: Sal's laugh of 13608 is ended with its row,
+    // his rest begins, and a puff he picks on the same step wrote `cut` false over the cut of the laugh.
+    const sameTick = s.before !== null && s.actionSince === T;
+    const cut = sameTick ? s.cut : cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
     // What a hand held at a cut, and where, goes with him into this action and travels to its own place over
     // its first move (the lead's ruling B237): no thing he holds jumps. A thing still on its way from a cut
     // before goes on from where it is. His fan at rest in his left hand is not carried: it stays in that hand.
@@ -316,7 +321,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.carried = carried;
     // The action that was cut, for a drawer that plays whole performances (the built man): it finds the pose he
     // was in from this and `actionSince`, and keeps no history of its own (B237).
-    s.cutOf = cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
+    s.cutOf = sameTick ? s.cutOf : cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
     s.cut = cut;
     // What he was doing before, at every start, an idle's too, cut or not (asked by the scene's third owner,
     // Dec 2, 2026, 2:19 PM MT): a drawer whose row is longer than the action eases out of it from this.
@@ -625,7 +630,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     {
       const span = laughSpanOf(s.lineId);
       const laughing = s.action === "laugh" && T < s.actionUntil;
-      const held = musts.length > 0 || s.queue.length > 0 || s.action === "serve" || (safeActionOf(s.action).kind === "game" && T < s.actionUntil);
+      // (While a look at his cards waits for them he is busy for the game, below: no action of his own begins
+      // under that wait. On the join's tree a laugh kept for later is asked for there, MEASURED seed 2 tick 4068,
+      // Donnie, D1.r02; the laugh is then laid over his rest, src/scenes/men/laughover.ts.)
+      const held = musts.length > 0 || s.queue.length > 0 || s.awaits.length > 0 || s.action === "serve" || (safeActionOf(s.action).kind === "game" && T < s.actionUntil);
       if (span !== null && !held) {
         const step = laughStepOf(span, T - s.lineSince, laughing);
         if (step === "start") start(s, "laugh", [], T, world, ctx, k);
