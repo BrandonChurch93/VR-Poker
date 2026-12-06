@@ -335,14 +335,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
 
   // ---- what each hand aims for when no line is being played ----
   const held = (world: Readonly<World>, h: Hand): ThingShape | null => (h.holds ? port.shape(world, h.holds) : null);
-  const carry = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false): HandPose | null => {
+  const carry = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
     if (!shape) return null;
     const grip = gripFor(side, shape);
     const turn = onFelt ? (TURNS[h.turn] === "up" ? "up" : "down") : TURNS[h.turn];
     if (turn === "you") return lookPose(side, c, grip, headAt, shape.kind);
     if (turn === "men") return showPose(side, c, grip);
-    const a = h.sendTo ?? aim();
+    const a = over ?? h.sendTo ?? aim();
     const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : 0.03 + h.lift + (turn === "up" ? 0.03 : 0));
     const pose = carryPose(side, c, shape, [a[0], y, a[2]], turn);
     if (!onFelt || shape.kind !== "house_card" || turn !== "down") return pose;
@@ -777,6 +777,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.sendTo = null;
     h.ways = null;
   };
+  /** The pose in which a hand at rest lays his fan with the cards' middle over his row's own middle; null for any other thing. */
+  const fanOverRow = (world: Readonly<World>, side: HandSide, h: Hand): HandPose | null => {
+    if (held(world, h)?.kind !== "fan") return null;
+    const row = port.rowOfFan?.(world);
+    if (!row) return null;
+    // the cards' middle in the wrist's frame, as the hand has them now
+    const now = world.hands[side].wrist;
+    const inHand = rot(qConj(now.q), sub(row.mid, now.p));
+    let at: Vec3 = [row.own[0], feltY, row.own[1]];
+    let pose = carry(world, side, h, true, at);
+    for (let i = 0; pose && i < 4; i++) {
+      const mid = add(pose.p, rot(pose.q, inHand));
+      at = [at[0] + row.own[0] - mid[0], feltY, at[2] + row.own[1] - mid[2]];
+      pose = carry(world, side, h, true, at);
+    }
+    return pose;
+  };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
@@ -801,7 +818,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       h.follow = ticks(FOLLOW_S);
       return;
     }
-    const laid = carry(world, side, h, true) ?? open;
+    // THE FAN IS LAID IN HIS ROW'S OWN PLACE (the lead's B1572, 3: "the row goes back to its own place ..., never
+    // onto a standing thing"; B1554, 4: "a fan let go by a hand at rest is laid in his row"). MEASURED before this,
+    // tests/hands.mouse-fanrow.test.ts: the fan held at the pointer's place over his first card was laid where the
+    // pointer stood, four cards 175.8 mm from their places and one 42.3 mm over the felt on his stack. The hand
+    // carries the fan as it holds it, so the laid pose is moved across the felt until the middle of the cards
+    // (the port's rowOfFan) is over the row's own middle; the line below takes the hand there at its own speed
+    // and lays the fan there.
+    const laid = fanOverRow(world, side, h) ?? carry(world, side, h, true) ?? open;
     // laid no farther out than the bound (B1286, 2): drawn in across the felt, its height kept
     const down = HOVER.onArm && BOUND.on ? { ...laid, p: onArm(side, laid.p, BOUND_FULL_M) } : laid;
     h.mode = "reach";

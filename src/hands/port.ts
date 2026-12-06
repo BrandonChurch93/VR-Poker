@@ -123,4 +123,11 @@ export interface TablePort {
    * no such thing. Absent on a table that has no slide.
    */
   slideBackAhead?(world: Readonly<World>, id: string, to: [number, number]): { ticks: number; ends: [number, number]; arrives: boolean } | null;
+  /**
+   * HIS ROW'S OWN PLACE, FOR THE FAN IN A HAND (the lead's B1572, 3): `own` is the middle of his row's own place on
+   * the felt [x, z], `mid` the middle of the cards of the fan where they are now, in the room. A hand at rest that
+   * lets the fan go lays it with the cards' middle over `own` (src/hands/sources/mouse.ts, release). Null when no
+   * hand holds his fan.
+   */
+  rowOfFan?(world: Readonly<World>): { own: [number, number]; mid: Vec3 } | null;
 }

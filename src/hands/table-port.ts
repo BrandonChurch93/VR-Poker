@@ -15,7 +15,7 @@ import { clockNumbers } from "../core/config";
 import type { HandSide, Pose, Quat, System, Thing, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
-import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, TABLE, cardsOf, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneyOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
+import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, cardsOf, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneyOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
@@ -218,6 +218,13 @@ export const realTablePort = (): TablePort => {
           },
         }
       : {}),
+    rowOfFan: (world) => {
+      const held = heldFan(world);
+      if (held.length === 0) return null;
+      const mid: Vec3 = [0, 0, 0];
+      for (const t of held) for (let a = 0; a < 3; a++) mid[a] += t.p[a] / held.length;
+      return { own: [ROWS.You.at[0], ROWS.You.at[1]], mid };
+    },
     playersLying: (world, id) =>
       world.things.list.some((t) => t.id === id && lies(t) && (t.kind === "keys" || (isMoney(t) && t.owner === "You") || (mine(t) && spotOf(t) !== "fan"))),
     // the table's own play ahead where this tree's table has it (B1408, 3): none of the table's steps are kept here

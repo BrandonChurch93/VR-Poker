@@ -151,6 +151,22 @@ describe("the fan held by the mouse", () => {
       null,
     ]);
     expect(world.game.pending?.what).toBe("turn");
+    // AND IN ITS OWN PLACE (the lead's B1572, 3: "the row goes back to its own place or to the nearest free place on
+    // the felt, never onto a standing thing"). Nothing stands in the row's place here, so each card lies where it
+    // lay before the press, on the felt. MEASURED before the mend: the fan was laid where the pointer stood, the
+    // five 179.4 mm from their places and card.15 42.3 mm over the felt on his stack.
+    const up = after.map((t) => {
+      const was = before.find((b) => b.id === t.id);
+      return was ? Math.abs(t.p[1] - was.p[1]) : Infinity;
+    });
+    expect(
+      Math.max(...off) * 1000,
+      "the farthest a card lies from its own place in the row, mm",
+    ).toBeLessThanOrEqual(1);
+    expect(
+      Math.max(...up) * 1000,
+      "the farthest a card lies over or under its own height, mm",
+    ).toBeLessThanOrEqual(1);
     console.log(
       `where the five lie at tick 60: ${after.map((t) => `${t.id} (${t.p.map((n) => n.toFixed(3)).join(", ")})`).join("; ")}`,
     );
