@@ -103,6 +103,8 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
           let maxTiltRad = 0;
           let maxLiftY = 0;
           let minRimToLipsMm = Infinity;
+          let minRimToLowerLipMm = Infinity;
+          let maxCigarGlassOverlapMm = 0;
           // B1071 / B1038 (2): measure rim-to-lips using the same lip-morph reader as holds.tool.ts.
           const lipPairs: ReadonlyArray<{ upper: readonly string[]; lower: readonly string[] }> = [
             { upper: ["mouthRollUpper"], lower: ["mouthRollLower"] },
@@ -228,31 +230,57 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
               const sdf = dr > 0 && dy > 0 ? Math.hypot(dr, dy) : Math.max(dr, dy);
               if (sdf < minHeadSDF) minHeadSDF = sdf;
             }
-            // B893: rim reaches lips with zero penetration into head/face/nose/chin skin (minHeadSDF > +5 mm)
-            expect(minHeadSDF, `${tier} ${name}@${s} head skin clearance`).toBeGreaterThan(0.005);
+            // B1099 (3): rim reaches 0-2 mm from lower lip surface with zero penetration into head/lip skin (<= 1 mm through lips)
+            expect(minHeadSDF, `${tier} ${name}@${s} head skin clearance >= 0 mm (B1099 (3))`).toBeGreaterThanOrEqual(0);
 
-            // B1071 / B1038 (2): track nearest rim-to-lips distance at every carried step
+            // B1099 (3): 0 cigar-glass overlap > 1 mm across every carried step
+            man.head.own!.node.traverse((o) => {
+              const cm = o as THREE.Mesh;
+              if (!cm.isMesh || !cm.geometry?.attributes.position) return;
+              const cp = cm.geometry.attributes.position;
+              for (let ci = 0; ci < cp.count; ci++) {
+                v.fromBufferAttribute(cp, ci).applyMatrix4(cm.matrixWorld).applyMatrix4(invG);
+                const dr = Math.hypot(v.x, v.z) - gRad;
+                const dy = Math.abs(v.y) - gHalfH;
+                const sdf = dr > 0 && dy > 0 ? Math.hypot(dr, dy) : Math.max(dr, dy);
+                if (sdf < 0 && -sdf * 1000 > maxCigarGlassOverlapMm) maxCigarGlassOverlapMm = -sdf * 1000;
+              }
+            });
+
+            // B1071 / B1038 (2) / B1099 (3): track nearest rim-to-lips and rim-to-lower-lip-surface distance
             if (lipUpper.length > 0 && lipLower.length > 0) {
               const mouth = readLipsMouth();
+              const loPts = lipLower.map((x) => x.mesh.getVertexPosition(x.i, new THREE.Vector3()).applyMatrix4(x.mesh.matrixWorld));
               const gq = new THREE.Quaternion(pose.q[0], pose.q[1], pose.q[2], pose.q[3]);
               const gp = new THREE.Vector3(pose.p[0], pose.p[1], pose.p[2]);
-              for (let ri = 0; ri < 32; ri++) {
-                const ang = (ri / 32) * Math.PI * 2;
+              for (let ri = 0; ri < 128; ri++) {
+                const ang = (ri / 128) * Math.PI * 2;
                 const rp = new THREE.Vector3(Math.cos(ang) * gRad, gHalfH, Math.sin(ang) * gRad)
                   .applyQuaternion(gq)
                   .add(gp);
                 const dMm = rp.distanceTo(mouth) * 1000;
                 if (dMm < minRimToLipsMm) minRimToLipsMm = dMm;
+                for (const lp of loPts) {
+                  const dl = rp.distanceTo(lp) * 1000;
+                  if (dl < minRimToLowerLipMm) minRimToLowerLipMm = dl;
+                }
               }
             }
           }
 
-          // B1071 / B1038 (2): at the nearest tick of every whole sip, the rim is no farther from the
-          // point between Sal's lips than aec69cdb's 10.4 mm (fail-once on 71f1d5ba's 80.7-108.3 mm).
+          // B1099 (3): rim sits 0-2 mm from lower lip surface, <= 6 mm from point between lips, 0 cigar-glass > 1 mm
           expect(
             minRimToLipsMm,
-            `${tier} ${name} nearest rim-to-lips <= 10.4 mm (B1038 (2))`,
-          ).toBeLessThanOrEqual(10.4);
+            `${tier} ${name} nearest rim-to-lips <= 6.0 mm (B1099 (3))`,
+          ).toBeLessThanOrEqual(6.0);
+          expect(
+            minRimToLowerLipMm,
+            `${tier} ${name} nearest rim-to-lower-lip <= 2.0 mm (B1099 (3))`,
+          ).toBeLessThanOrEqual(2.0);
+          expect(
+            maxCigarGlassOverlapMm,
+            `${tier} ${name} cigar-glass overlap <= 1.0 mm (B1099 (3))`,
+          ).toBeLessThanOrEqual(1.0);
 
           // Confirms the glass genuinely lifts to Sal's mouth and tilts naturally to sip
           // Pass 24 body + Pass 19 head (mouth 4 cm lower): sip lifts the glass +0.243..0.255 m.
