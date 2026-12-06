@@ -319,7 +319,8 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           // that does not leaves them where they lay.
           b.step(Math.max(0, upAt + 160 - b.world.tick));
           const late = lies();
-          const lateMm = Math.hypot(late[0] - px, late[2] - pz) * 1000;
+          const lateMm =
+            Math.hypot(late[0] - ans[0], late[2] - ans[1]) * 1000;
           const data = b.world.things.list.find((t) => t.id === id)!.data;
           const homeMm =
             Math.hypot(
@@ -336,7 +337,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             );
           expect(
             home || lateMm <= 10,
-            `${say}: 160 ticks after the button is up it lies ${lateMm.toFixed(2)} mm from the pointer's place and ${homeMm.toFixed(3)} mm from its home`,
+            `${say}: 160 ticks after the button is up it lies ${lateMm.toFixed(2)} mm from the table's answer (${ansOffMm.toFixed(1)} mm from the asked place) and ${homeMm.toFixed(3)} mm from its home`,
           ).toBe(true);
           expect(
             b.farthest(),
