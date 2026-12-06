@@ -186,6 +186,13 @@ export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.91, 0
 export const SAL_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [2.52, 0.97, 0.54];
 export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [1.26, 0.40, 0.19];
 
+/**
+ * Lamp-scaled sclera fill on Donnie's `donnie_clay_eye` material (both tiers; B1404 (4)).
+ * Lifts Donnie's eye whites to V1's target with zero new draws and zero new lights;
+ * scales with `now.lamp` and drops to 0 when the lamp is out.
+ */
+export const DONNIE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.33, 0.08, 0.035];
+
 const EYE_PARS_ANCHOR = "#include <lights_pars_begin>";
 const EYE_END_ANCHOR = "#include <lights_fragment_end>";
 
@@ -312,6 +319,7 @@ export const tagBuiltEyes = (
     bias: readonly [number, number],
     underVince: boolean,
     underSal: boolean,
+    underDonnie: boolean,
   ): void => {
     if (seen.has(mat)) return;
     seen.add(mat);
@@ -324,7 +332,9 @@ export const tagBuiltEyes = (
           ? SAL_EYE_SCLERA_FILL_ROUGH
           : underSal && mat.name === "clay_eye.001"
             ? SAL_EYE_SCLERA_FILL_FILM
-            : null;
+            : underDonnie && mat.name === "donnie_clay_eye"
+              ? DONNIE_EYE_SCLERA_FILL
+              : null;
     const prevCompile = mat.onBeforeCompile;
     const prevKey = mat.customProgramCacheKey;
     const scleraKey = scleraFill
@@ -347,12 +357,13 @@ export const tagBuiltEyes = (
     bias: readonly [number, number],
     underVince: boolean,
     underSal: boolean,
+    underDonnie: boolean,
   ): void => {
     if (!mesh.isMesh || !mesh.material) return;
     if (Array.isArray(mesh.material)) {
-      for (const m of mesh.material) tagOne(m, bias, underVince, underSal);
+      for (const m of mesh.material) tagOne(m, bias, underVince, underSal, underDonnie);
     } else {
-      tagOne(mesh.material, bias, underVince, underSal);
+      tagOne(mesh.material, bias, underVince, underSal, underDonnie);
     }
   };
   root.traverse((obj) => {
@@ -360,11 +371,12 @@ export const tagBuiltEyes = (
     const underSal = isUnder(obj, "sal.built");
     const bias: readonly [number, number] = underSal ? cfg.salBias : [0, 0];
     const underVince = isUnder(obj, "vince.built");
+    const underDonnie = isUnder(obj, "donnie.built");
     if ((obj as THREE.Mesh).isMesh) {
-      tagMesh(obj as THREE.Mesh, bias, underVince, underSal);
+      tagMesh(obj as THREE.Mesh, bias, underVince, underSal, underDonnie);
     } else {
       obj.traverse((child) => {
-        if ((child as THREE.Mesh).isMesh) tagMesh(child as THREE.Mesh, bias, underVince, underSal);
+        if ((child as THREE.Mesh).isMesh) tagMesh(child as THREE.Mesh, bias, underVince, underSal, underDonnie);
       });
     }
   });

@@ -45,7 +45,7 @@ describe("B1404 (3) Sal eye sclera fill (both tiers)", () => {
     }
   });
 
-  it("tags Sal's clay_eye_atlas (rough) and clay_eye.001 (film) with tier-matched sclera fill, leaves Donnie untagged, and drops to 0 when lamp is out", () => {
+  it("tags Sal's clay_eye_atlas (rough) and clay_eye.001 (film) with tier-matched sclera fill, leaves unrelated eye materials untagged, and drops to 0 when lamp is out", () => {
     const root = new THREE.Group();
     const salRoot = new THREE.Group();
     salRoot.name = "sal.built";
@@ -58,13 +58,13 @@ describe("B1404 (3) Sal eye sclera fill (both tiers)", () => {
     salRoot.add(salEyeL, salEyeR);
     root.add(salRoot);
 
-    const donnieRoot = new THREE.Group();
-    donnieRoot.name = "donnie.built";
-    const donnieEyeMat = new THREE.MeshStandardMaterial({ name: "donnie_clay_eye" });
-    const donnieEye = new THREE.Mesh(new THREE.SphereGeometry(0.01), donnieEyeMat);
-    donnieEye.name = "eyeball_R";
-    donnieRoot.add(donnieEye);
-    root.add(donnieRoot);
+    const otherRoot = new THREE.Group();
+    otherRoot.name = "other.built";
+    const otherEyeMat = new THREE.MeshStandardMaterial({ name: "clay_eye_other" });
+    const otherEye = new THREE.Mesh(new THREE.SphereGeometry(0.01), otherEyeMat);
+    otherEye.name = "eyeball_R";
+    otherRoot.add(otherEye);
+    root.add(otherRoot);
 
     const lights = buildLights(root, [1.2, 2.0, -1.9]);
     lights.set(lightsNow(1), frame("rough"));
@@ -76,7 +76,7 @@ describe("B1404 (3) Sal eye sclera fill (both tiers)", () => {
     expect(salFilmMat.customProgramCacheKey?.()).toContain(
       `.sf.${SAL_EYE_SCLERA_FILL_FILM[0].toFixed(3)}.${SAL_EYE_SCLERA_FILL_FILM[1].toFixed(3)}.${SAL_EYE_SCLERA_FILL_FILM[2].toFixed(3)}`,
     );
-    expect(donnieEyeMat.customProgramCacheKey?.()).not.toContain(".sf.");
+    expect(otherEyeMat.customProgramCacheKey?.()).not.toContain(".sf.");
 
     lights.set(lightsNow(0.5), frame("film"));
     expect(lights.eyePoint.uEyeLamp.value).toBeCloseTo(0.5, 5);
