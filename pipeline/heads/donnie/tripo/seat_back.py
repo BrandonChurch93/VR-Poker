@@ -10,7 +10,8 @@ count none where the still carries a light speck. This reader lays --sub x --sub
 HOW: the camera is found from the probe's own rows (pixel, place in the head's frame): a 3 by 4 matrix by least squares, its error printed.
 Every triangle of the head draw (with --face: its points moved by the named shapes, a name standing for its Left and Right) is drawn into
 a depth picture at the samples; the nearest one stays. A sample is BACK when the nearest triangle is skin (a row under --own or in --laid)
-and is seen from its back. Printed: the samples and the pixels that are BACK (a pixel counts when a quarter of its samples are), by kind.
+and is seen from its back; NOT SKIN when the nearest triangle is another row of the head draw (a lining, the mouth's bag: where it
+shows, the skin has a gap). Printed: the samples and the pixels that are BACK (a pixel counts when a quarter of its samples are), by kind.
 No other draw of the file is read: an eyeball, the mouth or the hair in front of the head draw's skin is not known to it.
 """
 import argparse, json, os, sys
@@ -52,13 +53,14 @@ for t in cand:
     ins = (w0 >= 0) & (w1 >= 0) & (w2 >= 0); z = w0 * iw[T[t, 0]] + w1 * iw[T[t, 1]] + w2 * iw[T[t, 2]]  # 1/depth: the larger, the nearer
     sub = zb[i0:i1, j0:j1]; win = ins & (z > sub); sub[win] = z[win]; ib[i0:i1, j0:j1][win] = t
 hit = ib >= 0; bk = hit & back[np.where(hit, ib, 0)] & skin[np.where(hit, ib, 0)]
+other = hit & ~skin[np.where(hit, ib, 0)]; opix = other.reshape(y1 - y0, S, x1 - x0, S).sum((1, 3)); otr, ocn = np.unique(ib[other], return_counts=True)
 pix = bk.reshape(y1 - y0, S, x1 - x0, S).sum((1, 3)); n_pix = int((pix * 4 >= S * S).sum())
 tris, cnt = np.unique(ib[bk], return_counts=True); kind = lambda t: 'own' if t < a.own else 'laid'
 out = dict(tool='seat_back.py', file=os.path.basename(a.glb), face=face, boxPx=[x0, y0, x1, y1], samplesAPixel=S * S, cameraFitPx=dict(mean=round(float(err.mean()), 4), most=round(float(err.max()), 4)),
-           samples=int(hit.size), samplesOnTheDraw=int(hit.sum()), samplesBack=int(bk.sum()), pixelsWithAQuarterBack=n_pix, pixelsWithAnyBack=int((pix > 0).sum()),
+           samples=int(hit.size), samplesOnTheDraw=int(hit.sum()), samplesBack=int(bk.sum()), samplesNotSkin=int(other.sum()), pixelsWithAQuarterNotSkin=int((opix * 4 >= S * S).sum()), notSkinTriangles=[dict(row=int(t), samples=int(c), mm=[round(float(x), 1) for x in P[T[t]].mean(0)]) for t, c in sorted(zip(otr, ocn), key=lambda z: -z[1])[:20]], pixelsWithAQuarterBack=n_pix, pixelsWithAnyBack=int((pix > 0).sum()),
            backTriangles=[dict(row=int(t), kind=kind(t), samples=int(c), mm=[round(float(x), 1) for x in P[T[t]].mean(0)]) for t, c in sorted(zip(tris, cnt), key=lambda z: -z[1])[:40]])
 if a.json: json.dump(out, open(a.json, 'w'), indent=1)
 if a.png:
     from PIL import Image
-    im = np.zeros((H, W, 3), np.uint8); im[hit] = (70, 70, 70); im[hit & back[np.where(hit, ib, 0)] & ~skin[np.where(hit, ib, 0)]] = (40, 40, 110); im[bk] = (255, 60, 60); Image.fromarray(im).save(a.png)
-print(json.dumps({k: v for k, v in out.items() if k != 'backTriangles'})); print('back triangles:', [(d['row'], d['kind'], d['samples']) for d in out['backTriangles'][:16]])
+    im = np.zeros((H, W, 3), np.uint8); im[hit] = (70, 70, 70); im[hit & back[np.where(hit, ib, 0)] & ~skin[np.where(hit, ib, 0)]] = (40, 40, 110); im[other] = (60, 200, 255); im[bk] = (255, 60, 60); Image.fromarray(im).save(a.png)
+print(json.dumps({k: v for k, v in out.items() if k not in ('backTriangles', 'notSkinTriangles')})); print('back triangles:', [(d['row'], d['kind'], d['samples']) for d in out['backTriangles'][:16]])
