@@ -247,11 +247,13 @@ describe("the answer to a use and the words on a buy (ruling B369)", () => {
     expect(grab.b.ids()).not.toContain("G5.02");
   });
 
-  test("the rows say it: every row an event use.* or hands.* sets off says it goes ahead, and no other row does", () => {
+  test("the rows say it: every row an event use.* or hands.* sets off says it goes ahead, and no other row does but B12.m01", () => {
     const names = new Set(SHOP_EVENTS.map((e) => e.event));
     for (const r of ROWS) {
       const uses = r.on.filter((k) => names.has(k) && answersAUse(k)).length;
-      expect(r.words.includes("goes ahead of the other waiting moments of its level"), r.moment).toBe(uses > 0);
+      // B1427 (2), B1439 (8), B1454 (3): one row more goes ahead by the lead's ruling, named here: B12.m01, the words on
+      // a player who cannot pay, so that Sal's offer for the keys is said while the keys can still be put in.
+      expect(r.words.includes("goes ahead of the other waiting moments of its level"), r.moment).toBe(uses > 0 || r.moment === "B12.m01");
       const twoLineBuy = r.on.some((k) => names.has(k) && isABuy(k)) && (MOMENT.get(r.moment)?.entries.length ?? 0) > 1;
       expect(r.words.includes("is dropped for the night"), r.moment).toBe(twoLineBuy);
     }
