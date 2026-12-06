@@ -2069,6 +2069,28 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     kk = out_kind[src_of]
     partn[showing & (kk == 2)] = 6; partn[showing & (kk == 3)] = 7
     hid = (part[src_of] == 5) | ((part[src_of] == 0) & (st[src_of] == 2)); nms = list(Hd["names"]); fold = None; laid_ = None
+    # The lower row's back teeth (lead's B1568 (4): the pale lump low in the mouth beside the toothpick; F2's laughing face
+    # shows of the lower row a level strip of its front teeth's tops over the lower lip and no tooth at a corner).
+    # MEASURED by lower_row.py on the pair of 57d1c55d at the laugh's peak: the lower row's back teeth, 75 to 95 mm
+    # behind its front, stand 9.7 mm over its front teeth's tops and show through the mouth's near corner over the lip,
+    # while the front tops stand under the lip's rim. Here the row is made level at rest: what of it stands over a line
+    # keeps the share `keep` of that height; the line is the front tops' (the highest point of the row's front
+    # frontDepthM within middleHalfM of its middle) plus overFrontM, and it falls by dropBackM between backFromM and
+    # backToM behind the row's front, so the back teeth's tops end under the front's as the jaw's turn lifts them at an
+    # open mouth. Only the lower row's own points move, only in y, only at rest: no shape, no gum, no tongue, no lining
+    # and no upper tooth moves (the mouth's builder's line of 8:25 AM MT, Dec 6: no reader of his reads these teeth).
+    LR = K.get("lowerRowLevel"); lower_row = None
+    if LR:
+        li = np.where(partn == 2)[0]; behind = pos[li, 2].max() - pos[li, 2]
+        fr = li[(behind < LR["frontDepthM"]) & (np.abs(pos[li, 0] - np.median(pos[li, 0])) < LR["middleHalfM"])]; top = float(pos[fr, 1].max())
+        t_ = np.clip((behind - LR["backFromM"]) / (LR["backToM"] - LR["backFromM"]), 0, 1)
+        line = top + LR["overFrontM"] - LR["dropBackM"] * t_ * t_ * (3 - 2 * t_); over = pos[li, 1] - line; up = over > 0; back = behind > LR["backToM"]
+        lower_row = {"pointsOfTheLowerRow": int(len(li)), "pointsLowered": int(up.sum()), "theRowsHighestPointOverItsFrontTopsMmBefore": round(float(pos[li, 1].max() - top) * 1e3, 2),
+                     "theBackTeethsTopsOverTheFrontTopsMmBefore": round(float(pos[li[back], 1].max() - top) * 1e3, 2)}
+        pos[li[up], 1] = (line + over * LR["keep"])[up]
+        lower_row.update({"theRowsHighestPointOverItsFrontTopsMmAfter": round(float(pos[li, 1].max() - top) * 1e3, 2), "theBackTeethsTopsOverTheFrontTopsMmAfter": round(float(pos[li[back], 1].max() - top) * 1e3, 2),
+                          "largestMoveMm": round(float((over * (1 - LR["keep"]))[up].max()) * 1e3, 2)})
+        lap(f"{name} the lower row made level: " + json.dumps(lower_row))
     if K.get("lipFold"):
         fold = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, K["lipFold"]); laid_ = fold.pop("_laid")
         lap(f"{name} the lips' fold: " + json.dumps(fold))
@@ -2115,6 +2137,8 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         rec["lipFold"] = fold
     if teeth:
         rec["teethTuck"] = teeth
+    if lower_row:
+        rec["lowerRowLevel"] = lower_row
     return {"pos": pos, "nrm": NRM, "tan": TAN, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
 
 

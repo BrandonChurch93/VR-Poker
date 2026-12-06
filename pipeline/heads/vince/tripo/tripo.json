@@ -730,6 +730,25 @@
    "bodyWithinM": 0.008,
    "drawRounds": 4,
    "sharedAmongShapesMovingItOverM": 0.001
+  },
+  "lowerRowLevel": {
+   "note": "the lower row made level at rest (lead's B1568 (4): the pale lump low in the mouth beside the toothpick, which is the row's back teeth showing through the mouth's near corner at the laugh; F2 shows a level strip of front tops and no tooth at a corner): what of the row stands over a line keeps the share keep of that height. The line is the front tops' (the highest point of the row's front frontDepthM within middleHalfM of its middle) plus overFrontM; it falls by dropBackM between backFromM and backToM behind the row's front. Only the lower row's points move, only in y, only at rest.",
+   "overFrontM": 0.0005,
+   "keep": 0.12,
+   "frontDepthM": 0.008,
+   "middleHalfM": 0.02,
+   "dropBackM": 0.012,
+   "backFromM": 0.025,
+   "backToM": 0.05
   }
+ },
+ "lowerRowProof": {
+  "note": "lower_row_proof.sh, pair_lower_row.py: the mouth from the seat (camera 0, 1.2, 0.9) at 6x on both tiers, aimed at aimHeadM (a place in the head's frame, taken again as the head stands in the face) with fovDeg, the head turned toward the seat by the game's own bone turn (openingProof's turnDeg and neckShare); cropPx the pixels laid on the sheet. laugh: the laugh's peak as the heads' merge hisCommit holds it in src/faces/live.ts (start tick 0, peak tick 35, no blink, the eyes' dart at 0; the weights are set fixed on the head, no tick runs). withLowerDownLeft: the same face with mouthLowerDownLeft at this weight, a second row of cells that is not the game's face. hisCommit: the heads' merge whose reader faces_rows.sh reads the rows with.",
+  "aimHeadM": [0.0, -0.105, 0.05],
+  "fovDeg": 8.37,
+  "cropPx": [130, 230, 830, 730],
+  "laugh": {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "eyeSquintLeft": 0.28, "eyeSquintRight": 0.28, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "jawOpen": 0.27, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16},
+  "withLowerDownLeft": 1.0,
+  "hisCommit": "bf79c0dd5e70b9c3cbb453cc23544cdf26fdd19f"
  }
 }
