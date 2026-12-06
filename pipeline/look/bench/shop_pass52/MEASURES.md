@@ -1855,3 +1855,25 @@ Free disk 2643 MB. Heads' hash drawn from: no picture drawn in this stretch; the
   whether a moment landing right away at level 2 is held back while Sal says another line (UNKNOWN now).
 - Step B (the sheet for the labels and the die): being written on a local branch, nothing run, nothing measured.
 - The 11 unserved orders stay NOT MET.
+
+## 7:50 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+- Free disk: 1384 MB (MEASURED, df).
+- Heads: no picture and no number of this section is drawn from a head. The read of NO MONEY merges the heads' bf79c0dd
+  (merge 22); the played row's read merged eb3f11d8 (merge 21).
+- The played row f400174b is on this branch as merge 621b9722 (pushed 14:36:36 UTC), named to the joiner, taken by
+  B1562 (1). MEASURED on scratch e2c475ea (f400174b + next12 1448b445 + seed 3's pin patch): tsc 0; three whole-night
+  files 23 of 23, 132.02 s; tests/talk* 168 of 168, 351.08 s; the shop's 52 files 616 of 616, 231.32 s; men.rowswhole,
+  men.cuts, table.takeoff 57 of 57, 218.44 s. On 5a9bbcbb (+ heads' eb3f11d8): tsc 0; three 23 of 23, 125.99 s;
+  tests/shop.takeoff* 56 of 56, 84.34 s. 0 skipped, 0 expected failures in each. NOT read on the join's next13.
+- NO MONEY (B1537 (3)), local 1c20e30c, NOT PUSHED. Its read, MEASURED so far on scratch
+  d837af4ed07aa48512d02188a32abcef4fc0aae3 (1c20e30c + next12 + seed 3's pin patch), tree clean: tsc 0; three whole-night
+  files 23 of 23, 127.31 s; tests/talk* 168 of 168, 329.17 s; the shop's 53 files 627 of 627, 277.71 s (616 + the 11
+  rows of tests/shop.nomoney.test.ts). RUNNING: the men's two files, table.takeoff and the three files that write the
+  whole world out; then all of it again on df20499379b1f8b5fb433ea1fd4cd5cc901403a4 (+ the heads' bf79c0dd). UNKNOWN
+  until they end. The 11 unserved orders stay NOT MET.
+- Step B (the sheet of pictures for the one still shape): local commit only, NOT PUSHED, not drawn. MEASURED on the dev
+  tree alone, no page: tests/shop.onestill 19 of 19, tests/shop.roughthing 10 of 10, tsc 0; with 21 things at rest the
+  bought things' shapes drawn 22 without the shape, 2 with it (8,513 corners, 7,254 triangles in the one shape; it was
+  8 with it). Every pixel UNKNOWN: the draws wait for the read to leave the machine.
+- B1549 (3): the one-line trace waits for the read's end, as ordered.

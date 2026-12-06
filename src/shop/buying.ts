@@ -124,6 +124,8 @@ export interface ServeStepOutput {
   readonly evictedUids: string[];
   /** The orders the guard dropped on this tick (B907, 2a): not paid for, held by the cap past the limit. */
   readonly full?: { readonly orderId: string; readonly uid: string; readonly itemId: ShopItemId }[];
+  /** The orders that left the queue on this tick for want of dollars (each with a `buy.short` in `events`; B1537, 3). */
+  readonly short?: { readonly orderId: string; readonly uid: string; readonly itemId: ShopItemId }[];
   /** Set, and true, on a tick the next order may not begin yet (src/shop/cap.ts: nothing may go to make room): it is `waiting`. */
   readonly waits?: boolean;
   /** The prices given back on this tick, the night's end (B1345, 2). */
@@ -357,6 +359,8 @@ export interface SettlePaymentOutput {
   readonly evictedUids?: string[];
   /** True if the order was paid for on this tick and the cap then let nothing go: it is `waiting`, paid. */
   readonly waits?: boolean;
+  /** The order that left on this tick because the game did not take its price (with its `buy.short` in `events`; B1537, 3). */
+  readonly short?: { readonly orderId: string; readonly uid: string; readonly itemId: ShopItemId }[];
 }
 
 /** Names what the cap says goes before an order, on the tick its reach begins: the loose things of those orders leave the list. */
@@ -382,6 +386,7 @@ export const settleTakingPayment = (
   const sounds: ShopSoundHook[] = [];
   const events: string[] = [];
   const evictedUids: string[] = [];
+  const short: NonNullable<SettlePaymentOutput["short"]> = [];
   let waits = false;
 
   const takingIdx = buying.queue.findIndex((o) => o.phase === "taking_payment");
@@ -418,10 +423,12 @@ export const settleTakingPayment = (
       // Game refused the spend (`src/game/game.ts:1114`): drop order and answer with `buy.short` (`kit/13-SHOP.md:38`).
       buying.queue.splice(takingIdx, 1);
       events.push("buy.short");
+      short.push({ orderId: taking.orderId, uid: taking.uid, itemId: taking.itemId });
     } else if (safeTick > taking.phaseSinceTick) {
       // Spend was neither confirmed nor explicitly refused on the tick `game` stepped: never serve unpaid.
       buying.queue.splice(takingIdx, 1);
       events.push("buy.short");
+      short.push({ orderId: taking.orderId, uid: taking.uid, itemId: taking.itemId });
     }
   }
 
@@ -448,6 +455,7 @@ export const settleTakingPayment = (
     events,
     ...(evictedUids.length > 0 || waits ? { evictedUids, waits } : {}),
     ...(givenBack.length > 0 ? { givenBack } : {}),
+    ...(short.length > 0 ? { short } : {}),
   };
 };
 
@@ -479,6 +487,8 @@ export const stepServeQueue = (
   const settled = settleTakingPayment(buying, safeTick, gate, cap);
   const sounds: ShopSoundHook[] = [...settled.sounds];
   const events: string[] = [...settled.events];
+  // The orders that leave for want of dollars on this tick (B1537, 3): each has its `buy.short` in `events`.
+  const short: NonNullable<ServeStepOutput["short"]> = [...(settled.short ?? [])];
   const spends: ShopSpend[] = [];
   const delivered: ServeStepOutput["delivered"] = [];
   const evictedUids: string[] = [...(settled.evictedUids ?? [])];
@@ -543,6 +553,7 @@ export const stepServeQueue = (
             // Too little non-pot money when Sal comes to serve: drop and answer with `buy.short` (`kit/13-SHOP.md:38`).
             buying.queue.splice(nextIdx, 1);
             events.push("buy.short");
+            short.push({ orderId: next.orderId, uid: next.uid, itemId: next.itemId });
             continue;
           }
           spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
@@ -557,6 +568,7 @@ export const stepServeQueue = (
             // Too little non-pot money when Sal comes to serve: drop and answer with `buy.short` (`kit/13-SHOP.md:38`).
             buying.queue.splice(nextIdx, 1);
             events.push("buy.short");
+            short.push({ orderId: next.orderId, uid: next.uid, itemId: next.itemId });
             continue;
           }
         }
@@ -654,7 +666,8 @@ export const stepServeQueue = (
 
   const out: ServeStepOutput = waits ? { sounds, events, spends, delivered, evictedUids, waits } : { sounds, events, spends, delivered, evictedUids };
   const withFull: ServeStepOutput = full.length > 0 ? { ...out, full } : out;
-  return settled.givenBack ? { ...withFull, givenBack: settled.givenBack } : withFull;
+  const withShort: ServeStepOutput = short.length > 0 ? { ...withFull, short } : withFull;
+  return settled.givenBack ? { ...withShort, givenBack: settled.givenBack } : withShort;
 };
 
 /**

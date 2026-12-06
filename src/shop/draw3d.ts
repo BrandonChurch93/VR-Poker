@@ -1018,7 +1018,8 @@ export const renderHouseCardCanvas = (
       }
 
       // BUY button (drawn from shared layout.buy.uv). While an order of the thing is in the queue or under way
-      // it reads ORDERED (with the count over one); for 3 s after the guard dropped one, TABLE'S FULL.
+      // it reads ORDERED (with the count over one); for 3 s after the guard dropped one, TABLE'S FULL; for 3 s
+      // after one left for want of dollars, NO MONEY (B1537, 3), on TABLE'S FULL's ground.
       const plate = renderCtx?.plate && renderCtx.plate.word !== "BUY" ? renderCtx.plate : null;
       if (plate) {
         ctx.fillStyle = plate.word === "ORDERED" ? PLATE_LOOK.orderedFill : PLATE_LOOK.fullFill;
