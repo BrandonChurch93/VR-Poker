@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node pipeline/look/bench/hands_tools/reach_far.mjs --out <folder> [--tier rough] [--thing glass.Sal] [--hover 1|0] [--preset hand.before-draw] [--shoulder "0.2,1.04,0.9"]
+// node pipeline/look/bench/hands_tools/reach_far.mjs --out <folder> [--tier rough] [--thing glass.Sal] [--at ticks] [--hover 1|0] [--preset hand.before-draw] [--shoulder "0.2,1.04,0.9"]
 // The page's own code in live play (mouse hands): the pointer is put on a thing on the far felt and the button is
 // pressed and held. Two stills from the eyes, nothing of the page changed, hidden or moved:
 //   <folder>/a.png  the pointer on the thing, the button not yet pressed, the wrists standing still
@@ -18,6 +18,7 @@ const tier = a.flag("tier", "rough");
 const thing = a.flag("thing", "glass.Sal");
 const hoverAsked = a.flag("hover", "");
 const preset = a.flag("preset", "hand.before-draw");
+const at = Number(a.flag("at", "0"));
 const shoulder = a.flag("shoulder", "0.2,1.04,0.9").split(",").map(Number);
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim();
 const made = { ...record({}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
@@ -72,6 +73,8 @@ try {
   if (first.error) throw new Error(first.error);
   let best = first.read[0];
   for (const r of first.read) if (r.m > best.m + 1e-9) best = r;
+  // --at n: still b at n ticks after the press instead (a hand that stays on its arm has no farthest tick to speak of)
+  if (at > 0) best = first.read[Math.min(at, first.read.length) - 1];
   const took = first.read.find((r) => r.holds !== null);
   const reading = { down: first.down, farthest: best, firstTickHolding: took ? took.after : null, atTheEndOf400: first.read[first.read.length - 1], everyTenth: first.read.filter((r) => r.after % 10 === 0 && r.after <= Math.max(best.after + 40, 120)).map((r) => [r.after, +r.m.toFixed(4), r.holds]) };
   // second page: still a (aimed, not pressed)
