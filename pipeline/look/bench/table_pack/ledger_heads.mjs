@@ -10,6 +10,7 @@
 import { resolve, join } from "node:path";
 import { writeFileSync, appendFileSync, mkdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { createHash } from "node:crypto";
 const root = process.cwd();
 const lib = (f) => import(pathToFileURL(resolve(root, "tools/lib", f)).href);
 const { args, openPage } = await lib("page.mjs");
@@ -67,11 +68,13 @@ try {
       const on = v.still(view, f);
       const onCount = v.stats();
       const same = off === on;
-      return { same, shapes: heads.length, names: heads.map((o) => o.name || (o.parent && o.parent.name) || "?"), off: same ? null : off, on: same ? null : on, bytes: on.length,
+      return { same, shapes: heads.length, names: heads.map((o) => o.name || (o.parent && o.parent.name) || "?"), off, on: same ? null : on, bytes: on.length,
         drawsOn: onCount.calls, trianglesOn: onCount.triangles, drawsOff: offCount.calls, trianglesOff: offCount.triangles };
     }, { f, view, not, only });
+    // The sha256 of the picture with the heads out, kept for every frame: two tips' rows can then be set side by side.
+    const offSha = createHash("sha256").update(pngOf(got.off)).digest("hex");
     if (!got.same) { differ++; writeFileSync(join(out, `f${f}.off.png`), pngOf(got.off)); writeFileSync(join(out, `f${f}.on.png`), pngOf(got.on)); }
-    appendFileSync(join(out, "rows.jsonl"), JSON.stringify({ frame: f, sameBytes: got.same, headShapesThatCast: got.shapes, names: got.names.join(","), drawsOn: got.drawsOn, trianglesOn: got.trianglesOn, drawsOff: got.drawsOff, trianglesOff: got.trianglesOff, ms: Date.now() - t0 }) + "\n");
+    appendFileSync(join(out, "rows.jsonl"), JSON.stringify({ frame: f, sameBytes: got.same, headShapesThatCast: got.shapes, names: got.names.join(","), drawsOn: got.drawsOn, trianglesOn: got.trianglesOn, drawsOff: got.drawsOff, trianglesOff: got.trianglesOff, offSha256: offSha, ms: Date.now() - t0 }) + "\n");
   }
   console.log(`done: ${differ} frame(s) where the two pictures are not the same bytes`);
 } finally { await close(); }
