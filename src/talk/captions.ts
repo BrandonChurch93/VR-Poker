@@ -104,25 +104,38 @@ export interface CaptionPart {
  * A take and live play call this with the same times, so a video's captions and the game's agree.
  * Positions are given, never the words, so no line's text is copied anywhere.
  */
-/** Breaks a slice `text.slice(from, to)` into `[start, end]` row spans fitting both `width` chars and `MAX_ROW_CAPS` rendered width (B401 1e). */
+const JOIN_OR_PREP = new Set([
+  "and", "but", "because", "when", "where", "that",
+  "with", "at", "on", "for", "of", "to", "in",
+]);
+const FORBIDDEN_END = new Set([...JOIN_OR_PREP, "a", "an", "the"]);
+const cleanWord = (w: string): string =>
+  w.replace(/^["'\u2018\u201c(]+|["'\u2019\u201d).?!,;:\u2014-]+$/g, "").toLowerCase();
+const punctRankOf = (w: string): number =>
+  /[.?!]["'\u2019\u201d)]*$/.test(w) ? 3 : /[,;:\u2014]["'\u2019\u201d)]*$/.test(w) ? 2 : 0;
+const endsWithForbidden = (text: string, start: number, end: number): boolean => {
+  const sp = text.lastIndexOf(" ", end - 1);
+  const word = text.slice(sp >= start ? sp + 1 : start, end);
+  if (punctRankOf(word) > 0) return false;
+  return FORBIDDEN_END.has(cleanWord(word));
+};
+const startsWithJoinOrPrep = (text: string, start: number, to: number): boolean => {
+  const sp = text.indexOf(" ", start);
+  const word = text.slice(start, sp >= 0 && sp < to ? sp : to);
+  return JOIN_OR_PREP.has(cleanWord(word));
+};
+
+/** Breaks a slice `text.slice(from, to)` into `[start, end]` row spans fitting both `width` chars and `MAX_ROW_CAPS` rendered width (B401 1e, B1601 3). */
 const wrapSpan = (text: string, from: number, to: number, width: number): [number, number][] => {
-  const rows: [number, number][] = [];
-  let rowStart = from;
-  let lastSpace = -1;
-  for (let i = from; i <= to; i++) {
-    const end = i === to;
-    if (!rowFits(text, rowStart, i, width) && lastSpace > rowStart) {
-      rows.push([rowStart, lastSpace]);
-      rowStart = lastSpace + 1;
-      lastSpace = -1;
-    }
-    if (!end && text[i] === " ") lastSpace = i;
-    if (end && rowStart < to) rows.push([rowStart, to]);
-  }
-  if (rows.length !== 2) return rows;
-  // Balance a two-row slice so the shorter row is as close to the longer as words allow,
-  // avoiding a lone short dangling word at the end of row 1 or a 1-word orphan on row 2.
-  let bestSplit = rows[0][1];
+  if (rowFits(text, from, to, width)) return [[from, to]];
+
+  // If the slice fits cleanly in 2 rows, choose the best 2-row split under B1601 (3):
+  // 1) never end row 1 on a listed word (joining word, preposition, or a/an/the) if any valid split avoids it;
+  // 2) prefer ending at . ? ! , — where one lies inside the bound, else before a joining word or preposition;
+  // 3) within the same tier, balance row widths and avoid 1-word rows.
+  let bestSplit = -1;
+  let bestForbidden = 2;
+  let bestTier = -1;
   let bestScore = Infinity;
   for (let i = from + 1; i < to - 1; i++) {
     if (text[i] !== " ") continue;
@@ -130,40 +143,81 @@ const wrapSpan = (text: string, from: number, to: number, width: number): [numbe
     const w1 = measureText(text.slice(from, i), 100) / 100;
     const w2 = measureText(text.slice(i + 1, to), 100) / 100;
     if (w1 <= 0 || w2 <= 0) continue;
-    const left = text.slice(from, i);
-    const right = text.slice(i + 1, to);
-    const leftWords = left.split(" ");
-    const rightWords = right.split(" ");
-    const lastLeftWord = leftWords[leftWords.length - 1];
+    const forbidden = endsWithForbidden(text, from, i) ? 1 : 0;
+    const spPrev = text.lastIndexOf(" ", i - 1);
+    const lastLeftWord = text.slice(spPrev >= from ? spPrev + 1 : from, i);
+    const pRank = punctRankOf(lastLeftWord);
+    const beforeJoin = !forbidden && startsWithJoinOrPrep(text, i + 1, to) ? 1 : 0;
+    const tier = pRank > 0 ? pRank : beforeJoin; // 3 = .?!, 2 = ,—;:, 1 = before join/prep, 0 = other
+    const leftWords = text.slice(from, i).split(" ");
+    const rightWords = text.slice(i + 1, to).split(" ");
     let score = Math.abs(w1 - w2) * 2;
-    // Avoid a 1-word row when a multi-word split exists.
     if (leftWords.length < 2 || rightWords.length < 2) score += 24;
-    // Avoid a lone dangling pronoun/article like "I", "a", "to" at the end of line 1.
     if (lastLeftWord.length <= 2 && /^[A-Za-z]+$/.test(lastLeftWord)) score += 14;
-    // Small preference for breaking cleanly after punctuation (— , . ? ! ; :).
-    if (/[.,?!;:\u2014]["'\u2019\u201d)]*$/.test(lastLeftWord)) score -= 5;
-    if (score < bestScore) {
+    if (
+      forbidden < bestForbidden ||
+      (forbidden === bestForbidden && (tier > bestTier || (tier === bestTier && score < bestScore)))
+    ) {
+      bestForbidden = forbidden;
+      bestTier = tier;
       bestScore = score;
       bestSplit = i;
     }
   }
-  return [
-    [from, bestSplit],
-    [bestSplit + 1, to],
-  ];
+  if (bestSplit >= 0) {
+    return [
+      [from, bestSplit],
+      [bestSplit + 1, to],
+    ];
+  }
+
+  // >2 rows: greedy wrap with B1601 (3) pullback so rows don't end on a forbidden word when avoidable.
+  const rows: [number, number][] = [];
+  let rowStart = from;
+  let lastSpace = -1;
+  for (let i = from; i <= to; i++) {
+    const end = i === to;
+    if (!rowFits(text, rowStart, i, width) && lastSpace > rowStart) {
+      let cut = lastSpace;
+      if (endsWithForbidden(text, rowStart, cut)) {
+        let probe = text.lastIndexOf(" ", cut - 1);
+        while (probe > rowStart) {
+          if (!endsWithForbidden(text, rowStart, probe)) {
+            cut = probe;
+            break;
+          }
+          probe = text.lastIndexOf(" ", probe - 1);
+        }
+      }
+      rows.push([rowStart, cut]);
+      rowStart = cut + 1;
+      lastSpace = -1;
+      i = rowStart - 1;
+      continue;
+    }
+    if (!end && text[i] === " ") lastSpace = i;
+    if (end && rowStart < to) rows.push([rowStart, to]);
+  }
+  return rows;
 };
 
 /**
- * Splits a spoken line into groups of at most `maxLines` rows of `width` characters.
- * When a line needs more than one plate, breaks between plates at a clause boundary (sentence end
- * `.?!` first, then `—` / `;` / `:` / `,`) so each plate reads as a complete phrase with no
- * mid-sentence cuts and no continuation dots. Never leaves a 1-word orphan plate when avoidable.
+ * Splits a spoken line into groups of at most `maxLines` rows of `width` characters (B1601 3).
+ * Ends each part at . ? ! , — where one lies inside the size's bound; else before a joining word
+ * or preposition; never after a listed word (joining word, preposition, or a/an/the) when a valid
+ * break fits inside the bound.
  */
+const hasForbiddenRow = (text: string, rows: [number, number][]): boolean => {
+  for (let i = 0; i < rows.length - 1; i++) {
+    if (endsWithForbidden(text, rows[i][0], rows[i][1])) return true;
+  }
+  return false;
+};
+
 const splitAtClauses = (text: string, width: number, maxLines: number): [number, number][][] => {
   const all = wrapSpan(text, 0, text.length, width);
-  if (all.length <= maxLines) return [all];
+  if (all.length <= maxLines && !hasForbiddenRow(text, all)) return [all];
 
-  // Collect word boundary end positions in `text` (indices of spaces, plus text.length).
   const wordEnds: number[] = [];
   for (let i = 0; i < text.length; i++) {
     if (text[i] === " ") wordEnds.push(i);
@@ -175,14 +229,12 @@ const splitAtClauses = (text: string, width: number, maxLines: number): [number,
 
   while (start < text.length) {
     const restRows = wrapSpan(text, start, text.length, width);
-    if (restRows.length <= maxLines) {
+    if (restRows.length <= maxLines && !hasForbiddenRow(text, restRows)) {
       groups.push(restRows);
       break;
     }
 
-    // Candidate cut positions (space indices strictly after `start` and before `text.length`).
     const cuts = wordEnds.filter((pos) => pos > start && pos < text.length);
-    // Find the farthest cut whose slice fits in `maxLines` rows.
     let maxIdx = 0;
     for (let k = cuts.length - 1; k >= 0; k--) {
       if (wrapSpan(text, start, cuts[k], width).length <= maxLines) {
@@ -191,28 +243,46 @@ const splitAtClauses = (text: string, width: number, maxLines: number): [number,
       }
     }
 
-    // Avoid leaving a 1-word orphan in the remaining text when a 2+-word split fits.
     let upperIdx = maxIdx;
     if (upperIdx === cuts.length - 1 && upperIdx > 0) upperIdx--;
 
     const minPlatesLeft = (pos: number) => Math.ceil(wrapSpan(text, pos + 1, text.length, width).length / maxLines);
     const bestRemaining = minPlatesLeft(cuts[upperIdx]);
 
-    // Prefer the latest sentence boundary (. ? !), then clause boundary (— ; : ,) within [1..upperIdx]
-    // that keeps at least 2 words on both sides and does not add extra plates.
+    // Rank every valid cut in [0..upperIdx]:
+    // 1) avoid ending on a forbidden word (or producing a forbidden row end);
+    // 2) prefer . ? ! (rank 3), then , — ; : (rank 2), then before a joining word/preposition (rank 1), else clean word (rank 0);
+    // 3) within the same rank, prefer latest cut (preferring minimal remaining plates when outside last 5 words).
     let chosenIdx = upperIdx;
-    let bestRank = 0; // 2 = sentence end (. ? !), 1 = clause end (— ; : ,)
-    for (let k = upperIdx; k >= 1; k--) {
-      if (cuts.length - k < 1) continue; // need >= 2 words remaining
+    let bestAllowed = -1; // 1 = no forbidden part/row end, 0 = fallback
+    let bestRank = -1;
+    let bestPlates = Infinity;
+    for (let k = upperIdx; k >= 0; k--) {
+      if (cuts.length - k < 1) continue;
       const pos = cuts[k];
-      if (minPlatesLeft(pos) > bestRemaining) continue;
+      const partRows = wrapSpan(text, start, pos, width);
+      if (partRows.length > maxLines) continue;
+      const partBad = endsWithForbidden(text, start, pos);
+      const rowBad = partRows.some(([a, b]) => endsWithForbidden(text, a, b));
+      const allowed = !partBad && !rowBad ? 1 : 0;
+      const withinLast5 = upperIdx - k < 5;
+      const remPlates = minPlatesLeft(pos);
+      if (allowed === 1 && !withinLast5 && remPlates > bestRemaining && bestAllowed === 1 && bestRank >= 0) continue;
       const wordStart = k === 0 ? start : cuts[k - 1] + 1;
       const word = text.slice(wordStart, pos);
-      const rank = /[.!?]["'\u2019\u201d)]*$/.test(word) ? 2 : /[;,:\u2014]["'\u2019\u201d)]*$/.test(word) ? 1 : 0;
-      if (rank > bestRank) {
+      const pRank = punctRankOf(word);
+      const rank = pRank > 0 ? pRank : (!partBad && startsWithJoinOrPrep(text, pos + 1, text.length) ? 1 : 0);
+      if (
+        allowed > bestAllowed ||
+        (allowed === bestAllowed &&
+          (rank > bestRank ||
+            (rank === bestRank && remPlates < bestPlates)))
+      ) {
+        bestAllowed = allowed;
         bestRank = rank;
+        bestPlates = remPlates;
         chosenIdx = k;
-        if (bestRank === 2) break;
+        if (bestAllowed === 1 && bestRank === 3 && remPlates <= bestRemaining) break;
       }
     }
 
