@@ -57,9 +57,12 @@ type HeadWants = (at: { w: World; shop: ShopEngine; yaw: number }) => number;
 type HandsWant = (at: { w: World; shop: ShopEngine }) => Partial<Record<"left" | "right", Partial<HandInput>>>;
 
 /** Seed 1's live night on the stepped clock, the game's own count read on every tick. With `head`, a head is given on every tick. */
-const play = (presses: Record<number, string>, upTo: number, head?: HeadWants, more: { seed?: number; hands?: HandsWant; press?: (w: World) => string | null } = {}) => {
+const play = (presses: Record<number, string>, upTo: number, head?: HeadWants, more: { seed?: number; hands?: HandsWant; press?: (w: World) => string | null; tableGivesNoThing?: boolean } = {}) => {
   const night = startNight({ mode: "live", seed: more.seed ?? 1, byHands: true });
   const w: World = night.engine.world;
+  // `tableGivesNoThing`: a table on which no thing may be taken off by hand (B1427, 4), so an order that has no
+  // room waits on as it did before Sal's take-off.
+  if (more.tableGivesNoThing) night.set.shop.engine().mayTakeOff = () => false;
   const waiting: string[] = [];
   let yaw = 0;
   const source: InputSource = {
@@ -319,6 +322,10 @@ describe("the keys lost with a price still held (B1403, 3)", () => {
       return out;
     };
     // the head is turned away from the table all night: the cap may send any order away that no hand holds
+    // the table gives no thing (B1427, 4): on the table's own answer Sal takes a thing off for the third darts and
+    // they are handed over, so no price is held at the night's end (MEASURED on fc2833d2 + 0e2b90f1 + 1a2f2a5c:
+    // night_ended on 6,971 with playerDollars 0 and nothing given back). The row is the price held, so it is read on a
+    // table where no thing may be taken off.
     const head: HeadWants = () => -170;
     // his moves: the keys staked when they are offered, a knock at his draw (he keeps all five), his cards shown
     const moves: string[] = [];
@@ -329,7 +336,7 @@ describe("the keys lost with a price still held (B1403, 3)", () => {
       if (move) moves.push(`${w.tick} ${move}`);
       return move;
     };
-    const k = play({ 30: "shop.buy:boombox", 31: "shop.buy:boombox", 32: "shop.buy:camera", 33: "shop.buy:darts", 34: "shop.buy:darts", 1650: "shop.buy:darts" }, 12000, head, { hands, press });
+    const k = play({ 30: "shop.buy:boombox", 31: "shop.buy:boombox", 32: "shop.buy:camera", 33: "shop.buy:darts", 34: "shop.buy:darts", 1650: "shop.buy:darts" }, 12000, head, { hands, press, tableGivesNoThing: true });
     expect(k.seen).toEqual([
       "243 money_spent boombox 50",
       "512 money_spent boombox 50",
