@@ -1,0 +1,38 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/fringe_alpha_rim.py",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+ "box": {
+  "x0_y0_x1_y1_mm": [
+   -56.0,
+   58.0,
+   56.0,
+   100.0
+  ],
+  "zOverMm": -40.0
+ },
+ "fringeRows": 147,
+ "colourPictureWas": 1024,
+ "colourPictureNow": 2048,
+ "reachMm": 0.6,
+ "alongMm": 8.0,
+ "fringeTexels": 10508,
+ "ofThemCutToAlpha0": 452,
+ "cutIn100": 4.3,
+ "pointsOfTheHead": 6664,
+ "rowsOfTheHead": 11891,
+ "drawsOfTheFile": 4,
+ "costMB_texelsX4BytesX4Thirds": {
+  "colourWas": 5.59,
+  "colourNow": 22.37,
+  "theFringesOwnTexelsAlone": 0.056
+ },
+ "colourPngBytesNow": 651534,
+ "trial": "rimA.glb",
+ "trialSha256": "b425afb6ecd3f83d8fbef04010159f064666925e33045057bade116361c4b79c",
+ "materialNow": {
+  "name": "donnie_clay_face",
+  "alphaMode": "MASK",
+  "alphaCutoff": 0.5
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/normal_levels.py",
+ "levels": [
+  {
+   "level": 0,
+   "px": 4096,
+   "from": "b2n.glb",
+   "headSha256": "9898e9c12ac2e2f6dcbb029fa51ad452005511ad589faeb86010943055393a53",
+   "how": "that head's own normal picture of 2048 px made larger to this size (bilinear): no more is held than in the 2048 px picture"
+  },
+  {
+   "level": 1,
+   "px": 2048,
+   "from": "donnie-head.rough.glb",
+   "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+   "how": "that head's own normal picture of 1024 px, made larger to this size (bilinear): the level holds no more than the 1024 px picture does"
+  },
+  {
+   "level": 2,
+   "px": 1024,
+   "from": "donnie-head.rough.glb",
+   "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+   "how": "that head's own normal picture"
+  },
+  {
+   "level": 3,
+   "px": 512,
+   "how": "box-made from the level over it"
+  },
+  {
+   "level": 4,
+   "px": 256,
+   "how": "box-made from the level over it"
+  },
+  {
+   "level": 5,
+   "px": 128,
+   "how": "box-made from the level over it"
+  },
+  {
+   "level": 6,
+   "px": 64,
+   "how": "box-made from the level over it"
+  },
+  {
+   "level": 7,
+   "px": 32,
+   "how": "box-made from the level over it"
+  },
+  {
+   "level": 8,
+   "px": 16,
+   "how": "box-made from the level over it"
+  },
+  {
+   "level": 9,
+   "px": 8,
+   "how": "box-made from the level over it"
+  },
+  {
+   "level": 10,
+   "px": 4,
+   "how": "box-made from the level over it"
+  },
+  {
+   "level": 11,
+   "px": 2,
+   "how": "box-made from the level over it"
+  },
+  {
+   "level": 12,
+   "px": 1,
+   "how": "box-made from the level over it"
+  }
+ ],
+ "bytesOnDisk": 9660302
+}

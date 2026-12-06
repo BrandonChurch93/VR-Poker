@@ -1,0 +1,881 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_turns.py",
+ "mask": {
+  "still": "mask.rough.x1.rest.rest.png",
+  "sha256": "406a1dfc5e2e57b9d4a95bf499451745a52425bfbd1dfcdc46fc822dd99c565c",
+  "record": {
+   "headSha256": "3ba812113be30968e2f909fd97f74c46200bc72375f076d70c6cdee5bc0231cb",
+   "camera": {
+    "name": "x1",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0,
+     1.25,
+     -0.88
+    ],
+    "fovDeg": 70
+   },
+   "view": {
+    "name": "rest",
+    "yaw": 0,
+    "pitch": 0
+   },
+   "headsForwardInTheRoom": [
+    -1,
+    0,
+    -0.0003
+   ],
+   "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+  },
+  "magentaPx": 37594,
+  "pxReadAfterShrinkingBy2": 33702
+ },
+ "comeBackBy": 6.0,
+ "lightOverThe7x7MeanBy": 8.0,
+ "stills": {
+  "his": {
+   "still": "his.rough.x1.rest.rest.png",
+   "sha256": "91f9b65760947ad1dc3ce37398ef185098683d3087020e48aa1356c026bf984a",
+   "record": {
+    "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairsPx_rgb_mean": [
+    35.3,
+    15.2,
+    19.2
+   ],
+   "lightPx": 8009,
+   "T_turnsPer100px": {
+    "pxRows": {
+     "turns": 1750,
+     "pxWalked": 8191,
+     "per100px": 21.36
+    },
+    "pxColumns": {
+     "turns": 2667,
+     "pxWalked": 8341,
+     "per100px": 31.97
+    }
+   },
+   "mo2sCountOnTheStillsPx": {
+    "noSmoothing": {
+     "turns": 2392,
+     "stepsWalked": 8326,
+     "per100px": 28.73
+    },
+    "box3": {
+     "turns": 1639,
+     "stepsWalked": 8329,
+     "per100px": 19.68
+    }
+   },
+   "T3_rowsOfDots": {
+    "dots": 256,
+    "rowsOfDots": 14,
+    "dotsInThem": 60,
+    "theLongestHolds": 6
+   },
+   "T4_stairs": {
+    "treadsInPxRows": 89,
+    "stairsInPxRows": 7,
+    "treadsInPxColumns": 6,
+    "stairsInPxColumns": 0,
+    "stairs": 7,
+    "theLongestHoldsTreads": 6
+   }
+  },
+  "bound": {
+   "still": "bound.rough.x1.rest.rest.png",
+   "sha256": "440700bb8db0e6fd45dfb6d9267081c6c4f3746ce460ff04c82a8713b7135af3",
+   "record": {
+    "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairsPx_rgb_mean": [
+    39.7,
+    18.6,
+    22.0
+   ],
+   "lightPx": 5188,
+   "T_turnsPer100px": {
+    "pxRows": {
+     "turns": 845,
+     "pxWalked": 8191,
+     "per100px": 10.32
+    },
+    "pxColumns": {
+     "turns": 1246,
+     "pxWalked": 8341,
+     "per100px": 14.94
+    }
+   },
+   "mo2sCountOnTheStillsPx": {
+    "noSmoothing": {
+     "turns": 1254,
+     "stepsWalked": 8326,
+     "per100px": 15.06
+    },
+    "box3": {
+     "turns": 958,
+     "stepsWalked": 8329,
+     "per100px": 11.5
+    }
+   },
+   "T3_rowsOfDots": {
+    "dots": 103,
+    "rowsOfDots": 1,
+    "dotsInThem": 4,
+    "theLongestHolds": 4
+   },
+   "T4_stairs": {
+    "treadsInPxRows": 27,
+    "stairsInPxRows": 0,
+    "treadsInPxColumns": 6,
+    "stairsInPxColumns": 0,
+    "stairs": 0,
+    "theLongestHoldsTreads": 0
+   }
+  },
+  "t2": {
+   "still": "t2.rough.x1.rest.rest.png",
+   "sha256": "b64ba6f6ff9a24575ffa22bd681a140c606dd01d9ac14e04c66e21ded53b9fba",
+   "record": {
+    "headSha256": "9898e9c12ac2e2f6dcbb029fa51ad452005511ad589faeb86010943055393a53",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairsPx_rgb_mean": [
+    38.7,
+    18.0,
+    21.4
+   ],
+   "lightPx": 5823,
+   "T_turnsPer100px": {
+    "pxRows": {
+     "turns": 950,
+     "pxWalked": 8191,
+     "per100px": 11.6
+    },
+    "pxColumns": {
+     "turns": 1482,
+     "pxWalked": 8341,
+     "per100px": 17.77
+    }
+   },
+   "mo2sCountOnTheStillsPx": {
+    "noSmoothing": {
+     "turns": 1416,
+     "stepsWalked": 8326,
+     "per100px": 17.01
+    },
+    "box3": {
+     "turns": 1041,
+     "stepsWalked": 8329,
+     "per100px": 12.5
+    }
+   },
+   "T3_rowsOfDots": {
+    "dots": 143,
+    "rowsOfDots": 5,
+    "dotsInThem": 25,
+    "theLongestHolds": 7
+   },
+   "T4_stairs": {
+    "treadsInPxRows": 35,
+    "stairsInPxRows": 0,
+    "treadsInPxColumns": 6,
+    "stairsInPxColumns": 0,
+    "stairs": 0,
+    "theLongestHoldsTreads": 0
+   }
+  },
+  "t4": {
+   "still": "t4.rough.x1.rest.rest.png",
+   "sha256": "ee24e3e326879c6de1ea975b94cbb7541d44184409143fbeb05a940857c9a851",
+   "record": {
+    "headSha256": "1fc1255e6074d7b63d2b3ca0d04850730b9a6e391fe50e1726b8b41f73d1cae3",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairsPx_rgb_mean": [
+    38.3,
+    17.6,
+    21.1
+   ],
+   "lightPx": 5735,
+   "T_turnsPer100px": {
+    "pxRows": {
+     "turns": 962,
+     "pxWalked": 8191,
+     "per100px": 11.74
+    },
+    "pxColumns": {
+     "turns": 1482,
+     "pxWalked": 8341,
+     "per100px": 17.77
+    }
+   },
+   "mo2sCountOnTheStillsPx": {
+    "noSmoothing": {
+     "turns": 1412,
+     "stepsWalked": 8326,
+     "per100px": 16.96
+    },
+    "box3": {
+     "turns": 1030,
+     "stepsWalked": 8329,
+     "per100px": 12.37
+    }
+   },
+   "T3_rowsOfDots": {
+    "dots": 137,
+    "rowsOfDots": 7,
+    "dotsInThem": 35,
+    "theLongestHolds": 7
+   },
+   "T4_stairs": {
+    "treadsInPxRows": 33,
+    "stairsInPxRows": 1,
+    "treadsInPxColumns": 7,
+    "stairsInPxColumns": 0,
+    "stairs": 1,
+    "theLongestHoldsTreads": 3
+   }
+  },
+  "b2n": {
+   "still": "b2n.rough.x1.rest.rest.png",
+   "sha256": "a03a025da7bb9db8fbd0621db97031c3ed50f5afbe9f3b49485461732c503e0e",
+   "record": {
+    "headSha256": "9898e9c12ac2e2f6dcbb029fa51ad452005511ad589faeb86010943055393a53",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairsPx_rgb_mean": [
+    39.2,
+    18.5,
+    21.8
+   ],
+   "lightPx": 5967,
+   "T_turnsPer100px": {
+    "pxRows": {
+     "turns": 961,
+     "pxWalked": 8191,
+     "per100px": 11.73
+    },
+    "pxColumns": {
+     "turns": 1483,
+     "pxWalked": 8341,
+     "per100px": 17.78
+    }
+   },
+   "mo2sCountOnTheStillsPx": {
+    "noSmoothing": {
+     "turns": 1424,
+     "stepsWalked": 8326,
+     "per100px": 17.1
+    },
+    "box3": {
+     "turns": 1036,
+     "stepsWalked": 8329,
+     "per100px": 12.44
+    }
+   },
+   "T3_rowsOfDots": {
+    "dots": 130,
+    "rowsOfDots": 3,
+    "dotsInThem": 16,
+    "theLongestHolds": 7
+   },
+   "T4_stairs": {
+    "treadsInPxRows": 37,
+    "stairsInPxRows": 0,
+    "treadsInPxColumns": 8,
+    "stairsInPxColumns": 0,
+    "stairs": 0,
+    "theLongestHoldsTreads": 0
+   }
+  },
+  "b4n": {
+   "still": "b4n.rough.x1.rest.rest.png",
+   "sha256": "459bf0ff6073d0f0366ffa21a6ebcad08a9026929804b61cc72e2d1837f3980b",
+   "record": {
+    "headSha256": "1fc1255e6074d7b63d2b3ca0d04850730b9a6e391fe50e1726b8b41f73d1cae3",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairsPx_rgb_mean": [
+    39.0,
+    18.4,
+    21.6
+   ],
+   "lightPx": 5955,
+   "T_turnsPer100px": {
+    "pxRows": {
+     "turns": 962,
+     "pxWalked": 8191,
+     "per100px": 11.74
+    },
+    "pxColumns": {
+     "turns": 1519,
+     "pxWalked": 8341,
+     "per100px": 18.21
+    }
+   },
+   "mo2sCountOnTheStillsPx": {
+    "noSmoothing": {
+     "turns": 1435,
+     "stepsWalked": 8326,
+     "per100px": 17.24
+    },
+    "box3": {
+     "turns": 1041,
+     "stepsWalked": 8329,
+     "per100px": 12.5
+    }
+   },
+   "T3_rowsOfDots": {
+    "dots": 129,
+    "rowsOfDots": 5,
+    "dotsInThem": 25,
+    "theLongestHolds": 7
+   },
+   "T4_stairs": {
+    "treadsInPxRows": 28,
+    "stairsInPxRows": 0,
+    "treadsInPxColumns": 8,
+    "stairsInPxColumns": 0,
+    "stairs": 0,
+    "theLongestHoldsTreads": 0
+   }
+  },
+  "tL2": {
+   "still": "tL2.rough.x1.rest.rest.png",
+   "sha256": "0284d7bebed7dcdf6fd0fa26bcb07bb9a859ac140076354ef97e0f5150718e53",
+   "record": {
+    "headSha256": "9898e9c12ac2e2f6dcbb029fa51ad452005511ad589faeb86010943055393a53",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairsPx_rgb_mean": [
+    38.4,
+    17.6,
+    21.1
+   ],
+   "lightPx": 4899,
+   "T_turnsPer100px": {
+    "pxRows": {
+     "turns": 939,
+     "pxWalked": 8191,
+     "per100px": 11.46
+    },
+    "pxColumns": {
+     "turns": 1447,
+     "pxWalked": 8341,
+     "per100px": 17.35
+    }
+   },
+   "mo2sCountOnTheStillsPx": {
+    "noSmoothing": {
+     "turns": 1470,
+     "stepsWalked": 8326,
+     "per100px": 17.66
+    },
+    "box3": {
+     "turns": 1028,
+     "stepsWalked": 8329,
+     "per100px": 12.34
+    }
+   },
+   "T3_rowsOfDots": {
+    "dots": 153,
+    "rowsOfDots": 4,
+    "dotsInThem": 24,
+    "theLongestHolds": 8
+   },
+   "T4_stairs": {
+    "treadsInPxRows": 40,
+    "stairsInPxRows": 0,
+    "treadsInPxColumns": 7,
+    "stairsInPxColumns": 0,
+    "stairs": 0,
+    "theLongestHoldsTreads": 0
+   }
+  },
+  "tL4": {
+   "still": "tL4.rough.x1.rest.rest.png",
+   "sha256": "7fcabcb0c9a9752df4c59060403c0ad29fbce4e50edf76ff7445bd05ac2e4e5c",
+   "record": {
+    "headSha256": "1fc1255e6074d7b63d2b3ca0d04850730b9a6e391fe50e1726b8b41f73d1cae3",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairsPx_rgb_mean": [
+    39.0,
+    17.9,
+    21.5
+   ],
+   "lightPx": 4943,
+   "T_turnsPer100px": {
+    "pxRows": {
+     "turns": 834,
+     "pxWalked": 8191,
+     "per100px": 10.18
+    },
+    "pxColumns": {
+     "turns": 1225,
+     "pxWalked": 8341,
+     "per100px": 14.69
+    }
+   },
+   "mo2sCountOnTheStillsPx": {
+    "noSmoothing": {
+     "turns": 1259,
+     "stepsWalked": 8326,
+     "per100px": 15.12
+    },
+    "box3": {
+     "turns": 946,
+     "stepsWalked": 8329,
+     "per100px": 11.36
+    }
+   },
+   "T3_rowsOfDots": {
+    "dots": 104,
+    "rowsOfDots": 1,
+    "dotsInThem": 4,
+    "theLongestHolds": 4
+   },
+   "T4_stairs": {
+    "treadsInPxRows": 31,
+    "stairsInPxRows": 0,
+    "treadsInPxColumns": 7,
+    "stairsInPxColumns": 0,
+    "stairs": 0,
+    "theLongestHoldsTreads": 0
+   }
+  },
+  "nL4": {
+   "still": "nL4.rough.x1.rest.rest.png",
+   "sha256": "044cc9d3cfeab5099b67645a4343452148e576508b4e0a12ec347344c32f169b",
+   "record": {
+    "headSha256": "1fc1255e6074d7b63d2b3ca0d04850730b9a6e391fe50e1726b8b41f73d1cae3",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairsPx_rgb_mean": [
+    39.7,
+    18.6,
+    21.9
+   ],
+   "lightPx": 5153,
+   "T_turnsPer100px": {
+    "pxRows": {
+     "turns": 829,
+     "pxWalked": 8191,
+     "per100px": 10.12
+    },
+    "pxColumns": {
+     "turns": 1225,
+     "pxWalked": 8341,
+     "per100px": 14.69
+    }
+   },
+   "mo2sCountOnTheStillsPx": {
+    "noSmoothing": {
+     "turns": 1240,
+     "stepsWalked": 8326,
+     "per100px": 14.89
+    },
+    "box3": {
+     "turns": 950,
+     "stepsWalked": 8329,
+     "per100px": 11.41
+    }
+   },
+   "T3_rowsOfDots": {
+    "dots": 102,
+    "rowsOfDots": 2,
+    "dotsInThem": 8,
+    "theLongestHolds": 4
+   },
+   "T4_stairs": {
+    "treadsInPxRows": 25,
+    "stairsInPxRows": 0,
+    "treadsInPxColumns": 6,
+    "stairsInPxColumns": 0,
+    "stairs": 0,
+    "theLongestHoldsTreads": 0
+   }
+  },
+  "eL2": {
+   "still": "eL2.rough.x1.rest.rest.png",
+   "sha256": "082daf8c9b11af8cf640e7b7369e0dac8fce339eecab7789311af04299b190e5",
+   "record": {
+    "headSha256": "9898e9c12ac2e2f6dcbb029fa51ad452005511ad589faeb86010943055393a53",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairsPx_rgb_mean": [
+    39.7,
+    18.6,
+    21.9
+   ],
+   "lightPx": 5128,
+   "T_turnsPer100px": {
+    "pxRows": {
+     "turns": 829,
+     "pxWalked": 8191,
+     "per100px": 10.12
+    },
+    "pxColumns": {
+     "turns": 1225,
+     "pxWalked": 8341,
+     "per100px": 14.69
+    }
+   },
+   "mo2sCountOnTheStillsPx": {
+    "noSmoothing": {
+     "turns": 1248,
+     "stepsWalked": 8326,
+     "per100px": 14.99
+    },
+    "box3": {
+     "turns": 950,
+     "stepsWalked": 8329,
+     "per100px": 11.41
+    }
+   },
+   "T3_rowsOfDots": {
+    "dots": 101,
+    "rowsOfDots": 2,
+    "dotsInThem": 8,
+    "theLongestHolds": 4
+   },
+   "T4_stairs": {
+    "treadsInPxRows": 21,
+    "stairsInPxRows": 0,
+    "treadsInPxColumns": 6,
+    "stairsInPxColumns": 0,
+    "stairs": 0,
+    "theLongestHoldsTreads": 0
+   }
+  },
+  "tf2": {
+   "still": "tf2.rough.x1.rest.rest.png",
+   "sha256": "620f20407bb81edf549d66e276b274dcf0c38710c5135ac295328cd61a4cab8b",
+   "record": {
+    "headSha256": "42f0f3c212d3330f26af004250400b843460311093bc0d23b3709d80020f009a",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairsPx_rgb_mean": [
+    39.1,
+    18.5,
+    21.7
+   ],
+   "lightPx": 6035,
+   "T_turnsPer100px": {
+    "pxRows": {
+     "turns": 986,
+     "pxWalked": 8191,
+     "per100px": 12.04
+    },
+    "pxColumns": {
+     "turns": 1507,
+     "pxWalked": 8341,
+     "per100px": 18.07
+    }
+   },
+   "mo2sCountOnTheStillsPx": {
+    "noSmoothing": {
+     "turns": 1462,
+     "stepsWalked": 8326,
+     "per100px": 17.56
+    },
+    "box3": {
+     "turns": 1050,
+     "stepsWalked": 8329,
+     "per100px": 12.61
+    }
+   },
+   "T3_rowsOfDots": {
+    "dots": 137,
+    "rowsOfDots": 3,
+    "dotsInThem": 16,
+    "theLongestHolds": 7
+   },
+   "T4_stairs": {
+    "treadsInPxRows": 40,
+    "stairsInPxRows": 0,
+    "treadsInPxColumns": 8,
+    "stairsInPxColumns": 0,
+    "stairs": 0,
+    "theLongestHoldsTreads": 0
+   }
+  }
+ },
+ "marks": {
+  "file": "marks.x1.rest.rest.png",
+  "what": "the stills in the order given, the mask's box; red = the middle of a dot counted in a row of dots, green = the first px of a tread of a stair in px rows, cyan = in px columns"
+ }
+}

@@ -53,6 +53,7 @@ const noShadow = process.argv.includes("--noShadow");   // every light that cast
 const paint = flag("paint", "");   // colour: every draw of the head that has a colour picture is drawn with that picture alone (no light, no tone mapping on it; its point colours kept as the file has them). grey: the same draws keep the game's light and their normal picture, their colour picture taken off (point colours stay as the file has them: the rough head's hair points are all white, MEASURED), one grey (--grey, sRGB 0..1, 0.5 unless given), roughness 0.72, no metal, no roughness picture
 const grey = Number(flag("grey", "0.5"));
 if (paint && paint !== "colour" && paint !== "grey") throw new Error("--paint is colour or grey");
+const normalMips = Object.fromEntries((flag("normalMips", "") || "").split(",").filter(Boolean).map((x) => x.split("=")));   // --normalMips name=dir,name=dir: hand-made levels of the normal picture for the head of that name
 const roughMips = Object.fromEntries((flag("roughMips", "") || "").split(",").filter(Boolean).map((x) => x.split("=")));   // --roughMips name=dir,name=dir: hand-made roughness mips for the head of that name (see below)
 const hisShader = process.argv.includes("--hisShader");   // his file is drawn by the built head's own material as the page patched it, his pictures put in; without it his file keeps its own material, which the page does not patch
 const settle = Number(flag("settle", "3"));   // see drawView: how many times more a still is drawn to bring the turn of the head to the one asked
@@ -211,6 +212,19 @@ let code = 0;
 try {
   for (const [name, file] of Object.entries(heads)) {
     const { ctx, page, errors, served, stood } = await open(file);
+    let levelled = null;
+    if (normalMips[name]) {   // hand-made levels of the normal picture (normal_levels.py): every level given, none made by the card
+      const dir = normalMips[name]; const files = fs.readdirSync(dir).filter((x) => /^n\d+\.png$/.test(x)).sort((p, q) => Number(p.slice(1, -4)) - Number(q.slice(1, -4)));
+      const levels = files.map((x) => "data:image/png;base64," + fs.readFileSync(path.join(dir, x)).toString("base64"));
+      levelled = await page.evaluate(async ({ levels, man }) => {
+        const T = window.__THREE_REF; const mips = [];
+        for (const u of levels) { const b = await createImageBitmap(await (await fetch(u)).blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" }); const c = new OffscreenCanvas(b.width, b.height); const x = c.getContext("2d"); x.drawImage(b, 0, 0); const d = x.getImageData(0, 0, b.width, b.height); mips.push({ data: new Uint8Array(d.data.buffer), width: b.width, height: b.height }); }
+        const on = [];
+        window.__HV.head.traverse((o) => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) if (m && m.name === man + "_clay_face" && m.normalMap) { const old = m.normalMap; const tex = new T.DataTexture(mips[0].data, mips[0].width, mips[0].height, T.RGBAFormat, T.UnsignedByteType); tex.mipmaps = mips; tex.generateMipmaps = false; tex.minFilter = T.LinearMipmapLinearFilter; tex.magFilter = T.LinearFilter; tex.flipY = false; tex.colorSpace = old.colorSpace; tex.wrapS = old.wrapS; tex.wrapT = old.wrapT; tex.channel = old.channel; tex.anisotropy = old.anisotropy; tex.needsUpdate = true; m.normalMap = tex; m.needsUpdate = true; on.push({ draw: o.name, material: m.name, pictureWasPx: old.image ? old.image.width : null, oldPicturesFlipY: old.flipY }); } });
+        return { levels: mips.map((q) => q.width), on };
+      }, { levels, man });
+      levelled.from = dir; if (!levelled.on.length) throw new Error("no material " + man + "_clay_face with a normal picture to put the levels on");
+    }
     let folded = null;
     if (roughMips[name]) {   // hand-made roughness mips (rough_fold_mips.py) put on the head's face material: a picture whose every level is given, the material's roughness factor set to 1 (the picture holds the roughness itself)
       const dir = roughMips[name]; const files = fs.readdirSync(dir).filter((x) => /^r\d+\.png$/.test(x)).sort((p, q) => Number(p.slice(1, -4)) - Number(q.slice(1, -4)));
@@ -231,7 +245,7 @@ try {
       const heldOn = await page.evaluate(({ shapes }) => { window.__FACE = shapes; return window.__HELD; }, { shapes: pose === "rest" ? null : face.shapes });
       for (const v of views) {
         const r = await drawView(page, v); const f = cam ? `${out}/${name}.${tier}.${cam.name}.${pose}.${v.name}.png` : `${out}/${name}.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
-        record(f, { ...(cam ? { camera: { name: cam.name, placeM: place, aimM: cam.aim, fovDeg: cam.fov } } : {}), roughnessMipsPutOn: folded, man, head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, cameraOfThisStill: cam, pose, faceHeld: pose === "rest" ? null : { ...face, onDraws: heldOn }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
+        record(f, { ...(cam ? { camera: { name: cam.name, placeM: place, aimM: cam.aim, fovDeg: cam.fov } } : {}), roughnessMipsPutOn: folded, normalLevelsPutOn: levelled, man, head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, cameraOfThisStill: cam, pose, faceHeld: pose === "rest" ? null : { ...face, onDraws: heldOn }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
         console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, stills: r.stillsOfThisView, under: r.headUnderThePivot, errors: errors.length }));
       }
     }

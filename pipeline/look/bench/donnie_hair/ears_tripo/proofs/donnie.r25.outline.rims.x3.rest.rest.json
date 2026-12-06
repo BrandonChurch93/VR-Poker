@@ -1,0 +1,212 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/outline_runs.py",
+ "lighterPlacesInsideTheHairCountAsOutline": false,
+ "aCornerIs": "two runs on end, each of 15 px or more, turning by 45 degrees or more where they meet",
+ "box_x0_y0_x1_y1": [
+  700,
+  360,
+  1460,
+  620
+ ],
+ "darkIsMeanUnder": 70.0,
+ "aRunCountsFromPx": 30.0,
+ "stills": {
+  "his": {
+   "still": "his.rough.x3.rest.rest.png",
+   "sha256": "f711330a6910bc3c1fc75a3b586b9a510b17f03b8623b45c6bba07ae3fd199d6",
+   "record": {
+    "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.698,
+      1.32,
+      0.041
+     ],
+     "fovDeg": 9.6
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0001
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 137374,
+   "outlinePx": 1467,
+   "lines": 3,
+   "runs": 105,
+   "longestRunPx": 104.7,
+   "runsLengthPx_middle_90th": [
+    13.0,
+    28.8
+   ],
+   "runsOfThatOrMore": 9,
+   "outlinePxInThemIn100": 25.6,
+   "corners": 1,
+   "points": 2
+  },
+  "bound": {
+   "still": "bound.rough.x3.rest.rest.png",
+   "sha256": "836189d608c1e18f213bd1698c4dfa9212cfd041a25029cf29aab0503103ecb5",
+   "record": {
+    "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.698,
+      1.32,
+      0.041
+     ],
+     "fovDeg": 9.6
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0001
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 135632,
+   "outlinePx": 1613,
+   "lines": 3,
+   "runs": 117,
+   "longestRunPx": 83.5,
+   "runsLengthPx_middle_90th": [
+    8.6,
+    37.6
+   ],
+   "runsOfThatOrMore": 15,
+   "outlinePxInThemIn100": 44.5,
+   "corners": 1,
+   "points": 10,
+   "hairInOneAndNotInHisFilesPx": 7276,
+   "outlinePxAgainstHisFiles": 1.1,
+   "longestRunAgainstHisFiles": 0.8
+  },
+  "rimA": {
+   "still": "rimA.rough.x3.rest.rest.png",
+   "sha256": "39933fd1786b7037fd79ed0256c74d9eaab06a0f36e57ed7372d4ed4e82149ff",
+   "record": {
+    "headSha256": "b425afb6ecd3f83d8fbef04010159f064666925e33045057bade116361c4b79c",
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.698,
+      1.32,
+      0.041
+     ],
+     "fovDeg": 9.6
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0001
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 132553,
+   "outlinePx": 1876,
+   "lines": 3,
+   "runs": 176,
+   "longestRunPx": 100.2,
+   "runsLengthPx_middle_90th": [
+    6.7,
+    25.9
+   ],
+   "runsOfThatOrMore": 13,
+   "outlinePxInThemIn100": 35.2,
+   "corners": 1,
+   "points": 11,
+   "hairInOneAndNotInHisFilesPx": 9367,
+   "outlinePxAgainstHisFiles": 1.28,
+   "longestRunAgainstHisFiles": 0.96
+  },
+  "tf2": {
+   "still": "tf2.rough.x3.rest.rest.png",
+   "sha256": "c71e216a8f8f3abd2c09629715acdc4cf41c45d048d519c837a2c8fad4e14d73",
+   "record": {
+    "headSha256": "42f0f3c212d3330f26af004250400b843460311093bc0d23b3709d80020f009a",
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.698,
+      1.32,
+      0.041
+     ],
+     "fovDeg": 9.6
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0001
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 135667,
+   "outlinePx": 1628,
+   "lines": 3,
+   "runs": 130,
+   "longestRunPx": 83.5,
+   "runsLengthPx_middle_90th": [
+    8.2,
+    36.8
+   ],
+   "runsOfThatOrMore": 14,
+   "outlinePxInThemIn100": 42.1,
+   "corners": 1,
+   "points": 7,
+   "hairInOneAndNotInHisFilesPx": 7275,
+   "outlinePxAgainstHisFiles": 1.11,
+   "longestRunAgainstHisFiles": 0.8
+  }
+ },
+ "marks": {
+  "file": "donnie.r25.outline.rims.x3.rest.rest.marks.jpg",
+  "what": "the box of each still in the order given; red = a straight run of the outline of 30 px or more; a green ring = a corner; a cyan ring = a point"
+ }
+}
