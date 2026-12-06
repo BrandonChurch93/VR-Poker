@@ -2265,8 +2265,8 @@ def write(Hd, G, name, toothpick_t, ride, stick=None):
     m = j["meshes"][Hd["node"]["toothpick"]["mesh"]]
     # the stick: pick_seat.py's own shape (points, normals, triangles) and tripo.json's colour for it when they are given, else the old stick as it came
     if stick is not None:
-        tm_ = copy.deepcopy(mats[m["primitives"][0]["material"]]); tm_["pbrMetallicRoughness"]["baseColorFactor"] = [float(x) for x in K["toothpick"]["colour"]] + [1.0]
-        tm_["pbrMetallicRoughness"]["roughnessFactor"] = float(K["toothpick"]["roughness"]); new_mats.append(tm_)
+        tm_ = copy.deepcopy(mats[m["primitives"][0]["material"]]); tm_["pbrMetallicRoughness"]["baseColorFactor"] = [float(x) for x in T["toothpick"]["colour"]] + [1.0]
+        tm_["pbrMetallicRoughness"]["roughnessFactor"] = float(T["toothpick"]["roughness"]); new_mats.append(tm_)
         meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": [{"attributes": {"POSITION": put(stick[0].astype("<f4"), 5126, "VEC3", minmax=True), "NORMAL": put(stick[1].astype("<f4"), 5126, "VEC3")}, "indices": put(stick[2].reshape(-1).astype("<u2"), 5123, "SCALAR", 34963), "material": len(new_mats) - 1}]})
     else:
         meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": [{"attributes": {k_: copy_acc(v) for k_, v in p["attributes"].items()}, "indices": copy_acc(p["indices"]), "material": mat(p["material"])} for p in m["primitives"]]})
@@ -2410,11 +2410,11 @@ for name, Hd in (("film", film), ("rough", rough)):
     # in one direction and fits the rides the page lays it by, on the points as they are written
     left_out_ = set(K["tiers"][name].get("shapesLeftOut", []))
     pre_ = json.load(open(os.path.join(HERE, "..", "presets.json"))); pk_faces = {**{"preset " + k_: v for k_, v in pre_["faces"].items()}, **{"preset " + k_: v for k_, v in pre_.get("more", {}).items()}}
-    for k_, v in K["toothpick"]["faces"].items():
-        for q_ in K["toothpick"]["facesAt"]:
+    for k_, v in T["toothpick"]["faces"].items():
+        for q_ in T["toothpick"]["facesAt"]:
             pk_faces[f"{k_} x{q_}"] = {n_: w_ * q_ for n_, w_ in v.items()}
     ph = pick_seat.Head(G["pos"].astype(np.float64), G["tris"], G["part"], G["behind"], {nm_: (ix, d_.astype(np.float64)) for (ix, d_), nm_ in zip(G["tg"], Hd["names"]) if nm_ not in left_out_}, Hd["node"]["head"]["extras"]["partNumbers"])
-    SP_, SN_, ST_, t_new, ride, rec5 = pick_seat.seat(ph, K["toothpick"], pk_faces)
+    SP_, SN_, ST_, t_new, ride, rec5 = pick_seat.seat(ph, T["toothpick"], pk_faces)
     rec2["toothpick"] = rec5
     lap(f"{name} toothpick: " + json.dumps({k_: v for k_, v in rec5.items() if k_ != "faces"}) + " the laugh at jawOpen 0.50: " + json.dumps(rec5["faces"].get("laughAtJaw050 x1.0")))
     w = write(Hd_u, G, name, t_new, ride, (SP_, SN_, ST_))
