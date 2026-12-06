@@ -267,6 +267,13 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
           `${say} (${tablePort.freePlace ? "the table's own call" : "the stand-in"}): asked ${asked.length} times, the last ${askedOff.toFixed(1)} mm from the pointer's place, answered (${last.gave.map((v) => v.toFixed(4)).join(", ")}), ${answerOff.toFixed(2)} mm from the asked place; first still at (${rest!.map((v) => v.toFixed(4)).join(", ")}), ${off.toFixed(2)} mm from the answer, ${gap.toFixed(2)} mm clear of the nearest standing thing; the standing thing moved most ${movedMost.toFixed(3)} mm ${movedWhat}; his glass ${b.glassPushedMm().toFixed(2)} mm; the largest step of a wrist ${big.mm.toFixed(2)} mm, of the stroke ${b.strokeStep().toFixed(2)} mm; inside a standing thing at the button's up ${insideAtUp.mm.toFixed(2)} mm ${insideAtUp.what}, then on ${insideTicks} ticks, deepest ${insideMost.toFixed(2)} mm ${insideWhat}, deeper than the tick before on ${deeperTicks} ticks; nearest other thing of any kind ${nearWhat}, ${nearGap.toFixed(2)} mm by the two radii, moved ${nearMoved.toFixed(3)} mm; any other thing moved most ${anyMost.toFixed(3)} mm ${anyWhat}`,
         );
         // (each row's bars are read softly, so every row is played and printed and each bar not met is said)
+        // A CHEAPER ASK ON THE HANDS' SIDE, MEASURED Dec 6, 2026 on a merge with the table's 0e33b7f5 and NOT KEPT: the
+        // hand read the room about the sent thing itself (10 mm from every thing that stands and every stack, by the
+        // port's shapes) and asked the table from the nearest place with that room, 3 arguments, one call. The keys
+        // sent to (0.44, 0) were then asked 80.0 mm from the pointer's place and a stack 115.0 mm (the bar below:
+        // 10 mm), and the table answered the keys the same place again, (0.3789, -0.0007), 123.00 mm from the place
+        // asked: they ended at home, 794.64 mm from it. So the two bars below bind the table's answer to the
+        // pointer's own place; a place asked elsewhere by the hand meets neither.
         expect
           .soft(
             askedOff,
