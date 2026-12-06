@@ -413,8 +413,10 @@
     "roughnessPicture": 512
    },
    "rough": {
-    "shapesLeftOut": ["jawForward", "jawLeft", "jawRight", "mouthClose", "mouthRight", "mouthDimpleLeft", "mouthDimpleRight", "cheekPuff", "tongueOut", "viseme_sil"],
-    "shapesLeftOutNote": "the packer's B1067 (4) and B1078 (4): a rough head file may leave out these 10 names and no other; the film file keeps every name",
+    "shapesLeftOut": [],
+    "shapesLeftOutNote": "the packer's B1067 (4) and B1078 (4): a rough head file may leave out these 10 names and no other (jawForward, jawLeft, jawRight, mouthClose, mouthRight, mouthDimpleLeft, mouthDimpleRight, cheekPuff, tongueOut, viseme_sil); the film file keeps every name. Vince's rough file leaves out none: his faces sideEye and smile use mouthDimpleLeft and mouthDimpleRight, and tests/faces.head.vince.test.ts asks 68 names of every head mesh (lead's B1228 (2))",
+    "oneRoughnessAsAPictureOnTheSecondUnwrapping": 4,
+    "oneRoughnessNote": "lead's B1185 (3) c: rough keeps one roughness, his picture's mean over the showing skin. tests/faces.head.vince.test.ts asks that the rough head's material read its roughness from a picture under 4096 bytes on the second unwrapping, with no metal: so the one number is every texel of a picture this many texels a side, every point's place on the second unwrapping its middle, and the metal is 0 (his picture's mean over the showing skin is 0.075)",
     "picture": 1024,
     "drawnTimes": 3,
     "normalPicture": 1024,

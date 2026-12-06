@@ -1096,6 +1096,13 @@ def write(Hd, G, name, toothpick_t, ride):
     head_m = {"name": "clay_head", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": hm_["metallicFactor"], "roughnessFactor": hm_["roughnessFactor"], "metallicRoughnessTexture": {"index": 2}}, "normalTexture": {"index": 1}}
     if not G["roughness"]:
         head_m["pbrMetallicRoughness"] = {"baseColorTexture": {"index": 0}, "metallicFactor": round(G["skinMetal"], 4), "roughnessFactor": round(G["skinRoughness"], 4)}
+    one_ = K["tiers"][name].get("oneRoughnessAsAPictureOnTheSecondUnwrapping", 0); one_png = b""
+    if one_ and not G["roughness"]:
+        # tests/faces.head.vince.test.ts asks of the rough head: no metal, and its roughness read from a picture under
+        # 4096 bytes on the second unwrapping. The one number (his picture's mean over the showing skin) is that
+        # picture's every texel; every point's place on the second unwrapping is its middle.
+        b_ = io.BytesIO(); a_ = np.zeros((one_, one_, 3), dtype=np.uint8); a_[:, :, 1] = int(round(G["skinRoughness"] * 255)); Image.fromarray(a_).save(b_, format="PNG", optimize=True); one_png = b_.getvalue()
+        head_m["pbrMetallicRoughness"] = {"baseColorTexture": {"index": 0}, "metallicFactor": 0, "roughnessFactor": 1, "metallicRoughnessTexture": {"index": 2, "texCoord": 1}}
     new_mats.append(head_m)
     meshes, nodes = [], []
     for nm, c in (("eyeball_L", balls_new[0]), ("eyeball_R", balls_new[1])):
@@ -1115,6 +1122,8 @@ def write(Hd, G, name, toothpick_t, ride):
     att = {"POSITION": put(pos32, 5126, "VEC3", minmax=True), "NORMAL": put(G["nrm"].astype("<f4"), 5126, "VEC3"), "TEXCOORD_0": put(G["uv"].astype("<f4"), 5126, "VEC2"),
            "COLOR_0": put(G["col"], {np.dtype("uint16"): 5123, np.dtype("uint8"): 5121, np.dtype("float32"): 5126}[G["col"].dtype], "VEC4" if G["col"].shape[1] == 4 else "VEC3", normalized=G["col"].dtype.kind == "u"),
            "_PART": put(G["part"].astype("<f4")[:, None], 5126, "SCALAR")}
+    if one_png:
+        att["TEXCOORD_1"] = put(np.full((len(pos32), 2), 0.5, dtype="<f4"), 5126, "VEC2")
     accs[att["_PART"]]["count"] = len(pos32)
     ind_a = put(idx, 5123 if idx.dtype.itemsize == 2 else 5125, "SCALAR", 34963)
     targets = []
@@ -1143,8 +1152,8 @@ def write(Hd, G, name, toothpick_t, ride):
     root = dict(Hd["node"]["vince_head"]); root["children"] = [3]
     nodes.append(root)
     g = {"asset": {"version": "2.0", "generator": "pipeline/heads/vince/tripo/fit_head.py"}, "scene": 0, "scenes": [{"nodes": [4]}], "nodes": nodes, "meshes": meshes, "materials": new_mats,
-         "textures": [{"source": 0, "sampler": 0}, {"source": 1, "sampler": 0}] + ([{"source": 2, "sampler": 0}] if G["roughness"] else []), "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
-         "images": [{"name": "his_colour", "bufferView": view(G["colour"]), "mimeType": "image/jpeg"}, {"name": "his_normal", "bufferView": view(G["normal"]), "mimeType": "image/jpeg" if G["normal"][:2] == b"\xff\xd8" else "image/png"}] + ([{"name": "his_roughness", "bufferView": view(G["roughness"]), "mimeType": "image/png"}] if G["roughness"] else []),
+         "textures": [{"source": 0, "sampler": 0}, {"source": 1, "sampler": 0}] + ([{"source": 2, "sampler": 0}] if G["roughness"] or one_png else []), "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
+         "images": [{"name": "his_colour", "bufferView": view(G["colour"]), "mimeType": "image/jpeg"}, {"name": "his_normal", "bufferView": view(G["normal"]), "mimeType": "image/jpeg" if G["normal"][:2] == b"\xff\xd8" else "image/png"}] + ([{"name": "his_roughness", "bufferView": view(G["roughness"]), "mimeType": "image/png"}] if G["roughness"] else ([{"name": "his_roughness_one_number", "bufferView": view(one_png), "mimeType": "image/png"}] if one_png else [])),
          "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": sum(len(x) for x in blobs)}]}
     for k_ in ("extensionsUsed", "extensionsRequired"):
         if k_ in j:
