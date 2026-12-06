@@ -470,7 +470,13 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
       expect(sheet.used()).toBe(5);
       // another picture of the faces' size that is not the die's has no place once the faces are in
       expect(sheet.placeOf(picture(F.width, F.height, null, 10))).toBe(null);
+      // letting the pictures go lets both go, once each (the labels' layers lie in the shader, where a count of a
+      // material's pictures does not see them: tests/shop.things-helper.ts)
+      const gone: string[] = [];
+      sheet.labels.addEventListener("dispose", () => gone.push(sheet.labels.name));
+      sheet.faces.addEventListener("dispose", () => gone.push(sheet.faces.name));
       sheet.dispose();
+      expect(gone).toEqual(["shop.things.still.labels", "shop.things.still.faces"]);
       // a picture not read as the shop's copies are read has no place
       const wrong: [string, (t: THREE.DataTexture) => void][] = [
         ["moved", (t) => t.offset.set(0.1, 0)],
