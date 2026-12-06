@@ -2,19 +2,19 @@
  "id": "A6.23",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.8,
+ "frames": 49,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.23.timing.passed",
+  "file": "public/audio/opus/voice/A6.23.json",
+  "sha": "4fe87cb8b21f90eb"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Bet",
    "sounds": "B EH1 T",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.16,
+   "end": 0.56
   }
  ],
  "sounds": [
@@ -32,24 +32,24 @@
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.128
+   "start": 0.098,
+   "end": 0.257
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.128,
-   "end": 0.232
+   "start": 0.257,
+   "end": 0.463
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.232,
-   "end": 0.28
+   "start": 0.463,
+   "end": 0.56
   }
  ],
  "closures": 1,
@@ -68,5 +68,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.23.wav"
 }

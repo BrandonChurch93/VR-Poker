@@ -2,19 +2,19 @@
  "id": "A6.56",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.733,
- "frames": 105,
+ "silent": false,
+ "seconds": 2.69,
+ "frames": 162,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.56.timing.passed",
+  "file": "public/audio/opus/voice/A6.56.json",
+  "sha": "80a3660e9635b39a"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 3,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.134
+   "start": 0.161,
+   "end": 0.211
   },
   {
    "word": "raise",
    "sounds": "R EY1 Z",
    "from": "dictionary",
-   "start": 0.188,
-   "end": 0.458
+   "start": 0.301,
+   "end": 0.642
   },
   {
    "word": "That's",
    "sounds": "DH AE1 T S",
    "from": "dictionary",
-   "start": 0.566,
-   "end": 0.89
+   "start": 1.124,
+   "end": 1.405
   },
   {
    "word": "right",
    "sounds": "R AY1 T",
    "from": "dictionary",
-   "start": 0.944,
-   "end": 1.213
+   "start": 1.526,
+   "end": 1.787
   },
   {
    "word": "me",
    "sounds": "M IY1",
    "from": "dictionary",
-   "start": 1.321,
-   "end": 1.429
+   "start": 2.128,
+   "end": 2.489
   }
  ],
  "sounds": [
@@ -60,104 +60,104 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.134
+   "start": 0.099,
+   "end": 0.211
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.188,
-   "end": 0.24
+   "start": 0.301,
+   "end": 0.367
   },
   {
    "word": 1,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.24,
-   "end": 0.383
+   "start": 0.367,
+   "end": 0.547
   },
   {
    "word": 1,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.383,
-   "end": 0.458
+   "start": 0.547,
+   "end": 0.642
   },
   {
    "word": 2,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.566,
-   "end": 0.643
+   "start": 1.062,
+   "end": 1.191
   },
   {
    "word": 2,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.643,
-   "end": 0.759
+   "start": 1.191,
+   "end": 1.291
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.759,
-   "end": 0.813
+   "start": 1.291,
+   "end": 1.338
   },
   {
    "word": 2,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.813,
-   "end": 0.89
+   "start": 1.338,
+   "end": 1.405
   },
   {
    "word": 3,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.944,
-   "end": 1.001
+   "start": 1.526,
+   "end": 1.581
   },
   {
    "word": 3,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 1.001,
-   "end": 1.156
+   "start": 1.581,
+   "end": 1.732
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.156,
-   "end": 1.213
+   "start": 1.732,
+   "end": 1.787
   },
   {
    "word": 4,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.321,
-   "end": 1.359
+   "start": 2.066,
+   "end": 2.254
   },
   {
    "word": 4,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 1.359,
-   "end": 1.429
+   "start": 2.254,
+   "end": 2.489
   }
  ],
  "closures": 1,
@@ -176,7 +176,10 @@
    0.6
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+ ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.56.wav"
 }

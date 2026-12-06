@@ -2,19 +2,19 @@
  "id": "A10.30",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.57,
+ "frames": 95,
  "timing": {
-  "from": "silent",
+  "from": "service",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/A10.30.json",
+  "sha": "3d29ab5f7716e7c8"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "Aw",
    "sounds": "AO1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.213
+   "start": 0.13,
+   "end": 0.45
   },
   {
    "word": "man",
    "sounds": "M AE1 N",
    "from": "dictionary",
-   "start": 0.347,
-   "end": 0.547
+   "start": 0.77,
+   "end": 1.25
   }
  ],
  "sounds": [
@@ -39,32 +39,32 @@
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.213
+   "start": 0.068,
+   "end": 0.45
   },
   {
    "word": 1,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.347,
-   "end": 0.398
+   "start": 0.708,
+   "end": 0.894
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.398,
-   "end": 0.495
+   "start": 0.894,
+   "end": 1.126
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.495,
-   "end": 0.547
+   "start": 1.126,
+   "end": 1.25
   }
  ],
  "closures": 1,
@@ -84,5 +84,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A10.30.wav"
 }

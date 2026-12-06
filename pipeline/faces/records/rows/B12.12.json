@@ -2,19 +2,19 @@
  "id": "B12.12",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.533,
- "frames": 93,
+ "silent": false,
+ "seconds": 3.79,
+ "frames": 228,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B12.12.timing.passed",
+  "file": "public/audio/opus/voice/B12.12.json",
+  "sha": "ef776f0cf0b7e87d"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "Damn",
    "sounds": "D AE1 M",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.289
+   "start": 1.484,
+   "end": 2.106
   },
   {
    "word": "He",
    "sounds": "HH IY1",
    "from": "dictionary",
-   "start": 0.394,
-   "end": 0.499
+   "start": 2.426,
+   "end": 2.547
   },
   {
    "word": "keeps",
    "sounds": "K IY1 P S",
    "from": "dictionary",
-   "start": 0.551,
-   "end": 0.812
+   "start": 2.647,
+   "end": 2.888
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.865,
-   "end": 1.022
+   "start": 2.988,
+   "end": 3.088
   },
   {
    "word": "car",
    "sounds": "K AA1 R",
    "from": "dictionary",
-   "start": 1.074,
-   "end": 1.231
+   "start": 3.168,
+   "end": 3.71
   }
  ],
  "sounds": [
@@ -60,118 +60,126 @@
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.129
+   "start": 1.422,
+   "end": 1.629
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.129,
-   "end": 0.233
+   "start": 1.629,
+   "end": 1.94
   },
   {
    "word": 0,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.233,
-   "end": 0.289
+   "start": 1.94,
+   "end": 2.106
   },
   {
    "word": 1,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.394,
-   "end": 0.416
+   "start": 2.364,
+   "end": 2.451
   },
   {
    "word": 1,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.416,
-   "end": 0.499
+   "start": 2.451,
+   "end": 2.547
   },
   {
    "word": 2,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.551,
-   "end": 0.598
+   "start": 2.647,
+   "end": 2.69
   },
   {
    "word": 2,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.598,
-   "end": 0.698
+   "start": 2.69,
+   "end": 2.783
   },
   {
    "word": 2,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.698,
-   "end": 0.745
+   "start": 2.783,
+   "end": 2.826
   },
   {
    "word": 2,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.745,
-   "end": 0.812
+   "start": 2.826,
+   "end": 2.888
   },
   {
    "word": 3,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.865,
-   "end": 0.941
+   "start": 2.988,
+   "end": 3.037
   },
   {
    "word": 3,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.941,
-   "end": 1.022
+   "start": 3.037,
+   "end": 3.088
   },
   {
    "word": 4,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 1.074,
-   "end": 1.112
+   "start": 3.168,
+   "end": 3.299
   },
   {
    "word": 4,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 1.112,
-   "end": 1.193
+   "start": 3.299,
+   "end": 3.579
   },
   {
    "word": 4,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 1.193,
-   "end": 1.231
+   "start": 3.579,
+   "end": 3.71
   }
  ],
  "closures": 2,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "laugh",
+   "size": 0.75,
+   "from": 1,
+   "to": 86,
+   "pulses": 5
+  }
+ ],
  "leanedOn": [
   "Damn",
   "keeps",
@@ -184,7 +192,10 @@
    0.9
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+ ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B12.12.wav"
 }

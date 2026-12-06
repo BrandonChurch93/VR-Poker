@@ -2,19 +2,19 @@
  "id": "A10.22a",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.09,
+ "frames": 66,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A10.22a.timing.passed",
+  "file": "public/audio/opus/voice/A10.22a.json",
+  "sha": "06b8844db7095e13"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "Now",
    "sounds": "N AW1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.14,
+   "end": 0.3
   },
   {
    "word": "is",
    "sounds": "IH1 Z",
    "from": "dictionary",
-   "start": 0.347,
-   "end": 0.48
+   "start": 0.38,
+   "end": 0.54
   },
   {
    "word": "good",
    "sounds": "G UH1 D",
    "from": "dictionary",
-   "start": 0.547,
-   "end": 0.813
+   "start": 0.62,
+   "end": 0.86
   }
  ],
  "sounds": [
@@ -46,56 +46,56 @@
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.139
+   "start": 0.078,
+   "end": 0.187
   },
   {
    "word": 0,
    "sound": "AW1",
    "closed": false,
    "teeth": false,
-   "start": 0.139,
-   "end": 0.28
+   "start": 0.187,
+   "end": 0.3
   },
   {
    "word": 1,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.347,
-   "end": 0.427
+   "start": 0.38,
+   "end": 0.476
   },
   {
    "word": 1,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.427,
-   "end": 0.48
+   "start": 0.476,
+   "end": 0.54
   },
   {
    "word": 2,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.547,
-   "end": 0.611
+   "start": 0.62,
+   "end": 0.678
   },
   {
    "word": 2,
    "sound": "UH1",
    "closed": false,
    "teeth": false,
-   "start": 0.611,
-   "end": 0.749
+   "start": 0.678,
+   "end": 0.802
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.749,
-   "end": 0.813
+   "start": 0.802,
+   "end": 0.86
   }
  ],
  "closures": 0,
@@ -114,5 +114,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A10.22a.wav"
 }

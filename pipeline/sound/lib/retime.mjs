@@ -53,7 +53,19 @@ export const mayHaveWordlessStart = (id, asked) => WORDLESS_START.rows.some((r) 
 
 /** The rule written beside a row's wordless start: the mail that named the row; null for a row not on the list. Pure. */
 export const wordlessRuleOf = (id) => (WORDLESS_START.rows.some((r) => r.id === id) ? WORDLESS_START.rules[id] ?? WORDLESS_START.rule : null);
-export const SECOND_WAY = { moreWordsThan: 3, rule: "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT" };
+/**
+ * `named`: the lead's ruling B1301 (2), Dec 5, 2026: rows he named, of one to three words (or not lines without a
+ * voice), that the forced aligner cannot place are put to the same second way, at no cost. Only the lead adds to
+ * the list. A named row that no hearing can place stays not timed, on the service's times. D1.13 (five words, a
+ * row of a scene, not timed since before that day) was added by his ruling B1315 (5): `named.rules`.
+ */
+export const SECOND_WAY = { moreWordsThan: 3, rule: "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT", named: { rows: ["A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.13", "D1.17"], rule: "the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT", rules: { "D1.13": "the lead's ruling B1315 (5), Dec 5, 2026, 10:18 PM MT" } } };
+
+/** Is this row one the lead named for the second way whatever its count of words (B1301 (2))? Pure. */
+export const namedForSecondWay = (id) => SECOND_WAY.named.rows.includes(id);
+
+/** The rule written beside a named row placed by the second way: the mail that named it. Pure. */
+export const namedRuleOf = (id) => SECOND_WAY.named.rules[id] ?? SECOND_WAY.named.rule;
 
 const isLetter = (c) => /[\p{L}\p{N}]/u.test(c);
 const r3 = (x) => Math.round(x * 1000) / 1000;
@@ -351,7 +363,8 @@ export const timeRow = (row, aligned, sound, n = TIMING, second = null) => {
     const out = outsideSound(cameWords, sound, n);
     // The lead's ruling B544 (5): the words placed by a hearing's word times, proven on the file's sound as the
     // tool's are (every word inside the sound, none said across a silence). The first hearing that holds is used.
-    if (second && cameWords.length > SECOND_WAY.moreWordsThan) {
+    if (second && (cameWords.length > SECOND_WAY.moreWordsThan || second.named === true)) {
+      const secondRule = second.named === true ? second.rule ?? SECOND_WAY.named.rule : SECOND_WAY.rule;
       for (const h of second.hearings ?? []) {
         const as = heardAsToolWords(came, h.words, second.sameWord, second.syllables ?? []);
         if (!as) continue;
@@ -365,7 +378,7 @@ export const timeRow = (row, aligned, sound, n = TIMING, second = null) => {
         const lead = leadingSyllables(cameWords.length, h.words, second.syllables ?? []);
         const wordlessStart = lead && wordTimes.length && wordTimes[0].start > sound.from + EPS ? { start: r3(sound.from), end: r3(wordTimes[0].start), heard: lead.heard, by: h.model, syllables: lead.words, rule: second.wordlessRule ?? WORDLESS_START.rule } : null;
         if (lead && !wordlessStart) continue;
-        return { ...(wordlessStart ? { wordlessStart } : {}), passed: true, state: STATE.second, by: `${BY.heard} (${h.model})`, why: `${fault}; its ${cameWords.length} words were placed by the word times of ${h.model}, at no cost (${SECOND_WAY.rule})`, characters, wordTimes: words3(wordTimes), came: { ...against, inside: out.length === 0, outside: out.map((w) => w.w) }, moved: { start: against.worstStart, end: against.worstEnd }, trimmed: fitted.trimmed, toolFault: fault, secondWay: { model: h.model, rule: SECOND_WAY.rule, tried: (second.hearings ?? []).map((x) => x.model) } };
+        return { ...(wordlessStart ? { wordlessStart } : {}), passed: true, state: STATE.second, by: `${BY.heard} (${h.model})`, why: `${fault}; its ${cameWords.length} words were placed by the word times of ${h.model}, at no cost (${secondRule})`, characters, wordTimes: words3(wordTimes), came: { ...against, inside: out.length === 0, outside: out.map((w) => w.w) }, moved: { start: against.worstStart, end: against.worstEnd }, trimmed: fitted.trimmed, toolFault: fault, secondWay: { model: h.model, rule: secondRule, tried: (second.hearings ?? []).map((x) => x.model) } };
       }
     }
     // The manager's call M33: the row ships the service's times, not passed, but no word of it may end after the
