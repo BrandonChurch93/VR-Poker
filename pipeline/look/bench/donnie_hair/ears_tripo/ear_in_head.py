@@ -3,6 +3,8 @@ of what the head's builder would do in his own build; the file written here is a
 
     python3 ear_in_head.py --head <head>.glb --tier film --work <folder of ear_cut.<tier>.<side>.npz> --ears <name>_ears.<tier>.npz --at 0,1765 --follow bound|still
         --out <head with ears>.glb --json <record>.json
+    or, where the head's pictures have no free place: --grow 1 in the place of --at: each picture of the head's material (colour, normal and, if it has one, the
+    metal-and-roughness picture) is made taller by the tile's height and the tile laid in the new band; every point's v is scaled; no texel of the head's is resampled.
 
 1. the head's triangles that go (ear_cut.py's lists, both sides) are taken out of the `head` mesh; the points no triangle uses any more are taken out too (the
    points kept stay in their order; every shape's rows follow).
@@ -45,25 +47,41 @@ def repack(J, B):
 
 def main():
     ap = argparse.ArgumentParser()
-    for k in ('head', 'tier', 'work', 'ears', 'at', 'out', 'json'): ap.add_argument('--' + k, required=True)
+    for k in ('head', 'tier', 'work', 'ears', 'out', 'json'): ap.add_argument('--' + k, required=True)
+    ap.add_argument('--at', default=''); ap.add_argument('--grow', type=int, default=0)
     ap.add_argument('--follow', default='bound'); ap.add_argument('--least', type=float, default=2e-5)
     a = ap.parse_args(); J, B = glbio.load(a.head); bytes0 = os.path.getsize(a.head); mi, pr = glbio.mesh(J, B, 'head'); M = glbio.read_mesh(J, B, 'head'); at = pr['attributes']
-    E = np.load(a.ears); x0, y0 = [int(v) for v in a.at.split(',')]
-    goes = np.concatenate([np.load(os.path.join(a.work, 'ear_cut.%s.%s.npz' % (a.tier, s)))['goes'] for s in ('hisLeft', 'hisRight')]); keepT = np.ones(len(M['T']), bool); keepT[goes] = False
+    E = np.load(a.ears); x0, y0 = [int(v) for v in a.at.split(',')] if a.at else (0, 0)
+    goes = np.concatenate([np.load(os.path.join(a.work, 'ear_cut.%s.%s.npz' % (a.tier, s)))['goes'] for s in ('hisLeft', 'hisRight')]); keepT = np.ones(len(M['T']), bool); draws0 = sum(len(m_['primitives']) for m_ in J['meshes'])
+    # ear_cover.py's `stays` (in ear_low.*.npz, if it was run): the head's triangles the reduced piece does not cover stay in the head
+    stays = [np.load(f)['stays'] for f in (os.path.join(a.work, 'ear_low.%s.%s.npz' % (a.tier, s)) for s in ('hisLeft', 'hisRight')) if os.path.exists(f) and 'stays' in np.load(f).files]
+    stays = np.concatenate(stays) if stays else np.zeros(0, np.int64); goes = np.setdiff1d(goes, stays); keepT[goes] = False
     T = M['T'][keepT]; usedp = np.zeros(len(M['P']), bool); usedp[T.ravel()] = True; was_used = np.zeros(len(M['P']), bool); was_used[M['T'].ravel()] = True
     keepP = usedp | ~was_used; newi = np.cumsum(keepP) - 1; T = newi[T]; n0 = int(keepP.sum()); ne = len(E['co'])
-    # pictures
-    mat = J['materials'][pr['material']]; ic = J['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]['source']; inn = J['textures'][mat['normalTexture']['index']]['source']
-    stem = a.ears[:-4]; pics = {}
+    # pictures: the colour picture's texels are the tile's measure; a picture of another size takes the tile resized by its own size over the colour's.
+    # --grow: no free place in the head's pictures: each picture is made taller by the tile's height (in its own texels) and the tile laid there, at the left;
+    # every point's v is then v x (old height / new height). Nothing of the head's own texels is moved or resampled.
+    mat = J['materials'][pr['material']]; pm = mat['pbrMetallicRoughness']; ic = J['textures'][pm['baseColorTexture']['index']]['source']; inn = J['textures'][mat['normalTexture']['index']]['source']
+    stem = a.ears[:-4]; pics = {}; tiles = [('colour', ic), ('normal', inn)]
+    if 'metallicRoughnessTexture' in pm: tiles.append(('rough', J['textures'][pm['metallicRoughnessTexture']['index']]['source']))
     def add_view(raw, target=None):
         nonlocal B
         B += b'\x00' * ((-len(B)) % 4); v = dict(buffer=0, byteOffset=len(B), byteLength=len(raw))
         if target: v['target'] = target
         B += raw; J['bufferViews'].append(v); return len(J['bufferViews']) - 1
-    for what, ii in (('colour', ic), ('normal', inn)):
-        im = J['images'][ii]; v = J['bufferViews'][im['bufferView']]; raw = bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]); src = Image.open(io.BytesIO(raw)); S = src.size
-        tile = np.asarray(Image.open(stem + '.%s.png' % what).convert('RGBA')); pix = np.asarray(src.convert('RGB')).copy(); th, tw = tile.shape[:2]; m = tile[:, :, 3] > 0
-        was = pix[y0:y0 + th, x0:x0 + tw].copy(); reg = pix[y0:y0 + th, x0:x0 + tw]; reg[m] = tile[:, :, :3][m]; b = io.BytesIO()
+    def picture(ii):
+        im = J['images'][ii]; v = J['bufferViews'][im['bufferView']]; raw = bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]); return im, raw, Image.open(io.BytesIO(raw))
+    SC = picture(ic)[2].size; TWc, THc = Image.open(stem + '.colour.png').size; vscale = 1.0
+    if a.grow:
+        x0, y0 = 0, SC[1]; vscale = SC[1] / float(SC[1] + THc); assert TWc <= SC[0], 'the tile is wider than the head\'s picture'
+    atlas = (SC[0], SC[1] + THc) if a.grow else SC
+    for what, ii in tiles:
+        im, raw, src = picture(ii); S = src.size; f = S[0] / float(SC[0]); tl = Image.open(stem + '.%s.png' % what).convert('RGBA')
+        if f != 1.0: tl = tl.resize((max(1, int(round(TWc * f))), max(1, int(round(THc * f)))), Image.BOX)
+        tile = np.asarray(tl); th, tw = tile.shape[:2]; m = tile[:, :, 3] > 127; px0 = int(round(x0 * f)); py0 = int(round(y0 * f)); pix = np.asarray(src.convert('RGB')).copy()
+        if a.grow:
+            fill = (128, 128, 255) if what == 'normal' else tuple(int(v) for v in np.median(tile[:, :, :3][m], axis=0)); big = np.zeros((S[1] + th, S[0], 3), np.uint8); big[:] = fill; big[:S[1]] = pix; pix = big
+        was = pix[py0:py0 + th, px0:px0 + tw].copy(); reg = pix[py0:py0 + th, px0:px0 + tw]; reg[m] = tile[:, :, :3][m]; b = io.BytesIO()
         if im['mimeType'] == 'image/jpeg':
             ss = {(2, 2): 2, (2, 1): 1, (1, 1): 0}.get(src.layer[0][1:3] if hasattr(src, 'layer') else (2, 2), 2)
             Image.fromarray(pix).save(b, 'JPEG', qtables=src.quantization, subsampling=ss, optimize=True)
@@ -71,17 +89,18 @@ def main():
         else:
             Image.fromarray(pix).save(b, 'PNG', optimize=True); b2 = io.BytesIO(); src.convert('RGB').save(b2, 'PNG', optimize=True); same = len(b2.getvalue())
         im['bufferView'] = add_view(b.getvalue())
-        back = np.asarray(Image.open(io.BytesIO(b.getvalue())).convert('RGB'))[y0:y0 + th, x0:x0 + tw].astype(int); err = np.abs(back - tile[:, :, :3].astype(int))[m]
-        pics[what] = dict(kind=im['mimeType'], px=list(S), bytesBefore=len(raw), bytesAfter=len(b.getvalue()), bytesOfTheSamePictureWrittenAgainUnchanged=same, texelsLaidIn=int(m.sum()),
+        back = np.asarray(Image.open(io.BytesIO(b.getvalue())).convert('RGB'))[py0:py0 + th, px0:px0 + tw].astype(int); err = np.abs(back - tile[:, :, :3].astype(int))[m]
+        pics[what] = dict(kind=im['mimeType'], px=list(S), pxAfter=[int(pix.shape[1]), int(pix.shape[0])], tileAtPx=[px0, py0], tilePx=[int(tw), int(th)], bytesBefore=len(raw), bytesAfter=len(b.getvalue()), bytesOfTheSamePictureWrittenAgainUnchanged=same, texelsLaidIn=int(m.sum()),
                           texelsThereThatWereNotTheFillBefore=int((np.abs(was.astype(int) - np.median(was.reshape(-1, 3), axis=0)).max(2) > 12)[m].sum()), laidTexelsAfterTheWritingPartFromTheTile_mean_most=[round(float(err.mean()), 2), int(err.max())])
-        atlas = S
     # points
-    uv_e = (E['uv'].astype(np.float64) * [E_tile[0], E_tile[1]] + [x0, y0]) / [atlas[0], atlas[1]] if (E_tile := json.loads(str(E['said']))['tilePx']) else None
-    P = np.r_[M['P'][keepP], E['co'].astype(np.float64)]; N = np.r_[M['N'][keepP], E['no'].astype(np.float64)]; UV = np.r_[M['UV'][keepP], uv_e]; Tn = np.r_[T, E['tri'].astype(np.int64) + n0]
+    E_tile = json.loads(str(E['said']))['tilePx']; uv_e = (E['uv'].astype(np.float64) * [E_tile[0], E_tile[1]] + [x0, y0]) / [atlas[0], atlas[1]]
+    P = np.r_[M['P'][keepP], E['co'].astype(np.float64)]; N = np.r_[M['N'][keepP], E['no'].astype(np.float64)]; UV = np.r_[M['UV'][keepP] * [1.0, vscale], uv_e]; Tn = np.r_[T, E['tri'].astype(np.int64) + n0]
     S0 = M['S']; K = len(S0); Sn = np.zeros((K, len(P), 3)); Sn[:, :n0] = S0[:, keepP]; follow = dict(how=a.follow)
     skin = was_used.copy()
     if 'part' in M: skin &= M['part'].ravel() == 0
-    Tsk = M['T'][skin[M['T']].all(1)]; surf = Surf(M['P'] * 1000.0, Tsk, 12); d_b, cp_b, tr_b = surf.closest(E['co'].astype(np.float64) * 1000.0)
+    Tsk = M['T'][skin[M['T']].all(1)]
+    # the nearest-place search goes over the SKIN's points only: with hair inside the head mesh (Vince) the twelve nearest of all points can all be hair, and no skin triangle is then found
+    sk_i = np.unique(Tsk); sk_n = np.full(len(M['P']), -1, np.int64); sk_n[sk_i] = np.arange(len(sk_i)); surf = Surf(M['P'][sk_i] * 1000.0, sk_n[Tsk], 12); d_b, cp_b, tr_b = surf.closest(E['co'].astype(np.float64) * 1000.0); assert np.isfinite(d_b).all()
     A_, B_, C_ = [M['P'][Tsk[tr_b, j]] * 1000.0 for j in range(3)]; v0 = B_ - A_; v1 = C_ - A_; v2 = cp_b - A_; d00 = (v0 * v0).sum(1); d01 = (v0 * v1).sum(1); d11 = (v1 * v1).sum(1); d20 = (v2 * v0).sum(1); d21 = (v2 * v1).sum(1)
     den = np.where(np.abs(d00 * d11 - d01 * d01) > 1e-18, d00 * d11 - d01 * d01, 1.0); bv = np.clip((d11 * d20 - d01 * d21) / den, 0, 1); bw = np.clip((d00 * d21 - d01 * d20) / den, 0, 1); bu = np.clip(1 - bv - bw, 0, 1); bs = bu + bv + bw
     wts = np.stack([bu, bv, bw], 1) / bs[:, None]; bound = (S0[:, Tsk[tr_b]] * wts[None, :, :, None]).sum(2); bound[np.abs(bound).max(2) < a.least] = 0
@@ -102,9 +121,9 @@ def main():
         small = len(d) < 65536; q['sparse'] = dict(count=int(len(idx)), indices=dict(bufferView=add_view(idx.astype('<u2' if small else '<u4').tobytes()), componentType=5123 if small else 5125), values=dict(bufferView=add_view(d[idx].astype('<f4').tobytes())))
         J['accessors'].append(q); return len(J['accessors']) - 1, int(len(idx))
     old_rows = sum(J['accessors'][t['POSITION']].get('sparse', {}).get('count', 0) for t in pr.get('targets', []))
-    C = np.r_[M['C'][keepP], np.ones((ne, 4))]; ca = J['accessors'][at['COLOR_0']]
+    C = np.r_[M['C'][keepP], np.ones((ne, M['C'].shape[1]))]; ca = J['accessors'][at['COLOR_0']]; cs = {5123: 65535.0, 5121: 255.0, 5126: 1.0}[ca['componentType']]
     at2 = dict(POSITION=add_acc(P, 5126, 'VEC3', 34962, True), NORMAL=add_acc(N, 5126, 'VEC3', 34962), TEXCOORD_0=add_acc(UV, 5126, 'VEC2', 34962),
-               COLOR_0=add_acc(np.clip(np.round(C * 65535), 0, 65535) if ca['componentType'] == 5123 else C, ca['componentType'], ca['type'], 34962, normalized=ca.get('normalized', False)))
+               COLOR_0=add_acc(np.clip(np.round(C * cs), 0, cs) if cs > 1 else C, ca['componentType'], ca['type'], 34962, normalized=ca.get('normalized', False)))
     if '_PART' in at: at2['_PART'] = add_acc(np.r_[M['part'].ravel()[keepP], np.zeros(ne)], 5126, 'SCALAR', 34962)
     assert set(at2) == set(at), (set(at), set(at2))
     pr['attributes'] = at2; pr['indices'] = add_acc(Tn.reshape(-1), 5123 if len(P) < 65536 else 5125, 'SCALAR', 34963); rows = 0; tg = []
@@ -159,9 +178,9 @@ def main():
                    shapesOver0_1Mm=dict(bound=int(sum(v > 0.1 for v in gB.values())), still=int(sum(v > 0.1 for v in gS.values()))),
                    eachShape=[dict(shape=names[k] if names else k, boundMm=round(gB[k], 3), stillMm=round(gS[k], 3)) for k in sorted(gB, key=lambda k: -gS[k])]), theLaugh=laugh)
     rec = dict(tool='ear_in_head.py', tier=a.tier, head=os.path.basename(a.head), headSha256=hashlib.sha256(open(a.head, 'rb').read()).hexdigest(), out=os.path.basename(a.out), outSha256=hashlib.sha256(open(a.out, 'rb').read()).hexdigest(),
-        bytes=dict(before=bytes0, after=bytes1, more=bytes1 - bytes0), draws=dict(before=len(J['meshes']), after=len(J['meshes']), more=0), pictures=dict(before=len(J['images']), after=len(J['images'])),
-        headMesh=dict(pointsBefore=int(len(M['P'])), trianglesBefore=int(len(M['T'])), trianglesTakenOut=int(len(goes)), pointsTakenOut=int((~keepP).sum()), earPointsAdded=int(ne), earTrianglesAdded=int(len(E['tri'])), pointsAfter=int(len(P)), trianglesAfter=int(len(Tn)),
-                      shapeRowsBefore=int(old_rows), shapeRowsAfter=int(rows)), tileAt=[x0, y0], picturesOfTheHead=pics, follow=follow)
+        bytes=dict(before=bytes0, after=bytes1, more=bytes1 - bytes0), draws=dict(what='the file\'s primitives (a draw each), counted before and after', before=draws0, after=sum(len(m_['primitives']) for m_ in J['meshes']), more=sum(len(m_['primitives']) for m_ in J['meshes']) - draws0), pictures=dict(before=len(J['images']), after=len(J['images'])),
+        headMesh=dict(pointsBefore=int(len(M['P'])), trianglesBefore=int(len(M['T'])), trianglesTakenOut=int(len(goes)), trianglesOfTheCutLeftInBecauseThePieceDoesNotCoverThem=int(len(stays)), pointsTakenOut=int((~keepP).sum()), earPointsAdded=int(ne), earTrianglesAdded=int(len(E['tri'])), pointsAfter=int(len(P)), trianglesAfter=int(len(Tn)),
+                      shapeRowsBefore=int(old_rows), shapeRowsAfter=int(rows)), tileAt=[x0, y0], picturesMadeTallerForTheTile=bool(a.grow), everyPointsVTimes=vscale, picturesOfTheHead=pics, follow=follow)
     json.dump(rec, open(a.json, 'w'), indent=1); print(json.dumps(rec, indent=1))
 
 

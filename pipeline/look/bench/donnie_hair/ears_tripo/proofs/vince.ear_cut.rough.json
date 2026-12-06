@@ -1,0 +1,113 @@
+{
+ "tool": "ear_cut.py",
+ "key": "vince.rough",
+ "head": "vince-head.rough.glb",
+ "headSha256": "dd74a93b9639239643e02de3fd4ee37ecf9841be882dcc597a5559b4e8169b0a",
+ "tier": "rough",
+ "byPlace": {
+  "zFront": -100.0,
+  "yLow": -82.0,
+  "yHigh": 40.0,
+  "slope": 0.6,
+  "kneeY": -62.0,
+  "xLeast": 60.0,
+  "zBack": -185.0,
+  "marginMm": 4.0,
+  "aLoopPointIsOnHisSkinWithinMm": 1.0,
+  "orWithinMmOfAPlaceThatIsNotHisHair": 3.5
+ },
+ "headMesh": {
+  "points": 7211,
+  "triangles": 12692
+ },
+ "sides": {
+  "hisLeft": {
+   "headTrianglesThatGo": 528,
+   "headPointsWhoseNearestPlaceIsTheCore": 299,
+   "hisTriangles": {
+    "coreByPlace": 83303,
+    "uncoveredByTheHoleBeyondIt": 1613,
+    "margin": 16208,
+    "ofTheMarginIslandsTakenIn": 0,
+    "piece": 101124
+   },
+   "hisPoints": 51011,
+   "areaMm2": {
+    "coreByPlace": 10707.9,
+    "piece": 12746.0
+   },
+   "kindsInThePiece": {
+    "skin": 87628,
+    "hair": 12694,
+    "notTold": 802
+   },
+   "edgesOnThePiecesRim": 898,
+   "edgesOfMoreThanTwo": 0,
+   "eulerNumber": 0,
+   "holesLoop": {
+    "edges": 54,
+    "points": 53,
+    "pointsOnThePiece": 34,
+    "ofThoseLeastMmInsideThePiecesRim": 1.78,
+    "pointsNotOnThePiece": 19,
+    "note": "the points not on the piece lie on the head's skin under his hair, behind and over the ear"
+   },
+   "boxMm": [
+    [
+     76.3,
+     -93.4,
+     -164.8
+    ],
+    [
+     136.9,
+     21.4,
+     -87.8
+    ]
+   ]
+  },
+  "hisRight": {
+   "headTrianglesThatGo": 557,
+   "headPointsWhoseNearestPlaceIsTheCore": 307,
+   "hisTriangles": {
+    "coreByPlace": 89239,
+    "uncoveredByTheHoleBeyondIt": 906,
+    "margin": 12849,
+    "ofTheMarginIslandsTakenIn": 0,
+    "piece": 102994
+   },
+   "hisPoints": 51892,
+   "areaMm2": {
+    "coreByPlace": 11183.1,
+    "piece": 12994.2
+   },
+   "kindsInThePiece": {
+    "skin": 92421,
+    "hair": 10532,
+    "notTold": 41
+   },
+   "edgesOnThePiecesRim": 788,
+   "edgesOfMoreThanTwo": 0,
+   "eulerNumber": 1,
+   "holesLoop": {
+    "edges": 56,
+    "points": 59,
+    "pointsOnThePiece": 40,
+    "ofThoseLeastMmInsideThePiecesRim": 1.32,
+    "pointsNotOnThePiece": 19,
+    "note": "the points not on the piece lie on the head's skin under his hair, behind and over the ear"
+   },
+   "boxMm": [
+    [
+     -137.0,
+     -90.4,
+     -167.9
+    ],
+    [
+     -76.9,
+     19.9,
+     -88.8
+    ]
+   ]
+  }
+ }
+}

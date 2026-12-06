@@ -1,7 +1,7 @@
 """An ear cut from Brandon's own surface (his Tripo file as it came), for one head file of one tier (B1184 (1)).
 
     python3 ear_cut.py --his <folder of his arrays P,N,UV,I,kinds .npy> --hairKept <name>.hair.kept.npz --frames frames.json --key donnie.film
-        --head <head>.glb --tier film --out <folder> [--zFront -90 --yLow -84 --yHigh 40 --slope 0.6 --kneeY -50 --margin 4]
+        --head <head>.glb --tier film --out <folder> [--zFront -90 --yLow -84 --yHigh 40 --slope 0.6 --kneeY -50 --margin 4 --onSkin 0.3 --onSkinFar 0]
 
 Everything is in the head file's own frame, in mm (frames.json[key]: head = s R his + t, metres).
 1. the core by place: his triangles that are not in the hair piece (hairKept: the triangles of the hair as it was brought), not cloth and not chain, whose
@@ -12,7 +12,8 @@ Everything is in the head file's own frame, in mm (frames.json[key]: head = s R 
 3. what the hole uncovers beyond the core (his triangles nearer a triangle that goes than any that stays) is added to the core; then the margin: his
    triangles of any kind but cloth and chain with their middle within --margin mm of the core. The piece is core + margin, joined.
 Writes <out>/ear_cut.<tier>.<side>.npz (his sub-surface: co mm, no, tri, uvc his unwrapping at each corner, core 1/0 a triangle; goes: the head's
-triangles that go; loop: the loop's points in the head's mesh; loopOnSkin) and <out>/ear_cut.<tier>.json (counts).
+triangles that go; loop: the loop's points in the head's mesh; loopOnSkin: those within --onSkin mm of the piece, or within --onSkinFar mm of a place of it that is not his hair as it was brought: a coarse
+tier's edge points stand off his surface) and <out>/ear_cut.<tier>.json (counts).
 """
 import argparse, json, os, sys
 import numpy as np
@@ -26,7 +27,7 @@ def main():
     for k in ('his', 'hairKept', 'frames', 'key', 'head', 'tier', 'out'): ap.add_argument('--' + k, required=True)
     ap.add_argument('--zFront', type=float, default=-90.0); ap.add_argument('--yLow', type=float, default=-84.0); ap.add_argument('--yHigh', type=float, default=40.0)
     ap.add_argument('--slope', type=float, default=0.6); ap.add_argument('--kneeY', type=float, default=-50.0); ap.add_argument('--margin', type=float, default=4.0)
-    ap.add_argument('--island', type=int, default=400); ap.add_argument('--xLeast', type=float, default=60.0); ap.add_argument('--zBack', type=float, default=-185.0)
+    ap.add_argument('--onSkin', type=float, default=0.3); ap.add_argument('--onSkinFar', type=float, default=0.0); ap.add_argument('--island', type=int, default=400); ap.add_argument('--xLeast', type=float, default=60.0); ap.add_argument('--zBack', type=float, default=-185.0)
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     P0 = np.load(a.his + '/P.npy').astype(np.float64); I0 = np.load(a.his + '/I.npy').astype(np.int64); N0 = np.load(a.his + '/N.npy').astype(np.float64); UV0 = np.load(a.his + '/UV.npy')
     kind0 = np.load(a.his + '/kinds.npy'); kz = np.load(a.hairKept); kept0 = np.unpackbits(kz['kept'])[:len(I0)].astype(bool)
@@ -40,7 +41,7 @@ def main():
     J, B = glbio.load(a.head); M = glbio.read_mesh(J, B, 'head'); Q = M['P'] * 1000.0; HT = M['T']; part = M.get('part'); skinpt = np.ones(len(Q), bool) if part is None else (part.ravel() == 0)
     near = (np.abs(Q[:, 0]) > a.xLeast - 5) & (Q[:, 1] > a.yLow - 41) & (Q[:, 1] < a.yHigh + 45) & (Q[:, 2] > a.zBack - 10) & (Q[:, 2] < a.zFront + 65); qi = np.nonzero(near)[0]
     d, cp, tr = S.closest(Q[qi]); res = dict(tool='ear_cut.py', key=a.key, head=os.path.basename(a.head), headSha256=__import__('hashlib').sha256(open(a.head, 'rb').read()).hexdigest(), tier=a.tier,
-        byPlace=dict(zFront=a.zFront, yLow=a.yLow, yHigh=a.yHigh, slope=a.slope, kneeY=a.kneeY, xLeast=a.xLeast, zBack=a.zBack, marginMm=a.margin), headMesh=dict(points=int(len(Q)), triangles=int(len(HT))), sides={})
+        byPlace=dict(zFront=a.zFront, yLow=a.yLow, yHigh=a.yHigh, slope=a.slope, kneeY=a.kneeY, xLeast=a.xLeast, zBack=a.zBack, marginMm=a.margin, aLoopPointIsOnHisSkinWithinMm=a.onSkin, orWithinMmOfAPlaceThatIsNotHisHair=a.onSkinFar), headMesh=dict(points=int(len(Q)), triangles=int(len(HT))), sides={})
     for sg, nm in ((1, 'hisLeft'), (-1, 'hisRight')):
         z = mid[:, 2]; y = mid[:, 1]
         c = (~kept) & notcloth & (sg * mid[:, 0] > a.xLeast) & (y > a.yLow) & (y < a.yHigh) & (z < a.zFront) & (z > a.zBack) & ((y >= a.kneeY) | (z < a.zFront - a.slope * (a.kneeY - y)))
@@ -61,7 +62,7 @@ def main():
         # the sub-surface of the piece, welded by place
         ut, ti = np.unique(W[allp], return_inverse=True); tri = ti.reshape(-1, 3); Pw = np.zeros((nv, 3)); Pw[w] = P; Nw = np.zeros((nv, 3)); np.add.at(Nw, w, Nn); Nw /= np.maximum(np.linalg.norm(Nw, axis=1, keepdims=True), 1e-12)
         ed = np.sort(np.r_[tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]], axis=1); ue, cnt = np.unique(ed, axis=0, return_counts=True)
-        Sp = ear_surf.Surf(Pw[ut], tri); dl, _, _ = Sp.closest(Q[lp]); on = dl < 0.3; rt = cKDTree(Pw[ut][np.unique(ue[cnt == 1])]); dr, _ = rt.query(Q[lp])
+        Sp = ear_surf.Surf(Pw[ut], tri); dl, _, trl = Sp.closest(Q[lp]); on = (dl < a.onSkin) | ((dl < a.onSkinFar) & ~kept[allp][trl]); rt = cKDTree(Pw[ut][np.unique(ue[cnt == 1])]); dr, _ = rt.query(Q[lp])
         res['sides'][nm] = dict(headTrianglesThatGo=int(goes.sum()), headPointsWhoseNearestPlaceIsTheCore=int(pin.sum()),
             hisTriangles=dict(coreByPlace=int(core.sum()), uncoveredByTheHoleBeyondIt=int((c1 & ~core).sum()), margin=int(mar.sum()), ofTheMarginIslandsTakenIn=islands, piece=int(allp.sum())), hisPoints=int(len(ut)),
             areaMm2=dict(coreByPlace=round(float(area[core].sum()), 1), piece=round(float(area[allp].sum()), 1)), kindsInThePiece={k: int((kind[allp] == i).sum()) for k, i in TK.K.items() if (kind[allp] == i).any()},

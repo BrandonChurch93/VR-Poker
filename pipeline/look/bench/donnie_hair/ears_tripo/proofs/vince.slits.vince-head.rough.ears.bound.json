@@ -1,0 +1,90 @@
+{
+ "file": "vince-head.rough.ears.bound.glb",
+ "box_zy_mm": [
+  -175.0,
+  -90.0,
+  -88.0,
+  30.0
+ ],
+ "dotsAMm": 10.0,
+ "sides": {
+  "hisLeft yaw 0": {
+   "shutInPlaces": 1,
+   "theirAreaMm2": 2.47,
+   "theLargest": [
+    {
+     "mm2": 2.47,
+     "y": -1.6,
+     "acrossMm": 14.8
+    }
+   ]
+  },
+  "hisLeft yaw -35": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  },
+  "hisLeft yaw 35": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  },
+  "hisLeft yaw 14": {
+   "shutInPlaces": 1,
+   "theirAreaMm2": 3.93,
+   "theLargest": [
+    {
+     "mm2": 3.93,
+     "y": -1.3,
+     "acrossMm": -15.2
+    }
+   ]
+  },
+  "hisLeft yaw 44": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  },
+  "hisLeft yaw 74": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  },
+  "hisRight yaw 0": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  },
+  "hisRight yaw -35": {
+   "shutInPlaces": 1,
+   "theirAreaMm2": 0.07,
+   "theLargest": [
+    {
+     "mm2": 0.07,
+     "y": -48.4,
+     "acrossMm": 36.0
+    }
+   ]
+  },
+  "hisRight yaw 35": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  },
+  "hisRight yaw 14": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  },
+  "hisRight yaw 44": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  },
+  "hisRight yaw 74": {
+   "shutInPlaces": 0,
+   "theirAreaMm2": 0.0,
+   "theLargest": []
+  }
+ }
+}

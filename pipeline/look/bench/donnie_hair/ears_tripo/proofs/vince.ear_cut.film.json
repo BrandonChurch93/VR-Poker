@@ -1,0 +1,111 @@
+{
+ "tool": "ear_cut.py",
+ "key": "vince.film",
+ "head": "vince-head.film.glb",
+ "headSha256": "fefe6e5efe48905298357c77bd46fca75a4e89d0fdc6b7c5bcfb6305ae7e3d6e",
+ "tier": "film",
+ "byPlace": {
+  "zFront": -100.0,
+  "yLow": -82.0,
+  "yHigh": 40.0,
+  "slope": 0.6,
+  "kneeY": -62.0,
+  "xLeast": 60.0,
+  "zBack": -185.0,
+  "marginMm": 4.0
+ },
+ "headMesh": {
+  "points": 27244,
+  "triangles": 50497
+ },
+ "sides": {
+  "hisLeft": {
+   "headTrianglesThatGo": 1375,
+   "headPointsWhoseNearestPlaceIsTheCore": 802,
+   "hisTriangles": {
+    "coreByPlace": 83303,
+    "uncoveredByTheHoleBeyondIt": 1185,
+    "margin": 14851,
+    "ofTheMarginIslandsTakenIn": 0,
+    "piece": 99339
+   },
+   "hisPoints": 50086,
+   "areaMm2": {
+    "coreByPlace": 10707.9,
+    "piece": 12525.7
+   },
+   "kindsInThePiece": {
+    "skin": 86221,
+    "hair": 12316,
+    "notTold": 802
+   },
+   "edgesOnThePiecesRim": 831,
+   "edgesOfMoreThanTwo": 0,
+   "eulerNumber": 1,
+   "holesLoop": {
+    "edges": 82,
+    "points": 89,
+    "pointsOnThePiece": 33,
+    "ofThoseLeastMmInsideThePiecesRim": 3.57,
+    "pointsNotOnThePiece": 56,
+    "note": "the points not on the piece lie on the head's skin under his hair, behind and over the ear"
+   },
+   "boxMm": [
+    [
+     75.9,
+     -91.1,
+     -164.8
+    ],
+    [
+     136.9,
+     21.4,
+     -93.6
+    ]
+   ]
+  },
+  "hisRight": {
+   "headTrianglesThatGo": 1450,
+   "headPointsWhoseNearestPlaceIsTheCore": 909,
+   "hisTriangles": {
+    "coreByPlace": 89239,
+    "uncoveredByTheHoleBeyondIt": 1120,
+    "margin": 12436,
+    "ofTheMarginIslandsTakenIn": 0,
+    "piece": 102795
+   },
+   "hisPoints": 51772,
+   "areaMm2": {
+    "coreByPlace": 11183.1,
+    "piece": 12954.9
+   },
+   "kindsInThePiece": {
+    "skin": 92213,
+    "hair": 10541,
+    "notTold": 41
+   },
+   "edgesOnThePiecesRim": 747,
+   "edgesOfMoreThanTwo": 0,
+   "eulerNumber": 1,
+   "holesLoop": {
+    "edges": 81,
+    "points": 87,
+    "pointsOnThePiece": 40,
+    "ofThoseLeastMmInsideThePiecesRim": 2.57,
+    "pointsNotOnThePiece": 47,
+    "note": "the points not on the piece lie on the head's skin under his hair, behind and over the ear"
+   },
+   "boxMm": [
+    [
+     -137.0,
+     -90.4,
+     -167.9
+    ],
+    [
+     -76.0,
+     19.9,
+     -94.2
+    ]
+   ]
+  }
+ }
+}

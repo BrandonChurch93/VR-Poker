@@ -8,12 +8,12 @@ Blender's frame is (X, Y, Z) = (x, -z, y) of the head's, metres. The rim's saw o
 and those that face back or in (the ear's back); with --splitY <mm> (or `half`: the height that halves its area) the outer chart is two, over and under that height (so each fits a low band of the head's picture). A chart's small islands go to their neighbours.
 With --head <the tier's head file> the piece is WELDED along the run of the hole's edge that lies on his skin (ear_cut.py's loop points within 0.3 mm of his
 surface, joined by loop edges; runs of fewer than --leastArc 4 points are left): his triangles with a point beyond that edge (its nearest place on the head's
-net within 1 mm is a triangle that stays, within --weldOut 8 mm of the run and not past its ends) or within --weldIn 1.0 mm of it are taken out BEFORE the
+net within --weldOver 1 mm (more where a coarse tier's skin stands off his surface) is a triangle that stays, within --weldOut 8 mm of the run and not past its ends) or within --weldIn 1.0 mm of it are taken out BEFORE the
 reducer; AFTER it the head's own edge points are added at their own places (to the float) and the strip between them and the piece's edge there (rim edges
 within --weldNear 4 mm of the run and not past its ends, the longest run of them) is filled with triangles: the head's edge and the piece's edge are gone along
 point by point; of all the ways to do so the one with the fewest triangles that face against his surface under them is taken, then the least sum of the new
 edges' lengths. Where the head's edge turns back on itself at a point (a tooth of the hole) the three points are taken as one triangle of the piece. First a step of the piece's edge that runs back along the run is drawn together, and a point of it beyond the head's edge or nearer it than
---weldLeast 0.7 mm is set that far inside, on his surface. With --weldPast N the run takes up to N more points of the hole's edge at each end while they lie within --weldPastMm 3.5 mm of his surface (the head's skin where it goes in under his hair's edge). Past the run's ends (under his hair) the piece keeps its lap. `weld` names, for each point, the head's point it stands on (-1 none); `weldNo` that point's normal in the head file.
+--weldLeast 0.7 mm is set that far inside, on his surface. With --weldPast N the run takes up to N more points of the hole's edge at each end while they lie within --weldPastMm 3.5 mm of his surface (the head's skin where it goes in under his hair's edge). With --samePlace 1 the head's points that stand at one place (a seam of its unwrapping) count as one point of the hole's edge; with --weldBridge 1 a point of the edge off his surface between two on it joins the run; --weldYMost <mm> ends every run at that height. Past the run's ends (under his hair) the piece keeps its lap. `weld` names, for each point, the head's point it stands on (-1 none); `weldNo` that point's normal in the head file.
 Writes co (mm, the head's frame), tri, uvc (the unwrapping at each corner, Blender's own scale), chart (a triangle's chart) and `said`.
 """
 import sys, json, math
@@ -41,7 +41,20 @@ if "--head" in arg:
     Jh, Bh = glbio.load(arg["--head"]); Mh = glbio.read_mesh(Jh, Bh, "head"); Q = Mh["P"].astype(np.float32); HT = Mh["T"].astype(np.int64); QN = Mh["N"].astype(np.float64)
     Qb = np.c_[Q[:, 0], -Q[:, 2], Q[:, 1]].astype(np.float32); goes = np.zeros(len(HT), bool); goes[Z["goes"]] = True
     e_ = np.sort(np.r_[HT[:, [0, 1]], HT[:, [1, 2]], HT[:, [2, 0]]], axis=1); et = np.tile(np.arange(len(HT)), 3); key = e_[:, 0] * 1000000 + e_[:, 1]
-    lpk = np.intersect1d(np.unique(key[goes[et]]), np.unique(key[~goes[et]])); ea = lpk // 1000000; eb = lpk % 1000000; on = np.zeros(len(Q), bool); on[Z["loop"][Z["loopOnSkin"]]] = True; keep_ = on[ea] & on[eb]
+    lpk = np.intersect1d(np.unique(key[goes[et]]), np.unique(key[~goes[et]])); ea = lpk // 1000000; eb = lpk % 1000000; on = np.zeros(len(Q), bool); on[Z["loop"][Z["loopOnSkin"]]] = True
+    YMOST = float(arg.get("--weldYMost", 1e9)) / 1000.0; on &= Q[:, 1] <= YMOST     # no weld above this height (where the hole's edge of a coarse tier goes in under the ear's root and his hair)
+    if int(arg.get("--samePlace", 0)):      # the head's points that stand at one place (a seam of its unwrapping) are one point of the hole's edge: the run goes on across the seam
+        _, first, inv_ = np.unique(Q, axis=0, return_index=True, return_inverse=True); canon = first[inv_.ravel()]; np.logical_or.at(on, canon, on.copy()); on = on[canon]; ea = canon[ea]; eb = canon[eb]
+        pr_ = np.unique(np.c_[np.minimum(ea, eb), np.maximum(ea, eb)], axis=0); pr_ = pr_[pr_[:, 0] != pr_[:, 1]]; ea = pr_[:, 0]; eb = pr_[:, 1]
+    bridged = 0
+    if int(arg.get("--weldBridge", 0)):     # a point of the hole's edge that stands off his surface (within --weldPastMm) between two that lie on it is taken into the run
+        nb = {}
+        for x, y in zip(ea.tolist(), eb.tolist()): nb.setdefault(x, []).append(y); nb.setdefault(y, []).append(x)
+        for v, ns in nb.items():
+            if not on[v] and len(ns) == 2 and on[ns[0]] and on[ns[1]]:
+                dist = BVH.find_nearest(tuple(map(float, Qb[v])))[3]
+                if dist is not None and dist <= float(arg.get("--weldPastMm", 3.5)) / 1000.0: on[v] = True; bridged += 1
+    keep_ = on[ea] & on[eb]
     adj = {}
     for x, y in zip(ea[keep_].tolist(), eb[keep_].tolist()): adj.setdefault(x, []).append(y); adj.setdefault(y, []).append(x)
     seen = set()
@@ -63,10 +76,11 @@ if "--head" in arg:
                 cur = c[end]; inrun = set(c); nx = [v for v in adjAll[cur] if v not in inrun]
                 if len(nx) != 1: break
                 loc, n_, idx, dist = BVH.find_nearest(tuple(map(float, Qb[nx[0]])))
-                if dist is None or dist > PASTMM: break
+                if dist is None or dist > PASTMM or Q[nx[0], 1] > YMOST: break
                 if end == 0: c.insert(0, nx[0])
                 else: c.append(nx[0])
                 past += 1
+    OVER = float(arg.get("--weldOver", 1.0)) / 1000.0
     DELTA = float(arg.get("--weldIn", 1.0)) / 1000.0; RR = float(arg.get("--weldOut", 8.0)) / 1000.0; NEAR = float(arg.get("--weldNear", 4.0)) / 1000.0
     def arc_dist(ch, VC, cum=None):
         A = Qb[ch].astype(np.float64); S0_ = A[:-1]; D_ = A[1:] - A[:-1]; L2 = (D_ * D_).sum(1); dmin = np.full(len(VC), 1e9); atEnd = np.zeros(len(VC), bool); par = np.zeros(len(VC))
@@ -80,7 +94,7 @@ if "--head" in arg:
     for ch in chains:
         bm.verts.ensure_lookup_table(); bm.verts.index_update(); VC = np.array([v.co[:] for v in bm.verts]); dmin, atEnd = arc_dist(ch, VC); out_ = np.zeros(len(VC), bool)
         for i in np.nonzero(dmin < RR)[0]:
-            loc, n_, idx, dist = hb.find_nearest(bm.verts[int(i)].co); out_[i] = idx is not None and (not gfl[idx]) and dist < 0.001
+            loc, n_, idx, dist = hb.find_nearest(bm.verts[int(i)].co); out_[i] = idx is not None and (not gfl[idx]) and dist < OVER
         go = ((out_ & (dmin < RR) & ~atEnd) | (dmin < DELTA)); kill = [f for f in bm.faces if any(go[v.index] for v in f.verts)]
         bmesh.ops.delete(bm, geom=kill, context="FACES"); left = set(bm.faces); parts = []
         while left:
@@ -160,7 +174,7 @@ for ci, ch in enumerate(chains):
     A = Qb[ch].astype(np.float64); S0_ = A[:-1]; D_ = A[1:] - A[:-1]; L2 = (D_ * D_).sum(1); LEASTIN = float(arg.get("--weldLeast", 0.7)) / 1000.0; set_in = 0; dep = []
     for jv, v in enumerate(vs):
         c = np.array(v.co[:]); tt = np.clip(((c - S0_) * D_).sum(1) / L2, 0, 1); cps = S0_ + tt[:, None] * D_; dd = np.linalg.norm(c - cps, axis=1); sg = int(dd.argmin()); cp_ = cps[sg]; d_ = float(dd[sg])
-        loc, n_, idx, dist = hb.find_nearest(v.co); outside = idx is not None and (not gfl[idx]) and dist < 0.001
+        loc, n_, idx, dist = hb.find_nearest(v.co); outside = idx is not None and (not gfl[idx]) and dist < OVER
         if outside or d_ < LEASTIN:
             dirn = (cp_ - c) if outside else (c - cp_); dirn = dirn / max(np.linalg.norm(dirn), 1e-12); loc2, n2, i2, d2 = BVH.find_nearest(tuple(cp_ + dirn * LEASTIN)); v.co = loc2; set_in += 1; d_ = LEASTIN
         dep.append(d_)
@@ -280,5 +294,13 @@ uv = np.zeros(nf * 6, np.float32); me.uv_layers[0].data.foreach_get("uv", uv); u
 wd = np.zeros(nv, np.int32)
 if "weld" in me.attributes: me.attributes["weld"].data.foreach_get("value", wd)
 wd = wd - 1; wno = np.zeros((nv, 3)); [wno.__setitem__(i, WNO[int(h)]) for i, h in enumerate(wd) if h >= 0]
+labA = np.array(lab, np.int8); twins = 0
+if int(arg.get("--twin", 0)):   # a triangle turned against his surface under it shows its back to the eye and is not drawn (the head's stuff is one-sided): its twin, the same three points gone round the other way, is added so the eye does not look through there
+    tw = []
+    for i in range(nf):
+        p3 = [Vector(tuple(map(float, c[j]))) for j in t[i]]; loc, n, idx, d = BVH.find_nearest((p3[0] + p3[1] + p3[2]) / 3.0)
+        if (n is not None and (p3[1] - p3[0]).cross(p3[2] - p3[0]).dot(n) < 0) or (int(arg["--twin"]) >= 2 and (wd[t[i]] >= 0).any()): tw.append(i)      # --twin 2: every triangle of the weld's strip as well (a coarse tier, whose edge stands off his surface)
+    if tw: t = np.r_[t, t[tw][:, ::-1]]; uv = np.r_[uv, uv[tw][:, ::-1]]; labA = np.r_[labA, labA[tw]]; twins = len(tw)
+    low["twinsAddedForTrianglesAgainstHisSurface"] = twins; low["trianglesWithTheTwins"] = int(len(t))
 said = dict(tool="ear_reduce.py", welded=welded, pointsWelded=int((wd >= 0).sum()), splitAtYMm=(round(SPLIT * 1000, 1) if SPLIT == SPLIT else None), his=hi, trianglesFillingTheRimsSmallLoops=filled, edgesOnTheRimBeforeAndAfterEvening=[n0, n1], leastEdgeMm=LEAST * 1000, asked=TARGET, unwrapping=how, low=low)
-np.savez(arg["--out"], co=np.c_[c[:, 0], c[:, 2], -c[:, 1]].astype(np.float64) * 1000.0, tri=t, uvc=uv, chart=np.array(lab, np.int8), weld=wd, weldNo=wno, said=json.dumps(said)); print("SAID", json.dumps(said), flush=True)
+np.savez(arg["--out"], co=np.c_[c[:, 0], c[:, 2], -c[:, 1]].astype(np.float64) * 1000.0, tri=t, uvc=uv, chart=labA, weld=wd, weldNo=wno, said=json.dumps(said)); print("SAID", json.dumps(said), flush=True)

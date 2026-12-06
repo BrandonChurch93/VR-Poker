@@ -16,7 +16,7 @@ The tile is a rectangle of texels free in the head's own picture (so the piece c
   their nearest drawn texel.
 A point welded by ear_reduce.py (--head) is not turned under and takes the head's own normal at its point.
 Writes <out>/<name>_ears.<tier>.npz (co in the head's metres, no, uv in the tile with v down, tri, side, chart, under; rim; weld: the head's point a point stands on, -1 none), .colour.png, .normal.png (RGBA, alpha 255
-where drawn or padded), .glb (one mesh `ears`, one material <name>_clay_ear with the two pictures as PNG), and .json (what was measured).
+where drawn or padded), .rough.png (his third picture, image1.jpg, read the same way: green his roughness, blue his metal), .glb (one mesh `ears`, one material <name>_clay_ear with the two pictures as PNG), and .json (what was measured).
 """
 import argparse, json, os, sys, io, hashlib
 import numpy as np
@@ -63,7 +63,7 @@ def main():
         if (weld >= 0).any(): depth[weld >= 0] = 0.0; no[weld >= 0] = L['weldNo'][weld >= 0]    # a welded point is the head's own: its place and its normal
         co1 = co - no * depth[:, None]; d1, _, _ = S.closest(co1)
         # the rim's points
-        e = np.sort(np.r_[tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]], axis=1); ue, cnt = np.unique(e, axis=0, return_counts=True); rim = np.unique(ue[cnt == 1])
+        tu_ = tri[np.unique(np.sort(tri, 1), axis=0, return_index=True)[1]]; e = np.sort(np.r_[tu_[:, [0, 1]], tu_[:, [1, 2]], tu_[:, [2, 0]]], axis=1); ue, cnt = np.unique(e, axis=0, return_counts=True); rim = np.unique(ue[cnt == 1])
         ar = 0.5 * np.linalg.norm(np.cross(co1[tri[:, 1]] - co1[tri[:, 0]], co1[tri[:, 2]] - co1[tri[:, 0]]), axis=1)
         e1 = uvc[:, 1] - uvc[:, 0]; e2 = uvc[:, 2] - uvc[:, 0]; a2 = 0.5 * np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0])
         sides.append(dict(nm=nm, S=S, hco=hco, htri=htri, hno=hno, huv=C['uvc'].astype(np.float64), co0=co, co=co1, no=no, tri=tri, uvc=uvc, chart=chart, depth=depth, rim=rim, area=ar, a2=a2, core=core, weld=weld))
@@ -98,8 +98,8 @@ def main():
         said['charts'].append(dict(side=sides[c['side']]['nm'], chart=['outer', 'back', 'outer, lower half'][c['k']], triangles=int(c['m'].sum()), turnedDeg=float(ang), boxMm=[round(float(w), 1), round(float(h), 1)], atPx=[int(x), a.pad], sizePx=[int(np.ceil(w * den)), int(np.ceil(h * den))]))
     # ---- the texels
     his_c = np.asarray(Image.open(os.path.join(a.his, 'image0.jpg')).convert('RGB'), np.float32) / 255.0; his_c = np.where(his_c <= 0.04045, his_c / 12.92, ((his_c + 0.055) / 1.055) ** 2.4)
-    his_n = np.asarray(Image.open(os.path.join(a.his, 'image2.png')).convert('RGB'), np.float32) / 255.0 * 2 - 1; his_r = np.asarray(Image.open(os.path.join(a.his, 'image1.jpg')).convert('RGB'), np.float32)[:, :, 1:2] / 255.0
-    O = a.over; acc_c = np.zeros((TH, TW, 3)); acc_n = np.zeros((TH, TW, 3)); acc_w = np.zeros((TH, TW)); acc_r = np.zeros((TH, TW)); lean = []; behind = 0; nsamp = 0
+    his_n = np.asarray(Image.open(os.path.join(a.his, 'image2.png')).convert('RGB'), np.float32) / 255.0 * 2 - 1; his_r = np.asarray(Image.open(os.path.join(a.his, 'image1.jpg')).convert('RGB'), np.float32) / 255.0
+    O = a.over; acc_c = np.zeros((TH, TW, 3)); acc_n = np.zeros((TH, TW, 3)); acc_w = np.zeros((TH, TW)); acc_r = np.zeros((TH, TW, 3)); lean = []; behind = 0; nsamp = 0
     for si, s in enumerate(sides):
         px, py, tt, bb = [], [], [], []
         for ti in range(len(s['tri'])):
@@ -117,21 +117,22 @@ def main():
         d00 = (v0 * v0).sum(1); d01 = (v0 * v1).sum(1); d11 = (v1 * v1).sum(1); d20 = (v2 * v0).sum(1); d21 = (v2 * v1).sum(1); dn = np.maximum(d00 * d11 - d01 * d01, 1e-30)
         hv = (d11 * d20 - d01 * d21) / dn; hw = (d00 * d21 - d01 * d20) / dn; hu = 1 - hv - hw; hb = np.c_[hu, hv, hw]
         huv = (s['huv'][tq] * hb[:, :, None]).sum(1); Nh = (s['hno'][ht] * hb[:, :, None]).sum(1); Nh /= np.maximum(np.linalg.norm(Nh, axis=1, keepdims=True), 1e-12)
-        col = bilinear(his_c, huv[:, 0], huv[:, 1]); mh = bilinear(his_n, huv[:, 0], huv[:, 1]); mh /= np.maximum(np.linalg.norm(mh, axis=1, keepdims=True), 1e-12); rr = bilinear(his_r, huv[:, 0], huv[:, 1])[:, 0]
+        col = bilinear(his_c, huv[:, 0], huv[:, 1]); mh = bilinear(his_n, huv[:, 0], huv[:, 1]); mh /= np.maximum(np.linalg.norm(mh, axis=1, keepdims=True), 1e-12); rr = bilinear(his_r, huv[:, 0], huv[:, 1])
         Th, Bh = frame(A, B_, Cc, s['huv'][tq][:, 0], s['huv'][tq][:, 1], s['huv'][tq][:, 2], Nh); nw = Th * mh[:, 0:1] + Bh * mh[:, 1:2] + Nh * mh[:, 2:3]; nw /= np.maximum(np.linalg.norm(nw, axis=1, keepdims=True), 1e-12)
         Tl, Bl = frame(s['co'][tri[:, 0]], s['co'][tri[:, 1]], s['co'][tri[:, 2]], s['uv'][tt][:, 0], s['uv'][tt][:, 1], s['uv'][tt][:, 2], Nl)
         Mx = np.stack([Tl, Bl, Nl], axis=2); ml = np.linalg.solve(Mx, nw[:, :, None])[:, :, 0]; ml /= np.maximum(np.linalg.norm(ml, axis=1, keepdims=True), 1e-12)
         behind += int((ml[:, 2] <= 0.05).sum()); ml[:, 2] = np.maximum(ml[:, 2], 0.05); ml /= np.linalg.norm(ml, axis=1, keepdims=True); lean.append(np.degrees(np.arccos(np.clip(ml[:, 2], -1, 1)))); nsamp += len(ml)
         ix = (px / O).astype(int); iy = (py / O).astype(int); np.add.at(acc_c, (iy, ix), col); np.add.at(acc_n, (iy, ix), ml); np.add.at(acc_w, (iy, ix), 1.0); np.add.at(acc_r, (iy, ix), rr)
         said['sides'][s['nm']]['placesRead'] = int(len(ml)); said['sides'][s['nm']]['placesToHisSurfaceMm_mean_most'] = [round(float(dq.mean()), 3), round(float(dq.max()), 3)]
-        said['sides'][s['nm']]['hisRoughnessThere_mean'] = round(float(rr.mean()), 3); said['sides'][s['nm']]['hisNormalPictureLeansFromHisSurface_deg_mean_p99'] = [round(float(np.degrees(np.arccos(np.clip(mh[:, 2], -1, 1))).mean()), 2), round(float(np.percentile(np.degrees(np.arccos(np.clip(mh[:, 2], -1, 1))), 99)), 2)]
+        said['sides'][s['nm']]['hisRoughnessThere_mean'] = round(float(rr[:, 1].mean()), 3); said['sides'][s['nm']]['hisNormalPictureLeansFromHisSurface_deg_mean_p99'] = [round(float(np.degrees(np.arccos(np.clip(mh[:, 2], -1, 1))).mean()), 2), round(float(np.percentile(np.degrees(np.arccos(np.clip(mh[:, 2], -1, 1))), 99)), 2)]
     drawn = acc_w > 0; c = acc_c / np.maximum(acc_w, 1)[:, :, None]; n = acc_n / np.maximum(np.linalg.norm(acc_n, axis=2, keepdims=True), 1e-12); n[~drawn] = (0, 0, 1)
     dist, (iy, ix) = ndimage.distance_transform_edt(~drawn, return_indices=True); padm = (dist <= a.pad); c = c[iy, ix]; n = n[iy, ix]; alpha = (padm * 255).astype(np.uint8)
     c8 = np.clip(np.round(np.where(c <= 0.0031308, c * 12.92, 1.055 * np.maximum(c, 0) ** (1 / 2.4) - 0.055) * 255), 0, 255).astype(np.uint8); n8 = np.clip(np.round((n * 0.5 + 0.5) * 255), 0, 255).astype(np.uint8)
     c8[~padm] = 0; n8[~padm] = (128, 128, 255); stem = os.path.join(a.out, '%s_ears.%s' % (a.name, a.tier))
+    r8 = np.clip(np.round((acc_r / np.maximum(acc_w, 1)[:, :, None])[iy, ix] * 255), 0, 255).astype(np.uint8); r8[~padm] = 0; Image.fromarray(np.dstack([r8, alpha])).save(stem + '.rough.png', optimize=True)
     Image.fromarray(np.dstack([c8, alpha])).save(stem + '.colour.png', optimize=True); Image.fromarray(np.dstack([n8, alpha])).save(stem + '.normal.png', optimize=True)
     lean = np.concatenate(lean); said['texels'] = dict(drawn=int(drawn.sum()), padded=int(padm.sum() - drawn.sum()), placesRead=nsamp, placesWhoseNormalStoodBehindThePiece=behind, theWrittenNormalLeansFromThePiece_deg_mean_p99_most=[round(float(lean.mean()), 2), round(float(np.percentile(lean, 99)), 2), round(float(lean.max()), 2)],
-                          hisRoughnessOnTheEars_mean=round(float(acc_r[drawn].sum() / acc_w[drawn].sum()), 3), theHeadsOwnRoughnessFactor=a.roughness)
+                          hisRoughnessOnTheEars_mean=round(float(acc_r[drawn][:, 1].sum() / acc_w[drawn].sum()), 3), hisThirdPictureOnTheEars_meanOfEachChannel=[round(float(acc_r[drawn][:, k].sum() / acc_w[drawn].sum()), 3) for k in range(3)], theHeadsOwnRoughnessFactor=a.roughness)
     # ---- one point for each (place, unwrapping) pair, both ears in one list
     Ps, Ns, UVs, Ts, side, ch, und, rims, wds = [], [], [], [], [], [], [], [], []; base = 0
     for si, s in enumerate(sides):

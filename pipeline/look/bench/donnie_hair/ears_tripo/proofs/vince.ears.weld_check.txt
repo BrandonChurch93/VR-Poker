@@ -1,0 +1,12 @@
+film hisLeft tris 1476 against 4 of which strip 4 | strip tris 77 strip mid to his mm mean/max 0.169 1.062 | points mean/p95/max 0.089 0.181 3.199 welded pts to his 0.403 3.199
+  strip against: mid [[98.0, -80.0, -110.0], [97.0, -79.0, -108.0], [80.0, -86.0, -122.0], [79.0, -85.0, -129.0]] area [8.31, 5.46, 18.72, 18.0]
+  strip dot min/mean -0.85 0.83 strip area 296.9 strip tris under 0.2 mm2 0
+film hisRight tris 1473 against 5 of which strip 4 | strip tris 73 strip mid to his mm mean/max 0.292 2.665 | points mean/p95/max 0.081 0.179 2.32 welded pts to his 0.219 2.32
+  strip against: mid [[-112.0, -30.0, -104.0], [-111.0, -31.0, -102.0], [-110.0, -32.0, -101.0], [-93.0, -79.0, -106.0]] area [9.92, 6.35, 3.66, 2.14]
+  strip dot min/mean -0.97 0.83 strip area 378.5 strip tris under 0.2 mm2 0
+rough hisLeft tris 543 against 60 of which strip 58 | strip tris 116 strip mid to his mm mean/max 0.83 5.306 | points mean/p95/max 0.331 1.269 5.344 welded pts to his 1.236 5.344
+  strip against: mid [[123.0, 4.0, -115.0], [113.0, -19.0, -103.0], [111.0, -25.0, -99.0], [109.0, -70.0, -104.0], [94.0, -78.0, -108.0], [93.0, -58.0, -142.0], [81.0, -84.0, -134.0], [123.0, 3.0, -115.0], [122.0, 2.0, -115.0], [120.0, 0.0, -114.0], [119.0, -3.0, -113.0], [117.0, -6.0, -110.0]] area [26.58, 25.33, 14.16, 3.02, 0.78, 120.1, 77.33, 10.66, 7.58, 14.43, 10.86, 12.35]
+  strip dot min/mean -1.0 0.0 strip area 2580.2 strip tris under 0.2 mm2 0
+rough hisRight tris 589 against 83 of which strip 82 | strip tris 164 strip mid to his mm mean/max 0.874 3.865 | points mean/p95/max 0.353 1.886 3.48 welded pts to his 1.139 3.48
+  strip against: mid [[-112.0, -34.0, -103.0], [-110.0, -36.0, -102.0], [-111.0, -33.0, -98.0], [-111.0, -34.0, -102.0], [-111.0, -35.0, -108.0], [-111.0, -26.0, -108.0], [-116.0, -10.0, -112.0], [-116.0, -10.0, -113.0], [-120.0, -4.0, -113.0], [-117.0, -11.0, -112.0], [-123.0, 3.0, -112.0], [-117.0, -12.0, -115.0]] area [11.34, 0.0, 2.42, 18.4, 12.84, 8.78, 1.94, 0.56, 17.25, 6.26, 29.88, 9.37]
+  strip dot min/mean -1.0 0.0 strip area 2672.5 strip tris under 0.2 mm2 4

@@ -1,0 +1,52 @@
+{
+ "tool": "ear_seat.py",
+ "drawn": "vince-head.rough.ears.bound.glb",
+ "drawnSha256": "40ed368f4b2d8488e8fadf81ecd375780c38db2b3d51d0f2fc07878cd2c2caa2",
+ "key": "vince.rough",
+ "his": false,
+ "mirror": false,
+ "engine": "CYCLES",
+ "samples": 48,
+ "blender": "5.3.0",
+ "light": {
+  "sky": 1.0,
+  "skyColour": [
+   1,
+   1,
+   1
+  ],
+  "lamps": 0,
+  "viewTransform": "Standard"
+ },
+ "framePx": [
+  3060,
+  3600
+ ],
+ "stills": {
+  "side": {
+   "file": "rough.piece.earL.side.png",
+   "headsTurnInTheRoomDeg": {
+    "yawToHisLeft": 0.0,
+    "pitchDown": 0.0
+   },
+   "cameraFromTheHeadsCentreInTheHeadsOwnAxesM": [
+    1.244,
+    -0.05,
+    0.0
+   ],
+   "seatM": [
+    1.244,
+    -0.05,
+    0.0
+   ],
+   "distanceM": 1.245,
+   "times": 6,
+   "border": [
+    0.63203,
+    0.9268,
+    0.32389,
+    0.63833
+   ]
+  }
+ }
+}

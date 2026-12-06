@@ -14,6 +14,7 @@ def acc(J, B, i):
         idx = np.frombuffer(bytes(B), np.dtype(CT[s['indices']['componentType']]), s['count'], vi.get('byteOffset', 0) + s['indices'].get('byteOffset', 0)).astype(np.int64)
         val = np.frombuffer(bytes(B), dt, s['count'] * n, vv.get('byteOffset', 0) + s['values'].get('byteOffset', 0)).reshape(-1, n)
         base[idx] = val; return base
+    if 'bufferView' not in a: return np.zeros((a['count'], n), dt)      # an accessor with no view and no sparse part is all zeros
     v = J['bufferViews'][a['bufferView']]
     off = v.get('byteOffset', 0) + a.get('byteOffset', 0); st = v.get('byteStride', 0)
     if st and st != dt.itemsize * n:
@@ -34,7 +35,9 @@ def save(path, J, B):
     js = json.dumps(J, separators=(',', ':')).encode(); js += b' ' * ((-len(js)) % 4)
     open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(B)) + struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(B), 0x004E4942) + B)
 def mesh(J, B, name):
-    mi = next(i for i, m in enumerate(J['meshes']) if m['name'] == name); pr = J['meshes'][mi]['primitives'][0]
+    mi = next((i for i, m in enumerate(J['meshes']) if m['name'] == name), None)
+    if mi is None: mi = next(i for i, m in enumerate(J['meshes']) if m['name'].startswith(name + '.'))    # Blender's `head.001`
+    pr = J['meshes'][mi]['primitives'][0]
     return mi, pr
 
 def read_mesh(J, B, name):

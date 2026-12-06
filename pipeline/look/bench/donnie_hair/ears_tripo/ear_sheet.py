@@ -1,6 +1,6 @@
 """The sheets of B1184 (3) from the stills of ear_seat.py. Labels only; grey 150 behind every still (the stills are drawn with a clear ground).
 
-  python3 -B ear_sheet.py --st <folder of stills> --name donnie --out <folder>
+  python3 -B ear_sheet.py --st <folder of stills> --name donnie --out <folder> [--turns 'rest=at rest;toPlayer=...;toSal=...']
 
 <name>_ears_sheet.jpg  : for each tier one block: his file | the tier today | the tier with the piece; the head from the seat at rest at 3x, then his left ear
                          and his right ear from the side at 6x.
@@ -22,11 +22,13 @@ def stack(rows):
     W = max(r.width for r in rows); S = Image.new("RGB", (W, sum(r.height for r in rows)), (255, 255, 255)); y = 0
     for r in rows: S.paste(r, (0, y)); y += r.height
     return S
+# --turns: the stills' view names and their labels, `view=label;view=label` (the game's own turns, the faces' owner's numbers); Donnie's are the default
+TURNS = [tuple(x.split("=", 1)) for x in arg.get("--turns", "rest=at rest;toPlayer=turned to the player, +30.09 deg, 0.55 down;toSal=turned to Sal, -29.15 deg, 0.85 down").split(";")]
 rows = []
 for tier in ("film", "rough"):
     col = (("his file", "his"), ("%s today" % tier, "%s.today" % tier), ("%s with the piece" % tier, "%s.piece" % tier))
     rows.append(row([("%s | head from the seat at rest, 3x" % lab, still(t + ".seat.rest")) for lab, t in col]))
     rows.append(row([("%s | his left ear, 6x" % lab, still(t + ".earL.side")) for lab, t in col] + [("%s | his right ear, 6x" % lab, still(t + ".earR.side")) for lab, t in col]))
 S = stack(rows); p = os.path.join(OUT, NAME + "_ears_sheet.jpg"); S.save(p, quality=int(arg.get("--quality", 84))); print(p, S.size, os.path.getsize(p))
-rows = [row([("%s with the piece | from the seat, 3x | %s" % (tier, lab), still("%s.piece.seat.%s" % (tier, v))) for v, lab in (("rest", "at rest"), ("toPlayer", "turned to the player, +30.09 deg, 0.55 down"), ("toSal", "turned to Sal, -29.15 deg, 0.85 down"))]) for tier in ("film", "rough")]
+rows = [row([("%s with the piece | from the seat, 3x | %s" % (tier, lab), still("%s.piece.seat.%s" % (tier, v))) for v, lab in TURNS]) for tier in ("film", "rough")]
 S = stack(rows); p = os.path.join(OUT, NAME + "_ears_turns.jpg"); S.save(p, quality=int(arg.get("--quality", 84))); print(p, S.size, os.path.getsize(p))
