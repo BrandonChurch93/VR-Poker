@@ -713,9 +713,9 @@ const SMILE_MIX_BY_MAN: Record<ManName, Mix> = {
     cheekSquintRight: 0.35,
     eyeSquintLeft: 0.10,
     eyeSquintRight: 0.10,
-    browOuterUpLeft: 0.12,
-    browOuterUpRight: 0.12,
-    browInnerUp: 0.08,
+    browOuterUpLeft: 0.30,
+    browOuterUpRight: 0.30,
+    browInnerUp: 0.20,
   },
   Vince: {
     mouthSmileLeft: 0.65,
