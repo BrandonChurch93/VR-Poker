@@ -211,8 +211,9 @@ describe("what the shop holds is given back by the game itself at the night's en
       "1865 out_of_money",
       "1865 keys_offered",
       "3065 keys_kept",
-      "3315 night_ended kept_keys playerDollars 0 givenBack undefined",
+      "4117 night_ended kept_keys playerDollars 0 givenBack undefined",
     ]);
+    console.log(`MEASURED row A: lines begun from tick 1,865 on: ${a.lines.filter((l) => Number(l.split(" ")[0]) >= 1865).join("; ")}`);
     expect(a.w.shop.bought.map((x) => x.item)).toEqual(["boombox", "camera", "extinguisher", "clippers", "tonic", "lighter"]);
     expect(a.w.shop.bought[5].tick).toBe(1828);
     expect(a.held.filter((h) => h.tick >= 1600)).toEqual([
@@ -258,7 +259,7 @@ describe("what the shop holds is given back by the game itself at the night's en
       "1865 out_of_money",
       "1865 keys_offered",
       "3065 keys_kept",
-      "3699 night_ended kept_keys playerDollars 40 givenBack 40",
+      "4501 night_ended kept_keys playerDollars 40 givenBack 40",
     ]);
     // the head: still to 1,600, then to the last turn at which it sees all eight, out for one tick, and back
     expect(out).toBe(-48);
@@ -283,6 +284,12 @@ describe("what the shop holds is given back by the game itself at the night's en
     expect(k.said).toEqual([]);
     // B1421 (4): "That's it? You're tapped?" (B12.04) is not begun with the 40 back in his hand
     expect(k.tappedWithMoney).toEqual([]);
+    // B1427 (2): Sal's offer of the hand for the keys (B12.05) is begun before half of the keys' 1,200 ticks is gone
+    // (the player out on 1,865), ahead of the waiting lines on the buys; no line being said is cut for it
+    const offer = k.lines.find((l) => / B12\.05 /.test(l));
+    expect(offer, "B12.05 is begun").toBeTruthy();
+    expect(Number((offer as string).split(" ")[0])).toBeLessThan(1865 + 600);
+    console.log(`MEASURED the keys kept with a price held: B12.05 begun ${Number((offer as string).split(" ")[0]) - 1865} ticks after the player is out`);
     console.log(`MEASURED the keys kept with a price held: lines begun from tick 1,865 on: ${k.lines.filter((l) => Number(l.split(" ")[0]) >= 1865).join("; ")}`);
   }, 60_000);
 });
@@ -345,8 +352,8 @@ describe("the keys lost with a price still held (B1403, 3)", () => {
       "1865 out_of_money",
       "1865 keys_offered",
       "1866 keys_staked",
-      "6560 keys_lost",
-      "6971 night_ended lost_keys_hand playerDollars 20 givenBack 20",
+      "6387 keys_lost",
+      "6798 night_ended lost_keys_hand playerDollars 20 givenBack 20",
     ]);
     console.log(`MEASURED the keys lost with a price held: the hands ${took.join("; ")}; his moves ${moves.join("; ")}; the night over in the game's view at ${k.end()}`);
     // the hands: a dart of the first order in the left, a dart of the second in the right from the tick the money was taken
@@ -355,12 +362,12 @@ describe("the keys lost with a price still held (B1403, 3)", () => {
     expect([k.w.hands.left.holds, k.w.hands.right.holds]).toEqual(["bought.4", "bought.5"]);
     // what the shop held: the third order of darts from the tick its price was taken to the night's end, past the
     // guard (1,650 + 1,800) and past the keys lost
-    expect(k.end()).toBe(6680);
+    expect(k.end()).toBe(6507);
     expect(k.held.filter((h) => h.tick >= 1600)).toEqual([
       { tick: 1652, held: [{ uid: "bought.6", item: "darts", stacks: 2 }] },
-      { tick: 6680, held: [] },
+      { tick: 6507, held: [] },
     ]);
-    expect(k.shop.givenBack.map((g) => `${g.uid} ${g.item} ${g.stacks} ${g.dollars} ${g.tick} ${g.phase}`)).toEqual(["bought.6 darts 2 20 6680 waiting"]);
+    expect(k.shop.givenBack.map((g) => `${g.uid} ${g.item} ${g.stacks} ${g.dollars} ${g.tick} ${g.phase}`)).toEqual(["bought.6 darts 2 20 6507 waiting"]);
     // why it waited on: with the head's view left out (the guard's question) the two orders that may go are one
     // thing each (eight things and three coming, less two, is nine over eight), and the two orders of darts are held
     const standing = standingOrders(k.w.things.list as never, null, false);
@@ -371,7 +378,7 @@ describe("the keys lost with a price still held (B1403, 3)", () => {
     expect(k.w.shop.serve).toBeNull();
     expect(k.w.shop.orders).toEqual([]);
     expect(k.shop.buying.queue).toEqual([]);
-    // the card and the game: 0 from 1,652, 20 from 6,680, one number on every tick
+    // the card and the game: 0 from 1,652, 20 from 6,507, one number on every tick
     expect(k.apart).toEqual([]);
     expect(k.w.shop.card.dollars).toBe(20);
     expect(k.w.game.view!.seats.You.dollars).toBe(20);

@@ -318,7 +318,10 @@ const TABLE: TriggerRow[] = [
   row("A12.m02", ["talk.reply"], "Line A12.09 has just been chosen. On the chance the data gives it"),
   // B1421 (4): "That's it? You're tapped?" is wrong by its own words with money in his hand: the moment is not begun
   // when the player's dollars are over 0 on the tick its first line would begin (the keys kept and a price given back).
-  row("B12.m01", ["player.broke"], "The player cannot pay the ante. Not begun when his dollars are over 0 at its first tick", () => ({ startIf: (v) => !((v.playerDollars?.() ?? 0) > 0) })),
+  // B1427 (2): it belongs to the hand itself (kit/11-TALK.md, section 4): it goes ahead of the waiting moments of its
+  // level (the words on buys), so that Sal's offer for the keys (B12.05) is said while the keys can still be put in.
+  // It cuts no line that is being said.
+  row("B12.m01", ["player.broke"], "The player cannot pay the ante. It goes ahead of the other waiting moments of its level. Not begun when his dollars are over 0 at its first tick", () => ({ ahead: true, startIf: (v) => !((v.playerDollars?.() ?? 0) > 0) })),
   row("B12.m02", ["keys.in"], "The player puts the keys past the line"),
   row("B12.m03", ["keys.won"], "The player wins the hand played for the keys"),
   row("B12.m04", ["keys.lost"], "The player loses the hand played for the keys"),
