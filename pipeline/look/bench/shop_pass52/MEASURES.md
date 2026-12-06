@@ -663,3 +663,47 @@ is 11 draws of the frame's 98 on the heads' 668fee15 (MEASURED, reported under B
 - What I propose: step A first as its own commit, read at 0 pixels on the ball's own take and the one-of-each
   take or not pushed; step B only if the lead wants 6 more draws for a bar other than 0 pixels on the labels'
   outlines, and then with the bar's number ruled first. Neither is begun.
+
+## The holding hand's fingers on the house card (B1260, 2): the measure, before any change
+
+Read 02:50 UTC Dec 6 on the two card-in-hand pictures of the scratch merge d9ae8b82 (heads' merge 4 2a4d43b1 +
+888998ea), take `shop.card.in-hand`, tick 230, the left hand holds, the tab is "Bad ideas" (4 columns). Each
+skin-coloured pixel was sent along its ray from the eyes to the card's face (the record's camera and the card's
+pose) and read in the card's units: u from the card's left edge, v up from its lower edge, both 0 to 1.
+
+MEASURED, the highest v the skin reaches, by strips of u:
+
+| u | read lens (card 528 px wide) | eyes lens (card 202 px wide) |
+|---|---|---|
+| 0.45 to 0.50 | 0.075 | under 2 px |
+| 0.55 to 0.60 | 0.250 | 0.255 |
+| 0.60 to 0.65 | 0.260 | 0.263 |
+| 0.65 to 0.70 | 0.207 | 0.203 |
+| 0.70 to 0.75 | 0.188 | 0.188 |
+| 0.75 to 0.80 | 0.163 | 0.158 |
+
+Nothing else of the hand lies on the lower half of the face. 0.263 of the card's 125 mm is 33 mm.
+
+STATED by the hands' unit (7:52 PM MT, its own tool, agent/blender-hands fbcd4cdd,
+pipeline/look/bench/hands_pass30/cardfingers/): the first finger u 0.56 to 0.67 reaches v 0.257 at the read lens and
+0.255 at the eyes; the second u 0.67 to 0.77 reaches v 0.188 at both; a sliver at u 0.46 to 0.49 reaches v 0.08 at
+the read lens only. The two readings differ by 0.008 at most. The hand is not moved, and the fingers' place comes
+from the grip, not from the card's print.
+
+MEASURED by the hands' skeleton played in node (no picture): the hold is the same from tick 180 to tick 570 (the
+middle finger's second joint at u 0.611 v 0.234); it differs while the card is taken up (tick 120: 0.330) and laid
+down (tick 600: 0.181).
+
+MEASURED on the layout as it was at 888998ea: the lower row's tiles are v 0.06 to 0.404; the seventh tile (tonic,
+third column of four) is u 0.508 to 0.7185, its price near v 0.10. So the first finger lies over the seventh tile's
+lower 0.2 of the card's height, price and the picture's lower part.
+
+The two ways the order names: (a) the card's lower edge grown by the fingers' height: the card's size is
+`src/scenes/table/kinds.ts` (house_card 0.19 x 0.125 m) and the grip holds a flat thing by its near edge
+(`src/hands/grips.ts`); neither file is the shop's (B742). (b) the grid moved up inside the same card: all in
+`src/shop/`. (b) is the one being built. What (b) costs, to be measured on the pictures: the tiles are lower than
+they were, so the picture on a tile is smaller; the price keeps its type's size (B1239).
+
+UNKNOWN until drawn: the thing's big view. By the layout the BACK plate is u 0.46 to 0.94, v 0.11 to 0.28, which is
+where the same fingers lie. The order names tiles only; it is to be measured on the "tile", "buy" and "back" frames
+and said in the report.
