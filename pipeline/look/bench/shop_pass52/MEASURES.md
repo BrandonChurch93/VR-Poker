@@ -1555,3 +1555,34 @@ Free disk 3016 MB. Nothing drawn. The heads' hash read against: fbe81c7c (their 
 - STATED by the table's builder, 3:40 AM MT: mayTakeOff is 2120da8d on agent/blender-table, tip 0e2b90f1; it
   answers no to a thing not at rest, on its side, not wholly on the felt, with a thing on it or over its outline,
   or over 0.7469 m from Sal's shoulder; an order of several things loses only the one thing named.
+
+## 3:51 AM MT Dec 6: the ten nights with the table's own mayTakeOff, a first count on a scratch tree
+
+Free disk 2766 MB. Nothing drawn. The heads' hash is not in this count's tree (the table's tip holds main 3cef1fe7).
+
+- A line of the 3:32 AM MT section put right: a name (bought.<n>) given to a second order after the first was sent
+  away unpaid is known and written in the head of capnights.ts (buying.ts, nextOrderUid); it is not UNKNOWN.
+- The wiring, on this machine only: one edit in src/shop/system.ts (the engine takes the table's own mayTakeOff
+  where src/scenes/table has one, else keeps null). tsc 0 on this branch alone with it (no table's function: null as
+  before) and tsc 0 on the scratch merge with the table's 0e2b90f1.
+- MEASURED by capnights.ts without --allow-changes on 60d724bb (this branch's b5ff3706 merged with the table's
+  0e2b90f1 as 815ce483, then the wiring; never pushed; clean tree), `--menu all --to end --head sweep --takeoff
+  none`, list read (703 items), the ten nights each to its end (all ten over; the longest 33,953 ticks):
+  123 orders, 115 served, 8 gone unserved (all 8 with his dollars under the price on that tick), the guard sent
+  away 0, still waiting on the last tick 0. The wait of a served order: median 0 s, nine in ten 9.15 s, longest
+  25.25 s. Longest from a press to that order's end, a night: 2,388, 5,170, 1,945, 2,663, 815, 758, 2,757, 1,166,
+  3,003, 754 ticks; over 5,400: none. Things named for Sal's hand 9 (a night: 1, 5, 0, 1, 0, 0, 2, 0, 0, 0), taken
+  off 9, taken by the player before the touch 0, given up 0; things taken off for an order then not served 0.
+  Orders named to go for room 52, their things 62: within 61 degrees of straight ahead 0 at the naming and 0 on
+  any tick of the leaving; within 70 degrees 0 and 0; the nearest 70.7 (seed 1, a camera, tick 11,870). Most things
+  standing at once 8; most orders in the queue at once 8.
+- What differs from the plan: the count is on a merge with the table's branch only, not with the join's tip, so it
+  is a first count and no proof (B1094, 1). The tool prints "the engine as built, with no mayTakeOff" for this run:
+  that sentence is the tool's and is wrong with the wiring; to be mended. The test's line for 5,400 ticks is not
+  written. Against the stand-in's count at 9552afea (116 orders, 113 served, 3 unserved): 7 orders more, 2 served
+  more, 5 unserved more; why is not read yet.
+- Running, in this order: the cap's line b7175acc with the join's batch (36b1f43f); the wiring 6ff4fa75 (b7175acc
+  plus the edit) merged with the table's 0e2b90f1 (78b779c8; main and fd6285a4 are under it) with the shop's files,
+  talk, the three whole-night files, the table's files and the pinned chains; then the cap's line with fd6285a4
+  (a77c16b3) and the heads' fbe81c7c (e3c067af); then the wiring with the join's batch (129dd75a) and the heads'
+  (91035d5d).
