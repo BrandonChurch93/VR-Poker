@@ -1,0 +1,52 @@
+Vince's head's builder's reader (pipeline/heads/vince/tripo/neck_read.py, agent/head-vince, run without his surface file, so every point of the head's mesh is counted as 'his') on dumps of the page's posed points written by the men's builder's probe; six poses by the game's own bone turn. 'outside' = points of the head lower than the collar's top edge at their sector and not inside its wall.
+
+BEFORE: scratch ccb97850 = heads 27e6db8a + men cb95bda2
+  film  rest         outside   41 | of them under the top at their own angle   41 | furthest   18.86 mm | head triangles through the wall   2 | wall triangles through the head   1 | the head's end under the top 2.0 to 13.5 mm
+  film  left_30      outside   37 | of them under the top at their own angle   37 | furthest   19.19 mm | head triangles through the wall   0 | wall triangles through the head   0 | the head's end under the top 3.0 to 14.5 mm
+  film  right_30     outside   39 | of them under the top at their own angle   39 | furthest   18.38 mm | head triangles through the wall   0 | wall triangles through the head   0 | the head's end under the top 2.5 to 14.0 mm
+  film  chin_up_5    outside   14 | of them under the top at their own angle   13 | furthest  124.11 mm | head triangles through the wall  20 | wall triangles through the head  10 | the head's end under the top -1.5 to 15.0 mm
+  film  chin_down_28 outside  592 | of them under the top at their own angle  586 | furthest  241.38 mm | head triangles through the wall  55 | wall triangles through the head  38 | the head's end under the top -8.0 to 46.0 mm
+  film  chin_down_32 outside  901 | of them under the top at their own angle  898 | furthest  244.38 mm | head triangles through the wall  56 | wall triangles through the head  42 | the head's end under the top -11.0 to 51.0 mm
+  rough rest         outside    8 | of them under the top at their own angle    8 | furthest   16.42 mm | head triangles through the wall   0 | wall triangles through the head   0 | the head's end under the top 3.0 to 13.5 mm
+  rough left_30      outside    9 | of them under the top at their own angle    9 | furthest   18.31 mm | head triangles through the wall   0 | wall triangles through the head   0 | the head's end under the top 3.0 to 14.5 mm
+  rough right_30     outside    7 | of them under the top at their own angle    7 | furthest   17.56 mm | head triangles through the wall   0 | wall triangles through the head   0 | the head's end under the top 2.0 to 14.5 mm
+  rough chin_up_5    outside   12 | of them under the top at their own angle   12 | furthest    3.54 mm | head triangles through the wall  21 | wall triangles through the head   9 | the head's end under the top -1.0 to 14.5 mm
+  rough chin_down_28 outside  274 | of them under the top at their own angle  272 | furthest   81.59 mm | head triangles through the wall  32 | wall triangles through the head  18 | the head's end under the top -8.0 to 46.0 mm
+  rough chin_down_32 outside  345 | of them under the top at their own angle  344 | furthest  127.19 mm | head triangles through the wall  37 | wall triangles through the head  21 | the head's end under the top -11.0 to 51.0 mm
+  my lowest-loop count, film rest: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, film left 30: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, film right 30: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, film chin up 5: outside the collar's outer wall 4 (0.0 to 2.6 mm outside, 0.8 to 2.8 mm under the top there); over the collar's top 1
+  my lowest-loop count, film chin down 28: outside the collar's outer wall 4 (0.2 to 4.8 mm outside, 0.4 to 4.0 mm under the top there); over the collar's top 33
+  my lowest-loop count, film chin down 32: outside the collar's outer wall 4 (2.1 to 5.1 mm outside, 0.2 to 2.1 mm under the top there); over the collar's top 37
+  my lowest-loop count, rough rest: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, rough left 30: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, rough right 30: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, rough chin up 5: outside the collar's outer wall 2 (0.1 to 1.9 mm outside, -71.9 to 2.0 mm under the top there); over the collar's top 1
+  my lowest-loop count, rough chin down 28: outside the collar's outer wall 6 (0.3 to 7.1 mm outside, -24.6 to 4.4 mm under the top there); over the collar's top 27
+  my lowest-loop count, rough chin down 32: outside the collar's outer wall 4 (2.6 to 7.5 mm outside, -24.9 to 2.1 mm under the top there); over the collar's top 30
+AFTER: scratch adcc9a66 = heads 27e6db8a + men a3449807
+  film  rest         outside    0 | of them under the top at their own angle    0 | furthest    0.00 mm | head triangles through the wall  13 | wall triangles through the head   6 | the head's end under the top 1.0 to 13.5 mm
+  film  left_30      outside    0 | of them under the top at their own angle    0 | furthest    0.00 mm | head triangles through the wall  13 | wall triangles through the head   7 | the head's end under the top 2.0 to 13.5 mm
+  film  right_30     outside    0 | of them under the top at their own angle    0 | furthest    0.00 mm | head triangles through the wall  13 | wall triangles through the head   9 | the head's end under the top 1.0 to 13.5 mm
+  film  chin_up_5    outside    2 | of them under the top at their own angle    0 | furthest  145.47 mm | head triangles through the wall  12 | wall triangles through the head   6 | the head's end under the top -11.5 to 12.0 mm
+  film  chin_down_28 outside    2 | of them under the top at their own angle    0 | furthest   59.17 mm | head triangles through the wall  22 | wall triangles through the head  17 | the head's end under the top 5.5 to 10.5 mm
+  film  chin_down_32 outside    1 | of them under the top at their own angle    0 | furthest   80.09 mm | head triangles through the wall  50 | wall triangles through the head  39 | the head's end under the top 6.5 to 10.0 mm
+  rough rest         outside    0 | of them under the top at their own angle    0 | furthest    0.00 mm | head triangles through the wall   0 | wall triangles through the head   0 | the head's end under the top 1.5 to 13.5 mm
+  rough left_30      outside    0 | of them under the top at their own angle    0 | furthest    0.00 mm | head triangles through the wall   0 | wall triangles through the head   0 | the head's end under the top 2.0 to 13.5 mm
+  rough right_30     outside    0 | of them under the top at their own angle    0 | furthest    0.00 mm | head triangles through the wall   0 | wall triangles through the head   0 | the head's end under the top 2.0 to 13.5 mm
+  rough chin_up_5    outside    0 | of them under the top at their own angle    0 | furthest    0.00 mm | head triangles through the wall   0 | wall triangles through the head   0 | the head's end under the top -14.0 to 12.0 mm
+  rough chin_down_28 outside    0 | of them under the top at their own angle    0 | furthest    0.00 mm | head triangles through the wall   9 | wall triangles through the head  33 | the head's end under the top 3.0 to 18.0 mm
+  rough chin_down_32 outside    0 | of them under the top at their own angle    0 | furthest    0.00 mm | head triangles through the wall  17 | wall triangles through the head  63 | the head's end under the top 6.5 to 18.5 mm
+  my lowest-loop count, film rest: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, film left 30: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, film right 30: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, film chin up 5: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, film chin down 28: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, film chin down 32: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, rough rest: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, rough left 30: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, rough right 30: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, rough chin up 5: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, rough chin down 28: outside the collar's outer wall 0; over the collar's top 0
+  my lowest-loop count, rough chin down 32: outside the collar's outer wall 0; over the collar's top 0

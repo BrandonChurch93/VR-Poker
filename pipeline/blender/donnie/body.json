@@ -78,8 +78,27 @@
       "fromZ": 1.312,
       "toZ": 1.362,
       "radiusOutM": 0.092,
-      "thickM": 0.011,
-      "openHalfDeg": 42
+      "thickM": 0.015,
+      "openHalfDeg": 42,
+      "fitToNeck": {
+        "what": "B1440 (2), Dec 6, 2026: the collar's ring fitted to the head's own neck. neckMm is the neck's skin read off the head's files of the heads' merge 17 (94c82264) with the head level: its radius about the ring's middle (z +15.727 mm in the body file) in mm, at 7 heights from the collar's foot to its top, at anglesDeg from his front (the two sides' mean, the lesser of the two tiers, smoothed 1-2-1). The wall stands buryM inside that skin; it dives endTuckM more at the opening's edge, fading over endTuckDeg; round the back (backFromDeg to backFullDeg) it widens to backM, where the head's neck swings to with the head 28 degrees down. radiusOutM is not read while fitToNeck stands. Another head's neck needs this table read again: pipeline/look/bench/men_ring/README.md.",
+        "anglesDeg": [30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180],
+        "neckMm": [
+          [59.5, 58.5, 58.5, 59.5, 61.5, 63.0, 63.5, 64.5, 65.0, 65.5, 66.0],
+          [62.0, 59.5, 58.0, 59.5, 62.0, 63.0, 63.5, 64.5, 65.5, 66.5, 67.0],
+          [65.0, 60.5, 57.5, 58.5, 62.5, 64.5, 65.5, 67.0, 68.0, 69.0, 69.0],
+          [67.5, 62.5, 59.5, 60.5, 65.0, 67.5, 68.5, 71.0, 73.0, 74.0, 74.5],
+          [66.5, 62.5, 60.0, 63.0, 68.5, 71.5, 74.5, 77.5, 79.5, 80.0, 81.0],
+          [70.5, 67.0, 63.0, 65.0, 71.0, 75.5, 79.5, 83.5, 85.5, 86.5, 87.5],
+          [74.5, 71.0, 65.5, 67.0, 73.0, 78.5, 84.0, 89.0, 91.0, 92.0, 93.0]
+        ],
+        "buryM": 0.003,
+        "endTuckM": 0.01,
+        "endTuckDeg": 22,
+        "backM": 0.085,
+        "backFromDeg": 100,
+        "backFullDeg": 150
+      }
     },
     "pockets": {
       "x0": 0.115,

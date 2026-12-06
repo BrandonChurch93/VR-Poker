@@ -7,6 +7,7 @@ Follows Sal's proven actions.py contract:
 """
 import json
 import math
+import os
 import struct
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
@@ -135,6 +136,14 @@ class Solver:
                 for i in (1, 2, 3):
                     self.posed.append(f"{f}_{i}{sd}")
 
+        # A hand told by the carried glass's rim (B1266): its place and turn are solved here from the lips' point
+        # the holds' reader measured on the built head, never from a written number.
+        self.rim = {}
+        for name, spec in self.A["poses"].items():
+            for sd in ("L", "R"):
+                if "rim" in spec[sd]:
+                    spec[sd].update(self._hand_by_rim(name, sd, spec[sd].pop("rim")))
+
         # Expand grips on each pose
         grips = self.A["grips"]
         self.poses = {}
@@ -155,6 +164,43 @@ class Solver:
                     p[sd]["aim"] = _aim_of(hs["dir"], hs["palm"])
                     p[sd]["aim_w"] = 1.0
             self.poses[name] = p
+
+    def _hand_by_rim(self, name, sd, rim):
+        """The hand's `at`, `dir`, `palm` that carry the glass's rim's lowest point to the lips.
+
+        The glass goes stiff with the hand from the pose `grab`, where it stands upright with its middle at
+        `glassRestM` (his build frame: x his left, -y forward, z up). At the lips it is turned about its own axis by
+        `spinDeg` (counter-clockwise seen from above) and then tipped toward him by `tiltDeg`; the rim's lowest point
+        is then set on `lipsM` of the sip `lips`, read for this build's level from the file `--lips` names
+        (src/scenes/men/lips.measured.json, made by `npm run men:holds`).
+        """
+        path = self.G["OPT"].get("lips")
+        if not path or not os.path.exists(path):
+            raise RuntimeError(f"pose {name}: its hand is told by the rim and needs --lips=<src/scenes/men/lips.measured.json>; make it with `npm run men:holds`")
+        level = self.G["LEVEL"]
+        row = json.load(open(path))["Donnie"][level]["sips"][rim["lips"]]
+        lips = np.array(row["lipsM"], float)
+        grab = self.A["poses"][rim["grab"]][sd]
+        rest = np.array(rim["glassRestM"], float)
+        radius, half = float(rim["rimRadiusM"]), float(rim["halfHeightM"])
+        t, sp = math.radians(float(rim["tiltDeg"])), math.radians(float(rim["spinDeg"]))
+        turn = Matrix.Rotation(-t, 3, "X") @ Matrix.Rotation(sp, 3, "Z")
+        axis = np.array([0.0, math.sin(t), math.cos(t)])
+        low = radius * np.array([0.0, math.cos(t), -math.sin(t)])  # from the rim's middle to its lowest point
+        middle = lips - low - axis * half
+        rot = lambda v: np.array(turn @ Vector([float(x) for x in v]), float)
+        y = _unit(grab["dir"])
+        z = np.asarray(grab["palm"], float)
+        z = _unit(z - y * float(np.dot(z, y)))
+        at = middle + rot(np.asarray(grab["at"], float) - rest)
+        out = {
+            "at": [round(float(x), 5) for x in at],
+            "dir": [round(float(x), 5) for x in rot(y)],
+            "palm": [round(float(x), 5) for x in rot(z)],
+        }
+        self.rim[name] = {"hand": sd, "level": level, "lipsM": [float(x) for x in lips], "tiltDeg": float(rim["tiltDeg"]),
+                          "spinDeg": float(rim["spinDeg"]), "glassMiddleM": [round(float(x), 5) for x in middle], **out}
+        return out
 
     def solve_pose(self, p):
         """Return dict bone_name -> local basis Quaternion (relative to rest pose)."""
@@ -387,6 +433,8 @@ def run(G, actions_path):
         "names": [p["id"] for p in perfs],
         "posedBones": len(solver.posed),
     }
+    if solver.rim:
+        G["REC"]["actions"]["byRim"] = solver.rim
     return solver
 
 

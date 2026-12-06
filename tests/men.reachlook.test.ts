@@ -1,0 +1,159 @@
+// The lead's B1586 (1): the reach takes the way's start with the look's yaw as it stood before the action's first
+// step. A man who looks far to a side has his shoulders turned with the look (src/faces/live.ts, the shoulders'
+// share past 30 degrees); when a push begins on the tick his look goes to the pot, the shoulders ease back over
+// the way in. The way's start is the wrist of the step before the action's first: drawn with THIS drawing's yaw it
+// moved with every step of the ease, and the wrist's steps were not the way's even step (MEASURED at seed 1987
+// tick 61600 on e099d8e3: Vince's ante, 2.03 degrees of yaw at the first step, the step 72.8 mm against the even
+// step 70.5 mm + 2 mm).
+//
+// A unit row, no night walked past its first antes: the first ante of each man on seed 2 (list read), drawn from
+// the tick before it to the clip's first touch with his look set here: before the ante he has looked for 10
+// seconds at a point 50 degrees to his side (his shoulders stand 7 degrees round with it; at 75 degrees and 16 the arm falls short of the touch on the far side, which is the arm's length and not this rule); on the ante's first tick the look goes to where the night has it,
+// from that point. The bar is tests/men.reach.test.ts's own and is not moved: every wrist step of the way in at
+// most the larger of 60 mm and the way's even step + 2 mm. And the rule itself, read from what the reach returns
+// (`Reached.from`): on every paced drawing the way's start stands within 2 mm of the wrist drawn on the tick
+// before the action, the breath's rise since that tick taken off (the start takes each drawing's own rise).
+//
+// THE ACTION'S FIRST TICK (MEASURED Dec 6 after the yaw's mend left tests/men.reach.test.ts failing by the same
+// 0.33 mm): his stacks are stamped by the table on the tick after the action begins, so on the first tick the
+// reach found no stack and the arm was the clip's own going-over: Vince's wrist went 38.8 mm toward it and on the
+// next tick 72.8 mm from there to the way's first share (even step 70.5 mm). The reach now holds the wrist where
+// it was on that one tick; asserted here: the wrist's step on the action's first tick at most 2 mm.
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { PUSH_STEPS } from "../src/scenes/men/reach";
+import { frameOf, plainSeatedHead } from "../src/scenes/sal/puppet/pose";
+import { readTheList } from "../src/sound/testing/listread";
+import { MEN, seatMen, type Man } from "./men.reach.helpers";
+
+const DEG = 180 / Math.PI;
+const BAR_M = 0.06;
+const SIDE_DEGREES = 50;
+/** The way's start against the wrist drawn on the tick before: the 2 mm of tests/men.reach.test.ts's bar. */
+const START_M = 0.002;
+
+interface Way {
+  side: number;
+  /** The wrist on the tick before the action, then on every tick to the clip's first touch. */
+  wrists: THREE.Vector3[];
+  /** The clip's drawn step of each tick after the first wrist. */
+  on: number[];
+  /** How far the way's start (the reach's `from`) stands from the first wrist, on every paced drawing, metres. */
+  startOff: number[];
+  /** The breath's rise of the tick before, metres (the way's start takes this drawing's rise: the chest lifts both). */
+  breathBefore: number;
+  /** The wrist's step on the action's first tick (his stacks are not stamped yet), the breath's rise since the tick before taken off, metres. */
+  firstTickM: number;
+  /** The look's shoulders' yaw on the tick before, and on the action's first tick, radians. */
+  yawBefore: number;
+  yawFirst: number;
+  clip: string;
+  since: number;
+}
+
+type Slice = Record<string, unknown> & { action: string; actionSince: number; lookPoint: number[] };
+type Shown = { now: { name: string; step: number; as: string }; drawn: { name: string; step: number }; face: { shoulders: { yaw: number } } | null; reached: { from?: readonly [number, number, number] } | null; breathM: number };
+
+const sidePoint = (who: Man, side: number): number[] => {
+  const fr = frameOf(who, config);
+  const eyes = plainSeatedHead(who, config);
+  const a = (side * SIDE_DEGREES) / DEG;
+  const out = 2;
+  return [eyes[0] + (fr.f[0] * Math.cos(a) + fr.r[0] * Math.sin(a)) * out, eyes[1], eyes[2] + (fr.f[2] * Math.cos(a) + fr.r[2] * Math.sin(a)) * out];
+};
+
+describe("the reach's way in begins where the hand was, with the look's yaw of the step before (B1586 (1))", () => {
+  it("each man's first ante on seed 2, come into from a look 50 degrees to either side: the way's start stands, the first tick holds, every wrist step at most the larger of 60 mm and the even step + 2 mm", { timeout: 120_000 }, async () => {
+    const seated = await seatMen("rough");
+    seated.enter();
+    await readTheList();
+    const night = startNight({ preset: "night.first" as never, seed: 2, mode: "capture", autoplay: true });
+    const world = (): World => night.engine.world as World;
+    const wristOf = Object.fromEntries(MEN.map((m) => [m, seated.men[m].bones.find((o) => o.name === "hand_R")!])) as Record<Man, THREE.Object3D>;
+    const sliceWas: Record<Man, Slice | null> = { Vince: null, Donnie: null };
+    const open: Record<Man, Way[] | null> = { Vince: null, Donnie: null };
+    const done: Record<Man, Way[] | null> = { Vince: null, Donnie: null };
+    const v = new THREE.Vector3();
+    for (let n = 0; n < 6000 && !(done.Vince && done.Donnie); n++) {
+      night.engine.step(1);
+      const w = world();
+      for (const who of MEN) {
+        const before = sliceWas[who];
+        const s = structuredClone((w.men as unknown as Record<string, Slice>)[who]!);
+        sliceWas[who] = s;
+        if (done[who]) continue;
+        const man = seated.men[who];
+        if (!open[who]) {
+          if (s.action !== "ante" || s.actionSince !== w.tick || !before) continue;
+          open[who] = [-1, 1].map((side) => {
+            const p = sidePoint(who, side);
+            const then = { ...before, lookAt: "wander", lookPoint: p, lookFromPoint: p, lookFromEyes: p, lookFromShoulders: p, lookFromStand: null, lookSince: w.tick - 600 };
+            const shown = man.drawAt({ ...w, tick: w.tick - 1, men: { ...w.men, [who]: then } } as World, w.tick - 1) as unknown as Shown;
+            man.root.updateMatrixWorld(true);
+            return { side, wrists: [wristOf[who].getWorldPosition(new THREE.Vector3())], on: [], startOff: [], breathBefore: shown.breathM, firstTickM: -1, yawBefore: shown.face?.shoulders.yaw ?? 0, yawFirst: 0, clip: "", since: w.tick };
+          });
+        }
+        let going = false;
+        for (const way of open[who]!) {
+          const p = sidePoint(who, way.side);
+          const mine = { ...s, lookFromPoint: p, lookFromEyes: p, lookFromShoulders: p, lookFromStand: null, lookSince: way.since };
+          const shown = man.drawAt({ ...w, men: { ...w.men, [who]: mine } } as World, w.tick) as unknown as Shown;
+          const first = shown.now.as === "PLAYS" ? PUSH_STEPS[shown.now.name]?.[0]?.[0] : undefined;
+          if (s.actionSince !== way.since || first === undefined || shown.drawn.step > first) continue;
+          going = true;
+          man.root.updateMatrixWorld(true);
+          way.wrists.push(wristOf[who].getWorldPosition(v).clone());
+          way.on.push(shown.now.step);
+          way.clip = shown.now.name;
+          const from = shown.reached?.from;
+          // The breath's rise is this drawing's (it lifts the chest and both arms along the man's upright): taken off.
+          if (from) way.startOff.push(v.set(from[0], from[1] - (shown.breathM - way.breathBefore), from[2]).distanceTo(way.wrists[0]!));
+          if (w.tick === way.since) {
+            way.yawFirst = shown.face?.shoulders.yaw ?? 0;
+            way.firstTickM = v.set(0, -(shown.breathM - way.breathBefore), 0).add(way.wrists[way.wrists.length - 1]!).distanceTo(way.wrists[0]!);
+          }
+        }
+        if (!going) {
+          done[who] = open[who];
+          open[who] = null;
+        }
+      }
+    }
+    seated.leave();
+    const lines: string[] = [];
+    const rows: { who: Man; way: Way; most: number; even: number }[] = [];
+    for (const who of MEN) {
+      expect(done[who], `${who}: an ante seen on seed 2`).not.toBeNull();
+      for (const way of done[who]!) {
+        const each = way.wrists.slice(1).map((p, i) => p.distanceTo(way.wrists[i]!));
+        const moved = each.filter((d) => d > 1e-6);
+        const length = moved.reduce((a, d) => a + d, 0);
+        const even = length / Math.max(1, new Set(way.on.filter((_, i) => each[i]! > 1e-6)).size);
+        const most = Math.max(0, ...moved);
+        rows.push({ who, way, most, even });
+        lines.push(
+          `${who} ${way.clip} since tick ${way.since}, look from ${way.side < 0 ? "his left" : "his right"} ${SIDE_DEGREES} degrees: shoulders' yaw the tick before ${(way.yawBefore * DEG).toFixed(2)} degrees, on the first tick ${(way.yawFirst * DEG).toFixed(2)}; ` +
+            `wrist steps ${moved.length}, the way ${(length * 1000).toFixed(1)} mm, even step ${(even * 1000).toFixed(1)} mm, longest ${(most * 1000).toFixed(1)} mm, first ${((each[0] ?? 0) * 1000).toFixed(1)} mm; ` +
+            `paced drawings ${way.startOff.length}, the way's start from the wrist of the tick before: at most ${(Math.max(0, ...way.startOff) * 1000).toFixed(2)} mm, on the last ${((way.startOff[way.startOff.length - 1] ?? 0) * 1000).toFixed(2)} mm; the wrist's step on the action's first tick ${(way.firstTickM * 1000).toFixed(2)} mm`,
+        );
+      }
+    }
+    console.log(lines.join("\n"));
+    for (const { who, way, most, even } of rows) {
+      // The row tests a turned start: the shoulders stand turned with the look before the ante.
+      expect(Math.abs(way.yawBefore) * DEG, `${who} side ${way.side}: the shoulders' yaw before the ante, degrees`).toBeGreaterThan(5);
+      expect(way.wrists.length, `${who} side ${way.side}: steps of the way seen`).toBeGreaterThan(2);
+      // The rule itself: the way begins at the wrist of the tick before the action, on every paced drawing.
+      expect(way.startOff.length, `${who} side ${way.side}: paced drawings of the way seen`).toBeGreaterThan(2);
+      expect(Math.max(...way.startOff), `${who} side ${way.side}: how far the way's start stands from the wrist drawn on the tick before the action, metres`).toBeLessThanOrEqual(START_M);
+      // The action's first tick: his stacks are stamped the tick after, so the way's end is not known yet and the
+      // hand is held where it was (before the mend it went 39 mm toward the clip's own pose on Vince, and the step
+      // from there to the way's first share was the way's longest: seed 1987 tick 61601, 72.8 mm).
+      expect(way.firstTickM, `${who} side ${way.side}: the wrist's step on the action's first tick, the breath's rise taken off, metres`).toBeLessThanOrEqual(START_M);
+      expect(most, `${who} side ${way.side}: the longest wrist step of the way in, its even step ${(even * 1000).toFixed(1)} mm`).toBeLessThanOrEqual(Math.max(BAR_M, even + 0.002));
+    }
+  });
+});
