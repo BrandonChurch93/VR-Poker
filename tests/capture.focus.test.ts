@@ -207,4 +207,24 @@ describe("desktop film-tier reading focus (B542 2 & B550 3-4)", () => {
     }
     expect(lensForEyes(world, base).focusM).toBeCloseTo(base.focusM, 4);
   });
+
+  it("B1324 (3): brings a player-held card fan (>= 2 cards in one hand facing eye within 35 deg of gaze) inside film focus", () => {
+    const { world, ctx, inputs } = makeWorld();
+    const base = look.lens;
+    const ticks02s = Math.round(0.2 * ctx.clock.tickHz);
+
+    // 3 cards fanned in player's right hand at ~0.46 m depth and ~28 deg off-centre (as in hand.whole tick 2065).
+    (world.things as unknown as { list: unknown[] }).list = [
+      { id: "card.1", kind: "card", where: "hand", heldBy: "right", owner: "You", p: [0.22, 1.22, 0.26], q: FACE_TO_EYE },
+      { id: "card.2", kind: "card", where: "hand", heldBy: "right", owner: "You", p: [0.24, 1.22, 0.265], q: FACE_TO_EYE },
+      { id: "card.3", kind: "card", where: "hand", heldBy: "right", owner: "You", p: [0.26, 1.22, 0.255], q: FACE_TO_EYE },
+    ];
+    for (let i = 1; i <= ticks02s; i++) {
+      world.tick = i;
+      uiSystem.step(world, inputs, world.tick, ctx);
+    }
+    const lens = lensForEyes(world, base);
+    expect(lens.focusM).toBeGreaterThan(0.42);
+    expect(lens.focusM).toBeLessThan(0.5);
+  });
 });
