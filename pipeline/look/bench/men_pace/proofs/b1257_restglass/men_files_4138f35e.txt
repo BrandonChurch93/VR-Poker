@@ -1,0 +1,10 @@
+Sat Dec  5 21:38:09 MST 2026
+4138f35e8a71a55da3c552ff20b52577945ee141
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+ FAIL   unit  tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+ FAIL   unit  tests/ui.portraits.test.ts > face pictures (B555 (2), B560) > lists every source file drawn from (head and body) with matching sha256 in portraits.json
+ Test Files  2 failed | 34 passed (36)
+      Tests  3 failed | 172 passed | 1 skipped (176)
+EXIT 1
+Sat Dec  5 21:48:33 MST 2026
