@@ -251,10 +251,12 @@ const splitAtClauses = (text: string, width: number, maxLines: number): [number,
 
     // Rank every valid cut in [0..upperIdx]:
     // 1) avoid ending on a forbidden word (or producing a forbidden row end);
-    // 2) prefer . ? ! (rank 3), then , — ; : (rank 2), then before a joining word/preposition (rank 1), else clean word (rank 0);
-    // 3) within the same rank, prefer latest cut (preferring minimal remaining plates when outside last 5 words).
+    // 2) keep the minimal remaining plate count when a clean break achieves it (never inflate 2 plates to 3);
+    // 3) prefer . ? ! (rank 3), then , — ; : (rank 2), then before a joining word/preposition (rank 1), else clean word (rank 0);
+    // 4) within the same rank, prefer latest cut with fewest remaining plates.
     let chosenIdx = upperIdx;
     let bestAllowed = -1; // 1 = no forbidden part/row end, 0 = fallback
+    let bestMinimal = -1; // 1 = remPlates <= bestRemaining, 0 = extra plate
     let bestRank = -1;
     let bestPlates = Infinity;
     for (let k = upperIdx; k >= 0; k--) {
@@ -265,9 +267,8 @@ const splitAtClauses = (text: string, width: number, maxLines: number): [number,
       const partBad = endsWithForbidden(text, start, pos);
       const rowBad = partRows.some(([a, b]) => endsWithForbidden(text, a, b));
       const allowed = !partBad && !rowBad ? 1 : 0;
-      const withinLast5 = upperIdx - k < 5;
       const remPlates = minPlatesLeft(pos);
-      if (allowed === 1 && !withinLast5 && remPlates > bestRemaining && bestAllowed === 1 && bestRank >= 0) continue;
+      const minimal = remPlates <= bestRemaining ? 1 : 0;
       const wordStart = k === 0 ? start : cuts[k - 1] + 1;
       const word = text.slice(wordStart, pos);
       const pRank = punctRankOf(word);
@@ -275,14 +276,17 @@ const splitAtClauses = (text: string, width: number, maxLines: number): [number,
       if (
         allowed > bestAllowed ||
         (allowed === bestAllowed &&
-          (rank > bestRank ||
-            (rank === bestRank && remPlates < bestPlates)))
+          (minimal > bestMinimal ||
+            (minimal === bestMinimal &&
+              (rank > bestRank ||
+                (rank === bestRank && remPlates < bestPlates)))))
       ) {
         bestAllowed = allowed;
+        bestMinimal = minimal;
         bestRank = rank;
         bestPlates = remPlates;
         chosenIdx = k;
-        if (bestAllowed === 1 && bestRank === 3 && remPlates <= bestRemaining) break;
+        if (bestAllowed === 1 && bestMinimal === 1 && bestRank === 3) break;
       }
     }
 
