@@ -256,3 +256,60 @@ describe("Donnie's rough head's shapes (B1605 (4), B1646 (2))", () => {
     expect(withNormals).toEqual([]);
   });
 });
+
+// THE EYES' DISCS (the lead's order B1646 (5)): the disc at F3's Lab with a pupil. Read on the file alone: each eyeball's own points and their
+// colours (COLOR_0, linear). The ball's axis runs from its middle to the point furthest from it (the top of the bulge). Within 18 degrees of the
+// axis: the points within 6 degrees are the pupil and each has a luma under 0.006; the lightest points (those over half the lightest's luma) are
+// the iris, at least 12 of them, and their mean colour as it stands in the file (no light's sheen, D65) is within 3 on each of L, a and b of the
+// mean of F3's two discs as iris_lab.py read them on a copy of the sheet (24.58, 14.09, 7.96 and 24.11, 11.15, 5.17; the report is in
+// pipeline/look/bench/donnie_head_tripo/iris/). What a light makes of that colour on the page is not read here.
+const F3_IRIS_LAB = [(24.58 + 24.11) / 2, (14.09 + 11.15) / 2, (7.96 + 5.17) / 2];
+const labOf = (rgb) => {
+  const m = [[0.4124564, 0.3575761, 0.1804375], [0.2126729, 0.7151522, 0.072175], [0.0193339, 0.119192, 0.9503041]];
+  const w = [0.95047, 1, 1.08883];
+  const f = m.map((row, i) => (row[0] * rgb[0] + row[1] * rgb[1] + row[2] * rgb[2]) / w[i]).map((x) => (x > 216 / 24389 ? Math.cbrt(x) : ((24389 / 27) * x + 16) / 116));
+  return [116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])];
+};
+const ballOf = (bytes, name) => {
+  const j = gltfOf(bytes);
+  const jsonLen = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+  const bin = bytes.subarray(20 + jsonLen + 8);
+  const view = new DataView(bin.buffer, bin.byteOffset, bin.byteLength);
+  const prim = j.meshes[j.nodes.find((n) => n.name === name).mesh].primitives[0];
+  const at = (i) => { const a = j.accessors[i]; return { a, off: (j.bufferViews[a.bufferView].byteOffset ?? 0) + (a.byteOffset ?? 0) }; };
+  const p = at(prim.attributes.POSITION), c = at(prim.attributes.COLOR_0);
+  if (p.a.componentType !== 5126 || c.a.componentType !== 5123 || c.a.type !== "VEC4") throw new Error(`${name}: positions or colours in a form this test does not read`);
+  const points = [];
+  for (let i = 0; i < p.a.count; i++) {
+    points.push({ at: [0, 1, 2].map((k) => view.getFloat32(p.off + (i * 3 + k) * 4, true)), rgb: [0, 1, 2].map((k) => view.getUint16(c.off + (i * 4 + k) * 2, true) / 65535) });
+  }
+  return points;
+};
+const discOf = (points) => {
+  const len = (v) => Math.hypot(v[0], v[1], v[2]);
+  const top = points.reduce((m, q) => (len(q.at) > len(m.at) ? q : m));
+  const luma = (q) => 0.2126 * q.rgb[0] + 0.7152 * q.rgb[1] + 0.0722 * q.rgb[2];
+  const deg = (q) => (Math.acos(Math.min(1, (q.at[0] * top.at[0] + q.at[1] * top.at[1] + q.at[2] * top.at[2]) / (len(q.at) * len(top.at)))) * 180) / Math.PI;
+  const disc = points.filter((q) => deg(q) < 18);
+  const pupil = disc.filter((q) => deg(q) < 6);
+  const lightest = most(disc.map(luma));
+  const iris = disc.filter((q) => luma(q) > lightest / 2);
+  const mean = [0, 1, 2].map((k) => iris.reduce((s, q) => s + q.rgb[k], 0) / iris.length);
+  return { pupil: pupil.length, pupilsMostLuma: most(pupil.map(luma)), iris: iris.length, irisLab: labOf(mean), irisNearestDeg: Math.min(...iris.map(deg)) };
+};
+
+describe("Donnie's eyes' discs: F3's colour and a pupil (B1646 (5))", () => {
+  for (const tier of ["film", "rough"]) {
+    for (const ball of ["eyeball_L", "eyeball_R"]) {
+      it(`${tier} ${ball}: a dark pupil on the axis and an iris within 3 of F3's L, a and b`, () => {
+        const d = discOf(ballOf(new Uint8Array(readFileSync(`${DIR}/donnie-head.${tier}.glb`)), ball));
+        console.log(`donnie tripo head, ${tier} ${ball}: pupil ${d.pupil} points, most luma ${d.pupilsMostLuma.toFixed(4)}; iris ${d.iris} points from ${d.irisNearestDeg.toFixed(1)} degrees, Lab ${d.irisLab.map((v) => v.toFixed(2)).join(", ")} against F3's ${F3_IRIS_LAB.map((v) => v.toFixed(2)).join(", ")}`);
+        expect(d.pupil).toBeGreaterThanOrEqual(1);
+        expect(d.pupilsMostLuma).toBeLessThan(0.006);
+        expect(d.iris).toBeGreaterThanOrEqual(12);
+        expect(d.irisNearestDeg).toBeGreaterThan(6);
+        for (let k = 0; k < 3; k++) expect(Math.abs(d.irisLab[k] - F3_IRIS_LAB[k]), "Lab"[k]).toBeLessThanOrEqual(3);
+      });
+    }
+  }
+});
