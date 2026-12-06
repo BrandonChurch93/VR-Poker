@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
  "bytes": 3417676,
- "sha256": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a",
+ "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -7635,5 +7635,81 @@
    ]
   },
   "file": "donnie-head.rough.glb"
+ },
+ "eyeRingTimes6": {
+  "tool": "pipeline/heads/donnie/tripo/eye_ring.py",
+  "read": "/tmp/jaw/l1.rough.glb",
+  "readSha256": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a",
+  "times": 6.0,
+  "eyes": {
+   "eyeball_L": {
+    "points": 110,
+    "irisRingDeg": 11.3,
+    "whiteRingDeg": 24.9,
+    "irisWasLinear": [
+     0.078,
+     0.0325,
+     0.03
+    ],
+    "irisWasLab": [
+     24.32,
+     12.55,
+     6.61
+    ],
+    "irisIsLinear": [
+     0.468,
+     0.195,
+     0.18
+    ],
+    "irisIsLab": [
+     57.27,
+     22.81,
+     12.01
+    ],
+    "irisLumaWas": 0.042,
+    "irisLumaIs": 0.252,
+    "pupilPointsKept": 13,
+    "pointsTimesTheFactor": 36,
+    "pointsBetweenIrisAndWhite": 36,
+    "pointsWhoseColourChanged": 60,
+    "mostAnyColourIs": 0.9647
+   },
+   "eyeball_R": {
+    "points": 110,
+    "irisRingDeg": 11.3,
+    "whiteRingDeg": 25.7,
+    "irisWasLinear": [
+     0.078,
+     0.0325,
+     0.03
+    ],
+    "irisWasLab": [
+     24.32,
+     12.55,
+     6.61
+    ],
+    "irisIsLinear": [
+     0.468,
+     0.195,
+     0.18
+    ],
+    "irisIsLab": [
+     57.27,
+     22.81,
+     12.01
+    ],
+    "irisLumaWas": 0.042,
+    "irisLumaIs": 0.252,
+    "pupilPointsKept": 13,
+    "pointsTimesTheFactor": 24,
+    "pointsBetweenIrisAndWhite": 48,
+    "pointsWhoseColourChanged": 60,
+    "mostAnyColourIs": 0.855
+   }
+  },
+  "wrote": "/tmp/jaw/t6.0.rough.glb",
+  "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+  "bytes": 3417676,
+  "bytesWere": 3417676
  }
 }

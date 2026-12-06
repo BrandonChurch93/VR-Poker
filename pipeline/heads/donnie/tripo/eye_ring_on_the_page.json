@@ -8,8 +8,8 @@
  },
  "tiers": {
   "rough": {
-   "headSha256": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a",
-   "stillSha256": "3a4d1e35b2a2862ec16d88d7aa51e7e931049f199f3461846a7b6c4997f90948",
+   "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "stillSha256": "eac0fbb8246210c4d37f24a546486f6ef4e71101cd018f1c2b1f2933740d39a9",
    "checkout": "ff7d6d88ad1f72167afc6246d93afe8d8af14668",
    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
    "camera": {
@@ -26,56 +26,56 @@
     "fovDeg": 6
    },
    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
-   "ringL": 6.1,
+   "ringL": 16.8,
    "ringLab": [
-    6.1,
-    9.5,
-    5.6
+    16.8,
+    19.4,
+    15.6
    ],
    "ringRgb": [
-    34.2,
-    13.8,
-    9.1
-   ],
-   "pupilL": 1.1,
-   "step": 5.0,
-   "ringPx": 2528,
-   "radiusPx": 46.1
-  },
-  "film": {
-   "headSha256": "091e628e9d0c2a7183f78a72559ab5ae2fa5b83bb1a9d9ab4dcd0b6c57c13f92",
-   "stillSha256": "5bcc657cb1225f23556c2eba6746d710cfcfa4eb8fe848596ebf0d6f808c838a",
-   "checkout": "ff7d6d88ad1f72167afc6246d93afe8d8af14668",
-   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-   "camera": {
-    "placeM": [
-     0,
-     1.32,
-     0.85
-    ],
-    "aimM": [
-     0.999,
-     1.255,
-     -0.205
-    ],
-    "fovDeg": 6
-   },
-   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
-   "ringL": 4.4,
-   "ringLab": [
-    4.4,
-    6.1,
-    3.7
-   ],
-   "ringRgb": [
-    27.1,
-    11.0,
-    7.4
+    71.0,
+    28.8,
+    20.1
    ],
    "pupilL": 0.6,
-   "step": 3.8,
-   "ringPx": 2610,
-   "radiusPx": 45.9
+   "step": 16.2,
+   "ringPx": 1676,
+   "radiusPx": 45.6
+  },
+  "film": {
+   "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+   "stillSha256": "1f55a29c48fe438bc2b7809e1acf2bbf6c32411ccf57a784d50ebd5a15c9eabd",
+   "checkout": "ff7d6d88ad1f72167afc6246d93afe8d8af14668",
+   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+   "camera": {
+    "placeM": [
+     0,
+     1.32,
+     0.85
+    ],
+    "aimM": [
+     0.999,
+     1.255,
+     -0.205
+    ],
+    "fovDeg": 6
+   },
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
+   "ringL": 15.7,
+   "ringLab": [
+    15.7,
+    18.7,
+    14.6
+   ],
+   "ringRgb": [
+    67.3,
+    27.1,
+    19.3
+   ],
+   "pupilL": 0.4,
+   "step": 15.3,
+   "ringPx": 1966,
+   "radiusPx": 45.8
   }
  }
 }
