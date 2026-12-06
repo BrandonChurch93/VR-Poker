@@ -511,3 +511,48 @@ describe("Donnie's iris ring on the page, by the light's reader (B1721)", () => 
     });
   }
 });
+
+/**
+ * B1787 (3) (a) and B1803 (4): the round black middle of the eye, read where a player sees it. pupil_row.py writes pupil_on_the_page.json
+ * from stills of the page drawn from the seat at 3x (the upright angle 9.6 degrees): the look held on the player's eyes at the seat with the
+ * page's own eye shapes (ring_still.mjs with the seat's flags), once with the head file and once with pupil_mark.py's marked copy of it
+ * (pupil green, iris blue; a counting copy, never a head file); and the look at the cards as the page shows it at frame 33 with the page's
+ * own eye shapes (seat_pair.mjs --page-eye-look), with the marked copy. The reading must be of this very head file (its sha256).
+ * The bars here are the head's builder's own until the lead rules others: on the look at the player each eye shows pupil and disc apart
+ * (the pupil no less than 0.10 and no more than 0.60 of the marked pixels), the pupil's box no further from round than 0.7 to 1.4 wide
+ * over high, and the step from the pupil to the disc around it by the light's reader no smaller than B1721's 8.5; at the cards each eye
+ * shows pixels of both the pupil and the disc. Neither row says how the eye looks.
+ */
+describe("Donnie's round black middle on the page from the seat (B1787 (3) (a), B1803 (4))", () => {
+  const page = JSON.parse(readFileSync(`${DIR}/pupil_on_the_page.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+    it(`${tier}: at the look held on the player each eye shows a round pupil apart from the disc, a step of at least 8.5 darker, read on this head file`, () => {
+      const r = page.tiers[tier];
+      expect(r, `no reading of the ${tier} head in pupil_on_the_page.json`).toBeTruthy();
+      const eyes = r.look.eyesFromThePicturesLeft;
+      console.log(`donnie tripo head, ${tier}, the look held on the player from the seat at 3x: ${eyes.map((e) => `pupil ${e.pupilPx} px, disc ${e.irisPx} px, share ${e.pupilShareOfTheMarkedPx}, wide over high ${e.pupilWidthOverHeight}, pupil's L ${e.lightsReader.pupilL}, step ${e.lightsReader.step}`).join("; ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
+      expect(r.headSha256).toBe(own());
+      expect(eyes.length).toBe(2);
+      for (const e of eyes) {
+        expect(e.pupilShareOfTheMarkedPx).toBeGreaterThanOrEqual(0.1);
+        expect(e.pupilShareOfTheMarkedPx).toBeLessThanOrEqual(0.6);
+        expect(e.pupilWidthOverHeight).toBeGreaterThanOrEqual(0.7);
+        expect(e.pupilWidthOverHeight).toBeLessThanOrEqual(1.4);
+        expect(e.lightsReader.step).toBeGreaterThanOrEqual(8.5);
+      }
+    });
+    it(`${tier}: at the look at the cards as the page shows it (frame 33) each eye shows both the pupil and the disc, read on this head file`, () => {
+      const r = page.tiers[tier];
+      expect(r, `no reading of the ${tier} head in pupil_on_the_page.json`).toBeTruthy();
+      const eyes = r.cards.eyesFromThePicturesLeft;
+      console.log(`donnie tripo head, ${tier}, the look at the cards at frame 33 from the seat at 3x: ${eyes.map((e) => `pupil ${e.pupilPx} px, disc ${e.irisPx} px`).join("; ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
+      expect(r.headSha256).toBe(own());
+      expect(eyes.length).toBe(2);
+      for (const e of eyes) {
+        expect(e.pupilPx).toBeGreaterThan(0);
+        expect(e.irisPx).toBeGreaterThan(0);
+      }
+    });
+  }
+});
