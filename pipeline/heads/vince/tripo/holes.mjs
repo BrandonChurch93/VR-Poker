@@ -24,7 +24,7 @@ if (one && !a.flag("add")) places.length = 0;
 if (a.flag("only")) { const keep = a.flag("only").split(","); for (let i = places.length - 1; i >= 0; i--) if (!keep.some((k) => places[i][0].includes(k))) places.splice(i, 1); }
 if (one) places.push([one.name, one.place, one]);
 // --place2 --aim2 --fov2 --name2: a second place of one's own in the same run (the eye read nearer, lead's B1230 (5))
-if (a.flag("place2")) { const two = { place: three(a.flag("place2")), aim: three(a.flag("aim2")), fov: Number(a.flag("fov2")), name: a.flag("name2", "two") }; places.push([two.name, two.place, two]); }
+if (a.flag("place2")) { const two = { place: three(a.flag("place2")), aim: three(a.flag("aim2")), fov: Number(a.flag("fov2")), name: a.flag("name2", "two"), follows: a.flag("aim2follows") && a.flag("aim2head") ? three(a.flag("aim2head")) : null }; places.push([two.name, two.place, two]); }
 const { page, close } = await openPage({ width: W, height: H, tier, seed: cfg.seed, query: { preset: "hand.before-draw", lamp: "1" } });
 const rows = [];
 try {
@@ -70,7 +70,7 @@ try {
       const dist = Math.hypot(place[0] - aim[0], place[1] - aim[1], place[2] - aim[2]);
       const fov = o ? o.fov : 2 * Math.atan(HALF / dist) * 180 / Math.PI;
       await page.evaluate(({ place, aim, fov }) => { const c = window.__dbg.g.camera; c.position.set(...place); c.up.set(0, 1, 0); c.lookAt(...aim); c.fov = fov; c.aspect = 1; c.updateProjectionMatrix(); c.updateMatrixWorld(true); }, { place, aim, fov });
-      const r = await page.evaluate(({ face, W, H, probeAt, PUSH, wantNormals, twoAt, litOnly, rest }) => {
+      const r = await page.evaluate(({ face, W, H, probeAt, PUSH, wantNormals, twoAt, litOnly, rest, aimHead }) => {
         const d = window.__dbg, T = d.THREE, g = d.g, R = d.renderer;
         const head = g.scene.getObjectByName("vince_head");
         const meshes = []; head.traverse((o) => { if (o.isMesh) meshes.push(o); });
@@ -142,6 +142,9 @@ try {
           gameTurn = { root: root.name, headYawInTheRoomDeg: +((Math.atan2(f1.x, f1.z) - Math.atan2(f0.x, f0.z)) * 180 / Math.PI).toFixed(2), headTurnDeg: +(2 * Math.acos(Math.min(1, Math.abs(dq.w))) * 180 / Math.PI).toFixed(2) };
         }
         g.scene.updateMatrixWorld(true);
+        // --aim2follows with --aim2head: the second place aims at that point of the head's frame as the head stands in THIS face (turned
+        // or pitched by the game's turn), not as it stood at rest
+        if (aimHead) { const hm = head.getObjectByName("head"); g.camera.lookAt(hm.localToWorld(new T.Vector3(...aimHead))); g.camera.updateMatrixWorld(true); }
         // face.hide "head" or "body": that one not drawn for this face (which mesh draws a thing: lead's B1285 (4))
         const hid = []; const isBody = (o) => o.isSkinnedMesh && o.skeleton && hb && o.skeleton.bones.includes(hb);
         if (face.hide === "head") meshes.forEach((m) => { if (m.visible) { m.visible = false; hid.push(m); } });
@@ -260,7 +263,7 @@ try {
         const probe = (probeAt || []).map(([x, y]) => { const o = ((H - 1 - y) * W + x) * 4; return { x, y, facing: [A[o], A[o + 1], A[o + 2]], facingBackPushed: [A2[o], A2[o + 1], A2[o + 2]], frontsOnlyInScene: [B[o], B[o + 1], B[o + 2]], frontsOnlyHeadAlone: [C[o], C[o + 1], C[o + 2]] }; });
         hid.forEach((o) => { o.visible = true; });
         return { turnedDeg, fromRest, wireUrl, partsUrl, normalsUrl, skinUrl, normalInfo, twoSided, ties, probe, headPx, back, through, back2, through2, near: g.camera.near, far: g.camera.far, by, box: back ? box : null, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null], lit, maskUrl, soloUrl };
-      }, { face, rest: fileRest(tier), litOnly: !!a.flag("litonly"), wantNormals: !!a.flag("normals"), twoAt: a.flag("twosided") ? a.flag("twosided").split(",").map(Number) : null, PUSH: a.flag("push", "1e-6"), W: o ? W : TW, H: o ? H : TH, probeAt: a.flag("probe") ? a.flag("probe").split(";").map((t) => t.split(",").map(Number)) : [] });
+      }, { face, aimHead: o && o.follows ? o.follows : null, rest: fileRest(tier), litOnly: !!a.flag("litonly"), wantNormals: !!a.flag("normals"), twoAt: a.flag("twosided") ? a.flag("twosided").split(",").map(Number) : null, PUSH: a.flag("push", "1e-6"), W: o ? W : TW, H: o ? H : TH, probeAt: a.flag("probe") ? a.flag("probe").split(";").map((t) => t.split(",").map(Number)) : [] });
       const stem = `${tier}.${fname}.${pn}`;
       if (r.litOnly) { writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); if (r.dump) writeFileSync(`${out}/${stem}.dump.json`, JSON.stringify(r.dump)); const row = { gameTurn: r.gameTurn, hide: face.hide || null, litOnly: true, eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), meshes: r.meshes, sides: r.sides, bones: r.bones, turnedDeg: r.turnedDeg, eyesAtRest: !!face.eyesAtRest, ballsFromTheFilesRestDegAsTheGameHeldThem: r.fromRest }; rows.push(row); console.log(JSON.stringify(row)); continue; }
       writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); writeFileSync(`${out}/${stem}.mask.png`, pngOf(r.maskUrl)); writeFileSync(`${out}/${stem}.solo.png`, pngOf(r.soloUrl));
