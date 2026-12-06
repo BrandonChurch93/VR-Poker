@@ -128,5 +128,14 @@
   "gain": 0.6,
   "lower": 0.4
  },
- "trial": "trial D of Dec 6 2026 on Vince's pair 69630091 (agent/head-vince): named to no merge; NOT MET by its own measure: the room-making moves a tooth by 5.6 mm on film and 3.85 mm on rough against 3.0 (the arch is too wide at the back for his cheeks)"
+ "archBackNarrow": {
+  "from": -6,
+  "to": -30,
+  "by": 0.16
+ },
+ "normalsUp": {
+  "1": 40
+ },
+ "normalsUpNote": "B1738 (3), B1773 (4). A turn of the light on the row, not of the teeth: the upper row's normals are turned 40 degrees toward up about the ear-to-ear axis; no point of a tooth moves and no stored colour changes (the two rows' stored colours differ by 2 levels; the dark was in the light). MEASURED on scratch stills of the game over merge 25, C6.21, seat at 3x, head 69630091, rows masked by paint: the lower row's mean lightness less the upper row's, ticks 80 / 92: before the turn rough +58.4 / +56.2 and film (trial D) +59.4 / +55.8; with it rough +6.9 / +6.3 and film -15.2 / -16.1. F2's laughing face (a copy, its pale px read): 9.0. Bar, two-sided: 24.0 each way.",
+ "archBackNarrowNote": "Trial E (B1752 (1)): the room-making's farthest tooth with it: film 1.6 mm (aaWidest), rough 2.35 mm (viseme_O, viseme_U) against 3.0; without it (trial D) 5.6 and 3.85."
 }

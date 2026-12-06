@@ -739,6 +739,29 @@ def main():
     if rk:
         new_shapes = order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck)
         X = newP[n_old:n_old + n_new].astype(float)          # the piece's points as they stand now (normals, colour)
+    # wallsIn (B1773 (3); off unless a fit names it, and a fit without it is left byte for byte as it was). A wall
+    # of the hollow that lies along the line from the seat is drawn by the game's 4 samples a pixel as single
+    # samples in front of the skin: a dotted line on the cheek, though the wall is wholly inside the head (Sal's
+    # rough, the laugh: one triangle of rings 1 and 2 at turns 0.571 and 0.643, about 84 degrees from the view,
+    # 9 px). `wallsIn` [{rings, turnFrom, turnTo, mm}] moves the hollow's points of the named rings between the
+    # two turns (the place round the mouth: 0 his left corner, 0.25 top, 0.5 his right corner, 0.75 bottom) by
+    # `mm` toward the hollow's middle at rest (a negative `mm` away from it); their steps in every shape are kept. No
+    # tooth, gum or tongue moves. MEASURED on Sal's rough (trial stills, the piece painted against unpainted): the dots
+    # stand where the triangle faces the eye at a grazing angle (2 cm higher: 8 px) and are gone where it faces away.
+    wi = fit.get("wallsIn")
+    wi = (wi.get(a.tier, []) if isinstance(wi, dict) else wi) if wi else None
+    if wi:
+        Xn = newP[n_old:n_old + n_new].astype(float)
+        mid_h = Xn[pp == 5].mean(0); said = []
+        for w_ in wi:
+            sel = np.nonzero((pp == 5) & np.isin(ring, w_["rings"]) & (pturn >= float(w_["turnFrom"]) - 1e-6) & (pturn <= float(w_["turnTo"]) + 1e-6))[0]
+            for r in sel:
+                d = mid_h - Xn[r]; d /= max(np.linalg.norm(d), 1e-12)
+                Xn[r] += d * float(w_["mm"]) * 0.001
+            said.append({"rings": list(w_["rings"]), "turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "mm": w_["mm"], "points": [int(n_old + r) for r in sel]})
+        newP[n_old:n_old + n_new] = Xn.astype(newP.dtype)
+        X = newP[n_old:n_old + n_new].astype(float)
+        report["wallsIn"] = said
     # normals: the piece's own from its triangles; the loop's copies keep the skin's
     pn = vertex_normals(np.concatenate([X, Qc]), np.concatenate([PF, band]))
     # oneLight: the game casts no shadow inside a mouth and lights each wall of the hollow by the way it faces: the
@@ -759,6 +782,23 @@ def main():
             pn[sel] = v / np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
             turned += len(sel)
         report["oneLight"] = {"toward": [round(float(x), 3) for x in to], "parts": ol.get("parts", {"5": 1.0}), "pointsTurned": turned}
+    # normalsUp (B1738 (3)): the upper row hangs with its faces to the front and down, away from the room's light,
+    # so the game draws it 59 levels darker than the lower row from one colour (Vince, C6.21 tick 80, seat at 3x; the
+    # two rows' stored colours differ by 2 levels). `normalsUp` {part: degrees} turns the named part's normals about
+    # the ear-to-ear axis so that one facing the front faces up by that angle. Positions are not touched.
+    nu = fit.get("normalsUp")
+    if nu:
+        nu = nu.get(a.tier, nu) if isinstance(nu.get(a.tier), dict) else nu
+        said = {}
+        for prt, deg in nu.items():
+            if prt in ("film", "rough") or not float(deg):
+                continue
+            sel = np.nonzero(pp == int(prt))[0]
+            t = np.radians(float(deg)); c, s_ = np.cos(t), np.sin(t)
+            y = pn[sel, 1] * c + pn[sel, 2] * s_; z = -pn[sel, 1] * s_ + pn[sel, 2] * c
+            pn[sel, 1] = y; pn[sel, 2] = z
+            said[str(prt)] = {"degrees": float(deg), "points": int(len(sel))}
+        report["normalsUp"] = said
     newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
     # colour: the head's own colour picture at one texel, times the point's colour
     old_teeth = np.nonzero(part == 1)[0]

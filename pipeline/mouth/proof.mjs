@@ -60,6 +60,12 @@ const CAMS = {
   frontNear: { from: along(MEN.facing, 0.6), aim: MEN.mouth, fov: zoom((6 * 0.6) / dSeat) },
   seat: { from: SEAT_EYE, aim: MEN.mouth, fov: zoom(3) },
   seat1: { from: SEAT_EYE, aim: MEN.mouth, fov: zoom(1) },
+  // the seat's eye moved 2 cm to each side, 2 cm higher and 2 cm lower (B1773 (3)): a wall of the hollow that lies on
+  // edge to the seat's line shows or hides with so small a move of the head
+  seatB: { from: [0.02, 1.25, 0.898], aim: MEN.mouth, fov: zoom(3) },
+  seatD: { from: [-0.02, 1.25, 0.898], aim: MEN.mouth, fov: zoom(3) },
+  seatC: { from: [0, 1.27, 0.898], aim: MEN.mouth, fov: zoom(3) },
+  seatE: { from: [0, 1.23, 0.898], aim: MEN.mouth, fov: zoom(3) },
   seat6: { from: SEAT_EYE, aim: MEN.mouth, fov: zoom(6) },
   left34: { from: along(turned(MEN.facing, 40), dSeat), aim: MEN.mouth, fov: zoom(6) },
   right34: { from: along(turned(MEN.facing, -40), dSeat), aim: MEN.mouth, fov: zoom(6) },
