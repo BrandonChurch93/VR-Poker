@@ -415,6 +415,12 @@ const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat
  */
 export const LAY_CLEAR_M = 0.005;
 /**
+ * A gap that reads LAY_CLEAR_M to within this is LAY_CLEAR_M: the ranking card and the house card lie 5.000 mm
+ * apart at their places, and the sum of their halves and the 5 mm came out a hair over their middles' distance,
+ * so each asked over its own place was answered 1 mm beside it. A millionth of a millimetre.
+ */
+const LAY_TIE_M = 1e-9;
+/**
  * FOR THE HAND THAT LAYS A THING DOWN (the lead's B1545, 3, Dec 6, 2026): "A thing laid down where another
  * stands is laid at the nearest free place beside it, and the standing thing moves 0 mm."
  * `laidAt(at, asked)` gives the laid thing (or the cards of the row) as it would lie with its middle at `at`,
@@ -464,16 +470,16 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
         r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
         if (Math.hypot(p[0], p[1]) > TABLE.feltRadius - (asked ? 0 : LET_GO.edgeM)) return false;
       }
-      if (leastGapTo(poly, c, r, standing, LAY_CLEAR_M) < LAY_CLEAR_M) return false;
+      if (leastGapTo(poly, c, r, standing, LAY_CLEAR_M) < LAY_CLEAR_M - LAY_TIE_M) return false;
       if (isLow(t.kind)) {
         for (const e of every) {
           if (Math.hypot(e.g.p[0] - c[0], e.g.p[2] - c[1]) > r + e.r + 2 * LAY_CLEAR_M) continue;
-          if (!clearOfCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], LAY_CLEAR_M)) return false;
+          if (!clearOfCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], LAY_CLEAR_M - LAY_TIE_M)) return false;
         }
       } else {
         for (const l of low) {
           if (Math.hypot(l.card.p[0] - c[0], l.card.p[2] - c[1]) > r + l.r + 2 * LAY_CLEAR_M) continue;
-          if (!clearOfCard(l.card, l.card.p[0], l.card.p[2], t, kind, c[0], c[1], LAY_CLEAR_M) && gapToCard(l.card, t, kind, c[0], c[1]) < LAY_CLEAR_M) return false;
+          if (!clearOfCard(l.card, l.card.p[0], l.card.p[2], t, kind, c[0], c[1], LAY_CLEAR_M - LAY_TIE_M) && gapToCard(l.card, t, kind, c[0], c[1]) < LAY_CLEAR_M - LAY_TIE_M) return false;
         }
       }
     }

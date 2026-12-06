@@ -342,4 +342,16 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
     expect(lies).toBeLessThanOrEqual(1);
     expect(corner).toBeLessThanOrEqual(TABLE.feltRadius);
   });
+  it("the house card and the ranking card, 5.000 mm apart at their places, asked over their own places are answered their own places (a tie is not under the bar)", () => {
+    const n = makeWorld(1987);
+    const house = n.things.list.find((t) => t.kind === "house_card")!;
+    const ranking = n.things.list.find((t) => t.kind === "ranking_card")!;
+    const apart = gapBetween(footprintOf(house), footprintOf(ranking)) * 1000;
+    console.log(`the house card and the ranking card lie ${apart.toFixed(6)} mm apart at their places`);
+    expect(Math.abs(apart - LAY_CLEAR_M * 1000), "the layout's gap is the bar's number").toBeLessThan(1e-6);
+    for (const t of [house, ranking]) {
+      const at: Flat = [t.p[0], t.p[2]];
+      expect(freePlaceNear(n.things, t.id, at), `${t.id} over its own place`).toEqual(at);
+    }
+  });
 });
