@@ -707,3 +707,41 @@ they were, so the picture on a tile is smaller; the price keeps its type's size 
 UNKNOWN until drawn: the thing's big view. By the layout the BACK plate is u 0.46 to 0.94, v 0.11 to 0.28, which is
 where the same fingers lie. The order names tiles only; it is to be measured on the "tile", "buy" and "back" frames
 and said in the report.
+
+## The band free of tiles (B1260, 2): what is built, read in the working tree before its commit
+
+The layout, in the canvas's units (y down from the card's top edge, parts of its height):
+
+| | before (888998ea) | now |
+|---|---|---|
+| the grid begins | 0.22 | 0.205 |
+| the grid's height | 0.72 | 0.515 |
+| the gap between the two rows | 0.032 | 0.026 |
+| the grid ends (v from the lower edge) | 0.94 (0.06) | 0.72 (0.28) |
+| a tile's height on the film canvas (674 px) | 232.0 px | 164.8 px |
+| the picture's square, 4 columns | 138.0 px (0.64 of 215.6) | 98.9 px (0.6 of 164.8) |
+| the picture's square, 3 columns | 148.5 px (0.64 of 232.0) | 98.9 px |
+| the picture's middle in the tile | 0.41 | 0.462 |
+| the price's type | 32 px (struck pair 28 and 33) | the same |
+| the tabs | y 0.068, 0.115 high, type 35 px | the same |
+
+`HOUSE_CARD_LAYOUT.heldFingersBand` = 0.28 is new: 35 mm of the card's 125, the highest fingertip as measured
+(0.263) and 0.017 more (2.1 mm). The band is the whole width because the right hand holds as the left one's mirror.
+The band carries the card's paper and nothing else; a tap in it hits nothing.
+
+What differs from the plan and what it costs: the picture on a tile is 0.72 of the size it was in the four-column
+tab and 0.67 in the three-column tabs. The price keeps its size (B1239). The tabs are where they were.
+
+The test, new in `tests/shop.card-layout.test.ts` (10 in the file, the shop's 559): "no tile's picture or price lies
+under a finger of the hand that holds the card". MEASURED red first: with the layout as it was the test's first
+line fails and names two things, "Bad ideas tile 7 tonic picture" and "Bad ideas tile 7 tonic price", and no other
+tile of that tab under the left hand. On the new layout: `npx vitest run tests/shop. --project unit` 47 files,
+559 of 559, 178.71 s; tsc 0. The one line moved in an older test: the picture's two numbers in the grid test
+(0.41 and 0.64 to 0.462 and 0.6). No other test of the shop's moved.
+
+Six changes made on purpose, each failed the file and was put back: the grid's height 0.545 (ends at 0.75); the
+band's number 0.25 alone; the grid begun at 0.235; the picture 0.64 of the tile; the picture's middle 0.41; the
+row gap 0.06 (the badge then meets the picture: 178.6 against 177.7 px).
+
+The fingers while the card is taken up and laid down (ticks 79 to 180 and 570 to 633) lie elsewhere (the skeleton's
+second joint as high as v 0.330 at tick 120): the band is for the hold, not for those two moves.
