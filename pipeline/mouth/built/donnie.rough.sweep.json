@@ -4,31 +4,31 @@
  "facesTried": 72,
  "facesWithAPointInTheFlesh": 2,
  "worst": {
-  "points": 10,
-  "deeper": 10,
-  "deepestMm": 2.31
+  "points": 9,
+  "deeper": 9,
+  "deepestMm": 3.09
  },
  "byFace": {
   "viseme_O": {
-   "points": 10,
-   "deeperThan0.2mm": 10,
-   "deepestMm": 2.31,
+   "points": 9,
+   "deeperThan0.2mm": 9,
+   "deepestMm": 3.09,
    "byPart": {
-    "1": 7,
+    "1": 6,
     "2": 0,
     "3": 0,
     "4": 3
    }
   },
   "face aaWidest": {
-   "points": 7,
+   "points": 5,
    "deeperThan0.2mm": 1,
-   "deepestMm": 0.27,
+   "deepestMm": 0.3,
    "byPart": {
-    "1": 6,
+    "1": 3,
     "2": 0,
     "3": 0,
-    "4": 1
+    "4": 2
    }
   }
  },

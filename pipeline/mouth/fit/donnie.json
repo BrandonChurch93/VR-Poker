@@ -143,5 +143,10 @@
   "tongueScale": 0.42
  },
  "tuckSeenOutside": true,
- "tuckTries": 6
+ "tuckTries": 6,
+ "upperShiftMm": [
+  0,
+  -2.4,
+  0
+ ]
 }

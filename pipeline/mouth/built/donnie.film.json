@@ -551,12 +551,6 @@
  },
  "roomRounds": 2,
  "roomMade": {
-  "jawOpen": {
-   "into": "jawOpen",
-   "points": 1,
-   "farthestMm": 0.85,
-   "notCleared": 0
-  },
   "mouthSmileLeft": {
    "into": "mouthSmileLeft",
    "points": 1,
@@ -589,8 +583,8 @@
   },
   "face jawOpen1": {
    "into": "jawOpen",
-   "points": 2,
-   "farthestMm": 1.1,
+   "points": 1,
+   "farthestMm": 1.35,
    "notCleared": 0
   },
   "face aaWidest": {
@@ -1024,7 +1018,7 @@
  "after": {
   "triangles": 25237,
   "points": 14107,
-  "bytes": 7684580,
+  "bytes": 7684564,
   "pieceTriangles": 4241,
   "piecePoints": 2376,
   "bandTriangles": 129,
@@ -1049,6 +1043,11 @@
    -2,
    -4
   ],
+  "upperShiftMm": [
+   0,
+   -2.4,
+   0
+  ],
   "lowerFollowsLip": 0.0
  },
  "lowerRowGoesWithTheLipMm": {},
@@ -1063,44 +1062,44 @@
    "points": 0
   },
   "jawOpen1": {
-   "points": 9,
+   "points": 15,
    "byPart": {
-    "1": 9,
+    "1": 15,
     "2": 0,
     "3": 0
    },
-   "farthestFromASoftPointMm": 6.14,
+   "farthestFromASoftPointMm": 10.1,
    "boxInThePieceMm": [
     [
-     -26.8,
+     -26.9,
      0.9,
-     -29.8
+     -32.3
     ],
     [
      26.6,
-     2.6,
-     -26.7
+     5.1,
+     -22.7
     ]
    ]
   },
   "aa": {
-   "points": 2,
+   "points": 5,
    "byPart": {
-    "1": 2,
+    "1": 5,
     "2": 0,
     "3": 0
    },
-   "farthestFromASoftPointMm": 4.13,
+   "farthestFromASoftPointMm": 5.96,
    "boxInThePieceMm": [
     [
-     -26.7,
+     -26.8,
      1.0,
      -29.8
     ],
     [
-     -26.6,
-     1.5,
-     -29.8
+     -25.5,
+     2.6,
+     -26.7
     ]
    ]
   },
@@ -1114,22 +1113,22 @@
    "points": 0
   },
   "aaWidest": {
-   "points": 12,
+   "points": 17,
    "byPart": {
-    "1": 5,
+    "1": 10,
     "2": 7,
     "3": 0
    },
-   "farthestFromASoftPointMm": 3.59,
+   "farthestFromASoftPointMm": 5.51,
    "boxInThePieceMm": [
     [
-     -26.7,
+     -26.8,
      0.8,
      -35.8
     ],
     [
-     26.5,
-     1.5,
+     26.6,
+     2.6,
      -26.5
     ]
    ]

@@ -378,6 +378,9 @@ def main():
     pj = piece["jaw"].astype(float); pp = piece["part"].astype(int); ring = piece["ring"].astype(int); pturn = piece["turn"].astype(float)
     rides = np.isin(pp, (2, 3)) | ((pp == 4) & (pj > 0.5))
     V[rides] += lower
+    upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
+    if "upperShiftMm" in fit:                                # a fit without the knob is left byte for byte as it was
+        V[upper_rows] += np.array(fit["upperShiftMm"], float)
     # A body whose neck runs up inside the head (neck_front.py reads where) is drawn there, lit, behind the teeth of
     # the open mouth, unless the hollow closes in front of it. `neck.frontMm` is the neck's front in the head's frame
     # at steps to the side ([|x|, z] in mm). The arches are first drawn in a little from `archFrom` (the piece's own
@@ -659,7 +662,7 @@ def main():
     report["after"] = {"triangles": int(len(newF)), "points": int(len(newP)), "bytes": int(size),
                        "pieceTriangles": int(len(PF) + len(band)), "piecePoints": int(n_add), "bandTriangles": int(len(band)),
                        "byPart": {str(p): int((tp2 == p).sum()) for p in MOUTH_PARTS}}
-    report["fit"] = {k: fit[k] for k in ("scale", "origin", "pitchDegrees", "lowerShiftMm", "lowerFollowsLip", "ringFollowsLips") if k in fit}
+    report["fit"] = {k: fit[k] for k in ("scale", "origin", "pitchDegrees", "lowerShiftMm", "upperShiftMm", "lowerFollowsLip", "ringFollowsLips") if k in fit}
     report["lowerRowGoesWithTheLipMm"] = beyond
 
     # ---- the count of points through the flesh, as tests/faces.head.vince.test.ts counts it, on this file ----

@@ -2,7 +2,8 @@
 // Draws a man's mouth in the game's own page for the mouth's proof: rest, smile, the laugh's peak (the game's own
 // face code drives all three) from the front, the seat and both three-quarter views, on the tiers named.
 //   node pipeline/mouth/proof.mjs --man Sal --tiers film,rough --out /tmp/mouth-proof/sal [--size 1080]
-// --views adds seat1 (the seat at its own size, no zoom), seat6 (the seat at 6x) and frontNear to front, seat, left34, right34.
+// --views adds seat1 (the seat at its own size, no zoom), seat6 (the seat at 6x), frontNear, left34Near and right34Near
+// to front, seat, left34, right34.
 // --serve <file.glb> gives the page that file in place of the man's head on the one tier named (a head with a face
 // baked in by bake.py, with or without its green probe); --as <name> is the face's name in the stills' file names.
 // With --serve the game is left at rest, so that the baked face is the only face drawn.
@@ -52,6 +53,9 @@ const CAMS = {
   seat6: { from: SEAT_EYE, aim: MEN.mouth, fov: zoom(6) },
   left34: { from: along(turned(MEN.facing, 40), dSeat), aim: MEN.mouth, fov: zoom(6) },
   right34: { from: along(turned(MEN.facing, -40), dSeat), aim: MEN.mouth, fov: zoom(6) },
+  // both three-quarter views from 0.6 m, the same size in the picture, where a thing of the room stands in the far view's line
+  left34Near: { from: along(turned(MEN.facing, 40), 0.6), aim: MEN.mouth, fov: zoom((6 * 0.6) / dSeat) },
+  right34Near: { from: along(turned(MEN.facing, -40), 0.6), aim: MEN.mouth, fov: zoom((6 * 0.6) / dSeat) },
 };
 const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
 
