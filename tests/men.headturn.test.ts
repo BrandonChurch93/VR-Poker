@@ -113,9 +113,14 @@ const PIN_WIDTH_RAD = 0.005;
 // own-line look, B1580 (5)) moved four of the six on f60485f0 (seed 1987 Vince 0.2284, seed 1987 Donnie 0.2307,
 // seed 3 Vince 0.2400, seed 3 Donnie 0.2401 on c20dfe08), and its mend 3868d8ba (that look held 1.2 s at the
 // least) with merge 26's heads gives the three above; seed 1987 Vince reads 0.2331, inside its pin's width again.
+// One pin counted again by the joiner on the sequence after batch (a) (next18; the lead's B1791 (2), B1822), the
+// bar's line above untouched (0.30 rad; the width 0.005 rad):
+//   seed 2 Donnie 0.2599 -> 0.2425 (tick 44,756, lean back, a cut).
+// Mover: the faces' merge 29 d6f74a66 (the upward head of d51b6f16 and the downward head's cap of 580c97f2 and
+// d6f74a66), MEASURED by the faces' owner on merge 29 + 83d52402 and by the joiner on the sequence's tip.
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
   Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.24 },
-  Donnie: { 2: 0.2599, 1987: 0.2396, 3: 0.2321 },
+  Donnie: { 2: 0.2425, 1987: 0.2396, 3: 0.2321 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
