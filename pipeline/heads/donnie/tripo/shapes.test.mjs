@@ -640,49 +640,35 @@ describe("Donnie's lids from the seat at 26.3 degrees upright: the edges at both
 });
 
 /**
- * B1824 (1) and (2), on the file: the lower lid's edge at the file's rest, straight from the front (lid_teeth.py at 0.1 mm), steps under
- * 0.5 mm from its own median over 5.4 mm on each ball; and in the two stretches the lead names (eyeball_R +1 to +7 mm, eyeball_L +9 to
- * +12 mm from the ball's middle) it stands within 0.5 mm of the lower edge of Brandon's file's own surface against the same balls.
- * lid_teeth_row.py writes lid_teeth_on_the_file.json; his file is only read (never in git; its sha256 is in the json). The reading must be
- * of this very head file. The rows do not say how the eye looks.
+ * B1824 (1) and (2) as corrected by B1844 (6), on the file: the lower lid's edge at the file's rest, straight from the front, the balls
+ * at rest. Two bars, both tiers, each ball:
+ *   - the edge's own step is under 0.5 mm from its own median over 5.4 mm (lid_teeth.py at 0.1 mm; lid_teeth_row.py writes
+ *     lid_teeth_on_the_file.json);
+ *   - it stands under 0.5 mm from HIS PAINTED EYE's lower end in every column read, one every 0.5 mm across the ball, 49 a ball
+ *     (lid_paint_line.py writes lid_paint_line_on_the_file.json; his painted eye is kind 5 of donnie.kinds.tri.npz).
+ * These four rows REPLACE the four rows of B1824 (1) that held the edge to where the tier's ball comes out of his file's surface in two
+ * stretches (lid_teeth.py --his): that was measured against the wrong line. His eye is paint, the tier's ball stands partly in front of
+ * skin he painted as lid, and a viewer of his file sees the painted line. The bar of 0.5 mm stands; only the line is corrected (the
+ * lead, B1844 (6)). lid_teeth_on_the_file.json still carries the old reading against his surface, for the record; no row asks for it.
+ * His file is only read (never in git; its sha256 is in both jsons). Both readings must be of this very head file. The rows do not say
+ * how the eye looks.
  */
-describe("Donnie's lower lids' edge on the file against Brandon's file's (B1824 (1), (2))", () => {
-  const file = JSON.parse(readFileSync(`${DIR}/lid_teeth_on_the_file.json`, "utf8"));
+describe("Donnie's lower lids' edge on the file: its own step, and beside his painted eye's lower end (B1824 (1), (2) as corrected by B1844 (6))", () => {
+  const steps = JSON.parse(readFileSync(`${DIR}/lid_teeth_on_the_file.json`, "utf8"));
+  const paint = JSON.parse(readFileSync(`${DIR}/lid_paint_line_on_the_file.json`, "utf8"));
   for (const tier of ["film", "rough"]) {
     for (const ball of ["eyeball_R", "eyeball_L"]) {
-      it(`${tier}, ${ball}: the lower edge's own step is under 0.5 mm and it stands within 0.5 mm of his file's in the named stretch, read on this head file`, () => {
-        const r = file.tiers[tier];
+      it(`${tier}, ${ball}: the lower edge's own step is under 0.5 mm and it stands under 0.5 mm from his painted line in every column read, read on this head file`, () => {
         const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
-        const b = r.balls[ball];
-        console.log(`donnie tripo head, ${tier}, ${ball}: the lower edge's own greatest step ${b.lowerEdgesOwnGreatestStepMm} mm at ${b.ownStepAtMmFromTheBallsMiddle} mm from the ball's middle; in ${file.stretchesMmFromTheBallsMiddle[ball].join(" to ")} mm it stands ${b.inTheStretch.standsFromHisAtMostMm} mm from his at most (at ${b.inTheStretch.atMmFromTheBallsMiddle} mm, ${b.inTheStretch.placesRead} places read); read on ${r.headSha256.slice(0, 8)}, the file is ${own.slice(0, 8)}`);
-        expect(r.headSha256).toBe(own);
-        expect(b.inTheStretch.placesRead).toBeGreaterThanOrEqual(7);
-        expect(b.lowerEdgesOwnGreatestStepMm).toBeLessThan(0.5);
-        expect(b.inTheStretch.standsFromHisAtMostMm).toBeLessThanOrEqual(0.5);
-      });
-    }
-  }
-});
-
-/**
- * The lower lid's edge beside HIS PAINTED EYE's lower end (lid_paint_line.py; the bar of B1187 (3), within 0.5 mm of his painted lid line,
- * read here at every 0.5 mm across each ball and not at five places). lid_teeth.py --his reads where the tier's ball comes out of his
- * surface, which is not his lid's line: his eye is paint, and the tier's ball stands partly in front of skin he painted as lid. This row
- * is the head's builder's own until the lead rules which line a mend of the lower lids is held to; it binds no one else. The reading must
- * be of this very head file. The row does not say how the eye looks.
- */
-describe("Donnie's lower lids' edge on the file beside his painted eye's lower end (B1187 (3), every 0.5 mm)", () => {
-  const file = JSON.parse(readFileSync(`${DIR}/lid_paint_line_on_the_file.json`, "utf8"));
-  for (const tier of ["film", "rough"]) {
-    for (const ball of ["eyeball_R", "eyeball_L"]) {
-      it(`${tier}, ${ball}: the lower edge stands within 0.5 mm of his painted line in every column read, read on this head file`, () => {
-        const r = file.tiers[tier];
-        const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
-        const b = r.balls[ball];
-        console.log(`donnie tripo head, ${tier}, ${ball}: the lower edge stands ${b.tiersEdgeStandsFromThePaintedLineAtMostMm} mm from his painted line at most (at ${b.atMmFromTheBallsMiddle} mm, ${b.tiersEdgeIsAboveThePaintedLineThere ? "above" : "below"} it), ${b.columnsHalfAMmOrMoreFromThePaintedLine.length} of ${b.columnsRead} columns 0.5 mm or more from it; the painted line's own greatest step ${b.paintedLinesOwnGreatestStepMmBetweenNeighbours} mm at ${b.paintedStepAtMm} mm; read on ${r.headSha256.slice(0, 8)}, the file is ${own.slice(0, 8)}`);
-        expect(r.headSha256).toBe(own);
+        const s = steps.tiers[tier].balls[ball];
+        const b = paint.tiers[tier].balls[ball];
+        console.log(`donnie tripo head, ${tier}, ${ball}: the lower edge's own greatest step ${s.lowerEdgesOwnGreatestStepMm} mm at ${s.ownStepAtMmFromTheBallsMiddle} mm from the ball's middle; it stands ${b.tiersEdgeStandsFromThePaintedLineAtMostMm} mm from his painted line at most (at ${b.atMmFromTheBallsMiddle} mm, ${b.tiersEdgeIsAboveThePaintedLineThere ? "above" : "below"} it), ${b.columnsHalfAMmOrMoreFromThePaintedLine.length} of ${b.columnsRead} columns 0.5 mm or more from it; the painted line's own greatest step between neighbours ${b.paintedLinesOwnGreatestStepMmBetweenNeighbours} mm at ${b.paintedStepAtMm} mm`);
+        expect(steps.tiers[tier].headSha256).toBe(own);
+        expect(paint.tiers[tier].headSha256).toBe(own);
         expect(b.columnsRead).toBeGreaterThanOrEqual(45);
-        expect(b.tiersEdgeStandsFromThePaintedLineAtMostMm).toBeLessThanOrEqual(0.5);
+        expect(s.lowerEdgesOwnGreatestStepMm).toBeLessThan(0.5);
+        expect(b.columnsHalfAMmOrMoreFromThePaintedLine.length).toBe(0);
+        expect(b.tiersEdgeStandsFromThePaintedLineAtMostMm).toBeLessThan(0.5);
       });
     }
   }
