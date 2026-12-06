@@ -2316,3 +2316,22 @@ Read from the pixels of card.tab1.buy-it-again.read.rough.png (luma under 70 as 
 rows through the digits' middle. Against the type's em by arithmetic (19.1, 17.7, 15.6 px) and a caption's 35 px.
 What still differs from the plan: the reading test itself (kit/09-QA-GAUNTLET.md row 22, a fresh reviewer) is not done; it is the lead's
 reader's. The tiles carry a picture and a price and no name (B1239), so a thing's name is not there to read.
+
+## 1:58 PM MT, Dec 6 — the held card's print as a row (candidate, not committed); the room a tile has for larger type
+
+Candidate row, kept at /tmp with the others for the commit that follows the table's two numbers: "the card in the hand's print from the
+eyes, in pixels of a reading-test frame (25 to a degree)". MEASURED by it on 58ab07da (probe file, removed after): preset shop.card.held
+after 330 ticks, the card held by the left hand, 0.4844 m from the eyes, the eyes at [0.000, 0.482, -0.051] in the card's frame; the least
+over each box's corners: a tag's type 18.7 px across and 18.9 up, a price's 17.1 and 17.1, a struck price's 15.0 and 15.1. The 19.1, 17.7
+and 15.6 said before were at the card's middle, facing; the least at the corners is 0.4 to 0.6 px under them.
+
+The room for larger type, read from the three stills' pixels (rough, by rows and columns of the pictures; no file changed):
+- A tile is 160 px wide with 3 across and 116 px with 4 across, 91 px high. The price may be as wide as the tile less 17 px before the
+  drawing's own shrink starts: 143 and 99 px. The widest price, a struck one with the pen's beside it, is 62 px. So 1.6 times the type fits
+  across in the tab of 4 and 2.3 times in the tabs of 3.
+- Up and down: the price's rows are 316 to 331, the tile's lower line at 341, the picture's lowest dark row near 312 with about 22 px bare
+  above the picture. At 1.5 times the type the price reaches about 4 px up into the picture's place unless the picture is drawn about 5 px
+  higher.
+- A tab is 160 px wide; "Fun and games" is 145 px and is drawn with a most of 0.92 of the tab (147 px). The tags have no room across at
+  one line.
+Nothing of this is built: the reading test is the lead's reader's, and a larger type is a change to the card's look that is his to rule.
