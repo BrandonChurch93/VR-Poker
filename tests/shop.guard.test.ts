@@ -89,7 +89,8 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
       const now = new Map<string, { item: string; tick: number }>(world.shop.orders.map((o) => [`${o.uid}@${o.tick}`, { item: o.item, tick: o.tick }]));
       for (const [key, o] of now) if (!before.has(key)) lastPress.set(o.item, tick);
       for (const [key, o] of before) {
-        if (now.has(key) || world.shop.serve?.uid === key.split("@")[0] || world.game.over) continue;
+        // The night's end is the first of the view's and the game's own (B1345, 2): an order dropped with the night is no drop of the guard's.
+        if (now.has(key) || world.shop.serve?.uid === key.split("@")[0] || world.game.over || world.game.view?.nightOver === true) continue;
         const age = shop.tick - o.tick;
         if (age >= LIMIT) { worldDrops.push({ item: o.item, at: tick, pressed: o.tick }); lastDrop.set(o.item, tick); }
       }

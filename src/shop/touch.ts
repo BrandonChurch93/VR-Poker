@@ -12,7 +12,7 @@ import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import type { HandSide, Pose, Quat, Vec3, World } from "../core/world";
 import { qConj, qMul, qNorm, rot, sub } from "../hands/math";
 import { HAND, handPoints } from "../hands/skeleton";
-import { hitTestHouseCardUv, type HouseCardHitResult } from "./card";
+import { hitTestHouseCardUv, type HouseCardHitResult, type UvBox } from "./card";
 import { SHOP_CATEGORIES, SHOP_ITEM_BY_ID, type ShopCategory, type ShopItemId } from "./catalog";
 import type { HouseCardState } from "./menu";
 
@@ -163,6 +163,11 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
   let latch = fresh();
   let heldBefore: HandSide | null = null;
   let hovered: string | null = null;
+  // The plate (BUY or BACK) a fingertip tapped last, and where it stood on the face. While that fingertip has not
+  // left the rectangle it lights no tile: BACK shuts the big view, a tile of the first view stands where the plate
+  // stood, and the finger that only tapped the plate is not pointing at that tile (B1305, 3). It has left when it is
+  // no longer over the rectangle at pointing distance; a tap there is a tap all the same.
+  let plateTapped: { side: HandSide; box: UvBox } | null = null;
   let seen: { pose: CardPose | null; fingers: FingerOnCard[]; presses: string[] } = { pose: null, fingers: [], presses: [] };
   const again = Math.max(1, Math.round(TOUCH.againSeconds * c.clock.tickHz));
 
@@ -175,6 +180,7 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
         heldBefore = null;
         cardBefore = null;
         latch = fresh();
+        plateTapped = null;
         return presses;
       }
       const hz = c.clock.tickHz;
@@ -201,6 +207,7 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
           // the hand that holds the card does not tap it, and after letting go it has to come off the face first
           l.armed = false;
           l.tipBefore = null;
+          if (plateTapped?.side === side) plateTapped = null;
           continue;
         }
         const f = fingerOnCard(world, side, pose, state, c);
@@ -210,9 +217,15 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
         l.tipBefore = f.tip;
         if (f.gapM >= TOUCH.armM) l.armed = true;
         const cardStill = cardSpeed <= TOUCH.cardStillMetresPerSecond;
+        let stillOnThePlate = false;
+        if (plateTapped && plateTapped.side === side) {
+          const [u0, v0, u1, v1] = plateTapped.box;
+          stillOnThePlate = f.uv !== null && f.uv[0] >= u0 && f.uv[0] <= u1 && f.uv[1] >= v0 && f.uv[1] <= v1 && f.gapM <= TOUCH.hoverM;
+          if (!stillOnThePlate) plateTapped = null;
+        }
         if (f.uv && f.gapM <= TOUCH.hoverM && f.gapM >= -TOUCH.throughM && cardStill) {
           overFace = true;
-          if (f.hit.kind === "tile" && f.hit.id) pointedAt = f.hit.id;
+          if (f.hit.kind === "tile" && f.hit.id && !stillOnThePlate) pointedAt = f.hit.id;
         }
         if (!f.touching || !l.armed) continue;
         // a touch: the finger has to leave the face before the next one counts, tap or not
@@ -224,7 +237,10 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
         // One tap a tick: a second finger landing on the same tick is not read.
         if (presses.some((p) => p !== "shop.card.put")) continue;
         if (!open) presses.push("shop.card.pick");
-        else if (f.hit.kind !== "none" && f.hit.press) presses.push(f.hit.press);
+        else if (f.hit.kind !== "none" && f.hit.press) {
+          presses.push(f.hit.press);
+          plateTapped = (f.hit.kind === "buy" || f.hit.kind === "back") && f.hit.uv ? { side, box: f.hit.uv } : null;
+        }
       }
       // What the finger points at, told only when it changes.
       if (open && state.view === "grid") {
@@ -243,6 +259,7 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
       cardBefore = null;
       heldBefore = null;
       hovered = null;
+      plateTapped = null;
       seen = { pose: null, fingers: [], presses: [] };
     },
   };

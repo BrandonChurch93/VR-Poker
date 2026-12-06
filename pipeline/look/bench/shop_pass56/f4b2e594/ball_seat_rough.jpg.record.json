@@ -1,0 +1,78 @@
+{
+  "made": "Dec 5, 2026, 9:45 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "f4b2e594cac25a773747cefe3c8e0fafb24d7317",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "several bought things in the room at once, from the seat",
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "preset": "shop.ball",
+  "script": [],
+  "frame": 560,
+  "tick": 1120,
+  "takeSha256": "7f98c3687ef77032d807da14e221393d1a3428cce15ccdaa8425b0abe516f26e",
+  "asked": [
+    "ball"
+  ],
+  "refused": null,
+  "oneShadowAsked": "(the flag of src/shop/roughthing.ts)",
+  "oneStillAsked": "(the flag of src/shop/roughthing.ts)",
+  "lamp": {
+    "on": true,
+    "level": 1,
+    "pulls": 0
+  },
+  "stoodByTheTool": [],
+  "wholeFrame": {
+    "draws": 90,
+    "triangles": 188733
+  },
+  "shopWithNoThingInView": {
+    "draws": 0,
+    "triangles": 718
+  },
+  "oneShadowShape": {
+    "things": 1,
+    "triangles": 720,
+    "made": 1,
+    "layersMask": 1,
+    "visible": true
+  },
+  "oneStillShape": {
+    "things": 1,
+    "corners": 425,
+    "triangles": 720,
+    "made": 1,
+    "casts": false,
+    "visible": true
+  },
+  "shapesOfBoughtThingsCastingByThemselves": 0,
+  "shop": {
+    "draws": 2,
+    "triangles": 1450,
+    "inShadowPass": 1,
+    "withoutShadow": 1
+  },
+  "boughtThingsAlone": {
+    "draws": 0,
+    "triangles": 718
+  },
+  "shapesOfTheShop": 3,
+  "shapesOfBoughtThings": 1,
+  "thingsSeen": 0,
+  "things": []
+}

@@ -1,0 +1,107 @@
+{
+  "made": "Dec 5, 2026, 11:24 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "4df212471ecaede1eb2a20c7b4aea01a0c96a3e9",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the shop from the seat: card_3x",
+  "tier": "rough",
+  "samples": 4,
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "name": "1280x720"
+  },
+  "seed": 1987,
+  "preset": "shop.card.in-hand",
+  "frame": 226,
+  "takeSha256": "3a647b2fb6c2da501acefea63ccf2b29c97d9282144dd6f9e4ac05f48729bf35",
+  "view": "free camera",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "fov": 26.27556255681157
+  },
+  "times": 3,
+  "aim": "card",
+  "target": {
+    "at": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "size": [
+      0.1899999976158142,
+      0.0015999999595806003,
+      0.125
+    ]
+  },
+  "drawSeconds": 3.999404877,
+  "stats": {
+    "calls": 65,
+    "triangles": 152199,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 74,
+    "textures": 120,
+    "programs": 65,
+    "perSample": {
+      "calls": 63,
+      "triangles": 152195
+    }
+  },
+  "shop": {
+    "meshes": [
+      {
+        "mesh": "shop.house-card.lit",
+        "thing": "",
+        "underThings": false,
+        "seen": true,
+        "castShadow": false,
+        "receiveShadow": true,
+        "materials": 1,
+        "material": {
+          "type": "MeshStandardMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": true,
+          "roughnessMap": false,
+          "vertexColors": true
+        },
+        "groups": 0,
+        "triangles": 12
+      }
+    ],
+    "card": {
+      "at": [
+        -0.075,
+        0.99,
+        0.47
+      ],
+      "size": [
+        0.1899999976158142,
+        0.0015999999595806003,
+        0.125
+      ]
+    },
+    "things": null
+  }
+}

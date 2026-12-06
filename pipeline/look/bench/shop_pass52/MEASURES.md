@@ -849,3 +849,368 @@ read from a drawn badge: UNKNOWN to the pixel. Nothing is built for it (the orde
 MEASURED on 2f68f0d1 with only the new test added: `npx vitest run tests/shop.card-layout.test.ts --project unit`
 gave 1 failed, 10 passed; the failing line: "film (1024x674): under the left hand's fingers on the page as it was
 seen: expected [ 'flare BACK plate' ] to deeply equal []".
+
+## B1282 (2): the big view's plates above the holding fingers, commit e5196a5b, read 03:44 to 04:10 UTC
+
+The change: `HOUSE_CARD_LAYOUT` detailBtnH 0.135, detailBuyY 0.43, detailBackY 0.585 (they were 0.17, 0.50, 0.72):
+BUY at y 0.43 to 0.565, BACK at 0.585 to 0.72, the lower 0.28 of the face bare.
+
+MEASURED, every tree clean, expected failures 0, skips 0 in each log:
+- e5196a5b3754705530ed120088157368835f8d7b itself: the shop's 47 files 560 of 560, 178.36 s (559 + the new test; no
+  other test's line or count moved).
+- Merge 262d6f8ba66c70fea1417c84906b90788d30df80 = e5196a5b + fd6285a43d3bc3f9c0536b1be5f0667ab40278a9: tsc 0; the
+  three whole-night files 22 of 22, 124.20 s; the nine talk files 160 of 160, 338.16 s.
+- Scratch 5c3cff7d0fd87ee85e301cd1043552d8faa7163a = the heads' tip 048b3f94e44ed35f29e8019d5c703571b1911282 +
+  e5196a5b (never pushed): tsc 0; three 22 of 22, 124.85 s; talk 160 of 160, 335.76 s; shop 560 of 560, 174.80 s.
+- Four changes of the numbers, each put back: detailBackY 0.60 fails (0.735 > 0.72); detailBtnH 0.17 fails (the
+  flare's BACK plate under the fingers, and the plates overlap); detailBuyY 0.50 fails (BUY's foot 0.635 under BACK's
+  top 0.585); detailBuyY 0.36 fails (the price's foot 271.88 px under the plate's top 242.64 px).
+- The holding hand: `fing.ts` on e5196a5b gives the same card pose and the same joints of the holding hand at ticks
+  230, 316, 408 and 500 (the tag, the big view opened, BUY, BACK). On the hold's own picture (tick 230, the PNG in
+  shop_pass54/28824772, the same bytes when drawn again from c139a777 and from 5c3cff7d: sha256 f9c99ecd6a89e43a...)
+  the cells under a hand in the plates' boxes: BACK as it was (v 0.11 to 0.28) 3,282 of 13,056 (25.1%) at the read
+  lens, 3,403 (26.1%) at the eyes lens; BACK as it is (v 0.28 to 0.415) 0 of 10,368 at both; BUY as it was and as
+  it is 0 at both.
+- In the frame two ticks after BACK is tapped the card shows the grid again and the pointing finger, still where the
+  BACK plate was, is over tile 7 of the lower row, which is drawn lit (hovered). The take's changes of the card stay
+  79 taken-up, 228 tag, 314 tile, 406 buy, 498 back, 633 laid-down: no second page opened. Before the change the
+  BACK plate lay under the grid's rows and the finger rested on bare paper.
+- The big view's left tile (its frame x 0.06 to 0.42, v 0.10 to 0.90) reaches into the band under a RIGHT hand's
+  holding fingers (the mirror strips, u 0.20 to 0.55); its picture's square ends at v 0.287, above the band. Not in
+  the order; a measure.
+
+## B1282 (2) and (4): the pictures, drawn 04:16 to 04:39 UTC from the heads' merge 6
+
+The heads' tip moved twice in this stretch: 2972d7f6 (merge 5) to 048b3f94 at 03:31 UTC (four faces test files
+only) and to 406cd30135cfc9b7e963c45c2cc7218e70e8c6f5 at 04:12 UTC (merge 6: Sal's and Donnie's heads). The commit
+was read on 048b3f94 (the section above); every picture committed in shop_pass55 is drawn from merge 6. Pictures
+drawn at 04:10 UTC from 048b3f94 were drawn again and are not committed; a look begun on 048b3f94 was stopped 8 s
+in when the tip was found moved.
+
+- Before: scratch 9d4526b83eed91021cca2cc4632f8406d6e9e9dd = 406cd301 + 7ebd58bc (the plates as they were).
+  After: scratch 8c5d2c0d400742a281bcc1f1f18dac291fa54ab5 = 406cd301 + 98303054 (e5196a5b and notes). Never pushed.
+  Trees clean after the draws (0 and 0). The tools' logs: 8 pictures each, 0 errors.
+- `shop_pass55/9d4526b8/` and `/8c5d2c0d/`: the card in the left hand, the big view opened (04.tile), BUY tapped
+  (05.buy), BACK tapped (06.back), each through the seat's own lens (eyes) and the narrow lens (read, 30 degrees),
+  rough tier, JPEG q90 made from the tool's PNG (merge.json names each PNG's sha256).
+- MEASURED on the hold's own frame (tick 230) drawn again from 8c5d2c0d: the mask of cells under a hand over the
+  card's face is the same in all 160,000 cells as the one read on merge 5, at both lenses; BACK as it was 3,282 of
+  13,056 (25.1%) read, 3,403 (26.1%) eyes; BACK as it is 0 of 10,368 at both; BUY 0 at both. The PNG those cells
+  were first read from is the one in shop_pass54/28824772 (read lens; the frame from 8c5d2c0d has the same sha256
+  f9c99ecd...; the same frame from 9d4526b8 differs from it in 2 of 921,600 pixels, both outside the card).
+- In the frames of the big view the pointing hand lies over the plates (it is tapping them); a count of cells
+  under "a hand" there does not tell the two hands apart and is not quoted.
+- `shop_pass55/8c5d2c0d/look/`: from the seat (the view room.v1) and from the same eye place at 3 times (26.28
+  degrees, aimed at the card's middle): `felt_*` the card on the felt (take hand.before-draw, frame 33),
+  `held_grid_*` the card in the left hand with the grid (take shop.card.in-hand, frame 290, after BACK, the
+  pointing hand drawn back), `held_big_*` the big view (frame 226, between BUY and BACK), `_rough` and `_film`.
+  No number is read from them. What is seen in them: on the felt the right hand of the take lies over the card's
+  right edge at 3 times; the lower part of the face is bare paper in all of them.
+- `look.sh` wrote the log of the second and third draw of a tier to one file name (the later replaced the
+  earlier); each picture has its own record.
+
+## B1262 (2), step A: the ball in the one shape, drawn 04:43 to 04:47 UTC
+
+The commit, held back until the tests on the two merges are read: 8b355b3359f4fe053ad526978121fa39af1f65be (on
+ae489244). `mergeThingForRough` joins one solid shape without a picture the way it joins several; a shape with a
+picture of its own (a die) is left.
+
+- Tests first, MEASURED on the old code with the new tests: 3 failed, 25 passed in tests/shop.onestill.test.ts and
+  tests/shop.roughthing.test.ts ("expected 9 to be 8", "expected 18 to be 21", "expected +0 to be 1").
+- MEASURED with the change, the shop's 47 files in my tree: 561 of 561, 175.44 s (560 + 1: one test of
+  shop.roughthing became two). Lines that moved, by name: shop.onestill "with the labels' pictures there": shapes
+  with the one shape 9 to 8; the things in it 14 to 15 (shop.prop.ball added); corners 5,998 to 6,423; triangles
+  4,932 to 5,652; the list still drawn by themselves loses shop.prop.ball/. shop.roughthing "the one material":
+  joined 18 to 21 (with no canvas the ball and the two dice are joins of one).
+- The draws, rough tier, from scratch merges of the heads' tip e8f72fa8e2e0b4fb718b1442d0a9bfaa0e0a167e (04:38
+  UTC): before b6515c84bddad5cc26eafd4ff27a57b61d23119c (+ ae489244), after
+  f4b2e594cac25a773747cefe3c8e0fafb24d7317 (+ 8b355b33). Never pushed. Trees clean after (0, 0, 0, 0).
+  `manybought.mjs --things camera --one-of-each` (21 things): pixels that differ 0 of 921,600; whole frame 99
+  draws before, 98 after; the bought things alone 9 before, 8 after; the one shape 14 things / 5,998 corners /
+  4,932 triangles before, 15 / 6,423 / 5,652 after; triangles of the whole frame 201,961 both.
+  `manybought.mjs --things ball` (the ball's own take) from the seat: 0 of 921,600; whole frame 90 draws both; the
+  one still shape null before, 1 thing / 425 corners / 720 triangles after.
+  The same take aimed at the ball (--aim-at 0.24,0.76,0.12 --fov 20): 0 of 921,600.
+  Each pair has one sha256 (each21 0683b0c49f80c5cb, the ball from the seat d0477019389a1777, aimed
+  149df84432514172).
+- The tests on 8b355b3359f4fe053ad526978121fa39af1f65be, read 04:47 to 04:58 UTC, trees clean (0, 0), expected
+  failures 0, skips 0: the shop's 47 files on the commit itself 561 of 561, 177.82 s; on the merge
+  1e20041e5337845e7c1a60af0fe1641eef34bf71 (parents 8b355b33 and fd6285a43d3bc3f9c0536b1be5f0667ab40278a9, never
+  pushed): tsc 0; the three whole-night files 22 of 22, 123.14 s; the nine tests/talk* files 160 of 160, 334.37 s.
+
+## B1305 (5): what stood in the card's lower 0.28 before the band, and what could stand there
+
+- Before 58d0eec5 the grid ran from 0.22 to 0.94 of the card's height in two rows: the lower 0.28 held the
+  second row of tiles (0.596 to 0.94) from 0.36 of its height down (their pictures' lower parts and their price rows),
+  and in the big view the BACK plate. Today it is bare paper in the first view; in the big view the coffee ring is
+  drawn there (middle at 0.14 of the width, 0.80 of the height).
+- kit/13-SHOP.md, section 3: "There is no other text on it". So a name or a rule in words is against the kit as
+  it stands. Without words: the coffee ring of the first view (today at 0.84 of the width, 0.34 of the height,
+  under the tiles), a printed rule or border that closes the grid, the card stock's wear. Nothing built.
+
+## B1262 (2), step A: on the heads' tip, and pushed, 04:58 to 05:12 UTC
+
+- On the scratch merge f4b2e594cac25a773747cefe3c8e0fafb24d7317 (parents the heads' e8f72fa8e2e0b4fb718b1442d0a9bfaa0e0a167e
+  and 8b355b33), read 04:58 to 05:09 UTC, tree clean (0), expected failures 0, skips 0: tsc 0; the three
+  whole-night files 22 of 22, 121.90 s; the nine tests/talk* files 160 of 160, 339.33 s; the shop's 47 files 561
+  of 561, 176.89 s. This merge carries e5196a5b too (B1282, 2), which had not been read on a heads' tip later than
+  048b3f94.
+- Pushed as the merge b02a5123634deb699156221f3df4f1ee045faa57 (parents the notes 7dd8bc90 and 8b355b33); its
+  tree is 8b355b33's with this file's later lines and nothing else (git diff --stat: 1 file); tsc 0 on it.
+- The proofs, pipeline/look/bench/shop_pass56 (3.42 MB): the after pictures of the one-of-each take and of the
+  ball aimed as PNG (their zeros are read from those files' pixels), the ball from the seat as JPEG q90. The
+  before pictures are not committed: each has the after picture's sha256 (pairdiff.json: four pairs, 0 of 921,600
+  each); their records stand in b6515c84/. PNGs of the shop's proofs in all: 34.1 MB + 3.13 MB = 37.2 MB of 40.
+- The heads' branch moved at 04:51 UTC to c05cb12fa07821d796baff1e361bb065b7cceaa7 (merge 7: Sal's and Donnie's
+  heads, src/scenes/sal/built/places.json, three tests/faces.* files), after these draws (04:43 to 04:47 UTC) and
+  after the tests began. Step A is UNKNOWN on c05cb12f; it is read with the next commit's merge.
+
+## B1305 (3): no tile lit under the finger that has only tapped BACK or BUY, the test first, 05:10 to 05:16 UTC
+
+- Red on the old reader (tree 5d08065e + the new tests only), tests/shop.cardhands.test.ts 2 failed / 9 passed:
+  "after BACK or BUY is tapped no tile is lit while the fingertip has not left the rectangle where the tapped
+  plate stood": take shop.card.in-hand, `shop.hover:tonic` on tick 499 (BACK is read on tick 498) and tonic lit on
+  ticks 499 to 515, 17 ticks, the fingertip over BACK's rectangle at pointing distance all the while;
+  "once the fingertip has left the tapped plate's rectangle the tiles light under it again, there too": "back,
+  lifting -0.002: expected [ 'shop.hover:peanuts' ] to deeply equal []".
+- The change, src/shop/touch.ts only: the reader keeps the rectangle of the plate a hand's fingertip tapped (BUY or
+  BACK) and tells no hover for that hand while its fingertip is over that rectangle no farther off the face than
+  TOUCH.hoverM (0.045 m); out of the rectangle, off the face or farther off, the memory is dropped. A tap of a tag
+  or tile drops it too; a tap in the rectangle is a tap as before. The menu, the engine and the drawing are not
+  touched; no second page opens, as before.
+- With it: tests/shop.cardhands.test.ts 11 of 11; the shop's 47 files 563 of 563, 180.53 s (561 + the two new),
+  expected failures 0, skips 0; tsc 0. Local commit c69c608fd67c55501158027c7ed6b28b25ccc57e, not pushed until it
+  is read on the two merges.
+- Four changes made to the reader one at a time, each failed and was put back: the tile is pointed at although
+  the finger is still on the plate (both new tests fail); the distance off the face is not read (the lifted
+  finger: "expected [] to deeply equal [ 'shop.hover:dice' ]"); the memory is never dropped ("expected [
+  'shop.hover:none' ] to deeply equal [ 'shop.hover:dice' ]"); BUY is not remembered ("buy, lifting -0.002:
+  expected [ 'shop.hover:peanuts' ] to deeply equal []").
+- BUY does not shut the big view today (src/shop/menu.ts `tapBuyButton` leaves the view), so in the takes only
+  BACK shows it; BUY is covered by the reader's own test.
+
+## B1305 (3): read on the two merges, pushed, drawn, 05:16 to 05:42 UTC
+
+- On c69c608fd67c55501158027c7ed6b28b25ccc57e itself: the shop's 47 files 563 of 563, 180.22 s. On the merge
+  51ea1e58ee7b80fe3877c0a3a9c4afe9e4033268 (c69c608f + fd6285a43d3bc3f9c0536b1be5f0667ab40278a9): tsc 0; the three
+  whole-night files 22 of 22, 126.84 s; the nine tests/talk* files 160 of 160, 337.16 s. On the scratch
+  bbfe32b8c5a8cf15bfaa6d565434cf9fc3107448 (the heads' c05cb12fa07821d796baff1e361bb065b7cceaa7, merge 7, +
+  c69c608f): tsc 0; 22 of 22, 127.77 s; 160 of 160, 341.08 s; the shop's 563 of 563, 176.31 s. Trees clean,
+  expected failures 0, skips 0 in each. This reads step A (8b355b33) on merge 7 as well.
+- Pushed as the merge a01c30623b5c60465d7b26e157e88d0b3f35ea64 (parents the notes dbbdc825 and c69c608f; the tree
+  is c69c608f's with this file's later lines; tsc 0).
+- Drawn 05:38 to 05:40 UTC, rough tier, from the heads' f9299b355ec62d55d51a4058715d5d5f56a42c8a (merge 8): before
+  = scratch 88c631cae5a0304da7d9b051c45c9bd415914994 (+ dbbdc825), after = scratch
+  7306ee13104f39400d5f34b2139f26cde0ece703 (+ a01c3062); never pushed; trees clean after (0, 0). The still
+  `cardhands.mjs --plays in-hand --whats back` (two ticks after BACK), both lenses: before, the seventh tile
+  (tonic) is drawn with the pointed-at frame under the fingertip; after, no tile is. Pixels that differ between
+  the two, read on the tool's own PNGs (not committed; the committed pictures are their JPEG q90): 8,557 of
+  921,600 at the read lens, 1,423 at the eyes' lens. Proofs: pipeline/look/bench/shop_pass57 (1.07 MB, no PNG).
+
+## B1317 (7): the one-of-each frame's triangles on the heads' merge 8, read 05:39 UTC
+
+- `manybought.mjs --tier rough --things camera --one-of-each` on the scratch 7306ee13 (heads f9299b35 + a01c3062),
+  tree clean: the whole frame 98 draws, 197,066 triangles (201,961 on the heads' e8f72fa8 at 04:45 UTC: 4,895
+  fewer). Under the bar of 200,000 by 2,934. Of them the shop's own 14,678 in 10 draws (the bought things alone
+  7,332 in 8 draws; the one still shape 15 things / 5,652 triangles; the one shadow shape 21 things / 7,334).
+
+## B1315 (6): the lower band, started 05:41 UTC (the lead's B1320 (3) at 10:42 PM MT: the band as built stands)
+
+- The test first, on the old drawing: tests/shop.card-layout.test.ts, the new row "the card's lower band carries the
+  coffee ring and, under the grid, one rule in the border's ink, and nothing else": 1 failed ("film (1024x674) Buy it
+  again $99999: the ring's top in the band: expected 110.32 to be greater than 485.28"; the ring's box with its
+  stroke began 110 px from the card's top, the band begins at 485.28).
+- The change (local commit 229e9a2e407de4deee09b327a5a66ea6894614f8 on a side branch, not yet pushed):
+  src/shop/card.ts gets four numbers in HOUSE_CARD_LAYOUT (bandRuleY 0.746 of the height = the grid's end 0.72 + a
+  row's gap 0.026; bandRingX 0.80 of the width, bandRingY 0.875 of the height, bandRingR 0.072 of the width);
+  src/shop/draw3d.ts draws the ring once after the border, at that place in both views (it stood at 0.84 w, 0.34 h,
+  r 0.11 w in the first view and at 0.14 w, 0.80 h, r 0.10 w in the big view), and in the first view one line in
+  the palette's crimson, max(1.5, 0.0024 w) wide (the inner border's weight), from 0.055 w to 0.945 w. On the film
+  canvas (1024 x 674): the band's top 485.3 px, the rule at 502.8, the ring's box 512.0 to 667.5 px (155.6 across
+  with its stroke), the card's edge 674; it lies over the border's two lines at the lower edge. No draw call, no
+  mesh and no texture is added: the same canvas is painted.
+- The row reads every arc, straight line, word and ground of the 3 tabs x 2 states and the 18 pages x 2 states at
+  both canvas sizes (12 first views, 72 pages): one ring in the palette's ring colour, its box under the band's top
+  and on the card, clear of every tile and tag, of BUY, BACK and the big view's picture frame; one line in the band
+  of the first view (ink, weight, level, ends, under the tiles, above the ring) and none in the big view; no word
+  in the band; no ground in the band but the big view's picture frame (B1305, 4); one place and size in all 84.
+- Eight changes made to the code one at a time, each failed the row and was put back (cmp to the kept copy, then
+  the row passes): the ring at 0.11 w ("the ring's top in the band: expected 470.9 to be greater than 485.28");
+  the ring at 0.20 w ("lighter: the ring clear of the picture's frame"); the ring's middle at 0.80 h (461.4 against
+  485.28); the rule not stroked ("one line in the band: expected 0 to be 1"); the rule in the black ink ("expected
+  '#0d0805' to be '#841715'"); a word printed in the band ("expected [ 'EST. 1974' ] to deeply equal []"); the old
+  ring left in the first view as well ("one coffee ring: expected 2 to be 1"); a rule in the big view too ("one
+  line in the band: expected 2 to be 1").
+- On the working tree before the commit: tsc 0; the shop's 47 files 564 of 564, 177.77 s (563 + the new row),
+  expected failures 0, skips 0. The runs on the commit and on the two merges follow.
+- On the commit 229e9a2e itself (05:46 UTC): the shop's 47 files 564 of 564, 175.98 s. On the merge
+  8449c0ed0abc478e822ee4e52d55873ba0471834 (229e9a2e + fd6285a43d3bc3f9c0536b1be5f0667ab40278a9): tsc 0; the three
+  whole-night files 22 of 22, 119.31 s; the nine tests/talk* files 160 of 160, 333.00 s. Trees clean (0, 0);
+  expected failures 0, skips 0.
+- On the scratch 0a4b89f1b96ecc57029c81ef39e57c75a9aa1c26 (the heads' f9299b355ec62d55d51a4058715d5d5f56a42c8a,
+  merge 8, + 229e9a2e; never pushed), 05:57 to 06:08 UTC: tsc 0; the three whole-night files 22 of 22, 122.79 s;
+  the nine tests/talk* files 160 of 160, 334.12 s; the shop's 47 files 564 of 564, 176.49 s. Tree clean; expected
+  failures 0, skips 0. The first run of step A and of B1305 (3) on merge 8 as well.
+- Pushed 06:08 UTC as the merge 852021ea9fa9cba91fab2292646bed757d8768ac (parents the notes e86add97 and
+  229e9a2e; the tree differs from 229e9a2e's by this file alone; tsc 0). Named to the joiner in B446's form.
+- Drawn 06:08 to 06:38 UTC from the heads' f9299b35 (still the newest at 06:08 UTC): before = the scratch
+  7306ee13104f39400d5f34b2139f26cde0ece703 (+ a01c3062), after = the scratch
+  4df212471ecaede1eb2a20c7b4aea01a0c96a3e9 (+ 852021ea); never pushed. 0 draws added: the one-of-each frame
+  98 draws / 197,066 triangles before and after (the shop's own 10 draws / 14,678 both); the held card's frame
+  (seat3x, shop.card.in-hand frame 290, rough) 68 calls / 153,365 triangles before and after.
+- Seen in the rough pictures at 3 times (right hand holding): before, the ring lies behind the fourth tile of the
+  first row and the band is bare; after, the rule runs under the grid from the first tile's left edge to the
+  fourth's right edge and the ring stands under it at the right, its left edge behind the holding hand's second
+  fingertip, its lower edge over the border's lines; in the big view the same ring at the same place, under BACK,
+  right of the fingertips, no rule.
+
+## B1262 (1): is a paid order served before the page leaves the room? Read 06:40 UTC on 852021ea; nothing built
+
+- STATED by the code, the page's side (none of it the shop's, none edited): `src/ui/system.ts` (line 307) sets
+  `world.ui.screen` to "over" on the step the game's view says the night is over; `src/ui/page/page.ts` (lines 268
+  to 283) calls `page.standUp()` on its next frame that reads "over"; `src/main.ts` (line 366) then calls
+  `api.stand()`, and `src/capture/api.ts` (line 359) steps the night (`engine.follow`) only while seated, at most
+  `clock.maxCatchUpTicks` = 4 ticks for one drawn frame (tickHz 60). In a headset the same loop asks the session
+  to end on the frame it draws the night over (line 381). So after the tick the night ends the world is stepped
+  for the rest of that frame's 4 ticks and for the frames until the page stands up, and then not again: a later
+  "Sit down" finds the screen "over" and stands up at the next frame (src/core/HANDOVER.md, point 5, STATED).
+- MEASURED on the shop's serve alone (a scratch test with `createShopEngine`, run once and deleted, not
+  committed): the reach is 149 ticks, the slide 79; an order paid for comes to the felt 228 steps after its reach
+  begins, night over or not. With the night over from the step after the buy: delivered 227 steps after the end;
+  over at step 60 of the reach: 168 after; over on the first step of the slide: 79 after; over 28 steps before the
+  felt: 28 after; over on the last step but one: 1 after. An order paid for and held (`waiting`) begins its reach
+  only when its hold ends, so 228 steps at the least.
+- So, STATED from the two together: a paid order is on the felt before the page leaves only if it was within the
+  few ticks the page still steps (4 for a frame) of the end of its slide when the night ended; a held one, one in
+  the reach, and one in the slide's first 70 ticks or so are not served on the page. His dollars at `player_left`
+  already lack the price (the spend is taken before the reach), and `world.shop.bought` gets its row on the tick
+  of delivery (src/shop/buying.ts, the `delivered` branch), so such an order is in neither.
+- UNKNOWN still: the count of frames the page steps between the night's end and its standing up, on a desktop and
+  in a headset (not run in a browser here; the ask was a reading). Nothing is built or changed for this.
+
+## The band: two corrections to what I wrote of the pictures, and where a ring is clear of what (06:50 UTC; nothing built)
+
+- CORRECTION 1. In the take shop.card.in-hand it is the LEFT hand that holds the card (the right one points); I
+  wrote "right hand holding" above. The strips the layout's test holds (tests/shop.card-layout.test.ts,
+  LEFT_HAND_FINGERS, MEASURED earlier on the take's tick 230) put the left hand's skin at 0.45 to 0.80 of the
+  width, up to 0.263 of the height; the right hand's is its mirror, 0.20 to 0.55. The hand not drawn is the right.
+- CORRECTION 2. On the felt (film), read again at the picture's own size (2,720 x 1,530; I had read it shrunk):
+  the ring's left arc does show, faint, left of the right thumb's tip; the rest of it is under the thumb.
+- Where a ring of this size (its box 0.152 of the width by 0.231 of the height) is clear of what, from those
+  strips, the big view's picture frame (0.06 to 0.42 of the width, down to 0.10 of the height from the lower
+  edge) and the resting right thumb on the felt (by eye on the film picture: right of about 0.78 of the width):
+  - at 0.80 (as built): its left half's lower part is under the left hand's last two strips (0.70 to 0.80, up
+    to 0.188 and 0.163); clear of the right hand's; clear of the frame; on the felt its right three quarters
+    are under the resting thumb;
+  - at 0.885 (the furthest right inside the inner border): clear of both holding hands' strips (its box 0.809
+    to 0.961) and of the frame; on the felt wholly under the resting right hand;
+  - at 0.125 (the furthest left): clear of both holding hands' strips (its box 0.049 to 0.201) and seen whole
+    on the felt; in the big view it lies over the picture frame's lower left corner;
+  - between 0.20 and 0.80 a holding hand of one side or the other lies over it.
+  So no place in the band is clear of all four at this size. UNKNOWN: the thumb's edge as a count (read by eye).
+- (The heading above says 06:50 UTC; it was written at 06:43 UTC.) `src/shop/AGAINST-KIT13.md`, section 3's row
+  on the card stock and the ring, brought to what stands on 852021ea (06:46 UTC); no code changed.
+
+## B1338 (received 06:47 UTC Dec 6)
+
+- (1) STATED by the lead: 0.80 stands, nothing moved; the band is taken as built at 852021ea.
+- (2) in work: one run of the desktop page (live play, the page's own clock, "Sit down" clicked) on scratch
+  4df21247 (heads f9299b35, merge 8, + 852021ea), a buy pressed about 60 steps before the leave. Nothing in src/.
+  First look with the stepped clock (MEASURED, seed 1, rough): buy pressed at tick 200, the order waits 41 ticks,
+  the money is taken on tick 242 (200 -> 190 dollars), the reach begins on 243; a leave pressed at 260 gives
+  player_left on that tick and world.ui.screen is "over" from tick 261 while world.game.over stays false
+  (the step waited on is Sal's end_night). Stepped on (which the page does not do), the slide begins at 392 and
+  the row is in world.shop.bought at 471.
+- The heads' branch has moved to 28322425 (merge 9) since; (2) is read on the scratch of merge 8 as ordered.
+- A fact from the packer (11:48 PM MT), his machine: in the unit project run whole (413 files at once),
+  tests/shop.takeoff-night.test.ts seed 1 took 66,508 ms and seed 2 62,408 ms against the 60,000 ms limit.
+  MEASURED here on b6bda1bd, the file alone: seed 1 9,042 ms, seed 2 6,736 ms; in the shop's own run of 47 files
+  the whole file took 50,661 ms (band's run). No limit is touched.
+
+### B1338 (2): the row (MEASURED, desktop page; a headset UNKNOWN)
+
+Scratch 4df21247 (heads f9299b35 + 852021ea), clean; built site, ?mode=live&tier=rough&seed=1, window 1280x720,
+the pinned headless browser on the software GPU; "Sit down" clicked (the click came back after 40.2 s), the clock
+the page's own. Record: pipeline/look/bench/shop_pass59/.
+
+| what | read |
+|---|---|
+| buy pressed (shop.buy:lighter, $10) | tick 200; the order waits 41 ticks |
+| the money taken | tick 242: 200 -> 190 dollars; the reach begins on 243 |
+| leave pressed | tick 260; player_left on tick 260 with 190 dollars |
+| the night's end E (first tick with world.ui.screen "over") | 261: 61 steps after the buy's press, 18 steps into the reach |
+| the page's last tick F | 264: 3 steps past the end, all in the frame the end fell in (4 ticks a frame) |
+| ticks moved in the 6 s after the page stood up | 0 |
+| after the page stood up | dollars 190, world.shop.bought [] (0 rows), world.shop.serve still bought.1 lighter reaching_under since 243, orders [], seated false, the page shows "Sit down" |
+| the same night stepped to F | the same world, field for field |
+| stepped on past F (the page does not) | slide from 392, the row in world.shop.bought at 471 (210 steps after the end) |
+
+The frames here: 66 in 216.6 s seated (0.3 a second, 1.2 ticks a second): every frame owed its 4 ticks, so the 3
+steps past the end are this machine's; at a screen's own beat it is 0 to 3 by the code (STATED), not measured.
+world.game.over stays false to the end of the look (the step waited on is Sal's end_night); the page reads
+world.ui.screen, which is "over" from view.nightOver.
+
+### B1338 (3)
+
+No take holds the card in the right hand: src/shop/cardhands.ts has two `take` steps (plays "in-hand" and "held"),
+both `hand: "left"`; "where-it-lies" takes nothing up. The step's type allows the right hand; no play uses it.
+No code changed, no picture drawn.
+
+## B1343 (5) and B1345 (received 07:02 and 07:04 UTC Dec 6)
+
+- B1343 (5), the two ragged fingertips and the flap on the held card: the hold's pose, the hands' builder's
+  (named to him). MEASURED on scratch 4df21247 from the hands' skeleton against the card's plane, play in-hand,
+  ticks 452 and 580, joint middles (u from the card's left edge, v up from its lower edge, off = mm in front of
+  the face): grip "pinch" (the generic stand-in, src/hands/grips.ts), curls 0.48 / 0.28 / 0.90 / 0.90 / 0.90;
+  middle u 0.61 v 0.23 off -12.7 -> u 0.62 v 0.12 off +3.6 -> tip v -0.01 off +9.8 (through the card);
+  ring u 0.72 v 0.11 off -4.1 -> tip v 0.00 off +1.2 (tip half through); thumb's last joint u 0.48 v 0.01
+  off -6.5, tip u 0.50 v 0.21 off -10.2 (behind; its skin comes through at the lower edge: the flap);
+  index tip off -10.1 and little tip off -13.6, wholly behind. No pad lies on the face.
+- B1345 (2), the road ruled: a price taken for a thing not yet in world.shop.bought at the night's end is given
+  back on that tick, once, and the serve's row cleared; the night's end is the first of view.nightOver and
+  world.game.over. In work: tests/shop.nightend.test.ts written first and red on 2d415362 (4 of 5 rows: the
+  card's dollars 190 where 200 is asked, in the reach, in the slide and for the unpaid order that today is
+  dropped only at world.game.over; the engine's own row keeps its paid order), then src/shop/buying.ts,
+  engine.ts and system.ts; the five rows pass; the shop's whole run and the merges are next. Not pushed yet.
+- B1345 (3): the right hand's hold closes as not in the game. (4): no limit touched, nothing made lighter.
+
+## B1345 (2), the giving back at the night's end: built, on a local commit, being read on the merges (07:23 UTC Dec 6)
+
+- Local commit 1cfc032ee8953c3feec97db34f665d2df6a73c54 (not pushed until the merges are read): src/shop/buying.ts,
+  src/shop/engine.ts, src/shop/system.ts; tests/shop.nightend.test.ts (new, 5 rows); two rows of the shop's own
+  changed by name (below). No file outside the shop's folders.
+- RED first, MEASURED on 2d415362 (/tmp/b1338/red_values.log): 4 failed | 1 passed. The page's row (buy 200, leave
+  260): the card's dollars 190 where 200 is asked; the unpaid order left at 220: 190 (the order was kept until
+  world.game.over); the leave in the slide: 190; the engine alone: its paid order still in the queue. The row
+  "handed over before the leave" passes before and after.
+- GREEN, MEASURED on the working tree that became 1cfc032e: 5 of 5. Row 1 at the page's last tick 264: the card's
+  dollars 200, world.shop.bought 0 rows, world.shop.serve null, one giving back
+  { bought.1, lighter, 1 stack, $10, tick 261, in the reach }, serve changes 1 none / 242 taking_payment /
+  243 reaching_under / 261 none; the same 320 ticks later. The game's own count (world.game.view.seats.You.dollars)
+  still says 190: that line is in src/game, not the shop's.
+- MUTATIONS, MEASURED, each undone after (/tmp/b1345/mut.log), 10 of 10 fail: the gate on world.game.over alone
+  (3 rows fail); no adding to the wallet read from the view (2); a thing in its slide not named to go (1); the
+  paid order kept in the queue (3: 270 dollars); dropped with no giving back (3); the engine writes the row and
+  adds no stacks (1); the old filter that serves a paid order after the night (3); the old branch that begins a
+  reach on the night's last tick (tests/shop.economy-stress.test.ts, 1); the step not carrying the row out (1);
+  the settle before the presses not carrying it (2).
+- THE SHOP'S OWN FILES on the working tree, first run: 48 files, 567 passed, 2 failed, 0 skipped, 0 expected
+  failures, 184.60 s. The two, by name, both pinned on the old road and changed to the ruled one:
+  (a) tests/shop.economy-stress.test.ts "buys all 18 catalog items ... settleTakingPayment + onNewNight edge
+  cases", edge 3: it held that a price taken on the tick the night ends begins a reach after the night
+  ("shop.under", the order kept, reaching_under). Now: no "shop.under", the queue empty, one giving back
+  "beer 1 stack $10 taking_payment", no beer in purchaseHistory, the same call again gives nothing back.
+  (b) tests/shop.guard.test.ts, the still-head night of seed 1: the test's own count of the guard's drops skipped
+  an order that left "the night not over" by world.game.over alone; it now reads the first of view.nightOver and
+  world.game.over. The count that moved, names checked against /tmp/band/v3/shop.log (852021ea): 26 -> 25 dropped
+  by the guard; the 25 are the same things on the same ticks; the one that left is "peanuts on tick 58830", an
+  unpaid order pressed at 49830 that the guard dropped 9 ticks after view.nightOver (58821) and that now leaves
+  with the night at 58821. 59,061 ticks, 197 presses, 42 orders, 16 served, the longest wait 10,799 ticks
+  (hairspray, order_29), most in the queue 6, most standing 8, most of one thing 2: all as before. Plate ticks
+  BUY 883,829 -> 884,018, ORDERED 174,947 -> 174,938 (that order's 9 ticks), TABLE'S FULL 4,322 -> 4,142 (its
+  180). After the change the three files: 19 of 19.
+- WHAT ELSE CHANGES with the night's end read at view.nightOver (the shop's side only): from that tick the shop
+  takes no press and starts no serve (before: until world.game.over, 240 ticks later in the guard's night, where
+  Sal still speaks). A thing that the cap sent away to make room for a reach that is then given back is not
+  brought back. No row yet for a paid order held "waiting" by the cap at the night's end: the code treats every
+  paid phase with one filter; by a test of its own UNKNOWN.
