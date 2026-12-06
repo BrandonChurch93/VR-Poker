@@ -15,7 +15,7 @@ import {
   houseCardUvToWorldPoint,
 } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
-import { ROUGH_THINGS_ONE_SHADOW_SHAPE, SHADOW_SHAPE_NAME } from "../src/shop/roughthing";
+import { ROUGH_THINGS_ONE_SHADOW_SHAPE, SHADOW_SHAPE_NAME, STILL_SHAPE_NAME } from "../src/shop/roughthing";
 import { buildLights, liveStrengths, SEAT_NAMES } from "../src/world";
 import { drawnCountOf, modelNameOf, SHOP_DRAWN_ITEMS, tableStandIn, withTable, picturesOf, PICTURES_WITH_ALL_BOUGHT, picturesWithAllBought } from "./shop.things-helper";
 
@@ -827,8 +827,15 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
       // on both tiers. That the one shape carries the film shapes' colour, roughness and metalness triangle for
       // triangle is held by tests/shop.roughthing.test.ts.
       const materialsByTierAndLamp = new Map<string, MaterialResponseEntry[]>();
+      // The one still shape (the lead's B930, point 7, Dec 5) is a bought thing's shape too: on the rough tier it
+      // draws the joined shapes of the resting plain things as one, with their material's numbers, and is not
+      // built on the film tier. It is left out here with them and by its name only; its material goes through
+      // the strict checks below like every other, and that its numbers are the joined shape's is held by
+      // tests/shop.onestill.test.ts.
       const notOfThings = (list: readonly MaterialResponseEntry[]): MaterialResponseEntry[] =>
-        list.filter((e) => !/^shop\.(prop|thing)\./.test(e.meshPath)).map((e) => ({ ...e, meshPath: e.meshPath.replace(/mesh#\d+/, "mesh") }));
+        list
+          .filter((e) => !/^shop\.(prop|thing)\./.test(e.meshPath) && !e.meshPath.endsWith(`/${STILL_SHAPE_NAME}`))
+          .map((e) => ({ ...e, meshPath: e.meshPath.replace(/mesh#\d+/, "mesh") }));
       const stage = makeStage("film");
       const lights = buildLights(stage.root, [1.2, 2.0, -1.9]);
 

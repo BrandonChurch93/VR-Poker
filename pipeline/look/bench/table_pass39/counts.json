@@ -1,0 +1,453 @@
+{
+ "heads": "f9299b355ec62d55d51a4058715d5d5f56a42c8a (merge 8), in the base 6c3b8f9286100cef5fe706edf88a1b87c060a9e4 = the joiner's 5610ccaaf4aad3bc3dbddbbb0ada4c14f8712aa1 + the heads",
+ "left": "the pushed tip 76272e987166ace8f96dafa361d047ae250c3532 (no shade)",
+ "right": "a5054a1761c77039169e421cb70440dc764062ce (the shade of the card in front)",
+ "box": [
+  1650,
+  650,
+  2150,
+  1000
+ ],
+ "tiers": {
+  "film": {
+   "left": {
+    "commit": "2c7226e5ee59f014c7527e6e4c3872c0346ce4eb",
+    "parents": [
+     "6c3b8f9286100cef5fe706edf88a1b87c060a9e4",
+     "76272e987166ace8f96dafa361d047ae250c3532"
+    ],
+    "changes": 0,
+    "draws": 401,
+    "triangles": 3021429,
+    "pngSha256": "11a5f59c2ea83bb6b2f16583e1a85473affad4ba2644129cae3af67761fd80ee",
+    "wholeEdge": {
+     "found": 1,
+     "of": 5,
+     "edgesGiven": "1712.7,832.3 1883.5,979.7; 1772.0,770.1 1885.9,945.1; 1852.1,729.2 1900.7,915.3; 1947.7,711.8 1926.3,892.9; 2052.7,720.1 1960.3,879.8",
+     "cards": [
+      {
+       "card": 1,
+       "found": true,
+       "kept": 30,
+       "of": 39,
+       "spreadPx": 1.0974856534752047,
+       "why": null
+      },
+      {
+       "card": 2,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "19 of 19 steps, spread 7.5 px"
+      },
+      {
+       "card": 3,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "8 of 8 steps, spread 4.2 px"
+      },
+      {
+       "card": 4,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "8 of 8 steps, spread 2.7 px"
+      },
+      {
+       "card": 5,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "8 of 8 steps, spread 3.0 px"
+      }
+     ]
+    },
+    "upperPartOnly": {
+     "found": 0,
+     "of": 5,
+     "edgesGiven": "1719.5,838.2 1818.6,923.7; 1776.6,777.1 1842.6,878.6; 1854.0,736.6 1882.2,844.6; 1946.8,719.0 1934.4,824.1; 2049.0,726.5 1995.4,819.1",
+     "fromTo": [
+      0.04,
+      0.62
+     ],
+     "cards": [
+      {
+       "card": 1,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "20 of 22 steps, spread 3.4 px"
+      },
+      {
+       "card": 2,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "14 of 14 steps, spread 8.2 px"
+      },
+      {
+       "card": 3,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "9 of 9 steps, spread 4.8 px"
+      },
+      {
+       "card": 4,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "8 of 8 steps, spread 3.9 px"
+      },
+      {
+       "card": 5,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "8 of 8 steps, spread 2.9 px"
+      }
+     ]
+    }
+   },
+   "right": {
+    "commit": "0503983a5f66b71283c7a7c1fe74758268bfb014",
+    "parents": [
+     "6c3b8f9286100cef5fe706edf88a1b87c060a9e4",
+     "a5054a1761c77039169e421cb70440dc764062ce"
+    ],
+    "changes": 0,
+    "draws": 401,
+    "triangles": 3021429,
+    "pngSha256": "92f71ff5c0c6d2560d26fea426da6974de19f9ac6092079f972a87cb733f6352",
+    "wholeEdge": {
+     "found": 5,
+     "of": 5,
+     "edgesGiven": "1712.7,832.3 1883.5,979.7; 1772.0,770.1 1885.9,945.1; 1852.1,729.2 1900.7,915.3; 1947.7,711.8 1926.3,892.9; 2052.7,720.1 1960.3,879.8",
+     "cards": [
+      {
+       "card": 1,
+       "found": true,
+       "kept": 30,
+       "of": 39,
+       "spreadPx": 1.0974856534752047,
+       "why": null
+      },
+      {
+       "card": 2,
+       "found": true,
+       "kept": 29,
+       "of": 36,
+       "spreadPx": 0.839769853774201,
+       "why": null
+      },
+      {
+       "card": 3,
+       "found": true,
+       "kept": 26,
+       "of": 33,
+       "spreadPx": 0.6923076705461166,
+       "why": null
+      },
+      {
+       "card": 4,
+       "found": true,
+       "kept": 28,
+       "of": 31,
+       "spreadPx": 0.3053629458760491,
+       "why": null
+      },
+      {
+       "card": 5,
+       "found": true,
+       "kept": 30,
+       "of": 32,
+       "spreadPx": 0.296653242025441,
+       "why": null
+      }
+     ]
+    },
+    "upperPartOnly": {
+     "found": 0,
+     "of": 5,
+     "edgesGiven": "1719.5,838.2 1818.6,923.7; 1776.6,777.1 1842.6,878.6; 1854.0,736.6 1882.2,844.6; 1946.8,719.0 1934.4,824.1; 2049.0,726.5 1995.4,819.1",
+     "fromTo": [
+      0.04,
+      0.62
+     ],
+     "cards": [
+      {
+       "card": 1,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "20 of 22 steps, spread 3.4 px"
+      },
+      {
+       "card": 2,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "21 of 21 steps, spread 6.8 px"
+      },
+      {
+       "card": 3,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "19 of 19 steps, spread 7.7 px"
+      },
+      {
+       "card": 4,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "17 of 18 steps, spread 4.0 px"
+      },
+      {
+       "card": 5,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "18 of 18 steps, spread 3.9 px"
+      }
+     ]
+    }
+   }
+  },
+  "rough": {
+   "left": {
+    "commit": "2c7226e5ee59f014c7527e6e4c3872c0346ce4eb",
+    "parents": [
+     "6c3b8f9286100cef5fe706edf88a1b87c060a9e4",
+     "76272e987166ace8f96dafa361d047ae250c3532"
+    ],
+    "changes": 0,
+    "draws": 81,
+    "triangles": 177928,
+    "pngSha256": "e97e7f9f237e4395d06150151ceca7f7f6bb3d0d1af7e5f1e041ccb1061e74cc",
+    "wholeEdge": {
+     "found": 3,
+     "of": 5,
+     "edgesGiven": "1712.7,832.3 1883.5,979.7; 1772.0,770.1 1885.9,945.1; 1852.1,729.2 1900.7,915.3; 1947.7,711.8 1926.3,892.9; 2052.7,720.1 1960.3,879.8",
+     "cards": [
+      {
+       "card": 1,
+       "found": true,
+       "kept": 33,
+       "of": 39,
+       "spreadPx": 0.7688096165864127,
+       "why": null
+      },
+      {
+       "card": 2,
+       "found": true,
+       "kept": 28,
+       "of": 36,
+       "spreadPx": 0.8259007406718661,
+       "why": null
+      },
+      {
+       "card": 3,
+       "found": true,
+       "kept": 19,
+       "of": 26,
+       "spreadPx": 0.9782290172079815,
+       "why": null
+      },
+      {
+       "card": 4,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "10 of 10 steps, spread 4.7 px"
+      },
+      {
+       "card": 5,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "8 of 8 steps, spread 2.7 px"
+      }
+     ]
+    },
+    "upperPartOnly": {
+     "found": 1,
+     "of": 5,
+     "edgesGiven": "1719.5,838.2 1818.6,923.7; 1776.6,777.1 1842.6,878.6; 1854.0,736.6 1882.2,844.6; 1946.8,719.0 1934.4,824.1; 2049.0,726.5 1995.4,819.1",
+     "fromTo": [
+      0.04,
+      0.62
+     ],
+     "cards": [
+      {
+       "card": 1,
+       "found": true,
+       "kept": 16,
+       "of": 22,
+       "spreadPx": 0.47787327142081826,
+       "why": null
+      },
+      {
+       "card": 2,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "21 of 21 steps, spread 6.8 px"
+      },
+      {
+       "card": 3,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "14 of 14 steps, spread 8.3 px"
+      },
+      {
+       "card": 4,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "13 of 14 steps, spread 3.7 px"
+      },
+      {
+       "card": 5,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "8 of 8 steps, spread 2.8 px"
+      }
+     ]
+    }
+   },
+   "right": {
+    "commit": "0503983a5f66b71283c7a7c1fe74758268bfb014",
+    "parents": [
+     "6c3b8f9286100cef5fe706edf88a1b87c060a9e4",
+     "a5054a1761c77039169e421cb70440dc764062ce"
+    ],
+    "changes": 0,
+    "draws": 81,
+    "triangles": 177928,
+    "pngSha256": "7c84a4274f9540ab98560a9b04c0f3db8cb3440dd06e609c030bd5b911b90c35",
+    "wholeEdge": {
+     "found": 5,
+     "of": 5,
+     "edgesGiven": "1712.7,832.3 1883.5,979.7; 1772.0,770.1 1885.9,945.1; 1852.1,729.2 1900.7,915.3; 1947.7,711.8 1926.3,892.9; 2052.7,720.1 1960.3,879.8",
+     "cards": [
+      {
+       "card": 1,
+       "found": true,
+       "kept": 33,
+       "of": 39,
+       "spreadPx": 0.7688096165864127,
+       "why": null
+      },
+      {
+       "card": 2,
+       "found": true,
+       "kept": 29,
+       "of": 36,
+       "spreadPx": 0.3135827426001911,
+       "why": null
+      },
+      {
+       "card": 3,
+       "found": true,
+       "kept": 26,
+       "of": 33,
+       "spreadPx": 0.19164416195974784,
+       "why": null
+      },
+      {
+       "card": 4,
+       "found": true,
+       "kept": 28,
+       "of": 31,
+       "spreadPx": 0.27497859435664995,
+       "why": null
+      },
+      {
+       "card": 5,
+       "found": true,
+       "kept": 30,
+       "of": 32,
+       "spreadPx": 0.2186045618168156,
+       "why": null
+      }
+     ]
+    },
+    "upperPartOnly": {
+     "found": 2,
+     "of": 5,
+     "edgesGiven": "1719.5,838.2 1818.6,923.7; 1776.6,777.1 1842.6,878.6; 1854.0,736.6 1882.2,844.6; 1946.8,719.0 1934.4,824.1; 2049.0,726.5 1995.4,819.1",
+     "fromTo": [
+      0.04,
+      0.62
+     ],
+     "cards": [
+      {
+       "card": 1,
+       "found": true,
+       "kept": 16,
+       "of": 22,
+       "spreadPx": 0.47787327142081826,
+       "why": null
+      },
+      {
+       "card": 2,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "21 of 21 steps, spread 6.4 px"
+      },
+      {
+       "card": 3,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "19 of 19 steps, spread 7.1 px"
+      },
+      {
+       "card": 4,
+       "found": false,
+       "kept": null,
+       "of": null,
+       "spreadPx": null,
+       "why": "17 of 18 steps, spread 3.4 px"
+      },
+      {
+       "card": 5,
+       "found": true,
+       "kept": 16,
+       "of": 18,
+       "spreadPx": 0.24204143428406638,
+       "why": null
+      }
+     ]
+    }
+   }
+  }
+ }
+}

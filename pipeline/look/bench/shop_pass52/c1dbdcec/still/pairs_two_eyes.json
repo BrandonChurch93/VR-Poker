@@ -1,0 +1,78 @@
+{
+ "still/each21_eyes_twoeyes_rough.png": {
+  "a": "9023d432/still/each21_eyes_nt_twoeyes_rough.png",
+  "b": "c1dbdcec/still/each21_eyes_twoeyes_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0,
+  "leftHalf": {
+   "pixels": 460800,
+   "over0": 0,
+   "largestStep": 0
+  },
+  "rightHalf": {
+   "pixels": 460800,
+   "over0": 0,
+   "largestStep": 0
+  }
+ },
+ "still/each21_off_eyes_twoeyes_rough.png": {
+  "a": "9023d432/still/each21_eyes_nt_twoeyes_rough.png",
+  "b": "c1dbdcec/still/each21_off_eyes_twoeyes_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0,
+  "leftHalf": {
+   "pixels": 460800,
+   "over0": 0,
+   "largestStep": 0
+  },
+  "rightHalf": {
+   "pixels": 460800,
+   "over0": 0,
+   "largestStep": 0
+  }
+ },
+ "still/each21_stale_twoeyes_stale_rough.png": {
+  "a": "9023d432/still/each21_eyes_nt_twoeyes_rough.png",
+  "b": "c1dbdcec/still/each21_stale_twoeyes_stale_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 35028,
+  "over8": 30166,
+  "over32": 22124,
+  "largestStep": 246,
+  "box": [
+   706,
+   345,
+   1227,
+   574
+  ],
+  "meanStepWhereDiffer": 69.25,
+  "leftHalf": {
+   "pixels": 460800,
+   "over0": 0,
+   "largestStep": 0
+  },
+  "rightHalf": {
+   "pixels": 460800,
+   "over0": 35028,
+   "largestStep": 246
+  }
+ }
+}

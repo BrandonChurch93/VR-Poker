@@ -1377,8 +1377,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       clips.get(now.name)?.steps === sipRowNow.steps &&
       now.step > sipRowNow.grab &&
       now.step < sipRowNow.back &&
-      (s.action === "sip" || carryingCutSip || (s.cut === true && s.cutOf?.action === "sip"));
-    if (!servePlan && (!sipRowNow || (now.step !== sipRowNow.grab && now.step !== sipRowNow.back))) {
+      (Boolean(play) || s.action === "sip" || carryingCutSip || (s.cut === true && s.cutOf?.action === "sip"));
+    if (!servePlan && !glassCarriedNow && (!sipRowNow || (now.step !== sipRowNow.grab && now.step !== sipRowNow.back))) {
       const towardGrip = !!sipRowNow;
       if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
         wristGuard.apply();

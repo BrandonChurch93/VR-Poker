@@ -1,0 +1,17 @@
+{
+  "made": "Dec 5, 2026, 10:13 PM MT",
+  "agent": "world_light_m193",
+  "sourceCommit": "38ba683454357781cf0e3195ce4278f3cc25320f",
+  "baseCommit": "048b3f94f05c025d5762e75c74d6106b95c488f2",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "imageSha256": "8fde4c57f59f9f9e671d25d7278b3d16e937c14fd9e08032aa0b6f28123929a4",
+  "what": "B1292 (1)+(2) men built-head skin grade 3x before/after sheet on rough and film beside V1 copy (moved from proofs/ per B1314 (4))",
+  "tiers": ["rough", "film"],
+  "view": "room.v1",
+  "viewport": "1280x720",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 33,
+  "v1BoxesWithin10Of255": "12/12 on rough and film (max abs channel delta 9.4/255 rough, 9.5/255 film; Sal forehead p99 246.0->240.0; lips held at base)",
+  "referenceCopyUsed": "/tmp/b784_V1.png (copy only; references/approved untouched)"
+}

@@ -8,13 +8,13 @@
 //   3. things on a computed path move to where the path is at this tick
 //   4. the free things take clock.physicsSubsteps steps of the same length
 //   5. glasses lose what they lean past; strays of shop.alwaysComeBack are put back
-import type { Ctx, FrameInfo, HandSide, Inputs, ManState, Stage, System, Vec3, World } from "../../core/world";
+import type { Ctx, FrameInfo, HandSide, Inputs, ManState, Stage, System, Thing, Vec3, World } from "../../core/world";
 import { HAND_SIDES } from "../../core/world";
 import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, sanitizeSpin, stepFreeThings } from "./things";
-import { DEAL_GAP_SECONDS, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanOnItsWay, leavesOf, salLaysCardsDown, spotOf, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanOnItsWay, leavesOf, salLaysCardsDown, showRowOnItsWay, spotOf, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
@@ -85,7 +85,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "move": {
       if (e.kind === "move" && e.move === "fold") {
         let n = 0;
-        if (cardsAt(things, "fan", e.seat).length > 0 && e.seat !== "You") layFanOnItsWay(things, e.seat, false);
+        if (cardsAt(things, "fan", e.seat).length > 0 && e.seat !== "You") layFanOnItsWay(things, e.seat, false, tick);
         const folded = handOf(things, e.seat).filter((t) => t.heldBy === null);
         for (const t of folded) {
           discard(things, t, tick, clock, n * 4, e.seat === "You" ? undefined : { seat: e.seat, kind: "fold", nth: n, of: folded.length });
@@ -129,7 +129,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     }
     case "cards_swapped":
       if (e.count > 0) {
-        if (e.seat !== "You" && cardsAt(things, "fan", e.seat).length > 0) layFanOnItsWay(things, e.seat, false);
+        if (e.seat !== "You" && cardsAt(things, "fan", e.seat).length > 0) layFanOnItsWay(things, e.seat, false, tick);
         matchHand(world, e.seat, tick, clock);
       }
       break;
@@ -140,13 +140,21 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "hand_shown":
       // His cards go down face up in his row. The player's are left alone while a hand of his holds them.
       if (cardsAt(things, "fan", e.seat).every((t) => t.heldBy === null)) {
+        // His row still on its way down from his hand (cards.ts, startHomeWay) comes to lie face up.
+        showRowOnItsWay(things, e.seat);
+        const turned: Thing[] = [];
         for (const t of cardsAt(things, "row", e.seat)) {
           if (t.data.path) continue;
           t.data.spot = "fan";
           // It lies in the row already: it is turned over where it lies, with no way down from the hand.
-          if (e.seat !== "You" && typeof t.data.fanUp !== "number") t.data.fanUp = 0;
+          if (e.seat !== "You" && typeof t.data.fanUp !== "number") {
+            t.data.fanUp = 0;
+            if (t.data.faceUp !== true) turned.push(t);
+          }
         }
-        layFanOnItsWay(things, e.seat, true);
+        layFanOnItsWay(things, e.seat, true, tick);
+        // Turned over where it lies over SHOW_TURN_TICKS ticks, not in one (the lead's B1066, 1).
+        for (const t of turned) beginShowTurn(t);
       }
       break;
     case "pot_pushed": {
@@ -224,7 +232,7 @@ const syncSalFan = (world: World, tick: number) => {
   if (!sal) return;
   const things = world.things;
   if (salLaysCardsDown(sal, tick)) {
-    if (cardsAt(things, "fan", "Sal").length > 0) layFanOnItsWay(things, "Sal", false);
+    if (cardsAt(things, "fan", "Sal").length > 0) layFanOnItsWay(things, "Sal", false, tick);
     return;
   }
   if (sal.cards === "held") {

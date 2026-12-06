@@ -75,17 +75,27 @@ export const HOUSE_CARD_LAYOUT = {
   tabY: 0.068,
   tabH: 0.115,
   gridX: 0.055,
-  gridY: 0.22,
-  gridH: 0.72,
+  gridY: 0.205,
+  gridH: 0.515,
   gridGapX3: 0.022,
   gridGapX4: 0.016,
-  gridGapY: 0.032,
+  gridGapY: 0.026,
   gridRows: 2,
+  /**
+   * The band at the card's lower edge that carries no tile, as a part of the card's height (the lead's B1260, 2):
+   * the fingers of the hand that holds the card come up over its lower edge and lie on the face. Measured on the
+   * take `shop.card.in-hand`, from the eyes, the skin reaches 0.257 to 0.263 of the height (32 to 33 mm of 125)
+   * between 0.56 and 0.80 of the width with the left hand; the right hand is its mirror, so the band is the whole
+   * width. The grid ends where the band begins: gridY + gridH = 1 - heldFingersBand.
+   */
+  heldFingersBand: 0.28,
   detailRightX: 0.46,
   detailRightW: 0.48,
-  detailBtnH: 0.17,
-  detailBuyY: 0.50,
-  detailBackY: 0.72,
+  // The thing's big view: BUY over BACK, both above the band the holding hand's fingers lie in (the lead's
+  // B1282, 2). They were 0.17 high at 0.50 and 0.72, and BACK then lay under the fingers (25% of its box).
+  detailBtnH: 0.135,
+  detailBuyY: 0.43,
+  detailBackY: 0.585,
 } as const;
 
 /**

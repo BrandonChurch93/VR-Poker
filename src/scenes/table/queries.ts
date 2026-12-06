@@ -7,10 +7,11 @@ import type { HandSide, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } f
 import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
-import { ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
+import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
+import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf } from "./kinds";
-import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, layAt, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
-import { FAN, cardsOf, fanCardPose, holdPointOf, isCard, pathEnd, pinchOut, poseFan, spotOf, startPath } from "./cards";
+import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
+import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
 
@@ -144,7 +145,8 @@ export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAN
     if (!inPlayersFan && !(isFree(t) || (t.data.path && t.where === "air"))) continue;
     const distance = reachTo(t, point);
     if (distance > radius) continue;
-    const row = isCard(t) && spotOf(t) === "row" && t.data.seat === "You" && !t.data.path;
+    // His row, lying or on its way down from his hand to lie (B1271, 2), is taken as one fan. A card dealt to it, still flying, is not.
+    const row = isCard(t) && spotOf(t) === "row" && t.data.seat === "You" && (!t.data.path || typeof t.data.homeN === "number");
     const id = row ? FAN_ID : t.id;
     if (out.some((g) => g.id === id)) continue;
     out.push({ id, distance, grip: row ? "card fan" : kindOf(t.kind).grip, y: t.p[1] });
@@ -160,7 +162,15 @@ const playersFan = (things: ThingsSlice) => cardsOf(things).filter((t) => t.data
 /** A hand takes a thing. The row of cards (FAN_ID) comes up as one fan; a card of the fan held by the other hand is pinched out. */
 export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose): boolean => {
   if (id === FAN_ID) {
-    for (const t of cardsOf(things)) if (t.data.seat === "You" && spotOf(t) === "row" && !t.data.path) t.data.spot = "fan";
+    for (const t of cardsOf(things)) {
+      if (t.data.seat !== "You" || spotOf(t) !== "row") continue;
+      // A card of his row still on its way down from his hand comes up again from where it is.
+      if (typeof t.data.homeN === "number") {
+        dropHomeWay(t);
+        t.data.path = false;
+      }
+      if (!t.data.path) t.data.spot = "fan";
+    }
     return poseFan(things, "You", grip, side).length > 0;
   }
   const t = thingById(things, id);
@@ -173,6 +183,7 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
   t.heldBy = side;
   t.where = "hand";
   t.data.path = false;
+  dropHomeWay(t);
   t.data.tip = false;
   if ("leftTable" in t.data) delete t.data.leftTable;
   t.v = [0, 0, 0];
@@ -227,7 +238,38 @@ const dropFree = (t: Thing, v: Vec3, w: Vec3) => {
   letFly(t, v, w);
 };
 
-/** A hand lets go, with the velocity it had. Nothing is put anywhere by this but where the hand left it. */
+/** The ranking card finds its own place again when it is let go this near it (as the fan finds its row, OWN_ROW_NEAR_M). */
+export const RANKING_PLACE_NEAR_M = 0.15;
+/**
+ * The ranking card put down near its place lies at its place, turned as it lay there (the lead's B1235, 1,
+ * Dec 5, 2026: "The place stays (0, 0.170, yaw 90)"). Before, it lay where the hand left it and turned as
+ * the hand held it (its top edge away from the player), which at its place runs into the house card and
+ * beside it lies under the ashtray's rim. The rule is the fan's: let go gentler than LAY_DOWN_SPEED over the
+ * felt and nearer its place than RANKING_PLACE_NEAR_M, it is laid there. Not when a thing stands or lies in
+ * the place (nearer the card's outline there than REST_CLEAR_M): then it falls where the hand left it and
+ * slides off what it lies over (things.ts, slipOffCard). True when it was laid.
+ */
+const layRankingHome = (things: ThingsSlice, t: Thing, v: Vec3): boolean => {
+  if (t.kind !== "ranking_card" || Math.hypot(v[0], v[1], v[2]) >= LAY_DOWN_SPEED) return false;
+  const home = homeOf(things, t);
+  if (!home || groundAt(t.p[0], t.p[2]).name !== "felt" || groundAt(home.at[0], home.at[1]).name !== "felt") return false;
+  if (!(Math.hypot(t.p[0] - home.at[0], t.p[2] - home.at[1]) < RANKING_PLACE_NEAR_M)) return false;
+  const outline = shapeAt(kindOf(t.kind), home.at[0], home.at[1], yawOf(home.q));
+  for (const g of things.list) {
+    if (!g || g === t || g.where !== "table" || g.heldBy !== null) continue;
+    if (Math.abs(g.p[0] - home.at[0]) > 0.5 || Math.abs(g.p[2] - home.at[1]) > 0.5) continue;
+    if (gapBetween(outline, footprintOf(g)) < REST_CLEAR_M) return false;
+  }
+  // Not on that tick (the lead's B1271, 2: "a thing the player lets go does not jump"): it goes there over the
+  // ticks of its way home (cards.ts, startHomeWay) and is laid there at the way's end.
+  startHomeWay(things, t, home.at, home.q);
+  return true;
+};
+
+/**
+ * A hand lets go, with the velocity it had. Nothing is put anywhere by this but where the hand left it, but
+ * the fan laid gently over the felt (a row) and the ranking card let go gently near its place (layRankingHome).
+ */
 export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0]): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
@@ -243,14 +285,23 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
       const own = ROWS.You;
       const ownRow = Math.hypot(mid[0] - own.at[0], mid[1] - own.at[1]) < OWN_ROW_NEAR_M;
       const step = Math.hypot(own.step[0], own.step[1]);
-      cards.forEach((t, i) => {
+      const lying = qLying(own.yaw, faceUp);
+      const places = cards.map((t, i): Flat => {
         const at: Flat = ownRow ? rowPlace("You", Number(t.data.slot)) : [mid[0] + (i - (cards.length - 1) / 2) * step, mid[1]];
         const far = Math.hypot(at[0], at[1]);
         const most = TABLE.feltRadius - kindOf("card").size[2] / 2;
         const keep = far > most ? most / far : 1;
+        return [at[0] * keep, at[1] * keep];
+      });
+      // Not laid on that tick (the lead's B1271, 2: "a thing the player lets go does not jump ... the fan's row
+      // rule the same"): each card goes to its place in the row over the ticks of a way home (cards.ts,
+      // startHomeWay), all five in the ticks of the one that needs the most, and lies there at the way's end.
+      const ticks = Math.max(...cards.map((t, i) => homeWayTicks(things, t, places[i]!, lying)));
+      cards.forEach((t, i) => {
         t.data.spot = "row";
-        layAt(things, t, at[0] * keep, at[1] * keep, qLying(own.yaw, faceUp));
+        // Which side he lays up is said on the tick he lets go, as before: it is his act, not the way's.
         t.data.faceUp = faceUp;
+        startHomeWay(things, t, places[i]!, lying, ticks);
       });
       return;
     }
@@ -265,6 +316,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   }
   const t = thingById(things, id);
   if (!t || t.heldBy === null) return;
+  if (layRankingHome(things, t, sv)) return;
   dropFree(t, sv, sw);
 };
 

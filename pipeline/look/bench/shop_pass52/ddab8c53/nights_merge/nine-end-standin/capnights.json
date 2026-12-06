@@ -1,0 +1,3348 @@
+{
+ "summary": {
+  "commit": "a981e328b2661c5928195b6eaf554cb182e5a727",
+  "linesTimed": "THE LIST READ (525 items, from public/audio/manifest.json on disk): 390 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 390 lines handed to the captions, 366 kept.",
+  "cap": {
+   "things": 8,
+   "floorOrders": 3
+  },
+  "nights": {
+   "preset": "night.later",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "autoplay": true
+  },
+  "menu": "nine",
+  "items": [
+   "darts",
+   "ball",
+   "boombox",
+   "hairspray",
+   "flare",
+   "bottle_rocket",
+   "extinguisher",
+   "clippers",
+   "tonic"
+  ],
+  "every": 300,
+  "first": 30,
+  "to": "end",
+  "head": "still",
+  "takeOff": "standin",
+  "noHand": {
+   "inPictureDegrees": 61,
+   "thingsNamedToGo": 13,
+   "leftInThePicture": [],
+   "leftInTheCapsView": [],
+   "cameWithNoServe": []
+  },
+  "takeOffs": {
+   "named": 0,
+   "done": 0,
+   "takenByPlayer": 0,
+   "gaveUp": 0,
+   "orderLeft": 0,
+   "aNight": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "leaving": {
+   "what": "every thing of an order named to go, its angle from straight ahead of the head read on every tick from the naming to the tick it stands in the room no more (B993, 2)",
+   "things": 13,
+   "within61AtTheNaming": 0,
+   "within70AtTheNaming": 0,
+   "within61OverTheLeaving": 0,
+   "within70OverTheLeaving": 0,
+   "longestLeavingTicks": 1,
+   "neverEnded": 0,
+   "nearestByThing": [
+    "seed 2 flare (bought.3): 74.0 degrees on tick 1558 (the naming), nearest 74.0 on tick 1558, gone on tick 1559",
+    "seed 5 extinguisher (bought.2): 87.9 degrees on tick 2132 (the naming), nearest 87.9 on tick 2132, gone on tick 2133",
+    "seed 1 boombox (bought.2): 87.9 degrees on tick 1793 (the naming), nearest 87.9 on tick 1793, gone on tick 1794",
+    "seed 2 boombox (bought.1): 87.9 degrees on tick 1328 (the naming), nearest 87.9 on tick 1328, gone on tick 1329",
+    "seed 8 boombox (bought.4): 87.9 degrees on tick 1903 (the naming), nearest 87.9 on tick 1903, gone on tick 1904",
+    "seed 9 boombox (bought.3): 87.9 degrees on tick 1832 (the naming), nearest 87.9 on tick 1832, gone on tick 1833",
+    "seed 10 boombox (bought.2): 87.9 degrees on tick 1793 (the naming), nearest 87.9 on tick 1793, gone on tick 1794",
+    "seed 4 bottle_rocket (bought.2): 88.1 degrees on tick 1923 (the naming), nearest 88.1 on tick 1923, gone on tick 1924",
+    "seed 3 flare (bought.2): 88.1 degrees on tick 1417 (the naming), nearest 88.1 on tick 1417, gone on tick 1418",
+    "seed 6 clippers (bought.2): 88.1 degrees on tick 1641 (the naming), nearest 88.1 on tick 1641, gone on tick 1642",
+    "seed 7 dart (bought.3): 88.2 degrees on tick 1832 (the naming), nearest 88.2 on tick 1832, gone on tick 1833",
+    "seed 7 dart (bought.3.2): 88.2 degrees on tick 1832 (the naming), nearest 88.2 on tick 1832, gone on tick 1833",
+    "seed 7 dart (bought.3.3): 88.2 degrees on tick 1832 (the naming), nearest 88.2 on tick 1832, gone on tick 1833"
+   ]
+  },
+  "line": {
+   "mostInLineANight": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "longestPressToEndTicksANight": [
+    490,
+    325,
+    414,
+    390,
+    333,
+    338,
+    266,
+    370,
+    354,
+    490
+   ],
+   "longestPressToEnd": {
+    "ticks": 490,
+    "of": "seed 1 extinguisher: in the queue from tick 1531, served on tick 2021"
+   },
+   "over5400": [],
+   "struckWithALineANight": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "struckWithALineDollarsCoveredANight": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "struckWithNoLineANight": [
+    1,
+    3,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1
+   ],
+   "heldDollarsMostANight": [
+    50,
+    50,
+    40,
+    40,
+    40,
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "lineTicks": 17318,
+   "noPlateTicks": 0,
+   "noPlateFirst": [],
+   "takenOffForUnserved": [],
+   "mostTakenOffForOneOrder": {
+    "things": 0,
+    "of": "none"
+   },
+   "ordersByThingsTakenOff": {}
+  },
+  "orders": 68,
+  "served": 68,
+  "dropped": 0,
+  "stillWaitingAtTheEnd": 0,
+  "droppedLastSeen": "",
+  "droppedWithDollarsShort": 0,
+  "droppedByTheGuard": 0,
+  "droppedByTheGuardEach": [],
+  "guard": {
+   "limitSeconds": 30,
+   "longestQueuedOrWaitingTicks": 261,
+   "longestFirstInLineTicks": 261,
+   "mostOrdersInTheQueueAtOnce": 2,
+   "paidAndWaited": []
+  },
+  "droppedAtTheNightsEnd": 0,
+  "waitedAndNeverServed": [],
+  "queuedBehindAndNeverServed": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "servedThatWaited": 0,
+  "waitSecondsPerServedOrder": {
+   "median": 0,
+   "nineInTen": 0,
+   "longest": 0
+  },
+  "waitSecondsOfThoseThatWaited": {
+   "median": 0,
+   "nineInTen": 0,
+   "longest": 0
+  },
+  "stillWaitingSecondsSoFar": [],
+  "ordersByFloorANight": [
+   4,
+   5,
+   4,
+   3,
+   4,
+   4,
+   4,
+   3,
+   3,
+   4
+  ],
+  "mostStanding": 8,
+  "mostByFloor": 3,
+  "ordersNamedToGo": 11,
+  "viewDegrees": 70,
+  "nearestNamedDegrees": 74
+ },
+ "nights": [
+  {
+   "leaving": [
+    {
+     "seed": 1,
+     "thing": "bought.2",
+     "kind": "boombox",
+     "namedTick": 1793,
+     "endTick": 1794,
+     "atNamingDegrees": 87.9331653930662,
+     "nearestDegrees": 87.9331653930662,
+     "nearestTick": 1793
+    }
+   ],
+   "line": {
+    "mostInLine": 2,
+    "longestPressToEndTicks": 490,
+    "longestPressToEndOf": "seed 1 extinguisher: in the queue from tick 1531, served on tick 2021",
+    "over5400": [],
+    "struckWithALine": 1,
+    "struckWithALineDollarsCovered": 0,
+    "struckWithNoLine": 1,
+    "heldDollarsMost": 50,
+    "heldDollarsMostTick": 331,
+    "lineTicks": 1935,
+    "noPlateTicks": 0,
+    "noPlateFirst": [],
+    "takenOffForUnserved": [],
+    "mostTakenOffForOneOrder": 0,
+    "mostTakenOffFor": "none",
+    "ordersByThingsTakenOff": {}
+   },
+   "leftInPicture": [],
+   "leftInCapView": [],
+   "cameWithNoServe": [],
+   "takeOff": {
+    "named": 0,
+    "done": 0,
+    "takenByPlayer": 0,
+    "gaveUp": 0,
+    "orderLeft": 0,
+    "each": []
+   },
+   "seed": 1,
+   "ticks": 54640,
+   "over": true,
+   "presses": 9,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 190,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "ball",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 32,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "boombox",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 332,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 120,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "hairspray",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 632,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 90,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "flare",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 932,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1534,
+      "from": "sliding",
+      "playerDollars": 60,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.bottle_rocket"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "bottle_rocket",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1534,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1533,
+     "heldTicks": 74,
+     "firstTicks": 74,
+     "paidWaitTicks": 0,
+     "reachTick": 1306,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 74,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 73,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 2021,
+      "from": "sliding",
+      "playerDollars": 20,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.extinguisher"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "extinguisher",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 2021,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2020,
+     "heldTicks": 261,
+     "firstTicks": 258,
+     "paidWaitTicks": 0,
+     "reachTick": 1793,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 258,
+      "takeOff": 0,
+      "dealing": 258,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2660,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "darts",
+     "pressedTick": 2431,
+     "waitTicks": 0,
+     "servedTick": 2660,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2659,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 2432,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 3,
+   "headYawMoved": 0,
+   "refusedSpends": 0,
+   "named": 1,
+   "namedThings": 1,
+   "nearestNamedDegrees": 87.9
+  },
+  {
+   "leaving": [
+    {
+     "seed": 2,
+     "thing": "bought.1",
+     "kind": "boombox",
+     "namedTick": 1328,
+     "endTick": 1329,
+     "atNamingDegrees": 87.9331653930662,
+     "nearestDegrees": 87.9331653930662,
+     "nearestTick": 1328
+    },
+    {
+     "seed": 2,
+     "thing": "bought.3",
+     "kind": "flare",
+     "namedTick": 1558,
+     "endTick": 1559,
+     "atNamingDegrees": 74.01662717800816,
+     "nearestDegrees": 74.01662717800816,
+     "nearestTick": 1558
+    }
+   ],
+   "line": {
+    "mostInLine": 2,
+    "longestPressToEndTicks": 325,
+    "longestPressToEndOf": "seed 2 extinguisher: in the queue from tick 1231, served on tick 1556",
+    "over5400": [],
+    "struckWithALine": 0,
+    "struckWithALineDollarsCovered": 0,
+    "struckWithNoLine": 3,
+    "heldDollarsMost": 50,
+    "heldDollarsMostTick": 31,
+    "lineTicks": 1471,
+    "noPlateTicks": 0,
+    "noPlateFirst": [],
+    "takenOffForUnserved": [],
+    "mostTakenOffForOneOrder": 0,
+    "mostTakenOffFor": "none",
+    "ordersByThingsTakenOff": {}
+   },
+   "leftInPicture": [],
+   "leftInCapView": [],
+   "cameWithNoServe": [],
+   "takeOff": {
+    "named": 0,
+    "done": 0,
+    "takenByPlayer": 0,
+    "gaveUp": 0,
+    "orderLeft": 0,
+    "each": []
+   },
+   "seed": 2,
+   "ticks": 42752,
+   "over": true,
+   "presses": 9,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 150,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "boombox",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 32,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 130,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "hairspray",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 332,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 110,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "flare",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 632,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 80,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.bottle_rocket"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "bottle_rocket",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 932,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1556,
+      "from": "sliding",
+      "playerDollars": 30,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.extinguisher"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "extinguisher",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1556,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1555,
+     "heldTicks": 96,
+     "firstTicks": 96,
+     "paidWaitTicks": 0,
+     "reachTick": 1328,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 96,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 95,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 1786,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.clippers"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "clippers",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 1786,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1785,
+     "heldTicks": 26,
+     "firstTicks": 1,
+     "paidWaitTicks": 0,
+     "reachTick": 1558,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 1,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    }
+   ],
+   "mostStanding": 4,
+   "mostByFloor": 3,
+   "headYawMoved": 0,
+   "refusedSpends": 0,
+   "named": 2,
+   "namedThings": 2,
+   "nearestNamedDegrees": 74
+  },
+  {
+   "leaving": [
+    {
+     "seed": 3,
+     "thing": "bought.2",
+     "kind": "flare",
+     "namedTick": 1417,
+     "endTick": 1418,
+     "atNamingDegrees": 88.14091527173903,
+     "nearestDegrees": 88.14091527173903,
+     "nearestTick": 1417
+    }
+   ],
+   "line": {
+    "mostInLine": 2,
+    "longestPressToEndTicks": 414,
+    "longestPressToEndOf": "seed 3 clippers: in the queue from tick 1231, served on tick 1645",
+    "over5400": [],
+    "struckWithALine": 0,
+    "struckWithALineDollarsCovered": 0,
+    "struckWithNoLine": 2,
+    "heldDollarsMost": 40,
+    "heldDollarsMostTick": 931,
+    "lineTicks": 1790,
+    "noPlateTicks": 0,
+    "noPlateFirst": [],
+    "takenOffForUnserved": [],
+    "mostTakenOffForOneOrder": 0,
+    "mostTakenOffFor": "none",
+    "ordersByThingsTakenOff": {}
+   },
+   "leftInPicture": [],
+   "leftInCapView": [],
+   "cameWithNoServe": [],
+   "takeOff": {
+    "named": 0,
+    "done": 0,
+    "takenByPlayer": 0,
+    "gaveUp": 0,
+    "orderLeft": 0,
+    "each": []
+   },
+   "seed": 3,
+   "ticks": 10257,
+   "over": true,
+   "presses": 9,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 180,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "hairspray",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 32,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 150,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "flare",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 332,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 120,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.bottle_rocket"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "bottle_rocket",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 632,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 80,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.extinguisher"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "extinguisher",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 932,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1645,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.clippers"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "clippers",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1645,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1644,
+     "heldTicks": 185,
+     "firstTicks": 185,
+     "paidWaitTicks": 0,
+     "reachTick": 1417,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 185,
+      "takeOff": 0,
+      "dealing": 185,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 1875,
+      "from": "sliding",
+      "playerDollars": 20,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.tonic"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "tonic",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 1875,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1874,
+     "heldTicks": 115,
+     "firstTicks": 1,
+     "paidWaitTicks": 0,
+     "reachTick": 1647,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 1,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2105,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "darts",
+     "pressedTick": 1831,
+     "waitTicks": 0,
+     "servedTick": 2105,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2104,
+     "heldTicks": 45,
+     "firstTicks": 1,
+     "paidWaitTicks": 0,
+     "reachTick": 1877,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 1,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 3,
+   "headYawMoved": 0,
+   "refusedSpends": 0,
+   "named": 1,
+   "namedThings": 1,
+   "nearestNamedDegrees": 88.1
+  },
+  {
+   "leaving": [
+    {
+     "seed": 4,
+     "thing": "bought.2",
+     "kind": "bottle_rocket",
+     "namedTick": 1923,
+     "endTick": 1924,
+     "atNamingDegrees": 88.13946948340917,
+     "nearestDegrees": 88.13946948340917,
+     "nearestTick": 1923
+    }
+   ],
+   "line": {
+    "mostInLine": 2,
+    "longestPressToEndTicks": 390,
+    "longestPressToEndOf": "seed 4 darts: in the queue from tick 1531, served on tick 1921",
+    "over5400": [],
+    "struckWithALine": 1,
+    "struckWithALineDollarsCovered": 0,
+    "struckWithNoLine": 1,
+    "heldDollarsMost": 40,
+    "heldDollarsMostTick": 631,
+    "lineTicks": 1765,
+    "noPlateTicks": 0,
+    "noPlateFirst": [],
+    "takenOffForUnserved": [],
+    "mostTakenOffForOneOrder": 0,
+    "mostTakenOffFor": "none",
+    "ordersByThingsTakenOff": {}
+   },
+   "leftInPicture": [],
+   "leftInCapView": [],
+   "cameWithNoServe": [],
+   "takeOff": {
+    "named": 0,
+    "done": 0,
+    "takenByPlayer": 0,
+    "gaveUp": 0,
+    "orderLeft": 0,
+    "each": []
+   },
+   "seed": 4,
+   "ticks": 12839,
+   "over": true,
+   "presses": 9,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 180,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "flare",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 32,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.bottle_rocket"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "bottle_rocket",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 332,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 100,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.extinguisher"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "extinguisher",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 632,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 70,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.clippers"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "clippers",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 932,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 40,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.tonic"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "tonic",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 1232,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 1921,
+      "from": "sliding",
+      "playerDollars": 20,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "darts",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 1921,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1920,
+     "heldTicks": 161,
+     "firstTicks": 161,
+     "paidWaitTicks": 0,
+     "reachTick": 1693,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 161,
+      "takeOff": 0,
+      "dealing": 161,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2151,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "ball",
+     "pressedTick": 1831,
+     "waitTicks": 0,
+     "servedTick": 2151,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2150,
+     "heldTicks": 91,
+     "firstTicks": 1,
+     "paidWaitTicks": 0,
+     "reachTick": 1923,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 1,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 3,
+   "headYawMoved": 0,
+   "refusedSpends": 0,
+   "named": 1,
+   "namedThings": 1,
+   "nearestNamedDegrees": 88.1
+  },
+  {
+   "leaving": [
+    {
+     "seed": 5,
+     "thing": "bought.2",
+     "kind": "extinguisher",
+     "namedTick": 2132,
+     "endTick": 2133,
+     "atNamingDegrees": 87.85826118622663,
+     "nearestDegrees": 87.85826118622663,
+     "nearestTick": 2132
+    }
+   ],
+   "line": {
+    "mostInLine": 2,
+    "longestPressToEndTicks": 333,
+    "longestPressToEndOf": "seed 5 clippers: in the queue from tick 631, served on tick 964",
+    "over5400": [],
+    "struckWithALine": 0,
+    "struckWithALineDollarsCovered": 0,
+    "struckWithNoLine": 2,
+    "heldDollarsMost": 40,
+    "heldDollarsMostTick": 331,
+    "lineTicks": 1758,
+    "noPlateTicks": 0,
+    "noPlateFirst": [],
+    "takenOffForUnserved": [],
+    "mostTakenOffForOneOrder": 0,
+    "mostTakenOffFor": "none",
+    "ordersByThingsTakenOff": {}
+   },
+   "leftInPicture": [],
+   "leftInCapView": [],
+   "cameWithNoServe": [],
+   "takeOff": {
+    "named": 0,
+    "done": 0,
+    "takenByPlayer": 0,
+    "gaveUp": 0,
+    "orderLeft": 0,
+    "each": []
+   },
+   "seed": 5,
+   "ticks": 7425,
+   "over": true,
+   "presses": 9,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 170,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.bottle_rocket"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "bottle_rocket",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 32,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 130,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.extinguisher"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "extinguisher",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 332,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 964,
+      "from": "sliding",
+      "playerDollars": 100,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.clippers"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "clippers",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 964,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 963,
+     "heldTicks": 104,
+     "firstTicks": 104,
+     "paidWaitTicks": 0,
+     "reachTick": 736,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 104,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 103,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1194,
+      "from": "sliding",
+      "playerDollars": 70,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.tonic"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "tonic",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1194,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1193,
+     "heldTicks": 34,
+     "firstTicks": 1,
+     "paidWaitTicks": 0,
+     "reachTick": 966,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 1,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1510,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "darts",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1510,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1509,
+     "heldTicks": 50,
+     "firstTicks": 50,
+     "paidWaitTicks": 0,
+     "reachTick": 1282,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 50,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 49,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 1760,
+      "from": "sliding",
+      "playerDollars": 30,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "ball",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 1760,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1759,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 1532,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2360,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "hairspray",
+     "pressedTick": 2131,
+     "waitTicks": 0,
+     "servedTick": 2360,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2359,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 2132,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 3,
+   "headYawMoved": 0,
+   "refusedSpends": 0,
+   "named": 1,
+   "namedThings": 1,
+   "nearestNamedDegrees": 87.9
+  },
+  {
+   "leaving": [
+    {
+     "seed": 6,
+     "thing": "bought.2",
+     "kind": "clippers",
+     "namedTick": 1641,
+     "endTick": 1642,
+     "atNamingDegrees": 88.14452036889283,
+     "nearestDegrees": 88.14452036889283,
+     "nearestTick": 1641
+    }
+   ],
+   "line": {
+    "mostInLine": 1,
+    "longestPressToEndTicks": 338,
+    "longestPressToEndOf": "seed 6 boombox: in the queue from tick 1531, served on tick 1869",
+    "over5400": [],
+    "struckWithALine": 1,
+    "struckWithALineDollarsCovered": 0,
+    "struckWithNoLine": 2,
+    "heldDollarsMost": 50,
+    "heldDollarsMostTick": 1531,
+    "lineTicks": 1483,
+    "noPlateTicks": 0,
+    "noPlateFirst": [],
+    "takenOffForUnserved": [],
+    "mostTakenOffForOneOrder": 0,
+    "mostTakenOffFor": "none",
+    "ordersByThingsTakenOff": {}
+   },
+   "leftInPicture": [],
+   "leftInCapView": [],
+   "cameWithNoServe": [],
+   "takeOff": {
+    "named": 0,
+    "done": 0,
+    "takenByPlayer": 0,
+    "gaveUp": 0,
+    "orderLeft": 0,
+    "each": []
+   },
+   "seed": 6,
+   "ticks": 9502,
+   "over": true,
+   "presses": 9,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 160,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.extinguisher"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "extinguisher",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 32,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 130,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.clippers"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "clippers",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 332,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 90,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.tonic"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "tonic",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 632,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 70,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "darts",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 932,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 60,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "ball",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 1232,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 1869,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "boombox",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 1869,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1868,
+     "heldTicks": 109,
+     "firstTicks": 109,
+     "paidWaitTicks": 0,
+     "reachTick": 1641,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 109,
+      "takeOff": 0,
+      "dealing": 109,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    }
+   ],
+   "mostStanding": 7,
+   "mostByFloor": 3,
+   "headYawMoved": 0,
+   "refusedSpends": 0,
+   "named": 1,
+   "namedThings": 1,
+   "nearestNamedDegrees": 88.1
+  },
+  {
+   "leaving": [
+    {
+     "seed": 7,
+     "thing": "bought.3",
+     "kind": "dart",
+     "namedTick": 1832,
+     "endTick": 1833,
+     "atNamingDegrees": 88.1513441626691,
+     "nearestDegrees": 88.1513441626691,
+     "nearestTick": 1832
+    },
+    {
+     "seed": 7,
+     "thing": "bought.3.2",
+     "kind": "dart",
+     "namedTick": 1832,
+     "endTick": 1833,
+     "atNamingDegrees": 88.15951697719059,
+     "nearestDegrees": 88.15951697719059,
+     "nearestTick": 1832
+    },
+    {
+     "seed": 7,
+     "thing": "bought.3.3",
+     "kind": "dart",
+     "namedTick": 1832,
+     "endTick": 1833,
+     "atNamingDegrees": 88.16805073011986,
+     "nearestDegrees": 88.16805073011986,
+     "nearestTick": 1832
+    }
+   ],
+   "line": {
+    "mostInLine": 1,
+    "longestPressToEndTicks": 266,
+    "longestPressToEndOf": "seed 7 hairspray: in the queue from tick 1531, served on tick 1797",
+    "over5400": [],
+    "struckWithALine": 0,
+    "struckWithALineDollarsCovered": 0,
+    "struckWithNoLine": 2,
+    "heldDollarsMost": 50,
+    "heldDollarsMostTick": 1231,
+    "lineTicks": 1640,
+    "noPlateTicks": 0,
+    "noPlateFirst": [],
+    "takenOffForUnserved": [],
+    "mostTakenOffForOneOrder": 0,
+    "mostTakenOffFor": "none",
+    "ordersByThingsTakenOff": {}
+   },
+   "leftInPicture": [],
+   "leftInCapView": [],
+   "cameWithNoServe": [],
+   "takeOff": {
+    "named": 0,
+    "done": 0,
+    "takenByPlayer": 0,
+    "gaveUp": 0,
+    "orderLeft": 0,
+    "each": []
+   },
+   "seed": 7,
+   "ticks": 12322,
+   "over": true,
+   "presses": 9,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 170,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.clippers"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "clippers",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 32,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.tonic"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "tonic",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 332,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 120,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "darts",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 632,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 110,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "ball",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 932,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 60,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "boombox",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 1232,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 1797,
+      "from": "sliding",
+      "playerDollars": 40,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "hairspray",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 1797,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1796,
+     "heldTicks": 37,
+     "firstTicks": 37,
+     "paidWaitTicks": 0,
+     "reachTick": 1569,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 37,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 36,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2060,
+      "from": "sliding",
+      "playerDollars": 20,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "flare",
+     "pressedTick": 1831,
+     "waitTicks": 0,
+     "servedTick": 2060,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2059,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 1832,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 3,
+   "headYawMoved": 0,
+   "refusedSpends": 0,
+   "named": 1,
+   "namedThings": 3,
+   "nearestNamedDegrees": 88.2
+  },
+  {
+   "leaving": [
+    {
+     "seed": 8,
+     "thing": "bought.4",
+     "kind": "boombox",
+     "namedTick": 1903,
+     "endTick": 1904,
+     "atNamingDegrees": 87.9331653930662,
+     "nearestDegrees": 87.9331653930662,
+     "nearestTick": 1903
+    }
+   ],
+   "line": {
+    "mostInLine": 2,
+    "longestPressToEndTicks": 370,
+    "longestPressToEndOf": "seed 8 flare: in the queue from tick 1531, served on tick 1901",
+    "over5400": [],
+    "struckWithALine": 1,
+    "struckWithALineDollarsCovered": 0,
+    "struckWithNoLine": 1,
+    "heldDollarsMost": 50,
+    "heldDollarsMostTick": 931,
+    "lineTicks": 1745,
+    "noPlateTicks": 0,
+    "noPlateFirst": [],
+    "takenOffForUnserved": [],
+    "mostTakenOffForOneOrder": 0,
+    "mostTakenOffFor": "none",
+    "ordersByThingsTakenOff": {}
+   },
+   "leftInPicture": [],
+   "leftInCapView": [],
+   "cameWithNoServe": [],
+   "takeOff": {
+    "named": 0,
+    "done": 0,
+    "takenByPlayer": 0,
+    "gaveUp": 0,
+    "orderLeft": 0,
+    "each": []
+   },
+   "seed": 8,
+   "ticks": 12178,
+   "over": true,
+   "presses": 9,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 170,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.tonic"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "tonic",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 32,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "darts",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 332,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 130,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "ball",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 632,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 80,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "boombox",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 932,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 60,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "hairspray",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 1232,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 1901,
+      "from": "sliding",
+      "playerDollars": 40,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "flare",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 1901,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1900,
+     "heldTicks": 141,
+     "firstTicks": 141,
+     "paidWaitTicks": 0,
+     "reachTick": 1673,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 141,
+      "takeOff": 0,
+      "dealing": 141,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2131,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.bottle_rocket"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "bottle_rocket",
+     "pressedTick": 1831,
+     "waitTicks": 0,
+     "servedTick": 2131,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2130,
+     "heldTicks": 71,
+     "firstTicks": 1,
+     "paidWaitTicks": 0,
+     "reachTick": 1903,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 1,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 2,
+   "headYawMoved": 0,
+   "refusedSpends": 0,
+   "named": 1,
+   "namedThings": 1,
+   "nearestNamedDegrees": 87.9
+  },
+  {
+   "leaving": [
+    {
+     "seed": 9,
+     "thing": "bought.3",
+     "kind": "boombox",
+     "namedTick": 1832,
+     "endTick": 1833,
+     "atNamingDegrees": 87.9331653930662,
+     "nearestDegrees": 87.9331653930662,
+     "nearestTick": 1832
+    }
+   ],
+   "line": {
+    "mostInLine": 2,
+    "longestPressToEndTicks": 354,
+    "longestPressToEndOf": "seed 9 hairspray: in the queue from tick 931, served on tick 1285",
+    "over5400": [],
+    "struckWithALine": 0,
+    "struckWithALineDollarsCovered": 0,
+    "struckWithNoLine": 2,
+    "heldDollarsMost": 50,
+    "heldDollarsMostTick": 631,
+    "lineTicks": 1762,
+    "noPlateTicks": 0,
+    "noPlateFirst": [],
+    "takenOffForUnserved": [],
+    "mostTakenOffForOneOrder": 0,
+    "mostTakenOffFor": "none",
+    "ordersByThingsTakenOff": {}
+   },
+   "leftInPicture": [],
+   "leftInCapView": [],
+   "cameWithNoServe": [],
+   "takeOff": {
+    "named": 0,
+    "done": 0,
+    "takenByPlayer": 0,
+    "gaveUp": 0,
+    "orderLeft": 0,
+    "each": []
+   },
+   "seed": 9,
+   "ticks": 130652,
+   "over": true,
+   "presses": 9,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 180,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "darts",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 32,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 170,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "ball",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 332,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 120,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "boombox",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 632,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1285,
+      "from": "sliding",
+      "playerDollars": 100,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "hairspray",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1285,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1284,
+     "heldTicks": 125,
+     "firstTicks": 125,
+     "paidWaitTicks": 0,
+     "reachTick": 1057,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 125,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 124,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1515,
+      "from": "sliding",
+      "playerDollars": 80,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "flare",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1515,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1514,
+     "heldTicks": 55,
+     "firstTicks": 1,
+     "paidWaitTicks": 0,
+     "reachTick": 1287,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 1,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 1793,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.bottle_rocket"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "bottle_rocket",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 1793,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1792,
+     "heldTicks": 33,
+     "firstTicks": 33,
+     "paidWaitTicks": 0,
+     "reachTick": 1565,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 33,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 32,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2060,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.extinguisher"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "extinguisher",
+     "pressedTick": 1831,
+     "waitTicks": 0,
+     "servedTick": 2060,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2059,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 1832,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 2,
+   "headYawMoved": 0,
+   "refusedSpends": 0,
+   "named": 1,
+   "namedThings": 1,
+   "nearestNamedDegrees": 87.9
+  },
+  {
+   "leaving": [
+    {
+     "seed": 10,
+     "thing": "bought.2",
+     "kind": "boombox",
+     "namedTick": 1793,
+     "endTick": 1794,
+     "atNamingDegrees": 87.9331653930662,
+     "nearestDegrees": 87.9331653930662,
+     "nearestTick": 1793
+    }
+   ],
+   "line": {
+    "mostInLine": 2,
+    "longestPressToEndTicks": 490,
+    "longestPressToEndOf": "seed 10 extinguisher: in the queue from tick 1531, served on tick 2021",
+    "over5400": [],
+    "struckWithALine": 1,
+    "struckWithALineDollarsCovered": 0,
+    "struckWithNoLine": 1,
+    "heldDollarsMost": 50,
+    "heldDollarsMostTick": 331,
+    "lineTicks": 1969,
+    "noPlateTicks": 0,
+    "noPlateFirst": [],
+    "takenOffForUnserved": [],
+    "mostTakenOffForOneOrder": 0,
+    "mostTakenOffFor": "none",
+    "ordersByThingsTakenOff": {}
+   },
+   "leftInPicture": [],
+   "leftInCapView": [],
+   "cameWithNoServe": [],
+   "takeOff": {
+    "named": 0,
+    "done": 0,
+    "takenByPlayer": 0,
+    "gaveUp": 0,
+    "orderLeft": 0,
+    "each": []
+   },
+   "seed": 10,
+   "ticks": 9569,
+   "over": true,
+   "presses": 9,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 190,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "ball",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 32,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "boombox",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 332,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 964,
+      "from": "sliding",
+      "playerDollars": 120,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "hairspray",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 964,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 963,
+     "heldTicks": 104,
+     "firstTicks": 104,
+     "paidWaitTicks": 0,
+     "reachTick": 736,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 104,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 103,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1194,
+      "from": "sliding",
+      "playerDollars": 90,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "flare",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1194,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1193,
+     "heldTicks": 34,
+     "firstTicks": 1,
+     "paidWaitTicks": 0,
+     "reachTick": 966,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 1,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 1
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 60,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.bottle_rocket"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "bottle_rocket",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 1232,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 2021,
+      "from": "sliding",
+      "playerDollars": 20,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.extinguisher"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "extinguisher",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 2021,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2020,
+     "heldTicks": 261,
+     "firstTicks": 261,
+     "paidWaitTicks": 0,
+     "reachTick": 1793,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 261,
+      "takeOff": 0,
+      "dealing": 261,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2660,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "darts",
+     "pressedTick": 2431,
+     "waitTicks": 0,
+     "servedTick": 2660,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2659,
+     "heldTicks": 0,
+     "firstTicks": 0,
+     "paidWaitTicks": 0,
+     "reachTick": 2432,
+     "byGuard": false,
+     "firstWhile": {
+      "ticks": 0,
+      "takeOff": 0,
+      "dealing": 0,
+      "talk": 0,
+      "none": 0
+     },
+     "afterTakeOff": null,
+     "namings": []
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 3,
+   "headYawMoved": 0,
+   "refusedSpends": 0,
+   "named": 1,
+   "namedThings": 1,
+   "nearestNamedDegrees": 87.9
+  }
+ ]
+}

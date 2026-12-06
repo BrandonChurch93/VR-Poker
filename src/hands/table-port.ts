@@ -15,6 +15,7 @@ import type { HandSide, Pose, Quat, System, Thing, Vec3, World } from "../core/w
 import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, TABLE, cardsOf, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneyOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
+import * as table from "../scenes/table";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
@@ -88,6 +89,13 @@ export const tableFollowingHands = (table: System): System => ({
   },
 });
 
+/**
+ * The turn from one card to the next in the player's own fan as the table draws it (rulings B1271, 1 and B1286, 6):
+ * the table's `fanStepOf("You")` from its commit f9dd156c on, and a man's step on a table that has no such name yet.
+ * The fan's hold is chosen by it (grips.ts, fanHold). The lookup goes when f9dd156c is on main.
+ */
+export const PLAYER_FAN_STEP: number = (table as unknown as { fanStepOf?: (seat: string) => number }).fanStepOf?.("You") ?? TABLE_FAN.step;
+
 export const realTablePort = (): TablePort => {
   const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), flat: isFlat(t), where: t.where });
   const fanShape = (world: Readonly<World>): ThingShape | null => {
@@ -96,7 +104,7 @@ export const realTablePort = (): TablePort => {
       const hand = side(held[0])!;
       const thing = world.hands[hand].holds === FAN_ID ? moreOf(world)[hand]?.thing : null;
       const pose = thing ?? fanThing(gripPoseOf(world.hands[hand].wrist));
-      return { id: FAN_ID, kind: "fan", p: pose.p, q: pose.q, ...FAN_SIZE, flat: true, where: "hand", count: held.length };
+      return { id: FAN_ID, kind: "fan", p: pose.p, q: pose.q, ...FAN_SIZE, flat: true, where: "hand", count: held.length, step: PLAYER_FAN_STEP };
     }
     const row = lyingRow(world);
     // the row is taken up when every card dealt to him has landed
@@ -104,7 +112,7 @@ export const realTablePort = (): TablePort => {
     const q = row[Math.floor(row.length / 2)].q;
     const mid: Vec3 = [0, 0, 0];
     for (const t of row) for (let a = 0; a < 3; a++) mid[a] += t.p[a] / row.length;
-    return { id: FAN_ID, kind: "fan", p: add(mid, rot(q, [0, 0, FAN_OUT_M])), q, ...FAN_SIZE, flat: true, where: "table", count: row.length };
+    return { id: FAN_ID, kind: "fan", p: add(mid, rot(q, [0, 0, FAN_OUT_M])), q, ...FAN_SIZE, flat: true, where: "table", count: row.length, step: PLAYER_FAN_STEP };
   };
   const cardOf = (t: Thing): PlayerCard => ({
     id: t.id,

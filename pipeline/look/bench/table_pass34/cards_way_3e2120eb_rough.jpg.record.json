@@ -1,0 +1,148 @@
+{
+  "commit": "3e2120eb096c7f1d178258c20c05b71617a80e71",
+  "what": "Sal's cards on their way from his row to his hand, from the seat at 3 times: one picture a tick, each cut to (600, 270, 1120, 560) of the 1280x720 picture, tiled 6 to a row",
+  "tier": "rough",
+  "seed": 2,
+  "preset": "night.first",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      -0.01000000125,
+      0.9166105471002924,
+      -0.3967331324729833
+    ],
+    "fov": 26.27556255681157
+  },
+  "times": 3,
+  "ticks": [
+    4723,
+    4724,
+    4725,
+    4726,
+    4727,
+    4728,
+    4729,
+    4730,
+    4731,
+    4732,
+    4733
+  ],
+  "fanUpOfHisCards": {
+    "4723": [
+      3.999999,
+      3.999999,
+      3.999999,
+      3.999999,
+      3.999999
+    ],
+    "4724": [
+      3.999999,
+      3.999999,
+      3.999999,
+      3.999999,
+      3.999999
+    ],
+    "4725": [
+      5.333332,
+      5.333332,
+      5.333332,
+      5.333332,
+      5.333332
+    ],
+    "4726": [
+      6.666665,
+      6.666665,
+      6.666665,
+      6.666665,
+      6.666665
+    ],
+    "4727": [
+      7.999998,
+      7.999998,
+      7.999998,
+      7.999998,
+      7.999998
+    ],
+    "4728": [
+      7.999998,
+      7.999998,
+      7.999998,
+      7.999998,
+      7.999998
+    ],
+    "4729": [
+      9.333331,
+      9.333331,
+      9.333331,
+      9.333331,
+      9.333331
+    ],
+    "4730": [
+      10.666664,
+      10.666664,
+      10.666664,
+      10.666664,
+      10.666664
+    ],
+    "4731": [
+      11.999997,
+      11.999997,
+      11.999997,
+      11.999997,
+      11.999997
+    ],
+    "4732": [
+      11.999997,
+      11.999997,
+      11.999997,
+      11.999997,
+      11.999997
+    ],
+    "4733": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "sameAsFirstPass": true,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "made": "Dec 5, 2026, 3:20 PM MT",
+  "jpegQuality": 90,
+  "size": [
+    3232,
+    696
+  ],
+  "sha256": "efeee6e1150bef9af7efde932a5f1250483f9f9d515bb599ffad88ee8f826c39",
+  "picturesSha256": {
+    "was_tick4723_rough.png": "4ecf95c8610cada0050110b3b85edd0562c8e690a288b380f0e5876725a2bb5e",
+    "was_tick4724_rough.png": "2f156df9cebe77e682301094d0150f99d2cb0c9c9a01ff93a070ef43989c8844",
+    "was_tick4725_rough.png": "27ece5b59a37099c89b386fa7cd17f8c46416f6ec949f2aaf22cc0d7a6170d40",
+    "was_tick4726_rough.png": "ab97132c442b6212d975d29406fb92ac838cda85f6a5e277c75be560431dc180",
+    "was_tick4727_rough.png": "20909e254e0d137063cd1b762abb266e3546fddde158704d6187d3e2272237f6",
+    "was_tick4728_rough.png": "cf8e6fc91eb117e60f6aa45380b72fbe5db8136d4ae270f431f7b3da1450ad99",
+    "was_tick4729_rough.png": "df3ab5966dbe773059fa176b98e2299112c6dc6dc4645d1e7cf33cac5f6f20f7",
+    "was_tick4730_rough.png": "6a06637e3c8ce6cd4f45e80179e4232de41448dd0d69871bf6178194c8001813",
+    "was_tick4731_rough.png": "795cbfd0f6bc43e3d6a52d50a5e03b5f34df085ef93415ec5092cd99946c0183",
+    "was_tick4732_rough.png": "adbd0357e911453ce79abff2fe5c6644751867e11a50496982d3254757c21c7e",
+    "was_tick4733_rough.png": "899ea1caea0fd67eb96064dd62c06e1dd510936b26fb61de5c86064940a4ca71"
+  },
+  "tools": [
+    "pipeline/look/bench/table_pass34/wayturn.mjs",
+    "pipeline/look/bench/table_pass34/sheets.py"
+  ]
+}

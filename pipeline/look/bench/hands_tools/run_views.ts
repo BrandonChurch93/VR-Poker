@@ -32,9 +32,18 @@ import { gripFor, gripNameFor, heldAs } from "../../../../src/hands/grips";
 import type { ThingShape } from "../../../../src/hands/port";
 import { add, cross, norm, qAxis, qConj, qMul, rot, scale, sub } from "../../../../src/hands/math";
 import { FAN, fanCardPose } from "../../../../src/scenes/table/cards";
+import * as tableCards from "../../../../src/scenes/table/cards";
 import { KINDS } from "../../../../src/scenes/table/kinds";
 import { TABLE } from "../../../../src/scenes/table/layout";
 import { FAN_PLATE_BELOW_MIDDLES_M } from "../../../../src/scenes/table/index";
+
+/**
+ * THE PLAYER'S FAN AS THE TABLE DRAWS IT (ruling B1271, 1): the table's `fanStepOf("You")` (0.33 rad between cards on
+ * the table's commit f9dd156c) goes to `fanCardPose` as its fourth number. On a tree whose table has no such name
+ * yet, the step is left out and the table's own (0.2 rad there) stands; `PLAYER_FAN_STEP` says which was used.
+ */
+export const PLAYER_FAN_STEP: number | undefined = (tableCards as unknown as { fanStepOf?: (seat: string) => number }).fanStepOf?.("You");
+const playerFanCardPose = (hold: Pose, i: number, n: number): Pose => (fanCardPose as unknown as (hold: Pose, i: number, n: number, step?: number) => Pose)(hold, i, n, PLAYER_FAN_STEP);
 
 const a = args();
 const cfg = config();
@@ -84,7 +93,7 @@ interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHa
 
 /** The shape the hands' port would hand to gripFor for a thing of a kind (src/hands/table-port.ts, shapeOf). */
 const shapeOfKind = (kind: string, count?: number): ThingShape => {
-  if (kind === "fan") return { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", ...(count ? { count } : {}) };
+  if (kind === "fan") return { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", ...(count ? { count } : {}), ...(PLAYER_FAN_STEP === undefined ? {} : { step: PLAYER_FAN_STEP }) };
   if (kind === "lamp_chain") return { id: "lamp_chain", kind: "lamp_chain", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.004, halfHeight: 0.06, flat: false, where: "room" };
   const k = KINDS[kind];
   if (!k) throw new Error(`no kind ${kind}`);
@@ -135,7 +144,7 @@ const holding = (side: HandSide, wristIn: Pose, kind: string, cards = 5): { hand
   const card = KINDS.card!;
   if (kind === "fan") {
     const hold = holdOf(held, FAN.pivotM - FAN_PLATE_BELOW_MIDDLES_M);
-    return { hand, things: Array.from({ length: cards }, (_, i) => ({ shape: "box" as const, size: card.size, colour: card.colour, pose: fanCardPose(hold, i, cards), kind: "card", ...(FAN_FACES[i] === undefined ? {} : { face: FAN_FACES[i] }) })) };
+    return { hand, things: Array.from({ length: cards }, (_, i) => ({ shape: "box" as const, size: card.size, colour: card.colour, pose: playerFanCardPose(hold, i, cards), kind: "card", ...(FAN_FACES[i] === undefined ? {} : { face: FAN_FACES[i] }) })) };
   }
   if (kind === "card") {
     const hold = holdOf(held, FAN.pivotM);
@@ -378,6 +387,35 @@ const armOut = (): { hands: DrawnHand[]; things: DrawnThing[]; forearm: Vec3 } =
   return { hands: [restOf("left"), asDrawn("right", h, "the arm stretched out over the pot (carryPose)")], things: [], forearm: add(h.p, scale(along, 0.3)) };
 };
 
+// ---------------------------------------------------------------- one hand alone in a grip, from the player's eyes (B1065, 2)
+/**
+ * The fan of five, a glass wrapped and a chip pinched, each hand alone, where the game's own poses have the hand
+ * (the fan held up to look: lookPose; a thing carried over the felt: carryPose), from the player's own eyes at 3x,
+ * aimed at the knuckles. stretch_marks.mts reads these frames' records and finds the edges the grip stretches most.
+ */
+const stretchShot = (side: HandSide, kind: "fan" | "glass" | "chip"): Shot => {
+  const s = side === "right" ? 1 : -1;
+  let made: { hand: DrawnHand; things: DrawnThing[] };
+  if (kind === "fan") {
+    const look = lookPose(side, cfg, gripFor(side, shapeOfKind("fan", 5)), GAME_CAM.place);
+    made = holding(side, { p: look.p, q: look.q }, "fan");
+  } else if (kind === "glass") {
+    const h = carryPose(side, cfg, shapeOfKind("glass"), [s * 0.16, TABLE.feltY + 0.14, 0.42]);
+    made = holding(side, { p: h.p, q: h.q }, "glass");
+  } else {
+    const chip: ThingShape = { id: "chip", kind: "chip", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.0195, halfHeight: 0.0017, flat: true, where: "hand" };
+    const grip = gripFor(side, chip);
+    const h = carryPose(side, cfg, chip, [s * 0.12, TABLE.feltY + 0.08, 0.36]);
+    const as = heldAs(grip, h.q);
+    made = {
+      hand: { side, wrist: { p: h.p, q: h.q }, pinch: grip.pinch, curl: as.curl, around: grip.around ?? 0, grip: "chip", gripName: grip.core ?? gripNameFor(chip) },
+      things: [{ shape: "disc", size: [0.039, 0.0034, 0.039], colour: 0xa8322c, pose: composePose({ p: h.p, q: h.q }, as.thingInHand), kind: "chip" }],
+    };
+  }
+  return { name: `stretch_${kind}_${side}`, page: "seat", cam: { place: GAME_CAM.place, aim: knucklesOf(made.hand), fov: GAME_CAM.fov / 3 }, hands: [made.hand], things: made.things, note: `the ${side} hand alone: ${kind === "fan" ? "the fan of five held up to look" : kind === "glass" ? "a glass wrapped, carried over the felt" : "a chip pinched, carried over the felt"}; the player's own eyes, 3x, aimed at the knuckles` };
+};
+const STRETCH: Shot[] = (["fan", "glass", "chip"] as const).flatMap((kind) => (["left", "right"] as HandSide[]).map((side) => stretchShot(side, kind)));
+
 // ---------------------------------------------------------------- the list
 const h3 = h3Hands(), h4 = h4Hands(), seat = seatHands(), fanShot = fanUp(), nearG = nearGlass(), nearR = nearRaised(), nearO = nearOpen();
 const packR = packRest(), packP = packPlay(), packS = packStudio();
@@ -418,6 +456,7 @@ const SHOTS: Shot[] = [
   { name: "pack_rest", page: "seat", cam: packCam(packR.hands), hands: packR.hands, things: packR.things, marks: packMarks(packR.hands), note: `both hands where the game rests them; from the seat, ${PACK_ZOOM}x` },
   { name: "pack_play", page: "seat", cam: packCam(packP.hands), hands: packP.hands, things: packP.things, marks: packMarks(packP.hands), note: `the two cards held up; a fist down on the felt; from the seat, ${PACK_ZOOM}x` },
   { name: "pack_studio", page: "studio", cam: studioCam(), ...packS, mmPerPx: MM * 1000, note: "the open hand; a pinch with a bottle cap in it" },
+  ...STRETCH,
 ].filter((s) => only.length === 0 || only.some((o) => s.name === o || s.name.startsWith(o + "_") || (o === "grips" && s.name.startsWith("grips"))));
 
 // ---------------------------------------------------------------- the page's own helper (plain JS, no second three.js)

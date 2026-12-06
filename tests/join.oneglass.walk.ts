@@ -1,3 +1,13 @@
+// THE SHARED WALK of the six files tests/join.oneglass.<tier>.<seed>.test.ts (the lead's B1193 (2), Dec 5,
+// 2026: one night a file, every assertion word for word; before, the six nights were the six tests of one
+// file, tests/join.oneglass.test.ts, 1,063.91 s alone on a quiet machine). This file is no test file: each of
+// the six calls `oneGlassNights` with its one tier and its one seed.
+// THE NIGHTS ARE THE PAGE'S (the lead's B1122 and B1130 (4), Dec 5, 2026): the sound's list is read before
+// each night as the page reads it (`readTheList`, src/sound/testing/listread.ts), so every line lasts its
+// voice file's length and the night's ticks are the page's. Before, the nights were Node's with silent
+// lengths (67,059, 93,247 and 138,154 ticks for seeds 2, 5 and 9), which alone meet no bar on a night. What
+// the list read was is printed first for each night; the list's commit is the tree's
+// (`git log -1 --format=%H -- public/audio/manifest.json`).
 // ONE GLASS AT EACH PLACE, THE TABLE'S (the lead's rulings B510 and B621, Dec 5, 2026). Three whole nights
 // (seeds 2, 5 and 9, `night.first`, the made-up player playing the player's moves) are stepped tick by tick;
 // at every tick the three built men and the table are drawn into a scene of each tier (`rough`, the headset
@@ -15,7 +25,9 @@
 //     "card" in the name (Vince's `vince.prop.cards`, Donnie's `donnie_cards`): none is drawn;
 //   - the table's fan: the rows of `every card` whose thing is a card of his in the spot "fan". While they
 //     stand up (not laid on the felt) the middle of each is in his left hand: no farther from his left hold
-//     than FAN_IN_HAND_M.
+//     than FAN_IN_HAND_M; a card ON ITS WAY between row and hand (`data.fanUp` a number) no farther than
+//     FAN_ON_WAY_M (the lead's B1066 (2), Dec 5, 2026: a changed claim, 0.25 m in place of 0.15 m for a card
+//     on its way; a card at its end in the fan keeps the 0.15 m).
 // Before B505's change (MEASURED on 74500a2d by this test: it fails there) each of the two men drew his own
 // fan of five all night, beside the table's cards, which stood over the rail away from his hand.
 // NO MAN'S CARD SHOWS ITS FACE TO THE SEAT BEFORE THE SHOWDOWN (the lead's rule B723, and the box of B737),
@@ -42,6 +54,7 @@ import { fileURLToPath } from "node:url";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
 import { clockNumbers, config } from "../src/core/config";
 import { markStandIn } from "../src/core/parts";
 import { createRandom } from "../src/core/random";
@@ -67,6 +80,13 @@ const OWN_GLASS = /glass|whiskey/i;
 const OWN_FAN = /card/i;
 /** A card of a fan that stands up has its middle this near the man's left hold, at the most (the fan turns 75 mm under a card's middle). */
 const FAN_IN_HAND_M = 0.15;
+/**
+ * The same for a card of the fan ON ITS WAY between row and hand (the lead's B1066 (2), Dec 5, 2026). It
+ * turns no more than 30 degrees in a tick (B1037, 2) on a way of 12 ticks with no step over 60 mm (B528), so
+ * it begins to stand farther out than 0.15 m. MEASURED on the six nights by tests/table.fansteps.test.ts:
+ * Sal 194.8 mm at the most, Vince 132.4, Donnie 77.8.
+ */
+const FAN_ON_WAY_M = 0.25;
 export const SEEDS = [2, 5, 9] as const;
 /** The seat's eye place alone (the first of SEAT_HEAD_PLACES). */
 const EYE_PLACE = [SEAT_HEAD_PLACES[0]!];
@@ -164,8 +184,9 @@ interface FanNow {
   /** His cards in the spot "fan" that the table draws: those that stand up, those laid on the felt. */
   up: number;
   down: number;
-  /** The farthest of his standing cards' middles from his left hold, metres (0 with none). */
+  /** The farthest of his standing cards' middles from his left hold, metres (0 with none): of the cards at their end in the fan, and of those on their way. */
   farM: number;
+  wayFarM: number;
   /** The least angle, degrees, between the face of a card of his not turned face up and the line to a tested place of the seat's box (180 with none drawn); that place's number; the card. */
   faceLeast: number;
   facePlace: number;
@@ -180,13 +201,16 @@ const _m = new THREE.Matrix4();
 
 /** The fans drawn at each man's place now: his own by mesh name, and the table's cards of his fan by their rows. */
 const fansDrawn = (scene: Scene, world: Readonly<World>): Record<(typeof MEN)[number], FanNow> => {
-  const out = Object.fromEntries(MEN.map((m) => [m, { ownNames: [], up: 0, down: 0, farM: 0, faceLeast: 180, facePlace: 0, faceCard: "", eyeLeast: 180 }])) as unknown as Record<(typeof MEN)[number], FanNow>;
+  const out = Object.fromEntries(MEN.map((m) => [m, { ownNames: [], up: 0, down: 0, farM: 0, wayFarM: 0, faceLeast: 180, facePlace: 0, faceCard: "", eyeLeast: 180 }])) as unknown as Record<(typeof MEN)[number], FanNow>;
   const fanOf = new Map<string, (typeof MEN)[number]>();
+  /** The cards of a fan that are on their way between row and hand. */
+  const onWay = new Set<string>();
   /** Every card of a man that the game has not turned face up and that is in the game (not in the deck, not thrown away). */
   const hidOf = new Map<string, { man: (typeof MEN)[number]; spot: string }>();
   for (const t of world.things.list) {
     if (t.kind !== "card" || !(MEN as readonly string[]).includes(String(t.data.seat))) continue;
     if (t.data.spot === "fan") fanOf.set(t.id, t.data.seat as (typeof MEN)[number]);
+    if (t.data.spot === "fan" && typeof t.data.fanUp === "number") onWay.add(t.id);
     if (t.data.faceUp !== true && t.data.spot !== "deck" && t.data.spot !== "discards" && t.where !== "away") hidOf.set(t.id, { man: t.data.seat as (typeof MEN)[number], spot: String(t.data.spot) });
   }
   const walk = (o: THREE.Object3D, man: (typeof MEN)[number] | null, named: string | null): void => {
@@ -226,7 +250,9 @@ const fansDrawn = (scene: Scene, world: Readonly<World>): Record<(typeof MEN)[nu
           else {
             out[man].up += 1;
             _at.setFromMatrixPosition(_m);
-            out[man].farM = Math.max(out[man].farM, _at.distanceTo(scene.holdL[man].getWorldPosition(_hold)));
+            const far = _at.distanceTo(scene.holdL[man].getWorldPosition(_hold));
+            if (onWay.has(rows[i]!)) out[man].wayFarM = Math.max(out[man].wayFarM, far);
+            else out[man].farM = Math.max(out[man].farM, far);
           }
         }
       } else if (man !== null && named !== null && !out[man].ownNames.includes(named)) out[man].ownNames.push(named);
@@ -248,8 +274,9 @@ interface FanCount {
   /** Ticks at which the table drew cards of his fan standing up; laid down. */
   up: number;
   down: number;
-  /** The farthest a standing card's middle was from his left hold, metres, and the ticks it was past FAN_IN_HAND_M. */
+  /** The farthest a standing card's middle was from his left hold, metres (at its end in the fan; on its way), and the ticks one was past FAN_IN_HAND_M or, on its way, past FAN_ON_WAY_M. */
   farM: number;
+  wayFarM: number;
   farTicks: number;
   farFirst: number | null;
   /** Ticks at which a card of his, not turned face up by the game, had its face's normal within FACE_AWAY_DEGREES of the line to a tested place of the seat's box; the first; the least angle of the night, and where. */
@@ -279,7 +306,7 @@ const countNight = (scene: Scene, seed: number): NightCount => {
     ticks: 0,
     places: Object.fromEntries(PLACES.map((p) => [p, { wrong: 0, first: null, most: 0, fewest: Infinity, ownNames: [] }])) as unknown as NightCount["places"],
     sips: { Sal: 0, Vince: 0, Donnie: 0 },
-    fans: Object.fromEntries(MEN.map((m) => [m, { own: 0, ownFirst: null, ownNames: [], twoFans: 0, ownBesideTableCards: 0, ownWithNoCards: 0, up: 0, down: 0, farM: 0, farTicks: 0, farFirst: null, faceTicks: 0, faceFirst: null, faceLeast: 180, faceLeastAt: "", eyeTicks: 0, eyeFirst: null, eyeLeast: 180 }])) as unknown as NightCount["fans"],
+    fans: Object.fromEntries(MEN.map((m) => [m, { own: 0, ownFirst: null, ownNames: [], twoFans: 0, ownBesideTableCards: 0, ownWithNoCards: 0, up: 0, down: 0, farM: 0, wayFarM: 0, farTicks: 0, farFirst: null, faceTicks: 0, faceFirst: null, faceLeast: 180, faceLeastAt: "", eyeTicks: 0, eyeFirst: null, eyeLeast: 180 }])) as unknown as NightCount["fans"],
   };
   for (let i = 0; i < 400000 && !world.game.over; i++) {
     n.engine.step(1);
@@ -303,7 +330,8 @@ const countNight = (scene: Scene, seed: number): NightCount => {
       if (f.up > 0) row.up += 1;
       if (f.down > 0) row.down += 1;
       row.farM = Math.max(row.farM, f.farM);
-      if (f.farM > FAN_IN_HAND_M) {
+      row.wayFarM = Math.max(row.wayFarM, f.wayFarM);
+      if (f.farM > FAN_IN_HAND_M || f.wayFarM > FAN_ON_WAY_M) {
         row.farTicks += 1;
         row.farFirst ??= world.tick;
       }
@@ -337,12 +365,17 @@ const countNight = (scene: Scene, seed: number): NightCount => {
   return out;
 };
 
-describe("one glass is drawn at each of the four places, the table's (B510), and one fan in each man's hand, the table's (B505)", () => {
-  for (const tier of TIERS) {
+/** The tests of the nights of `seeds` on `tiers`: one test a night, as they stood in the one file. */
+export const oneGlassNights = (tiers: readonly Tier[] = TIERS, seeds: readonly number[] = SEEDS): void => {
+  describe("one glass is drawn at each of the four places, the table's (B510), and one fan in each man's hand, the table's (B505)", () => {
+  for (const tier of tiers) {
     // One test a night (the lead's B790, 3: a test near 480 s is split, no assertion lost; with the three nights in
     // one test film took 473.5 s on Dec 5, 2026). Each builds the tier's scene of its own and holds every bar.
-    for (const seed of SEEDS) {
+    for (const seed of seeds) {
       it(`${tier}, seed ${seed}: at every tick of the whole night, exactly one glass at Sal's, Vince's, Donnie's and the player's place`, async () => {
+        const read = await readTheList();
+        console.log(`MEASURED ${tier}, night.first seed ${seed}: ${read.said}`);
+        expect(read.linesTimed, `${tier} seed ${seed}: lines that last their voice file's length, by the list read`).toBeGreaterThan(0);
         const scene = await sceneOf(tier);
         try {
           const wrong: string[] = [];
@@ -358,7 +391,7 @@ describe("one glass is drawn at each of the four places, the table's (B510), and
             `MEASURED ${tier}, night.first seed ${seed}, fans: ` +
               MEN.map((m) => {
                 const f = night.fans[m];
-                return `${m}: his own fan drawn at ${f.own} ticks${f.ownNames.length ? ` (${f.ownNames.join(", ")}; with the table's fan standing too ${f.twoFans}, beside cards of his the table draws ${f.ownBesideTableCards}, with no card of his in the game ${f.ownWithNoCards})` : ""}; the table's fan up at ${f.up} ticks, laid down at ${f.down}; its farthest card from his left hold ${(f.farM * 1000).toFixed(1)} mm, past ${FAN_IN_HAND_M * 1000} mm at ${f.farTicks} ticks`;
+                return `${m}: his own fan drawn at ${f.own} ticks${f.ownNames.length ? ` (${f.ownNames.join(", ")}; with the table's fan standing too ${f.twoFans}, beside cards of his the table draws ${f.ownBesideTableCards}, with no card of his in the game ${f.ownWithNoCards})` : ""}; the table's fan up at ${f.up} ticks, laid down at ${f.down}; its farthest card from his left hold ${(f.farM * 1000).toFixed(1)} mm at its end in the fan and ${(f.wayFarM * 1000).toFixed(1)} mm on its way, past ${FAN_IN_HAND_M * 1000} mm (on its way ${FAN_ON_WAY_M * 1000} mm) at ${f.farTicks} ticks`;
               }).join("; "),
           );
           console.log(
@@ -373,7 +406,7 @@ describe("one glass is drawn at each of the four places, the table's (B510), and
             if (f.faceLeast < FACE_BACK_DEGREES) wrongFaces.push(`${tier} seed ${seed}, ${m}: a card not turned face up with its face turned to a tested place of the seat's box: the least angle ${f.faceLeast.toFixed(1)} degrees, under ${FACE_BACK_DEGREES} (${f.faceLeastAt})`);
             expect(f.up, `${tier} seed ${seed}: ${m} holds a fan in the night`).toBeGreaterThan(0);
             if (f.own > 0) wrongFans.push(`${tier} seed ${seed}, ${m}: his own fan (${f.ownNames.join(", ")}) drawn at ${f.own} of ${night.ticks} ticks, first at tick ${f.ownFirst}; two fans at ${f.twoFans}`);
-            if (f.farTicks > 0) wrongFans.push(`${tier} seed ${seed}, ${m}: the table's fan not in his hand at ${f.farTicks} of ${f.up} ticks, first at tick ${f.farFirst}; farthest ${(f.farM * 1000).toFixed(1)} mm from his left hold`);
+            if (f.farTicks > 0) wrongFans.push(`${tier} seed ${seed}, ${m}: the table's fan not in his hand at ${f.farTicks} of ${f.up} ticks, first at tick ${f.farFirst}; farthest ${(f.farM * 1000).toFixed(1)} mm from his left hold at its end in the fan (the bar ${FAN_IN_HAND_M * 1000}), ${(f.wayFarM * 1000).toFixed(1)} mm on its way (the bar ${FAN_ON_WAY_M * 1000})`);
           }
           for (const p of PLACES) {
             const row = night.places[p];
@@ -389,3 +422,4 @@ describe("one glass is drawn at each of the four places, the table's (B510), and
     }
   }
 });
+};

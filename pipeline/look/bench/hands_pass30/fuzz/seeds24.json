@@ -1,0 +1,979 @@
+{
+ "asked_by": "B1256 (2)",
+ "what": "tests/hands.fuzz.test.ts: the least clearance of a hand's parts over the felt and the rail on 500 fuzzed ticks, seeds 1490 to 1513, the mouse hands' idle hover off and on; measured without `around` (the measure as it was) and as drawn (with `around`). A reading under -0.05 mm fails the test.",
+ "as_the_code_is": {
+  "tally": {
+   "idle hover off": {
+    "seeds": 24,
+    "fail_without_around": [
+     "1492"
+    ],
+    "fail_as_drawn": []
+   },
+   "idle hover on": {
+    "seeds": 24,
+    "fail_without_around": [
+     "1501"
+    ],
+    "fail_as_drawn": []
+   }
+  },
+  "rows": {
+   "idle hover off": {
+    "1490": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[1] left tick 138",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[1] left tick 138",
+     "as_drawn_first_under": null
+    },
+    "1491": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[1] right tick 446",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[1] right tick 446",
+     "as_drawn_first_under": null
+    },
+    "1492": {
+     "without_around_least_mm": -0.62,
+     "without_around_at": "tip[0] right tick 140",
+     "without_around_first_under": "tip[0] right tick 140 -0.62",
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[4] right tick 291",
+     "as_drawn_first_under": null
+    },
+    "1493": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] left tick 278",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 278",
+     "as_drawn_first_under": null
+    },
+    "1494": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "watch[0] left tick 0",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "watch[0] left tick 0",
+     "as_drawn_first_under": null
+    },
+    "1495": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "watch[0] left tick 232",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "watch[0] left tick 232",
+     "as_drawn_first_under": null
+    },
+    "1496": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] left tick 475",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 475",
+     "as_drawn_first_under": null
+    },
+    "1497": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "knuckle[0] left tick 240",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "knuckle[0] left tick 240",
+     "as_drawn_first_under": null
+    },
+    "1498": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] left tick 357",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 357",
+     "as_drawn_first_under": null
+    },
+    "1499": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "wrist left tick 133",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "wrist left tick 133",
+     "as_drawn_first_under": null
+    },
+    "1500": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] left tick 83",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 83",
+     "as_drawn_first_under": null
+    },
+    "1501": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] right tick 206",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] right tick 206",
+     "as_drawn_first_under": null
+    },
+    "1502": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[3] left tick 262",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[0] left tick 313",
+     "as_drawn_first_under": null
+    },
+    "1503": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[0] right tick 68",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[0] right tick 68",
+     "as_drawn_first_under": null
+    },
+    "1504": {
+     "without_around_least_mm": -0.003,
+     "without_around_at": "tip[2] right tick 484",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.003,
+     "as_drawn_at": "tip[2] right tick 484",
+     "as_drawn_first_under": null
+    },
+    "1505": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] right tick 368",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] right tick 368",
+     "as_drawn_first_under": null
+    },
+    "1506": {
+     "without_around_least_mm": -0.031,
+     "without_around_at": "tip[2] left tick 357",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.031,
+     "as_drawn_at": "tip[2] left tick 357",
+     "as_drawn_first_under": null
+    },
+    "1507": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] right tick 497",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] right tick 497",
+     "as_drawn_first_under": null
+    },
+    "1508": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] left tick 277",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 277",
+     "as_drawn_first_under": null
+    },
+    "1509": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[3] left tick 201",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[3] left tick 201",
+     "as_drawn_first_under": null
+    },
+    "1510": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[1] left tick 389",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[1] left tick 389",
+     "as_drawn_first_under": null
+    },
+    "1511": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "knuckle[3] right tick 390",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "knuckle[3] right tick 390",
+     "as_drawn_first_under": null
+    },
+    "1512": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "knuckle[0] right tick 139",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "knuckle[0] right tick 139",
+     "as_drawn_first_under": null
+    },
+    "1513": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[3] right tick 130",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[3] right tick 130",
+     "as_drawn_first_under": null
+    }
+   },
+   "idle hover on": {
+    "1490": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[1] left tick 138",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[1] left tick 138",
+     "as_drawn_first_under": null
+    },
+    "1491": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[1] right tick 446",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[1] right tick 446",
+     "as_drawn_first_under": null
+    },
+    "1492": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[0] right tick 177",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[0] right tick 177",
+     "as_drawn_first_under": null
+    },
+    "1493": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] left tick 278",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 278",
+     "as_drawn_first_under": null
+    },
+    "1494": {
+     "without_around_least_mm": -0.001,
+     "without_around_at": "wrist right tick 412",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.001,
+     "as_drawn_at": "wrist right tick 412",
+     "as_drawn_first_under": null
+    },
+    "1495": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "watch[0] left tick 232",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "watch[0] left tick 232",
+     "as_drawn_first_under": null
+    },
+    "1496": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] left tick 475",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 475",
+     "as_drawn_first_under": null
+    },
+    "1497": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "knuckle[0] left tick 240",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "knuckle[0] left tick 240",
+     "as_drawn_first_under": null
+    },
+    "1498": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] left tick 357",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 357",
+     "as_drawn_first_under": null
+    },
+    "1499": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "wrist left tick 133",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "wrist left tick 133",
+     "as_drawn_first_under": null
+    },
+    "1500": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] left tick 83",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 83",
+     "as_drawn_first_under": null
+    },
+    "1501": {
+     "without_around_least_mm": -0.338,
+     "without_around_at": "tip[0] left tick 492",
+     "without_around_first_under": "tip[0] left tick 492 -0.34",
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] right tick 206",
+     "as_drawn_first_under": null
+    },
+    "1502": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[3] left tick 262",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[3] left tick 262",
+     "as_drawn_first_under": null
+    },
+    "1503": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[0] right tick 68",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[0] right tick 68",
+     "as_drawn_first_under": null
+    },
+    "1504": {
+     "without_around_least_mm": -0.001,
+     "without_around_at": "knuckle[3] left tick 332",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.001,
+     "as_drawn_at": "knuckle[3] left tick 332",
+     "as_drawn_first_under": null
+    },
+    "1505": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] right tick 368",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] right tick 368",
+     "as_drawn_first_under": null
+    },
+    "1506": {
+     "without_around_least_mm": -0.031,
+     "without_around_at": "tip[2] left tick 357",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.031,
+     "as_drawn_at": "tip[2] left tick 357",
+     "as_drawn_first_under": null
+    },
+    "1507": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "knuckle[3] left tick 188",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "knuckle[3] left tick 188",
+     "as_drawn_first_under": null
+    },
+    "1508": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[2] left tick 277",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 277",
+     "as_drawn_first_under": null
+    },
+    "1509": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "knuckle[3] left tick 382",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "knuckle[3] left tick 382",
+     "as_drawn_first_under": null
+    },
+    "1510": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[1] left tick 389",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[1] left tick 389",
+     "as_drawn_first_under": null
+    },
+    "1511": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "knuckle[3] right tick 390",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "knuckle[3] right tick 390",
+     "as_drawn_first_under": null
+    },
+    "1512": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "knuckle[0] right tick 139",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "knuckle[0] right tick 139",
+     "as_drawn_first_under": null
+    },
+    "1513": {
+     "without_around_least_mm": -0.0,
+     "without_around_at": "tip[3] right tick 130",
+     "without_around_first_under": null,
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[3] right tick 130",
+     "as_drawn_first_under": null
+    }
+   }
+  }
+ },
+ "mutation_A": {
+  "what": "src/hands/system.ts, the keep-out's call of handColliderOffsets: `m.around ?? 0` made `0` (the keep-out lays its thumb as never gone round); put back byte for byte",
+  "the_committed_test": [
+   "\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 3 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+   "AssertionError: tick 110 left tip[0] clips felt by 61.21 mm: expected -61.212532133643414 to be greater than or equal to -0.05",
+   "AssertionError: seed 1492 hover off tick 32 right tip[0] clips felt by 5.07 mm: expected -5.0715038847887195 to be greater than or equal to -0.05",
+   "AssertionError: seed 1501 hover off tick 110 left tip[0] clips felt by 61.21 mm: expected -61.212532133643414 to be greater than or equal to -0.05",
+   "Tests  3 failed | 7 passed (10)"
+  ],
+  "tally": {
+   "idle hover off": {
+    "seeds": 24,
+    "fail_without_around": [],
+    "fail_as_drawn": [
+     "1490",
+     "1492",
+     "1497",
+     "1498",
+     "1500",
+     "1501",
+     "1502",
+     "1505",
+     "1509",
+     "1510",
+     "1511",
+     "1512"
+    ]
+   },
+   "idle hover on": {
+    "seeds": 24,
+    "fail_without_around": [],
+    "fail_as_drawn": [
+     "1496",
+     "1497",
+     "1498",
+     "1500",
+     "1502",
+     "1503",
+     "1507",
+     "1508",
+     "1512"
+    ]
+   }
+  },
+  "rows": {
+   "idle hover off": {
+    "1490": {
+     "as_drawn_least_mm": -16.534,
+     "as_drawn_at": "tip[0] right tick 417"
+    },
+    "1491": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[1] right tick 446"
+    },
+    "1492": {
+     "as_drawn_least_mm": -5.072,
+     "as_drawn_at": "tip[0] right tick 32"
+    },
+    "1493": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 278"
+    },
+    "1494": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "watch[0] left tick 0"
+    },
+    "1495": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "watch[0] left tick 232"
+    },
+    "1496": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 475"
+    },
+    "1497": {
+     "as_drawn_least_mm": -6.037,
+     "as_drawn_at": "tip[0] left tick 119"
+    },
+    "1498": {
+     "as_drawn_least_mm": -40.054,
+     "as_drawn_at": "tip[0] left tick 202"
+    },
+    "1499": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "wrist left tick 133"
+    },
+    "1500": {
+     "as_drawn_least_mm": -53.784,
+     "as_drawn_at": "tip[0] left tick 110"
+    },
+    "1501": {
+     "as_drawn_least_mm": -61.213,
+     "as_drawn_at": "tip[0] left tick 110"
+    },
+    "1502": {
+     "as_drawn_least_mm": -55.459,
+     "as_drawn_at": "tip[0] right tick 207"
+    },
+    "1503": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[0] right tick 68"
+    },
+    "1504": {
+     "as_drawn_least_mm": -0.003,
+     "as_drawn_at": "tip[2] right tick 484"
+    },
+    "1505": {
+     "as_drawn_least_mm": -4.56,
+     "as_drawn_at": "tip[0] right tick 117"
+    },
+    "1506": {
+     "as_drawn_least_mm": -0.031,
+     "as_drawn_at": "tip[2] left tick 357"
+    },
+    "1507": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] right tick 497"
+    },
+    "1508": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 277"
+    },
+    "1509": {
+     "as_drawn_least_mm": -4.56,
+     "as_drawn_at": "tip[0] left tick 421"
+    },
+    "1510": {
+     "as_drawn_least_mm": -18.89,
+     "as_drawn_at": "tip[0] left tick 399"
+    },
+    "1511": {
+     "as_drawn_least_mm": -4.901,
+     "as_drawn_at": "tip[0] right tick 450"
+    },
+    "1512": {
+     "as_drawn_least_mm": -9.998,
+     "as_drawn_at": "tip[0] right tick 136"
+    },
+    "1513": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[3] right tick 130"
+    }
+   },
+   "idle hover on": {
+    "1490": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[1] left tick 138"
+    },
+    "1491": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[1] right tick 446"
+    },
+    "1492": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[0] right tick 177"
+    },
+    "1493": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] left tick 278"
+    },
+    "1494": {
+     "as_drawn_least_mm": -0.001,
+     "as_drawn_at": "wrist right tick 412"
+    },
+    "1495": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "watch[0] left tick 232"
+    },
+    "1496": {
+     "as_drawn_least_mm": -6.764,
+     "as_drawn_at": "tip[0] right tick 304"
+    },
+    "1497": {
+     "as_drawn_least_mm": -6.034,
+     "as_drawn_at": "tip[0] left tick 119"
+    },
+    "1498": {
+     "as_drawn_least_mm": -41.234,
+     "as_drawn_at": "tip[0] left tick 202"
+    },
+    "1499": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "wrist left tick 133"
+    },
+    "1500": {
+     "as_drawn_least_mm": -53.784,
+     "as_drawn_at": "tip[0] left tick 110"
+    },
+    "1501": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] right tick 206"
+    },
+    "1502": {
+     "as_drawn_least_mm": -29.185,
+     "as_drawn_at": "tip[0] right tick 207"
+    },
+    "1503": {
+     "as_drawn_least_mm": -56.607,
+     "as_drawn_at": "tip[0] left tick 114"
+    },
+    "1504": {
+     "as_drawn_least_mm": -0.001,
+     "as_drawn_at": "knuckle[3] left tick 332"
+    },
+    "1505": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[2] right tick 368"
+    },
+    "1506": {
+     "as_drawn_least_mm": -0.031,
+     "as_drawn_at": "tip[2] left tick 357"
+    },
+    "1507": {
+     "as_drawn_least_mm": -8.656,
+     "as_drawn_at": "tip[0] left tick 314"
+    },
+    "1508": {
+     "as_drawn_least_mm": -23.831,
+     "as_drawn_at": "tip[0] right tick 498"
+    },
+    "1509": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "knuckle[3] left tick 382"
+    },
+    "1510": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[1] left tick 389"
+    },
+    "1511": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "knuckle[3] right tick 390"
+    },
+    "1512": {
+     "as_drawn_least_mm": -10.234,
+     "as_drawn_at": "tip[0] right tick 136"
+    },
+    "1513": {
+     "as_drawn_least_mm": -0.0,
+     "as_drawn_at": "tip[3] right tick 130"
+    }
+   }
+  }
+ },
+ "mutation_B": {
+  "what": "src/hands/system.ts, handColliderOffsets: the thumb's tip taken out of the keep-out's spheres (`local.tips.slice(1)`); put back byte for byte",
+  "the_committed_test": [
+   "\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 5 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+   "AssertionError: tick 0 right tip[0] clips felt by 5.80 mm: expected -5.804279432111925 to be greater than or equal to -0.05",
+   "AssertionError: seed 1492 hover off tick 32 right tip[0] clips felt by 5.07 mm: expected -5.0715038847887195 to be greater than or equal to -0.05",
+   "AssertionError: seed 1492 hover on tick 140 right tip[0] clips felt by 3.76 mm: expected -3.7591690219053175 to be greater than or equal to -0.05",
+   "AssertionError: seed 1501 hover off tick 0 right tip[0] clips felt by 5.80 mm: expected -5.804279432111925 to be greater than or equal to -0.05",
+   "AssertionError: seed 1501 hover on tick 0 right tip[0] clips felt by 5.80 mm: expected -5.804279432111925 to be greater than or equal to -0.05",
+   "Tests  5 failed | 5 passed (10)"
+  ],
+  "tally": {
+   "idle hover off": {
+    "seeds": 24,
+    "fail_without_around": [
+     "1490",
+     "1491",
+     "1492",
+     "1493",
+     "1494",
+     "1495",
+     "1496",
+     "1497",
+     "1498",
+     "1499",
+     "1500",
+     "1501",
+     "1502",
+     "1503",
+     "1504",
+     "1505",
+     "1506",
+     "1507",
+     "1508",
+     "1509",
+     "1510",
+     "1511",
+     "1512",
+     "1513"
+    ],
+    "fail_as_drawn": [
+     "1490",
+     "1491",
+     "1492",
+     "1493",
+     "1494",
+     "1495",
+     "1496",
+     "1497",
+     "1498",
+     "1499",
+     "1500",
+     "1501",
+     "1502",
+     "1503",
+     "1504",
+     "1505",
+     "1506",
+     "1507",
+     "1508",
+     "1509",
+     "1510",
+     "1511",
+     "1512",
+     "1513"
+    ]
+   },
+   "idle hover on": {
+    "seeds": 24,
+    "fail_without_around": [
+     "1490",
+     "1491",
+     "1492",
+     "1493",
+     "1494",
+     "1495",
+     "1496",
+     "1497",
+     "1498",
+     "1499",
+     "1500",
+     "1501",
+     "1502",
+     "1503",
+     "1504",
+     "1505",
+     "1506",
+     "1507",
+     "1508",
+     "1509",
+     "1510",
+     "1511",
+     "1512",
+     "1513"
+    ],
+    "fail_as_drawn": [
+     "1490",
+     "1491",
+     "1492",
+     "1493",
+     "1494",
+     "1495",
+     "1496",
+     "1497",
+     "1498",
+     "1499",
+     "1500",
+     "1501",
+     "1502",
+     "1503",
+     "1504",
+     "1505",
+     "1506",
+     "1507",
+     "1508",
+     "1509",
+     "1510",
+     "1511",
+     "1512",
+     "1513"
+    ]
+   }
+  },
+  "rows": {
+   "idle hover off": {
+    "1490": {
+     "as_drawn_least_mm": -16.232,
+     "as_drawn_at": "tip[0] right tick 417"
+    },
+    "1491": {
+     "as_drawn_least_mm": -12.217,
+     "as_drawn_at": "tip[0] right tick 293"
+    },
+    "1492": {
+     "as_drawn_least_mm": -5.856,
+     "as_drawn_at": "tip[0] right tick 177"
+    },
+    "1493": {
+     "as_drawn_least_mm": -7.692,
+     "as_drawn_at": "tip[0] right tick 142"
+    },
+    "1494": {
+     "as_drawn_least_mm": -7.692,
+     "as_drawn_at": "tip[0] right tick 133"
+    },
+    "1495": {
+     "as_drawn_least_mm": -149.275,
+     "as_drawn_at": "tip[0] right tick 309"
+    },
+    "1496": {
+     "as_drawn_least_mm": -3.002,
+     "as_drawn_at": "tip[0] left tick 374"
+    },
+    "1497": {
+     "as_drawn_least_mm": -6.037,
+     "as_drawn_at": "tip[0] left tick 119"
+    },
+    "1498": {
+     "as_drawn_least_mm": -40.054,
+     "as_drawn_at": "tip[0] left tick 202"
+    },
+    "1499": {
+     "as_drawn_least_mm": -7.692,
+     "as_drawn_at": "tip[0] right tick 141"
+    },
+    "1500": {
+     "as_drawn_least_mm": -53.784,
+     "as_drawn_at": "tip[0] left tick 110"
+    },
+    "1501": {
+     "as_drawn_least_mm": -61.213,
+     "as_drawn_at": "tip[0] left tick 110"
+    },
+    "1502": {
+     "as_drawn_least_mm": -56.332,
+     "as_drawn_at": "tip[0] right tick 207"
+    },
+    "1503": {
+     "as_drawn_least_mm": -8.517,
+     "as_drawn_at": "tip[0] right tick 54"
+    },
+    "1504": {
+     "as_drawn_least_mm": -12.522,
+     "as_drawn_at": "tip[0] right tick 84"
+    },
+    "1505": {
+     "as_drawn_least_mm": -14.93,
+     "as_drawn_at": "tip[0] left tick 345"
+    },
+    "1506": {
+     "as_drawn_least_mm": -0.335,
+     "as_drawn_at": "tip[0] left tick 276"
+    },
+    "1507": {
+     "as_drawn_least_mm": -5.804,
+     "as_drawn_at": "tip[0] right tick 0"
+    },
+    "1508": {
+     "as_drawn_least_mm": -10.63,
+     "as_drawn_at": "tip[0] right tick 478"
+    },
+    "1509": {
+     "as_drawn_least_mm": -19.405,
+     "as_drawn_at": "tip[0] left tick 112"
+    },
+    "1510": {
+     "as_drawn_least_mm": -18.89,
+     "as_drawn_at": "tip[0] left tick 399"
+    },
+    "1511": {
+     "as_drawn_least_mm": -13.684,
+     "as_drawn_at": "tip[0] right tick 232"
+    },
+    "1512": {
+     "as_drawn_least_mm": -9.998,
+     "as_drawn_at": "tip[0] right tick 136"
+    },
+    "1513": {
+     "as_drawn_least_mm": -8.121,
+     "as_drawn_at": "tip[0] right tick 92"
+    }
+   },
+   "idle hover on": {
+    "1490": {
+     "as_drawn_least_mm": -5.675,
+     "as_drawn_at": "tip[0] left tick 371"
+    },
+    "1491": {
+     "as_drawn_least_mm": -3.327,
+     "as_drawn_at": "tip[0] left tick 489"
+    },
+    "1492": {
+     "as_drawn_least_mm": -5.959,
+     "as_drawn_at": "tip[0] right tick 177"
+    },
+    "1493": {
+     "as_drawn_least_mm": -7.692,
+     "as_drawn_at": "tip[0] right tick 142"
+    },
+    "1494": {
+     "as_drawn_least_mm": -137.845,
+     "as_drawn_at": "tip[0] right tick 412"
+    },
+    "1495": {
+     "as_drawn_least_mm": -7.737,
+     "as_drawn_at": "tip[0] right tick 456"
+    },
+    "1496": {
+     "as_drawn_least_mm": -6.764,
+     "as_drawn_at": "tip[0] right tick 304"
+    },
+    "1497": {
+     "as_drawn_least_mm": -6.034,
+     "as_drawn_at": "tip[0] left tick 119"
+    },
+    "1498": {
+     "as_drawn_least_mm": -41.234,
+     "as_drawn_at": "tip[0] left tick 202"
+    },
+    "1499": {
+     "as_drawn_least_mm": -7.692,
+     "as_drawn_at": "tip[0] right tick 141"
+    },
+    "1500": {
+     "as_drawn_least_mm": -53.784,
+     "as_drawn_at": "tip[0] left tick 110"
+    },
+    "1501": {
+     "as_drawn_least_mm": -5.804,
+     "as_drawn_at": "tip[0] right tick 0"
+    },
+    "1502": {
+     "as_drawn_least_mm": -31.636,
+     "as_drawn_at": "tip[0] left tick 62"
+    },
+    "1503": {
+     "as_drawn_least_mm": -56.609,
+     "as_drawn_at": "tip[0] left tick 114"
+    },
+    "1504": {
+     "as_drawn_least_mm": -12.522,
+     "as_drawn_at": "tip[0] right tick 84"
+    },
+    "1505": {
+     "as_drawn_least_mm": -14.93,
+     "as_drawn_at": "tip[0] left tick 345"
+    },
+    "1506": {
+     "as_drawn_least_mm": -0.335,
+     "as_drawn_at": "tip[0] left tick 276"
+    },
+    "1507": {
+     "as_drawn_least_mm": -8.656,
+     "as_drawn_at": "tip[0] left tick 314"
+    },
+    "1508": {
+     "as_drawn_least_mm": -23.831,
+     "as_drawn_at": "tip[0] right tick 498"
+    },
+    "1509": {
+     "as_drawn_least_mm": -19.405,
+     "as_drawn_at": "tip[0] left tick 112"
+    },
+    "1510": {
+     "as_drawn_least_mm": -3.919,
+     "as_drawn_at": "tip[0] left tick 233"
+    },
+    "1511": {
+     "as_drawn_least_mm": -13.684,
+     "as_drawn_at": "tip[0] right tick 232"
+    },
+    "1512": {
+     "as_drawn_least_mm": -10.234,
+     "as_drawn_at": "tip[0] right tick 136"
+    },
+    "1513": {
+     "as_drawn_least_mm": -8.121,
+     "as_drawn_at": "tip[0] right tick 92"
+    }
+   }
+  }
+ },
+ "system_ts_sha256_before_and_after_the_mutations": "dc6858a2dd98fcb2a6bbee6883c44e3e3311e6786eec2c5470407ee049a831ff",
+ "the_probe": "the test file's own head with one loop over the seeds added (seeds24.probe.ts.txt beside this file); run as a scratch test file, never committed as a test"
+}

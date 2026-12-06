@@ -16,7 +16,7 @@ import {
 import { createShopEngine } from "../src/shop/engine";
 import { createHouseCardState, type HouseCardState } from "../src/shop/menu";
 import { SHOWCASE_PROP_IDS } from "../src/shop/props3d";
-import { drawnCountOf, withTable } from "./shop.things-helper";
+import { drawnCountOf, heldInStillShape, modelsNotDrawn, withTable } from "./shop.things-helper";
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
 // game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
@@ -247,6 +247,7 @@ describe("Pass 23 — 360-degree VR frustum-culling bounding-sphere safety", () 
       let totalChecks = 0;
       let totalVisibleChecks = 0;
       let totalCulledChecks = 0;
+      let checksAsked = 0;
 
       for (let poseIdx = 0; poseIdx < ALL_4_CARD_POSES.length; poseIdx++) {
         const pose = ALL_4_CARD_POSES[poseIdx];
@@ -262,7 +263,21 @@ describe("Pass 23 — 360-degree VR frustum-culling bounding-sphere safety", () 
         stage.root.updateMatrixWorld(true);
 
         const meshes = collectMeshes(drawer.group).filter((m) => m.visible);
-        expect(meshes.length).toBeGreaterThanOrEqual(DRAWN_OF_18 + 1);
+        // The lead's B930, point 7 (Dec 5): on the rough tier the joined shapes of the resting plain things are drawn as
+        // ONE shape, `shop.things.still`, so "a seen shape or more for each model" is no longer true there, and the claim
+        // is changed and said here: every model is drawn, by a seen shape of its own or by the one still shape that holds
+        // its joined shape (by name, `modelsNotDrawn`), the one still shape is itself one of the shapes swept, and the
+        // count of shapes swept is the card, the one shape, and a shape or more for each model not in it. On the film tier
+        // nothing is in the one shape and the count asked is the old one. That the one shape holds every corner of each
+        // joined shape where its thing stands is held by tests/shop.onestill.test.ts.
+        const models = drawer.activePropsGroup.children;
+        expect(models.length).toBe(DRAWN_OF_18);
+        expect(modelsNotDrawn(models, meshes), `${tier} ${pose.label} models not drawn`).toEqual([]);
+        const inOne = heldInStillShape(models);
+        if (tier === "film") expect(inOne).toBe(0);
+        const shapesAsked = DRAWN_OF_18 + 1 - inOne + (inOne > 0 ? 1 : 0);
+        expect(meshes.length).toBeGreaterThanOrEqual(shapesAsked);
+        checksAsked += headings.length * shapesAsked;
 
         // Precompute exact world-space vertices for each mesh in this pose
         const worldVertsByMesh = new Map<THREE.Mesh, THREE.Vector3[]>();
@@ -327,8 +342,11 @@ describe("Pass 23 — 360-degree VR frustum-culling bounding-sphere safety", () 
 
       expect(falseCulls).toEqual([]);
 
-      // 4 poses * 72 headings * (the card + the shop's models) frustum checks per tier
-      expect(totalChecks).toBeGreaterThanOrEqual(4 * 72 * (DRAWN_OF_18 + 1));
+      // 4 poses * 72 headings * (the card + the shop's models) frustum checks on the film tier; on the rough tier
+      // the models whose joined shape is in the one still shape are swept as that one shape (the note above)
+      expect(checksAsked).toBeGreaterThan(0);
+      if (tier === "film") expect(checksAsked).toBe(4 * 72 * (DRAWN_OF_18 + 1));
+      expect(totalChecks).toBeGreaterThanOrEqual(checksAsked);
       expect(totalVisibleChecks).toBeGreaterThan(0);
       expect(totalCulledChecks).toBeGreaterThan(0);
 
