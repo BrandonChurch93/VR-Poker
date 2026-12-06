@@ -1,0 +1,6112 @@
+{
+"tool": "pipeline/look/bench/donnie_hair/tools/hairline_border_rows.py",
+"head": "vince-head.rough.a291090d.glb",
+"headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+"draw_points_triangles": [
+7405,
+12646
+],
+"picture": 1024,
+"lightness_middleUnderAllHair_middleUnderAllSkin_theLineBetween": [
+34.0,
+165.3,
+99.7
+],
+"share": 0.15,
+"front_zOver_yOver_mm": [
+-60.0,
+80.0
+],
+"ruleA_byThePoints": {
+"all": {
+"triangles": 179,
+"allSkin_hairAndSkin_allHair": [
+0,
+179,
+0
+],
+"areaMm2": 12093.0,
+"texels": 16072,
+"texelsAMm2_least_middle_most": [
+0.0,
+0.474,
+9.186
+],
+"middlesMm_x_y_z_least_most": [
+[
+-121.9,
+121.5
+],
+[
+-122.5,
+142.3
+],
+[
+-171.8,
+23.8
+]
+]
+},
+"front": {
+"triangles": 54,
+"allSkin_hairAndSkin_allHair": [
+0,
+54,
+0
+],
+"areaMm2": 4121.5,
+"texels": 12448,
+"texelsAMm2_least_middle_most": [
+0.073,
+4.223,
+4.539
+],
+"middlesMm_x_y_z_least_most": [
+[
+-96.4,
+91.5
+],
+[
+100.1,
+142.3
+],
+[
+-59.6,
+23.8
+]
+]
+},
+"notFront": {
+"triangles": 125,
+"allSkin_hairAndSkin_allHair": [
+0,
+125,
+0
+],
+"areaMm2": 7971.5,
+"texels": 3624,
+"texelsAMm2_least_middle_most": [
+0.0,
+0.304,
+9.186
+],
+"middlesMm_x_y_z_least_most": [
+[
+-121.9,
+121.5
+],
+[
+-122.5,
+129.3
+],
+[
+-171.8,
+-46.0
+]
+]
+}
+},
+"ruleB_byTheColourPicture": {
+"all": {
+"triangles": 245,
+"allSkin_hairAndSkin_allHair": [
+122,
+28,
+95
+],
+"areaMm2": 17188.3,
+"texels": 14889,
+"texelsAMm2_least_middle_most": [
+0.024,
+0.459,
+18.515
+],
+"middlesMm_x_y_z_least_most": [
+[
+-120.1,
+118.9
+],
+[
+-118.2,
+130.5
+],
+[
+-169.3,
+50.8
+]
+]
+},
+"front": {
+"triangles": 49,
+"allSkin_hairAndSkin_allHair": [
+14,
+14,
+21
+],
+"areaMm2": 5151.0,
+"texels": 5563,
+"texelsAMm2_least_middle_most": [
+0.051,
+0.471,
+4.473
+],
+"middlesMm_x_y_z_least_most": [
+[
+-96.4,
+94.4
+],
+[
+90.7,
+130.5
+],
+[
+-59.6,
+25.1
+]
+]
+}
+},
+"ofRuleBsFront_alsoOfRuleA": 14,
+"rows": [
+{
+"triangle": 686,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-108.44,
+-18.13,
+-78.42
+],
+"areaMm2": 241.75,
+"texels": 446,
+"texelsDark": 78
+},
+{
+"triangle": 689,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-102.34,
+51.66,
+-51.68
+],
+"areaMm2": 126.06,
+"texels": 168,
+"texelsDark": 105
+},
+{
+"triangle": 726,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-48.28,
+25.08,
+26.14
+],
+"areaMm2": 6.89,
+"texels": 39,
+"texelsDark": 8
+},
+{
+"triangle": 786,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-106.2,
+20.58,
+-59.48
+],
+"areaMm2": 86.91,
+"texels": 244,
+"texelsDark": 78
+},
+{
+"triangle": 787,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-104.0,
+31.65,
+-53.12
+],
+"areaMm2": 178.64,
+"texels": 242,
+"texelsDark": 41
+},
+{
+"triangle": 1174,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+106.51,
+-26.31,
+-73.83
+],
+"areaMm2": 267.17,
+"texels": 298,
+"texelsDark": 142
+},
+{
+"triangle": 1238,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+109.97,
+1.58,
+-66.19
+],
+"areaMm2": 171.61,
+"texels": 389,
+"texelsDark": 189
+},
+{
+"triangle": 1267,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+107.72,
+-9.44,
+-71.01
+],
+"areaMm2": 74.01,
+"texels": 185,
+"texelsDark": 75
+},
+{
+"triangle": 1268,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+102.11,
+40.38,
+-51.34
+],
+"areaMm2": 154.91,
+"texels": 159,
+"texelsDark": 118
+},
+{
+"triangle": 1319,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+14.87,
+45.19,
+50.83
+],
+"areaMm2": 8.68,
+"texels": 35,
+"texelsDark": 7
+},
+{
+"triangle": 1529,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-34.42,
+-106.25,
+45.43
+],
+"areaMm2": 42.84,
+"texels": 29,
+"texelsDark": 11
+},
+{
+"triangle": 1550,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-39.38,
+-107.28,
+36.89
+],
+"areaMm2": 16.94,
+"texels": 30,
+"texelsDark": 20
+},
+{
+"triangle": 1551,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-37.96,
+-107.47,
+40.49
+],
+"areaMm2": 7.65,
+"texels": 16,
+"texelsDark": 4
+},
+{
+"triangle": 1581,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-42.67,
+-108.26,
+32.2
+],
+"areaMm2": 8.39,
+"texels": 12,
+"texelsDark": 2
+},
+{
+"triangle": 1632,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+118.95,
+8.63,
+-104.52
+],
+"areaMm2": 3.37,
+"texels": 22,
+"texelsDark": 22
+},
+{
+"triangle": 1644,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+106.54,
+-38.57,
+-88.35
+],
+"areaMm2": 61.74,
+"texels": 183,
+"texelsDark": 64
+},
+{
+"triangle": 1645,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+108.61,
+-34.48,
+-92.66
+],
+"areaMm2": 50.52,
+"texels": 165,
+"texelsDark": 127
+},
+{
+"triangle": 1651,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+118.57,
+3.94,
+-98.13
+],
+"areaMm2": 5.68,
+"texels": 20,
+"texelsDark": 20
+},
+{
+"triangle": 1652,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+111.16,
+-20.2,
+-95.87
+],
+"areaMm2": 30.88,
+"texels": 17,
+"texelsDark": 12
+},
+{
+"triangle": 1668,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-117.41,
+-11.64,
+-101.64
+],
+"areaMm2": 21.57,
+"texels": 87,
+"texelsDark": 87
+},
+{
+"triangle": 1669,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-116.6,
+-14.19,
+-96.76
+],
+"areaMm2": 7.55,
+"texels": 4,
+"texelsDark": 4
+},
+{
+"triangle": 1670,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-113.71,
+-21.89,
+-96.37
+],
+"areaMm2": 16.53,
+"texels": 6,
+"texelsDark": 6
+},
+{
+"triangle": 1671,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-112.09,
+-23.07,
+-93.88
+],
+"areaMm2": 44.9,
+"texels": 13,
+"texelsDark": 13
+},
+{
+"triangle": 1679,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-117.41,
+-13.64,
+-96.77
+],
+"areaMm2": 0.88,
+"texels": 6,
+"texelsDark": 6
+},
+{
+"triangle": 1682,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-40.46,
+124.69,
+3.06
+],
+"areaMm2": 64.58,
+"texels": 276,
+"texelsDark": 241
+},
+{
+"triangle": 1688,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+-29.06,
+111.31,
+15.95
+],
+"areaMm2": 43.38,
+"texels": 62,
+"texelsDark": 19
+},
+{
+"triangle": 1693,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-100.69,
+65.41,
+-48.38
+],
+"areaMm2": 78.48,
+"texels": 141,
+"texelsDark": 9
+},
+{
+"triangle": 1697,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-102.46,
+72.58,
+-61.46
+],
+"areaMm2": 95.3,
+"texels": 94,
+"texelsDark": 56
+},
+{
+"triangle": 1698,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-105.53,
+67.97,
+-65.75
+],
+"areaMm2": 88.74,
+"texels": 49,
+"texelsDark": 49
+},
+{
+"triangle": 1704,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-56.71,
+130.89,
+-15.19
+],
+"areaMm2": 142.59,
+"texels": 599,
+"texelsDark": 599
+},
+{
+"triangle": 1705,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-71.44,
+124.83,
+-27.43
+],
+"areaMm2": 105.4,
+"texels": 468,
+"texelsDark": 160
+},
+{
+"triangle": 1708,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-100.35,
+71.08,
+-51.73
+],
+"areaMm2": 114.24,
+"texels": 98,
+"texelsDark": 7
+},
+{
+"triangle": 1712,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-45.4,
+119.2,
+3.44
+],
+"areaMm2": 74.23,
+"texels": 320,
+"texelsDark": 36
+},
+{
+"triangle": 1716,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-100.05,
+79.46,
+-62.6
+],
+"areaMm2": 62.8,
+"texels": 66,
+"texelsDark": 10
+},
+{
+"triangle": 1720,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+18.08,
+112.57,
+19.11
+],
+"areaMm2": 56.59,
+"texels": 26,
+"texelsDark": 12
+},
+{
+"triangle": 1721,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+98.89,
+65.08,
+-49.27
+],
+"areaMm2": 71.98,
+"texels": 177,
+"texelsDark": 10
+},
+{
+"triangle": 1728,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+22.66,
+112.05,
+17.95
+],
+"areaMm2": 115.63,
+"texels": 38,
+"texelsDark": 14
+},
+{
+"triangle": 1730,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+5.44,
+116.03,
+20.74
+],
+"areaMm2": 24.01,
+"texels": 100,
+"texelsDark": 100
+},
+{
+"triangle": 1731,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+101.43,
+59.36,
+-55.92
+],
+"areaMm2": 100.16,
+"texels": 149,
+"texelsDark": 149
+},
+{
+"triangle": 1737,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+97.82,
+72.97,
+-45.96
+],
+"areaMm2": 115.7,
+"texels": 186,
+"texelsDark": 3
+},
+{
+"triangle": 1738,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+98.85,
+78.29,
+-61.22
+],
+"areaMm2": 89.52,
+"texels": 58,
+"texelsDark": 30
+},
+{
+"triangle": 1739,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+94.37,
+90.75,
+-58.69
+],
+"areaMm2": 84.83,
+"texels": 62,
+"texelsDark": 14
+},
+{
+"triangle": 1746,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+51.15,
+116.06,
+2.39
+],
+"areaMm2": 45.09,
+"texels": 193,
+"texelsDark": 0
+},
+{
+"triangle": 1747,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+117.86,
+16.46,
+-99.36
+],
+"areaMm2": 47.72,
+"texels": 23,
+"texelsDark": 23
+},
+{
+"triangle": 1749,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+67.38,
+120.35,
+-18.93
+],
+"areaMm2": 110.77,
+"texels": 475,
+"texelsDark": 0
+},
+{
+"triangle": 1751,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+120.36,
+20.95,
+-110.31
+],
+"areaMm2": 192.26,
+"texels": 54,
+"texelsDark": 54
+},
+{
+"triangle": 1752,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+91.46,
+102.86,
+-58.33
+],
+"areaMm2": 148.16,
+"texels": 107,
+"texelsDark": 31
+},
+{
+"triangle": 1753,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+88.89,
+107.41,
+-49.66
+],
+"areaMm2": 87.52,
+"texels": 72,
+"texelsDark": 1
+},
+{
+"triangle": 1754,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+67.88,
+126.66,
+-29.05
+],
+"areaMm2": 100.61,
+"texels": 418,
+"texelsDark": 212
+},
+{
+"triangle": 1755,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-51.76,
+139.73,
+-13.69
+],
+"areaMm2": 19.32,
+"texels": 81,
+"texelsDark": 81
+},
+{
+"triangle": 1756,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-92.17,
+107.05,
+-52.64
+],
+"areaMm2": 86.74,
+"texels": 56,
+"texelsDark": 4
+},
+{
+"triangle": 1757,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-120.67,
+26.04,
+-112.09
+],
+"areaMm2": 58.75,
+"texels": 13,
+"texelsDark": 13
+},
+{
+"triangle": 1845,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-55.13,
+-108.02,
+-157.91
+],
+"areaMm2": 33.0,
+"texels": 5,
+"texelsDark": 5
+},
+{
+"triangle": 1847,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+81.8,
+-80.51,
+-145.63
+],
+"areaMm2": 29.25,
+"texels": 19,
+"texelsDark": 19
+},
+{
+"triangle": 1852,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+105.76,
+-38.7,
+-149.37
+],
+"areaMm2": 154.35,
+"texels": 11,
+"texelsDark": 5
+},
+{
+"triangle": 1854,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+56.73,
+137.91,
+-26.59
+],
+"areaMm2": 55.61,
+"texels": 236,
+"texelsDark": 236
+},
+{
+"triangle": 1855,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+54.14,
+138.19,
+-21.99
+],
+"areaMm2": 54.83,
+"texels": 237,
+"texelsDark": 237
+},
+{
+"triangle": 1858,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-120.8,
+35.0,
+-114.5
+],
+"areaMm2": 49.68,
+"texels": 6,
+"texelsDark": 6
+},
+{
+"triangle": 1859,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-98.67,
+100.88,
+-67.84
+],
+"areaMm2": 85.25,
+"texels": 46,
+"texelsDark": 46
+},
+{
+"triangle": 1860,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-91.57,
+112.75,
+-55.97
+],
+"areaMm2": 91.3,
+"texels": 43,
+"texelsDark": 35
+},
+{
+"triangle": 1861,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-85.72,
+120.12,
+-51.69
+],
+"areaMm2": 119.8,
+"texels": 44,
+"texelsDark": 41
+},
+{
+"triangle": 1862,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+-80.97,
+121.91,
+-43.68
+],
+"areaMm2": 95.1,
+"texels": 67,
+"texelsDark": 38
+},
+{
+"triangle": 1863,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+75.77,
+126.67,
+-54.05
+],
+"areaMm2": 137.21,
+"texels": 10,
+"texelsDark": 10
+},
+{
+"triangle": 1866,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-120.68,
+36.82,
+-130.65
+],
+"areaMm2": 68.32,
+"texels": 8,
+"texelsDark": 8
+},
+{
+"triangle": 1867,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-98.56,
+109.88,
+-78.84
+],
+"areaMm2": 55.54,
+"texels": 2,
+"texelsDark": 2
+},
+{
+"triangle": 1868,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-74.89,
+134.35,
+-49.19
+],
+"areaMm2": 42.21,
+"texels": 6,
+"texelsDark": 6
+},
+{
+"triangle": 1869,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-63.39,
+142.25,
+-35.68
+],
+"areaMm2": 30.37,
+"texels": 128,
+"texelsDark": 128
+},
+{
+"triangle": 1870,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-84.82,
+126.23,
+-75.28
+],
+"areaMm2": 64.24,
+"texels": 0,
+"texelsDark": 0
+},
+{
+"triangle": 1871,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+121.5,
+25.17,
+-124.72
+],
+"areaMm2": 196.21,
+"texels": 50,
+"texelsDark": 48
+},
+{
+"triangle": 1872,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+119.35,
+1.37,
+-138.22
+],
+"areaMm2": 157.03,
+"texels": 18,
+"texelsDark": 0
+},
+{
+"triangle": 1873,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+117.99,
+25.32,
+-149.71
+],
+"areaMm2": 124.42,
+"texels": 45,
+"texelsDark": 45
+},
+{
+"triangle": 1878,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+113.76,
+-16.09,
+-145.39
+],
+"areaMm2": 171.31,
+"texels": 4,
+"texelsDark": 0
+},
+{
+"triangle": 1896,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-58.83,
+-111.09,
+-152.04
+],
+"areaMm2": 49.27,
+"texels": 10,
+"texelsDark": 9
+},
+{
+"triangle": 2206,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+65.61,
+24.8,
+21.65
+],
+"areaMm2": 4.75,
+"texels": 57,
+"texelsDark": 17
+},
+{
+"triangle": 2317,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+45.8,
+26.79,
+28.29
+],
+"areaMm2": 3.06,
+"texels": 13,
+"texelsDark": 2
+},
+{
+"triangle": 2326,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+42.81,
+27.2,
+29.37
+],
+"areaMm2": 6.56,
+"texels": 14,
+"texelsDark": 6
+},
+{
+"triangle": 2333,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+38.98,
+25.73,
+28.78
+],
+"areaMm2": 0.76,
+"texels": 14,
+"texelsDark": 4
+},
+{
+"triangle": 2334,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+39.7,
+27.37,
+29.75
+],
+"areaMm2": 5.74,
+"texels": 26,
+"texelsDark": 5
+},
+{
+"triangle": 2816,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-106.09,
+36.12,
+-57.9
+],
+"areaMm2": 130.1,
+"texels": 150,
+"texelsDark": 125
+},
+{
+"triangle": 2926,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-109.52,
+-6.14,
+-73.08
+],
+"areaMm2": 89.05,
+"texels": 671,
+"texelsDark": 130
+},
+{
+"triangle": 2927,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-108.93,
+4.29,
+-64.46
+],
+"areaMm2": 152.96,
+"texels": 473,
+"texelsDark": 155
+},
+{
+"triangle": 3487,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+105.64,
+-36.58,
+-77.25
+],
+"areaMm2": 201.92,
+"texels": 465,
+"texelsDark": 214
+},
+{
+"triangle": 3622,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+104.19,
+26.29,
+-55.21
+],
+"areaMm2": 76.37,
+"texels": 105,
+"texelsDark": 30
+},
+{
+"triangle": 3623,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+108.19,
+8.03,
+-60.0
+],
+"areaMm2": 139.42,
+"texels": 319,
+"texelsDark": 58
+},
+{
+"triangle": 4172,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+118.91,
+9.52,
+-107.03
+],
+"areaMm2": 0.48,
+"texels": 1,
+"texelsDark": 1
+},
+{
+"triangle": 4173,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+119.99,
+8.98,
+-108.74
+],
+"areaMm2": 4.28,
+"texels": 25,
+"texelsDark": 24
+},
+{
+"triangle": 4175,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+119.02,
+8.7,
+-103.75
+],
+"areaMm2": 1.52,
+"texels": 14,
+"texelsDark": 14
+},
+{
+"triangle": 4198,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+118.35,
+4.29,
+-102.17
+],
+"areaMm2": 15.38,
+"texels": 70,
+"texelsDark": 70
+},
+{
+"triangle": 4200,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+118.63,
+4.46,
+-98.25
+],
+"areaMm2": 3.52,
+"texels": 6,
+"texelsDark": 6
+},
+{
+"triangle": 4201,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+118.79,
+6.44,
+-101.72
+],
+"areaMm2": 17.95,
+"texels": 74,
+"texelsDark": 74
+},
+{
+"triangle": 4204,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+110.21,
+-25.91,
+-96.43
+],
+"areaMm2": 32.47,
+"texels": 51,
+"texelsDark": 29
+},
+{
+"triangle": 4205,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+113.9,
+-12.61,
+-97.76
+],
+"areaMm2": 50.53,
+"texels": 18,
+"texelsDark": 14
+},
+{
+"triangle": 4209,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-119.95,
+-1.25,
+-100.7
+],
+"areaMm2": 14.74,
+"texels": 0,
+"texelsDark": 0
+},
+{
+"triangle": 4210,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-118.82,
+-5.68,
+-98.38
+],
+"areaMm2": 9.58,
+"texels": 2,
+"texelsDark": 2
+},
+{
+"triangle": 4211,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-120.05,
+5.65,
+-109.77
+],
+"areaMm2": 1.48,
+"texels": 0,
+"texelsDark": 0
+},
+{
+"triangle": 4213,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-119.69,
+-1.22,
+-102.26
+],
+"areaMm2": 9.02,
+"texels": 0,
+"texelsDark": 0
+},
+{
+"triangle": 4216,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-118.88,
+-5.35,
+-98.41
+],
+"areaMm2": 8.67,
+"texels": 2,
+"texelsDark": 2
+},
+{
+"triangle": 4217,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-118.11,
+-10.03,
+-97.82
+],
+"areaMm2": 8.94,
+"texels": 2,
+"texelsDark": 2
+},
+{
+"triangle": 4218,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-120.21,
+5.53,
+-106.01
+],
+"areaMm2": 0.44,
+"texels": 0,
+"texelsDark": 0
+},
+{
+"triangle": 4219,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-120.13,
+3.7,
+-103.99
+],
+"areaMm2": 8.77,
+"texels": 0,
+"texelsDark": 0
+},
+{
+"triangle": 4237,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-109.08,
+-35.14,
+-96.09
+],
+"areaMm2": 14.47,
+"texels": 1,
+"texelsDark": 1
+},
+{
+"triangle": 4239,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-106.6,
+-38.41,
+-82.69
+],
+"areaMm2": 127.47,
+"texels": 384,
+"texelsDark": 68
+},
+{
+"triangle": 4242,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-120.14,
+1.67,
+-101.39
+],
+"areaMm2": 6.01,
+"texels": 2,
+"texelsDark": 2
+},
+{
+"triangle": 4244,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-119.72,
+2.02,
+-105.13
+],
+"areaMm2": 6.66,
+"texels": 0,
+"texelsDark": 0
+},
+{
+"triangle": 4245,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-120.47,
+2.54,
+-102.09
+],
+"areaMm2": 5.36,
+"texels": 0,
+"texelsDark": 0
+},
+{
+"triangle": 4246,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-116.77,
+-15.3,
+-96.45
+],
+"areaMm2": 3.88,
+"texels": 5,
+"texelsDark": 5
+},
+{
+"triangle": 4248,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-114.74,
+-19.24,
+-97.47
+],
+"areaMm2": 19.01,
+"texels": 9,
+"texelsDark": 9
+},
+{
+"triangle": 4249,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-111.25,
+-27.21,
+-94.99
+],
+"areaMm2": 17.71,
+"texels": 31,
+"texelsDark": 31
+},
+{
+"triangle": 4254,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+-18.42,
+108.8,
+19.07
+],
+"areaMm2": 44.27,
+"texels": 32,
+"texelsDark": 10
+},
+{
+"triangle": 4258,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-2.35,
+104.63,
+23.5
+],
+"areaMm2": 19.0,
+"texels": 85,
+"texelsDark": 7
+},
+{
+"triangle": 4268,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+-33.18,
+117.26,
+10.65
+],
+"areaMm2": 121.09,
+"texels": 66,
+"texelsDark": 36
+},
+{
+"triangle": 4269,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+-32.72,
+111.23,
+14.43
+],
+"areaMm2": 135.65,
+"texels": 44,
+"texelsDark": 11
+},
+{
+"triangle": 4274,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+-22.68,
+112.97,
+16.13
+],
+"areaMm2": 38.83,
+"texels": 24,
+"texelsDark": 18
+},
+{
+"triangle": 4278,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-2.31,
+110.61,
+22.83
+],
+"areaMm2": 22.21,
+"texels": 91,
+"texelsDark": 72
+},
+{
+"triangle": 4280,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+-7.74,
+111.02,
+20.96
+],
+"areaMm2": 50.63,
+"texels": 18,
+"texelsDark": 14
+},
+{
+"triangle": 4282,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-106.63,
+61.17,
+-65.48
+],
+"areaMm2": 52.94,
+"texels": 43,
+"texelsDark": 43
+},
+{
+"triangle": 4284,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-103.5,
+57.71,
+-55.67
+],
+"areaMm2": 103.68,
+"texels": 154,
+"texelsDark": 127
+},
+{
+"triangle": 4296,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-63.52,
+125.01,
+-18.79
+],
+"areaMm2": 124.13,
+"texels": 530,
+"texelsDark": 266
+},
+{
+"triangle": 4307,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-118.02,
+-8.37,
+-101.21
+],
+"areaMm2": 46.92,
+"texels": 3,
+"texelsDark": 3
+},
+{
+"triangle": 4308,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-106.47,
+56.25,
+-62.94
+],
+"areaMm2": 76.41,
+"texels": 57,
+"texelsDark": 57
+},
+{
+"triangle": 4312,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-49.99,
+121.25,
+-2.61
+],
+"areaMm2": 90.92,
+"texels": 390,
+"texelsDark": 106
+},
+{
+"triangle": 4313,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-116.82,
+-12.0,
+-102.39
+],
+"areaMm2": 2.66,
+"texels": 4,
+"texelsDark": 4
+},
+{
+"triangle": 4314,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-116.79,
+-11.47,
+-99.23
+],
+"areaMm2": 16.33,
+"texels": 3,
+"texelsDark": 3
+},
+{
+"triangle": 4317,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-117.09,
+-9.75,
+-102.57
+],
+"areaMm2": 22.0,
+"texels": 0,
+"texelsDark": 0
+},
+{
+"triangle": 4318,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-39.79,
+131.02,
+0.43
+],
+"areaMm2": 36.02,
+"texels": 146,
+"texelsDark": 146
+},
+{
+"triangle": 4319,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-42.06,
+132.36,
+-1.7
+],
+"areaMm2": 30.68,
+"texels": 135,
+"texelsDark": 135
+},
+{
+"triangle": 4321,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-47.32,
+128.08,
+-5.12
+],
+"areaMm2": 61.33,
+"texels": 256,
+"texelsDark": 256
+},
+{
+"triangle": 4322,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+6.61,
+106.05,
+23.83
+],
+"areaMm2": 30.77,
+"texels": 135,
+"texelsDark": 14
+},
+{
+"triangle": 4323,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+8.12,
+111.39,
+21.63
+],
+"areaMm2": 46.95,
+"texels": 210,
+"texelsDark": 167
+},
+{
+"triangle": 4325,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+2.45,
+107.61,
+23.38
+],
+"areaMm2": 19.92,
+"texels": 87,
+"texelsDark": 46
+},
+{
+"triangle": 4326,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+0.74,
+104.57,
+23.79
+],
+"areaMm2": 23.37,
+"texels": 94,
+"texelsDark": 6
+},
+{
+"triangle": 4331,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+118.37,
+22.77,
+-102.14
+],
+"areaMm2": 72.03,
+"texels": 24,
+"texelsDark": 24
+},
+{
+"triangle": 4333,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+19.68,
+119.55,
+14.66
+],
+"areaMm2": 45.63,
+"texels": 63,
+"texelsDark": 53
+},
+{
+"triangle": 4334,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+28.28,
+114.53,
+14.69
+],
+"areaMm2": 99.28,
+"texels": 46,
+"texelsDark": 17
+},
+{
+"triangle": 4337,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+100.37,
+53.06,
+-51.14
+],
+"areaMm2": 95.56,
+"texels": 126,
+"texelsDark": 103
+},
+{
+"triangle": 4342,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+2.29,
+116.14,
+21.72
+],
+"areaMm2": 20.39,
+"texels": 89,
+"texelsDark": 89
+},
+{
+"triangle": 4343,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+0.8,
+113.06,
+22.17
+],
+"areaMm2": 23.07,
+"texels": 100,
+"texelsDark": 100
+},
+{
+"triangle": 4345,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+104.2,
+64.2,
+-65.1
+],
+"areaMm2": 56.38,
+"texels": 46,
+"texelsDark": 46
+},
+{
+"triangle": 4352,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+102.19,
+75.44,
+-67.32
+],
+"areaMm2": 95.2,
+"texels": 58,
+"texelsDark": 58
+},
+{
+"triangle": 4353,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+103.88,
+70.42,
+-68.08
+],
+"areaMm2": 87.91,
+"texels": 42,
+"texelsDark": 42
+},
+{
+"triangle": 4377,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+41.69,
+137.02,
+-5.78
+],
+"areaMm2": 20.76,
+"texels": 93,
+"texelsDark": 93
+},
+{
+"triangle": 4378,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+72.25,
+121.3,
+-28.19
+],
+"areaMm2": 131.02,
+"texels": 561,
+"texelsDark": 0
+},
+{
+"triangle": 4379,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+39.79,
+119.33,
+6.16
+],
+"areaMm2": 96.88,
+"texels": 42,
+"texelsDark": 19
+},
+{
+"triangle": 4380,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+43.88,
+121.63,
+2.7
+],
+"areaMm2": 141.2,
+"texels": 593,
+"texelsDark": 266
+},
+{
+"triangle": 4382,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+104.08,
+59.1,
+-62.31
+],
+"areaMm2": 86.0,
+"texels": 78,
+"texelsDark": 78
+},
+{
+"triangle": 4383,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+97.11,
+78.84,
+-51.8
+],
+"areaMm2": 174.77,
+"texels": 130,
+"texelsDark": 2
+},
+{
+"triangle": 4384,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+55.15,
+118.81,
+-3.68
+],
+"areaMm2": 115.16,
+"texels": 500,
+"texelsDark": 0
+},
+{
+"triangle": 4386,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allSkin",
+"middleMm": [
+31.74,
+117.99,
+10.97
+],
+"areaMm2": 65.01,
+"texels": 18,
+"texelsDark": 9
+},
+{
+"triangle": 4387,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+52.14,
+126.91,
+-7.46
+],
+"areaMm2": 135.25,
+"texels": 579,
+"texelsDark": 302
+},
+{
+"triangle": 4388,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+57.24,
+127.67,
+-13.31
+],
+"areaMm2": 138.84,
+"texels": 603,
+"texelsDark": 371
+},
+{
+"triangle": 4390,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+116.95,
+7.03,
+-96.81
+],
+"areaMm2": 157.95,
+"texels": 74,
+"texelsDark": 74
+},
+{
+"triangle": 4394,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+39.92,
+129.61,
+-0.54
+],
+"areaMm2": 60.89,
+"texels": 244,
+"texelsDark": 244
+},
+{
+"triangle": 4395,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+44.18,
+132.13,
+-4.63
+],
+"areaMm2": 59.8,
+"texels": 253,
+"texelsDark": 252
+},
+{
+"triangle": 4399,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+104.7,
+81.74,
+-81.01
+],
+"areaMm2": 43.08,
+"texels": 9,
+"texelsDark": 9
+},
+{
+"triangle": 4401,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+96.21,
+87.3,
+-65.23
+],
+"areaMm2": 73.91,
+"texels": 50,
+"texelsDark": 39
+},
+{
+"triangle": 4404,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+58.76,
+132.7,
+-21.68
+],
+"areaMm2": 87.61,
+"texels": 362,
+"texelsDark": 362
+},
+{
+"triangle": 4405,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+84.4,
+114.42,
+-46.42
+],
+"areaMm2": 119.05,
+"texels": 55,
+"texelsDark": 1
+},
+{
+"triangle": 4407,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-57.26,
+136.22,
+-17.4
+],
+"areaMm2": 56.19,
+"texels": 242,
+"texelsDark": 242
+},
+{
+"triangle": 4409,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-104.61,
+85.01,
+-72.31
+],
+"areaMm2": 106.44,
+"texels": 49,
+"texelsDark": 49
+},
+{
+"triangle": 4410,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-100.72,
+84.97,
+-66.1
+],
+"areaMm2": 88.83,
+"texels": 79,
+"texelsDark": 35
+},
+{
+"triangle": 4411,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-96.44,
+100.08,
+-59.62
+],
+"areaMm2": 85.69,
+"texels": 61,
+"texelsDark": 26
+},
+{
+"triangle": 4412,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-108.83,
+79.19,
+-80.41
+],
+"areaMm2": 41.43,
+"texels": 7,
+"texelsDark": 7
+},
+{
+"triangle": 4413,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-107.23,
+78.53,
+-75.42
+],
+"areaMm2": 47.22,
+"texels": 20,
+"texelsDark": 20
+},
+{
+"triangle": 4416,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-121.16,
+18.34,
+-112.35
+],
+"areaMm2": 153.82,
+"texels": 23,
+"texelsDark": 22
+},
+{
+"triangle": 4422,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-78.58,
+-88.67,
+-131.65
+],
+"areaMm2": 44.9,
+"texels": 12,
+"texelsDark": 0
+},
+{
+"triangle": 4423,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-74.84,
+-94.36,
+-134.08
+],
+"areaMm2": 88.61,
+"texels": 19,
+"texelsDark": 2
+},
+{
+"triangle": 4475,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-67.57,
+-101.66,
+-142.07
+],
+"areaMm2": 50.96,
+"texels": 26,
+"texelsDark": 9
+},
+{
+"triangle": 4476,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-71.71,
+-97.28,
+-142.7
+],
+"areaMm2": 42.64,
+"texels": 16,
+"texelsDark": 13
+},
+{
+"triangle": 4477,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-74.74,
+-95.09,
+-139.65
+],
+"areaMm2": 44.32,
+"texels": 21,
+"texelsDark": 14
+},
+{
+"triangle": 4514,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-63.46,
+-105.54,
+-146.17
+],
+"areaMm2": 29.65,
+"texels": 18,
+"texelsDark": 13
+},
+{
+"triangle": 4515,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-66.62,
+-101.4,
+-146.78
+],
+"areaMm2": 41.4,
+"texels": 24,
+"texelsDark": 20
+},
+{
+"triangle": 4548,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-59.9,
+-110.95,
+-148.35
+],
+"areaMm2": 40.62,
+"texels": 22,
+"texelsDark": 14
+},
+{
+"triangle": 4594,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+70.71,
+-99.47,
+-140.36
+],
+"areaMm2": 65.59,
+"texels": 78,
+"texelsDark": 57
+},
+{
+"triangle": 4595,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+66.48,
+-103.89,
+-140.0
+],
+"areaMm2": 45.41,
+"texels": 73,
+"texelsDark": 37
+},
+{
+"triangle": 4598,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+72.54,
+-96.5,
+-136.6
+],
+"areaMm2": 77.23,
+"texels": 75,
+"texelsDark": 30
+},
+{
+"triangle": 4678,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-6.1,
+-115.77,
+-163.53
+],
+"areaMm2": 119.61,
+"texels": 37,
+"texelsDark": 14
+},
+{
+"triangle": 4681,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-30.93,
+-120.92,
+-156.45
+],
+"areaMm2": 88.35,
+"texels": 26,
+"texelsDark": 1
+},
+{
+"triangle": 4682,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-33.7,
+-116.08,
+-160.67
+],
+"areaMm2": 82.03,
+"texels": 22,
+"texelsDark": 13
+},
+{
+"triangle": 4683,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-39.74,
+-116.76,
+-157.02
+],
+"areaMm2": 71.64,
+"texels": 21,
+"texelsDark": 8
+},
+{
+"triangle": 4685,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-46.95,
+-113.02,
+-158.24
+],
+"areaMm2": 46.6,
+"texels": 13,
+"texelsDark": 11
+},
+{
+"triangle": 4686,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-50.45,
+-107.59,
+-160.37
+],
+"areaMm2": 75.86,
+"texels": 15,
+"texelsDark": 15
+},
+{
+"triangle": 4688,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-23.5,
+-119.78,
+-159.5
+],
+"areaMm2": 94.86,
+"texels": 31,
+"texelsDark": 3
+},
+{
+"triangle": 4689,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-30.34,
+-111.51,
+-168.62
+],
+"areaMm2": 58.17,
+"texels": 10,
+"texelsDark": 10
+},
+{
+"triangle": 4690,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-33.63,
+-108.11,
+-171.8
+],
+"areaMm2": 53.13,
+"texels": 7,
+"texelsDark": 7
+},
+{
+"triangle": 4691,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-38.98,
+-108.26,
+-168.06
+],
+"areaMm2": 46.28,
+"texels": 7,
+"texelsDark": 7
+},
+{
+"triangle": 4692,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-41.67,
+-104.83,
+-169.69
+],
+"areaMm2": 43.83,
+"texels": 2,
+"texelsDark": 2
+},
+{
+"triangle": 4693,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-19.67,
+-113.94,
+-165.98
+],
+"areaMm2": 88.24,
+"texels": 16,
+"texelsDark": 14
+},
+{
+"triangle": 4694,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-23.73,
+-110.5,
+-170.88
+],
+"areaMm2": 74.97,
+"texels": 15,
+"texelsDark": 15
+},
+{
+"triangle": 4700,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-58.49,
+-105.23,
+-156.93
+],
+"areaMm2": 31.2,
+"texels": 5,
+"texelsDark": 5
+},
+{
+"triangle": 4702,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+80.31,
+-83.63,
+-140.78
+],
+"areaMm2": 70.04,
+"texels": 55,
+"texelsDark": 55
+},
+{
+"triangle": 4703,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+78.06,
+-87.5,
+-142.0
+],
+"areaMm2": 26.38,
+"texels": 65,
+"texelsDark": 64
+},
+{
+"triangle": 4704,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+76.87,
+-90.79,
+-140.1
+],
+"areaMm2": 26.79,
+"texels": 33,
+"texelsDark": 33
+},
+{
+"triangle": 4705,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+75.59,
+-92.03,
+-144.61
+],
+"areaMm2": 23.88,
+"texels": 18,
+"texelsDark": 18
+},
+{
+"triangle": 4707,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+50.64,
+-111.24,
+-159.97
+],
+"areaMm2": 38.99,
+"texels": 15,
+"texelsDark": 15
+},
+{
+"triangle": 4708,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+52.02,
+-107.22,
+-161.24
+],
+"areaMm2": 68.99,
+"texels": 9,
+"texelsDark": 9
+},
+{
+"triangle": 4711,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+32.74,
+-116.56,
+-161.56
+],
+"areaMm2": 93.84,
+"texels": 29,
+"texelsDark": 20
+},
+{
+"triangle": 4712,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+29.77,
+-120.6,
+-156.47
+],
+"areaMm2": 92.87,
+"texels": 30,
+"texelsDark": 3
+},
+{
+"triangle": 4713,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+39.23,
+-117.26,
+-157.86
+],
+"areaMm2": 76.77,
+"texels": 21,
+"texelsDark": 14
+},
+{
+"triangle": 4721,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+3.59,
+-115.73,
+-163.52
+],
+"areaMm2": 122.21,
+"texels": 36,
+"texelsDark": 16
+},
+{
+"triangle": 4731,
+"ruleA": true,
+"ruleB": true,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+79.02,
+121.56,
+-46.49
+],
+"areaMm2": 147.09,
+"texels": 71,
+"texelsDark": 50
+},
+{
+"triangle": 4732,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+81.35,
+121.21,
+-53.11
+],
+"areaMm2": 85.26,
+"texels": 28,
+"texelsDark": 28
+},
+{
+"triangle": 4736,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+92.01,
+104.23,
+-67.76
+],
+"areaMm2": 119.68,
+"texels": 46,
+"texelsDark": 46
+},
+{
+"triangle": 4739,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+120.35,
+33.12,
+-124.09
+],
+"areaMm2": 121.52,
+"texels": 29,
+"texelsDark": 29
+},
+{
+"triangle": 4743,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+111.75,
+-24.27,
+-144.3
+],
+"areaMm2": 153.74,
+"texels": 11,
+"texelsDark": 3
+},
+{
+"triangle": 4745,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-104.9,
+92.2,
+-76.07
+],
+"areaMm2": 89.6,
+"texels": 22,
+"texelsDark": 22
+},
+{
+"triangle": 4747,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-69.46,
+131.62,
+-30.46
+],
+"areaMm2": 95.67,
+"texels": 418,
+"texelsDark": 413
+},
+{
+"triangle": 4748,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-73.13,
+130.37,
+-38.22
+],
+"areaMm2": 135.47,
+"texels": 583,
+"texelsDark": 578
+},
+{
+"triangle": 4749,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-102.05,
+98.12,
+-74.77
+],
+"areaMm2": 60.21,
+"texels": 31,
+"texelsDark": 31
+},
+{
+"triangle": 4750,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-95.88,
+109.03,
+-65.33
+],
+"areaMm2": 95.27,
+"texels": 29,
+"texelsDark": 29
+},
+{
+"triangle": 4753,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+120.0,
+37.22,
+-131.23
+],
+"areaMm2": 124.77,
+"texels": 13,
+"texelsDark": 13
+},
+{
+"triangle": 4754,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+120.65,
+35.86,
+-136.76
+],
+"areaMm2": 12.41,
+"texels": 10,
+"texelsDark": 10
+},
+{
+"triangle": 4755,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+89.7,
+110.98,
+-71.48
+],
+"areaMm2": 135.95,
+"texels": 23,
+"texelsDark": 23
+},
+{
+"triangle": 4757,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+85.59,
+117.94,
+-63.27
+],
+"areaMm2": 65.54,
+"texels": 14,
+"texelsDark": 14
+},
+{
+"triangle": 4758,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+86.21,
+116.45,
+-70.29
+],
+"areaMm2": 84.95,
+"texels": 27,
+"texelsDark": 27
+},
+{
+"triangle": 4759,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+61.33,
+137.99,
+-36.05
+],
+"areaMm2": 70.72,
+"texels": 321,
+"texelsDark": 321
+},
+{
+"triangle": 4760,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+61.82,
+138.76,
+-39.63
+],
+"areaMm2": 42.16,
+"texels": 182,
+"texelsDark": 182
+},
+{
+"triangle": 4761,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+80.02,
+123.4,
+-64.21
+],
+"areaMm2": 106.29,
+"texels": 5,
+"texelsDark": 5
+},
+{
+"triangle": 4763,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-95.51,
+113.52,
+-74.58
+],
+"areaMm2": 54.37,
+"texels": 8,
+"texelsDark": 8
+},
+{
+"triangle": 4764,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-94.59,
+114.36,
+-68.82
+],
+"areaMm2": 116.53,
+"texels": 28,
+"texelsDark": 28
+},
+{
+"triangle": 4766,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-83.85,
+125.87,
+-55.66
+],
+"areaMm2": 106.22,
+"texels": 22,
+"texelsDark": 22
+},
+{
+"triangle": 4767,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-68.92,
+136.48,
+-39.9
+],
+"areaMm2": 105.62,
+"texels": 440,
+"texelsDark": 440
+},
+{
+"triangle": 4768,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-71.5,
+136.58,
+-45.25
+],
+"areaMm2": 49.24,
+"texels": 7,
+"texelsDark": 7
+},
+{
+"triangle": 4769,
+"ruleA": true,
+"ruleB": false,
+"front": true,
+"points": "hairAndSkin",
+"middleMm": [
+-78.28,
+131.54,
+-53.26
+],
+"areaMm2": 43.46,
+"texels": 13,
+"texelsDark": 13
+},
+{
+"triangle": 4772,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-80.72,
+128.68,
+-70.99
+],
+"areaMm2": 66.82,
+"texels": 3,
+"texelsDark": 3
+},
+{
+"triangle": 4773,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-82.11,
+129.34,
+-65.84
+],
+"areaMm2": 117.31,
+"texels": 8,
+"texelsDark": 8
+},
+{
+"triangle": 4775,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-121.92,
+28.54,
+-126.57
+],
+"areaMm2": 167.85,
+"texels": 31,
+"texelsDark": 31
+},
+{
+"triangle": 4776,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-121.88,
+27.79,
+-118.33
+],
+"areaMm2": 92.48,
+"texels": 7,
+"texelsDark": 7
+},
+{
+"triangle": 4779,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+120.03,
+31.56,
+-143.36
+],
+"areaMm2": 66.94,
+"texels": 16,
+"texelsDark": 16
+},
+{
+"triangle": 4788,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+118.89,
+16.82,
+-146.91
+],
+"areaMm2": 166.87,
+"texels": 39,
+"texelsDark": 27
+},
+{
+"triangle": 4793,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+115.32,
+0.23,
+-150.78
+],
+"areaMm2": 122.31,
+"texels": 11,
+"texelsDark": 3
+},
+{
+"triangle": 4818,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+21.84,
+-119.56,
+-159.53
+],
+"areaMm2": 100.31,
+"texels": 39,
+"texelsDark": 4
+},
+{
+"triangle": 4820,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+17.4,
+-113.87,
+-166.18
+],
+"areaMm2": 93.73,
+"texels": 15,
+"texelsDark": 13
+},
+{
+"triangle": 4821,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+21.39,
+-110.55,
+-171.34
+],
+"areaMm2": 80.31,
+"texels": 20,
+"texelsDark": 20
+},
+{
+"triangle": 4859,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-53.72,
+-118.19,
+-149.71
+],
+"areaMm2": 37.68,
+"texels": 23,
+"texelsDark": 5
+},
+{
+"triangle": 4860,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-55.47,
+-113.87,
+-153.03
+],
+"areaMm2": 47.25,
+"texels": 12,
+"texelsDark": 7
+},
+{
+"triangle": 4882,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+-49.88,
+-117.76,
+-152.46
+],
+"areaMm2": 44.46,
+"texels": 23,
+"texelsDark": 3
+},
+{
+"triangle": 4926,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+54.34,
+-117.35,
+-149.92
+],
+"areaMm2": 59.64,
+"texels": 22,
+"texelsDark": 12
+},
+{
+"triangle": 4927,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+55.54,
+-112.98,
+-153.05
+],
+"areaMm2": 39.8,
+"texels": 15,
+"texelsDark": 15
+},
+{
+"triangle": 4939,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+42.39,
+-122.05,
+-151.32
+],
+"areaMm2": 45.46,
+"texels": 30,
+"texelsDark": 0
+},
+{
+"triangle": 4940,
+"ruleA": true,
+"ruleB": true,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+49.66,
+-117.93,
+-152.63
+],
+"areaMm2": 46.48,
+"texels": 23,
+"texelsDark": 15
+},
+{
+"triangle": 4941,
+"ruleA": true,
+"ruleB": false,
+"front": false,
+"points": "hairAndSkin",
+"middleMm": [
+47.55,
+-122.53,
+-149.73
+],
+"areaMm2": 50.94,
+"texels": 25,
+"texelsDark": 0
+},
+{
+"triangle": 4982,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+-21.65,
+113.23,
+21.12
+],
+"areaMm2": 98.2,
+"texels": 32,
+"texelsDark": 20
+},
+{
+"triangle": 4983,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+-9.72,
+111.92,
+25.06
+],
+"areaMm2": 65.25,
+"texels": 49,
+"texelsDark": 28
+},
+{
+"triangle": 4984,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+-3.19,
+107.26,
+24.18
+],
+"areaMm2": 65.25,
+"texels": 32,
+"texelsDark": 14
+},
+{
+"triangle": 4986,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+105.14,
+14.7,
+-62.38
+],
+"areaMm2": 127.35,
+"texels": 90,
+"texelsDark": 36
+},
+{
+"triangle": 4997,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+99.43,
+47.09,
+-47.92
+],
+"areaMm2": 90.63,
+"texels": 33,
+"texelsDark": 27
+},
+{
+"triangle": 5025,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+112.11,
+-14.85,
+-99.22
+],
+"areaMm2": 32.69,
+"texels": 2,
+"texelsDark": 1
+},
+{
+"triangle": 5029,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-106.14,
+70.38,
+-55.23
+],
+"areaMm2": 123.57,
+"texels": 19,
+"texelsDark": 16
+},
+{
+"triangle": 5036,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+66.43,
+128.11,
+-29.56
+],
+"areaMm2": 264.69,
+"texels": 52,
+"texelsDark": 34
+},
+{
+"triangle": 5043,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-104.42,
+77.72,
+-60.35
+],
+"areaMm2": 128.34,
+"texels": 14,
+"texelsDark": 11
+},
+{
+"triangle": 5066,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-97.98,
+101.15,
+-66.2
+],
+"areaMm2": 78.94,
+"texels": 55,
+"texelsDark": 33
+},
+{
+"triangle": 5067,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+-88.19,
+121.04,
+-58.54
+],
+"areaMm2": 70.08,
+"texels": 61,
+"texelsDark": 50
+},
+{
+"triangle": 5324,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-106.1,
+-21.51,
+-161.61
+],
+"areaMm2": 56.68,
+"texels": 6,
+"texelsDark": 5
+},
+{
+"triangle": 5666,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-30.68,
+-115.42,
+-163.9
+],
+"areaMm2": 13.09,
+"texels": 9,
+"texelsDark": 7
+},
+{
+"triangle": 5667,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-28.6,
+-116.54,
+-162.46
+],
+"areaMm2": 46.22,
+"texels": 19,
+"texelsDark": 11
+},
+{
+"triangle": 5668,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-23.59,
+-117.21,
+-162.93
+],
+"areaMm2": 35.32,
+"texels": 56,
+"texelsDark": 21
+},
+{
+"triangle": 5670,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-14.81,
+-116.89,
+-163.03
+],
+"areaMm2": 26.39,
+"texels": 22,
+"texelsDark": 8
+},
+{
+"triangle": 5671,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-5.41,
+-117.55,
+-163.02
+],
+"areaMm2": 28.97,
+"texels": 50,
+"texelsDark": 16
+},
+{
+"triangle": 5672,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-2.09,
+-117.92,
+-161.97
+],
+"areaMm2": 23.44,
+"texels": 21,
+"texelsDark": 5
+},
+{
+"triangle": 5673,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-0.62,
+-115.75,
+-167.5
+],
+"areaMm2": 20.23,
+"texels": 19,
+"texelsDark": 16
+},
+{
+"triangle": 5675,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+12.95,
+-116.59,
+-164.37
+],
+"areaMm2": 39.74,
+"texels": 56,
+"texelsDark": 26
+},
+{
+"triangle": 5676,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+16.16,
+-116.62,
+-165.27
+],
+"areaMm2": 34.95,
+"texels": 31,
+"texelsDark": 16
+},
+{
+"triangle": 5691,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-38.56,
+-117.11,
+-158.01
+],
+"areaMm2": 39.01,
+"texels": 25,
+"texelsDark": 10
+},
+{
+"triangle": 5692,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-17.67,
+-116.95,
+-163.3
+],
+"areaMm2": 51.03,
+"texels": 18,
+"texelsDark": 7
+},
+{
+"triangle": 5695,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-54.0,
+-113.66,
+-151.78
+],
+"areaMm2": 30.41,
+"texels": 31,
+"texelsDark": 14
+},
+{
+"triangle": 5699,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-82.47,
+-79.1,
+-138.82
+],
+"areaMm2": 76.78,
+"texels": 11,
+"texelsDark": 7
+},
+{
+"triangle": 5707,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+60.29,
+-112.62,
+-142.48
+],
+"areaMm2": 27.8,
+"texels": 22,
+"texelsDark": 5
+},
+{
+"triangle": 5716,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+72.06,
+-102.14,
+-134.5
+],
+"areaMm2": 42.92,
+"texels": 11,
+"texelsDark": 2
+},
+{
+"triangle": 5723,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+108.66,
+-24.68,
+-73.28
+],
+"areaMm2": 83.57,
+"texels": 2,
+"texelsDark": 1
+},
+{
+"triangle": 5725,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-109.16,
+-28.25,
+-75.97
+],
+"areaMm2": 47.41,
+"texels": 2,
+"texelsDark": 1
+},
+{
+"triangle": 5751,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-108.24,
+-8.79,
+-74.68
+],
+"areaMm2": 170.3,
+"texels": 18,
+"texelsDark": 5
+},
+{
+"triangle": 5758,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-106.51,
+9.99,
+-65.87
+],
+"areaMm2": 119.8,
+"texels": 77,
+"texelsDark": 20
+},
+{
+"triangle": 5759,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-108.54,
+18.43,
+-60.95
+],
+"areaMm2": 73.44,
+"texels": 65,
+"texelsDark": 41
+},
+{
+"triangle": 5762,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-110.78,
+8.06,
+-70.52
+],
+"areaMm2": 57.42,
+"texels": 28,
+"texelsDark": 22
+},
+{
+"triangle": 5763,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+-14.66,
+108.68,
+23.57
+],
+"areaMm2": 65.7,
+"texels": 13,
+"texelsDark": 5
+},
+{
+"triangle": 5765,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-106.81,
+24.35,
+-57.38
+],
+"areaMm2": 56.33,
+"texels": 63,
+"texelsDark": 33
+},
+{
+"triangle": 5766,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+2.5,
+107.91,
+24.24
+],
+"areaMm2": 88.9,
+"texels": 37,
+"texelsDark": 17
+},
+{
+"triangle": 5770,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+13.19,
+111.08,
+23.33
+],
+"areaMm2": 116.68,
+"texels": 15,
+"texelsDark": 7
+},
+{
+"triangle": 5771,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+15.54,
+118.73,
+24.65
+],
+"areaMm2": 98.93,
+"texels": 5,
+"texelsDark": 4
+},
+{
+"triangle": 5774,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+105.8,
+25.01,
+-56.4
+],
+"areaMm2": 77.57,
+"texels": 50,
+"texelsDark": 31
+},
+{
+"triangle": 5783,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-105.07,
+40.48,
+-50.95
+],
+"areaMm2": 111.68,
+"texels": 35,
+"texelsDark": 21
+},
+{
+"triangle": 5785,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+-29.74,
+119.85,
+15.25
+],
+"areaMm2": 125.0,
+"texels": 32,
+"texelsDark": 24
+},
+{
+"triangle": 5798,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+25.63,
+118.15,
+18.05
+],
+"areaMm2": 98.56,
+"texels": 43,
+"texelsDark": 28
+},
+{
+"triangle": 5802,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+31.67,
+118.04,
+12.36
+],
+"areaMm2": 73.74,
+"texels": 21,
+"texelsDark": 11
+},
+{
+"triangle": 5804,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+103.17,
+41.13,
+-49.23
+],
+"areaMm2": 101.82,
+"texels": 35,
+"texelsDark": 28
+},
+{
+"triangle": 5806,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+36.15,
+119.99,
+8.38
+],
+"areaMm2": 78.94,
+"texels": 24,
+"texelsDark": 12
+},
+{
+"triangle": 5817,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+-48.3,
+126.3,
+-3.09
+],
+"areaMm2": 181.39,
+"texels": 31,
+"texelsDark": 20
+},
+{
+"triangle": 5819,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-101.55,
+46.2,
+-49.49
+],
+"areaMm2": 96.91,
+"texels": 57,
+"texelsDark": 21
+},
+{
+"triangle": 5848,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+43.76,
+125.13,
+0.86
+],
+"areaMm2": 173.78,
+"texels": 18,
+"texelsDark": 11
+},
+{
+"triangle": 5859,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-102.0,
+60.35,
+-52.35
+],
+"areaMm2": 101.67,
+"texels": 36,
+"texelsDark": 17
+},
+{
+"triangle": 5860,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+-55.81,
+127.42,
+-10.73
+],
+"areaMm2": 224.72,
+"texels": 26,
+"texelsDark": 17
+},
+{
+"triangle": 5872,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+53.04,
+128.73,
+-10.38
+],
+"areaMm2": 215.87,
+"texels": 68,
+"texelsDark": 41
+},
+{
+"triangle": 5890,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+-65.15,
+129.87,
+-22.27
+],
+"areaMm2": 275.45,
+"texels": 48,
+"texelsDark": 32
+},
+{
+"triangle": 5939,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+98.32,
+72.84,
+-58.42
+],
+"areaMm2": 77.13,
+"texels": 30,
+"texelsDark": 17
+},
+{
+"triangle": 5959,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-99.95,
+77.6,
+-62.22
+],
+"areaMm2": 141.58,
+"texels": 20,
+"texelsDark": 8
+},
+{
+"triangle": 5960,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+-75.78,
+130.46,
+-40.18
+],
+"areaMm2": 171.58,
+"texels": 57,
+"texelsDark": 47
+},
+{
+"triangle": 6002,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+98.24,
+79.69,
+-61.93
+],
+"areaMm2": 72.14,
+"texels": 20,
+"texelsDark": 17
+},
+{
+"triangle": 6005,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-102.19,
+90.12,
+-65.6
+],
+"areaMm2": 44.59,
+"texels": 18,
+"texelsDark": 14
+},
+{
+"triangle": 6013,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+-80.46,
+124.29,
+-46.82
+],
+"areaMm2": 82.37,
+"texels": 27,
+"texelsDark": 21
+},
+{
+"triangle": 6015,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-98.18,
+88.32,
+-65.95
+],
+"areaMm2": 44.85,
+"texels": 27,
+"texelsDark": 5
+},
+{
+"triangle": 6016,
+"ruleA": false,
+"ruleB": true,
+"front": true,
+"points": "allHair",
+"middleMm": [
+-83.7,
+116.33,
+-52.28
+],
+"areaMm2": 25.4,
+"texels": 13,
+"texelsDark": 5
+},
+{
+"triangle": 6032,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-93.56,
+110.64,
+-62.73
+],
+"areaMm2": 173.97,
+"texels": 45,
+"texelsDark": 28
+},
+{
+"triangle": 6449,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-110.95,
+4.2,
+-156.62
+],
+"areaMm2": 82.52,
+"texels": 20,
+"texelsDark": 17
+},
+{
+"triangle": 6529,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-110.49,
+-3.84,
+-160.5
+],
+"areaMm2": 113.78,
+"texels": 6,
+"texelsDark": 5
+},
+{
+"triangle": 6657,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-106.95,
+-17.59,
+-161.85
+],
+"areaMm2": 24.32,
+"texels": 4,
+"texelsDark": 2
+},
+{
+"triangle": 7146,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+82.19,
+-76.36,
+-143.99
+],
+"areaMm2": 8.73,
+"texels": 4,
+"texelsDark": 3
+},
+{
+"triangle": 7169,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-3.28,
+-114.95,
+-168.68
+],
+"areaMm2": 26.1,
+"texels": 41,
+"texelsDark": 32
+},
+{
+"triangle": 7173,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-14.54,
+-114.49,
+-168.85
+],
+"areaMm2": 22.34,
+"texels": 39,
+"texelsDark": 32
+},
+{
+"triangle": 7176,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-11.41,
+-114.24,
+-169.35
+],
+"areaMm2": 22.75,
+"texels": 44,
+"texelsDark": 36
+},
+{
+"triangle": 7177,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-6.48,
+-115.23,
+-168.63
+],
+"areaMm2": 14.39,
+"texels": 45,
+"texelsDark": 36
+},
+{
+"triangle": 7180,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+18.5,
+-116.24,
+-165.23
+],
+"areaMm2": 34.53,
+"texels": 70,
+"texelsDark": 38
+},
+{
+"triangle": 7182,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+9.18,
+-115.56,
+-167.52
+],
+"areaMm2": 18.82,
+"texels": 12,
+"texelsDark": 9
+},
+{
+"triangle": 7188,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+23.05,
+-116.89,
+-163.28
+],
+"areaMm2": 35.2,
+"texels": 27,
+"texelsDark": 13
+},
+{
+"triangle": 7190,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-61.02,
+-108.43,
+-150.78
+],
+"areaMm2": 27.94,
+"texels": 25,
+"texelsDark": 21
+},
+{
+"triangle": 7194,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-8.05,
+-115.25,
+-168.3
+],
+"areaMm2": 28.69,
+"texels": 38,
+"texelsDark": 30
+},
+{
+"triangle": 7195,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-9.85,
+-117.38,
+-162.8
+],
+"areaMm2": 45.58,
+"texels": 55,
+"texelsDark": 16
+},
+{
+"triangle": 7196,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-37.11,
+-115.09,
+-163.06
+],
+"areaMm2": 27.23,
+"texels": 14,
+"texelsDark": 11
+},
+{
+"triangle": 7197,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+2.98,
+-115.4,
+-168.45
+],
+"areaMm2": 25.81,
+"texels": 36,
+"texelsDark": 28
+},
+{
+"triangle": 7198,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+1.54,
+-117.58,
+-162.87
+],
+"areaMm2": 48.44,
+"texels": 32,
+"texelsDark": 11
+},
+{
+"triangle": 7199,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+27.51,
+-114.47,
+-167.3
+],
+"areaMm2": 18.64,
+"texels": 4,
+"texelsDark": 3
+},
+{
+"triangle": 7200,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+26.36,
+-116.39,
+-163.17
+],
+"areaMm2": 43.86,
+"texels": 40,
+"texelsDark": 23
+},
+{
+"triangle": 7206,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+39.41,
+-116.2,
+-158.73
+],
+"areaMm2": 72.94,
+"texels": 21,
+"texelsDark": 14
+},
+{
+"triangle": 7211,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+87.18,
+-68.9,
+-137.81
+],
+"areaMm2": 81.26,
+"texels": 2,
+"texelsDark": 1
+},
+{
+"triangle": 7212,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-34.46,
+-116.45,
+-160.83
+],
+"areaMm2": 36.08,
+"texels": 8,
+"texelsDark": 5
+},
+{
+"triangle": 7214,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-58.49,
+-109.73,
+-151.58
+],
+"areaMm2": 29.65,
+"texels": 25,
+"texelsDark": 19
+},
+{
+"triangle": 7215,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-55.7,
+-112.37,
+-151.56
+],
+"areaMm2": 45.4,
+"texels": 23,
+"texelsDark": 11
+},
+{
+"triangle": 7217,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-51.72,
+-113.79,
+-154.25
+],
+"areaMm2": 24.93,
+"texels": 37,
+"texelsDark": 18
+},
+{
+"triangle": 7218,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-44.83,
+-115.69,
+-157.36
+],
+"areaMm2": 31.28,
+"texels": 16,
+"texelsDark": 6
+},
+{
+"triangle": 7219,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-42.08,
+-116.13,
+-158.47
+],
+"areaMm2": 33.5,
+"texels": 25,
+"texelsDark": 12
+},
+{
+"triangle": 7221,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-65.36,
+-109.59,
+-140.47
+],
+"areaMm2": 66.04,
+"texels": 22,
+"texelsDark": 4
+},
+{
+"triangle": 7222,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+32.6,
+-117.35,
+-158.83
+],
+"areaMm2": 46.69,
+"texels": 13,
+"texelsDark": 6
+},
+{
+"triangle": 7223,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+44.57,
+-115.56,
+-157.98
+],
+"areaMm2": 41.11,
+"texels": 37,
+"texelsDark": 30
+},
+{
+"triangle": 7235,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+-48.68,
+-115.26,
+-155.28
+],
+"areaMm2": 41.83,
+"texels": 20,
+"texelsDark": 10
+},
+{
+"triangle": 7236,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+52.14,
+-114.27,
+-153.08
+],
+"areaMm2": 36.1,
+"texels": 31,
+"texelsDark": 23
+},
+{
+"triangle": 7237,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+56.27,
+-112.76,
+-151.64
+],
+"areaMm2": 55.23,
+"texels": 25,
+"texelsDark": 18
+},
+{
+"triangle": 7241,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allHair",
+"middleMm": [
+65.92,
+-110.37,
+-139.94
+],
+"areaMm2": 76.48,
+"texels": 17,
+"texelsDark": 7
+},
+{
+"triangle": 7296,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+96.35,
+-45.95,
+-116.33
+],
+"areaMm2": 12.32,
+"texels": 3,
+"texelsDark": 2
+},
+{
+"triangle": 7298,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+98.35,
+-42.58,
+-118.25
+],
+"areaMm2": 33.24,
+"texels": 5,
+"texelsDark": 1
+},
+{
+"triangle": 7301,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+96.58,
+-39.44,
+-117.13
+],
+"areaMm2": 27.03,
+"texels": 4,
+"texelsDark": 2
+},
+{
+"triangle": 7305,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+100.4,
+-46.17,
+-111.22
+],
+"areaMm2": 35.21,
+"texels": 6,
+"texelsDark": 3
+},
+{
+"triangle": 7314,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+98.11,
+-35.75,
+-112.83
+],
+"areaMm2": 22.27,
+"texels": 4,
+"texelsDark": 2
+},
+{
+"triangle": 7315,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+100.52,
+-35.99,
+-110.92
+],
+"areaMm2": 21.38,
+"texels": 3,
+"texelsDark": 1
+},
+{
+"triangle": 7351,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+101.88,
+-43.01,
+-109.25
+],
+"areaMm2": 18.99,
+"texels": 3,
+"texelsDark": 1
+},
+{
+"triangle": 7446,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+115.04,
+-11.02,
+-102.07
+],
+"areaMm2": 40.56,
+"texels": 11,
+"texelsDark": 6
+},
+{
+"triangle": 7483,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+114.86,
+5.39,
+-149.88
+],
+"areaMm2": 20.18,
+"texels": 7,
+"texelsDark": 4
+},
+{
+"triangle": 7484,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+114.52,
+7.8,
+-149.36
+],
+"areaMm2": 8.53,
+"texels": 3,
+"texelsDark": 2
+},
+{
+"triangle": 7520,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+116.47,
+13.62,
+-145.54
+],
+"areaMm2": 7.49,
+"texels": 3,
+"texelsDark": 2
+},
+{
+"triangle": 7521,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+115.76,
+11.11,
+-147.85
+],
+"areaMm2": 7.39,
+"texels": 3,
+"texelsDark": 2
+},
+{
+"triangle": 7535,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+80.19,
+-83.51,
+-133.8
+],
+"areaMm2": 78.91,
+"texels": 2,
+"texelsDark": 1
+},
+{
+"triangle": 7549,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+117.2,
+7.87,
+-110.71
+],
+"areaMm2": 11.59,
+"texels": 3,
+"texelsDark": 2
+},
+{
+"triangle": 7568,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+116.28,
+-6.44,
+-103.93
+],
+"areaMm2": 25.16,
+"texels": 6,
+"texelsDark": 3
+},
+{
+"triangle": 7628,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+117.17,
+1.75,
+-105.47
+],
+"areaMm2": 25.27,
+"texels": 11,
+"texelsDark": 9
+},
+{
+"triangle": 7632,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+116.78,
+9.61,
+-112.95
+],
+"areaMm2": 13.27,
+"texels": 5,
+"texelsDark": 4
+},
+{
+"triangle": 7638,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+117.33,
+13.16,
+-118.24
+],
+"areaMm2": 28.08,
+"texels": 10,
+"texelsDark": 6
+},
+{
+"triangle": 7720,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+115.23,
+-14.25,
+-98.26
+],
+"areaMm2": 15.78,
+"texels": 5,
+"texelsDark": 4
+},
+{
+"triangle": 7721,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+113.68,
+-16.95,
+-99.79
+],
+"areaMm2": 21.46,
+"texels": 10,
+"texelsDark": 7
+},
+{
+"triangle": 7762,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+87.08,
+-72.69,
+-135.88
+],
+"areaMm2": 199.74,
+"texels": 7,
+"texelsDark": 2
+},
+{
+"triangle": 7763,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+93.25,
+-58.32,
+-142.23
+],
+"areaMm2": 76.68,
+"texels": 4,
+"texelsDark": 3
+},
+{
+"triangle": 7764,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+97.65,
+-46.41,
+-146.62
+],
+"areaMm2": 346.38,
+"texels": 11,
+"texelsDark": 7
+},
+{
+"triangle": 7819,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-114.23,
+11.79,
+-145.94
+],
+"areaMm2": 2.4,
+"texels": 4,
+"texelsDark": 3
+},
+{
+"triangle": 7835,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-101.94,
+-48.67,
+-112.93
+],
+"areaMm2": 25.13,
+"texels": 4,
+"texelsDark": 3
+},
+{
+"triangle": 7836,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-107.36,
+-50.06,
+-110.81
+],
+"areaMm2": 8.44,
+"texels": 5,
+"texelsDark": 1
+},
+{
+"triangle": 7916,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-120.15,
+3.07,
+-112.64
+],
+"areaMm2": 9.12,
+"texels": 5,
+"texelsDark": 2
+},
+{
+"triangle": 7918,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-118.33,
+10.79,
+-119.9
+],
+"areaMm2": 13.1,
+"texels": 4,
+"texelsDark": 3
+},
+{
+"triangle": 7919,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-118.54,
+13.06,
+-124.15
+],
+"areaMm2": 9.91,
+"texels": 4,
+"texelsDark": 2
+},
+{
+"triangle": 7922,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-116.44,
+15.31,
+-136.47
+],
+"areaMm2": 11.15,
+"texels": 4,
+"texelsDark": 2
+},
+{
+"triangle": 7949,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-118.81,
+-2.49,
+-110.2
+],
+"areaMm2": 16.78,
+"texels": 8,
+"texelsDark": 3
+},
+{
+"triangle": 8022,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-101.85,
+-46.62,
+-119.87
+],
+"areaMm2": 26.19,
+"texels": 3,
+"texelsDark": 1
+},
+{
+"triangle": 8028,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-118.5,
+7.56,
+-115.98
+],
+"areaMm2": 25.6,
+"texels": 7,
+"texelsDark": 5
+},
+{
+"triangle": 8051,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-113.02,
+-21.87,
+-101.36
+],
+"areaMm2": 35.36,
+"texels": 13,
+"texelsDark": 11
+},
+{
+"triangle": 8053,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-110.64,
+-31.09,
+-99.85
+],
+"areaMm2": 25.58,
+"texels": 10,
+"texelsDark": 5
+},
+{
+"triangle": 8054,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-108.97,
+-37.11,
+-100.61
+],
+"areaMm2": 7.15,
+"texels": 3,
+"texelsDark": 1
+},
+{
+"triangle": 8055,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-108.22,
+-42.16,
+-93.53
+],
+"areaMm2": 16.27,
+"texels": 5,
+"texelsDark": 3
+},
+{
+"triangle": 8059,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-107.77,
+-43.23,
+-90.67
+],
+"areaMm2": 9.16,
+"texels": 3,
+"texelsDark": 1
+},
+{
+"triangle": 8077,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-107.59,
+-43.16,
+-83.34
+],
+"areaMm2": 23.37,
+"texels": 6,
+"texelsDark": 2
+},
+{
+"triangle": 8127,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-108.01,
+-19.17,
+-163.86
+],
+"areaMm2": 18.19,
+"texels": 5,
+"texelsDark": 4
+},
+{
+"triangle": 8132,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-105.38,
+-30.03,
+-161.89
+],
+"areaMm2": 16.11,
+"texels": 6,
+"texelsDark": 3
+},
+{
+"triangle": 8155,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-100.46,
+-46.31,
+-154.52
+],
+"areaMm2": 26.69,
+"texels": 8,
+"texelsDark": 3
+},
+{
+"triangle": 8164,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-104.21,
+-40.74,
+-112.05
+],
+"areaMm2": 45.14,
+"texels": 6,
+"texelsDark": 2
+},
+{
+"triangle": 8172,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-102.36,
+-40.23,
+-157.39
+],
+"areaMm2": 34.02,
+"texels": 11,
+"texelsDark": 6
+},
+{
+"triangle": 8176,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-104.98,
+-48.52,
+-111.95
+],
+"areaMm2": 5.68,
+"texels": 7,
+"texelsDark": 4
+},
+{
+"triangle": 8177,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-102.96,
+-45.13,
+-110.62
+],
+"areaMm2": 15.77,
+"texels": 3,
+"texelsDark": 2
+},
+{
+"triangle": 8179,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-101.05,
+-37.1,
+-117.44
+],
+"areaMm2": 43.02,
+"texels": 8,
+"texelsDark": 5
+},
+{
+"triangle": 8185,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-102.69,
+-43.18,
+-121.26
+],
+"areaMm2": 36.16,
+"texels": 9,
+"texelsDark": 4
+},
+{
+"triangle": 8204,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-94.83,
+-58.06,
+-147.14
+],
+"areaMm2": 31.59,
+"texels": 8,
+"texelsDark": 2
+},
+{
+"triangle": 8247,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-88.72,
+-67.65,
+-144.36
+],
+"areaMm2": 128.58,
+"texels": 35,
+"texelsDark": 27
+},
+{
+"triangle": 8248,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-92.73,
+-57.36,
+-150.05
+],
+"areaMm2": 89.04,
+"texels": 36,
+"texelsDark": 27
+},
+{
+"triangle": 8319,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+80.19,
+-83.51,
+-133.8
+],
+"areaMm2": 78.91,
+"texels": 2,
+"texelsDark": 1
+},
+{
+"triangle": 8333,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+115.23,
+-14.25,
+-98.26
+],
+"areaMm2": 15.78,
+"texels": 5,
+"texelsDark": 4
+},
+{
+"triangle": 8334,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+113.68,
+-16.95,
+-99.79
+],
+"areaMm2": 21.46,
+"texels": 10,
+"texelsDark": 7
+},
+{
+"triangle": 8375,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+87.08,
+-72.69,
+-135.88
+],
+"areaMm2": 199.74,
+"texels": 7,
+"texelsDark": 2
+},
+{
+"triangle": 8376,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+93.25,
+-58.32,
+-142.23
+],
+"areaMm2": 76.68,
+"texels": 4,
+"texelsDark": 3
+},
+{
+"triangle": 8377,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+97.65,
+-46.41,
+-146.62
+],
+"areaMm2": 346.38,
+"texels": 11,
+"texelsDark": 7
+},
+{
+"triangle": 8378,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-107.77,
+-43.23,
+-90.67
+],
+"areaMm2": 9.16,
+"texels": 3,
+"texelsDark": 1
+},
+{
+"triangle": 8415,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-88.72,
+-67.65,
+-144.36
+],
+"areaMm2": 128.58,
+"texels": 35,
+"texelsDark": 27
+},
+{
+"triangle": 8416,
+"ruleA": false,
+"ruleB": true,
+"front": false,
+"points": "allSkin",
+"middleMm": [
+-92.73,
+-57.36,
+-150.05
+],
+"areaMm2": 89.04,
+"texels": 36,
+"texelsDark": 27
+}
+]
+}
