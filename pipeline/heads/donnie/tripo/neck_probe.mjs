@@ -1,7 +1,7 @@
 // B1374 (2): the neck from the seat, in the game's own page, at rest, at the laugh's frames and at the head's turns.
 //
 //   node pipeline/heads/donnie/tripo/neck_probe.mjs --root . --tier rough --head HEAD.glb --out DIR
-//        [--body TRIAL_BODY.glb] [--stills rest,laugh,you,sal,you+laugh] [--faces JSON] [--dumps] [--dumps-of-stills-only] [--flat] [--port N]
+//        [--body TRIAL_BODY.glb] [--stills rest,laugh,you,sal,you+laugh] [--faces JSON] [--dumps] [--dumps-of-stills-only] [--dumps-without-stills] [--flat] [--port N]
 //        [--place 0,1.25,0.898] [--aim 0.827,1.205,0.0] [--fov 17]
 //
 // The page is the game's own (?mode=capture&tier=..&preset=hand.before-draw, the take of the config's seed, frame 33, as
@@ -46,6 +46,7 @@ const stills = flag("stills", "rest,laugh,you,sal").split(",").filter(Boolean);
 const dumps = process.argv.includes("--dumps");
 const flat = process.argv.includes("--flat");                 // B1484 (2): the head's draws take a material with no light in it (the colour picture times the points' colour, nothing else)
 const stillsOnly = process.argv.includes("--dumps-of-stills-only");
+const noStills = process.argv.includes("--dumps-without-stills");   // every named pose is dumped and none is drawn but the first rest (a film still is slow; the count needs only the dumps)
 const near = Number(flag("near", "0.3"));
 // yaw to his left, pitch down, shoulders' yaw, degrees
 const looks = JSON.parse(flag("looks", '{"you":[24.39,2.66,5.7],"sal":[-20.64,0.6,0],"cards":[0,28,0]}'));
@@ -193,6 +194,7 @@ try {
     if (!b && a in faces) poses.push({ name: n, still: true, shapes: faces[a], hold: null });
     else { if (!(a in looks) || (b && !(b in faces))) throw new Error(`no such look or face: ${n}`); poses.push({ name: n, still: true, shapes: b ? faces[b] : {}, hold: { keys: frame33, look: looks[a] } }); }
   }
+  if (noStills) for (const p of poses) { p.still = false; p.say = p.hold ? "the page's frame 33, neck and head from the file's rest turns; put on the bones, not drawn" : "the page's own at frame 33; put on the bones, not drawn"; if (!p.hold) p.hold = { keys: pageBones, look: null }; }   // put, not drawn: the page's own bones of frame 33, or frame33 with the look
   if (dumps && !stillsOnly) {
     for (const [c, frames] of Object.entries(clips)) frames.forEach((keys, k) => {
       for (const [ln, look] of [["none", [0, 0, 0]], ...Object.entries(looks), ["nod-down", [1.5, 3.5, 0]], ["nod-up", [-1.5, -3.5, 0]]]) poses.push({ name: `L${c}.${String(k).padStart(2, "0")}.${ln}`, still: false, shapes: LAUGH, hold: { keys: { ...keys, neck: rest.neck, head: rest.head }, look } });
@@ -207,7 +209,7 @@ try {
       const b64 = await page.evaluate(({ p }) => { if (!p.still) { window.__NP.put(p.hold.keys, p.hold.look); window.__NP.face(p.shapes); } else window.__NP.face(p.shapes); return window.__NP.dump(); }, { p });
       fs.writeFileSync(`${out}/dump.${tier}/${p.name}.f32`, Buffer.from(b64, "base64"));
     }
-    listed.push({ name: p.name, drawn: p.still, look: p.hold ? p.hold.look : "the page's own at frame 33", bones: p.hold ? (p.still ? "the page's frame 33, neck and head from the file's rest turns" : "the laugh clip's key of that step, neck and head from the file's rest turns") : "the page's own at frame 33", face: p.shapes });
+    listed.push({ name: p.name, drawn: p.still, look: p.hold && p.hold.look ? p.hold.look : "the page's own at frame 33", bones: p.say ? p.say : p.hold ? (p.still ? "the page's frame 33, neck and head from the file's rest turns" : "the laugh clip's key of that step, neck and head from the file's rest turns") : "the page's own at frame 33", face: p.shapes });
   }
   const lights = await page.evaluate(() => {
     const rows = []; const root = window.__WORLD_ROOT; const T = window.__THREE_REF; root.updateMatrixWorld(true);
