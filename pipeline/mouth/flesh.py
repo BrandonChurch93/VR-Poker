@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # What lies in the flesh: the count bar 4 is measured by, shared by fit_mouth.py (which makes room where a shape
 # carries the lips into the piece) and sweep.py (which counts what is left).
+import os
+import sys
+
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -220,4 +223,99 @@ def keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, n_loop):
         made[nm] = {"into": "the hollow's place at rest" if lead is None else names[lead], "points": int(len(off)),
                     "farthestMm": round(float(need.max()) * 1000, 2), "notBroughtIn": int(left.sum())}
     report["hollowKeptInTheHead"] = made
+    return new_shapes
+
+
+def tuck_seen_outside(newP, newF, new_part, new_shapes, names, fit, report, n_loop):
+    """Where a head's skin crumples at a mouth corner, a triangle of the hollow hung on the lip loop can show past the
+    lips' outline. This pass draws every face of the sweep from the four proof views (the reader of look.py, the mouth's
+    neighbourhood only) and, where a triangle of the piece is met outside the loop's outline, steps its own points
+    (never the loop's) toward the hollow's middle, a millimetre a try and `tuckTries` tries at most; a try that does
+    not lessen the count is taken back. The step goes into the face's leading shape.
+    OFF unless a fit sets `tuckSeenOutside`. MEASURED on Sal's 3b23e53a, Dec 6 2026: viseme_aa 154 px to 125 on film
+    and 2 to 3 points of gum and tooth brought 0.12 to 0.58 mm into the flesh in 3 to 4 faces; it does not reach 0
+    where the head's own skin folds over its edge."""
+    import look as L
+    from matplotlib.path import Path
+    if "seat" in fit:
+        L.DIST = fit["seat"]["distanceM"]; L.VIEWS["seat"] = (fit["seat"]["yawDegrees"], fit["seat"]["upM"], 3.0)
+    loop = np.arange(len(newP) - n_loop, len(newP)); is_loop = np.zeros(len(newP), bool); is_loop[loop] = True
+    near = np.linalg.norm(newP - newP[loop].mean(0), axis=1) < 0.065
+    F = newF[near[newF].any(1)]
+    tri_part = new_part[F].max(1)
+    bag = np.nonzero(new_part == 5)[0]; bag = bag[bag < len(newP) - n_loop]
+    step_m, tries = fit.get("tuckStepMm", 1.0) * 0.001, int(fit.get("tuckTries", 3))
+    loop_moves = [float(np.abs(sh[loop]).max()) for sh in new_shapes]
+    from scipy.spatial import cKDTree
+    by_loop = cKDTree(newP[loop]).query(newP)[0] < fit.get("tuckWithinMm", 12.0) * 0.001   # the hollow's first rings
+    rim = (tri_part == 5) & by_loop[F].any(1)
+
+    def seen_outside(Q):
+        """Pixels of the piece met outside the loop's outline in the four views, and the piece's points that own them.
+        Only the triangles that can matter are drawn: the hollow's first rings with a corner outside the outline, and
+        whatever lies over the same pixels (teeth and gums through the lips are bar 4's, counted by sweep.py)."""
+        bad = set(); px = 0
+        for view in ("front", "seat", "left34", "right34"):
+            _, _, _, (sx, sy, zc, mm) = L.raster(Q, F[:0], Q[loop].mean(0), view)
+            path = Path(np.stack([sx[loop], sy[loop]], -1))
+            pin = path.contains_points(np.stack([sx, sy], -1))
+            cand = rim & (~pin[F]).any(1)
+            if not cand.any():
+                continue
+            cx, cy = sx[F[cand]], sy[F[cand]]
+            x0, x1, y0, y1 = cx.min() - 1, cx.max() + 1, cy.min() - 1, cy.max() + 1
+            fx, fy = sx[F], sy[F]
+            sel = (fx.max(1) >= x0) & (fx.min(1) <= x1) & (fy.max(1) >= y0) & (fy.min(1) <= y1)
+            Fs = F[sel]; own = cand[sel]
+            ids, depth, front, _ = L.raster(Q, Fs, Q[loop].mean(0), view)
+            H, W = ids.shape
+            ys, xs = np.nonzero((ids >= 0) & front)
+            if not len(ys):
+                continue
+            hit = own[ids[ys, xs]]                       # only the triangles whose every cover was drawn
+            ys, xs = ys[hit], xs[hit]
+            if not len(ys):
+                continue
+            out = ~path.contains_points(np.stack([xs + 0.5, ys + 0.5], -1))
+            px += int(out.sum())
+            for t in np.unique(ids[ys[out], xs[out]]):
+                bad.update(int(v) for v in Fs[t] if not is_loop[v])
+        return px, bad
+
+    made = {}
+    for nm, f in sweep_faces(names, fit).items():
+        ws = [(names.index(k), w) for k, w in f.items() if k in names and w > 0]
+        if nm != "rest" and (not ws or max(w * loop_moves[i] for i, w in ws) < 0.0003):
+            continue                                     # a face that leaves the lips where they rest is read as rest
+        lead, lead_w = max(ws, key=lambda iw: iw[1] * float(np.abs(new_shapes[iw[0]]).max())) if ws else (None, 1.0)
+        P = newP.copy()
+        for i, w in ws:
+            P = P + w * new_shapes[i]
+        move = np.zeros((len(newP), 3)); kept = move.copy(); first = None; left = 0; stalled = False
+        for k in range(tries + 1):
+            px, bad = seen_outside(P + move)
+            if first is None:
+                first = px
+            stalled = bool(k and px >= left)
+            if stalled:                                  # a step that did not help is taken back
+                move = kept; px = left
+            left = px; kept = move.copy()
+            if not px or k == tries:
+                break
+            if not bad or stalled:
+                break
+            rows = np.array(sorted(bad))
+            Q = P + move
+            d = Q[bag].mean(0) - Q[rows]; n = np.linalg.norm(d, axis=1, keepdims=True)
+            move[rows] += d / np.maximum(n, 1e-9) * np.minimum(step_m, 0.5 * n)
+        if os.environ.get("MOUTH_TALK"):
+            print("tuck", nm, first, left, k, file=sys.stderr, flush=True)
+        if first:
+            if lead is None:
+                newP += move
+            else:
+                new_shapes[lead] = new_shapes[lead] + move / lead_w
+            made[nm] = {"into": "the piece's place at rest" if lead is None else names[lead], "pixelsBefore": first, "pixelsAfter": left,
+                        "points": int((np.abs(move).max(1) > 0).sum()), "farthestMm": round(float(np.linalg.norm(move, axis=1).max()) * 1000, 2)}
+    report["tuckedInsideTheLipsOutline"] = made
     return new_shapes

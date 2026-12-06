@@ -1,7 +1,7 @@
 {
  "man": "sal",
  "tier": "film",
- "facesTried": 76,
+ "facesTried": 78,
  "facesWithAPointInTheFlesh": 0,
  "worst": {
   "points": 0,
@@ -12,29 +12,49 @@
  "shapesTheGameDoesNotDrive": {
   "note": "each at 1.0; outside bar 4, listed so that nobody is surprised",
   "byShape": {
-   "mouthRight": {
-    "points": 8,
-    "deepestMm": 2.4,
+   "mouthClose": {
+    "points": 12,
+    "deepestMm": 1.69,
     "byPart": {
      "1": 0,
      "2": 0,
      "3": 0,
-     "4": 8
+     "4": 12
+    }
+   },
+   "mouthRight": {
+    "points": 11,
+    "deepestMm": 2.58,
+    "byPart": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 11
+    }
+   },
+   "mouthDimpleRight": {
+    "points": 1,
+    "deepestMm": 0.01,
+    "byPart": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 1
     }
    },
    "mouthRollLower": {
-    "points": 174,
-    "deepestMm": 3.77,
+    "points": 199,
+    "deepestMm": 3.78,
     "byPart": {
-     "1": 123,
-     "2": 34,
+     "1": 69,
+     "2": 112,
      "3": 0,
-     "4": 17
+     "4": 18
     }
    },
    "mouthRollUpper": {
     "points": 2,
-    "deepestMm": 0.65,
+    "deepestMm": 0.25,
     "byPart": {
      "1": 0,
      "2": 0,
@@ -44,7 +64,7 @@
    },
    "tongueOut": {
     "points": 13,
-    "deepestMm": 4.36,
+    "deepestMm": 3.45,
     "byPart": {
      "1": 0,
      "2": 0,

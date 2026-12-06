@@ -18,7 +18,7 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import glbio  # noqa: E402
-from flesh import odd_along, make_room, keep_in_head  # noqa: E402
+from flesh import odd_along, make_room, keep_in_head, tuck_seen_outside  # noqa: E402
 
 MOUTH_PARTS = (1, 2, 3, 4, 5)
 
@@ -200,16 +200,29 @@ def close_rest_lips(P, kept, skin_rows, loop_rows, turn, fit, report):
     from scipy.spatial import cKDTree
     import look
     lim = fit.get("closeRestLipsUnderMm", 2.5) * 0.001; over = 0.0003; reach = 0.004
+    most = fit.get("closeRestLipsMostMm", 1.0) * 0.001
     Q = P[loop_rows].astype(float); centre = Q.mean(0)
     look.VIEWS["close"] = (0.0, 0.0, 24.0)
     P0 = P.copy(); passes = []
     for _ in range(8):
+        before = P.copy()
         one = _close_once(P, kept, skin_rows, Q, centre, turn, lim, over, reach, look)
+        # no point of the head's skin leaves its place by more than `closeRestLipsMostMm` (B1400 (4): 1.0 mm)
+        P[:, 1] = np.clip(P[:, 1], P0[:, 1] - most, P0[:, 1] + most)
         passes.append(one)
-        if one["columnsWithASlit"] == 0 or one["skinPointsMoved"] == 0:
+        if one["columnsWithASlit"] == 0 or one["skinPointsMoved"] == 0 or np.abs(P - before).max() < 1e-7:
             break
     mv = np.linalg.norm(P.astype(float) - P0.astype(float), axis=1)
+    # which of the moved points the eye can meet at rest: the four proof views of look.py on the skin alone
+    seen = np.zeros(len(P), bool)
+    for view in ("front", "seat", "left34", "right34"):
+        ids, _, front, _ = look.raster(P.astype(float), kept.astype(np.int64), centre, view)
+        seen[np.unique(kept[np.unique(ids[(ids >= 0) & front])])] = True
     report["restLipsClosed"] = {"passes": passes, "skinPointsMoved": int((mv > 1e-7).sum()), "largestMoveMm": round(float(mv.max()) * 1000, 3),
+                                "mostAllowedMm": round(most * 1000, 3), "movedOverOneMillimetre": int((mv > 0.0010005).sum()),
+                                "movedOverOneMillimetreAndSeenAtRestInTheFourViews": int(((mv > 0.0010005) & seen).sum()),
+                                "largestMoveOfAPointSeenAtRestMm": round(float(mv[seen].max()) * 1000, 3) if seen.any() else 0.0,
+                                "largestMoveOfAPointNotSeenAtRestMm": round(float(mv[~seen].max()) * 1000, 3) if (~seen).any() else 0.0,
                                 "movedOverHalfAMillimetre": int((mv > 0.0005).sum()), "columnsWithASlitLeft": passes[-1]["columnsWithASlit"] if passes[-1]["skinPointsMoved"] == 0 else None}
 
 
@@ -444,6 +457,8 @@ def main():
         new_shapes = keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, L)
     if fit.get("makeRoom", True):
         new_shapes = make_room(newP, newF, new_part, new_shapes, names, fit, report)
+    if fit.get("tuckSeenOutside", False):
+        new_shapes = tuck_seen_outside(newP, newF, new_part, new_shapes, names, fit, report, L)
     # normals: the piece's own from its triangles; the loop's copies keep the skin's
     pn = vertex_normals(np.concatenate([X, Q]), np.concatenate([PF, band]))
     newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], A["NORMAL"][loop_rows]])

@@ -3,13 +3,13 @@
  "scale": 1.35,
  "origin": [
   0.0008,
-  -0.089,
+  -0.0804,
   0.0415
  ],
  "pitchDegrees": 0,
  "lowerShiftMm": [
   0,
-  0,
+  -4.4,
   0
  ],
  "faces": {
@@ -43,9 +43,9 @@
    "cheekSquintRight": 0.35,
    "eyeSquintLeft": 0.1,
    "eyeSquintRight": 0.1,
-   "browOuterUpLeft": 0.12,
-   "browOuterUpRight": 0.12,
-   "browInnerUp": 0.08
+   "browOuterUpLeft": 0.3,
+   "browOuterUpRight": 0.3,
+   "browInnerUp": 0.2
   },
   "jawOpen1": {
    "jawOpen": 1.0
@@ -69,14 +69,52 @@
   "aaWidest": {
    "viseme_aa": 1.0,
    "jawOpen": 0.749
+  },
+  "laughC3b": {
+   "jawOpen": 0.22,
+   "mouthSmileLeft": 0.55,
+   "mouthSmileRight": 0.55,
+   "mouthLowerDownLeft": 0.04,
+   "mouthLowerDownRight": 0.04,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "cheekSquintLeft": 0.6,
+   "cheekSquintRight": 0.6,
+   "eyeSquintLeft": 0.5,
+   "eyeSquintRight": 0.5,
+   "browInnerUp": 0.2,
+   "browOuterUpLeft": 0.4,
+   "browOuterUpRight": 0.4,
+   "noseSneerLeft": 0.14,
+   "noseSneerRight": 0.14,
+   "sal_cigarClench": 1.0
+  },
+  "speechWidest": {
+   "viseme_aa": 0.992,
+   "mouthSmileLeft": 0.557,
+   "mouthSmileRight": 0.498,
+   "mouthFrownLeft": 0.165,
+   "mouthFrownRight": 0.165,
+   "mouthShrugLower": 0.039,
+   "mouthLowerDownLeft": 0.027,
+   "mouthLowerDownRight": 0.027,
+   "mouthUpperUpLeft": 0.204,
+   "mouthUpperUpRight": 0.145,
+   "cheekSquintLeft": 0.498,
+   "cheekSquintRight": 0.498,
+   "sal_cigarClench": 1.0
   }
  },
- "lowerFollowsLip": 0.75,
+ "lowerFollowsLip": 0.0,
  "rough": {
   "origin": [
    0.0008,
-   -0.092,
+   -0.08195,
    0.04
   ]
- }
+ },
+ "facesFrom": {
+  "speechWidest": "public/faces/B12.12.json frame 207: of Sal's 272 lines the frame whose weights open the lip loop's middle the most (brows and eyes left out)"
+ },
+ "keepInHead": true
 }

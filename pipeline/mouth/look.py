@@ -69,6 +69,21 @@ def raster(P, F, centre, view, half_mm=(60, 50), cull=True):
     return ids, depth, front, (sx, sy, zc, mm)
 
 
+def winds(poly, W, H):
+    """Which pixel middles the closed line `poly` goes round (its winding number is not 0). A lip loop crosses itself
+    where the skin's edge knots at a mouth corner (Sal's left corner holds seven of its points within 1.5 mm and a
+    spur 6 mm long); counting crossings odd or even calls the inside of such a knot outside, the winding number
+    does not."""
+    ys, xs = np.mgrid[0:H, 0:W]
+    px = xs + 0.5; py = ys + 0.5
+    wn = np.zeros((H, W), np.int32)
+    for (x0, y0), (x1, y1) in zip(poly, np.roll(poly, -1, 0)):
+        left = (x1 - x0) * (py - y0) - (px - x0) * (y1 - y0)
+        wn += ((y0 <= py) & (y1 > py) & (left > 0)).astype(np.int32)
+        wn -= ((y0 > py) & (y1 <= py) & (left < 0)).astype(np.int32)
+    return wn != 0
+
+
 def look(draw, face, view, part, loop_rows, png=None, colour=None):
     P = posed(draw, face); F = draw["idx"].astype(np.int64)
     loop = P[loop_rows]
@@ -76,10 +91,8 @@ def look(draw, face, view, part, loop_rows, png=None, colour=None):
     ids, depth, front, (sx, sy, zc, mm) = raster(P, F, centre, view)
     H, W = ids.shape
     # the lips' opening: the loop's own outline on the picture
-    from matplotlib.path import Path
     poly = np.stack([sx[loop_rows], sy[loop_rows]], -1)
-    ys, xs = np.mgrid[0:H, 0:W]
-    inside = Path(poly).contains_points(np.stack([xs.ravel() + 0.5, ys.ravel() + 0.5], -1)).reshape(H, W)
+    inside = winds(poly, W, H)
     tri_part = part[F].max(1)
     seen = np.where(ids >= 0, tri_part[np.clip(ids, 0, None)], -1)
     hollow_far = zc[part == 5].max() if (part == 5).any() else np.inf
@@ -90,12 +103,18 @@ def look(draw, face, view, part, loop_rows, png=None, colour=None):
     backs = opening & (ids >= 0) & ~front
     far_skin = opening & (seen == 0) & ~lips_in_front
     outside = ~inside & (seen >= 1) & front
-    out = {"pieceSeenOutsideTheLipsOutline": int(outside.sum()), "openingPixels": int(opening.sum()), "nothing": int(nothing.sum()), "backOfATriangle": int(backs.sum()), "skinBehind": int(far_skin.sum()),
+    from scipy.ndimage import binary_dilation
+    beyond = outside & ~binary_dilation(inside, structure=np.ones((3, 3), bool))     # more than a pixel off the outline
+    out = {"pieceSeenOutsideTheLipsOutline": int(outside.sum()), "ofThoseMoreThanAPixelOffTheOutline": int(beyond.sum()), "openingPixels": int(opening.sum()), "nothing": int(nothing.sum()), "backOfATriangle": int(backs.sum()), "skinBehind": int(far_skin.sum()),
            "seeThrough": int((nothing | backs | far_skin).sum()), "pixelsAMillimetre": round(mm, 3),
            "shows": {k: int((opening & (seen == p) & front).sum()) for k, p in (("upperTeeth", 1), ("lowerTeeth", 2), ("tongue", 3), ("gums", 4), ("hollow", 5))}}
     # down the middle: the opening's height and the upper teeth's share of it (mean of the middle columns)
     cx = int(round(poly[:, 0].mean())); cols = slice(max(cx - int(4 * mm), 0), cx + int(4 * mm) + 1)
     oh = opening[:, cols].sum(0).astype(float); th = (opening & (seen == 1))[:, cols].sum(0).astype(float)
+    # across: the share of the opening's columns that show upper teeth (B1400 (5))
+    ocol = opening.any(0); tcol = (opening & (seen == 1) & front).any(0)
+    out["across"] = {"openingWidthPx": int(ocol.sum()), "upperTeethWidthPx": int(tcol.sum()),
+                     "upperTeethOverOpeningWidth": round(float(tcol.sum() / ocol.sum()), 3) if ocol.any() else None}
     out["middle"] = {"openingHeightPx": round(float(oh.mean()), 1), "upperTeethHeightPx": round(float(th.mean()), 1),
                      "upperTeethOverOpening": round(float(th.mean() / oh.mean()), 3) if oh.mean() > 0 else None}
     # the upper row as the eye has it: the teeth told apart, and the line their lower edges make

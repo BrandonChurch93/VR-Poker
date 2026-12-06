@@ -2,8 +2,12 @@
 // Draws a man's mouth in the game's own page for the mouth's proof: rest, smile, the laugh's peak (the game's own
 // face code drives all three) from the front, the seat and both three-quarter views, on the tiers named.
 //   node pipeline/mouth/proof.mjs --man Sal --tiers film,rough --out /tmp/mouth-proof/sal [--size 1080]
+// --views adds seat1 (the seat at its own size, no zoom) and seat6 (the seat at 6x) to front, seat, left34, right34.
+// --serve <file.glb> gives the page that file in place of the man's head on the one tier named (a head with a face
+// baked in by bake.py, with or without its green probe); --as <name> is the face's name in the stills' file names.
+// With --serve the game is left at rest, so that the baked face is the only face drawn.
 // The stills go to a folder outside the tree (addendum 015). The heads are the ones in public/assets/men/.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { openPage, pngOf } from "../../tools/lib/page.mjs";
 
@@ -14,7 +18,9 @@ const TIERS = flag("tiers", "film,rough").split(",");
 const OUT = resolve(flag("out", `/tmp/mouth-proof/${MAN.toLowerCase()}`));
 const SIZE = Number(flag("size", "1080"));
 const VIEWS = flag("views", "front,seat").split(",");
-const FACES = flag("faces", "rest,smile,laugh").split(",");
+const SERVE = flag("serve");
+const AS = flag("as", "baked");
+const FACES = SERVE ? ["rest"] : flag("faces", "rest,smile,laugh").split(",");
 mkdirSync(OUT, { recursive: true });
 
 // Where each man's mouth is in the room (metres) and which way he faces; the seat's eye is the player's.
@@ -32,6 +38,8 @@ const dSeat = Math.hypot(SEAT_EYE[0] - MEN.mouth[0], SEAT_EYE[2] - MEN.mouth[2])
 const CAMS = {
   front: { from: along(MEN.facing, dSeat), aim: MEN.mouth, fov: zoom(6) },
   seat: { from: SEAT_EYE, aim: MEN.mouth, fov: zoom(3) },
+  seat1: { from: SEAT_EYE, aim: MEN.mouth, fov: zoom(1) },
+  seat6: { from: SEAT_EYE, aim: MEN.mouth, fov: zoom(6) },
   left34: { from: along(turned(MEN.facing, 40), dSeat), aim: MEN.mouth, fov: zoom(6) },
   right34: { from: along(turned(MEN.facing, -40), dSeat), aim: MEN.mouth, fov: zoom(6) },
 };
@@ -41,6 +49,10 @@ for (const tier of TIERS) {
   const { page, close } = await openPage({ width: SIZE, height: SIZE, tier, seed: 1987, query: { preset: "night.open" } });
   try {
     await page.route("**/audio/*/voice/*.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) }));
+    if (SERVE) {
+      const body = readFileSync(resolve(SERVE));
+      await page.route(`**/${MAN.toLowerCase()}-head.${tier === "rough" ? "rough" : "film"}.glb*`, (route) => route.fulfill({ status: 200, contentType: "model/gltf-binary", body }));
+    }
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), null, { timeout: 600000 });
     await page.evaluate(() => window.vrPoker.ready);
@@ -69,7 +81,7 @@ for (const tier of TIERS) {
           window.vrPoker.setCamera(cam.from, cam.aim, cam.fov);
           return window.vrPoker.still("eyes");
         }, { man: MAN, lineId: MEN.lineId, cam, expr, look: SEAT_EYE });
-        const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${expr}.png`;
+        const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${SERVE ? AS : expr}.png`;
         writeFileSync(file, pngOf(url));
         console.log(file);
       }
