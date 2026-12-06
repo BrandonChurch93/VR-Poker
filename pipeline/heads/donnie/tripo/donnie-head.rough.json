@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 2966112,
- "sha256": "88839f1375ffc09b5c8cabea04ce87463f6b54626485cb16707d84e7b5dc7244",
+ "bytes": 2968932,
+ "sha256": "81966efde0cfdd767146d8d3585c697c4ba17c1950c2045d139806a8ff26704d",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -1615,7 +1615,8 @@
   "eyes_from_his.py",
   "lips_point.py",
   "noseShut",
-  "unfold"
+  "unfold",
+  "lidsClose"
  ],
  "noseShut": {
   "tool": "nose_shut.py",
@@ -2426,5 +2427,216 @@
   },
   "bytes": 2966112,
   "sha256": "88839f1375ffc09b5c8cabea04ce87463f6b54626485cb16707d84e7b5dc7244"
+ },
+ "lidsClose": {
+  "tool": "lids_close.py",
+  "file": "donnie-head.rough.glb",
+  "sha256Before": "88839f1375ffc09b5c8cabea04ce87463f6b54626485cb16707d84e7b5dc7244",
+  "laughUpperDrop": 0.17,
+  "laughLowerRise": 0.23,
+  "eyes": {
+   "L": {
+    "restOpenMm": 13.0,
+    "partOfTheBlinkUpperLid": 0.2683,
+    "partOfTheBlinkLowerLid": 0.13,
+    "pointsUpper": 407,
+    "pointsLower": 235,
+    "cheekSquintMostMoveMm": [
+     17.043,
+     17.043
+    ],
+    "mostAddedMm": 2.714,
+    "upperDrop_lowerRise_ratio_at0.1mm": {
+     "before": {
+      "laugh": [
+       0.0462,
+       0.2,
+       0.7538
+      ],
+      "smile": [
+       0.0308,
+       0.1231,
+       0.8462
+      ],
+      "scowl": [
+       0.1154,
+       0.0308,
+       0.8538
+      ]
+     },
+     "after": {
+      "laugh": [
+       0.1692,
+       0.2308,
+       0.6
+      ],
+      "smile": [
+       0.1154,
+       0.1462,
+       0.7385
+      ],
+      "scowl": [
+       0.1154,
+       0.0308,
+       0.8538
+      ]
+     }
+    }
+   },
+   "R": {
+    "restOpenMm": 13.0,
+    "partOfTheBlinkUpperLid": 0.26,
+    "partOfTheBlinkLowerLid": 0.195,
+    "pointsUpper": 453,
+    "pointsLower": 201,
+    "cheekSquintMostMoveMm": [
+     17.606,
+     17.606
+    ],
+    "mostAddedMm": 2.389,
+    "upperDrop_lowerRise_ratio_at0.1mm": {
+     "before": {
+      "laugh": [
+       0.0385,
+       0.1692,
+       0.7923
+      ],
+      "smile": [
+       0.0231,
+       0.1077,
+       0.8692
+      ],
+      "scowl": [
+       0.1,
+       0.0308,
+       0.8692
+      ]
+     },
+     "after": {
+      "laugh": [
+       0.1692,
+       0.2308,
+       0.6
+      ],
+      "smile": [
+       0.1077,
+       0.1462,
+       0.7462
+      ],
+      "scowl": [
+       0.1,
+       0.0308,
+       0.8692
+      ]
+     }
+    }
+   }
+  },
+  "rowsAfter": {
+   "laugh": {
+    "L": {
+     "at0.5mm": {
+      "restOpenMm": 12.5,
+      "ratio": 0.6,
+      "lowerRise": 0.24,
+      "upperDrop": 0.16,
+      "shape": 1.0,
+      "shapeAtBallWidths": -0.024
+     },
+     "at0.1mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.6,
+      "lowerRise": 0.2308,
+      "upperDrop": 0.1692
+     }
+    },
+    "R": {
+     "at0.5mm": {
+      "restOpenMm": 12.5,
+      "ratio": 0.56,
+      "lowerRise": 0.24,
+      "upperDrop": 0.2,
+      "shape": 1.071,
+      "shapeAtBallWidths": -0.077
+     },
+     "at0.1mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.6,
+      "lowerRise": 0.2308,
+      "upperDrop": 0.1692
+     }
+    }
+   },
+   "smile": {
+    "L": {
+     "at0.5mm": {
+      "restOpenMm": 12.5,
+      "ratio": 0.72,
+      "lowerRise": 0.16,
+      "upperDrop": 0.12,
+      "shape": 1.056,
+      "shapeAtBallWidths": -0.035
+     },
+     "at0.1mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.7385,
+      "lowerRise": 0.1462,
+      "upperDrop": 0.1154
+     }
+    },
+    "R": {
+     "at0.5mm": {
+      "restOpenMm": 12.5,
+      "ratio": 0.76,
+      "lowerRise": 0.12,
+      "upperDrop": 0.12,
+      "shape": 1.0,
+      "shapeAtBallWidths": -0.067
+     },
+     "at0.1mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.7462,
+      "lowerRise": 0.1462,
+      "upperDrop": 0.1077
+     }
+    }
+   },
+   "scowl": {
+    "L": {
+     "at0.5mm": {
+      "restOpenMm": 12.5,
+      "ratio": 0.84,
+      "lowerRise": 0.04,
+      "upperDrop": 0.12,
+      "shape": 1.048,
+      "shapeAtBallWidths": 0.018
+     },
+     "at0.1mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.8538,
+      "lowerRise": 0.0308,
+      "upperDrop": 0.1154
+     }
+    },
+    "R": {
+     "at0.5mm": {
+      "restOpenMm": 12.5,
+      "ratio": 0.88,
+      "lowerRise": 0.0,
+      "upperDrop": 0.12,
+      "shape": 1.045,
+      "shapeAtBallWidths": -0.067
+     },
+     "at0.1mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.8692,
+      "lowerRise": 0.0308,
+      "upperDrop": 0.1
+     }
+    }
+   }
+  },
+  "bytes": 2968932,
+  "sha256": "81966efde0cfdd767146d8d3585c697c4ba17c1950c2045d139806a8ff26704d"
  }
 }
