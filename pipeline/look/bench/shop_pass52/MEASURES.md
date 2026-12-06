@@ -1608,3 +1608,80 @@ Free disk 2,768 MB. No picture drawn. Heads' hash: none drawn from.
   trees is UNKNOWN (the tree carries main 3cef1fe7 and the table's branch; not read). Neither is on the join's tip.
 - capnights.ts (a6f5d440, the tool alone) now writes which answer the engine asked: the table's own, none, or the
   tool's stand-in.
+
+## 4:16 AM MT, Dec 6 — B1427: the take-off's commit and its test, B12.04's commit, the pinned chains read
+
+Free disk 2,705 MB. No picture drawn. Heads' hash: none drawn from; the merges below are with the heads' 75462fa5.
+
+- MEASURED, the cap's line b7175acc merged with fd6285a4 (a77c16b3, clean): tsc 0; the three whole-night files 22
+  of 22 (hands.playthrough 53.3 s, table.dealjoin 106.5 s, shop.economy-stress 122.7 s; 124.58 s in all); talk 9
+  files 160 of 160 (346.04 s); the shop's 49 files 584 of 584 (195.50 s). 0 skipped, 0 expected failures. Its merge
+  with the heads' newest tip 75462fa5 (97890972) is running.
+- (4) The take-off. One local commit, not pushed: fc2833d2 (the edit in src/shop/system.ts and the new file
+  tests/shop.takeoff-table.test.ts, 11 tests; over the cap's line). The tool's print is a6f5d440, pushed before the
+  lead's word that the three be one commit; nothing pushed is rewritten. MEASURED on 78b779c8 (the edit + the
+  table's 0e2b90f1): the new file 11 of 11 (59.09 s): 123 orders, 115 served, 8 not served, none by the guard; 9
+  things named and 9 taken off, none given up; the longest from the queue to its end, a night: 2,388, 5,170, 1,945,
+  2,663, 815, 758, 2,757, 1,166, 3,003, 754 ticks. tsc 0 on the commit alone. On a tree whose table exports no
+  mayTakeOff the new file fails at its first line, so the commit is not pushed until it can be named over 0e2b90f1.
+  The proof of record is queued: fc2833d2 + 0e2b90f1 + the join's newest tree 1a2f2a5c (4df7c1f7), then the same
+  with the heads' 75462fa5 (b6676c08).
+- (1) B12.04. One local commit, not pushed: a83fd3d9 (src/talk/triggers.ts, engine.ts, facts.ts, adapter.ts and
+  the row in tests/shop.heldback.test.ts). MEASURED by a scratch read of the whole nights of seeds 2, 3 and 1987,
+  not stopping at the first, on a scratch merge of 2f01aeff with the join's 1a2f2a5c (693b0594), before and after
+  the change: seed 2 e2a102439332e890 both (67,059 ticks, 385 lines begun, none differs); seed 3 661d1469c24b88b1
+  both (96,524; 524; none); seed 1987 17f7f3c7b2c59215 both (113,921; 658; none). The pinned chains do not move.
+- CORRECTED: the report of 3:51 AM said seed 2's chain moved to 3908ea50de4f0f16 with the change. That reading was
+  on agent/shop-unit alone with no reading before the change on the same tree. MEASURED now on 2f01aeff alone,
+  before and after: 3908ea50de4f0f16, 7d9f3c93f6967826, 55e2397091923303 both times. The pin does not hold on this
+  branch alone, with or without the change; the change moves nothing.
+- The keys-kept row on the same merge, before: lines from 1,865 on end 3,331 G4.21, 3,543 B12.m01 B12.04 (the
+  player's dollars 40); after: 3,331 G4.21, 3,543 B12.m05 B12.19; night_ended 3,643 before, 3,699 after; 13 of 13
+  each way with its own pinned tick.
+- (2), read only: B12.m01 is level 2 and so are the moments on a buy (G1.m01, G2.m05, G3.m01, G3.m12, G3.m16,
+  G4.m13). Within a level the engine takes the moments in the order set off (src/talk/engine.ts, goesFirst), and
+  rule 1's stale drop is asked of levels 3 and 4 only (line 1335), so a waiting line on a buy is neither dropped
+  nor passed. Nothing built.
+
+## 4:38 AM MT, Dec 6: B1439 (8), (9) read; the proof on 4df7c1f7 partly read; (2) first numbers, held local
+
+Free disk 2,681 MB. Heads' hash drawn from: 75462fa5 (scratch 3b37028f, never pushed); no picture pushed this stretch.
+
+- The proof of fc2833d2 on 4df7c1f7 (fc2833d2 + the table's 0e2b90f1 + the join's 1a2f2a5c), MEASURED so far: tsc 0;
+  the three whole-night files 23 of 23, 0 failed, 0 skipped (167.18 s). Talk, the shop's files, the others, the ten
+  nights and the 13 nights are running. Not pushed until they are read.
+- (9): the lamp-on rough case is being drawn twice more each way (own, off, own, off), beside film's first case, two
+  render processes. Film's first case has run 16 minutes beside the test chain and is not done.
+- (2), built on a local branch only (after the still shape by B1439, 8; nothing pushed): B12.m01's row carries the
+  engine's own `ahead`. MEASURED in the three rows of tests/shop.heldback.test.ts that play the keys: lines from
+  1,865 before: 1,883 G3.17; 2,043 G1.01; ... after: 1,883 G3.17; 2,043 B12.04; 2,188 B12.05; 2,484 B12.06;
+  2,653 B12.07; 2,737 B12.08; 2,845 G1.01; ... The first difference in each of the three rows is the line begun on
+  2,043 (G1.01 before, B12.04 after); nothing before it differs. B12.05 is begun 323 ticks after the player is out
+  (1,865): G3.17 is begun on 1,883 and B12.04 lasts 145 ticks. On a talk alone with four buys waiting: 345 ticks.
+  Both are over 300: to be sent to the lead; nothing is built on the hold time.
+- The rows' pinned ticks that move with it: row A night_ended 3,315 to 4,117; the keys kept 3,699 to 4,501; the keys
+  lost: keys_lost 6,560 to 6,387, night_ended 6,971 to 6,798, the giving back 6,680 to 6,507. In the keys-lost row
+  the keys are staked on 1,866 and B12.04 and B12.05 are begun after it (2,043, 2,188).
+
+## 4:51 AM MT, Dec 6: the proof on 4df7c1f7 read at 5 failed; the mend afa34036 (local); the pixel is the draw's
+
+Free disk 2667 MB. Heads' hash drawn from: 75462fa5 (scratch 3b37028f, never pushed); no picture pushed this stretch.
+
+- MEASURED on 4df7c1f7 (fc2833d2 + the table's 0e2b90f1 + the join's 1a2f2a5c): tsc 0; the three 23 of 23
+  (167.18 s); talk 11 files 166 of 166 (438.30 s); the shop's 50 files 590 of 595 (325.76 s), 0 skipped, 0 expected
+  failures. fc2833d2 is NOT pushed. The five that fail are rows written before the take-off, each a full room with
+  an order that has no room, where Sal now takes a thing off after 600 ticks:
+  shop.cap: a wait through the game's own spend (7 things where 8 are pinned); the guard, an order not paid for (the
+  camera taking_payment on 3,946); the guard, an order paid for (the reach on 4,062 where 4,410 is pinned);
+  shop.guard: the still-head night of seed 1 (0 orders dropped by the guard); shop.heldback: the keys lost with a
+  price held (the third darts handed over, night_ended 6,971 with 0 dollars and nothing given back).
+- The mend, local afa34036 over fc2833d2 (tests only): each of the five rows is read on a table that gives no thing
+  (the engine's mayTakeOff answers false for every thing), every pinned number as it was. MEASURED on c333fdf0
+  (fc2833d2 + 0e2b90f1) with it: shop.cap 10 of 10, shop.heldback 13 of 13, shop.guard 2 of 2 (60.37 s, 20 orders
+  dropped by the guard). Rows for the five cases on the table's own answer are owed. The whole read on
+  00231fb3 (afa34036 + 0e2b90f1 + 1a2f2a5c) and b84a832c (+ the heads' 75462fa5) is queued behind the ten nights.
+- (9) MEASURED: rough, lamp on, the seat's still drawn five times on 3b37028f: (254, 677) reads 133,111,93 (own,
+  first draw), 120,95,78 (own, second), 133,111,93 (own, third), 120,95,78 (off, first), 133,111,93 (off, second).
+  Each setting gives both values; every other pixel of the five is the same. The pixel is the draw's and not the
+  shape's; named to the light's builder with both values. On the things alone: 0 px on rough, lamp on and lamp out.
+  Film's first case has run 30 minutes and is not done.
