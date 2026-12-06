@@ -46,7 +46,7 @@ import { clockNumbers } from "../../core/config";
 import { TABLE, type Flat } from "./layout";
 import { hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, footprintOf, gapBetween, type Blocker } from "./landing";
-import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, footprintHolds, groundAt, halfOf, isFlat, layAt, letFly, pileAt, stepAlone, wake } from "./things";
+import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, footprintHolds, groundAt, halfOf, isFlat, layAt, letFly, pileAt, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -133,7 +133,8 @@ const standingOf = (list: readonly Thing[], t: Thing, piles = false): Standing[]
   const out: Standing[] = [];
   for (const g of list) {
     if (!g || g === t || g.id === t.id || !hasKind(g.kind)) continue;
-    if (g.heldBy !== null || g.where !== "table" || g.data?.path) continue;
+    // On no way; but a thing Sal has touched to take off stands until he lifts it (things.ts, standsYet; B1428, 2 e).
+    if (!standsYet(g)) continue;
     if (Math.hypot(g.p[0], g.p[2]) > TABLE.radius + 0.2) continue;
     const top = g.p[1] + halfOf(g);
     if (isFlat(g)) {
@@ -180,7 +181,7 @@ const fliesClear = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonl
   // turned and as it will lie; and it keeps off the standing things by the wider of the two.
   const flat = isFlat(t);
   const lying = flat
-    ? things.list.filter((g) => g && g !== t && hasKind(g.kind) && isFlat(g) && g.heldBy === null && g.where === "table" && !g.data?.path).map((g) => ({ r: reachOf(g), g, poly: footprintOf(g), top: g.p[1] + halfOf(g) }))
+    ? things.list.filter((g) => g && g !== t && hasKind(g.kind) && isFlat(g) && standsYet(g)).map((g) => ({ r: reachOf(g), g, poly: footprintOf(g), top: g.p[1] + halfOf(g) }))
     : [];
   const laid = (): Thing => ghostAt(copy, [copy.p[0], copy.p[2]], qLying(yawOf(copy.q)));
   const clear = (atRest = false): boolean => {
@@ -916,7 +917,7 @@ export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false
   // A thing that lies on it holds it where it is.
   const top = t.p[1] + halfOf(t);
   for (const g of list) {
-    if (!g || g === t || !hasKind(g.kind) || g.where !== "table" || g.heldBy !== null || g.data?.path) continue;
+    if (!g || g === t || !hasKind(g.kind) || !standsYet(g)) continue;
     const under = g.p[1] - halfOf(g);
     if (under < top - 1e-4 || under > top + 1e-3) continue;
     if (footprintHolds(t, g.p[0], g.p[2])) return stay(g.id);

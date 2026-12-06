@@ -110,6 +110,14 @@ export const halfOf = (t: Thing): number => {
 export const radiusOf = (t: Thing): number => plainRadius(kindOf(t.kind));
 export const undersideOf = (t: Thing): number => t.p[1] - halfOf(t);
 /** A thing the solver moves: not held, not with a man, not put away, not on a computed path. */
+/**
+ * Does `g` stand or lie on the table for what comes down around it? In no hand, on the table, and on no way,
+ * or on the one way that has not begun: a thing Sal has touched to take off (takeoff.ts, `data.takeSince`) is
+ * his from the touch and is on its way by name, but until it is lifted it stands where it stood, and what is
+ * let go over it finds it there (the lead's B1428, 2 e, Dec 6, 2026: "A thing that lands on it in those ticks
+ * rests on it until it leaves and then comes down by the table's own rule"). Lifted, it is in the air.
+ */
+export const standsYet = (g: Thing): boolean => g.where === "table" && g.heldBy === null && (!g.data?.path || typeof g.data.takeSince === "number");
 export const isFree = (t: Thing): boolean =>
   Boolean(t && hasKind(t.kind) && t.heldBy === null && (t.where === "table" || t.where === "floor" || t.where === "air") && !t.data?.path);
 
@@ -192,7 +200,8 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
     if (dz > FAR || dz < -FAR) continue;
     if (g.p[1] > y) continue;
     // A flat thing that lies on something holds up what lies on it, moving or not; one in the air holds up nothing.
-    if (g.heldBy !== null || g.data?.path || (g.where !== "table" && g.where !== "floor")) continue;
+    // (A thing Sal has touched and not yet lifted lies there still: `standsYet`.)
+    if (g.heldBy !== null || (g.data?.path && !standsYet(g)) || (g.where !== "table" && g.where !== "floor")) continue;
     // Its kind is looked up once here (isFlat and kindOf each ask again): this loop runs for every card of a
     // pile against every card under it, on every tick something near the pile moves.
     const kind = hasKind(g.kind) ? KINDS[g.kind] : undefined;
@@ -629,7 +638,7 @@ const clearAt = (list: readonly Thing[], t: Thing, kind: Kind, card: Thing, x: n
   if (t === card) {
     for (let i = 0; i < list.length; i++) {
       const g = list[i];
-      if (!g || g === t || !hasKind(g.kind) || !lies(g)) continue;
+      if (!g || g === t || !hasKind(g.kind) || !standsYet(g)) continue;
       const dx = g.p[0] - x;
       const dz = g.p[2] - z;
       if (dx > 0.3 || dx < -0.3 || dz > 0.3 || dz < -0.3) continue;
