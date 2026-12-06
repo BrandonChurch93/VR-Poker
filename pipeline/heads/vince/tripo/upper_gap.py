@@ -15,6 +15,7 @@ between are THE BAND, counted by kind. Printed as one line of json:
   - the same for each third of the row's width in the picture (picture's left, middle, right; picture-right is his left);
   - how far before the row's front the lip's rim stands on the head, where the band is tallest (upper_rim.py's read at
     the column of the head that px shows).
+Then the lower row: its px, its columns, its height in its middle, against the opening's tallest column and its columns.
 No light stands in this read: what is dark in the game's picture and what is not, it cannot say. It says which part of
 the head each px of the band is.
 """
@@ -62,6 +63,16 @@ if rows:
     w = max(rows, key=lambda r: r["band"]); P = mr.posed(mr.load(glb), json.load(open(faces))[face]["shapes"]) * 1e3
     xm = float(P[allT[w["topTri"]][allT[w["topTri"]] < n], 0].mean()) if (allT[w["topTri"]] < n).any() else None
     res["whereTheBandIsTallest"] = {"pxColumn": w["x"], "bandPx": w["band"], "kinds": w["kinds"], "acrossTheHeadMm": round(xm, 1) if xm is not None else None}
+# the lower row in the opening (lead's B1633 (4): "one white tooth-like piece standing alone ... and no other lower teeth"):
+# its px, the columns it stands in, its height there, against the opening (upper teeth, gums, hollow, tongue, lower teeth)
+opn = up | KIND["gums"] | KIND["hollow"] | KIND["tongue"] | KIND["lowerTeeth"]; oc = opn.sum(0); lt = KIND["lowerTeeth"].sum(0); lc = np.where(lt > 0)[0]
+res["lowerRow"] = {"px": int(lt.sum()), "pxColumns": int(len(lc)), "openingsTallestPx": int(oc.max()), "openingsPxColumns": int((oc > 0).sum()),
+                   "openingCutAtThePicturesEdge": bool(oc[0] > 0 or oc[-1] > 0)}
+if len(lc):
+    res["lowerRow"].update({"fromPxColumn": int(lc.min()), "toPxColumn": int(lc.max()), "middleHeightPx": float(np.median(lt[lc])), "tallestPx": int(lt.max()),
+                            "middleHeightOverTheOpeningsTallest": round(float(np.median(lt[lc])) / max(1, int(oc.max())), 3),
+                            "columnsOverTheOpenings": round(len(lc) / max(1, int((oc > 0).sum())), 3),
+                            "columnsWithoutTeethBetweenItsEnds": int((lt[lc.min():lc.max() + 1] == 0).sum())})
 print(json.dumps(res))
 if png:
     from PIL import Image
