@@ -8,6 +8,7 @@ import { SEAT, worldWith } from "./faces.helpers";
 import {
   deformMesh,
   loadHeadPictureReader,
+  measureBrowRidgeMeans,
   OPENING_SHAPE_BAR,
   SPLIT_GIVE_OR_TAKE,
 } from "./faces.sheet-reader";
@@ -58,50 +59,6 @@ const smileShapes = (man: ManName): Record<string, number> => {
     stepped: false,
     body: { puff: 0, smile: 1, brow: 0 },
   }).shapes;
-};
-
-const measureBrowRidgeMeans = (reader: ReturnType<typeof loadHeadPictureReader>, pos: Float32Array) => {
-  const h = reader.head;
-  const part = h.part;
-  const eyeCenter = (e: { base: Float32Array }) => {
-    let sx = 0, sy = 0, sz = 0;
-    const n = e.base.length / 3;
-    for (let i = 0; i < e.base.length; i += 3) {
-      sx += e.base[i]!;
-      sy += e.base[i + 1]!;
-      sz += e.base[i + 2]!;
-    }
-    return [sx / n, sy / n, sz / n] as const;
-  };
-  const eL = eyeCenter(reader.eyeL);
-  const eR = eyeCenter(reader.eyeR);
-  const iodM = reader.iodMm / 1000;
-  const readSide = (side: "L" | "R") => {
-    const ec = side === "L" ? eL : eR;
-    const sign = side === "L" ? 1 : -1;
-    const idxs: number[] = [];
-    for (let i = 0; i < h.base.length / 3; i++) {
-      if (part && part[i] !== 0) continue;
-      const x = h.base[i * 3]!, y = h.base[i * 3 + 1]!, z = h.base[i * 3 + 2]!;
-      if (z > ec[2] - 0.01 && y > ec[1] + 0.012 && y < ec[1] + 0.040 && x * sign > 0.010 && x * sign < 0.068) {
-        idxs.push(i);
-      }
-    }
-    const xs = idxs.map((i) => Math.abs(h.base[i * 3]!));
-    const xMin = Math.min(...xs);
-    const span = Math.max(1e-6, Math.max(...xs) - xMin);
-    const thirds: [number[], number[], number[]] = [[], [], []];
-    for (const i of idxs) {
-      const t = (Math.abs(h.base[i * 3]!) - xMin) / span;
-      thirds[t < 1 / 3 ? 0 : t < 2 / 3 ? 1 : 2].push(i);
-    }
-    const meanDy = (arr: number[]) => arr.reduce((s, i) => s + (pos[i * 3 + 1]! - h.base[i * 3 + 1]!), 0) / ((arr.length || 1) * iodM);
-    const inner = meanDy(thirds[0]);
-    const mid = meanDy(thirds[1]);
-    const outer = meanDy(thirds[2]);
-    return { inner, mid, outer, mean: (inner + mid + outer) / 3 };
-  };
-  return { L: readSide("L"), R: readSide("R") };
 };
 
 const measureTier = (man: ManName, tier: "film" | "rough", shapes: Record<string, number>) => {
