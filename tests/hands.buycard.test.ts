@@ -15,8 +15,9 @@
 //   - FROM HIS EYES (the world's head): a point of the card's face is hidden when the straight line from the eye
 //     to it passes through the hand's solid. FROM ABOVE: a point is under the hand when the upright line through
 //     it does.
-// The bar: on no tick on which the right hand rests is any point of the card's face hidden from his eyes by it, or
-// under it. The left hand is read and printed too.
+// The bar (the lead's B1865, 3, Dec 6, 2026: "the reading that binds is from the player's eyes. Bar: at rest, both
+// hands, the four seeds, 0 of the card's 1014 face points hidden"): on no tick on which a hand rests is any point
+// of the card's face hidden from his eyes by it, or under it. Both hands.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import type { HandSide, Vec3 } from "../src/core/world";
@@ -92,9 +93,9 @@ const solidOf = (joints: number[]): Rod[] => {
   return rods;
 };
 
-describe("the buy card does not lie under his resting right hand (the lead's B1722, 3)", () => {
+describe("the buy card is not hidden by his resting hands (the lead's B1722, 3; B1865, 3)", () => {
   it(
-    "at every tick of hand.whole on seeds 1987, 2, 5 and 9 on which the right hand rests and the house card lies on the table, no point of the card's face is hidden from his eyes by the hand, or under it",
+    "at every tick of hand.whole on seeds 1987, 2, 5 and 9 on which a hand rests and the house card lies on the table, no point of the card's face is hidden from his eyes by that hand, or under it",
     { timeout: 600_000 },
     async () => {
       const read = await readTheList();
@@ -210,24 +211,27 @@ describe("the buy card does not lie under his resting right hand (the lead's B17
             `[buycard] seed ${seed}: the ${side} hand rests on ${r.rests} ticks while the card lies on the table (${lies} of ${TICKS}); hides some of the card's face from his eyes on ${r.hidTicks} of them, at the most ${r.hidMost} of ${r.points} points (${r.points > 0 ? ((100 * r.hidMost) / r.points).toFixed(1) : "0"}%); stands over it on ${r.underTicks}, at the most ${r.underMost} points${r.first > 0 ? `; ticks ${r.first} to ${r.last}` : ""}; ${r.at}`,
           );
         }
-        expect
-          .soft(
-            rows.right.rests,
-            `seed ${seed}: ticks on which the right hand rests while the card lies on the table (the row reads something)`,
-          )
-          .toBeGreaterThan(0);
-        expect
-          .soft(
-            rows.right.hidTicks,
-            `seed ${seed}: ticks on which the resting right hand hides some of the house card's face from his eyes (at the most ${rows.right.hidMost} of ${rows.right.points} points)`,
-          )
-          .toBe(0);
-        expect
-          .soft(
-            rows.right.underTicks,
-            `seed ${seed}: ticks on which the resting right hand stands over the house card, seen from above`,
-          )
-          .toBe(0);
+        for (const side of SIDES) {
+          const r = rows[side];
+          expect
+            .soft(
+              r.rests,
+              `seed ${seed}: ticks on which the ${side} hand rests while the card lies on the table (the row reads something)`,
+            )
+            .toBeGreaterThan(0);
+          expect
+            .soft(
+              r.hidTicks,
+              `seed ${seed}: ticks on which the resting ${side} hand hides some of the house card's face from his eyes (at the most ${r.hidMost} of ${r.points} points)`,
+            )
+            .toBe(0);
+          expect
+            .soft(
+              r.underTicks,
+              `seed ${seed}: ticks on which the resting ${side} hand stands over the house card, seen from above`,
+            )
+            .toBe(0);
+        }
       }
     },
   );
