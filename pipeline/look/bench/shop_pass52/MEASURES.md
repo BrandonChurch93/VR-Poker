@@ -2263,3 +2263,26 @@ STATED by the hands' builder: a moved restPose changes the length of every reach
 - The three whole-night files on scratch 6de7af1c (326d96f2 + the row): 23 of 23. The hands' files that name the
   card, tests/copy* and tests/talk* there: running as this is written.
 - Disk 5,043 MB free.
+
+## 1:32 PM MT, Dec 6 — the move to [0.010, 0.29] read wider; the print's row written (not pushed, waits on the table's commit)
+
+- With the move, on scratch 6de7af1c (659be97c + the two numbers + the shop's row read again; clean):
+  the three whole-night files 23 of 23, 129.39 s; tests/talk* 167 of 168, 291.14 s (the one: seed 3's standing pin
+  in tests/talk.siren, 96,388 against 96,524, the same as without the move); sixteen files that name the card
+  outside the shop's and the table's (hands.house-card, mouse-reach-two, xr-switch, mouse-reach, knock-or-take,
+  vr-and-perf, tier-switch, twohand, mouse-press, clearance-and-parity, capture.focus, engine.mousecards,
+  ui.ranking.held, copy.credits, copy.note, copy.seated): 136 of 139, 444.57 s.
+- The three that fail there fail on 659be97c WITHOUT the move as well (the two files alone: 19 of 22, 440.68 s):
+  tests/hands.mouse-reach "each of his own things is taken by the hand nearer it, and no wrist goes past the bound
+  (the bound's flag on: false)" and "the last stroke (B1319, 2 c and d)"; tests/hands.mouse-reach-two "a carry
+  across the other hand (the lead's B1382, 7)". Their numbers: keys 190.07 mm from the table's answer and the stack
+  11.00 mm from the pointer's place, the same with and without the move; the house card's row reads grasp left
+  0.603 m, right 0.574 m, farthest wrist 0.7641 m without the move and 0.589, 0.584, 0.7664 with it (bound 0.71).
+- The print's row (tests/shop.card-rest, fifth row; by arithmetic on the place and the type as drawn, the measure of
+  tests/ui.ranking-card: px of a 1280 x 720 picture through a 70 degree lens): the least type on the lying card is
+  a struck price's, 3.37 px across and 1.97 px up at [0.010, 0.29]; 3.31 and 1.97 at [0.055, 0.29]; a tag's type
+  2.34 px up, a price's 2.24 px up; the most one print lost by the move 0.79 in 100 across (first tab, tile 4),
+  0.51 in 100 up (third tab, tile 4). The row holds: least within 1 in 1,000 of before; no print lost over 1 in 100.
+- On scratch 3a62cdf2 (6de7af1c + that row; clean): tsc 0; the shop's 55 files 651 of 651, no expected failure,
+  249.68 s.
+- Disk 5,041 MB free.
