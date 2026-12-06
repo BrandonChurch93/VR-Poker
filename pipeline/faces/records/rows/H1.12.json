@@ -338,10 +338,10 @@
  "wordless": [
   {
    "sound": "sound",
-   "size": 0.75,
+   "size": 0.607,
    "from": 1,
-   "to": 69,
-   "pulses": 5
+   "to": 55,
+   "pulses": 4
   }
  ],
  "leanedOn": [
