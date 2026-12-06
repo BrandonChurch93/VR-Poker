@@ -1912,6 +1912,12 @@ for name, Hd in (("film", film), ("rough", rough)):
     _ts = Hd["tri"][~cap_]; _mix = _tube[_ts].any(1) & ~_und[_ts].all(1)
     _first = np.zeros(len(Y), bool); _first[_ts[_mix][_tube[_ts[_mix]]]] = True
     Y[on_col[_first[on_col]]] = new1_[_first[on_col]]
+    # and no lower than the straight way over the rim needs from each point of the cut's edge a triangle ties it to
+    # (lead's B1350 (3)); points doubled at one place rise together
+    _up, _uy = neck_column.over_the_rim(Y, _ts[_mix], _first, BODY_NECK, NCOL); _rose = np.zeros(0)
+    if len(_up):
+        _, _pl = np.unique(np.round(Y, 6), axis=0, return_inverse=True); _pl = _pl.ravel(); _to = np.full(_pl.max() + 1, -np.inf); np.maximum.at(_to, _pl[_up], _uy)
+        _same = np.where(np.isfinite(_to[_pl]) & _first)[0]; _rose = _to[_pl[_same]] - Y[_same, 1]; Y[_same, 1] = _to[_pl[_same]]
     Hd["tri"] = Hd["tri"][~cap_]
     # where the column has no way into the collar its points stay on the cut's edge: their triangles of no area go too
     _t = Hd["tri"]; _oc = np.zeros(len(Y), bool); _oc[on_col] = True
@@ -1932,7 +1938,7 @@ for name, Hd in (("film", film), ("rough", rough)):
     Hd["keepN"] = _first.copy()
     left_ = np.setdiff1d(np.where(capp_)[0], np.unique(Hd["tri"])); Y[left_] = col_P[-1].mean(0)   # the cap's own points, no triangle's now
     rec["column"] = {"pointsCarriedToTheNewColumn": int(len(on_col)), "movedMmMost": round(float(np.linalg.norm(Y[on_col] - was_, axis=1).max()) * 1e3, 2), "lowestYMm": round(float(Y[on_col][:, 1].min()) * 1e3, 2),
-                     "capTrianglesTakenOut": int(cap_.sum()), "capPointsLeftWithNoTriangle": int(len(left_)), "columnTrianglesOfNoAreaTakenOut": int(flat_.sum()), "columnPointsOnTheCrossingPlaces": int(_first.sum()), "columnTrianglesWrittenWoundBothWays": int(Hd["twinned"].sum()), "columnTrianglesThroughTheCollarsWall": int(thru_.sum())}
+                     "capTrianglesTakenOut": int(cap_.sum()), "capPointsLeftWithNoTriangle": int(len(left_)), "columnTrianglesOfNoAreaTakenOut": int(flat_.sum()), "columnPointsOnTheCrossingPlaces": int(_first.sum()), "firstRingPointsLiftedOverTheRim": int(len(_rose)), "liftedMmMost": round(float(_rose.max()) * 1e3, 2) if len(_rose) else 0.0, "columnTrianglesWrittenWoundBothWays": int(Hd["twinned"].sum()), "columnTrianglesThroughTheCollarsWall": int(thru_.sum())}
     lap(f"{name} column: " + json.dumps(rec["column"]))
     if CACHE:
         np.savez(os.path.join(CACHE, f"laid_{name}.npz"), X=Hd["X"], Y=Y, tri=Hd["tri"], part=Hd["part"], st=Hd["st"], P=Hd["P"])

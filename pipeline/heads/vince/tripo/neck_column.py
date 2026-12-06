@@ -183,3 +183,31 @@ def through_wall(tris, body, n=14, give=0.0):
             hit |= (p[:, 1] < B.by_angle(B.top_hi, th) + give) & (r > B.by_angle_level(B.w_least, B.wl, th, p[:, 1]) - give) & (r < B.by_angle_level(B.w_most, B.wl, th, p[:, 1]) + give)
     return hit
 
+
+
+def over_the_rim(Y, tris, first, body, cfg):
+    """the first ring's points lifted so far that the straight way from every point of the cut's edge a triangle ties
+    them to passes `rimOverM` over the collar's top edge at the wall's outer face (B1350 (3)).
+
+    column() sets a line's crossing place by that line's own place of the cut. A point of the first ring sits on the
+    crossing place of the line it is nearest, and a triangle may tie it to a point of the cut's edge a ring's step
+    further round, which stands lower and outside the wall (MEASURED on rough, at the jaw's right corner: an edge
+    point 1.7 mm under the top edge and outside the wall tied to a crossing place 2.7 mm over it, level with ITS line's
+    cut: the straight way between them passed through the wall 0.5 mm under its rim with the head turned 30 degrees
+    to his left). The height is column()'s own rule, read from the edge point to the first ring's point, and held at
+    `crossMostOverTopM` over the top edge like it. No point of the cut's edge moves.
+    Returns the points lifted and their new heights."""
+    B = Body(body); ax = B.ax
+    q = np.concatenate([np.repeat(t[first[t]], (~first[t]).sum()) for t in tris] or [np.zeros(0, int)]).astype(int)
+    p = np.concatenate([np.tile(t[~first[t]], first[t].sum()) for t in tris] or [np.zeros(0, int)]).astype(int)
+    if not len(q):
+        return q, np.zeros(0)
+    dp = np.c_[Y[p, 0] - ax[0], Y[p, 2] - ax[1]]; rp = np.linalg.norm(dp, axis=1); th = np.degrees(np.arctan2(dp[:, 0], dp[:, 1])); yp = Y[p, 1]
+    rq = np.hypot(Y[q, 0] - ax[0], Y[q, 2] - ax[1])
+    top_hi = B.by_angle(B.top_hi, th); rim = top_hi + cfg["rimOverM"]
+    rc = B.by_angle_level(B.w_least, B.wl, th, top_hi) - cfg["wallClearM"]; w_out = B.by_angle_level(B.w_most, B.wl, th, top_hi)
+    out = (yp < rim) & (rp > rc) & (rq < rp)                               # an edge point under the rim's line and not inside the wall's line
+    need = np.minimum(yp + (rim - yp) * (rp - rq) / np.maximum(rp - w_out - cfg["crossClearM"], 1e-4), top_hi + cfg["crossMostOverTopM"])
+    y = Y[:, 1].copy(); np.maximum.at(y, q[out], need[out])
+    up = np.where(y > Y[:, 1] + 1e-9)[0]
+    return up, y[up]
