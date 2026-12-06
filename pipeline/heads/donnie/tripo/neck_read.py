@@ -123,7 +123,7 @@ def teeth(v, brk=8.0):
 
 def main():
     a = sys.argv[1:]; opt = {}
-    for k in ('--line-from', '--own', '--box', '--poses', '--maps'):
+    for k in ('--line-from', '--own', '--box', '--poses', '--maps', '--trace'):
         if k in a: i = a.index(k); opt[k] = a[i + 1]; del a[i:i + 2]
     dump, base, glb, tier, out = a
     own = int(opt.get('--own', 18675 if tier == 'film' else 7241)); box = tuple(int(v) for v in opt.get('--box', '470,400,730,640').split(','))
@@ -172,10 +172,10 @@ def main():
         hm = (ib >= 0); hm[hm] = ishead[ib[hm]]
         right = np.array([np.nonzero(hm[y])[0].max() if hm[y].any() else np.nan for y in range(shp[0])]); left = np.array([np.nonzero(hm[y])[0].min() if hm[y].any() else np.nan for y in range(shp[0])])
         right[right >= shp[1] - 1] = np.nan; left[left <= 0] = np.nan
-        # the outline counts only where nothing of the man stands beside it (his collar or shoulder in front of the neck is not the head's outline)
+        # the outline counts where nothing of the man stands IN FRONT beside it (his collar or shoulder before the neck is not the head's outline; his shirt behind the neck is)
         for y in range(shp[0]):
-            if np.isfinite(right[y]) and ib[y, int(right[y]) + 1] >= 0: right[y] = np.nan
-            if np.isfinite(left[y]) and ib[y, int(left[y]) - 1] >= 0: left[y] = np.nan
+            if np.isfinite(right[y]) and ib[y, int(right[y]) + 1] >= 0 and zb[y, int(right[y]) + 1] < zb[y, int(right[y])]: right[y] = np.nan
+            if np.isfinite(left[y]) and ib[y, int(left[y]) - 1] >= 0 and zb[y, int(left[y]) - 1] < zb[y, int(left[y])]: left[y] = np.nan
         tr_, tl_ = teeth(right), teeth(left)
         sdm = np.full(shp, np.nan); sdm[ys, xs] = sd
         line = np.array([np.nonzero((sdm[:-1, x] > 0) & (sdm[1:, x] <= 0))[0].min() if ((sdm[:-1, x] > 0) & (sdm[1:, x] <= 0)).any() else np.nan for x in range(shp[1])]); tn = teeth(line)   # the first row, from above, where paint turns to fill
@@ -183,6 +183,16 @@ def main():
             i = int(np.argmax(tt)); return dict(px=round(float(tt[i]), 2), at=int(i + axis0), over1px=int((tt > 1).sum()))
         r.update(outlineAtTheViewersRight=dict(rows=int(np.isfinite(right).sum()), mostTooth=worst(tr_, y0)), outlineAtTheViewersLeft=dict(rows=int(np.isfinite(left).sum()), mostTooth=worst(tl_, y0)),
                  theLine=dict(columns=int(np.isfinite(line).sum()), mostTooth=worst(tn, x0)))
+        if '--trace' in opt:                                     # every row's outline and every column's line with its tooth, and the rest place of the skin beside it
+            rp = np.full(shp + (3,), np.nan); rp[ys, xs] = rest; tr = dict(outlineLeft=[], line=[])
+            for y in range(shp[0]):
+                if np.isfinite(left[y]):
+                    q = rp[y, int(left[y]):int(left[y]) + 3].reshape(-1, 3); q = q[np.isfinite(q[:, 0])]
+                    tr['outlineLeft'].append([y + y0, int(left[y]) + x0, round(float(tl_[y]), 2)] + ([round(float(v), 1) for v in q[0]] if len(q) else []))
+            for x in range(shp[1]):
+                if np.isfinite(line[x]):
+                    q = rp[int(line[x]), x]; tr['line'].append([x + x0, int(line[x]) + y0, round(float(tn[x]), 2)] + ([round(float(v), 1) for v in q] if np.isfinite(q[0]) else []))
+            json.dump(tr, open(opt['--trace'] + '.' + pose + '.json', 'w'))
         rows.append(r)
         if maps:
             M = (still * 0.45).astype(np.uint8); mm = np.zeros(shp + (3,), np.uint8); has = np.zeros(shp, bool)
