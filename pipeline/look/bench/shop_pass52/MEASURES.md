@@ -1833,3 +1833,25 @@ Free disk 2643 MB. Heads' hash drawn from: no picture drawn in this stretch; the
 - The read runs on 7b2faa9f = b3b9472f + next12 1448b445 + seed 3's pin, then tsc, the three and the take-off files on e04fce36 = that + the heads' eb3f11d8.
 - STATED by the lead (B1537): the 11 orders stay NOT MET until the plate says NO MONEY for 180 ticks on buy.short (3) and G1.m02 answers again after 3,600 ticks if the moments' reader knows such a form (4); order: the played row, (3), (4), Step B.
 - UNKNOWN: the read's numbers; which forms of repeat the moments' reader knows.
+
+## 7:27 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+- Free disk: 1431 MB (MEASURED, df).
+- Heads: no picture and no number of this section is drawn from a head; the reads below merge the heads' eb3f11d8 (merge 21).
+- CORRECTION of the notes of 7:14 AM: they name a local commit b3b9472f for the played row of B1521 (4). That commit no
+  longer stands. It was remade twice before any push: my script had cut seven comment lines of the test file, and the
+  second form had a type slip (`string | null`) that tsc refused. The row is local commit
+  f400174b569db27f340d8adad47a2cb7f29b9ba0 (test only, tests/shop.takeoff-table.test.ts, row (6)). NOT PUSHED.
+- Its read, RUNNING since 14:17:03 UTC on scratch merge e2c475eab43017f1a8cbe6a02812304549021399 (f400174b + the join's
+  next12 1448b445 + seed 3's pin patch): MEASURED so far tsc 0; the three whole-night files exit 0 (14:17:06 to
+  14:19:19 UTC); tests/talk* exit 0 (to 14:25:11 UTC). The shop's files, the men's three files and the read on the
+  merge with the heads' eb3f11d8 (5a9bbcbb45eaf9c558f1ab0888caa607939e494f) are UNKNOWN until they end.
+- B1537 (3), the plate's NO MONEY: local commit 1c20e30c2a21675845dd85e04c3ded42aab0b96e over f400174b. MEASURED on the
+  dev tree only: tests/shop.nomoney.test.ts 11 of 11 in 53.55 s; guard + card-layout + cap 24 of 24 in 86.96 s; tsc 0.
+  Its whole read on the merge is NOT RUN YET (it goes after the row's read ends). NOT PUSHED. One edit outside the
+  shop's files: src/core/world.ts, two lines (taken by B1549 (3)).
+- B1537 (4): the reader's lines were sent 7:22 AM; B1549 (3) rules G1.02 becomes plain, made by the sound's owner in
+  script/. I changed nothing in script/ or src/talk/. Mine after his commit: the rows for the ear, and one line on
+  whether a moment landing right away at level 2 is held back while Sal says another line (UNKNOWN now).
+- Step B (the sheet for the labels and the die): being written on a local branch, nothing run, nothing measured.
+- The 11 unserved orders stay NOT MET.
