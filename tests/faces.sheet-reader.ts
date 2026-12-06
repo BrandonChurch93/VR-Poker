@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import * as THREE from "three";
 
 // B1252: Single canonical picture-reader for eye opening, opening shape, lid split, and mouth rows.
 // Eye opening (B1252 (1)): straight from the front (+Z -> -Z orthographic z-buffer), eyes looking at
@@ -103,30 +104,57 @@ export const readHeadGlb = (filePath: string): Map<string, GlbMesh> => {
     return out;
   };
 
-  const nodes: Array<{ name?: string; mesh?: number; children?: number[]; translation?: number[] }> = gltf.nodes ?? [];
+  const nodes: Array<{
+    name?: string;
+    mesh?: number;
+    children?: number[];
+    matrix?: number[];
+    translation?: [number, number, number];
+    rotation?: [number, number, number, number];
+    scale?: [number, number, number];
+  }> = gltf.nodes ?? [];
   const parent = new Map<number, number>();
   for (let i = 0; i < nodes.length; i++) {
     for (const ch of nodes[i]!.children ?? []) parent.set(ch, i);
   }
-  const worldT = (ni: number): [number, number, number] => {
-    let tx = 0, ty = 0, tz = 0;
+  const localMat = (ni: number): THREE.Matrix4 => {
+    const nd = nodes[ni];
+    const m = new THREE.Matrix4();
+    if (!nd) return m;
+    if (nd.matrix && nd.matrix.length === 16) {
+      m.fromArray(nd.matrix);
+      return m;
+    }
+    const t = nd.translation ?? [0, 0, 0];
+    const r = nd.rotation ?? [0, 0, 0, 1];
+    const s = nd.scale ?? [1, 1, 1];
+    return m.compose(
+      new THREE.Vector3(t[0], t[1], t[2]),
+      new THREE.Quaternion(r[0], r[1], r[2], r[3]),
+      new THREE.Vector3(s[0], s[1], s[2]),
+    );
+  };
+  const worldMat = (ni: number): THREE.Matrix4 => {
+    const chain: number[] = [];
     let cur: number | undefined = ni;
     while (cur !== undefined) {
-      const tr = nodes[cur]?.translation;
-      if (tr) { tx += tr[0]!; ty += tr[1]!; tz += tr[2]!; }
+      chain.push(cur);
       cur = parent.get(cur);
     }
-    return [tx, ty, tz];
+    const out = new THREE.Matrix4();
+    for (let i = chain.length - 1; i >= 0; i--) out.multiply(localMat(chain[i]!));
+    return out;
   };
 
   const byName = new Map<string, GlbMesh>();
+  const tmpV = new THREE.Vector3();
   for (let ni = 0; ni < nodes.length; ni++) {
     const nd = nodes[ni]!;
     if (nd.mesh === undefined) continue;
     const m = gltf.meshes[nd.mesh];
     const nodeName: string = nd.name ?? m.name ?? "";
     const name: string = m.name ?? nd.name ?? "";
-    const [tx, ty, tz] = worldT(ni);
+    const wMat = worldMat(ni);
     const prims = m.primitives ?? [];
     const baseParts: Float32Array[] = [];
     const idxParts: Uint32Array[] = [];
@@ -137,9 +165,10 @@ export const readHeadGlb = (filePath: string): Map<string, GlbMesh> => {
     for (const prim of prims) {
       const pBase = readVec3(prim.attributes.POSITION);
       for (let i = 0; i < pBase.length; i += 3) {
-        pBase[i] = pBase[i]! + tx;
-        pBase[i + 1] = pBase[i + 1]! + ty;
-        pBase[i + 2] = pBase[i + 2]! + tz;
+        tmpV.set(pBase[i]!, pBase[i + 1]!, pBase[i + 2]!).applyMatrix4(wMat);
+        pBase[i] = tmpV.x;
+        pBase[i + 1] = tmpV.y;
+        pBase[i + 2] = tmpV.z;
       }
       const pIdx = prim.indices !== undefined ? readIndices(prim.indices) : new Uint32Array(0);
       const pPart = prim.attributes._PART !== undefined ? readScalar(prim.attributes._PART) : null;
@@ -176,7 +205,18 @@ export const readHeadGlb = (filePath: string): Map<string, GlbMesh> => {
       for (let pi = 0; pi < prims.length; pi++) {
         const posAcc = prims[pi]?.targets?.[ti]?.POSITION;
         if (posAcc !== undefined) {
-          merged.set(readVec3(posAcc), mOff);
+          const td = readVec3(posAcc);
+          const e = wMat.elements;
+          const m00 = e[0]!, m01 = e[4]!, m02 = e[8]!;
+          const m10 = e[1]!, m11 = e[5]!, m12 = e[9]!;
+          const m20 = e[2]!, m21 = e[6]!, m22 = e[10]!;
+          for (let i = 0; i < td.length; i += 3) {
+            const dx = td[i]!, dy = td[i + 1]!, dz = td[i + 2]!;
+            td[i] = m00 * dx + m01 * dy + m02 * dz;
+            td[i + 1] = m10 * dx + m11 * dy + m12 * dz;
+            td[i + 2] = m20 * dx + m21 * dy + m22 * dz;
+          }
+          merged.set(td, mOff);
           any = true;
         }
         mOff += baseParts[pi]!.length;

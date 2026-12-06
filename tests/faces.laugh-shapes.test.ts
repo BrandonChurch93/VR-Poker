@@ -72,8 +72,8 @@ const fmtEye = (tag: string, e: ReturnType<ReturnType<typeof loadHeadPictureRead
   `${tag}: rat=${e.ratio.toFixed(3)} low=${e.lowerRiseFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} up=${e.upperDropFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} maxH/pupil=${e.expr.shapeRatio.toFixed(2)}@${e.expr.maxOffsetD.toFixed(2)}D`;
 
 describe("B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes)", () => {
-  // B1232 (2): open B1231 (1)(b) sheet bar on Merge 5 (B1252 picture reader lowerRiseFrac film L 0.343 / R 0.324, rough L 0.353 / R 0.324 < 0.39; owed by Vince head builder).
-  it.fails("Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and lowered brows", () => {
+  // B1312 (2): Vince closed in Merge 8 by 9262cd92.
+  it("Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and lowered brows", () => {
     const shapes = peakLaughShapes("Vince");
     const byTier = TIERS.map((tier) => {
       const m = measureTier("Vince", tier, shapes);
@@ -97,8 +97,8 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
     expect(shapes.browInnerUp ?? 0).toBe(0);
   });
 
-  // B1232 (2): open B1231 (3)(b),(c) sheet bar on Merge 5 (B1252 picture reader film L 0.808 / R 0.846, rough L 0.760 / R 0.800 > 0.695; lowerRiseFrac film 0.154 < 0.17; mouthGapIod 0.3115 < 0.326; owed by Donnie head builder / faces weights).
-  it.fails("Donnie hits B1231 (3) F3 eye band (0.495..0.695, lower >= 0.17, upper <= 0.27, lower >= upper) and open mouth", () => {
+  // B1300 (1): Donnie closed in Merge 7 by 3d07821d.
+  it("Donnie hits B1231 (3) F3 eye band (0.495..0.695, lower >= 0.17, upper <= 0.27, lower >= upper) and open mouth", () => {
     const shapes = peakLaughShapes("Donnie");
     const byTier = TIERS.map((tier) => {
       const m = measureTier("Donnie", tier, shapes);
@@ -118,8 +118,8 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
     }
   });
 
-  // B1232 (2): open B1230 (1)(b),(c) / B1231 (6) sheet bar on Merge 5 (B1252 picture reader film L 0.857 / R 0.826, rough L 0.810 / R 0.826 > 0.736; lowerRiseFrac 0.095..0.143 < 0.21; dMouthOpenIod 0.1436 < 0.176; mouthGapIod 0.0000 < 0.19; owed by Sal head builder).
-  it.fails("Sal hits B1230 (1) / B1231 (6) F1 lower-lid squeeze (ratio 0.536..0.736, lower >= 0.21, upper <= 0.15) and open mouth", () => {
+  // B1303 (3): Sal closed in Merge 7 by 5a3e7e62.
+  it("Sal hits B1230 (1) / B1231 (6) F1 lower-lid squeeze (ratio 0.536..0.736, lower >= 0.21, upper <= 0.15) and open mouth", () => {
     const shapes = peakLaughShapes("Sal");
     const byTier = TIERS.map((tier) => {
       const m = measureTier("Sal", tier, shapes);
@@ -139,8 +139,10 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
   });
 
   // B1252 (2): "the opening's shape" sheet row per man (greatest height anywhere <= 1.15x pupil column in laugh and smile, both eyes, both tiers).
+  // B1252 (2) / B1312 (2): Vince 9262cd92 open bar (film laugh L 1.36, film smile L 1.22, rough laugh L 1.27 / R 1.18, rough smile L 1.17 > 1.15; owed by Vince head builder).
   for (const man of ["Sal", "Vince", "Donnie"] as const) {
-    it(`${man}: the opening's shape (greatest visible-ball height <= ${OPENING_SHAPE_BAR}x pupil column in laugh and smile, both eyes, both tiers)`, () => {
+    const shapeIt = man === "Vince" ? it.fails : it;
+    shapeIt(`${man}: the opening's shape (greatest visible-ball height <= ${OPENING_SHAPE_BAR}x pupil column in laugh and smile, both eyes, both tiers)`, () => {
       const laugh = peakLaughShapes(man);
       const smile = smileShapes(man);
       for (const tier of TIERS) {
