@@ -156,6 +156,32 @@ export const gapBetween = (a: Poly, b: Poly): number => {
   return least;
 };
 
+/**
+ * How deep two convex outlines that touch or overlap lie in one another: the least way one is moved for the
+ * two only to touch. Read along the normals of the edges of both, where the least way of two convex outlines
+ * lies. 0 when one of those normals parts them.
+ */
+export const depthBetween = (a: Poly, b: Poly): number => {
+  let least = Infinity;
+  for (const poly of [a, b]) {
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i];
+      const q = poly[(i + 1) % poly.length];
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (!(len > 0)) continue;
+      const nx = (q[1] - p[1]) / len;
+      const nz = -(q[0] - p[0]) / len;
+      let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+      for (const v of a) { const s = v[0] * nx + v[1] * nz; if (s < a0) a0 = s; if (s > a1) a1 = s; }
+      for (const v of b) { const s = v[0] * nx + v[1] * nz; if (s < b0) b0 = s; if (s > b1) b1 = s; }
+      const over = Math.min(a1 - b0, b1 - a0);
+      if (over <= 0) return 0;
+      if (over < least) least = over;
+    }
+  }
+  return Number.isFinite(least) ? least : 0;
+};
+
 /** A thing's outline seen from above, as it lies or stands now. */
 export const footprintOf = (t: Thing): Poly => {
   const kind = kindOf(t.kind);

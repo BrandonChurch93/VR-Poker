@@ -663,6 +663,24 @@ export const clearOfCard = (card: Thing, cx: number, cz: number, g: Thing, gKind
   const rv = size[2] / 2 + reachOf(g, gKind, az[0], az[2]) + clear;
   return dv >= rv || dv <= -rv;
 };
+/**
+ * 0 where the thing `g`, were its middle at (gx, gz), is `clear` or more from the card by its sides (clearOfCard);
+ * else how far at least its middle must be moved for that: the less of what it lacks along the card's two sides.
+ */
+export const deepInCard = (card: Thing, cx: number, cz: number, g: Thing, gKind: Kind, gx: number, gz: number, clear: number = OFF_THE_CARD.clearM): number => {
+  const size = kindOf(card.kind).size;
+  const ax = qTurn(card.q, [1, 0, 0]);
+  const az = qTurn(card.q, [0, 0, 1]);
+  const dx = gx - cx;
+  const dz = gz - cz;
+  const du = dx * ax[0] + dz * ax[2];
+  const ru = size[0] / 2 + reachOf(g, gKind, ax[0], ax[2]) + clear;
+  if (du >= ru || du <= -ru) return 0;
+  const dv = dx * az[0] + dz * az[2];
+  const rv = size[2] / 2 + reachOf(g, gKind, az[0], az[2]) + clear;
+  if (dv >= rv || dv <= -rv) return 0;
+  return Math.min(ru - Math.abs(du), rv - Math.abs(dv));
+};
 type Flat2 = readonly [number, number];
 /** The thing's outline seen from above, were its middle at (x, z): as landing.ts draws it (a round thing 16-sided, around its circle). */
 const outlineAt = (g: Thing, kind: Kind, x: number, z: number): Flat2[] => {
@@ -695,6 +713,29 @@ const toEdge = (p: Flat2, a: Flat2, b: Flat2): number => {
   const len2 = dx * dx + dz * dz;
   const k = len2 > 0 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / len2)) : 0;
   return Math.hypot(p[0] - a[0] - dx * k, p[1] - a[1] - dz * k);
+};
+/** How deep the card where it lies and the thing `g`, were its middle at (x, z), lie in one another, by the outlines gapToCard reads (both convex): the least way `g` is moved for the two only to touch; 0 when they are apart. */
+export const depthInCard = (card: Thing, g: Thing, kind: Kind, x: number, z: number): number => {
+  const a = outlineAt(card, kindOf(card.kind), card.p[0], card.p[2]);
+  const b = outlineAt(g, kind, x, z);
+  let least = Infinity;
+  for (const poly of [a, b]) {
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i]!;
+      const q = poly[(i + 1) % poly.length]!;
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (!(len > 0)) continue;
+      const nx = (q[1] - p[1]) / len;
+      const nz = -(q[0] - p[0]) / len;
+      let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+      for (const v of a) { const s = v[0] * nx + v[1] * nz; if (s < a0) a0 = s; if (s > a1) a1 = s; }
+      for (const v of b) { const s = v[0] * nx + v[1] * nz; if (s < b0) b0 = s; if (s > b1) b1 = s; }
+      const over = Math.min(a1 - b0, b1 - a0);
+      if (over <= 0) return 0;
+      if (over < least) least = over;
+    }
+  }
+  return Number.isFinite(least) ? least : 0;
 };
 /** The gap seen from above between the card where it lies and the thing `g`, were its middle at (x, z); 0 when they touch or overlap. */
 export const gapToCard = (card: Thing, g: Thing, kind: Kind, x: number, z: number): number => {

@@ -577,6 +577,151 @@ describe("a place with room about it for a thing that will be sent (B1711, 2)", 
         expect(freePlaceNear(n.things, c.id, answer, ROOM_M), "asked again for the answer with the same margin, the answer is itself").toEqual(answer);
         expect(mostMoved(n.things.list, before).mm, "asking moves nothing").toBe(0);
       });
+      it(`${c.what}, seed ${seed}: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)`, () => {
+        const n = makeWorld(seed, true);
+        takeUp(n, c.id, [0.1, 0.25]);
+        const t = thingById(n.things, c.id)!;
+        const answer = freePlaceNear(n.things, c.id, c.at, ROOM_M)!;
+        const far = (p: Flat): number => Math.hypot(p[0] - c.at[0], p[1] - c.at[1]) * 1000;
+        // What bars a place for a thing that will be sent: all that stands, the two cards of words, each stack and pile whose top is LET_GO.pileM or more over the felt, the fan's row.
+        const bars = n.things.list.filter((g) => g !== t && hasKind(g.kind) && g.where === "table" && g.heldBy === null && (LOW.includes(g.kind) || g.p[1] + halfOf(g) - TABLE.feltY >= 0.004)).map((g) => footprintOf(g));
+        bars.push(fanRowOutline());
+        const clear = (LAY_CLEAR_M + ROOM_M) * 1000;
+        const grid: Flat[] = [];
+        for (let i = -60; i <= 60; i++) for (let k = -60; k <= 60; k++) grid.push([c.at[0] + i * 0.005, c.at[1] + k * 0.005]);
+        grid.sort((p, q) => far(p) - far(q));
+        let nearest: Flat | null = null;
+        let read = 0;
+        for (const p of grid) {
+          if (far(p) > far(answer) + 10) break;
+          const poly = footprintOf({ ...t, p: [p[0], t.p[1], p[1]], q: qLying(yawOf(t.q)) });
+          if (poly.some((v) => Math.hypot(v[0], v[1]) > TABLE.feltRadius - ROOM_M)) continue;
+          if (Math.min(...bars.map((o) => gapBetween(poly, o))) * 1000 < clear) continue;
+          read++;
+          const off = offAbout(n, c.id, p, ROOM_M);
+          if (Math.min(...off) >= 0 && Math.max(...off) <= 1) { nearest = p; break; }
+        }
+        const between = nearest ? Math.hypot(answer[0] - nearest[0], answer[1] - nearest[1]) * 1000 : NaN;
+        console.log(
+          `${c.what}, seed ${seed}, asked (${c.at[0]}, ${c.at[1]}) with 10 mm, MEASURED: the call answers (${answer[0].toFixed(4)}, ${answer[1].toFixed(4)}), ${far(answer).toFixed(2)} mm from the asked place; ` +
+            (nearest ? `the nearest by the 5 mm grid is (${nearest[0].toFixed(4)}, ${nearest[1].toFixed(4)}), ${far(nearest).toFixed(2)} mm from the asked place (${read} places let go at); the answer is ${(far(answer) - far(nearest)).toFixed(2)} mm farther from the asked place than it (place to place ${between.toFixed(2)} mm, which holds no bar)` : `the 5 mm grid finds no place nearer than the answer's ${far(answer).toFixed(2)} mm + 10 (${read} places let go at)`),
+        );
+        // The lead's B1747 (4): "it takes the reading by distance from the asked place (the call's answer lies no more than 10 mm farther from the asked place than the grid's nearest). Print the place-to-place number beside it; it holds no bar."
+        if (nearest) expect(far(answer) - far(nearest), "the answer lies no more than 10 mm farther from the asked place than the grid's nearest").toBeLessThanOrEqual(10);
+      });
+      it(`${c.what}, seed ${seed}: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)`, () => {
+        const n = makeWorld(seed, true);
+        takeUp(n, c.id, [0.1, 0.25]);
+        // What does not hang on the machine: the places read. The way out is read in rings 1 mm apart; read point by
+        // point (about 6 a mm of the way on each ring) the keys' 186 mm were over 100,000 places and 479 ms.
+        const tally = { rings: 0, read: 0 };
+        const answer = freePlaceNear(n.things, c.id, c.at, ROOM_M, tally)!;
+        const far = Math.hypot(answer[0] - c.at[0], answer[1] - c.at[1]) * 1000;
+        const ms: number[] = [];
+        for (let i = 0; i < 100; i++) {
+          const t0 = performance.now();
+          freePlaceNear(n.things, c.id, c.at, ROOM_M);
+          ms.push(performance.now() - t0);
+        }
+        const first = ms[0]!;
+        ms.sort((a, b) => a - b);
+        console.log(
+          `${c.what}, seed ${seed}: freePlaceNear with 10 mm, answer ${far.toFixed(2)} mm from the asked place: ${tally.rings} rings gone out over, ${tally.read} places read. ` +
+            `100 calls, MEASURED in Node beside whatever else the machine runs: first ${first.toFixed(2)} ms, worst ${ms[99]!.toFixed(2)} ms, median ${ms[49]!.toFixed(2)} ms, least ${ms[0]!.toFixed(2)} ms. Headset: UNKNOWN. (The stroke's bar of B1732 (3) is 2.0 ms; no ms is held here, where other files run beside this one.)`,
+        );
+        expect(tally.rings, "the rings reach the answer").toBeGreaterThanOrEqual(Math.floor(far));
+        expect(tally.read, "fewer places read than rings gone out over").toBeLessThan(tally.rings);
+      });
     }
   }
+});
+
+describe("the call's answers are the ones every point read gave (B1747, 5)", () => {
+  // MEASURED on 594f0622 (before the mend of the call's cost), seed 2, dealt, the thing held in the left hand over (0.1, 0.25):
+  // the thing, the asked place, the margin, the answer. "stack" is the first of the player's stacks.
+  const BEFORE: [string, Flat, number, Flat][] = [
+    ["keys", [0.44, 0], 0, [0.3790081655875167, -0.0009980656292156926]],
+    ["keys", [0.44, 0], 0.01, [0.3005223227900363, -0.12305274300117505]],
+    ["keys", [0.3, 0.2], 0, [0.22969946608974734, 0.22310486814360614]],
+    ["keys", [0.3, 0.2], 0.01, [0.21968990938061567, 0.22462294346146064]],
+    ["keys", [-0.09, 0.34], 0, [-0.2749116220892351, 0.20491228029044245]],
+    ["keys", [-0.09, 0.34], 0.01, [-0.10499148795045171, 0.06540893079156501]],
+    ["keys", [0, 0.17], 0, [-0.010473405903434136, 0.06652871041307196]],
+    ["keys", [0, 0.17], 0.01, [-0.011717521103193858, 0.05660379327686388]],
+    ["roll.You.0", [0.44, 0], 0, [0.39101019551872884, -0.000999528332178847]],
+    ["roll.You.0", [0.44, 0], 0.01, [0.3150179854718012, -0.11226529314295289]],
+    ["roll.You.0", [0.3, 0.2], 0, [0.24151466757801987, 0.2205782868939688]],
+    ["roll.You.0", [0.3, 0.2], 0.01, [0.23179099399810066, 0.2230549669319405]],
+    ["roll.You.0", [-0.09, 0.34], 0, [-0.09339918693812442, 0.32953837832075333]],
+    ["roll.You.0", [-0.09, 0.34], 0.01, [-0.09591638369367005, 0.3198506475540956]],
+    ["roll.You.0", [0, 0.17], 0, [-0.012193976578140645, 0.07881169518402172]],
+    ["roll.You.0", [0, 0.17], 0.01, [-0.012714551260706287, 0.06879555253725811]],
+    ["glass.You", [0.44, 0], 0, [0.4395003272864306, 0.18099931029476152]],
+    ["glass.You", [0.44, 0], 0.01, [0.245730624644187, 0.04313246803583457]],
+    ["glass.You", [0.3, 0.2], 0, [0.23551575140225323, 0.22158197587766237]],
+    ["glass.You", [0.3, 0.2], 0.01, [0.22611608727568394, 0.22500334858665252]],
+    ["glass.You", [-0.09, 0.34], 0, [-0.09419871451221844, 0.32352666407660896]],
+    ["glass.You", [-0.09, 0.34], 0.01, [-0.24894888563874362, 0.10464653868234339]],
+    ["glass.You", [0, 0.17], 0, [-0.08987547595281686, 0.30237219807140275]],
+    ["glass.You", [0, 0.17], 0.01, [0.16575865940690454, 0.08343749754295532]],
+    ["stack", [0.44, 0], 0, [0.44074938941720143, 0.058995240617370076]],
+    ["stack", [0.44, 0], 0.01, [0.27580401052689296, -0.11065115020164672]],
+    ["stack", [0.3, 0.2], 0, [0.29078421805071725, 0.11550106886437389]],
+    ["stack", [0.3, 0.2], 0.01, [0.22493789410937434, 0.11822787602572304]],
+    ["stack", [-0.09, 0.34], 0, [-0.25186595350757957, 0.3663706862838671]],
+    ["stack", [-0.09, 0.34], 0.01, [-0.1127158770201292, 0.07095727303789373]],
+    ["stack", [0, 0.17], 0, [-1.6349034768617175e-17, 0.08099999999999995]],
+    ["stack", [0, 0.17], 0.01, [-0.013691957581810361, 0.07094178329094593]],
+    ["house_card", [0.44, 0], 0, [0.3110728260925677, -0.2552915663084913]],
+    ["house_card", [0.44, 0], 0.01, [0.24798703580584916, -0.25348574236310784]],
+    ["house_card", [0.3, 0.2], 0, [0.09293550957358987, 0.2954373973055175]],
+    ["house_card", [0.3, 0.2], 0.01, [0.2421672841873838, -0.25332590592391413]],
+    ["house_card", [-0.09, 0.34], 0, [0.02061552001382634, 0.2989122070187409]],
+    ["house_card", [-0.09, 0.34], 0.01, [0.16138480486479675, -0.2539955217702307]],
+    ["house_card", [0, 0.17], 0, [0.02238149689359967, 0.2950122737846241]],
+    ["house_card", [0, 0.17], 0.01, [0.16110330630871236, -0.2533848423082734]],
+    ["ranking_card", [0.44, 0], 0, [0.24285513604014622, 0.06631668428269627]],
+    ["ranking_card", [0.44, 0], 0.01, [0.1374630577891892, -0.19140375805540688]],
+    ["ranking_card", [0.3, 0.2], 0, [0.21815193227495103, 0.20498936966718315]],
+    ["ranking_card", [0.3, 0.2], 0.01, [0.13777854464414355, -0.19065739391726372]],
+    ["ranking_card", [-0.09, 0.34], 0, [0.2125334221712066, 0.2032610937977832]],
+    ["ranking_card", [-0.09, 0.34], 0.01, [0.1339594278720192, -0.19284723389282815]],
+    ["ranking_card", [0, 0.17], 0, [0, 0.17]],
+    ["ranking_card", [0, 0.17], 0.01, [0.13644596557630875, -0.19107962899885253]],
+    ["ashtray", [0.44, 0], 0, [0.37838587368120274, 0.05561204400101928]],
+    ["ashtray", [0.44, 0], 0.01, [0.222330063857557, 0.01199161789521568]],
+    ["ashtray", [0.3, 0.2], 0, [0.21649353618568518, 0.14870993759773202]],
+    ["ashtray", [0.3, 0.2], 0.01, [0.2218659375309694, 0.12257217372232618]],
+    ["ashtray", [-0.09, 0.34], 0, [-0.14980515386904358, 0.18729327594797912]],
+    ["ashtray", [-0.09, 0.34], 0.01, [-0.15890421547841832, 0.17479343509017647]],
+    ["ashtray", [0, 0.17], 0, [-0.005742698284865937, 0.04212888748271165]],
+    ["ashtray", [0, 0.17], 0.01, [-0.005991753422961371, 0.03213013784398544]],
+    ["whiskey_bottle", [0.44, 0], 0, [0.3964402704846121, 0.04126196753120543]],
+    ["whiskey_bottle", [0.44, 0], 0.01, [0.2983662206572363, -0.12362796022375107]],
+    ["whiskey_bottle", [0.3, 0.2], 0, [0.3, 0.2]],
+    ["whiskey_bottle", [0.3, 0.2], 0.01, [0.3, 0.2]],
+    ["whiskey_bottle", [-0.09, 0.34], 0, [-0.09198604080208543, 0.32110408398800283]],
+    ["whiskey_bottle", [-0.09, 0.34], 0.01, [-0.10423677284081775, 0.06436742881314073]],
+    ["whiskey_bottle", [0, 0.17], 0, [-0.01097548864310361, 0.06557520098633123]],
+    ["whiskey_bottle", [0, 0.17], 0.01, [-0.011225348902311359, 0.05554917413132664]],
+  ];
+  it(`${BEFORE.length} calls (8 things, 4 asked places, with no margin and with 10 mm) answer the same places to 1e-12 m`, () => {
+    let most = 0;
+    let read = 0;
+    let rings = 0;
+    for (const [what, at, room, was] of BEFORE) {
+      const n = makeWorld(2, true);
+      const id = what === "stack" ? moneyOf(n.things, "You").filter((t) => t.kind === "stack")[0]!.id : what;
+      takeUp(n, id, [0.1, 0.25]);
+      const tally = { rings: 0, read: 0 };
+      const now = freePlaceNear(n.things, id, at, room, tally)!;
+      expect(now, `${what} asked (${at[0]}, ${at[1]}) with ${room}`).not.toBeNull();
+      const off = Math.hypot(now[0] - was[0], now[1] - was[1]);
+      most = Math.max(most, off);
+      read += tally.read;
+      rings += tally.rings;
+      expect(off, `${what} asked (${at[0]}, ${at[1]}) with ${room}: (${now[0]}, ${now[1]}) against (${was[0]}, ${was[1]})`).toBeLessThanOrEqual(1e-12);
+    }
+    console.log(`the call's answers against those of 594f0622, ${BEFORE.length} calls, MEASURED: the most any differs is ${(most * 1000).toExponential(2)} mm; ${rings} rings gone out over in all, ${read} places read`);
+  });
 });

@@ -323,6 +323,12 @@ const fanPlaces = (cards: readonly Thing[], mid: Flat): Flat[] => {
  * pile bars the place as a standing thing does (letgo.ts, freeBesideStanding), and no place is answered for
  * being the thing's own home or the ranking card's place (there the thing stays, but not beside it). The
  * ranking card is answered no place within `roomM` of where release would lay it at its own place.
+ *
+ * WHAT IT COSTS (the lead's B1735 (2) and B1747 (5), Dec 6, 2026: one call for the keys cost 479 ms with a
+ * margin, against the hands' stroke's 2.0 ms). The rings are read as they were, point by point in the same
+ * order, so the answer is the same; but each bar of one thing now says how far about a barred place no place
+ * is free (letgo.ts, freeBesideStanding), and the points within that are not read. `tally`, when given, counts
+ * the rings gone out over and the places read on them.
  */
 const FAN_ROW_EDGE_M = 0.005;
 /**
@@ -346,7 +352,7 @@ export const fanRowOutline = (): Flat[] => {
   }
   return [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([a, b]): Flat => [a! * u[0] + b! * v[0], a! * u[1] + b! * v[1]]);
 };
-export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM = 0): [number, number] | null => {
+export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM = 0, tally?: { rings: number; read: number }): [number, number] | null => {
   const room = Number.isFinite(roomM) && roomM > 0 ? roomM : 0;
   if (id === FAN_ID) {
     const held = playersFan(things);
@@ -357,7 +363,7 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
       if (!asked && Math.abs(Math.hypot(mid[0] - ROWS.You.at[0], mid[1] - ROWS.You.at[1]) - OWN_ROW_NEAR_M) < FAN_ROW_EDGE_M) return null;
       return fanPlaces(cards, mid).map((p, i): Thing => ({ ...cards[i]!, p: [p[0], TABLE.feltY, p[1]], q: lying }));
     };
-    return freeBesideStanding(things.list, new Set(cards.map((t) => t.id)), laid, [at[0], at[1]], { roomM: room });
+    return freeBesideStanding(things.list, new Set(cards.map((t) => t.id)), laid, [at[0], at[1]], { roomM: room, tally });
   }
   const t = thingById(things, id);
   if (!t) return null;
@@ -389,7 +395,7 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
       const atHome = ownHome();
       if (atHome) return atHome;
     }
-    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room });
+    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room, tally, one: true });
   }
   // One of the five let-go things (B1658, 1): only a place where the let-go leaves it. Asked within 1 mm of
   // its home, its home. Else the asked place where it stays; else the nearer of its home (where a thing let
@@ -408,10 +414,12 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
     return false;
   };
   const short = (g: Thing): number => leaves(g) || (laidHomeFrom(g.p[0], g.p[2]) ? SHORT_UNREAD : 0);
-  const asked = freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, askedOnly: true, short, roomM: room });
+  // With room asked for no home is read: the asked place and the rings are one reading.
+  if (room > 0) return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, roomM: room, tally, one: true });
+  const asked = freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, askedOnly: true, short, roomM: room, tally, one: true });
   if (asked) return asked;
-  const atHome = room === 0 ? ownHome() : null;
-  return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, withinM: atHome ? farFromHome : Infinity, roomM: room }) ?? atHome;
+  const atHome = ownHome();
+  return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, withinM: atHome ? farFromHome : Infinity, roomM: room, tally, one: true }) ?? atHome;
 };
 
 /**

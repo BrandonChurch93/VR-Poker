@@ -45,8 +45,8 @@ import type { Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
 import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
-import { LANDING, blockersOf, footprintOf, gapBetween, type Blocker } from "./landing";
-import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, footprintHolds, gapToCard, groundAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, standsYet, stepAlone, wake } from "./things";
+import { LANDING, blockersOf, depthBetween, footprintOf, gapBetween, type Blocker } from "./landing";
+import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -377,6 +377,39 @@ const leastGapTo = (poly: Flat[], c: Flat, r: number, blockers: readonly Blocker
   }
   return least;
 };
+/**
+ * 0 where the outline is `want` or more from every one of the blockers; else how far at least it must be moved
+ * to be so: what it lacks of `want` to the one it lacks the most of, and where the two overlap, how deep they
+ * lie in one another as well (every outline here is convex: a hull, a 16-sided round, a box). So that a search
+ * need not read the places nearer than that (B1735, 2: one call cost 479 ms).
+ */
+const shortOfGap = (poly: Flat[], c: Flat, r: number, blockers: readonly Blocker[], want: number): number => {
+  // No blocker says more than `want` and what its circle and the thing's lie in one another: the one that may
+  // say the most is read first, and after it only those that may say more than is known.
+  let first = -1;
+  let firstMay = 0;
+  for (let i = 0; i < blockers.length; i++) {
+    const b = blockers[i]!;
+    const may = want + r + b.r - Math.hypot(c[0] - b.c[0], c[1] - b.c[1]);
+    if (may > firstMay) { firstMay = may; first = i; }
+  }
+  if (first < 0) return 0;
+  let most = 0;
+  const read = (b: Blocker): void => {
+    const g = gapBetween(poly, b.poly);
+    if (g >= want) return;
+    const far = g > 0 ? want - g : want + depthBetween(poly, b.poly);
+    if (far > most) most = far;
+  };
+  read(blockers[first]!);
+  for (let i = 0; i < blockers.length; i++) {
+    if (i === first) continue;
+    const b = blockers[i]!;
+    if (want + r + b.r - Math.hypot(c[0] - b.c[0], c[1] - b.c[1]) <= most) continue;
+    read(b);
+  }
+  return most;
+};
 /** True when `t`, as it lies, may stay: the whole of it on the felt and LANDING.clearM clear of every thing, the pot's disc and the card places. */
 export const liesFree = (list: readonly Thing[], t: Thing): boolean => {
   if (groundAt(t.p[0], t.p[2]).name !== "felt") return false;
@@ -420,10 +453,10 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0): ((the
     const poly = footprintOf(there);
     for (const p of poly) if (Math.hypot(p[0], p[1]) > TABLE.feltRadius - roomM + 1e-6) return SHORT_UNREAD;
     const r = reachOf(there);
-    if (!isFlat(there) && !onFelt(x, z, r + roomM)) return SHORT_UNREAD;
-    const gap = leastGapTo(poly, [x, z], r, blockers, want);
-    if (gap >= want) return 0;
-    return Math.max(SHORT_UNREAD, Math.min(want - gap, toLine + roomM));
+    if (!isFlat(there) && !onFelt(x, z, r + roomM)) return Math.max(SHORT_UNREAD, Math.min(Math.hypot(x, z) + r + roomM - (TABLE.feltRadius - LET_GO.edgeM), toLine + roomM));
+    const far = shortOfGap(poly, [x, z], r, blockers, want);
+    if (far === 0) return 0;
+    return Math.max(SHORT_UNREAD, Math.min(far, toLine + roomM));
   };
 };
 /** The free place nearest `near` for `t` turned `q`: on the grid, the whole of it on the felt, LANDING.clearM (and a little) clear of everything. */
@@ -513,9 +546,14 @@ export interface FreeBeside {
   withinM?: number;
   /** Room about the place, metres (B1711, 2): added to each clearance, and piles are read as standing. 0 when left out. */
   roomM?: number;
+  /** When given, counted into: the rings gone out over (1 mm each) and the places read on them. */
+  tally?: { rings: number; read: number };
+  /** True when `laidAt` lays one thing with its middle at the place, turned the same at every place: then a bar's length says how far about a place no place is free. */
+  one?: boolean;
 }
 export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat, opts: FreeBeside = {}): Flat | null => {
   const { keptFree = [], askedOnly = false, atItsHome, short, withinM = Infinity } = opts;
+  const one = opts.one === true;
   const room = Number.isFinite(opts.roomM) && opts.roomM! > 0 ? opts.roomM! : 0;
   const lay = LAY_CLEAR_M + room;
   const standing: Blocker[] = [];
@@ -553,28 +591,42 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       const poly = footprintOf(t);
       const kind = kindOf(t.kind);
       const c: Flat = [t.p[0], t.p[2]];
+      // One thing laid with its middle at the place (`one`) is moved whole from place to place, so each bar says
+      // how far about this place no place is free of it. The fan is not: within his own row's reach its cards lie
+      // at the row's places wherever the middle is asked, so of the fan a bar says only that this place is barred.
       let r = 0;
+      let out = 0;
       for (const p of poly) {
         r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
-        if (Math.hypot(p[0], p[1]) > TABLE.feltRadius - (asked ? 0 : LET_GO.edgeM) - room) return SHORT_UNREAD;
+        out = Math.max(out, Math.hypot(p[0], p[1]) - (TABLE.feltRadius - (asked ? 0 : LET_GO.edgeM) - room));
       }
+      if (out > 0) return one ? Math.max(SHORT_UNREAD, out) : SHORT_UNREAD;
       // Read first: it says how far about this place need not be read at all.
       if (short) {
         const far = short(t);
-        if (far > 0) return laid.length > 1 ? SHORT_UNREAD : far;
+        if (far > 0) return one ? far : SHORT_UNREAD;
       }
       if (asked && atItsHome) {
         if (leastGapTo(poly, c, r, away, lay) < clearOf(true, false) || leastGapTo(poly, c, r, homed, REST_CLEAR_M + room) < clearOf(true, true)) return SHORT_UNREAD;
+      } else if (one) {
+        const far = shortOfGap(poly, c, r, standing, lay - LAY_TIE_M);
+        if (far > 0) return far;
       } else if (leastGapTo(poly, c, r, standing, lay) < lay - LAY_TIE_M) return SHORT_UNREAD;
       if (isLow(t.kind)) {
         for (const e of every) {
           if (Math.hypot(e.g.p[0] - c[0], e.g.p[2] - c[1]) > r + e.r + 2 * lay) continue;
-          if (!clearOfCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], clearOf(asked, e.home))) return SHORT_UNREAD;
+          const deep = deepInCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], clearOf(asked, e.home));
+          if (deep > 0) return one ? deep : SHORT_UNREAD;
         }
       } else {
         for (const l of low) {
           if (Math.hypot(l.card.p[0] - c[0], l.card.p[2] - c[1]) > r + l.r + 2 * lay) continue;
-          if (!clearOfCard(l.card, l.card.p[0], l.card.p[2], t, kind, c[0], c[1], clearOf(asked, l.home)) && gapToCard(l.card, t, kind, c[0], c[1]) < clearOf(asked, l.home)) return SHORT_UNREAD;
+          const clear = clearOf(asked, l.home);
+          const deep = deepInCard(l.card, l.card.p[0], l.card.p[2], t, kind, c[0], c[1], clear);
+          if (deep === 0) continue;
+          const gap = gapToCard(l.card, t, kind, c[0], c[1]);
+          // Barred where it is not clear by the card's sides AND its outline is under `clear` from the card's: free again no nearer than the less of the two ways out.
+          if (gap < clear) return one ? Math.min(deep, gap > 0 ? clear - gap : clear + depthInCard(l.card, t, kind, c[0], c[1])) : SHORT_UNREAD;
         }
       }
     }
@@ -584,38 +636,93 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   if (lack(at[0], at[1], true) === 0) return [at[0], at[1]];
   if (askedOnly) return null;
   const ring = 0.001;
-  // The places known to be barred, on a grid of the ring's step over the felt (made when the first is known).
   const half = Math.ceil(TABLE.feltRadius / ring) + 1;
   const side = 2 * half + 1;
-  let barred: Uint8Array | null = null;
+  // The places known to be barred: discs, each a place read and the length within which no place is free
+  // (its middle from the asked place: how far and which way; its reach, a hair under the length read).
+  // The points of a ring are read in their order, as they always were; a point inside a disc is not read, and
+  // the points after it on the ring that lie inside the same disc are passed over at once. So the answer is
+  // the one every point read would give, in fewer readings (B1735, 2).
+  const feltR = TABLE.feltRadius;
+  const fromMid = Math.hypot(at[0], at[1]);
+  const toFelt = Math.atan2(-at[1], -at[0]);
+  const discX: number[] = [];
+  const discZ: number[] = [];
+  const discR: number[] = [];
+  const discFar: number[] = [];
+  const discTurn: number[] = [];
+  let last = -1;
+  const holds = (k: number, x: number, z: number): boolean => {
+    const dx = x - discX[k]!;
+    const dz = z - discZ[k]!;
+    return dx * dx + dz * dz < discR[k]! * discR[k]!;
+  };
+  const discAt = (x: number, z: number): number => {
+    if (last >= 0 && holds(last, x, z)) return last;
+    for (let k = discX.length - 1; k >= 0; k--) if (holds(k, x, z)) return (last = k);
+    return -1;
+  };
   for (let d = ring; d <= Math.min(2 * TABLE.feltRadius, withinM); d += ring) {
     const n = Math.ceil((2 * Math.PI * d) / ring);
-    for (let i = 0; i < n; i++) {
+    if (opts.tally) opts.tally.rings++;
+    // A ring wholly inside one disc holds no free place.
+    let whole = false;
+    for (let k = discX.length - 1; k >= 0 && !whole; k--) whole = discFar[k]! + d < discR[k]!;
+    if (whole) continue;
+    // The part of this ring over the felt, for one thing: the headings within openFelt of toFelt (-1: all of it).
+    let openFelt = -1;
+    if (one && fromMid > 0) {
+      const c = (d * d + fromMid * fromMid - feltR * feltR) / (2 * d * fromMid);
+      if (c >= 1) continue; // the whole ring is off the felt
+      if (c > -1) openFelt = Math.acos(c);
+    } else if (one && d > feltR) continue;
+    for (let i = 0; i < n; ) {
       const a = (2 * Math.PI * i) / n;
       const x = at[0] + d * Math.cos(a);
       const z = at[1] + d * Math.sin(a);
       const ci = Math.round(x / ring) + half;
       const cj = Math.round(z / ring) + half;
-      if (ci < 0 || cj < 0 || ci >= side || cj >= side) continue; // off the table
-      if (barred && barred[cj * side + ci] === 1) continue;
-      const far = lack(x, z, false);
-      if (far === 0) return [x, z];
-      // Every cell whose middle is nearer than `far` less the cell's own reach holds no free place.
-      const reach = far - 0.75 * ring;
-      if (reach < ring) continue;
-      barred ??= new Uint8Array(side * side);
-      const span = Math.floor(reach / ring) + 1;
-      for (let dj = -span; dj <= span; dj++) {
-        const j = cj + dj;
-        if (j < 0 || j >= side) continue;
-        const cz = (j - half) * ring - z;
-        for (let di = -span; di <= span; di++) {
-          const k = ci + di;
-          if (k < 0 || k >= side) continue;
-          const cx = (k - half) * ring - x;
-          if (cx * cx + cz * cz <= reach * reach) barred[j * side + k] = 1;
+      if (ci < 0 || cj < 0 || ci >= side || cj >= side || (one && x * x + z * z > feltR * feltR)) {
+        // Off the table; and one thing with its middle off the felt has a corner off it too, so no such place is
+        // free. The ring comes back over the felt at the heading toFelt - openFelt: the points before it are passed over.
+        let step = 1;
+        if (one && openFelt >= 0) {
+          let ahead = (toFelt - openFelt - a) % (2 * Math.PI);
+          if (ahead < 0) ahead += 2 * Math.PI;
+          step = Math.max(1, Math.floor(((ahead * (1 - 1e-9)) / (2 * Math.PI)) * n));
         }
+        i += step;
+        continue;
       }
+      const k = discAt(x, z);
+      if (k >= 0) {
+        // The ring leaves disc k at the heading discTurn + open, where cos(open) = (d^2 + far^2 - r^2) / (2 d far).
+        let step = 1;
+        const far = discFar[k]!;
+        if (far > 0) {
+          const c = (d * d + far * far - discR[k]! * discR[k]!) / (2 * d * far);
+          if (c < 1) {
+            const open = Math.acos(Math.max(-1, c));
+            let ahead = (discTurn[k]! + open - a) % (2 * Math.PI);
+            if (ahead < 0) ahead += 2 * Math.PI;
+            if (ahead <= 2 * open) step = Math.max(1, Math.floor(((ahead * (1 - 1e-9)) / (2 * Math.PI)) * n));
+          }
+        }
+        i += step;
+        continue;
+      }
+      if (opts.tally) opts.tally.read++;
+      const lacks = lack(x, z, false);
+      if (lacks === 0) return [x, z];
+      i++;
+      const reach = lacks * (1 - 1e-9) - 1e-9;
+      if (reach < 0.25 * ring) continue;
+      discX.push(x);
+      discZ.push(z);
+      discR.push(reach);
+      discFar.push(Math.hypot(x - at[0], z - at[1]));
+      discTurn.push(Math.atan2(z - at[1], x - at[0]));
+      last = discX.length - 1;
     }
   }
   return null;
