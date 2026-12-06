@@ -1642,3 +1642,23 @@ Free disk 2,705 MB. No picture drawn. Heads' hash: none drawn from; the merges b
   G4.m13). Within a level the engine takes the moments in the order set off (src/talk/engine.ts, goesFirst), and
   rule 1's stale drop is asked of levels 3 and 4 only (line 1335), so a waiting line on a buy is neither dropped
   nor passed. Nothing built.
+
+## 4:38 AM MT, Dec 6: B1439 (8), (9) read; the proof on 4df7c1f7 partly read; (2) first numbers, held local
+
+Free disk 2,681 MB. Heads' hash drawn from: 75462fa5 (scratch 3b37028f, never pushed); no picture pushed this stretch.
+
+- The proof of fc2833d2 on 4df7c1f7 (fc2833d2 + the table's 0e2b90f1 + the join's 1a2f2a5c), MEASURED so far: tsc 0;
+  the three whole-night files 23 of 23, 0 failed, 0 skipped (167.18 s). Talk, the shop's files, the others, the ten
+  nights and the 13 nights are running. Not pushed until they are read.
+- (9): the lamp-on rough case is being drawn twice more each way (own, off, own, off), beside film's first case, two
+  render processes. Film's first case has run 16 minutes beside the test chain and is not done.
+- (2), built on a local branch only (after the still shape by B1439, 8; nothing pushed): B12.m01's row carries the
+  engine's own `ahead`. MEASURED in the three rows of tests/shop.heldback.test.ts that play the keys: lines from
+  1,865 before: 1,883 G3.17; 2,043 G1.01; ... after: 1,883 G3.17; 2,043 B12.04; 2,188 B12.05; 2,484 B12.06;
+  2,653 B12.07; 2,737 B12.08; 2,845 G1.01; ... The first difference in each of the three rows is the line begun on
+  2,043 (G1.01 before, B12.04 after); nothing before it differs. B12.05 is begun 323 ticks after the player is out
+  (1,865): G3.17 is begun on 1,883 and B12.04 lasts 145 ticks. On a talk alone with four buys waiting: 345 ticks.
+  Both are over 300: to be sent to the lead; nothing is built on the hold time.
+- The rows' pinned ticks that move with it: row A night_ended 3,315 to 4,117; the keys kept 3,699 to 4,501; the keys
+  lost: keys_lost 6,560 to 6,387, night_ended 6,971 to 6,798, the giving back 6,680 to 6,507. In the keys-lost row
+  the keys are staked on 1,866 and B12.04 and B12.05 are begun after it (2,043, 2,188).
