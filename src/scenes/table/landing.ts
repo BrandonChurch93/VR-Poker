@@ -104,10 +104,15 @@ export const hullOf = (points: Flat[]): Poly => {
   upper.pop();
   return lower.concat(upper);
 };
+/** The headings of a round outline's corners, read once: the same numbers each outline had from Math.cos and Math.sin (B1768, 2). */
+const ROUND_COS: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => Math.cos((i / LANDING.roundSides) * Math.PI * 2));
+const ROUND_SIN: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => Math.sin((i / LANDING.roundSides) * Math.PI * 2));
 const roundPoly = (x: number, z: number, r: number): Poly => {
   const n = LANDING.roundSides;
   const out = r / Math.cos(Math.PI / n); // drawn around the circle, so it never under-covers
-  return Array.from({ length: n }, (_, i): Flat => [x + out * Math.cos((i / n) * Math.PI * 2), z + out * Math.sin((i / n) * Math.PI * 2)]);
+  const poly: Poly = new Array<Flat>(n);
+  for (let i = 0; i < n; i++) poly[i] = [x + out * ROUND_COS[i]!, z + out * ROUND_SIN[i]!];
+  return poly;
 };
 const boxPoly = (x: number, z: number, w: number, d: number, yaw: number): Poly => {
   const c = Math.cos(yaw);
@@ -205,8 +210,13 @@ export interface Blocker {
   r: number;
 }
 const blocker = (what: string, poly: Poly): Blocker => {
-  const c: Flat = [poly.reduce((a, p) => a + p[0], 0) / poly.length, poly.reduce((a, p) => a + p[1], 0) / poly.length];
-  return { what, poly, c, r: Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) };
+  let sx = 0;
+  let sz = 0;
+  for (const p of poly) { sx += p[0]; sz += p[1]; }
+  const c: Flat = [sx / poly.length, sz / poly.length];
+  let r = -Infinity;
+  for (const p of poly) r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
+  return { what, poly, c, r };
 };
 /**
  * THE FIXED PLACES: the pot's disc and each seat's five card places. They are kept clear whether anything
@@ -229,12 +239,13 @@ const fixedPlacesOf = (): FixedPlace[] => {
   return out;
 };
 /** Which fixed place a thing (as counted) lies wholly inside, or -1. */
-const fixedPlaceOf = (t: Thing): number => {
+const fixedPlaceOf = (t: Thing, outline?: Poly): number => {
   const places = fixedPlacesOf();
   for (let n = 0; n < places.length; n++) {
     const f = places[n];
     if (Math.hypot(t.p[0] - f.c[0], t.p[2] - f.c[1]) > f.r) continue;
-    const poly = footprintOf(t);
+    // The thing's outline is made once for all the places and for the caller (B1768, 2), not once for each.
+    const poly = outline ?? (outline = footprintOf(t));
     let inside = true;
     if (f.round) {
       for (const q of poly) if (Math.hypot(q[0] - f.c[0], q[1] - f.c[1]) > f.r + 1e-9) { inside = false; break; }
@@ -269,8 +280,9 @@ export const blockersOf = (list: readonly Thing[], withHands: boolean, except: R
     if (t.where === "away" || t.where === "man" || t.where === "hand" || t.where === "floor" || t.heldBy !== null) continue;
     const counted = asCounted(list, t);
     if (Math.hypot(counted.p[0], counted.p[2]) > TABLE.radius + 0.2) continue;
-    if (fixedPlaceOf(counted) >= 0) continue; // the place it lies in is kept clear below
-    const b = blocker(t.id, footprintOf(counted));
+    const outline = footprintOf(counted);
+    if (fixedPlaceOf(counted, outline) >= 0) continue; // the place it lies in is kept clear below
+    const b = blocker(t.id, outline);
     const pile = piles.find((p) => Math.abs(p.first.r - b.r) <= LANDING.pileM / 4 && Math.hypot(p.first.c[0] - b.c[0], p.first.c[1] - b.c[1]) <= LANDING.pileM);
     if (pile) {
       pile.points.push(...b.poly);

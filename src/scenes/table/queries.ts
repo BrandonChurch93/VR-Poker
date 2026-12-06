@@ -14,7 +14,7 @@ import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keep
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
-import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt } from "./letgo";
+import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, standingFor } from "./letgo";
 
 /**
  * The hand as the table sees it. STAND-IN NUMBERS, not the config's: the hands unit (src/hands) owns the
@@ -377,25 +377,27 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
     return !!h && Math.hypot(g.p[0] - h.at[0], g.p[2] - h.at[1]) <= OWN_PLACE_M;
   };
   const keptFree = [fanRowOutline()];
+  const only = new Set([t.id]);
+  // What the thing is read against, made once for every reading of this call (B1768, 2).
+  const ready = standingFor(things.list, only, keptFree, room);
   const rankingHome = room > 0 ? null : rankingHomeFrom(things, t, at[0], at[1]);
   if (rankingHome) {
     const there: Thing = { ...t, p: [rankingHome.at[0], t.p[1], rankingHome.at[1]], q: rankingHome.q };
-    const atHome = freeBesideStanding(things.list, new Set([t.id]), (_mid, asked) => (asked ? [there] : null), [rankingHome.at[0], rankingHome.at[1]], { keptFree, askedOnly: true, atItsHome });
+    const atHome = freeBesideStanding(things.list, only, (_mid, asked) => (asked ? [there] : null), [rankingHome.at[0], rankingHome.at[1]], { keptFree, askedOnly: true, atItsHome, ready });
     if (atHome) return atHome;
   }
   const q = qLying(yawOf(t.q));
   const laid = (mid: Flat): Thing[] => [{ ...t, p: [mid[0], t.p[1], mid[1]], q, data: { ...t.data, tip: false } }];
   const home = homeOf(things, t);
-  const only = new Set([t.id]);
   /** Its own home, when that is free for it (B1630, 5), else null. */
-  const ownHome = (): Flat | null => (home ? freeBesideStanding(things.list, only, laid, [home.at[0], home.at[1]], { keptFree, askedOnly: true, atItsHome }) : null);
+  const ownHome = (): Flat | null => (home ? freeBesideStanding(things.list, only, laid, [home.at[0], home.at[1]], { keptFree, askedOnly: true, atItsHome, ready }) : null);
   const farFromHome = home ? Math.hypot(at[0] - home.at[0], at[1] - home.at[1]) : Infinity;
   if (!isLetGoThing(t)) {
     if (room === 0 && farFromHome <= OWN_PLACE_M) {
       const atHome = ownHome();
       if (atHome) return atHome;
     }
-    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room, tally, one: true });
+    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room, tally, one: true, ready });
   }
   // One of the five let-go things (B1658, 1): only a place where the let-go leaves it. Asked within 1 mm of
   // its home, its home. Else the asked place where it stays; else the nearer of its home (where a thing let
@@ -413,13 +415,13 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
     for (let k = 0; k < 8; k++) if (rankingHomeFrom(things, t, x + room * Math.cos((k * Math.PI) / 4), z + room * Math.sin((k * Math.PI) / 4)) !== null) return true;
     return false;
   };
-  const short = (g: Thing): number => leaves(g) || (laidHomeFrom(g.p[0], g.p[2]) ? SHORT_UNREAD : 0);
+  const short = (g: Thing, outline: Flat[]): number => leaves(g, outline) || (laidHomeFrom(g.p[0], g.p[2]) ? SHORT_UNREAD : 0);
   // With room asked for no home is read: the asked place and the rings are one reading.
-  if (room > 0) return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, roomM: room, tally, one: true });
-  const asked = freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, askedOnly: true, short, roomM: room, tally, one: true });
+  if (room > 0) return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, roomM: room, tally, one: true, ready });
+  const asked = freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, askedOnly: true, short, roomM: room, tally, one: true, ready });
   if (asked) return asked;
   const atHome = ownHome();
-  return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, withinM: atHome ? farFromHome : Infinity, roomM: room, tally, one: true }) ?? atHome;
+  return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, withinM: atHome ? farFromHome : Infinity, roomM: room, tally, one: true, ready }) ?? atHome;
 };
 
 /**

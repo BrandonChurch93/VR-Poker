@@ -438,19 +438,20 @@ export const liesFree = (list: readonly Thing[], t: Thing): boolean => {
  * it by `roomM` or more (nearer the line than that, it must be clear as on the player's side).
  */
 export const SHORT_UNREAD = 1e-9;
-export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0): ((there: Thing) => number) => {
+export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0): ((there: Thing, outline?: Flat[]) => number) => {
   const blockers = blockersOf(list, false, new Set([t.id]));
   const hisToMove = t.kind === "roll" || t.kind === "keys";
   const f = SEATS.You.facing;
   const want = LANDING.clearM + roomM - 1e-6;
-  return (there: Thing): number => {
+  // `outline`: the thing's outline there, when the caller has made it already (B1768, 2); else it is made here.
+  return (there: Thing, outline?: Flat[]): number => {
     const x = there.p[0];
     const z = there.p[2];
     // How far it is to the nearest place past his line (under 0: past it by that much), where the roll and the keys stay whatever lies there.
     const toLine = hisToMove ? Math.min(Math.hypot(x, z) - LINE.radius, (-f[0] * x - f[1] * z) / Math.hypot(f[0], f[1])) : Infinity;
     if (hisToMove && (roomM > 0 ? toLine <= -roomM : isPastLineOf("You", [x, z]))) return 0;
     if (groundAt(x, z).name !== "felt") return SHORT_UNREAD;
-    const poly = footprintOf(there);
+    const poly = outline ?? footprintOf(there);
     for (const p of poly) if (Math.hypot(p[0], p[1]) > TABLE.feltRadius - roomM + 1e-6) return SHORT_UNREAD;
     const r = reachOf(there);
     if (!isFlat(there) && !onFelt(x, z, r + roomM)) return Math.max(SHORT_UNREAD, Math.min(Math.hypot(x, z) + r + roomM - (TABLE.feltRadius - LET_GO.edgeM), toLine + roomM));
@@ -541,7 +542,7 @@ export interface FreeBeside {
   /** Given when the asked place is the laid thing's own home: true of a thing that stands at its own home. */
   atItsHome?: (g: Thing) => boolean;
   /** 0 where a laid thing, as it would lie, is left to lie; else the length within which no place is one it is left at. */
-  short?: (laid: Thing) => number;
+  short?: (laid: Thing, outline: Flat[]) => number;
   /** No ring farther from the asked place than this is read. */
   withinM?: number;
   /** Room about the place, metres (B1711, 2): added to each clearance, and piles are read as standing. 0 when left out. */
@@ -550,37 +551,61 @@ export interface FreeBeside {
   tally?: { rings: number; read: number };
   /** True when `laidAt` lays one thing with its middle at the place, turned the same at every place: then a bar's length says how far about a place no place is free. */
   one?: boolean;
+  /** What the laid thing is read against, made by standingFor from this call's list, `except`, `keptFree` and `roomM`; made here when left out. */
+  ready?: ReadAgainst;
 }
+/**
+ * What a laid thing is read against: the outlines of what stands (and of what is kept free), each thing on
+ * the table with its kind and reach, and which of them are low. Made once and read by every reading of one
+ * call (the lead's B1768, 2, Dec 6, 2026: "Cut the outlines made anew in each call"): the call for a let-go
+ * thing reads the asked place, its home and the rings, and made these three times over. Nothing is kept
+ * after the call.
+ */
+export interface ReadAgainst {
+  standing: Blocker[];
+  /** For each of `standing`: which of `every` it is, or -1 for an outline kept free. */
+  from: number[];
+  every: { g: Thing; kind: ReturnType<typeof kindOf>; r: number }[];
+  /** Which of `every` are low (the two cards of words). */
+  low: number[];
+}
+export const standingFor = (list: readonly Thing[], except: ReadonlySet<string>, keptFree: readonly Flat[][], room: number): ReadAgainst => {
+  const standing: Blocker[] = [];
+  const from: number[] = [];
+  for (const poly of keptFree) {
+    const c: Flat = [poly.reduce((s, p) => s + p[0], 0) / poly.length, poly.reduce((s, p) => s + p[1], 0) / poly.length];
+    standing.push({ what: "kept free", poly: [...poly], c, r: Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) });
+    from.push(-1);
+  }
+  const every: ReadAgainst["every"] = [];
+  const low: number[] = [];
+  for (const g of list) {
+    if (!g || !hasKind(g.kind) || except.has(g.id) || g.where !== "table" || g.heldBy !== null) continue;
+    const kind = kindOf(g.kind);
+    every.push({ g, kind, r: Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2 });
+    if (isLow(g.kind)) low.push(every.length - 1);
+    // What lies flat does not bar a laid thing; with room asked for, a pile does (a sent thing slides on the felt).
+    if (isFlat(g) && (room === 0 || isLow(g.kind) || g.p[1] + halfOf(g) - groundAt(g.p[0], g.p[2]).y < LET_GO.pileM)) continue;
+    const poly = footprintOf(g);
+    const c: Flat = [g.p[0], g.p[2]];
+    let r = -Infinity;
+    for (const p of poly) r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
+    standing.push({ what: g.id, poly, c, r });
+    from.push(every.length - 1);
+  }
+  return { standing, from, every, low };
+};
 export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat, opts: FreeBeside = {}): Flat | null => {
   const { keptFree = [], askedOnly = false, atItsHome, short, withinM = Infinity } = opts;
   const one = opts.one === true;
   const room = Number.isFinite(opts.roomM) && opts.roomM! > 0 ? opts.roomM! : 0;
   const lay = LAY_CLEAR_M + room;
-  const standing: Blocker[] = [];
-  /** For the asked place when it is the thing's own home: the standing things away from their homes, and those at home. */
+  const { standing, from, every, low } = opts.ready ?? standingFor(list, except, keptFree, room);
+  /** For the asked place when it is the thing's own home: which of `every` stand at their own homes; the standing things away from their homes, and those at home. */
+  const atHome: boolean[] = atItsHome ? every.map((e) => atItsHome(e.g)) : [];
   const away: Blocker[] = [];
   const homed: Blocker[] = [];
-  for (const poly of keptFree) {
-    const c: Flat = [poly.reduce((s, p) => s + p[0], 0) / poly.length, poly.reduce((s, p) => s + p[1], 0) / poly.length];
-    standing.push({ what: "kept free", poly: [...poly], c, r: Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) });
-    away.push(standing[standing.length - 1]!);
-  }
-  const low: { card: Thing; r: number; home: boolean }[] = [];
-  const every: { g: Thing; kind: ReturnType<typeof kindOf>; r: number; home: boolean }[] = [];
-  for (const g of list) {
-    if (!g || !hasKind(g.kind) || except.has(g.id) || g.where !== "table" || g.heldBy !== null) continue;
-    const kind = kindOf(g.kind);
-    const reach = Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2;
-    const home = atItsHome ? atItsHome(g) : false;
-    every.push({ g, kind, r: reach, home });
-    if (isLow(g.kind)) low.push({ card: g, r: reach, home });
-    // What lies flat does not bar a laid thing; with room asked for, a pile does (a sent thing slides on the felt).
-    if (isFlat(g) && (room === 0 || isLow(g.kind) || g.p[1] + halfOf(g) - groundAt(g.p[0], g.p[2]).y < LET_GO.pileM)) continue;
-    const poly = footprintOf(g);
-    const c: Flat = [g.p[0], g.p[2]];
-    standing.push({ what: g.id, poly, c, r: Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) });
-    (home ? homed : away).push(standing[standing.length - 1]!);
-  }
+  if (atItsHome) for (let i = 0; i < standing.length; i++) (from[i]! >= 0 && atHome[from[i]!] ? homed : away).push(standing[i]!);
   /** How clear of a thing the laid thing lies: 5 mm, or the rest gap of a thing at its home when the asked place is the laid thing's own home. */
   const clearOf = (asked: boolean, home: boolean): number => (asked && home ? REST_CLEAR_M : LAY_CLEAR_M) + room - LAY_TIE_M;
   /** 0 when the place is free; else over 0 (the length `short` gives, SHORT_UNREAD from every other bar). */
@@ -603,7 +628,7 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       if (out > 0) return one ? Math.max(SHORT_UNREAD, out) : SHORT_UNREAD;
       // Read first: it says how far about this place need not be read at all.
       if (short) {
-        const far = short(t);
+        const far = short(t, poly);
         if (far > 0) return one ? far : SHORT_UNREAD;
       }
       if (asked && atItsHome) {
@@ -613,20 +638,23 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
         if (far > 0) return far;
       } else if (leastGapTo(poly, c, r, standing, lay) < lay - LAY_TIE_M) return SHORT_UNREAD;
       if (isLow(t.kind)) {
-        for (const e of every) {
+        for (let i = 0; i < every.length; i++) {
+          const e = every[i]!;
           if (Math.hypot(e.g.p[0] - c[0], e.g.p[2] - c[1]) > r + e.r + 2 * lay) continue;
-          const deep = deepInCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], clearOf(asked, e.home));
+          const deep = deepInCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], clearOf(asked, atHome[i] === true));
           if (deep > 0) return one ? deep : SHORT_UNREAD;
         }
       } else {
-        for (const l of low) {
-          if (Math.hypot(l.card.p[0] - c[0], l.card.p[2] - c[1]) > r + l.r + 2 * lay) continue;
-          const clear = clearOf(asked, l.home);
-          const deep = deepInCard(l.card, l.card.p[0], l.card.p[2], t, kind, c[0], c[1], clear);
+        for (const i of low) {
+          const l = every[i]!;
+          const card = l.g;
+          if (Math.hypot(card.p[0] - c[0], card.p[2] - c[1]) > r + l.r + 2 * lay) continue;
+          const clear = clearOf(asked, atHome[i] === true);
+          const deep = deepInCard(card, card.p[0], card.p[2], t, kind, c[0], c[1], clear);
           if (deep === 0) continue;
-          const gap = gapToCard(l.card, t, kind, c[0], c[1]);
+          const gap = gapToCard(card, t, kind, c[0], c[1]);
           // Barred where it is not clear by the card's sides AND its outline is under `clear` from the card's: free again no nearer than the less of the two ways out.
-          if (gap < clear) return one ? Math.min(deep, gap > 0 ? clear - gap : clear + depthInCard(l.card, t, kind, c[0], c[1])) : SHORT_UNREAD;
+          if (gap < clear) return one ? Math.min(deep, gap > 0 ? clear - gap : clear + depthInCard(card, t, kind, c[0], c[1])) : SHORT_UNREAD;
         }
       }
     }
@@ -657,17 +685,49 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
     const dz = z - discZ[k]!;
     return dx * dx + dz * dz < discR[k]! * discR[k]!;
   };
+  // The discs are asked newest first, as they always were. Of those known when a ring is begun only the ones
+  // that reach the ring are asked (`near`, newest first): a disc whose middle is farther from the ring than
+  // its reach holds no point of it (B1768, 2: before, every disc was asked at every point).
+  let near: number[] = [];
+  let known = 0;
   const discAt = (x: number, z: number): number => {
     if (last >= 0 && holds(last, x, z)) return last;
-    for (let k = discX.length - 1; k >= 0; k--) if (holds(k, x, z)) return (last = k);
+    for (let k = discX.length - 1; k >= known; k--) if (holds(k, x, z)) return (last = k);
+    for (const k of near) if (holds(k, x, z)) return (last = k);
     return -1;
+  };
+  // The same discs as headings on the ring being read (B1768, 2): each disc that reaches the ring bars the
+  // headings within `arcOpen` of `arcTurn`, where cos(arcOpen) = (d^2 + far^2 - r^2) / (2 d far). A point whose
+  // heading lies within one is inside that disc and is passed over with the points after it up to the heading
+  // where the ring leaves the disc, without its x and z being worked out; so are the points of the ring off the
+  // felt, for one thing. Before, x and z (a cosine and a sine) and the disc's opening (an arc cosine) were
+  // worked out at each point passed over, and the last point inside a disc was read a second time.
+  const arcTurn: number[] = [];
+  const arcOpen: number[] = [];
+  const addArc = (k: number, d: number): void => {
+    const far = discFar[k]!;
+    if (!(far > 0)) return;
+    const c = (d * d + far * far - discR[k]! * discR[k]!) / (2 * d * far);
+    if (c >= 1) return;
+    arcTurn.push(discTurn[k]!);
+    arcOpen.push(Math.acos(Math.max(-1, c)));
+  };
+  /** How far the heading `a` (0 to a whole turn) lies from the heading `turn` (half a turn either way). */
+  const turnFrom = (a: number, turn: number): number => {
+    const by = a - turn;
+    return by > Math.PI ? by - 2 * Math.PI : by < -Math.PI ? by + 2 * Math.PI : by;
   };
   for (let d = ring; d <= Math.min(2 * TABLE.feltRadius, withinM); d += ring) {
     const n = Math.ceil((2 * Math.PI * d) / ring);
     if (opts.tally) opts.tally.rings++;
     // A ring wholly inside one disc holds no free place.
     let whole = false;
-    for (let k = discX.length - 1; k >= 0 && !whole; k--) whole = discFar[k]! + d < discR[k]!;
+    near = [];
+    known = discX.length;
+    for (let k = known - 1; k >= 0 && !whole; k--) {
+      whole = discFar[k]! + d < discR[k]!;
+      if (Math.abs(discFar[k]! - d) < discR[k]! + 1e-9) near.push(k);
+    }
     if (whole) continue;
     // The part of this ring over the felt, for one thing: the headings within openFelt of toFelt (-1: all of it).
     let openFelt = -1;
@@ -676,8 +736,30 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       if (c >= 1) continue; // the whole ring is off the felt
       if (c > -1) openFelt = Math.acos(c);
     } else if (one && d > feltR) continue;
+    // Oldest first, so that the newest is asked first from the end, as the discs are.
+    arcTurn.length = 0;
+    arcOpen.length = 0;
+    for (let j = near.length - 1; j >= 0; j--) addArc(near[j]!, d);
     for (let i = 0; i < n; ) {
       const a = (2 * Math.PI * i) / n;
+      if (openFelt >= 0 && Math.abs(turnFrom(a, toFelt)) > openFelt) {
+        // Off the felt: on to the first point at or past the heading where the ring comes back over it.
+        let ahead = (toFelt - openFelt - a) % (2 * Math.PI);
+        if (ahead < 0) ahead += 2 * Math.PI;
+        i += Math.floor(((ahead * (1 - 1e-9)) / (2 * Math.PI)) * n) + 1;
+        continue;
+      }
+      let inArc = -1;
+      let by = 0;
+      for (let j = arcTurn.length - 1; j >= 0 && inArc < 0; j--) {
+        by = turnFrom(a, arcTurn[j]!);
+        if (Math.abs(by) < arcOpen[j]!) inArc = j;
+      }
+      if (inArc >= 0) {
+        // Inside a disc: on to the first point at or past the heading where the ring leaves it.
+        i += Math.floor((((arcOpen[inArc]! - by) * (1 - 1e-9)) / (2 * Math.PI)) * n) + 1;
+        continue;
+      }
       const x = at[0] + d * Math.cos(a);
       const z = at[1] + d * Math.sin(a);
       const ci = Math.round(x / ring) + half;
@@ -723,6 +805,7 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       discFar.push(Math.hypot(x - at[0], z - at[1]));
       discTurn.push(Math.atan2(z - at[1], x - at[0]));
       last = discX.length - 1;
+      addArc(last, d);
     }
   }
   return null;

@@ -24,6 +24,7 @@ import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
+import { warmFreePlace } from "./warm";
 import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
 import { stepTakenOff } from "./takeoff";
@@ -261,7 +262,7 @@ export const system: System = {
   name: "things",
   slot: "things",
 
-  init(world: World) {
+  init(world: World, ctx: Ctx) {
     world.things.list = [];
     world.things.made = {};
     world.things.happened = [];
@@ -270,6 +271,8 @@ export const system: System = {
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
     for (const side of HAND_SIDES) world.things.handWas[side] = { p: safeVec3(handPoint(world, side)), holds: null };
+    // The free-place call's first cost is paid here, outside any tick, once in a process (warm.ts, warmFreePlace; B1768, 2).
+    warmFreePlace(world.things, ctx.clock);
   },
 
   step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
