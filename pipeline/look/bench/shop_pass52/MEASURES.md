@@ -1931,3 +1931,11 @@ Free disk 2643 MB. Heads' hash drawn from: no picture drawn in this stretch; the
   15:48:28 UTC and lamp out at 15:44:30 UTC (27 and 23 minutes, two at a time); the two without it are running. The
   film tier's pairs: UNKNOWN until they end. The rough tier's pairs stand as written above (0 pixels in both lamps).
 - Nothing else has run since the last heading. The whole read starts when the draws have left the machine.
+
+## 9:11 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+- Free disk: 1557 MB (MEASURED, df).
+- Heads: the draws come from scratch 00bc9bbb, which holds the heads' bf79c0dd (merge 22); no man is in any of them.
+- Step B, second form (local 9c8305fa, NOT PUSHED): the film tier's pair with the lamp out ended at 16:08:22 UTC; the
+  pair with the lamp on has one draw still running. The numbers of both pairs go under the next heading, read from the
+  files when both are there.
