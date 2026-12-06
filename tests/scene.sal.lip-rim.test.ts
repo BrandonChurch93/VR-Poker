@@ -125,3 +125,182 @@ describe("B1705 (3)(a): Sal lower lip jawOpen continuity (no square step; F1 lau
     expect(m.over3mm).toBe(0);
   });
 });
+
+interface UpperLipStripResult {
+  stripVertCount: number;
+  maxRestGapMm: number;
+  maxSmileGapMm: number;
+  maxLaughGapMm: number;
+  darkGapPxRest: number;
+  darkGapPxSmile: number;
+  darkGapPxLaugh: number;
+}
+
+const SMILE_WEIGHTS: Record<string, number> = {
+  mouthSmileLeft: 0.65,
+  mouthSmileRight: 0.65,
+  cheekSquintLeft: 0.35,
+  cheekSquintRight: 0.35,
+  jawOpen: 0.05,
+};
+
+const LAUGH_PEAK_WEIGHTS: Record<string, number> = {
+  jawOpen: 0.72,
+  mouthSmileLeft: 0.82,
+  mouthSmileRight: 0.82,
+  cheekSquintLeft: 0.55,
+  cheekSquintRight: 0.55,
+  mouthUpperUpLeft: 0.35,
+  mouthUpperUpRight: 0.35,
+  mouthLowerDownLeft: 0.25,
+  mouthLowerDownRight: 0.25,
+};
+
+function measureUpperLipStripGap(glbPath: string): UpperLipStripResult {
+  const { g: json, acc } = loadGlb(glbPath);
+  // At 6x seat view (fov 9.5 deg, distance ~1.45 m, 720 px height), 1 px = ~0.33 mm
+  const MM_PER_PX = 0.33;
+
+  for (const m of json.meshes ?? []) {
+    const tn: string[] = m.extras?.targetNames ?? [];
+    if (!tn.includes("jawOpen")) continue;
+    for (const p of m.primitives ?? []) {
+      const matName: string = p.material !== undefined ? json.materials?.[p.material]?.name ?? "" : "";
+      if (!matName.includes("clay_head")) continue;
+      const pos = acc(p.attributes.POSITION) as Float32Array;
+      const idx = acc(p.indices);
+      const nVerts = pos.length / 3;
+
+      // Build vertex adjacency to separate face component from inner upper-lip strip components
+      const adj: number[][] = Array.from({ length: nVerts }, () => []);
+      for (let t = 0; t < idx.length; t += 3) {
+        const a = idx[t], b = idx[t + 1], c = idx[t + 2];
+        adj[a].push(b, c);
+        adj[b].push(a, c);
+        adj[c].push(a, b);
+      }
+      const compId = new Int32Array(nVerts).fill(-1);
+      const compSizes: number[] = [];
+      let cid = 0;
+      for (let v = 0; v < nVerts; v++) {
+        if (compId[v] !== -1 || adj[v].length === 0) continue;
+        const q = [v];
+        compId[v] = cid;
+        let sz = 0;
+        while (q.length) {
+          const cur = q.pop()!;
+          sz++;
+          for (const nb of adj[cur]) {
+            if (compId[nb] === -1) {
+              compId[nb] = cid;
+              q.push(nb);
+            }
+          }
+        }
+        compSizes.push(sz);
+        cid++;
+      }
+      // Face component = largest component containing nose tip (z > 0.065)
+      let faceCid = -1;
+      let faceSize = -1;
+      for (let v = 0; v < nVerts; v++) {
+        if (pos[v * 3 + 2] > 0.065 && compId[v] >= 0 && compSizes[compId[v]] > faceSize) {
+          faceCid = compId[v];
+          faceSize = compSizes[compId[v]];
+        }
+      }
+
+      const faceUl: number[] = [];
+      for (let v = 0; v < nVerts; v++) {
+        if (compId[v] !== faceCid) continue;
+        const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2];
+        if (Math.abs(x) < 0.040 && y >= -0.0815 && y < -0.065 && z > 0.030) faceUl.push(v);
+      }
+
+      const posSmile = new Float32Array(pos);
+      const posLaugh = new Float32Array(pos);
+      for (let ti = 0; ti < tn.length; ti++) {
+        const name = tn[ti];
+        const ws = SMILE_WEIGHTS[name] ?? 0;
+        const wl = LAUGH_PEAK_WEIGHTS[name] ?? 0;
+        if (ws === 0 && wl === 0) continue;
+        const d = acc(p.targets[ti].POSITION) as Float32Array;
+        for (let i = 0; i < pos.length; i++) {
+          if (ws) posSmile[i] += d[i] * ws;
+          if (wl) posLaugh[i] += d[i] * wl;
+        }
+      }
+
+      let stripVertCount = 0;
+      let maxRestGapMm = 0;
+      let maxSmileGapMm = 0;
+      let maxLaughGapMm = 0;
+      let darkGapPxRest = 0;
+      let darkGapPxSmile = 0;
+      let darkGapPxLaugh = 0;
+
+      for (let v = 0; v < nVerts; v++) {
+        if (compId[v] < 0 || compId[v] === faceCid) continue;
+        const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2];
+        if (Math.abs(x) >= 0.038 || y < -0.0815 || y >= -0.065 || z <= 0.030) continue;
+        let bestU = -1;
+        let bestD2 = Infinity;
+        for (const u of faceUl) {
+          const dx = pos[u * 3] - x, dy = pos[u * 3 + 1] - y, dz = pos[u * 3 + 2] - z;
+          const d2 = dx * dx + dy * dy + dz * dz;
+          if (d2 < bestD2) { bestD2 = d2; bestU = u; }
+        }
+        const restMm = Math.sqrt(bestD2) * 1000;
+        if (bestU < 0 || restMm > 6.5) continue;
+        stripVertCount++;
+        const sMm = Math.hypot(
+          posSmile[v * 3] - posSmile[bestU * 3],
+          posSmile[v * 3 + 1] - posSmile[bestU * 3 + 1],
+          posSmile[v * 3 + 2] - posSmile[bestU * 3 + 2],
+        ) * 1000;
+        const lMm = Math.hypot(
+          posLaugh[v * 3] - posLaugh[bestU * 3],
+          posLaugh[v * 3 + 1] - posLaugh[bestU * 3 + 1],
+          posLaugh[v * 3 + 2] - posLaugh[bestU * 3 + 2],
+        ) * 1000;
+        if (restMm > maxRestGapMm) maxRestGapMm = restMm;
+        if (sMm > maxSmileGapMm) maxSmileGapMm = sMm;
+        if (lMm > maxLaughGapMm) maxLaughGapMm = lMm;
+        darkGapPxRest += Math.floor(restMm / MM_PER_PX);
+        darkGapPxSmile += Math.floor(sMm / MM_PER_PX);
+        darkGapPxLaugh += Math.floor(lMm / MM_PER_PX);
+      }
+
+      return {
+        stripVertCount,
+        maxRestGapMm: +maxRestGapMm.toFixed(2),
+        maxSmileGapMm: +maxSmileGapMm.toFixed(2),
+        maxLaughGapMm: +maxLaughGapMm.toFixed(2),
+        darkGapPxRest,
+        darkGapPxSmile,
+        darkGapPxLaugh,
+      };
+    }
+  }
+  throw new Error(`clay_head with jawOpen not found in ${glbPath}`);
+}
+
+describe("B1705 (3)(b): Sal upper lip inner strip welded to rim (0 px mouth dark seen between strip and rim at rest, smile, laugh peak)", () => {
+  it("film: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak", () => {
+    const m = measureUpperLipStripGap(path.resolve("public/assets/men/sal-head.film.glb"));
+    console.log("MEASURED B1705 (3)(b) film:", m);
+    expect(m.stripVertCount).toBeGreaterThan(0);
+    expect(m.darkGapPxRest).toBe(0);
+    expect(m.darkGapPxSmile).toBe(0);
+    expect(m.darkGapPxLaugh).toBe(0);
+  });
+
+  it("rough: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak", () => {
+    const m = measureUpperLipStripGap(path.resolve("public/assets/men/sal-head.rough.glb"));
+    console.log("MEASURED B1705 (3)(b) rough:", m);
+    expect(m.stripVertCount).toBeGreaterThan(0);
+    expect(m.darkGapPxRest).toBe(0);
+    expect(m.darkGapPxSmile).toBe(0);
+    expect(m.darkGapPxLaugh).toBe(0);
+  });
+});
