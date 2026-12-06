@@ -1,0 +1,161 @@
+{
+ "off": 30,
+ "window": "-56,58,56,100",
+ "views": {
+  "rest": {
+   "wide": {
+    "bound": {
+     "fovDeg": 70,
+     "headSha256": "e52c5d67",
+     "headPx": 97495,
+     "hairPx": 38976,
+     "fringePx": 1759,
+     "offWholeFrame": 24620,
+     "offOnTheHead": 24283,
+     "offOnTheHair": 13980,
+     "offOnTheFringe": 790,
+     "headBox": [
+      1532,
+      395,
+      1874,
+      752
+     ]
+    },
+    "g4": {
+     "fovDeg": 70,
+     "headSha256": "31a7f7cc",
+     "headPx": 97495,
+     "hairPx": 38976,
+     "fringePx": 1759,
+     "offWholeFrame": 24576,
+     "offOnTheHead": 24239,
+     "offOnTheHair": 13936,
+     "offOnTheFringe": 748,
+     "headBox": [
+      1532,
+      395,
+      1874,
+      752
+     ]
+    }
+   },
+   "near": {
+    "bound": {
+     "fovDeg": 9.6,
+     "headSha256": "e52c5d67",
+     "headPx": 1113138,
+     "hairPx": 651552,
+     "fringePx": 56399,
+     "offWholeFrame": 443789,
+     "offOnTheHead": 438602,
+     "offOnTheHair": 309193,
+     "offOnTheFringe": 27254,
+     "headBox": [
+      680,
+      73,
+      1919,
+      1079
+     ]
+    },
+    "g4": {
+     "fovDeg": 9.6,
+     "headSha256": "31a7f7cc",
+     "headPx": 1113138,
+     "hairPx": 651552,
+     "fringePx": 56399,
+     "offWholeFrame": 442912,
+     "offOnTheHead": 437725,
+     "offOnTheHair": 308316,
+     "offOnTheFringe": 26387,
+     "headBox": [
+      680,
+      73,
+      1919,
+      1079
+     ]
+    }
+   }
+  },
+  "toPlayer": {
+   "wide": {
+    "bound": {
+     "fovDeg": 70,
+     "headSha256": "e52c5d67",
+     "headPx": 75108,
+     "hairPx": 23832,
+     "fringePx": 2553,
+     "offWholeFrame": 18503,
+     "offOnTheHead": 18073,
+     "offOnTheHair": 8569,
+     "offOnTheFringe": 1197,
+     "headBox": [
+      1502,
+      404,
+      1780,
+      739
+     ]
+    },
+    "g4": {
+     "fovDeg": 70,
+     "headSha256": "31a7f7cc",
+     "headPx": 75108,
+     "hairPx": 23832,
+     "fringePx": 2553,
+     "offWholeFrame": 18465,
+     "offOnTheHead": 18035,
+     "offOnTheHair": 8532,
+     "offOnTheFringe": 1159,
+     "headBox": [
+      1502,
+      404,
+      1780,
+      739
+     ]
+    }
+   },
+   "near": {
+    "bound": {
+     "fovDeg": 9.6,
+     "headSha256": "e52c5d67",
+     "headPx": 1112876,
+     "hairPx": 589764,
+     "fringePx": 82367,
+     "offWholeFrame": 427657,
+     "offOnTheHead": 423143,
+     "offOnTheHair": 261326,
+     "offOnTheFringe": 41261,
+     "headBox": [
+      502,
+      80,
+      1798,
+      1079
+     ]
+    },
+    "g4": {
+     "fovDeg": 9.6,
+     "headSha256": "31a7f7cc",
+     "headPx": 1112876,
+     "hairPx": 589764,
+     "fringePx": 82367,
+     "offWholeFrame": 426429,
+     "offOnTheHead": 421915,
+     "offOnTheHair": 260099,
+     "offOnTheFringe": 40026,
+     "headBox": [
+      502,
+      80,
+      1798,
+      1079
+     ]
+    }
+   }
+  }
+ },
+ "sheet": [
+  "donnie.r18.seat_sheet.jpg",
+  [
+   2898,
+   2138
+  ]
+ ]
+}

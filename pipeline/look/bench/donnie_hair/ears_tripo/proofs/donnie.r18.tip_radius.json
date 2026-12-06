@@ -1,0 +1,158 @@
+{
+ "head": "donnie-head.rough.glb",
+ "window": "-56,58,56,100",
+ "zminMm": -40.0,
+ "pxAMm": 10.0,
+ "coreMm": 4.0,
+ "backMm": 1.0,
+ "leastMm2": 4.0,
+ "edgeMm": 3.0,
+ "view": "straight from the front of the head file, no perspective",
+ "his": {
+  "trianglesDrawn": 67623,
+  "outlineMm2": 2471.6,
+  "freeEnds": 3,
+  "radiusMm_least_mid_most": [
+   0.88,
+   2.83,
+   3.25
+  ],
+  "radiusByWidthMm_least_mid_most": [
+   1.53,
+   2.71,
+   2.78
+  ],
+  "widthMmAtBack_least_mid_most": [
+   2.87,
+   4.2,
+   4.27
+  ],
+  "endsWithRadiusUnderHalfTheBack": 0,
+  "ends": [
+   {
+    "tipPx": [
+     111,
+     394
+    ],
+    "endAreaMm2": 47.6,
+    "lengthBeyondTheBodyMm": 7.79,
+    "capAreaMm2": 3.24,
+    "widthMm_atBack": 4.2,
+    "radiusMm": 3.25,
+    "radiusUnderMm": null,
+    "samplesNearTheTip": 3406,
+    "thicknessMm_leastAxis_5to95": 2.04,
+    "frontToBackMm_5to95": 4.44,
+    "tipMm": [
+     -52.9,
+     68.6
+    ],
+    "radiusByWidthMm": 2.71
+   },
+   {
+    "tipPx": [
+     467,
+     400
+    ],
+    "endAreaMm2": 34.9,
+    "lengthBeyondTheBodyMm": 7.0,
+    "capAreaMm2": 1.43,
+    "widthMm_atBack": 2.87,
+    "radiusMm": 0.88,
+    "radiusUnderMm": null,
+    "samplesNearTheTip": 1747,
+    "thicknessMm_leastAxis_5to95": 1.86,
+    "frontToBackMm_5to95": 4.01,
+    "tipMm": [
+     -17.3,
+     68.0
+    ],
+    "radiusByWidthMm": 1.53
+   },
+   {
+    "tipPx": [
+     1047,
+     375
+    ],
+    "endAreaMm2": 24.8,
+    "lengthBeyondTheBodyMm": 4.27,
+    "capAreaMm2": 3.0,
+    "widthMm_atBack": 4.27,
+    "radiusMm": 2.83,
+    "radiusUnderMm": null,
+    "samplesNearTheTip": 2374,
+    "thicknessMm_leastAxis_5to95": 1.57,
+    "frontToBackMm_5to95": 4.21,
+    "tipMm": [
+     40.7,
+     70.5
+    ],
+    "radiusByWidthMm": 2.78
+   }
+  ]
+ },
+ "rough": {
+  "trianglesDrawn": 147,
+  "outlineMm2": 2914.9,
+  "freeEnds": 2,
+  "radiusMm_least_mid_most": [
+   1.86,
+   2.61,
+   3.36
+  ],
+  "radiusByWidthMm_least_mid_most": [
+   2.43,
+   2.5,
+   2.57
+  ],
+  "widthMmAtBack_least_mid_most": [
+   3.93,
+   4.0,
+   4.07
+  ],
+  "endsWithRadiusUnderHalfTheBack": 0,
+  "ends": [
+   {
+    "tipPx": [
+     472,
+     387
+    ],
+    "endAreaMm2": 22.7,
+    "lengthBeyondTheBodyMm": 4.81,
+    "capAreaMm2": 3.3,
+    "widthMm_atBack": 3.93,
+    "radiusMm": 3.36,
+    "radiusUnderMm": null,
+    "samplesNearTheTip": 3645,
+    "thicknessMm_leastAxis_5to95": 1.83,
+    "frontToBackMm_5to95": 2.2,
+    "tipMm": [
+     -16.8,
+     69.3
+    ],
+    "radiusByWidthMm": 2.43
+   },
+   {
+    "tipPx": [
+     1048,
+     369
+    ],
+    "endAreaMm2": 16.9,
+    "lengthBeyondTheBodyMm": 3.49,
+    "capAreaMm2": 2.35,
+    "widthMm_atBack": 4.07,
+    "radiusMm": 1.86,
+    "radiusUnderMm": null,
+    "samplesNearTheTip": 2269,
+    "thicknessMm_leastAxis_5to95": 1.1,
+    "frontToBackMm_5to95": 2.16,
+    "tipMm": [
+     40.8,
+     71.1
+    ],
+    "radiusByWidthMm": 2.57
+   }
+  ]
+ },
+ "sheet": "donnie.r18.tip_radius.jpg"
+}

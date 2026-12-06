@@ -852,3 +852,48 @@ g4 on the bound file (B1517 (2)). Head commit 7b5cb475 (rough sha256 562f9f84…
 - The blot at rest: b7 74,828; p4 69,413; p4e 69,455. Hair mean Lab distance to his: 5.08; 4.97; 5.01.
 - By B1517 (2)'s rule (p4e lands only if no count is farther): p4e is farther than p4 by 42 px of blot, 43 px dark-here-not-his at rest, 31 px in the box and 0.04 in Lab distance, so g4 (p4) is the one handed on.
 - SEEN on the sheets, not counted: in p4 the facet's border shows paler steps; in p4e the steps are softer.
+
+## ROUND 18 (B1522 (1) tip marks; B1517 (4) and B1525 (3) the seat's sheet and three numbers), 6:55 to 7:08 AM MT, Dec 6
+
+Files: bound rough of head commit 35d755ed (sha256 e52c5d67…; MEASURED equal to 7b5cb475's in places, rows and normals); g4 on it = trial copy `t.g4.glb` (sha256 31a7f7cc…; not a bound file); stills of 7b5cb475's rough (b7) at 6x; Brandon's file in the head's frame. Tree 4bd5686b. "3x" and "6x" are names in use for the upright angles 9.6 and 4.8 degrees; the seat's own angle is 70 degrees (`formats.seatFovDegrees`), called 1x here: place 0, 1.25, 0.898, aimed level at 0, 1.25, -0.88. Against 70 degrees, 9.6 and 4.8 are 8.3 and 16.7 times by tangent.
+
+(a) The tip marks of the head builder's 6:51 mail, traced to rows (`tools/tip_rows.py`: rows drawn with the still's record in turned views; check of the drawing: of row 10452's px, 18,869 of 23,303 at rest, 14,498 of 18,684 toPlayer, 16,536 of 17,844 toSal differ by over 8 between p4 and b7). 65 rows of 7b5cb475's rough are new or changed against 20cf7f34's (`donnie.r18.tip_rows.b7.game6x.*.json`). Sheets `donnie.r18.tips.{restA,restB,tpA,tsA}.game6x.jpg`: top his | b7 | b7 with rows drawn; bottom the bound still of 900b8e93 (before the patch).
+- MEASURED, rest, the loose bit: row 11712 (points 4371, 4959, 4961; 4.83 mm2; edges 7.96 / 7.04 / 1.59 mm; point 4959 moved by the patch): 3 px at (1125..1127, 646), mean rgb 91, 54, 59; 19 px toPlayer, 31 px toSal.
+- MEASURED, rest, the paler facet by the corner lock: rows 11889 (290 px, rgb 72.7, 40.8, 45.5), 11890 (147 px), 11887, 11883, 11881, 10600; box 1007..1154 x 592..682.
+- SEEN + rows MEASURED, toSal: the outermost lock ends in two points before the patch and after it; after it small paler facets lie between them (rows 11871 486 px, 11872 294, 11885 101, 10128 262; box 720..752 x 680..747).
+- SEEN + rows MEASURED, toPlayer: the first left lock was pointed before the patch and ends blunt after it (rows 11866 3,181 px, 11869 2,733, 10128 1,543, 11886 464, 11872 361; x 286..490, y 588..727); the second lock's end has a notch (rows 11864 265 px, 11865 68, 9938, 10291, 10292, 11877, 11879; x 640..787, y 540..715). SEEN at rest too (restB): the same left lock pointed before, blunt after. His file's ends there are round.
+- No mend made (B1525 (2): no more row patches on the fringe).
+
+(b) The seat's sheet: `donnie.r18.seat_sheet.jpg` (per view: the 1x frame whole; the head in it at 4 px a px, his | bound | g4; the 3x frame, his | bound | g4), counts `donnie.r18.seat_sheet.json` (`tools/seat_sheet.py`; "on the hair" = px where a hair row of that head is nearest the camera).
+
+| px over 30 off his file | 1x rest | 1x toPlayer | 3x rest | 3x toPlayer |
+|---|---|---|---|---|
+| bound, whole frame | 24,620 | 18,503 | 443,789 | 427,657 |
+| g4, whole frame | 24,576 | 18,465 | 442,912 | 426,429 |
+| bound, on the head (head px 97,495 / 75,108 / 1,113,138 / 1,112,876) | 24,283 | 18,073 | 438,602 | 423,143 |
+| bound, on the hair (hair px 38,976 / 23,832 / 651,552 / 589,764) | 13,980 | 8,569 | 309,193 | 261,326 |
+| g4, on the hair | 13,936 | 8,532 | 308,316 | 260,099 |
+| bound, on the fringe rows (px 1,759 / 2,553 / 56,399 / 82,367) | 790 | 1,197 | 27,254 | 41,261 |
+| g4, on the fringe rows | 748 | 1,159 | 26,387 | 40,026 |
+
+SEEN on the sheet, not counted: at 1x the hair of the bound and of g4 is darker and more plum than his at rest and toPlayer, and the grooves of his crown and sides read at 1x where the rough shows broad smooth bands; the eyes of the bound and of g4 read as closed or blank at both angles where his are open (not mine).
+
+Number (b), texels (`tools/fringe_texels.py`, `donnie.r18.fringe_texels.json`; window -56,58,56,100 mm, z > -40): rough: 147 fringe rows, 108 points, 5,681.5 mm2; normal picture 1024 a side; 1,888 texels under the fringe rows (all under hair only); 0.332 texels a mm2 = 1.735 mm a texel. Texels under all hair rows 113,458; under any row 658,851; under no row 389,725. His file: 67,623 fringe triangles, 35,554 points, 4,903.1 mm2, 0.371 mm between points; normal picture 4096 a side; 81,982 texels under the fringe by the sum of areas (0.245 mm a texel). The rough has 2.3 percent of his texels and 0.217 percent of his triangles there. His grooves at one 6 mm patch (row 10452's middle, 651 points): pitch about 1.6 mm, depth 5..95 about 0.84 mm (one patch; an estimate); his hair's normal texels are flat there, so his grooves are places, not picture.
+
+Number (c), tips (`tools/tip_radius.py`, `donnie.r18.tip_radius.json`, sheet `.jpg`; outline of the fringe window straight from the front of the head file, 10 px a mm; a free end = what an opening with a 4 mm disc takes off; radius from the end's last 1 mm): his file 3 free ends, radius 3.25 / 0.88 / 2.83 mm (by the width 1 mm back: 2.71 / 1.53 / 2.78), thickness along the least axis within 2.5 mm of the tip 2.04 / 1.86 / 1.57 mm, front to back 4.44 / 4.01 / 4.21 mm. Rough (35d755ed): 2 free ends inside the window's sides, radius 3.36 / 1.86 mm (by width 2.43 / 2.57), thickness 1.83 / 1.10 mm, front to back 2.20 / 2.16 mm. Limit of the reader: it finds only ends that stand free in the fringe's outline; the ends of locks lying over other hair (the eye counts about six on his file at 3x) are not read: UNKNOWN by this reader. So by this reader the outline radius is of one order on both; what is MEASURED less on rough is the depth front to back at the tips (about half).
+
+B1525 (3), triangles (`tools/fringe_reduce.py`, `donnie.r18.fringe_reduce.json`): his 67,623 fringe triangles reduced by Blender's collapse; distance from his 35,554 fringe points to each surface, mean / middle / 95th / most, mm, and percent over 0.4 mm:
+
+| surface | triangles | mean | middle | 95th | most | over 0.4 mm |
+|---|---|---|---|---|---|---|
+| rough's fringe as it stands | 147 | 0.604 | 0.474 | 1.513 | 6.702 | 57.0 % |
+| reduced | 250 | 0.453 | 0.395 | 1.042 | 2.959 | 49.4 % |
+| reduced | 500 | 0.290 | 0.252 | 0.663 | 1.596 | 25.1 % |
+| reduced | 1,000 | 0.164 | 0.132 | 0.389 | 1.541 | 4.5 % |
+| reduced | 2,000 | 0.103 | 0.089 | 0.221 | 0.894 | 0.4 % |
+| reduced | 3,999 | 0.075 | 0.070 | 0.139 | 0.494 | 0.0 % |
+| reduced | 8,000 | 0.063 | 0.059 | 0.116 | 0.500 | 0.0 % |
+
+(samples on each surface stand about 0.10 to 0.12 mm apart, so distances under that are not told from nought.) Budget: 35d755ed's rough file holds 13,951 triangles (head 11,891, mouth 1,628, eyeballs 216 + 216) against the cap 14,000: 49 free. The fringe in place of its 147 rows: 1,000 triangles = 853 more = 804 over the cap; 2,000 = 1,853 more = 1,804 over. Not drawn in the game; no reduced surface was bound or lit.
+
+The one step, as proposed (not made): lay the fringe's 147 rows again into a free block of the rough's pictures at 0.4 mm a texel (4 texels a groove of 1.6 mm) and bake his surface's normals and colour there: 0 triangles; about 35,500 texels (18.8 times the 1,888 there now) out of the 389,725 that no row uses; points on the block's border doubled (count not measured). What it would not bring: place. The outline, the depth at the tips and what stands in front of what (row 10144) stay as built.

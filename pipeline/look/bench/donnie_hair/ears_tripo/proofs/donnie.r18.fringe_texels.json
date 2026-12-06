@@ -1,0 +1,63 @@
+{
+ "rough": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "e52c5d67105471a6ae490c1bbf2affdbad5a343e893310172b3337d40991dba9",
+  "rows": 11891,
+  "points": 6664,
+  "hairRows": 2728,
+  "window": "-56,58,56,100",
+  "fringeRows": 147,
+  "fringePoints": 108,
+  "fringeAreaMm2": 5681.5,
+  "normalPictureSide": 1024,
+  "texelsUnderFringeRows": 1888,
+  "ofThemUnderNoRowThatIsNotHair": 1888,
+  "texelsAMm2": 0.332,
+  "mmATexel": 1.735,
+  "texelsUnderAllHairRows": 113458,
+  "texelsUnderAnyRow": 658851,
+  "texelsUnderNoRow": 389725,
+  "colourPictureSide": 1024
+ },
+ "his": {
+  "trianglesOfTheFile": 4995584,
+  "hairTriangles": 2299051,
+  "fringeTriangles": 67623,
+  "fringePoints": 35554,
+  "fringeAreaMm2": 4903.1,
+  "pointsAMm2": 7.25,
+  "mmBetweenPoints": 0.371,
+  "normalPictureSide": 4096,
+  "texelsUnderFringeTriangles_bySumOfAreas": 81982,
+  "texelsAMm2": 16.72,
+  "mmATexel": 0.245
+ },
+ "roughAgainstHis": {
+  "areaShare": 1.159,
+  "texelShare": 0.023,
+  "rowsAgainstHisTriangles": 0.00217
+ },
+ "hisGrooves": {
+  "atMm": [
+   28.08,
+   88.1,
+   6.69
+  ],
+  "radiusMm": 6.0,
+  "hisPoints": 651,
+  "acrossShareOfTheNormalsSpread": 0.881,
+  "profileLengthMm": 4.8,
+  "crossings": 6,
+  "pitchMm": 1.6,
+  "depthMm_5to95": 0.835,
+  "profileDepthMm_5to95": 0.882
+ },
+ "toCarryTheGroovesInTheNormalPicture": {
+  "texelsAGroove": 4,
+  "mmATexelWanted": 0.4,
+  "texelsWantedUnderTheFringe": 35509,
+  "texelsThereNow": 1888,
+  "timesMore": 18.81,
+  "texelsUnderNoRowInTheRoughsPicture": 389725
+ }
+}
