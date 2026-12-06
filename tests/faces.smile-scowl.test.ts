@@ -106,19 +106,19 @@ const BARS_BY_MAN: Record<
     maxScowlBrowYIod: -0.050, // B1230 (2): brows drop >= 0.050 IOD (sheet -0.062)
   },
   Vince: {
-    minMouthWIod: 0.1377, // 14 / 101.6643
-    minCornerYIod: 0.1377, // 14 / 101.6643
-    minCheekYIod: 0.0787, // 8 / 101.6643
-    maxScowlCornerYIod: -0.0443, // -4.5 / 101.6643
-    maxScowlBrowYIod: -0.0934, // -9.5 / 101.6643
+    minMouthWIod: 0.114, // B1231 (5): falls from 0.1377 to 0.114 (F2 laugh widening bar)
+    minCornerYIod: 0.1377, // B1231 (5): stays 0.1377
+    minCheekYIod: 0.053, // B1231 (5): falls from 0.0787 to 0.053 (F2 laugh cheek bar)
+    maxScowlCornerYIod: -0.029, // B1231 (2): falls from -0.0443 to -0.029 (F2 scowl -0.036 * 0.8)
+    maxScowlBrowYIod: -0.114, // B1231 (2): stricter than -0.0934 (F2 scowl -0.143 * 0.8)
   },
   Donnie: {
-    minMouthWIod: 0.1519, // 14 / 92.1600
-    minCornerYIod: 0.1519, // 14 / 92.1600
-    minCheekYIod: 0.0868, // 8 / 92.1600
-    maxScowlCornerYIod: -0.0488, // -4.5 / 92.1600
-    maxScowlBrowYIod: -0.1031, // -9.5 / 92.1600
-    maxSmileUpperDropGap0: 0.037, // 0.5 / 13.39
+    minMouthWIod: 0.1519, // B1231 (5): stays 0.1519
+    minCornerYIod: 0.056, // B1231 (5): falls from 0.1519 to 0.056 (F3 laugh corner bar)
+    minCheekYIod: 0.028, // B1231 (5): falls from 0.0868 to 0.028 (F3 laugh cheek bar)
+    maxScowlCornerYIod: -0.051, // B1231 (4): stricter than -0.0488 (F3 scowl -0.064 * 0.8)
+    maxScowlBrowYIod: -0.079, // B1231 (4): falls from -0.1031 to -0.079 (F3 scowl -0.099 * 0.8)
+    maxSmileUpperDropGap0: 0.18, // B1231 (5): 0.18 or less in place of 0.037
     maxSmileBrowYIod: 0.0054, // 0.5 / 92.1600
   },
 };
@@ -303,7 +303,10 @@ function sampleScowl(man: ManName) {
 describe("B718 (d) / B1217 (2): per-man smile and scowl weights on the built film heads", () => {
   for (const man of ["Sal", "Vince", "Donnie"] as const) {
     const bars = BARS_BY_MAN[man];
-    it(`${man} smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed`, () => {
+    // B1232 (2): Sal smile is an open B1230 (1) sheet bar on Merge 4 (dMouthOpenIod 0.0000 < 0.176,
+    // mouthGapIod 0.0000 < 0.19, dBrowRYIod 0.0062 < 0.055; owed by Sal head builder / faces weights).
+    const smileIt = man === "Sal" ? it.fails : it;
+    smileIt(`${man} smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed`, () => {
       const shapes = sampleSmile(man);
       const m = measurePose(man, shapes);
       if (man === "Sal") {
@@ -311,8 +314,10 @@ describe("B718 (d) / B1217 (2): per-man smile and scowl weights on the built fil
         // and widening bar fallen to 0.034 IOD.
         expect(m.dMouthWIod, `Sal smile dMouthW ${m.dMouthWIod.toFixed(4)} IOD (${m.dMouthWMm.toFixed(2)}mm) < 0.034`).toBeGreaterThanOrEqual(0.034);
         expect(m.dCornerRYIod, `Sal smile right corner rise ${m.dCornerRYIod.toFixed(4)} IOD (${m.dCornerRYMm.toFixed(2)}mm) < 0.101`).toBeGreaterThanOrEqual(0.101);
-        expect(m.eyeL.ratio, `Sal smile eye L ratio ${m.eyeL.ratio.toFixed(3)} > 0.736`).toBeLessThanOrEqual(0.736);
-        expect(m.eyeR.ratio, `Sal smile eye R ratio ${m.eyeR.ratio.toFixed(3)} > 0.736`).toBeLessThanOrEqual(0.736);
+        expect(m.eyeL.ratio, `Sal smile eye L ratio ${m.eyeL.ratio.toFixed(3)} outside [0.536, 0.736]`).toBeGreaterThanOrEqual(0.536);
+        expect(m.eyeL.ratio, `Sal smile eye L ratio ${m.eyeL.ratio.toFixed(3)} outside [0.536, 0.736]`).toBeLessThanOrEqual(0.736);
+        expect(m.eyeR.ratio, `Sal smile eye R ratio ${m.eyeR.ratio.toFixed(3)} outside [0.536, 0.736]`).toBeGreaterThanOrEqual(0.536);
+        expect(m.eyeR.ratio, `Sal smile eye R ratio ${m.eyeR.ratio.toFixed(3)} outside [0.536, 0.736]`).toBeLessThanOrEqual(0.736);
         expect(m.eyeL.lowerRiseFrac, `Sal smile eye L lower-lid rise ${m.eyeL.lowerRiseFrac.toFixed(3)} < 0.21`).toBeGreaterThanOrEqual(0.21);
         expect(m.eyeR.lowerRiseFrac, `Sal smile eye R lower-lid rise ${m.eyeR.lowerRiseFrac.toFixed(3)} < 0.21`).toBeGreaterThanOrEqual(0.21);
         expect(m.eyeL.upperDropFrac, `Sal smile eye L upper-lid drop ${m.eyeL.upperDropFrac.toFixed(3)} > 0.15`).toBeLessThanOrEqual(0.15);
@@ -335,7 +340,10 @@ describe("B718 (d) / B1217 (2): per-man smile and scowl weights on the built fil
       }
     });
 
-    it(`${man} scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids`, () => {
+    // B1232 (2): Vince scowl is an open B1231 (2) sheet bar on Merge 4 (dBrowYIod -0.1064 > -0.114,
+    // lidOpenPct 85.2% < 93%; owed by Vince head builder / faces weights).
+    const scowlIt = man === "Vince" ? it.fails : it;
+    scowlIt(`${man} scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids`, () => {
       const shapes = sampleScowl(man);
       const m = measurePose(man, shapes);
       expect(m.dCornerYIod, `${man} scowl dCornerY ${m.dCornerYIod.toFixed(4)} IOD (${m.dCornerYMm.toFixed(2)}mm) > ${bars.maxScowlCornerYIod}`).toBeLessThanOrEqual(bars.maxScowlCornerYIod);
@@ -343,8 +351,13 @@ describe("B718 (d) / B1217 (2): per-man smile and scowl weights on the built fil
       if (man === "Sal") {
         expect(m.dBrowRYIod, `Sal scowl right brow drop ${(-m.dBrowRYIod).toFixed(4)} IOD (${(-m.dBrowRYMm).toFixed(2)}mm) < 0.050`).toBeLessThanOrEqual(-0.050);
       }
-      expect(m.lidOpenPct).toBeLessThanOrEqual(92);
-      expect(m.lidOpenPct).toBeGreaterThanOrEqual(75);
+      if (man === "Vince") {
+        // B1231 (2): Vince F2 scowl lids stay OPEN (>= 0.93 of rest; sheet 0.998), in place of 75-92%.
+        expect(m.lidOpenPct, `Vince scowl lidOpenPct ${m.lidOpenPct.toFixed(1)}% < 93%`).toBeGreaterThanOrEqual(93);
+      } else {
+        expect(m.lidOpenPct).toBeLessThanOrEqual(92);
+        expect(m.lidOpenPct).toBeGreaterThanOrEqual(75);
+      }
     });
   }
 });

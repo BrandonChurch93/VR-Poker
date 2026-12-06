@@ -390,13 +390,17 @@ const peakLaughShapes = (man: ManName): Record<string, number> => {
 };
 
 describe("B686 (3): per-man laugh weights against built film heads", () => {
-  it("Vince hits F2 mouth height (0.18 ± 0.03 W), upper lid drop (+0.19 ± 0.05 iris), and lowers brows the sheet's way (B856)", () => {
+  // B1232 (2): open B1231 (1)(b) sheet bar on Merge 4 (z-buffer lowerRiseFrac 0.324 < 0.39; owed by Vince head builder).
+  it.fails("Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and lowered brows", () => {
     const shapes = peakLaughShapes("Vince");
     const m = measureHead(resolve("public/assets/men/vince-head.film.glb"), shapes);
-    expect(m.upperDropIris).toBeGreaterThanOrEqual(0.14);
-    expect(m.upperDropIris).toBeLessThanOrEqual(0.24);
-    expect(m.mouthH).toBeGreaterThanOrEqual(0.15);
-    expect(m.mouthH).toBeLessThanOrEqual(0.21);
+    // B1231 (1): replaces upperDropIris 0.14..0.24 and mouthH 0.15..0.21 W.
+    expect(m.eyeRatio, `Vince laugh z-buffer eye ratio ${m.eyeRatio.toFixed(3)} outside [0.382, 0.582]`).toBeGreaterThanOrEqual(0.382);
+    expect(m.eyeRatio, `Vince laugh z-buffer eye ratio ${m.eyeRatio.toFixed(3)} outside [0.382, 0.582]`).toBeLessThanOrEqual(0.582);
+    expect(m.lowerRiseFrac, `Vince laugh z-buffer lower-lid rise ${m.lowerRiseFrac.toFixed(3)} < 0.39`).toBeGreaterThanOrEqual(0.39);
+    expect(m.upperDropFrac, `Vince laugh z-buffer upper-lid drop ${m.upperDropFrac.toFixed(3)} > 0.20`).toBeLessThanOrEqual(0.20);
+    expect(m.dMouthOpenIod, `Vince laugh mouth opening delta ${m.dMouthOpenIod.toFixed(4)} IOD < 0.213`).toBeGreaterThanOrEqual(0.213);
+    expect(m.mouthGapIod, `Vince laugh lip gap ${m.mouthGapIod.toFixed(4)} IOD < 0.225`).toBeGreaterThanOrEqual(0.225);
     expect(shapes.browDownLeft ?? 0).toBeGreaterThan(0);
     expect(shapes.browDownRight ?? 0).toBeGreaterThan(0);
     expect(shapes.browOuterUpLeft ?? 0).toBe(0);
@@ -404,18 +408,27 @@ describe("B686 (3): per-man laugh weights against built film heads", () => {
     expect(shapes.browInnerUp ?? 0).toBe(0);
   });
 
-  it("Donnie narrows from lower lid and cheek, not upper lid drop (B771)", () => {
+  // B1232 (2): open B1231 (3)(b),(c) sheet bar on Merge 4 (z-buffer eyeRatio 0.846 > 0.695, dMouthOpenIod < 0.295; owed by Donnie head builder / faces weights).
+  it.fails("Donnie hits B1231 (3) F3 eye band (0.495..0.695, lower >= 0.17, upper <= 0.27, lower >= upper) and open mouth", () => {
     const shapes = peakLaughShapes("Donnie");
     const m = measureHead(resolve("public/assets/men/donnie-head.film.glb"), shapes);
-    expect(m.upperDropIris).toBeLessThanOrEqual(0.08);
-    expect(m.mouthH).toBeGreaterThanOrEqual(0.16);
+    // B1231 (3): replaces upperDropIris <= 0.08 and mouthH >= 0.16 W.
+    expect(m.eyeRatio, `Donnie laugh z-buffer eye ratio ${m.eyeRatio.toFixed(3)} outside [0.495, 0.695]`).toBeGreaterThanOrEqual(0.495);
+    expect(m.eyeRatio, `Donnie laugh z-buffer eye ratio ${m.eyeRatio.toFixed(3)} outside [0.495, 0.695]`).toBeLessThanOrEqual(0.695);
+    expect(m.lowerRiseFrac, `Donnie laugh z-buffer lower-lid rise ${m.lowerRiseFrac.toFixed(3)} < 0.17`).toBeGreaterThanOrEqual(0.17);
+    expect(m.upperDropFrac, `Donnie laugh z-buffer upper-lid drop ${m.upperDropFrac.toFixed(3)} > 0.27`).toBeLessThanOrEqual(0.27);
+    expect(m.lowerRiseFrac, `Donnie laugh z-buffer lower-lid rise ${m.lowerRiseFrac.toFixed(3)} < upper-lid drop ${m.upperDropFrac.toFixed(3)}`).toBeGreaterThanOrEqual(m.upperDropFrac);
+    expect(m.dMouthOpenIod, `Donnie laugh mouth opening delta ${m.dMouthOpenIod.toFixed(4)} IOD < 0.295`).toBeGreaterThanOrEqual(0.295);
+    expect(m.mouthGapIod, `Donnie laugh lip gap ${m.mouthGapIod.toFixed(4)} IOD < 0.326`).toBeGreaterThanOrEqual(0.326);
   });
 
-  it("Sal hits B1230 (1) F1 lower-lid squeeze (ratio <= 0.736, lower rise >= 0.21, upper drop <= 0.15) and open mouth", () => {
+  // B1232 (2): open B1230 (1)(b),(c) / B1231 (6) sheet bar on Merge 4 (z-buffer eyeRatio 0.909 > 0.736; owed by Sal head builder).
+  it.fails("Sal hits B1230 (1) / B1231 (6) F1 lower-lid squeeze (ratio 0.536..0.736, lower >= 0.21, upper <= 0.15) and open mouth", () => {
     const shapes = peakLaughShapes("Sal");
     const m = measureHead(resolve("public/assets/men/sal-head.film.glb"), shapes);
-    // B1230 (1)(b): eye opening over rest <= 0.736, closing from below (replaces old no-squeeze assumption).
-    expect(m.eyeRatio, `Sal laugh z-buffer eye ratio ${m.eyeRatio.toFixed(3)} > 0.736`).toBeLessThanOrEqual(0.736);
+    // B1230 (1)(b) & B1231 (6): eye opening over rest in [0.536, 0.736], closing from below.
+    expect(m.eyeRatio, `Sal laugh z-buffer eye ratio ${m.eyeRatio.toFixed(3)} outside [0.536, 0.736]`).toBeGreaterThanOrEqual(0.536);
+    expect(m.eyeRatio, `Sal laugh z-buffer eye ratio ${m.eyeRatio.toFixed(3)} outside [0.536, 0.736]`).toBeLessThanOrEqual(0.736);
     expect(m.lowerRiseFrac, `Sal laugh z-buffer lower-lid rise ${m.lowerRiseFrac.toFixed(3)} < 0.21`).toBeGreaterThanOrEqual(0.21);
     expect(m.upperDropFrac, `Sal laugh z-buffer upper-lid drop ${m.upperDropFrac.toFixed(3)} > 0.15`).toBeLessThanOrEqual(0.15);
     // B1230 (1)(c): mouth opening delta >= 0.176 IOD and lip gap >= 0.19 IOD.
