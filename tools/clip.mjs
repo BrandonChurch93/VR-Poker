@@ -98,20 +98,25 @@ export const captionsAskedOf = (o) => {
  * (its field captions: the world's ui.captionsOn when it was made; null where the take does not say). A plate is
  * drawn where a man speaks while both are on (src/ui/words3d.ts). Pure.
  */
-export const captionsRecordOf = ({ asked = null, pageFirst, pageLast, take = null, plates = null }) => {
+export const captionsRecordOf = ({ asked = null, pageFirst, pageLast, take = null, plates = null, words = null }) => {
   const read = typeof pageFirst === "boolean" || typeof pageLast === "boolean";
   const page = read ? pageFirst === true || pageLast === true : asked === "on";
+  // B1856 (2): true only when the plate was MEASURED whole in the picture; the switches alone do not say it.
+  const seenWords = words
+    ? ` The plates in the picture: MEASURED from window.vrPoker.info().plateBoxes after each frame; captions is true only when the switches are on and every plate drawn is ${words.atLeast} or more inside the frame (what stands in front of a plate is not read).`
+    : " The plates in the picture: NOT MEASURED (this page gives no info().plateBoxes, or a chunk was drawn before the tool read them), so captions is not said true (B1856 (2)).";
   return {
-    captions: page && take !== false,
+    captions: page && take !== false && words?.whole === true,
     captionsRead: {
-      what: read
+      what: (read
         ? "MEASURED by the recorder: window.vrPoker.info().captions just after the clip's first and last frames were drawn (the page's switch a frame is drawn with), and the take's own switch (its field captions). true: the plates of the page's words are drawn wherever a man speaks in the clip. " + (plates ? "The frames that hold a plate are counted from window.vrPoker.info().plates after each frame was drawn." : "It reads the switches, not which frames hold a plate (this page gives no info().plates).")
-        : "NOT READ: the page gave no switch; this is what the command asked, and the take's own switch.",
+        : "NOT READ: the page gave no switch; this is what the command asked, and the take's own switch.") + seenWords,
       asked,
       pageFirst: typeof pageFirst === "boolean" ? pageFirst : null,
       pageLast: typeof pageLast === "boolean" ? pageLast : null,
       take: typeof take === "boolean" ? take : null,
       plates,
+      words,
     },
   };
 };
@@ -125,6 +130,52 @@ export const platesOfChunks = (done) => {
   if (!done.length || done.some((d) => !Array.isArray(d.plates))) return null;
   const all = done.flatMap((d) => d.plates);
   return { frames: all.length, first: all.length ? Math.min(...all) : null, last: all.length ? Math.max(...all) : null };
+};
+
+/**
+ * The words in the picture, frame by frame (the lead's B1856 (2)). `read` is what the page said just after the
+ * frame was drawn: `speaking`, how many lines sound at its tick (state().talk.speaking), and `boxes`, the page's
+ * info().plateBoxes (each seen plate's box in px and the share of its area inside the frame). A row for a frame
+ * in which a line sounds or a plate is drawn; undefined for a silent frame; null where the page gives no boxes.
+ * `speakers`: who speaks each caption of the page's list at that tick (state().ui.captions), in the sheets' order.
+ */
+export const wordsRowOf = (frame, read) => {
+  if (!read || !Array.isArray(read.boxes)) return null;
+  const sounds = Number(read.speaking) || 0;
+  if (!sounds && !read.boxes.length) return undefined;
+  // The page uses its sheets in order, whoever speaks (MEASURED: Vince's C6.21 is drawn on the sheet ui.caption.Sal),
+  // so a plate is named by the speaker of the caption at its place in the page's list, where the page says them.
+  const speakers = Array.isArray(read.speakers) && read.speakers.length === read.boxes.length ? read.speakers : null;
+  return { frame, sounds, plates: read.boxes.map((b, i) => ({ man: speakers ? speakers[i] : (b.sheet ?? b.man ?? null), box: b.box ?? null, seen: b.seen })) };
+};
+
+/** The line the tool prints for such a frame: the plate's box in px inside the frame and the share of it seen. */
+export const wordsLineOf = (row) =>
+  `  frame ${row.frame}: ${row.sounds ? "a line sounds" : "no line sounds"}; ` +
+  (row.plates.length ? row.plates.map((b) => `${b.man}'s plate ${b.box ? `at [${b.box.join(", ")}] px` : "behind the camera"}, ${b.seen} of it in the picture`).join("; ") : "no plate is drawn");
+
+/**
+ * Over every chunk: the frames in which a line sounds, those with a plate, those whose every plate is `atLeast`
+ * or more inside the frame, the least share and where. `whole` is what lets a record say captions true: one
+ * plate or more, and none under `atLeast`. Frames in which a line sounds and the page draws no plate are counted
+ * apart (a sound with no words has none to show). Null: a chunk carries no rows, so it was not read. Pure.
+ */
+export const wordsSeenOf = (done, atLeast = 0.98) => {
+  if (!done.length || done.some((d) => !Array.isArray(d.words))) return null;
+  const rows = done.flatMap((d) => d.words);
+  const withPlate = rows.filter((r) => r.plates.length);
+  let leastSeen = null;
+  for (const r of withPlate) for (const b of r.plates) if (!leastSeen || b.seen < leastSeen.seen) leastSeen = { frame: r.frame, man: b.man, seen: b.seen };
+  const wholeFrames = withPlate.filter((r) => r.plates.every((b) => b.seen >= atLeast)).length;
+  return {
+    atLeast,
+    voicedFrames: rows.filter((r) => r.sounds).length,
+    plateFrames: withPlate.length,
+    wholeFrames,
+    voicedWithoutPlate: rows.filter((r) => r.sounds && !r.plates.length).length,
+    leastSeen,
+    whole: withPlate.length > 0 && wholeFrames === withPlate.length,
+  };
 };
 
 const frameName = (i) => `f${String(i).padStart(6, "0")}.png`;
@@ -347,14 +398,29 @@ const run = async (argv) => {
       const t0 = now();
       // The chunk's frames drawn with a plate of the page's words (B1730 (1)); null once the page gives no count.
       let withPlate = [];
+      let wordsRows = [];
       for (let k = 0; k < c.count; k++) {
         const f0 = now();
         const frameIdx = c.from + k;
         const bytes = await draw(frameIdx);
         writeFileSync(join(frames, frameName(k)), bytes);
-        const plates = await page.evaluate(() => window.vrPoker.info().plates);
+        const seenNow = await page.evaluate(() => {
+          const i = window.vrPoker.info();
+          const world = window.vrPoker.state?.();
+          const speaking = world?.talk?.speaking;
+          const said = world?.ui?.captions;
+          return { plates: i.plates, boxes: i.plateBoxes, speaking: Array.isArray(speaking) ? speaking.length : null, speakers: Array.isArray(said) ? said.filter((c) => c.place).map((c) => c.speaker) : null };
+        });
+        const plates = seenNow.plates;
         if (typeof plates !== "number") withPlate = null;
         else if (withPlate && plates > 0) withPlate.push(frameIdx);
+        // B1856 (2): each frame in which a line sounds, with the plate's box in px and the share of it in the picture.
+        const wordsRow = wordsRowOf(frameIdx, seenNow);
+        if (wordsRow === null) wordsRows = null;
+        else if (wordsRows && wordsRow) {
+          wordsRows.push(wordsRow);
+          console.log(wordsLineOf(wordsRow));
+        }
         if (frameIdx === plan.from) {
           state.firstFrameSha256 = sha256(bytes);
           state.standInsFirst = await page.evaluate(() => {
@@ -394,7 +460,7 @@ const run = async (argv) => {
       if (!got || got.frames !== c.count) throw new Error(`Chunk ${c.index} was encoded with ${got?.frames ?? 0} frames, not ${c.count}; its frames are kept in ${shown(frames)}.`);
       rmSync(frames, { recursive: true, force: true });
       state.now = null;
-      state.done.push({ index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)), plates: withPlate });
+      state.done.push({ index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)), plates: withPlate, words: wordsRows });
       state.done.sort((a, b) => a.index - b.index);
       state.drawSeconds = Number((state.drawSeconds + seconds(t0)).toFixed(2));
       save();
@@ -447,7 +513,7 @@ const run = async (argv) => {
     writeJson(`${out}.record.json`, {
       ...base, what: "clip", name,
       take: { preset: take.preset, seed: take.seed, sha256: takeSha256, file: o.take ? resolve(o.take) : null, kept: shown(join(dir, "take.json")), ticks: take.ticks, tickHz: take.clock.tickHz },
-      view, tier, samples: info.samples, format, ...captionsRecordOf({ asked: captionsAskedOf(o), pageFirst: state.captionsFirst ?? endInfo.captions, pageLast: state.captionsLast ?? endInfo.captions, take: typeof take.captions === "boolean" ? take.captions : null, plates: platesOfChunks(state.done) }), from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
+      view, tier, samples: info.samples, format, ...captionsRecordOf({ asked: captionsAskedOf(o), pageFirst: state.captionsFirst ?? endInfo.captions, pageLast: state.captionsLast ?? endInfo.captions, take: typeof take.captions === "boolean" ? take.captions : null, plates: platesOfChunks(state.done), words: wordsSeenOf(state.done) }), from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
       drawnAlone, drawnAloneMeasured, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
       renderer: endInfo.renderer, standIns, stats,
       sound: { mixCode, mix: cfg.mix, stats: m.stats, levelRule: m.rule,
