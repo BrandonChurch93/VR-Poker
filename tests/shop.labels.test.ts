@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { BOUGHT, KINDS } from "../src/scenes/table/kinds";
 import { buildShopKindMesh, buildShopPropMesh } from "../src/shop/props3d";
 import type { ShopItemId } from "../src/shop/catalog";
+import { loadShopFaces, SHOP_FACES, type FaceScope } from "../src/shop/type";
 
 interface Drawn { text: string; font: string; wide: number; at: [number, number] }
 interface Picture { drawn: Drawn[]; grounds: number }
@@ -59,7 +60,9 @@ const hadDocument = (globalThis as { document?: unknown }).document;
 const withDocument = (pictures: Picture[]): void => {
   Object.defineProperty(globalThis, "document", { configurable: true, writable: true, value: standInDocument(pictures) });
 };
-afterEach(() => {
+afterEach(async () => {
+  // No page: nothing to wait for, as in every other test file.
+  await loadShopFaces({}, true);
   if (hadDocument === undefined) Reflect.deleteProperty(globalThis, "document");
   else Object.defineProperty(globalThis, "document", { configurable: true, writable: true, value: hadDocument });
 });
@@ -139,5 +142,50 @@ describe("the letters of a label on a bottle made narrower (B831, 2)", () => {
     const widest = Math.max(...pictures[0].drawn.map((d) => d.text.length * 0.6 * Number(/(\d+)px/.exec(d.font)![1]) * d.wide));
     expect(widest).toBeCloseTo(216, 9);
     expect(labelsOf(thing)[0].userData.lettersWide).toBeCloseTo(216 / (7 * 0.6 * 32), 9);
+  });
+});
+
+// The label's type is the card's bundled typewriter face (src/shop/type.ts), not a face of the device (the
+// lead's B1871, 3). The models are made as the shop is built, before the faces are in: a label made then is drawn
+// again when they are.
+describe("a label's type is the bundled typewriter face (B1871, 3)", () => {
+  it("every line of a label asks for the bundled typewriter face and names no other", () => {
+    const pictures: Picture[] = [];
+    withDocument(pictures);
+    for (const item of ["tonic", "extinguisher", "whiskey_bottle", "beer"] as ShopItemId[]) buildShopPropMesh(item);
+    const fonts = new Set(pictures.flatMap((p) => p.drawn.map((d) => d.font)));
+    expect([...fonts].sort()).toEqual([`bold 24px '${SHOP_FACES.typewriter.family}'`, `bold 32px '${SHOP_FACES.typewriter.family}'`]);
+  });
+
+  it("a label made while the faces are on their way is drawn again when they are in, with the width its letters were asked at; one made after is drawn once", async () => {
+    const settle: (() => void)[] = [];
+    class Face {
+      load(): Promise<unknown> {
+        return new Promise<unknown>((yes) => settle.push(() => yes(this)));
+      }
+    }
+    const scope: FaceScope = { FontFace: Face as unknown as FaceScope["FontFace"], document: { fonts: { add: () => undefined } } };
+    const loading = loadShopFaces(scope, true);
+    const pictures: Picture[] = [];
+    withDocument(pictures);
+    const plain = buildShopPropMesh("tonic" as ShopItemId);
+    const narrowed = thingOf("whiskey_bottle" as ShopItemId);
+    // made: the tonic drawn once; the bottle once as made and once wider (B831, 2)
+    expect(pictures.map((p) => p.grounds)).toEqual([1, 2]);
+    const before = pictures.map((p) => p.drawn.map((d) => [d.text, d.wide]));
+    const wideBefore = labelsOf(narrowed)[0].userData.lettersWide;
+    expect(wideBefore).toBeGreaterThan(1);
+    settle.forEach((yes) => yes());
+    await loading;
+    await Promise.resolve();
+    expect(pictures.map((p) => p.grounds)).toEqual([2, 3]);
+    expect(pictures.map((p) => p.drawn.map((d) => [d.text, d.wide]))).toEqual(before);
+    expect(labelsOf(narrowed)[0].userData.lettersWide).toBe(wideBefore);
+    expect(labelsOf(plain)[0].userData.lettersWide).toBe(1);
+    expect(labelsOf(plain)[0].version).toBeGreaterThan(1);
+    // after the faces are in, a label is drawn once
+    buildShopPropMesh("beer" as ShopItemId);
+    await Promise.resolve();
+    expect(pictures[2].grounds).toBe(1);
   });
 });

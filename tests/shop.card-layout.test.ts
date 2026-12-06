@@ -109,10 +109,10 @@ const parseFontPx = (font: string): number => {
   return m ? Number(m[1]) : 16;
 };
 
-/** Realistic proportional width estimator for Courier New (monospace) and Georgia (serif). */
+/** A width estimator for the typewriter's face and the pen's (as it was for Courier New and Georgia: 0.61 and 0.58 of the size a character). */
 const estimateTextWidth = (text: string, font: string): number => {
   const px = parseFontPx(font);
-  const ratio = font.includes("Georgia") ? 0.58 : 0.61;
+  const ratio = font.includes("Shop Pen") ? 0.58 : 0.61;
   return text.length * px * ratio;
 };
 

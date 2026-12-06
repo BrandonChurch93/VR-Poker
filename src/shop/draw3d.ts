@@ -1733,6 +1733,9 @@ export const buildShopScene = (
   ctx: Ctx,
   options: ShopSceneOptions = {},
 ): ShopSceneDrawer => {
+  // The card's two faces are asked for first, as the shop is built: the card's first draw waits for them (see
+  // draw), and a label of a model made below before they are in is drawn again when they are (src/shop/props3d.ts).
+  void loadShopFaces();
   const cfg = ctx.config;
   const group = new THREE.Group();
   group.name = "shop.scene";
@@ -1909,8 +1912,6 @@ export const buildShopScene = (
 
   let lastKey = "";
   let redrawCount = 0;
-  // The card's two faces are asked for as the shop is built; the card's first draw waits for them (see draw).
-  void loadShopFaces();
   let hiddenStandIn: THREE.Object3D | null = null;
   let disposed = false;
 

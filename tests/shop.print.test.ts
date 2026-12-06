@@ -75,7 +75,7 @@ const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[
   let path: [number, number][] = [];
   let moved = 0;
   const pxOf = (font: string): number => Number(/(\d+(?:\.\d+)?)px/.exec(font)?.[1] ?? 10);
-  const typeOf = (font: string): TypeName => (font.includes("Georgia") ? "pen" : "mono");
+  const typeOf = (font: string): TypeName => (font.includes("Shop Pen") ? "pen" : "mono");
   const wide = (text: string, font: string): number => widthOf(text, typeOf(font)) * pxOf(font);
   const now: Record<string, unknown> = { font: "10px monospace", fillStyle: "", strokeStyle: "", lineWidth: 1, textAlign: "left", textBaseline: "alphabetic", globalAlpha: 1 };
   const does: Record<string, (...a: never[]) => unknown> = {

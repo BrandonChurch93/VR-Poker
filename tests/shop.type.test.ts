@@ -151,6 +151,30 @@ describe("the card's two faces travel with the game (B1845, 6)", () => {
     expect(hosts).toEqual([]);
   });
 
+  it("no face of the device anywhere in the shop (B1871, 3): every type asked for under src/shop is one of the two bundled families and no other family is named", () => {
+    expect([TYPEWRITER, PEN]).toEqual(["'Shop Typewriter'", "'Shop Pen'"]);
+    const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(resolve(dir, e.name)) : e.name.endsWith(".ts") ? [resolve(dir, e.name)] : []));
+    const sources = files(SHOP_DIR);
+    expect(sources.length).toBeGreaterThan(20);
+    const named: string[] = [];
+    const bare: string[] = [];
+    let asks = 0;
+    for (const file of sources) {
+      // The code alone: a comment may speak of a face.
+      const code = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\s\/\/ .*$/gm, "");
+      const name = file.slice(SHOP_DIR.length + 1);
+      for (const m of code.matchAll(/\b(Courier(?: New)?|monospace|sans-serif|serif|Georgia|Arial|Helvetica|Times(?: New Roman)?|Verdana|Tahoma|Menlo|Consolas|system-ui|ui-monospace|cursive|fantasy)\b/gi)) named.push(`${name}: ${m[1]}`);
+      // Every string that asks a canvas for type (a size in px, then a family) names it by one of the two constants.
+      for (const m of code.matchAll(/(["'`])((?:(?!\1)[^\n])*px (?:(?!\1)[^\n])*)\1/g)) {
+        asks += 1;
+        if (!m[2].includes("${TYPEWRITER}") && !m[2].includes("${PEN}")) bare.push(`${name}: ${m[2]}`);
+      }
+    }
+    expect(named).toEqual([]);
+    expect(bare).toEqual([]);
+    expect(asks).toBeGreaterThan(15);
+  });
+
   it("each face's file is the one its makers gave out, with its licence's text beside it", () => {
     const sha = (file: string): string => createHash("sha256").update(readFileSync(resolve(TYPE_DIR, file))).digest("hex");
     const readme = readFileSync(resolve(TYPE_DIR, "README.md"), "utf8");
