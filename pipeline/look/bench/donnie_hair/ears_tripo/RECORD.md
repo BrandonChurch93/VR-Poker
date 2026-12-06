@@ -373,3 +373,23 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
 - TOLD BESIDE: the bytes each copy gains on disk, the picture's bytes on the card (262,144; 349,524 with all levels), the draws (4), whether the page's record shows the picture on the material.
 - NOT YET MEASURED at the time of this writing.
 - ADDED 2:56:22 PM MT, BEFORE THEY ARE MADE OR DRAWN (the first six kinds are read; their numbers follow below): three more kinds under the same rows, since the readings show the normals alone bring the two frames nearer each other and the picture takes the grey out: n05 with the picture at 1.0 (n05p10) and at 0.93 (n05p093; a picture made by `rough_picture_cost.py --hair 0.93`), and n3 with the picture at 1.0 (n3p10). No colour texel is changed in them.
+- READ 3:02:39 PM MT (MEASURED; every copy is a TRIAL COPY in /tmp, bound nowhere; rough tier, 4 draws before and after; game tree 4bd5686b; 1x = 70 degrees upright; forward at rest -1, 0, -0.0003, toPlayer -0.8652, -0.0096, 0.5014; his file's stills /tmp/earp/g10; jsons `proofs/donnie.r26.roughpic.*`). Each line: minus his file, at rest / toPlayer.
+  - p086 (cb12ef97 + the picture, hair 0.86; sha 33bdb43c, 3,418,768 B, +1,092 B; the picture 893 B, green 184 on 58,446 texels and 219 on 7,090): whole L +4.00 / -0.17; roll grey +9.47 / +0.06; lines' share 0.348 / 0.166.
+  - p10 (hair 1.0; sha 834766e8, 3,418,764 B): whole +1.42 / -1.77; roll +6.73 / -2.38; lines 0.327 / 0.135.
+  - s086 (n05s + 0.86): whole -1.69 / -4.85; roll +0.55 / -5.83; lines 0.405 / 0.296.
+  - n05h (n05 + strand shade, strength 0.5, floor 0.7; no picture): whole +5.05 / +1.13; roll +8.46 / +1.85; lines 0.546 / 0.547.
+  - h086 (n05h + 0.86): whole +0.63 / -2.34; roll +3.40 / -3.08; lines 0.446 / 0.318.
+  - h10 (n05h + 1.0): whole -2.08 / -4.24; roll +0.88 / -5.77; lines 0.424 / 0.238.
+  - n05p10 (n05 + 1.0; sha feaf704f; +1,088 B over n05): whole +0.74 / -1.18; roll +4.54 / -2.27; lines 0.445 / 0.286.
+  - n05p093 (n05 + 0.93, green 237; sha 20ddf8b3): whole +1.49 / -0.73; roll +5.15 / -1.62; lines 0.441 / 0.301.
+  - n3p10 (n3 + 1.0; sha d01017d0): whole +0.81 / -1.12; roll +4.79 / -2.01; lines 0.325 / 0.186.
+  - The darkest tenth is within 3 in every kind and frame (largest +2.65, p086 and p10 in the roll at rest).
+  - ROW A: NOT MET by any of the nine. Nearest: n05p10 misses in one place, the roll at rest, +4.54 against 4 (the whole is inside 1.5 in both frames); n3p10 the same place, +4.79; n05p093 the same, +5.15; h086 misses in one place, the whole toPlayer, -2.34 against 1.5.
+  - ROW B: NOT MET by any kind that carries the picture (0.135 to 0.446; the bar is 0.5): the picture takes the lines with the grey. n05h alone stands by the count (0.546 / 0.547) and misses row A widely.
+  - The picture is taken by the game: p086 reads as the copy with the shared material's roughness did (+4.00 / -0.17 against +3.97 / -0.20), p10 likewise (+1.42 / -1.77 against +1.42 / -1.78).
+  - ROW C (skin; against the same head without the picture): cheek box, 0 px with a step over 8 in both frames for p10, p086, n05p10, n05p093 (largest step 1): MET. Told beside, forehead box at rest: p10 55 px over 8 of 2,059 (largest 18), p086 38 (largest 16), n05p10 55 (largest 23), n05p093 52 (largest 21); the px that differ there have a mean r, g, b of 98, 57, 54, which is the fringe's border and not open skin (RECKONED from the colour, not shown by a mask). Whole frame, n05p10 at rest: 21,615 px differ, 7,202 over 8, 1,018 over 30, largest 50; toPlayer 12,677 / 4,517 / 596 / 46.
+  - BYTES: about +1.1 KB on disk; 262,144 B on the card (349,524 with all levels); textures on the head 2 to 3; draws 4 to 4.
+  - RECKONED from the nine (straight lines between the kinds, not measured): no strength of the strand shade over the whole hair with any value of the picture meets row A; the whole toPlayer wants the hair no darker and the roll at rest wants it 0.6 to 1.7 grey darker. His roll gains 6.0 grey from rest to toPlayer, n05p10's loses 0.8. What is left is in the roll alone.
+  - SEEN (`proofs/donnie.r26.roughpic.named.x1.rest.jpg`, `…toPlayer.jpg`; named strips, not blind; his file, cb12ef97 as it is, n05, n05p10, n05p093, n3p10): with the picture the pale grey streaks of cb12ef97 are not seen and the hair is near his file's darkness; the roll shows short dashes and rows of dots where his file shows long unbroken strands; the three picture kinds are not told apart by me at this size.
+  - NOT DONE: the film file; a 26.3-degree still of his file for Donnie; a blind sheet (no kind meets the rows).
+- r2's key (lot 3046) is in git from this commit, the lead having written in B1812 (1) that r2 is read: `proofs/donnie.r26.rimstrands.blind.key.json`.

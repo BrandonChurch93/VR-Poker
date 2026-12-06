@@ -1,0 +1,54 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rough_picture_trial.py",
+ "head": "n3.glb",
+ "headSha256": "c9bd7e2f0d556d466c2eb797a41e5bdbb2f963c766dcbb292cc8373e4dd7610c",
+ "headBytes": 4304956,
+ "material": "donnie_clay_face",
+ "roughnessFactorWas": 0.72,
+ "roughnessFactorNow": 1.0,
+ "metallicFactor": 0,
+ "picture": {
+  "file": "rough.256.twoValues_0.72_1.0.png",
+  "sha256": "aa355f465c45a6310c258d6e8b00cde304acfdd99e1466c37eb5e98c425a3a30",
+  "bytes": 889,
+  "side": [
+   256,
+   256
+  ],
+  "mode": "RGB",
+  "greenValues_roughness_texels": [
+   [
+    184,
+    0.7216,
+    58446
+   ],
+   [
+    255,
+    1.0,
+    7090
+   ]
+  ],
+  "red_least_most": [
+   0,
+   0
+  ],
+  "blue_least_most": [
+   0,
+   0
+  ]
+ },
+ "picturesInTheFile_before_after": [
+  2,
+  3
+ ],
+ "draws_before_after": [
+  4,
+  4
+ ],
+ "bytesOnTheCard_level0_rgba8": 262144,
+ "bytesOnTheCard_withAllLevels": 349524,
+ "out": "n3p10.glb",
+ "outSha256": "d01017d02815f2a6ff8ef62d96e437d7dbe28f52f88006d3e9ec63c7cf84f753",
+ "outBytes": 4306044,
+ "bytesMore": 1088
+}
