@@ -23,8 +23,28 @@
   }
  },
  "ofThe142": {
-  "rows_3758_3761_1190_1146_3753": "about 95 px: the dark line painted between the lips in Brandon's file (mean level 62), riding on the upper lip",
-  "upperLipsUnderside": "the rest: rows 1131, 6142, 1138, 1143, 3771 (paint about 150, the surface faces down)"
+  "correction": "An earlier form of this file called about 95 px on rows 3758, 3761, 1190, 1146, 3753 'the dark line painted between the lips in Brandon's file'. That was wrong. MEASURED per pixel (the hit's place in the triangle gives the place in the colour picture; hit off the triangle's plane median 0.002 mm): those px carry the moustache's own paint.",
+  "onMoustachePaintPx": 105,
+  "rule": "paint luminance under 60 in the head's colour picture at the hit (0.2126 R + 0.7152 G + 0.0722 B)",
+  "othersPx": 37,
+  "othersRows": {
+   "1131": 17,
+   "6142": 6,
+   "1138": 3,
+   "1190": 3,
+   "1137": 2,
+   "3763": 1,
+   "3756": 1,
+   "3778": 1
+  },
+  "othersPaintMedianRGB": [
+   213,
+   118,
+   118
+  ],
+  "othersAre": "the upper lip's underside in shade and specks at the corner at the viewer's right",
+  "why": "the upper lip under the moustache is under 10 px tall in the laugh from the seat, so the 10 px ring around the opening reaches the moustache",
+  "noTexelChanged": true
  },
  "barePointsThroughTheHead": {
   "file": "bare_points_through_the_head_rough_454_poses__a7493b56.json",
@@ -52,5 +72,59 @@
   "noSkinInsideTheOpening": "NOT MET (129 px lit lining or bag; 16 of them over 2 px from the skin on a7493b56)",
   "row8617Hole0In454Poses": "MET by count on a7493b56 (0 px in 0 poses)",
   "lowerLipsStraightEdge": "NOT MET, not worked on in these commits"
+ },
+ "trialNotLanded": {
+  "what": "lip_split.py (code 6cc75ef0) on the rough head of 900b8e93: --zone 3,10 --cut-within 4 --longest 4 --most-points 180 --field, then open_normals.py --do shape-normals --near-lips 3,8 --touch 2.5. The file is not in git (sha256 6206f674..., 3,578,576 B).",
+  "cuts": 150,
+  "pointsMade": 180,
+  "trianglesMade": 304,
+  "points": 7741,
+  "triangles": 13924,
+  "restPointsMoved": 0,
+  "laughFromTheSeatAt3x": {
+   "900b8e93": {
+    "openingPx": 3634,
+    "lowerLipLongestStraightRunPx": 38.6,
+    "runFromToX": [
+     563,
+     586
+    ],
+    "cornerAngleDeg": 23.6,
+    "openingHeightAt2_5_10_20PxFromTheRightEnd": [
+     2,
+     4,
+     10,
+     22
+    ],
+    "blackOutsidePx": 142,
+    "onMoustachePaintPx": 105,
+    "othersPx": 37,
+    "litInsidePx": 129
+   },
+   "trial": {
+    "openingPx": 4389,
+    "lowerLipLongestStraightRunPx": 37.5,
+    "runFromToX": [
+     570,
+     595
+    ],
+    "cornerAngleDeg": 33.6,
+    "openingHeightAt2_5_10_20PxFromTheRightEnd": [
+     21,
+     24,
+     29,
+     36
+    ],
+    "blackOutsidePx": 216,
+    "onMoustachePaintPx": 104,
+    "othersPx": 112,
+    "litInsidePx": 275
+   }
+  },
+  "restStillAgainst900b8e93": {
+   "pxThatDifferAtAll": 192,
+   "byOver8Of255": 6
+  },
+  "reading": "the straight run is not shorter (38.6 to 37.5 px, tolerance 0.75 px), the black outside on skin paint and the lit px inside both rose; the trial is not landed"
  }
 }
