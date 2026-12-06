@@ -1,0 +1,691 @@
+{
+  "made": "Dec 6, 2026, 12:08 AM MT",
+  "agent": "lead",
+  "commit": "0a74e85f4a6abbf891d5fa362ac853f9ddb96553",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "untracked": [],
+  "what": "Donnie's R hand's way into rest, b1326_after: a sheet of 10 pictures",
+  "tier": "rough",
+  "format": {
+    "width": 1920,
+    "height": 3156,
+    "name": "1920x3156"
+  },
+  "cell": {
+    "width": 960,
+    "height": 540,
+    "name": "960x540"
+  },
+  "seed": 2,
+  "preset": "night.first",
+  "lines": "the list read (the page's night)",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      0.398,
+      0.783,
+      -0.143
+    ],
+    "fov": 26.27556255681157
+  },
+  "times": 3,
+  "hold": "donnie_hold_R",
+  "before": "\"idle\" variant 0 begun at tick 12144, left 64 ticks in, not marked a cut",
+  "frames": [
+    {
+      "tick": 12212,
+      "action": "sip",
+      "variant": 1,
+      "since": 12208,
+      "hold": [
+        0.5421954351469708,
+        0.8013290478524223,
+        -0.11971323735721803
+      ],
+      "eye": [
+        0,
+        1.2,
+        0.9
+      ],
+      "aim": [
+        0.398,
+        0.783,
+        -0.143
+      ],
+      "eyeIs": "the seat's eye",
+      "glasses": [
+        {
+          "id": "glass.You",
+          "middle": [
+            0.238,
+            0.7825,
+            0.328
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Sal",
+          "middle": [
+            0.219,
+            0.7825,
+            -0.38
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Vince",
+          "middle": [
+            -0.39,
+            0.7825,
+            -0.112
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Donnie",
+          "middle": [
+            0.398,
+            0.7825,
+            -0.143
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        }
+      ]
+    },
+    {
+      "tick": 12212,
+      "action": "sip",
+      "variant": 1,
+      "since": 12208,
+      "hold": [
+        0.5421954351469708,
+        0.8013290478524223,
+        -0.11971323735721803
+      ],
+      "eye": [
+        0.398,
+        1.383,
+        -0.142
+      ],
+      "aim": [
+        0.398,
+        0.783,
+        -0.143
+      ],
+      "eyeIs": "NOT the seat's eye",
+      "glasses": [
+        {
+          "id": "glass.You",
+          "middle": [
+            0.238,
+            0.7825,
+            0.328
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Sal",
+          "middle": [
+            0.219,
+            0.7825,
+            -0.38
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Vince",
+          "middle": [
+            -0.39,
+            0.7825,
+            -0.112
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Donnie",
+          "middle": [
+            0.398,
+            0.7825,
+            -0.143
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        }
+      ]
+    },
+    {
+      "tick": 12216,
+      "action": "sip",
+      "variant": 1,
+      "since": 12208,
+      "hold": [
+        0.544823359063408,
+        0.8128270252020795,
+        -0.18563256915877652
+      ],
+      "eye": [
+        0,
+        1.2,
+        0.9
+      ],
+      "aim": [
+        0.398,
+        0.783,
+        -0.143
+      ],
+      "eyeIs": "the seat's eye",
+      "glasses": [
+        {
+          "id": "glass.You",
+          "middle": [
+            0.238,
+            0.7825,
+            0.328
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Sal",
+          "middle": [
+            0.219,
+            0.7825,
+            -0.38
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Vince",
+          "middle": [
+            -0.39,
+            0.7825,
+            -0.112
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Donnie",
+          "middle": [
+            0.398,
+            0.7825,
+            -0.143
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        }
+      ]
+    },
+    {
+      "tick": 12216,
+      "action": "sip",
+      "variant": 1,
+      "since": 12208,
+      "hold": [
+        0.544823359063408,
+        0.8128270252020795,
+        -0.18563256915877652
+      ],
+      "eye": [
+        0.398,
+        1.383,
+        -0.142
+      ],
+      "aim": [
+        0.398,
+        0.783,
+        -0.143
+      ],
+      "eyeIs": "NOT the seat's eye",
+      "glasses": [
+        {
+          "id": "glass.You",
+          "middle": [
+            0.238,
+            0.7825,
+            0.328
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Sal",
+          "middle": [
+            0.219,
+            0.7825,
+            -0.38
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Vince",
+          "middle": [
+            -0.39,
+            0.7825,
+            -0.112
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Donnie",
+          "middle": [
+            0.398,
+            0.7825,
+            -0.143
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        }
+      ]
+    },
+    {
+      "tick": 12220,
+      "action": "sip",
+      "variant": 1,
+      "since": 12208,
+      "hold": [
+        0.5017630886540015,
+        0.8235709380389643,
+        -0.24640413456351717
+      ],
+      "eye": [
+        0,
+        1.2,
+        0.9
+      ],
+      "aim": [
+        0.398,
+        0.783,
+        -0.143
+      ],
+      "eyeIs": "the seat's eye",
+      "glasses": [
+        {
+          "id": "glass.You",
+          "middle": [
+            0.238,
+            0.7825,
+            0.328
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Sal",
+          "middle": [
+            0.219,
+            0.7825,
+            -0.38
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Vince",
+          "middle": [
+            -0.39,
+            0.7825,
+            -0.112
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Donnie",
+          "middle": [
+            0.398,
+            0.7825,
+            -0.143
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        }
+      ]
+    },
+    {
+      "tick": 12220,
+      "action": "sip",
+      "variant": 1,
+      "since": 12208,
+      "hold": [
+        0.5017630886540015,
+        0.8235709380389643,
+        -0.24640413456351717
+      ],
+      "eye": [
+        0.398,
+        1.383,
+        -0.142
+      ],
+      "aim": [
+        0.398,
+        0.783,
+        -0.143
+      ],
+      "eyeIs": "NOT the seat's eye",
+      "glasses": [
+        {
+          "id": "glass.You",
+          "middle": [
+            0.238,
+            0.7825,
+            0.328
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Sal",
+          "middle": [
+            0.219,
+            0.7825,
+            -0.38
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Vince",
+          "middle": [
+            -0.39,
+            0.7825,
+            -0.112
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Donnie",
+          "middle": [
+            0.398,
+            0.7825,
+            -0.143
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        }
+      ]
+    },
+    {
+      "tick": 12224,
+      "action": "sip",
+      "variant": 1,
+      "since": 12208,
+      "hold": [
+        0.47841585811422493,
+        0.8154088555446856,
+        -0.22462994786993598
+      ],
+      "eye": [
+        0,
+        1.2,
+        0.9
+      ],
+      "aim": [
+        0.398,
+        0.783,
+        -0.143
+      ],
+      "eyeIs": "the seat's eye",
+      "glasses": [
+        {
+          "id": "glass.You",
+          "middle": [
+            0.238,
+            0.7825,
+            0.328
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Sal",
+          "middle": [
+            0.219,
+            0.7825,
+            -0.38
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Vince",
+          "middle": [
+            -0.39,
+            0.7825,
+            -0.112
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Donnie",
+          "middle": [
+            0.398,
+            0.7825,
+            -0.143
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        }
+      ]
+    },
+    {
+      "tick": 12224,
+      "action": "sip",
+      "variant": 1,
+      "since": 12208,
+      "hold": [
+        0.47841585811422493,
+        0.8154088555446856,
+        -0.22462994786993598
+      ],
+      "eye": [
+        0.398,
+        1.383,
+        -0.142
+      ],
+      "aim": [
+        0.398,
+        0.783,
+        -0.143
+      ],
+      "eyeIs": "NOT the seat's eye",
+      "glasses": [
+        {
+          "id": "glass.You",
+          "middle": [
+            0.238,
+            0.7825,
+            0.328
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Sal",
+          "middle": [
+            0.219,
+            0.7825,
+            -0.38
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Vince",
+          "middle": [
+            -0.39,
+            0.7825,
+            -0.112
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Donnie",
+          "middle": [
+            0.398,
+            0.7825,
+            -0.143
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        }
+      ]
+    },
+    {
+      "tick": 12228,
+      "action": "sip",
+      "variant": 1,
+      "since": 12208,
+      "hold": [
+        0.451812753135569,
+        0.8068364267434643,
+        -0.19814212823976496
+      ],
+      "eye": [
+        0,
+        1.2,
+        0.9
+      ],
+      "aim": [
+        0.398,
+        0.783,
+        -0.143
+      ],
+      "eyeIs": "the seat's eye",
+      "glasses": [
+        {
+          "id": "glass.You",
+          "middle": [
+            0.238,
+            0.7825,
+            0.328
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Sal",
+          "middle": [
+            0.219,
+            0.7825,
+            -0.38
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Vince",
+          "middle": [
+            -0.39,
+            0.7825,
+            -0.112
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Donnie",
+          "middle": [
+            0.398,
+            0.7825,
+            -0.143
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        }
+      ]
+    },
+    {
+      "tick": 12228,
+      "action": "sip",
+      "variant": 1,
+      "since": 12208,
+      "hold": [
+        0.451812753135569,
+        0.8068364267434643,
+        -0.19814212823976496
+      ],
+      "eye": [
+        0.398,
+        1.383,
+        -0.142
+      ],
+      "aim": [
+        0.398,
+        0.783,
+        -0.143
+      ],
+      "eyeIs": "NOT the seat's eye",
+      "glasses": [
+        {
+          "id": "glass.You",
+          "middle": [
+            0.238,
+            0.7825,
+            0.328
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Sal",
+          "middle": [
+            0.219,
+            0.7825,
+            -0.38
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Vince",
+          "middle": [
+            -0.39,
+            0.7825,
+            -0.112
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        },
+        {
+          "id": "glass.Donnie",
+          "middle": [
+            0.398,
+            0.7825,
+            -0.143
+          ],
+          "fromUprightDeg": 0,
+          "drawn": true
+        }
+      ]
+    }
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

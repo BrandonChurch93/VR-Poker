@@ -1,0 +1,17 @@
+pierces while the hand has a stack 0 of 9461 drawings; at other times of a push clip 4 of 9707: seed 1987 Donnie wrist tick 38428 donnie.action.call.1 step 3, 6.4 mm under | seed 1987 Donnie wrist tick 38429 donnie.action.call.1 step 3, 6.4 mm under | seed 1987 Donnie wrist tick 38430 donnie.action.call.1 step 3, 6.4 mm under | seed 1987 Donnie wrist tick 38431 donnie.action.call.1 step 3, 6.4 mm under
+pierces while the hand has a stack 0 of 331 drawings; at other times of a push clip 0 of 342
+pierces while the hand has a stack 0 of 9461 drawings; at other times of a push clip 4 of 9714: seed 1987 Donnie wrist tick 38428 donnie.action.call.1 step 3, 6.4 mm under | seed 1987 Donnie wrist tick 38429 donnie.action.call.1 step 3, 6.4 mm under | seed 1987 Donnie wrist tick 38430 donnie.action.call.1 step 3, 6.4 mm under | seed 1987 Donnie wrist tick 38431 donnie.action.call.1 step 3, 6.4 mm under
+pierces while the hand has a stack 0 of 331 drawings; at other times of a push clip 0 of 342
+     ✓ every push clip of both files has its touch and its let go, in order and inside the clip 5ms
+     ✓ the shares: nought before the ease, whole from the first touch to the last let go, the way to the money whole at a touch and nought at a let go 7ms
+     × rough: three whole nights of the page (night.first, seeds 2, 1987, 3) 141194ms
+     ✓ rough: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same  27247ms
+     × film: three whole nights of the page (night.first, seeds 2, 1987, 3) 162363ms
+     ✓ film: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same  27417ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: a wrist or an elbow under the felt at other times of a push clip: expected [ …(4) ] to deeply equal []
+    127|   expect(inHand, "pierces while the hand has a stack").toEqual([]);
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Duration  360.50s (transform 1.55s, setup 0ms, import 2.01s, tests 358.24s, environment 0ms)
+EXIT 1
