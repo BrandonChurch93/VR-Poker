@@ -1,0 +1,56 @@
+{
+ "what": "rough head's open mouth from the seat at 3x, the laugh (jawOpen 0.5, mouthSmile 1, mouthLowerDown 1, cheekSquint 0.75), box 440,520..680,700 of the 1280x720 still; all MEASURED by seat_probe.mjs + the still",
+ "definitions": {
+  "lipsLine": "the inner loop where skin meets lining",
+  "blackOutside": "skin points (own or laid rows) with luminance under 30 within 10 px of the opening",
+  "litInside": "lining or bag points with luminance over 30"
+ },
+ "heads": {
+  "86a2d783": {
+   "blackOutsidePx": 438,
+   "litInsidePx": 466,
+   "drawnOn": "ff835464 (candidate probe)"
+  },
+  "a7493b56": {
+   "blackOutsidePx": 176,
+   "litInsidePx": 129,
+   "drawnOn": "ff835464 with the candidate's bytes (sha256 b8239699...)"
+  },
+  "900b8e93": {
+   "blackOutsidePx": 142,
+   "litInsidePx": 129,
+   "drawnOn": "66bcbc8c with the file's bytes (sha256 b6b751c7...)"
+  }
+ },
+ "ofThe142": {
+  "rows_3758_3761_1190_1146_3753": "about 95 px: the dark line painted between the lips in Brandon's file (mean level 62), riding on the upper lip",
+  "upperLipsUnderside": "the rest: rows 1131, 6142, 1138, 1143, 3771 (paint about 150, the surface faces down)"
+ },
+ "barePointsThroughTheHead": {
+  "file": "bare_points_through_the_head_rough_454_poses__a7493b56.json",
+  "head": "a7493b56",
+  "poses": 454,
+  "barePx": 0,
+  "posesWithBarePx": 0,
+  "before": "40 px in 18 poses (the nod-down look, bag row 8617)"
+ },
+ "stillsThatDiffer": {
+  "what": "points of the 1280x720 rough still that differ by over 8 of 255 in any channel from the head of 86a2d783's still; in brackets those outside the mouth's box",
+  "a7493b56": {
+   "rest": "22 (0)",
+   "smile": "30452 (18034)",
+   "laugh": "52250 (30641)"
+  },
+  "_900b8e93": {
+   "rest": "22 (0)",
+   "smile": "1946 (0)",
+   "laugh": "3864 (0)"
+  }
+ },
+ "bars": {
+  "blackOutside0": "NOT MET (142 px)",
+  "noSkinInsideTheOpening": "NOT MET (129 px lit lining or bag; 16 of them over 2 px from the skin on a7493b56)",
+  "row8617Hole0In454Poses": "MET by count on a7493b56 (0 px in 0 poses)",
+  "lowerLipsStraightEdge": "NOT MET, not worked on in these commits"
+ }
+}
