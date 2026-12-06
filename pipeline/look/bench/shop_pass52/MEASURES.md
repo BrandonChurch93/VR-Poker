@@ -2135,3 +2135,20 @@ e2a102439332e890. On the line alone with the same two lines both rows read 96,52
 5e2c4150. UNKNOWN until read: the same on a tree with the guard (running) and with the sound's join tip.
 
 Free disk 5,068 MB.
+
+## 12:07 PM MT, Dec 6 — seed 3's chain on the scratch of fa4e8da2 (B1723, 4)
+
+MEASURED, clean trees, tests/talk.siren.test.ts (13 rows) + tests/men.rowswhole.test.ts (3 rows), 0 expected failures:
+
+| scratch (never pushed) | what it is | rows | time | seed 3 last tick, chain |
+|---|---|---|---|---|
+| ec81406e66160f47eb3da4a9880e03f135d22a5f | fa4e8da2 (line + sound's join 4545fdd4 + ear 92ca8031) + the two pin lines | 16 of 16 | 346.12 s | 96,388, 27a62477907df844 |
+| 479a92c35a4a065c257a99e7cb6a6a124019dc2e | 5bdcf268 (line + guard 54116eb6) + the two pin lines | 16 of 16 | 342.93 s | 96,388, 27a62477907df844 |
+| f256e0ed5bce74c1e79bcb1d9c5006b9b5fbb604 | 2dede522 (line + shop 23135c60) + the two pin lines | 16 of 16 | 345.16 s | 96,388, 27a62477907df844 |
+
+Seed 2: 67,059, e2a102439332e890 and seed 1987: 113,921, 17f7f3c7b2c59215 on all three. Key true: seed 2 73,521, seed 3 107,978, seed 1987 127,493 (read on ec81406e).
+The line alone (no 5e2c4150) reads 96,524 for seed 3. The pin is the joiner's; none set here.
+
+Sent to the joiner 12:06 PM MT. Disk 5,066 MB free before and after.
+
+Next: B1722 (3), a row that no box of the buy card lies under the resting right hand as seen from the seat.
