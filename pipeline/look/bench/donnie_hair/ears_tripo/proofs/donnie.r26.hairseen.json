@@ -1,0 +1,181 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_seen_texels.py",
+ "head": "donnie-head.rough.cb12.glb",
+ "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+ "colourPictureSide": 1024,
+ "frame": [
+  1380,
+  300,
+  1920,
+  760
+ ],
+ "rollBoxes": [
+  "cb12.rough.x1.rest.rest.png:1565,402,1680,452",
+  "cb12.rough.x1.rest.toPlayer.png:1550,412,1725,455"
+ ],
+ "fringeBoxes": [
+  "cb12.rough.x1.rest.rest.png:1540,462,1672,498",
+  "cb12.rough.x1.rest.toPlayer.png:1505,465,1682,500"
+ ],
+ "leastPx": 4,
+ "views": [
+  {
+   "name": "cb12.rough.x1.rest.rest.png",
+   "how": "drawn",
+   "forward": [
+    -1,
+    0,
+    -0.0003
+   ],
+   "fov": 70
+  },
+  {
+   "name": "cb12.rough.x1.rest.toPlayer.png",
+   "how": "drawn",
+   "forward": [
+    -0.8652,
+    -0.0096,
+    0.5014
+   ],
+   "fov": 70
+  },
+  {
+   "name": "toSal",
+   "how": "not drawn: the first still's record with this forward",
+   "forward": [
+    -0.8733,
+    -0.0148,
+    -0.487
+   ],
+   "fov": 70
+  }
+ ],
+ "groups": {
+  "allHair": {
+   "rows": 2728,
+   "areaMm2": 230206.1,
+   "texels": 120342.8,
+   "texelsAMm": 0.723,
+   "pxInEachView": [
+    38778,
+    24301,
+    61054
+   ]
+  },
+  "theRoll": {
+   "rows": 250,
+   "areaMm2": 19937.9,
+   "texels": 6867.2,
+   "texelsAMm": 0.587,
+   "pxInEachView": [
+    10797,
+    9290,
+    9661
+   ]
+  },
+  "theFringe": {
+   "rows": 166,
+   "areaMm2": 8700.9,
+   "texels": 3645.5,
+   "texelsAMm": 0.647,
+   "pxInEachView": [
+    2563,
+    3949,
+    1499
+   ]
+  },
+  "theRollAndFringe": {
+   "rows": 416,
+   "areaMm2": 28638.8,
+   "texels": 10512.7,
+   "texelsAMm": 0.606,
+   "pxInEachView": [
+    13360,
+    13239,
+    11160
+   ]
+  },
+  "seenOutsideTheRoll": {
+   "rows": 575,
+   "areaMm2": 56738.8,
+   "texels": 40207.7,
+   "texelsAMm": 0.842,
+   "pxInEachView": [
+    25398,
+    11015,
+    49856
+   ]
+  },
+  "seenByUnderLeastPx": {
+   "rows": 63,
+   "areaMm2": 2951.9,
+   "texels": 1658.4,
+   "texelsAMm": 0.75,
+   "pxInEachView": [
+    20,
+    47,
+    38
+   ]
+  },
+  "unseen": {
+   "rows": 1674,
+   "areaMm2": 141876.6,
+   "texels": 67964.0,
+   "texelsAMm": 0.692,
+   "pxInEachView": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "theUnseenHairsBox_mm": [
+  [
+   -127.2,
+   -164.5,
+   -256.6
+  ],
+  [
+   128.8,
+   177.0,
+   19.6
+  ]
+ ],
+ "reckoned": [
+  {
+   "rollAndFringeTexelsAMm": 1.17,
+   "rollAndFringeWantTexels": 39204.0,
+   "moreThanNow": 28691.0,
+   "ifTheUnseenAlonePays_itsTexelsAMm": 0.532,
+   "ifAllOtherHairPaysAlike_itsTexelsAMm": 0.634
+  },
+  {
+   "rollAndFringeTexelsAMm": 1.5,
+   "rollAndFringeWantTexels": 64437.0,
+   "moreThanNow": 53925.0,
+   "ifTheUnseenAlonePays_itsTexelsAMm": 0.329,
+   "ifAllOtherHairPaysAlike_itsTexelsAMm": 0.527
+  },
+  {
+   "rollAndFringeTexelsAMm": 1.76,
+   "rollAndFringeWantTexels": 88712.0,
+   "moreThanNow": 78199.0,
+   "ifTheUnseenAlonePays_itsTexelsAMm": null,
+   "ifAllOtherHairPaysAlike_itsTexelsAMm": 0.396
+  },
+  {
+   "rollAndFringeTexelsAMm": 2.15,
+   "rollAndFringeWantTexels": 132383.0,
+   "moreThanNow": 121870.0,
+   "ifTheUnseenAlonePays_itsTexelsAMm": null,
+   "ifAllOtherHairPaysAlike_itsTexelsAMm": null
+  },
+  {
+   "rollAndFringeTexelsAMm": 4.3,
+   "rollAndFringeWantTexels": 529531.0,
+   "moreThanNow": 519019.0,
+   "ifTheUnseenAlonePays_itsTexelsAMm": null,
+   "ifAllOtherHairPaysAlike_itsTexelsAMm": null
+  }
+ ]
+}

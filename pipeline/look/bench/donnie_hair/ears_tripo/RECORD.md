@@ -406,3 +406,30 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
 
 ### THE ROLL'S OWN TEXELS DARKER (B1812 (3), B1840 (1)): named 3:18:01 PM MT before the copies are made
 - Rows A, B, C as committed in 6d0f45b5, unchanged; same frames, boxes and bars. Kinds, each on n05p10 (n05's normals, the picture at 1.0): rd98 (the colour texels under the roll's own hair rows times 0.98) and rd96 (times 0.96). The roll's rows: the all-hair rows seen in the roll's box of either frame (`tools/roll_darken_trial.py`, committed with this entry). Row C is read against n05p10 itself. RECKONED beforehand from n05p10's numbers: the window that meets row A is a fall of 0.54 to 0.82 grey in the roll, so it is narrow; row B is not expected to move.
+
+### THE ROLL'S OWN TEXELS DARKER: READ 3:22:57 PM MT (trial copies of cb12ef97; nothing bound)
+- Files: rd98 (sha256 8762f355, 4,313,184 B) and rd96 (sha256 07eeb598, 4,313,652 B), each n05p10 with the colour texels under the roll's 250 all-hair rows (7,024 texels of the 1024 picture) times 0.98 / 0.96; 0 texels changed elsewhere. Stills 1920 by 1080, 70 degrees upright, tree 4bd5686b, forward at rest -1, 0, -0.0003 and toPlayer -0.8652, -0.0096, 0.5014; his file's stills as before. Readers: `tools/seat_hair_light.py`, `tools/roll_strand_lines.py`, `tools/stills_differ.py`; jsons `proofs/donnie.r26.rolldark.*`. The json's flag `meanBarMet` in the roll's files is on L; the row's bar is on grey (`meanGrey_rgbOver3`), given here.
+- ROW A (MEASURED, minus his, rest / toPlayer):
+  - n05p10: whole L +0.74 / -1.18; roll grey +4.54 / -2.27; darkest tenth +0.40 / -0.25.
+  - rd98: whole L +0.36 / -1.54; roll grey +3.77 / -2.99; darkest tenth +0.41 / -0.26. The roll at rest now stands inside 4; the whole toPlayer stands outside 1.5 by 0.04. NOT MET.
+  - rd96: whole L -0.08 / -1.95; roll grey +2.96 / -3.78; darkest tenth +0.41 / -0.27. NOT MET (whole toPlayer).
+  - My reckoning before the copies took the roll alone; it left out that the same texels pull the whole down toPlayer, where n05p10 already stood 1.18 under his. RECKONED now from the two points: a factor between about 0.982 and 0.986 would stand inside both bars, by under 0.1 on each side.
+- ROW B (MEASURED, share of his lines, rest / toPlayer; bar 0.5): n05p10 0.445 / 0.286; rd98 0.443 / 0.278; rd96 0.433 / 0.273. NOT MET, and a little lower with each step darker.
+- ROW C (MEASURED against n05p10): cheek 0 px that differ at rest and toPlayer for both; forehead at rest 1 px (rd98) and 2 px (rd96) that differ, largest step 1; largest step in the whole frame 3 (rd98) and 4 (rd96), all inside the hair's box. MET.
+- SEEN (`proofs/donnie.r26.rolldark.named.x1.{rest,toPlayer}.jpg`): I cannot tell rd98 or rd96 from n05p10 by eye. In all three the roll shows short dashes where his shows long even lines, and the fringe's locks show no strands at all where his show them.
+- One more kind named here before it is made: rd984 (times 0.984), to say by a draw whether the reckoned window is there. It does not touch row B.
+
+### THE HAIR'S TEXELS BY WHAT THE SEAT SEES (B1840 (2)): MEASURED on cb12ef97's rough file
+- Reader `tools/hair_seen_texels.py`, json `proofs/donnie.r26.hairseen.json`, picture `proofs/donnie.r26.hairseen.uv.jpg` (the hair's rows in the colour picture, coloured by group). Views: the two stills at 70 degrees (rest, toPlayer) and a third NOT DRAWN, toSal, as the rest still's record with the forward -0.8733, -0.0148, -0.4870. A row is seen when it is the nearest row of 4 px or more in one view. NOT COUNTED: any nod or bow of the head; a camera that is not the player's seat.
+- All hair: 2,728 rows, 230,206 mm2, 120,343 texels, 0.723 texels a mm.
+- The roll (rows seen in the roll's boxes): 250 rows, 19,938 mm2, 6,867 texels, 0.587 a mm.
+- The fringe (rows seen in the boxes 1540,462,1672,498 at rest and 1505,465,1682,500 toPlayer, the roll's left out): 166 rows, 8,701 mm2, 3,646 texels, 0.647 a mm.
+- Other seen hair: 575 rows, 56,739 mm2, 40,208 texels, 0.842 a mm. Seen by under 4 px: 63 rows, 2,952 mm2, 1,658 texels.
+- Unseen in all three views: 1,674 rows, 141,877 mm2, 67,964 texels, 0.692 a mm.
+- RECKONED (arithmetic on these, no packing loss counted): the roll and fringe at his density (4.3 a mm) want 529,531 texels, 4.4 times all the hair's and half the whole 1024 picture: IT DOES NOT FIT. At half his (2.15) they want 132,383, more than all the hair's 120,343: IT DOES NOT FIT. At 1.5 a mm they want 64,437 (53,925 more), which the unseen hair pays for by falling to 0.33 a mm (3 mm a texel). At 1.17 a mm (the most a 70 degree seat shows, about 1 px a mm) they want 39,204 (28,691 more) and the unseen falls to 0.53.
+
+### THE RE-PACK (B1840 (2)): row and kinds named 3:22:57 PM MT, before any copy is made
+- Rows A, B, C as committed in 6d0f45b5, unchanged; same frames, boxes and bars. One cause: where the hair's texels lie. The picture stays 1024; no skin texel moves; the roughness picture and n05's normals as in n05p10.
+- ROW D, the re-pack's own (read by `tools/roll_texels.py` on the copy at rest): the roll's texels a mm, along and across, at least the kind's named density less 5 in 100. It is said here that no kind reaches half of his (2.15); that bar cannot be paid inside the hair's texels.
+- Kinds, each on n05p10: rk2 (the roll's and the fringe's rows at 2 times their present scale in u and v, about 1.2 texels a mm) and rk25 (2.5 times, about 1.5 a mm). The unseen rows are made smaller by what the packing needs; their texels a mm are measured and reported, with the points added where rows are cut apart. The moved rows' colour and normal texels are taken anew from his file's 4096 pictures as a mean over each texel's footprint, not enlarged from the 1024 picture. Other seen hair keeps its texels.
+- If rk25 does not pack, the largest scale that packs is drawn in its place and named by its scale.
