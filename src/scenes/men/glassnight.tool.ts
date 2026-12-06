@@ -1590,6 +1590,8 @@ if (reach) {
       const boxOf = (b: number[] | null): string => (b ? `x ${b[0]!.toFixed(3)} to ${b[1]!.toFixed(3)}, z ${b[2]!.toFixed(3)} to ${b[3]!.toFixed(3)}, ${(b[4]! * 1000).toFixed(1)} to ${(b[5]! * 1000).toFixed(1)} mm over the felt` : "none under 250 mm over the felt");
       console.log(`  ${m} ${side} AT REST: ${rest.ticks} ticks; a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${rest.overStack} (inside any money at ${rest.over}), deepest ${rest.deepest.toFixed(1)} mm; where his pads are at rest: ${boxOf(rest.box)}; in the ${rest.still} of those ticks with the hold under ${STILL_MM} mm from where it was the tick before: ${boxOf(rest.stillBox)}`);
       console.log(`  ${m} ${side} NOT AT REST: ${other.ticks} ticks; a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${other.overStack} (inside any money at ${other.over}), deepest ${other.deepest.toFixed(1)} mm`);
+      // Each performance's own ticks with money near (the lead's B1444 (1): a count of ticks at rest that moves is read to the performance it moved in).
+      console.log(`      ${m} ${side}: ticks with money within ${REACH_NEAR_M * 1000} mm of the hold, by the performance (each of them, a pad inside or not): ${rows.map(([k, r]) => `${k.slice(`${m} ${side} `.length).replace(`${m.toLowerCase()}.action.`, "")} ${r.ticks}`).sort().join(", ")}`);
       const places = [...(restPlaces.get(`${m} ${side}`) ?? [])].sort((a, b) => b.ticks - a.ticks);
       if (places.length > 0) {
         console.log(`      the places his ${side} hand rests in (the still hold within ${PLACE_MM} mm of where the place was first seen): ${places.length}; the ${Math.min(6, places.length)} with the most ticks:`);
