@@ -1,7 +1,7 @@
 """Bake the normal picture's texels under the crown's and sides' hair rows of a rough head anew from Brandon's file (B1571 (3)). A trial: the output is a
 trial copy, not a bound file.
 
-  python3 -B hair_normal_bake.py --head rough.glb [--times 1|2] [--nearest] [--sigma 0.5 | --lockMm 3 --near 400] [--out trial.glb] [--patch texels.npz] [--json out.json]
+  python3 -B hair_normal_bake.py --head rough.glb [--times 1|2] [--nearest] [--sigma 0.5 | --lockMm 3 --near 400] [--out trial.glb] [--patch texels.npz] [--json out.json] [--rowsNpz rows.npz --rowsKey dense]
 
 The head's draw has no TANGENT, so the game (three.js) makes the frame of each px from the row itself: with Pu, Pv the row's change of place for one step of
 u, v, N the px' own normal and d the sign of (Pu x Pv) . (the row's face normal): T = d Pv x N, B = d N x Pu, both divided by the longer of the two, and the
@@ -64,6 +64,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--times', type=int, default=1); ap.add_argument('--sigma', type=float, default=0.5); ap.add_argument('--near', type=int, default=16); ap.add_argument('--nearest', action='store_true'); ap.add_argument('--lockMm', type=float, help='only his relief that is this far apart or more: his normals within 3 sigma of the line are averaged with a bell of sigma 0.187 x this (half the height of a wave of this length stays, 0.06 of one half as long, 0.84 of one twice as long); give --near large enough to hold them all')
     ap.add_argument('--win', default='-56,58,56,100'); ap.add_argument('--zmin', type=float, default=-40.0); ap.add_argument('--out'); ap.add_argument('--patch'); ap.add_argument('--json'); ap.add_argument('--square', help='col,row,side: bake ONLY the hair rows whose three points lie in this square of the picture (a rim trial\'s chart, rim_chart.py), not the crown and sides')
     ap.add_argument('--his', default='/tmp/tripo/donnie'); ap.add_argument('--hisNormal', default='/tmp/tripo/donnie/image2.png'); ap.add_argument('--frames', default=os.path.join(HERE, '..', 'tripo', 'hair.on_head.frames.json')); ap.add_argument('--key', default='donnie.rough'); ap.add_argument('--kept', default=os.path.join(HERE, '..', 'tripo', 'donnie.hair.kept.npz'))
+    ap.add_argument('--rowsNpz', help='bake ONLY the rows listed in this npz under --rowsKey (tools/hair_seen_texels.py --rows; for a re-packed copy of tools/hair_repack_trial.py)'); ap.add_argument('--rowsKey', default='dense')
     a = ap.parse_args(); x0, y0, x1, y1 = [float(v) for v in a.win.split(',')]
     J, B = g.load(a.head); M = g.read_mesh(J, B, 'head'); P = M['P']; T = M['T']; UV = M['UV']; Nv = unit(M['N']); part = M['part'].ravel()
     mat = J['materials'][g.mesh(J, B, 'head')[1]['material']]; ni = J['textures'][mat['normalTexture']['index']]['source']; v = J['bufferViews'][J['images'][ni]['bufferView']]
@@ -71,6 +72,7 @@ def main():
     im = im0 if a.times == 1 else im0.resize((S, S), Image.NEAREST if a.nearest else Image.BICUBIC); pic = np.asarray(im).copy()
     hair = (part[T] == 6).all(1); mid = P[T].mean(1) * 1000; fringe = hair & (mid[:, 0] >= x0) & (mid[:, 0] <= x1) & (mid[:, 1] >= y0) & (mid[:, 1] <= y1) & (mid[:, 2] > a.zmin); cs = hair & ~fringe
     if a.square: c0_, r0_, sd_ = [int(v_) for v_ in a.square.split(',')]; q_ = UV[T] * S0; cs = hair & ((q_[:, :, 0] >= c0_) & (q_[:, :, 0] <= c0_ + sd_) & (q_[:, :, 1] >= r0_) & (q_[:, :, 1] <= r0_ + sd_)).all(1)
+    if a.rowsNpz: cs = np.zeros(len(T), bool); cs[np.load(a.rowsNpz)[a.rowsKey]] = True; assert hair[cs].all(), 'a listed row is not all hair'
     whoC, W = cover(UV, T, np.where(cs)[0], S); whoO, _ = cover(UV, T, np.where(~cs)[0], S); sel = (whoC >= 0) & (whoO < 0); yy, xx = np.where(sel); r = whoC[yy, xx]; w = W[yy, xx]
     w = np.clip(w, 0, None); w /= w.sum(1, keepdims=True); p = (P[T[r]] * w[:, :, None]).sum(1); n0 = unit((Nv[T[r]] * w[:, :, None]).sum(1))
     Pu, Pv, d, ok = row_frames(P, UV, T); Tn, Bn = frame(Pu[r], Pv[r], d[r], n0)
@@ -85,7 +87,7 @@ def main():
     ang = lambda u, w_: np.degrees(np.arccos(np.clip((u * w_).sum(1), -1, 1))); st = lambda x: [round(float(x.mean()), 2), round(float(np.percentile(x, 50)), 2), round(float(np.percentile(x, 95)), 2)]
     dec = lambda m, ysign: unit(Tn * m[:, 0:1] + ysign * Bn * m[:, 1:2] + n0 * m[:, 2:3]); now = unit(pic[yy, xx].astype(np.float64) / 127.5 - 1)
     out = {'tool': 'pipeline/look/bench/donnie_hair/tools/hair_normal_bake.py', 'head': os.path.basename(a.head), 'headSha256': hashlib.sha256(open(a.head, 'rb').read()).hexdigest(), 'pictureWas': S0, 'pictureNow': S, 'times': a.times, 'madeLargerBy': None if a.times == 1 else ('each texel four times' if a.nearest else 'bicubic'), 'sigmaTexels': a.sigma,
-           'onlyTheRowsInSquare_col_row_side': a.square, 'crownAndSidesRows': int(cs.sum()), 'lockMm': a.lockMm, 'bellSigmaMm': round(sg * 1000, 3), 'hisPointsAskedForATexel': a.near, 'hisPointsUsedForATexel_least_middle_most': [int(used.min()), float(np.median(used)), int(used.max())], 'texelsWhoseHisPointsFilledTheAsk': int((used >= a.near).sum()), 'texelsBaked': int(len(r)), 'mmATexel': round(mmTexel, 3), 'his': hinfo, 'hisNearestPointMm_mean_p95': [round(float(d0.mean() * 1000), 3), round(float(np.percentile(d0, 95) * 1000), 3)],
+           'onlyTheRowsInSquare_col_row_side': a.square, 'onlyTheRowsListed': a.rowsNpz and [os.path.basename(a.rowsNpz), a.rowsKey], 'crownAndSidesRows': int(cs.sum()), 'lockMm': a.lockMm, 'bellSigmaMm': round(sg * 1000, 3), 'hisPointsAskedForATexel': a.near, 'hisPointsUsedForATexel_least_middle_most': [int(used.min()), float(np.median(used)), int(used.max())], 'texelsWhoseHisPointsFilledTheAsk': int((used >= a.near).sum()), 'texelsBaked': int(len(r)), 'mmATexel': round(mmTexel, 3), 'his': hinfo, 'hisNearestPointMm_mean_p95': [round(float(d0.mean() * 1000), 3), round(float(np.percentile(d0, 95) * 1000), 3)],
            'texelsWhereNoneOfHisPointsFacesTheRow_laidFlat': int(none.sum()), 'presentAgainstHis_deg_mean_mid_p95': {'asTheGameDecodes': st(ang(dec(now, -1.0), tgt)), 'yNotTurned': st(ang(dec(now, 1.0), tgt)), 'aFlatPicture': st(ang(n0, tgt))}}
     Minv = np.linalg.inv(np.stack([Tn, Bn, n0], -1)); c = (Minv @ tgt[:, :, None])[:, :, 0]; lo = np.sin(np.radians(3.0)); c = unit(c); low = c[:, 2] < lo
     c[low, 2] = lo; c[low, :2] = unit(c[low, :2]) * np.sqrt(1 - lo * lo); m = np.stack([c[:, 0], -c[:, 1], c[:, 2]], -1); px = np.clip(np.round((m + 1) * 127.5), 0, 255).astype(np.uint8)

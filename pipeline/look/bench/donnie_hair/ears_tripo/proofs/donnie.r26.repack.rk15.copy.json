@@ -1,0 +1,85 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_repack_trial.py",
+ "head": "n05p10.glb",
+ "headSha256": "feaf704f682ac7f3e17d5e2eedef441ceac7fd6e1f40b4a6a52796a6e0ea2659",
+ "headBytes": 4312896,
+ "pictureSide": 1024,
+ "padTexels": 2,
+ "fit": "right",
+ "unseenFirst": false,
+ "chartsCutInTwo_dense_unseen": [
+  11,
+  25
+ ],
+ "denseRows": 416,
+ "denseScale": 1.5,
+ "denseCharts": 26,
+ "unseenRows": 1547,
+ "unseenScale_theLargestThatPacked": 0.3,
+ "unseenCharts": 69,
+ "texelsThatMayBeUsed_underAMovedRowBefore_underNoRowThatStays": 67325,
+ "ofThemUnderAMovedRowNow": 30617,
+ "pointsWere": 6664,
+ "pointsWrittenTwice": 992,
+ "pointsWrittenTwiceThatMoveInAShape": 0,
+ "dense": {
+  "areaMm2": 28638.8,
+  "texelsWere": 10512.7,
+  "texelsNow": 23653.5,
+  "texelsAMmWas": 0.606,
+  "texelsAMmNow": 0.909
+ },
+ "unseen": {
+  "areaMm2": 133214.9,
+  "texelsWere": 63269.0,
+  "texelsNow": 5694.2,
+  "texelsAMmWas": 0.689,
+  "texelsAMmNow": 0.207
+ },
+ "roll": {
+  "areaMm2": 19937.9,
+  "texelsWere": 6867.2,
+  "texelsNow": 15451.1,
+  "texelsAMmWas": 0.587,
+  "texelsAMmNow": 0.88
+ },
+ "fringe": {
+  "areaMm2": 8700.9,
+  "texelsWere": 3645.5,
+  "texelsNow": 8202.3,
+  "texelsAMmWas": 0.647,
+  "texelsAMmNow": 0.971
+ },
+ "denseColourFromHisFile": {
+  "hisPoints": 1175190,
+  "hisPictureReadAt": 2048,
+  "bellSigmaMm": 0.538,
+  "mmATexel": 1.077,
+  "texels": 24695,
+  "texelsWithNoneOfHisPointsFacing_keptFromTheOldPicture": 55,
+  "meanRgb_enlargedFromTheOldPicture": [
+   73.89,
+   37.55,
+   43.25
+  ],
+  "meanRgb_fromHisFile": [
+   75.12,
+   38.92,
+   44.08
+  ]
+ },
+ "texelsWritten": 30617,
+ "borderTexelsFilled": 15389,
+ "texelsChangedUnderARowThatStays": 0,
+ "writtenTexelsUnderARowThatStays": 0,
+ "out": "rk15.c.glb",
+ "outSha256": "de90a26efa4f5550b55e953d5f596963bf92044c1903a5d7f644077da3a289fb",
+ "outBytes": 5986224,
+ "aTrialCopy_boundNowhere": true,
+ "bytesABoundFileWouldGain": {
+  "points": 43648,
+  "colourPng": 14448,
+  "normalPng_beforeItsOwnBake": -18266,
+  "note": "the copy still carries the old pictures and point rows unused"
+ }
+}

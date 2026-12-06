@@ -1,0 +1,89 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/roll_strand_lines.py",
+ "box_x0_y0_x1_y1": [
+  1565,
+  402,
+  1680,
+  452
+ ],
+ "hairPx": "not (r over 110 and r - b over 30 and g over 90)",
+ "shrinkPx": 2,
+ "deepLevels": 4.0,
+ "lineLongPx": 5,
+ "standWhenAtLeastThisShareOfHis": 0.5,
+ "his": {
+  "still": "his.rough.x1.rest.rest.png",
+  "stillSha256": "91f9b65760947ad1dc3ce37398ef185098683d3087020e48aa1356c026bf984a",
+  "record": {
+   "head": {
+    "file": "/tmp/earp/g3/his.inframe.glb",
+    "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "bytes": 94761108
+   },
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "view": {
+    "name": "rest",
+    "yaw": 0,
+    "pitch": 0
+   }
+  }
+ },
+ "kinds": {
+  "rd984": {
+   "still": "rd984.rough.x1.rest.rest.png",
+   "stillSha256": "798b3de0c5a1ea60e270358aefa884e172fa5244948a9656a0fc0059f6cef422",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/d2/rd984.glb",
+     "sha256": "26501cecdf1ae73a1909faa6e72e41a569ec08927b0bdd7b63db10d8ab3856f1",
+     "bytes": 4313064
+    },
+    "checkout": {
+     "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ]
+    }
+   },
+   "his": {
+    "pxMeasured": 4617,
+    "valleyPx": 1125,
+    "valleyPxPer1000": 243.66,
+    "pieces": 91,
+    "lines": 12,
+    "pxInLines": 1000,
+    "pxInLinesPer1000": 216.59,
+    "pxInPiecesThatAreNoLinePer1000": 27.07,
+    "longestLinePx": 58
+   },
+   "this": {
+    "pxMeasured": 4617,
+    "valleyPx": 586,
+    "valleyPxPer1000": 126.92,
+    "pieces": 94,
+    "lines": 20,
+    "pxInLines": 442,
+    "pxInLinesPer1000": 95.73,
+    "pxInPiecesThatAreNoLinePer1000": 31.19,
+    "longestLinePx": 45
+   },
+   "shareOfHis": 0.442,
+   "strandsStand": false
+  }
+ }
+}
