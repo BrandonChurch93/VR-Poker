@@ -1151,3 +1151,4 @@ THE WEDGE, trials on copies (no point or row changes: 7,298 points, 12,646 rows 
 - w1 (`--wedge streaks`: each of the 581 hair texels takes the colour of the nearest stretched all-hair texel over it; spread 6.1 to 20.6): 5,055 and 347. SEEN: the wedge still black, a few lighter marks.
 - w2 (`--wedge skin`: they take a skin colour): 2,223 and 62. SEEN: the wedge brown, not skin.
 - w3 (w2 with those texels' normal texels flat) and w4 (w2 with the skin's normal texels): 2,109 and 60; 2,103 and 60. SEEN: the wedges draw as skin; the hair now ends where the all-hair rows end, in straight lines, a three-cornered piece of skin running up into the hair at the left; a few dark specks and a pale outline left along the old wedge.
+Blind pair for the wedge, rough: `proofs/vince.r24.wedge.blind.rough.jpg` (lot 7745; the trial in it is w3), key `proofs/vince.r24.wedge.blind.rough.key.json`. 1x = the seat's 70 degrees (cut at the head), 3x = 9.6 degrees, at rest.
