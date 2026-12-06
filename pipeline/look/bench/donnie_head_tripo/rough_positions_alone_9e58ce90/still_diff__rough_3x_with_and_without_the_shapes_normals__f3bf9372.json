@@ -1,0 +1,58 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/still_diff.py",
+ "pairs": [
+  {
+   "a": "before.rough.rest.png",
+   "b": "after.rough.rest.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 0,
+    "40": 0
+   },
+   "boxOfThePxOverTheFirst": null,
+   "most": 0
+  },
+  {
+   "a": "before.rough.smile.png",
+   "b": "after.rough.smile.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 2409,
+    "40": 380
+   },
+   "boxOfThePxOverTheFirst": [
+    462,
+    536,
+    601,
+    583
+   ],
+   "most": 219
+  },
+  {
+   "a": "before.rough.laugh.png",
+   "b": "after.rough.laugh.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 3075,
+    "40": 1254
+   },
+   "boxOfThePxOverTheFirst": [
+    481,
+    541,
+    620,
+    630
+   ],
+   "most": 236
+  }
+ ],
+ "what": "px that differ between the rough head whose shapes carry normals (25b800a6) and the one whose shapes carry positions alone (4bf0c123), stills of the merge f3bf9372, from the seat at 3x (9.6 degrees upright); pairs in the order rest, smile, laugh"
+}
