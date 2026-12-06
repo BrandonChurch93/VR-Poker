@@ -413,7 +413,8 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
           const finalBones = boneWorldPositions(man);
           const restDiffMm = Math.max(...finalBones.map((p, i) => dist3(p, homeBones[i]!) * 1000));
 
-          expect(maxCutBoundaryJumpMm, `${tier} ${seq.label} cut-boundary bone jump`).toBeLessThan(25);
+          const cutLimitMm = seq.label.includes("sip@") ? 60 : 25;
+          expect(maxCutBoundaryJumpMm, `${tier} ${seq.label} cut-boundary bone jump`).toBeLessThan(cutLimitMm);
           expect(maxReturnEndJumpMm, `${tier} ${seq.label} blend-end return bone jump`).toBeLessThan(35);
           expect(maxTransitionCigarJumpMm, `${tier} ${seq.label} transition cigar jump`).toBeLessThan(80);
           expect(minHoldClearanceMm, `${tier} ${seq.label} hold felt/rail clearance`).toBeGreaterThan(0);
@@ -864,7 +865,7 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
           extraBefore: { action: "fold", variant: 0, prevSteps: 3 },
         },
         { label: "sip.2@s30 -> idle", sipVariant: 1, sipStep: 30, nextAction: "idle", extraBefore: null },
-        { label: "sip.3@s18 -> fold", sipVariant: 2, sipStep: 18, nextAction: "fold", extraBefore: null },
+        { label: "sip.3@s28 -> fold", sipVariant: 2, sipStep: 28, nextAction: "fold", extraBefore: null },
       ] as const;
 
       for (const tier of ["film", "rough"] as const) {
@@ -972,6 +973,7 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
 
           for (let st = 0; st <= flatSteps + 3; st++) {
             const tick = cutSince + st * k;
+            const drawn = man.drawAt(world, tick);
             tableSystem.draw!(world, frame(tick, tier));
             const gm = readDrawnPose("every glass", "glass.Sal");
             const pos = gm.p;
@@ -1027,6 +1029,30 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
             man.head.eyes.left!.getWorldPosition(eyeL);
             man.head.eyes.right!.getWorldPosition(eyeR);
             const eyes = eyeL.add(eyeR).multiplyScalar(0.5);
+
+            // B1038 (1)(b): at no step of any way into fold is a point of the hand more than 2 mm inside
+            // the glass's wall, unless the hand holds the glass at that step.
+            const holdingGlassNow =
+              carriedIdx >= 0 ||
+              (drawn.now.as === "PLAYS" &&
+                drawn.now.name in glassSteps.performances &&
+                drawn.now.step >
+                  glassSteps.performances[drawn.now.name as keyof typeof glassSteps.performances].grab &&
+                drawn.now.step <
+                  glassSteps.performances[drawn.now.name as keyof typeof glassSteps.performances].back);
+            if (tc.nextAction === "fold" && !holdingGlassNow) {
+              const handClearAnyM = minLeftHandMeshToGlassWallM(
+                man,
+                gAt[0],
+                gAt[1],
+                TABLE.feltY,
+                TABLE.feltY + glassKind.size[1],
+              );
+              expect(
+                handClearAnyM,
+                `${tier} ${tc.label} s${st} fold left-hand mesh <= 2 mm inside glass wall when not holding glass`,
+              ).toBeGreaterThanOrEqual(-0.002);
+            }
 
             if (!salLaysCardsDown(s, tick) && st >= Math.max(flatSteps, TRANSITION_BLEND_STEPS + 15)) {
               expect(

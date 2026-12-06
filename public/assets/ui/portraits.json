@@ -34,19 +34,19 @@
     },
     "sal": {
       "file": "portrait-sal.png",
-      "sha256": "56e1c8222ce81c130e5716a520337d3844a114be33c110afb7c1c1445b94512f",
+      "sha256": "09125aa0c3e0ac8515c6323a981be04c1e1e337d8042b59a2c416ac47eafd435",
       "sources": [
         {
           "file": "public/assets/men/sal-head.film.glb",
-          "sha256": "56e1c8222ce81c130e5716a520337d3844a114be33c110afb7c1c1445b94512f"
+          "sha256": "09125aa0c3e0ac8515c6323a981be04c1e1e337d8042b59a2c416ac47eafd435"
         },
         {
           "file": "public/assets/men/sal-body.film.glb",
-          "sha256": "8acad91bfeece931832923c4757bd3484c5b4caf8587839f78ea881bcd1f382f"
+          "sha256": "5c61a70a4d303e9ba81944a52444067e14eb89f8078eeeabe15842bdfe504038"
         }
       ],
       "commit": "efec0f75",
-      "renderedAt": "2026-12-06T00:47:07.691Z"
+      "renderedAt": "2026-12-06T01:32:14.003Z"
     }
   }
 }
