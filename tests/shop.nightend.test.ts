@@ -188,4 +188,29 @@ describe("the night's end and a price already taken (B1345, 2)", () => {
     expect(engine.wallet.looseStacks).toBe(20);
     expect(engine.buying.purchaseHistory).toEqual([]);
   });
+
+  it("the engine alone: an order paid for and held \"waiting\" is given back at the night's end as one in the reach is, and no reach begins for it after the night", () => {
+    // Paid and "waiting" is where the cap leaves an order whose price was taken on a tick it then let nothing go
+    // (src/shop/buying.ts, settleTakingPayment; a night of it is in tests/shop.cap.test.ts). That state is set here
+    // by hand on a paid order, so that this row reads the night's end alone.
+    const engine = createShopEngine({ config, startTick: 0, wallet: { looseStacks: 20, rolls: 0, potDollars: 0 } });
+    const open = { level1TalkActive: false, salDealing: false };
+    engine.buyDirect("lighter");
+    for (let i = 0; i < 20; i++) engine.step(open);
+    expect(engine.buying.queue.map((o) => `${o.phase} ${o.paid}`)).toEqual(["reaching_under true"]);
+    (engine.buying.queue[0] as { phase: string }).phase = "waiting";
+    expect(engine.wallet.looseStacks).toBe(19);
+    engine.step({ ...open, nightOver: true });
+    expect(engine.buying.queue).toEqual([]);
+    expect(engine.givenBack.map((g) => `${g.uid} ${g.item} ${g.stacks} ${g.dollars} ${g.phase}`)).toEqual(["bought.1 lighter 1 10 waiting"]);
+    expect(engine.wallet.looseStacks).toBe(20);
+    for (let i = 0; i < REACH + SLIDE + 60; i++) {
+      engine.step({ ...open, nightOver: true });
+      // world.shop.serve is the queue's order in hand (engine.syncWorld): an empty queue is no serve.
+      expect(engine.buying.queue.length, `step ${i}: no order after the night`).toBe(0);
+    }
+    expect(engine.givenBack.length).toBe(1);
+    expect(engine.wallet.looseStacks).toBe(20);
+    expect(engine.buying.purchaseHistory).toEqual([]);
+  });
 });
