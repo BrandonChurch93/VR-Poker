@@ -190,8 +190,49 @@ describe("the house card in the hand", () => {
         away,
       ]);
       const first = [...by];
-      // the second: taken there, where the other hand is the nearer (the lead's B1286, 1), and back to where it lay
+      // The card let go there does not stay where the table lets no thing lie (over the ashtray and his stacks,
+      // the lead's B1396, 2): it goes to its home, and at its home the right hand is the nearer. The second carry
+      // is the other hand's all the same: the first hand takes his own glass and keeps it (the switch of hands
+      // leaves it in that hand), and a thing of his own goes to the hand the mouse is on when the nearer hand
+      // holds a thing (the lead's B1286, 1).
+      for (
+        let i = 0;
+        i < 600 && tablePort.shape(world, id)!.where !== "table";
+        i++
+      )
+        step(1);
+      const glass = "glass.You";
+      const keeper = first[0];
+      if (mouse.active() !== keeper) {
+        mouse.push(world.tick, { type: "key", code: switchCode, down: true });
+        step(3);
+        mouse.push(world.tick, { type: "key", code: switchCode, down: false });
+        step(18);
+      }
+      for (const seconds of [0.3, 0.15, 0.1]) {
+        to(tablePort.shape(world, glass)!.p, seconds);
+        step(12);
+      }
+      mouse.push(world.tick, { type: "down" });
+      for (let i = 0; i < 300 && world.hands[keeper].holds !== glass; i++)
+        step(1);
+      step(40);
+      mouse.push(world.tick, { type: "key", code: switchCode, down: true });
+      step(3);
+      mouse.push(world.tick, { type: "key", code: switchCode, down: false });
+      step(3);
+      mouse.push(world.tick, { type: "up" });
+      step(18);
+      expect(
+        world.hands[keeper].holds,
+        `${side}: the ${keeper} hand keeps his glass`,
+      ).toBe(glass);
+      // the second: taken where it lies, and back to where it lay
       carry([[0, feltY, 0.1], lay]);
+      expect(
+        world.hands[keeper].holds,
+        `${side}: the ${keeper} hand has his glass still`,
+      ).toBe(glass);
       expect(
         dist(tablePort.shape(world, id)!.p, lay),
         `${side}: the card is back where it lay, metres`,
