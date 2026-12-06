@@ -195,6 +195,22 @@ try {
               R.render(g.scene, g.camera); probeUrl = R.domElement.toDataURL("image/png");
               hm.material.dispose(); hm.material = keptMat; if (keptCol) hm.geometry.setAttribute("color", keptCol); else hm.geometry.deleteAttribute("color"); }
           }
+          // face.probeParts: a second picture of the same view in which the head's draw is coloured by part and by nothing else:
+          // skin pure red (the skin the file names as behind the lips yellow: red with green), the teeth, gums, tongue and the
+          // mouth's hollow pure blue, hair and brows black; every other thing of the room draws as it does and hides what it
+          // hides. Counted outside (corner_px.py): skin is red over 127 with blue under 8, a mouth's part blue over 127 with
+          // red and green under 8.
+          if (face.probeParts) {
+            let hm = null; head.traverse((o) => { if (o.isMesh && o.userData && o.userData.skinBehindTheLips && o.geometry.attributes._part) hm = o; });
+            if (hm) { const n = hm.geometry.attributes.position.count; const col = new Float32Array(n * 3); const pa = hm.geometry.attributes._part; const PN = hm.userData.partNumbers || { skin: 0, teeth_upper: 1, teeth_lower: 2, tongue: 3, gums: 4, mouth_interior: 5 };
+              const inMouth = new Set([PN.teeth_upper, PN.teeth_lower, PN.tongue, PN.gums, PN.mouth_interior]);
+              for (let i = 0; i < n; i++) { const q = pa.getX(i); if (q === PN.skin) col[3 * i] = 1; else if (inMouth.has(q)) col[3 * i + 2] = 1; }
+              for (const i of hm.userData.skinBehindTheLips) col[3 * i + 1] = 1; probeNamed = hm.userData.skinBehindTheLips.length;
+              const keptCol = hm.geometry.attributes.color; const keptMat = hm.material; const m0 = [].concat(keptMat)[0];
+              hm.geometry.setAttribute("color", new T.BufferAttribute(col, 3)); hm.material = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false, side: m0.side });
+              R.render(g.scene, g.camera); probeUrl = R.domElement.toDataURL("image/png");
+              hm.material.dispose(); hm.material = keptMat; if (keptCol) hm.geometry.setAttribute("color", keptCol); else hm.geometry.deleteAttribute("color"); }
+          }
           hid.forEach((o) => { o.visible = true; });
           for (const [o, m0] of flats) o.material = m0; for (const o of lightsOff) o.visible = true;
           for (const [x, r0, c0, s0] of mattes) { x.roughness = r0; if (c0 !== undefined) x.clearcoat = c0; if (s0 !== undefined) x.specularIntensity = s0; x.needsUpdate = true; }

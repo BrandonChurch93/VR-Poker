@@ -1,0 +1,127 @@
+{
+ "what": "skin drawn inside the mouth's opening at the two corners where the pair before shows a tooth, the gums, the tongue or the mouth's hollow (lead's B1886 (3)), at the laugh's peak, from the seat and from the front, both tiers. holes.mjs draws each still a second time with the head's draw coloured by part alone (face.probeParts: skin red, the skin behind the lips yellow, the mouth's parts blue, hair and brows black). The opening is the pair before's blue px; its corners are the outer thirds of its width in the picture; the count is the px of them that the pair under the row draws as skin (red over 127, blue under 8). The pair before's own count is 0 by the making of the mask, so the bar is 50 px in each view (both corners together). corner_px.sh draws both pairs and counts.",
+ "place": [
+  0,
+  1.2,
+  0.9
+ ],
+ "uprightDeg": 13.3,
+ "px": 1920,
+ "faces": {
+  "laughSeat": {
+   "shapes": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "mouthLowerDownLeft": 0.5,
+    "mouthLowerDownRight": 0.5,
+    "mouthUpperUpLeft": 0.16,
+    "mouthUpperUpRight": 0.16,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "eyeSquintLeft": 0.57,
+    "eyeSquintRight": 0.57
+   },
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 0.0,
+     "pitchDownDeg": 0.0
+    },
+    "right": {
+     "yawToHisLeftDeg": -0.0,
+     "pitchDownDeg": 0.0
+    }
+   },
+   "gameTurn": {
+    "yawDeg": -30,
+    "pitchDeg": 0,
+    "neckShare": 0.4
+   },
+   "aimHead": [
+    0.0,
+    -0.105,
+    0.05
+   ],
+   "probeParts": 1
+  },
+  "laughFront": {
+   "shapes": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "mouthLowerDownLeft": 0.5,
+    "mouthLowerDownRight": 0.5,
+    "mouthUpperUpLeft": 0.16,
+    "mouthUpperUpRight": 0.16,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "eyeSquintLeft": 0.57,
+    "eyeSquintRight": 0.57
+   },
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 0.0,
+     "pitchDownDeg": 0.0
+    },
+    "right": {
+     "yawToHisLeftDeg": -0.0,
+     "pitchDownDeg": 0.0
+    }
+   },
+   "gameTurn": {
+    "yawDeg": -30,
+    "pitchDeg": 0,
+    "neckShare": 0.4
+   },
+   "aimHead": [
+    0.0,
+    -0.105,
+    0.05
+   ],
+   "placeHead": [
+    0.0,
+    -0.105,
+    1.27
+   ],
+   "probeParts": 1
+  }
+ },
+ "bar": {
+  "pairBefore": "a291090d6d1d0217106253d2d574cb394bd8d70d",
+  "pxOverThePairBeforeInEachView": 50
+ },
+ "read": {
+  "2b2d2e739e190ee54de1957d2d7be1ff27528cb3": {
+   "film": {
+    "laughSeat": {
+     "hisRight": 2670,
+     "hisLeft": 110,
+     "both": 2780
+    },
+    "laughFront": {
+     "hisRight": 1116,
+     "hisLeft": 2044,
+     "both": 3160
+    }
+   },
+   "rough": {
+    "laughSeat": {
+     "hisRight": 6220,
+     "hisLeft": 69,
+     "both": 6289,
+     "middleThird": 35
+    },
+    "laughFront": {
+     "hisRight": 2980,
+     "hisLeft": 2261,
+     "both": 5241
+    }
+   },
+   "note": "drawn on merge 25 (219d1e6a) with this file, corner_px.py, corner_px.sh and holes.mjs as committed with it, before that commit was made (4 uncommitted lines); it carries 0299cc1f's showing skin"
+  }
+ }
+}
