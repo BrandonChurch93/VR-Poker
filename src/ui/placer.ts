@@ -35,6 +35,8 @@ export interface PlacerInput {
   faces: Box[];
   /** Additional room boxes captions must not cover (men's hands, held fans, serve landings). */
   obstacles?: Box[];
+  /** Secondary obstacles (player hands/sleeves): cleared whenever a free slot exists, yielding to faces/cards/obstacles only when crowded (B1255 2, B1318 3). */
+  softObstacles?: Box[];
   /** The player's cards, or null when he has none. */
   cards: Box | null;
   /** Captions already hanging (boxOfPlacement), when two men speak at once: this one keeps off them too. */
@@ -265,6 +267,7 @@ const hang = (view: SeatView, x: number, y: number, distanceM: number, widthM: n
 interface ProjectedInput {
   faces: Rect[];
   obstacles: Rect[];
+  softObstacles: Rect[];
   taken: Rect[];
   speaker: Rect | null;
   cards: Rect | null;
@@ -284,6 +287,13 @@ const projectInput = (input: PlacerInput): ProjectedInput => {
       if (r) obstacles.push(r);
     }
   }
+  const softObstacles: Rect[] = [];
+  if (input.softObstacles) {
+    for (const o of input.softObstacles) {
+      const r = rectOfBox(view, o);
+      if (r) softObstacles.push(r);
+    }
+  }
   const taken: Rect[] = [];
   if (input.taken) {
     for (const t of input.taken) {
@@ -294,6 +304,7 @@ const projectInput = (input: PlacerInput): ProjectedInput => {
   return {
     faces,
     obstacles,
+    softObstacles,
     taken,
     speaker: rectOfBox(view, input.speaker),
     cards: input.cards ? rectOfBox(view, input.cards) : null,
@@ -327,7 +338,7 @@ export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" 
   const rect = rectOfPlacement(input.view, placed);
   if (rect === null) return false;
   const edge = viewRect(input.view);
-  return clearOfProjected(edge, projectInput(input), rect, 0);
+  return clearOfProjected(edge, projectInput(input), rect, 0, true, 0);
 };
 
 /** Is a caption hanging at `placed` wholly inside this view, whatever it lies over? */
@@ -342,7 +353,7 @@ export const stillInView = (view: SeatView, placed: Pick<Placement, "p" | "q" | 
  * `room` is more free space kept around the faces, in degrees: asked for when a caption is first hung, so a head that sways does not at once push it away.
  * `edge` is the view rectangle (already inset by `held` degrees when placing a new caption).
  */
-const clearOfProjected = (edge: Rect, proj: ProjectedInput, rect: Rect, room = 0): boolean => {
+const clearOfProjected = (edge: Rect, proj: ProjectedInput, rect: Rect, room = 0, checkSoft = true, softPad?: number): boolean => {
   const margin = Math.tan(rad(ui.caption.marginDegrees));
   if (!inside(rect, edge, margin)) return false;
   const off = Math.tan(rad(ui.caption.marginDegrees + room));
@@ -351,6 +362,12 @@ const clearOfProjected = (edge: Rect, proj: ProjectedInput, rect: Rect, room = 0
   }
   for (let i = 0; i < proj.obstacles.length; i++) {
     if (overlaps(rect, proj.obstacles[i], off)) return false;
+  }
+  if (checkSoft) {
+    const sp = softPad ?? off;
+    for (let i = 0; i < proj.softObstacles.length; i++) {
+      if (overlaps(rect, proj.softObstacles[i], sp)) return false;
+    }
   }
   for (let i = 0; i < proj.taken.length; i++) {
     if (overlaps(rect, proj.taken[i], margin)) return false;
@@ -506,21 +523,43 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     }
     if (best) break;
   }
+  const shared = (a: Rect, b: Rect, pad = 0) =>
+    Math.max(0, Math.min(a.x1, b.x1 + pad) - Math.max(a.x0, b.x0 - pad)) *
+    Math.max(0, Math.min(a.y1, b.y1 + pad) - Math.max(a.y0, b.y0 - pad));
   const forced = !best;
+  // If no slot clears both hard obstacles (faces, men's hands/fans, cards, taken) and softObstacles (player hands/sleeves),
+  // keep faces, men's hands/fans, cards, taken, and view bounds strictly clear and minimize player-hand/sleeve overlap (B1255 2, B1318 3).
+  if (!best && proj.softObstacles.length > 0) {
+    const trySoft = (x: number, y: number) => {
+      const cM = capAt(x, y);
+      const r = hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect);
+      if (!clearOfProjected(bounds, proj, r, 0, false)) return;
+      const area = Math.max(1e-12, (r.x1 - r.x0) * (r.y1 - r.y0));
+      let s = 0;
+      for (let i = 0; i < proj.softObstacles.length; i++) s += shared(r, proj.softObstacles[i]);
+      const dx = Math.abs(x - wantX);
+      const dy = y - wantY;
+      const cost = (s / area) * 15 + (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy));
+      if (!best || cost < best.cost) best = { cost, x, y };
+    };
+    for (let y = bounds.y0; y <= bounds.y1 + 1e-9; y += step) for (let x = bounds.x0; x <= bounds.x1 + 1e-9; x += step) trySoft(x, y);
+    for (let y = bounds.y0; y <= bounds.y1 + 1e-9; y += step / 2) trySoft(wantX, y);
+    for (let x = bounds.x0; x <= bounds.x1 + 1e-9; x += step / 2) trySoft(x, wantY);
+  }
   if (!best) {
     // No free place: the one that covers least. Every place of the same grid is weighed by what the card
     // would lie over, as a share of the card's own area on the view.
     const allFaces = proj.speaker ? [...proj.faces, proj.speaker] : proj.faces;
     const cardsList = proj.cards ? [proj.cards] : [];
-    const shared = (a: Rect, b: Rect) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+    const margin = Math.tan(rad(t.marginDegrees));
     const weigh = (x: number, y: number) => {
       const cM = capAt(x, y);
       const r = hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect);
       const area = Math.max(1e-12, (r.x1 - r.x0) * (r.y1 - r.y0));
-      const over = (list: Rect[]) => {
+      const over = (list: Rect[], pad = 0) => {
         let m = 0;
         for (let i = 0; i < list.length; i++) {
-          const sArea = shared(r, list[i]);
+          const sArea = shared(r, list[i], pad);
           if (sArea > m) m = sArea;
         }
         return m / area;
@@ -533,23 +572,32 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       const outside = 1 - shared(r, bounds) / area;
       const dx = Math.abs(x - wantX);
       const dy = y - wantY;
-      // Faces strictly win over hands/obstacles when no place clear of both exists (B1255 2):
-      // any face overlap carries a strict tier penalty above obstacle coverage, while sumOver
-      // minimizes total coverage of the hand and forearm among face-clear slots.
+      // View bounds strictly win first, then faces (with margin), then cards, then taken captions, then hard obstacles, then soft obstacles.
       const faceOver = over(allFaces);
+      const faceNear = over(allFaces, margin);
+      const cardsOver = over(cardsList);
+      const cardsNear = over(cardsList, margin);
+      const takenOver = over(proj.taken);
       const cost =
-        outside * t.forced.outside +
+        (outside > 1e-6 ? 5000 : 0) +
+        outside * t.forced.outside * 100 +
         (faceOver > 0 ? 1000 : 0) +
         faceOver * t.forced.face * 10 +
-        sumOver(proj.obstacles) * 15 +
-        over(cardsList) * t.forced.cards +
-        over(proj.taken) * t.forced.taken +
+        (faceNear > 0 ? 500 : 0) +
+        faceNear * t.forced.face * 5 +
+        (cardsOver > 0 ? 300 : 0) +
+        cardsOver * t.forced.cards +
+        (cardsNear > 0 ? 150 : 0) +
+        cardsNear * t.forced.cards +
+        (takenOver > 0 ? 100 : 0) +
+        takenOver * 50 +
+        sumOver(proj.obstacles) * 30 +
+        sumOver(proj.softObstacles) * 10 +
         (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy)) * t.forced.far;
       if (!best || cost < best.cost) best = { cost, x, y };
     };
     // The card's middle is kept far enough inside the view for the whole card to be in it, where the view is big enough.
     const halfW = widthM0 / 2 / distanceM;
-    const margin = Math.tan(rad(t.marginDegrees));
     const x0 = Math.min(0, bounds.x0 + halfW + margin);
     const x1 = Math.max(0, bounds.x1 - halfW - margin);
     const y0 = Math.min(0, bounds.y0 + halfH + margin);
