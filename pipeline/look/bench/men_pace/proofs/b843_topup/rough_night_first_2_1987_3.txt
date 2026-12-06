@@ -1,0 +1,92 @@
+tier rough, night.first to the night's end, seeds 2, 1987, 3; the sound's list read before each night; every tick drawn, both men
+seed 2 ends at tick 70864; seed 1987 ends at tick 120390; seed 3 ends at tick 101226
+Vince: push clips drawn with none of his stacks on the clip's own move 131 runs (408 drawings); of them after a top up 3
+  after a top up: 3 runs; drawings with the wrist's joint under the top 0 (deepest 0.0 mm); drawings with a pad's point under the top 0 (deepest 0.0 mm); ticks with a wrist step over 60 mm 3 (longest 68.2 mm)
+  others (by the action before: ante after idle; push a bet after idle; call after idle; raise after idle; match the keys after idle): 128 runs; drawings with the wrist's joint under the top 0 (deepest 0.0 mm); drawings with a pad's point under the top 128 (deepest 40.4 mm); ticks with a wrist step over 60 mm 0 (longest 12.6 mm)
+  seed 1987 tick 67132 vince.action.push-a-bet.2 ("ante" after "top up"): wrist under the top 0 drawings (deepest 0.0 mm); a pad under the top 0 of 104 drawings (deepest 0.0 mm); steps over 60 mm 1 ticks, longest 68.2 mm
+    tick 67132 step 0: wrist 688.7 mm out, beyond the edge, 146.9 mm over the felt's level; went 59.9 mm; pads over the table none
+    tick 67136 step 1: wrist 646.4 mm out, beyond the edge, 139.9 mm over the felt's level; went 46.6 mm; pads over the table lowest 5.9 mm over the top, 0 points under
+    tick 67140 step 2: wrist 604.5 mm out, beyond the edge, 137.9 mm over the felt's level; went 46.1 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 67144 step 3: wrist 563.4 mm out, 113.9 mm over the top under it; went 47.6 mm; pads over the table lowest 9.2 mm over the top, 0 points under
+    tick 67148 step 4: wrist 523.1 mm out, 107.0 mm over the top under it; went 46.6 mm; pads over the table lowest 3.1 mm over the top, 0 points under
+    tick 67152 step 5: wrist 483.8 mm out, 112.1 mm over the top under it; went 46.6 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 67156 step 6: wrist 483.8 mm out, 112.1 mm over the top under it; went 0.0 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 67160 step 7: wrist 479.7 mm out, 113.9 mm over the top under it; went 4.5 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 67164 step 8: wrist 471.9 mm out, 117.7 mm over the top under it; went 8.8 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 67168 step 9: wrist 465.7 mm out, 140.6 mm over the top under it; went 23.7 mm; pads over the table lowest 20.2 mm over the top, 0 points under
+    tick 67172 step 10: wrist 463.5 mm out, 153.0 mm over the top under it; went 12.7 mm; pads over the table lowest 31.1 mm over the top, 0 points under
+    tick 67176 step 11: wrist 463.5 mm out, 153.0 mm over the top under it; went 0.0 mm; pads over the table lowest 31.1 mm over the top, 0 points under
+    tick 67180 step 12: wrist 462.6 mm out, 144.5 mm over the top under it; went 9.6 mm; pads over the table lowest 26.2 mm over the top, 0 points under
+  seed 1987 tick 92588 vince.action.call.1 ("call" after "top up"): wrist under the top 0 drawings (deepest 0.0 mm); a pad under the top 0 of 88 drawings (deepest 0.0 mm); steps over 60 mm 1 ticks, longest 68.2 mm
+    tick 92588 step 0: wrist 688.7 mm out, beyond the edge, 140.5 mm over the felt's level; went 46.4 mm; pads over the table none
+    tick 92592 step 1: wrist 646.4 mm out, beyond the edge, 135.0 mm over the felt's level; went 46.4 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 92596 step 2: wrist 604.5 mm out, beyond the edge, 137.9 mm over the felt's level; went 46.2 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 92600 step 3: wrist 563.4 mm out, 111.4 mm over the top under it; went 48.3 mm; pads over the table lowest 6.7 mm over the top, 0 points under
+    tick 92604 step 4: wrist 523.1 mm out, 105.8 mm over the top under it; went 46.4 mm; pads over the table lowest 1.9 mm over the top, 0 points under
+    tick 92608 step 5: wrist 483.8 mm out, 112.1 mm over the top under it; went 46.4 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 92612 step 6: wrist 483.8 mm out, 112.1 mm over the top under it; went 0.0 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 92616 step 7: wrist 480.6 mm out, 110.2 mm over the top under it; went 5.2 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 92620 step 8: wrist 473.7 mm out, 106.0 mm over the top under it; went 11.5 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 92624 step 9: wrist 466.5 mm out, 96.6 mm over the top under it; went 14.8 mm; pads over the table lowest 4.5 mm over the top, 0 points under
+    tick 92628 step 10: wrist 461.1 mm out, 104.0 mm over the top under it; went 11.4 mm; pads over the table lowest 35.2 mm over the top, 0 points under
+    tick 92632 step 11: wrist 459.1 mm out, 107.0 mm over the top under it; went 4.5 mm; pads over the table lowest 45.4 mm over the top, 0 points under
+    tick 92636 step 12: wrist 459.1 mm out, 107.0 mm over the top under it; went 0.0 mm; pads over the table lowest 45.4 mm over the top, 0 points under
+  seed 3 tick 28280 vince.action.push-a-bet.1 ("ante" after "top up"): wrist under the top 0 drawings (deepest 0.0 mm); a pad under the top 0 of 88 drawings (deepest 0.0 mm); steps over 60 mm 1 ticks, longest 68.2 mm
+    tick 28280 step 0: wrist 688.7 mm out, beyond the edge, 146.0 mm over the felt's level; went 54.8 mm; pads over the table none
+    tick 28284 step 1: wrist 646.4 mm out, beyond the edge, 139.4 mm over the felt's level; went 46.5 mm; pads over the table lowest 5.4 mm over the top, 0 points under
+    tick 28288 step 2: wrist 604.5 mm out, beyond the edge, 137.9 mm over the felt's level; went 46.1 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 28292 step 3: wrist 563.4 mm out, 113.9 mm over the top under it; went 47.6 mm; pads over the table lowest 9.2 mm over the top, 0 points under
+    tick 28296 step 4: wrist 523.1 mm out, 107.1 mm over the top under it; went 46.6 mm; pads over the table lowest 3.1 mm over the top, 0 points under
+    tick 28300 step 5: wrist 483.8 mm out, 112.1 mm over the top under it; went 46.6 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 28304 step 6: wrist 483.8 mm out, 112.1 mm over the top under it; went 0.0 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 28308 step 7: wrist 480.6 mm out, 110.2 mm over the top under it; went 5.2 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 28312 step 8: wrist 473.7 mm out, 106.0 mm over the top under it; went 11.5 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 28316 step 9: wrist 466.5 mm out, 96.6 mm over the top under it; went 14.8 mm; pads over the table lowest 4.5 mm over the top, 0 points under
+    tick 28320 step 10: wrist 461.1 mm out, 104.0 mm over the top under it; went 11.4 mm; pads over the table lowest 35.2 mm over the top, 0 points under
+    tick 28324 step 11: wrist 459.1 mm out, 107.0 mm over the top under it; went 4.5 mm; pads over the table lowest 45.4 mm over the top, 0 points under
+    tick 28328 step 12: wrist 459.1 mm out, 107.0 mm over the top under it; went 0.0 mm; pads over the table lowest 45.4 mm over the top, 0 points under
+Donnie: push clips drawn with none of his stacks on the clip's own move 177 runs (426 drawings); of them after a top up 3
+  after a top up: 3 runs; drawings with the wrist's joint under the top 0 (deepest 0.0 mm); drawings with a pad's point under the top 0 (deepest 0.0 mm); ticks with a wrist step over 60 mm 3 (longest 78.5 mm)
+  others (by the action before: ante after idle; call after idle; push a bet after idle; raise after idle; match the keys after idle): 174 runs; drawings with the wrist's joint under the top 0 (deepest 0.0 mm); drawings with a pad's point under the top 174 (deepest 32.7 mm); ticks with a wrist step over 60 mm 0 (longest 9.1 mm)
+  seed 2 tick 46932 donnie.action.call.2 ("call" after "top up"): wrist under the top 0 drawings (deepest 0.0 mm); a pad under the top 0 of 76 drawings (deepest 0.0 mm); steps over 60 mm 0 ticks, longest 55.1 mm
+    tick 46932 step 0: wrist 729.9 mm out, beyond the edge, -49.4 mm over the felt's level; went 51.4 mm; pads over the table none
+    tick 46936 step 1: wrist 729.9 mm out, beyond the edge, 2.1 mm over the felt's level; went 51.4 mm; pads over the table none
+    tick 46940 step 2: wrist 729.9 mm out, beyond the edge, 53.6 mm over the felt's level; went 51.5 mm; pads over the table none
+    tick 46944 step 3: wrist 725.0 mm out, beyond the edge, 99.9 mm over the felt's level; went 46.6 mm; pads over the table none
+    tick 46948 step 4: wrist 675.7 mm out, beyond the edge, 118.8 mm over the felt's level; went 55.1 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 46952 step 5: wrist 626.7 mm out, beyond the edge, 116.4 mm over the felt's level; went 51.9 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 46956 step 6: wrist 578.1 mm out, 89.6 mm over the top under it; went 54.0 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 46960 step 7: wrist 530.0 mm out, 86.4 mm over the top under it; went 52.1 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 46964 step 8: wrist 482.7 mm out, 95.1 mm over the top under it; went 52.2 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 46968 step 9: wrist 436.3 mm out, 91.6 mm over the top under it; went 52.3 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 46972 step 10: wrist 435.9 mm out, 90.9 mm over the top under it; went 0.8 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 46976 step 11: wrist 435.0 mm out, 89.3 mm over the top under it; went 1.8 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 46980 step 12: wrist 434.4 mm out, 87.3 mm over the top under it; went 2.2 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+  seed 1987 tick 38384 donnie.action.call.1 ("call" after "top up"): wrist under the top 0 drawings (deepest 0.0 mm); a pad under the top 0 of 84 drawings (deepest 0.0 mm); steps over 60 mm 2 ticks, longest 78.5 mm
+    tick 38384 step 0: wrist 729.9 mm out, beyond the edge, -55.6 mm over the felt's level; went 52.4 mm; pads over the table none
+    tick 38388 step 1: wrist 729.9 mm out, beyond the edge, -3.1 mm over the felt's level; went 52.5 mm; pads over the table none
+    tick 38392 step 2: wrist 729.9 mm out, beyond the edge, 49.4 mm over the felt's level; went 52.5 mm; pads over the table none
+    tick 38396 step 3: wrist 728.0 mm out, beyond the edge, 99.9 mm over the felt's level; went 50.6 mm; pads over the table none
+    tick 38400 step 4: wrist 677.9 mm out, beyond the edge, 118.7 mm over the felt's level; went 55.8 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 38404 step 5: wrist 628.2 mm out, beyond the edge, 116.4 mm over the felt's level; went 52.6 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 38408 step 6: wrist 579.0 mm out, 89.6 mm over the top under it; went 54.6 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 38412 step 7: wrist 530.5 mm out, 86.4 mm over the top under it; went 52.6 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 38416 step 8: wrist 482.8 mm out, 95.1 mm over the top under it; went 52.5 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 38420 step 9: wrist 436.3 mm out, 91.6 mm over the top under it; went 52.5 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 38424 step 10: wrist 435.9 mm out, 90.9 mm over the top under it; went 0.8 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 38428 step 11: wrist 435.0 mm out, 89.3 mm over the top under it; went 1.8 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 38432 step 12: wrist 434.4 mm out, 87.3 mm over the top under it; went 2.2 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+  seed 3 tick 84556 donnie.action.raise.2 ("raise" after "top up"): wrist under the top 0 drawings (deepest 0.0 mm); a pad under the top 0 of 92 drawings (deepest 0.0 mm); steps over 60 mm 1 ticks, longest 75.5 mm
+    tick 84556 step 0: wrist 742.3 mm out, beyond the edge, -57.9 mm over the felt's level; went 54.4 mm; pads over the table none
+    tick 84560 step 1: wrist 742.3 mm out, beyond the edge, -3.7 mm over the felt's level; went 54.3 mm; pads over the table none
+    tick 84564 step 2: wrist 742.3 mm out, beyond the edge, 50.5 mm over the felt's level; went 54.2 mm; pads over the table none
+    tick 84568 step 3: wrist 737.9 mm out, beyond the edge, 99.9 mm over the felt's level; went 49.6 mm; pads over the table none
+    tick 84572 step 4: wrist 686.1 mm out, beyond the edge, 121.1 mm over the felt's level; went 58.0 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 84576 step 5: wrist 634.8 mm out, beyond the edge, 118.5 mm over the felt's level; went 54.0 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 84580 step 6: wrist 584.0 mm out, 91.3 mm over the top under it; went 56.0 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 84584 step 7: wrist 533.9 mm out, 87.6 mm over the top under it; went 53.9 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 84588 step 8: wrist 484.6 mm out, 95.7 mm over the top under it; went 53.9 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 84592 step 9: wrist 436.3 mm out, 91.6 mm over the top under it; went 53.9 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 84596 step 10: wrist 435.9 mm out, 90.7 mm over the top under it; went 1.0 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 84600 step 11: wrist 435.5 mm out, 88.7 mm over the top under it; went 2.3 mm; pads over the table lowest 1.0 mm over the top, 0 points under
+    tick 84604 step 12: wrist 435.9 mm out, 86.1 mm over the top under it; went 2.9 mm; pads over the table lowest 1.0 mm over the top, 0 points under
