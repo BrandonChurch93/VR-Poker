@@ -11,7 +11,7 @@ import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf } from "./kinds";
 import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, layAt, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
-import { FAN, cardsOf, fanCardPose, holdPointOf, isCard, pathEnd, pinchOut, poseFan, spotOf, startPath } from "./cards";
+import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
 
@@ -174,6 +174,7 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
   t.heldBy = side;
   t.where = "hand";
   t.data.path = false;
+  dropHomeWay(t);
   t.data.tip = false;
   if ("leftTable" in t.data) delete t.data.leftTable;
   t.v = [0, 0, 0];
@@ -250,7 +251,9 @@ const layRankingHome = (things: ThingsSlice, t: Thing, v: Vec3): boolean => {
     if (Math.abs(g.p[0] - home.at[0]) > 0.5 || Math.abs(g.p[2] - home.at[1]) > 0.5) continue;
     if (gapBetween(outline, footprintOf(g)) < REST_CLEAR_M) return false;
   }
-  layAt(things, t, home.at[0], home.at[1], home.q);
+  // Not on that tick (the lead's B1271, 2: "a thing the player lets go does not jump"): it goes there over the
+  // ticks of its way home (cards.ts, startHomeWay) and is laid there at the way's end.
+  startHomeWay(things, t, home.at, home.q);
   return true;
 };
 

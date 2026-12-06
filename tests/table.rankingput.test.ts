@@ -13,7 +13,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type ThingsSlice } from "../src/core/world";
 import {
-  LANDING, OFF_THE_CARD, RANKING_PLACE_NEAR_M, REST_CLEAR_M, ROUND_OUT, TABLE, footprintOf, gapBetween, halfOf, hold, layAt, makeThing, qAxis, qLying, qMul,
+  HOME_WAY, LANDING, OFF_THE_CARD, RANKING_PLACE_NEAR_M, REST_CLEAR_M, ROUND_OUT, TABLE, footprintOf, gapBetween, grabbable, halfOf, hold, layAt, makeThing, qAxis, qLying, qMul,
   release, shapeAt, kindOf, system, thingById, yawOf,
 } from "../src/scenes/table";
 
@@ -53,6 +53,28 @@ const untilAtRest = ({ step }: Made, t: Thing, most = 900): { ticks: number; ste
   }
   return { ticks, stepMm };
 };
+/** The turn between two turns, degrees. */
+const turnBetween = (a: Quat, b: Quat): number => (2 * Math.acos(Math.min(1, Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]))) * 180) / Math.PI;
+/**
+ * The card's way home after a let-go, read tick by tick until it lies: the ticks, its longest step and its
+ * greatest turn in one tick, and the whole way and the whole turn from where the hand had it. `hand` is where
+ * the hand had it when it let go: the step the let-go itself made is read too (before B1271 (2) that was the
+ * whole way).
+ */
+type Held = { p: [number, number, number]; q: Quat };
+const handAt = (t: Thing, x: number, z: number, over: number, q: Quat): Held => ({ p: [x, TABLE.feltY + halfOf(t) + over, z], q });
+const wayHome = ({ step }: Made, t: Thing, hand: Held, most = 900): { ticks: number; stepMm: number; turn: number; wholeMm: number; wholeTurn: number } => {
+  let ticks = 0;
+  let stepMm = Math.hypot(t.p[0] - hand.p[0], t.p[1] - hand.p[1], t.p[2] - hand.p[2]) * 1000;
+  let turn = turnBetween(hand.q, t.q);
+  for (; ticks < most && !t.asleep; ticks++) {
+    const was = { p: [t.p[0], t.p[1], t.p[2]], q: [...t.q] as Quat };
+    step();
+    stepMm = Math.max(stepMm, Math.hypot(t.p[0] - was.p[0]!, t.p[1] - was.p[1]!, t.p[2] - was.p[2]!) * 1000);
+    turn = Math.max(turn, turnBetween(was.q, t.q));
+  }
+  return { ticks, stepMm, turn, wholeMm: Math.hypot(t.p[0] - hand.p[0], t.p[1] - hand.p[1], t.p[2] - hand.p[2]) * 1000, wholeTurn: turnBetween(hand.q, t.q) };
+};
 /**
  * The bar for a thing at rest beside the card: the rule's own gap (REST_CLEAR_M, 3 mm), read on the layout's
  * outlines (a round thing as landing.ts draws it, 16 sides around its circle: the rule reads it as wide).
@@ -90,11 +112,16 @@ describe("the ranking card let go near its place lies at its place (queries.ts, 
     expect(RANKING_PLACE_NEAR_M).toBe(0.15);
     let cases = 0;
     let least = Infinity;
+    let mostTicks = 0;
     for (const [dx, dz] of [[0, 0], [0.03, 0.03], [-0.06, 0.02], [0.1, -0.05], [-0.1, 0.1], [0, 0.149], [0, -0.149], [0.149, 0], [-0.149, 0]] as const) {
       for (const over of [0.005, 0.06, 0.25]) {
         for (const [q, v] of [[heldToRead, [0, 0, 0]], [qLying(0, true), [0.5, -0.4, 0.3]], [qLying(deg(200), true), [0, -1.49, 0]]] as const) {
           const label = `let go at [${dx}, ${dz}] from its place, ${over} m over the felt, ${Math.hypot(v[0], v[1], v[2]).toFixed(2)} m/s`;
           letGo(things, card, HOME[0] + dx, HOME[1] + dz, over, q, [v[0], v[1], v[2]]);
+          // It does not jump there (B1271, 2): it goes there over the ticks of its way home (the next case reads the way).
+          const way = wayHome(made, card, handAt(card, HOME[0] + dx, HOME[1] + dz, over, q));
+          expect(way.ticks, `${label}: ticks of its way`).toBeGreaterThanOrEqual(HOME_WAY.leastTicks);
+          mostTicks = Math.max(mostTicks, way.ticks);
           expect([card.p[0], card.p[2]], label).toEqual(HOME);
           expect((yawOf(card.q) * 180) / Math.PI, label).toBeCloseTo(90, 9);
           expect(card.p[1], label).toBeCloseTo(TABLE.feltY + halfOf(card), 9);
@@ -108,7 +135,87 @@ describe("the ranking card let go near its place lies at its place (queries.ts, 
     }
     expect(cases).toBe(81);
     expect(least).toBeGreaterThanOrEqual(5 - 1e-6);
+    expect(mostTicks, "the longest way home, ticks").toBeLessThanOrEqual(12);
     expect(movedOf(things, others, [card]), "nothing else is moved").toEqual([]);
+  });
+
+  // The lead's B1271 (2), Dec 5, 2026: "B528's 60 mm a tick DOES apply to the home rule ...: a thing the player
+  // lets go does not jump. The ranking card goes home over as many ticks as it needs at 60 mm a tick or less".
+  // The bar is his: no step of the card over 60 mm in a tick, from the hand's place to its place. Before this
+  // rule the card was laid at its place on the tick it was let go: one step of the whole way.
+  it("THE BAR (B528, B1271 2): on its way home no step of the card is over 60 mm in a tick and no turn over 30 degrees: 116 let-goes, eight of them from 0.6 m over the felt", () => {
+    const made = makeWorld();
+    const { things } = made;
+    const card = thingById(things, "ranking_card")!;
+    const others = placesOf(things, [card]);
+    let cases = 0;
+    const most = { stepMm: 0, turn: 0, ticks: 0, wholeMm: 0, wholeTurn: 0 };
+    const least = { ticks: Infinity };
+    // Higher than a hand at the table lets go, to read that the ticks grow with the way: 0.6 m over the felt.
+    const lets: [number, number, number][] = [[0.149, 0, 0.6], [-0.1, 0.1, 0.6]];
+    for (const [dx, dz] of [[0, 0], [0.03, 0.03], [-0.06, 0.02], [0.1, -0.05], [-0.1, 0.1], [0, 0.149], [0, -0.149], [0.149, 0], [-0.149, 0]] as const) for (const over of [0.005, 0.06, 0.25]) lets.push([dx, dz, over]);
+    for (const [dx, dz, over] of lets) {
+      for (const [q, v] of [[heldToRead, [0, 0, 0]], [qLying(0, true), [0.5, -0.4, 0.3]], [qLying(deg(200), true), [0, -1.49, 0]], [qMul(qLying(deg(270), true), qAxis([1, 0, 0], deg(170))), [0, 0, 0]]] as const) {
+        const label = `let go at [${dx}, ${dz}] from its place, ${over} m over the felt`;
+        letGo(things, card, HOME[0] + dx, HOME[1] + dz, over, q, [v[0], v[1], v[2]]);
+        const state = [card.heldBy, card.where, card.data.path, card.asleep];
+        const way = wayHome(made, card, handAt(card, HOME[0] + dx, HOME[1] + dz, over, q));
+        expect(way.stepMm, `${label}: its longest step, mm`).toBeLessThanOrEqual(60);
+        expect(way.turn, `${label}: its greatest turn in a tick, degrees`).toBeLessThanOrEqual(30);
+        // Let go, it was where the hand left it and on a computed way: not free, not lying, in the air.
+        expect(state, label).toEqual([null, "air", true, false]);
+        // The ticks are the rule's: the eased way's fastest step under HOME_WAY.stepM, its fastest turn under HOME_WAY.turnDegrees.
+        expect(way.ticks, `${label}: ticks`).toBe(Math.max(HOME_WAY.leastTicks, Math.ceil((1.5 * way.wholeMm) / 1000 / HOME_WAY.stepM), Math.ceil((1.5 * way.wholeTurn) / HOME_WAY.turnDegrees)));
+        expect([card.p[0], card.p[2]], label).toEqual(HOME);
+        expect((yawOf(card.q) * 180) / Math.PI, label).toBeCloseTo(90, 9);
+        expect(card.p[1], label).toBeCloseTo(TABLE.feltY + halfOf(card), 9);
+        expect([card.where, card.heldBy, card.asleep, card.data.path], label).toEqual(["table", null, true, false]);
+        expect("homeN" in card.data || "homeK" in card.data, `${label}: the way's numbers are taken off`).toBe(false);
+        most.stepMm = Math.max(most.stepMm, way.stepMm);
+        most.turn = Math.max(most.turn, way.turn);
+        most.ticks = Math.max(most.ticks, way.ticks);
+        most.wholeMm = Math.max(most.wholeMm, way.wholeMm);
+        most.wholeTurn = Math.max(most.wholeTurn, way.wholeTurn);
+        least.ticks = Math.min(least.ticks, way.ticks);
+        cases++;
+      }
+    }
+    expect(cases).toBe(116);
+    expect(HOME_WAY).toEqual({ stepM: 0.05, turnDegrees: 25, leastTicks: 6 });
+    expect(most.wholeMm, "the longest way, mm: what was one step before").toBeGreaterThan(600);
+    expect(movedOf(things, others, [card]), "nothing else is moved").toEqual([]);
+    console.log(`MEASURED the ranking card's way home, ${cases} let-goes: the longest step ${most.stepMm.toFixed(1)} mm, the greatest turn in a tick ${most.turn.toFixed(1)} degrees, ${least.ticks} to ${most.ticks} ticks; the longest way ${most.wholeMm.toFixed(1)} mm and the greatest whole turn ${most.wholeTurn.toFixed(1)} degrees (each one step before)`);
+  });
+
+  it("a hand takes the card out of the air on its way home and it is held; let go again it goes home anew; thrown from its way it flies as any thing", () => {
+    const made = makeWorld();
+    const { things } = made;
+    const card = thingById(things, "ranking_card")!;
+    letGo(things, card, HOME[0] + 0.1, HOME[1] - 0.05, 0.25, heldToRead);
+    for (let i = 0; i < 3; i++) made.step();
+    expect([card.where, card.data.path], "on its way").toEqual(["air", true]);
+    expect(grabbable(things, [card.p[0], card.p[1], card.p[2]]).some((g) => g.id === card.id), "a hand at it can take it").toBe(true);
+    const at: [number, number, number] = [card.p[0], card.p[1], card.p[2]];
+    expect(hold(things, card.id, "left", { p: at, q: heldToRead })).toBe(true);
+    expect([card.heldBy, card.where, card.data.path, "homeN" in card.data], "taken").toEqual(["left", "hand", false, false]);
+    for (let i = 0; i < 20; i++) made.step();
+    expect(card.heldBy, "it stays in the hand").toBe("left");
+    expect(Math.hypot(card.p[0] - HOME[0], card.p[2] - HOME[1]) * 1000, "it has not gone home from the hand, mm").toBeGreaterThan(20);
+    // Let go again near its place: a new way from where the hand has it now.
+    const hand: Held = { p: [card.p[0], card.p[1], card.p[2]], q: [...card.q] as Quat };
+    release(things, card.id, [0, 0, 0]);
+    const way = wayHome(made, card, hand);
+    expect(way.stepMm).toBeLessThanOrEqual(60);
+    expect([card.p[0], card.p[2], card.asleep]).toEqual([...HOME, true]);
+    // Taken off its way and thrown: it is a free thing again and comes to rest somewhere, with no way's numbers left on it.
+    letGo(things, card, HOME[0] + 0.05, HOME[1], 0.1, heldToRead);
+    made.step();
+    expect(hold(things, card.id, "right", { p: [card.p[0], card.p[1], card.p[2]], q: heldToRead })).toBe(true);
+    release(things, card.id, [1.2, 1.5, -1.6]);
+    expect([card.data.path, "homeN" in card.data, card.asleep]).toEqual([false, false, false]);
+    untilAtRest(made, card);
+    expect(card.asleep).toBe(true);
+    expect("homeN" in card.data).toBe(false);
   });
   it("is not laid there when it is thrown, let go farther off, let go over the rail, or when a thing stands in the place", () => {
     const made = makeWorld();

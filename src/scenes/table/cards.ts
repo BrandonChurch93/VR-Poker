@@ -112,6 +112,8 @@ export const startPath = (
   // A card already on a path starts its new path from where it is: what was left of its way from a hand
   // (`stepFanWays`) is in that place already and is dropped.
   if (t.data.path && "fanDx" in t.data) dropWay(t);
+  // A thing on its way home from the player's hand (`startHomeWay`) that is put on a path goes on from where it is.
+  dropHomeWay(t);
   const safeDelay = Number.isFinite(options.delayTicks ?? 0) ? (options.delayTicks ?? 0) : 0;
   const safeTo: [number, number] = [Number.isFinite(to[0]) ? to[0] : 0, Number.isFinite(to[1]) ? to[1] : 0];
   // Where the way starts: where the thing is, or the point given (a dealt card that leaves the dealer's hand).
@@ -224,10 +226,104 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
   return { p: [to[0], topY, to[1]], q: t.kind === "card" ? qLying(rawToYaw, faceUp) : qLying(rawToYaw, true), done: true };
 };
 
+// ---- the way home of a thing the player lets go ----
+/**
+ * A THING THE PLAYER LETS GO DOES NOT JUMP (the lead's B1271, 2, Dec 5, 2026: "B528's 60 mm a tick DOES apply
+ * to the home rule ...: a thing the player lets go does not jump. The ranking card goes home over as many
+ * ticks as it needs at 60 mm a tick or less"). Until this the ranking card let go near its place was laid
+ * there on that tick: MEASURED on the 81 let-goes of tests/table.rankingput.test.ts, one step of 5.0 to
+ * 291.2 mm, and a turn of up to 180 degrees, in one tick.
+ *
+ * The way: from where the hand left it, as it was turned, straight to its place as it lies there, eased
+ * (slow, fast, slow: 3u^2 - 2u^3, whose fastest step is 1.5 of the even one). As many ticks as keep the
+ * fastest step under `stepM` and the fastest turn under `turnDegrees`, and `leastTicks` at the least. On the
+ * way it is on a computed way as a dealt card is (`data.path`: not free, not lying, a hand may take it out of
+ * the air), and it keeps the path's own numbers too, so that whoever asks where it will stop is told its place.
+ * It needs no tick: it counts its own (`homeK` of `homeN`), moved by `stepPaths` once a tick.
+ */
+export const HOME_WAY = { stepM: 0.05, turnDegrees: 25, leastTicks: 6 } as const;
+const HOME_WAY_KEYS = ["homeN", "homeK", "homeQx", "homeQy", "homeQz", "homeQw", "homeTx", "homeTy", "homeTz", "homeTw"] as const;
+/** Takes a way home off a thing: it is where it is. */
+export const dropHomeWay = (t: Thing) => {
+  if (!("homeN" in t.data)) return;
+  for (const key of HOME_WAY_KEYS) if (key in t.data) delete t.data[key];
+};
+const easeHome = (u: number): number => u * u * (3 - 2 * u);
+/** Where it will lie at the end of its way home: over whatever lies in the place then. */
+const homeEndY = (things: ThingsSlice, t: Thing): number =>
+  groundAt(Number(t.data.toX), Number(t.data.toZ)).y + Math.min(pileAt(things.list, t, Number(t.data.toX), Number(t.data.toZ)), 1) + halfOf(t);
+/** Starts a thing a hand has just let go on its way home to `to`, to lie there turned `toQ`. The ticks the way takes. */
+export const startHomeWay = (things: ThingsSlice, t: Thing, to: [number, number], toQ: Quat): number => {
+  unstampMove(t);
+  dropWay(t);
+  const fromQ = qUnit(t.q);
+  const endQ = qUnit(toQ);
+  const d = t.data;
+  d.toX = to[0];
+  d.toZ = to[1];
+  const far = Math.hypot(to[0] - t.p[0], homeEndY(things, t) - t.p[1], to[1] - t.p[2]);
+  const turn = (2 * Math.acos(Math.min(1, Math.abs(fromQ[0] * endQ[0] + fromQ[1] * endQ[1] + fromQ[2] * endQ[2] + fromQ[3] * endQ[3]))) * 180) / Math.PI;
+  const ticks = Math.max(HOME_WAY.leastTicks, Math.ceil((1.5 * far) / HOME_WAY.stepM), Math.ceil((1.5 * turn) / HOME_WAY.turnDegrees));
+  // The path's own numbers, so that `pathAt` at its end (landing.ts, onmove.ts) names the place.
+  d.path = true;
+  d.pathT0 = 0;
+  d.pathFly = ticks;
+  d.pathSlide = 0;
+  d.fromX = t.p[0];
+  d.fromY = t.p[1];
+  d.fromZ = t.p[2];
+  for (const key of ["waitX", "waitY", "waitZ"]) if (key in d) delete d[key];
+  d.landX = to[0];
+  d.landZ = to[1];
+  d.arc = 0;
+  d.fromYaw = yawOf(fromQ);
+  d.toYaw = yawOf(endQ);
+  d.toFaceUp = qTurn(endQ, [0, 1, 0])[1] >= 0;
+  d.turns = 0;
+  d.pathThen = "";
+  d.homeN = ticks;
+  d.homeK = 0;
+  [d.homeQx, d.homeQy, d.homeQz, d.homeQw] = fromQ;
+  [d.homeTx, d.homeTy, d.homeTz, d.homeTw] = endQ;
+  t.heldBy = null;
+  t.v = [0, 0, 0];
+  t.w = [0, 0, 0];
+  t.where = "air";
+  if ("leftTable" in d) delete d.leftTable;
+  wake(t);
+  return ticks;
+};
+/** One tick of a way home: the next place and turn, or, at its end, laid at its place. */
+const stepHomeWay = (things: ThingsSlice, t: Thing) => {
+  const d = t.data;
+  const n = Number(d.homeN);
+  const k = Number(d.homeK) + 1;
+  const endQ: Quat = [Number(d.homeTx), Number(d.homeTy), Number(d.homeTz), Number(d.homeTw)];
+  const ok = Number.isFinite(n) && Number.isFinite(k) && endQ.every(Number.isFinite) && Number.isFinite(Number(d.toX)) && Number.isFinite(Number(d.toZ));
+  if (!ok || k >= n) {
+    const q = ok ? endQ : qUnit(t.q);
+    const at: [number, number] = ok ? [Number(d.toX), Number(d.toZ)] : [t.p[0], t.p[2]];
+    dropHomeWay(t);
+    layAt(things, t, at[0], at[1], q);
+    return;
+  }
+  const s = easeHome(k / n);
+  const from: Vec3 = [fin(d.fromX, t.p[0]), fin(d.fromY, t.p[1]), fin(d.fromZ, t.p[2])];
+  const end: Vec3 = [Number(d.toX), homeEndY(things, t), Number(d.toZ)];
+  t.p = [from[0] + (end[0] - from[0]) * s, from[1] + (end[1] - from[1]) * s, from[2] + (end[2] - from[2]) * s];
+  t.q = qBetween([fin(d.homeQx, 0), fin(d.homeQy, 0), fin(d.homeQz, 0), fin(d.homeQw, 1)], endQ, s);
+  t.where = "air";
+  d.homeK = k;
+};
+
 /** Moves every thing that is on a path to where it is at this tick, and lays it to rest when it arrives. */
 export const stepPaths = (things: ThingsSlice, tick: number) => {
   for (const t of things.list) {
     if (!t || !hasKind(t.kind) || !t.data?.path) continue;
+    if (typeof t.data.homeN === "number") {
+      stepHomeWay(things, t);
+      continue;
+    }
     const at = pathAt(things.list, t, tick);
     if (at.done) {
       layAt(things, t, at.p[0], at.p[2], at.q);
