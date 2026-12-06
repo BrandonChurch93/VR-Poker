@@ -13,7 +13,7 @@ import { emptyWorld, type ManState } from "../src/core/world";
 import { performanceAt as donniePerformanceAt } from "../src/scenes/donnie/built/played";
 import { FAN_FLIP_TICKS_MOST, fanDownAt, fanFlipTicksAt, glassRowOf, holdsGlassAt, mayCarryGlass, sipHomeTicks } from "../src/scenes/men/holds";
 import { performanceAt as vincePerformanceAt } from "../src/scenes/vince/built/played";
-import { glassFileOf, HELD_MEN, holdFileOf, joinHeld, MEASURED_FILE, measureMan, type FileSet } from "../src/scenes/men/holds.tool";
+import { glassFileOf, HELD_MEN, holdFileOf, joinHeld, LIPS_FILE, MEASURED_FILE, measureLips, measureMan, type FileSet } from "../src/scenes/men/holds.tool";
 
 const SETS: readonly FileSet[] = ["rough", "film"];
 
@@ -43,6 +43,28 @@ describe("each man's glass.json and the measures stand on his body files as they
         for (const [name, m] of Object.entries(now)) {
           console.log(
             `MEASURED ${who} ${set} ${name}: grab ${m.grab}, back ${m.back} of ${m.steps}; hold to the glass's axis at grab ${m.holdToGlassAxisAtGrabMm} mm; pads at grab ${JSON.stringify(m.padsAtGrabMm)}; nearest pad over ${m.heldSteps} held steps ${m.nearestPadLeastMm} to ${m.nearestPadMostMm} mm, hand's deepest ${m.handDeepestMm} mm, in the bar at ${m.heldStepsInBar}; rim to lips ${m.rimToLipsLeastMm} mm at step ${m.rimToLipsStep}, tilt there ${m.tiltAtLipsDeg} deg, most ${m.tiltMostDeg}; carried from rest at grab ${m.carriedFromRestAtGrabMm} mm, at back ${m.carriedFromRestAtBackMm} mm`,
+          );
+        }
+      }
+    }, 120000);
+
+    // The lead's B1257 (2) and B1266: where each sip's lips' step is aimed, against the lips of the BUILT head,
+    // in the man's build frame. The file is what the tool reads from the head and body files now; a new head
+    // or a new pose fails here until `npm run men:holds` is run again, and the rows then move with it.
+    it(`${who}: lips.measured.json is what is read from his head and body files now`, async () => {
+      const onDisk = JSON.parse(readFileSync(LIPS_FILE, "utf8"));
+      const rows = JSON.parse(readFileSync(glassFileOf(who), "utf8")).performances;
+      for (const set of SETS) {
+        const now = await measureLips(who, set, rows);
+        expect(onDisk[who][set], `${who} ${set}`).toEqual(JSON.parse(JSON.stringify(now)));
+        expect(now.head, `${who} ${set}: the head's sha256`).toBe(JSON.parse(readFileSync(MEASURED_FILE, "utf8")).files[`${who.toLowerCase()}-head.${set}.glb`]);
+        for (const [name, a] of Object.entries(now.sips)) {
+          // `moveM` is the lips' point less the rim's lowest point: its length is the distance printed (each number rounded to 0.1 mm).
+          for (const k of [0, 1, 2]) expect(a.moveM[k], `${name} moveM[${k}]`).toBeCloseTo(a.lipsM[k]! - a.rimLowestM[k]!, 4);
+          expect(Math.abs(Math.hypot(...a.moveM) * 1000 - a.rimLowestToLipsMm), `${name}: the move's length against the distance, mm`).toBeLessThan(0.3);
+          expect(a.rimNearestToLipsMm, `${name}: the rim's nearest point is no farther than its lowest`).toBeLessThanOrEqual(a.rimLowestToLipsMm);
+          console.log(
+            `MEASURED ${who} ${set} ${name} (head ${now.head.slice(0, 12)}): lips' step ${a.step}; the rim's lowest point ${a.rimLowestToLipsMm} mm from the lips' point, its nearest ${a.rimNearestToLipsMm} mm; tilt ${a.tiltDeg} degrees; nearest pad ${a.nearestPadMm} mm, the hand's deepest ${a.handDeepestMm} mm; build frame, m: lips ${JSON.stringify(a.lipsM)}, rim's lowest ${JSON.stringify(a.rimLowestM)}, move ${JSON.stringify(a.moveM)}`,
           );
         }
       }
