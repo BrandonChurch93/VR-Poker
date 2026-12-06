@@ -1429,3 +1429,99 @@ No code changed, no picture drawn.
   (6 things), one dart of each in a hand, and a third order of darts paid for: 9 over 8, nothing may go, it waits
   until the night's end. Not yet built: it needs the head's turn of the kept row and two grabs by the hands' inputs.
 - Running: the other 19 press ticks (0, 15, 45 ... 285) over seeds 1 to 200, 3,800 nights, 4 processes.
+
+## 3:15 AM MT Dec 6: B1403 (3): the keys lost with a price still held, reached by hands and held as a row
+
+- The row: tests/shop.heldback.test.ts, "the keys lost with a price still held (B1403, 3)", commit 8644c869 (test
+  only). Seed 1 live, a stand-in head turned away from the table all night, the hands' own inputs (the scripted
+  `holds` of HandInput). The shop, the game, the table and the hands run as they are.
+- MEASURED: boombox 30, boombox 31, camera 32, darts 33, darts 34 pressed; prices taken 243, 512, 776, 1,129,
+  1,370; the left hand takes a dart of the first darts order (bought.4) at 1,373; a third darts order pressed at
+  1,650: money asked 1,651, taken 1,652, and on 1,652 the right hand takes a dart of the second darts order
+  (bought.5); the order is paid and "waiting"; held [bought.6 darts 2] from 1,652. out_of_money and keys_offered
+  1,865; keys_staked 1,866; his knock at the draw 4,606; his cards shown 5,765; keys_lost 6,560; the game's view
+  says the night is over at 6,680, and the 20 comes back on that tick (the shop's record "bought.6 darts 2 20 6680
+  waiting"); night_ended lost_keys_hand playerDollars 20 givenBack 20 at 6,971. Card 20, game 20; bought stays
+  boombox, boombox, camera, darts, darts; no thing of bought.6 in the room; the card and the game one number on
+  every tick; the night's money whole on every tick; no E9 line.
+- MEASURED: from keys_lost (6,560) to the giving back (6,680) are 120 ticks in which the card and the game read 0
+  and the price is still held. At the keys kept the two were one tick.
+- MEASURED: the shop's 49 files on 8644c869, 584 of 584 (184.85 s), tsc 0, 0 skipped, 0 expected failures. A first
+  run gave 583 of 584: tests/shop.engine-integration.test.ts timed out at its 60 s limit (76 s) while four stray
+  processes of the scan below still ran; they were stopped and the files run again. No limit touched.
+- The scan, stopped once the road was read: 758 autoplay nights (seeds 1 to 200 at press tick 30; 558 nights of the
+  other 19 press ticks), 40,349 presses, 8,216 prices taken; a price held on the tick before the night's end 0 of
+  758; the longest hold 228 ticks in all 758; no giving back in any; 477 nights lost the keys: keys_staked to
+  keys_lost at least 2,675 ticks, out_of_money to keys_lost at least 2,928 (seed 88), the last price taken to
+  keys_lost at least 3,168 (seed 86); 13 nights not over at 70,000 ticks. 200 by 20 is not finished (758 of 4,000).
+- The 13 nights not over: unpaid orders stand at the last tick (seed 17: 13 orders, card 0, game 220). STATED by
+  reading, not yet measured: the scan gives no head, with no head read the cap counts every thing as seen
+  (capSees), so with eight things in the room nothing may go, each order waits its 1,800 ticks first in line and
+  is dropped, and the presses behind it fill the card to his dollars.
+- Running: tsc, the three whole-night files, the talk files and the shop's files on scratch merges of 8644c869 with
+  the join's batch d3d8166d (f0e51429), with fd6285a4 (2c04d161) and with the heads' 94c82264 (b2d7389a).
+- The table's builder named 3:10 AM MT as the minute he started mayTakeOff.
+
+## 3:26 AM MT Dec 6: the two rows on the join's batch; B1421 read; what the reading for it says so far
+
+- The heading before this one says 3:15 AM MT; it was written at 3:13 AM MT.
+- MEASURED on f0e51429 (8644c869 + the join's batch d3d8166d, never pushed, tree clean): tsc 0; the three
+  whole-night files 23 of 23 (hands.playthrough 68.5 s, table.dealjoin 114.4 s, shop.economy-stress 133.3 s;
+  135.27 s wall); the tests/talk* files there, 11 files, 166 of 166 (361.23 s); the shop's 49 files 584 of 584
+  (196.55 s). 0 skipped, 0 expected failures. The merges with fd6285a4 (2c04d161) and the heads' 94c82264
+  (b2d7389a) are running.
+- B1421 (2): the rest of the scan is not wanted. The line in src/shop/cap.ts is to say "reached by hands only" with
+  the row's name: a comment in src/shop, so the talk files are run on the merge before its push (B1136, 1).
+- B1421 (6), the 13 nights, STATED by reading and by the scan's rows, the one night's own measure still owed: a
+  night ends only when the keys are lost, kept, or he leaves (kit/02-SUBJECT.md lines 99 and 101; kit/09 line 34:
+  "Keys staked and won: the night goes on"); no line caps a night's length. Of the 745 nights that ended: median
+  10,854 ticks, nine in ten under 22,788, the longest 66,070, 50 over 36,000. In 12 of the 13 not over the last
+  price was taken long before the last tick (seed 17: 16,232 of 70,000) with 2 to 22 orders unpaid at the end.
+- B1421 (4), G3.13, STATED by reading: `buy.<thing>` is raised in one place, src/shop/buying.ts line 634, on the
+  tick a thing is handed over, the first time that thing is bought tonight (script/shop_events.json: "Sal has
+  slid the thing over, the first time tonight the player buys it"); a later order of it raises `buy.again`. So
+  the G3.13 begun at 3,055 in the keys-kept row is the FIRST camera's (price taken 1,129, handed over 228 ticks
+  later), begun late behind other lines; the second camera, never handed over, raised no event. What I wrote at
+  2:57 AM MT ("said though the camera is never handed over") named the wrong camera. The event's own tick in that
+  night is still to be measured.
+- B1421 (4), B12.04, STATED by reading: B12.m01 is set off by player.broke (out_of_money) with no test of its own
+  (src/talk/triggers.ts line 314). A row's test is asked when the happening comes, not at the line's first tick,
+  and what a row may read of the table (TableView, src/talk/facts.ts) holds no dollars. So the trigger's file alone
+  cannot hold "not begun when his dollars are over 0 at its first tick".
+
+## 3:32 AM MT Dec 6: B1421 (6), (4) and (5) as measured; the cap's line written, not yet pushed
+
+Free disk 2,940 MB. Nothing drawn; no picture added. The heads' hash is not drawn from in this section.
+
+- B1421 (6), one of the 13 nights, MEASURED (seed 17, night.later, autoplay, a buy pressed every 300 ticks from
+  tick 30, the things in the menu's order from the seed's own; the list read: 411 items; 8644c869's code; a test
+  file left out of the tree): the last price is taken on tick 16,232 (the 16th), the thing (bought.17, a tonic) is
+  at rest from 16,460. From then to tick 70,000 eight things stand on the table (bought.1, .2, .5, .6 and .6.2,
+  .12 and .12.2, .17) and on every reading the cap says of all six orders that they may not go: the head is still
+  (0, 0, 0, 1 on every tick) and sees all eight. Each later order waits 1,800 ticks first in line and is sent away
+  by the guard: 29 sent away, 1,800 ticks apart (18,330 ... 69,630). On tick 70,000: 13 orders in the line, none
+  paid for, the card 0, the game 220 dollars, hand 15, the night not over. No thing is named for Sal's hand: read
+  in the code, `mayTakeOff` of the shop's engine is null until the table gives its own (no file outside src/shop
+  sets it), and with null no thing is named.
+- The 13 rows of the scan, MEASURED: in all 13 the last price is taken on tick 2,459 to 28,832 and none after it
+  (41,000 ticks and more); 12 of the 13 staked the keys and won them (seed 198 a second time staked at 68,487), the
+  thirteenth (seed 51) was never out of money. So: the unpaid orders at 70,000 are the last presses, waiting for
+  room that the cap does not make while the still head sees every thing; the night is not over because he has not
+  lost the keys and autoplay does not leave. Whether a night not over by then is meant to be: STATED by the kit
+  (no cap on a night's length); what is not as planned in it is the room that stays full for 53,000 ticks, which
+  waits on the table's mayTakeOff (the take-off, B930).
+- Seen in the same night, MEASURED: the name bought.18 was given to a lighter (pressed about 16,531, sent away by
+  the guard on 18,330) and again to a beer first in line on 39,031: an order sent away gives its number back once
+  the line is empty. No thing was made for either. Whether a name may be given twice is UNKNOWN to me.
+- B1421 (4), G3.13, MEASURED in the keys-kept row (events read from the shop's engine on every tick): buy.camera
+  (moment G3.m12) is raised on tick 1,357, the tick the first camera is handed over (its price taken 1,129); no
+  event of the shop is raised on or after 1,607 for the second camera. G3.13 is begun on 3,055, 1,698 ticks after
+  its event, behind E1's thirteen lines (to 1,793) and G3.17, G1.01, G3.01, G2.06, G3.18. The default (a buy's own
+  line is begun only once Sal's hand is on the thing) holds in that row as built.
+- B1421 (5), MEASURED from the records already in the repo (53919cfa/still/, 1280 by 720, the rough tier, from the
+  seat): 21 things: 10 pixels differ; nine by 1 level in one channel; the largest, at (854, 417), is 39, 27, 17
+  against 32, 21, 13: 7, 6 and 4 levels. Nine ordered: 1 pixel, (771, 544), by 1 level in one channel. Against the
+  bar as restated (no more than 16 pixels, none by more than 6 levels in any channel): the count is inside it, the
+  one pixel's 7 is over it by 1. The other tier and the lamp out are not drawn: UNKNOWN.
+- B1421 (2): the line in src/shop/cap.ts is written (9aba6e0d on a branch of this machine, a comment only); it is
+  pushed when tsc, the three whole-night files, the talk files and the shop's files are read on its merges.
