@@ -13,6 +13,10 @@
 // way to rest for a cut up to the grab or from the back. A cut between the grab and the back carries the glass and is not read
 // against it here (the night's rows read it). At -20 the look's point falls behind the man (about -96 degrees round); the row is
 // printed and is not a bar's.
+// THE LOOK'S POINT IS HANDED OVER AS THE PUPPET HANDS IT (the lead's B1598 (3), B1604 (3)): where the tree has the men's
+// src/scenes/men/lookbound.ts, each point goes through `heldLookPoint(point, seatedHead(man), frameOf(man).f, null)`, the call
+// of src/scenes/sal/puppet/system.ts `lookPointOf`, so a point more than 90 degrees round from his front at rest is held at 90
+// on its side. Where the tree has no such file the point is written raw, and the tool says which in its first line for each man.
 // With `--dir` another commit's body files are read by THIS tree's engine, clips' step counts and heads.
 // It has no bar of its own: it prints counts. With `--write` the same rows go to src/scenes/men/sipyaw.rows.json (the lead's
 // B1582 (3)), each named by the look's shoulders' yaw AT REST (on the tick before the sip's first step), with for each man the
@@ -80,6 +84,11 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
   const { readTheList } = await import(`${T}/sound/testing/listread`);
   const { headOf } = await import(`${T}/faces/head`);
   const { kindOf } = await import(`${T}/scenes/table/kinds`);
+  // the men's bound on a look's point, where this tree has it (see the head of this file)
+  const bound: any = await import(`${T}/scenes/men/lookbound`).catch(() => null);
+  const { seatedHead } = await import(`${T}/scenes/sal/puppet/rest`);
+  const { frameOf } = await import(`${T}/scenes/sal/puppet/pose`);
+  const handed = bound?.heldLookPoint ? "handed through heldLookPoint, as the puppet hands it" : "written raw (this tree has no src/scenes/men/lookbound.ts)";
   const k = config.clock.tickHz / config.clock.puppetStepHz;
   const BAR = 60, IN_MM = 2, NEAR = 0.25, ARM_NEAR = 0.55;
   const WANT = [-20, -16, -12, -9, -6, -3, 0, 3, 6, 9, 12, 16, 20];
@@ -216,10 +225,11 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
     const asWas = { lookPoint: s.lookPoint, lookFromPoint: s.lookFromPoint, lookFromEyes: s.lookFromEyes, lookFromShoulders: s.lookFromShoulders, lookSince: s.lookSince };
     restAt(T0); const yawWas = yawNow();
     const rp = man.root.getWorldPosition(new THREE.Vector3());
-    const lookAt = (deg: number) => { const a = (deg * Math.PI) / 180; const p = [rp.x + 2 * Math.sin(a), rp.y + 1.2, rp.z + 2 * Math.cos(a)]; Object.assign(s, { lookPoint: p, lookFromPoint: p, lookFromEyes: null, lookFromShoulders: null, lookSince: 0 }); };
+    const lookAt = (deg: number) => { const a = (deg * Math.PI) / 180; const raw = [rp.x + 2 * Math.sin(a), rp.y + 1.2, rp.z + 2 * Math.cos(a)]; const p = bound?.heldLookPoint ? bound.heldLookPoint(raw, seatedHead(who, config), frameOf(who, config).f, null) : raw; Object.assign(s, { lookPoint: p, lookFromPoint: p, lookFromEyes: null, lookFromShoulders: null, lookSince: 0 }); };
     const scan: { deg: number; yaw: number }[] = [];
     for (let deg = -180; deg < 180; deg += 1) { lookAt(deg); restAt(T0); scan.push({ deg, yaw: yawNow() }); }
     const yaws = scan.map((x) => x.yaw);
+    console.log(`${who} ${tier}: the look's point ${handed}`);
     console.log(`${who} ${tier}: glass.${who} stands with its middle at ${thing.p.map((x: number) => x.toFixed(4)).join(", ")}; hand ${count(parts.hand)} points, forearm and cuff ${count(parts.arm)} points; the look's shoulders' yaw at rest in the test's own world ${yawWas.toFixed(1)} degrees; over a round of looks ${Math.min(...yaws).toFixed(1)} to ${Math.max(...yaws).toFixed(1)} degrees`);
     Object.assign(s, asWas);
     for (const want of WANT) {

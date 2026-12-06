@@ -2,6 +2,7 @@
 //
 //   npx tsx src/scenes/men/siplooks.tool.ts [--tier film|rough] [--man Vince|Donnie] [--seeds 1,2,3] [--dir <folder holding <man>-body.<tier>.glb>]
 //   npx tsx src/scenes/men/siplooks.tool.ts --tier film --write   (both men, seeds 1 to 10, the tree's bodies: the count to siplooks.rows.json)
+//   npx tsx src/scenes/men/siplooks.tool.ts --check   (the tiers the file holds read again; prints same, or DIFFERS and exit 1)
 //
 // sipyaw.tool.ts reads the sips at 13 turns of the look's shoulders from -20 to 20 degrees, and some of its far rows
 // read (a hand in the standing glass, wrist steps over 60 mm). This tool counts how far the look's shoulders stand
@@ -40,19 +41,25 @@ const main = async () => {
   const tree = T.replace(/\/src$/, "");
   const dir = arg("--dir");
   const only = arg("--man") ? [arg("--man") as string] : [];
-  const write = process.argv.includes("--write");
-  if (write && (only.length || dir || process.argv.includes("--seeds"))) throw new Error("--write reads both men over seeds 1 to 10 from the tree's bodies: no --man, --seeds or --dir with it");
-  for (const tier of arg("--tier") ? [arg("--tier") as string] : ["rough", "film"]) await read(T, tree, tier, only, dir);
-  if (!write) return;
+  const write = process.argv.includes("--write"), check = process.argv.includes("--check");
+  const file = `${T}/scenes/men/siplooks.rows.json`;
+  if ((write || check) && (only.length || dir || process.argv.includes("--seeds"))) throw new Error("--write and --check read both men over seeds 1 to 10 from the tree's bodies: no --man, --seeds or --dir with them");
+  if (check && (write || arg("--tier"))) throw new Error("--check reads the tiers the file holds: no --write or --tier with it");
+  // --check reads again the tiers the file holds, in the file's order
+  const held: string[] = check ? [...new Set((JSON.parse(readFileSync(file, "utf8")).counts as { tier: string }[]).map((c) => c.tier))] : [];
+  for (const tier of check ? held : arg("--tier") ? [arg("--tier") as string] : ["rough", "film"]) await read(T, tree, tier, only, dir);
+  if (!write && !check) return;
   const list = "public/audio/manifest.json";
   const out = {
     about: "Made by `npx tsx src/scenes/men/siplooks.tool.ts [--tier film|rough] --write`. Do not edit by hand. A COUNT, NOT A PROOF: over walked nights (the engine alone, startNight night.first, autoplay, the sound's list read; not the night tool's night), for every sip that ran, the look's shoulders' yaw in degrees at the sip's first drawn step, the look's own yaw farthest from 0 on any step where some of it is on (the sip's share put back), and the glass hand's points more than 2 mm inside his standing glass up to the grab. One row a night in `nights`.",
     list: { file: list, sha256: sha256(`${tree}/${list}`) },
     counts: COUNTS,
   };
-  const file = `${T}/scenes/men/siplooks.rows.json`;
-  writeFileSync(file, `${JSON.stringify(out, null, 1)}\n`);
-  console.log(`written ${file.replace(`${tree}/`, "")}: ${COUNTS.length} counts`);
+  const text = `${JSON.stringify(out, null, 1)}\n`;
+  if (write) { writeFileSync(file, text); console.log(`written ${file.replace(`${tree}/`, "")}: ${COUNTS.length} counts`); return; }
+  const same = readFileSync(file, "utf8") === text;
+  console.log(`${same ? "same" : "DIFFERS"}  ${file.replace(`${tree}/`, "")}: ${COUNTS.length} counts`);
+  if (!same) process.exitCode = 1;
 };
 const read = async (T: string, tree: string, tier: string, only: string[], dir: string | undefined) => {
   const THREE = await import("three");
