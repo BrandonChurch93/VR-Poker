@@ -10,9 +10,11 @@
 // tick 264 with 190 dollars, no row in world.shop.bought and the serve still "reaching_under": the $10 was gone and
 // the lighter never came, since the page steps no further.
 //
-// THE SHOP'S SIDE ALONE is read here: world.shop (its card's dollars, serve, orders, bought, gone) and the shop's own
-// list of what it gave back. The game's own count (world.game.view.seats.You, player_left, night_ended) is src/game's
-// and is not written by the shop: these rows say what it reads, and do not ask it to move.
+// THE SHOP'S SIDE is read here: world.shop (its card's dollars, serve, orders, bought, gone) and the shop's own
+// list of what it gave back. The game's own count (world.game.view.seats.You, player_left, night_ended) is not
+// written by the shop. Since B1379 the game gives back itself what the shop holds (world.shop.held), so that count
+// reads the card's number: the two rows here that said 190 "as it stands today" say 200 (tests/shop.heldback.test.ts
+// holds that road's own rows).
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -74,7 +76,7 @@ describe("the night's end and a price already taken (B1345, 2)", () => {
     // the night as the page had it: the order waits, the price is taken, the reach begins, the player leaves in it
     expect(n.seen).toEqual([
       { tick: 243, kind: "money_spent", dollars: 10 },
-      { tick: 261, kind: "player_left", dollars: 190 },
+      { tick: 261, kind: "player_left", dollars: 200 },
     ]);
     expect(n.serve.slice(0, 3)).toEqual([
       { tick: 1, phase: "none" },
@@ -103,8 +105,8 @@ describe("the night's end and a price already taken (B1345, 2)", () => {
       { tick: 261, phase: "none" },
     ]);
     expect(n.gone).toEqual([]);
-    // the game's own count is not the shop's to write: it still says 190 (named to the joiner)
-    expect(at.gameDollars).toBe(190);
+    // the game's own count: given back by the game itself inside the leave (B1379), so it is the card's number
+    expect(at.gameDollars).toBe(200);
     // stepped on, as a headset's night may be: past the reach's and the slide's whole length nothing is served,
     // nothing is given back again
     n.step(264 + REACH + SLIDE + 120);
@@ -184,6 +186,47 @@ describe("the night's end and a price already taken (B1345, 2)", () => {
     expect(engine.wallet.looseStacks).toBe(20);
     expect(engine.availableDollars).toBe(before);
     for (let i = 0; i < REACH + SLIDE + 60; i++) engine.step({ ...open, nightOver: true });
+    expect(engine.givenBack.length).toBe(1);
+    expect(engine.wallet.looseStacks).toBe(20);
+    expect(engine.buying.purchaseHistory).toEqual([]);
+  });
+
+  it("a new night begun in the same world after a giving back: on the tick it begins the list is empty and the card reads the game's count alone, with no stacks of the night before", () => {
+    const p = play({ 200: "shop.buy:lighter", 260: LEAVE }, 300);
+    const shop = p.night.set.shop;
+    expect(shop.engine().givenBack.length).toBe(1);
+    expect(p.w.shop.card.dollars).toBe(200);
+    const games = p.w.game.view!.seats.You.dollars;
+    expect(games).toBe(200);
+    // The rollover as the shop's other files give it (tests/shop.engine-integration.test.ts): night_started on a tick past 0, through the system's own step.
+    const tick = p.w.tick + 1;
+    p.w.game.happenings = [{ kind: "night_started", tick, hand: 0, nightNumber: 2, seed: 2, startDollars: 200, lastNightBust: false }];
+    shop.step(p.w, stillInputs(tick, config), tick, p.night.engine.ctx);
+    expect(shop.engine().givenBack).toEqual([]);
+    expect(shop.engine().availableDollars, "the shop's dollars on the tick the new night begins").toBe(games);
+    expect(p.w.shop.card.dollars, "the card on the tick the new night begins").toBe(games);
+  });
+
+  it("the engine alone: an order paid for and held \"waiting\" is given back at the night's end as one in the reach is, and no reach begins for it after the night", () => {
+    // Paid and "waiting" is where the cap leaves an order whose price was taken on a tick it then let nothing go
+    // (src/shop/buying.ts, settleTakingPayment; a night of it is in tests/shop.cap.test.ts). That state is set here
+    // by hand on a paid order, so that this row reads the night's end alone.
+    const engine = createShopEngine({ config, startTick: 0, wallet: { looseStacks: 20, rolls: 0, potDollars: 0 } });
+    const open = { level1TalkActive: false, salDealing: false };
+    engine.buyDirect("lighter");
+    for (let i = 0; i < 20; i++) engine.step(open);
+    expect(engine.buying.queue.map((o) => `${o.phase} ${o.paid}`)).toEqual(["reaching_under true"]);
+    (engine.buying.queue[0] as { phase: string }).phase = "waiting";
+    expect(engine.wallet.looseStacks).toBe(19);
+    engine.step({ ...open, nightOver: true });
+    expect(engine.buying.queue).toEqual([]);
+    expect(engine.givenBack.map((g) => `${g.uid} ${g.item} ${g.stacks} ${g.dollars} ${g.phase}`)).toEqual(["bought.1 lighter 1 10 waiting"]);
+    expect(engine.wallet.looseStacks).toBe(20);
+    for (let i = 0; i < REACH + SLIDE + 60; i++) {
+      engine.step({ ...open, nightOver: true });
+      // world.shop.serve is the queue's order in hand (engine.syncWorld): an empty queue is no serve.
+      expect(engine.buying.queue.length, `step ${i}: no order after the night`).toBe(0);
+    }
     expect(engine.givenBack.length).toBe(1);
     expect(engine.wallet.looseStacks).toBe(20);
     expect(engine.buying.purchaseHistory).toEqual([]);

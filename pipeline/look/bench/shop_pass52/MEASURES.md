@@ -1214,3 +1214,98 @@ No code changed, no picture drawn.
   Sal still speaks). A thing that the cap sent away to make room for a reach that is then given back is not
   brought back. No row yet for a paid order held "waiting" by the cap at the night's end: the code treats every
   paid phase with one filter; by a test of its own UNKNOWN.
+
+## B1345 (2) read on the two merges and named to the joiner (07:49 UTC Dec 6)
+
+- The name: 9ebc8b601f942a80048d62e21f735565f73611aa (code 1cfc032ee8953c3feec97db34f665d2df6a73c54).
+- Merge 1, dc705befdbfa2e00ab5b81f61f99314f6d5ed824 = 1cfc032e + fd6285a43d3bc3f9c0536b1be5f0667ab40278a9, clean:
+  tsc 0; the three whole-night files 22 of 22 in 127.17 s (dealjoin 105,085 ms, economy-stress 125,134 ms,
+  playthrough 56,045 ms); the nine talk files 160 of 160 in 339.56 s; thirteen files of other builders that read
+  the shop or the night's end 313 of 313 in 136.71 s (game.sim, hands.mouse-table, hands.playthrough,
+  hands.table, scene.sal.b720-hand-rule, scene.sal.serve, table.bought.spread, table.bought, table.made,
+  table.serve.promises, table.shopdraws, ui.system, ui.words.roughbudget). On 1cfc032e the shop's 48 files
+  569 of 569 in 185.51 s.
+- Merge 2, 6789f834082a4da5645caec014623df08c1e8c54 = the heads' 8178149763bbb3e8d69c456c1b2534fc1375fbd2
+  (merge 11) + 9ebc8b60, clean, never pushed: tsc 0; the three 22 of 22 in 126.86 s (107,319 / 124,861 /
+  54,149 ms); the eleven talk files there 166 of 166 in 348.66 s; the shop's 48 files 569 of 569 in 182.62 s.
+- 0 skipped and 0 expected failures in each run. "List read" is said by the guard's whole-night row (one line in
+  each shop log); the three whole-night files do not call readTheList themselves (no such line in their logs).
+- The guard's night on the heads' tip, names checked: 60,717 ticks, 203 presses, 42 orders, 22 served, 20 dropped,
+  the same twenty names and ticks and the same plate ticks (BUY 915,014, ORDERED 174,292, TABLE'S FULL 3,600) on
+  071b1c333c788239804ba55349f66c45eb14a795 (81781497 + 8f245cdd, before the code) and on 6789f834 (with it). The
+  move from merge 8's line (59,301 ticks, 198 presses, 16 served, 26 dropped; read on a merge with f9299b35) is
+  the heads' branch's own between merges 8 and 11, not this commit's.
+- One case named, not measured in a night: a price that takes the player's last stack makes him all in "by
+  spending" (src/game/game.ts playerSpends); if that night ends before the hand-over the price comes back to the
+  shop's card after a night that ended with nothing.
+
+## B1345 (2) on the batch's tree and on the page's own clock (08:07 UTC Dec 6)
+
+- The joiner asked for B446's lines on the batch's tree. MEASURED on ccd70f8cd4c62989df42c2f5705b936041f318a1 =
+  9ebc8b60 + 8629536cf6b9280499ffed54c689d6f1d412c217 (origin agent/whole-game-scratch-next4), clean, never pushed:
+  tsc 0; the three whole-night files 23 of 23 in 133.03 s (dealjoin 112,052 ms, economy-stress 131,141 ms,
+  playthrough 59,229 ms); the shop's 48 files 569 of 569 in 189.08 s; the eleven talk files 166 of 166 in
+  360.03 s. 0 skipped, 0 expected failures. Sent 07:57 and 08:06 UTC.
+- The page's own clock: pipeline/look/bench/shop_pass60/ (README, record, frames, the tool), read on 6789f834.
+  At the page's last tick 264: world.shop.card.dollars 200, world.shop.bought 0 rows, world.shop.serve null; the
+  stepped clock at 264 the same field by field; the game's own count 190.
+- A browser test of this row is not built: the page's own clock needs about 210 s of this machine's software
+  drawing for 264 ticks (0.3 frames a second) after a 39 s click, and the stepped clock is already in
+  tests/shop.nightend.test.ts. The page's side is the tool's record.
+
+## A sixth row for the paid order held "waiting" (08:12 UTC Dec 6)
+
+- tests/shop.nightend.test.ts row 6 (test only, no file under src/): a paid order set "waiting" by hand on the
+  engine alone is given back at the night's end ("bought.1 lighter 1 10 waiting"), the stacks 19 -> 20, the queue
+  empty on each of 288 steps after. MEASURED: 6 of 6; with the filter keeping a paid waiting order the row fails
+  (1 failed | 5 passed), undone after. On 742c31e57b1c5a949228901005a3c457b6686376 the shop's 48 files 570 of 570
+  in 179.59 s, tsc 0, 0 skipped, 0 expected failures. The name to the joiner stays 9ebc8b60.
+
+## After the report of 08:11 UTC: six nights scanned, and one tick mended (08:15 UTC Dec 6)
+
+- (7a) THE PRICE THAT TAKES THE LAST STACK, read in nights, MEASURED on 991924e6 with a scratch file (deleted),
+  the list read first ("THE LIST READ (411 items ...)"): the still-head night with the whole menu round and
+  round, seeds 1 to 6. A giving back in 0 of the 6 nights; the card and the game's count both 0 at each end.
+
+  | seed | view.nightOver | world.game.over | spends | the last spend | all in "by spending" at |
+  |---|---|---|---|---|---|
+  | 1 | 58,821 | 59,061 | 16 | 11,732 dice, 60 left | 2,973 |
+  | 2 | 19,483 | 19,893 | 15 | 10,445 lighter, 0 left | 2,732 and 10,445 |
+  | 3 | 10,781 | 11,191 | 10 | 4,532 lighter, 0 left | none |
+  | 4 | 9,471 | 9,881 | 9 | 2,795 flare, 0 left | 2,795 |
+  | 5 | 6,474 | 6,714 | 8 | 2,541 flare, 10 left | none |
+  | 6 | 8,804 | 9,214 | 8 | 2,225 firecrackers, 0 left | 2,225 |
+
+  The nearest a last spend came to its night's end: 3,933 ticks (seed 5), against the 228 ticks of a reach and a
+  slide. All in by spending happened in 4 of the 6 nights and in none did the night end inside the serve. So the
+  case is not met in these six; whether a night can end inside 228 ticks of a price being taken without a leave
+  is UNKNOWN.
+- ONE TICK MENDED, found by reading my own change: on a tick that carries night_started in the same world
+  (the rollover of tests/shop.engine-integration.test.ts), src/shop/system.ts added the stacks given back the
+  night before to the wallet before onNewNight emptied the list. Row 7 of tests/shop.nightend.test.ts written
+  first, MEASURED red on 991924e6: "the shop's dollars on the tick the new night begins: expected 200 to be 190".
+  The adding now stands below the happenings; 7 of 7; with the adding removed 3 of 7 fail. Local commit
+  eaf114449e77c3e284138f074e828c16cb519991, being read on the merges before it is pushed. The page makes a new
+  engine when the player sits down again (init), so whether that tick is ever met on the page is UNKNOWN.
+
+## B1365 (the lead, 1:15 AM MT Dec 6): the row of (7a), and the reading for (2)
+
+- B1365 received: B1345 (2) is taken as built at 9ebc8b60; the game's own count is the shop's builder's by that
+  ruling, for these lines and no others: the field world.shop.givenBack in src/core/world.ts, src/game/game.ts
+  beside playerSpends, src/game/system.ts beside the line that takes world.shop.spends, and the one adding line
+  in src/shop/system.ts goes.
+- (7a), MEASURED on 9949d32b (scratch test, not committed; logs kept on the machine only):
+  | row | night | price taken | handed over | what follows | night's end | given back |
+  |---|---|---|---|---|---|---|
+  | A | live, seed 1, a still player; five things for $190 pressed at ticks 200 to 204, the lighter pressed at 1,598 | 1,600 (card 0, game 0) | 1,828 | hand_started, out_of_money and keys_offered at 1,865; keys_kept at 3,065 | night_ended kept_keys, playerDollars 0, at 3,315 | nothing |
+  | B | the same, a leave 60 ticks after the price | 1,600 | never | player_left dollars 0 at 1,661 | night_ended left, playerDollars 0, at 2,500 | the lighter, $10, on 1,661, in the reach; card 10, game 0 |
+  | C | the men's own night, seed 6 | 2,225 (firecrackers 20; all in by spending) | 2,453 | keys_offered 5,122, keys_staked 5,478, keys_lost 8,677 | night_ended lost_keys_hand at 9,214 | nothing |
+- READ for (2), in src/game (no edit yet): the game steps before the shop in a tick; player_left is said inside the
+  leave on the leave's own tick; the shop first sees the night's end on that tick after the game has stepped, so
+  a row written by the shop then reaches the game on the next tick. Inputs are tried before the pending step in
+  night.ts, so a giving back handed in on the next tick is taken before night_ended is said on every path.
+  player() refuses every input once the night is over; the taking back has to be let through until night_ended
+  is said. So with the ruled lines: the view and night_ended can carry the card's number from the tick after;
+  player_left cannot. Said to the lead with the way that would do it (a second field the shop writes each tick).
+- A CLOCK ERROR of mine: the mails I marked 1:31 AM and 1:44 AM MT were sent at about 1:16 and 1:29 AM MT by
+  the machine's clock (date -u read 08:29:39 after the second).

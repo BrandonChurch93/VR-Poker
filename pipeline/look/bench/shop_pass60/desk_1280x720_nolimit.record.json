@@ -1,0 +1,250 @@
+{
+ "tool": "nightend.mjs (B1338, 2; B1345, 2)",
+ "made": {
+  "made": "Dec 6, 2026, 12:48 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "6789f834082a4da5645caec014623df08c1e8c54",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+   "host": "space-sandbox",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+   "cores": 4,
+   "memoryGb": 7.8,
+   "platform": "linux 6.1.155",
+   "node": "v20.20.2"
+  }
+ },
+ "address": "<site>/?mode=live&tier=rough&seed=1",
+ "window": [
+  1280,
+  720
+ ],
+ "frameLimit": false,
+ "seed": 1,
+ "item": "lighter",
+ "buyAt": 200,
+ "gap": 60,
+ "clickSeconds": 38.971,
+ "live": {
+  "read": {
+   "buyPressedAt": 200,
+   "leavePressedAt": 260,
+   "stoodAt": {
+    "stamp": 290152.4,
+    "tick": 264
+   },
+   "satAt": {
+    "stamp": 77037.3,
+    "tick": 4
+   }
+  },
+  "world": {
+   "tick": 264,
+   "screen": "over",
+   "gameOver": false,
+   "nightOver": true,
+   "pending": "end_night",
+   "dollars": 190,
+   "stacks": 19,
+   "cardDollars": 200,
+   "serve": null,
+   "orders": [],
+   "bought": []
+  },
+  "seated": false,
+  "sitButton": "Sit down",
+  "sitShown": true,
+  "pageText": "Sit down\nHow to play\nCredits",
+  "info": {
+   "startTick": 0,
+   "tick": 264,
+   "autoplay": false,
+   "over": false,
+   "standInSystems": []
+  }
+ },
+ "pageErrors": [],
+ "stepped": {
+  "end": 261,
+  "spent": {
+   "kind": "money_spent",
+   "to": "house",
+   "stacks": 1,
+   "dollars": 10,
+   "what": "lighter",
+   "tick": 242,
+   "hand": 0,
+   "worldTick": 243
+  },
+  "left": {
+   "kind": "player_left",
+   "dollars": 190,
+   "midHand": false,
+   "tick": 260,
+   "hand": 0,
+   "worldTick": 261
+  },
+  "phases": [
+   {
+    "tick": 1,
+    "phase": "none"
+   },
+   {
+    "tick": 201,
+    "phase": "waiting"
+   },
+   {
+    "tick": 242,
+    "phase": "taking_payment"
+   },
+   {
+    "tick": 243,
+    "phase": "reaching_under"
+   },
+   {
+    "tick": 261,
+    "phase": "none"
+   }
+  ],
+  "atLast": {
+   "tick": 264,
+   "screen": "over",
+   "gameOver": false,
+   "nightOver": true,
+   "pending": "end_night",
+   "dollars": 190,
+   "stacks": 19,
+   "cardDollars": 200,
+   "serve": null,
+   "orders": [],
+   "bought": []
+  },
+  "atEndOfLook": {
+   "tick": 664,
+   "screen": "over",
+   "gameOver": false,
+   "nightOver": true,
+   "pending": "end_night",
+   "dollars": 190,
+   "stacks": 19,
+   "cardDollars": 200,
+   "serve": null,
+   "orders": [],
+   "bought": []
+  }
+ },
+ "row": {
+  "buyPressedAtTick": 200,
+  "leavePressedAtTick": 260,
+  "moneyTaken": {
+   "kind": "money_spent",
+   "to": "house",
+   "stacks": 1,
+   "dollars": 10,
+   "what": "lighter",
+   "tick": 242,
+   "hand": 0,
+   "worldTick": 243
+  },
+  "playerLeft": {
+   "kind": "player_left",
+   "dollars": 190,
+   "midHand": false,
+   "tick": 260,
+   "hand": 0,
+   "worldTick": 261
+  },
+  "nightEndTick_E": 261,
+  "stepsFromBuyPressToEnd": 61,
+  "pageLastTick_F": 264,
+  "stepsPastTheEnd": 3,
+  "frameBound": {
+   "lastFrameNotOver": 260,
+   "firstFrameOver": 264
+  },
+  "stoodAtFrameTick": 264,
+  "ticksMovedInTheStillSeconds": 0,
+  "framesReadAfterStanding": 2,
+  "stillSeconds": 6,
+  "seatedFrames": 66,
+  "seatedSeconds": 209.81,
+  "framesPerSecondSeated": 0.3,
+  "ticksPerSecondSeated": 1.2,
+  "cardDollarsAtTheEnd": 200,
+  "gamesOwnDollarsAtTheEnd": 190,
+  "cardDollarsByFrame": [
+   {
+    "tick": 0,
+    "dollars": 200
+   },
+   {
+    "tick": 204,
+    "dollars": 190
+   },
+   {
+    "tick": 264,
+    "dollars": 200
+   }
+  ],
+  "dollarsAtTheEnd": 190,
+  "stacksAtTheEnd": 19,
+  "bought": [],
+  "serve": null,
+  "orders": [],
+  "screen": "over",
+  "seated": false,
+  "sitButton": "Sit down",
+  "pageText": "Sit down\nHow to play\nCredits",
+  "steppedWorldAtF": {
+   "tick": 264,
+   "screen": "over",
+   "gameOver": false,
+   "nightOver": true,
+   "pending": "end_night",
+   "dollars": 190,
+   "stacks": 19,
+   "cardDollars": 200,
+   "serve": null,
+   "orders": [],
+   "bought": []
+  },
+  "sameAsSteppedAtF": true,
+  "steppedPhases": [
+   {
+    "tick": 1,
+    "phase": "none"
+   },
+   {
+    "tick": 201,
+    "phase": "waiting"
+   },
+   {
+    "tick": 242,
+    "phase": "taking_payment"
+   },
+   {
+    "tick": 243,
+    "phase": "reaching_under"
+   },
+   {
+    "tick": 261,
+    "phase": "none"
+   }
+  ],
+  "ifSteppedOn400": {
+   "tick": 664,
+   "screen": "over",
+   "gameOver": false,
+   "nightOver": true,
+   "pending": "end_night",
+   "dollars": 190,
+   "stacks": 19,
+   "cardDollars": 200,
+   "serve": null,
+   "orders": [],
+   "bought": []
+  }
+ }
+}
