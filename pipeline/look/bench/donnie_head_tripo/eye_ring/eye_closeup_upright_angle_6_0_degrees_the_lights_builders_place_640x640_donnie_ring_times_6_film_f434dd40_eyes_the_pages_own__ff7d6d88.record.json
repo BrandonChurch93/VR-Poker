@@ -1,0 +1,33 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/ring_still.mjs",
+ "checkout": {
+  "commit": "ff7d6d88ad1f72167afc6246d93afe8d8af14668",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=film&w=640&h=640",
+ "tier": "film",
+ "head": {
+  "file": "/tmp/jaw/t6.0.film.glb",
+  "sha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+  "timesAsked": 1
+ },
+ "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+ "camera": {
+  "placeM": [
+   0,
+   1.32,
+   0.85
+  ],
+  "aimM": [
+   0.999,
+   1.255,
+   -0.205
+  ],
+  "fovDeg": 6
+ },
+ "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
+ "angle": "the upright angle 6.0 degrees from the light's builder's place (not the seat's 3x or 6x)",
+ "eyeShapes": "the page's own at that state",
+ "pageErrors": [],
+ "pngSha256": "1f55a29c48fe438bc2b7809e1acf2bbf6c32411ccf57a784d50ebd5a15c9eabd"
+}

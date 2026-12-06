@@ -1,0 +1,141 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/ring_white.py",
+ "reader": {
+  "file": "read_eye_ring.py",
+  "sha256": "fd8fd87a5587b156fd8b3d4c22cb6b40075880dd8b1c2f1bbe312108ba152c3d"
+ },
+ "box": [
+  140,
+  240,
+  145,
+  265
+ ],
+ "stills": {
+  "film_1": {
+   "file": "eye_closeup_upright_angle_6_0_degrees_the_lights_builders_place_640x640_donnie_newest_film_091e628e_eyes_the_pages_own__ff7d6d88.png",
+   "sha256": "5bcc657cb1225f23556c2eba6746d710cfcfa4eb8fe848596ebf0d6f808c838a",
+   "ringL": 4.4,
+   "ringLab": [
+    4.4,
+    6.1,
+    3.7
+   ],
+   "pupilL": 0.6,
+   "stepRingLessPupil": 3.8,
+   "ringPx": 2610,
+   "whiteLab": [
+    63.8,
+    25.4,
+    27.7
+   ],
+   "whiteL": 63.8,
+   "whitePx": 265,
+   "whiteLessRingL": 59.4
+  },
+  "film_3": {
+   "file": "eye_closeup_upright_angle_6_0_degrees_the_lights_builders_place_640x640_donnie_ring_times_3_film_426084bf_eyes_the_pages_own__ff7d6d88.png",
+   "sha256": "1eed88491ed4842627898aa4c6f527e7089c6965af9af2e4605777199700fad4",
+   "ringL": 10.1,
+   "ringLab": [
+    10.1,
+    14.8,
+    10.2
+   ],
+   "pupilL": 0.5,
+   "stepRingLessPupil": 9.6,
+   "ringPx": 2379,
+   "whiteLab": [
+    63.0,
+    26.0,
+    28.2
+   ],
+   "whiteL": 63.0,
+   "whitePx": 292,
+   "whiteLessRingL": 52.9
+  },
+  "film_6": {
+   "file": "eye_closeup_upright_angle_6_0_degrees_the_lights_builders_place_640x640_donnie_ring_times_6_film_f434dd40_eyes_the_pages_own__ff7d6d88.png",
+   "sha256": "1f55a29c48fe438bc2b7809e1acf2bbf6c32411ccf57a784d50ebd5a15c9eabd",
+   "ringL": 15.7,
+   "ringLab": [
+    15.7,
+    18.7,
+    14.6
+   ],
+   "pupilL": 0.4,
+   "stepRingLessPupil": 15.3,
+   "ringPx": 1966,
+   "whiteLab": [
+    61.7,
+    26.9,
+    28.9
+   ],
+   "whiteL": 61.7,
+   "whitePx": 348,
+   "whiteLessRingL": 46.0
+  },
+  "rough_1": {
+   "file": "eye_closeup_upright_angle_6_0_degrees_the_lights_builders_place_640x640_donnie_newest_rough_70756f44_eyes_the_pages_own__ff7d6d88.png",
+   "sha256": "3a4d1e35b2a2862ec16d88d7aa51e7e931049f199f3461846a7b6c4997f90948",
+   "ringL": 6.1,
+   "ringLab": [
+    6.1,
+    9.5,
+    5.6
+   ],
+   "pupilL": 1.1,
+   "stepRingLessPupil": 5.0,
+   "ringPx": 2528,
+   "whiteLab": [
+    65.0,
+    24.7,
+    26.9
+   ],
+   "whiteL": 65.0,
+   "whitePx": 229,
+   "whiteLessRingL": 58.9
+  },
+  "rough_3": {
+   "file": "eye_closeup_upright_angle_6_0_degrees_the_lights_builders_place_640x640_donnie_ring_times_3_rough_f2361c00_eyes_the_pages_own__ff7d6d88.png",
+   "sha256": "81daab487742223b1bfcba76b3923b4b04874f5f387e1823ce2fdf7df28f5235",
+   "ringL": 12.4,
+   "ringLab": [
+    12.4,
+    16.5,
+    12.5
+   ],
+   "pupilL": 0.9,
+   "stepRingLessPupil": 11.5,
+   "ringPx": 2243,
+   "whiteLab": [
+    64.0,
+    25.4,
+    27.5
+   ],
+   "whiteL": 64.0,
+   "whitePx": 272,
+   "whiteLessRingL": 51.6
+  },
+  "rough_6": {
+   "file": "eye_closeup_upright_angle_6_0_degrees_the_lights_builders_place_640x640_donnie_ring_times_6_rough_cb12ef97_eyes_the_pages_own__ff7d6d88.png",
+   "sha256": "eac0fbb8246210c4d37f24a546486f6ef4e71101cd018f1c2b1f2933740d39a9",
+   "ringL": 16.8,
+   "ringLab": [
+    16.8,
+    19.4,
+    15.6
+   ],
+   "pupilL": 0.6,
+   "stepRingLessPupil": 16.2,
+   "ringPx": 1676,
+   "whiteLab": [
+    63.1,
+    26.0,
+    27.9
+   ],
+   "whiteL": 63.1,
+   "whitePx": 317,
+   "whiteLessRingL": 46.3
+  }
+ }
+}
