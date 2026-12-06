@@ -10,6 +10,8 @@
 //    stuck grabs, and zero felt/rail clipping.
 // 4. Clean nightOver via watch.leave hold (KeyL) -> world.ui.screen === "over" and fresh new-night reset.
 // 5. Bit-exact two-run determinism for the full multi-hand mouseHands playthrough.
+// 6. The car keys staked by mouse hands (ruling B548): with Sal's offer standing, the keys taken up by the mouse and
+//    laid past the line are the reader's stake_keys, with either hand, and no key that names a move is pressed.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
@@ -781,6 +783,114 @@ describe("Pass 17: end-to-end multi-hand desktop (mouseHands) + WebXR (trackedHa
       expect(youEvents.some(({ e }) => e.kind === "move" && (e.move === "bet" || e.move === "call"))).toBe(true);
       expect(youEvents.some(({ e }) => e.kind === "move" && e.move === "fold")).toBe(true);
       expect(youEvents.some(({ e }) => e.kind === "hand_shown")).toBe(true);
+    },
+    LONG,
+  );
+
+  it(
+    "stakes the car keys by mouse hands, with either hand: with Sal's offer standing, the keys taken up and laid past the line are stake_keys, once, and the game takes them",
+    () => {
+      for (const want of HAND_SIDES) {
+        // A player who sits down with no money: the first ante cannot be paid and Sal offers the hand for the keys.
+        const { systems } = makeSystems({ playerByHands: true, numbers: (b) => ({ ...b, startTotalStacks: 0, startStacks: 0, startRolls: 0 }) });
+        const engine = createEngine({ seed: 3, systems });
+        const world = engine.world;
+        const mouse = mouseHands(config, tablePort);
+        engine.setSource(mouse);
+
+        const events: { tick: number; e: GameEvent }[] = [];
+        const moves: { tick: number; move: PlayerInput }[] = [];
+        let maxPen = 0;
+        let finite = true;
+        const tick = () => {
+          engine.step(1);
+          for (const e of world.game.happenings) events.push({ tick: world.tick - 1, e });
+          for (const move of world.hands.moves) moves.push({ tick: world.tick - 1, move });
+          maxPen = Math.max(maxPen, maxTablePenetration(world));
+          if (!handsFinite(world)) finite = false;
+        };
+        const run = (seconds: number) => {
+          for (let i = 0; i < Math.round(seconds * hz); i++) tick();
+        };
+        let x = 0;
+        let y = -0.2;
+        /** The pointer eased to a place on the table (or to a thing, followed where it lies), as a mouse moves. */
+        const to = (target: Vec3 | string, seconds: number) => {
+          const steps = Math.max(1, Math.round(seconds * hz));
+          const x0 = x;
+          const y0 = y;
+          for (let i = 1; i <= steps; i++) {
+            const at = typeof target === "string" ? tablePort.shape(world, target)?.p : target;
+            const s = at ? mouse.screenOf(at) : null;
+            if (s) {
+              const u = i / steps;
+              const e = u * u * (3 - 2 * u);
+              x = x0 + (s[0] - x0) * e;
+              y = y0 + (s[1] - y0) * e;
+              mouse.push(world.tick, { type: "move", x, y });
+            }
+            tick();
+          }
+        };
+        const kindsOf = () => events.map(({ e }) => e.kind);
+
+        for (let i = 0; i < hz * 120 && !kindsOf().includes("keys_offered"); i++) tick();
+        expect(kindsOf()).toContain("keys_offered");
+        expect(world.game.pending).toEqual({ actor: "You", what: "stake_keys" });
+        expect(world.game.view?.stage).toBe("keys_offer");
+        const keys = tablePort.all(world).find((s) => s.kind === "keys")!;
+        expect(keys).toBeDefined();
+        expect(tablePort.pastTheLine(world).keys).toBe(false);
+        const offeredTick = events.find(({ e }) => e.kind === "keys_offered")!.tick;
+
+        // The mouse alone: the pointer to the keys, the button down, the pointer past the line, the button up.
+        // (For the left hand, the mouse hands' own key that changes the hand, first: src/hands/mouse-keys.json.)
+        if (mouse.active() !== want) {
+          mouse.push(world.tick, { type: "key", code: codeOf("switch"), down: true });
+          run(0.05);
+          mouse.push(world.tick, { type: "key", code: codeOf("switch"), down: false });
+          run(0.3);
+        }
+        expect(mouse.active()).toBe(want);
+        to(keys.id, 0.35);
+        run(0.2);
+        mouse.push(world.tick, { type: "down" });
+        tick();
+        const side = mouse.active();
+        expect(side).toBe(want);
+        for (let i = 0; i < 300 && world.hands[side].holds !== keys.id; i++) tick();
+        expect(world.hands[side].holds, `the ${want} mouse hand took the keys up`).toBe(keys.id);
+        run(0.45);
+        to([0, feltY, 0.1], 0.65);
+        run(0.45);
+        mouse.push(world.tick, { type: "up" });
+        tick();
+        for (let i = 0; i < 300 && world.hands[side].holds !== null; i++) tick();
+        expect(world.hands[side].holds, `the ${want} mouse hand let the keys go`).toBeNull();
+        const letGoTick = world.tick;
+        for (let i = 0; i < (config.game.commitSeconds + 2.5) * hz && !kindsOf().includes("keys_staked"); i++) tick();
+
+        // Told by the hands' reader once, and by nothing else: no key that names a move was pressed in this test.
+        expect(moves.filter((m) => m.move.do === "stake_keys").length).toBe(1);
+        expect(moves.every((m) => m.move.do === "stake_keys")).toBe(true);
+        expect(kindsOf()).toContain("keys_staked");
+        expect(kindsOf()).not.toContain("refused");
+        expect(kindsOf()).not.toContain("keys_kept");
+        const stakedTick = events.find(({ e }) => e.kind === "keys_staked")!.tick;
+        // inside Sal's hold, and not before the keys had lain still past the line for the commit wait
+        expect(stakedTick - offeredTick).toBeLessThan(config.game.keysHoldSeconds * hz);
+        expect(stakedTick - letGoTick).toBeGreaterThanOrEqual(Math.floor(config.game.commitSeconds * hz) - 1);
+        expect(world.game.view?.keysHand).toBe(true);
+        expect(world.game.view?.player.hasKeys).toBe(false);
+
+        // The keys hand goes on from there with the keys lying where the hand left them, and is not told twice.
+        run(3);
+        expect(moves.filter((m) => m.move.do === "stake_keys").length).toBe(1);
+        expect(world.hands.left.holds).toBeNull();
+        expect(world.hands.right.holds).toBeNull();
+        expect(finite).toBe(true);
+        expect(maxPen).toBeLessThanOrEqual(1e-4);
+      }
     },
     LONG,
   );
