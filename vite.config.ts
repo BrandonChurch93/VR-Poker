@@ -23,6 +23,7 @@ const BROWSER_TESTS = [
   "tests/join.drawlines.test.ts",
   "tests/join.glass.test.ts",
   "tests/join.heads.test.ts",
+  "tests/join.shaderconsole.test.ts",
   "tests/livesound.browser.test.ts",
   "tests/page.contextlost.test.ts",
   "tests/page.opaquesort.test.ts",
