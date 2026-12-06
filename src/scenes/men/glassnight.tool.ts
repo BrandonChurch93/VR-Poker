@@ -128,6 +128,18 @@ const handsGlass = process.argv.includes("--hands-glass");
 const armsOff = process.argv.includes("--arms-off");
 const skinEach = process.argv.includes("--skin-each");
 export const HANDS_GLASS_MM = 2;
+/**
+ * --wrists: how far each man's wrist (the bone hand_L, hand_R as drawn, in the room) goes in one tick over the nights
+ * (the lead's B1051 (3), B1414 (1)): a measuring row, NO BAR of the tool's (the bar is this count against another
+ * tree's). A tick over WRIST_STEP_MM is told apart: inside a performance (the same name as the tick before) or at a
+ * cut (another name than the tick before).
+ */
+const wrists = process.argv.includes("--wrists");
+export const WRIST_STEP_MM = 60;
+interface WristFar { mm: number; seed: number; tick: number; name: string; step: number; cut: boolean }
+interface WristRow { ticks: number; over: number; overCut: number; far: WristFar | null; by: Map<string, { over: number; overCut: number; far: WristFar }> }
+const wristRows = new Map<string, WristRow>();
+const wristMissing: string[] = [];
 /** The glass in the tick of a cut (the lead's B1044): printed against these, no bar of the tool's. */
 const CUT_TICK_MM = 60;
 const CUT_TICK_DEG = 15;
@@ -1131,6 +1143,56 @@ try {
       }
     }
   };
+  // THE WRISTS (--wrists).
+  const wristBone = (m: Man, side: "L" | "R"): THREE.Object3D | null => {
+    const root = (scene.man[m] as unknown as { root?: THREE.Object3D }).root ?? scene.root.getObjectByName(`${m.toLowerCase()}.built`);
+    let found: THREE.Object3D | null = null;
+    root?.traverse((o) => {
+      if (!found && (o as THREE.Bone).isBone && o.name === `hand_${side}`) found = o;
+    });
+    return found;
+  };
+  const wristBones = wrists ? men.flatMap((m) => (["L", "R"] as const).map((side) => ({ m, side, bone: wristBone(m, side) }))) : [];
+  for (const b of wristBones) if (!b.bone) wristMissing.push(`${b.m} ${b.side}: no bone named hand_${b.side}: not read`);
+  const wristLast = new Map<string, { tick: number; at: THREE.Vector3; name: string }>();
+  const wristAt = new THREE.Vector3();
+  const measureWrists = (world: Readonly<World>, seed: number): void => {
+    const nowOf: Partial<Record<Man, { name: string; step: number }>> = {};
+    for (const { m, side, bone } of wristBones) {
+      if (!bone) continue;
+      bone.updateWorldMatrix(true, false);
+      wristAt.setFromMatrixPosition(bone.matrixWorld);
+      const now = (nowOf[m] ??= scene.man[m].drawAt(world as never, world.tick).now);
+      const key = `${m} ${side}`;
+      const lastKey = `${seed}:${key}`;
+      const last = wristLast.get(lastKey);
+      if (last && last.tick === world.tick - 1) {
+        let row = wristRows.get(key);
+        if (!row) wristRows.set(key, (row = { ticks: 0, over: 0, overCut: 0, far: null, by: new Map() }));
+        const mm = last.at.distanceTo(wristAt) * 1000;
+        const cut = last.name !== now.name;
+        const far: WristFar = { mm, seed, tick: world.tick, name: now.name, step: now.step, cut };
+        row.ticks += 1;
+        if (!row.far || mm > row.far.mm) row.far = far;
+        if (mm > WRIST_STEP_MM) {
+          row.over += 1;
+          if (cut) row.overCut += 1;
+          const by = row.by.get(now.name);
+          if (!by) row.by.set(now.name, { over: 1, overCut: cut ? 1 : 0, far });
+          else {
+            by.over += 1;
+            if (cut) by.overCut += 1;
+            if (mm > by.far.mm) by.far = far;
+          }
+        }
+      }
+      if (last) {
+        last.tick = world.tick;
+        last.at.copy(wristAt);
+        last.name = now.name;
+      } else wristLast.set(lastKey, { tick: world.tick, at: wristAt.clone(), name: now.name });
+    }
+  };
   for (const seed of seeds) {
     const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
     const world = night.engine.world;
@@ -1147,6 +1209,7 @@ try {
       if (seed === seeds[0] && fanBoth && times.length < 300) times.push(dt);
       if (reach) measureReach(world, seed);
       if (handsGlass) measureHandsGlass(world, seed);
+      if (wrists) measureWrists(world, seed);
       if (seed === seeds[0]) {
         nightMs += dt;
         nightTicks += 1;
@@ -1472,6 +1535,17 @@ if (handsGlass) {
     const by = [...hgRows].filter(([k, x]) => k.startsWith(`${key} | `) && x.inside > 0).sort((x, y) => (y[1].worst?.read.mm ?? 0) - (x[1].worst?.read.mm ?? 0) || y[1].over - x[1].over);
     for (const [k, x] of by.slice(0, listMost)) console.log(`      ${said(k.slice(key.length + 3), x)}`);
     if (by.length > listMost) console.log(`      and ${by.length - listMost} more performances with a point inside`);
+  }
+}
+if (wrists) {
+  const farSaid = (f: WristFar): string => `${f.mm.toFixed(1)} mm (seed ${f.seed} tick ${f.tick}, ${f.name} step ${f.step}${f.cut ? ", at a cut" : ""})`;
+  console.log(`THE WRISTS (${tier}, seeds ${seeds.join(", ")}; --wrists; no bar of the tool's): the bone hand_L, hand_R as drawn, tick to tick; over ${WRIST_STEP_MM} mm counted, inside a performance and at a cut apart`);
+  for (const line of wristMissing) console.log(`  ${line}`);
+  for (const [key, r] of [...wristRows].sort(([x], [y]) => x.localeCompare(y))) {
+    console.log(`  ${key} WRIST: ${r.ticks} ticks; over ${WRIST_STEP_MM} mm at ${r.over} (inside a performance ${r.over - r.overCut}, at a cut ${r.overCut}), in ${r.by.size} performances; the farthest ${r.far ? farSaid(r.far) : "none"}`);
+    const by = [...r.by].sort((x, y) => y[1].over - x[1].over || x[0].localeCompare(y[0]));
+    for (const [name, x] of by.slice(0, listMost)) console.log(`      ${name}: ${x.over} ticks (at a cut ${x.overCut}), the farthest ${farSaid(x.far)}`);
+    if (by.length > listMost) console.log(`      and ${by.length - listMost} more performances`);
   }
 }
 if (reach) {
