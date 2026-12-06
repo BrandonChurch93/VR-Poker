@@ -1751,3 +1751,12 @@ Free disk 2643 MB. Heads' hash drawn from: no picture drawn in this stretch; the
 - The join's newest tree is now fab0663b (next10), the heads' tip 4bd5686b, the table's tip 1964c58b. The whole read
   of 62572c0b started 5:15 AM MT on 7472cfaa (62572c0b + the table's 0e2b90f1 + fab0663b) and then on 95a7d065
   (62572c0b + 0e2b90f1 + the heads' 4bd5686b). The ten and 13 nights above are on 4df7c1f7 (the join's 1a2f2a5c).
+
+## 5:23 AM MT, Dec 6: B1454 (1), (4), (5) built, not pushed; the take's proof running
+
+- Free disk 2635 MB (MEASURED). Heads: tests' merge on 4bd5686b; no picture of a man drawn this stretch.
+- MEASURED: the take 62572c0b + table 0e2b90f1 + join fab0663b = 7472cfaa: tsc 0, the three whole-night files 23 of 23 in 287.52 s; talk and the shop's files running; the heads' merge 95a7d065 after it.
+- MEASURED: B1454 (5) on offer-local (7607aedb, f553d248, not pushed): once the keys are staked B12.04, B12.05 and B12.06 are not begun; the moment goes on from B12.07. tests/shop.talkbroke 9 of 9. The keys-lost rows move: shop.heldback keys_lost 6,387 to 6,688, night_ended 6,798 to 7,099; shop.takeoff-table (5) keys_lost 6,560 to 6,688, night_ended 6,971 to 7,099.
+- MEASURED: it moves seed 3's pinned chain of tests/talk.siren and tests/men.rowswhole (661d1469c24b88b1, 96,524 to 27a62477907df844, 96,388; first differing line B12.06 on 93,195 not begun, B12.07 on 93,228 in its place). Seeds 2 and 1987 unmoved. Named to the lead and the joiner; held until the lead rules who writes the pins.
+- MEASURED: talk alone, B12.05's last word 629 ticks after out: 571 of the hold's 1,200 left.
+- UNKNOWN: why five of the 13 nights end with no take-off on the table's tree; film's cases 2 to 4 of the still shape.
