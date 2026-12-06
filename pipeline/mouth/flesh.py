@@ -174,8 +174,23 @@ def make_room(newP, newF, new_part, new_shapes, names, fit, report):
                     newP += move
                 else:
                     new_shapes[lead] = new_shapes[lead] + move / lead_w
-                m = made.setdefault(nm, {"into": "the piece's place at rest" if lead is None else names[lead], "points": 0, "farthestMm": 0.0, "notCleared": 0})
-                m["points"] += int(len(off)); m["farthestMm"] = max(m["farthestMm"], round(float(need.max()) * 1000, 2)); m["notCleared"] = int(left.sum())
+                m = made.setdefault(nm, {"into": "the piece's place at rest" if lead is None else names[lead], "points": 0, "farthestMm": 0.0, "notCleared": 0,
+                                         "farthestToothMm": 0.0, "teeth": {}})
+                m["points"] += int(len(off)); m["notCleared"] = int(left.sum())
+                if round(float(need.max()) * 1000, 2) > m["farthestMm"]:
+                    m["farthestMm"] = round(float(need.max()) * 1000, 2)
+                    m["farthestIs"] = {1: "an upper tooth", 2: "a lower tooth", 3: "the tongue", 4: "a gum"}[int(new_part[off[int(np.argmax(need))]])]
+                for pn, pname in ((3, "tongue"), (4, "gum")):
+                    sel = new_part[off] == pn
+                    if sel.any():
+                        m[pname + "FarthestMm"] = max(m.get(pname + "FarthestMm", 0.0), round(float(need[sel].max()) * 1000, 2)); m[pname + "Points"] = m.get(pname + "Points", 0) + int(sel.sum())
+                # the teeth this step moves, each named by its row and where it stands across the mouth (mm): the bar is on a tooth's move
+                for lp in np.unique(lump[off[is_tooth[off]]]):
+                    rows = (lump == lp) & is_tooth
+                    mm = float(np.linalg.norm(move[rows], axis=1).max()) * 1000
+                    key = f"{'upper' if new_part[rows][0] == 1 else 'lower'} x {float(newP[rows, 0].mean()) * 1000:+.1f} z {float(newP[rows, 2].mean()) * 1000:+.1f}"
+                    m["teeth"][key] = round(m["teeth"].get(key, 0.0) + mm, 2)
+                    m["farthestToothMm"] = max(m["farthestToothMm"], m["teeth"][key])
         if not moved_any:
             break
     report["roomRounds"] = rounds

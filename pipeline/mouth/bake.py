@@ -24,13 +24,57 @@ sys.path.insert(0, HERE)
 import glbio  # noqa: E402
 
 
+
+def closest_on_tris(p, a, b, c):
+    """The nearest place of each triangle (a, b, c) to each point p, row by row (Ericson, Real-Time Collision Detection 5.1.5)."""
+    ab, ac, ap = b - a, c - a, p - a
+    d1, d2 = (ab * ap).sum(1), (ac * ap).sum(1)
+    bp = p - b; d3, d4 = (ab * bp).sum(1), (ac * bp).sum(1)
+    cp = p - c; d5, d6 = (ab * cp).sum(1), (ac * cp).sum(1)
+    vc = d1 * d4 - d3 * d2; vb = d5 * d2 - d1 * d6; va = d3 * d6 - d5 * d4
+    den = np.where(np.abs(va + vb + vc) > 1e-30, va + vb + vc, 1.0)
+    out = a + ab * (vb / den)[:, None] + ac * (vc / den)[:, None]                     # inside the face
+    def put(mask, val):
+        out[mask] = val[mask]
+    safe = lambda x: np.where(np.abs(x) > 1e-30, x, 1.0)
+    put((va <= 0) & (d4 - d3 >= 0) & (d5 - d6 >= 0), b + (c - b) * ((d4 - d3) / safe((d4 - d3) + (d5 - d6)))[:, None])
+    put((vb <= 0) & (d2 >= 0) & (d6 <= 0), a + ac * (d2 / safe(d2 - d6))[:, None])
+    put((vc <= 0) & (d1 >= 0) & (d3 <= 0), a + ab * (d1 / safe(d1 - d3))[:, None])
+    put((d6 >= 0) & (d5 <= d6), c); put((d3 >= 0) & (d4 <= d3), b); put((d1 <= 0) & (d2 <= 0), a)
+    return out
+
+
+def inner_side(pl, Pw, Fw, k=12, nb=16, with_dist=False):
+    """How far each place stands on a wall's inner side (metres, negative outside): against its nearest place on the
+    wall's triangles, signed by the normals of the triangles that share that place (a fold's edge takes both)."""
+    wn = np.cross(Pw[Fw[:, 1]] - Pw[Fw[:, 0]], Pw[Fw[:, 2]] - Pw[Fw[:, 0]]); wn /= np.maximum(np.linalg.norm(wn, axis=1, keepdims=True), 1e-12)
+    bary = np.array([[i, j, nb - i - j] for i in range(nb + 1) for j in range(nb + 1 - i)], float) / nb
+    tree = cKDTree(np.einsum("bk,tkc->tbc", bary, Pw[Fw]).reshape(-1, 3)); of = np.repeat(np.arange(len(Fw)), len(bary))
+    k = min(k, len(of))
+    cand = np.sort(of[tree.query(pl, k=k)[1]], axis=1)
+    fresh = np.ones(cand.shape, bool); fresh[:, 1:] = cand[:, 1:] != cand[:, :-1]
+    dist = np.full(cand.shape, np.inf); near = np.zeros(cand.shape + (3,))
+    for j in range(k):
+        t = Fw[cand[:, j]]
+        q = closest_on_tris(pl, Pw[t[:, 0]], Pw[t[:, 1]], Pw[t[:, 2]])
+        near[:, j] = q; dist[:, j] = np.where(fresh[:, j], np.linalg.norm(pl - q, axis=1), np.inf)
+    best = dist.argmin(1); d0 = dist.min(1)
+    share = (dist <= d0[:, None] + 1e-5)
+    pn = (wn[cand] * share[..., None]).sum(1)
+    q0 = near[np.arange(len(pl)), best]
+    sd = np.einsum("ij,ij->i", pl - q0, pn / np.maximum(np.linalg.norm(pn, axis=1, keepdims=True), 1e-12))
+    return (sd, d0) if with_dist else sd
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--man", required=True); ap.add_argument("--glb", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--face", default=None); ap.add_argument("--mix", default=None)
     ap.add_argument("--probe", action="store_true"); ap.add_argument("--cut", type=int, default=0)
     ap.add_argument("--probe-mm", type=float, default=2.5)
+    ap.add_argument("--probe-skin-mm", type=float, default=3.0)
     ap.add_argument("--probe-out", default="middle", choices=("middle", "winding"))
+    ap.add_argument("--probe-under", default="beside", choices=("beside", "head"))
+    ap.add_argument("--hide", default=None, help="a node by name made too small to see (a man's own thing, to see what lies behind it)")
     a = ap.parse_args()
     fit = json.load(open(os.path.join(HERE, "fit", f"{a.man}.json")))
     mix = json.loads(a.mix) if a.mix else ({} if a.face in (None, "rest") else fit["faces"][a.face])
@@ -119,27 +163,76 @@ def main():
         to_skin = np.minimum(to_skin, least[rows])
         off = np.minimum(a.probe_mm * 0.001, 0.4 * to_skin)
         S = Q + out * off[:, None]
+        # The shell must not cut into the hollow itself: where the wall folds (a mouth's corner), a triangle of the shell
+        # hung between points pushed different ways can pass the wall's inner side by a hair, and the game then draws a
+        # green line a part of a pixel wide inside the mouth, which is the probe's and not a view through the head
+        # (MEASURED on Sal's rough laugh, Dec 6 2026: one triangle 0.59 mm inside at the left corner, 5 green px on one
+        # straight line along that triangle's edge). Every triangle of the shell is cut into 64 small ones and a small
+        # one with a place on the wall's inner side is left out; the note says how much of the shell that is.
+        Fw = F[tri_h]
+        ns = 8; idx_of = {}; grid = []
+        for i in range(ns + 1):
+            for j in range(ns + 1 - i):
+                idx_of[(i, j)] = len(grid); grid.append([i / ns, j / ns, 1 - (i + j) / ns])
+        grid = np.array(grid); small = []
+        for i in range(ns):
+            for j in range(ns - i):
+                small.append([idx_of[(i, j)], idx_of[(i + 1, j)], idx_of[(i, j + 1)]])
+                if i + j < ns - 1:
+                    small.append([idx_of[(i + 1, j)], idx_of[(i + 1, j + 1)], idx_of[(i, j + 1)]])
+        small = np.array(small)
+        b3 = np.array([[i, j, 4 - i - j] for i in range(5) for j in range(5 - i)], float) / 4
+        Fr0 = remap[Fh]
+        pts = np.einsum("gk,tkc->tgc", grid, S[Fr0])                                   # triangle, grid point, xyz
+        tri_s = pts[:, small]                                                            # triangle, small, corner, xyz
+        pl = np.einsum("bk,tskc->tsbc", b3, tri_s); fl = pl.reshape(-1, 3)
+        sdm = inner_side(fl, P, Fw).reshape(len(Fr0), len(small), -1).max(2)
+        ar = np.linalg.norm(np.cross(tri_s[:, :, 1] - tri_s[:, :, 0], tri_s[:, :, 2] - tri_s[:, :, 0]), axis=2) / 2
+        keep_s = sdm <= 0.00005
+        # ... and the shell must not come out of the head's skin: where the hollow's wall lies a hair under the skin (the
+        # cheek beside a mouth's corner in a laugh) the push outward, measured against the skin at sampled places, can
+        # carry a triangle's edge through the skin, and the game draws a dotted green line OVER THE SKIN, which is no
+        # view through the mouth (MEASURED on Sal's rough laugh, Dec 6 2026: 21 px on one line over the cheek below the
+        # left corner with the cigar hidden). A small triangle with a place on the skin's outer side and within
+        # --probe-skin-mm of the skin is left out and counted apart.
+        ssd, sdist = inner_side(fl, P, Fs, nb=8, with_dist=True)
+        outside = ((ssd > -0.0001) & (sdist < a.probe_skin_mm * 0.001)).reshape(len(Fr0), len(small), -1).any(2)
+        out_of_skin = {"smallTrianglesLeftOut": int((outside & keep_s).sum()), "areaMm2": round(float(ar[outside & keep_s].sum()) * 1e6, 1),
+                       "withinMmOfTheSkin": a.probe_skin_mm}
+        keep_h = keep_s.copy(); keep_s = keep_s & ~outside
+        S = pts.reshape(-1, 3)
+        Fr = (small[None] + (np.arange(len(Fr0)) * len(grid))[:, None, None])[keep_s]
+        cut_in = {"shellTrianglesWithAPlaceInside": int((~keep_h).any(1).sum()), "deepestMm": round(float(max(sdm.max(), 0)) * 1000, 2),
+                  "smallTrianglesLeftOut": int((~keep_h).sum()), "ofSmallTriangles": int(keep_h.size),
+                  "leftOutAreaMm2": round(float(ar[~keep_h].sum()) * 1e6, 1), "shellAreaMm2": round(float(ar.sum()) * 1e6, 1)}
         g.setdefault("extensionsUsed", [])
         if "KHR_materials_unlit" not in g["extensionsUsed"]:
             g["extensionsUsed"].append("KHR_materials_unlit")
         g["materials"].append({"name": "mouth_probe", "doubleSided": True, "extensions": {"KHR_materials_unlit": {}},
                                "pbrMetallicRoughness": {"baseColorFactor": [0.0, 1.0, 0.0, 1.0], "metallicFactor": 0.0, "roughnessFactor": 1.0}})
         pa = rw.add(S, "VEC3", 5126, target=34962, minmax=True)
-        ia = rw.add(remap[Fh].reshape(-1), "SCALAR", 5125, target=34963)
+        ia = rw.add(Fr.reshape(-1), "SCALAR", 5125, target=34963)
         g["meshes"].append({"name": "mouth_probe", "primitives": [{"attributes": {"POSITION": pa}, "indices": ia, "material": len(g["materials"]) - 1}]})
         node = {"name": "mouth_probe", "mesh": len(g["meshes"]) - 1}
-        for k in ("translation", "rotation", "scale", "matrix"):
-            if k in hnode:
-                node[k] = hnode[k]
+        if a.probe_under == "beside":
+            for k in ("translation", "rotation", "scale", "matrix"):
+                if k in hnode:
+                    node[k] = hnode[k]
         g["nodes"].append(node); ni = len(g["nodes"]) - 1
         parent = next((n for n in g["nodes"] if hi in n.get("children", [])), None)
-        if parent is not None:
+        if a.probe_under == "head":                     # the shell hangs on the head's own node and goes where the game turns it
+            hnode.setdefault("children", []).append(ni)
+        elif parent is not None:
             parent["children"].append(ni)
         else:
             for sc in g["scenes"]:
                 if hi in sc.get("nodes", []):
                     sc["nodes"].append(ni)
-        note["probe"] = {"out": a.probe_out, "pointsWhoseNormalLooksAwayFromTheMiddle": turned, "ofPoints": int(len(Q)), "triangles": int(len(Fh)), "pushedOutMm": {"least": round(float(off.min()) * 1000, 2), "median": round(float(np.median(off)) * 1000, 2), "most": round(float(off.max()) * 1000, 2)}}
+        note["probe"] = {"shellKeptOutOfTheHollow": cut_in, "shellKeptUnderTheSkin": out_of_skin, "out": a.probe_out, "pointsWhoseNormalLooksAwayFromTheMiddle": turned, "ofPoints": int(len(Q)), "triangles": int(len(Fr)), "pushedOutMm": {"least": round(float(off.min()) * 1000, 2), "median": round(float(np.median(off)) * 1000, 2), "most": round(float(off.max()) * 1000, 2)}}
+    if a.hide:
+        for n in g["nodes"]:
+            if n.get("name") == a.hide:
+                n["scale"] = [1e-6, 1e-6, 1e-6]; note["hidden"] = a.hide
     rw.write(a.out)
     note["bytes"] = os.path.getsize(a.out)
     print(json.dumps(note))

@@ -468,6 +468,17 @@ def main():
     V = piece["v"].astype(float).copy()
     pj = piece["jaw"].astype(float); pp = piece["part"].astype(int); ring = piece["ring"].astype(int); pturn = piece["turn"].astype(float)
     rides = np.isin(pp, (2, 3)) | ((pp == 4) & (pj > 0.5))
+    # A man whose chin's fold stands close behind his lower lip has no room for the lower gum's whole depth (Vince at
+    # scale 1.84: its lowest points stood outside the skin under the lip, 3 at rest, and were drawn through the chin).
+    # `gumDepth` {"lower": k, "upper": k} presses a gum toward its edge at the teeth's necks; a fit without it is
+    # left byte for byte as it was. The hollow's floor and roof are not pressed.
+    gd = fit.get("gumDepth")
+    if gd:
+        for nm_, m_, top in (("lower", (pp == 4) & (pj > 0.5), True), ("upper", (pp == 4) & (pj <= 0.5), False)):
+            if nm_ in gd and m_.any():
+                edge = V[m_, 1].max() if top else V[m_, 1].min()
+                V[m_, 1] = edge + (V[m_, 1] - edge) * float(gd[nm_])
+        report["gumDepth"] = gd
     V[rides] += lower
     upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
     if "upperShiftMm" in fit:                                # a fit without the knob is left byte for byte as it was
@@ -510,10 +521,11 @@ def main():
     jaw_at_lip = (lip_mid_rest @ R.T + t) - lip_mid_rest
     beyond = {}
     for i, nm in enumerate(names):
-        if lip_follow > 0 and not nm.startswith("jaw"):
+        lf = float(fit.get("lowerFollowsLipIn", {}).get(nm, lip_follow))   # a shape may be named alone (the lip leaves the jaw in it)
+        if lf > 0 and not nm.startswith("jaw"):
             ex = shapes[i][lower_mid].mean(0) - share.get(nm, 0.0) * jaw_at_lip
             if np.linalg.norm(ex) > 2e-4:
-                step = np.array([0.0, ex[1], 0.35 * ex[2]]) * lip_follow
+                step = np.array([0.0, ex[1], float(fit.get("lowerFollowsLipBack", 0.35)) * ex[2]]) * lf
                 dX[i] += pj[:, None] * step
                 beyond[nm] = [round(float(x) * 1000, 2) for x in step]
         if nm in share:
@@ -810,6 +822,21 @@ def main():
         assert lift >= 1.0, "teethLift is 1 or more: it never darkens"
         pc[tooth] = 1.0 - (1.0 - np.clip(pc[tooth], 0.0, 1.0)) ** lift
         report["teethLift"] = lift
+        # teethBackShade {"from": z, "to": z, "gain": g [, "lower": g]}: the teeth darken toward the back of the arch as a
+        # mouth's own do (the readers on Sal's m1 and my eye on Vince's trial: "white blocks at the right end of the
+        # lower row"). z is the piece's own millimetres (0 at the front teeth, about -35 at the last); a tooth's colour
+        # is multiplied by 1 at `from`, by `gain` at `to` and behind it (the lower row by `lower` where given). A fit
+        # without the knob is left byte for byte as it was.
+        tb = fit.get("teethBackShade")
+        if tb:
+            tb = tb.get(a.tier, tb) if isinstance(tb.get(a.tier), dict) else tb
+            zp = np.concatenate([piece["v"].astype(float)[:, 2], np.zeros(L)])
+            pt = np.concatenate([pp, np.zeros(L, int)])
+            t_ = np.clip((float(tb["from"]) - zp) / (float(tb["from"]) - float(tb["to"])), 0, 1); t_ = t_ * t_ * (3 - 2 * t_)
+            gn = np.where(pt == 2, float(tb.get("lower", tb["gain"])), float(tb["gain"]))
+            assert 0.0 < gn.min() and gn.max() <= 1.0
+            pc[tooth] *= (1.0 - (1.0 - gn) * t_)[tooth, None]
+            report["teethBackShade"] = {**{k: tb[k] for k in tb if k in ("from", "to", "gain", "lower")}, "teethPointsShaded": int((tooth & (t_ > 0)).sum())}
     pc = np.clip(pc, 0.0, 1.0)
     report["colourOverOne"] = int((pc > 1.0).any(1).sum())
     new_attrs = {}
@@ -883,7 +910,7 @@ def main():
     report["after"] = {"triangles": int(len(newF)), "points": int(len(newP)), "bytes": int(size),
                        "pieceTriangles": int(len(PF) + len(band)), "piecePoints": int(n_add), "bandTriangles": int(len(band)),
                        "byPart": {str(p): int((tp2 == p).sum()) for p in MOUTH_PARTS}}
-    report["fit"] = {k: fit[k] for k in ("scale", "origin", "pitchDegrees", "lowerShiftMm", "upperShiftMm", "lowerFollowsLip", "lowerRowUpAtJawOpenMm", "ringFollowsLips") if k in fit}
+    report["fit"] = {k: fit[k] for k in ("scale", "origin", "pitchDegrees", "lowerShiftMm", "upperShiftMm", "lowerFollowsLip", "lowerFollowsLipIn", "lowerFollowsLipBack", "lowerRowUpAtJawOpenMm", "ringFollowsLips") if k in fit}
     report["lowerRowGoesWithTheLipMm"] = beyond
 
     # ---- the count of points through the flesh, as tests/faces.head.vince.test.ts counts it, on this file ----
