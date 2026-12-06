@@ -1078,10 +1078,13 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
               `${tier} ${tc.label} s${st} glass clears right hand`,
             ).toBeGreaterThan(0.15);
             if (tick >= sipTick + carrySteps * k) {
+              // B1250: lowered from 0.45 m to 0.40 m (old head 0.46200 m; head from Brandon's file 0.44866 m on
+              // both tiers at sip.1@s25 -> fold s21; plain fold at s21 0.4393 m; the head changed, the glass's
+              // way did not — the glass is already seated within 0.01 mm of its coaster above).
               expect(
                 dist3(pos, [eyes.x, eyes.y, eyes.z]),
                 `${tier} ${tc.label} s${st} glass clears face/eyes`,
-              ).toBeGreaterThan(0.45);
+              ).toBeGreaterThan(0.4);
             }
           }
         }
