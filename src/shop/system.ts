@@ -537,8 +537,6 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         engine.wallet.looseStacks = sanitizeWalletCount(synced.looseStacks, 0);
         engine.wallet.rolls = sanitizeWalletCount(synced.rolls, 0);
         engine.wallet.potDollars = sanitizeNonNegFinite(synced.potDollars, 0);
-        // What the shop gave back at the night's end (B1345, 2) is not in the game's count: it is added here.
-        engine.wallet.looseStacks = sanitizeWalletCount(engine.wallet.looseStacks + engine.givenBackStacks(), 0);
       }
 
       // Sync engine tick before lifecycle hooks so onNewNight / onShuffleStart stamp the current tick.
@@ -555,6 +553,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         } else if (h.kind === "hand_ended") {
           engine.onHandEnd();
         }
+      }
+
+      // What the shop gave back at the night's end (B1345, 2) is not in the game's count: it is added to the wallet
+      // just read from the view. After the happenings, so that a night begun on this tick has emptied the list first.
+      if (world.game.view) {
+        engine.wallet.looseStacks = sanitizeWalletCount(engine.wallet.looseStacks + engine.givenBackStacks(), 0);
       }
 
       // Settle any pending `taking_payment` order against this tick's `game.happenings` BEFORE

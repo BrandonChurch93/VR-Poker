@@ -189,6 +189,22 @@ describe("the night's end and a price already taken (B1345, 2)", () => {
     expect(engine.buying.purchaseHistory).toEqual([]);
   });
 
+  it("a new night begun in the same world after a giving back: on the tick it begins the list is empty and the card reads the game's count alone, with no stacks of the night before", () => {
+    const p = play({ 200: "shop.buy:lighter", 260: LEAVE }, 300);
+    const shop = p.night.set.shop;
+    expect(shop.engine().givenBack.length).toBe(1);
+    expect(p.w.shop.card.dollars).toBe(200);
+    const games = p.w.game.view!.seats.You.dollars;
+    expect(games).toBe(190);
+    // The rollover as the shop's other files give it (tests/shop.engine-integration.test.ts): night_started on a tick past 0, through the system's own step.
+    const tick = p.w.tick + 1;
+    p.w.game.happenings = [{ kind: "night_started", tick, hand: 0, nightNumber: 2, seed: 2, startDollars: 200, lastNightBust: false }];
+    shop.step(p.w, stillInputs(tick, config), tick, p.night.engine.ctx);
+    expect(shop.engine().givenBack).toEqual([]);
+    expect(shop.engine().availableDollars, "the shop's dollars on the tick the new night begins").toBe(games);
+    expect(p.w.shop.card.dollars, "the card on the tick the new night begins").toBe(games);
+  });
+
   it("the engine alone: an order paid for and held \"waiting\" is given back at the night's end as one in the reach is, and no reach begins for it after the night", () => {
     // Paid and "waiting" is where the cap leaves an order whose price was taken on a tick it then let nothing go
     // (src/shop/buying.ts, settleTakingPayment; a night of it is in tests/shop.cap.test.ts). That state is set here
