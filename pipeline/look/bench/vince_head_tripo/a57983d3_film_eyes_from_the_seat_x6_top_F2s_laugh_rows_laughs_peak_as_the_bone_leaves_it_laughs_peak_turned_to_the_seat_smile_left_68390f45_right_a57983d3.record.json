@@ -1,0 +1,957 @@
+{
+ "commit": "a57983d3daaebfa575f6e76dfea4b8f9e6de0c6c",
+ "changes": 0,
+ "jpegQuality": 90,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
+ "light": "the game's own light at the scratch worktree's commit; skin, eye white and hair colour from the seat are the light's",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimedAtTheHeadsOwnPlaceM": [
+   0.0,
+   0.0,
+   0.035
+  ],
+  "fovDeg": 8.37,
+  "pixelsLaid": [
+   30,
+   330,
+   930,
+   630
+  ],
+  "note": "6x: the seat's own picture has a field of view of 50 degrees"
+ },
+ "game": {
+  "scratchWorktreeCommit": "8178149763bbb3e8d69c456c1b2534fc1375fbd2",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, copied there from pipeline/heads/vince/tripo/holes.mjs of this commit) and the head's two files replaced by each build's in turn; the shapes are set on the head as given and each eyeball is turned by the two angles eye_turn.py gives for them",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ]
+ },
+ "leftBuild": {
+  "commit": "68390f45e01d04e74e7e88155ee00c996bfe0587",
+  "tiers": {
+   "film": {
+    "file": "vince-head.film.glb",
+    "bytes": 9782444,
+    "sha256": "9771c9213ab5026225970e6d5f72e6d6e1f72bea858082de1c8fdd3cd037be1b",
+    "points": 28536,
+    "triangles": 52132,
+    "draws": 4,
+    "shapes": 68,
+    "eyeballs": {
+     "points": 834,
+     "triangles": 1472,
+     "ringsDeg": {
+      "eyeball_L": [
+       5.72,
+       11.44,
+       17.16,
+       22.88,
+       23.62,
+       23.62,
+       32.0,
+       42.0,
+       52.0,
+       62.0,
+       72.0,
+       88.0,
+       105.0
+      ],
+      "eyeball_R": [
+       5.34,
+       10.69,
+       16.03,
+       21.38,
+       22.12,
+       22.12,
+       32.0,
+       42.0,
+       52.0,
+       62.0,
+       72.0,
+       88.0,
+       105.0
+      ]
+     },
+     "ringsRadiusMm": {
+      "eyeball_L": [
+       26.58,
+       26.14,
+       25.61,
+       25.24,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ],
+      "eyeball_R": [
+       26.57,
+       26.16,
+       25.75,
+       25.04,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ]
+     },
+     "segments": 32,
+     "pictureBytes": 20896,
+     "tilePx": 384,
+     "filled": {
+      "left": {
+       "texelsOfHisPaintedEye": 31182,
+       "texelsTakenWhole": 19718,
+       "whiteOfTheFill": [
+        246.0,
+        227.9,
+        227.0
+       ],
+       "discMiddleOfTheFill": [
+        11.0,
+        11.0,
+        19.0
+       ]
+      },
+      "right": {
+       "texelsOfHisPaintedEye": 31022,
+       "texelsTakenWhole": 20175,
+       "whiteOfTheFill": [
+        249.0,
+        228.3,
+        228.1
+       ],
+       "discMiddleOfTheFill": [
+        15.4,
+        14.6,
+        23.6
+       ]
+      }
+     }
+    },
+    "coloursBitsAChannel": 8
+   },
+   "rough": {
+    "file": "vince-head.rough.glb",
+    "bytes": 3529584,
+    "sha256": "2dbdb212bec149b1ff25b80a8d551f850ce39fcbbf484c0a2a2a2ff672ae752e",
+    "points": 7812,
+    "triangles": 13522,
+    "draws": 4,
+    "shapes": 68,
+    "eyeballs": {
+     "points": 482,
+     "triangles": 816,
+     "ringsDeg": {
+      "eyeball_L": [
+       11.44,
+       22.88,
+       23.62,
+       23.62,
+       32.0,
+       44.0,
+       56.0,
+       70.0,
+       87.5,
+       105.0
+      ],
+      "eyeball_R": [
+       10.69,
+       21.38,
+       22.12,
+       22.12,
+       32.0,
+       44.0,
+       56.0,
+       70.0,
+       87.5,
+       105.0
+      ]
+     },
+     "ringsRadiusMm": {
+      "eyeball_L": [
+       26.14,
+       25.24,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ],
+      "eyeball_R": [
+       26.16,
+       25.04,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ]
+     },
+     "segments": 24,
+     "pictureBytes": 11737,
+     "tilePx": 256,
+     "filled": {
+      "left": {
+       "texelsOfHisPaintedEye": 13849,
+       "texelsTakenWhole": 8870,
+       "whiteOfTheFill": [
+        246.0,
+        227.9,
+        227.0
+       ],
+       "discMiddleOfTheFill": [
+        11.5,
+        11.3,
+        19.3
+       ]
+      },
+      "right": {
+       "texelsOfHisPaintedEye": 13790,
+       "texelsTakenWhole": 9068,
+       "whiteOfTheFill": [
+        249.0,
+        228.3,
+        228.1
+       ],
+       "discMiddleOfTheFill": [
+        14.8,
+        13.6,
+        21.8
+       ]
+      }
+     }
+    },
+    "coloursBitsAChannel": 8
+   }
+  }
+ },
+ "rightBuild": {
+  "commit": "a57983d3daaebfa575f6e76dfea4b8f9e6de0c6c",
+  "tiers": {
+   "film": {
+    "file": "vince-head.film.glb",
+    "bytes": 9782440,
+    "sha256": "51a5f218f7f630fca8fbfbdb2b1dc602983f5e184233d46f0c523395eb437cc9",
+    "points": 28536,
+    "triangles": 52132,
+    "draws": 4,
+    "shapes": 68,
+    "eyeballs": {
+     "points": 834,
+     "triangles": 1472,
+     "ringsDeg": {
+      "eyeball_L": [
+       5.72,
+       11.44,
+       17.16,
+       22.88,
+       23.62,
+       23.62,
+       32.0,
+       42.0,
+       52.0,
+       62.0,
+       72.0,
+       88.0,
+       105.0
+      ],
+      "eyeball_R": [
+       5.34,
+       10.69,
+       16.03,
+       21.38,
+       22.12,
+       22.12,
+       32.0,
+       42.0,
+       52.0,
+       62.0,
+       72.0,
+       88.0,
+       105.0
+      ]
+     },
+     "ringsRadiusMm": {
+      "eyeball_L": [
+       26.58,
+       26.14,
+       25.61,
+       25.24,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ],
+      "eyeball_R": [
+       26.57,
+       26.16,
+       25.75,
+       25.04,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ]
+     },
+     "segments": 32,
+     "pictureBytes": 20896,
+     "tilePx": 384,
+     "filled": {
+      "left": {
+       "texelsOfHisPaintedEye": 31182,
+       "texelsTakenWhole": 19718,
+       "whiteOfTheFill": [
+        246.0,
+        227.9,
+        227.0
+       ],
+       "discMiddleOfTheFill": [
+        11.0,
+        11.0,
+        19.0
+       ]
+      },
+      "right": {
+       "texelsOfHisPaintedEye": 31022,
+       "texelsTakenWhole": 20175,
+       "whiteOfTheFill": [
+        249.0,
+        228.3,
+        228.1
+       ],
+       "discMiddleOfTheFill": [
+        15.4,
+        14.6,
+        23.6
+       ]
+      }
+     }
+    },
+    "coloursBitsAChannel": 8
+   },
+   "rough": {
+    "file": "vince-head.rough.glb",
+    "bytes": 3529588,
+    "sha256": "4f85a9f90bb623bc8e37eb2da9436d03cc16a54be7fd12a4a546b616ad2b6fbc",
+    "points": 7812,
+    "triangles": 13522,
+    "draws": 4,
+    "shapes": 68,
+    "eyeballs": {
+     "points": 482,
+     "triangles": 816,
+     "ringsDeg": {
+      "eyeball_L": [
+       11.44,
+       22.88,
+       23.62,
+       23.62,
+       32.0,
+       44.0,
+       56.0,
+       70.0,
+       87.5,
+       105.0
+      ],
+      "eyeball_R": [
+       10.69,
+       21.38,
+       22.12,
+       22.12,
+       32.0,
+       44.0,
+       56.0,
+       70.0,
+       87.5,
+       105.0
+      ]
+     },
+     "ringsRadiusMm": {
+      "eyeball_L": [
+       26.14,
+       25.24,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ],
+      "eyeball_R": [
+       26.16,
+       25.04,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ]
+     },
+     "segments": 24,
+     "pictureBytes": 11737,
+     "tilePx": 256,
+     "filled": {
+      "left": {
+       "texelsOfHisPaintedEye": 13849,
+       "texelsTakenWhole": 8870,
+       "whiteOfTheFill": [
+        246.0,
+        227.9,
+        227.0
+       ],
+       "discMiddleOfTheFill": [
+        11.5,
+        11.3,
+        19.3
+       ]
+      },
+      "right": {
+       "texelsOfHisPaintedEye": 13790,
+       "texelsTakenWhole": 9068,
+       "whiteOfTheFill": [
+        249.0,
+        228.3,
+        228.1
+       ],
+       "discMiddleOfTheFill": [
+        14.8,
+        13.6,
+        21.8
+       ]
+      }
+     }
+    },
+    "coloursBitsAChannel": 8
+   }
+  }
+ },
+ "theStageOnTheRightBuild": {
+  "film": {
+   "Left": {
+    "rounds": 12,
+    "poses": {
+     "laugh": {
+      "before": {
+       "atTheBallsMiddleMm": 6.15,
+       "greatestMm": 8.2,
+       "greatestOverTheMiddles": 1.333,
+       "greatestAtMmFromTheMiddle": 8.0
+      },
+      "after": {
+       "atTheBallsMiddleMm": 6.3,
+       "greatestMm": 6.3,
+       "greatestOverTheMiddles": 1.0,
+       "greatestAtMmFromTheMiddle": 0.0
+      }
+     },
+     "smile": {
+      "before": {
+       "atTheBallsMiddleMm": 9.15,
+       "greatestMm": 10.95,
+       "greatestOverTheMiddles": 1.197,
+       "greatestAtMmFromTheMiddle": 8.0
+      },
+      "after": {
+       "atTheBallsMiddleMm": 9.35,
+       "greatestMm": 9.4,
+       "greatestOverTheMiddles": 1.005,
+       "greatestAtMmFromTheMiddle": 1.0
+      }
+     }
+    },
+    "edgesEasedAtMost": 1,
+    "easings": 34,
+    "edgesStillTorn": 0,
+    "trianglesTurnedOverInAPoseBefore": 61,
+    "trianglesTheMoreTurnTurnedOverEasedAtMost": 3,
+    "trianglesTheMoreTurnStillTurnsOver": 0,
+    "pointsTurnedUpMore": 115,
+    "mostMoreInTheFirstPoseMm": 2.44,
+    "mostLessInTheFirstPoseMm": 0.68,
+    "ofItToEyeSquintAndCheekSquintAt1": [
+     1.029,
+     1.3
+    ]
+   },
+   "Right": {
+    "rounds": 11,
+    "poses": {
+     "laugh": {
+      "before": {
+       "atTheBallsMiddleMm": 6.1,
+       "greatestMm": 7.05,
+       "greatestOverTheMiddles": 1.156,
+       "greatestAtMmFromTheMiddle": -17.0
+      },
+      "after": {
+       "atTheBallsMiddleMm": 6.25,
+       "greatestMm": 6.3,
+       "greatestOverTheMiddles": 1.008,
+       "greatestAtMmFromTheMiddle": -17.0
+      }
+     },
+     "smile": {
+      "before": {
+       "atTheBallsMiddleMm": 9.35,
+       "greatestMm": 9.6,
+       "greatestOverTheMiddles": 1.027,
+       "greatestAtMmFromTheMiddle": -5.0
+      },
+      "after": {
+       "atTheBallsMiddleMm": 9.5,
+       "greatestMm": 9.6,
+       "greatestOverTheMiddles": 1.011,
+       "greatestAtMmFromTheMiddle": -3.0
+      }
+     }
+    },
+    "edgesEasedAtMost": 0,
+    "easings": 0,
+    "edgesStillTorn": 0,
+    "trianglesTurnedOverInAPoseBefore": 45,
+    "trianglesTheMoreTurnTurnedOverEasedAtMost": 0,
+    "trianglesTheMoreTurnStillTurnsOver": 0,
+    "pointsTurnedUpMore": 73,
+    "mostMoreInTheFirstPoseMm": 1.12,
+    "mostLessInTheFirstPoseMm": 0.39,
+    "ofItToEyeSquintAndCheekSquintAt1": [
+     1.029,
+     1.3
+    ]
+   }
+  },
+  "rough": {
+   "Left": {
+    "rounds": 13,
+    "poses": {
+     "laugh": {
+      "before": {
+       "atTheBallsMiddleMm": 6.15,
+       "greatestMm": 7.9,
+       "greatestOverTheMiddles": 1.285,
+       "greatestAtMmFromTheMiddle": 8.0
+      },
+      "after": {
+       "atTheBallsMiddleMm": 6.3,
+       "greatestMm": 6.3,
+       "greatestOverTheMiddles": 1.0,
+       "greatestAtMmFromTheMiddle": -1.0
+      }
+     },
+     "smile": {
+      "before": {
+       "atTheBallsMiddleMm": 9.15,
+       "greatestMm": 10.75,
+       "greatestOverTheMiddles": 1.175,
+       "greatestAtMmFromTheMiddle": 9.0
+      },
+      "after": {
+       "atTheBallsMiddleMm": 9.35,
+       "greatestMm": 9.35,
+       "greatestOverTheMiddles": 1.0,
+       "greatestAtMmFromTheMiddle": 0.0
+      }
+     }
+    },
+    "edgesEasedAtMost": 1,
+    "easings": 1,
+    "edgesStillTorn": 0,
+    "trianglesTurnedOverInAPoseBefore": 7,
+    "trianglesTheMoreTurnTurnedOverEasedAtMost": 0,
+    "trianglesTheMoreTurnStillTurnsOver": 0,
+    "pointsTurnedUpMore": 40,
+    "mostMoreInTheFirstPoseMm": 2.14,
+    "mostLessInTheFirstPoseMm": 0.62,
+    "ofItToEyeSquintAndCheekSquintAt1": [
+     1.029,
+     1.3
+    ]
+   },
+   "Right": {
+    "rounds": 15,
+    "poses": {
+     "laugh": {
+      "before": {
+       "atTheBallsMiddleMm": 6.1,
+       "greatestMm": 7.15,
+       "greatestOverTheMiddles": 1.172,
+       "greatestAtMmFromTheMiddle": -17.0
+      },
+      "after": {
+       "atTheBallsMiddleMm": 6.3,
+       "greatestMm": 6.85,
+       "greatestOverTheMiddles": 1.087,
+       "greatestAtMmFromTheMiddle": -7.0
+      }
+     },
+     "smile": {
+      "before": {
+       "atTheBallsMiddleMm": 9.5,
+       "greatestMm": 10.15,
+       "greatestOverTheMiddles": 1.068,
+       "greatestAtMmFromTheMiddle": -8.0
+      },
+      "after": {
+       "atTheBallsMiddleMm": 9.55,
+       "greatestMm": 10.15,
+       "greatestOverTheMiddles": 1.063,
+       "greatestAtMmFromTheMiddle": -8.0
+      }
+     }
+    },
+    "edgesEasedAtMost": 2,
+    "easings": 16,
+    "edgesStillTorn": 0,
+    "trianglesTurnedOverInAPoseBefore": 4,
+    "trianglesTheMoreTurnTurnedOverEasedAtMost": 2,
+    "trianglesTheMoreTurnStillTurnsOver": 0,
+    "pointsTurnedUpMore": 35,
+    "mostMoreInTheFirstPoseMm": 1.45,
+    "mostLessInTheFirstPoseMm": 1.79,
+    "ofItToEyeSquintAndCheekSquintAt1": [
+     1.029,
+     1.3
+    ]
+   }
+  }
+ },
+ "tornEdgesOfAllShapesAsLaid": {
+  "leftBuild": {
+   "film": 0,
+   "rough": 0
+  },
+  "rightBuild": {
+   "film": 0,
+   "rough": 0
+  }
+ },
+ "jawOpenLargestMoveMmOldHeadAndBuild": {
+  "leftBuild": {
+   "film": [
+    68.52,
+    63.63
+   ],
+   "rough": [
+    68.49,
+    63.11
+   ]
+  },
+  "rightBuild": {
+   "film": [
+    68.52,
+    63.63
+   ],
+   "rough": [
+    68.49,
+    63.11
+   ]
+  }
+ },
+ "skinTrianglesNearEachEyeTurnedOverInThePose": {
+  "leftBuild": {
+   "film": {
+    "laugh": {
+     "left": {
+      "turnedOver": 63,
+      "ofThoseNotInsideTheEyeball": 63,
+      "ofTriangles": 4023
+     },
+     "right": {
+      "turnedOver": 43,
+      "ofThoseNotInsideTheEyeball": 43,
+      "ofTriangles": 3947
+     }
+    },
+    "smile": {
+     "left": {
+      "turnedOver": 28,
+      "ofThoseNotInsideTheEyeball": 28,
+      "ofTriangles": 4023
+     },
+     "right": {
+      "turnedOver": 20,
+      "ofThoseNotInsideTheEyeball": 20,
+      "ofTriangles": 3947
+     }
+    }
+   },
+   "rough": {
+    "laugh": {
+     "left": {
+      "turnedOver": 5,
+      "ofThoseNotInsideTheEyeball": 5,
+      "ofTriangles": 794
+     },
+     "right": {
+      "turnedOver": 3,
+      "ofThoseNotInsideTheEyeball": 3,
+      "ofTriangles": 734
+     }
+    },
+    "smile": {
+     "left": {
+      "turnedOver": 5,
+      "ofThoseNotInsideTheEyeball": 5,
+      "ofTriangles": 794
+     },
+     "right": {
+      "turnedOver": 2,
+      "ofThoseNotInsideTheEyeball": 2,
+      "ofTriangles": 734
+     }
+    }
+   }
+  },
+  "rightBuild": {
+   "film": {
+    "laugh": {
+     "left": {
+      "turnedOver": 62,
+      "ofThoseNotInsideTheEyeball": 62,
+      "ofTriangles": 4023
+     },
+     "right": {
+      "turnedOver": 43,
+      "ofThoseNotInsideTheEyeball": 43,
+      "ofTriangles": 3947
+     }
+    },
+    "smile": {
+     "left": {
+      "turnedOver": 27,
+      "ofThoseNotInsideTheEyeball": 27,
+      "ofTriangles": 4023
+     },
+     "right": {
+      "turnedOver": 20,
+      "ofThoseNotInsideTheEyeball": 20,
+      "ofTriangles": 3947
+     }
+    }
+   },
+   "rough": {
+    "laugh": {
+     "left": {
+      "turnedOver": 4,
+      "ofThoseNotInsideTheEyeball": 4,
+      "ofTriangles": 794
+     },
+     "right": {
+      "turnedOver": 3,
+      "ofThoseNotInsideTheEyeball": 3,
+      "ofTriangles": 734
+     }
+    },
+    "smile": {
+     "left": {
+      "turnedOver": 4,
+      "ofThoseNotInsideTheEyeball": 4,
+      "ofTriangles": 794
+     },
+     "right": {
+      "turnedOver": 2,
+      "ofThoseNotInsideTheEyeball": 2,
+      "ofTriangles": 734
+     }
+    }
+   }
+  },
+  "withinMOfTheEyeballsMiddle": 0.035
+ },
+ "theFacesOwnersRowsForVince": {
+  "hisCommit": "fbe81c7c4450f847aa6f463f4eb40de19fc1b8d1",
+  "note": "faces_rows.sh: his three test files that hold Vince's rows, run on copies in which it.fails reads it so that a row expected to fail prints what failed; every MEASURED line of Vince's, each test's pass or fail and each failure's first line, as printed",
+  "leftBuild": [
+   "MEASURED B1252 Vince film laugh | L: rat=0.444 low=0.444\u00b10.09 up=0.111\u00b10.09 maxH/pupil=1.33@0.14D | R: rat=0.407 low=0.481\u00b10.09 up=0.111\u00b10.09 maxH/pupil=1.27@-0.30D | dMouthOpen=0.2336 IOD (23.55mm) mouthGap=0.2458 IOD (24.78mm)",
+   "MEASURED B1252 Vince rough laugh | L: rat=0.444 low=0.444\u00b10.09 up=0.111\u00b10.09 maxH/pupil=1.25@0.14D | R: rat=0.407 low=0.444\u00b10.09 up=0.148\u00b10.09 maxH/pupil=1.27@-0.30D | dMouthOpen=0.2351 IOD (23.70mm) mouthGap=0.2521 IOD (25.42mm)",
+   "MEASURED B1252 Vince (C6.21) film laugh | L: pic rat=0.444 low=0.444\u00b10.09 up=0.111\u00b10.09 maxH/pupil=1.33@0.14D | R: pic rat=0.407 low=0.481\u00b10.09 up=0.111\u00b10.09 maxH/pupil=1.27@-0.30D | mouth: dOpen=0.2336 IOD (23.55mm) gap=0.2458 IOD (24.78mm)",
+   "MEASURED B1252 Vince (C6.21) rough laugh | L: pic rat=0.444 low=0.444\u00b10.09 up=0.111\u00b10.09 maxH/pupil=1.25@0.14D | R: pic rat=0.407 low=0.444\u00b10.09 up=0.148\u00b10.09 maxH/pupil=1.27@-0.30D | mouth: dOpen=0.2351 IOD (23.70mm) gap=0.2521 IOD (25.42mm)",
+   "     \u00d7 Vince (C6.21): peak lid opening in [0.382, 0.582], brow direction, and lower-lid/cheek lift 386ms",
+   "MEASURED B1252 Vince film smile | L: pic rat=0.667 (66.7%) low=0.333\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.22@0.13D | R: pic rat=0.667 (66.7%) low=0.370\u00b10.09 up=-0.037\u00b10.09 maxH/pupil=1.06@-0.13D | mouth: dOpen=-0.0026 IOD (-0.27mm) gap=0.0000 IOD (0.00mm)",
+   "MEASURED B1252 Vince rough smile | L: pic rat=0.667 (66.7%) low=0.333\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.17@0.08D | R: pic rat=0.704 (70.4%) low=0.296\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.05@-0.18D | mouth: dOpen=-0.0030 IOD (-0.30mm) gap=0.0000 IOD (0.00mm)",
+   "     \u2713 Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows  325ms",
+   "     \u00d7 Vince: the opening's shape (greatest visible-ball height <= 1.15x pupil column in laugh and smile, both eyes, both tiers) 192ms",
+   "     \u00d7 Vince's left brow in laugh drops into F2's band [-0.0935, -0.0535] IOD on both tiers (B1392 (4), owed by Vince's head builder) 199ms",
+   "MEASURED B1252 Vince film scowl | L: pic rat=0.815 (81.5%) low=0.185\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.14@0.14D | R: pic rat=0.815 (81.5%) low=0.185\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.05@-0.09D | mouth: dOpen=-0.0217 IOD (-2.18mm) gap=0.0000 IOD (0.00mm)",
+   "MEASURED B1252 Vince rough scowl | L: pic rat=0.815 (81.5%) low=0.185\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.09@0.08D | R: pic rat=0.815 (81.5%) low=0.148\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.09@-0.17D | mouth: dOpen=-0.0226 IOD (-2.28mm) gap=0.0000 IOD (0.00mm)",
+   "     \u2713 Vince smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed  419ms",
+   "     \u00d7 Vince scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids 334ms",
+   "AssertionError: Vince film laugh L: opening's shape maxH/pupil=1.33 (> 1.15) at offset 0.14D: expected 1.3333333333333344 to be less than or equal to 1.15",
+   "AssertionError: Vince film laugh L brow -0.0075 outside [-0.0935, -0.0535]: expected -0.0075261672561552995 to be less than or equal to -0.0535",
+   "AssertionError: Vince laugh corners rise 0.1196 IOD (12.04mm) < 0.190: expected 0.1195852377794748 to be greater than or equal to 0.19",
+   "AssertionError: Vince scowl dBrowY -0.1064 IOD (-10.72mm) > -0.114: expected -0.10644668882312784 to be less than or equal to -0.114"
+  ],
+  "rightBuild": [
+   "MEASURED B1252 Vince film laugh | L: rat=0.444 low=0.444\u00b10.09 up=0.111\u00b10.09 maxH/pupil=1.00@0.19D | R: rat=0.444 low=0.444\u00b10.09 up=0.111\u00b10.09 maxH/pupil=1.00@-0.34D | dMouthOpen=0.2336 IOD (23.55mm) mouthGap=0.2458 IOD (24.78mm)",
+   "MEASURED B1252 Vince rough laugh | L: rat=0.444 low=0.444\u00b10.09 up=0.111\u00b10.09 maxH/pupil=1.00@0.16D | R: rat=0.444 low=0.407\u00b10.09 up=0.148\u00b10.09 maxH/pupil=1.08@-0.13D | dMouthOpen=0.2351 IOD (23.70mm) mouthGap=0.2521 IOD (25.42mm)",
+   "MEASURED B1252 Vince film smile | L: pic rat=0.667 (66.7%) low=0.333\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.06@0.14D | R: pic rat=0.704 (70.4%) low=0.333\u00b10.09 up=-0.037\u00b10.09 maxH/pupil=1.00@-0.13D | mouth: dOpen=-0.0026 IOD (-0.27mm) gap=0.0000 IOD (0.00mm)",
+   "MEASURED B1252 Vince rough smile | L: pic rat=0.667 (66.7%) low=0.333\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.06@-0.02D | R: pic rat=0.704 (70.4%) low=0.296\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.05@-0.18D | mouth: dOpen=-0.0030 IOD (-0.30mm) gap=0.0000 IOD (0.00mm)",
+   "MEASURED B1252 Vince (C6.21) film laugh | L: pic rat=0.444 low=0.444\u00b10.09 up=0.111\u00b10.09 maxH/pupil=1.00@0.16D | R: pic rat=0.444 low=0.444\u00b10.09 up=0.111\u00b10.09 maxH/pupil=1.00@-0.34D | mouth: dOpen=0.2336 IOD (23.55mm) gap=0.2458 IOD (24.78mm)",
+   "MEASURED B1252 Vince (C6.21) rough laugh | L: pic rat=0.444 low=0.444\u00b10.09 up=0.111\u00b10.09 maxH/pupil=1.00@0.16D | R: pic rat=0.444 low=0.407\u00b10.09 up=0.148\u00b10.09 maxH/pupil=1.08@-0.13D | mouth: dOpen=0.2351 IOD (23.70mm) gap=0.2521 IOD (25.42mm)",
+   "     \u00d7 Vince (C6.21): peak lid opening in [0.382, 0.582], brow direction, and lower-lid/cheek lift 438ms",
+   "MEASURED B1252 Vince film scowl | L: pic rat=0.815 (81.5%) low=0.185\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.05@0.01D | R: pic rat=0.815 (81.5%) low=0.185\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.05@-0.09D | mouth: dOpen=-0.0217 IOD (-2.18mm) gap=0.0000 IOD (0.00mm)",
+   "MEASURED B1252 Vince rough scowl | L: pic rat=0.815 (81.5%) low=0.185\u00b10.09 up=0.000\u00b10.09 maxH/pupil=1.05@0.02D | R: pic rat=0.815 (81.5%) low=0.148\u00b10.09 up=0.037\u00b10.09 maxH/pupil=1.09@-0.17D | mouth: dOpen=-0.0226 IOD (-2.28mm) gap=0.0000 IOD (0.00mm)",
+   "     \u2713 Vince smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed  408ms",
+   "     \u00d7 Vince scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids 318ms",
+   "     \u2713 Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows  310ms",
+   "     \u2713 Vince: the opening's shape (greatest visible-ball height <= 1.15x pupil column in laugh and smile, both eyes, both tiers)  428ms",
+   "     \u00d7 Vince's left brow in laugh drops into F2's band [-0.0935, -0.0535] IOD on both tiers (B1392 (4), owed by Vince's head builder) 183ms",
+   "AssertionError: Vince film laugh L brow -0.0075 outside [-0.0935, -0.0535]: expected -0.0075261672561552995 to be less than or equal to -0.0535",
+   "AssertionError: Vince laugh corners rise 0.1196 IOD (12.04mm) < 0.190: expected 0.1195852377794748 to be greater than or equal to 0.19",
+   "AssertionError: Vince scowl dBrowY -0.1064 IOD (-10.72mm) > -0.114: expected -0.10644668882312784 to be less than or equal to -0.114"
+  ]
+ },
+ "headsOwnTestOnTheRightBuild": {
+  "passed": 10,
+  "failed": 0,
+  "file": "tests/faces.head.vince.test.ts"
+ },
+ "picture": "a57983d3_film_eyes_from_the_seat_x6_top_F2s_laugh_rows_laughs_peak_as_the_bone_leaves_it_laughs_peak_turned_to_the_seat_smile_left_68390f45_right_a57983d3.jpg",
+ "sha256": "65dfc42a70bf4476210edadbaaf3327203fb80db42b3667c79edca25882d8efa",
+ "what": "the film tier of the fitted head on Vince's body in the game's own scene, drawn by the game's page from the seat at 6x at the eyes. top: F2's laughing eyes, a copy of the approved sheet's panel (one picture, seen from the front), 3 times its pixels. rows under it: the laugh's peak by the faces' owner's weights with the head as the bone leaves it; the same with the head bone turned toward the seat by the game's own turn; the smile by his weights. left: the pair built at 68390f45e01d04e74e7e88155ee00c996bfe0587. right: this commit's build.",
+ "faces": {
+  "laugh": {
+   "shapes": {
+    "eyeBlinkLeft": 0.1,
+    "eyeLookDownLeft": 0.03058,
+    "eyeLookOutLeft": 0.00024,
+    "eyeSquintLeft": 0.34,
+    "eyeBlinkRight": 0.1,
+    "eyeLookDownRight": 0.03058,
+    "eyeLookInRight": 0.07665,
+    "eyeSquintRight": 0.34,
+    "jawOpen": 0.36,
+    "mouthSmileLeft": 0.68,
+    "mouthSmileRight": 0.68,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.16,
+    "mouthUpperUpRight": 0.16,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 0.0077,
+     "pitchDownDeg": 0.7951
+    },
+    "right": {
+     "yawToHisLeftDeg": 2.2995,
+     "pitchDownDeg": 0.7951
+    }
+   }
+  },
+  "laughTurnedToTheSeat": {
+   "shapes": {
+    "eyeBlinkLeft": 0.1,
+    "eyeLookDownLeft": 0.03058,
+    "eyeLookOutLeft": 0.00024,
+    "eyeSquintLeft": 0.34,
+    "eyeBlinkRight": 0.1,
+    "eyeLookDownRight": 0.03058,
+    "eyeLookInRight": 0.07665,
+    "eyeSquintRight": 0.34,
+    "jawOpen": 0.36,
+    "mouthSmileLeft": 0.68,
+    "mouthSmileRight": 0.68,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.16,
+    "mouthUpperUpRight": 0.16,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 0.0077,
+     "pitchDownDeg": 0.7951
+    },
+    "right": {
+     "yawToHisLeftDeg": 2.2995,
+     "pitchDownDeg": 0.7951
+    }
+   },
+   "gameTurn": {
+    "yawDeg": -30,
+    "pitchDeg": 0,
+    "neckShare": 0.4
+   }
+  },
+  "smile": {
+   "shapes": {
+    "eyeLookDownLeft": 0.03058,
+    "eyeLookOutLeft": 0.00024,
+    "eyeSquintLeft": 0.2,
+    "eyeLookDownRight": 0.03058,
+    "eyeLookInRight": 0.07665,
+    "eyeSquintRight": 0.2,
+    "mouthSmileLeft": 0.65,
+    "mouthSmileRight": 0.65,
+    "browInnerUp": 0.08,
+    "browOuterUpLeft": 0.1,
+    "browOuterUpRight": 0.1,
+    "cheekSquintLeft": 0.42,
+    "cheekSquintRight": 0.42
+   },
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 0.0077,
+     "pitchDownDeg": 0.7951
+    },
+    "right": {
+     "yawToHisLeftDeg": 2.2995,
+     "pitchDownDeg": 0.7951
+    }
+   }
+  }
+ }
+}
