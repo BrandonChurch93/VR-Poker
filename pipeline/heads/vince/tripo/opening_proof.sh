@@ -29,12 +29,18 @@ T = json.load(open('pipeline/heads/vince/tripo/tripo.json')); M = T['openingProo
 f = {'laugh': {'shapes': W['laugh'], 'eyes': eye_turn.turns(W['laugh'])},
      'laughTurnedToTheSeat': {'shapes': W['laugh'], 'eyes': eye_turn.turns(W['laugh']), 'gameTurn': {'yawDeg': M['turnDeg'], 'pitchDeg': 0, 'neckShare': M['neckShare']}},
      'smile': {'shapes': W['smile'], 'eyes': eye_turn.turns(W['smile'])}}
-json.dump(f, open(sys.argv[1], 'w')); json.dump({k: v['shapes'] for k, v in f.items() if k != 'laughTurnedToTheSeat'}, open(sys.argv[2], 'w'))
+# lead's B1460 (4): every bar on an eye's white is read with the eyes' dart at 0 (eyeLookInRight and eyeLookOutLeft, which the weights carry from the player's tick); only these two faces are dumped
+for k in ('laugh', 'smile'):
+    w = {n: (0.0 if n in ('eyeLookInRight', 'eyeLookOutLeft') else v) for n, v in W[k].items()}
+    f[k + 'TurnedToTheSeatDartAt0'] = {'shapes': w, 'eyes': eye_turn.turns(w), 'gameTurn': {'yawDeg': M['turnDeg'], 'pitchDeg': 0, 'neckShare': M['neckShare']}, 'dump': True}
+json.dump(f, open(sys.argv[1], 'w')); json.dump({k: v['shapes'] for k, v in f.items() if 'TurnedToTheSeat' not in k}, open(sys.argv[2], 'w'))
+json.dump({'rest': {}, 'smile': W['smile'], 'laugh': W['laugh']}, open(sys.argv[2][:-len('weights.json')] + 'lid_faces.json', 'w'))
 P
 SHOT="$(python3 -c "
 import json; M = json.load(open('$HERE/tripo.json'))['openingProof']
 print('--litonly 1 --place 0,1.2,0.9 --aim -0.83,1.285,0.0 --fov 16.67 --name seat3x --place2 0,1.2,0.9 --aim2head %s --aim2follows 1 --fov2 %r --name2 eyes6x' % (','.join(repr(v) for v in M['aimHeadM']), M['fovDeg']))")"
 HIS="$(python3 -c "import json; print(json.load(open('$HERE/tripo.json'))['openingProof']['hisCommit'])")"
+AIMH="$(python3 -c "import json; print(','.join(repr(v) for v in json.load(open('$HERE/tripo.json'))['openingProof']['aimHeadM']))")"
 cp $HERE/holes.mjs "$GAME/src/world/bench/holes.mjs"
 ( cd "$GAME"
   # the game's scene: the two files stand in for the head's files in the scratch worktree only
@@ -43,9 +49,21 @@ cp $HERE/holes.mjs "$GAME/src/world/bench/holes.mjs"
     for t in film rough; do
       mkdir -p "$ROOT/$WORK/$b/eyes/$t"
       node src/world/bench/holes.mjs --tier $t $SHOT --out "$ROOT/$WORK/$b/eyes/$t" --faces "$(cat "$ROOT/$WORK/faces.json")" > "$ROOT/$WORK/$b/eyes/$t.log" 2>&1
+      # the white either side of the iris from the seat (white_px.py, by width and by px) on the two turned faces, then the dumps go
+      for e in left right; do
+        python3 "$ROOT/$HERE/white_px.py" "$ROOT/$WORK/$b/vince-head.$t.glb" "$ROOT/$WORK/$b/eyes/$t" $t $e "$AIMH" > "$ROOT/$WORK/$b/white.$t.$e.json" 2> "$ROOT/$WORK/$b/white.$t.$e.err" || true
+      done
+      # what stands in the mouth's opening from the seat, by the head's parts, and the lower row as a strip (mouth_parts.py; lead's B1460 (3)): the laugh as the weights have it and with mouthLowerDown at 0.5
+      for m in - 0.5; do
+        python3 "$ROOT/$HERE/mouth_parts.py" "$ROOT/$WORK/$b/vince-head.$t.glb" "$ROOT/$WORK/faces.json" laugh $m - "$ROOT/$WORK/$b/eyes/$t/$t.laughTurnedToTheSeatDartAt0.seat3x.dump.json" > "$ROOT/$WORK/$b/mouth_parts.$t.$m.json" 2> "$ROOT/$WORK/$b/mouth_parts.$t.$m.err" || true
+      done
       rm -f "$ROOT/$WORK/$b/eyes/$t"/*.dump.json
     done
   done )
+# the lower lid's edge against the ball on both pairs' own points (lid_ball.py: rest, smile, laugh's peak)
+for b in before shell; do for t in film rough; do
+  python3 $HERE/lid_ball.py "$WORK/$b/vince-head.$t.glb" "$WORK/lid_faces.json" --shapes > "$WORK/$b/lid_ball.$t.json"
+done; done
 for b in before shell; do
   bash $HERE/faces_rows.sh "$HIS" "$WORK/$b" "$ROWS" > "$WORK/$b/faces_rows.txt" 2>&1 || true
 done

@@ -27,6 +27,13 @@ def git(*a):
     return subprocess.run(["git", *a], capture_output=True, text=True, cwd=HERE).stdout.strip()
 
 
+def got(p, key):                                                       # a reading tool's own print, or what it said in place of one
+    try:
+        d = json.load(open(p)); return d if key is None else d[key]
+    except Exception as e:
+        return {"notRead": str(e)[:200]}
+
+
 def turned(glb, faces):
     """the triangles of the head's skin in front of each eyeball's middle and within M.turnedWithinM of it across the face whose facing in the pose is against their facing
     at rest, and those of them whose middle is not inside the eyeball in the pose (a triangle inside it is drawn behind the ball)"""
@@ -74,6 +81,13 @@ base = {"commit": COMMIT, "changes": CHANGES, "jpegQuality": 90, "headMirrored":
         "skinTrianglesNearEachEyeTurnedOverInThePose": {"leftBuild": TURNED["before"], "rightBuild": TURNED["shell"], "withinMOfTheEyeballsMiddle": M["turnedWithinM"]},
         "theFacesOwnersRowsForVince": {"hisCommit": M["hisCommit"], "note": "faces_rows.sh: his three test files that hold Vince's rows, run on copies in which it.fails reads it so that a row expected to fail prints what failed; every MEASURED line of Vince's, each test's pass or fail and each failure's first line, as printed",
                                        "leftBuild": ROWS["before"], "rightBuild": ROWS["shell"]},
+        "lowerLidsEdgeOffTheBall": {"note": "lid_ball.py on each pair's own points, from straight in front of each eye: per column of the ball's px, how far the lid px under the ball's lowest px stands off the ball (lead's B1442 (3) (b), B1456 (3))",
+                                    **{k: {t: json.load(open(os.path.join(WORK, b, f"lid_ball.{t}.json")))["eyes"] for t in ("film", "rough")} for k, b in (("leftBuild", "before"), ("rightBuild", "shell"))}},
+        "whiteEitherSideOfTheIrisFromTheSeat": {"note": "white_px.py on the two faces turned to the seat with the eyes' dart at 0 (lead's B1460 (4): eyeLookInRight and eyeLookOutLeft at 0), as the page drew them at 6x: picture-left and picture-right of the disc (his right eye's picture-right is its nose side, his left eye's picture-left); lead's B1456 (2) reads whiteShareOfTheSlitsWidth",
+                                                **{k: {t: {e: got(os.path.join(WORK, b, f"white.{t}.{e}.json"), "faces") for e in ("left", "right")} for t in ("film", "rough")} for k, b in (("leftBuild", "before"), ("rightBuild", "shell"))}},
+        "whatStandsInTheMouthsOpeningFromTheSeat": {"note": "mouth_parts.py (lead's B1460 (3)): the laugh from the seat with the head as the page held it, each px named by the head's part; asTheWeightsHaveIt is mouthLowerDown 0.2, at0.5 what the lead ruled into the merge. lowerRowAsAStrip: the lower teeth's px, width over the opening's width and height over the opening's height; F2's own read is mouth_parts.py --f2 on a copy",
+                                                    **{k: {t: {n: got(os.path.join(WORK, b, f"mouth_parts.{t}.{m}.json"), None) for n, m in (("asTheWeightsHaveIt", "-"), ("at0.5", "0.5"))} for t in ("film", "rough")} for k, b in (("leftBuild", "before"), ("rightBuild", "shell"))}},
+        "lidOnBallOnTheRightBuild": {t: NEW["tiers"][t]["laid"].get("lidOnBall") for t in ("film", "rough")},
         "headsOwnTestOnTheRightBuild": dict(tests, file="tests/faces.head.vince.test.ts")}
 os.makedirs(OUT, exist_ok=True)
 for t in ("film", "rough"):

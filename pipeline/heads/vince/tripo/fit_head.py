@@ -1036,7 +1036,7 @@ def lay(Hd, name):
     # evened over blink.evenPlaces places, kept within blink.shareWithin); times one number an eye, by which the
     # shape's two edges (the skin within blink.edgeWithinM of the opening's outline that the shape moves: upper down,
     # lower up) meet with blink.meetOverM to spare over the middle blink.middleShare of the opening's width.
-    BL = K["blink"]; blink_share = {}; blink_nd = {}; blink_edges = {}; rec["blink"] = {}
+    BL = K["blink"]; blink_share = {}; blink_nd = {}; blink_edges = {}; lower_run = {}; rec["blink"] = {}
     tri_skin_ = Hd["tri"][(part[Hd["tri"]] == 0).all(1)]
     for side, c, c0, ro0 in (("Left", balls_new[0], LL_C0[0], lines_first[0]), ("Right", balls_new[1], LL_C0[1], lines_first[1])):
         ix, d_ = Hd["tg"][Hd["names"].index("eyeBlink" + side)]
@@ -1060,6 +1060,7 @@ def lay(Hd, name):
         sh_ = np.clip(rx_ * one_, *BL["shareWithin"]); blink_share[side] = np.interp(Y[:, 0], xs, sh_); im_ = int(np.argmin(np.abs(xs - c[0])))
         nb_ = np.zeros((len(P), 3)); nb_[ix] = np.einsum("nij,nj->ni", Js[ix], d_) * blink_share[side][ix][:, None]
         blink_nd[side] = nb_; blink_edges[side] = (e_up_[np.argsort(Y[e_up_, 0])], e_lo_[np.argsort(Y[e_lo_, 0])], c)
+        lower_run[side] = lo_
         if os.environ.get("LAY_DUMP"):
             np.savez(os.environ["LAY_DUMP"] + "_blink_" + name + side + ".npz", xs=xs, hgt=hgt, trav=trav, sh=sh_, up=up_, lo=lo_, by=by, Y=Y, cand=cand, st=st, part=part, lid=lid)
         rec["blink"][side] = {"edgePointsUpperLower": edge_n, "atTheBallsMiddleOpeningMm": round(float(hgt[im_] * 1e3), 2), "openingBeforeTheLidLineMm": round(float(np.interp(c[0], xp_[o_], h0_[o_]) * 1e3), 2), "theShapeCarriedTheEdgesMm": round(float(trav[im_] * 1e3), 2),
@@ -1092,6 +1093,74 @@ def lay(Hd, name):
         rec["blink"][side]["largestHoleLeftWithBothAt1RoundByRoundMm"] = closing[side]
         if os.environ.get("LAY_DUMP"):
             np.savez(os.environ["LAY_DUMP"] + "_blinknd_" + name + side + ".npz", nb=blink_nd[side], Y=Y, tri=tri_skin_, c=blink_edges[side][2])
+    # The lower lid and the bag under it ride the ball as one piece (lead's B1442 (3) (b), restated in B1456 (3): in the
+    # smile and in the laugh the lower lid's edge stands no further off the ball than at rest by more than 0.5 mm at
+    # the middle and 1.0 mm at the most; the rest stays on his painted line and his surface, B1456 (1): no rest point
+    # moves here). MEASURED on the pair of a57983d3 (lid_ball.py, from straight in front of each eye, middle / most):
+    # film left 0.81 / 2.07 mm at rest, 2.18 / 4.27 in the smile, 2.90 / 5.71 at the laugh; rough left 0.72 / 1.93,
+    # 1.96 / 4.49, 3.86 / 6.31. The cause: the old head's shapes carry the skin under the lid up further than the
+    # lid's edge and forward, so skin that at rest lies under the edge and stands further off the ball climbs over the
+    # edge and is the edge that is seen (a shelf). Two trials that drew that skin back along z alone met the bar and
+    # turned triangles over (film's left eye at the laugh 62 -> 89), because the shelf pressed flat is inside out.
+    # Here, in every shape but lidOnBall.leaveShapes, the band (whole from overEdgeM[1] over the rest's lower edge
+    # down to wholeUnderM under it, none noneUnderM under it, beyondCornersM past the corners or overEdgeM[0] over
+    # the edge) moves as the edge itself moves at its place across the eye, turned round the ball's middle: the
+    # turn up is the middle of the edge points' own rise over their depth in front of the ball's middle (the skin
+    # from edgeBandM[0] over the edge to edgeBandM[1] under it that the blink does not carry down, in columns of
+    # edgeColumnM read columnHalfM to each side and evened over evenColumns), the turn across likewise from their move
+    # across. So each point keeps its distance from the ball's middle and its place under the edge. No ride may tear
+    # the mesh (B1069): where an edge whole without the ride would be torn by the head's rule with it, the end the
+    # ride moves more has its ride brought easeShare of the way to the other end's, easings times at most.
+    LB = K.get("lidOnBall"); ride_band = {}; ride_cols = {}
+    if LB:
+        rec["lidOnBall"] = {"shapes": {}}
+        for side in ("Left", "Right"):
+            v = lid_v[side]; lo_ = lower_run[side]; under = np.interp(Y[:, 0], lo_[:, 0], lo_[:, 1]) - Y[:, 1]; beyond = np.maximum(lo_[0, 0] - Y[:, 0], Y[:, 0] - lo_[-1, 0])
+            front = (part == 0) & (v[:, 2] > 0) & ~still_pts
+            band = np.where(front, (1 - ramp((under - LB["wholeUnderM"]) / (LB["noneUnderM"] - LB["wholeUnderM"]))) * (1 - ramp(beyond / LB["beyondCornersM"])) * ramp((under + LB["overEdgeM"][0]) / (LB["overEdgeM"][0] - LB["overEdgeM"][1])), 0.0)
+            if LB["cornerM"][name] > 0:                                # no ride at the opening's two corners, where the lower lid meets the held upper one
+                band = band * ramp(np.minimum(np.hypot(Y[:, 0] - lo_[0, 0], Y[:, 1] - lo_[0, 1]), np.hypot(Y[:, 0] - lo_[-1, 0], Y[:, 1] - lo_[-1, 1])) / LB["cornerM"][name])
+            em = front & (beyond <= 0) & (under > -LB["edgeBandM"][0]) & (under < LB["edgeBandM"][1]) & (lid_held["eyeSquint" + side] <= 0)
+            gx = np.arange(lo_[0, 0] - LB["beyondCornersM"], lo_[-1, 0] + LB["beyondCornersM"] + 1e-9, LB["edgeColumnM"])
+            ride_band[side] = band; ride_cols[side] = (gx, [np.where(em & (np.abs(Y[:, 0] - x_) < LB["columnHalfM"]))[0] for x_ in gx], np.where(band > 0)[0])
+            rec["lidOnBall"][side] = {"pointsInTheBand": int((band > 0.01).sum()), "ofThemWhole": int((band > 0.99).sum()), "edgePoints": int(em.sum()), "columnsWithEdgePoints": int(sum(len(k_) > 0 for k_ in ride_cols[side][1])), "ofColumns": len(gx)}
+
+    def lid_ride(nm_, full, old, count=False):                          # a shape's whole move -> the same with the band riding the ball
+        if not LB or nm_.startswith(tuple(LB["leaveShapes"])):
+            return full
+        new = full
+        for side in ("Left", "Right"):
+            gx, idx, bi = ride_cols[side]
+            if not len(bi) or np.abs(full[bi]).max() < 1e-7:
+                continue
+            v = lid_v[side]; th = np.full(len(gx), np.nan); ph = np.full(len(gx), np.nan)
+            for i_, k_ in enumerate(idx):
+                if len(k_):
+                    th[i_] = np.median(full[k_, 1] / v[k_, 2]); ph[i_] = np.median(full[k_, 0] / v[k_, 2])
+            ok_ = np.isfinite(th)
+            if not ok_.any():
+                continue
+            th = ndimage.gaussian_filter1d(np.interp(gx, gx[ok_], th[ok_]), LB["evenColumns"], mode="nearest"); ph = ndimage.gaussian_filter1d(np.interp(gx, gx[ok_], ph[ok_]), LB["evenColumns"], mode="nearest")
+            t = np.interp(Y[bi, 0], gx, th); p = np.interp(Y[bi, 0], gx, ph); vb = v[bi]
+            y1 = vb[:, 1] * np.cos(t) + vb[:, 2] * np.sin(t); z1 = -vb[:, 1] * np.sin(t) + vb[:, 2] * np.cos(t)
+            x2 = vb[:, 0] * np.cos(p) + z1 * np.sin(p); z2 = -vb[:, 0] * np.sin(p) + z1 * np.cos(p); b = ride_band[side][bi][:, None]
+            if new is full:
+                new = full.copy()
+            new[bi] = b * (np.c_[x2, y1, z2] - vb) + (1 - b) * full[bi]
+        if new is full:
+            return full
+        dl = new - full; dl0 = dl; touch = np.linalg.norm(dl, axis=1) > 0; ed = np.where((touch[eo[:, 0]] | touch[eo[:, 1]]) & ~still_pts[eo].any(1))[0]; e0, e1 = eo[ed, 0], eo[ed, 1]
+        lim_ = np.maximum(K["shapeTornOverM"], 2 * np.linalg.norm(old[e0] - old[e1], axis=1) + K["shapeTornOverOldM"]); keep_ = np.linalg.norm(full[e0] - full[e1], axis=1) <= lim_
+        e0, e1, lim_ = e0[keep_], e1[keep_], lim_[keep_]; rounds_ = 0
+        for _ in range(LB["easings"]):
+            cur = full + dl; bad_ = np.where(np.linalg.norm(cur[e0] - cur[e1], axis=1) > LB["tornSpare"] * lim_)[0]
+            if not len(bad_):
+                break
+            ea, eb = e0[bad_], e1[bad_]; big = np.linalg.norm(dl[ea], axis=1) >= np.linalg.norm(dl[eb], axis=1); hi_ = np.where(big, ea, eb); low_ = np.where(big, eb, ea)
+            tg_ = dl[hi_] + LB["easeShare"] * (dl[low_] - dl[hi_]); o_ = np.argsort(-np.linalg.norm(tg_, axis=1)); nw_ = dl.copy(); nw_[hi_[o_]] = tg_[o_]; dl = nw_; rounds_ += 1
+        if count:
+            rec["lidOnBall"]["shapes"][nm_] = {"pointsRidden": int(touch.sum()), "mostMm": round(float(np.linalg.norm(dl, axis=1).max() * 1e3), 2), "easedSoNoEdgeTears_points_rounds": [int((np.linalg.norm(dl - dl0, axis=1) > 1e-6).sum()), rounds_]}
+        return full + dl
     # The opening's shape in the laugh and the smile (lead's B1252 (2), B1350 (5), B1412 (8): by the sheets' measurer the
     # greatest height of the ball seen in any column across the eye is at most 1.15 of the height in the column through
     # the ball's middle). eyeSquint's own rise, which the lid's turn above follows, is largest toward the nose, so with
@@ -1116,6 +1185,8 @@ def lay(Hd, name):
                 full = lid_turned(nm_); full[ix] += nd * (1 - lid_held[nm_][ix])[:, None]
             else:
                 full[ix] = nd
+            if LB:
+                old = np.zeros((len(P), 3)); old[ix] = d_; full = lid_ride(nm_, full, old)
             full[still_pts] = 0.0
             return full
         cols_o = np.arange(-OS["halfWidthM"], OS["halfWidthM"] + 1e-9, OS["columnM"]); i0_o = int(np.argmin(np.abs(cols_o))); first_pose = next(iter(OS["poses"]))
@@ -1250,6 +1321,9 @@ def lay(Hd, name):
         if nm_ in lid_rise:
             full = lid_rise[nm_].copy(); full[ix] += nd * (1 - lid_held[nm_][ix])[:, None]; old = np.zeros((len(P), 3)); old[ix] = d_
             ix = np.where(np.linalg.norm(full, axis=1) > 0)[0]; nd = full[ix]; d_ = old[ix]
+        if LB:
+            full = np.zeros((len(P), 3)); full[ix] = nd; old = np.zeros((len(P), 3)); old[ix] = d_; full = lid_ride(nm_, full, old, True)
+            ix = np.union1d(ix, np.where(np.linalg.norm(full, axis=1) > 0)[0]); nd = full[ix]; d_ = old[ix]
         # torn: an edge of the head whose two ends part by over shapeTornOverM in this shape and by over twice what
         # the old head's parted by plus shapeTornOverOldM
         a_ = np.zeros((len(P), 3)); b_ = np.zeros((len(P), 3)); a_[ix] = d_; b_[ix] = np.where(still_pts[ix][:, None], 0.0, nd)
