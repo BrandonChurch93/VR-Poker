@@ -1247,7 +1247,7 @@ def put_ears(Hd, Y, out_kind, tg, name):
     # the rim: each of its points on the head's edge point it was cut to
     rim = np.where(z["weld"] >= 0)[0]; inner = np.where(z["weld"] < 0)[0]
     dw, iw = tree.query(to_m(z["weldPlaceHis"][rim])); assert dw.max() < 1e-5, "a rim point's head point is not where the piece says: %g m" % dw.max()
-    hp = skin[iw]; Y = Y.copy(); N_in = Hd["N"].copy(); keep_n_head = np.zeros(len(Y), dtype=bool)
+    hp = skin[iw]; Y = Y.copy(); N_in = Hd["N"].copy(); keep_n_head = Hd["keepN"].copy() if "keepN" in Hd else np.zeros(len(Y), dtype=bool)
     # weldToHis (the hair builder's second cut, B1248): such a rim point stands on Brandon's surface, and the head's
     # edge point under it, with every head point at that point's place, moves THERE (a rest point may always move
     # toward his surface, lead's B1185 (1)); the skin's points among them take the rim point's facing, his surface's,
@@ -1925,6 +1925,11 @@ for name, Hd in (("film", film), ("rough", rough)):
     # the sheet from the cut's edge to the crossing places lies near level or rises inward, and is seen from either
     # side as the head turns: its triangles are written wound both ways, on the same points
     Hd["twinned"] = _first[Hd["tri"]].any(1)
+    # and those points keep the column's own facing at their place (MEASURED on rough: the facing summed from the
+    # triangles about such a point came out pointing INTO the neck, 0.75 against the outward line, and the normal
+    # picture read against it drew a near black notch of 32 to 45 px over the rim from the seat at 3x)
+    Hd["N"] = Hd["N"].copy(); Hd["N"][_first] = col_N.reshape(-1, 3)[cKDTree(col_P.reshape(-1, 3)).query(Y[_first])[1]]
+    Hd["keepN"] = _first.copy()
     left_ = np.setdiff1d(np.where(capp_)[0], np.unique(Hd["tri"])); Y[left_] = col_P[-1].mean(0)   # the cap's own points, no triangle's now
     rec["column"] = {"pointsCarriedToTheNewColumn": int(len(on_col)), "movedMmMost": round(float(np.linalg.norm(Y[on_col] - was_, axis=1).max()) * 1e3, 2), "lowestYMm": round(float(Y[on_col][:, 1].min()) * 1e3, 2),
                      "capTrianglesTakenOut": int(cap_.sum()), "capPointsLeftWithNoTriangle": int(len(left_)), "columnTrianglesOfNoAreaTakenOut": int(flat_.sum()), "columnPointsOnTheCrossingPlaces": int(_first.sum()), "columnTrianglesWrittenWoundBothWays": int(Hd["twinned"].sum()), "columnTrianglesThroughTheCollarsWall": int(thru_.sum())}

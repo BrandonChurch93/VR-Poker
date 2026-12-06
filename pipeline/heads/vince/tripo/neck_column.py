@@ -146,6 +146,10 @@ def column(top_d, H, Kh, above, Ch, body, cfg, rows):
     side = np.sign((_unit(N) * rad3).sum(2)[:, dive].mean()) if dive.any() else 1.0
     N = _unit(N * side); bad = ~np.isfinite(N).all(2) | (np.linalg.norm(N, axis=2) < 0.5)
     N[bad] = rad3[bad]
+    # a crossing line's sheet from the cut's edge to its crossing place lies near level and would face down, a dark
+    # notch over the rim under the room's light from above: its two rows take the facing of the tube's top under them
+    k_ = min(int(cfg["crossFacingFromRow"]), rows - 1)
+    N[:k_, cross] = N[k_, cross][None]
     for _ in range(cfg["facingEvenings"]):
         N = _unit(N + 0.25 * (np.roll(N, 1, axis=1) + np.roll(N, -1, axis=1) + np.r_[N[:1], N[:-1]] + np.r_[N[1:], N[-1:]]))
     # colours: his skin's over the cut in the same sector, mirrored about the cut by the run

@@ -205,8 +205,16 @@ def read(dump, his=None, cam=None, mask=None):
     else:
         outp = und; hb = np.zeros(0)
     oc = column[outp]
+    # the same again with the top edge read at each such point's OWN angle (the sector's top is the highest of its
+    # SECTOR_DEG; a point over the rim at its own angle is not under the top edge)
+    own = np.zeros(len(outp), dtype=bool)
+    if len(outp):
+        yy = np.arange(Q[col["pts"], 1].max() + 0.001, Q[col["pts"], 1].max() - 0.03, -0.0001); dd = dr[~np.isfinite(hw)]
+        for i_, p_ in enumerate(outp):
+            h_ = np.isfinite(hits(np.c_[np.full(len(yy), mid[0]), yy, np.full(len(yy), mid[1])], np.repeat(dd[i_][None], len(yy), 0), Q, col["wall"]).min(1))
+            own[i_] = bool(h_.any()) and P[p_, 1] < yy[np.argmax(h_)]
     fin = lambda v: round(float(v.max()) * 1e3, 2) if len(v) and np.isfinite(v).any() else 0.0
-    out["outside"] = {"column": int(oc.sum()), "his": int((~oc).sum()),
+    out["outside"] = {"column": int(oc.sum()), "his": int((~oc).sum()), "columnUnderTheTopAtItsOwnAngle": int((oc & own).sum()), "hisUnderTheTopAtItsOwnAngle": int((~oc & own).sum()),
                       "columnFurthestMM": fin(hb[oc][np.isfinite(hb[oc])]), "hisFurthestMM": fin(hb[~oc][np.isfinite(hb[~oc])]),
                       "hisWithNoWallBehind": int((~np.isfinite(hb[~oc])).sum())}
     # through

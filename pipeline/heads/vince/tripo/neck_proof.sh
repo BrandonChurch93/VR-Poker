@@ -3,6 +3,8 @@
 # 30 degrees each way by the game's own bone turn (src/faces/body.ts applyBody: the neck's share 0.4), on film and on
 # rough: his file as it came | the pair before (built files of the commit given) | this commit's build; and the
 # counts of neck_read.py on each of the tiers' frames (the page's own world places, dumped with each picture).
+# And, for the lead's B1185 (6), the same counts and one sheet with the head pitched to the game's limits (up
+# pitchUpDeg, down pitchDownDeg of tripo.json neckProof; src/faces/body.ts headMaxDegrees).
 #   bash pipeline/heads/vince/tripo/neck_proof.sh <his file, outside the tree> <scratch worktree of the game> <the commit whose built pair stands before> [the folder of the hair builder's ear pieces, outside the tree]
 # Commit the code first: the records name the commit and its count of changes. The tiers are built here from this
 # commit. Two pages at a time at most, no Blender. His file never enters the tree.
@@ -20,7 +22,8 @@ for t in film rough; do git show "$BEFORE:$BUILT/vince-head.$t.glb" > "$WORK/bef
 FACES="$(python3 -c "
 import json
 N = json.load(open('$HERE/tripo.json'))['neckProof']; g = lambda y: {'shapes': {}, 'gameTurn': {'yawDeg': y, 'pitchDeg': 0, 'neckShare': N['neckShare']}, 'dump': True}
-print(json.dumps({'rest': {'shapes': {}, 'dump': True}, 'toHisLeft': g(N['turnDeg']), 'toHisRight': g(-N['turnDeg'])}))")"
+p = lambda a: {'shapes': {}, 'gameTurn': {'yawDeg': 0, 'pitchDeg': a, 'neckShare': N['neckShare']}, 'dump': True}
+print(json.dumps({'rest': {'shapes': {}, 'dump': True}, 'toHisLeft': g(N['turnDeg']), 'toHisRight': g(-N['turnDeg']), 'chinUp': p(-N['pitchUpDeg']), 'chinDown': p(N['pitchDownDeg'])}))")"
 FRAME="$(python3 -c "
 import json; F = json.load(open('$HERE/tripo.json'))['frame']; s = F['metresAUnit']
 print(','.join(repr(x) for x in (s, F['middleX'], F['eyeLineY'], F['irisFrontZ'] - F['eyeballRadiusM'] / s)))")"
@@ -46,7 +49,7 @@ json.dump({"scratchWorktreeCommit": git("rev-parse", "HEAD"), "scratchWorktreeCh
            "placeM": [0, 1.2, 0.9], "aimM": [-0.83, 1.285, 0.0], "fovDeg": 16.67}, open(out, "w"), indent=1)
 P
 python3 $HERE/rest_far.py "$SRC" "$WORK/shell/vince-head.film.glb" "$WORK/shell/vince-head.rough.glb" "$WORK/far.json" "$WORK/cache" > "$WORK/far.log"
-for w in before now; do for t in film rough; do for f in rest toHisLeft toHisRight; do
+for w in before now; do for t in film rough; do for f in rest toHisLeft toHisRight chinUp chinDown; do
   python3 -W ignore $HERE/neck_read.py "$WORK/neck/$w/$t/$t.$f.seat3x.dump.json" --his "$WORK/cache/his.npz" --cam 0,1.2,0.9 -0.83,1.285,0.0 16.67 960 --mask "$WORK/neck/$w/$t/$t.$f.mask.png" > "$WORK/neck/$w/$t/$t.$f.read.json"
 done; done; done
 python3 $HERE/neck_sheet.py "$WORK" "$OUT" "$BEFORE"
