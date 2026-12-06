@@ -13,11 +13,14 @@
 //     the skin puts them on this frame;
 //   - the words' watch: on the film tier the group "ui.watch" (src/ui/watch3d.ts); on the rough tier the vertices of
 //     the one lit batch "ui.words.rough.lit" (src/ui/roughbatch.ts) that stand within NEAR_MM of the place the
-//     words' code puts its watch (the wrist's pose and WATCH_LOCAL_POS, read here from src/ui/watch3d.ts as text);
+//     words' code puts its watch: the wrist's pose and WATCH_LOCAL_POS, read from src/ui/watch3d.ts as text, where
+//     that file still has it; where it seats its case at watchSeat(wrist) instead (src/hands/watch-seat.ts), that
+//     seat for the raised wrist, worked out by the game's own code (tsx) and turned into the wrist's frame;
 //   - anything else in the scene whose name says watch.
 // Two pictures: the player's own view, and the same eye with a third of the field aimed at the wrist.
 // A proof is made from a clean commit: the tool refuses a tree with changes unless --trial 1 is given.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { join, resolve } from "node:path";
 import { args, openPage, pngOf, record } from "../../../../tools/lib/page.mjs";
@@ -40,8 +43,20 @@ mkdirSync(out, { recursive: true });
 
 const text = readFileSync(join(root, "src/ui/watch3d.ts"), "utf8");
 const m = /WATCH_LOCAL_POS = new THREE\.Vector3\(([-\d.e]+),\s*([-\d.e]+),\s*([-\d.e]+)\)/.exec(text);
-if (!m) throw new Error("watch_count: src/ui/watch3d.ts no longer gives WATCH_LOCAL_POS as three numbers");
-const wordsAt = [Number(m[1]), Number(m[2]), Number(m[3])];
+const bySeat = !m && /watchSeat\(/.test(text);
+if (!m && !bySeat) throw new Error("watch_count: src/ui/watch3d.ts gives neither WATCH_LOCAL_POS as three numbers nor a seat by watchSeat()");
+/** Where the words' code puts its watch, in the left wrist's own frame, metres. */
+const wordsAtOf = (wrist) => {
+  if (m) return [Number(m[1]), Number(m[2]), Number(m[3])];
+  const file = join(mkdtempSync(join(tmpdir(), "watch_count_")), "seat.mts");
+  writeFileSync(file, `const { watchSeat } = await import(${JSON.stringify(join(root, "src/hands/watch-seat.ts"))});
+const { rot, sub, qConj } = await import(${JSON.stringify(join(root, "src/hands/math.ts"))});
+const w = JSON.parse(process.env.WATCH_COUNT_WRIST); const s = watchSeat(w);
+console.log(JSON.stringify(rot(qConj(w.q), sub(s.p, w.p))));
+`);
+  const said = execFileSync("npx", ["tsx", file], { cwd: root, encoding: "utf8", env: { ...process.env, WATCH_COUNT_WRIST: JSON.stringify({ p: wrist.p, q: wrist.q }) } });
+  return JSON.parse(said.trim().split("\n").pop());
+};
 
 const size = { width: 1360, height: 765 };
 const { page, close } = await openPage({ ...size, tier, query: { mode: "live", preset } });
@@ -69,6 +84,7 @@ try {
     const w = v.state();
     return { took, ticks, tick: w.tick, watchUp: w.ui.watchUp, helpOpen: w.ui.helpOpen, wrist: w.hands.left.wrist, head: w.head ?? null };
   });
+  const wordsAt = wordsAtOf(raised.wrist);
   const eyes = await page.evaluate(() => window.vrPoker.still("eyes"));
   writeFileSync(join(out, `watch_raised_eyes_${tier}.png`), pngOf(eyes));
 
@@ -169,6 +185,7 @@ try {
     size,
     how: "live play, mouse hands, the key W; the frame drawn by the page; nothing hidden or moved",
     raised,
+    wordsWatchPlacedBy: bySeat ? "watchSeat(wrist), src/hands/watch-seat.ts" : "WATCH_LOCAL_POS, src/ui/watch3d.ts",
     wordsWatchLocalPosM: wordsAt,
     wordsWatchLocalPosMm: wordsAt.map((n) => n * 1000),
     eyeOfTheCloseFrame: close3.place,
