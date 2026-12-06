@@ -935,8 +935,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               if (progress <= totalSteps) {
                 const frac = totalSteps > 0 ? progress / totalSteps : 1;
                 const fromStep = goBack ? prev.step : startFrom;
-                const carriedStep =
-                  totalSteps < dist
+                // B1264 (5): when pacing a backward cut-sip carry across `cRow.out`, land on `cRow.out`
+                // on the penultimate tick before stepping to `cRow.out - 1`, so the cigar never skips
+                // over the mouth-contact handoff step (`holds.L` is stationary on the coaster there).
+                const landOnCigarOut =
+                  totalSteps < dist && goBack && cValid && endStep === cRow!.out - 1 && totalSteps >= 2;
+                const carriedStep = landOnCigarOut
+                  ? progress < totalSteps
+                    ? arcStepBetween(prev.name, fromStep, cRow!.out, progress / (totalSteps - 1), safeWorld)
+                    : endStep
+                  : totalSteps < dist
                     ? arcStepBetween(prev.name, fromStep, endStep, frac, safeWorld)
                     : goBack
                       ? prev.step - progress

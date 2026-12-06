@@ -305,10 +305,12 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
               assertPbrMaterialBounds(m, `BuiltSal.raw(${tier}).${mesh.name}/${m.name}`);
             }
           });
-          // Film: 10 body + 9 head = 19 meshes, 16 materials.
-          // Rough (B373): 2 merged body skinned meshes (sal_jacket + sal_body) + 9 head = 11 meshes, 9 materials.
-          expect(rawMeshCount).toBe(tier === "rough" ? 11 : 19);
-          expect(rawMats.size).toBe(tier === "rough" ? 9 : 16);
+          // Film (B1264 (3)): 10 body + 7 head = 17 meshes, 15 materials — Brandon's head paints sclera and iris
+          // onto a single clay_eye.001 primitive per eyeball (removing the 2 clay_iris.001 primitives of eyeball_L/R).
+          // Rough (B373 + B1264 (3)): 2 merged body (sal_jacket + sal_body) + 5 head (head, cigar, cigar_3, eyeball_L,
+          // eyeball_R) = 7 meshes, 6 materials (sclera+iris merged to clay_eye_atlas; non-ember cigar merged to clay_cigar_atlas).
+          expect(rawMeshCount).toBe(tier === "rough" ? 7 : 17);
+          expect(rawMats.size).toBe(tier === "rough" ? 6 : 15);
 
           // 2. Apply wearWorld and re-audit every material
           const wear = wearWorld(man.root, tier);
@@ -331,7 +333,7 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
               assertPbrMaterialBounds(m, `BuiltSal.worn(${tier}).${mesh.name}/${m.name}`);
             }
           });
-          expect(wornMats.size).toBe(tier === "rough" ? 9 : 16);
+          expect(wornMats.size).toBe(tier === "rough" ? 6 : 15);
 
           // 3. Stand-in buildMan()
           const standInRoot = new THREE.Group();
@@ -521,8 +523,9 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
           seatSal(man, config);
           const world = emptyWorld(config, 2);
 
-          // 1. At rest (film: 18 non-ember meshes; rough B373: 10 non-ember meshes + 1 ember mesh carrying file base emissiveStrength 2.4)
-          const expectedNonEmissive = tier === "rough" ? 10 : 18;
+          // 1. At rest (film B1264 (3): 16 non-ember meshes — 17 total minus 1 clay_ember.001 after removing the 2
+          //    clay_iris.001 eyeball primitives; rough B373 + B1264 (3): 6 non-ember meshes + 1 clay_ember mesh)
+          const expectedNonEmissive = tier === "rough" ? 6 : 16;
           man.drawAt(world, 0, { play: { name: HOME_PERFORMANCE, step: 0 } });
           const restAudit = assertNonEmissiveDiscipline(man, `BuiltSal.rest(${tier})`);
           expect(restAudit.nonEmissiveMeshes).toBe(expectedNonEmissive);
