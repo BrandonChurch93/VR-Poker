@@ -45,13 +45,48 @@ ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_
 ap.add_argument('--own', type=int, required=True); ap.add_argument('--laid', default=''); ap.add_argument('--box', required=True); ap.add_argument('--marks', default='')
 ap.add_argument('--off', type=float, default=0.3); ap.add_argument('--on', type=float, default=0.5); ap.add_argument('--most', type=float, default=3.5); ap.add_argument('--cos', type=float, default=0.5)
 ap.add_argument('--chord', type=float, default=0.4); ap.add_argument('--least', type=float, default=1.2); ap.add_argument('--rounds', type=int, default=3); ap.add_argument('--points', type=int, default=300)
-ap.add_argument('--laid-edge', type=float, default=0.0); ap.add_argument('--keep-picture', action='store_true'); ap.add_argument('--both-sides', action='store_true')
+ap.add_argument('--relax', type=int, default=0); ap.add_argument('--lam', type=float, default=0.5); ap.add_argument('--cap', type=float, default=2.5); ap.add_argument('--flips', type=int, default=0)
+ap.add_argument('--paint', action='store_true'); ap.add_argument('--laid-edge', type=float, default=0.0); ap.add_argument('--keep-picture', action='store_true'); ap.add_argument('--both-sides', action='store_true')
 a = ap.parse_args()
 box = np.array([float(v) for v in a.box.split(',')])
 lin_ = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 
 Ph = np.load(a.src + '/src_P.npy').astype(np.float64); Nh = np.load(a.src + '/src_N.npy').astype(np.float64); kp = np.load(a.src + '/src_kp.npy'); col = np.load(a.src + '/src_col.npy')
 fk = np.isin(kp, [1, 3, 4, 6]) & (np.c_[np.abs(Ph[:, 0]) if a.both_sides else Ph[:, 0], Ph[:, 1:]] >= box[:3] - 12).all(1) & (np.c_[np.abs(Ph[:, 0]) if a.both_sides else Ph[:, 0], Ph[:, 1:]] <= box[3:] + 12).all(1); Ph = Ph[fk]; Nh = Nh[fk]; col = col[fk][:, :3].astype(np.float64) / 255.0; tree = cKDTree(Ph)
+_re = -np.ones(len(fk), np.int64); _re[fk] = np.arange(int(fk.sum())); Th = _re[np.load(a.src + '/src_T.npy')]; Th = Th[(Th >= 0).all(1)]; del _re
+_o = np.argsort(Th.ravel(), kind='stable'); _v = Th.ravel()[_o]; _rank = np.arange(len(_v)) - np.searchsorted(_v, np.arange(len(Ph)))[_v]; MV = 14; inc = -np.ones((len(Ph), MV), np.int64); _k = _rank < MV; inc[_v[_k], _rank[_k]] = (_o // 3)[_k]
+UVh = np.load(a.src + '/src_UV.npy').astype(np.float64)[fk]; _hp = [None]
+def his_picture(uv):
+    if _hp[0] is None: _hp[0] = np.asarray(Image.open(a.src + '/src_colour.jpg').convert('RGB'), np.float64) / 255.0
+    pic = _hp[0]; H_, W_ = pic.shape[:2]; x = np.clip(uv[:, 0] * W_ - 0.5, 0, W_ - 1.001); y = np.clip(uv[:, 1] * H_ - 0.5, 0, H_ - 1.001); x0 = x.astype(int); y0 = y.astype(int); fx = (x - x0)[:, None]; fy = (y - y0)[:, None]
+    return (pic[y0, x0] * (1 - fx) + pic[y0, x0 + 1] * fx) * (1 - fy) + (pic[y0 + 1, x0] * (1 - fx) + pic[y0 + 1, x0 + 1] * fx) * fy
+
+def _cpt(p, A, Bq, Cq):
+    """the nearest place on each triangle A Bq Cq to p, and its three weights (Ericson's regions, whole arrays at once)"""
+    ab = Bq - A; ac = Cq - A; ap_ = p - A; d1 = (ab * ap_).sum(-1); d2 = (ac * ap_).sum(-1); bp = p - Bq; d3 = (ab * bp).sum(-1); d4 = (ac * bp).sum(-1); cq = p - Cq; d5 = (ab * cq).sum(-1); d6 = (ac * cq).sum(-1)
+    va = d3 * d6 - d5 * d4; vb = d5 * d2 - d1 * d6; vc = d1 * d4 - d3 * d2; den = va + vb + vc; den = np.where(np.abs(den) < 1e-30, 1e-30, den); v = vb / den; w = vc / den
+    bary = np.stack([1 - v - w, v, w], -1); z = np.zeros_like(d1); o = np.ones_like(d1); nz = lambda x: np.where(x == 0, 1.0, x)
+    def put(mask, x, y, zz): bary[mask] = np.stack([x, y, zz], -1)[mask]
+    t = (d4 - d3) / nz((d4 - d3) + (d5 - d6)); put((va <= 0) & ((d4 - d3) >= 0) & ((d5 - d6) >= 0), z, 1 - t, t)
+    t = d2 / nz(d2 - d6); put((vb <= 0) & (d2 >= 0) & (d6 <= 0), 1 - t, z, t)
+    put((d6 >= 0) & (d5 <= d6), z, z, o)
+    t = d1 / nz(d1 - d3); put((vc <= 0) & (d1 >= 0) & (d3 <= 0), 1 - t, t, z)
+    put((d3 >= 0) & (d4 <= d3), z, o, z); put((d1 <= 0) & (d2 <= 0), o, z, z)
+    bary = np.clip(bary, 0, 1); bary /= bary.sum(-1, keepdims=True)
+    return bary[..., 0:1] * A + bary[..., 1:2] * Bq + bary[..., 2:3] * Cq, bary
+
+def closest(Q, k=5, picture=False):
+    """the nearest place on his surface to each row of Q: place, his normal there, distance, his paint there (0..1; from his points' paint,
+    or with picture=True read from his colour picture through his own unwrapping, two texels by two)"""
+    Q = np.atleast_2d(np.asarray(Q, np.float64))
+    if not len(Q): return np.zeros((0, 3)), np.zeros((0, 3)), np.zeros(0), np.zeros((0, 3))
+    out = [[], [], [], []]
+    for s_ in range(0, len(Q), 4000):
+        q = Q[s_:s_ + 4000]; _, vi = tree.query(q, k=k); cand = inc[vi].reshape(len(q), -1); ok = cand >= 0; tri = Th[np.where(ok, cand, 0)]
+        cp, bary = _cpt(q[:, None, :], Ph[tri[..., 0]], Ph[tri[..., 1]], Ph[tri[..., 2]]); dd = ((cp - q[:, None, :]) ** 2).sum(-1); dd[~ok] = 1e30; j = dd.argmin(1); r_ = np.arange(len(q))
+        tr = tri[r_, j]; w = bary[r_, j]; n = (Nh[tr] * w[..., None]).sum(1); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+        out[0].append(cp[r_, j]); out[1].append(n); out[2].append(np.sqrt(dd[r_, j])); out[3].append(his_picture((UVh[tr] * w[..., None]).sum(1)) if picture else (col[tr] * w[..., None]).sum(1))
+    return [np.concatenate(o_) for o_ in out]
 
 J, B = glbedit.load(a.glb); m = glbedit.read(J, B, 'head')
 P = np.asarray(m['P'], np.float64) * 1000.0; N = np.asarray(m['N'], np.float64).copy(); T = np.asarray(m['T']).reshape(-1, 3).astype(np.int64).copy(); UV = np.asarray(m['UV'], np.float64).copy()
@@ -64,9 +99,67 @@ def inbox(X):
 
 # 1. LAY
 skin_p = np.zeros(len(P), bool); skin_p[T[kind > 0].ravel()] = True
-d, i = tree.query(P); sd = ((P - Ph[i]) * Nh[i]).sum(1)
+cd_ = np.nonzero(inbox(P) & skin_p)[0]; cp_, n_, dc_, _ = closest(P[cd_]); d = np.full(len(P), 1e9); d[cd_] = dc_; sd = np.zeros(len(P)); sd[cd_] = ((P[cd_] - cp_) * n_).sum(1)
 mv = inbox(P) & skin_p & (sd > a.off) & (d <= a.most); far = inbox(P) & skin_p & (sd > a.off) & (d > a.most); lay_d = d[mv].copy()
-P[mv] = Ph[i[mv]]; laid_pts = np.nonzero(mv)[0]; his_n = np.zeros(len(P), bool); his_n[mv] = True
+P[mv] = closest(P[mv])[0]; laid_pts = np.nonzero(mv)[0]; his_n = np.zeros(len(P), bool); his_n[mv] = True; went = mv.copy()        # went: the point stands elsewhere than it did
+
+def weld(P):
+    _, w = np.unique(np.round(P * 1000).astype(np.int64), axis=0, return_inverse=True); return w.ravel()
+
+def relax(rounds):
+    """1b/2b. RELAX: every free point of the skin in the box goes --lam of the way to the mean of the points it shares an edge with and back
+    onto his surface, --relax times, and no farther than --cap mm from where it stood. Free: all of its triangles are skin with three points
+    in the box, it lies on his surface, and it is no rim of the skin. Points at one place move as one. Returns the moves in mm."""
+    global P
+    if rounds <= 0: return np.zeros(0)
+    w = weld(P); nw = int(w.max()) + 1; sk = kind > 0; Tw = w[T]; ibp = inbox(P); skp = np.zeros(len(P), bool); skp[T[sk].ravel()] = True
+    fixed = np.zeros(nw, bool); fixed[w[~(ibp & skp)]] = True; fixed[Tw[sk & ~ibp[T].all(1)].ravel()] = True; fixed[Tw[~sk].ravel()] = True
+    E = np.sort(np.concatenate([Tw[sk][:, [0, 1]], Tw[sk][:, [1, 2]], Tw[sk][:, [2, 0]]]), 1); E = E[E[:, 0] != E[:, 1]]; eu, ec = np.unique(E, axis=0, return_counts=True)
+    fixed[eu[ec != 2].ravel()] = True
+    Pw = np.zeros((nw, 3)); Pw[w] = P; fr = np.nonzero(~fixed)[0]; fr = fr[np.isin(fr, eu.ravel())]
+    if not len(fr): return np.zeros(0)
+    fr = fr[closest(Pw[fr])[2] <= a.on]; start = Pw.copy(); cnt = np.bincount(eu.ravel(), minlength=nw).astype(np.float64)
+    for _ in range(rounds):
+        s_ = np.zeros((nw, 3)); np.add.at(s_, eu[:, 0], Pw[eu[:, 1]]); np.add.at(s_, eu[:, 1], Pw[eu[:, 0]])
+        new = Pw[fr] + a.lam * (s_[fr] / cnt[fr, None] - Pw[fr]); new = closest(new)[0]; keep = np.linalg.norm(new - start[fr], axis=1) <= a.cap; Pw[fr[keep]] = new[keep]
+    mvd = np.isin(w, fr); P[mvd] = Pw[w[mvd]]; his_n[mvd] = True; went[mvd] = True
+    return np.linalg.norm(Pw[fr] - start[fr], axis=1)
+
+def flips(passes):
+    """2c. FLIP: two skin triangles in the box that share an edge (the same two point rows) change it for the other diagonal of their
+    four points when the worse of the two then faces his surface more squarely and is less of a sliver (score: the face's cosine to his
+    normal at its middle plus half its shape, 1 for an even triangle, 0 for a line), and the new edge's middle stands no farther off his
+    surface than the old one's or --chord. The two rows stay where they are. Returns the count."""
+    global T
+    done = 0
+    for _ in range(passes):
+        sel = np.nonzero((kind > 0) & inbox(P)[T].all(1))[0]
+        if not len(sel): break
+        def score(tri):
+            A, B_, C_ = P[tri[:, 0]], P[tri[:, 1]], P[tri[:, 2]]; fn = np.cross(B_ - A, C_ - A); ar2 = np.linalg.norm(fn, axis=1); _, n, _, _ = closest((A + B_ + C_) / 3)
+            sh = 2 * np.sqrt(3) * ar2 / np.maximum(((B_ - A) ** 2).sum(1) + ((C_ - B_) ** 2).sum(1) + ((A - C_) ** 2).sum(1), 1e-12)
+            return np.where(ar2 > 2e-4, (fn * n).sum(1) / np.maximum(ar2, 1e-12), -1.0) + 0.5 * sh
+        # directed edges of the chosen triangles: (i, j) -> triangle, the corner opposite
+        Ts = T[sel]; di = np.concatenate([Ts[:, 0], Ts[:, 1], Ts[:, 2]]); dj = np.concatenate([Ts[:, 1], Ts[:, 2], Ts[:, 0]]); dk = np.concatenate([Ts[:, 2], Ts[:, 0], Ts[:, 1]]); dt = np.tile(sel, 3)
+        n_ = len(P); key = di * n_ + dj; rkey = dj * n_ + di; o = np.argsort(key); ks = key[o]; uq, c_ = np.unique(ks, return_counts=True); one = set(uq[c_ == 1].tolist())
+        pos = np.searchsorted(ks, rkey); pos = np.clip(pos, 0, len(ks) - 1); has = (ks[pos] == rkey) & (di < dj) & np.array([int(k_) in one for k_ in key]) & np.array([int(k_) in one for k_ in rkey])
+        e = np.nonzero(has)[0]
+        if not len(e): break
+        t1 = dt[e]; t2 = dt[o[pos[e]]]; i_, j_, k_, l_ = di[e], dj[e], dk[e], dk[o[pos[e]]]; same = (kind[t1] == kind[t2]) & (k_ != l_)
+        allk = set(np.unique(np.concatenate([np.minimum(T[:, x], T[:, y]) * n_ + np.maximum(T[:, x], T[:, y]) for x, y in ((0, 1), (1, 2), (2, 0))])).tolist()); same &= np.array([int(min(x, y) * n_ + max(x, y)) not in allk for x, y in zip(k_, l_)])
+        e, t1, t2, i_, j_, k_, l_ = [x[same] for x in (e, t1, t2, i_, j_, k_, l_)]
+        if not len(e): break
+        n1 = np.c_[i_, l_, k_]; n2 = np.c_[l_, j_, k_]; old = np.minimum(score(T[t1]), score(T[t2])); new = np.minimum(score(n1), score(n2))
+        dm_old = closest(0.5 * (P[i_] + P[j_]))[2]; dm_new = closest(0.5 * (P[k_] + P[l_]))[2]; good = (new > old + 0.05) & (dm_new <= np.maximum(dm_old, a.chord) + 0.05)
+        used = np.zeros(len(T), bool); took = 0
+        for q in np.argsort(-(new - old)):
+            if not good[q] or used[t1[q]] or used[t2[q]]: continue
+            used[t1[q]] = used[t2[q]] = True; T[t1[q]] = n1[q]; T[t2[q]] = n2[q]; took += 1
+        done += took
+        if not took: break
+    return done
+
+rel1 = relax(a.relax)
 
 # 2. SPLIT
 rounds = []; budget = a.points
@@ -76,7 +169,7 @@ for r in range(a.rounds):
     E = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); ek = np.sort(w[E], 1); key = ek[:, 0] * nw + ek[:, 1]; et = np.tile(np.arange(len(T)), 3)
     sk = kind[et] > 0; ib = inbox(P[E[:, 0]]) & inbox(P[E[:, 1]]); mid = 0.5 * (P[E[:, 0]] + P[E[:, 1]]); ln = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1)
     cand = sk & ib & (ln > a.least); ku, first = np.unique(key[cand], return_index=True); ci = np.nonzero(cand)[0][first]
-    dm, _ = tree.query(mid[ci]); want = dm > a.chord
+    dm = closest(mid[ci])[2]; want = dm > a.chord
     if a.laid_edge > 0:
         laid_key = np.unique(key[cand & (kind[et] == 2)]); want |= np.isin(ku, laid_key) & (ln[ci] > a.laid_edge)
     o = np.argsort(-dm); o = o[want[o]]
@@ -94,9 +187,9 @@ for r in range(a.rounds):
     def midpoint(ia, ib):
         k_ = (min(ia, ib), max(ia, ib))
         if k_ not in newi:
-            p_ = 0.5 * (P[ia] + P[ib]); dq, iq = tree.query(p_)
-            if dq <= a.most + 2.0: p_ = Ph[iq]
-            newi[k_] = len(P) + len(addP); addP.append(p_); addN.append(Nh[iq]); addUV.append(0.5 * (UV[ia] + UV[ib])); addC.append(0.5 * (C[ia] + C[ib])); addS.append(0.5 * (S[:, ia] + S[:, ib]))
+            p_ = 0.5 * (P[ia] + P[ib]); cq_, nq_, dq_, _ = closest(p_)
+            if dq_[0] <= a.most + 2.0: p_ = cq_[0]
+            newi[k_] = len(P) + len(addP); addP.append(p_); addN.append(nq_[0]); addUV.append(0.5 * (UV[ia] + UV[ib])); addC.append(0.5 * (C[ia] + C[ib])); addS.append(0.5 * (S[:, ia] + S[:, ib]))
             if part is not None: addPart.append(part[ia])
         return newi[k_]
     out_t, out_k, out_o = [], [], []; cut = 0; cut_other = 0
@@ -115,16 +208,21 @@ for r in range(a.rounds):
     T = np.array([c_ for g in out_t for c_ in g], np.int64); kind = np.array([c_ for g in out_k for c_ in g], np.int8); orig = np.array([c_ for g in out_o for c_ in g])
     k_new = len(addP); P = np.r_[P, np.array(addP)]; N = np.r_[N, np.array(addN)]; UV = np.r_[UV, np.array(addUV)]; C = np.r_[C, np.array(addC)]; S = np.concatenate([S, np.array(addS).transpose(1, 0, 2)], 1)
     if part is not None: part = np.r_[part, np.array(addPart)]
-    his_n = np.r_[his_n, np.ones(k_new, bool)]; budget -= k_new
+    his_n = np.r_[his_n, np.ones(k_new, bool)]; went = np.r_[went, np.ones(k_new, bool)]; budget -= k_new
     rounds.append(dict(edgesOverTheChord=int(want.sum()), edgesSplit=int(len(take)), newPoints=k_new, trianglesCut=cut, ofThemNotSkin=cut_other, farthestMiddleMm=round(float(dm[want].max()), 3) if want.any() else 0.0))
+
+rel2 = relax(a.relax); flipped = flips(a.flips)
+# 2d. a skin triangle in the box with two corners at one place has no area and goes (its row goes with it)
+w_ = weld(P); gone = (kind > 0) & inbox(P)[T].all(1) & ((w_[T[:, 0]] == w_[T[:, 1]]) | (w_[T[:, 1]] == w_[T[:, 2]]) | (w_[T[:, 0]] == w_[T[:, 2]]))
+T = T[~gone]; kind = kind[~gone]; orig = orig[~gone]
 
 # 3. NORMALS
 skin_t = kind > 0; skin_p = np.zeros(len(P), bool); skin_p[T[skin_t].ravel()] = True; laid_p = np.zeros(len(P), bool); laid_p[T[kind == 2].ravel()] = True
 ib = inbox(P); allin = ib[T].all(1); edge_ring = np.zeros(len(P), bool); edge_ring[T[skin_t & ~allin].ravel()] = True
-d2, i2 = tree.query(P); on = d2 <= a.on; cos0 = (N * Nh[i2]).sum(1)
+_, nA, d2, colA = closest(P); on = d2 <= a.on; cos0 = (N * nA).sum(1)
 inner = ib & skin_p & ~edge_ring & on
 his_n = (his_n & on) | inner | (ib & laid_p & on) | (ib & skin_p & edge_ring & on & (cos0 < a.cos))
-against_before = int((his_n[:n0] & (cos0[:n0] < 0)).sum()); N[his_n] = Nh[i2[his_n]]
+against_before = int((his_n[:n0] & (cos0[:n0] < 0)).sum()); N[his_n] = nA[his_n]
 
 # 4. THE LAID SKIN'S COLOUR
 mat = J['materials'][[p_ for me in J['meshes'] if me['name'] == 'head' for p_ in me['primitives']][0]['material']]
@@ -134,11 +232,40 @@ _, cim = image_of(mat['pbrMetallicRoughness']['baseColorTexture']); pic = np.asa
 lp = np.nonzero(laid_p & ib & on)[0]
 if len(lp):
     tx = lin_(pic[np.clip((UV[lp, 1] * pic.shape[0]).astype(int), 0, pic.shape[0] - 1), np.clip((UV[lp, 0] * pic.shape[1]).astype(int), 0, pic.shape[1] - 1)])
-    C[lp, :3] = np.clip(lin_(col[i2[lp]]) / np.maximum(tx, 1e-6), 0.0, 1.0)
+    C[lp, :3] = np.clip(lin_(colA[lp]) / np.maximum(tx, 1e-6), 0.0, 1.0)
+
+# 4b. THE OWN SKIN'S PAINT. A point that went elsewhere took its texels with it; every texel of an own triangle with such a point is read again
+# from his colour picture at the nearest place on his surface to the texel's place on the triangle (over the points' own colour).
+def texels_of(t, W_, H_):
+    q = UV[T[t]] * [W_, H_] - 0.5; x0_, y0_ = np.floor(q.min(0) - 1).astype(int); x1_, y1_ = np.ceil(q.max(0) + 1).astype(int); x0_, y0_, x1_, y1_ = max(x0_, 0), max(y0_, 0), min(x1_, W_ - 1), min(y1_, H_ - 1)
+    if x1_ < x0_ or y1_ < y0_: return np.zeros((0, 2), int), np.zeros((0, 3))
+    gx, gy = np.meshgrid(np.arange(x0_, x1_ + 1), np.arange(y0_, y1_ + 1)); g = np.c_[gx.ravel(), gy.ravel()].astype(np.float64)
+    dist = np.full(len(g), 1e9); inside = np.ones(len(g), bool); ar = (q[1, 0] - q[0, 0]) * (q[2, 1] - q[0, 1]) - (q[1, 1] - q[0, 1]) * (q[2, 0] - q[0, 0]); sg = 1.0 if ar >= 0 else -1.0
+    for e in range(3):
+        p0, p1 = q[e], q[(e + 1) % 3]; ev = p1 - p0; L2 = max(float(ev @ ev), 1e-12); u_ = np.clip(((g - p0) @ ev) / L2, 0, 1); dist = np.minimum(dist, np.linalg.norm(g - (p0 + u_[:, None] * ev), axis=1))
+        inside &= sg * (ev[0] * (g[:, 1] - p0[1]) - ev[1] * (g[:, 0] - p0[0])) >= 0
+    hit = inside | (dist <= 0.71); g = g[hit]
+    if abs(ar) < 1e-9 or not len(g): return np.zeros((0, 2), int), np.zeros((0, 3))
+    w1 = ((g[:, 0] - q[0, 0]) * (q[2, 1] - q[0, 1]) - (g[:, 1] - q[0, 1]) * (q[2, 0] - q[0, 0])) / ar; w2 = ((q[1, 0] - q[0, 0]) * (g[:, 1] - q[0, 1]) - (q[1, 1] - q[0, 1]) * (g[:, 0] - q[0, 0])) / ar
+    bw = np.clip(np.c_[1 - w1 - w2, w1, w2], 0, 1); bw /= bw.sum(1, keepdims=True); return g.astype(int), bw
+paint_t = np.nonzero((kind == 1) & went[T].any(1) & on[T].all(1))[0] if a.paint else np.zeros(0, int); paint_n = 0; paint_blob = None; paint_d = np.zeros(0)
+if len(paint_t):
+    cbv, cim0 = image_of(mat['pbrMetallicRoughness']['baseColorTexture']); cfmt = cim0.format; cpx = np.array(cim0.convert('RGB')); H_, W_ = cpx.shape[:2]; seen_ = np.zeros((H_, W_), bool); diffs = []
+    for t in paint_t:
+        g, bw = texels_of(t, W_, H_)
+        if not len(g): continue
+        new_ = lin_(closest(bw @ P[T[t]], picture=True)[3]) / np.maximum(bw @ C[T[t], :3], 1e-6); new_ = np.clip(np.where(new_ <= 0.0031308, new_ * 12.92, 1.055 * np.clip(new_, 0, None) ** (1 / 2.4) - 0.055), 0, 1)
+        nb = np.round(new_ * 255).astype(np.uint8); diffs.append(np.abs(nb.astype(int) - cpx[g[:, 1], g[:, 0]].astype(int)).max(1)); cpx[g[:, 1], g[:, 0]] = nb; seen_[g[:, 1], g[:, 0]] = True
+    paint_n = int(seen_.sum()); paint_d = np.concatenate(diffs) if diffs else paint_d; buf = io.BytesIO(); oim = Image.fromarray(cpx)
+    if cfmt == 'JPEG':
+        from PIL import JpegImagePlugin
+        oim.save(buf, 'JPEG', qtables=cim0.quantization, subsampling=JpegImagePlugin.get_sampling(cim0))
+    else: oim.save(buf, 'PNG', optimize=True)
+    paint_blob = (cbv, buf.getvalue(), cfmt)
 
 # 5. WINDING
-ce = P[T].mean(1); fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); _, ic = tree.query(ce)
-turn = skin_t & inbox(ce) & on[T].all(1) & ((fn * Nh[ic]).sum(1) < 0); T[turn] = T[turn][:, [0, 2, 1]]
+ce = P[T].mean(1); fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); cs_ = np.nonzero(skin_t & inbox(ce) & on[T].all(1))[0]
+turn = np.zeros(len(T), bool); turn[cs_] = (fn[cs_] * closest(ce[cs_])[1]).sum(1) < 0; T[turn] = T[turn][:, [0, 2, 1]]
 
 # 6. THE NORMAL PICTURE
 flat_t = np.nonzero((kind == 1) & his_n[T].all(1))[0]; texels = 0; blobs = None
@@ -167,22 +294,28 @@ J, B = glbedit.replace(J, B, 'head', m2)
 if blobs is not None:
     # the picture's bytes go back into its own range (found again by the image, the ranges were renumbered)
     im = J['images'][J['textures'][mat['normalTexture']['index']]['source']]; vs = glbedit._views(J, B); vs[im['bufferView']] = blobs[1]; B = glbedit._pack(J, vs)
+if paint_blob is not None:
+    im = J['images'][J['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]['source']]; vs = glbedit._views(J, B); vs[im['bufferView']] = paint_blob[1]; B = glbedit._pack(J, vs)
 glbedit.save(a.out, J, B)
 
 side = lambda q: dict(hisLeft=int((q & (P[:len(q), 0] > 0)).sum()), hisRight=int((q & (P[:len(q), 0] <= 0)).sum()))
 rows_now = lambda r_: int(np.searchsorted(orig, r_))
 own_now = int((kind == 1).sum()); lz = np.nonzero(kind == 2)[0]
-dA, _ = tree.query(P[skin_p & ib]); ceA = P[T[skin_t & inbox(ce)]].mean(1); dC, _ = tree.query(ceA)
+dA = closest(P[skin_p & ib])[2]; ceA = P[T[skin_t & inbox(ce)]].mean(1); dC = closest(ceA)[2]
 rep = dict(tool='skin_lay.py', file=os.path.basename(a.out), sha256Before=hashlib.sha256(open(a.glb, 'rb').read()).hexdigest(), boxMm=box.tolist(), offMm=a.off, onMm=a.on, mostMm=a.most, cosUnder=a.cos, chordMm=a.chord, leastEdgeMm=a.least,
            headDraw=dict(pointsBefore=n0, pointsAfter=int(len(P)), trianglesBefore=t0, trianglesAfter=int(len(T))),
            ownTriangles=dict(before=a.own, after=own_now), laidSkinRows=dict(before=[l0, l1], after=[int(lz.min()), int(lz.max()) + 1] if len(lz) else None),
            rowsNow={str(r_): rows_now(int(r_)) for r_ in a.marks.split(',') if r_},
            laid=dict(points=side(mv), moveMm=dict(mean=round(float(lay_d.mean()), 3) if len(lay_d) else 0, most=round(float(lay_d.max()), 3) if len(lay_d) else 0), outsideFartherThanMostLeft=int(far.sum())),
+           relax=dict(rounds=a.relax, lam=a.lam, capMm=a.cap, beforeTheSplit=dict(points=int(len(rel1)), moveMm=dict(mean=round(float(rel1.mean()), 3) if len(rel1) else 0, most=round(float(rel1.max()), 3) if len(rel1) else 0)),
+                      afterTheSplit=dict(points=int(len(rel2)), moveMm=dict(mean=round(float(rel2.mean()), 3) if len(rel2) else 0, most=round(float(rel2.max()), 3) if len(rel2) else 0))),
+           edgesFlipped=int(flipped), trianglesWithNoAreaGone=int(gone.sum()),
            split=dict(rounds=rounds, newPoints=int(len(P) - n0), newTriangles=int(len(T) - t0)),
            skinInTheBoxAfter=dict(points=int((skin_p & ib).sum()), pointsOffHisSurfaceMm=dict(mean=round(float(dA.mean()), 3), p95=round(float(np.percentile(dA, 95)), 3), most=round(float(dA.max()), 3)),
                                   triangles=int(len(ceA)), middlesOffHisSurfaceMm=dict(mean=round(float(dC.mean()), 3), p95=round(float(np.percentile(dC, 95)), 3), most=round(float(dC.max()), 3))),
            normalsSetToHis=dict(points=int(his_n.sum()), ofTheOldPointsAgainstHisBefore=against_before, laidSkinPoints=int(len(lp))),
            trianglesWoundTheOtherWay=dict(own=int((turn & (kind == 1)).sum()), laid=int((turn & (kind == 2)).sum())),
+           colourPicture=dict(trianglesReadAgain=int(len(paint_t)), texelsReadAgain=paint_n, changeOf255=dict(mean=round(float(paint_d.mean()), 2), p95=round(float(np.percentile(paint_d, 95)), 1), most=int(paint_d.max())) if len(paint_d) else None, written=(paint_blob[2] if paint_blob else None)),
            normalPicture=dict(trianglesSetFlat=int(len(flat_t)), texelsSetFlat=texels, written=(blobs[2] if blobs else None)),
            bytes=os.path.getsize(a.out), sha256=hashlib.sha256(open(a.out, 'rb').read()).hexdigest())
 if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
