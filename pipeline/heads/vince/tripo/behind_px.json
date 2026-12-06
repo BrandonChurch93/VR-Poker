@@ -1,0 +1,105 @@
+{
+ "what": "the skin behind the lips as the seat sees it (lead's B1855 (4)(b)): the px of the skin the head's file names in extras.skinBehindTheLips, drawn pure green by its points with the rest of the head's draw black and every other thing of the room drawn as it is; counted as green over 127 with red and blue under 8. behind_px.sh draws and counts; the bar is no more px than the pair before in any still.",
+ "place": [
+  0,
+  1.2,
+  0.9
+ ],
+ "aimHead": [
+  0.0,
+  -0.105,
+  0.05
+ ],
+ "uprightDeg": 26.3,
+ "px": 1920,
+ "faces": {
+  "laughPeak": {
+   "shapes": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "mouthLowerDownLeft": 0.5,
+    "mouthLowerDownRight": 0.5,
+    "mouthUpperUpLeft": 0.16,
+    "mouthUpperUpRight": 0.16,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "eyeSquintLeft": 0.57,
+    "eyeSquintRight": 0.57
+   },
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 0.0,
+     "pitchDownDeg": 0.0
+    },
+    "right": {
+     "yawToHisLeftDeg": -0.0,
+     "pitchDownDeg": 0.0
+    }
+   },
+   "gameTurn": {
+    "yawDeg": -30,
+    "pitchDeg": 0,
+    "neckShare": 0.4
+   },
+   "aimHead": [
+    0.0,
+    -0.105,
+    0.05
+   ],
+   "probeBehind": 1
+  },
+  "speechAa": {
+   "shapes": {
+    "viseme_aa": 1.0
+   },
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 0.0,
+     "pitchDownDeg": 0.0
+    },
+    "right": {
+     "yawToHisLeftDeg": -0.0,
+     "pitchDownDeg": 0.0
+    }
+   },
+   "gameTurn": {
+    "yawDeg": -30,
+    "pitchDeg": 0,
+    "neckShare": 0.4
+   },
+   "aimHead": [
+    0.0,
+    -0.105,
+    0.05
+   ],
+   "probeBehind": 1
+  }
+ },
+ "bar": {
+  "pairBefore": "a291090d6d1d0217106253d2d574cb394bd8d70d",
+  "film": {
+   "laughPeak": 3036,
+   "speechAa": 7632
+  },
+  "rough": {
+   "laughPeak": 2855,
+   "speechAa": 8439
+  }
+ },
+ "read": {
+  "0299cc1fc3937e02ab255c53760e9f1dc59b0064": {
+   "film": {
+    "laughPeak": 3081,
+    "speechAa": 7632
+   },
+   "rough": {
+    "laughPeak": 3374,
+    "speechAa": 8439
+   },
+   "note": "drawn on merge 25 (219d1e6a) with a scratch copy of holes.mjs before this file was in the tree"
+  }
+ }
+}

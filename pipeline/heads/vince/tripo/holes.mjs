@@ -11,7 +11,7 @@ const a = args(); const cfg = config();
 // the eyeballs' rest turns as the head's file gives them (its nodes' own rotations, XYZW; none is no turn): what a face
 // with eyesAtRest holds the balls at, and what every row's ballsFromTheFilesRestDeg is counted from
 const fileRest = (t) => { try { const b = readFileSync(`public/assets/men/vince-head.${t}.glb`); const j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString("utf8")); return ["eyeball_L", "eyeball_R"].map((n) => { const x = j.nodes.find((y) => y.name === n); return x ? (x.rotation || [0, 0, 0, 1]) : null; }); } catch { return [null, null]; } };
-const tier = a.flag("tier", "rough"); const out = a.flag("out", "/tmp/vh/holes"); const W = 960, H = 960, TW = 1536, TH = 1536, HALF = 0.288;
+const tier = a.flag("tier", "rough"); const out = a.flag("out", "/tmp/vh/holes"); const W = Number(a.flag("px", "960")), H = W, TW = 1536, TH = 1536, HALF = 0.288;
 mkdirSync(out, { recursive: true });
 const faces = JSON.parse(a.flag("faces"));
 // the toothpick's ride. The page lays a man's own thing by its file's extras.rideM (rest + the sum of weight x move, a move
@@ -60,6 +60,7 @@ try {
     writeFileSync(`${out}/raw.json`, JSON.stringify(info, null, 1));
   }
   if (a.flag("noshadow")) await page.evaluate(() => { const d = window.__dbg; d.g.scene.traverse((o) => { if (o.isLight) o.castShadow = false; }); });
+  if (a.flag("pre")) { const r = await page.evaluate(readFileSync(a.flag("pre"), "utf8")); console.log("pre: " + JSON.stringify(r)); }
   if (a.flag("nonormalmap")) await page.evaluate(() => { const d = window.__dbg; const h = d.g.scene.getObjectByName("vince_head"); h.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) { if (m.normalMap) { m.normalMap = null; m.needsUpdate = true; } } }); });
   // --aim2head x,y,z: the second place aims at this point of the head file's own frame (metres, the head mesh's points),
   // taken through the "head" node as it stands in the scene at rest (the ear read nearer, lead's B1254 (4))
@@ -94,6 +95,12 @@ try {
         // face.eyesFlat: the eyeballs drawn in one flat unlit colour (255, 0, 255) for this face, so that the pixels at which a
         // ball is seen can be counted in the lit picture (the blink read from the seat; the opening's width and height)
         const flats = [];
+        // face.eyesUnlit: the eyeballs drawn in their file's own texels with no light on them (a MeshBasicMaterial carrying the
+        // ball's own colour picture), so that the file's colours can be seen beside what the room's light makes of them
+        if (face.eyesUnlit) for (const n of ["eyeball_L", "eyeball_R"]) { const b = head.getObjectByName(n); if (b) b.traverse((o) => { if (o.isMesh) { flats.push([o, o.material]); const m0 = [].concat(o.material)[0]; o.material = new T.MeshBasicMaterial({ map: m0.map, color: m0.color, toneMapped: false, fog: false }); } }); }
+        // face.lightsOff [a light's name, ...]: those lights of the scene are not seen for this face (put back after)
+        const lightsOff = [];
+        if (face.lightsOff) g.scene.traverse((o) => { if (o.isLight && o.visible && face.lightsOff.includes(o.name)) { lightsOff.push(o); o.visible = false; } });
         if (face.eyesFlat) { const fm = new T.MeshBasicMaterial({ color: 0xff00ff, toneMapped: false, fog: false }); for (const n of ["eyeball_L", "eyeball_R"]) { const b = head.getObjectByName(n); if (b) b.traverse((o) => { if (o.isMesh) { flats.push([o, o.material]); o.material = fm; } }); } }
         // the head thrown back: the bones head and neck turned about his left-right axis, in the room
         const mount = head.parent; let hb = mount; while (hb && hb.name !== "head") hb = hb.parent; const nb = hb ? hb.parent : null;
@@ -154,7 +161,8 @@ try {
         g.scene.updateMatrixWorld(true);
         // --aim2follows with --aim2head: the second place aims at that point of the head's frame as the head stands in THIS face (turned
         // or pitched by the game's turn), not as it stood at rest
-        if (aimHead) { const hm = head.getObjectByName("head"); g.camera.lookAt(hm.localToWorld(new T.Vector3(...aimHead))); g.camera.updateMatrixWorld(true); }
+        if (face.placeHead) { const hm = head.getObjectByName("head"); g.camera.position.copy(hm.localToWorld(new T.Vector3(...face.placeHead))); g.camera.updateMatrixWorld(true); }
+        if (face.aimHead || aimHead) { const hm = head.getObjectByName("head"); g.camera.lookAt(hm.localToWorld(new T.Vector3(...(face.aimHead || aimHead)))); g.camera.updateMatrixWorld(true); }
         // face.hide "head" or "body": that one not drawn for this face (which mesh draws a thing: lead's B1285 (4))
         const hid = []; const isBody = (o) => o.isSkinnedMesh && o.skeleton && hb && o.skeleton.bones.includes(hb);
         if (face.hide === "head") meshes.forEach((m) => { if (m.visible) { m.visible = false; hid.push(m); } });
@@ -174,12 +182,25 @@ try {
         const was = meshes.map((m) => m.material); const sides = meshes.map((m) => [].concat(m.material).map((x) => x.side));
         // --litonly: the lit picture as the game's materials draw it and nothing counted (no facing passes, no rays)
         if (litOnly) {
-          R.render(g.scene, g.camera); const lit = R.domElement.toDataURL("image/png"); hid.forEach((o) => { o.visible = true; });
-          for (const [o, m0] of flats) o.material = m0;
+          R.render(g.scene, g.camera); const lit = R.domElement.toDataURL("image/png");
+          // face.probeBehind: a second picture of the same view in which the head's draw is black but for the skin its file names as
+          // behind the lips (extras.skinBehindTheLips), which is drawn pure green by its points; every other thing of the room draws
+          // as it does and hides what it hides. Counted outside: px with green over 127 and no red and no blue.
+          let probeUrl = null, probeNamed = null;
+          if (face.probeBehind) {
+            let hm = null; head.traverse((o) => { if (o.isMesh && o.userData && o.userData.skinBehindTheLips) hm = o; });
+            if (hm) { const n = hm.geometry.attributes.position.count; const col = new Float32Array(n * 3); for (const i of hm.userData.skinBehindTheLips) col[3 * i + 1] = 1; probeNamed = hm.userData.skinBehindTheLips.length;
+              const keptCol = hm.geometry.attributes.color; const keptMat = hm.material; const m0 = [].concat(keptMat)[0];
+              hm.geometry.setAttribute("color", new T.BufferAttribute(col, 3)); hm.material = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false, side: m0.side });
+              R.render(g.scene, g.camera); probeUrl = R.domElement.toDataURL("image/png");
+              hm.material.dispose(); hm.material = keptMat; if (keptCol) hm.geometry.setAttribute("color", keptCol); else hm.geometry.deleteAttribute("color"); }
+          }
+          hid.forEach((o) => { o.visible = true; });
+          for (const [o, m0] of flats) o.material = m0; for (const o of lightsOff) o.visible = true;
           for (const [x, r0, c0, s0] of mattes) { x.roughness = r0; if (c0 !== undefined) x.clearcoat = c0; if (s0 !== undefined) x.specularIntensity = s0; x.needsUpdate = true; }
           meshes.forEach((m, i) => { if (keptInfl[i]) for (let k = 0; k < keptInfl[i].length; k++) m.morphTargetInfluences[k] = keptInfl[i][k]; }); if (pick && keptPick) pick.position.copy(keptPick);
           [hb, nb].forEach((b, i) => { if (b && kept[i]) b.quaternion.copy(kept[i]); }); balls.forEach((b, i) => { if (b && keptBalls[i]) b.quaternion.copy(keptBalls[i]); }); g.scene.updateMatrixWorld(true);
-          return { litOnly: true, pickRode, turnedDeg, gameTurn, dump, fromRest, lit, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null] };
+          return { litOnly: true, probeUrl, probeNamed, pickRode, turnedDeg, gameTurn, dump, fromRest, lit, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null] };
         }
         const rt = new T.WebGLRenderTarget(W, H); const px = () => { const b = new Uint8Array(W * H * 4); R.readRenderTargetPixels(rt, 0, 0, W, H, b); return b; };
         const draw = () => { R.setRenderTarget(rt); R.clear(); R.render(g.scene, g.camera); R.setRenderTarget(null); return px(); };
@@ -266,7 +287,7 @@ try {
         const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").putImageData(new ImageData(mask, W, H), 0, 0);
         const maskUrl = c.toDataURL("image/png");
         // put back
-        for (const [o, m0] of flats) o.material = m0;
+        for (const [o, m0] of flats) o.material = m0; for (const o of lightsOff) o.visible = true;
         for (const [x, r0, c0, s0] of mattes) { x.roughness = r0; if (c0 !== undefined) x.clearcoat = c0; if (s0 !== undefined) x.specularIntensity = s0; x.needsUpdate = true; }
         meshes.forEach((m, i) => { if (keptInfl[i]) for (let k = 0; k < keptInfl[i].length; k++) m.morphTargetInfluences[k] = keptInfl[i][k]; }); if (pick && keptPick) pick.position.copy(keptPick);
         [hb, nb].forEach((b, i) => { if (b && kept[i]) b.quaternion.copy(kept[i]); }); balls.forEach((b, i) => { if (b && keptBalls[i]) b.quaternion.copy(keptBalls[i]); }); g.scene.updateMatrixWorld(true); rt.dispose(); facings.forEach((f) => f.dispose()); facings2.forEach((f) => f.dispose()); fronts.dispose();
@@ -275,7 +296,7 @@ try {
         return { pickRode, turnedDeg, fromRest, wireUrl, partsUrl, normalsUrl, skinUrl, normalInfo, twoSided, ties, probe, headPx, back, through, back2, through2, near: g.camera.near, far: g.camera.far, by, box: back ? box : null, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null], lit, maskUrl, soloUrl };
       }, { layRide, pickRest0: pickRest(tier), face, aimHead: o && o.follows ? o.follows : null, rest: fileRest(tier), litOnly: !!a.flag("litonly"), wantNormals: !!a.flag("normals"), twoAt: a.flag("twosided") ? a.flag("twosided").split(",").map(Number) : null, PUSH: a.flag("push", "1e-6"), W: o ? W : TW, H: o ? H : TH, probeAt: a.flag("probe") ? a.flag("probe").split(";").map((t) => t.split(",").map(Number)) : [] });
       const stem = `${tier}.${fname}.${pn}`;
-      if (r.litOnly) { writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); if (r.dump) writeFileSync(`${out}/${stem}.dump.json`, JSON.stringify(r.dump)); const row = { theToothpicksRide: { asked: rideFlag, thePageNamesVinceInOwnThing: ownNamed, laid: !!r.pickRode, movedFromItsRestMm: r.pickRode }, gameTurn: r.gameTurn, hide: face.hide || null, litOnly: true, eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), meshes: r.meshes, sides: r.sides, bones: r.bones, turnedDeg: r.turnedDeg, eyesAtRest: !!face.eyesAtRest, ballsFromTheFilesRestDegAsTheGameHeldThem: r.fromRest }; rows.push(row); console.log(JSON.stringify(row)); continue; }
+      if (r.litOnly) { writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); if (r.probeUrl) { writeFileSync(`${out}/${stem}.probe.png`, pngOf(r.probeUrl)); console.log("probe: named " + r.probeNamed); } if (r.dump) writeFileSync(`${out}/${stem}.dump.json`, JSON.stringify(r.dump)); const row = { theToothpicksRide: { asked: rideFlag, thePageNamesVinceInOwnThing: ownNamed, laid: !!r.pickRode, movedFromItsRestMm: r.pickRode }, gameTurn: r.gameTurn, hide: face.hide || null, litOnly: true, eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), meshes: r.meshes, sides: r.sides, bones: r.bones, turnedDeg: r.turnedDeg, eyesAtRest: !!face.eyesAtRest, ballsFromTheFilesRestDegAsTheGameHeldThem: r.fromRest }; rows.push(row); console.log(JSON.stringify(row)); continue; }
       writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); writeFileSync(`${out}/${stem}.mask.png`, pngOf(r.maskUrl)); writeFileSync(`${out}/${stem}.solo.png`, pngOf(r.soloUrl));
       if (r.normalsUrl) { writeFileSync(`${out}/${stem}.normals.png`, pngOf(r.normalsUrl)); writeFileSync(`${out}/${stem}.skin.png`, pngOf(r.skinUrl)); if (r.partsUrl) writeFileSync(`${out}/${stem}.parts.png`, pngOf(r.partsUrl)); } if (r.wireUrl) writeFileSync(`${out}/${stem}.wire.png`, pngOf(r.wireUrl));
       const row = { theToothpicksRide: { asked: rideFlag, thePageNamesVinceInOwnThing: ownNamed, laid: !!r.pickRode, movedFromItsRestMm: r.pickRode }, eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, normalInfo: r.normalInfo, twoSided: r.twoSided, ties: r.ties, probe: r.probe, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), headPixels: r.headPx, mmPerPixel: +(2 * HALF * 1000 / TW).toFixed(3), backFirst: r.back, nothingOfTheHeadBehind: r.through, backFirstWhenATieGoesToTheFront: r.back2, ofThoseNothingBehind: r.through2, cameraNearFar: [r.near, r.far], byMesh: r.by, boxOfBacks: r.box, meshes: r.meshes, sides: r.sides, bones: r.bones };

@@ -1574,6 +1574,32 @@ def hole_down_a_column(Q, tri_s, c, dx):
     return float(ys[best[-1]] - ys[best[0]])
 
 
+LIP_SIDES = {}
+
+
+def lip_sides(tier, pos, tris, tg2, names):
+    """which lip each point is of, set at rest (lead's B1855 (5)). lip_sides.json beside this file holds, for each tier, the
+    points that go with the jaw (every other point is of the upper lip), with the count of the draw's points and the sha256
+    of its triangles so that a list of another mesh is not read on this one. The list was written once from jawOpen's step
+    as the fit leaves it BEFORE any step that mends a shape (a point goes with the jaw where jawOpen moves it by half its
+    greatest step or more); no later mend of jawOpen changes it. With LIP_SIDES_WRITE=1 the list is written anew from the
+    shape as it stands at this call (before the corner step); without it a list that does not fit the mesh stops the build."""
+    n = len(pos); k = names.index("jawOpen"); jaw = np.zeros((n, 3)); jaw[tg2[k][0]] = tg2[k][1]
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lip_sides.json"); sha = hashlib.sha256(np.ascontiguousarray(tris, "<i4").tobytes()).hexdigest()
+    rec = json.load(open(path)) if os.path.exists(path) else {"what": "the points of each tier's head that go with the jaw (every other point is of the upper lip), by their numbers as fit_head.py holds them when it makes the lips' folds; set at rest, written by fit_head.py with LIP_SIDES_WRITE=1"}
+    if os.environ.get("LIP_SIDES_WRITE") == "1":
+        jm = np.linalg.norm(jaw, axis=1); rec[tier] = {"points": n, "trianglesSha256": sha, "withTheJaw": [int(i) for i in np.where(jm >= 0.5 * jm.max())[0]]}
+        with open(path, "w") as f:
+            json.dump(rec, f, separators=(",", ":")); f.write("\n")
+    t = rec.get(tier)
+    if not t or t["points"] != n or t["trianglesSha256"] != sha:
+        raise SystemExit(f"lip_sides.json does not fit the {tier} mesh ({n} points, triangles {sha[:12]}): build once with LIP_SIDES_WRITE=1, before any mend of a shape")
+    upper = np.ones(n, dtype=bool); upper[np.asarray(t["withTheJaw"], dtype=np.int64)] = False
+    jm = np.linalg.norm(jaw, axis=1); now = jm < 0.5 * jm.max()
+    LIP_SIDES.clear(); LIP_SIDES.update({"upper": upper, "jaw": jaw})
+    lap(f"{tier} the lips' sides from the list: " + json.dumps({"points": n, "withTheJaw": int((~upper).sum()), "pointsJawOpensStepWouldSortOtherwiseBeforeTheCornerStep": int((now != upper).sum())}))
+
+
 def corner_follow(pos, tris, st_, part_, tg2, names, C):
     """the lower lip beside a mouth corner goes with the corner as the jaw opens (lead's B1804 (2): the laugh's mouth corner).
     MEASURED on the pair of a291090d at the laugh's peak (jawOpen 0.50), from the front: the opening stands 0.079 of its width
@@ -1592,8 +1618,8 @@ def corner_follow(pos, tris, st_, part_, tg2, names, C):
     its two ends are drawn together until it does not (a point this step did not move stays). The corner's own move, and so
     the mouth's width in every face, stays; nothing moves at rest; the smile's own shape is not changed (in a shut smile the
     lips lie together and a lift of the lower lip there would pass it through the upper). Points at one place with one move
-    take one share, so a copy stays with its point. The lips' folds and the teeth's tuck are made after this and read the
-    shapes as this leaves them."""
+    take one share, so a copy stays with its point. The lips' folds and the teeth's tucks are made BEFORE this (lead's B1855 (5)),
+    so no other shape's fold is laid by what this does to jawOpen."""
     n = len(pos); sk = part_ == 0; hidden = sk & (st_ == 2); showing = sk & (st_ == 0)
     ts0 = tris[sk[tris].all(1)]; tf = ts0[hidden[ts0].any(1)]; on = np.zeros(n, dtype=bool); on[tf] = True; on &= showing; rim = np.where(on)[0]
     rec = {"reachMm": round(C["reachM"] * 1e3, 2), "power": C["power"], "lowerOverMm": round(C["lowerOverM"] * 1e3, 2), "rimPoints": int(len(rim)), "shapes": {}}
@@ -1647,14 +1673,20 @@ def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None, lower=False):
     kj = names.index("jawOpen"); n = len(pos)
     def dense(k_):
         d_ = np.zeros((n, 3)); d_[tg2[k_][0]] = tg2[k_][1]; return d_
-    jm = np.linalg.norm(dense(kj), axis=1); upper = jm < 0.5 * jm.max()
+    # Which lip a point is of is set at rest, by the list written into the tree (lip_sides.json: the points that go with the jaw,
+    # every other point is of the upper lip; lead's B1855 (5)), and not by jawOpen's step as it stands when the fold is made:
+    # the corner step before this one takes the lower lip's skin beside a corner with the corner, so under half of jawOpen's
+    # greatest step, and that skin then counted as upper lip here (MEASURED on the pair of 0299cc1f against a291090d's: the skin
+    # behind the lips moved otherwise in mouthLowerDownLeft/Right and mouthUpperUpLeft/Right, by up to 11.65 mm on film).
+    upper = LIP_SIDES["upper"].copy()
     # Points doubled at one place (the seams' copies and, since the unwrapping step, the copies the triangles with no room take)
     # are ONE point to the fold: the lift is reckoned on the first of each place, with every triangle read on those firsts, and
     # handed to its copies. MEASURED on the build of 0e81b2ba, where each copy was read alone (a showing point's copy in a hidden
     # triangle counted as fold and was lifted while its point stood): copies parted from their points by up to 6.75 mm in
     # mouthUpperUpLeft on rough (30 points) and 6.95 mm in mouthLowerDownRight on film (26). Two points at one place that jawOpen
     # moves apart (the two sides of the mouth's slit) stay two.
-    _, pl_ = np.unique(np.c_[np.round(pos, 7), np.round(dense(kj), 7)], axis=0, return_inverse=True); pl_ = pl_.ravel()
+    # (which points are one place is likewise read on jawOpen as the fit left it, before the corner step: LIP_SIDES["jaw"])
+    _, pl_ = np.unique(np.c_[np.round(pos, 7), np.round(LIP_SIDES["jaw"], 7)], axis=0, return_inverse=True); pl_ = pl_.ravel()
     rep = np.full(int(pl_.max()) + 1, n, dtype=np.int64); np.minimum.at(rep, pl_, np.arange(n)); rep = rep[pl_]; own = rep == np.arange(n)
     tris = rep[tris]; st_ = st_[rep]; part_ = part_[rep]
     if lower:                                                          # lower_lip_fold's call: the head is handed over upside down (y turned),
@@ -2283,10 +2315,7 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         lower_row.update({"theRowsHighestPointOverItsFrontTopsMmAfter": round(float(pos[li, 1].max() - top) * 1e3, 2), "theBackTeethsTopsOverTheFrontTopsMmAfter": round(float(pos[li[back], 1].max() - top) * 1e3, 2),
                           "largestMoveMm": round(float((over * (1 - LR["keep"]))[up].max()) * 1e3, 2)})
         lap(f"{name} the lower row made level: " + json.dumps(lower_row))
-    corner = None
-    if K.get("cornerFollow"):
-        corner = corner_follow(pos, tris, st[src_of], part[src_of], tg2, nms, K["cornerFollow"])
-        lap(f"{name} the skin round the mouth's corners: " + json.dumps(corner))
+    lip_sides(name, pos, tris, tg2, nms)
     if K.get("lipFold"):
         fold = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, K["lipFold"]); laid_ = fold.pop("_laid")
         lap(f"{name} the lips' fold: " + json.dumps(fold))
@@ -2325,6 +2354,17 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
             f4 = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(K["lipFold"], rounds=0), laid_); f4.pop("_laid")
             lfold["theUpperFoldReadAfterIt"] = {"pointsUnderTheEdge": f4["pointsUnderTheEdge"], "deepestUnderTheEdgeMm": f4["deepestUnderTheEdgeMm"], "pointsLeftOver0.5MmUnder": f4["atTheMix"]["pointsLeftOver0.5MmUnder"]}
         lap(f"{name} the lower lip's fold read last: " + json.dumps(lfold["readLast"]))
+    # The corner step comes AFTER the lips' folds and the teeth's tucks (lead's B1855 (5)). Before them, as d561c55a had it, the
+    # folds read jawOpen as the corner step left it and laid themselves otherwise in the shapes that carry them: MEASURED on the
+    # pair of 0299cc1f against a291090d's, the skin behind the lips moved otherwise in mouthLowerDownLeft/Right and
+    # mouthUpperUpLeft/Right (film up to 11.65 mm, rough 6.36), and with the lips' sides read from the list alone (lip_sides.json)
+    # a rest of it stayed (rough: 12, 15, 3 and 7 points, up to 1.92 mm), because the fold's need is read in the laugh's pose,
+    # which holds jawOpen. Here every shape but jawOpen leaves the folds as it would with no corner step at all, and in jawOpen
+    # the fold beside a corner goes with the corner as the lip before it does.
+    corner = None
+    if K.get("cornerFollow"):
+        corner = corner_follow(pos, tris, st[src_of], part[src_of], tg2, nms, K["cornerFollow"])
+        lap(f"{name} the skin round the mouth's corners: " + json.dumps(corner))
     col = Hd["col"][src_of].copy()
     full = np.iinfo(col.dtype).max if col.dtype.kind == "u" else 1.0
     col[np.isin(part[src_of], (0, 6))] = full
