@@ -8,12 +8,12 @@ import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
 import { gripFor } from "../grips";
-import { add, clamp01, cross, dist, lerp, lerp3, norm, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
+import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { BOUND, REACH, leanFor, rideShare } from "../reach";
-import { jointsOf, qFacing } from "../skeleton";
-import { shoulderOf } from "../sleeve";
+import { HAND, handPoints, jointsOf, qFacing } from "../skeleton";
+import { elbowFor, shoulderOf } from "../sleeve";
 
 /** One line of a script. Places on the table are [x, z] in room metres. */
 export type ScriptStep =
@@ -67,6 +67,12 @@ interface State {
   stream: StreamState;
   /** How far the head has leaned from its place over the seat, after the shoulder of the hand that reaches (../reach.ts). Kept only on that flag. */
   lean?: Vec3;
+  /**
+   * A hand that was turned to keep off a standing thing (keptOff): where it ended (`at`) and where it would have
+   * ended not turned (`was`). The next reach from `at` takes the time of the way from `was`, so that no line of the
+   * night starts on another tick for the turn.
+   */
+  turned?: Partial<Record<HandSide, { at: Vec3; was: Vec3 }>>;
 }
 export interface ScriptedHands extends InputSource {
   /** Adds lines to the end of the script. */
@@ -106,7 +112,8 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
 
   /** A reach from where the hand is to a pose: its time by hands.motion, an arc, a bow of its own. */
   const reach = (hand: HandSide, from: Vec3, to: HandPose, more: Partial<Phase> = {}): Phase => {
-    const d = dist(from, to.p);
+    const t = s.turned?.[hand];
+    const d = dist(t && dist(from, t.at) < 1e-6 ? t.was : from, to.p);
     const [lo, hi] = c.hands.motion.reachSecondsPerMetre;
     const side = norm(cross(sub(to.p, from), [0, 1, 0]));
     return { hand, to, ticks: Math.max(ticks(0.28), ticks(d * stream.range(lo, hi))), lift: 0.02 + d * stream.range(0.1, 0.18), bow: scale(side, d * stream.range(-0.08, 0.08)), ease: "both", ...more };
@@ -187,7 +194,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
             { hand: step.hand, ticks: 1, to: sent.gone, ease: "even", holds: null },
             ...letGo(step.hand, sent.gone),
           ];
-        return [eyesFirst(step.hand, at), reach(step.hand, s[step.hand].p, pose), pause(step.hand, stream.range(0.04, 0.1)), ...letGo(step.hand, pose)];
+        return layDown(world, step.hand, shape, at, pose);
       }
       case "toss": {
         const shape = heldShape(world, step.hand);
@@ -364,9 +371,74 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     }
     return near;
   };
+  /**
+   * AN EMPTY HAND KEEPS OFF WHAT STANDS (the lead's B1658, 4 a: "an empty hand on its way to rest or to a grip keeps
+   * its solid 10 mm clear of every standing thing it does not reach for, or waits above it"). MEASURED before this,
+   * hand.whole, tests/hands.keepoff.test.ts: the left hand laying a discard at (-0.07, 0.085) stood with its wrist
+   * 27.5 mm from the ashtray's middle and 2.2 mm under its top (seeds 1987, 2, 5, 9), and moved the ashtray 21.6 mm
+   * in the night of seed 2 and 129.8 mm in that of seed 5; laying a stack by his piles on seed 5 it stood 31.5 mm from
+   * his roll's middle, 24.2 mm under its top. The hand comes at a place from its shoulder (poses.ts, reachTurn), and
+   * a thing that stands on that line stands under the wrist.
+   *
+   * So the pose a thing is laid down with is turned about the thing's own place, the least of KEEP_OFF_TURNS_DEG to
+   * either side at which the open hand's solid (the hands' own balls, system.ts: wrist, palm, finger ends,
+   * knuckles, the watch's two) is KEEP_OFF_M clear of every thing on the table that is not flat, both where it lets
+   * go and where letGo takes it after; with the wrist bent no more than KEEP_OFF_BEND_DEG off the forearm as the
+   * arm is solved, and no farther from the shoulder than the pose it had. Where no such turn is, the pose stays.
+   * The thing lies turned as the hand is.
+   */
+  const KEEP_OFF_M = 0.01;
+  const KEEP_OFF_TURNS_DEG = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
+  const KEEP_OFF_BEND_DEG = 60;
+  const LET_GO_RISE: Vec3 = [0, 0.035, 0.03];
+  const solidClear = (world: Readonly<World>, hand: HandSide, pose: Pose, but: string): number => {
+    const points = handPoints(hand, pose, 0, CURLS.open);
+    const balls: { c: Vec3; r: number }[] = [
+      { c: pose.p, r: HAND.wristRadius },
+      { c: add(pose.p, rot(pose.q, HAND.palmCollider)), r: HAND.palmRadius },
+      ...points.tips.map((c) => ({ c, r: HAND.tipRadius })),
+      ...points.knuckles.map((c) => ({ c, r: HAND.knuckleRadius })),
+      ...(hand === "left" ? HAND.watchColliders.map((w) => ({ c: add(pose.p, rot(pose.q, w.at)), r: w.r })) : []),
+    ];
+    let clear = Infinity;
+    for (const o of port.all(world)) {
+      if (o.flat || o.where !== "table" || o.id === but) continue;
+      const top = o.p[1] + o.halfHeight;
+      for (const b of balls) {
+        const across = Math.max(0, Math.hypot(b.c[0] - o.p[0], b.c[2] - o.p[2]) - o.radius);
+        clear = Math.min(clear, Math.hypot(across, Math.max(0, b.c[1] - top)) - b.r);
+      }
+    }
+    return clear;
+  };
+  const keptOff = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, pose: HandPose): HandPose => {
+    const ok = (to: HandPose): boolean =>
+      solidClear(world, hand, to, shape.id) >= KEEP_OFF_M + 0.001 && solidClear(world, hand, { p: add(to.p, LET_GO_RISE), q: to.q }, shape.id) >= KEEP_OFF_M + 0.001;
+    if (ok(pose)) return pose;
+    const inHand = gripFor(hand, shape).thingInHand.p;
+    const S = shoulderOf(hand, c);
+    const bend = (to: HandPose): number => (Math.acos(Math.max(-1, Math.min(1, dot(rot(to.q, [0, 0, 1]), norm(sub(elbowFor(hand, { p: to.p, q: to.q }).elbow, to.p)))))) * 180) / Math.PI;
+    for (const deg of KEEP_OFF_TURNS_DEG)
+      for (const way of [1, -1]) {
+        const q = tidyQ(qMul(qAxis([0, 1, 0], (way * deg * Math.PI) / 180), pose.q));
+        const to: HandPose = { ...pose, q, p: tidy3(wristFor(q, inHand, at)) };
+        if (dist(to.p, S) <= dist(pose.p, S) + 1e-6 && bend(to) <= KEEP_OFF_BEND_DEG && ok(to)) return to;
+      }
+    return pose;
+  };
+  /** A thing laid down with a pose that keptOff may have turned: the reach keeps the time and the arc of the way to the pose not turned. */
+  const layDown = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, pose: HandPose): Phase[] => {
+    const eyes = eyesFirst(hand, at);
+    const way = reach(hand, s[hand].p, pose);
+    const wait = pause(hand, stream.range(0.04, 0.1));
+    const to = keptOff(world, hand, shape, at, pose);
+    const gone = letGo(hand, to);
+    if (to !== pose) s.turned = { ...s.turned, [hand]: { at: tidy3(add(to.p, LET_GO_RISE)), was: add(pose.p, LET_GO_RISE) } };
+    return [eyes, { ...way, to }, wait, ...gone];
+  };
   const letGo = (hand: HandSide, pose: HandPose): Phase[] => [
     { hand, ticks: ticks(0.1), to: { ...pose, pinch: 0, curl: CURLS.open }, holds: null, ease: "both" },
-    { hand, ticks: ticks(stream.range(0.16, 0.24)), to: { ...pose, pinch: 0, curl: CURLS.open, p: add(pose.p, [0, 0.035, 0.03]) }, ease: "both", lift: 0.006 },
+    { hand, ticks: ticks(stream.range(0.16, 0.24)), to: { ...pose, pinch: 0, curl: CURLS.open, p: add(pose.p, LET_GO_RISE) }, ease: "both", lift: 0.006 },
   ];
 
   const stepOnce = (world: Readonly<World>) => {
