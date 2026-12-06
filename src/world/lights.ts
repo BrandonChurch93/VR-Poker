@@ -20,6 +20,9 @@ import {
   type SeatName,
 } from "./look";
 
+/** Per-instance float attribute (0..1) written by `src/scenes/table/draw.ts` on `"every card"` (B1377 (1)-(4)). */
+export const CARD_HELD_ATTR = "cardHeld";
+
 /** Built eyeball node names (`src/faces/names.ts`: `eyeball_L`, `eyeball_R`) that carry the B532 catchlight. */
 export const EYE_NODE_NAMES: ReadonlySet<string> = new Set(["eyeball_L", "eyeball_R"]);
 /** Material define opting out of the built-eye cornea catchlight (stand-in `eyeMaterial` keeps its own specular). */
@@ -475,6 +478,8 @@ export const HELD_CARD_FILL_UNIFORM = { value: new THREE.Vector3(0, 0, 0) };
  */
 export const HELD_CARD_FILL_YOU_FROM_POINT: readonly [number, number, number] = [-0.35, 1.30, 0.56];
 export const HELD_CARD_FILL_YOU_COLOR: readonly [number, number, number] = [0.65, 1.04, 1.55];
+/** Direct-light-gated irradiance target for player held cards (`cardHeld` attribute path, B1377 (3), B1435 (5)). */
+export const HELD_CARD_TARGET_YOU: readonly [number, number, number] = [0.61, 0.52, 0.48];
 export const HELD_CARD_FILL_YOU_UNIFORM = { value: new THREE.Vector3(0, 0, 0) };
 export const HELD_CARD_FILL_YOU_FROM_UNIFORM = { value: new THREE.Vector3(...HELD_CARD_FILL_YOU_FROM_POINT) };
 
@@ -1089,6 +1094,7 @@ if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
       rootObj.traverse((o) => {
         if (!(o as THREE.Mesh).isMesh || o.name !== "every card") return;
         const m = o as THREE.Mesh;
+        const hasHeldAttr = Boolean(m.geometry?.getAttribute(CARD_HELD_ATTR));
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         for (const mat of mats) {
           if (!mat || heldCardSeen.has(mat)) continue;
@@ -1096,23 +1102,45 @@ if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
           heldCardTaggedCount++;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
-          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|heldCardYouV1`;
+          mat.customProgramCacheKey = () =>
+            `${prevKey ? prevKey() : ""}|${hasHeldAttr ? "heldCardYouV2Attr" : "heldCardYouV1"}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeldCardFillYou = HELD_CARD_FILL_YOU_UNIFORM;
             shader.uniforms.uHeldCardFillYouFrom = HELD_CARD_FILL_YOU_FROM_UNIFORM;
-            shader.vertexShader = shader.vertexShader
-              .replace("#include <common>", "#include <common>\nvarying vec3 vHeldCardWorldPos;\nvarying vec3 vHeldCardWorldNormal;")
-              .replace(
-                "#include <worldpos_vertex>",
-                "#include <worldpos_vertex>\n{\n  vec4 hcWp = vec4(transformed, 1.0);\n  vec3 hcWn = objectNormal;\n  #ifdef USE_INSTANCING\n    hcWp = instanceMatrix * hcWp;\n    hcWn = mat3(instanceMatrix) * hcWn;\n  #endif\n  vHeldCardWorldPos = (modelMatrix * hcWp).xyz;\n  vHeldCardWorldNormal = normalize(mat3(modelMatrix) * hcWn);\n}",
-              );
-            shader.fragmentShader = shader.fragmentShader
-              .replace("#include <common>", "#include <common>\nuniform vec3 uHeldCardFillYou;\nuniform vec3 uHeldCardFillYouFrom;\nvarying vec3 vHeldCardWorldPos;\nvarying vec3 vHeldCardWorldNormal;")
-              .replace(
-                "#include <lights_fragment_end>",
-                "#include <lights_fragment_end>\n{\n  float hcRaised = smoothstep(0.90, 0.96, vHeldCardWorldPos.y) * smoothstep(0.18, 0.30, vHeldCardWorldPos.z);\n  float hcFacing = smoothstep(0.05, 0.35, vHeldCardWorldNormal.z);\n  float hcFaceUv = 1.0;\n  #ifdef USE_MAP\n    hcFaceUv = step(0.33, vMapUv.y);\n  #endif\n  float hcMask = hcRaised * hcFacing * hcFaceUv;\n  if (hcMask > 0.001) {\n    vec3 hcDir = normalize(uHeldCardFillYouFrom - vHeldCardWorldPos);\n    float hcGrad = 0.72 + 0.28 * clamp(dot(normalize(vHeldCardWorldNormal), hcDir), 0.0, 1.0);\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * uHeldCardFillYou * (hcMask * hcGrad * 0.26);\n  }\n}",
-              );
+            if (hasHeldAttr) {
+              shader.vertexShader = shader.vertexShader
+                .replace(
+                  "#include <common>",
+                  `#include <common>\nattribute float ${CARD_HELD_ATTR};\nvarying float vCardHeld;\nvarying vec3 vHeldCardWorldPos;\nvarying vec3 vHeldCardWorldNormal;`,
+                )
+                .replace(
+                  "#include <worldpos_vertex>",
+                  `#include <worldpos_vertex>\n{\n  vCardHeld = ${CARD_HELD_ATTR};\n  vec4 hcWp = vec4(transformed, 1.0);\n  vec3 hcWn = objectNormal;\n  #ifdef USE_INSTANCING\n    hcWp = instanceMatrix * hcWp;\n    hcWn = mat3(instanceMatrix) * hcWn;\n  #endif\n  vHeldCardWorldPos = (modelMatrix * hcWp).xyz;\n  vHeldCardWorldNormal = normalize(mat3(modelMatrix) * hcWn);\n}`,
+                );
+              shader.fragmentShader = shader.fragmentShader
+                .replace(
+                  "#include <common>",
+                  "#include <common>\nuniform vec3 uHeldCardFillYou;\nuniform vec3 uHeldCardFillYouFrom;\nvarying float vCardHeld;\nvarying vec3 vHeldCardWorldPos;\nvarying vec3 vHeldCardWorldNormal;",
+                )
+                .replace(
+                  "#include <lights_fragment_end>",
+                  `#include <lights_fragment_end>\n{\n  float hcRaised = clamp(vCardHeld, 0.0, 1.0);\n  float hcFacing = smoothstep(0.05, 0.35, vHeldCardWorldNormal.z);\n  float hcFaceUv = 1.0;\n  #ifdef USE_MAP\n    hcFaceUv = step(0.33, vMapUv.y);\n  #endif\n  float hcLamp = clamp(uHeldCardFillYou.x / ${HELD_CARD_FILL_YOU_COLOR[0].toFixed(4)}, 0.0, 2.0);\n  float hcMask = pow(hcRaised, 1.35) * hcFacing * hcFaceUv;\n  if (hcMask > 0.001 && hcLamp > 0.0001) {\n    vec3 hcBase = (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.directSpecular + reflectedLight.indirectSpecular) / max(diffuseColor.rgb, vec3(0.01));\n    vec3 hcTarget = vec3(${HELD_CARD_TARGET_YOU[0].toFixed(4)}, ${HELD_CARD_TARGET_YOU[1].toFixed(4)}, ${HELD_CARD_TARGET_YOU[2].toFixed(4)}) * hcLamp;\n    vec3 hcFill = max(vec3(0.0), hcTarget - hcBase) * hcMask;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * hcFill;\n  }\n}`,
+                );
+            } else {
+              shader.vertexShader = shader.vertexShader
+                .replace("#include <common>", "#include <common>\nvarying vec3 vHeldCardWorldPos;\nvarying vec3 vHeldCardWorldNormal;")
+                .replace(
+                  "#include <worldpos_vertex>",
+                  "#include <worldpos_vertex>\n{\n  vec4 hcWp = vec4(transformed, 1.0);\n  vec3 hcWn = objectNormal;\n  #ifdef USE_INSTANCING\n    hcWp = instanceMatrix * hcWp;\n    hcWn = mat3(instanceMatrix) * hcWn;\n  #endif\n  vHeldCardWorldPos = (modelMatrix * hcWp).xyz;\n  vHeldCardWorldNormal = normalize(mat3(modelMatrix) * hcWn);\n}",
+                );
+              shader.fragmentShader = shader.fragmentShader
+                .replace("#include <common>", "#include <common>\nuniform vec3 uHeldCardFillYou;\nuniform vec3 uHeldCardFillYouFrom;\nvarying vec3 vHeldCardWorldPos;\nvarying vec3 vHeldCardWorldNormal;")
+                .replace(
+                  "#include <lights_fragment_end>",
+                  "#include <lights_fragment_end>\n{\n  float hcRaised = smoothstep(0.90, 0.96, vHeldCardWorldPos.y) * smoothstep(0.18, 0.30, vHeldCardWorldPos.z);\n  float hcFacing = smoothstep(0.05, 0.35, vHeldCardWorldNormal.z);\n  float hcFaceUv = 1.0;\n  #ifdef USE_MAP\n    hcFaceUv = step(0.33, vMapUv.y);\n  #endif\n  float hcMask = hcRaised * hcFacing * hcFaceUv;\n  if (hcMask > 0.001) {\n    vec3 hcDir = normalize(uHeldCardFillYouFrom - vHeldCardWorldPos);\n    float hcGrad = 0.72 + 0.28 * clamp(dot(normalize(vHeldCardWorldNormal), hcDir), 0.0, 1.0);\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * uHeldCardFillYou * (hcMask * hcGrad * 0.26);\n  }\n}",
+                );
+            }
           };
           mat.needsUpdate = true;
         }

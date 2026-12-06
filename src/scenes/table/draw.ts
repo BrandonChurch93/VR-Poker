@@ -20,6 +20,15 @@ import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
 
+/** Per-instance float attribute (0..1) on `"every card"`, eased over 12 ticks on pick-up/put-down (B1377 (1)-(3), B1435 (5)). */
+export const CARD_HELD_ATTR = "cardHeld";
+export const CARD_HELD_EASE_TICKS = 12;
+
+const isPlayerHeldCard = (t: Thing): boolean =>
+  t.where === "hand" &&
+  (t.heldBy === "left" || t.heldBy === "right") &&
+  (t.data?.seat === undefined || t.data.seat === "" || t.data.seat === "You");
+
 /** The two named views of the table, as numbers. The scene that owns the views registers them (see applyView). */
 export const VIEWS = { [VIEW_FROM_ABOVE.name]: VIEW_FROM_ABOVE, [VIEW_FROM_SEAT.name]: VIEW_FROM_SEAT } as const;
 export type TableView = typeof VIEW_FROM_ABOVE | typeof VIEW_FROM_SEAT;
@@ -1098,6 +1107,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         const uvAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom) * 2), 2);
         uvAttr.setUsage(THREE.DynamicDrawUsage);
         geom.setAttribute(CARD_UV_OFFSET_ATTR, uvAttr);
+        const heldAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom)), 1);
+        heldAttr.setUsage(THREE.DynamicDrawUsage);
+        geom.setAttribute(CARD_HELD_ATTR, heldAttr);
       }
       m = instancesOf({ name, geometry: geom, material: mat, room: initialRoom, scene: stage.scene });
       ownedInstancedMeshes.add(m.mesh);
@@ -1362,6 +1374,30 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   };
 
   let disposed = false;
+  const cardHeldEase = new Map<string, { val: number; tick: number }>();
+  let cardHeldDrawnOnce = false;
+  const stepCardHeld = (t: Thing, tick: number): number => {
+    const target = isPlayerHeldCard(t) ? 1 : 0;
+    const id = t.id ?? "";
+    const prev = cardHeldEase.get(id);
+    if (!prev) {
+      const val = cardHeldDrawnOnce ? 0 : target;
+      cardHeldEase.set(id, { val, tick });
+      return val;
+    }
+    const dt = tick - prev.tick;
+    if (dt < 0) {
+      prev.val = target;
+      prev.tick = tick;
+      return prev.val;
+    }
+    if (dt > 0) {
+      const step = dt / CARD_HELD_EASE_TICKS;
+      prev.val = target > prev.val ? Math.min(1, prev.val + step) : Math.max(0, prev.val - step);
+      prev.tick = tick;
+    }
+    return prev.val;
+  };
 
   const _holdL = new THREE.Vector3();
   const _holdLQ = new THREE.Quaternion();
@@ -1587,6 +1623,17 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           const [uOff, vOff] = cardAtlasOffset(cardIdx);
           uvAttr.setXY(row, uOff, vOff);
           uvAttr.needsUpdate = true;
+          let heldAttr = m.mesh.geometry.getAttribute(CARD_HELD_ATTR) as THREE.InstancedBufferAttribute;
+          if (row >= heldAttr.count) {
+            const grown = new Float32Array(Math.max(row + 1, heldAttr.count * 2));
+            grown.set(heldAttr.array as Float32Array);
+            heldAttr = new THREE.InstancedBufferAttribute(grown, 1);
+            heldAttr.setUsage(THREE.DynamicDrawUsage);
+            m.mesh.geometry.setAttribute(CARD_HELD_ATTR, heldAttr);
+          }
+          const drawTick = typeof frame?.tick === "number" && Number.isFinite(frame.tick) ? frame.tick : 0;
+          heldAttr.setX(row, stepCardHeld(t, drawTick));
+          heldAttr.needsUpdate = true;
         }
       }
       if (!holdsLiquid(t)) continue;
@@ -1660,11 +1707,14 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       carriedGeometry.getAttribute("normal").needsUpdate = true;
       carriedLiquid.visible = true;
     }
+    cardHeldDrawnOnce = true;
   });
 
   const disposeMount = (): void => {
     if (disposed) return;
     disposed = true;
+    cardHeldEase.clear();
+    cardHeldDrawnOnce = false;
     if (activeDispose === disposeMount) {
       activeDispose = null;
       setDrawer(null);
